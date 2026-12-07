@@ -12,10 +12,10 @@ An interface combines windows, layout and widgets. Each frame receives input, bu
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| tinyfiledialogs | [Help](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L11817) | System dialogs for messages and file, folder and color selection. |
+| tinyfiledialogs | [Help](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L13841) | System dialogs for messages and file, folder and color selection. |
 | microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L816) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9059) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L916) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L10453) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Related groups
 
@@ -58,13 +58,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 Assertion-report, default-handler and platform-name queries take no arguments.
 
-- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637)
+- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11231)
 
   Get the current assertion handler.
 
   **Result:** the SDL_AssertionHandler that is called when an assert triggers.
 
-  **Call shape [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637):**
+  **Call shape [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11231):**
 
   ```lm2
   ui\sdl\GetAssertionHandler(input_puserdata)
@@ -76,7 +76,7 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73664eb88905c6fc).
 
-- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459)
+- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11083)
 
   Get a list of all assertion failures.
 
@@ -85,7 +85,7 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   pointer remains valid until the next call to SDL_Quit() or
   SDL_ResetAssertionReport().
 
-  **Call shape [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459):**
+  **Call shape [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11083):**
 
   ```lm2
   ui\sdl\GetAssertionReport()
@@ -97,14 +97,14 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_544d63b3f2934987).
 
-- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423)
+- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11017)
 
   Get the default assertion handler.
 
   **Result:** the default SDL_AssertionHandler that is called when an assert
   triggers.
 
-  **Call shape [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423):**
+  **Call shape [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11017):**
 
   ```lm2
   ui\sdl\GetDefaultAssertionHandler()
@@ -116,14 +116,14 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ccf9af9e3080c93).
 
-- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470)
+- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L11028)
 
   Get the name of the platform.
 
   **Result:** the name of the platform. If the correct platform name is not
   available, returns a string beginning with the text "Unknown".
 
-  **Call shape [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470):**
+  **Call shape [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L11028):**
 
   ```lm2
   ui\sdl\GetPlatform()
@@ -149,9 +149,9 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_e77b5d299ed23b20).
 
-- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527)
+- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L563)
 
-  **Call shape [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527):**
+  **Call shape [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L563):**
 
   ```lm2
   ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
@@ -183,14 +183,14 @@ The following methods operate on the selected family’s state and data.
 | `key`, `len`, `seed` | Murmur hash reads len key bytes; seed is the initial hash value. |
 | `x`, `y`, `xy` | Vec2 constructors take two coordinates or read them from a two-element xy array. |
 
-- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098)
+- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10692)
 
   Open a URL/URI in the browser or other appropriate external application.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098):**
+  **Call shape [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10692):**
 
   ```lm2
   ui\sdl\OpenURL(input_url)
@@ -202,13 +202,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3a20e04451eefcd).
 
-- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290)
+- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10869)
 
   Never call this directly.
 
   **Result:** assert state.
 
-  **Call shape [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290):**
+  **Call shape [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10869):**
 
   ```lm2
   ui\sdl\ReportAssertion(input_data input_func input_file input_line)
@@ -234,9 +234,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9f68b93aeeb0db4e).
 
-- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511)
+- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L547)
 
-  **Call shape [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511):**
+  **Call shape [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L547):**
 
   ```lm2
   ui\microui\mu_pool_update(input_ctx input_items input_idx)
@@ -248,9 +248,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_0345c61b95e44f04).
 
-- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707)
+- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L807)
 
-  **Call shape [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707):**
+  **Call shape [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L807):**
 
   ```lm2
   ui\microui\mu_pop_id(input_ctx)
@@ -262,11 +262,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_2b3284adfe27f1ea).
 
-- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443)
+- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L294)
 
   ============================================================================ * commandlist *============================================================================
 
-  **Call shape [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443):**
+  **Call shape [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L294):**
 
   ```lm2
   ui\microui\mu_push_command(input_ctx input_type input_size)
@@ -306,13 +306,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1b7eb576f0330764).
 
-- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488)
+- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L6341)
 
   Returns draw command pointer pointing to the next command inside the draw command list
 
   **Result:** draw command pointer pointing to the next command inside the draw command list
 
-  **Call shape [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488):**
+  **Call shape [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L6341):**
 
   ```lm2
   ui\nuklear\nk__next(input_arg1 input_arg2)
@@ -324,9 +324,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e1d2945d4acfb543).
 
-- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329)
+- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L8709)
 
-  **Call shape [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329):**
+  **Call shape [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L8709):**
 
   ```lm2
   ui\nuklear\nk_buffer_clear(input_arg1)
@@ -334,13 +334,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4466)
+  Source: [nuklear.h:4466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4466) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e76474596bd4cfc3).
 
-- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213)
+- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7748)
 
-  **Call shape [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213):**
+  **Call shape [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7748):**
 
   ```lm2
   ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
@@ -348,13 +348,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4462](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4462)
+  Source: [nuklear.h:4462](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4462) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_99edc7a4026c9623).
 
-- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757)
+- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2956)
 
-  **Call shape [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757):**
+  **Call shape [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2956):**
 
   ```lm2
   ui\nuklear\nk_buffer_mark(input_arg1 input_type)
@@ -362,13 +362,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4464)
+  Source: [nuklear.h:4464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4464) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_89300d788921dd2e).
 
-- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321)
+- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L8700)
 
-  **Call shape [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321):**
+  **Call shape [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L8700):**
 
   ```lm2
   ui\nuklear\nk_buffer_memory(input_arg1)
@@ -376,13 +376,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4468](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4468)
+  Source: [nuklear.h:4468](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4468) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_13e4844b579162fe).
 
-- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036)
+- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L8402)
 
-  **Call shape [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036):**
+  **Call shape [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L8402):**
 
   ```lm2
   ui\nuklear\nk_buffer_memory_const(input_arg1)
@@ -390,13 +390,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4469](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4469)
+  Source: [nuklear.h:4469](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4469) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64ee602cbaa3f5d6).
 
-- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746)
+- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2981)
 
-  **Call shape [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746):**
+  **Call shape [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2981):**
 
   ```lm2
   ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
@@ -404,13 +404,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4463)
+  Source: [nuklear.h:4463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4463) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fea6a344238ea4a7).
 
-- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045)
+- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L8412)
 
-  **Call shape [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045):**
+  **Call shape [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L8412):**
 
   ```lm2
   ui\nuklear\nk_buffer_total(input_arg1)
@@ -418,15 +418,15 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4470](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4470)
+  Source: [nuklear.h:4470](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4470) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e0d237b60e208c44).
 
-- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447)
+- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L8795)
 
   Resets the context state at the end of the frame.
 
-  **Call shape [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447):**
+  **Call shape [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L8795):**
 
   ```lm2
   ui\nuklear\nk_clear(input_arg1)
@@ -438,7 +438,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_51d1989995c3a660).
 
-- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751)
+- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6700)
 
   Converts all internal draw commands into vertex draw commands and fills three buffers with vertices, vertex draw commands and vertex indices.
 
@@ -452,7 +452,7 @@ The following methods operate on the selected family’s state and data.
   NK_CONVERT_VERTEX_BUFFER_FULL   | The provided buffer for storing vertices is full or failed to allocate more memory
   NK_CONVERT_ELEMENT_BUFFER_FULL  | The provided buffer for storing indices is full or failed to allocate more memory
 
-  **Call shape [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751):**
+  **Call shape [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6700):**
 
   ```lm2
   ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
@@ -464,9 +464,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1b1696673d6f64fd).
 
-- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950)
+- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1676)
 
-  **Call shape [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950):**
+  **Call shape [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1676):**
 
   ```lm2
   ui\nuklear\nk_handle_id(input_arg1)
@@ -478,9 +478,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac516eef22e79533).
 
-- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065)
+- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8345)
 
-  **Call shape [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065):**
+  **Call shape [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8345):**
 
   ```lm2
   ui\nuklear\nk_handle_ptr(input_arg1)
@@ -492,9 +492,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e63e7ddb46512735).
 
-- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716)
+- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1903)
 
-  **Call shape [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716):**
+  **Call shape [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1903):**
 
   ```lm2
   ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
@@ -506,7 +506,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ab616455116cd9c1).
 
-- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916)
+- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1651)
 
   **Upstream usage excerpt:**
 
@@ -528,7 +528,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916):**
+  **Call shape [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1651):**
 
   ```lm2
   ui\nuklear\nk_vec2(input_x input_y)
@@ -540,9 +540,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b428487a7d4e1d0f).
 
-- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017)
+- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1752)
 
-  **Call shape [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017):**
+  **Call shape [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1752):**
 
   ```lm2
   ui\nuklear\nk_vec2i(input_x input_y)
@@ -554,9 +554,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_26d1a063be19cc6d).
 
-- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980)
+- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1090)
 
-  **Call shape [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980):**
+  **Call shape [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1090):**
 
   ```lm2
   ui\nuklear\nk_vec2iv(input_xy)
@@ -568,9 +568,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fa456cd26b908126).
 
-- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925)
+- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1035)
 
-  **Call shape [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925):**
+  **Call shape [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1035):**
 
   ```lm2
   ui\nuklear\nk_vec2v(input_xy)
@@ -598,11 +598,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 ResetAssertionReport takes no arguments and clears the accumulated assertion report.
 
-- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497)
+- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11091)
 
   Clear the list of all assertion failures.
 
-  **Call shape [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497):**
+  **Call shape [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11091):**
 
   ```lm2
   ui\sdl\ResetAssertionReport()
@@ -614,9 +614,9 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_86308883e385fc95).
 
-- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687)
+- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L787)
 
-  **Call shape [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687):**
+  **Call shape [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L787):**
 
   ```lm2
   ui\microui\mu_init(input_ctx)
@@ -628,11 +628,11 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1369b8d08ade99f6).
 
-- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537)
+- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573)
 
   ============================================================================ * pool *============================================================================
 
-  **Call shape [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537):**
+  **Call shape [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573):**
 
   ```lm2
   ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
@@ -644,9 +644,9 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_6e65f834d74a240c).
 
-- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729)
+- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L3010)
 
-  **Call shape [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729):**
+  **Call shape [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L3010):**
 
   ```lm2
   ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
@@ -654,13 +654,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4460)
+  Source: [nuklear.h:4460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4460) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_02a7b11c0ca4fdf3).
 
-- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339)
+- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L8721)
 
-  **Call shape [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339):**
+  **Call shape [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L8721):**
 
   ```lm2
   ui\nuklear\nk_buffer_init_default(input_arg1)
@@ -668,13 +668,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4458](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4458)
+  Source: [nuklear.h:4458](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4458) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5896db6b37bc2a1c).
 
-- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776)
+- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2995)
 
-  **Call shape [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776):**
+  **Call shape [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2995):**
 
   ```lm2
   ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
@@ -682,13 +682,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4461](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4461)
+  Source: [nuklear.h:4461](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4461) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_46ccd7f699686cfc).
 
-- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763)
+- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2963)
 
-  **Call shape [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763):**
+  **Call shape [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
 
   ```lm2
   ui\nuklear\nk_buffer_reset(input_arg1 input_type)
@@ -696,17 +696,17 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4465](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4465)
+  Source: [nuklear.h:4465](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4465) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_73b1e58aecc9daae).
 
-- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041)
+- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L6312)
 
   # nk_init Initializes a `nk_context` struct with memory allocation callbacks for nuklear to allocate memory from. Used internally for `nk_init_default` and provides a kitchen sink allocation interface to nuklear. Can be useful for cases like monitoring memory consumption.
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041):**
+  **Call shape [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L6312):**
 
   ```lm2
   ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
@@ -718,13 +718,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_49f6b38ad3558d85).
 
-- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693)
+- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6668)
 
   Initializes a `nk_context` struct from two different either fixed or growing buffers.
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693):**
+  **Call shape [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6668):**
 
   ```lm2
   ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
@@ -736,13 +736,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0d577a8be5aa08e0).
 
-- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917)
+- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6557)
 
   # nk_init_default Initializes a `nk_context` struct with a default standard library allocator. Should be used if you don't want to be bothered with memory management in nuklear.
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917):**
+  **Call shape [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6557):**
 
   ```lm2
   ui\nuklear\nk_init_default(input_arg1 input_arg2)
@@ -754,13 +754,13 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_24bfb7f80e50d418).
 
-- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614)
+- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6293)
 
   # nk_init_fixed Initializes a `nk_context` struct from single fixed size memory block Should be used if you want complete control over nuklear's memory management. Especially recommended for system with little memory or systems with virtual memory. For the later case you can just allocate for example 16MB of virtual memory and only the required amount of memory will actually be committed.
 
   **Result:** either `false(0)` on failure or `true(1)` on success.
 
-  **Call shape [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614):**
+  **Call shape [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6293):**
 
   ```lm2
   ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
@@ -781,11 +781,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `handler`, `userdata` | SDL takes a new assertion handler and data to pass to it. |
 | `arg1` (`ctx`), `handle` | Nk_set_user_data stores handle in the Nuklear context for subsequent drawing commands. |
 
-- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111)
+- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10705)
 
   Set an application-defined assertion handler.
 
-  **Call shape [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111):**
+  **Call shape [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10705):**
 
   ```lm2
   ui\sdl\SetAssertionHandler(input_handler input_userdata)
@@ -797,11 +797,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea4710800147be40).
 
-- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241)
+- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6192)
 
   Sets the currently passed userdata passed down into each draw command.
 
-  **Call shape [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241):**
+  **Call shape [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6192):**
 
   ```lm2
   ui\nuklear\nk_set_user_data(input_arg1 input_handle)
@@ -819,9 +819,9 @@ Completion operations close an exchange or release resources owned by an object.
 
 Arg1 is buffer b for nk_buffer_free or context ctx for nk_free. The corresponding function releases memory owned by that object.
 
-- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334)
+- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L8715)
 
-  **Call shape [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334):**
+  **Call shape [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L8715):**
 
   ```lm2
   ui\nuklear\nk_buffer_free(input_arg1)
@@ -829,15 +829,15 @@ Arg1 is buffer b for nk_buffer_free or context ctx for nk_free. The correspondin
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4467)
+  Source: [nuklear.h:4467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4467) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_62b3da4a532fcdc9).
 
-- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478)
+- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L8831)
 
   Frees all memory allocated by nuklear; Not needed if context was initialized with `nk_init_fixed`.
 
-  **Call shape [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478):**
+  **Call shape [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L8831):**
 
   ```lm2
   ui\nuklear\nk_free(input_arg1)
@@ -867,9 +867,9 @@ The following methods operate on the selected family’s state and data.
 | `out` (`view`), `row_height`, `row_count`, `arg1` (`view`) | List_view_begin fills the visible-list description: row_height is row height and row_count the total number of rows. List_view_end finishes that view. |
 | `state`, `cond` | State selects collapsed/expanded or shown/hidden. The *_if form applies it when cond is nonzero. |
 
-- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657)
+- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L757)
 
-  **Call shape [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657):**
+  **Call shape [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L757):**
 
   ```lm2
   ui\microui\mu_begin(input_ctx)
@@ -895,9 +895,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_7f2c7a678beb9097).
 
-- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120)
+- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L169)
 
-  **Call shape [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120):**
+  **Call shape [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L169):**
 
   ```lm2
   ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
@@ -909,9 +909,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_b96ef646545a947b).
 
-- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498)
+- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L534)
 
-  **Call shape [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498):**
+  **Call shape [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L534):**
 
   ```lm2
   ui\microui\mu_bring_to_front(input_ctx input_cnt)
@@ -923,9 +923,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_b37e0f4a1dcce090).
 
-- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662)
+- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L762)
 
-  **Call shape [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662):**
+  **Call shape [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L762):**
 
   ```lm2
   ui\microui\mu_end(input_ctx)
@@ -937,9 +937,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_5aec43c5e9520547).
 
-- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672)
+- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L772)
 
-  **Call shape [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672):**
+  **Call shape [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L772):**
 
   ```lm2
   ui\microui\mu_end_popup(input_ctx)
@@ -951,9 +951,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_78bd37124d0e84ff).
 
-- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682)
+- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L782)
 
-  **Call shape [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682):**
+  **Call shape [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L782):**
 
   ```lm2
   ui\microui\mu_end_window(input_ctx)
@@ -979,13 +979,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bacfa7b7bef63452).
 
-- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394)
+- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L8780)
 
   Returns a draw command list iterator to iterate all draw commands accumulated over one frame.
 
   **Result:** draw command pointer pointing to the first command inside the draw command list
 
-  **Call shape [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394):**
+  **Call shape [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L8780):**
 
   ```lm2
   ui\nuklear\nk__begin(input_arg1)
@@ -997,7 +997,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4751e2be561dd940).
 
-- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488)
+- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4929)
 
   # # nk_begin Starts a new window; needs to be called every frame for every window (unless hidden) or otherwise the window gets removed
 
@@ -1023,7 +1023,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488):**
+  **Call shape [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4929):**
 
   ```lm2
   ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
@@ -1035,14 +1035,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1781e192a863ac77).
 
-- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213)
+- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3485)
 
   # # nk_begin_titled Extended window start with separated title and identifier to allow multiple windows with same title but not name
 
   **Result:** `true(1)` if the window can be filled up with widgets from this point
   until `nk_end` or `false(0)` otherwise for example if minimized
 
-  **Call shape [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213):**
+  **Call shape [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3485):**
 
   ```lm2
   ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
@@ -1054,7 +1054,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_401c05d6bc0b40fc).
 
-- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615)
+- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8989)
 
   # # nk_end Needs to be called at the end of the window building process to process scaling, scrollbars and general cleanup. All widget calls after this functions will result in asserts or no state changes
 
@@ -1073,7 +1073,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615):**
+  **Call shape [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8989):**
 
   ```lm2
   ui\nuklear\nk_end(input_ctx)
@@ -1085,7 +1085,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_497ecf63b66acc89).
 
-- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210)
+- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L4537)
 
   Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
 
@@ -1111,7 +1111,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210):**
+  **Call shape [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L4537):**
 
   ```lm2
   ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
@@ -1123,13 +1123,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb04848447116e60).
 
-- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853)
+- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3460)
 
   Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853):**
+  **Call shape [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3460):**
 
   ```lm2
   ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
@@ -1141,7 +1141,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e0cdf75283f456e4).
 
-- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484)
+- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8838)
 
   # # nk_group_end Ends a widget group ```c void nk_group_end(struct nk_context*); ```
 
@@ -1165,7 +1165,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484):**
+  **Call shape [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8838):**
 
   ```lm2
   ui\nuklear\nk_group_end(input_arg1)
@@ -1177,11 +1177,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e72ff9a24cc37db1).
 
-- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498)
+- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8854)
 
   Begins the input mirroring process by resetting text, scroll mouse, previous mouse position and movement as well as key state transitions.
 
-  **Call shape [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498):**
+  **Call shape [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8854):**
 
   ```lm2
   ui\nuklear\nk_input_begin(input_arg1)
@@ -1193,11 +1193,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ed63e76093658728).
 
-- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505)
+- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8861)
 
   End the input mirroring process by resetting mouse grabbing state to ensure the mouse cursor is not grabbed indefinitely.
 
-  **Call shape [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505):**
+  **Call shape [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8861):**
 
   ```lm2
   ui\nuklear\nk_input_end(input_arg1)
@@ -1209,9 +1209,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_21e730ebd98c38d0).
 
-- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753)
+- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6751)
 
-  **Call shape [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753):**
+  **Call shape [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6751):**
 
   ```lm2
   ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
@@ -1219,13 +1219,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3302](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3302)
+  Source: [nuklear.h:3302](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3302) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8351092d0cc2791f).
 
-- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695)
+- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L9065)
 
-  **Call shape [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695):**
+  **Call shape [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L9065):**
 
   ```lm2
   ui\nuklear\nk_list_view_end(input_arg1)
@@ -1237,7 +1237,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1a59149d7f1a8fbd).
 
-- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531)
+- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L5299)
 
   **Upstream usage excerpt:**
 
@@ -1259,7 +1259,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531):**
+  **Call shape [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L5299):**
 
   ```lm2
   ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
@@ -1271,7 +1271,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cb19a20e33be4fe6).
 
-- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568)
+- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8935)
 
   **Upstream usage excerpt:**
 
@@ -1293,7 +1293,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568):**
+  **Call shape [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8935):**
 
   ```lm2
   ui\nuklear\nk_popup_end(input_arg1)
@@ -1305,9 +1305,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac5885985bc8ee3e).
 
-- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578)
+- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8947)
 
-  **Call shape [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578):**
+  **Call shape [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8947):**
 
   ```lm2
   ui\nuklear\nk_style_hide_cursor(input_arg1)
@@ -1315,13 +1315,13 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3937](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3937)
+  Source: [nuklear.h:3937](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3937) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5a0c684f76a5114).
 
-- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046)
+- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8335)
 
-  **Call shape [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046):**
+  **Call shape [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8335):**
 
   ```lm2
   ui\nuklear\nk_style_item_hide()
@@ -1333,9 +1333,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7db956857cc70ed3).
 
-- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583)
+- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8953)
 
-  **Call shape [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583):**
+  **Call shape [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8953):**
 
   ```lm2
   ui\nuklear\nk_style_show_cursor(input_arg1)
@@ -1343,15 +1343,15 @@ The following methods operate on the selected family’s state and data.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3936](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3936)
+  Source: [nuklear.h:3936](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3936) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2442a1e628b1408d).
 
-- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948)
+- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L3592)
 
   # # nk_window_collapse Updates collapse state of a window with given name ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```
 
-  **Call shape [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948):**
+  **Call shape [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L3592):**
 
   ```lm2
   ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
@@ -1363,11 +1363,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01b1405ed6a0267e).
 
-- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995)
+- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3609)
 
   # # nk_window_collapse_if Updates collapse state of a window with given name if given condition is met ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
-  **Call shape [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995):**
+  **Call shape [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3609):**
 
   ```lm2
   ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
@@ -1379,14 +1379,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b3372cc955e56e13).
 
-- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253)
+- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2170)
 
   # # nk_window_find Finds and returns a window from passed name
 
   **Result:** a `nk_window` struct pointing to the identified window or NULL if
   no window with the given name was found
 
-  **Call shape [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253):**
+  **Call shape [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2170):**
 
   ```lm2
   ui\nuklear\nk_window_find(input_ctx input_name)
@@ -1398,11 +1398,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_39b2c246ebed4243).
 
-- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516)
+- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3624)
 
   # # nk_window_show updates visibility state of a window with given name ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
-  **Call shape [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516):**
+  **Call shape [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3624):**
 
   ```lm2
   ui\nuklear\nk_window_show(input_ctx input_name input_state)
@@ -1414,11 +1414,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_025f17053cb97ace).
 
-- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276)
+- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3641)
 
   # # nk_window_show_if Updates visibility state of a window with given name if a given condition is met ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
-  **Call shape [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276):**
+  **Call shape [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3641):**
 
   ```lm2
   ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
@@ -1453,9 +1453,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d263b1f54cb7ebdf).
 
-- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649)
+- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L749)
 
-  **Call shape [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649):**
+  **Call shape [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L749):**
 
   ```lm2
   ui\microui\mu_get_current_container(input_ctx)
@@ -1467,7 +1467,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_f3759cab1bd9548c).
 
-- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215)
+- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L8498)
 
   # # nk_item_is_any_active
 
@@ -1482,7 +1482,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if any window is hovered or any item is active or `false(0)` otherwise
 
-  **Call shape [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215):**
+  **Call shape [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L8498):**
 
   ```lm2
   ui\nuklear\nk_item_is_any_active(input_ctx)
@@ -1494,7 +1494,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c39c3e6581821802).
 
-- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154)
+- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L8584)
 
   # # nk_window_get_content_region
 
@@ -1524,7 +1524,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154):**
+  **Call shape [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L8584):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region(input_ctx)
@@ -1536,7 +1536,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2ff381b020e1590f).
 
-- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167)
+- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L8597)
 
   # # nk_window_get_content_region_max
 
@@ -1546,7 +1546,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `nk_vec2` struct with lower right screen position (no scrollbar offset)
   of the visible space inside the current window
 
-  **Call shape [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167):**
+  **Call shape [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L8597):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_max(input_ctx)
@@ -1558,14 +1558,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9cc8bcbc39b46d05).
 
-- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177)
+- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L8607)
 
   # # nk_window_get_content_region_min
 
   **Result:** the upper left position of the currently visible and non-clipped
   space inside the currently processed window.
 
-  **Call shape [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177):**
+  **Call shape [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L8607):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_min(input_ctx)
@@ -1577,7 +1577,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f57870da2e627d6c).
 
-- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250)
+- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L8476)
 
   # # nk_window_get_height
 
@@ -1585,7 +1585,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   the current window height
 
-  **Call shape [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250):**
+  **Call shape [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L8476):**
 
   ```lm2
   ui\nuklear\nk_window_get_height(input_ctx)
@@ -1597,7 +1597,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bdfa85cb93b0793e).
 
-- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257)
+- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L8483)
 
   nk_window_get_width
 
@@ -1605,7 +1605,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   the current window width
 
-  **Call shape [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257):**
+  **Call shape [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L8483):**
 
   ```lm2
   ui\nuklear\nk_window_get_width(input_ctx)
@@ -1617,14 +1617,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7bec1053f7d2c881).
 
-- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223)
+- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L8506)
 
   # # nk_window_has_focus
 
   **Result:** if the currently processed window is currently active
   `false(0)` if current window is not active or `true(1)` if it is
 
-  **Call shape [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223):**
+  **Call shape [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L8506):**
 
   ```lm2
   ui\nuklear\nk_window_has_focus(input_ctx)
@@ -1636,13 +1636,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_22bbcc1e9c6fa228).
 
-- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267)
+- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2123)
 
   # # nk_window_is_active Same as nk_window_has_focus for some reason ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
   **Result:** `true(1)` if current window is active or `false(0)` window not found or not active
 
-  **Call shape [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267):**
+  **Call shape [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2123):**
 
   ```lm2
   ui\nuklear\nk_window_is_active(input_ctx input_name)
@@ -1654,7 +1654,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_14f0c6c51a7d24c8).
 
-- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232)
+- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8515)
 
   # # nk_window_is_any_hovered
 
@@ -1667,7 +1667,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if any window is hovered or `false(0)` otherwise
 
-  **Call shape [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232):**
+  **Call shape [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8515):**
 
   ```lm2
   ui\nuklear\nk_window_is_any_hovered(input_ctx)
@@ -1679,7 +1679,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c15626a7b4bdf484).
 
-- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289)
+- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2145)
 
   # # nk_window_is_collapsed
 
@@ -1693,7 +1693,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `true(1)` if current window is minimized and `false(0)` if window not
   found or is not minimized
 
-  **Call shape [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289):**
+  **Call shape [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2145):**
 
   ```lm2
   ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
@@ -1705,7 +1705,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_46cda6dda97548c5).
 
-- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300)
+- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2156)
 
   # # nk_window_is_hidden
 
@@ -1718,7 +1718,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ------------|-----------------------------------------------------------
   `true(1)` if current window is hidden or `false(0)` window not found or visible
 
-  **Call shape [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300):**
+  **Call shape [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2156):**
 
   ```lm2
   ui\nuklear\nk_window_is_hidden(input_ctx input_name)
@@ -1730,13 +1730,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5c0017a31a4ea13).
 
-- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239)
+- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8522)
 
   # # nk_window_is_hovered Return if the current window is being hovered
 
   **Result:** `true(1)` if current window is hovered or `false(0)` otherwise
 
-  **Call shape [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239):**
+  **Call shape [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8522):**
 
   ```lm2
   ui\nuklear\nk_window_is_hovered(input_ctx)
@@ -1757,9 +1757,9 @@ Settings control subsequent work; a callback connects an event to an application
 | `ctx` | The context whose focus is changed. |
 | `id`, `name` | Mu_set_focus selects an item by id; nk_window_set_focus selects a window by name. |
 
-- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256)
+- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L383)
 
-  **Call shape [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256):**
+  **Call shape [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L383):**
 
   ```lm2
   ui\microui\mu_set_focus(input_ctx input_id)
@@ -1771,11 +1771,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_df77cc2472027e23).
 
-- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996)
+- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L3440)
 
   # # nk_window_set_focus Sets the window with given name as active ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
-  **Call shape [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996):**
+  **Call shape [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L3440):**
 
   ```lm2
   ui\nuklear\nk_window_set_focus(input_ctx input_name)
@@ -1796,7 +1796,7 @@ Completion operations close an exchange or release resources owned by an object.
 | `arg1` (`ctx`), `ctx` | The context of the current popup or containing named windows. |
 | `name` | The window name to close or query with is_closed. |
 
-- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563)
+- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8929)
 
   **Upstream usage excerpt:**
 
@@ -1818,7 +1818,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563):**
+  **Call shape [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8929):**
 
   ```lm2
   ui\nuklear\nk_popup_close(input_arg1)
@@ -1830,11 +1830,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f25c3740b48aa74f).
 
-- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988)
+- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L3432)
 
   # # nk_window_close Closes a window and marks it for being freed at the end of the frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
-  **Call shape [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988):**
+  **Call shape [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L3432):**
 
   ```lm2
   ui\nuklear\nk_window_close(input_ctx input_name)
@@ -1846,7 +1846,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81682c171170f2e5).
 
-- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278)
+- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2134)
 
   # # nk_window_is_closed
 
@@ -1874,7 +1874,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278):**
+  **Call shape [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2134):**
 
   ```lm2
   ui\nuklear\nk_window_is_closed(input_ctx input_name)
@@ -1903,9 +1903,9 @@ The following methods operate on the selected family’s state and data.
 | `arg2` (`c`), `arg2` (`unicode`) | One character of input: c is a char; unicode is an nk_rune code point. |
 | `rect`, `arg1` (`i`), `arg2` (`id`), `arg3` (`rect`) | Queries take recorded input i, button id and rectangle rect. Mu_mouse_over checks its rect using ctx. |
 
-- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381)
+- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L247)
 
-  **Call shape [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381):**
+  **Call shape [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L247):**
 
   ```lm2
   ui\microui\mu_input_keydown(input_ctx input_key)
@@ -1917,9 +1917,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_eedd50edf66365f2).
 
-- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387)
+- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L253)
 
-  **Call shape [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387):**
+  **Call shape [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L253):**
 
   ```lm2
   ui\microui\mu_input_keyup(input_ctx input_key)
@@ -1931,9 +1931,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_042c8cf174be87d0).
 
-- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479)
+- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L330)
 
-  **Call shape [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479):**
+  **Call shape [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L330):**
 
   ```lm2
   ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
@@ -1945,11 +1945,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_8613e02d94caf006).
 
-- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457)
+- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L308)
 
   ============================================================================ * input handlers *============================================================================
 
-  **Call shape [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457):**
+  **Call shape [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L308):**
 
   ```lm2
   ui\microui\mu_input_mousemove(input_ctx input_x input_y)
@@ -1961,9 +1961,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_1d0c0b2ac3a89ace).
 
-- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487)
+- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L338)
 
-  **Call shape [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487):**
+  **Call shape [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L338):**
 
   ```lm2
   ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
@@ -1975,9 +1975,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_82c3ed0e056e3cf9).
 
-- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311)
+- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L438)
 
-  **Call shape [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311):**
+  **Call shape [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L438):**
 
   ```lm2
   ui\microui\mu_mouse_over(input_ctx input_rect)
@@ -1989,11 +1989,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_c0803dc311e54d6c).
 
-- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307)
+- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L3389)
 
   Copies a single ASCII character into an internal text buffer
 
-  **Call shape [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307):**
+  **Call shape [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L3389):**
 
   ```lm2
   ui\nuklear\nk_input_char(input_arg1 input_arg2)
@@ -2005,11 +2005,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_97c6f2dfbb6c9b56).
 
-- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009)
+- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L5225)
 
   Mirrors the state of a specific key to nuklear
 
-  **Call shape [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009):**
+  **Call shape [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L5225):**
 
   ```lm2
   ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
@@ -2021,11 +2021,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9aa49e8dcd45ec22).
 
-- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535)
+- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5951)
 
   Mirrors current mouse position to nuklear
 
-  **Call shape [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535):**
+  **Call shape [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5951):**
 
   ```lm2
   ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
@@ -2037,7 +2037,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4c23222a9cbe76be).
 
-- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584)
+- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2510)
 
   **Upstream usage excerpt:**
 
@@ -2059,7 +2059,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584):**
+  **Call shape [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2510):**
 
   ```lm2
   ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
@@ -2071,11 +2071,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c75069b08a92e28c).
 
-- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253)
+- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6205)
 
   Converts a unicode rune into UTF-8 and copies the result into an internal text buffer.
 
-  **Call shape [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253):**
+  **Call shape [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6205):**
 
   ```lm2
   ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
@@ -2096,9 +2096,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `arg1` (`i`) | The recorded Nuklear input state read by the queries. |
 | `arg2` (`id`), `arg2` (`key`) | Id selects a mouse button; key selects a key. Pressed/released checks a state transition, while down checks the current press. |
 
-- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476)
+- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2450)
 
-  **Call shape [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476):**
+  **Call shape [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2450):**
 
   ```lm2
   ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
@@ -2106,13 +2106,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4960](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4960)
+  Source: [nuklear.h:4960](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4960) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f583d75d667aab78).
 
-- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506)
+- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2556)
 
-  **Call shape [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506):**
+  **Call shape [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2556):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
@@ -2120,13 +2120,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4980](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4980)
+  Source: [nuklear.h:4980](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4980) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4e8dd2f6a89c5a4a).
 
-- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512)
+- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2563)
 
-  **Call shape [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512):**
+  **Call shape [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2563):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
@@ -2134,13 +2134,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4978](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4978)
+  Source: [nuklear.h:4978](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4978) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9e704cbe91da003f).
 
-- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518)
+- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2570)
 
-  **Call shape [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518):**
+  **Call shape [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2570):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
@@ -2148,11 +2148,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4979](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4979)
+  Source: [nuklear.h:4979](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4979) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9d2de3c33ee982fd).
 
-- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482)
+- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2457)
 
   **Upstream usage excerpt:**
 
@@ -2174,7 +2174,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482):**
+  **Call shape [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2457):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
@@ -2186,9 +2186,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_74362c17943e7200).
 
-- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277)
+- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L8652)
 
-  **Call shape [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277):**
+  **Call shape [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L8652):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_moved(input_arg1)
@@ -2196,11 +2196,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4973](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4973)
+  Source: [nuklear.h:4973](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4973) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_528c2ca2d5124a46).
 
-- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488)
+- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2464)
 
   **Upstream usage excerpt:**
 
@@ -2222,7 +2222,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488):**
+  **Call shape [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2464):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
@@ -2234,7 +2234,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_68c2fd4c63cab2fa).
 
-- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494)
+- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2471)
 
   **Upstream usage excerpt:**
 
@@ -2256,7 +2256,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494):**
+  **Call shape [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2471):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
@@ -2287,11 +2287,11 @@ The following methods operate on the selected family’s state and data.
 | `aDefaultHexRGB`, `aDefaultRGB`, `aoResultRGB` | The initial color is a #RRGGBB string or three RGB bytes; aoResultRGB receives the three selected RGB bytes. |
 | `aMbcsString`, `aUtf16string`, `aUtf8string` | The input string in the encoding named by the conversion function. The function returns the converted string. |
 
-- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224)
+- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10818)
 
   Create and launch a file dialog with the specified properties.
 
-  **Call shape [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224):**
+  **Call shape [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10818):**
 
   ```lm2
   ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
@@ -2303,14 +2303,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8badd6c6b18d578).
 
-- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257)
+- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11006)
 
   Create a modal message box.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257):**
+  **Call shape [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11006):**
 
   ```lm2
   ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
@@ -2322,11 +2322,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02c36f684424171f).
 
-- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207)
+- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10801)
 
   Displays a dialog that lets the user select a file on their filesystem.
 
-  **Call shape [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207):**
+  **Call shape [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10801):**
 
   ```lm2
   ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
@@ -2338,11 +2338,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2287105fb45b2c39).
 
-- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153)
+- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10747)
 
   Displays a dialog that lets the user select a folder on their filesystem.
 
-  **Call shape [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153):**
+  **Call shape [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10747):**
 
   ```lm2
   ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
@@ -2354,11 +2354,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d1bdfdf185259ed).
 
-- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178)
+- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10772)
 
   Displays a dialog that lets the user choose a new or existing file on their filesystem.
 
-  **Call shape [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
+  **Call shape [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10772):**
 
   ```lm2
   ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
@@ -2370,14 +2370,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d899c41dee1cde08).
 
-- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242)
+- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10836)
 
   Display a simple modal message box.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242):**
+  **Call shape [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10836):**
 
   ```lm2
   ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
@@ -2389,7 +2389,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faab0f52fdcc3ee2).
 
-- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145)
+- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L14210)
 
   if you pass "tinyfd_query" as aTitle, the functions will not display the dialogs but will return 0 for console mode, 1 for graphic mode. tinyfd_response is then filled with the retain solution. possible values for tinyfd_response are (all lowercase) for graphic mode: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shellementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst for console mode: dialog whiptail basicinput no_solution
 
@@ -2413,7 +2413,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145):**
+  **Call shape [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L14210):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_beep()
@@ -2425,7 +2425,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_b0dfe54c34813926).
 
-- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044)
+- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L14044)
 
   returns NULL on cancel
 
@@ -2449,7 +2449,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044):**
+  **Call shape [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L14044):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -2461,7 +2461,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e09d422fd0a1f36f).
 
-- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133)
+- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L14128)
 
   windows only - utf-16 version
 
@@ -2485,7 +2485,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133):**
+  **Call shape [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L14128):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -2497,7 +2497,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_21a08e64e3f97f8b).
 
-- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880)
+- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13909)
 
   0 for cancel/no , 1 for ok/yes , 2 for no in yesnocancel
 
@@ -2521,7 +2521,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880):**
+  **Call shape [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13909):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -2533,7 +2533,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_bcc1bd1be52c7ed5).
 
-- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940)
+- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13973)
 
   windows only - utf-16 version
 
@@ -2557,7 +2557,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940):**
+  **Call shape [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13973):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -2569,9 +2569,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_4353dd9aa618a7a4).
 
-- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845)
+- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13880)
 
-  **Call shape [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845):**
+  **Call shape [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13880):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -2583,9 +2583,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_20fbeff760ac15fe).
 
-- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854)
+- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13871)
 
-  **Call shape [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854):**
+  **Call shape [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13871):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -2597,7 +2597,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_2c675eb71d39ace1).
 
-- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006)
+- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L14023)
 
   return has only meaning for tinyfd_query
 
@@ -2621,7 +2621,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006):**
+  **Call shape [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L14023):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -2633,7 +2633,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_02ea26d88014973f).
 
-- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076)
+- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L14149)
 
   windows only - utf-16 version
 
@@ -2657,7 +2657,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076):**
+  **Call shape [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L14149):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -2669,7 +2669,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_f5ec86f33f5034dc).
 
-- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894)
+- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13924)
 
   "info" "warning" "error"
 
@@ -2693,7 +2693,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894):**
+  **Call shape [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13924):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -2705,7 +2705,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e012504a5eed87b3).
 
-- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954)
+- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13988)
 
   windows only - utf-16 version
 
@@ -2729,7 +2729,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954):**
+  **Call shape [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13988):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -2741,7 +2741,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_d760b37f9c1e3d0a).
 
-- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027)
+- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14093)
 
   returns NULL on cancel
 
@@ -2765,7 +2765,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027):**
+  **Call shape [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14093):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -2777,7 +2777,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_41c6386fe1198ce8).
 
-- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116)
+- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14175)
 
   windows only - utf-16 version
 
@@ -2801,7 +2801,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116):**
+  **Call shape [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14175):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -2813,7 +2813,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_333133fe17df35b0).
 
-- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987)
+- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14067)
 
   returns NULL on cancel
 
@@ -2837,7 +2837,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987):**
+  **Call shape [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14067):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -2849,7 +2849,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_e20e409a0e200ba2).
 
-- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095)
+- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14198)
 
   windows only - utf-16 version
 
@@ -2873,7 +2873,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095):**
+  **Call shape [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14198):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -2885,7 +2885,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_29af67c2bc7f1e25).
 
-- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866)
+- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13893)
 
   returns NULL on cancel
 
@@ -2909,7 +2909,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866):**
+  **Call shape [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13893):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -2921,7 +2921,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_b64f9f1d81d3e561).
 
-- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926)
+- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13957)
 
   windows only - utf-16 version
 
@@ -2945,7 +2945,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Win32 system dialogs.
 
-  **Call shape [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926):**
+  **Call shape [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13957):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -2957,9 +2957,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_36a58701e7a7ff56).
 
-- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963)
+- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13997)
 
-  **Call shape [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963):**
+  **Call shape [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13997):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -2971,9 +2971,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_9747372ede1a9e45).
 
-- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968)
+- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L14002)
 
-  **Call shape [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968):**
+  **Call shape [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L14002):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -2985,7 +2985,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_fc4e34a691923208).
 
-- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903)
+- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13943)
 
   **Upstream usage excerpt:**
 
@@ -3007,7 +3007,7 @@ The following methods operate on the selected family’s state and data.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Zlib. Execution: NOT_RUN. Source prerequisites: Windows system dialogs либо внешние POSIX dialog tools/console fallback.
 
-  **Call shape [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903):**
+  **Call shape [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13943):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -3019,11 +3019,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_a20e1a759424b96a).
 
-- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913)
+- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13934)
 
   Here are some functions to help you convert between UTF-16 UTF-8 MBSC
 
-  **Call shape [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913):**
+  **Call shape [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13934):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
@@ -3041,11 +3041,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 ACharVariableName or aIntVariableName names the tinyfiledialogs string or integer global to query.
 
-- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826)
+- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13851)
 
   ********** 3 funtions for C# (you don't need this in C or C++) :
 
-  **Call shape [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826):**
+  **Call shape [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13851):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -3057,11 +3057,11 @@ ACharVariableName or aIntVariableName names the tinyfiledialogs string or intege
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.md#method-capi_2f500e747cc363d4).
 
-- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836)
+- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13862)
 
   returns -1 on error
 
-  **Call shape [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836):**
+  **Call shape [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13862):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -3083,7 +3083,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
+        const_char_ptr: aIntVariableName
         return: int
         run:
             return: ui\tinyfd_getGlobalInt(aIntVariableName)
@@ -3097,7 +3097,7 @@ Native inputs of this example:
 
 The check expects the native result: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L58)
+[LMX example](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L59)
 
 Test execution status: `NOT_RUN`.
 
@@ -3107,11 +3107,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 AIntVariableName names a tinyfiledialogs integer global; aValue is the new value.
 
-- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057)
+- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L14107)
 
   returns -1 on error
 
-  **Call shape [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057):**
+  **Call shape [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L14107):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -3135,14 +3135,14 @@ Operations transfer data between the application and the system clipboard.
 | `num_mime_types`, `mime_types` | For SetClipboardData these are the input format list and element count. For GetClipboardMimeTypes, num_mime_types is the returned list’s output length. |
 | `text` | The input text placed in the clipboard or primary selection. |
 
-- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433)
+- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11038)
 
   Clear the clipboard data.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433):**
+  **Call shape [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11038):**
 
   ```lm2
   ui\sdl\ClearClipboardData()
@@ -3154,7 +3154,7 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9fea59071df487bc).
 
-- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272)
+- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10851)
 
   Get the data from the clipboard for a given mime type.
 
@@ -3162,7 +3162,7 @@ Operations transfer data between the application and the system clipboard.
   for more information. This should be freed with SDL_free() when it
   is no longer needed.
 
-  **Call shape [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272):**
+  **Call shape [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10851):**
 
   ```lm2
   ui\sdl\GetClipboardData(input_mime_type input_size)
@@ -3174,7 +3174,7 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d4626bc4f00b44b4).
 
-- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650)
+- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L11244)
 
   Retrieve the list of mime types available in the clipboard.
 
@@ -3182,7 +3182,7 @@ Operations transfer data between the application and the system clipboard.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650):**
+  **Call shape [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L11244):**
 
   ```lm2
   ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
@@ -3194,7 +3194,7 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0661b3006e44e296).
 
-- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481)
+- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11063)
 
   Get UTF-8 text from the clipboard.
 
@@ -3202,7 +3202,7 @@ Operations transfer data between the application and the system clipboard.
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481):**
+  **Call shape [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11063):**
 
   ```lm2
   ui\sdl\GetClipboardText()
@@ -3214,7 +3214,7 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a9544d9e73ce07f5).
 
-- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489)
+- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11071)
 
   Get UTF-8 text from the primary selection.
 
@@ -3222,7 +3222,7 @@ Operations transfer data between the application and the system clipboard.
   failure; call SDL_GetError() for more information. This should be
   freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489):**
+  **Call shape [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11071):**
 
   ```lm2
   ui\sdl\GetPrimarySelectionText()
@@ -3234,14 +3234,14 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab9496296345ea8).
 
-- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069)
+- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10663)
 
   Query whether there is data in the clipboard for the provided mime type.
 
   **Result:** true if data exists in the clipboard for the provided mime type,
   false if it does not.
 
-  **Call shape [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069):**
+  **Call shape [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10663):**
 
   ```lm2
   ui\sdl\HasClipboardData(input_mime_type)
@@ -3253,13 +3253,13 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e638e5dbaeef4456).
 
-- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440)
+- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11045)
 
   Query whether the clipboard exists and contains a non-empty text string.
 
   **Result:** true if the clipboard has text, or false if it does not.
 
-  **Call shape [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440):**
+  **Call shape [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11045):**
 
   ```lm2
   ui\sdl\HasClipboardText()
@@ -3271,13 +3271,13 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8c0e017ed255deb).
 
-- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447)
+- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11052)
 
   Query whether the primary selection exists and contains a non-empty text string.
 
   **Result:** true if the primary selection has text, or false if it does not.
 
-  **Call shape [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447):**
+  **Call shape [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11052):**
 
   ```lm2
   ui\sdl\HasPrimarySelectionText()
@@ -3289,14 +3289,14 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b3ee6e4002f4dbd).
 
-- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131)
+- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10725)
 
   Offer clipboard data to the OS.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131):**
+  **Call shape [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10725):**
 
   ```lm2
   ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
@@ -3308,14 +3308,14 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9ada8f6ba9992000).
 
-- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080)
+- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10674)
 
   Put UTF-8 text into the clipboard.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080):**
+  **Call shape [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10674):**
 
   ```lm2
   ui\sdl\SetClipboardText(input_text)
@@ -3327,14 +3327,14 @@ Operations transfer data between the application and the system clipboard.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_970dffee0f3123f1).
 
-- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087)
+- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10681)
 
   Put UTF-8 text into the primary selection.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087):**
+  **Call shape [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10681):**
 
   ```lm2
   ui\sdl\SetPrimarySelectionText(input_text)
@@ -3360,11 +3360,11 @@ The following methods operate on the selected family’s state and data.
 | `entry` | The system tray-menu entry to activate or remove. |
 | `menu`, `pos`, `label`, `flags` | Menu is the new entry’s destination; pos is its insertion index, with -1 appending. Label is UTF-8 text or NULL for a separator; flags selects entry kind and state. |
 
-- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595)
+- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11189)
 
   Simulate a click on a tray entry.
 
-  **Call shape [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595):**
+  **Call shape [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11189):**
 
   ```lm2
   ui\sdl\ClickTrayEntry(input_entry)
@@ -3376,13 +3376,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_230a5b09d3b76da9).
 
-- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373)
+- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10952)
 
   Insert a tray entry at a given position.
 
   **Result:** the newly created entry, or NULL if pos is out of bounds.
 
-  **Call shape [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373):**
+  **Call shape [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10952):**
 
   ```lm2
   ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
@@ -3394,11 +3394,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_308f7972024f983d).
 
-- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601)
+- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11195)
 
   Removes a tray entry.
 
-  **Call shape [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601):**
+  **Call shape [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11195):**
 
   ```lm2
   ui\sdl\RemoveTrayEntry(input_entry)
@@ -3410,11 +3410,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa29e6af81bb8d3c).
 
-- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503)
+- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L11097)
 
   Update the trays.
 
-  **Call shape [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503):**
+  **Call shape [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L11097):**
 
   ```lm2
   ui\sdl\UpdateTrays()
@@ -3435,13 +3435,13 @@ Creation and initialization prepare working state; reset returns it to the start
 | `icon`, `tooltip` | The image and tooltip for a new system-tray icon. |
 | `tray`, `entry` | Tray owns the root menu; entry owns the new submenu. |
 
-- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305)
+- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10884)
 
   Create an icon to be placed in the operating system's tray, or equivalent.
 
   **Result:** The newly created system tray icon.
 
-  **Call shape [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305):**
+  **Call shape [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10884):**
 
   ```lm2
   ui\sdl\CreateTray(input_icon input_tooltip)
@@ -3453,13 +3453,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a15d25fef74406e3).
 
-- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515)
+- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11109)
 
   Create a menu for a system tray.
 
   **Result:** the newly created menu.
 
-  **Call shape [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515):**
+  **Call shape [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11109):**
 
   ```lm2
   ui\sdl\CreateTrayMenu(input_tray)
@@ -3471,13 +3471,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edf31518af32e891).
 
-- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572)
+- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11166)
 
   Create a submenu for a system tray entry.
 
   **Result:** the newly created menu.
 
-  **Call shape [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572):**
+  **Call shape [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11166):**
 
   ```lm2
   ui\sdl\CreateTraySubmenu(input_entry)
@@ -3495,11 +3495,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 Tray is the system-tray icon; DestroyTray releases it together with its menus and entries.
 
-- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531)
+- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L11125)
 
   Destroys a tray object.
 
-  **Call shape [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531):**
+  **Call shape [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L11125):**
 
   ```lm2
   ui\sdl\DestroyTray(input_tray)
@@ -3520,7 +3520,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `menu`, `entry`, `tray` | The object whose label, state, parent or nested menu is queried. |
 | `count` | The output entry count of the array returned by GetTrayEntries. |
 
-- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388)
+- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10967)
 
   Returns a list of entries in the menu, in order.
 
@@ -3528,7 +3528,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   pointer becomes invalid when any function that inserts or deletes
   entries in the menu is called.
 
-  **Call shape [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388):**
+  **Call shape [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10967):**
 
   ```lm2
   ui\sdl\GetTrayEntries(input_menu input_count)
@@ -3540,13 +3540,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52d5000c1990d9ef).
 
-- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543)
+- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11148)
 
   Gets whether or not an entry is checked.
 
   **Result:** true if the entry is checked; false otherwise.
 
-  **Call shape [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543):**
+  **Call shape [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11148):**
 
   ```lm2
   ui\sdl\GetTrayEntryChecked(input_entry)
@@ -3558,13 +3558,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0a2d477ff57362d6).
 
-- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550)
+- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11155)
 
   Gets whether or not an entry is enabled.
 
   **Result:** true if the entry is enabled; false otherwise.
 
-  **Call shape [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550):**
+  **Call shape [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11155):**
 
   ```lm2
   ui\sdl\GetTrayEntryEnabled(input_entry)
@@ -3576,13 +3576,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_40961cf49c36b7c3).
 
-- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561)
+- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11137)
 
   Gets the label of an entry.
 
   **Result:** the label of the entry in UTF-8 encoding.
 
-  **Call shape [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561):**
+  **Call shape [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11137):**
 
   ```lm2
   ui\sdl\GetTrayEntryLabel(input_entry)
@@ -3594,13 +3594,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1dca80692455025f).
 
-- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579)
+- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L11173)
 
   Gets the menu containing a certain tray entry.
 
   **Result:** the parent menu.
 
-  **Call shape [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579):**
+  **Call shape [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L11173):**
 
   ```lm2
   ui\sdl\GetTrayEntryParent(input_entry)
@@ -3612,13 +3612,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17ab70f30e0d21c8).
 
-- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522)
+- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11116)
 
   Gets a previously created tray menu.
 
   **Result:** the newly created menu.
 
-  **Call shape [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522):**
+  **Call shape [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11116):**
 
   ```lm2
   ui\sdl\GetTrayMenu(input_tray)
@@ -3630,13 +3630,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb0e8ad859b8d7cb).
 
-- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624)
+- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L11218)
 
   Gets the entry for which the menu is a submenu, if the current menu is a submenu.
 
   **Result:** the parent entry, or NULL if this menu is not a submenu.
 
-  **Call shape [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624):**
+  **Call shape [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L11218):**
 
   ```lm2
   ui\sdl\GetTrayMenuParentEntry(input_menu)
@@ -3648,13 +3648,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ec22f6f28c236c1).
 
-- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613)
+- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L11207)
 
   Gets the tray for which this menu is the first-level menu, if the current menu isn't a submenu.
 
   **Result:** the parent tray, or NULL if this menu is a submenu.
 
-  **Call shape [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613):**
+  **Call shape [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L11207):**
 
   ```lm2
   ui\sdl\GetTrayMenuParentTray(input_menu)
@@ -3666,13 +3666,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b669bef41cb8cf07).
 
-- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586)
+- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11180)
 
   Gets a previously created tray entry submenu.
 
   **Result:** the newly created menu.
 
-  **Call shape [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586):**
+  **Call shape [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11180):**
 
   ```lm2
   ui\sdl\GetTraySubmenu(input_entry)
@@ -3694,11 +3694,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `callback`, `userdata` | The entry-activation handler and data passed to it. |
 | `tray`, `icon`, `tooltip` | Tray is the icon to modify; icon replaces its image and tooltip its hint text. |
 
-- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319)
+- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10898)
 
   Sets a callback to be invoked when the entry is selected.
 
-  **Call shape [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319):**
+  **Call shape [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10898):**
 
   ```lm2
   ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
@@ -3710,11 +3710,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d14e02d37a6d4bb7).
 
-- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331)
+- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10922)
 
   Sets whether or not an entry is checked.
 
-  **Call shape [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331):**
+  **Call shape [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10922):**
 
   ```lm2
   ui\sdl\SetTrayEntryChecked(input_entry input_checked)
@@ -3726,11 +3726,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_389d3166311dabee).
 
-- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342)
+- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10933)
 
   Sets whether or not an entry is enabled.
 
-  **Call shape [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342):**
+  **Call shape [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10933):**
 
   ```lm2
   ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
@@ -3742,11 +3742,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f4937470efccb31).
 
-- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354)
+- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10910)
 
   Sets the label of an entry.
 
-  **Call shape [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354):**
+  **Call shape [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10910):**
 
   ```lm2
   ui\sdl\SetTrayEntryLabel(input_entry input_label)
@@ -3758,11 +3758,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee54994fe95c8c01).
 
-- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412)
+- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10991)
 
   Updates the system tray icon's icon.
 
-  **Call shape [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412):**
+  **Call shape [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10991):**
 
   ```lm2
   ui\sdl\SetTrayIcon(input_tray input_icon)
@@ -3774,11 +3774,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_18d42047e0c17b7c).
 
-- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400)
+- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10979)
 
   Updates the system tray icon's tooltip.
 
-  **Call shape [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400):**
+  **Call shape [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10979):**
 
   ```lm2
   ui\sdl\SetTrayTooltip(input_tray input_tooltip)

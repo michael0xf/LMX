@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQbackendPID ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQbackendPID`](../db.lm2#L18211):**
+**Форма вызова [`PQbackendPID`](../db.lm2#L24189):**
 
 ```lm2
 db\sql\postgresql_libpq\PQbackendPID(input_conn)
@@ -41,15 +43,17 @@ db\sql\postgresql_libpq\PQbackendPID(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQbinaryTuples ( const PGresult * res )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQbinaryTuples`](../db.lm2#L18341):**
+**Форма вызова [`PQbinaryTuples`](../db.lm2#L24319):**
 
 ```lm2
 db\sql\postgresql_libpq\PQbinaryTuples(input_res)
@@ -69,9 +73,11 @@ db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `@c.PGcancel` | — |
+| `cancel` | `@PGcancel` | — |
 | `errbuf` | `@char` | — |
 | `errbufsize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQcancel ( PGcancel * cancel , char * errbuf , int errbufsize )
@@ -91,9 +97,9 @@ return value — true, если запрос на отмену был успеш
 malloc/free часто не являются реентерабельными, и все, что может их вызвать, столь же опасно.  По этой причине мы избегаем здесь sprintf.  Создание сообщений об ошибках с помощью strcpy/strcat утомительно, но должно быть вполне безопасно.
 Мы также сохраняем/восстанавливаем errno, если поддержка обработчика сигнала не поддерживается.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQcancel`](../db.lm2#L18901):**
+**Форма вызова [`PQcancel`](../db.lm2#L22533):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
@@ -111,7 +117,9 @@ db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQcancelBlocking ( PGcancelConn * cancelConn )
@@ -124,9 +132,9 @@ PQcancelBlocking
 Отправьте запрос на отмену в режиме блокировки.
 Возвращает 1 в случае успеха, 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelBlocking`](../db.lm2#L19962):**
+**Форма вызова [`PQcancelBlocking`](../db.lm2#L23858):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
@@ -144,7 +152,9 @@ db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@PGcancelConn`.
 
 ```c
 extern PGcancelConn * PQcancelCreate ( PGconn * conn )
@@ -158,9 +168,9 @@ PQcancelCreate
 
 Для этого необходимо либо следовать неблокирующему потоку через PQcancelStart() и PQcancelPoll(), либо блокировать PQcancelBlocking().
 
-**Native result:** `PGcancelConn *`.
+**Нативный результат:** `PGcancelConn *`.
 
-**Форма вызова [`PQcancelCreate`](../db.lm2#L20137):**
+**Форма вызова [`PQcancelCreate`](../db.lm2#L24033):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelCreate(input_conn)
@@ -178,7 +188,9 @@ db\sql\postgresql_libpq\PQcancelCreate(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQcancelErrorMessage ( const PGcancelConn * cancelConn )
@@ -188,9 +200,9 @@ PQcancelErrorMessage
 
 Возвращает сообщение об ошибке, сгенерированное последней операцией отмены соединения.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQcancelErrorMessage`](../db.lm2#L18174):**
+**Форма вызова [`PQcancelErrorMessage`](../db.lm2#L24152):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
@@ -208,7 +220,7 @@ db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
 
 ```c
 extern void PQcancelFinish ( PGcancelConn * cancelConn )
@@ -218,9 +230,9 @@ PQcancelFinish
 
 Закрывает и освобождает отмену соединения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQcancelFinish`](../db.lm2#L19977):**
+**Форма вызова [`PQcancelFinish`](../db.lm2#L23873):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
@@ -238,7 +250,9 @@ db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**Тип результата LMX:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQcancelPoll ( PGcancelConn * cancelConn )
@@ -250,9 +264,9 @@ PQcancelPoll
 
 Опрос отмены соединения. Подробности использования см. в PQconnectPoll.
 
-**Native result:** `PostgresPollingStatusType`.
+**Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQcancelPoll`](../db.lm2#L19952):**
+**Форма вызова [`PQcancelPoll`](../db.lm2#L23848):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
@@ -270,7 +284,7 @@ db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
 
 ```c
 extern void PQcancelReset ( PGcancelConn * cancelConn )
@@ -280,9 +294,9 @@ PQcancelReset
 
 Сбрасывает соединение отмены, чтобы его можно было повторно использовать для отправки нового запроса на отмену.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQcancelReset`](../db.lm2#L19983):**
+**Форма вызова [`PQcancelReset`](../db.lm2#L23879):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
@@ -300,7 +314,9 @@ db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQcancelSocket ( const PGcancelConn * cancelConn )
@@ -310,9 +326,9 @@ PQcancelSocket
 
 Получите socket отмены соединения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelSocket`](../db.lm2#L18164):**
+**Форма вызова [`PQcancelSocket`](../db.lm2#L24142):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
@@ -330,7 +346,9 @@ db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `@c.PGcancelConn` | — |
+| `cancelConn` | `@PGcancelConn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQcancelStart ( PGcancelConn * cancelConn )
@@ -342,9 +360,9 @@ PQcancelStart
 
 Начинает отправку запроса на отмену в неблокирующем режиме. Возвращает 1 в случае успеха, 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQcancelStart`](../db.lm2#L19968):**
+**Форма вызова [`PQcancelStart`](../db.lm2#L23864):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
@@ -362,7 +380,9 @@ db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancelConn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGcancelConn_f680df6ad3` | — |
+| `cancelConn` | `@const_PGcancelConn` | — |
+
+**Тип результата LMX:** `ConnStatusType`.
 
 ```c
 extern ConnStatusType PQcancelStatus ( const PGcancelConn * cancelConn )
@@ -372,9 +392,9 @@ PQcancelStatus
 
 Получите статус отмены соединения.
 
-**Native result:** `ConnStatusType`.
+**Нативный результат:** `ConnStatusType`.
 
-**Форма вызова [`PQcancelStatus`](../db.lm2#L18154):**
+**Форма вызова [`PQcancelStatus`](../db.lm2#L24132):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
@@ -392,9 +412,11 @@ db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `user` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQchangePassword ( PGconn * conn , const char * user , const char * passwd )
@@ -410,9 +432,9 @@ return value — это PGresult выполненного оператора ALT
 
 PQresultStatus() следует вызывать для проверки return value на наличие ошибок, а PQerrorMessage() — для получения дополнительной информации о таких ошибках.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQchangePassword`](../db.lm2#L19118):**
+**Форма вызова [`PQchangePassword`](../db.lm2#L22894):**
 
 ```lm2
 db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
@@ -430,7 +452,7 @@ db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 
 ```c
 extern void PQclear ( PGresult * res )
@@ -440,7 +462,7 @@ extern void PQclear ( PGresult * res )
 
 PQclear — освобождает memory, связанную с PGresult.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -462,7 +484,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQclear`](../db.lm2#L20215):**
+**Форма вызова [`PQclear`](../db.lm2#L24111):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclear(input_res)
@@ -480,15 +502,17 @@ db\sql\postgresql_libpq\PQclear(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQclientEncoding ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQclientEncoding`](../db.lm2#L18216):**
+**Форма вызова [`PQclientEncoding`](../db.lm2#L24194):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclientEncoding(input_conn)
@@ -508,8 +532,10 @@ db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQclosePortal ( PGconn * conn , const char * portal )
@@ -519,9 +545,9 @@ PQclosePortal Закрыть ранее созданный портал.
 
 Это то же самое, что и PQclosePrepared, но для порталов.  Обратите внимание, что на данный момент libpq на самом деле не предоставляет клиенту порталы; но это можно использовать с порталом, созданным командой SQL DECLARE CURSOR .
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQclosePortal`](../db.lm2#L19302):**
+**Форма вызова [`PQclosePortal`](../db.lm2#L22768):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
@@ -539,8 +565,10 @@ db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQclosePrepared ( PGconn * conn , const char * stmt )
@@ -553,9 +581,9 @@ PQclosePrepared Закрыть ранее подготовленный опер�
 Если запрос даже не был отправлен, верните NULL; conn->errorMessage установлено на соответствующее сообщение.
 Если запрос был отправлен, возвращается новый PGresult (который может указывать либо на успех, либо на неудачу).  В случае успеха PGresult содержит статус PGRES_COMMAND_OK. Пользователь несет ответственность за освобождение PGresult с помощью PQclear() после завершения работы с ним.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQclosePrepared`](../db.lm2#L19368):**
+**Форма вызова [`PQclosePrepared`](../db.lm2#L22834):**
 
 ```lm2
 db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
@@ -573,15 +601,17 @@ db\sql\postgresql_libpq\PQclosePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQcmdStatus ( PGresult * res )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQcmdStatus`](../db.lm2#L20199):**
+**Форма вызова [`PQcmdStatus`](../db.lm2#L24095):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcmdStatus(input_res)
@@ -601,7 +631,9 @@ db\sql\postgresql_libpq\PQcmdStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQcmdTuples ( PGresult * res )
@@ -611,9 +643,9 @@ PQcmdTuples — если последней командой была INSERT/UPD
 
 XXX: вероятно, это должно вернуть int.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQcmdTuples`](../db.lm2#L20206):**
+**Форма вызова [`PQcmdTuples`](../db.lm2#L24102):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcmdTuples(input_res)
@@ -631,6 +663,8 @@ db\sql\postgresql_libpq\PQcmdTuples(input_res)
 
 Без аргументов.
 
+**Тип результата LMX:** `@PQconninfoOption`.
+
 ```c
 extern PQconninfoOption * PQconndefaults ( void )
 ```
@@ -646,9 +680,9 @@ PQconndefaults
 примечание: начиная с PostgreSQL 7.0, возвращаемый array распределяется динамически и должен быть освобожден, когда он больше не нужен, с помощью PQconninfoFree().  (Ранее
 версии возвращаемый array был статическим, но это не является thread-safe.) Приложения до 7.0, использующие эту function, будут видеть небольшую утечку memory, пока они не будут обновлены для вызова PQconninfoFree.
 
-**Native result:** `PQconninfoOption *`.
+**Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconndefaults`](../db.lm2#L19921):**
+**Форма вызова [`PQconndefaults`](../db.lm2#L23787):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconndefaults()
@@ -666,7 +700,9 @@ db\sql\postgresql_libpq\PQconndefaults()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQconnectPoll ( PGconn * conn )
@@ -689,9 +725,9 @@ o Если ваш сервер хочет использовать аутент�
 
 ----------------
 
-**Native result:** `PostgresPollingStatusType`.
+**Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQconnectPoll`](../db.lm2#L19994):**
+**Форма вызова [`PQconnectPoll`](../db.lm2#L23890):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectPoll(input_conn)
@@ -709,7 +745,9 @@ db\sql\postgresql_libpq\PQconnectPoll(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectStart ( const char * conninfo )
@@ -727,9 +765,9 @@ PQconnectStart
 
 См. PQconnectPoll для получения дополнительной информации.
 
-**Native result:** `PGconn *`.
+**Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectStart`](../db.lm2#L18403):**
+**Форма вызова [`PQconnectStart`](../db.lm2#L22278):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
@@ -747,9 +785,11 @@ db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**Тип результата LMX:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectStartParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -765,9 +805,9 @@ PQconnectStartParams
 
 См. PQconnectPoll для получения дополнительной информации.
 
-**Native result:** `PGconn *`.
+**Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectStartParams`](../db.lm2#L18818):**
+**Форма вызова [`PQconnectStartParams`](../db.lm2#L22410):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_expand_dbname)
@@ -785,7 +825,9 @@ db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectdb ( const char * conninfo )
@@ -808,7 +850,7 @@ string conninfo представляет собой список разделе�
 
 Вам следует вызвать PQfinish (если conn не NULL) независимо от того, был ли этот вызов успешным.
 
-**Native result:** `PGconn *`.
+**Нативный результат:** `PGconn *`.
 
 **Фрагмент исходного примера:**
 
@@ -830,7 +872,7 @@ if (PQstatus(conn) != CONNECTION_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQconnectdb`](../db.lm2#L18409):**
+**Форма вызова [`PQconnectdb`](../db.lm2#L22284):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
@@ -848,9 +890,11 @@ db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**Тип результата LMX:** `@PGconn`.
 
 ```c
 extern PGconn * PQconnectdbParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -873,9 +917,9 @@ const char *values[] = {"value1", "value2", NULL}
 
 Вам следует вызвать PQfinish (если conn не NULL) независимо от того, был ли этот вызов успешным.
 
-**Native result:** `PGconn *`.
+**Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQconnectdbParams`](../db.lm2#L18826):**
+**Форма вызова [`PQconnectdbParams`](../db.lm2#L22418):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expand_dbname)
@@ -893,15 +937,17 @@ db\sql\postgresql_libpq\PQconnectdbParams(input_keywords input_values input_expa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQconnectionNeedsPassword ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L18221):**
+**Форма вызова [`PQconnectionNeedsPassword`](../db.lm2#L24199):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
@@ -921,15 +967,17 @@ db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQconnectionUsedGSSAPI ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L18226):**
+**Форма вызова [`PQconnectionUsedGSSAPI`](../db.lm2#L24204):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
@@ -949,15 +997,17 @@ db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQconnectionUsedPassword ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L18231):**
+**Форма вызова [`PQconnectionUsedPassword`](../db.lm2#L24209):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
@@ -977,7 +1027,9 @@ db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@PQconninfoOption`.
 
 ```c
 extern PQconninfoOption * PQconninfo ( PGconn * conn )
@@ -987,9 +1039,9 @@ extern PQconninfoOption * PQconninfo ( PGconn * conn )
 
 Вернуть параметры подключения, используемые для подключения
 
-**Native result:** `PQconninfoOption *`.
+**Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconninfo`](../db.lm2#L20168):**
+**Форма вызова [`PQconninfo`](../db.lm2#L24064):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfo(input_conn)
@@ -1007,7 +1059,7 @@ db\sql\postgresql_libpq\PQconninfo(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `connOptions` | `@c.PQconninfoOption` | — |
+| `connOptions` | `@PQconninfoOption` | — |
 
 ```c
 extern void PQconninfoFree ( PQconninfoOption * connOptions )
@@ -1015,9 +1067,9 @@ extern void PQconninfoFree ( PQconninfoOption * connOptions )
 
 освободить structure данных, возвращаемую PQconndefaults() или PQconninfoParse()
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQconninfoFree`](../db.lm2#L20225):**
+**Форма вызова [`PQconninfoFree`](../db.lm2#L24121):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
@@ -1035,8 +1087,10 @@ db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
 | `errmsg` | `@@char` | — |
+
+**Тип результата LMX:** `@PQconninfoOption`.
 
 ```c
 extern PQconninfoOption * PQconninfoParse ( const char * conninfo , char * * errmsg )
@@ -1053,9 +1107,9 @@ PQconninfoParse
 
 примечание: возвращаемый array распределяется динамически и должен быть освобожден, когда он больше не нужен, с помощью PQconninfoFree().
 
-**Native result:** `PQconninfoOption *`.
+**Нативный результат:** `PQconninfoOption *`.
 
-**Форма вызова [`PQconninfoParse`](../db.lm2#L18789):**
+**Форма вызова [`PQconninfoParse`](../db.lm2#L22458):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
@@ -1073,7 +1127,9 @@ db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQconsumeInput ( PGconn * conn )
@@ -1081,7 +1137,7 @@ extern int PQconsumeInput ( PGconn * conn )
 
 Потребляйте все доступные входные данные из серверной части. 0 возврат: какая-то проблема. 1 возврат: нет проблем.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1103,7 +1159,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова [`PQconsumeInput`](../db.lm2#L20019):**
+**Форма вызова [`PQconsumeInput`](../db.lm2#L23915):**
 
 ```lm2
 db\sql\postgresql_libpq\PQconsumeInput(input_conn)
@@ -1121,8 +1177,10 @@ db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `src` | `@const_PGresult` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQcopyResult ( const PGresult * src , int flags )
@@ -1145,9 +1203,9 @@ PG_COPYRES_EVENTS — скопировать события исходного �
 
 PG_COPYRES_NOTICEHOOKS — скопируйте перехватчики уведомлений исходного результата.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQcopyResult`](../db.lm2#L18712):**
+**Форма вызова [`PQcopyResult`](../db.lm2#L23656):**
 
 ```lm2
 db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
@@ -1165,7 +1223,9 @@ db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQdb ( const PGconn * conn )
@@ -1175,9 +1235,9 @@ function доступа для object PGconn
 
 =========== function доступа для PGconn =========
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQdb`](../db.lm2#L18270):**
+**Форма вызова [`PQdb`](../db.lm2#L24248):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdb(input_conn)
@@ -1195,17 +1255,19 @@ db\sql\postgresql_libpq\PQdb(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.PGauthData` | — |
-| `conn` | `@c.PGconn` | — |
+| `type` | `PGauthData` | — |
+| `conn` | `@PGconn` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQdefaultAuthDataHook ( PGauthData type , PGconn * conn , void * data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L18516):**
+**Форма вызова [`PQdefaultAuthDataHook`](../db.lm2#L22381):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
@@ -1227,7 +1289,9 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 |---|---|---|
 | `buf` | `@char` | — |
 | `size` | `int` | — |
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * conn )
@@ -1235,9 +1299,9 @@ extern int PQdefaultSSLKeyPassHook_OpenSSL ( char * buf , int size , PGconn * co
 
 Это обработчик по умолчанию, возвращающий пароль сертификата клиента из conn->sslpassword. Приложения могут установить его явно, если они хотят запретить openssl когда-либо запрашивать стандартный ввод.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L19864):**
+**Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../db.lm2#L23497):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
@@ -1255,8 +1319,10 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQdescribePortal ( PGconn * conn , const char * portal )
@@ -1267,9 +1333,9 @@ PQdescribePortal Получить информацию о ранее созда�
 Это очень похоже на PQdescribePrepared, за исключением того, что информация о parameter не возвращается.  Обратите внимание, что на данный момент libpq на самом деле не предоставляет клиенту порталы; но это можно использовать с порталом, созданным командой SQL
 DECLARE CURSOR .
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQdescribePortal`](../db.lm2#L19309):**
+**Форма вызова [`PQdescribePortal`](../db.lm2#L22775):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
@@ -1287,8 +1353,10 @@ db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQdescribePrepared ( PGconn * conn , const char * stmt )
@@ -1302,9 +1370,9 @@ PQdescribePrepared Получить информацию о ранее подг�
 Если запрос был отправлен, возвращается новый PGresult (который может указывать либо на успех, либо на неудачу).  В случае успеха PGresult содержит статус PGRES_COMMAND_OK, а его field parameter и заголовка столбца описывают входные и выходные данные оператора соответственно.
 Пользователь несет ответственность за освобождение PGresult с помощью PQclear() после завершения работы с ним.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQdescribePrepared`](../db.lm2#L19375):**
+**Форма вызова [`PQdescribePrepared`](../db.lm2#L22841):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
@@ -1322,10 +1390,10 @@ db\sql\postgresql_libpq\PQdescribePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `fp` | `@c.FILE` | Куда направлять вывод. |
+| `res` | `@const_PGresult` | — |
+| `fp` | `@FILE` | Куда направлять вывод. |
 | `fillAlign` | `int` | Дополнять поля пробелами. |
-| `fieldSep` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | Разделитель полей. |
+| `fieldSep` | `const_char_ptr` | Разделитель полей. |
 | `printHeader` | `int` | Выводить ли headers. |
 | `quiet` | `int` | — |
 
@@ -1335,9 +1403,9 @@ extern void PQdisplayTuples ( const PGresult * res , FILE * fp , int fillAlign ,
 
 очень старые процедуры печати
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQdisplayTuples`](../db.lm2#L18591):**
+**Форма вызова [`PQdisplayTuples`](../db.lm2#L23713):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
@@ -1355,8 +1423,10 @@ db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQdsplen ( const char * s , int encoding )
@@ -1366,9 +1436,9 @@ extern int PQdsplen ( const char * s , int encoding )
 
 Возвращает отображаемую длину символа, начинающегося с s, используя указанную кодировку.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQdsplen`](../db.lm2#L18762):**
+**Форма вызова [`PQdsplen`](../db.lm2#L22431):**
 
 ```lm2
 db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
@@ -1386,8 +1456,10 @@ db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `passwd` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQencryptPassword ( const char * passwd , const char * user )
@@ -1397,9 +1469,9 @@ PQencryptPassword — экспортированная процедура шиф
 
 Эта function эквивалентна вызову PQencryptPasswordConn с "md5" в качестве method шифрования, за исключением того, что для этого не требуется object соединения.  Эта function устарела, вместо нее используйте PQencryptPasswordConn.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQencryptPassword`](../db.lm2#L18431):**
+**Форма вызова [`PQencryptPassword`](../db.lm2#L22306):**
 
 ```lm2
 db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
@@ -1417,10 +1489,12 @@ db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `passwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `user` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `algorithm` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `passwd` | `const_char_ptr` | — |
+| `user` | `const_char_ptr` | — |
+| `algorithm` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQencryptPasswordConn ( PGconn * conn , const char * passwd , const char * user , const char * algorithm )
@@ -1435,9 +1509,9 @@ argument — это object подключения, пароль в открыт�
 return value представляет собой string malloc.  Клиент может предположить, что string не содержит специальных символов, требующих экранирования.
 В случае ошибки сообщение об ошибке сохраняется в object соединения и возвращает NULL.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQencryptPasswordConn`](../db.lm2#L19222):**
+**Форма вызова [`PQencryptPasswordConn`](../db.lm2#L22911):**
 
 ```lm2
 db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
@@ -1455,7 +1529,9 @@ db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQendcopy ( PGconn * conn )
@@ -1467,7 +1543,7 @@ PQendcopy После завершения части передачи данны
 
 **Результат:** 0 в случае успеха 1 в случае неудачи
 
-**Форма вызова [`PQendcopy`](../db.lm2#L20027):**
+**Форма вызова [`PQendcopy`](../db.lm2#L23923):**
 
 ```lm2
 db\sql\postgresql_libpq\PQendcopy(input_conn)
@@ -1485,7 +1561,9 @@ db\sql\postgresql_libpq\PQendcopy(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQenterPipelineMode ( PGconn * conn )
@@ -1505,9 +1583,9 @@ PQenterPipelineMode Переводит неактивное соединение
 
 На самом деле это ничего не отправляет по сети, а просто переводит libpq в состояние, в котором она может работать по конвейеру.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQenterPipelineMode`](../db.lm2#L20033):**
+**Форма вызова [`PQenterPipelineMode`](../db.lm2#L23929):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
@@ -1525,6 +1603,8 @@ db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int PQenv2encoding ( void )
 ```
@@ -1533,9 +1613,9 @@ extern int PQenv2encoding ( void )
 
 Получите идентификатор кодировки из переменной среды PGCLIENTENCODING.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQenv2encoding`](../db.lm2#L19900):**
+**Форма вызова [`PQenv2encoding`](../db.lm2#L23757):**
 
 ```lm2
 db\sql\postgresql_libpq\PQenv2encoding()
@@ -1553,13 +1633,15 @@ db\sql\postgresql_libpq\PQenv2encoding()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQerrorMessage ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -1581,7 +1663,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQerrorMessage`](../db.lm2#L18275):**
+**Форма вызова [`PQerrorMessage`](../db.lm2#L24253):**
 
 ```lm2
 db\sql\postgresql_libpq\PQerrorMessage(input_conn)
@@ -1601,17 +1683,19 @@ db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `from` | `const_uchar_ptr` | — |
 | `from_length` | `size_t` | — |
 | `to_length` | `@size_t` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 extern unsigned char * PQescapeBytea ( const unsigned char * from , size_t from_length , size_t * to_length )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQescapeBytea`](../db.lm2#L18840):**
+**Форма вызова [`PQescapeBytea`](../db.lm2#L22487):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_length)
@@ -1631,18 +1715,20 @@ db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `conn` | `@PGconn` | — |
+| `from` | `const_uchar_ptr` | — |
 | `from_length` | `size_t` | — |
 | `to_length` | `@size_t` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 extern unsigned char * PQescapeByteaConn ( PGconn * conn , const unsigned char * from , size_t from_length , size_t * to_length )
 ```
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQescapeByteaConn`](../db.lm2#L19473):**
+**Форма вызова [`PQescapeByteaConn`](../db.lm2#L23105):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_length input_to_length)
@@ -1662,17 +1748,19 @@ db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQescapeIdentifier ( PGconn * conn , const char * str , size_t len )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQescapeIdentifier`](../db.lm2#L19450):**
+**Форма вызова [`PQescapeIdentifier`](../db.lm2#L23082):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
@@ -1692,17 +1780,19 @@ db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `str` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `str` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQescapeLiteral ( PGconn * conn , const char * str , size_t len )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQescapeLiteral`](../db.lm2#L19457):**
+**Форма вызова [`PQescapeLiteral`](../db.lm2#L23089):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
@@ -1723,8 +1813,10 @@ db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `to` | `@char` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `from` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t PQescapeString ( char * to , const char * from , size_t length )
@@ -1732,9 +1824,9 @@ extern size_t PQescapeString ( char * to , const char * from , size_t length )
 
 Эти формы устарели!
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`PQescapeString`](../db.lm2#L19848):**
+**Форма вызова [`PQescapeString`](../db.lm2#L23481):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
@@ -1752,11 +1844,13 @@ db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `to` | `@char` | — |
-| `from` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `from` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 | `error` | `@int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from , size_t length , int * error )
@@ -1764,9 +1858,9 @@ extern size_t PQescapeStringConn ( PGconn * conn , char * to , const char * from
 
 Заключение string в кавычки перед включением в запросы.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`PQescapeStringConn`](../db.lm2#L19717):**
+**Форма вызова [`PQescapeStringConn`](../db.lm2#L23350):**
 
 ```lm2
 db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_length input_error)
@@ -1784,8 +1878,10 @@ db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `query` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQexec ( PGconn * conn , const char * query )
@@ -1799,7 +1895,7 @@ PQexec отправляет запрос на серверную часть и �
 Если запрос был отправлен, возвращается новый PGresult (который может указывать либо на успех, либо на неудачу).
 Пользователь несет ответственность за освобождение PGresult с помощью PQclear() после завершения работы с ним.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
 **Фрагмент исходного примера:**
 
@@ -1821,7 +1917,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQexec`](../db.lm2#L19335):**
+**Форма вызова [`PQexec`](../db.lm2#L22801):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexec(input_conn input_query)
@@ -1839,14 +1935,16 @@ db\sql\postgresql_libpq\PQexec(input_conn input_query)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramTypes` | `@const_Oid` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -1854,7 +1952,7 @@ extern PGresult * PQexecParams ( PGconn * conn , const char * command , int nPar
 
 PQexecParams Как и PQexec, но использует расширенный протокол запросов, чтобы мы могли передавать parameter.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
 **Фрагмент исходного примера:**
 
@@ -1876,7 +1974,7 @@ res = PQexecParams(conn,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова [`PQexecParams`](../db.lm2#L19181):**
+**Форма вызова [`PQexecParams`](../db.lm2#L23068):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1894,13 +1992,15 @@ db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -1908,9 +2008,9 @@ extern PGresult * PQexecPrepared ( PGconn * conn , const char * stmtName , int n
 
 PQexecPrepared Как и PQexec, но выполняет заранее подготовленный оператор, используя расширенный протокол запросов, чтобы мы могли передавать parameter.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQexecPrepared`](../db.lm2#L19080):**
+**Форма вызова [`PQexecPrepared`](../db.lm2#L23019):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -1928,7 +2028,9 @@ db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQexitPipelineMode ( PGconn * conn )
@@ -1940,9 +2042,9 @@ PQexitPipelineMode Завершить режим конвейера и верн�
 
 Возвращает 0, если он находится в конвейерном режиме и его еще нельзя завершить.  Будет установлено сообщение об ошибке.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQexitPipelineMode`](../db.lm2#L20039):**
+**Форма вызова [`PQexitPipelineMode`](../db.lm2#L23935):**
 
 ```lm2
 db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
@@ -1960,16 +2062,18 @@ db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfformat ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQfformat`](../db.lm2#L18647):**
+**Форма вызова [`PQfformat`](../db.lm2#L23591):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
@@ -1989,7 +2093,7 @@ db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQfinish ( PGconn * conn )
@@ -1999,7 +2103,7 @@ extern void PQfinish ( PGconn * conn )
 
 PQfinish: правильно закройте соединение с серверной частью. Также освобождается structure данных PGconn, поэтому ее нельзя использовать повторно после этого.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2021,7 +2125,7 @@ main(int argc, char **argv)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQfinish`](../db.lm2#L20177):**
+**Форма вызова [`PQfinish`](../db.lm2#L24073):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfinish(input_conn)
@@ -2039,8 +2143,10 @@ db\sql\postgresql_libpq\PQfinish(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `res` | `@c.PGresult` | — |
+| `conn` | `@PGconn` | — |
+| `res` | `@PGresult` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
@@ -2052,9 +2158,9 @@ extern int PQfireResultCreateEvents ( PGconn * conn , PGresult * res )
 
 argument conn может быть NULL, если процедуры обработки событий не будут его использовать.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L19698):**
+**Форма вызова [`PQfireResultCreateEvents`](../db.lm2#L23331):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
@@ -2072,7 +2178,9 @@ db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQflush ( PGconn * conn )
@@ -2082,9 +2190,9 @@ extern int PQflush ( PGconn * conn )
 
 попробуйте принудительно удалить данные, это действительно полезно только для неблокирующих пользователей
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQflush`](../db.lm2#L20045):**
+**Форма вызова [`PQflush`](../db.lm2#L23941):**
 
 ```lm2
 db\sql\postgresql_libpq\PQflush(input_conn)
@@ -2102,16 +2210,18 @@ db\sql\postgresql_libpq\PQflush(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfmod ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQfmod`](../db.lm2#L18653):**
+**Форма вызова [`PQfmod`](../db.lm2#L23597):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
@@ -2131,13 +2241,15 @@ db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | Соединение с backend. |
+| `conn` | `@PGconn` | Соединение с backend. |
 | `fnid` | `int` | OID вызываемой function. |
 | `result_buf` | `@int` | Pointer на result buffer. |
 | `result_len` | `@int` | Сюда записывается фактическая length результата. |
 | `result_is_int` | `int` | Если result — integer, должно быть 1; иначе — 0. |
-| `args` | `c.lmx_postgresql_postgresql_libpq_readonly_PQArgBlock_d1db5c040a` | Pointer на array arguments function; каждый содержит length, признак integer и value/pointer. |
+| `args` | `@const_PQArgBlock` | Pointer на array arguments function; каждый содержит length, признак integer и value/pointer. |
 | `nargs` | `int` | Число arguments в array args. |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQfn ( PGconn * conn , int fnid , int * result_buf , int * result_len , int result_is_int , const PQArgBlock * args , int nargs )
@@ -2155,9 +2267,9 @@ PGresult со статусом = PGRES_FATAL_ERROR, если серверная 
 NULL при сбое связи.  conn->errorMessage будет установлен.
 ----------------
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQfn`](../db.lm2#L19658):**
+**Форма вызова [`PQfn`](../db.lm2#L23291):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
@@ -2175,8 +2287,10 @@ db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQfname ( const PGresult * res , int field_num )
@@ -2184,7 +2298,7 @@ extern char * PQfname ( const PGresult * res , int field_num )
 
 возвращает NULL, если field_num недействителен.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -2206,7 +2320,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQfname`](../db.lm2#L18677):**
+**Форма вызова [`PQfname`](../db.lm2#L23621):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfname(input_res input_field_num)
@@ -2224,8 +2338,10 @@ db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `field_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `res` | `@const_PGresult` | — |
+| `field_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfnumber ( const PGresult * res , const char * field_name )
@@ -2238,7 +2354,7 @@ PQfnumber: найти номер столбца по имени столбца
 
 Возвращает -1, если совпадений нет.  В нынешнем бэкэнде также возможно иметь несколько совпадений, и в этом случае будет найдено первое из них.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2260,7 +2376,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова [`PQfnumber`](../db.lm2#L18571):**
+**Форма вызова [`PQfnumber`](../db.lm2#L23562):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
@@ -2278,7 +2394,7 @@ db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cancel` | `@c.PGcancel` | — |
+| `cancel` | `@PGcancel` | — |
 
 ```c
 extern void PQfreeCancel ( PGcancel * cancel )
@@ -2288,9 +2404,9 @@ extern void PQfreeCancel ( PGcancel * cancel )
 
 PQfreeCancel: освободить structure отмены
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQfreeCancel`](../db.lm2#L19941):**
+**Форма вызова [`PQfreeCancel`](../db.lm2#L23837):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
@@ -2320,7 +2436,7 @@ PQfreemem — безопасно освобождает выделенную mem
 
 Требуется в основном для Win32, кроме многопоточного DLL (/MD in VC6) Используется для освобождения memory из PQescapeBytea()/PQunescapeBytea().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2342,7 +2458,7 @@ fprintf(stderr, "Done.\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова [`PQfreemem`](../db.lm2#L19931):**
+**Форма вызова [`PQfreemem`](../db.lm2#L23827):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfreemem(input_ptr)
@@ -2360,16 +2476,18 @@ db\sql\postgresql_libpq\PQfreemem(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfsize ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQfsize`](../db.lm2#L18659):**
+**Форма вызова [`PQfsize`](../db.lm2#L23603):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
@@ -2389,16 +2507,18 @@ db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid PQftable ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`PQftable`](../db.lm2#L18630):**
+**Форма вызова [`PQftable`](../db.lm2#L23574):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftable(input_res input_field_num)
@@ -2418,16 +2538,18 @@ db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQftablecol ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQftablecol`](../db.lm2#L18665):**
+**Форма вызова [`PQftablecol`](../db.lm2#L23609):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
@@ -2447,16 +2569,18 @@ db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid PQftype ( const PGresult * res , int field_num )
 ```
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`PQftype`](../db.lm2#L18636):**
+**Форма вызова [`PQftype`](../db.lm2#L23580):**
 
 ```lm2
 db\sql\postgresql_libpq\PQftype(input_res input_field_num)
@@ -2476,15 +2600,17 @@ db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQfullProtocolVersion ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQfullProtocolVersion`](../db.lm2#L18236):**
+**Форма вызова [`PQfullProtocolVersion`](../db.lm2#L24214):**
 
 ```lm2
 db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
@@ -2504,13 +2630,15 @@ db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
 
 Без аргументов.
 
+**Тип результата LMX:** `PQauthDataHook_type`.
+
 ```c
 extern PQauthDataHook_type PQgetAuthDataHook ( void )
 ```
 
-**Native result:** `PQauthDataHook_type`.
+**Нативный результат:** `PQauthDataHook_type`.
 
-**Форма вызова [`PQgetAuthDataHook`](../db.lm2#L19873):**
+**Форма вызова [`PQgetAuthDataHook`](../db.lm2#L23739):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetAuthDataHook()
@@ -2530,7 +2658,9 @@ db\sql\postgresql_libpq\PQgetAuthDataHook()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@PGcancel`.
 
 ```c
 extern PGcancel * PQgetCancel ( PGconn * conn )
@@ -2542,9 +2672,9 @@ PQgetCancel: получить structure PGcancel, соответствующую
 
 Копия необходима, чтобы иметь возможность отменить выполняющийся запрос из другого thread. Если используется одна и та же structure, все member structure должны быть заблокированы по отдельности (если бы вся structure была заблокирована, было бы невозможно отменить синхронный запрос, поскольку structure должна была бы оставаться заблокированной на протяжении всего запроса).
 
-**Native result:** `PGcancel *`.
+**Нативный результат:** `PGcancel *`.
 
-**Форма вызова [`PQgetCancel`](../db.lm2#L20127):**
+**Форма вызова [`PQgetCancel`](../db.lm2#L24023):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCancel(input_conn)
@@ -2562,9 +2692,11 @@ db\sql\postgresql_libpq\PQgetCancel(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@@char` | — |
 | `async` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgetCopyData ( PGconn * conn , char * * buffer , int async )
@@ -2575,9 +2707,9 @@ PQgetCopyData — чтение строки данных из серверной
 В случае успеха устанавливает *buffer так, чтобы он указывал на выделенную строку данных, и в качестве результата возвращает длину строки (всегда > 0).
 Возвращает 0, если строка еще не доступна (возможно, только если асинхронное значение истинно), -1, если конец копии (см. PQgetResult), или -2, если ошибка (см. PQerrorMessage).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQgetCopyData`](../db.lm2#L19769):**
+**Форма вызова [`PQgetCopyData`](../db.lm2#L23402):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
@@ -2595,6 +2727,8 @@ db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 
 Без аргументов.
 
+**Тип результата LMX:** `pg_usec_time_t`.
+
 ```c
 extern pg_usec_time_t PQgetCurrentTimeUSec ( void )
 ```
@@ -2605,9 +2739,9 @@ PQgetCurrentTimeUSec: получить текущее время с точнос
 
 Это обеспечивает независимый от платформы способ создания эталонного значения для parameter timeout PQsocketPoll.
 
-**Native result:** `pg_usec_time_t`.
+**Нативный результат:** `pg_usec_time_t`.
 
-**Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L19891):**
+**Форма вызова [`PQgetCurrentTimeUSec`](../db.lm2#L23778):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
@@ -2625,7 +2759,9 @@ db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQgetResult ( PGconn * conn )
@@ -2635,9 +2771,9 @@ PQgetResult Получите следующий результат PGresult, п�
 
 В режиме конвейера после возврата всех результатов запроса PQgetResult возвращает NULL, чтобы сообщить пользователю, что следующий запрос обрабатывается.  В конце конвейера возвращает результат с PQresultStatus(result) == PGRES_PIPELINE_SYNC.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQgetResult`](../db.lm2#L20158):**
+**Форма вызова [`PQgetResult`](../db.lm2#L24054):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetResult(input_conn)
@@ -2655,15 +2791,17 @@ db\sql\postgresql_libpq\PQgetResult(input_conn)
 
 Без аргументов.
 
+**Тип результата LMX:** `PQsslKeyPassHook_OpenSSL_type`.
+
 ```c
 extern PQsslKeyPassHook_OpenSSL_type PQgetSSLKeyPassHook_OpenSSL ( void )
 ```
 
 Фиктивные версии function перехвата пароля ключа OpenSSL, созданные без OpenSSL.
 
-**Native result:** `PQsslKeyPassHook_OpenSSL_type`.
+**Нативный результат:** `PQsslKeyPassHook_OpenSSL_type`.
 
-**Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L19882):**
+**Форма вызова [`PQgetSSLKeyPassHook_OpenSSL`](../db.lm2#L23748):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
@@ -2681,7 +2819,9 @@ db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQgetgssctx ( PGconn * conn )
@@ -2689,9 +2829,9 @@ extern void * PQgetgssctx ( PGconn * conn )
 
 Возвращает context GSSAPI, если GSSAPI используется.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQgetgssctx`](../db.lm2#L20110):**
+**Форма вызова [`PQgetgssctx`](../db.lm2#L24006):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetgssctx(input_conn)
@@ -2709,9 +2849,11 @@ db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
@@ -2719,9 +2861,9 @@ extern int PQgetisnull ( const PGresult * res , int tup_num , int field_num )
 
 PQgetisnull: возвращает нулевой статус значения field.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQgetisnull`](../db.lm2#L18727):**
+**Форма вызова [`PQgetisnull`](../db.lm2#L23671):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
@@ -2739,9 +2881,11 @@ db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )
@@ -2749,7 +2893,7 @@ extern int PQgetlength ( const PGresult * res , int tup_num , int field_num )
 
 PQgetlength: возвращает фактическую длину значения field в byte.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2771,7 +2915,7 @@ printf(" b = (%d bytes) ", blen);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL; сначала выполните соседний testlibpq3.sql в отдельной тестовой БД.
 
-**Форма вызова [`PQgetlength`](../db.lm2#L18735):**
+**Форма вызова [`PQgetlength`](../db.lm2#L23679):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
@@ -2789,9 +2933,11 @@ db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@char` | — |
 | `length` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgetline ( PGconn * conn , char * buffer , int length )
@@ -2812,7 +2958,7 @@ PQgetline считывает символы до `length`-1  (например, 
 
 **Результат:** EOF, если ошибка (например, заданы недопустимые argument) 0, если достигнут EOL (т. е. был прочитан \n) (это необходимо для обратной совместимости — эта процедура всегда возвращает EOF или 0, предполагая, что строка заканчивается внутри `length` byte.) 1 в других случаях (т. е. buffer был заполнен до достижения \n)
 
-**Форма вызова [`PQgetline`](../db.lm2#L19754):**
+**Форма вызова [`PQgetline`](../db.lm2#L23387):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
@@ -2830,9 +2976,11 @@ db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `buffer` | `@char` | — |
 | `bufsize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgetlineAsync ( PGconn * conn , char * buffer , int bufsize )
@@ -2853,7 +3001,7 @@ PQgetlineAsync — получает строку данных COPY без бло
 
 Возвращенные данные *не* завершаются нулем.
 
-**Форма вызова [`PQgetlineAsync`](../db.lm2#L19737):**
+**Форма вызова [`PQgetlineAsync`](../db.lm2#L23370):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
@@ -2871,7 +3019,9 @@ db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQgetssl ( PGconn * conn )
@@ -2879,9 +3029,9 @@ extern void * PQgetssl ( PGconn * conn )
 
 Получите structure OpenSSL, связанную с соединением. Возвращает NULL для незашифрованных соединений или если используется какая-либо другая библиотека TLS.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQgetssl`](../db.lm2#L20117):**
+**Форма вызова [`PQgetssl`](../db.lm2#L24013):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetssl(input_conn)
@@ -2899,9 +3049,11 @@ db\sql\postgresql_libpq\PQgetssl(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )
@@ -2909,7 +3061,7 @@ extern char * PQgetvalue ( const PGresult * res , int tup_num , int field_num )
 
 PQgetvalue: возвращает значение field 'field_num' строки 'tup_num'.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Фрагмент исходного примера:**
 
@@ -2931,7 +3083,7 @@ res = PQexec(conn, "CLOSE myportal");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQgetvalue`](../db.lm2#L18749):**
+**Форма вызова [`PQgetvalue`](../db.lm2#L23693):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
@@ -2949,7 +3101,9 @@ db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQgssEncInUse ( PGconn * conn )
@@ -2959,9 +3113,9 @@ extern int PQgssEncInUse ( PGconn * conn )
 
 Возвращайте true, если используется шифрование GSSAPI.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQgssEncInUse`](../db.lm2#L20051):**
+**Форма вызова [`PQgssEncInUse`](../db.lm2#L23947):**
 
 ```lm2
 db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
@@ -2979,15 +3133,17 @@ db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQhost ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQhost`](../db.lm2#L18280):**
+**Форма вызова [`PQhost`](../db.lm2#L24258):**
 
 ```lm2
 db\sql\postgresql_libpq\PQhost(input_conn)
@@ -3007,15 +3163,17 @@ db\sql\postgresql_libpq\PQhost(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQhostaddr ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQhostaddr`](../db.lm2#L18285):**
+**Форма вызова [`PQhostaddr`](../db.lm2#L24263):**
 
 ```lm2
 db\sql\postgresql_libpq\PQhostaddr(input_conn)
@@ -3046,9 +3204,9 @@ extern void PQinitOpenSSL ( int do_ssl , int do_crypto )
 
 Экспортированная function, позволяющая приложению сообщать нам, что OpenSSL уже инициализирован.  Поскольку OpenSSL 1.1.0 it больше не требуется для явной инициализации libssl и libcrypto, это не является операцией.  Эта function остается для обратной совместимости с API.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQinitOpenSSL`](../db.lm2#L18484):**
+**Форма вызова [`PQinitOpenSSL`](../db.lm2#L22349):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
@@ -3076,9 +3234,9 @@ extern void PQinitSSL ( int do_init )
 
 Экспортированная function, позволяющая приложению сообщать нам, что OpenSSL уже инициализирован.  Поскольку OpenSSL 1.1.0 it больше не требуется для явной инициализации libssl и libcrypto, это не является операцией.  Эта function остается для обратной совместимости с API.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQinitSSL`](../db.lm2#L18473):**
+**Форма вызова [`PQinitSSL`](../db.lm2#L22338):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinitSSL(input_do_init)
@@ -3096,8 +3254,10 @@ db\sql\postgresql_libpq\PQinitSSL(input_do_init)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
-| `proc` | `c.PGEventProc` | — |
+| `conn` | `@const_PGconn` | — |
+| `proc` | `PGEventProc` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
@@ -3107,9 +3267,9 @@ extern void * PQinstanceData ( const PGconn * conn , PGEventProc proc )
 
 Получите "instance data", если таковой имеется, для этого события.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQinstanceData`](../db.lm2#L18529):**
+**Форма вызова [`PQinstanceData`](../db.lm2#L23510):**
 
 ```lm2
 db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
@@ -3127,7 +3287,9 @@ db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQisBusy ( PGconn * conn )
@@ -3137,9 +3299,9 @@ extern int PQisBusy ( PGconn * conn )
 
 PQisBusy Возвращает true, если PQgetResult блокирует ожидание ввода.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQisBusy`](../db.lm2#L20057):**
+**Форма вызова [`PQisBusy`](../db.lm2#L23953):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisBusy(input_conn)
@@ -3157,7 +3319,9 @@ db\sql\postgresql_libpq\PQisBusy(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQisnonblocking ( const PGconn * conn )
@@ -3165,9 +3329,9 @@ extern int PQisnonblocking ( const PGconn * conn )
 
 вернуть статус блокировки соединения с базой данных true == неблокируется, false == блокируется
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQisnonblocking`](../db.lm2#L18242):**
+**Форма вызова [`PQisnonblocking`](../db.lm2#L24220):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisnonblocking(input_conn)
@@ -3185,15 +3349,17 @@ db\sql\postgresql_libpq\PQisnonblocking(input_conn)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int PQisthreadsafe ( void )
 ```
 
 libpq является thread-safe?
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQisthreadsafe`](../db.lm2#L19906):**
+**Форма вызова [`PQisthreadsafe`](../db.lm2#L23763):**
 
 ```lm2
 db\sql\postgresql_libpq\PQisthreadsafe()
@@ -3211,6 +3377,8 @@ db\sql\postgresql_libpq\PQisthreadsafe()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int PQlibVersion ( void )
 ```
@@ -3219,9 +3387,9 @@ extern int PQlibVersion ( void )
 
 PQlibVersion: вернуть номер версии libpq.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQlibVersion`](../db.lm2#L19912):**
+**Форма вызова [`PQlibVersion`](../db.lm2#L23769):**
 
 ```lm2
 db\sql\postgresql_libpq\PQlibVersion()
@@ -3239,8 +3407,10 @@ db\sql\postgresql_libpq\PQlibVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `status` | `c.ExecStatusType` | — |
+| `conn` | `@PGconn` | — |
+| `status` | `ExecStatusType` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQmakeEmptyPGresult ( PGconn * conn , ExecStatusType status )
@@ -3253,9 +3423,9 @@ PQmakeEmptyPGresult возвращает вновь выделенный ини�
 
 Примечание: логика копирования errorMessage conn теперь является рудиментарной; ни один внутренний вызывающий абонент не использует его.  Однако такое поведение задокументировано для внешних вызывающих абонентов, поэтому лучше оставить его.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L18914):**
+**Форма вызова [`PQmakeEmptyPGresult`](../db.lm2#L22546):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
@@ -3273,8 +3443,10 @@ db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQmblen ( const char * s , int encoding )
@@ -3284,9 +3456,9 @@ extern int PQmblen ( const char * s , int encoding )
 
 Как pg_encoding_mblen().  Используйте это в вызывающих программах, которым нужна позиция динамически связанной библиотеки libpq в отношении кодировок, даже если это означает различное поведение при разных запусках исполняемого файла.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQmblen`](../db.lm2#L18769):**
+**Форма вызова [`PQmblen`](../db.lm2#L22438):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
@@ -3304,8 +3476,10 @@ db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `s` | `const_char_ptr` | — |
 | `encoding` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQmblenBounded ( const char * s , int encoding )
@@ -3315,9 +3489,9 @@ extern int PQmblenBounded ( const char * s , int encoding )
 
 Как pg_encoding_mblen_bounded().  Используйте это в вызывающих программах, которым нужна позиция динамически связанной библиотеки libpq в отношении кодировок, даже если это означает различное поведение при разных запусках исполняемого файла.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQmblenBounded`](../db.lm2#L18776):**
+**Форма вызова [`PQmblenBounded`](../db.lm2#L22445):**
 
 ```lm2
 db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
@@ -3335,13 +3509,15 @@ db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQnfields ( const PGresult * res )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -3363,7 +3539,7 @@ for (i = 0; i < PQntuples(res); i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQnfields`](../db.lm2#L18346):**
+**Форма вызова [`PQnfields`](../db.lm2#L24324):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnfields(input_res)
@@ -3383,7 +3559,9 @@ db\sql\postgresql_libpq\PQnfields(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `@PGnotify`.
 
 ```c
 extern PGnotify * PQnotifies ( PGconn * conn )
@@ -3399,7 +3577,7 @@ PQnotifies возвращает structure PGnotify* последнего аси�
 
 Обратите внимание, что эта function не считывает новые данные из socket; поэтому обычно вызывающая сторона должна сначала вызвать PQconsumeInput().
 
-**Native result:** `PGnotify *`.
+**Нативный результат:** `PGnotify *`.
 
 **Фрагмент исходного примера:**
 
@@ -3421,7 +3599,7 @@ while ((notify = PQnotifies(conn)) != NULL)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова [`PQnotifies`](../db.lm2#L20147):**
+**Форма вызова [`PQnotifies`](../db.lm2#L24043):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnotifies(input_conn)
@@ -3439,7 +3617,9 @@ db\sql\postgresql_libpq\PQnotifies(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQnparams ( const PGresult * res )
@@ -3447,9 +3627,9 @@ extern int PQnparams ( const PGresult * res )
 
 PQnparams: возвращает количество входных parameter подготовленного оператора.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQnparams`](../db.lm2#L18352):**
+**Форма вызова [`PQnparams`](../db.lm2#L24330):**
 
 ```lm2
 db\sql\postgresql_libpq\PQnparams(input_res)
@@ -3467,13 +3647,15 @@ db\sql\postgresql_libpq\PQnparams(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQntuples ( const PGresult * res )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -3495,7 +3677,7 @@ PQclear(res);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQntuples`](../db.lm2#L18357):**
+**Форма вызова [`PQntuples`](../db.lm2#L24335):**
 
 ```lm2
 db\sql\postgresql_libpq\PQntuples(input_res)
@@ -3515,7 +3697,9 @@ db\sql\postgresql_libpq\PQntuples(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQoidStatus ( const PGresult * res )
@@ -3525,9 +3709,9 @@ extern char * PQoidStatus ( const PGresult * res )
 
 PQoidStatus — если последней командой был INSERT, вернуть string oid, если нет, вернуть "".
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQoidStatus`](../db.lm2#L18367):**
+**Форма вызова [`PQoidStatus`](../db.lm2#L24345):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoidStatus(input_res)
@@ -3545,7 +3729,9 @@ db\sql\postgresql_libpq\PQoidStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid PQoidValue ( const PGresult * res )
@@ -3555,9 +3741,9 @@ extern Oid PQoidValue ( const PGresult * res )
 
 PQoidValue — возможно, предпочтительная форма приведенного выше, которая просто возвращает type Oid.
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`PQoidValue`](../db.lm2#L18332):**
+**Форма вызова [`PQoidValue`](../db.lm2#L24310):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoidValue(input_res)
@@ -3575,15 +3761,17 @@ db\sql\postgresql_libpq\PQoidValue(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQoptions ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQoptions`](../db.lm2#L18290):**
+**Форма вызова [`PQoptions`](../db.lm2#L24268):**
 
 ```lm2
 db\sql\postgresql_libpq\PQoptions(input_conn)
@@ -3603,16 +3791,18 @@ db\sql\postgresql_libpq\PQoptions(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
-| `paramName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@const_PGconn` | — |
+| `paramName` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * PQparameterStatus ( const PGconn * conn , const char * paramName )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`PQparameterStatus`](../db.lm2#L18541):**
+**Форма вызова [`PQparameterStatus`](../db.lm2#L23522):**
 
 ```lm2
 db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
@@ -3632,8 +3822,10 @@ db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `param_num` | `int` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid PQparamtype ( const PGresult * res , int param_num )
@@ -3641,9 +3833,9 @@ extern Oid PQparamtype ( const PGresult * res , int param_num )
 
 PQparamtype: возвращает type Oid указанного parameter оператора.
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`PQparamtype`](../db.lm2#L18700):**
+**Форма вызова [`PQparamtype`](../db.lm2#L23644):**
 
 ```lm2
 db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
@@ -3661,15 +3853,17 @@ db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQpass ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQpass`](../db.lm2#L18295):**
+**Форма вызова [`PQpass`](../db.lm2#L24273):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpass(input_conn)
@@ -3689,7 +3883,9 @@ db\sql\postgresql_libpq\PQpass(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conninfo` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conninfo` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `PGPing`.
 
 ```c
 extern PGPing PQping ( const char * conninfo )
@@ -3699,9 +3895,9 @@ PQping
 
 проверить статус сервера, принимая parameter, идентичные PQconnectdb
 
-**Native result:** `PGPing`.
+**Нативный результат:** `PGPing`.
 
-**Форма вызова [`PQping`](../db.lm2#L18393):**
+**Форма вызова [`PQping`](../db.lm2#L22268):**
 
 ```lm2
 db\sql\postgresql_libpq\PQping(input_conninfo)
@@ -3719,9 +3915,11 @@ db\sql\postgresql_libpq\PQping(input_conninfo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `keywords` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `values` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
+| `keywords` | `const_char_ptr_const_ptr` | — |
+| `values` | `const_char_ptr_const_ptr` | — |
 | `expand_dbname` | `int` | — |
+
+**Тип результата LMX:** `PGPing`.
 
 ```c
 extern PGPing PQpingParams ( const char * const * keywords , const char * const * values , int expand_dbname )
@@ -3731,9 +3929,9 @@ PQpingParams
 
 проверить статус сервера, принимая parameter, идентичные PQconnectdbParams
 
-**Native result:** `PGPing`.
+**Нативный результат:** `PGPing`.
 
-**Форма вызова [`PQpingParams`](../db.lm2#L18804):**
+**Форма вызова [`PQpingParams`](../db.lm2#L22396):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_dbname)
@@ -3751,15 +3949,17 @@ db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_db
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `PGpipelineStatus`.
 
 ```c
 extern PGpipelineStatus PQpipelineStatus ( const PGconn * conn )
 ```
 
-**Native result:** `PGpipelineStatus`.
+**Нативный результат:** `PGpipelineStatus`.
 
-**Форма вызова [`PQpipelineStatus`](../db.lm2#L18202):**
+**Форма вызова [`PQpipelineStatus`](../db.lm2#L24180):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
@@ -3779,7 +3979,9 @@ db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQpipelineSync ( PGconn * conn )
@@ -3787,9 +3989,9 @@ extern int PQpipelineSync ( PGconn * conn )
 
 PQpipelineSync Отправьте сообщение синхронизации как часть конвейера и сбросьте его на сервер.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQpipelineSync`](../db.lm2#L20063):**
+**Форма вызова [`PQpipelineSync`](../db.lm2#L23959):**
 
 ```lm2
 db\sql\postgresql_libpq\PQpipelineSync(input_conn)
@@ -3807,15 +4009,17 @@ db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQport ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQport`](../db.lm2#L18300):**
+**Форма вызова [`PQport`](../db.lm2#L24278):**
 
 ```lm2
 db\sql\postgresql_libpq\PQport(input_conn)
@@ -3835,11 +4039,13 @@ db\sql\postgresql_libpq\PQport(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramTypes` | `@const_Oid` | — |
+
+**Тип результата LMX:** `@PGresult`.
 
 ```c
 extern PGresult * PQprepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -3851,9 +4057,9 @@ PQprepare Создает подготовленный оператор, отпр
 Если запрос был отправлен, возвращается новый PGresult (который может указывать либо на успех, либо на неудачу).
 Пользователь несет ответственность за освобождение PGresult с помощью PQclear() после завершения работы с ним.
 
-**Native result:** `PGresult *`.
+**Нативный результат:** `PGresult *`.
 
-**Форма вызова [`PQprepare`](../db.lm2#L19156):**
+**Форма вызова [`PQprepare`](../db.lm2#L22949):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -3871,9 +4077,9 @@ db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fout` | `@c.FILE` | Output stream. |
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `po` | `c.lmx_postgresql_postgresql_libpq_readonly_PQprintOpt_4beae41861` | — |
+| `fout` | `@FILE` | Output stream. |
+| `res` | `@const_PGresult` | — |
+| `po` | `@const_PQprintOpt` | — |
 
 ```c
 extern void PQprint ( FILE * fout , const PGresult * res , const PQprintOpt * po )
@@ -3889,9 +4095,9 @@ PQprintOpt — это typedef (structure), содержащая различны
 
 Вероятно, эту function когда-нибудь придется удалить, поскольку psql ее больше не использует. Однако неясно, в какой степени это используется внешними клиентами.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQprint`](../db.lm2#L18886):**
+**Форма вызова [`PQprint`](../db.lm2#L22518):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
@@ -3909,8 +4115,8 @@ db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `fout` | `@c.FILE` | Output stream. |
+| `res` | `@const_PGresult` | — |
+| `fout` | `@FILE` | Output stream. |
 | `PrintAttNames` | `int` | Выводить ли имена attributes. |
 | `TerseOutput` | `int` | Выводить ли вертикальные разделители. |
 | `colWidth` | `int` | Ширина column; 0 означает переменную ширину. |
@@ -3919,9 +4125,9 @@ db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
 extern void PQprintTuples ( const PGresult * res , FILE * fout , int PrintAttNames , int TerseOutput , int colWidth )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQprintTuples`](../db.lm2#L18558):**
+**Форма вызова [`PQprintTuples`](../db.lm2#L23730):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
@@ -3939,15 +4145,17 @@ db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQprotocolVersion ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQprotocolVersion`](../db.lm2#L18247):**
+**Форма вызова [`PQprotocolVersion`](../db.lm2#L24225):**
 
 ```lm2
 db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
@@ -3967,9 +4175,11 @@ db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `buffer` | `const_char_ptr` | — |
 | `nbytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQputCopyData ( PGconn * conn , const char * buffer , int nbytes )
@@ -3981,9 +4191,9 @@ PQputCopyData — отправка некоторых данных на серв
 
 . Возвращает 1 в случае успеха, 0, если данные не удалось отправить (возможно только в неблокирующем режиме), или -1, если возникает ошибка.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQputCopyData`](../db.lm2#L19428):**
+**Форма вызова [`PQputCopyData`](../db.lm2#L22964):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
@@ -4001,8 +4211,10 @@ db\sql\postgresql_libpq\PQputCopyData(input_conn input_buffer input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `errormsg` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `errormsg` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQputCopyEnd ( PGconn * conn , const char * errormsg )
@@ -4014,9 +4226,9 @@ PQputCopyEnd — отправить индикацию EOF на серверну
 
 Возвращает 1 в случае успеха или -1 в случае возникновения ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQputCopyEnd`](../db.lm2#L19257):**
+**Форма вызова [`PQputCopyEnd`](../db.lm2#L22723):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
@@ -4034,8 +4246,10 @@ db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `string` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `string` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQputline ( PGconn * conn , const char * string )
@@ -4045,9 +4259,9 @@ PQputline — отправляет string на сервер во время COPY
 
 Это устарело в первую очередь потому, что соглашение о возврате не позволяет вызывающей стороне определить разницу между серьезной ошибкой и сбоем отправки в неблочном режиме.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQputline`](../db.lm2#L19387):**
+**Форма вызова [`PQputline`](../db.lm2#L22853):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputline(input_conn input_string)
@@ -4065,9 +4279,11 @@ db\sql\postgresql_libpq\PQputline(input_conn input_string)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `buffer` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `buffer` | `const_char_ptr` | — |
 | `nbytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
@@ -4075,9 +4291,9 @@ extern int PQputnbytes ( PGconn * conn , const char * buffer , int nbytes )
 
 PQputnbytes — аналогично PQputline, но buffer не обязательно должен заканчиваться нулем. Возвращает 0, если OK, EOF , если нет.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQputnbytes`](../db.lm2#L19436):**
+**Форма вызова [`PQputnbytes`](../db.lm2#L22972):**
 
 ```lm2
 db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
@@ -4095,10 +4311,12 @@ db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PGEventProc` | — |
-| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PGEventProc` | — |
+| `name` | `const_char_ptr` | — |
 | `passThrough` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQregisterEventProc ( PGconn * conn , PGEventProc proc , const char * name , void * passThrough )
@@ -4117,9 +4335,9 @@ argument passThrough представляет собой pointer на прило
 
 В случае успеха function возвращает ненулевое значение.  Если function завершается неудачей, возвращается ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQregisterEventProc`](../db.lm2#L18999):**
+**Форма вызова [`PQregisterEventProc`](../db.lm2#L22631):**
 
 ```lm2
 db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
@@ -4137,15 +4355,17 @@ db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `newhandler` | `c.pgthreadlock_t` | — |
+| `newhandler` | `pgthreadlock_t` | — |
+
+**Тип результата LMX:** `pgthreadlock_t`.
 
 ```c
 extern pgthreadlock_t PQregisterThreadLock ( pgthreadlock_t newhandler )
 ```
 
-**Native result:** `pgthreadlock_t`.
+**Нативный результат:** `pgthreadlock_t`.
 
-**Форма вызова [`PQregisterThreadLock`](../db.lm2#L18463):**
+**Форма вызова [`PQregisterThreadLock`](../db.lm2#L23817):**
 
 ```lm2
 db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
@@ -4165,7 +4385,9 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQrequestCancel ( PGconn * conn )
@@ -4181,9 +4403,9 @@ PQrequestCancel: старая, не thread-safe function для запроса �
 
 Примечание: сообщения об ошибках будут обрезаны при текущем размере buffer сообщений об ошибках, поскольку мы не смеем пытаться расширить conn->errorMessage!
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQrequestCancel`](../db.lm2#L20069):**
+**Форма вызова [`PQrequestCancel`](../db.lm2#L23965):**
 
 ```lm2
 db\sql\postgresql_libpq\PQrequestCancel(input_conn)
@@ -4201,15 +4423,17 @@ db\sql\postgresql_libpq\PQrequestCancel(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `c.ExecStatusType` | — |
+| `status` | `ExecStatusType` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQresStatus ( ExecStatusType status )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQresStatus`](../db.lm2#L18125):**
+**Форма вызова [`PQresStatus`](../db.lm2#L21979):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresStatus(input_status)
@@ -4229,7 +4453,7 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQreset ( PGconn * conn )
@@ -4239,9 +4463,9 @@ extern void PQreset ( PGconn * conn )
 
 PQreset: сбрасывает соединение с серверной частью, закрыв существующее соединение и создав новое.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQreset`](../db.lm2#L20183):**
+**Форма вызова [`PQreset`](../db.lm2#L24079):**
 
 ```lm2
 db\sql\postgresql_libpq\PQreset(input_conn)
@@ -4259,7 +4483,9 @@ db\sql\postgresql_libpq\PQreset(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `PostgresPollingStatusType`.
 
 ```c
 extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
@@ -4267,9 +4493,9 @@ extern PostgresPollingStatusType PQresetPoll ( PGconn * conn )
 
 PQresetPoll: сбрасывает соединение с серверной частью, закрывает существующее соединение и создает новое.
 
-**Native result:** `PostgresPollingStatusType`.
+**Нативный результат:** `PostgresPollingStatusType`.
 
-**Форма вызова [`PQresetPoll`](../db.lm2#L20000):**
+**Форма вызова [`PQresetPoll`](../db.lm2#L23896):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresetPoll(input_conn)
@@ -4287,7 +4513,9 @@ db\sql\postgresql_libpq\PQresetPoll(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQresetStart ( PGconn * conn )
@@ -4298,9 +4526,9 @@ extern int PQresetStart ( PGconn * conn )
 PQresetStart:
 сбрасывает соединение с серверной частью, закрывает существующее соединение и устанавливает новое. Возвращает 1 в случае успеха, 0 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQresetStart`](../db.lm2#L20075):**
+**Форма вызова [`PQresetStart`](../db.lm2#L23971):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresetStart(input_conn)
@@ -4318,8 +4546,10 @@ db\sql\postgresql_libpq\PQresetStart(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `nBytes` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQresultAlloc ( PGresult * res , size_t nBytes )
@@ -4329,9 +4559,9 @@ pqResultAlloc — экспортированная процедура выдел
 
 Мы принудительно выровняем все такие выделения по максимальному значению, поскольку не знаем, может ли значение быть двоичным.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQresultAlloc`](../db.lm2#L19833):**
+**Форма вызова [`PQresultAlloc`](../db.lm2#L23466):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
@@ -4349,16 +4579,18 @@ db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
 | `fieldcode` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQresultErrorField ( const PGresult * res , int fieldcode )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultErrorField`](../db.lm2#L18688):**
+**Форма вызова [`PQresultErrorField`](../db.lm2#L23632):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
@@ -4378,15 +4610,17 @@ db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQresultErrorMessage ( const PGresult * res )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultErrorMessage`](../db.lm2#L18372):**
+**Форма вызова [`PQresultErrorMessage`](../db.lm2#L24350):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
@@ -4406,8 +4640,10 @@ db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `proc` | `c.PGEventProc` | — |
+| `result` | `@const_PGresult` | — |
+| `proc` | `PGEventProc` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc )
@@ -4417,9 +4653,9 @@ extern void * PQresultInstanceData ( const PGresult * result , PGEventProc proc 
 
 Получите "instance data", если таковой имеется, для этого события.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQresultInstanceData`](../db.lm2#L18604):**
+**Форма вызова [`PQresultInstanceData`](../db.lm2#L23535):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
@@ -4437,7 +4673,9 @@ db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 extern size_t PQresultMemorySize ( const PGresult * res )
@@ -4445,9 +4683,9 @@ extern size_t PQresultMemorySize ( const PGresult * res )
 
 PQresultMemorySize — возвращает общий объем пространства, выделенного для PGresult.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`PQresultMemorySize`](../db.lm2#L18382):**
+**Форма вызова [`PQresultMemorySize`](../db.lm2#L24360):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultMemorySize(input_res)
@@ -4465,9 +4703,11 @@ db\sql\postgresql_libpq\PQresultMemorySize(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `@c.PGresult` | — |
-| `proc` | `c.PGEventProc` | — |
+| `result` | `@PGresult` | — |
+| `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void * data )
@@ -4478,9 +4718,9 @@ extern int PQresultSetInstanceData ( PGresult * result , PGEventProc proc , void
 Установите "instance data" для события в PGresult.
 Возвращает ненулевое значение в случае успеха и ноль в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQresultSetInstanceData`](../db.lm2#L19784):**
+**Форма вызова [`PQresultSetInstanceData`](../db.lm2#L23417):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
@@ -4498,7 +4738,9 @@ db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_da
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
+| `res` | `@const_PGresult` | — |
+
+**Тип результата LMX:** `ExecStatusType`.
 
 ```c
 extern ExecStatusType PQresultStatus ( const PGresult * res )
@@ -4508,7 +4750,7 @@ function доступа для object PGresult
 
 ====== функции доступа для PGresult ========
 
-**Native result:** `ExecStatusType`.
+**Нативный результат:** `ExecStatusType`.
 
 **Фрагмент исходного примера:**
 
@@ -4530,7 +4772,7 @@ if (PQresultStatus(res) != PGRES_TUPLES_OK)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQresultStatus`](../db.lm2#L18322):**
+**Форма вызова [`PQresultStatus`](../db.lm2#L24300):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultStatus(input_res)
@@ -4548,17 +4790,19 @@ db\sql\postgresql_libpq\PQresultStatus(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.lmx_postgresql_postgresql_libpq_readonly_PGresult_fd89ac6de7` | — |
-| `verbosity` | `c.PGVerbosity` | — |
-| `show_context` | `c.PGContextVisibility` | — |
+| `res` | `@const_PGresult` | — |
+| `verbosity` | `PGVerbosity` | — |
+| `show_context` | `PGContextVisibility` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQresultVerboseErrorMessage ( const PGresult * res , PGVerbosity verbosity , PGContextVisibility show_context )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L18618):**
+**Форма вызова [`PQresultVerboseErrorMessage`](../db.lm2#L23549):**
 
 ```lm2
 db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity input_show_context)
@@ -4578,8 +4822,10 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendClosePortal ( PGconn * conn , const char * portal )
@@ -4589,7 +4835,7 @@ PQsendClosePortal Отправьте команду закрытия порта�
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendClosePortal`](../db.lm2#L19282):**
+**Форма вызова [`PQsendClosePortal`](../db.lm2#L22748):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
@@ -4607,8 +4853,10 @@ db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendClosePrepared ( PGconn * conn , const char * stmt )
@@ -4618,7 +4866,7 @@ PQsendClosePrepared Отправьте команду Close Statement, но не
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendClosePrepared`](../db.lm2#L19348):**
+**Форма вызова [`PQsendClosePrepared`](../db.lm2#L22814):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
@@ -4636,8 +4884,10 @@ db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `portal` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `portal` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendDescribePortal ( PGconn * conn , const char * portal )
@@ -4647,7 +4897,7 @@ PQsendDescribePortal Отправьте команду описания порт
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendDescribePortal`](../db.lm2#L19290):**
+**Форма вызова [`PQsendDescribePortal`](../db.lm2#L22756):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
@@ -4665,8 +4915,10 @@ db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmt` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmt` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendDescribePrepared ( PGconn * conn , const char * stmt )
@@ -4676,7 +4928,7 @@ PQsendDescribePrepared Отправьте команду описания опе
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendDescribePrepared`](../db.lm2#L19356):**
+**Форма вызова [`PQsendDescribePrepared`](../db.lm2#L22822):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
@@ -4694,7 +4946,9 @@ db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendFlushRequest ( PGconn * conn )
@@ -4702,9 +4956,9 @@ extern int PQsendFlushRequest ( PGconn * conn )
 
 PQsendFlushRequest Отправьте серверу запрос на очистку buffer. Полезно в режиме конвейера, когда точка синхронизации нежелательна.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsendFlushRequest`](../db.lm2#L20082):**
+**Форма вызова [`PQsendFlushRequest`](../db.lm2#L23978):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
@@ -4722,7 +4976,9 @@ db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendPipelineSync ( PGconn * conn )
@@ -4730,9 +4986,9 @@ extern int PQsendPipelineSync ( PGconn * conn )
 
 PQsendPipelineSync Отправка сообщения синхронизации как часть конвейера без сброса на сервер.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsendPipelineSync`](../db.lm2#L20088):**
+**Форма вызова [`PQsendPipelineSync`](../db.lm2#L23984):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
@@ -4750,11 +5006,13 @@ db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
+| `query` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
+| `paramTypes` | `@const_Oid` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendPrepare ( PGconn * conn , const char * stmtName , const char * query , int nParams , const Oid * paramTypes )
@@ -4764,7 +5022,7 @@ PQsendPrepare Отправьте сообщение синтаксическог
 
 **Результат:** 1 в случае успешной отправки 0 в случае ошибки (установлен conn->errorMessage)
 
-**Форма вызова [`PQsendPrepare`](../db.lm2#L19138):**
+**Форма вызова [`PQsendPrepare`](../db.lm2#L22931):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query input_nParams input_paramTypes)
@@ -4782,8 +5040,10 @@ db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `query` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `query` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendQuery ( PGconn * conn , const char * query )
@@ -4797,7 +5057,7 @@ PQsendQuery Отправьте запрос, но не ждите его зав�
 
 PQsendQueryContinue — это неэкспортируемая версия, которая ведет себя идентично, за исключением того, что она не сбрасывает conn->errorMessage.
 
-**Форма вызова [`PQsendQuery`](../db.lm2#L19323):**
+**Форма вызова [`PQsendQuery`](../db.lm2#L22789):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
@@ -4815,14 +5075,16 @@ db\sql\postgresql_libpq\PQsendQuery(input_conn input_query)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `command` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `command` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramTypes` | `c.lmx_postgresql_postgresql_libpq_readonly_Oid_7a296059db` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramTypes` | `@const_Oid` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParams , const Oid * paramTypes , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -4830,9 +5092,9 @@ extern int PQsendQueryParams ( PGconn * conn , const char * command , int nParam
 
 PQsendQueryParams Как и PQsendQuery, но использует расширенный протокол запросов, чтобы можно было передавать parameter.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsendQueryParams`](../db.lm2#L19205):**
+**Форма вызова [`PQsendQueryParams`](../db.lm2#L23044):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams input_paramTypes input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -4850,13 +5112,15 @@ db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `stmtName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `stmtName` | `const_char_ptr` | — |
 | `nParams` | `int` | — |
-| `paramValues` | `c.lmx_postgresql_postgresql_libpq_readonly_char_const_458db1cef8` | — |
-| `paramLengths` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
-| `paramFormats` | `c.lmx_postgresql_postgresql_libpq_readonly_int_1ad58123de` | — |
+| `paramValues` | `const_char_ptr_const_ptr` | — |
+| `paramLengths` | `const_int_ptr` | — |
+| `paramFormats` | `const_int_ptr` | — |
 | `resultFormat` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nParams , const char * const * paramValues , const int * paramLengths , const int * paramFormats , int resultFormat )
@@ -4864,9 +5128,9 @@ extern int PQsendQueryPrepared ( PGconn * conn , const char * stmtName , int nPa
 
 PQsendQueryPrepared Как и PQsendQuery, но выполняет заранее подготовленный оператор, используя расширенный протокол запроса, чтобы мы могли передавать parameter.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsendQueryPrepared`](../db.lm2#L19103):**
+**Форма вызова [`PQsendQueryPrepared`](../db.lm2#L22996):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nParams input_paramValues input_paramLengths input_paramFormats input_resultFormat)
@@ -4884,15 +5148,17 @@ db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nPar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQserverVersion ( const PGconn * conn )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQserverVersion`](../db.lm2#L18252):**
+**Форма вызова [`PQserverVersion`](../db.lm2#L24230):**
 
 ```lm2
 db\sql\postgresql_libpq\PQserverVersion(input_conn)
@@ -4912,15 +5178,15 @@ db\sql\postgresql_libpq\PQserverVersion(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `c.PQauthDataHook_type` | — |
+| `hook` | `PQauthDataHook_type` | — |
 
 ```c
 extern void PQsetAuthDataHook ( PQauthDataHook_type hook )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQsetAuthDataHook`](../db.lm2#L18134):**
+**Форма вызова [`PQsetAuthDataHook`](../db.lm2#L22138):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
@@ -4940,8 +5206,10 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `chunkSize` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
@@ -4949,9 +5217,9 @@ extern int PQsetChunkedRowsMode ( PGconn * conn , int chunkSize )
 
 Выбор режима обработки результатов по частям
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L19498):**
+**Форма вызова [`PQsetChunkedRowsMode`](../db.lm2#L23130):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
@@ -4969,16 +5237,18 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `encoding` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `encoding` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetClientEncoding ( PGconn * conn , const char * encoding )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetClientEncoding`](../db.lm2#L19245):**
+**Форма вызова [`PQsetClientEncoding`](../db.lm2#L22711):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
@@ -4998,8 +5268,10 @@ db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `show_context` | `c.PGContextVisibility` | — |
+| `conn` | `@PGconn` | — |
+| `show_context` | `PGContextVisibility` | — |
+
+**Тип результата LMX:** `PGContextVisibility`.
 
 ```c
 extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGContextVisibility show_context )
@@ -5007,9 +5279,9 @@ extern PGContextVisibility PQsetErrorContextVisibility ( PGconn * conn , PGConte
 
 Установите видимость CONTEXT для PQerrorMessage и PQresultErrorMessage.
 
-**Native result:** `PGContextVisibility`.
+**Нативный результат:** `PGContextVisibility`.
 
-**Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L18982):**
+**Форма вызова [`PQsetErrorContextVisibility`](../db.lm2#L22614):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
@@ -5027,8 +5299,10 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `verbosity` | `c.PGVerbosity` | — |
+| `conn` | `@PGconn` | — |
+| `verbosity` | `PGVerbosity` | — |
+
+**Тип результата LMX:** `PGVerbosity`.
 
 ```c
 extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
@@ -5036,9 +5310,9 @@ extern PGVerbosity PQsetErrorVerbosity ( PGconn * conn , PGVerbosity verbosity )
 
 Установите уровень детализации для PQerrorMessage и PQresultErrorMessage.
 
-**Native result:** `PGVerbosity`.
+**Нативный результат:** `PGVerbosity`.
 
-**Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L19027):**
+**Форма вызова [`PQsetErrorVerbosity`](../db.lm2#L22659):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
@@ -5056,9 +5330,11 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PGEventProc` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PGEventProc` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
@@ -5069,9 +5345,9 @@ extern int PQsetInstanceData ( PGconn * conn , PGEventProc proc , void * data )
 Установите "instance data" для события в PGconn.
 Возвращает ненулевое значение в случае успеха и ноль в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetInstanceData`](../db.lm2#L19014):**
+**Форма вызова [`PQsetInstanceData`](../db.lm2#L22646):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
@@ -5089,17 +5365,19 @@ db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PQnoticeProcessor` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PQnoticeProcessor` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `PQnoticeProcessor`.
 
 ```c
 extern PQnoticeProcessor PQsetNoticeProcessor ( PGconn * conn , PQnoticeProcessor proc , void * arg )
 ```
 
-**Native result:** `PQnoticeProcessor`.
+**Нативный результат:** `PQnoticeProcessor`.
 
-**Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L19041):**
+**Форма вызова [`PQsetNoticeProcessor`](../db.lm2#L22673):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
@@ -5119,9 +5397,11 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `proc` | `c.PQnoticeReceiver` | — |
+| `conn` | `@PGconn` | — |
+| `proc` | `PQnoticeReceiver` | — |
 | `arg` | `@` | — |
+
+**Тип результата LMX:** `PQnoticeReceiver`.
 
 ```c
 extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver proc , void * arg )
@@ -5129,9 +5409,9 @@ extern PQnoticeReceiver PQsetNoticeReceiver ( PGconn * conn , PQnoticeReceiver p
 
 Переопределить процедуры обработки уведомлений по умолчанию
 
-**Native result:** `PQnoticeReceiver`.
+**Нативный результат:** `PQnoticeReceiver`.
 
-**Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L19056):**
+**Форма вызова [`PQsetNoticeReceiver`](../db.lm2#L22688):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
@@ -5149,9 +5429,11 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `numAttributes` | `int` | — |
-| `attDescs` | `@c.PGresAttDesc` | — |
+| `attDescs` | `@PGresAttDesc` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetResultAttrs ( PGresult * res , int numAttributes , PGresAttDesc * attDescs )
@@ -5161,9 +5443,9 @@ PQsetResultAttrs
 
 Установите атрибуты для данного результата.  Эта function завершается с ошибкой, если в предоставленном результате уже содержатся атрибуты.  Вызов игнорируется, если numAttributes равен нулю или attDescs равен NULL.  Если function завершается неудачно, она возвращает ноль.  Если function завершается успешно, она возвращает ненулевое значение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetResultAttrs`](../db.lm2#L19820):**
+**Форма вызова [`PQsetResultAttrs`](../db.lm2#L23453):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
@@ -5181,15 +5463,15 @@ db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_att
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hook` | `c.PQsslKeyPassHook_OpenSSL_type` | — |
+| `hook` | `PQsslKeyPassHook_OpenSSL_type` | — |
 
 ```c
 extern void PQsetSSLKeyPassHook_OpenSSL ( PQsslKeyPassHook_OpenSSL_type hook )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L18143):**
+**Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../db.lm2#L22187):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
@@ -5209,7 +5491,9 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetSingleRowMode ( PGconn * conn )
@@ -5217,9 +5501,9 @@ extern int PQsetSingleRowMode ( PGconn * conn )
 
 Выбор режима построчной обработки
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetSingleRowMode`](../db.lm2#L20094):**
+**Форма вызова [`PQsetSingleRowMode`](../db.lm2#L23990):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
@@ -5237,7 +5521,7 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `flags` | `int` | — |
 
 ```c
@@ -5248,9 +5532,9 @@ extern void PQsetTraceFlags ( PGconn * conn , int flags )
 
 Установить flag для текущего сеанса трассировки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQsetTraceFlags`](../db.lm2#L19540):**
+**Форма вызова [`PQsetTraceFlags`](../db.lm2#L23172):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
@@ -5268,13 +5552,15 @@ db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pghost` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgport` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgoptions` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pgtty` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `dbName` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `login` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `pwd` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `pghost` | `const_char_ptr` | — |
+| `pgport` | `const_char_ptr` | — |
+| `pgoptions` | `const_char_ptr` | — |
+| `pgtty` | `const_char_ptr` | — |
+| `dbName` | `const_char_ptr` | — |
+| `login` | `const_char_ptr` | — |
+| `pwd` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@PGconn`.
 
 ```c
 extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const char * pgoptions , const char * pgtty , const char * dbName , const char * login , const char * pwd )
@@ -5289,9 +5575,9 @@ extern PGconn * PQsetdbLogin ( const char * pghost , const char * pgport , const
 если field состояния возвращаемого соединения — CONNECTION_BAD, то, скорее всего, будет полезен только errorMessage.
 ----------------
 
-**Native result:** `PGconn *`.
+**Нативный результат:** `PGconn *`.
 
-**Форма вызова [`PQsetdbLogin`](../db.lm2#L18453):**
+**Форма вызова [`PQsetdbLogin`](../db.lm2#L22328):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
@@ -5309,8 +5595,10 @@ db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `arg` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetnonblocking ( PGconn * conn , int arg )
@@ -5322,9 +5610,9 @@ PQsetnonblocking:
 устанавливает неблокируемое соединение с базой данных PGconn, если аргумент имеет значение true, или блокирует его, если аргумент имеет значение false. Это не защитит вас от PQexec(), вы будете в безопасности только при использовании неблокирующего API.
 Необходимо вызывать только при подключенном соединении с базой данных.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetnonblocking`](../db.lm2#L19486):**
+**Форма вызова [`PQsetnonblocking`](../db.lm2#L23118):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
@@ -5342,11 +5630,13 @@ db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `@c.PGresult` | — |
+| `res` | `@PGresult` | — |
 | `tup_num` | `int` | — |
 | `field_num` | `int` | — |
 | `value` | `@char` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * value , int len )
@@ -5354,9 +5644,9 @@ extern int PQsetvalue ( PGresult * res , int tup_num , int field_num , char * va
 
 Устанавливает значение для field кортежа. tup_num должен быть меньше или равен PQntuples(res). Если он равен, создается новый кортеж и добавляется к результату. Возвращает ненулевое значение в случае успеха и ноль в случае неудачи. (В случае сбоя мы сообщаем о конкретной проблеме через pqInternalNotice.)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsetvalue`](../db.lm2#L19805):**
+**Форма вызова [`PQsetvalue`](../db.lm2#L23438):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input_value input_len)
@@ -5374,7 +5664,9 @@ db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsocket ( const PGconn * conn )
@@ -5382,7 +5674,7 @@ extern int PQsocket ( const PGconn * conn )
 
 В Windows значения socket являются unsigned, а недопустимое значение socket (INVALID_SOCKET) — ~0, что при сравнении равно -1 (без предупреждения compiler). В идеале мы должны возвращать unsigned значение для PQsocket() в Windows, но это приведет к тому, что return value function будет отличаться от Unix, поэтому мы просто возвращаем -1 для недопустимых socket. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -5404,7 +5696,7 @@ FD_SET(sock, &input_mask);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и четыре команды NOTIFY TBL2 из второго клиента; дополнительный SQL-файл показывает вариант с rule.
 
-**Форма вызова [`PQsocket`](../db.lm2#L18260):**
+**Форма вызова [`PQsocket`](../db.lm2#L24238):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsocket(input_conn)
@@ -5425,7 +5717,9 @@ db\sql\postgresql_libpq\PQsocket(input_conn)
 | `sock` | `int` | — |
 | `forRead` | `int` | — |
 | `forWrite` | `int` | — |
-| `end_time` | `c.pg_usec_time_t` | — |
+| `end_time` | `pg_usec_time_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t end_time )
@@ -5439,9 +5733,9 @@ extern int PQsocketPoll ( int sock , int forRead , int forWrite , pg_usec_time_t
 timeout задается значением end_time, которое представляет собой число int64 микросекунд с начала эпохи Unix (то есть time_t, умноженное на 1 миллион).
 timeout бесконечен, если end_time равен -1.  timeout происходит немедленно (без блокировки), если end_time равен 0 (или действительно в любое время до этого момента).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsocketPoll`](../db.lm2#L18872):**
+**Форма вызова [`PQsocketPoll`](../db.lm2#L22504):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
@@ -5459,16 +5753,18 @@ db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `attribute_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `attribute_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * PQsslAttribute ( PGconn * conn , const char * attribute_name )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`PQsslAttribute`](../db.lm2#L19234):**
+**Форма вызова [`PQsslAttribute`](../db.lm2#L22700):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
@@ -5488,15 +5784,17 @@ db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `const_char_ptr_const_ptr`.
 
 ```c
 extern const char * const * PQsslAttributeNames ( PGconn * conn )
 ```
 
-**Native result:** `const char * const *`.
+**Нативный результат:** `const char * const *`.
 
-**Форма вызова [`PQsslAttributeNames`](../db.lm2#L20009):**
+**Форма вызова [`PQsslAttributeNames`](../db.lm2#L23905):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
@@ -5516,7 +5814,9 @@ db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int PQsslInUse ( PGconn * conn )
@@ -5524,9 +5824,9 @@ extern int PQsslInUse ( PGconn * conn )
 
 SSL информационные function
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`PQsslInUse`](../db.lm2#L20100):**
+**Форма вызова [`PQsslInUse`](../db.lm2#L23996):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslInUse(input_conn)
@@ -5544,16 +5844,18 @@ db\sql\postgresql_libpq\PQsslInUse(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `struct_name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `struct_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * PQsslStruct ( PGconn * conn , const char * struct_name )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`PQsslStruct`](../db.lm2#L19398):**
+**Форма вызова [`PQsslStruct`](../db.lm2#L22864):**
 
 ```lm2
 db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
@@ -5573,13 +5875,15 @@ db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `ConnStatusType`.
 
 ```c
 extern ConnStatusType PQstatus ( const PGconn * conn )
 ```
 
-**Native result:** `ConnStatusType`.
+**Нативный результат:** `ConnStatusType`.
 
 **Фрагмент исходного примера:**
 
@@ -5601,7 +5905,7 @@ res = PQexec(conn,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: PostgreSQL AND BSD-3-Clause (поддержка SHA1/SHA2/MD5/snprintf) AND ISC (inet_net_ntop/timingsafe_bcmp). Пример не запускался (NOT_RUN). Условия запуска: PostgreSQL и conninfo в argv либо переменных окружения PG*; по умолчанию dbname=postgres.
 
-**Форма вызова [`PQstatus`](../db.lm2#L18184):**
+**Форма вызова [`PQstatus`](../db.lm2#L24162):**
 
 ```lm2
 db\sql\postgresql_libpq\PQstatus(input_conn)
@@ -5621,8 +5925,8 @@ db\sql\postgresql_libpq\PQstatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `debug_port` | `@c.FILE` | — |
+| `conn` | `@PGconn` | — |
+| `debug_port` | `@FILE` | — |
 
 ```c
 extern void PQtrace ( PGconn * conn , FILE * debug_port )
@@ -5632,9 +5936,9 @@ extern void PQtrace ( PGconn * conn , FILE * debug_port )
 
 Включить трассировку
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQtrace`](../db.lm2#L19685):**
+**Форма вызова [`PQtrace`](../db.lm2#L23318):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
@@ -5652,15 +5956,17 @@ db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `PGTransactionStatusType`.
 
 ```c
 extern PGTransactionStatusType PQtransactionStatus ( const PGconn * conn )
 ```
 
-**Native result:** `PGTransactionStatusType`.
+**Нативный результат:** `PGTransactionStatusType`.
 
-**Форма вызова [`PQtransactionStatus`](../db.lm2#L18193):**
+**Форма вызова [`PQtransactionStatus`](../db.lm2#L24171):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
@@ -5680,7 +5986,9 @@ db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQtty ( const PGconn * conn )
@@ -5688,9 +5996,9 @@ extern char * PQtty ( const PGconn * conn )
 
 Больше ничего не делает, но function осталась для обратной совместимости API.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQtty`](../db.lm2#L18306):**
+**Форма вызова [`PQtty`](../db.lm2#L24284):**
 
 ```lm2
 db\sql\postgresql_libpq\PQtty(input_conn)
@@ -5708,8 +6016,10 @@ db\sql\postgresql_libpq\PQtty(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strtext` | `c.lmx_postgresql_postgresql_libpq_readonly_unsigned_char_44704e9f8f` | — |
+| `strtext` | `const_uchar_ptr` | — |
 | `retbuflen` | `@size_t` | — |
+
+**Тип результата LMX:** `@uchar`.
 
 ```c
 extern unsigned char * PQunescapeBytea ( const unsigned char * strtext , size_t * retbuflen )
@@ -5720,9 +6030,9 @@ PQunescapeBytea — преобразует строковое представл
 Производятся следующие преобразования:
 \\ == ASCII 92 == \ == byte, значение которого = ooo (ooo — восьмеричное число) == x (x — любой символ, не соответствующий указанным выше преобразованиям)
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`PQunescapeBytea`](../db.lm2#L18855):**
+**Форма вызова [`PQunescapeBytea`](../db.lm2#L22473):**
 
 ```lm2
 db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
@@ -5740,7 +6050,7 @@ db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 
 ```c
 extern void PQuntrace ( PGconn * conn )
@@ -5748,9 +6058,9 @@ extern void PQuntrace ( PGconn * conn )
 
 Отключить отслеживание
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`PQuntrace`](../db.lm2#L20189):**
+**Форма вызова [`PQuntrace`](../db.lm2#L24085):**
 
 ```lm2
 db\sql\postgresql_libpq\PQuntrace(input_conn)
@@ -5768,15 +6078,17 @@ db\sql\postgresql_libpq\PQuntrace(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `c.lmx_postgresql_postgresql_libpq_readonly_PGconn_37b906d448` | — |
+| `conn` | `@const_PGconn` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * PQuser ( const PGconn * conn )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`PQuser`](../db.lm2#L18311):**
+**Форма вызова [`PQuser`](../db.lm2#L24289):**
 
 ```lm2
 db\sql\postgresql_libpq\PQuser(input_conn)
@@ -5796,8 +6108,10 @@ db\sql\postgresql_libpq\PQuser(input_conn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_close ( PGconn * conn , int fd )
@@ -5807,9 +6121,9 @@ lo_close закрывает существующий большой object.
 
 возвращает 0 в случае успеха. Возвращает -1 в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_close`](../db.lm2#L19522):**
+**Форма вызова [`lo_close`](../db.lm2#L23142):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_close(input_conn input_fd)
@@ -5827,8 +6141,10 @@ db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid lo_creat ( PGconn * conn , int mode )
@@ -5838,9 +6154,9 @@ lo_creat создать новый большой object, режим игнор�
 
 возвращает oid созданного большого object или InvalidOid в случае сбоя
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_creat`](../db.lm2#L19552):**
+**Форма вызова [`lo_creat`](../db.lm2#L23184):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
@@ -5858,8 +6174,10 @@ db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid lo_create ( PGconn * conn , Oid lobjId )
@@ -5869,9 +6187,9 @@ lo_create создает новый большой object, если lobjId не 
 
 возвращает oid созданного большого object или InvalidOid в случае сбоя
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_create`](../db.lm2#L18927):**
+**Форма вызова [`lo_create`](../db.lm2#L22559):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
@@ -5889,9 +6207,11 @@ db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
@@ -5899,9 +6219,9 @@ extern int lo_export ( PGconn * conn , Oid lobjId , const char * filename )
 
 lo_export — экспортирует (инверсию) большой object. возвращает -1 в случае сбоя, 1, если OK
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_export`](../db.lm2#L18954):**
+**Форма вызова [`lo_export`](../db.lm2#L22586):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
@@ -5919,8 +6239,10 @@ db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `conn` | `@PGconn` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid lo_import ( PGconn * conn , const char * filename )
@@ -5930,9 +6252,9 @@ lo_import — импортирует файл как (инверсный) бол
 
 возвращает oid этого object в случае успеха, возвращает InvalidOid в случае неудачи
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_import`](../db.lm2#L19269):**
+**Форма вызова [`lo_import`](../db.lm2#L22735):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_import(input_conn input_filename)
@@ -5950,9 +6272,11 @@ db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `filename` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `filename` | `const_char_ptr` | — |
+| `lobjId` | `Oid` | — |
+
+**Тип результата LMX:** `Oid`.
 
 ```c
 extern Oid lo_import_with_oid ( PGconn * conn , const char * filename , Oid lobjId )
@@ -5962,9 +6286,9 @@ lo_import_with_oid — импортирует файл как (инверсны�
 
 возвращает oid этого object в случае успеха, возвращает InvalidOid в случае неудачи
 
-**Native result:** `Oid`.
+**Нативный результат:** `Oid`.
 
-**Форма вызова [`lo_import_with_oid`](../db.lm2#L19413):**
+**Форма вызова [`lo_import_with_oid`](../db.lm2#L22879):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjId)
@@ -5982,10 +6306,12 @@ db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `offset` | `int` | — |
 | `whence` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
@@ -5993,9 +6319,9 @@ extern int lo_lseek ( PGconn * conn , int fd , int offset , int whence )
 
 lo_lseek изменить текущее местоположение чтения или записи на большом object
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_lseek`](../db.lm2#L19618):**
+**Форма вызова [`lo_lseek`](../db.lm2#L23250):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
@@ -6013,10 +6339,12 @@ db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `offset` | `c.int64_t` | — |
+| `offset` | `int64_t` | — |
 | `whence` | `int` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence )
@@ -6024,9 +6352,9 @@ extern int64_t lo_lseek64 ( PGconn * conn , int fd , int64_t offset , int whence
 
 lo_lseek64 изменить текущее местоположение чтения или записи на большом object
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`lo_lseek64`](../db.lm2#L19584):**
+**Форма вызова [`lo_lseek64`](../db.lm2#L23233):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence)
@@ -6044,9 +6372,11 @@ db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_open ( PGconn * conn , Oid lobjId , int mode )
@@ -6058,9 +6388,9 @@ lo_open открывает существующий большой object.
 
 возвращает file descriptor для использования в последующих вызовах lo_*, в случае неудачи возвращает -1.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_open`](../db.lm2#L18969):**
+**Форма вызова [`lo_open`](../db.lm2#L22601):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
@@ -6078,10 +6408,12 @@ db\sql\postgresql_libpq\lo_open(input_conn input_lobjId input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `buf` | `@char` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_read ( PGconn * conn , int fd , char * buf , size_t len )
@@ -6092,9 +6424,9 @@ lo_read читает len byte большого object в buf
 возвращает количество прочитанных byte или -1 в случае ошибки.
 CALLER должен был выделить достаточно места для хранения возвращаемого результата
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_read`](../db.lm2#L19635):**
+**Форма вызова [`lo_read`](../db.lm2#L23267):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
@@ -6112,8 +6444,10 @@ db\sql\postgresql_libpq\lo_read(input_conn input_fd input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_tell ( PGconn * conn , int fd )
@@ -6121,9 +6455,9 @@ extern int lo_tell ( PGconn * conn , int fd )
 
 lo_tell возвращает текущее местоположение поиска большого object.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_tell`](../db.lm2#L19529):**
+**Форма вызова [`lo_tell`](../db.lm2#L23149):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
@@ -6141,8 +6475,10 @@ db\sql\postgresql_libpq\lo_tell(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 extern int64_t lo_tell64 ( PGconn * conn , int fd )
@@ -6150,9 +6486,9 @@ extern int64_t lo_tell64 ( PGconn * conn , int fd )
 
 lo_tell64 возвращает текущее местоположение поиска большого object.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`lo_tell64`](../db.lm2#L19510):**
+**Форма вызова [`lo_tell64`](../db.lm2#L23161):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
@@ -6170,9 +6506,11 @@ db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_truncate ( PGconn * conn , int fd , size_t len )
@@ -6182,9 +6520,9 @@ lo_truncate усекает существующий большой object до �
 
 возвращает 0 в случае успеха возвращает -1 в случае неудачи
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_truncate`](../db.lm2#L19673):**
+**Форма вызова [`lo_truncate`](../db.lm2#L23306):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
@@ -6202,9 +6540,11 @@ db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `len` | `c.int64_t` | — |
+| `len` | `int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_truncate64 ( PGconn * conn , int fd , int64_t len )
@@ -6214,9 +6554,9 @@ lo_truncate64 усекает существующий большой object до
 
 возвращает 0 в случае успеха возвращает -1 в случае неудачи
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_truncate64`](../db.lm2#L19567):**
+**Форма вызова [`lo_truncate64`](../db.lm2#L23216):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
@@ -6234,8 +6574,10 @@ db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
-| `lobjId` | `c.Oid` | — |
+| `conn` | `@PGconn` | — |
+| `lobjId` | `Oid` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_unlink ( PGconn * conn , Oid lobjId )
@@ -6243,9 +6585,9 @@ extern int lo_unlink ( PGconn * conn , Oid lobjId )
 
 lo_unlink удалить файл
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_unlink`](../db.lm2#L18939):**
+**Форма вызова [`lo_unlink`](../db.lm2#L22571):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
@@ -6263,10 +6605,12 @@ db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `conn` | `@c.PGconn` | — |
+| `conn` | `@PGconn` | — |
 | `fd` | `int` | — |
-| `buf` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int lo_write ( PGconn * conn , int fd , const char * buf , size_t len )
@@ -6276,9 +6620,9 @@ lo_write записать len byte buf в большой object fd
 
 возвращает количество записанных byte или -1 в случае ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lo_write`](../db.lm2#L19601):**
+**Форма вызова [`lo_write`](../db.lm2#L23201):**
 
 ```lm2
 db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
@@ -6296,7 +6640,9 @@ db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 extern int pg_char_to_encoding ( const char * name )
@@ -6308,9 +6654,9 @@ extern int pg_char_to_encoding ( const char * name )
 
 Возвращает кодировку ID или -1, если она не распознана.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pg_char_to_encoding`](../db.lm2#L18419):**
+**Форма вызова [`pg_char_to_encoding`](../db.lm2#L22294):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
@@ -6330,13 +6676,15 @@ db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 |---|---|---|
 | `encoding` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 extern const char * pg_encoding_to_char ( int encoding )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pg_encoding_to_char`](../db.lm2#L18502):**
+**Форма вызова [`pg_encoding_to_char`](../db.lm2#L22367):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
@@ -6358,13 +6706,15 @@ db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 |---|---|---|
 | `encoding` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int pg_valid_server_encoding_id ( int encoding )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L18493):**
+**Форма вызова [`pg_valid_server_encoding_id`](../db.lm2#L22358):**
 
 ```lm2
 db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)

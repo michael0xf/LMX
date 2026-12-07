@@ -4,6 +4,7 @@ C99Help_text_paths_utf8:
     []char: component "text_paths:utf8"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_paths_utf8.lmx"
     []char: methodGuide "help/text_paths_utf8.md#method-capi_53f1a42c1a9d876a"
     Brief:
@@ -42,7 +43,7 @@ C99Help_text_paths_utf8:
     ---
     Examples:
         usage:
-            c.utf8_int32_t: chr
+            text\utf8\utf8_int32_t: chr
             return: size_t
             run:
                 return: text\utf8codepointsize(chr)
@@ -55,10 +56,10 @@ C99Help_text_paths_utf8:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Calculate the three-byte UTF-8 width of Unicode U+20AC, the euro sign."
         behavior:
-            c.utf8_int32_t: chr
+            text\utf8\utf8_int32_t: chr
             return: int
             check:
-                c.utf8_int32_t: input00_00 chr
+                text\utf8\utf8_int32_t: input00_00 chr
                 size_t: actual00 C99Help_text_paths_utf8\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

@@ -10,10 +10,10 @@ Group: `document\json`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L59013) | Parse, build and serialize JSON with reference-counted values. |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60169) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L57967) | JSON parsing and construction use an owned tree of cJSON nodes. |
-| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L60135) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
+| Jansson | [Help](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L64734) | Parse, build and serialize JSON with reference-counted values. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66020) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| cJSON | [Help](../../docs/core_catalog/bindings/systems_cjson.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63618) | JSON parsing and construction use an owned tree of cJSON nodes. |
+| jsmn | [Help](../../docs/core_catalog/bindings/systems_jsmn.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L65966) | A small allocation-free JSON tokenizer whose tokens are offsets into the caller's original text. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -39,11 +39,11 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 | `value`, `input`, `text`, `len`, `buffer_length`, `require_null_terminated`, `return_parse_end`, `js` | JSON text and its length; return_parse_end receives the stopping position, and require_null_terminated requires string termination after JSON. Jsmn uses parser and a supplied tokens array of num_tokens entries. |
 | `flags`, `error`, `buffer`, `buflen`, `callback`, `data`, `path` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280)
+- [`document\json\NCJparse`](../../docs/core_catalog/bindings/document.lm2#L66053)
 
   Parse a string to NCjson
 
-  **Call shape [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L60280):**
+  **Call shape [`NCJparse`](../../docs/core_catalog/bindings/document.lm2#L66053):**
 
   ```lm2
   document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
@@ -55,11 +55,11 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c9bf49a1a6b15e60).
 
-- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443)
+- [`document\json\NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L66314)
 
   Parse a counted string to NCjson
 
-  **Call shape [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L60443):**
+  **Call shape [`NCJparsen`](../../docs/core_catalog/bindings/document.lm2#L66314):**
 
   ```lm2
   document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
@@ -71,11 +71,11 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_528ac750b599817b).
 
-- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L58186)
+- [`document\json\Parse`](../../docs/core_catalog/bindings/document.lm2#L63865)
 
   Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
-  **Call shape [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L58186):**
+  **Call shape [`cJSON_Parse`](../../docs/core_catalog/bindings/document.lm2#L63865):**
 
   ```lm2
   document\json\cjson\Parse(input_value)
@@ -87,9 +87,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c222152e596a3f84).
 
-- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474)
+- [`document\json\ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L64111)
 
-  **Call shape [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L58474):**
+  **Call shape [`cJSON_ParseWithLength`](../../docs/core_catalog/bindings/document.lm2#L64111):**
 
   ```lm2
   document\json\cjson\ParseWithLength(input_value input_buffer_length)
@@ -101,9 +101,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_38d234b288ea6b0c).
 
-- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490)
+- [`document\json\ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L64127)
 
-  **Call shape [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L58490):**
+  **Call shape [`cJSON_ParseWithLengthOpts`](../../docs/core_catalog/bindings/document.lm2#L64127):**
 
   ```lm2
   document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
@@ -115,11 +115,11 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_2f39b2e2b0a8865a).
 
-- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462)
+- [`document\json\ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L64087)
 
   If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a pointer to the error so will match cJSON_GetErrorPtr().
 
-  **Call shape [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L58462):**
+  **Call shape [`cJSON_ParseWithOpts`](../../docs/core_catalog/bindings/document.lm2#L64087):**
 
   ```lm2
   document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
@@ -131,11 +131,11 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_dd90774df991f74c).
 
-- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152)
+- [`document\json\jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L66003)
 
   Run JSON parser. It parses a JSON data string into and array of tokens, each describing a single JSON object.
 
-  **Call shape [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L60152):**
+  **Call shape [`jsmn_parse`](../../docs/core_catalog/bindings/document.lm2#L66003):**
 
   ```lm2
   document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
@@ -147,9 +147,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_jsmn.md#method-capi_b68087f984a35ebb).
 
-- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183)
+- [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005)
 
-  **Call shape [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L59183):**
+  **Call shape [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005):**
 
   ```lm2
   document\json\jansson\load_callback(input_callback input_data input_flags input_error)
@@ -161,9 +161,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_acbecc7c12490e3c).
 
-- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L59264)
+- [`document\json\load_file`](../../docs/core_catalog/bindings/document.lm2#L64947)
 
-  **Call shape [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L59264):**
+  **Call shape [`json_load_file`](../../docs/core_catalog/bindings/document.lm2#L64947):**
 
   ```lm2
   document\json\jansson\load_file(input_path input_flags input_error)
@@ -175,9 +175,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_36896f715ddbdb93).
 
-- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L59280)
+- [`document\json\loadb`](../../docs/core_catalog/bindings/document.lm2#L64963)
 
-  **Call shape [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L59280):**
+  **Call shape [`json_loadb`](../../docs/core_catalog/bindings/document.lm2#L64963):**
 
   ```lm2
   document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
@@ -189,9 +189,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_5bf3eaac1de535e5).
 
-- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L59430)
+- [`document\json\loadf`](../../docs/core_catalog/bindings/document.lm2#L65043)
 
-  **Call shape [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L59430):**
+  **Call shape [`json_loadf`](../../docs/core_catalog/bindings/document.lm2#L65043):**
 
   ```lm2
   document\json\jansson\loadf(input_input input_flags input_error)
@@ -203,9 +203,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e3b35f6ca70aec5d).
 
-- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416)
+- [`document\json\loadfd`](../../docs/core_catalog/bindings/document.lm2#L64989)
 
-  **Call shape [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L59416):**
+  **Call shape [`json_loadfd`](../../docs/core_catalog/bindings/document.lm2#L64989):**
 
   ```lm2
   document\json\jansson\loadfd(input_input input_flags input_error)
@@ -217,9 +217,9 @@ Jansson and cJSON build value trees. jsmn returns tokens containing offsets into
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_28c0cf96ce9ee470).
 
-- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L59251)
+- [`document\json\loads`](../../docs/core_catalog/bindings/document.lm2#L64934)
 
-  **Call shape [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L59251):**
+  **Call shape [`json_loads`](../../docs/core_catalog/bindings/document.lm2#L64934):**
 
   ```lm2
   document\json\jansson\loads(input_input input_flags input_error)
@@ -241,11 +241,11 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.jsmn_parser: parser
-        c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: js
-        c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: len
-        @c.jsmntok_t: tokens
-        c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
+        @document\json\jsmn\jsmn_parser: parser
+        const_char_ptr: js
+        const_size_t: len
+        @document\json\jsmn\jsmntok_t: tokens
+        const_uint: num_tokens
         return: int
         run:
             return: document\json\jsmn_parse(parser js len tokens num_tokens)
@@ -281,7 +281,7 @@ The check observes the result and output data:
 | Read tokens[2].start from the actual parsed token array. The value token points to the digit 1. | `5` |
 | Read tokens[2].end from the actual parsed token array. The value token points to the digit 1. | `6` |
 
-[LMX example](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L77) · [LMX test](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L148)
+[LMX example](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L78) · [LMX test](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L149)
 
 Test execution status: `NOT_RUN`.
 
@@ -298,11 +298,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `name`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `number`, `boolean`, `raw` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016)
+- [`document\json\cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63707)
 
   Sorts the members of the object into alphabetical order.
 
-  **Call shape [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L58016):**
+  **Call shape [`cJSONUtils_SortObject`](../../docs/core_catalog/bindings/document.lm2#L63707):**
 
   ```lm2
   document\json\cjson\cJSONUtils_SortObject(input_object)
@@ -314,9 +314,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fefb9b455083d88c).
 
-- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257)
+- [`document\json\AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63939)
 
-  **Call shape [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L58257):**
+  **Call shape [`cJSON_AddArrayToObject`](../../docs/core_catalog/bindings/document.lm2#L63939):**
 
   ```lm2
   document\json\cjson\AddArrayToObject(input_object input_name)
@@ -328,9 +328,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c928ad112b484a48).
 
-- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229)
+- [`document\json\AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63979)
 
-  **Call shape [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L58229):**
+  **Call shape [`cJSON_AddBoolToObject`](../../docs/core_catalog/bindings/document.lm2#L63979):**
 
   ```lm2
   document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
@@ -342,7 +342,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ae503c3f6aa00f53).
 
-- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263)
+- [`document\json\AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63945)
 
   **Upstream usage excerpt:**
 
@@ -364,7 +364,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L58263):**
+  **Call shape [`cJSON_AddFalseToObject`](../../docs/core_catalog/bindings/document.lm2#L63945):**
 
   ```lm2
   document\json\cjson\AddFalseToObject(input_object input_name)
@@ -376,9 +376,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_619bfe8fef63a269).
 
-- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632)
+- [`document\json\AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L64257)
 
-  **Call shape [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L58632):**
+  **Call shape [`cJSON_AddItemReferenceToObject`](../../docs/core_catalog/bindings/document.lm2#L64257):**
 
   ```lm2
   document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
@@ -390,7 +390,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ccb9c7b509eb5562).
 
-- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639)
+- [`document\json\AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L64264)
 
   **Upstream usage excerpt:**
 
@@ -412,7 +412,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L58639):**
+  **Call shape [`cJSON_AddItemToObject`](../../docs/core_catalog/bindings/document.lm2#L64264):**
 
   ```lm2
   document\json\cjson\AddItemToObject(input_object input_string input_item)
@@ -424,11 +424,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a7bba9352476a968).
 
-- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649)
+- [`document\json\AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L64274)
 
   Use this when string is definitely const (i.e. a literal, or as good as), and will definitely survive the cJSON object. WARNING: When this function was used, make sure to always check that (item->type & cJSON_StringIsConst) is zero before writing to `item->string`
 
-  **Call shape [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L58649):**
+  **Call shape [`cJSON_AddItemToObjectCS`](../../docs/core_catalog/bindings/document.lm2#L64274):**
 
   ```lm2
   document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
@@ -440,11 +440,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8f0b8b8e2e420729).
 
-- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271)
+- [`document\json\AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63953)
 
   Helper functions for creating and adding items to an object at the same time. They return the added item or NULL on failure.
 
-  **Call shape [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L58271):**
+  **Call shape [`cJSON_AddNullToObject`](../../docs/core_catalog/bindings/document.lm2#L63953):**
 
   ```lm2
   document\json\cjson\AddNullToObject(input_object input_name)
@@ -456,7 +456,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0b051d5f7a7d4b73).
 
-- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297)
+- [`document\json\AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L64036)
 
   **Upstream usage excerpt:**
 
@@ -478,7 +478,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L58297):**
+  **Call shape [`cJSON_AddNumberToObject`](../../docs/core_catalog/bindings/document.lm2#L64036):**
 
   ```lm2
   document\json\cjson\AddNumberToObject(input_object input_name input_number)
@@ -490,9 +490,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_baa5a20a052977bd).
 
-- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277)
+- [`document\json\AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63959)
 
-  **Call shape [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L58277):**
+  **Call shape [`cJSON_AddObjectToObject`](../../docs/core_catalog/bindings/document.lm2#L63959):**
 
   ```lm2
   document\json\cjson\AddObjectToObject(input_object input_name)
@@ -504,9 +504,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ad1fcafe6f903629).
 
-- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344)
+- [`document\json\AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63993)
 
-  **Call shape [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L58344):**
+  **Call shape [`cJSON_AddRawToObject`](../../docs/core_catalog/bindings/document.lm2#L63993):**
 
   ```lm2
   document\json\cjson\AddRawToObject(input_object input_name input_raw)
@@ -518,7 +518,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_2b2aade8d745c3fa).
 
-- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357)
+- [`document\json\AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L64006)
 
   **Upstream usage excerpt:**
 
@@ -540,7 +540,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L58357):**
+  **Call shape [`cJSON_AddStringToObject`](../../docs/core_catalog/bindings/document.lm2#L64006):**
 
   ```lm2
   document\json\cjson\AddStringToObject(input_object input_name input_string)
@@ -552,9 +552,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_123a39cfe586905a).
 
-- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283)
+- [`document\json\AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63965)
 
-  **Call shape [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L58283):**
+  **Call shape [`cJSON_AddTrueToObject`](../../docs/core_catalog/bindings/document.lm2#L63965):**
 
   ```lm2
   document\json\cjson\AddTrueToObject(input_object input_name)
@@ -566,7 +566,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_96b4a336b95e6828).
 
-- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785)
+- [`document\json\CreateObject`](../../docs/core_catalog/bindings/document.lm2#L64464)
 
   **Upstream usage excerpt:**
 
@@ -588,7 +588,7 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L58785):**
+  **Call shape [`cJSON_CreateObject`](../../docs/core_catalog/bindings/document.lm2#L64464):**
 
   ```lm2
   document\json\cjson\CreateObject()
@@ -600,11 +600,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_06f026ea9c0a7001).
 
-- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047)
+- [`document\json\CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L64556)
 
   Create an object/array that only references it's elements so they will not be freed by cJSON_Delete
 
-  **Call shape [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L58047):**
+  **Call shape [`cJSON_CreateObjectReference`](../../docs/core_catalog/bindings/document.lm2#L64556):**
 
   ```lm2
   document\json\cjson\CreateObjectReference(input_child)
@@ -616,9 +616,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_4572a5afe012f72c).
 
-- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600)
+- [`document\json\DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64225)
 
-  **Call shape [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58600):**
+  **Call shape [`cJSON_DeleteItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64225):**
 
   ```lm2
   document\json\cjson\DeleteItemFromObject(input_object input_string)
@@ -630,9 +630,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a81a6b560582431).
 
-- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584)
+- [`document\json\DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64209)
 
-  **Call shape [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L58584):**
+  **Call shape [`cJSON_DetachItemFromObject`](../../docs/core_catalog/bindings/document.lm2#L64209):**
 
   ```lm2
   document\json\cjson\DetachItemFromObject(input_object input_string)
@@ -644,9 +644,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b7e2e074353e57a1).
 
-- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104)
+- [`document\json\IsObject`](../../docs/core_catalog/bindings/document.lm2#L63783)
 
-  **Call shape [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L58104):**
+  **Call shape [`cJSON_IsObject`](../../docs/core_catalog/bindings/document.lm2#L63783):**
 
   ```lm2
   document\json\cjson\IsObject(input_item)
@@ -658,9 +658,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a563c3dcd6c9d40b).
 
-- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662)
+- [`document\json\ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L64287)
 
-  **Call shape [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L58662):**
+  **Call shape [`cJSON_ReplaceItemInObject`](../../docs/core_catalog/bindings/document.lm2#L64287):**
 
   ```lm2
   document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
@@ -672,11 +672,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b287c1ebacdd63b8).
 
-- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L59782)
+- [`document\json\object`](../../docs/core_catalog/bindings/document.lm2#L65517)
 
   construction, destruction, reference counting
 
-  **Call shape [`json_object`](../../docs/core_catalog/bindings/document.lm2#L59782):**
+  **Call shape [`json_object`](../../docs/core_catalog/bindings/document.lm2#L65517):**
 
   ```lm2
   document\json\jansson\object()
@@ -688,9 +688,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_df3b87cba35b0d34).
 
-- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L59536)
+- [`document\json\object_set`](../../docs/core_catalog/bindings/document.lm2#L65259)
 
-  **Call shape [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L59536):**
+  **Call shape [`json_object_set`](../../docs/core_catalog/bindings/document.lm2#L65259):**
 
   ```lm2
   document\json\jansson\object_set(input_object input_key input_value)
@@ -702,9 +702,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6926838d71aa1297).
 
-- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543)
+- [`document\json\object_set_new`](../../docs/core_catalog/bindings/document.lm2#L65266)
 
-  **Call shape [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L59543):**
+  **Call shape [`json_object_set_new`](../../docs/core_catalog/bindings/document.lm2#L65266):**
 
   ```lm2
   document\json\jansson\object_set_new(input_object input_key input_value)
@@ -716,9 +716,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a1600c98a4ec8a45).
 
-- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550)
+- [`document\json\object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65273)
 
-  **Call shape [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59550):**
+  **Call shape [`json_object_set_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65273):**
 
   ```lm2
   document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
@@ -730,9 +730,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9fa00a26348d6396).
 
-- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557)
+- [`document\json\object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65280)
 
-  **Call shape [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59557):**
+  **Call shape [`json_object_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65280):**
 
   ```lm2
   document\json\jansson\object_set_nocheck(input_object input_key input_value)
@@ -744,9 +744,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_db2cdf4417e59ae4).
 
-- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607)
+- [`document\json\object_setn`](../../docs/core_catalog/bindings/document.lm2#L65330)
 
-  **Call shape [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L59607):**
+  **Call shape [`json_object_setn`](../../docs/core_catalog/bindings/document.lm2#L65330):**
 
   ```lm2
   document\json\jansson\object_setn(input_object input_key input_key_len input_value)
@@ -758,9 +758,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_604d5b2e90993f06).
 
-- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615)
+- [`document\json\object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L65338)
 
-  **Call shape [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L59615):**
+  **Call shape [`json_object_setn_new`](../../docs/core_catalog/bindings/document.lm2#L65338):**
 
   ```lm2
   document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
@@ -772,9 +772,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0832371603b01bc9).
 
-- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623)
+- [`document\json\object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65346)
 
-  **Call shape [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59623):**
+  **Call shape [`json_object_setn_new_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65346):**
 
   ```lm2
   document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
@@ -786,9 +786,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7a445da625e4a061).
 
-- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631)
+- [`document\json\object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65354)
 
-  **Call shape [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59631):**
+  **Call shape [`json_object_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65354):**
 
   ```lm2
   document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
@@ -800,9 +800,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ed03800cc7758b22).
 
-- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L59888)
+- [`document\json\object_update`](../../docs/core_catalog/bindings/document.lm2#L65719)
 
-  **Call shape [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L59888):**
+  **Call shape [`json_object_update`](../../docs/core_catalog/bindings/document.lm2#L65719):**
 
   ```lm2
   document\json\jansson\object_update(input_object input_other)
@@ -814,9 +814,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8cf319e82df3b81f).
 
-- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894)
+- [`document\json\object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65725)
 
-  **Call shape [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L59894):**
+  **Call shape [`json_object_update_existing`](../../docs/core_catalog/bindings/document.lm2#L65725):**
 
   ```lm2
   document\json\jansson\object_update_existing(input_object input_other)
@@ -828,9 +828,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_96450ad155847e8d).
 
-- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900)
+- [`document\json\object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65731)
 
-  **Call shape [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L59900):**
+  **Call shape [`json_object_update_existing_new`](../../docs/core_catalog/bindings/document.lm2#L65731):**
 
   ```lm2
   document\json\jansson\object_update_existing_new(input_object input_other)
@@ -842,9 +842,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d53ae2f80899f516).
 
-- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906)
+- [`document\json\object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65737)
 
-  **Call shape [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L59906):**
+  **Call shape [`json_object_update_missing`](../../docs/core_catalog/bindings/document.lm2#L65737):**
 
   ```lm2
   document\json\jansson\object_update_missing(input_object input_other)
@@ -856,9 +856,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_12b42e93aae5309c).
 
-- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912)
+- [`document\json\object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65743)
 
-  **Call shape [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L59912):**
+  **Call shape [`json_object_update_missing_new`](../../docs/core_catalog/bindings/document.lm2#L65743):**
 
   ```lm2
   document\json\jansson\object_update_missing_new(input_object input_other)
@@ -870,9 +870,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f9b786af0ae451a1).
 
-- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918)
+- [`document\json\object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65749)
 
-  **Call shape [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L59918):**
+  **Call shape [`json_object_update_new`](../../docs/core_catalog/bindings/document.lm2#L65749):**
 
   ```lm2
   document\json\jansson\object_update_new(input_object input_other)
@@ -884,9 +884,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_246acb6a7ed3e814).
 
-- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924)
+- [`document\json\object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65755)
 
-  **Call shape [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L59924):**
+  **Call shape [`json_object_update_recursive`](../../docs/core_catalog/bindings/document.lm2#L65755):**
 
   ```lm2
   document\json\jansson\object_update_recursive(input_object input_other)
@@ -905,11 +905,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `value` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `iter`, `key`, `string`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440)
+- [`document\json\GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64065)
 
   Get item "string" from object. Case insensitive.
 
-  **Call shape [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58440):**
+  **Call shape [`cJSON_GetObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64065):**
 
   ```lm2
   document\json\cjson\GetObjectItem(input_object input_string)
@@ -921,9 +921,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_4fc6f4796a64735d).
 
-- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446)
+- [`document\json\GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64071)
 
-  **Call shape [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58446):**
+  **Call shape [`cJSON_GetObjectItemCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64071):**
 
   ```lm2
   document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
@@ -935,9 +935,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_d0b754680b26cd14).
 
-- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382)
+- [`document\json\HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64394)
 
-  **Call shape [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L58382):**
+  **Call shape [`cJSON_HasObjectItem`](../../docs/core_catalog/bindings/document.lm2#L64394):**
 
   ```lm2
   document\json\cjson\HasObjectItem(input_object input_string)
@@ -949,9 +949,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0c8915191b68c279).
 
-- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L59308)
+- [`document\json\object_get`](../../docs/core_catalog/bindings/document.lm2#L65055)
 
-  **Call shape [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L59308):**
+  **Call shape [`json_object_get`](../../docs/core_catalog/bindings/document.lm2#L65055):**
 
   ```lm2
   document\json\jansson\object_get(input_object input_key)
@@ -963,9 +963,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_afffdcd3a11c9e43).
 
-- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335)
+- [`document\json\object_getn`](../../docs/core_catalog/bindings/document.lm2#L65082)
 
-  **Call shape [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L59335):**
+  **Call shape [`json_object_getn`](../../docs/core_catalog/bindings/document.lm2#L65082):**
 
   ```lm2
   document\json\jansson\object_getn(input_object input_key input_key_len)
@@ -977,9 +977,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1642e37251124437).
 
-- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942)
+- [`document\json\object_iter`](../../docs/core_catalog/bindings/document.lm2#L65773)
 
-  **Call shape [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L59942):**
+  **Call shape [`json_object_iter`](../../docs/core_catalog/bindings/document.lm2#L65773):**
 
   ```lm2
   document\json\jansson\object_iter(input_object)
@@ -991,9 +991,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e72b38bd02231c31).
 
-- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505)
+- [`document\json\object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L65228)
 
-  **Call shape [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L59505):**
+  **Call shape [`json_object_iter_at`](../../docs/core_catalog/bindings/document.lm2#L65228):**
 
   ```lm2
   document\json\jansson\object_iter_at(input_object input_key)
@@ -1005,9 +1005,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a9f9ed56186d5497).
 
-- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798)
+- [`document\json\object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L65533)
 
-  **Call shape [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L59798):**
+  **Call shape [`json_object_iter_key`](../../docs/core_catalog/bindings/document.lm2#L65533):**
 
   ```lm2
   document\json\jansson\object_iter_key(input_iter)
@@ -1019,9 +1019,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_16bd40e6dde5530b).
 
-- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816)
+- [`document\json\object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L65551)
 
-  **Call shape [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L59816):**
+  **Call shape [`json_object_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L65551):**
 
   ```lm2
   document\json\jansson\object_iter_key_len(input_iter)
@@ -1033,9 +1033,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_194636187f291866).
 
-- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655)
+- [`document\json\object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L65390)
 
-  **Call shape [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L59655):**
+  **Call shape [`json_object_iter_next`](../../docs/core_catalog/bindings/document.lm2#L65390):**
 
   ```lm2
   document\json\jansson\object_iter_next(input_object input_iter)
@@ -1047,9 +1047,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_b18e5190b4f150a7).
 
-- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669)
+- [`document\json\object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L65404)
 
-  **Call shape [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L59669):**
+  **Call shape [`json_object_iter_set`](../../docs/core_catalog/bindings/document.lm2#L65404):**
 
   ```lm2
   document\json\jansson\object_iter_set(input_object input_iter input_value)
@@ -1061,9 +1061,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_bc4ba060d23de549).
 
-- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676)
+- [`document\json\object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L65411)
 
-  **Call shape [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L59676):**
+  **Call shape [`json_object_iter_set_new`](../../docs/core_catalog/bindings/document.lm2#L65411):**
 
   ```lm2
   document\json\jansson\object_iter_set_new(input_object input_iter input_value)
@@ -1075,9 +1075,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1ad545e32d6ba13e).
 
-- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807)
+- [`document\json\object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L65542)
 
-  **Call shape [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L59807):**
+  **Call shape [`json_object_iter_value`](../../docs/core_catalog/bindings/document.lm2#L65542):**
 
   ```lm2
   document\json\jansson\object_iter_value(input_iter)
@@ -1089,9 +1089,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a0e6b0b13694788d).
 
-- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032)
+- [`document\json\object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64742)
 
-  **Call shape [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L59032):**
+  **Call shape [`json_object_key_to_iter`](../../docs/core_catalog/bindings/document.lm2#L64742):**
 
   ```lm2
   document\json\jansson\object_key_to_iter(input_key)
@@ -1103,9 +1103,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_df16e3d0369d958f).
 
-- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L59094)
+- [`document\json\object_size`](../../docs/core_catalog/bindings/document.lm2#L65599)
 
-  **Call shape [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L59094):**
+  **Call shape [`json_object_size`](../../docs/core_catalog/bindings/document.lm2#L65599):**
 
   ```lm2
   document\json\jansson\object_size(input_object)
@@ -1124,11 +1124,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 | `object`, `newitem`, `target` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `string`, `key`, `key_len` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 
-- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150)
+- [`document\json\cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63829)
 
   Given a root object and a target object, construct a pointer from one to the other.
 
-  **Call shape [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L58150):**
+  **Call shape [`cJSONUtils_FindPointerFromObjectTo`](../../docs/core_catalog/bindings/document.lm2#L63829):**
 
   ```lm2
   document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
@@ -1140,9 +1140,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_49935e5612b8f5ae).
 
-- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021)
+- [`document\json\cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63712)
 
-  **Call shape [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58021):**
+  **Call shape [`cJSONUtils_SortObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63712):**
 
   ```lm2
   document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
@@ -1154,9 +1154,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_9981830564d954f0).
 
-- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606)
+- [`document\json\DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64231)
 
-  **Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58606):**
+  **Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64231):**
 
   ```lm2
   document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
@@ -1168,9 +1168,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0f9e66223f1bfa29).
 
-- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590)
+- [`document\json\DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64215)
 
-  **Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58590):**
+  **Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64215):**
 
   ```lm2
   document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
@@ -1182,9 +1182,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a7e695f9f8d08be0).
 
-- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669)
+- [`document\json\ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64294)
 
-  **Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58669):**
+  **Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64294):**
 
   ```lm2
   document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
@@ -1196,9 +1196,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_91544beecd21763f).
 
-- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933)
+- [`document\json\object_clear`](../../docs/core_catalog/bindings/document.lm2#L65764)
 
-  **Call shape [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L59933):**
+  **Call shape [`json_object_clear`](../../docs/core_catalog/bindings/document.lm2#L65764):**
 
   ```lm2
   document\json\jansson\object_clear(input_object)
@@ -1210,9 +1210,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_200ba5602528a847).
 
-- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L59494)
+- [`document\json\object_del`](../../docs/core_catalog/bindings/document.lm2#L65217)
 
-  **Call shape [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L59494):**
+  **Call shape [`json_object_del`](../../docs/core_catalog/bindings/document.lm2#L65217):**
 
   ```lm2
   document\json\jansson\object_del(input_object input_key)
@@ -1224,9 +1224,9 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_4da1123788a4be94).
 
-- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571)
+- [`document\json\object_deln`](../../docs/core_catalog/bindings/document.lm2#L65294)
 
-  **Call shape [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L59571):**
+  **Call shape [`json_object_deln`](../../docs/core_catalog/bindings/document.lm2#L65294):**
 
   ```lm2
   document\json\jansson\object_deln(input_object input_key input_key_len)
@@ -1238,11 +1238,11 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d9b3ba101d370768).
 
-- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971)
+- [`document\json\object_seed`](../../docs/core_catalog/bindings/document.lm2#L65802)
 
   getters, setters, manipulation
 
-  **Call shape [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L59971):**
+  **Call shape [`json_object_seed`](../../docs/core_catalog/bindings/document.lm2#L65802):**
 
   ```lm2
   document\json\jansson\object_seed(input_seed)
@@ -1265,11 +1265,11 @@ An array stores ordered values. An index selects an element and size counts elem
 | `index`, `which`, `count`, `ind` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `numbers`, `strings` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245)
+- [`document\json\cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L64022)
 
   Utility for generating patch array entries.
 
-  **Call shape [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L58245):**
+  **Call shape [`cJSONUtils_AddPatchToArray`](../../docs/core_catalog/bindings/document.lm2#L64022):**
 
   ```lm2
   document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
@@ -1281,11 +1281,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a07c7d30624aa936).
 
-- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813)
+- [`document\json\AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L64492)
 
   Append reference to item to the specified array/object. Use this when you want to add an existing cJSON to a new cJSON, but don't want to corrupt your existing cJSON.
 
-  **Call shape [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L58813):**
+  **Call shape [`cJSON_AddItemReferenceToArray`](../../docs/core_catalog/bindings/document.lm2#L64492):**
 
   ```lm2
   document\json\cjson\AddItemReferenceToArray(input_array input_item)
@@ -1297,7 +1297,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b4e1b120b313bb47).
 
-- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820)
+- [`document\json\AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L64499)
 
   Append item to the specified array/object.
 
@@ -1321,7 +1321,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L58820):**
+  **Call shape [`cJSON_AddItemToArray`](../../docs/core_catalog/bindings/document.lm2#L64499):**
 
   ```lm2
   document\json\cjson\AddItemToArray(input_array input_item)
@@ -1333,7 +1333,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ef79228db58cf768).
 
-- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769)
+- [`document\json\CreateArray`](../../docs/core_catalog/bindings/document.lm2#L64448)
 
   **Upstream usage excerpt:**
 
@@ -1355,7 +1355,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L58769):**
+  **Call shape [`cJSON_CreateArray`](../../docs/core_catalog/bindings/document.lm2#L64448):**
 
   ```lm2
   document\json\cjson\CreateArray()
@@ -1367,9 +1367,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_ddc3525e2fb4c934).
 
-- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041)
+- [`document\json\CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L64550)
 
-  **Call shape [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L58041):**
+  **Call shape [`cJSON_CreateArrayReference`](../../docs/core_catalog/bindings/document.lm2#L64550):**
 
   ```lm2
   document\json\cjson\CreateArrayReference(input_child)
@@ -1381,9 +1381,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_12d7a6c318ff6b47).
 
-- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514)
+- [`document\json\CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L64139)
 
-  **Call shape [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L58514):**
+  **Call shape [`cJSON_CreateDoubleArray`](../../docs/core_catalog/bindings/document.lm2#L64139):**
 
   ```lm2
   document\json\cjson\CreateDoubleArray(input_numbers input_count)
@@ -1395,9 +1395,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6de62591e40aaef6).
 
-- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526)
+- [`document\json\CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L64151)
 
-  **Call shape [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L58526):**
+  **Call shape [`cJSON_CreateFloatArray`](../../docs/core_catalog/bindings/document.lm2#L64151):**
 
   ```lm2
   document\json\cjson\CreateFloatArray(input_numbers input_count)
@@ -1409,7 +1409,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_73a73a8a11767810).
 
-- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540)
+- [`document\json\CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L64165)
 
   These utilities create an Array of count items. The parameter count cannot be greater than the number of elements in the number array, otherwise array access will be out of bounds.
 
@@ -1433,7 +1433,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L58540):**
+  **Call shape [`cJSON_CreateIntArray`](../../docs/core_catalog/bindings/document.lm2#L64165):**
 
   ```lm2
   document\json\cjson\CreateIntArray(input_numbers input_count)
@@ -1445,7 +1445,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_d868d9881e6c8bea).
 
-- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502)
+- [`document\json\CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L64099)
 
   **Upstream usage excerpt:**
 
@@ -1467,7 +1467,7 @@ An array stores ordered values. An index selects an element and size counts elem
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L58502):**
+  **Call shape [`cJSON_CreateStringArray`](../../docs/core_catalog/bindings/document.lm2#L64099):**
 
   ```lm2
   document\json\cjson\CreateStringArray(input_strings input_count)
@@ -1479,9 +1479,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a4825ad69241e2d).
 
-- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704)
+- [`document\json\DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64329)
 
-  **Call shape [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58704):**
+  **Call shape [`cJSON_DeleteItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64329):**
 
   ```lm2
   document\json\cjson\DeleteItemFromArray(input_array input_which)
@@ -1493,9 +1493,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_5516e9f341108c34).
 
-- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694)
+- [`document\json\DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64319)
 
-  **Call shape [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L58694):**
+  **Call shape [`cJSON_DetachItemFromArray`](../../docs/core_catalog/bindings/document.lm2#L64319):**
 
   ```lm2
   document\json\cjson\DetachItemFromArray(input_array input_which)
@@ -1507,11 +1507,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_96fd59068a047c58).
 
-- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553)
+- [`document\json\DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L64178)
 
   Remove/Detach items from Arrays/Objects.
 
-  **Call shape [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58553):**
+  **Call shape [`cJSON_DetachItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L64178):**
 
   ```lm2
   document\json\cjson\DetachItemViaPointer(input_parent input_item)
@@ -1523,11 +1523,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c0efa9342246610d).
 
-- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395)
+- [`document\json\GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L64407)
 
   Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
-  **Call shape [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L58395):**
+  **Call shape [`cJSON_GetArrayItem`](../../docs/core_catalog/bindings/document.lm2#L64407):**
 
   ```lm2
   document\json\cjson\GetArrayItem(input_array input_index)
@@ -1539,11 +1539,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7ab11c51415909db).
 
-- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032)
+- [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541)
 
   Returns the number of items in an array (or object).
 
-  **Call shape [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L58032):**
+  **Call shape [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541):**
 
   ```lm2
   document\json\cjson\GetArraySize(input_array)
@@ -1555,11 +1555,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7996a557560719f4).
 
-- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719)
+- [`document\json\InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64344)
 
   Update array items.
 
-  **Call shape [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58719):**
+  **Call shape [`cJSON_InsertItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64344):**
 
   ```lm2
   document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
@@ -1571,9 +1571,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0f91941d3da3dfc9).
 
-- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073)
+- [`document\json\IsArray`](../../docs/core_catalog/bindings/document.lm2#L63752)
 
-  **Call shape [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L58073):**
+  **Call shape [`cJSON_IsArray`](../../docs/core_catalog/bindings/document.lm2#L63752):**
 
   ```lm2
   document\json\cjson\IsArray(input_item)
@@ -1585,9 +1585,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_40f72071b318024b).
 
-- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726)
+- [`document\json\ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64351)
 
-  **Call shape [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L58726):**
+  **Call shape [`cJSON_ReplaceItemInArray`](../../docs/core_catalog/bindings/document.lm2#L64351):**
 
   ```lm2
   document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
@@ -1599,9 +1599,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e8fcbd1498ab55f2).
 
-- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330)
+- [`document\json\ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63889)
 
-  **Call shape [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L58330):**
+  **Call shape [`cJSON_ReplaceItemViaPointer`](../../docs/core_catalog/bindings/document.lm2#L63889):**
 
   ```lm2
   document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
@@ -1613,11 +1613,11 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e6ef052750e8a8e5).
 
-- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L59766)
+- [`document\json\array`](../../docs/core_catalog/bindings/document.lm2#L65501)
 
   array **
 
-  **Call shape [`json_array`](../../docs/core_catalog/bindings/document.lm2#L59766):**
+  **Call shape [`json_array`](../../docs/core_catalog/bindings/document.lm2#L65501):**
 
   ```lm2
   document\json\jansson\array()
@@ -1629,9 +1629,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_93fa6a62ecd0e15c).
 
-- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L59848)
+- [`document\json\array_append`](../../docs/core_catalog/bindings/document.lm2#L65679)
 
-  **Call shape [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L59848):**
+  **Call shape [`json_array_append`](../../docs/core_catalog/bindings/document.lm2#L65679):**
 
   ```lm2
   document\json\jansson\array_append(input_array input_value)
@@ -1643,9 +1643,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_869cd83e6124370b).
 
-- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854)
+- [`document\json\array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65685)
 
-  **Call shape [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L59854):**
+  **Call shape [`json_array_append_new`](../../docs/core_catalog/bindings/document.lm2#L65685):**
 
   ```lm2
   document\json\jansson\array_append_new(input_array input_value)
@@ -1657,9 +1657,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_dcde2798940ca59e).
 
-- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837)
+- [`document\json\array_clear`](../../docs/core_catalog/bindings/document.lm2#L65668)
 
-  **Call shape [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L59837):**
+  **Call shape [`json_array_clear`](../../docs/core_catalog/bindings/document.lm2#L65668):**
 
   ```lm2
   document\json\jansson\array_clear(input_array)
@@ -1671,9 +1671,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_aaee72289201d4b0).
 
-- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828)
+- [`document\json\array_extend`](../../docs/core_catalog/bindings/document.lm2#L65659)
 
-  **Call shape [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L59828):**
+  **Call shape [`json_array_extend`](../../docs/core_catalog/bindings/document.lm2#L65659):**
 
   ```lm2
   document\json\jansson\array_extend(input_array input_other)
@@ -1685,9 +1685,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3929a38ea37369b5).
 
-- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L59391)
+- [`document\json\array_get`](../../docs/core_catalog/bindings/document.lm2#L65154)
 
-  **Call shape [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L59391):**
+  **Call shape [`json_array_get`](../../docs/core_catalog/bindings/document.lm2#L65154):**
 
   ```lm2
   document\json\jansson\array_get(input_array input_index)
@@ -1699,9 +1699,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0fdd7fd9f7c002e2).
 
-- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720)
+- [`document\json\array_insert`](../../docs/core_catalog/bindings/document.lm2#L65455)
 
-  **Call shape [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L59720):**
+  **Call shape [`json_array_insert`](../../docs/core_catalog/bindings/document.lm2#L65455):**
 
   ```lm2
   document\json\jansson\array_insert(input_array input_ind input_value)
@@ -1713,9 +1713,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e746b9dd76031947).
 
-- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740)
+- [`document\json\array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L65475)
 
-  **Call shape [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L59740):**
+  **Call shape [`json_array_insert_new`](../../docs/core_catalog/bindings/document.lm2#L65475):**
 
   ```lm2
   document\json\jansson\array_insert_new(input_array input_index input_value)
@@ -1727,9 +1727,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_91fadc09aa8bb619).
 
-- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706)
+- [`document\json\array_remove`](../../docs/core_catalog/bindings/document.lm2#L65441)
 
-  **Call shape [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L59706):**
+  **Call shape [`json_array_remove`](../../docs/core_catalog/bindings/document.lm2#L65441):**
 
   ```lm2
   document\json\jansson\array_remove(input_array input_index)
@@ -1741,9 +1741,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d40ab37dd578ba11).
 
-- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L59727)
+- [`document\json\array_set`](../../docs/core_catalog/bindings/document.lm2#L65462)
 
-  **Call shape [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L59727):**
+  **Call shape [`json_array_set`](../../docs/core_catalog/bindings/document.lm2#L65462):**
 
   ```lm2
   document\json\jansson\array_set(input_array input_ind input_value)
@@ -1755,9 +1755,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_eb6cf46792a72f6e).
 
-- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747)
+- [`document\json\array_set_new`](../../docs/core_catalog/bindings/document.lm2#L65482)
 
-  **Call shape [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L59747):**
+  **Call shape [`json_array_set_new`](../../docs/core_catalog/bindings/document.lm2#L65482):**
 
   ```lm2
   document\json\jansson\array_set_new(input_array input_index input_value)
@@ -1769,9 +1769,9 @@ An array stores ordered values. An index selects an element and size counts elem
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_013046d98d4bfcf6).
 
-- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L59066)
+- [`document\json\array_size`](../../docs/core_catalog/bindings/document.lm2#L65571)
 
-  **Call shape [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L59066):**
+  **Call shape [`json_array_size`](../../docs/core_catalog/bindings/document.lm2#L65571):**
 
   ```lm2
   document\json\jansson\array_size(input_array)
@@ -1793,7 +1793,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+        @document\json\cjson\const_cJSON: array
         return: int
         run:
             return: document\json\GetArraySize(array)
@@ -1812,7 +1812,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.
 
@@ -1827,11 +1827,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 | `string`, `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `len`, `sort`, `integer`, `real`, `number`, `boolean`, `valuestring` | A scalar, source text or value array used to create JSON. In NCJ, sort denotes the JSON node kind. |
 
-- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412)
+- [`document\json\NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L66172)
 
   Append an atomic value to an array or dict object.
 
-  **Call shape [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L60412):**
+  **Call shape [`NCJaddstring`](../../docs/core_catalog/bindings/document.lm2#L66172):**
 
   ```lm2
   document\json\netcdf\NCJaddstring(input_json input_sort input_s)
@@ -1843,11 +1843,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e35390824b54e6ef).
 
-- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426)
+- [`document\json\NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L66186)
 
   Append string value to an array or dict object.
 
-  **Call shape [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L60426):**
+  **Call shape [`NCJappendstring`](../../docs/core_catalog/bindings/document.lm2#L66186):**
 
   ```lm2
   document\json\netcdf\NCJappendstring(input_object input_sort input_s)
@@ -1859,11 +1859,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7068552461a41a37).
 
-- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368)
+- [`document\json\NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L66113)
 
   Insert key-value pair into a dict object. key and value will be copied
 
-  **Call shape [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L60368):**
+  **Call shape [`NCJinsertstring`](../../docs/core_catalog/bindings/document.lm2#L66113):**
 
   ```lm2
   document\json\netcdf\NCJinsertstring(input_object input_key input_value)
@@ -1875,11 +1875,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9e6b722a66fac293).
 
-- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295)
+- [`document\json\NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L66068)
 
   Create new json object with given string content
 
-  **Call shape [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L60295):**
+  **Call shape [`NCJnewstring`](../../docs/core_catalog/bindings/document.lm2#L66068):**
 
   ```lm2
   document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
@@ -1891,11 +1891,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4839f8bbb92435c6).
 
-- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325)
+- [`document\json\NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L66098)
 
   Create new json object with given counted string content
 
-  **Call shape [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L60325):**
+  **Call shape [`NCJnewstringn`](../../docs/core_catalog/bindings/document.lm2#L66098):**
 
   ```lm2
   document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
@@ -1907,9 +1907,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7f3f63a2957bff6d).
 
-- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975)
+- [`document\json\CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63656)
 
-  **Call shape [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L57975):**
+  **Call shape [`cJSON_CreateBool`](../../docs/core_catalog/bindings/document.lm2#L63656):**
 
   ```lm2
   document\json\cjson\CreateBool(input_boolean)
@@ -1921,9 +1921,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0ec1f23e77ce61c8).
 
-- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774)
+- [`document\json\CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L64453)
 
-  **Call shape [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L58774):**
+  **Call shape [`cJSON_CreateFalse`](../../docs/core_catalog/bindings/document.lm2#L64453):**
 
   ```lm2
   document\json\cjson\CreateFalse()
@@ -1935,11 +1935,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8d882cbd2e36b344).
 
-- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780)
+- [`document\json\CreateNull`](../../docs/core_catalog/bindings/document.lm2#L64459)
 
   These calls create a cJSON item of the appropriate type.
 
-  **Call shape [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L58780):**
+  **Call shape [`cJSON_CreateNull`](../../docs/core_catalog/bindings/document.lm2#L64459):**
 
   ```lm2
   document\json\cjson\CreateNull()
@@ -1951,9 +1951,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_55eb6cb3082f6b16).
 
-- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196)
+- [`document\json\CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63875)
 
-  **Call shape [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L58196):**
+  **Call shape [`cJSON_CreateNumber`](../../docs/core_catalog/bindings/document.lm2#L63875):**
 
   ```lm2
   document\json\cjson\CreateNumber(input_num)
@@ -1965,7 +1965,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_72fec9bea70cfa89).
 
-- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170)
+- [`document\json\CreateString`](../../docs/core_catalog/bindings/document.lm2#L63849)
 
   **Upstream usage excerpt:**
 
@@ -1987,7 +1987,7 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L58170):**
+  **Call shape [`cJSON_CreateString`](../../docs/core_catalog/bindings/document.lm2#L63849):**
 
   ```lm2
   document\json\cjson\CreateString(input_string)
@@ -1999,11 +1999,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0896bc4d15671f96).
 
-- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176)
+- [`document\json\CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63855)
 
   Create a string where valuestring references a string so it will not be freed by cJSON_Delete
 
-  **Call shape [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L58176):**
+  **Call shape [`cJSON_CreateStringReference`](../../docs/core_catalog/bindings/document.lm2#L63855):**
 
   ```lm2
   document\json\cjson\CreateStringReference(input_string)
@@ -2015,9 +2015,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_572f2d4478e81705).
 
-- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790)
+- [`document\json\CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L64469)
 
-  **Call shape [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L58790):**
+  **Call shape [`cJSON_CreateTrue`](../../docs/core_catalog/bindings/document.lm2#L64469):**
 
   ```lm2
   document\json\cjson\CreateTrue()
@@ -2029,9 +2029,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c22f956b8c477581).
 
-- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128)
+- [`document\json\GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63807)
 
-  **Call shape [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L58128):**
+  **Call shape [`cJSON_GetNumberValue`](../../docs/core_catalog/bindings/document.lm2#L63807):**
 
   ```lm2
   document\json\cjson\GetNumberValue(input_item)
@@ -2043,11 +2043,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_298964f847a81abd).
 
-- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138)
+- [`document\json\GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63817)
 
   Check item type and return its value
 
-  **Call shape [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L58138):**
+  **Call shape [`cJSON_GetStringValue`](../../docs/core_catalog/bindings/document.lm2#L63817):**
 
   ```lm2
   document\json\cjson\GetStringValue(input_item)
@@ -2059,9 +2059,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_262fa54ff6113e0d).
 
-- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078)
+- [`document\json\IsBool`](../../docs/core_catalog/bindings/document.lm2#L63757)
 
-  **Call shape [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L58078):**
+  **Call shape [`cJSON_IsBool`](../../docs/core_catalog/bindings/document.lm2#L63757):**
 
   ```lm2
   document\json\cjson\IsBool(input_item)
@@ -2073,9 +2073,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6a0ddea37a20d74e).
 
-- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083)
+- [`document\json\IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63762)
 
-  **Call shape [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L58083):**
+  **Call shape [`cJSON_IsFalse`](../../docs/core_catalog/bindings/document.lm2#L63762):**
 
   ```lm2
   document\json\cjson\IsFalse(input_item)
@@ -2087,11 +2087,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c571cb2e33aa3ded).
 
-- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089)
+- [`document\json\IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63768)
 
   These functions check the type of an item
 
-  **Call shape [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L58089):**
+  **Call shape [`cJSON_IsInvalid`](../../docs/core_catalog/bindings/document.lm2#L63768):**
 
   ```lm2
   document\json\cjson\IsInvalid(input_item)
@@ -2103,9 +2103,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f6edb7b8f71c3b58).
 
-- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094)
+- [`document\json\IsNull`](../../docs/core_catalog/bindings/document.lm2#L63773)
 
-  **Call shape [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L58094):**
+  **Call shape [`cJSON_IsNull`](../../docs/core_catalog/bindings/document.lm2#L63773):**
 
   ```lm2
   document\json\cjson\IsNull(input_item)
@@ -2117,9 +2117,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_947bbfc53ed53b1c).
 
-- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099)
+- [`document\json\IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63778)
 
-  **Call shape [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L58099):**
+  **Call shape [`cJSON_IsNumber`](../../docs/core_catalog/bindings/document.lm2#L63778):**
 
   ```lm2
   document\json\cjson\IsNumber(input_item)
@@ -2131,9 +2131,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b9de74b4c3d2ce70).
 
-- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109)
+- [`document\json\IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63788)
 
-  **Call shape [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L58109):**
+  **Call shape [`cJSON_IsRaw`](../../docs/core_catalog/bindings/document.lm2#L63788):**
 
   ```lm2
   document\json\cjson\IsRaw(input_item)
@@ -2145,9 +2145,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_3c12740fda6d7661).
 
-- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L58114)
+- [`document\json\IsString`](../../docs/core_catalog/bindings/document.lm2#L63793)
 
-  **Call shape [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L58114):**
+  **Call shape [`cJSON_IsString`](../../docs/core_catalog/bindings/document.lm2#L63793):**
 
   ```lm2
   document\json\cjson\IsString(input_item)
@@ -2159,9 +2159,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_cfea6d78c22a84c5).
 
-- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119)
+- [`document\json\IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63798)
 
-  **Call shape [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L58119):**
+  **Call shape [`cJSON_IsTrue`](../../docs/core_catalog/bindings/document.lm2#L63798):**
 
   ```lm2
   document\json\cjson\IsTrue(input_item)
@@ -2173,11 +2173,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_451fad2f91a06a8f).
 
-- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682)
+- [`document\json\SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L64307)
 
   helper for the cJSON_SetNumberValue macro
 
-  **Call shape [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L58682):**
+  **Call shape [`cJSON_SetNumberHelper`](../../docs/core_catalog/bindings/document.lm2#L64307):**
 
   ```lm2
   document\json\cjson\SetNumberHelper(input_object input_number)
@@ -2189,11 +2189,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_64fd9ff7160b37f2).
 
-- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618)
+- [`document\json\SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L64243)
 
   Change the valuestring of a cJSON_String object, only takes effect when type of object is cJSON_String
 
-  **Call shape [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L58618):**
+  **Call shape [`cJSON_SetValuestring`](../../docs/core_catalog/bindings/document.lm2#L64243):**
 
   ```lm2
   document\json\cjson\SetValuestring(input_object input_valuestring)
@@ -2205,9 +2205,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_e0fcbbfe16a474bd).
 
-- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L59771)
+- [`document\json\false`](../../docs/core_catalog/bindings/document.lm2#L65506)
 
-  **Call shape [`json_false`](../../docs/core_catalog/bindings/document.lm2#L59771):**
+  **Call shape [`json_false`](../../docs/core_catalog/bindings/document.lm2#L65506):**
 
   ```lm2
   document\json\jansson\false()
@@ -2219,11 +2219,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e8a81c1c0eb2c33b).
 
-- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L59022)
+- [`document\json\integer`](../../docs/core_catalog/bindings/document.lm2#L64862)
 
   integer **
 
-  **Call shape [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L59022):**
+  **Call shape [`json_integer`](../../docs/core_catalog/bindings/document.lm2#L64862):**
 
   ```lm2
   document\json\jansson\integer(input_value)
@@ -2235,9 +2235,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a7cffc64e44397ab).
 
-- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482)
+- [`document\json\integer_set`](../../docs/core_catalog/bindings/document.lm2#L65378)
 
-  **Call shape [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L59482):**
+  **Call shape [`json_integer_set`](../../docs/core_catalog/bindings/document.lm2#L65378):**
 
   ```lm2
   document\json\jansson\integer_set(input_integer input_value)
@@ -2249,9 +2249,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3f0516e89a24bbe6).
 
-- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075)
+- [`document\json\integer_value`](../../docs/core_catalog/bindings/document.lm2#L65580)
 
-  **Call shape [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L59075):**
+  **Call shape [`json_integer_value`](../../docs/core_catalog/bindings/document.lm2#L65580):**
 
   ```lm2
   document\json\jansson\integer_value(input_integer)
@@ -2263,9 +2263,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a25c15bc972eb10a).
 
-- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L59776)
+- [`document\json\null`](../../docs/core_catalog/bindings/document.lm2#L65511)
 
-  **Call shape [`json_null`](../../docs/core_catalog/bindings/document.lm2#L59776):**
+  **Call shape [`json_null`](../../docs/core_catalog/bindings/document.lm2#L65511):**
 
   ```lm2
   document\json\jansson\null()
@@ -2277,11 +2277,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d45d771b27ee3a11).
 
-- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L59085)
+- [`document\json\number_value`](../../docs/core_catalog/bindings/document.lm2#L65590)
 
   number **
 
-  **Call shape [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L59085):**
+  **Call shape [`json_number_value`](../../docs/core_catalog/bindings/document.lm2#L65590):**
 
   ```lm2
   document\json\jansson\number_value(input_json)
@@ -2293,11 +2293,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_d3554a9c0c990f82).
 
-- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L59153)
+- [`document\json\real`](../../docs/core_catalog/bindings/document.lm2#L64787)
 
   real **
 
-  **Call shape [`json_real`](../../docs/core_catalog/bindings/document.lm2#L59153):**
+  **Call shape [`json_real`](../../docs/core_catalog/bindings/document.lm2#L64787):**
 
   ```lm2
   document\json\jansson\real(input_value)
@@ -2309,9 +2309,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e4e86c2173006d3f).
 
-- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L59643)
+- [`document\json\real_set`](../../docs/core_catalog/bindings/document.lm2#L65366)
 
-  **Call shape [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L59643):**
+  **Call shape [`json_real_set`](../../docs/core_catalog/bindings/document.lm2#L65366):**
 
   ```lm2
   document\json\jansson\real_set(input_real input_value)
@@ -2323,9 +2323,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9c55e11a69a4709e).
 
-- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L59103)
+- [`document\json\real_value`](../../docs/core_catalog/bindings/document.lm2#L65608)
 
-  **Call shape [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L59103):**
+  **Call shape [`json_real_value`](../../docs/core_catalog/bindings/document.lm2#L65608):**
 
   ```lm2
   document\json\jansson\real_value(input_real)
@@ -2337,9 +2337,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ddeb70d6e46238df).
 
-- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L59041)
+- [`document\json\string`](../../docs/core_catalog/bindings/document.lm2#L64751)
 
-  **Call shape [`json_string`](../../docs/core_catalog/bindings/document.lm2#L59041):**
+  **Call shape [`json_string`](../../docs/core_catalog/bindings/document.lm2#L64751):**
 
   ```lm2
   document\json\jansson\string(input_value)
@@ -2351,9 +2351,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a7e78d2668b00673).
 
-- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L59121)
+- [`document\json\string_length`](../../docs/core_catalog/bindings/document.lm2#L65626)
 
-  **Call shape [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L59121):**
+  **Call shape [`json_string_length`](../../docs/core_catalog/bindings/document.lm2#L65626):**
 
   ```lm2
   document\json\jansson\string_length(input_string)
@@ -2365,9 +2365,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_096d9072c0f40e04).
 
-- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046)
+- [`document\json\string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64756)
 
-  **Call shape [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59046):**
+  **Call shape [`json_string_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64756):**
 
   ```lm2
   document\json\jansson\string_nocheck(input_value)
@@ -2379,9 +2379,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8731e3f85109456f).
 
-- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L59516)
+- [`document\json\string_set`](../../docs/core_catalog/bindings/document.lm2#L65239)
 
-  **Call shape [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L59516):**
+  **Call shape [`json_string_set`](../../docs/core_catalog/bindings/document.lm2#L65239):**
 
   ```lm2
   document\json\jansson\string_set(input_string input_value)
@@ -2393,9 +2393,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_674aba17385188a5).
 
-- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522)
+- [`document\json\string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65245)
 
-  **Call shape [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59522):**
+  **Call shape [`json_string_set_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65245):**
 
   ```lm2
   document\json\jansson\string_set_nocheck(input_string input_value)
@@ -2407,9 +2407,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e93ebcd9c60f22c9).
 
-- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584)
+- [`document\json\string_setn`](../../docs/core_catalog/bindings/document.lm2#L65307)
 
-  **Call shape [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L59584):**
+  **Call shape [`json_string_setn`](../../docs/core_catalog/bindings/document.lm2#L65307):**
 
   ```lm2
   document\json\jansson\string_setn(input_string input_value input_len)
@@ -2421,9 +2421,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_dfce0d50b6d9b57d).
 
-- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591)
+- [`document\json\string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65314)
 
-  **Call shape [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59591):**
+  **Call shape [`json_string_setn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L65314):**
 
   ```lm2
   document\json\jansson\string_setn_nocheck(input_string input_value input_len)
@@ -2435,9 +2435,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8d5ae43ddf530b53).
 
-- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L59112)
+- [`document\json\string_value`](../../docs/core_catalog/bindings/document.lm2#L65617)
 
-  **Call shape [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L59112):**
+  **Call shape [`json_string_value`](../../docs/core_catalog/bindings/document.lm2#L65617):**
 
   ```lm2
   document\json\jansson\string_value(input_string)
@@ -2449,9 +2449,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_109b988686584608).
 
-- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L59231)
+- [`document\json\stringn`](../../docs/core_catalog/bindings/document.lm2#L64914)
 
-  **Call shape [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L59231):**
+  **Call shape [`json_stringn`](../../docs/core_catalog/bindings/document.lm2#L64914):**
 
   ```lm2
   document\json\jansson\stringn(input_value input_len)
@@ -2463,9 +2463,9 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_a64763c3bd53caa7).
 
-- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237)
+- [`document\json\stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64920)
 
-  **Call shape [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L59237):**
+  **Call shape [`json_stringn_nocheck`](../../docs/core_catalog/bindings/document.lm2#L64920):**
 
   ```lm2
   document\json\jansson\stringn_nocheck(input_value input_len)
@@ -2477,11 +2477,11 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_0a007480efc1010f).
 
-- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L59788)
+- [`document\json\true`](../../docs/core_catalog/bindings/document.lm2#L65523)
 
   simple values **
 
-  **Call shape [`json_true`](../../docs/core_catalog/bindings/document.lm2#L59788):**
+  **Call shape [`json_true`](../../docs/core_catalog/bindings/document.lm2#L65523):**
 
   ```lm2
   document\json\jansson\true()
@@ -2504,11 +2504,11 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 | `key` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `flags`, `fmt`, `buffer`, `output`, `length`, `prebuffer`, `format`, `callback` | Parse/output mode, diagnostic error and a text buffer or callback. A Jansson callback receives user data; output/textp receives allocated text where specified. |
 
-- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250)
+- [`document\json\NCJdump`](../../docs/core_catalog/bindings/document.lm2#L66282)
 
   dump NCjson* object to output file
 
-  **Call shape [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L60250):**
+  **Call shape [`NCJdump`](../../docs/core_catalog/bindings/document.lm2#L66282):**
 
   ```lm2
   document\json\netcdf\NCJdump(input_json input_flags input_arg3)
@@ -2520,11 +2520,11 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_73f88ac109857adb).
 
-- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397)
+- [`document\json\NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L66157)
 
   Overwrite key-value pair in a dict object. Act like NCJinsert if key not found
 
-  **Call shape [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L60397):**
+  **Call shape [`NCJoverwrite`](../../docs/core_catalog/bindings/document.lm2#L66157):**
 
   ```lm2
   document\json\netcdf\NCJoverwrite(input_object input_key input_value)
@@ -2536,7 +2536,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e847800ca78f9c91).
 
-- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L58057)
+- [`document\json\Print`](../../docs/core_catalog/bindings/document.lm2#L64566)
 
   Render a cJSON entity to text for transfer/storage.
 
@@ -2560,7 +2560,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L58057):**
+  **Call shape [`cJSON_Print`](../../docs/core_catalog/bindings/document.lm2#L64566):**
 
   ```lm2
   document\json\cjson\Print(input_item)
@@ -2572,11 +2572,11 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_daa1ad85f1c3d335).
 
-- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411)
+- [`document\json\PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L64423)
 
   Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size. guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted
 
-  **Call shape [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L58411):**
+  **Call shape [`cJSON_PrintBuffered`](../../docs/core_catalog/bindings/document.lm2#L64423):**
 
   ```lm2
   document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
@@ -2588,7 +2588,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_637eec934817bced).
 
-- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744)
+- [`document\json\PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L64369)
 
   NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe allocate 5 bytes more than you actually need
 
@@ -2612,7 +2612,7 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L58744):**
+  **Call shape [`cJSON_PrintPreallocated`](../../docs/core_catalog/bindings/document.lm2#L64369):**
 
   ```lm2
   document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
@@ -2624,11 +2624,11 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f95daf60173b78e0).
 
-- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063)
+- [`document\json\PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L64572)
 
   Render a cJSON entity to text for transfer/storage without any formatting.
 
-  **Call shape [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L58063):**
+  **Call shape [`cJSON_PrintUnformatted`](../../docs/core_catalog/bindings/document.lm2#L64572):**
 
   ```lm2
   document\json\cjson\PrintUnformatted(input_item)
@@ -2640,9 +2640,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_7a063f6659c8e1d6).
 
-- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296)
+- [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112)
 
-  **Call shape [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L59296):**
+  **Call shape [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112):**
 
   ```lm2
   document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
@@ -2654,9 +2654,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_af4b923613ae09d9).
 
-- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322)
+- [`document\json\dump_file`](../../docs/core_catalog/bindings/document.lm2#L65069)
 
-  **Call shape [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L59322):**
+  **Call shape [`json_dump_file`](../../docs/core_catalog/bindings/document.lm2#L65069):**
 
   ```lm2
   document\json\jansson\dump_file(input_json input_path input_flags)
@@ -2668,9 +2668,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_ef98f85adcfbd30b).
 
-- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379)
+- [`document\json\dumpb`](../../docs/core_catalog/bindings/document.lm2#L65142)
 
-  **Call shape [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L59379):**
+  **Call shape [`json_dumpb`](../../docs/core_catalog/bindings/document.lm2#L65142):**
 
   ```lm2
   document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
@@ -2682,9 +2682,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1a40d491e65c96a6).
 
-- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363)
+- [`document\json\dumpf`](../../docs/core_catalog/bindings/document.lm2#L65126)
 
-  **Call shape [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L59363):**
+  **Call shape [`json_dumpf`](../../docs/core_catalog/bindings/document.lm2#L65126):**
 
   ```lm2
   document\json\jansson\dumpf(input_json input_output input_flags)
@@ -2696,9 +2696,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_1fde950fe44ebfe5).
 
-- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349)
+- [`document\json\dumpfd`](../../docs/core_catalog/bindings/document.lm2#L65096)
 
-  **Call shape [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L59349):**
+  **Call shape [`json_dumpfd`](../../docs/core_catalog/bindings/document.lm2#L65096):**
 
   ```lm2
   document\json\jansson\dumpfd(input_json input_output input_flags)
@@ -2710,9 +2710,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6edc1ef179b468ac).
 
-- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L59402)
+- [`document\json\dumps`](../../docs/core_catalog/bindings/document.lm2#L65165)
 
-  **Call shape [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L59402):**
+  **Call shape [`json_dumps`](../../docs/core_catalog/bindings/document.lm2#L65165):**
 
   ```lm2
   document\json\jansson\dumps(input_json input_flags)
@@ -2734,9 +2734,9 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f40f7612785b2f6b).
 
-- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219)
+- [`document\json\vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64975)
 
-  **Call shape [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L59219):**
+  **Call shape [`json_vsprintf`](../../docs/core_catalog/bindings/document.lm2#L64975):**
 
   ```lm2
   document\json\jansson\vsprintf(input_fmt input_ap)
@@ -2748,11 +2748,11 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7f75ac2d2c3ad6b4).
 
-- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265)
+- [`document\json\NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L66297)
 
   Unparser to convert NCjson object to text in buffer
 
-  **Call shape [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L60265):**
+  **Call shape [`NCJunparse`](../../docs/core_catalog/bindings/document.lm2#L66297):**
 
   ```lm2
   document\json\netcdf\NCJunparse(input_json input_flags input_textp)
@@ -2777,11 +2777,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `key`, `n` | An object key with its length, or an array index/count. Iter retains the current field-iteration position. |
 | `object`, `key`, `json`, `value`, `dict`, `clonep`, `valuep`, `outsort` | An NCJ value, dictionary key and locations for a node/copy/kind. Copying returns an independent representation through clonep. |
 
-- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474)
+- [`document\json\NCJappend`](../../docs/core_catalog/bindings/document.lm2#L66345)
 
   Append value to an array or dict object.
 
-  **Call shape [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L60474):**
+  **Call shape [`NCJappend`](../../docs/core_catalog/bindings/document.lm2#L66345):**
 
   ```lm2
   document\json\netcdf\NCJappend(input_object input_value)
@@ -2793,11 +2793,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_661e470e6a3e732d).
 
-- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338)
+- [`document\json\NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L66199)
 
   Append int value to an array or dict object.
 
-  **Call shape [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L60338):**
+  **Call shape [`NCJappendint`](../../docs/core_catalog/bindings/document.lm2#L66199):**
 
   ```lm2
   document\json\netcdf\NCJappendint(input_object input_n)
@@ -2809,11 +2809,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da1d17e1f998d296).
 
-- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223)
+- [`document\json\NCJclone`](../../docs/core_catalog/bindings/document.lm2#L66255)
 
   Deep clone a json object
 
-  **Call shape [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L60223):**
+  **Call shape [`NCJclone`](../../docs/core_catalog/bindings/document.lm2#L66255):**
 
   ```lm2
   document\json\netcdf\NCJclone(input_json input_clonep)
@@ -2825,11 +2825,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cbd23dda9812a0d9).
 
-- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210)
+- [`document\json\NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L66242)
 
   Convert one json sort to value of another type; don't use union so we can know when to reclaim sval
 
-  **Call shape [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L60210):**
+  **Call shape [`NCJcvt`](../../docs/core_catalog/bindings/document.lm2#L66242):**
 
   ```lm2
   document\json\netcdf\NCJcvt(input_value input_outsort input_output)
@@ -2841,11 +2841,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c5f6c395dde1360).
 
-- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195)
+- [`document\json\NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L66227)
 
   Get dict key value by name
 
-  **Call shape [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L60195):**
+  **Call shape [`NCJdictget`](../../docs/core_catalog/bindings/document.lm2#L66227):**
 
   ```lm2
   document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
@@ -2857,11 +2857,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c6c927347fc31d1).
 
-- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180)
+- [`document\json\NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L66212)
 
   Functional version of NCJdictget
 
-  **Call shape [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L60180):**
+  **Call shape [`NCJdictlookup`](../../docs/core_catalog/bindings/document.lm2#L66212):**
 
   ```lm2
   document\json\netcdf\NCJdictlookup(input_dict input_key)
@@ -2873,11 +2873,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa8736fb2695f30a).
 
-- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453)
+- [`document\json\NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L66324)
 
   Sort a dictionary by key
 
-  **Call shape [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L60453):**
+  **Call shape [`NCJdictsort`](../../docs/core_catalog/bindings/document.lm2#L66324):**
 
   ```lm2
   document\json\netcdf\NCJdictsort(input_jdict)
@@ -2889,11 +2889,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_454e151352c9664b).
 
-- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383)
+- [`document\json\NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L66143)
 
   Insert (string)key-(NCjson*)value pair into a dict object. key will be copied; jvalue will not
 
-  **Call shape [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L60383):**
+  **Call shape [`NCJinsert`](../../docs/core_catalog/bindings/document.lm2#L66143):**
 
   ```lm2
   document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
@@ -2905,11 +2905,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c3fae8addd96309b).
 
-- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353)
+- [`document\json\NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L66128)
 
   Insert key-value pair into a dict object. key and value will be copied
 
-  **Call shape [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L60353):**
+  **Call shape [`NCJinsertint`](../../docs/core_catalog/bindings/document.lm2#L66128):**
 
   ```lm2
   document\json\netcdf\NCJinsertint(input_object input_key input_n)
@@ -2921,11 +2921,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_423059d24ca92e9a).
 
-- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308)
+- [`document\json\NCJnew`](../../docs/core_catalog/bindings/document.lm2#L66081)
 
   Create a new JSON node of a given sort
 
-  **Call shape [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L60308):**
+  **Call shape [`NCJnew`](../../docs/core_catalog/bindings/document.lm2#L66081):**
 
   ```lm2
   document\json\netcdf\NCJnew(input_sort input_objectp)
@@ -2937,11 +2937,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_226285a09c93e559).
 
-- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462)
+- [`document\json\NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L66333)
 
   Reclaim a JSON tree
 
-  **Call shape [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L60462):**
+  **Call shape [`NCJreclaim`](../../docs/core_catalog/bindings/document.lm2#L66333):**
 
   ```lm2
   document\json\netcdf\NCJreclaim(input_json)
@@ -2953,11 +2953,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_09723d711859db97).
 
-- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236)
+- [`document\json\NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L66268)
 
   convert NCjson* object to output string
 
-  **Call shape [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L60236):**
+  **Call shape [`NCJtotext`](../../docs/core_catalog/bindings/document.lm2#L66268):**
 
   ```lm2
   document\json\netcdf\NCJtotext(input_json input_flags)
@@ -2976,11 +2976,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `object`, `value`, `target`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `from`, `to`, `patches`, `patch`, `a`, `b`, `value1`, `value2` | Source/destination documents, a JSON Patch or two values to compare. Recurse selects deep copying; case_sensitive controls cJSON key comparison. |
 
-- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310)
+- [`document\json\cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63902)
 
   Returns 0 for success.
 
-  **Call shape [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L58310):**
+  **Call shape [`cJSONUtils_ApplyPatches`](../../docs/core_catalog/bindings/document.lm2#L63902):**
 
   ```lm2
   document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
@@ -2992,9 +2992,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_6f3e6a0190bcb582).
 
-- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316)
+- [`document\json\cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63908)
 
-  **Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58316):**
+  **Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63908):**
 
   ```lm2
   document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
@@ -3006,11 +3006,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_0d65ca09e311aefb).
 
-- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988)
+- [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
-  **Call shape [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L57988):**
+  **Call shape [`cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
@@ -3022,9 +3022,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fb19933555533426).
 
-- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994)
+- [`document\json\cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63685)
 
-  **Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L57994):**
+  **Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63685):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
@@ -3036,11 +3036,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_fdea25977f4a30bd).
 
-- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001)
+- [`document\json\cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63692)
 
   NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
-  **Call shape [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L58001):**
+  **Call shape [`cJSONUtils_GeneratePatches`](../../docs/core_catalog/bindings/document.lm2#L63692):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
@@ -3052,9 +3052,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_da0dc2df211ea13d).
 
-- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007)
+- [`document\json\cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63698)
 
-  **Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58007):**
+  **Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63698):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
@@ -3066,11 +3066,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c1342475a3494547).
 
-- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566)
+- [`document\json\cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L64191)
 
   target will be modified by patch. return value is new ptr for target.
 
-  **Call shape [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L58566):**
+  **Call shape [`cJSONUtils_MergePatch`](../../docs/core_catalog/bindings/document.lm2#L64191):**
 
   ```lm2
   document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
@@ -3082,9 +3082,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_3027d21dc7dec654).
 
-- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572)
+- [`document\json\cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64197)
 
-  **Call shape [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58572):**
+  **Call shape [`cJSONUtils_MergePatchCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L64197):**
 
   ```lm2
   document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
@@ -3096,11 +3096,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_5e58eb7d4eeafcb5).
 
-- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L58427)
+- [`document\json\Compare`](../../docs/core_catalog/bindings/document.lm2#L64052)
 
   Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or case insensitive (0)
 
-  **Call shape [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L58427):**
+  **Call shape [`cJSON_Compare`](../../docs/core_catalog/bindings/document.lm2#L64052):**
 
   ```lm2
   document\json\cjson\Compare(input_a input_b input_case_sensitive)
@@ -3112,11 +3112,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_8f265bd96daedb57).
 
-- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370)
+- [`document\json\Duplicate`](../../docs/core_catalog/bindings/document.lm2#L64382)
 
   Duplicate a cJSON item
 
-  **Call shape [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L58370):**
+  **Call shape [`cJSON_Duplicate`](../../docs/core_catalog/bindings/document.lm2#L64382):**
 
   ```lm2
   document\json\cjson\Duplicate(input_item input_recurse)
@@ -3128,11 +3128,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_bc19b8166d03b36f).
 
-- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L59952)
+- [`document\json\copy`](../../docs/core_catalog/bindings/document.lm2#L65783)
 
   copying
 
-  **Call shape [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L59952):**
+  **Call shape [`json_copy`](../../docs/core_catalog/bindings/document.lm2#L65783):**
 
   ```lm2
   document\json\jansson\copy(input_value)
@@ -3144,9 +3144,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_7f90e103d223f411).
 
-- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142)
+- [`document\json\deep_copy`](../../docs/core_catalog/bindings/document.lm2#L65647)
 
-  **Call shape [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L59142):**
+  **Call shape [`json_deep_copy`](../../docs/core_catalog/bindings/document.lm2#L65647):**
 
   ```lm2
   document\json\jansson\deep_copy(input_value)
@@ -3158,11 +3158,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_8bffdc5ee66d3cd2).
 
-- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L59133)
+- [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L65638)
 
   equality
 
-  **Call shape [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L59133):**
+  **Call shape [`json_equal`](../../docs/core_catalog/bindings/document.lm2#L65638):**
 
   ```lm2
   document\json\jansson\equal(input_value1 input_value2)
@@ -3181,11 +3181,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 | `json`, `object`, `item` | The JSON value/container acted on by the method. Add/replace takes a new node, get accesses an existing one and detach removes it from its container. |
 | `fmt`, `malloc_fn`, `free_fn`, `error`, `flags`, `realloc_fn`, `pointer`, `hooks` | Compatible allocators and allocated memory, a pack/unpack format or a version triple to compare. |
 
-- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209)
+- [`document\json\cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63921)
 
   Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
-  **Call shape [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L58209):**
+  **Call shape [`cJSONUtils_GetPointer`](../../docs/core_catalog/bindings/document.lm2#L63921):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
@@ -3197,9 +3197,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_1489abc5688aab5d).
 
-- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215)
+- [`document\json\cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63927)
 
-  **Call shape [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L58215):**
+  **Call shape [`cJSONUtils_GetPointerCaseSensitive`](../../docs/core_catalog/bindings/document.lm2#L63927):**
 
   ```lm2
   document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
@@ -3211,11 +3211,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_1081368bfd397ef5).
 
-- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161)
+- [`document\json\CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63840)
 
   raw json
 
-  **Call shape [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L58161):**
+  **Call shape [`cJSON_CreateRaw`](../../docs/core_catalog/bindings/document.lm2#L63840):**
 
   ```lm2
   document\json\cjson\CreateRaw(input_raw)
@@ -3227,7 +3227,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_15c90a02fae96779).
 
-- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L58829)
+- [`document\json\Delete`](../../docs/core_catalog/bindings/document.lm2#L64508)
 
   Delete a cJSON entity and all subentities.
 
@@ -3251,7 +3251,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L58829):**
+  **Call shape [`cJSON_Delete`](../../docs/core_catalog/bindings/document.lm2#L64508):**
 
   ```lm2
   document\json\cjson\Delete(input_item)
@@ -3263,11 +3263,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_c285911607d0ab37).
 
-- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755)
+- [`document\json\GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L64434)
 
   For analysing failed parses. This returns a pointer to the parse error. You'll probably need to look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when cJSON_Parse() succeeds.
 
-  **Call shape [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L58755):**
+  **Call shape [`cJSON_GetErrorPtr`](../../docs/core_catalog/bindings/document.lm2#L64434):**
 
   ```lm2
   document\json\cjson\GetErrorPtr()
@@ -3279,11 +3279,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_34d6625128c4b72a).
 
-- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839)
+- [`document\json\InitHooks`](../../docs/core_catalog/bindings/document.lm2#L64518)
 
   Supply malloc, realloc and free functions to cJSON
 
-  **Call shape [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L58839):**
+  **Call shape [`cJSON_InitHooks`](../../docs/core_catalog/bindings/document.lm2#L64518):**
 
   ```lm2
   document\json\cjson\InitHooks(input_hooks)
@@ -3295,11 +3295,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_df737a5add77b3f8).
 
-- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L58851)
+- [`document\json\Minify`](../../docs/core_catalog/bindings/document.lm2#L64530)
 
   Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings. The input pointer json cannot point to a read-only address area, such as a string constant, but should point to a readable and writable address area.
 
-  **Call shape [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L58851):**
+  **Call shape [`cJSON_Minify`](../../docs/core_catalog/bindings/document.lm2#L64530):**
 
   ```lm2
   document\json\cjson\Minify(input_json)
@@ -3311,7 +3311,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_b9b4174e0abfe58c).
 
-- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L58761)
+- [`document\json\Version`](../../docs/core_catalog/bindings/document.lm2#L64440)
 
   returns the version of cJSON as a string
 
@@ -3334,7 +3334,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN.
 
-  **Call shape [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L58761):**
+  **Call shape [`cJSON_Version`](../../docs/core_catalog/bindings/document.lm2#L64440):**
 
   ```lm2
   document\json\cjson\Version()
@@ -3346,9 +3346,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_f06f233d0a8ebb48).
 
-- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L58799)
+- [`document\json\free`](../../docs/core_catalog/bindings/document.lm2#L64478)
 
-  **Call shape [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L58799):**
+  **Call shape [`cJSON_free`](../../docs/core_catalog/bindings/document.lm2#L64478):**
 
   ```lm2
   document\json\cjson\free(input_object)
@@ -3360,11 +3360,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_82f823ad5301e890).
 
-- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L58862)
+- [`document\json\malloc`](../../docs/core_catalog/bindings/document.lm2#L64583)
 
   malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks
 
-  **Call shape [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L58862):**
+  **Call shape [`cJSON_malloc`](../../docs/core_catalog/bindings/document.lm2#L64583):**
 
   ```lm2
   document\json\cjson\malloc(input_size)
@@ -3376,7 +3376,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_cjson.md#method-capi_a969b97d074e0f05).
 
-- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167)
+- [`document\json\jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64811)
 
   **LMX example:**
 
@@ -3386,7 +3386,7 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   Source-grounded example from the component help. Expected result: 0. Execution: NOT_RUN.
 
-  **Call shape [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L59167):**
+  **Call shape [`jansson_version_cmp`](../../docs/core_catalog/bindings/document.lm2#L64811):**
 
   ```lm2
   document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
@@ -3398,11 +3398,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_49f65f3906c14e7d).
 
-- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757)
+- [`document\json\jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L65492)
 
   runtime version checking
 
-  **Call shape [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L59757):**
+  **Call shape [`jansson_version_str`](../../docs/core_catalog/bindings/document.lm2#L65492):**
 
   ```lm2
   document\json\jansson\jansson_version_str()
@@ -3414,11 +3414,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_6219d15ac036be8f).
 
-- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162)
+- [`document\json\jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L66013)
 
   Create JSON parser over an array of tokens
 
-  **Call shape [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L60162):**
+  **Call shape [`jsmn_init`](../../docs/core_catalog/bindings/document.lm2#L66013):**
 
   ```lm2
   document\json\jsmn\jsmn_init(input_parser)
@@ -3430,9 +3430,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_jsmn.md#method-capi_9ce7ca0b18ad1db1).
 
-- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L59871)
+- [`document\json\decref`](../../docs/core_catalog/bindings/document.lm2#L65702)
 
-  **Call shape [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L59871):**
+  **Call shape [`json_decref`](../../docs/core_catalog/bindings/document.lm2#L65702):**
 
   ```lm2
   document\json\jansson\decref(input_json)
@@ -3444,9 +3444,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_708542bb97f5a051).
 
-- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961)
+- [`document\json\decrefp`](../../docs/core_catalog/bindings/document.lm2#L65792)
 
-  **Call shape [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L59961):**
+  **Call shape [`json_decrefp`](../../docs/core_catalog/bindings/document.lm2#L65792):**
 
   ```lm2
   document\json\jansson\decrefp(input_json)
@@ -3458,11 +3458,11 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3d295399b7bf484e).
 
-- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L59877)
+- [`document\json\delete`](../../docs/core_catalog/bindings/document.lm2#L65708)
 
   do not call json_delete directly
 
-  **Call shape [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L59877):**
+  **Call shape [`json_delete`](../../docs/core_catalog/bindings/document.lm2#L65708):**
 
   ```lm2
   document\json\jansson\delete(input_json)
@@ -3474,9 +3474,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_67f111ced3c6be18).
 
-- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L59056)
+- [`document\json\error_code`](../../docs/core_catalog/bindings/document.lm2#L65561)
 
-  **Call shape [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L59056):**
+  **Call shape [`json_error_code`](../../docs/core_catalog/bindings/document.lm2#L65561):**
 
   ```lm2
   document\json\jansson\error_code(input_e)
@@ -3488,9 +3488,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_3e7862ae784863ec).
 
-- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457)
+- [`document\json\get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65192)
 
-  **Call shape [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59457):**
+  **Call shape [`json_get_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65192):**
 
   ```lm2
   document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
@@ -3502,9 +3502,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_50943e125e697b05).
 
-- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470)
+- [`document\json\get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65205)
 
-  **Call shape [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59470):**
+  **Call shape [`json_get_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65205):**
 
   ```lm2
   document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -3516,9 +3516,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_26df8d67bd5428e0).
 
-- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L59863)
+- [`document\json\incref`](../../docs/core_catalog/bindings/document.lm2#L65694)
 
-  **Call shape [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L59863):**
+  **Call shape [`json_incref`](../../docs/core_catalog/bindings/document.lm2#L65694):**
 
   ```lm2
   document\json\jansson\incref(input_json)
@@ -3548,9 +3548,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_71617a4fd8e6cc18).
 
-- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194)
+- [`document\json\set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65016)
 
-  **Call shape [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L59194):**
+  **Call shape [`json_set_alloc_funcs`](../../docs/core_catalog/bindings/document.lm2#L65016):**
 
   ```lm2
   document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
@@ -3562,9 +3562,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_e4c39e7be7f1d60f).
 
-- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207)
+- [`document\json\set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65029)
 
-  **Call shape [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L59207):**
+  **Call shape [`json_set_alloc_funcs2`](../../docs/core_catalog/bindings/document.lm2#L65029):**
 
   ```lm2
   document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
@@ -3592,9 +3592,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_9a3840dc1fb199cd).
 
-- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446)
+- [`document\json\vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65181)
 
-  **Call shape [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59446):**
+  **Call shape [`json_vpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65181):**
 
   ```lm2
   document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
@@ -3606,9 +3606,9 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_jansson.md#method-capi_f55b97655a34bc95).
 
-- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694)
+- [`document\json\vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65429)
 
-  **Call shape [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L59694):**
+  **Call shape [`json_vunpack_ex`](../../docs/core_catalog/bindings/document.lm2#L65429):**
 
   ```lm2
   document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
@@ -3644,7 +3644,7 @@ C99Help_acoustic_jansson\Examples\usage\run()
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 

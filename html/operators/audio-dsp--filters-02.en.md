@@ -12,7 +12,7 @@ An IIR filter uses feedback and retains internal state. SOS variants represent i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-filters"></a>
 ## Filters
@@ -32,11 +32,11 @@ Design filters and process sample sequences.
 | `_ftype` | Prototype type; for pulse-shaping filters, `_k` is samples per symbol, `_m` delay in symbols, `_beta` roll-off, and `_dt`/`_mu` a fractional-sample offset. |
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7259)
+- [`audio\dsp\iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9669)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7259):**
+  **Call shape [`iirdecim_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9669):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_copy(input__q)
@@ -48,11 +48,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f951827394502537).
 
-- [`audio\dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28215)
+- [`audio\dsp\iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26951)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28215):**
+  **Call shape [`iirdecim_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26951):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_create(input__M input__b input__nb input__a input__na)
@@ -64,11 +64,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d0772737af82254).
 
-- [`audio\dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29797)
+- [`audio\dsp\iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32460)
 
   Create decimator object with default Butterworth prototype
 
-  **Call shape [`iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29797):**
+  **Call shape [`iirdecim_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32460):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_create_default(input__M input__order)
@@ -80,11 +80,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ec41918f1e88f498).
 
-- [`audio\dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27187)
+- [`audio\dsp\iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26347)
 
   Create IIR decimator from prototype
 
-  **Call shape [`iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27187):**
+  **Call shape [`iirdecim_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26347):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -96,11 +96,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ead4581a7806ead8).
 
-- [`audio\dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7269)
+- [`audio\dsp\iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9679)
 
   Destroy decimator object and free internal memory
 
-  **Call shape [`iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7269):**
+  **Call shape [`iirdecim_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9679):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_destroy(input__q)
@@ -112,11 +112,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_184e465fd2afb17e).
 
-- [`audio\dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17057)
+- [`audio\dsp\iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15910)
 
   Execute decimator on _M input samples
 
-  **Call shape [`iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17057):**
+  **Call shape [`iirdecim_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15910):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_execute(input__q input__x input__y)
@@ -128,11 +128,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f4b8b1a51f239353).
 
-- [`audio\dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17074)
+- [`audio\dsp\iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15927)
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape [`iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17074):**
+  **Call shape [`iirdecim_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15927):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_execute_block(input__q input__x input__n input__y)
@@ -144,11 +144,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_50a3c8ab8e5e21d3).
 
-- [`audio\dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17042)
+- [`audio\dsp\iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15895)
 
   Compute and return group delay of object
 
-  **Call shape [`iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17042):**
+  **Call shape [`iirdecim_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15895):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_groupdelay(input__q input__fc)
@@ -160,11 +160,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_75589827200d679b).
 
-- [`audio\dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7275)
+- [`audio\dsp\iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9685)
 
   Print decimator object internals
 
-  **Call shape [`iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7275):**
+  **Call shape [`iirdecim_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9685):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_print(input__q)
@@ -176,11 +176,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_35416d1127c0cc83).
 
-- [`audio\dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7281)
+- [`audio\dsp\iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9691)
 
   Reset decimator object
 
-  **Call shape [`iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7281):**
+  **Call shape [`iirdecim_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9691):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_cccf_reset(input__q)
@@ -192,11 +192,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_99141d900c87ef16).
 
-- [`audio\dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7292)
+- [`audio\dsp\iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9712)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7292):**
+  **Call shape [`iirdecim_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9712):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_copy(input__q)
@@ -208,11 +208,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aec6f13b9db4b728).
 
-- [`audio\dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28471)
+- [`audio\dsp\iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26695)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28471):**
+  **Call shape [`iirdecim_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26695):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_create(input__M input__b input__nb input__a input__na)
@@ -224,11 +224,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94d93cf139439260).
 
-- [`audio\dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29809)
+- [`audio\dsp\iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32472)
 
   Create decimator object with default Butterworth prototype
 
-  **Call shape [`iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29809):**
+  **Call shape [`iirdecim_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32472):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_create_default(input__M input__order)
@@ -240,11 +240,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2301fa36b7b77765).
 
-- [`audio\dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27213)
+- [`audio\dsp\iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26373)
 
   Create IIR decimator from prototype
 
-  **Call shape [`iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27213):**
+  **Call shape [`iirdecim_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26373):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -256,11 +256,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0c9fcfc89d8415d).
 
-- [`audio\dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7302)
+- [`audio\dsp\iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9722)
 
   Destroy decimator object and free internal memory
 
-  **Call shape [`iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7302):**
+  **Call shape [`iirdecim_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9722):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_destroy(input__q)
@@ -272,11 +272,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2dd7368f7fbcf799).
 
-- [`audio\dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17102)
+- [`audio\dsp\iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15955)
 
   Execute decimator on _M input samples
 
-  **Call shape [`iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17102):**
+  **Call shape [`iirdecim_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L15955):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_execute(input__q input__x input__y)
@@ -288,11 +288,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2da1f1a086111c60).
 
-- [`audio\dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17119)
+- [`audio\dsp\iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15972)
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape [`iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17119):**
+  **Call shape [`iirdecim_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L15972):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_execute_block(input__q input__x input__n input__y)
@@ -304,11 +304,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8d5dc8833e3c50c3).
 
-- [`audio\dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17087)
+- [`audio\dsp\iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15940)
 
   Compute and return group delay of object
 
-  **Call shape [`iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17087):**
+  **Call shape [`iirdecim_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15940):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_groupdelay(input__q input__fc)
@@ -320,11 +320,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4cb0d2ae4522a265).
 
-- [`audio\dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7308)
+- [`audio\dsp\iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9728)
 
   Print decimator object internals
 
-  **Call shape [`iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7308):**
+  **Call shape [`iirdecim_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9728):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_print(input__q)
@@ -336,11 +336,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6730cd7820fc7297).
 
-- [`audio\dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314)
+- [`audio\dsp\iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9734)
 
   Reset decimator object
 
-  **Call shape [`iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7314):**
+  **Call shape [`iirdecim_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9734):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_crcf_reset(input__q)
@@ -352,11 +352,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_491ff575ab335059).
 
-- [`audio\dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7325)
+- [`audio\dsp\iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9755)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7325):**
+  **Call shape [`iirdecim_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9755):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_copy(input__q)
@@ -368,11 +368,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_65c0b428e5056b2e).
 
-- [`audio\dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28492)
+- [`audio\dsp\iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26716)
 
   Create infinite impulse response decimator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28492):**
+  **Call shape [`iirdecim_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26716):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_create(input__M input__b input__nb input__a input__na)
@@ -384,11 +384,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_39a1032aae981347).
 
-- [`audio\dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29821)
+- [`audio\dsp\iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32484)
 
   Create decimator object with default Butterworth prototype
 
-  **Call shape [`iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29821):**
+  **Call shape [`iirdecim_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32484):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_create_default(input__M input__order)
@@ -400,11 +400,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d384a5881b24bd97).
 
-- [`audio\dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27239)
+- [`audio\dsp\iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26399)
 
   Create IIR decimator from prototype
 
-  **Call shape [`iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27239):**
+  **Call shape [`iirdecim_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -416,11 +416,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a4b9e6947a2ca7f4).
 
-- [`audio\dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7335)
+- [`audio\dsp\iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9765)
 
   Destroy decimator object and free internal memory
 
-  **Call shape [`iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7335):**
+  **Call shape [`iirdecim_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9765):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_destroy(input__q)
@@ -432,11 +432,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a6ec964eb0fe8c82).
 
-- [`audio\dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17147)
+- [`audio\dsp\iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16000)
 
   Execute decimator on _M input samples
 
-  **Call shape [`iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17147):**
+  **Call shape [`iirdecim_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16000):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_execute(input__q input__x input__y)
@@ -448,11 +448,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c1aaced5cf8586ce).
 
-- [`audio\dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17164)
+- [`audio\dsp\iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16017)
 
   Execute decimator on block of _n*_M input samples
 
-  **Call shape [`iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17164):**
+  **Call shape [`iirdecim_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16017):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_execute_block(input__q input__x input__n input__y)
@@ -464,11 +464,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9385b807a84d862c).
 
-- [`audio\dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17132)
+- [`audio\dsp\iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15985)
 
   Compute and return group delay of object
 
-  **Call shape [`iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17132):**
+  **Call shape [`iirdecim_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L15985):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_groupdelay(input__q input__fc)
@@ -480,11 +480,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_92e04c2b85da27f9).
 
-- [`audio\dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7341)
+- [`audio\dsp\iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9771)
 
   Print decimator object internals
 
-  **Call shape [`iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7341):**
+  **Call shape [`iirdecim_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9771):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_print(input__q)
@@ -496,11 +496,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b13eb93c5a3ce2ef).
 
-- [`audio\dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7347)
+- [`audio\dsp\iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9777)
 
   Reset decimator object
 
-  **Call shape [`iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7347):**
+  **Call shape [`iirdecim_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9777):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdecim_rrrf_reset(input__q)
@@ -523,11 +523,11 @@ Design filters and process sample sequences.
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_w`, `_zeta`, `_K` | Frequency, damping ratio and gain for PLL-loop design. |
 
-- [`audio\dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L24358)
+- [`audio\dsp\iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L22120)
 
   convert discrete z/p/k form to second-order sections where r = _n%2, L = (_n-r)/2
 
-  **Call shape [`iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L24358):**
+  **Call shape [`iirdes_dzpk2sosf`](../../docs/core_catalog/bindings/audio.lm2#L22120):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk2sosf(input__zd input__pd input__n input__kd input__b input__a)
@@ -539,11 +539,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c91a32cf67c3a4ba).
 
-- [`audio\dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L24369)
+- [`audio\dsp\iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L22131)
 
   convert discrete z/p/k form to transfer function
 
-  **Call shape [`iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L24369):**
+  **Call shape [`iirdes_dzpk2tff`](../../docs/core_catalog/bindings/audio.lm2#L22131):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk2tff(input__zd input__pd input__n input__kd input__b input__a)
@@ -555,11 +555,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e19cdb17c0ca886).
 
-- [`audio\dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L24409)
+- [`audio\dsp\iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L22099)
 
   digital z/p/k low-pass to band-pass
 
-  **Call shape [`iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L24409):**
+  **Call shape [`iirdes_dzpk_lp2bp`](../../docs/core_catalog/bindings/audio.lm2#L22099):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
@@ -571,11 +571,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ec41cdfc1ae417d).
 
-- [`audio\dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L24514)
+- [`audio\dsp\iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L22167)
 
   digital z/p/k low-pass to high-pass
 
-  **Call shape [`iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L24514):**
+  **Call shape [`iirdes_dzpk_lp2hp`](../../docs/core_catalog/bindings/audio.lm2#L22167):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
@@ -587,11 +587,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e0507fc001c40d8b).
 
-- [`audio\dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L18011)
+- [`audio\dsp\iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L17532)
 
   compute frequency pre-warping factor
 
-  **Call shape [`iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L18011):**
+  **Call shape [`iirdes_freqprewarp`](../../docs/core_catalog/bindings/audio.lm2#L17532):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_freqprewarp(input__btype input__fc input__f0)
@@ -603,11 +603,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8ebe600ae186a43e).
 
-- [`audio\dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L26118)
+- [`audio\dsp\iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L20295)
 
   checks stability of iir filter
 
-  **Call shape [`iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L26118):**
+  **Call shape [`iirdes_isstable`](../../docs/core_catalog/bindings/audio.lm2#L20295):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
@@ -619,11 +619,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bff475880c477dad).
 
-- [`audio\dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L22734)
+- [`audio\dsp\iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L15103)
 
   design 2nd-order IIR filter (active PI) 1 + t2 * s F(s) = ------------ t1 * s
 
-  **Call shape [`iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L22734):**
+  **Call shape [`iirdes_pll_active_PI`](../../docs/core_catalog/bindings/audio.lm2#L15103):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
@@ -635,11 +635,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aaa7fd3b0520dc24).
 
-- [`audio\dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L22744)
+- [`audio\dsp\iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L15113)
 
   additional IIR filter design templates
 
-  **Call shape [`iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L22744):**
+  **Call shape [`iirdes_pll_active_lag`](../../docs/core_catalog/bindings/audio.lm2#L15113):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
@@ -651,11 +651,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ba1079866259537c).
 
-- [`audio\dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L28910)
+- [`audio\dsp\liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L27350)
 
   Design (approximate) root-Nyquist Kaiser filter
 
-  **Call shape [`liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L28910):**
+  **Call shape [`liquid_firdes_arkaiser`](../../docs/core_catalog/bindings/audio.lm2#L27350):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
@@ -667,11 +667,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0015becbddabcf01).
 
-- [`audio\dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L27750)
+- [`audio\dsp\liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L26014)
 
   Design FIR doppler filter
 
-  **Call shape [`liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L27750):**
+  **Call shape [`liquid_firdes_doppler`](../../docs/core_catalog/bindings/audio.lm2#L26014):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_doppler(input__n input__fd input__K input__theta input__h)
@@ -683,11 +683,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_430fd4734ea9b9a7).
 
-- [`audio\dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L28920)
+- [`audio\dsp\liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L27360)
 
   Design flipped arc-hyperbolic secant Nyquist/root-Nyquist filters
 
-  **Call shape [`liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L28920):**
+  **Call shape [`liquid_firdes_farcsech`](../../docs/core_catalog/bindings/audio.lm2#L27360):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
@@ -699,11 +699,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb80220de0b7c500).
 
-- [`audio\dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L28930)
+- [`audio\dsp\liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L27370)
 
   Design flipped exponential Nyquist/root-Nyquist filters
 
-  **Call shape [`liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L28930):**
+  **Call shape [`liquid_firdes_fexp`](../../docs/core_catalog/bindings/audio.lm2#L27370):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
@@ -715,11 +715,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f62e6bf6ab77ef09).
 
-- [`audio\dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L28940)
+- [`audio\dsp\liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L27380)
 
   Design flipped hyperbolic secant Nyquist/root-Nyquist filters
 
-  **Call shape [`liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L28940):**
+  **Call shape [`liquid_firdes_fsech`](../../docs/core_catalog/bindings/audio.lm2#L27380):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
@@ -731,11 +731,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4c0bc94f155402e).
 
-- [`audio\dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L28950)
+- [`audio\dsp\liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L27390)
 
   Design GMSK receive filter
 
-  **Call shape [`liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L28950):**
+  **Call shape [`liquid_firdes_gmskrx`](../../docs/core_catalog/bindings/audio.lm2#L27390):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_gmskrx(input__k input__m input__beta input__dt input__h)
@@ -747,11 +747,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a62f9d1f507ba65).
 
-- [`audio\dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L28960)
+- [`audio\dsp\liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L27400)
 
   Design GMSK transmit and receive filters
 
-  **Call shape [`liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L28960):**
+  **Call shape [`liquid_firdes_gmsktx`](../../docs/core_catalog/bindings/audio.lm2#L27400):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
@@ -763,11 +763,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29a82d61c31d8c32).
 
-- [`audio\dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L28970)
+- [`audio\dsp\liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L27410)
 
   Design root-Nyquist harris-Moerder filter
 
-  **Call shape [`liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L28970):**
+  **Call shape [`liquid_firdes_hM3`](../../docs/core_catalog/bindings/audio.lm2#L27410):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
@@ -779,11 +779,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1d29d2c16f16363).
 
-- [`audio\dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27732)
+- [`audio\dsp\liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25996)
 
   Design FIR using Kaiser window
 
-  **Call shape [`liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27732):**
+  **Call shape [`liquid_firdes_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L25996):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
@@ -795,11 +795,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7718a7c4d3756d1a).
 
-- [`audio\dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L27787)
+- [`audio\dsp\liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L26031)
 
   Design finite impulse response notch filter
 
-  **Call shape [`liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L27787):**
+  **Call shape [`liquid_firdes_notch`](../../docs/core_catalog/bindings/audio.lm2#L26031):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_notch(input__m input__f0 input__as input__h)
@@ -811,11 +811,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d6ff549c2fadf57f).
 
-- [`audio\dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17969)
+- [`audio\dsp\liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17490)
 
   Design (root-)Nyquist filter from prototype
 
-  **Call shape [`liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17969):**
+  **Call shape [`liquid_firdes_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17490):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
@@ -827,11 +827,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f4d171844c3cdcf).
 
-- [`audio\dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L28980)
+- [`audio\dsp\liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L27420)
 
   Design Nyquist raised-cosine filter
 
-  **Call shape [`liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L28980):**
+  **Call shape [`liquid_firdes_rcos`](../../docs/core_catalog/bindings/audio.lm2#L27420):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rcos(input__k input__m input__beta input__dt input__h)
@@ -843,11 +843,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fecc6f1a6d309eb2).
 
-- [`audio\dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L28990)
+- [`audio\dsp\liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L27430)
 
   Design farcsech square-root Nyquist filter
 
-  **Call shape [`liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
+  **Call shape [`liquid_firdes_rfarcsech`](../../docs/core_catalog/bindings/audio.lm2#L27430):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rfarcsech(input__k input__m input__beta input__dt input__h)
@@ -859,11 +859,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_54dc891aa32d13f3).
 
-- [`audio\dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L29000)
+- [`audio\dsp\liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L27440)
 
   Design fexp square-root Nyquist filter
 
-  **Call shape [`liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L29000):**
+  **Call shape [`liquid_firdes_rfexp`](../../docs/core_catalog/bindings/audio.lm2#L27440):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rfexp(input__k input__m input__beta input__dt input__h)
@@ -875,11 +875,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8e3cfe2538de6f0c).
 
-- [`audio\dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L29010)
+- [`audio\dsp\liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L27450)
 
   Design fsech square-root Nyquist filter
 
-  **Call shape [`liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L29010):**
+  **Call shape [`liquid_firdes_rfsech`](../../docs/core_catalog/bindings/audio.lm2#L27450):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rfsech(input__k input__m input__beta input__dt input__h)
@@ -891,11 +891,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e9230425ca3c622).
 
-- [`audio\dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L29020)
+- [`audio\dsp\liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L27460)
 
   Design root-Nyquist Kaiser filter
 
-  **Call shape [`liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L29020):**
+  **Call shape [`liquid_firdes_rkaiser`](../../docs/core_catalog/bindings/audio.lm2#L27460):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
@@ -907,11 +907,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fad5b9dca22a8f23).
 
-- [`audio\dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L29030)
+- [`audio\dsp\liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L27470)
 
   Design root-Nyquist raised-cosine filter
 
-  **Call shape [`liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L29030):**
+  **Call shape [`liquid_firdes_rrcos`](../../docs/core_catalog/bindings/audio.lm2#L27470):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
@@ -923,11 +923,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a82d0a21670df0e1).
 
-- [`audio\dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L22975)
+- [`audio\dsp\liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16822)
 
   Design FIR filter using generic window/taper method
 
-  **Call shape [`liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L22975):**
+  **Call shape [`liquid_firdes_windowf`](../../docs/core_catalog/bindings/audio.lm2#L16822):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_windowf(input__wtype input__n input__fc input__arg input__h)
@@ -939,11 +939,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb80f4fd7da1bed4).
 
-- [`audio\dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L27844)
+- [`audio\dsp\liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L26083)
 
   Design halfband filter using Parks-McClellan algorithm given the filter length and desired stop-band suppression
 
-  **Call shape [`liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L27844):**
+  **Call shape [`liquid_firdespm_halfband_as`](../../docs/core_catalog/bindings/audio.lm2#L26083):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
@@ -955,11 +955,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ab9f1ebb8a25063).
 
-- [`audio\dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L27858)
+- [`audio\dsp\liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L26097)
 
   Design halfband filter using Parks-McClellan algorithm given the filter length and desired transition band
 
-  **Call shape [`liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L27858):**
+  **Call shape [`liquid_firdespm_halfband_ft`](../../docs/core_catalog/bindings/audio.lm2#L26097):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdespm_halfband_ft(input__m input__ft input__h)
@@ -971,11 +971,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a1914b89e43b1c5c).
 
-- [`audio\dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L18113)
+- [`audio\dsp\liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L17634)
 
   IIR filter design template
 
-  **Call shape [`liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L18113):**
+  **Call shape [`liquid_iirdes`](../../docs/core_catalog/bindings/audio.lm2#L17634):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_iirdes(input__ftype input__btype input__format input__n input__fc input__f0 input__ap input__as input__b input__a)
@@ -1000,11 +1000,11 @@ Design filters and process sample sequences.
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 | `_w`, `_zeta`, `_K`, `_alpha` | PLL parameters or the DC-blocker coefficient, according to the constructor. |
 
-- [`audio\dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7358)
+- [`audio\dsp\iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9799)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7358):**
+  **Call shape [`iirfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9799):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_copy(input__q)
@@ -1016,11 +1016,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6ab3ec7edfdaf895).
 
-- [`audio\dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25014)
+- [`audio\dsp\iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22711)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L25014):**
+  **Call shape [`iirfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L22711):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create(input__b input__nb input__a input__na)
@@ -1032,11 +1032,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dba48ca4fe265ab9).
 
-- [`audio\dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11492)
+- [`audio\dsp\iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8440)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Call shape [`iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11492):**
+  **Call shape [`iirfilt_cccf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8440):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_dc_blocker(input__alpha)
@@ -1048,11 +1048,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d926da1205d20e8).
 
-- [`audio\dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29516)
+- [`audio\dsp\iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29099)
 
   Create 8th-order differentiator filter
 
-  **Call shape [`iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29516):**
+  **Call shape [`iirfilt_cccf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29099):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_differentiator()
@@ -1064,11 +1064,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a97d52c632c80d33).
 
-- [`audio\dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29522)
+- [`audio\dsp\iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29105)
 
   Create 8th-order integrator filter
 
-  **Call shape [`iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29522):**
+  **Call shape [`iirfilt_cccf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29105):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_integrator()
@@ -1080,11 +1080,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5f798f6b0fc3e80).
 
-- [`audio\dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27440)
+- [`audio\dsp\iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25721)
 
   Create simplified low-pass Butterworth IIR filter
 
-  **Call shape [`iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27440):**
+  **Call shape [`iirfilt_cccf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25721):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_lowpass(input__order input__fc)
@@ -1096,11 +1096,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6cbba6e60e9e9186).
 
-- [`audio\dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11694)
+- [`audio\dsp\iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8642)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
-  **Call shape [`iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11694):**
+  **Call shape [`iirfilt_cccf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8642):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_pll(input__w input__zeta input__K)
@@ -1112,11 +1112,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_26b724349ef518af).
 
-- [`audio\dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18036)
+- [`audio\dsp\iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17557)
 
   Create IIR filter from design template
 
-  **Call shape [`iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18036):**
+  **Call shape [`iirfilt_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17557):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -1128,11 +1128,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f9d8d2367545f094).
 
-- [`audio\dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L24337)
+- [`audio\dsp\iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L22078)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
-  **Call shape [`iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L24337):**
+  **Call shape [`iirfilt_cccf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L22078):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_create_sos(input__b input__a input__nsos)
@@ -1144,11 +1144,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_887eea422096e200).
 
-- [`audio\dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7368)
+- [`audio\dsp\iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9810)
 
   Destroy iirfilt object, freeing all internal memory
 
-  **Call shape [`iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7368):**
+  **Call shape [`iirfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9810):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_destroy(input__q)
@@ -1160,11 +1160,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a02f879b182f8be8).
 
-- [`audio\dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17192)
+- [`audio\dsp\iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16080)
 
   Compute filter output given a single input sample
 
-  **Call shape [`iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17192):**
+  **Call shape [`iirfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16080):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_execute(input__q input__x input__y)
@@ -1176,11 +1176,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_15e469ad60f97c30).
 
-- [`audio\dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17258)
+- [`audio\dsp\iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16111)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
-  **Call shape [`iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17258):**
+  **Call shape [`iirfilt_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16111):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_execute_block(input__q input__x input__n input__y)
@@ -1192,11 +1192,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a75aa1265d7fa01d).
 
-- [`audio\dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17227)
+- [`audio\dsp\iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16052)
 
   Compute complex frequency response of filter object
 
-  **Call shape [`iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17227):**
+  **Call shape [`iirfilt_cccf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16052):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_freqresponse(input__q input__fc input__H)
@@ -1208,11 +1208,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fc62e576076cb6be).
 
-- [`audio\dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7391)
+- [`audio\dsp\iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9836)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
-  **Call shape [`iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7391):**
+  **Call shape [`iirfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9836):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_get_length(input__q)
@@ -1224,11 +1224,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66ee32d55eb0c8d7).
 
-- [`audio\dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17205)
+- [`audio\dsp\iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16030)
 
   Compute power spectral density response of filter object in dB
 
-  **Call shape [`iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17205):**
+  **Call shape [`iirfilt_cccf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16030):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_get_psd(input__q input__fc)
@@ -1240,11 +1240,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04d73ba4e8339916).
 
-- [`audio\dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17240)
+- [`audio\dsp\iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16093)
 
   Get output scaling for filter
 
-  **Call shape [`iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17240):**
+  **Call shape [`iirfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16093):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_get_scale(input__q input__scale)
@@ -1256,11 +1256,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cfa09b77684e7377).
 
-- [`audio\dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17212)
+- [`audio\dsp\iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16037)
 
   Compute and return group delay of filter object
 
-  **Call shape [`iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17212):**
+  **Call shape [`iirfilt_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16037):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_groupdelay(input__q input__fc)
@@ -1272,11 +1272,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1f30d12a1fa77694).
 
-- [`audio\dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7374)
+- [`audio\dsp\iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9817)
 
   Print iirfilt object properties to stdout
 
-  **Call shape [`iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7374):**
+  **Call shape [`iirfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9817):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_print(input__q)
@@ -1288,11 +1288,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0b73af12654e1306).
 
-- [`audio\dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7380)
+- [`audio\dsp\iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9824)
 
   Reset iirfilt object internals
 
-  **Call shape [`iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7380):**
+  **Call shape [`iirfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9824):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_reset(input__q)
@@ -1304,11 +1304,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5c4b0ab87b37c522).
 
-- [`audio\dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17177)
+- [`audio\dsp\iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16065)
 
   Set output scaling for filter
 
-  **Call shape [`iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17177):**
+  **Call shape [`iirfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16065):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_cccf_set_scale(input__q input__scale)
@@ -1320,11 +1320,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84d4f0536c5d227c).
 
-- [`audio\dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7402)
+- [`audio\dsp\iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9858)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7402):**
+  **Call shape [`iirfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9858):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_copy(input__q)
@@ -1336,11 +1336,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_efebcb997acb682a).
 
-- [`audio\dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26700)
+- [`audio\dsp\iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20894)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26700):**
+  **Call shape [`iirfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L20894):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create(input__b input__nb input__a input__na)
@@ -1352,11 +1352,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c5213c569938aae3).
 
-- [`audio\dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11503)
+- [`audio\dsp\iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8451)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Call shape [`iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11503):**
+  **Call shape [`iirfilt_crcf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8451):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_dc_blocker(input__alpha)
@@ -1368,11 +1368,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_87a943702ac10584).
 
-- [`audio\dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29531)
+- [`audio\dsp\iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29114)
 
   Create 8th-order differentiator filter
 
-  **Call shape [`iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29531):**
+  **Call shape [`iirfilt_crcf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29114):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_differentiator()
@@ -1384,11 +1384,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_266f00211ca19cc9).
 
-- [`audio\dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29537)
+- [`audio\dsp\iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29120)
 
   Create 8th-order integrator filter
 
-  **Call shape [`iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29537):**
+  **Call shape [`iirfilt_crcf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29120):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_integrator()
@@ -1400,11 +1400,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3eceada3c7eb7c0b).
 
-- [`audio\dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27452)
+- [`audio\dsp\iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25733)
 
   Create simplified low-pass Butterworth IIR filter
 
-  **Call shape [`iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27452):**
+  **Call shape [`iirfilt_crcf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25733):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_lowpass(input__order input__fc)
@@ -1416,11 +1416,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6a9246dac4002952).
 
-- [`audio\dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11708)
+- [`audio\dsp\iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8656)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
-  **Call shape [`iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11708):**
+  **Call shape [`iirfilt_crcf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8656):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_pll(input__w input__zeta input__K)
@@ -1432,11 +1432,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3675e6b82de432e6).
 
-- [`audio\dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18060)
+- [`audio\dsp\iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17581)
 
   Create IIR filter from design template
 
-  **Call shape [`iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18060):**
+  **Call shape [`iirfilt_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17581):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -1448,11 +1448,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bab63380b5ed3fd9).
 
-- [`audio\dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26132)
+- [`audio\dsp\iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20309)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
-  **Call shape [`iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26132):**
+  **Call shape [`iirfilt_crcf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20309):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_create_sos(input__b input__a input__nsos)
@@ -1464,11 +1464,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b2f9166f12aa60d6).
 
-- [`audio\dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7412)
+- [`audio\dsp\iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9869)
 
   Destroy iirfilt object, freeing all internal memory
 
-  **Call shape [`iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7412):**
+  **Call shape [`iirfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9869):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_destroy(input__q)
@@ -1480,11 +1480,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_89e519f21c706367).
 
-- [`audio\dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17273)
+- [`audio\dsp\iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16173)
 
   Compute filter output given a single input sample
 
-  **Call shape [`iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17273):**
+  **Call shape [`iirfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16173):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_execute(input__q input__x input__y)
@@ -1496,11 +1496,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3114fb1ee36e83eb).
 
-- [`audio\dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17338)
+- [`audio\dsp\iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16204)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
-  **Call shape [`iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17338):**
+  **Call shape [`iirfilt_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16204):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_execute_block(input__q input__x input__n input__y)
@@ -1512,11 +1512,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d3a6b76d983157a5).
 
-- [`audio\dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17320)
+- [`audio\dsp\iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16158)
 
   Compute complex frequency response of filter object
 
-  **Call shape [`iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17320):**
+  **Call shape [`iirfilt_crcf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16158):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_freqresponse(input__q input__fc input__H)
@@ -1528,11 +1528,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5205f1e584292267).
 
-- [`audio\dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7435)
+- [`audio\dsp\iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9895)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
-  **Call shape [`iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7435):**
+  **Call shape [`iirfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9895):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_get_length(input__q)
@@ -1544,11 +1544,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4865e593d72cfdb1).
 
-- [`audio\dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17286)
+- [`audio\dsp\iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16124)
 
   Compute power spectral density response of filter object in dB
 
-  **Call shape [`iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17286):**
+  **Call shape [`iirfilt_crcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16124):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_get_psd(input__q input__fc)
@@ -1560,11 +1560,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2bde63e499122739).
 
-- [`audio\dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17351)
+- [`audio\dsp\iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16186)
 
   Get output scaling for filter
 
-  **Call shape [`iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17351):**
+  **Call shape [`iirfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16186):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_get_scale(input__q input__scale)
@@ -1576,11 +1576,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f6a697807dce48f1).
 
-- [`audio\dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17293)
+- [`audio\dsp\iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16131)
 
   Compute and return group delay of filter object
 
-  **Call shape [`iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17293):**
+  **Call shape [`iirfilt_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16131):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_groupdelay(input__q input__fc)
@@ -1592,11 +1592,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_465409cdb8485d86).
 
-- [`audio\dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7418)
+- [`audio\dsp\iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9876)
 
   Print iirfilt object properties to stdout
 
-  **Call shape [`iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7418):**
+  **Call shape [`iirfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L9876):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_print(input__q)
@@ -1608,11 +1608,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_10a35d770f21b6f5).
 
-- [`audio\dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7424)
+- [`audio\dsp\iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9883)
 
   Reset iirfilt object internals
 
-  **Call shape [`iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7424):**
+  **Call shape [`iirfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9883):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_reset(input__q)
@@ -1624,11 +1624,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d2a8e49214cdcc7).
 
-- [`audio\dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17305)
+- [`audio\dsp\iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16143)
 
   Set output scaling for filter
 
-  **Call shape [`iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17305):**
+  **Call shape [`iirfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16143):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_crcf_set_scale(input__q input__scale)
@@ -1640,11 +1640,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_62795bb12f7bcb12).
 
-- [`audio\dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7446)
+- [`audio\dsp\iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9917)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7446):**
+  **Call shape [`iirfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9917):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_copy(input__q)
@@ -1656,11 +1656,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_57be17301121f636).
 
-- [`audio\dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26719)
+- [`audio\dsp\iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L20913)
 
   Create infinite impulse response filter from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26719):**
+  **Call shape [`iirfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L20913):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create(input__b input__nb input__a input__na)
@@ -1672,11 +1672,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ba8fd4ac877e768).
 
-- [`audio\dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11514)
+- [`audio\dsp\iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8462)
 
   Create simple first-order DC-blocking filter with transfer function \( H(z) = \frac{1 - z^{-1}}{1 - (1-\alpha)z^{-1}} \)
 
-  **Call shape [`iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L11514):**
+  **Call shape [`iirfilt_rrrf_create_dc_blocker`](../../docs/core_catalog/bindings/audio.lm2#L8462):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_dc_blocker(input__alpha)
@@ -1688,11 +1688,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_089cb1bc2b113e79).
 
-- [`audio\dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29546)
+- [`audio\dsp\iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29129)
 
   Create 8th-order differentiator filter
 
-  **Call shape [`iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29546):**
+  **Call shape [`iirfilt_rrrf_create_differentiator`](../../docs/core_catalog/bindings/audio.lm2#L29129):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_differentiator()
@@ -1704,11 +1704,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_683c778a487d46ef).
 
-- [`audio\dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29552)
+- [`audio\dsp\iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29135)
 
   Create 8th-order integrator filter
 
-  **Call shape [`iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29552):**
+  **Call shape [`iirfilt_rrrf_create_integrator`](../../docs/core_catalog/bindings/audio.lm2#L29135):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_integrator()
@@ -1720,11 +1720,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c0a7653a277ed27f).
 
-- [`audio\dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27464)
+- [`audio\dsp\iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25745)
 
   Create simplified low-pass Butterworth IIR filter
 
-  **Call shape [`iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L27464):**
+  **Call shape [`iirfilt_rrrf_create_lowpass`](../../docs/core_catalog/bindings/audio.lm2#L25745):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_lowpass(input__order input__fc)
@@ -1736,11 +1736,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ceaccffb4d6697c).
 
-- [`audio\dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11722)
+- [`audio\dsp\iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8670)
 
   Create filter to operate as second-order integrating phase-locked loop (active lag design)
 
-  **Call shape [`iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L11722):**
+  **Call shape [`iirfilt_rrrf_create_pll`](../../docs/core_catalog/bindings/audio.lm2#L8670):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_pll(input__w input__zeta input__K)
@@ -1752,11 +1752,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5031cfb7a1bb3d5e).
 
-- [`audio\dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18084)
+- [`audio\dsp\iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17605)
 
   Create IIR filter from design template
 
-  **Call shape [`iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L18084):**
+  **Call shape [`iirfilt_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L17605):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_prototype(input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -1768,11 +1768,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01a8e5d8be610d9f).
 
-- [`audio\dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26146)
+- [`audio\dsp\iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20323)
 
   Create IIR filter using 2nd-order sections from external coefficients.
 
-  **Call shape [`iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L26146):**
+  **Call shape [`iirfilt_rrrf_create_sos`](../../docs/core_catalog/bindings/audio.lm2#L20323):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_create_sos(input__b input__a input__nsos)
@@ -1784,11 +1784,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_abbc5c457af66e6e).
 
-- [`audio\dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7456)
+- [`audio\dsp\iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9928)
 
   Destroy iirfilt object, freeing all internal memory
 
-  **Call shape [`iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7456):**
+  **Call shape [`iirfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9928):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_destroy(input__q)
@@ -1800,11 +1800,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c7a376c026621be2).
 
-- [`audio\dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17413)
+- [`audio\dsp\iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16251)
 
   Compute filter output given a single input sample
 
-  **Call shape [`iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17413):**
+  **Call shape [`iirfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16251):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_execute(input__q input__x input__y)
@@ -1816,11 +1816,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab7a009bdc485393).
 
-- [`audio\dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17444)
+- [`audio\dsp\iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16297)
 
   Execute the filter on a block of input samples; in-place operation is permitted (the input and output buffers may be the same)
 
-  **Call shape [`iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17444):**
+  **Call shape [`iirfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16297):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_execute_block(input__q input__x input__n input__y)
@@ -1832,11 +1832,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d2102cbe2dcd8ec).
 
-- [`audio\dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17398)
+- [`audio\dsp\iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16266)
 
   Compute complex frequency response of filter object
 
-  **Call shape [`iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L17398):**
+  **Call shape [`iirfilt_rrrf_freqresponse`](../../docs/core_catalog/bindings/audio.lm2#L16266):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_freqresponse(input__q input__fc input__H)
@@ -1848,11 +1848,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77c1d1ee1e0928d8).
 
-- [`audio\dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7479)
+- [`audio\dsp\iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9954)
 
   Return number of coefficients for iirfilt object (maximum between the feed-forward and feed-back coefficients). Note that the filter length = filter order + 1
 
-  **Call shape [`iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L7479):**
+  **Call shape [`iirfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L9954):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_get_length(input__q)
@@ -1864,11 +1864,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_924eec9d76327512).
 
-- [`audio\dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17364)
+- [`audio\dsp\iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16217)
 
   Compute power spectral density response of filter object in dB
 
-  **Call shape [`iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L17364):**
+  **Call shape [`iirfilt_rrrf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L16217):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_get_psd(input__q input__fc)
@@ -1880,11 +1880,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_48b63c57d0c3cc95).
 
-- [`audio\dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17426)
+- [`audio\dsp\iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16279)
 
   Get output scaling for filter
 
-  **Call shape [`iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L17426):**
+  **Call shape [`iirfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L16279):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_get_scale(input__q input__scale)
@@ -1896,11 +1896,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc6d34676772b74e).
 
-- [`audio\dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17371)
+- [`audio\dsp\iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16224)
 
   Compute and return group delay of filter object
 
-  **Call shape [`iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17371):**
+  **Call shape [`iirfilt_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16224):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_groupdelay(input__q input__fc)
@@ -1912,11 +1912,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4dd5ff2a8644f794).
 
-- [`audio\dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7462)
+- [`audio\dsp\iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9935)
 
   Print iirfilt object properties to stdout
 
-  **Call shape [`iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7462):**
+  **Call shape [`iirfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L9935):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_print(input__q)
@@ -1928,11 +1928,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4155ed582496446b).
 
-- [`audio\dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7468)
+- [`audio\dsp\iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9942)
 
   Reset iirfilt object internals
 
-  **Call shape [`iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7468):**
+  **Call shape [`iirfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9942):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_reset(input__q)
@@ -1944,11 +1944,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9d2210b31c5cb54).
 
-- [`audio\dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17383)
+- [`audio\dsp\iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16236)
 
   Set output scaling for filter
 
-  **Call shape [`iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L17383):**
+  **Call shape [`iirfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L16236):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfilt_rrrf_set_scale(input__q input__scale)
@@ -1970,11 +1970,11 @@ Design filters and process sample sequences.
 | `_x`, `_y` | One input sample and destination for one output sample. |
 | `_fc` | Normalized frequency for evaluating group delay. |
 
-- [`audio\dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7490)
+- [`audio\dsp\iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9975)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7490):**
+  **Call shape [`iirfiltsos_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L9975):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_copy(input__q)
@@ -1986,11 +1986,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bed88f9e91f5635b).
 
-- [`audio\dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29717)
+- [`audio\dsp\iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30408)
 
   create 2nd-order infinite impulse response filter
 
-  **Call shape [`iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L29717):**
+  **Call shape [`iirfiltsos_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30408):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_create(input__b input__a)
@@ -2002,11 +2002,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f55f85fe4cf86041).
 
-- [`audio\dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7500)
+- [`audio\dsp\iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9985)
 
   destroy iirfiltsos object, freeing all internal memory
 
-  **Call shape [`iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7500):**
+  **Call shape [`iirfiltsos_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9985):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_destroy(input__q)
@@ -2018,11 +2018,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6133e279589d5e7f).
 
-- [`audio\dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17459)
+- [`audio\dsp\iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16325)
 
   compute filter output
 
-  **Call shape [`iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17459):**
+  **Call shape [`iirfiltsos_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16325):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_execute(input__q input__x input__y)
@@ -2034,11 +2034,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3655d19fe2cf4cee).
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17467)
+- [`audio\dsp\iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16333)
 
   compute filter output, direct-form I method
 
-  **Call shape [`iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17467):**
+  **Call shape [`iirfiltsos_cccf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16333):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df1(input__q input__x input__y)
@@ -2050,11 +2050,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_707ef84f525a8088).
 
-- [`audio\dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17475)
+- [`audio\dsp\iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16341)
 
   compute filter output, direct-form II method
 
-  **Call shape [`iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17475):**
+  **Call shape [`iirfiltsos_cccf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16341):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_execute_df2(input__q input__x input__y)
@@ -2066,11 +2066,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_85e026624dc21bbf).
 
-- [`audio\dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17488)
+- [`audio\dsp\iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16310)
 
   compute and return group delay of filter object
 
-  **Call shape [`iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17488):**
+  **Call shape [`iirfiltsos_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16310):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_groupdelay(input__q input__fc)
@@ -2082,11 +2082,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3c303501ffa97df1).
 
-- [`audio\dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7506)
+- [`audio\dsp\iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9991)
 
   print iirfiltsos object properties to stdout
 
-  **Call shape [`iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7506):**
+  **Call shape [`iirfiltsos_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L9991):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_print(input__q)
@@ -2098,11 +2098,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_22fda9da52eff7e4).
 
-- [`audio\dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7512)
+- [`audio\dsp\iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9997)
 
   clear/reset iirfiltsos object internals
 
-  **Call shape [`iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7512):**
+  **Call shape [`iirfiltsos_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L9997):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_reset(input__q)
@@ -2114,11 +2114,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ddc69b5c4a3f0f7).
 
-- [`audio\dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17503)
+- [`audio\dsp\iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16356)
 
   explicitly set 2nd-order IIR filter coefficients
 
-  **Call shape [`iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17503):**
+  **Call shape [`iirfiltsos_cccf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16356):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_cccf_set_coefficients(input__q input__b input__a)
@@ -2130,11 +2130,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f47b2e483746ab68).
 
-- [`audio\dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7523)
+- [`audio\dsp\iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10018)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7523):**
+  **Call shape [`iirfiltsos_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10018):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_copy(input__q)
@@ -2146,11 +2146,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_980f2a134890dd46).
 
-- [`audio\dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29748)
+- [`audio\dsp\iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30338)
 
   create 2nd-order infinite impulse response filter
 
-  **Call shape [`iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L29748):**
+  **Call shape [`iirfiltsos_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30338):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_create(input__b input__a)
@@ -2162,11 +2162,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9f17d2dce2861778).
 
-- [`audio\dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7533)
+- [`audio\dsp\iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10028)
 
   destroy iirfiltsos object, freeing all internal memory
 
-  **Call shape [`iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7533):**
+  **Call shape [`iirfiltsos_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10028):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_destroy(input__q)
@@ -2178,11 +2178,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f8b390ba193fd8ac).
 
-- [`audio\dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17518)
+- [`audio\dsp\iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16384)
 
   compute filter output
 
-  **Call shape [`iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17518):**
+  **Call shape [`iirfiltsos_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16384):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_execute(input__q input__x input__y)
@@ -2194,11 +2194,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_418de1b6e64c269e).
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17526)
+- [`audio\dsp\iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16392)
 
   compute filter output, direct-form I method
 
-  **Call shape [`iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17526):**
+  **Call shape [`iirfiltsos_crcf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16392):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df1(input__q input__x input__y)
@@ -2210,11 +2210,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c786075b4689b505).
 
-- [`audio\dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17534)
+- [`audio\dsp\iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16400)
 
   compute filter output, direct-form II method
 
-  **Call shape [`iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17534):**
+  **Call shape [`iirfiltsos_crcf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16400):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_execute_df2(input__q input__x input__y)
@@ -2226,11 +2226,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_51332b59f045d3c1).
 
-- [`audio\dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17547)
+- [`audio\dsp\iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16369)
 
   compute and return group delay of filter object
 
-  **Call shape [`iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17547):**
+  **Call shape [`iirfiltsos_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16369):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_groupdelay(input__q input__fc)
@@ -2242,11 +2242,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d12711665afd291).
 
-- [`audio\dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7539)
+- [`audio\dsp\iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10034)
 
   print iirfiltsos object properties to stdout
 
-  **Call shape [`iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7539):**
+  **Call shape [`iirfiltsos_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10034):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_print(input__q)
@@ -2258,11 +2258,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_de4674e7119f09bd).
 
-- [`audio\dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7545)
+- [`audio\dsp\iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10040)
 
   clear/reset iirfiltsos object internals
 
-  **Call shape [`iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7545):**
+  **Call shape [`iirfiltsos_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10040):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_reset(input__q)
@@ -2274,11 +2274,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e857547d35264866).
 
-- [`audio\dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17562)
+- [`audio\dsp\iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16415)
 
   explicitly set 2nd-order IIR filter coefficients
 
-  **Call shape [`iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17562):**
+  **Call shape [`iirfiltsos_crcf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16415):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_crcf_set_coefficients(input__q input__b input__a)
@@ -2290,11 +2290,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f991b26970849b7f).
 
-- [`audio\dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7556)
+- [`audio\dsp\iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10061)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7556):**
+  **Call shape [`iirfiltsos_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10061):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_copy(input__q)
@@ -2306,11 +2306,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc0a5b69d097f2f3).
 
-- [`audio\dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29760)
+- [`audio\dsp\iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30350)
 
   create 2nd-order infinite impulse response filter
 
-  **Call shape [`iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L29760):**
+  **Call shape [`iirfiltsos_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30350):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_create(input__b input__a)
@@ -2322,11 +2322,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_df596f096cf070e0).
 
-- [`audio\dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7566)
+- [`audio\dsp\iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10071)
 
   destroy iirfiltsos object, freeing all internal memory
 
-  **Call shape [`iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7566):**
+  **Call shape [`iirfiltsos_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10071):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_destroy(input__q)
@@ -2338,11 +2338,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_612427eb2f9af6c2).
 
-- [`audio\dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17590)
+- [`audio\dsp\iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16443)
 
   compute filter output
 
-  **Call shape [`iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17590):**
+  **Call shape [`iirfiltsos_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16443):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute(input__q input__x input__y)
@@ -2354,11 +2354,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_46a5b54d11316a16).
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17598)
+- [`audio\dsp\iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16451)
 
   compute filter output, direct-form I method
 
-  **Call shape [`iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L17598):**
+  **Call shape [`iirfiltsos_rrrf_execute_df1`](../../docs/core_catalog/bindings/audio.lm2#L16451):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df1(input__q input__x input__y)
@@ -2370,11 +2370,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fd470a31396f526).
 
-- [`audio\dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17606)
+- [`audio\dsp\iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16459)
 
   compute filter output, direct-form II method
 
-  **Call shape [`iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L17606):**
+  **Call shape [`iirfiltsos_rrrf_execute_df2`](../../docs/core_catalog/bindings/audio.lm2#L16459):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_execute_df2(input__q input__x input__y)
@@ -2386,11 +2386,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e509f1f28a0cf488).
 
-- [`audio\dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17575)
+- [`audio\dsp\iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16428)
 
   compute and return group delay of filter object
 
-  **Call shape [`iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17575):**
+  **Call shape [`iirfiltsos_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16428):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_groupdelay(input__q input__fc)
@@ -2402,11 +2402,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a221c7613609bc8a).
 
-- [`audio\dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7572)
+- [`audio\dsp\iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L10077)
 
   print iirfiltsos object properties to stdout
 
-  **Call shape [`iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7572):**
+  **Call shape [`iirfiltsos_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L10077):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_print(input__q)
@@ -2418,11 +2418,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f64d11be41a7c085).
 
-- [`audio\dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7578)
+- [`audio\dsp\iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10083)
 
   clear/reset iirfiltsos object internals
 
-  **Call shape [`iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7578):**
+  **Call shape [`iirfiltsos_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10083):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_reset(input__q)
@@ -2434,11 +2434,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b20b8ef1fe89ecf3).
 
-- [`audio\dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17621)
+- [`audio\dsp\iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16474)
 
   explicitly set 2nd-order IIR filter coefficients
 
-  **Call shape [`iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L17621):**
+  **Call shape [`iirfiltsos_rrrf_set_coefficients`](../../docs/core_catalog/bindings/audio.lm2#L16474):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirfiltsos_rrrf_set_coefficients(input__q input__b input__a)
@@ -2459,11 +2459,11 @@ Design filters and process sample sequences.
 | `_x`, `_y`, `_n` | Hilbert decimator: `2×_n` real input samples → `_n` complex outputs. Interpolator: `_n` complex inputs → `2×_n` real outputs. |
 | `_ftype`, `_as`, `_ap` | FIR semi-length or IIR prototype type; attenuation/ripple are in dB. |
 
-- [`audio\dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L17636)
+- [`audio\dsp\iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L16504)
 
   Execute Hilbert transform (complex to real)
 
-  **Call shape [`iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L17636):**
+  **Call shape [`iirhilbf_c2r_execute`](../../docs/core_catalog/bindings/audio.lm2#L16504):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_c2r_execute(input__q input__x input__y)
@@ -2475,11 +2475,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bbc86634a5a64948).
 
-- [`audio\dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17676)
+- [`audio\dsp\iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16570)
 
   Execute Hilbert transform (complex to real) on a block of samples
 
-  **Call shape [`iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17676):**
+  **Call shape [`iirhilbf_c2r_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16570):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_c2r_execute_block(input__q input__x input__n input__y)
@@ -2491,11 +2491,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d47842fb32c8b4a5).
 
-- [`audio\dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7589)
+- [`audio\dsp\iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10104)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7589):**
+  **Call shape [`iirhilbf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10104):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_copy(input__q)
@@ -2507,11 +2507,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06031fdb66c1548b).
 
-- [`audio\dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L18130)
+- [`audio\dsp\iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L17651)
 
   Create a iirhilb object with a particular filter type, order, and desired pass- and stop-band attenuation.
 
-  **Call shape [`iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L18130):**
+  **Call shape [`iirhilbf_create`](../../docs/core_catalog/bindings/audio.lm2#L17651):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_create(input__ftype input__n input__ap input__as)
@@ -2523,11 +2523,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_56b053aa2803171d).
 
-- [`audio\dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30393)
+- [`audio\dsp\iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33066)
 
   Create a default iirhilb object with a particular filter order.
 
-  **Call shape [`iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30393):**
+  **Call shape [`iirhilbf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L33066):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_create_default(input__n)
@@ -2539,11 +2539,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f9e1651450232d2).
 
-- [`audio\dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L17700)
+- [`audio\dsp\iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L16527)
 
   Execute Hilbert transform decimator (real to complex)
 
-  **Call shape [`iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L17700):**
+  **Call shape [`iirhilbf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L16527):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_decim_execute(input__q input__x input__y)
@@ -2555,11 +2555,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_13686fc3217d9321).
 
-- [`audio\dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17717)
+- [`audio\dsp\iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16544)
 
   Execute Hilbert transform decimator (real to complex) on a block of samples
 
-  **Call shape [`iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17717):**
+  **Call shape [`iirhilbf_decim_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16544):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_decim_execute_block(input__q input__x input__n input__y)
@@ -2571,11 +2571,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ebb354da26f926ed).
 
-- [`audio\dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7599)
+- [`audio\dsp\iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10114)
 
   Destroy finite impulse response Hilbert transform, freeing all internally-allocated memory and objects.
 
-  **Call shape [`iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7599):**
+  **Call shape [`iirhilbf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10114):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_destroy(input__q)
@@ -2587,11 +2587,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0148bb9754f390ab).
 
-- [`audio\dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L17644)
+- [`audio\dsp\iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L16512)
 
   Execute Hilbert transform interpolator (real to complex)
 
-  **Call shape [`iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L17644):**
+  **Call shape [`iirhilbf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L16512):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_interp_execute(input__q input__x input__y)
@@ -2603,11 +2603,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eaaf6621cd9f57ff).
 
-- [`audio\dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17685)
+- [`audio\dsp\iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16579)
 
   Execute Hilbert transform interpolator (complex to real) on a block of samples
 
-  **Call shape [`iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17685):**
+  **Call shape [`iirhilbf_interp_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16579):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_interp_execute_block(input__q input__x input__n input__y)
@@ -2619,11 +2619,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_431343c1135cae17).
 
-- [`audio\dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7605)
+- [`audio\dsp\iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L10120)
 
   Print iirhilb object internals to stdout
 
-  **Call shape [`iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L7605):**
+  **Call shape [`iirhilbf_print`](../../docs/core_catalog/bindings/audio.lm2#L10120):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_print(input__q)
@@ -2635,11 +2635,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_86d392ab90bbca34).
 
-- [`audio\dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L17659)
+- [`audio\dsp\iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L16489)
 
   Execute Hilbert transform (real to complex)
 
-  **Call shape [`iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L17659):**
+  **Call shape [`iirhilbf_r2c_execute`](../../docs/core_catalog/bindings/audio.lm2#L16489):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_r2c_execute(input__q input__x input__y)
@@ -2651,11 +2651,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d93e5dc257ad87be).
 
-- [`audio\dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17726)
+- [`audio\dsp\iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16553)
 
   Execute Hilbert transform (real to complex) on a block of samples
 
-  **Call shape [`iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17726):**
+  **Call shape [`iirhilbf_r2c_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16553):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_r2c_execute_block(input__q input__x input__n input__y)
@@ -2667,11 +2667,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_92e5103f2b16e543).
 
-- [`audio\dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7611)
+- [`audio\dsp\iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10126)
 
   Reset iirhilb object internal state
 
-  **Call shape [`iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7611):**
+  **Call shape [`iirhilbf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10126):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirhilbf_reset(input__q)
@@ -2695,11 +2695,11 @@ Design filters and process sample sequences.
 | `_ftype` | Prototype type; for pulse-shaping filters, `_k` is samples per symbol, `_m` delay in symbols, `_beta` roll-off, and `_dt`/`_mu` a fractional-sample offset. |
 | `_fc`, `_f0`, `_as`, `_ap` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7622)
+- [`audio\dsp\iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10147)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7622):**
+  **Call shape [`iirinterp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10147):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_copy(input__q)
@@ -2711,11 +2711,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b832d9d742c8849e).
 
-- [`audio\dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28236)
+- [`audio\dsp\iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26972)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L28236):**
+  **Call shape [`iirinterp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26972):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_create(input__M input__b input__nb input__a input__na)
@@ -2727,11 +2727,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3b2fb7f3966b13e4).
 
-- [`audio\dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29833)
+- [`audio\dsp\iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32496)
 
   Create interpolator object with default Butterworth prototype
 
-  **Call shape [`iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29833):**
+  **Call shape [`iirinterp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32496):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_create_default(input__M input__order)
@@ -2743,11 +2743,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a756881d3259e3f2).
 
-- [`audio\dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27265)
+- [`audio\dsp\iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26425)
 
   Create IIR interpolator from prototype
 
-  **Call shape [`iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27265):**
+  **Call shape [`iirinterp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26425):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -2759,11 +2759,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cdaf7a2859bf96bb).
 
-- [`audio\dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7632)
+- [`audio\dsp\iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10157)
 
   Destroy interpolator object and free internal memory
 
-  **Call shape [`iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7632):**
+  **Call shape [`iirinterp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10157):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_destroy(input__q)
@@ -2775,11 +2775,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4374b2abdbd66b38).
 
-- [`audio\dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17741)
+- [`audio\dsp\iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16607)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape [`iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17741):**
+  **Call shape [`iirinterp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16607):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_execute(input__q input__x input__y)
@@ -2791,11 +2791,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_30a5a57e160e1db5).
 
-- [`audio\dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17771)
+- [`audio\dsp\iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16624)
 
   Execute interpolation on block of input samples
 
-  **Call shape [`iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17771):**
+  **Call shape [`iirinterp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16624):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_execute_block(input__q input__x input__n input__y)
@@ -2807,11 +2807,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_140f302dfb0e1077).
 
-- [`audio\dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17754)
+- [`audio\dsp\iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16592)
 
   Compute and return group delay of object
 
-  **Call shape [`iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17754):**
+  **Call shape [`iirinterp_cccf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16592):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_groupdelay(input__q input__fc)
@@ -2823,11 +2823,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a33249ad7ff16934).
 
-- [`audio\dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7638)
+- [`audio\dsp\iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L10163)
 
   Print interpolator object internals to stdout
 
-  **Call shape [`iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L7638):**
+  **Call shape [`iirinterp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L10163):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_print(input__q)
@@ -2839,11 +2839,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e58def10e6c8a86c).
 
-- [`audio\dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7644)
+- [`audio\dsp\iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10169)
 
   Reset interpolator object
 
-  **Call shape [`iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7644):**
+  **Call shape [`iirinterp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10169):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_cccf_reset(input__q)
@@ -2855,11 +2855,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b4fa7cb3f75932ae).
 
-- [`audio\dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7655)
+- [`audio\dsp\iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10190)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7655):**
+  **Call shape [`iirinterp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10190):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_copy(input__q)
@@ -2871,11 +2871,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ec932455b6464e3f).
 
-- [`audio\dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28513)
+- [`audio\dsp\iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26737)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L28513):**
+  **Call shape [`iirinterp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26737):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_create(input__M input__b input__nb input__a input__na)
@@ -2887,11 +2887,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9793eefb841489d2).
 
-- [`audio\dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29845)
+- [`audio\dsp\iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32508)
 
   Create interpolator object with default Butterworth prototype
 
-  **Call shape [`iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29845):**
+  **Call shape [`iirinterp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32508):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_create_default(input__M input__order)
@@ -2903,11 +2903,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e583350925eddc4d).
 
-- [`audio\dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27291)
+- [`audio\dsp\iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26451)
 
   Create IIR interpolator from prototype
 
-  **Call shape [`iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27291):**
+  **Call shape [`iirinterp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26451):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -2919,11 +2919,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d6663cc2a424d91).
 
-- [`audio\dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7665)
+- [`audio\dsp\iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10200)
 
   Destroy interpolator object and free internal memory
 
-  **Call shape [`iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7665):**
+  **Call shape [`iirinterp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10200):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_destroy(input__q)
@@ -2935,11 +2935,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bdca21278ea09bd1).
 
-- [`audio\dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17786)
+- [`audio\dsp\iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16652)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape [`iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17786):**
+  **Call shape [`iirinterp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16652):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_execute(input__q input__x input__y)
@@ -2951,11 +2951,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_723d944c0614b79a).
 
-- [`audio\dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17816)
+- [`audio\dsp\iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16669)
 
   Execute interpolation on block of input samples
 
-  **Call shape [`iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17816):**
+  **Call shape [`iirinterp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16669):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_execute_block(input__q input__x input__n input__y)
@@ -2967,11 +2967,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_781885c46e2b9b8a).
 
-- [`audio\dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17799)
+- [`audio\dsp\iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16637)
 
   Compute and return group delay of object
 
-  **Call shape [`iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17799):**
+  **Call shape [`iirinterp_crcf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16637):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_groupdelay(input__q input__fc)
@@ -2983,11 +2983,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d332240456ae23e2).
 
-- [`audio\dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7671)
+- [`audio\dsp\iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10206)
 
   Print interpolator object internals to stdout
 
-  **Call shape [`iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L7671):**
+  **Call shape [`iirinterp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L10206):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_print(input__q)
@@ -2999,11 +2999,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97871099d92dbec7).
 
-- [`audio\dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7677)
+- [`audio\dsp\iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10212)
 
   Reset interpolator object
 
-  **Call shape [`iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7677):**
+  **Call shape [`iirinterp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10212):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_crcf_reset(input__q)
@@ -3015,11 +3015,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3ffb3685db6520de).
 
-- [`audio\dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7688)
+- [`audio\dsp\iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10233)
 
   Copy object including all internal objects and state
 
-  **Call shape [`iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L7688):**
+  **Call shape [`iirinterp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L10233):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_copy(input__q)
@@ -3031,11 +3031,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_604977bb147f2ecf).
 
-- [`audio\dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28534)
+- [`audio\dsp\iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26758)
 
   Create infinite impulse response interpolator from external coefficients. Note that the number of feed-forward and feed-back coefficients do not need to be equal, but they do need to be non-zero. Furthermore, the first feed-back coefficient \(a_0\) cannot be equal to zero, otherwise the filter will be invalid as this value is factored out from all coefficients. For stability reasons the number of coefficients should reasonably not exceed about 8 for single-precision floating-point.
 
-  **Call shape [`iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L28534):**
+  **Call shape [`iirinterp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26758):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_create(input__M input__b input__nb input__a input__na)
@@ -3047,11 +3047,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0cdfc5a18edfb57d).
 
-- [`audio\dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29857)
+- [`audio\dsp\iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32520)
 
   Create interpolator object with default Butterworth prototype
 
-  **Call shape [`iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L29857):**
+  **Call shape [`iirinterp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32520):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_create_default(input__M input__order)
@@ -3063,11 +3063,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_691eb069a440f3f6).
 
-- [`audio\dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27317)
+- [`audio\dsp\iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26477)
 
   Create IIR interpolator from prototype
 
-  **Call shape [`iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L27317):**
+  **Call shape [`iirinterp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L26477):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_create_prototype(input__M input__ftype input__btype input__format input__order input__fc input__f0 input__ap input__as)
@@ -3079,11 +3079,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71538ce751a1b8f4).
 
-- [`audio\dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7698)
+- [`audio\dsp\iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10243)
 
   Destroy interpolator object and free internal memory
 
-  **Call shape [`iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7698):**
+  **Call shape [`iirinterp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10243):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_destroy(input__q)
@@ -3095,11 +3095,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_12245c799040fe02).
 
-- [`audio\dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17844)
+- [`audio\dsp\iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16697)
 
   Execute interpolation on single input sample and write \(M\) output samples (\(M\) is the interpolation factor)
 
-  **Call shape [`iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17844):**
+  **Call shape [`iirinterp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L16697):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_execute(input__q input__x input__y)
@@ -3111,11 +3111,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dd04a1b8c86e9d05).
 
-- [`audio\dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17861)
+- [`audio\dsp\iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16714)
 
   Execute interpolation on block of input samples
 
-  **Call shape [`iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L17861):**
+  **Call shape [`iirinterp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L16714):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_execute_block(input__q input__x input__n input__y)
@@ -3127,11 +3127,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bd9f37ed3dceaf5a).
 
-- [`audio\dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17829)
+- [`audio\dsp\iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16682)
 
   Compute and return group delay of object
 
-  **Call shape [`iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L17829):**
+  **Call shape [`iirinterp_rrrf_groupdelay`](../../docs/core_catalog/bindings/audio.lm2#L16682):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_groupdelay(input__q input__fc)
@@ -3143,11 +3143,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0691e72cc69a7942).
 
-- [`audio\dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7704)
+- [`audio\dsp\iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L10249)
 
   Print interpolator object internals to stdout
 
-  **Call shape [`iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L7704):**
+  **Call shape [`iirinterp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L10249):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_print(input__q)
@@ -3159,11 +3159,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4639f9321fde3eaf).
 
-- [`audio\dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7710)
+- [`audio\dsp\iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10255)
 
   Reset interpolator object
 
-  **Call shape [`iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L7710):**
+  **Call shape [`iirinterp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L10255):**
 
   ```lm2
   audio\dsp\liquid_dsp\iirinterp_rrrf_reset(input__q)
@@ -3185,11 +3185,11 @@ Design filters and process sample sequences.
 | `_fc`, `_H`, `_nfft` | Normalized frequency, complex-response destination and FFT size for response evaluation. |
 | `_rms`, `_max` | Output RMS and maximum values of the characteristic computed by the selected function. |
 
-- [`audio\dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L26514)
+- [`audio\dsp\liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L20736)
 
   liquid_filter_autocorr()
 
-  **Call shape [`liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L26514):**
+  **Call shape [`liquid_filter_autocorr`](../../docs/core_catalog/bindings/audio.lm2#L20736):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_autocorr(input__h input__h_len input__lag)
@@ -3201,11 +3201,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bb3d0c17aae3734f).
 
-- [`audio\dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L26757)
+- [`audio\dsp\liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L20951)
 
   liquid_filter_crosscorr()
 
-  **Call shape [`liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L26757):**
+  **Call shape [`liquid_filter_crosscorr`](../../docs/core_catalog/bindings/audio.lm2#L20951):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
@@ -3217,11 +3217,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_bc5bc098c9c19d9e).
 
-- [`audio\dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L26499)
+- [`audio\dsp\liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L20721)
 
   Compute relative out-of-band energy
 
-  **Call shape [`liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L26499):**
+  **Call shape [`liquid_filter_energy`](../../docs/core_catalog/bindings/audio.lm2#L20721):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
@@ -3233,11 +3233,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c8364b87c175e8a7).
 
-- [`audio\dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L27016)
+- [`audio\dsp\liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L21238)
 
   liquid_filter_isi()
 
-  **Call shape [`liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L27016):**
+  **Call shape [`liquid_filter_isi`](../../docs/core_catalog/bindings/audio.lm2#L21238):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
@@ -3249,11 +3249,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_530fbdcccb9f56fe).
 
-- [`audio\dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L24742)
+- [`audio\dsp\liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L22443)
 
   Get static frequency response from filter coefficients at particular frequency with complex coefficients
 
-  **Call shape [`liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L24742):**
+  **Call shape [`liquid_freqrespcf`](../../docs/core_catalog/bindings/audio.lm2#L22443):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_freqrespcf(input__h input__h_len input__fc input__H)
@@ -3265,11 +3265,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_16e5e76aae4d02ac).
 
-- [`audio\dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L26457)
+- [`audio\dsp\liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L20704)
 
   Get static frequency response from filter coefficients at particular frequency with real-valued coefficients
 
-  **Call shape [`liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L26457):**
+  **Call shape [`liquid_freqrespf`](../../docs/core_catalog/bindings/audio.lm2#L20704):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_freqrespf(input__h input__h_len input__fc input__H)
@@ -3281,11 +3281,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6d6666447cca4f27).
 
-- [`audio\dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L26651)
+- [`audio\dsp\liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L20845)
 
   solve the Yule-Walker equations using Levinson-Durbin recursion for _symmetric_ autocorrelation
 
-  **Call shape [`liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L26651):**
+  **Call shape [`liquid_levinson`](../../docs/core_catalog/bindings/audio.lm2#L20845):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
@@ -3297,11 +3297,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a6c9fe3fefa004f6).
 
-- [`audio\dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L27033)
+- [`audio\dsp\liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L21255)
 
   linear prediction
 
-  **Call shape [`liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L27033):**
+  **Call shape [`liquid_lpc`](../../docs/core_catalog/bindings/audio.lm2#L21255):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
@@ -3322,11 +3322,11 @@ Design filters and process sample sequences.
 | `_n`, `_k`, `_m` | Window length and selected rank; the constructor specifies a window of `_n` or `2×_m+1`. |
 | `_x`, `_y`, `_n` | Input `_x` and output `_y` samples; block forms process `_n` elements. |
 
-- [`audio\dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8934)
+- [`audio\dsp\ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29468)
 
   Copy object including all internal objects and state
 
-  **Call shape [`ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L8934):**
+  **Call shape [`ordfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29468):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_copy(input__q)
@@ -3338,11 +3338,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b6d2ad944d6ef065).
 
-- [`audio\dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30341)
+- [`audio\dsp\ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L33016)
 
   Create a order-statistic filter (ordfilt) object by specifying the buffer size and appropriate sample index of order statistic.
 
-  **Call shape [`ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30341):**
+  **Call shape [`ordfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L33016):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_create(input__n input__k)
@@ -3354,11 +3354,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e63ea472b822ee87).
 
-- [`audio\dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30260)
+- [`audio\dsp\ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L32923)
 
   Create a median filter by specifying buffer semi-length.
 
-  **Call shape [`ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L30260):**
+  **Call shape [`ordfilt_rrrf_create_medfilt`](../../docs/core_catalog/bindings/audio.lm2#L32923):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_create_medfilt(input__m)
@@ -3370,11 +3370,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d92ffab98b3a9b0f).
 
-- [`audio\dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8944)
+- [`audio\dsp\ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29478)
 
   Destroy filter object and free all internal memory
 
-  **Call shape [`ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8944):**
+  **Call shape [`ordfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29478):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_destroy(input__q)
@@ -3386,11 +3386,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_99b54beec7d06f1b).
 
-- [`audio\dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19751)
+- [`audio\dsp\ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L18896)
 
   Execute on the filter's internal buffer
 
-  **Call shape [`ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L19751):**
+  **Call shape [`ordfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L18896):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_execute(input__q input__y)
@@ -3402,11 +3402,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3295943aae9b33bc).
 
-- [`audio\dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L19784)
+- [`audio\dsp\ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L18929)
 
   Execute the filter on a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
-  **Call shape [`ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L19784):**
+  **Call shape [`ordfilt_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L18929):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_execute_block(input__q input__x input__n input__y)
@@ -3418,11 +3418,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2726d7cbb51a2897).
 
-- [`audio\dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L19738)
+- [`audio\dsp\ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L18883)
 
   Execute filter on one sample, equivalent to push() and execute()
 
-  **Call shape [`ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L19738):**
+  **Call shape [`ordfilt_rrrf_execute_one`](../../docs/core_catalog/bindings/audio.lm2#L18883):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_execute_one(input__q input__x input__y)
@@ -3434,11 +3434,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8f3b2709397e6fef).
 
-- [`audio\dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L8950)
+- [`audio\dsp\ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29484)
 
   Print filter object information to stdout
 
-  **Call shape [`ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L8950):**
+  **Call shape [`ordfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29484):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_print(input__q)
@@ -3450,11 +3450,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c9edd97f126cf422).
 
-- [`audio\dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L19723)
+- [`audio\dsp\ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L18868)
 
   Push sample into filter object's internal buffer
 
-  **Call shape [`ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L19723):**
+  **Call shape [`ordfilt_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L18868):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_push(input__q input__x)
@@ -3466,11 +3466,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e334bd17d4312a8).
 
-- [`audio\dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8956)
+- [`audio\dsp\ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29490)
 
   Reset filter object's internal buffer
 
-  **Call shape [`ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L8956):**
+  **Call shape [`ordfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29490):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_reset(input__q)
@@ -3482,11 +3482,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b437fcc5cdbf9753).
 
-- [`audio\dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L19766)
+- [`audio\dsp\ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L18911)
 
   Write block of samples into object's internal buffer
 
-  **Call shape [`ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L19766):**
+  **Call shape [`ordfilt_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L18911):**
 
   ```lm2
   audio\dsp\liquid_dsp\ordfilt_rrrf_write(input__q input__x input__n)
@@ -3506,11 +3506,11 @@ Design filters and process sample sequences.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y0`, `_y1` | Two input samples `_x` and the bank’s low-pass `_y0` and high-pass `_y1` outputs. |
 
-- [`audio\dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20343)
+- [`audio\dsp\resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23497)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
-  **Call shape [`resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20343):**
+  **Call shape [`resamp2_cccf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23497):**
 
   ```lm2
   audio\dsp\liquid_dsp\resamp2_cccf_filter_execute(input__q input__x input__y0 input__y1)
@@ -3522,11 +3522,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5fa3003f71bfeae4).
 
-- [`audio\dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20440)
+- [`audio\dsp\resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23607)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
-  **Call shape [`resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20440):**
+  **Call shape [`resamp2_crcf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23607):**
 
   ```lm2
   audio\dsp\liquid_dsp\resamp2_crcf_filter_execute(input__q input__x input__y0 input__y1)
@@ -3538,11 +3538,11 @@ Design filters and process sample sequences.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_57460425a7c8ca2b).
 
-- [`audio\dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20578)
+- [`audio\dsp\resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23717)
 
   Execute resampler as half-band filter for a single input sample \(x\) where \(y_0\) is the output of the effective low-pass filter, and \(y_1\) is the output of the effective high-pass filter.
 
-  **Call shape [`resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L20578):**
+  **Call shape [`resamp2_rrrf_filter_execute`](../../docs/core_catalog/bindings/audio.lm2#L23717):**
 
   ```lm2
   audio\dsp\liquid_dsp\resamp2_rrrf_filter_execute(input__q input__x input__y0 input__y1)

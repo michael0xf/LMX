@@ -34,13 +34,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `scale`, `sizeIdx`, `symbolFormat`, `bReaderProgramming`, `headerBytes`, `style` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712)
+- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L809)
 
   dmtxdecode.c
 
   **Result:** Initialized DmtxDecode struct
 
-  **Call shape [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L712):**
+  **Call shape [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L809):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -52,9 +52,9 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_a7225e271e8875c8).
 
-- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607)
+- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L704)
 
-  **Call shape [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L607):**
+  **Call shape [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L704):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -66,13 +66,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_237c9a7a3cd8cfe4).
 
-- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455)
+- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L552)
 
   Set decoding behavior property
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L455):**
+  **Call shape [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L552):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -84,13 +84,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_4f66f7892ad1395e).
 
-- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979)
+- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1112)
 
   dmtxencode.c
 
   **Result:** Initialized DmtxEncode struct
 
-  **Call shape [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L979):**
+  **Call shape [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1112):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeCreate()
@@ -102,9 +102,9 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_45263ec6cfa2e18e).
 
-- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637)
+- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L766)
 
-  **Call shape [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L637):**
+  **Call shape [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L766):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
@@ -116,13 +116,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_15a8f4fbedf8fb5c).
 
-- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653)
+- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750)
 
   Convert message into Data Mosaic image
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L653):**
+  **Call shape [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L750):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -134,13 +134,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_01b5a759f523a2c6).
 
-- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055)
+- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1215)
 
   Deinitialize encode struct
 
   **Result:** void
 
-  **Call shape [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1055):**
+  **Call shape [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1215):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -152,13 +152,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_4aa440bacc989740).
 
-- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621)
+- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L718)
 
   Get encoding behavior property
 
   **Result:** value
 
-  **Call shape [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L621):**
+  **Call shape [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L718):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -170,13 +170,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_95e595b61076b3d5).
 
-- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669)
+- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L734)
 
   Set encoding behavior property
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L669):**
+  **Call shape [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L734):**
 
   ```lm2
   image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -188,13 +188,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_488b76f6bd9ac52d).
 
-- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332)
+- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1084)
 
   dmtximage.c
 
   **Result:** XXX
 
-  **Call shape [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L332):**
+  **Call shape [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1084):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -206,13 +206,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_947bfe090bc035c0).
 
-- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756)
+- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L853)
 
   Returns pixel offset for image
 
   **Result:** pixel byte offset
 
-  **Call shape [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L756):**
+  **Call shape [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L853):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -224,9 +224,9 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_a5d2a99909236144).
 
-- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726)
+- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L823)
 
-  **Call shape [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L726):**
+  **Call shape [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L823):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -238,9 +238,9 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_9bc446ebcad97666).
 
-- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792)
+- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L889)
 
-  **Call shape [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L792):**
+  **Call shape [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L889):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -252,13 +252,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_f573d7f515c0e254).
 
-- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741)
+- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L838)
 
   Set image property
 
   **Result:** image width
 
-  **Call shape [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L741):**
+  **Call shape [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L838):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -270,13 +270,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_4ca0dafc5897e3fe).
 
-- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174)
+- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L307)
 
   dmtxmessage.c
 
   **Result:** Address of allocated memory
 
-  **Call shape [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L174):**
+  **Call shape [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L307):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -288,13 +288,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_c93e7f2e99869a44).
 
-- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021)
+- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1154)
 
   dmtxregion.c
 
   **Result:** Initialized DmtxRegion struct
 
-  **Call shape [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1021):**
+  **Call shape [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1154):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -319,13 +319,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `sizeIdx`, `fix` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043)
+- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1203)
 
   Deinitialize decode struct
 
   **Result:** void
 
-  **Call shape [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1043):**
+  **Call shape [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1203):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -337,13 +337,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_d1c1dbd849b3b6ff).
 
-- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470)
+- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L582)
 
   Returns xxx
 
   **Result:** Scaled pixel offset
 
-  **Call shape [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L470):**
+  **Call shape [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L582):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -355,9 +355,9 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_34ad71dea0863802).
 
-- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503)
+- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L600)
 
-  **Call shape [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L503):**
+  **Call shape [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L600):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -369,13 +369,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_68c8e11bf2195c81).
 
-- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439)
+- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L536)
 
   Get decoding behavior property
 
   **Result:** value
 
-  **Call shape [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L439):**
+  **Call shape [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L536):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -387,13 +387,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_13f85e5700306751).
 
-- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551)
+- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L648)
 
   Convert fitted Data Matrix region into a decoded message
 
   **Result:** Decoded message
 
-  **Call shape [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L551):**
+  **Call shape [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L648):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -405,13 +405,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_eda68b000bd64755).
 
-- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560)
+- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L657)
 
   Convert fitted Data Mosaic region into a decoded message
 
   **Result:** Decoded message
 
-  **Call shape [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L560):**
+  **Call shape [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L657):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -423,13 +423,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_1773d0f0bb1828b5).
 
-- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348)
+- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L445)
 
   Ripped out a part of dmtxDecodeMatrixRegion function to this one to parse own array
 
   **Result:** Decoded message (msg pointer) or NULL in case of failure.
 
-  **Call shape [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L348):**
+  **Call shape [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L445):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -441,13 +441,13 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_50075891edf00b90).
 
-- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485)
+- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L567)
 
   Scan individual pixel for presence of barcode edge
 
   **Result:** Detected region (if any)
 
-  **Call shape [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L485):**
+  **Call shape [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L567):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -471,13 +471,13 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 | `sizeIdx`, `attribute`, `blockIdx` | Symbol-size index, requested attribute and data-block index. |
 | `mapping`, `row`, `col`, `rows`, `cols` | Symbol-module map, module coordinates and map dimensions. |
 
-- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161)
+- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L294)
 
   Retrieve data size for a specific symbol size and block number
 
   **Result:** Attribute value
 
-  **Call shape [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L161):**
+  **Call shape [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L294):**
 
   ```lm2
   image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -489,13 +489,13 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_1ae0e69ff7a5d2c0).
 
-- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135)
+- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L268)
 
   Retrieve property based on symbol size
 
   **Result:** Attribute value
 
-  **Call shape [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L135):**
+  **Call shape [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L268):**
 
   ```lm2
   image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -507,11 +507,11 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_331e3a548b20198f).
 
-- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827)
+- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L924)
 
   dmtxsymbol.c
 
-  **Call shape [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L827):**
+  **Call shape [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L924):**
 
   ```lm2
   image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -523,13 +523,13 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_c04bec1efa55465d).
 
-- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148)
+- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L281)
 
   Retrieve symbol index from rows and columns
 
   **Result:** sizeIdx value
 
-  **Call shape [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L148):**
+  **Call shape [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L281):**
 
   ```lm2
   image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
@@ -557,9 +557,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 | `vOut` | Destination vector for an arithmetic result. |
 | `s` | Scalar vector multiplier. |
 
-- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883)
+- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L1041)
 
-  **Call shape [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L883):**
+  **Call shape [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L1041):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -571,11 +571,11 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_452f2bfc5acdc409).
 
-- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917)
+- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L1007)
 
   dmtxvector2.c
 
-  **Call shape [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L917):**
+  **Call shape [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L1007):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -587,9 +587,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_91c7ef2a7ef6cfcf).
 
-- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106)
+- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1176)
 
-  **Call shape [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L106):**
+  **Call shape [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1176):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -601,9 +601,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_c7c79190f6c24956).
 
-- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112)
+- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1182)
 
-  **Call shape [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L112):**
+  **Call shape [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1182):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -615,9 +615,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_0bf5c967c78049b2).
 
-- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121)
+- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1191)
 
-  **Call shape [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L121):**
+  **Call shape [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1191):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -629,9 +629,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_8ce0865f63ab68ef).
 
-- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031)
+- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1164)
 
-  **Call shape [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1031):**
+  **Call shape [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1164):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -643,9 +643,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_9dba7c51be2d0216).
 
-- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904)
+- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L1027)
 
-  **Call shape [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L904):**
+  **Call shape [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L1027):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -657,9 +657,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_665ebd17ac428e67).
 
-- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935)
+- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L950)
 
-  **Call shape [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L935):**
+  **Call shape [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L950):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -671,9 +671,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_11042d47fc00b341).
 
-- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890)
+- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L1048)
 
-  **Call shape [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L890):**
+  **Call shape [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L1048):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -685,9 +685,9 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_695b6186a4d543bb).
 
-- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923)
+- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L1013)
 
-  **Call shape [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L923):**
+  **Call shape [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L1013):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -709,7 +709,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d: v
+        @image\barcode\libdmtx\const_DmtxVector2: v
         return: double
         run:
             return: image\barcode\dmtxVector2Mag(v)
@@ -723,7 +723,7 @@ Native inputs of this example:
 
 The check expects the native result: `5.0`.
 
-[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L58)
+[LMX example](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/knowledge_extra_libdmtx.help.lm2#L59)
 
 Test execution status: `NOT_RUN`.
 
@@ -739,13 +739,13 @@ Test execution status: `NOT_RUN`.
 | `angle` | Rotation angle in radians. |
 | `tx`, `ty`, `sx`, `sy`, `shx`, `shy`, `b0`, `b1`, `sz` | Translation, scale, shear and perspective-transform coefficients. |
 
-- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42)
+- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L112)
 
   dmtxmatrix3.c
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L42):**
+  **Call shape [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L112):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -757,7 +757,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_c03cec2705390606).
 
-- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75)
+- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L145)
 
   Generate identity transformation matrix
 
@@ -776,7 +776,7 @@ Test execution status: `NOT_RUN`.
   +----*     +--+ /           +----*
   (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-  **Call shape [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L75):**
+  **Call shape [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L145):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -788,13 +788,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_63649bda649e8012).
 
-- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250)
+- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L383)
 
   Generate side line skew transformation
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L250):**
+  **Call shape [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L383):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -806,13 +806,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_15ca52e08d9342b7).
 
-- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260)
+- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L393)
 
   Generate side line skew transformation (inverse)
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L260):**
+  **Call shape [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L393):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -824,7 +824,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_f0facdc64d9636b2).
 
-- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272)
+- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L405)
 
   Generate top line skew transformation
 
@@ -847,7 +847,7 @@ Test execution status: `NOT_RUN`.
   +----+                         +----+
   (0,0)    (sz,0)                (0,0)    (sz,0)
 
-  **Call shape [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L272):**
+  **Call shape [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L405):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -859,13 +859,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_d513c255d4a820c9).
 
-- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282)
+- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L415)
 
   Generate top line skew transformation (inverse)
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L282):**
+  **Call shape [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L415):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -877,13 +877,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_dfe68026b2ed4295).
 
-- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64)
+- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L134)
 
   Multiply two matrices to create a third
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L64):**
+  **Call shape [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L134):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -895,13 +895,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_3af9503dcb229e93).
 
-- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50)
+- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L120)
 
   Multiply two matrices in place
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L50):**
+  **Call shape [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L120):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -913,13 +913,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_ee11bca1f4f5cc1b).
 
-- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82)
+- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L152)
 
   Print matrix contents to STDOUT
 
   **Result:** void
 
-  **Call shape [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L82):**
+  **Call shape [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L152):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -931,7 +931,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_a127f70923637aac).
 
-- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188)
+- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L321)
 
   Generate rotate transformation
 
@@ -949,7 +949,7 @@ Test execution status: `NOT_RUN`.
   +----*                        `+  - - - - - -
   (0,0)     (1,0)                     (0,0)
 
-  **Call shape [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L188):**
+  **Call shape [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L321):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -961,7 +961,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_75bcf077e25771d9).
 
-- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218)
+- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L351)
 
   Generate scale transformation matrix
 
@@ -980,7 +980,7 @@ Test execution status: `NOT_RUN`.
   +----*       `                 +----+--*
   (0,0)     (1,0)                (0,0)            (sx,0)
 
-  **Call shape [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L218):**
+  **Call shape [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L351):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -992,7 +992,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_43c2b81dd4cc312e).
 
-- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203)
+- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L336)
 
   Generate shear transformation matrix
 
@@ -1002,7 +1002,7 @@ Test execution status: `NOT_RUN`.
   m = | shx  0    0 |
   | 0    0    1 |
 
-  **Call shape [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L203):**
+  **Call shape [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L336):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1014,7 +1014,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_68ed74521f21ea13).
 
-- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233)
+- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L366)
 
   Generate translate transformation matrix
 
@@ -1033,7 +1033,7 @@ Test execution status: `NOT_RUN`.
   +----*       `                 +----+
   (0,0)     (1,0)                (0,0)     (1,0)
 
-  **Call shape [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L233):**
+  **Call shape [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L366):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1045,13 +1045,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_36d1c3c63166b090).
 
-- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951)
+- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L966)
 
   Multiply vector and matrix
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L951):**
+  **Call shape [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L966):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1063,13 +1063,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_74bde690f89d3b5b).
 
-- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841)
+- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L938)
 
   Multiply vector and matrix in place
 
   **Result:** DmtxPass | DmtxFail
 
-  **Call shape [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L841):**
+  **Call shape [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L938):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -1091,13 +1091,13 @@ Test execution status: `NOT_RUN`.
 | `t`, `msec` | Base time and milliseconds to add. |
 | `timeout` | Search deadline. |
 
-- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296)
+- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L429)
 
   Add milliseconds to time t
 
   **Result:** Adjusted time
 
-  **Call shape [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L296):**
+  **Call shape [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L429):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -1109,13 +1109,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_47222952ff8675e3).
 
-- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94)
+- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L214)
 
   Determine whether the received timeout has been exceeded
 
   **Result:** 1 (true) | 0 (false)
 
-  **Call shape [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L94):**
+  **Call shape [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L214):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -1127,11 +1127,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_349fde8f40c73756).
 
-- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969)
+- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1102)
 
   dmtxtime.c
 
-  **Call shape [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L969):**
+  **Call shape [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1102):**
 
   ```lm2
   image\barcode\libdmtx\dmtxTimeNow()
@@ -1154,13 +1154,13 @@ Test execution status: `NOT_RUN`.
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `margin` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685)
+- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L782)
 
   Test whether image contains a coordinate expressed in floating points
 
   **Result:** DmtxTrue | DmtxFalse
 
-  **Call shape [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L685):**
+  **Call shape [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L782):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -1172,13 +1172,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_c4f56e7c95ae3a32).
 
-- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774)
+- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L871)
 
   Test whether image contains a coordinate expressed in integers
 
   **Result:** DmtxTrue | DmtxFalse
 
-  **Call shape [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L774):**
+  **Call shape [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L871):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
@@ -1190,13 +1190,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_d4821525b82c4228).
 
-- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067)
+- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1227)
 
   Free libdmtx image memory
 
   **Result:** DmtxFail | DmtxPass
 
-  **Call shape [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1067):**
+  **Call shape [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1227):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -1208,9 +1208,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_b4b66f24e900201d).
 
-- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810)
+- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L907)
 
-  **Call shape [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L810):**
+  **Call shape [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L907):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1222,13 +1222,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_d9b8083b7747732c).
 
-- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699)
+- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L796)
 
   Get image width
 
   **Result:** image width
 
-  **Call shape [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L699):**
+  **Call shape [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L796):**
 
   ```lm2
   image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1251,11 +1251,11 @@ Test execution status: `NOT_RUN`.
 | `length`, `value` | Used byte count and byte to append. |
 | `passFail`, `prefix` | Success-status output and diagnostic-print prefix. |
 
-- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425)
+- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L522)
 
   dmtxbytelist.c
 
-  **Call shape [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L425):**
+  **Call shape [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L522):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -1267,9 +1267,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_b9ab17455496c1f0).
 
-- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009)
+- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1142)
 
-  **Call shape [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1009):**
+  **Call shape [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1142):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListClear(input_list)
@@ -1281,9 +1281,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_3e15c70ff2d76e68).
 
-- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374)
+- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L509)
 
-  **Call shape [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L374):**
+  **Call shape [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L509):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -1295,9 +1295,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_1ed4ffd5c707fce5).
 
-- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001)
+- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1134)
 
-  **Call shape [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1001):**
+  **Call shape [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1134):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -1309,9 +1309,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_be0ed761f58da80f).
 
-- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389)
+- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L473)
 
-  **Call shape [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L389):**
+  **Call shape [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L473):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -1323,9 +1323,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_3e7ebe8bdf05fd6e).
 
-- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401)
+- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L485)
 
-  **Call shape [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L401):**
+  **Call shape [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L485):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -1337,9 +1337,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_a6566c49f31763b6).
 
-- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412)
+- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L496)
 
-  **Call shape [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L412):**
+  **Call shape [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L496):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -1351,9 +1351,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_ae9ccc1d5c893b30).
 
-- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361)
+- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L458)
 
-  **Call shape [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L361):**
+  **Call shape [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L458):**
 
   ```lm2
   image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -1376,9 +1376,9 @@ Test execution status: `NOT_RUN`.
 | `q`, `point` | Point used for distance measurement, or output point on the ray. |
 | `t` | Position parameter along the ray. |
 
-- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308)
+- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1060)
 
-  **Call shape [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L308):**
+  **Call shape [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1060):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -1390,9 +1390,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_61cb6c7fffd4bddf).
 
-- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314)
+- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1066)
 
-  **Call shape [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L314):**
+  **Call shape [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1066):**
 
   ```lm2
   image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -1404,9 +1404,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_9bf6be919f125d2d).
 
-- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869)
+- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L980)
 
-  **Call shape [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L869):**
+  **Call shape [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L980):**
 
   ```lm2
   image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -1418,9 +1418,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_9606d7e6aba6cb83).
 
-- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855)
+- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L994)
 
-  **Call shape [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L855):**
+  **Call shape [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L994):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -1443,13 +1443,13 @@ Test execution status: `NOT_RUN`.
 | `p00`, `p01`, `p10`, `p11` | Region corners used to update its geometry. |
 | `timeout`, `constraint` | Time limit or deterministic search-work limit. |
 
-- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091)
+- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1251)
 
   Destroy region struct
 
   **Result:** void
 
-  **Call shape [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1091):**
+  **Call shape [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1251):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -1461,13 +1461,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_447baded7695bb22).
 
-- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591)
+- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L688)
 
   Find next barcode region
 
   **Result:** Detected region (if found)
 
-  **Call shape [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L591):**
+  **Call shape [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L688):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -1479,13 +1479,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_ef01c140b85f1eb8).
 
-- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577)
+- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L674)
 
   Find next barcode region
 
   **Result:** Detected region (if found)
 
-  **Call shape [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L577):**
+  **Call shape [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L674):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -1497,9 +1497,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_259cd10453e5291b).
 
-- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535)
+- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L632)
 
-  **Call shape [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L535):**
+  **Call shape [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L632):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -1511,9 +1511,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_a703e3047da0d579).
 
-- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515)
+- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L612)
 
-  **Call shape [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L515):**
+  **Call shape [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L612):**
 
   ```lm2
   image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -1534,9 +1534,9 @@ Test execution status: `NOT_RUN`.
 | --- | --- |
 | `msg` | Data Matrix message to release or inspect for reader-programming data. The version query takes no arguments. |
 
-- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960)
+- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1093)
 
-  **Call shape [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L960):**
+  **Call shape [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1093):**
 
   ```lm2
   image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1548,13 +1548,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_42365e4ea50f203a).
 
-- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079)
+- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1239)
 
   Free memory previously allocated for message
 
   **Result:** void
 
-  **Call shape [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1079):**
+  **Call shape [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1239):**
 
   ```lm2
   image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -1566,11 +1566,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_libdmtx.md#method-capi_927a26ee470651e3).
 
-- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991)
+- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1124)
 
   Use #include to merge the individual .c source files into a single combined file during preprocessing. This allows the project to be organized in files of like-functionality while still keeping a clean namespace. Specifically, internal functions can be static without losing the ability to access them "externally" from the other source files in this list.
 
-  **Call shape [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L991):**
+  **Call shape [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1124):**
 
   ```lm2
   image\barcode\libdmtx\dmtxVersion()

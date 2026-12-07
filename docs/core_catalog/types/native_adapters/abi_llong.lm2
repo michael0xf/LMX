@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiLlongRead:
     @BridgeAbi\Integer: source
-    return: llong
+    return: longlong
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        llong: value 0
+        longlong: value 0
         int: status c.lmx_abi_read_llong(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit long long")
         return: value
 ---
 BridgeAbiLlongWrite:
-    llong: value
+    longlong: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

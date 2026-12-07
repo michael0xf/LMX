@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.bool` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `native_bool` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool value )
@@ -22,7 +24,7 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_boolean`](../document.lm2#L15056):**
+**Call shape [`cbor_encode_boolean`](../document.lm2#L15442):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
@@ -42,9 +44,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
@@ -56,7 +60,7 @@ Appends the byte string `string` of length `length` to the CBOR stream provided 
 
 sa: cbor_encode_text_stringz, cbor_encode_text_string
 
-**Call shape [`cbor_encode_byte_string`](../document.lm2#L15151):**
+**Call shape [`cbor_encode_byte_string`](../document.lm2#L15375):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
@@ -74,8 +78,10 @@ Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `double` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double value )
@@ -83,7 +89,7 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_double`](../document.lm2#L15214):**
+**Call shape [`cbor_encode_double`](../document.lm2#L15399):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
@@ -103,8 +109,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `float` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float value )
@@ -112,7 +120,7 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_float`](../document.lm2#L15226):**
+**Call shape [`cbor_encode_float`](../document.lm2#L15411):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
@@ -132,8 +140,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
 | `value` | `float` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , float value )
@@ -141,7 +151,7 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_float_as_half_float`](../document.lm2#L15232):**
+**Call shape [`cbor_encode_float_as_half_float`](../document.lm2#L15417):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
@@ -161,9 +171,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `fpType` | `c.CborType` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
+| `encoder` | `@CborEncoder` | — |
+| `fpType` | `CborType` | — |
+| `value` | `const_void_ptr` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
@@ -178,7 +190,7 @@ values but does not wish to have the actual floating-point code.
 
 sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
-**Call shape [`cbor_encode_floating_point`](../document.lm2#L15044):**
+**Call shape [`cbor_encode_floating_point`](../document.lm2#L15314):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
@@ -196,8 +208,10 @@ Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_void_e131ab3011` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `const_void_ptr` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const void * value )
@@ -205,7 +219,7 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_half_float`](../document.lm2#L15163):**
+**Call shape [`cbor_encode_half_float`](../document.lm2#L15387):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
@@ -225,8 +239,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.int64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `int64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
@@ -238,7 +254,7 @@ Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder
 
 sa: cbor_encode_negative_int, cbor_encode_uint
 
-**Call shape [`cbor_encode_int`](../document.lm2#L15069):**
+**Call shape [`cbor_encode_int`](../document.lm2#L15430):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
@@ -256,8 +272,10 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `absolute_value` | `c.uint64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `absolute_value` | `uint64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
@@ -271,7 +289,7 @@ If the value `absolute_value` is zero, this function encodes -2^64.
 
 sa: cbor_encode_uint, cbor_encode_int
 
-**Call shape [`cbor_encode_negative_int`](../document.lm2#L15177):**
+**Call shape [`cbor_encode_negative_int`](../document.lm2#L15529):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
@@ -289,7 +307,9 @@ Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
@@ -297,7 +317,7 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_null`](../document.lm2#L15351):**
+**Call shape [`cbor_encode_null`](../document.lm2#L15994):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_null(input_encoder)
@@ -317,9 +337,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `raw` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@CborEncoder` | — |
+| `raw` | `const_uint8_t_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
@@ -331,7 +353,7 @@ Puts the data of length `length` in `raw` into to the encoding buffer of \a enco
 
 sa: CborError cbor_encode_byte_string
 
-**Call shape [`cbor_encode_raw`](../document.lm2#L15136):**
+**Call shape [`cbor_encode_raw`](../document.lm2#L15360):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
@@ -349,8 +371,10 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.uint8_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `uint8_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
@@ -363,7 +387,7 @@ variable contains a number that is not a valid simple type.
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_simple_value`](../document.lm2#L15202):**
+**Call shape [`cbor_encode_simple_value`](../document.lm2#L15554):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
@@ -381,8 +405,10 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `tag` | `c.CborTag` | — |
+| `encoder` | `@CborEncoder` | — |
+| `tag` | `CborTag` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
@@ -394,7 +420,7 @@ Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
 
 sa: CborTag
 
-**Call shape [`cbor_encode_tag`](../document.lm2#L15027):**
+**Call shape [`cbor_encode_tag`](../document.lm2#L15297):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
@@ -412,9 +438,11 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
@@ -426,7 +454,7 @@ Appends the text string `string` of length `length` to the CBOR stream provided 
 
 sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
-**Call shape [`cbor_encode_text_string`](../document.lm2#L15118):**
+**Call shape [`cbor_encode_text_string`](../document.lm2#L15342):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
@@ -444,8 +472,10 @@ Source: [cborencoder.c:468](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
+| `encoder` | `@CborEncoder` | — |
+| `string` | `const_char_ptr` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , const char * string )
@@ -453,7 +483,7 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_text_stringz`](../document.lm2#L15102):**
+**Call shape [`cbor_encode_text_stringz`](../document.lm2#L15326):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
@@ -473,8 +503,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `value` | `c.uint64_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `value` | `uint64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
@@ -486,7 +518,7 @@ Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encod
 
 sa: cbor_encode_negative_int, cbor_encode_int
 
-**Call shape [`cbor_encode_uint`](../document.lm2#L15189):**
+**Call shape [`cbor_encode_uint`](../document.lm2#L15541):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
@@ -504,7 +536,9 @@ Source: [cborencoder.c:342](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
+| `encoder` | `@CborEncoder` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
@@ -512,7 +546,7 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_encode_undefined`](../document.lm2#L15356):**
+**Call shape [`cbor_encode_undefined`](../document.lm2#L15999):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_undefined(input_encoder)
@@ -532,8 +566,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `containerEncoder` | `@const_CborEncoder` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -549,7 +585,7 @@ cbor_encoder_close_container_checked() instead.
 
 sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Call shape [`cbor_encoder_close_container`](../document.lm2#L15084):**
+**Call shape [`cbor_encoder_close_container`](../document.lm2#L15492):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
@@ -567,8 +603,10 @@ Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `containerEncoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `containerEncoder` | `@const_CborEncoder` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
@@ -589,7 +627,7 @@ cbor_encoder_close_container_checked() is no longer needed.
 
 sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15090):**
+**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
@@ -607,9 +645,11 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `arrayEncoder` | `@c.CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `arrayEncoder` | `@CborEncoder` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
@@ -626,7 +666,7 @@ length instead, and an indefinite length array is created.
 
 sa: cbor_encoder_create_map
 
-**Call shape [`cbor_encoder_create_array`](../document.lm2#L15250):**
+**Call shape [`cbor_encoder_create_array`](../document.lm2#L15460):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
@@ -644,9 +684,11 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parentEncoder` | `@c.CborEncoder` | — |
-| `mapEncoder` | `@c.CborEncoder` | — |
+| `parentEncoder` | `@CborEncoder` | — |
+| `mapEncoder` | `@CborEncoder` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
@@ -668,7 +710,7 @@ CborErrorDataTooLarge.
 
 sa: cbor_encoder_create_array
 
-**Call shape [`cbor_encoder_create_map`](../document.lm2#L15267):**
+**Call shape [`cbor_encoder_create_map`](../document.lm2#L15477):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
@@ -686,8 +728,10 @@ Source: [cborencoder.c:542](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
-| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `encoder` | `@const_CborEncoder` | — |
+| `buffer` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encoder , const uint8_t * buffer )
@@ -695,7 +739,7 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 
 **Native result:** `size_t`.
 
-**Call shape [`cbor_encoder_get_buffer_size`](../document.lm2#L14620):**
+**Call shape [`cbor_encoder_get_buffer_size`](../document.lm2#L15623):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
@@ -715,7 +759,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `c.lmx_storage_extra_tinycbor_readonly_CborEncoder_3de49a4b79` | — |
+| `encoder` | `@const_CborEncoder` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder * encoder )
@@ -723,7 +769,7 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 
 **Native result:** `size_t`.
 
-**Call shape [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L14443):**
+**Call shape [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L16057):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
@@ -743,8 +789,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `encoder` | `@CborEncoder` | — |
+| `buffer` | `@uint8_t` | — |
 | `size` | `size_t` | — |
 | `flags` | `int` | — |
 
@@ -756,7 +802,7 @@ Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer
 
 **Native result:** `void`.
 
-**Call shape [`cbor_encoder_init`](../document.lm2#L15284):**
+**Call shape [`cbor_encoder_init`](../document.lm2#L15515):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
@@ -774,8 +820,8 @@ Source: [cborencoder.c:190](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoder` | `@c.CborEncoder` | — |
-| `writer` | `c.CborEncoderWriteFunction` | — |
+| `encoder` | `@CborEncoder` | — |
+| `writer` | `CborEncoderWriteFunction` | — |
 | `arg3` | `@` | — |
 
 ```c
@@ -784,7 +830,7 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 
 **Native result:** `void`.
 
-**Call shape [`cbor_encoder_init_writer`](../document.lm2#L15014):**
+**Call shape [`cbor_encoder_init_writer`](../document.lm2#L15284):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
@@ -804,7 +850,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.CborError` | — |
+| `error` | `CborError` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CBOR_API const char * cbor_error_string ( CborError error )
@@ -812,7 +860,7 @@ CBOR_API const char * cbor_error_string ( CborError error )
 
 **Native result:** `const char *`.
 
-**Call shape [`cbor_error_string`](../document.lm2#L14433):**
+**Call shape [`cbor_error_string`](../document.lm2#L15153):**
 
 ```lm2
 document\binary\tinycbor\cbor_error_string(input_error)
@@ -832,11 +880,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_bd9338413f` | — |
+| `buffer` | `const_uint8_t_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.uint32_t` | — |
-| `parser` | `@c.CborParser` | — |
-| `it` | `@c.CborValue` | — |
+| `flags` | `uint32_t` | — |
+| `parser` | `@CborParser` | — |
+| `it` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
@@ -851,7 +901,7 @@ threads can iterate.
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_parser_init`](../document.lm2#L15001):**
+**Call shape [`cbor_parser_init`](../document.lm2#L15271):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
@@ -869,10 +919,12 @@ Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ops` | `c.lmx_storage_extra_tinycbor_readonly_struct_CborParserOperations_3cd04457c2` | — |
-| `parser` | `@c.CborParser` | — |
-| `it` | `@c.CborValue` | — |
+| `ops` | `@const_struct_CborParserOperations` | — |
+| `parser` | `@CborParser` | — |
+| `it` | `@CborValue` | — |
 | `token` | `@` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations * ops , CborParser * parser , CborValue * it , void * token )
@@ -880,7 +932,7 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_parser_init_reader`](../document.lm2#L14981):**
+**Call shape [`cbor_parser_init_reader`](../document.lm2#L15984):**
 
 ```lm2
 document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
@@ -900,7 +952,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_advance ( CborValue * it )
@@ -915,7 +969,7 @@ exhaustion in constrained systems.
 
 sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Call shape [`cbor_value_advance`](../document.lm2#L15370):**
+**Call shape [`cbor_value_advance`](../document.lm2#L16013):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
@@ -933,7 +987,9 @@ Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
@@ -953,7 +1009,7 @@ can use the cbor_value_advance() function instead.
 
 sa: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Call shape [`cbor_value_advance_fixed`](../document.lm2#L15377):**
+**Call shape [`cbor_value_advance_fixed`](../document.lm2#L16020):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance_fixed(input_it)
@@ -971,7 +1027,9 @@ Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
@@ -979,7 +1037,7 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_at_end`](../document.lm2#L14465):**
+**Call shape [`cbor_value_at_end`](../document.lm2#L16088):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_at_end(input_it)
@@ -999,7 +1057,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value )
@@ -1007,7 +1067,7 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_begin_string_iteration`](../document.lm2#L15399):**
+**Call shape [`cbor_value_begin_string_iteration`](../document.lm2#L16042):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
@@ -1027,8 +1087,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
@@ -1049,7 +1111,7 @@ fit in 32-bit.
 
 sa: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
-**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L14947):**
+**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
@@ -1067,10 +1129,12 @@ Source: [cborparser.c:936](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `buffer` | `@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `buffer` | `@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value , uint8_t * buffer , size_t * buflen , CborValue * next )
@@ -1078,7 +1142,7 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_copy_byte_string`](../document.lm2#L14878):**
+**Call shape [`cbor_value_copy_byte_string`](../document.lm2#L15953):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
@@ -1098,10 +1162,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value , char * buffer , size_t * buflen , CborValue * next )
@@ -1109,7 +1175,7 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_copy_text_string`](../document.lm2#L14744):**
+**Call shape [`cbor_value_copy_text_string`](../document.lm2#L15743):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
@@ -1129,10 +1195,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `buffer` | `@@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `buffer` | `@@uint8_t` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value , uint8_t * * buffer , size_t * buflen , CborValue * next )
@@ -1140,7 +1208,7 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_dup_byte_string`](../document.lm2#L14728):**
+**Call shape [`cbor_value_dup_byte_string`](../document.lm2#L15863):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
@@ -1160,10 +1228,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `buffer` | `@@char` | — |
 | `buflen` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value , char * * buffer , size_t * buflen , CborValue * next )
@@ -1171,7 +1241,7 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_dup_text_string`](../document.lm2#L14760):**
+**Call shape [`cbor_value_dup_text_string`](../document.lm2#L15847):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
@@ -1191,8 +1261,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `recursed` | `@c.CborValue` | — |
+| `it` | `@const_CborValue` | — |
+| `recursed` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
@@ -1206,7 +1278,7 @@ The `it` CborValue iterator must point to a container.
 
 sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
-**Call shape [`cbor_value_enter_container`](../document.lm2#L14787):**
+**Call shape [`cbor_value_enter_container`](../document.lm2#L15727):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
@@ -1224,7 +1296,9 @@ Source: [cborparser.c:559](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value )
@@ -1232,7 +1306,7 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_finish_string_iteration`](../document.lm2#L15404):**
+**Call shape [`cbor_value_finish_string_iteration`](../document.lm2#L16047):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
@@ -1252,8 +1326,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value , size_t * length )
@@ -1261,7 +1337,7 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_array_length`](../document.lm2#L14953):**
+**Call shape [`cbor_value_get_array_length`](../document.lm2#L15895):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
@@ -1281,8 +1357,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.bool` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@native_bool` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , bool * result )
@@ -1290,7 +1368,7 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_boolean`](../document.lm2#L14799):**
+**Call shape [`cbor_value_get_boolean`](../document.lm2#L15831):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
@@ -1310,10 +1388,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_uint8_t_f768f5b5a3` | — |
+| `value` | `@const_CborValue` | — |
+| `bufferptr` | `const_uint8_t_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * value , const uint8_t * * bufferptr , size_t * len , CborValue * next )
@@ -1321,7 +1401,7 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_byte_string_chunk`](../document.lm2#L14636):**
+**Call shape [`cbor_value_get_byte_string_chunk`](../document.lm2#L15688):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
@@ -1341,8 +1421,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@double` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , double * result )
@@ -1350,7 +1432,7 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_double`](../document.lm2#L14862):**
+**Call shape [`cbor_value_get_double`](../document.lm2#L15755):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_double(input_value input_result)
@@ -1370,8 +1452,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@float` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float * result )
@@ -1379,7 +1463,7 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_float`](../document.lm2#L14890):**
+**Call shape [`cbor_value_get_float`](../document.lm2#L15767):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_float(input_value input_result)
@@ -1399,8 +1483,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , void * result )
@@ -1408,7 +1494,7 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_half_float`](../document.lm2#L14712):**
+**Call shape [`cbor_value_get_half_float`](../document.lm2#L15700):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
@@ -1428,8 +1514,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@float` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
@@ -1441,7 +1529,7 @@ Retrieves the CBOR half-precision floating point (16-bit) value that \a value po
 
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
-**Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L14900):**
+**Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L15777):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
@@ -1459,8 +1547,10 @@ Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@int` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * result )
@@ -1468,7 +1558,7 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int`](../document.lm2#L14912):**
+**Call shape [`cbor_value_get_int`](../document.lm2#L15789):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int(input_value input_result)
@@ -1488,8 +1578,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.int64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@int64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64_t * result )
@@ -1497,7 +1589,7 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_int64`](../document.lm2#L14811):**
+**Call shape [`cbor_value_get_int64`](../document.lm2#L15810):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
@@ -1517,8 +1609,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.int64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@int64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
@@ -1537,7 +1631,7 @@ cbor_value_get_raw_integer().
 
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
-**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L14820):**
+**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
@@ -1555,8 +1649,10 @@ Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `result` | `@int` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
@@ -1575,7 +1671,7 @@ functions to obtain the value.
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
 cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
-**Call shape [`cbor_value_get_int_checked`](../document.lm2#L14921):**
+**Call shape [`cbor_value_get_int_checked`](../document.lm2#L15798):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
@@ -1593,8 +1689,10 @@ Source: [cborparser.c:828](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , size_t * length )
@@ -1602,7 +1700,7 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_map_length`](../document.lm2#L14959):**
+**Call shape [`cbor_value_get_map_length`](../document.lm2#L15901):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
@@ -1622,7 +1720,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**LMX result type:** `const_uint8_t_ptr`.
 
 ```c
 CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it )
@@ -1630,7 +1730,7 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 
 **Native result:** `const uint8_t *`.
 
-**Call shape [`cbor_value_get_next_byte`](../document.lm2#L14479):**
+**Call shape [`cbor_value_get_next_byte`](../document.lm2#L16079):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_next_byte(input_it)
@@ -1650,8 +1750,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value , uint64_t * result )
@@ -1659,7 +1761,7 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_raw_integer`](../document.lm2#L14832):**
+**Call shape [`cbor_value_get_raw_integer`](../document.lm2#L15919):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
@@ -1679,8 +1781,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint8_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint8_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value , uint8_t * result )
@@ -1688,7 +1792,7 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_simple_type`](../document.lm2#L14850):**
+**Call shape [`cbor_value_get_simple_type`](../document.lm2#L15937):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
@@ -1708,8 +1812,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `len` | `@size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * value , size_t * len )
@@ -1717,7 +1823,7 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_string_chunk_size`](../document.lm2#L14933):**
+**Call shape [`cbor_value_get_string_chunk_size`](../document.lm2#L15875):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
@@ -1737,8 +1843,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
 | `length` | `@size_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value , size_t * length )
@@ -1746,7 +1854,7 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_string_length`](../document.lm2#L14965):**
+**Call shape [`cbor_value_get_string_length`](../document.lm2#L15907):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
@@ -1766,8 +1874,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.CborTag` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@CborTag` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag * result )
@@ -1775,7 +1885,7 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_tag`](../document.lm2#L14772):**
+**Call shape [`cbor_value_get_tag`](../document.lm2#L15712):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
@@ -1795,10 +1905,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `bufferptr` | `c.lmx_storage_extra_tinycbor_readonly_char_ec0cf6ca03` | — |
+| `value` | `@const_CborValue` | — |
+| `bufferptr` | `const_char_ptr_ptr` | — |
 | `len` | `@size_t` | — |
-| `next` | `@c.CborValue` | — |
+| `next` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * value , const char * * bufferptr , size_t * len , CborValue * next )
@@ -1806,7 +1918,7 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_text_string_chunk`](../document.lm2#L14685):**
+**Call shape [`cbor_value_get_text_string_chunk`](../document.lm2#L15639):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
@@ -1826,7 +1938,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `CborType`.
 
 ```c
 CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
@@ -1834,7 +1948,7 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 
 **Native result:** `CborType`.
 
-**Call shape [`cbor_value_get_type`](../document.lm2#L14488):**
+**Call shape [`cbor_value_get_type`](../document.lm2#L16102):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_type(input_value)
@@ -1854,8 +1968,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `result` | `@c.uint64_t` | — |
+| `value` | `@const_CborValue` | — |
+| `result` | `@uint64_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint64_t * result )
@@ -1863,7 +1979,7 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_get_uint64`](../document.lm2#L14838):**
+**Call shape [`cbor_value_get_uint64`](../document.lm2#L15925):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
@@ -1883,7 +1999,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
@@ -1893,7 +2011,7 @@ Maps and arrays
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_array`](../document.lm2#L14498):**
+**Call shape [`cbor_value_is_array`](../document.lm2#L16112):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_array(input_value)
@@ -1911,7 +2029,9 @@ Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
@@ -1921,7 +2041,7 @@ Booleans
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_boolean`](../document.lm2#L14504):**
+**Call shape [`cbor_value_is_boolean`](../document.lm2#L16118):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_boolean(input_value)
@@ -1939,7 +2059,9 @@ Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
@@ -1949,7 +2071,7 @@ Strings
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_byte_string`](../document.lm2#L14510):**
+**Call shape [`cbor_value_is_byte_string`](../document.lm2#L16124):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_byte_string(input_value)
@@ -1967,7 +2089,9 @@ Source: [cbor.h:467](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
@@ -1975,7 +2099,7 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_container`](../document.lm2#L14470):**
+**Call shape [`cbor_value_is_container`](../document.lm2#L16093):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_container(input_it)
@@ -1995,7 +2119,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
@@ -2003,7 +2129,7 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_double`](../document.lm2#L14515):**
+**Call shape [`cbor_value_is_double`](../document.lm2#L16129):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_double(input_value)
@@ -2023,7 +2149,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
@@ -2031,7 +2159,7 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_float`](../document.lm2#L14520):**
+**Call shape [`cbor_value_is_float`](../document.lm2#L16134):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_float(input_value)
@@ -2051,7 +2179,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
@@ -2061,7 +2191,7 @@ Floating point
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_half_float`](../document.lm2#L14526):**
+**Call shape [`cbor_value_is_half_float`](../document.lm2#L16140):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_half_float(input_value)
@@ -2079,7 +2209,9 @@ Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
@@ -2089,7 +2221,7 @@ Integers
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_integer`](../document.lm2#L14532):**
+**Call shape [`cbor_value_is_integer`](../document.lm2#L16146):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_integer(input_value)
@@ -2107,7 +2239,9 @@ Source: [cbor.h:410](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
@@ -2115,7 +2249,7 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_length_known`](../document.lm2#L14537):**
+**Call shape [`cbor_value_is_length_known`](../document.lm2#L16151):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_length_known(input_value)
@@ -2135,7 +2269,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
@@ -2143,7 +2279,7 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_map`](../document.lm2#L14542):**
+**Call shape [`cbor_value_is_map`](../document.lm2#L16156):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_map(input_value)
@@ -2163,7 +2299,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
@@ -2171,7 +2309,7 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_negative_integer`](../document.lm2#L14547):**
+**Call shape [`cbor_value_is_negative_integer`](../document.lm2#L16161):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
@@ -2191,7 +2329,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
@@ -2201,7 +2341,7 @@ Null & undefined type
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_null`](../document.lm2#L14553):**
+**Call shape [`cbor_value_is_null`](../document.lm2#L16167):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_null(input_value)
@@ -2219,7 +2359,9 @@ Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
@@ -2229,7 +2371,7 @@ Simple types
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_simple_type`](../document.lm2#L14559):**
+**Call shape [`cbor_value_is_simple_type`](../document.lm2#L16173):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_simple_type(input_value)
@@ -2247,7 +2389,9 @@ Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
@@ -2257,7 +2401,7 @@ Tags
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_tag`](../document.lm2#L14565):**
+**Call shape [`cbor_value_is_tag`](../document.lm2#L16179):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_tag(input_value)
@@ -2275,7 +2419,9 @@ Source: [cbor.h:456](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
@@ -2283,7 +2429,7 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_text_string`](../document.lm2#L14570):**
+**Call shape [`cbor_value_is_text_string`](../document.lm2#L16184):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_text_string(input_value)
@@ -2303,7 +2449,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
@@ -2311,7 +2459,7 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_undefined`](../document.lm2#L14575):**
+**Call shape [`cbor_value_is_undefined`](../document.lm2#L16189):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_undefined(input_value)
@@ -2331,7 +2479,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
@@ -2339,7 +2489,7 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_unsigned_integer`](../document.lm2#L14580):**
+**Call shape [`cbor_value_is_unsigned_integer`](../document.lm2#L16194):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
@@ -2359,7 +2509,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
@@ -2367,7 +2519,7 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_is_valid`](../document.lm2#L14585):**
+**Call shape [`cbor_value_is_valid`](../document.lm2#L16199):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_is_valid(input_value)
@@ -2387,8 +2539,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
-| `recursed` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@CborValue` | — |
+| `recursed` | `@const_CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
@@ -2403,7 +2557,7 @@ cbor_value_enter_container().
 
 sa: cbor_value_enter_container(), cbor_value_at_end()
 
-**Call shape [`cbor_value_leave_container`](../document.lm2#L15300):**
+**Call shape [`cbor_value_leave_container`](../document.lm2#L15570):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
@@ -2421,9 +2575,11 @@ Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
-| `element` | `@c.CborValue` | — |
+| `map` | `@const_CborValue` | — |
+| `string` | `const_char_ptr` | — |
+| `element` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
@@ -2445,7 +2601,7 @@ found as elements of this map.
 
 sa: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
-**Call shape [`cbor_value_map_find_value`](../document.lm2#L14669):**
+**Call shape [`cbor_value_map_find_value`](../document.lm2#L15656):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
@@ -2463,7 +2619,9 @@ Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
@@ -2494,7 +2652,7 @@ to find out more details about the presence of more data.
 
 sa: cbor_value_at_end()
 
-**Call shape [`cbor_value_reparse`](../document.lm2#L15383):**
+**Call shape [`cbor_value_reparse`](../document.lm2#L16026):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_reparse(input_it)
@@ -2512,7 +2670,9 @@ Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `@c.CborValue` | — |
+| `it` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
@@ -2527,7 +2687,7 @@ the number of tags. It does use constant memory (O(1) memory requirements).
 
 sa: cbor_value_advance_fixed(), cbor_value_advance()
 
-**Call shape [`cbor_value_skip_tag`](../document.lm2#L15390):**
+**Call shape [`cbor_value_skip_tag`](../document.lm2#L16033):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
@@ -2545,7 +2705,9 @@ Source: [cborparser.c:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * value )
@@ -2553,7 +2715,7 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 
 **Native result:** `bool`.
 
-**Call shape [`cbor_value_string_iteration_at_end`](../document.lm2#L14590):**
+**Call shape [`cbor_value_string_iteration_at_end`](../document.lm2#L16204):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
@@ -2573,9 +2735,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `string` | `c.lmx_storage_extra_tinycbor_readonly_char_0ca652f5e0` | — |
-| `result` | `@c.bool` | — |
+| `value` | `@const_CborValue` | — |
+| `string` | `const_char_ptr` | — |
+| `result` | `@native_bool` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
@@ -2598,7 +2762,7 @@ number of chunks). It requires constant memory (O(1)).
 
 sa: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Call shape [`cbor_value_text_string_equals`](../document.lm2#L14652):**
+**Call shape [`cbor_value_text_string_equals`](../document.lm2#L15672):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
@@ -2616,8 +2780,10 @@ Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `out` | `@FILE` | — |
+| `value` | `@const_CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * value )
@@ -2625,7 +2791,7 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 
 **Native result:** `CborError`.
 
-**Call shape [`cbor_value_to_pretty`](../document.lm2#L15312):**
+**Call shape [`cbor_value_to_pretty`](../document.lm2#L15611):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
@@ -2645,8 +2811,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `@c.CborValue` | — |
+| `out` | `@FILE` | — |
+| `value` | `@CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
@@ -2663,7 +2831,7 @@ function.
 
 sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
-**Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15326):**
+**Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15584):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
@@ -2681,9 +2849,11 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.FILE` | — |
-| `value` | `@c.CborValue` | — |
+| `out` | `@FILE` | — |
+| `value` | `@CborValue` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
@@ -2707,7 +2877,7 @@ function.
 
 sa: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15341):**
+**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
@@ -2725,10 +2895,12 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `streamFunction` | `c.CborStreamFunction` | — |
+| `streamFunction` | `CborStreamFunction` | — |
 | `token` | `@` | — |
-| `value` | `@c.CborValue` | — |
+| `value` | `@CborValue` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
@@ -2752,7 +2924,7 @@ number of further parameters.
 
 sa: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L14608):**
+**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
@@ -2770,8 +2942,10 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
-| `flags` | `c.uint32_t` | — |
+| `it` | `@const_CborValue` | — |
+| `flags` | `uint32_t` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
@@ -2789,7 +2963,7 @@ cbor_value_advance() and cbor_value_validate_basic().
 
 sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
-**Call shape [`cbor_value_validate`](../document.lm2#L14700):**
+**Call shape [`cbor_value_validate`](../document.lm2#L15968):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate(input_it input_flags)
@@ -2807,7 +2981,9 @@ Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `it` | `c.lmx_storage_extra_tinycbor_readonly_CborValue_8d7caaff40` | — |
+| `it` | `@const_CborValue` | — |
+
+**LMX result type:** `CborError`.
 
 ```c
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
@@ -2830,7 +3006,7 @@ cbor_value_advance().
 
 sa: cbor_value_validate(), cbor_value_advance()
 
-**Call shape [`cbor_value_validate_basic`](../document.lm2#L14456):**
+**Call shape [`cbor_value_validate_basic`](../document.lm2#L16070):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate_basic(input_it)

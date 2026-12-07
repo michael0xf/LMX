@@ -4,6 +4,7 @@ C99Help_acoustic_jansson:
     []char: component "acoustic:jansson"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/acoustic_jansson.lmx"
     []char: methodGuide "help/acoustic_jansson.md#method-capi_49f65f3906c14e7d"
     Brief:

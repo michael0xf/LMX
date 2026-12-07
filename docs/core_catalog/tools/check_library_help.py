@@ -16,8 +16,9 @@ import re
 from build_adapter_drafts import binding_index
 from check_lmx_sources import check as lexical_check
 from call_syntax import format_actuals
+from library_help_types import companion_header, observation_type
+from native_type_table import load_table
 
-PRIMITIVES = set('int unsigned long ulong llong ullong size_t i8 u8 i16 u16 i32 u32 i64 u64 float double short ushort char uchar bool _Bool ptrdiff_t'.split())
 STRINGS = re.compile(r'^\s*\[\]char: (\w+) ("(?:[^"\\]|\\.)*")\s*$', re.M)
 
 
@@ -192,11 +193,28 @@ def header(text, root):
     return {'formals': formals, 'required': required, 'return_type': result}
 
 
+def data_lines(text, root):
+    """Keep exact declared values as well as TYPEs before the first child."""
+    prefix = '    ' * len(root.split('\\'))
+    result = []
+    for line in block(text, root).splitlines():
+        if not line.startswith(prefix) or line.startswith(prefix + ' '):
+            continue
+        owned = line[len(prefix):]
+        if not owned or owned.startswith('#') or owned == '---':
+            continue
+        if re.fullmatch(r'[^:]+:', owned):
+            break
+        result.append(owned)
+    return result
+
+
 def run(project):
     project = Path(project).resolve()
     core = project / 'docs/core_catalog'
     errors, inputs, bounded, cache, counts = [], {}, [], {}, Counter()
     native_index = binding_index(core)
+    table = load_table(core / 'types/type_table.lmx')
     grouped_bindings = {**native_index['entries'], **native_index.get('unavailable', {})}
     inputs['docs/core_catalog/bindings/index.json.gz'] = hashlib.sha256((core / 'bindings/index.json.gz').read_bytes()).hexdigest()
     def require(condition, scope, message):
@@ -223,7 +241,7 @@ def run(project):
         kind = spec.get('kind', spec.get('test_kind', 'equal'))
         if kind == 'bytes':
             values = spec['expected_bytes']
-            require(spec['result_type'] == '[]u8' and all(type(v) is int and 0 <= v <= 255 for v in values), scope, 'invalid byte oracle')
+            require(spec['result_type'] == '[]uint8_t' and all(type(v) is int and 0 <= v <= 255 for v in values), scope, 'invalid byte oracle')
             guards = [f'if: length({actual}) != {len(values)}'] + [f'if: {actual}[{i}] != {v}' for i, v in enumerate(values)]
         elif kind == 'one_of':
             options = spec['expected_options_lmx']
@@ -291,6 +309,14 @@ def run(project):
                     require(binding['native_gate'].startswith('c.') and not binding['native_gate'].startswith('c.lmx_bridge_'), cid, 'body uses a bridge wrapper')
                     require(text_binding.splitlines()[selected['binding_source']['line'] - 1].strip() == binding['body_path'].rsplit('\\', 1)[-1] + ':', cid, 'provenance is not the first method declaration')
                     require(len(formals) == len(selected['arguments']), cid, 'native arity differs')
+                    for declaration in binding['native_types']['declarations']:
+                        path = binding['library_path'] + '\\' + declaration['name']
+                        actual = direct_strings(text_binding, path, strict=True)
+                        require(all(actual.get(field) == declaration[field] for field in ('cType', 'cRole', 'binding')),
+                                cid, 'companion local TYPE differs from its native declaration: ' + path)
+                external = companion_header(binding, table=table)
+                formals = external['formals']
+                native_result = external['return_type'] or native_result
                 help_path = core / 'bindings' / (key + '.help.lm2')
                 text = read(help_path)
                 help_paths.append(help_path)
@@ -313,10 +339,11 @@ def run(project):
                 counts['translated_brief_fields'] += audit_brief(text, root, topic, languages, manifest['language'])
                 counts['brief_translations'] += len(languages) - 1
                 require(root_fields.get('nativeFile') == 'native/' + key + '.lmx', cid, 'missing native declaration facts')
+                require(root_fields.get('typeSettings') == '../types/type_table.lmx', cid, 'missing shared type settings')
                 require(root_fields.get('methodGuide') == 'help/' + key + '.md#method-' + selected['id'], cid, 'missing per-method reference')
                 require((core / binding['help_file']).is_file(), cid, 'per-method guide missing')
                 for name, value in fields:
-                    if name in ('file', 'adapterFile', 'nativeFile'):
+                    if name in ('file', 'adapterFile', 'nativeFile', 'typeSettings'):
                         target = (help_path.parent / value).resolve()
                         read(target)
                         if target.name.endswith('.help.sources.lmx'):
@@ -343,6 +370,14 @@ def run(project):
                     cases = [{'args_lmx': [f['name'] for f in formals], 'expected_lmx': topic.get('expected_lmx')}]
                 require(all(len(c['args_lmx']) == len(formals) for c in cases), cid, 'scenario arity differs')
                 require(check.count(example_path + '(') == len(cases), cid, 'scenario call count differs')
+                direct = topic.get('direct_cases', [])
+                defaults = topic.get('example_args_lmx', direct[0]['args_lmx']) if direct else []
+                expected_header = [field['type'] + ': ' + field['name'] + (' ' + defaults[i] if direct else '')
+                                   for i, field in enumerate(formals)]
+                if native_result != 'void':
+                    expected_header.append('return: ' + native_result)
+                require(data_lines(text, root + '\\Examples\\usage') == expected_header,
+                        cid, 'example DATA differs from the qualified native contract or scenario')
                 fixture_expected = topic.get('fixture_expected')
                 raw_observers = ([topic['observation']] if topic.get('needs_typed_oracle') else []) + topic.get('postconditions', [])
                 observers = []
@@ -358,7 +393,8 @@ def run(project):
                     token = token if token and not token[0].isdigit() else 'Value' + token
                     formal, local = 'observe' + token, 'saved' + token
                     typ = observation['result_type']
-                    require(typ in PRIMITIVES or typ == '[]u8', cid, 'observer result lacks explicit value type')
+                    require(typ == observation_type(typ, table=table), cid, 'observer result does not use the shared value type')
+                    require(not typ.startswith('[]') or observation['kind'] == 'bytes', cid, 'array observer is not a byte check')
                     input_fields = [f['type'] + ': input' + str(i) for i, f in enumerate(formals)]
                     if native_result != 'void':
                         input_fields.append(native_result + ': nativeResult')

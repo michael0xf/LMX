@@ -12,12 +12,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3589) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3702) | Память, строки, контейнеры, файлы и системные службы. |
-| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4427) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
-| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L2506) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3429) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4280) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4568) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4681) | Память, строки, контейнеры, файлы и системные службы. |
+| TLSF | [Справка](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5576) | Быстрое выделение и освобождение памяти в заранее заданных пулах. |
+| Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L3186) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L4348) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L5369) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -42,13 +42,13 @@
 
 SDL_GetNumAllocations вызывается без аргументов и возвращает число ещё не освобождённых выделений SDL.
 
-- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365)
+- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514)
 
   Получите количество невыполненных (неосвобожденных) выделений.
 
   **Результат:** количество выделений или -1, если подсчет выделений отключен.
 
-  **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L4365):**
+  **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5514):**
 
   ```lm2
   os\memory\sdl\GetNumAllocations()
@@ -60,11 +60,11 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_900cb5182f3b5292).
 
-- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183)
+- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076)
 
   Удалить mmap'ed.
 
-  **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L3183):**
+  **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4076):**
 
   ```lm2
   os\memory\apr\mmap_delete(input_mm)
@@ -76,11 +76,11 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e551359168b3cee5).
 
-- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273)
+- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
 
-  **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L3273):**
+  **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166):**
 
   ```lm2
   os\memory\apr\shm_delete(input_m)
@@ -106,13 +106,13 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
 Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвращают служебные расходы в байтах на блок и на пул соответственно.
 
-- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395)
+- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544)
 
   Выделение memory в соответствии с определенным alignment.
 
   **Результат:** pointer на выровненную memory или NULL, если выделение не удалось.
 
-  **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L4395):**
+  **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5544):**
 
   ```lm2
   os\memory\sdl\aligned_alloc(input_alignment input_size)
@@ -124,11 +124,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e7412534ed4ce2e3).
 
-- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375)
+- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524)
 
   Свободная memory, выделенная SDL_aligned_alloc().
 
-  **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L4375):**
+  **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5524):**
 
   ```lm2
   os\memory\sdl\aligned_free(input_mem)
@@ -140,13 +140,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f1fa6e8c39feaf99).
 
-- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610)
+- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494)
 
   Получите истинный размер, который будет выделен для данного размера (включая заголовок и alignment).
 
   **Результат:** Выровненный размер (или ноль при переполнении apr_size_t)
 
-  **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L2610):**
+  **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3494):**
 
   ```lm2
   os\memory\apr\allocator_align(input_allocator input_size)
@@ -158,11 +158,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_82781adb4160f8d7).
 
-- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736)
+- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897)
 
   Это достойное alignment по умолчанию?
 
-  **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L3736):**
+  **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4897):**
 
   ```lm2
   os\memory\gb\alloc_align(input_a input_size input_alignment)
@@ -174,9 +174,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_84885a0d3159e4fc).
 
-- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793)
+- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870)
 
-  **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L3793):**
+  **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4870):**
 
   ```lm2
   os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
@@ -188,9 +188,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8f86347cb8ce3ca7).
 
-- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117)
+- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186)
 
-  **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L4117):**
+  **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5186):**
 
   ```lm2
   os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
@@ -202,9 +202,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1a07ee3ae2b9eafa).
 
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583)
+- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694)
 
-  **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L4583):**
+  **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5694):**
 
   ```lm2
   os\memory\tlsf\tlsf_alloc_overhead()
@@ -216,11 +216,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_77116bb8edac684c).
 
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600)
+- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711)
 
   * Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
-  **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L4600):**
+  **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5711):**
 
   ```lm2
   os\memory\tlsf\tlsf_pool_overhead()
@@ -258,13 +258,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0457dbc035b5e93).
 
-- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L4406)
+- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5555)
 
   Выделить неинициализированную memory.
 
   **Результат:** pointer на выделенную memory или NULL, если выделить memory не удалось.
 
-  **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L4406):**
+  **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L5555):**
 
   ```lm2
   os\memory\sdl\malloc(input_size)
@@ -288,13 +288,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_08b6082efee87b15).
 
-- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L2685)
+- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3569)
 
   Выделить блок memory из пула
 
   **Результат:** Выделенная memory
 
-  **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L2685):**
+  **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L3569):**
 
   ```lm2
   os\memory\apr\palloc(input_p input_size)
@@ -306,13 +306,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4da0de8c89ad291c).
 
-- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709)
+- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593)
 
   Отладочная версия apr_palloc
 
   **Результат:** См.: apr_palloc.
 
-  **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2709):**
+  **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3593):**
 
   ```lm2
   os\memory\apr\palloc_debug(input_p input_size input_file_line)
@@ -324,13 +324,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e919df55963b99fa).
 
-- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693)
+- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577)
 
   Выделите блок memory из пула и установите для всей memory значение 0.
 
   **Результат:** Выделенная memory
 
-  **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L2693):**
+  **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3577):**
 
   ```lm2
   os\memory\apr\pcalloc(input_p input_size)
@@ -342,13 +342,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef2fd7c12939a8ae).
 
-- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718)
+- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602)
 
   Отладочная версия apr_pcalloc
 
   **Результат:** См.: apr_pcalloc.
 
-  **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L2718):**
+  **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3602):**
 
   ```lm2
   os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
@@ -360,11 +360,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_721b6d3df265bbf9).
 
-- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477)
+- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456)
 
   Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
-  **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L3477):**
+  **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4456):**
 
   ```lm2
   os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
@@ -376,11 +376,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_550e422b805d0719).
 
-- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484)
+- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463)
 
   Выделить memory из блока перемещаемой memory.
 
-  **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L3484):**
+  **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4463):**
 
   ```lm2
   os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
@@ -392,11 +392,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_79be1dcd7b38e37c).
 
-- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512)
+- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491)
 
   Перераспределить memory из блока перемещаемой memory.
 
-  **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L3512):**
+  **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4491):**
 
   ```lm2
   os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
@@ -408,9 +408,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d0a88c3024ebeec0).
 
-- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L3721)
+- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4882)
 
-  **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L3721):**
+  **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L4882):**
 
   ```lm2
   os\memory\gb\alloc(input_a input_size)
@@ -422,11 +422,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_640823b8a8b3840e).
 
-- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777)
+- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854)
 
   Для gb_resize необходимо ли использовать old_size или только new_size?
 
-  **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L3777):**
+  **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4854):**
 
   ```lm2
   os\memory\gb\alloc_copy(input_a input_src input_size)
@@ -438,9 +438,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7517c7da0606cd9).
 
-- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748)
+- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825)
 
-  **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L3748):**
+  **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4825):**
 
   ```lm2
   os\memory\gb\alloc_str(input_a input_str)
@@ -452,9 +452,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9d4908fbcd11540b).
 
-- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762)
+- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839)
 
-  **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L3762):**
+  **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4839):**
 
   ```lm2
   os\memory\gb\alloc_str_len(input_a input_str input_len)
@@ -466,9 +466,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b1f3afbd10e3cd9).
 
-- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138)
+- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207)
 
-  **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L4138):**
+  **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5207):**
 
   ```lm2
   os\memory\gb\allocation_header(input_data)
@@ -480,9 +480,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_547bf89fb8748a84).
 
-- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002)
+- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071)
 
-  **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4002):**
+  **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L5071):**
 
   ```lm2
   os\memory\gb\allocation_header_fill(input_header input_data input_size)
@@ -494,9 +494,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3cf8fa56d67fb8fe).
 
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685)
+- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664)
 
-  **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L3685):**
+  **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4664):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -520,11 +520,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `arena` | Gb_arena_free освобождает память арены через сохранённое backing-средство, если оно задано; внешняя память арены не получает такого владельца автоматически. |
 | `fl`, `start`, `size` | Gb_free_list_init инициализирует свободный список fl на внешней памяти start длиной size байтов. |
 
-- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L4381)
+- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5530)
 
   Освободить выделенную memory.
 
-  **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L4381):**
+  **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L5530):**
 
   ```lm2
   os\memory\sdl\free(input_mem)
@@ -536,11 +536,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55a93018638c32ca).
 
-- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451)
+- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430)
 
   Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
-  **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L3451):**
+  **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4430):**
 
   ```lm2
   os\memory\apr_util\rmm_free(input_rmm input_entity)
@@ -552,9 +552,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_36ebf50e001f6120).
 
-- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162)
+- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231)
 
-  **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L4162):**
+  **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L5231):**
 
   ```lm2
   os\memory\gb\arena_free(input_arena)
@@ -566,9 +566,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_47c0340f15a3bed5).
 
-- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L3804)
+- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L4908)
 
-  **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L3804):**
+  **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L4908):**
 
   ```lm2
   os\memory\gb\free(input_a input_ptr)
@@ -580,9 +580,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_964286874dec6ba1).
 
-- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L3709)
+- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4718)
 
-  **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L3709):**
+  **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L4718):**
 
   ```lm2
   os\memory\gb\free_all(input_a)
@@ -594,9 +594,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_47cf9a5382d7c9db).
 
-- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085)
+- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154)
 
-  **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L4085):**
+  **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5154):**
 
   ```lm2
   os\memory\gb\free_list_init(input_fl input_start input_size)
@@ -631,11 +631,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Методы initialize/terminate/cleanup_for_exec APR и gb_heap_allocator вызываются без аргументов. Очистка пула может вызывать зарегистрированные обработчики.
 
-- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622)
+- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506)
 
   Выделить блок памяти из allocator
 
-  **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L2622):**
+  **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3506):**
 
   ```lm2
   os\memory\apr\allocator_alloc(input_allocator input_size)
@@ -647,11 +647,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_318d11e9d0f69b86).
 
-- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296)
+- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213)
 
   Создать новый allocator
 
-  **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L3296):**
+  **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4213):**
 
   ```lm2
   os\memory\apr\allocator_create(input_allocator)
@@ -663,11 +663,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_875643dd310abb71).
 
-- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172)
+- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065)
 
   Уничтожение allocator. Любые мемноды, не возвращенные allocator до уничтожения, будут _not_ как free()d.
 
-  **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L3172):**
+  **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4065):**
 
   ```lm2
   os\memory\apr\allocator_destroy(input_allocator)
@@ -679,11 +679,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f3aaa74a489016b3).
 
-- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646)
+- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530)
 
   Освободите список блоков памяти, вернув их allocator. Список обычно завершается мемнодом со следующим field, установленным в NULL.
 
-  **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L2646):**
+  **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3530):**
 
   ```lm2
   os\memory\apr\allocator_free(input_allocator input_memnode)
@@ -695,11 +695,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_270d86c1591665e0).
 
-- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633)
+- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517)
 
   Установите текущий порог, при котором allocator должен начать возвращать блоки в систему.
 
-  **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L2633):**
+  **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3517):**
 
   ```lm2
   os\memory\apr\allocator_max_free_set(input_allocator input_size)
@@ -711,11 +711,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_833d8e9dc148ec00).
 
-- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163)
+- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056)
 
   Получить mutex, установленный в данный момент для allocator.
 
-  **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L3163):**
+  **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4056):**
 
   ```lm2
   os\memory\apr\allocator_mutex_get(input_allocator)
@@ -727,11 +727,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e44fc3456354c4f3).
 
-- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671)
+- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555)
 
   Установите mutex для использования allocator
 
-  **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L2671):**
+  **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3555):**
 
   ```lm2
   os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
@@ -743,11 +743,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0b8c6b15c455b603).
 
-- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153)
+- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046)
 
   Получить текущего владельца allocator
 
-  **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3153):**
+  **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L4046):**
 
   ```lm2
   os\memory\apr\allocator_owner_get(input_allocator)
@@ -759,11 +759,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8a0710ee47396f9b).
 
-- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659)
+- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543)
 
   XXX: посмотрим, сможем ли мы придумать что-нибудь получше. В настоящее время вы можете сделать пул владельцем, но если пул не использует allocator, он никогда не будет уничтожен.
 
-  **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L2659):**
+  **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3543):**
 
   ```lm2
   os\memory\apr\allocator_owner_set(input_allocator input_pool)
@@ -775,13 +775,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_74411d37e3b45a0f).
 
-- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249)
+- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142)
 
   Получите function прерывания, связанную с указанным пулом.
 
   **Результат:** function прерывания для данного пула.
 
-  **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L3249):**
+  **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4142):**
 
   ```lm2
   os\memory\apr\pool_abort_get(input_pool)
@@ -793,11 +793,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b070189d90fa1695).
 
-- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555)
+- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431)
 
   Установите function, которая будет вызываться при возникновении ошибки выделения. Если программа хочет, чтобы APR завершил работу при ошибке memory allocation, то можно вызвать эту function, чтобы установить используемый callback (для выполнения очистки и последующего выхода). Если эта function не вызывается, то APR вернет ошибку и ожидает, что вызывающая программа обработает ее соответствующим образом.
 
-  **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L2555):**
+  **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3431):**
 
   ```lm2
   os\memory\apr\pool_abort_set(input_abortfunc input_pool)
@@ -809,11 +809,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_db2ca0eee6fd6981).
 
-- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259)
+- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152)
 
   Найдите allocator пула
 
-  **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L3259):**
+  **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4152):**
 
   ```lm2
   os\memory\apr\pool_allocator_get(input_pool)
@@ -825,11 +825,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_639abca20c8ad815).
 
-- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770)
+- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654)
 
   Замените дочернюю function очистки ранее зарегистрированной очистки.
 
-  **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L2770):**
+  **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3654):**
 
   ```lm2
   os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -841,11 +841,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_580a134934c66df9).
 
-- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124)
+- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017)
 
   Запустите все зарегистрированные дочерние процессы очистки для подготовки к вызову exec() в разветвленном дочернем элементе - закройте файлы и т. д., но *не* очищайте buffer ввода-вывода, *не* ждите подпроцессов и *не* освобождайте memory.
 
-  **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3124):**
+  **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L4017):**
 
   ```lm2
   os\memory\apr\pool_cleanup_for_exec()
@@ -857,11 +857,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c24379bca1948eb0).
 
-- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794)
+- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668)
 
   Удалите ранее зарегистрированную function очистки.
 
-  **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L2794):**
+  **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3668):**
 
   ```lm2
   os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
@@ -873,11 +873,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4116059f17dec9ea).
 
-- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142)
+- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035)
 
   Пустая function очистки.
 
-  **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3142):**
+  **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L4035):**
 
   ```lm2
   os\memory\apr\pool_cleanup_null(input_data)
@@ -889,11 +889,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_386e1f35338c8740).
 
-- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780)
+- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2780):**
+  **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3685):**
 
   ```lm2
   os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -905,11 +905,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2f79ced5aab73f05).
 
-- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847)
+- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739)
 
   Немедленно запустите указанную function очистки и отмените ее регистрацию.
 
-  **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L2847):**
+  **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3739):**
 
   ```lm2
   os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
@@ -921,11 +921,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a859421a8778e76).
 
-- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220)
+- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113)
 
   Очистите всю memory в пуле и запустите все очистки. Это также уничтожает все подпулы. На самом деле это не освобождает memory, а просто позволяет пулу повторно использовать эту memory для следующего выделения.
 
-  **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L3220):**
+  **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4113):**
 
   ```lm2
   os\memory\apr\pool_clear(input_p)
@@ -937,11 +937,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_145dfedb678bf212).
 
-- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733)
+- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617)
 
   Отладочная версия apr_pool_clear. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_clear в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_clear в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_clear напрямую.
 
-  **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L2733):**
+  **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3617):**
 
   ```lm2
   os\memory\apr\pool_clear_debug(input_p input_file_line)
@@ -953,11 +953,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e3dd53daabcb4e6d).
 
-- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985)
+- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L2985):**
+  **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L3878):**
 
   ```lm2
   os\memory\apr\pool_create(input_newpool input_parent)
@@ -969,11 +969,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4e896e8777faf2b5).
 
-- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307)
+- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224)
 
   Создайте новый неуправляемый пул.
 
-  **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L3307):**
+  **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4224):**
 
   ```lm2
   os\memory\apr\pool_create_core(input_newpool)
@@ -985,11 +985,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_033469b03fb18737).
 
-- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929)
+- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822)
 
   Создайте новый пул.
 
-  **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L2929):**
+  **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3822):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
@@ -1001,11 +1001,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fd68067c798b54f6).
 
-- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957)
+- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850)
 
   Отладочная версия apr_pool_create_core_ex.
 
-  **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2957):**
+  **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850):**
 
   ```lm2
   os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1017,11 +1017,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d9fcf5692234bffe).
 
-- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028)
+- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
-  **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3028):**
+  **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3921):**
 
   ```lm2
   os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
@@ -1033,11 +1033,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4c29962c25cfc890).
 
-- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007)
+- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900)
 
   Отладочная версия apr_pool_create_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_ex_debug напрямую.
 
-  **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3007):**
+  **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3900):**
 
   ```lm2
   os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
@@ -1049,9 +1049,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f4c521c3410a9d05).
 
-- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312)
+- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229)
 
-  **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L3312):**
+  **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4229):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged(input_newpool)
@@ -1063,11 +1063,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a2345c5ec91a6c1f).
 
-- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940)
+- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833)
 
   Создайте новый неуправляемый пул. Неуправляемый пул — это специальный пул без родительского элемента; он не будет уничтожен при apr_terminate. Его необходимо явно уничтожить, вызвав apr_pool_destroy, чтобы предотвратить утечку memory. Использование этой function не рекомендуется, подумайте дважды, действительно ли она вам нужна.
 
-  **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L2940):**
+  **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3833):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
@@ -1079,11 +1079,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6b48a0a89d83f65c).
 
-- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969)
+- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862)
 
   Отладочная версия apr_pool_create_unmanaged_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_unmanaged_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_core_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_core_ex_debug напрямую.
 
-  **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L2969):**
+  **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3862):**
 
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -1095,11 +1095,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ef36af741f11d7eb).
 
-- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227)
+- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120)
 
   Уничтожьте бассейн. Это действие аналогично apr_pool_clear(), а затем освобождает всю memory. Это действительно освободит memory
 
-  **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L3227):**
+  **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120):**
 
   ```lm2
   os\memory\apr\pool_destroy(input_p)
@@ -1111,11 +1111,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_228191a45a91b2fd).
 
-- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743)
+- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627)
 
   Отладочная версия apr_pool_destroy. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_destroy в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_destroy в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_debug напрямую.
 
-  **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L2743):**
+  **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3627):**
 
   ```lm2
   os\memory\apr\pool_destroy_debug(input_p input_file_line)
@@ -1127,13 +1127,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bcd8bf9a73c6c582).
 
-- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540)
+- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416)
 
   Найдите пул из чего-то выделенного в нем.
 
   **Результат:** Пул, в котором он размещен
 
-  **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L2540):**
+  **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L3416):**
 
   ```lm2
   os\memory\apr\pool_find(input_mem)
@@ -1145,11 +1145,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_66fe0561c79c44b1).
 
-- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115)
+- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008)
 
   Настройте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_initialize.
 
-  **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3115):**
+  **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L4008):**
 
   ```lm2
   os\memory\apr\pool_initialize()
@@ -1161,13 +1161,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c90d9119c769e4a8).
 
-- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199)
+- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092)
 
   Определите, является ли пул a предком пула b. при компиляции с APR_POOL_DEBUG эта function также вернет true, если A является пулом, для которого вызывающая сторона (с использованием apr_pool_join) гарантировала, что lifetime будет не меньше, чем у некоторого предка пула B.
 
   **Результат:** Истинно, если a является предком b, NULL считается предком всех пулов.
 
-  **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L3199):**
+  **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4092):**
 
   ```lm2
   os\memory\apr\pool_is_ancestor(input_a input_b)
@@ -1179,11 +1179,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3dff6f432232e09d).
 
-- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210)
+- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103)
 
   Гарантируйте, что подпул имеет то же lifetime, что и родительский.
 
-  **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L3210):**
+  **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L4103):**
 
   ```lm2
   os\memory\apr\pool_join(input_p input_sub)
@@ -1195,11 +1195,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a48199a06c350de9).
 
-- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832)
+- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724)
 
   Заблокировать пул
 
-  **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L2832):**
+  **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3724):**
 
   ```lm2
   os\memory\apr\pool_lock(input_pool input_flag)
@@ -1211,13 +1211,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cd866911a67e0599).
 
-- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821)
+- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713)
 
   Сообщить о количестве byte, находящихся в настоящее время в пуле
 
   **Результат:** Количество byte
 
-  **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L2821):**
+  **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3713):**
 
   ```lm2
   os\memory\apr\pool_num_bytes(input_p input_recurse)
@@ -1229,13 +1229,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_75531af439b99605).
 
-- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238)
+- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131)
 
   Получить родительский пул указанного пула.
 
   **Результат:** Родитель данного пула.
 
-  **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L3238):**
+  **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4131):**
 
   ```lm2
   os\memory\apr\pool_parent_get(input_pool)
@@ -1247,11 +1247,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3ef48c53a5b202c0).
 
-- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807)
+- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
-  **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L2807):**
+  **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3699):**
 
   ```lm2
   os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
@@ -1263,11 +1263,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d982e928f1b828e1).
 
-- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754)
+- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638)
 
   Пометить пул (дать ему имя)
 
-  **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L2754):**
+  **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3638):**
 
   ```lm2
   os\memory\apr\pool_tag(input_pool input_tag)
@@ -1279,11 +1279,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9696868f98f7de64).
 
-- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131)
+- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024)
 
   Уничтожьте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_terminate.
 
-  **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3131):**
+  **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L4024):**
 
   ```lm2
   os\memory\apr\pool_terminate()
@@ -1295,11 +1295,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b8b357993637937f).
 
-- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862)
+- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754)
 
   Верните данные, связанные с текущим пулом.
 
-  **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L2862):**
+  **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3754):**
 
   ```lm2
   os\memory\apr\pool_userdata_get(input_data input_key input_pool)
@@ -1311,11 +1311,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d94cf1f5aa14f77b).
 
-- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587)
+- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463)
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L2587):**
+  **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3463):**
 
   ```lm2
   os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
@@ -1327,11 +1327,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_37424d303ceb7aa2).
 
-- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596)
+- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480)
 
   Установите данные, связанные с текущим пулом
 
-  **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L2596):**
+  **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3480):**
 
   ```lm2
   os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
@@ -1343,11 +1343,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e2d1f7c8137ac563).
 
-- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149)
+- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218)
 
   type распределения: alloc, free_all, изменение размера.
 
-  **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L4149):**
+  **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5218):**
 
   ```lm2
   os\memory\gb\arena_allocator(input_arena)
@@ -1359,9 +1359,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9cdd0166cb081bb6).
 
-- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895)
+- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985)
 
-  **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3895):**
+  **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4985):**
 
   ```lm2
   os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1373,9 +1373,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_75d91ff128c093e5).
 
-- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015)
+- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084)
 
-  **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4015):**
+  **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5084):**
 
   ```lm2
   os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
@@ -1387,11 +1387,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_61a4f0cf7bb3aeeb).
 
-- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173)
+- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L4173):**
+  **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5242):**
 
   ```lm2
   os\memory\gb\free_list_allocator(input_fl)
@@ -1403,9 +1403,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_aef628cdfdcea739).
 
-- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906)
+- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996)
 
-  **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3906):**
+  **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4996):**
 
   ```lm2
   os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1417,9 +1417,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ec3ad3398e47f62e).
 
-- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072)
+- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141)
 
-  **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4072):**
+  **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L5141):**
 
   ```lm2
   os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
@@ -1431,11 +1431,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_31e1d7e0b369b0af).
 
-- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128)
+- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197)
 
   Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
-  **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L4128):**
+  **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5197):**
 
   ```lm2
   os\memory\gb\heap_allocator()
@@ -1447,9 +1447,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_37586b9166e0c1d4).
 
-- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917)
+- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007)
 
-  **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3917):**
+  **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5007):**
 
   ```lm2
   os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1461,11 +1461,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a0db980c7b2d80e6).
 
-- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184)
+- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253)
 
   type распределения: распределять, бесплатно
 
-  **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L4184):**
+  **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5253):**
 
   ```lm2
   os\memory\gb\pool_allocator(input_pool)
@@ -1477,9 +1477,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2e7399b32ed5df54).
 
-- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928)
+- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018)
 
-  **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L3928):**
+  **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L5018):**
 
   ```lm2
   os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -1491,9 +1491,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d4c14a922abdba5b).
 
-- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192)
+- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261)
 
-  **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L4192):**
+  **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L5261):**
 
   ```lm2
   os\memory\gb\pool_free(input_pool)
@@ -1505,9 +1505,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f411834760b53829).
 
-- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100)
+- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169)
 
-  **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L4100):**
+  **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L5169):**
 
   ```lm2
   os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
@@ -1519,11 +1519,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_34a2f3cb2f451f2c).
 
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513)
+- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636)
 
   Добавить/удалить пулы memory.
 
-  **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L4513):**
+  **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5636):**
 
   ```lm2
   os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -1535,9 +1535,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_a4a44249e1e80267).
 
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435)
+- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737)
 
-  **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L4435):**
+  **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5737):**
 
   ```lm2
   os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -1549,9 +1549,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_dbe1c9de6b052ea6).
 
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569)
+- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599)
 
-  **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L4569):**
+  **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5599):**
 
   ```lm2
   os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -1563,9 +1563,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_2240c27fdeb3c84b).
 
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498)
+- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621)
 
-  **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L4498):**
+  **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5621):**
 
   ```lm2
   os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -1577,9 +1577,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_31a02f439095fba3).
 
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445)
+- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788)
 
-  **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L4445):**
+  **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5788):**
 
   ```lm2
   os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -1591,11 +1591,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_1444dfad5bbe19a9).
 
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543)
+- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666)
 
   malloc/memalign/realloc/free замены.
 
-  **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L4543):**
+  **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5666):**
 
   ```lm2
   os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -1607,7 +1607,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_461df9bc6b916efa).
 
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530)
+- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653)
 
   Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
 
@@ -1617,7 +1617,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   - Если запрос невозможно удовлетворить, исходный buffer остаётся нетронутым.
   - При увеличении buffer содержимое дополнительно выделенной области не определено.
 
-  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L4530):**
+  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653):**
 
   ```lm2
   os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -1629,9 +1629,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_c81c88dc3c771f71).
 
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487)
+- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610)
 
-  **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L4487):**
+  **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5610):**
 
   ```lm2
   os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -1643,9 +1643,9 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_d7ec2c6ba1a89a6f).
 
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476)
+- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587)
 
-  **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L4476):**
+  **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5587):**
 
   ```lm2
   os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
@@ -1670,11 +1670,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Tlsf_block_size_min/max без аргументов возвращают пределы размера внутренних блоков.
 
-- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899)
+- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791)
 
   Создайте новый файл mmap из существующего файла APR.
 
-  **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L2899):**
+  **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3791):**
 
   ```lm2
   os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
@@ -1686,11 +1686,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bcbf43e70d2837b3).
 
-- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914)
+- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806)
 
   Дублируйте указанный MMAP.
 
-  **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L2914):**
+  **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3806):**
 
   ```lm2
   os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
@@ -1702,11 +1702,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c72ae732ffed8e59).
 
-- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877)
+- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769)
 
   Переместите pointer в файл, обработанный mmap, на указанное offset.
 
-  **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L2877):**
+  **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3769):**
 
   ```lm2
   os\memory\apr\mmap_offset(input_addr input_mm input_offset)
@@ -1718,11 +1718,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62eede0a35b0dac0).
 
-- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086)
+- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом.
 
-  **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3086):**
+  **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3979):**
 
   ```lm2
   os\memory\apr\shm_attach(input_m input_filename input_pool)
@@ -1734,11 +1734,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_748a7819af53c4c0).
 
-- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104)
+- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом, с обработкой, зависящей от платформы.
 
-  **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3104):**
+  **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3997):**
 
   ```lm2
   os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
@@ -1750,13 +1750,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_08dba13bfc0dc8c0).
 
-- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528)
+- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202)
 
   Получите базовый адрес сегмента общей memory. Примечание. Этот адрес можно использовать только в address space вызывающего абонента, поскольку этот API не гарантирует, что другие процессы подключения будут поддерживать такое же сопоставление адресов.
 
   **Результат:** адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L2528):**
+  **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4202):**
 
   ```lm2
   os\memory\apr\shm_baseaddr_get(input_m)
@@ -1768,11 +1768,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_10a659799c0540d3).
 
-- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070)
+- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941)
 
   Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
 
-  **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3070):**
+  **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941):**
 
   ```lm2
   os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
@@ -1784,11 +1784,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b0448267e7a093da).
 
-- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050)
+- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963)
 
   Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
 
-  **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3050):**
+  **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963):**
 
   ```lm2
   os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
@@ -1800,11 +1800,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0d92c691e5e3bb4d).
 
-- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279)
+- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172)
 
   Уничтожить сегмент общей memory и связанную с ним memory.
 
-  **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3279):**
+  **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4172):**
 
   ```lm2
   os\memory\apr\shm_destroy(input_m)
@@ -1816,11 +1816,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_57d7292358fa4c0a).
 
-- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285)
+- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178)
 
   Отсоединиться от сегмента общей memory, не уничтожая его.
 
-  **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L3285):**
+  **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4178):**
 
   ```lm2
   os\memory\apr\shm_detach(input_m)
@@ -1832,11 +1832,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b0ef60bbcc4775e6).
 
-- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570)
+- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
 
-  **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L2570):**
+  **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446):**
 
   ```lm2
   os\memory\apr\shm_remove(input_filename input_pool)
@@ -1848,11 +1848,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_336c214381fd8f9c).
 
-- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515)
+- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189)
 
   Получить длину сегмента общей memory в byte.
 
-  **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L2515):**
+  **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4189):**
 
   ```lm2
   os\memory\apr\shm_size_get(input_m)
@@ -1864,11 +1864,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_09b93b9ae4b68927).
 
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627)
+- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758)
 
   Возвращает внутренний размер блока, а не исходный размер запроса
 
-  **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L4627):**
+  **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5758):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -1880,9 +1880,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_f0d9f2e58c0cf353).
 
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588)
+- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699)
 
-  **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L4588):**
+  **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5699):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_max()
@@ -1894,9 +1894,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_f0d9dcc7295e2083).
 
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593)
+- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704)
 
-  **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L4593):**
+  **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5704):**
 
   ```lm2
   os\memory\tlsf\tlsf_block_size_min()
@@ -1922,13 +1922,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `i`, `j`, `size` | Два изменяемых участка размером size байтов, содержимое которых gb_memswap меняет местами. |
 | `rmm`, `entity` | Менеджер RMM и адрес выделенного им блока entity; offset_get переводит адрес в смещение apr_rmm_off_t. |
 
-- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296)
+- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445)
 
   Замените function распределения memory SDL на собственный набор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4296):**
+  **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5445):**
 
   ```lm2
   os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -1940,13 +1940,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d641caaf7fb113a8).
 
-- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313)
+- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462)
 
   Сравните два buffer memory.
 
   **Результат:** меньше нуля, если s1 равно "less than" s2, больше нуля, если s1 равно "greater than" s2, и ноль, если buffer совпадают точно для byte `len`.
 
-  **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4313):**
+  **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5462):**
 
   ```lm2
   os\memory\sdl\memcmp(input_s1 input_s2 input_len)
@@ -1994,13 +1994,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0c24590daabf4da).
 
-- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L4329)
+- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5503)
 
   Инициализируйте все битовые слова 32 buffer memory определенным значением.
 
   **Результат:** `dst`.
 
-  **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L4329):**
+  **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L5503):**
 
   ```lm2
   os\memory\sdl\memset4(input_dst input_val input_dwords)
@@ -2012,11 +2012,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12d4447e44a29330).
 
-- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497)
+- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476)
 
   Вычислить offset перемещаемого выделения memory
 
-  **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L3497):**
+  **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4476):**
 
   ```lm2
   os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
@@ -2028,9 +2028,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c25aa7678e28dd85).
 
-- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852)
+- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792)
 
-  **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L3852):**
+  **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L4792):**
 
   ```lm2
   os\memory\gb\memcompare(input_s1 input_s2 input_size)
@@ -2042,9 +2042,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_513c04371e168498).
 
-- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955)
+- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956)
 
-  **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L3955):**
+  **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L4956):**
 
   ```lm2
   os\memory\gb\memcopy(input_dest input_source input_size)
@@ -2056,9 +2056,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b4269e649637d2f).
 
-- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L3962)
+- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4963)
 
-  **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L3962):**
+  **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L4963):**
 
   ```lm2
   os\memory\gb\memmove(input_dest input_source input_size)
@@ -2070,9 +2070,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0be80850377bfa5d).
 
-- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L3976)
+- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L5058)
 
-  **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L3976):**
+  **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L5058):**
 
   ```lm2
   os\memory\gb\memset(input_data input_byte_value input_size)
@@ -2084,9 +2084,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e2f57d4c3a035723).
 
-- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L3989)
+- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L5044)
 
-  **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L3989):**
+  **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L5044):**
 
   ```lm2
   os\memory\gb\memswap(input_i input_j input_size)
@@ -2098,9 +2098,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e7b5a79f907259b0).
 
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601)
+- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580)
 
-  **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L3601):**
+  **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4580):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -2112,9 +2112,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e3d3c92578b9a147).
 
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652)
+- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631)
 
-  **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L3652):**
+  **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4631):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -2126,9 +2126,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_195a6386dbe920a8).
 
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659)
+- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638)
 
-  **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L3659):**
+  **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4638):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -2140,9 +2140,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_a801a34c83a6bb99).
 
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673)
+- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652)
 
-  **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L3673):**
+  **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4652):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -2173,11 +2173,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `hay`, `hay_n`, `needle`, `needle_n` | Поиск needle_n байтов образца needle внутри hay длиной hay_n байтов; диапазоны могут содержать NUL. |
 | `data`, `size` | Gb_virtual_memory создаёт описание уже существующего диапазона data/size. Сам вызов не выделяет и не отображает память. |
 
-- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345)
+- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478)
 
   Получите текущий набор function memory SDL.
 
-  **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4345):**
+  **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5478):**
 
   ```lm2
   os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2189,11 +2189,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26abf8a240362665).
 
-- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354)
+- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487)
 
   Получите оригинальный набор function memory SDL.
 
-  **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L4354):**
+  **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5487):**
 
   ```lm2
   os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
@@ -2205,13 +2205,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea6512ccfcdfcb2e).
 
-- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464)
+- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443)
 
   Получить физический адрес перемещаемого выделения memory.
 
   **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
-  **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L3464):**
+  **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4443):**
 
   ```lm2
   os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
@@ -2223,11 +2223,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1c80865e12352976).
 
-- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549)
+- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528)
 
   Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
-  **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L3549):**
+  **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4528):**
 
   ```lm2
   os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
@@ -2239,11 +2239,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e3e9a267d77b5f92).
 
-- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566)
+- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545)
 
   Отсоединиться от управляемого блока memory.
 
-  **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L3566):**
+  **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4545):**
 
   ```lm2
   os\memory\apr_util\rmm_detach(input_rmm)
@@ -2255,11 +2255,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_648e56c36331dad3).
 
-- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532)
+- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511)
 
   Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
-  **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L3532):**
+  **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4511):**
 
   ```lm2
   os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
@@ -2271,9 +2271,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b15de209146a276e).
 
-- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157)
+- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226)
 
-  **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L4157):**
+  **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L5226):**
 
   ```lm2
   os\memory\gb\arena_check(input_arena)
@@ -2285,9 +2285,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e3651ac62f58b712).
 
-- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046)
+- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115)
 
-  **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4046):**
+  **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L5115):**
 
   ```lm2
   os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
@@ -2299,9 +2299,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b72b7620e31681e0).
 
-- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059)
+- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128)
 
-  **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4059):**
+  **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L5128):**
 
   ```lm2
   os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
@@ -2313,9 +2313,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e0f877d3ef0b5d67).
 
-- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L3866)
+- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4806)
 
-  **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L3866):**
+  **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L4806):**
 
   ```lm2
   os\memory\gb\memchr(input_data input_byte_value input_size)
@@ -2327,9 +2327,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4a1aef0335fe53ea).
 
-- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873)
+- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813)
 
-  **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3873):**
+  **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4813):**
 
   ```lm2
   os\memory\gb\memrchr(input_data input_byte_value input_size)
@@ -2341,11 +2341,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_420b6e009dcbd52d).
 
-- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941)
+- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L3941):**
+  **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L5031):**
 
   ```lm2
   os\memory\gb\virtual_memory(input_data input_size)
@@ -2357,9 +2357,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_513f092ec8b81038).
 
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615)
+- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594)
 
-  **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L3615):**
+  **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4594):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -2371,9 +2371,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_3b3ba37911e6f72b).
 
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638)
+- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617)
 
-  **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L3638):**
+  **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4617):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -2385,9 +2385,9 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7d3aad6999a6938d).
 
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622)
+- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601)
 
-  **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L3622):**
+  **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4601):**
 
   ```lm2
   os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -2407,11 +2407,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | --- | --- |
 | `rmm` | Менеджер APR RMM, который уничтожается вместе со служебной структурой управления перемещаемой областью; внешний буфер остаётся ответственностью его владельца. |
 
-- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560)
+- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539)
 
   Уничтожить управляемый блок memory.
 
-  **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L3560):**
+  **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4539):**
 
   ```lm2
   os\memory\apr_util\rmm_destroy(input_rmm)
@@ -2437,11 +2437,11 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 Tlsf_align_size и tlsf_size без аргументов возвращают базовое выравнивание и размер управляющей структуры TLSF в байтах.
 
-- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438)
+- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417)
 
   Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
-  **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L3438):**
+  **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4417):**
 
   ```lm2
   os\memory\apr_util\rmm_overhead_get(input_n)
@@ -2453,9 +2453,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eba4e2407d9643f6).
 
-- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027)
+- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096)
 
-  **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4027):**
+  **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L5096):**
 
   ```lm2
   os\memory\gb\arena_alignment_of(input_arena input_alignment)
@@ -2467,9 +2467,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7a5618cf5c23ab0d).
 
-- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033)
+- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102)
 
-  **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4033):**
+  **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L5102):**
 
   ```lm2
   os\memory\gb\arena_size_remaining(input_arena input_alignment)
@@ -2481,9 +2481,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7c620084fbf34473).
 
-- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L3820)
+- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4924)
 
-  **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L3820):**
+  **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L4924):**
 
   ```lm2
   os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
@@ -2495,9 +2495,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3883ebcaccc40bf7).
 
-- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838)
+- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942)
 
-  **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L3838):**
+  **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L4942):**
 
   ```lm2
   os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -2509,9 +2509,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_388e80a633a374b2).
 
-- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202)
+- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271)
 
-  **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L4202):**
+  **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5271):**
 
   ```lm2
   os\memory\gb\virtual_memory_page_size(input_alignment_out)
@@ -2523,7 +2523,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_61547321e61465d4).
 
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578)
+- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689)
 
   **Пример LMX:**
 
@@ -2533,7 +2533,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 8. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L4578):**
+  **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5689):**
 
   ```lm2
   os\memory\tlsf\tlsf_align_size()
@@ -2545,9 +2545,9 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_3fc7eeb5bb58776d).
 
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557)
+- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680)
 
-  **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L4557):**
+  **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5680):**
 
   ```lm2
   os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -2559,11 +2559,11 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_95e289a10228409f).
 
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606)
+- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717)
 
   Накладные расходы/ограничения внутренних structure.
 
-  **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L4606):**
+  **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5717):**
 
   ```lm2
   os\memory\tlsf\tlsf_size()
@@ -2600,7 +2600,7 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
 Проверка ожидает нативный результат: `4` / `8`.
 
-[Пример LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/core_helpers_tlsf.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2613,11 +2613,11 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 | `mem` | Внешняя память для управляющей структуры TLSF: не менее tlsf_size() байтов с выравниванием tlsf_align_size(). Tlsf_create инициализирует структуру на месте; рабочие пулы добавляют отдельно. |
 | `tlsf` | Созданный менеджер TLSF. Check возвращает 0 при целостном состоянии. Destroy в поставляемой реализации не освобождает внешнюю память; её владелец завершает использование пулов и освобождает их сам. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455)
+- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779)
 
   Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
-  **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L4455):**
+  **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5779):**
 
   ```lm2
   os\memory\tlsf\tlsf_check(input_tlsf)
@@ -2629,11 +2629,11 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_6cd6e0531a558856).
 
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617)
+- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748)
 
   Создать/уничтожить пул memory.
 
-  **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L4617):**
+  **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5748):**
 
   ```lm2
   os\memory\tlsf\tlsf_create(input_mem)
@@ -2645,9 +2645,9 @@ C99Help_core_helpers_tlsf\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/core_helpers_tlsf.ru.md#method-capi_1ee0a5cb384c014b).
 
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463)
+- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796)
 
-  **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L4463):**
+  **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5796):**
 
   ```lm2
   os\memory\tlsf\tlsf_destroy(input_tlsf)

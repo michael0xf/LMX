@@ -930,47 +930,47 @@ C99SignatureData_bundles_extra_cute_net:
 
 C99Signatures_bundles_extra_cute_net:
     Facades:
-        cn_client_connect :: net\cute_net\mixed_ref_c_cn_client_t_c_lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028\client_connect_token_to_c_cn_result_t
-        cn_client_create :: net\cute_net\mixed_c_uint16_t_c_uint64_t_c_bool_ref_\port_application_id_use_ipv6_user_allocator_context_to_ref_c_cn_client_t
-        cn_client_destroy :: net\cute_net\ref_c_cn_client_t\client_to_void
-        cn_client_disconnect :: net\cute_net\ref_c_cn_client_t\client_to_void
-        cn_client_enable_network_simulator :: net\cute_net\mixed_ref_c_cn_client_t_double_double_double_double\client_latency_jitter_drop_chance_duplicate_chance_to_void
-        cn_client_free_packet :: net\cute_net\mixed_ref_c_cn_client_t_ref_\client_packet_to_void
-        cn_client_get_incoming_kbps_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_outgoing_kbps_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_packet_loss_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_rtt_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_pop_packet :: net\cute_net\mixed_ref_c_cn_client_t_ref_ref__ref_int_ref_c_bool\client_packet_size_was_sent_reliably_to_c_bool
-        cn_client_send :: net\cute_net\mixed_ref_c_cn_client_t_c_lmx_bundles_extra_cute_net_readonly_void_50e731fb00_int_c_bool\client_packet_size_send_reliably_to_c_cn_result_t
-        cn_client_state_get :: net\cute_net\c_lmx_bundles_extra_cute_net_readonly_cn_client_t_d1612b2d88\client_to_c_cn_client_state_t
-        cn_client_state_string :: net\cute_net\c_cn_client_state_t\state_to_c_lmx_bundles_extra_cute_net_readonly_char_eca4067666
-        cn_client_update :: net\cute_net\mixed_ref_c_cn_client_t_double_c_uint64_t\client_dt_current_time_to_void
+        cn_client_connect :: net\cute_net\mixed_ref_cn_client_t_const_uint8_t_ptr\client_connect_token_to_cn_result_t
+        cn_client_create :: net\cute_net\mixed_uint16_t_uint64_t_native_bool_ref_\port_application_id_use_ipv6_user_allocator_context_to_ref_cn_client_t
+        cn_client_destroy :: net\cute_net\ref_cn_client_t\client_to_void
+        cn_client_disconnect :: net\cute_net\ref_cn_client_t\client_to_void
+        cn_client_enable_network_simulator :: net\cute_net\mixed_ref_cn_client_t_double_double_double_double\client_latency_jitter_drop_chance_duplicate_chance_to_void
+        cn_client_free_packet :: net\cute_net\mixed_ref_cn_client_t_ref_\client_packet_to_void
+        cn_client_get_incoming_kbps_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_outgoing_kbps_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_packet_loss_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_rtt_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_pop_packet :: net\cute_net\mixed_ref_cn_client_t_ref_ref__ref_int_ref_native_bool\client_packet_size_was_sent_reliably_to_native_bool
+        cn_client_send :: net\cute_net\mixed_ref_cn_client_t_const_void_ptr_int_native_bool\client_packet_size_send_reliably_to_cn_result_t
+        cn_client_state_get :: net\cute_net\ref_const_cn_client_t\client_to_cn_client_state_t
+        cn_client_state_string :: net\cute_net\cn_client_state_t_arguments\state_to_const_char_ptr
+        cn_client_update :: net\cute_net\mixed_ref_cn_client_t_double_uint64_t\client_dt_current_time_to_void
         cn_crypto_random_bytes :: net\cute_net\mixed_ref__int\data_byte_count_to_void
-        cn_crypto_sign_keygen :: net\cute_net\mixed_ref_c_cn_crypto_sign_public_t_ref_c_cn_crypto_sign_secret_t\public_key_secret_key_to_void
-        cn_endpoint_equals :: net\cute_net\c_cn_endpoint_t\ab_to_int
-        cn_endpoint_init :: net\cute_net\mixed_ref_c_cn_endpoint_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\endpoint_address_and_port_string_to_int
-        cn_endpoint_to_string :: net\cute_net\mixed_c_cn_endpoint_t_ref_char_int\endpoint_buffer_buffer_size_to_void
-        cn_error_failure :: net\cute_net\c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\details_to_c_cn_result_t
-        cn_error_success :: net\cute_net\none\empty_to_c_cn_result_t
-        cn_generate_connect_token :: net\cute_net\mixed_c_uint64_t_c_uint64_t_c_lmx_bundles_extra_cute_net_readonly_cn_e5ac757a5f92\application_id_creation_timestamp_client_to_server_key_server_to_cli_5055f00d8bdb
-        cn_is_error :: net\cute_net\c_cn_result_t\result_to_c_bool
-        cn_server_config_defaults :: net\cute_net\none\empty_to_c_cn_server_config_t
-        cn_server_create :: net\cute_net\c_cn_server_config_t\config_to_ref_c_cn_server_t
-        cn_server_destroy :: net\cute_net\ref_c_cn_server_t\server_to_void
-        cn_server_disconnect_client :: net\cute_net\mixed_ref_c_cn_server_t_int_c_bool\server_client_index_notify_client_to_void
-        cn_server_enable_network_simulator :: net\cute_net\mixed_ref_c_cn_server_t_double_double_double_double\server_latency_jitter_drop_chance_duplicate_chance_to_void
-        cn_server_free_packet :: net\cute_net\mixed_ref_c_cn_server_t_int_ref_\server_client_index_data_to_void
-        cn_server_get_incoming_kbps_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_outgoing_kbps_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_packet_loss_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_rtt_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_is_client_connected :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_c_bool
-        cn_server_pop_event :: net\cute_net\mixed_ref_c_cn_server_t_ref_c_cn_server_event_t\server_event_to_c_bool
-        cn_server_send :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_void_5_e58993fcf1c1\server_packet_size_client_index_send_reliably_to_c_cn_result_t
-        cn_server_set_public_ip :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\server_address_and_port_to_void
-        cn_server_start :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\server_address_and_port_to_c_cn_result_t
-        cn_server_stop :: net\cute_net\ref_c_cn_server_t\server_to_void
-        cn_server_update :: net\cute_net\mixed_ref_c_cn_server_t_double_c_uint64_t\server_dt_current_time_to_void
+        cn_crypto_sign_keygen :: net\cute_net\mixed_ref_cn_crypto_sign_public_t_ref_cn_crypto_sign_secret_t\public_key_secret_key_to_void
+        cn_endpoint_equals :: net\cute_net\cn_endpoint_t_arguments\ab_to_int
+        cn_endpoint_init :: net\cute_net\mixed_ref_cn_endpoint_t_const_char_ptr\endpoint_address_and_port_string_to_int
+        cn_endpoint_to_string :: net\cute_net\mixed_cn_endpoint_t_ref_char_int\endpoint_buffer_buffer_size_to_void
+        cn_error_failure :: net\cute_net\const_char_ptr\details_to_cn_result_t
+        cn_error_success :: net\cute_net\none\empty_to_cn_result_t
+        cn_generate_connect_token :: net\cute_net\mixed_uint64_t_uint64_t_ref_const_cn_crypto_key_t_ref_const_cn_crypt_f880a4577e71\application_id_creation_timestamp_client_to_server_key_server_to_cli_5bb10eee72ad
+        cn_is_error :: net\cute_net\cn_result_t_arguments\result_to_native_bool
+        cn_server_config_defaults :: net\cute_net\none\empty_to_cn_server_config_t
+        cn_server_create :: net\cute_net\cn_server_config_t_arguments\config_to_ref_cn_server_t
+        cn_server_destroy :: net\cute_net\ref_cn_server_t\server_to_void
+        cn_server_disconnect_client :: net\cute_net\mixed_ref_cn_server_t_int_native_bool\server_client_index_notify_client_to_void
+        cn_server_enable_network_simulator :: net\cute_net\mixed_ref_cn_server_t_double_double_double_double\server_latency_jitter_drop_chance_duplicate_chance_to_void
+        cn_server_free_packet :: net\cute_net\mixed_ref_cn_server_t_int_ref_\server_client_index_data_to_void
+        cn_server_get_incoming_kbps_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_outgoing_kbps_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_packet_loss_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_rtt_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_is_client_connected :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_native_bool
+        cn_server_pop_event :: net\cute_net\mixed_ref_cn_server_t_ref_cn_server_event_t\server_event_to_native_bool
+        cn_server_send :: net\cute_net\mixed_ref_cn_server_t_const_void_ptr_int_int_native_bool\server_packet_size_client_index_send_reliably_to_cn_result_t
+        cn_server_set_public_ip :: net\cute_net\mixed_ref_cn_server_t_const_char_ptr\server_address_and_port_to_void
+        cn_server_start :: net\cute_net\mixed_ref_cn_server_t_const_char_ptr\server_address_and_port_to_cn_result_t
+        cn_server_stop :: net\cute_net\ref_cn_server_t\server_to_void
+        cn_server_update :: net\cute_net\mixed_ref_cn_server_t_double_uint64_t\server_dt_current_time_to_void
     Native:
         RtlGenRandom :: C99SignatureData_bundles_extra_cute_net\d_90c44cb1498dadd3b059
         _hydro_pwhash_hash :: C99SignatureData_bundles_extra_cute_net\d_262b53216331419dc14f
@@ -996,34 +996,34 @@ C99Signatures_bundles_extra_cute_net:
         cn_circular_buffer_pull :: C99SignatureData_bundles_extra_cute_net\d_bdad0849dbf13e0e8329
         cn_circular_buffer_push :: C99SignatureData_bundles_extra_cute_net\d_bdad0849dbf13e0e8329
         cn_circular_buffer_reset :: C99SignatureData_bundles_extra_cute_net\d_57fa5943c89cc2e6d29a
-        cn_client_connect :: net\cute_net\mixed_ref_c_cn_client_t_c_lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028\client_connect_token_to_c_cn_result_t
-        cn_client_create :: net\cute_net\mixed_c_uint16_t_c_uint64_t_c_bool_ref_\port_application_id_use_ipv6_user_allocator_context_to_ref_c_cn_client_t
-        cn_client_destroy :: net\cute_net\ref_c_cn_client_t\client_to_void
-        cn_client_disconnect :: net\cute_net\ref_c_cn_client_t\client_to_void
-        cn_client_enable_network_simulator :: net\cute_net\mixed_ref_c_cn_client_t_double_double_double_double\client_latency_jitter_drop_chance_duplicate_chance_to_void
-        cn_client_free_packet :: net\cute_net\mixed_ref_c_cn_client_t_ref_\client_packet_to_void
-        cn_client_get_incoming_kbps_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_outgoing_kbps_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_packet_loss_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_get_rtt_estimate :: net\cute_net\ref_c_cn_client_t\client_to_float
-        cn_client_pop_packet :: net\cute_net\mixed_ref_c_cn_client_t_ref_ref__ref_int_ref_c_bool\client_packet_size_was_sent_reliably_to_c_bool
-        cn_client_send :: net\cute_net\mixed_ref_c_cn_client_t_c_lmx_bundles_extra_cute_net_readonly_void_50e731fb00_int_c_bool\client_packet_size_send_reliably_to_c_cn_result_t
-        cn_client_state_get :: net\cute_net\c_lmx_bundles_extra_cute_net_readonly_cn_client_t_d1612b2d88\client_to_c_cn_client_state_t
-        cn_client_state_string :: net\cute_net\c_cn_client_state_t\state_to_c_lmx_bundles_extra_cute_net_readonly_char_eca4067666
-        cn_client_update :: net\cute_net\mixed_ref_c_cn_client_t_double_c_uint64_t\client_dt_current_time_to_void
+        cn_client_connect :: net\cute_net\mixed_ref_cn_client_t_const_uint8_t_ptr\client_connect_token_to_cn_result_t
+        cn_client_create :: net\cute_net\mixed_uint16_t_uint64_t_native_bool_ref_\port_application_id_use_ipv6_user_allocator_context_to_ref_cn_client_t
+        cn_client_destroy :: net\cute_net\ref_cn_client_t\client_to_void
+        cn_client_disconnect :: net\cute_net\ref_cn_client_t\client_to_void
+        cn_client_enable_network_simulator :: net\cute_net\mixed_ref_cn_client_t_double_double_double_double\client_latency_jitter_drop_chance_duplicate_chance_to_void
+        cn_client_free_packet :: net\cute_net\mixed_ref_cn_client_t_ref_\client_packet_to_void
+        cn_client_get_incoming_kbps_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_outgoing_kbps_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_packet_loss_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_get_rtt_estimate :: net\cute_net\ref_cn_client_t\client_to_float
+        cn_client_pop_packet :: net\cute_net\mixed_ref_cn_client_t_ref_ref__ref_int_ref_native_bool\client_packet_size_was_sent_reliably_to_native_bool
+        cn_client_send :: net\cute_net\mixed_ref_cn_client_t_const_void_ptr_int_native_bool\client_packet_size_send_reliably_to_cn_result_t
+        cn_client_state_get :: net\cute_net\ref_const_cn_client_t\client_to_cn_client_state_t
+        cn_client_state_string :: net\cute_net\cn_client_state_t_arguments\state_to_const_char_ptr
+        cn_client_update :: net\cute_net\mixed_ref_cn_client_t_double_uint64_t\client_dt_current_time_to_void
         cn_crypto_decrypt :: C99SignatureData_bundles_extra_cute_net\d_64a62981b547c2df1260
         cn_crypto_encrypt :: C99SignatureData_bundles_extra_cute_net\d_4c895e7dbccf9983eb1e
         cn_crypto_random_bytes :: net\cute_net\mixed_ref__int\data_byte_count_to_void
         cn_crypto_sign_create :: C99SignatureData_bundles_extra_cute_net\d_0242c422d662156e3a11
-        cn_crypto_sign_keygen :: net\cute_net\mixed_ref_c_cn_crypto_sign_public_t_ref_c_cn_crypto_sign_secret_t\public_key_secret_key_to_void
+        cn_crypto_sign_keygen :: net\cute_net\mixed_ref_cn_crypto_sign_public_t_ref_cn_crypto_sign_secret_t\public_key_secret_key_to_void
         cn_crypto_sign_verify :: C99SignatureData_bundles_extra_cute_net\d_a548e68c99a833225454
         cn_do_test :: C99SignatureData_bundles_extra_cute_net\d_7ed756eca6c534323575
-        cn_endpoint_equals :: net\cute_net\c_cn_endpoint_t\ab_to_int
-        cn_endpoint_init :: net\cute_net\mixed_ref_c_cn_endpoint_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\endpoint_address_and_port_string_to_int
-        cn_endpoint_to_string :: net\cute_net\mixed_c_cn_endpoint_t_ref_char_int\endpoint_buffer_buffer_size_to_void
-        cn_error_failure :: net\cute_net\c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\details_to_c_cn_result_t
-        cn_error_success :: net\cute_net\none\empty_to_c_cn_result_t
-        cn_generate_connect_token :: net\cute_net\mixed_c_uint64_t_c_uint64_t_c_lmx_bundles_extra_cute_net_readonly_cn_e5ac757a5f92\application_id_creation_timestamp_client_to_server_key_server_to_cli_5055f00d8bdb
+        cn_endpoint_equals :: net\cute_net\cn_endpoint_t_arguments\ab_to_int
+        cn_endpoint_init :: net\cute_net\mixed_ref_cn_endpoint_t_const_char_ptr\endpoint_address_and_port_string_to_int
+        cn_endpoint_to_string :: net\cute_net\mixed_cn_endpoint_t_ref_char_int\endpoint_buffer_buffer_size_to_void
+        cn_error_failure :: net\cute_net\const_char_ptr\details_to_cn_result_t
+        cn_error_success :: net\cute_net\none\empty_to_cn_result_t
+        cn_generate_connect_token :: net\cute_net\mixed_uint64_t_uint64_t_ref_const_cn_crypto_key_t_ref_const_cn_crypt_f880a4577e71\application_id_creation_timestamp_client_to_server_key_server_to_cli_5bb10eee72ad
         cn_handle_allocator_alloc :: C99SignatureData_bundles_extra_cute_net\d_22191ac4e5a5dce350b9
         cn_handle_allocator_create :: C99SignatureData_bundles_extra_cute_net\d_9bc7781e38570efbbb41
         cn_handle_allocator_destroy :: C99SignatureData_bundles_extra_cute_net\d_37e8c762578706eb007a
@@ -1042,7 +1042,7 @@ C99Signatures_bundles_extra_cute_net:
         cn_hashtable_keys :: C99SignatureData_bundles_extra_cute_net\d_177b03bf50b4b32a71e7
         cn_hashtable_remove :: C99SignatureData_bundles_extra_cute_net\d_78b6c0ada7f28d21a218
         cn_hashtable_swap :: C99SignatureData_bundles_extra_cute_net\d_fb33334e579ca0a4cbf3
-        cn_is_error :: net\cute_net\c_cn_result_t\result_to_c_bool
+        cn_is_error :: net\cute_net\cn_result_t_arguments\result_to_native_bool
         cn_list_back :: C99SignatureData_bundles_extra_cute_net\d_045bc7507b704d45fa89
         cn_list_begin :: C99SignatureData_bundles_extra_cute_net\d_045bc7507b704d45fa89
         cn_list_empty :: C99SignatureData_bundles_extra_cute_net\d_bdfceabcc5b7e0cd5999
@@ -1140,23 +1140,23 @@ C99Signatures_bundles_extra_cute_net:
         cn_sequence_buffer_is_empty :: C99SignatureData_bundles_extra_cute_net\d_5ad42e53fdf8360e8481
         cn_sequence_buffer_remove :: C99SignatureData_bundles_extra_cute_net\d_370075680c9ec42dfb1a
         cn_sequence_buffer_reset :: C99SignatureData_bundles_extra_cute_net\d_28498678643e89f2662f
-        cn_server_config_defaults :: net\cute_net\none\empty_to_c_cn_server_config_t
-        cn_server_create :: net\cute_net\c_cn_server_config_t\config_to_ref_c_cn_server_t
-        cn_server_destroy :: net\cute_net\ref_c_cn_server_t\server_to_void
-        cn_server_disconnect_client :: net\cute_net\mixed_ref_c_cn_server_t_int_c_bool\server_client_index_notify_client_to_void
-        cn_server_enable_network_simulator :: net\cute_net\mixed_ref_c_cn_server_t_double_double_double_double\server_latency_jitter_drop_chance_duplicate_chance_to_void
-        cn_server_free_packet :: net\cute_net\mixed_ref_c_cn_server_t_int_ref_\server_client_index_data_to_void
-        cn_server_get_incoming_kbps_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_outgoing_kbps_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_packet_loss_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_get_rtt_estimate :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_float
-        cn_server_is_client_connected :: net\cute_net\mixed_ref_c_cn_server_t_int\server_client_index_to_c_bool
-        cn_server_pop_event :: net\cute_net\mixed_ref_c_cn_server_t_ref_c_cn_server_event_t\server_event_to_c_bool
-        cn_server_send :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_void_5_e58993fcf1c1\server_packet_size_client_index_send_reliably_to_c_cn_result_t
-        cn_server_set_public_ip :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\server_address_and_port_to_void
-        cn_server_start :: net\cute_net\mixed_ref_c_cn_server_t_c_lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b\server_address_and_port_to_c_cn_result_t
-        cn_server_stop :: net\cute_net\ref_c_cn_server_t\server_to_void
-        cn_server_update :: net\cute_net\mixed_ref_c_cn_server_t_double_c_uint64_t\server_dt_current_time_to_void
+        cn_server_config_defaults :: net\cute_net\none\empty_to_cn_server_config_t
+        cn_server_create :: net\cute_net\cn_server_config_t_arguments\config_to_ref_cn_server_t
+        cn_server_destroy :: net\cute_net\ref_cn_server_t\server_to_void
+        cn_server_disconnect_client :: net\cute_net\mixed_ref_cn_server_t_int_native_bool\server_client_index_notify_client_to_void
+        cn_server_enable_network_simulator :: net\cute_net\mixed_ref_cn_server_t_double_double_double_double\server_latency_jitter_drop_chance_duplicate_chance_to_void
+        cn_server_free_packet :: net\cute_net\mixed_ref_cn_server_t_int_ref_\server_client_index_data_to_void
+        cn_server_get_incoming_kbps_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_outgoing_kbps_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_packet_loss_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_get_rtt_estimate :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_float
+        cn_server_is_client_connected :: net\cute_net\mixed_ref_cn_server_t_int\server_client_index_to_native_bool
+        cn_server_pop_event :: net\cute_net\mixed_ref_cn_server_t_ref_cn_server_event_t\server_event_to_native_bool
+        cn_server_send :: net\cute_net\mixed_ref_cn_server_t_const_void_ptr_int_int_native_bool\server_packet_size_client_index_send_reliably_to_cn_result_t
+        cn_server_set_public_ip :: net\cute_net\mixed_ref_cn_server_t_const_char_ptr\server_address_and_port_to_void
+        cn_server_start :: net\cute_net\mixed_ref_cn_server_t_const_char_ptr\server_address_and_port_to_cn_result_t
+        cn_server_stop :: net\cute_net\ref_cn_server_t\server_to_void
+        cn_server_update :: net\cute_net\mixed_ref_cn_server_t_double_uint64_t\server_dt_current_time_to_void
         cn_simulator_add :: C99SignatureData_bundles_extra_cute_net\d_f3ad3bfbda9fbb1d914c
         cn_simulator_create :: C99SignatureData_bundles_extra_cute_net\d_a5e835b90caa81549a87
         cn_simulator_destroy :: C99SignatureData_bundles_extra_cute_net\d_67cb6f2a98f4a4cacb2f

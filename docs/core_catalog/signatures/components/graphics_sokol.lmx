@@ -2544,120 +2544,120 @@ C99SignatureData_graphics_sokol:
 
 C99Signatures_graphics_sokol:
     Facades:
-        lmx_sokol_compiled_backend :: image\gpu\sokol\none\empty_to_c_sg_backend
-        sapp_acquire_swapchain :: image\gpu\sokol\none\empty_to_c_sapp_swapchain
-        sapp_android_get_native_activity :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_android_get_native_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_bind_mouse_cursor_image :: image\gpu\sokol\mixed_c_sapp_mouse_cursor_c_lmx_graphics_sokol_readonly_sapp_image_desc_1d1b94502a\cursor_desc
+        lmx_sokol_compiled_backend :: image\gpu\sokol\none\empty_to_sg_backend
+        sapp_acquire_swapchain :: image\gpu\sokol\none\empty_to_sapp_swapchain
+        sapp_android_get_native_activity :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_android_get_native_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_bind_mouse_cursor_image :: image\gpu\sokol\mixed_sapp_mouse_cursor_ref_const_sapp_image_desc\cursor_desc
         sapp_cancel_quit :: image\gpu\sokol\none\empty_to_void
-        sapp_color_format :: image\gpu\sokol\none\empty_to_c_sapp_pixel_format
+        sapp_color_format :: image\gpu\sokol\none\empty_to_sapp_pixel_format
         sapp_consume_event :: image\gpu\sokol\none\empty_to_void
-        sapp_d3d11_get_swap_chain :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_depth_format :: image\gpu\sokol\none\empty_to_c_sapp_pixel_format
+        sapp_d3d11_get_swap_chain :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_depth_format :: image\gpu\sokol\none\empty_to_sapp_pixel_format
         sapp_dpi_scale :: image\gpu\sokol\none\empty_to_float
-        sapp_egl_get_context :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_egl_get_display :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_frame_count :: image\gpu\sokol\none\empty_to_c_uint64_t
+        sapp_egl_get_context :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_egl_get_display :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_frame_count :: image\gpu\sokol\none\empty_to_uint64_t
         sapp_frame_duration :: image\gpu\sokol\none\empty_to_double
         sapp_frame_duration_unfiltered :: image\gpu\sokol\none\empty_to_double
-        sapp_get_clipboard_string :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sapp_get_dropped_file_path :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sapp_get_environment :: image\gpu\sokol\none\empty_to_c_sapp_environment
-        sapp_get_mouse_cursor :: image\gpu\sokol\none\empty_to_c_sapp_mouse_cursor
+        sapp_get_clipboard_string :: image\gpu\sokol\none\empty_to_const_char_ptr
+        sapp_get_dropped_file_path :: image\gpu\sokol\int\index_to_const_char_ptr
+        sapp_get_environment :: image\gpu\sokol\none\empty_to_sapp_environment
+        sapp_get_mouse_cursor :: image\gpu\sokol\none\empty_to_sapp_mouse_cursor
         sapp_get_num_dropped_files :: image\gpu\sokol\none\empty_to_int
         sapp_gl_get_major_version :: image\gpu\sokol\none\empty_to_int
         sapp_gl_get_minor_version :: image\gpu\sokol\none\empty_to_int
-        sapp_gl_is_gles :: image\gpu\sokol\none\empty_to_c_bool
+        sapp_gl_is_gles :: image\gpu\sokol\none\empty_to_native_bool
         sapp_height :: image\gpu\sokol\none\empty_to_int
         sapp_heightf :: image\gpu\sokol\none\empty_to_float
-        sapp_high_dpi :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_html5_ask_leave_site :: image\gpu\sokol\c_bool\ask_to_void
-        sapp_html5_fetch_dropped_file :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_html5_fetch_request_9561640eb5\request_to_void
-        sapp_html5_get_dropped_file_size :: image\gpu\sokol\int\index_to_c_uint32_t
-        sapp_ios_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_is_fullscreen :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_keyboard_shown :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_lock_mouse :: image\gpu\sokol\c_bool\lock_to_void
-        sapp_macos_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_mouse_locked :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_mouse_shown :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_query_desc :: image\gpu\sokol\none\empty_to_c_sapp_desc
+        sapp_high_dpi :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_html5_ask_leave_site :: image\gpu\sokol\native_bool\ask_to_void
+        sapp_html5_fetch_dropped_file :: image\gpu\sokol\ref_const_sapp_html5_fetch_request\request_to_void
+        sapp_html5_get_dropped_file_size :: image\gpu\sokol\int\index_to_uint32_t
+        sapp_ios_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_is_fullscreen :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_keyboard_shown :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_lock_mouse :: image\gpu\sokol\native_bool\lock_to_void
+        sapp_macos_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_mouse_locked :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_mouse_shown :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_query_desc :: image\gpu\sokol\none\empty_to_sapp_desc
         sapp_quit :: image\gpu\sokol\none\empty_to_void
         sapp_request_quit :: image\gpu\sokol\none\empty_to_void
-        sapp_run :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_desc_55971cdac7\desc_to_void
+        sapp_run :: image\gpu\sokol\ref_const_sapp_desc\desc_to_void
         sapp_sample_count :: image\gpu\sokol\none\empty_to_int
-        sapp_set_clipboard_string :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sapp_set_icon :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_icon_desc_73a5b89661\icon_desc_to_void
-        sapp_set_mouse_cursor :: image\gpu\sokol\c_sapp_mouse_cursor\cursor_to_void
-        sapp_set_window_title :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sapp_show_keyboard :: image\gpu\sokol\c_bool\show_to_void
-        sapp_show_mouse :: image\gpu\sokol\c_bool\show_to_void
+        sapp_set_clipboard_string :: image\gpu\sokol\const_char_ptr\str_to_void
+        sapp_set_icon :: image\gpu\sokol\ref_const_sapp_icon_desc\icon_desc_to_void
+        sapp_set_mouse_cursor :: image\gpu\sokol\sapp_mouse_cursor_arguments\cursor_to_void
+        sapp_set_window_title :: image\gpu\sokol\const_char_ptr\str_to_void
+        sapp_show_keyboard :: image\gpu\sokol\native_bool\show_to_void
+        sapp_show_mouse :: image\gpu\sokol\native_bool\show_to_void
         sapp_toggle_fullscreen :: image\gpu\sokol\none\empty_to_void
-        sapp_unbind_mouse_cursor_image :: image\gpu\sokol\c_sapp_mouse_cursor\cursor_to_void
+        sapp_unbind_mouse_cursor_image :: image\gpu\sokol\sapp_mouse_cursor_arguments\cursor_to_void
         sapp_userdata :: image\gpu\sokol\none\empty_to_ref_
         sapp_width :: image\gpu\sokol\none\empty_to_int
         sapp_widthf :: image\gpu\sokol\none\empty_to_float
-        sapp_win32_get_hwnd :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_x11_get_display :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_x11_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sargs_boolean :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_bool
-        sargs_equals :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_val_to_c_bool
-        sargs_exists :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_bool
-        sargs_find :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_int
-        sargs_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sargs_key_at :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
+        sapp_win32_get_hwnd :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_x11_get_display :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_x11_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sargs_boolean :: image\gpu\sokol\const_char_ptr\key_to_native_bool
+        sargs_equals :: image\gpu\sokol\const_char_ptr\key_val_to_native_bool
+        sargs_exists :: image\gpu\sokol\const_char_ptr\key_to_native_bool
+        sargs_find :: image\gpu\sokol\const_char_ptr\key_to_int
+        sargs_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sargs_key_at :: image\gpu\sokol\int\index_to_const_char_ptr
         sargs_num_args :: image\gpu\sokol\none\empty_to_int
-        sargs_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sargs_desc_7aa471f577\desc_to_void
+        sargs_setup :: image\gpu\sokol\ref_const_sargs_desc\desc_to_void
         sargs_shutdown :: image\gpu\sokol\none\empty_to_void
-        sargs_value :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sargs_value_at :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sargs_value_def :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_def_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        scb_apply_bindings :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_lmx_graphics_sokol_readonly_sg_bindings_a76120c609\cb_bindings_to_void
-        scb_apply_pipeline :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_pipeline\cb_pip_to_void
-        scb_apply_scissor_rect :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_scissor_rectf :: image\gpu\sokol\mixed_c_scb_cmdbuf_float_float_float_float_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_uniforms :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_c_lmx_graphics_sokol_readonly_sg_range_43a32c6b6a\cb_ub_slot_data_to_void
-        scb_apply_viewport :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_viewportf :: image\gpu\sokol\mixed_c_scb_cmdbuf_float_float_float_float_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_destroy_cmdbuf :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
-        scb_dispatch :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int\cb_num_groups_x_num_groups_y_num_groups_z_to_void
-        scb_dispatch_indirect :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_buffer_int\cb_buf_offset_to_void
-        scb_draw :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int\cb_base_element_num_elements_num_instances_to_void
-        scb_draw_ex :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_int\cb_base_element_num_elements_num_instances_base_vertex_base_instance_to_void
-        scb_draw_indirect :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_buffer_int\cb_buf_offset_to_void
-        scb_make_cmdbuf :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_scb_cmdbuf_desc_34629b9c6d\desc_to_c_scb_cmdbuf
-        scb_query_cmdbuf_info :: image\gpu\sokol\c_scb_cmdbuf\cb_to_c_scb_cmdbuf_info
-        scb_query_cmdbuf_state :: image\gpu\sokol\c_scb_cmdbuf\cb_to_c_scb_resource_state
-        scb_reset :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
-        scb_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_scb_desc_a268548ee7\desc_to_void
+        sargs_value :: image\gpu\sokol\const_char_ptr\key
+        sargs_value_at :: image\gpu\sokol\int\index_to_const_char_ptr
+        sargs_value_def :: image\gpu\sokol\const_char_ptr\key_def
+        scb_apply_bindings :: image\gpu\sokol\mixed_scb_cmdbuf_ref_const_sg_bindings\cb_bindings_to_void
+        scb_apply_pipeline :: image\gpu\sokol\mixed_scb_cmdbuf_sg_pipeline\cb_pip_to_void
+        scb_apply_scissor_rect :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_scissor_rectf :: image\gpu\sokol\mixed_scb_cmdbuf_float_float_float_float_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_uniforms :: image\gpu\sokol\mixed_scb_cmdbuf_int_ref_const_sg_range\cb_ub_slot_data_to_void
+        scb_apply_viewport :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_viewportf :: image\gpu\sokol\mixed_scb_cmdbuf_float_float_float_float_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_destroy_cmdbuf :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
+        scb_dispatch :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int\cb_num_groups_x_num_groups_y_num_groups_z_to_void
+        scb_dispatch_indirect :: image\gpu\sokol\mixed_scb_cmdbuf_sg_buffer_int\cb_buf_offset_to_void
+        scb_draw :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int\cb_base_element_num_elements_num_instances_to_void
+        scb_draw_ex :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_int\cb_base_element_num_elements_num_instances_base_vertex_base_instance_to_void
+        scb_draw_indirect :: image\gpu\sokol\mixed_scb_cmdbuf_sg_buffer_int\cb_buf_offset_to_void
+        scb_make_cmdbuf :: image\gpu\sokol\ref_const_scb_cmdbuf_desc\desc_to_scb_cmdbuf
+        scb_query_cmdbuf_info :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_scb_cmdbuf_info
+        scb_query_cmdbuf_state :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_scb_resource_state
+        scb_reset :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
+        scb_setup :: image\gpu\sokol\ref_const_scb_desc\desc_to_void
         scb_shutdown :: image\gpu\sokol\none\empty_to_void
-        scb_submit :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
+        scb_submit :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
         sdtx_canvas :: image\gpu\sokol\float\wh_to_void
-        sdtx_color1i :: image\gpu\sokol\c_uint32_t\rgba_to_void
-        sdtx_color3b :: image\gpu\sokol\c_uint8_t\rgb_to_void
+        sdtx_color1i :: image\gpu\sokol\uint32_t\rgba_to_void
+        sdtx_color3b :: image\gpu\sokol\uint8_t\rgb_to_void
         sdtx_color3f :: image\gpu\sokol\float\rgb_to_void
-        sdtx_color4b :: image\gpu\sokol\c_uint8_t\rgba_to_void
+        sdtx_color4b :: image\gpu\sokol\uint8_t\rgba_to_void
         sdtx_color4f :: image\gpu\sokol\float\rgba_to_void
-        sdtx_context_draw :: image\gpu\sokol\c_sdtx_context\ctx_to_void
-        sdtx_context_draw_layer :: image\gpu\sokol\mixed_c_sdtx_context_int\ctx_layer_id_to_void
+        sdtx_context_draw :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
+        sdtx_context_draw_layer :: image\gpu\sokol\mixed_sdtx_context_int\ctx_layer_id_to_void
         sdtx_crlf :: image\gpu\sokol\none\empty_to_void
-        sdtx_default_context :: image\gpu\sokol\none\empty_to_c_sdtx_context
-        sdtx_destroy_context :: image\gpu\sokol\c_sdtx_context\ctx_to_void
+        sdtx_default_context :: image\gpu\sokol\none\empty_to_sdtx_context
+        sdtx_destroy_context :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
         sdtx_draw :: image\gpu\sokol\none\empty_to_void
         sdtx_draw_layer :: image\gpu\sokol\int\layer_id_to_void
         sdtx_font :: image\gpu\sokol\int\font_index_to_void
-        sdtx_font_c64 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_cpc :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_kc853 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_kc854 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_oric :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_z1013 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_get_cleared_fmt_buffer :: image\gpu\sokol\none\empty_to_c_sdtx_range
-        sdtx_get_context :: image\gpu\sokol\none\empty_to_c_sdtx_context
+        sdtx_font_c64 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_cpc :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_kc853 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_kc854 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_oric :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_z1013 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_get_cleared_fmt_buffer :: image\gpu\sokol\none\empty_to_sdtx_range
+        sdtx_get_context :: image\gpu\sokol\none\empty_to_sdtx_context
         sdtx_home :: image\gpu\sokol\none\empty_to_void
         sdtx_layer :: image\gpu\sokol\int\layer_id_to_void
-        sdtx_make_context :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sdtx_context_desc_t_2f5ab10f29\desc_to_c_sdtx_context
+        sdtx_make_context :: image\gpu\sokol\ref_const_sdtx_context_desc_t\desc_to_sdtx_context
         sdtx_move :: image\gpu\sokol\float\dx_dy_to_void
         sdtx_move_x :: image\gpu\sokol\float\dx_to_void
         sdtx_move_y :: image\gpu\sokol\float\dy_to_void
@@ -2666,242 +2666,242 @@ C99Signatures_graphics_sokol:
         sdtx_pos_x :: image\gpu\sokol\float\x_to_void
         sdtx_pos_y :: image\gpu\sokol\float\y_to_void
         sdtx_putc :: image\gpu\sokol\char\c_to_void
-        sdtx_putr :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_int\str_len_to_void
-        sdtx_puts :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sdtx_set_context :: image\gpu\sokol\c_sdtx_context\ctx_to_void
-        sdtx_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sdtx_desc_t_3fb37490ff\desc_to_void
+        sdtx_putr :: image\gpu\sokol\mixed_const_char_ptr_int\str_len_to_void
+        sdtx_puts :: image\gpu\sokol\const_char_ptr\str_to_void
+        sdtx_set_context :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
+        sdtx_setup :: image\gpu\sokol\ref_const_sdtx_desc_t\desc_to_void
         sdtx_shutdown :: image\gpu\sokol\none\empty_to_void
-        sdtx_vprintf :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_c_va_list\fmt_args_to_int
-        sfb_destroy_framebuffer :: image\gpu\sokol\c_sfb_framebuffer\fb_to_void
-        sfb_make_framebuffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfb_framebuffer_desc_77e2c1b326\desc_to_c_sfb_framebuffer
-        sfb_query_framebuffer_desc :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_framebuffer_desc
-        sfb_query_framebuffer_info :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_framebuffer_info
-        sfb_query_framebuffer_state :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_resource_state
-        sfb_render :: image\gpu\sokol\c_sfb_framebuffer\fb_to_void
-        sfb_render_ex :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_render_desc_2a58c74cb5\fb_desc_to_void
-        sfb_resize :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_resize_desc_523bcd4d90\fb_desc_to_c_bool
-        sfb_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfb_desc_d9908c4820\desc_to_void
+        sdtx_vprintf :: image\gpu\sokol\mixed_const_char_ptr_va_list\fmt_args_to_int
+        sfb_destroy_framebuffer :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_void
+        sfb_make_framebuffer :: image\gpu\sokol\ref_const_sfb_framebuffer_desc\desc_to_sfb_framebuffer
+        sfb_query_framebuffer_desc :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_framebuffer_desc
+        sfb_query_framebuffer_info :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_framebuffer_info
+        sfb_query_framebuffer_state :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_resource_state
+        sfb_render :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_void
+        sfb_render_ex :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_render_desc\fb_desc_to_void
+        sfb_resize :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_resize_desc\fb_desc_to_native_bool
+        sfb_setup :: image\gpu\sokol\ref_const_sfb_desc\desc_to_void
         sfb_shutdown :: image\gpu\sokol\none\empty_to_void
-        sfb_update :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_update_desc_db872bdb1b\fb_desc_to_void
-        sfetch_bind_buffer :: image\gpu\sokol\mixed_c_sfetch_handle_t_c_sfetch_range_t\h_buffer_to_void
-        sfetch_cancel :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_continue :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_desc :: image\gpu\sokol\none\empty_to_c_sfetch_desc_t
+        sfb_update :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_update_desc\fb_desc_to_void
+        sfetch_bind_buffer :: image\gpu\sokol\mixed_sfetch_handle_t_sfetch_range_t\h_buffer_to_void
+        sfetch_cancel :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_continue :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_desc :: image\gpu\sokol\none\empty_to_sfetch_desc_t
         sfetch_dowork :: image\gpu\sokol\none\empty_to_void
-        sfetch_handle_valid :: image\gpu\sokol\c_sfetch_handle_t\h_to_c_bool
+        sfetch_handle_valid :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_native_bool
         sfetch_max_path :: image\gpu\sokol\none\empty_to_int
         sfetch_max_userdata_bytes :: image\gpu\sokol\none\empty_to_int
-        sfetch_pause :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_send :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfetch_request_t_e9559b5bf5\request_to_c_sfetch_handle_t
-        sfetch_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfetch_desc_t_e8fa3794b7\desc_to_void
+        sfetch_pause :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_send :: image\gpu\sokol\ref_const_sfetch_request_t\request_to_sfetch_handle_t
+        sfetch_setup :: image\gpu\sokol\ref_const_sfetch_desc_t\desc_to_void
         sfetch_shutdown :: image\gpu\sokol\none\empty_to_void
-        sfetch_unbind_buffer :: image\gpu\sokol\c_sfetch_handle_t\h_to_ref_
-        sfetch_valid :: image\gpu\sokol\none\empty_to_c_bool
-        sg_add_commit_listener :: image\gpu\sokol\c_sg_commit_listener\listener_to_c_bool
-        sg_alloc_buffer :: image\gpu\sokol\none\empty_to_c_sg_buffer
-        sg_alloc_image :: image\gpu\sokol\none\empty_to_c_sg_image
-        sg_alloc_pipeline :: image\gpu\sokol\none\empty_to_c_sg_pipeline
-        sg_alloc_sampler :: image\gpu\sokol\none\empty_to_c_sg_sampler
-        sg_alloc_shader :: image\gpu\sokol\none\empty_to_c_sg_shader
-        sg_alloc_view :: image\gpu\sokol\none\empty_to_c_sg_view
-        sg_apply_bindings :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_bindings_a76120c609\bindings_to_void
-        sg_apply_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_apply_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_uniforms :: image\gpu\sokol\mixed_int_c_lmx_graphics_sokol_readonly_sg_range_43a32c6b6a\ub_slot_data_to_void
-        sg_apply_viewport :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_viewportf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_begin_pass :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pass_4e061e23ac\pass_to_void
-        sg_color_lerp :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_c_lmx_graphi_5bc9e7f2f5e5\color_a_color_b_amount_to_c_sg_color
-        sg_color_lerp_precise :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_c_lmx_graphi_5bc9e7f2f5e5\color_a_color_b_amount_to_c_sg_color
-        sg_color_multiply :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_float\color_scale_to_c_sg_color
+        sfetch_unbind_buffer :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_ref_
+        sfetch_valid :: image\gpu\sokol\none\empty_to_native_bool
+        sg_add_commit_listener :: image\gpu\sokol\sg_commit_listener_arguments\listener_to_native_bool
+        sg_alloc_buffer :: image\gpu\sokol\none\empty_to_sg_buffer
+        sg_alloc_image :: image\gpu\sokol\none\empty_to_sg_image
+        sg_alloc_pipeline :: image\gpu\sokol\none\empty_to_sg_pipeline
+        sg_alloc_sampler :: image\gpu\sokol\none\empty_to_sg_sampler
+        sg_alloc_shader :: image\gpu\sokol\none\empty_to_sg_shader
+        sg_alloc_view :: image\gpu\sokol\none\empty_to_sg_view
+        sg_apply_bindings :: image\gpu\sokol\ref_const_sg_bindings\bindings_to_void
+        sg_apply_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_apply_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_uniforms :: image\gpu\sokol\mixed_int_ref_const_sg_range\ub_slot_data_to_void
+        sg_apply_viewport :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_viewportf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_begin_pass :: image\gpu\sokol\ref_const_sg_pass\pass_to_void
+        sg_color_lerp :: image\gpu\sokol\mixed_ref_const_sg_color_ref_const_sg_color_float\color_a_color_b_amount_to_sg_color
+        sg_color_lerp_precise :: image\gpu\sokol\mixed_ref_const_sg_color_ref_const_sg_color_float\color_a_color_b_amount_to_sg_color
+        sg_color_multiply :: image\gpu\sokol\mixed_ref_const_sg_color_float\color_scale_to_sg_color
         sg_commit :: image\gpu\sokol\none\empty_to_void
-        sg_copy_buffer_to_buffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_buffer_to_buffer_desc_03b5706a16\desc_to_void
-        sg_copy_buffer_to_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_buffer_to_image_desc_38bf6dd1f5\desc_to_void
-        sg_copy_image_to_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_image_to_image_desc_b3dfb80650\desc_to_void
-        sg_d3d11_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_d3d11_device_context :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_d3d11_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_d3d11_buffer_info
-        sg_d3d11_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_d3d11_image_info
-        sg_d3d11_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_d3d11_pipeline_info
-        sg_d3d11_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_d3d11_sampler_info
-        sg_d3d11_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_d3d11_shader_info
-        sg_d3d11_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_d3d11_view_info
-        sg_dealloc_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_dealloc_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_dealloc_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_dealloc_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_dealloc_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_dealloc_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_destroy_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_destroy_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_destroy_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_destroy_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_destroy_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_destroy_view :: image\gpu\sokol\c_sg_view\view_to_void
+        sg_copy_buffer_to_buffer :: image\gpu\sokol\ref_const_sg_copy_buffer_to_buffer_desc\desc_to_void
+        sg_copy_buffer_to_image :: image\gpu\sokol\ref_const_sg_copy_buffer_to_image_desc\desc_to_void
+        sg_copy_image_to_image :: image\gpu\sokol\ref_const_sg_copy_image_to_image_desc\desc_to_void
+        sg_d3d11_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_d3d11_device_context :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_d3d11_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_d3d11_buffer_info
+        sg_d3d11_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_d3d11_image_info
+        sg_d3d11_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_d3d11_pipeline_info
+        sg_d3d11_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_d3d11_sampler_info
+        sg_d3d11_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_d3d11_shader_info
+        sg_d3d11_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_d3d11_view_info
+        sg_dealloc_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_dealloc_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_dealloc_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_dealloc_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_dealloc_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_dealloc_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_destroy_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_destroy_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_destroy_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_destroy_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_destroy_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_destroy_view :: image\gpu\sokol\sg_view_arguments\view_to_void
         sg_disable_stats :: image\gpu\sokol\none\empty_to_void
         sg_dispatch :: image\gpu\sokol\int\num_groups_x_num_groups_y_num_groups_z_to_void
-        sg_dispatch_indirect :: image\gpu\sokol\mixed_c_sg_buffer_int\buf_offset_to_void
+        sg_dispatch_indirect :: image\gpu\sokol\mixed_sg_buffer_int\buf_offset_to_void
         sg_draw :: image\gpu\sokol\int\base_element_num_elements_num_instances_to_void
         sg_draw_ex :: image\gpu\sokol\int\base_element_num_elements_num_instances_base_vertex_base_instance_to_void
-        sg_draw_indirect :: image\gpu\sokol\mixed_c_sg_buffer_int\buf_offset_to_void
+        sg_draw_indirect :: image\gpu\sokol\mixed_sg_buffer_int\buf_offset_to_void
         sg_enable_stats :: image\gpu\sokol\none\empty_to_void
         sg_end_pass :: image\gpu\sokol\none\empty_to_void
-        sg_fail_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_fail_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_fail_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_fail_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_fail_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_fail_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_gl_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_gl_buffer_info
-        sg_gl_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_gl_image_info
-        sg_gl_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_gl_sampler_info
-        sg_gl_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_gl_shader_info
-        sg_gl_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_gl_view_info
-        sg_init_buffer :: image\gpu\sokol\mixed_c_sg_buffer_c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\buf_desc_to_void
-        sg_init_image :: image\gpu\sokol\mixed_c_sg_image_c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\img_desc_to_void
-        sg_init_pipeline :: image\gpu\sokol\mixed_c_sg_pipeline_c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\pip_desc_to_void
-        sg_init_sampler :: image\gpu\sokol\mixed_c_sg_sampler_c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\smg_desc_to_void
-        sg_init_shader :: image\gpu\sokol\mixed_c_sg_shader_c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\shd_desc_to_void
-        sg_init_view :: image\gpu\sokol\mixed_c_sg_view_c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\view_desc_to_void
-        sg_install_trace_hooks :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_trace_hooks_ba162c1bec\trace_hooks_to_c_sg_trace_hooks
-        sg_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sg_make_buffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\desc_to_c_sg_buffer
-        sg_make_color :: image\gpu\sokol\c_uint8_t\rgba_to_c_sg_color
-        sg_make_color_1i :: image\gpu\sokol\c_uint32_t\rgba_to_c_sg_color
-        sg_make_color_4b :: image\gpu\sokol\c_uint8_t\rgba_to_c_sg_color
-        sg_make_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\desc_to_c_sg_image
-        sg_make_pipeline :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sg_pipeline
-        sg_make_sampler :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\desc_to_c_sg_sampler
-        sg_make_shader :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\desc_to_c_sg_shader
-        sg_make_view :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\desc_to_c_sg_view
-        sg_mtl_command_queue :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_compute_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_mtl_buffer_info
-        sg_mtl_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_mtl_image_info
-        sg_mtl_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_mtl_pipeline_info
-        sg_mtl_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_mtl_sampler_info
-        sg_mtl_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_mtl_shader_info
-        sg_mtl_render_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
+        sg_fail_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_fail_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_fail_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_fail_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_fail_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_fail_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_gl_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_gl_buffer_info
+        sg_gl_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_gl_image_info
+        sg_gl_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_gl_sampler_info
+        sg_gl_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_gl_shader_info
+        sg_gl_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_gl_view_info
+        sg_init_buffer :: image\gpu\sokol\mixed_sg_buffer_ref_const_sg_buffer_desc\buf_desc_to_void
+        sg_init_image :: image\gpu\sokol\mixed_sg_image_ref_const_sg_image_desc\img_desc_to_void
+        sg_init_pipeline :: image\gpu\sokol\mixed_sg_pipeline_ref_const_sg_pipeline_desc\pip_desc_to_void
+        sg_init_sampler :: image\gpu\sokol\mixed_sg_sampler_ref_const_sg_sampler_desc\smg_desc_to_void
+        sg_init_shader :: image\gpu\sokol\mixed_sg_shader_ref_const_sg_shader_desc\shd_desc_to_void
+        sg_init_view :: image\gpu\sokol\mixed_sg_view_ref_const_sg_view_desc\view_desc_to_void
+        sg_install_trace_hooks :: image\gpu\sokol\ref_const_sg_trace_hooks\trace_hooks_to_sg_trace_hooks
+        sg_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sg_make_buffer :: image\gpu\sokol\ref_const_sg_buffer_desc\desc_to_sg_buffer
+        sg_make_color :: image\gpu\sokol\uint8_t\rgba_to_sg_color
+        sg_make_color_1i :: image\gpu\sokol\uint32_t\rgba_to_sg_color
+        sg_make_color_4b :: image\gpu\sokol\uint8_t\rgba_to_sg_color
+        sg_make_image :: image\gpu\sokol\ref_const_sg_image_desc\desc_to_sg_image
+        sg_make_pipeline :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sg_pipeline
+        sg_make_sampler :: image\gpu\sokol\ref_const_sg_sampler_desc\desc_to_sg_sampler
+        sg_make_shader :: image\gpu\sokol\ref_const_sg_shader_desc\desc_to_sg_shader
+        sg_make_view :: image\gpu\sokol\ref_const_sg_view_desc\desc_to_sg_view
+        sg_mtl_command_queue :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_compute_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_mtl_buffer_info
+        sg_mtl_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_mtl_image_info
+        sg_mtl_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_mtl_pipeline_info
+        sg_mtl_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_mtl_sampler_info
+        sg_mtl_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_mtl_shader_info
+        sg_mtl_render_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
         sg_pop_debug_group :: image\gpu\sokol\none\empty_to_void
-        sg_push_debug_group :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\name_to_void
-        sg_query_backend :: image\gpu\sokol\none\empty_to_c_sg_backend
-        sg_query_buffer_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\desc_to_c_sg_buffer_desc
-        sg_query_buffer_desc :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_desc
-        sg_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_info
-        sg_query_buffer_size :: image\gpu\sokol\c_sg_buffer\buf_to_size_t
-        sg_query_buffer_state :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_resource_state
-        sg_query_buffer_usage :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_usage
-        sg_query_desc :: image\gpu\sokol\none\empty_to_c_sg_desc
-        sg_query_features :: image\gpu\sokol\none\empty_to_c_sg_features
-        sg_query_image_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\desc_to_c_sg_image_desc
-        sg_query_image_desc :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_desc
-        sg_query_image_height :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_info
-        sg_query_image_num_mipmaps :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_num_slices :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_pixelformat :: image\gpu\sokol\c_sg_image\img_to_c_sg_pixel_format
-        sg_query_image_sample_count :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_state :: image\gpu\sokol\c_sg_image\img_to_c_sg_resource_state
-        sg_query_image_type :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_type
-        sg_query_image_usage :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_usage
-        sg_query_image_width :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_limits :: image\gpu\sokol\none\empty_to_c_sg_limits
-        sg_query_pass_state :: image\gpu\sokol\none\empty_to_c_sg_pass_state
-        sg_query_pipeline_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sg_pipeline_desc
-        sg_query_pipeline_desc :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_pipeline_desc
-        sg_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_pipeline_info
-        sg_query_pipeline_state :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_resource_state
-        sg_query_pixelformat :: image\gpu\sokol\c_sg_pixel_format\fmt_to_c_sg_pixelformat_info
-        sg_query_row_pitch :: image\gpu\sokol\mixed_c_sg_pixel_format_int_int\fmt_width_row_align_bytes_to_int
-        sg_query_sampler_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\desc_to_c_sg_sampler_desc
-        sg_query_sampler_desc :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_sampler_desc
-        sg_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_sampler_info
-        sg_query_sampler_state :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_resource_state
-        sg_query_shader_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\desc_to_c_sg_shader_desc
-        sg_query_shader_desc :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_shader_desc
-        sg_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_shader_info
-        sg_query_shader_state :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_resource_state
-        sg_query_stats :: image\gpu\sokol\none\empty_to_c_sg_stats
-        sg_query_surface_pitch :: image\gpu\sokol\mixed_c_sg_pixel_format_int_int_int\fmt_width_height_row_align_bytes_to_int
-        sg_query_view_buffer :: image\gpu\sokol\c_sg_view\view_to_c_sg_buffer
-        sg_query_view_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\desc_to_c_sg_view_desc
-        sg_query_view_desc :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_desc
-        sg_query_view_image :: image\gpu\sokol\c_sg_view\view_to_c_sg_image
-        sg_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_info
-        sg_query_view_state :: image\gpu\sokol\c_sg_view\view_to_c_sg_resource_state
-        sg_query_view_type :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_type
-        sg_remove_commit_listener :: image\gpu\sokol\c_sg_commit_listener\listener_to_c_bool
+        sg_push_debug_group :: image\gpu\sokol\const_char_ptr\name_to_void
+        sg_query_backend :: image\gpu\sokol\none\empty_to_sg_backend
+        sg_query_buffer_defaults :: image\gpu\sokol\ref_const_sg_buffer_desc\desc_to_sg_buffer_desc
+        sg_query_buffer_desc :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_desc
+        sg_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_info
+        sg_query_buffer_size :: image\gpu\sokol\sg_buffer_arguments\buf_to_size_t
+        sg_query_buffer_state :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_resource_state
+        sg_query_buffer_usage :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_usage
+        sg_query_desc :: image\gpu\sokol\none\empty_to_sg_desc
+        sg_query_features :: image\gpu\sokol\none\empty_to_sg_features
+        sg_query_image_defaults :: image\gpu\sokol\ref_const_sg_image_desc\desc_to_sg_image_desc
+        sg_query_image_desc :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_desc
+        sg_query_image_height :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_info
+        sg_query_image_num_mipmaps :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_num_slices :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_pixelformat :: image\gpu\sokol\sg_image_arguments\img_to_sg_pixel_format
+        sg_query_image_sample_count :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_state :: image\gpu\sokol\sg_image_arguments\img_to_sg_resource_state
+        sg_query_image_type :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_type
+        sg_query_image_usage :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_usage
+        sg_query_image_width :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_limits :: image\gpu\sokol\none\empty_to_sg_limits
+        sg_query_pass_state :: image\gpu\sokol\none\empty_to_sg_pass_state
+        sg_query_pipeline_defaults :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sg_pipeline_desc
+        sg_query_pipeline_desc :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_pipeline_desc
+        sg_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_pipeline_info
+        sg_query_pipeline_state :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_resource_state
+        sg_query_pixelformat :: image\gpu\sokol\sg_pixel_format_arguments\fmt_to_sg_pixelformat_info
+        sg_query_row_pitch :: image\gpu\sokol\mixed_sg_pixel_format_int_int\fmt_width_row_align_bytes_to_int
+        sg_query_sampler_defaults :: image\gpu\sokol\ref_const_sg_sampler_desc\desc_to_sg_sampler_desc
+        sg_query_sampler_desc :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_sampler_desc
+        sg_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_sampler_info
+        sg_query_sampler_state :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_resource_state
+        sg_query_shader_defaults :: image\gpu\sokol\ref_const_sg_shader_desc\desc_to_sg_shader_desc
+        sg_query_shader_desc :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_shader_desc
+        sg_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_shader_info
+        sg_query_shader_state :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_resource_state
+        sg_query_stats :: image\gpu\sokol\none\empty_to_sg_stats
+        sg_query_surface_pitch :: image\gpu\sokol\mixed_sg_pixel_format_int_int_int\fmt_width_height_row_align_bytes_to_int
+        sg_query_view_buffer :: image\gpu\sokol\sg_view_arguments\view_to_sg_buffer
+        sg_query_view_defaults :: image\gpu\sokol\ref_const_sg_view_desc\desc_to_sg_view_desc
+        sg_query_view_desc :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_desc
+        sg_query_view_image :: image\gpu\sokol\sg_view_arguments\view_to_sg_image
+        sg_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_info
+        sg_query_view_state :: image\gpu\sokol\sg_view_arguments\view_to_sg_resource_state
+        sg_query_view_type :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_type
+        sg_remove_commit_listener :: image\gpu\sokol\sg_commit_listener_arguments\listener_to_native_bool
         sg_reset_state_cache :: image\gpu\sokol\none\empty_to_void
-        sg_seal_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_seal_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_desc_0e42ccd4da\desc_to_void
+        sg_seal_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_seal_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_setup :: image\gpu\sokol\ref_const_sg_desc\desc_to_void
         sg_shutdown :: image\gpu\sokol\none\empty_to_void
-        sg_stats_enabled :: image\gpu\sokol\none\empty_to_c_bool
-        sg_uninit_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_uninit_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_uninit_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_uninit_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_uninit_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_uninit_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_wgpu_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_compute_pass_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_wgpu_buffer_info
-        sg_wgpu_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_wgpu_image_info
-        sg_wgpu_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_wgpu_pipeline_info
-        sg_wgpu_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_wgpu_sampler_info
-        sg_wgpu_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_wgpu_shader_info
-        sg_wgpu_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_wgpu_view_info
-        sg_wgpu_queue :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_render_pass_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_write_buffer_transient :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa\desc_to_void
-        sg_write_buffer_unsealed :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa\desc_to_void
-        sg_write_image_transient :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6\desc_to_void
-        sg_write_image_unsealed :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6\desc_to_void
+        sg_stats_enabled :: image\gpu\sokol\none\empty_to_native_bool
+        sg_uninit_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_uninit_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_uninit_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_uninit_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_uninit_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_uninit_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_wgpu_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_compute_pass_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_wgpu_buffer_info
+        sg_wgpu_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_wgpu_image_info
+        sg_wgpu_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_wgpu_pipeline_info
+        sg_wgpu_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_wgpu_sampler_info
+        sg_wgpu_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_wgpu_shader_info
+        sg_wgpu_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_wgpu_view_info
+        sg_wgpu_queue :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_render_pass_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_write_buffer_transient :: image\gpu\sokol\ref_const_sg_write_buffer_desc\desc_to_void
+        sg_write_buffer_unsealed :: image\gpu\sokol\ref_const_sg_write_buffer_desc\desc_to_void
+        sg_write_image_transient :: image\gpu\sokol\ref_const_sg_write_image_desc\desc_to_void
+        sg_write_image_unsealed :: image\gpu\sokol\ref_const_sg_write_image_desc\desc_to_void
         sgl_begin_line_strip :: image\gpu\sokol\none\empty_to_void
         sgl_begin_lines :: image\gpu\sokol\none\empty_to_void
         sgl_begin_points :: image\gpu\sokol\none\empty_to_void
         sgl_begin_quads :: image\gpu\sokol\none\empty_to_void
         sgl_begin_triangle_strip :: image\gpu\sokol\none\empty_to_void
         sgl_begin_triangles :: image\gpu\sokol\none\empty_to_void
-        sgl_c1i :: image\gpu\sokol\c_uint32_t\rgba_to_void
-        sgl_c3b :: image\gpu\sokol\c_uint8_t\rgb_to_void
+        sgl_c1i :: image\gpu\sokol\uint32_t\rgba_to_void
+        sgl_c3b :: image\gpu\sokol\uint8_t\rgb_to_void
         sgl_c3f :: image\gpu\sokol\float\rgb_to_void
-        sgl_c4b :: image\gpu\sokol\c_uint8_t\rgba_to_void
+        sgl_c4b :: image\gpu\sokol\uint8_t\rgba_to_void
         sgl_c4f :: image\gpu\sokol\float\rgba_to_void
-        sgl_context_draw :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_context_draw_layer :: image\gpu\sokol\mixed_c_sgl_context_int\ctx_layer_id_to_void
-        sgl_context_error :: image\gpu\sokol\c_sgl_context\ctx_to_c_sgl_error_t
-        sgl_context_make_pipeline :: image\gpu\sokol\mixed_c_sgl_context_c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\ctx_desc_to_c_sgl_pipeline
-        sgl_default_context :: image\gpu\sokol\none\empty_to_c_sgl_context
+        sgl_context_draw :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_context_draw_layer :: image\gpu\sokol\mixed_sgl_context_int\ctx_layer_id_to_void
+        sgl_context_error :: image\gpu\sokol\sgl_context_arguments\ctx_to_sgl_error_t
+        sgl_context_make_pipeline :: image\gpu\sokol\mixed_sgl_context_ref_const_sg_pipeline_desc\ctx_desc_to_sgl_pipeline
+        sgl_default_context :: image\gpu\sokol\none\empty_to_sgl_context
         sgl_defaults :: image\gpu\sokol\none\empty_to_void
         sgl_deg :: image\gpu\sokol\float\rad
-        sgl_destroy_context :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_destroy_pipeline :: image\gpu\sokol\c_sgl_pipeline\pip_to_void
+        sgl_destroy_context :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_destroy_pipeline :: image\gpu\sokol\sgl_pipeline_arguments\pip_to_void
         sgl_disable_texture :: image\gpu\sokol\none\empty_to_void
         sgl_draw :: image\gpu\sokol\none\empty_to_void
         sgl_draw_layer :: image\gpu\sokol\int\layer_id_to_void
         sgl_enable_texture :: image\gpu\sokol\none\empty_to_void
         sgl_end :: image\gpu\sokol\none\empty_to_void
-        sgl_error :: image\gpu\sokol\none\empty_to_c_sgl_error_t
+        sgl_error :: image\gpu\sokol\none\empty_to_sgl_error_t
         sgl_frustum :: image\gpu\sokol\float\lrbtnf_to_void
-        sgl_get_context :: image\gpu\sokol\none\empty_to_c_sgl_context
+        sgl_get_context :: image\gpu\sokol\none\empty_to_sgl_context
         sgl_layer :: image\gpu\sokol\int\layer_id_to_void
         sgl_load_default_pipeline :: image\gpu\sokol\none\empty_to_void
         sgl_load_identity :: image\gpu\sokol\none\empty_to_void
-        sgl_load_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
-        sgl_load_pipeline :: image\gpu\sokol\c_sgl_pipeline\pip_to_void
-        sgl_load_transpose_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
+        sgl_load_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
+        sgl_load_pipeline :: image\gpu\sokol\sgl_pipeline_arguments\pip_to_void
+        sgl_load_transpose_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
         sgl_lookat :: image\gpu\sokol\float\eye_x_eye_y_eye_z_center_x_center_y_center_z_up_x_up_y_up_z_to_void
-        sgl_make_context :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sgl_context_desc_t_6918ff19c3\desc_to_c_sgl_context
-        sgl_make_pipeline :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sgl_pipeline
+        sgl_make_context :: image\gpu\sokol\ref_const_sgl_context_desc_t\desc_to_sgl_context
+        sgl_make_pipeline :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sgl_pipeline
         sgl_matrix_mode_modelview :: image\gpu\sokol\none\empty_to_void
         sgl_matrix_mode_projection :: image\gpu\sokol\none\empty_to_void
         sgl_matrix_mode_texture :: image\gpu\sokol\none\empty_to_void
-        sgl_mult_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
-        sgl_mult_transpose_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
+        sgl_mult_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
+        sgl_mult_transpose_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
         sgl_num_commands :: image\gpu\sokol\none\empty_to_int
         sgl_num_vertices :: image\gpu\sokol\none\empty_to_int
         sgl_ortho :: image\gpu\sokol\float\lrbtnf_to_void
@@ -2914,83 +2914,83 @@ C99Signatures_graphics_sokol:
         sgl_rad :: image\gpu\sokol\float\deg
         sgl_rotate :: image\gpu\sokol\float\angle_rad_x_y_z_to_void
         sgl_scale :: image\gpu\sokol\float\xyz_to_void
-        sgl_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_set_context :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sgl_desc_t_9454b1aa23\desc_to_void
+        sgl_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_set_context :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_setup :: image\gpu\sokol\ref_const_sgl_desc_t\desc_to_void
         sgl_shutdown :: image\gpu\sokol\none\empty_to_void
         sgl_t2f :: image\gpu\sokol\float\uv_to_void
-        sgl_texture :: image\gpu\sokol\mixed_c_sg_view_c_sg_sampler\tex_view_smp_to_void
+        sgl_texture :: image\gpu\sokol\mixed_sg_view_sg_sampler\tex_view_smp_to_void
         sgl_translate :: image\gpu\sokol\float\xyz_to_void
         sgl_v2f :: image\gpu\sokol\float\xy_to_void
-        sgl_v2f_c1i :: image\gpu\sokol\mixed_float_float_c_uint32_t\x_y_rgba_to_void
-        sgl_v2f_c3b :: image\gpu\sokol\mixed_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyrgb_to_void
+        sgl_v2f_c1i :: image\gpu\sokol\mixed_float_float_uint32_t\x_y_rgba_to_void
+        sgl_v2f_c3b :: image\gpu\sokol\mixed_float_float_uint8_t_uint8_t_uint8_t\xyrgb_to_void
         sgl_v2f_c3f :: image\gpu\sokol\float\xyrgb_to_void
-        sgl_v2f_c4b :: image\gpu\sokol\mixed_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyrgba_to_void
+        sgl_v2f_c4b :: image\gpu\sokol\mixed_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyrgba_to_void
         sgl_v2f_c4f :: image\gpu\sokol\float\xyrgba_to_void
         sgl_v2f_t2f :: image\gpu\sokol\float\xyuv_to_void
-        sgl_v2f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_c_uint32_t\x_y_u_v_rgba_to_void
-        sgl_v2f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyuvrgb_to_void
+        sgl_v2f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_uint32_t\x_y_u_v_rgba_to_void
+        sgl_v2f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_uint8_t_uint8_t_uint8_t\xyuvrgb_to_void
         sgl_v2f_t2f_c3f :: image\gpu\sokol\float\xyuvrgb_to_void
-        sgl_v2f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyuvrgba_to_void
+        sgl_v2f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyuvrgba_to_void
         sgl_v2f_t2f_c4f :: image\gpu\sokol\float\xyuvrgba_to_void
         sgl_v3f :: image\gpu\sokol\float\xyz_to_void
-        sgl_v3f_c1i :: image\gpu\sokol\mixed_float_float_float_c_uint32_t\x_y_z_rgba_to_void
-        sgl_v3f_c3b :: image\gpu\sokol\mixed_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyzrgb_to_void
+        sgl_v3f_c1i :: image\gpu\sokol\mixed_float_float_float_uint32_t\x_y_z_rgba_to_void
+        sgl_v3f_c3b :: image\gpu\sokol\mixed_float_float_float_uint8_t_uint8_t_uint8_t\xyzrgb_to_void
         sgl_v3f_c3f :: image\gpu\sokol\float\xyzrgb_to_void
-        sgl_v3f_c4b :: image\gpu\sokol\mixed_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyzrgba_to_void
+        sgl_v3f_c4b :: image\gpu\sokol\mixed_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyzrgba_to_void
         sgl_v3f_c4f :: image\gpu\sokol\float\xyzrgba_to_void
         sgl_v3f_t2f :: image\gpu\sokol\float\xyzuv_to_void
-        sgl_v3f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint32_t\x_y_z_u_v_rgba_to_void
-        sgl_v3f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyzuvrgb_to_void
+        sgl_v3f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_float_uint32_t\x_y_z_u_v_rgba_to_void
+        sgl_v3f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_float_uint8_t_uint8_t_uint8_t\xyzuvrgb_to_void
         sgl_v3f_t2f_c3f :: image\gpu\sokol\float\xyzuvrgb_to_void
-        sgl_v3f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyzuvrgba_to_void
+        sgl_v3f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyzuvrgba_to_void
         sgl_v3f_t2f_c4f :: image\gpu\sokol\float\xyzuvrgba_to_void
-        sgl_viewport :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_viewportf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_w_h_origin_top_left_to_void
-        sglue_environment :: image\gpu\sokol\none\empty_to_c_sg_environment
-        sglue_swapchain :: image\gpu\sokol\none\empty_to_c_sg_swapchain
-        slbx_letterbox :: image\gpu\sokol\mixed_int_int_c_lmx_graphics_sokol_readonly_slbx_letterbox_desc_31ddf76502\width_height_desc_to_c_slbx_viewport
-        slog_func :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_c_uint32_t_c_uin_f34a135944b2\tag_log_level_log_item_message_line_nr_filename_user_data_to_void
+        sgl_viewport :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_viewportf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_w_h_origin_top_left_to_void
+        sglue_environment :: image\gpu\sokol\none\empty_to_sg_environment
+        sglue_swapchain :: image\gpu\sokol\none\empty_to_sg_swapchain
+        slbx_letterbox :: image\gpu\sokol\mixed_int_int_ref_const_slbx_letterbox_desc\width_height_desc_to_slbx_viewport
+        slog_func :: image\gpu\sokol\mixed_const_char_ptr_uint32_t_uint32_t_const_char_ptr_uint32_t_const_char_ptr_ref_\tag_log_level_log_item_message_line_nr_filename_user_data_to_void
         smemtrack_alloc :: image\gpu\sokol\mixed_size_t_ref_\size_user_data_to_ref_
         smemtrack_free :: image\gpu\sokol\ref_\ptr_user_data_to_void
-        smemtrack_info :: image\gpu\sokol\none\empty_to_c_smemtrack_info_t
-        sokol_main :: image\gpu\sokol\mixed_int_c_lmx_graphics_sokol_char_b7647c840a\argc_argv_to_c_sapp_desc
-        sshape_box_sizes :: image\gpu\sokol\mixed_c_uint32_t_size_t\tiles_vertex_size_to_c_sshape_sizes_t
-        sshape_build_box :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_box_t_860a8fee72\state_params_to_void
-        sshape_build_cylinder :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_cylinder_t_197ea0e2e1\state_params_to_void
-        sshape_build_plane :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_plane_t_2d5f0260d2\state_params_to_void
-        sshape_build_sphere :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_sphere_t_3504b77cd1\state_params_to_void
-        sshape_build_torus :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_torus_t_ab834feb38\state_params_to_void
-        sshape_color_3b :: image\gpu\sokol\c_uint8_t\rgb_to_c_uint32_t
-        sshape_color_3f :: image\gpu\sokol\float\rgb_to_c_uint32_t
-        sshape_color_4b :: image\gpu\sokol\c_uint8_t\rgba_to_c_uint32_t
-        sshape_color_4f :: image\gpu\sokol\float\rgba_to_c_uint32_t
-        sshape_color_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_cylinder_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\slices_stacks_vertex_size_to_c_sshape_sizes_t
-        sshape_element_range :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sshape_element_range_t
-        sshape_index_buffer_desc :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_buffer_desc
-        sshape_mat4 :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_c_sshape_mat4_t
-        sshape_mat4_transpose :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_c_sshape_mat4_t
-        sshape_normal_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_plane_sizes :: image\gpu\sokol\mixed_c_uint32_t_size_t\tiles_vertex_size_to_c_sshape_sizes_t
-        sshape_position_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_sphere_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\slices_stacks_vertex_size_to_c_sshape_sizes_t
-        sshape_texcoord_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_torus_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\sides_rings_vertex_size_to_c_sshape_sizes_t
-        sshape_vertex_buffer_desc :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_buffer_desc
-        sshape_vertex_buffer_layout_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_buffer_layout_state
-        sshape_vertex_size :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_optional_components_t_8942165b94\components_to_size_t
-        stm_diff :: image\gpu\sokol\c_uint64_t\new_ticks_old_ticks
-        stm_laptime :: image\gpu\sokol\ref_c_uint64_t\last_time_to_c_uint64_t
-        stm_ms :: image\gpu\sokol\c_uint64_t\ticks_to_double
-        stm_now :: image\gpu\sokol\none\empty_to_c_uint64_t
-        stm_ns :: image\gpu\sokol\c_uint64_t\ticks_to_double
-        stm_round_to_common_refresh_rate :: image\gpu\sokol\c_uint64_t\frame_ticks
-        stm_sec :: image\gpu\sokol\c_uint64_t\ticks_to_double
+        smemtrack_info :: image\gpu\sokol\none\empty_to_smemtrack_info_t
+        sokol_main :: image\gpu\sokol\mixed_int_char_ptr_array_parameter\argc_argv_to_sapp_desc
+        sshape_box_sizes :: image\gpu\sokol\mixed_uint32_t_size_t\tiles_vertex_size_to_sshape_sizes_t
+        sshape_build_box :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_box_t\state_params_to_void
+        sshape_build_cylinder :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_cylinder_t\state_params_to_void
+        sshape_build_plane :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_plane_t\state_params_to_void
+        sshape_build_sphere :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_sphere_t\state_params_to_void
+        sshape_build_torus :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_torus_t\state_params_to_void
+        sshape_color_3b :: image\gpu\sokol\uint8_t\rgb_to_uint32_t
+        sshape_color_3f :: image\gpu\sokol\float\rgb_to_uint32_t
+        sshape_color_4b :: image\gpu\sokol\uint8_t\rgba_to_uint32_t
+        sshape_color_4f :: image\gpu\sokol\float\rgba_to_uint32_t
+        sshape_color_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_cylinder_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\slices_stacks_vertex_size_to_sshape_sizes_t
+        sshape_element_range :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sshape_element_range_t
+        sshape_index_buffer_desc :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_buffer_desc
+        sshape_mat4 :: image\gpu\sokol\const_float_array_16_parameter\m_to_sshape_mat4_t
+        sshape_mat4_transpose :: image\gpu\sokol\const_float_array_16_parameter\m_to_sshape_mat4_t
+        sshape_normal_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_plane_sizes :: image\gpu\sokol\mixed_uint32_t_size_t\tiles_vertex_size_to_sshape_sizes_t
+        sshape_position_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_sphere_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\slices_stacks_vertex_size_to_sshape_sizes_t
+        sshape_texcoord_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_torus_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\sides_rings_vertex_size_to_sshape_sizes_t
+        sshape_vertex_buffer_desc :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_buffer_desc
+        sshape_vertex_buffer_layout_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_buffer_layout_state
+        sshape_vertex_size :: image\gpu\sokol\ref_const_sshape_optional_components_t\components_to_size_t
+        stm_diff :: image\gpu\sokol\uint64_t\new_ticks_old_ticks
+        stm_laptime :: image\gpu\sokol\ref_uint64_t\last_time_to_uint64_t
+        stm_ms :: image\gpu\sokol\uint64_t\ticks_to_double
+        stm_now :: image\gpu\sokol\none\empty_to_uint64_t
+        stm_ns :: image\gpu\sokol\uint64_t\ticks_to_double
+        stm_round_to_common_refresh_rate :: image\gpu\sokol\uint64_t\frame_ticks
+        stm_sec :: image\gpu\sokol\uint64_t\ticks_to_double
         stm_setup :: image\gpu\sokol\none\empty_to_void
-        stm_since :: image\gpu\sokol\c_uint64_t\start_ticks
-        stm_us :: image\gpu\sokol\c_uint64_t\ticks_to_double
+        stm_since :: image\gpu\sokol\uint64_t\start_ticks
+        stm_us :: image\gpu\sokol\uint64_t\ticks_to_double
     Native:
         ANativeActivity_onCreate :: C99SignatureData_graphics_sokol\d_a78913c8d417d75f918e
         WinMain :: C99SignatureData_graphics_sokol\d_ed017d99666861b0d37e
@@ -4579,120 +4579,120 @@ C99Signatures_graphics_sokol:
         _sshape_vertex_size_from_state :: C99SignatureData_graphics_sokol\d_5db21ed30a3a1cac902a
         _sshape_vertex_texcoord_offset :: C99SignatureData_graphics_sokol\d_3cf6bf37260d7532cb31
         _stm_int64_muldiv :: C99SignatureData_graphics_sokol\d_6c290a29d73c22dc24e7
-        lmx_sokol_compiled_backend :: image\gpu\sokol\none\empty_to_c_sg_backend
-        sapp_acquire_swapchain :: image\gpu\sokol\none\empty_to_c_sapp_swapchain
-        sapp_android_get_native_activity :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_android_get_native_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_bind_mouse_cursor_image :: image\gpu\sokol\mixed_c_sapp_mouse_cursor_c_lmx_graphics_sokol_readonly_sapp_image_desc_1d1b94502a\cursor_desc
+        lmx_sokol_compiled_backend :: image\gpu\sokol\none\empty_to_sg_backend
+        sapp_acquire_swapchain :: image\gpu\sokol\none\empty_to_sapp_swapchain
+        sapp_android_get_native_activity :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_android_get_native_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_bind_mouse_cursor_image :: image\gpu\sokol\mixed_sapp_mouse_cursor_ref_const_sapp_image_desc\cursor_desc
         sapp_cancel_quit :: image\gpu\sokol\none\empty_to_void
-        sapp_color_format :: image\gpu\sokol\none\empty_to_c_sapp_pixel_format
+        sapp_color_format :: image\gpu\sokol\none\empty_to_sapp_pixel_format
         sapp_consume_event :: image\gpu\sokol\none\empty_to_void
-        sapp_d3d11_get_swap_chain :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_depth_format :: image\gpu\sokol\none\empty_to_c_sapp_pixel_format
+        sapp_d3d11_get_swap_chain :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_depth_format :: image\gpu\sokol\none\empty_to_sapp_pixel_format
         sapp_dpi_scale :: image\gpu\sokol\none\empty_to_float
-        sapp_egl_get_context :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_egl_get_display :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_frame_count :: image\gpu\sokol\none\empty_to_c_uint64_t
+        sapp_egl_get_context :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_egl_get_display :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_frame_count :: image\gpu\sokol\none\empty_to_uint64_t
         sapp_frame_duration :: image\gpu\sokol\none\empty_to_double
         sapp_frame_duration_unfiltered :: image\gpu\sokol\none\empty_to_double
-        sapp_get_clipboard_string :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sapp_get_dropped_file_path :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sapp_get_environment :: image\gpu\sokol\none\empty_to_c_sapp_environment
-        sapp_get_mouse_cursor :: image\gpu\sokol\none\empty_to_c_sapp_mouse_cursor
+        sapp_get_clipboard_string :: image\gpu\sokol\none\empty_to_const_char_ptr
+        sapp_get_dropped_file_path :: image\gpu\sokol\int\index_to_const_char_ptr
+        sapp_get_environment :: image\gpu\sokol\none\empty_to_sapp_environment
+        sapp_get_mouse_cursor :: image\gpu\sokol\none\empty_to_sapp_mouse_cursor
         sapp_get_num_dropped_files :: image\gpu\sokol\none\empty_to_int
         sapp_gl_get_major_version :: image\gpu\sokol\none\empty_to_int
         sapp_gl_get_minor_version :: image\gpu\sokol\none\empty_to_int
-        sapp_gl_is_gles :: image\gpu\sokol\none\empty_to_c_bool
+        sapp_gl_is_gles :: image\gpu\sokol\none\empty_to_native_bool
         sapp_height :: image\gpu\sokol\none\empty_to_int
         sapp_heightf :: image\gpu\sokol\none\empty_to_float
-        sapp_high_dpi :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_html5_ask_leave_site :: image\gpu\sokol\c_bool\ask_to_void
-        sapp_html5_fetch_dropped_file :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_html5_fetch_request_9561640eb5\request_to_void
-        sapp_html5_get_dropped_file_size :: image\gpu\sokol\int\index_to_c_uint32_t
-        sapp_ios_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_is_fullscreen :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_keyboard_shown :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_lock_mouse :: image\gpu\sokol\c_bool\lock_to_void
-        sapp_macos_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_mouse_locked :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_mouse_shown :: image\gpu\sokol\none\empty_to_c_bool
-        sapp_query_desc :: image\gpu\sokol\none\empty_to_c_sapp_desc
+        sapp_high_dpi :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_html5_ask_leave_site :: image\gpu\sokol\native_bool\ask_to_void
+        sapp_html5_fetch_dropped_file :: image\gpu\sokol\ref_const_sapp_html5_fetch_request\request_to_void
+        sapp_html5_get_dropped_file_size :: image\gpu\sokol\int\index_to_uint32_t
+        sapp_ios_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_is_fullscreen :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_keyboard_shown :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_lock_mouse :: image\gpu\sokol\native_bool\lock_to_void
+        sapp_macos_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_mouse_locked :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_mouse_shown :: image\gpu\sokol\none\empty_to_native_bool
+        sapp_query_desc :: image\gpu\sokol\none\empty_to_sapp_desc
         sapp_quit :: image\gpu\sokol\none\empty_to_void
         sapp_request_quit :: image\gpu\sokol\none\empty_to_void
-        sapp_run :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_desc_55971cdac7\desc_to_void
+        sapp_run :: image\gpu\sokol\ref_const_sapp_desc\desc_to_void
         sapp_sample_count :: image\gpu\sokol\none\empty_to_int
-        sapp_set_clipboard_string :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sapp_set_icon :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sapp_icon_desc_73a5b89661\icon_desc_to_void
-        sapp_set_mouse_cursor :: image\gpu\sokol\c_sapp_mouse_cursor\cursor_to_void
-        sapp_set_window_title :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sapp_show_keyboard :: image\gpu\sokol\c_bool\show_to_void
-        sapp_show_mouse :: image\gpu\sokol\c_bool\show_to_void
+        sapp_set_clipboard_string :: image\gpu\sokol\const_char_ptr\str_to_void
+        sapp_set_icon :: image\gpu\sokol\ref_const_sapp_icon_desc\icon_desc_to_void
+        sapp_set_mouse_cursor :: image\gpu\sokol\sapp_mouse_cursor_arguments\cursor_to_void
+        sapp_set_window_title :: image\gpu\sokol\const_char_ptr\str_to_void
+        sapp_show_keyboard :: image\gpu\sokol\native_bool\show_to_void
+        sapp_show_mouse :: image\gpu\sokol\native_bool\show_to_void
         sapp_toggle_fullscreen :: image\gpu\sokol\none\empty_to_void
-        sapp_unbind_mouse_cursor_image :: image\gpu\sokol\c_sapp_mouse_cursor\cursor_to_void
+        sapp_unbind_mouse_cursor_image :: image\gpu\sokol\sapp_mouse_cursor_arguments\cursor_to_void
         sapp_userdata :: image\gpu\sokol\none\empty_to_ref_
         sapp_width :: image\gpu\sokol\none\empty_to_int
         sapp_widthf :: image\gpu\sokol\none\empty_to_float
-        sapp_win32_get_hwnd :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_x11_get_display :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sapp_x11_get_window :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sargs_boolean :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_bool
-        sargs_equals :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_val_to_c_bool
-        sargs_exists :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_bool
-        sargs_find :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_int
-        sargs_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sargs_key_at :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
+        sapp_win32_get_hwnd :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_x11_get_display :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sapp_x11_get_window :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sargs_boolean :: image\gpu\sokol\const_char_ptr\key_to_native_bool
+        sargs_equals :: image\gpu\sokol\const_char_ptr\key_val_to_native_bool
+        sargs_exists :: image\gpu\sokol\const_char_ptr\key_to_native_bool
+        sargs_find :: image\gpu\sokol\const_char_ptr\key_to_int
+        sargs_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sargs_key_at :: image\gpu\sokol\int\index_to_const_char_ptr
         sargs_num_args :: image\gpu\sokol\none\empty_to_int
-        sargs_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sargs_desc_7aa471f577\desc_to_void
+        sargs_setup :: image\gpu\sokol\ref_const_sargs_desc\desc_to_void
         sargs_shutdown :: image\gpu\sokol\none\empty_to_void
-        sargs_value :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sargs_value_at :: image\gpu\sokol\int\index_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        sargs_value_def :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\key_def_to_c_lmx_graphics_sokol_readonly_char_7b58a3b038
-        scb_apply_bindings :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_lmx_graphics_sokol_readonly_sg_bindings_a76120c609\cb_bindings_to_void
-        scb_apply_pipeline :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_pipeline\cb_pip_to_void
-        scb_apply_scissor_rect :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_scissor_rectf :: image\gpu\sokol\mixed_c_scb_cmdbuf_float_float_float_float_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_uniforms :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_c_lmx_graphics_sokol_readonly_sg_range_43a32c6b6a\cb_ub_slot_data_to_void
-        scb_apply_viewport :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_apply_viewportf :: image\gpu\sokol\mixed_c_scb_cmdbuf_float_float_float_float_c_bool\cb_x_y_width_height_origin_top_left_to_void
-        scb_destroy_cmdbuf :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
-        scb_dispatch :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int\cb_num_groups_x_num_groups_y_num_groups_z_to_void
-        scb_dispatch_indirect :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_buffer_int\cb_buf_offset_to_void
-        scb_draw :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int\cb_base_element_num_elements_num_instances_to_void
-        scb_draw_ex :: image\gpu\sokol\mixed_c_scb_cmdbuf_int_int_int_int_int\cb_base_element_num_elements_num_instances_base_vertex_base_instance_to_void
-        scb_draw_indirect :: image\gpu\sokol\mixed_c_scb_cmdbuf_c_sg_buffer_int\cb_buf_offset_to_void
-        scb_make_cmdbuf :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_scb_cmdbuf_desc_34629b9c6d\desc_to_c_scb_cmdbuf
-        scb_query_cmdbuf_info :: image\gpu\sokol\c_scb_cmdbuf\cb_to_c_scb_cmdbuf_info
-        scb_query_cmdbuf_state :: image\gpu\sokol\c_scb_cmdbuf\cb_to_c_scb_resource_state
-        scb_reset :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
-        scb_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_scb_desc_a268548ee7\desc_to_void
+        sargs_value :: image\gpu\sokol\const_char_ptr\key
+        sargs_value_at :: image\gpu\sokol\int\index_to_const_char_ptr
+        sargs_value_def :: image\gpu\sokol\const_char_ptr\key_def
+        scb_apply_bindings :: image\gpu\sokol\mixed_scb_cmdbuf_ref_const_sg_bindings\cb_bindings_to_void
+        scb_apply_pipeline :: image\gpu\sokol\mixed_scb_cmdbuf_sg_pipeline\cb_pip_to_void
+        scb_apply_scissor_rect :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_scissor_rectf :: image\gpu\sokol\mixed_scb_cmdbuf_float_float_float_float_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_uniforms :: image\gpu\sokol\mixed_scb_cmdbuf_int_ref_const_sg_range\cb_ub_slot_data_to_void
+        scb_apply_viewport :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_apply_viewportf :: image\gpu\sokol\mixed_scb_cmdbuf_float_float_float_float_native_bool\cb_x_y_width_height_origin_top_left_to_void
+        scb_destroy_cmdbuf :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
+        scb_dispatch :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int\cb_num_groups_x_num_groups_y_num_groups_z_to_void
+        scb_dispatch_indirect :: image\gpu\sokol\mixed_scb_cmdbuf_sg_buffer_int\cb_buf_offset_to_void
+        scb_draw :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int\cb_base_element_num_elements_num_instances_to_void
+        scb_draw_ex :: image\gpu\sokol\mixed_scb_cmdbuf_int_int_int_int_int\cb_base_element_num_elements_num_instances_base_vertex_base_instance_to_void
+        scb_draw_indirect :: image\gpu\sokol\mixed_scb_cmdbuf_sg_buffer_int\cb_buf_offset_to_void
+        scb_make_cmdbuf :: image\gpu\sokol\ref_const_scb_cmdbuf_desc\desc_to_scb_cmdbuf
+        scb_query_cmdbuf_info :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_scb_cmdbuf_info
+        scb_query_cmdbuf_state :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_scb_resource_state
+        scb_reset :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
+        scb_setup :: image\gpu\sokol\ref_const_scb_desc\desc_to_void
         scb_shutdown :: image\gpu\sokol\none\empty_to_void
-        scb_submit :: image\gpu\sokol\c_scb_cmdbuf\cb_to_void
+        scb_submit :: image\gpu\sokol\scb_cmdbuf_arguments\cb_to_void
         sdtx_canvas :: image\gpu\sokol\float\wh_to_void
-        sdtx_color1i :: image\gpu\sokol\c_uint32_t\rgba_to_void
-        sdtx_color3b :: image\gpu\sokol\c_uint8_t\rgb_to_void
+        sdtx_color1i :: image\gpu\sokol\uint32_t\rgba_to_void
+        sdtx_color3b :: image\gpu\sokol\uint8_t\rgb_to_void
         sdtx_color3f :: image\gpu\sokol\float\rgb_to_void
-        sdtx_color4b :: image\gpu\sokol\c_uint8_t\rgba_to_void
+        sdtx_color4b :: image\gpu\sokol\uint8_t\rgba_to_void
         sdtx_color4f :: image\gpu\sokol\float\rgba_to_void
-        sdtx_context_draw :: image\gpu\sokol\c_sdtx_context\ctx_to_void
-        sdtx_context_draw_layer :: image\gpu\sokol\mixed_c_sdtx_context_int\ctx_layer_id_to_void
+        sdtx_context_draw :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
+        sdtx_context_draw_layer :: image\gpu\sokol\mixed_sdtx_context_int\ctx_layer_id_to_void
         sdtx_crlf :: image\gpu\sokol\none\empty_to_void
-        sdtx_default_context :: image\gpu\sokol\none\empty_to_c_sdtx_context
-        sdtx_destroy_context :: image\gpu\sokol\c_sdtx_context\ctx_to_void
+        sdtx_default_context :: image\gpu\sokol\none\empty_to_sdtx_context
+        sdtx_destroy_context :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
         sdtx_draw :: image\gpu\sokol\none\empty_to_void
         sdtx_draw_layer :: image\gpu\sokol\int\layer_id_to_void
         sdtx_font :: image\gpu\sokol\int\font_index_to_void
-        sdtx_font_c64 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_cpc :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_kc853 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_kc854 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_oric :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_font_z1013 :: image\gpu\sokol\none\empty_to_c_sdtx_font_desc_t
-        sdtx_get_cleared_fmt_buffer :: image\gpu\sokol\none\empty_to_c_sdtx_range
-        sdtx_get_context :: image\gpu\sokol\none\empty_to_c_sdtx_context
+        sdtx_font_c64 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_cpc :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_kc853 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_kc854 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_oric :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_font_z1013 :: image\gpu\sokol\none\empty_to_sdtx_font_desc_t
+        sdtx_get_cleared_fmt_buffer :: image\gpu\sokol\none\empty_to_sdtx_range
+        sdtx_get_context :: image\gpu\sokol\none\empty_to_sdtx_context
         sdtx_home :: image\gpu\sokol\none\empty_to_void
         sdtx_layer :: image\gpu\sokol\int\layer_id_to_void
-        sdtx_make_context :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sdtx_context_desc_t_2f5ab10f29\desc_to_c_sdtx_context
+        sdtx_make_context :: image\gpu\sokol\ref_const_sdtx_context_desc_t\desc_to_sdtx_context
         sdtx_move :: image\gpu\sokol\float\dx_dy_to_void
         sdtx_move_x :: image\gpu\sokol\float\dx_to_void
         sdtx_move_y :: image\gpu\sokol\float\dy_to_void
@@ -4701,242 +4701,242 @@ C99Signatures_graphics_sokol:
         sdtx_pos_x :: image\gpu\sokol\float\x_to_void
         sdtx_pos_y :: image\gpu\sokol\float\y_to_void
         sdtx_putc :: image\gpu\sokol\char\c_to_void
-        sdtx_putr :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_int\str_len_to_void
-        sdtx_puts :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\str_to_void
-        sdtx_set_context :: image\gpu\sokol\c_sdtx_context\ctx_to_void
-        sdtx_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sdtx_desc_t_3fb37490ff\desc_to_void
+        sdtx_putr :: image\gpu\sokol\mixed_const_char_ptr_int\str_len_to_void
+        sdtx_puts :: image\gpu\sokol\const_char_ptr\str_to_void
+        sdtx_set_context :: image\gpu\sokol\sdtx_context_arguments\ctx_to_void
+        sdtx_setup :: image\gpu\sokol\ref_const_sdtx_desc_t\desc_to_void
         sdtx_shutdown :: image\gpu\sokol\none\empty_to_void
-        sdtx_vprintf :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_c_va_list\fmt_args_to_int
-        sfb_destroy_framebuffer :: image\gpu\sokol\c_sfb_framebuffer\fb_to_void
-        sfb_make_framebuffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfb_framebuffer_desc_77e2c1b326\desc_to_c_sfb_framebuffer
-        sfb_query_framebuffer_desc :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_framebuffer_desc
-        sfb_query_framebuffer_info :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_framebuffer_info
-        sfb_query_framebuffer_state :: image\gpu\sokol\c_sfb_framebuffer\fb_to_c_sfb_resource_state
-        sfb_render :: image\gpu\sokol\c_sfb_framebuffer\fb_to_void
-        sfb_render_ex :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_render_desc_2a58c74cb5\fb_desc_to_void
-        sfb_resize :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_resize_desc_523bcd4d90\fb_desc_to_c_bool
-        sfb_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfb_desc_d9908c4820\desc_to_void
+        sdtx_vprintf :: image\gpu\sokol\mixed_const_char_ptr_va_list\fmt_args_to_int
+        sfb_destroy_framebuffer :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_void
+        sfb_make_framebuffer :: image\gpu\sokol\ref_const_sfb_framebuffer_desc\desc_to_sfb_framebuffer
+        sfb_query_framebuffer_desc :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_framebuffer_desc
+        sfb_query_framebuffer_info :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_framebuffer_info
+        sfb_query_framebuffer_state :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_sfb_resource_state
+        sfb_render :: image\gpu\sokol\sfb_framebuffer_arguments\fb_to_void
+        sfb_render_ex :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_render_desc\fb_desc_to_void
+        sfb_resize :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_resize_desc\fb_desc_to_native_bool
+        sfb_setup :: image\gpu\sokol\ref_const_sfb_desc\desc_to_void
         sfb_shutdown :: image\gpu\sokol\none\empty_to_void
-        sfb_update :: image\gpu\sokol\mixed_c_sfb_framebuffer_c_lmx_graphics_sokol_readonly_sfb_update_desc_db872bdb1b\fb_desc_to_void
-        sfetch_bind_buffer :: image\gpu\sokol\mixed_c_sfetch_handle_t_c_sfetch_range_t\h_buffer_to_void
-        sfetch_cancel :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_continue :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_desc :: image\gpu\sokol\none\empty_to_c_sfetch_desc_t
+        sfb_update :: image\gpu\sokol\mixed_sfb_framebuffer_ref_const_sfb_update_desc\fb_desc_to_void
+        sfetch_bind_buffer :: image\gpu\sokol\mixed_sfetch_handle_t_sfetch_range_t\h_buffer_to_void
+        sfetch_cancel :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_continue :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_desc :: image\gpu\sokol\none\empty_to_sfetch_desc_t
         sfetch_dowork :: image\gpu\sokol\none\empty_to_void
-        sfetch_handle_valid :: image\gpu\sokol\c_sfetch_handle_t\h_to_c_bool
+        sfetch_handle_valid :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_native_bool
         sfetch_max_path :: image\gpu\sokol\none\empty_to_int
         sfetch_max_userdata_bytes :: image\gpu\sokol\none\empty_to_int
-        sfetch_pause :: image\gpu\sokol\c_sfetch_handle_t\h_to_void
-        sfetch_send :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfetch_request_t_e9559b5bf5\request_to_c_sfetch_handle_t
-        sfetch_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sfetch_desc_t_e8fa3794b7\desc_to_void
+        sfetch_pause :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_void
+        sfetch_send :: image\gpu\sokol\ref_const_sfetch_request_t\request_to_sfetch_handle_t
+        sfetch_setup :: image\gpu\sokol\ref_const_sfetch_desc_t\desc_to_void
         sfetch_shutdown :: image\gpu\sokol\none\empty_to_void
-        sfetch_unbind_buffer :: image\gpu\sokol\c_sfetch_handle_t\h_to_ref_
-        sfetch_valid :: image\gpu\sokol\none\empty_to_c_bool
-        sg_add_commit_listener :: image\gpu\sokol\c_sg_commit_listener\listener_to_c_bool
-        sg_alloc_buffer :: image\gpu\sokol\none\empty_to_c_sg_buffer
-        sg_alloc_image :: image\gpu\sokol\none\empty_to_c_sg_image
-        sg_alloc_pipeline :: image\gpu\sokol\none\empty_to_c_sg_pipeline
-        sg_alloc_sampler :: image\gpu\sokol\none\empty_to_c_sg_sampler
-        sg_alloc_shader :: image\gpu\sokol\none\empty_to_c_sg_shader
-        sg_alloc_view :: image\gpu\sokol\none\empty_to_c_sg_view
-        sg_apply_bindings :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_bindings_a76120c609\bindings_to_void
-        sg_apply_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_apply_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_uniforms :: image\gpu\sokol\mixed_int_c_lmx_graphics_sokol_readonly_sg_range_43a32c6b6a\ub_slot_data_to_void
-        sg_apply_viewport :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_apply_viewportf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_width_height_origin_top_left_to_void
-        sg_begin_pass :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pass_4e061e23ac\pass_to_void
-        sg_color_lerp :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_c_lmx_graphi_5bc9e7f2f5e5\color_a_color_b_amount_to_c_sg_color
-        sg_color_lerp_precise :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_c_lmx_graphi_5bc9e7f2f5e5\color_a_color_b_amount_to_c_sg_color
-        sg_color_multiply :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_sg_color_e4a829e9a2_float\color_scale_to_c_sg_color
+        sfetch_unbind_buffer :: image\gpu\sokol\sfetch_handle_t_arguments\h_to_ref_
+        sfetch_valid :: image\gpu\sokol\none\empty_to_native_bool
+        sg_add_commit_listener :: image\gpu\sokol\sg_commit_listener_arguments\listener_to_native_bool
+        sg_alloc_buffer :: image\gpu\sokol\none\empty_to_sg_buffer
+        sg_alloc_image :: image\gpu\sokol\none\empty_to_sg_image
+        sg_alloc_pipeline :: image\gpu\sokol\none\empty_to_sg_pipeline
+        sg_alloc_sampler :: image\gpu\sokol\none\empty_to_sg_sampler
+        sg_alloc_shader :: image\gpu\sokol\none\empty_to_sg_shader
+        sg_alloc_view :: image\gpu\sokol\none\empty_to_sg_view
+        sg_apply_bindings :: image\gpu\sokol\ref_const_sg_bindings\bindings_to_void
+        sg_apply_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_apply_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_uniforms :: image\gpu\sokol\mixed_int_ref_const_sg_range\ub_slot_data_to_void
+        sg_apply_viewport :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_apply_viewportf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_width_height_origin_top_left_to_void
+        sg_begin_pass :: image\gpu\sokol\ref_const_sg_pass\pass_to_void
+        sg_color_lerp :: image\gpu\sokol\mixed_ref_const_sg_color_ref_const_sg_color_float\color_a_color_b_amount_to_sg_color
+        sg_color_lerp_precise :: image\gpu\sokol\mixed_ref_const_sg_color_ref_const_sg_color_float\color_a_color_b_amount_to_sg_color
+        sg_color_multiply :: image\gpu\sokol\mixed_ref_const_sg_color_float\color_scale_to_sg_color
         sg_commit :: image\gpu\sokol\none\empty_to_void
-        sg_copy_buffer_to_buffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_buffer_to_buffer_desc_03b5706a16\desc_to_void
-        sg_copy_buffer_to_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_buffer_to_image_desc_38bf6dd1f5\desc_to_void
-        sg_copy_image_to_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_copy_image_to_image_desc_b3dfb80650\desc_to_void
-        sg_d3d11_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_d3d11_device_context :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_d3d11_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_d3d11_buffer_info
-        sg_d3d11_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_d3d11_image_info
-        sg_d3d11_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_d3d11_pipeline_info
-        sg_d3d11_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_d3d11_sampler_info
-        sg_d3d11_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_d3d11_shader_info
-        sg_d3d11_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_d3d11_view_info
-        sg_dealloc_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_dealloc_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_dealloc_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_dealloc_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_dealloc_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_dealloc_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_destroy_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_destroy_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_destroy_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_destroy_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_destroy_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_destroy_view :: image\gpu\sokol\c_sg_view\view_to_void
+        sg_copy_buffer_to_buffer :: image\gpu\sokol\ref_const_sg_copy_buffer_to_buffer_desc\desc_to_void
+        sg_copy_buffer_to_image :: image\gpu\sokol\ref_const_sg_copy_buffer_to_image_desc\desc_to_void
+        sg_copy_image_to_image :: image\gpu\sokol\ref_const_sg_copy_image_to_image_desc\desc_to_void
+        sg_d3d11_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_d3d11_device_context :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_d3d11_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_d3d11_buffer_info
+        sg_d3d11_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_d3d11_image_info
+        sg_d3d11_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_d3d11_pipeline_info
+        sg_d3d11_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_d3d11_sampler_info
+        sg_d3d11_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_d3d11_shader_info
+        sg_d3d11_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_d3d11_view_info
+        sg_dealloc_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_dealloc_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_dealloc_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_dealloc_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_dealloc_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_dealloc_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_destroy_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_destroy_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_destroy_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_destroy_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_destroy_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_destroy_view :: image\gpu\sokol\sg_view_arguments\view_to_void
         sg_disable_stats :: image\gpu\sokol\none\empty_to_void
         sg_dispatch :: image\gpu\sokol\int\num_groups_x_num_groups_y_num_groups_z_to_void
-        sg_dispatch_indirect :: image\gpu\sokol\mixed_c_sg_buffer_int\buf_offset_to_void
+        sg_dispatch_indirect :: image\gpu\sokol\mixed_sg_buffer_int\buf_offset_to_void
         sg_draw :: image\gpu\sokol\int\base_element_num_elements_num_instances_to_void
         sg_draw_ex :: image\gpu\sokol\int\base_element_num_elements_num_instances_base_vertex_base_instance_to_void
-        sg_draw_indirect :: image\gpu\sokol\mixed_c_sg_buffer_int\buf_offset_to_void
+        sg_draw_indirect :: image\gpu\sokol\mixed_sg_buffer_int\buf_offset_to_void
         sg_enable_stats :: image\gpu\sokol\none\empty_to_void
         sg_end_pass :: image\gpu\sokol\none\empty_to_void
-        sg_fail_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_fail_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_fail_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_fail_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_fail_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_fail_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_gl_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_gl_buffer_info
-        sg_gl_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_gl_image_info
-        sg_gl_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_gl_sampler_info
-        sg_gl_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_gl_shader_info
-        sg_gl_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_gl_view_info
-        sg_init_buffer :: image\gpu\sokol\mixed_c_sg_buffer_c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\buf_desc_to_void
-        sg_init_image :: image\gpu\sokol\mixed_c_sg_image_c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\img_desc_to_void
-        sg_init_pipeline :: image\gpu\sokol\mixed_c_sg_pipeline_c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\pip_desc_to_void
-        sg_init_sampler :: image\gpu\sokol\mixed_c_sg_sampler_c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\smg_desc_to_void
-        sg_init_shader :: image\gpu\sokol\mixed_c_sg_shader_c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\shd_desc_to_void
-        sg_init_view :: image\gpu\sokol\mixed_c_sg_view_c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\view_desc_to_void
-        sg_install_trace_hooks :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_trace_hooks_ba162c1bec\trace_hooks_to_c_sg_trace_hooks
-        sg_isvalid :: image\gpu\sokol\none\empty_to_c_bool
-        sg_make_buffer :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\desc_to_c_sg_buffer
-        sg_make_color :: image\gpu\sokol\c_uint8_t\rgba_to_c_sg_color
-        sg_make_color_1i :: image\gpu\sokol\c_uint32_t\rgba_to_c_sg_color
-        sg_make_color_4b :: image\gpu\sokol\c_uint8_t\rgba_to_c_sg_color
-        sg_make_image :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\desc_to_c_sg_image
-        sg_make_pipeline :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sg_pipeline
-        sg_make_sampler :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\desc_to_c_sg_sampler
-        sg_make_shader :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\desc_to_c_sg_shader
-        sg_make_view :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\desc_to_c_sg_view
-        sg_mtl_command_queue :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_compute_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_mtl_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_mtl_buffer_info
-        sg_mtl_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_mtl_image_info
-        sg_mtl_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_mtl_pipeline_info
-        sg_mtl_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_mtl_sampler_info
-        sg_mtl_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_mtl_shader_info
-        sg_mtl_render_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
+        sg_fail_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_fail_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_fail_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_fail_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_fail_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_fail_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_gl_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_gl_buffer_info
+        sg_gl_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_gl_image_info
+        sg_gl_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_gl_sampler_info
+        sg_gl_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_gl_shader_info
+        sg_gl_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_gl_view_info
+        sg_init_buffer :: image\gpu\sokol\mixed_sg_buffer_ref_const_sg_buffer_desc\buf_desc_to_void
+        sg_init_image :: image\gpu\sokol\mixed_sg_image_ref_const_sg_image_desc\img_desc_to_void
+        sg_init_pipeline :: image\gpu\sokol\mixed_sg_pipeline_ref_const_sg_pipeline_desc\pip_desc_to_void
+        sg_init_sampler :: image\gpu\sokol\mixed_sg_sampler_ref_const_sg_sampler_desc\smg_desc_to_void
+        sg_init_shader :: image\gpu\sokol\mixed_sg_shader_ref_const_sg_shader_desc\shd_desc_to_void
+        sg_init_view :: image\gpu\sokol\mixed_sg_view_ref_const_sg_view_desc\view_desc_to_void
+        sg_install_trace_hooks :: image\gpu\sokol\ref_const_sg_trace_hooks\trace_hooks_to_sg_trace_hooks
+        sg_isvalid :: image\gpu\sokol\none\empty_to_native_bool
+        sg_make_buffer :: image\gpu\sokol\ref_const_sg_buffer_desc\desc_to_sg_buffer
+        sg_make_color :: image\gpu\sokol\uint8_t\rgba_to_sg_color
+        sg_make_color_1i :: image\gpu\sokol\uint32_t\rgba_to_sg_color
+        sg_make_color_4b :: image\gpu\sokol\uint8_t\rgba_to_sg_color
+        sg_make_image :: image\gpu\sokol\ref_const_sg_image_desc\desc_to_sg_image
+        sg_make_pipeline :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sg_pipeline
+        sg_make_sampler :: image\gpu\sokol\ref_const_sg_sampler_desc\desc_to_sg_sampler
+        sg_make_shader :: image\gpu\sokol\ref_const_sg_shader_desc\desc_to_sg_shader
+        sg_make_view :: image\gpu\sokol\ref_const_sg_view_desc\desc_to_sg_view
+        sg_mtl_command_queue :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_compute_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_mtl_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_mtl_buffer_info
+        sg_mtl_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_mtl_image_info
+        sg_mtl_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_mtl_pipeline_info
+        sg_mtl_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_mtl_sampler_info
+        sg_mtl_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_mtl_shader_info
+        sg_mtl_render_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
         sg_pop_debug_group :: image\gpu\sokol\none\empty_to_void
-        sg_push_debug_group :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_char_4349a02812\name_to_void
-        sg_query_backend :: image\gpu\sokol\none\empty_to_c_sg_backend
-        sg_query_buffer_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_buffer_desc_8be5eef126\desc_to_c_sg_buffer_desc
-        sg_query_buffer_desc :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_desc
-        sg_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_info
-        sg_query_buffer_size :: image\gpu\sokol\c_sg_buffer\buf_to_size_t
-        sg_query_buffer_state :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_resource_state
-        sg_query_buffer_usage :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_buffer_usage
-        sg_query_desc :: image\gpu\sokol\none\empty_to_c_sg_desc
-        sg_query_features :: image\gpu\sokol\none\empty_to_c_sg_features
-        sg_query_image_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_image_desc_d8ed408193\desc_to_c_sg_image_desc
-        sg_query_image_desc :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_desc
-        sg_query_image_height :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_info
-        sg_query_image_num_mipmaps :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_num_slices :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_pixelformat :: image\gpu\sokol\c_sg_image\img_to_c_sg_pixel_format
-        sg_query_image_sample_count :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_image_state :: image\gpu\sokol\c_sg_image\img_to_c_sg_resource_state
-        sg_query_image_type :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_type
-        sg_query_image_usage :: image\gpu\sokol\c_sg_image\img_to_c_sg_image_usage
-        sg_query_image_width :: image\gpu\sokol\c_sg_image\img_to_int
-        sg_query_limits :: image\gpu\sokol\none\empty_to_c_sg_limits
-        sg_query_pass_state :: image\gpu\sokol\none\empty_to_c_sg_pass_state
-        sg_query_pipeline_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sg_pipeline_desc
-        sg_query_pipeline_desc :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_pipeline_desc
-        sg_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_pipeline_info
-        sg_query_pipeline_state :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_resource_state
-        sg_query_pixelformat :: image\gpu\sokol\c_sg_pixel_format\fmt_to_c_sg_pixelformat_info
-        sg_query_row_pitch :: image\gpu\sokol\mixed_c_sg_pixel_format_int_int\fmt_width_row_align_bytes_to_int
-        sg_query_sampler_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_sampler_desc_027b7f92a1\desc_to_c_sg_sampler_desc
-        sg_query_sampler_desc :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_sampler_desc
-        sg_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_sampler_info
-        sg_query_sampler_state :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_resource_state
-        sg_query_shader_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_shader_desc_b2747ee88b\desc_to_c_sg_shader_desc
-        sg_query_shader_desc :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_shader_desc
-        sg_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_shader_info
-        sg_query_shader_state :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_resource_state
-        sg_query_stats :: image\gpu\sokol\none\empty_to_c_sg_stats
-        sg_query_surface_pitch :: image\gpu\sokol\mixed_c_sg_pixel_format_int_int_int\fmt_width_height_row_align_bytes_to_int
-        sg_query_view_buffer :: image\gpu\sokol\c_sg_view\view_to_c_sg_buffer
-        sg_query_view_defaults :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_view_desc_3cd6845e22\desc_to_c_sg_view_desc
-        sg_query_view_desc :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_desc
-        sg_query_view_image :: image\gpu\sokol\c_sg_view\view_to_c_sg_image
-        sg_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_info
-        sg_query_view_state :: image\gpu\sokol\c_sg_view\view_to_c_sg_resource_state
-        sg_query_view_type :: image\gpu\sokol\c_sg_view\view_to_c_sg_view_type
-        sg_remove_commit_listener :: image\gpu\sokol\c_sg_commit_listener\listener_to_c_bool
+        sg_push_debug_group :: image\gpu\sokol\const_char_ptr\name_to_void
+        sg_query_backend :: image\gpu\sokol\none\empty_to_sg_backend
+        sg_query_buffer_defaults :: image\gpu\sokol\ref_const_sg_buffer_desc\desc_to_sg_buffer_desc
+        sg_query_buffer_desc :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_desc
+        sg_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_info
+        sg_query_buffer_size :: image\gpu\sokol\sg_buffer_arguments\buf_to_size_t
+        sg_query_buffer_state :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_resource_state
+        sg_query_buffer_usage :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_buffer_usage
+        sg_query_desc :: image\gpu\sokol\none\empty_to_sg_desc
+        sg_query_features :: image\gpu\sokol\none\empty_to_sg_features
+        sg_query_image_defaults :: image\gpu\sokol\ref_const_sg_image_desc\desc_to_sg_image_desc
+        sg_query_image_desc :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_desc
+        sg_query_image_height :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_info
+        sg_query_image_num_mipmaps :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_num_slices :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_pixelformat :: image\gpu\sokol\sg_image_arguments\img_to_sg_pixel_format
+        sg_query_image_sample_count :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_image_state :: image\gpu\sokol\sg_image_arguments\img_to_sg_resource_state
+        sg_query_image_type :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_type
+        sg_query_image_usage :: image\gpu\sokol\sg_image_arguments\img_to_sg_image_usage
+        sg_query_image_width :: image\gpu\sokol\sg_image_arguments\img_to_int
+        sg_query_limits :: image\gpu\sokol\none\empty_to_sg_limits
+        sg_query_pass_state :: image\gpu\sokol\none\empty_to_sg_pass_state
+        sg_query_pipeline_defaults :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sg_pipeline_desc
+        sg_query_pipeline_desc :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_pipeline_desc
+        sg_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_pipeline_info
+        sg_query_pipeline_state :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_resource_state
+        sg_query_pixelformat :: image\gpu\sokol\sg_pixel_format_arguments\fmt_to_sg_pixelformat_info
+        sg_query_row_pitch :: image\gpu\sokol\mixed_sg_pixel_format_int_int\fmt_width_row_align_bytes_to_int
+        sg_query_sampler_defaults :: image\gpu\sokol\ref_const_sg_sampler_desc\desc_to_sg_sampler_desc
+        sg_query_sampler_desc :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_sampler_desc
+        sg_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_sampler_info
+        sg_query_sampler_state :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_resource_state
+        sg_query_shader_defaults :: image\gpu\sokol\ref_const_sg_shader_desc\desc_to_sg_shader_desc
+        sg_query_shader_desc :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_shader_desc
+        sg_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_shader_info
+        sg_query_shader_state :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_resource_state
+        sg_query_stats :: image\gpu\sokol\none\empty_to_sg_stats
+        sg_query_surface_pitch :: image\gpu\sokol\mixed_sg_pixel_format_int_int_int\fmt_width_height_row_align_bytes_to_int
+        sg_query_view_buffer :: image\gpu\sokol\sg_view_arguments\view_to_sg_buffer
+        sg_query_view_defaults :: image\gpu\sokol\ref_const_sg_view_desc\desc_to_sg_view_desc
+        sg_query_view_desc :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_desc
+        sg_query_view_image :: image\gpu\sokol\sg_view_arguments\view_to_sg_image
+        sg_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_info
+        sg_query_view_state :: image\gpu\sokol\sg_view_arguments\view_to_sg_resource_state
+        sg_query_view_type :: image\gpu\sokol\sg_view_arguments\view_to_sg_view_type
+        sg_remove_commit_listener :: image\gpu\sokol\sg_commit_listener_arguments\listener_to_native_bool
         sg_reset_state_cache :: image\gpu\sokol\none\empty_to_void
-        sg_seal_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_seal_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_desc_0e42ccd4da\desc_to_void
+        sg_seal_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_seal_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_setup :: image\gpu\sokol\ref_const_sg_desc\desc_to_void
         sg_shutdown :: image\gpu\sokol\none\empty_to_void
-        sg_stats_enabled :: image\gpu\sokol\none\empty_to_c_bool
-        sg_uninit_buffer :: image\gpu\sokol\c_sg_buffer\buf_to_void
-        sg_uninit_image :: image\gpu\sokol\c_sg_image\img_to_void
-        sg_uninit_pipeline :: image\gpu\sokol\c_sg_pipeline\pip_to_void
-        sg_uninit_sampler :: image\gpu\sokol\c_sg_sampler\smp_to_void
-        sg_uninit_shader :: image\gpu\sokol\c_sg_shader\shd_to_void
-        sg_uninit_view :: image\gpu\sokol\c_sg_view\view_to_void
-        sg_wgpu_command_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_compute_pass_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_device :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_query_buffer_info :: image\gpu\sokol\c_sg_buffer\buf_to_c_sg_wgpu_buffer_info
-        sg_wgpu_query_image_info :: image\gpu\sokol\c_sg_image\img_to_c_sg_wgpu_image_info
-        sg_wgpu_query_pipeline_info :: image\gpu\sokol\c_sg_pipeline\pip_to_c_sg_wgpu_pipeline_info
-        sg_wgpu_query_sampler_info :: image\gpu\sokol\c_sg_sampler\smp_to_c_sg_wgpu_sampler_info
-        sg_wgpu_query_shader_info :: image\gpu\sokol\c_sg_shader\shd_to_c_sg_wgpu_shader_info
-        sg_wgpu_query_view_info :: image\gpu\sokol\c_sg_view\view_to_c_sg_wgpu_view_info
-        sg_wgpu_queue :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_wgpu_render_pass_encoder :: image\gpu\sokol\none\empty_to_c_lmx_graphics_sokol_readonly_void_3c057e75a6
-        sg_write_buffer_transient :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa\desc_to_void
-        sg_write_buffer_unsealed :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_buffer_desc_7c034c80aa\desc_to_void
-        sg_write_image_transient :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6\desc_to_void
-        sg_write_image_unsealed :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_write_image_desc_83df4860f6\desc_to_void
+        sg_stats_enabled :: image\gpu\sokol\none\empty_to_native_bool
+        sg_uninit_buffer :: image\gpu\sokol\sg_buffer_arguments\buf_to_void
+        sg_uninit_image :: image\gpu\sokol\sg_image_arguments\img_to_void
+        sg_uninit_pipeline :: image\gpu\sokol\sg_pipeline_arguments\pip_to_void
+        sg_uninit_sampler :: image\gpu\sokol\sg_sampler_arguments\smp_to_void
+        sg_uninit_shader :: image\gpu\sokol\sg_shader_arguments\shd_to_void
+        sg_uninit_view :: image\gpu\sokol\sg_view_arguments\view_to_void
+        sg_wgpu_command_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_compute_pass_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_device :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_query_buffer_info :: image\gpu\sokol\sg_buffer_arguments\buf_to_sg_wgpu_buffer_info
+        sg_wgpu_query_image_info :: image\gpu\sokol\sg_image_arguments\img_to_sg_wgpu_image_info
+        sg_wgpu_query_pipeline_info :: image\gpu\sokol\sg_pipeline_arguments\pip_to_sg_wgpu_pipeline_info
+        sg_wgpu_query_sampler_info :: image\gpu\sokol\sg_sampler_arguments\smp_to_sg_wgpu_sampler_info
+        sg_wgpu_query_shader_info :: image\gpu\sokol\sg_shader_arguments\shd_to_sg_wgpu_shader_info
+        sg_wgpu_query_view_info :: image\gpu\sokol\sg_view_arguments\view_to_sg_wgpu_view_info
+        sg_wgpu_queue :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_wgpu_render_pass_encoder :: image\gpu\sokol\none\empty_to_const_void_ptr
+        sg_write_buffer_transient :: image\gpu\sokol\ref_const_sg_write_buffer_desc\desc_to_void
+        sg_write_buffer_unsealed :: image\gpu\sokol\ref_const_sg_write_buffer_desc\desc_to_void
+        sg_write_image_transient :: image\gpu\sokol\ref_const_sg_write_image_desc\desc_to_void
+        sg_write_image_unsealed :: image\gpu\sokol\ref_const_sg_write_image_desc\desc_to_void
         sgl_begin_line_strip :: image\gpu\sokol\none\empty_to_void
         sgl_begin_lines :: image\gpu\sokol\none\empty_to_void
         sgl_begin_points :: image\gpu\sokol\none\empty_to_void
         sgl_begin_quads :: image\gpu\sokol\none\empty_to_void
         sgl_begin_triangle_strip :: image\gpu\sokol\none\empty_to_void
         sgl_begin_triangles :: image\gpu\sokol\none\empty_to_void
-        sgl_c1i :: image\gpu\sokol\c_uint32_t\rgba_to_void
-        sgl_c3b :: image\gpu\sokol\c_uint8_t\rgb_to_void
+        sgl_c1i :: image\gpu\sokol\uint32_t\rgba_to_void
+        sgl_c3b :: image\gpu\sokol\uint8_t\rgb_to_void
         sgl_c3f :: image\gpu\sokol\float\rgb_to_void
-        sgl_c4b :: image\gpu\sokol\c_uint8_t\rgba_to_void
+        sgl_c4b :: image\gpu\sokol\uint8_t\rgba_to_void
         sgl_c4f :: image\gpu\sokol\float\rgba_to_void
-        sgl_context_draw :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_context_draw_layer :: image\gpu\sokol\mixed_c_sgl_context_int\ctx_layer_id_to_void
-        sgl_context_error :: image\gpu\sokol\c_sgl_context\ctx_to_c_sgl_error_t
-        sgl_context_make_pipeline :: image\gpu\sokol\mixed_c_sgl_context_c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\ctx_desc_to_c_sgl_pipeline
-        sgl_default_context :: image\gpu\sokol\none\empty_to_c_sgl_context
+        sgl_context_draw :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_context_draw_layer :: image\gpu\sokol\mixed_sgl_context_int\ctx_layer_id_to_void
+        sgl_context_error :: image\gpu\sokol\sgl_context_arguments\ctx_to_sgl_error_t
+        sgl_context_make_pipeline :: image\gpu\sokol\mixed_sgl_context_ref_const_sg_pipeline_desc\ctx_desc_to_sgl_pipeline
+        sgl_default_context :: image\gpu\sokol\none\empty_to_sgl_context
         sgl_defaults :: image\gpu\sokol\none\empty_to_void
         sgl_deg :: image\gpu\sokol\float\rad
-        sgl_destroy_context :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_destroy_pipeline :: image\gpu\sokol\c_sgl_pipeline\pip_to_void
+        sgl_destroy_context :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_destroy_pipeline :: image\gpu\sokol\sgl_pipeline_arguments\pip_to_void
         sgl_disable_texture :: image\gpu\sokol\none\empty_to_void
         sgl_draw :: image\gpu\sokol\none\empty_to_void
         sgl_draw_layer :: image\gpu\sokol\int\layer_id_to_void
         sgl_enable_texture :: image\gpu\sokol\none\empty_to_void
         sgl_end :: image\gpu\sokol\none\empty_to_void
-        sgl_error :: image\gpu\sokol\none\empty_to_c_sgl_error_t
+        sgl_error :: image\gpu\sokol\none\empty_to_sgl_error_t
         sgl_frustum :: image\gpu\sokol\float\lrbtnf_to_void
-        sgl_get_context :: image\gpu\sokol\none\empty_to_c_sgl_context
+        sgl_get_context :: image\gpu\sokol\none\empty_to_sgl_context
         sgl_layer :: image\gpu\sokol\int\layer_id_to_void
         sgl_load_default_pipeline :: image\gpu\sokol\none\empty_to_void
         sgl_load_identity :: image\gpu\sokol\none\empty_to_void
-        sgl_load_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
-        sgl_load_pipeline :: image\gpu\sokol\c_sgl_pipeline\pip_to_void
-        sgl_load_transpose_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
+        sgl_load_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
+        sgl_load_pipeline :: image\gpu\sokol\sgl_pipeline_arguments\pip_to_void
+        sgl_load_transpose_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
         sgl_lookat :: image\gpu\sokol\float\eye_x_eye_y_eye_z_center_x_center_y_center_z_up_x_up_y_up_z_to_void
-        sgl_make_context :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sgl_context_desc_t_6918ff19c3\desc_to_c_sgl_context
-        sgl_make_pipeline :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sg_pipeline_desc_796a0df57a\desc_to_c_sgl_pipeline
+        sgl_make_context :: image\gpu\sokol\ref_const_sgl_context_desc_t\desc_to_sgl_context
+        sgl_make_pipeline :: image\gpu\sokol\ref_const_sg_pipeline_desc\desc_to_sgl_pipeline
         sgl_matrix_mode_modelview :: image\gpu\sokol\none\empty_to_void
         sgl_matrix_mode_projection :: image\gpu\sokol\none\empty_to_void
         sgl_matrix_mode_texture :: image\gpu\sokol\none\empty_to_void
-        sgl_mult_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
-        sgl_mult_transpose_matrix :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_void
+        sgl_mult_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
+        sgl_mult_transpose_matrix :: image\gpu\sokol\const_float_array_16_parameter\m_to_void
         sgl_num_commands :: image\gpu\sokol\none\empty_to_int
         sgl_num_vertices :: image\gpu\sokol\none\empty_to_int
         sgl_ortho :: image\gpu\sokol\float\lrbtnf_to_void
@@ -4949,83 +4949,83 @@ C99Signatures_graphics_sokol:
         sgl_rad :: image\gpu\sokol\float\deg
         sgl_rotate :: image\gpu\sokol\float\angle_rad_x_y_z_to_void
         sgl_scale :: image\gpu\sokol\float\xyz_to_void
-        sgl_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_set_context :: image\gpu\sokol\c_sgl_context\ctx_to_void
-        sgl_setup :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sgl_desc_t_9454b1aa23\desc_to_void
+        sgl_scissor_rect :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_scissor_rectf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_set_context :: image\gpu\sokol\sgl_context_arguments\ctx_to_void
+        sgl_setup :: image\gpu\sokol\ref_const_sgl_desc_t\desc_to_void
         sgl_shutdown :: image\gpu\sokol\none\empty_to_void
         sgl_t2f :: image\gpu\sokol\float\uv_to_void
-        sgl_texture :: image\gpu\sokol\mixed_c_sg_view_c_sg_sampler\tex_view_smp_to_void
+        sgl_texture :: image\gpu\sokol\mixed_sg_view_sg_sampler\tex_view_smp_to_void
         sgl_translate :: image\gpu\sokol\float\xyz_to_void
         sgl_v2f :: image\gpu\sokol\float\xy_to_void
-        sgl_v2f_c1i :: image\gpu\sokol\mixed_float_float_c_uint32_t\x_y_rgba_to_void
-        sgl_v2f_c3b :: image\gpu\sokol\mixed_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyrgb_to_void
+        sgl_v2f_c1i :: image\gpu\sokol\mixed_float_float_uint32_t\x_y_rgba_to_void
+        sgl_v2f_c3b :: image\gpu\sokol\mixed_float_float_uint8_t_uint8_t_uint8_t\xyrgb_to_void
         sgl_v2f_c3f :: image\gpu\sokol\float\xyrgb_to_void
-        sgl_v2f_c4b :: image\gpu\sokol\mixed_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyrgba_to_void
+        sgl_v2f_c4b :: image\gpu\sokol\mixed_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyrgba_to_void
         sgl_v2f_c4f :: image\gpu\sokol\float\xyrgba_to_void
         sgl_v2f_t2f :: image\gpu\sokol\float\xyuv_to_void
-        sgl_v2f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_c_uint32_t\x_y_u_v_rgba_to_void
-        sgl_v2f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyuvrgb_to_void
+        sgl_v2f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_uint32_t\x_y_u_v_rgba_to_void
+        sgl_v2f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_uint8_t_uint8_t_uint8_t\xyuvrgb_to_void
         sgl_v2f_t2f_c3f :: image\gpu\sokol\float\xyuvrgb_to_void
-        sgl_v2f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyuvrgba_to_void
+        sgl_v2f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyuvrgba_to_void
         sgl_v2f_t2f_c4f :: image\gpu\sokol\float\xyuvrgba_to_void
         sgl_v3f :: image\gpu\sokol\float\xyz_to_void
-        sgl_v3f_c1i :: image\gpu\sokol\mixed_float_float_float_c_uint32_t\x_y_z_rgba_to_void
-        sgl_v3f_c3b :: image\gpu\sokol\mixed_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyzrgb_to_void
+        sgl_v3f_c1i :: image\gpu\sokol\mixed_float_float_float_uint32_t\x_y_z_rgba_to_void
+        sgl_v3f_c3b :: image\gpu\sokol\mixed_float_float_float_uint8_t_uint8_t_uint8_t\xyzrgb_to_void
         sgl_v3f_c3f :: image\gpu\sokol\float\xyzrgb_to_void
-        sgl_v3f_c4b :: image\gpu\sokol\mixed_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyzrgba_to_void
+        sgl_v3f_c4b :: image\gpu\sokol\mixed_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyzrgba_to_void
         sgl_v3f_c4f :: image\gpu\sokol\float\xyzrgba_to_void
         sgl_v3f_t2f :: image\gpu\sokol\float\xyzuv_to_void
-        sgl_v3f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint32_t\x_y_z_u_v_rgba_to_void
-        sgl_v3f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t\xyzuvrgb_to_void
+        sgl_v3f_t2f_c1i :: image\gpu\sokol\mixed_float_float_float_float_float_uint32_t\x_y_z_u_v_rgba_to_void
+        sgl_v3f_t2f_c3b :: image\gpu\sokol\mixed_float_float_float_float_float_uint8_t_uint8_t_uint8_t\xyzuvrgb_to_void
         sgl_v3f_t2f_c3f :: image\gpu\sokol\float\xyzuvrgb_to_void
-        sgl_v3f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_float_c_uint8_t_c_uint8_t_c_uint8_t_c_uint8_t\xyzuvrgba_to_void
+        sgl_v3f_t2f_c4b :: image\gpu\sokol\mixed_float_float_float_float_float_uint8_t_uint8_t_uint8_t_uint8_t\xyzuvrgba_to_void
         sgl_v3f_t2f_c4f :: image\gpu\sokol\float\xyzuvrgba_to_void
-        sgl_viewport :: image\gpu\sokol\mixed_int_int_int_int_c_bool\x_y_w_h_origin_top_left_to_void
-        sgl_viewportf :: image\gpu\sokol\mixed_float_float_float_float_c_bool\x_y_w_h_origin_top_left_to_void
-        sglue_environment :: image\gpu\sokol\none\empty_to_c_sg_environment
-        sglue_swapchain :: image\gpu\sokol\none\empty_to_c_sg_swapchain
-        slbx_letterbox :: image\gpu\sokol\mixed_int_int_c_lmx_graphics_sokol_readonly_slbx_letterbox_desc_31ddf76502\width_height_desc_to_c_slbx_viewport
-        slog_func :: image\gpu\sokol\mixed_c_lmx_graphics_sokol_readonly_char_4349a02812_c_uint32_t_c_uin_f34a135944b2\tag_log_level_log_item_message_line_nr_filename_user_data_to_void
+        sgl_viewport :: image\gpu\sokol\mixed_int_int_int_int_native_bool\x_y_w_h_origin_top_left_to_void
+        sgl_viewportf :: image\gpu\sokol\mixed_float_float_float_float_native_bool\x_y_w_h_origin_top_left_to_void
+        sglue_environment :: image\gpu\sokol\none\empty_to_sg_environment
+        sglue_swapchain :: image\gpu\sokol\none\empty_to_sg_swapchain
+        slbx_letterbox :: image\gpu\sokol\mixed_int_int_ref_const_slbx_letterbox_desc\width_height_desc_to_slbx_viewport
+        slog_func :: image\gpu\sokol\mixed_const_char_ptr_uint32_t_uint32_t_const_char_ptr_uint32_t_const_char_ptr_ref_\tag_log_level_log_item_message_line_nr_filename_user_data_to_void
         smemtrack_alloc :: image\gpu\sokol\mixed_size_t_ref_\size_user_data_to_ref_
         smemtrack_free :: image\gpu\sokol\ref_\ptr_user_data_to_void
-        smemtrack_info :: image\gpu\sokol\none\empty_to_c_smemtrack_info_t
-        sokol_main :: image\gpu\sokol\mixed_int_c_lmx_graphics_sokol_char_b7647c840a\argc_argv_to_c_sapp_desc
-        sshape_box_sizes :: image\gpu\sokol\mixed_c_uint32_t_size_t\tiles_vertex_size_to_c_sshape_sizes_t
-        sshape_build_box :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_box_t_860a8fee72\state_params_to_void
-        sshape_build_cylinder :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_cylinder_t_197ea0e2e1\state_params_to_void
-        sshape_build_plane :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_plane_t_2d5f0260d2\state_params_to_void
-        sshape_build_sphere :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_sphere_t_3504b77cd1\state_params_to_void
-        sshape_build_torus :: image\gpu\sokol\mixed_ref_c_sshape_state_t_c_lmx_graphics_sokol_readonly_sshape_torus_t_ab834feb38\state_params_to_void
-        sshape_color_3b :: image\gpu\sokol\c_uint8_t\rgb_to_c_uint32_t
-        sshape_color_3f :: image\gpu\sokol\float\rgb_to_c_uint32_t
-        sshape_color_4b :: image\gpu\sokol\c_uint8_t\rgba_to_c_uint32_t
-        sshape_color_4f :: image\gpu\sokol\float\rgba_to_c_uint32_t
-        sshape_color_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_cylinder_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\slices_stacks_vertex_size_to_c_sshape_sizes_t
-        sshape_element_range :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sshape_element_range_t
-        sshape_index_buffer_desc :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_buffer_desc
-        sshape_mat4 :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_c_sshape_mat4_t
-        sshape_mat4_transpose :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_float_16_35237ab024\m_to_c_sshape_mat4_t
-        sshape_normal_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_plane_sizes :: image\gpu\sokol\mixed_c_uint32_t_size_t\tiles_vertex_size_to_c_sshape_sizes_t
-        sshape_position_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_sphere_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\slices_stacks_vertex_size_to_c_sshape_sizes_t
-        sshape_texcoord_vertex_attr_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_attr_state
-        sshape_torus_sizes :: image\gpu\sokol\mixed_c_uint32_t_c_uint32_t_size_t\sides_rings_vertex_size_to_c_sshape_sizes_t
-        sshape_vertex_buffer_desc :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_buffer_desc
-        sshape_vertex_buffer_layout_state :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_state_t_1af53760a1\state_to_c_sg_vertex_buffer_layout_state
-        sshape_vertex_size :: image\gpu\sokol\c_lmx_graphics_sokol_readonly_sshape_optional_components_t_8942165b94\components_to_size_t
-        stm_diff :: image\gpu\sokol\c_uint64_t\new_ticks_old_ticks
-        stm_laptime :: image\gpu\sokol\ref_c_uint64_t\last_time_to_c_uint64_t
-        stm_ms :: image\gpu\sokol\c_uint64_t\ticks_to_double
-        stm_now :: image\gpu\sokol\none\empty_to_c_uint64_t
-        stm_ns :: image\gpu\sokol\c_uint64_t\ticks_to_double
-        stm_round_to_common_refresh_rate :: image\gpu\sokol\c_uint64_t\frame_ticks
-        stm_sec :: image\gpu\sokol\c_uint64_t\ticks_to_double
+        smemtrack_info :: image\gpu\sokol\none\empty_to_smemtrack_info_t
+        sokol_main :: image\gpu\sokol\mixed_int_char_ptr_array_parameter\argc_argv_to_sapp_desc
+        sshape_box_sizes :: image\gpu\sokol\mixed_uint32_t_size_t\tiles_vertex_size_to_sshape_sizes_t
+        sshape_build_box :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_box_t\state_params_to_void
+        sshape_build_cylinder :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_cylinder_t\state_params_to_void
+        sshape_build_plane :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_plane_t\state_params_to_void
+        sshape_build_sphere :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_sphere_t\state_params_to_void
+        sshape_build_torus :: image\gpu\sokol\mixed_ref_sshape_state_t_ref_const_sshape_torus_t\state_params_to_void
+        sshape_color_3b :: image\gpu\sokol\uint8_t\rgb_to_uint32_t
+        sshape_color_3f :: image\gpu\sokol\float\rgb_to_uint32_t
+        sshape_color_4b :: image\gpu\sokol\uint8_t\rgba_to_uint32_t
+        sshape_color_4f :: image\gpu\sokol\float\rgba_to_uint32_t
+        sshape_color_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_cylinder_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\slices_stacks_vertex_size_to_sshape_sizes_t
+        sshape_element_range :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sshape_element_range_t
+        sshape_index_buffer_desc :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_buffer_desc
+        sshape_mat4 :: image\gpu\sokol\const_float_array_16_parameter\m_to_sshape_mat4_t
+        sshape_mat4_transpose :: image\gpu\sokol\const_float_array_16_parameter\m_to_sshape_mat4_t
+        sshape_normal_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_plane_sizes :: image\gpu\sokol\mixed_uint32_t_size_t\tiles_vertex_size_to_sshape_sizes_t
+        sshape_position_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_sphere_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\slices_stacks_vertex_size_to_sshape_sizes_t
+        sshape_texcoord_vertex_attr_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_attr_state
+        sshape_torus_sizes :: image\gpu\sokol\mixed_uint32_t_uint32_t_size_t\sides_rings_vertex_size_to_sshape_sizes_t
+        sshape_vertex_buffer_desc :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_buffer_desc
+        sshape_vertex_buffer_layout_state :: image\gpu\sokol\ref_const_sshape_state_t\state_to_sg_vertex_buffer_layout_state
+        sshape_vertex_size :: image\gpu\sokol\ref_const_sshape_optional_components_t\components_to_size_t
+        stm_diff :: image\gpu\sokol\uint64_t\new_ticks_old_ticks
+        stm_laptime :: image\gpu\sokol\ref_uint64_t\last_time_to_uint64_t
+        stm_ms :: image\gpu\sokol\uint64_t\ticks_to_double
+        stm_now :: image\gpu\sokol\none\empty_to_uint64_t
+        stm_ns :: image\gpu\sokol\uint64_t\ticks_to_double
+        stm_round_to_common_refresh_rate :: image\gpu\sokol\uint64_t\frame_ticks
+        stm_sec :: image\gpu\sokol\uint64_t\ticks_to_double
         stm_setup :: image\gpu\sokol\none\empty_to_void
-        stm_since :: image\gpu\sokol\c_uint64_t\start_ticks
-        stm_us :: image\gpu\sokol\c_uint64_t\ticks_to_double
+        stm_since :: image\gpu\sokol\uint64_t\start_ticks
+        stm_us :: image\gpu\sokol\uint64_t\ticks_to_double
     Callbacks:
         PFNGLXCREATECONTEXTATTRIBSARBPROC :: C99SignatureData_graphics_sokol\d_41a2ab7df4d9be264124
         PFNGLXCREATEWINDOWPROC :: C99SignatureData_graphics_sokol\d_496f2e092bbeb5e803ed

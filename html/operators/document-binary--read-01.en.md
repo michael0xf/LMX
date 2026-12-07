@@ -10,11 +10,11 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L604) | Read and write MessagePack through caller-supplied I/O callbacks. |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2466) | MessagePack readers, writers, tags and trees. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L507) | Additional APR services: encoding, containers, XML and data access. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7817) | CBOR encoding and decoding with semantic tags. |
-| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L14425) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
+| CMP | [Help](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L644) | Read and write MessagePack through caller-supplied I/O callbacks. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2566) | MessagePack readers, writers, tags and trees. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L547) | Additional APR services: encoding, containers, XML and data access. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8297) | CBOR encoding and decoding with semantic tags. |
+| TinyCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_tinycbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L15115) | A compact CBOR encoder and decoder with caller-supplied memory buffers and explicit error results. |
 
 <a id="purpose-read"></a>
 ## Decoding and reading
@@ -32,11 +32,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uTagRequirement`, `uConvertTypes`, `max_count`, `count`, `min_count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `size` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10100)
+- [`document\binary\QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10178)
 
   Enter an array for decoding in bounded mode.
 
-  **Call shape [`QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10100):**
+  **Call shape [`QCBORDecode_EnterArray`](../../docs/core_catalog/bindings/document.lm2#L10178):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
@@ -48,11 +48,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a6c23271a94b39e4).
 
-- [`document\binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8459)
+- [`document\binary\QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9595)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8459):**
+  **Call shape [`QCBORDecode_EnterArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9595):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
@@ -64,11 +64,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_84785822a1b275a1).
 
-- [`document\binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9551)
+- [`document\binary\QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9059)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9551):**
+  **Call shape [`QCBORDecode_EnterArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9059):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
@@ -80,11 +80,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_72788ab6dad08ce3).
 
-- [`document\binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L9828)
+- [`document\binary\QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L10735)
 
   Decode some byte-string wrapped CBOR.
 
-  **Call shape [`QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L9828):**
+  **Call shape [`QCBORDecode_EnterBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L10735):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
@@ -96,9 +96,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2928f73f1a1cb071).
 
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8693)
+- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9943)
 
-  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8693):**
+  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9943):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
@@ -110,9 +110,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_01f4e009dbd3f7e3).
 
-- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9220)
+- [`document\binary\QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9399)
 
-  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9220):**
+  **Call shape [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9399):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
@@ -124,11 +124,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b37ed48811b60e79).
 
-- [`document\binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10126)
+- [`document\binary\QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10204)
 
   Enter a map for decoding and searching.
 
-  **Call shape [`QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10126):**
+  **Call shape [`QCBORDecode_EnterMap`](../../docs/core_catalog/bindings/document.lm2#L10204):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
@@ -140,11 +140,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_68d6dd2a23e4c6ca).
 
-- [`document\binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8436)
+- [`document\binary\QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9572)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8436):**
+  **Call shape [`QCBORDecode_EnterMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9572):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
@@ -156,11 +156,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_aac9a0f6db3def5a).
 
-- [`document\binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9528)
+- [`document\binary\QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9036)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9528):**
+  **Call shape [`QCBORDecode_EnterMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9036):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
@@ -172,11 +172,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6879d6e6fc80f44e).
 
-- [`document\binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13170)
+- [`document\binary\QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13804)
 
   Exit an array that has been enetered.
 
-  **Call shape [`QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13170):**
+  **Call shape [`QCBORDecode_ExitArray`](../../docs/core_catalog/bindings/document.lm2#L13804):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
@@ -188,11 +188,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0aca1ce275336039).
 
-- [`document\binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13178)
+- [`document\binary\QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13812)
 
   Exit some bstr-wrapped CBOR has been enetered.
 
-  **Call shape [`QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13178):**
+  **Call shape [`QCBORDecode_ExitBstrWrapped`](../../docs/core_catalog/bindings/document.lm2#L13812):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
@@ -204,11 +204,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e5e2233ceb82b1b7).
 
-- [`document\binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13188)
+- [`document\binary\QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13822)
 
   Exit a map that has been enetered.
 
-  **Call shape [`QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13188):**
+  **Call shape [`QCBORDecode_ExitMap`](../../docs/core_catalog/bindings/document.lm2#L13822):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
@@ -220,9 +220,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1d9b3ce434185c7f).
 
-- [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8862)
+- [`document\binary\QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9626)
 
-  **Call shape [`QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8862):**
+  **Call shape [`QCBORDecode_GetArrayFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9626):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
@@ -234,9 +234,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_dfccf4ca4e04e607).
 
-- [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9427)
+- [`document\binary\QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9090)
 
-  **Call shape [`QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9427):**
+  **Call shape [`QCBORDecode_GetArrayFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9090):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
@@ -248,9 +248,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_106eec530b745175).
 
-- [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8671)
+- [`document\binary\QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9921)
 
-  **Call shape [`QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8671):**
+  **Call shape [`QCBORDecode_GetB64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9921):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
@@ -262,9 +262,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ef0e3b8ac8d35bdb).
 
-- [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9198)
+- [`document\binary\QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9377)
 
-  **Call shape [`QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9198):**
+  **Call shape [`QCBORDecode_GetB64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9377):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
@@ -276,9 +276,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b341e277a9e0c08c).
 
-- [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L8679)
+- [`document\binary\QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L9929)
 
-  **Call shape [`QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L8679):**
+  **Call shape [`QCBORDecode_GetB64URLInMapN`](../../docs/core_catalog/bindings/document.lm2#L9929):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
@@ -290,9 +290,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_63a3d6d4803e202d).
 
-- [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9206)
+- [`document\binary\QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9385)
 
-  **Call shape [`QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9206):**
+  **Call shape [`QCBORDecode_GetB64URLInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9385):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
@@ -304,9 +304,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b53fb4b2bbd70442).
 
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8620)
+- [`document\binary\QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L9870)
 
-  **Call shape [`QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8620):**
+  **Call shape [`QCBORDecode_GetBigFloatBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L9870):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -318,9 +318,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_911b17b72d9bfc62).
 
-- [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9456)
+- [`document\binary\QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9335)
 
-  **Call shape [`QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9456):**
+  **Call shape [`QCBORDecode_GetBigFloatBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9335):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -332,9 +332,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a74b2b12c64faf8e).
 
-- [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L8838)
+- [`document\binary\QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L10088)
 
-  **Call shape [`QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L8838):**
+  **Call shape [`QCBORDecode_GetBigFloatInMapN`](../../docs/core_catalog/bindings/document.lm2#L10088):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -346,9 +346,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2188b27a74c9fdc2).
 
-- [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9396)
+- [`document\binary\QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9544)
 
-  **Call shape [`QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9396):**
+  **Call shape [`QCBORDecode_GetBigFloatInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9544):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -360,9 +360,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2a9603369b985c79).
 
-- [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L8790)
+- [`document\binary\QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L10040)
 
-  **Call shape [`QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L8790):**
+  **Call shape [`QCBORDecode_GetBignumInMapN`](../../docs/core_catalog/bindings/document.lm2#L10040):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
@@ -374,9 +374,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_08e421a21f242338).
 
-- [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9142)
+- [`document\binary\QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9496)
 
-  **Call shape [`QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9142):**
+  **Call shape [`QCBORDecode_GetBignumInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9496):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
@@ -388,9 +388,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d7edbfc5536ee5b3).
 
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L8757)
+- [`document\binary\QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L10007)
 
-  **Call shape [`QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L8757):**
+  **Call shape [`QCBORDecode_GetBinaryUUIDInMapN`](../../docs/core_catalog/bindings/document.lm2#L10007):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
@@ -402,9 +402,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c36eb74f122f813a).
 
-- [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9284)
+- [`document\binary\QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9463)
 
-  **Call shape [`QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9284):**
+  **Call shape [`QCBORDecode_GetBinaryUUIDInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9463):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
@@ -416,9 +416,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5cdc575c2bfcd25f).
 
-- [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L8908)
+- [`document\binary\QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L9698)
 
-  **Call shape [`QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L8908):**
+  **Call shape [`QCBORDecode_GetBoolInMapN`](../../docs/core_catalog/bindings/document.lm2#L9698):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
@@ -430,11 +430,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_834b21dd3cd1a045).
 
-- [`document\binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9298)
+- [`document\binary\QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9163)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9298):**
+  **Call shape [`QCBORDecode_GetBoolInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9163):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
@@ -446,9 +446,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a7f35d7f0e950820).
 
-- [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8883)
+- [`document\binary\QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9647)
 
-  **Call shape [`QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8883):**
+  **Call shape [`QCBORDecode_GetByteStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9647):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
@@ -460,9 +460,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3c090c61e6666667).
 
-- [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9171)
+- [`document\binary\QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9111)
 
-  **Call shape [`QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9171):**
+  **Call shape [`QCBORDecode_GetByteStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9111):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
@@ -474,9 +474,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e2b4c2e5e0bbe7f0).
 
-- [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8707)
+- [`document\binary\QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9957)
 
-  **Call shape [`QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8707):**
+  **Call shape [`QCBORDecode_GetDateStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9957):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
@@ -488,9 +488,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7bb249e46163df25).
 
-- [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9234)
+- [`document\binary\QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9413)
 
-  **Call shape [`QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9234):**
+  **Call shape [`QCBORDecode_GetDateStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9413):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
@@ -502,9 +502,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c867b9752a83652e).
 
-- [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8715)
+- [`document\binary\QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9965)
 
-  **Call shape [`QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8715):**
+  **Call shape [`QCBORDecode_GetDaysStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9965):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
@@ -516,9 +516,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a465f4c36b50bb92).
 
-- [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9242)
+- [`document\binary\QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9421)
 
-  **Call shape [`QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9242):**
+  **Call shape [`QCBORDecode_GetDaysStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9421):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
@@ -530,9 +530,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6b38df4a184f64e1).
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8640)
+- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L9890)
 
-  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L8640):**
+  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapN`](../../docs/core_catalog/bindings/document.lm2#L9890):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
@@ -544,9 +544,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba9538e5e36ec1a0).
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9467)
+- [`document\binary\QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9346)
 
-  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9467):**
+  **Call shape [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9346):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -558,9 +558,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_99f1713232cc2a93).
 
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L8847)
+- [`document\binary\QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L10097)
 
-  **Call shape [`QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L8847):**
+  **Call shape [`QCBORDecode_GetDecimalFractionInMapN`](../../docs/core_catalog/bindings/document.lm2#L10097):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -572,9 +572,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b5bb981e04cc1f85).
 
-- [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9412)
+- [`document\binary\QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9560)
 
-  **Call shape [`QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9412):**
+  **Call shape [`QCBORDecode_GetDecimalFractionInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9560):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -586,9 +586,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_48aee0961251bbd0).
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8573)
+- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9740)
 
-  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8573):**
+  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9740):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
@@ -600,9 +600,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4a600a216af48471).
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9101)
+- [`document\binary\QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9205)
 
-  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9101):**
+  **Call shape [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9205):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
@@ -614,9 +614,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_811c49839eea803e).
 
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8581)
+- [`document\binary\QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9748)
 
-  **Call shape [`QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8581):**
+  **Call shape [`QCBORDecode_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9748):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
@@ -628,9 +628,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0552689181f9a7f1).
 
-- [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9109)
+- [`document\binary\QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9213)
 
-  **Call shape [`QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9109):**
+  **Call shape [`QCBORDecode_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9213):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
@@ -642,9 +642,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_db27994ce0e48d67).
 
-- [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8961)
+- [`document\binary\QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9672)
 
-  **Call shape [`QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8961):**
+  **Call shape [`QCBORDecode_GetDoubleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9672):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
@@ -656,9 +656,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c2df94aaed52fd87).
 
-- [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480)
+- [`document\binary\QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9136)
 
-  **Call shape [`QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480):**
+  **Call shape [`QCBORDecode_GetDoubleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9136):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
@@ -670,11 +670,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3b67c2aa9cc2be09).
 
-- [`document\binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L8821)
+- [`document\binary\QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L10071)
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
-  **Call shape [`QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L8821):**
+  **Call shape [`QCBORDecode_GetEpochDateInMapN`](../../docs/core_catalog/bindings/document.lm2#L10071):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
@@ -686,11 +686,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_02a1ddd2f526091c).
 
-- [`document\binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9361)
+- [`document\binary\QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9527)
 
   Public function, see header qcbor/qcbor_spiffy_decode.h file
 
-  **Call shape [`QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9361):**
+  **Call shape [`QCBORDecode_GetEpochDateInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9527):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
@@ -702,11 +702,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0fa4bd328b692ff6).
 
-- [`document\binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L8806)
+- [`document\binary\QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L10056)
 
   Public function, see header qcbor/qcbor_decode.h
 
-  **Call shape [`QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L8806):**
+  **Call shape [`QCBORDecode_GetEpochDaysInMapN`](../../docs/core_catalog/bindings/document.lm2#L10056):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
@@ -718,11 +718,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_db441bd5632fbb0b).
 
-- [`document\binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9346)
+- [`document\binary\QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9512)
 
   Public function, see header qcbor/qcbor_decode.h
 
-  **Call shape [`QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9346):**
+  **Call shape [`QCBORDecode_GetEpochDaysInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9512):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
@@ -734,9 +734,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f5f5771a986bcb2d).
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8490)
+- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9781)
 
-  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8490):**
+  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9781):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
@@ -748,9 +748,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1adb48ac336f51ca).
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9030)
+- [`document\binary\QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9246)
 
-  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9030):**
+  **Call shape [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9246):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
@@ -762,9 +762,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ec5424325926d34e).
 
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8498)
+- [`document\binary\QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9789)
 
-  **Call shape [`QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8498):**
+  **Call shape [`QCBORDecode_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9789):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
@@ -776,9 +776,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3d48bfc090753083).
 
-- [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9038)
+- [`document\binary\QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9254)
 
-  **Call shape [`QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9038):**
+  **Call shape [`QCBORDecode_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9254):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
@@ -790,9 +790,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fadd33cdeb17846d).
 
-- [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8921)
+- [`document\binary\QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9685)
 
-  **Call shape [`QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8921):**
+  **Call shape [`QCBORDecode_GetInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9685):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
@@ -804,9 +804,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ee64f8dd8efc3884).
 
-- [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9086)
+- [`document\binary\QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9149)
 
-  **Call shape [`QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9086):**
+  **Call shape [`QCBORDecode_GetInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9149):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
@@ -818,11 +818,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cd03128b56f6de1f).
 
-- [`document\binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L8656)
+- [`document\binary\QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L9906)
 
   Get an item in map by label and type.
 
-  **Call shape [`QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L8656):**
+  **Call shape [`QCBORDecode_GetItemInMapN`](../../docs/core_catalog/bindings/document.lm2#L9906):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
@@ -834,11 +834,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_01056ac818259299).
 
-- [`document\binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9158)
+- [`document\binary\QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9362)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9158):**
+  **Call shape [`QCBORDecode_GetItemInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9362):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
@@ -850,11 +850,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b66ba4262de31122).
 
-- [`document\binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10085)
+- [`document\binary\QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10163)
 
   Get multiple labeled items from a CBOR map efficiently.
 
-  **Call shape [`QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10085):**
+  **Call shape [`QCBORDecode_GetItemsInMap`](../../docs/core_catalog/bindings/document.lm2#L10163):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
@@ -866,11 +866,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a9f0d8abb54d91b2).
 
-- [`document\binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10142)
+- [`document\binary\QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10287)
 
   Get a group of labeled items all at once from a map with a callback.
 
-  **Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10142):**
+  **Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../../docs/core_catalog/bindings/document.lm2#L10287):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
@@ -882,9 +882,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3b10f3f342b58df9).
 
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L8774)
+- [`document\binary\QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L10024)
 
-  **Call shape [`QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L8774):**
+  **Call shape [`QCBORDecode_GetMIMEMessageInMapN`](../../docs/core_catalog/bindings/document.lm2#L10024):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -896,9 +896,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ea5e1eb3196af387).
 
-- [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9126)
+- [`document\binary\QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480)
 
-  **Call shape [`QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9126):**
+  **Call shape [`QCBORDecode_GetMIMEMessageInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9480):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -910,9 +910,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_89e0775921dbb7e4).
 
-- [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8870)
+- [`document\binary\QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9634)
 
-  **Call shape [`QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L8870):**
+  **Call shape [`QCBORDecode_GetMapFromMapN`](../../docs/core_catalog/bindings/document.lm2#L9634):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
@@ -924,9 +924,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fd9c983236d57170).
 
-- [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435)
+- [`document\binary\QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9098)
 
-  **Call shape [`QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435):**
+  **Call shape [`QCBORDecode_GetMapFromMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9098):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
@@ -938,9 +938,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d5e71383d045ac66).
 
-- [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L8442)
+- [`document\binary\QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L9578)
 
-  **Call shape [`QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L8442):**
+  **Call shape [`QCBORDecode_GetNullInMapN`](../../docs/core_catalog/bindings/document.lm2#L9578):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
@@ -952,9 +952,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_695e6a75d6ff24cd).
 
-- [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9534)
+- [`document\binary\QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9042)
 
-  **Call shape [`QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9534):**
+  **Call shape [`QCBORDecode_GetNullInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9042):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
@@ -966,9 +966,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f5bd69e163543174).
 
-- [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L8729)
+- [`document\binary\QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L9979)
 
-  **Call shape [`QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L8729):**
+  **Call shape [`QCBORDecode_GetRegexInMapN`](../../docs/core_catalog/bindings/document.lm2#L9979):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
@@ -980,9 +980,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c7bc51f1783517d2).
 
-- [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9256)
+- [`document\binary\QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435)
 
-  **Call shape [`QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9256):**
+  **Call shape [`QCBORDecode_GetRegexInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9435):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
@@ -994,11 +994,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a140aa3aab0ab591).
 
-- [`document\binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8948)
+- [`document\binary\QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9725)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L8948):**
+  **Call shape [`QCBORDecode_GetSimpleInMapN`](../../docs/core_catalog/bindings/document.lm2#L9725):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
@@ -1010,11 +1010,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_04e2d4372bf0581d).
 
-- [`document\binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9330)
+- [`document\binary\QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9190)
 
   Public function, see header qcbor/qcbor_decode.h file
 
-  **Call shape [`QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9330):**
+  **Call shape [`QCBORDecode_GetSimpleInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9190):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
@@ -1026,9 +1026,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7b6bcef90ca90c5c).
 
-- [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8895)
+- [`document\binary\QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9659)
 
-  **Call shape [`QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8895):**
+  **Call shape [`QCBORDecode_GetTextStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9659):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
@@ -1040,9 +1040,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b6d5d2cfd99dec7a).
 
-- [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9183)
+- [`document\binary\QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9123)
 
-  **Call shape [`QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9183):**
+  **Call shape [`QCBORDecode_GetTextStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9123):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
@@ -1054,9 +1054,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2560018ff2cb1db7).
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8532)
+- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9823)
 
-  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L8532):**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapN`](../../docs/core_catalog/bindings/document.lm2#L9823):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
@@ -1068,9 +1068,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_310a2dfb181804d0).
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9495)
+- [`document\binary\QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9288)
 
-  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9495):**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9288):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
@@ -1082,9 +1082,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9ad6ff6216da4f4d).
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8540)
+- [`document\binary\QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9831)
 
-  **Call shape [`QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8540):**
+  **Call shape [`QCBORDecode_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9831):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
@@ -1096,9 +1096,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8ca8f441ec027697).
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9503)
+- [`document\binary\QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9296)
 
-  **Call shape [`QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9503):**
+  **Call shape [`QCBORDecode_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9296):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
@@ -1110,9 +1110,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_da46b3f11f7aa5ed).
 
-- [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8934)
+- [`document\binary\QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9711)
 
-  **Call shape [`QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L8934):**
+  **Call shape [`QCBORDecode_GetUInt64InMapN`](../../docs/core_catalog/bindings/document.lm2#L9711):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
@@ -1124,9 +1124,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2fb9c759a0a3e8e9).
 
-- [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9516)
+- [`document\binary\QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9176)
 
-  **Call shape [`QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9516):**
+  **Call shape [`QCBORDecode_GetUInt64InMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9176):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
@@ -1138,9 +1138,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_563fe7284d056dfe).
 
-- [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L8743)
+- [`document\binary\QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L9993)
 
-  **Call shape [`QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L8743):**
+  **Call shape [`QCBORDecode_GetURIInMapN`](../../docs/core_catalog/bindings/document.lm2#L9993):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
@@ -1152,9 +1152,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6ccdaf0d4de17daa).
 
-- [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9270)
+- [`document\binary\QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9449)
 
-  **Call shape [`QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9270):**
+  **Call shape [`QCBORDecode_GetURIInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9449):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
@@ -1166,9 +1166,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fb62d6ebba42dfff).
 
-- [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L8448)
+- [`document\binary\QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L9584)
 
-  **Call shape [`QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L8448):**
+  **Call shape [`QCBORDecode_GetUndefinedInMapN`](../../docs/core_catalog/bindings/document.lm2#L9584):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
@@ -1180,9 +1180,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_90bbd4741ef9d6a1).
 
-- [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9540)
+- [`document\binary\QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9048)
 
-  **Call shape [`QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9540):**
+  **Call shape [`QCBORDecode_GetUndefinedInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9048):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
@@ -1194,11 +1194,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_26f242b70a10b3c6).
 
-- [`document\binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9751)
+- [`document\binary\QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10658)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9751):**
+  **Call shape [`QCBORDecode_Private_EnterBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10658):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
@@ -1210,11 +1210,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5b008b01cfe3c1ed).
 
-- [`document\binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9689)
+- [`document\binary\QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10596)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L9689):**
+  **Call shape [`QCBORDecode_Private_ExitBoundedMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L10596):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
@@ -1226,11 +1226,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7a15f3ff18fbde70).
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8599)
+- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9766)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8599):**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9766):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
@@ -1242,11 +1242,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f7b3fd051f9181b8).
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9316)
+- [`document\binary\QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9231)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9316):**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9231):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
@@ -1258,11 +1258,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_eebb4071c7a5f6cc).
 
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8517)
+- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9808)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8517):**
+  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9808):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
@@ -1274,11 +1274,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1d18962b5ec167d0).
 
-- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9073)
+- [`document\binary\QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9273)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9073):**
+  **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9273):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
@@ -1290,11 +1290,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f6d5c30954f1a357).
 
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8475)
+- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9611)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L8475):**
+  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapN`](../../docs/core_catalog/bindings/document.lm2#L9611):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
@@ -1306,11 +1306,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c80661fbe60b893c).
 
-- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9054)
+- [`document\binary\QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9075)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9054):**
+  **Call shape [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9075):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
@@ -1322,11 +1322,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2428de3807fdc886).
 
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8558)
+- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9849)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L8558):**
+  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../../docs/core_catalog/bindings/document.lm2#L9849):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
@@ -1338,11 +1338,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b2b95ee9d6aa6758).
 
-- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9379)
+- [`document\binary\QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9314)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9379):**
+  **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L9314):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
@@ -1354,11 +1354,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3a96df8b7b7e60e0).
 
-- [`document\binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L2011)
+- [`document\binary\cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1647)
 
   Reads an array from the backend
 
-  **Call shape [`cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L2011):**
+  **Call shape [`cmp_read_array`](../../docs/core_catalog/bindings/document.lm2#L1647):**
 
   ```lm2
   document\binary\cmp\cmp_read_array(input_ctx input_size)
@@ -1370,11 +1370,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_22f8817c61e3d3ba).
 
-- [`document\binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L2025)
+- [`document\binary\cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1661)
 
   Reads a map from the backend
 
-  **Call shape [`cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L2025):**
+  **Call shape [`cmp_read_map`](../../docs/core_catalog/bindings/document.lm2#L1661):**
 
   ```lm2
   document\binary\cmp\cmp_read_map(input_ctx input_size)
@@ -1386,11 +1386,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2240241f04c0eaf3).
 
-- [`document\binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6083)
+- [`document\binary\mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6411)
 
   Reads the start of an array, returning its element count.
 
-  **Call shape [`mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6083):**
+  **Call shape [`mpack_expect_array`](../../docs/core_catalog/bindings/document.lm2#L6411):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array(input_reader)
@@ -1402,9 +1402,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9f6760b4349cb649).
 
-- [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4882)
+- [`document\binary\mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4366)
 
-  **Call shape [`mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4882):**
+  **Call shape [`mpack_expect_array_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4366):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
@@ -1416,11 +1416,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7ef73a778685a783).
 
-- [`document\binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4170)
+- [`document\binary\mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4419)
 
   Reads the start of an array of the exact size given.
 
-  **Call shape [`mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4170):**
+  **Call shape [`mpack_expect_array_match`](../../docs/core_catalog/bindings/document.lm2#L4419):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_match(input_reader input_count)
@@ -1432,11 +1432,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d2dfe3f11d0f4cc4).
 
-- [`document\binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4204)
+- [`document\binary\mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4453)
 
   Reads the start of an array with a number of elements at most `max_count`, returning its element count.
 
-  **Call shape [`mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4204):**
+  **Call shape [`mpack_expect_array_max`](../../docs/core_catalog/bindings/document.lm2#L4453):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
@@ -1448,14 +1448,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6da1293e72cb83a7).
 
-- [`document\binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4297)
+- [`document\binary\mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4509)
 
   Reads a nil node or the start of an array with a number of elements at most max_count, returning whether an array was read and placing its number of key/value pairs in count.
 
   **Result:** `true` if an array was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4297):**
+  **Call shape [`mpack_expect_array_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4509):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
@@ -1467,14 +1467,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fb47e23f4183e06d).
 
-- [`document\binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4555)
+- [`document\binary\mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4183)
 
   Reads a nil node or the start of an array, returning whether an array was read and placing its number of elements in count.
 
   **Result:** `true` if an array was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4555):**
+  **Call shape [`mpack_expect_array_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4183):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
@@ -1486,11 +1486,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1e82a50ef8dea3e4).
 
-- [`document\binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4258)
+- [`document\binary\mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4534)
 
   Reads the start of an array with a number of elements in the given range, returning its element count.
 
-  **Call shape [`mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4258):**
+  **Call shape [`mpack_expect_array_range`](../../docs/core_catalog/bindings/document.lm2#L4534):**
 
   ```lm2
   document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
@@ -1512,11 +1512,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uConvertTypes`, `uTagRequirement`, `min_value`, `max_value` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `dest` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10003)
+- [`document\binary\QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10910)
 
   Decode the next item as a big float.
 
-  **Call shape [`QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10003):**
+  **Call shape [`QCBORDecode_GetBigFloat`](../../docs/core_catalog/bindings/document.lm2#L10910):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -1528,11 +1528,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c235b44fb7f0aa02).
 
-- [`document\binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L9713)
+- [`document\binary\QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L10620)
 
   Decode the next item as a big float with a big number mantissa.
 
-  **Call shape [`QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L9713):**
+  **Call shape [`QCBORDecode_GetBigFloatBig`](../../docs/core_catalog/bindings/document.lm2#L10620):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -1544,11 +1544,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_649f8d0f0917d253).
 
-- [`document\binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L9939)
+- [`document\binary\QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L10846)
 
   Decode the next item as a big number.
 
-  **Call shape [`QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L9939):**
+  **Call shape [`QCBORDecode_GetBignum`](../../docs/core_catalog/bindings/document.lm2#L10846):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
@@ -1560,11 +1560,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3aed8a430d485ca3).
 
-- [`document\binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10250)
+- [`document\binary\QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10409)
 
   Decode the next item as a Boolean.
 
-  **Call shape [`QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10250):**
+  **Call shape [`QCBORDecode_GetBool`](../../docs/core_catalog/bindings/document.lm2#L10409):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
@@ -1576,11 +1576,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_27686f8d5cf74f40).
 
-- [`document\binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10019)
+- [`document\binary\QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10926)
 
   Decode the next item as a decimal fraction.
 
-  **Call shape [`QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10019):**
+  **Call shape [`QCBORDecode_GetDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L10926):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -1592,11 +1592,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1cd7f8e99f6b4afb).
 
-- [`document\binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L9737)
+- [`document\binary\QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L10644)
 
   Decode the next item as a decimal fraction with a big number mantissa.
 
-  **Call shape [`QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L9737):**
+  **Call shape [`QCBORDecode_GetDecimalFractionBig`](../../docs/core_catalog/bindings/document.lm2#L10644):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -1608,11 +1608,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_674286e72af02209).
 
-- [`document\binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10305)
+- [`document\binary\QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10381)
 
   Decode next item into a double floating-point value.
 
-  **Call shape [`QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10305):**
+  **Call shape [`QCBORDecode_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L10381):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
@@ -1624,11 +1624,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e27c798bae766011).
 
-- [`document\binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9651)
+- [`document\binary\QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10473)
 
   Decode next item into a double floating-point with basic conversion.
 
-  **Call shape [`QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9651):**
+  **Call shape [`QCBORDecode_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10473):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
@@ -1640,11 +1640,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2722a07809cd7d6a).
 
-- [`document\binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9661)
+- [`document\binary\QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10483)
 
   Decode next item as a double floating-point value with conversion.
 
-  **Call shape [`QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9661):**
+  **Call shape [`QCBORDecode_GetDoubleConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10483):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
@@ -1656,11 +1656,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_fbc597a058dd8249).
 
-- [`document\binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10264)
+- [`document\binary\QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10395)
 
   Decode next item into a signed 64-bit integer.
 
-  **Call shape [`QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10264):**
+  **Call shape [`QCBORDecode_GetInt64`](../../docs/core_catalog/bindings/document.lm2#L10395):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
@@ -1672,11 +1672,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9d8eceb67b66215c).
 
-- [`document\binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9565)
+- [`document\binary\QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10513)
 
   Decode next item into a signed 64-bit integer with basic conversions.
 
-  **Call shape [`QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9565):**
+  **Call shape [`QCBORDecode_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10513):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
@@ -1688,11 +1688,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_970e70b4591166b4).
 
-- [`document\binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9576)
+- [`document\binary\QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10524)
 
   Decode next item into a signed 64-bit integer with conversions.
 
-  **Call shape [`QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9576):**
+  **Call shape [`QCBORDecode_GetInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10524):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
@@ -1704,11 +1704,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ff1b8edb11b428be).
 
-- [`document\binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10277)
+- [`document\binary\QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10443)
 
   Decode next item into an unsigned 64-bit integer.
 
-  **Call shape [`QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10277):**
+  **Call shape [`QCBORDecode_GetUInt64`](../../docs/core_catalog/bindings/document.lm2#L10443):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
@@ -1720,11 +1720,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51538dae0c49d0db).
 
-- [`document\binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9609)
+- [`document\binary\QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10557)
 
   Decode next item as an unsigned 64-bit integer with basic conversions.
 
-  **Call shape [`QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9609):**
+  **Call shape [`QCBORDecode_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10557):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
@@ -1736,11 +1736,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_801c46144f508163).
 
-- [`document\binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9620)
+- [`document\binary\QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10568)
 
   Decode next item into an unsigned 64-bit integer with conversions
 
-  **Call shape [`QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L9620):**
+  **Call shape [`QCBORDecode_GetUInt64ConvertAll`](../../docs/core_catalog/bindings/document.lm2#L10568):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
@@ -1752,11 +1752,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ec2820adcacffe4e).
 
-- [`document\binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9677)
+- [`document\binary\QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10499)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L9677):**
+  **Call shape [`QCBORDecode_Private_GetDoubleConvert`](../../docs/core_catalog/bindings/document.lm2#L10499):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
@@ -1768,11 +1768,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5664cafa407a243a).
 
-- [`document\binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9592)
+- [`document\binary\QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10540)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9592):**
+  **Call shape [`QCBORDecode_Private_GetInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10540):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
@@ -1784,11 +1784,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0522e8e7ca85bde7).
 
-- [`document\binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9636)
+- [`document\binary\QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10584)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L9636):**
+  **Call shape [`QCBORDecode_Private_GetUInt64Convert`](../../docs/core_catalog/bindings/document.lm2#L10584):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
@@ -1800,9 +1800,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ae754ec887b38f9d).
 
-- [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8188)
+- [`document\binary\QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8836)
 
-  **Call shape [`QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8188):**
+  **Call shape [`QCBOR_Int64ToInt16`](../../docs/core_catalog/bindings/document.lm2#L8836):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
@@ -1814,7 +1814,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_184149f1790c3fd9).
 
-- [`document\binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L8203)
+- [`document\binary\QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L8851)
 
   Convert int64_t to smaller integers safely.
 
@@ -1823,7 +1823,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   When decoding an integer, the CBOR decoder will return the value as
   an int64_t unless the integer is in the range of `INT64_MAX` and
 
-  **Call shape [`QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L8203):**
+  **Call shape [`QCBOR_Int64ToInt32`](../../docs/core_catalog/bindings/document.lm2#L8851):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
@@ -1835,9 +1835,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_546e7d5689646c22).
 
-- [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8215)
+- [`document\binary\QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8863)
 
-  **Call shape [`QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8215):**
+  **Call shape [`QCBOR_Int64ToInt8`](../../docs/core_catalog/bindings/document.lm2#L8863):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
@@ -1849,11 +1849,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_845ac6e0e0f25127).
 
-- [`document\binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L8228)
+- [`document\binary\QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L8876)
 
   https://github.com/laurencelundblade/QCBOR/pull/243 For backwards compatibility
 
-  **Call shape [`QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L8228):**
+  **Call shape [`QCBOR_Int64ToUInt16`](../../docs/core_catalog/bindings/document.lm2#L8876):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
@@ -1865,9 +1865,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_234fe67188b9f63a).
 
-- [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8240)
+- [`document\binary\QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8888)
 
-  **Call shape [`QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8240):**
+  **Call shape [`QCBOR_Int64ToUInt32`](../../docs/core_catalog/bindings/document.lm2#L8888):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
@@ -1879,9 +1879,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_52eb45f95e93d967).
 
-- [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8252)
+- [`document\binary\QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8900)
 
-  **Call shape [`QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8252):**
+  **Call shape [`QCBOR_Int64ToUInt64`](../../docs/core_catalog/bindings/document.lm2#L8900):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
@@ -1893,9 +1893,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ba828d1b854b3473).
 
-- [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8264)
+- [`document\binary\QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8912)
 
-  **Call shape [`QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8264):**
+  **Call shape [`QCBOR_Int64ToUInt8`](../../docs/core_catalog/bindings/document.lm2#L8912):**
 
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
@@ -1907,7 +1907,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1fc93f5293e1d3a1).
 
-- [`document\binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L13464)
+- [`document\binary\UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14046)
 
   Get a double out of the input buffer.
 
@@ -1918,7 +1918,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape [`UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L13464):**
+  **Call shape [`UsefulInputBuf_GetDouble`](../../docs/core_catalog/bindings/document.lm2#L14046):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
@@ -1930,7 +1930,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_504386a0c9c591cd).
 
-- [`document\binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L13476)
+- [`document\binary\UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14058)
 
   Get a float out of the input buffer.
 
@@ -1941,7 +1941,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape [`UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L13476):**
+  **Call shape [`UsefulInputBuf_GetFloat`](../../docs/core_catalog/bindings/document.lm2#L14058):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
@@ -1953,7 +1953,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1317c3095427c1ab).
 
-- [`document\binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L13412)
+- [`document\binary\UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14114)
 
   Get a `uint16_t` out of the input buffer.
 
@@ -1964,7 +1964,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape [`UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L13412):**
+  **Call shape [`UsefulInputBuf_GetUint16`](../../docs/core_catalog/bindings/document.lm2#L14114):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
@@ -1976,7 +1976,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_eb0e3dc508d72e21).
 
-- [`document\binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L13424)
+- [`document\binary\UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14126)
 
   Get a `uint32_t` out of the input buffer.
 
@@ -1987,7 +1987,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape [`UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L13424):**
+  **Call shape [`UsefulInputBuf_GetUint32`](../../docs/core_catalog/bindings/document.lm2#L14126):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
@@ -1999,7 +1999,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d9ba3a0ce6356a5c).
 
-- [`document\binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L13436)
+- [`document\binary\UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14138)
 
   Get a `uint64_t` out of the input buffer.
 
@@ -2010,7 +2010,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   The input bytes are interpreted in network order (big endian).
 
-  **Call shape [`UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L13436):**
+  **Call shape [`UsefulInputBuf_GetUint64`](../../docs/core_catalog/bindings/document.lm2#L14138):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
@@ -2022,9 +2022,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2df488b78cacc601).
 
-- [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L14799)
+- [`document\binary\cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L15831)
 
-  **Call shape [`cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L14799):**
+  **Call shape [`cbor_value_get_boolean`](../../docs/core_catalog/bindings/document.lm2#L15831):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
@@ -2036,9 +2036,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_a607f29694608a30).
 
-- [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L14862)
+- [`document\binary\cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L15755)
 
-  **Call shape [`cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L14862):**
+  **Call shape [`cbor_value_get_double`](../../docs/core_catalog/bindings/document.lm2#L15755):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_double(input_value input_result)
@@ -2050,9 +2050,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f4720e281781dbf1).
 
-- [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L14890)
+- [`document\binary\cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L15767)
 
-  **Call shape [`cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L14890):**
+  **Call shape [`cbor_value_get_float`](../../docs/core_catalog/bindings/document.lm2#L15767):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_float(input_value input_result)
@@ -2064,9 +2064,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b567ed393663c1b9).
 
-- [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L14712)
+- [`document\binary\cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L15700)
 
-  **Call shape [`cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L14712):**
+  **Call shape [`cbor_value_get_half_float`](../../docs/core_catalog/bindings/document.lm2#L15700):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
@@ -2078,11 +2078,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_92141182197db987).
 
-- [`document\binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L14900)
+- [`document\binary\cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L15777)
 
   Retrieves the CBOR half-precision floating point (16-bit) value that \a value points to, converts it to the float and store it in `result.` If the iterator `value` does not point to a half-precision floating point value, the behavior is undefined, so checking with \ref cbor_value_get_type or with `cbor_value_is_half_float` is recommended.
 
-  **Call shape [`cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L14900):**
+  **Call shape [`cbor_value_get_half_float_as_float`](../../docs/core_catalog/bindings/document.lm2#L15777):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
@@ -2094,9 +2094,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_05129816d65d6dbc).
 
-- [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L14912)
+- [`document\binary\cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L15789)
 
-  **Call shape [`cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L14912):**
+  **Call shape [`cbor_value_get_int`](../../docs/core_catalog/bindings/document.lm2#L15789):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_int(input_value input_result)
@@ -2108,9 +2108,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0b05eaa3e1907afb).
 
-- [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L14811)
+- [`document\binary\cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L15810)
 
-  **Call shape [`cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L14811):**
+  **Call shape [`cbor_value_get_int64`](../../docs/core_catalog/bindings/document.lm2#L15810):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
@@ -2122,11 +2122,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2094ede705034a7d).
 
-- [`document\binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L14820)
+- [`document\binary\cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L15819)
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
-  **Call shape [`cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L14820):**
+  **Call shape [`cbor_value_get_int64_checked`](../../docs/core_catalog/bindings/document.lm2#L15819):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
@@ -2138,11 +2138,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_0a8987391e21c175).
 
-- [`document\binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L14921)
+- [`document\binary\cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L15798)
 
   Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
-  **Call shape [`cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L14921):**
+  **Call shape [`cbor_value_get_int_checked`](../../docs/core_catalog/bindings/document.lm2#L15798):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
@@ -2154,9 +2154,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_15184935148ab459).
 
-- [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L14832)
+- [`document\binary\cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L15919)
 
-  **Call shape [`cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L14832):**
+  **Call shape [`cbor_value_get_raw_integer`](../../docs/core_catalog/bindings/document.lm2#L15919):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
@@ -2168,9 +2168,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_70abbdab3e416886).
 
-- [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L14838)
+- [`document\binary\cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L15925)
 
-  **Call shape [`cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L14838):**
+  **Call shape [`cbor_value_get_uint64`](../../docs/core_catalog/bindings/document.lm2#L15925):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
@@ -2182,11 +2182,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_466b0b88fb304026).
 
-- [`document\binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1630)
+- [`document\binary\cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1597)
 
   Reads a boolean from the backend
 
-  **Call shape [`cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1630):**
+  **Call shape [`cmp_read_bool`](../../docs/core_catalog/bindings/document.lm2#L1597):**
 
   ```lm2
   document\binary\cmp\cmp_read_bool(input_ctx input_b)
@@ -2198,11 +2198,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_84d40b2abdd0f6e5).
 
-- [`document\binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L2077)
+- [`document\binary\cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1713)
 
   Reads a boolean as an unsigned char from the backend; this is useful if your application uses a different boolean type.
 
-  **Call shape [`cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L2077):**
+  **Call shape [`cmp_read_bool_as_u8`](../../docs/core_catalog/bindings/document.lm2#L1713):**
 
   ```lm2
   document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
@@ -2214,11 +2214,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_83de7996539440de).
 
-- [`document\binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L2135)
+- [`document\binary\cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1282)
 
   Reads a floating point value (either single or double-precision) from the backend
 
-  **Call shape [`cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L2135):**
+  **Call shape [`cmp_read_decimal`](../../docs/core_catalog/bindings/document.lm2#L1282):**
 
   ```lm2
   document\binary\cmp\cmp_read_decimal(input_ctx input_d)
@@ -2230,9 +2230,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cd203e526f8457d0).
 
-- [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L2141)
+- [`document\binary\cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1288)
 
-  **Call shape [`cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L2141):**
+  **Call shape [`cmp_read_double`](../../docs/core_catalog/bindings/document.lm2#L1288):**
 
   ```lm2
   document\binary\cmp\cmp_read_double(input_ctx input_d)
@@ -2244,9 +2244,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3d74fceccddab0d3).
 
-- [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L2153)
+- [`document\binary\cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1300)
 
-  **Call shape [`cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L2153):**
+  **Call shape [`cmp_read_float`](../../docs/core_catalog/bindings/document.lm2#L1300):**
 
   ```lm2
   document\binary\cmp\cmp_read_float(input_ctx input_f)
@@ -2258,11 +2258,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_91e58b5bb6d7beff).
 
-- [`document\binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1709)
+- [`document\binary\cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1332)
 
   Reads a signed integer that fits inside a signed int
 
-  **Call shape [`cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1709):**
+  **Call shape [`cmp_read_int`](../../docs/core_catalog/bindings/document.lm2#L1332):**
 
   ```lm2
   document\binary\cmp\cmp_read_int(input_ctx input_i)
@@ -2274,11 +2274,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3514fd0c28e1008c).
 
-- [`document\binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1728)
+- [`document\binary\cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1351)
 
   Reads a signed integer
 
-  **Call shape [`cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1728):**
+  **Call shape [`cmp_read_integer`](../../docs/core_catalog/bindings/document.lm2#L1351):**
 
   ```lm2
   document\binary\cmp\cmp_read_integer(input_ctx input_d)
@@ -2290,9 +2290,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_1b54c8c3fd10a8d6).
 
-- [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1689)
+- [`document\binary\cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1312)
 
-  **Call shape [`cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1689):**
+  **Call shape [`cmp_read_s16`](../../docs/core_catalog/bindings/document.lm2#L1312):**
 
   ```lm2
   document\binary\cmp\cmp_read_s16(input_ctx input_s)
@@ -2304,9 +2304,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_27a175e70d4ebdf1).
 
-- [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1715)
+- [`document\binary\cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1338)
 
-  **Call shape [`cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1715):**
+  **Call shape [`cmp_read_s32`](../../docs/core_catalog/bindings/document.lm2#L1338):**
 
   ```lm2
   document\binary\cmp\cmp_read_s32(input_ctx input_i)
@@ -2318,9 +2318,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cbc8f9742152c0c4).
 
-- [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1746)
+- [`document\binary\cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1369)
 
-  **Call shape [`cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1746):**
+  **Call shape [`cmp_read_s64`](../../docs/core_catalog/bindings/document.lm2#L1369):**
 
   ```lm2
   document\binary\cmp\cmp_read_s64(input_ctx input_l)
@@ -2332,9 +2332,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_0d3ffc3d55f93dea).
 
-- [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1771)
+- [`document\binary\cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1394)
 
-  **Call shape [`cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1771):**
+  **Call shape [`cmp_read_s8`](../../docs/core_catalog/bindings/document.lm2#L1394):**
 
   ```lm2
   document\binary\cmp\cmp_read_s8(input_ctx input_c)
@@ -2346,9 +2346,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_0b04e0e93a8b6347).
 
-- [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1973)
+- [`document\binary\cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1609)
 
-  **Call shape [`cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1973):**
+  **Call shape [`cmp_read_u16`](../../docs/core_catalog/bindings/document.lm2#L1609):**
 
   ```lm2
   document\binary\cmp\cmp_read_u16(input_ctx input_s)
@@ -2360,9 +2360,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_1b61211407a14d2e).
 
-- [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1992)
+- [`document\binary\cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1628)
 
-  **Call shape [`cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1992):**
+  **Call shape [`cmp_read_u32`](../../docs/core_catalog/bindings/document.lm2#L1628):**
 
   ```lm2
   document\binary\cmp\cmp_read_u32(input_ctx input_i)
@@ -2374,9 +2374,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_1445d21b573fe3c2).
 
-- [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L2044)
+- [`document\binary\cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1680)
 
-  **Call shape [`cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L2044):**
+  **Call shape [`cmp_read_u64`](../../docs/core_catalog/bindings/document.lm2#L1680):**
 
   ```lm2
   document\binary\cmp\cmp_read_u64(input_ctx input_l)
@@ -2388,9 +2388,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_f8486ef0446b8ffb).
 
-- [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L2094)
+- [`document\binary\cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1730)
 
-  **Call shape [`cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L2094):**
+  **Call shape [`cmp_read_u8`](../../docs/core_catalog/bindings/document.lm2#L1730):**
 
   ```lm2
   document\binary\cmp\cmp_read_u8(input_ctx input_c)
@@ -2402,11 +2402,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_40373d7d56baa04c).
 
-- [`document\binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1999)
+- [`document\binary\cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1635)
 
   Reads an unsigned integer that fits inside an unsigned int
 
-  **Call shape [`cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1999):**
+  **Call shape [`cmp_read_uint`](../../docs/core_catalog/bindings/document.lm2#L1635):**
 
   ```lm2
   document\binary\cmp\cmp_read_uint(input_ctx input_i)
@@ -2418,11 +2418,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c2464ea62f5b12dc).
 
-- [`document\binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2056)
+- [`document\binary\cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1692)
 
   Reads an unsigned integer
 
-  **Call shape [`cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2056):**
+  **Call shape [`cmp_read_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1692):**
 
   ```lm2
   document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
@@ -2434,11 +2434,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2392dc9b597689fa).
 
-- [`document\binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L5964)
+- [`document\binary\mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L6371)
 
   Reads a boolean.
 
-  **Call shape [`mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L5964):**
+  **Call shape [`mpack_expect_bool`](../../docs/core_catalog/bindings/document.lm2#L6371):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bool(input_reader)
@@ -2450,11 +2450,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f7b8a7cc8e78cdb5).
 
-- [`document\binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6150)
+- [`document\binary\mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6227)
 
   Reads a number, returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape [`mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6150):**
+  **Call shape [`mpack_expect_double`](../../docs/core_catalog/bindings/document.lm2#L6227):**
 
   ```lm2
   document\binary\mpack\mpack_expect_double(input_reader)
@@ -2466,11 +2466,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0c1f15de022dd6ca).
 
-- [`document\binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L4390)
+- [`document\binary\mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3615)
 
   Reads a number, ensuring that it falls within the given range and returning the value as a double. The underlying value can be an integer, float or double; the value is converted to a double.
 
-  **Call shape [`mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L4390):**
+  **Call shape [`mpack_expect_double_range`](../../docs/core_catalog/bindings/document.lm2#L3615):**
 
   ```lm2
   document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
@@ -2482,11 +2482,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_014fbbff67a8ec84).
 
-- [`document\binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6157)
+- [`document\binary\mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6234)
 
   Reads a double. The underlying value must be a float or double, not an integer. This ensures no loss of precision can occur.
 
-  **Call shape [`mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6157):**
+  **Call shape [`mpack_expect_double_strict`](../../docs/core_catalog/bindings/document.lm2#L6234):**
 
   ```lm2
   document\binary\mpack\mpack_expect_double_strict(input_reader)
@@ -2498,11 +2498,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3d75b5d0d87914cc).
 
-- [`document\binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6168)
+- [`document\binary\mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6245)
 
   Reads a number, returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape [`mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6168):**
+  **Call shape [`mpack_expect_float`](../../docs/core_catalog/bindings/document.lm2#L6245):**
 
   ```lm2
   document\binary\mpack\mpack_expect_float(input_reader)
@@ -2514,11 +2514,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5c7c5c8dc24cefdd).
 
-- [`document\binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L4406)
+- [`document\binary\mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3631)
 
   Reads a number, ensuring that it falls within the given range and returning the value as a float. The underlying value can be an integer, float or double; the value is converted to a float.
 
-  **Call shape [`mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L4406):**
+  **Call shape [`mpack_expect_float_range`](../../docs/core_catalog/bindings/document.lm2#L3631):**
 
   ```lm2
   document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
@@ -2530,11 +2530,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_037a3434d1c147ad).
 
-- [`document\binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6175)
+- [`document\binary\mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6252)
 
   Reads a float. The underlying value must be a float, not a double or an integer. This ensures no loss of precision can occur.
 
-  **Call shape [`mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6175):**
+  **Call shape [`mpack_expect_float_strict`](../../docs/core_catalog/bindings/document.lm2#L6252):**
 
   ```lm2
   document\binary\mpack\mpack_expect_float_strict(input_reader)
@@ -2556,11 +2556,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `uTagRequirement`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `size`, `data`, `maxsize`, `buf`, `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L9903)
+- [`document\binary\QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10810)
 
   Decode the next item as a UUID.
 
-  **Call shape [`QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L9903):**
+  **Call shape [`QCBORDecode_GetBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L10810):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
@@ -2572,11 +2572,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_87927bc4249dc322).
 
-- [`document\binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10223)
+- [`document\binary\QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10301)
 
   Decode the next item as a byte string
 
-  **Call shape [`QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10223):**
+  **Call shape [`QCBORDecode_GetByteString`](../../docs/core_catalog/bindings/document.lm2#L10301):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
@@ -2588,11 +2588,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cef7cbad33ab23d6).
 
-- [`document\binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L9844)
+- [`document\binary\QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L10751)
 
   Decode the next item as a date string.
 
-  **Call shape [`QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L9844):**
+  **Call shape [`QCBORDecode_GetDateString`](../../docs/core_catalog/bindings/document.lm2#L10751):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
@@ -2604,11 +2604,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_112f698b009792ed).
 
-- [`document\binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L9855)
+- [`document\binary\QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L10762)
 
   Decode the next item as a date-only string.
 
-  **Call shape [`QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L9855):**
+  **Call shape [`QCBORDecode_GetDaysString`](../../docs/core_catalog/bindings/document.lm2#L10762):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
@@ -2620,11 +2620,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1844462dfbdf800a).
 
-- [`document\binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L9980)
+- [`document\binary\QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L10887)
 
   Decode the next item as an epoch date.
 
-  **Call shape [`QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L9980):**
+  **Call shape [`QCBORDecode_GetEpochDate`](../../docs/core_catalog/bindings/document.lm2#L10887):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
@@ -2636,11 +2636,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_40416f53ff21db76).
 
-- [`document\binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L9957)
+- [`document\binary\QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L10864)
 
   Decode the next item as an days-count epoch date.
 
-  **Call shape [`QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L9957):**
+  **Call shape [`QCBORDecode_GetEpochDays`](../../docs/core_catalog/bindings/document.lm2#L10864):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
@@ -2652,11 +2652,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_5fc43eeaea282276).
 
-- [`document\binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L9923)
+- [`document\binary\QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L10830)
 
   Decode the next item as a MIME message.
 
-  **Call shape [`QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L9923):**
+  **Call shape [`QCBORDecode_GetMIMEMessage`](../../docs/core_catalog/bindings/document.lm2#L10830):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -2668,7 +2668,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4b045a9ddc743e7a).
 
-- [`document\binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10035)
+- [`document\binary\QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10113)
 
   Preorder traversal like QCBORDecode_VGetNext() without use of internal error state.
 
@@ -2678,7 +2678,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   doesn't set the internal decoding error and will attempt to decode
   even if the decoder is in the error state.
 
-  **Call shape [`QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10035):**
+  **Call shape [`QCBORDecode_GetNext`](../../docs/core_catalog/bindings/document.lm2#L10113):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
@@ -2690,7 +2690,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b0a224d1ec3e7b28).
 
-- [`document\binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10184)
+- [`document\binary\QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10246)
 
   Deprecated -- Gets the next item including full list of tags for item.
 
@@ -2719,7 +2719,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   QCBOR_ERR_TOO_MANY_TAGS if the array in `pTagList` is too small to
   hold all the tags for the item.
 
-  **Call shape [`QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10184):**
+  **Call shape [`QCBORDecode_GetNextWithTags`](../../docs/core_catalog/bindings/document.lm2#L10246):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
@@ -2731,7 +2731,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cb8e2c52bfe288b2).
 
-- [`document\binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L8980)
+- [`document\binary\QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L10333)
 
   Returns the tag numbers for an item.
 
@@ -2746,7 +2746,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Deep tag nesting is rare so this implementation imposes a limit of
 
-  **Call shape [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L8980):**
+  **Call shape [`QCBORDecode_GetNthTag`](../../docs/core_catalog/bindings/document.lm2#L10333):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
@@ -2758,7 +2758,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d5ae757195ca7bc1).
 
-- [`document\binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L8281)
+- [`document\binary\QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13700)
 
   Returns the tag numbers for last-decoded item.
 
@@ -2772,7 +2772,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   QCBORDecode_PeekNext(), QCBORDecode_VPeekNext() or
   QCBORDecode_VGetNextConsume() but these all return a
 
-  **Call shape [`QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L8281):**
+  **Call shape [`QCBORDecode_GetNthTagOfLast`](../../docs/core_catalog/bindings/document.lm2#L13700):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
@@ -2784,11 +2784,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cc95a573f602c605).
 
-- [`document\binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L13195)
+- [`document\binary\QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L13829)
 
   Decode the next item as a null.
 
-  **Call shape [`QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L13195):**
+  **Call shape [`QCBORDecode_GetNull`](../../docs/core_catalog/bindings/document.lm2#L13829):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
@@ -2800,11 +2800,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_db2cb44ee7e57ee0).
 
-- [`document\binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10292)
+- [`document\binary\QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10458)
 
   Decode the next item as a CBOR simple value.
 
-  **Call shape [`QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10292):**
+  **Call shape [`QCBORDecode_GetSimple`](../../docs/core_catalog/bindings/document.lm2#L10458):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
@@ -2816,11 +2816,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9fda14ebdc9eacf6).
 
-- [`document\binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10236)
+- [`document\binary\QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10314)
 
   Decode the next item as a text string.
 
-  **Call shape [`QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10236):**
+  **Call shape [`QCBORDecode_GetTextString`](../../docs/core_catalog/bindings/document.lm2#L10314):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
@@ -2832,11 +2832,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c752c68d97cb1a7c).
 
-- [`document\binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L9887)
+- [`document\binary\QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L10794)
 
   Decode the next item as a URI.
 
-  **Call shape [`QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L9887):**
+  **Call shape [`QCBORDecode_GetURI`](../../docs/core_catalog/bindings/document.lm2#L10794):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
@@ -2848,11 +2848,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c29ae75e9a8d8d5a).
 
-- [`document\binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L13202)
+- [`document\binary\QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L13836)
 
   Decode the next item as a CBOR "undefined" item.
 
-  **Call shape [`QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L13202):**
+  **Call shape [`QCBORDecode_GetUndefined`](../../docs/core_catalog/bindings/document.lm2#L13836):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
@@ -2864,7 +2864,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7d2eb9efd5c3f890).
 
-- [`document\binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L9002)
+- [`document\binary\QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L10355)
 
   Deprecated -- Determine if a CBOR item is a particular tag.
 
@@ -2885,7 +2885,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   add new tags to the internal list so they can be checked for with
   this function.
 
-  **Call shape [`QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L9002):**
+  **Call shape [`QCBORDecode_IsTagged`](../../docs/core_catalog/bindings/document.lm2#L10355):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
@@ -2897,11 +2897,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_571879618416c0c7).
 
-- [`document\binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10043)
+- [`document\binary\QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10121)
 
   Get the next data item without consuming it without use of internal error state.
 
-  **Call shape [`QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10043):**
+  **Call shape [`QCBORDecode_PeekNext`](../../docs/core_catalog/bindings/document.lm2#L10121):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
@@ -2913,11 +2913,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f87265f93f97a317).
 
-- [`document\binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L8312)
+- [`document\binary\QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13717)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L8312):**
+  **Call shape [`QCBORDecode_Private_GetMIME`](../../docs/core_catalog/bindings/document.lm2#L13717):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
@@ -2929,11 +2929,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_302e9db6f3f24ce6).
 
-- [`document\binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L8366)
+- [`document\binary\QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L8966)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L8366):**
+  **Call shape [`QCBORDecode_Private_GetTaggedString`](../../docs/core_catalog/bindings/document.lm2#L8966):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
@@ -2945,11 +2945,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f0cecab83943d12d).
 
-- [`document\binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L9015)
+- [`document\binary\QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L10368)
 
   Deprecated -- Configure list of caller-selected tags to be recognized.
 
-  **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L9015):**
+  **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../../docs/core_catalog/bindings/document.lm2#L10368):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
@@ -2961,7 +2961,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0167fbf710a5c6d6).
 
-- [`document\binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10054)
+- [`document\binary\QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10132)
 
   Get the next item (integer, byte string, array...) in the preorder traversal of the CBOR tree.
 
@@ -2975,7 +2975,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10054):**
+  **Call shape [`QCBORDecode_VGetNext`](../../docs/core_catalog/bindings/document.lm2#L10132):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
@@ -2987,11 +2987,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_0abfc7e49af93ae4).
 
-- [`document\binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10061)
+- [`document\binary\QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10139)
 
   Get the next item, fully consuming it if it is a map or array.
 
-  **Call shape [`QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10061):**
+  **Call shape [`QCBORDecode_VGetNextConsume`](../../docs/core_catalog/bindings/document.lm2#L10139):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
@@ -3003,11 +3003,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d45699224b6002f6).
 
-- [`document\binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10074)
+- [`document\binary\QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10152)
 
   Get the next data item without consuming it.
 
-  **Call shape [`QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10074):**
+  **Call shape [`QCBORDecode_VPeekNext`](../../docs/core_catalog/bindings/document.lm2#L10152):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
@@ -3019,7 +3019,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_a3fcb4a007d8fc69).
 
-- [`document\binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L13452)
+- [`document\binary\UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14154)
 
   Get a byte out of the input buffer.
 
@@ -3037,7 +3037,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   UsefulInputBuf_GetBytes() returns `NULL` *or the `ptr` from
   UsefulInputBuf_GetUsefulBuf() is `NULL.`
 
-  **Call shape [`UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L13452):**
+  **Call shape [`UsefulInputBuf_GetByte`](../../docs/core_catalog/bindings/document.lm2#L14154):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
@@ -3049,7 +3049,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b5256344326e9b1d).
 
-- [`document\binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L12722)
+- [`document\binary\UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13322)
 
   Get pointer to bytes out of the input buffer.
 
@@ -3063,7 +3063,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   This advances the position cursor by `uNum` bytes.
 
-  **Call shape [`UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L12722):**
+  **Call shape [`UsefulInputBuf_GetBytes`](../../docs/core_catalog/bindings/document.lm2#L13322):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
@@ -3075,13 +3075,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2af1126e5036cbb9).
 
-- [`document\binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L543)
+- [`document\binary\base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L629)
 
   Decode an EBCDIC string to plain text
 
   **Result:** the length of the plain text string
 
-  **Call shape [`apr_base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L543):**
+  **Call shape [`apr_base64_decode_binary`](../../docs/core_catalog/bindings/document.lm2#L629):**
 
   ```lm2
   document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
@@ -3093,9 +3093,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_998d539a33ca6761).
 
-- [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14636)
+- [`document\binary\cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15688)
 
-  **Call shape [`cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14636):**
+  **Call shape [`cbor_value_get_byte_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15688):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
@@ -3107,9 +3107,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_745d8feb8134ec17).
 
-- [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L14479)
+- [`document\binary\cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L16079)
 
-  **Call shape [`cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L14479):**
+  **Call shape [`cbor_value_get_next_byte`](../../docs/core_catalog/bindings/document.lm2#L16079):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_next_byte(input_it)
@@ -3121,9 +3121,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_50ebc140b4cc9e85).
 
-- [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14850)
+- [`document\binary\cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L15937)
 
-  **Call shape [`cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L14850):**
+  **Call shape [`cbor_value_get_simple_type`](../../docs/core_catalog/bindings/document.lm2#L15937):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
@@ -3135,9 +3135,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_b5abf7e95ffd8633).
 
-- [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L14933)
+- [`document\binary\cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L15875)
 
-  **Call shape [`cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L14933):**
+  **Call shape [`cbor_value_get_string_chunk_size`](../../docs/core_catalog/bindings/document.lm2#L15875):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
@@ -3149,9 +3149,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_2346d1c8bc5f4324).
 
-- [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L14965)
+- [`document\binary\cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L15907)
 
-  **Call shape [`cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L14965):**
+  **Call shape [`cbor_value_get_string_length`](../../docs/core_catalog/bindings/document.lm2#L15907):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
@@ -3163,9 +3163,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_c2df0e994bc29db2).
 
-- [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L14772)
+- [`document\binary\cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L15712)
 
-  **Call shape [`cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L14772):**
+  **Call shape [`cbor_value_get_tag`](../../docs/core_catalog/bindings/document.lm2#L15712):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
@@ -3177,9 +3177,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_475fe9fe7f66dbfe).
 
-- [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14685)
+- [`document\binary\cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15639)
 
-  **Call shape [`cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L14685):**
+  **Call shape [`cbor_value_get_text_string_chunk`](../../docs/core_catalog/bindings/document.lm2#L15639):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
@@ -3191,11 +3191,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_7bd60831b10373ad).
 
-- [`document\binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1617)
+- [`document\binary\cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1154)
 
   Reads packed binary data from the backend
 
-  **Call shape [`cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1617):**
+  **Call shape [`cmp_read_bin`](../../docs/core_catalog/bindings/document.lm2#L1154):**
 
   ```lm2
   document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
@@ -3207,11 +3207,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_7220f2a38690864d).
 
-- [`document\binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2018)
+- [`document\binary\cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1654)
 
   Reads the size of packed binary data from the backend
 
-  **Call shape [`cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L2018):**
+  **Call shape [`cmp_read_bin_size`](../../docs/core_catalog/bindings/document.lm2#L1654):**
 
   ```lm2
   document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
@@ -3223,11 +3223,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_84ad69c964891e61).
 
-- [`document\binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1923)
+- [`document\binary\cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1546)
 
   Reads an extended type from the backend
 
-  **Call shape [`cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1923):**
+  **Call shape [`cmp_read_ext`](../../docs/core_catalog/bindings/document.lm2#L1546):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
@@ -3239,9 +3239,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_8a0537806914a32c).
 
-- [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1884)
+- [`document\binary\cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1507)
 
-  **Call shape [`cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1884):**
+  **Call shape [`cmp_read_ext16`](../../docs/core_catalog/bindings/document.lm2#L1507):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
@@ -3253,9 +3253,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2bb7e4a7d205b27a).
 
-- [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1868)
+- [`document\binary\cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1491)
 
-  **Call shape [`cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1868):**
+  **Call shape [`cmp_read_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1491):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
@@ -3267,9 +3267,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_b59c60a9923f76a9).
 
-- [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1931)
+- [`document\binary\cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1554)
 
-  **Call shape [`cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1931):**
+  **Call shape [`cmp_read_ext32`](../../docs/core_catalog/bindings/document.lm2#L1554):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
@@ -3281,9 +3281,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_129ac3d148b97f9c).
 
-- [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1898)
+- [`document\binary\cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1521)
 
-  **Call shape [`cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1898):**
+  **Call shape [`cmp_read_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1521):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
@@ -3295,9 +3295,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3cee855ee91387f2).
 
-- [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1961)
+- [`document\binary\cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1584)
 
-  **Call shape [`cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1961):**
+  **Call shape [`cmp_read_ext8`](../../docs/core_catalog/bindings/document.lm2#L1584):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
@@ -3309,9 +3309,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_60f435cd58d7a79c).
 
-- [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1945)
+- [`document\binary\cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1568)
 
-  **Call shape [`cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1945):**
+  **Call shape [`cmp_read_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1568):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
@@ -3323,11 +3323,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_54b7c40f758854bd).
 
-- [`document\binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1906)
+- [`document\binary\cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1529)
 
   Reads the extended type's marker from the backend
 
-  **Call shape [`cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1906):**
+  **Call shape [`cmp_read_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1529):**
 
   ```lm2
   document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
@@ -3339,9 +3339,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_fef7bf9cb72772a6).
 
-- [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1826)
+- [`document\binary\cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1449)
 
-  **Call shape [`cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1826):**
+  **Call shape [`cmp_read_fixext1`](../../docs/core_catalog/bindings/document.lm2#L1449):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
@@ -3353,9 +3353,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2926223a009f50f0).
 
-- [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1833)
+- [`document\binary\cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1456)
 
-  **Call shape [`cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1833):**
+  **Call shape [`cmp_read_fixext16`](../../docs/core_catalog/bindings/document.lm2#L1456):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
@@ -3367,9 +3367,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_8f2b5e983bb08fc5).
 
-- [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1788)
+- [`document\binary\cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1411)
 
-  **Call shape [`cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1788):**
+  **Call shape [`cmp_read_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L1411):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
@@ -3381,9 +3381,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a90b7bcad1e71f92).
 
-- [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1794)
+- [`document\binary\cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1417)
 
-  **Call shape [`cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1794):**
+  **Call shape [`cmp_read_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L1417):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
@@ -3395,9 +3395,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d079766e66ff1e7e).
 
-- [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1840)
+- [`document\binary\cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1463)
 
-  **Call shape [`cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1840):**
+  **Call shape [`cmp_read_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1463):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
@@ -3409,9 +3409,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_7ba8c85e586a504e).
 
-- [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1800)
+- [`document\binary\cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1423)
 
-  **Call shape [`cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1800):**
+  **Call shape [`cmp_read_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1423):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
@@ -3423,9 +3423,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_849012147dd26c29).
 
-- [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1847)
+- [`document\binary\cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1470)
 
-  **Call shape [`cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1847):**
+  **Call shape [`cmp_read_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1470):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
@@ -3437,9 +3437,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_6b913f724dc83d07).
 
-- [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1806)
+- [`document\binary\cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1429)
 
-  **Call shape [`cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1806):**
+  **Call shape [`cmp_read_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1429):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
@@ -3451,9 +3451,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2e2daa0b1e32d56f).
 
-- [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1854)
+- [`document\binary\cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1477)
 
-  **Call shape [`cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1854):**
+  **Call shape [`cmp_read_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1477):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
@@ -3465,9 +3465,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a53d847888eb325b).
 
-- [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1812)
+- [`document\binary\cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1435)
 
-  **Call shape [`cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1812):**
+  **Call shape [`cmp_read_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1435):**
 
   ```lm2
   document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
@@ -3479,11 +3479,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_2e4ec09e597106dd).
 
-- [`document\binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2180)
+- [`document\binary\cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2184)
 
   "Reads" (more like "skips") a NULL value from the backend
 
-  **Call shape [`cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2180):**
+  **Call shape [`cmp_read_nil`](../../docs/core_catalog/bindings/document.lm2#L2184):**
 
   ```lm2
   document\binary\cmp\cmp_read_nil(input_ctx)
@@ -3495,11 +3495,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3a911def11096667).
 
-- [`document\binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L2122)
+- [`document\binary\cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1169)
 
   Reads a string from the backend; according to the spec, the string's data ought to be encoded using UTF-8,
 
-  **Call shape [`cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L2122):**
+  **Call shape [`cmp_read_str`](../../docs/core_catalog/bindings/document.lm2#L1169):**
 
   ```lm2
   document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
@@ -3511,11 +3511,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_504de11b9f9bc047).
 
-- [`document\binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L2032)
+- [`document\binary\cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1668)
 
   Reads a string's size from the backend
 
-  **Call shape [`cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L2032):**
+  **Call shape [`cmp_read_str_size`](../../docs/core_catalog/bindings/document.lm2#L1668):**
 
   ```lm2
   document\binary\cmp\cmp_read_str_size(input_ctx input_size)
@@ -3527,11 +3527,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_9bb4d90b6f6703fd).
 
-- [`document\binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6227)
+- [`document\binary\mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6489)
 
   mpack_done_bin(mpack_reader_t* reader)
 
-  **Call shape [`mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6227):**
+  **Call shape [`mpack_done_bin`](../../docs/core_catalog/bindings/document.lm2#L6489):**
 
   ```lm2
   document\binary\mpack\mpack_done_bin(input_reader)
@@ -3543,11 +3543,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_76e486aef97526b1).
 
-- [`document\binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6233)
+- [`document\binary\mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6495)
 
   mpack_done_ext(mpack_reader_t* reader)
 
-  **Call shape [`mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6233):**
+  **Call shape [`mpack_done_ext`](../../docs/core_catalog/bindings/document.lm2#L6495):**
 
   ```lm2
   document\binary\mpack\mpack_done_ext(input_reader)
@@ -3559,11 +3559,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d9269ae8662241ac).
 
-- [`document\binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6245)
+- [`document\binary\mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6507)
 
   mpack_done_str(mpack_reader_t* reader)
 
-  **Call shape [`mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6245):**
+  **Call shape [`mpack_done_str`](../../docs/core_catalog/bindings/document.lm2#L6507):**
 
   ```lm2
   document\binary\mpack\mpack_done_str(input_reader)
@@ -3575,11 +3575,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8d5c5547070ece5b).
 
-- [`document\binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6089)
+- [`document\binary\mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6417)
 
   Reads the start of a binary blob, returning its size in bytes.
 
-  **Call shape [`mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6089):**
+  **Call shape [`mpack_expect_bin`](../../docs/core_catalog/bindings/document.lm2#L6417):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin(input_reader)
@@ -3591,11 +3591,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_61ba915b28277fbb).
 
-- [`document\binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4897)
+- [`document\binary\mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4348)
 
   Reads a binary blob with the given total maximum size, allocating storage for it.
 
-  **Call shape [`mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4897):**
+  **Call shape [`mpack_expect_bin_alloc`](../../docs/core_catalog/bindings/document.lm2#L4348):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
@@ -3607,11 +3607,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4bec8d8708d6a29a).
 
-- [`document\binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4615)
+- [`document\binary\mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L3968)
 
   Reads a binary blob into the given buffer, returning its size in bytes.
 
-  **Call shape [`mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L4615):**
+  **Call shape [`mpack_expect_bin_buf`](../../docs/core_catalog/bindings/document.lm2#L3968):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
@@ -3623,11 +3623,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_80f6b11f7740e8a4).
 
-- [`document\binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4235)
+- [`document\binary\mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4484)
 
   Reads the start of a binary blob, raising an error if its length is not at most the given number of bytes.
 
-  **Call shape [`mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4235):**
+  **Call shape [`mpack_expect_bin_max`](../../docs/core_catalog/bindings/document.lm2#L4484):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
@@ -3639,11 +3639,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9df0f8b5a44253a4).
 
-- [`document\binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4177)
+- [`document\binary\mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4426)
 
   Reads the start of a binary blob, raising an error if its length is not exactly the given number of bytes.
 
-  **Call shape [`mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4177):**
+  **Call shape [`mpack_expect_bin_size`](../../docs/core_catalog/bindings/document.lm2#L4426):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
@@ -3655,11 +3655,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cda85440eb3820c2).
 
-- [`document\binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4578)
+- [`document\binary\mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4090)
 
   Reads a binary blob with the exact given size into the given buffer.
 
-  **Call shape [`mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4578):**
+  **Call shape [`mpack_expect_bin_size_buf`](../../docs/core_catalog/bindings/document.lm2#L4090):**
 
   ```lm2
   document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
@@ -3671,11 +3671,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0d3fce4a8d03949e).
 
-- [`document\binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4628)
+- [`document\binary\mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L3981)
 
   Reads a string into the given buffer, ensures it has no null bytes, and adds a null-terminator at the end.
 
-  **Call shape [`mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L4628):**
+  **Call shape [`mpack_expect_cstr`](../../docs/core_catalog/bindings/document.lm2#L3981):**
 
   ```lm2
   document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
@@ -3687,11 +3687,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_091135d7919d9047).
 
-- [`document\binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4827)
+- [`document\binary\mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4296)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it has no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
-  **Call shape [`mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4827):**
+  **Call shape [`mpack_expect_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4296):**
 
   ```lm2
   document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
@@ -3703,11 +3703,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_41830da222113804).
 
-- [`document\binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3935)
+- [`document\binary\mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3495)
 
   Reads a string, ensuring it exactly matches the given null-terminated string.
 
-  **Call shape [`mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3935):**
+  **Call shape [`mpack_expect_cstr_match`](../../docs/core_catalog/bindings/document.lm2#L3495):**
 
   ```lm2
   document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
@@ -3719,11 +3719,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0bd03dc4b30e7eec).
 
-- [`document\binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4475)
+- [`document\binary\mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4103)
 
   Reads the start of an extension blob, returning its size in bytes and placing the type into `type.`
 
-  **Call shape [`mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4475):**
+  **Call shape [`mpack_expect_ext`](../../docs/core_catalog/bindings/document.lm2#L4103):**
 
   ```lm2
   document\binary\mpack\mpack_expect_ext(input_reader input_type)
@@ -3735,11 +3735,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a8726fbcbe222ffa).
 
-- [`document\binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4540)
+- [`document\binary\mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4138)
 
   Reads an extension blob with the given total maximum size, allocating storage for it, and placing the type into `type.`
 
-  **Call shape [`mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4540):**
+  **Call shape [`mpack_expect_ext_alloc`](../../docs/core_catalog/bindings/document.lm2#L4138):**
 
   ```lm2
   document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
@@ -3751,11 +3751,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4361cac24b2e205b).
 
-- [`document\binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4522)
+- [`document\binary\mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4120)
 
   Reads an extension blob into the given buffer, returning its size in bytes and placing the type into `type.`
 
-  **Call shape [`mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4522):**
+  **Call shape [`mpack_expect_ext_buf`](../../docs/core_catalog/bindings/document.lm2#L4120):**
 
   ```lm2
   document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
@@ -3767,11 +3767,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc65c45bc0a16276).
 
-- [`document\binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4505)
+- [`document\binary\mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4168)
 
   Reads the start of an extension blob, raising an error if its length is not at most the given number of bytes and placing the type into `type.`
 
-  **Call shape [`mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4505):**
+  **Call shape [`mpack_expect_ext_max`](../../docs/core_catalog/bindings/document.lm2#L4168):**
 
   ```lm2
   document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
@@ -3783,11 +3783,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_48979184e1fc201f).
 
-- [`document\binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4490)
+- [`document\binary\mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4153)
 
   Reads the start of an extension blob, raising an error if its length is not exactly the given number of bytes and placing the type into `type.`
 
-  **Call shape [`mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4490):**
+  **Call shape [`mpack_expect_ext_size`](../../docs/core_catalog/bindings/document.lm2#L4153):**
 
   ```lm2
   document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
@@ -3809,10 +3809,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.QCBORDecodeContext: pCtx
-        c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546: pItem
-        c.uint32_t: uIndex
-        return: c.uint64_t
+        @document\binary\qcbor\QCBORDecodeContext: pCtx
+        @document\binary\qcbor\const_QCBORItem: pItem
+        uint32_t: uIndex
+        return: uint64_t
         run:
             return: document\binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
 ```
@@ -3833,7 +3833,7 @@ Conditions of this example:
 
 The check expects the native result: `1000`.
 
-[LMX example](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L72)
+[LMX example](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L58) · [LMX test](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2#L73)
 
 Test execution status: `NOT_RUN`.
 
@@ -3847,7 +3847,7 @@ Test execution status: `NOT_RUN`.
 | `max_value`, `min_value`, `uTagRequirement`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13097)
+- [`document\binary\QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13731)
 
   Tell whether cursor is at end of the input.
 
@@ -3858,7 +3858,7 @@ Test execution status: `NOT_RUN`.
   the end of the CBOR input bytes (not the end of an entered array or
   map).
 
-  **Call shape [`QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13097):**
+  **Call shape [`QCBORDecode_EndCheck`](../../docs/core_catalog/bindings/document.lm2#L13731):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
@@ -3870,7 +3870,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_68f759436cc20ed5).
 
-- [`document\binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13116)
+- [`document\binary\QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13750)
 
   Get and reset the decoding error.
 
@@ -3879,7 +3879,7 @@ Test execution status: `NOT_RUN`.
   This returns the same as QCBORDecode_GetError() and also resets the
   error state to `QCBOR_SUCCESS`.
 
-  **Call shape [`QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13116):**
+  **Call shape [`QCBORDecode_GetAndResetError`](../../docs/core_catalog/bindings/document.lm2#L13750):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
@@ -3891,11 +3891,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_437e63fdca1688e8).
 
-- [`document\binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10200)
+- [`document\binary\QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10262)
 
   Get the encoded bytes that make up an array.
 
-  **Call shape [`QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10200):**
+  **Call shape [`QCBORDecode_GetArray`](../../docs/core_catalog/bindings/document.lm2#L10262):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
@@ -3907,11 +3907,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9fd894c50f7b67a4).
 
-- [`document\binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L9785)
+- [`document\binary\QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L10692)
 
   Decode the next item as base64 encoded text.
 
-  **Call shape [`QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L9785):**
+  **Call shape [`QCBORDecode_GetB64`](../../docs/core_catalog/bindings/document.lm2#L10692):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
@@ -3923,11 +3923,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_48275e1d7760fb04).
 
-- [`document\binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L9797)
+- [`document\binary\QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L10704)
 
   Decode the next item as base64URL encoded text.
 
-  **Call shape [`QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L9797):**
+  **Call shape [`QCBORDecode_GetB64URL`](../../docs/core_catalog/bindings/document.lm2#L10704):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
@@ -3939,7 +3939,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8ec51c10b8f23db6).
 
-- [`document\binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13131)
+- [`document\binary\QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13765)
 
   Get the decoding error.
 
@@ -3966,7 +3966,7 @@ Test execution status: `NOT_RUN`.
   QCBORDecode_GetAndResetError() may be called after these data items
   are fetched.
 
-  **Call shape [`QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13131):**
+  **Call shape [`QCBORDecode_GetError`](../../docs/core_catalog/bindings/document.lm2#L13765):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
@@ -3978,11 +3978,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d98dfc818f786412).
 
-- [`document\binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10209)
+- [`document\binary\QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10271)
 
   Get the bytes that make up a map.
 
-  **Call shape [`QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10209):**
+  **Call shape [`QCBORDecode_GetMap`](../../docs/core_catalog/bindings/document.lm2#L10271):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
@@ -3994,11 +3994,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3033a66d80253bbf).
 
-- [`document\binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L9871)
+- [`document\binary\QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L10778)
 
   Decode the next item as a regular expression.
 
-  **Call shape [`QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L9871):**
+  **Call shape [`QCBORDecode_GetRegex`](../../docs/core_catalog/bindings/document.lm2#L10778):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
@@ -4010,11 +4010,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9032818cd0eabe55).
 
-- [`document\binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L8392)
+- [`document\binary\QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L8992)
 
   Initialize the CBOR decoder context.
 
-  **Call shape [`QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L8392):**
+  **Call shape [`QCBORDecode_Init`](../../docs/core_catalog/bindings/document.lm2#L8992):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
@@ -4026,13 +4026,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_65483e9b2ce7864a).
 
-- [`document\binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L7827)
+- [`document\binary\QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L8360)
 
   Whether an error indicates non-well-formed CBOR.
 
   **Result:** `true` if the error code indicates non-well-formed CBOR.
 
-  **Call shape [`QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L7827):**
+  **Call shape [`QCBORDecode_IsNotWellFormedError`](../../docs/core_catalog/bindings/document.lm2#L8360):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
@@ -4044,7 +4044,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f90a71f4dabd3f9b).
 
-- [`document\binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L7840)
+- [`document\binary\QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L8373)
 
   Whether a decoding error is recoverable.
 
@@ -4062,7 +4062,7 @@ Test execution status: `NOT_RUN`.
 
   The unrecoverable errors are a range of the errors in
 
-  **Call shape [`QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L7840):**
+  **Call shape [`QCBORDecode_IsUnrecoverableError`](../../docs/core_catalog/bindings/document.lm2#L8373):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
@@ -4074,11 +4074,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7a39bb14e002db6a).
 
-- [`document\binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L9767)
+- [`document\binary\QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10674)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L9767):**
+  **Call shape [`QCBORDecode_Private_GetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10674):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
@@ -4090,11 +4090,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_56d2907f64f7d6f7).
 
-- [`document\binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10159)
+- [`document\binary\QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10221)
 
   Semi-private funcion used by public inline functions. See qcbor_decode.c
 
-  **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10159):**
+  **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../../docs/core_catalog/bindings/document.lm2#L10221):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
@@ -4106,7 +4106,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8203417f995bc9ca).
 
-- [`document\binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13143)
+- [`document\binary\QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13777)
 
   Retrieve the undecoded input buffer.
 
@@ -4114,7 +4114,7 @@ Test execution status: `NOT_RUN`.
 
   A simple convenience method, should it be useful to get the original input back.
 
-  **Call shape [`QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13143):**
+  **Call shape [`QCBORDecode_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13777):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
@@ -4126,11 +4126,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_76ff5b7be265bff9).
 
-- [`document\binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L13212)
+- [`document\binary\QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L13846)
 
   Reset traversal cursor to start of map, array, byte-string wrapped CBOR or start of input.
 
-  **Call shape [`QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L13212):**
+  **Call shape [`QCBORDecode_Rewind`](../../docs/core_catalog/bindings/document.lm2#L13846):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
@@ -4142,11 +4142,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ccbcbd1666b2789f).
 
-- [`document\binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L8329)
+- [`document\binary\QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L8929)
 
   Manually set error condition, or set user-defined error.
 
-  **Call shape [`QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L8329):**
+  **Call shape [`QCBORDecode_SetError`](../../docs/core_catalog/bindings/document.lm2#L8929):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
@@ -4158,7 +4158,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d11ccf369440d35e).
 
-- [`document\binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L8424)
+- [`document\binary\QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L9024)
 
   Set up the MemPool string allocator for indefinite-length strings.
 
@@ -4199,7 +4199,7 @@ Test execution status: `NOT_RUN`.
   See also QCBORDecode_SetUpAllocator() to set up a custom allocator
   if this one isn't sufficient.
 
-  **Call shape [`QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L8424):**
+  **Call shape [`QCBORDecode_SetMemPool`](../../docs/core_catalog/bindings/document.lm2#L9024):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
@@ -4211,11 +4211,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_d264ed79f438c7c1).
 
-- [`document\binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L8352)
+- [`document\binary\QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L8952)
 
   Sets up a custom string allocator for indefinite-length strings
 
-  **Call shape [`QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L8352):**
+  **Call shape [`QCBORDecode_SetUpAllocator`](../../docs/core_catalog/bindings/document.lm2#L8952):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
@@ -4227,7 +4227,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_825025ca7b5c0f11).
 
-- [`document\binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13157)
+- [`document\binary\QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13791)
 
   Get the current traversal cursort offset in the input CBOR.
 
@@ -4241,7 +4241,7 @@ Test execution status: `NOT_RUN`.
 
   If the decoder is in error state from previous decoding,
 
-  **Call shape [`QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13157):**
+  **Call shape [`QCBORDecode_Tell`](../../docs/core_catalog/bindings/document.lm2#L13791):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
@@ -4253,7 +4253,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_41e3bf8a693424ba).
 
-- [`document\binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13513)
+- [`document\binary\UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14095)
 
   Gets the input buffer length.
 
@@ -4262,7 +4262,7 @@ Test execution status: `NOT_RUN`.
   This returns the length of the input buffer set by
   UsefulInputBuf_Init() or UsefulInputBuf_SetBufferLength().
 
-  **Call shape [`UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13513):**
+  **Call shape [`UsefulInputBuf_GetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L14095):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
@@ -4274,7 +4274,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1c6121a2b0dd5203).
 
-- [`document\binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13494)
+- [`document\binary\UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14076)
 
   Get the error status.
 
@@ -4300,7 +4300,7 @@ Test execution status: `NOT_RUN`.
   In some cases UsefulInputBuf_GetUsefulBuf() or
   UsefulInputBuf_GetBytes() can stand in for this because they return
 
-  **Call shape [`UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13494):**
+  **Call shape [`UsefulInputBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14076):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
@@ -4312,7 +4312,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_2d0dbd661db758ed).
 
-- [`document\binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12707)
+- [`document\binary\UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13307)
 
   Get `UsefulBuf` out of the input buffer.
 
@@ -4322,7 +4322,7 @@ Test execution status: `NOT_RUN`.
   pointer and length for them as a `UsefulBufC`. The length
   returned will always be `uNum.` The position cursor is advanced by
 
-  **Call shape [`UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L12707):**
+  **Call shape [`UsefulInputBuf_GetUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13307):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
@@ -4334,7 +4334,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6e946bb768439007).
 
-- [`document\binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13400)
+- [`document\binary\UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14034)
 
   Retrieve the undecoded input buffer.
 
@@ -4342,7 +4342,7 @@ Test execution status: `NOT_RUN`.
 
   A simple convenience method, should it be useful to get the original input back.
 
-  **Call shape [`UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L13400):**
+  **Call shape [`UsefulInputBuf_RetrieveUndecodedInput`](../../docs/core_catalog/bindings/document.lm2#L14034):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
@@ -4354,7 +4354,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_eaf8b62e34182793).
 
-- [`document\binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L13600)
+- [`document\binary\UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14234)
 
   Returns position of end of data in the `UsefulOutBuf`.
 
@@ -4367,7 +4367,7 @@ Test execution status: `NOT_RUN`.
   Generally, there is no need to call this for most uses of @ref
   UsefulOutBuf.
 
-  **Call shape [`UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L13600):**
+  **Call shape [`UsefulOutBuf_GetEndPosition`](../../docs/core_catalog/bindings/document.lm2#L14234):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
@@ -4379,7 +4379,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3013db0c49bfb591).
 
-- [`document\binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13579)
+- [`document\binary\UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14213)
 
   Returns the current error status.
 
@@ -4396,7 +4396,7 @@ Test execution status: `NOT_RUN`.
   - current position is off end of buffer (probably corrupted or uninitialized)
   - detect corruption / uninitialized by bad magic number
 
-  **Call shape [`UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L13579):**
+  **Call shape [`UsefulOutBuf_GetError`](../../docs/core_catalog/bindings/document.lm2#L14213):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
@@ -4408,7 +4408,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3e8da9021385465d).
 
-- [`document\binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L13538)
+- [`document\binary\UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14172)
 
   Returns pointer and length of the output buffer not yet used.
 
@@ -4432,7 +4432,7 @@ Test execution status: `NOT_RUN`.
   Warning: this bypasses the buffer safety provided by
   UsefulOutBuf!
 
-  **Call shape [`UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L13538):**
+  **Call shape [`UsefulOutBuf_GetOutPlace`](../../docs/core_catalog/bindings/document.lm2#L14172):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
@@ -4444,13 +4444,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_10d674f84e16eeaa).
 
-- [`document\binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L557)
+- [`document\binary\base64_decode`](../../docs/core_catalog/bindings/document.lm2#L583)
 
   Decode a string to plain text
 
   **Result:** the length of the plain text string
 
-  **Call shape [`apr_base64_decode`](../../docs/core_catalog/bindings/document.lm2#L557):**
+  **Call shape [`apr_base64_decode`](../../docs/core_catalog/bindings/document.lm2#L583):**
 
   ```lm2
   document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
@@ -4462,13 +4462,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a9549b41b334e9a4).
 
-- [`document\binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L517)
+- [`document\binary\base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L557)
 
   Determine the maximum buffer length required to decode the plain text string given the encoded string.
 
   **Result:** the maximum required buffer length for the plain text string
 
-  **Call shape [`apr_base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L517):**
+  **Call shape [`apr_base64_decode_len`](../../docs/core_catalog/bindings/document.lm2#L557):**
 
   ```lm2
   document\binary\apr_util\base64_decode_len(input_coded_src)
@@ -4480,9 +4480,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_00006c3595fd9839).
 
-- [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L14981)
+- [`document\binary\cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L15984)
 
-  **Call shape [`cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L14981):**
+  **Call shape [`cbor_parser_init_reader`](../../docs/core_catalog/bindings/document.lm2#L15984):**
 
   ```lm2
   document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
@@ -4494,9 +4494,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f644a2459f438ebc).
 
-- [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L14953)
+- [`document\binary\cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L15895)
 
-  **Call shape [`cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L14953):**
+  **Call shape [`cbor_value_get_array_length`](../../docs/core_catalog/bindings/document.lm2#L15895):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
@@ -4508,9 +4508,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_f3637be11f866796).
 
-- [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L14959)
+- [`document\binary\cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L15901)
 
-  **Call shape [`cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L14959):**
+  **Call shape [`cbor_value_get_map_length`](../../docs/core_catalog/bindings/document.lm2#L15901):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
@@ -4522,9 +4522,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_8136ee58bd80c5ba).
 
-- [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L14488)
+- [`document\binary\cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L16102)
 
-  **Call shape [`cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L14488):**
+  **Call shape [`cbor_value_get_type`](../../docs/core_catalog/bindings/document.lm2#L16102):**
 
   ```lm2
   document\binary\tinycbor\cbor_value_get_type(input_value)
@@ -4536,11 +4536,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_tinycbor.md#method-capi_e5c03f8959c5fb01).
 
-- [`document\binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1759)
+- [`document\binary\cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1382)
 
   Reads a signed integer that fits inside a signed char
 
-  **Call shape [`cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1759):**
+  **Call shape [`cmp_read_char`](../../docs/core_catalog/bindings/document.lm2#L1382):**
 
   ```lm2
   document\binary\cmp\cmp_read_char(input_ctx input_c)
@@ -4552,11 +4552,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_10dc3be6cc15a17a).
 
-- [`document\binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1735)
+- [`document\binary\cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1358)
 
   Reads a signed integer that fits inside a signed long
 
-  **Call shape [`cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1735):**
+  **Call shape [`cmp_read_long`](../../docs/core_catalog/bindings/document.lm2#L1358):**
 
   ```lm2
   document\binary\cmp\cmp_read_long(input_ctx input_d)
@@ -4568,9 +4568,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_66826444ede93677).
 
-- [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1765)
+- [`document\binary\cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1388)
 
-  **Call shape [`cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1765):**
+  **Call shape [`cmp_read_nfix`](../../docs/core_catalog/bindings/document.lm2#L1388):**
 
   ```lm2
   document\binary\cmp\cmp_read_nfix(input_ctx input_c)
@@ -4582,11 +4582,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_8f813f73ae5de48f).
 
-- [`document\binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1643)
+- [`document\binary\cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1182)
 
   Reads an object from the backend
 
-  **Call shape [`cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1643):**
+  **Call shape [`cmp_read_object`](../../docs/core_catalog/bindings/document.lm2#L1182):**
 
   ```lm2
   document\binary\cmp\cmp_read_object(input_ctx input_obj)
@@ -4598,9 +4598,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_a9b0ed096c10b257).
 
-- [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L2088)
+- [`document\binary\cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1724)
 
-  **Call shape [`cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L2088):**
+  **Call shape [`cmp_read_pfix`](../../docs/core_catalog/bindings/document.lm2#L1724):**
 
   ```lm2
   document\binary\cmp\cmp_read_pfix(input_ctx input_c)
@@ -4612,9 +4612,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_cec189b9f883e14b).
 
-- [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1777)
+- [`document\binary\cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1400)
 
-  **Call shape [`cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1777):**
+  **Call shape [`cmp_read_sfix`](../../docs/core_catalog/bindings/document.lm2#L1400):**
 
   ```lm2
   document\binary\cmp\cmp_read_sfix(input_ctx input_c)
@@ -4626,11 +4626,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_9f5da3766fb9eceb).
 
-- [`document\binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1696)
+- [`document\binary\cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1319)
 
   Reads a signed integer that fits inside a signed short
 
-  **Call shape [`cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1696):**
+  **Call shape [`cmp_read_short`](../../docs/core_catalog/bindings/document.lm2#L1319):**
 
   ```lm2
   document\binary\cmp\cmp_read_short(input_ctx input_s)
@@ -4642,11 +4642,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_d523b9e2044b9340).
 
-- [`document\binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L2101)
+- [`document\binary\cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1737)
 
   Reads an unsigned integer that fits inside an unsigned char
 
-  **Call shape [`cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L2101):**
+  **Call shape [`cmp_read_uchar`](../../docs/core_catalog/bindings/document.lm2#L1737):**
 
   ```lm2
   document\binary\cmp\cmp_read_uchar(input_ctx input_c)
@@ -4658,9 +4658,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_92e1efb8f0fc47e9).
 
-- [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L2107)
+- [`document\binary\cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1743)
 
-  **Call shape [`cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L2107):**
+  **Call shape [`cmp_read_ufix`](../../docs/core_catalog/bindings/document.lm2#L1743):**
 
   ```lm2
   document\binary\cmp\cmp_read_ufix(input_ctx input_c)
@@ -4672,11 +4672,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_c857101430b93cef).
 
-- [`document\binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L2063)
+- [`document\binary\cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1699)
 
   Reads an unsigned integer that fits inside an unsigned long
 
-  **Call shape [`cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L2063):**
+  **Call shape [`cmp_read_ulong`](../../docs/core_catalog/bindings/document.lm2#L1699):**
 
   ```lm2
   document\binary\cmp\cmp_read_ulong(input_ctx input_u)
@@ -4688,11 +4688,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_ce937626b4f2408a).
 
-- [`document\binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1980)
+- [`document\binary\cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1616)
 
   Reads an unsigned integer that fits inside an unsigned short
 
-  **Call shape [`cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1980):**
+  **Call shape [`cmp_read_ushort`](../../docs/core_catalog/bindings/document.lm2#L1616):**
 
   ```lm2
   document\binary\cmp\cmp_read_ushort(input_ctx input_s)
@@ -4704,11 +4704,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_cmp.md#method-capi_3565f87b8344c943).
 
-- [`document\binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6215)
+- [`document\binary\mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6477)
 
   Reads and discards the next object. This will read and discard all contained data as well if it is a compound type.
 
-  **Call shape [`mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6215):**
+  **Call shape [`mpack_discard`](../../docs/core_catalog/bindings/document.lm2#L6477):**
 
   ```lm2
   document\binary\mpack\mpack_discard(input_reader)
@@ -4720,11 +4720,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_46747a9af8028c51).
 
-- [`document\binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6221)
+- [`document\binary\mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6483)
 
   Finishes reading an array.
 
-  **Call shape [`mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6221):**
+  **Call shape [`mpack_done_array`](../../docs/core_catalog/bindings/document.lm2#L6483):**
 
   ```lm2
   document\binary\mpack\mpack_done_array(input_reader)
@@ -4736,11 +4736,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b5547c56cca24bd5).
 
-- [`document\binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6239)
+- [`document\binary\mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6501)
 
   mpack_done_map(mpack_reader_t* reader)
 
-  **Call shape [`mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6239):**
+  **Call shape [`mpack_done_map`](../../docs/core_catalog/bindings/document.lm2#L6501):**
 
   ```lm2
   document\binary\mpack\mpack_done_map(input_reader)
@@ -4752,11 +4752,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_aa81a29cab74ad25).
 
-- [`document\binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4130)
+- [`document\binary\mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L3887)
 
   Finishes reading the given type.
 
-  **Call shape [`mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L4130):**
+  **Call shape [`mpack_done_type`](../../docs/core_catalog/bindings/document.lm2#L3887):**
 
   ```lm2
   document\binary\mpack\mpack_done_type(input_reader input_type)
@@ -4768,7 +4768,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_90826e0023519bcc).
 
-- [`document\binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L4015)
+- [`document\binary\mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L3547)
 
   Expects a string matching one of the strings in the given array, returning its array index.
 
@@ -4785,7 +4785,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L4015):**
+  **Call shape [`mpack_expect_enum`](../../docs/core_catalog/bindings/document.lm2#L3547):**
 
   ```lm2
   document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
@@ -4797,7 +4797,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a7aff0bee924c185).
 
-- [`document\binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L4025)
+- [`document\binary\mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3557)
 
   Expects a string matching one of the strings in the given array returning its array index, or `count` if no strings match.
 
@@ -4815,7 +4815,7 @@ Test execution status: `NOT_RUN`.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L4025):**
+  **Call shape [`mpack_expect_enum_optional`](../../docs/core_catalog/bindings/document.lm2#L3557):**
 
   ```lm2
   document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
@@ -4827,11 +4827,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d666452d7ad60b87).
 
-- [`document\binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6251)
+- [`document\binary\mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6513)
 
   Reads a boolean, raising `mpack_error_type` if its value is not `false.`
 
-  **Call shape [`mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6251):**
+  **Call shape [`mpack_expect_false`](../../docs/core_catalog/bindings/document.lm2#L6513):**
 
   ```lm2
   document\binary\mpack\mpack_expect_false(input_reader)
@@ -4843,11 +4843,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1463c23e7fbfb69b).
 
-- [`document\binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L5974)
+- [`document\binary\mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L6272)
 
   Reads a 16-bit signed integer.
 
-  **Call shape [`mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L5974):**
+  **Call shape [`mpack_expect_i16`](../../docs/core_catalog/bindings/document.lm2#L6272):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i16(input_reader)
@@ -4859,11 +4859,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a3a6feee3452cf2c).
 
-- [`document\binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3783)
+- [`document\binary\mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3657)
 
   Reads a 16-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3783):**
+  **Call shape [`mpack_expect_i16_max`](../../docs/core_catalog/bindings/document.lm2#L3657):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
@@ -4875,11 +4875,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_87e689fb634e9887).
 
-- [`document\binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3798)
+- [`document\binary\mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3672)
 
   Reads a 16-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3798):**
+  **Call shape [`mpack_expect_i16_range`](../../docs/core_catalog/bindings/document.lm2#L3672):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
@@ -4891,11 +4891,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6047ed46ee3f45d2).
 
-- [`document\binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L5984)
+- [`document\binary\mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L6282)
 
   Reads a 32-bit signed integer.
 
-  **Call shape [`mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L5984):**
+  **Call shape [`mpack_expect_i32`](../../docs/core_catalog/bindings/document.lm2#L6282):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i32(input_reader)
@@ -4907,11 +4907,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bb4ab89d1895a207).
 
-- [`document\binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3811)
+- [`document\binary\mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3685)
 
   Reads a 32-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3811):**
+  **Call shape [`mpack_expect_i32_max`](../../docs/core_catalog/bindings/document.lm2#L3685):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
@@ -4923,11 +4923,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9d4a18b8308423c7).
 
-- [`document\binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3826)
+- [`document\binary\mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3700)
 
   Reads a 32-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3826):**
+  **Call shape [`mpack_expect_i32_range`](../../docs/core_catalog/bindings/document.lm2#L3700):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
@@ -4939,11 +4939,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_667c1e9bbb335a78).
 
-- [`document\binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L5994)
+- [`document\binary\mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L6292)
 
   Reads a 64-bit signed integer.
 
-  **Call shape [`mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L5994):**
+  **Call shape [`mpack_expect_i64`](../../docs/core_catalog/bindings/document.lm2#L6292):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i64(input_reader)
@@ -4955,11 +4955,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_20876c501cd88a1d).
 
-- [`document\binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3839)
+- [`document\binary\mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3713)
 
   Reads a 64-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3839):**
+  **Call shape [`mpack_expect_i64_max`](../../docs/core_catalog/bindings/document.lm2#L3713):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
@@ -4971,11 +4971,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1570642d089f3d89).
 
-- [`document\binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3865)
+- [`document\binary\mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3739)
 
   Reads a 64-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3865):**
+  **Call shape [`mpack_expect_i64_range`](../../docs/core_catalog/bindings/document.lm2#L3739):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
@@ -4987,11 +4987,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cb257899bf67ab6f).
 
-- [`document\binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6010)
+- [`document\binary\mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6308)
 
   Reads an 8-bit signed integer.
 
-  **Call shape [`mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6010):**
+  **Call shape [`mpack_expect_i8`](../../docs/core_catalog/bindings/document.lm2#L6308):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i8(input_reader)
@@ -5003,11 +5003,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_506a0204980a8777).
 
-- [`document\binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3878)
+- [`document\binary\mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3752)
 
   Reads an 8-bit signed integer, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3878):**
+  **Call shape [`mpack_expect_i8_max`](../../docs/core_catalog/bindings/document.lm2#L3752):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
@@ -5019,11 +5019,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_314b963af18503c1).
 
-- [`document\binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3893)
+- [`document\binary\mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3767)
 
   Reads an 8-bit signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3893):**
+  **Call shape [`mpack_expect_i8_range`](../../docs/core_catalog/bindings/document.lm2#L3767):**
 
   ```lm2
   document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
@@ -5035,7 +5035,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5a3e8af6a0752132).
 
-- [`document\binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13108)
+- [`document\binary\QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13742)
 
   Check that a decode completed successfully.
 
@@ -5051,7 +5051,7 @@ Test execution status: `NOT_RUN`.
   error state, the same one returned by QCBORDecode_GetError().  This
   performs final checks at the end of the decode, and may also return
 
-  **Call shape [`QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13108):**
+  **Call shape [`QCBORDecode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13742):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
@@ -5063,7 +5063,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c46dc32f0a97fc64).
 
-- [`document\binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10326)
+- [`document\binary\QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10430)
 
   Return number of bytes consumed so far.
 
@@ -5085,7 +5085,7 @@ Test execution status: `NOT_RUN`.
   bytes not decoded, but this only works on CBOR sequences when the
   decoding stopped with no open arrays, maps or byte strings.
 
-  **Call shape [`QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10326):**
+  **Call shape [`QCBORDecode_PartialFinish`](../../docs/core_catalog/bindings/document.lm2#L10430):**
 
   ```lm2
   document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)

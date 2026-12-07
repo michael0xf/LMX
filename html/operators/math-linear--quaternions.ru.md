@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L31603) | Компактные операции с векторами, матрицами и кватернионами типа float. |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
-| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L30890) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
+| linmath.h | [Справка](../../docs/core_catalog/bindings/base_linmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L34179) | Компактные операции с векторами, матрицами и кватернионами типа float. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| libfixmatrix | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmatrix.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L33366) | Небольшие матрицы, векторы и кватернионы на значениях libfixmath Q16.16. |
 
 <a id="purpose-quaternions"></a>
 ## Кватернионы
@@ -32,11 +32,11 @@
 | `m`, `M` | Матрица поворота; `m` — вход cglm-преобразования, в linmath `M` бывает назначением `mat4x4_from_quat` или источником `quat_from_mat4x4`. |
 | `dest`, `R` | Место для результата; у `glms_*` соответствующая структура возвращается значением. |
 
-- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24504)
+- [`math\linear\euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22661)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
-  **Форма вызова [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24504):**
+  **Форма вызова [`glm_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22661):**
 
   ```lm2
   math\linear\cglm\euler_xyz_quat(input_angles input_dest)
@@ -48,11 +48,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5cc68970f63f084b).
 
-- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24511)
+- [`math\linear\euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22668)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
-  **Форма вызова [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24511):**
+  **Форма вызова [`glm_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22668):**
 
   ```lm2
   math\linear\cglm\euler_xyz_quat_lh(input_angles input_dest)
@@ -64,11 +64,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_520ad81c885f1789).
 
-- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24518)
+- [`math\linear\euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22675)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
-  **Форма вызова [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24518):**
+  **Форма вызова [`glm_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22675):**
 
   ```lm2
   math\linear\cglm\euler_xyz_quat_rh(input_angles input_dest)
@@ -80,11 +80,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_adcca001cadef739).
 
-- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24525)
+- [`math\linear\euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22682)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
-  **Форма вызова [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24525):**
+  **Форма вызова [`glm_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22682):**
 
   ```lm2
   math\linear\cglm\euler_xzy_quat(input_angles input_dest)
@@ -96,11 +96,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f1ab7b668b0d176).
 
-- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24532)
+- [`math\linear\euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22689)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
-  **Форма вызова [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24532):**
+  **Форма вызова [`glm_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22689):**
 
   ```lm2
   math\linear\cglm\euler_xzy_quat_lh(input_angles input_dest)
@@ -112,11 +112,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a9b8668959b9b276).
 
-- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24539)
+- [`math\linear\euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22696)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
-  **Форма вызова [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24539):**
+  **Форма вызова [`glm_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22696):**
 
   ```lm2
   math\linear\cglm\euler_xzy_quat_rh(input_angles input_dest)
@@ -128,11 +128,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d36b4965920d0bf7).
 
-- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24546)
+- [`math\linear\euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22703)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
-  **Форма вызова [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24546):**
+  **Форма вызова [`glm_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22703):**
 
   ```lm2
   math\linear\cglm\euler_yxz_quat(input_angles input_dest)
@@ -144,11 +144,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4672d5e95e34096a).
 
-- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24553)
+- [`math\linear\euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22710)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
-  **Форма вызова [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24553):**
+  **Форма вызова [`glm_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22710):**
 
   ```lm2
   math\linear\cglm\euler_yxz_quat_lh(input_angles input_dest)
@@ -160,11 +160,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_06be3bccca7a5d6b).
 
-- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24560)
+- [`math\linear\euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22717)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
-  **Форма вызова [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24560):**
+  **Форма вызова [`glm_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22717):**
 
   ```lm2
   math\linear\cglm\euler_yxz_quat_rh(input_angles input_dest)
@@ -176,11 +176,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af7b9c1e496d6036).
 
-- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24567)
+- [`math\linear\euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22724)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
-  **Форма вызова [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24567):**
+  **Форма вызова [`glm_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22724):**
 
   ```lm2
   math\linear\cglm\euler_yzx_quat(input_angles input_dest)
@@ -192,11 +192,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e67f12b7ff3cfdd2).
 
-- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24574)
+- [`math\linear\euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22731)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
-  **Форма вызова [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24574):**
+  **Форма вызова [`glm_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22731):**
 
   ```lm2
   math\linear\cglm\euler_yzx_quat_lh(input_angles input_dest)
@@ -208,11 +208,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_38fefed19067fe81).
 
-- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24581)
+- [`math\linear\euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22738)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
-  **Форма вызова [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24581):**
+  **Форма вызова [`glm_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22738):**
 
   ```lm2
   math\linear\cglm\euler_yzx_quat_rh(input_angles input_dest)
@@ -224,11 +224,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_739f0fb394a05eeb).
 
-- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24588)
+- [`math\linear\euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22745)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
-  **Форма вызова [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24588):**
+  **Форма вызова [`glm_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22745):**
 
   ```lm2
   math\linear\cglm\euler_zxy_quat(input_angles input_dest)
@@ -240,11 +240,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_18534006e19f34d4).
 
-- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24595)
+- [`math\linear\euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22752)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
-  **Форма вызова [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24595):**
+  **Форма вызова [`glm_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22752):**
 
   ```lm2
   math\linear\cglm\euler_zxy_quat_lh(input_angles input_dest)
@@ -256,11 +256,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1b437f6a00f46ba9).
 
-- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24602)
+- [`math\linear\euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22759)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
-  **Форма вызова [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24602):**
+  **Форма вызова [`glm_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22759):**
 
   ```lm2
   math\linear\cglm\euler_zxy_quat_rh(input_angles input_dest)
@@ -272,11 +272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8047b544ff5cc286).
 
-- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24609)
+- [`math\linear\euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22766)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
-  **Форма вызова [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24609):**
+  **Форма вызова [`glm_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22766):**
 
   ```lm2
   math\linear\cglm\euler_zyx_quat(input_angles input_dest)
@@ -288,11 +288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6787b8827efbbb79).
 
-- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24616)
+- [`math\linear\euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22773)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
-  **Форма вызова [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L24616):**
+  **Форма вызова [`glm_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L22773):**
 
   ```lm2
   math\linear\cglm\euler_zyx_quat_lh(input_angles input_dest)
@@ -304,11 +304,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a1ee5aab9f8ca0b).
 
-- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24623)
+- [`math\linear\euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22780)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
-  **Форма вызова [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L24623):**
+  **Форма вызова [`glm_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L22780):**
 
   ```lm2
   math\linear\cglm\euler_zyx_quat_rh(input_angles input_dest)
@@ -320,11 +320,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_58cfa58aca0f2e71).
 
-- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19661)
+- [`math\linear\mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17075)
 
   преобразовать mat3 в кватернион
 
-  **Форма вызова [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19661):**
+  **Форма вызова [`glm_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17075):**
 
   ```lm2
   math\linear\cglm\mat3_quat(input_m input_dest)
@@ -336,11 +336,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2891b2d1dcb18843).
 
-- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21258)
+- [`math\linear\mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L19068)
 
   преобразовать часть вращения mat4 в кватернион
 
-  **Форма вызова [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21258):**
+  **Форма вызова [`glm_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L19068):**
 
   ```lm2
   math\linear\cglm\mat4_quat(input_m input_dest)
@@ -352,11 +352,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_72d92d38732c369a).
 
-- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26191)
+- [`math\linear\quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24508)
 
   преобразовать кватернион в mat3
 
-  **Форма вызова [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26191):**
+  **Форма вызова [`glm_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24508):**
 
   ```lm2
   math\linear\cglm\quat_mat3(input_q input_dest)
@@ -368,11 +368,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_601240f3797aa9c5).
 
-- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26198)
+- [`math\linear\quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24515)
 
   преобразовать кватернион в mat3 (транспонированный)
 
-  **Форма вызова [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26198):**
+  **Форма вызова [`glm_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24515):**
 
   ```lm2
   math\linear\cglm\quat_mat3t(input_q input_dest)
@@ -384,11 +384,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ccaa736cfbe1b031).
 
-- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26222)
+- [`math\linear\quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24539)
 
   преобразовать кватернион в mat4
 
-  **Форма вызова [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26222):**
+  **Форма вызова [`glm_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24539):**
 
   ```lm2
   math\linear\cglm\quat_mat4(input_q input_dest)
@@ -400,11 +400,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_436a9d086d2afb2f).
 
-- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26229)
+- [`math\linear\quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24546)
 
   преобразовать кватернион в mat4 (транспонированный)
 
-  **Форма вызова [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26229):**
+  **Форма вызова [`glm_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24546):**
 
   ```lm2
   math\linear\cglm\quat_mat4t(input_q input_dest)
@@ -416,9 +416,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3c0c42f62f4ec091).
 
-- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24629)
+- [`math\linear\glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22786)
 
-  **Форма вызова [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L24629):**
+  **Форма вызова [`glmc_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L22786):**
 
   ```lm2
   math\linear\cglm\glmc_euler_xyz_quat(input_angles input_dest)
@@ -430,9 +430,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0a4b3c12c8c4aeb7).
 
-- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24635)
+- [`math\linear\glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22792)
 
-  **Форма вызова [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L24635):**
+  **Форма вызова [`glmc_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L22792):**
 
   ```lm2
   math\linear\cglm\glmc_euler_xzy_quat(input_angles input_dest)
@@ -444,9 +444,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_77646948f55772d6).
 
-- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24641)
+- [`math\linear\glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22798)
 
-  **Форма вызова [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L24641):**
+  **Форма вызова [`glmc_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L22798):**
 
   ```lm2
   math\linear\cglm\glmc_euler_yxz_quat(input_angles input_dest)
@@ -458,9 +458,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b84d30bb795f9207).
 
-- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24647)
+- [`math\linear\glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22804)
 
-  **Форма вызова [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L24647):**
+  **Форма вызова [`glmc_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L22804):**
 
   ```lm2
   math\linear\cglm\glmc_euler_yzx_quat(input_angles input_dest)
@@ -472,9 +472,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0c58e0b8b60414ba).
 
-- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24653)
+- [`math\linear\glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22810)
 
-  **Форма вызова [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L24653):**
+  **Форма вызова [`glmc_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L22810):**
 
   ```lm2
   math\linear\cglm\glmc_euler_zxy_quat(input_angles input_dest)
@@ -486,9 +486,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6e623a712fe63a2f).
 
-- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24659)
+- [`math\linear\glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22816)
 
-  **Форма вызова [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L24659):**
+  **Форма вызова [`glmc_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L22816):**
 
   ```lm2
   math\linear\cglm\glmc_euler_zyx_quat(input_angles input_dest)
@@ -500,9 +500,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f14decc153f00689).
 
-- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19654)
+- [`math\linear\glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17068)
 
-  **Форма вызова [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L19654):**
+  **Форма вызова [`glmc_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L17068):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_quat(input_m input_dest)
@@ -514,9 +514,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5f108a5817d1cad5).
 
-- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21251)
+- [`math\linear\glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L19061)
 
-  **Форма вызова [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L21251):**
+  **Форма вызова [`glmc_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L19061):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_quat(input_m input_dest)
@@ -528,9 +528,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4039ebd3b06ff369).
 
-- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26178)
+- [`math\linear\glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24495)
 
-  **Форма вызова [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L26178):**
+  **Форма вызова [`glmc_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L24495):**
 
   ```lm2
   math\linear\cglm\glmc_quat_mat3(input_q input_dest)
@@ -542,9 +542,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5b6c164fef0dcd09).
 
-- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26184)
+- [`math\linear\glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24501)
 
-  **Форма вызова [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L26184):**
+  **Форма вызова [`glmc_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L24501):**
 
   ```lm2
   math\linear\cglm\glmc_quat_mat3t(input_q input_dest)
@@ -556,9 +556,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3b709f5e3f097bf6).
 
-- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26209)
+- [`math\linear\glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24526)
 
-  **Форма вызова [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L26209):**
+  **Форма вызова [`glmc_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L24526):**
 
   ```lm2
   math\linear\cglm\glmc_quat_mat4(input_q input_dest)
@@ -570,9 +570,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1a49a4cee849aafd).
 
-- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26215)
+- [`math\linear\glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24532)
 
-  **Форма вызова [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L26215):**
+  **Форма вызова [`glmc_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L24532):**
 
   ```lm2
   math\linear\cglm\glmc_quat_mat4t(input_q input_dest)
@@ -584,13 +584,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fa48fe179174b278).
 
-- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L13628)
+- [`math\linear\glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27821)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z (поворот, тангаж, рыскание)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L13628):**
+  **Форма вызова [`glms_euler_xyz_quat`](../../docs/core_catalog/bindings/math.lm2#L27821):**
 
   ```lm2
   math\linear\cglm\glms_euler_xyz_quat(input_angles)
@@ -602,11 +602,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ca6d7ea73e0264c2).
 
-- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13634)
+- [`math\linear\glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27827)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z левой рукой (по тангажу, рысканью)
 
-  **Форма вызова [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13634):**
+  **Форма вызова [`glms_euler_xyz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27827):**
 
   ```lm2
   math\linear\cglm\glms_euler_xyz_quat_lh(input_angles)
@@ -618,11 +618,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_60883d9cc5479a0a).
 
-- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13640)
+- [`math\linear\glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27833)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x y z правой рукой (по тангажу, рысканию)
 
-  **Форма вызова [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13640):**
+  **Форма вызова [`glms_euler_xyz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27833):**
 
   ```lm2
   math\linear\cglm\glms_euler_xyz_quat_rh(input_angles)
@@ -634,13 +634,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ecb44a618ae34dc1).
 
-- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L13647)
+- [`math\linear\glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27840)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y (шаг поворота относительно рыскания)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L13647):**
+  **Форма вызова [`glms_euler_xzy_quat`](../../docs/core_catalog/bindings/math.lm2#L27840):**
 
   ```lm2
   math\linear\cglm\glms_euler_xzy_quat(input_angles)
@@ -652,11 +652,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f8dc8dbc9f408a02).
 
-- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13653)
+- [`math\linear\glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27846)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке x z y левой рукой (шаг поворота по рысканью)
 
-  **Форма вызова [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13653):**
+  **Форма вызова [`glms_euler_xzy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27846):**
 
   ```lm2
   math\linear\cglm\glms_euler_xzy_quat_lh(input_angles)
@@ -668,11 +668,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7c398a63d10d1cc8).
 
-- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13659)
+- [`math\linear\glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27852)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке x z y правой рукой (шаг поворота по рысканью)
 
-  **Форма вызова [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13659):**
+  **Форма вызова [`glms_euler_xzy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27852):**
 
   ```lm2
   math\linear\cglm\glms_euler_xzy_quat_rh(input_angles)
@@ -684,13 +684,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ad7544c43f12e498).
 
-- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L13666)
+- [`math\linear\glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27859)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z (тангаж, крен, отклонение от курса)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L13666):**
+  **Форма вызова [`glms_euler_yxz_quat`](../../docs/core_catalog/bindings/math.lm2#L27859):**
 
   ```lm2
   math\linear\cglm\glms_euler_yxz_quat(input_angles)
@@ -702,11 +702,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_40e9b3b86c9700c0).
 
-- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13672)
+- [`math\linear\glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27865)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z левой рукой (тангаж, крен, отклонение от курса)
 
-  **Форма вызова [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13672):**
+  **Форма вызова [`glms_euler_yxz_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27865):**
 
   ```lm2
   math\linear\cglm\glms_euler_yxz_quat_lh(input_angles)
@@ -718,11 +718,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_93b005c80bbb85ca).
 
-- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13678)
+- [`math\linear\glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27871)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y x z правой рукой (тангаж, крен, рыскание)
 
-  **Форма вызова [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13678):**
+  **Форма вызова [`glms_euler_yxz_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27871):**
 
   ```lm2
   math\linear\cglm\glms_euler_yxz_quat_rh(input_angles)
@@ -734,13 +734,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b3f7b5a3c6248f9a).
 
-- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L13685)
+- [`math\linear\glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27878)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x (по тангажу и рысканию)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L13685):**
+  **Форма вызова [`glms_euler_yzx_quat`](../../docs/core_catalog/bindings/math.lm2#L27878):**
 
   ```lm2
   math\linear\cglm\glms_euler_yzx_quat(input_angles)
@@ -752,11 +752,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_424bc2d493483310).
 
-- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13691)
+- [`math\linear\glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27884)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x левой рукой (по тангажу и рысканью)
 
-  **Форма вызова [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13691):**
+  **Форма вызова [`glms_euler_yzx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27884):**
 
   ```lm2
   math\linear\cglm\glms_euler_yzx_quat_lh(input_angles)
@@ -768,11 +768,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_afe7186f3bb8571c).
 
-- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13697)
+- [`math\linear\glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27890)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке y z x правой рукой (по тангажу и рысканью)
 
-  **Форма вызова [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13697):**
+  **Форма вызова [`glms_euler_yzx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27890):**
 
   ```lm2
   math\linear\cglm\glms_euler_yzx_quat_rh(input_angles)
@@ -784,13 +784,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36514bef5cd85b85).
 
-- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L13704)
+- [`math\linear\glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27897)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y (шаг крена по рысканью)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L13704):**
+  **Форма вызова [`glms_euler_zxy_quat`](../../docs/core_catalog/bindings/math.lm2#L27897):**
 
   ```lm2
   math\linear\cglm\glms_euler_zxy_quat(input_angles)
@@ -802,11 +802,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a7d1402db1cdf4cc).
 
-- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13710)
+- [`math\linear\glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27903)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y левой рукой (шаг крена по рысканию)
 
-  **Форма вызова [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13710):**
+  **Форма вызова [`glms_euler_zxy_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27903):**
 
   ```lm2
   math\linear\cglm\glms_euler_zxy_quat_lh(input_angles)
@@ -818,11 +818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2dee99c035fbc914).
 
-- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13716)
+- [`math\linear\glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27909)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z x y правой рукой (шаг крена по рысканию)
 
-  **Форма вызова [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13716):**
+  **Форма вызова [`glms_euler_zxy_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27909):**
 
   ```lm2
   math\linear\cglm\glms_euler_zxy_quat_rh(input_angles)
@@ -834,13 +834,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1014db6f8e011952).
 
-- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L13723)
+- [`math\linear\glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27916)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x (поворот по тангажу по рысканию)
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L13723):**
+  **Форма вызова [`glms_euler_zyx_quat`](../../docs/core_catalog/bindings/math.lm2#L27916):**
 
   ```lm2
   math\linear\cglm\glms_euler_zyx_quat(input_angles)
@@ -852,11 +852,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e764c9a2d837840b).
 
-- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13729)
+- [`math\linear\glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27922)
 
   создает кватернион NEW, используя углы вращения, и выполняет вращения в порядке z y x левой рукой (по тангажу по рысканию)
 
-  **Форма вызова [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L13729):**
+  **Форма вызова [`glms_euler_zyx_quat_lh`](../../docs/core_catalog/bindings/math.lm2#L27922):**
 
   ```lm2
   math\linear\cglm\glms_euler_zyx_quat_lh(input_angles)
@@ -868,11 +868,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_78cc827869811a50).
 
-- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13735)
+- [`math\linear\glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27928)
 
   создает кватернион NEW, используя углы поворота, и выполняет вращения в порядке z y x правой рукой (рыскание по тангажу)
 
-  **Форма вызова [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L13735):**
+  **Форма вызова [`glms_euler_zyx_quat_rh`](../../docs/core_catalog/bindings/math.lm2#L27928):**
 
   ```lm2
   math\linear\cglm\glms_euler_zyx_quat_rh(input_angles)
@@ -884,9 +884,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b048dd313b436db9).
 
-- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L10601)
+- [`math\linear\glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12792)
 
-  **Форма вызова [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L10601):**
+  **Форма вызова [`glms_mat3_quat`](../../docs/core_catalog/bindings/math.lm2#L12792):**
 
   ```lm2
   math\linear\cglm\glms_mat3_quat(input_m)
@@ -894,13 +894,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat3.h:191](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L191)
+  Источник: [mat3.h:191](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L191) · [mat3.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9cec871dbe91a489).
 
-- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L11173)
+- [`math\linear\glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13459)
 
-  **Форма вызова [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L11173):**
+  **Форма вызова [`glms_mat4_quat`](../../docs/core_catalog/bindings/math.lm2#L13459):**
 
   ```lm2
   math\linear\cglm\glms_mat4_quat(input_m)
@@ -908,13 +908,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mat4.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L300)
+  Источник: [mat4.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L300) · [mat4.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_07246ab4ba66c73c).
 
-- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L15597)
+- [`math\linear\glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L30177)
 
-  **Форма вызова [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L15597):**
+  **Форма вызова [`glms_quat_mat3`](../../docs/core_catalog/bindings/math.lm2#L30177):**
 
   ```lm2
   math\linear\cglm\glms_quat_mat3(input_q)
@@ -922,13 +922,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:372](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L372)
+  Источник: [quat.h:372](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L372) · [quat.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_63c2794ec8edc8cd).
 
-- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L15602)
+- [`math\linear\glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L30183)
 
-  **Форма вызова [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L15602):**
+  **Форма вызова [`glms_quat_mat3t`](../../docs/core_catalog/bindings/math.lm2#L30183):**
 
   ```lm2
   math\linear\cglm\glms_quat_mat3t(input_q)
@@ -936,13 +936,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L386)
+  Источник: [quat.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L386) · [quat.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_260c2f6f033f02c3).
 
-- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L15611)
+- [`math\linear\glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L30192)
 
-  **Форма вызова [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L15611):**
+  **Форма вызова [`glms_quat_mat4`](../../docs/core_catalog/bindings/math.lm2#L30192):**
 
   ```lm2
   math\linear\cglm\glms_quat_mat4(input_q)
@@ -950,13 +950,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:344](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L344)
+  Источник: [quat.h:344](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L344) · [quat.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_967c49506bfe9f00).
 
-- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L15616)
+- [`math\linear\glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L30198)
 
-  **Форма вызова [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L15616):**
+  **Форма вызова [`glms_quat_mat4t`](../../docs/core_catalog/bindings/math.lm2#L30198):**
 
   ```lm2
   math\linear\cglm\glms_quat_mat4t(input_q)
@@ -964,13 +964,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:358](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L358)
+  Источник: [quat.h:358](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L358) · [quat.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L353)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f44acaa118584523).
 
-- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L31862)
+- [`math\linear\mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L34464)
 
-  **Форма вызова [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L31862):**
+  **Форма вызова [`mat4x4_from_quat`](../../docs/core_catalog/bindings/math.lm2#L34464):**
 
   ```lm2
   math\linear\linmath\mat4x4_from_quat(input_M input_q)
@@ -982,9 +982,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_7548bf46b7a529f0).
 
-- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L31759)
+- [`math\linear\mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L34436)
 
-  **Форма вызова [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L31759):**
+  **Форма вызова [`mat4x4o_mul_quat`](../../docs/core_catalog/bindings/math.lm2#L34436):**
 
   ```lm2
   math\linear\linmath\mat4x4o_mul_quat(input_R input_M input_q)
@@ -996,11 +996,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_eb29e7bbed411826).
 
-- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L31223)
+- [`math\linear\qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33700)
 
   Единичный кватернион к матрице вращения
 
-  **Форма вызова [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L31223):**
+  **Форма вызова [`qf16_to_matrix`](../../docs/core_catalog/bindings/math.lm2#L33700):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
@@ -1012,9 +1012,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_e895db2fac699dbc).
 
-- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L31979)
+- [`math\linear\quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34516)
 
-  **Форма вызова [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L31979):**
+  **Форма вызова [`quat_from_mat4x4`](../../docs/core_catalog/bindings/math.lm2#L34516):**
 
   ```lm2
   math\linear\linmath\quat_from_mat4x4(input_q input_M)
@@ -1036,11 +1036,11 @@
 | `angle`, `axis`, `x`, `y`, `z` | Ось задаётся вектором либо тремя компонентами; угол поворота — в радианах. |
 | `s`, `power`, `weight` | Множитель, показатель степени либо вес усреднения; в `qf16_*` эти значения также имеют формат Q16.16. |
 
-- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L26446)
+- [`math\linear\quat`](../../docs/core_catalog/bindings/math.lm2#L24437)
 
   создает кватернион NEW с отдельными компонентами оси
 
-  **Форма вызова [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L26446):**
+  **Форма вызова [`glm_quat`](../../docs/core_catalog/bindings/math.lm2#L24437):**
 
   ```lm2
   math\linear\cglm\quat(input_q input_angle input_x input_y input_z)
@@ -1052,11 +1052,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e1c4aa760e8e4f41).
 
-- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L15371)
+- [`math\linear\quat_add`](../../docs/core_catalog/bindings/math.lm2#L29912)
 
   добавить (покомпонентно) два кватерниона и сохранить результат в dest
 
-  **Форма вызова [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15371):**
+  **Форма вызова [`glm_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29912):**
 
   ```lm2
   math\linear\cglm\quat_add(input_p input_q input_dest)
@@ -1068,11 +1068,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ca160fc41977cfbe).
 
-- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15440)
+- [`math\linear\quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29981)
 
   сопряженный кватернион
 
-  **Форма вызова [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15440):**
+  **Форма вызова [`glm_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29981):**
 
   ```lm2
   math\linear\cglm\quat_conjugate(input_q input_dest)
@@ -1084,11 +1084,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9a5014f58a3d44c6).
 
-- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15405)
+- [`math\linear\quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29946)
 
   скалярное произведение двух кватернионов
 
-  **Форма вызова [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15405):**
+  **Форма вызова [`glm_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29946):**
 
   ```lm2
   math\linear\cglm\quat_dot(input_p input_q)
@@ -1100,11 +1100,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0fb1c52a043878ce).
 
-- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26266)
+- [`math\linear\quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24601)
 
   возвращает мнимую часть кватерниона
 
-  **Форма вызова [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26266):**
+  **Форма вызова [`glm_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24601):**
 
   ```lm2
   math\linear\cglm\quat_imag(input_q input_dest)
@@ -1116,11 +1116,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e85f0f0528cfc895).
 
-- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15497)
+- [`math\linear\quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30038)
 
   возвращает длину мнимой части кватерниона
 
-  **Форма вызова [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15497):**
+  **Форма вызова [`glm_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30038):**
 
   ```lm2
   math\linear\cglm\quat_imaglen(input_q)
@@ -1132,11 +1132,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d746cf5d218f0b88).
 
-- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26273)
+- [`math\linear\quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24608)
 
   возвращает нормализованную мнимую часть кватерниона
 
-  **Форма вызова [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26273):**
+  **Форма вызова [`glm_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24608):**
 
   ```lm2
   math\linear\cglm\quat_imagn(input_q input_dest)
@@ -1148,11 +1148,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d98c24d7919ef645).
 
-- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15454)
+- [`math\linear\quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29995)
 
   обратный ненулевому кватерниону
 
-  **Форма вызова [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15454):**
+  **Форма вызова [`glm_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29995):**
 
   ```lm2
   math\linear\cglm\quat_inv(input_q input_dest)
@@ -1164,11 +1164,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_36b1028e2bc2d4d3).
 
-- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15379)
+- [`math\linear\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29920)
 
   умножает два кватерниона и сохраняет результат в dest, это также называется произведением Гамильтона
 
-  **Форма вызова [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15379):**
+  **Форма вызова [`glm_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29920):**
 
   ```lm2
   math\linear\cglm\quat_mul(input_p input_q input_dest)
@@ -1180,11 +1180,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f32378c5153e06ba).
 
-- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15503)
+- [`math\linear\quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30044)
 
   возвращает норму (величину) кватерниона
 
-  **Форма вызова [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15503):**
+  **Форма вызова [`glm_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30044):**
 
   ```lm2
   math\linear\cglm\quat_norm(input_q)
@@ -1196,11 +1196,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9f429ccdb72066dd).
 
-- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15534)
+- [`math\linear\quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30075)
 
   Макросы: GLM_QUAT_IDENTITY_INIT GLM_QUAT_IDENTITY
 
-  **Форма вызова [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15534):**
+  **Форма вызова [`glm_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30075):**
 
   ```lm2
   math\linear\cglm\quat_normalize(input_q)
@@ -1212,11 +1212,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2bcd857a0f165e19).
 
-- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15461)
+- [`math\linear\quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L30002)
 
   нормализовать кватернион и сохранить результат в dest
 
-  **Форма вызова [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15461):**
+  **Форма вызова [`glm_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L30002):**
 
   ```lm2
   math\linear\cglm\quat_normalize_to(input_q input_dest)
@@ -1228,11 +1228,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e398760657ccb109).
 
-- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L15509)
+- [`math\linear\quat_real`](../../docs/core_catalog/bindings/math.lm2#L30050)
 
   возвращает действительную часть кватерниона
 
-  **Форма вызова [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L15509):**
+  **Форма вызова [`glm_quat_real`](../../docs/core_catalog/bindings/math.lm2#L30050):**
 
   ```lm2
   math\linear\cglm\quat_real(input_q)
@@ -1244,11 +1244,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_79dc5992ac0e3ac6).
 
-- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15387)
+- [`math\linear\quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29928)
 
   вычесть (покомпонентно) два кватерниона и сохранить результат в dest
 
-  **Форма вызова [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15387):**
+  **Форма вызова [`glm_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29928):**
 
   ```lm2
   math\linear\cglm\quat_sub(input_p input_q input_dest)
@@ -1260,11 +1260,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a0ab32a4e8c54fe8).
 
-- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L26419)
+- [`math\linear\quatv`](../../docs/core_catalog/bindings/math.lm2#L24484)
 
   создает кватернион NEW с вектором оси
 
-  **Форма вызова [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L26419):**
+  **Форма вызова [`glm_quatv`](../../docs/core_catalog/bindings/math.lm2#L24484):**
 
   ```lm2
   math\linear\cglm\quatv(input_q input_angle input_axis)
@@ -1276,9 +1276,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ca60dc0dc2b0f5f).
 
-- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L26167)
+- [`math\linear\versor_print`](../../docs/core_catalog/bindings/math.lm2#L24410)
 
-  **Форма вызова [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26167):**
+  **Форма вызова [`glm_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24410):**
 
   ```lm2
   math\linear\cglm\versor_print(input_vec input_ostream)
@@ -1290,9 +1290,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ffdc56f44d3a94cf).
 
-- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L26436)
+- [`math\linear\glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L24427)
 
-  **Форма вызова [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L26436):**
+  **Форма вызова [`glmc_quat`](../../docs/core_catalog/bindings/math.lm2#L24427):**
 
   ```lm2
   math\linear\cglm\glmc_quat(input_q input_angle input_x input_y input_z)
@@ -1304,9 +1304,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dd9e74b49789275f).
 
-- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15349)
+- [`math\linear\glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29890)
 
-  **Форма вызова [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15349):**
+  **Форма вызова [`glmc_quat_add`](../../docs/core_catalog/bindings/math.lm2#L29890):**
 
   ```lm2
   math\linear\cglm\glmc_quat_add(input_p input_q input_dest)
@@ -1318,9 +1318,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b7eee6d3d1dda7bd).
 
-- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15415)
+- [`math\linear\glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29956)
 
-  **Форма вызова [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15415):**
+  **Форма вызова [`glmc_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L29956):**
 
   ```lm2
   math\linear\cglm\glmc_quat_conjugate(input_q input_dest)
@@ -1332,9 +1332,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_507ae540379321c8).
 
-- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15398)
+- [`math\linear\glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29939)
 
-  **Форма вызова [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15398):**
+  **Форма вызова [`glmc_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L29939):**
 
   ```lm2
   math\linear\cglm\glmc_quat_dot(input_p input_q)
@@ -1346,9 +1346,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7fe5de6ea41a5b08).
 
-- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26246)
+- [`math\linear\glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24581)
 
-  **Форма вызова [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L26246):**
+  **Форма вызова [`glmc_quat_imag`](../../docs/core_catalog/bindings/math.lm2#L24581):**
 
   ```lm2
   math\linear\cglm\glmc_quat_imag(input_q input_dest)
@@ -1360,9 +1360,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e94cb97383bed6ae).
 
-- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15475)
+- [`math\linear\glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30016)
 
-  **Форма вызова [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15475):**
+  **Форма вызова [`glmc_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30016):**
 
   ```lm2
   math\linear\cglm\glmc_quat_imaglen(input_q)
@@ -1374,9 +1374,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7a00d89b2b68648c).
 
-- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26252)
+- [`math\linear\glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24587)
 
-  **Форма вызова [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L26252):**
+  **Форма вызова [`glmc_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L24587):**
 
   ```lm2
   math\linear\cglm\glmc_quat_imagn(input_q input_dest)
@@ -1388,9 +1388,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_984bbebe6f0d0d58).
 
-- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15427)
+- [`math\linear\glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29968)
 
-  **Форма вызова [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15427):**
+  **Форма вызова [`glmc_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L29968):**
 
   ```lm2
   math\linear\cglm\glmc_quat_inv(input_q input_dest)
@@ -1402,9 +1402,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8035cb5e165a2256).
 
-- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15356)
+- [`math\linear\glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29897)
 
-  **Форма вызова [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15356):**
+  **Форма вызова [`glmc_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L29897):**
 
   ```lm2
   math\linear\cglm\glmc_quat_mul(input_p input_q input_dest)
@@ -1416,9 +1416,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_664ade40271e54e0).
 
-- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15480)
+- [`math\linear\glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30021)
 
-  **Форма вызова [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15480):**
+  **Форма вызова [`glmc_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30021):**
 
   ```lm2
   math\linear\cglm\glmc_quat_norm(input_q)
@@ -1430,9 +1430,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_21000115198cfa6c).
 
-- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15522)
+- [`math\linear\glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30063)
 
-  **Форма вызова [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15522):**
+  **Форма вызова [`glmc_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30063):**
 
   ```lm2
   math\linear\cglm\glmc_quat_normalize(input_q)
@@ -1444,9 +1444,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_883204ad1ece2bf2).
 
-- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15433)
+- [`math\linear\glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29974)
 
-  **Форма вызова [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L15433):**
+  **Форма вызова [`glmc_quat_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29974):**
 
   ```lm2
   math\linear\cglm\glmc_quat_normalize_to(input_q input_dest)
@@ -1458,9 +1458,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_52342a2088f32a64).
 
-- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L15485)
+- [`math\linear\glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L30026)
 
-  **Форма вызова [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L15485):**
+  **Форма вызова [`glmc_quat_real`](../../docs/core_catalog/bindings/math.lm2#L30026):**
 
   ```lm2
   math\linear\cglm\glmc_quat_real(input_q)
@@ -1472,9 +1472,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e14bd5a5df286067).
 
-- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15363)
+- [`math\linear\glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29904)
 
-  **Форма вызова [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15363):**
+  **Форма вызова [`glmc_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L29904):**
 
   ```lm2
   math\linear\cglm\glmc_quat_sub(input_p input_q input_dest)
@@ -1486,9 +1486,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ede08e9a1d08d797).
 
-- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L26411)
+- [`math\linear\glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24476)
 
-  **Форма вызова [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L26411):**
+  **Форма вызова [`glmc_quatv`](../../docs/core_catalog/bindings/math.lm2#L24476):**
 
   ```lm2
   math\linear\cglm\glmc_quatv(input_q input_angle input_axis)
@@ -1500,9 +1500,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2364eb0bea04e09d).
 
-- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26161)
+- [`math\linear\glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24404)
 
-  **Форма вызова [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26161):**
+  **Форма вызова [`glmc_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24404):**
 
   ```lm2
   math\linear\cglm\glmc_versor_print(input_vec input_ostream)
@@ -1514,13 +1514,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_edfc0418b0fe7670).
 
-- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L15776)
+- [`math\linear\glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9264)
 
   создает кватернион NEW с отдельными компонентами оси
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L15776):**
+  **Форма вызова [`glms_quat`](../../docs/core_catalog/bindings/math.lm2#L9264):**
 
   ```lm2
   math\linear\cglm\glms_quat(input_angle input_x input_y input_z)
@@ -1532,13 +1532,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f8bbde799de9ef3d).
 
-- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L7811)
+- [`math\linear\glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10282)
 
   придает значение идентичности
 
   **Результат:** тождественный кватернион
 
-  **Форма вызова [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L7811):**
+  **Форма вызова [`glms_quat_`](../../docs/core_catalog/bindings/math.lm2#L10282):**
 
   ```lm2
   math\linear\cglm\glms_quat_(input_arg1)
@@ -1550,9 +1550,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c1bb7fe7d6f690ad).
 
-- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15546)
+- [`math\linear\glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L30107)
 
-  **Форма вызова [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L15546):**
+  **Форма вызова [`glms_quat_add`](../../docs/core_catalog/bindings/math.lm2#L30107):**
 
   ```lm2
   math\linear\cglm\glms_quat_add(input_p input_q)
@@ -1560,13 +1560,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:246](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L246)
+  Источник: [quat.h:246](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L246) · [quat.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ef6d5a191f0760d7).
 
-- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15578)
+- [`math\linear\glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L30139)
 
-  **Форма вызова [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L15578):**
+  **Форма вызова [`glms_quat_conjugate`](../../docs/core_catalog/bindings/math.lm2#L30139):**
 
   ```lm2
   math\linear\cglm\glms_quat_conjugate(input_q)
@@ -1574,13 +1574,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L217)
+  Источник: [quat.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L217) · [quat.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_886848ba0dcd36bc).
 
-- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15569)
+- [`math\linear\glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L30130)
 
-  **Форма вызова [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L15569):**
+  **Форма вызова [`glms_quat_dot`](../../docs/core_catalog/bindings/math.lm2#L30130):**
 
   ```lm2
   math\linear\cglm\glms_quat_dot(input_p input_q)
@@ -1588,13 +1588,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L205)
+  Источник: [quat.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L205) · [quat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_a2194da480cfece9).
 
-- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15644)
+- [`math\linear\glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30163)
 
-  **Форма вызова [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L15644):**
+  **Форма вызова [`glms_quat_imaglen`](../../docs/core_catalog/bindings/math.lm2#L30163):**
 
   ```lm2
   math\linear\cglm\glms_quat_imaglen(input_q)
@@ -1602,13 +1602,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:287](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L287)
+  Источник: [quat.h:287](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L287) · [quat.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_321055e187cd32af).
 
-- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L15630)
+- [`math\linear\glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L30212)
 
-  **Форма вызова [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L15630):**
+  **Форма вызова [`glms_quat_imagn`](../../docs/core_catalog/bindings/math.lm2#L30212):**
 
   ```lm2
   math\linear\cglm\glms_quat_imagn(input_q)
@@ -1616,13 +1616,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:274](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L274)
+  Источник: [quat.h:274](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L274) · [quat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8ed1c3180df3a7e).
 
-- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15583)
+- [`math\linear\glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L30144)
 
-  **Форма вызова [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L15583):**
+  **Форма вызова [`glms_quat_inv`](../../docs/core_catalog/bindings/math.lm2#L30144):**
 
   ```lm2
   math\linear\cglm\glms_quat_inv(input_q)
@@ -1630,13 +1630,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:231](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L231)
+  Источник: [quat.h:231](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L231) · [quat.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1da69383a1faec1b).
 
-- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15552)
+- [`math\linear\glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L30113)
 
-  **Форма вызова [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L15552):**
+  **Форма вызова [`glms_quat_mul`](../../docs/core_catalog/bindings/math.lm2#L30113):**
 
   ```lm2
   math\linear\cglm\glms_quat_mul(input_p input_q)
@@ -1644,13 +1644,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L330)
+  Источник: [quat.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L330) · [quat.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f1dfb4bea85271b7).
 
-- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15649)
+- [`math\linear\glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30168)
 
-  **Форма вызова [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L15649):**
+  **Форма вызова [`glms_quat_norm`](../../docs/core_catalog/bindings/math.lm2#L30168):**
 
   ```lm2
   math\linear\cglm\glms_quat_norm(input_q)
@@ -1658,13 +1658,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:178](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L178)
+  Источник: [quat.h:178](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L178) · [quat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3a9d8bddc013282b).
 
-- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15588)
+- [`math\linear\glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30149)
 
-  **Форма вызова [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L15588):**
+  **Форма вызова [`glms_quat_normalize`](../../docs/core_catalog/bindings/math.lm2#L30149):**
 
   ```lm2
   math\linear\cglm\glms_quat_normalize(input_q)
@@ -1672,13 +1672,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L190)
+  Источник: [quat.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L190) · [quat.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_62d00984a0a2f64f).
 
-- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15558)
+- [`math\linear\glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L30119)
 
-  **Форма вызова [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L15558):**
+  **Форма вызова [`glms_quat_sub`](../../docs/core_catalog/bindings/math.lm2#L30119):**
 
   ```lm2
   math\linear\cglm\glms_quat_sub(input_p input_q)
@@ -1686,17 +1686,17 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:261](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L261)
+  Источник: [quat.h:261](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L261) · [quat.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_15cf092a9349e356).
 
-- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L26920)
+- [`math\linear\glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14981)
 
   создает кватернион NEW с вектором оси
 
   **Результат:** кватернион
 
-  **Форма вызова [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L26920):**
+  **Форма вызова [`glms_quatv`](../../docs/core_catalog/bindings/math.lm2#L14981):**
 
   ```lm2
   math\linear\cglm\glms_quatv(input_angle input_axis)
@@ -1708,9 +1708,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b47cf99c93a03516).
 
-- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26483)
+- [`math\linear\glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24744)
 
-  **Форма вызова [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L26483):**
+  **Форма вызова [`glms_versor_print`](../../docs/core_catalog/bindings/math.lm2#L24744):**
 
   ```lm2
   math\linear\cglm\glms_versor_print(input_vec input_ostream)
@@ -1722,11 +1722,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9c8091135693e8b4).
 
-- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L31307)
+- [`math\linear\qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33784)
 
   Добавьте два кватерниона, dest = q + r
 
-  **Форма вызова [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L31307):**
+  **Форма вызова [`qf16_add`](../../docs/core_catalog/bindings/math.lm2#L33784):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
@@ -1738,11 +1738,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_7e5420bcffd72436).
 
-- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L31332)
+- [`math\linear\qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33809)
 
   Средневзвешенное значение двух кватернионов. Думайте об этом как q = w * q1 + (1 - w) * q2, но внутренний алгоритм учитывает отношения.
 
-  **Форма вызова [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L31332):**
+  **Форма вызова [`qf16_avg`](../../docs/core_catalog/bindings/math.lm2#L33809):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
@@ -1754,11 +1754,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_2449dd299436a853).
 
-- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L31251)
+- [`math\linear\qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33728)
 
   Сопряженное кватерниона
 
-  **Форма вызова [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L31251):**
+  **Форма вызова [`qf16_conj`](../../docs/core_catalog/bindings/math.lm2#L33728):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_conj(input_dest input_q)
@@ -1770,11 +1770,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_424ff4a7a943b459).
 
-- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L31285)
+- [`math\linear\qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33762)
 
   Разделить кватернион на скаляр
 
-  **Форма вызова [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L31285):**
+  **Форма вызова [`qf16_div_s`](../../docs/core_catalog/bindings/math.lm2#L33762):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
@@ -1786,11 +1786,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_0d7ed99fafeb573e).
 
-- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L30911)
+- [`math\linear\qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L34018)
 
   Скалярное произведение двух кватернионов
 
-  **Форма вызова [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L30911):**
+  **Форма вызова [`qf16_dot`](../../docs/core_catalog/bindings/math.lm2#L34018):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_dot(input_q input_r)
@@ -1802,9 +1802,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_b8b10c164bbc214e).
 
-- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L31358)
+- [`math\linear\qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33835)
 
-  **Форма вызова [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L31358):**
+  **Форма вызова [`qf16_from_v3d`](../../docs/core_catalog/bindings/math.lm2#L33835):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
@@ -1816,11 +1816,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_caf67d397fb6d1ba).
 
-- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L31315)
+- [`math\linear\qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33792)
 
   Умножьте два кватерниона, dest = q * r.
 
-  **Форма вызова [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L31315):**
+  **Форма вызова [`qf16_mul`](../../docs/core_catalog/bindings/math.lm2#L33792):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
@@ -1832,11 +1832,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_8ec9bb6f01782916).
 
-- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31293)
+- [`math\linear\qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33770)
 
   Умножить кватернион на скаляр
 
-  **Форма вызова [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L31293):**
+  **Форма вызова [`qf16_mul_s`](../../docs/core_catalog/bindings/math.lm2#L33770):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
@@ -1848,11 +1848,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_7c4add17fbb1e0a8).
 
-- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L30899)
+- [`math\linear\qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L34006)
 
   Кватернионная норма
 
-  **Форма вызова [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L30899):**
+  **Форма вызова [`qf16_norm`](../../docs/core_catalog/bindings/math.lm2#L34006):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_norm(input_q)
@@ -1864,11 +1864,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_5ca2106055515a97).
 
-- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L31258)
+- [`math\linear\qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33735)
 
   Нормализовать кватернион
 
-  **Форма вызова [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L31258):**
+  **Форма вызова [`qf16_normalize`](../../docs/core_catalog/bindings/math.lm2#L33735):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
@@ -1880,11 +1880,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_ab3d6b934ae953d0).
 
-- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L31272)
+- [`math\linear\qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33749)
 
   Степень кватерниона (возведение в степень)
 
-  **Форма вызова [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L31272):**
+  **Форма вызова [`qf16_pow`](../../docs/core_catalog/bindings/math.lm2#L33749):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
@@ -1896,9 +1896,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_f7e0c40787bdfe37).
 
-- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L31448)
+- [`math\linear\qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33911)
 
-  **Форма вызова [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L31448):**
+  **Форма вызова [`qf16_to_v3d`](../../docs/core_catalog/bindings/math.lm2#L33911):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
@@ -1910,9 +1910,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_0080df7c5e529414).
 
-- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L31990)
+- [`math\linear\quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34527)
 
-  **Форма вызова [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L31990):**
+  **Форма вызова [`quat_conj`](../../docs/core_catalog/bindings/math.lm2#L34527):**
 
   ```lm2
   math\linear\linmath\quat_conj(input_r input_q)
@@ -1924,9 +1924,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_0c6ed2899402f2dd).
 
-- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L32003)
+- [`math\linear\linmath\quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34540)
 
-  **Форма вызова [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L32003):**
+  **Форма вызова [`quat_mul`](../../docs/core_catalog/bindings/math.lm2#L34540):**
 
   ```lm2
   math\linear\linmath\quat_mul(input_r input_p input_q)
@@ -1938,9 +1938,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_linmath.ru.md#method-capi_820f9701500fc647).
 
-- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L32097)
+- [`math\linear\quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34621)
 
-  **Форма вызова [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L32097):**
+  **Форма вызова [`quat_mul_vec3`](../../docs/core_catalog/bindings/math.lm2#L34621):**
 
   ```lm2
   math\linear\linmath\quat_mul_vec3(input_r input_q input_v)
@@ -1963,11 +1963,11 @@
 | `angle` | Угол поворота в радианах. |
 | `dest`, `r` | Результирующий вектор, кватернион или матрица соответствующего типа. |
 
-- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15491)
+- [`math\linear\quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30032)
 
   возвращает угол кватерниона
 
-  **Форма вызова [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15491):**
+  **Форма вызова [`glm_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30032):**
 
   ```lm2
   math\linear\cglm\quat_angle(input_q)
@@ -1979,11 +1979,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_10e69ae1930261cc).
 
-- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26259)
+- [`math\linear\quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24594)
 
   ось кватерниона
 
-  **Форма вызова [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26259):**
+  **Форма вызова [`glm_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24594):**
 
   ```lm2
   math\linear\cglm\quat_axis(input_q input_dest)
@@ -1995,11 +1995,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5b1101405642b4ec).
 
-- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L24328)
+- [`math\linear\quat_for`](../../docs/core_catalog/bindings/math.lm2#L22649)
 
   создает кватернион вращения взгляда
 
-  **Форма вызова [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L24328):**
+  **Форма вызова [`glm_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22649):**
 
   ```lm2
   math\linear\cglm\quat_for(input_dir input_up input_dest)
@@ -2011,11 +2011,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_585c336c1b7c3470).
 
-- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24250)
+- [`math\linear\quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22571)
 
   создает кватернион вращения взгляда, используя позиции источника и назначения. Суффикс p обозначает позицию
 
-  **Форма вызова [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24250):**
+  **Форма вызова [`glm_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22571):**
 
   ```lm2
   math\linear\cglm\quat_forp(input_from input_to input_up input_dest)
@@ -2027,11 +2027,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_657527918721db07).
 
-- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24308)
+- [`math\linear\quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22629)
 
   вычислить вращающий вектор кватерниона A в вектор B
 
-  **Форма вызова [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24308):**
+  **Форма вызова [`glm_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22629):**
 
   ```lm2
   math\linear\cglm\quat_from_vecs(input_a input_b input_dest)
@@ -2043,11 +2043,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4ec9f48341c9cbba).
 
-- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L24680)
+- [`math\linear\quat_look`](../../docs/core_catalog/bindings/math.lm2#L22837)
 
   создает матрицу вида, используя кватернион в качестве ориентации камеры
 
-  **Форма вызова [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L24680):**
+  **Форма вызова [`glm_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22837):**
 
   ```lm2
   math\linear\cglm\quat_look(input_eye input_ori input_dest)
@@ -2059,11 +2059,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3c53974077fff667).
 
-- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21279)
+- [`math\linear\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19089)
 
   повернуть существующую матрицу преобразования, используя кватернион
 
-  **Форма вызова [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21279):**
+  **Форма вызова [`glm_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19089):**
 
   ```lm2
   math\linear\cglm\quat_rotate(input_m input_q input_dest)
@@ -2075,11 +2075,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cd7705aee67b41d4).
 
-- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21300)
+- [`math\linear\quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19110)
 
   повернуть существующую матрицу преобразования, используя кватернион в точке поворота
 
-  **Форма вызова [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21300):**
+  **Форма вызова [`glm_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19110):**
 
   ```lm2
   math\linear\cglm\quat_rotate_at(input_m input_q input_pivot)
@@ -2091,11 +2091,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_466734ad535f41f4).
 
-- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21308)
+- [`math\linear\quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L19118)
 
   повернуть матрицу преобразования NEW, используя кватернион в точке поворота
 
-  **Форма вызова [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21308):**
+  **Форма вызова [`glm_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L19118):**
 
   ```lm2
   math\linear\cglm\quat_rotate_atm(input_m input_q input_pivot)
@@ -2107,11 +2107,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dd9662f95e768749).
 
-- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26299)
+- [`math\linear\quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24634)
 
   повернуть вектор, используя кватернион
 
-  **Форма вызова [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26299):**
+  **Форма вызова [`glm_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24634):**
 
   ```lm2
   math\linear\cglm\quat_rotatev(input_q input_v input_dest)
@@ -2123,9 +2123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_31cdce01698188c0).
 
-- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15470)
+- [`math\linear\glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30011)
 
-  **Форма вызова [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15470):**
+  **Форма вызова [`glmc_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30011):**
 
   ```lm2
   math\linear\cglm\glmc_quat_angle(input_q)
@@ -2137,9 +2137,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c23ae2ce134b9cf0).
 
-- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26240)
+- [`math\linear\glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24575)
 
-  **Форма вызова [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L26240):**
+  **Форма вызова [`glmc_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L24575):**
 
   ```lm2
   math\linear\cglm\glmc_quat_axis(input_q input_dest)
@@ -2151,9 +2151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_578cb843d346c7e1).
 
-- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L24320)
+- [`math\linear\glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22641)
 
-  **Форма вызова [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L24320):**
+  **Форма вызова [`glmc_quat_for`](../../docs/core_catalog/bindings/math.lm2#L22641):**
 
   ```lm2
   math\linear\cglm\glmc_quat_for(input_dir input_up input_dest)
@@ -2165,9 +2165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_94f9f399fa7c423a).
 
-- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24241)
+- [`math\linear\glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22562)
 
-  **Форма вызова [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L24241):**
+  **Форма вызова [`glmc_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L22562):**
 
   ```lm2
   math\linear\cglm\glmc_quat_forp(input_from input_to input_up input_dest)
@@ -2179,9 +2179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1559d8899d2cbcc7).
 
-- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24300)
+- [`math\linear\glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22621)
 
-  **Форма вызова [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L24300):**
+  **Форма вызова [`glmc_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L22621):**
 
   ```lm2
   math\linear\cglm\glmc_quat_from_vecs(input_a input_b input_dest)
@@ -2193,9 +2193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_780828be1cb63c52).
 
-- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L24672)
+- [`math\linear\glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22829)
 
-  **Форма вызова [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L24672):**
+  **Форма вызова [`glmc_quat_look`](../../docs/core_catalog/bindings/math.lm2#L22829):**
 
   ```lm2
   math\linear\cglm\glmc_quat_look(input_eye input_ori input_dest)
@@ -2207,9 +2207,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8aa65687e03d5422).
 
-- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21271)
+- [`math\linear\glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19081)
 
-  **Форма вызова [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L21271):**
+  **Форма вызова [`glmc_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L19081):**
 
   ```lm2
   math\linear\cglm\glmc_quat_rotate(input_m input_q input_dest)
@@ -2221,9 +2221,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8baba662a421076b).
 
-- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21320)
+- [`math\linear\glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19130)
 
-  **Форма вызова [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21320):**
+  **Форма вызова [`glmc_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19130):**
 
   ```lm2
   math\linear\cglm\glmc_quat_rotate_at(input_model input_q input_pivot)
@@ -2235,9 +2235,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0907491eb2746e92).
 
-- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21292)
+- [`math\linear\glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L19102)
 
-  **Форма вызова [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21292):**
+  **Форма вызова [`glmc_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L19102):**
 
   ```lm2
   math\linear\cglm\glmc_quat_rotate_atm(input_m input_q input_pivot)
@@ -2249,9 +2249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_10d7f82c6a8b353a).
 
-- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26286)
+- [`math\linear\glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24621)
 
-  **Форма вызова [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26286):**
+  **Форма вызова [`glmc_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24621):**
 
   ```lm2
   math\linear\cglm\glmc_quat_rotatev(input_from input_to input_dest)
@@ -2263,9 +2263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dc8211c35554a622).
 
-- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15639)
+- [`math\linear\glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30158)
 
-  **Форма вызова [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L15639):**
+  **Форма вызова [`glms_quat_angle`](../../docs/core_catalog/bindings/math.lm2#L30158):**
 
   ```lm2
   math\linear\cglm\glms_quat_angle(input_q)
@@ -2273,13 +2273,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L298)
+  Источник: [quat.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L298) · [quat.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_45f563228e041e6d).
 
-- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L15625)
+- [`math\linear\glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L30207)
 
-  **Форма вызова [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L15625):**
+  **Форма вызова [`glms_quat_axis`](../../docs/core_catalog/bindings/math.lm2#L30207):**
 
   ```lm2
   math\linear\cglm\glms_quat_axis(input_q)
@@ -2287,13 +2287,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L310)
+  Источник: [quat.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L310) · [quat.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2a3c25b1519c09f9).
 
-- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L13746)
+- [`math\linear\glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27941)
 
-  **Форма вызова [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L13746):**
+  **Форма вызова [`glms_quat_for`](../../docs/core_catalog/bindings/math.lm2#L27941):**
 
   ```lm2
   math\linear\cglm\glms_quat_for(input_dir input_up)
@@ -2301,13 +2301,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:502](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L502)
+  Источник: [quat.h:502](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L502) · [quat.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5e368fc9a602f940).
 
-- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L13930)
+- [`math\linear\glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L28132)
 
-  **Форма вызова [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L13930):**
+  **Форма вызова [`glms_quat_forp`](../../docs/core_catalog/bindings/math.lm2#L28132):**
 
   ```lm2
   math\linear\cglm\glms_quat_forp(input_from input_to input_up)
@@ -2315,13 +2315,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:519](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L519)
+  Источник: [quat.h:519](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L519) · [quat.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_024d500f3fdf7e04).
 
-- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L13534)
+- [`math\linear\glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27764)
 
-  **Форма вызова [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L13534):**
+  **Форма вызова [`glms_quat_from_vecs`](../../docs/core_catalog/bindings/math.lm2#L27764):**
 
   ```lm2
   math\linear\cglm\glms_quat_from_vecs(input_a input_b)
@@ -2329,13 +2329,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L165)
+  Источник: [quat.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L165) · [quat.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_256cb9dc76601d00).
 
-- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L25242)
+- [`math\linear\glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23493)
 
-  **Форма вызова [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L25242):**
+  **Форма вызова [`glms_quat_look`](../../docs/core_catalog/bindings/math.lm2#L23493):**
 
   ```lm2
   math\linear\cglm\glms_quat_look(input_eye input_ori)
@@ -2343,13 +2343,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:487](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L487)
+  Источник: [quat.h:487](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L487) · [quat.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fded54886c77ad0d).
 
-- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L22360)
+- [`math\linear\glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L20036)
 
-  **Форма вызова [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L22360):**
+  **Форма вызова [`glms_quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L20036):**
 
   ```lm2
   math\linear\cglm\glms_quat_rotate(input_m input_q)
@@ -2357,13 +2357,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:549](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L549)
+  Источник: [quat.h:549](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L549) · [quat.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_8f5b9d876a89cf2d).
 
-- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22374)
+- [`math\linear\glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L20052)
 
-  **Форма вызова [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22374):**
+  **Форма вызова [`glms_quat_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L20052):**
 
   ```lm2
   math\linear\cglm\glms_quat_rotate_at(input_m input_q input_pivot)
@@ -2371,13 +2371,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L563)
+  Источник: [quat.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L563) · [quat.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c769f98810201a91).
 
-- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L26495)
+- [`math\linear\glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24769)
 
-  **Форма вызова [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L26495):**
+  **Форма вызова [`glms_quat_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L24769):**
 
   ```lm2
   math\linear\cglm\glms_quat_rotate_atm(input_q input_pivot)
@@ -2385,13 +2385,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:581](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L581)
+  Источник: [quat.h:581](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L581) · [quat.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2d42269d3fd81992).
 
-- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26506)
+- [`math\linear\glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24780)
 
-  **Форма вызова [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L26506):**
+  **Форма вызова [`glms_quat_rotatev`](../../docs/core_catalog/bindings/math.lm2#L24780):**
 
   ```lm2
   math\linear\cglm\glms_quat_rotatev(input_q input_v)
@@ -2399,15 +2399,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:534](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L534)
+  Источник: [quat.h:534](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L534) · [quat.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_908c6d132529def6).
 
-- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L31346)
+- [`math\linear\qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33823)
 
   Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
 
-  **Форма вызова [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L31346):**
+  **Форма вызова [`qf16_from_axis_angle`](../../docs/core_catalog/bindings/math.lm2#L33823):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
@@ -2419,11 +2419,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_46412928403c9f3d).
 
-- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L31437)
+- [`math\linear\qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33925)
 
   Поворот вектора с помощью кватерниона
 
-  **Форма вызова [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L31437):**
+  **Форма вызова [`qf16_rotate`](../../docs/core_catalog/bindings/math.lm2#L33925):**
 
   ```lm2
   math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
@@ -2435,9 +2435,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmatrix.ru.md#method-capi_adf80ad7aeb7cb19).
 
-- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L32016)
+- [`math\linear\linmath\quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34505)
 
-  **Форма вызова [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L32016):**
+  **Форма вызова [`quat_rotate`](../../docs/core_catalog/bindings/math.lm2#L34505):**
 
   ```lm2
   math\linear\linmath\quat_rotate(input_r input_angle input_axis)
@@ -2458,11 +2458,11 @@
 | `q`, `src`, `dest` | Исходный кватернион и назначение при копировании; `identity` записывает единичный кватернион. |
 | `count` | Число кватернионов в массиве для `identity_array`. |
 
-- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15447)
+- [`math\linear\quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29988)
 
   скопировать кватернион в другой
 
-  **Форма вызова [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15447):**
+  **Форма вызова [`glm_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29988):**
 
   ```lm2
   math\linear\cglm\quat_copy(input_q input_dest)
@@ -2474,11 +2474,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5871231e110cde7a).
 
-- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15528)
+- [`math\linear\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L30069)
 
   придает значение идентичности
 
-  **Форма вызова [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15528):**
+  **Форма вызова [`glm_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L30069):**
 
   ```lm2
   math\linear\cglm\quat_identity(input_q)
@@ -2490,11 +2490,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_17358ef8cfa21d14).
 
-- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19084)
+- [`math\linear\quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24564)
 
   создать кватернион идентификации каждого элемента данного array кватернионов
 
-  **Форма вызова [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19084):**
+  **Форма вызова [`glm_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24564):**
 
   ```lm2
   math\linear\cglm\quat_identity_array(input_q input_count)
@@ -2506,11 +2506,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c7fab8163e303aa5).
 
-- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L26472)
+- [`math\linear\quat_init`](../../docs/core_catalog/bindings/math.lm2#L24463)
 
   инициализирует кватернион с необработанными значениями
 
-  **Форма вызова [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L26472):**
+  **Форма вызова [`glm_quat_init`](../../docs/core_catalog/bindings/math.lm2#L24463):**
 
   ```lm2
   math\linear\cglm\quat_init(input_q input_x input_y input_z input_w)
@@ -2522,11 +2522,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c30aded8ecd0e27a).
 
-- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L18279)
+- [`math\linear\quat_make`](../../docs/core_catalog/bindings/math.lm2#L13952)
 
   Создать кватернион из pointer
 
-  **Форма вызова [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L18279):**
+  **Форма вызова [`glm_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13952):**
 
   ```lm2
   math\linear\cglm\quat_make(input_src input_dest)
@@ -2538,9 +2538,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_55a1cd74b3cf1c10).
 
-- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15421)
+- [`math\linear\glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29962)
 
-  **Форма вызова [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L15421):**
+  **Форма вызова [`glmc_quat_copy`](../../docs/core_catalog/bindings/math.lm2#L29962):**
 
   ```lm2
   math\linear\cglm\glmc_quat_copy(input_q input_dest)
@@ -2552,9 +2552,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e6f07ab51703caed).
 
-- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15517)
+- [`math\linear\glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L30058)
 
-  **Форма вызова [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L15517):**
+  **Форма вызова [`glmc_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L30058):**
 
   ```lm2
   math\linear\cglm\glmc_quat_identity(input_q)
@@ -2566,9 +2566,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_40dfe408a41be291).
 
-- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19077)
+- [`math\linear\glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24557)
 
-  **Форма вызова [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19077):**
+  **Форма вызова [`glmc_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24557):**
 
   ```lm2
   math\linear\cglm\glmc_quat_identity_array(input_q input_count)
@@ -2580,9 +2580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4719f70e81633690).
 
-- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L26462)
+- [`math\linear\glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L24453)
 
-  **Форма вызова [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L26462):**
+  **Форма вызова [`glmc_quat_init`](../../docs/core_catalog/bindings/math.lm2#L24453):**
 
   ```lm2
   math\linear\cglm\glmc_quat_init(input_q input_x input_y input_z input_w)
@@ -2594,9 +2594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2dc97e5497c0afca).
 
-- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L18272)
+- [`math\linear\glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13945)
 
-  **Форма вызова [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L18272):**
+  **Форма вызова [`glmc_quat_make`](../../docs/core_catalog/bindings/math.lm2#L13945):**
 
   ```lm2
   math\linear\cglm\glmc_quat_make(input_src input_dest)
@@ -2608,9 +2608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6dc85711a5405cb1).
 
-- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L27804)
+- [`math\linear\glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L25002)
 
-  **Форма вызова [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L27804):**
+  **Форма вызова [`glms_quat_identity`](../../docs/core_catalog/bindings/math.lm2#L25002):**
 
   ```lm2
   math\linear\cglm\glms_quat_identity()
@@ -2622,9 +2622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_197ffcbf357d855a).
 
-- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19095)
+- [`math\linear\glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24757)
 
-  **Форма вызова [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19095):**
+  **Форма вызова [`glms_quat_identity_array`](../../docs/core_catalog/bindings/math.lm2#L24757):**
 
   ```lm2
   math\linear\cglm\glms_quat_identity_array(input_q input_count)
@@ -2632,13 +2632,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L98)
+  Источник: [quat.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L98) · [quat.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_401b4032e2dfb0ed).
 
-- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L16735)
+- [`math\linear\glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10238)
 
-  **Форма вызова [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L16735):**
+  **Форма вызова [`glms_quat_init`](../../docs/core_catalog/bindings/math.lm2#L10238):**
 
   ```lm2
   math\linear\cglm\glms_quat_init(input_x input_y input_z input_w)
@@ -2646,13 +2646,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L118)
+  Источник: [quat.h:118](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L118) · [quat.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ccee383e4a9bed80).
 
-- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9658)
+- [`math\linear\glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9182)
 
-  **Форма вызова [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9658):**
+  **Форма вызова [`glms_quat_make`](../../docs/core_catalog/bindings/math.lm2#L9182):**
 
   ```lm2
   math\linear\cglm\glms_quat_make(input_src)
@@ -2660,13 +2660,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:595](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L595)
+  Источник: [quat.h:595](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L595) · [quat.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_b4e118fccd6a7ca6).
 
-- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L31682)
+- [`math\linear\linmath\quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34847)
 
-  **Форма вызова [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L31682):**
+  **Форма вызова [`quat_identity`](../../docs/core_catalog/bindings/math.lm2#L34847):**
 
   ```lm2
   math\linear\linmath\quat_identity(input_q)
@@ -2687,11 +2687,11 @@
 | `t` | Параметр интерполяции: 0 соответствует первому, 1 — второму кватерниону. |
 | `dest` | Результат интерполяции; `glms_*` возвращает его значением. |
 
-- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26331)
+- [`math\linear\quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24666)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
-  **Форма вызова [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26331):**
+  **Форма вызова [`glm_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24666):**
 
   ```lm2
   math\linear\cglm\quat_lerp(input_from input_to input_t input_dest)
@@ -2703,11 +2703,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fde879c02479b968).
 
-- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26340)
+- [`math\linear\quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24675)
 
   интерполирует между двумя кватернионами, используя линейную интерполяцию (LERP)
 
-  **Форма вызова [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26340):**
+  **Форма вызова [`glm_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24675):**
 
   ```lm2
   math\linear\cglm\quat_lerpc(input_from input_to input_t input_dest)
@@ -2719,11 +2719,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e4a32d13c23b79a8).
 
-- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26350)
+- [`math\linear\quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24685)
 
   интерполирует между двумя кватернионами, выбирая кратчайший путь вращения, используя нормализованную линейную интерполяцию (NLERP)
 
-  **Форма вызова [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26350):**
+  **Форма вызова [`glm_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24685):**
 
   ```lm2
   math\linear\cglm\quat_nlerp(input_from input_to input_t input_dest)
@@ -2735,11 +2735,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fc1041796f792580).
 
-- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26359)
+- [`math\linear\quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24694)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP)
 
-  **Форма вызова [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26359):**
+  **Форма вызова [`glm_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24694):**
 
   ```lm2
   math\linear\cglm\quat_slerp(input_from input_to input_t input_dest)
@@ -2751,11 +2751,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c311331999ed46f4).
 
-- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26368)
+- [`math\linear\quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24703)
 
   интерполирует между двумя кватернионами, используя сферическую линейную интерполяцию (SLERP) и всегда выбирает длинный путь
 
-  **Форма вызова [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26368):**
+  **Форма вызова [`glm_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24703):**
 
   ```lm2
   math\linear\cglm\quat_slerp_longest(input_from input_to input_t input_dest)
@@ -2767,9 +2767,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1cd2cdfb547532ca).
 
-- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26314)
+- [`math\linear\glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24649)
 
-  **Форма вызова [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26314):**
+  **Форма вызова [`glmc_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24649):**
 
   ```lm2
   math\linear\cglm\glmc_quat_lerp(input_from input_to input_t input_dest)
@@ -2781,9 +2781,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fa0ec3ebea31c458).
 
-- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26322)
+- [`math\linear\glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24657)
 
-  **Форма вызова [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26322):**
+  **Форма вызова [`glmc_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24657):**
 
   ```lm2
   math\linear\cglm\glmc_quat_lerpc(input_from input_to input_t input_dest)
@@ -2795,9 +2795,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d350a94e75f00742).
 
-- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26382)
+- [`math\linear\glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24717)
 
-  **Форма вызова [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26382):**
+  **Форма вызова [`glmc_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24717):**
 
   ```lm2
   math\linear\cglm\glmc_quat_nlerp(input_q input_r input_t input_dest)
@@ -2809,9 +2809,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9463e80fb690d993).
 
-- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26390)
+- [`math\linear\glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24725)
 
-  **Форма вызова [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26390):**
+  **Форма вызова [`glmc_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24725):**
 
   ```lm2
   math\linear\cglm\glmc_quat_slerp(input_q input_r input_t input_dest)
@@ -2823,9 +2823,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f2e414bb6d13c8ca).
 
-- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26398)
+- [`math\linear\glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24733)
 
-  **Форма вызова [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26398):**
+  **Форма вызова [`glmc_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24733):**
 
   ```lm2
   math\linear\cglm\glmc_quat_slerp_longest(input_q input_r input_t input_dest)
@@ -2837,9 +2837,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4be63a38e6e90f44).
 
-- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26520)
+- [`math\linear\glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24794)
 
-  **Форма вызова [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L26520):**
+  **Форма вызова [`glms_quat_lerp`](../../docs/core_catalog/bindings/math.lm2#L24794):**
 
   ```lm2
   math\linear\cglm\glms_quat_lerp(input_from input_to input_t)
@@ -2847,13 +2847,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:403](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L403)
+  Источник: [quat.h:403](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L403) · [quat.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_71b3229d8e8a0452).
 
-- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26527)
+- [`math\linear\glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24802)
 
-  **Форма вызова [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L26527):**
+  **Форма вызова [`glms_quat_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24802):**
 
   ```lm2
   math\linear\cglm\glms_quat_lerpc(input_from input_to input_t)
@@ -2861,13 +2861,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:420](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L420)
+  Источник: [quat.h:420](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L420) · [quat.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2261fd39ba081ea4).
 
-- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26534)
+- [`math\linear\glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24812)
 
-  **Форма вызова [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L26534):**
+  **Форма вызова [`glms_quat_nlerp`](../../docs/core_catalog/bindings/math.lm2#L24812):**
 
   ```lm2
   math\linear\cglm\glms_quat_nlerp(input_from input_to input_t)
@@ -2875,13 +2875,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L438)
+  Источник: [quat.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L438) · [quat.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8d76681b9dcc9ec).
 
-- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26541)
+- [`math\linear\glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24820)
 
-  **Форма вызова [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L26541):**
+  **Форма вызова [`glms_quat_slerp`](../../docs/core_catalog/bindings/math.lm2#L24820):**
 
   ```lm2
   math\linear\cglm\glms_quat_slerp(input_from input_to input_t)
@@ -2889,13 +2889,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:455](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L455)
+  Источник: [quat.h:455](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L455) · [quat.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bc561607a833b8f6).
 
-- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26548)
+- [`math\linear\glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24828)
 
-  **Форма вызова [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L26548):**
+  **Форма вызова [`glms_quat_slerp_longest`](../../docs/core_catalog/bindings/math.lm2#L24828):**
 
   ```lm2
   math\linear\cglm\glms_quat_slerp_longest(input_from input_to input_t)
@@ -2903,7 +2903,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [quat.h:472](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L472)
+  Источник: [quat.h:472](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/quat.h#L472) · [quat.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h#L465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7732a902f407a53b).
 

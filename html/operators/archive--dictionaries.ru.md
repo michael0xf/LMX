@@ -10,10 +10,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11280) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3208) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13589) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12007) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L958) | Быстрое сжатие блоков без потерь. |
 
 <a id="purpose-dictionaries"></a>
 ## Словари и параметры потока
@@ -39,11 +39,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_cef05ddcb09d3baa).
 
-- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110)
+- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15706)
 
   Учитывая пользовательский контент в качестве основы для словаря и набор образцов, доработайте словарь, добавив заголовки и статистику в соответствии с format словаря zstd.
 
-  **Форма вызова [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110):**
+  **Форма вызова [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15706):**
 
   ```lm2
   archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -55,11 +55,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b18c051e098d0327).
 
-- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634)
+- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14214)
 
   Возвращает размер заголовка словаря; при ошибке возвращает error code ZSTD.
 
-  **Форма вызова [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634):**
+  **Форма вызова [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14214):**
 
   ```lm2
   archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -71,11 +71,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6db03808d7ca41c3).
 
-- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646)
+- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14226)
 
   < извлекает dictID; @return ноль, если ошибка (неправильный словарь)
 
-  **Форма вызова [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646):**
+  **Форма вызова [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14226):**
 
   ```lm2
   archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -87,9 +87,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_04d3c199196dab74).
 
-- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502)
+- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16232)
 
-  **Форма вызова [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502):**
+  **Форма вызова [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16232):**
 
   ```lm2
   archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -101,9 +101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9a6a17c6da99e008).
 
-- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511)
+- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16241)
 
-  **Форма вызова [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511):**
+  **Форма вызова [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16241):**
 
   ```lm2
   archive\zstd\ZDICT_isError(input_errorCode)
@@ -115,11 +115,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b3a9cb40516483b6).
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038)
+- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15590)
 
   Те же требования, что и выше, справедливы для всех parameter, кроме `parameters`. Эта function пробует множество комбинаций parameter и выбирает лучшие parameter. `*parameters` заполняется лучшими найденными parameter, словарь, созданный с использованием этих parameter, сохраняется в `dictBuffer`.
 
-  **Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038):**
+  **Форма вызова [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15590):**
 
   ```lm2
   archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -131,11 +131,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_94bd8f06bee54e81).
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084)
+- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614)
 
   Те же требования, что и выше, справедливы для всех parameter, кроме `parameters`. Эта function пробует множество комбинаций parameter (в частности, комбинации k и d) и выбирает лучшие parameter. `*parameters` заполняется лучшими найденными parameter, словарь, созданный с использованием этих parameter, сохраняется в `dictBuffer`. Все parameter d, k, шаги, f и ускорение являются необязательными. Если d не равно нулю, мы не проверяем несколько значений d, в противном случае мы проверяем d = {6, 8}. если шаги равны нулю, по умолчанию используется значение по умолчанию. Если k не равно нулю, мы не проверяем несколько значений k, в противном случае мы проверяем значения шагов в [50, 2000]. . Если f равно нулю, используется значение по умолчанию 20. Если ускорение равно нулю, используется значение по умолчанию 1.
 
-  **Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084):**
+  **Форма вызова [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614):**
 
   ```lm2
   archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -147,11 +147,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a95b7bf003875787).
 
-- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060)
+- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15497)
 
   Обучите словарь из array образцов. Перенаправление на однопоточный ZDICT_optimizeTrainFromBuffer_fastCover() с d=8, Steps=4, f=20 и Accel=1. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
-  **Форма вызова [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060):**
+  **Форма вызова [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15497):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6b3f975322b406cf).
 
-- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015)
+- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15520)
 
   Обучите словарь из array выборок с помощью алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Полученный словарь будет сохранен в `dictBuffer`.
 
-  **Форма вызова [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015):**
+  **Форма вызова [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15520):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -179,11 +179,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ea0c70926df0a9f3).
 
-- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968)
+- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15543)
 
   Обучите словарь из array выборок, используя модифицированную версию алгоритма COVER. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. d и k обязательны. Все остальные parameter являются необязательными, если они не указаны, будут использоваться значения по умолчанию. Результирующий словарь будет сохранен в `dictBuffer`.
 
-  **Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968):**
+  **Форма вызова [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15543):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -195,11 +195,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_adcd988bc86cb263).
 
-- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992)
+- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15567)
 
   Обучите словарь из array образцов. Выборки должны храниться объединенными в одном плоском buffer `samplesBuffer`, снабженном array размеров `samplesSizes`, указывающим размер каждой выборки по порядку. Результирующий словарь будет сохранен в `dictBuffer`. `parameters`  (это необязательно), и ему могут быть присвоены значения, установленные в 0, что означает "default".
 
-  **Форма вызова [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992):**
+  **Форма вызова [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15567):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -211,11 +211,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6252951d0241d27c).
 
-- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441)
+- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L16170)
 
   Требуется версия 1.5.0+. Предоставляет dictID словаря, загруженного в `cdict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
-  **Форма вызова [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441):**
+  **Форма вызова [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L16170):**
 
   ```lm2
   archive\zstd\getDictID_fromCDict(input_cdict)
@@ -227,7 +227,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1a6f075cf11d4ffb).
 
-- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483)
+- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16212)
 
   Требуется версия 1.4.0+. Предоставляет dictID словаря, загруженного в `ddict`. Если @return == 0, словарь не соответствует спецификации Zstandard или пуст. Несовместимые словари по-прежнему можно загружать, но как словари только по содержанию.
 
@@ -251,7 +251,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483):**
+  **Форма вызова [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16212):**
 
   ```lm2
   archive\zstd\getDictID_fromDDict(input_ddict)
@@ -263,11 +263,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6ae584679becb71d).
 
-- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659)
+- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14239)
 
   Требуется версия 1.4.0+. Предоставляет dictID, хранящийся в словаре. если @return == 0, словарь не соответствует спецификации Zstandard. Его по-прежнему можно загрузить, но как словарь только для содержимого.
 
-  **Форма вызова [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659):**
+  **Форма вызова [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14239):**
 
   ```lm2
   archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -279,7 +279,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_041813f41e26ad9d).
 
-- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767)
+- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14296)
 
   Требуется версия 1.4.0+. Предоставляет dictID, необходимый для распаковки frame, хранящегося в `src`. Если @return == 0, dictID не может быть декодирован. Это может произойти по одной из следующих причин: - Для декодирования frame не требуется словарь (наиболее распространенный случай). - Рама была построена без намеренного удаления dictID. Какой бы словарь ни был необходим, это скрытая часть информации. Примечание. Этот вариант использования также имеет место при использовании несовместимого словаря. - `srcSize` слишком мал, и в результате заголовок frame не удалось декодировать (возможно только при `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - Это не фрейм Zstandard. При определении точной причины сбоя можно использовать ZSTD_getFrameHeader(), который предоставит более точный error code.
 
@@ -303,7 +303,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767):**
+  **Форма вызова [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14296):**
 
   ```lm2
   archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -324,13 +324,13 @@
 | `customMem` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 | `dictLoadMethod`, `dictContentType`, `workspace`, `workspaceSize`, `safeBuffer`, `maxDictSize` | Режим загрузки различает копирование и ссылку; тип содержимого — готовый словарь и сырые байты. workspace и safeBuffer предоставляют память с явно заданной ёмкостью. |
 
-- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229)
+- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1616)
 
   стабильно с версии 1.10. При сжатии нескольких сообщений/блоков с использованием одного и того же словаря рекомендуется инициализировать его только один раз. LZ4_createCDict() создаст обработанный словарь, готовый к запуску будущих операций сжатия без задержки запуска. LZ4_CDict может быть создан один раз и использоваться несколькими thread одновременно, поскольку его использование доступно read-only. может быть выпущен после создания LZ4_CDict, поскольку его содержимое копируется в CDict.
 
   **Результат:** : обработанный словарь для сжатия или NULL в случае неудачи.
 
-  **Форма вызова [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229):**
+  **Форма вызова [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1616):**
 
   ```lm2
   archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -342,11 +342,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_3f7c1ab22daa31ba).
 
-- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987)
+- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1374)
 
   -*************************************************** Сжатие словаря ***************************************************
 
-  **Форма вызова [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987):**
+  **Форма вызова [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1374):**
 
   ```lm2
   archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2189444d6c02c9db).
 
-- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413)
+- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2800)
 
-  **Форма вызова [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413):**
+  **Форма вызова [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2800):**
 
   ```lm2
   archive\lz4\LZ4F_freeCDict(input_CDict)
@@ -372,11 +372,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_87a1ab23603124d8).
 
-- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829)
+- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2166)
 
   стабилен с версии 1.10.0. Этот API позволяет эффективно повторно использовать статический словарь много раз.
 
-  **Форма вызова [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829):**
+  **Форма вызова [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2166):**
 
   ```lm2
   archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -388,11 +388,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_827d28a166c98c79).
 
-- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955)
+- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2259)
 
   стабильно начиная с версии 1.10.0
 
-  **Форма вызова [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955):**
+  **Форма вызова [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2259):**
 
   ```lm2
   archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -404,13 +404,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_dffbd32229c9d603).
 
-- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974)
+- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2185)
 
   Используйте эту function для ссылки на статический словарь в LZ4_stream_t. Словарь должен оставаться доступным во время сжатия. LZ4_loadDict() запускает сброс, поэтому все предыдущие данные будут забыты. Тот же словарь должен быть загружен на стороне распаковки для успешного декодирования. Словарь полезен для лучшего сжатия небольших данных (диапазон KB). Хотя LZ4 сам принимает любые входные данные в качестве словаря, эффективность словаря также является предметом обсуждения. Если у вас есть сомнения, воспользуйтесь конструктором словарей Zstandard. Загрузка размера 0 разрешена и аналогична сбросу.
 
   **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-  **Форма вызова [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974):**
+  **Форма вызова [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
 
   ```lm2
   archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -422,11 +422,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b474b88fc128f4f6).
 
-- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844)
+- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2055)
 
   Предполагается, что LZ4_streamHCPtr инициализирован правильно.
 
-  **Форма вызова [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844):**
+  **Форма вызова [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2055):**
 
   ```lm2
   archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -438,13 +438,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b136e0761dcffdad).
 
-- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985)
+- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2196)
 
   v1.10.0+ То же, что LZ4_loadDict(), но использует немного больше процессора для более тщательного обращения к содержимому словаря. Ожидается, что это немного улучшит степень сжатия. Дополнительные затраты на процессор, вероятно, окупятся, если словарь будет повторно использоваться в нескольких сеансах.
 
   **Результат:** : размер загруженного словаря в byte (примечание: загружается только последний 64 KB a)
 
-  **Форма вызова [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985):**
+  **Форма вызова [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2196):**
 
   ```lm2
   archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -456,7 +456,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_21664c960e7bcfe3).
 
-- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036)
+- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2247)
 
   Если нельзя гарантировать, что последние 64 КБ останутся доступными в текущем месте memory, сохраните их в более безопасном месте (char* safeBuffer). ). Это схематически эквивалентно memcpy(), за которым следует LZ4_loadDict(), но это намного быстрее, поскольку LZ4_saveDict() не требует перестроения таблиц.
 
@@ -464,7 +464,7 @@
 
   : размер сохраненного словаря в byte (обязательно <= dictSize) или 0 в случае ошибки.
 
-  **Форма вызова [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036):**
+  **Форма вызова [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2247):**
 
   ```lm2
   archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -476,7 +476,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_245644ee0e8808fc).
 
-- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943)
+- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2154)
 
   сохранить содержимое истории (до 64 KB)  в предоставленный пользователем buffer @param safeBuffer.
 
@@ -484,7 +484,7 @@
   Эта function всегда успешна и ожидает, что ее argument будут действительными.
   С этой целью напомним, что (NULL,0)  допустим, а (NULL,!0) нет, и это приведет к сбою сегмента (или Assert() в зависимости от режима компиляции).
 
-  **Форма вызова [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943):**
+  **Форма вызова [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2154):**
 
   ```lm2
   archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -496,7 +496,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6a54d0b127fd9d33).
 
-- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414)
+- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14570)
 
   Требуется v1.4.0+ Создайте внутренний CDict из buffer `dict`. Для декомпрессии придется использовать тот же словарь.
 
@@ -513,7 +513,7 @@
   Примечание 5: Этот method не использует LDM (режим междугородной связи).
   Если вы хотите использовать LDM для большого содержимого словаря, предпочитайте использовать ZSTD_CCtx_refPrefix(), описанный ниже.
 
-  **Форма вызова [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414):**
+  **Форма вызова [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14570):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -525,11 +525,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3f17413822328e60).
 
-- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370)
+- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14642)
 
   Требуется v1.6.0+ То же, что и ZSTD_CCtx_loadDictionary(), но дает более точный контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?)
 
-  **Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370):**
+  **Форма вызова [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14642):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -541,7 +541,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_607374ecf6587de3).
 
-- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350)
+- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14970)
 
   Требуется v1.4.0+ Ссылка на подготовленный словарь, который будет использоваться для всех будущих сжатых frame. Обратите внимание, что parameter сжатия применяются внутри CDict и заменяют собой любые parameter сжатия, ранее установленные в CCtx. Игнорируемые parameter помечены как "superseded-by-cdict" в документации по перечислению ZSTD_cParameter. Игнорированные parameter будут использоваться снова, если CCtx будет возвращен в режим без словаря. Словарь останется действительным для будущих сжатых frame с использованием того же CCtx.
 
@@ -551,7 +551,7 @@
   Ссылка на новый словарь эффективно "discards" на любой предыдущий.
   Примечание 2: CDict просто упоминается, срок его службы должен пережить его использование в CCtx.
 
-  **Форма вызова [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350):**
+  **Форма вызова [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14970):**
 
   ```lm2
   archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -563,7 +563,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_62bb525677bb6a1d).
 
-- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949)
+- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15116)
 
   Требуется v1.4.0+ Создайте внутренний DDict из buffer dict, который будет использоваться для распаковки всех будущих frame. Словарь остается действительным для всех будущих frame до тех пор, пока он не будет явно недействителен или пока не будет загружен новый словарь.
 
@@ -575,7 +575,7 @@
   Вместо этого используйте ZSTD_DCtx_loadDictionary_byReference() для ссылки на содержимое словаря.
   Примечание 3: используйте ZSTD_DCtx_loadDictionary_advanced(), чтобы контролировать загрузку и интерпретацию содержимого словаря.
 
-  **Форма вызова [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949):**
+  **Форма вызова [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15116):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -587,11 +587,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_cc837f674d445e3a).
 
-- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925)
+- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15197)
 
   Требуется v1.6.0+ То же, что и ZSTD_DCtx_loadDictionary(), но дает прямой контроль над тем, как загружать словарь (путем копирования? по ссылке?) и как его интерпретировать (автоматически? принудительный необработанный режим? только полный режим?).
 
-  **Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925):**
+  **Форма вызова [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15197):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -603,7 +603,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7ce5520a8506281b).
 
-- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880)
+- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15319)
 
   Требуется v1.4.0+ Ссылка на подготовленный словарь, который будет использоваться для распаковки следующих frame. В режиме одиночного DDict словарь остается активным для распаковки будущих frame с использованием того же DCtx.
 
@@ -611,7 +611,7 @@
   Специально: ссылка на NULL DDict означает "return to no-dictionary mode".
   Примечание. 2: DDict только что упоминается, срок его службы должен пережить его использование из DCtx.
 
-  **Форма вызова [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880):**
+  **Форма вызова [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15319):**
 
   ```lm2
   archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -623,7 +623,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_32a0586a4f99cba0).
 
-- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844)
+- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14424)
 
   При сжатии нескольких сообщений или блоков с использованием одного и того же словаря рекомендуется обрабатывать словарь только один раз, поскольку это дорогостоящая операция. ZSTD_createCDict() создаст состояние на основе словаря. Полученное состояние можно использовать для будущих операций сжатия с очень ограниченными затратами на запуск. ZSTD_CDict может быть создан один раз и использоваться несколькими thread одновременно, поскольку его использование доступно read-only. может быть выпущен после создания ZSTD_CDict, поскольку его содержимое копируется в CDict. Примечание 1: рассмотрите экспериментальную function `ZSTD_createCDict_byReference()`, если вы предпочитаете не дублировать контент @dictBuffer. Примечание 2: ZSTD_CDict может быть создан из пустого @dictBuffer, и в этом случае единственное, что он транспортирует, — это @compressionLevel. Это может быть полезно в конвейере, использующем исключительно ZSTD_compress_usingCDict(), ожидающем parameter ZSTD_CDict с любыми данными, в том числе без известного словаря.
 
@@ -647,7 +647,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844):**
+  **Форма вызова [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14424):**
 
   ```lm2
   archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -659,9 +659,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_06471215fc1afac5).
 
-- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805)
+- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14388)
 
-  **Форма вызова [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805):**
+  **Форма вызова [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14388):**
 
   ```lm2
   archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -673,11 +673,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b6bcc1abbb1b473e).
 
-- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826)
+- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14368)
 
   Этот API является временным и, как ожидается, изменится или исчезнет в будущем!
 
-  **Форма вызова [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826):**
+  **Форма вызова [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14368):**
 
   ```lm2
   archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -689,7 +689,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5af12ec3d6fa4b3b).
 
-- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613)
+- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L14193)
 
   Создайте обработанный словарь, готовый начать операцию распаковки без задержки при запуске. dictBuffer можно освободить после создания DDict, поскольку его содержимое копируется внутри DDict.
 
@@ -713,7 +713,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613):**
+  **Форма вызова [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L14193):**
 
   ```lm2
   archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -725,9 +725,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6a8ab66afd95b092).
 
-- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785)
+- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14406)
 
-  **Форма вызова [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785):**
+  **Форма вызова [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14406):**
 
   ```lm2
   archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -739,11 +739,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_d7e3c880dff31b96).
 
-- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229)
+- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15846)
 
   ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() будет делать ставку на то, что размер src равен "small", а содержимое копируется, например ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() , что позволяет точно контролировать parameter сжатия, например ZSTD_createCDict_advanced(). Эти оценки возвращают error code, если dictSize слишком велик. Проверьте результат с помощью ZSTD_isError(). Примечание. Словари, созданные по ссылке (`ZSTD_dlm_byRef`), логически меньше.
 
-  **Форма вызова [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229):**
+  **Форма вызова [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15846):**
 
   ```lm2
   archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -755,9 +755,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7b98909dc81e2d4a).
 
-- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201)
+- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15818)
 
-  **Форма вызова [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201):**
+  **Форма вызова [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15818):**
 
   ```lm2
   archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -769,9 +769,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5af7d6123f171e3b).
 
-- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213)
+- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15830)
 
-  **Форма вызова [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213):**
+  **Форма вызова [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15830):**
 
   ```lm2
   archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -783,7 +783,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e774c65661fac9f3).
 
-- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408)
+- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L16025)
 
   function освобождает memory, выделенную ZSTD_createCDict(). Если передается pointer NULL, никакая операция не выполняется.
 
@@ -803,7 +803,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408):**
+  **Форма вызова [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L16025):**
 
   ```lm2
   archive\zstd\freeCDict(input_CDict)
@@ -815,7 +815,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b8f26b19fb621e5a).
 
-- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464)
+- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L16081)
 
   function освобождает memory, выделенную с помощью ZSTD_createDDict(). Если передается pointer NULL, никакая операция не выполняется.
 
@@ -835,7 +835,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464):**
+  **Форма вызова [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L16081):**
 
   ```lm2
   archive\zstd\freeDDict(input_ddict)
@@ -887,9 +887,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bf58228fbdd4a13d).
 
-- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132)
+- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15660)
 
-  **Форма вызова [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132):**
+  **Форма вызова [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15660):**
 
   ```lm2
   archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -901,9 +901,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fa5375ef900d0d39).
 
-- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152)
+- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15680)
 
-  **Форма вызова [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152):**
+  **Форма вызова [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15680):**
 
   ```lm2
   archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -915,9 +915,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c4f5334b719e9e88).
 
-- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429)
+- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L16158)
 
-  **Форма вызова [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429):**
+  **Форма вызова [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L16158):**
 
   ```lm2
   archive\zstd\sizeof_CDict(input_cdict)
@@ -929,9 +929,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_8fe3f13389cb8466).
 
-- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471)
+- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16200)
 
-  **Форма вызова [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471):**
+  **Форма вызова [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16200):**
 
   ```lm2
   archive\zstd\sizeof_DDict(input_ddict)
@@ -943,11 +943,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_072bdc2ab5be510c).
 
-- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423)
+- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14579)
 
   То же, что ZSTD_CCtx_loadDictionary(), но используется ссылка на содержимое словаря, а не копирование в CCtx. Это экономит немного memory, но также требует, чтобы `dict` переживал свое использование в `cctx`.
 
-  **Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423):**
+  **Форма вызова [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14579):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -959,11 +959,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a586a20ce5d40c8b).
 
-- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959)
+- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L15126)
 
   То же, что ZSTD_DCtx_loadDictionary(), но ссылается на содержимое `dict`, а не копирует его в `dctx`. Это экономит memory, если `dict` остается. Однако крайне важно, чтобы `dict` оставался доступным (и неизмененным) во время использования, поэтому он должен пережить распаковку.
 
-  **Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959):**
+  **Форма вызова [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L15126):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -975,11 +975,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c96cee22f3ba266f).
 
-- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854)
+- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14434)
 
   Создание обобщенного словаря для сжатия. Содержимое словаря просто ссылается на него, а не дублируется. Как следствие, `dictBuffer` **должен** пережить CDict, а его содержимое должно оставаться неизменным на протяжении всего времени существования CDict. примечание: эквивалент ZSTD_createCDict_advanced(), с dictLoadMethod==ZSTD_dlm_byRef
 
-  **Форма вызова [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854):**
+  **Форма вызова [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14434):**
 
   ```lm2
   archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -991,11 +991,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_64643ee7b93df014).
 
-- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622)
+- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14202)
 
   Требуется v1.6.0+. Создайте готовый словарь, готовый начать операцию распаковки без задержки при запуске. Содержимое словаря имеет ссылку и поэтому остается в dictBuffer. Важно, чтобы dictBuffer переживал DDict, он должен оставаться доступным для чтения на протяжении всего времени существования DDict.
 
-  **Форма вызова [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622):**
+  **Форма вызова [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14202):**
 
   ```lm2
   archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -1017,7 +1017,7 @@
 | `dict`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `zfhPtr`, `magicVariant`, `frameInfoPtr`, `frameInfo`, `header`, `headerSizeRes`, `blockSizeID`, `format` | Описание кадра или заголовка, в которое читатель помещает параметры формата; идентификатор размера блока и вариант заголовка выбирают нужный режим. |
 
-- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504)
+- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1815)
 
   Когда данные необходимо сгенерировать и отправить немедленно, не дожидаясь полного заполнения блока, можно вызвать LZ4_flush(). Он немедленно сжимает любые данные, буферизованные в cctx. Каждый вызов заполняет dstBuffer или завершает сброс (v1.11.0+): хотя он возвращает dstCapacity, вывод может остаться: снова вызовите LZ4F_flush() с любым dstCapacity. В однопоточном режиме один вызов завершает сброс, когда dstCapacity >= LZ4F_compressBound(0, prefsPtr). . Первый вызов сжимает буферизованный ввод: после его возврата ввод больше не читается (см. LZ4F_srcStableUntilFlush). LZ4F_compressUpdate()  может следовать за неполным сбросом: оставшийся вывод идет первым. `cOptPtr` не является обязательным: можно предоставить NULL, все параметры будут установлены по умолчанию.
 
@@ -1025,7 +1025,7 @@
   dstCapacity == 0  отклонено (LZ4F_ERROR_dstCapacity_tooSmall), когда вывод остается без изменения frame.
   LZ4F_flush() требует наличия текущего frame.
 
-  **Форма вызова [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504):**
+  **Форма вызова [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1815):**
 
   ```lm2
   archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -1037,11 +1037,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_ec3c95732054f619).
 
-- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848)
+- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L998)
 
   **Результат:** , в скалярном format (size_t), максимальный размер блока, связанный с @blockSizeID, или error code (можно проверить с помощью LZ4F_isError()), если @blockSizeID недействителен.
 
-  **Форма вызова [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848):**
+  **Форма вызова [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L998):**
 
   ```lm2
   archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -1053,7 +1053,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b5fdfcd9b267dfe1).
 
-- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722)
+- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1862)
 
   Эта function извлекает parameter frame (макс. blockSize, dictID, etc.). Его использование не является обязательным: пользователь также может напрямую вызвать LZ4F_decompress().
 
@@ -1064,7 +1064,7 @@
   : подсказка о том, сколько byte srcSize ожидает LZ4F_decompress() для следующего вызова, или error code, который можно проверить с помощью LZ4F_isError(). Примечание 1 : в случае ошибки dctx не изменяется. Операции декодирования могут возобновиться с того места, где они были остановлены.
   Примечание 2: parameter frame *копируются* в уже выделенную structure LZ4F_frameInfo_t.
 
-  **Форма вызова [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722):**
+  **Форма вызова [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1862):**
 
   ```lm2
   archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1076,7 +1076,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_81734c5f1e7c9f60).
 
-- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245)
+- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1632)
 
   v1.9.0+ Укажите размер заголовка frame, начинающийся с `src`. `srcSize` , который должен быть >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, чего достаточно для декодирования длины заголовка.
 
@@ -1085,7 +1085,7 @@
 
   : размер заголовка frame или error code, который можно проверить с помощью LZ4F_isError().
 
-  **Форма вызова [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245):**
+  **Форма вызова [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1632):**
 
   ```lm2
   archive\lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1097,13 +1097,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f89a1e927bcd6da3).
 
-- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637)
+- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1945)
 
   v1.11.0+ Подготавливает @dctx к декодированию frame, начиная с одного из его блоков, а не с его начала. Типичным вариантом использования является произвольный доступ с использованием информации, записанной во время предыдущего прохода декодирования. Начало блока можно определить, предоставив LZ4F_decompress() именно указанный объем входных данных: декодирование затем прекращается сразу после заголовка блока (блок начинается в начале этого заголовка). : parameter frame, предоставленные LZ4F_getFrameInfo(). : положение блока в декодированном содержимом frame. , @dictSize: данные, на которые может ссылаться блок, которые должны быть сохранены во время предыдущего прохода декодирования: - связанные блоки: копия (до) 64 KB , декодированная непосредственно перед блоком. Если декодировано меньше 64 KB , им должен предшествовать конец словаря frame, если таковой имеется. Сохранение 64 KB  за точку возобновления — это стоимость произвольного доступа внутри frame с использованием связанных блоков. - независимые блоки: словарь фрейма, если он есть, или NULL. Никакой истории не нужно. должен оставаться доступным до конца frame. Затем предоставьте LZ4F_decompress() сжатые данные, начиная с заголовка блока. Контрольные суммы блоков и размер содержимого остаются проверенными, но контрольная сумма содержимого, охватывающая весь frame, пропускается. Любое декодирование, выполняемое в @dctx, прекращается.
 
   **Результат:** : 0 или error code (можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637):**
+  **Форма вызова [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1945):**
 
   ```lm2
   archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1115,11 +1115,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_50eaa9b6efe028c6).
 
-- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638)
+- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L7118)
 
   byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
-  **Форма вызова [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638):**
+  **Форма вызова [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L7118):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
@@ -1131,9 +1131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2f61eaf6328d196d).
 
-- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825)
+- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L6105)
 
-  **Форма вызова [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825):**
+  **Форма вызова [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L6105):**
 
   ```lm2
   archive\lzma_sdk\XzBlock_Parse(input_p input_header)
@@ -1145,9 +1145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_384306a894335c5d).
 
-- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813)
+- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6093)
 
-  **Форма вызова [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813):**
+  **Форма вызова [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6093):**
 
   ```lm2
   archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
@@ -1159,9 +1159,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b5a103ed4d363a4a).
 
-- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968)
+- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7588)
 
-  **Форма вызова [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968):**
+  **Форма вызова [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7588):**
 
   ```lm2
   archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
@@ -1173,9 +1173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b4022215fd42b336).
 
-- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731)
+- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14260)
 
-  **Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731):**
+  **Форма вызова [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14260):**
 
   ```lm2
   archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -1187,13 +1187,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a522d9c627454efb).
 
-- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752)
+- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14281)
 
   srcSize должен быть достаточно большим, то есть >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 
   **Результат:** : размер заголовка frame или error code (если srcSize слишком мал)
 
-  **Форма вызова [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752):**
+  **Форма вызова [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14281):**
 
   ```lm2
   archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -1213,7 +1213,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6d220f0cceac8118).
 
-- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710)
+- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14347)
 
   Возвращает размер распакованного содержимого, хранящегося в заголовке frame ZSTD.
 
@@ -1241,7 +1241,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710):**
+  **Форма вызова [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14347):**
 
   ```lm2
   archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -1253,14 +1253,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_13af5c9a3b508a69).
 
-- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155)
+- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384)
 
   Требуется v1.6.0+ для декодирования заголовка frame в `zfhPtr` или требуется более крупный `srcSize`.
 
   **Результат:** : 0 => заголовок заполнен, `zfhPtr` заполнен правильно,
   >0 => `srcSize`  слишком мал, @return value — это желаемая сумма `srcSize`, `zfhPtr` не заполнен или error code, который можно проверить с помощью ZSTD_isError().
 
-  **Форма вызова [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155):**
+  **Форма вызова [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384):**
 
   ```lm2
   archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -1272,11 +1272,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a271e91beaeb99ec).
 
-- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172)
+- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15401)
 
   то же, что ZSTD_getFrameHeader(), с добавленной возможностью выбора format (например, ZSTD_f_zstd1_magicless)
 
-  **Форма вызова [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172):**
+  **Форма вызова [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15401):**
 
   ```lm2
   archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -1288,11 +1288,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_2346f1c391c9ea22).
 
-- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393)
+- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L16122)
 
   сообщает, сколько данных было принято (прочитано из ввода), использовано (ввод фактически сжат) и произведено (выведено) для текущего frame. Примечание. (принято-потреблено) — это объем входных данных, буферизованных во внутренней буферизации, но еще не сжатых. Агрегирует прогресс внутри активных worker thread.
 
-  **Форма вызова [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393):**
+  **Форма вызова [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L16122):**
 
   ```lm2
   archive\zstd\getFrameProgression(input_cctx)
@@ -1314,11 +1314,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_357cc420a044f45f).
 
-- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593)
+- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L14173)
 
   Сообщает, начинается ли содержимое `buffer` с допустимым идентификатором frame. Примечание. Идентификатор frame — это 4 byte. Если `size < 4`, @return всегда будет 0. Примечание 2: Идентификаторы устаревших frame считаются действительными только в том случае, если включена поддержка устаревших версий. Примечание 3: Идентификаторы frame с возможностью пропуска считаются действительными.
 
-  **Форма вызова [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593):**
+  **Форма вызова [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L14173):**
 
   ```lm2
   archive\zstd\isFrame(input_buffer input_size)
@@ -1330,11 +1330,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e42cdb55c836df41).
 
-- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600)
+- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14180)
 
   Сообщает, начинается ли содержимое `buffer` с допустимого идентификатора frame для пропускаемого frame.
 
-  **Форма вызова [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600):**
+  **Форма вызова [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14180):**
 
   ```lm2
   archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -1346,13 +1346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9dad9af652a2116d).
 
-- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187)
+- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15416)
 
   Учитывая array ZSTD_Sequence, удалите все последовательности, которые представляют разделители блоков/последние литералы, объединив их с литералами следующей последовательности.
 
   **Результат:** : количество последовательностей, оставшихся после слияния
 
-  **Форма вызова [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187):**
+  **Форма вызова [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15416):**
 
   ```lm2
   archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -1364,13 +1364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_78817dc0b704ec5a).
 
-- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237)
+- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15771)
 
   Извлекает содержимое пропускаемого frame zstd, начиная с @src, и записывает его в buffer @dst.
 
   **Результат:** : количество записанных byte или ошибка ZSTD.
 
-  **Форма вызова [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237):**
+  **Форма вызова [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15771):**
 
   ```lm2
   archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -1382,13 +1382,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c2bf796aa3e0957d).
 
-- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217)
+- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15749)
 
   Генерирует пропускаемый frame zstd, содержащий данные, заданные src, и записывает его в buffer dst.
 
   **Результат:** : количество записанных byte или ошибка ZSTD.
 
-  **Форма вызова [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217):**
+  **Форма вызова [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15749):**
 
   ```lm2
   archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
@@ -1406,11 +1406,11 @@
 | --- | --- |
 | `code`, `functionResult` | Результат операции или выделенный код ошибки. Его проверяют либо преобразуют в имя ошибки тем же семейством LZ4/Zstandard. |
 
-- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539)
+- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2999)
 
   прежнее имя, сохранено для совместимости
 
-  **Форма вызова [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539):**
+  **Форма вызова [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2999):**
 
   ```lm2
   archive\lz4\LZ4F_getErrorCode(input_functionResult)
@@ -1422,11 +1422,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_9d8371761afd7873).
 
-- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859)
+- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1039)
 
   < возвращаемая string error code; для отладки
 
-  **Форма вызова [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859):**
+  **Форма вызова [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1039):**
 
   ```lm2
   archive\lz4\LZ4F_getErrorName(input_code)
@@ -1438,11 +1438,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_d0700752777414d1).
 
-- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869)
+- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1049)
 
   < сообщает, когда результатом function является error code
 
-  **Форма вызова [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869):**
+  **Форма вызова [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1049):**
 
   ```lm2
   archive\lz4\LZ4F_isError(input_code)
@@ -1463,11 +1463,11 @@
 | `prefix`, `prefixSize`, `dictSize` | Содержимое словаря или префикса и его длина в байтах. В вариантах byReference исходные байты сохраняют до завершения использования контекстом. |
 | `params`, `param`, `value`, `compressionLevel`, `cctxParams`, `cParams`, `cparams`, `fparams` | Набор параметров, идентификатор изменяемого параметра и его значение. Параметры сжатия, кадра и декодирования имеют разные типы. |
 
-- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880)
+- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2926)
 
   Проверка размера context: v1.11.0+ Эти function возвращают общий объем memory, занимаемый предоставленным context.
 
-  **Форма вызова [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880):**
+  **Форма вызова [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2926):**
 
   ```lm2
   archive\lz4\LZ4F_cctx_size(input_cctx)
@@ -1479,9 +1479,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_90399fc52058e896).
 
-- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890)
+- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2936)
 
-  **Форма вызова [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890):**
+  **Форма вызова [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2936):**
 
   ```lm2
   archive\lz4\LZ4F_dctx_size(input_dctx)
@@ -1493,14 +1493,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_19025645f5c9748a).
 
-- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393)
+- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2780)
 
   v1.11.0+ (экспериментальная, см. LZ4F_preferences_t.nbWorkers)
 
   **Результат:** : максимальное количество worker thread, которые может использовать context сжатия:
   0, когда эта библиотека скомпилирована без поддержки многопоточности (LZ4F_MULTITHREAD), в противном случае ограничение применяется к LZ4F_preferences_t.nbWorkers (1024,  или 128 в битовых системах 32).
 
-  **Форма вызова [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393):**
+  **Форма вызова [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2780):**
 
   ```lm2
   archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1512,9 +1512,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_4feb96acae0c09df).
 
-- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398)
+- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2785)
 
-  **Форма вызова [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398):**
+  **Форма вызова [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2785):**
 
   ```lm2
   archive\lz4\LZ4F_getVersion()
@@ -1526,13 +1526,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6c992c810a9d4bf8).
 
-- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578)
+- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15804)
 
   Аналогично ZSTD_CCtx_getParameter. Получите запрошенное значение одного parameter сжатия, выбранного перечислением ZSTD_cParameter.
 
   **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578):**
+  **Форма вызова [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15804):**
 
   ```lm2
   archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -1544,11 +1544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ded0f917ca2b318a).
 
-- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519)
+- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14692)
 
   Инициализирует parameter сжатия cctxParams в соответствии с уровнем сжатия. Все остальные parameter сбрасываются до значений по умолчанию.
 
-  **Форма вызова [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519):**
+  **Форма вызова [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14692):**
 
   ```lm2
   archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -1560,7 +1560,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_801eefdd93e7c15b).
 
-- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505)
+- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14678)
 
   Инициализируйте существующий object parameter сжатия, используя значение ZSTD_parameters. parameter сжатия и parameter frame берутся из params; все остальные настройки возвращаются к значениям по умолчанию. Примените object parameter к context сжатия с помощью ZSTD_CCtx_setParametersUsingCCtxParams, прежде чем использовать этот context для сжатия.
 
@@ -1572,10 +1572,10 @@
   Example:
       return: int
       run:
-          @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+          @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
           if: options = 0
               return: 0
-          c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+          archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
           size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
           c.ZSTD_freeCCtxParams(options)
           return: c.ZSTD_isError(status) = 0
@@ -1583,7 +1583,7 @@
 
   Подготовленный пример LMX: создаёт и освобождает собственный native object parameter и проверяет native код состояния. Загрузите binding zstd с профилем native заголовка для расширенного API. Пример только настраивает parameter и не сжимает данные. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505):**
+  **Форма вызова [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14678):**
 
   ```lm2
   archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -1595,11 +1595,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_69505a85fb6391d9).
 
-- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391)
+- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L16008)
 
   Сбросьте параметры к значениям по умолчанию.
 
-  **Форма вызова [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391):**
+  **Форма вызова [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L16008):**
 
   ```lm2
   archive\zstd\CCtxParams_reset(input_params)
@@ -1611,13 +1611,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_f8f424ebeb24753e).
 
-- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486)
+- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14659)
 
   Требуется версия 1.4.0+ Аналогично ZSTD_CCtx_setParameter. Установите один parameter сжатия, выбранный перечислением ZSTD_cParameter. parameter должны быть применены к ZSTD_CCtx с помощью ZSTD_CCtx_setParametersUsingCCtxParams().
 
   **Результат:** : код, обозначающий успех или неудачу (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486):**
+  **Форма вызова [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14659):**
 
   ```lm2
   archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -1629,13 +1629,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_2970801b0014132e).
 
-- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561)
+- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15787)
 
   Получите запрошенное значение parameter сжатия, выбранное перечислением ZSTD_cParameter, и сохраните его в значении int*.
 
   **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561):**
+  **Форма вызова [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15787):**
 
   ```lm2
   archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -1647,7 +1647,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a84059c77d420e5f).
 
-- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448)
+- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14604)
 
   Требуется v1.4.0+ Ссылка на префикс (словарь одноразового использования) для следующего сжатого frame. Префикс используется **только один раз**. Таблицы удаляются в конце frame (ZSTD_e_end). Для правильной регенерации данных для декомпрессии потребуется тот же префикс. Сжатие с префиксом по результату аналогично выполнению сравнения и его сжатию, но выполняется намного быстрее, особенно во время распаковки (скорость сжатия настраивается в зависимости от уровня сжатия). Этот method совместим с LDM (режим междугородной связи).
 
@@ -1662,7 +1662,7 @@
   Примечание 4: по умолчанию префикс интерпретируется как необработанное содержимое (ZSTD_dct_rawContent).
   Используйте экспериментальную функцию ZSTD_CCtx_refPrefix_advanced(), чтобы изменить интерпретацию словаря.
 
-  **Форма вызова [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448):**
+  **Форма вызова [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14604):**
 
   ```lm2
   archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -1674,11 +1674,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_f2b4d49ad6f0de55).
 
-- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388)
+- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14622)
 
   То же, что ZSTD_CCtx_refPrefix(), но дает более точный контроль над тем, как интерпретировать содержимое префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?)
 
-  **Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388):**
+  **Форма вызова [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14622):**
 
   ```lm2
   archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -1690,14 +1690,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_db33a091ad0af70f).
 
-- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287)
+- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14516)
 
   Установите все parameter, представленные в `cparams`, в рабочий `cctx.`. Примечание. При изменении parameter во время сжатия (только режим MT) обратите внимание, что изменения parameter .windowLog будут игнорироваться.
 
   **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
   В случае сбоя никакие parameter не обновляются.
 
-  **Форма вызова [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287):**
+  **Форма вызова [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14516):**
 
   ```lm2
   archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -1709,13 +1709,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_743e7d1d99721176).
 
-- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301)
+- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14530)
 
   Установите все parameter, предусмотренные в `fparams`, в рабочий `cctx.`.
 
   **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301):**
+  **Форма вызова [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14530):**
 
   ```lm2
   archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -1727,7 +1727,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_8e4e9c64711e31fd).
 
-- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271)
+- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14500)
 
   Установите один parameter сжатия, выбранный перечислением ZSTD_cParameter. Все parameter имеют допустимые границы. Границы можно запросить с помощью ZSTD_cParam_getBounds(). Предоставление значения за пределами границы либо зафиксирует его, либо вызовет ошибку (в зависимости от parameter). Установка parameter обычно возможна только во время инициализации frame (перед началом сжатия). Исключение: при использовании многопоточного режима (nbWorkers >= 1),  следующие parameter могут быть обновлены при сжатии _during_ (в пределах того же frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and Strategy. новые parameter будут активны только для следующего задания (после сброса()).
 
@@ -1753,7 +1753,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271):**
+  **Форма вызова [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14500):**
 
   ```lm2
   archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1765,11 +1765,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_93c9693e62b6a194).
 
-- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330)
+- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14950)
 
   Примените набор ZSTD_CCtx_params к context сжатия. Это можно сделать даже после начала сжатия, если nbWorkers==0, , это не повлияет, пока не будет начато новое сжатие. если nbWorkers>=1, новые parameter будут выбраны при следующем задании, с некоторыми ограничениями (windowLog, pledgedSrcSize, nbWorkers, jobSize,  и overlapLog не обновляются).
 
-  **Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330):**
+  **Форма вызова [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14950):**
 
   ```lm2
   archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1781,13 +1781,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6d0a56829cd2948f).
 
-- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315)
+- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14544)
 
   Установите все parameter, предусмотренные в `params`, в рабочий `cctx.`.
 
   **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315):**
+  **Форма вызова [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14544):**
 
   ```lm2
   archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1799,13 +1799,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_de4aab0228e56298).
 
-- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863)
+- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15092)
 
   Получите запрошенное значение parameter декомпрессии, выбранное перечислением ZSTD_dParameter, и сохраните его в значении int*.
 
   **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863):**
+  **Форма вызова [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15092):**
 
   ```lm2
   archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1817,7 +1817,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_61a80d3a9f791f59).
 
-- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991)
+- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158)
 
   Требуется v1.4.0+. Ссылка на префикс (словарь одноразового использования) для распаковки. Это операция, обратная ZSTD_CCtx_refPrefix(), и она должна использовать тот же префикс, который использовался при сжатии. Префикс используется **только один раз**: - ZSTD_decompressDCtx() использует его ровно для одного вызова, включая все frame в объединенном вводе. Вызов использует префикс, даже если входные данные пусты, содержат только пропускаемые frame или выдают ошибку. - ZSTD_decompressStream() использует его до тех пор, пока первый frame не будет полностью декодирован и сброшен, на что указывает return value 0. Сюда входят пустые frame и frame с возможностью пропуска, даже если они не производят вывода. function явного словаря ZSTD_decompress_usingDict() и ZSTD_decompress_usingDDict() вместо этого используют argument словаря и не используют префикс, настроенный в DCtx.
 
@@ -1830,7 +1830,7 @@
   Используйте ZSTD_DCtx_refPrefix_advanced() для изменения dictMode (Экспериментальный раздел). Примечание 4: Ссылка на префикс необработанного содержимого практически не требует затрат ни процессора, ни memory.
   Полный словарь обходится дороже, так как требует построения таблиц.
 
-  **Форма вызова [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991):**
+  **Форма вызова [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158):**
 
   ```lm2
   archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1842,11 +1842,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5756e43130beb926).
 
-- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905)
+- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15177)
 
   То же, что и ZSTD_DCtx_refPrefix(), но дает более точный контроль над интерпретацией содержимого префикса (автоматически? принудительный необработанный режим (по умолчанию)? только полный режим?). Префикс имеет такое же поведение одноразового использования и сброса, как описано в ZSTD_DCtx_refPrefix().
 
-  **Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905):**
+  **Форма вызова [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15177):**
 
   ```lm2
   archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1866,13 +1866,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_d3c29a0d00eaf687).
 
-- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112)
+- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15341)
 
   Отказывается выделять внутренние buffer для frame, требующих размера окна, превышающего предусмотренный предел. Это защищает context декодера от резервирования слишком большого количества memory для себя (потенциальный сценарий атаки). Этот parameter полезен только в потоковом режиме, поскольку в однопроходном режиме внутренний buffer не выделяется. По умолчанию context распаковки принимает все размеры окон <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
 
   **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112):**
+  **Форма вызова [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15341):**
 
   ```lm2
   archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1884,13 +1884,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_80731b804c70b4db).
 
-- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847)
+- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L15076)
 
   Установите один parameter сжатия, выбранный перечислением ZSTD_dParameter. Все parameter имеют допустимые границы. Границы можно запросить с помощью ZSTD_dParam_getBounds(). Предоставление значения за пределами границы либо зафиксирует его, либо вызовет ошибку (в зависимости от parameter). Установка parameter возможна только во время инициализации frame (до начала распаковки).
 
   **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847):**
+  **Форма вызова [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L15076):**
 
   ```lm2
   archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1902,11 +1902,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a93ca57ef335f1e9).
 
-- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545)
+- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L14158)
 
   Оптимизировать parameters для заданных `srcSize` и `dictSize`. Если `srcSize` неизвестен, используйте ZSTD_CONTENTSIZE_UNKNOWN. При отсутствии dictionary `dictSize` должен быть `0`. cPar может быть недопустимым: в возвращаемой @return struct все parameters ограничиваются допустимым range. Эта function никогда не завершается ошибкой (wide contract)
 
-  **Форма вызова [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545):**
+  **Форма вызова [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L14158):**
 
   ```lm2
   archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1918,7 +1918,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_af69013399075e52).
 
-- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303)
+- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13802)
 
   Все parameter должны принадлежать интервалу с нижней и верхней границей, иначе они либо вызовут ошибку, либо будут автоматически ограничены.
 
@@ -1926,7 +1926,7 @@
   - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
   - нижняя и верхняя границы, оба включительно
 
-  **Форма вызова [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303):**
+  **Форма вызова [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13802):**
 
   ```lm2
   archive\zstd\cParam_getBounds(input_cParam)
@@ -1938,13 +1938,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0638446e33efbb21).
 
-- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329)
+- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13838)
 
   Убедитесь, что значения параметров находятся в пределах разрешенного диапазона.
 
   **Результат:** 0 в случае успеха или error code (можно проверить с помощью ZSTD_isError())
 
-  **Форма вызова [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329):**
+  **Форма вызова [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13838):**
 
   ```lm2
   archive\zstd\checkCParams(input_params)
@@ -1956,11 +1956,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b869fe1f5d9a625d).
 
-- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289)
+- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15906)
 
   ZSTD_CCtx_params : Краткое руководство : - ZSTD_createCCtxParams() : Создать structure ZSTD_CCtx_params - ZSTD_CCtxParams_setParameter() : Поместить parameter один за другим в существующую structure ZSTD_CCtx_params. Это похоже на ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Применить parameter к существующему CCtx. Эти parameter будут применяться ко всем последующим frame. - ZSTD_compressStream2(): выполнить сжатие с использованием CCtx. - ZSTD_freeCCtxParams() : Освободить memory, принять pointer NULL.
 
-  **Форма вызова [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289):**
+  **Форма вызова [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15906):**
 
   ```lm2
   archive\zstd\createCCtxParams()
@@ -1972,7 +1972,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3dc4ec7ad278a871).
 
-- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380)
+- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13909)
 
   Все parameter должны принадлежать интервалу с нижней и верхней границей, иначе они либо вызовут ошибку, либо будут автоматически ограничены.
 
@@ -1980,7 +1980,7 @@
   - field статуса ошибки, которое необходимо проверить с помощью ZSTD_isError().
   - как нижняя, так и верхняя границы включительно
 
-  **Форма вызова [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380):**
+  **Форма вызова [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13909):**
 
   ```lm2
   archive\zstd\dParam_getBounds(input_dParam)
@@ -1992,9 +1992,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_566072334303ae06).
 
-- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414)
+- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16143)
 
-  **Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414):**
+  **Форма вызова [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16143):**
 
   ```lm2
   archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -2006,9 +2006,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_63daf399bfb00f0a).
 
-- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313)
+- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13822)
 
-  **Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313):**
+  **Форма вызова [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13822):**
 
   ```lm2
   archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -2020,9 +2020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_d7d6a878e04b7eca).
 
-- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16148)
 
-  **Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419):**
+  **Форма вызова [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16148):**
 
   ```lm2
   archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -2034,9 +2034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e17b59ec85ca081b).
 
-- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318)
+- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13827)
 
-  **Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318):**
+  **Форма вызова [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13827):**
 
   ```lm2
   archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -2048,11 +2048,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_af004c4456b31fea).
 
-- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397)
+- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16014)
 
   принять pointer NULL
 
-  **Форма вызова [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397):**
+  **Форма вызова [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16014):**
 
   ```lm2
   archive\zstd\freeCCtxParams(input_params)
@@ -2064,12 +2064,12 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a988b594bb4a21c9).
 
-- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870)
+- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14450)
 
   **Результат:** structure ZSTD_compressionParameters для выбранного уровня сжатия и расчетное значение srcSize.
   `estimatedSrcSize`  не являются обязательными, выберите 0, если неизвестно.
 
-  **Форма вызова [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870):**
+  **Форма вызова [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14450):**
 
   ```lm2
   archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -2081,11 +2081,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a3addaaba370fde2).
 
-- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886)
+- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L14466)
 
   то же, что ZSTD_getCParams(), но @return полный object `ZSTD_parameters` вместо подкомпонента `ZSTD_compressionParameters`. Все field `ZSTD_frameParameters` установлены по умолчанию: contentSize=1, checksum=0, noDictID=0.
 
-  **Форма вызова [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886):**
+  **Форма вызова [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L14466):**
 
   ```lm2
   archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -2097,11 +2097,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_622bc55c200ead3e).
 
-- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336)
+- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12295)
 
   Установите размер внутреннего buffer, используемый function этой библиотеки для размера файла. Размер buffer по умолчанию составляет 8192 byte. Эту function необходимо вызывать после gzopen() или gzdopen() и перед любыми другими вызовами, которые читают или записывают файл. Выделение буферной memory всегда откладывается до первого чтения или записи. Выделяется в три раза больший размер буферного пространства. Больший размер buffer, например, 64К или 128Кбайт, заметно увеличит скорость распаковки (чтения).
 
-  **Форма вызова [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336):**
+  **Форма вызова [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12295):**
 
   ```lm2
   archive\zlib\gzsetparams(input_file input_level input_strategy)

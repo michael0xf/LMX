@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.uInt` | — |
+| `adler` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `uInt` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
@@ -25,7 +27,7 @@ These functions are not related to compression but are exported anyway because t
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32`](../archive.lm2#L10412):**
+**Call shape [`adler32`](../archive.lm2#L12586):**
 
 ```lm2
 archive\zlib\adler32(input_adler input_buf input_len)
@@ -43,9 +45,11 @@ Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
@@ -53,7 +57,7 @@ ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_combine`](../archive.lm2#L10495):**
+**Call shape [`adler32_combine`](../archive.lm2#L12669):**
 
 ```lm2
 archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
@@ -73,9 +77,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off64_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off64_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
@@ -83,7 +89,7 @@ ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_combine64`](../archive.lm2#L10474):**
+**Call shape [`adler32_combine64`](../archive.lm2#L12648):**
 
 ```lm2
 archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
@@ -103,9 +109,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `adler` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.z_size_t` | — |
+| `adler` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `z_size_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )
@@ -127,7 +135,7 @@ if (adler != original_adler) error();
 
 **Native result:** `uLong`.
 
-**Call shape [`adler32_z`](../archive.lm2#L10443):**
+**Call shape [`adler32_z`](../archive.lm2#L12617):**
 
 ```lm2
 archive\zlib\adler32_z(input_adler input_buf input_len)
@@ -145,10 +153,12 @@ Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -158,7 +168,7 @@ The following utility functions are implemented on top of the basic stream-orien
 
 **Native result:** `int`.
 
-**Call shape [`compress`](../archive.lm2#L10970):**
+**Call shape [`compress`](../archive.lm2#L12473):**
 
 ```lm2
 archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -176,11 +186,13 @@ Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
 | `level` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )
@@ -194,7 +206,7 @@ buffer.
 
 **Native result:** `int`.
 
-**Call shape [`compress2`](../archive.lm2#L11002):**
+**Call shape [`compress2`](../archive.lm2#L12505):**
 
 ```lm2
 archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -212,11 +224,13 @@ Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
 | `level` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )
@@ -232,7 +246,7 @@ The _z versions of the functions take size_t length arguments.
 
 **Native result:** `int`.
 
-**Call shape [`compress2_z`](../archive.lm2#L11062):**
+**Call shape [`compress2_z`](../archive.lm2#L12570):**
 
 ```lm2
 archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -250,7 +264,9 @@ Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `c.uLong` | — |
+| `sourceLen` | `uLong` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
@@ -264,7 +280,7 @@ Z_STREAM_ERROR if the level parameter is invalid.
 
 **Native result:** `uLong`.
 
-**Call shape [`compressBound`](../archive.lm2#L10030):**
+**Call shape [`compressBound`](../archive.lm2#L13183):**
 
 ```lm2
 archive\zlib\compressBound(input_sourceLen)
@@ -282,7 +298,9 @@ Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sourceLen` | `c.z_size_t` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**LMX result type:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
@@ -292,7 +310,7 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 
 **Native result:** `z_size_t`.
 
-**Call shape [`compressBound_z`](../archive.lm2#L10062):**
+**Call shape [`compressBound_z`](../archive.lm2#L13295):**
 
 ```lm2
 archive\zlib\compressBound_z(input_sourceLen)
@@ -310,10 +328,12 @@ Source: [compress.c:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -321,7 +341,7 @@ ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef
 
 **Native result:** `int`.
 
-**Call shape [`compress_z`](../archive.lm2#L11078):**
+**Call shape [`compress_z`](../archive.lm2#L12541):**
 
 ```lm2
 archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -341,9 +361,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.uInt` | — |
+| `crc` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `uInt` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
@@ -360,7 +382,7 @@ negative, the result has no meaning or utility.
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32`](../archive.lm2#L10426):**
+**Call shape [`crc32`](../archive.lm2#L12600):**
 
 ```lm2
 archive\zlib\crc32(input_crc input_buf input_len)
@@ -378,9 +400,11 @@ Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
@@ -388,7 +412,7 @@ ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine`](../archive.lm2#L10502):**
+**Call shape [`crc32_combine`](../archive.lm2#L12676):**
 
 ```lm2
 archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
@@ -408,9 +432,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off64_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off64_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
@@ -418,7 +444,7 @@ ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine64`](../archive.lm2#L10481):**
+**Call shape [`crc32_combine64`](../archive.lm2#L12655):**
 
 ```lm2
 archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
@@ -438,7 +464,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_off_t` | — |
+| `arg1` | `z_off_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
@@ -446,7 +474,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_gen`](../archive.lm2#L10050):**
+**Call shape [`crc32_combine_gen`](../archive.lm2#L13273):**
 
 ```lm2
 archive\zlib\crc32_combine_gen(input_arg1)
@@ -466,7 +494,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_off64_t` | — |
+| `arg1` | `z_off64_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
@@ -474,7 +504,7 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_gen64`](../archive.lm2#L10040):**
+**Call shape [`crc32_combine_gen64`](../archive.lm2#L13253):**
 
 ```lm2
 archive\zlib\crc32_combine_gen64(input_arg1)
@@ -494,9 +524,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc1` | `c.uLong` | — |
-| `crc2` | `c.uLong` | — |
-| `op` | `c.uLong` | — |
+| `crc1` | `uLong` | — |
+| `crc2` | `uLong` | — |
+| `op` | `uLong` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
@@ -509,7 +541,7 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_combine_op`](../archive.lm2#L10017):**
+**Call shape [`crc32_combine_op`](../archive.lm2#L13170):**
 
 ```lm2
 archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
@@ -527,9 +559,11 @@ Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.z_size_t` | — |
+| `crc` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `z_size_t` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
@@ -548,7 +582,7 @@ if (crc != original_crc) error();
 
 **Native result:** `uLong`.
 
-**Call shape [`crc32_z`](../archive.lm2#L10460):**
+**Call shape [`crc32_z`](../archive.lm2#L12634):**
 
 ```lm2
 archive\zlib\crc32_z(input_crc input_buf input_len)
@@ -566,8 +600,10 @@ Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
@@ -595,7 +631,7 @@ this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape [`deflate`](../archive.lm2#L10684):**
+**Call shape [`deflate`](../archive.lm2#L12803):**
 
 ```lm2
 archive\zlib\deflate(input_strm input_flush)
@@ -613,8 +649,10 @@ Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `sourceLen` | `c.uLong` | — |
+| `strm` | `z_streamp` | — |
+| `sourceLen` | `uLong` | — |
+
+**LMX result type:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
@@ -627,7 +665,7 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 
 **Native result:** `uLong`.
 
-**Call shape [`deflateBound`](../archive.lm2#L10639):**
+**Call shape [`deflateBound`](../archive.lm2#L13081):**
 
 ```lm2
 archive\zlib\deflateBound(input_strm input_sourceLen)
@@ -645,8 +683,10 @@ Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `strm` | `z_streamp` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**LMX result type:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
@@ -675,7 +715,7 @@ Shifts are used to approximate divisions, for speed.
 
 **Native result:** `z_size_t`.
 
-**Call shape [`deflateBound_z`](../archive.lm2#L10654):**
+**Call shape [`deflateBound_z`](../archive.lm2#L13096):**
 
 ```lm2
 archive\zlib\deflateBound_z(input_strm input_sourceLen)
@@ -693,8 +733,10 @@ Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.z_streamp` | — |
-| `source` | `c.z_streamp` | — |
+| `dest` | `z_streamp` | — |
+| `source` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
@@ -719,7 +761,7 @@ doesn't have enough memory anyway to duplicate compression states).
 
 **Native result:** `int`.
 
-**Call shape [`deflateCopy`](../archive.lm2#L10110):**
+**Call shape [`deflateCopy`](../archive.lm2#L13353):**
 
 ```lm2
 archive\zlib\deflateCopy(input_dest input_source)
@@ -737,7 +779,9 @@ Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
@@ -851,7 +895,7 @@ continue compressing.
 
 **Native result:** `int`.
 
-**Call shape [`deflateEnd`](../archive.lm2#L10143):**
+**Call shape [`deflateEnd`](../archive.lm2#L13373):**
 
 ```lm2
 archive\zlib\deflateEnd(input_strm)
@@ -869,9 +913,11 @@ Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `@c.Bytef` | — |
-| `dictLength` | `@c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@Bytef` | — |
+| `dictLength` | `@uInt` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -909,7 +955,7 @@ not perform any compression: this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape [`deflateGetDictionary`](../archive.lm2#L10879):**
+**Call shape [`deflateGetDictionary`](../archive.lm2#L12998):**
 
 ```lm2
 archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -927,14 +973,16 @@ Source: [zlib.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , int windowBits , int memLevel , int strategy , const char * version , int stream_size )
@@ -942,7 +990,7 @@ ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , in
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit2_`](../archive.lm2#L10861):**
+**Call shape [`deflateInit2_`](../archive.lm2#L12960):**
 
 ```lm2
 archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -962,10 +1010,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )
@@ -975,7 +1025,7 @@ deflateInit and inflateInit are macros to allow checking the zlib version and th
 
 **Native result:** `int`.
 
-**Call shape [`deflateInit_`](../archive.lm2#L10737):**
+**Call shape [`deflateInit_`](../archive.lm2#L12856):**
 
 ```lm2
 archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -993,9 +1043,11 @@ Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
 | `strategy` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
@@ -1008,7 +1060,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **Native result:** `int`.
 
-**Call shape [`deflateParams`](../archive.lm2#L10815):**
+**Call shape [`deflateParams`](../archive.lm2#L12914):**
 
 ```lm2
 archive\zlib\deflateParams(input_strm input_level input_strategy)
@@ -1026,9 +1078,11 @@ Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `pending` | `@unsigned` | — |
+| `strm` | `z_streamp` | — |
+| `pending` | `@uint` | — |
 | `bits` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )
@@ -1041,7 +1095,7 @@ that a long is 32 bits on Windows.
 
 **Native result:** `int`.
 
-**Call shape [`deflatePending`](../archive.lm2#L10922):**
+**Call shape [`deflatePending`](../archive.lm2#L13065):**
 
 ```lm2
 archive\zlib\deflatePending(input_strm input_pending input_bits)
@@ -1059,9 +1113,11 @@ Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
@@ -1074,7 +1130,7 @@ stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape [`deflatePrime`](../archive.lm2#L10789):**
+**Call shape [`deflatePrime`](../archive.lm2#L12888):**
 
 ```lm2
 archive\zlib\deflatePrime(input_strm input_bits input_value)
@@ -1092,7 +1148,9 @@ Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
@@ -1116,7 +1174,7 @@ be called safely, though dest is not a usable stream.
 
 **Native result:** `int`.
 
-**Call shape [`deflateReset`](../archive.lm2#L10149):**
+**Call shape [`deflateReset`](../archive.lm2#L13379):**
 
 ```lm2
 archive\zlib\deflateReset(input_strm)
@@ -1134,7 +1192,9 @@ Source: [zlib.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
@@ -1142,7 +1202,7 @@ ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape [`deflateResetKeep`](../archive.lm2#L10081):**
+**Call shape [`deflateResetKeep`](../archive.lm2#L13315):**
 
 ```lm2
 archive\zlib\deflateResetKeep(input_arg1)
@@ -1162,9 +1222,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `dictLength` | `c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@const_Bytef` | — |
+| `dictLength` | `uInt` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -1241,7 +1303,7 @@ compression: this will be done by deflate().
 
 **Native result:** `int`.
 
-**Call shape [`deflateSetDictionary`](../archive.lm2#L10601):**
+**Call shape [`deflateSetDictionary`](../archive.lm2#L13024):**
 
 ```lm2
 archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1259,8 +1321,10 @@ Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `head` | `c.gz_headerp` | — |
+| `strm` | `z_streamp` | — |
+| `head` | `gz_headerp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
@@ -1274,7 +1338,7 @@ source stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape [`deflateSetHeader`](../archive.lm2#L10555):**
+**Call shape [`deflateSetHeader`](../archive.lm2#L12743):**
 
 ```lm2
 archive\zlib\deflateSetHeader(input_strm input_head)
@@ -1292,11 +1356,13 @@ Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `good_length` | `int` | — |
 | `max_lazy` | `int` | — |
 | `nice_length` | `int` | — |
 | `max_chain` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )
@@ -1327,7 +1393,7 @@ retried with more output space.
 
 **Native result:** `int`.
 
-**Call shape [`deflateTune`](../archive.lm2#L10837):**
+**Call shape [`deflateTune`](../archive.lm2#L12936):**
 
 ```lm2
 archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -1345,8 +1411,10 @@ Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
@@ -1362,7 +1430,7 @@ of an unsigned.
 
 **Native result:** `int`.
 
-**Call shape [`deflateUsed`](../archive.lm2#L10905):**
+**Call shape [`deflateUsed`](../archive.lm2#L13048):**
 
 ```lm2
 archive\zlib\deflateUsed(input_strm input_bits)
@@ -1380,6 +1448,8 @@ Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 No arguments.
 
+**LMX result type:** `@const_z_crc_t_FAR`.
+
 ```c
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 ```
@@ -1388,7 +1458,7 @@ ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 
 **Native result:** `const z_crc_t FAR *`.
 
-**Call shape [`get_crc_table`](../archive.lm2#L11106):**
+**Call shape [`get_crc_table`](../archive.lm2#L13116):**
 
 ```lm2
 archive\zlib\get_crc_table()
@@ -1406,8 +1476,10 @@ Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `size` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `size` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
@@ -1435,7 +1507,7 @@ will not detect if fd is invalid (unless fd is -1).
 
 **Native result:** `int`.
 
-**Call shape [`gzbuffer`](../archive.lm2#L10383):**
+**Call shape [`gzbuffer`](../archive.lm2#L12342):**
 
 ```lm2
 archive\zlib\gzbuffer(input_file input_size)
@@ -1453,7 +1525,7 @@ Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 
 ```c
 ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
@@ -1473,7 +1545,7 @@ functions above that do not distinguish those cases in their return values.
 
 **Native result:** `void`.
 
-**Call shape [`gzclearerr`](../archive.lm2#L9980):**
+**Call shape [`gzclearerr`](../archive.lm2#L12171):**
 
 ```lm2
 archive\zlib\gzclearerr(input_file)
@@ -1491,7 +1563,9 @@ Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose ( gzFile file )
@@ -1523,7 +1597,7 @@ unneeded compression or decompression routines.
 
 **Native result:** `int`.
 
-**Call shape [`gzclose`](../archive.lm2#L9920):**
+**Call shape [`gzclose`](../archive.lm2#L12111):**
 
 ```lm2
 archive\zlib\gzclose(input_file)
@@ -1541,7 +1615,9 @@ Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
@@ -1557,7 +1633,7 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 
 **Native result:** `int`.
 
-**Call shape [`gzclose_r`](../archive.lm2#L9928):**
+**Call shape [`gzclose_r`](../archive.lm2#L12119):**
 
 ```lm2
 archive\zlib\gzclose_r(input_file)
@@ -1575,7 +1651,9 @@ Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
@@ -1585,7 +1663,7 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`gzclose_w`](../archive.lm2#L9934):**
+**Call shape [`gzclose_w`](../archive.lm2#L12125):**
 
 ```lm2
 archive\zlib\gzclose_w(input_file)
@@ -1603,7 +1681,9 @@ Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzdirect ( gzFile file )
@@ -1619,7 +1699,7 @@ has grown since the previous end of file was detected.
 
 **Native result:** `int`.
 
-**Call shape [`gzdirect`](../archive.lm2#L9943):**
+**Call shape [`gzdirect`](../archive.lm2#L12134):**
 
 ```lm2
 archive\zlib\gzdirect(input_file)
@@ -1638,7 +1718,9 @@ Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | — |
-| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `mode` | `const_char_ptr` | — |
+
+**LMX result type:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
@@ -1694,7 +1776,7 @@ blocking.
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzdopen`](../archive.lm2#L10950):**
+**Call shape [`gzdopen`](../archive.lm2#L12419):**
 
 ```lm2
 archive\zlib\gzdopen(input_fd input_mode)
@@ -1712,7 +1794,9 @@ Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzeof ( gzFile file )
@@ -1730,7 +1814,7 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 
 **Native result:** `int`.
 
-**Call shape [`gzeof`](../archive.lm2#L9949):**
+**Call shape [`gzeof`](../archive.lm2#L12140):**
 
 ```lm2
 archive\zlib\gzeof(input_file)
@@ -1748,8 +1832,10 @@ Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `errnum` | `@int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
@@ -1761,7 +1847,7 @@ Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w()
 
 **Native result:** `const char *`.
 
-**Call shape [`gzerror`](../archive.lm2#L10367):**
+**Call shape [`gzerror`](../archive.lm2#L12326):**
 
 ```lm2
 archive\zlib\gzerror(input_file input_errnum)
@@ -1779,8 +1865,10 @@ Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
@@ -1797,7 +1885,7 @@ file without having to read it into a buffer.
 
 **Native result:** `int`.
 
-**Call shape [`gzflush`](../archive.lm2#L10318):**
+**Call shape [`gzflush`](../archive.lm2#L12277):**
 
 ```lm2
 archive\zlib\gzflush(input_file input_flush)
@@ -1815,10 +1903,12 @@ Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.voidp` | — |
-| `size` | `c.z_size_t` | — |
-| `nitems` | `c.z_size_t` | — |
-| `file` | `c.gzFile` | — |
+| `buf` | `voidp` | — |
+| `size` | `z_size_t` | — |
+| `nitems` | `z_size_t` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1859,7 +1949,7 @@ returned until exhausted, after which the next call will signal the error.
 
 **Native result:** `z_size_t`.
 
-**Call shape [`gzfread`](../archive.lm2#L10520):**
+**Call shape [`gzfread`](../archive.lm2#L12694):**
 
 ```lm2
 archive\zlib\gzfread(input_buf input_size input_nitems input_file)
@@ -1877,10 +1967,12 @@ Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.voidpc` | — |
-| `size` | `c.z_size_t` | — |
-| `nitems` | `c.z_size_t` | — |
-| `file` | `c.gzFile` | — |
+| `buf` | `voidpc` | — |
+| `size` | `z_size_t` | — |
+| `nitems` | `z_size_t` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1894,7 +1986,7 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 
 **Native result:** `z_size_t`.
 
-**Call shape [`gzfwrite`](../archive.lm2#L10539):**
+**Call shape [`gzfwrite`](../archive.lm2#L12713):**
 
 ```lm2
 archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
@@ -1912,7 +2004,9 @@ Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzgetc ( gzFile file )
@@ -1924,7 +2018,7 @@ Compress and write c, converted to an unsigned char, into file. gzputc returns t
 
 **Native result:** `int`.
 
-**Call shape [`gzgetc`](../archive.lm2#L9956):**
+**Call shape [`gzgetc`](../archive.lm2#L12147):**
 
 ```lm2
 archive\zlib\gzgetc(input_file)
@@ -1942,7 +2036,9 @@ Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
@@ -1952,7 +2048,7 @@ backward compatibility
 
 **Native result:** `int`.
 
-**Call shape [`gzgetc_`](../archive.lm2#L9962):**
+**Call shape [`gzgetc_`](../archive.lm2#L12153):**
 
 ```lm2
 archive\zlib\gzgetc_(input_file)
@@ -1970,9 +2066,11 @@ Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `buf` | `@char` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
@@ -1991,7 +2089,7 @@ and nothing is written.
 
 **Native result:** `char *`.
 
-**Call shape [`gzgets`](../archive.lm2#L10351):**
+**Call shape [`gzgets`](../archive.lm2#L12310):**
 
 ```lm2
 archive\zlib\gzgets(input_file input_buf input_len)
@@ -2009,7 +2107,9 @@ Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**LMX result type:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
@@ -2019,7 +2119,7 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gzoffset`](../archive.lm2#L9903):**
+**Call shape [`gzoffset`](../archive.lm2#L12094):**
 
 ```lm2
 archive\zlib\gzoffset(input_arg1)
@@ -2037,7 +2137,9 @@ Source: [gzlib.c:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**LMX result type:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
@@ -2047,7 +2149,7 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gzoffset64`](../archive.lm2#L9887):**
+**Call shape [`gzoffset64`](../archive.lm2#L12078):**
 
 ```lm2
 archive\zlib\gzoffset64(input_arg1)
@@ -2065,8 +2167,10 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
@@ -2076,7 +2180,7 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen`](../archive.lm2#L9993):**
+**Call shape [`gzopen`](../archive.lm2#L12038):**
 
 ```lm2
 archive\zlib\gzopen(input_arg1 input_arg2)
@@ -2094,8 +2198,10 @@ Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
@@ -2107,7 +2213,7 @@ provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change th
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen64`](../archive.lm2#L10002):**
+**Call shape [`gzopen64`](../archive.lm2#L12047):**
 
 ```lm2
 archive\zlib\gzopen64(input_arg1 input_arg2)
@@ -2125,8 +2231,10 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_base_zlib_readonly_wchar_t_98fd424209` | — |
-| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `path` | `const_wchar_t_ptr` | — |
+| `mode` | `const_char_ptr` | — |
+
+**LMX result type:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
@@ -2136,7 +2244,7 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 
 **Native result:** `gzFile`.
 
-**Call shape [`gzopen_w`](../archive.lm2#L10396):**
+**Call shape [`gzopen_w`](../archive.lm2#L12215):**
 
 ```lm2
 archive\zlib\gzopen_w(input_path input_mode)
@@ -2154,11 +2262,13 @@ Source: [gzlib.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `file` | `gzFile` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )
@@ -2190,8 +2300,10 @@ Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `c` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
@@ -2212,7 +2324,7 @@ middle, leaving it up to the application to reassemble them as needed.
 
 **Native result:** `int`.
 
-**Call shape [`gzputc`](../archive.lm2#L10303):**
+**Call shape [`gzputc`](../archive.lm2#L12262):**
 
 ```lm2
 archive\zlib\gzputc(input_file input_c)
@@ -2230,8 +2342,10 @@ Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `s` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `file` | `gzFile` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
@@ -2255,7 +2369,7 @@ the non-blocking write destination. The operation can be retried.
 
 **Native result:** `int`.
 
-**Call shape [`gzputs`](../archive.lm2#L10208):**
+**Call shape [`gzputs`](../archive.lm2#L12231):**
 
 ```lm2
 archive\zlib\gzputs(input_file input_s)
@@ -2273,9 +2387,11 @@ Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `buf` | `c.voidp` | — |
-| `len` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `buf` | `voidp` | — |
+| `len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
@@ -2291,7 +2407,7 @@ or Z_MEM_ERROR if there is a memory allocation error.
 
 **Native result:** `int`.
 
-**Call shape [`gzread`](../archive.lm2#L10239):**
+**Call shape [`gzread`](../archive.lm2#L12358):**
 
 ```lm2
 archive\zlib\gzread(input_file input_buf input_len)
@@ -2309,7 +2425,9 @@ Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzrewind ( gzFile file )
@@ -2339,7 +2457,7 @@ position is unchanged.
 
 **Native result:** `int`.
 
-**Call shape [`gzrewind`](../archive.lm2#L9968):**
+**Call shape [`gzrewind`](../archive.lm2#L12159):**
 
 ```lm2
 archive\zlib\gzrewind(input_file)
@@ -2357,9 +2475,11 @@ Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
-| `arg2` | `c.z_off_t` | — |
+| `arg1` | `gzFile` | — |
+| `arg2` | `z_off_t` | — |
 | `arg3` | `int` | — |
+
+**LMX result type:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
@@ -2369,7 +2489,7 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gzseek`](../archive.lm2#L10287):**
+**Call shape [`gzseek`](../archive.lm2#L12406):**
 
 ```lm2
 archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
@@ -2387,9 +2507,11 @@ Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
-| `arg2` | `c.z_off64_t` | — |
+| `arg1` | `gzFile` | — |
+| `arg2` | `z_off64_t` | — |
 | `arg3` | `int` | — |
+
+**LMX result type:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
@@ -2399,7 +2521,7 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gzseek64`](../archive.lm2#L10272):**
+**Call shape [`gzseek64`](../archive.lm2#L12391):**
 
 ```lm2
 archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
@@ -2417,9 +2539,11 @@ Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `level` | `int` | — |
 | `strategy` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
@@ -2436,7 +2560,7 @@ too late.
 
 **Native result:** `int`.
 
-**Call shape [`gzsetparams`](../archive.lm2#L10336):**
+**Call shape [`gzsetparams`](../archive.lm2#L12295):**
 
 ```lm2
 archive\zlib\gzsetparams(input_file input_level input_strategy)
@@ -2454,7 +2578,9 @@ Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**LMX result type:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
@@ -2464,7 +2590,7 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`gztell`](../archive.lm2#L9909):**
+**Call shape [`gztell`](../archive.lm2#L12100):**
 
 ```lm2
 archive\zlib\gztell(input_arg1)
@@ -2482,7 +2608,9 @@ Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**LMX result type:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
@@ -2492,7 +2620,7 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 
 **Native result:** `z_off64_t`.
 
-**Call shape [`gztell64`](../archive.lm2#L9893):**
+**Call shape [`gztell64`](../archive.lm2#L12084):**
 
 ```lm2
 archive\zlib\gztell64(input_arg1)
@@ -2511,7 +2639,9 @@ Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `c` | `int` | — |
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
@@ -2532,7 +2662,7 @@ called again.
 
 **Native result:** `int`.
 
-**Call shape [`gzungetc`](../archive.lm2#L10937):**
+**Call shape [`gzungetc`](../archive.lm2#L12434):**
 
 ```lm2
 archive\zlib\gzungetc(input_c input_file)
@@ -2550,9 +2680,11 @@ Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `va` | `c.va_list` | — |
+| `file` | `gzFile` | — |
+| `format` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )
@@ -2562,7 +2694,7 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 
 **Native result:** `int`.
 
-**Call shape [`gzvprintf`](../archive.lm2#L10223):**
+**Call shape [`gzvprintf`](../archive.lm2#L12246):**
 
 ```lm2
 archive\zlib\gzvprintf(input_file input_format input_va)
@@ -2580,9 +2712,11 @@ Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `buf` | `c.voidpc` | — |
-| `len` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `buf` | `voidpc` | — |
+| `len` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
@@ -2614,7 +2748,7 @@ instead.
 
 **Native result:** `int`.
 
-**Call shape [`gzwrite`](../archive.lm2#L10257):**
+**Call shape [`gzwrite`](../archive.lm2#L12376):**
 
 ```lm2
 archive\zlib\gzwrite(input_file input_buf input_len)
@@ -2632,8 +2766,10 @@ Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `flush` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )
@@ -2739,7 +2875,7 @@ stream available.  So the only thing the flush parameter actually does is:
 when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
 will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-**Call shape [`inflate`](../archive.lm2#L10706):**
+**Call shape [`inflate`](../archive.lm2#L12825):**
 
 ```lm2
 archive\zlib\inflate(input_strm input_flush)
@@ -2757,11 +2893,13 @@ Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `in` | `c.in_func` | — |
-| `in_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
-| `out` | `c.out_func` | — |
-| `out_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
+| `strm` | `z_streamp` | — |
+| `in` | `in_func` | — |
+| `in_desc` | `@void_FAR` | — |
+| `out` | `out_func` | — |
+| `out_desc` | `@void_FAR` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )
@@ -2793,7 +2931,7 @@ are not correct, i.e. strm is Z_NULL or the state was not initialized.
 
 **Native result:** `int`.
 
-**Call shape [`inflateBack`](../archive.lm2#L10585):**
+**Call shape [`inflateBack`](../archive.lm2#L12773):**
 
 ```lm2
 archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -2811,7 +2949,9 @@ Source: [infback.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
@@ -2878,7 +3018,7 @@ cannot return Z_OK.
 
 **Native result:** `int`.
 
-**Call shape [`inflateBackEnd`](../archive.lm2#L10158):**
+**Call shape [`inflateBackEnd`](../archive.lm2#L13388):**
 
 ```lm2
 archive\zlib\inflateBackEnd(input_strm)
@@ -2896,11 +3036,13 @@ Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
-| `window` | `c.lmx_base_zlib_unsigned_char_FAR_60d0990e2d` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `window` | `@unsigned_char_FAR` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )
@@ -2913,7 +3055,7 @@ window and output buffer that is 2**windowBits bytes.
 
 **Native result:** `int`.
 
-**Call shape [`inflateBackInit_`](../archive.lm2#L10772):**
+**Call shape [`inflateBackInit_`](../archive.lm2#L12980):**
 
 ```lm2
 archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -2931,7 +3073,9 @@ Source: [infback.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**LMX result type:** `ulong`.
 
 ```c
 ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
@@ -2939,7 +3083,7 @@ ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 
 **Native result:** `unsigned long`.
 
-**Call shape [`inflateCodesUsed`](../archive.lm2#L10072):**
+**Call shape [`inflateCodesUsed`](../archive.lm2#L13338):**
 
 ```lm2
 archive\zlib\inflateCodesUsed(input_arg1)
@@ -2959,8 +3103,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.z_streamp` | — |
-| `source` | `c.z_streamp` | — |
+| `dest` | `z_streamp` | — |
+| `source` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
@@ -2982,7 +3128,7 @@ time, until success or end of the input data.
 
 **Native result:** `int`.
 
-**Call shape [`inflateCopy`](../archive.lm2#L10118):**
+**Call shape [`inflateCopy`](../archive.lm2#L13361):**
 
 ```lm2
 archive\zlib\inflateCopy(input_dest input_source)
@@ -3000,7 +3146,9 @@ Source: [zlib.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
@@ -3121,7 +3269,7 @@ recovery of the data is to be attempted.
 
 **Native result:** `int`.
 
-**Call shape [`inflateEnd`](../archive.lm2#L10166):**
+**Call shape [`inflateEnd`](../archive.lm2#L13396):**
 
 ```lm2
 archive\zlib\inflateEnd(input_strm)
@@ -3139,9 +3287,11 @@ Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `@c.Bytef` | — |
-| `dictLength` | `@c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@Bytef` | — |
+| `dictLength` | `@uInt` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -3158,7 +3308,7 @@ inflate().
 
 **Native result:** `int`.
 
-**Call shape [`inflateGetDictionary`](../archive.lm2#L10889):**
+**Call shape [`inflateGetDictionary`](../archive.lm2#L13008):**
 
 ```lm2
 archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -3176,8 +3326,10 @@ Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `head` | `c.gz_headerp` | — |
+| `strm` | `z_streamp` | — |
+| `head` | `gz_headerp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
@@ -3200,7 +3352,7 @@ source stream state was inconsistent.
 
 **Native result:** `int`.
 
-**Call shape [`inflateGetHeader`](../archive.lm2#L10565):**
+**Call shape [`inflateGetHeader`](../archive.lm2#L12753):**
 
 ```lm2
 archive\zlib\inflateGetHeader(input_strm input_head)
@@ -3218,10 +3370,12 @@ Source: [zlib.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char * version , int stream_size )
@@ -3229,7 +3383,7 @@ ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit2_`](../archive.lm2#L10752):**
+**Call shape [`inflateInit2_`](../archive.lm2#L12871):**
 
 ```lm2
 archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -3249,9 +3403,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `strm` | `z_streamp` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int stream_size )
@@ -3259,7 +3415,7 @@ ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int s
 
 **Native result:** `int`.
 
-**Call shape [`inflateInit_`](../archive.lm2#L10623):**
+**Call shape [`inflateInit_`](../archive.lm2#L12727):**
 
 ```lm2
 archive\zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -3279,7 +3435,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `long`.
 
 ```c
 ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
@@ -3305,7 +3463,7 @@ data_type with the new number of bits in buffer.
 
 **Native result:** `long`.
 
-**Call shape [`inflateMark`](../archive.lm2#L10131):**
+**Call shape [`inflateMark`](../archive.lm2#L13424):**
 
 ```lm2
 archive\zlib\inflateMark(input_strm)
@@ -3323,9 +3481,11 @@ Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
@@ -3339,7 +3499,7 @@ the windowBits parameter is invalid.
 
 **Native result:** `int`.
 
-**Call shape [`inflatePrime`](../archive.lm2#L10799):**
+**Call shape [`inflatePrime`](../archive.lm2#L12898):**
 
 ```lm2
 archive\zlib\inflatePrime(input_strm input_bits input_value)
@@ -3357,7 +3517,9 @@ Source: [zlib.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
@@ -3379,7 +3541,7 @@ be called safely, though dest is not a usable stream.
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset`](../archive.lm2#L10172):**
+**Call shape [`inflateReset`](../archive.lm2#L13402):**
 
 ```lm2
 archive\zlib\inflateReset(input_strm)
@@ -3397,8 +3559,10 @@ Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
@@ -3411,7 +3575,7 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 
 **Native result:** `int`.
 
-**Call shape [`inflateReset2`](../archive.lm2#L10720):**
+**Call shape [`inflateReset2`](../archive.lm2#L12839):**
 
 ```lm2
 archive\zlib\inflateReset2(input_strm input_windowBits)
@@ -3429,7 +3593,9 @@ Source: [zlib.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
@@ -3437,7 +3603,7 @@ ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 
 **Native result:** `int`.
 
-**Call shape [`inflateResetKeep`](../archive.lm2#L10086):**
+**Call shape [`inflateResetKeep`](../archive.lm2#L13320):**
 
 ```lm2
 archive\zlib\inflateResetKeep(input_arg1)
@@ -3457,9 +3623,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `dictLength` | `c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@const_Bytef` | — |
+| `dictLength` | `uInt` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -3518,7 +3686,7 @@ deferred until inflate() is called.
 
 **Native result:** `int`.
 
-**Call shape [`inflateSetDictionary`](../archive.lm2#L10609):**
+**Call shape [`inflateSetDictionary`](../archive.lm2#L13032):**
 
 ```lm2
 archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -3536,7 +3704,9 @@ Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
@@ -3549,7 +3719,7 @@ stream state is inconsistent.
 
 **Native result:** `int`.
 
-**Call shape [`inflateSync`](../archive.lm2#L10181):**
+**Call shape [`inflateSync`](../archive.lm2#L13411):**
 
 ```lm2
 archive\zlib\inflateSync(input_strm)
@@ -3567,7 +3737,9 @@ Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
@@ -3577,7 +3749,7 @@ Returns true if inflate is currently at the end of a block generated by Z_SYNC_F
 
 **Native result:** `int`.
 
-**Call shape [`inflateSyncPoint`](../archive.lm2#L10095):**
+**Call shape [`inflateSyncPoint`](../archive.lm2#L13329):**
 
 ```lm2
 archive\zlib\inflateSyncPoint(input_arg1)
@@ -3595,8 +3767,10 @@ Source: [inflate.c:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
@@ -3604,7 +3778,7 @@ ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape [`inflateUndermine`](../archive.lm2#L10666):**
+**Call shape [`inflateUndermine`](../archive.lm2#L12785):**
 
 ```lm2
 archive\zlib\inflateUndermine(input_arg1 input_arg2)
@@ -3624,8 +3798,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
 | `arg2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
@@ -3633,7 +3809,7 @@ ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 
 **Native result:** `int`.
 
-**Call shape [`inflateValidate`](../archive.lm2#L10672):**
+**Call shape [`inflateValidate`](../archive.lm2#L12791):**
 
 ```lm2
 archive\zlib\inflateValidate(input_arg1 input_arg2)
@@ -3653,10 +3829,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -3666,7 +3844,7 @@ compressBound() returns an upper bound on the compressed size after compress() o
 
 **Native result:** `int`.
 
-**Call shape [`uncompress`](../archive.lm2#L10980):**
+**Call shape [`uncompress`](../archive.lm2#L12483):**
 
 ```lm2
 archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -3684,10 +3862,12 @@ Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `@c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `@uLong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )
@@ -3703,7 +3883,7 @@ buffer with the uncompressed data up to that point.
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2`](../archive.lm2#L11021):**
+**Call shape [`uncompress2`](../archive.lm2#L12453):**
 
 ```lm2
 archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
@@ -3721,10 +3901,12 @@ Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `@c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `@z_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )
@@ -3741,7 +3923,7 @@ The _z versions of the functions take size_t length arguments.
 
 **Native result:** `int`.
 
-**Call shape [`uncompress2_z`](../archive.lm2#L11041):**
+**Call shape [`uncompress2_z`](../archive.lm2#L12525):**
 
 ```lm2
 archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -3759,10 +3941,12 @@ Source: [uncompr.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
@@ -3770,7 +3954,7 @@ ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Byt
 
 **Native result:** `int`.
 
-**Call shape [`uncompress_z`](../archive.lm2#L11086):**
+**Call shape [`uncompress_z`](../archive.lm2#L12549):**
 
 ```lm2
 archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -3792,6 +3976,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `arg1` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 ZEXTERN const char * ZEXPORT zError ( int )
 ```
@@ -3803,7 +3989,7 @@ uncompress()
 
 **Native result:** `const char *`.
 
-**Call shape [`zError`](../archive.lm2#L10192):**
+**Call shape [`zError`](../archive.lm2#L12202):**
 
 ```lm2
 archive\zlib\zError(input_arg1)
@@ -3821,6 +4007,8 @@ Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 No arguments.
 
+**LMX result type:** `uLong`.
+
 ```c
 ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 ```
@@ -3832,7 +4020,7 @@ state was inconsistent.
 
 **Native result:** `uLong`.
 
-**Call shape [`zlibCompileFlags`](../archive.lm2#L11115):**
+**Call shape [`zlibCompileFlags`](../archive.lm2#L13125):**
 
 ```lm2
 archive\zlib\zlibCompileFlags()
@@ -3850,6 +4038,8 @@ Source: [zlib.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 ZEXTERN const char * ZEXPORT zlibVersion ( void )
 ```
@@ -3858,7 +4048,7 @@ basic functions
 
 **Native result:** `const char *`.
 
-**Call shape [`zlibVersion`](../archive.lm2#L11096):**
+**Call shape [`zlibVersion`](../archive.lm2#L13106):**
 
 ```lm2
 archive\zlib\zlibVersion()

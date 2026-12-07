@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_nanopb.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\binary](../bindings/document.lm2#L7227).
+Адаптеры: [document\binary](../bindings/document.lm2#L7597).
 
 Версия: `nanopb-0.4.9.3`.
 Записей: **212**; кандидатов вызова: **39**; scalar prototypes: **0**.

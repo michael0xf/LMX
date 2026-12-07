@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_softfloat.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\float](../bindings/number.lm2#L11668).
+Адаптеры: [number\float](../bindings/number.lm2#L12871).
 
 Версия: `3e (2018-01-20)`.
 Записей: **222**; кандидатов вызова: **222**; scalar prototypes: **0**.

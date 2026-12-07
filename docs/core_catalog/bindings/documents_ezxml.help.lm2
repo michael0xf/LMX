@@ -4,6 +4,7 @@ C99Help_documents_ezxml:
     []char: component "documents:ezxml"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_ezxml.lmx"
     []char: methodGuide "help/documents_ezxml.md#method-capi_d40db43917262b03"
     Brief:
@@ -13,8 +14,8 @@ C99Help_documents_ezxml:
         []char: nativeSymbol "ezxml_attr"
         []char: cDeclaration "const char * ezxml_attr ( ezxml_t xml , const char * attr )"
         []char: nativeResult "const char *"
-        []char: resultModel "c.lmx_documents_ezxml_readonly_char_8c60f8b37f"
-        []char: adapterResult "c.lmx_documents_ezxml_readonly_char_8c60f8b37f"
+        []char: resultModel "const_char_ptr"
+        []char: adapterResult "const_char_ptr"
         []char: version "0.8.6"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -44,9 +45,9 @@ C99Help_documents_ezxml:
     ---
     Examples:
         usage:
-            c.ezxml_t: xml
-            c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
-            return: c.lmx_documents_ezxml_readonly_char_8c60f8b37f
+            document\markup\ezxml\ezxml_t: xml
+            const_char_ptr: attr
+            return: const_char_ptr
             run:
                 return: document\markup\ezxml_attr(xml attr)
     ---
@@ -58,13 +59,13 @@ C99Help_documents_ezxml:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Look up a missing id attribute on a root element with no attributes or DTD defaults."
         behavior:
-            c.ezxml_t: xml
-            c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: attr
+            document\markup\ezxml\ezxml_t: xml
+            const_char_ptr: attr
             return: int
             check:
-                c.ezxml_t: input00_00 xml
-                c.lmx_documents_ezxml_readonly_char_5a2ccfaee5: input00_01 attr
-                c.lmx_documents_ezxml_readonly_char_8c60f8b37f: actual00 C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)
+                document\markup\ezxml\ezxml_t: input00_00 xml
+                const_char_ptr: input00_01 attr
+                const_char_ptr: actual00 C99Help_documents_ezxml\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != 0
                     return: 0
                 return: 1

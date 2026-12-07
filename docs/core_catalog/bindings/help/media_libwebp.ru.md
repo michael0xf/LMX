@@ -13,8 +13,8 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_color_space` | `c.lmx_media_libwebp_readonly_SharpYuvColorSpace_75b0de7683` | — |
-| `matrix` | `@c.SharpYuvConversionMatrix` | — |
+| `yuv_color_space` | `@const_SharpYuvColorSpace` | — |
+| `matrix` | `@SharpYuvConversionMatrix` | — |
 
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
@@ -22,9 +22,9 @@ SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace 
 
 Заполняет 'matrix' для данного YUVColorSpace.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SharpYuvComputeConversionMatrix`](../image.lm2#L61161):**
+**Форма вызова [`SharpYuvComputeConversionMatrix`](../image.lm2#L70466):**
 
 ```lm2
 image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
@@ -42,9 +42,9 @@ image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал r. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
-| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал g. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
-| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | Указатель на исходный канал b. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `r_ptr` | `const_void_ptr` | Указатель на исходный канал r. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `g_ptr` | `const_void_ptr` | Указатель на исходный канал g. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
+| `b_ptr` | `const_void_ptr` | Указатель на исходный канал b. При rgb_bit_depth = 8 он должен указывать на буфер uint8_t, иначе — на буфер uint16_t. |
 | `rgb_step` | `int` | расстояние в byte между двумя соседними по горизонтали пикселями на |
 | `rgb_stride` | `int` | расстояние в byte между двумя соседними по вертикали пикселями на |
 | `rgb_bit_depth` | `int` | количество bit для каждого значения r/g/b. Один из: 8, 10, 12, 16. |
@@ -57,7 +57,9 @@ image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix
 | `yuv_bit_depth` | `int` | количество bit для каждого значения y/u/v. Один из: 8, 10, 12. |
 | `width` | `int` | Ширина изображения в пикселях; 1-й параметр группы `width, height`. |
 | `height` | `int` | Высота изображения в пикселях; 2-й параметр группы `width, height`. |
-| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | Матрица преобразования RGB в YUV. Значения матрицы обычно |
+| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | Матрица преобразования RGB в YUV. Значения матрицы обычно |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvConversionMatrix * yuv_matrix )
@@ -65,9 +67,9 @@ SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , 
 
 Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра. Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v. Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SharpYuvConvert`](../image.lm2#L62179):**
+**Форма вызова [`SharpYuvConvert`](../image.lm2#L69821):**
 
 ```lm2
 image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
@@ -85,9 +87,9 @@ image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
-| `g_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
-| `b_ptr` | `c.lmx_media_libwebp_readonly_void_c5766db1d3` | — |
+| `r_ptr` | `const_void_ptr` | — |
+| `g_ptr` | `const_void_ptr` | — |
+| `b_ptr` | `const_void_ptr` | — |
 | `rgb_step` | `int` | — |
 | `rgb_stride` | `int` | — |
 | `rgb_bit_depth` | `int` | — |
@@ -100,15 +102,17 @@ image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step
 | `yuv_bit_depth` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `options` | `c.lmx_media_libwebp_readonly_SharpYuvOptions_535903a8fe` | — |
+| `options` | `@const_SharpYuvOptions` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvOptions * options )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SharpYuvConvertWithOptions`](../image.lm2#L62219):**
+**Форма вызова [`SharpYuvConvertWithOptions`](../image.lm2#L69861):**
 
 ```lm2
 image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
@@ -128,7 +132,9 @@ image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `matrix_type` | `c.SharpYuvMatrixType` | — |
+| `matrix_type` | `SharpYuvMatrixType` | — |
+
+**Тип результата LMX:** `@const_SharpYuvConversionMatrix`.
 
 ```c
 SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( SharpYuvMatrixType matrix_type )
@@ -136,9 +142,9 @@ SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( S
 
 Возвращает pointer на матрицу для одного из предопределенных цветовых пространств.
 
-**Native result:** `const SharpYuvConversionMatrix *`.
+**Нативный результат:** `const SharpYuvConversionMatrix *`.
 
-**Форма вызова [`SharpYuvGetConversionMatrix`](../image.lm2#L61022):**
+**Форма вызова [`SharpYuvGetConversionMatrix`](../image.lm2#L68662):**
 
 ```lm2
 image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
@@ -156,15 +162,17 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SHARPYUV_EXTERN int SharpYuvGetVersion ( void )
 ```
 
 Возвращает номер версии библиотеки, упакованный в шестнадцатеричном формате. См. SHARPYUV_VERSION.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SharpYuvGetVersion`](../image.lm2#L62882):**
+**Форма вызова [`SharpYuvGetVersion`](../image.lm2#L71056):**
 
 ```lm2
 image\libwebp\SharpYuvGetVersion()
@@ -182,8 +190,10 @@ image\libwebp\SharpYuvGetVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `yuv_matrix` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
-| `options` | `@c.SharpYuvOptions` | — |
+| `yuv_matrix` | `@const_SharpYuvConversionMatrix` | — |
+| `options` | `@SharpYuvOptions` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix * yuv_matrix , SharpYuvOptions * options )
@@ -191,9 +201,9 @@ static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix 
 
 Всегда следует вызывать для инициализации новой structure SharpYuvOptions перед изменением. Перед использованием object 'options' необходимо, чтобы функция SharpYuvOptionsInit() завершилась успешно.
 
-**Native result:** `SHARPYUV_INLINE int`.
+**Нативный результат:** `SHARPYUV_INLINE int`.
 
-**Форма вызова [`SharpYuvOptionsInit`](../image.lm2#L61190):**
+**Форма вызова [`SharpYuvOptionsInit`](../image.lm2#L70480):**
 
 ```lm2
 image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
@@ -211,9 +221,11 @@ image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_media_libwebp_readonly_SharpYuvConversionMatrix_714451419e` | — |
-| `arg2` | `@c.SharpYuvOptions` | — |
+| `arg1` | `@const_SharpYuvConversionMatrix` | — |
+| `arg2` | `@SharpYuvOptions` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix * , SharpYuvOptions * , int )
@@ -221,9 +233,9 @@ SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix
 
 Внутренняя, с проверкой версии, точка входа
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`SharpYuvOptionsInitInternal`](../image.lm2#L61176):**
+**Форма вызова [`SharpYuvOptionsInitInternal`](../image.lm2#L70495):**
 
 ```lm2
 image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
@@ -241,7 +253,7 @@ image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, который требуется удалить. |
+| `dec` | `@WebPAnimDecoder` | [in,out] Decoder instance, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
@@ -249,9 +261,9 @@ WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
 
 Удаляет object WebPAnimDecoder. parameter: dec - instance декодера (вход/выход), который необходимо удалить.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPAnimDecoderDelete`](../image.lm2#L62928):**
+**Форма вызова [`WebPAnimDecoderDelete`](../image.lm2#L71112):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderDelete(input_dec)
@@ -269,7 +281,9 @@ image\libwebp\WebPAnimDecoderDelete(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance, из которого извлекается demuxer object. |
+| `dec` | `@const_WebPAnimDecoder` | [in] Decoder instance, из которого извлекается demuxer object. |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_const_WebPDemuxer`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const WebPAnimDecoder * dec )
@@ -280,9 +294,9 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const
 parameter:
 dec — instance декодера (in), из которого должен быть получен object демультиплексора.
 
-**Native result:** `WEBP_NODISCARD const WebPDemuxer *`.
+**Нативный результат:** `WEBP_NODISCARD const WebPDemuxer *`.
 
-**Форма вызова [`WebPAnimDecoderGetDemuxer`](../image.lm2#L61067):**
+**Форма вызова [`WebPAnimDecoderGetDemuxer`](../image.lm2#L71435):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
@@ -300,8 +314,10 @@ image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance, сведения о котором запрашиваются. |
-| `info` | `@c.WebPAnimInfo` | [out] Общие сведения об animation. |
+| `dec` | `@const_WebPAnimDecoder` | [in] Decoder instance, сведения о котором запрашиваются. |
+| `info` | `@WebPAnimInfo` | [out] Общие сведения об animation. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * dec , WebPAnimInfo * info )
@@ -311,7 +327,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * 
 
 **Результат:** Правда об успехе.
 
-**Форма вызова [`WebPAnimDecoderGetInfo`](../image.lm2#L61205):**
+**Форма вызова [`WebPAnimDecoderGetInfo`](../image.lm2#L70510):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
@@ -329,9 +345,11 @@ image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, из которого извлекается следующий frame. |
-| `buf` | `@@c.uint8_t` | [out] Decoded frame. |
+| `dec` | `@WebPAnimDecoder` | [in,out] Decoder instance, из которого извлекается следующий frame. |
+| `buf` | `@@uint8_t` | [out] Decoded frame. |
 | `timestamp` | `@int` | [out] Timestamp frame, в миллисекундах. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , uint8_t * * buf , int * timestamp )
@@ -341,7 +359,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , 
 
 **Результат:** Ложь, если какой-либо из argument равен NULL, или если произошла ошибка синтаксического анализа или декодирования, или если frame больше нет. В противном случае возвращает true.
 
-**Форма вызова [`WebPAnimDecoderGetNext`](../image.lm2#L62286):**
+**Форма вызова [`WebPAnimDecoderGetNext`](../image.lm2#L69929):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
@@ -359,7 +377,9 @@ image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `c.lmx_media_libwebp_readonly_WebPAnimDecoder_fd388a798a` | [in] Decoder instance для проверки. |
+| `dec` | `@const_WebPAnimDecoder` | [in] Decoder instance для проверки. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDecoder * dec )
@@ -370,7 +390,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDeco
 **Результат:** Верно, если 'dec' не является NULL и некоторые frame еще не декодированы.
 В противном случае возвращает ложь.
 
-**Форма вызова [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L61055):**
+**Форма вызова [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L71423):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
@@ -388,8 +408,10 @@ image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] WebP bitstream; должен оставаться неизменным всё время жизни созданного WebPAnimDecoder. |
-| `dec_options` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | [in] Decoding options; NULL выбирает defaults, в частности color mode MODE_RGBA. |
+| `webp_data` | `@const_WebPData` | [in] WebP bitstream; должен оставаться неизменным всё время жизни созданного WebPAnimDecoder. |
+| `dec_options` | `@const_WebPAnimDecoderOptions` | [in] Decoding options; NULL выбирает defaults, в частности color mode MODE_RGBA. |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPAnimDecoder`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const WebPData * webp_data , const WebPAnimDecoderOptions * dec_options )
@@ -399,7 +421,7 @@ WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const W
 
 **Результат:** pointer на вновь созданный object WebPAnimDecoder или NULL в случае ошибки синтаксического анализа, недопустимой опции или ошибки memory.
 
-**Форма вызова [`WebPAnimDecoderNew`](../image.lm2#L61270):**
+**Форма вызова [`WebPAnimDecoderNew`](../image.lm2#L70643):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
@@ -417,9 +439,11 @@ image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
-| `arg2` | `c.lmx_media_libwebp_readonly_WebPAnimDecoderOptions_830d6ad234` | — |
+| `arg1` | `@const_WebPData` | — |
+| `arg2` | `@const_WebPAnimDecoderOptions` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPAnimDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const WebPData * , const WebPAnimDecoderOptions * , int )
@@ -427,9 +451,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const 
 
 Внутренняя точка входа с проверкой версии.
 
-**Native result:** `WEBP_NODISCARD WebPAnimDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPAnimDecoder *`.
 
-**Форма вызова [`WebPAnimDecoderNewInternal`](../image.lm2#L61253):**
+**Форма вызова [`WebPAnimDecoderNewInternal`](../image.lm2#L70658):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
@@ -447,7 +471,9 @@ image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec_options` | `@c.WebPAnimDecoderOptions` | — |
+| `dec_options` | `@WebPAnimDecoderOptions` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecoderOptions * dec_options )
@@ -455,9 +481,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecod
 
 Всегда следует вызывать для инициализации новой structure WebPAnimDecoderOptions перед изменением. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'dec_options', WebPAnimDecoderOptionsInit() должен завершиться успешно.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPAnimDecoderOptionsInit`](../image.lm2#L62949):**
+**Форма вызова [`WebPAnimDecoderOptionsInit`](../image.lm2#L71133):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
@@ -475,8 +501,10 @@ image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPAnimDecoderOptions` | — |
+| `arg1` | `@WebPAnimDecoderOptions` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDecoderOptions * , int )
@@ -484,9 +512,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDeco
 
 Внутренняя точка входа с проверкой версии.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L62266):**
+**Форма вызова [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L69909):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
@@ -504,7 +532,7 @@ image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.WebPAnimDecoder` | [in,out] Decoder instance, state которого требуется сбросить. |
+| `dec` | `@WebPAnimDecoder` | [in,out] Decoder instance, state которого требуется сбросить. |
 
 ```c
 WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
@@ -512,9 +540,9 @@ WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
 
 Сбрасывает object WebPAnimDecoder, чтобы следующий вызов WebPAnimDecoderGetNext() перезапустил декодирование с 1-го frame. Это будет полезно, когда все frame необходимо декодировать несколько раз (например, info.loop_count раз) без разрушения и воссоздания object 'dec'. parameter: dec - instance декодера (вход/выход), который необходимо сбросить.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPAnimDecoderReset`](../image.lm2#L62936):**
+**Форма вызова [`WebPAnimDecoderReset`](../image.lm2#L71120):**
 
 ```lm2
 image\libwebp\WebPAnimDecoderReset(input_dec)
@@ -532,10 +560,12 @@ image\libwebp\WebPAnimDecoderReset(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, к которому добавляется frame. |
-| `frame` | `c.lmx_media_libwebp_struct_WebPPicture_7dd11eaedf` | [in,out] Frame data в ARGB или YUV(A). YUV(A) преобразуется в ARGB с небольшой потерей точности. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, к которому добавляется frame. |
+| `frame` | `@struct_WebPPicture` | [in,out] Frame data в ARGB или YUV(A). YUV(A) преобразуется в ARGB с небольшой потерей точности. |
 | `timestamp_ms` | `int` | [in] Timestamp frame, в миллисекундах. Duration равна разности timestamps следующего и текущего frames, поэтому timestamps должны идти по неубыванию. |
-| `config` | `c.lmx_media_libwebp_readonly_struct_WebPConfig_b5ebbfbbf0` | [in] Encoding options; NULL выбирает defaults. |
+| `config` | `@const_struct_WebPConfig` | [in] Encoding options; NULL выбирает defaults. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , struct WebPPicture * frame , int timestamp_ms , const struct WebPConfig * config )
@@ -546,7 +576,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , stru
 **Результат:** В случае ошибки возвращается false, и frame->error_code устанавливается соответствующим образом.
 В противном случае возвращает true.
 
-**Форма вызова [`WebPAnimEncoderAdd`](../image.lm2#L62356):**
+**Форма вызова [`WebPAnimEncoderAdd`](../image.lm2#L70022):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
@@ -564,8 +594,10 @@ image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого собираются frames. |
-| `webp_data` | `@c.WebPData` | [out] Сформированный WebP bitstream. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, из которого собираются frames. |
+| `webp_data` | `@WebPData` | [out] Сформированный WebP bitstream. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc , WebPData * webp_data )
@@ -575,7 +607,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc ,
 
 **Результат:** Правда об успехе.
 
-**Форма вызова [`WebPAnimEncoderAssemble`](../image.lm2#L62373):**
+**Форма вызова [`WebPAnimEncoderAssemble`](../image.lm2#L69999):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
@@ -593,7 +625,7 @@ image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, который требуется удалить. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
@@ -601,9 +633,9 @@ WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
 
 Удаляет object WebPAnimEncoder. parameter: enc - (входной/выходной) object, который необходимо удалить.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPAnimEncoderDelete`](../image.lm2#L62973):**
+**Форма вызова [`WebPAnimEncoderDelete`](../image.lm2#L71157):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderDelete(input_enc)
@@ -621,8 +653,10 @@ image\libwebp\WebPAnimEncoderDelete(input_enc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого удаляется chunk. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, из которого удаляется chunk. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] )
@@ -634,7 +668,7 @@ WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , co
 WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным fourcc.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова [`WebPAnimEncoderDeleteChunk`](../image.lm2#L62335):**
+**Форма вызова [`WebPAnimEncoderDeleteChunk`](../image.lm2#L69960):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
@@ -652,9 +686,11 @@ image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `c.lmx_media_libwebp_readonly_WebPAnimEncoder_4449158e3a` | [in] Object, из которого извлекаются chunk data. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
-| `chunk_data` | `@c.WebPData` | [out] Возвращаемые chunk data. |
+| `enc` | `@const_WebPAnimEncoder` | [in] Object, из которого извлекаются chunk data. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@WebPData` | [out] Возвращаемые chunk data. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -666,7 +702,7 @@ WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc ,
 WEBP_MUX_NOT_FOUND - , если enc не содержит чанка с заданным идентификатором.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова [`WebPAnimEncoderGetChunk`](../image.lm2#L61225):**
+**Форма вызова [`WebPAnimEncoderGetChunk`](../image.lm2#L70531):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
@@ -684,7 +720,9 @@ image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, из которого извлекается error string. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, из которого извлекается error string. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
@@ -694,7 +732,7 @@ WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
 
 **Результат:** NULL, если 'enc' равен NULL. В противном случае возвращается string ошибки, если при последнем вызове 'enc' произошла ошибка, или пустая string, если последний вызов был успешным.
 
-**Форма вызова [`WebPAnimEncoderGetError`](../image.lm2#L62964):**
+**Форма вызова [`WebPAnimEncoderGetError`](../image.lm2#L71148):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderGetError(input_enc)
@@ -714,7 +752,9 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 |---|---|---|
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `enc_options` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | [in] Encoding options; NULL выбирает defaults. |
+| `enc_options` | `@const_WebPAnimEncoderOptions` | [in] Encoding options; NULL выбирает defaults. |
+
+**Тип результата LMX:** `@WebPAnimEncoder`.
 
 ```c
 static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height , const WebPAnimEncoderOptions * enc_options )
@@ -725,7 +765,7 @@ static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height
 **Результат:** pointer на вновь созданный object WebPAnimEncoder.
 Или NULL в случае ошибки memory.
 
-**Форма вызова [`WebPAnimEncoderNew`](../image.lm2#L62236):**
+**Форма вызова [`WebPAnimEncoderNew`](../image.lm2#L69879):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
@@ -745,8 +785,10 @@ image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 |---|---|---|
 | `arg1` | `int` | — |
 | `arg2` | `int` | — |
-| `arg3` | `c.lmx_media_libwebp_readonly_WebPAnimEncoderOptions_f2b42a1c77` | — |
+| `arg3` | `@const_WebPAnimEncoderOptions` | — |
 | `arg4` | `int` | — |
+
+**Тип результата LMX:** `@WebPAnimEncoder`.
 
 ```c
 WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const WebPAnimEncoderOptions * , int )
@@ -754,9 +796,9 @@ WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const Web
 
 Внутренняя точка входа с проверкой версии.
 
-**Native result:** `WebPAnimEncoder *`.
+**Нативный результат:** `WebPAnimEncoder *`.
 
-**Форма вызова [`WebPAnimEncoderNewInternal`](../image.lm2#L62253):**
+**Форма вызова [`WebPAnimEncoderNewInternal`](../image.lm2#L69896):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -774,7 +816,9 @@ image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc_options` | `@c.WebPAnimEncoderOptions` | — |
+| `enc_options` | `@WebPAnimEncoderOptions` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncoderOptions * enc_options )
@@ -782,9 +826,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncod
 
 Всегда следует вызывать для инициализации новой structure WebPAnimEncoderOptions перед изменением. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'enc_options', WebPAnimEncoderOptionsInit() должен завершиться успешно.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPAnimEncoderOptionsInit`](../image.lm2#L62986):**
+**Форма вызова [`WebPAnimEncoderOptionsInit`](../image.lm2#L71170):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
@@ -802,8 +846,10 @@ image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPAnimEncoderOptions` | — |
+| `arg1` | `@WebPAnimEncoderOptions` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , int )
@@ -811,9 +857,9 @@ WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , 
 
 Внутренняя точка входа с проверкой версии.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L62299):**
+**Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L69942):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
@@ -831,10 +877,12 @@ image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enc` | `@c.WebPAnimEncoder` | [in,out] Object, к которому добавляется chunk. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
-| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Chunk data, которые требуется добавить. |
+| `enc` | `@WebPAnimEncoder` | [in,out] Object, к которому добавляется chunk. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@const_WebPData` | [in] Chunk data, которые требуется добавить. |
 | `copy_data` | `int` | [in] Copy flag: 1 копирует данные в enc object, 0 сохраняет reference. Без копирования данные должны существовать до WebPAnimEncoderAssemble(). |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderSetChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -856,7 +904,7 @@ chunk_data - (in)  данные фрагмента, которые необхо�
 WEBP_MUX_MEMORY_ERROR - on.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова [`WebPAnimEncoderSetChunk`](../image.lm2#L62318):**
+**Форма вызова [`WebPAnimEncoderSetChunk`](../image.lm2#L69982):**
 
 ```lm2
 image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
@@ -874,8 +922,8 @@ image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `background_rgb` | `c.uint32_t` | — |
+| `picture` | `@WebPPicture` | — |
+| `background_rgb` | `uint32_t` | — |
 
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
@@ -883,9 +931,9 @@ WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rg
 
 Удалите информацию о прозрачности (если она присутствует), смешав цвет с цветом фона 'background_rgb' (указанным как 24-битный триплет RGB). После этого вызова все альфа-значения сбрасываются на 0xff.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPBlendAlpha`](../image.lm2#L62748):**
+**Форма вызова [`WebPBlendAlpha`](../image.lm2#L70454):**
 
 ```lm2
 image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
@@ -903,7 +951,7 @@ image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
@@ -911,9 +959,9 @@ WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
 
 Вспомогательная function: учитывая плоскость ширины x высоты образцов RGBA или YUV(A), очищайте или сглаживайте образцы YUV или RGB в полностью прозрачной области, чтобы улучшить сжимаемость (хотя никаких гарантий нет).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPCleanupTransparentArea`](../image.lm2#L63219):**
+**Форма вызова [`WebPCleanupTransparentArea`](../image.lm2#L71403):**
 
 ```lm2
 image\libwebp\WebPCleanupTransparentArea(input_picture)
@@ -931,7 +979,9 @@ image\libwebp\WebPCleanupTransparentArea(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.WebPConfig` | — |
+| `config` | `@WebPConfig` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
@@ -939,9 +989,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
 
 Всегда следует вызывать для инициализации новой structure WebPConfig перед изменением. Возвращает false в случае несоответствия версий. WebPConfigInit() должен завершиться успешно, прежде чем использовать object 'config'. Обратите внимание, что значения по умолчанию — без потерь = 0 и качество = 75.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPConfigInit`](../image.lm2#L63026):**
+**Форма вызова [`WebPConfigInit`](../image.lm2#L71210):**
 
 ```lm2
 image\libwebp\WebPConfigInit(input_config)
@@ -959,10 +1009,12 @@ image\libwebp\WebPConfigInit(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPConfig` | — |
-| `arg2` | `c.WebPPreset` | — |
+| `arg1` | `@WebPConfig` | — |
+| `arg2` | `WebPPreset` | — |
 | `arg3` | `float` | — |
 | `arg4` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPreset , float , int )
@@ -973,9 +1025,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPrese
 ------------------------------------------------------------------------------ WebPConfig
 ------------------------------------------------------------------------------
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPConfigInitInternal`](../image.lm2#L62407):**
+**Форма вызова [`WebPConfigInitInternal`](../image.lm2#L70056):**
 
 ```lm2
 image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -993,8 +1045,10 @@ image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.WebPConfig` | — |
+| `config` | `@WebPConfig` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , int level )
@@ -1002,9 +1056,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , 
 
 Активируйте режим сжатия без потерь с желаемым уровнем эффективности между 0 (самое быстрое, самое низкое сжатие) и 9 (медленное, лучшее сжатие). Хорошим уровнем по умолчанию является '6', обеспечивающий справедливый компромисс между скоростью сжатия и конечным размером сжатого файла. Эта function перезапишет несколько field из конфигурации: 'method', 'quality'  и 'lossless'. Возвращает false в случае ошибки parameter.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPConfigLosslessPreset`](../image.lm2#L62423):**
+**Форма вызова [`WebPConfigLosslessPreset`](../image.lm2#L70072):**
 
 ```lm2
 image\libwebp\WebPConfigLosslessPreset(input_config input_level)
@@ -1022,9 +1076,11 @@ image\libwebp\WebPConfigLosslessPreset(input_config input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.WebPConfig` | — |
-| `preset` | `c.WebPPreset` | — |
+| `config` | `@WebPConfig` | — |
+| `preset` | `WebPPreset` | — |
 | `quality` | `float` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , WebPPreset preset , float quality )
@@ -1032,9 +1088,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , W
 
 Эта function инициализирует конфигурацию в соответствии с заранее определенным набором parameter (обозначаемых 'preset') и заданным коэффициентом качества. Эту function можно вызвать как замену WebPConfigInit(). Вернет false в случае ошибки.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPConfigPreset`](../image.lm2#L62390):**
+**Форма вызова [`WebPConfigPreset`](../image.lm2#L70039):**
 
 ```lm2
 image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
@@ -1052,7 +1108,7 @@ image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `@c.WebPData` | — |
+| `webp_data` | `@WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
@@ -1060,7 +1116,7 @@ static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
 
 Очищает содержимое object 'webp_data' путем вызова WebPFree(). Не освобождает сам object.
 
-**Native result:** `WEBP_INLINE void`.
+**Нативный результат:** `WEBP_INLINE void`.
 
 **Фрагмент исходного примера:**
 
@@ -1082,7 +1138,7 @@ int ExUtilInitCommandLineArguments(int argc, const char* argv[],
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`WebPDataClear`](../image.lm2#L63036):**
+**Форма вызова [`WebPDataClear`](../image.lm2#L71220):**
 
 ```lm2
 image\libwebp\WebPDataClear(input_webp_data)
@@ -1100,8 +1156,10 @@ image\libwebp\WebPDataClear(input_webp_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
-| `dst` | `@c.WebPData` | — |
+| `src` | `@const_WebPData` | — |
+| `dst` | `@WebPData` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebPData * dst )
@@ -1109,9 +1167,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebP
 
 Выделяет необходимое пространство для 'dst' и копирует содержимое 'src'. Возвращает true в случае успеха.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPDataCopy`](../image.lm2#L61333):**
+**Форма вызова [`WebPDataCopy`](../image.lm2#L70608):**
 
 ```lm2
 image\libwebp\WebPDataCopy(input_src input_dst)
@@ -1129,7 +1187,7 @@ image\libwebp\WebPDataCopy(input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `webp_data` | `@c.WebPData` | — |
+| `webp_data` | `@WebPData` | — |
 
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
@@ -1137,7 +1195,7 @@ static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
 
 Инициализирует содержимое object 'webp_data' значениями по умолчанию.
 
-**Native result:** `WEBP_INLINE void`.
+**Нативный результат:** `WEBP_INLINE void`.
 
 **Фрагмент исходного примера:**
 
@@ -1159,7 +1217,7 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`WebPDataInit`](../image.lm2#L63042):**
+**Форма вызова [`WebPDataInit`](../image.lm2#L71226):**
 
 ```lm2
 image\libwebp\WebPDataInit(input_webp_data)
@@ -1177,9 +1235,11 @@ image\libwebp\WebPDataInit(input_webp_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `config` | `@c.WebPDecoderConfig` | — |
+| `config` | `@WebPDecoderConfig` | — |
+
+**Тип результата LMX:** `VP8StatusCode`.
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -1187,9 +1247,9 @@ WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size ,
 
 Неинкрементная версия. Эта версия декодирует сразу все данные с учетом 'config'. Возвращает статус декодирования (который должен быть VP8_STATUS_OK, если декодирование прошло успешно). Обратите внимание, что 'config' не может быть NULL.
 
-**Native result:** `VP8StatusCode`.
+**Нативный результат:** `VP8StatusCode`.
 
-**Форма вызова [`WebPDecode`](../image.lm2#L61924):**
+**Форма вызова [`WebPDecode`](../image.lm2#L69538):**
 
 ```lm2
 image\libwebp\WebPDecode(input_data input_data_size input_config)
@@ -1207,10 +1267,12 @@ image\libwebp\WebPDecode(input_data input_data_size input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1218,9 +1280,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , siz
 
 То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные A, R, G, B, A, R, G, B....
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeARGB`](../image.lm2#L62097):**
+**Форма вызова [`WebPDecodeARGB`](../image.lm2#L69607):**
 
 ```lm2
 image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
@@ -1238,19 +1300,21 @@ image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeARGBInto`](../image.lm2#L61993):**
+**Форма вызова [`WebPDecodeARGBInto`](../image.lm2#L69692):**
 
 ```lm2
 image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1270,10 +1334,12 @@ image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1281,9 +1347,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size
 
 То же, что и WebPDecodeRGB, но возвращает упорядоченные данные B, G, R, B, G, R....
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeBGR`](../image.lm2#L62106):**
+**Форма вызова [`WebPDecodeBGR`](../image.lm2#L69616):**
 
 ```lm2
 image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
@@ -1301,10 +1367,12 @@ image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1312,9 +1380,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , siz
 
 То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные B, G, R, A, B, G, R, A....
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeBGRA`](../image.lm2#L62115):**
+**Форма вызова [`WebPDecodeBGRA`](../image.lm2#L69625):**
 
 ```lm2
 image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
@@ -1332,19 +1400,21 @@ image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeBGRAInto`](../image.lm2#L62002):**
+**Форма вызова [`WebPDecodeBGRAInto`](../image.lm2#L69701):**
 
 ```lm2
 image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1364,19 +1434,21 @@ image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeBGRInto`](../image.lm2#L62011):**
+**Форма вызова [`WebPDecodeBGRInto`](../image.lm2#L69710):**
 
 ```lm2
 image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1396,10 +1468,12 @@ image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1407,9 +1481,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size
 
 То же, что и WebPDecodeRGBA, но возвращает упорядоченные данные R, G, B, R, G, B.... Если битовый поток содержит прозрачность, он игнорируется.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeRGB`](../image.lm2#L62125):**
+**Форма вызова [`WebPDecodeRGB`](../image.lm2#L69635):**
 
 ```lm2
 image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
@@ -1427,10 +1501,12 @@ image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -1438,9 +1514,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , siz
 
 Декодирует изображения WebP, на которые указывает 'data', и возвращает образцы RGBA вместе с размерами *ширины и *высоты. Выборки в memory располагаются в следующем порядке: R, G, B, A, R, G, B, A... в порядке сканирования (независимо от порядка байтов). Возвращенный pointer следует удалить, вызвав WebPFree(). Возвращает NULL в случае ошибки.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeRGBA`](../image.lm2#L62136):**
+**Форма вызова [`WebPDecodeRGBA`](../image.lm2#L69646):**
 
 ```lm2
 image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
@@ -1458,11 +1534,13 @@ image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1470,9 +1548,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data ,
 
 Эти пять function являются вариантами предыдущих и декодируют изображение непосредственно в заранее выделенный buffer 'output_buffer'. Максимальный объем памяти, доступный в этом buffer, обозначается 'output_buffer_size'. Если этого storage недостаточно (или произошла ошибка), возвращается NULL. В противном случае для удобства возвращается output_buffer. parameter 'output_stride' определяет расстояние (в byte) между строками развертки. Следовательно, ожидается, что output_buffer_size будет как минимум output_stride x высота изображения.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeRGBAInto`](../image.lm2#L62023):**
+**Форма вызова [`WebPDecodeRGBAInto`](../image.lm2#L69722):**
 
 ```lm2
 image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1490,11 +1568,13 @@ image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -1502,9 +1582,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , 
 
 Варианты RGB и BGR. Здесь также информация о прозрачности, если она присутствует, будет удалена и проигнорирована.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeRGBInto`](../image.lm2#L62033):**
+**Форма вызова [`WebPDecodeRGBInto`](../image.lm2#L69732):**
 
 ```lm2
 image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
@@ -1522,14 +1602,16 @@ image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
-| `u` | `@@c.uint8_t` | — |
-| `v` | `@@c.uint8_t` | — |
+| `u` | `@@uint8_t` | — |
+| `v` | `@@uint8_t` | — |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size_t data_size , int * width , int * height , uint8_t * * u , uint8_t * * v , int * stride , int * uv_stride )
@@ -1537,9 +1619,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size
 
 Декодируйте изображения WebP, на которые указывает 'data', в format Y'UV(*). Возвращаемый pointer — это buffer выборок Y. По возвращении *u и *v будут указывать на данные цветности U и V. Эти buffer U и V не нужно передавать в WebPFree(), в отличие от возвращаемого buffer Y luma. Размеры плоскостей U и V равны (*width + 1) / 2  и (*height + 1) / 2. ). При возврате buffer Y имеет stride, возвращаемый как «*stride», а U и V имеют общий stride, возвращаемый как «*uv_stride». 'width' и 'height' могут быть NULL, остальные pointer быть не должны. Возвращает NULL в случае ошибки. (*) Также называется Y'CbCr. См.: https://en.wikipedia.org/wiki/YCbCr.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeYUV`](../image.lm2#L62061):**
+**Форма вызова [`WebPDecodeYUV`](../image.lm2#L69674):**
 
 ```lm2
 image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
@@ -1557,17 +1639,19 @@ image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `luma` | `@c.uint8_t` | — |
+| `luma` | `@uint8_t` | — |
 | `luma_size` | `size_t` | — |
 | `luma_stride` | `int` | — |
-| `u` | `@c.uint8_t` | — |
+| `u` | `@uint8_t` | — |
 | `u_size` | `size_t` | — |
 | `u_stride` | `int` | — |
-| `v` | `@c.uint8_t` | — |
+| `v` | `@uint8_t` | — |
 | `v_size` | `size_t` | — |
 | `v_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , size_t data_size , uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -1575,9 +1659,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , 
 
 WebPDecodeYUVInto() — это вариант WebPDecodeYUV(), который работает непосредственно с предварительно выделенными buffer плоскостей яркости/цветности. Эта function требует передачи stride: одного для плоскости яркости и по одному для каждой из цветных. Размер каждого buffer плоскости передается как 'luma_size', 'u_size'  и 'v_size' соответственно. Возвращается pointer на плоскость яркости ('*luma') или NULL, если во время декодирования произошла ошибка (или если некоторые buffer оказались слишком маленькими).
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPDecodeYUVInto`](../image.lm2#L61975):**
+**Форма вызова [`WebPDecodeYUVInto`](../image.lm2#L69766):**
 
 ```lm2
 image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -1595,7 +1679,9 @@ image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `data` | `@const_WebPData` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * data )
@@ -1603,9 +1689,9 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * dat
 
 Анализирует полный файл WebP, заданный 'data'. Для отдельных изображений может отсутствовать только заголовок файла WebP или заголовок файла и заголовок фрагмента. Возвращает object WebPDemuxer при успешном анализе, в противном случае — NULL.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Форма вызова [`WebPDemux`](../image.lm2#L61090):**
+**Форма вызова [`WebPDemux`](../image.lm2#L71458):**
 
 ```lm2
 image\libwebp\WebPDemux(input_data)
@@ -1623,7 +1709,7 @@ image\libwebp\WebPDemux(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `@c.WebPDemuxer` | — |
+| `dmux` | `@WebPDemuxer` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
@@ -1631,9 +1717,9 @@ WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
 
 Освобождает memory, связанную с 'dmux'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPDemuxDelete`](../image.lm2#L63099):**
+**Форма вызова [`WebPDemuxDelete`](../image.lm2#L71283):**
 
 ```lm2
 image\libwebp\WebPDemuxDelete(input_dmux)
@@ -1651,10 +1737,12 @@ image\libwebp\WebPDemuxDelete(input_dmux)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | — |
+| `dmux` | `@const_WebPDemuxer` | — |
+| `fourcc` | `const_char_array_4_parameter` | — |
 | `chunk_number` | `int` | — |
-| `iter` | `@c.WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , const char fourcc [ 4 ] , int chunk_number , WebPChunkIterator * iter )
@@ -1662,9 +1750,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , co
 
 Извлекает instance 'chunk_number' чанка с идентификатором 'fourcc' из 'dmux'. 'fourcc'  — array символов, содержащего Fourcc возвращаемого чанка, например "ICCP", "XMP ", "EXIF", etc. Установка 'chunk_number' равным 0 вернет последний фрагмент в наборе. Возвращает true, если чанк найден, и false в противном случае. Доступ к payload фрагмента изображения осуществляется через WebPDemuxGetFrame() и связанные function. Вызовите WebPDemuxReleaseChunkIterator(), когда использование iterator будет завершено. примечание: 'dmux' должен сохраняться на протяжении всего lifetime iterator.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxGetChunk`](../image.lm2#L61385):**
+**Форма вызова [`WebPDemuxGetChunk`](../image.lm2#L70694):**
 
 ```lm2
 image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
@@ -1682,9 +1770,11 @@ image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
+| `dmux` | `@const_WebPDemuxer` | — |
 | `frame_number` | `int` | — |
-| `iter` | `@c.WebPIterator` | — |
+| `iter` | `@WebPIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , int frame_number , WebPIterator * iter )
@@ -1692,9 +1782,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , in
 
 Извлекает frame 'frame_number' из 'dmux'. 'iter->fragment' указывает на frame при возврате из этой function. Установка 'frame_number' равным 0 вернет последний frame изображения. Возвращает false, если 'dmux' равен NULL или frame 'frame_number' отсутствует. Вызовите WebPDemuxReleaseIterator() после завершения использования iterator. примечание: 'dmux' должен сохраняться в течение всего срока службы 'iter'.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxGetFrame`](../image.lm2#L61403):**
+**Форма вызова [`WebPDemuxGetFrame`](../image.lm2#L70712):**
 
 ```lm2
 image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
@@ -1712,8 +1802,10 @@ image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dmux` | `c.lmx_media_libwebp_readonly_WebPDemuxer_693ca6c947` | — |
-| `feature` | `c.WebPFormatFeature` | — |
+| `dmux` | `@const_WebPDemuxer` | — |
+| `feature` | `WebPFormatFeature` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeature feature )
@@ -1721,9 +1813,9 @@ WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeatur
 
 Получите значение 'feature' из 'dmux'. примечание: значения действительны только в том случае, если использовался WebPDemux() или WebPDemuxPartial() вернул состояние > WEBP_DEMUX_PARSING_HEADER. Если 'feature' — WEBP_FF_FORMAT_FLAGS, возвращаемое значение представляет собой побитовую комбинацию значений WebPFeatureFlags. Если 'feature' — WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, , возвращаемое значение имеет смысл только в том случае, если битовый поток анимирован.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`WebPDemuxGetI`](../image.lm2#L61365):**
+**Форма вызова [`WebPDemuxGetI`](../image.lm2#L70674):**
 
 ```lm2
 image\libwebp\WebPDemuxGetI(input_dmux input_feature)
@@ -1741,10 +1833,12 @@ image\libwebp\WebPDemuxGetI(input_dmux input_feature)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg1` | `@const_WebPData` | — |
 | `arg2` | `int` | — |
-| `arg3` | `@c.WebPDemuxState` | — |
+| `arg3` | `@WebPDemuxState` | — |
 | `arg4` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPDemuxer`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , int , WebPDemuxState * , int )
@@ -1752,9 +1846,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , 
 
 Внутренняя, с проверкой версии, точка входа
 
-**Native result:** `WEBP_NODISCARD WebPDemuxer *`.
+**Нативный результат:** `WEBP_NODISCARD WebPDemuxer *`.
 
-**Форма вызова [`WebPDemuxInternal`](../image.lm2#L61320):**
+**Форма вызова [`WebPDemuxInternal`](../image.lm2#L70595):**
 
 ```lm2
 image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1772,7 +1866,9 @@ image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
@@ -1780,9 +1876,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
 
 Устанавливает 'iter->chunk' так, чтобы он указывал на следующий ('iter->chunk_num' + 1) или предыдущий ('iter->chunk_num' - 1) чанк. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxNextChunk`](../image.lm2#L62998):**
+**Форма вызова [`WebPDemuxNextChunk`](../image.lm2#L71182):**
 
 ```lm2
 image\libwebp\WebPDemuxNextChunk(input_iter)
@@ -1800,7 +1896,9 @@ image\libwebp\WebPDemuxNextChunk(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPIterator` | — |
+| `iter` | `@WebPIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
@@ -1808,9 +1906,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
 
 Устанавливает 'iter->fragment' так, чтобы он указывал на следующий ('iter->frame_num' + 1) или предыдущий ('iter->frame_num' - 1) frame. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxNextFrame`](../image.lm2#L63122):**
+**Форма вызова [`WebPDemuxNextFrame`](../image.lm2#L71306):**
 
 ```lm2
 image\libwebp\WebPDemuxNextFrame(input_iter)
@@ -1828,8 +1926,10 @@ image\libwebp\WebPDemuxNextFrame(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
-| `state` | `@c.WebPDemuxState` | — |
+| `data` | `@const_WebPData` | — |
+| `state` | `@WebPDemuxState` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPDemuxer`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPData * data , WebPDemuxState * state )
@@ -1837,9 +1937,9 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPDat
 
 Анализирует возможно неполный файл WebP, заданный 'data'. Если 'state' не NULL, он будет установлен для указания состояния демультиплексора. Возвращает NULL в случае ошибки или если данных недостаточно для начала анализа; и object WebPDemuxer при успешном анализе. Обратите внимание, что WebPDemuxer сохраняет внутренние pointer на сегмент memory 'data'. Если эти данные нестабильны, object демультиплексора следует удалить (путем вызова WebPDemuxDelete()) и повторного вызова WebPDemuxPartial() для новых данных. Обычно это недорогая операция.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
-**Форма вызова [`WebPDemuxPartial`](../image.lm2#L61349):**
+**Форма вызова [`WebPDemuxPartial`](../image.lm2#L70624):**
 
 ```lm2
 image\libwebp\WebPDemuxPartial(input_data input_state)
@@ -1857,15 +1957,17 @@ image\libwebp\WebPDemuxPartial(input_data input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
 ```
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxPrevChunk`](../image.lm2#L63003):**
+**Форма вызова [`WebPDemuxPrevChunk`](../image.lm2#L71187):**
 
 ```lm2
 image\libwebp\WebPDemuxPrevChunk(input_iter)
@@ -1885,15 +1987,17 @@ image\libwebp\WebPDemuxPrevChunk(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPIterator` | — |
+| `iter` | `@WebPIterator` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
 ```
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPDemuxPrevFrame`](../image.lm2#L63127):**
+**Форма вызова [`WebPDemuxPrevFrame`](../image.lm2#L71311):**
 
 ```lm2
 image\libwebp\WebPDemuxPrevFrame(input_iter)
@@ -1913,7 +2017,7 @@ image\libwebp\WebPDemuxPrevFrame(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPChunkIterator` | — |
+| `iter` | `@WebPChunkIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
@@ -1921,9 +2025,9 @@ WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
 
 Освобождает всю memory, связанную с 'iter'. Должен быть вызван перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPDemuxReleaseChunkIterator`](../image.lm2#L63013):**
+**Форма вызова [`WebPDemuxReleaseChunkIterator`](../image.lm2#L71197):**
 
 ```lm2
 image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
@@ -1941,7 +2045,7 @@ image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `iter` | `@c.WebPIterator` | — |
+| `iter` | `@WebPIterator` | — |
 
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
@@ -1949,9 +2053,9 @@ WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
 
 Освобождает всю memory, связанную с 'iter'. Должен вызываться перед любыми последующими вызовами WebPDemuxGetChunk() на том же итере. Кроме того, его необходимо вызывать перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPDemuxReleaseIterator`](../image.lm2#L63137):**
+**Форма вызова [`WebPDemuxReleaseIterator`](../image.lm2#L71321):**
 
 ```lm2
 image\libwebp\WebPDemuxReleaseIterator(input_iter)
@@ -1969,8 +2073,10 @@ image\libwebp\WebPDemuxReleaseIterator(input_iter)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
-| `picture` | `@c.WebPPicture` | — |
+| `config` | `@const_WebPConfig` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPicture * picture )
@@ -1984,9 +2090,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPict
 В случае ошибки картинка->error_code соответствующим образом обновляется.
 'picture' может хранить исходные сэмплы как на входе YUV(A), так и на входе ARGB, в зависимости от значения 'picture->use_argb'. Настоятельно рекомендуется использовать первое для кодирования с потерями, а второе — для кодирования без потерь (когда config.lossless имеет значение true). Обеспечивается автоматическое преобразование из одного format в другой, но оба они несут некоторые потери.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPEncode`](../image.lm2#L61238):**
+**Форма вызова [`WebPEncode`](../image.lm2#L70544):**
 
 ```lm2
 image\libwebp\WebPEncode(input_config input_picture)
@@ -2004,20 +2110,22 @@ image\libwebp\WebPEncode(input_config input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgr` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height , int stride , float quality_factor , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeBGR`](../image.lm2#L61693):**
+**Форма вызова [`WebPEncodeBGR`](../image.lm2#L69323):**
 
 ```lm2
 image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
@@ -2037,20 +2145,22 @@ image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgra` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int height , int stride , float quality_factor , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeBGRA`](../image.lm2#L61712):**
+**Форма вызова [`WebPEncodeBGRA`](../image.lm2#L69342):**
 
 ```lm2
 image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
@@ -2070,19 +2180,21 @@ image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgr` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int height , int stride , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeLosslessBGR`](../image.lm2#L61770):**
+**Форма вызова [`WebPEncodeLosslessBGR`](../image.lm2#L69400):**
 
 ```lm2
 image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
@@ -2102,19 +2214,21 @@ image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `bgra` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , int height , int stride , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeLosslessBGRA`](../image.lm2#L61787):**
+**Форма вызова [`WebPEncodeLosslessBGRA`](../image.lm2#L69417):**
 
 ```lm2
 image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
@@ -2134,11 +2248,13 @@ image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgb` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int height , int stride , uint8_t * * output )
@@ -2146,9 +2262,9 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int
 
 Эти function эквивалентны вышеописанным, но сжимают без потерь. Файлы обычно больше format с потерями, но не страдают от потерь при сжатии. Обратите внимание, что эти function, как и версии с потерями, используют настройки библиотеки по умолчанию. Для режима без потерь это означает, что 'exact' отключен. Значения RGB в прозрачных областях будут изменены для улучшения сжатия. Чтобы избежать этого, используйте WebPEncode() и установите для WebPConfig::exact значение 1.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeLosslessRGB`](../image.lm2#L61807):**
+**Форма вызова [`WebPEncodeLosslessRGB`](../image.lm2#L69437):**
 
 ```lm2
 image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
@@ -2166,19 +2282,21 @@ image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_str
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgba` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , int height , int stride , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeLosslessRGBA`](../image.lm2#L61824):**
+**Форма вызова [`WebPEncodeLosslessRGBA`](../image.lm2#L69454):**
 
 ```lm2
 image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
@@ -2198,12 +2316,14 @@ image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgb` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height , int stride , float quality_factor , uint8_t * * output )
@@ -2214,9 +2334,9 @@ WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height 
 Возвращает размер сжатых данных (на который указывает *output) или 0, если произошла ошибка. Сжатые данные должны быть освобождены вызывающей стороной с помощью вызова «WebPFree(*output)».
 Эти function сжимают с использованием format с потерями, а quality_factor может изменяться от 0 (меньший выходной файл, более низкое качество) до 100 (лучшее качество, больший выходной результат).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeRGB`](../image.lm2#L61733):**
+**Форма вызова [`WebPEncodeRGB`](../image.lm2#L69363):**
 
 ```lm2
 image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
@@ -2234,20 +2354,22 @@ image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `rgba` | `const_uint8_t_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride` | `int` | — |
 | `quality_factor` | `float` | — |
-| `output` | `@@c.uint8_t` | — |
+| `output` | `@@uint8_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int height , int stride , float quality_factor , uint8_t * * output )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`WebPEncodeRGBA`](../image.lm2#L61752):**
+**Форма вызова [`WebPEncodeRGBA`](../image.lm2#L69382):**
 
 ```lm2
 image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
@@ -2275,7 +2397,7 @@ WEBP_EXTERN void WebPFree ( void * ptr )
 
 Освобождает memory, возвращаемую function WebPDecode*() (из decode.h).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2297,7 +2419,7 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`WebPFree`](../image.lm2#L62918):**
+**Форма вызова [`WebPFree`](../image.lm2#L71102):**
 
 ```lm2
 image\libwebp\WebPFree(input_ptr)
@@ -2315,7 +2437,7 @@ image\libwebp\WebPFree(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | — |
 
 ```c
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
@@ -2323,9 +2445,9 @@ WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
 
 Освободите всю memory, связанную с buffer. Всегда должен вызываться последним. Примечание: не освобождает саму structure 'buffer'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPFreeDecBuffer`](../image.lm2#L63064):**
+**Форма вызова [`WebPFreeDecBuffer`](../image.lm2#L71248):**
 
 ```lm2
 image\libwebp\WebPFreeDecBuffer(input_buffer)
@@ -2343,13 +2465,15 @@ image\libwebp\WebPFreeDecBuffer(input_buffer)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 WEBP_EXTERN int WebPGetDecoderVersion ( void )
 ```
 
 Возвращает номер версии декодера, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2379,7 +2503,7 @@ image\libwebp\WebPGetDecoderVersion()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 67072. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`WebPGetDecoderVersion`](../image.lm2#L62889):**
+**Форма вызова [`WebPGetDecoderVersion`](../image.lm2#L71063):**
 
 ```lm2
 image\libwebp\WebPGetDecoderVersion()
@@ -2397,6 +2521,8 @@ image\libwebp\WebPGetDecoderVersion()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 WEBP_EXTERN int WebPGetDemuxVersion ( void )
 ```
@@ -2405,9 +2531,9 @@ WEBP_EXTERN int WebPGetDemuxVersion ( void )
 
 Возвращает номер версии демультиплексной библиотеки, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`WebPGetDemuxVersion`](../image.lm2#L62895):**
+**Форма вызова [`WebPGetDemuxVersion`](../image.lm2#L71069):**
 
 ```lm2
 image\libwebp\WebPGetDemuxVersion()
@@ -2425,15 +2551,17 @@ image\libwebp\WebPGetDemuxVersion()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 WEBP_EXTERN int WebPGetEncoderVersion ( void )
 ```
 
 Возвращает номер версии кодировщика, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`WebPGetEncoderVersion`](../image.lm2#L62902):**
+**Форма вызова [`WebPGetEncoderVersion`](../image.lm2#L71076):**
 
 ```lm2
 image\libwebp\WebPGetEncoderVersion()
@@ -2451,9 +2579,11 @@ image\libwebp\WebPGetEncoderVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `features` | `@c.WebPBitstreamFeatures` | — |
+| `features` | `@WebPBitstreamFeatures` | — |
+
+**Тип результата LMX:** `VP8StatusCode`.
 
 ```c
 static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t data_size , WebPBitstreamFeatures * features )
@@ -2461,7 +2591,7 @@ static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t
 
 Извлеките function из битового потока. structure *features заполняется информацией, полученной из битового потока. Возвращает VP8_STATUS_OK при успешном извлечении объектов. Возвращает VP8_STATUS_NOT_ENOUGH_DATA, когда для извлечения объектов из заголовков требуется больше данных. В остальных случаях возвращает ошибку. Примечание. Следующие последовательности фрагментов (до необработанных данных VP8/VP8L ) считаются допустимыми для этой function: RIFF + VP8(L) RIFF + VP8X + (необязательные фрагменты) + VP8(L) ALPH + VP8 <-- Недопустимый format WebP: разрешен только для внутренних целей. VP8(L) <-- Недопустимый format WebP: разрешен только для внутренних целей.
 
-**Native result:** `WEBP_INLINE VP8StatusCode`.
+**Нативный результат:** `WEBP_INLINE VP8StatusCode`.
 
 **Фрагмент исходного примера:**
 
@@ -2483,7 +2613,7 @@ static WebPInfoStatus ProcessImageChunk(const ChunkData* const chunk_data,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPGetFeatures`](../image.lm2#L61907):**
+**Форма вызова [`WebPGetFeatures`](../image.lm2#L69504):**
 
 ```lm2
 image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
@@ -2501,10 +2631,12 @@ image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
 | `arg2` | `size_t` | — |
-| `arg3` | `@c.WebPBitstreamFeatures` | — |
+| `arg3` | `@WebPBitstreamFeatures` | — |
 | `arg4` | `int` | — |
+
+**Тип результата LMX:** `VP8StatusCode`.
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , WebPBitstreamFeatures * , int )
@@ -2512,9 +2644,9 @@ WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , W
 
 Внутренняя, с проверкой версии, точка входа
 
-**Native result:** `VP8StatusCode`.
+**Нативный результат:** `VP8StatusCode`.
 
-**Форма вызова [`WebPGetFeaturesInternal`](../image.lm2#L61889):**
+**Форма вызова [`WebPGetFeaturesInternal`](../image.lm2#L69521):**
 
 ```lm2
 image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2532,10 +2664,12 @@ image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_size , int * width , int * height )
@@ -2545,9 +2679,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_
 
 ------------------------------------------------------------------------------ WebPGetInfo()
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPGetInfo`](../image.lm2#L62081):**
+**Форма вызова [`WebPGetInfo`](../image.lm2#L69591):**
 
 ```lm2
 image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
@@ -2565,6 +2699,8 @@ image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 WEBP_EXTERN int WebPGetMuxVersion ( void )
 ```
@@ -2573,7 +2709,7 @@ WEBP_EXTERN int WebPGetMuxVersion ( void )
 
 Возвращает номер версии библиотеки мультиплексирования, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной версии/версии. Например: v2.5.7 — 0x020507.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -2595,7 +2731,7 @@ WEBP_EXTERN int WebPGetMuxVersion ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPGetMuxVersion`](../image.lm2#L62908):**
+**Форма вызова [`WebPGetMuxVersion`](../image.lm2#L71082):**
 
 ```lm2
 image\libwebp\WebPGetMuxVersion()
@@ -2613,9 +2749,11 @@ image\libwebp\WebPGetMuxVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@c.WebPIDecoder` | — |
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `idec` | `@WebPIDecoder` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
+
+**Тип результата LMX:** `VP8StatusCode`.
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -2623,9 +2761,9 @@ WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * da
 
 Копирует и декодирует следующие доступные данные. Возвращает VP8_STATUS_OK, когда изображение успешно декодировано. Возвращает VP8_STATUS_SUSPENDED, если ожидается больше данных. В остальных случаях возвращает ошибку.
 
-**Native result:** `VP8StatusCode`.
+**Нативный результат:** `VP8StatusCode`.
 
-**Форма вызова [`WebPIAppend`](../image.lm2#L62465):**
+**Форма вызова [`WebPIAppend`](../image.lm2#L70114):**
 
 ```lm2
 image\libwebp\WebPIAppend(input_idec input_data input_data_size)
@@ -2643,11 +2781,13 @@ image\libwebp\WebPIAppend(input_idec input_data input_data_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `idec` | `@const_WebPIDecoder` | — |
 | `last_y` | `@int` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `stride` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec , int * last_y , int * width , int * height , int * stride )
@@ -2655,9 +2795,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec 
 
 Возвращает декодированное на данный момент изображение RGB/A. Возвращает NULL, если выходные параметры еще не инициализированы. type вывода RGB/A соответствует цветовому пространству, указанному во время вызова WebPINewDecoder() или WebPINewRGB(). *last_y — index последней декодированной строки в порядке растрового сканирования. Некоторые pointer (*last_y, *width и т. д.) могут иметь вид NULL, если соответствующая информация не требуется. Значения в этих pointer действительны только при успешном возврате (не NULL).
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPIDecGetRGB`](../image.lm2#L61425):**
+**Форма вызова [`WebPIDecGetRGB`](../image.lm2#L70734):**
 
 ```lm2
 image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
@@ -2675,14 +2815,16 @@ image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `idec` | `@const_WebPIDecoder` | — |
 | `last_y` | `@int` | — |
-| `u` | `@@c.uint8_t` | — |
-| `v` | `@@c.uint8_t` | — |
+| `u` | `@@uint8_t` | — |
+| `v` | `@@uint8_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_uint8_t`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , int * width , int * height , int * stride , int * uv_stride )
@@ -2690,9 +2832,9 @@ WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder 
 
 Устаревшая версия WebPIDecGetYUVA() без альфа-версии: она будет игнорировать информацию об альфа-версии (если она присутствует). Сохранено для обратной совместимости.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE uint8_t *`.
 
-**Форма вызова [`WebPIDecGetYUV`](../image.lm2#L61502):**
+**Форма вызова [`WebPIDecGetYUV`](../image.lm2#L70811):**
 
 ```lm2
 image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
@@ -2710,16 +2852,18 @@ image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `idec` | `@const_WebPIDecoder` | — |
 | `last_y` | `@int` | — |
-| `u` | `@@c.uint8_t` | — |
-| `v` | `@@c.uint8_t` | — |
-| `a` | `@@c.uint8_t` | — |
+| `u` | `@@uint8_t` | — |
+| `v` | `@@uint8_t` | — |
+| `a` | `@@uint8_t` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `stride` | `@int` | — |
 | `uv_stride` | `@int` | — |
 | `a_stride` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_uint8_t`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , uint8_t * * a , int * width , int * height , int * stride , int * uv_stride , int * a_stride )
@@ -2727,9 +2871,9 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec
 
 То же, что и выше, для получения изображения YUVA. Возвращает pointer на плоскость яркости или NULL в случае ошибки. Если информация об альфе отсутствует, будет возвращен pointer альфа «*a» NULL.
 
-**Native result:** `WEBP_NODISCARD uint8_t *`.
+**Нативный результат:** `WEBP_NODISCARD uint8_t *`.
 
-**Форма вызова [`WebPIDecGetYUVA`](../image.lm2#L61476):**
+**Форма вызова [`WebPIDecGetYUVA`](../image.lm2#L70785):**
 
 ```lm2
 image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
@@ -2747,9 +2891,11 @@ image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `config` | `@c.WebPDecoderConfig` | — |
+| `config` | `@WebPDecoderConfig` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
@@ -2757,9 +2903,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , s
 
 Создайте экземпляр нового object инкрементного декодера с запрошенной конфигурацией. Битовый поток можно передать с помощью parameter 'data' и 'data_size', и в этом случае функции будут проанализированы и сохранены в config->input. В противном случае 'data' может быть NULL, и анализ не произойдет. Обратите внимание, что 'config' также может быть NULL, и в этом случае используется конфигурация по умолчанию. Если 'config' не NULL, он должен пережить object WebPIDecoder, поскольку будут использоваться некоторые ссылки на его field. Внутренняя копия 'config' не создается. Возвращаемый object WebPIDecoder всегда необходимо удалять, вызывая WebPIDelete(). Возвращает NULL в случае ошибки (и config->status тогда будет отражать состояние ошибки, если оно доступно).
 
-**Native result:** `WEBP_NODISCARD WebPIDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова [`WebPIDecode`](../image.lm2#L61941):**
+**Форма вызова [`WebPIDecode`](../image.lm2#L69555):**
 
 ```lm2
 image\libwebp\WebPIDecode(input_data input_data_size input_config)
@@ -2777,11 +2923,13 @@ image\libwebp\WebPIDecode(input_data input_data_size input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `c.lmx_media_libwebp_readonly_WebPIDecoder_c76e2b8062` | — |
+| `idec` | `@const_WebPIDecoder` | — |
 | `left` | `@int` | — |
 | `top` | `@int` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_const_WebPDecBuffer`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPIDecoder * idec , int * left , int * top , int * width , int * height )
@@ -2789,9 +2937,9 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPID
 
 Общий вызов для получения информации об отображаемой области. Если это не NULL, pointer влево/вправо/ширина/высота заполняются видимой прямоугольной областью. Возвращает NULL в случае, если object инкрементального декодера находится в недопустимом состоянии. В противном случае возвращает pointer на внутреннее представление. Эта structure доступна read-only, привязана к сроку службы WebPIDecoder и не должна изменяться.
 
-**Native result:** `WEBP_NODISCARD const WebPDecBuffer *`.
+**Нативный результат:** `WEBP_NODISCARD const WebPDecBuffer *`.
 
-**Форма вызова [`WebPIDecodedArea`](../image.lm2#L61446):**
+**Форма вызова [`WebPIDecodedArea`](../image.lm2#L70755):**
 
 ```lm2
 image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
@@ -2809,7 +2957,7 @@ image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@c.WebPIDecoder` | — |
+| `idec` | `@WebPIDecoder` | — |
 
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
@@ -2817,9 +2965,9 @@ WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
 
 Удаляет object WebPIDecoder и связанную с ним memory. Всегда должен вызываться, если WebPINewDecoder, WebPINewRGB или WebPINewYUV завершились успешно.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPIDelete`](../image.lm2#L63110):**
+**Форма вызова [`WebPIDelete`](../image.lm2#L71294):**
 
 ```lm2
 image\libwebp\WebPIDelete(input_idec)
@@ -2837,7 +2985,9 @@ image\libwebp\WebPIDelete(input_idec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `output_buffer` | `@c.WebPDecBuffer` | — |
+| `output_buffer` | `@WebPDecBuffer` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * output_buffer )
@@ -2847,9 +2997,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * outp
 
 ------------------------------------------------------------------------------ Публичные function
 
-**Native result:** `WEBP_NODISCARD WebPIDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова [`WebPINewDecoder`](../image.lm2#L63077):**
+**Форма вызова [`WebPINewDecoder`](../image.lm2#L71261):**
 
 ```lm2
 image\libwebp\WebPINewDecoder(input_output_buffer)
@@ -2867,10 +3017,12 @@ image\libwebp\WebPINewDecoder(input_output_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `csp` | `c.WEBP_CSP_MODE` | — |
-| `output_buffer` | `@c.uint8_t` | — |
+| `csp` | `WEBP_CSP_MODE` | — |
+| `output_buffer` | `@uint8_t` | — |
 | `output_buffer_size` | `size_t` | — |
 | `output_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
@@ -2880,9 +3032,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint
 
 ------------------------------------------------------------------------------ Обертка для WebPINewDecoder
 
-**Native result:** `WEBP_NODISCARD WebPIDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова [`WebPINewRGB`](../image.lm2#L61149):**
+**Форма вызова [`WebPINewRGB`](../image.lm2#L69303):**
 
 ```lm2
 image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
@@ -2900,15 +3052,17 @@ image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `@c.uint8_t` | — |
+| `luma` | `@uint8_t` | — |
 | `luma_size` | `size_t` | — |
 | `luma_stride` | `int` | — |
-| `u` | `@c.uint8_t` | — |
+| `u` | `@uint8_t` | — |
 | `u_size` | `size_t` | — |
 | `u_stride` | `int` | — |
-| `v` | `@c.uint8_t` | — |
+| `v` | `@uint8_t` | — |
 | `v_size` | `size_t` | — |
 | `v_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
@@ -2916,9 +3070,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t 
 
 Устаревшая версия выше, без альфа-плоскости. Сохранено для обратной совместимости.
 
-**Native result:** `WEBP_NODISCARD WebPIDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова [`WebPINewYUV`](../image.lm2#L62862):**
+**Форма вызова [`WebPINewYUV`](../image.lm2#L71046):**
 
 ```lm2
 image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
@@ -2936,18 +3090,20 @@ image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `luma` | `@c.uint8_t` | — |
+| `luma` | `@uint8_t` | — |
 | `luma_size` | `size_t` | — |
 | `luma_stride` | `int` | — |
-| `u` | `@c.uint8_t` | — |
+| `u` | `@uint8_t` | — |
 | `u_size` | `size_t` | — |
 | `u_stride` | `int` | — |
-| `v` | `@c.uint8_t` | — |
+| `v` | `@uint8_t` | — |
 | `v_size` | `size_t` | — |
 | `v_stride` | `int` | — |
-| `a` | `@c.uint8_t` | — |
+| `a` | `@uint8_t` | — |
 | `a_size` | `size_t` | — |
 | `a_stride` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPIDecoder`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride , uint8_t * a , size_t a_size , int a_stride )
@@ -2955,9 +3111,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t
 
 Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить необработанные образцы яркости/цветности в предварительно выделенные плоскости, если они предоставлены. Плоскость яркости определяется pointer 'luma', размером 'luma_size' и stride 'luma_stride'. Аналогично, плоскость цветности-u задается parameter 'u', 'u_size'  и 'u_stride', а плоскость цветности-v — 'v' и 'v_size'. То же самое и с альфа-плоскостью. pointer 'a' можно передать через NULL, если плоскость прозрачности не интересует. И наоборот, 'luma' может быть передан NULL, если предварительно выделенные плоскости не указаны. В этом случае output buffer будет автоматически выделен (с помощью MODE_YUVA) при запуске декодирования. Все parameter тогда игнорируются. Возвращает NULL, если выделение не удалось или parameter недействителен.
 
-**Native result:** `WEBP_NODISCARD WebPIDecoder *`.
+**Нативный результат:** `WEBP_NODISCARD WebPIDecoder *`.
 
-**Форма вызова [`WebPINewYUVA`](../image.lm2#L62835):**
+**Форма вызова [`WebPINewYUVA`](../image.lm2#L71019):**
 
 ```lm2
 image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
@@ -2975,9 +3131,11 @@ image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `idec` | `@c.WebPIDecoder` | — |
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `idec` | `@WebPIDecoder` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
+
+**Тип результата LMX:** `VP8StatusCode`.
 
 ```c
 WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
@@ -2985,9 +3143,9 @@ WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * da
 
 Вариант вышеуказанной function, который будет использоваться, когда buffer данных с самого начала содержит частичные данные. В этом случае buffer данных не копируется во внутреннюю memory. Обратите внимание, что значение pointer 'data' может меняться между вызовами WebPIUpdate, например, когда размер buffer данных изменяется для соответствия большим данным.
 
-**Native result:** `VP8StatusCode`.
+**Нативный результат:** `VP8StatusCode`.
 
-**Форма вызова [`WebPIUpdate`](../image.lm2#L62475):**
+**Форма вызова [`WebPIUpdate`](../image.lm2#L70124):**
 
 ```lm2
 image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
@@ -3005,7 +3163,9 @@ image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.WebPDecBuffer` | — |
+| `buffer` | `@WebPDecBuffer` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer )
@@ -3013,9 +3173,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer
 
 Инициализируйте structure как пустую. Должен быть вызван перед любым другим использованием. Возвращает false в случае несоответствия версий
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPInitDecBuffer`](../image.lm2#L63054):**
+**Форма вызова [`WebPInitDecBuffer`](../image.lm2#L71238):**
 
 ```lm2
 image\libwebp\WebPInitDecBuffer(input_buffer)
@@ -3033,8 +3193,10 @@ image\libwebp\WebPInitDecBuffer(input_buffer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPDecBuffer` | — |
+| `arg1` | `@WebPDecBuffer` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int )
@@ -3044,9 +3206,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int
 
 -------------------------------------------------------------- Конструкторы/деструкторы
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPInitDecBufferInternal`](../image.lm2#L62436):**
+**Форма вызова [`WebPInitDecBufferInternal`](../image.lm2#L70085):**
 
 ```lm2
 image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
@@ -3064,7 +3226,9 @@ image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `@c.WebPDecoderConfig` | — |
+| `config` | `@WebPDecoderConfig` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig * config )
@@ -3072,9 +3236,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig 
 
 Инициализируйте конфигурацию как пустую. Эту function всегда следует вызывать первой, если не требуется вызывать WebPGetFeatures(). Возвращает false в случае несоответствующей версии.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPInitDecoderConfig`](../image.lm2#L63089):**
+**Форма вызова [`WebPInitDecoderConfig`](../image.lm2#L71273):**
 
 ```lm2
 image\libwebp\WebPInitDecoderConfig(input_config)
@@ -3092,8 +3256,10 @@ image\libwebp\WebPInitDecoderConfig(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPDecoderConfig` | — |
+| `arg1` | `@WebPDecoderConfig` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig * , int )
@@ -3103,9 +3269,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig
 
 ------------------------------------------------------------------------------ Расширенное декодирование API
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPInitDecoderConfigInternal`](../image.lm2#L62449):**
+**Форма вызова [`WebPInitDecoderConfigInternal`](../image.lm2#L70098):**
 
 ```lm2
 image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
@@ -3123,15 +3289,17 @@ image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `c.WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
 ```
 
-**Native result:** `WEBP_INLINE int`.
+**Нативный результат:** `WEBP_INLINE int`.
 
-**Форма вызова [`WebPIsAlphaMode`](../image.lm2#L61032):**
+**Форма вызова [`WebPIsAlphaMode`](../image.lm2#L68702):**
 
 ```lm2
 image\libwebp\WebPIsAlphaMode(input_mode)
@@ -3151,7 +3319,9 @@ image\libwebp\WebPIsAlphaMode(input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `c.WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
@@ -3159,9 +3329,9 @@ static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
 
 Несколько полезных макросов:
 
-**Native result:** `WEBP_INLINE int`.
+**Нативный результат:** `WEBP_INLINE int`.
 
-**Форма вызова [`WebPIsPremultipliedMode`](../image.lm2#L61038):**
+**Форма вызова [`WebPIsPremultipliedMode`](../image.lm2#L68708):**
 
 ```lm2
 image\libwebp\WebPIsPremultipliedMode(input_mode)
@@ -3179,15 +3349,17 @@ image\libwebp\WebPIsPremultipliedMode(input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `c.WEBP_CSP_MODE` | — |
+| `mode` | `WEBP_CSP_MODE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
 ```
 
-**Native result:** `WEBP_INLINE int`.
+**Нативный результат:** `WEBP_INLINE int`.
 
-**Форма вызова [`WebPIsRGBMode`](../image.lm2#L61043):**
+**Форма вызова [`WebPIsRGBMode`](../image.lm2#L68713):**
 
 ```lm2
 image\libwebp\WebPIsRGBMode(input_mode)
@@ -3209,6 +3381,8 @@ image\libwebp\WebPIsRGBMode(input_mode)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@WEBP_NODISCARD_void`.
+
 ```c
 WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )
 ```
@@ -3217,7 +3391,7 @@ WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )
 
 Публичные function API.
 
-**Native result:** `WEBP_NODISCARD void *`.
+**Нативный результат:** `WEBP_NODISCARD void *`.
 
 **Фрагмент исходного примера:**
 
@@ -3239,7 +3413,7 @@ for (cur = strtok((char*)args->argv_data.bytes, sep);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`WebPMalloc`](../image.lm2#L63239):**
+**Форма вызова [`WebPMalloc`](../image.lm2#L71499):**
 
 ```lm2
 image\libwebp\WebPMalloc(input_size)
@@ -3257,9 +3431,11 @@ image\libwebp\WebPMalloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `data` | `const_uint8_t_ptr` | — |
 | `data_size` | `size_t` | — |
-| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `picture` | `@const_WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t data_size , const WebPPicture * picture )
@@ -3267,9 +3443,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t d
 
 Пользовательский модуль записи, который будет использоваться с WebPMemoryWriter, как custom_ptr. По завершении write.mem и write.size будут хранить закодированные данные. write.mem необходимо освободить, вызвав WebPMemoryWriterClear.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPMemoryWrite`](../image.lm2#L61872):**
+**Форма вызова [`WebPMemoryWrite`](../image.lm2#L69571):**
 
 ```lm2
 image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
@@ -3287,7 +3463,7 @@ image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
@@ -3295,9 +3471,9 @@ WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
 
 Для освобождения memory write->mem необходимо вызвать следующую команду. Сам object 'writer' не освобождается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPMemoryWriterClear`](../image.lm2#L63147):**
+**Форма вызова [`WebPMemoryWriterClear`](../image.lm2#L71331):**
 
 ```lm2
 image\libwebp\WebPMemoryWriterClear(input_writer)
@@ -3315,7 +3491,7 @@ image\libwebp\WebPMemoryWriterClear(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.WebPMemoryWriter` | — |
+| `writer` | `@WebPMemoryWriter` | — |
 
 ```c
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
@@ -3326,9 +3502,9 @@ WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
 ------------------------------------------------------------------------------
 WebPMemoryWriter: запись в memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPMemoryWriterInit`](../image.lm2#L63153):**
+**Форма вызова [`WebPMemoryWriterInit`](../image.lm2#L71337):**
 
 ```lm2
 image\libwebp\WebPMemoryWriterInit(input_writer)
@@ -3346,8 +3522,10 @@ image\libwebp\WebPMemoryWriterInit(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, chunks которого требуется собрать. |
-| `assembled_data` | `@c.WebPData` | [out] Собранные WebP data. |
+| `mux` | `@WebPMux` | [in,out] Object, chunks которого требуется собрать. |
+| `assembled_data` | `@WebPData` | [out] Собранные WebP data. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxAssemble ( WebPMux * mux , WebPData * assembled_data )
@@ -3380,7 +3558,7 @@ static int WriteWebP(WebPMux* const mux, const char* filename) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxAssemble`](../image.lm2#L62618):**
+**Форма вызова [`WebPMuxAssemble`](../image.lm2#L70198):**
 
 ```lm2
 image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
@@ -3398,8 +3576,10 @@ image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Bitstream data в формате WebP RIFF. |
+| `bitstream` | `@const_WebPData` | [in] Bitstream data в формате WebP RIFF. |
 | `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать всё время жизни mux object. |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPMux`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxCreate ( const WebPData * bitstream , int copy_data )
@@ -3430,7 +3610,7 @@ static int CreateMux(const char* const filename, WebPMux** mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxCreate`](../image.lm2#L61287):**
+**Форма вызова [`WebPMuxCreate`](../image.lm2#L70562):**
 
 ```lm2
 image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
@@ -3448,9 +3628,11 @@ image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | — |
+| `arg1` | `@const_WebPData` | — |
 | `arg2` | `int` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPMux`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , int , int )
@@ -3458,9 +3640,9 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , 
 
 ------------------------------------------------------------------------------ Создайте мультиплексный object из данных WebP-RIFF.
 
-**Native result:** `WEBP_NODISCARD WebPMux *`.
+**Нативный результат:** `WEBP_NODISCARD WebPMux *`.
 
-**Форма вызова [`WebPMuxCreateInternal`](../image.lm2#L61303):**
+**Форма вызова [`WebPMuxCreateInternal`](../image.lm2#L70578):**
 
 ```lm2
 image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
@@ -3478,7 +3660,7 @@ image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, который требуется удалить. |
+| `mux` | `@WebPMux` | [in,out] Object, который требуется удалить. |
 
 ```c
 WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )
@@ -3486,7 +3668,7 @@ WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )
 
 Удаляет object мультиплексирования. parameter: mux - object (вход/выход), который необходимо удалить.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -3508,7 +3690,7 @@ static int ParseFrameArgs(const char* args, WebPMuxFrameInfo* const info) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxDelete`](../image.lm2#L63163):**
+**Форма вызова [`WebPMuxDelete`](../image.lm2#L71347):**
 
 ```lm2
 image\libwebp\WebPMuxDelete(input_mux)
@@ -3526,8 +3708,10 @@ image\libwebp\WebPMuxDelete(input_mux)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, из которого удаляется chunk. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `mux` | `@WebPMux` | [in,out] Object, из которого удаляется chunk. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteChunk ( WebPMux * mux , const char fourcc [ 4 ] )
@@ -3561,7 +3745,7 @@ case ACTION_STRIP: {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxDeleteChunk`](../image.lm2#L62548):**
+**Форма вызова [`WebPMuxDeleteChunk`](../image.lm2#L70142):**
 
 ```lm2
 image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
@@ -3579,8 +3763,10 @@ image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, из которого удаляется frame. |
-| `nth` | `c.uint32_t` | [in] Position удаляемого frame. |
+| `mux` | `@WebPMux` | [in,out] Object, из которого удаляется frame. |
+| `nth` | `uint32_t` | [in] Position удаляемого frame. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
@@ -3592,7 +3778,7 @@ WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
 WEBP_MUX_NOT_FOUND - . Если перед удалением в object мультиплексирования меньше n-ных frame.
 WEBP_MUX_OK - об успехе.
 
-**Форма вызова [`WebPMuxDeleteFrame`](../image.lm2#L62583):**
+**Форма вызова [`WebPMuxDeleteFrame`](../image.lm2#L70272):**
 
 ```lm2
 image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
@@ -3610,8 +3796,10 @@ image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются animation parameters. |
-| `params` | `@c.WebPMuxAnimParams` | [out] Animation parameters, извлечённые из ANIM chunk. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекаются animation parameters. |
+| `params` | `@WebPMuxAnimParams` | [out] Animation parameters, извлечённые из ANIM chunk. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetAnimationParams ( const WebPMux * mux , WebPMuxAnimParams * params )
@@ -3643,7 +3831,7 @@ assert(err == WEBP_MUX_OK);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxGetAnimationParams`](../image.lm2#L61577):**
+**Форма вызова [`WebPMuxGetAnimationParams`](../image.lm2#L70866):**
 
 ```lm2
 image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
@@ -3661,9 +3849,11 @@ image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекается canvas size. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекается canvas size. |
 | `width` | `@int` | [out] Ширина canvas. |
 | `height` | `@int` | [out] Высота canvas. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetCanvasSize ( const WebPMux * mux , int * width , int * height )
@@ -3695,7 +3885,7 @@ static WebPMuxError DisplayInfo(const WebPMux* mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxGetCanvasSize`](../image.lm2#L61614):**
+**Форма вызова [`WebPMuxGetCanvasSize`](../image.lm2#L70885):**
 
 ```lm2
 image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
@@ -3713,9 +3903,11 @@ image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются chunk data. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
-| `chunk_data` | `@c.WebPData` | [out] Возвращаемые chunk data. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекаются chunk data. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@WebPData` | [out] Возвращаемые chunk data. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetChunk ( const WebPMux * mux , const char fourcc [ 4 ] , WebPData * chunk_data )
@@ -3747,7 +3939,7 @@ if (flag & EXIF_FLAG) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxGetChunk`](../image.lm2#L61540):**
+**Форма вызова [`WebPMuxGetChunk`](../image.lm2#L70850):**
 
 ```lm2
 image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
@@ -3765,8 +3957,10 @@ image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются features. |
-| `flags` | `@c.uint32_t` | [out] Bitwise OR flags присутствующих features mux object; отдельные flags проверяются через enum WebPFeatureFlags. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекаются features. |
+| `flags` | `@uint32_t` | [out] Bitwise OR flags присутствующих features mux object; отдельные flags проверяются через enum WebPFeatureFlags. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFeatures ( const WebPMux * mux , uint32_t * flags )
@@ -3798,7 +3992,7 @@ if (flag == 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxGetFeatures`](../image.lm2#L61595):**
+**Форма вызова [`WebPMuxGetFeatures`](../image.lm2#L70904):**
 
 ```lm2
 image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
@@ -3816,9 +4010,11 @@ image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются сведения. |
-| `nth` | `c.uint32_t` | [in] Index frame в mux object. |
-| `frame` | `@c.WebPMuxFrameInfo` | [out] Данные возвращаемого frame. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекаются сведения. |
+| `nth` | `uint32_t` | [in] Index frame в mux object. |
+| `frame` | `@WebPMuxFrameInfo` | [out] Данные возвращаемого frame. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFrame ( const WebPMux * mux , uint32_t nth , WebPMuxFrameInfo * frame )
@@ -3852,7 +4048,7 @@ for (i = 1; i <= nFrames; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxGetFrame`](../image.lm2#L61561):**
+**Форма вызова [`WebPMuxGetFrame`](../image.lm2#L70925):**
 
 ```lm2
 image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
@@ -3869,6 +4065,8 @@ image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 ### Аргументы
 
 Без аргументов.
+
+**Тип результата LMX:** `@WEBP_NODISCARD_WEBP_INLINE_WebPMux`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxNew ( void )
@@ -3899,7 +4097,7 @@ static WebPMux* DuplicateMuxHeader(const WebPMux* const mux) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxNew`](../image.lm2#L62873):**
+**Форма вызова [`WebPMuxNew`](../image.lm2#L71092):**
 
 ```lm2
 image\libwebp\WebPMuxNew()
@@ -3917,9 +4115,11 @@ image\libwebp\WebPMuxNew()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `c.lmx_media_libwebp_readonly_WebPMux_f7549fd258` | [in] Object, из которого извлекаются сведения. |
-| `id` | `c.WebPChunkId` | [in] Chunk ID, определяющий тип chunk. |
+| `mux` | `@const_WebPMux` | [in] Object, из которого извлекаются сведения. |
+| `id` | `WebPChunkId` | [in] Chunk ID, определяющий тип chunk. |
 | `num_elements` | `@int` | [out] Число chunks с заданным chunk ID. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxNumChunks ( const WebPMux * mux , WebPChunkId id , int * num_elements )
@@ -3950,7 +4150,7 @@ if (nFrames > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxNumChunks`](../image.lm2#L61520):**
+**Форма вызова [`WebPMuxNumChunks`](../image.lm2#L70829):**
 
 ```lm2
 image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
@@ -3968,9 +4168,11 @@ image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, к которому добавляется frame. |
-| `frame` | `c.lmx_media_libwebp_readonly_WebPMuxFrameInfo_4b899cb3cd` | [in] Frame data. |
+| `mux` | `@WebPMux` | [in,out] Object, к которому добавляется frame. |
+| `frame` | `@const_WebPMuxFrameInfo` | [in] Frame data. |
 | `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxPushFrame ( WebPMux * mux , const WebPMuxFrameInfo * frame , int copy_data )
@@ -4002,7 +4204,7 @@ WEBP_MUX_OK - об успехе.
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxPushFrame`](../image.lm2#L62531):**
+**Форма вызова [`WebPMuxPushFrame`](../image.lm2#L70256):**
 
 ```lm2
 image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
@@ -4020,8 +4222,10 @@ image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, в котором устанавливается или добавляется ANIM chunk. |
-| `params` | `c.lmx_media_libwebp_readonly_WebPMuxAnimParams_f327bb5bae` | [in] Animation parameters. |
+| `mux` | `@WebPMux` | [in,out] Object, в котором устанавливается или добавляется ANIM chunk. |
+| `params` | `@const_WebPMuxAnimParams` | [in] Animation parameters. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetAnimationParams ( WebPMux * mux , const WebPMuxAnimParams * params )
@@ -4053,7 +4257,7 @@ if (err == WEBP_MUX_OK) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxSetAnimationParams`](../image.lm2#L62511):**
+**Форма вызова [`WebPMuxSetAnimationParams`](../image.lm2#L70235):**
 
 ```lm2
 image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
@@ -4071,9 +4275,11 @@ image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in] Object, которому задаётся canvas size. |
+| `mux` | `@WebPMux` | [in] Object, которому задаётся canvas size. |
 | `width` | `int` | [in] Ширина canvas. |
 | `height` | `int` | [in] Высота canvas. |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int height )
@@ -4089,7 +4295,7 @@ Mux - object (in), для которого должен быть установ�
 
 **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор NULL; или ширина или высота недействительны или выходят за пределы WEBP_MUX_OK — в случае успеха.
 
-**Форма вызова [`WebPMuxSetCanvasSize`](../image.lm2#L62600):**
+**Форма вызова [`WebPMuxSetCanvasSize`](../image.lm2#L70180):**
 
 ```lm2
 image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
@@ -4107,10 +4313,12 @@ image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, к которому добавляется chunk. |
-| `fourcc` | `c.lmx_media_libwebp_readonly_char_4_510beeedd5` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
-| `chunk_data` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Chunk data, которые требуется добавить. |
+| `mux` | `@WebPMux` | [in,out] Object, к которому добавляется chunk. |
+| `fourcc` | `const_char_array_4_parameter` | [in] Character array с FOURCC указанного chunk, например ICCP, XMP или EXIF. |
+| `chunk_data` | `@const_WebPData` | [in] Chunk data, которые требуется добавить. |
 | `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetChunk ( WebPMux * mux , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
@@ -4155,7 +4363,7 @@ for (i = 1; i <= 3; ++i) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxSetChunk`](../image.lm2#L62567):**
+**Форма вызова [`WebPMuxSetChunk`](../image.lm2#L70163):**
 
 ```lm2
 image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
@@ -4173,9 +4381,11 @@ image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mux` | `@c.WebPMux` | [in,out] Object, в котором устанавливается image. |
-| `bitstream` | `c.lmx_media_libwebp_readonly_WebPData_08c3b9455a` | [in] Raw VP8/VP8L bitstream либо WebP file с одним image без animation. |
+| `mux` | `@WebPMux` | [in,out] Object, в котором устанавливается image. |
+| `bitstream` | `@const_WebPData` | [in] Raw VP8/VP8L bitstream либо WebP file с одним image без animation. |
 | `copy_data` | `int` | [in] Copy flag: 1 копирует данные в mux object, 0 сохраняет reference. Без копирования данные должны существовать до WebPMuxAssemble(). |
+
+**Тип результата LMX:** `WebPMuxError`.
 
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetImage ( WebPMux * mux , const WebPData * bitstream , int copy_data )
@@ -4207,7 +4417,7 @@ ok = WriteWebP(mux_single, config->output);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-**Форма вызова [`WebPMuxSetImage`](../image.lm2#L62495):**
+**Форма вызова [`WebPMuxSetImage`](../image.lm2#L70219):**
 
 ```lm2
 image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
@@ -4227,13 +4437,15 @@ image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `@WEBP_NODISCARD_WebPMux`.
+
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
 ```
 
-**Native result:** `WEBP_NODISCARD WebPMux *`.
+**Нативный результат:** `WEBP_NODISCARD WebPMux *`.
 
-**Форма вызова [`WebPNewInternal`](../image.lm2#L61129):**
+**Форма вызова [`WebPNewInternal`](../image.lm2#L69283):**
 
 ```lm2
 image\libwebp\WebPNewInternal(input_arg1)
@@ -4253,8 +4465,10 @@ image\libwebp\WebPNewInternal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `arg2` | `c.WebPEncCSP` | Colorspace WEBP_YUV420. |
+| `picture` | `@WebPPicture` | — |
+| `arg2` | `WebPEncCSP` | Colorspace WEBP_YUV420. |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , WebPEncCSP )
@@ -4262,9 +4476,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , W
 
 Преобразует данные изображения->argb в format YUV420A. parameter 'colorspace' устарел и должен быть равен WEBP_YUV420. По возвращении для Picture->use_argb устанавливается значение false. Обнаруживается наличие реальных непрозрачных прозрачных значений, и 'colorspace' будет соответствующим образом скорректирован. Обратите внимание, что этот method является method с потерями. Возвращает false в случае ошибки.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureARGBToYUVA`](../image.lm2#L62634):**
+**Форма вызова [`WebPPictureARGBToYUVA`](../image.lm2#L70288):**
 
 ```lm2
 image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
@@ -4282,9 +4496,11 @@ image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `colorspace` | `c.WebPEncCSP` | — |
+| `picture` | `@WebPPicture` | — |
+| `colorspace` | `WebPEncCSP` | — |
 | `dithering` | `float` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * picture , WebPEncCSP colorspace , float dithering )
@@ -4292,9 +4508,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * pic
 
 То же, что и WebPPictureARGBToYUVA(), но преобразование выполняется с использованием псевдослучайного сглаживания с силой 'dithering' между 0.0 (без сглаживания) и 1.0 (максимальное сглаживание). Это полезно для фотографического изображения.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureARGBToYUVADithered`](../image.lm2#L62650):**
+**Форма вызова [`WebPPictureARGBToYUVADithered`](../image.lm2#L70304):**
 
 ```lm2
 image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
@@ -4312,7 +4528,9 @@ image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
@@ -4325,9 +4543,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
 Примечание! Эта function при необходимости освободит предыдущий buffer.
 Возвращает false в случае ошибки memory.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureAlloc`](../image.lm2#L63186):**
+**Форма вызова [`WebPPictureAlloc`](../image.lm2#L71370):**
 
 ```lm2
 image\libwebp\WebPPictureAlloc(input_picture)
@@ -4345,8 +4563,10 @@ image\libwebp\WebPPictureAlloc(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
-| `dst` | `@c.WebPPicture` | — |
+| `src` | `@const_WebPPicture` | — |
+| `dst` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPPicture * dst )
@@ -4354,9 +4574,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPP
 
 Скопируйте пиксели из *src в *dst, используя WebPPictureAlloc. По возвращении *dst будет полностью владеть скопированными пикселями (это не представление). Изображение 'dst' не нужно инициализировать, поскольку его содержимое перезаписывается. Возвращает false в случае ошибки memory allocation.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureCopy`](../image.lm2#L61673):**
+**Форма вызова [`WebPPictureCopy`](../image.lm2#L70964):**
 
 ```lm2
 image\libwebp\WebPPictureCopy(input_src input_dst)
@@ -4374,11 +4594,13 @@ image\libwebp\WebPPictureCopy(input_src input_dst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
 | `left` | `int` | — |
 | `top` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int left , int top , int width , int height )
@@ -4388,9 +4610,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int lef
 
 ------------------------------------------------------------------------------ Обрезка изображения
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureCrop`](../image.lm2#L62800):**
+**Форма вызова [`WebPPictureCrop`](../image.lm2#L70441):**
 
 ```lm2
 image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
@@ -4408,10 +4630,12 @@ image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
-| `ref` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `src` | `@const_WebPPicture` | — |
+| `ref` | `@const_WebPPicture` | — |
 | `metric_type` | `int` | Метрика сравнения: 0 — PSNR, 1 — SSIM, 2 — LSIM. |
-| `result` | `c.lmx_media_libwebp_float_5_000fb5d16c` | — |
+| `result` | `float_array_5_parameter` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src , const WebPPicture * ref , int metric_type , float result [ 5 ] )
@@ -4419,9 +4643,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src ,
 
 Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения). Внимание: эта function довольно требовательна к CPU.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureDistortion`](../image.lm2#L61634):**
+**Форма вызова [`WebPPictureDistortion`](../image.lm2#L70984):**
 
 ```lm2
 image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
@@ -4439,7 +4663,7 @@ image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
 
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
@@ -4447,9 +4671,9 @@ WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
 
 Освободите memory, выделенную function WebPPictureAlloc() или WebPPictureImport*(). Обратите внимание, что эта function _not_ освобождает memory, используемую самим object 'picture'. Помимо memory (которая освобождается), все остальные field 'picture' сохраняются.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`WebPPictureFree`](../image.lm2#L63227):**
+**Форма вызова [`WebPPictureFree`](../image.lm2#L71411):**
 
 ```lm2
 image\libwebp\WebPPictureFree(input_picture)
@@ -4467,7 +4691,9 @@ image\libwebp\WebPPictureFree(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `picture` | `@const_WebPPicture` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
@@ -4477,9 +4703,9 @@ WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
 
 Проверка наличия непрозрачной альфа.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`WebPPictureHasTransparency`](../image.lm2#L61113):**
+**Форма вызова [`WebPPictureHasTransparency`](../image.lm2#L71481):**
 
 ```lm2
 image\libwebp\WebPPictureHasTransparency(input_picture)
@@ -4497,9 +4723,11 @@ image\libwebp\WebPPictureHasTransparency(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `bgr` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `bgr` | `const_uint8_t_ptr` | — |
 | `bgr_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , const uint8_t * bgr , int bgr_stride )
@@ -4509,9 +4737,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , co
 
 Публичный API
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportBGR`](../image.lm2#L62665):**
+**Форма вызова [`WebPPictureImportBGR`](../image.lm2#L70319):**
 
 ```lm2
 image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
@@ -4529,17 +4757,19 @@ image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `bgra` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `bgra` | `const_uint8_t_ptr` | — |
 | `bgra_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , const uint8_t * bgra , int bgra_stride )
 ```
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportBGRA`](../image.lm2#L62678):**
+**Форма вызова [`WebPPictureImportBGRA`](../image.lm2#L70332):**
 
 ```lm2
 image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
@@ -4559,17 +4789,19 @@ image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `bgrx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `bgrx` | `const_uint8_t_ptr` | — |
 | `bgrx_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , const uint8_t * bgrx , int bgrx_stride )
 ```
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportBGRX`](../image.lm2#L62691):**
+**Форма вызова [`WebPPictureImportBGRX`](../image.lm2#L70345):**
 
 ```lm2
 image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
@@ -4589,9 +4821,11 @@ image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `rgb` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `rgb` | `const_uint8_t_ptr` | — |
 | `rgb_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , const uint8_t * rgb , int rgb_stride )
@@ -4599,9 +4833,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , co
 
 function преобразования цветового пространства для импорта образцов RGB. Предыдущий buffer будет освобожден, если таковой имеется. *buffer RGB должен иметь размер не менее высоты * rgb_stride. Возвращает false в случае ошибки memory.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportRGB`](../image.lm2#L62706):**
+**Форма вызова [`WebPPictureImportRGB`](../image.lm2#L70360):**
 
 ```lm2
 image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
@@ -4619,9 +4853,11 @@ image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `rgba` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `rgba` | `const_uint8_t_ptr` | — |
 | `rgba_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , const uint8_t * rgba , int rgba_stride )
@@ -4629,9 +4865,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , c
 
 То же, но для buffer RGBA.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportRGBA`](../image.lm2#L62720):**
+**Форма вызова [`WebPPictureImportRGBA`](../image.lm2#L70374):**
 
 ```lm2
 image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
@@ -4649,9 +4885,11 @@ image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
-| `rgbx` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `picture` | `@WebPPicture` | — |
+| `rgbx` | `const_uint8_t_ptr` | — |
 | `rgbx_stride` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , const uint8_t * rgbx , int rgbx_stride )
@@ -4659,9 +4897,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , c
 
 То же, но для buffer RGBA. Импортирует RGB напрямую из input buffer битового format 32, игнорируя альфа-канал. Избегает необходимости копировать данные во временный 24-битовый buffer RGB для импорта только RGB.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureImportRGBX`](../image.lm2#L62735):**
+**Форма вызова [`WebPPictureImportRGBX`](../image.lm2#L70389):**
 
 ```lm2
 image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
@@ -4679,7 +4917,9 @@ image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_WEBP_INLINE_int`.
 
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
@@ -4687,9 +4927,9 @@ WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
 
 Всегда следует вызывать для инициализации structure. Возвращает false в случае несоответствия версий. Прежде чем использовать object 'picture', WebPPictureInit() должен завершиться успешно. Обратите внимание, что по умолчанию use_argb имеет значение false, а цветовое пространство — WEBP_YUV420.
 
-**Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
+**Нативный результат:** `WEBP_NODISCARD WEBP_INLINE int`.
 
-**Форма вызова [`WebPPictureInit`](../image.lm2#L63176):**
+**Форма вызова [`WebPPictureInit`](../image.lm2#L71360):**
 
 ```lm2
 image\libwebp\WebPPictureInit(input_picture)
@@ -4707,8 +4947,10 @@ image\libwebp\WebPPictureInit(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.WebPPicture` | — |
+| `arg1` | `@WebPPicture` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
@@ -4716,9 +4958,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
 
 Внутренняя, с проверкой версии, точка входа
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureInitInternal`](../image.lm2#L62761):**
+**Форма вызова [`WebPPictureInitInternal`](../image.lm2#L70402):**
 
 ```lm2
 image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
@@ -4736,7 +4978,9 @@ image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `picture` | `@const_WebPPicture` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
@@ -4744,9 +4988,9 @@ WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
 
 Возвращает true, если 'picture' на самом деле является представлением и, следовательно, не владеет memory для пикселей.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`WebPPictureIsView`](../image.lm2#L61119):**
+**Форма вызова [`WebPPictureIsView`](../image.lm2#L71487):**
 
 ```lm2
 image\libwebp\WebPPictureIsView(input_picture)
@@ -4764,9 +5008,11 @@ image\libwebp\WebPPictureIsView(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int width , int height )
@@ -4774,9 +5020,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int 
 
 Измените масштаб изображения до нового размера по ширине x высоте. Если 'width' или 'height' (но не оба) равны 0, соответствующий размер будет рассчитан с сохранением соотношения сторон. Гамма-коррекция не применяется. Возвращает false в случае ошибки (неверный parameter или недостаточно memory).
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureRescale`](../image.lm2#L62778):**
+**Форма вызова [`WebPPictureRescale`](../image.lm2#L70419):**
 
 ```lm2
 image\libwebp\WebPPictureRescale(input_picture input_width input_height)
@@ -4794,7 +5040,9 @@ image\libwebp\WebPPictureRescale(input_picture input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * picture )
@@ -4802,9 +5050,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * pictur
 
 Выполняет понижающую дискретизацию 'sharp' RGBA->YUVA420  и преобразование цветового пространства. В случае обрезки цвета понижающая дискретизация выполняется с особой осторожностью. Этот method примерно в 2 раза медленнее, чем WebPPictureARGBToYUVA(), но обеспечивает лучшее и четкое представление YUV. Возвращает false в случае ошибки.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureSharpARGBToYUVA`](../image.lm2#L63194):**
+**Форма вызова [`WebPPictureSharpARGBToYUVA`](../image.lm2#L71378):**
 
 ```lm2
 image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
@@ -4822,7 +5070,9 @@ image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * picture )
@@ -4832,9 +5082,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * pictur
 
 для обратной совместимости
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureSmartARGBToYUVA`](../image.lm2#L63200):**
+**Форма вызова [`WebPPictureSmartARGBToYUVA`](../image.lm2#L71384):**
 
 ```lm2
 image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
@@ -4852,12 +5102,14 @@ image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_media_libwebp_readonly_WebPPicture_2debb2ea37` | — |
+| `src` | `@const_WebPPicture` | — |
 | `left` | `int` | — |
 | `top` | `int` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `dst` | `@c.WebPPicture` | — |
+| `dst` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int left , int top , int width , int height , WebPPicture * dst )
@@ -4865,9 +5117,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int l
 
 Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям. Изображение 'src' должно пережить изображение 'dst'. Допускается самоизвлечение изображения ('src' равно 'dst') как средство быстрого кадрирования (но учтите, что при этом исходный размер будет потерян). Изображение 'dst' не нужно инициализировать с помощью WebPPictureInit(), если оно отличается от 'src', поскольку его содержимое будет перезаписано. Возвращает false в случае недопустимых parameter.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureView`](../image.lm2#L61658):**
+**Форма вызова [`WebPPictureView`](../image.lm2#L70949):**
 
 ```lm2
 image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
@@ -4885,7 +5137,9 @@ image\libwebp\WebPPictureView(input_src input_left input_top input_width input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `picture` | `@c.WebPPicture` | — |
+| `picture` | `@WebPPicture` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
@@ -4895,9 +5149,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
 
 ------------------------------------------------------------------------------ вызов для конвертации YUVA -> ARGB
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPictureYUVAToARGB`](../image.lm2#L63209):**
+**Форма вызова [`WebPPictureYUVAToARGB`](../image.lm2#L71393):**
 
 ```lm2
 image\libwebp\WebPPictureYUVAToARGB(input_picture)
@@ -4915,9 +5169,9 @@ image\libwebp\WebPPictureYUVAToARGB(input_picture)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `src` | `const_uint8_t_ptr` | — |
 | `src_stride` | `size_t` | — |
-| `ref` | `c.lmx_media_libwebp_readonly_uint8_t_f714b59134` | — |
+| `ref` | `const_uint8_t_ptr` | — |
 | `ref_stride` | `size_t` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
@@ -4926,15 +5180,17 @@ image\libwebp\WebPPictureYUVAToARGB(input_picture)
 | `distortion` | `@float` | — |
 | `result` | `@float` | — |
 
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
+
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_t src_stride , const uint8_t * ref , size_t ref_stride , int width , int height , size_t x_step , int type , float * distortion , float * result )
 ```
 
 Вычислите одиночное искажение для упакованных плоскостей образцов. 'src' будет сравниваться с 'ref', а необработанное искажение будет сохранено в «*distortion». Уточненная метрика (log(MSE), log(1 - ssim),...» будет сохранена в «*result». 'x_step' — это горизонтальный stride (в byte) между выборками. «src/ref_stride» — расстояние в byte между строками. Возвращает false в случае ошибки (неправильный parameter, ошибка memory allocation, ...).
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPPlaneDistortion`](../image.lm2#L61856):**
+**Форма вызова [`WebPPlaneDistortion`](../image.lm2#L69486):**
 
 ```lm2
 image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
@@ -4952,7 +5208,9 @@ image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_media_libwebp_readonly_WebPConfig_1341dba2ea` | — |
+| `config` | `@const_WebPConfig` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
@@ -4960,9 +5218,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
 
 Возвращает true, если 'config' не NULL и все parameter конфигурации находятся в допустимых диапазонах.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPValidateConfig`](../image.lm2#L61078):**
+**Форма вызова [`WebPValidateConfig`](../image.lm2#L71446):**
 
 ```lm2
 image\libwebp\WebPValidateConfig(input_config)
@@ -4980,7 +5238,9 @@ image\libwebp\WebPValidateConfig(input_config)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `config` | `c.lmx_media_libwebp_readonly_WebPDecoderConfig_0a0b067eba` | — |
+| `config` | `@const_WebPDecoderConfig` | — |
+
+**Тип результата LMX:** `WEBP_NODISCARD_int`.
 
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConfig * config )
@@ -4988,9 +5248,9 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConf
 
 Возвращает true, если 'config' не NULL и все parameter конфигурации находятся в допустимых диапазонах.
 
-**Native result:** `WEBP_NODISCARD int`.
+**Нативный результат:** `WEBP_NODISCARD int`.
 
-**Форма вызова [`WebPValidateDecoderConfig`](../image.lm2#L61101):**
+**Форма вызова [`WebPValidateDecoderConfig`](../image.lm2#L71469):**
 
 ```lm2
 image\libwebp\WebPValidateDecoderConfig(input_config)

@@ -10,11 +10,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2101) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
-| STC | [Справка](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4910) | Типизированные контейнеры, строки, представления и регулярные выражения. |
+| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2522) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
+| STC | [Справка](../../docs/core_catalog/bindings/base_stc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L5801) | Типизированные контейнеры, строки, представления и регулярные выражения. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L12) | Массивы, таблицы и хеш-таблицы, связанные с пулами памяти APR. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4269) | Таблицы типизированных свойств, сортировка и поиск элементов. |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4103) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L5080) | Таблицы типизированных свойств, сортировка и поиск элементов. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L4884) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
 
 <a id="purpose-strings"></a>
 ## Строковые последовательности
@@ -29,11 +29,11 @@
 | `sv`, `zs`, `str`, `x`, `y`, `self`, `it`, `sv1` | Строковые views, строка/подстрока поиска и разделитель. View ссылается на исходные байты; их сохраняют на время использования представления. |
 | `u8pos`, `pos`, `u8len`, `len`, `n`, `p1`, `p2` | Позиция/длина среза. U8pos/u8len измеряют кодовые точки UTF-8, обычные позиции views — байтовые участки; p1/p2 задают границы. |
 
-- [`seq\csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5528)
+- [`seq\csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6542)
 
   csview — это строковое представление, не заканчивающееся нулем.
 
-  **Форма вызова [`csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5528):**
+  **Форма вызова [`csview_advance`](../../docs/core_catalog/bindings/seq.lm2#L6542):**
 
   ```lm2
   seq\stc\csview_advance(input_it input_u8pos)
@@ -45,11 +45,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_d73ba06d5a316230).
 
-- [`seq\csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5113)
+- [`seq\csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L7159)
 
   iterator utf8
 
-  **Форма вызова [`csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5113):**
+  **Форма вызова [`csview_begin`](../../docs/core_catalog/bindings/seq.lm2#L7159):**
 
   ```lm2
   seq\stc\csview_begin(input_self)
@@ -61,9 +61,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3d136fae3eabdd3e).
 
-- [`seq\csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6311)
+- [`seq\csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L7317)
 
-  **Форма вызова [`csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6311):**
+  **Форма вызова [`csview_clear`](../../docs/core_catalog/bindings/seq.lm2#L7317):**
 
   ```lm2
   seq\stc\csview_clear(input_self)
@@ -75,11 +75,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_01bb36a15bdac590).
 
-- [`seq\csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5156)
+- [`seq\csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L7185)
 
   ---- Вспомогательные function контейнера ----
 
-  **Форма вызова [`csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5156):**
+  **Форма вызова [`csview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L7185):**
 
   ```lm2
   seq\stc\csview_cmp(input_x input_y)
@@ -91,9 +91,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_4b3d9d7666f1931d).
 
-- [`seq\csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5454)
+- [`seq\csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6392)
 
-  **Форма вызова [`csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5454):**
+  **Форма вызова [`csview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6392):**
 
   ```lm2
   seq\stc\csview_contains(input_sv input_str)
@@ -105,9 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_d3f2372a5a2fcf13).
 
-- [`seq\csview_end`](../../docs/core_catalog/bindings/seq.lm2#L5118)
+- [`seq\csview_end`](../../docs/core_catalog/bindings/seq.lm2#L7164)
 
-  **Форма вызова [`csview_end`](../../docs/core_catalog/bindings/seq.lm2#L5118):**
+  **Форма вызова [`csview_end`](../../docs/core_catalog/bindings/seq.lm2#L7164):**
 
   ```lm2
   seq\stc\csview_end(input_self)
@@ -119,9 +119,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_5d64417bf3d54354).
 
-- [`seq\csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5460)
+- [`seq\csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6398)
 
-  **Форма вызова [`csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5460):**
+  **Форма вызова [`csview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6398):**
 
   ```lm2
   seq\stc\csview_ends_with(input_sv input_str)
@@ -133,9 +133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_ff9bba2b0e0578f8).
 
-- [`seq\csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5138)
+- [`seq\csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L7202)
 
-  **Форма вызова [`csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5138):**
+  **Форма вызова [`csview_eq`](../../docs/core_catalog/bindings/seq.lm2#L7202):**
 
   ```lm2
   seq\stc\csview_eq(input_x input_y)
@@ -147,9 +147,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_15ed5985ac226be1).
 
-- [`seq\csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5466)
+- [`seq\csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6404)
 
-  **Форма вызова [`csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5466):**
+  **Форма вызова [`csview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6404):**
 
   ```lm2
   seq\stc\csview_equals(input_sv input_str)
@@ -161,9 +161,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_04ddced93b6bd8e3).
 
-- [`seq\csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4949)
+- [`seq\csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L6091)
 
-  **Форма вызова [`csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4949):**
+  **Форма вызова [`csview_equals_sv`](../../docs/core_catalog/bindings/seq.lm2#L6091):**
 
   ```lm2
   seq\stc\csview_equals_sv(input_sv1 input_sv2)
@@ -175,9 +175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_24e075150bf3ea2e).
 
-- [`seq\csview_find`](../../docs/core_catalog/bindings/seq.lm2#L5501)
+- [`seq\csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6381)
 
-  **Форма вызова [`csview_find`](../../docs/core_catalog/bindings/seq.lm2#L5501):**
+  **Форма вызова [`csview_find`](../../docs/core_catalog/bindings/seq.lm2#L6381):**
 
   ```lm2
   seq\stc\csview_find(input_sv input_str)
@@ -189,9 +189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_20db4cab7d6d259c).
 
-- [`seq\csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L4967)
+- [`seq\csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L6109)
 
-  **Форма вызова [`csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L4967):**
+  **Форма вызова [`csview_find_sv`](../../docs/core_catalog/bindings/seq.lm2#L6109):**
 
   ```lm2
   seq\stc\csview_find_sv(input_sv input_search)
@@ -203,9 +203,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_1e7e1084a18d279c).
 
-- [`seq\csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5072)
+- [`seq\csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5881)
 
-  **Форма вызова [`csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5072):**
+  **Форма вызова [`csview_from`](../../docs/core_catalog/bindings/seq.lm2#L5881):**
 
   ```lm2
   seq\stc\csview_from(input_str)
@@ -217,9 +217,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_5d176f98dd5ad980).
 
-- [`seq\csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5162)
+- [`seq\csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L7191)
 
-  **Форма вызова [`csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5162):**
+  **Форма вызова [`csview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L7191):**
 
   ```lm2
   seq\stc\csview_icmp(input_x input_y)
@@ -231,9 +231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_fa601d4c0760af48).
 
-- [`seq\csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5472)
+- [`seq\csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6410)
 
-  **Форма вызова [`csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5472):**
+  **Форма вызова [`csview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6410):**
 
   ```lm2
   seq\stc\csview_iends_with(input_sv input_str)
@@ -245,9 +245,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_cc02524c840fca3a).
 
-- [`seq\csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5144)
+- [`seq\csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L7208)
 
-  **Форма вызова [`csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5144):**
+  **Форма вызова [`csview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L7208):**
 
   ```lm2
   seq\stc\csview_ieq(input_x input_y)
@@ -259,9 +259,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_d9b68960329e4183).
 
-- [`seq\csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5478)
+- [`seq\csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6416)
 
-  **Форма вызова [`csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5478):**
+  **Форма вызова [`csview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6416):**
 
   ```lm2
   seq\stc\csview_iequals(input_sv input_str)
@@ -273,11 +273,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0c8577a3577edfec).
 
-- [`seq\csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4956)
+- [`seq\csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L6098)
 
   ---- регистронезависимо ----
 
-  **Форма вызова [`csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L4956):**
+  **Форма вызова [`csview_iequals_sv`](../../docs/core_catalog/bindings/seq.lm2#L6098):**
 
   ```lm2
   seq\stc\csview_iequals_sv(input_sv1 input_sv2)
@@ -289,9 +289,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3f771b71a4b7c883).
 
-- [`seq\csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L4976)
+- [`seq\csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L6132)
 
-  **Форма вызова [`csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L4976):**
+  **Форма вызова [`csview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L6132):**
 
   ```lm2
   seq\stc\csview_is_empty(input_sv)
@@ -303,9 +303,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_b4c9b43d9ca46063).
 
-- [`seq\csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5484)
+- [`seq\csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6422)
 
-  **Форма вызова [`csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5484):**
+  **Форма вызова [`csview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6422):**
 
   ```lm2
   seq\stc\csview_istarts_with(input_sv input_str)
@@ -317,9 +317,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_657acf5241be31c7).
 
-- [`seq\csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6320)
+- [`seq\csview_next`](../../docs/core_catalog/bindings/seq.lm2#L7326)
 
-  **Форма вызова [`csview_next`](../../docs/core_catalog/bindings/seq.lm2#L6320):**
+  **Форма вызова [`csview_next`](../../docs/core_catalog/bindings/seq.lm2#L7326):**
 
   ```lm2
   seq\stc\csview_next(input_it)
@@ -331,9 +331,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_b872d8deb60c3d3c).
 
-- [`seq\csview_size`](../../docs/core_catalog/bindings/seq.lm2#L4990)
+- [`seq\csview_size`](../../docs/core_catalog/bindings/seq.lm2#L6118)
 
-  **Форма вызова [`csview_size`](../../docs/core_catalog/bindings/seq.lm2#L4990):**
+  **Форма вызова [`csview_size`](../../docs/core_catalog/bindings/seq.lm2#L6118):**
 
   ```lm2
   seq\stc\csview_size(input_sv)
@@ -345,9 +345,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_b94c8d68fe07fb64).
 
-- [`seq\csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L5403)
+- [`seq\csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6490)
 
-  **Форма вызова [`csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L5403):**
+  **Форма вызова [`csview_slice`](../../docs/core_catalog/bindings/seq.lm2#L6490):**
 
   ```lm2
   seq\stc\csview_slice(input_sv input_p1 input_p2)
@@ -359,9 +359,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_387e1b17e88b626b).
 
-- [`seq\csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5490)
+- [`seq\csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6428)
 
-  **Форма вызова [`csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5490):**
+  **Форма вызова [`csview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6428):**
 
   ```lm2
   seq\stc\csview_starts_with(input_sv input_str)
@@ -373,9 +373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_275877dc7eb8208f).
 
-- [`seq\csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5416)
+- [`seq\csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6503)
 
-  **Форма вызова [`csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5416):**
+  **Форма вызова [`csview_subview`](../../docs/core_catalog/bindings/seq.lm2#L6503):**
 
   ```lm2
   seq\stc\csview_subview(input_sv input_pos input_len)
@@ -387,9 +387,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_752c9c7fd337df97).
 
-- [`seq\csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L5429)
+- [`seq\csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6516)
 
-  **Форма вызова [`csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L5429):**
+  **Форма вызова [`csview_subview_pro`](../../docs/core_catalog/bindings/seq.lm2#L6516):**
 
   ```lm2
   seq\stc\csview_subview_pro(input_sv input_pos input_n)
@@ -401,9 +401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_583fb1001eb866f5).
 
-- [`seq\csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5367)
+- [`seq\csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6454)
 
-  **Форма вызова [`csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5367):**
+  **Форма вызова [`csview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6454):**
 
   ```lm2
   seq\stc\csview_tail(input_sv input_len)
@@ -415,9 +415,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_aa7872e77a77c67f).
 
-- [`seq\csview_token`](../../docs/core_catalog/bindings/seq.lm2#L5515)
+- [`seq\csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6442)
 
-  **Форма вызова [`csview_token`](../../docs/core_catalog/bindings/seq.lm2#L5515):**
+  **Форма вызова [`csview_token`](../../docs/core_catalog/bindings/seq.lm2#L6442):**
 
   ```lm2
   seq\stc\csview_token(input_sv input_sep input_pos)
@@ -429,9 +429,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_5fce2c51790b68de).
 
-- [`seq\csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L4928)
+- [`seq\csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L6070)
 
-  **Форма вызова [`csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L4928):**
+  **Форма вызова [`csview_trim`](../../docs/core_catalog/bindings/seq.lm2#L6070):**
 
   ```lm2
   seq\stc\csview_trim(input_sv)
@@ -443,9 +443,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_aec28bc82f1ddabd).
 
-- [`seq\csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L4933)
+- [`seq\csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075)
 
-  **Форма вызова [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L4933):**
+  **Форма вызова [`csview_trim_end`](../../docs/core_catalog/bindings/seq.lm2#L6075):**
 
   ```lm2
   seq\stc\csview_trim_end(input_sv)
@@ -457,9 +457,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_213874c493ba56e7).
 
-- [`seq\csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L4938)
+- [`seq\csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L6080)
 
-  **Форма вызова [`csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L4938):**
+  **Форма вызова [`csview_trim_start`](../../docs/core_catalog/bindings/seq.lm2#L6080):**
 
   ```lm2
   seq\stc\csview_trim_start(input_sv)
@@ -471,9 +471,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_c326b2858b44109e).
 
-- [`seq\csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5389)
+- [`seq\csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6476)
 
-  **Форма вызова [`csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5389):**
+  **Форма вызова [`csview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6476):**
 
   ```lm2
   seq\stc\csview_u8_at(input_sv input_u8pos)
@@ -485,11 +485,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0e643c6b67ea4204).
 
-- [`seq\csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5590)
+- [`seq\csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L6326)
 
   utf8
 
-  **Форма вызова [`csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L5590):**
+  **Форма вызова [`csview_u8_from`](../../docs/core_catalog/bindings/seq.lm2#L6326):**
 
   ```lm2
   seq\stc\csview_u8_from(input_str input_u8pos input_u8len)
@@ -501,9 +501,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_745660c36cb4cebd).
 
-- [`seq\csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L4995)
+- [`seq\csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L6123)
 
-  **Форма вызова [`csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L4995):**
+  **Форма вызова [`csview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L6123):**
 
   ```lm2
   seq\stc\csview_u8_size(input_sv)
@@ -515,9 +515,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_4a7b1db97cc467fa).
 
-- [`seq\csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5442)
+- [`seq\csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6529)
 
-  **Форма вызова [`csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5442):**
+  **Форма вызова [`csview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L6529):**
 
   ```lm2
   seq\stc\csview_u8_subview(input_sv input_u8pos input_u8len)
@@ -529,9 +529,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_653e4eea2dc7f258).
 
-- [`seq\csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5378)
+- [`seq\csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6465)
 
-  **Форма вызова [`csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5378):**
+  **Форма вызова [`csview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6465):**
 
   ```lm2
   seq\stc\csview_u8_tail(input_sv input_u8len)
@@ -543,9 +543,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0b3dbbcd329b9350).
 
-- [`seq\csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L4981)
+- [`seq\csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L6137)
 
-  **Форма вызова [`csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L4981):**
+  **Форма вызова [`csview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L6137):**
 
   ```lm2
   seq\stc\csview_u8_valid(input_sv)
@@ -557,9 +557,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_1cafc644f0651393).
 
-- [`seq\csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5575)
+- [`seq\csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L6295)
 
-  **Форма вызова [`csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L5575):**
+  **Форма вызова [`csview_with_n`](../../docs/core_catalog/bindings/seq.lm2#L6295):**
 
   ```lm2
   seq\stc\csview_with_n(input_str input_n)
@@ -571,9 +571,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3e2d0ff770cd8847).
 
-- [`seq\zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5940)
+- [`seq\zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L7033)
 
-  **Форма вызова [`zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L5940):**
+  **Форма вызова [`zsview_advance`](../../docs/core_catalog/bindings/seq.lm2#L7033):**
 
   ```lm2
   seq\stc\zsview_advance(input_it input_u8pos)
@@ -585,11 +585,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_aa707f0518b2dce5).
 
-- [`seq\zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5173)
+- [`seq\zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L7229)
 
   iterator utf8
 
-  **Форма вызова [`zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L5173):**
+  **Форма вызова [`zsview_begin`](../../docs/core_catalog/bindings/seq.lm2#L7229):**
 
   ```lm2
   seq\stc\zsview_begin(input_self)
@@ -601,9 +601,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_4bc26f6ed19700b1).
 
-- [`seq\zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6329)
+- [`seq\zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L7355)
 
-  **Форма вызова [`zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L6329):**
+  **Форма вызова [`zsview_clear`](../../docs/core_catalog/bindings/seq.lm2#L7355):**
 
   ```lm2
   seq\stc\zsview_clear(input_self)
@@ -615,9 +615,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_ae80b219be7f75b2).
 
-- [`seq\zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5216)
+- [`seq\zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L7245)
 
-  **Форма вызова [`zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L5216):**
+  **Форма вызова [`zsview_cmp`](../../docs/core_catalog/bindings/seq.lm2#L7245):**
 
   ```lm2
   seq\stc\zsview_cmp(input_x input_y)
@@ -629,9 +629,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_313a8960ccc33efe).
 
-- [`seq\zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5891)
+- [`seq\zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6900)
 
-  **Форма вызова [`zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L5891):**
+  **Форма вызова [`zsview_contains`](../../docs/core_catalog/bindings/seq.lm2#L6900):**
 
   ```lm2
   seq\stc\zsview_contains(input_zs input_str)
@@ -643,9 +643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_ddef91d1870be468).
 
-- [`seq\zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L5178)
+- [`seq\zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L7234)
 
-  **Форма вызова [`zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L5178):**
+  **Форма вызова [`zsview_end`](../../docs/core_catalog/bindings/seq.lm2#L7234):**
 
   ```lm2
   seq\stc\zsview_end(input_self)
@@ -657,9 +657,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_189a69e58ea3202f).
 
-- [`seq\zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5897)
+- [`seq\zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6906)
 
-  **Форма вызова [`zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L5897):**
+  **Форма вызова [`zsview_ends_with`](../../docs/core_catalog/bindings/seq.lm2#L6906):**
 
   ```lm2
   seq\stc\zsview_ends_with(input_zs input_str)
@@ -671,9 +671,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_a31a14c088f2437a).
 
-- [`seq\zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5199)
+- [`seq\zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L7262)
 
-  **Форма вызова [`zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L5199):**
+  **Форма вызова [`zsview_eq`](../../docs/core_catalog/bindings/seq.lm2#L7262):**
 
   ```lm2
   seq\stc\zsview_eq(input_x input_y)
@@ -685,9 +685,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_de69d05c1d0a0a8b).
 
-- [`seq\zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5903)
+- [`seq\zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6912)
 
-  **Форма вызова [`zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L5903):**
+  **Форма вызова [`zsview_equals`](../../docs/core_catalog/bindings/seq.lm2#L6912):**
 
   ```lm2
   seq\stc\zsview_equals(input_zs input_str)
@@ -699,9 +699,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_1e8b8d2dc389e58d).
 
-- [`seq\zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L5880)
+- [`seq\zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6889)
 
-  **Форма вызова [`zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L5880):**
+  **Форма вызова [`zsview_find`](../../docs/core_catalog/bindings/seq.lm2#L6889):**
 
   ```lm2
   seq\stc\zsview_find(input_zs input_search)
@@ -713,11 +713,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_4c22d142ffd86b50).
 
-- [`seq\zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5082)
+- [`seq\zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5900)
 
   zsview — это строковое представление с нулевым завершением.
 
-  **Форма вызова [`zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5082):**
+  **Форма вызова [`zsview_from`](../../docs/core_catalog/bindings/seq.lm2#L5900):**
 
   ```lm2
   seq\stc\zsview_from(input_str)
@@ -729,9 +729,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3cc4a3f619bb1c22).
 
-- [`seq\zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5807)
+- [`seq\zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6960)
 
-  **Форма вызова [`zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5807):**
+  **Форма вызова [`zsview_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6960):**
 
   ```lm2
   seq\stc\zsview_from_pos(input_zs input_pos)
@@ -743,9 +743,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0997938dae921cc8).
 
-- [`seq\zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5222)
+- [`seq\zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L7251)
 
-  **Форма вызова [`zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L5222):**
+  **Форма вызова [`zsview_icmp`](../../docs/core_catalog/bindings/seq.lm2#L7251):**
 
   ```lm2
   seq\stc\zsview_icmp(input_x input_y)
@@ -757,9 +757,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_7dd94195be578dd7).
 
-- [`seq\zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5909)
+- [`seq\zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6918)
 
-  **Форма вызова [`zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L5909):**
+  **Форма вызова [`zsview_iends_with`](../../docs/core_catalog/bindings/seq.lm2#L6918):**
 
   ```lm2
   seq\stc\zsview_iends_with(input_zs input_str)
@@ -771,9 +771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_a18c1cc8219d39cc).
 
-- [`seq\zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5205)
+- [`seq\zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L7268)
 
-  **Форма вызова [`zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L5205):**
+  **Форма вызова [`zsview_ieq`](../../docs/core_catalog/bindings/seq.lm2#L7268):**
 
   ```lm2
   seq\stc\zsview_ieq(input_x input_y)
@@ -785,11 +785,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_42b2fbbd775bb905).
 
-- [`seq\zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5916)
+- [`seq\zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6925)
 
   ---- регистронезависимо ----
 
-  **Форма вызова [`zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L5916):**
+  **Форма вызова [`zsview_iequals`](../../docs/core_catalog/bindings/seq.lm2#L6925):**
 
   ```lm2
   seq\stc\zsview_iequals(input_zs input_str)
@@ -801,9 +801,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_a1cafb48086e35fb).
 
-- [`seq\zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5309)
+- [`seq\zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7484)
 
-  **Форма вызова [`zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L5309):**
+  **Форма вызова [`zsview_is_empty`](../../docs/core_catalog/bindings/seq.lm2#L7484):**
 
   ```lm2
   seq\stc\zsview_is_empty(input_zs)
@@ -815,9 +815,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_185bf56015495ce5).
 
-- [`seq\zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5922)
+- [`seq\zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6931)
 
-  **Форма вызова [`zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L5922):**
+  **Форма вызова [`zsview_istarts_with`](../../docs/core_catalog/bindings/seq.lm2#L6931):**
 
   ```lm2
   seq\stc\zsview_istarts_with(input_zs input_str)
@@ -829,9 +829,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_5e0d76d4cd08a870).
 
-- [`seq\zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L6338)
+- [`seq\zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7364)
 
-  **Форма вызова [`zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L6338):**
+  **Форма вызова [`zsview_next`](../../docs/core_catalog/bindings/seq.lm2#L7364):**
 
   ```lm2
   seq\stc\zsview_next(input_it)
@@ -843,9 +843,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_655c188e57b823e5).
 
-- [`seq\zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L5332)
+- [`seq\zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7470)
 
-  **Форма вызова [`zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L5332):**
+  **Форма вызова [`zsview_size`](../../docs/core_catalog/bindings/seq.lm2#L7470):**
 
   ```lm2
   seq\stc\zsview_size(input_zs)
@@ -857,9 +857,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_8db705bcad6c6b45).
 
-- [`seq\zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5928)
+- [`seq\zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6937)
 
-  **Форма вызова [`zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L5928):**
+  **Форма вызова [`zsview_starts_with`](../../docs/core_catalog/bindings/seq.lm2#L6937):**
 
   ```lm2
   seq\stc\zsview_starts_with(input_zs input_str)
@@ -871,9 +871,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_abef0db42d236df5).
 
-- [`seq\zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5855)
+- [`seq\zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L7008)
 
-  **Форма вызова [`zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L5855):**
+  **Форма вызова [`zsview_subview`](../../docs/core_catalog/bindings/seq.lm2#L7008):**
 
   ```lm2
   seq\stc\zsview_subview(input_zs input_pos input_len)
@@ -885,9 +885,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_a5fa3b3065e55844).
 
-- [`seq\zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L5323)
+- [`seq\zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7461)
 
-  **Форма вызова [`zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L5323):**
+  **Форма вызова [`zsview_sv`](../../docs/core_catalog/bindings/seq.lm2#L7461):**
 
   ```lm2
   seq\stc\zsview_sv(input_zs)
@@ -899,9 +899,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_f49e0e27f4ddd469).
 
-- [`seq\zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5796)
+- [`seq\zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6949)
 
-  **Форма вызова [`zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L5796):**
+  **Форма вызова [`zsview_tail`](../../docs/core_catalog/bindings/seq.lm2#L6949):**
 
   ```lm2
   seq\stc\zsview_tail(input_zs input_len)
@@ -913,9 +913,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_0b8daca597e9fd9e).
 
-- [`seq\zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5841)
+- [`seq\zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6994)
 
-  **Форма вызова [`zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L5841):**
+  **Форма вызова [`zsview_u8_at`](../../docs/core_catalog/bindings/seq.lm2#L6994):**
 
   ```lm2
   seq\stc\zsview_u8_at(input_zs input_u8pos)
@@ -927,11 +927,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_d8b997bdefb1b10c).
 
-- [`seq\zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5830)
+- [`seq\zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6983)
 
   utf8
 
-  **Форма вызова [`zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L5830):**
+  **Форма вызова [`zsview_u8_from_pos`](../../docs/core_catalog/bindings/seq.lm2#L6983):**
 
   ```lm2
   seq\stc\zsview_u8_from_pos(input_zs input_u8pos)
@@ -943,9 +943,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_9a099be311f3148f).
 
-- [`seq\zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5337)
+- [`seq\zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7475)
 
-  **Форма вызова [`zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L5337):**
+  **Форма вызова [`zsview_u8_size`](../../docs/core_catalog/bindings/seq.lm2#L7475):**
 
   ```lm2
   seq\stc\zsview_u8_size(input_zs)
@@ -957,9 +957,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_bc5903e309f36dba).
 
-- [`seq\zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5868)
+- [`seq\zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L7021)
 
-  **Форма вызова [`zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L5868):**
+  **Форма вызова [`zsview_u8_subview`](../../docs/core_catalog/bindings/seq.lm2#L7021):**
 
   ```lm2
   seq\stc\zsview_u8_subview(input_zs input_u8pos input_u8len)
@@ -971,9 +971,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_c0b7cdca53591efd).
 
-- [`seq\zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5818)
+- [`seq\zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6971)
 
-  **Форма вызова [`zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L5818):**
+  **Форма вызова [`zsview_u8_tail`](../../docs/core_catalog/bindings/seq.lm2#L6971):**
 
   ```lm2
   seq\stc\zsview_u8_tail(input_zs input_u8len)
@@ -985,9 +985,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_8d2553e3a876bd47).
 
-- [`seq\zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5314)
+- [`seq\zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7489)
 
-  **Форма вызова [`zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L5314):**
+  **Форма вызова [`zsview_u8_valid`](../../docs/core_catalog/bindings/seq.lm2#L7489):**
 
   ```lm2
   seq\stc\zsview_u8_valid(input_zs)
@@ -1005,11 +1005,11 @@
 | --- | --- |
 | `re`, `input`, `pattern`, `match`, `replace`, `count`, `transform`, `cflags` | Скомпилированный regex, шаблон/вход, массив совпадений и замена. Cflags/mflags/rflags разделяют настройки компиляции, поиска и замены; transform обрабатывает заменяемый фрагмент. |
 
-- [`seq\cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L5102)
+- [`seq\cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L7148)
 
   количество групп захвата в шаблоне регулярного выражения, исключая захват полного совпадения (0)
 
-  **Форма вызова [`cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L5102):**
+  **Форма вызова [`cregex_captures`](../../docs/core_catalog/bindings/seq.lm2#L7148):**
 
   ```lm2
   seq\stc\cregex_captures(input_re)
@@ -1021,9 +1021,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_db858b3d4647e394).
 
-- [`seq\cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6153)
+- [`seq\cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6862)
 
-  **Форма вызова [`cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6153):**
+  **Форма вызова [`cregex_compile`](../../docs/core_catalog/bindings/seq.lm2#L6862):**
 
   ```lm2
   seq\stc\cregex_compile(input_re input_pattern)
@@ -1035,11 +1035,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3ec8f060c162d032).
 
-- [`seq\cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6168)
+- [`seq\cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6877)
 
   скомпилировать регулярное выражение по шаблону. в случае сбоя верните CREG_OK или отрицательный error code.
 
-  **Форма вызова [`cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6168):**
+  **Форма вызова [`cregex_compile_pro`](../../docs/core_catalog/bindings/seq.lm2#L6877):**
 
   ```lm2
   seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
@@ -1051,11 +1051,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_d90cde3232737fe3).
 
-- [`seq\cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6302)
+- [`seq\cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L7308)
 
   уничтожить регулярное выражение
 
-  **Форма вызова [`cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L6302):**
+  **Форма вызова [`cregex_drop`](../../docs/core_catalog/bindings/seq.lm2#L7308):**
 
   ```lm2
   seq\stc\cregex_drop(input_re)
@@ -1067,9 +1067,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_2b33d15869e33f3d).
 
-- [`seq\cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5063)
+- [`seq\cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5872)
 
-  **Форма вызова [`cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5063):**
+  **Форма вызова [`cregex_from`](../../docs/core_catalog/bindings/seq.lm2#L5872):**
 
   ```lm2
   seq\stc\cregex_from(input_pattern)
@@ -1081,9 +1081,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_fe2b003e6a69ce59).
 
-- [`seq\cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L5741)
+- [`seq\cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6625)
 
-  **Форма вызова [`cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L5741):**
+  **Форма вызова [`cregex_is_match`](../../docs/core_catalog/bindings/seq.lm2#L6625):**
 
   ```lm2
   seq\stc\cregex_is_match(input_re input_input)
@@ -1095,11 +1095,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_a445887439b85bbc).
 
-- [`seq\cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5634)
+- [`seq\cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L6283)
 
   построить и вернуть регулярное выражение из шаблона. в случае сбоя верните CREG_OK или отрицательный error code.
 
-  **Форма вызова [`cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L5634):**
+  **Форма вызова [`cregex_make`](../../docs/core_catalog/bindings/seq.lm2#L6283):**
 
   ```lm2
   seq\stc\cregex_make(input_pattern input_cflags)
@@ -1111,9 +1111,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_3b5387cc6267165d).
 
-- [`seq\cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L5705)
+- [`seq\cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6654)
 
-  **Форма вызова [`cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L5705):**
+  **Форма вызова [`cregex_match`](../../docs/core_catalog/bindings/seq.lm2#L6654):**
 
   ```lm2
   seq\stc\cregex_match(input_re input_input input_match)
@@ -1125,11 +1125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_dd4c6120768043c4).
 
-- [`seq\cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5621)
+- [`seq\cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L6249)
 
   сопоставить + скомпилировать шаблон RE
 
-  **Форма вызова [`cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L5621):**
+  **Форма вызова [`cregex_match_aio`](../../docs/core_catalog/bindings/seq.lm2#L6249):**
 
   ```lm2
   seq\stc\cregex_match_aio(input_pattern input_input input_match)
@@ -1141,9 +1141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_9a4e35cc19ed9451).
 
-- [`seq\cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L5712)
+- [`seq\cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6661)
 
-  **Форма вызова [`cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L5712):**
+  **Форма вызова [`cregex_match_next`](../../docs/core_catalog/bindings/seq.lm2#L6661):**
 
   ```lm2
   seq\stc\cregex_match_next(input_re input_input input_match)
@@ -1155,9 +1155,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_e29bd49cbf965bf6).
 
-- [`seq\cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L5648)
+- [`seq\cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6713)
 
-  **Форма вызова [`cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L5648):**
+  **Форма вызова [`cregex_match_next_sv`](../../docs/core_catalog/bindings/seq.lm2#L6713):**
 
   ```lm2
   seq\stc\cregex_match_next_sv(input_re input_input input_match)
@@ -1169,11 +1169,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_c712bd4a776fdb20).
 
-- [`seq\cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L5729)
+- [`seq\cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6678)
 
   верните CREG_OK, CREG_NOMATCH  или CREG_MATCHERROR.
 
-  **Форма вызова [`cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L5729):**
+  **Форма вызова [`cregex_match_pro`](../../docs/core_catalog/bindings/seq.lm2#L6678):**
 
   ```lm2
   seq\stc\cregex_match_pro(input_re input_input input_match input_mflags)
@@ -1185,9 +1185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_30b65a9b776c12cd).
 
-- [`seq\cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L5655)
+- [`seq\cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6720)
 
-  **Форма вызова [`cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L5655):**
+  **Форма вызова [`cregex_match_sv`](../../docs/core_catalog/bindings/seq.lm2#L6720):**
 
   ```lm2
   seq\stc\cregex_match_sv(input_re input_input input_match)
@@ -1199,11 +1199,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_6f699756a2a890e5).
 
-- [`seq\cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L5691)
+- [`seq\cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6640)
 
   замените ввод const char* на замену, используя шаблон регулярного выражения
 
-  **Форма вызова [`cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L5691):**
+  **Форма вызова [`cregex_replace`](../../docs/core_catalog/bindings/seq.lm2#L6640):**
 
   ```lm2
   seq\stc\cregex_replace(input_re input_input input_replace)
@@ -1215,9 +1215,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_cfab0a381cc59115).
 
-- [`seq\cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5054)
+- [`seq\cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5863)
 
-  **Форма вызова [`cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5054):**
+  **Форма вызова [`cregex_replace_aio`](../../docs/core_catalog/bindings/seq.lm2#L5863):**
 
   ```lm2
   seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
@@ -1229,11 +1229,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_47e226c366e5bcec).
 
-- [`seq\cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5563)
+- [`seq\cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L6270)
 
   заменить + скомпилировать шаблон RE и дополнительные argument
 
-  **Форма вызова [`cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L5563):**
+  **Форма вызова [`cregex_replace_aio_pro`](../../docs/core_catalog/bindings/seq.lm2#L6270):**
 
   ```lm2
   seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_count input_transform input_crflags)
@@ -1245,11 +1245,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stc.ru.md#method-capi_8713da8435ae9b33).
 
-- [`seq\cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L5676)
+- [`seq\cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6699)
 
   заменить ввод csview на замену, используя шаблон регулярного выражения
 
-  **Форма вызова [`cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L5676):**
+  **Форма вызова [`cregex_replace_pro`](../../docs/core_catalog/bindings/seq.lm2#L6699):**
 
   ```lm2
   seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_transform input_rflags)
@@ -1271,7 +1271,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_base_stc_readonly_cregex_ffa9f507e9: re
+        @seq\stc\const_cregex: re
         return: int
         run:
             return: seq\cregex_captures(re)
@@ -1289,7 +1289,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_stc.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/base_stc.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/base_stc.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/base_stc.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1300,13 +1300,13 @@ Examples:
 | `arr`, `plist`, `props` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
 | `s`, `c`, `str`, `p`, `n`, `sep`, `delimiter`, `fmt` | Изменяемая строка/её источник с длиной, разделитель объединения или формат. Для чтения передают поток и функцию чтения; offsets хранит найденные позиции. |
 
-- [`seq\GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4520)
+- [`seq\GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5286)
 
   Получите строковое свойство из группы свойств.
 
   **Результат:** значение свойства или `default_value`, если оно не установлено или не является строковым свойством.
 
-  **Форма вызова [`SDL_GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L4520):**
+  **Форма вызова [`SDL_GetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5286):**
 
   ```lm2
   seq\sdl\GetStringProperty(input_props input_name input_default_value)
@@ -1318,13 +1318,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3af3301dad4cf8e6).
 
-- [`seq\array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L199)
+- [`seq\array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L335)
 
   Создайте новую string из apr_pool_t, содержащую объединенную последовательность подстрок, на которые ссылаются как на элементы внутри array. string будет пустой, если все подстроки пусты или имеют значение NULL или если в array нет элементов. Если sep не NUL, он будет вставлен между элементами в качестве разделителя.
 
   **Результат:** string, содержащая все данные array.
 
-  **Форма вызова [`apr_array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L199):**
+  **Форма вызова [`apr_array_pstrcat`](../../docs/core_catalog/bindings/seq.lm2#L335):**
 
   ```lm2
   seq\apr\array_pstrcat(input_p input_arr input_sep)
@@ -1336,9 +1336,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f5b61bc87ddf3f13).
 
-- [`seq\kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3427)
+- [`seq\kgetline`](../../docs/core_catalog/bindings/seq.lm2#L4096)
 
-  **Форма вызова [`kgetline`](../../docs/core_catalog/bindings/seq.lm2#L3427):**
+  **Форма вызова [`kgetline`](../../docs/core_catalog/bindings/seq.lm2#L4096):**
 
   ```lm2
   seq\klib\kgetline(input_s input_fgets input_fp)
@@ -1350,9 +1350,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_dbe88944f6deb6a0).
 
-- [`seq\kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2815)
+- [`seq\kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L3267)
 
-  **Форма вызова [`kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L2815):**
+  **Форма вызова [`kmemmem`](../../docs/core_catalog/bindings/seq.lm2#L3267):**
 
   ```lm2
   seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -1364,9 +1364,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_0e467b574fbbaef6).
 
-- [`seq\kputc`](../../docs/core_catalog/bindings/seq.lm2#L2988)
+- [`seq\kputc`](../../docs/core_catalog/bindings/seq.lm2#L3450)
 
-  **Форма вызова [`kputc`](../../docs/core_catalog/bindings/seq.lm2#L2988):**
+  **Форма вызова [`kputc`](../../docs/core_catalog/bindings/seq.lm2#L3450):**
 
   ```lm2
   seq\klib\kputc(input_c input_s)
@@ -1378,9 +1378,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_6de02f8cf9193cdb).
 
-- [`seq\kputc_`](../../docs/core_catalog/bindings/seq.lm2#L2994)
+- [`seq\kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3456)
 
-  **Форма вызова [`kputc_`](../../docs/core_catalog/bindings/seq.lm2#L2994):**
+  **Форма вызова [`kputc_`](../../docs/core_catalog/bindings/seq.lm2#L3456):**
 
   ```lm2
   seq\klib\kputc_(input_c input_s)
@@ -1392,9 +1392,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_07c4cc335c91daa5).
 
-- [`seq\kputl`](../../docs/core_catalog/bindings/seq.lm2#L2880)
+- [`seq\kputl`](../../docs/core_catalog/bindings/seq.lm2#L3517)
 
-  **Форма вызова [`kputl`](../../docs/core_catalog/bindings/seq.lm2#L2880):**
+  **Форма вызова [`kputl`](../../docs/core_catalog/bindings/seq.lm2#L3517):**
 
   ```lm2
   seq\klib\kputl(input_c input_s)
@@ -1406,9 +1406,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_f932c72937b07ab7).
 
-- [`seq\kputs`](../../docs/core_catalog/bindings/seq.lm2#L2518)
+- [`seq\kputs`](../../docs/core_catalog/bindings/seq.lm2#L3205)
 
-  **Форма вызова [`kputs`](../../docs/core_catalog/bindings/seq.lm2#L2518):**
+  **Форма вызова [`kputs`](../../docs/core_catalog/bindings/seq.lm2#L3205):**
 
   ```lm2
   seq\klib\kputs(input_p input_s)
@@ -1420,9 +1420,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_1c72c7eb93234261).
 
-- [`seq\kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2506)
+- [`seq\kputsn`](../../docs/core_catalog/bindings/seq.lm2#L3155)
 
-  **Форма вызова [`kputsn`](../../docs/core_catalog/bindings/seq.lm2#L2506):**
+  **Форма вызова [`kputsn`](../../docs/core_catalog/bindings/seq.lm2#L3155):**
 
   ```lm2
   seq\klib\kputsn(input_p input_l input_s)
@@ -1434,9 +1434,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_e625cb1e50973be8).
 
-- [`seq\kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2829)
+- [`seq\kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L3281)
 
-  **Форма вызова [`kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L2829):**
+  **Форма вызова [`kputsn_`](../../docs/core_catalog/bindings/seq.lm2#L3281):**
 
   ```lm2
   seq\klib\kputsn_(input_p input_l input_s)
@@ -1448,9 +1448,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_974312389bc596d9).
 
-- [`seq\kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3508)
+- [`seq\kputuw`](../../docs/core_catalog/bindings/seq.lm2#L4200)
 
-  **Форма вызова [`kputuw`](../../docs/core_catalog/bindings/seq.lm2#L3508):**
+  **Форма вызова [`kputuw`](../../docs/core_catalog/bindings/seq.lm2#L4200):**
 
   ```lm2
   seq\klib\kputuw(input_c input_s)
@@ -1462,9 +1462,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_efc48c116154e556).
 
-- [`seq\kputw`](../../docs/core_catalog/bindings/seq.lm2#L3000)
+- [`seq\kputw`](../../docs/core_catalog/bindings/seq.lm2#L3462)
 
-  **Форма вызова [`kputw`](../../docs/core_catalog/bindings/seq.lm2#L3000):**
+  **Форма вызова [`kputw`](../../docs/core_catalog/bindings/seq.lm2#L3462):**
 
   ```lm2
   seq\klib\kputw(input_c input_s)
@@ -1476,9 +1476,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_75c86f02252f7967).
 
-- [`seq\ks_len`](../../docs/core_catalog/bindings/seq.lm2#L3793)
+- [`seq\ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4555)
 
-  **Форма вызова [`ks_len`](../../docs/core_catalog/bindings/seq.lm2#L3793):**
+  **Форма вызова [`ks_len`](../../docs/core_catalog/bindings/seq.lm2#L4555):**
 
   ```lm2
   seq\klib\ks_len(input_s)
@@ -1490,11 +1490,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_dc2863b7a3402dba).
 
-- [`seq\ks_release`](../../docs/core_catalog/bindings/seq.lm2#L3779)
+- [`seq\ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4541)
 
   Передайте право владения базовым buffer чему-то другому (сделав это чем-то другим ответственным за его освобождение), оставив kstring_t пустым и готовым к использованию снова или готовым выйти за пределы области действия без необходимости использования free(str.s) для предотвращения утечки memory.
 
-  **Форма вызова [`ks_release`](../../docs/core_catalog/bindings/seq.lm2#L3779):**
+  **Форма вызова [`ks_release`](../../docs/core_catalog/bindings/seq.lm2#L4541):**
 
   ```lm2
   seq\klib\ks_release(input_s)
@@ -1506,9 +1506,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_36e1c3ab5cc97d26).
 
-- [`seq\ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3439)
+- [`seq\ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L4108)
 
-  **Форма вызова [`ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L3439):**
+  **Форма вызова [`ks_resize`](../../docs/core_catalog/bindings/seq.lm2#L4108):**
 
   ```lm2
   seq\klib\ks_resize(input_s input_size)
@@ -1520,9 +1520,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_98f45ffff194b0e9).
 
-- [`seq\ks_str`](../../docs/core_catalog/bindings/seq.lm2#L3784)
+- [`seq\ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4546)
 
-  **Форма вызова [`ks_str`](../../docs/core_catalog/bindings/seq.lm2#L3784):**
+  **Форма вызова [`ks_str`](../../docs/core_catalog/bindings/seq.lm2#L4546):**
 
   ```lm2
   seq\klib\ks_str(input_s)
@@ -1534,11 +1534,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_285eea2cfa0cb52b).
 
-- [`seq\ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3413)
+- [`seq\ksplit`](../../docs/core_catalog/bindings/seq.lm2#L4082)
 
   Возвращает 's', разделенный разделителем, где *n — количество компонентов; NULL при сбое.
 
-  **Форма вызова [`ksplit`](../../docs/core_catalog/bindings/seq.lm2#L3413):**
+  **Форма вызова [`ksplit`](../../docs/core_catalog/bindings/seq.lm2#L4082):**
 
   ```lm2
   seq\klib\ksplit(input_s input_delimiter input_n)
@@ -1550,11 +1550,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_e23b2bd51ed296f3).
 
-- [`seq\ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3496)
+- [`seq\ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3718)
 
   s должна быть string BE, завершающейся нулем; л = strlen(s)
 
-  **Форма вызова [`ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3496):**
+  **Форма вызова [`ksplit_core`](../../docs/core_catalog/bindings/seq.lm2#L3718):**
 
   ```lm2
   seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -1574,9 +1574,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_592a35fedc146d3e).
 
-- [`seq\kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2492)
+- [`seq\kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L3111)
 
-  **Форма вызова [`kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L2492):**
+  **Форма вызова [`kstrnstr`](../../docs/core_catalog/bindings/seq.lm2#L3111):**
 
   ```lm2
   seq\klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -1588,9 +1588,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_bbdca4b3de7d1f52).
 
-- [`seq\kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2476)
+- [`seq\kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L3141)
 
-  **Форма вызова [`kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L2476):**
+  **Форма вызова [`kstrstr`](../../docs/core_catalog/bindings/seq.lm2#L3141):**
 
   ```lm2
   seq\klib\kstrstr(input_str input_pat input__prep)
@@ -1602,11 +1602,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_7bf61c60820554bc).
 
-- [`seq\kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2462)
+- [`seq\kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L3127)
 
   kstrtok() аналогичен strtok_r(), за исключением того, что строка не изменяется, а строка и sep могут быть NULL. В целях эффективности рекомендуется установить для обоих значение NULL в последующих вызовах, если sep не изменен.
 
-  **Форма вызова [`kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L2462):**
+  **Форма вызова [`kstrtok`](../../docs/core_catalog/bindings/seq.lm2#L3127):**
 
   ```lm2
   seq\klib\kstrtok(input_str input_sep input_aux)
@@ -1618,9 +1618,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_9b363cdd80130acb).
 
-- [`seq\kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3398)
+- [`seq\kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L4067)
 
-  **Форма вызова [`kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L3398):**
+  **Форма вызова [`kvsprintf`](../../docs/core_catalog/bindings/seq.lm2#L4067):**
 
   ```lm2
   seq\klib\kvsprintf(input_s input_fmt input_ap)
@@ -1632,11 +1632,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_d7ffd06d948c0176).
 
-- [`seq\lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2186)
+- [`seq\lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2596)
 
   Адаптер LMX, MIT. Частная замена ISO C99  для вызовов strdup POSIX. Исходный код восходящего потока включается оболочкой только после стандартных заголовков.
 
-  **Форма вызова [`lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2186):**
+  **Форма вызова [`lmx_klib_strdup`](../../docs/core_catalog/bindings/seq.lm2#L2596):**
 
   ```lm2
   seq\klib\lmx_klib_strdup(input_s)
@@ -1648,13 +1648,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_klib.ru.md#method-capi_a3a5a0cc000bbc49).
 
-- [`seq\ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4209)
+- [`seq\ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4928)
 
   использовать, когда значение представляет собой простую string (char*)
 
   **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-  **Форма вызова [`ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4209):**
+  **Форма вызова [`ncproplistaddstring`](../../docs/core_catalog/bindings/seq.lm2#L4928):**
 
   ```lm2
   seq\netcdf\ncproplistaddstring(input_plist input_key input_str)

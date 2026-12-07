@@ -4,6 +4,7 @@ C99Help_text_hash_extra_inih:
     []char: component "text_hash_extra:inih"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_inih.lmx"
     []char: methodGuide "help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4"
     Brief:
@@ -49,8 +50,8 @@ C99Help_text_hash_extra_inih:
     ---
     Examples:
         usage:
-            c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: string
-            c.ini_handler: handler
+            const_char_ptr: string
+            document\config\inih\ini_handler: handler
             @: user
             return: int
             run:
@@ -64,13 +65,13 @@ C99Help_text_hash_extra_inih:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Parse [app] followed by an unterminated [broken section header and check that the error line is 2."
         behavior:
-            c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: string
-            c.ini_handler: handler
+            const_char_ptr: string
+            document\config\inih\ini_handler: handler
             @: user
             return: int
             check:
-                c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: input00_00 string
-                c.ini_handler: input00_01 handler
+                const_char_ptr: input00_00 string
+                document\config\inih\ini_handler: input00_01 handler
                 @: input00_02 user
                 int: actual00 C99Help_text_hash_extra_inih\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2)

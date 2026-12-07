@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/media_jo_mp1.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio](../bindings/audio.lm2#L37125).
+Адаптеры: [audio](../bindings/audio.lm2#L40053).
 
 Версия: `1.00 (upstream date 2014-26-1)`.
 Записей: **2**; кандидатов вызова: **1**; scalar prototypes: **0**.

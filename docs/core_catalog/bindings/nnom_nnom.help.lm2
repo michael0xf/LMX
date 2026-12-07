@@ -4,6 +4,7 @@ C99Help_nnom_nnom:
     []char: component "nnom:nnom"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/nnom_nnom.lmx"
     []char: methodGuide "help/nnom_nnom.md#method-capi_dc6db9b05e593795"
     Brief:
@@ -42,7 +43,7 @@ C99Help_nnom_nnom:
     ---
     Examples:
         usage:
-            @c.nnom_3d_shape_t: s
+            @ml\nnom\nnom_3d_shape_t: s
             return: size_t
             run:
                 return: ml\shape_size(s)
@@ -55,10 +56,10 @@ C99Help_nnom_nnom:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Calculate the scalar element count for height 2, width 3, channels 4."
         behavior:
-            @c.nnom_3d_shape_t: s
+            @ml\nnom\nnom_3d_shape_t: s
             return: int
             check:
-                @c.nnom_3d_shape_t: input00_00 s
+                @ml\nnom\nnom_3d_shape_t: input00_00 s
                 size_t: actual00 C99Help_nnom_nnom\Examples\usage\run(input00_00)
                 if: actual00 != (24)
                     return: 0

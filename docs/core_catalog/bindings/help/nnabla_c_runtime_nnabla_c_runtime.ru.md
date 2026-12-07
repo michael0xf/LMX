@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
@@ -23,9 +25,9 @@ rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
 
 пресс
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_abs_local_context`](../ml.lm2#L2150):**
+**Форма вызова [`allocate_abs_local_context`](../ml.lm2#L2358):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
@@ -43,7 +45,9 @@ ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
@@ -53,9 +57,9 @@ rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
 
 Add2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_add2_local_context`](../ml.lm2#L2156):**
+**Форма вызова [`allocate_add2_local_context`](../ml.lm2#L2364):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
@@ -73,7 +77,9 @@ ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
@@ -83,9 +89,9 @@ rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
 
 AddScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_add_scalar_local_context`](../ml.lm2#L2162):**
+**Форма вызова [`allocate_add_scalar_local_context`](../ml.lm2#L2370):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
@@ -103,7 +109,9 @@ ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
@@ -113,9 +121,9 @@ rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
 
 Аффинный
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_affine_local_context`](../ml.lm2#L2168):**
+**Форма вызова [`allocate_affine_local_context`](../ml.lm2#L2376):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
@@ -133,7 +141,9 @@ ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
@@ -141,9 +151,9 @@ rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
 
 Выделить локальный context AveragePooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_average_pooling_local_context`](../ml.lm2#L2174):**
+**Форма вызова [`allocate_average_pooling_local_context`](../ml.lm2#L2382):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
@@ -161,7 +171,9 @@ ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
@@ -171,9 +183,9 @@ rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
 
 BatchMatmul
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_batch_matmul_local_context`](../ml.lm2#L2180):**
+**Форма вызова [`allocate_batch_matmul_local_context`](../ml.lm2#L2388):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
@@ -191,7 +203,9 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )
@@ -201,9 +215,9 @@ rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t *
 
 BatchNormalization
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_batch_normalization_local_context`](../ml.lm2#L2186):**
+**Форма вызова [`allocate_batch_normalization_local_context`](../ml.lm2#L2394):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
@@ -221,7 +235,9 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )
@@ -231,9 +247,9 @@ rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t
 
 BinaryConnectAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2192):**
+**Форма вызова [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2400):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
@@ -251,7 +267,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -259,9 +277,9 @@ rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_funct
 
 Выделить локальный context BinaryConnectConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2198):**
+**Форма вызова [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2406):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
@@ -279,7 +297,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
@@ -293,9 +313,9 @@ rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
 
 BinarySigmoid
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2204):**
+**Форма вызова [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2412):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
@@ -313,7 +333,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
@@ -323,9 +345,9 @@ rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
 
 BinaryTanh
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_tanh_local_context`](../ml.lm2#L2210):**
+**Форма вызова [`allocate_binary_tanh_local_context`](../ml.lm2#L2418):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
@@ -343,7 +365,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )
@@ -353,9 +377,9 @@ rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t 
 
 BinaryWeightAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2216):**
+**Форма вызова [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2424):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
@@ -373,7 +397,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -381,9 +407,9 @@ rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_functi
 
 Выделить локальный context BinaryWeightConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2222):**
+**Форма вызова [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2430):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
@@ -401,7 +427,9 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
@@ -411,9 +439,9 @@ rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
 
 CELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_celu_local_context`](../ml.lm2#L2228):**
+**Форма вызова [`allocate_celu_local_context`](../ml.lm2#L2436):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
@@ -431,7 +459,9 @@ ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
@@ -441,9 +471,9 @@ rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
 
 Объединить
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_concatenate_local_context`](../ml.lm2#L2234):**
+**Форма вызова [`allocate_concatenate_local_context`](../ml.lm2#L2442):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
@@ -461,7 +491,9 @@ ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
@@ -469,9 +501,9 @@ rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
 
 Выделить локальный context свертки
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_convolution_local_context`](../ml.lm2#L2240):**
+**Форма вызова [`allocate_convolution_local_context`](../ml.lm2#L2448):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
@@ -489,7 +521,9 @@ ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
@@ -499,9 +533,9 @@ rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
 
 CReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_crelu_local_context`](../ml.lm2#L2246):**
+**Форма вызова [`allocate_crelu_local_context`](../ml.lm2#L2454):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
@@ -519,7 +553,9 @@ ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
@@ -529,9 +565,9 @@ rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
 
 Деконволюция
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_deconvolution_local_context`](../ml.lm2#L2252):**
+**Форма вызова [`allocate_deconvolution_local_context`](../ml.lm2#L2460):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
@@ -549,7 +585,9 @@ ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )
@@ -557,9 +595,9 @@ rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t
 
 Выделить локальный context DepthwiseConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2258):**
+**Форма вызова [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2466):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
@@ -577,7 +615,9 @@ ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
@@ -587,9 +627,9 @@ rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
 
 Div2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_div2_local_context`](../ml.lm2#L2264):**
+**Форма вызова [`allocate_div2_local_context`](../ml.lm2#L2472):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
@@ -607,7 +647,9 @@ ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
@@ -617,9 +659,9 @@ rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
 
 Отсев
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_dropout_local_context`](../ml.lm2#L2270):**
+**Форма вызова [`allocate_dropout_local_context`](../ml.lm2#L2478):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
@@ -637,7 +679,9 @@ ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
@@ -645,9 +689,9 @@ rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
 
 Выделить локальный context ELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_elu_local_context`](../ml.lm2#L2276):**
+**Форма вызова [`allocate_elu_local_context`](../ml.lm2#L2484):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
@@ -665,7 +709,9 @@ ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
@@ -675,9 +721,9 @@ rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
 
 Опыт
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_exp_local_context`](../ml.lm2#L2282):**
+**Форма вызова [`allocate_exp_local_context`](../ml.lm2#L2490):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
@@ -695,7 +741,9 @@ ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
@@ -705,9 +753,9 @@ rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
 
 Перевернуть
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_flip_local_context`](../ml.lm2#L2288):**
+**Форма вызова [`allocate_flip_local_context`](../ml.lm2#L2496):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
@@ -725,7 +773,9 @@ ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
@@ -735,9 +785,9 @@ rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
 
 идентичность
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_identity_local_context`](../ml.lm2#L2294):**
+**Форма вызова [`allocate_identity_local_context`](../ml.lm2#L2502):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
@@ -755,7 +805,9 @@ ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
@@ -765,9 +817,9 @@ rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
 
 LeakyReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_leaky_relu_local_context`](../ml.lm2#L2300):**
+**Форма вызова [`allocate_leaky_relu_local_context`](../ml.lm2#L2508):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
@@ -785,7 +837,9 @@ ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_log_local_context ( rt_function_t * f )
@@ -795,9 +849,9 @@ rt_function_error_t allocate_log_local_context ( rt_function_t * f )
 
 Журнал
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_log_local_context`](../ml.lm2#L2306):**
+**Форма вызова [`allocate_log_local_context`](../ml.lm2#L2514):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
@@ -815,7 +869,9 @@ ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
@@ -825,9 +881,9 @@ rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
 
 MatrixDiag
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_matrix_diag_local_context`](../ml.lm2#L2312):**
+**Форма вызова [`allocate_matrix_diag_local_context`](../ml.lm2#L2520):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
@@ -845,7 +901,9 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )
@@ -855,9 +913,9 @@ rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f 
 
 MatrixDiag
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2318):**
+**Форма вызова [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2526):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
@@ -875,7 +933,9 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
@@ -883,9 +943,9 @@ rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
 
 Выделить локальный context MaxPooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_max_pooling_local_context`](../ml.lm2#L2324):**
+**Форма вызова [`allocate_max_pooling_local_context`](../ml.lm2#L2532):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
@@ -903,7 +963,9 @@ ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
@@ -913,9 +975,9 @@ rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
 
 Maximum2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_maximum2_local_context`](../ml.lm2#L2330):**
+**Форма вызова [`allocate_maximum2_local_context`](../ml.lm2#L2538):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
@@ -933,7 +995,9 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
@@ -943,9 +1007,9 @@ rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
 
 MaximumScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_maximum_scalar_local_context`](../ml.lm2#L2336):**
+**Форма вызова [`allocate_maximum_scalar_local_context`](../ml.lm2#L2544):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
@@ -963,7 +1027,9 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )
@@ -973,9 +1039,9 @@ rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f 
 
 MeanSubtraction
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_mean_subtraction_local_context`](../ml.lm2#L2342):**
+**Форма вызова [`allocate_mean_subtraction_local_context`](../ml.lm2#L2550):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
@@ -993,7 +1059,9 @@ ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
@@ -1003,9 +1071,9 @@ rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
 
 Minimum2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_minimum2_local_context`](../ml.lm2#L2348):**
+**Форма вызова [`allocate_minimum2_local_context`](../ml.lm2#L2556):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
@@ -1023,7 +1091,9 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
@@ -1033,9 +1103,9 @@ rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
 
 MinimumScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_minimum_scalar_local_context`](../ml.lm2#L2354):**
+**Форма вызова [`allocate_minimum_scalar_local_context`](../ml.lm2#L2562):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
@@ -1053,7 +1123,9 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
@@ -1063,9 +1135,9 @@ rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
 
 Mul2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_mul2_local_context`](../ml.lm2#L2360):**
+**Форма вызова [`allocate_mul2_local_context`](../ml.lm2#L2568):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
@@ -1083,7 +1155,9 @@ ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
@@ -1093,9 +1167,9 @@ rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
 
 MulScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_mul_scalar_local_context`](../ml.lm2#L2366):**
+**Форма вызова [`allocate_mul_scalar_local_context`](../ml.lm2#L2574):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
@@ -1113,7 +1187,9 @@ ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
@@ -1123,9 +1199,9 @@ rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
 
 Подушка
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_pad_local_context`](../ml.lm2#L2372):**
+**Форма вызова [`allocate_pad_local_context`](../ml.lm2#L2580):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
@@ -1143,7 +1219,9 @@ ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
@@ -1153,9 +1231,9 @@ rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
 
 Pow2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_pow2_local_context`](../ml.lm2#L2378):**
+**Форма вызова [`allocate_pow2_local_context`](../ml.lm2#L2586):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
@@ -1173,7 +1251,9 @@ ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
@@ -1183,9 +1263,9 @@ rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
 
 PowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_pow_scalar_local_context`](../ml.lm2#L2384):**
+**Форма вызова [`allocate_pow_scalar_local_context`](../ml.lm2#L2592):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
@@ -1203,7 +1283,9 @@ ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
@@ -1213,9 +1295,9 @@ rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
 
 PRelu
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_prelu_local_context`](../ml.lm2#L2390):**
+**Форма вызова [`allocate_prelu_local_context`](../ml.lm2#L2598):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
@@ -1233,7 +1315,9 @@ ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
@@ -1243,9 +1327,9 @@ rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
 
 RDivScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_r_div_scalar_local_context`](../ml.lm2#L2396):**
+**Форма вызова [`allocate_r_div_scalar_local_context`](../ml.lm2#L2604):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
@@ -1263,7 +1347,9 @@ ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
@@ -1273,9 +1359,9 @@ rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
 
 RPowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2402):**
+**Форма вызова [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2610):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
@@ -1293,7 +1379,9 @@ ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
@@ -1303,9 +1391,9 @@ rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
 
 RSubScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2408):**
+**Форма вызова [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2616):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
@@ -1323,7 +1411,9 @@ ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
@@ -1333,9 +1423,9 @@ rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
 
 Релу
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_relu_local_context`](../ml.lm2#L2414):**
+**Форма вызова [`allocate_relu_local_context`](../ml.lm2#L2622):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
@@ -1353,7 +1443,9 @@ ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
@@ -1363,9 +1455,9 @@ rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
 
 Изменить форму
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_reshape_local_context`](../ml.lm2#L2420):**
+**Форма вызова [`allocate_reshape_local_context`](../ml.lm2#L2628):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
@@ -1383,7 +1475,9 @@ ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_round_local_context ( rt_function_t * f )
@@ -1393,9 +1487,9 @@ rt_function_error_t allocate_round_local_context ( rt_function_t * f )
 
 Круглый
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_round_local_context`](../ml.lm2#L2426):**
+**Форма вызова [`allocate_round_local_context`](../ml.lm2#L2634):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
@@ -1413,7 +1507,9 @@ ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
@@ -1421,9 +1517,9 @@ rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
 
 Выделить локальный context SELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_selu_local_context`](../ml.lm2#L2432):**
+**Форма вызова [`allocate_selu_local_context`](../ml.lm2#L2640):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
@@ -1441,7 +1537,9 @@ ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
@@ -1451,9 +1549,9 @@ rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
 
 Сдвиг
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_shift_local_context`](../ml.lm2#L2438):**
+**Форма вызова [`allocate_shift_local_context`](../ml.lm2#L2646):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
@@ -1471,7 +1569,9 @@ ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
@@ -1485,9 +1585,9 @@ rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
 
 сигмовидная
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_sigmoid_local_context`](../ml.lm2#L2444):**
+**Форма вызова [`allocate_sigmoid_local_context`](../ml.lm2#L2652):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
@@ -1505,7 +1605,9 @@ ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
@@ -1515,9 +1617,9 @@ rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
 
 Знак
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_sign_local_context`](../ml.lm2#L2450):**
+**Форма вызова [`allocate_sign_local_context`](../ml.lm2#L2658):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
@@ -1535,7 +1637,9 @@ ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
@@ -1545,9 +1649,9 @@ rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
 
 Срез
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_slice_local_context`](../ml.lm2#L2456):**
+**Форма вызова [`allocate_slice_local_context`](../ml.lm2#L2664):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
@@ -1565,7 +1669,9 @@ ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
@@ -1573,9 +1679,9 @@ rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
 
 Выделить локальный context Softmax
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_softmax_local_context`](../ml.lm2#L2462):**
+**Форма вызова [`allocate_softmax_local_context`](../ml.lm2#L2670):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
@@ -1593,7 +1699,9 @@ ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_split_local_context ( rt_function_t * f )
@@ -1603,9 +1711,9 @@ rt_function_error_t allocate_split_local_context ( rt_function_t * f )
 
 Сплит
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_split_local_context`](../ml.lm2#L2468):**
+**Форма вызова [`allocate_split_local_context`](../ml.lm2#L2676):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
@@ -1623,7 +1731,9 @@ ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
@@ -1633,9 +1743,9 @@ rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
 
 stack
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_stack_local_context`](../ml.lm2#L2474):**
+**Форма вызова [`allocate_stack_local_context`](../ml.lm2#L2682):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
@@ -1653,7 +1763,9 @@ ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
@@ -1663,9 +1775,9 @@ rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
 
 Sub2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_sub2_local_context`](../ml.lm2#L2480):**
+**Форма вызова [`allocate_sub2_local_context`](../ml.lm2#L2688):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
@@ -1683,7 +1795,9 @@ ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
@@ -1693,9 +1807,9 @@ rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
 
 Сумма
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_sum_local_context`](../ml.lm2#L2486):**
+**Форма вызова [`allocate_sum_local_context`](../ml.lm2#L2694):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
@@ -1713,7 +1827,9 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
@@ -1721,9 +1837,9 @@ rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
 
 Выделить локальный context SumPooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_sum_pooling_local_context`](../ml.lm2#L2492):**
+**Форма вызова [`allocate_sum_pooling_local_context`](../ml.lm2#L2700):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
@@ -1741,7 +1857,9 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
@@ -1751,9 +1869,9 @@ rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
 
 Свиш
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_swish_local_context`](../ml.lm2#L2498):**
+**Форма вызова [`allocate_swish_local_context`](../ml.lm2#L2706):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
@@ -1771,7 +1889,9 @@ ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
@@ -1781,9 +1901,9 @@ rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
 
 Тань
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_tanh_local_context`](../ml.lm2#L2504):**
+**Форма вызова [`allocate_tanh_local_context`](../ml.lm2#L2712):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
@@ -1801,7 +1921,9 @@ ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
@@ -1811,9 +1933,9 @@ rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
 
 Транспонировать
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_transpose_local_context`](../ml.lm2#L2510):**
+**Форма вызова [`allocate_transpose_local_context`](../ml.lm2#L2718):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
@@ -1831,7 +1953,9 @@ ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
@@ -1839,9 +1963,9 @@ rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
 
 Выделение локального context отмены пула
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`allocate_unpooling_local_context`](../ml.lm2#L2516):**
+**Форма вызова [`allocate_unpooling_local_context`](../ml.lm2#L2724):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
@@ -1859,7 +1983,9 @@ ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_abs ( rt_function_t * f )
@@ -1867,9 +1993,9 @@ rt_function_error_t exec_abs ( rt_function_t * f )
 
 Исполнительный пресс
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_abs`](../ml.lm2#L2522):**
+**Форма вызова [`exec_abs`](../ml.lm2#L2730):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
@@ -1887,7 +2013,9 @@ ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_add2 ( rt_function_t * f )
@@ -1895,9 +2023,9 @@ rt_function_error_t exec_add2 ( rt_function_t * f )
 
 Руководитель Add2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_add2`](../ml.lm2#L2528):**
+**Форма вызова [`exec_add2`](../ml.lm2#L2736):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
@@ -1915,7 +2043,9 @@ ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_add_scalar ( rt_function_t * f )
@@ -1923,9 +2053,9 @@ rt_function_error_t exec_add_scalar ( rt_function_t * f )
 
 Выполнить AddScalar.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_add_scalar`](../ml.lm2#L2534):**
+**Форма вызова [`exec_add_scalar`](../ml.lm2#L2742):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
@@ -1943,7 +2073,9 @@ ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_affine ( rt_function_t * f )
@@ -1951,9 +2083,9 @@ rt_function_error_t exec_affine ( rt_function_t * f )
 
 Исполнительный Аффин
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_affine`](../ml.lm2#L2540):**
+**Форма вызова [`exec_affine`](../ml.lm2#L2748):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
@@ -1971,7 +2103,9 @@ ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_average_pooling ( rt_function_t * f )
@@ -1979,9 +2113,9 @@ rt_function_error_t exec_average_pooling ( rt_function_t * f )
 
 Exec AveragePooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_average_pooling`](../ml.lm2#L2546):**
+**Форма вызова [`exec_average_pooling`](../ml.lm2#L2754):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
@@ -1999,7 +2133,9 @@ ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_batch_matmul ( rt_function_t * f )
@@ -2007,9 +2143,9 @@ rt_function_error_t exec_batch_matmul ( rt_function_t * f )
 
 Exec BatchMatmul
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_batch_matmul`](../ml.lm2#L2552):**
+**Форма вызова [`exec_batch_matmul`](../ml.lm2#L2760):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
@@ -2027,7 +2163,9 @@ ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_batch_normalization ( rt_function_t * f )
@@ -2035,9 +2173,9 @@ rt_function_error_t exec_batch_normalization ( rt_function_t * f )
 
 Выполнить BatchNormalization.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_batch_normalization`](../ml.lm2#L2558):**
+**Форма вызова [`exec_batch_normalization`](../ml.lm2#L2766):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
@@ -2055,7 +2193,9 @@ ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
@@ -2063,9 +2203,9 @@ rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
 
 Exec BinaryConnectAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_connect_affine`](../ml.lm2#L2564):**
+**Форма вызова [`exec_binary_connect_affine`](../ml.lm2#L2772):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
@@ -2083,7 +2223,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
@@ -2091,9 +2233,9 @@ rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
 
 Exec BinaryConnectConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_connect_convolution`](../ml.lm2#L2570):**
+**Форма вызова [`exec_binary_connect_convolution`](../ml.lm2#L2778):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
@@ -2111,7 +2253,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
@@ -2119,9 +2263,9 @@ rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
 
 Выполнить BinarySigmoid.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_sigmoid`](../ml.lm2#L2576):**
+**Форма вызова [`exec_binary_sigmoid`](../ml.lm2#L2784):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
@@ -2139,7 +2283,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_tanh ( rt_function_t * f )
@@ -2147,9 +2293,9 @@ rt_function_error_t exec_binary_tanh ( rt_function_t * f )
 
 Выполнить BinaryTanh.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_tanh`](../ml.lm2#L2582):**
+**Форма вызова [`exec_binary_tanh`](../ml.lm2#L2790):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
@@ -2167,7 +2313,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
@@ -2175,9 +2323,9 @@ rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
 
 Выполнить BinaryWeightAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_weight_affine`](../ml.lm2#L2588):**
+**Форма вызова [`exec_binary_weight_affine`](../ml.lm2#L2796):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
@@ -2195,7 +2343,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
@@ -2203,9 +2353,9 @@ rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
 
 Exec BinaryWeightConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_binary_weight_convolution`](../ml.lm2#L2594):**
+**Форма вызова [`exec_binary_weight_convolution`](../ml.lm2#L2802):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
@@ -2223,7 +2373,9 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_celu ( rt_function_t * f )
@@ -2233,9 +2385,9 @@ rt_function_error_t exec_celu ( rt_function_t * f )
 
 https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_celu`](../ml.lm2#L2600):**
+**Форма вызова [`exec_celu`](../ml.lm2#L2808):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
@@ -2253,7 +2405,9 @@ ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_concatenate ( rt_function_t * f )
@@ -2261,9 +2415,9 @@ rt_function_error_t exec_concatenate ( rt_function_t * f )
 
 Объединение руководителей
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_concatenate`](../ml.lm2#L2606):**
+**Форма вызова [`exec_concatenate`](../ml.lm2#L2814):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
@@ -2281,7 +2435,9 @@ ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_convolution ( rt_function_t * f )
@@ -2289,9 +2445,9 @@ rt_function_error_t exec_convolution ( rt_function_t * f )
 
 Исполнительная свертка
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_convolution`](../ml.lm2#L2612):**
+**Форма вызова [`exec_convolution`](../ml.lm2#L2820):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
@@ -2309,7 +2465,9 @@ ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_crelu ( rt_function_t * f )
@@ -2319,9 +2477,9 @@ rt_function_error_t exec_crelu ( rt_function_t * f )
 
 https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_crelu`](../ml.lm2#L2618):**
+**Форма вызова [`exec_crelu`](../ml.lm2#L2826):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
@@ -2339,7 +2497,9 @@ ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_deconvolution ( rt_function_t * f )
@@ -2347,9 +2507,9 @@ rt_function_error_t exec_deconvolution ( rt_function_t * f )
 
 Исполнительная деконволюция
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_deconvolution`](../ml.lm2#L2624):**
+**Форма вызова [`exec_deconvolution`](../ml.lm2#L2832):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
@@ -2367,7 +2527,9 @@ ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
@@ -2375,9 +2537,9 @@ rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
 
 Exec DepthwiseConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_depthwise_convolution`](../ml.lm2#L2630):**
+**Форма вызова [`exec_depthwise_convolution`](../ml.lm2#L2838):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
@@ -2395,7 +2557,9 @@ ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_div2 ( rt_function_t * f )
@@ -2403,9 +2567,9 @@ rt_function_error_t exec_div2 ( rt_function_t * f )
 
 Выполнить Div2.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_div2`](../ml.lm2#L2636):**
+**Форма вызова [`exec_div2`](../ml.lm2#L2844):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
@@ -2423,7 +2587,9 @@ ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_dropout ( rt_function_t * f )
@@ -2431,9 +2597,9 @@ rt_function_error_t exec_dropout ( rt_function_t * f )
 
 Отсев руководителя
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_dropout`](../ml.lm2#L2642):**
+**Форма вызова [`exec_dropout`](../ml.lm2#L2850):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
@@ -2451,7 +2617,9 @@ ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_elu ( rt_function_t * f )
@@ -2459,9 +2627,9 @@ rt_function_error_t exec_elu ( rt_function_t * f )
 
 Исполнительный ELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_elu`](../ml.lm2#L2648):**
+**Форма вызова [`exec_elu`](../ml.lm2#L2856):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
@@ -2479,7 +2647,9 @@ ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_exp ( rt_function_t * f )
@@ -2487,9 +2657,9 @@ rt_function_error_t exec_exp ( rt_function_t * f )
 
 Опыт руководителя
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_exp`](../ml.lm2#L2654):**
+**Форма вызова [`exec_exp`](../ml.lm2#L2862):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
@@ -2507,7 +2677,9 @@ ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_flip ( rt_function_t * f )
@@ -2515,9 +2687,9 @@ rt_function_error_t exec_flip ( rt_function_t * f )
 
 Исполнительный флип
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_flip`](../ml.lm2#L2660):**
+**Форма вызова [`exec_flip`](../ml.lm2#L2868):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
@@ -2535,7 +2707,9 @@ ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_identity ( rt_function_t * f )
@@ -2543,9 +2717,9 @@ rt_function_error_t exec_identity ( rt_function_t * f )
 
 Личность руководителя
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_identity`](../ml.lm2#L2666):**
+**Форма вызова [`exec_identity`](../ml.lm2#L2874):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
@@ -2563,7 +2737,9 @@ ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_leaky_relu ( rt_function_t * f )
@@ -2571,9 +2747,9 @@ rt_function_error_t exec_leaky_relu ( rt_function_t * f )
 
 Исполнительный директор LeakyReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_leaky_relu`](../ml.lm2#L2672):**
+**Форма вызова [`exec_leaky_relu`](../ml.lm2#L2880):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
@@ -2591,7 +2767,9 @@ ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_log ( rt_function_t * f )
@@ -2599,9 +2777,9 @@ rt_function_error_t exec_log ( rt_function_t * f )
 
 Журнал руководителей
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_log`](../ml.lm2#L2678):**
+**Форма вызова [`exec_log`](../ml.lm2#L2886):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_log(input_f)
@@ -2619,7 +2797,9 @@ ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_matrix_diag ( rt_function_t * f )
@@ -2627,9 +2807,9 @@ rt_function_error_t exec_matrix_diag ( rt_function_t * f )
 
 Exec MatrixDiag
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_matrix_diag`](../ml.lm2#L2684):**
+**Форма вызова [`exec_matrix_diag`](../ml.lm2#L2892):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
@@ -2647,7 +2827,9 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
@@ -2655,9 +2837,9 @@ rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
 
 Exec MatrixDiagPart
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_matrix_diag_part`](../ml.lm2#L2690):**
+**Форма вызова [`exec_matrix_diag_part`](../ml.lm2#L2898):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
@@ -2675,7 +2857,9 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_max_pooling ( rt_function_t * f )
@@ -2683,9 +2867,9 @@ rt_function_error_t exec_max_pooling ( rt_function_t * f )
 
 Выполнить MaxPooling.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_max_pooling`](../ml.lm2#L2696):**
+**Форма вызова [`exec_max_pooling`](../ml.lm2#L2904):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
@@ -2703,7 +2887,9 @@ ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_maximum2 ( rt_function_t * f )
@@ -2711,9 +2897,9 @@ rt_function_error_t exec_maximum2 ( rt_function_t * f )
 
 Выполнить Maximum2.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_maximum2`](../ml.lm2#L2702):**
+**Форма вызова [`exec_maximum2`](../ml.lm2#L2910):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
@@ -2731,7 +2917,9 @@ ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
@@ -2739,9 +2927,9 @@ rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
 
 Выполнить MaximumScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_maximum_scalar`](../ml.lm2#L2708):**
+**Форма вызова [`exec_maximum_scalar`](../ml.lm2#L2916):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
@@ -2759,7 +2947,9 @@ ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
@@ -2769,9 +2959,9 @@ rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
 
 ctx->update_running_mean опускается, поскольку во время вывода мы больше не обновляем текущее среднее значение.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_mean_subtraction`](../ml.lm2#L2714):**
+**Форма вызова [`exec_mean_subtraction`](../ml.lm2#L2922):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
@@ -2789,7 +2979,9 @@ ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_minimum2 ( rt_function_t * f )
@@ -2797,9 +2989,9 @@ rt_function_error_t exec_minimum2 ( rt_function_t * f )
 
 Выполнить Minimum2.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_minimum2`](../ml.lm2#L2720):**
+**Форма вызова [`exec_minimum2`](../ml.lm2#L2928):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
@@ -2817,7 +3009,9 @@ ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
@@ -2825,9 +3019,9 @@ rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
 
 Выполнить MinimumScalar.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_minimum_scalar`](../ml.lm2#L2726):**
+**Форма вызова [`exec_minimum_scalar`](../ml.lm2#L2934):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
@@ -2845,7 +3039,9 @@ ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mul2 ( rt_function_t * f )
@@ -2853,9 +3049,9 @@ rt_function_error_t exec_mul2 ( rt_function_t * f )
 
 Выполнить Mul2.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_mul2`](../ml.lm2#L2732):**
+**Форма вызова [`exec_mul2`](../ml.lm2#L2940):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
@@ -2873,7 +3069,9 @@ ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_mul_scalar ( rt_function_t * f )
@@ -2881,9 +3079,9 @@ rt_function_error_t exec_mul_scalar ( rt_function_t * f )
 
 Исполнительный директор MulScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_mul_scalar`](../ml.lm2#L2738):**
+**Форма вызова [`exec_mul_scalar`](../ml.lm2#L2946):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
@@ -2901,7 +3099,9 @@ ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pad ( rt_function_t * f )
@@ -2909,9 +3109,9 @@ rt_function_error_t exec_pad ( rt_function_t * f )
 
 Исполнительный блокнот
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_pad`](../ml.lm2#L2744):**
+**Форма вызова [`exec_pad`](../ml.lm2#L2952):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
@@ -2929,7 +3129,9 @@ ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pow2 ( rt_function_t * f )
@@ -2937,9 +3139,9 @@ rt_function_error_t exec_pow2 ( rt_function_t * f )
 
 Исполнительный Pow2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_pow2`](../ml.lm2#L2750):**
+**Форма вызова [`exec_pow2`](../ml.lm2#L2958):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
@@ -2957,7 +3159,9 @@ ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_pow_scalar ( rt_function_t * f )
@@ -2965,9 +3169,9 @@ rt_function_error_t exec_pow_scalar ( rt_function_t * f )
 
 Исполнительный PowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_pow_scalar`](../ml.lm2#L2756):**
+**Форма вызова [`exec_pow_scalar`](../ml.lm2#L2964):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
@@ -2985,7 +3189,9 @@ ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_prelu ( rt_function_t * f )
@@ -2993,9 +3199,9 @@ rt_function_error_t exec_prelu ( rt_function_t * f )
 
 Выполнить PReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_prelu`](../ml.lm2#L2762):**
+**Форма вызова [`exec_prelu`](../ml.lm2#L2970):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
@@ -3013,7 +3219,9 @@ ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
@@ -3021,9 +3229,9 @@ rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
 
 Исполнительный RDivScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_r_div_scalar`](../ml.lm2#L2768):**
+**Форма вызова [`exec_r_div_scalar`](../ml.lm2#L2976):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
@@ -3041,7 +3249,9 @@ ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
@@ -3049,9 +3259,9 @@ rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
 
 Исполнительный RPowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_r_pow_scalar`](../ml.lm2#L2774):**
+**Форма вызова [`exec_r_pow_scalar`](../ml.lm2#L2982):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
@@ -3069,7 +3279,9 @@ ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
@@ -3077,9 +3289,9 @@ rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
 
 Исполнительный RSubScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_r_sub_scalar`](../ml.lm2#L2780):**
+**Форма вызова [`exec_r_sub_scalar`](../ml.lm2#L2988):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
@@ -3097,7 +3309,9 @@ ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_relu ( rt_function_t * f )
@@ -3105,9 +3319,9 @@ rt_function_error_t exec_relu ( rt_function_t * f )
 
 Выполнить ReLU.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_relu`](../ml.lm2#L2786):**
+**Форма вызова [`exec_relu`](../ml.lm2#L2994):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
@@ -3125,7 +3339,9 @@ ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_reshape ( rt_function_t * f )
@@ -3133,9 +3349,9 @@ rt_function_error_t exec_reshape ( rt_function_t * f )
 
 Исполнительное изменение формы
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_reshape`](../ml.lm2#L2792):**
+**Форма вызова [`exec_reshape`](../ml.lm2#L3000):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
@@ -3153,7 +3369,9 @@ ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_round ( rt_function_t * f )
@@ -3161,9 +3379,9 @@ rt_function_error_t exec_round ( rt_function_t * f )
 
 Исполнительный раунд
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_round`](../ml.lm2#L2798):**
+**Форма вызова [`exec_round`](../ml.lm2#L3006):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_round(input_f)
@@ -3181,7 +3399,9 @@ ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_selu ( rt_function_t * f )
@@ -3189,9 +3409,9 @@ rt_function_error_t exec_selu ( rt_function_t * f )
 
 Исполнительный SELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_selu`](../ml.lm2#L2804):**
+**Форма вызова [`exec_selu`](../ml.lm2#L3012):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
@@ -3209,7 +3429,9 @@ ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_shift ( rt_function_t * f )
@@ -3217,9 +3439,9 @@ rt_function_error_t exec_shift ( rt_function_t * f )
 
 Исполнительная смена
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_shift`](../ml.lm2#L2810):**
+**Форма вызова [`exec_shift`](../ml.lm2#L3018):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
@@ -3237,7 +3459,9 @@ ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sigmoid ( rt_function_t * f )
@@ -3245,9 +3469,9 @@ rt_function_error_t exec_sigmoid ( rt_function_t * f )
 
 Исполнительный сигмовидный
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_sigmoid`](../ml.lm2#L2816):**
+**Форма вызова [`exec_sigmoid`](../ml.lm2#L3024):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
@@ -3265,7 +3489,9 @@ ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sign ( rt_function_t * f )
@@ -3273,9 +3499,9 @@ rt_function_error_t exec_sign ( rt_function_t * f )
 
 Знак руководителя
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_sign`](../ml.lm2#L2822):**
+**Форма вызова [`exec_sign`](../ml.lm2#L3030):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
@@ -3293,7 +3519,9 @@ ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_slice ( rt_function_t * f )
@@ -3301,9 +3529,9 @@ rt_function_error_t exec_slice ( rt_function_t * f )
 
 Исполнительный срез
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_slice`](../ml.lm2#L2828):**
+**Форма вызова [`exec_slice`](../ml.lm2#L3036):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
@@ -3321,7 +3549,9 @@ ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_softmax ( rt_function_t * f )
@@ -3329,9 +3559,9 @@ rt_function_error_t exec_softmax ( rt_function_t * f )
 
 Исполнительный директор Softmax
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_softmax`](../ml.lm2#L2834):**
+**Форма вызова [`exec_softmax`](../ml.lm2#L3042):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
@@ -3349,7 +3579,9 @@ ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_split ( rt_function_t * f )
@@ -3357,9 +3589,9 @@ rt_function_error_t exec_split ( rt_function_t * f )
 
 Исполнительный Сплит
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_split`](../ml.lm2#L2840):**
+**Форма вызова [`exec_split`](../ml.lm2#L3048):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_split(input_f)
@@ -3377,7 +3609,9 @@ ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_stack ( rt_function_t * f )
@@ -3385,9 +3619,9 @@ rt_function_error_t exec_stack ( rt_function_t * f )
 
 Исполнительный stack
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_stack`](../ml.lm2#L2846):**
+**Форма вызова [`exec_stack`](../ml.lm2#L3054):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
@@ -3405,7 +3639,9 @@ ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sub2 ( rt_function_t * f )
@@ -3413,9 +3649,9 @@ rt_function_error_t exec_sub2 ( rt_function_t * f )
 
 Выполнить Sub2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_sub2`](../ml.lm2#L2852):**
+**Форма вызова [`exec_sub2`](../ml.lm2#L3060):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
@@ -3433,7 +3669,9 @@ ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sum ( rt_function_t * f )
@@ -3441,9 +3679,9 @@ rt_function_error_t exec_sum ( rt_function_t * f )
 
 Исполнительная сумма
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_sum`](../ml.lm2#L2858):**
+**Форма вызова [`exec_sum`](../ml.lm2#L3066):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
@@ -3461,7 +3699,9 @@ ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_sum_pooling ( rt_function_t * f )
@@ -3469,9 +3709,9 @@ rt_function_error_t exec_sum_pooling ( rt_function_t * f )
 
 Выполнить SumPooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_sum_pooling`](../ml.lm2#L2864):**
+**Форма вызова [`exec_sum_pooling`](../ml.lm2#L3072):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
@@ -3489,7 +3729,9 @@ ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_swish ( rt_function_t * f )
@@ -3497,9 +3739,9 @@ rt_function_error_t exec_swish ( rt_function_t * f )
 
 Исполнительный Свиш
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_swish`](../ml.lm2#L2870):**
+**Форма вызова [`exec_swish`](../ml.lm2#L3078):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
@@ -3517,7 +3759,9 @@ ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_tanh ( rt_function_t * f )
@@ -3525,9 +3769,9 @@ rt_function_error_t exec_tanh ( rt_function_t * f )
 
 Исполнительный Тан
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_tanh`](../ml.lm2#L2876):**
+**Форма вызова [`exec_tanh`](../ml.lm2#L3084):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
@@ -3545,7 +3789,9 @@ ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_transpose ( rt_function_t * f )
@@ -3553,9 +3799,9 @@ rt_function_error_t exec_transpose ( rt_function_t * f )
 
 Исполнительное транспонирование
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_transpose`](../ml.lm2#L2882):**
+**Форма вызова [`exec_transpose`](../ml.lm2#L3090):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
@@ -3573,7 +3819,9 @@ ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t exec_unpooling ( rt_function_t * f )
@@ -3581,9 +3829,9 @@ rt_function_error_t exec_unpooling ( rt_function_t * f )
 
 Эксплуатация
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`exec_unpooling`](../ml.lm2#L2888):**
+**Форма вызова [`exec_unpooling`](../ml.lm2#L3096):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
@@ -3601,7 +3849,9 @@ ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_abs_local_context ( rt_function_t * f )
@@ -3609,9 +3859,9 @@ rt_function_error_t free_abs_local_context ( rt_function_t * f )
 
 Свободный пресс в местном context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_abs_local_context`](../ml.lm2#L2894):**
+**Форма вызова [`free_abs_local_context`](../ml.lm2#L3102):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
@@ -3629,7 +3879,9 @@ ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_add2_local_context ( rt_function_t * f )
@@ -3637,9 +3889,9 @@ rt_function_error_t free_add2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Add2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_add2_local_context`](../ml.lm2#L2900):**
+**Форма вызова [`free_add2_local_context`](../ml.lm2#L3108):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
@@ -3657,7 +3909,9 @@ ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
@@ -3665,9 +3919,9 @@ rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
 
 Бесплатный локальный context AddScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_add_scalar_local_context`](../ml.lm2#L2906):**
+**Форма вызова [`free_add_scalar_local_context`](../ml.lm2#L3114):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
@@ -3685,7 +3939,9 @@ ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_affine_local_context ( rt_function_t * f )
@@ -3693,9 +3949,9 @@ rt_function_error_t free_affine_local_context ( rt_function_t * f )
 
 Бесплатный аффинный локальный context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_affine_local_context`](../ml.lm2#L2912):**
+**Форма вызова [`free_affine_local_context`](../ml.lm2#L3120):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
@@ -3713,7 +3969,9 @@ ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
@@ -3721,9 +3979,9 @@ rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
 
 Бесплатный локальный context AveragePooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_average_pooling_local_context`](../ml.lm2#L2918):**
+**Форма вызова [`free_average_pooling_local_context`](../ml.lm2#L3126):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
@@ -3741,7 +3999,9 @@ ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
@@ -3749,9 +4009,9 @@ rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
 
 Бесплатный локальный context BatchMatmul
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_batch_matmul_local_context`](../ml.lm2#L2924):**
+**Форма вызова [`free_batch_matmul_local_context`](../ml.lm2#L3132):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
@@ -3769,7 +4029,9 @@ ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
@@ -3777,9 +4039,9 @@ rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
 
 Локальный context Free BatchNormalization
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_batch_normalization_local_context`](../ml.lm2#L2930):**
+**Форма вызова [`free_batch_normalization_local_context`](../ml.lm2#L3138):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
@@ -3797,7 +4059,9 @@ ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )
@@ -3805,9 +4069,9 @@ rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f
 
 Бесплатный локальный context BinaryConnectAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_connect_affine_local_context`](../ml.lm2#L2936):**
+**Форма вызова [`free_binary_connect_affine_local_context`](../ml.lm2#L3144):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
@@ -3825,7 +4089,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )
@@ -3833,9 +4099,9 @@ rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_
 
 Бесплатный локальный context BinaryConnectConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_connect_convolution_local_context`](../ml.lm2#L2942):**
+**Форма вызова [`free_binary_connect_convolution_local_context`](../ml.lm2#L3150):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
@@ -3853,7 +4119,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
@@ -3861,9 +4129,9 @@ rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
 
 Бесплатный локальный context BinarySigmoid
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_sigmoid_local_context`](../ml.lm2#L2948):**
+**Форма вызова [`free_binary_sigmoid_local_context`](../ml.lm2#L3156):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
@@ -3881,7 +4149,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
@@ -3889,9 +4159,9 @@ rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
 
 Бесплатный локальный context BinaryTanh
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_tanh_local_context`](../ml.lm2#L2954):**
+**Форма вызова [`free_binary_tanh_local_context`](../ml.lm2#L3162):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
@@ -3909,7 +4179,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )
@@ -3917,9 +4189,9 @@ rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f 
 
 Бесплатный локальный context BinaryWeightAffine
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_weight_affine_local_context`](../ml.lm2#L2960):**
+**Форма вызова [`free_binary_weight_affine_local_context`](../ml.lm2#L3168):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
@@ -3937,7 +4209,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )
@@ -3945,9 +4219,9 @@ rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t
 
 Бесплатный локальный context BinaryWeightConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_binary_weight_convolution_local_context`](../ml.lm2#L2966):**
+**Форма вызова [`free_binary_weight_convolution_local_context`](../ml.lm2#L3174):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
@@ -3965,7 +4239,9 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_celu_local_context ( rt_function_t * f )
@@ -3973,9 +4249,9 @@ rt_function_error_t free_celu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context CELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_celu_local_context`](../ml.lm2#L2972):**
+**Форма вызова [`free_celu_local_context`](../ml.lm2#L3180):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
@@ -3993,7 +4269,9 @@ ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
@@ -4001,9 +4279,9 @@ rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
 
 Свободное объединение локального context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_concatenate_local_context`](../ml.lm2#L2978):**
+**Форма вызова [`free_concatenate_local_context`](../ml.lm2#L3186):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
@@ -4021,7 +4299,9 @@ ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_convolution_local_context ( rt_function_t * f )
@@ -4029,9 +4309,9 @@ rt_function_error_t free_convolution_local_context ( rt_function_t * f )
 
 Локальный context Free Convolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_convolution_local_context`](../ml.lm2#L2984):**
+**Форма вызова [`free_convolution_local_context`](../ml.lm2#L3192):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
@@ -4049,7 +4329,9 @@ ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_crelu_local_context ( rt_function_t * f )
@@ -4057,9 +4339,9 @@ rt_function_error_t free_crelu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context CReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_crelu_local_context`](../ml.lm2#L2990):**
+**Форма вызова [`free_crelu_local_context`](../ml.lm2#L3198):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
@@ -4077,7 +4359,9 @@ ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
@@ -4085,9 +4369,9 @@ rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
 
 Локальный context свободной деконволюции
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_deconvolution_local_context`](../ml.lm2#L2996):**
+**Форма вызова [`free_deconvolution_local_context`](../ml.lm2#L3204):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
@@ -4105,7 +4389,9 @@ ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )
@@ -4113,9 +4399,9 @@ rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f
 
 Бесплатный локальный context DepthwiseConvolution
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_depthwise_convolution_local_context`](../ml.lm2#L3002):**
+**Форма вызова [`free_depthwise_convolution_local_context`](../ml.lm2#L3210):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
@@ -4133,7 +4419,9 @@ ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_div2_local_context ( rt_function_t * f )
@@ -4141,9 +4429,9 @@ rt_function_error_t free_div2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Div2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_div2_local_context`](../ml.lm2#L3008):**
+**Форма вызова [`free_div2_local_context`](../ml.lm2#L3216):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
@@ -4161,7 +4449,9 @@ ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_dropout_local_context ( rt_function_t * f )
@@ -4169,9 +4459,9 @@ rt_function_error_t free_dropout_local_context ( rt_function_t * f )
 
 Локальный context Free Dropout
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_dropout_local_context`](../ml.lm2#L3014):**
+**Форма вызова [`free_dropout_local_context`](../ml.lm2#L3222):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
@@ -4189,7 +4479,9 @@ ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_elu_local_context ( rt_function_t * f )
@@ -4197,9 +4489,9 @@ rt_function_error_t free_elu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context ELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_elu_local_context`](../ml.lm2#L3020):**
+**Форма вызова [`free_elu_local_context`](../ml.lm2#L3228):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
@@ -4217,7 +4509,9 @@ ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_exp_local_context ( rt_function_t * f )
@@ -4225,9 +4519,9 @@ rt_function_error_t free_exp_local_context ( rt_function_t * f )
 
 Местный context свободного опыта
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_exp_local_context`](../ml.lm2#L3026):**
+**Форма вызова [`free_exp_local_context`](../ml.lm2#L3234):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
@@ -4245,7 +4539,9 @@ ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_flip_local_context ( rt_function_t * f )
@@ -4253,9 +4549,9 @@ rt_function_error_t free_flip_local_context ( rt_function_t * f )
 
 Локальный context Free Flip
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_flip_local_context`](../ml.lm2#L3032):**
+**Форма вызова [`free_flip_local_context`](../ml.lm2#L3240):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
@@ -4273,7 +4569,9 @@ ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_identity_local_context ( rt_function_t * f )
@@ -4281,9 +4579,9 @@ rt_function_error_t free_identity_local_context ( rt_function_t * f )
 
 Локальный context Free Identity
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_identity_local_context`](../ml.lm2#L3038):**
+**Форма вызова [`free_identity_local_context`](../ml.lm2#L3246):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
@@ -4301,7 +4599,9 @@ ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
@@ -4309,9 +4609,9 @@ rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context LeakyReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_leaky_relu_local_context`](../ml.lm2#L3044):**
+**Форма вызова [`free_leaky_relu_local_context`](../ml.lm2#L3252):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
@@ -4329,7 +4629,9 @@ ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_log_local_context ( rt_function_t * f )
@@ -4337,9 +4639,9 @@ rt_function_error_t free_log_local_context ( rt_function_t * f )
 
 Локальный context свободного журнала
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_log_local_context`](../ml.lm2#L3050):**
+**Форма вызова [`free_log_local_context`](../ml.lm2#L3258):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
@@ -4357,7 +4659,9 @@ ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
@@ -4365,9 +4669,9 @@ rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
 
 Бесплатный локальный context MatrixDiag
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_matrix_diag_local_context`](../ml.lm2#L3056):**
+**Форма вызова [`free_matrix_diag_local_context`](../ml.lm2#L3264):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
@@ -4385,7 +4689,9 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
@@ -4393,9 +4699,9 @@ rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
 
 Бесплатный локальный context MatrixDiagPart
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_matrix_diag_part_local_context`](../ml.lm2#L3062):**
+**Форма вызова [`free_matrix_diag_part_local_context`](../ml.lm2#L3270):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
@@ -4413,7 +4719,9 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
@@ -4421,9 +4729,9 @@ rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
 
 Бесплатный локальный context MaxPooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_max_pooling_local_context`](../ml.lm2#L3068):**
+**Форма вызова [`free_max_pooling_local_context`](../ml.lm2#L3276):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
@@ -4441,7 +4749,9 @@ ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
@@ -4449,9 +4759,9 @@ rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Maximum2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_maximum2_local_context`](../ml.lm2#L3074):**
+**Форма вызова [`free_maximum2_local_context`](../ml.lm2#L3282):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
@@ -4469,7 +4779,9 @@ ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
@@ -4477,9 +4789,9 @@ rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
 
 Свободный локальный context MaximumScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_maximum_scalar_local_context`](../ml.lm2#L3080):**
+**Форма вызова [`free_maximum_scalar_local_context`](../ml.lm2#L3288):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
@@ -4497,7 +4809,9 @@ ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
@@ -4505,9 +4819,9 @@ rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
 
 Свободный локальный context MeanSubtraction
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_mean_subtraction_local_context`](../ml.lm2#L3086):**
+**Форма вызова [`free_mean_subtraction_local_context`](../ml.lm2#L3294):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
@@ -4525,7 +4839,9 @@ ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
@@ -4533,9 +4849,9 @@ rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
 
 Освободить local context Minimum2.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_minimum2_local_context`](../ml.lm2#L3092):**
+**Форма вызова [`free_minimum2_local_context`](../ml.lm2#L3300):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
@@ -4553,7 +4869,9 @@ ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
@@ -4561,9 +4879,9 @@ rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
 
 Освободить локальный context MinimumScalar.
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_minimum_scalar_local_context`](../ml.lm2#L3098):**
+**Форма вызова [`free_minimum_scalar_local_context`](../ml.lm2#L3306):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
@@ -4581,7 +4899,9 @@ ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mul2_local_context ( rt_function_t * f )
@@ -4589,9 +4909,9 @@ rt_function_error_t free_mul2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Mul2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_mul2_local_context`](../ml.lm2#L3104):**
+**Форма вызова [`free_mul2_local_context`](../ml.lm2#L3312):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
@@ -4609,7 +4929,9 @@ ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
@@ -4617,9 +4939,9 @@ rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
 
 Свободный локальный context MulScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_mul_scalar_local_context`](../ml.lm2#L3110):**
+**Форма вызова [`free_mul_scalar_local_context`](../ml.lm2#L3318):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
@@ -4637,7 +4959,9 @@ ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pad_local_context ( rt_function_t * f )
@@ -4645,9 +4969,9 @@ rt_function_error_t free_pad_local_context ( rt_function_t * f )
 
 Локальный context Free Pad
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_pad_local_context`](../ml.lm2#L3116):**
+**Форма вызова [`free_pad_local_context`](../ml.lm2#L3324):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
@@ -4665,7 +4989,9 @@ ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pow2_local_context ( rt_function_t * f )
@@ -4673,9 +4999,9 @@ rt_function_error_t free_pow2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Pow2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_pow2_local_context`](../ml.lm2#L3122):**
+**Форма вызова [`free_pow2_local_context`](../ml.lm2#L3330):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
@@ -4693,7 +5019,9 @@ ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
@@ -4701,9 +5029,9 @@ rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
 
 Бесплатный локальный context PowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_pow_scalar_local_context`](../ml.lm2#L3128):**
+**Форма вызова [`free_pow_scalar_local_context`](../ml.lm2#L3336):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
@@ -4721,7 +5049,9 @@ ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_prelu_local_context ( rt_function_t * f )
@@ -4729,9 +5059,9 @@ rt_function_error_t free_prelu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context PReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_prelu_local_context`](../ml.lm2#L3134):**
+**Форма вызова [`free_prelu_local_context`](../ml.lm2#L3342):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
@@ -4749,7 +5079,9 @@ ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
@@ -4757,9 +5089,9 @@ rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
 
 Бесплатный локальный context RDivScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_r_div_scalar_local_context`](../ml.lm2#L3140):**
+**Форма вызова [`free_r_div_scalar_local_context`](../ml.lm2#L3348):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
@@ -4777,7 +5109,9 @@ ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
@@ -4785,9 +5119,9 @@ rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
 
 Бесплатный локальный context RPowScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_r_pow_scalar_local_context`](../ml.lm2#L3146):**
+**Форма вызова [`free_r_pow_scalar_local_context`](../ml.lm2#L3354):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
@@ -4805,7 +5139,9 @@ ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
@@ -4813,9 +5149,9 @@ rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
 
 Свободный локальный context RSubScalar
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_r_sub_scalar_local_context`](../ml.lm2#L3152):**
+**Форма вызова [`free_r_sub_scalar_local_context`](../ml.lm2#L3360):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
@@ -4833,7 +5169,9 @@ ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_relu_local_context ( rt_function_t * f )
@@ -4841,9 +5179,9 @@ rt_function_error_t free_relu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context ReLU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_relu_local_context`](../ml.lm2#L3158):**
+**Форма вызова [`free_relu_local_context`](../ml.lm2#L3366):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
@@ -4861,7 +5199,9 @@ ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_reshape_local_context ( rt_function_t * f )
@@ -4869,9 +5209,9 @@ rt_function_error_t free_reshape_local_context ( rt_function_t * f )
 
 Бесплатное изменение локального context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_reshape_local_context`](../ml.lm2#L3164):**
+**Форма вызова [`free_reshape_local_context`](../ml.lm2#L3372):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
@@ -4889,7 +5229,9 @@ ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_round_local_context ( rt_function_t * f )
@@ -4897,9 +5239,9 @@ rt_function_error_t free_round_local_context ( rt_function_t * f )
 
 Бесплатный раунд в местном context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_round_local_context`](../ml.lm2#L3170):**
+**Форма вызова [`free_round_local_context`](../ml.lm2#L3378):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
@@ -4917,7 +5259,9 @@ ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_selu_local_context ( rt_function_t * f )
@@ -4925,9 +5269,9 @@ rt_function_error_t free_selu_local_context ( rt_function_t * f )
 
 Бесплатный локальный context SELU
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_selu_local_context`](../ml.lm2#L3176):**
+**Форма вызова [`free_selu_local_context`](../ml.lm2#L3384):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
@@ -4945,7 +5289,9 @@ ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_shift_local_context ( rt_function_t * f )
@@ -4953,9 +5299,9 @@ rt_function_error_t free_shift_local_context ( rt_function_t * f )
 
 Местный context Free Shift
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_shift_local_context`](../ml.lm2#L3182):**
+**Форма вызова [`free_shift_local_context`](../ml.lm2#L3390):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
@@ -4973,7 +5319,9 @@ ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
@@ -4981,9 +5329,9 @@ rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
 
 Свободный локальный context сигмовидной кишки
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_sigmoid_local_context`](../ml.lm2#L3188):**
+**Форма вызова [`free_sigmoid_local_context`](../ml.lm2#L3396):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
@@ -5001,7 +5349,9 @@ ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sign_local_context ( rt_function_t * f )
@@ -5009,9 +5359,9 @@ rt_function_error_t free_sign_local_context ( rt_function_t * f )
 
 Бесплатный знак в местном context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_sign_local_context`](../ml.lm2#L3194):**
+**Форма вызова [`free_sign_local_context`](../ml.lm2#L3402):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
@@ -5029,7 +5379,9 @@ ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_slice_local_context ( rt_function_t * f )
@@ -5037,9 +5389,9 @@ rt_function_error_t free_slice_local_context ( rt_function_t * f )
 
 Локальный context Free Slice
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_slice_local_context`](../ml.lm2#L3200):**
+**Форма вызова [`free_slice_local_context`](../ml.lm2#L3408):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
@@ -5057,7 +5409,9 @@ ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_softmax_local_context ( rt_function_t * f )
@@ -5065,9 +5419,9 @@ rt_function_error_t free_softmax_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Softmax
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_softmax_local_context`](../ml.lm2#L3206):**
+**Форма вызова [`free_softmax_local_context`](../ml.lm2#L3414):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
@@ -5085,7 +5439,9 @@ ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_split_local_context ( rt_function_t * f )
@@ -5093,9 +5449,9 @@ rt_function_error_t free_split_local_context ( rt_function_t * f )
 
 Свободный локальный context Сплита
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_split_local_context`](../ml.lm2#L3212):**
+**Форма вызова [`free_split_local_context`](../ml.lm2#L3420):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
@@ -5113,7 +5469,9 @@ ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_stack_local_context ( rt_function_t * f )
@@ -5121,9 +5479,9 @@ rt_function_error_t free_stack_local_context ( rt_function_t * f )
 
 Локальный context бесплатного stack
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_stack_local_context`](../ml.lm2#L3218):**
+**Форма вызова [`free_stack_local_context`](../ml.lm2#L3426):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
@@ -5141,7 +5499,9 @@ ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sub2_local_context ( rt_function_t * f )
@@ -5149,9 +5509,9 @@ rt_function_error_t free_sub2_local_context ( rt_function_t * f )
 
 Бесплатный локальный context Sub2
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_sub2_local_context`](../ml.lm2#L3224):**
+**Форма вызова [`free_sub2_local_context`](../ml.lm2#L3432):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
@@ -5169,7 +5529,9 @@ ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sum_local_context ( rt_function_t * f )
@@ -5177,9 +5539,9 @@ rt_function_error_t free_sum_local_context ( rt_function_t * f )
 
 Свободная сумма в местном context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_sum_local_context`](../ml.lm2#L3230):**
+**Форма вызова [`free_sum_local_context`](../ml.lm2#L3438):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
@@ -5197,7 +5559,9 @@ ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
@@ -5205,9 +5569,9 @@ rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
 
 Бесплатный локальный context SumPooling
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_sum_pooling_local_context`](../ml.lm2#L3236):**
+**Форма вызова [`free_sum_pooling_local_context`](../ml.lm2#L3444):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
@@ -5225,7 +5589,9 @@ ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_swish_local_context ( rt_function_t * f )
@@ -5233,9 +5599,9 @@ rt_function_error_t free_swish_local_context ( rt_function_t * f )
 
 Бесплатный местный context Swish
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_swish_local_context`](../ml.lm2#L3242):**
+**Форма вызова [`free_swish_local_context`](../ml.lm2#L3450):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
@@ -5253,7 +5619,9 @@ ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_tanh_local_context ( rt_function_t * f )
@@ -5261,9 +5629,9 @@ rt_function_error_t free_tanh_local_context ( rt_function_t * f )
 
 Свободный местный context Таня
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_tanh_local_context`](../ml.lm2#L3248):**
+**Форма вызова [`free_tanh_local_context`](../ml.lm2#L3456):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
@@ -5281,7 +5649,9 @@ ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_transpose_local_context ( rt_function_t * f )
@@ -5289,9 +5659,9 @@ rt_function_error_t free_transpose_local_context ( rt_function_t * f )
 
 Свободное транспонирование локального context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_transpose_local_context`](../ml.lm2#L3254):**
+**Форма вызова [`free_transpose_local_context`](../ml.lm2#L3462):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
@@ -5309,7 +5679,9 @@ ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.rt_function_t` | — |
+| `f` | `@rt_function_t` | — |
+
+**Тип результата LMX:** `rt_function_error_t`.
 
 ```c
 rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
@@ -5317,9 +5689,9 @@ rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
 
 Бесплатное удаление локального context
 
-**Native result:** `rt_function_error_t`.
+**Нативный результат:** `rt_function_error_t`.
 
-**Форма вызова [`free_unpooling_local_context`](../ml.lm2#L3260):**
+**Форма вызова [`free_unpooling_local_context`](../ml.lm2#L3468):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
@@ -5337,17 +5709,19 @@ ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | — |
+| `context` | `rt_context_pointer` | — |
 | `data` | `@` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_t size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_nnabla_initialize_nnb`](../ml.lm2#L1966):**
+**Форма вызова [`lmx_nnabla_initialize_nnb`](../ml.lm2#L2144):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
@@ -5367,16 +5741,18 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_nnabla_validate_nnb ( const void * data , size_t size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_nnabla_validate_nnb`](../ml.lm2#L1936):**
+**Форма вызова [`lmx_nnabla_validate_nnb`](../ml.lm2#L2114):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
@@ -5396,9 +5772,11 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
-| `type` | `c.nn_function_type_t` | [in] |
-| `allocate_local_context` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_rt_return_value_t_nn_network_t_net_void_function_d01f2028ae` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+| `type` | `nn_function_type_t` | [in] |
+| `allocate_local_context` | `lmx_nnabla_rt_add_callback_allocate_local_context_callback` | [in] |
+
+**Тип результата LMX:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )
@@ -5408,7 +5786,7 @@ rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_typ
 
 **Результат:** `rt_return_value_t`
 
-**Форма вызова [`rt_add_callback`](../ml.lm2#L1952):**
+**Форма вызова [`rt_add_callback`](../ml.lm2#L2130):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
@@ -5426,7 +5804,9 @@ ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_alloca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.rt_context_pointer` | [out] pointer на созданный context. Его необходимо освободить с помощью @ref rt_free_context(). |
+| `context` | `@rt_context_pointer` | [out] pointer на созданный context. Его необходимо освободить с помощью @ref rt_free_context(). |
+
+**Тип результата LMX:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
@@ -5436,7 +5816,7 @@ rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
 
 **Результат:** `rt_return_value_t`
 
-**Форма вызова [`rt_allocate_context`](../ml.lm2#L2132):**
+**Форма вызова [`rt_allocate_context`](../ml.lm2#L2340):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
@@ -5454,15 +5834,17 @@ ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_c_runtime_version ( void )
 ```
 
 вернуть string версии среды выполнения c
 
-**Native result:** `const char * const`.
+**Нативный результат:** `const char * const`.
 
-**Форма вызова [`rt_c_runtime_version`](../ml.lm2#L2098):**
+**Форма вызова [`rt_c_runtime_version`](../ml.lm2#L2306):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
@@ -5480,7 +5862,9 @@ ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**Тип результата LMX:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_forward ( rt_context_pointer context )
@@ -5490,7 +5874,7 @@ rt_return_value_t rt_forward ( rt_context_pointer context )
 
 **Результат:** `rt_return_value_t`
 
-**Форма вызова [`rt_forward`](../ml.lm2#L1906):**
+**Форма вызова [`rt_forward`](../ml.lm2#L3508):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
@@ -5508,7 +5892,9 @@ ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.rt_context_pointer` | [in] |
+| `context` | `@rt_context_pointer` | [in] |
+
+**Тип результата LMX:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_free_context ( rt_context_pointer * context )
@@ -5518,7 +5904,7 @@ rt_return_value_t rt_free_context ( rt_context_pointer * context )
 
 **Результат:** `rt_return_value_t`
 
-**Форма вызова [`rt_free_context`](../ml.lm2#L2139):**
+**Форма вызова [`rt_free_context`](../ml.lm2#L2347):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
@@ -5536,8 +5922,10 @@ ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [out] pointer на созданный context. Его необходимо освободить с помощью @ref rt_free_context(). |
-| `network` | `@c.nn_network_t` | [in] |
+| `context` | `rt_context_pointer` | [out] pointer на созданный context. Его необходимо освободить с помощью @ref rt_free_context(). |
+| `network` | `@nn_network_t` | [in] |
+
+**Тип результата LMX:** `rt_return_value_t`.
 
 ```c
 rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )
@@ -5570,7 +5958,7 @@ endif
 
 **Результат:** `rt_return_value_t`
 
-**Форма вызова [`rt_initialize_context`](../ml.lm2#L1981):**
+**Форма вызова [`rt_initialize_context`](../ml.lm2#L2159):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
@@ -5588,8 +5976,10 @@ ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * rt_input_buffer ( rt_context_pointer context , size_t index )
@@ -5599,7 +5989,7 @@ void * rt_input_buffer ( rt_context_pointer context , size_t index )
 
 **Результат:** pointer
 
-**Форма вызова [`rt_input_buffer`](../ml.lm2#L2032):**
+**Форма вызова [`rt_input_buffer`](../ml.lm2#L2210):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
@@ -5617,8 +6007,10 @@ ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_input_dimension ( rt_context_pointer context , size_t index )
@@ -5628,7 +6020,7 @@ int rt_input_dimension ( rt_context_pointer context , size_t index )
 
 **Результат:** Размер размера
 
-**Форма вызова [`rt_input_dimension`](../ml.lm2#L1995):**
+**Форма вызова [`rt_input_dimension`](../ml.lm2#L2173):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
@@ -5646,9 +6038,11 @@ ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_index )
@@ -5658,7 +6052,7 @@ int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_in
 
 **Результат:** Размер
 
-**Форма вызова [`rt_input_shape`](../ml.lm2#L2079):**
+**Форма вызова [`rt_input_shape`](../ml.lm2#L2257):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
@@ -5676,8 +6070,10 @@ ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_input_size ( rt_context_pointer context , size_t index )
@@ -5687,7 +6083,7 @@ int rt_input_size ( rt_context_pointer context , size_t index )
 
 **Результат:** Размер данных
 
-**Форма вызова [`rt_input_size`](../ml.lm2#L2003):**
+**Форма вызова [`rt_input_size`](../ml.lm2#L2181):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
@@ -5705,8 +6101,10 @@ ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `@nn_variable_t`.
 
 ```c
 nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
@@ -5716,7 +6114,7 @@ nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
 
 **Результат:** pointer на описание переменной.
 
-**Форма вызова [`rt_input_variable`](../ml.lm2#L2054):**
+**Форма вызова [`rt_input_variable`](../ml.lm2#L2232):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
@@ -5734,15 +6132,17 @@ ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_nnabla_version ( void )
 ```
 
 вернуть string версии nnabla
 
-**Native result:** `const char * const`.
+**Нативный результат:** `const char * const`.
 
-**Форма вызова [`rt_nnabla_version`](../ml.lm2#L2104):**
+**Форма вызова [`rt_nnabla_version`](../ml.lm2#L2312):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
@@ -5760,15 +6160,17 @@ ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr_const`.
+
 ```c
 const char * const rt_nnb_revision ( void )
 ```
 
 вернуть редакцию nnb
 
-**Native result:** `const char * const`.
+**Нативный результат:** `const char * const`.
 
-**Форма вызова [`rt_nnb_revision`](../ml.lm2#L2110):**
+**Форма вызова [`rt_nnb_revision`](../ml.lm2#L2318):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
@@ -5786,13 +6188,15 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_int`.
+
 ```c
 const int rt_nnb_version ( void )
 ```
 
 вернуть номер версии nnb
 
-**Native result:** `const int`.
+**Нативный результат:** `const int`.
 
 **Пример LMX:**
 
@@ -5802,7 +6206,7 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`rt_nnb_version`](../ml.lm2#L2119):**
+**Форма вызова [`rt_nnb_version`](../ml.lm2#L2327):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_nnb_version()
@@ -5820,7 +6224,9 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_num_of_input ( rt_context_pointer context )
@@ -5830,7 +6236,7 @@ int rt_num_of_input ( rt_context_pointer context )
 
 **Результат:** Количество входов
 
-**Форма вызова [`rt_num_of_input`](../ml.lm2#L1917):**
+**Форма вызова [`rt_num_of_input`](../ml.lm2#L3490):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
@@ -5848,7 +6254,9 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_num_of_output ( rt_context_pointer context )
@@ -5858,7 +6266,7 @@ int rt_num_of_output ( rt_context_pointer context )
 
 **Результат:** Количество выходов
 
-**Форма вызова [`rt_num_of_output`](../ml.lm2#L1924):**
+**Форма вызова [`rt_num_of_output`](../ml.lm2#L3497):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
@@ -5876,8 +6284,10 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * rt_output_buffer ( rt_context_pointer context , size_t index )
@@ -5887,7 +6297,7 @@ void * rt_output_buffer ( rt_context_pointer context , size_t index )
 
 **Результат:** pointer
 
-**Форма вызова [`rt_output_buffer`](../ml.lm2#L2040):**
+**Форма вызова [`rt_output_buffer`](../ml.lm2#L2218):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
@@ -5905,8 +6315,10 @@ ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_output_dimension ( rt_context_pointer context , size_t index )
@@ -5916,7 +6328,7 @@ int rt_output_dimension ( rt_context_pointer context , size_t index )
 
 **Результат:** Размер размера
 
-**Форма вызова [`rt_output_dimension`](../ml.lm2#L2011):**
+**Форма вызова [`rt_output_dimension`](../ml.lm2#L2189):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
@@ -5934,9 +6346,11 @@ ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
 | `shape_index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_index )
@@ -5946,7 +6360,7 @@ int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_i
 
 **Результат:** Размер
 
-**Форма вызова [`rt_output_shape`](../ml.lm2#L2088):**
+**Форма вызова [`rt_output_shape`](../ml.lm2#L2266):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
@@ -5964,8 +6378,10 @@ ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int rt_output_size ( rt_context_pointer context , size_t index )
@@ -5975,7 +6391,7 @@ int rt_output_size ( rt_context_pointer context , size_t index )
 
 **Результат:** Размер данных
 
-**Форма вызова [`rt_output_size`](../ml.lm2#L2019):**
+**Форма вызова [`rt_output_size`](../ml.lm2#L2197):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
@@ -5993,8 +6409,10 @@ ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `c.rt_context_pointer` | [in] |
+| `context` | `rt_context_pointer` | [in] |
 | `index` | `size_t` | [in] |
+
+**Тип результата LMX:** `@nn_variable_t`.
 
 ```c
 nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
@@ -6004,7 +6422,7 @@ nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
 
 **Результат:** pointer на описание переменной.
 
-**Форма вызова [`rt_output_variable`](../ml.lm2#L2063):**
+**Форма вызова [`rt_output_variable`](../ml.lm2#L2241):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
@@ -6022,7 +6440,7 @@ ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
+| `user_free` | `lmx_nnabla_rt_set_free_user_free_callback` | [in] |
 
 ```c
 void rt_set_free ( void ( * user_free ) ( void * ptr ) )
@@ -6030,9 +6448,9 @@ void rt_set_free ( void ( * user_free ) ( void * ptr ) )
 
 Пользователь устанавливает свободную функцию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rt_set_free`](../ml.lm2#L1888):**
+**Форма вызова [`rt_set_free`](../ml.lm2#L2042):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
@@ -6050,7 +6468,7 @@ ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
+| `user_malloc` | `lmx_nnabla_rt_set_malloc_user_malloc_callback` | [in] |
 
 ```c
 void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6058,9 +6476,9 @@ void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
 
 пользователь установил функцию malloc.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rt_set_malloc`](../ml.lm2#L1872):**
+**Форма вызова [`rt_set_malloc`](../ml.lm2#L2062):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
@@ -6078,7 +6496,7 @@ ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_free` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4` | [in] |
+| `user_free` | `lmx_nnabla_rt_set_variable_free_user_free_callback` | [in] |
 
 ```c
 void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
@@ -6086,9 +6504,9 @@ void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
 
 пользовательская переменная, свободная функция.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rt_set_variable_free`](../ml.lm2#L1894):**
+**Форма вызова [`rt_set_variable_free`](../ml.lm2#L2082):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
@@ -6106,7 +6524,7 @@ ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `user_malloc` | `c.lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94` | [in] |
+| `user_malloc` | `lmx_nnabla_rt_set_variable_malloc_user_malloc_callback` | [in] |
 
 ```c
 void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
@@ -6114,9 +6532,9 @@ void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
 
 Пользователь устанавливает переменную malloc func.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rt_set_variable_malloc`](../ml.lm2#L1878):**
+**Форма вызова [`rt_set_variable_malloc`](../ml.lm2#L2102):**
 
 ```lm2
 ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)

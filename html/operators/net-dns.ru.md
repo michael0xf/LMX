@@ -12,7 +12,7 @@ DNS превращает имя в адрес и возвращает други
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| c-ares | [Справка](../../docs/core_catalog/bindings/network_extra_cares.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L4245) | Асинхронные DNS-запросы и преобразования адресов. |
+| c-ares | [Справка](../../docs/core_catalog/bindings/network_extra_cares.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L5365) | Асинхронные DNS-запросы и преобразования адресов. |
 
 ## Содержание
 
@@ -53,13 +53,13 @@ DNS превращает имя в адрес и возвращает други
 | `buf`, `buflen`, `qbuf`, `qlen` | Mkquery возвращает выделенный пакет и его длину через buf/buflen. Send читает qlen байтов готового пакета qbuf. |
 | `callback`, `arg`, `qid` | Callback получает ответ и переданный arg после завершения запроса. Qid возвращает назначенный идентификатор запроса. |
 
-- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385)
+- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6508)
 
   Добавьте запрос к record DNS. Обычно record содержит только запрос 1. Большинство серверов DNS отклоняют запросы, содержащие более 1 вопросов.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385):**
+  **Форма вызова [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6508):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
@@ -71,13 +71,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8f93739099bd771c).
 
-- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432)
+- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7259)
 
   Получите количество запросов в record DNS.
 
   **Результат:** количество запросов
 
-  **Форма вызова [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432):**
+  **Форма вызова [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7259):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
@@ -105,13 +105,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_53cf74c128c6a1db).
 
-- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150)
+- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
 
   Выполните запрос DNS с callback, содержащим проанализированную record DNS.
 
   **Результат:** Один из status code c-ares.
 
-  **Форма вызова [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150):**
+  **Форма вызова [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235):**
 
   ```lm2
   net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
@@ -133,13 +133,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_1e5f90fa5f6dcce2).
 
-- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087)
+- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6357)
 
   Найдите полное сообщение DNS.
 
   **Результат:** Один из status code c-ares.  Во всех случаях, за исключением ARES_EFORMERR из-за неправильного использования, этот error code также будет отправлен в предоставленный callback.
 
-  **Форма вызова [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087):**
+  **Форма вызова [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6357):**
 
   ```lm2
   net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
@@ -159,13 +159,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_46361b7488313b91).
 
-- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067)
+- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6337)
 
   Отправьте запрос DNS как ares_dns_record_t с callback, содержащим проанализированную record DNS.
 
   **Результат:** Один из status code c-ares.
 
-  **Форма вызова [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067):**
+  **Форма вызова [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6337):**
 
   ```lm2
   net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
@@ -187,13 +187,13 @@ DNS превращает имя в адрес и возвращает други
 | `channel`, `node`, `service`, `addr`, `addrlen`, `family`, `sa`, `salen`, `flags` | Channel выполняет поиск по имени node/name, service или адресу addr/sa. Family выбирает семейство адреса; addrlen/salen — размер адреса в байтах. Flags управляет getnameinfo. |
 | `hints`, `callback`, `arg`, `host` | Hints задаёт требования к результатам getaddrinfo. Callback получает асинхронный результат с arg; gethostbyname_file возвращает host непосредственно через указатель. |
 
-- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644)
+- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6835)
 
   Получите данные о запросе по предоставленному index.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644):**
+  **Форма вызова [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6835):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
@@ -205,13 +205,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_feb5df27859f4cd1).
 
-- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432)
+- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6541)
 
   Замените название вопроса на новое. Это можно использовать при выполнении поиска с псевдонимами.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432):**
+  **Форма вызова [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6541):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
@@ -223,9 +223,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_7b3036322d12205c).
 
-- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169)
+- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6254)
 
-  **Форма вызова [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169):**
+  **Форма вызова [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6254):**
 
   ```lm2
   net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
@@ -237,9 +237,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_15f3c8db47e42d04).
 
-- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279)
+- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6301)
 
-  **Форма вызова [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279):**
+  **Форма вызова [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6301):**
 
   ```lm2
   net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
@@ -259,9 +259,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8b4dcaf574db13d7).
 
-- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125)
+- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6270)
 
-  **Форма вызова [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125):**
+  **Форма вызова [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6270):**
 
   ```lm2
   net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
@@ -273,9 +273,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_029ba1da4ebb3bdf).
 
-- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248)
+- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6417)
 
-  **Форма вызова [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248):**
+  **Форма вызова [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6417):**
 
   ```lm2
   net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
@@ -293,13 +293,13 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec` — DNS record; `idx` выбирает вопрос в его массиве, `qtype` задаёт новый тип этого вопроса.
 
-- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416)
+- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6525)
 
   Замените type вопроса другим type. Это можно использовать, когда необходимо запросить более одного class адресов (например, A и AAAA).
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416):**
+  **Форма вызова [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6525):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
@@ -329,13 +329,13 @@ DNS превращает имя в адрес и возвращает други
 | `host`, `addrttls`, `naddrttls`, `caa_out`, `mx_out`, `naptr_out`, `soa_out`, `srv_out`, `txt_out`, `uri_out` | Parse_*_reply возвращает разобранный ответ через соответствующий выход. Naddrttls передаёт ёмкость массива addrttls в элементах и возвращает число записанных адресов с TTL. |
 | `qclass`, `str`, `opcode`, `rcode`, `qtype`, `section` | Fromstr читает строку str и записывает enum qclass/qtype. Tostr преобразует переданный class/type/opcode/rcode/section/key в текст. |
 
-- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489)
+- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7334)
 
   Преобразуйте IP-адрес в format PTR для in-addr.arpa или in6.arpa.
 
   **Результат:** string, представляющая PTR, используйте ares_free_string(), чтобы освободить
 
-  **Форма вызова [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489):**
+  **Форма вызова [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7334):**
 
   ```lm2
   net\dns\cares\ares_dns_addr_to_ptr(input_addr)
@@ -347,13 +347,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_95809b6660a7f8f9).
 
-- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321)
+- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6444)
 
   Преобразовать имя class DNS в виде string в ares_dns_class_t.
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321):**
+  **Форма вызова [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6444):**
 
   ```lm2
   net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
@@ -365,13 +365,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_61f2a9a5a248f604).
 
-- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255)
+- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5445)
 
   Строковое представление class DNS
 
   **Результат:** string
 
-  **Форма вызова [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255):**
+  **Форма вызова [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5445):**
 
   ```lm2
   net\dns\cares\ares_dns_class_tostr(input_qclass)
@@ -383,13 +383,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_879a54335204b2d6).
 
-- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267)
+- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5477)
 
   Строковое представление DNS OpCode
 
   **Результат:** string
 
-  **Форма вызова [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267):**
+  **Форма вызова [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5477):**
 
   ```lm2
   net\dns\cares\ares_dns_opcode_tostr(input_opcode)
@@ -401,13 +401,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_98de33338fcca3e0).
 
-- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928)
+- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L6051)
 
   Разберите полное сообщение DNS.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928):**
+  **Форма вызова [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L6051):**
 
   ```lm2
   net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
@@ -419,13 +419,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_9b15b418c478e2b5).
 
-- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873)
+- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5996)
 
   Преобразуйте любой действительный IP-адрес (ipv4 или ipv6) в структуру ares_addr и верните начальный pointer адреса сетевого byte order и длину адреса (4 или 16).
 
   **Результат:** pointer на начало двоичного адреса или NULL в случае ошибки.
 
-  **Форма вызова [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873):**
+  **Форма вызова [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5996):**
 
   ```lm2
   net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
@@ -437,13 +437,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_96d1bd314071e312).
 
-- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279)
+- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5509)
 
   Преобразование кода ответа DNS в виде string в ares_dns_rcode_t.
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279):**
+  **Форма вызова [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5509):**
 
   ```lm2
   net\dns\cares\ares_dns_rcode_tostr(input_rcode)
@@ -455,13 +455,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_1ad890c4da890955).
 
-- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335)
+- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6458)
 
   Преобразование type record DNS в виде string в ares_dns_rec_type_t.
 
   **Результат:** ARES_TRUE об успехе
 
-  **Форма вызова [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335):**
+  **Форма вызова [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6458):**
 
   ```lm2
   net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
@@ -473,13 +473,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_b3d075c874774e31).
 
-- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291)
+- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5531)
 
   Строковое представление type record DNS
 
   **Результат:** string
 
-  **Форма вызова [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291):**
+  **Форма вызова [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5531):**
 
   ```lm2
   net\dns\cares\ares_dns_rec_type_tostr(input_type)
@@ -491,13 +491,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_49cb5484744d2db5).
 
-- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421)
+- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7248)
 
   Дублируйте полное сообщение DNS. При этом не копируются внутренние элементы (например, возможность уменьшения ttl).
 
   **Результат:** дублированный object record DNS или NULL из-за нехватки memory.
 
-  **Форма вызова [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421):**
+  **Форма вызова [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7248):**
 
   ```lm2
   net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
@@ -509,13 +509,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_e2c34a778b222905).
 
-- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690)
+- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L7091)
 
   Добавьте record ресурса в record DNS.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690):**
+  **Форма вызова [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L7091):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
@@ -527,13 +527,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_78cd562107992c9e).
 
-- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658)
+- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6781)
 
   Получите количество record ресурсов в соответствующем разделе.
 
   **Результат:** количество record ресурсов.
 
-  **Форма вызова [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658):**
+  **Форма вызова [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6781):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
@@ -545,13 +545,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_93fa1976bf4969f0).
 
-- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351)
+- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6474)
 
   Удалить record ресурса на основе раздела и index
 
   **Результат:** ARES_SUCCESS в случае успеха, в противном случае — error code.
 
-  **Форма вызова [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351):**
+  **Форма вызова [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6474):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
@@ -563,13 +563,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_358a6f7ab279bd96).
 
-- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517)
+- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6591)
 
   Добавьте данные значения двоичного array (ABINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение будет добавлено как последний элемент array.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517):**
+  **Форма вызова [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6591):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
@@ -581,13 +581,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_6da5cbfe3dd8e37a).
 
-- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599)
+- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6653)
 
   Удалить данные значения двоичного array (ABINP) для указанной record ресурса и ключа по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение в index будет удалено.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599):**
+  **Форма вызова [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6653):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
@@ -599,13 +599,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_a4e765215250b1c0).
 
-- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482)
+- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6703)
 
   Удалите опцию для RR по идентификатору.
 
   **Результат:** ARES_SUCCESS, если удален, ARES_ENOTFOUND, если не найден.
 
-  **Форма вызова [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482):**
+  **Форма вызова [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6703):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
@@ -617,13 +617,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_777c43a0f5fc5d04).
 
-- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303)
+- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5563)
 
   Получите datatype, связанный с ключом record ресурса.
 
   **Результат:** datatype
 
-  **Форма вызова [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303):**
+  **Форма вызова [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5563):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_datatype(input_key)
@@ -635,13 +635,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_f99422192939846c).
 
-- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314)
+- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5574)
 
   Получите type record ресурса DNS, связанный с ключом record ресурса.
 
   **Результат:** DNS type record ресурса
 
-  **Форма вызова [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314):**
+  **Форма вызова [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5574):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
@@ -653,13 +653,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_e0cb70d9a0b6cc87).
 
-- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325)
+- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5585)
 
   Строковое представление parameter record ресурса DNS
 
   **Результат:** string
 
-  **Форма вызова [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325):**
+  **Форма вызова [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5585):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_tostr(input_key)
@@ -671,13 +671,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c128aed7d890fa57).
 
-- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337)
+- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5617)
 
   Строковое представление раздела record ресурса DNS
 
   **Результат:** string
 
-  **Форма вызова [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337):**
+  **Форма вызова [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5617):**
 
   ```lm2
   net\dns\cares\ares_dns_section_tostr(input_section)
@@ -689,13 +689,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_a83a786e726ddfe5).
 
-- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623)
+- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6814)
 
   Напишите полное сообщение DNS.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623):**
+  **Форма вызова [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6814):**
 
   ```lm2
   net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
@@ -814,13 +814,13 @@ DNS превращает имя в адрес и возвращает други
 | `dnsrec`, `dns_rr`, `rr`, `sect`, `idx`, `key`, `opt`, `type` | Dnsrec хранит сообщение, dns_rr/rr — отдельную запись. Sect/idx выбирает запись, key — поле; opt либо idx выбирает опцию поля. Type задаёт тип записи для запроса списка ключей. |
 | `len`, `val`, `val_len`, `cnt` | Len/val_len получает размер двоичного значения в байтах; val возвращает указатель на данные опции. Cnt получает число ключей, возвращённых get_keys. Данные getter принадлежат записи. |
 
-- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564)
+- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5965)
 
   Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть наилучшее соответствие datatype для интерпретации record parameter.
 
   **Результат:** datatype
 
-  **Форма вызова [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564):**
+  **Форма вызова [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5965):**
 
   ```lm2
   net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
@@ -832,13 +832,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_5e31b73e9347383e).
 
-- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578)
+- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5979)
 
   Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть имя, если опция известна.
 
   **Результат:** имя или NULL, если неизвестно.
 
-  **Форма вызова [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578):**
+  **Форма вызова [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5979):**
 
   ```lm2
   net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
@@ -850,13 +850,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_540c65abe4f2515c).
 
-- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403)
+- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7270)
 
   Получите flag record DNS.
 
   **Результат:** Один или несколько \ares_dns_flags_t
 
-  **Форма вызова [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403):**
+  **Форма вызова [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7270):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
@@ -868,13 +868,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_2d64466ec580d39c).
 
-- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410)
+- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7277)
 
   Получите запрос DNS ID
 
   **Результат:** DNS идентификатор запроса
 
-  **Форма вызова [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410):**
+  **Форма вызова [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7277):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_id(input_dnsrec)
@@ -886,13 +886,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_fbe2e96ca80ea351).
 
-- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381)
+- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7226)
 
   Получить OpCode record DNS.
 
   **Результат:** код операции
 
-  **Форма вызова [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381):**
+  **Форма вызова [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7226):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
@@ -904,13 +904,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_25afe6be428f43fe).
 
-- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392)
+- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7237)
 
   Получить RCode record DNS
 
   **Результат:** rcode
 
-  **Форма вызова [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392):**
+  **Форма вызова [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7237):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
@@ -922,13 +922,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_11b9d00c9dbfb9d6).
 
-- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366)
+- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6489)
 
   Получите доступную для record record ресурса на основе раздела и index.
 
   **Результат:** NULL при неправильном использовании, в противном случае — записываемый pointer на record ресурса.
 
-  **Форма вызова [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366):**
+  **Форма вызова [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6489):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
@@ -940,13 +940,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_7945c9ae1a81faf1).
 
-- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674)
+- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6797)
 
   Получите недоступную для record record ресурса на основе раздела и index.
 
   **Результат:** NULL при неправильном использовании, в противном случае константный pointer на record ресурса.
 
-  **Форма вызова [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674):**
+  **Форма вызова [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6797):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
@@ -958,13 +958,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c2cd2732de18ff7f).
 
-- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856)
+- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6996)
 
   Получите pointer на данные двоичного array по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Если ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину. Если вы хотите объединить все элементы array, вместо этого можно использовать ares_dns_rr_get_bin().
 
   **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-  **Форма вызова [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856):**
+  **Форма вызова [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6996):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
@@ -976,13 +976,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8fbd989b9fbc671a).
 
-- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794)
+- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6890)
 
   Получите счетчик array сохраненных двоичных значений. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP.
 
   **Результат:** количество значений
 
-  **Форма вызова [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794):**
+  **Форма вызова [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6890):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
@@ -994,13 +994,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8a052f9607f2f9ec).
 
-- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754)
+- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6876)
 
   Получите pointer на адрес ipv4. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
   **Результат:** pointer на адрес ipv4 или NULL в случае ошибки
 
-  **Форма вызова [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754):**
+  **Форма вызова [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6876):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
@@ -1012,13 +1012,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_2204be01d024ac10).
 
-- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741)
+- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6863)
 
   Получите pointer на адрес ipv6. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
   **Результат:** pointer на адрес ipv6 или NULL в случае ошибки
 
-  **Форма вызова [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741):**
+  **Форма вызова [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6863):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
@@ -1030,13 +1030,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_d0a7c50d45265781).
 
-- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713)
+- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6955)
 
   Получите pointer на двоичные данные. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP,  или ARES_DATATYPE_ABINP. Если BINP или ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину.
 
   **Результат:** двоичные данные pointer или NULL в случае ошибки
 
-  **Форма вызова [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713):**
+  **Форма вызова [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6955):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
@@ -1048,13 +1048,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c8514c8a7bc40dc7).
 
-- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444)
+- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7289)
 
   Получить class record ресурса
 
   **Результат:** class
 
-  **Форма вызова [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444):**
+  **Форма вызова [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7289):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_class(input_rr)
@@ -1066,13 +1066,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_1a51fa52f61f403b).
 
-- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549)
+- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5950)
 
   Получите список ключей record ресурсов, которые можно установить или получить для type record ресурса.
 
   **Результат:** array ключей, связанных с record ресурса
 
-  **Форма вызова [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549):**
+  **Форма вызова [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5950):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
@@ -1084,13 +1084,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_85f538d133a7931c).
 
-- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466)
+- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7311)
 
   Получить имя/имя хоста record ресурса
 
   **Результат:** Имя
 
-  **Форма вызова [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466):**
+  **Форма вызова [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7311):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_name(input_rr)
@@ -1102,13 +1102,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_4868370ad7e232c1).
 
-- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836)
+- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6976)
 
   Получите опцию RR по index.
 
   **Результат:** Ключ/идентификатор опции в случае успеха, 65535 в случае неправильного использования.
 
-  **Форма вызова [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836):**
+  **Форма вызова [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6976):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
@@ -1120,13 +1120,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_f9aed0058419a873).
 
-- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695)
+- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L7017)
 
   Получите опцию для RR по ключу/идентификатору опции.
 
   **Результат:** ARES_TRUE при успехе, ARES_FALSE при неправильном использовании.
 
-  **Форма вызова [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695):**
+  **Форма вызова [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L7017):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1138,13 +1138,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_68caaf0ae8f9f305).
 
-- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802)
+- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6898)
 
   Получите количество опций, сохраненных для RR.
 
   **Результат:** count или 0, если нет.
 
-  **Форма вызова [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802):**
+  **Форма вызова [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6898):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
@@ -1156,13 +1156,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_70f991f790b56231).
 
-- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728)
+- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6850)
 
   Получить pointer на string. Может использоваться только с ключами с datatype ARES_DATATYPE_STR и ARES_DATATYPE_NAME.
 
   **Результат:** string pointer или NULL в случае ошибки
 
-  **Форма вызова [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728):**
+  **Форма вызова [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6850):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
@@ -1174,13 +1174,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_a4adb4b74aeb9a31).
 
-- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477)
+- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7322)
 
   Получите record ресурса TTL.
 
   **Результат:** TTL
 
-  **Форма вызова [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477):**
+  **Форма вызова [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7322):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_ttl(input_rr)
@@ -1192,13 +1192,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_4226932c0c050588).
 
-- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455)
+- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7300)
 
   Получить type record ресурса
 
   **Результат:** type
 
-  **Форма вызова [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455):**
+  **Форма вызова [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7300):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_type(input_rr)
@@ -1210,13 +1210,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_f70f85b99395bb80).
 
-- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780)
+- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6937)
 
   Получите 16-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
   **Результат:** 16-битное integer без знака
 
-  **Форма вызова [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780):**
+  **Форма вызова [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6937):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
@@ -1228,13 +1228,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_68cb4a1d8764fbf1).
 
-- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815)
+- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6924)
 
   Получить 32-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
   **Результат:** 32-битное integer без знака
 
-  **Форма вызова [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815):**
+  **Форма вызова [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6924):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
@@ -1246,13 +1246,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_93ce5fc85bf98ea8).
 
-- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767)
+- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6911)
 
   Получить 8-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
   **Результат:** 8-битное integer без знака
 
-  **Форма вызова [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767):**
+  **Форма вызова [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6911):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
@@ -1270,13 +1270,13 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec`, `id`, `flags`, `opcode`, `rcode` — Dnsrec получает новое DNS-сообщение. Id, flags, opcode и rcode задают его заголовок: идентификатор, флаги, вид операции и код ответа.
 
-- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665)
+- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L7066)
 
   Создайте новый object record DNS.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665):**
+  **Форма вызова [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L7066):**
 
   ```lm2
   net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
@@ -1294,11 +1294,11 @@ DNS превращает имя в адрес и возвращает други
 
 `dnsrec` — DNS record, который destroy освобождает вместе с принадлежащими ему данными.
 
-- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791)
+- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7192)
 
   Уничтожить object record DNS.
 
-  **Форма вызова [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791):**
+  **Форма вызова [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7192):**
 
   ```lm2
   net\dns\cares\ares_dns_record_destroy(input_dnsrec)
@@ -1319,13 +1319,13 @@ DNS превращает имя в адрес и возвращает други
 | `dnsrec`, `id`, `dns_rr`, `key`, `opt` | Set_id меняет идентификатор сообщения dnsrec. Остальные setters выбирают поле key записи dns_rr; set_opt дополнительно выбирает ID опции opt. |
 | `addr`, `val`, `len`, `val_len` | Addr/val — новое значение поля: адрес, строка, число либо двоичные данные. Len/val_len задаёт длину двоичных данных в байтах. |
 
-- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399)
+- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6555)
 
   Перезаписать идентификатор запроса DNS.
 
   **Результат:** ARES_TRUE в случае успеха, ARES_FALSE в случае ошибки использования.
 
-  **Форма вызова [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399):**
+  **Форма вызова [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6555):**
 
   ```lm2
   net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
@@ -1337,13 +1337,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_94a9d522015c7d62).
 
-- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466)
+- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6636)
 
   Установите datatype адреса ipv4 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466):**
+  **Форма вызова [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6636):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
@@ -1355,13 +1355,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_ea14c86843b97f38).
 
-- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565)
+- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6619)
 
   Установите datatype адреса ipv6 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565):**
+  **Форма вызова [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6619):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
@@ -1373,13 +1373,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_e8a43ab044c688a9).
 
-- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528)
+- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6602)
 
   Установите двоичные данные (BIN или BINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN или ARES_DATATYPE_BINP.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528):**
+  **Форма вызова [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6602):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
@@ -1391,13 +1391,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_6ff1a0624ffafe35).
 
-- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548)
+- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6739)
 
   Установите опцию для RR.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548):**
+  **Форма вызова [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6739):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1409,13 +1409,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_2f32d2f215d6b02f).
 
-- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582)
+- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6572)
 
   Установите строковые данные для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_STR или ARES_DATATYPE_NAME.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582):**
+  **Форма вызова [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6572):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
@@ -1427,13 +1427,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8c8b5e2d0478c77e).
 
-- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498)
+- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6719)
 
   Установите 16-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498):**
+  **Форма вызова [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6719):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
@@ -1445,13 +1445,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_f1f3015036ab5d79).
 
-- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616)
+- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6687)
 
   Установите 32-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616):**
+  **Форма вызова [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6687):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
@@ -1463,13 +1463,13 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_1d710394ee00f7a6).
 
-- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449)
+- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6670)
 
   Установите 8-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
   **Результат:** ARES_SUCCESS об успехе
 
-  **Форма вызова [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449):**
+  **Форма вызова [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6670):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
@@ -1492,9 +1492,9 @@ DNS превращает имя в адрес и возвращает други
 | `af`, `src`, `dst`, `size` | Ntop читает двоичный src и пишет текст в dst ёмкостью size байтов. Pton читает текст src и пишет двоичный dst; af выбирает IPv4/IPv6. |
 | `host`, `ai` | Объект hostent или addrinfo, освобождаемый соответствующей функцией. |
 
-- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909)
+- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L6014)
 
-  **Форма вызова [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909):**
+  **Форма вызова [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L6014):**
 
   ```lm2
   net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
@@ -1506,9 +1506,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_cdc4f4f22f9795a8).
 
-- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891)
+- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L6032)
 
-  **Форма вызова [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891):**
+  **Форма вызова [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L6032):**
 
   ```lm2
   net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
@@ -1520,9 +1520,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c486dcf8191f6586).
 
-- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516)
+- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7371)
 
-  **Форма вызова [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516):**
+  **Форма вызова [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7371):**
 
   ```lm2
   net\dns\cares\ares_free_hostent(input_host)
@@ -1534,9 +1534,9 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_68fdf2dc52c98222).
 
-- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498)
+- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7353)
 
-  **Форма вызова [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498):**
+  **Форма вызова [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7353):**
 
   ```lm2
   net\dns\cares\ares_freeaddrinfo(input_ai)
@@ -1548,7 +1548,7 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_5f018e78b7c0d450).
 
-- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965)
+- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L6104)
 
   char * inet_ntop(af, src, dst, size) преобразует адрес сетевого format в format представления.
 
@@ -1556,7 +1556,7 @@ DNS превращает имя в адрес и возвращает други
   автор:
   Пол Викси, 1996.
 
-  **Форма вызова [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965):**
+  **Форма вызова [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L6104):**
 
   ```lm2
   net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
@@ -1568,14 +1568,14 @@ DNS превращает имя в адрес и возвращает други
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_2a1d5121729b5dcd).
 
-- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947)
+- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L6086)
 
   int inet_pton(af, src, dst) преобразует адрес (не сеть) из представления в сетевой format, например POSIX inet_pton(). Длина префикса "/bits" обозначает префикс, а не адрес (RFC 4291 раздел 2.3 по сравнению с текстовыми формами адреса из раздела 2.2), и отклоняется; В случае успеха dst всегда записывается полностью (4 byte для AF_INET, 16 byte для AF_INET6). Для сети с длиной префикса используйте ares_inet_net_pton().
 
   **Результат:** 1 в случае успеха, 0, если src не является допустимым адресом для af (как это делает POSIX
   inet_pton()  для любого неразбираемого ввода), или -1 с errno, установленным в EAFNOSUPPORT, если af не поддерживается.
 
-  **Форма вызова [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947):**
+  **Форма вызова [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L6086):**
 
   ```lm2
   net\dns\cares\ares_inet_pton(input_af input_src input_dst)
@@ -1598,7 +1598,7 @@ DNS превращает имя в адрес и возвращает други
 Examples:
     usage:
         int: af
-        c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: src
+        const_char_ptr: src
         @: dst
         return: int
         run:
@@ -1628,7 +1628,7 @@ Examples:
 | Observe the third network-order output byte. | `0` |
 | Observe the fourth network-order output byte. | `1` |
 
-[Пример LMX](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L62) · [Проверка LMX](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L101)
+[Пример LMX](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L63) · [Проверка LMX](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L102)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1648,11 +1648,11 @@ Resolver хранит серверы, параметры и активные з�
 | `timeout_ms`, `maxtv`, `tv` | Queue_wait_empty ждёт не дольше timeout_ms миллисекунд. Timeout сравнивает ближайший срок resolver с maxtv и при необходимости записывает выбранное ожидание в tv. |
 | `options`, `optmask`, `code` | Save_options записывает настройки в options и их маску в optmask. Code задаёт код для strerror. |
 
-- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771)
+- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7172)
 
   ares_cancel() отменяет все текущие запросы/решения, которые могут происходить на данном канале. Он не убивает канал, используйте для этого ares_destroy().
 
-  **Форма вызова [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771):**
+  **Форма вызова [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7172):**
 
   ```lm2
   net\dns\cares\ares_cancel(input_channel)
@@ -1664,11 +1664,11 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_83856ee6421bfdc5).
 
-- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629)
+- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L7030)
 
   ares_dup() дублирует handle канала со всеми его параметрами и возвращает новый handle канала.
 
-  **Форма вызова [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629):**
+  **Форма вызова [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L7030):**
 
   ```lm2
   net\dns\cares\ares_dup(input_dest input_src)
@@ -1698,9 +1698,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_86dbe5150ff40109).
 
-- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046)
+- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6169)
 
-  **Форма вызова [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046):**
+  **Форма вызова [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6169):**
 
   ```lm2
   net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
@@ -1712,13 +1712,13 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_3a37d80311d6830f).
 
-- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109)
+- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6379)
 
   Обработка событий для нескольких file descriptor на основе mask событий, связанной с каждым file descriptor. Рекомендуется вызывать ares_process_fd() несколько раз, поскольку это приведет к срабатыванию дополнительной логики, такой как обработка timeout при каждом вызове.
 
   **Результат:** ARES_ENOMEM при нехватке memory, ARES_EFORMERR при неправильном использовании, в противном случае ARES_SUCCESS
 
-  **Форма вызова [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109):**
+  **Форма вызова [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6379):**
 
   ```lm2
   net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
@@ -1730,9 +1730,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_b34497ee63110d14).
 
-- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781)
+- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7182)
 
-  **Форма вызова [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781):**
+  **Форма вызова [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7182):**
 
   ```lm2
   net\dns\cares\ares_process_pending_write(input_channel)
@@ -1744,13 +1744,13 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_43e22a64386cf964).
 
-- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369)
+- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7214)
 
   Получите общее количество активных запросов, ожидающих ответов от серверов. Некоторые запросы c-ares могут порождать несколько запросов, например ares_getaddrinfo() при использовании AF_UNSPEC, что будет отражено в этом числе.
 
   **Результат:** Количество активных запросов к серверам
 
-  **Форма вызова [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369):**
+  **Форма вызова [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7214):**
 
   ```lm2
   net\dns\cares\ares_queue_active_queries(input_channel)
@@ -1762,13 +1762,13 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_699c3c3096d1aba2).
 
-- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294)
+- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6316)
 
   Блокировать до тех пор, пока не будет получено уведомление о том, что в queue больше нет запросов или пока не истечет указанное timeout.
 
   **Результат:** ARES_ENOTIMP, если не реализована поддержка потоков, ARES_ETIMEOUT, если истекает запрошенный timeout, ARES_SUCCESS, когда queue пуста.
 
-  **Форма вызова [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294):**
+  **Форма вызова [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6316):**
 
   ```lm2
   net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
@@ -1780,9 +1780,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_71af72266a23225e).
 
-- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592)
+- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6753)
 
-  **Форма вызова [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592):**
+  **Форма вызова [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6753):**
 
   ```lm2
   net\dns\cares\ares_save_options(input_channel input_options input_optmask)
@@ -1794,9 +1794,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_7ebe9fafc20a6270).
 
-- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526)
+- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5907)
 
-  **Форма вызова [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526):**
+  **Форма вызова [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5907):**
 
   ```lm2
   net\dns\cares\ares_strerror(input_code)
@@ -1808,13 +1808,13 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_62a605ecb60b1bde).
 
-- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701)
+- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L7102)
 
   Была ли библиотека c-ares построена с потокобезопасностью.
 
   **Результат:** ARES_TRUE, если он создан с потокобезопасностью, ARES_FALSE, если нет.
 
-  **Форма вызова [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701):**
+  **Форма вызова [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L7102):**
 
   ```lm2
   net\dns\cares\ares_threadsafety()
@@ -1826,9 +1826,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_a168d376a044b0de).
 
-- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606)
+- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6767)
 
-  **Форма вызова [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606):**
+  **Форма вызова [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6767):**
 
   ```lm2
   net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
@@ -1846,9 +1846,9 @@ Resolver хранит серверы, параметры и активные з�
 
 `channel`, `options`, `dataptr`, `str` — Destroy освобождает channel, destroy_options — сохранённые options. Free_data/free_string освобождает результат c-ares соответствующего вида через dataptr/str. Library_cleanup аргументов не принимает.
 
-- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776)
+- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7177)
 
-  **Форма вызова [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776):**
+  **Форма вызова [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7177):**
 
   ```lm2
   net\dns\cares\ares_destroy(input_channel)
@@ -1860,9 +1860,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_792ff55d21c6ae27).
 
-- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507)
+- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7362)
 
-  **Форма вызова [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507):**
+  **Форма вызова [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7362):**
 
   ```lm2
   net\dns\cares\ares_destroy_options(input_options)
@@ -1874,11 +1874,11 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_091731932eef1916).
 
-- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734)
+- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7135)
 
   * ares_free_data() — внешняя function API. * * Эта function должна использоваться приложением для освобождения memory данных, * которая была выделена внутри некоторой function c-ares и для которой pointer * уже был возвращен вызывающему приложению. Список * function c-ares, возвращающих pointer, которые необходимо освободить с помощью этой * function: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
-  **Форма вызова [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734):**
+  **Форма вызова [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7135):**
 
   ```lm2
   net\dns\cares\ares_free_data(input_dataptr)
@@ -1890,9 +1890,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_b1064b31d55f5f3a).
 
-- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742)
+- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7143)
 
-  **Форма вызова [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742):**
+  **Форма вызова [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7143):**
 
   ```lm2
   net\dns\cares\ares_free_string(input_str)
@@ -1904,9 +1904,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c49114d93684ea26).
 
-- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721)
+- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7122)
 
-  **Форма вызова [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721):**
+  **Форма вызова [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7122):**
 
   ```lm2
   net\dns\cares\ares_library_cleanup()
@@ -1935,9 +1935,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_3a76d772a579a006).
 
-- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357)
+- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7202)
 
-  **Форма вызова [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357):**
+  **Форма вызова [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7202):**
 
   ```lm2
   net\dns\cares\ares_get_servers_csv(input_channel)
@@ -1965,9 +1965,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_288ca4cd988aecea).
 
-- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801)
+- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7344)
 
-  **Форма вызова [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801):**
+  **Форма вызова [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L7344):**
 
   ```lm2
   net\dns\cares\ares_version(input_version)
@@ -1998,9 +1998,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_59e2ba490163eff2).
 
-- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643)
+- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L7044)
 
-  **Форма вызова [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643):**
+  **Форма вызова [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L7044):**
 
   ```lm2
   net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
@@ -2012,9 +2012,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_991c18a082ed5e40).
 
-- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709)
+- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L7110)
 
-  **Форма вызова [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709):**
+  **Форма вызова [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L7110):**
 
   ```lm2
   net\dns\cares\ares_library_android_initialized()
@@ -2026,9 +2026,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_e8addecd50cc7713).
 
-- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535)
+- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5916)
 
-  **Форма вызова [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535):**
+  **Форма вызова [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5916):**
 
   ```lm2
   net\dns\cares\ares_library_init(input_flags)
@@ -2040,9 +2040,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_3a55036aae11e3df).
 
-- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347)
+- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936)
 
-  **Форма вызова [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347):**
+  **Форма вызова [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936):**
 
   ```lm2
   net\dns\cares\ares_library_init_android(input_connectivity_manager)
@@ -2054,9 +2054,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_6baf33201308c6cb).
 
-- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751)
+- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7152)
 
-  **Форма вызова [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751):**
+  **Форма вызова [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7152):**
 
   ```lm2
   net\dns\cares\ares_library_init_jvm(input_jvm)
@@ -2068,9 +2068,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_698a5eec775b2fb5).
 
-- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981)
+- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L6067)
 
-  **Форма вызова [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981):**
+  **Форма вызова [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L6067):**
 
   ```lm2
   net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
@@ -2082,9 +2082,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_fc92568cc42f1100).
 
-- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714)
+- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L7115)
 
-  **Форма вызова [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714):**
+  **Форма вызова [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L7115):**
 
   ```lm2
   net\dns\cares\ares_library_initialized()
@@ -2096,9 +2096,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_cd8b686efdaccac9).
 
-- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761)
+- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7162)
 
-  **Форма вызова [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761):**
+  **Форма вызова [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7162):**
 
   ```lm2
   net\dns\cares\ares_reinit(input_channel)
@@ -2120,11 +2120,11 @@ Resolver хранит серверы, параметры и активные з�
 | `servers`, `sortstr` | Servers задаёт DNS-серверы списком адресов либо CSV-строкой. Sortstr описывает порядок сортировки полученных адресов по сетям. |
 | `callback`, `user_data`, `funcs` | Callback с user_data обрабатывает создание/настройку сокетов, изменение состояния сервера либо ожидание записи — по выбранному setter. Funcs задаёт набор функций сокетов с тем же user_data. |
 
-- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181)
+- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6181)
 
   local_dev_name должен заканчиваться нулем.
 
-  **Форма вызова [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181):**
+  **Форма вызова [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6181):**
 
   ```lm2
   net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
@@ -2136,11 +2136,11 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_14f8ddbc0fe0c1be).
 
-- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307)
+- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6430)
 
   Следующие 3 настраивают локальную binding для исходящего соединения socket. Используйте их для указания источника IP и/или сетевого устройства в многосетевых системах.
 
-  **Форма вызова [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307):**
+  **Форма вызова [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6430):**
 
   ```lm2
   net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
@@ -2152,11 +2152,11 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_c5996966a624fd1e).
 
-- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260)
+- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6282)
 
   local_ip6 должен иметь длину 16 byte.
 
-  **Форма вызова [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260):**
+  **Форма вызова [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6282):**
 
   ```lm2
   net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
@@ -2168,9 +2168,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_5a81d39361521666).
 
-- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994)
+- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L6117)
 
-  **Форма вызова [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994):**
+  **Форма вызова [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L6117):**
 
   ```lm2
   net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
@@ -2182,9 +2182,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_95ed920f8fd47384).
 
-- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007)
+- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6130)
 
-  **Форма вызова [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007):**
+  **Форма вызова [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6130):**
 
   ```lm2
   net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
@@ -2204,11 +2204,11 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_b1ad1ac624ed6bd5).
 
-- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193)
+- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6193)
 
   format входящей string: хост[:порт][,хост[:порт]]...
 
-  **Форма вызова [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193):**
+  **Форма вызова [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6193):**
 
   ```lm2
   net\dns\cares\ares_set_servers_csv(input_channel input_servers)
@@ -2228,9 +2228,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_9e7d233b6a4276af).
 
-- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199)
+- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6199)
 
-  **Форма вызова [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199):**
+  **Форма вызова [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6199):**
 
   ```lm2
   net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
@@ -2242,9 +2242,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_25b6328d8178cc30).
 
-- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033)
+- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6156)
 
-  **Форма вызова [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033):**
+  **Форма вызова [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6156):**
 
   ```lm2
   net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
@@ -2256,9 +2256,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8fdfc5ebc0e98255).
 
-- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020)
+- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6143)
 
-  **Форма вызова [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020):**
+  **Форма вызова [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6143):**
 
   ```lm2
   net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
@@ -2278,13 +2278,13 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_6d43c933f0fe6dc6).
 
-- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229)
+- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6398)
 
   Переопределите собственные function socket для OS с помощью предоставленного набора. Можно указать дополнительный преобразователь пользовательских данных, который будет передаваться в каждый зарегистрированный callback. Заменяет ares_set_socket_functions().
 
   **Результат:** ARES_SUCCESS в случае успеха или другой error code, например ARES_EFORMERR, в случае неправильного использования.
 
-  **Форма вызова [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229):**
+  **Форма вызова [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6398):**
 
   ```lm2
   net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
@@ -2296,9 +2296,9 @@ Resolver хранит серверы, параметры и активные з�
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_cares.ru.md#method-capi_8ed3763acd42b9f5).
 
-- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210)
+- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6210)
 
-  **Форма вызова [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210):**
+  **Форма вызова [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6210):**
 
   ```lm2
   net\dns\cares\ares_set_sortlist(input_channel input_sortstr)

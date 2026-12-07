@@ -4,6 +4,7 @@ C99Help_xlsxio_expat:
     []char: component "xlsxio:expat"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/xlsxio_expat.lmx"
     []char: methodGuide "help/xlsxio_expat.md#method-capi_34b7ef32abb4b031"
     Brief:
@@ -13,8 +14,8 @@ C99Help_xlsxio_expat:
         []char: nativeSymbol "XML_GetCurrentLineNumber64"
         []char: cDeclaration "XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )"
         []char: nativeResult "uint64_t"
-        []char: resultModel "c.uint64_t"
-        []char: adapterResult "c.uint64_t"
+        []char: resultModel "uint64_t"
+        []char: adapterResult "uint64_t"
         []char: version "2.11.0"
         []char: license "MIT (library); upstream-declared KDE BSD buildsystem license for CMake files"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -42,8 +43,8 @@ C99Help_xlsxio_expat:
     ---
     Examples:
         usage:
-            c.XML_Parser: parser
-            return: c.uint64_t
+            document\markup\expat\XML_Parser: parser
+            return: uint64_t
             run:
                 return: document\markup\XML_GetCurrentLineNumber64(parser)
     ---
@@ -55,11 +56,11 @@ C99Help_xlsxio_expat:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Parse a three-line XML document and read the final one-based line number."
         behavior:
-            c.XML_Parser: parser
+            document\markup\expat\XML_Parser: parser
             return: int
             check:
-                c.XML_Parser: input00_00 parser
-                c.uint64_t: actual00 C99Help_xlsxio_expat\Examples\usage\run(input00_00)
+                document\markup\expat\XML_Parser: input00_00 parser
+                uint64_t: actual00 C99Help_xlsxio_expat\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

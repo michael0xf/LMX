@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24451) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L26473) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 ## Операции по назначению
 
@@ -40,13 +40,13 @@
 | `data` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `parser`, `data`, `params`, `len`, `source`, `length`, `fragment`, `pause` | Парсер и порция входного текста с длиной в байтах; params/enc задают настройки и кодировку, fragment выбирает создание фрагмента документа. |
 
-- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261)
+- [`document\dom\dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L34430)
 
   Создайте instance parser Hubbub для фрагмента документа.
 
   **Результат:** error code
 
-  **Форма вызова [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33261):**
+  **Форма вызова [`dom_hubbub_fragment_parser_create`](../../docs/core_catalog/bindings/document.lm2#L34430):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
@@ -58,13 +58,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c8fe2ca89d9eb33).
 
-- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699)
+- [`document\dom\dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L36654)
 
   Сообщите parser, что поток данных пуст.
 
   **Результат:** DOM_HUBBUB_OK в случае успеха, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on сбой базового parser DOMHUBBUB_UNKNOWN | <lwc_error>        on сбой libwapcaplet
 
-  **Форма вызова [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33699):**
+  **Форма вызова [`dom_hubbub_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L36654):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_completed(input_parser)
@@ -76,13 +76,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ab9d6a0f807683ea).
 
-- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277)
+- [`document\dom\dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L34446)
 
   Создайте instance parser Hubbub
 
   **Результат:** error code
 
-  **Форма вызова [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L33277):**
+  **Форма вызова [`dom_hubbub_parser_create`](../../docs/core_catalog/bindings/document.lm2#L34446):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_document)
@@ -94,11 +94,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_22dd82d4acca2ccb).
 
-- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708)
+- [`document\dom\dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L36663)
 
   Уничтожить instance parser Hubbub
 
-  **Форма вызова [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33708):**
+  **Форма вызова [`dom_hubbub_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L36663):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
@@ -110,13 +110,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0df3eae5fc69d9d3).
 
-- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291)
+- [`document\dom\dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L34460)
 
   Получить кодировку документа
 
   **Результат:** имя кодировки
 
-  **Форма вызова [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L33291):**
+  **Форма вызова [`dom_hubbub_parser_get_encoding`](../../docs/core_catalog/bindings/document.lm2#L34460):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
@@ -128,11 +128,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bf9fbe7b242b8392).
 
-- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243)
+- [`document\dom\dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L34398)
 
   вставить данные в stream анализа, но не анализировать его
 
-  **Форма вызова [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L33243):**
+  **Форма вызова [`dom_hubbub_parser_insert_chunk`](../../docs/core_catalog/bindings/document.lm2#L34398):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input_length)
@@ -144,13 +144,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c371a6fadd00e001).
 
-- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229)
+- [`document\dom\dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L34384)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33229):**
+  **Форма вызова [`dom_hubbub_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L34384):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
@@ -162,13 +162,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b50c667beada9fea).
 
-- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213)
+- [`document\dom\dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L34412)
 
   Установите состояние паузы анализа.
 
   **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
-  **Форма вызова [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L33213):**
+  **Форма вызова [`dom_hubbub_parser_pause`](../../docs/core_catalog/bindings/document.lm2#L34412):**
 
   ```lm2
   document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
@@ -180,7 +180,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_20f78fe091e31cbc).
 
-- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793)
+- [`document\dom\dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L36751)
 
   Сообщите parser, что поток данных пуст.
 
@@ -188,7 +188,7 @@
 
   Это заставит все оставшиеся данные пройти через parser.
 
-  **Форма вызова [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L33793):**
+  **Форма вызова [`dom_xml_parser_completed`](../../docs/core_catalog/bindings/document.lm2#L36751):**
 
   ```lm2
   document\dom\libdom\dom_xml_parser_completed(input_parser)
@@ -200,7 +200,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_76fc9df448c63c6b).
 
-- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648)
+- [`document\dom\dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L27402)
 
   Создайте instance parser XML.
 
@@ -208,7 +208,7 @@
 
   int_enc игнорируется, поскольку он сделан из пчел.
 
-  **Форма вызова [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L24648):**
+  **Форма вызова [`dom_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L27402):**
 
   ```lm2
   document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg input_mctx input_document)
@@ -220,11 +220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0540ac296697a9b0).
 
-- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802)
+- [`document\dom\dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L36760)
 
   Уничтожить instance parser XML.
 
-  **Форма вызова [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L33802):**
+  **Форма вызова [`dom_xml_parser_destroy`](../../docs/core_catalog/bindings/document.lm2#L36760):**
 
   ```lm2
   document\dom\libdom\dom_xml_parser_destroy(input_parser)
@@ -236,13 +236,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0b769c88be061e49).
 
-- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468)
+- [`document\dom\dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L34637)
 
   Разобрать фрагмент данных
 
   **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
-  **Форма вызова [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L33468):**
+  **Форма вызова [`dom_xml_parser_parse_chunk`](../../docs/core_catalog/bindings/document.lm2#L34637):**
 
   ```lm2
   document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len)
@@ -264,13 +264,13 @@
 | `a`, `attr` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `value`, `result` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 
-- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455)
+- [`document\dom\dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L27576)
 
   Получите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool.
 
-  **Форма вызова [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L26455):**
+  **Форма вызова [`dom_attr_get_bool`](../../docs/core_catalog/bindings/document.lm2#L27576):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_bool(input_a input_value)
@@ -282,13 +282,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_26eda91c0dfe246a).
 
-- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469)
+- [`document\dom\dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L27590)
 
   Получить integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом.
 
-  **Форма вызова [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L26469):**
+  **Форма вызова [`dom_attr_get_integer`](../../docs/core_catalog/bindings/document.lm2#L27590):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_integer(input_a input_value)
@@ -300,9 +300,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3d8a68f74dfa1983).
 
-- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824)
+- [`document\dom\dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L34679)
 
-  **Форма вызова [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L24824):**
+  **Форма вызова [`dom_attr_get_name`](../../docs/core_catalog/bindings/document.lm2#L34679):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_name(input_attr input_result)
@@ -314,9 +314,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e566f430eee3ffd6).
 
-- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782)
+- [`document\dom\dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L34710)
 
-  **Форма вызова [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L24782):**
+  **Форма вызова [`dom_attr_get_schema_type_info`](../../docs/core_catalog/bindings/document.lm2#L34710):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
@@ -328,13 +328,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95c13a912ab02a0f).
 
-- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411)
+- [`document\dom\dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L27604)
 
   Получить короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом.
 
-  **Форма вызова [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L26411):**
+  **Форма вызова [`dom_attr_get_short`](../../docs/core_catalog/bindings/document.lm2#L27604):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_short(input_a input_value)
@@ -346,9 +346,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c5182171d499ee1).
 
-- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794)
+- [`document\dom\dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L34661)
 
-  **Форма вызова [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L24794):**
+  **Форма вызова [`dom_attr_get_specified`](../../docs/core_catalog/bindings/document.lm2#L34661):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_specified(input_attr input_result)
@@ -360,13 +360,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6862d2f09e1f662a).
 
-- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491)
+- [`document\dom\dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L36446)
 
   Ниже приведены API-интерфейсы нашей реализации.
 
   **Результат:** type
 
-  **Форма вызова [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L33491):**
+  **Форма вызова [`dom_attr_get_type`](../../docs/core_catalog/bindings/document.lm2#L36446):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_type(input_a)
@@ -378,9 +378,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_122ba09db486eb7e).
 
-- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830)
+- [`document\dom\dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L34685)
 
-  **Форма вызова [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L24830):**
+  **Форма вызова [`dom_attr_get_value`](../../docs/core_catalog/bindings/document.lm2#L34685):**
 
   ```lm2
   document\dom\libdom\dom_attr_get_value(input_attr input_result)
@@ -392,9 +392,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_db536aeacf2af203).
 
-- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800)
+- [`document\dom\dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L34667)
 
-  **Форма вызова [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L24800):**
+  **Форма вызова [`dom_attr_is_id`](../../docs/core_catalog/bindings/document.lm2#L34667):**
 
   ```lm2
   document\dom\libdom\dom_attr_is_id(input_attr input_result)
@@ -406,11 +406,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_091c9d78e3d5f3a2).
 
-- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500)
+- [`document\dom\dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L36455)
 
   Сделать узел атрибута доступным только для чтения
 
-  **Форма вызова [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L33500):**
+  **Форма вызова [`dom_attr_mark_readonly`](../../docs/core_catalog/bindings/document.lm2#L36455):**
 
   ```lm2
   document\dom\libdom\dom_attr_mark_readonly(input_a)
@@ -422,13 +422,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1845c03f8e4e9029).
 
-- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397)
+- [`document\dom\dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L27562)
 
   Установите значение bool этого атрибута.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L26397):**
+  **Форма вызова [`dom_attr_set_bool`](../../docs/core_catalog/bindings/document.lm2#L27562):**
 
   ```lm2
   document\dom\libdom\dom_attr_set_bool(input_a input_value)
@@ -440,13 +440,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9769bedb3c881030).
 
-- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441)
+- [`document\dom\dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L27619)
 
   Установите integer значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L26441):**
+  **Форма вызова [`dom_attr_set_integer`](../../docs/core_catalog/bindings/document.lm2#L27619):**
 
   ```lm2
   document\dom\libdom\dom_attr_set_integer(input_a input_value)
@@ -458,13 +458,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_492120e30e7467f5).
 
-- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426)
+- [`document\dom\dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L27634)
 
   Установите короткое значение этого атрибута
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
-  **Форма вызова [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L26426):**
+  **Форма вызова [`dom_attr_set_short`](../../docs/core_catalog/bindings/document.lm2#L27634):**
 
   ```lm2
   document\dom\libdom\dom_attr_set_short(input_a input_value)
@@ -476,9 +476,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_06a654ef9aee50c1).
 
-- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812)
+- [`document\dom\dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L34649)
 
-  **Форма вызова [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L24812):**
+  **Форма вызова [`dom_attr_set_value`](../../docs/core_catalog/bindings/document.lm2#L34649):**
 
   ```lm2
   document\dom\libdom\dom_attr_set_value(input_attr input_value)
@@ -490,13 +490,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c632eba367b2900d).
 
-- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479)
+- [`document\dom\dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L36391)
 
   Дополнительная function очистки namespace, вызываемая клиентом
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L33479):**
+  **Форма вызова [`dom_namespace_finalise`](../../docs/core_catalog/bindings/document.lm2#L36391):**
 
   ```lm2
   document\dom\libdom\dom_namespace_finalise()
@@ -520,13 +520,13 @@
 | `str`, `s1`, `s2`, `source`, `len`, `ptr`, `chr`, `i1` | DOM-строки и диапазоны сравнения/копирования. Операции utf8 и substring используют единицы, заданные конкретным строковым методом; ascii_only ограничивает преобразование регистра ASCII. |
 | `list`, `col`, `index`, `name`, `length` | Коллекция, индекс/имя элемента и место для её длины. Classes с n_classes представляет массив имён классов элемента. |
 
-- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821)
+- [`document\dom\dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28972)
 
   Получите длину этого dom_html_collection
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L27821):**
+  **Форма вызова [`dom_html_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L28972):**
 
   ```lm2
   document\dom\libdom\dom_html_collection_get_length(input_col input_len)
@@ -538,13 +538,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e5ac8d8709e7ed8b).
 
-- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791)
+- [`document\dom\dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28988)
 
   Получить узел с определенным index
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L27791):**
+  **Форма вызова [`dom_html_collection_item`](../../docs/core_catalog/bindings/document.lm2#L28988):**
 
   ```lm2
   document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
@@ -556,13 +556,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8b80a3f693bf0f14).
 
-- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807)
+- [`document\dom\dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28958)
 
   Получить узел в коллекции по имени
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L27807):**
+  **Форма вызова [`dom_html_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L28958):**
 
   ```lm2
   document\dom\libdom\dom_html_collection_named_item(input_col input_name input_node)
@@ -574,11 +574,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5771697c4bcef093).
 
-- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545)
+- [`document\dom\dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L36500)
 
   Запросить ссылку на эту коллекцию
 
-  **Форма вызова [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33545):**
+  **Форма вызова [`dom_html_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L36500):**
 
   ```lm2
   document\dom\libdom\dom_html_collection_ref(input_col)
@@ -590,11 +590,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a7deca7081003c9e).
 
-- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551)
+- [`document\dom\dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L36506)
 
   Выпустите ссылку на эту коллекцию
 
-  **Форма вызова [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33551):**
+  **Форма вызова [`dom_html_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L36506):**
 
   ```lm2
   document\dom\libdom\dom_html_collection_unref(input_col)
@@ -606,13 +606,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_be6f5ab1bcc698e1).
 
-- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394)
+- [`document\dom\dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L34602)
 
   Получите символ UCS-4  по index позиции, index должен быть в [0, длина), а длину можно получить, вызвав dom_string_length.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L33394):**
+  **Форма вызова [`dom_string_at`](../../docs/core_catalog/bindings/document.lm2#L34602):**
 
   ```lm2
   document\dom\libdom\dom_string_at(input_str input_index input_ch)
@@ -624,11 +624,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d1441c5225c1e03f).
 
-- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492)
+- [`document\dom\dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L36434)
 
   Получите длину этого dom_string в byte.
 
-  **Форма вызова [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L24492):**
+  **Форма вызова [`dom_string_byte_length`](../../docs/core_catalog/bindings/document.lm2#L36434):**
 
   ```lm2
   document\dom\libdom\dom_string_byte_length(input_str)
@@ -640,13 +640,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_faf6f2a2f9a6c60e).
 
-- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463)
+- [`document\dom\dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L36405)
 
   Без учета регистра сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L24463):**
+  **Форма вызова [`dom_string_caseless_isequal`](../../docs/core_catalog/bindings/document.lm2#L36405):**
 
   ```lm2
   document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
@@ -658,7 +658,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f84968ec22e590a1).
 
-- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695)
+- [`document\dom\dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L27512)
 
   Сравнение string DOM и lwc_string без учета регистра
 
@@ -666,7 +666,7 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24695):**
+  **Форма вызова [`dom_string_caseless_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L27512):**
 
   ```lm2
   document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
@@ -678,7 +678,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d6c081f872517652).
 
-- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452)
+- [`document\dom\dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L34508)
 
   Объединить две string dom
 
@@ -686,7 +686,7 @@
 
   На возвращенную string будет сделана ссылка. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L33452):**
+  **Форма вызова [`dom_string_concat`](../../docs/core_catalog/bindings/document.lm2#L34508):**
 
   ```lm2
   document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
@@ -698,7 +698,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_af30744b5e0f119f).
 
-- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747)
+- [`document\dom\dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L27453)
 
   Создайте string DOM из string символов.
 
@@ -708,7 +708,7 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L24747):**
+  **Форма вызова [`dom_string_create`](../../docs/core_catalog/bindings/document.lm2#L27453):**
 
   ```lm2
   document\dom\libdom\dom_string_create(input_ptr input_len input_str)
@@ -720,7 +720,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cc2e0c17fd035f7c).
 
-- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758)
+- [`document\dom\dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L27464)
 
   Создайте внутреннюю string DOM из string символов.
 
@@ -730,7 +730,7 @@
 
   Переданная string символов будет скопирована для использования возвращенной string DOM.
 
-  **Форма вызова [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L24758):**
+  **Форма вызова [`dom_string_create_interned`](../../docs/core_catalog/bindings/document.lm2#L27464):**
 
   ```lm2
   document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
@@ -742,13 +742,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cdab38d0e4071443).
 
-- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482)
+- [`document\dom\dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L36424)
 
   Получите необработанные данные символов dom_string.
 
   **Результат:** pointer string C
 
-  **Форма вызова [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L24482):**
+  **Форма вызова [`dom_string_data`](../../docs/core_catalog/bindings/document.lm2#L36424):**
 
   ```lm2
   document\dom\libdom\dom_string_data(input_str)
@@ -760,11 +760,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e3d8eec69efbb889).
 
-- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774)
+- [`document\dom\dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L36732)
 
   Уничтожить string DOM.
 
-  **Форма вызова [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L33774):**
+  **Форма вызова [`dom_string_destroy`](../../docs/core_catalog/bindings/document.lm2#L36732):**
 
   ```lm2
   document\dom\libdom\dom_string_destroy(input_str)
@@ -776,13 +776,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bc4cc39fb54a9833).
 
-- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758)
+- [`document\dom\dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L36716)
 
   Вычислить хеш-значение из string dom
 
   **Результат:** Хэш-значение, связанное со string
 
-  **Форма вызова [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L33758):**
+  **Форма вызова [`dom_string_hash`](../../docs/core_catalog/bindings/document.lm2#L36716):**
 
   ```lm2
   document\dom\libdom\dom_string_hash(input_str)
@@ -794,13 +794,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d7c906152f506317).
 
-- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350)
+- [`document\dom\dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L34577)
 
   Получить index первого вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L33350):**
+  **Форма вызова [`dom_string_index`](../../docs/core_catalog/bindings/document.lm2#L34577):**
 
   ```lm2
   document\dom\libdom\dom_string_index(input_str input_chr)
@@ -812,7 +812,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_07ca2307c14f2321).
 
-- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435)
+- [`document\dom\dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L34528)
 
   Вставьте данные в string dom в заданном месте.
 
@@ -820,7 +820,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L33435):**
+  **Форма вызова [`dom_string_insert`](../../docs/core_catalog/bindings/document.lm2#L34528):**
 
   ```lm2
   document\dom\libdom\dom_string_insert(input_target input_source input_offset input_result)
@@ -832,13 +832,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_113604229fad01e0).
 
-- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336)
+- [`document\dom\dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L34563)
 
   Получить внутреннее представление string dom
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L33336):**
+  **Форма вызова [`dom_string_intern`](../../docs/core_catalog/bindings/document.lm2#L34563):**
 
   ```lm2
   document\dom\libdom\dom_string_intern(input_str input_lwcstr)
@@ -850,13 +850,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_95246c1e7b569256).
 
-- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471)
+- [`document\dom\dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L36413)
 
   Чувствительно к регистру сравнить две string DOM
 
   **Результат:** true, если string совпадают, в противном случае — false
 
-  **Форма вызова [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L24471):**
+  **Форма вызова [`dom_string_isequal`](../../docs/core_catalog/bindings/document.lm2#L36413):**
 
   ```lm2
   document\dom\libdom\dom_string_isequal(input_s1 input_s2)
@@ -868,13 +868,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_456e4765f59dd6fd).
 
-- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765)
+- [`document\dom\dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L36723)
 
   Получить длину в символах string dom
 
   **Результат:** Длина string, в символах
 
-  **Форма вызова [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L33765):**
+  **Форма вызова [`dom_string_length`](../../docs/core_catalog/bindings/document.lm2#L36723):**
 
   ```lm2
   document\dom\libdom\dom_string_length(input_str)
@@ -886,7 +886,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5d0f532024de640c).
 
-- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703)
+- [`document\dom\dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L27520)
 
   Чувствительно к регистру сравнивайте string DOM и lwc_string.
 
@@ -894,7 +894,7 @@
 
   Возвращает false, если любой из них равен NULL.
 
-  **Форма вызова [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L24703):**
+  **Форма вызова [`dom_string_lwc_isequal`](../../docs/core_catalog/bindings/document.lm2#L27520):**
 
   ```lm2
   document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
@@ -906,11 +906,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f696c731d25c8f1e).
 
-- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747)
+- [`document\dom\dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L36705)
 
   Заявить ссылку на string DOM
 
-  **Форма вызова [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L33747):**
+  **Форма вызова [`dom_string_ref`](../../docs/core_catalog/bindings/document.lm2#L36705):**
 
   ```lm2
   document\dom\libdom\dom_string_ref(input_str)
@@ -922,7 +922,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_00e39f5757f8ffa0).
 
-- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415)
+- [`document\dom\dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L34549)
 
   Заменить часть string dom
 
@@ -930,7 +930,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L33415):**
+  **Форма вызова [`dom_string_replace`](../../docs/core_catalog/bindings/document.lm2#L34549):**
 
   ```lm2
   document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_i2 input_result)
@@ -942,13 +942,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e879e4f0e423a822).
 
-- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358)
+- [`document\dom\dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L34585)
 
   Получить index последнего вхождения символа в string dom
 
   **Результат:** index найденного символа или -1, если он не найден.
 
-  **Форма вызова [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L33358):**
+  **Форма вызова [`dom_string_rindex`](../../docs/core_catalog/bindings/document.lm2#L34585):**
 
   ```lm2
   document\dom\libdom\dom_string_rindex(input_str input_chr)
@@ -960,7 +960,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2777e29a91c328b2).
 
-- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377)
+- [`document\dom\dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L34621)
 
   Извлечь подстроку из string dom
 
@@ -968,7 +968,7 @@
 
   У возвращаемой string будет увеличено количество ссылок. Клиент должен разыменовать его, как только закончит с ним.
 
-  **Форма вызова [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L33377):**
+  **Форма вызова [`dom_string_substr`](../../docs/core_catalog/bindings/document.lm2#L34621):**
 
   ```lm2
   document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
@@ -980,13 +980,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_02a86612b8add1fc).
 
-- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307)
+- [`document\dom\dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L34476)
 
   Создать строчную версию данной string
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L33307):**
+  **Форма вызова [`dom_string_tolower`](../../docs/core_catalog/bindings/document.lm2#L34476):**
 
   ```lm2
   document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
@@ -998,13 +998,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0f06760317d0337b).
 
-- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322)
+- [`document\dom\dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L34491)
 
   Создать версию заданной string в верхнем регистре
 
   **Результат:** DOM_NO_ERR об успехе.
 
-  **Форма вызова [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L33322):**
+  **Форма вызова [`dom_string_toupper`](../../docs/core_catalog/bindings/document.lm2#L34491):**
 
   ```lm2
   document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
@@ -1016,11 +1016,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_48bd23621b97dfda).
 
-- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780)
+- [`document\dom\dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L36738)
 
   Освободите ссылку на string DOM.
 
-  **Форма вызова [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L33780):**
+  **Форма вызова [`dom_string_unref`](../../docs/core_catalog/bindings/document.lm2#L36738):**
 
   ```lm2
   document\dom\libdom\dom_string_unref(input_str)
@@ -1032,9 +1032,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa4f38dd0dab1857).
 
-- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327)
+- [`document\dom\dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L36311)
 
-  **Форма вызова [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L26327):**
+  **Форма вызова [`dom_tokenlist_add`](../../docs/core_catalog/bindings/document.lm2#L36311):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_add(input_list input_value)
@@ -1046,9 +1046,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f3345fb6d84dfe3b).
 
-- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315)
+- [`document\dom\dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L36337)
 
-  **Форма вызова [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L26315):**
+  **Форма вызова [`dom_tokenlist_contains`](../../docs/core_catalog/bindings/document.lm2#L36337):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains)
@@ -1060,9 +1060,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3e428d7161f9f2d4).
 
-- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371)
+- [`document\dom\dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L35613)
 
-  **Форма вызова [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L25371):**
+  **Форма вызова [`dom_tokenlist_create`](../../docs/core_catalog/bindings/document.lm2#L35613):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
@@ -1070,13 +1070,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21)
+  Источник: [tokenlist.h:21](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/tokenlist.h#L21) · [element.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/element.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9686a29f5088d874).
 
-- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351)
+- [`document\dom\dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L36349)
 
-  **Форма вызова [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L26351):**
+  **Форма вызова [`dom_tokenlist_get_length`](../../docs/core_catalog/bindings/document.lm2#L36349):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
@@ -1088,9 +1088,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_83bfb8584b05765b).
 
-- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301)
+- [`document\dom\dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L36299)
 
-  **Форма вызова [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L26301):**
+  **Форма вызова [`dom_tokenlist_get_value`](../../docs/core_catalog/bindings/document.lm2#L36299):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
@@ -1102,9 +1102,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b730f70316d7ff2d).
 
-- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568)
+- [`document\dom\dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36838)
 
-  **Форма вызова [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L24568):**
+  **Форма вызова [`dom_tokenlist_ref`](../../docs/core_catalog/bindings/document.lm2#L36838):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_ref(input_list)
@@ -1116,9 +1116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_530eef5206da1e52).
 
-- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333)
+- [`document\dom\dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L36317)
 
-  **Форма вызова [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L26333):**
+  **Форма вызова [`dom_tokenlist_remove`](../../docs/core_catalog/bindings/document.lm2#L36317):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_remove(input_list input_value)
@@ -1130,9 +1130,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ac9ab0a116bb9364).
 
-- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339)
+- [`document\dom\dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L36323)
 
-  **Форма вызова [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L26339):**
+  **Форма вызова [`dom_tokenlist_set_value`](../../docs/core_catalog/bindings/document.lm2#L36323):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
@@ -1144,9 +1144,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d5388a42dd20bc23).
 
-- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573)
+- [`document\dom\dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36843)
 
-  **Форма вызова [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L24573):**
+  **Форма вызова [`dom_tokenlist_unref`](../../docs/core_catalog/bindings/document.lm2#L36843):**
 
   ```lm2
   document\dom\libdom\dom_tokenlist_unref(input_list)
@@ -1168,7 +1168,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libdom_readonly_dom_string_b2e6601607: str
+        @document\dom\libdom\const_dom_string: str
         return: size_t
         run:
             return: document\dom\dom_string_byte_length(str)
@@ -1186,7 +1186,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1201,13 +1201,13 @@ Listener хранит обработчик события. Его регистр
 | `namespace` | Имя, пространство имён, текст или значение свойства. Get-методы записывают полученное свойство через параметр результата; set-методы принимают новое значение. |
 | `listener`, `et`, `type`, `capture`, `event`, `namespace`, `evt`, `handler` | Event target, listener и тип события. Capture выбирает фазу; handler получает событие и pw, success принимает результат dispatch. |
 
-- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589)
+- [`document\dom\dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L27498)
 
   Создать EventListener.
 
   **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
-  **Форма вызова [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L24589):**
+  **Форма вызова [`dom_event_listener_create`](../../docs/core_catalog/bindings/document.lm2#L27498):**
 
   ```lm2
   document\dom\libdom\dom_event_listener_create(input_handler input_pw input_listener)
@@ -1219,11 +1219,11 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_536dc7fd13111ce2).
 
-- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510)
+- [`document\dom\dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L36465)
 
   Заявить новую ссылку на object прослушивателя
 
-  **Форма вызова [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L33510):**
+  **Форма вызова [`dom_event_listener_ref`](../../docs/core_catalog/bindings/document.lm2#L36465):**
 
   ```lm2
   document\dom\libdom\dom_event_listener_ref(input_listener)
@@ -1235,11 +1235,11 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c9fc7253b6267b89).
 
-- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516)
+- [`document\dom\dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L36471)
 
   Освободите ссылку на object прослушивателя
 
-  **Форма вызова [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L33516):**
+  **Форма вызова [`dom_event_listener_unref`](../../docs/core_catalog/bindings/document.lm2#L36471):**
 
   ```lm2
   document\dom\libdom\dom_event_listener_unref(input_listener)
@@ -1251,9 +1251,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_37f3be83ffb6c985).
 
-- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570)
+- [`document\dom\dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L27750)
 
-  **Форма вызова [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26570):**
+  **Форма вызова [`dom_event_target_add_event_listener`](../../docs/core_catalog/bindings/document.lm2#L27750):**
 
   ```lm2
   document\dom\libdom\dom_event_target_add_event_listener(input_et input_type input_listener input_capture)
@@ -1265,9 +1265,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cd975816a48092a8).
 
-- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596)
+- [`document\dom\dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L27725)
 
-  **Форма вызова [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26596):**
+  **Форма вызова [`dom_event_target_add_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L27725):**
 
   ```lm2
   document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
@@ -1279,9 +1279,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e055b1cdb3d84e96).
 
-- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554)
+- [`document\dom\dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L27772)
 
-  **Форма вызова [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L26554):**
+  **Форма вызова [`dom_event_target_dispatch_event`](../../docs/core_catalog/bindings/document.lm2#L27772):**
 
   ```lm2
   document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_success)
@@ -1293,9 +1293,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_96ff3a9d04ae7e04).
 
-- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578)
+- [`document\dom\dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L27758)
 
-  **Форма вызова [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L26578):**
+  **Форма вызова [`dom_event_target_remove_event_listener`](../../docs/core_catalog/bindings/document.lm2#L27758):**
 
   ```lm2
   document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type input_listener input_capture)
@@ -1307,9 +1307,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_292c257040ea58cb).
 
-- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605)
+- [`document\dom\dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L27734)
 
-  **Форма вызова [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L26605):**
+  **Форма вызова [`dom_event_target_remove_event_listener_ns`](../../docs/core_catalog/bindings/document.lm2#L27734):**
 
   ```lm2
   document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_namespace input_type input_listener input_capture)
@@ -1321,9 +1321,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_34c6d13115e62a69).
 
-- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310)
+- [`document\dom\dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L32479)
 
-  **Форма вызова [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L31310):**
+  **Форма вызова [`dom_html_script_element_get_event`](../../docs/core_catalog/bindings/document.lm2#L32479):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
@@ -1335,9 +1335,9 @@ Listener хранит обработчик события. Его регистр
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50e8ebaebb4186e0).
 
-- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219)
+- [`document\dom\dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L32361)
 
-  **Форма вызова [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L31219):**
+  **Форма вызова [`dom_html_script_element_set_event`](../../docs/core_catalog/bindings/document.lm2#L32361):**
 
   ```lm2
   document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)

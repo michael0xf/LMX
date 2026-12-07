@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `mem` | `@` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `pool_t`.
 
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
@@ -23,9 +25,9 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 
 Добавить/удалить пулы memory.
 
-**Native result:** `pool_t`.
+**Нативный результат:** `pool_t`.
 
-**Форма вызова [`tlsf_add_pool`](../os.lm2#L4513):**
+**Форма вызова [`tlsf_add_pool`](../os.lm2#L5636):**
 
 ```lm2
 os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -43,11 +45,13 @@ os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_align_size ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Пример LMX:**
 
@@ -57,7 +61,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 8. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`tlsf_align_size`](../os.lm2#L4578):**
+**Форма вызова [`tlsf_align_size`](../os.lm2#L5689):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -77,13 +81,15 @@ os\memory\tlsf\tlsf_align_size()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_alloc_overhead ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L4583):**
+**Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L5694):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -105,15 +111,17 @@ os\memory\tlsf\tlsf_alloc_overhead()
 |---|---|---|
 | `ptr` | `@` | — |
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_block_size ( void * ptr )
 ```
 
 Возвращает внутренний размер блока, а не исходный размер запроса
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size`](../os.lm2#L4627):**
+**Форма вызова [`tlsf_block_size`](../os.lm2#L5758):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -131,13 +139,15 @@ os\memory\tlsf\tlsf_block_size(input_ptr)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_block_size_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size_max`](../os.lm2#L4588):**
+**Форма вызова [`tlsf_block_size_max`](../os.lm2#L5699):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -157,13 +167,15 @@ os\memory\tlsf\tlsf_block_size_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_block_size_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_block_size_min`](../os.lm2#L4593):**
+**Форма вызова [`tlsf_block_size_min`](../os.lm2#L5704):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -183,7 +195,9 @@ os\memory\tlsf\tlsf_block_size_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tlsf_check ( tlsf_t tlsf )
@@ -191,9 +205,9 @@ int tlsf_check ( tlsf_t tlsf )
 
 Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tlsf_check`](../os.lm2#L4455):**
+**Форма вызова [`tlsf_check`](../os.lm2#L5779):**
 
 ```lm2
 os\memory\tlsf\tlsf_check(input_tlsf)
@@ -211,15 +225,17 @@ os\memory\tlsf\tlsf_check(input_tlsf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.pool_t` | — |
+| `pool` | `pool_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int tlsf_check_pool ( pool_t pool )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tlsf_check_pool`](../os.lm2#L4435):**
+**Форма вызова [`tlsf_check_pool`](../os.lm2#L5737):**
 
 ```lm2
 os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -241,15 +257,17 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 |---|---|---|
 | `mem` | `@` | — |
 
+**Тип результата LMX:** `tlsf_t`.
+
 ```c
 tlsf_t tlsf_create ( void * mem )
 ```
 
 Создать/уничтожить пул memory.
 
-**Native result:** `tlsf_t`.
+**Нативный результат:** `tlsf_t`.
 
-**Форма вызова [`tlsf_create`](../os.lm2#L4617):**
+**Форма вызова [`tlsf_create`](../os.lm2#L5748):**
 
 ```lm2
 os\memory\tlsf\tlsf_create(input_mem)
@@ -270,13 +288,15 @@ os\memory\tlsf\tlsf_create(input_mem)
 | `mem` | `@` | — |
 | `bytes` | `size_t` | — |
 
+**Тип результата LMX:** `tlsf_t`.
+
 ```c
 tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 ```
 
-**Native result:** `tlsf_t`.
+**Нативный результат:** `tlsf_t`.
 
-**Форма вызова [`tlsf_create_with_pool`](../os.lm2#L4569):**
+**Форма вызова [`tlsf_create_with_pool`](../os.lm2#L5599):**
 
 ```lm2
 os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -296,15 +316,15 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 
 ```c
 void tlsf_destroy ( tlsf_t tlsf )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_destroy`](../os.lm2#L4463):**
+**Форма вызова [`tlsf_destroy`](../os.lm2#L5796):**
 
 ```lm2
 os\memory\tlsf\tlsf_destroy(input_tlsf)
@@ -324,16 +344,16 @@ os\memory\tlsf\tlsf_destroy(input_tlsf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `ptr` | `@` | — |
 
 ```c
 void tlsf_free ( tlsf_t tlsf , void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_free`](../os.lm2#L4498):**
+**Форма вызова [`tlsf_free`](../os.lm2#L5621):**
 
 ```lm2
 os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -353,15 +373,17 @@ os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
+
+**Тип результата LMX:** `pool_t`.
 
 ```c
 pool_t tlsf_get_pool ( tlsf_t tlsf )
 ```
 
-**Native result:** `pool_t`.
+**Нативный результат:** `pool_t`.
 
-**Форма вызова [`tlsf_get_pool`](../os.lm2#L4445):**
+**Форма вызова [`tlsf_get_pool`](../os.lm2#L5788):**
 
 ```lm2
 os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -381,8 +403,10 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
@@ -390,9 +414,9 @@ void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 
 malloc/memalign/realloc/free замены.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_malloc`](../os.lm2#L4543):**
+**Форма вызова [`tlsf_malloc`](../os.lm2#L5666):**
 
 ```lm2
 os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -410,17 +434,19 @@ os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `align` | `size_t` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_memalign`](../os.lm2#L4557):**
+**Форма вызова [`tlsf_memalign`](../os.lm2#L5680):**
 
 ```lm2
 os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -440,15 +466,17 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_pool_overhead ( void )
 ```
 
 * Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_pool_overhead`](../os.lm2#L4600):**
+**Форма вызова [`tlsf_pool_overhead`](../os.lm2#L5711):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -466,9 +494,11 @@ os\memory\tlsf\tlsf_pool_overhead()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
@@ -482,9 +512,9 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 - Если запрос невозможно удовлетворить, исходный buffer остаётся нетронутым.
 - При увеличении buffer содержимое дополнительно выделенной области не определено.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tlsf_realloc`](../os.lm2#L4530):**
+**Форма вызова [`tlsf_realloc`](../os.lm2#L5653):**
 
 ```lm2
 os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -502,16 +532,16 @@ os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
-| `pool` | `c.pool_t` | — |
+| `tlsf` | `tlsf_t` | — |
+| `pool` | `pool_t` | — |
 
 ```c
 void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_remove_pool`](../os.lm2#L4487):**
+**Форма вызова [`tlsf_remove_pool`](../os.lm2#L5610):**
 
 ```lm2
 os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -531,6 +561,8 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 size_t tlsf_size ( void )
 ```
@@ -540,9 +572,9 @@ size_t tlsf_size ( void )
 * Размер structure TLSF в данном блоке memory, передаваемом в
 * tlsf_create, соответствует размеру control_t.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tlsf_size`](../os.lm2#L4606):**
+**Форма вызова [`tlsf_size`](../os.lm2#L5717):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -560,17 +592,17 @@ os\memory\tlsf\tlsf_size()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `c.pool_t` | — |
-| `walker` | `c.tlsf_walker` | — |
+| `pool` | `pool_t` | — |
+| `walker` | `tlsf_walker` | — |
 | `user` | `@` | — |
 
 ```c
 void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tlsf_walk_pool`](../os.lm2#L4476):**
+**Форма вызова [`tlsf_walk_pool`](../os.lm2#L5587):**
 
 ```lm2
 os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)

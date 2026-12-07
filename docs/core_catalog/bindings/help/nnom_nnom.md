@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
@@ -23,7 +25,7 @@ Activation
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Activation`](../ml.lm2#L6024):**
+**Call shape [`Activation`](../ml.lm2#L6754):**
 
 ```lm2
 ml\nnom\Activation(input_act)
@@ -41,7 +43,9 @@ Source: [nnom_layers.h:90](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Add ( int16_t oshift )
@@ -49,7 +53,7 @@ nnom_layer_t * Add ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Add`](../ml.lm2#L3713):**
+**Call shape [`Add`](../ml.lm2#L4308):**
 
 ```lm2
 ml\nnom\Add(input_oshift)
@@ -73,13 +77,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `max` | `float` | — |
 | `threshold` | `float` | — |
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`AdvReLU`](../ml.lm2#L4063):**
+**Call shape [`AdvReLU`](../ml.lm2#L4267):**
 
 ```lm2
 ml\nnom\AdvReLU(input_alpha input_max input_threshold)
@@ -99,9 +105,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -109,7 +117,7 @@ nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`AvgPool`](../ml.lm2#L5223):**
+**Call shape [`AvgPool`](../ml.lm2#L4502):**
 
 ```lm2
 ml\nnom\AvgPool(input_k input_s input_pad_type)
@@ -129,13 +137,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * BaseLayer ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`BaseLayer`](../ml.lm2#L5954):**
+**Call shape [`BaseLayer`](../ml.lm2#L6427):**
 
 ```lm2
 ml\nnom\BaseLayer()
@@ -155,7 +165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `axis` | `c.int8_t` | — |
+| `axis` | `int8_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Concat ( int8_t axis )
@@ -165,7 +177,7 @@ concate method concate requires more than one input module. aux input will be al
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Concat`](../ml.lm2#L3773):**
+**Call shape [`Concat`](../ml.lm2#L4368):**
 
 ```lm2
 ml\nnom\Concat(input_axis)
@@ -183,13 +195,15 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `filters` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -203,7 +217,7 @@ shape of kernal, shape of strides, weight struct, bias struct
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Conv2D`](../ml.lm2#L5335):**
+**Call shape [`Conv2D`](../ml.lm2#L6148):**
 
 ```lm2
 ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -221,13 +235,15 @@ Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filters` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `filters` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -237,7 +253,7 @@ deconv2d
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Conv2DTrans`](../ml.lm2#L5347):**
+**Call shape [`Conv2DTrans`](../ml.lm2#L6160):**
 
 ```lm2
 ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -255,7 +271,9 @@ Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `c.nnom_border_t` | — |
+| `pad` | `nnom_border_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
@@ -265,7 +283,7 @@ Cropping layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Cropping`](../ml.lm2#L4043):**
+**Call shape [`Cropping`](../ml.lm2#L6283):**
 
 ```lm2
 ml\nnom\Cropping(input_pad)
@@ -283,13 +301,15 @@ Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `multiplier` | `c.uint32_t` | — |
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `d` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `multiplier` | `uint32_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `d` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -299,7 +319,7 @@ depthwise_convolution
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`DW_Conv2D`](../ml.lm2#L5369):**
+**Call shape [`DW_Conv2D`](../ml.lm2#L6182):**
 
 ```lm2
 ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
@@ -318,8 +338,10 @@ Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `output_unit` | `size_t` | — |
-| `w` | `c.lmx_nnom_nnom_readonly_nnom_weight_t_c29481ae8f` | — |
-| `b` | `c.lmx_nnom_nnom_readonly_nnom_bias_t_6a42626e22` | — |
+| `w` | `@const_nnom_weight_t` | — |
+| `b` | `@const_nnom_bias_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
@@ -329,7 +351,7 @@ fully connected, dense
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Dense`](../ml.lm2#L5923):**
+**Call shape [`Dense`](../ml.lm2#L6112):**
 
 ```lm2
 ml\nnom\Dense(input_output_unit input_w input_b)
@@ -347,13 +369,15 @@ Source: [nnom_layers.h:118](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * Flatten ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Flatten`](../ml.lm2#L5959):**
+**Call shape [`Flatten`](../ml.lm2#L6432):**
 
 ```lm2
 ml\nnom\Flatten()
@@ -373,13 +397,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalAvgPool ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalAvgPool`](../ml.lm2#L5964):**
+**Call shape [`GlobalAvgPool`](../ml.lm2#L6437):**
 
 ```lm2
 ml\nnom\GlobalAvgPool()
@@ -399,13 +425,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalMaxPool ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalMaxPool`](../ml.lm2#L5969):**
+**Call shape [`GlobalMaxPool`](../ml.lm2#L6442):**
 
 ```lm2
 ml\nnom\GlobalMaxPool()
@@ -425,13 +453,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * GlobalSumPool ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`GlobalSumPool`](../ml.lm2#L5974):**
+**Call shape [`GlobalSumPool`](../ml.lm2#L6447):**
 
 ```lm2
 ml\nnom\GlobalSumPool()
@@ -451,8 +481,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_shape` | `c.nnom_3d_shape_t` | — |
+| `input_shape` | `nnom_3d_shape_t` | — |
 | `p_buf` | `@` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
@@ -464,7 +496,7 @@ input/output
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Input`](../ml.lm2#L5251):**
+**Call shape [`Input`](../ml.lm2#L4530):**
 
 ```lm2
 ml\nnom\Input(input_input_shape input_p_buf)
@@ -482,10 +514,12 @@ Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `run` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | run method, required |
-| `build` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | optional, call default_build() if left null |
-| `free` | `c.lmx_nnom_nnom_nnom_status_t_nnom_layer_t_09f0d2e397` | not required if no resources needs to be deleted, can be left null. |
+| `run` | `Lambda_run_callback` | run method, required |
+| `build` | `Lambda_build_callback` | optional, call default_build() if left null |
+| `free` | `Lambda_free_callback` | not required if no resources needs to be deleted, can be left null. |
 | `parameters` | `@` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
@@ -497,7 +531,7 @@ TODO: extended to multiple IO layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Lambda`](../ml.lm2#L4111):**
+**Call shape [`Lambda`](../ml.lm2#L4386):**
 
 ```lm2
 ml\nnom\Lambda(input_run input_build input_free input_parameters)
@@ -517,13 +551,15 @@ Source: [nnom_lambda.c:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 |---|---|---|
 | `alpha` | `float` | — |
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * LeakyReLU ( float alpha )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`LeakyReLU`](../ml.lm2#L4081):**
+**Call shape [`LeakyReLU`](../ml.lm2#L4285):**
 
 ```lm2
 ml\nnom\LeakyReLU(input_alpha)
@@ -543,9 +579,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -555,7 +593,7 @@ Pooling
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`MaxPool`](../ml.lm2#L5231):**
+**Call shape [`MaxPool`](../ml.lm2#L4510):**
 
 ```lm2
 ml\nnom\MaxPool(input_k input_s input_pad_type)
@@ -573,7 +611,9 @@ Source: [nnom_layers.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Mult ( int16_t oshift )
@@ -581,7 +621,7 @@ nnom_layer_t * Mult ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Mult`](../ml.lm2#L3718):**
+**Call shape [`Mult`](../ml.lm2#L4313):**
 
 ```lm2
 ml\nnom\Mult(input_oshift)
@@ -601,8 +641,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output_shape` | `c.nnom_3d_shape_t` | — |
+| `output_shape` | `nnom_3d_shape_t` | — |
 | `p_buf` | `@` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
@@ -610,7 +652,7 @@ nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Output`](../ml.lm2#L5262):**
+**Call shape [`Output`](../ml.lm2#L4541):**
 
 ```lm2
 ml\nnom\Output(input_output_shape input_p_buf)
@@ -630,13 +672,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * ReLU ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`ReLU`](../ml.lm2#L5979):**
+**Call shape [`ReLU`](../ml.lm2#L6452):**
 
 ```lm2
 ml\nnom\ReLU()
@@ -656,7 +700,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Sigmoid ( int32_t dec_bit )
@@ -664,7 +710,7 @@ nnom_layer_t * Sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Sigmoid`](../ml.lm2#L3757):**
+**Call shape [`Sigmoid`](../ml.lm2#L4352):**
 
 ```lm2
 ml\nnom\Sigmoid(input_dec_bit)
@@ -684,13 +730,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_layer_t`.
+
 ```c
 nnom_layer_t * Softmax ( void )
 ```
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Softmax`](../ml.lm2#L5984):**
+**Call shape [`Softmax`](../ml.lm2#L6457):**
 
 ```lm2
 ml\nnom\Softmax()
@@ -710,7 +758,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `oshift` | `c.int16_t` | — |
+| `oshift` | `int16_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * Sub ( int16_t oshift )
@@ -718,7 +768,7 @@ nnom_layer_t * Sub ( int16_t oshift )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`Sub`](../ml.lm2#L3723):**
+**Call shape [`Sub`](../ml.lm2#L4318):**
 
 ```lm2
 ml\nnom\Sub(input_oshift)
@@ -738,9 +788,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `k` | `c.nnom_3d_shape_t` | — |
-| `s` | `c.nnom_3d_shape_t` | — |
-| `pad_type` | `c.nnom_padding_t` | — |
+| `k` | `nnom_3d_shape_t` | — |
+| `s` | `nnom_3d_shape_t` | — |
+| `pad_type` | `nnom_padding_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
@@ -748,7 +800,7 @@ nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`SumPool`](../ml.lm2#L5238):**
+**Call shape [`SumPool`](../ml.lm2#L4517):**
 
 ```lm2
 ml\nnom\SumPool(input_k input_s input_pad_type)
@@ -768,7 +820,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * TanH ( int32_t dec_bit )
@@ -776,7 +830,7 @@ nnom_layer_t * TanH ( int32_t dec_bit )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`TanH`](../ml.lm2#L3762):**
+**Call shape [`TanH`](../ml.lm2#L4357):**
 
 ```lm2
 ml\nnom\TanH(input_dec_bit)
@@ -796,7 +850,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kernel` | `c.nnom_3d_shape_t` | — |
+| `kernel` | `nnom_3d_shape_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
@@ -808,7 +864,7 @@ up sampling layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`UpSample`](../ml.lm2#L4032):**
+**Call shape [`UpSample`](../ml.lm2#L6242):**
 
 ```lm2
 ml\nnom\UpSample(input_kernel)
@@ -826,7 +882,9 @@ Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pad` | `c.nnom_border_t` | — |
+| `pad` | `nnom_border_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
@@ -836,7 +894,7 @@ Zero padding layer
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`ZeroPadding`](../ml.lm2#L4049):**
+**Call shape [`ZeroPadding`](../ml.lm2#L6289):**
 
 ```lm2
 ml\nnom\ZeroPadding(input_pad)
@@ -858,13 +916,15 @@ Source: [nnom_zero_padding.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc0
 | `max` | `float` | — |
 | `threshold` | `float` | — |
 
+**LMX result type:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_adv_relu ( float negative_slope , float max , float threshold )
 ```
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_adv_relu`](../ml.lm2#L4094):**
+**Call shape [`act_adv_relu`](../ml.lm2#L4298):**
 
 ```lm2
 ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
@@ -884,7 +944,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
+| `act` | `@nnom_activation_t` | — |
 
 ```c
 void act_delete ( nnom_activation_t * act )
@@ -894,7 +954,7 @@ activation delete
 
 **Native result:** `void`.
 
-**Call shape [`act_delete`](../ml.lm2#L6033):**
+**Call shape [`act_delete`](../ml.lm2#L6763):**
 
 ```lm2
 ml\nnom\act_delete(input_act)
@@ -912,8 +972,10 @@ Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.nnom_activation_type_t` | — |
-| `dec_bit` | `c.int32_t` | — |
+| `type` | `nnom_activation_type_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
@@ -925,7 +987,7 @@ return the decimal bit if the activation will change the q format of the layer.
 
 **Native result:** `int32_t`.
 
-**Call shape [`act_get_dec_bit`](../ml.lm2#L5297):**
+**Call shape [`act_get_dec_bit`](../ml.lm2#L4576):**
 
 ```lm2
 ml\nnom\act_get_dec_bit(input_type input_dec_bit)
@@ -943,7 +1005,9 @@ Source: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
@@ -951,7 +1015,7 @@ nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_hard_sigmoid`](../ml.lm2#L3733):**
+**Call shape [`act_hard_sigmoid`](../ml.lm2#L4328):**
 
 ```lm2
 ml\nnom\act_hard_sigmoid(input_dec_bit)
@@ -971,7 +1035,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
@@ -979,7 +1045,7 @@ nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_hard_tanh`](../ml.lm2#L3738):**
+**Call shape [`act_hard_tanh`](../ml.lm2#L4333):**
 
 ```lm2
 ml\nnom\act_hard_tanh(input_dec_bit)
@@ -1001,13 +1067,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `alpha` | `float` | — |
 
+**LMX result type:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_leaky_relu ( float alpha )
 ```
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_leaky_relu`](../ml.lm2#L4072):**
+**Call shape [`act_leaky_relu`](../ml.lm2#L4276):**
 
 ```lm2
 ml\nnom\act_leaky_relu(input_alpha)
@@ -1027,6 +1095,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@nnom_activation_t`.
+
 ```c
 nnom_activation_t * act_relu ( void )
 ```
@@ -1035,7 +1105,7 @@ Activation APIs Softmax is not considered as activation in NNoM, Softmax is in l
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_relu`](../ml.lm2#L5946):**
+**Call shape [`act_relu`](../ml.lm2#L6419):**
 
 ```lm2
 ml\nnom\act_relu()
@@ -1053,7 +1123,9 @@ Source: [nnom_layers.h:180](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_sigmoid ( int32_t dec_bit )
@@ -1061,7 +1133,7 @@ nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_sigmoid`](../ml.lm2#L3743):**
+**Call shape [`act_sigmoid`](../ml.lm2#L4338):**
 
 ```lm2
 ml\nnom\act_sigmoid(input_dec_bit)
@@ -1081,7 +1153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec_bit` | `c.int32_t` | — |
+| `dec_bit` | `int32_t` | — |
+
+**LMX result type:** `@nnom_activation_t`.
 
 ```c
 nnom_activation_t * act_tanh ( int32_t dec_bit )
@@ -1089,7 +1163,7 @@ nnom_activation_t * act_tanh ( int32_t dec_bit )
 
 **Native result:** `nnom_activation_t *`.
 
-**Call shape [`act_tanh`](../ml.lm2#L3748):**
+**Call shape [`act_tanh`](../ml.lm2#L4343):**
 
 ```lm2
 ml\nnom\act_tanh(input_dec_bit)
@@ -1109,8 +1183,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `act` | `@c.nnom_activation_t` | — |
-| `tensor` | `@c.nnom_tensor_t` | — |
+| `act` | `@nnom_activation_t` | — |
+| `tensor` | `@nnom_tensor_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
@@ -1122,7 +1198,7 @@ a direct api to run activate a tensor
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`act_tensor_run`](../ml.lm2#L5436):**
+**Call shape [`act_tensor_run`](../ml.lm2#L5625):**
 
 ```lm2
 ml\nnom\act_tensor_run(input_act input_tensor)
@@ -1140,7 +1216,9 @@ Source: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
@@ -1150,7 +1228,7 @@ activation takes act instance which is created. therefore, it must be free when 
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`activation_free`](../ml.lm2#L6078):**
+**Call shape [`activation_free`](../ml.lm2#L6808):**
 
 ```lm2
 ml\nnom\activation_free(input_layer)
@@ -1168,7 +1246,9 @@ Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
@@ -1178,7 +1258,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`activation_run`](../ml.lm2#L6084):**
+**Call shape [`activation_run`](../ml.lm2#L6814):**
 
 ```lm2
 ml\nnom\activation_run(input_layer)
@@ -1196,7 +1276,9 @@ Source: [nnom_activation.h:61](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t add_run ( nnom_layer_t * layer )
@@ -1204,7 +1286,7 @@ nnom_status_t add_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`add_run`](../ml.lm2#L6089):**
+**Call shape [`add_run`](../ml.lm2#L6819):**
 
 ```lm2
 ml\nnom\add_run(input_layer)
@@ -1224,7 +1306,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
@@ -1234,7 +1318,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`add_s`](../ml.lm2#L3922):**
+**Call shape [`add_s`](../ml.lm2#L6644):**
 
 ```lm2
 ml\nnom\add_s(input_config)
@@ -1252,7 +1336,9 @@ Source: [nnom_matrix.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpool_build ( nnom_layer_t * layer )
@@ -1260,7 +1346,7 @@ nnom_status_t avgpool_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`avgpool_build`](../ml.lm2#L6094):**
+**Call shape [`avgpool_build`](../ml.lm2#L6824):**
 
 ```lm2
 ml\nnom\avgpool_build(input_layer)
@@ -1280,7 +1366,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpool_run ( nnom_layer_t * layer )
@@ -1288,7 +1376,7 @@ nnom_status_t avgpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`avgpool_run`](../ml.lm2#L6099):**
+**Call shape [`avgpool_run`](../ml.lm2#L6829):**
 
 ```lm2
 ml\nnom\avgpool_run(input_layer)
@@ -1308,7 +1396,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
@@ -1318,7 +1408,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`avgpool_s`](../ml.lm2#L3943):**
+**Call shape [`avgpool_s`](../ml.lm2#L6665):**
 
 ```lm2
 ml\nnom\avgpool_s(input_config)
@@ -1336,7 +1426,9 @@ Source: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
@@ -1358,7 +1450,9 @@ Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_layer_config_t_7c2ae97891` | — |
+| `config` | `@const_nnom_layer_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
@@ -1370,7 +1464,7 @@ this layer copys the input to the output
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`baselayer_s`](../ml.lm2#L3900):**
+**Call shape [`baselayer_s`](../ml.lm2#L6622):**
 
 ```lm2
 ml\nnom\baselayer_s(input_config)
@@ -1393,13 +1487,15 @@ Source: [nnom_baselayer.c:22](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 | `left` | `size_t` | — |
 | `right` | `size_t` | — |
 
+**LMX result type:** `nnom_border_t`.
+
 ```c
 nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 ```
 
 **Native result:** `nnom_border_t`.
 
-**Call shape [`border`](../ml.lm2#L6584):**
+**Call shape [`border`](../ml.lm2#L7314):**
 
 ```lm2
 ml\nnom\border(input_top input_bottom input_left input_right)
@@ -1419,7 +1515,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `model_version` | `c.lmx_nnom_nnom_unsigned_long_14d102dc66` | — |
+| `model_version` | `ulong` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
@@ -1429,7 +1527,7 @@ check version
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`check_model_version`](../ml.lm2#L4021):**
+**Call shape [`check_model_version`](../ml.lm2#L7325):**
 
 ```lm2
 ml\nnom\check_model_version(input_model_version)
@@ -1447,9 +1545,9 @@ Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `c.nnom_3d_shape_t` | — |
-| `p_in` | `@c.q7_t` | — |
-| `p_out` | `@c.q7_t` | — |
+| `shape` | `nnom_3d_shape_t` | — |
+| `p_in` | `@q7_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -1459,7 +1557,7 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 
 **Native result:** `void`.
 
-**Call shape [`chw2hwc_q7`](../ml.lm2#L5276):**
+**Call shape [`chw2hwc_q7`](../ml.lm2#L4555):**
 
 ```lm2
 ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
@@ -1477,7 +1575,9 @@ Source: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
@@ -1487,7 +1587,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`concat_build`](../ml.lm2#L6105):**
+**Call shape [`concat_build`](../ml.lm2#L6835):**
 
 ```lm2
 ml\nnom\concat_build(input_layer)
@@ -1505,7 +1605,9 @@ Source: [nnom_concat.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t concat_run ( nnom_layer_t * layer )
@@ -1513,7 +1615,7 @@ nnom_status_t concat_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`concat_run`](../ml.lm2#L6110):**
+**Call shape [`concat_run`](../ml.lm2#L6840):**
 
 ```lm2
 ml\nnom\concat_run(input_layer)
@@ -1533,7 +1635,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_concat_config_t_e21e768539` | — |
+| `config` | `@const_nnom_concat_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
@@ -1543,7 +1647,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`concat_s`](../ml.lm2#L3784):**
+**Call shape [`concat_s`](../ml.lm2#L6506):**
 
 ```lm2
 ml\nnom\concat_s(input_config)
@@ -1561,7 +1665,9 @@ Source: [nnom_concat.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_build ( nnom_layer_t * layer )
@@ -1569,7 +1675,7 @@ nnom_status_t conv2d_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_build`](../ml.lm2#L6115):**
+**Call shape [`conv2d_build`](../ml.lm2#L6845):**
 
 ```lm2
 ml\nnom\conv2d_build(input_layer)
@@ -1589,7 +1695,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_free ( nnom_layer_t * layer )
@@ -1597,7 +1705,7 @@ nnom_status_t conv2d_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_free`](../ml.lm2#L6120):**
+**Call shape [`conv2d_free`](../ml.lm2#L6850):**
 
 ```lm2
 ml\nnom\conv2d_free(input_layer)
@@ -1617,7 +1725,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
@@ -1627,7 +1737,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_run`](../ml.lm2#L6126):**
+**Call shape [`conv2d_run`](../ml.lm2#L6856):**
 
 ```lm2
 ml\nnom\conv2d_run(input_layer)
@@ -1645,7 +1755,9 @@ Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
@@ -1657,7 +1769,7 @@ a machine friendly api, with suffix _s for structured configuration.
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`conv2d_s`](../ml.lm2#L3795):**
+**Call shape [`conv2d_s`](../ml.lm2#L6517):**
 
 ```lm2
 ml\nnom\conv2d_s(input_config)
@@ -1675,7 +1787,9 @@ Source: [nnom_conv2d.c:28](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
@@ -1683,7 +1797,7 @@ nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_trans_build`](../ml.lm2#L6131):**
+**Call shape [`conv2d_trans_build`](../ml.lm2#L6861):**
 
 ```lm2
 ml\nnom\conv2d_trans_build(input_layer)
@@ -1703,7 +1817,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
@@ -1713,7 +1829,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`conv2d_trans_run`](../ml.lm2#L6137):**
+**Call shape [`conv2d_trans_run`](../ml.lm2#L6867):**
 
 ```lm2
 ml\nnom\conv2d_trans_run(input_layer)
@@ -1731,7 +1847,9 @@ Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
@@ -1741,7 +1859,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`conv2d_trans_s`](../ml.lm2#L3801):**
+**Call shape [`conv2d_trans_s`](../ml.lm2#L6523):**
 
 ```lm2
 ml\nnom\conv2d_trans_s(input_config)
@@ -1759,11 +1877,13 @@ Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `c.uint32_t` | — |
-| `filter_size` | `c.uint32_t` | — |
-| `padding` | `c.nnom_padding_t` | — |
-| `stride` | `c.uint32_t` | — |
-| `dilation` | `c.uint32_t` | — |
+| `input_length` | `uint32_t` | — |
+| `filter_size` | `uint32_t` | — |
+| `padding` | `nnom_padding_t` | — |
+| `stride` | `uint32_t` | — |
+| `dilation` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1776,7 +1896,7 @@ source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a89
 
 **Native result:** `uint32_t`.
 
-**Call shape [`conv_output_length`](../ml.lm2#L5388):**
+**Call shape [`conv_output_length`](../ml.lm2#L6201):**
 
 ```lm2
 ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -1794,11 +1914,13 @@ Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_length` | `c.uint32_t` | — |
-| `filter_size` | `c.uint32_t` | — |
-| `padding` | `c.nnom_padding_t` | — |
-| `stride` | `c.uint32_t` | — |
-| `dilation` | `c.uint32_t` | — |
+| `input_length` | `uint32_t` | — |
+| `filter_size` | `uint32_t` | — |
+| `padding` | `nnom_padding_t` | — |
+| `stride` | `uint32_t` | — |
+| `dilation` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
@@ -1812,7 +1934,7 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 
 **Native result:** `uint32_t`.
 
-**Call shape [`conv_trans_output_length`](../ml.lm2#L5398):**
+**Call shape [`conv_trans_output_length`](../ml.lm2#L6211):**
 
 ```lm2
 ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -1830,7 +1952,9 @@ Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
@@ -1840,7 +1964,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`cropping_build`](../ml.lm2#L6143):**
+**Call shape [`cropping_build`](../ml.lm2#L6873):**
 
 ```lm2
 ml\nnom\cropping_build(input_layer)
@@ -1858,7 +1982,9 @@ Source: [nnom_cropping.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t cropping_run ( nnom_layer_t * layer )
@@ -1866,7 +1992,7 @@ nnom_status_t cropping_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`cropping_run`](../ml.lm2#L6148):**
+**Call shape [`cropping_run`](../ml.lm2#L6878):**
 
 ```lm2
 ml\nnom\cropping_run(input_layer)
@@ -1886,7 +2012,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_cropping_config_t_b3ca0b6d56` | — |
+| `config` | `@const_nnom_cropping_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
@@ -1896,7 +2024,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`cropping_s`](../ml.lm2#L3818):**
+**Call shape [`cropping_s`](../ml.lm2#L6540):**
 
 ```lm2
 ml\nnom\cropping_s(input_config)
@@ -1914,7 +2042,9 @@ Source: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t default_build ( nnom_layer_t * layer )
@@ -1928,7 +2058,7 @@ this cannot be used as first layer, of course...
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`default_build`](../ml.lm2#L6154):**
+**Call shape [`default_build`](../ml.lm2#L6884):**
 
 ```lm2
 ml\nnom\default_build(input_layer)
@@ -1946,7 +2076,9 @@ Source: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
@@ -1956,7 +2088,7 @@ simply copy input to output
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`default_run`](../ml.lm2#L6160):**
+**Call shape [`default_run`](../ml.lm2#L6890):**
 
 ```lm2
 ml\nnom\default_run(input_layer)
@@ -1974,7 +2106,7 @@ Source: [nnom_baselayer.c:82](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
 
 ```c
 void delete_tensor ( nnom_tensor_t * t )
@@ -1982,7 +2114,7 @@ void delete_tensor ( nnom_tensor_t * t )
 
 **Native result:** `void`.
 
-**Call shape [`delete_tensor`](../ml.lm2#L6516):**
+**Call shape [`delete_tensor`](../ml.lm2#L7246):**
 
 ```lm2
 ml\nnom\delete_tensor(input_t)
@@ -2002,7 +2134,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_build ( nnom_layer_t * layer )
@@ -2010,7 +2144,7 @@ nnom_status_t dense_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_build`](../ml.lm2#L6165):**
+**Call shape [`dense_build`](../ml.lm2#L6895):**
 
 ```lm2
 ml\nnom\dense_build(input_layer)
@@ -2030,7 +2164,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
@@ -2040,7 +2176,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_free`](../ml.lm2#L6171):**
+**Call shape [`dense_free`](../ml.lm2#L6901):**
 
 ```lm2
 ml\nnom\dense_free(input_layer)
@@ -2058,7 +2194,9 @@ Source: [nnom_dense.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t dense_run ( nnom_layer_t * layer )
@@ -2066,7 +2204,7 @@ nnom_status_t dense_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dense_run`](../ml.lm2#L6176):**
+**Call shape [`dense_run`](../ml.lm2#L6906):**
 
 ```lm2
 ml\nnom\dense_run(input_layer)
@@ -2086,7 +2224,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_dense_config_t_6db2aae871` | — |
+| `config` | `@const_nnom_dense_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
@@ -2096,7 +2236,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`dense_s`](../ml.lm2#L3829):**
+**Call shape [`dense_s`](../ml.lm2#L6551):**
 
 ```lm2
 ml\nnom\dense_s(input_config)
@@ -2117,13 +2257,15 @@ Source: [nnom_dense.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**LMX result type:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t dilation ( size_t h , size_t w )
 ```
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`dilation`](../ml.lm2#L6528):**
+**Call shape [`dilation`](../ml.lm2#L7258):**
 
 ```lm2
 ml\nnom\dilation(input_h input_w)
@@ -2143,7 +2285,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
@@ -2153,7 +2297,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dw_conv2d_build`](../ml.lm2#L6182):**
+**Call shape [`dw_conv2d_build`](../ml.lm2#L6912):**
 
 ```lm2
 ml\nnom\dw_conv2d_build(input_layer)
@@ -2171,7 +2315,9 @@ Source: [nnom_dw_conv2d.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
@@ -2179,7 +2325,7 @@ nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`dw_conv2d_run`](../ml.lm2#L6187):**
+**Call shape [`dw_conv2d_run`](../ml.lm2#L6917):**
 
 ```lm2
 ml\nnom\dw_conv2d_run(input_layer)
@@ -2199,7 +2345,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_conv2d_config_t_95e223d8ea` | — |
+| `config` | `@const_nnom_conv2d_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
@@ -2209,7 +2357,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`dw_conv2d_s`](../ml.lm2#L3807):**
+**Call shape [`dw_conv2d_s`](../ml.lm2#L6529):**
 
 ```lm2
 ml\nnom\dw_conv2d_s(input_config)
@@ -2227,7 +2375,9 @@ Source: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
@@ -2237,7 +2387,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`flatten_build`](../ml.lm2#L6193):**
+**Call shape [`flatten_build`](../ml.lm2#L6923):**
 
 ```lm2
 ml\nnom\flatten_build(input_layer)
@@ -2255,7 +2405,9 @@ Source: [nnom_flatten.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t flatten_run ( nnom_layer_t * layer )
@@ -2263,7 +2415,7 @@ nnom_status_t flatten_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`flatten_run`](../ml.lm2#L6198):**
+**Call shape [`flatten_run`](../ml.lm2#L6928):**
 
 ```lm2
 ml\nnom\flatten_run(input_layer)
@@ -2283,7 +2435,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_flatten_config_t_e6a1daaae8` | — |
+| `config` | `@const_nnom_flatten_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
@@ -2293,7 +2447,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`flatten_s`](../ml.lm2#L3840):**
+**Call shape [`flatten_s`](../ml.lm2#L6562):**
 
 ```lm2
 ml\nnom\flatten_s(input_config)
@@ -2311,7 +2465,9 @@ Source: [nnom_flatten.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
@@ -2319,7 +2475,7 @@ nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_avgpool_s`](../ml.lm2#L3850):**
+**Call shape [`global_avgpool_s`](../ml.lm2#L6572):**
 
 ```lm2
 ml\nnom\global_avgpool_s(input_config)
@@ -2339,7 +2495,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
@@ -2349,7 +2507,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_maxpool_s`](../ml.lm2#L3856):**
+**Call shape [`global_maxpool_s`](../ml.lm2#L6578):**
 
 ```lm2
 ml\nnom\global_maxpool_s(input_config)
@@ -2367,7 +2525,9 @@ Source: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
@@ -2377,7 +2537,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`global_pool_build`](../ml.lm2#L6204):**
+**Call shape [`global_pool_build`](../ml.lm2#L6934):**
 
 ```lm2
 ml\nnom\global_pool_build(input_layer)
@@ -2395,7 +2555,9 @@ Source: [nnom_global_pool.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_global_pool_config_t_9ef918a1eb` | — |
+| `config` | `@const_nnom_global_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
@@ -2403,7 +2565,7 @@ nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`global_sumpool_s`](../ml.lm2#L3861):**
+**Call shape [`global_sumpool_s`](../ml.lm2#L6583):**
 
 ```lm2
 ml\nnom\global_sumpool_s(input_config)
@@ -2423,7 +2585,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
@@ -2433,7 +2597,7 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_build`](../ml.lm2#L6411):**
+**Call shape [`gru_cell_build`](../ml.lm2#L7141):**
 
 ```lm2
 ml\nnom\gru_cell_build(input_cell)
@@ -2451,7 +2615,9 @@ Source: [nnom_gru_cell.c:58](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
@@ -2459,7 +2625,7 @@ nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_free`](../ml.lm2#L6416):**
+**Call shape [`gru_cell_free`](../ml.lm2#L7146):**
 
 ```lm2
 ml\nnom\gru_cell_free(input_cell)
@@ -2479,7 +2645,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
@@ -2487,7 +2655,7 @@ nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`gru_cell_run`](../ml.lm2#L6421):**
+**Call shape [`gru_cell_run`](../ml.lm2#L7151):**
 
 ```lm2
 ml\nnom\gru_cell_run(input_cell)
@@ -2507,7 +2675,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_gru_cell_config_t_aa5c823a76` | — |
+| `config` | `@const_nnom_gru_cell_config_t` | — |
+
+**LMX result type:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
@@ -2517,7 +2687,7 @@ gru
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`gru_cell_s`](../ml.lm2#L3872):**
+**Call shape [`gru_cell_s`](../ml.lm2#L6594):**
 
 ```lm2
 ml\nnom\gru_cell_s(input_config)
@@ -2535,9 +2705,9 @@ Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shape` | `c.nnom_3d_shape_t` | — |
-| `p_in` | `@c.q7_t` | — |
-| `p_out` | `@c.q7_t` | — |
+| `shape` | `nnom_3d_shape_t` | — |
+| `p_in` | `@q7_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
@@ -2551,7 +2721,7 @@ the shape of the data, input data, output data
 
 **Native result:** `void`.
 
-**Call shape [`hwc2chw_q7`](../ml.lm2#L5284):**
+**Call shape [`hwc2chw_q7`](../ml.lm2#L4563):**
 
 ```lm2
 ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
@@ -2569,7 +2739,9 @@ Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
@@ -2579,7 +2751,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`input_build`](../ml.lm2#L6210):**
+**Call shape [`input_build`](../ml.lm2#L6940):**
 
 ```lm2
 ml\nnom\input_build(input_layer)
@@ -2597,7 +2769,9 @@ Source: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
@@ -2607,7 +2781,7 @@ run
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`input_run`](../ml.lm2#L6216):**
+**Call shape [`input_run`](../ml.lm2#L6946):**
 
 ```lm2
 ml\nnom\input_run(input_layer)
@@ -2625,7 +2799,9 @@ Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
+| `config` | `@const_nnom_io_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
@@ -2635,7 +2811,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`input_s`](../ml.lm2#L3883):**
+**Call shape [`input_s`](../ml.lm2#L6605):**
 
 ```lm2
 ml\nnom\input_s(input_config)
@@ -2653,7 +2829,9 @@ Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `targeted_io` | `@c.nnom_layer_io_t` | — |
+| `targeted_io` | `@nnom_layer_io_t` | — |
+
+**LMX result type:** `@nnom_layer_io_t`.
 
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
@@ -2663,7 +2841,7 @@ this function is to add a new IO to current inited IO input, the targeted IO tha
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape [`io_add_aux`](../ml.lm2#L6066):**
+**Call shape [`io_add_aux`](../ml.lm2#L6796):**
 
 ```lm2
 ml\nnom\io_add_aux(input_targeted_io)
@@ -2682,7 +2860,9 @@ Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `owner_layer` | `@` | — |
-| `io` | `@c.nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | — |
+
+**LMX result type:** `@nnom_layer_io_t`.
 
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
@@ -2692,7 +2872,7 @@ this function has to be used while assign a io for a layer. because the io needs
 
 **Native result:** `nnom_layer_io_t *`.
 
-**Call shape [`io_init`](../ml.lm2#L5411):**
+**Call shape [`io_init`](../ml.lm2#L4604):**
 
 ```lm2
 ml\nnom\io_init(input_owner_layer input_io)
@@ -2713,13 +2893,15 @@ Source: [nnom_layers.c:59](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**LMX result type:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t kernel ( size_t h , size_t w )
 ```
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`kernel`](../ml.lm2#L6534):**
+**Call shape [`kernel`](../ml.lm2#L7264):**
 
 ```lm2
 ml\nnom\kernel(input_h input_w)
@@ -2739,10 +2921,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@c.q15_t` | — |
-| `des` | `@c.q15_t` | — |
-| `dec_bit` | `c.uint16_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@q15_t` | — |
+| `des` | `@q15_t` | — |
+| `dec_bit` | `uint16_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
@@ -2752,7 +2934,7 @@ y = 1 - x
 
 **Native result:** `void`.
 
-**Call shape [`local_1_minor_z_q15`](../ml.lm2#L5709):**
+**Call shape [`local_1_minor_z_q15`](../ml.lm2#L5883):**
 
 ```lm2
 ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
@@ -2770,11 +2952,11 @@ Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2784,7 +2966,7 @@ add
 
 **Native result:** `void`.
 
-**Call shape [`local_add_q15`](../ml.lm2#L5727):**
+**Call shape [`local_add_q15`](../ml.lm2#L5847):**
 
 ```lm2
 ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -2802,11 +2984,11 @@ Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -2816,7 +2998,7 @@ add
 
 **Native result:** `void`.
 
-**Call shape [`local_add_q7`](../ml.lm2#L5888):**
+**Call shape [`local_add_q7`](../ml.lm2#L6022):**
 
 ```lm2
 ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -2834,11 +3016,11 @@ Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `negative_slope` | `c.q7_t` | — |
-| `max` | `c.q15_t` | — |
-| `threshold` | `c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `negative_slope` | `q7_t` | — |
+| `max` | `q15_t` | — |
+| `threshold` | `q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
@@ -2848,7 +3030,7 @@ alpha in q7 format with dec_bit=7 max and threshold has the same Q format with t
 
 **Native result:** `void`.
 
-**Call shape [`local_adv_relu_q15`](../ml.lm2#L5626):**
+**Call shape [`local_adv_relu_q15`](../ml.lm2#L5815):**
 
 ```lm2
 ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
@@ -2866,11 +3048,11 @@ Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `max` | `c.q7_t` | — |
-| `threshold` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `alpha` | `q7_t` | — |
+| `max` | `q7_t` | — |
+| `threshold` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
@@ -2880,7 +3062,7 @@ alpha in q7 format with dec_bit=7 max and threshold has the same Q format with t
 
 **Native result:** `void`.
 
-**Call shape [`local_adv_relu_q7`](../ml.lm2#L5801):**
+**Call shape [`local_adv_relu_q7`](../ml.lm2#L5990):**
 
 ```lm2
 ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
@@ -2898,21 +3080,21 @@ Source: [nnom_local.c:1518](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2920,7 +3102,7 @@ void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4568):**
+**Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4653):**
 
 ```lm2
 ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2938,21 +3120,21 @@ Source: [nnom_local.h:543](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -2960,7 +3142,7 @@ void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4587):**
+**Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4672):**
 
 ```lm2
 ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2978,21 +3160,21 @@ Source: [nnom_local.h:527](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3000,7 +3182,7 @@ void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q7_CHW`](../ml.lm2#L5001):**
+**Call shape [`local_avepool_q7_CHW`](../ml.lm2#L5149):**
 
 ```lm2
 ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3018,21 +3200,21 @@ Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
@@ -3042,7 +3224,7 @@ Those functions/tables below are partially modifed from CMSIS-NN lib https://git
 
 **Native result:** `void`.
 
-**Call shape [`local_avepool_q7_HWC`](../ml.lm2#L5021):**
+**Call shape [`local_avepool_q7_HWC`](../ml.lm2#L5169):**
 
 ```lm2
 ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3060,28 +3242,28 @@ Source: [nnom_local.h:64](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `const_int8_t_ptr` | — |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3089,7 +3271,7 @@ void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t 
 
 **Native result:** `void`.
 
-**Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4213):**
+**Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4488):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3107,28 +3289,28 @@ Source: [nnom_local.h:692](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_int8_t_210c0a5bf7` | — |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `const_int8_t_ptr` | — |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const uint16_t bias_shift , const uint16_t out_shift , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3136,7 +3318,7 @@ void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t d
 
 **Native result:** `void`.
 
-**Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4162):**
+**Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4437):**
 
 ```lm2
 ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3154,29 +3336,29 @@ Source: [nnom_local.h:233](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3184,7 +3366,7 @@ void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4450):**
+**Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4931):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3202,29 +3384,29 @@ Source: [nnom_local.h:667](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3232,7 +3414,7 @@ void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L4762):**
+**Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L5428):**
 
 ```lm2
 ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3250,29 +3432,29 @@ Source: [nnom_local.h:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3280,7 +3462,7 @@ void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4477):**
+**Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4958):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3298,29 +3480,29 @@ Source: [nnom_local.h:643](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3328,7 +3510,7 @@ void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 
 **Native result:** `void`.
 
-**Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L4789):**
+**Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L5455):**
 
 ```lm2
 ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3346,17 +3528,17 @@ Source: [nnom_local.h:183](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3364,7 +3546,7 @@ void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4283):**
+**Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4833):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3382,17 +3564,17 @@ Source: [nnom_local.h:800](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3400,7 +3582,7 @@ void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_CHW_q7`](../ml.lm2#L5050):**
+**Call shape [`local_cropping_CHW_q7`](../ml.lm2#L5330):**
 
 ```lm2
 ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3418,17 +3600,17 @@ Source: [nnom_local.h:341](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3436,7 +3618,7 @@ void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4298):**
+**Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4848):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3454,17 +3636,17 @@ Source: [nnom_local.h:788](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -3472,7 +3654,7 @@ void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 
 **Native result:** `void`.
 
-**Call shape [`local_cropping_HWC_q7`](../ml.lm2#L5065):**
+**Call shape [`local_cropping_HWC_q7`](../ml.lm2#L5345):**
 
 ```lm2
 ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -3490,29 +3672,29 @@ Source: [nnom_local.h:329](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3520,7 +3702,7 @@ void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4504):**
+**Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4985):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3538,29 +3720,29 @@ Source: [nnom_local.h:739](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3568,7 +3750,7 @@ void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L4816):**
+**Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L5482):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3586,29 +3768,29 @@ Source: [nnom_local.h:280](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3616,7 +3798,7 @@ void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , co
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4531):**
+**Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L5012):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3634,29 +3816,29 @@ Source: [nnom_local.h:714](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `wt` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | kernel weights |
-| `ch_im_out` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of filters, i.e., output image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size x |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | filter kernel size y |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride x |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride y |
-| `dilation_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation x |
-| `dilation_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | dilation y |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | bias shifts |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_nnom_qformat_param_t_5c370b1ea3` | output shift |
-| `q_type` | `c.lmx_nnom_nnom_readonly_nnom_qtype_t_e306e1106e` | per channel or per tensor |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y |
-| `bufferA` | `@c.q15_t` | buffer space for input |
-| `bufferB` | `@c.q7_t` | buffer space for output |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `wt` | `@const_q7_t` | kernel weights |
+| `ch_im_out` | `const_uint16_t` | number of filters, i.e., output image channels |
+| `dim_kernel_x` | `const_uint16_t` | filter kernel size x |
+| `dim_kernel_y` | `const_uint16_t` | filter kernel size y |
+| `padding_x` | `const_uint16_t` | padding sizes x |
+| `padding_y` | `const_uint16_t` | padding sizes y |
+| `stride_x` | `const_uint16_t` | stride x |
+| `stride_y` | `const_uint16_t` | stride y |
+| `dilation_x` | `const_uint16_t` | dilation x |
+| `dilation_y` | `const_uint16_t` | dilation y |
+| `bias` | `@const_q7_t` | — |
+| `bias_shift` | `@const_nnom_qformat_param_t` | bias shifts |
+| `out_shift` | `@const_nnom_qformat_param_t` | output shift |
+| `q_type` | `const_nnom_qtype_t` | per channel or per tensor |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y |
+| `bufferA` | `@q15_t` | buffer space for input |
+| `bufferB` | `@q7_t` | buffer space for output |
 
 ```c
 void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const q7_t * wt , const uint16_t ch_im_out , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dilation_x , const uint16_t dilation_y , const q7_t * bias , const nnom_qformat_param_t * bias_shift , const nnom_qformat_param_t * out_shift , const nnom_qtype_t q_type , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q15_t * bufferA , q7_t * bufferB )
@@ -3664,7 +3846,7 @@ void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , cons
 
 **Native result:** `void`.
 
-**Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L4843):**
+**Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L5509):**
 
 ```lm2
 ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -3682,12 +3864,12 @@ Source: [nnom_local.h:255](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `pOut` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | pointer to vector |
+| `pM` | `@const_q15_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pOut` | `@q15_t` | — |
 
 ```c
 void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3695,7 +3877,7 @@ void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_ve
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q15`](../ml.lm2#L4683):**
+**Call shape [`local_dot_q15`](../ml.lm2#L5047):**
 
 ```lm2
 ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3713,12 +3895,12 @@ Source: [nnom_local.h:813](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `pM` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `pOut` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | — |
+| `pM` | `@const_q15_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `num_of_rows` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `pOut` | `@q15_t` | — |
 
 ```c
 void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q15_t * pOut )
@@ -3726,7 +3908,7 @@ void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t di
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q15_opt`](../ml.lm2#L4693):**
+**Call shape [`local_dot_q15_opt`](../ml.lm2#L5057):**
 
 ```lm2
 ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3746,12 +3928,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `pOut` | `@c.q7_t` | — |
+| `pV` | `@const_q7_t` | pointer to vector |
+| `pM` | `@const_q7_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pOut` | `@q7_t` | — |
 
 ```c
 void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3759,7 +3941,7 @@ void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec ,
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q7`](../ml.lm2#L4952):**
+**Call shape [`local_dot_q7`](../ml.lm2#L5541):**
 
 ```lm2
 ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3777,12 +3959,12 @@ Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `pOut` | `@c.q7_t` | — |
+| `pV` | `@const_q7_t` | pointer to vector |
+| `pM` | `@const_q7_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `pOut` | `@q7_t` | — |
 
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
@@ -3792,7 +3974,7 @@ matrix dot, it takes reorderd weight as input, (see dense layer for detail. this
 
 **Native result:** `void`.
 
-**Call shape [`local_dot_q7_opt`](../ml.lm2#L4964):**
+**Call shape [`local_dot_q7_opt`](../ml.lm2#L5553):**
 
 ```lm2
 ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -3810,15 +3992,15 @@ Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q15_t` | output |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | pointer to vector |
+| `pM` | `@const_q7_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q15_t` | output |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3828,7 +4010,7 @@ original implementation this support none bias, the it will perform like a dot. 
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4651):**
+**Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L5083):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3846,15 +4028,15 @@ Source: [nnom_local.h:827](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q15_t` | — |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q15_t` | — |
+| `pM` | `@const_q7_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `num_of_rows` | `const_uint16_t` | — |
+| `bias_shift` | `const_uint16_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q15_t` | — |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
@@ -3862,7 +4044,7 @@ void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * 
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4664):**
+**Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L5096):**
 
 ```lm2
 ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3882,15 +4064,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q7_t` | output operand |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q7_t` | pointer to vector |
+| `pM` | `@const_q7_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q7_t` | output operand |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3898,7 +4080,7 @@ void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_q7`](../ml.lm2#L5120):**
+**Call shape [`local_fully_connected_q7`](../ml.lm2#L5578):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3916,15 +4098,15 @@ Source: [nnom_local.h:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pV` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to vector |
-| `pM` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | pointer to matrix |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | length of the vector |
-| `num_of_rows` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | numCol of A |
-| `bias_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of left-shift for bias |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | amount of right-shift for output |
-| `bias` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `pOut` | `@c.q7_t` | output operand |
-| `vec_buffer` | `@c.q15_t` | — |
+| `pV` | `@const_q7_t` | pointer to vector |
+| `pM` | `@const_q7_t` | pointer to matrix |
+| `dim_vec` | `const_uint16_t` | length of the vector |
+| `num_of_rows` | `const_uint16_t` | numCol of A |
+| `bias_shift` | `const_uint16_t` | amount of left-shift for bias |
+| `out_shift` | `const_uint16_t` | amount of right-shift for output |
+| `bias` | `@const_q7_t` | — |
+| `pOut` | `@q7_t` | output operand |
+| `vec_buffer` | `@q15_t` | — |
 
 ```c
 void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q7_t * pOut , q15_t * vec_buffer )
@@ -3932,7 +4114,7 @@ void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const ui
 
 **Native result:** `void`.
 
-**Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5133):**
+**Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5591):**
 
 ```lm2
 ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -3950,9 +4132,9 @@ Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -3962,7 +4144,7 @@ hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.2
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5665):**
+**Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5908):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
@@ -3980,9 +4162,9 @@ Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -3992,7 +4174,7 @@ hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.2
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L5841):**
+**Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L6068):**
 
 ```lm2
 ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
@@ -4010,9 +4192,9 @@ Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
@@ -4022,7 +4204,7 @@ hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_tanh_q15`](../ml.lm2#L5673):**
+**Call shape [`local_hard_tanh_q15`](../ml.lm2#L5916):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
@@ -4040,9 +4222,9 @@ Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `dec_bit` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `dec_bit` | `int16_t` | — |
 
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
@@ -4052,7 +4234,7 @@ hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
-**Call shape [`local_hard_tanh_q7`](../ml.lm2#L5849):**
+**Call shape [`local_hard_tanh_q7`](../ml.lm2#L6076):**
 
 ```lm2
 ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
@@ -4070,9 +4252,9 @@ Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `alpha` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
@@ -4082,7 +4264,7 @@ alpha in q7 format with dec_bit=7
 
 **Native result:** `void`.
 
-**Call shape [`local_leaky_relu_q15`](../ml.lm2#L5640):**
+**Call shape [`local_leaky_relu_q15`](../ml.lm2#L5829):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
@@ -4100,9 +4282,9 @@ Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `alpha` | `c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `alpha` | `q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
@@ -4114,7 +4296,7 @@ alpha in q7 format with dec_bit=7
 
 **Native result:** `void`.
 
-**Call shape [`local_leaky_relu_q7`](../ml.lm2#L5815):**
+**Call shape [`local_leaky_relu_q7`](../ml.lm2#L6004):**
 
 ```lm2
 ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
@@ -4132,20 +4314,20 @@ Source: [nnom_local.c:1504](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4153,7 +4335,7 @@ void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4363):**
+**Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4786):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4171,20 +4353,20 @@ Source: [nnom_local.h:574](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -4192,7 +4374,7 @@ void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4381):**
+**Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4804):**
 
 ```lm2
 ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4210,20 +4392,20 @@ Source: [nnom_local.h:559](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4231,7 +4413,7 @@ void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L4878):**
+**Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L5204):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4249,20 +4431,20 @@ Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4272,7 +4454,7 @@ modified from CMSIS-NN test_ref
 
 **Native result:** `void`.
 
-**Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L4897):**
+**Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L5223):**
 
 ```lm2
 ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -4290,11 +4472,11 @@ Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4304,7 +4486,7 @@ matrix ops q15
 
 **Native result:** `void`.
 
-**Call shape [`local_mult_q15`](../ml.lm2#L5737):**
+**Call shape [`local_mult_q15`](../ml.lm2#L5857):**
 
 ```lm2
 ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4322,11 +4504,11 @@ Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4336,7 +4518,7 @@ matrix ops
 
 **Native result:** `void`.
 
-**Call shape [`local_mult_q7`](../ml.lm2#L5898):**
+**Call shape [`local_mult_q7`](../ml.lm2#L6032):**
 
 ```lm2
 ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4354,11 +4536,11 @@ Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4368,7 +4550,7 @@ matrix operation Q15
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_add_q15`](../ml.lm2#L5590):**
+**Call shape [`local_multiple_add_q15`](../ml.lm2#L5779):**
 
 ```lm2
 ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4386,11 +4568,11 @@ Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4400,7 +4582,7 @@ take multiple blocks (>2) as input
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_add_q7`](../ml.lm2#L5765):**
+**Call shape [`local_multiple_add_q7`](../ml.lm2#L5954):**
 
 ```lm2
 ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4418,11 +4600,11 @@ Source: [nnom_local.h:430](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4430,7 +4612,7 @@ void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_mult_q15`](../ml.lm2#L5599):**
+**Call shape [`local_multiple_mult_q15`](../ml.lm2#L5788):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4450,11 +4632,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4462,7 +4644,7 @@ void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t 
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_mult_q7`](../ml.lm2#L5774):**
+**Call shape [`local_multiple_mult_q7`](../ml.lm2#L5963):**
 
 ```lm2
 ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4482,11 +4664,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q15_t` | — |
+| `p_dst` | `@q15_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q15_t` | — |
 
 ```c
 void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
@@ -4494,7 +4676,7 @@ void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_sub_q15`](../ml.lm2#L5608):**
+**Call shape [`local_multiple_sub_q15`](../ml.lm2#L5797):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4514,11 +4696,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p_dst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_int16_t_23bae81949` | — |
-| `block_size` | `c.uint32_t` | — |
-| `num_block` | `c.uint32_t` | — |
-| `p_src` | `@@c.q7_t` | — |
+| `p_dst` | `@q7_t` | — |
+| `out_shift` | `const_int16_t` | — |
+| `block_size` | `uint32_t` | — |
+| `num_block` | `uint32_t` | — |
+| `p_src` | `@@q7_t` | — |
 
 ```c
 void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
@@ -4526,7 +4708,7 @@ void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 
 **Native result:** `void`.
 
-**Call shape [`local_multiple_sub_q7`](../ml.lm2#L5783):**
+**Call shape [`local_multiple_sub_q7`](../ml.lm2#L5972):**
 
 ```lm2
 ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -4546,10 +4728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `des` | `@c.q7_t` | — |
-| `shift` | `c.uint32_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q15_t` | — |
+| `des` | `@q7_t` | — |
+| `shift` | `uint32_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
@@ -4561,7 +4743,7 @@ right shift q15 to q7
 
 **Native result:** `void`.
 
-**Call shape [`local_q15_to_q7`](../ml.lm2#L4709):**
+**Call shape [`local_q15_to_q7`](../ml.lm2#L5112):**
 
 ```lm2
 ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
@@ -4579,9 +4761,9 @@ Source: [nnom_local.c:1679](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `des` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q7_t` | — |
+| `des` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4589,7 +4771,7 @@ void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_q7_to_q15`](../ml.lm2#L5201):**
+**Call shape [`local_q7_to_q15`](../ml.lm2#L5604):**
 
 ```lm2
 ml\nnom\local_q7_to_q15(input_src input_des input_size)
@@ -4609,9 +4791,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `des` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `src` | `@const_q7_t` | — |
+| `des` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
@@ -4621,7 +4803,7 @@ Convert Q7 to Q15
 
 **Native result:** `void`.
 
-**Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5209):**
+**Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5612):**
 
 ```lm2
 ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
@@ -4639,8 +4821,8 @@ Source: [nnom_local.h:879](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_relu_q15 ( q15_t * data , uint32_t size )
@@ -4648,7 +4830,7 @@ void local_relu_q15 ( q15_t * data , uint32_t size )
 
 **Native result:** `void`.
 
-**Call shape [`local_relu_q15`](../ml.lm2#L5651):**
+**Call shape [`local_relu_q15`](../ml.lm2#L5894):**
 
 ```lm2
 ml\nnom\local_relu_q15(input_data input_size)
@@ -4668,8 +4850,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
@@ -4679,7 +4861,7 @@ relu
 
 **Native result:** `void`.
 
-**Call shape [`local_relu_q7`](../ml.lm2#L5827):**
+**Call shape [`local_relu_q7`](../ml.lm2#L6054):**
 
 ```lm2
 ml\nnom\local_relu_q7(input_data input_size)
@@ -4697,9 +4879,9 @@ Source: [nnom_local.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.uint16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `uint16_t` | — |
 
 ```c
 void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -4707,7 +4889,7 @@ void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_sigmoid_q15`](../ml.lm2#L5686):**
+**Call shape [`local_sigmoid_q15`](../ml.lm2#L5929):**
 
 ```lm2
 ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
@@ -4727,9 +4909,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `int16_t` | — |
 
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -4739,7 +4921,7 @@ sigmoid
 
 **Native result:** `void`.
 
-**Call shape [`local_sigmoid_q7`](../ml.lm2#L5862):**
+**Call shape [`local_sigmoid_q7`](../ml.lm2#L6089):**
 
 ```lm2
 ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
@@ -4757,9 +4939,9 @@ Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `p_out` | `@c.q15_t` | — |
+| `vec_in` | `@const_q15_t` | — |
+| `dim_vec` | `const_uint16_t` | — |
+| `p_out` | `@q15_t` | — |
 
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
@@ -4769,7 +4951,7 @@ This softmax is a copy from ARM CMSIS implimentation as it was efficient and wri
 
 **Native result:** `void`.
 
-**Call shape [`local_softmax_q15`](../ml.lm2#L4397):**
+**Call shape [`local_softmax_q15`](../ml.lm2#L5028):**
 
 ```lm2
 ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
@@ -4787,9 +4969,9 @@ Source: [nnom_local_q15.c:1275](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vec_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | — |
-| `dim_vec` | `c.lmx_nnom_nnom_readonly_uint32_t_b2c366cf1d` | — |
-| `p_out` | `@c.q7_t` | — |
+| `vec_in` | `@const_q7_t` | — |
+| `dim_vec` | `const_uint32_t` | — |
+| `p_out` | `@q7_t` | — |
 
 ```c
 void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_out )
@@ -4797,7 +4979,7 @@ void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_
 
 **Native result:** `void`.
 
-**Call shape [`local_softmax_q7`](../ml.lm2#L5188):**
+**Call shape [`local_softmax_q7`](../ml.lm2#L5522):**
 
 ```lm2
 ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
@@ -4817,11 +4999,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q15_t` | — |
-| `pSrcB` | `@c.q15_t` | — |
-| `pDst` | `@c.q15_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q15_t` | — |
+| `pSrcB` | `@q15_t` | — |
+| `pDst` | `@q15_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4831,7 +5013,7 @@ sub
 
 **Native result:** `void`.
 
-**Call shape [`local_sub_q15`](../ml.lm2#L5747):**
+**Call shape [`local_sub_q15`](../ml.lm2#L5867):**
 
 ```lm2
 ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4849,11 +5031,11 @@ Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pSrcA` | `@c.q7_t` | — |
-| `pSrcB` | `@c.q7_t` | — |
-| `pDst` | `@c.q7_t` | — |
-| `out_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
-| `blockSize` | `c.uint32_t` | — |
+| `pSrcA` | `@q7_t` | — |
+| `pSrcB` | `@q7_t` | — |
+| `pDst` | `@q7_t` | — |
+| `out_shift` | `const_uint16_t` | — |
+| `blockSize` | `uint32_t` | — |
 
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
@@ -4863,7 +5045,7 @@ sub
 
 **Native result:** `void`.
 
-**Call shape [`local_sub_q7`](../ml.lm2#L5908):**
+**Call shape [`local_sub_q7`](../ml.lm2#L6042):**
 
 ```lm2
 ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -4881,21 +5063,21 @@ Source: [nnom_local.h:427](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4903,7 +5085,7 @@ void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4606):**
+**Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4691):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -4921,21 +5103,21 @@ Source: [nnom_local.h:605](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `output_shift` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output right shift |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `output_shift` | `const_uint16_t` | output right shift |
+| `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q15_t * Im_out )
@@ -4943,7 +5125,7 @@ void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4625):**
+**Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4710):**
 
 ```lm2
 ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -4961,20 +5143,20 @@ Source: [nnom_local.h:589](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -4982,7 +5164,7 @@ void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L4915):**
+**Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L5241):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5000,20 +5182,20 @@ Source: [nnom_local.h:145](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `padding_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `padding_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes |
-| `stride_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `stride_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | stride |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, size = 4*output_size |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `padding_x` | `const_uint16_t` | padding sizes |
+| `padding_y` | `const_uint16_t` | padding sizes |
+| `stride_x` | `const_uint16_t` | stride |
+| `stride_y` | `const_uint16_t` | stride |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, size = 4*output_size |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5021,7 +5203,7 @@ void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 
 **Native result:** `void`.
 
-**Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L4933):**
+**Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L5259):**
 
 ```lm2
 ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5039,9 +5221,9 @@ Source: [nnom_local.h:130](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q15_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.uint16_t` | — |
+| `data` | `@q15_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `uint16_t` | — |
 
 ```c
 void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
@@ -5049,7 +5231,7 @@ void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 
 **Native result:** `void`.
 
-**Call shape [`local_tanh_q15`](../ml.lm2#L5693):**
+**Call shape [`local_tanh_q15`](../ml.lm2#L5936):**
 
 ```lm2
 ml\nnom\local_tanh_q15(input_data input_size input_int_width)
@@ -5069,9 +5251,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.q7_t` | — |
-| `size` | `c.uint32_t` | — |
-| `int_width` | `c.int16_t` | — |
+| `data` | `@q7_t` | — |
+| `size` | `uint32_t` | — |
+| `int_width` | `int16_t` | — |
 
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
@@ -5081,7 +5263,7 @@ tanh
 
 **Native result:** `void`.
 
-**Call shape [`local_tanh_q7`](../ml.lm2#L5870):**
+**Call shape [`local_tanh_q7`](../ml.lm2#L6097):**
 
 ```lm2
 ml\nnom\local_tanh_q7(input_data input_size input_int_width)
@@ -5099,16 +5281,16 @@ Source: [nnom_local.h:396](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5116,7 +5298,7 @@ void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4240):**
+**Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4737):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5134,16 +5316,16 @@ Source: [nnom_local.h:632](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q15_t` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q15_t` | — |
 
 ```c
 void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q15_t * Im_out )
@@ -5151,7 +5333,7 @@ void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4254):**
+**Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4751):**
 
 ```lm2
 ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5169,16 +5351,16 @@ Source: [nnom_local.h:621](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5186,7 +5368,7 @@ void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L5160):**
+**Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L5286):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5204,16 +5386,16 @@ Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension x or W |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimension y or H |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `dim_kernel_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_kernel_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | window kernel size |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x or W |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension y or H |
-| `bufferA` | `@c.q7_t` | a buffer for local storage, NULL by now |
-| `Im_out` | `@c.q7_t` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimension x or W |
+| `dim_im_in_y` | `const_uint16_t` | input image dimension y or H |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `dim_kernel_x` | `const_uint16_t` | window kernel size |
+| `dim_kernel_y` | `const_uint16_t` | window kernel size |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x or W |
+| `dim_im_out_y` | `const_uint16_t` | output image dimension y or H |
+| `bufferA` | `@q7_t` | a buffer for local storage, NULL by now |
+| `Im_out` | `@q7_t` | — |
 
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
@@ -5223,7 +5405,7 @@ customised up sample pooling
 
 **Native result:** `void`.
 
-**Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L5175):**
+**Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L5301):**
 
 ```lm2
 ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -5241,17 +5423,17 @@ Source: [nnom_local.h:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5259,7 +5441,7 @@ void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4313):**
+**Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4863):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5277,17 +5459,17 @@ Source: [nnom_local.h:776](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5295,7 +5477,7 @@ void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L5080):**
+**Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L5360):**
 
 ```lm2
 ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5313,17 +5495,17 @@ Source: [nnom_local.h:317](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q15_t_f03962b518` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q15_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q15_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q15_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q15_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5331,7 +5513,7 @@ void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4328):**
+**Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4878):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5349,17 +5531,17 @@ Source: [nnom_local.h:764](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `Im_in` | `c.lmx_nnom_nnom_readonly_q7_t_3be7e1b9ab` | input image |
-| `dim_im_in_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention x |
-| `dim_im_in_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | input image dimention y |
-| `ch_im_in` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | number of input image channels |
-| `padding_top` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_bottom` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes y |
-| `padding_left` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `padding_right` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | padding sizes x |
-| `Im_out` | `@c.q7_t` | output image |
-| `dim_im_out_x` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | output image dimension x |
-| `dim_im_out_y` | `c.lmx_nnom_nnom_readonly_uint16_t_cb686a88b3` | — |
+| `Im_in` | `@const_q7_t` | input image |
+| `dim_im_in_x` | `const_uint16_t` | input image dimention x |
+| `dim_im_in_y` | `const_uint16_t` | input image dimention y |
+| `ch_im_in` | `const_uint16_t` | number of input image channels |
+| `padding_top` | `const_uint16_t` | padding sizes y |
+| `padding_bottom` | `const_uint16_t` | padding sizes y |
+| `padding_left` | `const_uint16_t` | padding sizes x |
+| `padding_right` | `const_uint16_t` | padding sizes x |
+| `Im_out` | `@q7_t` | output image |
+| `dim_im_out_x` | `const_uint16_t` | output image dimension x |
+| `dim_im_out_y` | `const_uint16_t` | — |
 
 ```c
 void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t padding_top , const uint16_t padding_bottom , const uint16_t padding_left , const uint16_t padding_right , q7_t * Im_out , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y )
@@ -5367,7 +5549,7 @@ void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 
 **Native result:** `void`.
 
-**Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L5095):**
+**Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L5375):**
 
 ```lm2
 ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -5385,7 +5567,9 @@ Source: [nnom_local.h:305](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
@@ -5393,7 +5577,7 @@ nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_free`](../ml.lm2#L6426):**
+**Call shape [`lstm_cell_free`](../ml.lm2#L7156):**
 
 ```lm2
 ml\nnom\lstm_cell_free(input_cell)
@@ -5413,7 +5597,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
@@ -5423,7 +5609,7 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L6432):**
+**Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L7162):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_build(input_cell)
@@ -5441,7 +5627,9 @@ Source: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
@@ -5451,7 +5639,7 @@ Q7 input output Q7 weights Q15 states and intermediate buffer
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L6438):**
+**Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L7168):**
 
 ```lm2
 ml\nnom\lstm_cell_q7_q15_run(input_cell)
@@ -5469,7 +5657,9 @@ Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc059
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_lstm_cell_config_t_31a5ec5be2` | — |
+| `config` | `@const_nnom_lstm_cell_config_t` | — |
+
+**LMX result type:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
@@ -5483,7 +5673,7 @@ type of activation
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`lstm_cell_s`](../ml.lm2#L3911):**
+**Call shape [`lstm_cell_s`](../ml.lm2#L6633):**
 
 ```lm2
 ml\nnom\lstm_cell_s(input_config)
@@ -5501,7 +5691,9 @@ Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
@@ -5511,7 +5703,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`maxpool_build`](../ml.lm2#L6222):**
+**Call shape [`maxpool_build`](../ml.lm2#L6952):**
 
 ```lm2
 ml\nnom\maxpool_build(input_layer)
@@ -5529,7 +5721,9 @@ Source: [nnom_maxpool.h:51](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t maxpool_run ( nnom_layer_t * layer )
@@ -5537,7 +5731,7 @@ nnom_status_t maxpool_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`maxpool_run`](../ml.lm2#L6227):**
+**Call shape [`maxpool_run`](../ml.lm2#L6957):**
 
 ```lm2
 ml\nnom\maxpool_run(input_layer)
@@ -5557,7 +5751,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
@@ -5567,7 +5763,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`maxpool_s`](../ml.lm2#L3949):**
+**Call shape [`maxpool_s`](../ml.lm2#L6671):**
 
 ```lm2
 ml\nnom\maxpool_s(input_config)
@@ -5585,9 +5781,11 @@ Source: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `input` | `@c.nnom_layer_t` | — |
-| `output` | `@c.nnom_layer_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `input` | `@nnom_layer_t` | — |
+| `output` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
@@ -5601,7 +5799,7 @@ in this case, if output = NULL, the compile can find it by its own.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_compile`](../ml.lm2#L5484):**
+**Call shape [`model_compile`](../ml.lm2#L5673):**
 
 ```lm2
 ml\nnom\model_compile(input_m input_input input_output)
@@ -5619,7 +5817,7 @@ Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_delete ( nnom_model_t * m )
@@ -5629,7 +5827,7 @@ delete model.
 
 **Native result:** `void`.
 
-**Call shape [`model_delete`](../ml.lm2#L6350):**
+**Call shape [`model_delete`](../ml.lm2#L7080):**
 
 ```lm2
 ml\nnom\model_delete(input_m)
@@ -5647,7 +5845,7 @@ Source: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_delete_callback ( nnom_model_t * m )
@@ -5657,7 +5855,7 @@ delete callback.
 
 **Native result:** `void`.
 
-**Call shape [`model_delete_callback`](../ml.lm2#L6356):**
+**Call shape [`model_delete_callback`](../ml.lm2#L7086):**
 
 ```lm2
 ml\nnom\model_delete_callback(input_m)
@@ -5675,7 +5873,7 @@ Source: [nnom.c:1085](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_io_format ( nnom_model_t * m )
@@ -5683,7 +5881,7 @@ void model_io_format ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_io_format`](../ml.lm2#L6361):**
+**Call shape [`model_io_format`](../ml.lm2#L7091):**
 
 ```lm2
 ml\nnom\model_io_format(input_m)
@@ -5703,7 +5901,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_run ( nnom_model_t * m )
@@ -5715,7 +5915,7 @@ run all layers.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_run`](../ml.lm2#L6335):**
+**Call shape [`model_run`](../ml.lm2#L7065):**
 
 ```lm2
 ml\nnom\model_run(input_m)
@@ -5733,8 +5933,10 @@ Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `layer_callback` | `c.lmx_nnom_nnom_nnom_status_t_nnom_model_t_m_nnom_layer_t_layer_367741a150` | — |
+| `m` | `@nnom_model_t` | — |
+| `layer_callback` | `model_set_callback_layer_callback_callback` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
@@ -5746,7 +5948,7 @@ callback, called after each layer has finished the calculation.
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`model_set_callback`](../ml.lm2#L5451):**
+**Call shape [`model_set_callback`](../ml.lm2#L5640):**
 
 ```lm2
 ml\nnom\model_set_callback(input_m input_layer_callback)
@@ -5764,7 +5966,7 @@ Source: [nnom.c:1075](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
 
 ```c
 void model_stat ( nnom_model_t * m )
@@ -5772,7 +5974,7 @@ void model_stat ( nnom_model_t * m )
 
 **Native result:** `void`.
 
-**Call shape [`model_stat`](../ml.lm2#L6366):**
+**Call shape [`model_stat`](../ml.lm2#L7096):**
 
 ```lm2
 ml\nnom\model_stat(input_m)
@@ -5792,7 +5994,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t mult_run ( nnom_layer_t * layer )
@@ -5800,7 +6004,7 @@ nnom_status_t mult_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`mult_run`](../ml.lm2#L6232):**
+**Call shape [`mult_run`](../ml.lm2#L6962):**
 
 ```lm2
 ml\nnom\mult_run(input_layer)
@@ -5820,7 +6024,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
@@ -5828,7 +6034,7 @@ nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`mult_s`](../ml.lm2#L3927):**
+**Call shape [`mult_s`](../ml.lm2#L6649):**
 
 ```lm2
 ml\nnom\mult_s(input_config)
@@ -5848,7 +6054,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**LMX result type:** `@nnom_model_t`.
 
 ```c
 nnom_model_t * new_model ( nnom_model_t * m )
@@ -5860,7 +6068,7 @@ when model=NULL, it create a new sequential model
 
 **Native result:** `nnom_model_t *`.
 
-**Call shape [`new_model`](../ml.lm2#L6325):**
+**Call shape [`new_model`](../ml.lm2#L7055):**
 
 ```lm2
 ml\nnom\new_model(input_m)
@@ -5878,9 +6086,11 @@ Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.nnom_qtype_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `num_channel` | `c.uint32_t` | — |
+| `type` | `nnom_qtype_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `num_channel` | `uint32_t` | — |
+
+**LMX result type:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
@@ -5890,7 +6100,7 @@ initialise/create new tensor
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`new_tensor`](../ml.lm2#L5312):**
+**Call shape [`new_tensor`](../ml.lm2#L4591):**
 
 ```lm2
 ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
@@ -5909,7 +6119,9 @@ Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `size_t` | — |
-| `alignment` | `c.uint32_t` | — |
+| `alignment` | `uint32_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
@@ -5919,7 +6131,7 @@ utils
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_alignto`](../ml.lm2#L5936):**
+**Call shape [`nnom_alignto`](../ml.lm2#L6125):**
 
 ```lm2
 ml\nnom\nnom_alignto(input_value input_alignment)
@@ -5945,7 +6157,7 @@ void nnom_free ( void * p )
 
 **Native result:** `void`.
 
-**Call shape [`nnom_free`](../ml.lm2#L6002):**
+**Call shape [`nnom_free`](../ml.lm2#L6495):**
 
 ```lm2
 ml\nnom\nnom_free(input_p)
@@ -5965,7 +6177,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hook` | `@c.nnom_layer_hook_t` | — |
+| `hook` | `@nnom_layer_hook_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
@@ -5975,7 +6189,7 @@ return the length of the hook lists
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_hook_length`](../ml.lm2#L6044):**
+**Call shape [`nnom_hook_length`](../ml.lm2#L6774):**
 
 ```lm2
 ml\nnom\nnom_hook_length(input_hook)
@@ -5993,7 +6207,9 @@ Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@c.nnom_layer_io_t` | — |
+| `io` | `@nnom_layer_io_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
@@ -6003,7 +6219,7 @@ return the length of the io lists
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_io_length`](../ml.lm2#L6055):**
+**Call shape [`nnom_io_length`](../ml.lm2#L6785):**
 
 ```lm2
 ml\nnom\nnom_io_length(input_io)
@@ -6023,13 +6239,15 @@ Source: [nnom.c:456](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * nnom_malloc ( size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`nnom_malloc`](../ml.lm2#L6563):**
+**Call shape [`nnom_malloc`](../ml.lm2#L7293):**
 
 ```lm2
 ml\nnom\nnom_malloc(input_size)
@@ -6051,6 +6269,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * nnom_mem ( size_t size )
 ```
@@ -6059,7 +6279,7 @@ memory (malloc + memeset 0)
 
 **Native result:** `void *`.
 
-**Call shape [`nnom_mem`](../ml.lm2#L6569):**
+**Call shape [`nnom_mem`](../ml.lm2#L7299):**
 
 ```lm2
 ml\nnom\nnom_mem(input_size)
@@ -6077,6 +6297,8 @@ Source: [nnom.h:384](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t nnom_mem_stat ( void )
 ```
@@ -6085,7 +6307,7 @@ get how much memory has been taken
 
 **Native result:** `size_t`.
 
-**Call shape [`nnom_mem_stat`](../ml.lm2#L5993):**
+**Call shape [`nnom_mem_stat`](../ml.lm2#L6466):**
 
 ```lm2
 ml\nnom\nnom_mem_stat()
@@ -6103,9 +6325,11 @@ Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `label` | `@c.uint32_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `label` | `@uint32_t` | — |
 | `prob` | `@float` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
@@ -6123,7 +6347,7 @@ this api test one set of data, return the prediction
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`nnom_predict`](../ml.lm2#L5499):**
+**Call shape [`nnom_predict`](../ml.lm2#L5688):**
 
 ```lm2
 ml\nnom\nnom_predict(input_m input_label input_prob)
@@ -6152,7 +6376,7 @@ local static functions when libc is not available
 
 **Native result:** `void`.
 
-**Call shape [`nnom_set_static_buf`](../ml.lm2#L5423):**
+**Call shape [`nnom_set_static_buf`](../ml.lm2#L4616):**
 
 ```lm2
 ml\nnom\nnom_set_static_buf(input_buf input_size)
@@ -6170,7 +6394,9 @@ Source: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
@@ -6192,7 +6418,9 @@ Source: [nnom_output.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t output_run ( nnom_layer_t * layer )
@@ -6200,7 +6428,7 @@ nnom_status_t output_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`output_run`](../ml.lm2#L6237):**
+**Call shape [`output_run`](../ml.lm2#L6967):**
 
 ```lm2
 ml\nnom\output_run(input_layer)
@@ -6220,7 +6448,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_io_config_t_5ed8f4d331` | — |
+| `config` | `@const_nnom_io_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
@@ -6230,7 +6460,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`output_s`](../ml.lm2#L3889):**
+**Call shape [`output_s`](../ml.lm2#L6611):**
 
 ```lm2
 ml\nnom\output_s(input_config)
@@ -6248,10 +6478,12 @@ Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
-| `buf_prediction` | `@c.int8_t` | — |
+| `m` | `@nnom_model_t` | — |
+| `buf_prediction` | `@int8_t` | — |
 | `label_num` | `size_t` | — |
 | `top_k_size` | `size_t` | — |
+
+**LMX result type:** `@nnom_predict_t`.
 
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
@@ -6261,7 +6493,7 @@ create a prediction input model, the buf pointer to the softwmax output (Tempora
 
 **Native result:** `nnom_predict_t *`.
 
-**Call shape [`prediction_create`](../ml.lm2#L5469):**
+**Call shape [`prediction_create`](../ml.lm2#L5658):**
 
 ```lm2
 ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
@@ -6279,7 +6511,7 @@ Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_delete ( nnom_predict_t * pre )
@@ -6289,7 +6521,7 @@ free all resources
 
 **Native result:** `void`.
 
-**Call shape [`prediction_delete`](../ml.lm2#L6376):**
+**Call shape [`prediction_delete`](../ml.lm2#L7106):**
 
 ```lm2
 ml\nnom\prediction_delete(input_pre)
@@ -6307,7 +6539,7 @@ Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_end ( nnom_predict_t * pre )
@@ -6317,7 +6549,7 @@ to mark prediction finished
 
 **Native result:** `void`.
 
-**Call shape [`prediction_end`](../ml.lm2#L6382):**
+**Call shape [`prediction_end`](../ml.lm2#L7112):**
 
 ```lm2
 ml\nnom\prediction_end(input_pre)
@@ -6335,7 +6567,7 @@ Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
@@ -6345,7 +6577,7 @@ print matrix
 
 **Native result:** `void`.
 
-**Call shape [`prediction_matrix`](../ml.lm2#L6388):**
+**Call shape [`prediction_matrix`](../ml.lm2#L7118):**
 
 ```lm2
 ml\nnom\prediction_matrix(input_pre)
@@ -6363,10 +6595,12 @@ Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
-| `true_label` | `c.uint32_t` | — |
-| `predict_label` | `@c.uint32_t` | — |
+| `pre` | `@nnom_predict_t` | — |
+| `true_label` | `uint32_t` | — |
+| `predict_label` | `@uint32_t` | — |
 | `prob` | `@float` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
@@ -6376,7 +6610,7 @@ after a new data is set in input feed data to prediction input the current label
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`prediction_run`](../ml.lm2#L5517):**
+**Call shape [`prediction_run`](../ml.lm2#L5706):**
 
 ```lm2
 ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
@@ -6394,7 +6628,7 @@ Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_summary ( nnom_predict_t * pre )
@@ -6404,7 +6638,7 @@ this function is to print sumarry
 
 **Native result:** `void`.
 
-**Call shape [`prediction_summary`](../ml.lm2#L6394):**
+**Call shape [`prediction_summary`](../ml.lm2#L7124):**
 
 ```lm2
 ml\nnom\prediction_summary(input_pre)
@@ -6422,7 +6656,7 @@ Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pre` | `@c.nnom_predict_t` | — |
+| `pre` | `@nnom_predict_t` | — |
 
 ```c
 void prediction_top_k ( nnom_predict_t * pre )
@@ -6434,7 +6668,7 @@ top-k
 
 **Native result:** `void`.
 
-**Call shape [`prediction_top_k`](../ml.lm2#L6400):**
+**Call shape [`prediction_top_k`](../ml.lm2#L7130):**
 
 ```lm2
 ml\nnom\prediction_top_k(input_pre)
@@ -6452,7 +6686,9 @@ Source: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_build ( nnom_layer_t * layer )
@@ -6460,7 +6696,7 @@ nnom_status_t reshape_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`reshape_build`](../ml.lm2#L6242):**
+**Call shape [`reshape_build`](../ml.lm2#L6972):**
 
 ```lm2
 ml\nnom\reshape_build(input_layer)
@@ -6480,7 +6716,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_free ( nnom_layer_t * layer )
@@ -6502,7 +6740,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
@@ -6512,7 +6752,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`reshape_run`](../ml.lm2#L6248):**
+**Call shape [`reshape_run`](../ml.lm2#L6978):**
 
 ```lm2
 ml\nnom\reshape_run(input_layer)
@@ -6530,7 +6770,9 @@ Source: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_reshape_config_t_cf8b4ce91e` | — |
+| `config` | `@const_nnom_reshape_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
@@ -6540,7 +6782,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`reshape_s`](../ml.lm2#L3966):**
+**Call shape [`reshape_s`](../ml.lm2#L6688):**
 
 ```lm2
 ml\nnom\reshape_s(input_config)
@@ -6558,7 +6800,9 @@ Source: [nnom_reshape.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_build ( nnom_layer_t * layer )
@@ -6566,7 +6810,7 @@ nnom_status_t rnn_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_build`](../ml.lm2#L6253):**
+**Call shape [`rnn_build`](../ml.lm2#L6983):**
 
 ```lm2
 ml\nnom\rnn_build(input_layer)
@@ -6586,7 +6830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_free ( nnom_layer_t * layer )
@@ -6594,7 +6840,7 @@ nnom_status_t rnn_free ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_free`](../ml.lm2#L6258):**
+**Call shape [`rnn_free`](../ml.lm2#L6988):**
 
 ```lm2
 ml\nnom\rnn_free(input_layer)
@@ -6614,7 +6860,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t rnn_run ( nnom_layer_t * layer )
@@ -6622,7 +6870,7 @@ nnom_status_t rnn_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`rnn_run`](../ml.lm2#L6263):**
+**Call shape [`rnn_run`](../ml.lm2#L6993):**
 
 ```lm2
 ml\nnom\rnn_run(input_layer)
@@ -6642,8 +6890,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_rnn_config_t_b5ab49fc6c` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+| `config` | `@const_nnom_rnn_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
@@ -6655,7 +6905,7 @@ RNN
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`rnn_s`](../ml.lm2#L5530):**
+**Call shape [`rnn_s`](../ml.lm2#L5719):**
 
 ```lm2
 ml\nnom\rnn_s(input_cell input_config)
@@ -6673,7 +6923,9 @@ Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.nnom_model_t` | — |
+| `m` | `@nnom_model_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t sequencial_compile ( nnom_model_t * m )
@@ -6686,7 +6938,7 @@ this does not require specified Input / Output layers
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sequencial_compile`](../ml.lm2#L6341):**
+**Call shape [`sequencial_compile`](../ml.lm2#L7071):**
 
 ```lm2
 ml\nnom\sequencial_compile(input_m)
@@ -6708,6 +6960,8 @@ Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 | `w` | `size_t` | — |
 | `c` | `size_t` | — |
 
+**LMX result type:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 ```
@@ -6716,7 +6970,7 @@ properties
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`shape`](../ml.lm2#L6554):**
+**Call shape [`shape`](../ml.lm2#L7284):**
 
 ```lm2
 ml\nnom\shape(input_h input_w input_c)
@@ -6734,7 +6988,9 @@ Source: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.nnom_3d_shape_t` | — |
+| `s` | `@nnom_3d_shape_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
@@ -6744,7 +7000,7 @@ nnom_qformat_t qformat(int8_t m, int8_t n);
 
 **Native result:** `size_t`.
 
-**Call shape [`shape_size`](../ml.lm2#L6013):**
+**Call shape [`shape_size`](../ml.lm2#L6743):**
 
 ```lm2
 ml\nnom\shape_size(input_s)
@@ -6762,7 +7018,9 @@ Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
@@ -6772,7 +7030,7 @@ the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_build`](../ml.lm2#L6444):**
+**Call shape [`simple_cell_build`](../ml.lm2#L7174):**
 
 ```lm2
 ml\nnom\simple_cell_build(input_cell)
@@ -6790,7 +7048,9 @@ Source: [nnom_simple_cell.c:62](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
@@ -6798,7 +7058,7 @@ nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_free`](../ml.lm2#L6449):**
+**Call shape [`simple_cell_free`](../ml.lm2#L7179):**
 
 ```lm2
 ml\nnom\simple_cell_free(input_cell)
@@ -6818,7 +7078,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cell` | `@c.nnom_rnn_cell_t` | — |
+| `cell` | `@nnom_rnn_cell_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
@@ -6838,7 +7100,7 @@ return output, new_state
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`simple_cell_run`](../ml.lm2#L6455):**
+**Call shape [`simple_cell_run`](../ml.lm2#L7185):**
 
 ```lm2
 ml\nnom\simple_cell_run(input_cell)
@@ -6856,7 +7118,9 @@ Source: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_simple_cell_config_t_6d0b5389e7` | — |
+| `config` | `@const_nnom_simple_cell_config_t` | — |
+
+**LMX result type:** `@nnom_rnn_cell_t`.
 
 ```c
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
@@ -6872,7 +7136,7 @@ type of activation
 
 **Native result:** `nnom_rnn_cell_t *`.
 
-**Call shape [`simple_cell_s`](../ml.lm2#L3977):**
+**Call shape [`simple_cell_s`](../ml.lm2#L6699):**
 
 ```lm2
 ml\nnom\simple_cell_s(input_config)
@@ -6890,7 +7154,9 @@ Source: [nnom_simple_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t softmax_build ( nnom_layer_t * layer )
@@ -6898,7 +7164,7 @@ nnom_status_t softmax_build ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`softmax_build`](../ml.lm2#L6268):**
+**Call shape [`softmax_build`](../ml.lm2#L6998):**
 
 ```lm2
 ml\nnom\softmax_build(input_layer)
@@ -6918,7 +7184,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
@@ -6928,7 +7196,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`softmax_run`](../ml.lm2#L6274):**
+**Call shape [`softmax_run`](../ml.lm2#L7004):**
 
 ```lm2
 ml\nnom\softmax_run(input_layer)
@@ -6946,7 +7214,9 @@ Source: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_softmax_config_t_c1ed23005b` | — |
+| `config` | `@const_nnom_softmax_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
@@ -6956,7 +7226,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`softmax_s`](../ml.lm2#L3988):**
+**Call shape [`softmax_s`](../ml.lm2#L6710):**
 
 ```lm2
 ml\nnom\softmax_s(input_config)
@@ -6977,13 +7247,15 @@ Source: [nnom_softmax.h:39](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 | `h` | `size_t` | — |
 | `w` | `size_t` | — |
 
+**LMX result type:** `nnom_3d_shape_t`.
+
 ```c
 nnom_3d_shape_t stride ( size_t h , size_t w )
 ```
 
 **Native result:** `nnom_3d_shape_t`.
 
-**Call shape [`stride`](../ml.lm2#L6540):**
+**Call shape [`stride`](../ml.lm2#L7270):**
 
 ```lm2
 ml\nnom\stride(input_h input_w)
@@ -7003,7 +7275,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t sub_run ( nnom_layer_t * layer )
@@ -7011,7 +7285,7 @@ nnom_status_t sub_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sub_run`](../ml.lm2#L6279):**
+**Call shape [`sub_run`](../ml.lm2#L7009):**
 
 ```lm2
 ml\nnom\sub_run(input_layer)
@@ -7031,7 +7305,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_matrix_config_t_1390dc8cd5` | — |
+| `config` | `@const_nnom_matrix_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
@@ -7039,7 +7315,7 @@ nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`sub_s`](../ml.lm2#L3932):**
+**Call shape [`sub_s`](../ml.lm2#L6654):**
 
 ```lm2
 ml\nnom\sub_s(input_config)
@@ -7059,7 +7335,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
@@ -7069,7 +7347,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sumpool_build`](../ml.lm2#L6285):**
+**Call shape [`sumpool_build`](../ml.lm2#L7015):**
 
 ```lm2
 ml\nnom\sumpool_build(input_layer)
@@ -7087,7 +7365,9 @@ Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
@@ -7097,7 +7377,7 @@ sum pooling, dynamic change Q format, must be used in the last layer before soft
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`sumpool_run`](../ml.lm2#L6291):**
+**Call shape [`sumpool_run`](../ml.lm2#L7021):**
 
 ```lm2
 ml\nnom\sumpool_run(input_layer)
@@ -7115,7 +7395,9 @@ Source: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_pool_config_t_ba3ecbc48d` | — |
+| `config` | `@const_nnom_pool_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
@@ -7125,7 +7407,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`sumpool_s`](../ml.lm2#L3955):**
+**Call shape [`sumpool_s`](../ml.lm2#L6677):**
 
 ```lm2
 ml\nnom\sumpool_s(input_config)
@@ -7143,8 +7425,8 @@ Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
 
 ```c
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7157,7 +7439,7 @@ change format from CHW to HWC
 
 **Native result:** `void`.
 
-**Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L6481):**
+**Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L7211):**
 
 ```lm2
 ml\nnom\tensor_chw2hwc_q7(input_des input_src)
@@ -7175,8 +7457,10 @@ Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
+
+**LMX result type:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7186,7 +7470,7 @@ this method copy the attributes of a tensor to a new tensor before that, src and
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_cpy_attr`](../ml.lm2#L6470):**
+**Call shape [`tensor_cpy_attr`](../ml.lm2#L7200):**
 
 ```lm2
 ml\nnom\tensor_cpy_attr(input_des input_src)
@@ -7204,7 +7488,9 @@ Source: [nnom_tensor.c:134](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t tensor_get_num_channel ( nnom_tensor_t * t )
@@ -7212,7 +7498,7 @@ size_t tensor_get_num_channel ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_get_num_channel`](../ml.lm2#L6497):**
+**Call shape [`tensor_get_num_channel`](../ml.lm2#L7227):**
 
 ```lm2
 ml\nnom\tensor_get_num_channel(input_t)
@@ -7232,8 +7518,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `des` | `@c.nnom_tensor_t` | — |
-| `src` | `@c.nnom_tensor_t` | — |
+| `des` | `@nnom_tensor_t` | — |
+| `src` | `@nnom_tensor_t` | — |
 
 ```c
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
@@ -7246,7 +7532,7 @@ the shape of the data, input data, output data
 
 **Native result:** `void`.
 
-**Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L6488):**
+**Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L7218):**
 
 ```lm2
 ml\nnom\tensor_hwc2chw_q7(input_des input_src)
@@ -7264,12 +7550,14 @@ Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
-| `dec_bit` | `@c.nnom_qformat_param_t` | — |
-| `offset` | `@c.nnom_qformat_param_t` | — |
-| `dim` | `@c.nnom_shape_data_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `bitwidth` | `c.uint8_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+| `dec_bit` | `@nnom_qformat_param_t` | — |
+| `offset` | `@nnom_qformat_param_t` | — |
+| `dim` | `@nnom_shape_data_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `bitwidth` | `uint8_t` | — |
+
+**LMX result type:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7279,7 +7567,7 @@ set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_set_attr`](../ml.lm2#L5572):**
+**Call shape [`tensor_set_attr`](../ml.lm2#L5761):**
 
 ```lm2
 ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -7297,12 +7585,14 @@ Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
-| `dec_bit` | `c.nnom_qformat_param_t` | — |
-| `offset` | `c.nnom_qformat_param_t` | — |
-| `dim` | `@c.nnom_shape_data_t` | — |
-| `num_dim` | `c.uint32_t` | — |
-| `bitwidth` | `c.uint8_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+| `dec_bit` | `nnom_qformat_param_t` | — |
+| `offset` | `nnom_qformat_param_t` | — |
+| `dim` | `@nnom_shape_data_t` | — |
+| `num_dim` | `uint32_t` | — |
+| `bitwidth` | `uint8_t` | — |
+
+**LMX result type:** `@nnom_tensor_t`.
 
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
@@ -7312,7 +7602,7 @@ set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
 
 **Native result:** `nnom_tensor_t *`.
 
-**Call shape [`tensor_set_attr_v`](../ml.lm2#L5551):**
+**Call shape [`tensor_set_attr_v`](../ml.lm2#L5740):**
 
 ```lm2
 ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -7330,7 +7620,9 @@ Source: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
@@ -7340,7 +7632,7 @@ tensor size
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_size`](../ml.lm2#L6503):**
+**Call shape [`tensor_size`](../ml.lm2#L7233):**
 
 ```lm2
 ml\nnom\tensor_size(input_t)
@@ -7358,7 +7650,9 @@ Source: [nnom_tensor.c:21](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.nnom_tensor_t` | — |
+| `t` | `@nnom_tensor_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t tensor_size_byte ( nnom_tensor_t * t )
@@ -7366,7 +7660,7 @@ size_t tensor_size_byte ( nnom_tensor_t * t )
 
 **Native result:** `size_t`.
 
-**Call shape [`tensor_size_byte`](../ml.lm2#L6508):**
+**Call shape [`tensor_size_byte`](../ml.lm2#L7238):**
 
 ```lm2
 ml\nnom\tensor_size_byte(input_t)
@@ -7386,7 +7680,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
@@ -7396,7 +7692,7 @@ Methods
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`upsample_build`](../ml.lm2#L6297):**
+**Call shape [`upsample_build`](../ml.lm2#L7027):**
 
 ```lm2
 ml\nnom\upsample_build(input_layer)
@@ -7414,7 +7710,9 @@ Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
@@ -7424,7 +7722,7 @@ up sampling, or so called unpooling
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`upsample_run`](../ml.lm2#L6303):**
+**Call shape [`upsample_run`](../ml.lm2#L7033):**
 
 ```lm2
 ml\nnom\upsample_run(input_layer)
@@ -7442,7 +7740,9 @@ Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_upsample_config_t_999c13603f` | — |
+| `config` | `@const_nnom_upsample_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
@@ -7452,7 +7752,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`upsample_s`](../ml.lm2#L3999):**
+**Call shape [`upsample_s`](../ml.lm2#L6721):**
 
 ```lm2
 ml\nnom\upsample_s(input_config)
@@ -7470,7 +7770,9 @@ Source: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
@@ -7480,7 +7782,7 @@ method
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`zero_padding_build`](../ml.lm2#L6309):**
+**Call shape [`zero_padding_build`](../ml.lm2#L7039):**
 
 ```lm2
 ml\nnom\zero_padding_build(input_layer)
@@ -7498,7 +7800,9 @@ Source: [nnom_zero_padding.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `layer` | `@c.nnom_layer_t` | — |
+| `layer` | `@nnom_layer_t` | — |
+
+**LMX result type:** `nnom_status_t`.
 
 ```c
 nnom_status_t zero_padding_run ( nnom_layer_t * layer )
@@ -7506,7 +7810,7 @@ nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 
 **Native result:** `nnom_status_t`.
 
-**Call shape [`zero_padding_run`](../ml.lm2#L6314):**
+**Call shape [`zero_padding_run`](../ml.lm2#L7044):**
 
 ```lm2
 ml\nnom\zero_padding_run(input_layer)
@@ -7526,7 +7830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_nnom_nnom_readonly_nnom_zero_padding_config_t_ec861fbe62` | — |
+| `config` | `@const_nnom_zero_padding_config_t` | — |
+
+**LMX result type:** `@nnom_layer_t`.
 
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
@@ -7536,7 +7842,7 @@ API
 
 **Native result:** `nnom_layer_t *`.
 
-**Call shape [`zeropadding_s`](../ml.lm2#L4010):**
+**Call shape [`zeropadding_s`](../ml.lm2#L6732):**
 
 ```lm2
 ml\nnom\zeropadding_s(input_config)

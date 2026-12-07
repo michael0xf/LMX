@@ -1,0 +1,1302 @@
+{
+  "descriptions_ru": {
+    "4th item to make it vec4": "Четвёртая компонента создаваемого четырёхмерного вектора.",
+    "Array of mat2s’s (must be aligned (16/32) if alignment is not disabled)": "Массив матриц mat2s; при включённом выравнивании требуется граница 16/32 байта.",
+    "Array size of mats or number of matrices": "Число матриц в массиве.",
+    "affine matrix": "Матрица аффинного преобразования.",
+    "affine matrix or rot matrix": "Матрица аффинного преобразования либо вращения.",
+    "amount": "Величина изменения.",
+    "angle by radians": "Угол в радианах.",
+    "array of ivec2": "Массив элементов ivec2.",
+    "array of ivec2s": "Массив элементов ivec2s.",
+    "array of ivec3": "Массив элементов ivec3.",
+    "array of ivec3s": "Массив элементов ivec3s.",
+    "array of ivec4": "Массив элементов ivec4.",
+    "array of ivec4s": "Массив элементов ivec4s.",
+    "array of vec2": "Массив элементов vec2.",
+    "array of vec2s": "Массив элементов vec2s.",
+    "array of vec3": "Массив элементов vec3.",
+    "array of vec3s": "Массив элементов vec3s.",
+    "array of vec4": "Массив элементов vec4.",
+    "array of vec4s": "Массив элементов vec4s.",
+    "axis vector (must be unit vector)": "Ось вращения, заданная единичным вектором.",
+    "bounding box": "Ограничивающий параллелепипед с минимальными и максимальными координатами.",
+    "bounding box 1": "Первый ограничивающий параллелепипед.",
+    "bounding box 2": "Второй ограничивающий параллелепипед.",
+    "col1": "Индекс первого переставляемого столбца.",
+    "col2": "Индекс второго переставляемого столбца.",
+    "column 1 array index": "Индекс первого переставляемого столбца.",
+    "column 2 array index": "Индекс второго переставляемого столбца.",
+    "column vector or matrix3x1": "Трёхкомпонентный вектор-столбец, умножаемый справа.",
+    "column vector or matrix4x1": "Четырёхкомпонентный вектор-столбец, умножаемый справа.",
+    "count of matrices": "Число матриц в массиве.",
+    "count of quaternions": "Число кватернионов в массиве.",
+    "crop box": "Параллелепипед, задающий границы обрезки.",
+    "cropped bounding box": "Область для записи обрезанного ограничивающего параллелепипеда.",
+    "dest += (a * b)": "Начальный вектор-накопитель; операция dest += (a * b).",
+    "dest += (a * s)": "Начальный вектор-накопитель; операция dest += (a * s).",
+    "dest += (a + b)": "Начальный вектор-накопитель; операция dest += (a + b).",
+    "dest += (a + s)": "Начальный вектор-накопитель; операция dest += (a + s).",
+    "dest += (a - b)": "Начальный вектор-накопитель; операция dest += (a - b).",
+    "dest += (a - s)": "Начальный вектор-накопитель; операция dest += (a - s).",
+    "dest += max(a, b)": "Начальный вектор-накопитель; операция dest += max(a, b).",
+    "dest += min(a, b)": "Начальный вектор-накопитель; операция dest += min(a, b).",
+    "dest -= (a * b)": "Начальный вектор-накопитель; операция dest -= (a * b).",
+    "dest -= (a * s)": "Начальный вектор-накопитель; операция dest -= (a * s).",
+    "dest -= (a + b)": "Начальный вектор-накопитель; операция dest -= (a + b).",
+    "dest -= (a - b)": "Начальный вектор-накопитель; операция dest -= (a - b).",
+    "dest -= (a - s)": "Начальный вектор-накопитель; операция dest -= (a - s).",
+    "dest -= max(a, b)": "Начальный вектор-накопитель; операция dest -= max(a, b).",
+    "dest -= min(a, b)": "Начальный вектор-накопитель; операция dest -= min(a, b).",
+    "destination": "Область назначения результата.",
+    "destination number": "Конечное значение интерполяции.",
+    "destination point": "Целевая точка.",
+    "direction of ray": "Направление луча.",
+    "direction to look": "Направление взгляда.",
+    "distance to intersection": "Область для записи расстояния до пересечения.",
+    "existing transform matrix": "Исходная матрица преобразования.",
+    "eye": "Положение глаза или камеры.",
+    "far point2 (farther from origin)": "Дальнее пересечение луча со сферой, дальше от начала луча.",
+    "first": "Первый векторный операнд.",
+    "first vector": "Первый векторный операнд.",
+    "first vertex of triangle": "Первая вершина треугольника.",
+    "float (scalar)": "Скалярный операнд.",
+    "from": "Начальное значение интерполяции.",
+    "from value": "Начальное значение интерполяции.",
+    "frustum planes": "Плоскости, ограничивающие пирамиду видимости.",
+    "high threshold": "Верхний порог перехода.",
+    "incident vector": "Падающий вектор.",
+    "interpolant (amount)": "Параметр интерполяции, задающий долю перехода от начального значения к конечному.",
+    "interpolant (amount) clamped between 0 and 1": "Параметр интерполяции, ограничиваемый диапазоном от 0 до 1.",
+    "left matrix": "Левый матричный операнд.",
+    "left number": "Левый скалярный операнд; при делении — числитель.",
+    "left number (numerator)": "Левый скалярный операнд; при делении — числитель.",
+    "low threshold": "Нижний порог перехода.",
+    "mask": "Маска перестановки компонент вектора.",
+    "mat2 (m)": "Исходная матрица.",
+    "mat2 (src)": "Исходная матрица.",
+    "mat2s": "Исходная матрица.",
+    "mat2s (2x2, matrix)": "Исходная матрица.",
+    "mat2s (left)": "Левый матричный операнд.",
+    "mat2s (left, src)": "Левый матричный операнд.",
+    "mat2s (right)": "Правый матричный операнд.",
+    "mat2s (src)": "Исходная матрица.",
+    "mat2x3 (src, dest)": "Исходная матрица.",
+    "mat2x3s (left)": "Левый матричный операнд.",
+    "mat2x3s (right)": "Правый матричный операнд.",
+    "mat2x4s (left)": "Левый матричный операнд.",
+    "mat2x4s (right)": "Правый матричный операнд.",
+    "mat2x4s (src, dest)": "Исходная матрица.",
+    "mat3 (left)": "Левый матричный операнд.",
+    "mat3x2s (left)": "Левый матричный операнд.",
+    "mat3x2s (right)": "Правый матричный операнд.",
+    "mat3x2s (src, dest)": "Исходная матрица.",
+    "mat3x4s (left)": "Левый матричный операнд.",
+    "mat3x4s (right)": "Правый матричный операнд.",
+    "mat3x4s (src, dest)": "Исходная матрица.",
+    "mat4 (left)": "Левый матричный операнд.",
+    "mat4 * array": "Массив указателей на матрицы mat4 для последовательного перемножения.",
+    "mat4(affine transform)": "Матрица преобразования.",
+    "mat4x2s (left)": "Левый матричный операнд.",
+    "mat4x2s (right)": "Правый матричный операнд.",
+    "mat4x2s (src, dest)": "Исходная матрица.",
+    "mat4x3s (left)": "Левый матричный операнд.",
+    "mat4x3s (right)": "Правый матричный операнд.",
+    "mat4x3s (src, dest)": "Исходная матрица.",
+    "matrices count": "Число матриц в массиве.",
+    "matrix": "Исходная матрица.",
+    "matrix array (must be aligned (16/32) if alignment is not disabled)": "Массив матриц; при включённом выравнивании требуется граница 16/32 байта.",
+    "matrix3x3": "Исходная матрица.",
+    "matrix4x4": "Исходная матрица.",
+    "maximum value": "Верхняя граница диапазона значений.",
+    "merged bounding box": "Область для записи объединённого ограничивающего параллелепипеда.",
+    "minimum box": "Минимальная область, которую должен включать результат обрезки.",
+    "minimum value": "Нижняя граница диапазона значений.",
+    "near point1 (closer to origin)": "Ближнее пересечение луча со сферой, ближе к началу луча.",
+    "normalized incident vector": "Единичный падающий вектор.",
+    "normalized normal vector": "Единичная нормаль к поверхности.",
+    "normalized ray direction": "Единичный вектор направления луча.",
+    "number of elements": "Число элементов обрабатываемого массива.",
+    "orientation in world space as quaternion": "Ориентация в мировом пространстве, заданная кватернионом.",
+    "origin of ray": "Начальная точка луча.",
+    "other bounding box": "Второй ограничивающий параллелепипед, с которым сравнивается первый.",
+    "parameter": "Параметр положения на луче.",
+    "point": "Проверяемая точка.",
+    "pointer to an array of floats": "Исходный массив числовых компонент с плавающей точкой.",
+    "quat array (must be aligned (16) if alignment is not disabled)": "Массив кватернионов; при включённом выравнивании требуется граница 16 байт.",
+    "quaternion": "Кватернион, над которым выполняется операция.",
+    "quaternion 1": "Первый кватернионный операнд.",
+    "quaternion 2": "Второй кватернионный операнд.",
+    "ratio of indices of refraction (incident/transmitted)": "Отношение показателя преломления среды падения к показателю среды прохождения.",
+    "ray origin": "Начальная точка луча.",
+    "reference vector": "Опорный вектор, определяющий выбор ориентации.",
+    "refraction vector if refraction occurs; zero vector otherwise": "Область для вектора преломления; при отсутствии преломления записывается нулевой вектор.",
+    "right matrix": "Правый матричный операнд.",
+    "right number": "Правый скалярный операнд; при делении — знаменатель.",
+    "right number (denominator)": "Правый скалярный операнд; при делении — знаменатель.",
+    "rotation in radians CCW/RH": "Угол вращения в радианах, против часовой стрелки в правой системе координат.",
+    "rotation matrix": "Матрица вращения.",
+    "row 1 array index": "Индекс первой переставляемой строки.",
+    "row 2 array index": "Индекс второй переставляемой строки.",
+    "row vector or matrix1x3": "Трёхкомпонентный вектор-строка, умножаемый слева.",
+    "row vector or matrix1x4": "Четырёхкомпонентный вектор-строка, умножаемый слева.",
+    "row1": "Индекс первой переставляемой строки.",
+    "row2": "Индекс второй переставляемой строки.",
+    "scalar": "Скалярный операнд.",
+    "scalar value": "Скалярный операнд.",
+    "scale x": "Коэффициент масштабирования по x.",
+    "scale y": "Коэффициент масштабирования по y.",
+    "second vector": "Второй векторный операнд.",
+    "second vertex of triangle": "Вторая вершина треугольника.",
+    "solid bounding box": "Сплошной ограничивающий параллелепипед.",
+    "solid sphere": "Сплошная сфера.",
+    "source": "Исходное значение для операции.",
+    "source and dest": "Исходное значение, преобразуемое в возвращаемый результат.",
+    "source point": "Исходная точка.",
+    "sphere [center.x, center.y, center.z, radii]": "Сфера в виде [center.x, center.y, center.z, radius].",
+    "the number": "Исходный скаляр.",
+    "third vertex of triangle": "Третья вершина треугольника.",
+    "threshold": "Порог сравнения.",
+    "threshold vector": "Вектор покомпонентных порогов.",
+    "to": "Конечное значение интерполяции.",
+    "to value": "Конечное значение интерполяции.",
+    "transform matrix": "Матрица преобразования.",
+    "transformed bounding box": "Область для записи преобразованного ограничивающего параллелепипеда.",
+    "translate x": "Сдвиг по x.",
+    "translate y": "Сдвиг по y.",
+    "up vector": "Направление вверх для построения ориентации.",
+    "value": "Скалярное значение, используемое в операции.",
+    "value to test against threshold": "Значение, сравниваемое с порогом.",
+    "vec2s (1x2, column vector)": "Двухкомпонентный вектор-столбец, умножаемый справа.",
+    "vec2s (2x1, row vector)": "Двухкомпонентный вектор-строка, умножаемый слева.",
+    "vec2s (right, column vector)": "Двухкомпонентный правый векторный операнд.",
+    "vec3": "Трёхкомпонентный вектор.",
+    "vec3 (must have unit length)": "Трёхкомпонентный единичный вектор.",
+    "vec3 (right, column vector)": "Трёхкомпонентный правый вектор-столбец.",
+    "vec3s (right, column vector)": "Трёхкомпонентный правый вектор-столбец.",
+    "vec4": "Четырёхкомпонентный вектор.",
+    "vec4 (right, column vector)": "Четырёхкомпонентный правый вектор-столбец.",
+    "vec4s (right, column vector)": "Четырёхкомпонентный правый вектор-столбец.",
+    "vector": "Исходный вектор для операции.",
+    "vector 1": "Первый векторный операнд.",
+    "vector 2": "Второй векторный операнд.",
+    "vector to orient.": "Вектор, ориентация которого выбирается по опорному направлению.",
+    "vector to rotate": "Вектор, к которому применяется вращение.",
+    "vector to test against threshold": "Вектор значений для покомпонентного сравнения с порогом.",
+    "vector1": "Первый векторный операнд.",
+    "vector2": "Второй векторный операнд.",
+    "w (real part)": "Действительная компонента w кватерниона.",
+    "x": "Мнимая компонента x кватерниона.",
+    "y": "Мнимая компонента y кватерниона.",
+    "z": "Мнимая компонента z кватерниона."
+  },
+  "format": "lmx.reviewed_cglm_argument_contracts.v1",
+  "operations": {
+    "Create CGLM quaternion from pointer": {
+      "en": "Construct a quaternion from its four stored components.",
+      "ru": "Построение кватерниона из четырёх хранимых компонент."
+    },
+    "Create four dimensional vector from pointer": {
+      "en": "Construct a vector from the source component array.",
+      "ru": "Построение вектора из исходного массива компонент."
+    },
+    "Create mat2x3s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat2x4s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat3 matrix from pointer": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat3 matrix from texture transform parameters": {
+      "en": "Construct a texture-coordinate transform from translation, rotation and scale.",
+      "ru": "Построение преобразования текстурных координат из сдвига, вращения и масштаба."
+    },
+    "Create mat3x2s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat3x4s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat4 matrix from pointer": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat4 matrix from texture transform parameters": {
+      "en": "Construct a texture-coordinate transform from translation, rotation and scale.",
+      "ru": "Построение преобразования текстурных координат из сдвига, вращения и масштаба."
+    },
+    "Create mat4x2s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create mat4x3s (dest) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Create three dimensional vector from pointer": {
+      "en": "Construct a vector from the source component array.",
+      "ru": "Построение вектора из исходного массива компонент."
+    },
+    "Create two dimensional vector from pointer": {
+      "en": "Construct a vector from the source component array.",
+      "ru": "Построение вектора из исходного массива компонент."
+    },
+    "Element-wise modulo operation on ivec3 vectors: dest = a % b": {
+      "en": "Return the componentwise integer remainders a % b.",
+      "ru": "Возвращение покомпонентных целочисленных остатков a % b."
+    },
+    "Given an array of mat2s’s (mats) make each matrix an identity matrix.": {
+      "en": "Replace each matrix in the array with an identity matrix.",
+      "ru": "Замена каждой матрицы массива единичной матрицей."
+    },
+    "Helper for  R (row vector) * M (matrix) * C (column vector)": {
+      "en": "Return the scalar row-matrix-column product r * m * c.",
+      "ru": "Вычисление скаляра: произведения строки, матрицы и столбца r * m * c."
+    },
+    "Infinity norm of vec3 Also known as Maximum norm. Infinity Norm is the largest magnitude among each element of a vector. It is calculated as the maximum of the absolute values of the vector components.": {
+      "en": "Return the largest absolute vector component (infinity norm).",
+      "ru": "Вычисление наибольшего модуля компоненты вектора, то есть бесконечной нормы."
+    },
+    "Infinity norm of vec4 Also known as Maximum norm. Infinity Norm is the largest magnitude among each element of a vector. It is calculated as the maximum of the absolute values of the vector components.": {
+      "en": "Return the largest absolute vector component (infinity norm).",
+      "ru": "Вычисление наибольшего модуля компоненты вектора, то есть бесконечной нормы."
+    },
+    "Inverse mat2s (m) and return in mat2s (r).": {
+      "en": "Return the inverse of the supplied matrix.",
+      "ru": "Вычисление обратной матрицы."
+    },
+    "L1 norm of vec3 Also known as Manhattan Distance or Taxicab norm. L1 Norm is the sum of the magnitudes of the vectors in a space. It is calculated as the sum of the absolute values of the vector components. In this norm, all the components of the vector are weighted equally.": {
+      "en": "Return the sum of absolute vector components (L1 norm).",
+      "ru": "Вычисление суммы модулей компонент вектора, то есть нормы L1."
+    },
+    "L1 norm of vec4 Also known as Manhattan Distance or Taxicab norm. L1 Norm is the sum of the magnitudes of the vectors in a space. It is calculated as the sum of the absolute values of the vector components. In this norm, all the components of the vector are weighted equally.": {
+      "en": "Return the sum of absolute vector components (L1 norm).",
+      "ru": "Вычисление суммы модулей компонент вектора, то есть нормы L1."
+    },
+    "Multiply mat2 (m1) by mat2 (m2) and return in mat2s (r)": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat2s (m) by scalar constant (s)": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat2s (m) by vec2s (v) and return in vec2s (r).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat2x3s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat2x3s (m) by vec2s (v) and store in vec3s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat2x3s (m1) by mat3x2s (m2) and store in mat3s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat2x4s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat2x4s (m) by vec2s (v) and store in vec4s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat2x4s (m1) by mat4x2s (m2) and store in mat4s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat3x2s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat3x2s (m) by vec3s (v) and store in vec2s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat3x2s (m1) by mat2x3s (m2) and store in mat2s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat3x4s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat3x4s (m) by vec3s (v) and store in vec4s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat3x4s (m1) by mat4x3s (m2) and store in mat4s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat4x2s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat4x2s (m) by vec4s (v) and store in vec2s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat4x2s (m1) by mat2x4s (m2) and store in mat2s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Multiply mat4x3s (m) by scalar constant (s).": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "Multiply mat4x3s (m) by vec4s (v) and store in vec3s (dest).": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "Multiply mat4x3s (m1) by mat3x4s (m2) and store in mat3s (dest).": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "Möller–Trumbore ray-triangle intersection algorithm": {
+      "en": "Test a ray against a triangle using the Möller–Trumbore algorithm.",
+      "ru": "Проверка пересечения луча с треугольником по алгоритму Мёллера — Трумбора."
+    },
+    "Returns mat2 determinant.": {
+      "en": "Return the matrix determinant.",
+      "ru": "Вычисление определителя матрицы."
+    },
+    "Returns mat2s (r) from pointer (src).": {
+      "en": "Construct a matrix from the source component array in column-major order.",
+      "ru": "Построение матрицы из исходного массива компонент, расположенных по столбцам."
+    },
+    "Returns trace of matrix. Which is:": {
+      "en": "Return the matrix trace, the sum of its diagonal entries.",
+      "ru": "Вычисление следа матрицы, то есть суммы диагональных элементов."
+    },
+    "Swap two columns in mat2s (mat) and store in same matrix.": {
+      "en": "Return a matrix copy with the two indexed columns exchanged.",
+      "ru": "Возвращение копии матрицы с перестановкой двух заданных столбцов."
+    },
+    "Swap two rows in mat2s (mat) and store in same matrix.": {
+      "en": "Return a matrix copy with the two indexed rows exchanged.",
+      "ru": "Возвращение копии матрицы с перестановкой двух заданных строк."
+    },
+    "Transpose mat2s (m) and store result in the same matrix.": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat2x3s (m) and store in mat3x2s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat2x4s (m) and store in mat4x2s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat3x2s (m) and store in mat2x3s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat3x4s (m) and store in mat4x3s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat4x2s (m) and store in mat2x4s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "Transpose mat4x3s (m) and store in mat3x4s (dest).": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "a vector pointing in the same direction as another": {
+      "en": "Choose the orientation of the normal from the sign of the incident/reference-vector dot product.",
+      "ru": "Выбор ориентации нормали по знаку скалярного произведения падающего и опорного векторов."
+    },
+    "absolute value of each vector item": {
+      "en": "Return the absolute value of each component.",
+      "ru": "Возвращение модуля каждой компоненты."
+    },
+    "absolute value of v": {
+      "en": "Return the absolute value of each component.",
+      "ru": "Возвращение модуля каждой компоненты."
+    },
+    "add (componentwise) two quaternions and store result in dest": {
+      "en": "Return the componentwise sum a + b.",
+      "ru": "Возвращение покомпонентной суммы a + b."
+    },
+    "add a vector to b vector store result in dest": {
+      "en": "Return the componentwise sum a + b.",
+      "ru": "Возвращение покомпонентной суммы a + b."
+    },
+    "add b vector to a vector store result in dest": {
+      "en": "Return the componentwise sum a + b.",
+      "ru": "Возвращение покомпонентной суммы a + b."
+    },
+    "add max of two vectors to result/dest": {
+      "en": "Return dest + max(a, b), using componentwise maxima.",
+      "ru": "Возвращение dest + max(a, b) с покомпонентными максимумами."
+    },
+    "add maximum of vector [a] and vector [b] to vector [dest]": {
+      "en": "Return dest + max(a, b), using componentwise maxima.",
+      "ru": "Возвращение dest + max(a, b) с покомпонентными максимумами."
+    },
+    "add min of two vectors to result/dest": {
+      "en": "Return dest + min(a, b), using componentwise minima.",
+      "ru": "Возвращение dest + min(a, b) с покомпонентными минимумами."
+    },
+    "add minimum of vector [a] and vector [b] to vector [dest]": {
+      "en": "Return dest + min(a, b), using componentwise minima.",
+      "ru": "Возвращение dest + min(a, b) с покомпонентными минимумами."
+    },
+    "add scalar [s] onto vector [a] and add result to vector [dest]": {
+      "en": "Return dest + (a + s), adding the scalar to each component.",
+      "ru": "Возвращение dest + (a + s), где скаляр прибавляется к каждой компоненте."
+    },
+    "add scalar [s] to vector [a] and subtract the result from [dest]": {
+      "en": "Return dest - (a + s), using the supplied initial accumulator.",
+      "ru": "Возвращение dest - (a + s) с переданным начальным накопителем."
+    },
+    "add scalar s to vector [v] and store result in [dest]": {
+      "en": "Return the vector with scalar s added to each component.",
+      "ru": "Возвращение вектора с прибавлением скаляра s к каждой компоненте."
+    },
+    "add scalar to v vector store result in dest (d = v + s)": {
+      "en": "Return the vector with scalar s added to each component.",
+      "ru": "Возвращение вектора с прибавлением скаляра s к каждой компоненте."
+    },
+    "add scalar to v vector store result in dest (d = v + vec(s))": {
+      "en": "Return the vector with scalar s added to each component.",
+      "ru": "Возвращение вектора с прибавлением скаляра s к каждой компоненте."
+    },
+    "add two vectors and add result to sum": {
+      "en": "Return dest + (a + b), using componentwise addition.",
+      "ru": "Возвращение dest + (a + b) с покомпонентным сложением."
+    },
+    "add two vectors and sub result to dest": {
+      "en": "Return dest - (a + b), using componentwise addition.",
+      "ru": "Возвращение dest - (a + b) с покомпонентным сложением."
+    },
+    "add vector [a] to vector [b] and store result in [dest]": {
+      "en": "Return the componentwise sum a + b.",
+      "ru": "Возвращение покомпонентной суммы a + b."
+    },
+    "add vector [a] to vector [b] and subtract the result from [dest]": {
+      "en": "Return dest - (a + b), using componentwise addition.",
+      "ru": "Возвращение dest - (a + b) с покомпонентным сложением."
+    },
+    "add vector [a] with vector [b] and add result to vector [dest]": {
+      "en": "Return dest + (a + b), using componentwise addition.",
+      "ru": "Возвращение dest + (a + b) с покомпонентным сложением."
+    },
+    "angle between two vector": {
+      "en": "Return the angle between the two vectors.",
+      "ru": "Вычисление угла между двумя векторами."
+    },
+    "apply rotation matrix to vector": {
+      "en": "Return the vector rotated by the supplied matrix.",
+      "ru": "Возвращение вектора, повёрнутого заданной матрицей."
+    },
+    "apply transform to Axis-Aligned Bounding Box": {
+      "en": "Transform an axis-aligned bounding box and write the resulting box.",
+      "ru": "Преобразование ограничивающего параллелепипеда, выровненного по осям, с записью результирующей области."
+    },
+    "axis of quaternion": {
+      "en": "Return the rotation axis represented by the quaternion.",
+      "ru": "Вычисление оси вращения, представленного кватернионом."
+    },
+    "check if AABB contains other AABB": {
+      "en": "Test whether the first bounding box contains the other box.",
+      "ru": "Проверка включения второго ограничивающего параллелепипеда в первый."
+    },
+    "check if AABB intersects with frustum planes": {
+      "en": "Test the bounding box against the view-frustum planes.",
+      "ru": "Проверка ограничивающего параллелепипеда относительно плоскостей пирамиды видимости."
+    },
+    "check if AABB intersects with sphere": {
+      "en": "Test intersection of the bounding box and the sphere.",
+      "ru": "Проверка пересечения ограничивающего параллелепипеда со сферой."
+    },
+    "check if AABB is valid or not": {
+      "en": "Test whether the bounding-box extrema describe a valid box.",
+      "ru": "Проверка допустимости минимальных и максимальных координат ограничивающего параллелепипеда."
+    },
+    "check if all items are valid number you should only use this in DEBUG mode or very critical asserts": {
+      "en": "Test whether all vector components are finite valid numbers.",
+      "ru": "Проверка, что все компоненты вектора являются конечными допустимыми числами."
+    },
+    "check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts": {
+      "en": "Test whether any vector component is infinite.",
+      "ru": "Проверка наличия бесконечных компонент вектора."
+    },
+    "check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts": {
+      "en": "Test whether any vector component is NaN.",
+      "ru": "Проверка наличия NaN среди компонент вектора."
+    },
+    "check if point is inside of AABB": {
+      "en": "Test whether the point lies inside the bounding box.",
+      "ru": "Проверка нахождения точки внутри ограничивающего параллелепипеда."
+    },
+    "check if two AABB intersects": {
+      "en": "Test whether the two bounding boxes intersect.",
+      "ru": "Проверка пересечения двух ограничивающих параллелепипедов."
+    },
+    "check if vector is equal to another": {
+      "en": "Compare corresponding vector components for exact equality.",
+      "ru": "Проверка точного равенства соответствующих компонент векторов."
+    },
+    "check if vector is equal to another (with epsilon)": {
+      "en": "Compare corresponding vector components within the library epsilon.",
+      "ru": "Проверка равенства соответствующих компонент векторов с допуском библиотеки."
+    },
+    "check if vector is equal to another (without epsilon)": {
+      "en": "Compare corresponding vector components for exact equality.",
+      "ru": "Проверка точного равенства соответствующих компонент векторов."
+    },
+    "check if vector is equal to value": {
+      "en": "Test whether every vector component exactly equals the supplied value.",
+      "ru": "Проверка точного равенства каждой компоненты вектора заданному значению."
+    },
+    "check if vector is equal to value (with epsilon)": {
+      "en": "Test whether every vector component equals the value within the library epsilon.",
+      "ru": "Проверка равенства каждой компоненты заданному значению с допуском библиотеки."
+    },
+    "check if vector is equal to value (without epsilon)": {
+      "en": "Test whether every vector component exactly equals the supplied value.",
+      "ru": "Проверка точного равенства каждой компоненты вектора заданному значению."
+    },
+    "check if vector members are equal (without epsilon)": {
+      "en": "Test whether all components of the vector are exactly equal to one another.",
+      "ru": "Проверка точного равенства всех компонент вектора между собой."
+    },
+    "clamp each member of [v] between minVal and maxVal (inclusive)": {
+      "en": "Return the vector with every component clamped to the supplied inclusive limits.",
+      "ru": "Возвращение вектора с ограничением каждой компоненты заданными границами включительно."
+    },
+    "clamp vector's individual members between min and max values": {
+      "en": "Return the vector with every component clamped to the supplied inclusive limits.",
+      "ru": "Возвращение вектора с ограничением каждой компоненты заданными границами включительно."
+    },
+    "compute quaternion rotating vector A to vector B": {
+      "en": "Construct a quaternion that rotates the first unit vector into the second.",
+      "ru": "Построение кватерниона поворота первого единичного вектора во второй."
+    },
+    "computes center point of AABB": {
+      "en": "Return the midpoint between the minimum and maximum box coordinates.",
+      "ru": "Вычисление середины между минимальными и максимальными координатами области."
+    },
+    "computes refraction vector for an incident vector and a surface normal.": {
+      "en": "Compute refraction from the incident direction, surface normal and index ratio.",
+      "ru": "Вычисление преломления по падающему направлению, нормали поверхности и отношению показателей преломления."
+    },
+    "conjugate of quaternion": {
+      "en": "Return the quaternion conjugate.",
+      "ru": "Возвращение сопряжённого кватерниона."
+    },
+    "convert mat3 to quaternion": {
+      "en": "Extract the matrix rotation as a quaternion.",
+      "ru": "Представление вращения исходной матрицы кватернионом."
+    },
+    "convert mat4's rotation part to quaternion": {
+      "en": "Extract the matrix rotation as a quaternion.",
+      "ru": "Представление вращения исходной матрицы кватернионом."
+    },
+    "convert quaternion to mat3": {
+      "en": "Construct the rotation matrix represented by the quaternion.",
+      "ru": "Построение матрицы вращения, представленного кватернионом."
+    },
+    "convert quaternion to mat3 (transposed)": {
+      "en": "Construct the transposed rotation matrix represented by the quaternion.",
+      "ru": "Построение транспонированной матрицы вращения, представленного кватернионом."
+    },
+    "convert quaternion to mat4": {
+      "en": "Construct the rotation matrix represented by the quaternion.",
+      "ru": "Построение матрицы вращения, представленного кватернионом."
+    },
+    "convert quaternion to mat4 (transposed)": {
+      "en": "Construct the transposed rotation matrix represented by the quaternion.",
+      "ru": "Построение транспонированной матрицы вращения, представленного кватернионом."
+    },
+    "copy all members of [a] to [dest]": {
+      "en": "Return a copy of the supplied components.",
+      "ru": "Возвращение копии исходных компонент."
+    },
+    "copy all members of [mat] to [dest]": {
+      "en": "Return a copy of the supplied components.",
+      "ru": "Возвращение копии исходных компонент."
+    },
+    "copy first 3 members of [a] to [dest]": {
+      "en": "Return a three-component vector copied from the first three components.",
+      "ru": "Возвращение трёхкомпонентного вектора из первых трёх компонент исходного."
+    },
+    "copy mat3 to mat4's upper-left": {
+      "en": "Insert the 3×3 source matrix into the upper-left part of the 4×4 matrix.",
+      "ru": "Помещение исходной матрицы 3×3 в верхний левый блок матрицы 4×4."
+    },
+    "copy upper-left of mat4 to mat3": {
+      "en": "Extract the upper-left 3×3 part of the 4×4 matrix.",
+      "ru": "Извлечение верхнего левого блока 3×3 из матрицы 4×4."
+    },
+    "copy upper-left of mat4 to mat3 (transposed)": {
+      "en": "Extract and transpose the upper-left 3×3 part of the 4×4 matrix.",
+      "ru": "Извлечение и транспонирование верхнего левого блока 3×3 матрицы 4×4."
+    },
+    "creates look rotation quaternion": {
+      "en": "Construct a viewing-orientation quaternion from forward and up directions.",
+      "ru": "Построение кватерниона ориентации взгляда по направлениям вперёд и вверх."
+    },
+    "creates look rotation quaternion using source and destination positions p suffix stands for position": {
+      "en": "Construct a viewing-orientation quaternion from source/target positions and an up direction.",
+      "ru": "Построение кватерниона ориентации взгляда по исходной/целевой точкам и направлению вверх."
+    },
+    "creates view matrix using quaternion as camera orientation": {
+      "en": "Construct a view matrix from camera position and quaternion orientation.",
+      "ru": "Построение матрицы вида по положению камеры и ориентации, заданной кватернионом."
+    },
+    "crops a bounding box with another one.": {
+      "en": "Crop the first bounding box to the supplied clipping box.",
+      "ru": "Обрезка первого ограничивающего параллелепипеда по заданной области."
+    },
+    "cross product of two vector (RH)": {
+      "en": "Return the right-handed cross product of the two vectors.",
+      "ru": "Вычисление векторного произведения в правой системе координат."
+    },
+    "cross product of two vector (RH) and normalize the result": {
+      "en": "Return the normalized right-handed cross product of the two vectors.",
+      "ru": "Вычисление единичного векторного произведения в правой системе координат."
+    },
+    "distance between of min and max": {
+      "en": "Return the distance between the minimum and maximum box corners.",
+      "ru": "Вычисление расстояния между минимальным и максимальным углами области."
+    },
+    "distance between two vectors": {
+      "en": "Return the Euclidean distance between the two vector endpoints.",
+      "ru": "Вычисление евклидова расстояния между концами двух векторов."
+    },
+    "div vec4 vector with scalar: d = v / s": {
+      "en": "Return v / s by dividing each vector component by the scalar.",
+      "ru": "Возвращение v / s делением каждой компоненты вектора на скаляр."
+    },
+    "div vector with another component-wise division: d = a / b": {
+      "en": "Return a / b by dividing corresponding components.",
+      "ru": "Возвращение a / b делением соответствующих компонент."
+    },
+    "div vector with scalar: d = v / s": {
+      "en": "Return v / s by dividing each vector component by the scalar.",
+      "ru": "Возвращение v / s делением каждой компоненты вектора на скаляр."
+    },
+    "dot product of two quaternion": {
+      "en": "Return the quaternion dot product.",
+      "ru": "Вычисление скалярного произведения кватернионов."
+    },
+    "euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space": {
+      "en": "Return the Euclidean vector length (L2 norm).",
+      "ru": "Вычисление евклидовой длины вектора, то есть нормы L2."
+    },
+    "fill a vector with specified value": {
+      "en": "Construct a vector with every component equal to the supplied value.",
+      "ru": "Построение вектора, все компоненты которого равны заданному значению."
+    },
+    "find center point of two vector": {
+      "en": "Return the componentwise midpoint of the two vectors.",
+      "ru": "Вычисление покомпонентной середины двух векторов."
+    },
+    "floor of each vector item": {
+      "en": "Return each component rounded down to the nearest integer.",
+      "ru": "Возвращение каждой компоненты с округлением вниз до ближайшего целого."
+    },
+    "fractional part of each vector item": {
+      "en": "Return the fractional part of each component.",
+      "ru": "Возвращение дробной части каждой компоненты."
+    },
+    "get sign of 32 bit float as +1, -1, 0": {
+      "en": "Return each component sign as -1, 0 or +1.",
+      "ru": "Возвращение знака каждой компоненты в виде -1, 0 или +1."
+    },
+    "helper for  R (row vector) * M (matrix) * C (column vector)": {
+      "en": "Return the scalar row-matrix-column product r * m * c.",
+      "ru": "Вычисление скаляра: произведения строки, матрицы и столбца r * m * c."
+    },
+    "helper to fill vec4 as [S^3, S^2, S, 1]": {
+      "en": "Construct the cubic basis vector [s³, s², s, 1].",
+      "ru": "Построение вектора кубического базиса [s³, s², s, 1]."
+    },
+    "inits quaternion with raw values": {
+      "en": "Construct the quaternion with imaginary components x,y,z and real component w.",
+      "ru": "Построение кватерниона с мнимыми компонентами x,y,z и действительной компонентой w."
+    },
+    "interpolates between two quaternions taking the shortest rotation path using normalized linear interpolation (NLERP)": {
+      "en": "Interpolate quaternion rotations along the shorter path with normalized linear interpolation.",
+      "ru": "Интерполяция кватернионных вращений по более короткому пути нормированной линейной интерполяцией."
+    },
+    "interpolates between two quaternions using linear interpolation (LERP)": {
+      "en": "Interpolate linearly between the two quaternion values.",
+      "ru": "Линейная интерполяция между двумя кватернионами."
+    },
+    "interpolates between two quaternions using spherical linear interpolation (SLERP)": {
+      "en": "Interpolate quaternion rotations spherically.",
+      "ru": "Сферическая интерполяция кватернионных вращений."
+    },
+    "interpolates between two quaternions using spherical linear interpolation (SLERP) and always takes the longest path": {
+      "en": "Interpolate quaternion rotations spherically along the longer path.",
+      "ru": "Сферическая интерполяция кватернионных вращений по более длинному пути."
+    },
+    "invalidate AABB min and max values": {
+      "en": "Write invalid bounding-box extrema to mark the box as empty/uninitialized.",
+      "ru": "Запись недопустимых крайних координат для обозначения пустой/неинициализированной области."
+    },
+    "inverse mat3 and store in dest": {
+      "en": "Return the inverse of the supplied matrix.",
+      "ru": "Вычисление обратной матрицы."
+    },
+    "inverse mat4 and store in dest": {
+      "en": "Return the inverse of the supplied matrix.",
+      "ru": "Вычисление обратной матрицы."
+    },
+    "inverse of non-zero quaternion": {
+      "en": "Return the inverse of the nonzero quaternion.",
+      "ru": "Вычисление обратного ненулевого кватерниона."
+    },
+    "ivec2 cross product": {
+      "en": "Return the two-dimensional cross-product scalar a.x*b.y - a.y*b.x.",
+      "ru": "Вычисление скаляра двумерного векторного произведения a.x*b.y - a.y*b.x."
+    },
+    "ivec2 dot product": {
+      "en": "Return the sum of products of corresponding vector components.",
+      "ru": "Вычисление суммы произведений соответствующих компонент векторов."
+    },
+    "ivec3 dot product": {
+      "en": "Return the sum of products of corresponding vector components.",
+      "ru": "Вычисление суммы произведений соответствующих компонент векторов."
+    },
+    "linear interpolation between two vectors": {
+      "en": "Interpolate linearly from the first vector toward the second.",
+      "ru": "Линейная интерполяция от первого вектора ко второму."
+    },
+    "linear interpolation between two vectors (clamped)": {
+      "en": "Interpolate linearly between vectors with the interpolation parameter clamped to [0,1].",
+      "ru": "Линейная интерполяция между векторами с ограничением параметра диапазоном [0,1]."
+    },
+    "make given matrix array's each element identity matrix": {
+      "en": "Replace each matrix in the array with an identity matrix.",
+      "ru": "Замена каждой матрицы массива единичной матрицей."
+    },
+    "make given quaternion array's each element identity quaternion": {
+      "en": "Replace each quaternion in the array with the identity rotation.",
+      "ru": "Замена каждого кватерниона массива единичным вращением."
+    },
+    "make vec2 vector scale as specified: result = unit(v) * s": {
+      "en": "Return a vector in the input direction with length scaled to s: unit(v) * s.",
+      "ru": "Возвращение вектора исходного направления с длиной, заданной s: unit(v) * s."
+    },
+    "make vec3 vector scale as specified: result = unit(v) * s": {
+      "en": "Return a vector in the input direction with length scaled to s: unit(v) * s.",
+      "ru": "Возвращение вектора исходного направления с длиной, заданной s: unit(v) * s."
+    },
+    "make vec4 vector scale as specified: result = unit(v) * s": {
+      "en": "Return a vector in the input direction with length scaled to s: unit(v) * s.",
+      "ru": "Возвращение вектора исходного направления с длиной, заданной s: unit(v) * s."
+    },
+    "mat3 determinant": {
+      "en": "Return the matrix determinant.",
+      "ru": "Вычисление определителя матрицы."
+    },
+    "mat4 determinant": {
+      "en": "Return the matrix determinant.",
+      "ru": "Вычисление определителя матрицы."
+    },
+    "max value of vector": {
+      "en": "Return the largest vector component.",
+      "ru": "Возвращение наибольшей компоненты вектора."
+    },
+    "max values of vectors": {
+      "en": "Return the componentwise maxima of the two vectors.",
+      "ru": "Возвращение покомпонентных максимумов двух векторов."
+    },
+    "merges two AABB bounding box and creates new one": {
+      "en": "Write a bounding box containing both supplied boxes.",
+      "ru": "Запись ограничивающего параллелепипеда, включающего обе исходные области."
+    },
+    "min value of vector": {
+      "en": "Return the smallest vector component.",
+      "ru": "Возвращение наименьшей компоненты вектора."
+    },
+    "min values of vectors": {
+      "en": "Return the componentwise minima of the two vectors.",
+      "ru": "Возвращение покомпонентных минимумов двух векторов."
+    },
+    "mod of each vector item by scalar": {
+      "en": "Return the remainder of every vector component divided by the scalar.",
+      "ru": "Возвращение остатка от деления каждой компоненты вектора на скаляр."
+    },
+    "mod vector with another component-wise modulo: d = a % b": {
+      "en": "Return the componentwise integer remainders a % b.",
+      "ru": "Возвращение покомпонентных целочисленных остатков a % b."
+    },
+    "mul two vectors and add result to dest": {
+      "en": "Return dest + a*b, multiplying corresponding components.",
+      "ru": "Возвращение dest + a*b с умножением соответствующих компонент."
+    },
+    "mul two vectors and sub result to dest": {
+      "en": "Return dest - a*b, multiplying corresponding components.",
+      "ru": "Возвращение dest - a*b с умножением соответствующих компонент."
+    },
+    "mul vector with scalar and add result to sum": {
+      "en": "Return dest + a*s, multiplying each component by the scalar.",
+      "ru": "Возвращение dest + a*s с умножением каждой компоненты на скаляр."
+    },
+    "mul vector with scalar and sub result to dest": {
+      "en": "Return dest - a*s, multiplying each component by the scalar.",
+      "ru": "Возвращение dest - a*s с умножением каждой компоненты на скаляр."
+    },
+    "multiplies two quaternion and stores result in dest this is also called Hamilton Product": {
+      "en": "Return the ordered Hamilton product of the two quaternions.",
+      "ru": "Вычисление произведения Гамильтона двух кватернионов с сохранением порядка операндов."
+    },
+    "multiply m1 and m2 to dest": {
+      "en": "Return the matrix product m1 * m2 in the supplied operand order.",
+      "ru": "Вычисление матричного произведения m1 * m2 с сохранением порядка операндов."
+    },
+    "multiply mat3 with vec3 (column vector) and store in dest vector": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "multiply mat4 with vec4 (column vector) and store in dest vector": {
+      "en": "Return the product of the matrix and the right-hand column vector.",
+      "ru": "Вычисление произведения матрицы и правого вектора-столбца."
+    },
+    "multiply two vectors (component-wise multiplication)": {
+      "en": "Return the componentwise product a*b.",
+      "ru": "Возвращение покомпонентного произведения a*b."
+    },
+    "multiply vector [a] and vector [b] and subtract the result from [dest]": {
+      "en": "Return dest - a*b, multiplying corresponding components.",
+      "ru": "Возвращение dest - a*b с умножением соответствующих компонент."
+    },
+    "multiply vector [a] with scalar [s] and add result to [dest]": {
+      "en": "Return dest + a*s, multiplying each component by the scalar.",
+      "ru": "Возвращение dest + a*s с умножением каждой компоненты на скаляр."
+    },
+    "multiply vector [a] with scalar [s] and subtract the result from [dest]": {
+      "en": "Return dest - a*s, multiplying each component by the scalar.",
+      "ru": "Возвращение dest - a*s с умножением каждой компоненты на скаляр."
+    },
+    "multiply vector [a] with scalar s and store result in [dest]": {
+      "en": "Return the vector with every component multiplied by scalar s.",
+      "ru": "Возвращение вектора с умножением каждой компоненты на скаляр s."
+    },
+    "multiply vector [a] with vector [b] and add result to [dest]": {
+      "en": "Return dest + a*b, multiplying corresponding components.",
+      "ru": "Возвращение dest + a*b с умножением соответствующих компонент."
+    },
+    "multiply vector [a] with vector [b] and store result in [dest]": {
+      "en": "Return the componentwise product a*b.",
+      "ru": "Возвращение покомпонентного произведения a*b."
+    },
+    "multiply vector with mat4": {
+      "en": "Multiply the three-component vector by the matrix using the supplied homogeneous fourth component.",
+      "ru": "Умножение трёхкомпонентного вектора на матрицу с заданной четвёртой однородной компонентой."
+    },
+    "multiply/scale vec2 vector with scalar: result = v * s": {
+      "en": "Return the vector with every component multiplied by scalar s.",
+      "ru": "Возвращение вектора с умножением каждой компоненты на скаляр s."
+    },
+    "multiply/scale vec3 vector with scalar: result = v * s": {
+      "en": "Return the vector with every component multiplied by scalar s.",
+      "ru": "Возвращение вектора с умножением каждой компоненты на скаляр s."
+    },
+    "multiply/scale vec4 vector with scalar: result = v * s": {
+      "en": "Return the vector with every component multiplied by scalar s.",
+      "ru": "Возвращение вектора с умножением каждой компоненты на скаляр s."
+    },
+    "mupliply N mat4 matrices and store result in dest": {
+      "en": "Multiply the supplied sequence of matrices in array order.",
+      "ru": "Перемножение заданной последовательности матриц в порядке массива."
+    },
+    "negate vector components": {
+      "en": "Return the negation of each vector component.",
+      "ru": "Возвращение противоположного значения каждой компоненты вектора."
+    },
+    "negate vector components and store result in dest": {
+      "en": "Return the negation of each vector component.",
+      "ru": "Возвращение противоположного значения каждой компоненты вектора."
+    },
+    "norm (magnitude) of vec2": {
+      "en": "Return the Euclidean vector length (L2 norm).",
+      "ru": "Вычисление евклидовой длины вектора, то есть нормы L2."
+    },
+    "norm (magnitude) of vec3": {
+      "en": "Return the Euclidean vector length (L2 norm).",
+      "ru": "Вычисление евклидовой длины вектора, то есть нормы L2."
+    },
+    "norm (magnitude) of vec4": {
+      "en": "Return the Euclidean vector length (L2 norm).",
+      "ru": "Вычисление евклидовой длины вектора, то есть нормы L2."
+    },
+    "norm * norm (magnitude) of vec": {
+      "en": "Return the sum of squared vector components, the squared Euclidean length.",
+      "ru": "Вычисление суммы квадратов компонент, то есть квадрата евклидовой длины."
+    },
+    "normalize quaternion": {
+      "en": "Return the quaternion normalized to unit length.",
+      "ru": "Возвращение кватерниона, нормированного до единичной длины."
+    },
+    "normalize vec2 and store result in same vec": {
+      "en": "Return the vector normalized to unit length.",
+      "ru": "Возвращение вектора, нормированного до единичной длины."
+    },
+    "normalize vec3 and store result in same vec": {
+      "en": "Return the vector normalized to unit length.",
+      "ru": "Возвращение вектора, нормированного до единичной длины."
+    },
+    "normalize vec4 and store result in same vec": {
+      "en": "Return the vector normalized to unit length.",
+      "ru": "Возвращение вектора, нормированного до единичной длины."
+    },
+    "pack an array of ivec2 into an array of ivec2s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "pack an array of ivec3 into an array of ivec3s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "pack an array of ivec4 into an array of ivec4s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "pack an array of vec2 into an array of vec2s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "pack an array of vec3 into an array of vec3s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "pack an array of vec4 into an array of vec4s": {
+      "en": "Copy raw vector elements into the struct-vector destination array.",
+      "ru": "Копирование элементов обычных векторов в целевой массив структурных векторов."
+    },
+    "point using t by 𝐏(𝑡)=𝐀+𝑡𝐛": {
+      "en": "Return the ray point origin + t*direction.",
+      "ru": "Вычисление точки луча origin + t*direction."
+    },
+    "possible orthogonal/perpendicular vector": {
+      "en": "Return a vector perpendicular to the supplied vector.",
+      "ru": "Возвращение вектора, перпендикулярного исходному."
+    },
+    "project a vector onto b vector": {
+      "en": "Project vector a orthogonally onto vector b.",
+      "ru": "Ортогональная проекция вектора a на вектор b."
+    },
+    "radius of sphere which surrounds AABB": {
+      "en": "Return the radius of the sphere circumscribing the bounding box.",
+      "ru": "Вычисление радиуса сферы, описанной вокруг ограничивающего параллелепипеда."
+    },
+    "ray sphere intersection": {
+      "en": "Test the ray against the sphere and report near/far intersection distances.",
+      "ru": "Проверка луча относительно сферы с записью расстояний до ближнего и дальнего пересечений."
+    },
+    "reflection vector using an incident ray and a surface normal": {
+      "en": "Return the reflected direction from the incident vector and surface normal.",
+      "ru": "Вычисление отражённого направления по падающему вектору и нормали поверхности."
+    },
+    "returns angle of quaternion": {
+      "en": "Return the rotation angle represented by the quaternion.",
+      "ru": "Вычисление угла вращения, представленного кватернионом."
+    },
+    "returns length of imaginary part of quaternion": {
+      "en": "Return the length of the quaternion imaginary vector.",
+      "ru": "Вычисление длины мнимого вектора кватерниона."
+    },
+    "returns norm (magnitude) of quaternion": {
+      "en": "Return the quaternion magnitude.",
+      "ru": "Вычисление нормы кватерниона."
+    },
+    "returns normalized imaginary part of quaternion": {
+      "en": "Return the normalized imaginary vector of the quaternion.",
+      "ru": "Возвращение единичного мнимого вектора кватерниона."
+    },
+    "rotate NEW transform matrix using quaternion at pivot point": {
+      "en": "Construct a rotation matrix around the pivot using the quaternion.",
+      "ru": "Построение матрицы вращения вокруг опорной точки по кватерниону."
+    },
+    "rotate existing transform matrix using quaternion": {
+      "en": "Apply the quaternion rotation to the existing transform and return the resulting matrix.",
+      "ru": "Применение кватернионного вращения к исходному преобразованию с возвращением результирующей матрицы."
+    },
+    "rotate existing transform matrix using quaternion at pivot point": {
+      "en": "Apply the quaternion rotation around the pivot to the existing transform.",
+      "ru": "Применение кватернионного вращения вокруг опорной точки к исходному преобразованию."
+    },
+    "rotate vec2 by angle using Rodrigues' rotation formula": {
+      "en": "Rotate the two-dimensional vector by the supplied angle.",
+      "ru": "Поворот двумерного вектора на заданный угол."
+    },
+    "rotate vec3 around axis by angle using Rodrigues' rotation formula": {
+      "en": "Rotate the vector around the supplied unit axis by the supplied angle.",
+      "ru": "Поворот вектора вокруг заданной единичной оси на заданный угол."
+    },
+    "rotate vector using using quaternion": {
+      "en": "Rotate the vector by the supplied quaternion.",
+      "ru": "Поворот вектора заданным кватернионом."
+    },
+    "scale (multiply with scalar) matrix": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "scale (multiply with scalar) matrix without simd optimization": {
+      "en": "Return the matrix with every component multiplied by scalar s.",
+      "ru": "Возвращение матрицы, каждая компонента которой умножена на скаляр s."
+    },
+    "set each member of dest to greater of vector a and b": {
+      "en": "Return the componentwise maxima of the two vectors.",
+      "ru": "Возвращение покомпонентных максимумов двух векторов."
+    },
+    "set each member of dest to lesser of vector a and b": {
+      "en": "Return the componentwise minima of the two vectors.",
+      "ru": "Возвращение покомпонентных минимумов двух векторов."
+    },
+    "smooth Hermite interpolation between two vectors": {
+      "en": "Interpolate vectors using a smooth Hermite transition.",
+      "ru": "Интерполяция векторов с плавным переходом Эрмита."
+    },
+    "smooth Hermite interpolation between two vectors (clamped)": {
+      "en": "Interpolate vectors using a smooth Hermite transition and a parameter clamped to [0,1].",
+      "ru": "Интерполяция векторов с плавным переходом Эрмита и ограничением параметра диапазоном [0,1]."
+    },
+    "square root of each vector item": {
+      "en": "Return the square root of each vector component.",
+      "ru": "Возвращение квадратного корня каждой компоненты вектора."
+    },
+    "squared distance between two vectors": {
+      "en": "Return the squared Euclidean distance between the two vector endpoints.",
+      "ru": "Вычисление квадрата евклидова расстояния между концами векторов."
+    },
+    "sub max of two vectors to dest": {
+      "en": "Return dest - max(a,b), using componentwise maxima.",
+      "ru": "Возвращение dest - max(a,b) с покомпонентными максимумами."
+    },
+    "sub min of two vectors to dest": {
+      "en": "Return dest - min(a,b), using componentwise minima.",
+      "ru": "Возвращение dest - min(a,b) с покомпонентными минимумами."
+    },
+    "sub two vectors and add result to dest": {
+      "en": "Return dest + (a-b), using the supplied initial accumulator.",
+      "ru": "Возвращение dest + (a-b) с переданным начальным накопителем."
+    },
+    "sub two vectors and sub result to dest": {
+      "en": "Return dest - (a-b), using the supplied initial accumulator.",
+      "ru": "Возвращение dest - (a-b) с переданным начальным накопителем."
+    },
+    "subtract (componentwise) two quaternions and store result in dest": {
+      "en": "Return the componentwise difference a-b.",
+      "ru": "Возвращение покомпонентной разности a-b."
+    },
+    "subtract b vector from a vector store result in dest": {
+      "en": "Return the componentwise difference a-b.",
+      "ru": "Возвращение покомпонентной разности a-b."
+    },
+    "subtract b vector from a vector store result in dest (d = a - b)": {
+      "en": "Return the componentwise difference a-b.",
+      "ru": "Возвращение покомпонентной разности a-b."
+    },
+    "subtract maximum of vector [a] and vector [b] from vector [dest]": {
+      "en": "Return dest - max(a,b), using componentwise maxima.",
+      "ru": "Возвращение dest - max(a,b) с покомпонентными максимумами."
+    },
+    "subtract minimum of vector [a] and vector [b] from vector [dest]": {
+      "en": "Return dest - min(a,b), using componentwise minima.",
+      "ru": "Возвращение dest - min(a,b) с покомпонентными минимумами."
+    },
+    "subtract scalar [s] from vector [a] and add result to [dest]": {
+      "en": "Return dest + (a-s), subtracting the scalar from each component.",
+      "ru": "Возвращение dest + (a-s) с вычитанием скаляра из каждой компоненты."
+    },
+    "subtract scalar [s] from vector [a] and subtract result from [dest]": {
+      "en": "Return dest - (a-s), subtracting the scalar from each component.",
+      "ru": "Возвращение dest - (a-s) с вычитанием скаляра из каждой компоненты."
+    },
+    "subtract scalar from v vector store result in dest (d = v - s)": {
+      "en": "Return the vector with scalar s subtracted from every component.",
+      "ru": "Возвращение вектора с вычитанием скаляра s из каждой компоненты."
+    },
+    "subtract scalar from v vector store result in dest (d = v - vec(s))": {
+      "en": "Return the vector with scalar s subtracted from every component.",
+      "ru": "Возвращение вектора с вычитанием скаляра s из каждой компоненты."
+    },
+    "subtract scalar s from vector [v] and store result in [dest]": {
+      "en": "Return the vector with scalar s subtracted from every component.",
+      "ru": "Возвращение вектора с вычитанием скаляра s из каждой компоненты."
+    },
+    "subtract vector [a] from vector [b] and add result to [dest]": {
+      "en": "Return dest + (a-b), using the supplied initial accumulator.",
+      "ru": "Возвращение dest + (a-b) с переданным начальным накопителем."
+    },
+    "subtract vector [a] from vector [b] and subtract result from [dest]": {
+      "en": "Return dest - (a-b), using the supplied initial accumulator.",
+      "ru": "Возвращение dest - (a-b) с переданным начальным накопителем."
+    },
+    "subtract vector [b] from vector [a] and store result in [dest]": {
+      "en": "Return the componentwise difference a-b.",
+      "ru": "Возвращение покомпонентной разности a-b."
+    },
+    "swap two matrix columns": {
+      "en": "Return a matrix copy with the two indexed columns exchanged.",
+      "ru": "Возвращение копии матрицы с перестановкой двух заданных столбцов."
+    },
+    "swap two matrix rows": {
+      "en": "Return a matrix copy with the two indexed rows exchanged.",
+      "ru": "Возвращение копии матрицы с перестановкой двух заданных строк."
+    },
+    "swizzle vector components": {
+      "en": "Return vector components reordered according to the swizzle mask.",
+      "ru": "Возвращение компонент вектора в порядке, заданном маской перестановки."
+    },
+    "threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0": {
+      "en": "Compare scalar x against each edge component: x < edge[i] gives 0, otherwise 1.",
+      "ru": "Сравнение скаляра x с каждым порогом: x < edge[i] даёт 0, иначе 1."
+    },
+    "threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0": {
+      "en": "Compare each x component against scalar edge: x[i] < edge gives 0, otherwise 1.",
+      "ru": "Сравнение каждой компоненты x со скалярным порогом: x[i] < edge даёт 0, иначе 1."
+    },
+    "threshold function": {
+      "en": "Return 0 where the value is below its threshold and 1 otherwise.",
+      "ru": "Возвращение 0 для значений ниже порога и 1 в остальных случаях."
+    },
+    "threshold function with a smooth transition": {
+      "en": "Return a smooth transition from 0 to 1 between the lower and upper thresholds.",
+      "ru": "Возвращение плавного перехода от 0 к 1 между нижним и верхним порогами."
+    },
+    "threshold function with a smooth transition (unidimensional)": {
+      "en": "Return a smooth transition from 0 to 1 between the lower and upper thresholds.",
+      "ru": "Возвращение плавного перехода от 0 к 1 между нижним и верхним порогами."
+    },
+    "trace of matrix": {
+      "en": "Return the matrix trace, the sum of its diagonal entries.",
+      "ru": "Вычисление следа матрицы, то есть суммы диагональных элементов."
+    },
+    "trace of matrix (rotation part)": {
+      "en": "Return the trace of the upper-left 3×3 rotation block.",
+      "ru": "Вычисление следа верхнего левого блока вращения 3×3."
+    },
+    "transpose mat3 and store result in same matrix": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "transpose mat4 and store result in same matrix": {
+      "en": "Return the transpose of the supplied matrix.",
+      "ru": "Возвращение транспонированной исходной матрицы."
+    },
+    "treat the vector as a complex number and conjugate it as such.": {
+      "en": "Interpret the two components as a complex number and return its conjugate.",
+      "ru": "Интерпретация двух компонент как комплексного числа с возвращением сопряжённого."
+    },
+    "treat vectors as complex numbers and divide them as such.": {
+      "en": "Interpret each two-component vector as a complex number and return the quotient.",
+      "ru": "Интерпретация двухкомпонентных векторов как комплексных чисел с возвращением частного."
+    },
+    "treat vectors as complex numbers and multiply them as such.": {
+      "en": "Interpret each two-component vector as a complex number and return the product.",
+      "ru": "Интерпретация двухкомпонентных векторов как комплексных чисел с возвращением произведения."
+    },
+    "unpack an array of ivec2s into an array of ivec2": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "unpack an array of ivec3s into an array of ivec3": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "unpack an array of ivec4s into an array of ivec4": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "unpack an array of vec2s into an array of vec2": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "unpack an array of vec3s into an array of vec3": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "unpack an array of vec4s into an array of vec4": {
+      "en": "Copy struct-vector elements into the raw-vector destination array.",
+      "ru": "Копирование элементов структурных векторов в целевой массив обычных векторов."
+    },
+    "vec2 cross product": {
+      "en": "Return the two-dimensional cross-product scalar a.x*b.y - a.y*b.x.",
+      "ru": "Вычисление скаляра двумерного векторного произведения a.x*b.y - a.y*b.x."
+    },
+    "vec2 dot product": {
+      "en": "Return the sum of products of corresponding vector components.",
+      "ru": "Вычисление суммы произведений соответствующих компонент векторов."
+    },
+    "vec3 dot product": {
+      "en": "Return the sum of products of corresponding vector components.",
+      "ru": "Вычисление суммы произведений соответствующих компонент векторов."
+    },
+    "vec4 dot product": {
+      "en": "Return the sum of products of corresponding vector components.",
+      "ru": "Вычисление суммы произведений соответствующих компонент векторов."
+    },
+    "vector reduction by summation": {
+      "en": "Return the sum of vector components.",
+      "ru": "Вычисление суммы компонент вектора."
+    }
+  },
+  "reviewed_source_sha256": {
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/box.h": "b677f08a9732ef131882509314e156942505391a5795dd2caab3c5cf75bc8980",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/common.h": "fc64dac6d4e31ff48a1d9b5bfec34548df2c2053ce7edb2b45ada85df68f3af7",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/ivec2.h": "16e731d46635ebe516a98893ca83b43be3caa6ad5f6f3bbfd20b925599706d80",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/ivec3.h": "7118d37f4d0e8edeae06fbb2cc608510d26759b1ad4c1d92964f5370ea12ab29",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/ivec4.h": "9c63337a267565a9b00c6a67ecc9287e93bac39e9b4c4a125a2e4585141b0db3",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat2.h": "cb04c64b37ac8496956f148511919c3fb3f301211e9b3bfd8a9b376d00eea155",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat2x3.h": "49ff6c5fbea36f3802efa114dde86a161536b684add420699443feb19d0660e8",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat2x4.h": "5854fce4a6e23d13ccb22256a1752b043378c8a993dd5eac2ad841cb9fffab3a",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat3.h": "15c099277a49fc1e73797811d4b09c73833b7e2334e0764111c12c78b9b3bfe1",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat3x2.h": "841657c00b1b7647609d329164e188d5157d71e01ccf378308468464341eb9f1",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat3x4.h": "c3d8db3ddce387e111e337babad12b50a79dc78b2c12ef4498f6ba0f3f8a7451",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat4.h": "a11818fea2a514b28cbec198325168465fadb7a1c44eed632cb593602fa79d27",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat4x2.h": "b45b507c1586ac346361c3b7a8c7faa58981452b39f324ca4a14dd2018ca2c5b",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/mat4x3.h": "cf1b7b9e6ce4a3ec77d60c2043710e5e697e2356a27f325620492d7f7b26386b",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/quat.h": "5b6acb2809353036d3b1685986fe51fa0c3220f12d4122f83e2470591b1d54eb",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/ray.h": "4cd00f080d3db6dd03c2967f48ce69b288449942fbbf1c3f557246d75cef4a68",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct.h": "9588335d82ef6b9e055957781e59e1df667919f837bda776e80df6a62baf87e7",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/box.h": "6598c3299051fb664b05e16d8fc2faa3c9e8acbe6255dffa78abb65d05483945",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h": "70bed28b106c2023ea00587ba5e8e7f6969d941331d52f320630cf64ccb89b87",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h": "f362b9c69fe07212a6bc459bd7ed8d30adafc3e5ee56bcc7007812e7dc9741e4",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h": "efb0863e34c1c006c6a5f8d744d0c76c21b38ededfa3a1ab6b92b9d9904866ee",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h": "6feb3ca2de4c652874ed6e09168271a90e8755d15e30f9530df4ecad5706806d",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h": "c55b3494031f8c33be759e80605376461e93fd4e0bd7d099712d226eea078d89",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h": "566271736611c3b977a14204a37f5bdec27fa460f4ad2a9a024a79ff0914da5e",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h": "c58be71e61b2f55685787c70f11c61ee2f863ebfa1f1eb5dc4b83cf7fa041731",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h": "2363688d00267e61a504aaf60dbca3a25149c8280afddd3dab0c810ad5e3c7d4",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h": "4435257f1b839d31ff0e03e6746f1f0c756109394d8721992e1c06c488a18fc3",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h": "f02dc41aac68381dba76f3f97a160a35316b67afaa34c759f82cc62282b6e7a9",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x2.h": "7480014b468c34bef79b72557b1f54310a6d5951a735ee6c365f3290800e2081",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4x3.h": "373c47ffdc70e023819257b1ac916fd8d4d17d18fc789425ab0f6c21aa0a4760",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/quat.h": "666904ba21e2ee0f87deb6aee28df26fd5d5d6925e14654a492aeacddef3963b",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ray.h": "2b2c5875b99fe6c9808e50471fd27621d68d6ad5f673fcaee401966fafc05865",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h": "b93d85884168d5d71eee2a44008b4fcbc441f6fef95666d12c7aee6cf030d9ae",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h": "0022f7ad02e21c7758cb445548958915aca449a5abc5e9a453d6d7616d8d85e2",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec3-ext.h": "f5812ff99519c88ab2b5f28510ee36909699ad28ce2134d26f178366ac8ed2de",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec3.h": "429e2ea4fad1d8df9652917a17b2616f5182ebc4634108f5f49f4d1af960dfa8",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec4-ext.h": "04fa8f0c62ec8f6375e722e1c5112a29aa8869f425b1055f78d81dbc1754be5d",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec4.h": "b088fcbd5f29103a997d5ef3063817d783467df638b2dbd41f0d6d9582ff4bb7",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec2-ext.h": "41d6a8458b65c7b1175adfff1d757fb3deed3d65af8a2626dfc015be52178b4a",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec2.h": "597e4d89770ecf1b07b26d769d150878c3b32ef3f5c644c6c5eebb087cca2cf4",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec3-ext.h": "9df44f6dcb5a9106f957b32343e693d33aabf8341fbed7c9627d26a8d11c6b0e",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec3.h": "54bc1204c9af3996638291812e3162e14ad29bce1477266455f808266d805dcc",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec4-ext.h": "17abc72ba05bd9eecc9d66921d887fa55b76e260e299774dc63a1f2d0da5b860",
+    "third_party/lmx_c99_compact/vendor/cglm/include/cglm/vec4.h": "56d5fb39f9b7891f3b2317d204e049eb0b51b702a25cdd904c131d3ab276d75e"
+  }
+}

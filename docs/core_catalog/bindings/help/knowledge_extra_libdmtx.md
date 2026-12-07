@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `storage` | `@c.DmtxByte` | — |
+| `storage` | `@DmtxByte` | — |
 | `capacity` | `int` | — |
+
+**LMX result type:** `DmtxByteList`.
 
 ```c
 extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
@@ -24,7 +26,7 @@ dmtxbytelist.c
 
 **Native result:** `DmtxByteList`.
 
-**Call shape [`dmtxByteListBuild`](../image.lm2#L425):**
+**Call shape [`dmtxByteListBuild`](../image.lm2#L522):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -42,7 +44,7 @@ Source: [dmtx.h:647](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
+| `list` | `@DmtxByteList` | — |
 
 ```c
 extern void dmtxByteListClear ( DmtxByteList * list )
@@ -50,7 +52,7 @@ extern void dmtxByteListClear ( DmtxByteList * list )
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListClear`](../image.lm2#L1009):**
+**Call shape [`dmtxByteListClear`](../image.lm2#L1142):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListClear(input_list)
@@ -70,9 +72,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@c.DmtxByteList` | — |
-| `src` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxByteList_06c2f3f717` | — |
-| `passFail` | `@c.DmtxPassFail` | — |
+| `dst` | `@DmtxByteList` | — |
+| `src` | `@const_DmtxByteList` | — |
+| `passFail` | `@DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , DmtxPassFail * passFail )
@@ -80,7 +82,7 @@ extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , D
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListCopy`](../image.lm2#L374):**
+**Call shape [`dmtxByteListCopy`](../image.lm2#L509):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -100,7 +102,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
+| `list` | `@DmtxByteList` | — |
+
+**LMX result type:** `DmtxBoolean`.
 
 ```c
 extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
@@ -108,7 +112,7 @@ extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape [`dmtxByteListHasCapacity`](../image.lm2#L1001):**
+**Call shape [`dmtxByteListHasCapacity`](../image.lm2#L1134):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -128,10 +132,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
+| `list` | `@DmtxByteList` | — |
 | `length` | `int` | — |
-| `value` | `c.DmtxByte` | — |
-| `passFail` | `@c.DmtxPassFail` | — |
+| `value` | `DmtxByte` | — |
+| `passFail` | `@DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value , DmtxPassFail * passFail )
@@ -139,7 +143,7 @@ extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListInit`](../image.lm2#L389):**
+**Call shape [`dmtxByteListInit`](../image.lm2#L473):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -159,8 +163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
-| `passFail` | `@c.DmtxPassFail` | — |
+| `list` | `@DmtxByteList` | — |
+| `passFail` | `@DmtxPassFail` | — |
+
+**LMX result type:** `DmtxByte`.
 
 ```c
 extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail )
@@ -168,7 +174,7 @@ extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail 
 
 **Native result:** `DmtxByte`.
 
-**Call shape [`dmtxByteListPop`](../image.lm2#L401):**
+**Call shape [`dmtxByteListPop`](../image.lm2#L485):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -188,7 +194,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
+| `list` | `@DmtxByteList` | — |
 | `prefix` | `@char` | — |
 
 ```c
@@ -197,7 +203,7 @@ extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListPrint`](../image.lm2#L412):**
+**Call shape [`dmtxByteListPrint`](../image.lm2#L496):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -217,9 +223,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `@c.DmtxByteList` | — |
-| `value` | `c.DmtxByte` | — |
-| `passFail` | `@c.DmtxPassFail` | — |
+| `list` | `@DmtxByteList` | — |
+| `value` | `DmtxByte` | — |
+| `passFail` | `@DmtxPassFail` | — |
 
 ```c
 extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFail * passFail )
@@ -227,7 +233,7 @@ extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFa
 
 **Native result:** `void`.
 
-**Call shape [`dmtxByteListPush`](../image.lm2#L361):**
+**Call shape [`dmtxByteListPush`](../image.lm2#L458):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -247,8 +253,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `scale` | `int` | — |
+
+**LMX result type:** `@DmtxDecode`.
 
 ```c
 extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
@@ -260,7 +268,7 @@ Initialize decode struct with default values
 
 **Result:** Initialized DmtxDecode struct
 
-**Call shape [`dmtxDecodeCreate`](../image.lm2#L712):**
+**Call shape [`dmtxDecodeCreate`](../image.lm2#L809):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -278,10 +286,12 @@ Source: [dmtxdecode.c:19](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | @out@ |
+| `dec` | `@DmtxDecode` | @out@ |
 | `totalBytes` | `@int` | @out@ |
 | `headerBytes` | `@int` | — |
 | `style` | `int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * totalBytes , int * headerBytes , int style )
@@ -289,7 +299,7 @@ extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * tot
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`dmtxDecodeCreateDiagnostic`](../image.lm2#L607):**
+**Call shape [`dmtxDecodeCreateDiagnostic`](../image.lm2#L704):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -307,7 +317,9 @@ Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@@c.DmtxDecode` | — |
+| `dec` | `@@DmtxDecode` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
@@ -317,7 +329,7 @@ Deinitialize decode struct
 
 **Result:** void
 
-**Call shape [`dmtxDecodeDestroy`](../image.lm2#L1043):**
+**Call shape [`dmtxDecodeDestroy`](../image.lm2#L1203):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -335,9 +347,11 @@ Source: [dmtxdecode.c:67](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
+| `dec` | `@DmtxDecode` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
@@ -347,7 +361,7 @@ Returns xxx
 
 **Result:** Scaled pixel offset
 
-**Call shape [`dmtxDecodeGetCache`](../image.lm2#L470):**
+**Call shape [`dmtxDecodeGetCache`](../image.lm2#L582):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -365,11 +379,13 @@ Source: [dmtxdecode.c:197](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
+| `dec` | `@DmtxDecode` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `channel` | `int` | @out@ |
 | `value` | `@int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y , int channel , int * value )
@@ -377,7 +393,7 @@ extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y ,
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxDecodeGetPixelValue`](../image.lm2#L503):**
+**Call shape [`dmtxDecodeGetPixelValue`](../image.lm2#L600):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -395,8 +411,10 @@ Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
+| `dec` | `@DmtxDecode` | — |
 | `prop` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
@@ -406,7 +424,7 @@ Get decoding behavior property
 
 **Result:** value
 
-**Call shape [`dmtxDecodeGetProp`](../image.lm2#L439):**
+**Call shape [`dmtxDecodeGetProp`](../image.lm2#L536):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -424,9 +442,11 @@ Source: [dmtxdecode.c:152](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
-| `reg` | `@c.DmtxRegion` | — |
+| `dec` | `@DmtxDecode` | — |
+| `reg` | `@DmtxRegion` | — |
 | `fix` | `int` | — |
+
+**LMX result type:** `@DmtxMessage`.
 
 ```c
 extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
@@ -436,7 +456,7 @@ Convert fitted Data Matrix region into a decoded message
 
 **Result:** Decoded message
 
-**Call shape [`dmtxDecodeMatrixRegion`](../image.lm2#L551):**
+**Call shape [`dmtxDecodeMatrixRegion`](../image.lm2#L648):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -454,9 +474,11 @@ Source: [dmtxdecode.c:323](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
-| `reg` | `@c.DmtxRegion` | — |
+| `dec` | `@DmtxDecode` | — |
+| `reg` | `@DmtxRegion` | — |
 | `fix` | `int` | — |
+
+**LMX result type:** `@DmtxMessage`.
 
 ```c
 extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
@@ -466,7 +488,7 @@ Convert fitted Data Mosaic region into a decoded message
 
 **Result:** Decoded message
 
-**Call shape [`dmtxDecodeMosaicRegion`](../image.lm2#L560):**
+**Call shape [`dmtxDecodeMosaicRegion`](../image.lm2#L657):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -485,8 +507,10 @@ Source: [dmtxdecode.c:420](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sizeIdx` | `int` | — |
-| `msg` | `@c.DmtxMessage` | — |
+| `msg` | `@DmtxMessage` | — |
 | `fix` | `int` | — |
+
+**LMX result type:** `@DmtxMessage`.
 
 ```c
 extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg , int fix )
@@ -500,7 +524,7 @@ note: You should reaffect msg with the result of this call
 since a NULL result means msg gets freed and should not be used anymore.
 ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
 
-**Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L348):**
+**Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L445):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -518,9 +542,11 @@ Source: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
+| `dec` | `@DmtxDecode` | — |
 | `prop` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value )
@@ -530,7 +556,7 @@ Set decoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxDecodeSetProp`](../image.lm2#L455):**
+**Call shape [`dmtxDecodeSetProp`](../image.lm2#L552):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -548,8 +574,10 @@ Source: [dmtxdecode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
-| `q` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `r` | `@const_DmtxRay2` | — |
+| `q` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )
@@ -557,7 +585,7 @@ extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q
 
 **Native result:** `double`.
 
-**Call shape [`dmtxDistanceAlongRay2`](../image.lm2#L308):**
+**Call shape [`dmtxDistanceAlongRay2`](../image.lm2#L1060):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -577,8 +605,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
-| `q` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `r` | `@const_DmtxRay2` | — |
+| `q` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q )
@@ -586,7 +616,7 @@ extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q 
 
 **Native result:** `double`.
 
-**Call shape [`dmtxDistanceFromRay2`](../image.lm2#L314):**
+**Call shape [`dmtxDistanceFromRay2`](../image.lm2#L1066):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -606,6 +636,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@DmtxEncode`.
+
 ```c
 extern DmtxEncode * dmtxEncodeCreate ( void )
 ```
@@ -616,7 +648,7 @@ Initialize encode struct with default values
 
 **Result:** Initialized DmtxEncode struct
 
-**Call shape [`dmtxEncodeCreate`](../image.lm2#L979):**
+**Call shape [`dmtxEncodeCreate`](../image.lm2#L1112):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
@@ -634,10 +666,12 @@ Source: [dmtxencode.c:24](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.DmtxEncode` | — |
+| `enc` | `@DmtxEncode` | — |
 | `n` | `int` | — |
-| `s` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
-| `bReaderProgramming` | `c.DmtxBoolean` | — |
+| `s` | `@uchar` | — |
+| `bReaderProgramming` | `DmtxBoolean` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned char * s , DmtxBoolean bReaderProgramming )
@@ -645,7 +679,7 @@ extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned c
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxEncodeDataMatrix`](../image.lm2#L637):**
+**Call shape [`dmtxEncodeDataMatrix`](../image.lm2#L766):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
@@ -665,9 +699,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.DmtxEncode` | — |
+| `enc` | `@DmtxEncode` | — |
 | `n` | `int` | — |
-| `s` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
+| `s` | `@uchar` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned char * s )
@@ -686,7 +722,7 @@ to 3 and try with next larger size
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L653):**
+**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L750):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -704,7 +740,9 @@ Source: [dmtxencode.c:263](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@@c.DmtxEncode` | — |
+| `enc` | `@@DmtxEncode` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
@@ -714,7 +752,7 @@ Deinitialize encode struct
 
 **Result:** void
 
-**Call shape [`dmtxEncodeDestroy`](../image.lm2#L1055):**
+**Call shape [`dmtxEncodeDestroy`](../image.lm2#L1215):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -732,8 +770,10 @@ Source: [dmtxencode.c:61](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.DmtxEncode` | — |
+| `enc` | `@DmtxEncode` | — |
 | `prop` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
@@ -743,7 +783,7 @@ Get encoding behavior property
 
 **Result:** value
 
-**Call shape [`dmtxEncodeGetProp`](../image.lm2#L621):**
+**Call shape [`dmtxEncodeGetProp`](../image.lm2#L718):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -761,9 +801,11 @@ Source: [dmtxencode.c:137](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enc` | `@c.DmtxEncode` | — |
+| `enc` | `@DmtxEncode` | — |
 | `prop` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value )
@@ -773,7 +815,7 @@ Set encoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxEncodeSetProp`](../image.lm2#L669):**
+**Call shape [`dmtxEncodeSetProp`](../image.lm2#L734):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -794,6 +836,8 @@ Source: [dmtxencode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 | `sizeIdx` | `int` | — |
 | `blockIdx` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 ```
@@ -802,7 +846,7 @@ Retrieve data size for a specific symbol size and block number
 
 **Result:** Attribute value
 
-**Call shape [`dmtxGetBlockDataSize`](../image.lm2#L161):**
+**Call shape [`dmtxGetBlockDataSize`](../image.lm2#L294):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -823,6 +867,8 @@ Source: [dmtxsymbol.c:141](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 | `attribute` | `int` | — |
 | `sizeIdx` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 ```
@@ -831,7 +877,7 @@ Retrieve property based on symbol size
 
 **Result:** Attribute value
 
-**Call shape [`dmtxGetSymbolAttribute`](../image.lm2#L135):**
+**Call shape [`dmtxGetSymbolAttribute`](../image.lm2#L268):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -849,13 +895,15 @@ Source: [dmtxsymbol.c:40](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 No arguments.
 
+**LMX result type:** `DmtxBoolean`.
+
 ```c
 extern DmtxBoolean dmtxHasReaderProgramming ( void )
 ```
 
 **Native result:** `DmtxBoolean`.
 
-**Call shape [`dmtxHasReaderProgramming`](../image.lm2#L960):**
+**Call shape [`dmtxHasReaderProgramming`](../image.lm2#L1093):**
 
 ```lm2
 image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -875,9 +923,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `x` | `double` | coordinate |
 | `y` | `double` | coordinate |
+
+**LMX result type:** `DmtxBoolean`.
 
 ```c
 extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double y )
@@ -887,7 +937,7 @@ Test whether image contains a coordinate expressed in floating points
 
 **Result:** DmtxTrue | DmtxFalse
 
-**Call shape [`dmtxImageContainsFloat`](../image.lm2#L685):**
+**Call shape [`dmtxImageContainsFloat`](../image.lm2#L782):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -905,10 +955,12 @@ Source: [dmtximage.c:379](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `margin` | `int` | width |
 | `x` | `int` | coordinate |
 | `y` | `int` | coordinate |
+
+**LMX result type:** `DmtxBoolean`.
 
 ```c
 extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x , int y )
@@ -918,7 +970,7 @@ Test whether image contains a coordinate expressed in integers
 
 **Result:** DmtxTrue | DmtxFalse
 
-**Call shape [`dmtxImageContainsInt`](../image.lm2#L774):**
+**Call shape [`dmtxImageContainsInt`](../image.lm2#L871):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
@@ -936,10 +988,12 @@ Source: [dmtximage.c:359](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pxl` | `c.lmx_knowledge_extra_libdmtx_unsigned_char_eb6d35f27d` | — |
+| `pxl` | `@uchar` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `pack` | `int` | — |
+
+**LMX result type:** `@DmtxImage`.
 
 ```c
 extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int height , int pack )
@@ -951,7 +1005,7 @@ XXX
 
 **Result:** XXX
 
-**Call shape [`dmtxImageCreate`](../image.lm2#L332):**
+**Call shape [`dmtxImageCreate`](../image.lm2#L1084):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -969,7 +1023,9 @@ Source: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@@c.DmtxImage` | pointer to img location |
+| `img` | `@@DmtxImage` | pointer to img location |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
@@ -979,7 +1035,7 @@ Free libdmtx image memory
 
 **Result:** DmtxFail | DmtxPass
 
-**Call shape [`dmtxImageDestroy`](../image.lm2#L1067):**
+**Call shape [`dmtxImageDestroy`](../image.lm2#L1227):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -997,9 +1053,11 @@ Source: [dmtximage.c:145](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `x` | `int` | coordinate |
 | `y` | `int` | coordinate |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
@@ -1009,7 +1067,7 @@ Returns pixel offset for image
 
 **Result:** pixel byte offset
 
-**Call shape [`dmtxImageGetByteOffset`](../image.lm2#L756):**
+**Call shape [`dmtxImageGetByteOffset`](../image.lm2#L853):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -1027,11 +1085,13 @@ Source: [dmtximage.c:247](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `channel` | `int` | @out@ |
 | `value` | `@int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , int channel , int * value )
@@ -1039,7 +1099,7 @@ extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageGetPixelValue`](../image.lm2#L810):**
+**Call shape [`dmtxImageGetPixelValue`](../image.lm2#L907):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1057,8 +1117,10 @@ Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | pointer to image |
+| `img` | `@DmtxImage` | pointer to image |
 | `prop` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxImageGetProp ( DmtxImage * img , int prop )
@@ -1068,7 +1130,7 @@ Get image width
 
 **Result:** image width
 
-**Call shape [`dmtxImageGetProp`](../image.lm2#L699):**
+**Call shape [`dmtxImageGetProp`](../image.lm2#L796):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1086,9 +1148,11 @@ Source: [dmtximage.c:210](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `channelStart` | `int` | — |
 | `bitsPerChannel` | `int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , int bitsPerChannel )
@@ -1096,7 +1160,7 @@ extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageSetChannel`](../image.lm2#L726):**
+**Call shape [`dmtxImageSetChannel`](../image.lm2#L823):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -1116,11 +1180,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | — |
+| `img` | `@DmtxImage` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `channel` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , int channel , int value )
@@ -1128,7 +1194,7 @@ extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxImageSetPixelValue`](../image.lm2#L792):**
+**Call shape [`dmtxImageSetPixelValue`](../image.lm2#L889):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1148,9 +1214,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.DmtxImage` | pointer to image |
+| `img` | `@DmtxImage` | pointer to image |
 | `prop` | `int` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
@@ -1160,7 +1228,7 @@ Set image property
 
 **Result:** image width
 
-**Call shape [`dmtxImageSetProp`](../image.lm2#L741):**
+**Call shape [`dmtxImageSetProp`](../image.lm2#L838):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -1178,8 +1246,8 @@ Source: [dmtximage.c:184](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m0` | `c.DmtxMatrix3` | Copy target |
-| `m1` | `c.DmtxMatrix3` | Copy source |
+| `m0` | `DmtxMatrix3` | Copy target |
+| `m1` | `DmtxMatrix3` | Copy source |
 
 ```c
 extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1191,7 +1259,7 @@ Copy matrix contents
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Copy`](../image.lm2#L42):**
+**Call shape [`dmtxMatrix3Copy`](../image.lm2#L112):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -1209,7 +1277,7 @@ Source: [dmtxmatrix3.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `m` | `DmtxMatrix3` | Generated matrix |
 
 ```c
 extern void dmtxMatrix3Identity ( DmtxMatrix3 m )
@@ -1232,7 +1300,7 @@ Transform "m"
 +----*     +--+ /           +----*
 (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-**Call shape [`dmtxMatrix3Identity`](../image.lm2#L75):**
+**Call shape [`dmtxMatrix3Identity`](../image.lm2#L145):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -1250,7 +1318,7 @@ Source: [dmtxmatrix3.c:29](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | — |
+| `m` | `DmtxMatrix3` | — |
 | `b0` | `double` | — |
 | `b1` | `double` | — |
 | `sz` | `double` | — |
@@ -1263,7 +1331,7 @@ Generate side line skew transformation
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewSide`](../image.lm2#L250):**
+**Call shape [`dmtxMatrix3LineSkewSide`](../image.lm2#L383):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -1281,7 +1349,7 @@ Source: [dmtxmatrix3.c:223](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | — |
+| `m` | `DmtxMatrix3` | — |
 | `b0` | `double` | — |
 | `b1` | `double` | — |
 | `sz` | `double` | — |
@@ -1294,7 +1362,7 @@ Generate side line skew transformation (inverse)
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L260):**
+**Call shape [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L393):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -1312,7 +1380,7 @@ Source: [dmtxmatrix3.c:242](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | — |
+| `m` | `DmtxMatrix3` | — |
 | `b0` | `double` | — |
 | `b1` | `double` | — |
 | `sz` | `double` | — |
@@ -1342,7 +1410,7 @@ m = |   0    sz/b0         0        |
 +----+                         +----+
 (0,0)    (sz,0)                (0,0)    (sz,0)
 
-**Call shape [`dmtxMatrix3LineSkewTop`](../image.lm2#L272):**
+**Call shape [`dmtxMatrix3LineSkewTop`](../image.lm2#L405):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -1360,7 +1428,7 @@ Source: [dmtxmatrix3.c:167](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | — |
+| `m` | `DmtxMatrix3` | — |
 | `b0` | `double` | — |
 | `b1` | `double` | — |
 | `sz` | `double` | — |
@@ -1373,7 +1441,7 @@ Generate top line skew transformation (inverse)
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L282):**
+**Call shape [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L415):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -1391,9 +1459,9 @@ Source: [dmtxmatrix3.c:204](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mOut` | `c.DmtxMatrix3` | — |
-| `m0` | `c.DmtxMatrix3` | — |
-| `m1` | `c.DmtxMatrix3` | — |
+| `mOut` | `DmtxMatrix3` | — |
+| `m0` | `DmtxMatrix3` | — |
+| `m1` | `DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1403,7 +1471,7 @@ Multiply two matrices to create a third
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Multiply`](../image.lm2#L64):**
+**Call shape [`dmtxMatrix3Multiply`](../image.lm2#L134):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -1421,8 +1489,8 @@ Source: [dmtxmatrix3.c:261](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m0` | `c.DmtxMatrix3` | — |
-| `m1` | `c.DmtxMatrix3` | — |
+| `m0` | `DmtxMatrix3` | — |
+| `m1` | `DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
@@ -1432,7 +1500,7 @@ Multiply two matrices in place
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3MultiplyBy`](../image.lm2#L50):**
+**Call shape [`dmtxMatrix3MultiplyBy`](../image.lm2#L120):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -1450,7 +1518,7 @@ Source: [dmtxmatrix3.c:285](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | — |
+| `m` | `DmtxMatrix3` | — |
 
 ```c
 extern void dmtxMatrix3Print ( DmtxMatrix3 m )
@@ -1460,7 +1528,7 @@ Print matrix contents to STDOUT
 
 **Result:** void
 
-**Call shape [`dmtxMatrix3Print`](../image.lm2#L82):**
+**Call shape [`dmtxMatrix3Print`](../image.lm2#L152):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -1478,7 +1546,7 @@ Source: [dmtxmatrix3.c:343](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `m` | `DmtxMatrix3` | Generated matrix |
 | `angle` | `double` | — |
 
 ```c
@@ -1501,7 +1569,7 @@ ___         /       `
 +----*                        `+  - - - - - -
 (0,0)     (1,0)                     (0,0)
 
-**Call shape [`dmtxMatrix3Rotate`](../image.lm2#L188):**
+**Call shape [`dmtxMatrix3Rotate`](../image.lm2#L321):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -1519,7 +1587,7 @@ Source: [dmtxmatrix3.c:85](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `m` | `DmtxMatrix3` | Generated matrix |
 | `sx` | `double` | — |
 | `sy` | `double` | — |
 
@@ -1544,7 +1612,7 @@ _____     (0,sy)  x-------o (sx,sy)
 +----*       `                 +----+--*
 (0,0)     (1,0)                (0,0)            (sx,0)
 
-**Call shape [`dmtxMatrix3Scale`](../image.lm2#L218):**
+**Call shape [`dmtxMatrix3Scale`](../image.lm2#L351):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -1562,7 +1630,7 @@ Source: [dmtxmatrix3.c:119](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `m` | `DmtxMatrix3` | Generated matrix |
 | `shx` | `double` | — |
 | `shy` | `double` | — |
 
@@ -1578,7 +1646,7 @@ Generate shear transformation matrix
 m = | shx  0    0 |
 | 0    0    1 |
 
-**Call shape [`dmtxMatrix3Shear`](../image.lm2#L203):**
+**Call shape [`dmtxMatrix3Shear`](../image.lm2#L336):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1596,7 +1664,7 @@ Source: [dmtxmatrix3.c:148](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.DmtxMatrix3` | Generated matrix |
+| `m` | `DmtxMatrix3` | Generated matrix |
 | `tx` | `double` | — |
 | `ty` | `double` | — |
 
@@ -1621,7 +1689,7 @@ _____    (tx,1+ty)  x----o  (1+tx,1+ty)
 +----*       `                 +----+
 (0,0)     (1,0)                (0,0)     (1,0)
 
-**Call shape [`dmtxMatrix3Translate`](../image.lm2#L233):**
+**Call shape [`dmtxMatrix3Translate`](../image.lm2#L366):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1639,9 +1707,11 @@ Source: [dmtxmatrix3.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `@c.DmtxVector2` | Vector (output) |
-| `vIn` | `@c.DmtxVector2` | Vector (input) |
-| `m` | `c.DmtxMatrix3` | Matrix to be multiplied |
+| `vOut` | `@DmtxVector2` | Vector (output) |
+| `vIn` | `@DmtxVector2` | Vector (input) |
+| `m` | `DmtxMatrix3` | Matrix to be multiplied |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxMatrix3 m )
@@ -1651,7 +1721,7 @@ Multiply vector and matrix
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxMatrix3VMultiply`](../image.lm2#L951):**
+**Call shape [`dmtxMatrix3VMultiply`](../image.lm2#L966):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1669,8 +1739,10 @@ Source: [dmtxmatrix3.c:300](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.DmtxVector2` | Vector (input and output) |
-| `m` | `c.DmtxMatrix3` | Matrix to be multiplied |
+| `v` | `@DmtxVector2` | Vector (input and output) |
+| `m` | `DmtxMatrix3` | Matrix to be multiplied |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
@@ -1680,7 +1752,7 @@ Multiply vector and matrix in place
 
 **Result:** DmtxPass | DmtxFail
 
-**Call shape [`dmtxMatrix3VMultiplyBy`](../image.lm2#L841):**
+**Call shape [`dmtxMatrix3VMultiplyBy`](../image.lm2#L938):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -1701,6 +1773,8 @@ Source: [dmtxmatrix3.c:325](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 | `sizeIdx` | `int` | — |
 | `symbolFormat` | `int` | DmtxFormatMatrix \| DmtxFormatMosaic |
 
+**LMX result type:** `@DmtxMessage`.
+
 ```c
 extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 ```
@@ -1711,7 +1785,7 @@ Allocate memory for message
 
 **Result:** Address of allocated memory
 
-**Call shape [`dmtxMessageCreate`](../image.lm2#L174):**
+**Call shape [`dmtxMessageCreate`](../image.lm2#L307):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -1729,7 +1803,9 @@ Source: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `@@c.DmtxMessage` | — |
+| `msg` | `@@DmtxMessage` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
@@ -1739,7 +1815,7 @@ Free memory previously allocated for message
 
 **Result:** void
 
-**Call shape [`dmtxMessageDestroy`](../image.lm2#L1079):**
+**Call shape [`dmtxMessageDestroy`](../image.lm2#L1239):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -1757,9 +1833,11 @@ Source: [dmtxmessage.c:75](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `point` | `@c.DmtxVector2` | — |
-| `r` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `point` | `@DmtxVector2` | — |
+| `r` | `@const_DmtxRay2` | — |
 | `t` | `double` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * r , double t )
@@ -1767,7 +1845,7 @@ extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxPointAlongRay2`](../image.lm2#L869):**
+**Call shape [`dmtxPointAlongRay2`](../image.lm2#L980):**
 
 ```lm2
 image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -1787,9 +1865,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `point` | `@c.DmtxVector2` | — |
-| `p0` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
-| `p1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxRay2_df89a38253` | — |
+| `point` | `@DmtxVector2` | — |
+| `p0` | `@const_DmtxRay2` | — |
+| `p1` | `@const_DmtxRay2` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p0 , const DmtxRay2 * p1 )
@@ -1797,7 +1877,7 @@ extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRay2Intersect`](../image.lm2#L855):**
+**Call shape [`dmtxRay2Intersect`](../image.lm2#L994):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -1817,7 +1897,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reg` | `@c.DmtxRegion` | — |
+| `reg` | `@DmtxRegion` | — |
+
+**LMX result type:** `@DmtxRegion`.
 
 ```c
 extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
@@ -1829,7 +1911,7 @@ Create copy of existing region struct
 
 **Result:** Initialized DmtxRegion struct
 
-**Call shape [`dmtxRegionCreate`](../image.lm2#L1021):**
+**Call shape [`dmtxRegionCreate`](../image.lm2#L1154):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -1847,7 +1929,9 @@ Source: [dmtxregion.c:20](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reg` | `@@c.DmtxRegion` | — |
+| `reg` | `@@DmtxRegion` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
@@ -1857,7 +1941,7 @@ Destroy region struct
 
 **Result:** void
 
-**Call shape [`dmtxRegionDestroy`](../image.lm2#L1091):**
+**Call shape [`dmtxRegionDestroy`](../image.lm2#L1251):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -1875,8 +1959,10 @@ Source: [dmtxregion.c:39](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
-| `timeout` | `@c.DmtxTime` | Pointer to timeout time (NULL if none) |
+| `dec` | `@DmtxDecode` | Pointer to DmtxDecode information struct |
+| `timeout` | `@DmtxTime` | Pointer to timeout time (NULL if none) |
+
+**LMX result type:** `@DmtxRegion`.
 
 ```c
 extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
@@ -1886,7 +1972,7 @@ Find next barcode region
 
 **Result:** Detected region (if found)
 
-**Call shape [`dmtxRegionFindNext`](../image.lm2#L591):**
+**Call shape [`dmtxRegionFindNext`](../image.lm2#L688):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -1904,8 +1990,10 @@ Source: [dmtxregion.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
-| `constraint` | `@c.DmtxScanConstraint` | Pointer to constraint (NULL if no constraints) Constraint is an input/output structure. Limits will be considered independently. Set to zero/null to indicate no-constraint. Actual runtime and iterations, as well as termination reason will be filled in upon return if constraint is non-null. |
+| `dec` | `@DmtxDecode` | Pointer to DmtxDecode information struct |
+| `constraint` | `@DmtxScanConstraint` | Pointer to constraint (NULL if no constraints) Constraint is an input/output structure. Limits will be considered independently. Set to zero/null to indicate no-constraint. Actual runtime and iterations, as well as termination reason will be filled in upon return if constraint is non-null. |
+
+**LMX result type:** `@DmtxRegion`.
 
 ```c
 extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxScanConstraint * constraint )
@@ -1915,7 +2003,7 @@ Find next barcode region
 
 **Result:** Detected region (if found)
 
-**Call shape [`dmtxRegionFindNextDeterministic`](../image.lm2#L577):**
+**Call shape [`dmtxRegionFindNextDeterministic`](../image.lm2#L674):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -1933,9 +2021,11 @@ Source: [dmtxregion.c:81](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | Pointer to DmtxDecode information struct |
+| `dec` | `@DmtxDecode` | Pointer to DmtxDecode information struct |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `@DmtxRegion`.
 
 ```c
 extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
@@ -1945,7 +2035,7 @@ Scan individual pixel for presence of barcode edge
 
 **Result:** Detected region (if any)
 
-**Call shape [`dmtxRegionScanPixel`](../image.lm2#L485):**
+**Call shape [`dmtxRegionScanPixel`](../image.lm2#L567):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -1963,12 +2053,14 @@ Source: [dmtxregion.c:140](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
-| `reg` | `@c.DmtxRegion` | — |
-| `p00` | `c.DmtxVector2` | — |
-| `p10` | `c.DmtxVector2` | — |
-| `p11` | `c.DmtxVector2` | — |
-| `p01` | `c.DmtxVector2` | — |
+| `dec` | `@DmtxDecode` | — |
+| `reg` | `@DmtxRegion` | — |
+| `p00` | `DmtxVector2` | — |
+| `p10` | `DmtxVector2` | — |
+| `p11` | `DmtxVector2` | — |
+| `p01` | `DmtxVector2` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * reg , DmtxVector2 p00 , DmtxVector2 p10 , DmtxVector2 p11 , DmtxVector2 p01 )
@@ -1976,7 +2068,7 @@ extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * re
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRegionUpdateCorners`](../image.lm2#L535):**
+**Call shape [`dmtxRegionUpdateCorners`](../image.lm2#L632):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -1996,8 +2088,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.DmtxDecode` | — |
-| `reg` | `@c.DmtxRegion` | — |
+| `dec` | `@DmtxDecode` | — |
+| `reg` | `@DmtxRegion` | — |
+
+**LMX result type:** `DmtxPassFail`.
 
 ```c
 extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg )
@@ -2005,7 +2099,7 @@ extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg 
 
 **Native result:** `DmtxPassFail`.
 
-**Call shape [`dmtxRegionUpdateXfrms`](../image.lm2#L515):**
+**Call shape [`dmtxRegionUpdateXfrms`](../image.lm2#L612):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -2025,10 +2119,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mapping` | `@c.DmtxMessage` | — |
+| `mapping` | `@DmtxMessage` | — |
 | `sizeIdx` | `int` | — |
 | `row` | `int` | — |
 | `col` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int row , int col )
@@ -2045,7 +2141,7 @@ row and col are expressed in symbol coordinates, so (0,0) is the intersection of
 
 **Native result:** `int`.
 
-**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L827):**
+**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L924):**
 
 ```lm2
 image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -2063,8 +2159,10 @@ Source: [dmtxplacemod.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `c.DmtxTime` | — |
-| `msec` | `c.long` | — |
+| `t` | `DmtxTime` | — |
+| `msec` | `long` | — |
+
+**LMX result type:** `DmtxTime`.
 
 ```c
 extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
@@ -2074,7 +2172,7 @@ Add milliseconds to time t
 
 **Result:** Adjusted time
 
-**Call shape [`dmtxTimeAdd`](../image.lm2#L296):**
+**Call shape [`dmtxTimeAdd`](../image.lm2#L429):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -2092,7 +2190,9 @@ Source: [dmtxtime.c:102](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timeout` | `c.DmtxTime` | — |
+| `timeout` | `DmtxTime` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int dmtxTimeExceeded ( DmtxTime timeout )
@@ -2102,7 +2202,7 @@ Determine whether the received timeout has been exceeded
 
 **Result:** 1 (true) | 0 (false)
 
-**Call shape [`dmtxTimeExceeded`](../image.lm2#L94):**
+**Call shape [`dmtxTimeExceeded`](../image.lm2#L214):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -2120,6 +2220,8 @@ Source: [dmtxtime.c:132](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 No arguments.
 
+**LMX result type:** `DmtxTime`.
+
 ```c
 extern DmtxTime dmtxTimeNow ( void )
 ```
@@ -2128,7 +2230,7 @@ dmtxtime.c
 
 **Native result:** `DmtxTime`.
 
-**Call shape [`dmtxTimeNow`](../image.lm2#L969):**
+**Call shape [`dmtxTimeNow`](../image.lm2#L1102):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeNow()
@@ -2146,9 +2248,11 @@ Source: [dmtx.h:553](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `@c.DmtxVector2` | — |
-| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `vOut` | `@DmtxVector2` | — |
+| `v1` | `@const_DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2156,7 +2260,7 @@ extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Add`](../image.lm2#L883):**
+**Call shape [`dmtxVector2Add`](../image.lm2#L1041):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -2176,8 +2280,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `@c.DmtxVector2` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v1` | `@DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2187,7 +2293,7 @@ dmtxvector2.c
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2AddTo`](../image.lm2#L917):**
+**Call shape [`dmtxVector2AddTo`](../image.lm2#L1007):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -2205,8 +2311,10 @@ Source: [dmtx.h:608](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v1` | `@const_DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2214,7 +2322,7 @@ extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Cross`](../image.lm2#L106):**
+**Call shape [`dmtxVector2Cross`](../image.lm2#L1176):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -2234,8 +2342,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v1` | `@const_DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2243,7 +2353,7 @@ extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Dot`](../image.lm2#L112):**
+**Call shape [`dmtxVector2Dot`](../image.lm2#L1182):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -2263,7 +2373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxVector2Mag ( const DmtxVector2 * v )
@@ -2271,7 +2383,7 @@ extern double dmtxVector2Mag ( const DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Mag`](../image.lm2#L121):**
+**Call shape [`dmtxVector2Mag`](../image.lm2#L1191):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -2291,7 +2403,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.DmtxVector2` | — |
+| `v` | `@DmtxVector2` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double dmtxVector2Norm ( DmtxVector2 * v )
@@ -2299,7 +2413,7 @@ extern double dmtxVector2Norm ( DmtxVector2 * v )
 
 **Native result:** `double`.
 
-**Call shape [`dmtxVector2Norm`](../image.lm2#L1031):**
+**Call shape [`dmtxVector2Norm`](../image.lm2#L1164):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -2319,9 +2433,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `@c.DmtxVector2` | — |
-| `v` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `vOut` | `@DmtxVector2` | — |
+| `v` | `@const_DmtxVector2` | — |
 | `s` | `double` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 * v , double s )
@@ -2329,7 +2445,7 @@ extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Scale`](../image.lm2#L904):**
+**Call shape [`dmtxVector2Scale`](../image.lm2#L1027):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -2349,8 +2465,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v` | `@c.DmtxVector2` | — |
+| `v` | `@DmtxVector2` | — |
 | `s` | `double` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
@@ -2358,7 +2476,7 @@ extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2ScaleBy`](../image.lm2#L935):**
+**Call shape [`dmtxVector2ScaleBy`](../image.lm2#L950):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -2378,9 +2496,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `vOut` | `@c.DmtxVector2` | — |
-| `v1` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `vOut` | `@DmtxVector2` | — |
+| `v1` | `@const_DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2388,7 +2508,7 @@ extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2Sub`](../image.lm2#L890):**
+**Call shape [`dmtxVector2Sub`](../image.lm2#L1048):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -2408,8 +2528,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `v1` | `@c.DmtxVector2` | — |
-| `v2` | `c.lmx_knowledge_extra_libdmtx_readonly_DmtxVector2_4b2edd389d` | — |
+| `v1` | `@DmtxVector2` | — |
+| `v2` | `@const_DmtxVector2` | — |
+
+**LMX result type:** `@DmtxVector2`.
 
 ```c
 extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
@@ -2417,7 +2539,7 @@ extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 *
 
 **Native result:** `DmtxVector2 *`.
 
-**Call shape [`dmtxVector2SubFrom`](../image.lm2#L923):**
+**Call shape [`dmtxVector2SubFrom`](../image.lm2#L1013):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -2437,6 +2559,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@char`.
+
 ```c
 extern char * dmtxVersion ( void )
 ```
@@ -2445,7 +2569,7 @@ Use #include to merge the individual .c source files into a single combined file
 
 **Native result:** `char *`.
 
-**Call shape [`dmtxVersion`](../image.lm2#L991):**
+**Call shape [`dmtxVersion`](../image.lm2#L1124):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVersion()
@@ -2466,6 +2590,8 @@ Source: [dmtx.c:55](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2da
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 ```
@@ -2474,7 +2600,7 @@ Retrieve symbol index from rows and columns
 
 **Result:** sizeIdx value
 
-**Call shape [`getSizeIdxFromSymbolDimension`](../image.lm2#L148):**
+**Call shape [`getSizeIdxFromSymbolDimension`](../image.lm2#L281):**
 
 ```lm2
 image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)

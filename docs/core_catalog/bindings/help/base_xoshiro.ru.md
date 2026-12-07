@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
+| `rng` | `@lmx_rng` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
@@ -21,9 +23,9 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 
 Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`c99_gsl_rng_uniform`](../random.lm2#L3176):**
+**Форма вызова [`c99_gsl_rng_uniform`](../random.lm2#L3510):**
 
 ```lm2
 random\xoshiro\c99_gsl_rng_uniform(input_rng)
@@ -41,15 +43,15 @@ random\xoshiro\c99_gsl_rng_uniform(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
+| `rng` | `@lmx_rng` | — |
 
 ```c
 void lmx_rng_jump ( lmx_rng * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump`](../random.lm2#L3190):**
+**Форма вызова [`lmx_rng_jump`](../random.lm2#L3533):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump(input_rng)
@@ -69,17 +71,17 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
-| `c` | `c.uint64_t` | — |
-| `e` | `c.uint32_t` | — |
+| `rng` | `@lmx_rng` | — |
+| `c` | `uint64_t` | — |
+| `e` | `uint32_t` | — |
 
 ```c
 void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump_ce`](../random.lm2#L3155):**
+**Форма вызова [`lmx_rng_jump_ce`](../random.lm2#L3498):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -99,16 +101,16 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
-| `jump` | `c.lmx_base_xoshiro_readonly_uint64_t_4_6660246752` | — |
+| `rng` | `@lmx_rng` | — |
+| `jump` | `const_uint64_t_array_4_parameter` | — |
 
 ```c
 void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_jump_n`](../random.lm2#L3130):**
+**Форма вызова [`lmx_rng_jump_n`](../random.lm2#L3473):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -128,15 +130,15 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
+| `rng` | `@lmx_rng` | — |
 
 ```c
 void lmx_rng_long_jump ( lmx_rng * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_long_jump`](../random.lm2#L3195):**
+**Форма вызова [`lmx_rng_long_jump`](../random.lm2#L3538):**
 
 ```lm2
 random\xoshiro\lmx_rng_long_jump(input_rng)
@@ -156,15 +158,17 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
+| `rng` | `@lmx_rng` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t lmx_rng_next ( lmx_rng * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`lmx_rng_next`](../random.lm2#L3165):**
+**Форма вызова [`lmx_rng_next`](../random.lm2#L3525):**
 
 ```lm2
 random\xoshiro\lmx_rng_next(input_rng)
@@ -184,8 +188,8 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
-| `seed` | `c.uint64_t` | — |
+| `rng` | `@lmx_rng` | — |
+| `seed` | `uint64_t` | — |
 
 ```c
 void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
@@ -193,9 +197,9 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 
 Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_rng_seed`](../random.lm2#L3142):**
+**Форма вызова [`lmx_rng_seed`](../random.lm2#L3485):**
 
 ```lm2
 random\xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -213,7 +217,9 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `@c.lmx_rng` | — |
+| `rng` | `@lmx_rng` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_rng_uniform ( lmx_rng * rng )
@@ -221,9 +227,9 @@ double lmx_rng_uniform ( lmx_rng * rng )
 
 Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_rng_uniform`](../random.lm2#L3182):**
+**Форма вызова [`lmx_rng_uniform`](../random.lm2#L3516):**
 
 ```lm2
 random\xoshiro\lmx_rng_uniform(input_rng)

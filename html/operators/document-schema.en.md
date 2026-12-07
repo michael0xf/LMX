@@ -10,7 +10,7 @@ Group: `document\schema`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L92990) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L103196) | XML parsing, creation and editing, XPath queries and document validation. |
 
 ## Contents
 
@@ -30,11 +30,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 | `URL`, `buffer`, `size` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `err`, `warn`, `serror` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93981)
+- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104205)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93981):**
+  **Call shape [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104205):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
@@ -46,13 +46,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_edd43ea7ef1285a4).
 
-- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93241)
+- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103347)
 
   Get the callback information used to handle errors for a validation context
 
   **Result:** -1 in case of failure, 0 otherwise.
 
-  **Call shape [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93241):**
+  **Call shape [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103347):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -64,13 +64,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8db008324cb2a3c0).
 
-- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93914)
+- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104138)
 
   Create an XML RelaxNGs parser context for that document. Note: since the process of compiling a RelaxNG schemas modifies the document, the `doc` parameter is duplicated internally.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93914):**
+  **Call shape [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104138):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
@@ -82,13 +82,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0551e56f3ba54824).
 
-- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93106)
+- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103272)
 
   Create an XML RelaxNGs parse context for that memory buffer expected to contain an XML RelaxNGs file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93106):**
+  **Call shape [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103272):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
@@ -100,13 +100,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f6645ef65b26f497).
 
-- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93000)
+- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103216)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93000):**
+  **Call shape [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103216):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
@@ -118,14 +118,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c9de437ebed88d).
 
-- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L93972)
+- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L104196)
 
   parse a schema definition resource and build an internal XML Schema structure which can be used to validate instances.
 
   **Result:** the internal XML RelaxNG structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L93972):**
+  **Call shape [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L104196):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGParse(input_ctxt)
@@ -137,11 +137,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_47138d3e34286d41).
 
-- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93195)
+- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103363)
 
   Set the callback functions used to handle errors for a validation context
 
-  **Call shape [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93195):**
+  **Call shape [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103363):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -153,11 +153,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4299551a5cb74018).
 
-- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93223)
+- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103391)
 
   Set the callback functions used to handle errors for a parsing context
 
-  **Call shape [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93223):**
+  **Call shape [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103391):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -169,11 +169,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0593ebda47c1f648).
 
-- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94061)
+- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104285)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94061):**
+  **Call shape [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104285):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
@@ -185,13 +185,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52b9a0ead090de78).
 
-- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93490)
+- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103596)
 
   Get the callback information used to handle errors for a parser context
 
   **Result:** -1 in case of failure, 0 otherwise
 
-  **Call shape [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93490):**
+  **Call shape [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103596):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -203,13 +203,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ea587561a2aedd12).
 
-- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93926)
+- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104150)
 
   Create an XML Schemas parse context for that document. NB. The document may be modified during the parsing process.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93926):**
+  **Call shape [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104150):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
@@ -221,13 +221,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_582cd48b867da6e4).
 
-- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93119)
+- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103285)
 
   Create an XML Schemas parse context for that memory buffer expected to contain an XML Schemas file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93119):**
+  **Call shape [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103285):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
@@ -239,13 +239,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac08c67f344d354b).
 
-- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93011)
+- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103227)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93011):**
+  **Call shape [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103227):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
@@ -257,14 +257,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_842bab1cdfd8ee65).
 
-- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L94052)
+- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L104276)
 
   parse a schema definition resource and build an internal XML Schema structure which can be used to validate instances.
 
   **Result:** the internal XML Schema structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L94052):**
+  **Call shape [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L104276):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaParse(input_ctxt)
@@ -276,11 +276,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d5b2f33b6dda9c70).
 
-- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93458)
+- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103626)
 
   Set the callback functions used to handle errors for a validation context
 
-  **Call shape [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93458):**
+  **Call shape [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103626):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -292,11 +292,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_57ff95941479e884).
 
-- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93472)
+- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103640)
 
   Set the structured error callback
 
-  **Call shape [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93472):**
+  **Call shape [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103640):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -308,14 +308,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36350cdd71c80319).
 
-- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94217)
+- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104441)
 
   allow access to the parser context of the schema validation context
 
   **Result:** the parser context of the schema validation context or NULL
   in case of error.
 
-  **Call shape [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94217):**
+  **Call shape [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104441):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
@@ -327,11 +327,11 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f5e012e8fa0c6a46).
 
-- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94270)
+- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104494)
 
   Free the resources associated to the schema parser context
 
-  **Call shape [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94270):**
+  **Call shape [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104494):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
@@ -343,13 +343,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45b81e7f32ba115a).
 
-- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93938)
+- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104162)
 
   Create an XML Schematrons parse context for that document. NB. The document may be modified during the parsing process.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93938):**
+  **Call shape [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104162):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
@@ -361,13 +361,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a529afd5db21dcb3).
 
-- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93132)
+- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103298)
 
   Create an XML Schematrons parse context for that memory buffer expected to contain an XML Schematrons file.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93132):**
+  **Call shape [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103298):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
@@ -379,13 +379,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_caba5ddd743b6554).
 
-- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93022)
+- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103238)
 
   Interfaces for parsing.
 
   **Result:** the parser context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93022):**
+  **Call shape [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103238):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
@@ -397,14 +397,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bdcd0b0e36cea262).
 
-- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L94261)
+- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L104485)
 
   ** XMLPUBFUN void xmlSchematronSetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc err, xmlSchematronValidityWarningFunc warn, void *ctx); XMLPUBFUN int xmlSchematronGetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc * err, xmlSchematronValidityWarningFunc * warn, void **ctx); XMLPUBFUN int xmlSchematronIsValid (xmlSchematronValidCtxt *ctxt); ***
 
   **Result:** the internal XML Schematron structure built from the resource or
   NULL in case of error
 
-  **Call shape [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L94261):**
+  **Call shape [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L104485):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronParse(input_ctxt)
@@ -428,11 +428,11 @@ A validation context connects the schema, document and error handlers. Validate 
 | `facet`, `value`, `val`, `type`, `options`, `valType`, `ws`, `typeDecl` | A value and its schema datatype/facet. WS controls whitespace handling; actualLen/expectedLen participates in length checks. |
 | `elem`, `instance`, `filename`, `length`, `input`, `data`, `len`, `enc` | An XML instance or stream to validate against the schema. Length bounds supplied text; SAX/user_data services streaming validation. |
 
-- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93991)
+- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104215)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93991):**
+  **Call shape [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104215):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
@@ -444,13 +444,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_99a2cb5b5c539810).
 
-- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93347)
+- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103467)
 
   Get the error and warning callback information
 
   **Result:** -1 in case of error and 0 otherwise
 
-  **Call shape [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93347):**
+  **Call shape [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103467):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -462,13 +462,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7207404a2bf91253).
 
-- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93950)
+- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104174)
 
   Create an XML RelaxNGs validation context based on the given schema
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93950):**
+  **Call shape [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104174):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
@@ -480,11 +480,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6b96e8ca3e8a6b4c).
 
-- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93271)
+- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103483)
 
   Interfaces for validating
 
-  **Call shape [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93271):**
+  **Call shape [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103483):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -496,11 +496,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_95dcad58cd11cdff).
 
-- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93285)
+- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103497)
 
   Set the structured error callback
 
-  **Call shape [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93285):**
+  **Call shape [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103497):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -512,11 +512,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b35e516be1e3bc).
 
-- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L93997)
+- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L104221)
 
   Clear errors in the context, allowing to recover from errors during streaming validation and continue it
 
-  **Call shape [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L93997):**
+  **Call shape [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L104221):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
@@ -528,14 +528,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e3edaf5347e60a1c).
 
-- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93300)
+- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103420)
 
   Validate a document tree in memory.
 
   **Result:** 0 if the document is valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93300):**
+  **Call shape [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103420):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
@@ -547,9 +547,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c1598d3ec537bb3).
 
-- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L93314)
+- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L103434)
 
-  **Call shape [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L93314):**
+  **Call shape [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L103434):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
@@ -561,9 +561,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77f8c2fa70793cc7).
 
-- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L93321)
+- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L103441)
 
-  **Call shape [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L93321):**
+  **Call shape [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L103441):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
@@ -575,9 +575,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76a54eab0badb0a7).
 
-- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L93255)
+- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L103405)
 
-  **Call shape [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L93255):**
+  **Call shape [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L103405):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
@@ -589,11 +589,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d525d6f1aa3a0b53).
 
-- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L93329)
+- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L103449)
 
   Interfaces for progressive validation when possible
 
-  **Call shape [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L93329):**
+  **Call shape [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L103449):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
@@ -605,9 +605,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b528cd322c4a4e45).
 
-- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L93428)
+- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L103531)
 
-  **Call shape [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L93428):**
+  **Call shape [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L103531):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
@@ -619,11 +619,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1bded102475c3ca5).
 
-- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L94039)
+- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L104263)
 
   Deallocate a Schema Facet structure.
 
-  **Call shape [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L94039):**
+  **Call shape [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L104263):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeFacet(input_facet)
@@ -635,11 +635,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9349ed60fa48d5d3).
 
-- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94226)
+- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104450)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94226):**
+  **Call shape [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104450):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
@@ -651,13 +651,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a144a26eb6b3e99).
 
-- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L94030)
+- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L104254)
 
   Extract the value of a facet
 
   **Result:** the value as a long
 
-  **Call shape [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L94030):**
+  **Call shape [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L104254):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
@@ -669,13 +669,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0f6175201f62d378).
 
-- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93796)
+- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103917)
 
   Get the error and warning callback information
 
   **Result:** -1 in case of error and 0 otherwise
 
-  **Call shape [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93796):**
+  **Call shape [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103917):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -687,14 +687,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc4f26d91f52dad5).
 
-- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93552)
+- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103655)
 
   Evaluates if a specific facet can be used in conjunction with a type.
 
   **Result:** 1 if the facet can be used with the given built-in type,
   0 otherwise and -1 in case the type is not a built-in type.
 
-  **Call shape [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93552):**
+  **Call shape [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103655):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
@@ -706,14 +706,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c06183342f2ea1ea).
 
-- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L94199)
+- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L104423)
 
   Check if any error was detected during validation.
 
   **Result:** 1 if valid so far, 0 if errors were detected, and -1 in case
   of internal error.
 
-  **Call shape [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L94199):**
+  **Call shape [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L104423):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaIsValid(input_ctxt)
@@ -725,13 +725,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9df9a38cb4896068).
 
-- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L93901)
+- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L104067)
 
   Allocate a new Facet structure.
 
   **Result:** the newly allocated structure or NULL in case or error
 
-  **Call shape [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L93901):**
+  **Call shape [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L104067):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewFacet()
@@ -743,13 +743,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1ba562805f775f93).
 
-- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94009)
+- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104233)
 
   Create an XML Schemas validation context based on the given schema.
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94009):**
+  **Call shape [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104233):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
@@ -761,11 +761,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d995251ffeb6ac2a).
 
-- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93682)
+- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103933)
 
   Interfaces for validating
 
-  **Call shape [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93682):**
+  **Call shape [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103933):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -777,14 +777,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6b3ec15c0619af36).
 
-- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L93726)
+- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L103830)
 
   Sets the options to be used during the validation.
 
   **Result:** 0 in case of success, -1 in case of an
   API error.
 
-  **Call shape [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L93726):**
+  **Call shape [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L103830):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
@@ -796,11 +796,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de835c04075256ec).
 
-- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93712)
+- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103963)
 
   Set the structured error callback
 
-  **Call shape [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93712):**
+  **Call shape [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103963):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -812,13 +812,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_af2705333e6995f5).
 
-- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L94206)
+- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L104430)
 
   Get the validation context options.
 
   **Result:** the option combination or -1 on error.
 
-  **Call shape [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L94206):**
+  **Call shape [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L104430):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
@@ -830,14 +830,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0c52ac8aae74b80c).
 
-- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93741)
+- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103862)
 
   Validate a document tree in memory.
 
   **Result:** 0 if the document is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93741):**
+  **Call shape [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103862):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
@@ -849,14 +849,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_28b159207855ac3e).
 
-- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L93592)
+- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L103721)
 
   Check a value against a facet condition
 
   **Result:** 0 if the element is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L93592):**
+  **Call shape [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L103721):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
@@ -868,14 +868,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3860ec41826034c9).
 
-- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93412)
+- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103578)
 
   Check a value against a facet condition. This takes value normalization according to the specified whitespace types into account. Note that `value` needs to be the *normalized* value if the facet is of type "pattern".
 
   **Result:** 0 if the element is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93412):**
+  **Call shape [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103578):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
@@ -887,9 +887,9 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d717e92a1f8cc85).
 
-- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L93654)
+- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L103816)
 
-  **Call shape [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L93654):**
+  **Call shape [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L103816):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
@@ -901,14 +901,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4355913e7b61446).
 
-- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L93573)
+- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L103742)
 
   Checka a value against a "length", "minLength" and "maxLength" facet; sets `length` to the computed length of `value`.
 
   **Result:** 0 if the value is valid, a positive error code
   otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L93573):**
+  **Call shape [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L103742):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
@@ -920,14 +920,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ced6a2a9ab31e0d2).
 
-- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93388)
+- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103554)
 
   Checka a value against a "length", "minLength" and "maxLength" facet; sets `length` to the computed length of `value`.
 
   **Result:** 0 if the value is valid, a positive error code
   otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93388):**
+  **Call shape [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103554):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
@@ -939,14 +939,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12c65157a23a485c).
 
-- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93365)
+- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103515)
 
   Checks the value of a list simple type against a facet.
 
   **Result:** 0 if the value is valid, a positive error code
   number otherwise and -1 in case of an internal error.
 
-  **Call shape [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93365):**
+  **Call shape [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103515):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
@@ -958,14 +958,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf7d71cc925f12ab).
 
-- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L93756)
+- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L103877)
 
   Validate a branch of a tree, starting with the given `elem`.
 
   **Result:** 0 if the element and its subtree is valid, a positive error
   code number otherwise and -1 in case of an internal or API error.
 
-  **Call shape [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L93756):**
+  **Call shape [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L103877):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
@@ -977,14 +977,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1e6f559d01b14ac5).
 
-- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93537)
+- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L103672)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93537):**
+  **Call shape [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L103672):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
@@ -996,11 +996,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7311ec70747b5ae2).
 
-- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L93666)
+- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L103802)
 
   Workaround to provide file error reporting information when this is not provided by current APIs
 
-  **Call shape [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L93666):**
+  **Call shape [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L103802):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
@@ -1012,11 +1012,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dc53c147eaa46319).
 
-- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L93698)
+- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L103949)
 
   Allows to set a locator function to the validation context, which will be used to provide file and line information since those are not provided as part of the SAX validation flow Setting `f` to NULL disable the locator.
 
-  **Call shape [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L93698):**
+  **Call shape [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L103949):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
@@ -1028,14 +1028,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9bba5825f91c8ade).
 
-- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L93778)
+- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L103899)
 
   Validate an input based on a flow of SAX event from the parser and forward the events to the `sax` handler with the provided `user_data` the user provided `sax` handler must be a SAX2 one.
 
   **Result:** 0 if the document is schemas valid, a positive error code
   number otherwise and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L93778):**
+  **Call shape [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L103899):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
@@ -1047,11 +1047,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db71200f2c0e200e).
 
-- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94280)
+- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104504)
 
   Free the resources associated to the schema validation context
 
-  **Call shape [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94280):**
+  **Call shape [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104504):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
@@ -1063,13 +1063,13 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_de287772d7e0b4df).
 
-- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93858)
+- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104008)
 
   *** XMLPUBFUN void xmlSchematronSetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc err, xmlSchematronValidityWarningFunc warn, void *ctx); XMLPUBFUN int xmlSchematronGetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc *err, xmlSchematronValidityWarningFunc *warn, void **ctx); XMLPUBFUN int xmlSchematronSetValidOptions(xmlSchematronValidCtxt *ctxt, int options); XMLPUBFUN int xmlSchematronValidCtxtGetOptions(xmlSchematronValidCtxt *ctxt); XMLPUBFUN int xmlSchematronValidateOneElement (xmlSchematronValidCtxt *ctxt, xmlNode *elem); *****
 
   **Result:** the validation context or NULL in case of error
 
-  **Call shape [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93858):**
+  **Call shape [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104008):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
@@ -1081,11 +1081,11 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fc4cc2800fbb63c).
 
-- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93827)
+- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103991)
 
   Interfaces for validating
 
-  **Call shape [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93827):**
+  **Call shape [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103991):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -1097,14 +1097,14 @@ A validation context connects the schema, document and error handlers. Validate 
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_01ec6a7ac55c6010).
 
-- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93841)
+- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103977)
 
   Validate a tree instance against the schematron
 
   **Result:** 0 in case of success, -1 in case of internal error
   and an error count otherwise.
 
-  **Call shape [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93841):**
+  **Call shape [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103977):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
@@ -1126,11 +1126,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 | `node`, `cur` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `val`, `type`, `value`, `x`, `y`, `name`, `ns`, `retValue` | Schema values and whitespace rules, or a type name/namespace. RetValue receives comparison/conversion results. |
 
-- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93868)
+- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104034)
 
   Cleanup the default Schemas type library associated to RelaxNG
 
-  **Call shape [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93868):**
+  **Call shape [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104034):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGCleanupTypes()
@@ -1142,13 +1142,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e750a8b94b8658b0).
 
-- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93884)
+- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104050)
 
   Initialize the default type libraries.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93884):**
+  **Call shape [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104050):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGInitTypes()
@@ -1160,11 +1160,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c266593ee88a69c7).
 
-- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93874)
+- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104040)
 
   Cleanup the default XML Schemas type library
 
-  **Call shape [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93874):**
+  **Call shape [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104040):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCleanupTypes()
@@ -1176,13 +1176,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0a203e8a1fb13b25).
 
-- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L93073)
+- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L104118)
 
   Removes and normalize white spaces in the string
 
   **Result:** the new string or NULL if no change was required.
 
-  **Call shape [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L93073):**
+  **Call shape [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L104118):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCollapseString(input_value)
@@ -1194,14 +1194,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_94172934eebdea9a).
 
-- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L94187)
+- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L104411)
 
   Compare 2 values
 
   **Result:** -1 if x < y, 0 if x == y, 1 if x > y, 2 if x <> y, and -2 in
   case of error
 
-  **Call shape [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L94187):**
+  **Call shape [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L104411):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCompareValues(input_x input_y)
@@ -1213,14 +1213,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5e219db7e407ef5e).
 
-- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93640)
+- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103790)
 
   Compare 2 values
 
   **Result:** -1 if x < y, 0 if x == y, 1 if x > y, 2 if x <> y, and -2 in
   case of error
 
-  **Call shape [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93640):**
+  **Call shape [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103790):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
@@ -1232,13 +1232,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d673e545b104bd0e).
 
-- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L94132)
+- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L104356)
 
   Copies the precomputed value. This duplicates any string within.
 
   **Result:** the copy or NULL if a copy for a data-type is not implemented.
 
-  **Call shape [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L94132):**
+  **Call shape [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L104356):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCopyValue(input_val)
@@ -1250,11 +1250,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e1c53c7b44a373b1).
 
-- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L94096)
+- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L104320)
 
   Deallocate a Schema Type structure.
 
-  **Call shape [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L94096):**
+  **Call shape [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L104320):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeType(input_type)
@@ -1266,11 +1266,11 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_43b21c758f6fd9c6).
 
-- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L94174)
+- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L104387)
 
   Cleanup the default XML Schemas type library
 
-  **Call shape [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L94174):**
+  **Call shape [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L104387):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeValue(input_val)
@@ -1282,14 +1282,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa0dca43c14f4556).
 
-- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L94087)
+- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L104311)
 
   Lookup function
 
   **Result:** the item type of `type` as defined by the built-in datatype
   hierarchy of XML Schema Part 2: Datatypes, or NULL in case of an error.
 
-  **Call shape [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L94087):**
+  **Call shape [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L104311):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
@@ -1301,13 +1301,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_27bb69b2e78c545f).
 
-- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L93092)
+- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L104716)
 
   Gives you the type struct for a built-in type by its type id.
 
   **Result:** the type if found, NULL otherwise.
 
-  **Call shape [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L93092):**
+  **Call shape [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L104716):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
@@ -1319,14 +1319,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_89e01b4a04e47617).
 
-- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L93622)
+- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L103756)
 
   Get the canonical lexical representation of the value. The caller has to FREE the returned retValue.
 
   **Result:** 0 if the value could be built, 1 if the value type is
   not supported yet and -1 in case of API errors.
 
-  **Call shape [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L93622):**
+  **Call shape [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L103756):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
@@ -1338,14 +1338,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_802cdda1c3bd3edf).
 
-- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93608)
+- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103772)
 
   Get the canonical representation of the value. The caller has to free the returned `retValue`.
 
   **Result:** 0 if the value could be built, 1 if the value type is
   not supported yet and -1 in case of API errors.
 
-  **Call shape [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93608):**
+  **Call shape [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103772):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
@@ -1357,13 +1357,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ff272741ab669c63).
 
-- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93036)
+- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L104081)
 
   Lookup a type in the default XML Schemas type library
 
   **Result:** the type if found, NULL otherwise
 
-  **Call shape [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93036):**
+  **Call shape [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L104081):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
@@ -1375,13 +1375,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1cde81a926e1f17c).
 
-- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L94154)
+- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L104398)
 
   Accessor for the type of a value
 
   **Result:** the xmlSchemaValType of the value
 
-  **Call shape [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L94154):**
+  **Call shape [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L104398):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetValType(input_val)
@@ -1393,13 +1393,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0dc64a40ccf0a28b).
 
-- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93891)
+- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104057)
 
   Initialize the default XML Schemas type library
 
   **Result:** 0 on success, -1 on error.
 
-  **Call shape [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93891):**
+  **Call shape [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104057):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaInitTypes()
@@ -1411,13 +1411,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_437635a7a039b9d4).
 
-- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L93049)
+- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L104094)
 
   Allocate a new NOTATION value. The given values are consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of error
 
-  **Call shape [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L93049):**
+  **Call shape [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L104094):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
@@ -1429,13 +1429,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_309a8e8807960219).
 
-- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L93062)
+- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L104107)
 
   Allocate a new QName value. The given values are consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of an error.
 
-  **Call shape [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L93062):**
+  **Call shape [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L104107):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
@@ -1447,13 +1447,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4da6715fa6b2620e).
 
-- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L93148)
+- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L104024)
 
   Allocate a new simple type value. The type can be of XML_SCHEMAS_STRING. WARNING: This one is intended to be expanded for other string based types. We need this for anySimpleType as well. The given value is consumed and freed with the struct.
 
   **Result:** a pointer to the new value or NULL in case of error
 
-  **Call shape [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L93148):**
+  **Call shape [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L104024):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
@@ -1465,14 +1465,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3b46f3027f6f5d6b).
 
-- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L93509)
+- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L103691)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L93509):**
+  **Call shape [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L103691):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
@@ -1484,14 +1484,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d96f6490962e840d).
 
-- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L93520)
+- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L103702)
 
   Check that a value conforms to the lexical space of the predefined type. if true a value is computed and returned in `val`. This one does apply any normalization to the value.
 
   **Result:** 0 if this validates, a positive error code number otherwise
   and -1 in case of internal or API error.
 
-  **Call shape [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L93520):**
+  **Call shape [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L103702):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
@@ -1503,13 +1503,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a36051951b074956).
 
-- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L94121)
+- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L104345)
 
   Appends a next sibling to a list of computed values.
 
   **Result:** 0 if succeeded and -1 on API errors.
 
-  **Call shape [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L94121):**
+  **Call shape [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L104345):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
@@ -1521,13 +1521,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6ec01718d2d8d342).
 
-- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L94165)
+- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L104367)
 
   Accessor for the boolean value of a computed value.
 
   **Result:** 1 if true and 0 if false, or in case of an error. Hmm.
 
-  **Call shape [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L94165):**
+  **Call shape [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L104367):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
@@ -1539,14 +1539,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7db9c68f3ed1dd20).
 
-- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L94143)
+- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L104378)
 
   Accessor for the string value of a computed value.
 
   **Result:** the string value or NULL if there was none, or on
   API errors.
 
-  **Call shape [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L94143):**
+  **Call shape [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L104378):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetAsString(input_val)
@@ -1558,14 +1558,14 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_000b46813ed28197).
 
-- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L94108)
+- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L104332)
 
   Accessor for the next sibling of a list of computed values.
 
   **Result:** the next value or NULL if there was none, or on
   API errors.
 
-  **Call shape [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L94108):**
+  **Call shape [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L104332):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetNext(input_cur)
@@ -1577,13 +1577,13 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9c7d1e63cbd146f).
 
-- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L93080)
+- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L104125)
 
   Replaces 0xd, 0x9 and 0xa with a space.
 
   **Result:** the new string or NULL if no change was required.
 
-  **Call shape [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L93080):**
+  **Call shape [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L104125):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
@@ -1606,11 +1606,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 | `sax`, `user_data` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `output`, `loader`, `sax`, `user_data`, `plug`, `data`, `wildcard` | Diagnostic output, an external-resource loader or SAX plug with user state; wildcard is a schema name-constraint object. |
 
-- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L93160)
+- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L103310)
 
   Dump a RelaxNG structure back
 
-  **Call shape [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L93160):**
+  **Call shape [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L103310):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGDump(input_output input_schema)
@@ -1622,11 +1622,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_985e1eebc65abd8e).
 
-- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L93167)
+- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L103317)
 
   Dump the transformed RelaxNG tree.
 
-  **Call shape [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L93167):**
+  **Call shape [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L103317):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
@@ -1638,11 +1638,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0103a760fd24d36a).
 
-- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L93959)
+- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L104183)
 
   Deallocate a RelaxNG structure.
 
-  **Call shape [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L93959):**
+  **Call shape [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L104183):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFree(input_schema)
@@ -1654,11 +1654,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c54e1fb7dade3ff3).
 
-- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93209)
+- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103377)
 
   Set the callback function used to load external resources.
 
-  **Call shape [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93209):**
+  **Call shape [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103377):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
@@ -1670,11 +1670,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_141937968467cf93).
 
-- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L93179)
+- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L103329)
 
   Dump a Schema structure.
 
-  **Call shape [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L93179):**
+  **Call shape [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L103329):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaDump(input_output input_schema)
@@ -1686,11 +1686,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12d9b63627f4c62a).
 
-- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L94018)
+- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L104242)
 
   Deallocate a Schema structure.
 
-  **Call shape [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L94018):**
+  **Call shape [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L104242):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFree(input_schema)
@@ -1702,11 +1702,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d03f0a384df2353).
 
-- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L94236)
+- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L104460)
 
   Deallocates a wildcard structure.
 
-  **Call shape [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L94236):**
+  **Call shape [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L104460):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
@@ -1718,14 +1718,14 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fa1d585976e79765).
 
-- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L93813)
+- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L103847)
 
   Plug a SAX based validation layer in a SAX parsing event flow. The original `saxptr` and `dataptr` data are replaced by new pointers but the calls to the original will be maintained.
 
   **Result:** a pointer to a data structure needed to unplug the validation layer
   or NULL in case of errors.
 
-  **Call shape [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L93813):**
+  **Call shape [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L103847):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
@@ -1737,13 +1737,13 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_faf3c475d9daec57).
 
-- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L94074)
+- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L104298)
 
   Unplug a SAX based validation layer in a SAX parsing event flow. The original pointers used in the call are restored.
 
   **Result:** 0 in case of success and -1 in case of failure.
 
-  **Call shape [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L94074):**
+  **Call shape [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L104298):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
@@ -1755,11 +1755,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f8220b82ed3aae4).
 
-- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93442)
+- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103610)
 
   Register a callback function that will be called to load documents or external entities.
 
-  **Call shape [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93442):**
+  **Call shape [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103610):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
@@ -1771,11 +1771,11 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52d231474efe2021).
 
-- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L94246)
+- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L104470)
 
   Deallocate a Schematron structure.
 
-  **Call shape [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L94246):**
+  **Call shape [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L104470):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFree(input_schema)

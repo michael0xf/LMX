@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 ## Operations by purpose
 
@@ -63,11 +63,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 | `desc`, `request` | Resource or request description: source, destination and loading options. |
 | `h`, `buffer` | Request handle and buffer supplied to the loader. Keep the buffer alive until the request completes. |
 
-- [`image\gpu\sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L53263)
+- [`image\gpu\sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L58503)
 
   bind a data buffer to a request (request must not currently have a buffer bound, must be called from response callback
 
-  **Call shape [`sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L53263):**
+  **Call shape [`sfetch_bind_buffer`](../../docs/core_catalog/bindings/image.lm2#L58503):**
 
   ```lm2
   image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
@@ -79,11 +79,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_29e32547e7c87923).
 
-- [`image\gpu\sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L51444)
+- [`image\gpu\sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L60363)
 
   cancel a request that's in flight (will call response callback with .cancelled + .finished)
 
-  **Call shape [`sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L51444):**
+  **Call shape [`sfetch_cancel`](../../docs/core_catalog/bindings/image.lm2#L60363):**
 
   ```lm2
   image\gpu\sokol\sfetch_cancel(input_h)
@@ -95,11 +95,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1d1d0999cd245bf5).
 
-- [`image\gpu\sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L51450)
+- [`image\gpu\sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L60369)
 
   continue a paused request
 
-  **Call shape [`sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L51450):**
+  **Call shape [`sfetch_continue`](../../docs/core_catalog/bindings/image.lm2#L60369):**
 
   ```lm2
   image\gpu\sokol\sfetch_continue(input_h)
@@ -111,11 +111,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d57e6fa33b499ea4).
 
-- [`image\gpu\sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L54226)
+- [`image\gpu\sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L59184)
 
   get the desc struct that was passed to sfetch_setup()
 
-  **Call shape [`sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L54226):**
+  **Call shape [`sfetch_desc`](../../docs/core_catalog/bindings/image.lm2#L59184):**
 
   ```lm2
   image\gpu\sokol\sfetch_desc()
@@ -127,11 +127,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e030d28b9a93e786).
 
-- [`image\gpu\sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L54581)
+- [`image\gpu\sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L59426)
 
   do per-frame work, moves requests into and out of IO threads, and invokes response-callbacks
 
-  **Call shape [`sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L54581):**
+  **Call shape [`sfetch_dowork`](../../docs/core_catalog/bindings/image.lm2#L59426):**
 
   ```lm2
   image\gpu\sokol\sfetch_dowork()
@@ -143,11 +143,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c816a048b9fc50a1).
 
-- [`image\gpu\sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L51424)
+- [`image\gpu\sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L60343)
 
   return true if a handle is valid *and* the request is alive
 
-  **Call shape [`sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L51424):**
+  **Call shape [`sfetch_handle_valid`](../../docs/core_catalog/bindings/image.lm2#L60343):**
 
   ```lm2
   image\gpu\sokol\sfetch_handle_valid(input_h)
@@ -159,11 +159,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a423a31cacd78c04).
 
-- [`image\gpu\sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L54477)
+- [`image\gpu\sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L58975)
 
   return the value of the SFETCH_MAX_PATH implementation config value
 
-  **Call shape [`sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L54477):**
+  **Call shape [`sfetch_max_path`](../../docs/core_catalog/bindings/image.lm2#L58975):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_path()
@@ -175,11 +175,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_cd4725b56a252026).
 
-- [`image\gpu\sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L54483)
+- [`image\gpu\sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L58981)
 
   return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
-  **Call shape [`sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L54483):**
+  **Call shape [`sfetch_max_userdata_bytes`](../../docs/core_catalog/bindings/image.lm2#L58981):**
 
   ```lm2
   image\gpu\sokol\sfetch_max_userdata_bytes()
@@ -191,11 +191,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_335889a590959b85).
 
-- [`image\gpu\sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L51456)
+- [`image\gpu\sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L60375)
 
   pause a request (will call response callback each frame with .paused)
 
-  **Call shape [`sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L51456):**
+  **Call shape [`sfetch_pause`](../../docs/core_catalog/bindings/image.lm2#L60375):**
 
   ```lm2
   image\gpu\sokol\sfetch_pause(input_h)
@@ -207,11 +207,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_33535e37564a56ae).
 
-- [`image\gpu\sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L50979)
+- [`image\gpu\sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L59718)
 
   send a fetch-request, get handle to request back
 
-  **Call shape [`sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L50979):**
+  **Call shape [`sfetch_send`](../../docs/core_catalog/bindings/image.lm2#L59718):**
 
   ```lm2
   image\gpu\sokol\sfetch_send(input_request)
@@ -223,11 +223,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_284b03b8528bb0ac).
 
-- [`image\gpu\sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L50968)
+- [`image\gpu\sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L59707)
 
   setup sokol-fetch (can be called on multiple threads)
 
-  **Call shape [`sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L50968):**
+  **Call shape [`sfetch_setup`](../../docs/core_catalog/bindings/image.lm2#L59707):**
 
   ```lm2
   image\gpu\sokol\sfetch_setup(input_desc)
@@ -239,11 +239,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4d0aa44ade260cb3).
 
-- [`image\gpu\sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54587)
+- [`image\gpu\sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59432)
 
   discard a sokol-fetch context
 
-  **Call shape [`sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54587):**
+  **Call shape [`sfetch_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59432):**
 
   ```lm2
   image\gpu\sokol\sfetch_shutdown()
@@ -255,11 +255,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6ac27dcbe143a197).
 
-- [`image\gpu\sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L51435)
+- [`image\gpu\sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L60354)
 
   clear the 'buffer binding' of a request, returns previous buffer pointer (can be 0), must be called from response callback
 
-  **Call shape [`sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L51435):**
+  **Call shape [`sfetch_unbind_buffer`](../../docs/core_catalog/bindings/image.lm2#L60354):**
 
   ```lm2
   image\gpu\sokol\sfetch_unbind_buffer(input_h)
@@ -271,11 +271,11 @@ Resource loading separates submitting a request from handling arriving data. Ini
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a7de266250cd401c).
 
-- [`image\gpu\sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L53962)
+- [`image\gpu\sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L59049)
 
   return true if sokol-fetch has been setup
 
-  **Call shape [`sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L53962):**
+  **Call shape [`sfetch_valid`](../../docs/core_catalog/bindings/image.lm2#L59049):**
 
   ```lm2
   image\gpu\sokol\sfetch_valid()
@@ -301,9 +301,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 | `r`, `g`, `b`, `a` | Geometry color components. |
 | `m`, `components`, `vertex_size` | Transform matrix, vertex-component selection and size of one vertex record. |
 
-- [`image\gpu\sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456)
+- [`image\gpu\sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L58674)
 
-  **Call shape [`sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L53456):**
+  **Call shape [`sshape_box_sizes`](../../docs/core_catalog/bindings/image.lm2#L58674):**
 
   ```lm2
   image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
@@ -315,9 +315,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b90bcb20ce8f55e8).
 
-- [`image\gpu\sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847)
+- [`image\gpu\sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L58211)
 
-  **Call shape [`sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L53847):**
+  **Call shape [`sshape_build_box`](../../docs/core_catalog/bindings/image.lm2#L58211):**
 
   ```lm2
   image\gpu\sokol\sshape_build_box(input_state input_params)
@@ -329,9 +329,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bb138bfb06eac307).
 
-- [`image\gpu\sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858)
+- [`image\gpu\sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L58222)
 
-  **Call shape [`sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L53858):**
+  **Call shape [`sshape_build_cylinder`](../../docs/core_catalog/bindings/image.lm2#L58222):**
 
   ```lm2
   image\gpu\sokol\sshape_build_cylinder(input_state input_params)
@@ -343,11 +343,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2f3dfa252e28cfa1).
 
-- [`image\gpu\sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L53870)
+- [`image\gpu\sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L58234)
 
   shape builder functions
 
-  **Call shape [`sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L53870):**
+  **Call shape [`sshape_build_plane`](../../docs/core_catalog/bindings/image.lm2#L58234):**
 
   ```lm2
   image\gpu\sokol\sshape_build_plane(input_state input_params)
@@ -359,9 +359,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_88f769846cb783ff).
 
-- [`image\gpu\sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881)
+- [`image\gpu\sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L58245)
 
-  **Call shape [`sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L53881):**
+  **Call shape [`sshape_build_sphere`](../../docs/core_catalog/bindings/image.lm2#L58245):**
 
   ```lm2
   image\gpu\sokol\sshape_build_sphere(input_state input_params)
@@ -373,9 +373,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d7ef51bc1e0c4333).
 
-- [`image\gpu\sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892)
+- [`image\gpu\sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L58256)
 
-  **Call shape [`sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L53892):**
+  **Call shape [`sshape_build_torus`](../../docs/core_catalog/bindings/image.lm2#L58256):**
 
   ```lm2
   image\gpu\sokol\sshape_build_torus(input_state input_params)
@@ -387,9 +387,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b5ece30fe812487b).
 
-- [`image\gpu\sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260)
+- [`image\gpu\sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L61879)
 
-  **Call shape [`sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L52260):**
+  **Call shape [`sshape_color_3b`](../../docs/core_catalog/bindings/image.lm2#L61879):**
 
   ```lm2
   image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
@@ -401,9 +401,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b86514e8d10be983).
 
-- [`image\gpu\sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488)
+- [`image\gpu\sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L57299)
 
-  **Call shape [`sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L52488):**
+  **Call shape [`sshape_color_3f`](../../docs/core_catalog/bindings/image.lm2#L57299):**
 
   ```lm2
   image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
@@ -415,9 +415,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2ae104dc3333aff7).
 
-- [`image\gpu\sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318)
+- [`image\gpu\sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L61937)
 
-  **Call shape [`sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L52318):**
+  **Call shape [`sshape_color_4b`](../../docs/core_catalog/bindings/image.lm2#L61937):**
 
   ```lm2
   image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
@@ -429,11 +429,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_cc5b69f5e5efd334).
 
-- [`image\gpu\sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L52523)
+- [`image\gpu\sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L57334)
 
   helper functions to build packed color value from floats or bytes
 
-  **Call shape [`sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L52523):**
+  **Call shape [`sshape_color_4f`](../../docs/core_catalog/bindings/image.lm2#L57334):**
 
   ```lm2
   image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
@@ -445,9 +445,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e44a5a10b236f44b).
 
-- [`image\gpu\sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256)
+- [`image\gpu\sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L59995)
 
-  **Call shape [`sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51256):**
+  **Call shape [`sshape_color_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L59995):**
 
   ```lm2
   image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
@@ -459,9 +459,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_20d4510bb5648212).
 
-- [`image\gpu\sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437)
+- [`image\gpu\sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L58708)
 
-  **Call shape [`sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L53437):**
+  **Call shape [`sshape_cylinder_sizes`](../../docs/core_catalog/bindings/image.lm2#L58708):**
 
   ```lm2
   image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
@@ -473,11 +473,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_57840825797312bf).
 
-- [`image\gpu\sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L51290)
+- [`image\gpu\sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L60029)
 
   extract sokol-gfx desc structs and primitive ranges from build state
 
-  **Call shape [`sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L51290):**
+  **Call shape [`sshape_element_range`](../../docs/core_catalog/bindings/image.lm2#L60029):**
 
   ```lm2
   image\gpu\sokol\sshape_element_range(input_state)
@@ -489,9 +489,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e8fe70b4048cad60).
 
-- [`image\gpu\sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242)
+- [`image\gpu\sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L59981)
 
-  **Call shape [`sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51242):**
+  **Call shape [`sshape_index_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L59981):**
 
   ```lm2
   image\gpu\sokol\sshape_index_buffer_desc(input_state)
@@ -503,11 +503,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_10ddf5641d41d16f).
 
-- [`image\gpu\sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L50827)
+- [`image\gpu\sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L56703)
 
   adapter function for filling matrix struct from generic float[16] array
 
-  **Call shape [`sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L50827):**
+  **Call shape [`sshape_mat4`](../../docs/core_catalog/bindings/image.lm2#L56703):**
 
   ```lm2
   image\gpu\sokol\sshape_mat4(input_m)
@@ -519,9 +519,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_33b57831e88b8c83).
 
-- [`image\gpu\sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832)
+- [`image\gpu\sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L56708)
 
-  **Call shape [`sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L50832):**
+  **Call shape [`sshape_mat4_transpose`](../../docs/core_catalog/bindings/image.lm2#L56708):**
 
   ```lm2
   image\gpu\sokol\sshape_mat4_transpose(input_m)
@@ -533,9 +533,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_06a982e736453aa7).
 
-- [`image\gpu\sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261)
+- [`image\gpu\sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60000)
 
-  **Call shape [`sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51261):**
+  **Call shape [`sshape_normal_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60000):**
 
   ```lm2
   image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
@@ -547,11 +547,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_407b8db760dc964e).
 
-- [`image\gpu\sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L53463)
+- [`image\gpu\sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L58681)
 
   query required vertex- and index-buffer sizes in bytes
 
-  **Call shape [`sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L53463):**
+  **Call shape [`sshape_plane_sizes`](../../docs/core_catalog/bindings/image.lm2#L58681):**
 
   ```lm2
   image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
@@ -563,9 +563,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_54817bff2d3a6f29).
 
-- [`image\gpu\sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266)
+- [`image\gpu\sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60005)
 
-  **Call shape [`sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51266):**
+  **Call shape [`sshape_position_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60005):**
 
   ```lm2
   image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
@@ -577,9 +577,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_861820bd17512a5b).
 
-- [`image\gpu\sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444)
+- [`image\gpu\sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L58715)
 
-  **Call shape [`sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L53444):**
+  **Call shape [`sshape_sphere_sizes`](../../docs/core_catalog/bindings/image.lm2#L58715):**
 
   ```lm2
   image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
@@ -591,9 +591,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e2a9c9a18b8afa52).
 
-- [`image\gpu\sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271)
+- [`image\gpu\sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60010)
 
-  **Call shape [`sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L51271):**
+  **Call shape [`sshape_texcoord_vertex_attr_state`](../../docs/core_catalog/bindings/image.lm2#L60010):**
 
   ```lm2
   image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
@@ -605,9 +605,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_02bef11f0222fa28).
 
-- [`image\gpu\sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424)
+- [`image\gpu\sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L58695)
 
-  **Call shape [`sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L53424):**
+  **Call shape [`sshape_torus_sizes`](../../docs/core_catalog/bindings/image.lm2#L58695):**
 
   ```lm2
   image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
@@ -619,9 +619,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5499efa6c64e373b).
 
-- [`image\gpu\sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247)
+- [`image\gpu\sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L59986)
 
-  **Call shape [`sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51247):**
+  **Call shape [`sshape_vertex_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L59986):**
 
   ```lm2
   image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
@@ -633,9 +633,9 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a106733f86649417).
 
-- [`image\gpu\sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280)
+- [`image\gpu\sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L60019)
 
-  **Call shape [`sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L51280):**
+  **Call shape [`sshape_vertex_buffer_layout_state`](../../docs/core_catalog/bindings/image.lm2#L60019):**
 
   ```lm2
   image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
@@ -647,11 +647,11 @@ Primitive generators fill vertex and index arrays. Determine the required sizes,
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_021e4618d078fe8c).
 
-- [`image\gpu\sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L51232)
+- [`image\gpu\sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L59971)
 
   compute size of vertex given optional components
 
-  **Call shape [`sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L51232):**
+  **Call shape [`sshape_vertex_size`](../../docs/core_catalog/bindings/image.lm2#L59971):**
 
   ```lm2
   image\gpu\sokol\sshape_vertex_size(input_components)
@@ -678,11 +678,11 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 | `buffer`, `size`, `n` | Feedback output array and capacity in elements. Prepare it before enabling feedback mode. |
 | `type` | Feedback record layout: coordinates, color and other returned components. |
 
-- [`image\gpu\glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L26813)
+- [`image\gpu\glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L30392)
 
   Selection and Feedback
 
-  **Call shape [`glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L26813):**
+  **Call shape [`glFeedbackBuffer`](../../docs/core_catalog/bindings/image.lm2#L30392):**
 
   ```lm2
   image\gpu\sdl\glFeedbackBuffer(input_size input_type input_buffer)
@@ -694,9 +694,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69a1dc77e914d539).
 
-- [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651)
+- [`image\gpu\glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L30406)
 
-  **Call shape [`glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L26651):**
+  **Call shape [`glFeedbackBufferxOES`](../../docs/core_catalog/bindings/image.lm2#L30406):**
 
   ```lm2
   image\gpu\sdl\glFeedbackBufferxOES(input_n input_type input_buffer)
@@ -717,9 +717,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 | --- | --- |
 | `primitiveMode` | Primitive category captured by BeginTransformFeedback: points, lines or triangles. End/Pause/Resume operate on the current capture without arguments. |
 
-- [`image\gpu\glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655)
+- [`image\gpu\glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L5176)
 
-  **Call shape [`glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L3655):**
+  **Call shape [`glBeginTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L5176):**
 
   ```lm2
   image\gpu\sdl\glBeginTransformFeedback(input_primitiveMode)
@@ -731,9 +731,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_794737f03d20cd01).
 
-- [`image\gpu\glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660)
+- [`image\gpu\glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L5181)
 
-  **Call shape [`glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L3660):**
+  **Call shape [`glBeginTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L5181):**
 
   ```lm2
   image\gpu\sdl\glBeginTransformFeedbackEXT(input_primitiveMode)
@@ -745,9 +745,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d728824b544aa206).
 
-- [`image\gpu\glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665)
+- [`image\gpu\glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L5186)
 
-  **Call shape [`glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L3665):**
+  **Call shape [`glBeginTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L5186):**
 
   ```lm2
   image\gpu\sdl\glBeginTransformFeedbackNV(input_primitiveMode)
@@ -759,9 +759,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bf24e74ec6b96ac).
 
-- [`image\gpu\glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188)
+- [`image\gpu\glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48634)
 
-  **Call shape [`glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44188):**
+  **Call shape [`glEndTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48634):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedback()
@@ -773,9 +773,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de1bc631691c9218).
 
-- [`image\gpu\glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193)
+- [`image\gpu\glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L48639)
 
-  **Call shape [`glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L44193):**
+  **Call shape [`glEndTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L48639):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackEXT()
@@ -787,9 +787,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b125896be102a816).
 
-- [`image\gpu\glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198)
+- [`image\gpu\glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48644)
 
-  **Call shape [`glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44198):**
+  **Call shape [`glEndTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48644):**
 
   ```lm2
   image\gpu\sdl\glEndTransformFeedbackNV()
@@ -801,9 +801,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78540e94b7710381).
 
-- [`image\gpu\glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248)
+- [`image\gpu\glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48694)
 
-  **Call shape [`glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44248):**
+  **Call shape [`glPauseTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48694):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedback()
@@ -815,9 +815,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0c6bf432195381).
 
-- [`image\gpu\glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253)
+- [`image\gpu\glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48699)
 
-  **Call shape [`glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44253):**
+  **Call shape [`glPauseTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48699):**
 
   ```lm2
   image\gpu\sdl\glPauseTransformFeedbackNV()
@@ -829,9 +829,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc78e098182d06ce).
 
-- [`image\gpu\glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288)
+- [`image\gpu\glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48734)
 
-  **Call shape [`glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L44288):**
+  **Call shape [`glResumeTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L48734):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedback()
@@ -843,9 +843,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9158146a2012d095).
 
-- [`image\gpu\glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293)
+- [`image\gpu\glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48739)
 
-  **Call shape [`glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L44293):**
+  **Call shape [`glResumeTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L48739):**
 
   ```lm2
   image\gpu\sdl\glResumeTransformFeedbackNV()
@@ -871,9 +871,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 | `offset` | Buffer offset and range length in bytes. offsets/sizes arrays specify one range per bound buffer. |
 | `bufSize`, `type` | Name-buffer capacity, actual name length and queried variable type. |
 
-- [`image\gpu\glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147)
+- [`image\gpu\glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L44602)
 
-  **Call shape [`glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40147):**
+  **Call shape [`glActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L44602):**
 
   ```lm2
   image\gpu\sdl\glActiveVaryingNV(input_program input_name)
@@ -885,9 +885,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ded9bbce6353872).
 
-- [`image\gpu\glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536)
+- [`image\gpu\glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L43782)
 
-  **Call shape [`glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L39536):**
+  **Call shape [`glGetActiveVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L43782):**
 
   ```lm2
   image\gpu\sdl\glGetActiveVaryingNV(input_program input_index input_bufSize input_length input_size input_type input_name)
@@ -899,9 +899,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4409ef4827000905).
 
-- [`image\gpu\glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547)
+- [`image\gpu\glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L43793)
 
-  **Call shape [`glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L39547):**
+  **Call shape [`glGetTransformFeedbackVarying`](../../docs/core_catalog/bindings/image.lm2#L43793):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbackVarying(input_program input_index input_bufSize input_length input_size input_type input_name)
@@ -913,9 +913,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f61c1f2010ee61e).
 
-- [`image\gpu\glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558)
+- [`image\gpu\glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L43804)
 
-  **Call shape [`glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L39558):**
+  **Call shape [`glGetTransformFeedbackVaryingEXT`](../../docs/core_catalog/bindings/image.lm2#L43804):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbackVaryingEXT(input_program input_index input_bufSize input_length input_size input_type input_name)
@@ -927,9 +927,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2ae1cd954221c000).
 
-- [`image\gpu\glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041)
+- [`image\gpu\glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L44324)
 
-  **Call shape [`glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L40041):**
+  **Call shape [`glGetTransformFeedbackVaryingNV`](../../docs/core_catalog/bindings/image.lm2#L44324):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbackVaryingNV(input_program input_index input_location)
@@ -941,9 +941,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60a39b3dddf81d85).
 
-- [`image\gpu\glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136)
+- [`image\gpu\glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L44591)
 
-  **Call shape [`glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L40136):**
+  **Call shape [`glGetVaryingLocationNV`](../../docs/core_catalog/bindings/image.lm2#L44591):**
 
   ```lm2
   image\gpu\sdl\glGetVaryingLocationNV(input_program input_name)
@@ -955,9 +955,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c892fc37d2a92d3).
 
-- [`image\gpu\glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057)
+- [`image\gpu\glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L31112)
 
-  **Call shape [`glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27057):**
+  **Call shape [`glTransformFeedbackAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L31112):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackAttribsNV(input_count input_attribs input_bufferMode)
@@ -969,9 +969,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28a94f5e48085a6e).
 
-- [`image\gpu\glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701)
+- [`image\gpu\glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L9673)
 
-  **Call shape [`glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L7701):**
+  **Call shape [`glTransformFeedbackBufferBase`](../../docs/core_catalog/bindings/image.lm2#L9673):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackBufferBase(input_xfb input_index input_buffer)
@@ -983,9 +983,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8bd04977e7a4846).
 
-- [`image\gpu\glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765)
+- [`image\gpu\glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L44121)
 
-  **Call shape [`glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L39765):**
+  **Call shape [`glTransformFeedbackBufferRange`](../../docs/core_catalog/bindings/image.lm2#L44121):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackBufferRange(input_xfb input_index input_buffer input_offset input_size)
@@ -997,9 +997,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_72a27dc53e1d78dd).
 
-- [`image\gpu\glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043)
+- [`image\gpu\glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L31130)
 
-  **Call shape [`glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L27043):**
+  **Call shape [`glTransformFeedbackStreamAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L31130):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackStreamAttribsNV(input_count input_attribs input_nbuffers input_bufstreams input_bufferMode)
@@ -1011,9 +1011,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fc9d0c135bf840c).
 
-- [`image\gpu\glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139)
+- [`image\gpu\glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L41684)
 
-  **Call shape [`glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L37139):**
+  **Call shape [`glTransformFeedbackVaryings`](../../docs/core_catalog/bindings/image.lm2#L41684):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackVaryings(input_program input_count input_varyings input_bufferMode)
@@ -1025,9 +1025,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6df4732aa48fdfc4).
 
-- [`image\gpu\glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147)
+- [`image\gpu\glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L41692)
 
-  **Call shape [`glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L37147):**
+  **Call shape [`glTransformFeedbackVaryingsEXT`](../../docs/core_catalog/bindings/image.lm2#L41692):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackVaryingsEXT(input_program input_count input_varyings input_bufferMode)
@@ -1039,9 +1039,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ebbf81d0149b5dc).
 
-- [`image\gpu\glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492)
+- [`image\gpu\glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L42042)
 
-  **Call shape [`glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L37492):**
+  **Call shape [`glTransformFeedbackVaryingsNV`](../../docs/core_catalog/bindings/image.lm2#L42042):**
 
   ```lm2
   image\gpu\sdl\glTransformFeedbackVaryingsNV(input_program input_count input_locations input_bufferMode)
@@ -1063,9 +1063,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 | `id` | Transform-feedback object containing previously captured vertices. |
 | `mode`, `stream`, `instancecount` | Primitive mode, selected stream and draw instance count. |
 
-- [`image\gpu\glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741)
+- [`image\gpu\glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L23894)
 
-  **Call shape [`glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20741):**
+  **Call shape [`glDrawTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L23894):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedback(input_mode input_id)
@@ -1077,9 +1077,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1040d0cb0e0793c5).
 
-- [`image\gpu\glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758)
+- [`image\gpu\glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L23915)
 
-  **Call shape [`glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L20758):**
+  **Call shape [`glDrawTransformFeedbackEXT`](../../docs/core_catalog/bindings/image.lm2#L23915):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackEXT(input_mode input_id)
@@ -1091,9 +1091,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8db91860aed816ea).
 
-- [`image\gpu\glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454)
+- [`image\gpu\glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L24628)
 
-  **Call shape [`glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L21454):**
+  **Call shape [`glDrawTransformFeedbackInstanced`](../../docs/core_catalog/bindings/image.lm2#L24628):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackInstanced(input_mode input_id input_instancecount)
@@ -1105,9 +1105,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48e218ba4f593c3e).
 
-- [`image\gpu\glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467)
+- [`image\gpu\glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L24643)
 
-  **Call shape [`glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21467):**
+  **Call shape [`glDrawTransformFeedbackInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L24643):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackInstancedEXT(input_mode input_id input_instancecount)
@@ -1119,9 +1119,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9fb5efd40009dbe).
 
-- [`image\gpu\glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747)
+- [`image\gpu\glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L23902)
 
-  **Call shape [`glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20747):**
+  **Call shape [`glDrawTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L23902):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackNV(input_mode input_id)
@@ -1133,9 +1133,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_78b84074e5a3917c).
 
-- [`image\gpu\glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786)
+- [`image\gpu\glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L24967)
 
-  **Call shape [`glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L21786):**
+  **Call shape [`glDrawTransformFeedbackStream`](../../docs/core_catalog/bindings/image.lm2#L24967):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackStream(input_mode input_id input_stream)
@@ -1147,9 +1147,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_496f55aea08673c0).
 
-- [`image\gpu\glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970)
+- [`image\gpu\glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L25163)
 
-  **Call shape [`glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L21970):**
+  **Call shape [`glDrawTransformFeedbackStreamInstanced`](../../docs/core_catalog/bindings/image.lm2#L25163):**
 
   ```lm2
   image\gpu\sdl\glDrawTransformFeedbackStreamInstanced(input_mode input_id input_stream input_instancecount)
@@ -1173,9 +1173,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 | `pname`, `param` | pname/attribute selects a property. Set/Parameter takes its new value; Get/Query writes an output parameter. |
 | `index` | Buffer-binding index to query. |
 
-- [`image\gpu\glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843)
+- [`image\gpu\glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L24006)
 
-  **Call shape [`glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L20843):**
+  **Call shape [`glBindTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L24006):**
 
   ```lm2
   image\gpu\sdl\glBindTransformFeedback(input_target input_id)
@@ -1187,9 +1187,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b7dbe54fa29b426b).
 
-- [`image\gpu\glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849)
+- [`image\gpu\glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L24012)
 
-  **Call shape [`glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L20849):**
+  **Call shape [`glBindTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L24012):**
 
   ```lm2
   image\gpu\sdl\glBindTransformFeedbackNV(input_target input_id)
@@ -1201,9 +1201,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c69a9d6d12a5c4f9).
 
-- [`image\gpu\glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786)
+- [`image\gpu\glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L30779)
 
-  **Call shape [`glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27786):**
+  **Call shape [`glCreateTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L30779):**
 
   ```lm2
   image\gpu\sdl\glCreateTransformFeedbacks(input_n input_ids)
@@ -1215,9 +1215,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_276c5977203af395).
 
-- [`image\gpu\glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177)
+- [`image\gpu\glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L31253)
 
-  **Call shape [`glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27177):**
+  **Call shape [`glDeleteTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L31253):**
 
   ```lm2
   image\gpu\sdl\glDeleteTransformFeedbacks(input_n input_ids)
@@ -1229,9 +1229,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_658ce86beb49197d).
 
-- [`image\gpu\glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183)
+- [`image\gpu\glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L31259)
 
-  **Call shape [`glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27183):**
+  **Call shape [`glDeleteTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L31259):**
 
   ```lm2
   image\gpu\sdl\glDeleteTransformFeedbacksNV(input_n input_ids)
@@ -1243,9 +1243,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3e6a929f9c00245).
 
-- [`image\gpu\glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810)
+- [`image\gpu\glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L30803)
 
-  **Call shape [`glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L27810):**
+  **Call shape [`glGenTransformFeedbacks`](../../docs/core_catalog/bindings/image.lm2#L30803):**
 
   ```lm2
   image\gpu\sdl\glGenTransformFeedbacks(input_n input_ids)
@@ -1257,9 +1257,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91b1b1531e7d923f).
 
-- [`image\gpu\glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816)
+- [`image\gpu\glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L30809)
 
-  **Call shape [`glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L27816):**
+  **Call shape [`glGenTransformFeedbacksNV`](../../docs/core_catalog/bindings/image.lm2#L30809):**
 
   ```lm2
   image\gpu\sdl\glGenTransformFeedbacksNV(input_n input_ids)
@@ -1271,9 +1271,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cedb857cb3dce773).
 
-- [`image\gpu\glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522)
+- [`image\gpu\glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L35255)
 
-  **Call shape [`glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L31522):**
+  **Call shape [`glGetTransformFeedbacki64_v`](../../docs/core_catalog/bindings/image.lm2#L35255):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbacki64_v(input_xfb input_pname input_index input_param)
@@ -1285,9 +1285,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_530dccaa29b4296a).
 
-- [`image\gpu\glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506)
+- [`image\gpu\glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L35236)
 
-  **Call shape [`glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L31506):**
+  **Call shape [`glGetTransformFeedbacki_v`](../../docs/core_catalog/bindings/image.lm2#L35236):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbacki_v(input_xfb input_pname input_index input_param)
@@ -1299,9 +1299,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ececf2be88d287cd).
 
-- [`image\gpu\glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674)
+- [`image\gpu\glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L36280)
 
-  **Call shape [`glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L32674):**
+  **Call shape [`glGetTransformFeedbackiv`](../../docs/core_catalog/bindings/image.lm2#L36280):**
 
   ```lm2
   image\gpu\sdl\glGetTransformFeedbackiv(input_xfb input_pname input_param)
@@ -1313,9 +1313,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c98c7b2e70a026ad).
 
-- [`image\gpu\glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679)
+- [`image\gpu\glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L8638)
 
-  **Call shape [`glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L6679):**
+  **Call shape [`glIsTransformFeedback`](../../docs/core_catalog/bindings/image.lm2#L8638):**
 
   ```lm2
   image\gpu\sdl\glIsTransformFeedback(input_id)
@@ -1327,9 +1327,9 @@ Transform feedback records vertex-processing outputs in buffers. Select the outp
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_804a145b1a094811).
 
-- [`image\gpu\glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684)
+- [`image\gpu\glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L8643)
 
-  **Call shape [`glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L6684):**
+  **Call shape [`glIsTransformFeedbackNV`](../../docs/core_catalog/bindings/image.lm2#L8643):**
 
   ```lm2
   image\gpu\sdl\glIsTransformFeedbackNV(input_id)
@@ -1358,9 +1358,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 | `i`, `j`, `i1`, `i2`, `j1`, `j2`, `un`, `vn`, `n`, `factor` | Grid indices/bounds and subdivisions. factor specifies tessellation density. |
 | `mode`, `type`, `equation`, `mask`, `index`, `pname`, `param`, `params`, `value` | Evaluation mode, selected surface/patch parameter and its value. equation supplies clipping-plane coefficients; packed is a packed value. |
 
-- [`image\gpu\glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424)
+- [`image\gpu\glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L3744)
 
-  **Call shape [`glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L2424):**
+  **Call shape [`glDeformSGIX`](../../docs/core_catalog/bindings/image.lm2#L3744):**
 
   ```lm2
   image\gpu\sdl\glDeformSGIX(input_mask)
@@ -1372,9 +1372,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03489b20be1a62f).
 
-- [`image\gpu\glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839)
+- [`image\gpu\glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L13712)
 
-  **Call shape [`glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L11839):**
+  **Call shape [`glDeformationMap3dSGIX`](../../docs/core_catalog/bindings/image.lm2#L13712):**
 
   ```lm2
   image\gpu\sdl\glDeformationMap3dSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
@@ -1382,13 +1382,13 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:12828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12828)
+  Source: [SDL_opengl_glext.h:12828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12828) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a116dde71c8b8b43).
 
-- [`image\gpu\glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796)
+- [`image\gpu\glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L19402)
 
-  **Call shape [`glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L16796):**
+  **Call shape [`glDeformationMap3fSGIX`](../../docs/core_catalog/bindings/image.lm2#L19402):**
 
   ```lm2
   image\gpu\sdl\glDeformationMap3fSGIX(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_w1 input_w2 input_wstride input_worder input_points)
@@ -1396,13 +1396,13 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:12829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12829)
+  Source: [SDL_opengl_glext.h:12829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12829) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_74e0b11ade6363e0).
 
-- [`image\gpu\glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027)
+- [`image\gpu\glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L4454)
 
-  **Call shape [`glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L3027):**
+  **Call shape [`glEvalCoord1d`](../../docs/core_catalog/bindings/image.lm2#L4454):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1d(input_u)
@@ -1414,9 +1414,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a64f8ac7be1306ed).
 
-- [`image\gpu\glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158)
+- [`image\gpu\glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L49534)
 
-  **Call shape [`glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L8158):**
+  **Call shape [`glEvalCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L49534):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1dv(input_u)
@@ -1428,9 +1428,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3c4fc845653dd07).
 
-- [`image\gpu\glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023)
+- [`image\gpu\glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L6677)
 
-  **Call shape [`glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L5023):**
+  **Call shape [`glEvalCoord1f`](../../docs/core_catalog/bindings/image.lm2#L6677):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1f(input_u)
@@ -1442,9 +1442,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccb486a08f72e1d9).
 
-- [`image\gpu\glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607)
+- [`image\gpu\glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L49994)
 
-  **Call shape [`glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L8607):**
+  **Call shape [`glEvalCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L49994):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1fv(input_u)
@@ -1456,9 +1456,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8cf0521d5d4cda6).
 
-- [`image\gpu\glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278)
+- [`image\gpu\glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L5871)
 
-  **Call shape [`glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L4278):**
+  **Call shape [`glEvalCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L5871):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1xOES(input_u)
@@ -1470,9 +1470,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de821ce8e34c66d3).
 
-- [`image\gpu\glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335)
+- [`image\gpu\glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L49731)
 
-  **Call shape [`glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L8335):**
+  **Call shape [`glEvalCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L49731):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord1xvOES(input_coords)
@@ -1484,9 +1484,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f1e13d368ee1a55).
 
-- [`image\gpu\glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038)
+- [`image\gpu\glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L4467)
 
-  **Call shape [`glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L3038):**
+  **Call shape [`glEvalCoord2d`](../../docs/core_catalog/bindings/image.lm2#L4467):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2d(input_u input_v)
@@ -1498,9 +1498,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95aeb6079ae64946).
 
-- [`image\gpu\glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163)
+- [`image\gpu\glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L49540)
 
-  **Call shape [`glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L8163):**
+  **Call shape [`glEvalCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L49540):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2dv(input_u)
@@ -1512,9 +1512,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_68ed0921cbb5ca37).
 
-- [`image\gpu\glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034)
+- [`image\gpu\glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L6690)
 
-  **Call shape [`glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L5034):**
+  **Call shape [`glEvalCoord2f`](../../docs/core_catalog/bindings/image.lm2#L6690):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2f(input_u input_v)
@@ -1526,9 +1526,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39e511e01d3a8f1b).
 
-- [`image\gpu\glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612)
+- [`image\gpu\glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L50000)
 
-  **Call shape [`glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L8612):**
+  **Call shape [`glEvalCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L50000):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2fv(input_u)
@@ -1540,9 +1540,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afc0df96cf6af7b1).
 
-- [`image\gpu\glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289)
+- [`image\gpu\glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L5882)
 
-  **Call shape [`glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L4289):**
+  **Call shape [`glEvalCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L5882):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2xOES(input_u input_v)
@@ -1554,9 +1554,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_921d1ce6127790d5).
 
-- [`image\gpu\glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340)
+- [`image\gpu\glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49736)
 
-  **Call shape [`glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8340):**
+  **Call shape [`glEvalCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49736):**
 
   ```lm2
   image\gpu\sdl\glEvalCoord2xvOES(input_coords)
@@ -1568,9 +1568,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3389d434f8c5978).
 
-- [`image\gpu\glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834)
+- [`image\gpu\glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L5383)
 
-  **Call shape [`glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L3834):**
+  **Call shape [`glEvalMapsNV`](../../docs/core_catalog/bindings/image.lm2#L5383):**
 
   ```lm2
   image\gpu\sdl\glEvalMapsNV(input_target input_mode)
@@ -1582,9 +1582,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6ea2dda121efc4d).
 
-- [`image\gpu\glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628)
+- [`image\gpu\glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L20393)
 
-  **Call shape [`glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L17628):**
+  **Call shape [`glEvalMesh1`](../../docs/core_catalog/bindings/image.lm2#L20393):**
 
   ```lm2
   image\gpu\sdl\glEvalMesh1(input_mode input_i1 input_i2)
@@ -1596,9 +1596,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb00eb7ca95eff01).
 
-- [`image\gpu\glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733)
+- [`image\gpu\glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L20517)
 
-  **Call shape [`glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L17733):**
+  **Call shape [`glEvalMesh2`](../../docs/core_catalog/bindings/image.lm2#L20517):**
 
   ```lm2
   image\gpu\sdl\glEvalMesh2(input_mode input_i1 input_i2 input_j1 input_j2)
@@ -1610,9 +1610,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1dd2024079a2d94).
 
-- [`image\gpu\glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524)
+- [`image\gpu\glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L7239)
 
-  **Call shape [`glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L5524):**
+  **Call shape [`glEvalPoint1`](../../docs/core_catalog/bindings/image.lm2#L7239):**
 
   ```lm2
   image\gpu\sdl\glEvalPoint1(input_i)
@@ -1624,9 +1624,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a3df4d89ab5d012).
 
-- [`image\gpu\glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535)
+- [`image\gpu\glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L7250)
 
-  **Call shape [`glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L5535):**
+  **Call shape [`glEvalPoint2`](../../docs/core_catalog/bindings/image.lm2#L7250):**
 
   ```lm2
   image\gpu\sdl\glEvalPoint2(input_i input_j)
@@ -1638,9 +1638,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8ef124f9ea7a474).
 
-- [`image\gpu\glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208)
+- [`image\gpu\glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L48654)
 
-  **Call shape [`glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L44208):**
+  **Call shape [`glEvaluateDepthValuesARB`](../../docs/core_catalog/bindings/image.lm2#L48654):**
 
   ```lm2
   image\gpu\sdl\glEvaluateDepthValuesARB()
@@ -1652,9 +1652,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36934106ae02bb12).
 
-- [`image\gpu\glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429)
+- [`image\gpu\glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L3749)
 
-  **Call shape [`glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L2429):**
+  **Call shape [`glLoadIdentityDeformationMapSGIX`](../../docs/core_catalog/bindings/image.lm2#L3749):**
 
   ```lm2
   image\gpu\sdl\glLoadIdentityDeformationMapSGIX(input_mask)
@@ -1666,11 +1666,11 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7772f3cdd009442).
 
-- [`image\gpu\glMap1d`](../../docs/core_catalog/bindings/image.lm2#L11888)
+- [`image\gpu\glMap1d`](../../docs/core_catalog/bindings/image.lm2#L13782)
 
   Evaluators
 
-  **Call shape [`glMap1d`](../../docs/core_catalog/bindings/image.lm2#L11888):**
+  **Call shape [`glMap1d`](../../docs/core_catalog/bindings/image.lm2#L13782):**
 
   ```lm2
   image\gpu\sdl\glMap1d(input_target input_u1 input_u2 input_stride input_order input_points)
@@ -1682,9 +1682,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fd658bc35d39cf6).
 
-- [`image\gpu\glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844)
+- [`image\gpu\glMap1f`](../../docs/core_catalog/bindings/image.lm2#L19471)
 
-  **Call shape [`glMap1f`](../../docs/core_catalog/bindings/image.lm2#L16844):**
+  **Call shape [`glMap1f`](../../docs/core_catalog/bindings/image.lm2#L19471):**
 
   ```lm2
   image\gpu\sdl\glMap1f(input_target input_u1 input_u2 input_stride input_order input_points)
@@ -1696,9 +1696,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3f66c8dfdfb521e).
 
-- [`image\gpu\glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414)
+- [`image\gpu\glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L18968)
 
-  **Call shape [`glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L16414):**
+  **Call shape [`glMap1xOES`](../../docs/core_catalog/bindings/image.lm2#L18968):**
 
   ```lm2
   image\gpu\sdl\glMap1xOES(input_target input_u1 input_u2 input_stride input_order input_points)
@@ -1710,9 +1710,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_43acdef80ecfc02b).
 
-- [`image\gpu\glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867)
+- [`image\gpu\glMap2d`](../../docs/core_catalog/bindings/image.lm2#L13754)
 
-  **Call shape [`glMap2d`](../../docs/core_catalog/bindings/image.lm2#L11867):**
+  **Call shape [`glMap2d`](../../docs/core_catalog/bindings/image.lm2#L13754):**
 
   ```lm2
   image\gpu\sdl\glMap2d(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
@@ -1724,9 +1724,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1177683a7d49e711).
 
-- [`image\gpu\glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824)
+- [`image\gpu\glMap2f`](../../docs/core_catalog/bindings/image.lm2#L19444)
 
-  **Call shape [`glMap2f`](../../docs/core_catalog/bindings/image.lm2#L16824):**
+  **Call shape [`glMap2f`](../../docs/core_catalog/bindings/image.lm2#L19444):**
 
   ```lm2
   image\gpu\sdl\glMap2f(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
@@ -1738,9 +1738,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_84ea7c16661f6cd1).
 
-- [`image\gpu\glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442)
+- [`image\gpu\glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L18996)
 
-  **Call shape [`glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L16442):**
+  **Call shape [`glMap2xOES`](../../docs/core_catalog/bindings/image.lm2#L18996):**
 
   ```lm2
   image\gpu\sdl\glMap2xOES(input_target input_u1 input_u2 input_ustride input_uorder input_v1 input_v2 input_vstride input_vorder input_points)
@@ -1752,9 +1752,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_48d593ee93588f17).
 
-- [`image\gpu\glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685)
+- [`image\gpu\glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L28080)
 
-  **Call shape [`glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L24685):**
+  **Call shape [`glMapGrid1d`](../../docs/core_catalog/bindings/image.lm2#L28080):**
 
   ```lm2
   image\gpu\sdl\glMapGrid1d(input_un input_u1 input_u2)
@@ -1766,9 +1766,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c52c6ea0b3023c5).
 
-- [`image\gpu\glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048)
+- [`image\gpu\glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L28462)
 
-  **Call shape [`glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L25048):**
+  **Call shape [`glMapGrid1f`](../../docs/core_catalog/bindings/image.lm2#L28462):**
 
   ```lm2
   image\gpu\sdl\glMapGrid1f(input_un input_u1 input_u2)
@@ -1780,9 +1780,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_370815cd738862fb).
 
-- [`image\gpu\glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978)
+- [`image\gpu\glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L28392)
 
-  **Call shape [`glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L24978):**
+  **Call shape [`glMapGrid1xOES`](../../docs/core_catalog/bindings/image.lm2#L28392):**
 
   ```lm2
   image\gpu\sdl\glMapGrid1xOES(input_n input_u1 input_u2)
@@ -1794,9 +1794,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c05a79ab1bd0d505).
 
-- [`image\gpu\glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739)
+- [`image\gpu\glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L28134)
 
-  **Call shape [`glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L24739):**
+  **Call shape [`glMapGrid2d`](../../docs/core_catalog/bindings/image.lm2#L28134):**
 
   ```lm2
   image\gpu\sdl\glMapGrid2d(input_un input_u1 input_u2 input_vn input_v1 input_v2)
@@ -1808,9 +1808,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_806237beadb61246).
 
-- [`image\gpu\glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119)
+- [`image\gpu\glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L28533)
 
-  **Call shape [`glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L25119):**
+  **Call shape [`glMapGrid2f`](../../docs/core_catalog/bindings/image.lm2#L28533):**
 
   ```lm2
   image\gpu\sdl\glMapGrid2f(input_un input_u1 input_u2 input_vn input_v1 input_v2)
@@ -1822,9 +1822,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edaf50311ce7efb5).
 
-- [`image\gpu\glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996)
+- [`image\gpu\glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L28410)
 
-  **Call shape [`glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L24996):**
+  **Call shape [`glMapGrid2xOES`](../../docs/core_catalog/bindings/image.lm2#L28410):**
 
   ```lm2
   image\gpu\sdl\glMapGrid2xOES(input_n input_u1 input_u2 input_v1 input_v2)
@@ -1836,9 +1836,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9d98255d71a9b4e).
 
-- [`image\gpu\glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029)
+- [`image\gpu\glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L18413)
 
-  **Call shape [`glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L15029):**
+  **Call shape [`glMapParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L18413):**
 
   ```lm2
   image\gpu\sdl\glMapParameterfvNV(input_target input_pname input_params)
@@ -1850,9 +1850,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0214383baa1986c).
 
-- [`image\gpu\glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170)
+- [`image\gpu\glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L18591)
 
-  **Call shape [`glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L15170):**
+  **Call shape [`glMapParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L18591):**
 
   ```lm2
   image\gpu\sdl\glMapParameterivNV(input_target input_pname input_params)
@@ -1864,9 +1864,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9263cf610b970f4a).
 
-- [`image\gpu\glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355)
+- [`image\gpu\glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L27093)
 
-  **Call shape [`glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L23355):**
+  **Call shape [`glPatchParameterfv`](../../docs/core_catalog/bindings/image.lm2#L27093):**
 
   ```lm2
   image\gpu\sdl\glPatchParameterfv(input_pname input_values)
@@ -1878,9 +1878,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_597336087d6d6c52).
 
-- [`image\gpu\glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033)
+- [`image\gpu\glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L19673)
 
-  **Call shape [`glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L17033):**
+  **Call shape [`glPatchParameteri`](../../docs/core_catalog/bindings/image.lm2#L19673):**
 
   ```lm2
   image\gpu\sdl\glPatchParameteri(input_pname input_value)
@@ -1892,9 +1892,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f7c9e1cb7fbd5ef8).
 
-- [`image\gpu\glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044)
+- [`image\gpu\glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L19685)
 
-  **Call shape [`glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L17044):**
+  **Call shape [`glPatchParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L19685):**
 
   ```lm2
   image\gpu\sdl\glPatchParameteriEXT(input_pname input_value)
@@ -1906,9 +1906,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_309c7cae4d7f8ae6).
 
-- [`image\gpu\glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050)
+- [`image\gpu\glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L19692)
 
-  **Call shape [`glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L17050):**
+  **Call shape [`glPatchParameteriOES`](../../docs/core_catalog/bindings/image.lm2#L19692):**
 
   ```lm2
   image\gpu\sdl\glPatchParameteriOES(input_pname input_value)
@@ -1920,9 +1920,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ed481da0a19364b).
 
-- [`image\gpu\glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121)
+- [`image\gpu\glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L49492)
 
-  **Call shape [`glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L8121):**
+  **Call shape [`glReferencePlaneSGIX`](../../docs/core_catalog/bindings/image.lm2#L49492):**
 
   ```lm2
   image\gpu\sdl\glReferencePlaneSGIX(input_equation)
@@ -1934,9 +1934,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4855ab9fd2d412f).
 
-- [`image\gpu\glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491)
+- [`image\gpu\glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L6095)
 
-  **Call shape [`glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L4491):**
+  **Call shape [`glTessellationFactorAMD`](../../docs/core_catalog/bindings/image.lm2#L6095):**
 
   ```lm2
   image\gpu\sdl\glTessellationFactorAMD(input_factor)
@@ -1948,9 +1948,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f5969220804cdade).
 
-- [`image\gpu\glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495)
+- [`image\gpu\glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L4997)
 
-  **Call shape [`glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L3495):**
+  **Call shape [`glTessellationModeAMD`](../../docs/core_catalog/bindings/image.lm2#L4997):**
 
   ```lm2
   image\gpu\sdl\glTessellationModeAMD(input_mode)
@@ -1962,9 +1962,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1985da7e11d5948).
 
-- [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260)
+- [`image\gpu\glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L24429)
 
-  **Call shape [`glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21260):**
+  **Call shape [`glMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L24429):**
 
   ```lm2
   image\gpu\sdl\glMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_uorder input_vorder input_packed input_points)
@@ -1976,9 +1976,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de052b7a76ee7a29).
 
-- [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477)
+- [`image\gpu\glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L19033)
 
-  **Call shape [`glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L16477):**
+  **Call shape [`glPNTrianglesfATI`](../../docs/core_catalog/bindings/image.lm2#L19033):**
 
   ```lm2
   image\gpu\sdl\glPNTrianglesfATI(input_pname input_param)
@@ -1990,9 +1990,9 @@ These operations describe parametric surfaces and subdivision settings. Control 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebe22bd0f8bdb6ba).
 
-- [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951)
+- [`image\gpu\glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L19578)
 
-  **Call shape [`glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L16951):**
+  **Call shape [`glPNTrianglesiATI`](../../docs/core_catalog/bindings/image.lm2#L19578):**
 
   ```lm2
   image\gpu\sdl\glPNTrianglesiATI(input_pname input_param)
@@ -2022,11 +2022,11 @@ Resource interoperation connects a graphics object to memory or an image owned b
 | `capture_time`, `sequence_num` | Earliest presentation time, queries for presentation start/duration and output capture time/frame number. |
 | `pname`, `params`, `values`, `count`, `length`, `offset`, `frame_region`, `isFrameStructure` | Selected video-stream property, value array and length; offset locates data, frame_region selects the frame region, and isFrameStructure specifies frame structure. |
 
-- [`image\gpu\GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L44635)
+- [`image\gpu\GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L49092)
 
   Call this to resume GPU operation on Xbox when you receive the SDL_EVENT_WILL_ENTER_FOREGROUND event.
 
-  **Call shape [`SDL_GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L44635):**
+  **Call shape [`SDL_GDKResumeGPU`](../../docs/core_catalog/bindings/image.lm2#L49092):**
 
   ```lm2
   image\gpu\sdl\GDKResumeGPU(input_device)
@@ -2038,9 +2038,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f92ead9a2b6be6b9).
 
-- [`image\gpu\glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672)
+- [`image\gpu\glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L9644)
 
-  **Call shape [`glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7672):**
+  **Call shape [`glBeginVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L9644):**
 
   ```lm2
   image\gpu\sdl\glBeginVideoCaptureNV(input_video_capture_slot)
@@ -2052,9 +2052,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f630fc290c656502).
 
-- [`image\gpu\glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572)
+- [`image\gpu\glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L42890)
 
-  **Call shape [`glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L38572):**
+  **Call shape [`glBindVideoCaptureStreamBufferNV`](../../docs/core_catalog/bindings/image.lm2#L42890):**
 
   ```lm2
   image\gpu\sdl\glBindVideoCaptureStreamBufferNV(input_video_capture_slot input_stream input_frame_region input_offset)
@@ -2062,13 +2062,13 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:12215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12215)
+  Source: [SDL_opengl_glext.h:12215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L12215) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2d0006b8f44a15c).
 
-- [`image\gpu\glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494)
+- [`image\gpu\glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L42804)
 
-  **Call shape [`glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L38494):**
+  **Call shape [`glBindVideoCaptureStreamTextureNV`](../../docs/core_catalog/bindings/image.lm2#L42804):**
 
   ```lm2
   image\gpu\sdl\glBindVideoCaptureStreamTextureNV(input_video_capture_slot input_stream input_frame_region input_target input_texture)
@@ -2080,9 +2080,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08f6fccffaf40760).
 
-- [`image\gpu\glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677)
+- [`image\gpu\glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L9649)
 
-  **Call shape [`glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L7677):**
+  **Call shape [`glEndVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L9649):**
 
   ```lm2
   image\gpu\sdl\glEndVideoCaptureNV(input_video_capture_slot)
@@ -2094,9 +2094,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d28b86564184737).
 
-- [`image\gpu\glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703)
+- [`image\gpu\glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L42958)
 
-  **Call shape [`glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L38703):**
+  **Call shape [`glGetVideoCaptureStreamdvNV`](../../docs/core_catalog/bindings/image.lm2#L42958):**
 
   ```lm2
   image\gpu\sdl\glGetVideoCaptureStreamdvNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2108,9 +2108,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26a16c5c81dbe7da).
 
-- [`image\gpu\glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719)
+- [`image\gpu\glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L42974)
 
-  **Call shape [`glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L38719):**
+  **Call shape [`glGetVideoCaptureStreamfvNV`](../../docs/core_catalog/bindings/image.lm2#L42974):**
 
   ```lm2
   image\gpu\sdl\glGetVideoCaptureStreamfvNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2122,9 +2122,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16c47323120a714f).
 
-- [`image\gpu\glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803)
+- [`image\gpu\glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L43064)
 
-  **Call shape [`glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L38803):**
+  **Call shape [`glGetVideoCaptureStreamivNV`](../../docs/core_catalog/bindings/image.lm2#L43064):**
 
   ```lm2
   image\gpu\sdl\glGetVideoCaptureStreamivNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2136,9 +2136,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d103706ab2e3a7d2).
 
-- [`image\gpu\glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648)
+- [`image\gpu\glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L36251)
 
-  **Call shape [`glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L32648):**
+  **Call shape [`glGetVideoCaptureivNV`](../../docs/core_catalog/bindings/image.lm2#L36251):**
 
   ```lm2
   image\gpu\sdl\glGetVideoCaptureivNV(input_video_capture_slot input_pname input_params)
@@ -2150,9 +2150,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_596952fed3b4c88c).
 
-- [`image\gpu\glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238)
+- [`image\gpu\glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L48684)
 
-  **Call shape [`glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L44238):**
+  **Call shape [`glLGPUInterlockNVX`](../../docs/core_catalog/bindings/image.lm2#L48684):**
 
   ```lm2
   image\gpu\sdl\glLGPUInterlockNVX()
@@ -2164,9 +2164,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f31bac6a537eefe).
 
-- [`image\gpu\glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305)
+- [`image\gpu\glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L42585)
 
-  **Call shape [`glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L38305):**
+  **Call shape [`glPresentFrameDualFillNV`](../../docs/core_catalog/bindings/image.lm2#L42585):**
 
   ```lm2
   image\gpu\sdl\glPresentFrameDualFillNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_target1 input_fill1 input_target2 input_fill2 input_target3 input_fill3)
@@ -2178,9 +2178,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bf3eade1cbe7d42).
 
-- [`image\gpu\glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271)
+- [`image\gpu\glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L42615)
 
-  **Call shape [`glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L38271):**
+  **Call shape [`glPresentFrameKeyedNV`](../../docs/core_catalog/bindings/image.lm2#L42615):**
 
   ```lm2
   image\gpu\sdl\glPresentFrameKeyedNV(input_video_slot input_minPresentTime input_beginPresentTimeId input_presentDurationId input_type input_target0 input_fill0 input_key0 input_target1 input_fill1 input_key1)
@@ -2192,9 +2192,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_adbbbea1a8f31ee1).
 
-- [`image\gpu\glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323)
+- [`image\gpu\glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L48769)
 
-  **Call shape [`glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L44323):**
+  **Call shape [`glVDPAUFiniNV`](../../docs/core_catalog/bindings/image.lm2#L48769):**
 
   ```lm2
   image\gpu\sdl\glVDPAUFiniNV()
@@ -2206,9 +2206,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de8c53f7ce456197).
 
-- [`image\gpu\glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118)
+- [`image\gpu\glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L45575)
 
-  **Call shape [`glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L41118):**
+  **Call shape [`glVDPAUGetSurfaceivNV`](../../docs/core_catalog/bindings/image.lm2#L45575):**
 
   ```lm2
   image\gpu\sdl\glVDPAUGetSurfaceivNV(input_surface input_pname input_count input_length input_values)
@@ -2220,9 +2220,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f224222a19f86a19).
 
-- [`image\gpu\glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312)
+- [`image\gpu\glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L11108)
 
-  **Call shape [`glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L9312):**
+  **Call shape [`glVDPAUInitNV`](../../docs/core_catalog/bindings/image.lm2#L11108):**
 
   ```lm2
   image\gpu\sdl\glVDPAUInitNV(input_vdpDevice input_getProcAddress)
@@ -2234,9 +2234,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a618296e64415b1d).
 
-- [`image\gpu\glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860)
+- [`image\gpu\glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L9771)
 
-  **Call shape [`glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7860):**
+  **Call shape [`glVDPAUIsSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L9771):**
 
   ```lm2
   image\gpu\sdl\glVDPAUIsSurfaceNV(input_surface)
@@ -2248,9 +2248,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a77e07970cf4a2de).
 
-- [`image\gpu\glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546)
+- [`image\gpu\glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L31626)
 
-  **Call shape [`glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27546):**
+  **Call shape [`glVDPAUMapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L31626):**
 
   ```lm2
   image\gpu\sdl\glVDPAUMapSurfacesNV(input_numSurfaces input_surfaces)
@@ -2262,9 +2262,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23f0a3f9162d6b80).
 
-- [`image\gpu\glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495)
+- [`image\gpu\glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L45719)
 
-  **Call shape [`glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41495):**
+  **Call shape [`glVDPAURegisterOutputSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L45719):**
 
   ```lm2
   image\gpu\sdl\glVDPAURegisterOutputSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
@@ -2276,9 +2276,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_921974159bcf9c02).
 
-- [`image\gpu\glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503)
+- [`image\gpu\glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L45727)
 
-  **Call shape [`glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L41503):**
+  **Call shape [`glVDPAURegisterVideoSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L45727):**
 
   ```lm2
   image\gpu\sdl\glVDPAURegisterVideoSurfaceNV(input_vdpSurface input_target input_numTextureNames input_textureNames)
@@ -2290,9 +2290,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ed1b24081ef312b).
 
-- [`image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479)
+- [`image\gpu\glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L45745)
 
-  **Call shape [`glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L41479):**
+  **Call shape [`glVDPAURegisterVideoSurfaceWithPictureStructureNV`](../../docs/core_catalog/bindings/image.lm2#L45745):**
 
   ```lm2
   image\gpu\sdl\glVDPAURegisterVideoSurfaceWithPictureStructureNV(input_vdpSurface input_target input_numTextureNames input_textureNames input_isFrameStructure)
@@ -2304,9 +2304,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5756ee2dc0440ec).
 
-- [`image\gpu\glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100)
+- [`image\gpu\glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L45557)
 
-  **Call shape [`glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L41100):**
+  **Call shape [`glVDPAUSurfaceAccessNV`](../../docs/core_catalog/bindings/image.lm2#L45557):**
 
   ```lm2
   image\gpu\sdl\glVDPAUSurfaceAccessNV(input_surface input_access)
@@ -2318,9 +2318,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10297b55f3d7489d).
 
-- [`image\gpu\glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535)
+- [`image\gpu\glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L31615)
 
-  **Call shape [`glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L27535):**
+  **Call shape [`glVDPAUUnmapSurfacesNV`](../../docs/core_catalog/bindings/image.lm2#L31615):**
 
   ```lm2
   image\gpu\sdl\glVDPAUUnmapSurfacesNV(input_numSurface input_surfaces)
@@ -2332,9 +2332,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1658335ed553f7b6).
 
-- [`image\gpu\glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869)
+- [`image\gpu\glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L9780)
 
-  **Call shape [`glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L7869):**
+  **Call shape [`glVDPAUUnregisterSurfaceNV`](../../docs/core_catalog/bindings/image.lm2#L9780):**
 
   ```lm2
   image\gpu\sdl\glVDPAUUnregisterSurfaceNV(input_surface)
@@ -2346,9 +2346,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd942aff28090087).
 
-- [`image\gpu\glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088)
+- [`image\gpu\glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L44488)
 
-  **Call shape [`glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L41088):**
+  **Call shape [`glVideoCaptureNV`](../../docs/core_catalog/bindings/image.lm2#L44488):**
 
   ```lm2
   image\gpu\sdl\glVideoCaptureNV(input_video_capture_slot input_sequence_num input_capture_time)
@@ -2360,9 +2360,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_62a8993278f72345).
 
-- [`image\gpu\glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624)
+- [`image\gpu\glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L43149)
 
-  **Call shape [`glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L38624):**
+  **Call shape [`glVideoCaptureStreamParameterdvNV`](../../docs/core_catalog/bindings/image.lm2#L43149):**
 
   ```lm2
   image\gpu\sdl\glVideoCaptureStreamParameterdvNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2374,9 +2374,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c47d1d30736bad3).
 
-- [`image\gpu\glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655)
+- [`image\gpu\glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L43180)
 
-  **Call shape [`glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L38655):**
+  **Call shape [`glVideoCaptureStreamParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L43180):**
 
   ```lm2
   image\gpu\sdl\glVideoCaptureStreamParameterfvNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2388,9 +2388,9 @@ Resource interoperation connects a graphics object to memory or an image owned b
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1aee80803b91f7cd).
 
-- [`image\gpu\glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671)
+- [`image\gpu\glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L43196)
 
-  **Call shape [`glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L38671):**
+  **Call shape [`glVideoCaptureStreamParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L43196):**
 
   ```lm2
   image\gpu\sdl\glVideoCaptureStreamParameterivNV(input_video_capture_slot input_stream input_pname input_params)
@@ -2415,9 +2415,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 | `name`, `names`, `identifier`, `num`, `range` | Selected object name or generated-name range. |
 | `mode`, `token`, `datatype`, `storagetype`, `components` | Selection/render mode, or generated-symbol description: data type, storage class and component count. |
 
-- [`image\gpu\glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571)
+- [`image\gpu\glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L26097)
 
-  **Call shape [`glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22571):**
+  **Call shape [`glDeleteNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L26097):**
 
   ```lm2
   image\gpu\sdl\glDeleteNamesAMD(input_identifier input_num input_names)
@@ -2429,9 +2429,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dfe57c8e8cdacd75).
 
-- [`image\gpu\glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856)
+- [`image\gpu\glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L25890)
 
-  **Call shape [`glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L22856):**
+  **Call shape [`glGenNamesAMD`](../../docs/core_catalog/bindings/image.lm2#L25890):**
 
   ```lm2
   image\gpu\sdl\glGenNamesAMD(input_identifier input_num input_names)
@@ -2443,9 +2443,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8314ba36fd3884be).
 
-- [`image\gpu\glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328)
+- [`image\gpu\glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L14247)
 
-  **Call shape [`glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L12328):**
+  **Call shape [`glGenSymbolsEXT`](../../docs/core_catalog/bindings/image.lm2#L14247):**
 
   ```lm2
   image\gpu\sdl\glGenSymbolsEXT(input_datatype input_storagetype input_range input_components)
@@ -2457,9 +2457,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_259285efcd54df8f).
 
-- [`image\gpu\glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351)
+- [`image\gpu\glInitNames`](../../docs/core_catalog/bindings/image.lm2#L48797)
 
-  **Call shape [`glInitNames`](../../docs/core_catalog/bindings/image.lm2#L44351):**
+  **Call shape [`glInitNames`](../../docs/core_catalog/bindings/image.lm2#L48797):**
 
   ```lm2
   image\gpu\sdl\glInitNames()
@@ -2471,9 +2471,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a36e2730e8c747b1).
 
-- [`image\gpu\glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023)
+- [`image\gpu\glLoadName`](../../docs/core_catalog/bindings/image.lm2#L8989)
 
-  **Call shape [`glLoadName`](../../docs/core_catalog/bindings/image.lm2#L7023):**
+  **Call shape [`glLoadName`](../../docs/core_catalog/bindings/image.lm2#L8989):**
 
   ```lm2
   image\gpu\sdl\glLoadName(input_name)
@@ -2485,9 +2485,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0386971c6f83ca3e).
 
-- [`image\gpu\glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001)
+- [`image\gpu\glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L6654)
 
-  **Call shape [`glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L5001):**
+  **Call shape [`glPassThrough`](../../docs/core_catalog/bindings/image.lm2#L6654):**
 
   ```lm2
   image\gpu\sdl\glPassThrough(input_token)
@@ -2499,9 +2499,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53cf5e0798c18dcf).
 
-- [`image\gpu\glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269)
+- [`image\gpu\glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L5862)
 
-  **Call shape [`glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L4269):**
+  **Call shape [`glPassThroughxOES`](../../docs/core_catalog/bindings/image.lm2#L5862):**
 
   ```lm2
   image\gpu\sdl\glPassThroughxOES(input_token)
@@ -2513,9 +2513,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87fc61a731f458a4).
 
-- [`image\gpu\glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377)
+- [`image\gpu\glPopName`](../../docs/core_catalog/bindings/image.lm2#L48823)
 
-  **Call shape [`glPopName`](../../docs/core_catalog/bindings/image.lm2#L44377):**
+  **Call shape [`glPopName`](../../docs/core_catalog/bindings/image.lm2#L48823):**
 
   ```lm2
   image\gpu\sdl\glPopName()
@@ -2527,9 +2527,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_85f990fdf8dfbbf7).
 
-- [`image\gpu\glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028)
+- [`image\gpu\glPushName`](../../docs/core_catalog/bindings/image.lm2#L8994)
 
-  **Call shape [`glPushName`](../../docs/core_catalog/bindings/image.lm2#L7028):**
+  **Call shape [`glPushName`](../../docs/core_catalog/bindings/image.lm2#L8994):**
 
   ```lm2
   image\gpu\sdl\glPushName(input_name)
@@ -2541,9 +2541,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_885dea56f973d072).
 
-- [`image\gpu\glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441)
+- [`image\gpu\glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L4942)
 
-  **Call shape [`glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L3441):**
+  **Call shape [`glRenderMode`](../../docs/core_catalog/bindings/image.lm2#L4942):**
 
   ```lm2
   image\gpu\sdl\glRenderMode(input_mode)
@@ -2555,9 +2555,9 @@ Selection operations associate rendered objects with numeric names. Those names 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff9de020440cf6a6).
 
-- [`image\gpu\glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007)
+- [`image\gpu\glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L31000)
 
-  **Call shape [`glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L28007):**
+  **Call shape [`glSelectBuffer`](../../docs/core_catalog/bindings/image.lm2#L31000):**
 
   ```lm2
   image\gpu\sdl\glSelectBuffer(input_size input_buffer)
@@ -2583,11 +2583,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 | `x`, `y`, `dx`, `dy`, `w`, `h` | Text position, cursor movement and text-canvas dimensions. |
 | `r`, `g`, `b`, `a`, `rgba` | Text color as separate components or packed RGBA. |
 
-- [`image\gpu\sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L52576)
+- [`image\gpu\sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L57387)
 
   set a new virtual canvas size in screen pixels
 
-  **Call shape [`sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L52576):**
+  **Call shape [`sdtx_canvas`](../../docs/core_catalog/bindings/image.lm2#L57387):**
 
   ```lm2
   image\gpu\sokol\sdtx_canvas(input_w input_h)
@@ -2599,9 +2599,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1b243b73f44475aa).
 
-- [`image\gpu\sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187)
+- [`image\gpu\sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L61806)
 
-  **Call shape [`sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L52187):**
+  **Call shape [`sdtx_color1i`](../../docs/core_catalog/bindings/image.lm2#L61806):**
 
   ```lm2
   image\gpu\sokol\sdtx_color1i(input_rgba)
@@ -2613,11 +2613,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5ad1044ab21486a2).
 
-- [`image\gpu\sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L52273)
+- [`image\gpu\sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L61892)
 
   set the current text color
 
-  **Call shape [`sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L52273):**
+  **Call shape [`sdtx_color3b`](../../docs/core_catalog/bindings/image.lm2#L61892):**
 
   ```lm2
   image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
@@ -2629,9 +2629,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6bec9442227d3dbe).
 
-- [`image\gpu\sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500)
+- [`image\gpu\sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L57311)
 
-  **Call shape [`sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L52500):**
+  **Call shape [`sdtx_color3f`](../../docs/core_catalog/bindings/image.lm2#L57311):**
 
   ```lm2
   image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
@@ -2643,9 +2643,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0a9c2a9e3046e7b7).
 
-- [`image\gpu\sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332)
+- [`image\gpu\sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L61951)
 
-  **Call shape [`sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L52332):**
+  **Call shape [`sdtx_color4b`](../../docs/core_catalog/bindings/image.lm2#L61951):**
 
   ```lm2
   image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
@@ -2657,9 +2657,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5f0110e15f8740ae).
 
-- [`image\gpu\sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537)
+- [`image\gpu\sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L57348)
 
-  **Call shape [`sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L52537):**
+  **Call shape [`sdtx_color4f`](../../docs/core_catalog/bindings/image.lm2#L57348):**
 
   ```lm2
   image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
@@ -2671,9 +2671,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f90e5c76e116490).
 
-- [`image\gpu\sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357)
+- [`image\gpu\sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L60196)
 
-  **Call shape [`sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L51357):**
+  **Call shape [`sdtx_context_draw`](../../docs/core_catalog/bindings/image.lm2#L60196):**
 
   ```lm2
   image\gpu\sokol\sdtx_context_draw(input_ctx)
@@ -2685,9 +2685,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9d159c9f4d3865db).
 
-- [`image\gpu\sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213)
+- [`image\gpu\sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58453)
 
-  **Call shape [`sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L53213):**
+  **Call shape [`sdtx_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L58453):**
 
   ```lm2
   image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
@@ -2699,9 +2699,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_978a90d1e255b643).
 
-- [`image\gpu\sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552)
+- [`image\gpu\sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L59397)
 
-  **Call shape [`sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L54552):**
+  **Call shape [`sdtx_crlf`](../../docs/core_catalog/bindings/image.lm2#L59397):**
 
   ```lm2
   image\gpu\sokol\sdtx_crlf()
@@ -2713,9 +2713,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_dc4c2b0a6d97fb84).
 
-- [`image\gpu\sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169)
+- [`image\gpu\sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L59127)
 
-  **Call shape [`sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L54169):**
+  **Call shape [`sdtx_default_context`](../../docs/core_catalog/bindings/image.lm2#L59127):**
 
   ```lm2
   image\gpu\sokol\sdtx_default_context()
@@ -2727,9 +2727,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_589bfb39595d12d6).
 
-- [`image\gpu\sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362)
+- [`image\gpu\sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L60201)
 
-  **Call shape [`sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L51362):**
+  **Call shape [`sdtx_destroy_context`](../../docs/core_catalog/bindings/image.lm2#L60201):**
 
   ```lm2
   image\gpu\sokol\sdtx_destroy_context(input_ctx)
@@ -2741,11 +2741,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d1b7aaddb5dce3ca).
 
-- [`image\gpu\sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L54558)
+- [`image\gpu\sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L59403)
 
   drawing functions (call inside sokol-gfx render pass)
 
-  **Call shape [`sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L54558):**
+  **Call shape [`sdtx_draw`](../../docs/core_catalog/bindings/image.lm2#L59403):**
 
   ```lm2
   image\gpu\sokol\sdtx_draw()
@@ -2757,9 +2757,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c338f542c7e21e39).
 
-- [`image\gpu\sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909)
+- [`image\gpu\sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57720)
 
-  **Call shape [`sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L52909):**
+  **Call shape [`sdtx_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L57720):**
 
   ```lm2
   image\gpu\sokol\sdtx_draw_layer(input_layer_id)
@@ -2771,11 +2771,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_15b06f2fd6ab3c66).
 
-- [`image\gpu\sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L52869)
+- [`image\gpu\sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L57680)
 
   switch to a different font
 
-  **Call shape [`sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L52869):**
+  **Call shape [`sdtx_font`](../../docs/core_catalog/bindings/image.lm2#L57680):**
 
   ```lm2
   image\gpu\sokol\sdtx_font(input_font_index)
@@ -2787,9 +2787,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ef0e67f19d58f34e).
 
-- [`image\gpu\sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182)
+- [`image\gpu\sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L59140)
 
-  **Call shape [`sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L54182):**
+  **Call shape [`sdtx_font_c64`](../../docs/core_catalog/bindings/image.lm2#L59140):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_c64()
@@ -2801,9 +2801,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9750597071322422).
 
-- [`image\gpu\sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187)
+- [`image\gpu\sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L59145)
 
-  **Call shape [`sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L54187):**
+  **Call shape [`sdtx_font_cpc`](../../docs/core_catalog/bindings/image.lm2#L59145):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_cpc()
@@ -2815,11 +2815,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ad2b724a0d363f6e).
 
-- [`image\gpu\sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L54193)
+- [`image\gpu\sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L59151)
 
   builtin font data (use to populate sdtx_desc.font[])
 
-  **Call shape [`sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L54193):**
+  **Call shape [`sdtx_font_kc853`](../../docs/core_catalog/bindings/image.lm2#L59151):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc853()
@@ -2831,9 +2831,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1c124ff15efc715e).
 
-- [`image\gpu\sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198)
+- [`image\gpu\sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L59156)
 
-  **Call shape [`sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L54198):**
+  **Call shape [`sdtx_font_kc854`](../../docs/core_catalog/bindings/image.lm2#L59156):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_kc854()
@@ -2845,9 +2845,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a95e7f4998967af1).
 
-- [`image\gpu\sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203)
+- [`image\gpu\sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L59161)
 
-  **Call shape [`sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L54203):**
+  **Call shape [`sdtx_font_oric`](../../docs/core_catalog/bindings/image.lm2#L59161):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_oric()
@@ -2859,9 +2859,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2310b78e995a933e).
 
-- [`image\gpu\sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208)
+- [`image\gpu\sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L59166)
 
-  **Call shape [`sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L54208):**
+  **Call shape [`sdtx_font_z1013`](../../docs/core_catalog/bindings/image.lm2#L59166):**
 
   ```lm2
   image\gpu\sokol\sdtx_font_z1013()
@@ -2873,11 +2873,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_18148aed3c977434).
 
-- [`image\gpu\sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L54217)
+- [`image\gpu\sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L59175)
 
   language bindings helper: get the internal printf format buffer
 
-  **Call shape [`sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L54217):**
+  **Call shape [`sdtx_get_cleared_fmt_buffer`](../../docs/core_catalog/bindings/image.lm2#L59175):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
@@ -2889,9 +2889,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f5daf4dc9ed8cedf).
 
-- [`image\gpu\sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174)
+- [`image\gpu\sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L59132)
 
-  **Call shape [`sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L54174):**
+  **Call shape [`sdtx_get_context`](../../docs/core_catalog/bindings/image.lm2#L59132):**
 
   ```lm2
   image\gpu\sokol\sdtx_get_context()
@@ -2903,11 +2903,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_eed6e1cce0f2ccae).
 
-- [`image\gpu\sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L54564)
+- [`image\gpu\sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L59409)
 
   cursor movement functions (relative to origin in character grid coordinates)
 
-  **Call shape [`sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L54564):**
+  **Call shape [`sdtx_home`](../../docs/core_catalog/bindings/image.lm2#L59409):**
 
   ```lm2
   image\gpu\sokol\sdtx_home()
@@ -2919,11 +2919,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_093d3a6c6fa8a54a).
 
-- [`image\gpu\sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L52915)
+- [`image\gpu\sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L57726)
 
   switch render layer
 
-  **Call shape [`sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L52915):**
+  **Call shape [`sdtx_layer`](../../docs/core_catalog/bindings/image.lm2#L57726):**
 
   ```lm2
   image\gpu\sokol\sdtx_layer(input_layer_id)
@@ -2935,11 +2935,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a201bc2aea883220).
 
-- [`image\gpu\sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L50927)
+- [`image\gpu\sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L59666)
 
   context functions
 
-  **Call shape [`sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L50927):**
+  **Call shape [`sdtx_make_context`](../../docs/core_catalog/bindings/image.lm2#L59666):**
 
   ```lm2
   image\gpu\sokol\sdtx_make_context(input_desc)
@@ -2951,9 +2951,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_61786012798584d1).
 
-- [`image\gpu\sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384)
+- [`image\gpu\sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L57195)
 
-  **Call shape [`sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L52384):**
+  **Call shape [`sdtx_move`](../../docs/core_catalog/bindings/image.lm2#L57195):**
 
   ```lm2
   image\gpu\sokol\sdtx_move(input_dx input_dy)
@@ -2965,9 +2965,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5772101e93494b4b).
 
-- [`image\gpu\sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392)
+- [`image\gpu\sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L57203)
 
-  **Call shape [`sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L52392):**
+  **Call shape [`sdtx_move_x`](../../docs/core_catalog/bindings/image.lm2#L57203):**
 
   ```lm2
   image\gpu\sokol\sdtx_move_x(input_dx)
@@ -2979,9 +2979,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_201be948beb789c9).
 
-- [`image\gpu\sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400)
+- [`image\gpu\sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L57211)
 
-  **Call shape [`sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L52400):**
+  **Call shape [`sdtx_move_y`](../../docs/core_catalog/bindings/image.lm2#L57211):**
 
   ```lm2
   image\gpu\sokol\sdtx_move_y(input_dy)
@@ -2993,11 +2993,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8ab59d57a4895e3a).
 
-- [`image\gpu\sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L52595)
+- [`image\gpu\sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L57406)
 
   set a new origin in character grid coordinates
 
-  **Call shape [`sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L52595):**
+  **Call shape [`sdtx_origin`](../../docs/core_catalog/bindings/image.lm2#L57406):**
 
   ```lm2
   image\gpu\sokol\sdtx_origin(input_x input_y)
@@ -3009,9 +3009,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_203dc6b697e9ade7).
 
-- [`image\gpu\sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601)
+- [`image\gpu\sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L57412)
 
-  **Call shape [`sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L52601):**
+  **Call shape [`sdtx_pos`](../../docs/core_catalog/bindings/image.lm2#L57412):**
 
   ```lm2
   image\gpu\sokol\sdtx_pos(input_x input_y)
@@ -3023,9 +3023,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_644b59e63d606722).
 
-- [`image\gpu\sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584)
+- [`image\gpu\sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L57395)
 
-  **Call shape [`sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L52584):**
+  **Call shape [`sdtx_pos_x`](../../docs/core_catalog/bindings/image.lm2#L57395):**
 
   ```lm2
   image\gpu\sokol\sdtx_pos_x(input_x)
@@ -3037,9 +3037,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1908f83534139a83).
 
-- [`image\gpu\sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831)
+- [`image\gpu\sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L57642)
 
-  **Call shape [`sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L52831):**
+  **Call shape [`sdtx_pos_y`](../../docs/core_catalog/bindings/image.lm2#L57642):**
 
   ```lm2
   image\gpu\sokol\sdtx_pos_y(input_y)
@@ -3059,11 +3059,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3f19a11d23165678).
 
-- [`image\gpu\sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L52350)
+- [`image\gpu\sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L56603)
 
   text rendering
 
-  **Call shape [`sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L52350):**
+  **Call shape [`sdtx_putc`](../../docs/core_catalog/bindings/image.lm2#L56603):**
 
   ```lm2
   image\gpu\sokol\sdtx_putc(input_c)
@@ -3075,9 +3075,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0636c408909c897a).
 
-- [`image\gpu\sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983)
+- [`image\gpu\sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L57759)
 
-  **Call shape [`sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L52983):**
+  **Call shape [`sdtx_putr`](../../docs/core_catalog/bindings/image.lm2#L57759):**
 
   ```lm2
   image\gpu\sokol\sdtx_putr(input_str input_len)
@@ -3089,9 +3089,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_96a532c193633905).
 
-- [`image\gpu\sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816)
+- [`image\gpu\sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L56692)
 
-  **Call shape [`sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L50816):**
+  **Call shape [`sdtx_puts`](../../docs/core_catalog/bindings/image.lm2#L56692):**
 
   ```lm2
   image\gpu\sokol\sdtx_puts(input_str)
@@ -3103,9 +3103,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0649b9dc2dca3ce5).
 
-- [`image\gpu\sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367)
+- [`image\gpu\sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L60206)
 
-  **Call shape [`sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L51367):**
+  **Call shape [`sdtx_set_context`](../../docs/core_catalog/bindings/image.lm2#L60206):**
 
   ```lm2
   image\gpu\sokol\sdtx_set_context(input_ctx)
@@ -3117,11 +3117,11 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bf10a822c4e5deec).
 
-- [`image\gpu\sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L50937)
+- [`image\gpu\sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L59676)
 
   initialization/shutdown
 
-  **Call shape [`sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L50937):**
+  **Call shape [`sdtx_setup`](../../docs/core_catalog/bindings/image.lm2#L59676):**
 
   ```lm2
   image\gpu\sokol\sdtx_setup(input_desc)
@@ -3133,9 +3133,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3a78e512e288d930).
 
-- [`image\gpu\sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569)
+- [`image\gpu\sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59414)
 
-  **Call shape [`sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54569):**
+  **Call shape [`sdtx_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59414):**
 
   ```lm2
   image\gpu\sokol\sdtx_shutdown()
@@ -3147,9 +3147,9 @@ Debug text is assembled from glyphs in the selected font and submitted for drawi
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7dd2b9d55b20b83a).
 
-- [`image\gpu\sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972)
+- [`image\gpu\sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L57794)
 
-  **Call shape [`sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L52972):**
+  **Call shape [`sdtx_vprintf`](../../docs/core_catalog/bindings/image.lm2#L57794):**
 
   ```lm2
   image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
@@ -3172,9 +3172,9 @@ Time counters measure intervals, while frame information relates them to the app
 | --- | --- |
 | `ticks`, `start_ticks`, `old_ticks`, `new_ticks`, `frame_ticks`, `last_time` | Timer values: interval endpoints, frame duration or saved previous time. Conversion methods translate a tick difference to the requested units. |
 
-- [`image\gpu\stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213)
+- [`image\gpu\stm_diff`](../../docs/core_catalog/bindings/image.lm2#L61832)
 
-  **Call shape [`stm_diff`](../../docs/core_catalog/bindings/image.lm2#L52213):**
+  **Call shape [`stm_diff`](../../docs/core_catalog/bindings/image.lm2#L61832):**
 
   ```lm2
   image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
@@ -3186,9 +3186,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_92a4a1aa930f5163).
 
-- [`image\gpu\stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759)
+- [`image\gpu\stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L60039)
 
-  **Call shape [`stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L54759):**
+  **Call shape [`stm_laptime`](../../docs/core_catalog/bindings/image.lm2#L60039):**
 
   ```lm2
   image\gpu\sokol\stm_laptime(input_last_time)
@@ -3200,9 +3200,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_766ba63b960c2ded).
 
-- [`image\gpu\stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231)
+- [`image\gpu\stm_ms`](../../docs/core_catalog/bindings/image.lm2#L61850)
 
-  **Call shape [`stm_ms`](../../docs/core_catalog/bindings/image.lm2#L52231):**
+  **Call shape [`stm_ms`](../../docs/core_catalog/bindings/image.lm2#L61850):**
 
   ```lm2
   image\gpu\sokol\stm_ms(input_ticks)
@@ -3214,9 +3214,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_eccd8e7cba61f777).
 
-- [`image\gpu\stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390)
+- [`image\gpu\stm_now`](../../docs/core_catalog/bindings/image.lm2#L59348)
 
-  **Call shape [`stm_now`](../../docs/core_catalog/bindings/image.lm2#L54390):**
+  **Call shape [`stm_now`](../../docs/core_catalog/bindings/image.lm2#L59348):**
 
   ```lm2
   image\gpu\sokol\stm_now()
@@ -3228,9 +3228,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c8173e9ca0ee1262).
 
-- [`image\gpu\stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236)
+- [`image\gpu\stm_ns`](../../docs/core_catalog/bindings/image.lm2#L61855)
 
-  **Call shape [`stm_ns`](../../docs/core_catalog/bindings/image.lm2#L52236):**
+  **Call shape [`stm_ns`](../../docs/core_catalog/bindings/image.lm2#L61855):**
 
   ```lm2
   image\gpu\sokol\stm_ns(input_ticks)
@@ -3242,9 +3242,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9a4884222a1a3e19).
 
-- [`image\gpu\stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202)
+- [`image\gpu\stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L61821)
 
-  **Call shape [`stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L52202):**
+  **Call shape [`stm_round_to_common_refresh_rate`](../../docs/core_catalog/bindings/image.lm2#L61821):**
 
   ```lm2
   image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
@@ -3256,9 +3256,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9f09852af8c33a50).
 
-- [`image\gpu\stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241)
+- [`image\gpu\stm_sec`](../../docs/core_catalog/bindings/image.lm2#L61860)
 
-  **Call shape [`stm_sec`](../../docs/core_catalog/bindings/image.lm2#L52241):**
+  **Call shape [`stm_sec`](../../docs/core_catalog/bindings/image.lm2#L61860):**
 
   ```lm2
   image\gpu\sokol\stm_sec(input_ticks)
@@ -3270,9 +3270,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_73339a629a394836).
 
-- [`image\gpu\stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738)
+- [`image\gpu\stm_setup`](../../docs/core_catalog/bindings/image.lm2#L59583)
 
-  **Call shape [`stm_setup`](../../docs/core_catalog/bindings/image.lm2#L54738):**
+  **Call shape [`stm_setup`](../../docs/core_catalog/bindings/image.lm2#L59583):**
 
   ```lm2
   image\gpu\sokol\stm_setup()
@@ -3284,9 +3284,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b78c514d2e08d6aa).
 
-- [`image\gpu\stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222)
+- [`image\gpu\stm_since`](../../docs/core_catalog/bindings/image.lm2#L61841)
 
-  **Call shape [`stm_since`](../../docs/core_catalog/bindings/image.lm2#L52222):**
+  **Call shape [`stm_since`](../../docs/core_catalog/bindings/image.lm2#L61841):**
 
   ```lm2
   image\gpu\sokol\stm_since(input_start_ticks)
@@ -3298,9 +3298,9 @@ Time counters measure intervals, while frame information relates them to the app
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_aa3bf4e26801c1a4).
 
-- [`image\gpu\stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246)
+- [`image\gpu\stm_us`](../../docs/core_catalog/bindings/image.lm2#L61865)
 
-  **Call shape [`stm_us`](../../docs/core_catalog/bindings/image.lm2#L52246):**
+  **Call shape [`stm_us`](../../docs/core_catalog/bindings/image.lm2#L61865):**
 
   ```lm2
   image\gpu\sokol\stm_us(input_ticks)
@@ -3324,11 +3324,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 | `desc` | Application-startup parameter description. |
 | `key`, `val`, `def`, `index` | Parameter key, tested value, default value and entry index for enumeration. |
 
-- [`image\gpu\sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L50750)
+- [`image\gpu\sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L56646)
 
   return true if key's value is "true", "yes", "on" or an existing key has no value
 
-  **Call shape [`sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L50750):**
+  **Call shape [`sargs_boolean`](../../docs/core_catalog/bindings/image.lm2#L56646):**
 
   ```lm2
   image\gpu\sokol\sargs_boolean(input_key)
@@ -3340,11 +3340,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fe8abf2eb106b130).
 
-- [`image\gpu\sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L50788)
+- [`image\gpu\sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L56664)
 
   return true if val arg matches the value associated with key
 
-  **Call shape [`sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L50788):**
+  **Call shape [`sargs_equals`](../../docs/core_catalog/bindings/image.lm2#L56664):**
 
   ```lm2
   image\gpu\sokol\sargs_equals(input_key input_val)
@@ -3356,11 +3356,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_dee5fc551c304078).
 
-- [`image\gpu\sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L50756)
+- [`image\gpu\sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L56652)
 
   test if an argument exists by key name
 
-  **Call shape [`sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L50756):**
+  **Call shape [`sargs_exists`](../../docs/core_catalog/bindings/image.lm2#L56652):**
 
   ```lm2
   image\gpu\sokol\sargs_exists(input_key)
@@ -3372,11 +3372,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_994190245292b1f9).
 
-- [`image\gpu\sargs_find`](../../docs/core_catalog/bindings/image.lm2#L50776)
+- [`image\gpu\sargs_find`](../../docs/core_catalog/bindings/image.lm2#L56636)
 
   get index of arg by key name, return -1 if not exists
 
-  **Call shape [`sargs_find`](../../docs/core_catalog/bindings/image.lm2#L50776):**
+  **Call shape [`sargs_find`](../../docs/core_catalog/bindings/image.lm2#L56636):**
 
   ```lm2
   image\gpu\sokol\sargs_find(input_key)
@@ -3388,11 +3388,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d63dee681f910296).
 
-- [`image\gpu\sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53956)
+- [`image\gpu\sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59043)
 
   true between sargs_setup() and sargs_shutdown()
 
-  **Call shape [`sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53956):**
+  **Call shape [`sargs_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59043):**
 
   ```lm2
   image\gpu\sokol\sargs_isvalid()
@@ -3404,11 +3404,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_222b6bf6e6ff7fc2).
 
-- [`image\gpu\sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L52885)
+- [`image\gpu\sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L57696)
 
   get key name of argument at index, or empty string
 
-  **Call shape [`sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L52885):**
+  **Call shape [`sargs_key_at`](../../docs/core_catalog/bindings/image.lm2#L57696):**
 
   ```lm2
   image\gpu\sokol\sargs_key_at(input_index)
@@ -3420,11 +3420,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7230a82a34f47566).
 
-- [`image\gpu\sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L54471)
+- [`image\gpu\sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L58969)
 
   get number of parsed arguments
 
-  **Call shape [`sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L54471):**
+  **Call shape [`sargs_num_args`](../../docs/core_catalog/bindings/image.lm2#L58969):**
 
   ```lm2
   image\gpu\sokol\sargs_num_args()
@@ -3436,11 +3436,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e48bd3f1f2923583).
 
-- [`image\gpu\sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L50895)
+- [`image\gpu\sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L59634)
 
   setup sokol-args
 
-  **Call shape [`sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L50895):**
+  **Call shape [`sargs_setup`](../../docs/core_catalog/bindings/image.lm2#L59634):**
 
   ```lm2
   image\gpu\sokol\sargs_setup(input_desc)
@@ -3452,11 +3452,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2571d1b93ea694fe).
 
-- [`image\gpu\sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54541)
+- [`image\gpu\sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59386)
 
   shutdown sokol-args
 
-  **Call shape [`sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L54541):**
+  **Call shape [`sargs_shutdown`](../../docs/core_catalog/bindings/image.lm2#L59386):**
 
   ```lm2
   image\gpu\sokol\sargs_shutdown()
@@ -3468,11 +3468,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bbb9f8b48e5a2bb7).
 
-- [`image\gpu\sargs_value`](../../docs/core_catalog/bindings/image.lm2#L50766)
+- [`image\gpu\sargs_value`](../../docs/core_catalog/bindings/image.lm2#L56614)
 
   get value by key name, return empty string if key doesn't exist or an existing key has no value
 
-  **Call shape [`sargs_value`](../../docs/core_catalog/bindings/image.lm2#L50766):**
+  **Call shape [`sargs_value`](../../docs/core_catalog/bindings/image.lm2#L56614):**
 
   ```lm2
   image\gpu\sokol\sargs_value(input_key)
@@ -3484,11 +3484,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b586ff9c91aedc3c).
 
-- [`image\gpu\sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L52891)
+- [`image\gpu\sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L57702)
 
   get value string of argument at index, or empty string
 
-  **Call shape [`sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L52891):**
+  **Call shape [`sargs_value_at`](../../docs/core_catalog/bindings/image.lm2#L57702):**
 
   ```lm2
   image\gpu\sokol\sargs_value_at(input_index)
@@ -3500,11 +3500,11 @@ Application arguments are exposed as key–value pairs. After parser setup, enum
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bd98e08bf3880ac4).
 
-- [`image\gpu\sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L50740)
+- [`image\gpu\sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L56626)
 
   get value by key name, return provided default if key doesn't exist or has no value
 
-  **Call shape [`sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L50740):**
+  **Call shape [`sargs_value_def`](../../docs/core_catalog/bindings/image.lm2#L56626):**
 
   ```lm2
   image\gpu\sokol\sargs_value_def(input_key input_def)
@@ -3542,6 +3542,6 @@ Conditions of this example:
 
 The check expects the native result: `2`.
 
-[LMX example](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L54)
+[LMX example](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L43) · [LMX test](../../docs/core_catalog/bindings/graphics_sokol.help.lm2#L55)
 
 Test execution status: `NOT_RUN`.

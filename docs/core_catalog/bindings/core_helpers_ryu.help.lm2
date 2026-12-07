@@ -4,6 +4,7 @@ C99Help_core_helpers_ryu:
     []char: component "core_helpers:ryu"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/core_helpers_ryu.lmx"
     []char: methodGuide "help/core_helpers_ryu.md#method-capi_03546f11cfae0158"
     Brief:
@@ -45,7 +46,7 @@ C99Help_core_helpers_ryu:
             []char: meaning "A writable native char buffer with at least 25 bytes of capacity."
     ---
     Contracts:
-        ObserveOutputBytes :: (double: input0; @char: input1; int: nativeResult; return: []u8)
+        ObserveOutputBytes :: (double: input0; @char: input1; int: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
@@ -65,7 +66,7 @@ C99Help_core_helpers_ryu:
         observationOutputBytes:
             []char: argument "observeOutputBytes"
             []char: meaning "The first three bytes are ASCII 1E0; no terminator is promised by d2s_buffered_n. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[49, 69, 48]"
         behavior:
             double: f
@@ -80,7 +81,7 @@ C99Help_core_helpers_ryu:
                 int: actual00 C99Help_core_helpers_ryu\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
+                []uint8_t: observed0OutputBytes savedOutputBytes(input00_00 input00_01 actual00)
                 if: length(observed0OutputBytes) != 3
                     return: 0
                 if: observed0OutputBytes[0] != 49

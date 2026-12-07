@@ -4,6 +4,7 @@ C99Help_embeddings_static_embeddings:
     []char: component "embeddings:static_embeddings"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/embeddings_static_embeddings.lmx"
     []char: methodGuide "help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12"
     Brief:
@@ -13,8 +14,8 @@ C99Help_embeddings_static_embeddings:
         []char: nativeSymbol "lmx_static_embeddings_encode_ids"
         []char: cDeclaration "lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )"
         []char: nativeResult "lmx_embedding_status"
-        []char: resultModel "c.lmx_embedding_status"
-        []char: adapterResult "c.lmx_embedding_status"
+        []char: resultModel "lmx_embedding_status"
+        []char: adapterResult "lmx_embedding_status"
         []char: version "1.0.0-lmx"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -60,18 +61,18 @@ C99Help_embeddings_static_embeddings:
             []char: valueNotation "2"
     ---
     Contracts:
-        ObserveFirstMean :: (c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input0; c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input1; size_t: input2; int: input3; @float: input4; size_t: input5; c.lmx_embedding_status: nativeResult; return: float)
-        ObserveSecondMean :: (c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input0; c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input1; size_t: input2; int: input3; @float: input4; size_t: input5; c.lmx_embedding_status: nativeResult; return: float)
+        ObserveFirstMean :: (@ml\embedding\static_embeddings\const_lmx_embedding_table: input0; const_uint32_t_ptr: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
+        ObserveSecondMean :: (@ml\embedding\static_embeddings\const_lmx_embedding_table: input0; const_uint32_t_ptr: input1; size_t: input2; int: input3; @float: input4; size_t: input5; ml\embedding\static_embeddings\lmx_embedding_status: nativeResult; return: float)
     ---
     Examples:
         usage:
-            c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
-            c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+            @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+            const_uint32_t_ptr: ids
             size_t: token_count
             int: normalize
             @float: output
             size_t: output_count
-            return: c.lmx_embedding_status
+            return: ml\embedding\static_embeddings\lmx_embedding_status
             run:
                 return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
     ---
@@ -93,8 +94,8 @@ C99Help_embeddings_static_embeddings:
             []char: resultType "float"
             []char: expected "0.5"
         behavior:
-            c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
-            c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+            @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+            const_uint32_t_ptr: ids
             size_t: token_count
             int: normalize
             @float: output
@@ -106,13 +107,13 @@ C99Help_embeddings_static_embeddings:
                 throws: copy(@observeFirstMean\throws) copy(@observeSecondMean\throws)
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveFirstMean: savedFirstMean observeFirstMean
                 @C99Help_embeddings_static_embeddings\Contracts\ObserveSecondMean: savedSecondMean observeSecondMean
-                c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: input00_00 table
-                c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: input00_01 ids
+                @ml\embedding\static_embeddings\const_lmx_embedding_table: input00_00 table
+                const_uint32_t_ptr: input00_01 ids
                 size_t: input00_02 token_count
                 int: input00_03 normalize
                 @float: input00_04 output
                 size_t: input00_05 output_count
-                c.lmx_embedding_status: actual00 C99Help_embeddings_static_embeddings\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                ml\embedding\static_embeddings\lmx_embedding_status: actual00 C99Help_embeddings_static_embeddings\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
                 float: observed0FirstMean savedFirstMean(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)

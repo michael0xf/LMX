@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libbf | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L14418) | Двоичная арифметика с плавающей точкой произвольной точности. |
-| LibTomFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L16450) | Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath. |
+| libbf | [Справка](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L15691) | Двоичная арифметика с плавающей точкой произвольной точности. |
+| LibTomFloat | [Справка](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L17863) | Арифметика с плавающей точкой произвольной точности на целочисленных мантиссах LibTomMath. |
 
 ## Содержание
 
@@ -37,11 +37,11 @@
 | `a`, `T` | Число, в которое записывается выбранная константа. |
 | `prec`, `flags` | Точность libbf в битах и режим округления/ограничения экспоненты. |
 
-- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054)
+- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299)
 
   трансцендентные function
 
-  **Форма вызова [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054):**
+  **Форма вызова [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299):**
 
   ```lm2
   number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -53,9 +53,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_276b1f570ec2f057).
 
-- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061)
+- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306)
 
-  **Форма вызова [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061):**
+  **Форма вызова [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306):**
 
   ```lm2
   number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -67,11 +67,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_2b78612ef40998b3).
 
-- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564)
+- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997)
 
   константы
 
-  **Форма вызова [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564):**
+  **Форма вызова [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_0(input_a)
@@ -83,11 +83,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_f730f5dac6fc7c4d).
 
-- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570)
+- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003)
 
   1/Пи
 
-  **Форма вызова [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570):**
+  **Форма вызова [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1pi(input_a)
@@ -99,11 +99,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_98ca656df55090da).
 
-- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576)
+- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009)
 
   1/кв.(2)
 
-  **Форма вызова [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576):**
+  **Форма вызова [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1r2(input_a)
@@ -115,11 +115,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_7b0ed449f1d4ffcc).
 
-- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582)
+- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015)
 
   2/Пи
 
-  **Форма вызова [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582):**
+  **Форма вызова [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2pi(input_a)
@@ -131,11 +131,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_7aa952d7cb6ac57f).
 
-- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588)
+- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021)
 
   2/кв.(Пи)
 
-  **Форма вызова [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588):**
+  **Форма вызова [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2rpi(input_a)
@@ -147,11 +147,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_c333f3df8b97b454).
 
-- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499)
+- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912)
 
   действительный д
 
-  **Форма вызова [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499):**
+  **Форма вызова [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_d(input_a input_d)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_18a254230cc03683).
 
-- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594)
+- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027)
 
   математические константы в том виде, в котором они представлены в math.h
 
-  **Форма вызова [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594):**
+  **Форма вызова [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_e(input_a)
@@ -179,11 +179,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_a9c26559e130ddba).
 
-- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600)
+- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033)
 
   log_10 е
 
-  **Форма вызова [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600):**
+  **Форма вызова [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l10e(input_a)
@@ -195,11 +195,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_d4cf5f51443d88f1).
 
-- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606)
+- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039)
 
   log_2 е
 
-  **Форма вызова [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606):**
+  **Форма вызова [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l2e(input_a)
@@ -211,11 +211,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_02d37ba18de7d7bc).
 
-- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612)
+- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045)
 
   log_e 2
 
-  **Форма вызова [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612):**
+  **Форма вызова [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_le2(input_a)
@@ -227,11 +227,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_007bc709b0f5f8a4).
 
-- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480)
+- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893)
 
   а = ln(б)
 
-  **Форма вызова [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480):**
+  **Форма вызова [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
@@ -243,11 +243,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_3fbe6e72764f71ef).
 
-- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618)
+- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051)
 
   Пи
 
-  **Форма вызова [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618):**
+  **Форма вызова [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi(input_a)
@@ -259,11 +259,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_84bae14db7413476).
 
-- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624)
+- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057)
 
   Пи/2
 
-  **Форма вызова [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624):**
+  **Форма вызова [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi2(input_a)
@@ -275,11 +275,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_e8c0c280fa256be8).
 
-- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630)
+- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063)
 
   Пи/4
 
-  **Форма вызова [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630):**
+  **Форма вызова [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi4(input_a)
@@ -291,11 +291,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_375b1c9ba8112b5c).
 
-- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636)
+- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069)
 
   кврт(2)
 
-  **Форма вызова [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636):**
+  **Форма вызова [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_r2(input_a)
@@ -307,11 +307,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_8a841622c7c8fd55).
 
-- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487)
+- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900)
 
   а = sqrt(б);
 
-  **Форма вызова [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487):**
+  **Форма вызова [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
@@ -340,11 +340,11 @@
 | `val`, `d`, `is_neg`, `c` | Обычное число или байт для записи; `is_neg` задаёт знак нуля или бесконечности. В `unicode_to_utf8` аргумент `c` — код Unicode. |
 | `p`, `max_len`, `pp` | Начало UTF-8, доступное число байт и выходной адрес следующего символа в `unicode_from_utf8`. |
 
-- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L15427)
+- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L16217)
 
   вернуть показатель степени отдельно
 
-  **Форма вызова [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L15427):**
+  **Форма вызова [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L16217):**
 
   ```lm2
   number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -356,11 +356,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9f888009c89e55f5).
 
-- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L15560)
+- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16713)
 
   эта версия принимает prec = BF_PREC_INF и возвращает показатель системы счисления
 
-  **Форма вызова [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L15560):**
+  **Форма вызова [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L16713):**
 
   ```lm2
   number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -372,11 +372,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9b76c8a8c91e5e13).
 
-- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063)
+- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207)
 
   верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
 
-  **Форма вызова [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063):**
+  **Форма вызова [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207):**
 
   ```lm2
   number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -388,9 +388,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0572138ef2b679cb).
 
-- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426)
+- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749)
 
-  **Форма вызова [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426):**
+  **Форма вызова [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749):**
 
   ```lm2
   number\real\libbf\get_exp_bits(input_flags)
@@ -402,11 +402,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_c6f7119684b5d039).
 
-- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448)
+- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438)
 
   Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
 
-  **Форма вызова [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448):**
+  **Форма вызова [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438):**
 
   ```lm2
   number\real\libbf\get_exp_min(input_a)
@@ -418,9 +418,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_db382467ffe60684).
 
-- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044)
+- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156)
 
-  **Форма вызова [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044):**
+  **Форма вызова [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156):**
 
   ```lm2
   number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -432,9 +432,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_191ddf7f12270312).
 
-- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694)
+- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081)
 
-  **Форма вызова [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694):**
+  **Форма вызова [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081):**
 
   ```lm2
   number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -446,11 +446,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_89460ca5a3853585).
 
-- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016)
+- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128)
 
   по модулю 2^n вместо насыщения. NaN и возврат бесконечности 0
 
-  **Форма вызова [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016):**
+  **Форма вызова [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128):**
 
   ```lm2
   number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -462,11 +462,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b9755024318ed55b).
 
-- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872)
+- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
-  **Форма вызова [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872):**
+  **Форма вызова [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113):**
 
   ```lm2
   number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -478,11 +478,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_26de958ce1107171).
 
-- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939)
+- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
-  **Форма вызова [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939):**
+  **Форма вызова [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258):**
 
   ```lm2
   number\real\libbf\get_uint64(input_pres input_a)
@@ -494,11 +494,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b8dfab4e78b286c6).
 
-- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L14706)
+- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15921)
 
   для отладки
 
-  **Форма вызова [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L14706):**
+  **Форма вызова [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L15921):**
 
   ```lm2
   number\real\libbf\print_str(input_str input_a)
@@ -510,11 +510,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e0f2b0069ed0f28b).
 
-- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L15102)
+- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16386)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L15102):**
+  **Форма вызова [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L16386):**
 
   ```lm2
   number\real\libbf\set(input_r input_a)
@@ -526,9 +526,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_543d821aaf9341eb).
 
-- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650)
+- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861)
 
-  **Форма вызова [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650):**
+  **Форма вызова [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861):**
 
   ```lm2
   number\real\libbf\set_exp_bits(input_n)
@@ -540,9 +540,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0ea20f78ba9de14b).
 
-- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469)
+- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229)
 
-  **Форма вызова [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469):**
+  **Форма вызова [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229):**
 
   ```lm2
   number\real\libbf\set_float64(input_a input_d)
@@ -554,9 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0542aec3f2a72265).
 
-- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480)
+- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240)
 
-  **Форма вызова [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480):**
+  **Форма вызова [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240):**
 
   ```lm2
   number\real\libbf\set_inf(input_r input_is_neg)
@@ -568,9 +568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_81af920de0f98e69).
 
-- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136)
+- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368)
 
-  **Форма вызова [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136):**
+  **Форма вызова [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368):**
 
   ```lm2
   number\real\libbf\set_nan(input_r)
@@ -582,11 +582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_5dc00a71ef0d0230).
 
-- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L15026)
+- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16271)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L15026):**
+  **Форма вызова [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L16271):**
 
   ```lm2
   number\real\libbf\set_si(input_r input_a)
@@ -598,11 +598,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_ebccf2b4e5b03801).
 
-- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457)
+- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743)
 
   вернуть 0 или BF_ST_MEM_ERROR
 
-  **Форма вызова [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457):**
+  **Форма вызова [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743):**
 
   ```lm2
   number\real\libbf\set_ui(input_r input_a)
@@ -614,9 +614,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e05ec20c7410f2ac).
 
-- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486)
+- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246)
 
-  **Форма вызова [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486):**
+  **Форма вызова [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246):**
 
   ```lm2
   number\real\libbf\set_zero(input_r input_is_neg)
@@ -628,9 +628,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_efc90be011d59ffa).
 
-- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089)
+- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321)
 
-  **Форма вызова [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089):**
+  **Форма вызова [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321):**
 
   ```lm2
   number\real\libbf\dbuf_error(input_s)
@@ -642,9 +642,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_daeafcb0e886021c).
 
-- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097)
+- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329)
 
-  **Форма вызова [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097):**
+  **Форма вызова [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329):**
 
   ```lm2
   number\real\libbf\dbuf_free(input_s)
@@ -656,9 +656,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_24734d37f4d63c22).
 
-- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102)
+- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334)
 
-  **Форма вызова [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102):**
+  **Форма вызова [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334):**
 
   ```lm2
   number\real\libbf\dbuf_init(input_s)
@@ -670,9 +670,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b6e8d4bacefbee34).
 
-- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854)
+- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001)
 
-  **Форма вызова [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854):**
+  **Форма вызова [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001):**
 
   ```lm2
   number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -692,9 +692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_cc04122f1d3d5c9e).
 
-- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805)
+- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988)
 
-  **Форма вызова [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805):**
+  **Форма вызова [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988):**
 
   ```lm2
   number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -706,9 +706,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_db5f88b4de481195).
 
-- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817)
+- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042)
 
-  **Форма вызова [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817):**
+  **Форма вызова [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042):**
 
   ```lm2
   number\real\libbf\dbuf_put_u16(input_s input_val)
@@ -720,9 +720,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d587c69df2190991).
 
-- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829)
+- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054)
 
-  **Форма вызова [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829):**
+  **Форма вызова [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054):**
 
   ```lm2
   number\real\libbf\dbuf_put_u32(input_s input_val)
@@ -734,9 +734,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9d21cf271e0c05b3).
 
-- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841)
+- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066)
 
-  **Форма вызова [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841):**
+  **Форма вызова [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066):**
 
   ```lm2
   number\real\libbf\dbuf_putc(input_s input_c)
@@ -748,9 +748,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4db99230635cbedd).
 
-- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791)
+- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974)
 
-  **Форма вызова [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791):**
+  **Форма вызова [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974):**
 
   ```lm2
   number\real\libbf\dbuf_putstr(input_s input_str)
@@ -762,11 +762,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f5a681b15b72a573).
 
-- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867)
+- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014)
 
   вернуть < 0, если ошибка
 
-  **Форма вызова [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867):**
+  **Форма вызова [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014):**
 
   ```lm2
   number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -778,9 +778,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_ba894702a7d1b1cf).
 
-- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883)
+- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030)
 
-  **Форма вызова [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883):**
+  **Форма вызова [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030):**
 
   ```lm2
   number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -792,9 +792,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_089d2c3ccf35cb00).
 
-- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583)
+- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829)
 
-  **Форма вызова [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583):**
+  **Форма вызова [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829):**
 
   ```lm2
   number\real\libbf\get_u16(input_tab)
@@ -806,9 +806,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b2b9719a77e881b7).
 
-- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588)
+- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834)
 
-  **Форма вызова [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588):**
+  **Форма вызова [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834):**
 
   ```lm2
   number\real\libbf\get_u32(input_tab)
@@ -820,11 +820,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a1bf1a3f0c71b441).
 
-- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746)
+- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947)
 
   следующие function экспортируются только для тестирования.
 
-  **Форма вызова [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746):**
+  **Форма вызова [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947):**
 
   ```lm2
   number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -854,11 +854,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_7ddf466f5c2f9226).
 
-- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989)
+- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055)
 
   strcat и обрезать.
 
-  **Форма вызова [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989):**
+  **Форма вызова [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055):**
 
   ```lm2
   number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -870,9 +870,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4700be90f5073a78).
 
-- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001)
+- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067)
 
-  **Форма вызова [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001):**
+  **Форма вызова [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067):**
 
   ```lm2
   number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -884,9 +884,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4b70cc672378faa6).
 
-- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950)
+- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282)
 
-  **Форма вызова [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950):**
+  **Форма вызова [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282):**
 
   ```lm2
   number\real\libbf\put_u16(input_tab input_val)
@@ -898,9 +898,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_1de74354ee1a02fa).
 
-- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961)
+- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293)
 
-  **Форма вызова [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961):**
+  **Форма вызова [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293):**
 
   ```lm2
   number\real\libbf\put_u32(input_tab input_val)
@@ -912,9 +912,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f06e09c4c96a910f).
 
-- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L14732)
+- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15909)
 
-  **Форма вызова [`strstart`](../../docs/core_catalog/bindings/number.lm2#L14732):**
+  **Форма вызова [`strstart`](../../docs/core_catalog/bindings/number.lm2#L15909):**
 
   ```lm2
   number\real\libbf\strstart(input_str input_val input_ptr)
@@ -926,11 +926,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e4216f6ad082ba4b).
 
-- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761)
+- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962)
 
   верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
 
-  **Форма вызова [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761):**
+  **Форма вызова [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962):**
 
   ```lm2
   number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -942,11 +942,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d828f607eb066697).
 
-- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974)
+- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271)
 
   Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
 
-  **Форма вызова [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974):**
+  **Форма вызова [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271):**
 
   ```lm2
   number\real\libbf\unicode_to_utf8(input_buf input_c)
@@ -969,9 +969,9 @@
 | `prec`, `flags` | Точность десятичных вычислений — в десятичных цифрах; у `bfdec_to_f` результат двоичный и точность задаётся в битах. Для вывода `flags` выбирает формат, а `prec` — число значащих или дробных цифр. |
 | `is_neg` | Знак задаваемого нуля или бесконечности. |
 
-- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793)
+- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761)
 
-  **Форма вызова [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793):**
+  **Форма вызова [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761):**
 
   ```lm2
   number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -983,11 +983,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0a9fc8a04ca610a5).
 
-- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630)
+- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883)
 
   преобразовать двоичное число float в десятичное float.
 
-  **Форма вызова [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630):**
+  **Форма вызова [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883):**
 
   ```lm2
   number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -999,9 +999,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_8cde6e90baae9fd4).
 
-- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079)
+- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223)
 
-  **Форма вызова [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079):**
+  **Форма вызова [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223):**
 
   ```lm2
   number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -1013,11 +1013,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_5e8f3d6fcfbc7438).
 
-- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030)
+- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142)
 
   Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
 
-  **Форма вызова [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030):**
+  **Форма вызова [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142):**
 
   ```lm2
   number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -1029,11 +1029,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_bbefd6dc01cb1250).
 
-- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718)
+- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933)
 
   для отладки
 
-  **Форма вызова [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718):**
+  **Форма вызова [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933):**
 
   ```lm2
   number\real\libbf\bfdec_print_str(input_str input_a)
@@ -1045,9 +1045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d518c77c391450a3).
 
-- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642)
+- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895)
 
-  **Форма вызова [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642):**
+  **Форма вызова [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895):**
 
   ```lm2
   number\real\libbf\bfdec_set(input_r input_a)
@@ -1059,9 +1059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_3e68d59ab265b450).
 
-- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816)
+- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772)
 
-  **Форма вызова [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816):**
+  **Форма вызова [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772):**
 
   ```lm2
   number\real\libbf\bfdec_set_inf(input_r input_is_neg)
@@ -1073,9 +1073,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d223ca9914128778).
 
-- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166)
+- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398)
 
-  **Форма вызова [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166):**
+  **Форма вызова [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398):**
 
   ```lm2
   number\real\libbf\bfdec_set_nan(input_r)
@@ -1087,9 +1087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9dac58158323e931).
 
-- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572)
+- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802)
 
-  **Форма вызова [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572):**
+  **Форма вызова [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802):**
 
   ```lm2
   number\real\libbf\bfdec_set_si(input_r input_a)
@@ -1101,9 +1101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_7991ddc3b763cefa).
 
-- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805)
+- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040)
 
-  **Форма вызова [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805):**
+  **Форма вызова [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040):**
 
   ```lm2
   number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -1115,9 +1115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_cf16cf534f9875f5).
 
-- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822)
+- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778)
 
-  **Форма вызова [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822):**
+  **Форма вызова [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778):**
 
   ```lm2
   number\real\libbf\bfdec_set_zero(input_r input_is_neg)
@@ -1129,11 +1129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_84db3940ff82e735).
 
-- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406)
+- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690)
 
   преобразовать десятичное число float в двоичное float.
 
-  **Форма вызова [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406):**
+  **Форма вызова [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690):**
 
   ```lm2
   number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -1153,11 +1153,11 @@
 | `a`, `b` | Числа для сравнения или проверки свойства. |
 | `val`, `min_val`, `max_val`, `res` | Малое значение, границы интервала и отдельное место результата в соответствующих формах. |
 
-- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L14480)
+- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17451)
 
   Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
 
-  **Форма вызова [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L14480):**
+  **Форма вызова [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L17451):**
 
   ```lm2
   number\real\libbf\cmp(input_a input_b)
@@ -1169,9 +1169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_da0b7b16007e4fd2).
 
-- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486)
+- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457)
 
-  **Форма вызова [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486):**
+  **Форма вызова [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457):**
 
   ```lm2
   number\real\libbf\cmp_eq(input_a input_b)
@@ -1183,11 +1183,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_72d483ccc0f6925a).
 
-- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493)
+- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464)
 
   Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
 
-  **Форма вызова [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493):**
+  **Форма вызова [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464):**
 
   ```lm2
   number\real\libbf\cmp_full(input_a input_b)
@@ -1199,9 +1199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_6e56743d98b2dc2f).
 
-- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499)
+- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470)
 
-  **Форма вызова [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499):**
+  **Форма вызова [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470):**
 
   ```lm2
   number\real\libbf\cmp_le(input_a input_b)
@@ -1213,9 +1213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e0ed8d93d89cac66).
 
-- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505)
+- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476)
 
-  **Форма вызова [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505):**
+  **Форма вызова [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476):**
 
   ```lm2
   number\real\libbf\cmp_lt(input_a input_b)
@@ -1227,11 +1227,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_18388a5dd92e3c90).
 
-- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512)
+- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483)
 
   сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
 
-  **Форма вызова [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512):**
+  **Форма вызова [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483):**
 
   ```lm2
   number\real\libbf\cmpu(input_a input_b)
@@ -1243,9 +1243,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d932f4d8cc7c673e).
 
-- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457)
+- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418)
 
-  **Форма вызова [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457):**
+  **Форма вызова [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418):**
 
   ```lm2
   number\real\libbf\is_finite(input_a)
@@ -1257,9 +1257,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_858e9215d96658f9).
 
-- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462)
+- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423)
 
-  **Форма вызова [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462):**
+  **Форма вызова [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423):**
 
   ```lm2
   number\real\libbf\is_nan(input_a)
@@ -1271,9 +1271,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b7b6b7def5381422).
 
-- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467)
+- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428)
 
-  **Форма вызова [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467):**
+  **Форма вызова [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428):**
 
   ```lm2
   number\real\libbf\is_zero(input_a)
@@ -1285,11 +1285,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_68347bd44ec60f0b).
 
-- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437)
+- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895)
 
   возвратный этаж(кв.(а))
 
-  **Форма вызова [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437):**
+  **Форма вызова [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895):**
 
   ```lm2
   number\real\libbf\isqrt(input_a)
@@ -1301,9 +1301,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_345ed07460974413).
 
-- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L14600)
+- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17566)
 
-  **Форма вызова [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L14600):**
+  **Форма вызова [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L17566):**
 
   ```lm2
   number\real\libbf\max(input_a input_b)
@@ -1315,9 +1315,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_5f942455c6375ec8).
 
-- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L14606)
+- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17572)
 
-  **Форма вызова [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L14606):**
+  **Форма вызова [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L17572):**
 
   ```lm2
   number\real\libbf\min(input_a input_b)
@@ -1329,9 +1329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_ceea2093a7c26836).
 
-- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543)
+- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514)
 
-  **Форма вызова [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543):**
+  **Форма вызова [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514):**
 
   ```lm2
   number\real\libbf\bfdec_cmp(input_a input_b)
@@ -1343,9 +1343,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_68748a2e4fed1df8).
 
-- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549)
+- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520)
 
-  **Форма вызова [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549):**
+  **Форма вызова [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_eq(input_a input_b)
@@ -1357,9 +1357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_daef5b9c45617055).
 
-- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555)
+- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526)
 
-  **Форма вызова [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555):**
+  **Форма вызова [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_full(input_a input_b)
@@ -1371,9 +1371,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_c96fa220e2ed13c5).
 
-- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561)
+- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532)
 
-  **Форма вызова [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561):**
+  **Форма вызова [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_le(input_a input_b)
@@ -1385,9 +1385,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9ff606d07da55da3).
 
-- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567)
+- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538)
 
-  **Форма вызова [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567):**
+  **Форма вызова [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_lt(input_a input_b)
@@ -1399,9 +1399,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_7c021c27ea610efb).
 
-- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573)
+- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544)
 
-  **Форма вызова [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573):**
+  **Форма вызова [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544):**
 
   ```lm2
   number\real\libbf\bfdec_cmpu(input_a input_b)
@@ -1413,9 +1413,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0eee2c75869d4b56).
 
-- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522)
+- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493)
 
-  **Форма вызова [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522):**
+  **Форма вызова [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493):**
 
   ```lm2
   number\real\libbf\bfdec_is_finite(input_a)
@@ -1427,9 +1427,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_1c24b4caa6fbd56d).
 
-- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527)
+- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498)
 
-  **Форма вызова [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527):**
+  **Форма вызова [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498):**
 
   ```lm2
   number\real\libbf\bfdec_is_nan(input_a)
@@ -1441,9 +1441,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_99e98c85bda73cb1).
 
-- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532)
+- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503)
 
-  **Форма вызова [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532):**
+  **Форма вызова [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503):**
 
   ```lm2
   number\real\libbf\bfdec_is_zero(input_a)
@@ -1455,9 +1455,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_63cae543134b0467).
 
-- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663)
+- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874)
 
-  **Форма вызова [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663):**
+  **Форма вызова [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874):**
 
   ```lm2
   number\real\libbf\clamp_int(input_val input_min_val input_max_val)
@@ -1469,9 +1469,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_50ad8168b6ceb3ba).
 
-- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L14635)
+- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15846)
 
-  **Форма вызова [`max_int`](../../docs/core_catalog/bindings/number.lm2#L14635):**
+  **Форма вызова [`max_int`](../../docs/core_catalog/bindings/number.lm2#L15846):**
 
   ```lm2
   number\real\libbf\max_int(input_a input_b)
@@ -1483,9 +1483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e2197016912d4fff).
 
-- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L14641)
+- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15852)
 
-  **Форма вызова [`min_int`](../../docs/core_catalog/bindings/number.lm2#L14641):**
+  **Форма вызова [`min_int`](../../docs/core_catalog/bindings/number.lm2#L15852):**
 
   ```lm2
   number\real\libbf\min_int(input_a input_b)
@@ -1497,11 +1497,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_5b4d32ac5267f622).
 
-- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697)
+- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130)
 
   сравнивает
 
-  **Форма вызова [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697):**
+  **Форма вызова [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp(input_a input_b)
@@ -1513,11 +1513,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_48095c3c0ba9665c).
 
-- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553)
+- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553):**
+  **Форма вызова [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
@@ -1539,8 +1539,8 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: a
-        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
+        @number\real\libbf\const_bf_t: a
+        @number\real\libbf\const_bf_t: b
         return: int
         run:
             return: number\real\cmp(a b)
@@ -1560,7 +1560,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1574,8 +1574,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.mp_float: a
-        @c.mp_float: b
+        @number\real\libtomfloat\mp_float: a
+        @number\real\libtomfloat\mp_float: b
         return: int
         run:
             return: number\real\mpf_cmp(a b)
@@ -1595,7 +1595,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1615,9 +1615,9 @@ Examples:
 | `op1`, `op2`, `op1_size`, `op2_size`, `n`, `carry` | Для целых по машинным разрядам: входные массивы и длины в `limb_t`; `mp_add` читает по `n` разрядов и входной перенос `carry`. |
 | `res`, `result`, `tab`, `tabr`, `taba` | `res`/`result` получают сумму/произведение; `mp_add_ui` изменяет `tab`. `mp_recip` читает `n` разрядов `taba` и пишет `n+1` разрядов в `tabr`. |
 
-- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L15282)
+- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L16573)
 
-  **Форма вызова [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L15282):**
+  **Форма вызова [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L16573):**
 
   ```lm2
   number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -1629,9 +1629,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_40fbf3b4bdad0bea).
 
-- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L15362)
+- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16414)
 
-  **Форма вызова [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L15362):**
+  **Форма вызова [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L16414):**
 
   ```lm2
   number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -1643,9 +1643,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_11151dd089183532).
 
-- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L15291)
+- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16582)
 
-  **Форма вызова [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L15291):**
+  **Форма вызова [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L16582):**
 
   ```lm2
   number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -1657,11 +1657,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b8f10be2d77b158a).
 
-- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L15537)
+- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16373)
 
   деление и остаток.
 
-  **Форма вызова [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L15537):**
+  **Форма вызова [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L16373):**
 
   ```lm2
   number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1673,9 +1673,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_1035c68376448cbb).
 
-- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L15300)
+- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16591)
 
-  **Форма вызова [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L15300):**
+  **Форма вызова [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L16591):**
 
   ```lm2
   number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -1687,11 +1687,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b8b79c72bfa05c6e).
 
-- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444)
+- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730)
 
   умножьте 'r' на 2^e
 
-  **Форма вызова [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444):**
+  **Форма вызова [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730):**
 
   ```lm2
   number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -1703,11 +1703,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_30083e3c852a611f).
 
-- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779)
+- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311)
 
   вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
 
-  **Форма вызова [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779):**
+  **Форма вызова [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311):**
 
   ```lm2
   number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -1719,11 +1719,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_20ae7197e6d55e04).
 
-- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153)
+- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524)
 
   вычислить и округлить T * radix^expn.
 
-  **Форма вызова [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153):**
+  **Форма вызова [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524):**
 
   ```lm2
   number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -1735,9 +1735,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f8d9dbe3a5deb830).
 
-- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371)
+- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423)
 
-  **Форма вызова [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371):**
+  **Форма вызова [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423):**
 
   ```lm2
   number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -1749,9 +1749,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_1c0a505e70244aa1).
 
-- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389)
+- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673)
 
-  **Форма вызова [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389):**
+  **Форма вызова [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673):**
 
   ```lm2
   number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -1763,9 +1763,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_692e7d836ebc10c9).
 
-- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L16131)
+- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17363)
 
-  **Форма вызова [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L16131):**
+  **Форма вызова [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L17363):**
 
   ```lm2
   number\real\libbf\neg(input_r)
@@ -1777,9 +1777,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_3757aac35f030522).
 
-- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L15132)
+- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16655)
 
-  **Форма вызова [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L15132):**
+  **Форма вызова [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L16655):**
 
   ```lm2
   number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1791,9 +1791,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_2f8afe2a7c6198aa).
 
-- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L15926)
+- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17245)
 
-  **Форма вызова [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L15926):**
+  **Форма вызова [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L17245):**
 
   ```lm2
   number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1805,9 +1805,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_8a660ec350654cc7).
 
-- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L15309)
+- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16600)
 
-  **Форма вызова [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L15309):**
+  **Форма вызова [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L16600):**
 
   ```lm2
   number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -1819,9 +1819,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a57b85c5788a183e).
 
-- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904)
+- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188)
 
-  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904):**
+  **Форма вызова [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188):**
 
   ```lm2
   number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -1833,9 +1833,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_8312182933c41b88).
 
-- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886)
+- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170)
 
-  **Форма вызова [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886):**
+  **Форма вызова [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170):**
 
   ```lm2
   number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -1847,11 +1847,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f6eec8629a9d1111).
 
-- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983)
+- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166)
 
   XXX: измените API, чтобы можно было распределить результат.
 
-  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983):**
+  **Форма вызова [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166):**
 
   ```lm2
   number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -1863,11 +1863,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_cdfa10d0667a4a68).
 
-- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962)
+- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145)
 
   вычислите r=B^(2*n)/a, например a*r < B^(2*n) < a*r + 2 с n >= 1. 'a' has n конечностей с a[n-1] >= B/2 и 'r' имеет n+1 ветвей с r[n] = 1.
 
-  **Форма вызова [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962):**
+  **Форма вызова [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145):**
 
   ```lm2
   number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -1879,11 +1879,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e648f88c0ca0576a).
 
-- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669)
+- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102)
 
   operator знаков
 
-  **Форма вызова [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669):**
+  **Форма вызова [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102):**
 
   ```lm2
   number\real\libtomfloat\mpf_abs(input_a input_b)
@@ -1895,11 +1895,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_87cafad4034d4a0a).
 
-- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813)
+- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246)
 
   в = а + б
 
-  **Форма вызова [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813):**
+  **Форма вызова [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246):**
 
   ```lm2
   number\real\libtomfloat\mpf_add(input_a input_b input_c)
@@ -1911,11 +1911,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_ffcea5ccf6129986).
 
-- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514)
+- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942)
 
   в = а + б
 
-  **Форма вызова [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514):**
+  **Форма вызова [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942):**
 
   ```lm2
   number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
@@ -1927,11 +1927,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_f44fa6912feb2c9e).
 
-- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821)
+- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254)
 
   с = а/б
 
-  **Форма вызова [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821):**
+  **Форма вызова [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254):**
 
   ```lm2
   number\real\libtomfloat\mpf_div(input_a input_b input_c)
@@ -1943,11 +1943,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_03ccb17d61954630).
 
-- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711)
+- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144)
 
   б = а/2
 
-  **Форма вызова [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711):**
+  **Форма вызова [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_2(input_a input_b)
@@ -1959,11 +1959,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_0aa63fe908b6a181).
 
-- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522)
+- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950)
 
   с = а/б
 
-  **Форма вызова [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522):**
+  **Форма вызова [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
@@ -1975,11 +1975,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_2744afd3163b7aa4).
 
-- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732)
+- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165)
 
   б = 1/а
 
-  **Форма вызова [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732):**
+  **Форма вызова [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165):**
 
   ```lm2
   number\real\libtomfloat\mpf_inv(input_a input_b)
@@ -1991,11 +1991,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_19dc811c7ef17da6).
 
-- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829)
+- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262)
 
   в = а * б
 
-  **Форма вызова [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829):**
+  **Форма вызова [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul(input_a input_b input_c)
@@ -2007,11 +2007,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_2186c8ebda070eb5).
 
-- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753)
+- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186)
 
   базовая математика
 
-  **Форма вызова [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753):**
+  **Форма вызова [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_2(input_a input_b)
@@ -2023,11 +2023,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_e6f12c286aebde9a).
 
-- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530)
+- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958)
 
   в = а * б
 
-  **Форма вызова [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530):**
+  **Форма вызова [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
@@ -2039,11 +2039,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_e6c67d24cd0d5706).
 
-- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760)
+- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193)
 
   отрицание
 
-  **Форма вызова [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760):**
+  **Форма вызова [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193):**
 
   ```lm2
   number\real\libtomfloat\mpf_neg(input_a input_b)
@@ -2055,11 +2055,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_9df98605170586f7).
 
-- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774)
+- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207)
 
   б = а^2
 
-  **Форма вызова [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774):**
+  **Форма вызова [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqr(input_a input_b)
@@ -2071,11 +2071,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_f6f51896f924bded).
 
-- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845)
+- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278)
 
   в = а - б
 
-  **Форма вызова [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845):**
+  **Форма вызова [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub(input_a input_b input_c)
@@ -2087,11 +2087,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_12cbe832d8704371).
 
-- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538)
+- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
 
   в = а - б
 
-  **Форма вызова [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538):**
+  **Форма вызова [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
@@ -2113,9 +2113,9 @@ Examples:
 | `prec` | Точность результата в десятичных цифрах. |
 | `flags`, `rnd_mode` | Режим округления и ограничения представления результата. |
 
-- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701)
+- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981)
 
-  **Форма вызова [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701):**
+  **Форма вызова [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981):**
 
   ```lm2
   number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -2127,9 +2127,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_b935cc3e8bb22c57).
 
-- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766)
+- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923)
 
-  **Форма вызова [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766):**
+  **Форма вызова [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923):**
 
   ```lm2
   number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2141,9 +2141,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4f2f6e001edf7d6d).
 
-- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710)
+- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990)
 
-  **Форма вызова [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710):**
+  **Форма вызова [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990):**
 
   ```lm2
   number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -2155,11 +2155,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_6dd19e96cf628012).
 
-- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857)
+- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866)
 
   деление и остаток.
 
-  **Форма вызова [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857):**
+  **Форма вызова [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866):**
 
   ```lm2
   number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2171,9 +2171,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_edd2de0aa5e8c2c8).
 
-- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719)
+- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999)
 
-  **Форма вызова [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719):**
+  **Форма вызова [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999):**
 
   ```lm2
   number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -2185,9 +2185,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f0bdfa54c8acb96c).
 
-- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775)
+- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932)
 
-  **Форма вызова [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775):**
+  **Форма вызова [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932):**
 
   ```lm2
   number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -2199,9 +2199,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_8d9f06075530acf5).
 
-- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161)
+- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393)
 
-  **Форма вызова [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161):**
+  **Форма вызова [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393):**
 
   ```lm2
   number\real\libbf\bfdec_neg(input_r)
@@ -2213,9 +2213,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_ec0d3338f87c168e).
 
-- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748)
+- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028)
 
-  **Форма вызова [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748):**
+  **Форма вызова [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028):**
 
   ```lm2
   number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2227,9 +2227,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_5db9bb540f23fe41).
 
-- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728)
+- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008)
 
-  **Форма вызова [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728):**
+  **Форма вызова [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008):**
 
   ```lm2
   number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -2249,11 +2249,11 @@ Examples:
 | `a`, `b` | Входные целочисленные значения. `clz32`/`clz64` и `ctz32`/`ctz64` принимают машинное слово `a`. |
 | `r` | Результат побитовой операции над `a` и `b`. |
 
-- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176)
+- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176):**
+  **Форма вызова [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547):**
 
   ```lm2
   number\real\libbf\logic_or(input_r input_a input_b)
@@ -2265,11 +2265,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_bb593c1ff96d9cfd).
 
-- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168)
+- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168):**
+  **Форма вызова [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539):**
 
   ```lm2
   number\real\libbf\logic_and(input_r input_a input_b)
@@ -2281,11 +2281,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_6cba8d131c3a6d77).
 
-- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184)
+- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555)
 
   'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184):**
+  **Форма вызова [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555):**
 
   ```lm2
   number\real\libbf\logic_xor(input_r input_a input_b)
@@ -2297,11 +2297,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a4d27fb2ccb12955).
 
-- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L16187)
+- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17583)
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова [`clz32`](../../docs/core_catalog/bindings/number.lm2#L16187):**
+  **Форма вызова [`clz32`](../../docs/core_catalog/bindings/number.lm2#L17583):**
 
   ```lm2
   number\real\libbf\clz32(input_a)
@@ -2313,11 +2313,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a78e57fb2a55e230).
 
-- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L14617)
+- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17600)
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова [`clz64`](../../docs/core_catalog/bindings/number.lm2#L14617):**
+  **Форма вызова [`clz64`](../../docs/core_catalog/bindings/number.lm2#L17600):**
 
   ```lm2
   number\real\libbf\clz64(input_a)
@@ -2329,11 +2329,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_94c0b73bb37c7b47).
 
-- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193)
+- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589)
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193):**
+  **Форма вызова [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589):**
 
   ```lm2
   number\real\libbf\ctz32(input_a)
@@ -2345,11 +2345,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_aa932435fa2a5e51).
 
-- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623)
+- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606)
 
   предупреждение: не определено, если a = 0
 
-  **Форма вызова [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623):**
+  **Форма вызова [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606):**
 
   ```lm2
   number\real\libbf\ctz64(input_a)
@@ -2371,11 +2371,11 @@ Examples:
 | `flags`, `rnd_mode` | Режим округления и границы представления результата. |
 | `k` | В `bf_can_round` задаёт известную границу ошибки приближения: `\|точное − a\| ≤ 2^(EXP(a)−k)`. |
 
-- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L14680)
+- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17098)
 
   XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
-  **Форма вызова [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L14680):**
+  **Форма вызова [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L17098):**
 
   ```lm2
   number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -2387,11 +2387,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_1f94194f44ff425d).
 
-- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075)
+- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320)
 
   'r' должно быть конечным числом.
 
-  **Форма вызова [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075):**
+  **Форма вызова [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320):**
 
   ```lm2
   number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -2403,11 +2403,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_af2ec6c129d47d06).
 
-- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L15498)
+- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16258)
 
   округление до integer с бесконечной точностью
 
-  **Форма вызова [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L15498):**
+  **Форма вызова [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L16258):**
 
   ```lm2
   number\real\libbf\rint(input_r input_rnd_mode)
@@ -2419,11 +2419,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_75fbac45f1fa7937).
 
-- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L15089)
+- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16334)
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L15089):**
+  **Форма вызова [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L16334):**
 
   ```lm2
   number\real\libbf\round(input_r input_prec input_flags)
@@ -2435,11 +2435,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_91408160fff3fef6).
 
-- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599)
+- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829)
 
   'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599):**
+  **Форма вызова [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829):**
 
   ```lm2
   number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -2451,11 +2451,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_2b573dc88d5868fd).
 
-- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834)
+- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790)
 
   преобразовать в integer (бесконечная точность)
 
-  **Форма вызова [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834):**
+  **Форма вызова [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790):**
 
   ```lm2
   number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -2467,11 +2467,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a50ce035e8b8625f).
 
-- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613)
+- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843)
 
   Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
-  **Форма вызова [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613):**
+  **Форма вызова [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843):**
 
   ```lm2
   number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -2483,11 +2483,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4e67051435674471).
 
-- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648)
+- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081)
 
   сопровождающие/разное
 
-  **Форма вызова [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648):**
+  **Форма вызова [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize(input_a)
@@ -2499,11 +2499,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_84d532432567cdf5).
 
-- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468)
+- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468):**
+  **Форма вызова [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
@@ -2524,9 +2524,9 @@ Examples:
 | `r`, `b` | Результат: `r` в libbf, `b` в LibTomFloat. |
 | `prec`, `flags` | Точность libbf в битах, режим округления и ограничения представления. |
 
-- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L15200)
+- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L16439)
 
-  **Форма вызова [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L15200):**
+  **Форма вызова [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L16439):**
 
   ```lm2
   number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -2538,9 +2538,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_d2d973366e726240).
 
-- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L15208)
+- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16447)
 
-  **Форма вызова [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L15208):**
+  **Форма вызова [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L16447):**
 
   ```lm2
   number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -2552,9 +2552,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4f5d4530d6164277).
 
-- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L15216)
+- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16455)
 
-  **Форма вызова [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L15216):**
+  **Форма вызова [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L16455):**
 
   ```lm2
   number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -2566,9 +2566,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_222a546fd2c86a66).
 
-- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L15344)
+- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16635)
 
-  **Форма вызова [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L15344):**
+  **Форма вызова [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L16635):**
 
   ```lm2
   number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -2580,9 +2580,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_c922f0bed533db98).
 
-- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L15224)
+- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16463)
 
-  **Форма вызова [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L15224):**
+  **Форма вызова [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L16463):**
 
   ```lm2
   number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -2594,9 +2594,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_2c50a2d45866896e).
 
-- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L15248)
+- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16487)
 
-  **Форма вызова [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L15248):**
+  **Форма вызова [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L16487):**
 
   ```lm2
   number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -2608,9 +2608,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9bb0678881715dc8).
 
-- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L15264)
+- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16503)
 
-  **Форма вызова [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L15264):**
+  **Форма вызова [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L16503):**
 
   ```lm2
   number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -2622,11 +2622,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_09b1affb58faf55d).
 
-- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676)
+- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109)
 
   б = акос(а)
 
-  **Форма вызова [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676):**
+  **Форма вызова [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109):**
 
   ```lm2
   number\real\libtomfloat\mpf_acos(input_a input_b)
@@ -2638,11 +2638,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_688b08b1817f98c5).
 
-- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683)
+- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116)
 
   б = асин(а)
 
-  **Форма вызова [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683):**
+  **Форма вызова [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116):**
 
   ```lm2
   number\real\libtomfloat\mpf_asin(input_a input_b)
@@ -2654,11 +2654,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_e70f465842658115).
 
-- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690)
+- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123)
 
   б = атан(а)
 
-  **Форма вызова [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690):**
+  **Форма вызова [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123):**
 
   ```lm2
   number\real\libtomfloat\mpf_atan(input_a input_b)
@@ -2670,11 +2670,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_fc987d7507330bc2).
 
-- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704)
+- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137)
 
   Триг
 
-  **Форма вызова [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704):**
+  **Форма вызова [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137):**
 
   ```lm2
   number\real\libtomfloat\mpf_cos(input_a input_b)
@@ -2686,11 +2686,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_d5aa6643b3cc0f87).
 
-- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767)
+- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200)
 
   б = грех(а)
 
-  **Форма вызова [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767):**
+  **Форма вызова [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200):**
 
   ```lm2
   number\real\libtomfloat\mpf_sin(input_a input_b)
@@ -2702,11 +2702,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_466d7935555a7392).
 
-- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788)
+- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221)
 
   б = загар(а)
 
-  **Форма вызова [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788):**
+  **Форма вызова [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221):**
 
   ```lm2
   number\real\libtomfloat\mpf_tan(input_a input_b)
@@ -2728,9 +2728,9 @@ Examples:
 | `prec`, `flags` | Точность результата: биты для `bf_*`, десятичные цифры для `bfdec_*`; `flags` задаёт округление и границы представления. |
 | `tabs`, `taba`, `n` | В `mp_sqrtrem` массив `taba` содержит 2n машинных разрядов входа; `tabs` получает n разрядов корня, а младшие разряды `taba` — остаток. |
 
-- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L15232)
+- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L16471)
 
-  **Форма вызова [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L15232):**
+  **Форма вызова [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L16471):**
 
   ```lm2
   number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -2742,9 +2742,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_9bf952830b155e9c).
 
-- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L15240)
+- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16479)
 
-  **Форма вызова [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L15240):**
+  **Форма вызова [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L16479):**
 
   ```lm2
   number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -2756,11 +2756,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4d061f477eb79022).
 
-- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L15327)
+- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16618)
 
   prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
 
-  **Форма вызова [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L15327):**
+  **Форма вызова [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L16618):**
 
   ```lm2
   number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -2772,9 +2772,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0182f6ab12e9f336).
 
-- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256)
+- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495)
 
-  **Форма вызова [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256):**
+  **Форма вызова [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495):**
 
   ```lm2
   number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -2786,11 +2786,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_44c211ab62339d27).
 
-- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514)
+- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350)
 
   Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
 
-  **Форма вызова [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514):**
+  **Форма вызова [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350):**
 
   ```lm2
   number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -2802,11 +2802,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_959def0550091688).
 
-- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667)
+- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947)
 
   степень до integer с бесконечной точностью
 
-  **Форма вызова [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667):**
+  **Форма вызова [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947):**
 
   ```lm2
   number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -2818,9 +2818,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_e451b242b811ff66).
 
-- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683)
+- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963)
 
-  **Форма вызова [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683):**
+  **Форма вызова [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963):**
 
   ```lm2
   number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -2832,11 +2832,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a9964ff9e4118428).
 
-- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000)
+- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183)
 
   Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
-  **Форма вызова [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000):**
+  **Форма вызова [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183):**
 
   ```lm2
   number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -2848,11 +2848,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_f9f1ec93d6bc034e).
 
-- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718)
+- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151)
 
   Алгебра
 
-  **Форма вызова [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718):**
+  **Форма вызова [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151):**
 
   ```lm2
   number\real\libtomfloat\mpf_exp(input_a input_b)
@@ -2864,11 +2864,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_8cd3d17e7e95bc52).
 
-- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739)
+- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172)
 
   б = 1/кв.(а)
 
-  **Форма вызова [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739):**
+  **Форма вызова [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172):**
 
   ```lm2
   number\real\libtomfloat\mpf_invsqrt(input_a input_b)
@@ -2880,11 +2880,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_afce5d2174c7764a).
 
-- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746)
+- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179)
 
   б = ln а
 
-  **Форма вызова [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746):**
+  **Форма вызова [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179):**
 
   ```lm2
   number\real\libtomfloat\mpf_ln(input_a input_b)
@@ -2896,11 +2896,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_69c7250e3bd01b34).
 
-- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837)
+- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270)
 
   с = а^б
 
-  **Форма вызова [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837):**
+  **Форма вызова [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270):**
 
   ```lm2
   number\real\libtomfloat\mpf_pow(input_a input_b input_c)
@@ -2912,11 +2912,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_b586c0bbce1f11e6).
 
-- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781)
+- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214)
 
   б = кврт(а)
 
-  **Форма вызова [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781):**
+  **Форма вызова [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqrt(input_a input_b)
@@ -2938,11 +2938,11 @@ Examples:
 | `radix`, `len`, `size`, `ptr` | В LibTomFloat `radix` — число битов мантиссы; `len`/`size` и `ptr` относятся к управлению памятью. |
 | `realloc_func`, `realloc_opaque` | Функция перераспределения памяти контекста и её пользовательские данные. |
 
-- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112)
+- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344)
 
   свободная memory, выделенная для данных cache bf
 
-  **Форма вызова [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112):**
+  **Форма вызова [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344):**
 
   ```lm2
   number\real\libbf\clear_cache(input_s)
@@ -2954,9 +2954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_47bbd9dc90a56774).
 
-- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L16117)
+- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17349)
 
-  **Форма вызова [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L16117):**
+  **Форма вызова [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L17349):**
 
   ```lm2
   number\real\libbf\context_end(input_s)
@@ -2968,9 +2968,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_4ed51b1f7bfdc6a8).
 
-- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L14921)
+- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16104)
 
-  **Форма вызова [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L14921):**
+  **Форма вызова [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L16104):**
 
   ```lm2
   number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -2982,9 +2982,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_6ff60e60e0353b1c).
 
-- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L16126)
+- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17358)
 
-  **Форма вызова [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L16126):**
+  **Форма вызова [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L17358):**
 
   ```lm2
   number\real\libbf\delete(input_r)
@@ -2996,9 +2996,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_487d280ed8a51e14).
 
-- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L14894)
+- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16077)
 
-  **Форма вызова [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L14894):**
+  **Форма вызова [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L16077):**
 
   ```lm2
   number\real\libbf\free(input_s input_ptr)
@@ -3010,9 +3010,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a915f313b72729a0).
 
-- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L14932)
+- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16115)
 
-  **Форма вызова [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L14932):**
+  **Форма вызова [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L16115):**
 
   ```lm2
   number\real\libbf\init(input_s input_r)
@@ -3024,11 +3024,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_7f930b09ea096b4e).
 
-- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L15013)
+- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16196)
 
   'size' должно быть != 0
 
-  **Форма вызова [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L15013):**
+  **Форма вызова [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L16196):**
 
   ```lm2
   number\real\libbf\malloc(input_s input_size)
@@ -3040,9 +3040,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_a9cb5a4804cd5372).
 
-- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112)
+- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396)
 
-  **Форма вызова [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112):**
+  **Форма вызова [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396):**
 
   ```lm2
   number\real\libbf\memcpy(input_r input_a)
@@ -3054,11 +3054,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_016aac46c700d1ac).
 
-- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L16147)
+- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17379)
 
   эквивалент bf_set(r, a); bf_delete(а)
 
-  **Форма вызова [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L16147):**
+  **Форма вызова [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L17379):**
 
   ```lm2
   number\real\libbf\move(input_r input_a)
@@ -3070,9 +3070,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_adc5f17dcd68908d).
 
-- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L14908)
+- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16091)
 
-  **Форма вызова [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14908):**
+  **Форма вызова [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16091):**
 
   ```lm2
   number\real\libbf\realloc(input_s input_ptr input_size)
@@ -3084,11 +3084,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_de97c4bb9a40f8dc).
 
-- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L15039)
+- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16284)
 
   верните 0, если OK, -1 если ошибка распределения
 
-  **Форма вызова [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L15039):**
+  **Форма вызова [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L16284):**
 
   ```lm2
   number\real\libbf\resize(input_r input_len)
@@ -3100,9 +3100,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_0817dbcfc406c738).
 
-- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156)
+- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388)
 
-  **Форма вызова [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156):**
+  **Форма вызова [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388):**
 
   ```lm2
   number\real\libbf\bfdec_delete(input_r)
@@ -3114,11 +3114,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_cf1e4849947b38bf).
 
-- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944)
+- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127)
 
   десятичная с плавающей запятой
 
-  **Форма вызова [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944):**
+  **Форма вызова [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127):**
 
   ```lm2
   number\real\libbf\bfdec_init(input_s input_r)
@@ -3130,9 +3130,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_260405adae2be8c3).
 
-- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652)
+- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905)
 
-  **Форма вызова [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652):**
+  **Форма вызова [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905):**
 
   ```lm2
   number\real\libbf\bfdec_memcpy(input_r input_a)
@@ -3144,9 +3144,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_cc9862ef86beeb78).
 
-- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176)
+- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408)
 
-  **Форма вызова [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176):**
+  **Форма вызова [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408):**
 
   ```lm2
   number\real\libbf\bfdec_move(input_r input_a)
@@ -3158,9 +3158,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_479c50cc8742a857).
 
-- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584)
+- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814)
 
-  **Форма вызова [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584):**
+  **Форма вызова [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814):**
 
   ```lm2
   number\real\libbf\bfdec_resize(input_r input_len)
@@ -3172,11 +3172,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libbf.ru.md#method-capi_420dd0ba183f77a4).
 
-- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657)
+- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657):**
+  **Форма вызова [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090):**
 
   ```lm2
   number\real\libtomfloat\mpf_clear(input_a)
@@ -3196,11 +3196,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_2f1b4a09677d8ef8).
 
-- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857)
+- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857):**
+  **Форма вызова [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290):**
 
   ```lm2
   number\real\libtomfloat\mpf_copy(input_src input_dest)
@@ -3212,11 +3212,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_2f421e9a36dd92d9).
 
-- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799)
+- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799):**
+  **Форма вызова [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232):**
 
   ```lm2
   number\real\libtomfloat\mpf_exch(input_a input_b)
@@ -3228,11 +3228,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_8c46b35b56ad2f9b).
 
-- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461)
+- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874)
 
   инициализаторы
 
-  **Форма вызова [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461):**
+  **Форма вызова [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874):**
 
   ```lm2
   number\real\libtomfloat\mpf_init(input_a input_radix)
@@ -3244,11 +3244,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_8e03711a1c8704c5).
 
-- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725)
+- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725):**
+  **Форма вызова [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158):**
 
   ```lm2
   number\real\libtomfloat\mpf_init_copy(input_a input_b)
@@ -3268,11 +3268,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.ru.md#method-capi_b27014a0c9682c7b).
 
-- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642)
+- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075)
 
   LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
-  **Форма вызова [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642):**
+  **Форма вызова [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075):**
 
   ```lm2
   number\real\libtomfloat\mpf_iterations(input_a)

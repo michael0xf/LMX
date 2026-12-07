@@ -10,13 +10,13 @@ Group: `image`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67935) | Image loading and processing, fonts, geometry and utility containers. |
-| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1977) | PNG processing and DEFLATE decompression. |
-| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L60178) | Decode and encode PNG data with explicit contexts and checked output sizes. |
-| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63513) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
-| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L65346) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
-| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L61013) | WebP encoding and decoding, color conversion and animation containers. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L66063) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L77065) | Image loading and processing, fonts, geometry and utility containers. |
+| cute_png | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_png.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2337) | PNG processing and DEFLATE decompression. |
+| libspng | [Help](../../docs/core_catalog/bindings/graphics_libspng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L67588) | Decode and encode PNG data with explicit contexts and checked output sizes. |
+| LodePNG | [Help](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L71783) | LodePNG handles PNG compression, decompression and explicit input/output color modes. |
+| QOI | [Help](../../docs/core_catalog/bindings/graphics_qoi.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L73826) | Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer. |
+| libwebp | [Help](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L68633) | WebP encoding and decoding, color conversion and animation containers. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L74883) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-encoding"></a>
 ## Encoding and writing
@@ -41,11 +41,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `preset`, `quality`, `level` | Preset, WebP quality from 0 to 100 and lossless preset level from 0 to 9. |
 | `arg1`, `arg2`, `arg3`, `arg4` | WebPConfigInitInternal: config, preset, quality, ABI version. In WebPAnimEncoderOptionsInitInternal/WebPPictureInitInternal, arg1 is the description to initialize and arg2 is the ABI version. |
 
-- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986)
+- [`image\WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71170)
 
   Should always be called, to initialize a fresh WebPAnimEncoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimEncoderOptionsInit() must have succeeded before using the 'enc_options' object.
 
-  **Call shape [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L62986):**
+  **Call shape [`WebPAnimEncoderOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L71170):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
@@ -57,11 +57,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_1f31a2390d092af0).
 
-- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299)
+- [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69942)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62299):**
+  **Call shape [`WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L69942):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
@@ -73,11 +73,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a11af4e57cb8981c).
 
-- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026)
+- [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L71210)
 
   Should always be called, to initialize a fresh WebPConfig structure before modification. Returns false in case of version mismatch. WebPConfigInit() must have succeeded before using the 'config' object. Note that the default values are lossless=0 and quality=75.
 
-  **Call shape [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L63026):**
+  **Call shape [`WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L71210):**
 
   ```lm2
   image\libwebp\WebPConfigInit(input_config)
@@ -89,11 +89,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bcedf8aa6239e448).
 
-- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407)
+- [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70056)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62407):**
+  **Call shape [`WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70056):**
 
   ```lm2
   image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -105,11 +105,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_6ff3241037a0669c).
 
-- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423)
+- [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L70072)
 
   Activate the lossless compression mode with the desired efficiency level between 0 (fastest, lowest compression) and 9 (slower, best compression). A good default level is '6', providing a fair tradeoff between compression speed and final compressed size. This function will overwrite several fields from config: 'method', 'quality' and 'lossless'. Returns false in case of parameter error.
 
-  **Call shape [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L62423):**
+  **Call shape [`WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L70072):**
 
   ```lm2
   image\libwebp\WebPConfigLosslessPreset(input_config input_level)
@@ -121,11 +121,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_282e1e9e6eda26bd).
 
-- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390)
+- [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L70039)
 
   This function will initialize the configuration according to a predefined set of parameters (referred to by 'preset') and a given quality factor. This function can be called as a replacement to WebPConfigInit(). Will return false in case of error.
 
-  **Call shape [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L62390):**
+  **Call shape [`WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L70039):**
 
   ```lm2
   image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
@@ -137,11 +137,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3645636bbc685ea3).
 
-- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153)
+- [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L71337)
 
   The following must be called first before any use.
 
-  **Call shape [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L63153):**
+  **Call shape [`WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L71337):**
 
   ```lm2
   image\libwebp\WebPMemoryWriterInit(input_writer)
@@ -153,11 +153,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d1f8d903f7ae051a).
 
-- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186)
+- [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L71370)
 
   ------------------------------------------------------------------------------ WebPPicture utils
 
-  **Call shape [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L63186):**
+  **Call shape [`WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L71370):**
 
   ```lm2
   image\libwebp\WebPPictureAlloc(input_picture)
@@ -169,11 +169,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c6293a0054d472f3).
 
-- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673)
+- [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L70964)
 
   Copy the pixels of *src into *dst, using WebPPictureAlloc. Upon return, *dst will fully own the copied pixels (this is not a view). The 'dst' picture need not be initialized as its content is overwritten. Returns false in case of memory allocation error.
 
-  **Call shape [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L61673):**
+  **Call shape [`WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L70964):**
 
   ```lm2
   image\libwebp\WebPPictureCopy(input_src input_dst)
@@ -185,11 +185,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b0af5fbd0891501e).
 
-- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800)
+- [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L70441)
 
   self-crops a picture to the rectangle defined by top/left/width/height. Returns false in case of memory allocation error, or if the rectangle is outside of the source picture. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values.
 
-  **Call shape [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L62800):**
+  **Call shape [`WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L70441):**
 
   ```lm2
   image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
@@ -201,11 +201,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_554798a652cb77cd).
 
-- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665)
+- [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L70319)
 
   Variants of the above, but taking BGR(A|X) input.
 
-  **Call shape [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L62665):**
+  **Call shape [`WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L70319):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
@@ -217,9 +217,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9b6600820a66fa70).
 
-- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678)
+- [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L70332)
 
-  **Call shape [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L62678):**
+  **Call shape [`WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L70332):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
@@ -231,9 +231,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3fabaaadcf2b9009).
 
-- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691)
+- [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L70345)
 
-  **Call shape [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L62691):**
+  **Call shape [`WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L70345):**
 
   ```lm2
   image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
@@ -245,11 +245,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0b4ffb27024b6476).
 
-- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706)
+- [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L70360)
 
   Colorspace conversion function to import RGB samples. Previous buffer will be free'd, if any. *rgb buffer should have a size of at least height * rgb_stride. Returns false in case of memory error.
 
-  **Call shape [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L62706):**
+  **Call shape [`WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L70360):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
@@ -261,11 +261,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ef4ae24ae06a305d).
 
-- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720)
+- [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L70374)
 
   Same, but for RGBA buffer.
 
-  **Call shape [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L62720):**
+  **Call shape [`WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L70374):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
@@ -277,11 +277,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_46fff7a4c70ddf21).
 
-- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735)
+- [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L70389)
 
   Same, but for RGBA buffer. Imports the RGB direct from the 32-bit format input buffer ignoring the alpha channel. Avoids needing to copy the data to a temporary 24-bit RGB buffer to import the RGB only.
 
-  **Call shape [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L62735):**
+  **Call shape [`WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L70389):**
 
   ```lm2
   image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
@@ -293,11 +293,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a920d631d26adc6b).
 
-- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176)
+- [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L71360)
 
   Should always be called, to initialize the structure. Returns false in case of version mismatch. WebPPictureInit() must have succeeded before using the 'picture' object. Note that, by default, use_argb is false and colorspace is WEBP_YUV420.
 
-  **Call shape [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L63176):**
+  **Call shape [`WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L71360):**
 
   ```lm2
   image\libwebp\WebPPictureInit(input_picture)
@@ -309,11 +309,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_363ed8a9161e8e96).
 
-- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761)
+- [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70402)
 
   Internal, version-checked, entry point
 
-  **Call shape [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L62761):**
+  **Call shape [`WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L70402):**
 
   ```lm2
   image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
@@ -325,11 +325,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e5338d740ac471af).
 
-- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778)
+- [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L70419)
 
   Rescale a picture to new dimension width x height. If either 'width' or 'height' (but not both) is 0 the corresponding dimension will be calculated preserving the aspect ratio. No gamma correction is applied. Returns false in case of error (invalid parameter or insufficient memory).
 
-  **Call shape [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L62778):**
+  **Call shape [`WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L70419):**
 
   ```lm2
   image\libwebp\WebPPictureRescale(input_picture input_width input_height)
@@ -341,11 +341,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_26c23d0e50a69b94).
 
-- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658)
+- [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949)
 
   Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost). Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
 
-  **Call shape [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L61658):**
+  **Call shape [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949):**
 
   ```lm2
   image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
@@ -357,11 +357,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_21241bef99fb79c2).
 
-- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078)
+- [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L71446)
 
   Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
-  **Call shape [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L61078):**
+  **Call shape [`WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L71446):**
 
   ```lm2
   image\libwebp\WebPValidateConfig(input_config)
@@ -373,9 +373,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c415a924a107d3a6).
 
-- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399)
+- [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72722)
 
-  **Call shape [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64399):**
+  **Call shape [`lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72722):**
 
   ```lm2
   image\lodepng\lodepng_compress_settings_init(input_settings)
@@ -387,9 +387,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_58558a2265a70e46).
 
-- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417)
+- [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72740)
 
-  **Call shape [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64417):**
+  **Call shape [`lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72740):**
 
   ```lm2
   image\lodepng\lodepng_decompress_settings_init(input_settings)
@@ -401,9 +401,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a68ef3d835bd314a).
 
-- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426)
+- [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72749)
 
-  **Call shape [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L64426):**
+  **Call shape [`lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L72749):**
 
   ```lm2
   image\lodepng\lodepng_encoder_settings_init(input_settings)
@@ -429,14 +429,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `fourcc`, `chunk_data`, `copy_data` | Chunk code, bytes and copy choice. With copy_data = 0, keep source storage available to the container. |
 | `arg1`, `arg2`, `arg3`, `arg4` | In WebPAnimEncoderNewInternal: width, height, animation options and ABI version. |
 
-- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356)
+- [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022)
 
   Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame. Parameters: enc - (in/out) object to which the frame is to be added. frame - (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. timestamp_ms - (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame". Hence, timestamps should be in non-decreasing order. config - (in) encoding options; can be passed NULL to pick reasonable defaults.
 
   **Result:** On error, returns false and frame->error_code is set appropriately.
   Otherwise, returns true.
 
-  **Call shape [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L62356):**
+  **Call shape [`WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
@@ -448,13 +448,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8ac153563341d092).
 
-- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373)
+- [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L69999)
 
   Assemble all frames added so far into a WebP bitstream. This call should be preceded by a call to 'WebPAnimEncoderAdd' with frame = NULL; if not, the duration of the last frame will be internally estimated. Parameters: enc - (in/out) object from which the frames are to be assembled. webp_data - (out) generated WebP bitstream.
 
   **Result:** True on success.
 
-  **Call shape [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L62373):**
+  **Call shape [`WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L69999):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
@@ -466,11 +466,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_331ec3ec049d6de6).
 
-- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973)
+- [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71157)
 
   Deletes the WebPAnimEncoder object. Parameters: enc - (in/out) object to be deleted
 
-  **Call shape [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L62973):**
+  **Call shape [`WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L71157):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderDelete(input_enc)
@@ -482,7 +482,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_77e7f4934113d429).
 
-- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335)
+- [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69960)
 
   Deletes the chunk with the given 'fourcc' from the enc object. Parameters: enc - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc.
 
@@ -490,7 +490,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given fourcc.
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62335):**
+  **Call shape [`WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L69960):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
@@ -502,7 +502,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dc7c09c5d15e6571).
 
-- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225)
+- [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70531)
 
   Gets a reference to the data of the chunk with id 'fourcc' in the enc object. The caller should NOT free the returned data. Parameters: enc - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc. chunk_data - (out) returned chunk data
 
@@ -510,7 +510,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given id.
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61225):**
+  **Call shape [`WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70531):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
@@ -522,14 +522,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_47df5d34aefabc8f).
 
-- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964)
+- [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L71148)
 
   Get error string corresponding to the most recent call using 'enc'. The returned string is owned by 'enc' and is valid only until the next call to WebPAnimEncoderAdd() or WebPAnimEncoderAssemble() or WebPAnimEncoderDelete(). Parameters: enc - (in/out) object from which the error string is to be fetched.
 
   **Result:** NULL if 'enc' is NULL. Otherwise, returns the error string if the last call
   to 'enc' had an error, or an empty string if the last call was a success.
 
-  **Call shape [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L62964):**
+  **Call shape [`WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L71148):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderGetError(input_enc)
@@ -541,14 +541,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_32e7b163ed690ccb).
 
-- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236)
+- [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L69879)
 
   Creates and initializes a WebPAnimEncoder object. Parameters: width/height - (in) canvas width and height of the animation. enc_options - (in) encoding options; can be passed NULL to pick reasonable defaults.
 
   **Result:** A pointer to the newly created WebPAnimEncoder object.
   Or NULL in case of memory error.
 
-  **Call shape [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L62236):**
+  **Call shape [`WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L69879):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
@@ -560,11 +560,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_eddeea7843a4610a).
 
-- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253)
+- [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69896)
 
   Internal, version-checked, entry point.
 
-  **Call shape [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L62253):**
+  **Call shape [`WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69896):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -576,7 +576,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d730e3cbc79234f2).
 
-- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318)
+- [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69982)
 
   ------------------------------------------------------------------------------ Non-image chunks.
 
@@ -584,7 +584,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   WEBP_MUX_MEMORY_ERROR - on memory allocation error.
   WEBP_MUX_OK - on success.
 
-  **Call shape [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62318):**
+  **Call shape [`WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L69982):**
 
   ```lm2
   image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
@@ -614,11 +614,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `filename` | Output filename for lodepng _file variants. |
 | `quality_factor`, `bitdepth`, `colortype`, `alpha`, `mode` | WebP quality 0…100, PNG color type/bit depth, or block-compressor mode/alpha setting. |
 
-- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238)
+- [`image\WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L70544)
 
   ------------------------------------------------------------------------------ Main call
 
-  **Call shape [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L61238):**
+  **Call shape [`WebPEncode`](../../docs/core_catalog/bindings/image.lm2#L70544):**
 
   ```lm2
   image\libwebp\WebPEncode(input_config input_picture)
@@ -630,9 +630,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3a66edfca53c289c).
 
-- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693)
+- [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69323)
 
-  **Call shape [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L61693):**
+  **Call shape [`WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L69323):**
 
   ```lm2
   image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
@@ -644,9 +644,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_11353bcd24426031).
 
-- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712)
+- [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69342)
 
-  **Call shape [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L61712):**
+  **Call shape [`WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L69342):**
 
   ```lm2
   image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
@@ -658,9 +658,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_21425cae84b9447b).
 
-- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770)
+- [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L69400)
 
-  **Call shape [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L61770):**
+  **Call shape [`WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L69400):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
@@ -672,9 +672,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a034e6bffe8912dd).
 
-- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787)
+- [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L69417)
 
-  **Call shape [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L61787):**
+  **Call shape [`WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L69417):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
@@ -686,11 +686,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e5a390aaaab8bf80).
 
-- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807)
+- [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L69437)
 
   These functions are the equivalent of the above, but compressing in a lossless manner. Files are usually larger than lossy format, but will not suffer any compression loss. Note these functions, like the lossy versions, use the library's default settings. For lossless this means 'exact' is disabled. RGB values in transparent areas will be modified to improve compression. To avoid this, use WebPEncode() and set WebPConfig::exact to 1.
 
-  **Call shape [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L61807):**
+  **Call shape [`WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L69437):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
@@ -702,9 +702,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8f3f71e28ae90bc4).
 
-- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824)
+- [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L69454)
 
-  **Call shape [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L61824):**
+  **Call shape [`WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L69454):**
 
   ```lm2
   image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
@@ -716,11 +716,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9c0f880d78e94f4e).
 
-- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733)
+- [`image\WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69363)
 
   ------------------------------------------------------------------------------ One-stop-shop call! No questions asked:
 
-  **Call shape [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L61733):**
+  **Call shape [`WebPEncodeRGB`](../../docs/core_catalog/bindings/image.lm2#L69363):**
 
   ```lm2
   image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
@@ -732,9 +732,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e3a9aecffd47348).
 
-- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752)
+- [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69382)
 
-  **Call shape [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L61752):**
+  **Call shape [`WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L69382):**
 
   ```lm2
   image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
@@ -746,11 +746,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7a9b281277c1c9f6).
 
-- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902)
+- [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71076)
 
   Return the encoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
-  **Call shape [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L62902):**
+  **Call shape [`WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L71076):**
 
   ```lm2
   image\libwebp\WebPGetEncoderVersion()
@@ -762,7 +762,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c90284965b3412c7).
 
-- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848)
+- [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L72445)
 
   This function allocates the out buffer with standard malloc and stores the size in *outsize.
 
@@ -786,7 +786,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L63848):**
+  **Call shape [`lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L72445):**
 
   ```lm2
   image\lodepng\lodepng_encode(input_out input_outsize input_image input_w input_h input_state)
@@ -798,11 +798,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ed4873d25120d1e5).
 
-- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988)
+- [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L72388)
 
   Same as lodepng_encode_memory, but always encodes from 24-bit RGB raw image.
 
-  **Call shape [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L63988):**
+  **Call shape [`lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L72388):**
 
   ```lm2
   image\lodepng\lodepng_encode24(input_out input_outsize input_image input_w input_h)
@@ -814,11 +814,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0c064af48e4e2820).
 
-- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722)
+- [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L72023)
 
   Same as lodepng_encode_file, but always encodes from 24-bit RGB raw image.
 
-  **Call shape [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L63722):**
+  **Call shape [`lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L72023):**
 
   ```lm2
   image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
@@ -830,7 +830,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_408cd4b16bc67690).
 
-- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998)
+- [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L72398)
 
   Same as lodepng_encode_memory, but always encodes from 32-bit RGBA raw image.
 
@@ -854,7 +854,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L63998):**
+  **Call shape [`lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L72398):**
 
   ```lm2
   image\lodepng\lodepng_encode32(input_out input_outsize input_image input_w input_h)
@@ -866,7 +866,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_15df76dd4fba9072).
 
-- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731)
+- [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032)
 
   Same as lodepng_encode_file, but always encodes from 32-bit RGBA raw image.
 
@@ -890,7 +890,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L63731):**
+  **Call shape [`lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032):**
 
   ```lm2
   image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
@@ -902,11 +902,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_83cc33ae18519da7).
 
-- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705)
+- [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L72054)
 
   Converts raw pixel data into a PNG file on disk. Same as the other encode functions, but instead takes a filename as output.
 
-  **Call shape [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L63705):**
+  **Call shape [`lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L72054):**
 
   ```lm2
   image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
@@ -918,13 +918,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_da57b44af1e26f1d).
 
-- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905)
+- [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L72424)
 
   Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data. Note: for 16-bit per channel colors, needs big endian format like PNG does. Must be freed after usage with free(*out). w * h * (bytes per pixel), bytes per pixel depends on colortype and bitdepth.
 
   **Result:** LodePNG error code (0 means no error).
 
-  **Call shape [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L63905):**
+  **Call shape [`lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L72424):**
 
   ```lm2
   image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
@@ -936,11 +936,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_91bd9cc5e98c4bfb).
 
-- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969)
+- [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338)
 
   Compresses data with Zlib. Reallocates the out buffer and appends the data. Zlib adds a small header and trailer around the deflate data. The data is output in the format of the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
-  **Call shape [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L63969):**
+  **Call shape [`lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338):**
 
   ```lm2
   image\lodepng\lodepng_zlib_compress(input_out input_outsize input_in input_insize input_settings)
@@ -952,11 +952,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_1deed667362136f4).
 
-- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879)
+- [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L72369)
 
   Decompresses Zlib data. Reallocates the out buffer and appends the data. The data must be according to the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
-  **Call shape [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L63879):**
+  **Call shape [`lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L72369):**
 
   ```lm2
   image\lodepng\lodepng_zlib_decompress(input_out input_outsize input_in input_insize input_settings)
@@ -968,11 +968,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_f23d619238289cc6).
 
-- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391)
+- [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L73898)
 
   Encode raw RGB or RGBA pixels into a QOI image in memory.
 
-  **Call shape [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L65391):**
+  **Call shape [`qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L73898):**
 
   ```lm2
   image\qoi\qoi_encode(input_data input_desc input_out_len)
@@ -984,9 +984,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_de18374fa8b80584).
 
-- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889)
+- [`image\spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68309)
 
-  **Call shape [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L60889):**
+  **Call shape [`spng_encode_chunks`](../../docs/core_catalog/bindings/image.lm2#L68309):**
 
   ```lm2
   image\libspng\spng_encode_chunks(input_ctx)
@@ -998,7 +998,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_e8f0e78507f64cd6).
 
-- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295)
+- [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L67675)
 
   Encode
 
@@ -1022,7 +1022,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-  **Call shape [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L60295):**
+  **Call shape [`spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L67675):**
 
   ```lm2
   image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
@@ -1034,9 +1034,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_07743c075eb49b7e).
 
-- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262)
+- [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L67642)
 
-  **Call shape [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L60262):**
+  **Call shape [`spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L67642):**
 
   ```lm2
   image\libspng\spng_encode_row(input_ctx input_row input_len)
@@ -1048,11 +1048,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_05ef9982c7700f1a).
 
-- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276)
+- [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67656)
 
   Progressive encode
 
-  **Call shape [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L60276):**
+  **Call shape [`spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L67656):**
 
   ```lm2
   image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
@@ -1064,9 +1064,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_200cb244074c7024).
 
-- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835)
+- [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L79414)
 
-  **Call shape [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L68835):**
+  **Call shape [`stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L79414):**
 
   ```lm2
   image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
@@ -1078,9 +1078,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_53676c15ead4d085).
 
-- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846)
+- [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L79425)
 
-  **Call shape [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L68846):**
+  **Call shape [`stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L79425):**
 
   ```lm2
   image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
@@ -1092,9 +1092,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8e54211c2571b933).
 
-- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862)
+- [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L79441)
 
-  **Call shape [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L68862):**
+  **Call shape [`stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L79441):**
 
   ```lm2
   image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
@@ -1126,14 +1126,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `comp`, `quality`, `flip_boolean` | Channel count, JPEG quality and vertical-flip setting before writing. |
 | `out_path_image`, `out_path_atlas_txt`, `atlas`, `imgs`, `img_count`, `names` | Atlas image/description paths, atlas pixels and sprite-description array with count/names. |
 
-- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089)
+- [`image\SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L75566)
 
   Save a surface to a file in BMP format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L67089):**
+  **Call shape [`SDL_SaveBMP`](../../docs/core_catalog/bindings/image.lm2#L75566):**
 
   ```lm2
   image\sdl\SaveBMP(input_surface input_file)
@@ -1145,14 +1145,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f79eab64b1311f46).
 
-- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279)
+- [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75800)
 
   Save a surface to a seekable SDL data stream in BMP format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L67279):**
+  **Call shape [`SDL_SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L75800):**
 
   ```lm2
   image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
@@ -1164,14 +1164,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afedbc6933c8b51).
 
-- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097)
+- [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L75574)
 
   Save a surface to a file in PNG format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L67097):**
+  **Call shape [`SDL_SavePNG`](../../docs/core_catalog/bindings/image.lm2#L75574):**
 
   ```lm2
   image\sdl\SavePNG(input_surface input_file)
@@ -1183,14 +1183,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6b72834e54a8247).
 
-- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288)
+- [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75809)
 
   Save a surface to a seekable SDL data stream in PNG format.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L67288):**
+  **Call shape [`SDL_SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L75809):**
 
   ```lm2
   image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
@@ -1202,14 +1202,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4fbf337035cd760).
 
-- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173)
+- [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75650)
 
   Writes a single pixel to a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L67173):**
+  **Call shape [`SDL_WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L75650):**
 
   ```lm2
   image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1221,14 +1221,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42b1c98d7e3dedd5).
 
-- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197)
+- [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75674)
 
   Writes a single pixel to a surface.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L67197):**
+  **Call shape [`SDL_WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L75674):**
 
   ```lm2
   image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
@@ -1240,11 +1240,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81995cd50ea221f0).
 
-- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872)
+- [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L69571)
 
   The custom writer to be used with WebPMemoryWriter as custom_ptr. Upon completion, writer.mem and writer.size will hold the coded data. writer.mem must be freed by calling WebPMemoryWriterClear.
 
-  **Call shape [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L61872):**
+  **Call shape [`WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L69571):**
 
   ```lm2
   image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
@@ -1256,11 +1256,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_338aa5b20e2e9a84).
 
-- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147)
+- [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L71331)
 
   The following must be called to deallocate writer->mem memory. The 'writer' object itself is not deallocated.
 
-  **Call shape [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L63147):**
+  **Call shape [`WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L71331):**
 
   ```lm2
   image\libwebp\WebPMemoryWriterClear(input_writer)
@@ -1272,11 +1272,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_112432d11545be18).
 
-- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056)
+- [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2453)
 
   A decent "default" function, ready to use out-of-the-box. Saves out an easy to parse text formatted info file along with an atlas image. `names` param can be optionally NULL.
 
-  **Call shape [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2056):**
+  **Call shape [`cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2453):**
 
   ```lm2
   image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
@@ -1288,9 +1288,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_9686327f68b1fc15).
 
-- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034)
+- [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2465)
 
-  **Call shape [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2034):**
+  **Call shape [`cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2465):**
 
   ```lm2
   image\cute_png\cp_save_png(input_file_name input_img)
@@ -1302,11 +1302,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_37079dffbc2f0d45).
 
-- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010)
+- [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2554)
 
   Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
-  **Call shape [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2010):**
+  **Call shape [`cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2554):**
 
   ```lm2
   image\cute_png\cp_save_png_to_memory(input_img)
@@ -1318,7 +1318,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_6e4e61fa1afc35de).
 
-- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775)
+- [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L72111)
 
   Save a file from buffer to disk. Warning, if it exists, this function overwrites the file without warning!
 
@@ -1347,7 +1347,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: zlib. Execution: NOT_RUN. Source prerequisites: Имена входного/выходного файла задаются аргументами.
 
-  **Call shape [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L63775):**
+  **Call shape [`lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L72111):**
 
   ```lm2
   image\lodepng\lodepng_save_file(input_buffer input_buffersize input_filename)
@@ -1359,7 +1359,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_cb9fea4228524dbd).
 
-- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360)
+- [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L73850)
 
   Encode raw RGB or RGBA pixels into a QOI image and write it to the file system. The qoi_desc struct must be filled with the image width, height, number of channels (3 = RGB, 4 = RGBA) and the colorspace.
 
@@ -1383,7 +1383,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Входной PNG/QOI и выходное имя с расширением .png либо .qoi.
 
-  **Call shape [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L65360):**
+  **Call shape [`qoi_write`](../../docs/core_catalog/bindings/image.lm2#L73850):**
 
   ```lm2
   image\qoi\qoi_write(input_filename input_data input_desc)
@@ -1395,9 +1395,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_fcd773a6b86139d2).
 
-- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039)
+- [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L77289)
 
-  **Call shape [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L68039):**
+  **Call shape [`stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L77289):**
 
   ```lm2
   image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
@@ -1409,9 +1409,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_07b5de06ebbabf2a).
 
-- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176)
+- [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L77481)
 
-  **Call shape [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L68176):**
+  **Call shape [`stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L77481):**
 
   ```lm2
   image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
@@ -1423,9 +1423,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e7dac00cd0de75cd).
 
-- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223)
+- [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L77530)
 
-  **Call shape [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L68223):**
+  **Call shape [`stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L77530):**
 
   ```lm2
   image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1437,9 +1437,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe87935f800455ea).
 
-- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502)
+- [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78845)
 
-  **Call shape [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69502):**
+  **Call shape [`stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78845):**
 
   ```lm2
   image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1451,9 +1451,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_196ddfa85b99d7ce).
 
-- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586)
+- [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L78791)
 
-  **Call shape [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L69586):**
+  **Call shape [`stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L78791):**
 
   ```lm2
   image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1465,9 +1465,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_135b6d9467943518).
 
-- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203)
+- [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L77443)
 
-  **Call shape [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L68203):**
+  **Call shape [`stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L77443):**
 
   ```lm2
   image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
@@ -1479,9 +1479,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3abea94ea4efe8b4).
 
-- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263)
+- [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L77463)
 
-  **Call shape [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L68263):**
+  **Call shape [`stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L77463):**
 
   ```lm2
   image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1493,9 +1493,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2150fc436d2c35e5).
 
-- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546)
+- [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78771)
 
-  **Call shape [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69546):**
+  **Call shape [`stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78771):**
 
   ```lm2
   image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1507,9 +1507,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_168e7d846adbfff3).
 
-- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566)
+- [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L78749)
 
-  **Call shape [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L69566):**
+  **Call shape [`stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L78749):**
 
   ```lm2
   image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1521,9 +1521,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10df3bd1855df4b9).
 
-- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158)
+- [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L77510)
 
-  **Call shape [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L68158):**
+  **Call shape [`stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L77510):**
 
   ```lm2
   image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
@@ -1535,9 +1535,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4ce20466e35d80b5).
 
-- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285)
+- [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L77572)
 
-  **Call shape [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L68285):**
+  **Call shape [`stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L77572):**
 
   ```lm2
   image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -1549,9 +1549,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_51941b5f51f8bb98).
 
-- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480)
+- [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78891)
 
-  **Call shape [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69480):**
+  **Call shape [`stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78891):**
 
   ```lm2
   image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -1563,9 +1563,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a74df54f1ea5e88f).
 
-- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618)
+- [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L78823)
 
-  **Call shape [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L69618):**
+  **Call shape [`stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L78823):**
 
   ```lm2
   image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
@@ -1577,9 +1577,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0882fbcc24af6f94).
 
-- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233)
+- [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L77540)
 
-  **Call shape [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L68233):**
+  **Call shape [`stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L77540):**
 
   ```lm2
   image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1591,9 +1591,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_76cc157f49b4c6ed).
 
-- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513)
+- [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L78856)
 
-  **Call shape [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L69513):**
+  **Call shape [`stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L78856):**
 
   ```lm2
   image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1605,9 +1605,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cd058da881dd03c8).
 
-- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185)
+- [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L77490)
 
-  **Call shape [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L68185):**
+  **Call shape [`stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L77490):**
 
   ```lm2
   image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
@@ -1619,9 +1619,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0148f501eb511ee9).
 
-- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243)
+- [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L77550)
 
-  **Call shape [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L68243):**
+  **Call shape [`stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L77550):**
 
   ```lm2
   image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1633,9 +1633,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2f0fb5a827958057).
 
-- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524)
+- [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78867)
 
-  **Call shape [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L69524):**
+  **Call shape [`stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L78867):**
 
   ```lm2
   image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -1647,9 +1647,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4ab832acd61d92df).
 
-- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596)
+- [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L78801)
 
-  **Call shape [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L69596):**
+  **Call shape [`stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L78801):**
 
   ```lm2
   image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -1674,11 +1674,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `background_rgb`, `colorspace`, `arg2`, `dithering` | RGB background for alpha blending, YUVA format and dithering strength. WebPPictureARGBToYUVA names its format arg2. |
 | `src`, `ref`, `src_stride`, `ref_stride`, `width`, `height` | Test/reference pixels, byte row strides, dimensions and spacing between compared samples. |
 
-- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748)
+- [`image\WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L70454)
 
   Remove the transparency information (if present) by blending the color with the background color 'background_rgb' (specified as 24bit RGB triplet). After this call, all alpha values are reset to 0xff.
 
-  **Call shape [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L62748):**
+  **Call shape [`WebPBlendAlpha`](../../docs/core_catalog/bindings/image.lm2#L70454):**
 
   ```lm2
   image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
@@ -1690,11 +1690,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9f8553d3d6c17151).
 
-- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219)
+- [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L71403)
 
   Helper function: given a width x height plane of RGBA or YUV(A) samples clean-up or smoothen the YUV or RGB samples under fully transparent area, to help compressibility (no guarantee, though).
 
-  **Call shape [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L63219):**
+  **Call shape [`WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L71403):**
 
   ```lm2
   image\libwebp\WebPCleanupTransparentArea(input_picture)
@@ -1706,11 +1706,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0660ce97ef65a01f).
 
-- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634)
+- [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L70288)
 
   Converts picture->argb data to the YUV420A format. The 'colorspace' parameter is deprecated and should be equal to WEBP_YUV420. Upon return, picture->use_argb is set to false. The presence of real non-opaque transparent values is detected, and 'colorspace' will be adjusted accordingly. Note that this method is lossy. Returns false in case of error.
 
-  **Call shape [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L62634):**
+  **Call shape [`WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L70288):**
 
   ```lm2
   image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
@@ -1722,11 +1722,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3855bbfb12460cb1).
 
-- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650)
+- [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L70304)
 
   Same as WebPPictureARGBToYUVA(), but the conversion is done using pseudo-random dithering with a strength 'dithering' between 0.0 (no dithering) and 1.0 (maximum dithering). This is useful for photographic picture.
 
-  **Call shape [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L62650):**
+  **Call shape [`WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L70304):**
 
   ```lm2
   image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
@@ -1738,11 +1738,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_efc7ce8b34c5de44).
 
-- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634)
+- [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984)
 
   Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement). Warning: this function is rather CPU-intensive.
 
-  **Call shape [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L61634):**
+  **Call shape [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984):**
 
   ```lm2
   image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
@@ -1754,11 +1754,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2e616f07a958eee0).
 
-- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227)
+- [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L71411)
 
   Release the memory allocated by WebPPictureAlloc() or WebPPictureImport*(). Note that this function does _not_ free the memory used by the 'picture' object itself. Besides memory (which is reclaimed) all other fields of 'picture' are preserved.
 
-  **Call shape [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L63227):**
+  **Call shape [`WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L71411):**
 
   ```lm2
   image\libwebp\WebPPictureFree(input_picture)
@@ -1770,11 +1770,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d68dbbff80857238).
 
-- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113)
+- [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L71481)
 
   Scan the picture 'picture' for the presence of non fully opaque alpha values. Returns true in such case. Otherwise returns false (indicating that the alpha plane can be ignored altogether e.g.).
 
-  **Call shape [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L61113):**
+  **Call shape [`WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L71481):**
 
   ```lm2
   image\libwebp\WebPPictureHasTransparency(input_picture)
@@ -1786,11 +1786,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_82525eb4e2140649).
 
-- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119)
+- [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L71487)
 
   Returns true if the 'picture' is actually a view and therefore does not own the memory for pixels.
 
-  **Call shape [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L61119):**
+  **Call shape [`WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L71487):**
 
   ```lm2
   image\libwebp\WebPPictureIsView(input_picture)
@@ -1802,11 +1802,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b0d4e07f72c1625e).
 
-- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194)
+- [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71378)
 
   Performs 'sharp' RGBA->YUVA420 downsampling and colorspace conversion Downsampling is handled with extra care in case of color clipping. This method is roughly 2x slower than WebPPictureARGBToYUVA() but produces better and sharper YUV representation. Returns false in case of error.
 
-  **Call shape [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63194):**
+  **Call shape [`WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71378):**
 
   ```lm2
   image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
@@ -1818,11 +1818,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fadabf15267dc761).
 
-- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200)
+- [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71384)
 
   kept for backward compatibility:
 
-  **Call shape [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L63200):**
+  **Call shape [`WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L71384):**
 
   ```lm2
   image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
@@ -1834,11 +1834,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_6dde8040c7426fc4).
 
-- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209)
+- [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L71393)
 
   Converts picture->yuv to picture->argb and sets picture->use_argb to true. The input format must be YUV_420 or YUV_420A. The conversion from YUV420 to ARGB incurs a small loss too. Note that the use of this colorspace is discouraged if one has access to the raw ARGB samples, since using YUV420 is comparatively lossy. Returns false in case of error.
 
-  **Call shape [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L63209):**
+  **Call shape [`WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L71393):**
 
   ```lm2
   image\libwebp\WebPPictureYUVAToARGB(input_picture)
@@ -1850,11 +1850,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d49fe368a3e3a503).
 
-- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856)
+- [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L69486)
 
   Compute the single distortion for packed planes of samples. 'src' will be compared to 'ref', and the raw distortion stored into '*distortion'. The refined metric (log(MSE), log(1 - ssim),...' will be stored in '*result'. 'x_step' is the horizontal stride (in bytes) between samples. 'src/ref_stride' is the byte distance between rows. Returns false in case of error (bad parameter, memory allocation error, ...).
 
-  **Call shape [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L61856):**
+  **Call shape [`WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L69486):**
 
   ```lm2
   image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
@@ -1877,11 +1877,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `out`, `outsize` | Addresses of the output-buffer pointer and its size. |
 | `frequencies`, `numcodes`, `lengths`, `maxbitlen` | Symbol frequencies, code count, output code lengths and maximum permitted bit length. |
 
-- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957)
+- [`image\lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L72326)
 
   Compress a buffer with deflate. See RFC 1951. Out buffer must be freed after use.
 
-  **Call shape [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L63957):**
+  **Call shape [`lodepng_deflate`](../../docs/core_catalog/bindings/image.lm2#L72326):**
 
   ```lm2
   image\lodepng\lodepng_deflate(input_out input_outsize input_in input_insize input_settings)
@@ -1893,11 +1893,11 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_b7e11434f67873aa).
 
-- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326)
+- [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L72649)
 
   Find length-limited Huffman code for given frequencies. This function is in the public interface only for tests, it's used internally by lodepng_deflate.
 
-  **Call shape [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L64326):**
+  **Call shape [`lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L72649):**
 
   ```lm2
   image\lodepng\lodepng_huffman_code_lengths(input_lengths input_frequencies input_numcodes input_maxbitlen)
@@ -1919,9 +1919,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 | `input` | Input wchar_t string. |
 | `buffer`, `bufferlen` | UTF-8 output buffer and byte capacity. |
 
-- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174)
+- [`image\stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78280)
 
-  **Call shape [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L70174):**
+  **Call shape [`stbiw_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L78280):**
 
   ```lm2
   image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)

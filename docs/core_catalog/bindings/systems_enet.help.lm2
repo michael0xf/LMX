@@ -4,6 +4,7 @@ C99Help_systems_enet:
     []char: component "systems:enet"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_enet.lmx"
     []char: methodGuide "help/systems_enet.md#method-capi_7c035c48814806b1"
     Brief:
@@ -42,7 +43,7 @@ C99Help_systems_enet:
     ---
     Examples:
         usage:
-            @c.ENetList: arg1
+            @net\enet\ENetList: arg1
             return: size_t
             run:
                 return: net\enet_list_size(arg1)
@@ -55,10 +56,10 @@ C99Help_systems_enet:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count three nodes in an initialized ENet list."
         behavior:
-            @c.ENetList: arg1
+            @net\enet\ENetList: arg1
             return: int
             check:
-                @c.ENetList: input00_00 arg1
+                @net\enet\ENetList: input00_00 arg1
                 size_t: actual00 C99Help_systems_enet\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

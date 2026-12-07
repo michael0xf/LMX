@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L63551) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
-| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L72608) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
+| netCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L70192) | Чтение и запись научных массивов, размерностей, переменных и метаданных. |
+| PnetCDF | [Справка](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L79789) | Параллельный NetCDF предоставляет метаданные научных массивов и ввод-вывод через файловые дескрипторы с поддержкой MPI. |
 
 <a id="purpose-read"></a>
 ## Чтение переменных
@@ -31,9 +31,9 @@ varn задаёт несколько прямоугольных областей
 | `bufcounts`, `datatypes` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\ncmpi_iget_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L81436)
+- [`document\netcdf\ncmpi_iget_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L83193)
 
-  **Форма вызова [`ncmpi_iget_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L81436):**
+  **Форма вызова [`ncmpi_iget_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L83193):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_uint(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -45,9 +45,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_115891feb691cdc6).
 
-- [`document\netcdf\ncmpi_iget_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81279)
+- [`document\netcdf\ncmpi_iget_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81958)
 
-  **Форма вызова [`ncmpi_iget_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81279):**
+  **Форма вызова [`ncmpi_iget_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L81958):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -59,9 +59,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c234e79c8b261cc8).
 
-- [`document\netcdf\ncmpi_iget_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L81491)
+- [`document\netcdf\ncmpi_iget_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L83286)
 
-  **Форма вызова [`ncmpi_iget_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L81491):**
+  **Форма вызова [`ncmpi_iget_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L83286):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -73,9 +73,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f8edefcfca34e401).
 
-- [`document\netcdf\ncmpi_mget_var`](../../docs/core_catalog/bindings/document.lm2#L86143)
+- [`document\netcdf\ncmpi_mget_var`](../../docs/core_catalog/bindings/document.lm2#L95744)
 
-  **Форма вызова [`ncmpi_mget_var`](../../docs/core_catalog/bindings/document.lm2#L86143):**
+  **Форма вызова [`ncmpi_mget_var`](../../docs/core_catalog/bindings/document.lm2#L95744):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var(input_ncid input_num input_varids input_bufs input_bufcounts input_datatypes)
@@ -87,9 +87,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e49aed3ec82d5a2c).
 
-- [`document\netcdf\ncmpi_mget_var1`](../../docs/core_catalog/bindings/document.lm2#L83988)
+- [`document\netcdf\ncmpi_mget_var1`](../../docs/core_catalog/bindings/document.lm2#L95272)
 
-  **Форма вызова [`ncmpi_mget_var1`](../../docs/core_catalog/bindings/document.lm2#L83988):**
+  **Форма вызова [`ncmpi_mget_var1`](../../docs/core_catalog/bindings/document.lm2#L95272):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1(input_ncid input_num input_varids input_starts input_bufs input_bufcounts input_datatypes)
@@ -101,9 +101,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_098be5a0e6113474).
 
-- [`document\netcdf\ncmpi_mget_var1_all`](../../docs/core_catalog/bindings/document.lm2#L83999)
+- [`document\netcdf\ncmpi_mget_var1_all`](../../docs/core_catalog/bindings/document.lm2#L95288)
 
-  **Форма вызова [`ncmpi_mget_var1_all`](../../docs/core_catalog/bindings/document.lm2#L83999):**
+  **Форма вызова [`ncmpi_mget_var1_all`](../../docs/core_catalog/bindings/document.lm2#L95288):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_all(input_ncid input_num input_varids input_starts input_bufs input_bufcounts input_datatypes)
@@ -115,9 +115,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e36f0590a70a007e).
 
-- [`document\netcdf\ncmpi_mget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L84623)
+- [`document\netcdf\ncmpi_mget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L91038)
 
-  **Форма вызова [`ncmpi_mget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L84623):**
+  **Форма вызова [`ncmpi_mget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L91038):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_double(input_ncid input_num input_varids input_starts input_bufs)
@@ -129,9 +129,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8df47a8b6168452d).
 
-- [`document\netcdf\ncmpi_mget_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L84632)
+- [`document\netcdf\ncmpi_mget_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L91050)
 
-  **Форма вызова [`ncmpi_mget_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L84632):**
+  **Форма вызова [`ncmpi_mget_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L91050):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_double_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -143,9 +143,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3e15cbb033e7ff55).
 
-- [`document\netcdf\ncmpi_mget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L83063)
+- [`document\netcdf\ncmpi_mget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L91104)
 
-  **Форма вызова [`ncmpi_mget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L83063):**
+  **Форма вызова [`ncmpi_mget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L91104):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_float(input_ncid input_num input_varids input_starts input_bufs)
@@ -157,9 +157,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d3fa8aed680e64c1).
 
-- [`document\netcdf\ncmpi_mget_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L83072)
+- [`document\netcdf\ncmpi_mget_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L91116)
 
-  **Форма вызова [`ncmpi_mget_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L83072):**
+  **Форма вызова [`ncmpi_mget_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L91116):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_float_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -171,9 +171,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_75dd55a1286136b0).
 
-- [`document\netcdf\ncmpi_mget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L83150)
+- [`document\netcdf\ncmpi_mget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L91170)
 
-  **Форма вызова [`ncmpi_mget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L83150):**
+  **Форма вызова [`ncmpi_mget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L91170):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_int(input_ncid input_num input_varids input_starts input_bufs)
@@ -185,9 +185,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_eb577a8761f284f2).
 
-- [`document\netcdf\ncmpi_mget_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L83159)
+- [`document\netcdf\ncmpi_mget_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L91182)
 
-  **Форма вызова [`ncmpi_mget_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L83159):**
+  **Форма вызова [`ncmpi_mget_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L91182):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_int_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -199,9 +199,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3a95e3c965c92e7b).
 
-- [`document\netcdf\ncmpi_mget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82718)
+- [`document\netcdf\ncmpi_mget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L91236)
 
-  **Форма вызова [`ncmpi_mget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L82718):**
+  **Форма вызова [`ncmpi_mget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L91236):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_long(input_ncid input_num input_varids input_starts input_bufs)
@@ -213,9 +213,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9f0e89a0253e26a5).
 
-- [`document\netcdf\ncmpi_mget_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L82727)
+- [`document\netcdf\ncmpi_mget_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L91248)
 
-  **Форма вызова [`ncmpi_mget_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L82727):**
+  **Форма вызова [`ncmpi_mget_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L91248):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_long_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -227,9 +227,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c657f3b0aaa98e18).
 
-- [`document\netcdf\ncmpi_mget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82406)
+- [`document\netcdf\ncmpi_mget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L91302)
 
-  **Форма вызова [`ncmpi_mget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L82406):**
+  **Форма вызова [`ncmpi_mget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L91302):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_longlong(input_ncid input_num input_varids input_starts input_bufs)
@@ -241,9 +241,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ef7679ec2d3b3b97).
 
-- [`document\netcdf\ncmpi_mget_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L82415)
+- [`document\netcdf\ncmpi_mget_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91314)
 
-  **Форма вызова [`ncmpi_mget_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L82415):**
+  **Форма вызова [`ncmpi_mget_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91314):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_longlong_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -255,9 +255,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_182639c5bf59651f).
 
-- [`document\netcdf\ncmpi_mget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82433)
+- [`document\netcdf\ncmpi_mget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L94851)
 
-  **Форма вызова [`ncmpi_mget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L82433):**
+  **Форма вызова [`ncmpi_mget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L94851):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_schar(input_ncid input_num input_varids input_starts input_bufs)
@@ -269,9 +269,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_6ce4da0faf06f5a4).
 
-- [`document\netcdf\ncmpi_mget_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82442)
+- [`document\netcdf\ncmpi_mget_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L94864)
 
-  **Форма вызова [`ncmpi_mget_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82442):**
+  **Форма вызова [`ncmpi_mget_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L94864):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_schar_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -283,9 +283,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_909f00e075fef051).
 
-- [`document\netcdf\ncmpi_mget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82778)
+- [`document\netcdf\ncmpi_mget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L94920)
 
-  **Форма вызова [`ncmpi_mget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L82778):**
+  **Форма вызова [`ncmpi_mget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L94920):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_short(input_ncid input_num input_varids input_starts input_bufs)
@@ -297,9 +297,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_13dc20ac85eec055).
 
-- [`document\netcdf\ncmpi_mget_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L82787)
+- [`document\netcdf\ncmpi_mget_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L94932)
 
-  **Форма вызова [`ncmpi_mget_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L82787):**
+  **Форма вызова [`ncmpi_mget_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L94932):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_short_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -311,9 +311,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b9cae002c4ed02cd).
 
-- [`document\netcdf\ncmpi_mget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82589)
+- [`document\netcdf\ncmpi_mget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L90972)
 
-  **Форма вызова [`ncmpi_mget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L82589):**
+  **Форма вызова [`ncmpi_mget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L90972):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_text(input_ncid input_num input_varids input_starts input_bufs)
@@ -325,9 +325,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ae748c6bc7a53c47).
 
-- [`document\netcdf\ncmpi_mget_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L82598)
+- [`document\netcdf\ncmpi_mget_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L90984)
 
-  **Форма вызова [`ncmpi_mget_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L82598):**
+  **Форма вызова [`ncmpi_mget_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L90984):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_text_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -339,9 +339,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5cb446fcf36bd3b0).
 
-- [`document\netcdf\ncmpi_mget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L85400)
+- [`document\netcdf\ncmpi_mget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L94987)
 
-  **Форма вызова [`ncmpi_mget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L85400):**
+  **Форма вызова [`ncmpi_mget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L94987):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_uchar(input_ncid input_num input_varids input_starts input_bufs)
@@ -353,9 +353,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_378b9fb493555190).
 
-- [`document\netcdf\ncmpi_mget_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85409)
+- [`document\netcdf\ncmpi_mget_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L95000)
 
-  **Форма вызова [`ncmpi_mget_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85409):**
+  **Форма вызова [`ncmpi_mget_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L95000):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_uchar_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -367,9 +367,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_86444400305422c0).
 
-- [`document\netcdf\ncmpi_mget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82310)
+- [`document\netcdf\ncmpi_mget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L95057)
 
-  **Форма вызова [`ncmpi_mget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L82310):**
+  **Форма вызова [`ncmpi_mget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L95057):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_uint(input_ncid input_num input_varids input_starts input_bufs)
@@ -381,9 +381,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ef75fcbbb36fb1e1).
 
-- [`document\netcdf\ncmpi_mget_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L82319)
+- [`document\netcdf\ncmpi_mget_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L95070)
 
-  **Форма вызова [`ncmpi_mget_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L82319):**
+  **Форма вызова [`ncmpi_mget_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L95070):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_uint_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -395,9 +395,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_470e6d43c8d5eae0).
 
-- [`document\netcdf\ncmpi_mget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83177)
+- [`document\netcdf\ncmpi_mget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L95127)
 
-  **Форма вызова [`ncmpi_mget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83177):**
+  **Форма вызова [`ncmpi_mget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L95127):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_ulonglong(input_ncid input_num input_varids input_starts input_bufs)
@@ -409,9 +409,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_81fca5083efb3732).
 
-- [`document\netcdf\ncmpi_mget_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83186)
+- [`document\netcdf\ncmpi_mget_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L95140)
 
-  **Форма вызова [`ncmpi_mget_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83186):**
+  **Форма вызова [`ncmpi_mget_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L95140):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_ulonglong_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -423,9 +423,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_de6079021c320007).
 
-- [`document\netcdf\ncmpi_mget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L84926)
+- [`document\netcdf\ncmpi_mget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L95197)
 
-  **Форма вызова [`ncmpi_mget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L84926):**
+  **Форма вызова [`ncmpi_mget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L95197):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_ushort(input_ncid input_num input_varids input_starts input_bufs)
@@ -437,9 +437,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_42f4b203b177668a).
 
-- [`document\netcdf\ncmpi_mget_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84935)
+- [`document\netcdf\ncmpi_mget_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L95210)
 
-  **Форма вызова [`ncmpi_mget_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84935):**
+  **Форма вызова [`ncmpi_mget_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L95210):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var1_ushort_all(input_ncid input_num input_varids input_starts input_bufs)
@@ -451,9 +451,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cd679dcbf7fb2bcf).
 
-- [`document\netcdf\ncmpi_mget_var_all`](../../docs/core_catalog/bindings/document.lm2#L86153)
+- [`document\netcdf\ncmpi_mget_var_all`](../../docs/core_catalog/bindings/document.lm2#L95758)
 
-  **Форма вызова [`ncmpi_mget_var_all`](../../docs/core_catalog/bindings/document.lm2#L86153):**
+  **Форма вызова [`ncmpi_mget_var_all`](../../docs/core_catalog/bindings/document.lm2#L95758):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_all(input_ncid input_num input_varids input_bufs input_bufcounts input_datatypes)
@@ -465,9 +465,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bc2fa0c4e2b37f75).
 
-- [`document\netcdf\ncmpi_mget_var_double`](../../docs/core_catalog/bindings/document.lm2#L85611)
+- [`document\netcdf\ncmpi_mget_var_double`](../../docs/core_catalog/bindings/document.lm2#L90671)
 
-  **Форма вызова [`ncmpi_mget_var_double`](../../docs/core_catalog/bindings/document.lm2#L85611):**
+  **Форма вызова [`ncmpi_mget_var_double`](../../docs/core_catalog/bindings/document.lm2#L90671):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_double(input_ncid input_num input_varids input_bufs)
@@ -479,9 +479,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f0d504d6e1f798bb).
 
-- [`document\netcdf\ncmpi_mget_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L85619)
+- [`document\netcdf\ncmpi_mget_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L90681)
 
-  **Форма вызова [`ncmpi_mget_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L85619):**
+  **Форма вызова [`ncmpi_mget_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L90681):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_double_all(input_ncid input_num input_varids input_bufs)
@@ -493,9 +493,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_dfbe349a1517ef0a).
 
-- [`document\netcdf\ncmpi_mget_var_float`](../../docs/core_catalog/bindings/document.lm2#L85683)
+- [`document\netcdf\ncmpi_mget_var_float`](../../docs/core_catalog/bindings/document.lm2#L90727)
 
-  **Форма вызова [`ncmpi_mget_var_float`](../../docs/core_catalog/bindings/document.lm2#L85683):**
+  **Форма вызова [`ncmpi_mget_var_float`](../../docs/core_catalog/bindings/document.lm2#L90727):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_float(input_ncid input_num input_varids input_bufs)
@@ -507,9 +507,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_408d5a536a619c79).
 
-- [`document\netcdf\ncmpi_mget_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L85691)
+- [`document\netcdf\ncmpi_mget_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L90737)
 
-  **Форма вызова [`ncmpi_mget_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L85691):**
+  **Форма вызова [`ncmpi_mget_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L90737):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_float_all(input_ncid input_num input_varids input_bufs)
@@ -521,9 +521,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_aed1963885c05e43).
 
-- [`document\netcdf\ncmpi_mget_var_int`](../../docs/core_catalog/bindings/document.lm2#L85707)
+- [`document\netcdf\ncmpi_mget_var_int`](../../docs/core_catalog/bindings/document.lm2#L90783)
 
-  **Форма вызова [`ncmpi_mget_var_int`](../../docs/core_catalog/bindings/document.lm2#L85707):**
+  **Форма вызова [`ncmpi_mget_var_int`](../../docs/core_catalog/bindings/document.lm2#L90783):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_int(input_ncid input_num input_varids input_bufs)
@@ -535,9 +535,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a493c1d53f923841).
 
-- [`document\netcdf\ncmpi_mget_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L85715)
+- [`document\netcdf\ncmpi_mget_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L90793)
 
-  **Форма вызова [`ncmpi_mget_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L85715):**
+  **Форма вызова [`ncmpi_mget_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L90793):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_int_all(input_ncid input_num input_varids input_bufs)
@@ -549,9 +549,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_13ec8be7c75e3a54).
 
-- [`document\netcdf\ncmpi_mget_var_long`](../../docs/core_catalog/bindings/document.lm2#L85755)
+- [`document\netcdf\ncmpi_mget_var_long`](../../docs/core_catalog/bindings/document.lm2#L90839)
 
-  **Форма вызова [`ncmpi_mget_var_long`](../../docs/core_catalog/bindings/document.lm2#L85755):**
+  **Форма вызова [`ncmpi_mget_var_long`](../../docs/core_catalog/bindings/document.lm2#L90839):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_long(input_ncid input_num input_varids input_bufs)
@@ -563,9 +563,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e63b0cac0097d1c6).
 
-- [`document\netcdf\ncmpi_mget_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L85763)
+- [`document\netcdf\ncmpi_mget_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L90849)
 
-  **Форма вызова [`ncmpi_mget_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L85763):**
+  **Форма вызова [`ncmpi_mget_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L90849):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_long_all(input_ncid input_num input_varids input_bufs)
@@ -577,9 +577,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f5192fc03ca64e93).
 
-- [`document\netcdf\ncmpi_mget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L85803)
+- [`document\netcdf\ncmpi_mget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L90895)
 
-  **Форма вызова [`ncmpi_mget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L85803):**
+  **Форма вызова [`ncmpi_mget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L90895):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_longlong(input_ncid input_num input_varids input_bufs)
@@ -591,9 +591,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b615729e3257a68a).
 
-- [`document\netcdf\ncmpi_mget_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85811)
+- [`document\netcdf\ncmpi_mget_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L90905)
 
-  **Форма вызова [`ncmpi_mget_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85811):**
+  **Форма вызова [`ncmpi_mget_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L90905):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_longlong_all(input_ncid input_num input_varids input_bufs)
@@ -605,9 +605,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_17a8d2f3540e414d).
 
-- [`document\netcdf\ncmpi_mget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L85899)
+- [`document\netcdf\ncmpi_mget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95383)
 
-  **Форма вызова [`ncmpi_mget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L85899):**
+  **Форма вызова [`ncmpi_mget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95383):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_schar(input_ncid input_num input_varids input_bufs)
@@ -619,9 +619,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3b4d054ba3ab200d).
 
-- [`document\netcdf\ncmpi_mget_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L85907)
+- [`document\netcdf\ncmpi_mget_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L95394)
 
-  **Форма вызова [`ncmpi_mget_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L85907):**
+  **Форма вызова [`ncmpi_mget_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L95394):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_schar_all(input_ncid input_num input_varids input_bufs)
@@ -633,9 +633,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3f0f2477189c5754).
 
-- [`document\netcdf\ncmpi_mget_var_short`](../../docs/core_catalog/bindings/document.lm2#L85875)
+- [`document\netcdf\ncmpi_mget_var_short`](../../docs/core_catalog/bindings/document.lm2#L95442)
 
-  **Форма вызова [`ncmpi_mget_var_short`](../../docs/core_catalog/bindings/document.lm2#L85875):**
+  **Форма вызова [`ncmpi_mget_var_short`](../../docs/core_catalog/bindings/document.lm2#L95442):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_short(input_ncid input_num input_varids input_bufs)
@@ -647,9 +647,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5206dfd00f3986df).
 
-- [`document\netcdf\ncmpi_mget_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L85883)
+- [`document\netcdf\ncmpi_mget_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L95452)
 
-  **Форма вызова [`ncmpi_mget_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L85883):**
+  **Форма вызова [`ncmpi_mget_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L95452):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_short_all(input_ncid input_num input_varids input_bufs)
@@ -661,9 +661,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ae364cd05eabe598).
 
-- [`document\netcdf\ncmpi_mget_var_text`](../../docs/core_catalog/bindings/document.lm2#L85563)
+- [`document\netcdf\ncmpi_mget_var_text`](../../docs/core_catalog/bindings/document.lm2#L90615)
 
-  **Форма вызова [`ncmpi_mget_var_text`](../../docs/core_catalog/bindings/document.lm2#L85563):**
+  **Форма вызова [`ncmpi_mget_var_text`](../../docs/core_catalog/bindings/document.lm2#L90615):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_text(input_ncid input_num input_varids input_bufs)
@@ -675,9 +675,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3bc32602882629ce).
 
-- [`document\netcdf\ncmpi_mget_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L85571)
+- [`document\netcdf\ncmpi_mget_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L90625)
 
-  **Форма вызова [`ncmpi_mget_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L85571):**
+  **Форма вызова [`ncmpi_mget_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L90625):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_text_all(input_ncid input_num input_varids input_bufs)
@@ -689,9 +689,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fa2e859f6aba6c22).
 
-- [`document\netcdf\ncmpi_mget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L85947)
+- [`document\netcdf\ncmpi_mget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L95499)
 
-  **Форма вызова [`ncmpi_mget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L85947):**
+  **Форма вызова [`ncmpi_mget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L95499):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_uchar(input_ncid input_num input_varids input_bufs)
@@ -703,9 +703,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_23c3562513f47745).
 
-- [`document\netcdf\ncmpi_mget_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85955)
+- [`document\netcdf\ncmpi_mget_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L95510)
 
-  **Форма вызова [`ncmpi_mget_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85955):**
+  **Форма вызова [`ncmpi_mget_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L95510):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_uchar_all(input_ncid input_num input_varids input_bufs)
@@ -717,9 +717,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cadb943596fee6b8).
 
-- [`document\netcdf\ncmpi_mget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L85995)
+- [`document\netcdf\ncmpi_mget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L95559)
 
-  **Форма вызова [`ncmpi_mget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L85995):**
+  **Форма вызова [`ncmpi_mget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L95559):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_uint(input_ncid input_num input_varids input_bufs)
@@ -731,9 +731,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_609f6e556181fe3c).
 
-- [`document\netcdf\ncmpi_mget_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L86003)
+- [`document\netcdf\ncmpi_mget_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L95570)
 
-  **Форма вызова [`ncmpi_mget_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L86003):**
+  **Форма вызова [`ncmpi_mget_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L95570):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_uint_all(input_ncid input_num input_varids input_bufs)
@@ -745,9 +745,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bc0be4362d50cc4e).
 
-- [`document\netcdf\ncmpi_mget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86067)
+- [`document\netcdf\ncmpi_mget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L95619)
 
-  **Форма вызова [`ncmpi_mget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86067):**
+  **Форма вызова [`ncmpi_mget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L95619):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_ulonglong(input_ncid input_num input_varids input_bufs)
@@ -759,9 +759,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9e3615d771adc6da).
 
-- [`document\netcdf\ncmpi_mget_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86075)
+- [`document\netcdf\ncmpi_mget_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L95630)
 
-  **Форма вызова [`ncmpi_mget_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86075):**
+  **Форма вызова [`ncmpi_mget_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L95630):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_ulonglong_all(input_ncid input_num input_varids input_bufs)
@@ -773,9 +773,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_47836c919ca17a6b).
 
-- [`document\netcdf\ncmpi_mget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L86091)
+- [`document\netcdf\ncmpi_mget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L95679)
 
-  **Форма вызова [`ncmpi_mget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L86091):**
+  **Форма вызова [`ncmpi_mget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L95679):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_ushort(input_ncid input_num input_varids input_bufs)
@@ -787,9 +787,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_125720ea623fa623).
 
-- [`document\netcdf\ncmpi_mget_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L86099)
+- [`document\netcdf\ncmpi_mget_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L95690)
 
-  **Форма вызова [`ncmpi_mget_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L86099):**
+  **Форма вызова [`ncmpi_mget_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L95690):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_var_ushort_all(input_ncid input_num input_varids input_bufs)
@@ -801,9 +801,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_fdfec6b9729cfae1).
 
-- [`document\netcdf\ncmpi_mget_vara`](../../docs/core_catalog/bindings/document.lm2#L84302)
+- [`document\netcdf\ncmpi_mget_vara`](../../docs/core_catalog/bindings/document.lm2#L94811)
 
-  **Форма вызова [`ncmpi_mget_vara`](../../docs/core_catalog/bindings/document.lm2#L84302):**
+  **Форма вызова [`ncmpi_mget_vara`](../../docs/core_catalog/bindings/document.lm2#L94811):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara(input_ncid input_num input_varids input_starts input_counts input_bufs input_bufcounts input_datatypes)
@@ -815,9 +815,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_64d89278d3fa7d93).
 
-- [`document\netcdf\ncmpi_mget_vara_all`](../../docs/core_catalog/bindings/document.lm2#L84314)
+- [`document\netcdf\ncmpi_mget_vara_all`](../../docs/core_catalog/bindings/document.lm2#L94829)
 
-  **Форма вызова [`ncmpi_mget_vara_all`](../../docs/core_catalog/bindings/document.lm2#L84314):**
+  **Форма вызова [`ncmpi_mget_vara_all`](../../docs/core_catalog/bindings/document.lm2#L94829):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_all(input_ncid input_num input_varids input_starts input_counts input_bufs input_bufcounts input_datatypes)
@@ -829,9 +829,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b7b6128c54a35531).
 
-- [`document\netcdf\ncmpi_mget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83005)
+- [`document\netcdf\ncmpi_mget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L93729)
 
-  **Форма вызова [`ncmpi_mget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L83005):**
+  **Форма вызова [`ncmpi_mget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L93729):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_double(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -843,9 +843,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_acadc66675c7fb53).
 
-- [`document\netcdf\ncmpi_mget_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L83015)
+- [`document\netcdf\ncmpi_mget_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L93743)
 
-  **Форма вызова [`ncmpi_mget_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L83015):**
+  **Форма вызова [`ncmpi_mget_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L93743):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_double_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -857,9 +857,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_156f72c54154a872).
 
-- [`document\netcdf\ncmpi_mget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L84526)
+- [`document\netcdf\ncmpi_mget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L92925)
 
-  **Форма вызова [`ncmpi_mget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L84526):**
+  **Форма вызова [`ncmpi_mget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L92925):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_float(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -871,9 +871,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_648826af1aa32c2b).
 
-- [`document\netcdf\ncmpi_mget_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L84536)
+- [`document\netcdf\ncmpi_mget_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L92939)
 
-  **Форма вызова [`ncmpi_mget_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L84536):**
+  **Форма вызова [`ncmpi_mget_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L92939):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_float_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -885,9 +885,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_30dc01c968d831e1).
 
-- [`document\netcdf\ncmpi_mget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83779)
+- [`document\netcdf\ncmpi_mget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L92157)
 
-  **Форма вызова [`ncmpi_mget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L83779):**
+  **Форма вызова [`ncmpi_mget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L92157):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_int(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -899,9 +899,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bcae9a91dcca996b).
 
-- [`document\netcdf\ncmpi_mget_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L83789)
+- [`document\netcdf\ncmpi_mget_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L92171)
 
-  **Форма вызова [`ncmpi_mget_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L83789):**
+  **Форма вызова [`ncmpi_mget_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L92171):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_int_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -913,9 +913,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_232aeacf2fb0a946).
 
-- [`document\netcdf\ncmpi_mget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83035)
+- [`document\netcdf\ncmpi_mget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L92323)
 
-  **Форма вызова [`ncmpi_mget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L83035):**
+  **Форма вызова [`ncmpi_mget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L92323):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_long(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -927,9 +927,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_20b7f2dd2bba4c12).
 
-- [`document\netcdf\ncmpi_mget_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L83045)
+- [`document\netcdf\ncmpi_mget_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L92337)
 
-  **Форма вызова [`ncmpi_mget_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L83045):**
+  **Форма вызова [`ncmpi_mget_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L92337):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_long_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -941,9 +941,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_2819b519be8afe9b).
 
-- [`document\netcdf\ncmpi_mget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83368)
+- [`document\netcdf\ncmpi_mget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L91891)
 
-  **Форма вызова [`ncmpi_mget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L83368):**
+  **Форма вызова [`ncmpi_mget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L91891):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_longlong(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -955,9 +955,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4c2395e994acc945).
 
-- [`document\netcdf\ncmpi_mget_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L83378)
+- [`document\netcdf\ncmpi_mget_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91905)
 
-  **Форма вызова [`ncmpi_mget_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L83378):**
+  **Форма вызова [`ncmpi_mget_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91905):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_longlong_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -969,9 +969,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_4543817488c0831e).
 
-- [`document\netcdf\ncmpi_mget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83494)
+- [`document\netcdf\ncmpi_mget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L92284)
 
-  **Форма вызова [`ncmpi_mget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L83494):**
+  **Форма вызова [`ncmpi_mget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L92284):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_schar(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -983,9 +983,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_178fd8952b19fbab).
 
-- [`document\netcdf\ncmpi_mget_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L83504)
+- [`document\netcdf\ncmpi_mget_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92299)
 
-  **Форма вызова [`ncmpi_mget_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L83504):**
+  **Форма вызова [`ncmpi_mget_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92299):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_schar_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -997,9 +997,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_77dcdb2fe59bd94c).
 
-- [`document\netcdf\ncmpi_mget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83398)
+- [`document\netcdf\ncmpi_mget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L93463)
 
-  **Форма вызова [`ncmpi_mget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L83398):**
+  **Форма вызова [`ncmpi_mget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L93463):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_short(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1011,9 +1011,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5bd777ad871da857).
 
-- [`document\netcdf\ncmpi_mget_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L83408)
+- [`document\netcdf\ncmpi_mget_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L93477)
 
-  **Форма вызова [`ncmpi_mget_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L83408):**
+  **Форма вызова [`ncmpi_mget_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L93477):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_short_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1025,9 +1025,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_cd7057a9ca0e48da).
 
-- [`document\netcdf\ncmpi_mget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85336)
+- [`document\netcdf\ncmpi_mget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L93551)
 
-  **Форма вызова [`ncmpi_mget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85336):**
+  **Форма вызова [`ncmpi_mget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L93551):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_text(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1039,9 +1039,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3fc0a711adccc3ae).
 
-- [`document\netcdf\ncmpi_mget_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L85346)
+- [`document\netcdf\ncmpi_mget_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L93565)
 
-  **Форма вызова [`ncmpi_mget_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L85346):**
+  **Форма вызова [`ncmpi_mget_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L93565):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_text_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1053,9 +1053,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ea4aca0f439fdbe3).
 
-- [`document\netcdf\ncmpi_mget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L82528)
+- [`document\netcdf\ncmpi_mget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L94592)
 
-  **Форма вызова [`ncmpi_mget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L82528):**
+  **Форма вызова [`ncmpi_mget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L94592):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_uchar(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1067,9 +1067,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a40efca855aeb51e).
 
-- [`document\netcdf\ncmpi_mget_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L82538)
+- [`document\netcdf\ncmpi_mget_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L94607)
 
-  **Форма вызова [`ncmpi_mget_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L82538):**
+  **Форма вызова [`ncmpi_mget_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L94607):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_uchar_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1081,9 +1081,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_22fd61c845a1e29e).
 
-- [`document\netcdf\ncmpi_mget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L84019)
+- [`document\netcdf\ncmpi_mget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L91661)
 
-  **Форма вызова [`ncmpi_mget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L84019):**
+  **Форма вызова [`ncmpi_mget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L91661):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_uint(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1095,9 +1095,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_97a70087cedd4025).
 
-- [`document\netcdf\ncmpi_mget_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L84029)
+- [`document\netcdf\ncmpi_mget_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L91676)
 
-  **Форма вызова [`ncmpi_mget_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L84029):**
+  **Форма вызова [`ncmpi_mget_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L91676):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_uint_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1109,9 +1109,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_7b39b14c5045cec3).
 
-- [`document\netcdf\ncmpi_mget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L85111)
+- [`document\netcdf\ncmpi_mget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L92362)
 
-  **Форма вызова [`ncmpi_mget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L85111):**
+  **Форма вызова [`ncmpi_mget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L92362):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_ulonglong(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1123,9 +1123,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_935bfa2dcb80e82f).
 
-- [`document\netcdf\ncmpi_mget_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L85121)
+- [`document\netcdf\ncmpi_mget_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L92377)
 
-  **Форма вызова [`ncmpi_mget_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L85121):**
+  **Форма вызова [`ncmpi_mget_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L92377):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_ulonglong_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1137,9 +1137,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5441e5800b0f34c5).
 
-- [`document\netcdf\ncmpi_mget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L84091)
+- [`document\netcdf\ncmpi_mget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L94632)
 
-  **Форма вызова [`ncmpi_mget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L84091):**
+  **Форма вызова [`ncmpi_mget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L94632):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_ushort(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1151,9 +1151,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_f574c0ea04c7d7f1).
 
-- [`document\netcdf\ncmpi_mget_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84101)
+- [`document\netcdf\ncmpi_mget_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L94647)
 
-  **Форма вызова [`ncmpi_mget_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84101):**
+  **Форма вызова [`ncmpi_mget_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L94647):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vara_ushort_all(input_ncid input_num input_varids input_starts input_counts input_bufs)
@@ -1165,9 +1165,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_17ba9dd1cc3ec84f).
 
-- [`document\netcdf\ncmpi_mget_varm`](../../docs/core_catalog/bindings/document.lm2#L84789)
+- [`document\netcdf\ncmpi_mget_varm`](../../docs/core_catalog/bindings/document.lm2#L91483)
 
-  **Форма вызова [`ncmpi_mget_varm`](../../docs/core_catalog/bindings/document.lm2#L84789):**
+  **Форма вызова [`ncmpi_mget_varm`](../../docs/core_catalog/bindings/document.lm2#L91483):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs input_bufcounts input_datatypes)
@@ -1179,9 +1179,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c3ea09509454244d).
 
-- [`document\netcdf\ncmpi_mget_varm_all`](../../docs/core_catalog/bindings/document.lm2#L84803)
+- [`document\netcdf\ncmpi_mget_varm_all`](../../docs/core_catalog/bindings/document.lm2#L91505)
 
-  **Форма вызова [`ncmpi_mget_varm_all`](../../docs/core_catalog/bindings/document.lm2#L84803):**
+  **Форма вызова [`ncmpi_mget_varm_all`](../../docs/core_catalog/bindings/document.lm2#L91505):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs input_bufcounts input_datatypes)
@@ -1193,9 +1193,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_0ee89cb60b635749).
 
-- [`document\netcdf\ncmpi_mget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L84494)
+- [`document\netcdf\ncmpi_mget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L93287)
 
-  **Форма вызова [`ncmpi_mget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L84494):**
+  **Форма вызова [`ncmpi_mget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L93287):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_double(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1207,9 +1207,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_efbfed10dbd79999).
 
-- [`document\netcdf\ncmpi_mget_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L84506)
+- [`document\netcdf\ncmpi_mget_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L93305)
 
-  **Форма вызова [`ncmpi_mget_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L84506):**
+  **Форма вызова [`ncmpi_mget_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L93305):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_double_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1221,9 +1221,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a66965c497210a96).
 
-- [`document\netcdf\ncmpi_mget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L82247)
+- [`document\netcdf\ncmpi_mget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L92631)
 
-  **Форма вызова [`ncmpi_mget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L82247):**
+  **Форма вызова [`ncmpi_mget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L92631):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_float(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1235,9 +1235,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a12ae7b3493cfdc4).
 
-- [`document\netcdf\ncmpi_mget_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L82259)
+- [`document\netcdf\ncmpi_mget_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L92649)
 
-  **Форма вызова [`ncmpi_mget_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L82259):**
+  **Форма вызова [`ncmpi_mget_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L92649):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_float_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1249,9 +1249,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_699b97a8089d5ed9).
 
-- [`document\netcdf\ncmpi_mget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84125)
+- [`document\netcdf\ncmpi_mget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L91580)
 
-  **Форма вызова [`ncmpi_mget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L84125):**
+  **Форма вызова [`ncmpi_mget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L91580):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_int(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1263,9 +1263,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1ed10a6afd7b1ed0).
 
-- [`document\netcdf\ncmpi_mget_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L84137)
+- [`document\netcdf\ncmpi_mget_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L91598)
 
-  **Форма вызова [`ncmpi_mget_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L84137):**
+  **Форма вызова [`ncmpi_mget_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L91598):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_int_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1277,9 +1277,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_7c3729bc5a4c0737).
 
-- [`document\netcdf\ncmpi_mget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L84656)
+- [`document\netcdf\ncmpi_mget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L94089)
 
-  **Форма вызова [`ncmpi_mget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L84656):**
+  **Форма вызова [`ncmpi_mget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L94089):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_long(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1291,9 +1291,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e605d3ea5aa8f15c).
 
-- [`document\netcdf\ncmpi_mget_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L84668)
+- [`document\netcdf\ncmpi_mget_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L94107)
 
-  **Форма вызова [`ncmpi_mget_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L84668):**
+  **Форма вызова [`ncmpi_mget_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L94107):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_long_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1305,9 +1305,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b8c3cf037c967ec6).
 
-- [`document\netcdf\ncmpi_mget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L85208)
+- [`document\netcdf\ncmpi_mget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L91379)
 
-  **Форма вызова [`ncmpi_mget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L85208):**
+  **Форма вызова [`ncmpi_mget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L91379):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_longlong(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1319,9 +1319,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_6826e89f6d68ae6b).
 
-- [`document\netcdf\ncmpi_mget_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85220)
+- [`document\netcdf\ncmpi_mget_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91397)
 
-  **Форма вызова [`ncmpi_mget_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L85220):**
+  **Форма вызова [`ncmpi_mget_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L91397):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_longlong_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1333,9 +1333,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_75292164c9b8c4b0).
 
-- [`document\netcdf\ncmpi_mget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L84368)
+- [`document\netcdf\ncmpi_mget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L94458)
 
-  **Форма вызова [`ncmpi_mget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L84368):**
+  **Форма вызова [`ncmpi_mget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L94458):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_schar(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1347,9 +1347,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_8f37af81cd231d0c).
 
-- [`document\netcdf\ncmpi_mget_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L84380)
+- [`document\netcdf\ncmpi_mget_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L94477)
 
-  **Форма вызова [`ncmpi_mget_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L84380):**
+  **Форма вызова [`ncmpi_mget_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L94477):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_schar_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1361,9 +1361,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_373994c05f5fe844).
 
-- [`document\netcdf\ncmpi_mget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L85469)
+- [`document\netcdf\ncmpi_mget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L92838)
 
-  **Форма вызова [`ncmpi_mget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L85469):**
+  **Форма вызова [`ncmpi_mget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L92838):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_short(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1375,9 +1375,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_67f34423994edae5).
 
-- [`document\netcdf\ncmpi_mget_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L85481)
+- [`document\netcdf\ncmpi_mget_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L92856)
 
-  **Форма вызова [`ncmpi_mget_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L85481):**
+  **Форма вызова [`ncmpi_mget_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L92856):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_short_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1389,9 +1389,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3b54b1f611532195).
 
-- [`document\netcdf\ncmpi_mget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L84749)
+- [`document\netcdf\ncmpi_mget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L93868)
 
-  **Форма вызова [`ncmpi_mget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L84749):**
+  **Форма вызова [`ncmpi_mget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L93868):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_text(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1403,9 +1403,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c846c4144904edc7).
 
-- [`document\netcdf\ncmpi_mget_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L84761)
+- [`document\netcdf\ncmpi_mget_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L93886)
 
-  **Форма вызова [`ncmpi_mget_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L84761):**
+  **Форма вызова [`ncmpi_mget_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L93886):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_text_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1417,9 +1417,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a610e19c3060ba35).
 
-- [`document\netcdf\ncmpi_mget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L83813)
+- [`document\netcdf\ncmpi_mget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L93962)
 
-  **Форма вызова [`ncmpi_mget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L83813):**
+  **Форма вызова [`ncmpi_mget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L93962):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_uchar(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1431,9 +1431,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d8defc551e6ef64b).
 
-- [`document\netcdf\ncmpi_mget_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L83825)
+- [`document\netcdf\ncmpi_mget_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93981)
 
-  **Форма вызова [`ncmpi_mget_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L83825):**
+  **Форма вызова [`ncmpi_mget_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L93981):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_uchar_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1445,9 +1445,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_88efedb0d178c232).
 
-- [`document\netcdf\ncmpi_mget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L85505)
+- [`document\netcdf\ncmpi_mget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L92453)
 
-  **Форма вызова [`ncmpi_mget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L85505):**
+  **Форма вызова [`ncmpi_mget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L92453):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_uint(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1459,9 +1459,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5e44019d61320113).
 
-- [`document\netcdf\ncmpi_mget_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L85517)
+- [`document\netcdf\ncmpi_mget_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92472)
 
-  **Форма вызова [`ncmpi_mget_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L85517):**
+  **Форма вызова [`ncmpi_mget_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92472):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_uint_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1473,9 +1473,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_053eef216e765421).
 
-- [`document\netcdf\ncmpi_mget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82973)
+- [`document\netcdf\ncmpi_mget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93596)
 
-  **Форма вызова [`ncmpi_mget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L82973):**
+  **Форма вызова [`ncmpi_mget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L93596):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_ulonglong(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1487,9 +1487,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_5fdfb78fe3ea40c7).
 
-- [`document\netcdf\ncmpi_mget_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L82985)
+- [`document\netcdf\ncmpi_mget_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93615)
 
-  **Форма вызова [`ncmpi_mget_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L82985):**
+  **Форма вызова [`ncmpi_mget_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L93615):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_ulonglong_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1501,9 +1501,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_1ddb8055c78595f8).
 
-- [`document\netcdf\ncmpi_mget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L84560)
+- [`document\netcdf\ncmpi_mget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L93774)
 
-  **Форма вызова [`ncmpi_mget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L84560):**
+  **Форма вызова [`ncmpi_mget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L93774):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_ushort(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1515,9 +1515,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b2b7c2c11da6079c).
 
-- [`document\netcdf\ncmpi_mget_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84572)
+- [`document\netcdf\ncmpi_mget_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93793)
 
-  **Форма вызова [`ncmpi_mget_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L84572):**
+  **Форма вызова [`ncmpi_mget_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93793):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_varm_ushort_all(input_ncid input_num input_varids input_starts input_counts input_strides input_imaps input_bufs)
@@ -1529,9 +1529,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_267cd02ee9c87e69).
 
-- [`document\netcdf\ncmpi_mget_vars`](../../docs/core_catalog/bindings/document.lm2#L84829)
+- [`document\netcdf\ncmpi_mget_vars`](../../docs/core_catalog/bindings/document.lm2#L93015)
 
-  **Форма вызова [`ncmpi_mget_vars`](../../docs/core_catalog/bindings/document.lm2#L84829):**
+  **Форма вызова [`ncmpi_mget_vars`](../../docs/core_catalog/bindings/document.lm2#L93015):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs input_bufcounts input_datatypes)
@@ -1543,9 +1543,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_944afeafdae59c9c).
 
-- [`document\netcdf\ncmpi_mget_vars_all`](../../docs/core_catalog/bindings/document.lm2#L84842)
+- [`document\netcdf\ncmpi_mget_vars_all`](../../docs/core_catalog/bindings/document.lm2#L93035)
 
-  **Форма вызова [`ncmpi_mget_vars_all`](../../docs/core_catalog/bindings/document.lm2#L84842):**
+  **Форма вызова [`ncmpi_mget_vars_all`](../../docs/core_catalog/bindings/document.lm2#L93035):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs input_bufcounts input_datatypes)
@@ -1557,9 +1557,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_306dab8d9b0123f2).
 
-- [`document\netcdf\ncmpi_mget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84228)
+- [`document\netcdf\ncmpi_mget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L93423)
 
-  **Форма вызова [`ncmpi_mget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L84228):**
+  **Форма вызова [`ncmpi_mget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L93423):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_double(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1571,9 +1571,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_545c7d6a36a48b7d).
 
-- [`document\netcdf\ncmpi_mget_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L84239)
+- [`document\netcdf\ncmpi_mget_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L93439)
 
-  **Форма вызова [`ncmpi_mget_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L84239):**
+  **Форма вызова [`ncmpi_mget_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L93439):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_double_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1585,9 +1585,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c2c7806bfcbd54aa).
 
-- [`document\netcdf\ncmpi_mget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L83241)
+- [`document\netcdf\ncmpi_mget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L92499)
 
-  **Форма вызова [`ncmpi_mget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L83241):**
+  **Форма вызова [`ncmpi_mget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L92499):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_float(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1599,9 +1599,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_bcee465ea230fc2d).
 
-- [`document\netcdf\ncmpi_mget_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L83252)
+- [`document\netcdf\ncmpi_mget_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L92515)
 
-  **Форма вызова [`ncmpi_mget_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L83252):**
+  **Форма вызова [`ncmpi_mget_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L92515):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_float_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1613,9 +1613,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_29db225d60468164).
 
-- [`document\netcdf\ncmpi_mget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L84957)
+- [`document\netcdf\ncmpi_mget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L92542)
 
-  **Форма вызова [`ncmpi_mget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L84957):**
+  **Форма вызова [`ncmpi_mget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L92542):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_int(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1627,9 +1627,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_d7a28e7be8506d31).
 
-- [`document\netcdf\ncmpi_mget_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L84968)
+- [`document\netcdf\ncmpi_mget_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L92558)
 
-  **Форма вызова [`ncmpi_mget_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L84968):**
+  **Форма вызова [`ncmpi_mget_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L92558):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_int_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1641,9 +1641,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_414f901af622015e).
 
-- [`document\netcdf\ncmpi_mget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L82809)
+- [`document\netcdf\ncmpi_mget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L92966)
 
-  **Форма вызова [`ncmpi_mget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L82809):**
+  **Форма вызова [`ncmpi_mget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L92966):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_long(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1655,9 +1655,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_6fbbb43aa01f55c6).
 
-- [`document\netcdf\ncmpi_mget_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L82820)
+- [`document\netcdf\ncmpi_mget_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L92982)
 
-  **Форма вызова [`ncmpi_mget_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L82820):**
+  **Форма вызова [`ncmpi_mget_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L92982):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_long_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1669,9 +1669,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_948a6164163b0422).
 
-- [`document\netcdf\ncmpi_mget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L83121)
+- [`document\netcdf\ncmpi_mget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L94411)
 
-  **Форма вызова [`ncmpi_mget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L83121):**
+  **Форма вызова [`ncmpi_mget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L94411):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_longlong(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1683,9 +1683,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e41a3f6dd21f3e4c).
 
-- [`document\netcdf\ncmpi_mget_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L83132)
+- [`document\netcdf\ncmpi_mget_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L94427)
 
-  **Форма вызова [`ncmpi_mget_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L83132):**
+  **Форма вызова [`ncmpi_mget_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L94427):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_longlong_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1697,9 +1697,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_a64232fa66ebd4f2).
 
-- [`document\netcdf\ncmpi_mget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L82341)
+- [`document\netcdf\ncmpi_mget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L91983)
 
-  **Форма вызова [`ncmpi_mget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L82341):**
+  **Форма вызова [`ncmpi_mget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L91983):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_schar(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1711,9 +1711,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_3a6a373f1920612b).
 
-- [`document\netcdf\ncmpi_mget_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82352)
+- [`document\netcdf\ncmpi_mget_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92000)
 
-  **Форма вызова [`ncmpi_mget_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82352):**
+  **Форма вызова [`ncmpi_mget_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L92000):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_schar_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1725,9 +1725,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9f64f71f568d10ce).
 
-- [`document\netcdf\ncmpi_mget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L83553)
+- [`document\netcdf\ncmpi_mget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L94674)
 
-  **Форма вызова [`ncmpi_mget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L83553):**
+  **Форма вызова [`ncmpi_mget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L94674):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_short(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1739,9 +1739,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e5dc4c9e90d13582).
 
-- [`document\netcdf\ncmpi_mget_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L83564)
+- [`document\netcdf\ncmpi_mget_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L94690)
 
-  **Форма вызова [`ncmpi_mget_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L83564):**
+  **Форма вызова [`ncmpi_mget_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L94690):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_short_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1753,9 +1753,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_921b6f246b3b97ee).
 
-- [`document\netcdf\ncmpi_mget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L84594)
+- [`document\netcdf\ncmpi_mget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L93241)
 
-  **Форма вызова [`ncmpi_mget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L84594):**
+  **Форма вызова [`ncmpi_mget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L93241):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_text(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1767,9 +1767,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_738de9567645de5b).
 
-- [`document\netcdf\ncmpi_mget_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L84605)
+- [`document\netcdf\ncmpi_mget_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L93257)
 
-  **Форма вызова [`ncmpi_mget_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L84605):**
+  **Форма вызова [`ncmpi_mget_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L93257):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_text_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1781,9 +1781,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c835c11486e90ce3).
 
-- [`document\netcdf\ncmpi_mget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L82749)
+- [`document\netcdf\ncmpi_mget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L92884)
 
-  **Форма вызова [`ncmpi_mget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L82749):**
+  **Форма вызова [`ncmpi_mget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L92884):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_uchar(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1795,9 +1795,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_136bc6713cdd6ad5).
 
-- [`document\netcdf\ncmpi_mget_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L82760)
+- [`document\netcdf\ncmpi_mget_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L92901)
 
-  **Форма вызова [`ncmpi_mget_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L82760):**
+  **Форма вызова [`ncmpi_mget_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L92901):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_uchar_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1809,9 +1809,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_640a2d414aa9b37f).
 
-- [`document\netcdf\ncmpi_mget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L83208)
+- [`document\netcdf\ncmpi_mget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L92791)
 
-  **Форма вызова [`ncmpi_mget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L83208):**
+  **Форма вызова [`ncmpi_mget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L92791):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_uint(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1823,9 +1823,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_efc0da105dfed368).
 
-- [`document\netcdf\ncmpi_mget_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L83219)
+- [`document\netcdf\ncmpi_mget_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92808)
 
-  **Форма вызова [`ncmpi_mget_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L83219):**
+  **Форма вызова [`ncmpi_mget_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L92808):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_uint_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1837,9 +1837,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9d3fa485acacfb33).
 
-- [`document\netcdf\ncmpi_mget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83847)
+- [`document\netcdf\ncmpi_mget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L91533)
 
-  **Форма вызова [`ncmpi_mget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83847):**
+  **Форма вызова [`ncmpi_mget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L91533):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_ulonglong(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1851,9 +1851,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_b16e9edfe9bce51a).
 
-- [`document\netcdf\ncmpi_mget_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83858)
+- [`document\netcdf\ncmpi_mget_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L91550)
 
-  **Форма вызова [`ncmpi_mget_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83858):**
+  **Форма вызова [`ncmpi_mget_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L91550):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_ulonglong_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1865,9 +1865,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c48f76fb1ed5be66).
 
-- [`document\netcdf\ncmpi_mget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L82281)
+- [`document\netcdf\ncmpi_mget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L93643)
 
-  **Форма вызова [`ncmpi_mget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L82281):**
+  **Форма вызова [`ncmpi_mget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L93643):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_ushort(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1879,9 +1879,9 @@ varn задаёт несколько прямоугольных областей
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ebb0e1c2982d0d5e).
 
-- [`document\netcdf\ncmpi_mget_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L82292)
+- [`document\netcdf\ncmpi_mget_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93660)
 
-  **Форма вызова [`ncmpi_mget_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L82292):**
+  **Форма вызова [`ncmpi_mget_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L93660):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_mget_vars_ushort_all(input_ncid input_num input_varids input_starts input_counts input_strides input_bufs)
@@ -1906,9 +1906,9 @@ stride выбирает расстояние между соседними эл�
 | `bufcount`, `buftype` | Обобщённый PnetCDF-интерфейс описывает память количеством и MPI datatype; filetype задаёт расположение данных в файле для vard. |
 | `req` | Получает идентификатор неблокирующего запроса. Его передают wait/wait_all; используемый запросом буфер сохраняют до завершения. |
 
-- [`document\netcdf\ncmpi_iget_vars`](../../docs/core_catalog/bindings/document.lm2#L75477)
+- [`document\netcdf\ncmpi_iget_vars`](../../docs/core_catalog/bindings/document.lm2#L87895)
 
-  **Форма вызова [`ncmpi_iget_vars`](../../docs/core_catalog/bindings/document.lm2#L75477):**
+  **Форма вызова [`ncmpi_iget_vars`](../../docs/core_catalog/bindings/document.lm2#L87895):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype input_req)
@@ -1920,9 +1920,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c37d02cf559dc440).
 
-- [`document\netcdf\ncmpi_iget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L78755)
+- [`document\netcdf\ncmpi_iget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L88174)
 
-  **Форма вызова [`ncmpi_iget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L78755):**
+  **Форма вызова [`ncmpi_iget_vars_double`](../../docs/core_catalog/bindings/document.lm2#L88174):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_double(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -1934,9 +1934,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ab341a0345c1a4ed).
 
-- [`document\netcdf\ncmpi_iget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L76190)
+- [`document\netcdf\ncmpi_iget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L86090)
 
-  **Форма вызова [`ncmpi_iget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L76190):**
+  **Форма вызова [`ncmpi_iget_vars_float`](../../docs/core_catalog/bindings/document.lm2#L86090):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_float(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -1948,9 +1948,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_9a8c59c146dc779d).
 
-- [`document\netcdf\ncmpi_iget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73584)
+- [`document\netcdf\ncmpi_iget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L89247)
 
-  **Форма вызова [`ncmpi_iget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L73584):**
+  **Форма вызова [`ncmpi_iget_vars_int`](../../docs/core_catalog/bindings/document.lm2#L89247):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_int(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -1962,9 +1962,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c2c26d62b9aad4e5).
 
-- [`document\netcdf\ncmpi_iget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L78215)
+- [`document\netcdf\ncmpi_iget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L88793)
 
-  **Форма вызова [`ncmpi_iget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L78215):**
+  **Форма вызова [`ncmpi_iget_vars_long`](../../docs/core_catalog/bindings/document.lm2#L88793):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_long(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -1976,9 +1976,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_237f552d6a278b2f).
 
-- [`document\netcdf\ncmpi_iget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L76811)
+- [`document\netcdf\ncmpi_iget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L88443)
 
-  **Форма вызова [`ncmpi_iget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L76811):**
+  **Форма вызова [`ncmpi_iget_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L88443):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_longlong(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -1990,9 +1990,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c8bf677cb9b6da8e).
 
-- [`document\netcdf\ncmpi_iget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L75340)
+- [`document\netcdf\ncmpi_iget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L86189)
 
-  **Форма вызова [`ncmpi_iget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L75340):**
+  **Форма вызова [`ncmpi_iget_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L86189):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_schar(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2004,9 +2004,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_e198299646ef1298).
 
-- [`document\netcdf\ncmpi_iget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L74015)
+- [`document\netcdf\ncmpi_iget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87665)
 
-  **Форма вызова [`ncmpi_iget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L74015):**
+  **Форма вызова [`ncmpi_iget_vars_short`](../../docs/core_catalog/bindings/document.lm2#L87665):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_short(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2018,9 +2018,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_ff912790c8b1332c).
 
-- [`document\netcdf\ncmpi_iget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73707)
+- [`document\netcdf\ncmpi_iget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L88236)
 
-  **Форма вызова [`ncmpi_iget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73707):**
+  **Форма вызова [`ncmpi_iget_vars_text`](../../docs/core_catalog/bindings/document.lm2#L88236):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_text(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2032,9 +2032,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c609df145901b24f).
 
-- [`document\netcdf\ncmpi_iget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74229)
+- [`document\netcdf\ncmpi_iget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L88102)
 
-  **Форма вызова [`ncmpi_iget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74229):**
+  **Форма вызова [`ncmpi_iget_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L88102):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_uchar(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2046,9 +2046,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_c21bdcc3a1993262).
 
-- [`document\netcdf\ncmpi_iget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L77085)
+- [`document\netcdf\ncmpi_iget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L88974)
 
-  **Форма вызова [`ncmpi_iget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L77085):**
+  **Форма вызова [`ncmpi_iget_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L88974):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_uint(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2060,9 +2060,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_dffc16af6090ff58).
 
-- [`document\netcdf\ncmpi_iget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75042)
+- [`document\netcdf\ncmpi_iget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88639)
 
-  **Форма вызова [`ncmpi_iget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75042):**
+  **Форма вызова [`ncmpi_iget_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88639):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2074,9 +2074,9 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.ru.md#method-capi_42139ed7a637a461).
 
-- [`document\netcdf\ncmpi_iget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L76590)
+- [`document\netcdf\ncmpi_iget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L88948)
 
-  **Форма вызова [`ncmpi_iget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L76590):**
+  **Форма вызова [`ncmpi_iget_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L88948):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vars_ushort(input_ncid input_varid input_start input_count input_stride input_ip input_req)
@@ -2097,11 +2097,11 @@ stride выбирает расстояние между соседними эл�
 | `startp`, `countp`, `indexp` | Indexp/start выбирает начальные координаты от 0, count — число элементов по каждой оси. Varn использует num пар starts/counts, mget/mput — num переменных из varids. |
 | `stridep`, `imapp` | Stride задаёт шаг по координатам файла. Imap задаёт шаг между элементами по осям в памяти, в единицах элементов, а не байтов; массивы относятся к отдельным переменным. |
 
-- [`document\netcdf\ncrecget`](../../docs/core_catalog/bindings/document.lm2#L65067)
+- [`document\netcdf\ncrecget`](../../docs/core_catalog/bindings/document.lm2#L76846)
 
   **Результат:** 0 — успех, -1 — ошибка.
 
-  **Форма вызова [`ncrecget`](../../docs/core_catalog/bindings/document.lm2#L65067):**
+  **Форма вызова [`ncrecget`](../../docs/core_catalog/bindings/document.lm2#L76846):**
 
   ```lm2
   document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
@@ -2113,11 +2113,11 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_8c40be87d49f1d65).
 
-- [`document\netcdf\ncvarget`](../../docs/core_catalog/bindings/document.lm2#L67004)
+- [`document\netcdf\ncvarget`](../../docs/core_catalog/bindings/document.lm2#L72836)
 
   **Результат:** 0 для успеха или -1 для неудачи.
 
-  **Форма вызова [`ncvarget`](../../docs/core_catalog/bindings/document.lm2#L67004):**
+  **Форма вызова [`ncvarget`](../../docs/core_catalog/bindings/document.lm2#L72836):**
 
   ```lm2
   document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
@@ -2129,11 +2129,11 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_105cb237ef9768d9).
 
-- [`document\netcdf\ncvarget1`](../../docs/core_catalog/bindings/document.lm2#L67056)
+- [`document\netcdf\ncvarget1`](../../docs/core_catalog/bindings/document.lm2#L72870)
 
   **Результат:** 0 для успеха или -1 для неудачи.
 
-  **Форма вызова [`ncvarget1`](../../docs/core_catalog/bindings/document.lm2#L67056):**
+  **Форма вызова [`ncvarget1`](../../docs/core_catalog/bindings/document.lm2#L72870):**
 
   ```lm2
   document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
@@ -2145,11 +2145,11 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_0c865f69cbc75cca).
 
-- [`document\netcdf\ncvargetg`](../../docs/core_catalog/bindings/document.lm2#L66985)
+- [`document\netcdf\ncvargetg`](../../docs/core_catalog/bindings/document.lm2#L72756)
 
   **Результат:** 0 для успеха или -1 для неудачи.
 
-  **Форма вызова [`ncvargetg`](../../docs/core_catalog/bindings/document.lm2#L66985):**
+  **Форма вызова [`ncvargetg`](../../docs/core_catalog/bindings/document.lm2#L72756):**
 
   ```lm2
   document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2161,11 +2161,11 @@ stride выбирает расстояние между соседними эл�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.ru.md#method-capi_42ecfed0dd66b69f).
 
-- [`document\netcdf\ncvargets`](../../docs/core_catalog/bindings/document.lm2#L67025)
+- [`document\netcdf\ncvargets`](../../docs/core_catalog/bindings/document.lm2#L72798)
 
   **Результат:** 0 для успеха или -1 для неудачи.
 
-  **Форма вызова [`ncvargets`](../../docs/core_catalog/bindings/document.lm2#L67025):**
+  **Форма вызова [`ncvargets`](../../docs/core_catalog/bindings/document.lm2#L72798):**
 
   ```lm2
   document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)

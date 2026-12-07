@@ -13,10 +13,10 @@ A container is first split into streams and packets; a decoder then receives com
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | h264bsd | [Help](../../docs/core_catalog/bindings/media_h264bsd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L8) | Decode H.264 bitstreams and use the scalar code-word utilities in the retained non-NEON profile. |
-| jo_mpeg | [Help](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2009) | Writing video frames to an MPEG stream. |
-| minih264 | [Help](../../docs/core_catalog/bindings/media_minih264.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2031) | Encode H.264 with caller-allocated persistent and scratch storage after checking frame-creation parameters. |
-| nestegg | [Help](../../docs/core_catalog/bindings/media_nestegg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2111) | Demultiplex WebM/Matroska and inspect container headers without opening a network connection. |
-| pl_mpeg | [Help](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2734) | Demultiplex and decode MPEG streams through explicit buffers and callbacks. |
+| jo_mpeg | [Help](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2319) | Writing video frames to an MPEG stream. |
+| minih264 | [Help](../../docs/core_catalog/bindings/media_minih264.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2341) | Encode H.264 with caller-allocated persistent and scratch storage after checking frame-creation parameters. |
+| nestegg | [Help](../../docs/core_catalog/bindings/media_nestegg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L2471) | Demultiplex WebM/Matroska and inspect container headers without opening a network connection. |
+| pl_mpeg | [Help](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2) | [Adapters](../../docs/core_catalog/bindings/video.lm2#L3154) | Demultiplex and decode MPEG streams through explicit buffers and callbacks. |
 
 ## Contents
 
@@ -45,7 +45,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5951aef988d939ad).
 
-- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596)
+- [`video\h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734)
 
   ------------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1596):**
+  **Call shape [`h264bsdAllocateDpbImage`](../../docs/core_catalog/bindings/video.lm2#L1734):**
 
   ```lm2
   video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
@@ -65,7 +65,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c493a317820c48d2).
 
-- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867)
+- [`video\h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232)
 
   ------------------------------------------------------------------------------
 
@@ -74,7 +74,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L867):**
+  **Call shape [`h264bsdCheckFrameNum`](../../docs/core_catalog/bindings/video.lm2#L1232):**
 
   ```lm2
   video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
@@ -86,7 +86,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_81591d8beefe24c3).
 
-- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200)
+- [`video\h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277)
 
   ------------------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L200):**
+  **Call shape [`h264bsdCheckGapsInFrameNum`](../../docs/core_catalog/bindings/video.lm2#L277):**
 
   ```lm2
   video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
@@ -109,7 +109,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_854002bebf34e96e).
 
-- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659)
+- [`video\h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797)
 
   ------------------------------------------------------------------------------
 
@@ -118,7 +118,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1659):**
+  **Call shape [`h264bsdCheckValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1797):**
 
   ```lm2
   video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
@@ -130,7 +130,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_90e7a9011b0c9f94).
 
-- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145)
+- [`video\h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619)
 
   ------------------------------------------------------------------------------
 
@@ -138,7 +138,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L145):**
+  **Call shape [`h264bsdConvertToBGRA`](../../docs/core_catalog/bindings/video.lm2#L1619):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
@@ -150,7 +150,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_98a5337727438e35).
 
-- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155)
+- [`video\h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629)
 
   ------------------------------------------------------------------------------
 
@@ -158,7 +158,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L155):**
+  **Call shape [`h264bsdConvertToRGBA`](../../docs/core_catalog/bindings/video.lm2#L1629):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
@@ -170,7 +170,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_264231cb63c00539).
 
-- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165)
+- [`video\h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639)
 
   ------------------------------------------------------------------------------
 
@@ -178,7 +178,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L165):**
+  **Call shape [`h264bsdConvertToYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L1639):**
 
   ```lm2
   video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
@@ -190,7 +190,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_29584b41e7b9e2a0).
 
-- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784)
+- [`video\h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759)
 
   ------------------------------------------------------------------------------
 
@@ -198,7 +198,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L784):**
+  **Call shape [`h264bsdCroppingParams`](../../docs/core_catalog/bindings/video.lm2#L759):**
 
   ```lm2
   video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
@@ -210,7 +210,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_439d7a02394763d4).
 
-- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807)
+- [`video\h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782)
 
   ------------------------------------------------------------------------------
 
@@ -224,7 +224,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L807):**
+  **Call shape [`h264bsdDecode`](../../docs/core_catalog/bindings/video.lm2#L782):**
 
   ```lm2
   video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
@@ -236,7 +236,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c1b625c2f0adf553).
 
-- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186)
+- [`video\h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157)
 
   ------------------------------------------------------------------------------
 
@@ -245,7 +245,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1186):**
+  **Call shape [`h264bsdDecodeExpGolombMapped`](../../docs/core_catalog/bindings/video.lm2#L1157):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
@@ -257,7 +257,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_178837f759e78f26).
 
-- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882)
+- [`video\h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853)
 
   ------------------------------------------------------------------------------
 
@@ -266,7 +266,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L882):**
+  **Call shape [`h264bsdDecodeExpGolombSigned`](../../docs/core_catalog/bindings/video.lm2#L853):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
@@ -278,7 +278,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a0d615548b14b32e).
 
-- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170)
+- [`video\h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141)
 
   ------------------------------------------------------------------------------
 
@@ -287,7 +287,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1170):**
+  **Call shape [`h264bsdDecodeExpGolombTruncated`](../../docs/core_catalog/bindings/video.lm2#L1141):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
@@ -299,7 +299,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_79617c18407b9545).
 
-- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153)
+- [`video\h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124)
 
   ------------------------------------------------------------------------------
 
@@ -309,7 +309,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1153):**
+  **Call shape [`h264bsdDecodeExpGolombUnsigned`](../../docs/core_catalog/bindings/video.lm2#L1124):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
@@ -321,7 +321,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a886825cfffaf152).
 
-- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505)
+- [`video\h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498)
 
   ------------------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L505):**
+  **Call shape [`h264bsdDecodeMacroblock`](../../docs/core_catalog/bindings/video.lm2#L498):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
@@ -342,7 +342,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f127c7289ff61b3f).
 
-- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923)
+- [`video\h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894)
 
   ------------------------------------------------------------------------------
 
@@ -351,7 +351,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L923):**
+  **Call shape [`h264bsdDecodeMacroblockLayer`](../../docs/core_catalog/bindings/video.lm2#L894):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
@@ -363,7 +363,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1d8d36d391e6dd1d).
 
-- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938)
+- [`video\h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909)
 
   ------------------------------------------------------------------------------
 
@@ -372,7 +372,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L938):**
+  **Call shape [`h264bsdDecodeNalUnit`](../../docs/core_catalog/bindings/video.lm2#L909):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
@@ -384,7 +384,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6f60c16618fc31a5).
 
-- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588)
+- [`video\h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619)
 
   ------------------------------------------------------------------------------
 
@@ -392,7 +392,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L588):**
+  **Call shape [`h264bsdDecodePicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L619):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
@@ -404,7 +404,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f39c65f309ebcf44).
 
-- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972)
+- [`video\h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943)
 
   ------------------------------------------------------------------------------
 
@@ -414,7 +414,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L972):**
+  **Call shape [`h264bsdDecodePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L943):**
 
   ```lm2
   video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
@@ -426,7 +426,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_be94eaeff1db64dd).
 
-- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902)
+- [`video\h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873)
 
   ------------------------------------------------------------------------------
 
@@ -438,7 +438,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L902):**
+  **Call shape [`h264bsdDecodeResidualBlockCavlc`](../../docs/core_catalog/bindings/video.lm2#L873):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
@@ -450,11 +450,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_020e9d6074e0b5d6).
 
-- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084)
+- [`video\h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1084):**
+  **Call shape [`h264bsdDecodeSeiMessage`](../../docs/core_catalog/bindings/video.lm2#L1055):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
@@ -466,7 +466,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_797ef26fa893361f).
 
-- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987)
+- [`video\h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958)
 
   ------------------------------------------------------------------------------
 
@@ -476,7 +476,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L987):**
+  **Call shape [`h264bsdDecodeSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L958):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
@@ -488,7 +488,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e90b532a937a7790).
 
-- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124)
+- [`video\h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095)
 
   ------------------------------------------------------------------------------
 
@@ -497,7 +497,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1124):**
+  **Call shape [`h264bsdDecodeSliceData`](../../docs/core_catalog/bindings/video.lm2#L1095):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
@@ -509,7 +509,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_9ba2b212d6e708d9).
 
-- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256)
+- [`video\h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270)
 
   ------------------------------------------------------------------------------
 
@@ -517,7 +517,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1256):**
+  **Call shape [`h264bsdDecodeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L1270):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
@@ -529,7 +529,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_b543ee9a4291dc61).
 
-- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105)
+- [`video\h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076)
 
   ------------------------------------------------------------------------------
 
@@ -538,7 +538,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1105):**
+  **Call shape [`h264bsdDecodeSliceHeader`](../../docs/core_catalog/bindings/video.lm2#L1076):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
@@ -550,7 +550,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c50b0b5fcf92f1b4).
 
-- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201)
+- [`video\h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172)
 
   ------------------------------------------------------------------------------
 
@@ -559,7 +559,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1201):**
+  **Call shape [`h264bsdDecodeVuiParameters`](../../docs/core_catalog/bindings/video.lm2#L1172):**
 
   ```lm2
   video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
@@ -571,7 +571,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1617ef3ec9108f8f).
 
-- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584)
+- [`video\h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722)
 
   ------------------------------------------------------------------------------
 
@@ -580,7 +580,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1584):**
+  **Call shape [`h264bsdDpbOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L1722):**
 
   ```lm2
   video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
@@ -592,9 +592,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_56edf3d82b3b6999).
 
-- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361)
+- [`video\h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362)
 
-  **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L361):**
+  **Call shape [`h264bsdFilterPicture`](../../docs/core_catalog/bindings/video.lm2#L362):**
 
   ```lm2
   video\h264bsd\h264bsdFilterPicture(input_image input_mb)
@@ -606,11 +606,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dc57902dcaabb57f).
 
-- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726)
+- [`video\h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1726):**
+  **Call shape [`h264bsdFlushBuffer`](../../docs/core_catalog/bindings/video.lm2#L1864):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBuffer(input_pStorage)
@@ -622,7 +622,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3f1b68bc2b3b62eb).
 
-- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733)
+- [`video\h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871)
 
   ------------------------------------------------------------------------------
 
@@ -630,7 +630,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1733):**
+  **Call shape [`h264bsdFree`](../../docs/core_catalog/bindings/video.lm2#L1871):**
 
   ```lm2
   video\h264bsd\h264bsdFree(input_pStorage)
@@ -642,7 +642,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c7c21b60f0282daa).
 
-- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614)
+- [`video\h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808)
 
   ------------------------------------------------------------------------------
 
@@ -650,7 +650,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L614):**
+  **Call shape [`h264bsdInit`](../../docs/core_catalog/bindings/video.lm2#L808):**
 
   ```lm2
   video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
@@ -662,7 +662,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e999410b22010c2b).
 
-- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667)
+- [`video\h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805)
 
   ------------------------------------------------------------------------------
 
@@ -671,7 +671,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1667):**
+  **Call shape [`h264bsdIsEndOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1805):**
 
   ```lm2
   video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
@@ -683,7 +683,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_244dbf9ddb9f073f).
 
-- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675)
+- [`video\h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813)
 
   ------------------------------------------------------------------------------
 
@@ -692,7 +692,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1675):**
+  **Call shape [`h264bsdIsStartOfPicture`](../../docs/core_catalog/bindings/video.lm2#L1813):**
 
   ```lm2
   video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
@@ -704,11 +704,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4f267c23a1fa8cd7).
 
-- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681)
+- [`video\h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1681):**
+  **Call shape [`h264bsdMatrixCoefficients`](../../docs/core_catalog/bindings/video.lm2#L1819):**
 
   ```lm2
   video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
@@ -720,7 +720,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_18db15f107ca08ac).
 
-- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763)
+- [`video\h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738)
 
   ------------------------------------------------------------------------------
 
@@ -729,7 +729,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L763):**
+  **Call shape [`h264bsdNextOutputPicture`](../../docs/core_catalog/bindings/video.lm2#L738):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -741,7 +741,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c063a63c80af8cae).
 
-- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723)
+- [`video\h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698)
 
   ------------------------------------------------------------------------------
 
@@ -750,7 +750,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L723):**
+  **Call shape [`h264bsdNextOutputPictureBGRA`](../../docs/core_catalog/bindings/video.lm2#L698):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -762,7 +762,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_bf0a65bd2bc1c67e).
 
-- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734)
+- [`video\h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709)
 
   ------------------------------------------------------------------------------
 
@@ -771,7 +771,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L734):**
+  **Call shape [`h264bsdNextOutputPictureRGBA`](../../docs/core_catalog/bindings/video.lm2#L709):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -783,7 +783,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f7978bacba2f298c).
 
-- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745)
+- [`video\h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720)
 
   ------------------------------------------------------------------------------
 
@@ -792,7 +792,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L745):**
+  **Call shape [`h264bsdNextOutputPictureYCbCrA`](../../docs/core_catalog/bindings/video.lm2#L720):**
 
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
@@ -804,7 +804,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_15de9c4d105ffd52).
 
-- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689)
+- [`video\h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827)
 
   ------------------------------------------------------------------------------
 
@@ -813,7 +813,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1689):**
+  **Call shape [`h264bsdPicHeight`](../../docs/core_catalog/bindings/video.lm2#L1827):**
 
   ```lm2
   video\h264bsd\h264bsdPicHeight(input_pStorage)
@@ -825,7 +825,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_286216f5492e4d39).
 
-- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697)
+- [`video\h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835)
 
   ------------------------------------------------------------------------------
 
@@ -834,7 +834,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1697):**
+  **Call shape [`h264bsdPicWidth`](../../docs/core_catalog/bindings/video.lm2#L1835):**
 
   ```lm2
   video\h264bsd\h264bsdPicWidth(input_pStorage)
@@ -846,11 +846,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6d5be7998ad2af01).
 
-- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703)
+- [`video\h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1703):**
+  **Call shape [`h264bsdProfile`](../../docs/core_catalog/bindings/video.lm2#L1841):**
 
   ```lm2
   video\h264bsd\h264bsdProfile(input_pStorage)
@@ -862,11 +862,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_615725e872c3fa2a).
 
-- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704)
+- [`video\h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L704):**
+  **Call shape [`h264bsdSampleAspectRatio`](../../docs/core_catalog/bindings/video.lm2#L679):**
 
   ```lm2
   video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
@@ -878,14 +878,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_183b82f896aae20d).
 
-- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333)
+- [`video\h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404)
 
   ------------------------------------------------------------------------------
 
   **Result:** none
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L333):**
+  **Call shape [`h264bsdSetCurrImageMbPointers`](../../docs/core_catalog/bindings/video.lm2#L404):**
 
   ```lm2
   video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
@@ -897,7 +897,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_01bb584f85f220df).
 
-- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754)
+- [`video\h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892)
 
   ------------------------------------------------------------------------------
 
@@ -905,7 +905,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1754):**
+  **Call shape [`h264bsdShutdown`](../../docs/core_catalog/bindings/video.lm2#L1892):**
 
   ```lm2
   video\h264bsd\h264bsdShutdown(input_pStorage)
@@ -917,7 +917,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_f9ff8ff378b7025d).
 
-- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717)
+- [`video\h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855)
 
   ------------------------------------------------------------------------------
 
@@ -926,7 +926,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1717):**
+  **Call shape [`h264bsdVideoRange`](../../docs/core_catalog/bindings/video.lm2#L1855):**
 
   ```lm2
   video\h264bsd\h264bsdVideoRange(input_pStorage)
@@ -938,7 +938,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_2dfffe7cd461e528).
 
-- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374)
+- [`video\h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375)
 
   ------------------------------------------------------------------------------
 
@@ -946,7 +946,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L374):**
+  **Call shape [`h264bsdWriteMacroblock`](../../docs/core_catalog/bindings/video.lm2#L375):**
 
   ```lm2
   video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
@@ -958,7 +958,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d31a2e527fceba26).
 
-- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350)
+- [`video\h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421)
 
   ------------------------------------------------------------------------------
 
@@ -966,7 +966,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L350):**
+  **Call shape [`h264bsdWriteOutputBlocks`](../../docs/core_catalog/bindings/video.lm2#L421):**
 
   ```lm2
   video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
@@ -978,14 +978,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_15865c2a605ca3ba).
 
-- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160)
+- [`video\nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780)
 
   Seek to `offset.` Stream will seek directly to offset. Must be used to seek to the start of a cluster; the parser will not be able to understand other offsets.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2160):**
+  **Call shape [`nestegg_offset_seek`](../../docs/core_catalog/bindings/video.lm2#L2780):**
 
   ```lm2
   video\nestegg\nestegg_offset_seek(input_context input_offset)
@@ -997,7 +997,7 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_b8c46b23489e6e1d).
 
-- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651)
+- [`video\nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071)
 
   Query the keyframe status for a given packet.
 
@@ -1006,7 +1006,7 @@ A container is first split into streams and packets; a decoder then receives com
   #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
   -1 Error.
 
-  **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L2651):**
+  **Call shape [`nestegg_packet_has_keyframe`](../../docs/core_catalog/bindings/video.lm2#L3071):**
 
   ```lm2
   video\nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -1018,14 +1018,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_f1fc0486dabc6791).
 
-- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357)
+- [`video\nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718)
 
   Read total frame count for a track without affecting current parser state.\ This MUST be called before any call to nestegg_read_packet!
 
   **Result:** 0         Success.
   -1        Error.
 
-  **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2357):**
+  **Call shape [`nestegg_read_total_frames_count`](../../docs/core_catalog/bindings/video.lm2#L2718):**
 
   ```lm2
   video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -1037,14 +1037,14 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2aefd2c70e0dc63b).
 
-- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495)
+- [`video\nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920)
 
   Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point in the stream at or before `tstamp.` Other tracks in the stream will output packets with unspecified but nearby timestamps.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2495):**
+  **Call shape [`nestegg_track_seek`](../../docs/core_catalog/bindings/video.lm2#L2920):**
 
   ```lm2
   video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -1056,11 +1056,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_3e7869317e00aff3).
 
-- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243)
+- [`video\plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793)
 
   Decode and return one "frame" of audio and advance the internal time by (PLM_AUDIO_SAMPLES_PER_FRAME/samplerate) seconds. The returned samples_t is valid until the next call of plm_audio_decode() or until the audio decoder is destroyed.
 
-  **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3243):**
+  **Call shape [`plm_audio_decode`](../../docs/core_catalog/bindings/video.lm2#L3793):**
 
   ```lm2
   video\pl_mpeg\plm_audio_decode(input_self)
@@ -1072,11 +1072,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_95a5e52f740a3bf3).
 
-- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056)
+- [`video\plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446)
 
   Advance the internal timer by seconds and decode video/audio up to this time. This will call the video_decode_callback and audio_decode_callback any number of times. A frame-skip is not implemented, i.e. everything up to current time will be decoded.
 
-  **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3056):**
+  **Call shape [`plm_decode`](../../docs/core_catalog/bindings/video.lm2#L3446):**
 
   ```lm2
   video\pl_mpeg\plm_decode(input_self input_seconds)
@@ -1088,11 +1088,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_aa7d79717a64849e).
 
-- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493)
+- [`video\plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043)
 
   Decode and return one audio frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode audio, you should disable video via plm_set_video_enabled(). The returned plm_samples_t is valid until the next call to plm_decode_audio() or until plm_destroy() is called.
 
-  **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L3493):**
+  **Call shape [`plm_decode_audio`](../../docs/core_catalog/bindings/video.lm2#L4043):**
 
   ```lm2
   video\pl_mpeg\plm_decode_audio(input_self)
@@ -1104,11 +1104,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1c6c3518f9407bc7).
 
-- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481)
+- [`video\plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031)
 
   Decode and return one video frame. Returns NULL if no frame could be decoded (either because the source ended or data is corrupt). If you only want to decode video, you should disable audio via plm_set_audio_enabled(). The returned plm_frame_t is valid until the next call to plm_decode_video() or until plm_destroy() is called.
 
-  **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L3481):**
+  **Call shape [`plm_decode_video`](../../docs/core_catalog/bindings/video.lm2#L4031):**
 
   ```lm2
   video\pl_mpeg\plm_decode_video(input_self)
@@ -1120,11 +1120,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f4c6954f369e424b).
 
-- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353)
+- [`video\plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903)
 
   Decode and return the next packet. The returned packet_t is valid until the next call to plm_demux_decode() or until the demuxer is destroyed.
 
-  **Call shape [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3353):**
+  **Call shape [`plm_demux_decode`](../../docs/core_catalog/bindings/video.lm2#L3903):**
 
   ```lm2
   video\pl_mpeg\plm_demux_decode(input_self)
@@ -1136,11 +1136,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_220995e7c0276685).
 
-- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915)
+- [`video\plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335)
 
   Seek to a packet of the specified type with a PTS just before specified time. If force_intra is TRUE, only packets containing an intra frame will be considered - this only makes sense when the type is PLM_DEMUX_PACKET_VIDEO_1. Note that the specified time is considered 0-based, regardless of the first PTS in the data source.
 
-  **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L2915):**
+  **Call shape [`plm_demux_seek`](../../docs/core_catalog/bindings/video.lm2#L3335):**
 
   ```lm2
   video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
@@ -1152,9 +1152,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_90e1f437cf511582).
 
-- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963)
+- [`video\plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383)
 
-  **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L2963):**
+  **Call shape [`plm_frame_to_abgr`](../../docs/core_catalog/bindings/video.lm2#L3383):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
@@ -1166,9 +1166,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_b1002f651a6d421f).
 
-- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970)
+- [`video\plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390)
 
-  **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L2970):**
+  **Call shape [`plm_frame_to_argb`](../../docs/core_catalog/bindings/video.lm2#L3390):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
@@ -1180,9 +1180,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2855ef61a6a164ea).
 
-- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977)
+- [`video\plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397)
 
-  **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L2977):**
+  **Call shape [`plm_frame_to_bgr`](../../docs/core_catalog/bindings/video.lm2#L3397):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
@@ -1194,9 +1194,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_69a55a427504b5d9).
 
-- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984)
+- [`video\plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404)
 
-  **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L2984):**
+  **Call shape [`plm_frame_to_bgra`](../../docs/core_catalog/bindings/video.lm2#L3404):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
@@ -1208,11 +1208,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5008a17da6722f8b).
 
-- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995)
+- [`video\plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415)
 
   Convert the YCrCb data of a frame into interleaved R G B data. The stride specifies the width in bytes of the destination buffer. I.e. the number of bytes from one line to the next. The stride must be at least (frame->width * bytes_per_pixel). The buffer pointed to by *dest must have a size of at least (stride * frame->height). Note that the alpha component of the dest buffer is always left untouched.
 
-  **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L2995):**
+  **Call shape [`plm_frame_to_rgb`](../../docs/core_catalog/bindings/video.lm2#L3415):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
@@ -1224,9 +1224,9 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_28c98a79871b5fe4).
 
-- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002)
+- [`video\plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422)
 
-  **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3002):**
+  **Call shape [`plm_frame_to_rgba`](../../docs/core_catalog/bindings/video.lm2#L3422):**
 
   ```lm2
   video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
@@ -1238,11 +1238,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1da46370362eaf4c).
 
-- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393)
+- [`video\plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943)
 
   Get the framerate of the video stream in frames per second.
 
-  **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3393):**
+  **Call shape [`plm_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3943):**
 
   ```lm2
   video\pl_mpeg\plm_get_framerate(input_self)
@@ -1254,11 +1254,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e102b3d5fc5245b0).
 
-- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074)
+- [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
 
   Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time. Exact seeking can be slow, because all frames up to the seeked one have to be decoded on top of the previous intra frame. If seeking succeeds, this function will call the video_decode_callback exactly once with the target frame. If audio is enabled, it will also call the audio_decode_callback any number of times, until the audio_lead_time is satisfied. Returns TRUE if seeking succeeded or FALSE if no frame could be found.
 
-  **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3074):**
+  **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464):**
 
   ```lm2
   video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
@@ -1270,11 +1270,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f2ba0036b618aae1).
 
-- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089)
+- [`video\plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479)
 
   Similar to plm_seek(), but will not call the video_decode_callback, audio_decode_callback or make any attempts to sync audio. Returns the found frame or NULL if no frame could be found.
 
-  **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3089):**
+  **Call shape [`plm_seek_frame`](../../docs/core_catalog/bindings/video.lm2#L3479):**
 
   ```lm2
   video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
@@ -1286,11 +1286,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_14d9f1531c40c96c).
 
-- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017)
+- [`video\plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532)
 
   Set the callback for decoded audio samples used with plm_decode(). If no callback is set, audio data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3017):**
+  **Call shape [`plm_set_audio_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3532):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
@@ -1302,11 +1302,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_977bdad319c83b6b).
 
-- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032)
+- [`video\plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547)
 
   Set the callback for decoded video frames used with plm_decode(). If no callback is set, video data will be ignored and not be decoded. The *user Parameter will be passed to your callback.
 
-  **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3032):**
+  **Call shape [`plm_set_video_decode_callback`](../../docs/core_catalog/bindings/video.lm2#L3547):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
@@ -1318,11 +1318,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f3f3fd7d4a3f17e4).
 
-- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568)
+- [`video\plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118)
 
   Decode and return one frame of video and advance the internal time by 1/framerate seconds. The returned frame_t is valid until the next call of plm_video_decode() or until the video decoder is destroyed.
 
-  **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L3568):**
+  **Call shape [`plm_video_decode`](../../docs/core_catalog/bindings/video.lm2#L4118):**
 
   ```lm2
   video\pl_mpeg\plm_video_decode(input_self)
@@ -1334,11 +1334,11 @@ A container is first split into streams and packets; a decoder then receives com
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_290974573333634c).
 
-- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519)
+- [`video\plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069)
 
   Get the framerate in frames per second.
 
-  **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L3519):**
+  **Call shape [`plm_video_get_framerate`](../../docs/core_catalog/bindings/video.lm2#L4069):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_framerate(input_self)
@@ -1361,14 +1361,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `frame` | Input frame with YUV-plane pointers and row strides. |
 | `coded_data`, `sizeof_coded_data` | Destinations for encoded-data address and byte size. |
 
-- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100)
+- [`video\H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427)
 
   Encode single video frame
 
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2100):**
+  **Call shape [`H264E_encode`](../../docs/core_catalog/bindings/video.lm2#L2427):**
 
   ```lm2
   video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -1392,7 +1392,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 | `fp`, `fh`, `close_when_done`, `destroy_when_done` | Open file/buffer and flags assigning cleanup responsibility to the stream object. |
 | `numBits`, `pStrmData` | H.264 bitstream and number of bits to read/skip. |
 
-- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275)
+- [`video\h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602)
 
   ------------------------------------------------------------------------------
 
@@ -1401,7 +1401,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1275):**
+  **Call shape [`h264bsdExtractNalUnit`](../../docs/core_catalog/bindings/video.lm2#L1602):**
 
   ```lm2
   video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
@@ -1413,7 +1413,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_425f413b59555bf9).
 
-- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822)
+- [`video\h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187)
 
   ------------------------------------------------------------------------------
 
@@ -1422,7 +1422,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L822):**
+  **Call shape [`h264bsdFlushBits`](../../docs/core_catalog/bindings/video.lm2#L1187):**
 
   ```lm2
   video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
@@ -1434,7 +1434,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8868a3288054e45a).
 
-- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831)
+- [`video\h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196)
 
   ------------------------------------------------------------------------------
 
@@ -1443,7 +1443,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L831):**
+  **Call shape [`h264bsdGetBits`](../../docs/core_catalog/bindings/video.lm2#L1196):**
 
   ```lm2
   video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
@@ -1455,7 +1455,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d9def4e63af4b46b).
 
-- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767)
+- [`video\h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905)
 
   ------------------------------------------------------------------------------
 
@@ -1464,7 +1464,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1767):**
+  **Call shape [`h264bsdIsByteAligned`](../../docs/core_catalog/bindings/video.lm2#L1905):**
 
   ```lm2
   video\h264bsd\h264bsdIsByteAligned(input_arg1)
@@ -1476,11 +1476,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_9d64f73680fc2cfa).
 
-- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301)
+- [`video\h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1301):**
+  **Call shape [`h264bsdPredictSamples`](../../docs/core_catalog/bindings/video.lm2#L1313):**
 
   ```lm2
   video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
@@ -1492,7 +1492,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e25035e4e205a74f).
 
-- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778)
+- [`video\h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916)
 
   ------------------------------------------------------------------------------
 
@@ -1500,7 +1500,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1778):**
+  **Call shape [`h264bsdShowBits32`](../../docs/core_catalog/bindings/video.lm2#L1916):**
 
   ```lm2
   video\h264bsd\h264bsdShowBits32(input_pStrmData)
@@ -1512,11 +1512,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8e743eec98933d86).
 
-- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026)
+- [`video\jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336)
 
   To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
 
-  **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2026):**
+  **Call shape [`jo_write_mpeg`](../../docs/core_catalog/bindings/video.lm2#L2336):**
 
   ```lm2
   video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -1528,11 +1528,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_jo_mpeg.md#method-capi_4b1df25f0240a045).
 
-- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660)
+- [`video\nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080)
 
   Destroy a nestegg_packet and free associated memory.
 
-  **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L2660):**
+  **Call shape [`nestegg_free_packet`](../../docs/core_catalog/bindings/video.lm2#L3080):**
 
   ```lm2
   video\nestegg\nestegg_free_packet(input_packet)
@@ -1544,14 +1544,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_143237ad0fb250a4).
 
-- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311)
+- [`video\nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642)
 
   Get a pointer to additional data with identifier `id` of additional packet data. If `id` isn't present in the packet, returns -1.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2311):**
+  **Call shape [`nestegg_packet_additional_data`](../../docs/core_catalog/bindings/video.lm2#L2642):**
 
   ```lm2
   video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -1563,14 +1563,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_9def6d9d2205e8dc).
 
-- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208)
+- [`video\nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581)
 
   Query the number of data chunks contained in `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2208):**
+  **Call shape [`nestegg_packet_count`](../../docs/core_catalog/bindings/video.lm2#L2581):**
 
   ```lm2
   video\nestegg\nestegg_packet_count(input_packet input_count)
@@ -1582,14 +1582,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_4c74fcf8cb812ce7).
 
-- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329)
+- [`video\nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660)
 
   Get a pointer to chunk number `item` of packet data.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2329):**
+  **Call shape [`nestegg_packet_data`](../../docs/core_catalog/bindings/video.lm2#L2660):**
 
   ```lm2
   video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -1601,14 +1601,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_737b85f7fb38af76).
 
-- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235)
+- [`video\nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539)
 
   Returns discard_padding for given packet
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2235):**
+  **Call shape [`nestegg_packet_discard_padding`](../../docs/core_catalog/bindings/video.lm2#L2539):**
 
   ```lm2
   video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -1620,14 +1620,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_d49d119ea0ff5c8e).
 
-- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277)
+- [`video\nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608)
 
   Query the duration in nanoseconds of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2277):**
+  **Call shape [`nestegg_packet_duration`](../../docs/core_catalog/bindings/video.lm2#L2608):**
 
   ```lm2
   video\nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -1639,7 +1639,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_78230c810cfe533b).
 
-- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643)
+- [`video\nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063)
 
   Query if a packet is encrypted.
 
@@ -1653,7 +1653,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   encryption and parition information read from packet.
   -1 Error.
 
-  **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L2643):**
+  **Call shape [`nestegg_packet_encryption`](../../docs/core_catalog/bindings/video.lm2#L3063):**
 
   ```lm2
   video\nestegg\nestegg_packet_encryption(input_packet)
@@ -1665,14 +1665,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_fb7e74564808676f).
 
-- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250)
+- [`video\nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554)
 
   Query the logical stream position after a packet has been fully read. For SimpleBlock packets this is the end of the block; for BlockGroup packets this is the end of the entire group including any BlockDuration, ReferenceBlock, and BlockAdditions elements.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2250):**
+  **Call shape [`nestegg_packet_end_offset`](../../docs/core_catalog/bindings/video.lm2#L2554):**
 
   ```lm2
   video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -1684,14 +1684,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2a6d5f4302b3a832).
 
-- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194)
+- [`video\nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508)
 
   Query the IV for an encrypted packet. Expects a packet from an encrypted track, and will return error if given a packet that has no signal btye.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2194):**
+  **Call shape [`nestegg_packet_iv`](../../docs/core_catalog/bindings/video.lm2#L2508):**
 
   ```lm2
   video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -1703,14 +1703,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_c4695af0858ffc8b).
 
-- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177)
+- [`video\nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525)
 
   Query the packet for offsets.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2177):**
+  **Call shape [`nestegg_packet_offsets`](../../docs/core_catalog/bindings/video.lm2#L2525):**
 
   ```lm2
   video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -1722,14 +1722,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_8d69ba33acb9ce16).
 
-- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263)
+- [`video\nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567)
 
   Returns reference_block given packet
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2263):**
+  **Call shape [`nestegg_packet_reference_block`](../../docs/core_catalog/bindings/video.lm2#L2567):**
 
   ```lm2
   video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -1741,14 +1741,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_423ff4390deb92b0).
 
-- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221)
+- [`video\nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594)
 
   Query the track number of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2221):**
+  **Call shape [`nestegg_packet_track`](../../docs/core_catalog/bindings/video.lm2#L2594):**
 
   ```lm2
   video\nestegg\nestegg_packet_track(input_packet input_track)
@@ -1760,14 +1760,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e53b4d7e411647eb).
 
-- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290)
+- [`video\nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621)
 
   Query the timestamp in nanoseconds of `packet.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2290):**
+  **Call shape [`nestegg_packet_tstamp`](../../docs/core_catalog/bindings/video.lm2#L2621):**
 
   ```lm2
   video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -1779,14 +1779,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_7340c45ae49c9152).
 
-- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560)
+- [`video\nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869)
 
   Read the last packet for a track without affecting current parser state.
 
   **Result:** 0       Success.
   -1      Error.
 
-  **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2560):**
+  **Call shape [`nestegg_read_last_packet`](../../docs/core_catalog/bindings/video.lm2#L2869):**
 
   ```lm2
   video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -1798,7 +1798,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_84009f994768b882).
 
-- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386)
+- [`video\nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676)
 
   Read a packet of media data. A packet consists of one or more chunks of data associated with a single track. nestegg_read_packet should be called in a loop while the return value is 1 to drive the stream parser forward. @see nestegg_free_packet
 
@@ -1806,7 +1806,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   0 End of stream.
   -1 Error.
 
-  **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2386):**
+  **Call shape [`nestegg_read_packet`](../../docs/core_catalog/bindings/video.lm2#L2676):**
 
   ```lm2
   video\nestegg\nestegg_read_packet(input_context input_packet)
@@ -1818,14 +1818,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_18b563ab2e1eae7f).
 
-- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511)
+- [`video\nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837)
 
   Query the audio parameters specified by `track.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2511):**
+  **Call shape [`nestegg_track_audio_params`](../../docs/core_catalog/bindings/video.lm2#L2837):**
 
   ```lm2
   video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -1837,14 +1837,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_0d9c77ab854a72e4).
 
-- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580)
+- [`video\nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940)
 
   Get a pointer to chunk number `item` of codec initialization data for track.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2580):**
+  **Call shape [`nestegg_track_codec_data`](../../docs/core_catalog/bindings/video.lm2#L2940):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -1856,14 +1856,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_0026c79e2638eb9e).
 
-- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478)
+- [`video\nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886)
 
   Query the number of codec initialization chunks for `track.` Each chunk of data should be passed to the codec initialization functions in the order returned.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2478):**
+  **Call shape [`nestegg_track_codec_data_count`](../../docs/core_catalog/bindings/video.lm2#L2886):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -1875,7 +1875,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_671b2b4e6b37e393).
 
-- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402)
+- [`video\nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747)
 
   Query the codec ID specified by `track.`
 
@@ -1887,7 +1887,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
   -1 Error.
 
-  **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2402):**
+  **Call shape [`nestegg_track_codec_id`](../../docs/core_catalog/bindings/video.lm2#L2747):**
 
   ```lm2
   video\nestegg\nestegg_track_codec_id(input_context input_track)
@@ -1899,14 +1899,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_78dc994acee1cd41).
 
-- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461)
+- [`video\nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799)
 
   Query the ContentEncKeyId for `track.` Will return an error if the track in not encrypted, or is not recognized.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2461):**
+  **Call shape [`nestegg_track_content_enc_key_id`](../../docs/core_catalog/bindings/video.lm2#L2799):**
 
   ```lm2
   video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -1918,14 +1918,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_539a23147bacaa97).
 
-- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145)
+- [`video\nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690)
 
   Query the number of tracks in the media stream.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2145):**
+  **Call shape [`nestegg_track_count`](../../docs/core_catalog/bindings/video.lm2#L2690):**
 
   ```lm2
   video\nestegg\nestegg_track_count(input_context input_tracks)
@@ -1937,14 +1937,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_733291c55bf38748).
 
-- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544)
+- [`video\nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903)
 
   Query the default frame duration for `track.` For a video track, this is typically the inverse of the video frame rate.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2544):**
+  **Call shape [`nestegg_track_default_duration`](../../docs/core_catalog/bindings/video.lm2#L2903):**
 
   ```lm2
   video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -1956,7 +1956,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_7822adac378c2a23).
 
-- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411)
+- [`video\nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756)
 
   Query the encoding status for `track.` If a track has multiple encodings the first will be returned.
 
@@ -1964,7 +1964,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
   -1 Error.
 
-  **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2411):**
+  **Call shape [`nestegg_track_encoding`](../../docs/core_catalog/bindings/video.lm2#L2756):**
 
   ```lm2
   video\nestegg\nestegg_track_encoding(input_context input_track)
@@ -1976,7 +1976,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_2841089fd82ca616).
 
-- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420)
+- [`video\nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765)
 
   Query the type specified by `track.`
 
@@ -1985,7 +1985,7 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   #NESTEGG_TRACK_UNKNOWN Track type is unknown.
   -1 Error.
 
-  **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2420):**
+  **Call shape [`nestegg_track_type`](../../docs/core_catalog/bindings/video.lm2#L2765):**
 
   ```lm2
   video\nestegg\nestegg_track_type(input_context input_track)
@@ -1997,14 +1997,14 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_8c60cd4a03dcbfe9).
 
-- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527)
+- [`video\nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853)
 
   Query the video parameters specified by `track.`
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2527):**
+  **Call shape [`nestegg_track_video_params`](../../docs/core_catalog/bindings/video.lm2#L2853):**
 
   ```lm2
   video\nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -2016,11 +2016,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_086d87a73a2b1579).
 
-- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839)
+- [`video\plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245)
 
   ----------------------------------------------------------------------------- plm_audio public API Decode MPEG-1 Audio Layer II ("mp2") data into raw samples
 
-  **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2839):**
+  **Call shape [`plm_audio_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3245):**
 
   ```lm2
   video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2032,11 +2032,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_069b75a031c88c74).
 
-- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252)
+- [`video\plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802)
 
   Destroy an audio decoder and free all data.
 
-  **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3252):**
+  **Call shape [`plm_audio_destroy`](../../docs/core_catalog/bindings/video.lm2#L3802):**
 
   ```lm2
   video\pl_mpeg\plm_audio_destroy(input_self)
@@ -2048,11 +2048,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_053deaeba3faa106).
 
-- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219)
+- [`video\plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769)
 
   Get the samplerate in samples per second.
 
-  **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3219):**
+  **Call shape [`plm_audio_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3769):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_samplerate(input_self)
@@ -2064,11 +2064,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_11ef164780a01045).
 
-- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209)
+- [`video\plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3209):**
+  **Call shape [`plm_audio_get_time`](../../docs/core_catalog/bindings/video.lm2#L3759):**
 
   ```lm2
   video\pl_mpeg\plm_audio_get_time(input_self)
@@ -2080,11 +2080,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_cb99f7a37620782f).
 
-- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225)
+- [`video\plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775)
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3225):**
+  **Call shape [`plm_audio_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3775):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_ended(input_self)
@@ -2096,11 +2096,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a3e0510b7b0e4cde).
 
-- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231)
+- [`video\plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781)
 
   Get whether a frame header was found and we can accurately report on samplerate.
 
-  **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3231):**
+  **Call shape [`plm_audio_has_header`](../../docs/core_catalog/bindings/video.lm2#L3781):**
 
   ```lm2
   video\pl_mpeg\plm_audio_has_header(input_self)
@@ -2112,11 +2112,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a3277ed03bad6044).
 
-- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258)
+- [`video\plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3258):**
+  **Call shape [`plm_audio_rewind`](../../docs/core_catalog/bindings/video.lm2#L3808):**
 
   ```lm2
   video\pl_mpeg\plm_audio_rewind(input_self)
@@ -2128,11 +2128,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_10533d82417182c9).
 
-- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811)
+- [`video\plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L2811):**
+  **Call shape [`plm_audio_set_time`](../../docs/core_catalog/bindings/video.lm2#L3231):**
 
   ```lm2
   video\pl_mpeg\plm_audio_set_time(input_self input_time)
@@ -2144,11 +2144,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0fa71fd8d5709c4d).
 
-- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607)
+- [`video\plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Decoded data will *not* be discarded. This can be used when loading a file over the network, without needing to throttle the download. It also allows for seeking in the already loaded data.
 
-  **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L3607):**
+  **Call shape [`plm_buffer_create_for_appending`](../../docs/core_catalog/bindings/video.lm2#L4157):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
@@ -2160,9 +2160,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a447e25b0efec4e4).
 
-- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771)
+- [`video\plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191)
 
-  **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L2771):**
+  **Call shape [`plm_buffer_create_with_callbacks`](../../docs/core_catalog/bindings/video.lm2#L3191):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
@@ -2174,11 +2174,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1976bae8d7aa807b).
 
-- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595)
+- [`video\plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145)
 
   Create an empty buffer with an initial capacity. The buffer will grow as needed. Data that has already been read, will be discarded.
 
-  **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L3595):**
+  **Call shape [`plm_buffer_create_with_capacity`](../../docs/core_catalog/bindings/video.lm2#L4145):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
@@ -2190,11 +2190,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_dd657ffc66c42088).
 
-- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785)
+- [`video\plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205)
 
   Create a buffer instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2785):**
+  **Call shape [`plm_buffer_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3205):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
@@ -2206,11 +2206,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_b246fecd1b92d4d0).
 
-- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743)
+- [`video\plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163)
 
   Create a buffer instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2743):**
+  **Call shape [`plm_buffer_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3163):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
@@ -2222,11 +2222,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ad3db3ce5a92323d).
 
-- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185)
+- [`video\plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605)
 
   Create a buffer instance with a pointer to memory as source. This assumes the whole file is in memory. The bytes are not copied. Pass 1 to free_when_done to let plmpeg call free() on the pointer when plm_destroy() is called.
 
-  **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3185):**
+  **Call shape [`plm_buffer_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3605):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
@@ -2238,11 +2238,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d6c4353762a6f289).
 
-- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295)
+- [`video\plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845)
 
   Destroy a buffer instance and free all data
 
-  **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3295):**
+  **Call shape [`plm_buffer_destroy`](../../docs/core_catalog/bindings/video.lm2#L3845):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_destroy(input_self)
@@ -2254,11 +2254,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_50787de5dbd19a09).
 
-- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279)
+- [`video\plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829)
 
   Get the number of remaining (yet unread) bytes in the buffer. This can be useful to throttle writing.
 
-  **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3279):**
+  **Call shape [`plm_buffer_get_remaining`](../../docs/core_catalog/bindings/video.lm2#L3829):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_remaining(input_self)
@@ -2270,11 +2270,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c159a44fbad96ea6).
 
-- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286)
+- [`video\plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836)
 
   Get the total size. For files, this returns the file size. For all other types it returns the number of bytes currently in the buffer.
 
-  **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3286):**
+  **Call shape [`plm_buffer_get_size`](../../docs/core_catalog/bindings/video.lm2#L3836):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_get_size(input_self)
@@ -2286,11 +2286,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_01d9d42dce989a2a).
 
-- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269)
+- [`video\plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819)
 
   Get whether the read position of the buffer is at the end and no more data is expected.
 
-  **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3269):**
+  **Call shape [`plm_buffer_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3819):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_has_ended(input_self)
@@ -2302,11 +2302,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_bdce68cb95f8b864).
 
-- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302)
+- [`video\plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852)
 
   Rewind the buffer back to the beginning. When loading from a file handle, this also seeks to the beginning of the file.
 
-  **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3302):**
+  **Call shape [`plm_buffer_rewind`](../../docs/core_catalog/bindings/video.lm2#L3852):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_rewind(input_self)
@@ -2318,11 +2318,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7979f7ce9b96548a).
 
-- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825)
+- [`video\plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298)
 
   Set a callback that is called whenever the buffer needs more data
 
-  **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L2825):**
+  **Call shape [`plm_buffer_set_load_callback`](../../docs/core_catalog/bindings/video.lm2#L3298):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
@@ -2334,11 +2334,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f09a8dfede7ffa01).
 
-- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310)
+- [`video\plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860)
 
   Mark the current byte length as the end of this buffer and signal that no more data is expected to be written to it. This function should be called just after the last plm_buffer_write(). For _with_capacity buffers, this is cleared on a plm_buffer_rewind().
 
-  **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3310):**
+  **Call shape [`plm_buffer_signal_end`](../../docs/core_catalog/bindings/video.lm2#L3860):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_signal_end(input_self)
@@ -2350,11 +2350,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2c9400114d09370b).
 
-- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895)
+- [`video\plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315)
 
   Copy data into the buffer. If the data to be written is larger than the available space, the buffer will realloc() with a larger capacity. Returns the number of bytes written. This will always be the same as the passed in length, except when the buffer was created _with_memory() for which _write() is forbidden.
 
-  **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L2895):**
+  **Call shape [`plm_buffer_write`](../../docs/core_catalog/bindings/video.lm2#L3315):**
 
   ```lm2
   video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
@@ -2366,11 +2366,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_a488ad56c0c1531f).
 
-- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865)
+- [`video\plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271)
 
   Create a plmpeg instance with a plm_buffer as source. Pass TRUE to destroy_when_done to let plmpeg call plm_buffer_destroy() on the buffer when plm_destroy() is called.
 
-  **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2865):**
+  **Call shape [`plm_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3271):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2382,11 +2382,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2c17d8d8fba73a68).
 
-- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798)
+- [`video\plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218)
 
   Create a plmpeg instance with a file handle. Pass TRUE to close_when_done to let plmpeg call fclose() on the handle when plm_destroy() is called.
 
-  **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L2798):**
+  **Call shape [`plm_create_with_file`](../../docs/core_catalog/bindings/video.lm2#L3218):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
@@ -2398,11 +2398,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_4040ce82df5de804).
 
-- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753)
+- [`video\plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173)
 
   Create a plmpeg instance with a filename. Returns NULL if the file could not be opened.
 
-  **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L2753):**
+  **Call shape [`plm_create_with_filename`](../../docs/core_catalog/bindings/video.lm2#L3173):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_filename(input_filename)
@@ -2414,9 +2414,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_182ac8f25fea5e32).
 
-- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198)
+- [`video\plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618)
 
-  **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3198):**
+  **Call shape [`plm_create_with_memory`](../../docs/core_catalog/bindings/video.lm2#L3618):**
 
   ```lm2
   video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
@@ -2428,11 +2428,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f42e08836ef9cf52).
 
-- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852)
+- [`video\plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258)
 
   Create a demuxer with a plm_buffer as source. This will also attempt to read the pack and system headers from the buffer.
 
-  **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L2852):**
+  **Call shape [`plm_demux_create`](../../docs/core_catalog/bindings/video.lm2#L3258):**
 
   ```lm2
   video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
@@ -2444,11 +2444,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f5a8a67966f42592).
 
-- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362)
+- [`video\plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912)
 
   Destroy a demuxer and free all data.
 
-  **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3362):**
+  **Call shape [`plm_demux_destroy`](../../docs/core_catalog/bindings/video.lm2#L3912):**
 
   ```lm2
   video\pl_mpeg\plm_demux_destroy(input_self)
@@ -2460,11 +2460,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d008ad1c504102dc).
 
-- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929)
+- [`video\plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349)
 
   Get the duration for the specified packet type - i.e. the span between the the first PTS and the last PTS in the data source. This only makes sense when the underlying data source is a file or fixed memory.
 
-  **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L2929):**
+  **Call shape [`plm_demux_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3349):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_duration(input_self input_type)
@@ -2476,11 +2476,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_31e779aa19ca91b9).
 
-- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322)
+- [`video\plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872)
 
   Returns the number of audio streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3322):**
+  **Call shape [`plm_demux_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3872):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
@@ -2492,11 +2492,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7c60ca4ad735e4e9).
 
-- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329)
+- [`video\plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879)
 
   Returns the number of video streams found in the system header. This will attempt to read the system header if non is present yet.
 
-  **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3329):**
+  **Call shape [`plm_demux_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3879):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
@@ -2508,11 +2508,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1a5a933363b88348).
 
-- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937)
+- [`video\plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357)
 
   Get the PTS of the first packet of this type. Returns PLM_PACKET_INVALID_TS if not packet of this packet type can be found.
 
-  **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L2937):**
+  **Call shape [`plm_demux_get_start_time`](../../docs/core_catalog/bindings/video.lm2#L3357):**
 
   ```lm2
   video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
@@ -2524,11 +2524,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0daf4d70df4f7909).
 
-- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335)
+- [`video\plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885)
 
   Get whether the file has ended. This will be cleared on seeking or rewind.
 
-  **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3335):**
+  **Call shape [`plm_demux_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3885):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_ended(input_self)
@@ -2540,11 +2540,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_9c16ce7d8175f533).
 
-- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342)
+- [`video\plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892)
 
   Returns TRUE/FALSE whether pack and system headers have been found. This will attempt to read the headers if non are present yet.
 
-  **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3342):**
+  **Call shape [`plm_demux_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3892):**
 
   ```lm2
   video\pl_mpeg\plm_demux_has_headers(input_self)
@@ -2556,11 +2556,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0532dca61ee4c304).
 
-- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950)
+- [`video\plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370)
 
   Probe the file for the actual number of video/audio streams. See plm_probe() for the details.
 
-  **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L2950):**
+  **Call shape [`plm_demux_probe`](../../docs/core_catalog/bindings/video.lm2#L3370):**
 
   ```lm2
   video\pl_mpeg\plm_demux_probe(input_self input_probesize)
@@ -2572,11 +2572,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_967b052762243906).
 
-- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368)
+- [`video\plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3368):**
+  **Call shape [`plm_demux_rewind`](../../docs/core_catalog/bindings/video.lm2#L3918):**
 
   ```lm2
   video\pl_mpeg\plm_demux_rewind(input_self)
@@ -2588,11 +2588,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_0aa69290c982a0b9).
 
-- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502)
+- [`video\plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052)
 
   Destroy a plmpeg instance and free all data.
 
-  **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L3502):**
+  **Call shape [`plm_destroy`](../../docs/core_catalog/bindings/video.lm2#L4052):**
 
   ```lm2
   video\pl_mpeg\plm_destroy(input_self)
@@ -2604,11 +2604,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_6922b3d0e9e7665f).
 
-- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414)
+- [`video\plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964)
 
   Get or set whether audio decoding is enabled. Default TRUE.
 
-  **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3414):**
+  **Call shape [`plm_get_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3964):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_enabled(input_self)
@@ -2620,11 +2620,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_86e01681d18ff23f).
 
-- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381)
+- [`video\plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931)
 
   Get or set the audio lead time in seconds - the time in which audio samples are decoded in advance (or behind) the video decode time. Typically this should be set to the duration of the buffer of the audio API that you use for output. E.g. for SDL2: (SDL_AudioSpec.samples / samplerate)
 
-  **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3381):**
+  **Call shape [`plm_get_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3931):**
 
   ```lm2
   video\pl_mpeg\plm_get_audio_lead_time(input_self)
@@ -2636,11 +2636,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_d1cacc8d060b0758).
 
-- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387)
+- [`video\plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937)
 
   Get the video duration of the underlying source in seconds.
 
-  **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3387):**
+  **Call shape [`plm_get_duration`](../../docs/core_catalog/bindings/video.lm2#L3937):**
 
   ```lm2
   video\pl_mpeg\plm_get_duration(input_self)
@@ -2652,9 +2652,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_aee552ab05c45083).
 
-- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419)
+- [`video\plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969)
 
-  **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3419):**
+  **Call shape [`plm_get_height`](../../docs/core_catalog/bindings/video.lm2#L3969):**
 
   ```lm2
   video\pl_mpeg\plm_get_height(input_self)
@@ -2666,11 +2666,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_28bb0608cd62b4c5).
 
-- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425)
+- [`video\plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975)
 
   Get or set looping. Default FALSE.
 
-  **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3425):**
+  **Call shape [`plm_get_loop`](../../docs/core_catalog/bindings/video.lm2#L3975):**
 
   ```lm2
   video\pl_mpeg\plm_get_loop(input_self)
@@ -2682,11 +2682,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_86da7d4d60042602).
 
-- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431)
+- [`video\plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981)
 
   Get the number of audio streams (0--4) reported in the system header.
 
-  **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3431):**
+  **Call shape [`plm_get_num_audio_streams`](../../docs/core_catalog/bindings/video.lm2#L3981):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_audio_streams(input_self)
@@ -2698,11 +2698,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_860b1a429f673c19).
 
-- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437)
+- [`video\plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987)
 
   Get the number of video streams (0--1) reported in the system header.
 
-  **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3437):**
+  **Call shape [`plm_get_num_video_streams`](../../docs/core_catalog/bindings/video.lm2#L3987):**
 
   ```lm2
   video\pl_mpeg\plm_get_num_video_streams(input_self)
@@ -2714,9 +2714,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ffb63fc99d8ef8fa).
 
-- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398)
+- [`video\plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948)
 
-  **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3398):**
+  **Call shape [`plm_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3948):**
 
   ```lm2
   video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
@@ -2728,11 +2728,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_90f78347d7f64958).
 
-- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443)
+- [`video\plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993)
 
   Get the samplerate of the audio stream in samples per second.
 
-  **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3443):**
+  **Call shape [`plm_get_samplerate`](../../docs/core_catalog/bindings/video.lm2#L3993):**
 
   ```lm2
   video\pl_mpeg\plm_get_samplerate(input_self)
@@ -2744,11 +2744,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_785bb36ad875df54).
 
-- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404)
+- [`video\plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3404):**
+  **Call shape [`plm_get_time`](../../docs/core_catalog/bindings/video.lm2#L3954):**
 
   ```lm2
   video\pl_mpeg\plm_get_time(input_self)
@@ -2760,11 +2760,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_872744fe18a24380).
 
-- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449)
+- [`video\plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999)
 
   Get or set whether video decoding is enabled. Default TRUE.
 
-  **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3449):**
+  **Call shape [`plm_get_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3999):**
 
   ```lm2
   video\pl_mpeg\plm_get_video_enabled(input_self)
@@ -2776,11 +2776,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f52200e7db50ceb2).
 
-- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455)
+- [`video\plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005)
 
   Get the display width/height of the video stream.
 
-  **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L3455):**
+  **Call shape [`plm_get_width`](../../docs/core_catalog/bindings/video.lm2#L4005):**
 
   ```lm2
   video\pl_mpeg\plm_get_width(input_self)
@@ -2792,11 +2792,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_8f743c3fad5bb492).
 
-- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461)
+- [`video\plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011)
 
   Get whether the file has ended. If looping is enabled, this will always return FALSE.
 
-  **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3461):**
+  **Call shape [`plm_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4011):**
 
   ```lm2
   video\pl_mpeg\plm_has_ended(input_self)
@@ -2808,11 +2808,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e77be6bab6615cb1).
 
-- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469)
+- [`video\plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019)
 
   Get whether we have headers on all available streams and we can report the number of video/audio streams, video dimensions, framerate and audio samplerate. This returns FALSE if the file is not an MPEG-PS file or - when not using a file as source - when not enough data is available yet.
 
-  **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L3469):**
+  **Call shape [`plm_has_headers`](../../docs/core_catalog/bindings/video.lm2#L4019):**
 
   ```lm2
   video\pl_mpeg\plm_has_headers(input_self)
@@ -2824,11 +2824,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c1b3a46a4f36eec3).
 
-- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143)
+- [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
 
   Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers. This should only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If used with dynamic memory buffers it will skip decoding the probesize! The necessary probesize is dependent on the files you expect to read. Usually a few hundred KB should be enough to find all streams. Use plm_get_num_{audio|video}_streams() afterwards to get the number of streams in the file. Returns TRUE if any streams were found within the probesize.
 
-  **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3143):**
+  **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563):**
 
   ```lm2
   video\pl_mpeg\plm_probe(input_self input_probesize)
@@ -2840,11 +2840,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_7bc68a7c90d49306).
 
-- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508)
+- [`video\plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058)
 
   Rewind all buffers back to the beginning.
 
-  **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L3508):**
+  **Call shape [`plm_rewind`](../../docs/core_catalog/bindings/video.lm2#L4058):**
 
   ```lm2
   video\pl_mpeg\plm_rewind(input_self)
@@ -2856,9 +2856,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f1c5281c45eeb337).
 
-- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100)
+- [`video\plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490)
 
-  **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3100):**
+  **Call shape [`plm_set_audio_enabled`](../../docs/core_catalog/bindings/video.lm2#L3490):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
@@ -2870,9 +2870,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_1c202554890cedfe).
 
-- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043)
+- [`video\plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433)
 
-  **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3043):**
+  **Call shape [`plm_set_audio_lead_time`](../../docs/core_catalog/bindings/video.lm2#L3433):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
@@ -2884,11 +2884,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_e2adb93da36f5a9c).
 
-- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127)
+- [`video\plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517)
 
   Set the desired audio stream (0--3). Default 0.
 
-  **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3127):**
+  **Call shape [`plm_set_audio_stream`](../../docs/core_catalog/bindings/video.lm2#L3517):**
 
   ```lm2
   video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
@@ -2900,9 +2900,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_863a59573d2ce816).
 
-- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116)
+- [`video\plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506)
 
-  **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3116):**
+  **Call shape [`plm_set_loop`](../../docs/core_catalog/bindings/video.lm2#L3506):**
 
   ```lm2
   video\pl_mpeg\plm_set_loop(input_self input_loop)
@@ -2914,9 +2914,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_6244fb58bb4df129).
 
-- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106)
+- [`video\plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496)
 
-  **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3106):**
+  **Call shape [`plm_set_video_enabled`](../../docs/core_catalog/bindings/video.lm2#L3496):**
 
   ```lm2
   video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
@@ -2928,11 +2928,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ae210cf1c115cc84).
 
-- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878)
+- [`video\plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284)
 
   ----------------------------------------------------------------------------- plm_video public API Decode MPEG1 Video ("mpeg1") data into raw YCrCb frames
 
-  **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L2878):**
+  **Call shape [`plm_video_create_with_buffer`](../../docs/core_catalog/bindings/video.lm2#L3284):**
 
   ```lm2
   video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
@@ -2944,11 +2944,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_f49d2556caf8a110).
 
-- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577)
+- [`video\plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127)
 
   Destroy a video decoder and free all data.
 
-  **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L3577):**
+  **Call shape [`plm_video_destroy`](../../docs/core_catalog/bindings/video.lm2#L4127):**
 
   ```lm2
   video\pl_mpeg\plm_video_destroy(input_self)
@@ -2960,9 +2960,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_82a6cf1cf026f9fe).
 
-- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539)
+- [`video\plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089)
 
-  **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L3539):**
+  **Call shape [`plm_video_get_height`](../../docs/core_catalog/bindings/video.lm2#L4089):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_height(input_self)
@@ -2974,9 +2974,9 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5b181c63126b1116).
 
-- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524)
+- [`video\plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074)
 
-  **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L3524):**
+  **Call shape [`plm_video_get_pixel_aspect_ratio`](../../docs/core_catalog/bindings/video.lm2#L4074):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
@@ -2988,11 +2988,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_11c894d27c3636c3).
 
-- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530)
+- [`video\plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080)
 
   Get the current internal time in seconds.
 
-  **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L3530):**
+  **Call shape [`plm_video_get_time`](../../docs/core_catalog/bindings/video.lm2#L4080):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_time(input_self)
@@ -3004,11 +3004,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_c368a65c09b02a93).
 
-- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545)
+- [`video\plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095)
 
   Get the display width/height.
 
-  **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L3545):**
+  **Call shape [`plm_video_get_width`](../../docs/core_catalog/bindings/video.lm2#L4095):**
 
   ```lm2
   video\pl_mpeg\plm_video_get_width(input_self)
@@ -3020,11 +3020,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_5e7281fc5dd157e1).
 
-- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551)
+- [`video\plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101)
 
   Get whether the file has ended. This will be cleared on rewind.
 
-  **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L3551):**
+  **Call shape [`plm_video_has_ended`](../../docs/core_catalog/bindings/video.lm2#L4101):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_ended(input_self)
@@ -3036,11 +3036,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_dd869313f41fc605).
 
-- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557)
+- [`video\plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107)
 
   Get whether a sequence header was found and we can accurately report on dimensions and framerate.
 
-  **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L3557):**
+  **Call shape [`plm_video_has_header`](../../docs/core_catalog/bindings/video.lm2#L4107):**
 
   ```lm2
   video\pl_mpeg\plm_video_has_header(input_self)
@@ -3052,11 +3052,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_2ce0c28e8a03479c).
 
-- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583)
+- [`video\plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133)
 
   Rewind the internal buffer. See plm_buffer_rewind().
 
-  **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L3583):**
+  **Call shape [`plm_video_rewind`](../../docs/core_catalog/bindings/video.lm2#L4133):**
 
   ```lm2
   video\pl_mpeg\plm_video_rewind(input_self)
@@ -3068,11 +3068,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_42fd88dd5c232240).
 
-- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169)
+- [`video\plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589)
 
   Set "no delay" mode. When enabled, the decoder assumes that the video does *not* contain any B-Frames. This is useful for reducing lag when streaming. The default is FALSE.
 
-  **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3169):**
+  **Call shape [`plm_video_set_no_delay`](../../docs/core_catalog/bindings/video.lm2#L3589):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
@@ -3084,11 +3084,11 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_pl_mpeg.md#method-capi_ef8a04937f5a9069).
 
-- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156)
+- [`video\plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576)
 
   Set the current internal time in seconds. This is only useful when you manipulate the underlying video buffer and want to enforce a correct timestamps.
 
-  **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3156):**
+  **Call shape [`plm_video_set_time`](../../docs/core_catalog/bindings/video.lm2#L3576):**
 
   ```lm2
   video\pl_mpeg\plm_video_set_time(input_self input_time)
@@ -3110,8 +3110,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.FILE: fp
-        c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+        @FILE: fp
+        const_uchar_ptr: rgbx
         int: width
         int: height
         int: fps
@@ -3144,7 +3144,7 @@ The check observes the result and output data:
 | Decode height from (byte5&15)<<8 \| byte6. | `16` |
 | For fps=30 the implementation writes 0x15 at byte7. | `21` |
 
-[LMX example](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L74) · [LMX test](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L115)
+[LMX example](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L75) · [LMX test](../../docs/core_catalog/bindings/media_jo_mpeg.help.lm2#L116)
 
 Test execution status: `NOT_RUN`.
 
@@ -3158,7 +3158,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.plm_buffer_t: self
+        @video\pl_mpeg\plm_buffer_t: self
         return: size_t
         run:
             return: video\plm_buffer_get_remaining(self)
@@ -3176,7 +3176,7 @@ Conditions of this example:
 
 The check expects the native result: `4`.
 
-[LMX example](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/media_pl_mpeg.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -3187,14 +3187,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
 **Arguments:** `context` — nestegg context: `read_reset` restores the last valid parser state before `read_packet` failed.
 
-- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618)
+- [`video\nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038)
 
   Reset parser state to the last valid state before nestegg_read_packet failed.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L2618):**
+  **Call shape [`nestegg_read_reset`](../../docs/core_catalog/bindings/video.lm2#L3038):**
 
   ```lm2
   video\nestegg\nestegg_read_reset(input_context)
@@ -3220,14 +3220,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 | `context`, `io`, `callback`, `max_offset`, `duration`, `scale` | nestegg container, I/O/log callbacks, byte read limit and destinations for duration/timecode scale in nanoseconds. |
 | `buffer`, `length`, `start_pos`, `end_pos`, `tstamp` | Bytes for container detection and output cue byte positions/timestamp in nanoseconds. |
 
-- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062)
+- [`video\H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441)
 
   Initialize encoding session
 
   **Result:** -zero in case of success
   -error code (H264E_STATUS_*), if fails
 
-  **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2062):**
+  **Call shape [`H264E_init`](../../docs/core_catalog/bindings/video.lm2#L2441):**
 
   ```lm2
   video\minih264\H264E_init(input_enc input_param)
@@ -3239,11 +3239,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_2f2d699135e1cf63).
 
-- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078)
+- [`video\H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405)
 
   This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
 
-  **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2078):**
+  **Call shape [`H264E_set_vbv_state`](../../docs/core_catalog/bindings/video.lm2#L2405):**
 
   ```lm2
   video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -3255,7 +3255,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_27a199f78f570bbc).
 
-- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048)
+- [`video\H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460)
 
   Return persistent and scratch memory requirements for given encoding options.
 
@@ -3276,7 +3276,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   error = H264E_init(enc, param);
   }
 
-  **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2048):**
+  **Call shape [`H264E_sizeof`](../../docs/core_catalog/bindings/video.lm2#L2460):**
 
   ```lm2
   video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
@@ -3288,9 +3288,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_minih264.md#method-capi_456860c95259f83f).
 
-- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L16)
+- [`video\abs`](../../docs/core_catalog/bindings/video.lm2#L96)
 
-  **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L16):**
+  **Call shape [`abs`](../../docs/core_catalog/bindings/video.lm2#L96):**
 
   ```lm2
   video\h264bsd\abs(input_a)
@@ -3302,9 +3302,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_964cfbb9c1c94a4c).
 
-- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L29)
+- [`video\clip`](../../docs/core_catalog/bindings/video.lm2#L109)
 
-  **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L29):**
+  **Call shape [`clip`](../../docs/core_catalog/bindings/video.lm2#L109):**
 
   ```lm2
   video\h264bsd\clip(input_x input_y input_z)
@@ -3316,7 +3316,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cd69c1cba3d2e1c3).
 
-- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644)
+- [`video\h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838)
 
   ------------------------------------------------------------------------------
 
@@ -3327,7 +3327,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L644):**
+  **Call shape [`h264bsdActivateParamSets`](../../docs/core_catalog/bindings/video.lm2#L838):**
 
   ```lm2
   video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
@@ -3339,7 +3339,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_30389ad9f77b4304).
 
-- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957)
+- [`video\h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928)
 
   ------------------------------------------------------------------------------
 
@@ -3349,7 +3349,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L957):**
+  **Call shape [`h264bsdCheckAccessUnitBoundary`](../../docs/core_catalog/bindings/video.lm2#L928):**
 
   ```lm2
   video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
@@ -3361,7 +3361,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_579f9a88f15a1e05).
 
-- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008)
+- [`video\h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017)
 
   ------------------------------------------------------------------------------
 
@@ -3370,7 +3370,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1008):**
+  **Call shape [`h264bsdCheckDeltaPicOrderCnt`](../../docs/core_catalog/bindings/video.lm2#L1017):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
@@ -3382,7 +3382,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_0db8ed298694531d).
 
-- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027)
+- [`video\h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977)
 
   ------------------------------------------------------------------------------
 
@@ -3391,7 +3391,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L1027):**
+  **Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../../docs/core_catalog/bindings/video.lm2#L977):**
 
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
@@ -3403,7 +3403,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_1174148e5fbc6891).
 
-- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850)
+- [`video\h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215)
 
   ------------------------------------------------------------------------------
 
@@ -3412,7 +3412,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L850):**
+  **Call shape [`h264bsdCheckIdrPicId`](../../docs/core_catalog/bindings/video.lm2#L1215):**
 
   ```lm2
   video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
@@ -3424,7 +3424,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6db9ea50442da3cf).
 
-- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046)
+- [`video\h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996)
 
   ------------------------------------------------------------------------------
 
@@ -3433,7 +3433,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L1046):**
+  **Call shape [`h264bsdCheckPicOrderCntLsb`](../../docs/core_catalog/bindings/video.lm2#L996):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
@@ -3445,7 +3445,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e9dd66b725dd4ab7).
 
-- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139)
+- [`video\h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110)
 
   ------------------------------------------------------------------------------
 
@@ -3454,7 +3454,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1139):**
+  **Call shape [`h264bsdCheckPpsId`](../../docs/core_catalog/bindings/video.lm2#L1110):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
@@ -3466,11 +3466,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cf139f0a061b16fd).
 
-- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220)
+- [`video\h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251)
 
   lint -e715 disable lint info nalUnitType not referenced
 
-  **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1220):**
+  **Call shape [`h264bsdCheckPriorPicsFlag`](../../docs/core_catalog/bindings/video.lm2#L1251):**
 
   ```lm2
   video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
@@ -3482,7 +3482,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_fefd7a42662d0e33).
 
-- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067)
+- [`video\h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038)
 
   ------------------------------------------------------------------------------
 
@@ -3491,7 +3491,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1067):**
+  **Call shape [`h264bsdCheckRedundantPicCnt`](../../docs/core_catalog/bindings/video.lm2#L1038):**
 
   ```lm2
   video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
@@ -3503,9 +3503,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7b562c93a5e8138e).
 
-- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402)
+- [`video\h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433)
 
-  **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L402):**
+  **Call shape [`h264bsdClearMbLayer`](../../docs/core_catalog/bindings/video.lm2#L433):**
 
   ```lm2
   video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
@@ -3517,11 +3517,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6088d056e53aaeea).
 
-- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646)
+- [`video\h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1646):**
+  **Call shape [`h264bsdCompareSeqParamSets`](../../docs/core_catalog/bindings/video.lm2#L1784):**
 
   ```lm2
   video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
@@ -3533,7 +3533,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6bc174804c2ab2a4).
 
-- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626)
+- [`video\h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820)
 
   ------------------------------------------------------------------------------
 
@@ -3541,7 +3541,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L626):**
+  **Call shape [`h264bsdComputeSliceGroupMap`](../../docs/core_catalog/bindings/video.lm2#L820):**
 
   ```lm2
   video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
@@ -3553,7 +3553,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c7d4a661db36e98d).
 
-- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660)
+- [`video\h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635)
 
   ------------------------------------------------------------------------------
 
@@ -3561,7 +3561,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L660):**
+  **Call shape [`h264bsdConceal`](../../docs/core_catalog/bindings/video.lm2#L635):**
 
   ```lm2
   video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
@@ -3573,7 +3573,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_01075c0dd3ed3069).
 
-- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128)
+- [`video\h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088)
 
   ------------------------------------------------------------------------------
 
@@ -3581,7 +3581,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L128):**
+  **Call shape [`h264bsdCountLeadingZeros`](../../docs/core_catalog/bindings/video.lm2#L2088):**
 
   ```lm2
   video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
@@ -3593,11 +3593,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d95083c99fbd0633).
 
-- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445)
+- [`video\h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1445):**
+  **Call shape [`h264bsdFillBlock`](../../docs/core_catalog/bindings/video.lm2#L1457):**
 
   ```lm2
   video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
@@ -3609,11 +3609,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7a04e6c7054e3e58).
 
-- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319)
+- [`video\h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1319):**
+  **Call shape [`h264bsdFillRow7`](../../docs/core_catalog/bindings/video.lm2#L1331):**
 
   ```lm2
   video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
@@ -3625,11 +3625,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_69a14b56f2011420).
 
-- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605)
+- [`video\h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1605):**
+  **Call shape [`h264bsdFlushDpb`](../../docs/core_catalog/bindings/video.lm2#L1743):**
 
   ```lm2
   video\h264bsd\h264bsdFlushDpb(input_dpb)
@@ -3641,11 +3641,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_acc63da2101fb572).
 
-- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611)
+- [`video\h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1611):**
+  **Call shape [`h264bsdFreeDpb`](../../docs/core_catalog/bindings/video.lm2#L1749):**
 
   ```lm2
   video\h264bsd\h264bsdFreeDpb(input_dpb)
@@ -3657,7 +3657,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6c972a1f804afe88).
 
-- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417)
+- [`video\h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448)
 
   ------------------------------------------------------------------------------
 
@@ -3666,7 +3666,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L417):**
+  **Call shape [`h264bsdGetNeighbourMb`](../../docs/core_catalog/bindings/video.lm2#L448):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
@@ -3678,11 +3678,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_fdbe85514e459fad).
 
-- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390)
+- [`video\h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L390):**
+  **Call shape [`h264bsdGetNeighbourPels`](../../docs/core_catalog/bindings/video.lm2#L391):**
 
   ```lm2
   video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
@@ -3694,7 +3694,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_687c36def289e346).
 
-- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180)
+- [`video\h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257)
 
   ------------------------------------------------------------------------------
 
@@ -3703,7 +3703,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L180):**
+  **Call shape [`h264bsdGetRefPicData`](../../docs/core_catalog/bindings/video.lm2#L257):**
 
   ```lm2
   video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
@@ -3715,7 +3715,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dfcb44ba833de815).
 
-- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223)
+- [`video\h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300)
 
   ------------------------------------------------------------------------------
 
@@ -3724,7 +3724,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L223):**
+  **Call shape [`h264bsdInitDpb`](../../docs/core_catalog/bindings/video.lm2#L300):**
 
   ```lm2
   video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -3736,7 +3736,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_ad7b814ea506c5d5).
 
-- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432)
+- [`video\h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601)
 
   ------------------------------------------------------------------------------
 
@@ -3744,7 +3744,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L432):**
+  **Call shape [`h264bsdInitMbNeighbours`](../../docs/core_catalog/bindings/video.lm2#L601):**
 
   ```lm2
   video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
@@ -3756,7 +3756,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_22238c7504f53c6d).
 
-- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618)
+- [`video\h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756)
 
   ------------------------------------------------------------------------------
 
@@ -3764,7 +3764,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1618):**
+  **Call shape [`h264bsdInitRefPicList`](../../docs/core_catalog/bindings/video.lm2#L1756):**
 
   ```lm2
   video\h264bsd\h264bsdInitRefPicList(input_dpb)
@@ -3776,7 +3776,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_72a3187b4728ae36).
 
-- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740)
+- [`video\h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878)
 
   ------------------------------------------------------------------------------
 
@@ -3784,7 +3784,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1740):**
+  **Call shape [`h264bsdInitStorage`](../../docs/core_catalog/bindings/video.lm2#L1878):**
 
   ```lm2
   video\h264bsd\h264bsdInitStorage(input_pStorage)
@@ -3796,7 +3796,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_43ea02b036cd194e).
 
-- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455)
+- [`video\h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471)
 
   ------------------------------------------------------------------------------
 
@@ -3805,7 +3805,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L455):**
+  **Call shape [`h264bsdInterPrediction`](../../docs/core_catalog/bindings/video.lm2#L471):**
 
   ```lm2
   video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
@@ -3817,11 +3817,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_28e37bd1f0987b97).
 
-- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395)
+- [`video\h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1395):**
+  **Call shape [`h264bsdInterpolateChromaHor`](../../docs/core_catalog/bindings/video.lm2#L1407):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3833,11 +3833,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_292820b9aef5ab22).
 
-- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571)
+- [`video\h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1571):**
+  **Call shape [`h264bsdInterpolateChromaHorVer`](../../docs/core_catalog/bindings/video.lm2#L1583):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3849,11 +3849,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8a07b90eb85010f2).
 
-- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420)
+- [`video\h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1420):**
+  **Call shape [`h264bsdInterpolateChromaVer`](../../docs/core_catalog/bindings/video.lm2#L1432):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
@@ -3865,11 +3865,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_abc96977cdd27008).
 
-- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343)
+- [`video\h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1343):**
+  **Call shape [`h264bsdInterpolateHorHalf`](../../docs/core_catalog/bindings/video.lm2#L1355):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3881,9 +3881,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_329ffed4f5c73b8b).
 
-- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469)
+- [`video\h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481)
 
-  **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1469):**
+  **Call shape [`h264bsdInterpolateHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1481):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3895,9 +3895,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_df782ee064db3416).
 
-- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506)
+- [`video\h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518)
 
-  **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1506):**
+  **Call shape [`h264bsdInterpolateHorVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1518):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
@@ -3909,11 +3909,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c8d1cabd6db659b9).
 
-- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356)
+- [`video\h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1356):**
+  **Call shape [`h264bsdInterpolateMidHalf`](../../docs/core_catalog/bindings/video.lm2#L1368):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3925,9 +3925,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_20e234fad4438fd9).
 
-- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482)
+- [`video\h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494)
 
-  **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1482):**
+  **Call shape [`h264bsdInterpolateMidHorQuarter`](../../docs/core_catalog/bindings/video.lm2#L1494):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
@@ -3939,9 +3939,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_cfa505135aa089d3).
 
-- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530)
+- [`video\h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542)
 
-  **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1530):**
+  **Call shape [`h264bsdInterpolateMidVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1542):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3953,11 +3953,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_17d2cec8eb918880).
 
-- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369)
+- [`video\h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1369):**
+  **Call shape [`h264bsdInterpolateVerHalf`](../../docs/core_catalog/bindings/video.lm2#L1381):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
@@ -3969,9 +3969,9 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_b712f13b26b16e2b).
 
-- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543)
+- [`video\h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555)
 
-  **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1543):**
+  **Call shape [`h264bsdInterpolateVerQuarter`](../../docs/core_catalog/bindings/video.lm2#L1555):**
 
   ```lm2
   video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
@@ -3983,11 +3983,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_ef7fc9fd00a72f6b).
 
-- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549)
+- [`video\h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L549):**
+  **Call shape [`h264bsdIntra16x16Prediction`](../../docs/core_catalog/bindings/video.lm2#L542):**
 
   ```lm2
   video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
@@ -3999,11 +3999,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_446275260a8f3a01).
 
-- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570)
+- [`video\h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L570):**
+  **Call shape [`h264bsdIntra4x4Prediction`](../../docs/core_catalog/bindings/video.lm2#L586):**
 
   ```lm2
   video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
@@ -4015,11 +4015,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3ba0fd1fdcdb8fbf).
 
-- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528)
+- [`video\h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L528):**
+  **Call shape [`h264bsdIntraChromaPrediction`](../../docs/core_catalog/bindings/video.lm2#L565):**
 
   ```lm2
   video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
@@ -4031,7 +4031,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4b894d0350c67b9c).
 
-- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478)
+- [`video\h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521)
 
   ------------------------------------------------------------------------------
 
@@ -4040,7 +4040,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L478):**
+  **Call shape [`h264bsdIntraPrediction`](../../docs/core_catalog/bindings/video.lm2#L521):**
 
   ```lm2
   video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
@@ -4052,7 +4052,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d905bc8433842a0e).
 
-- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633)
+- [`video\h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771)
 
   ------------------------------------------------------------------------------
 
@@ -4061,7 +4061,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1633):**
+  **Call shape [`h264bsdIsNeighbourAvailable`](../../docs/core_catalog/bindings/video.lm2#L1771):**
 
   ```lm2
   video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
@@ -4073,7 +4073,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4ca6aeee957e07bd).
 
-- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261)
+- [`video\h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223)
 
   ------------------------------------------------------------------------------
 
@@ -4082,7 +4082,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L261):**
+  **Call shape [`h264bsdMarkDecRefPic`](../../docs/core_catalog/bindings/video.lm2#L223):**
 
   ```lm2
   video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
@@ -4094,7 +4094,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_d0a5348bd356ca82).
 
-- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601)
+- [`video\h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795)
 
   ------------------------------------------------------------------------------
 
@@ -4102,7 +4102,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L601):**
+  **Call shape [`h264bsdMarkSliceCorrupted`](../../docs/core_catalog/bindings/video.lm2#L795):**
 
   ```lm2
   video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
@@ -4114,11 +4114,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4def623b1bb73491).
 
-- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40)
+- [`video\h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L40):**
+  **Call shape [`h264bsdMbPartPredMode`](../../docs/core_catalog/bindings/video.lm2#L180):**
 
   ```lm2
   video\h264bsd\h264bsdMbPartPredMode(input_mbType)
@@ -4130,7 +4130,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_a460881b55ccd7a0).
 
-- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790)
+- [`video\h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928)
 
   ------------------------------------------------------------------------------
 
@@ -4139,7 +4139,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1790):**
+  **Call shape [`h264bsdMoreRbspData`](../../docs/core_catalog/bindings/video.lm2#L1928):**
 
   ```lm2
   video\h264bsd\h264bsdMoreRbspData(input_strmData)
@@ -4151,7 +4151,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_2e010c3bc7e85ca7).
 
-- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90)
+- [`video\h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050)
 
   ------------------------------------------------------------------------------
 
@@ -4159,7 +4159,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L90):**
+  **Call shape [`h264bsdNeighbour4x4BlockA`](../../docs/core_catalog/bindings/video.lm2#L2050):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
@@ -4171,7 +4171,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7077fa7d821a036d).
 
-- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98)
+- [`video\h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058)
 
   ------------------------------------------------------------------------------
 
@@ -4179,7 +4179,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L98):**
+  **Call shape [`h264bsdNeighbour4x4BlockB`](../../docs/core_catalog/bindings/video.lm2#L2058):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
@@ -4191,7 +4191,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_441e5a3b61c0859f).
 
-- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106)
+- [`video\h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066)
 
   ------------------------------------------------------------------------------
 
@@ -4199,7 +4199,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L106):**
+  **Call shape [`h264bsdNeighbour4x4BlockC`](../../docs/core_catalog/bindings/video.lm2#L2066):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
@@ -4211,7 +4211,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_da7708e07403da08).
 
-- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114)
+- [`video\h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074)
 
   ------------------------------------------------------------------------------
 
@@ -4219,7 +4219,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L114):**
+  **Call shape [`h264bsdNeighbour4x4BlockD`](../../docs/core_catalog/bindings/video.lm2#L2074):**
 
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
@@ -4231,7 +4231,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7d5e1c50547e4214).
 
-- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237)
+- [`video\h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287)
 
   ------------------------------------------------------------------------------
 
@@ -4241,7 +4241,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1237):**
+  **Call shape [`h264bsdNextMbAddress`](../../docs/core_catalog/bindings/video.lm2#L1287):**
 
   ```lm2
   video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
@@ -4253,11 +4253,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_5126d8296006af97).
 
-- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50)
+- [`video\h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L50):**
+  **Call shape [`h264bsdNumMbPart`](../../docs/core_catalog/bindings/video.lm2#L190):**
 
   ```lm2
   video\h264bsd\h264bsdNumMbPart(input_mbType)
@@ -4269,11 +4269,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_8c122af9a1d95035).
 
-- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77)
+- [`video\h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L77):**
+  **Call shape [`h264bsdNumSubMbPart`](../../docs/core_catalog/bindings/video.lm2#L2027):**
 
   ```lm2
   video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
@@ -4285,11 +4285,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4d9d9dcc53e87aab).
 
-- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56)
+- [`video\h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L56):**
+  **Call shape [`h264bsdPredModeIntra16x16`](../../docs/core_catalog/bindings/video.lm2#L196):**
 
   ```lm2
   video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
@@ -4301,7 +4301,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_dc0ed52d2cdfae7c).
 
-- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320)
+- [`video\h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351)
 
   ------------------------------------------------------------------------------
 
@@ -4310,7 +4310,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L320):**
+  **Call shape [`h264bsdProcessBlock`](../../docs/core_catalog/bindings/video.lm2#L351):**
 
   ```lm2
   video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
@@ -4322,7 +4322,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_7601d609de7ec625).
 
-- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293)
+- [`video\h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324)
 
   ------------------------------------------------------------------------------
 
@@ -4330,7 +4330,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L293):**
+  **Call shape [`h264bsdProcessChromaDc`](../../docs/core_catalog/bindings/video.lm2#L324):**
 
   ```lm2
   video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
@@ -4342,7 +4342,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_3d41c472e7d9f2f5).
 
-- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301)
+- [`video\h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332)
 
   ------------------------------------------------------------------------------
 
@@ -4350,7 +4350,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L301):**
+  **Call shape [`h264bsdProcessLumaDc`](../../docs/core_catalog/bindings/video.lm2#L332):**
 
   ```lm2
   video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
@@ -4362,7 +4362,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c41a555846e8967f).
 
-- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798)
+- [`video\h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936)
 
   ------------------------------------------------------------------------------
 
@@ -4371,7 +4371,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1798):**
+  **Call shape [`h264bsdRbspTrailingBits`](../../docs/core_catalog/bindings/video.lm2#L1936):**
 
   ```lm2
   video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
@@ -4383,7 +4383,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_caa7d5da9a81d948).
 
-- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280)
+- [`video\h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242)
 
   ------------------------------------------------------------------------------
 
@@ -4393,7 +4393,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L280):**
+  **Call shape [`h264bsdReorderRefPicList`](../../docs/core_catalog/bindings/video.lm2#L242):**
 
   ```lm2
   video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
@@ -4405,11 +4405,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_72f3c6d65475bb8e).
 
-- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234)
+- [`video\h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L234):**
+  **Call shape [`h264bsdResetDpb`](../../docs/core_catalog/bindings/video.lm2#L311):**
 
   ```lm2
   video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
@@ -4421,7 +4421,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_c1d16e32da79d3d5).
 
-- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747)
+- [`video\h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885)
 
   ------------------------------------------------------------------------------
 
@@ -4429,7 +4429,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1747):**
+  **Call shape [`h264bsdResetStorage`](../../docs/core_catalog/bindings/video.lm2#L1885):**
 
   ```lm2
   video\h264bsd\h264bsdResetStorage(input_pStorage)
@@ -4441,7 +4441,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_6045a21513f85652).
 
-- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675)
+- [`video\h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650)
 
   ------------------------------------------------------------------------------
 
@@ -4450,7 +4450,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L675):**
+  **Call shape [`h264bsdStorePicParamSet`](../../docs/core_catalog/bindings/video.lm2#L650):**
 
   ```lm2
   video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
@@ -4462,7 +4462,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_4c539e78770fd624).
 
-- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690)
+- [`video\h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665)
 
   ------------------------------------------------------------------------------
 
@@ -4471,7 +4471,7 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L690):**
+  **Call shape [`h264bsdStoreSeqParamSet`](../../docs/core_catalog/bindings/video.lm2#L665):**
 
   ```lm2
   video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
@@ -4483,11 +4483,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_09fdf163378b50fa).
 
-- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67)
+- [`video\h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L67):**
+  **Call shape [`h264bsdSubMbPartMode`](../../docs/core_catalog/bindings/video.lm2#L2017):**
 
   ```lm2
   video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
@@ -4499,11 +4499,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_e48290d94100ed56).
 
-- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709)
+- [`video\h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847)
 
   ------------------------------------------------------------------------------
 
-  **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1709):**
+  **Call shape [`h264bsdValidParamSets`](../../docs/core_catalog/bindings/video.lm2#L1847):**
 
   ```lm2
   video\h264bsd\h264bsdValidParamSets(input_pStorage)
@@ -4515,11 +4515,11 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_h264bsd.md#method-capi_88a711d626c8030a).
 
-- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627)
+- [`video\nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047)
 
   Destroy a nestegg context and free associated memory.
 
-  **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L2627):**
+  **Call shape [`nestegg_destroy`](../../docs/core_catalog/bindings/video.lm2#L3047):**
 
   ```lm2
   video\nestegg\nestegg_destroy(input_context)
@@ -4531,14 +4531,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_bf627c39be5dfc64).
 
-- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343)
+- [`video\nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704)
 
   Query the duration of the media stream in nanoseconds.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2343):**
+  **Call shape [`nestegg_duration`](../../docs/core_catalog/bindings/video.lm2#L2704):**
 
   ```lm2
   video\nestegg\nestegg_duration(input_context input_duration)
@@ -4550,14 +4550,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_bf4e76c6c116bd73).
 
-- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442)
+- [`video\nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821)
 
   Query the start and end offset for a particular cluster.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2442):**
+  **Call shape [`nestegg_get_cue_point`](../../docs/core_catalog/bindings/video.lm2#L2821):**
 
   ```lm2
   video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -4569,14 +4569,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_9d7e3bfa6b458193).
 
-- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611)
+- [`video\nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031)
 
   Query the presence of cues.
 
   **Result:** 0 The media has no cues.
   1 The media has cues.
 
-  **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L2611):**
+  **Call shape [`nestegg_has_cues`](../../docs/core_catalog/bindings/video.lm2#L3031):**
 
   ```lm2
   video\nestegg\nestegg_has_cues(input_context)
@@ -4588,14 +4588,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_17acc50677033048).
 
-- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599)
+- [`video\nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959)
 
   Initialize a nestegg context. During initialization the parser will read forward in the stream processing all elements until the first block of media is reached. All track metadata has been processed at this point.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2599):**
+  **Call shape [`nestegg_init`](../../docs/core_catalog/bindings/video.lm2#L2959):**
 
   ```lm2
   video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -4607,14 +4607,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_e5ab1d9446f52ebb).
 
-- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123)
+- [`video\nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483)
 
   Try to determine if the buffer looks like the beginning of a Mkv file.
 
   **Result:** 0 The file is not a Mkv file.
   1 The file is a Mkv Mkv.
 
-  **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2123):**
+  **Call shape [`nestegg_sniff_mkv`](../../docs/core_catalog/bindings/video.lm2#L2483):**
 
   ```lm2
   video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -4626,14 +4626,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_66f52b7e9b1664f1).
 
-- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131)
+- [`video\nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491)
 
   Try to determine if the buffer looks like the beginning of a WebM file.
 
   **Result:** 0 The file is not a WebM file.
   1 The file is a WebM file.
 
-  **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2131):**
+  **Call shape [`nestegg_sniff_webm`](../../docs/core_catalog/bindings/video.lm2#L2491):**
 
   ```lm2
   video\nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -4645,14 +4645,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_nestegg.md#method-capi_10edd758cdb5fa82).
 
-- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370)
+- [`video\nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731)
 
   Query the tstamp scale of the media stream in nanoseconds.
 
   **Result:** 0 Success.
   -1 Error.
 
-  **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2370):**
+  **Call shape [`nestegg_tstamp_scale`](../../docs/core_catalog/bindings/video.lm2#L2731):**
 
   ```lm2
   video\nestegg\nestegg_tstamp_scale(input_context input_scale)
@@ -4674,7 +4674,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8: param
+        @video\minih264\const_H264E_create_param_t: param
         @int: sizeof_persist
         @int: sizeof_scratch
         return: int
@@ -4699,7 +4699,7 @@ The check observes the result and output data:
 | Observe the persistent-size sentinel after early validation failure. | `77` |
 | Observe the scratch-size sentinel after early validation failure. | `88` |
 
-[LMX example](../../docs/core_catalog/bindings/media_minih264.help.lm2#L59) · [LMX test](../../docs/core_catalog/bindings/media_minih264.help.lm2#L86)
+[LMX example](../../docs/core_catalog/bindings/media_minih264.help.lm2#L60) · [LMX test](../../docs/core_catalog/bindings/media_minih264.help.lm2#L87)
 
 Test execution status: `NOT_RUN`.
 
@@ -4713,9 +4713,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.u32: value
-        c.u32: length
-        return: c.u32
+        video\h264bsd\u32: value
+        video\h264bsd\u32: length
+        return: video\h264bsd\u32
         run:
             return: video\h264bsdCountLeadingZeros(value length)
 ```
@@ -4733,7 +4733,7 @@ Conditions of this example:
 
 The check expects the native result: `7`.
 
-[LMX example](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L66)
+[LMX example](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L53) · [LMX test](../../docs/core_catalog/bindings/media_h264bsd.help.lm2#L67)
 
 Test execution status: `NOT_RUN`.
 
@@ -4747,7 +4747,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8: buffer
+        const_uchar_ptr: buffer
         size_t: length
         return: int
         run:
@@ -4763,6 +4763,6 @@ Native inputs of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L50) · [LMX test](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L64)
+[LMX example](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/media_nestegg.help.lm2#L65)
 
 Test execution status: `NOT_RUN`.

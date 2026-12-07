@@ -4,6 +4,7 @@ C99Help_platform_extra_sdl3:
     []char: component "platform_extra:sdl3"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/platform_extra_sdl3.lmx"
     []char: methodGuide "help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e"
     Brief:

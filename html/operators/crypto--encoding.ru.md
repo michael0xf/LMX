@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 
 <a id="purpose-encoding"></a>
 ## Кодирование и разбор
@@ -32,13 +32,13 @@
 | `tag`, `tag_must_mask`, `tag_must_val`, `tag_may_mask`, `tag_may_val` | Ожидаемый тег; маски и значения задают обязательные и допускаемые теги при обходе последовательности. |
 | `cb`, `ctx` | Callback для найденных элементов и передаваемые ему пользовательские данные. |
 
-- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L10609)
+- [`crypto\mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L14608)
 
   Найдите конкретную запись named_data в последовательности или списке на основе OID.
 
   **Результат:** NULL, если не найден, или pointer на существующую запись.
 
-  **Форма вызова [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L10609):**
+  **Форма вызова [`mbedtls_asn1_find_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L14608):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_find_named_data(input_list input_oid input_len)
@@ -50,11 +50,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a8fa03a87f232825).
 
-- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20927)
+- [`crypto\mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L24472)
 
   Бесплатная запись mbedtls_asn1_named_data
 
-  **Форма вызова [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20927):**
+  **Форма вызова [`mbedtls_asn1_free_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L24472):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
@@ -66,11 +66,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6d5bea8b242b2231).
 
-- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L21904)
+- [`crypto\mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L25432)
 
   Освободите все записи в списке mbedtls_asn1_named_data.
 
-  **Форма вызова [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L21904):**
+  **Форма вызова [`mbedtls_asn1_free_named_data_list`](../../docs/core_catalog/bindings/crypto.lm2#L25432):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_free_named_data_list(input_head)
@@ -82,11 +82,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8c9b7fd7edc29831).
 
-- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L20937)
+- [`crypto\mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L24482)
 
   Освободите все мелкие записи в списке mbedtls_asn1_named_data, но не освобождайте внутренние целевые pointer.
 
-  **Форма вызова [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L20937):**
+  **Форма вызова [`mbedtls_asn1_free_named_data_list_shallow`](../../docs/core_catalog/bindings/crypto.lm2#L24482):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_free_named_data_list_shallow(input_name)
@@ -98,13 +98,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_314a74a07d10da9f).
 
-- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12433)
+- [`crypto\mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L22749)
 
   Получите последовательность AlgorithmIdentifier ASN.1 . Обновляет pointer сразу за полным AlgorithmIdentifier.
 
   **Результат:** 0 в случае успеха или конкретный error code ASN.1  или MPI.
 
-  **Форма вызова [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12433):**
+  **Форма вызова [`mbedtls_asn1_get_alg`](../../docs/core_catalog/bindings/crypto.lm2#L22749):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_alg(input_p input_end input_alg input_params)
@@ -116,13 +116,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d28b87d7ef15a641).
 
-- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L12794)
+- [`crypto\mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L22728)
 
   Получите последовательность AlgorithmIdentifier ASN.1  с NULL или без параметров. Обновляет pointer сразу за полным AlgorithmIdentifier.
 
   **Результат:** 0 в случае успеха или конкретный error code ASN.1  или MPI.
 
-  **Форма вызова [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L12794):**
+  **Форма вызова [`mbedtls_asn1_get_alg_null`](../../docs/core_catalog/bindings/crypto.lm2#L22728):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_alg_null(input_p input_end input_alg)
@@ -134,7 +134,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7df1da18cc68ac4f).
 
-- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12728)
+- [`crypto\mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22710)
 
   Получите битовую строку ASN.1 tag и ее значение. Обновляет pointer сразу за полным тегом.
 
@@ -142,7 +142,7 @@
   #MBEDTLS_ERR_ASN1_LENGTH_MISMATCH, если входные данные содержат дополнительные данные после действительного BIT STRING.
   An ASN.1 , error code, если входные данные не начинаются с действительного ASN.1 BIT STRING.
 
-  **Форма вызова [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12728):**
+  **Форма вызова [`mbedtls_asn1_get_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22710):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_bitstring(input_p input_end input_bs)
@@ -154,7 +154,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d5bef2acae08c78a).
 
-- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L12487)
+- [`crypto\mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L22831)
 
   Получите битовую string ASN.1 tag без неиспользуемых bit и ее значения. Обновляет pointer на начало string bit/октетов.
 
@@ -162,7 +162,7 @@
   #MBEDTLS_ERR_ASN1_INVALID_DATA, если ввод начинается с действительного BIT STRING  с ненулевым количеством неиспользуемых bit.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 BIT STRING..
 
-  **Форма вызова [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L12487):**
+  **Форма вызова [`mbedtls_asn1_get_bitstring_null`](../../docs/core_catalog/bindings/crypto.lm2#L22831):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
@@ -174,14 +174,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_26dcec48bcc7861b).
 
-- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12674)
+- [`crypto\mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22670)
 
   Получите boolean ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
   **Результат:** 0 в случае успеха.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 BOOLEAN..
 
-  **Форма вызова [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12674):**
+  **Форма вызова [`mbedtls_asn1_get_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22670):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_bool(input_p input_end input_val)
@@ -193,7 +193,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec2361df68e763cb).
 
-- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12685)
+- [`crypto\mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22681)
 
   Получите нумерованный тег ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -201,7 +201,7 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 ENUMERATED.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если проанализированное значение не помещается в `int.`.
 
-  **Форма вызова [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12685):**
+  **Форма вызова [`mbedtls_asn1_get_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22681):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_enum(input_p input_end input_val)
@@ -213,7 +213,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52b2099bf364df6c).
 
-- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L12696)
+- [`crypto\mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L22692)
 
   Получите integer ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -221,7 +221,7 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 INTEGER.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если проанализированное значение не помещается в `int.`.
 
-  **Форма вызова [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L12696):**
+  **Форма вызова [`mbedtls_asn1_get_int`](../../docs/core_catalog/bindings/crypto.lm2#L22692):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_int(input_p input_end input_val)
@@ -233,7 +233,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a9de755443b8945e).
 
-- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L12499)
+- [`crypto\mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22843)
 
   Получите длину ASN.1 element. Обновляет pointer сразу за длиной.
 
@@ -241,7 +241,7 @@
   #MBEDTLS_ERR_ASN1_OUT_OF_DATA, если элемент ASN.1 element заканчивается за пределами `end.`.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если длина не поддается анализу.
 
-  **Форма вызова [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L12499):**
+  **Форма вызова [`mbedtls_asn1_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L22843):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_len(input_p input_end input_len)
@@ -253,7 +253,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e01732b891deb179).
 
-- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12452)
+- [`crypto\mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22796)
 
   Получите integer ASN.1 tag и его значение. Обновляет pointer сразу за полным тегом.
 
@@ -261,7 +261,7 @@
   error code ASN.1 , если ввод не начинается с допустимого ASN.1 INTEGER.
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если анализируемое значение не помещается в `int.`. error code MPI, если анализируемое значение слишком велико.
 
-  **Форма вызова [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12452):**
+  **Форма вызова [`mbedtls_asn1_get_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22796):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_mpi(input_p input_end input_X)
@@ -273,7 +273,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d9b893ab901685d9).
 
-- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12328)
+- [`crypto\mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22777)
 
   Анализирует и разделяет ASN.1 "SEQUENCE OF <tag>". Обновляет pointer сразу за тегом полной последовательности.
 
@@ -283,7 +283,7 @@
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED, если не удалось выделить memory.
   error code ASN.1 , если ввод не начинается с действительного ASN.1 SEQUENCE..
 
-  **Форма вызова [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12328):**
+  **Форма вызова [`mbedtls_asn1_get_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22777):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
@@ -295,7 +295,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a0161113dae0d593).
 
-- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12412)
+- [`crypto\mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22866)
 
   Получите тег и длину элемента. Проверьте наличие запрошенного тега. Обновляет pointer сразу за тегом и длиной.
 
@@ -304,7 +304,7 @@
   #MBEDTLS_ERR_ASN1_OUT_OF_DATA, если ASN.1 element заканчивается за пределами `end.`
   #MBEDTLS_ERR_ASN1_INVALID_LENGTH, если длина не поддается анализу.
 
-  **Форма вызова [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12412):**
+  **Форма вызова [`mbedtls_asn1_get_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22866):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_get_tag(input_p input_end input_len input_tag)
@@ -316,11 +316,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_abd6a5a53c27d32c).
 
-- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948)
+- [`crypto\mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L24493)
 
   Освободите представление связанного списка, выделенного в heap, для последовательности ASN.1 , включая первый элемент.
 
-  **Форма вызова [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L20948):**
+  **Форма вызова [`mbedtls_asn1_sequence_free`](../../docs/core_catalog/bindings/crypto.lm2#L24493):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
@@ -332,14 +332,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1b5ccad93a494b8b).
 
-- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20534)
+- [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
   Создайте или найдите конкретную запись named_data для записи в последовательность или список на основе OID. Если его там еще нет, в начало списка добавляется новая запись. Внимание: разрушительное поведение для данных val!
 
   **Результат:** pointer на новую/существующую запись об успехе.
   `NULL`, если произошла ошибка memory allocation.
 
-  **Форма вызова [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L20534):**
+  **Форма вызова [`mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L22406):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
@@ -351,7 +351,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_019bd70f1832308e).
 
-- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12369)
+- [`crypto\mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22939)
 
   Пройдите через контейнер ASN.1 SEQUENCE  и вызовите callback для каждой записи.
 
@@ -362,7 +362,7 @@
   error code ASN.1 , если ввод не начинается с действительного ненулевого error code ASN.1 SEQUENCE.
   A, перенаправленного из callback.
 
-  **Форма вызова [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L12369):**
+  **Форма вызова [`mbedtls_asn1_traverse_sequence_of`](../../docs/core_catalog/bindings/crypto.lm2#L22939):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
@@ -388,14 +388,14 @@
 
 Результат — число записанных байтов либо отрицательный код ошибки. Следующий вызов продолжает запись с обновлённого `p`.
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L12389)
+- [`crypto\mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L22498)
 
   Запишите последовательность AlgorithmIdentifier в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L12389):**
+  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L22498):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
@@ -407,14 +407,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_209ce75bffb2db15).
 
-- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12538)
+- [`crypto\mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L22521)
 
   Запишите последовательность AlgorithmIdentifier в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12538):**
+  **Форма вызова [`mbedtls_asn1_write_algorithm_identifier_ext`](../../docs/core_catalog/bindings/crypto.lm2#L22521):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
@@ -426,14 +426,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dd86e00f0e62aa6).
 
-- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12263)
+- [`crypto\mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22539)
 
   Запишите тег битовой строки (#MBEDTLS_ASN1_BIT_STRING) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12263):**
+  **Форма вызова [`mbedtls_asn1_write_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22539):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
@@ -445,14 +445,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_049f00d9df764666).
 
-- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12612)
+- [`crypto\mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22592)
 
   Запишите boolean тег (#MBEDTLS_ASN1_BOOLEAN) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L12612):**
+  **Форма вызова [`mbedtls_asn1_write_bool`](../../docs/core_catalog/bindings/crypto.lm2#L22592):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
@@ -464,14 +464,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2a42ad638c5939c7).
 
-- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12627)
+- [`crypto\mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22607)
 
   Напишите тег перечисления (#MBEDTLS_ASN1_ENUMERATED) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L12627):**
+  **Форма вызова [`mbedtls_asn1_write_enum`](../../docs/core_catalog/bindings/crypto.lm2#L22607):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
@@ -483,14 +483,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d7b893fdf773e2e).
 
-- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
+- [`crypto\mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L22456)
 
   Запишите string в format ASN.1 , используя тег кодирования string IA5String (#MBEDTLS_ASN1_IA5_STRING).
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L12574):**
+  **Форма вызова [`mbedtls_asn1_write_ia5_string`](../../docs/core_catalog/bindings/crypto.lm2#L22456):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
@@ -502,14 +502,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bc81f94eac8ec4fa).
 
-- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L12636)
+- [`crypto\mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L22616)
 
   Напишите тег int (#MBEDTLS_ASN1_INTEGER) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L12636):**
+  **Форма вызова [`mbedtls_asn1_write_int`](../../docs/core_catalog/bindings/crypto.lm2#L22616):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
@@ -521,14 +521,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7fe02abff3278861).
 
-- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12515)
+- [`crypto\mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L22882)
 
   Запишите field длины в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L12515):**
+  **Форма вызова [`mbedtls_asn1_write_len`](../../docs/core_catalog/bindings/crypto.lm2#L22882):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_len(input_p input_start input_len)
@@ -540,14 +540,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b433f1b00a1f97c1).
 
-- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12468)
+- [`crypto\mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22653)
 
   Запишите число произвольной точности (#MBEDTLS_ASN1_INTEGER) в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L12468):**
+  **Форма вызова [`mbedtls_asn1_write_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L22653):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
@@ -559,14 +559,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_74b5929925d2d9f2).
 
-- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12273)
+- [`crypto\mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22549)
 
   Эта function записывает именованный тег битовой строки (#MBEDTLS_ASN1_BIT_STRING) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L12273):**
+  **Форма вызова [`mbedtls_asn1_write_named_bitstring`](../../docs/core_catalog/bindings/crypto.lm2#L22549):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
@@ -578,14 +578,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6367514b60f3be5b).
 
-- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L12710)
+- [`crypto\mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L22420)
 
   Запишите тег NULL (#MBEDTLS_ASN1_NULL) с нулевыми данными в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L12710):**
+  **Форма вызова [`mbedtls_asn1_write_null`](../../docs/core_catalog/bindings/crypto.lm2#L22420):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
@@ -597,14 +597,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02463a0423024ea2).
 
-- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L12290)
+- [`crypto\mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
 
   Запишите тег октетной string (#MBEDTLS_ASN1_OCTET_STRING) и значение в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L12290):**
+  **Форма вызова [`mbedtls_asn1_write_octet_string`](../../docs/core_catalog/bindings/crypto.lm2#L22566):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
@@ -616,14 +616,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1ad0aa28cd5ed4d8).
 
-- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L12556)
+- [`crypto\mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L22438)
 
   Запишите тег OID (#MBEDTLS_ASN1_OID) и данные в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L12556):**
+  **Форма вызова [`mbedtls_asn1_write_oid`](../../docs/core_catalog/bindings/crypto.lm2#L22438):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
@@ -635,14 +635,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d5ac4e3b7fb8c0e).
 
-- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L12585)
+- [`crypto\mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L22467)
 
   Запишите string в format ASN.1 , используя тег кодирования string PrintableString (#MBEDTLS_ASN1_PRINTABLE_STRING).
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L12585):**
+  **Форма вызова [`mbedtls_asn1_write_printable_string`](../../docs/core_catalog/bindings/crypto.lm2#L22467):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
@@ -654,14 +654,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8ed550740c13c556).
 
-- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12300)
+- [`crypto\mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L22576)
 
   Запишите необработанные данные buffer.
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12300):**
+  **Форма вызова [`mbedtls_asn1_write_raw_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L22576):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
@@ -673,14 +673,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b970276e9e5e49fc).
 
-- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12760)
+- [`crypto\mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22898)
 
   Напишите тег ASN.1  в format ASN.1 .
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code `MBEDTLS_ERR_ASN1_XXX` при сбое.
 
-  **Форма вызова [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L12760):**
+  **Форма вызова [`mbedtls_asn1_write_tag`](../../docs/core_catalog/bindings/crypto.lm2#L22898):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
@@ -692,14 +692,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d8682c79d2e058ea).
 
-- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L12657)
+- [`crypto\mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L22637)
 
   Запишите string в format ASN.1 , используя определенный тег кодировки string.
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L12657):**
+  **Форма вызова [`mbedtls_asn1_write_tagged_string`](../../docs/core_catalog/bindings/crypto.lm2#L22637):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
@@ -711,14 +711,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ac3214a2165f23fc).
 
-- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L12596)
+- [`crypto\mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L22478)
 
   Запишите string UTF8 в format ASN.1 , используя тег кодировки string UTF8String (#MBEDTLS_ASN1_UTF8_STRING).
 
   **Результат:** Количество byte, записанных в `p` в случае успеха.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L12596):**
+  **Форма вызова [`mbedtls_asn1_write_utf8_string`](../../docs/core_catalog/bindings/crypto.lm2#L22478):**
 
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
@@ -745,13 +745,13 @@
 | `der_data`, `der_len`, `buf`, `buf_len`, `buflen` | DER-вход и длина для записи PEM; `buf` — выход, `buf_len` — ёмкость. `pem_get_buffer` возвращает внутренний буфер, а `buflen` получает его длину. Для вывода `oid` `buf` — текстовый выход. |
 | `verbose` | Включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L12232)
+- [`crypto\mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L23056)
 
   Декодировать buffer в формате base64
 
   **Результат:** 0 в случае успеха, MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL или MBEDTLS_ERR_BASE64_INVALID_CHARACTER, если входные данные неверны. *olen всегда обновляется, чтобы отразить объем данных, которые были (или были бы) записаны.
 
-  **Форма вызова [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L12232):**
+  **Форма вызова [`mbedtls_base64_decode`](../../docs/core_catalog/bindings/crypto.lm2#L23056):**
 
   ```lm2
   crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
@@ -763,7 +763,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_64f8e213c87f1545).
 
-- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L12245)
+- [`crypto\mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L23069)
 
   Закодировать buffer в format base64
 
@@ -771,7 +771,7 @@
   *olen всегда обновляется, чтобы отразить объем данных, которые были (или были бы) записаны.
   Если эту длину невозможно представить, данные в buffer не записываются, и для *olen устанавливается максимальная длина, которую можно представить как size_t.
 
-  **Форма вызова [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L12245):**
+  **Форма вызова [`mbedtls_base64_encode`](../../docs/core_catalog/bindings/crypto.lm2#L23069):**
 
   ```lm2
   crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
@@ -783,13 +783,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55baa4e72d26a738).
 
-- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10119)
+- [`crypto\mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11513)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10119):**
+  **Форма вызова [`mbedtls_base64_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11513):**
 
   ```lm2
   crypto\mbedtls\mbedtls_base64_self_test(input_verbose)
@@ -801,7 +801,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8a9257ac33190176).
 
-- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14379)
+- [`crypto\mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L16303)
 
   Переведите string, содержащую десятичное представление ASN.1 OID  в его закодированную форму (например, "1.2.840.113549" в "\x2A\x86\x48\x86\xF7\x0D"). В случае успеха эта function выделяет oid->buf из heap. Он должен быть освобожден вызывающей стороной с помощью mbedtls_free().
 
@@ -809,7 +809,7 @@
   #MBEDTLS_ERR_ASN1_INVALID_DATA, если `oid_str` не представляет собой действительный OID.
   #MBEDTLS_ERR_ASN1_ALLOC_FAILED, если function не удалось выделить oid->buf
 
-  **Форма вызова [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14379):**
+  **Форма вызова [`mbedtls_oid_from_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L16303):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
@@ -821,13 +821,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6364a6c70bd7babd).
 
-- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L10412)
+- [`crypto\mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L14411)
 
   Преобразуйте type атрибута X.509 OID в короткое имя (например, OID для общего имени X520 в "CN").
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L10412):**
+  **Форма вызова [`mbedtls_oid_get_attr_short_name`](../../docs/core_catalog/bindings/crypto.lm2#L14411):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_attr_short_name(input_oid input_short_name)
@@ -839,13 +839,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f77a47511e6dec68).
 
-- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L10383)
+- [`crypto\mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L14382)
 
   Перевести политики сертификатов OID в описание.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L10383):**
+  **Форма вызова [`mbedtls_oid_get_certificate_policies`](../../docs/core_catalog/bindings/crypto.lm2#L14382):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_certificate_policies(input_oid input_desc)
@@ -857,13 +857,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_552f12b1117706bb).
 
-- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10529)
+- [`crypto\mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L14510)
 
   Перевести NamedCurve OID в идентификатор группы EC.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L10529):**
+  **Форма вызова [`mbedtls_oid_get_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L14510):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_ec_grp(input_oid input_grp_id)
@@ -875,13 +875,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_84c1ec87d474201e).
 
-- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10538)
+- [`crypto\mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L14519)
 
   Перевести AlgorithmIdentifier OID в идентификатор группы EC для кривых, которые непосредственно закодированы на этом уровне.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L10538):**
+  **Форма вызова [`mbedtls_oid_get_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L14519):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_ec_grp_algid(input_oid input_grp_id)
@@ -893,13 +893,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c112fb61b8a173cc).
 
-- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10552)
+- [`crypto\mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
 
   Перевести хэш-алгоритм OID в md_type
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10552):**
+  **Форма вызова [`mbedtls_oid_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14533):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_md_alg(input_oid input_md_alg)
@@ -911,13 +911,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9aa8dd7ed681759c).
 
-- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L20510)
+- [`crypto\mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14368)
 
   Переведите ASN.1 OID  в его числовое представление (например, "\x2A\x86\x48\x86\xF7\x0D" в "1.2.840.113549").
 
   **Результат:** Длина записываемой string (исключая финальный NULL) или MBEDTLS_ERR_OID_BUF_TOO_SMALL в случае ошибки.
 
-  **Форма вызова [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L20510):**
+  **Форма вызова [`mbedtls_oid_get_numeric_string`](../../docs/core_catalog/bindings/crypto.lm2#L14368):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_numeric_string(input_buf input_size input_oid)
@@ -929,13 +929,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_24e946bc69923319).
 
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12852)
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L13186)
 
   Перевести идентификатор группы EC в NamedCurve OID
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L12852):**
+  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp`](../../docs/core_catalog/bindings/crypto.lm2#L13186):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp(input_grp_id input_oid input_olen)
@@ -947,13 +947,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bba7b195d54f33b3).
 
-- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12861)
+- [`crypto\mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L13195)
 
   Перевести идентификатор группы EC в AlgorithmIdentifier OID для кривых, которые непосредственно закодированы на этом уровне.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L12861):**
+  **Форма вызова [`mbedtls_oid_get_oid_by_ec_grp_algid`](../../docs/core_catalog/bindings/crypto.lm2#L13195):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_oid_by_ec_grp_algid(input_grp_id input_oid input_olen)
@@ -965,13 +965,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_823b45cb8a8dc5d8).
 
-- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L12955)
+- [`crypto\mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L13289)
 
   Перевести md_type в хэш-алгоритм OID
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L12955):**
+  **Форма вызова [`mbedtls_oid_get_oid_by_md`](../../docs/core_catalog/bindings/crypto.lm2#L13289):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_oid_by_md(input_md_alg input_oid input_olen)
@@ -983,13 +983,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7245eba0c6310acc).
 
-- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12997)
+- [`crypto\mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13331)
 
   Перевести pk_type в алгоритм PublicKeyAlgorithm OID
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12997):**
+  **Форма вызова [`mbedtls_oid_get_oid_by_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13331):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_oid_by_pk_alg(input_pk_alg input_oid input_olen)
@@ -1001,13 +1001,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b6ff0a4e7c60f98d).
 
-- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13043)
+- [`crypto\mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13377)
 
   Переведите md_type и pk_type в SignatureAlgorithm OID.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13043):**
+  **Форма вызова [`mbedtls_oid_get_oid_by_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L13377):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_oid_by_sig_alg(input_pk_alg input_md_alg input_oid input_olen)
@@ -1019,13 +1019,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6cacabb1ef3a6150).
 
-- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10579)
+- [`crypto\mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14592)
 
   Перевести PublicKeyAlgorithm OID в pk_type
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10579):**
+  **Форма вызова [`mbedtls_oid_get_pk_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14592):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_pk_alg(input_oid input_pk_alg)
@@ -1037,13 +1037,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1029407d261dba81).
 
-- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10515)
+- [`crypto\mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14578)
 
   Перевести SignatureAlgorithm OID в md_type и pk_type.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10515):**
+  **Форма вызова [`mbedtls_oid_get_sig_alg`](../../docs/core_catalog/bindings/crypto.lm2#L14578):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_sig_alg(input_oid input_md_alg input_pk_alg)
@@ -1055,13 +1055,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_313c34db2456f6d7).
 
-- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L10399)
+- [`crypto\mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L14398)
 
   Перевести SignatureAlgorithm OID в описание
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L10399):**
+  **Форма вызова [`mbedtls_oid_get_sig_alg_desc`](../../docs/core_catalog/bindings/crypto.lm2#L14398):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_sig_alg_desc(input_oid input_desc)
@@ -1073,13 +1073,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_78797d337e9797a4).
 
-- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L10593)
+- [`crypto\mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L14482)
 
   Преобразование расширения X.509 OID в локальные значения.
 
   **Результат:** 0 в случае успеха или MBEDTLS_ERR_OID_NOT_FOUND.
 
-  **Форма вызова [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L10593):**
+  **Форма вызова [`mbedtls_oid_get_x509_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L14482):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_x509_ext_type(input_oid input_ext_type)
@@ -1091,11 +1091,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_93f804da50dfeef5).
 
-- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L21473)
+- [`crypto\mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L25018)
 
   PEM освобождение контекстной memory
 
-  **Форма вызова [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L21473):**
+  **Форма вызова [`mbedtls_pem_free`](../../docs/core_catalog/bindings/crypto.lm2#L25018):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pem_free(input_ctx)
@@ -1107,13 +1107,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_73f196956a5fb40e).
 
-- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17984)
+- [`crypto\mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19908)
 
   Получите pointer на декодированные двоичные данные в context PEM.
 
   **Результат:** pointer на декодированные двоичные данные.
 
-  **Форма вызова [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17984):**
+  **Форма вызова [`mbedtls_pem_get_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19908):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
@@ -1125,11 +1125,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91ea9cf608d93a84).
 
-- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L21479)
+- [`crypto\mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L25024)
 
   PEM Настройка context
 
-  **Форма вызова [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L21479):**
+  **Форма вызова [`mbedtls_pem_init`](../../docs/core_catalog/bindings/crypto.lm2#L25024):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pem_init(input_ctx)
@@ -1141,13 +1141,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a6b3b118aa44d6e0).
 
-- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17969)
+- [`crypto\mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19893)
 
   Считайте buffer для информации PEM и сохраните полученные данные в указанные контекстные buffer.
 
   **Результат:** 0 в случае успеха или конкретный error code PEM.
 
-  **Форма вызова [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L17969):**
+  **Форма вызова [`mbedtls_pem_read_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L19893):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
@@ -1159,14 +1159,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9563e1b47771793).
 
-- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10369)
+- [`crypto\mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12900)
 
   Запишите buffer информации PEM из buffer, закодированного DER.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_BASE64_BUFFER_TOO_SMALL, если размер `buf` недостаточно велик для хранения buffer PEM. В этом случае `*olen` содержит требуемый минимальный размер `buf.`. Другой error code PEM или BASE64 при других видах сбоев.
 
-  **Форма вызова [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L10369):**
+  **Форма вызова [`mbedtls_pem_write_buffer`](../../docs/core_catalog/bindings/crypto.lm2#L12900):**
 
   ```lm2
   crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
@@ -1178,9 +1178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_71fd5396efe61912).
 
-- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737)
+- [`crypto\base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L6493)
 
-  **Форма вызова [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L4737):**
+  **Форма вызова [`sodium_base642bin`](../../docs/core_catalog/bindings/crypto.lm2#L6493):**
 
   ```lm2
   crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
@@ -1192,9 +1192,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c6f8421c3e9b7cc4).
 
-- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409)
+- [`crypto\base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L3070)
 
-  **Форма вызова [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L2409):**
+  **Форма вызова [`sodium_base64_encoded_len`](../../docs/core_catalog/bindings/crypto.lm2#L3070):**
 
   ```lm2
   crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
@@ -1206,9 +1206,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_877015e106ee25e7).
 
-- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201)
+- [`crypto\bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2988)
 
-  **Форма вызова [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2201):**
+  **Форма вызова [`sodium_bin2base64`](../../docs/core_catalog/bindings/crypto.lm2#L2988):**
 
   ```lm2
   crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
@@ -1220,11 +1220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_81e4990d27c77c73).
 
-- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2218)
+- [`crypto\bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2970)
 
   Получено из исходного кода CodesInChaos.
 
-  **Форма вызова [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2218):**
+  **Форма вызова [`sodium_bin2hex`](../../docs/core_catalog/bindings/crypto.lm2#L2970):**
 
   ```lm2
   crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
@@ -1236,9 +1236,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7ee23b0a0163d6d9).
 
-- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954)
+- [`crypto\bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3245)
 
-  **Форма вызова [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L5954):**
+  **Форма вызова [`sodium_bin2ip`](../../docs/core_catalog/bindings/crypto.lm2#L3245):**
 
   ```lm2
   crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
@@ -1250,9 +1250,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_67d48b9107110418).
 
-- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641)
+- [`crypto\hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
 
-  **Форма вызова [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L4641):**
+  **Форма вызова [`sodium_hex2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6469):**
 
   ```lm2
   crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
@@ -1264,9 +1264,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c902136004ea86d1).
 
-- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573)
+- [`crypto\ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6447)
 
-  **Форма вызова [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L2573):**
+  **Форма вызова [`sodium_ip2bin`](../../docs/core_catalog/bindings/crypto.lm2#L6447):**
 
   ```lm2
   crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)

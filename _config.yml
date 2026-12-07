@@ -152,6 +152,12 @@ include:
   - '[G]ROUPED_ADAPTERS.en.md'
   - '[G]ROUPED_ADAPTERS.ru.md'
   - '[F]ORMAT.md'
+  # Exact dependencies of the named-signature guides and callback example.
+  - '[H]ANDWRITTEN.ru.md'
+  - '[C]ALLBACK_STORAGE.ru.md'
+  - '[N]ATIVE_PORT.ru.md'
+  - '[L]2_L3_CODING_INSTRUCTION.md'
+  - '[c]allback_slot_migration_20261130.json'
   # Per-method source cards; each component pattern includes its language editions.
   - '[a]coustic_jansson*.md'
   - '[a]coustic_liquid_dsp*.md'

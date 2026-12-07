@@ -4,6 +4,7 @@ C99Help_postgresql_postgresql_libpq:
     []char: component "postgresql:postgresql-libpq"
     []char: revision "2026-12-06"
     []char: adapterFile "db.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/postgresql_postgresql_libpq.lmx"
     []char: methodGuide "help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441"
     Brief:
@@ -46,7 +47,7 @@ C99Help_postgresql_postgresql_libpq:
     ---
     Examples:
         usage:
-            c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: s
+            const_char_ptr: s
             int: encoding
             return: int
             run:
@@ -60,11 +61,11 @@ C99Help_postgresql_postgresql_libpq:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Measure the UTF-8 byte length of the euro sign at the start of an admitted string."
         behavior:
-            c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: s
+            const_char_ptr: s
             int: encoding
             return: int
             check:
-                c.lmx_postgresql_postgresql_libpq_readonly_char_0dd5631d10: input00_00 s
+                const_char_ptr: input00_00 s
                 int: input00_01 encoding
                 int: actual00 C99Help_postgresql_postgresql_libpq\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (3)

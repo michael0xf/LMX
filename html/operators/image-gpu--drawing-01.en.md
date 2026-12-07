@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-drawing"></a>
 ## Drawing and dispatch
@@ -45,11 +45,11 @@ DispatchSize:
 | `cb`, `render_pass`, `compute_pass` | Context/command buffer or pass in which the pipeline becomes current. |
 | `surface`, `blendMode`, `srcColorFactor`, `dstColorFactor`, `colorOperation`, `srcAlphaFactor`, `dstAlphaFactor`, `alphaOperation` | Surface/blend mode, source/destination factors and separate color/alpha operations. |
 
-- [`image\gpu\BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L41949)
+- [`image\gpu\BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46177)
 
   Binds a compute pipeline on a command buffer for use in compute dispatch.
 
-  **Call shape [`SDL_BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L41949):**
+  **Call shape [`SDL_BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46177):**
 
   ```lm2
   image\gpu\sdl\BindGPUComputePipeline(input_compute_pass input_compute_pipeline)
@@ -61,11 +61,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a329bca2e240315c).
 
-- [`image\gpu\BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42717)
+- [`image\gpu\BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46907)
 
   Binds a graphics pipeline on a render pass to be used in rendering.
 
-  **Call shape [`SDL_BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42717):**
+  **Call shape [`SDL_BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46907):**
 
   ```lm2
   image\gpu\sdl\BindGPUGraphicsPipeline(input_render_pass input_graphics_pipeline)
@@ -77,14 +77,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dafcf23fd0edd8a5).
 
-- [`image\gpu\ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L41145)
+- [`image\gpu\ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L45602)
 
   Compose a custom blend mode for renderers.
 
   **Result:** an SDL_BlendMode that represents the chosen factors and
   operations.
 
-  **Call shape [`SDL_ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L41145):**
+  **Call shape [`SDL_ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L45602):**
 
   ```lm2
   image\gpu\sdl\ComposeCustomBlendMode(input_srcColorFactor input_dstColorFactor input_colorOperation input_srcAlphaFactor input_dstAlphaFactor input_alphaOperation)
@@ -96,14 +96,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31d7a6304a957cc9).
 
-- [`image\gpu\CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L42189)
+- [`image\gpu\CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46644)
 
   Creates a pipeline object to be used in a compute workflow.
 
   **Result:** a compute pipeline object on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L42189):**
+  **Call shape [`SDL_CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46644):**
 
   ```lm2
   image\gpu\sdl\CreateGPUComputePipeline(input_device input_createinfo)
@@ -115,14 +115,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98931cfc2fb697bc).
 
-- [`image\gpu\CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42204)
+- [`image\gpu\CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46659)
 
   Creates a pipeline object to be used in a graphics workflow.
 
   **Result:** a graphics pipeline object on success, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42204):**
+  **Call shape [`SDL_CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46659):**
 
   ```lm2
   image\gpu\sdl\CreateGPUGraphicsPipeline(input_device input_createinfo)
@@ -134,14 +134,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_01e880068bbc22fc).
 
-- [`image\gpu\CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L42942)
+- [`image\gpu\CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L47730)
 
   Create custom GPU render state.
 
   **Result:** a custom GPU render state or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L42942):**
+  **Call shape [`SDL_CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L47730):**
 
   ```lm2
   image\gpu\sdl\CreateGPURenderState(input_renderer input_createinfo)
@@ -153,14 +153,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_797faf7c0e7fcfe3).
 
-- [`image\gpu\CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L42427)
+- [`image\gpu\CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L46554)
 
   Create a 2D GPU rendering context.
 
   **Result:** a valid rendering context or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L42427):**
+  **Call shape [`SDL_CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L46554):**
 
   ```lm2
   image\gpu\sdl\CreateGPURenderer(input_device input_window)
@@ -172,14 +172,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c22752d63b18f3e).
 
-- [`image\gpu\CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L44798)
+- [`image\gpu\CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L49255)
 
   Create a 2D software rendering context for a surface.
 
   **Result:** a valid rendering context or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L44798):**
+  **Call shape [`SDL_CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L49255):**
 
   ```lm2
   image\gpu\sdl\CreateSoftwareRenderer(input_surface)
@@ -191,11 +191,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_116d5ff31221aec2).
 
-- [`image\gpu\DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L44661)
+- [`image\gpu\DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L49118)
 
   Destroy custom GPU render state.
 
-  **Call shape [`SDL_DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L44661):**
+  **Call shape [`SDL_DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L49118):**
 
   ```lm2
   image\gpu\sdl\DestroyGPURenderState(input_state)
@@ -207,14 +207,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_419aa822bc3c27a4).
 
-- [`image\gpu\GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43168)
+- [`image\gpu\GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47271)
 
   Get the blend mode used for drawing operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43168):**
+  **Call shape [`SDL_GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L47271):**
 
   ```lm2
   image\gpu\sdl\GetRenderDrawBlendMode(input_renderer input_blendMode)
@@ -226,11 +226,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cbcc1d6bf4bf0137).
 
-- [`image\gpu\ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L42256)
+- [`image\gpu\ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46383)
 
   Frees the given compute pipeline as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L42256):**
+  **Call shape [`SDL_ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L46383):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUComputePipeline(input_device input_compute_pipeline)
@@ -242,11 +242,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d70a645179df108b).
 
-- [`image\gpu\ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42293)
+- [`image\gpu\ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46420)
 
   Frees the given graphics pipeline as soon as it is safe to do so.
 
-  **Call shape [`SDL_ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L42293):**
+  **Call shape [`SDL_ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L46420):**
 
   ```lm2
   image\gpu\sdl\ReleaseGPUGraphicsPipeline(input_device input_graphics_pipeline)
@@ -258,14 +258,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f9453807d0e53675).
 
-- [`image\gpu\SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L43211)
+- [`image\gpu\SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L47314)
 
   Set custom GPU render state.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L43211):**
+  **Call shape [`SDL_SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L47314):**
 
   ```lm2
   image\gpu\sdl\SetGPURenderState(input_renderer input_state)
@@ -277,14 +277,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_730d24bee84cf094).
 
-- [`image\gpu\SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L42749)
+- [`image\gpu\SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L46977)
 
   Set the blend mode used for drawing operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L42749):**
+  **Call shape [`SDL_SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L46977):**
 
   ```lm2
   image\gpu\sdl\SetRenderDrawBlendMode(input_renderer input_blendMode)
@@ -296,11 +296,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cd481606f1aacdda).
 
-- [`image\gpu\scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53075)
+- [`image\gpu\scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58442)
 
   record apply pipeline command
 
-  **Call shape [`scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L53075):**
+  **Call shape [`scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L58442):**
 
   ```lm2
   image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
@@ -325,13 +325,13 @@ DispatchSize:
 | `storage_buffer_bindings`, `storage_texture_bindings`, `num_storage_buffer_bindings`, `num_storage_texture_bindings` | Storage buffers/textures available to computation and binding count for each kind. |
 | `buf`, `buffer`, `indirect`, `offset` | Indirect-command buffer and byte offset. Indirect dispatch reads launch dimensions from this buffer. |
 
-- [`image\gpu\BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L41761)
+- [`image\gpu\BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L46087)
 
   Begins a compute pass on a command buffer.
 
   **Result:** a compute pass handle.
 
-  **Call shape [`SDL_BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L41761):**
+  **Call shape [`SDL_BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L46087):**
 
   ```lm2
   image\gpu\sdl\BeginGPUComputePass(input_command_buffer input_storage_texture_bindings input_num_storage_texture_bindings input_storage_buffer_bindings input_num_storage_buffer_bindings)
@@ -343,13 +343,13 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1859d46de2527696).
 
-- [`image\gpu\BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L44522)
+- [`image\gpu\BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L48979)
 
   Begins a copy pass on a command buffer.
 
   **Result:** a copy pass handle.
 
-  **Call shape [`SDL_BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L44522):**
+  **Call shape [`SDL_BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L48979):**
 
   ```lm2
   image\gpu\sdl\BeginGPUCopyPass(input_command_buffer)
@@ -361,11 +361,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d90731f649409bd1).
 
-- [`image\gpu\DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L41875)
+- [`image\gpu\DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L46103)
 
   Dispatches compute work.
 
-  **Call shape [`SDL_DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L41875):**
+  **Call shape [`SDL_DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L46103):**
 
   ```lm2
   image\gpu\sdl\DispatchGPUCompute(input_compute_pass input_groupcount_x input_groupcount_y input_groupcount_z)
@@ -377,11 +377,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2477de2acc97b65f).
 
-- [`image\gpu\DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L41937)
+- [`image\gpu\DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L46165)
 
   Dispatches compute work with parameters set from a buffer.
 
-  **Call shape [`SDL_DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L41937):**
+  **Call shape [`SDL_DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L46165):**
 
   ```lm2
   image\gpu\sdl\DispatchGPUComputeIndirect(input_compute_pass input_buffer input_offset)
@@ -393,11 +393,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e3b793b21005251).
 
-- [`image\gpu\EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L44554)
+- [`image\gpu\EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L49011)
 
   Ends the current compute pass.
 
-  **Call shape [`SDL_EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L44554):**
+  **Call shape [`SDL_EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L49011):**
 
   ```lm2
   image\gpu\sdl\EndGPUComputePass(input_compute_pass)
@@ -409,11 +409,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05e243aac2bb2de4).
 
-- [`image\gpu\EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L44564)
+- [`image\gpu\EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L49021)
 
   Ends the current copy pass.
 
-  **Call shape [`SDL_EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L44564):**
+  **Call shape [`SDL_EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L49021):**
 
   ```lm2
   image\gpu\sdl\EndGPUCopyPass(input_copy_pass)
@@ -425,9 +425,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0566003ee097a55b).
 
-- [`image\gpu\glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L7060)
+- [`image\gpu\glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L9026)
 
-  **Call shape [`glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L7060):**
+  **Call shape [`glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L9026):**
 
   ```lm2
   image\gpu\sdl\glDispatchCompute(input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -439,9 +439,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f747831927ba386c).
 
-- [`image\gpu\glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L7047)
+- [`image\gpu\glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L9013)
 
-  **Call shape [`glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L7047):**
+  **Call shape [`glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L9013):**
 
   ```lm2
   image\gpu\sdl\glDispatchComputeGroupSizeARB(input_num_groups_x input_num_groups_y input_num_groups_z input_group_size_x input_group_size_y input_group_size_z)
@@ -453,9 +453,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5054e3ecf4b7caa4).
 
-- [`image\gpu\glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L5936)
+- [`image\gpu\glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L7695)
 
-  **Call shape [`glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L5936):**
+  **Call shape [`glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L7695):**
 
   ```lm2
   image\gpu\sdl\glDispatchComputeIndirect(input_indirect)
@@ -467,11 +467,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b09c78f5ad88500b).
 
-- [`image\gpu\scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L53151)
+- [`image\gpu\scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L58331)
 
   record dispatch command
 
-  **Call shape [`scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L53151):**
+  **Call shape [`scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L58331):**
 
   ```lm2
   image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
@@ -483,11 +483,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5829eee1bfbab247).
 
-- [`image\gpu\scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53055)
+- [`image\gpu\scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58422)
 
   record dispatch-indirect command
 
-  **Call shape [`scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L53055):**
+  **Call shape [`scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L58422):**
 
   ```lm2
   image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
@@ -511,9 +511,9 @@ DispatchSize:
 | `drawcount`, `drawCount`, `maxdrawcount`, `maxDrawCount`, `primcount`, `stride` | Command count or count-buffer offset, maximum count and record stride in bytes. In *IndirectCount, drawcount is the count’s parameter-buffer offset. |
 | `vertexBufferCount` | Vertex-buffer description count included in each bindless command. |
 
-- [`image\gpu\glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L23943)
+- [`image\gpu\glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L26159)
 
-  **Call shape [`glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L23943):**
+  **Call shape [`glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L26159):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysIndirect(input_mode input_indirect)
@@ -525,9 +525,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d77067557d9a5fe).
 
-- [`image\gpu\glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15320)
+- [`image\gpu\glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L17077)
 
-  **Call shape [`glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15320):**
+  **Call shape [`glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L17077):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsIndirect(input_mode input_type input_indirect)
@@ -539,9 +539,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_15ea07a6de45f501).
 
-- [`image\gpu\glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L5941)
+- [`image\gpu\glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L7700)
 
-  **Call shape [`glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L5941):**
+  **Call shape [`glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L7700):**
 
   ```lm2
   image\gpu\sdl\glDrawMeshTasksIndirectNV(input_indirect)
@@ -553,9 +553,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39474b4a099bf621).
 
-- [`image\gpu\glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24054)
+- [`image\gpu\glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L26263)
 
-  **Call shape [`glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24054):**
+  **Call shape [`glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L26263):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirect(input_mode input_indirect input_drawcount input_stride)
@@ -567,9 +567,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_094ee51bf337d178).
 
-- [`image\gpu\glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L24084)
+- [`image\gpu\glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L26299)
 
-  **Call shape [`glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L24084):**
+  **Call shape [`glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L26299):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectAMD(input_mode input_indirect input_primcount input_stride)
@@ -581,9 +581,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dccac308c69e4d1e).
 
-- [`image\gpu\glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L24038)
+- [`image\gpu\glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L26337)
 
-  **Call shape [`glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L24038):**
+  **Call shape [`glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L26337):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectBindlessCountNV(input_mode input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
@@ -595,9 +595,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_244a47749d806936).
 
-- [`image\gpu\glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L24102)
+- [`image\gpu\glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L26317)
 
-  **Call shape [`glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L24102):**
+  **Call shape [`glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L26317):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectBindlessNV(input_mode input_indirect input_drawCount input_stride input_vertexBufferCount)
@@ -609,9 +609,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_030499f90065fbdf).
 
-- [`image\gpu\glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L23989)
+- [`image\gpu\glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L26230)
 
-  **Call shape [`glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L23989):**
+  **Call shape [`glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L26230):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectCount(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
@@ -623,9 +623,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8767d8b14bcfaca8).
 
-- [`image\gpu\glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L23998)
+- [`image\gpu\glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L26244)
 
-  **Call shape [`glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L23998):**
+  **Call shape [`glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L26244):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectCountARB(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
@@ -637,9 +637,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c25cdfbc1f179eb2).
 
-- [`image\gpu\glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L24069)
+- [`image\gpu\glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L26281)
 
-  **Call shape [`glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L24069):**
+  **Call shape [`glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L26281):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysIndirectEXT(input_mode input_indirect input_drawcount input_stride)
@@ -651,9 +651,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94738f09eb815003).
 
-- [`image\gpu\glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15410)
+- [`image\gpu\glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L17141)
 
-  **Call shape [`glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15410):**
+  **Call shape [`glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L17141):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirect(input_mode input_type input_indirect input_drawcount input_stride)
@@ -665,9 +665,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d140e4269d6d1a88).
 
-- [`image\gpu\glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L15444)
+- [`image\gpu\glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L17183)
 
-  **Call shape [`glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L15444):**
+  **Call shape [`glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L17183):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectAMD(input_mode input_type input_indirect input_primcount input_stride)
@@ -679,9 +679,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ccbf9ec18515fc70).
 
-- [`image\gpu\glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L15372)
+- [`image\gpu\glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L17225)
 
-  **Call shape [`glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L15372):**
+  **Call shape [`glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L17225):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectBindlessCountNV(input_mode input_type input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
@@ -693,9 +693,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54c22e7f2783aa8e).
 
-- [`image\gpu\glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L15392)
+- [`image\gpu\glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L17203)
 
-  **Call shape [`glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L15392):**
+  **Call shape [`glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L17203):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectBindlessNV(input_mode input_type input_indirect input_drawCount input_stride input_vertexBufferCount)
@@ -707,9 +707,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_721eb6da5f114d8c).
 
-- [`image\gpu\glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L15340)
+- [`image\gpu\glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L17103)
 
-  **Call shape [`glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L15340):**
+  **Call shape [`glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L17103):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectCount(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
@@ -721,9 +721,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aaa29d681206e9c6).
 
-- [`image\gpu\glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L15350)
+- [`image\gpu\glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L17119)
 
-  **Call shape [`glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L15350):**
+  **Call shape [`glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L17119):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectCountARB(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
@@ -735,9 +735,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_792f385f718d161b).
 
-- [`image\gpu\glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L15427)
+- [`image\gpu\glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L17162)
 
-  **Call shape [`glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L15427):**
+  **Call shape [`glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L17162):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsIndirectEXT(input_mode input_type input_indirect input_drawcount input_stride)
@@ -749,9 +749,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_323cf07a2ce4cfcd).
 
-- [`image\gpu\glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L26623)
+- [`image\gpu\glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L30229)
 
-  **Call shape [`glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L26623):**
+  **Call shape [`glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L30229):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(input_indirect input_drawcount input_maxdrawcount input_stride)
@@ -763,9 +763,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_51832bbad143ef43).
 
-- [`image\gpu\glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L26637)
+- [`image\gpu\glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L30243)
 
-  **Call shape [`glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L26637):**
+  **Call shape [`glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L30243):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawMeshTasksIndirectNV(input_indirect input_drawcount input_stride)
@@ -777,11 +777,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00311fbcbe36792f).
 
-- [`image\gpu\scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53063)
+- [`image\gpu\scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L58430)
 
   record draw-indirect command
 
-  **Call shape [`scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L53063):**
+  **Call shape [`scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L58430):**
 
   ```lm2
   image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
@@ -811,14 +811,14 @@ DispatchSize:
 | `buf`, `buffer`, `indirects`, `drawcount`, `primcount`, `modestride`, `sizes`, `size`, `list`, `segment`, `states`, `fbos`, `event` | Buffer/batch-command array, count/stride and framebuffer states; event receives an extension completion marker. |
 | `src`, `dst`, `pixels`, `format`, `pname`, `value`, `mask`, `preserveMask` | Pixel source/destination, format, selected state and clear/preserve masks; s specifies uniform Sokol scaling. |
 
-- [`image\gpu\ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L43183)
+- [`image\gpu\ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L47286)
 
   Convert the coordinates in an event to render coordinates.
 
   **Result:** true if the event is converted or doesn't need conversion, or
   false on failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L43183):**
+  **Call shape [`SDL_ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L47286):**
 
   ```lm2
   image\gpu\sdl\ConvertEventToRenderCoordinates(input_renderer input_event)
@@ -830,11 +830,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ba449c693f80aea).
 
-- [`image\gpu\GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L44641)
+- [`image\gpu\GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L49098)
 
   Call this to suspend GPU operation on Xbox when you receive the SDL_EVENT_DID_ENTER_BACKGROUND event.
 
-  **Call shape [`SDL_GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L44641):**
+  **Call shape [`SDL_GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L49098):**
 
   ```lm2
   image\gpu\sdl\GDKSuspendGPU(input_device)
@@ -846,14 +846,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ac05a24fc3b3962).
 
-- [`image\gpu\GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L43621)
+- [`image\gpu\GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L47849)
 
   Get the current output size in pixels of a rendering context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L43621):**
+  **Call shape [`SDL_GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L47849):**
 
   ```lm2
   image\gpu\sdl\GetCurrentRenderOutputSize(input_renderer input_w input_h)
@@ -865,14 +865,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1abcc04effd913d3).
 
-- [`image\gpu\GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L43226)
+- [`image\gpu\GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L47329)
 
   Get the clip rectangle for the current target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L43226):**
+  **Call shape [`SDL_GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L47329):**
 
   ```lm2
   image\gpu\sdl\GetRenderClipRect(input_renderer input_rect)
@@ -884,14 +884,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9691106eb58b8ba).
 
-- [`image\gpu\GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L43554)
+- [`image\gpu\GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L47782)
 
   Get the color scale used for render operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L43554):**
+  **Call shape [`SDL_GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L47782):**
 
   ```lm2
   image\gpu\sdl\GetRenderColorScale(input_renderer input_scale)
@@ -903,14 +903,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ce10d34b1cebac5).
 
-- [`image\gpu\GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L43540)
+- [`image\gpu\GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L47643)
 
   Get the color used for drawing operations (Rect, Line and Clear).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L43540):**
+  **Call shape [`SDL_GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L47643):**
 
   ```lm2
   image\gpu\sdl\GetRenderDrawColor(input_renderer input_r input_g input_b input_a)
@@ -922,14 +922,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_457aeb40bb450170).
 
-- [`image\gpu\GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L43590)
+- [`image\gpu\GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L47818)
 
   Get the color used for drawing operations (Rect, Line and Clear).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L43590):**
+  **Call shape [`SDL_GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L47818):**
 
   ```lm2
   image\gpu\sdl\GetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
@@ -941,14 +941,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58926cf3a1321564).
 
-- [`image\gpu\GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L43648)
+- [`image\gpu\GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L47876)
 
   Get device independent resolution and presentation mode for rendering.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L43648):**
+  **Call shape [`SDL_GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L47876):**
 
   ```lm2
   image\gpu\sdl\GetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
@@ -960,14 +960,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_528d6645fb103e49).
 
-- [`image\gpu\GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L43197)
+- [`image\gpu\GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L47300)
 
   Get the final presentation rectangle for rendering.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L43197):**
+  **Call shape [`SDL_GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L47300):**
 
   ```lm2
   image\gpu\sdl\GetRenderLogicalPresentationRect(input_renderer input_rect)
@@ -979,14 +979,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c80dab99127f451).
 
-- [`image\gpu\GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L43630)
+- [`image\gpu\GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L47858)
 
   Get the output size in pixels of a rendering context.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L43630):**
+  **Call shape [`SDL_GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L47858):**
 
   ```lm2
   image\gpu\sdl\GetRenderOutputSize(input_renderer input_w input_h)
@@ -998,14 +998,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55b400568e81987c).
 
-- [`image\gpu\GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L43234)
+- [`image\gpu\GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L47337)
 
   Get the safe area for rendering within the current viewport.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L43234):**
+  **Call shape [`SDL_GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L47337):**
 
   ```lm2
   image\gpu\sdl\GetRenderSafeArea(input_renderer input_rect)
@@ -1017,14 +1017,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f4f8ea5909269fa4).
 
-- [`image\gpu\GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L43570)
+- [`image\gpu\GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L47798)
 
   Get the drawing scale for the current target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L43570):**
+  **Call shape [`SDL_GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L47798):**
 
   ```lm2
   image\gpu\sdl\GetRenderScale(input_renderer input_scaleX input_scaleY)
@@ -1036,14 +1036,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7595d02f449c26cc).
 
-- [`image\gpu\GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L43242)
+- [`image\gpu\GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L47345)
 
   Get the drawing area for the current target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L43242):**
+  **Call shape [`SDL_GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L47345):**
 
   ```lm2
   image\gpu\sdl\GetRenderViewport(input_renderer input_rect)
@@ -1055,14 +1055,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_163dcc119c790aa9).
 
-- [`image\gpu\RenderClear`](../../docs/core_catalog/bindings/image.lm2#L44691)
+- [`image\gpu\RenderClear`](../../docs/core_catalog/bindings/image.lm2#L49159)
 
   Clear the current rendering target with the drawing color.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderClear`](../../docs/core_catalog/bindings/image.lm2#L44691):**
+  **Call shape [`SDL_RenderClear`](../../docs/core_catalog/bindings/image.lm2#L49159):**
 
   ```lm2
   image\gpu\sdl\RenderClear(input_renderer)
@@ -1074,14 +1074,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f5015589b2b37a7).
 
-- [`image\gpu\RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L44698)
+- [`image\gpu\RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L49166)
 
   Get whether clipping is enabled on the given render target.
 
   **Result:** true if clipping is enabled or false if not; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L44698):**
+  **Call shape [`SDL_RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L49166):**
 
   ```lm2
   image\gpu\sdl\RenderClipEnabled(input_renderer)
@@ -1093,14 +1093,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_245b8362e2d334e1).
 
-- [`image\gpu\RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L42894)
+- [`image\gpu\RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L47682)
 
   Fill a rectangle on the current rendering target with the drawing color at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L42894):**
+  **Call shape [`SDL_RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L47682):**
 
   ```lm2
   image\gpu\sdl\RenderFillRect(input_renderer input_rect)
@@ -1112,14 +1112,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af7deef024b00754).
 
-- [`image\gpu\RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L42919)
+- [`image\gpu\RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L47707)
 
   Fill some number of rectangles on the current rendering target with the drawing color at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L42919):**
+  **Call shape [`SDL_RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L47707):**
 
   ```lm2
   image\gpu\sdl\RenderFillRects(input_renderer input_rects input_count)
@@ -1131,14 +1131,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65a70a6db68165e5).
 
-- [`image\gpu\RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L43411)
+- [`image\gpu\RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L47622)
 
   Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L43411):**
+  **Call shape [`SDL_RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L47622):**
 
   ```lm2
   image\gpu\sdl\RenderGeometry(input_renderer input_texture input_vertices input_num_vertices input_indices input_num_indices)
@@ -1150,14 +1150,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39c68d2be158e107).
 
-- [`image\gpu\RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L43465)
+- [`image\gpu\RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L47443)
 
   Render a list of triangles, optionally using a texture and indices into the vertex arrays Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L43465):**
+  **Call shape [`SDL_RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L47443):**
 
   ```lm2
   image\gpu\sdl\RenderGeometryRaw(input_renderer input_texture input_xy input_xy_stride input_color input_color_stride input_uv input_uv_stride input_num_vertices input_indices input_num_indices input_size_indices)
@@ -1169,14 +1169,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a953c0c422111bb).
 
-- [`image\gpu\RenderLine`](../../docs/core_catalog/bindings/image.lm2#L43083)
+- [`image\gpu\RenderLine`](../../docs/core_catalog/bindings/image.lm2#L47186)
 
   Draw a line on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderLine`](../../docs/core_catalog/bindings/image.lm2#L43083):**
+  **Call shape [`SDL_RenderLine`](../../docs/core_catalog/bindings/image.lm2#L47186):**
 
   ```lm2
   image\gpu\sdl\RenderLine(input_renderer input_x1 input_y1 input_x2 input_y2)
@@ -1188,14 +1188,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1dd211b9cee5f7ff).
 
-- [`image\gpu\RenderLines`](../../docs/core_catalog/bindings/image.lm2#L42871)
+- [`image\gpu\RenderLines`](../../docs/core_catalog/bindings/image.lm2#L47659)
 
   Draw a series of connected lines on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderLines`](../../docs/core_catalog/bindings/image.lm2#L42871):**
+  **Call shape [`SDL_RenderLines`](../../docs/core_catalog/bindings/image.lm2#L47659):**
 
   ```lm2
   image\gpu\sdl\RenderLines(input_renderer input_points input_count)
@@ -1207,14 +1207,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a854676e1ea552a2).
 
-- [`image\gpu\RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L43025)
+- [`image\gpu\RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L47128)
 
   Draw a point on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L43025):**
+  **Call shape [`SDL_RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L47128):**
 
   ```lm2
   image\gpu\sdl\RenderPoint(input_renderer input_x input_y)
@@ -1226,14 +1226,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee1a43c65010a925).
 
-- [`image\gpu\RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L42880)
+- [`image\gpu\RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L47668)
 
   Draw multiple points on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L42880):**
+  **Call shape [`SDL_RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L47668):**
 
   ```lm2
   image\gpu\sdl\RenderPoints(input_renderer input_points input_count)
@@ -1245,14 +1245,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d63ead0fb24d334f).
 
-- [`image\gpu\RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L44705)
+- [`image\gpu\RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L49173)
 
   Update the screen with any rendering performed since the previous call.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L44705):**
+  **Call shape [`SDL_RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L49173):**
 
   ```lm2
   image\gpu\sdl\RenderPresent(input_renderer)
@@ -1264,14 +1264,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71bf0b916f555e07).
 
-- [`image\gpu\RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L42980)
+- [`image\gpu\RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L47768)
 
   Read pixels from the current rendering target.
 
   **Result:** a new SDL_Surface on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L42980):**
+  **Call shape [`SDL_RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L47768):**
 
   ```lm2
   image\gpu\sdl\RenderReadPixels(input_renderer input_rect)
@@ -1283,14 +1283,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_786e62beec887a27).
 
-- [`image\gpu\RenderRect`](../../docs/core_catalog/bindings/image.lm2#L42903)
+- [`image\gpu\RenderRect`](../../docs/core_catalog/bindings/image.lm2#L47691)
 
   Draw a rectangle on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderRect`](../../docs/core_catalog/bindings/image.lm2#L42903):**
+  **Call shape [`SDL_RenderRect`](../../docs/core_catalog/bindings/image.lm2#L47691):**
 
   ```lm2
   image\gpu\sdl\RenderRect(input_renderer input_rect)
@@ -1302,14 +1302,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_127f55de09bb7b69).
 
-- [`image\gpu\RenderRects`](../../docs/core_catalog/bindings/image.lm2#L42928)
+- [`image\gpu\RenderRects`](../../docs/core_catalog/bindings/image.lm2#L47716)
 
   Draw some number of rectangles on the current rendering target at subpixel precision.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderRects`](../../docs/core_catalog/bindings/image.lm2#L42928):**
+  **Call shape [`SDL_RenderRects`](../../docs/core_catalog/bindings/image.lm2#L47716):**
 
   ```lm2
   image\gpu\sdl\RenderRects(input_renderer input_rects input_count)
@@ -1321,14 +1321,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a296e612b0e7834a).
 
-- [`image\gpu\RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L44713)
+- [`image\gpu\RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L49181)
 
   Return whether an explicit rectangle was set as the viewport.
 
   **Result:** true if the viewport was set to a specific rectangle, or false if
   it was set to NULL (the entire target).
 
-  **Call shape [`SDL_RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L44713):**
+  **Call shape [`SDL_RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L49181):**
 
   ```lm2
   image\gpu\sdl\RenderViewportSet(input_renderer)
@@ -1340,11 +1340,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28ae216473758db6).
 
-- [`image\gpu\SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L42500)
+- [`image\gpu\SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L46728)
 
   Sets the current blend constants on a command buffer.
 
-  **Call shape [`SDL_SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L42500):**
+  **Call shape [`SDL_SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L46728):**
 
   ```lm2
   image\gpu\sdl\SetGPUBlendConstants(input_render_pass input_blend_constants)
@@ -1356,14 +1356,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bb04739acf726feb).
 
-- [`image\gpu\SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L42957)
+- [`image\gpu\SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L47745)
 
   Set the clip rectangle for rendering on the specified target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L42957):**
+  **Call shape [`SDL_SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L47745):**
 
   ```lm2
   image\gpu\sdl\SetRenderClipRect(input_renderer input_rect)
@@ -1375,14 +1375,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07671f0d536d2c0b).
 
-- [`image\gpu\SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L42994)
+- [`image\gpu\SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L47097)
 
   Set the color scale used for render operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L42994):**
+  **Call shape [`SDL_SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L47097):**
 
   ```lm2
   image\gpu\sdl\SetRenderColorScale(input_renderer input_scale)
@@ -1394,14 +1394,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e727afd1bec83a5f).
 
-- [`image\gpu\SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L42855)
+- [`image\gpu\SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L47083)
 
   Set the color used for drawing operations.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L42855):**
+  **Call shape [`SDL_SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L47083):**
 
   ```lm2
   image\gpu\sdl\SetRenderDrawColor(input_renderer input_r input_g input_b input_a)
@@ -1413,14 +1413,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_688c0d210e621a2f).
 
-- [`image\gpu\SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L43064)
+- [`image\gpu\SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L47167)
 
   Set the color used for drawing operations (Rect, Line and Clear).
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L43064):**
+  **Call shape [`SDL_SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L47167):**
 
   ```lm2
   image\gpu\sdl\SetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
@@ -1432,14 +1432,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a78237babd3b9da).
 
-- [`image\gpu\SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L43154)
+- [`image\gpu\SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L47257)
 
   Set a device-independent resolution and presentation mode for rendering.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L43154):**
+  **Call shape [`SDL_SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L47257):**
 
   ```lm2
   image\gpu\sdl\SetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
@@ -1451,14 +1451,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_896f86f556f4a237).
 
-- [`image\gpu\SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L43010)
+- [`image\gpu\SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L47113)
 
   Set the drawing scale for rendering on the current target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L43010):**
+  **Call shape [`SDL_SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L47113):**
 
   ```lm2
   image\gpu\sdl\SetRenderScale(input_renderer input_scaleX input_scaleY)
@@ -1470,14 +1470,14 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c20c8f828c268127).
 
-- [`image\gpu\SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L42966)
+- [`image\gpu\SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L47754)
 
   Set the drawing area for rendering on the current target.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L42966):**
+  **Call shape [`SDL_SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L47754):**
 
   ```lm2
   image\gpu\sdl\SetRenderViewport(input_renderer input_rect)
@@ -1489,9 +1489,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac30ddd64f47122b).
 
-- [`image\gpu\glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L2789)
+- [`image\gpu\glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L4182)
 
-  **Call shape [`glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L2789):**
+  **Call shape [`glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L4182):**
 
   ```lm2
   image\gpu\sdl\glBlendColor(input_red input_green input_blue input_alpha)
@@ -1499,13 +1499,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl.h:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L2406)
+  Source: [SDL_opengl.h:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl.h#L2406) · [glBlendColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendColor.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ceed88383f761a9).
 
-- [`image\gpu\glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L4705)
+- [`image\gpu\glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L6342)
 
-  **Call shape [`glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L4705):**
+  **Call shape [`glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L6342):**
 
   ```lm2
   image\gpu\sdl\glBlendColorEXT(input_red input_green input_blue input_alpha)
@@ -1517,9 +1517,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1efeb7edc8ef1159).
 
-- [`image\gpu\glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L4166)
+- [`image\gpu\glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L5751)
 
-  **Call shape [`glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L4166):**
+  **Call shape [`glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L5751):**
 
   ```lm2
   image\gpu\sdl\glBlendColorxOES(input_red input_green input_blue input_alpha)
@@ -1527,13 +1527,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:5562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5562)
+  Source: [SDL_opengl_glext.h:5562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L5562) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f70312c10aaa150).
 
-- [`image\gpu\glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L3515)
+- [`image\gpu\glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L5020)
 
-  **Call shape [`glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L3515):**
+  **Call shape [`glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L5020):**
 
   ```lm2
   image\gpu\sdl\glBlendEquation(input_mode)
@@ -1545,9 +1545,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6268153d6e70d5be).
 
-- [`image\gpu\glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L3460)
+- [`image\gpu\glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L4962)
 
-  **Call shape [`glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L3460):**
+  **Call shape [`glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L4962):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationEXT(input_mode)
@@ -1559,9 +1559,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb5cf5963902f6bd).
 
-- [`image\gpu\glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L28660)
+- [`image\gpu\glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32316)
 
-  **Call shape [`glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L28660):**
+  **Call shape [`glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32316):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationIndexedAMD(input_buf input_mode)
@@ -1573,9 +1573,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af874ddcd9c9b40a).
 
-- [`image\gpu\glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L3426)
+- [`image\gpu\glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L4923)
 
-  **Call shape [`glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L3426):**
+  **Call shape [`glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L4923):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparate(input_modeRGB input_modeAlpha)
@@ -1587,9 +1587,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54fd33f750f3c638).
 
-- [`image\gpu\glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L3432)
+- [`image\gpu\glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L4932)
 
-  **Call shape [`glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L3432):**
+  **Call shape [`glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L4932):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparateEXT(input_modeRGB input_modeAlpha)
@@ -1601,9 +1601,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92cb66ab91b4dc91).
 
-- [`image\gpu\glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29034)
+- [`image\gpu\glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32731)
 
-  **Call shape [`glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29034):**
+  **Call shape [`glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32731):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparateIndexedAMD(input_buf input_modeRGB input_modeAlpha)
@@ -1615,9 +1615,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3bc0437933e068c0).
 
-- [`image\gpu\glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L29041)
+- [`image\gpu\glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L32742)
 
-  **Call shape [`glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L29041):**
+  **Call shape [`glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L32742):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparatei(input_buf input_modeRGB input_modeAlpha)
@@ -1629,9 +1629,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2207c9a76255336).
 
-- [`image\gpu\glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L29048)
+- [`image\gpu\glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L32753)
 
-  **Call shape [`glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L29048):**
+  **Call shape [`glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L32753):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparateiARB(input_buf input_modeRGB input_modeAlpha)
@@ -1643,9 +1643,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0430d57996625b48).
 
-- [`image\gpu\glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L29061)
+- [`image\gpu\glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L32770)
 
-  **Call shape [`glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L29061):**
+  **Call shape [`glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L32770):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparateiEXT(input_buf input_modeRGB input_modeAlpha)
@@ -1657,9 +1657,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c822fefd5c2d1409).
 
-- [`image\gpu\glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L29068)
+- [`image\gpu\glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L32781)
 
-  **Call shape [`glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L29068):**
+  **Call shape [`glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L32781):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationSeparateiOES(input_buf input_modeRGB input_modeAlpha)
@@ -1671,9 +1671,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_426c9c8d7e6c5188).
 
-- [`image\gpu\glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L28666)
+- [`image\gpu\glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L32324)
 
-  **Call shape [`glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L28666):**
+  **Call shape [`glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L32324):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationi(input_buf input_mode)
@@ -1685,9 +1685,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a11798d79c60cfe).
 
-- [`image\gpu\glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L28672)
+- [`image\gpu\glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L32332)
 
-  **Call shape [`glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L28672):**
+  **Call shape [`glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L32332):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationiARB(input_buf input_mode)
@@ -1699,9 +1699,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b1a491f32f9a846).
 
-- [`image\gpu\glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L28683)
+- [`image\gpu\glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L32345)
 
-  **Call shape [`glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L28683):**
+  **Call shape [`glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L32345):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationiEXT(input_buf input_mode)
@@ -1713,9 +1713,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c22962e654b932f).
 
-- [`image\gpu\glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L28689)
+- [`image\gpu\glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L32353)
 
-  **Call shape [`glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L28689):**
+  **Call shape [`glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L32353):**
 
   ```lm2
   image\gpu\sdl\glBlendEquationiOES(input_buf input_mode)
@@ -1727,9 +1727,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38c7258b148b481d).
 
-- [`image\gpu\glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L3721)
+- [`image\gpu\glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L5259)
 
-  **Call shape [`glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L3721):**
+  **Call shape [`glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L5259):**
 
   ```lm2
   image\gpu\sdl\glBlendFunc(input_sfactor input_dfactor)
@@ -1741,9 +1741,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_346b3c72226689f1).
 
-- [`image\gpu\glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29081)
+- [`image\gpu\glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32799)
 
-  **Call shape [`glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29081):**
+  **Call shape [`glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32799):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncIndexedAMD(input_buf input_src input_dst)
@@ -1755,9 +1755,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_896a6be266c82a7a).
 
-- [`image\gpu\glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L3694)
+- [`image\gpu\glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L5219)
 
-  **Call shape [`glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L3694):**
+  **Call shape [`glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L5219):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparate(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
@@ -1769,9 +1769,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f8d7cf1599a7447).
 
-- [`image\gpu\glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L3702)
+- [`image\gpu\glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L5231)
 
-  **Call shape [`glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L3702):**
+  **Call shape [`glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L5231):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateEXT(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
@@ -1783,9 +1783,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_33de194b53b3ca33).
 
-- [`image\gpu\glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L3710)
+- [`image\gpu\glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L5243)
 
-  **Call shape [`glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L3710):**
+  **Call shape [`glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L5243):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateINGR(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
@@ -1797,9 +1797,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21a73fdb9a1bb37).
 
-- [`image\gpu\glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29133)
+- [`image\gpu\glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32875)
 
-  **Call shape [`glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L29133):**
+  **Call shape [`glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L32875):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateIndexedAMD(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
@@ -1811,9 +1811,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de77c0781eb433c7).
 
-- [`image\gpu\glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L29142)
+- [`image\gpu\glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L32888)
 
-  **Call shape [`glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L29142):**
+  **Call shape [`glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L32888):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparatei(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
@@ -1825,9 +1825,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7df3cd110cbdde00).
 
-- [`image\gpu\glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L29151)
+- [`image\gpu\glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L32901)
 
-  **Call shape [`glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L29151):**
+  **Call shape [`glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L32901):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateiARB(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
@@ -1839,9 +1839,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09a8097d8471eb15).
 
-- [`image\gpu\glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L29168)
+- [`image\gpu\glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L32922)
 
-  **Call shape [`glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L29168):**
+  **Call shape [`glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L32922):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateiEXT(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
@@ -1853,9 +1853,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c5712d2d4cccdbd).
 
-- [`image\gpu\glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L29177)
+- [`image\gpu\glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L32935)
 
-  **Call shape [`glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L29177):**
+  **Call shape [`glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L32935):**
 
   ```lm2
   image\gpu\sdl\glBlendFuncSeparateiOES(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
@@ -1867,9 +1867,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d0c3e6176d797e8).
 
-- [`image\gpu\glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L29088)
+- [`image\gpu\glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L32811)
 
-  **Call shape [`glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L29088):**
+  **Call shape [`glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L32811):**
 
   ```lm2
   image\gpu\sdl\glBlendFunci(input_buf input_src input_dst)
@@ -1881,9 +1881,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_19202b353762abb7).
 
-- [`image\gpu\glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L29095)
+- [`image\gpu\glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L32823)
 
-  **Call shape [`glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L29095):**
+  **Call shape [`glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L32823):**
 
   ```lm2
   image\gpu\sdl\glBlendFunciARB(input_buf input_src input_dst)
@@ -1895,9 +1895,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4fbfd96527f746ed).
 
-- [`image\gpu\glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L29108)
+- [`image\gpu\glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L32841)
 
-  **Call shape [`glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L29108):**
+  **Call shape [`glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L32841):**
 
   ```lm2
   image\gpu\sdl\glBlendFunciEXT(input_buf input_src input_dst)
@@ -1909,9 +1909,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ea67082d7da57bf3).
 
-- [`image\gpu\glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L29115)
+- [`image\gpu\glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L32853)
 
-  **Call shape [`glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L29115):**
+  **Call shape [`glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L32853):**
 
   ```lm2
   image\gpu\sdl\glBlendFunciOES(input_buf input_src input_dst)
@@ -1923,9 +1923,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d8861b40ee7a66f).
 
-- [`image\gpu\glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L17027)
+- [`image\gpu\glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19666)
 
-  **Call shape [`glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L17027):**
+  **Call shape [`glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L19666):**
 
   ```lm2
   image\gpu\sdl\glBlendParameteriNV(input_pname input_value)
@@ -1937,9 +1937,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7573478e9b14eee9).
 
-- [`image\gpu\glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L18567)
+- [`image\gpu\glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L21508)
 
-  **Call shape [`glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L18567):**
+  **Call shape [`glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L21508):**
 
   ```lm2
   image\gpu\sdl\glDrawArrays(input_mode input_first input_count)
@@ -1951,9 +1951,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59286f5ba0257334).
 
-- [`image\gpu\glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L18547)
+- [`image\gpu\glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L21486)
 
-  **Call shape [`glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L18547):**
+  **Call shape [`glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L21486):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysEXT(input_mode input_first input_count)
@@ -1965,9 +1965,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2909af86ef4da471).
 
-- [`image\gpu\glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L18583)
+- [`image\gpu\glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L21526)
 
-  **Call shape [`glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L18583):**
+  **Call shape [`glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L21526):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstanced(input_mode input_first input_count input_instancecount)
@@ -1979,9 +1979,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_683f447b8e6815c8).
 
-- [`image\gpu\glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L18613)
+- [`image\gpu\glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L21560)
 
-  **Call shape [`glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L18613):**
+  **Call shape [`glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L21560):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedANGLE(input_mode input_first input_count input_primcount)
@@ -1993,9 +1993,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ae501736908c655).
 
-- [`image\gpu\glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L18598)
+- [`image\gpu\glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L21543)
 
-  **Call shape [`glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L18598):**
+  **Call shape [`glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L21543):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedARB(input_mode input_first input_count input_primcount)
@@ -2007,9 +2007,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56b89758f7a37230).
 
-- [`image\gpu\glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L18669)
+- [`image\gpu\glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L21622)
 
-  **Call shape [`glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L18669):**
+  **Call shape [`glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L21622):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedBaseInstance(input_mode input_first input_count input_instancecount input_baseinstance)
@@ -2021,9 +2021,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88ac860215b69535).
 
-- [`image\gpu\glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L18686)
+- [`image\gpu\glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L21641)
 
-  **Call shape [`glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L18686):**
+  **Call shape [`glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L21641):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedBaseInstanceEXT(input_mode input_first input_count input_instancecount input_baseinstance)
@@ -2035,9 +2035,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8ed13d1d824688c).
 
-- [`image\gpu\glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L18651)
+- [`image\gpu\glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21602)
 
-  **Call shape [`glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L18651):**
+  **Call shape [`glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21602):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedEXT(input_mode input_start input_count input_primcount)
@@ -2049,9 +2049,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e6c223ee4837229).
 
-- [`image\gpu\glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L18621)
+- [`image\gpu\glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L21570)
 
-  **Call shape [`glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L18621):**
+  **Call shape [`glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L21570):**
 
   ```lm2
   image\gpu\sdl\glDrawArraysInstancedNV(input_mode input_first input_count input_primcount)
@@ -2063,9 +2063,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6e9e43e345c370f).
 
-- [`image\gpu\glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L23849)
+- [`image\gpu\glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L27768)
 
-  **Call shape [`glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L23849):**
+  **Call shape [`glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L27768):**
 
   ```lm2
   image\gpu\sdl\glDrawCommandsAddressNV(input_primitiveMode input_indirects input_sizes input_count)
@@ -2077,9 +2077,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c0577a8a38b4c5c).
 
-- [`image\gpu\glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L22557)
+- [`image\gpu\glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L26083)
 
-  **Call shape [`glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L22557):**
+  **Call shape [`glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L26083):**
 
   ```lm2
   image\gpu\sdl\glDrawCommandsNV(input_primitiveMode input_buffer input_indirects input_sizes input_count)
@@ -2091,9 +2091,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88756a650581d509).
 
-- [`image\gpu\glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L41324)
+- [`image\gpu\glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L48333)
 
-  **Call shape [`glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L41324):**
+  **Call shape [`glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L48333):**
 
   ```lm2
   image\gpu\sdl\glDrawCommandsStatesAddressNV(input_indirects input_sizes input_states input_fbos input_count)
@@ -2105,9 +2105,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0640e5b34fe01cdb).
 
-- [`image\gpu\glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L40648)
+- [`image\gpu\glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L45154)
 
-  **Call shape [`glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L40648):**
+  **Call shape [`glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L45154):**
 
   ```lm2
   image\gpu\sdl\glDrawCommandsStatesNV(input_buffer input_indirects input_sizes input_states input_fbos input_count)
@@ -2119,9 +2119,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d4b15066f8696ea).
 
-- [`image\gpu\glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18554)
+- [`image\gpu\glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21493)
 
-  **Call shape [`glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L18554):**
+  **Call shape [`glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21493):**
 
   ```lm2
   image\gpu\sdl\glDrawElementArrayAPPLE(input_mode input_first input_count)
@@ -2133,9 +2133,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edb36c9ba16311c5).
 
-- [`image\gpu\glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L19299)
+- [`image\gpu\glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L22325)
 
-  **Call shape [`glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L19299):**
+  **Call shape [`glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L22325):**
 
   ```lm2
   image\gpu\sdl\glDrawElementArrayATI(input_mode input_count)
@@ -2147,9 +2147,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b715c9453708b15).
 
-- [`image\gpu\glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L19827)
+- [`image\gpu\glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L23133)
 
-  **Call shape [`glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L19827):**
+  **Call shape [`glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L23133):**
 
   ```lm2
   image\gpu\sdl\glDrawElements(input_mode input_count input_type input_indices)
@@ -2161,9 +2161,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0fdd31632ea2019b).
 
-- [`image\gpu\glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L19845)
+- [`image\gpu\glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L22880)
 
-  **Call shape [`glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L19845):**
+  **Call shape [`glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L22880):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstanced(input_mode input_count input_type input_indices input_instancecount)
@@ -2175,9 +2175,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9cdde73012f4dc4a).
 
-- [`image\gpu\glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L19888)
+- [`image\gpu\glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L22935)
 
-  **Call shape [`glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L19888):**
+  **Call shape [`glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L22935):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedANGLE(input_mode input_count input_type input_indices input_primcount)
@@ -2189,9 +2189,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e69231e4acbbbd5).
 
-- [`image\gpu\glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L19862)
+- [`image\gpu\glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L22901)
 
-  **Call shape [`glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L19862):**
+  **Call shape [`glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L22901):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedARB(input_mode input_count input_type input_indices input_primcount)
@@ -2203,9 +2203,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f62f49ef8018873a).
 
-- [`image\gpu\glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L19785)
+- [`image\gpu\glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L23064)
 
-  **Call shape [`glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L19785):**
+  **Call shape [`glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L23064):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedBaseInstance(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
@@ -2217,9 +2217,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_208e0bd28215c6f4).
 
-- [`image\gpu\glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L19766)
+- [`image\gpu\glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L23087)
 
-  **Call shape [`glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L19766):**
+  **Call shape [`glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L23087):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedBaseInstanceEXT(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
@@ -2231,9 +2231,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d62194d4b9dde20a).
 
-- [`image\gpu\glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L19871)
+- [`image\gpu\glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L22914)
 
-  **Call shape [`glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L19871):**
+  **Call shape [`glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L22914):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedEXT(input_mode input_count input_type input_indices input_primcount)
@@ -2245,9 +2245,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d1515e2a0138870e).
 
-- [`image\gpu\glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L19897)
+- [`image\gpu\glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L22948)
 
-  **Call shape [`glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L19897):**
+  **Call shape [`glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L22948):**
 
   ```lm2
   image\gpu\sdl\glDrawElementsInstancedNV(input_mode input_count input_type input_indices input_primcount)
@@ -2259,9 +2259,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba896273987c2549).
 
-- [`image\gpu\glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L18636)
+- [`image\gpu\glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L21585)
 
-  **Call shape [`glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L18636):**
+  **Call shape [`glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L21585):**
 
   ```lm2
   image\gpu\sdl\glDrawMeshArraysSUN(input_mode input_first input_count input_width)
@@ -2273,9 +2273,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa247da8e66e3ea7).
 
-- [`image\gpu\glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L6636)
+- [`image\gpu\glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L8595)
 
-  **Call shape [`glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L6636):**
+  **Call shape [`glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L8595):**
 
   ```lm2
   image\gpu\sdl\glDrawMeshTasksNV(input_first input_count)
@@ -2287,9 +2287,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_319b6e1aea083334).
 
-- [`image\gpu\glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L26831)
+- [`image\gpu\glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L30447)
 
-  **Call shape [`glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L26831):**
+  **Call shape [`glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L30447):**
 
   ```lm2
   image\gpu\sdl\glDrawPixels(input_width input_height input_format input_type input_pixels)
@@ -2301,9 +2301,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95f5fefb570102de).
 
-- [`image\gpu\glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21894)
+- [`image\gpu\glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25078)
 
-  **Call shape [`glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L21894):**
+  **Call shape [`glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25078):**
 
   ```lm2
   image\gpu\sdl\glDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count)
@@ -2315,9 +2315,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5491c7ca60a35ebc).
 
-- [`image\gpu\glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L21985)
+- [`image\gpu\glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L25178)
 
-  **Call shape [`glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L21985):**
+  **Call shape [`glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L25178):**
 
   ```lm2
   image\gpu\sdl\glDrawRangeElementArrayATI(input_mode input_start input_end input_count)
@@ -2329,11 +2329,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ad6e0502d831d7e).
 
-- [`image\gpu\glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L22006)
+- [`image\gpu\glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L25281)
 
   OpenGL 1.2
 
-  **Call shape [`glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L22006):**
+  **Call shape [`glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L25281):**
 
   ```lm2
   image\gpu\sdl\glDrawRangeElements(input_mode input_start input_end input_count input_type input_indices)
@@ -2345,9 +2345,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_009b928f4be1ca96).
 
-- [`image\gpu\glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L22026)
+- [`image\gpu\glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L25202)
 
-  **Call shape [`glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L22026):**
+  **Call shape [`glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L25202):**
 
   ```lm2
   image\gpu\sdl\glDrawRangeElementsEXT(input_mode input_start input_end input_count input_type input_indices)
@@ -2359,9 +2359,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d73f4fd524a5762).
 
-- [`image\gpu\glEndList`](../../docs/core_catalog/bindings/image.lm2#L44336)
+- [`image\gpu\glEndList`](../../docs/core_catalog/bindings/image.lm2#L48782)
 
-  **Call shape [`glEndList`](../../docs/core_catalog/bindings/image.lm2#L44336):**
+  **Call shape [`glEndList`](../../docs/core_catalog/bindings/image.lm2#L48782):**
 
   ```lm2
   image\gpu\sdl\glEndList()
@@ -2373,9 +2373,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b446bb25dd0c917).
 
-- [`image\gpu\glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L2473)
+- [`image\gpu\glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L3794)
 
-  **Call shape [`glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L2473):**
+  **Call shape [`glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L3794):**
 
   ```lm2
   image\gpu\sdl\glEndTilingQCOM(input_preserveMask)
@@ -2387,9 +2387,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4862f162b739d8b7).
 
-- [`image\gpu\glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L39991)
+- [`image\gpu\glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L44274)
 
-  **Call shape [`glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L39991):**
+  **Call shape [`glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L44274):**
 
   ```lm2
   image\gpu\sdl\glListDrawCommandsStatesClientNV(input_list input_segment input_indirects input_sizes input_states input_fbos input_count)
@@ -2401,9 +2401,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9765c609d9235860).
 
-- [`image\gpu\glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L23647)
+- [`image\gpu\glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L27442)
 
-  **Call shape [`glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L23647):**
+  **Call shape [`glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L27442):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArrays(input_mode input_first input_count input_drawcount)
@@ -2415,9 +2415,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a41d9c7988207cbd).
 
-- [`image\gpu\glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L23662)
+- [`image\gpu\glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L27459)
 
-  **Call shape [`glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L23662):**
+  **Call shape [`glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L27459):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawArraysEXT(input_mode input_first input_count input_primcount)
@@ -2429,9 +2429,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45bbfe82752b0646).
 
-- [`image\gpu\glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23670)
+- [`image\gpu\glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27467)
 
-  **Call shape [`glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23670):**
+  **Call shape [`glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L27467):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementArrayAPPLE(input_mode input_first input_count input_primcount)
@@ -2443,9 +2443,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ceb4c45fa517bdb4).
 
-- [`image\gpu\glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L23777)
+- [`image\gpu\glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L27602)
 
-  **Call shape [`glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L23777):**
+  **Call shape [`glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L27602):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElements(input_mode input_count input_type input_indices input_drawcount)
@@ -2457,9 +2457,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a4e5eedb2ec478f).
 
-- [`image\gpu\glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L23794)
+- [`image\gpu\glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L27623)
 
-  **Call shape [`glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L23794):**
+  **Call shape [`glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L27623):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawElementsEXT(input_mode input_count input_type input_indices input_primcount)
@@ -2471,9 +2471,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8565a185ef6fc258).
 
-- [`image\gpu\glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22379)
+- [`image\gpu\glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25612)
 
-  **Call shape [`glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L22379):**
+  **Call shape [`glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25612):**
 
   ```lm2
   image\gpu\sdl\glMultiDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count input_primcount)
@@ -2485,9 +2485,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4cc0158027edc4b7).
 
-- [`image\gpu\glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L41254)
+- [`image\gpu\glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L48263)
 
-  **Call shape [`glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L41254):**
+  **Call shape [`glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L48263):**
 
   ```lm2
   image\gpu\sdl\glMultiModeDrawArraysIBM(input_mode input_first input_count input_primcount input_modestride)
@@ -2499,9 +2499,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12d1d83aa3c9d67c).
 
-- [`image\gpu\glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L41274)
+- [`image\gpu\glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L48283)
 
-  **Call shape [`glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L41274):**
+  **Call shape [`glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L48283):**
 
   ```lm2
   image\gpu\sdl\glMultiModeDrawElementsIBM(input_mode input_count input_type input_indices input_primcount input_modestride)
@@ -2513,9 +2513,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_614759353eccd1ec).
 
-- [`image\gpu\glPointSize`](../../docs/core_catalog/bindings/image.lm2#L4890)
+- [`image\gpu\glPointSize`](../../docs/core_catalog/bindings/image.lm2#L6533)
 
-  **Call shape [`glPointSize`](../../docs/core_catalog/bindings/image.lm2#L4890):**
+  **Call shape [`glPointSize`](../../docs/core_catalog/bindings/image.lm2#L6533):**
 
   ```lm2
   image\gpu\sdl\glPointSize(input_size)
@@ -2527,9 +2527,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6a42775013c7db1).
 
-- [`image\gpu\glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L4221)
+- [`image\gpu\glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L5814)
 
-  **Call shape [`glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L4221):**
+  **Call shape [`glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L5814):**
 
   ```lm2
   image\gpu\sdl\glPointSizexOES(input_size)
@@ -2541,9 +2541,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b679549703364d4).
 
-- [`image\gpu\glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L2439)
+- [`image\gpu\glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L3759)
 
-  **Call shape [`glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L2439):**
+  **Call shape [`glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L3759):**
 
   ```lm2
   image\gpu\sdl\glRenderGpuMaskNV(input_mask)
@@ -2555,11 +2555,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9511d0edd8ff9a0c).
 
-- [`image\gpu\scb_draw`](../../docs/core_catalog/bindings/image.lm2#L53136)
+- [`image\gpu\scb_draw`](../../docs/core_catalog/bindings/image.lm2#L58316)
 
   record draw command
 
-  **Call shape [`scb_draw`](../../docs/core_catalog/bindings/image.lm2#L53136):**
+  **Call shape [`scb_draw`](../../docs/core_catalog/bindings/image.lm2#L58316):**
 
   ```lm2
   image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
@@ -2571,11 +2571,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f90d8b9bff619402).
 
-- [`image\gpu\scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L53202)
+- [`image\gpu\scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L58351)
 
   record draw-ex command
 
-  **Call shape [`scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L53202):**
+  **Call shape [`scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L58351):**
 
   ```lm2
   image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
@@ -2587,9 +2587,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a199630b026537eb).
 
-- [`image\gpu\glEnd`](../../docs/core_catalog/bindings/image.lm2#L44331)
+- [`image\gpu\glEnd`](../../docs/core_catalog/bindings/image.lm2#L48777)
 
-  **Call shape [`glEnd`](../../docs/core_catalog/bindings/image.lm2#L44331):**
+  **Call shape [`glEnd`](../../docs/core_catalog/bindings/image.lm2#L48777):**
 
   ```lm2
   image\gpu\sdl\glEnd()
@@ -2617,9 +2617,9 @@ DispatchSize:
 | `metricQueryMask`, `metrics`, `stride`, `returnedSpacing`, `advanceScale`, `kerningScale`, `transformType` | Glyph-metric mask, strided output metrics and output spacing; factors scale advance and kerning. |
 | `target`, `pname`, `param`, `params`, `value`, `mask`, `index`, `color`, `mode`, `factor`, `units`, `v1`, `v2` | Selected command/path property and value; masks/color control drawing, while u/v parameters describe an evaluator grid. |
 
-- [`image\gpu\glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6936)
+- [`image\gpu\glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8900)
 
-  **Call shape [`glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6936):**
+  **Call shape [`glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8900):**
 
   ```lm2
   image\gpu\sdl\glCallCommandListNV(input_list)
@@ -2631,9 +2631,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd1a92a1f72d563).
 
-- [`image\gpu\glCallList`](../../docs/core_catalog/bindings/image.lm2#L6950)
+- [`image\gpu\glCallList`](../../docs/core_catalog/bindings/image.lm2#L8914)
 
-  **Call shape [`glCallList`](../../docs/core_catalog/bindings/image.lm2#L6950):**
+  **Call shape [`glCallList`](../../docs/core_catalog/bindings/image.lm2#L8914):**
 
   ```lm2
   image\gpu\sdl\glCallList(input_list)
@@ -2645,9 +2645,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e0a00d93def57617).
 
-- [`image\gpu\glCallLists`](../../docs/core_catalog/bindings/image.lm2#L26665)
+- [`image\gpu\glCallLists`](../../docs/core_catalog/bindings/image.lm2#L30422)
 
-  **Call shape [`glCallLists`](../../docs/core_catalog/bindings/image.lm2#L26665):**
+  **Call shape [`glCallLists`](../../docs/core_catalog/bindings/image.lm2#L30422):**
 
   ```lm2
   image\gpu\sdl\glCallLists(input_n input_type input_lists)
@@ -2659,9 +2659,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d13ebff04b0c870e).
 
-- [`image\gpu\glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L6908)
+- [`image\gpu\glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L8872)
 
-  **Call shape [`glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L6908):**
+  **Call shape [`glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L8872):**
 
   ```lm2
   image\gpu\sdl\glCommandListSegmentsNV(input_list input_segments)
@@ -2673,9 +2673,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6706165f9d758658).
 
-- [`image\gpu\glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6941)
+- [`image\gpu\glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8905)
 
-  **Call shape [`glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6941):**
+  **Call shape [`glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8905):**
 
   ```lm2
   image\gpu\sdl\glCompileCommandListNV(input_list)
@@ -2687,9 +2687,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8717f0a7867dacf0).
 
-- [`image\gpu\glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L27838)
+- [`image\gpu\glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L30831)
 
-  **Call shape [`glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L27838):**
+  **Call shape [`glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L30831):**
 
   ```lm2
   image\gpu\sdl\glCreateCommandListsNV(input_n input_lists)
@@ -2701,9 +2701,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d48808fcc9c1ff1b).
 
-- [`image\gpu\glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L27205)
+- [`image\gpu\glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L31281)
 
-  **Call shape [`glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L27205):**
+  **Call shape [`glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L31281):**
 
   ```lm2
   image\gpu\sdl\glDeleteCommandListsNV(input_n input_lists)
@@ -2715,9 +2715,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98e90789cc6597bd).
 
-- [`image\gpu\glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L36717)
+- [`image\gpu\glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L40991)
 
-  **Call shape [`glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L36717):**
+  **Call shape [`glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L40991):**
 
   ```lm2
   image\gpu\sdl\glDeleteLists(input_list input_range)
@@ -2729,9 +2729,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03b0a0cff6164f1d).
 
-- [`image\gpu\glGenLists`](../../docs/core_catalog/bindings/image.lm2#L6259)
+- [`image\gpu\glGenLists`](../../docs/core_catalog/bindings/image.lm2#L8062)
 
-  **Call shape [`glGenLists`](../../docs/core_catalog/bindings/image.lm2#L6259):**
+  **Call shape [`glGenLists`](../../docs/core_catalog/bindings/image.lm2#L8062):**
 
   ```lm2
   image\gpu\sdl\glGenLists(input_range)
@@ -2743,9 +2743,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b7618430520505f).
 
-- [`image\gpu\glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L32189)
+- [`image\gpu\glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L35712)
 
-  **Call shape [`glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L32189):**
+  **Call shape [`glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L35712):**
 
   ```lm2
   image\gpu\sdl\glGetListParameterfvSGIX(input_list input_pname input_params)
@@ -2757,9 +2757,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_11b3749857569e28).
 
-- [`image\gpu\glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L32444)
+- [`image\gpu\glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L36011)
 
-  **Call shape [`glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L32444):**
+  **Call shape [`glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L36011):**
 
   ```lm2
   image\gpu\sdl\glGetListParameterivSGIX(input_list input_pname input_params)
@@ -2771,9 +2771,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5eaca6f8dbf5646).
 
-- [`image\gpu\glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21234)
+- [`image\gpu\glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L24403)
 
-  **Call shape [`glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L21234):**
+  **Call shape [`glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L24403):**
 
   ```lm2
   image\gpu\sdl\glGetMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_packed input_points)
@@ -2785,9 +2785,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8cd759fafef03681).
 
-- [`image\gpu\glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L15586)
+- [`image\gpu\glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L17373)
 
-  **Call shape [`glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L15586):**
+  **Call shape [`glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L17373):**
 
   ```lm2
   image\gpu\sdl\glGetPathColorGenfvNV(input_color input_pname input_value)
@@ -2799,9 +2799,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d67e4951bfdf2330).
 
-- [`image\gpu\glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L15853)
+- [`image\gpu\glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L17683)
 
-  **Call shape [`glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L15853):**
+  **Call shape [`glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L17683):**
 
   ```lm2
   image\gpu\sdl\glGetPathColorGenivNV(input_color input_pname input_value)
@@ -2813,9 +2813,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2302aa31e21c54e6).
 
-- [`image\gpu\glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41051)
+- [`image\gpu\glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L44451)
 
-  **Call shape [`glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41051):**
+  **Call shape [`glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L44451):**
 
   ```lm2
   image\gpu\sdl\glGetPathCommandsNV(input_path input_commands)
@@ -2827,9 +2827,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_885fa58adbda5f2e).
 
-- [`image\gpu\glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41010)
+- [`image\gpu\glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L44410)
 
-  **Call shape [`glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41010):**
+  **Call shape [`glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L44410):**
 
   ```lm2
   image\gpu\sdl\glGetPathCoordsNV(input_path input_coords)
@@ -2841,9 +2841,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef7914f836be3fce).
 
-- [`image\gpu\glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41021)
+- [`image\gpu\glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L44421)
 
-  **Call shape [`glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41021):**
+  **Call shape [`glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L44421):**
 
   ```lm2
   image\gpu\sdl\glGetPathDashArrayNV(input_path input_dashArray)
@@ -2855,9 +2855,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7172ab2cace5149e).
 
-- [`image\gpu\glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L37018)
+- [`image\gpu\glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L41302)
 
-  **Call shape [`glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L37018):**
+  **Call shape [`glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L41302):**
 
   ```lm2
   image\gpu\sdl\glGetPathLengthNV(input_path input_startSegment input_numSegments)
@@ -2869,9 +2869,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e07a8045d780ed4d).
 
-- [`image\gpu\glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L11296)
+- [`image\gpu\glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L13108)
 
-  **Call shape [`glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L11296):**
+  **Call shape [`glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L13108):**
 
   ```lm2
   image\gpu\sdl\glGetPathMetricRangeNV(input_metricQueryMask input_firstPathName input_numPaths input_stride input_metrics)
@@ -2883,9 +2883,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa6dc8af4bef0607).
 
-- [`image\gpu\glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L11251)
+- [`image\gpu\glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L13063)
 
-  **Call shape [`glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L11251):**
+  **Call shape [`glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L13063):**
 
   ```lm2
   image\gpu\sdl\glGetPathMetricsNV(input_metricQueryMask input_numPaths input_pathNameType input_paths input_pathBase input_stride input_metrics)
@@ -2897,9 +2897,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1fbfc4dc295db64f).
 
-- [`image\gpu\glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L32202)
+- [`image\gpu\glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L35725)
 
-  **Call shape [`glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L32202):**
+  **Call shape [`glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L35725):**
 
   ```lm2
   image\gpu\sdl\glGetPathParameterfvNV(input_path input_pname input_value)
@@ -2911,9 +2911,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3032c23dd446a848).
 
-- [`image\gpu\glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L32470)
+- [`image\gpu\glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36037)
 
-  **Call shape [`glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L32470):**
+  **Call shape [`glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36037):**
 
   ```lm2
   image\gpu\sdl\glGetPathParameterivNV(input_path input_pname input_value)
@@ -2925,9 +2925,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbff78785901b84d).
 
-- [`image\gpu\glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L19811)
+- [`image\gpu\glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L23113)
 
-  **Call shape [`glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L19811):**
+  **Call shape [`glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L23113):**
 
   ```lm2
   image\gpu\sdl\glGetPathSpacingNV(input_pathListMode input_numPaths input_pathNameType input_paths input_pathBase input_advanceScale input_kerningScale input_transformType input_returnedSpacing)
@@ -2939,9 +2939,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dd04fb17e791df3).
 
-- [`image\gpu\glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6917)
+- [`image\gpu\glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8881)
 
-  **Call shape [`glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L6917):**
+  **Call shape [`glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L8881):**
 
   ```lm2
   image\gpu\sdl\glIsCommandListNV(input_list)
@@ -2953,11 +2953,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5642a942b52ddadf).
 
-- [`image\gpu\glIsList`](../../docs/core_catalog/bindings/image.lm2#L6927)
+- [`image\gpu\glIsList`](../../docs/core_catalog/bindings/image.lm2#L8891)
 
   Display Lists
 
-  **Call shape [`glIsList`](../../docs/core_catalog/bindings/image.lm2#L6927):**
+  **Call shape [`glIsList`](../../docs/core_catalog/bindings/image.lm2#L8891):**
 
   ```lm2
   image\gpu\sdl\glIsList(input_list)
@@ -2969,9 +2969,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a2cbf4a8ba4ba37).
 
-- [`image\gpu\glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L7069)
+- [`image\gpu\glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L9035)
 
-  **Call shape [`glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L7069):**
+  **Call shape [`glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L9035):**
 
   ```lm2
   image\gpu\sdl\glIsPathNV(input_path)
@@ -2983,9 +2983,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8affa66f7a91493a).
 
-- [`image\gpu\glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L38913)
+- [`image\gpu\glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L43243)
 
-  **Call shape [`glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L38913):**
+  **Call shape [`glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L43243):**
 
   ```lm2
   image\gpu\sdl\glIsPointInFillPathNV(input_path input_mask input_x input_y)
@@ -2993,13 +2993,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11084)
+  Source: [SDL_opengl_glext.h:11084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11084) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c2156234959e6e70).
 
-- [`image\gpu\glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L33122)
+- [`image\gpu\glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L37143)
 
-  **Call shape [`glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L33122):**
+  **Call shape [`glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L37143):**
 
   ```lm2
   image\gpu\sdl\glIsPointInStrokePathNV(input_path input_x input_y)
@@ -3011,9 +3011,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21d4ac4179e1404e).
 
-- [`image\gpu\glListBase`](../../docs/core_catalog/bindings/image.lm2#L6449)
+- [`image\gpu\glListBase`](../../docs/core_catalog/bindings/image.lm2#L8408)
 
-  **Call shape [`glListBase`](../../docs/core_catalog/bindings/image.lm2#L6449):**
+  **Call shape [`glListBase`](../../docs/core_catalog/bindings/image.lm2#L8408):**
 
   ```lm2
   image\gpu\sdl\glListBase(input_base)
@@ -3025,9 +3025,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5574862756bd1c14).
 
-- [`image\gpu\glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L29611)
+- [`image\gpu\glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L33376)
 
-  **Call shape [`glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L29611):**
+  **Call shape [`glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L33376):**
 
   ```lm2
   image\gpu\sdl\glListParameterfSGIX(input_list input_pname input_param)
@@ -3039,9 +3039,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_508dddba2c6813a3).
 
-- [`image\gpu\glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L31625)
+- [`image\gpu\glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L36697)
 
-  **Call shape [`glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L31625):**
+  **Call shape [`glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L36697):**
 
   ```lm2
   image\gpu\sdl\glListParameterfvSGIX(input_list input_pname input_params)
@@ -3053,9 +3053,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0e0f33bbc36b6f8).
 
-- [`image\gpu\glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L29697)
+- [`image\gpu\glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L33469)
 
-  **Call shape [`glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L29697):**
+  **Call shape [`glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L33469):**
 
   ```lm2
   image\gpu\sdl\glListParameteriSGIX(input_list input_pname input_param)
@@ -3067,9 +3067,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2e69f55f7ee68a66).
 
-- [`image\gpu\glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L31678)
+- [`image\gpu\glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L36759)
 
-  **Call shape [`glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L31678):**
+  **Call shape [`glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L36759):**
 
   ```lm2
   image\gpu\sdl\glListParameterivSGIX(input_list input_pname input_params)
@@ -3081,9 +3081,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d10eaf7c812af1bf).
 
-- [`image\gpu\glNewList`](../../docs/core_catalog/bindings/image.lm2#L28873)
+- [`image\gpu\glNewList`](../../docs/core_catalog/bindings/image.lm2#L32546)
 
-  **Call shape [`glNewList`](../../docs/core_catalog/bindings/image.lm2#L28873):**
+  **Call shape [`glNewList`](../../docs/core_catalog/bindings/image.lm2#L32546):**
 
   ```lm2
   image\gpu\sdl\glNewList(input_list input_mode)
@@ -3095,9 +3095,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_397eba0a797425c0).
 
-- [`image\gpu\glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L4522)
+- [`image\gpu\glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L6130)
 
-  **Call shape [`glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L4522):**
+  **Call shape [`glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L6130):**
 
   ```lm2
   image\gpu\sdl\glPathStencilDepthOffsetNV(input_factor input_units)
@@ -3109,9 +3109,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d2f896635a20791).
 
-- [`image\gpu\glRectd`](../../docs/core_catalog/bindings/image.lm2#L3053)
+- [`image\gpu\glRectd`](../../docs/core_catalog/bindings/image.lm2#L4482)
 
-  **Call shape [`glRectd`](../../docs/core_catalog/bindings/image.lm2#L3053):**
+  **Call shape [`glRectd`](../../docs/core_catalog/bindings/image.lm2#L4482):**
 
   ```lm2
   image\gpu\sdl\glRectd(input_x1 input_y1 input_x2 input_y2)
@@ -3123,9 +3123,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22a5591aae4fcc0e).
 
-- [`image\gpu\glRectdv`](../../docs/core_catalog/bindings/image.lm2#L8174)
+- [`image\gpu\glRectdv`](../../docs/core_catalog/bindings/image.lm2#L49551)
 
-  **Call shape [`glRectdv`](../../docs/core_catalog/bindings/image.lm2#L8174):**
+  **Call shape [`glRectdv`](../../docs/core_catalog/bindings/image.lm2#L49551):**
 
   ```lm2
   image\gpu\sdl\glRectdv(input_v1 input_v2)
@@ -3137,9 +3137,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b3ec3f2b09da3cc6).
 
-- [`image\gpu\glRectf`](../../docs/core_catalog/bindings/image.lm2#L5090)
+- [`image\gpu\glRectf`](../../docs/core_catalog/bindings/image.lm2#L6746)
 
-  **Call shape [`glRectf`](../../docs/core_catalog/bindings/image.lm2#L5090):**
+  **Call shape [`glRectf`](../../docs/core_catalog/bindings/image.lm2#L6746):**
 
   ```lm2
   image\gpu\sdl\glRectf(input_x1 input_y1 input_x2 input_y2)
@@ -3151,9 +3151,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_376a08a2f0d040cc).
 
-- [`image\gpu\glRectfv`](../../docs/core_catalog/bindings/image.lm2#L8623)
+- [`image\gpu\glRectfv`](../../docs/core_catalog/bindings/image.lm2#L50011)
 
-  **Call shape [`glRectfv`](../../docs/core_catalog/bindings/image.lm2#L8623):**
+  **Call shape [`glRectfv`](../../docs/core_catalog/bindings/image.lm2#L50011):**
 
   ```lm2
   image\gpu\sdl\glRectfv(input_v1 input_v2)
@@ -3165,9 +3165,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_073f02f87062c824).
 
-- [`image\gpu\glRecti`](../../docs/core_catalog/bindings/image.lm2#L5801)
+- [`image\gpu\glRecti`](../../docs/core_catalog/bindings/image.lm2#L7530)
 
-  **Call shape [`glRecti`](../../docs/core_catalog/bindings/image.lm2#L5801):**
+  **Call shape [`glRecti`](../../docs/core_catalog/bindings/image.lm2#L7530):**
 
   ```lm2
   image\gpu\sdl\glRecti(input_x1 input_y1 input_x2 input_y2)
@@ -3179,9 +3179,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c23b14e1a6ec6b1).
 
-- [`image\gpu\glRectiv`](../../docs/core_catalog/bindings/image.lm2#L8859)
+- [`image\gpu\glRectiv`](../../docs/core_catalog/bindings/image.lm2#L50267)
 
-  **Call shape [`glRectiv`](../../docs/core_catalog/bindings/image.lm2#L8859):**
+  **Call shape [`glRectiv`](../../docs/core_catalog/bindings/image.lm2#L50267):**
 
   ```lm2
   image\gpu\sdl\glRectiv(input_v1 input_v2)
@@ -3193,9 +3193,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b05d5aa99566c1b).
 
-- [`image\gpu\glRects`](../../docs/core_catalog/bindings/image.lm2#L6110)
+- [`image\gpu\glRects`](../../docs/core_catalog/bindings/image.lm2#L7894)
 
-  **Call shape [`glRects`](../../docs/core_catalog/bindings/image.lm2#L6110):**
+  **Call shape [`glRects`](../../docs/core_catalog/bindings/image.lm2#L7894):**
 
   ```lm2
   image\gpu\sdl\glRects(input_x1 input_y1 input_x2 input_y2)
@@ -3207,9 +3207,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06960e8a850a500a).
 
-- [`image\gpu\glRectsv`](../../docs/core_catalog/bindings/image.lm2#L9008)
+- [`image\gpu\glRectsv`](../../docs/core_catalog/bindings/image.lm2#L50436)
 
-  **Call shape [`glRectsv`](../../docs/core_catalog/bindings/image.lm2#L9008):**
+  **Call shape [`glRectsv`](../../docs/core_catalog/bindings/image.lm2#L50436):**
 
   ```lm2
   image\gpu\sdl\glRectsv(input_v1 input_v2)
@@ -3221,9 +3221,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_683f49bda8124db5).
 
-- [`image\gpu\glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L4313)
+- [`image\gpu\glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L5906)
 
-  **Call shape [`glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L4313):**
+  **Call shape [`glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L5906):**
 
   ```lm2
   image\gpu\sdl\glRectxOES(input_x1 input_y1 input_x2 input_y2)
@@ -3235,9 +3235,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4d365abc27eca38c).
 
-- [`image\gpu\glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L8430)
+- [`image\gpu\glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L49826)
 
-  **Call shape [`glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L8430):**
+  **Call shape [`glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L49826):**
 
   ```lm2
   image\gpu\sdl\glRectxvOES(input_v1 input_v2)
@@ -3249,11 +3249,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08ac5c0b401e8bcf).
 
-- [`image\gpu\scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53171)
+- [`image\gpu\scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58371)
 
   record apply-scissor-rect command (integer variant)
 
-  **Call shape [`scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L53171):**
+  **Call shape [`scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L58371):**
 
   ```lm2
   image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -3265,11 +3265,11 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e42221d3c491d903).
 
-- [`image\gpu\scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53095)
+- [`image\gpu\scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L58289)
 
   record apply-scissor-rect command (float variant)
 
-  **Call shape [`scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L53095):**
+  **Call shape [`scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L58289):**
 
   ```lm2
   image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -3281,9 +3281,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9bf32404a33fb0b5).
 
-- [`image\gpu\sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51584)
+- [`image\gpu\sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L60583)
 
-  **Call shape [`sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L51584):**
+  **Call shape [`sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L60583):**
 
   ```lm2
   image\gpu\sokol\sg_add_commit_listener(input_listener)
@@ -3311,9 +3311,9 @@ DispatchSize:
 | `dashArray`, `dashCount`, `pname`, `value`, `range` | Dash/gap-length array and count, and selected path property. |
 | `startSegment`, `numSegments`, `distance`, `x`, `y`, `tangentX`, `tangentY` | Segment range and distance along the path; output point and tangent coordinates. |
 
-- [`image\gpu\glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L7401)
+- [`image\gpu\glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L9370)
 
-  **Call shape [`glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L7401):**
+  **Call shape [`glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L9370):**
 
   ```lm2
   image\gpu\sdl\glCopyPathNV(input_resultPath input_srcPath)
@@ -3325,9 +3325,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_345169ae050b2f58).
 
-- [`image\gpu\glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26737)
+- [`image\gpu\glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30265)
 
-  **Call shape [`glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26737):**
+  **Call shape [`glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30265):**
 
   ```lm2
   image\gpu\sdl\glCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
@@ -3339,9 +3339,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c449cdd77e9e159).
 
-- [`image\gpu\glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L28895)
+- [`image\gpu\glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32568)
 
-  **Call shape [`glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L28895):**
+  **Call shape [`glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32568):**
 
   ```lm2
   image\gpu\sdl\glCoverFillPathNV(input_path input_coverMode)
@@ -3353,9 +3353,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fae2769eb42c96f9).
 
-- [`image\gpu\glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26748)
+- [`image\gpu\glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30276)
 
-  **Call shape [`glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26748):**
+  **Call shape [`glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30276):**
 
   ```lm2
   image\gpu\sdl\glCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
@@ -3367,9 +3367,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_45ad25913a3f94bf).
 
-- [`image\gpu\glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L28901)
+- [`image\gpu\glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L32574)
 
-  **Call shape [`glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L28901):**
+  **Call shape [`glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L32574):**
 
   ```lm2
   image\gpu\sdl\glCoverStrokePathNV(input_path input_coverMode)
@@ -3381,9 +3381,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed61655ddcc67382).
 
-- [`image\gpu\glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L36739)
+- [`image\gpu\glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L41013)
 
-  **Call shape [`glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L36739):**
+  **Call shape [`glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L41013):**
 
   ```lm2
   image\gpu\sdl\glDeletePathsNV(input_path input_range)
@@ -3395,9 +3395,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5986aa1b071b984d).
 
-- [`image\gpu\glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L6250)
+- [`image\gpu\glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L8053)
 
-  **Call shape [`glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L6250):**
+  **Call shape [`glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L8053):**
 
   ```lm2
   image\gpu\sdl\glGenPathsNV(input_range)
@@ -3409,9 +3409,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebc07f12a2510fa9).
 
-- [`image\gpu\glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L39601)
+- [`image\gpu\glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L43956)
 
-  **Call shape [`glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L39601):**
+  **Call shape [`glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L43956):**
 
   ```lm2
   image\gpu\sdl\glInterpolatePathsNV(input_resultPath input_pathA input_pathB input_weight)
@@ -3423,9 +3423,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4196b1525006826b).
 
-- [`image\gpu\glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L12544)
+- [`image\gpu\glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L14797)
 
-  **Call shape [`glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L12544):**
+  **Call shape [`glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L14797):**
 
   ```lm2
   image\gpu\sdl\glPathColorGenNV(input_color input_genMode input_colorFormat input_coeffs)
@@ -3437,9 +3437,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2701896441a2fdf).
 
-- [`image\gpu\glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L37647)
+- [`image\gpu\glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L42155)
 
-  **Call shape [`glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L37647):**
+  **Call shape [`glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L42155):**
 
   ```lm2
   image\gpu\sdl\glPathCommandsNV(input_path input_numCommands input_commands input_numCoords input_coordType input_coords)
@@ -3451,9 +3451,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6991e6b158263154).
 
-- [`image\gpu\glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L37004)
+- [`image\gpu\glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41288)
 
-  **Call shape [`glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L37004):**
+  **Call shape [`glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41288):**
 
   ```lm2
   image\gpu\sdl\glPathCoordsNV(input_path input_numCoords input_coordType input_coords)
@@ -3465,9 +3465,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92e1f64fcf4746e2).
 
-- [`image\gpu\glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L3386)
+- [`image\gpu\glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L4879)
 
-  **Call shape [`glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L3386):**
+  **Call shape [`glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L4879):**
 
   ```lm2
   image\gpu\sdl\glPathCoverDepthFuncNV(input_func)
@@ -3479,9 +3479,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1bb250291dccaae7).
 
-- [`image\gpu\glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L37400)
+- [`image\gpu\glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41947)
 
-  **Call shape [`glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L37400):**
+  **Call shape [`glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41947):**
 
   ```lm2
   image\gpu\sdl\glPathDashArrayNV(input_path input_dashCount input_dashArray)
@@ -3493,9 +3493,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_01a23f6cbe31712d).
 
-- [`image\gpu\glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L3404)
+- [`image\gpu\glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L4898)
 
-  **Call shape [`glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L3404):**
+  **Call shape [`glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L4898):**
 
   ```lm2
   image\gpu\sdl\glPathFogGenNV(input_genMode)
@@ -3507,9 +3507,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ce28dbf3717af26).
 
-- [`image\gpu\glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L31988)
+- [`image\gpu\glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L35447)
 
-  **Call shape [`glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L31988):**
+  **Call shape [`glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L35447):**
 
   ```lm2
   image\gpu\sdl\glPathGlyphIndexArrayNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyphIndex input_numGlyphs input_pathParameterTemplate input_emScale)
@@ -3521,9 +3521,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a0cf0124a3551ee0).
 
-- [`image\gpu\glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L24018)
+- [`image\gpu\glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L26207)
 
-  **Call shape [`glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L24018):**
+  **Call shape [`glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L26207):**
 
   ```lm2
   image\gpu\sdl\glPathGlyphIndexRangeNV(input_fontTarget input_fontName input_fontStyle input_pathParameterTemplate input_emScale input_baseAndCount)
@@ -3535,9 +3535,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6bd9edbbfdf8868a).
 
-- [`image\gpu\glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L31936)
+- [`image\gpu\glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L35423)
 
-  **Call shape [`glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L31936):**
+  **Call shape [`glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L35423):**
 
   ```lm2
   image\gpu\sdl\glPathGlyphRangeNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyph input_numGlyphs input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
@@ -3549,9 +3549,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73b2cdf42b853ed7).
 
-- [`image\gpu\glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L31964)
+- [`image\gpu\glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L35397)
 
-  **Call shape [`glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L31964):**
+  **Call shape [`glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L35397):**
 
   ```lm2
   image\gpu\sdl\glPathGlyphsNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_numGlyphs input_type input_charcodes input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
@@ -3563,9 +3563,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c27c3458c8f43034).
 
-- [`image\gpu\glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L29624)
+- [`image\gpu\glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L33389)
 
-  **Call shape [`glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L29624):**
+  **Call shape [`glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L33389):**
 
   ```lm2
   image\gpu\sdl\glPathParameterfNV(input_path input_pname input_value)
@@ -3577,9 +3577,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a210df12e358ba31).
 
-- [`image\gpu\glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L31638)
+- [`image\gpu\glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L36710)
 
-  **Call shape [`glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L31638):**
+  **Call shape [`glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L36710):**
 
   ```lm2
   image\gpu\sdl\glPathParameterfvNV(input_path input_pname input_value)
@@ -3591,9 +3591,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ed34aa2110ac34f).
 
-- [`image\gpu\glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L29710)
+- [`image\gpu\glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L33482)
 
-  **Call shape [`glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L29710):**
+  **Call shape [`glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L33482):**
 
   ```lm2
   image\gpu\sdl\glPathParameteriNV(input_path input_pname input_value)
@@ -3605,9 +3605,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c87da902134f3abc).
 
-- [`image\gpu\glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L31704)
+- [`image\gpu\glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36785)
 
-  **Call shape [`glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L31704):**
+  **Call shape [`glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L36785):**
 
   ```lm2
   image\gpu\sdl\glPathParameterivNV(input_path input_pname input_value)
@@ -3619,9 +3619,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8088381a519f93d9).
 
-- [`image\gpu\glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L18731)
+- [`image\gpu\glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L21692)
 
-  **Call shape [`glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L18731):**
+  **Call shape [`glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L21692):**
 
   ```lm2
   image\gpu\sdl\glPathStencilFuncNV(input_func input_ref input_mask)
@@ -3633,9 +3633,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_941fd9d5e535536c).
 
-- [`image\gpu\glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L30818)
+- [`image\gpu\glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L34599)
 
-  **Call shape [`glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L30818):**
+  **Call shape [`glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L34599):**
 
   ```lm2
   image\gpu\sdl\glPathStringNV(input_path input_format input_length input_pathString)
@@ -3647,9 +3647,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0df260315cf4ad30).
 
-- [`image\gpu\glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L37123)
+- [`image\gpu\glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41407)
 
-  **Call shape [`glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L37123):**
+  **Call shape [`glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41407):**
 
   ```lm2
   image\gpu\sdl\glPathSubCommandsNV(input_path input_commandStart input_commandsToDelete input_numCommands input_commands input_numCoords input_coordType input_coords)
@@ -3661,9 +3661,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc58e911d513109b).
 
-- [`image\gpu\glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L37075)
+- [`image\gpu\glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41359)
 
-  **Call shape [`glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L37075):**
+  **Call shape [`glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41359):**
 
   ```lm2
   image\gpu\sdl\glPathSubCoordsNV(input_path input_coordStart input_numCoords input_coordType input_coords)
@@ -3675,9 +3675,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c2f5b42144fc26d).
 
-- [`image\gpu\glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L37099)
+- [`image\gpu\glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L41383)
 
-  **Call shape [`glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L37099):**
+  **Call shape [`glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L41383):**
 
   ```lm2
   image\gpu\sdl\glPointAlongPathNV(input_path input_startSegment input_numSegments input_distance input_x input_y input_tangentX input_tangentY)
@@ -3689,9 +3689,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_647a7abfeea74262).
 
-- [`image\gpu\glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26772)
+- [`image\gpu\glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30326)
 
-  **Call shape [`glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26772):**
+  **Call shape [`glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30326):**
 
   ```lm2
   image\gpu\sdl\glStencilFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_transformType input_transformValues)
@@ -3703,9 +3703,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b558294f6774d6a).
 
-- [`image\gpu\glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30898)
+- [`image\gpu\glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L34679)
 
-  **Call shape [`glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30898):**
+  **Call shape [`glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L34679):**
 
   ```lm2
   image\gpu\sdl\glStencilFillPathNV(input_path input_fillMode input_mask)
@@ -3713,13 +3713,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11067)
+  Source: [SDL_opengl_glext.h:11067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11067) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c6cc0b1781acefae).
 
-- [`image\gpu\glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26715)
+- [`image\gpu\glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30376)
 
-  **Call shape [`glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26715):**
+  **Call shape [`glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30376):**
 
   ```lm2
   image\gpu\sdl\glStencilStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_transformType input_transformValues)
@@ -3731,9 +3731,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e475588808697aac).
 
-- [`image\gpu\glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L35992)
+- [`image\gpu\glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L40262)
 
-  **Call shape [`glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L35992):**
+  **Call shape [`glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L40262):**
 
   ```lm2
   image\gpu\sdl\glStencilStrokePathNV(input_path input_reference input_mask)
@@ -3741,13 +3741,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11068)
+  Source: [SDL_opengl_glext.h:11068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11068) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_740ef99d972fba09).
 
-- [`image\gpu\glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26691)
+- [`image\gpu\glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30302)
 
-  **Call shape [`glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26691):**
+  **Call shape [`glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30302):**
 
   ```lm2
   image\gpu\sdl\glStencilThenCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_coverMode input_transformType input_transformValues)
@@ -3759,9 +3759,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_60539c511cfc245f).
 
-- [`image\gpu\glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30962)
+- [`image\gpu\glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L34743)
 
-  **Call shape [`glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30962):**
+  **Call shape [`glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L34743):**
 
   ```lm2
   image\gpu\sdl\glStencilThenCoverFillPathNV(input_path input_fillMode input_mask input_coverMode)
@@ -3769,13 +3769,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11094)
+  Source: [SDL_opengl_glext.h:11094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11094) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e41330c2d1335075).
 
-- [`image\gpu\glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26798)
+- [`image\gpu\glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30352)
 
-  **Call shape [`glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L26798):**
+  **Call shape [`glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L30352):**
 
   ```lm2
   image\gpu\sdl\glStencilThenCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_coverMode input_transformType input_transformValues)
@@ -3787,9 +3787,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0f1303afb2577e38).
 
-- [`image\gpu\glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L36223)
+- [`image\gpu\glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L40493)
 
-  **Call shape [`glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L36223):**
+  **Call shape [`glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L40493):**
 
   ```lm2
   image\gpu\sdl\glStencilThenCoverStrokePathNV(input_path input_reference input_mask input_coverMode)
@@ -3797,13 +3797,13 @@ DispatchSize:
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:11095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11095)
+  Source: [SDL_opengl_glext.h:11095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11095) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ec229f0259fcc95a).
 
-- [`image\gpu\glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L38640)
+- [`image\gpu\glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L43165)
 
-  **Call shape [`glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L38640):**
+  **Call shape [`glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L43165):**
 
   ```lm2
   image\gpu\sdl\glTransformPathNV(input_resultPath input_srcPath input_transformType input_transformValues)
@@ -3815,9 +3815,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b8cb1a41e573031f).
 
-- [`image\gpu\glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L37685)
+- [`image\gpu\glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L42291)
 
-  **Call shape [`glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L37685):**
+  **Call shape [`glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L42291):**
 
   ```lm2
   image\gpu\sdl\glWeightPathsNV(input_resultPath input_numPaths input_paths input_weights)
@@ -3839,9 +3839,9 @@ DispatchSize:
 | `bitmap`, `width`, `height` | Bitmap image mask and dimensions in pixels. |
 | `xorig`, `yorig`, `xmove`, `ymove` | Bitmap origin relative to the raster position and raster-position advance after drawing. |
 
-- [`image\gpu\glBitmap`](../../docs/core_catalog/bindings/image.lm2#L26875)
+- [`image\gpu\glBitmap`](../../docs/core_catalog/bindings/image.lm2#L30495)
 
-  **Call shape [`glBitmap`](../../docs/core_catalog/bindings/image.lm2#L26875):**
+  **Call shape [`glBitmap`](../../docs/core_catalog/bindings/image.lm2#L30495):**
 
   ```lm2
   image\gpu\sdl\glBitmap(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
@@ -3853,9 +3853,9 @@ DispatchSize:
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d94a0686aca08bc).
 
-- [`image\gpu\glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L26853)
+- [`image\gpu\glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L30469)
 
-  **Call shape [`glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L26853):**
+  **Call shape [`glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L30469):**
 
   ```lm2
   image\gpu\sdl\glBitmapxOES(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
@@ -3876,11 +3876,11 @@ DispatchSize:
 | --- | --- |
 | `mode` | Primitive mode for vertices submitted between Begin and End. |
 
-- [`image\gpu\glBegin`](../../docs/core_catalog/bindings/image.lm2#L3510)
+- [`image\gpu\glBegin`](../../docs/core_catalog/bindings/image.lm2#L5014)
 
   Drawing Functions
 
-  **Call shape [`glBegin`](../../docs/core_catalog/bindings/image.lm2#L3510):**
+  **Call shape [`glBegin`](../../docs/core_catalog/bindings/image.lm2#L5014):**
 
   ```lm2
   image\gpu\sdl\glBegin(input_mode)

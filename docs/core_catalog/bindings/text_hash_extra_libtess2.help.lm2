@@ -4,6 +4,7 @@ C99Help_text_hash_extra_libtess2:
     []char: component "text_hash_extra:libtess2"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_libtess2.lmx"
     []char: methodGuide "help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b"
     Brief:
@@ -42,7 +43,7 @@ C99Help_text_hash_extra_libtess2:
     ---
     Examples:
         usage:
-            @c.TESStesselator: tess
+            @geo\tessellation\libtess2\TESStesselator: tess
             return: int
             run:
                 return: geo\tessellation\tessGetElementCount(tess)
@@ -55,10 +56,10 @@ C99Help_text_hash_extra_libtess2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Tessellate the triangle (0,0), (1,0), (0,1) and count one triangular element."
         behavior:
-            @c.TESStesselator: tess
+            @geo\tessellation\libtess2\TESStesselator: tess
             return: int
             check:
-                @c.TESStesselator: input00_00 tess
+                @geo\tessellation\libtess2\TESStesselator: input00_00 tess
                 int: actual00 C99Help_text_hash_extra_libtess2\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

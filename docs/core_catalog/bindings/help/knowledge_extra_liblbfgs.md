@@ -14,12 +14,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `int` | The number of variables. |
-| `x` | `@c.lbfgsfloatval_t` | The array of variables. A client program can set default values for the optimization and receive the optimization result through this array. This array must be allocated by ::lbfgs_malloc function for libLBFGS built with SSE/SSE2 optimization routine enabled. The library built without SSE/SSE2 optimization does not have such a requirement. |
-| `ptr_fx` | `@c.lbfgsfloatval_t` | The pointer to the variable that receives the final value of the objective function for the variables. This argument can be set to `NULL` if the final value of the objective function is unnecessary. |
-| `proc_evaluate` | `c.lbfgs_evaluate_t` | The callback function to provide function and gradient evaluations given a current values of variables. A client program must implement a callback function compatible with \ref lbfgs_evaluate_t and pass the pointer to the callback function. |
-| `proc_progress` | `c.lbfgs_progress_t` | The callback function to receive the progress (the number of iterations, the current value of the objective function) of the minimization process. This argument can be set to `NULL` if a progress report is unnecessary. |
+| `x` | `@lbfgsfloatval_t` | The array of variables. A client program can set default values for the optimization and receive the optimization result through this array. This array must be allocated by ::lbfgs_malloc function for libLBFGS built with SSE/SSE2 optimization routine enabled. The library built without SSE/SSE2 optimization does not have such a requirement. |
+| `ptr_fx` | `@lbfgsfloatval_t` | The pointer to the variable that receives the final value of the objective function for the variables. This argument can be set to `NULL` if the final value of the objective function is unnecessary. |
+| `proc_evaluate` | `lbfgs_evaluate_t` | The callback function to provide function and gradient evaluations given a current values of variables. A client program must implement a callback function compatible with \ref lbfgs_evaluate_t and pass the pointer to the callback function. |
+| `proc_progress` | `lbfgs_progress_t` | The callback function to receive the progress (the number of iterations, the current value of the objective function) of the minimization process. This argument can be set to `NULL` if a progress report is unnecessary. |
 | `instance` | `@` | A user data for the client program. The callback functions will receive the value of this argument. |
-| `param` | `@c.lbfgs_parameter_t` | The pointer to a structure representing parameters for L-BFGS optimization. A client program can set this parameter to `NULL` to use the default parameters. Call lbfgs_parameter_init() function to fill a structure with the default values. |
+| `param` | `@lbfgs_parameter_t` | The pointer to a structure representing parameters for L-BFGS optimization. A client program can set this parameter to `NULL` to use the default parameters. Call lbfgs_parameter_init() function to fill a structure with the default values. |
+
+**LMX result type:** `int`.
 
 ```c
 int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )
@@ -31,7 +33,7 @@ Start a L-BFGS optimization.
 minimization process terminates without an error. A
 non-zero value indicates an error.
 
-**Call shape [`lbfgs`](../math.lm2#L35019):**
+**Call shape [`lbfgs`](../math.lm2#L37755):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate input_proc_progress input_instance input_param)
@@ -49,7 +51,7 @@ Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `@c.lbfgsfloatval_t` | The array of variables allocated by ::lbfgs_malloc function. |
+| `x` | `@lbfgsfloatval_t` | The array of variables allocated by ::lbfgs_malloc function. |
 
 ```c
 void lbfgs_free ( lbfgsfloatval_t * x )
@@ -59,7 +61,7 @@ Free an array of variables.
 
 **Native result:** `void`.
 
-**Call shape [`lbfgs_free`](../math.lm2#L35039):**
+**Call shape [`lbfgs_free`](../math.lm2#L37775):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_free(input_x)
@@ -79,6 +81,8 @@ Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 |---|---|---|
 | `n` | `int` | The number of variables. |
 
+**LMX result type:** `@lbfgsfloatval_t`.
+
 ```c
 lbfgsfloatval_t * lbfgs_malloc ( int n )
 ```
@@ -93,7 +97,7 @@ optimization.
 
 **Native result:** `lbfgsfloatval_t *`.
 
-**Call shape [`lbfgs_malloc`](../math.lm2#L34982):**
+**Call shape [`lbfgs_malloc`](../math.lm2#L37678):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_malloc(input_n)
@@ -111,7 +115,7 @@ Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `param` | `@c.lbfgs_parameter_t` | The pointer to the parameter structure. |
+| `param` | `@lbfgs_parameter_t` | The pointer to the parameter structure. |
 
 ```c
 void lbfgs_parameter_init ( lbfgs_parameter_t * param )
@@ -124,7 +128,7 @@ and overwrite parameter values if necessary.
 
 **Native result:** `void`.
 
-**Call shape [`lbfgs_parameter_init`](../math.lm2#L35029):**
+**Call shape [`lbfgs_parameter_init`](../math.lm2#L37765):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
@@ -144,6 +148,8 @@ Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 |---|---|---|
 | `err` | `int` | A value returned by lbfgs(). |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * lbfgs_strerror ( int err )
 ```
@@ -152,7 +158,7 @@ Get string description of an lbfgs() return code.
 
 **Native result:** `const char *`.
 
-**Call shape [`lbfgs_strerror`](../math.lm2#L34972):**
+**Call shape [`lbfgs_strerror`](../math.lm2#L37668):**
 
 ```lm2
 math\optimize\liblbfgs\lbfgs_strerror(input_err)

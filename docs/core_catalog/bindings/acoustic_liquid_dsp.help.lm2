@@ -4,6 +4,7 @@ C99Help_acoustic_liquid_dsp:
     []char: component "acoustic:liquid_dsp"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/acoustic_liquid_dsp.lmx"
     []char: methodGuide "help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327"
     Brief:

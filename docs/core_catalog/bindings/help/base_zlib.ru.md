@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.uInt` | — |
+| `adler` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `uInt` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
@@ -23,9 +25,9 @@ ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
 
 Эти function не связаны со сжатием, но все равно экспортируются, поскольку могут быть полезны в приложениях, использующих библиотеку сжатия.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`adler32`](../archive.lm2#L10412):**
+**Форма вызова [`adler32`](../archive.lm2#L12586):**
 
 ```lm2
 archive\zlib\adler32(input_adler input_buf input_len)
@@ -43,17 +45,19 @@ archive\zlib\adler32(input_adler input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine ( uLong , uLong , z_off_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`adler32_combine`](../archive.lm2#L10495):**
+**Форма вызова [`adler32_combine`](../archive.lm2#L12669):**
 
 ```lm2
 archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
@@ -73,17 +77,19 @@ archive\zlib\adler32_combine(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off64_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off64_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_combine64 ( uLong , uLong , z_off64_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`adler32_combine64`](../archive.lm2#L10474):**
+**Форма вызова [`adler32_combine64`](../archive.lm2#L12648):**
 
 ```lm2
 archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
@@ -103,9 +109,11 @@ archive\zlib\adler32_combine64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.z_size_t` | — |
+| `adler` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `z_size_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )
@@ -124,9 +132,9 @@ adler = adler32(adler, buffer, length);
 }
 if (adler != original_adler) error();
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`adler32_z`](../archive.lm2#L10443):**
+**Форма вызова [`adler32_z`](../archive.lm2#L12617):**
 
 ```lm2
 archive\zlib\adler32_z(input_adler input_buf input_len)
@@ -144,10 +152,12 @@ archive\zlib\adler32_z(input_adler input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -155,9 +165,9 @@ ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * s
 
 Следующие служебные function реализованы поверх основных потоко-ориентированных function. Для упрощения интерфейса предполагаются некоторые опции по умолчанию (уровень сжатия и использование memory, стандартные function memory allocation). Исходный код этих служебных function можно изменить, если вам нужны специальные опции. Версии function _z используют для длины type size_t. Обратите внимание, что в Windows long — это bit 32.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress`](../archive.lm2#L10970):**
+**Форма вызова [`compress`](../archive.lm2#L12473):**
 
 ```lm2
 archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -175,11 +185,13 @@ archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )
@@ -189,9 +201,9 @@ ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * 
 
 compress возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_BUF_ERROR, если в output buffer недостаточно места.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress2`](../archive.lm2#L11002):**
+**Форма вызова [`compress2`](../archive.lm2#L12505):**
 
 ```lm2
 archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -209,11 +221,13 @@ archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )
@@ -225,9 +239,9 @@ compress2 возвращает Z_OK в случае успеха, Z_MEM_ERROR, �
 
 Версии function _z принимают argument длины size_t.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress2_z`](../archive.lm2#L11062):**
+**Форма вызова [`compress2_z`](../archive.lm2#L12570):**
 
 ```lm2
 archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -245,7 +259,9 @@ archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `c.uLong` | — |
+| `sourceLen` | `uLong` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
@@ -255,9 +271,9 @@ ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
 
 compress2 возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_BUF_ERROR, если в output buffer недостаточно места, Z_STREAM_ERROR, если parameter уровня недействителен.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`compressBound`](../archive.lm2#L10030):**
+**Форма вызова [`compressBound`](../archive.lm2#L13183):**
 
 ```lm2
 archive\zlib\compressBound(input_sourceLen)
@@ -275,7 +291,9 @@ archive\zlib\compressBound(input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sourceLen` | `c.z_size_t` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**Тип результата LMX:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
@@ -283,9 +301,9 @@ ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 
 ====================================================================== Если memLevel или windowBits для deflateInit() изменен, то эту function необходимо обновить.
 
-**Native result:** `z_size_t`.
+**Нативный результат:** `z_size_t`.
 
-**Форма вызова [`compressBound_z`](../archive.lm2#L10062):**
+**Форма вызова [`compressBound_z`](../archive.lm2#L13295):**
 
 ```lm2
 archive\zlib\compressBound_z(input_sourceLen)
@@ -303,18 +321,20 @@ archive\zlib\compressBound_z(input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT compress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress_z`](../archive.lm2#L11078):**
+**Форма вызова [`compress_z`](../archive.lm2#L12541):**
 
 ```lm2
 archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -334,9 +354,11 @@ archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.uInt` | — |
+| `crc` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `uInt` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
@@ -346,9 +368,9 @@ ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
 
 Объедините две контрольные суммы Adler-32 в одну.  Для двух последовательностей byte seq1 и seq2 длиной len1 и len2 были рассчитаны контрольные суммы Adler-32 для каждой, adler1 и adler2.  adler32_combine() возвращает объединенную контрольную сумму Adler-32 последовательностей seq1 и seq2, требуя только adler1, adler2 и len2.  Обратите внимание, что type z_off_t (например, off_t) представляет собой integer со знаком.  Если len2 отрицательное значение, результат не имеет смысла или полезности.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32`](../archive.lm2#L10426):**
+**Форма вызова [`crc32`](../archive.lm2#L12600):**
 
 ```lm2
 archive\zlib\crc32(input_crc input_buf input_len)
@@ -366,17 +388,19 @@ archive\zlib\crc32(input_crc input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine ( uLong , uLong , z_off_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_combine`](../archive.lm2#L10502):**
+**Форма вызова [`crc32_combine`](../archive.lm2#L12676):**
 
 ```lm2
 archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
@@ -396,17 +420,19 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uLong` | — |
-| `arg2` | `c.uLong` | — |
-| `arg3` | `c.z_off64_t` | — |
+| `arg1` | `uLong` | — |
+| `arg2` | `uLong` | — |
+| `arg3` | `z_off64_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine64 ( uLong , uLong , z_off64_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_combine64`](../archive.lm2#L10481):**
+**Форма вызова [`crc32_combine64`](../archive.lm2#L12655):**
 
 ```lm2
 archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
@@ -426,15 +452,17 @@ archive\zlib\crc32_combine64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_off_t` | — |
+| `arg1` | `z_off_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen ( z_off_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_combine_gen`](../archive.lm2#L10050):**
+**Форма вызова [`crc32_combine_gen`](../archive.lm2#L13273):**
 
 ```lm2
 archive\zlib\crc32_combine_gen(input_arg1)
@@ -454,15 +482,17 @@ archive\zlib\crc32_combine_gen(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_off64_t` | — |
+| `arg1` | `z_off64_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_gen64 ( z_off64_t )
 ```
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_combine_gen64`](../archive.lm2#L10040):**
+**Форма вызова [`crc32_combine_gen64`](../archive.lm2#L13253):**
 
 ```lm2
 archive\zlib\crc32_combine_gen64(input_arg1)
@@ -482,9 +512,11 @@ archive\zlib\crc32_combine_gen64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc1` | `c.uLong` | — |
-| `crc2` | `c.uLong` | — |
-| `op` | `c.uLong` | — |
+| `crc1` | `uLong` | — |
+| `crc2` | `uLong` | — |
+| `op` | `uLong` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
@@ -494,9 +526,9 @@ ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
 
 Возвращает operator, соответствующий длине len2, который будет использоваться с crc32_combine_op(). len2 должно быть неотрицательным, иначе возвращается ноль.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_combine_op`](../archive.lm2#L10017):**
+**Форма вызова [`crc32_combine_op`](../archive.lm2#L13170):**
 
 ```lm2
 archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
@@ -514,9 +546,11 @@ archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.uLong` | — |
-| `buf` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `len` | `c.z_size_t` | — |
+| `crc` | `uLong` | — |
+| `buf` | `@const_Bytef` | — |
+| `len` | `z_size_t` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
@@ -533,9 +567,9 @@ crc = crc32(crc, buffer, length);
 }
 if (crc != original_crc) error();
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`crc32_z`](../archive.lm2#L10460):**
+**Форма вызова [`crc32_z`](../archive.lm2#L12634):**
 
 ```lm2
 archive\zlib\crc32_z(input_crc input_buf input_len)
@@ -553,8 +587,10 @@ archive\zlib\crc32_z(input_crc input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
@@ -570,9 +606,9 @@ ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int уровень);
 deflateInit  возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_STREAM_ERROR, если уровень не является допустимым уровнем сжатия, или Z_VERSION_ERROR, если версия библиотеки zlib (zlib_version) несовместим с версией, принятой вызывающей стороной (ZLIB_VERSION имеет значение null, если нет сообщения об ошибке. deflateInit не выполняет никакого сжатия).
 это будет сделано с помощью deflate().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflate`](../archive.lm2#L10684):**
+**Форма вызова [`deflate`](../archive.lm2#L12803):**
 
 ```lm2
 archive\zlib\deflate(input_strm input_flush)
@@ -590,8 +626,10 @@ archive\zlib\deflate(input_strm input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `sourceLen` | `c.uLong` | — |
+| `strm` | `z_streamp` | — |
+| `sourceLen` | `uLong` | — |
+
+**Тип результата LMX:** `uLong`.
 
 ```c
 ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
@@ -601,9 +639,9 @@ ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
 
 deflateTune() может быть вызван после deflateInit() или deflateInit2() и возвращает Z_OK в случае успеха или Z_STREAM_ERROR в случае недопустимого stream выкачивания.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`deflateBound`](../archive.lm2#L10639):**
+**Форма вызова [`deflateBound`](../archive.lm2#L13081):**
 
 ```lm2
 archive\zlib\deflateBound(input_strm input_sourceLen)
@@ -621,8 +659,10 @@ archive\zlib\deflateBound(input_strm input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `strm` | `z_streamp` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**Тип результата LMX:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
@@ -638,9 +678,9 @@ ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
 
 . Сдвиги используются для аппроксимации делений для ускорения.
 
-**Native result:** `z_size_t`.
+**Нативный результат:** `z_size_t`.
 
-**Форма вызова [`deflateBound_z`](../archive.lm2#L10654):**
+**Форма вызова [`deflateBound_z`](../archive.lm2#L13096):**
 
 ```lm2
 archive\zlib\deflateBound_z(input_strm input_sourceLen)
@@ -658,8 +698,10 @@ archive\zlib\deflateBound_z(input_strm input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.z_streamp` | — |
-| `source` | `c.z_streamp` | — |
+| `dest` | `z_streamp` | — |
+| `source` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
@@ -674,9 +716,9 @@ deflateGetDictionary возвращает Z_OK в случае успеха ил
 ====================================================================== Скопируйте исходное состояние в состояние назначения.
 Чтобы упростить исходный код, это не поддерживается для 16-bit MSDOS (у которого все равно недостаточно memory для дублирования состояний сжатия).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateCopy`](../archive.lm2#L10110):**
+**Форма вызова [`deflateCopy`](../archive.lm2#L13353):**
 
 ```lm2
 archive\zlib\deflateCopy(input_dest input_source)
@@ -694,7 +736,9 @@ archive\zlib\deflateCopy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
@@ -737,9 +781,9 @@ deflate() может обновить strm->data_type, если сможет п�
 deflate() возвращает Z_OK, если был достигнут некоторый прогресс (обработано больше входных данных или произведено больше выходных данных), Z_STREAM_END, если весь ввод был использован и весь вывод был произведен (только если для parameter сброс установлено значение
 Z_FINISH), Z_STREAM_ERROR , если состояние stream было противоречивым (например, если next_in или next_out было Z_NULL или состояние было случайно переписано приложением), или Z_BUF_ERROR, если прогресс невозможен (например, avail_in или avail_out) был равен нулю).  Обратите внимание, что Z_BUF_ERROR не является фатальным, и deflate() можно вызвать снова с большим количеством входного и большего выходного пространства для продолжения сжатия.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateEnd`](../archive.lm2#L10143):**
+**Форма вызова [`deflateEnd`](../archive.lm2#L13373):**
 
 ```lm2
 archive\zlib\deflateEnd(input_strm)
@@ -757,9 +801,11 @@ archive\zlib\deflateEnd(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `@c.Bytef` | — |
-| `dictLength` | `@c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@Bytef` | — |
+| `dictLength` | `@uInt` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -775,9 +821,9 @@ ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 
 deflateSetDictionary возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если parameter недействителен (например, словарь имеет значение Z_NULL) или состояние stream противоречиво (например, если для этого stream уже была вызвана дефляция или если не на границе блока для необработанного дефляции).  deflateSetDictionary не выполняет никакого сжатия: это будет сделано с помощью deflate().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateGetDictionary`](../archive.lm2#L10879):**
+**Форма вызова [`deflateGetDictionary`](../archive.lm2#L12998):**
 
 ```lm2
 archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -795,22 +841,24 @@ archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `windowBits` | `int` | — |
 | `memLevel` | `int` | — |
 | `strategy` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateInit2_ ( z_streamp strm , int level , int method , int windowBits , int memLevel , int strategy , const char * version , int stream_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateInit2_`](../archive.lm2#L10861):**
+**Форма вызова [`deflateInit2_`](../archive.lm2#L12960):**
 
 ```lm2
 archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -830,10 +878,12 @@ archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )
@@ -841,9 +891,9 @@ ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * ver
 
 deflateInit и inflateInit — это макросы, позволяющие проверить версию zlib и представление z_stream compiler:
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateInit_`](../archive.lm2#L10737):**
+**Форма вызова [`deflateInit_`](../archive.lm2#L12856):**
 
 ```lm2
 archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -861,9 +911,11 @@ archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `level` | `int` | — |
 | `strategy` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
@@ -873,9 +925,9 @@ ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
 
 deflateReset возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым (например, zalloc или состояние Z_NULL).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateParams`](../archive.lm2#L10815):**
+**Форма вызова [`deflateParams`](../archive.lm2#L12914):**
 
 ```lm2
 archive\zlib\deflateParams(input_strm input_level input_strategy)
@@ -893,9 +945,11 @@ archive\zlib\deflateParams(input_strm input_level input_strategy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `pending` | `@unsigned` | — |
+| `strm` | `z_streamp` | — |
+| `pending` | `@uint` | — |
 | `bits` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )
@@ -905,9 +959,9 @@ deflateBound() возвращает верхнюю границу сжатого
 
 deflateBound_z() — то же самое, но принимает и возвращает длину size_t.  Обратите внимание, что в Windows long — это bit 32.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflatePending`](../archive.lm2#L10922):**
+**Форма вызова [`deflatePending`](../archive.lm2#L13065):**
 
 ```lm2
 archive\zlib\deflatePending(input_strm input_pending input_bits)
@@ -925,9 +979,11 @@ archive\zlib\deflatePending(input_strm input_pending input_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `int` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
@@ -937,9 +993,9 @@ deflateUsed() возвращает в *bit самое последнее кол�
 
 deflateUsed возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflatePrime`](../archive.lm2#L10789):**
+**Форма вызова [`deflatePrime`](../archive.lm2#L12888):**
 
 ```lm2
 archive\zlib\deflatePrime(input_strm input_bits input_value)
@@ -957,7 +1013,9 @@ archive\zlib\deflatePrime(input_strm input_bits input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
@@ -969,9 +1027,9 @@ ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
 
 deflateCopy возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_STREAM_ERROR, если состояние исходного stream было противоречивым (например, zalloc был Z_NULL).  msg остается неизменным как в источнике, так и в пункте назначения.  Если deflateCopy завершается сбоем и dest не Z_NULL, тогда dest->state устанавливается в Z_NULL, а dest в противном случае не изменяется, так что deflateEnd(dest) можно вызывать безопасно, хотя dest не является пригодным для использования stream.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateReset`](../archive.lm2#L10149):**
+**Форма вызова [`deflateReset`](../archive.lm2#L13379):**
 
 ```lm2
 archive\zlib\deflateReset(input_strm)
@@ -989,15 +1047,17 @@ archive\zlib\deflateReset(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateResetKeep ( z_streamp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateResetKeep`](../archive.lm2#L10081):**
+**Форма вызова [`deflateResetKeep`](../archive.lm2#L13315):**
 
 ```lm2
 archive\zlib\deflateResetKeep(input_arg1)
@@ -1017,9 +1077,11 @@ archive\zlib\deflateResetKeep(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `dictLength` | `c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@const_Bytef` | — |
+| `dictLength` | `uInt` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -1050,9 +1112,9 @@ deflateInit2 возвращает Z_OK в случае успеха, Z_MEM_ERROR
 method) или Z_VERSION_ERROR, если версия библиотеки zlib (zlib_version) несовместима с версией, принятой вызывающей стороной (ZLIB_VERSION).  msg имеет значение null, если нет сообщения об ошибке.  deflateInit2 не выполняет никаких действий.
 сжатие: это будет сделано с помощью deflate().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateSetDictionary`](../archive.lm2#L10601):**
+**Форма вызова [`deflateSetDictionary`](../archive.lm2#L13024):**
 
 ```lm2
 archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1070,8 +1132,10 @@ archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `head` | `c.gz_headerp` | — |
+| `strm` | `z_streamp` | — |
+| `head` | `gz_headerp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
@@ -1081,9 +1145,9 @@ deflatePrime() вставляет bit в output stream выкачивания. �
 
 deflatePrime возвращает Z_OK в случае успеха, Z_BUF_ERROR, если во внутреннем buffer недостаточно места для вставки bit, или Z_STREAM_ERROR, если состояние исходного stream было противоречивым.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateSetHeader`](../archive.lm2#L10555):**
+**Форма вызова [`deflateSetHeader`](../archive.lm2#L12743):**
 
 ```lm2
 archive\zlib\deflateSetHeader(input_strm input_head)
@@ -1101,11 +1165,13 @@ archive\zlib\deflateSetHeader(input_strm input_head)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `good_length` | `int` | — |
 | `max_lazy` | `int` | — |
 | `nice_length` | `int` | — |
 | `max_chain` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )
@@ -1121,9 +1187,9 @@ ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_laz
 
 deflateParams . В случае успеха возвращается Z_OK, Z_STREAM_ERROR, если состояние исходного stream было противоречивым или если parameter недействителен, или Z_BUF_ERROR, если не хватало выходного пространства для завершения сжатия доступных входных данных перед изменением стратегии или подхода.  Обратите внимание, что в случае Z_BUF_ERROR parameter не изменяются.  return value Z_BUF_ERROR не является фатальным, и в этом случае deflateParams() можно повторить с большим количеством выходного пространства.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateTune`](../archive.lm2#L10837):**
+**Форма вызова [`deflateTune`](../archive.lm2#L12936):**
 
 ```lm2
 archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -1141,8 +1207,10 @@ archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
@@ -1152,9 +1220,9 @@ deflatePending() возвращает количество byte и bit выво�
 
 deflatePending возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым.  Если int — это bit 16, а memLevel — это 9, то количество ожидающих byte может не поместиться в unsigned число. В этом случае возвращается Z_BUF_ERROR, а *pending устанавливается в максимальное значение без знака.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateUsed`](../archive.lm2#L10905):**
+**Форма вызова [`deflateUsed`](../archive.lm2#L13048):**
 
 ```lm2
 archive\zlib\deflateUsed(input_strm input_bits)
@@ -1172,15 +1240,17 @@ archive\zlib\deflateUsed(input_strm input_bits)
 
 Без аргументов.
 
+**Тип результата LMX:** `@const_z_crc_t_FAR`.
+
 ```c
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 ```
 
 ===================================================================== Эта function может использоваться ассемблерными версиями crc32() и для принудительной генерации таблиц CRC в многопоточном приложении.
 
-**Native result:** `const z_crc_t FAR *`.
+**Нативный результат:** `const z_crc_t FAR *`.
 
-**Форма вызова [`get_crc_table`](../archive.lm2#L11106):**
+**Форма вызова [`get_crc_table`](../archive.lm2#L13116):**
 
 ```lm2
 archive\zlib\get_crc_table()
@@ -1198,8 +1268,10 @@ archive\zlib\get_crc_table()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `size` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `size` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
@@ -1213,9 +1285,9 @@ gzdopen возвращает NULL, если для выделения состо
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzbuffer`](../archive.lm2#L10383):**
+**Форма вызова [`gzbuffer`](../archive.lm2#L12342):**
 
 ```lm2
 archive\zlib\gzbuffer(input_file input_size)
@@ -1233,7 +1305,7 @@ archive\zlib\gzbuffer(input_file input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 
 ```c
 ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
@@ -1247,9 +1319,9 @@ gzerror() следует использовать для различения о
 
 -- см. zlib.h --
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gzclearerr`](../archive.lm2#L9980):**
+**Форма вызова [`gzclearerr`](../archive.lm2#L12171):**
 
 ```lm2
 archive\zlib\gzclearerr(input_file)
@@ -1267,7 +1339,9 @@ archive\zlib\gzclearerr(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose ( gzFile file )
@@ -1285,9 +1359,9 @@ gzdirect() не требуется при записи.  Прозрачная з
 gzclose() находится в отдельном файле, поэтому он подключается только в том случае, если он используется.
 Таким образом, вместо этого можно использовать другие function gzclose, чтобы избежать связывания ненужных процедур сжатия или распаковки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzclose`](../archive.lm2#L9920):**
+**Форма вызова [`gzclose`](../archive.lm2#L12111):**
 
 ```lm2
 archive\zlib\gzclose(input_file)
@@ -1305,7 +1379,9 @@ archive\zlib\gzclose(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
@@ -1317,9 +1393,9 @@ gzclose вернет Z_STREAM_ERROR, если файл недействител�
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzclose_r`](../archive.lm2#L9928):**
+**Форма вызова [`gzclose_r`](../archive.lm2#L12119):**
 
 ```lm2
 archive\zlib\gzclose_r(input_file)
@@ -1337,7 +1413,9 @@ archive\zlib\gzclose_r(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
@@ -1345,9 +1423,9 @@ ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzclose_w`](../archive.lm2#L9934):**
+**Форма вызова [`gzclose_w`](../archive.lm2#L12125):**
 
 ```lm2
 archive\zlib\gzclose_w(input_file)
@@ -1365,7 +1443,9 @@ archive\zlib\gzclose_w(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzdirect ( gzFile file )
@@ -1377,9 +1457,9 @@ ZEXTERN int ZEXPORT gzdirect ( gzFile file )
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzdirect`](../archive.lm2#L9943):**
+**Форма вызова [`gzdirect`](../archive.lm2#L12134):**
 
 ```lm2
 archive\zlib\gzdirect(input_file)
@@ -1398,7 +1478,9 @@ archive\zlib\gzdirect(input_file)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fd` | `int` | — |
-| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `mode` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
@@ -1420,9 +1502,9 @@ errno можно проверить, чтобы определить, была �
 
 -- см. zlib.h --
 
-**Native result:** `gzFile`.
+**Нативный результат:** `gzFile`.
 
-**Форма вызова [`gzdopen`](../archive.lm2#L10950):**
+**Форма вызова [`gzdopen`](../archive.lm2#L12419):**
 
 ```lm2
 archive\zlib\gzdopen(input_fd input_mode)
@@ -1440,7 +1522,9 @@ archive\zlib\gzdopen(input_fd input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzeof ( gzFile file )
@@ -1452,9 +1536,9 @@ ZEXTERN z_off_t ZEXPORT gzoffset (файл gzFile);
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzeof`](../archive.lm2#L9949):**
+**Форма вызова [`gzeof`](../archive.lm2#L12140):**
 
 ```lm2
 archive\zlib\gzeof(input_file)
@@ -1472,8 +1556,10 @@ archive\zlib\gzeof(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `errnum` | `@int` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
@@ -1483,9 +1569,9 @@ ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
 
 -- см. zlib.h --
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`gzerror`](../archive.lm2#L10367):**
+**Форма вызова [`gzerror`](../archive.lm2#L12326):**
 
 ```lm2
 archive\zlib\gzerror(input_file input_errnum)
@@ -1503,8 +1589,10 @@ archive\zlib\gzerror(input_file input_errnum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
@@ -1517,9 +1605,9 @@ gzungetc(-1, file) заставит выполнить любой ожидающ
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzflush`](../archive.lm2#L10318):**
+**Форма вызова [`gzflush`](../archive.lm2#L12277):**
 
 ```lm2
 archive\zlib\gzflush(input_file input_flush)
@@ -1537,10 +1625,12 @@ archive\zlib\gzflush(input_file input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.voidp` | — |
-| `size` | `c.z_size_t` | — |
-| `nitems` | `c.z_size_t` | — |
-| `file` | `c.gzFile` | — |
+| `buf` | `voidp` | — |
+| `size` | `z_size_t` | — |
+| `nitems` | `z_size_t` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1560,9 +1650,9 @@ gzread возвращает количество фактически прочи
 
 -- см. zlib.h --
 
-**Native result:** `z_size_t`.
+**Нативный результат:** `z_size_t`.
 
-**Форма вызова [`gzfread`](../archive.lm2#L10520):**
+**Форма вызова [`gzfread`](../archive.lm2#L12694):**
 
 ```lm2
 archive\zlib\gzfread(input_buf input_size input_nitems input_file)
@@ -1580,10 +1670,12 @@ archive\zlib\gzfread(input_buf input_size input_nitems input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.voidpc` | — |
-| `size` | `c.z_size_t` | — |
-| `nitems` | `c.z_size_t` | — |
-| `file` | `c.gzFile` | — |
+| `buf` | `voidpc` | — |
+| `size` | `z_size_t` | — |
+| `nitems` | `z_size_t` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `z_size_t`.
 
 ```c
 ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )
@@ -1595,9 +1687,9 @@ ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems
 
 -- см. zlib.h --
 
-**Native result:** `z_size_t`.
+**Нативный результат:** `z_size_t`.
 
-**Форма вызова [`gzfwrite`](../archive.lm2#L10539):**
+**Форма вызова [`gzfwrite`](../archive.lm2#L12713):**
 
 ```lm2
 archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
@@ -1615,7 +1707,9 @@ archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzgetc ( gzFile file )
@@ -1625,9 +1719,9 @@ ZEXTERN int ZEXPORT gzgetc ( gzFile file )
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzgetc`](../archive.lm2#L9956):**
+**Форма вызова [`gzgetc`](../archive.lm2#L12147):**
 
 ```lm2
 archive\zlib\gzgetc(input_file)
@@ -1645,7 +1739,9 @@ archive\zlib\gzgetc(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
@@ -1653,9 +1749,9 @@ ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
 
 обратная совместимость
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzgetc_`](../archive.lm2#L9962):**
+**Форма вызова [`gzgetc_`](../archive.lm2#L12153):**
 
 ```lm2
 archive\zlib\gzgetc_(input_file)
@@ -1673,9 +1769,11 @@ archive\zlib\gzgetc_(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `buf` | `@char` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
@@ -1690,9 +1788,9 @@ gzputs возвращает количество записанных симво
 
 -- см. zlib.h --
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gzgets`](../archive.lm2#L10351):**
+**Форма вызова [`gzgets`](../archive.lm2#L12310):**
 
 ```lm2
 archive\zlib\gzgets(input_file input_buf input_len)
@@ -1710,7 +1808,9 @@ archive\zlib\gzgets(input_file input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**Тип результата LMX:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
@@ -1718,9 +1818,9 @@ ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 
 -- см. zlib.h --
 
-**Native result:** `z_off_t`.
+**Нативный результат:** `z_off_t`.
 
-**Форма вызова [`gzoffset`](../archive.lm2#L9903):**
+**Форма вызова [`gzoffset`](../archive.lm2#L12094):**
 
 ```lm2
 archive\zlib\gzoffset(input_arg1)
@@ -1738,7 +1838,9 @@ archive\zlib\gzoffset(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**Тип результата LMX:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
@@ -1746,9 +1848,9 @@ ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 
 -- см. zlib.h --
 
-**Native result:** `z_off64_t`.
+**Нативный результат:** `z_off64_t`.
 
-**Форма вызова [`gzoffset64`](../archive.lm2#L9887):**
+**Форма вызова [`gzoffset64`](../archive.lm2#L12078):**
 
 ```lm2
 archive\zlib\gzoffset64(input_arg1)
@@ -1766,8 +1868,10 @@ archive\zlib\gzoffset64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
@@ -1775,9 +1879,9 @@ ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 
 -- см. zlib.h --
 
-**Native result:** `gzFile`.
+**Нативный результат:** `gzFile`.
 
-**Форма вызова [`gzopen`](../archive.lm2#L9993):**
+**Форма вызова [`gzopen`](../archive.lm2#L12038):**
 
 ```lm2
 archive\zlib\gzopen(input_arg1 input_arg2)
@@ -1795,8 +1899,10 @@ archive\zlib\gzopen(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `arg2` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
@@ -1806,9 +1912,9 @@ ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
 
 -- см. zlib.h --
 
-**Native result:** `gzFile`.
+**Нативный результат:** `gzFile`.
 
-**Форма вызова [`gzopen64`](../archive.lm2#L10002):**
+**Форма вызова [`gzopen64`](../archive.lm2#L12047):**
 
 ```lm2
 archive\zlib\gzopen64(input_arg1 input_arg2)
@@ -1826,8 +1932,10 @@ archive\zlib\gzopen64(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_base_zlib_readonly_wchar_t_98fd424209` | — |
-| `mode` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `path` | `const_wchar_t_ptr` | — |
+| `mode` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gzFile`.
 
 ```c
 ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
@@ -1835,9 +1943,9 @@ ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 
 -- см. zlib.h --
 
-**Native result:** `gzFile`.
+**Нативный результат:** `gzFile`.
 
-**Форма вызова [`gzopen_w`](../archive.lm2#L10396):**
+**Форма вызова [`gzopen_w`](../archive.lm2#L12215):**
 
 ```lm2
 archive\zlib\gzopen_w(input_path input_mode)
@@ -1855,11 +1963,13 @@ archive\zlib\gzopen_w(input_path input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `file` | `gzFile` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )
@@ -1871,7 +1981,7 @@ gzfwrite() возвращает количество полных записан
 
 При записи одновременно читаемого файла или неблокируемого файла размером != 1 может быть записан частичный элемент без возможности узнать, какая его часть не была записана, что приведет к потере данных.  В этом случае вместо этого используйте size == 1 или gzwrite().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `gzprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1885,8 +1995,10 @@ gzfwrite() возвращает количество полных записан
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `c` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
@@ -1900,9 +2012,9 @@ gzgets можно использовать как для одновременн�
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzputc`](../archive.lm2#L10303):**
+**Форма вызова [`gzputc`](../archive.lm2#L12262):**
 
 ```lm2
 archive\zlib\gzputc(input_file input_c)
@@ -1920,8 +2032,10 @@ archive\zlib\gzputc(input_file input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `s` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `file` | `gzFile` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
@@ -1935,9 +2049,9 @@ ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzputs`](../archive.lm2#L10208):**
+**Форма вызова [`gzputs`](../archive.lm2#L12231):**
 
 ```lm2
 archive\zlib\gzputs(input_file input_s)
@@ -1955,9 +2069,11 @@ archive\zlib\gzputs(input_file input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `buf` | `c.voidp` | — |
-| `len` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `buf` | `voidp` | — |
+| `len` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
@@ -1969,9 +2085,9 @@ gzsetparams возвращает Z_OK в случае успеха, Z_STREAM_ERR
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzread`](../archive.lm2#L10239):**
+**Форма вызова [`gzread`](../archive.lm2#L12358):**
 
 ```lm2
 archive\zlib\gzread(input_file input_buf input_len)
@@ -1989,7 +2105,9 @@ archive\zlib\gzread(input_file input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzrewind ( gzFile file )
@@ -2005,9 +2123,9 @@ gzseek возвращает результирующее местоположе�
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzrewind`](../archive.lm2#L9968):**
+**Форма вызова [`gzrewind`](../archive.lm2#L12159):**
 
 ```lm2
 archive\zlib\gzrewind(input_file)
@@ -2025,9 +2143,11 @@ archive\zlib\gzrewind(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
-| `arg2` | `c.z_off_t` | — |
+| `arg1` | `gzFile` | — |
+| `arg2` | `z_off_t` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
@@ -2035,9 +2155,9 @@ ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 
 -- см. zlib.h --
 
-**Native result:** `z_off_t`.
+**Нативный результат:** `z_off_t`.
 
-**Форма вызова [`gzseek`](../archive.lm2#L10287):**
+**Форма вызова [`gzseek`](../archive.lm2#L12406):**
 
 ```lm2
 archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
@@ -2055,9 +2175,11 @@ archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
-| `arg2` | `c.z_off64_t` | — |
+| `arg1` | `gzFile` | — |
+| `arg2` | `z_off64_t` | — |
 | `arg3` | `int` | — |
+
+**Тип результата LMX:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
@@ -2065,9 +2187,9 @@ ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 
 -- см. zlib.h --
 
-**Native result:** `z_off64_t`.
+**Нативный результат:** `z_off64_t`.
 
-**Форма вызова [`gzseek64`](../archive.lm2#L10272):**
+**Форма вызова [`gzseek64`](../archive.lm2#L12391):**
 
 ```lm2
 archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
@@ -2085,9 +2207,11 @@ archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
 | `level` | `int` | — |
 | `strategy` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
@@ -2101,9 +2225,9 @@ gzbuffer() возвращает 0 в случае успеха или -1 в сл
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzsetparams`](../archive.lm2#L10336):**
+**Форма вызова [`gzsetparams`](../archive.lm2#L12295):**
 
 ```lm2
 archive\zlib\gzsetparams(input_file input_level input_strategy)
@@ -2121,7 +2245,9 @@ archive\zlib\gzsetparams(input_file input_level input_strategy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**Тип результата LMX:** `z_off_t`.
 
 ```c
 ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
@@ -2129,9 +2255,9 @@ ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 
 -- см. zlib.h --
 
-**Native result:** `z_off_t`.
+**Нативный результат:** `z_off_t`.
 
-**Форма вызова [`gztell`](../archive.lm2#L9909):**
+**Форма вызова [`gztell`](../archive.lm2#L12100):**
 
 ```lm2
 archive\zlib\gztell(input_arg1)
@@ -2149,7 +2275,9 @@ archive\zlib\gztell(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.gzFile` | — |
+| `arg1` | `gzFile` | — |
+
+**Тип результата LMX:** `z_off64_t`.
 
 ```c
 ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
@@ -2157,9 +2285,9 @@ ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 
 -- см. zlib.h --
 
-**Native result:** `z_off64_t`.
+**Нативный результат:** `z_off64_t`.
 
-**Форма вызова [`gztell64`](../archive.lm2#L9893):**
+**Форма вызова [`gztell64`](../archive.lm2#L12084):**
 
 ```lm2
 archive\zlib\gztell64(input_arg1)
@@ -2178,7 +2306,9 @@ archive\zlib\gztell64(input_arg1)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `int` | — |
-| `file` | `c.gzFile` | — |
+| `file` | `gzFile` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
@@ -2192,9 +2322,9 @@ gzgetc можно использовать для чтения файла gzip �
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzungetc`](../archive.lm2#L10937):**
+**Форма вызова [`gzungetc`](../archive.lm2#L12434):**
 
 ```lm2
 archive\zlib\gzungetc(input_c input_file)
@@ -2212,9 +2342,11 @@ archive\zlib\gzungetc(input_c input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `format` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
-| `va` | `c.va_list` | — |
+| `file` | `gzFile` | — |
+| `format` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )
@@ -2222,9 +2354,9 @@ ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzvprintf`](../archive.lm2#L10223):**
+**Форма вызова [`gzvprintf`](../archive.lm2#L12246):**
 
 ```lm2
 archive\zlib\gzvprintf(input_file input_format input_va)
@@ -2242,9 +2374,11 @@ archive\zlib\gzvprintf(input_file input_format input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.gzFile` | — |
-| `buf` | `c.voidpc` | — |
-| `len` | `unsigned` | — |
+| `file` | `gzFile` | — |
+| `buf` | `voidpc` | — |
+| `len` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
@@ -2258,9 +2392,9 @@ gzfread() возвращает количество прочитанных по�
 
 -- см. zlib.h --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`gzwrite`](../archive.lm2#L10257):**
+**Форма вызова [`gzwrite`](../archive.lm2#L12376):**
 
 ```lm2
 archive\zlib\gzwrite(input_file input_buf input_len)
@@ -2278,8 +2412,10 @@ archive\zlib\gzwrite(input_file input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )
@@ -2342,7 +2478,7 @@ case STATEx:
 обеспечивает эффект, описанный в zlib.h для Z_FINISH, когда доступен весь input stream.  Таким образом, единственное, что на самом деле делает parameter flush:
 если для flush установлено значение Z_FINISH, функция inflate() не может вернуть Z_OK.  Вместо этого он вернет Z_BUF_ERROR, если он не достиг конца stream.
 
-**Форма вызова [`inflate`](../archive.lm2#L10706):**
+**Форма вызова [`inflate`](../archive.lm2#L12825):**
 
 ```lm2
 archive\zlib\inflate(input_strm input_flush)
@@ -2360,11 +2496,13 @@ archive\zlib\inflate(input_strm input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `in` | `c.in_func` | — |
-| `in_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
-| `out` | `c.out_func` | — |
-| `out_desc` | `c.lmx_base_zlib_void_FAR_99a1b728b1` | — |
+| `strm` | `z_streamp` | — |
+| `in` | `in_func` | — |
+| `in_desc` | `@void_FAR` | — |
+| `out` | `out_func` | — |
+| `out_desc` | `@void_FAR` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )
@@ -2379,9 +2517,9 @@ in() и out() вызываются с parameter descriptor, предоставл
 in() должен возвращать ноль в случае неудачи.  out() должен возвращать ненулевое значение в случае ошибки.  Если in() или out() завершаются неудачно, inflateBack() возвращает Z_BUF_ERROR.  strm->next_in можно проверить на наличие Z_NULL, чтобы увидеть, был ли именно in() или out() причиной ошибки.  В противном случае inflateBack() возвращает Z_STREAM_END в случае успеха, Z_DATA_ERROR в случае ошибки format дефлирования или Z_MEM_ERROR, если не удалось выделить memory для состояния.
 inflateBack() также может возвращать Z_STREAM_ERROR, если входные parameter неверны, т. е. strm равен Z_NULL или состояние не было инициализировано.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateBack`](../archive.lm2#L10585):**
+**Форма вызова [`inflateBack`](../archive.lm2#L12773):**
 
 ```lm2
 archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -2399,7 +2537,9 @@ archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
@@ -2425,9 +2565,9 @@ out() должен возвращать ноль в случае успеха и
 По возвращении inflateBack() установит strm->next_in и strm->avail_in для возврата любого неиспользуемого ввода, предоставленного последним вызовом in().  return value inflateBack() могут быть Z_STREAM_END в случае успеха, Z_BUF_ERROR, если in() или out() вернули ошибку, Z_DATA_ERROR, если в stream выкачивания произошла ошибка форматирования (в этом случае parameter strm->msg установлен для указания характера ошибки) или Z_STREAM_ERROR, если stream не был правильно инициализирован.
 В случае Z_BUF_ERROR ошибку ввода или вывода можно отличить с помощью strm->next_in, который будет Z_NULL только в том случае, если in() вернул ошибку.  Если strm->next_in не Z_NULL, то Z_BUF_ERROR возник из-за того, что out() вернул ненулевое значение.  (in() всегда будет вызываться перед out(), поэтому strm->next_in гарантированно будет определен, если out() возвращает ненулевое значение.) Обратите внимание, что inflateBack() не может вернуть Z_OK.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateBackEnd`](../archive.lm2#L10158):**
+**Форма вызова [`inflateBackEnd`](../archive.lm2#L13388):**
 
 ```lm2
 archive\zlib\inflateBackEnd(input_strm)
@@ -2445,11 +2585,13 @@ archive\zlib\inflateBackEnd(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
-| `window` | `c.lmx_base_zlib_unsigned_char_FAR_60d0990e2d` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `window` | `@unsigned_char_FAR` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )
@@ -2459,9 +2601,9 @@ strm предоставляет function распределения memory в za
 
 windowBits находится в диапазоне 8..15, , а окно — это предоставляемое пользователем окно и output buffer размером 2**windowBits bytes.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateBackInit_`](../archive.lm2#L10772):**
+**Форма вызова [`inflateBackInit_`](../archive.lm2#L12980):**
 
 ```lm2
 archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -2479,15 +2621,17 @@ archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_ver
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**Тип результата LMX:** `ulong`.
 
 ```c
 ZEXTERN unsigned long ZEXPORT inflateCodesUsed ( z_streamp )
 ```
 
-**Native result:** `unsigned long`.
+**Нативный результат:** `unsigned long`.
 
-**Форма вызова [`inflateCodesUsed`](../archive.lm2#L10072):**
+**Форма вызова [`inflateCodesUsed`](../archive.lm2#L13338):**
 
 ```lm2
 archive\zlib\inflateCodesUsed(input_arg1)
@@ -2507,8 +2651,10 @@ archive\zlib\inflateCodesUsed(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.z_streamp` | — |
-| `source` | `c.z_streamp` | — |
+| `dest` | `z_streamp` | — |
+| `source` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
@@ -2522,9 +2668,9 @@ inflateSync ищет шаблон 00 00 FF FF  в сжатых данных.
 inflateSync возвращает Z_OK, если была найдена возможная точка полного сброса, Z_BUF_ERROR, если больше не было введено никаких входных данных, Z_DATA_ERROR, если точка сброса не найдена, или Z_STREAM_ERROR, если structure stream была противоречивой.
 В случае успеха приложение может сохранить текущее значение total_in, которое указывает, где были найдены действительные сжатые данные.  В случае ошибки приложение может повторно вызывать inflateSync, каждый раз предоставляя больше входных данных до успешного завершения или конца входных данных.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateCopy`](../archive.lm2#L10118):**
+**Форма вызова [`inflateCopy`](../archive.lm2#L13361):**
 
 ```lm2
 archive\zlib\inflateCopy(input_dest input_source)
@@ -2542,7 +2688,9 @@ archive\zlib\inflateCopy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
@@ -2579,9 +2727,9 @@ inflate() может распаковывать и проверять данны
 
 inflate() возвращает Z_OK, если был достигнут некоторый прогресс (обработано больше входных данных или создано больше выходных данных), Z_STREAM_END, если достигнут конец сжатых данных и создан весь несжатый вывод, Z_NEED_DICT, если на этом этапе необходим заранее заданный словарь, Z_DATA_ERROR, если входные данные были повреждены (input stream не соответствует format zlib или неверен) проверить значение, в этом случае strm->msg указывает на string с более конкретной ошибкой), Z_STREAM_ERROR, если structure stream была противоречивой (например, next_in или next_out была Z_NULL, или состояние было случайно переписано приложением), Z_MEM_ERROR, если не хватило memory, Z_BUF_ERROR, если прогресс невозможен или в output buffer недостаточно места при использовании Z_FINISH.  Обратите внимание, что Z_BUF_ERROR не является фатальным, и inflate() можно вызвать снова с большим количеством входного и большего выходного пространства, чтобы продолжить распаковку.  Если возвращается Z_DATA_ERROR, приложение может затем вызвать inflateSync() для поиска хорошего блока сжатия, если необходимо попытаться частично восстановить данные.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateEnd`](../archive.lm2#L10166):**
+**Форма вызова [`inflateEnd`](../archive.lm2#L13396):**
 
 ```lm2
 archive\zlib\inflateEnd(input_strm)
@@ -2599,9 +2747,11 @@ archive\zlib\inflateEnd(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `@c.Bytef` | — |
-| `dictLength` | `@c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@Bytef` | — |
+| `dictLength` | `@uInt` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
@@ -2611,9 +2761,9 @@ ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary ,
 
 inflateSetDictionary возвращает Z_OK в случае успеха, Z_STREAM_ERROR, если parameter недействителен (например, словарь Z_NULL) или состояние stream противоречиво, Z_DATA_ERROR, если данный словарь не соответствует ожидаемому (неверное значение Adler-32).  inflateSetDictionary не выполняет никакой распаковки: это будет сделано последующими вызовами inflate().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateGetDictionary`](../archive.lm2#L10889):**
+**Форма вызова [`inflateGetDictionary`](../archive.lm2#L13008):**
 
 ```lm2
 archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -2631,8 +2781,10 @@ archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `head` | `c.gz_headerp` | — |
+| `strm` | `z_streamp` | — |
+| `head` | `gz_headerp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
@@ -2646,9 +2798,9 @@ inflateMark() используется для обозначения мест в
 
 inflateMark возвращает значение, указанное выше, или -65536, если предоставленное состояние исходного stream было противоречивым.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateGetHeader`](../archive.lm2#L10565):**
+**Форма вызова [`inflateGetHeader`](../archive.lm2#L12753):**
 
 ```lm2
 archive\zlib\inflateGetHeader(input_strm input_head)
@@ -2666,18 +2818,20 @@ archive\zlib\inflateGetHeader(input_strm input_head)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateInit2_ ( z_streamp strm , int windowBits , const char * version , int stream_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateInit2_`](../archive.lm2#L10752):**
+**Форма вызова [`inflateInit2_`](../archive.lm2#L12871):**
 
 ```lm2
 archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -2697,17 +2851,19 @@ archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_strea
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `version` | `c.lmx_base_zlib_readonly_char_6cd031a3b4` | — |
+| `strm` | `z_streamp` | — |
+| `version` | `const_char_ptr` | — |
 | `stream_size` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateInit_ ( z_streamp strm , const char * version , int stream_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateInit_`](../archive.lm2#L10623):**
+**Форма вызова [`inflateInit_`](../archive.lm2#L12727):**
 
 ```lm2
 archive\zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -2727,7 +2883,9 @@ archive\zlib\inflateInit_(input_strm input_version input_stream_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
@@ -2740,9 +2898,9 @@ ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
 inflatePrime возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым или если bit выходят за пределы диапазона.  Если inflate находился в середине обработки заголовка, концевика или длины сохраненного блока, то в битовом buffer может быть только восемь bit.
 В этом случае bit > 8 считаются выходящими за пределы диапазона.  Однако при использовании, как описано выше, в buffer всегда будут доступны bit 16 для вставки.  Как отмечено в документации выше, inflate записывает количество bit в битовом buffer при возврате в data_type. 32 minus, то есть количество bit, доступных для вставки.  inflatePrime не обновляет data_type новым количеством bit в buffer.
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`inflateMark`](../archive.lm2#L10131):**
+**Форма вызова [`inflateMark`](../archive.lm2#L13424):**
 
 ```lm2
 archive\zlib\inflateMark(input_strm)
@@ -2760,9 +2918,11 @@ archive\zlib\inflateMark(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `bits` | `int` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
@@ -2772,9 +2932,9 @@ ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
 
 inflateReset2 возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым (например, zalloc или состояние Z_NULL) или если parameter windowBits недействителен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflatePrime`](../archive.lm2#L10799):**
+**Форма вызова [`inflatePrime`](../archive.lm2#L12898):**
 
 ```lm2
 archive\zlib\inflatePrime(input_strm input_bits input_value)
@@ -2792,7 +2952,9 @@ archive\zlib\inflatePrime(input_strm input_bits input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
@@ -2804,9 +2966,9 @@ ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
 
 inflateCopy возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_STREAM_ERROR, если состояние исходного stream было противоречивым (например, zalloc был Z_NULL).  msg остается неизменным как в источнике, так и в пункте назначения.  Если inflateCopy завершается с ошибкой и dest не Z_NULL, тогда dest->state устанавливается в Z_NULL, а dest в противном случае не изменяется, так что inflateEnd(dest) можно вызывать безопасно, хотя dest не является пригодным для использования stream.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateReset`](../archive.lm2#L10172):**
+**Форма вызова [`inflateReset`](../archive.lm2#L13402):**
 
 ```lm2
 archive\zlib\inflateReset(input_strm)
@@ -2824,8 +2986,10 @@ archive\zlib\inflateReset(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
 | `windowBits` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
@@ -2835,9 +2999,9 @@ ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
 
 inflateReset возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние исходного stream было противоречивым (например, zalloc или состояние Z_NULL).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateReset2`](../archive.lm2#L10720):**
+**Форма вызова [`inflateReset2`](../archive.lm2#L12839):**
 
 ```lm2
 archive\zlib\inflateReset2(input_strm input_windowBits)
@@ -2855,15 +3019,17 @@ archive\zlib\inflateReset2(input_strm input_windowBits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateResetKeep ( z_streamp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateResetKeep`](../archive.lm2#L10086):**
+**Форма вызова [`inflateResetKeep`](../archive.lm2#L13320):**
 
 ```lm2
 archive\zlib\inflateResetKeep(input_arg1)
@@ -2883,9 +3049,11 @@ archive\zlib\inflateResetKeep(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
-| `dictionary` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `dictLength` | `c.uInt` | — |
+| `strm` | `z_streamp` | — |
+| `dictionary` | `@const_Bytef` | — |
+| `dictLength` | `uInt` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
@@ -2907,9 +3075,9 @@ inflate() вернет Z_STREAM_END в конце элемента gzip.  Сос
 
 inflateInit2  возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_VERSION_ERROR, если версия библиотеки zlib несовместима с версией, предполагаемой вызывающим объектом, или Z_STREAM_ERROR, если parameter недействительны, например, null pointer на structure. msg устанавливается в значение null, если нет сообщения об ошибке. inflateInit2 не выполняет никакой распаковки, за исключением возможного чтения заголовка zlib, если он присутствует: фактическая распаковка будет выполняться с помощью функции inflate() (поэтому next_in и avail_in могут быть изменены, но next_out и avail_out не используются и не изменяются.) Текущая реализация inflateInit2() не обрабатывает никакой информации заголовка — она откладывается до вызова inflate().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateSetDictionary`](../archive.lm2#L10609):**
+**Форма вызова [`inflateSetDictionary`](../archive.lm2#L13032):**
 
 ```lm2
 archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -2927,7 +3095,9 @@ archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `strm` | `c.z_streamp` | — |
+| `strm` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
@@ -2937,9 +3107,9 @@ ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
 
 inflateGetDictionary возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние stream противоречиво.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateSync`](../archive.lm2#L10181):**
+**Форма вызова [`inflateSync`](../archive.lm2#L13411):**
 
 ```lm2
 archive\zlib\inflateSync(input_strm)
@@ -2957,7 +3127,9 @@ archive\zlib\inflateSync(input_strm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
@@ -2965,9 +3137,9 @@ ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
 
 Возвращает true, если function inflate в данный момент находится в конце блока, сгенерированного Z_SYNC_FLUSH или Z_FULL_FLUSH. Эта function используется одной реализацией PPP для обеспечения дополнительной проверки безопасности. PPP использует Z_SYNC_FLUSH, но удаляет byte длины результирующего пустого сохраненного блока. При распаковке PPP проверяет, что в конце входного packet inflate ожидает byte этой длины.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateSyncPoint`](../archive.lm2#L10095):**
+**Форма вызова [`inflateSyncPoint`](../archive.lm2#L13329):**
 
 ```lm2
 archive\zlib\inflateSyncPoint(input_arg1)
@@ -2985,16 +3157,18 @@ archive\zlib\inflateSyncPoint(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateUndermine ( z_streamp , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateUndermine`](../archive.lm2#L10666):**
+**Форма вызова [`inflateUndermine`](../archive.lm2#L12785):**
 
 ```lm2
 archive\zlib\inflateUndermine(input_arg1 input_arg2)
@@ -3014,16 +3188,18 @@ archive\zlib\inflateUndermine(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.z_streamp` | — |
+| `arg1` | `z_streamp` | — |
 | `arg2` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT inflateValidate ( z_streamp , int )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateValidate`](../archive.lm2#L10672):**
+**Форма вызова [`inflateValidate`](../archive.lm2#L12791):**
 
 ```lm2
 archive\zlib\inflateValidate(input_arg1 input_arg2)
@@ -3043,10 +3219,12 @@ archive\zlib\inflateValidate(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
@@ -3054,9 +3232,9 @@ ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef *
 
 compressBound() возвращает верхнюю границу сжатого размера после сжатия() или compress2() для byte sourceLen. Он будет использоваться перед вызовом compress() или compress2() для выделения buffer назначения.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress`](../archive.lm2#L10980):**
+**Форма вызова [`uncompress`](../archive.lm2#L12483):**
 
 ```lm2
 archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -3074,10 +3252,12 @@ archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.uLongf` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `@c.uLong` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@uLongf` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `@uLong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )
@@ -3087,9 +3267,9 @@ ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef 
 
 uncompress возвращает Z_OK в случае успеха, Z_MEM_ERROR, если недостаточно memory, Z_BUF_ERROR, если в output buffer недостаточно места, или Z_DATA_ERROR, если входные данные повреждены или неполны.  В случае, когда места недостаточно, uncompress() заполнит output buffer несжатыми данными до этого момента.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress2`](../archive.lm2#L11021):**
+**Форма вызова [`uncompress2`](../archive.lm2#L12453):**
 
 ```lm2
 archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
@@ -3107,10 +3287,12 @@ archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `@c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `@z_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )
@@ -3122,9 +3304,9 @@ uncompress возвращает Z_OK в случае успеха, Z_MEM_ERROR, 
 
 Версии function _z принимают argument длины size_t.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress2_z`](../archive.lm2#L11041):**
+**Форма вызова [`uncompress2_z`](../archive.lm2#L12525):**
 
 ```lm2
 archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -3142,18 +3324,20 @@ archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Bytef` | — |
-| `destLen` | `@c.z_size_t` | — |
-| `source` | `c.lmx_base_zlib_readonly_Bytef_0afed52ea9` | — |
-| `sourceLen` | `c.z_size_t` | — |
+| `dest` | `@Bytef` | — |
+| `destLen` | `@z_size_t` | — |
+| `source` | `@const_Bytef` | — |
+| `sourceLen` | `z_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 ZEXTERN int ZEXPORT uncompress_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress_z`](../archive.lm2#L11086):**
+**Форма вызова [`uncompress_z`](../archive.lm2#L12549):**
 
 ```lm2
 archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -3175,6 +3359,8 @@ archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
 |---|---|---|
 | `arg1` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 ZEXTERN const char * ZEXPORT zError ( int )
 ```
@@ -3183,9 +3369,9 @@ ZEXTERN const char * ZEXPORT zError ( int )
 
 экспортируется, чтобы обеспечить преобразование error code в string для compress() и uncompress().
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`zError`](../archive.lm2#L10192):**
+**Форма вызова [`zError`](../archive.lm2#L12202):**
 
 ```lm2
 archive\zlib\zError(input_arg1)
@@ -3203,6 +3389,8 @@ archive\zlib\zError(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `uLong`.
+
 ```c
 ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 ```
@@ -3211,9 +3399,9 @@ ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 
 inflateBackEnd() возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние stream было противоречивым.
 
-**Native result:** `uLong`.
+**Нативный результат:** `uLong`.
 
-**Форма вызова [`zlibCompileFlags`](../archive.lm2#L11115):**
+**Форма вызова [`zlibCompileFlags`](../archive.lm2#L13125):**
 
 ```lm2
 archive\zlib\zlibCompileFlags()
@@ -3231,15 +3419,17 @@ archive\zlib\zlibCompileFlags()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 ZEXTERN const char * ZEXPORT zlibVersion ( void )
 ```
 
 основные function
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`zlibVersion`](../archive.lm2#L11096):**
+**Форма вызова [`zlibVersion`](../archive.lm2#L13106):**
 
 ```lm2
 archive\zlib\zlibVersion()

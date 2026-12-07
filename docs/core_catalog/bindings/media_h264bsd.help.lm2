@@ -4,6 +4,7 @@ C99Help_media_h264bsd:
     []char: component "media:h264bsd"
     []char: revision "2026-12-06"
     []char: adapterFile "video.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_h264bsd.lmx"
     []char: methodGuide "help/media_h264bsd.md#method-capi_d95083c99fbd0633"
     Brief:
@@ -13,8 +14,8 @@ C99Help_media_h264bsd:
         []char: nativeSymbol "h264bsdCountLeadingZeros"
         []char: cDeclaration "u32 h264bsdCountLeadingZeros ( u32 value , u32 length )"
         []char: nativeResult "u32"
-        []char: resultModel "c.u32"
-        []char: adapterResult "c.u32"
+        []char: resultModel "u32"
+        []char: adapterResult "u32"
         []char: version "42bcb5d753ad86d84903354bf3c68423c28adb7b"
         []char: license "Apache-2.0 AND MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -46,9 +47,9 @@ C99Help_media_h264bsd:
     ---
     Examples:
         usage:
-            c.u32: value
-            c.u32: length
-            return: c.u32
+            video\h264bsd\u32: value
+            video\h264bsd\u32: length
+            return: video\h264bsd\u32
             run:
                 return: video\h264bsdCountLeadingZeros(value length)
     ---
@@ -60,13 +61,13 @@ C99Help_media_h264bsd:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "The right-aligned eight-bit code word 00000001 has seven leading zeros."
         behavior:
-            c.u32: value
-            c.u32: length
+            video\h264bsd\u32: value
+            video\h264bsd\u32: length
             return: int
             check:
-                c.u32: input00_00 value
-                c.u32: input00_01 length
-                c.u32: actual00 C99Help_media_h264bsd\Examples\usage\run(input00_00 input00_01)
+                video\h264bsd\u32: input00_00 value
+                video\h264bsd\u32: input00_01 length
+                video\h264bsd\u32: actual00 C99Help_media_h264bsd\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (7)
                     return: 0
                 return: 1

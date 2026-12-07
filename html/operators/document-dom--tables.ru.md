@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L24451) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
+| LibDOM | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L26473) | Построение и просмотр DOM-объектов со счётчиками ссылок строк и узлов. |
 
 <a id="purpose-tables"></a>
 ## Таблицы
@@ -25,9 +25,9 @@
 | `index`, `caption`, `t_head`, `t_foot`, `rows`, `row_out`, `new_row`, `t_bodies` | Позиция вставляемой/удаляемой строки или ячейки и получаемый узел/коллекция. Caption, t_head и t_foot задают соответствующие секции таблицы. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `bg_color`, `border`, `cell_padding` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710)
+- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32879)
 
-  **Форма вызова [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710):**
+  **Форма вызова [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32879):**
 
   ```lm2
   document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
@@ -39,9 +39,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_92c26a22fb15da4d).
 
-- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698)
+- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32867)
 
-  **Форма вызова [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698):**
+  **Форма вызова [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32867):**
 
   ```lm2
   document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
@@ -53,13 +53,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_37ceaa49e088f954).
 
-- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397)
+- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L33566)
 
   Получить или создать заголовок таблицы
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397):**
+  **Форма вызова [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L33566):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
@@ -71,13 +71,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_187f090cba1fc744).
 
-- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410)
+- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33579)
 
   Получите или создайте ножку стола
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410):**
+  **Форма вызова [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33579):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
@@ -89,13 +89,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cb193551fd4a003f).
 
-- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423)
+- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L33592)
 
   Получить или создать заголовок таблицы
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423):**
+  **Форма вызова [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L33592):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
@@ -107,13 +107,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0f8b6e8b5e9792ac).
 
-- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646)
+- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L36601)
 
   Удалить заголовок таблицы, если он существует.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646):**
+  **Форма вызова [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L36601):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_caption(input_element)
@@ -125,13 +125,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bc91010144783839).
 
-- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202)
+- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33371)
 
   Удалить заголовок таблицы, если он существует.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202):**
+  **Форма вызова [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33371):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
@@ -143,13 +143,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_087ff465031dc21e).
 
-- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653)
+- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L36608)
 
   Удалить таблицу Foot, если она существует.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653):**
+  **Форма вызова [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L36608):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
@@ -161,13 +161,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_980c7403605c795e).
 
-- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660)
+- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L36615)
 
   Удалить заголовок таблицы, если он существует.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660):**
+  **Форма вызова [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L36615):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
@@ -179,9 +179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4e0dc51d82d56e0c).
 
-- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473)
+- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33642)
 
-  **Форма вызова [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473):**
+  **Форма вызова [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33642):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b473a89a2c0656dc).
 
-- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484)
+- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33653)
 
-  **Форма вызова [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484):**
+  **Форма вызова [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33653):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
@@ -207,9 +207,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_fa1a17cafd19030d).
 
-- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495)
+- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L33664)
 
-  **Форма вызова [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495):**
+  **Форма вызова [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L33664):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
@@ -221,11 +221,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_90388615679fec09).
 
-- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436)
+- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L33605)
 
   Получить заголовок Атрибут
 
-  **Форма вызова [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436):**
+  **Форма вызова [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L33605):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
@@ -237,9 +237,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8d1da6617797d345).
 
-- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506)
+- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33675)
 
-  **Форма вызова [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506):**
+  **Форма вызова [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33675):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
@@ -251,9 +251,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9fd8d3487d0075ad).
 
-- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517)
+- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33686)
 
-  **Форма вызова [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517):**
+  **Форма вызова [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33686):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
@@ -265,9 +265,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e271bbf4f3079bac).
 
-- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528)
+- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L33697)
 
-  **Форма вызова [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528):**
+  **Форма вызова [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L33697):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
@@ -279,13 +279,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0bd4003bc448b5b9).
 
-- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370)
+- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33539)
 
   Получить коллекцию строк
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370):**
+  **Форма вызова [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33539):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
@@ -297,9 +297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_35a323ac58e0482d).
 
-- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539)
+- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L33708)
 
-  **Форма вызова [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539):**
+  **Форма вызова [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L33708):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
@@ -311,9 +311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_db010afe0722d046).
 
-- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550)
+- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L33719)
 
-  **Форма вызова [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550):**
+  **Форма вызова [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L33719):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
@@ -325,13 +325,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8a2c8a5712c40c54).
 
-- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383)
+- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L33552)
 
   Получите коллекцию tBodies.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383):**
+  **Форма вызова [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L33552):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
@@ -343,11 +343,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7a372078298c5183).
 
-- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449)
+- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33618)
 
   Получите атрибут t_foot.
 
-  **Форма вызова [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449):**
+  **Форма вызова [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33618):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
@@ -359,11 +359,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3c9bc747b814e911).
 
-- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461)
+- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L33630)
 
   Получите атрибут t_head.
 
-  **Форма вызова [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461):**
+  **Форма вызова [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L33630):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
@@ -375,9 +375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ffcb674566d17226).
 
-- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561)
+- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33730)
 
-  **Форма вызова [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561):**
+  **Форма вызова [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33730):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
@@ -389,13 +389,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_1f627f46348f578d).
 
-- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218)
+- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33387)
 
   Вставьте новую строку в таблицу
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218):**
+  **Форма вызова [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33387):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
@@ -407,9 +407,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_ff26a79e893e6a8b).
 
-- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268)
+- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33437)
 
-  **Форма вызова [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268):**
+  **Форма вызова [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33437):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
@@ -421,9 +421,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_9a401d3645173c02).
 
-- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279)
+- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33448)
 
-  **Форма вызова [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279):**
+  **Форма вызова [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33448):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
@@ -435,9 +435,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f174fe0a00aa70e8).
 
-- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290)
+- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L33459)
 
-  **Форма вызова [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290):**
+  **Форма вызова [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L33459):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
@@ -449,11 +449,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_aa170241b3748787).
 
-- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231)
+- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L33400)
 
   Установите атрибут заголовка
 
-  **Форма вызова [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231):**
+  **Форма вызова [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L33400):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
@@ -465,9 +465,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_3e7f265a2a9f1dc4).
 
-- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301)
+- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33470)
 
-  **Форма вызова [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301):**
+  **Форма вызова [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33470):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
@@ -479,9 +479,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e081becaa0e2ce3b).
 
-- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312)
+- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33481)
 
-  **Форма вызова [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312):**
+  **Форма вызова [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33481):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
@@ -493,9 +493,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e7c9642e4723831b).
 
-- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323)
+- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L33492)
 
-  **Форма вызова [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323):**
+  **Форма вызова [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L33492):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
@@ -507,9 +507,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_34592fcfe5e17ddf).
 
-- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334)
+- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L33503)
 
-  **Форма вызова [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334):**
+  **Форма вызова [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L33503):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
@@ -521,9 +521,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cb8e3b130c8d8b36).
 
-- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345)
+- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L33514)
 
-  **Форма вызова [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345):**
+  **Форма вызова [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L33514):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
@@ -535,11 +535,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8eda634145b9bc91).
 
-- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244)
+- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33413)
 
   Установите атрибут t_foot.
 
-  **Форма вызова [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244):**
+  **Форма вызова [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33413):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
@@ -551,11 +551,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5d850e5c0c7eb62e).
 
-- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256)
+- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L33425)
 
   Установите атрибут t_head.
 
-  **Форма вызова [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256):**
+  **Форма вызова [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L33425):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
@@ -567,9 +567,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_0e37df86724cf993).
 
-- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356)
+- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33525)
 
-  **Форма вызова [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356):**
+  **Форма вызова [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33525):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
@@ -581,13 +581,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_b730a65f92bf55cb).
 
-- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758)
+- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33927)
 
   Удалить строку по заданному index
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758):**
+  **Форма вызова [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33927):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
@@ -599,9 +599,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4e3d4fee4b93ab51).
 
-- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845)
+- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L34014)
 
-  **Форма вызова [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845):**
+  **Форма вызова [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L34014):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
@@ -613,9 +613,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_20d7c17124f43f22).
 
-- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867)
+- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L34036)
 
-  **Форма вызова [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867):**
+  **Форма вызова [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L34036):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
@@ -627,9 +627,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_986b151785d76786).
 
-- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856)
+- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L34025)
 
-  **Форма вызова [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856):**
+  **Форма вызова [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L34025):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
@@ -641,13 +641,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_43d5d72ddba8fd81).
 
-- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833)
+- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34002)
 
   Получить коллекцию строк
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833):**
+  **Форма вызова [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34002):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
@@ -659,9 +659,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_93dd0a21d9ba0bc3).
 
-- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878)
+- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L34047)
 
-  **Форма вызова [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878):**
+  **Форма вызова [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L34047):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
@@ -673,13 +673,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8062387995cf464d).
 
-- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774)
+- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33943)
 
   Вставить строку перед данным index
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774):**
+  **Форма вызова [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33943):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
@@ -691,9 +691,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e43615b82e8308ca).
 
-- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786)
+- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33955)
 
-  **Форма вызова [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786):**
+  **Форма вызова [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33955):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
@@ -705,9 +705,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bfed6a2cdfc1bd76).
 
-- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808)
+- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33977)
 
-  **Форма вызова [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808):**
+  **Форма вызова [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33977):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
@@ -719,9 +719,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_73da1feecc841468).
 
-- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797)
+- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33966)
 
-  **Форма вызова [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797):**
+  **Форма вызова [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33966):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
@@ -733,9 +733,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_97d0256dbb2d8e24).
 
-- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819)
+- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33988)
 
-  **Форма вызова [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819):**
+  **Форма вызова [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33988):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
@@ -755,13 +755,13 @@
 | `index`, `cells`, `cell` | Позиция вставляемой/удаляемой строки или ячейки и получаемый узел/коллекция. Caption, t_head и t_foot задают соответствующие секции таблицы. |
 | `align`, `v_align`, `ch`, `ch_off`, `bg_color` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575)
+- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L33744)
 
   Удалить ячейку по заданному index
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575):**
+  **Форма вызова [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L33744):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
@@ -773,9 +773,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_efa90f303973d442).
 
-- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700)
+- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33869)
 
-  **Форма вызова [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700):**
+  **Форма вызова [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33869):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
@@ -787,9 +787,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2703fab552c3eea1).
 
-- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711)
+- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33880)
 
-  **Форма вызова [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711):**
+  **Форма вызова [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33880):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
@@ -801,13 +801,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7c424fe25c67c51b).
 
-- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688)
+- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L33857)
 
   Получить коллекцию Cells
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688):**
+  **Форма вызова [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L33857):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
@@ -819,9 +819,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_163e0611e5cfed46).
 
-- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733)
+- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33902)
 
-  **Форма вызова [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733):**
+  **Форма вызова [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33902):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
@@ -833,9 +833,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_973a6ba63d42786e).
 
-- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722)
+- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33891)
 
-  **Форма вызова [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722):**
+  **Форма вызова [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33891):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
@@ -847,13 +847,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6d69ec8086a80cf5).
 
-- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661)
+- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L33830)
 
   Получить index строки в логическом порядке
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661):**
+  **Форма вызова [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L33830):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
@@ -865,13 +865,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_50a83641e22ef8f6).
 
-- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674)
+- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L33843)
 
   Получить index строки в ее разделе
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674):**
+  **Форма вызова [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L33843):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
@@ -883,9 +883,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_30c67cd5cb2e7ed8).
 
-- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744)
+- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33913)
 
-  **Форма вызова [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744):**
+  **Форма вызова [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33913):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
@@ -897,13 +897,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_5c15b3d51787e78c).
 
-- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591)
+- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L33760)
 
   Вставить ячейку перед данным index
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591):**
+  **Форма вызова [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L33760):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
@@ -915,9 +915,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cddb5d3527342110).
 
-- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603)
+- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33772)
 
-  **Форма вызова [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603):**
+  **Форма вызова [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33772):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
@@ -929,9 +929,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_39e3b69f1ab564c9).
 
-- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614)
+- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33783)
 
-  **Форма вызова [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614):**
+  **Форма вызова [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33783):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
@@ -943,9 +943,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_23a87d7bcefc3f20).
 
-- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636)
+- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33805)
 
-  **Форма вызова [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636):**
+  **Форма вызова [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33805):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
@@ -957,9 +957,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_6089a2411282165e).
 
-- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625)
+- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33794)
 
-  **Форма вызова [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625):**
+  **Форма вызова [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33794):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
@@ -971,9 +971,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cde6fcf4f5237469).
 
-- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647)
+- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33816)
 
-  **Форма вызова [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647):**
+  **Форма вызова [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33816):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
@@ -992,9 +992,9 @@
 | `table_cell`, `ele` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `height`, `col_span`, `row_span` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940)
+- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L33109)
 
-  **Форма вызова [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940):**
+  **Форма вызова [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L33109):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
@@ -1006,9 +1006,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_a7d350bfe7d4102a).
 
-- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951)
+- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33120)
 
-  **Форма вызова [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951):**
+  **Форма вызова [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33120):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
@@ -1020,9 +1020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_f4cdfb9873347d45).
 
-- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962)
+- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L33131)
 
-  **Форма вызова [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962):**
+  **Форма вызова [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L33131):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
@@ -1034,9 +1034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bfe2b16d7c54f89e).
 
-- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973)
+- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33142)
 
-  **Форма вызова [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973):**
+  **Форма вызова [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33142):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
@@ -1048,13 +1048,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_17590f593e60a8ce).
 
-- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779)
+- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32934)
 
   Получите свойство cell_index.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779):**
+  **Форма вызова [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32934):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
@@ -1066,9 +1066,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_36bb363bc8925b74).
 
-- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995)
+- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33164)
 
-  **Форма вызова [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995):**
+  **Форма вызова [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33164):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
@@ -1080,9 +1080,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7f868f00aa2d40fb).
 
-- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984)
+- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33153)
 
-  **Форма вызова [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984):**
+  **Форма вызова [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33153):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
@@ -1094,13 +1094,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_bfce7067d6a52461).
 
-- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915)
+- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L33070)
 
   Получите свойство col_span.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915):**
+  **Форма вызова [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L33070):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
@@ -1112,9 +1112,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_123dd34c02f75b50).
 
-- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006)
+- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L33175)
 
-  **Форма вызова [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006):**
+  **Форма вызова [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L33175):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
@@ -1126,9 +1126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cde79d56d0761f98).
 
-- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017)
+- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L33186)
 
-  **Форма вызова [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017):**
+  **Форма вызова [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L33186):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
@@ -1140,13 +1140,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_54a6e7774694bb5b).
 
-- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765)
+- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L33097)
 
   Получите свойство no_wrap.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765):**
+  **Форма вызова [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L33097):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
@@ -1158,13 +1158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8f0d2eda9a8362ba).
 
-- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928)
+- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L33083)
 
   Получите свойство row_span.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928):**
+  **Форма вызова [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L33083):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
@@ -1176,9 +1176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2b2ddcda1f3bd3ea).
 
-- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028)
+- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L33197)
 
-  **Форма вызова [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028):**
+  **Форма вызова [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L33197):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
@@ -1190,9 +1190,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_81c0fa5bb5b7616e).
 
-- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039)
+- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33208)
 
-  **Форма вызова [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039):**
+  **Форма вызова [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33208):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
@@ -1204,9 +1204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_951da6b1e9efd2ef).
 
-- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050)
+- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33219)
 
-  **Форма вызова [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050):**
+  **Форма вызова [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33219):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
@@ -1218,9 +1218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_86a09224c66186af).
 
-- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791)
+- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32946)
 
-  **Форма вызова [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791):**
+  **Форма вызова [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32946):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
@@ -1232,9 +1232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_16251a62351470e8).
 
-- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802)
+- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32957)
 
-  **Форма вызова [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802):**
+  **Форма вызова [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32957):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
@@ -1246,9 +1246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_761932a50f00ae73).
 
-- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813)
+- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32968)
 
-  **Форма вызова [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813):**
+  **Форма вызова [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32968):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
@@ -1260,9 +1260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4b363352cd55f243).
 
-- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824)
+- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32979)
 
-  **Форма вызова [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824):**
+  **Форма вызова [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32979):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
@@ -1274,9 +1274,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cd55cbd896cf7ec8).
 
-- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846)
+- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33001)
 
-  **Форма вызова [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846):**
+  **Форма вызова [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33001):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
@@ -1288,9 +1288,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c10295c2f1675b29).
 
-- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835)
+- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32990)
 
-  **Форма вызова [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835):**
+  **Форма вызова [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32990):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
@@ -1302,13 +1302,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_13906546941367b8).
 
-- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738)
+- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32893)
 
   Установите свойство col_span.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738):**
+  **Форма вызова [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32893):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
@@ -1320,9 +1320,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_159b4f81ac0ba10a).
 
-- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857)
+- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L33012)
 
-  **Форма вызова [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857):**
+  **Форма вызова [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L33012):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
@@ -1334,9 +1334,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_370080f7cec285e7).
 
-- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868)
+- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L33023)
 
-  **Форма вызова [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868):**
+  **Форма вызова [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L33023):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
@@ -1348,13 +1348,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_e85be3f2f20ce6e9).
 
-- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724)
+- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32920)
 
   Установите свойство no_wrap.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724):**
+  **Форма вызова [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32920):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
@@ -1366,13 +1366,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cf6e827514eb137c).
 
-- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751)
+- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32906)
 
   Установите свойство row_span.
 
   **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
-  **Форма вызова [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751):**
+  **Форма вызова [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32906):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
@@ -1384,9 +1384,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_be8b498e7419e589).
 
-- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879)
+- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L33034)
 
-  **Форма вызова [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879):**
+  **Форма вызова [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L33034):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
@@ -1398,9 +1398,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_df498e9ac430510c).
 
-- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890)
+- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33045)
 
-  **Форма вызова [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890):**
+  **Форма вызова [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33045):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
@@ -1412,9 +1412,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_8297dd3719a733f4).
 
-- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901)
+- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33056)
 
-  **Форма вызова [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901):**
+  **Форма вызова [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33056):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
@@ -1433,9 +1433,9 @@
 | `table_col` | Документ, узел или специализированный элемент DOM, чьё содержимое/свойство обрабатывается. Объект определяет доступный набор операций. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `span` | Выравнивание, размеры, объединение и оформление ячеек/столбцов. В get/set-парах эти параметры возвращают или задают одноимённое свойство DOM. |
 
-- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144)
+- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33300)
 
-  **Форма вызова [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144):**
+  **Форма вызова [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33300):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
@@ -1447,9 +1447,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_cf086ae0d6395a37).
 
-- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166)
+- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33322)
 
-  **Форма вызова [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166):**
+  **Форма вызова [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33322):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
@@ -1461,9 +1461,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_c188e2f953473ffa).
 
-- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155)
+- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33311)
 
-  **Форма вызова [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155):**
+  **Форма вызова [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33311):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
@@ -1475,11 +1475,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_d1a97c9144dca986).
 
-- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132)
+- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L33288)
 
   Получить свойство ширины
 
-  **Форма вызова [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132):**
+  **Форма вызова [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L33288):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
@@ -1491,9 +1491,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_4be38122f1e9ea17).
 
-- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177)
+- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33333)
 
-  **Форма вызова [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177):**
+  **Форма вызова [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33333):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
@@ -1505,9 +1505,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_34a9e439966816da).
 
-- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188)
+- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33344)
 
-  **Форма вызова [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188):**
+  **Форма вызова [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33344):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
@@ -1519,9 +1519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_08845ddee151fd97).
 
-- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075)
+- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33231)
 
-  **Форма вызова [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075):**
+  **Форма вызова [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33231):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
@@ -1533,9 +1533,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_24f7aa8afa3d9984).
 
-- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097)
+- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33253)
 
-  **Форма вызова [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097):**
+  **Форма вызова [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33253):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
@@ -1547,9 +1547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7138dffad50a6383).
 
-- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086)
+- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33242)
 
-  **Форма вызова [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086):**
+  **Форма вызова [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33242):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
@@ -1561,11 +1561,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_2b1e2d6f4ee2d606).
 
-- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063)
+- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L33357)
 
   Установите свойство ширины
 
-  **Форма вызова [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063):**
+  **Форма вызова [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L33357):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
@@ -1577,9 +1577,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_35be6466d55cf723).
 
-- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108)
+- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33264)
 
-  **Форма вызова [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108):**
+  **Форма вызова [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33264):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
@@ -1591,9 +1591,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.ru.md#method-capi_7ae555027d82ab74).
 
-- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119)
+- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33275)
 
-  **Форма вызова [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119):**
+  **Форма вызова [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33275):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)

@@ -4,6 +4,7 @@ C99Help_graphics_olive:
     []char: component "graphics:olive"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_olive.lmx"
     []char: methodGuide "help/graphics_olive.md#method-capi_72a92ba9e6bc5650"
     Brief:
@@ -13,8 +14,8 @@ C99Help_graphics_olive:
         []char: nativeSymbol "olivec_in_bounds"
         []char: cDeclaration "static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )"
         []char: nativeResult "bool"
-        []char: resultModel "c.bool"
-        []char: adapterResult "c.bool"
+        []char: resultModel "native_bool"
+        []char: adapterResult "native_bool"
         []char: version "e2a3edb585ea"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -48,10 +49,10 @@ C99Help_graphics_olive:
     ---
     Examples:
         usage:
-            c.Olivec_Canvas: oc
+            image\olive\Olivec_Canvas: oc
             int: x
             int: y
-            return: c.bool
+            return: native_bool
             run:
                 return: image\olivec_in_bounds(oc x y)
     ---
@@ -63,15 +64,15 @@ C99Help_graphics_olive:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "The last valid coordinate (1,2) is inside a 2 by 3 canvas."
         behavior:
-            c.Olivec_Canvas: oc
+            image\olive\Olivec_Canvas: oc
             int: x
             int: y
             return: int
             check:
-                c.Olivec_Canvas: input00_00 oc
+                image\olive\Olivec_Canvas: input00_00 oc
                 int: input00_01 x
                 int: input00_02 y
-                c.bool: actual00 C99Help_graphics_olive\Examples\usage\run(input00_00 input00_01 input00_02)
+                native_bool: actual00 C99Help_graphics_olive\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)
                     return: 0
                 return: 1

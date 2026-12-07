@@ -12,9 +12,9 @@ Elliptic-curve operations work with points, scalars and group parameters. Load t
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
-| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Encryption, hashing, key exchange and digital signatures. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Monocypher | [Help](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Encryption, hashing, key exchange and digital signatures. |
 
 <a id="purpose-elliptic-curves"></a>
 ## Elliptic curves
@@ -28,9 +28,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 | `p`, `q`, `r` | Encoded Ristretto255 points are 32 bytes; add/sub reads p/q and writes r, while is_valid_point checks p. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | A scalar is 32 bytes; reduce takes 64 bytes and writes 32. Arithmetic and unary scalar functions use a separate output buffer. |
 
-- [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275)
+- [`crypto\crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L4474)
 
-  **Call shape [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L3275):**
+  **Call shape [`crypto_core_ristretto255_add`](../../docs/core_catalog/bindings/crypto.lm2#L4474):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
@@ -42,9 +42,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_fa09f55e4f29a9af).
 
-- [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655)
+- [`crypto\crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7551)
 
-  **Call shape [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6655):**
+  **Call shape [`crypto_core_ristretto255_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7551):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_bytes()
@@ -56,9 +56,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8d86b97837ee45d8).
 
-- [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776)
+- [`crypto\crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2326)
 
-  **Call shape [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L1776):**
+  **Call shape [`crypto_core_ristretto255_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2326):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
@@ -70,9 +70,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a1428480f3d53039).
 
-- [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665)
+- [`crypto\crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7561)
 
-  **Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6665):**
+  **Call shape [`crypto_core_ristretto255_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7561):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
@@ -84,9 +84,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c4c9d6a27845016e).
 
-- [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814)
+- [`crypto\crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8966)
 
-  **Call shape [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L1814):**
+  **Call shape [`crypto_core_ristretto255_random`](../../docs/core_catalog/bindings/crypto.lm2#L8966):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_random(input_p)
@@ -98,9 +98,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e6aa843818e6bbff).
 
-- [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328)
+- [`crypto\crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4527)
 
-  **Call shape [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3328):**
+  **Call shape [`crypto_core_ristretto255_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L4527):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
@@ -112,9 +112,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8aefb97de31e4e12).
 
-- [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466)
+- [`crypto\crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L4183)
 
-  **Call shape [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3466):**
+  **Call shape [`crypto_core_ristretto255_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L4183):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
@@ -126,9 +126,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_34a1560d42fd138d).
 
-- [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598)
+- [`crypto\crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4315)
 
-  **Call shape [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3598):**
+  **Call shape [`crypto_core_ristretto255_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L4315):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
@@ -140,9 +140,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cb9613ab41f1c34a).
 
-- [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335)
+- [`crypto\crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L4534)
 
-  **Call shape [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3335):**
+  **Call shape [`crypto_core_ristretto255_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L4534):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
@@ -154,9 +154,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_99289ff30783b5cc).
 
-- [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504)
+- [`crypto\crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4221)
 
-  **Call shape [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3504):**
+  **Call shape [`crypto_core_ristretto255_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L4221):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
@@ -168,9 +168,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_6575a66e45724680).
 
-- [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875)
+- [`crypto\crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9033)
 
-  **Call shape [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L1875):**
+  **Call shape [`crypto_core_ristretto255_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L9033):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
@@ -182,11 +182,11 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f18b096d42366ae8).
 
-- [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
+- [`crypto\crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L4333)
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
-  **Call shape [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3616):**
+  **Call shape [`crypto_core_ristretto255_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L4333):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
@@ -198,9 +198,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_9d11dfc02f116f33).
 
-- [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342)
+- [`crypto\crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4541)
 
-  **Call shape [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3342):**
+  **Call shape [`crypto_core_ristretto255_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4541):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
@@ -212,9 +212,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_35d8a7241f35facd).
 
-- [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670)
+- [`crypto\crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7566)
 
-  **Call shape [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6670):**
+  **Call shape [`crypto_core_ristretto255_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7566):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_scalarbytes()
@@ -226,9 +226,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_31dd8ac3e730cb23).
 
-- [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282)
+- [`crypto\crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4481)
 
-  **Call shape [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3282):**
+  **Call shape [`crypto_core_ristretto255_sub`](../../docs/core_catalog/bindings/crypto.lm2#L4481):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
@@ -240,9 +240,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_71473e681d50c944).
 
-- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546)
+- [`crypto\crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4263)
 
-  **Call shape [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3546):**
+  **Call shape [`crypto_core_ristretto255_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4263):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
@@ -254,9 +254,9 @@ Functions operate on encoded points and scalars of the Ristretto255 group.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_a4f00f67c2fa2cc5).
 
-- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660)
+- [`crypto\crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7556)
 
-  **Call shape [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6660):**
+  **Call shape [`crypto_core_ristretto255_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7556):**
 
   ```lm2
   crypto\libsodium\crypto_core_ristretto255_hashbytes()
@@ -283,11 +283,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 | `pt`, `ctx`, `dst`, `src`, `radix`, `len`, `blen` | `pt` is the point to read, write, check or release; `ctx` is restart state. Group copying reads `src` and updates `dst`. `radix` selects the coordinate-string base; `len` bounds TLS input, and `blen` is output capacity, in bytes. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23441)
+- [`crypto\crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27942)
 
   Easy to use key pair generation
 
-  **Call shape [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L23441):**
+  **Call shape [`crypto_elligator_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L27942):**
 
   ```lm2
   crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
@@ -299,9 +299,9 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_cce8dc061933a130).
 
-- [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534)
+- [`crypto\crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L27677)
 
-  **Call shape [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L23534):**
+  **Call shape [`crypto_elligator_map`](../../docs/core_catalog/bindings/crypto.lm2#L27677):**
 
   ```lm2
   crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
@@ -313,9 +313,9 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_df3d146475a350d5).
 
-- [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523)
+- [`crypto\crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L27820)
 
-  **Call shape [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L23523):**
+  **Call shape [`crypto_elligator_rev`](../../docs/core_catalog/bindings/crypto.lm2#L27820):**
 
   ```lm2
   crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
@@ -327,7 +327,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_96bd24b8a048b54f).
 
-- [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13774)
+- [`crypto\mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14166)
 
   Convert an ECC curve identifier from the PSA encoding to Mbed TLS.
 
@@ -337,7 +337,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ECP_DP_NONE if the combination of `curve`
   and `bits` is not supported.
 
-  **Call shape [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13774):**
+  **Call shape [`mbedtls_ecc_group_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L14166):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecc_group_from_psa(input_family input_bits)
@@ -349,7 +349,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2968f8571901bc92).
 
-- [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12939)
+- [`crypto\mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13273)
 
   Convert an ECC curve identifier from the Mbed TLS encoding to PSA.
 
@@ -359,7 +359,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   not supported by the ECP module.
   `0` if the curve is not supported in the PSA API.
 
-  **Call shape [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12939):**
+  **Call shape [`mbedtls_ecc_group_to_psa`](../../docs/core_catalog/bindings/crypto.lm2#L13273):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecc_group_to_psa(input_grpid input_bits)
@@ -371,14 +371,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c8a351199b1867c).
 
-- [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L10786)
+- [`crypto\mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L14788)
 
   Internal; for restartable functions in other modules. Check and update basic ops budget.
 
   **Result:** `0` if doing `ops` basic ops is still allowed,
   #MBEDTLS_ERR_ECP_IN_PROGRESS otherwise.
 
-  **Call shape [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L10786):**
+  **Call shape [`mbedtls_ecp_check_budget`](../../docs/core_catalog/bindings/crypto.lm2#L14788):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
@@ -390,7 +390,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c2c10cc5b99dad7).
 
-- [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10682)
+- [`crypto\mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14731)
 
   This function checks that an `mbedtls_mpi` is a valid private key for this curve.
 
@@ -399,7 +399,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   private key for the given curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10682):**
+  **Call shape [`mbedtls_ecp_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14731):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
@@ -411,7 +411,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d522dfc4c5e89843).
 
-- [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L10869)
+- [`crypto\mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L14874)
 
   This function checks that the keypair objects pub and `prv` have the same group and the same public point, and that the private key in prv is consistent with the public key.
 
@@ -420,7 +420,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
   error code on calculation failure.
 
-  **Call shape [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L10869):**
+  **Call shape [`mbedtls_ecp_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L14874):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_pub_priv(input_pub input_prv input_f_rng input_p_rng)
@@ -432,7 +432,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e63fcabf8a388777).
 
-- [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L10750)
+- [`crypto\mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L14663)
 
   This function checks that a point is a valid public key on this curve.
 
@@ -441,7 +441,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   a valid public key for the given curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L10750):**
+  **Call shape [`mbedtls_ecp_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L14663):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
@@ -453,7 +453,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_385c1d451f7a7063).
 
-- [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16759)
+- [`crypto\mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18701)
 
   This function copies the contents of point `Q` into point `P.`
 
@@ -461,7 +461,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code for other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16759):**
+  **Call shape [`mbedtls_ecp_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18701):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
@@ -473,7 +473,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac5e65aff796b3b1).
 
-- [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L9870)
+- [`crypto\mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L12087)
 
   This function retrieves curve information from an internal group identifier.
 
@@ -500,7 +500,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L9870):**
+  **Call shape [`mbedtls_ecp_curve_info_from_grp_id`](../../docs/core_catalog/bindings/crypto.lm2#L12087):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
@@ -512,14 +512,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d99abb5ae782f855).
 
-- [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9119)
+- [`crypto\mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L10930)
 
   This function retrieves curve information from a human-readable name.
 
   **Result:** The associated curve information on success.
   NULL on failure.
 
-  **Call shape [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L9119):**
+  **Call shape [`mbedtls_ecp_curve_info_from_name`](../../docs/core_catalog/bindings/crypto.lm2#L10930):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
@@ -531,14 +531,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_153584442e40bbfc).
 
-- [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L10060)
+- [`crypto\mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L25559)
 
   This function retrieves curve information from a TLS NamedCurve value.
 
   **Result:** The associated curve information on success.
   NULL on failure.
 
-  **Call shape [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L10060):**
+  **Call shape [`mbedtls_ecp_curve_info_from_tls_id`](../../docs/core_catalog/bindings/crypto.lm2#L25559):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
@@ -550,13 +550,13 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c7dea69156f7471b).
 
-- [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20629)
+- [`crypto\mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L23318)
 
   This function retrieves the information defined in mbedtls_ecp_curve_info() for all supported curves.
 
   **Result:** A statically allocated array. The last entry is 0.
 
-  **Call shape [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L20629):**
+  **Call shape [`mbedtls_ecp_curve_list`](../../docs/core_catalog/bindings/crypto.lm2#L23318):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_list()
@@ -568,7 +568,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55036666b1311c95).
 
-- [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L10936)
+- [`crypto\mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L14896)
 
   This function exports generic key-pair parameters.
 
@@ -598,7 +598,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L10936):**
+  **Call shape [`mbedtls_ecp_export`](../../docs/core_catalog/bindings/crypto.lm2#L14896):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
@@ -610,7 +610,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_37548579c5b2134c).
 
-- [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L12923)
+- [`crypto\mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L13257)
 
   This function generates an ECP key.
 
@@ -618,7 +618,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L12923):**
+  **Call shape [`mbedtls_ecp_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L13257):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_key(input_grp_id input_key input_f_rng input_p_rng)
@@ -630,7 +630,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ac231216d808079a).
 
-- [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16566)
+- [`crypto\mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L18490)
 
   This function generates an ECP keypair.
 
@@ -638,7 +638,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L16566):**
+  **Call shape [`mbedtls_ecp_gen_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L18490):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
@@ -650,7 +650,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e586bb0570a4e82).
 
-- [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L16279)
+- [`crypto\mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L18322)
 
   This function generates a keypair with a configurable base point.
 
@@ -658,7 +658,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L16279):**
+  **Call shape [`mbedtls_ecp_gen_keypair_base`](../../docs/core_catalog/bindings/crypto.lm2#L18322):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
@@ -670,7 +670,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eb58e547a7d25ae9).
 
-- [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10805)
+- [`crypto\mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14807)
 
   This function generates a private key.
 
@@ -678,7 +678,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or `MBEDTLS_MPI_XXX` error code
   on failure.
 
-  **Call shape [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L10805):**
+  **Call shape [`mbedtls_ecp_gen_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L14807):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
@@ -690,11 +690,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_54fa5b2f8a1c3cf8).
 
-- [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9330)
+- [`crypto\mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23988)
 
   Get the type of a curve
 
-  **Call shape [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9330):**
+  **Call shape [`mbedtls_ecp_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L23988):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_get_type(input_grp)
@@ -706,14 +706,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a4237da61dd98f33).
 
-- [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L9342)
+- [`crypto\mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L23978)
 
   This function checks if domain parameter A of the curve is -3.
 
   **Result:** `1` if  A = -3 .
   `0` Otherwise.
 
-  **Call shape [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L9342):**
+  **Call shape [`mbedtls_ecp_group_a_is_minus_3`](../../docs/core_catalog/bindings/crypto.lm2#L23978):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
@@ -725,7 +725,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_311b81a8d51411cf).
 
-- [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16294)
+- [`crypto\mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18297)
 
   This function copies the contents of group `src` into group `dst.`
 
@@ -733,7 +733,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L16294):**
+  **Call shape [`mbedtls_ecp_group_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18297):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
@@ -745,11 +745,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6a267afd41c910b4).
 
-- [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L21215)
+- [`crypto\mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L24760)
 
   This function frees the components of an ECP group.
 
-  **Call shape [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L21215):**
+  **Call shape [`mbedtls_ecp_group_free`](../../docs/core_catalog/bindings/crypto.lm2#L24760):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
@@ -761,11 +761,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9b456eeb8f9d74c).
 
-- [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L21221)
+- [`crypto\mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L24766)
 
   This function initializes an ECP group context without loading any domain parameters.
 
-  **Call shape [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L21221):**
+  **Call shape [`mbedtls_ecp_group_init`](../../docs/core_catalog/bindings/crypto.lm2#L24766):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
@@ -777,7 +777,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_415c3aa9c7c2692f).
 
-- [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L16379)
+- [`crypto\mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L18282)
 
   This function sets up an ECP group context from a standardized set of domain parameters.
 
@@ -786,7 +786,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   correspond to a known group.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L16379):**
+  **Call shape [`mbedtls_ecp_group_load`](../../docs/core_catalog/bindings/crypto.lm2#L18282):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
@@ -798,14 +798,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3f97e209b25d3559).
 
-- [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20640)
+- [`crypto\mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L23329)
 
   This function retrieves the list of internal group identifiers of all supported curves in the order of preference.
 
   **Result:** A statically allocated array,
   terminated with MBEDTLS_ECP_DP_NONE.
 
-  **Call shape [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L20640):**
+  **Call shape [`mbedtls_ecp_grp_id_list`](../../docs/core_catalog/bindings/crypto.lm2#L23329):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
@@ -817,7 +817,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b73a06cfe2548a).
 
-- [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21250)
+- [`crypto\mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24795)
 
   This function checks if a point is the point at infinity.
 
@@ -825,7 +825,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   `0` if the point is non-zero.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21250):**
+  **Call shape [`mbedtls_ecp_is_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24795):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_is_zero(input_pt)
@@ -837,7 +837,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9de9a19508f4f61).
 
-- [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16744)
+- [`crypto\mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L18644)
 
   Calculate the public key from a private key in a key pair.
 
@@ -846,7 +846,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   An `MBEDTLS_ERR_ECP_XXX` or an `MBEDTLS_ERR_MPI_XXX`
   error code on calculation failure.
 
-  **Call shape [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L16744):**
+  **Call shape [`mbedtls_ecp_keypair_calc_public`](../../docs/core_catalog/bindings/crypto.lm2#L18644):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_calc_public(input_key input_f_rng input_p_rng)
@@ -858,11 +858,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6fae71d450cc8bdd).
 
-- [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L21232)
+- [`crypto\mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L24777)
 
   This function frees the components of a key pair.
 
-  **Call shape [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L21232):**
+  **Call shape [`mbedtls_ecp_keypair_free`](../../docs/core_catalog/bindings/crypto.lm2#L24777):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
@@ -874,7 +874,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ebb17a4c941fc86b).
 
-- [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L9355)
+- [`crypto\mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L24001)
 
   Query the group that a key pair belongs to.
 
@@ -903,7 +903,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L9355):**
+  **Call shape [`mbedtls_ecp_keypair_get_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L24001):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_get_group_id(input_key)
@@ -915,11 +915,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_65d78ebfddb67f57).
 
-- [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L21238)
+- [`crypto\mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L24783)
 
   This function initializes a key pair as an invalid one.
 
-  **Call shape [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L21238):**
+  **Call shape [`mbedtls_ecp_keypair_init`](../../docs/core_catalog/bindings/crypto.lm2#L24783):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
@@ -931,7 +931,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_59452823e06fad5b).
 
-- [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16479)
+- [`crypto\mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L18403)
 
   This function performs a scalar multiplication of a point by an integer: `R` = `m` * `P.`
 
@@ -941,7 +941,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L16479):**
+  **Call shape [`mbedtls_ecp_mul`](../../docs/core_catalog/bindings/crypto.lm2#L18403):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
@@ -953,7 +953,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_68954d79a98955b0).
 
-- [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16453)
+- [`crypto\mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18351)
 
   This function performs multiplication of a point by an integer: `R` = `m` * `P` in a restartable way.
 
@@ -965,7 +965,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16453):**
+  **Call shape [`mbedtls_ecp_mul_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18351):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
@@ -977,7 +977,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_aa8bbc0fdb333eec).
 
-- [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L16424)
+- [`crypto\mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L18377)
 
   This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q`
 
@@ -990,7 +990,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   designate a short Weierstrass curve.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L16424):**
+  **Call shape [`mbedtls_ecp_muladd`](../../docs/core_catalog/bindings/crypto.lm2#L18377):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
@@ -1002,7 +1002,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c9782ed728d33098).
 
-- [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16509)
+- [`crypto\mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18433)
 
   This function performs multiplication and addition of two points by integers: `R` = `m` * `P` + `n` * `Q` in a restartable way.
 
@@ -1017,7 +1017,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   operations was reached: see `mbedtls_ecp_set_max_ops`().
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16509):**
+  **Call shape [`mbedtls_ecp_muladd_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L18433):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
@@ -1029,14 +1029,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_928b7f5ff8a5415c).
 
-- [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L9369)
+- [`crypto\mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L24015)
 
   This function compares two points.
 
   **Result:** `0` if the points are equal.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if the points are not equal.
 
-  **Call shape [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L9369):**
+  **Call shape [`mbedtls_ecp_point_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L24015):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
@@ -1048,7 +1048,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6f7c6a793af17ce2).
 
-- [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L21267)
+- [`crypto\mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L24812)
 
   This function frees the components of a point.
 
@@ -1072,7 +1072,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L21267):**
+  **Call shape [`mbedtls_ecp_point_free`](../../docs/core_catalog/bindings/crypto.lm2#L24812):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
@@ -1084,7 +1084,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2946f2d8f35d5a62).
 
-- [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L21273)
+- [`crypto\mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L24818)
 
   This function initializes a point as zero.
 
@@ -1108,7 +1108,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L21273):**
+  **Call shape [`mbedtls_ecp_point_init`](../../docs/core_catalog/bindings/crypto.lm2#L24818):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
@@ -1120,7 +1120,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f888b1fdf3054141).
 
-- [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10826)
+- [`crypto\mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14772)
 
   This function imports a point from unsigned binary data.
 
@@ -1130,7 +1130,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_ECP_FEATURE_UNAVAILABLE if the import for the
   given group is not implemented.
 
-  **Call shape [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10826):**
+  **Call shape [`mbedtls_ecp_point_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14772):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
@@ -1142,14 +1142,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_779325a215395ebd).
 
-- [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16777)
+- [`crypto\mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18686)
 
   This function imports a non-zero point from two ASCII strings.
 
   **Result:** `0` on success.
   An `MBEDTLS_ERR_MPI_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16777):**
+  **Call shape [`mbedtls_ecp_point_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18686):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
@@ -1161,7 +1161,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1163f5ae0dda74bf).
 
-- [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10709)
+- [`crypto\mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14690)
 
   This function exports a point into unsigned binary data.
 
@@ -1172,7 +1172,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   or the export for the given group is not implemented.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L10709):**
+  **Call shape [`mbedtls_ecp_point_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14690):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
@@ -1184,7 +1184,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3d9174f5bcac12ac).
 
-- [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L12882)
+- [`crypto\mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L13216)
 
   This function reads an elliptic curve private key.
 
@@ -1196,7 +1196,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   the group is not implemented.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L12882):**
+  **Call shape [`mbedtls_ecp_read_key`](../../docs/core_catalog/bindings/crypto.lm2#L13216):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
@@ -1208,11 +1208,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_036d0a4581c28da5).
 
-- [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21284)
+- [`crypto\mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L24829)
 
   Free the components of a restart context.
 
-  **Call shape [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L21284):**
+  **Call shape [`mbedtls_ecp_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L24829):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
@@ -1224,11 +1224,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4c9d31a9db018b8e).
 
-- [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21290)
+- [`crypto\mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L24835)
 
   Initialize a restart context.
 
-  **Call shape [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L21290):**
+  **Call shape [`mbedtls_ecp_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L24835):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
@@ -1240,14 +1240,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cea12488874123f4).
 
-- [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20791)
+- [`crypto\mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L23195)
 
   Check if restart is enabled (max_ops != 0)
 
   **Result:** `0` if `max_ops` == 0 (restart disabled)
   `1` otherwise (restart enabled)
 
-  **Call shape [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L20791):**
+  **Call shape [`mbedtls_ecp_restart_is_enabled`](../../docs/core_catalog/bindings/crypto.lm2#L23195):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
@@ -1259,14 +1259,14 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e2939d27bed53d53).
 
-- [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10182)
+- [`crypto\mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11576)
 
   The ECP checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10182):**
+  **Call shape [`mbedtls_ecp_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11576):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
@@ -1278,11 +1278,11 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_09db9424730871e9).
 
-- [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21979)
+- [`crypto\mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25547)
 
   Set the maximum number of basic operations done in a row.
 
-  **Call shape [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21979):**
+  **Call shape [`mbedtls_ecp_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25547):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
@@ -1294,7 +1294,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_53b00dc6b21c7ae9).
 
-- [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12904)
+- [`crypto\mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13238)
 
   Set the public key in a key pair object.
 
@@ -1326,7 +1326,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12904):**
+  **Call shape [`mbedtls_ecp_set_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13238):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
@@ -1338,7 +1338,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b09d0dae692de071).
 
-- [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21258)
+- [`crypto\mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24803)
 
   This function sets a point to the point at infinity.
 
@@ -1346,7 +1346,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   #MBEDTLS_ERR_MPI_ALLOC_FAILED on memory-allocation failure.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L21258):**
+  **Call shape [`mbedtls_ecp_set_zero`](../../docs/core_catalog/bindings/crypto.lm2#L24803):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
@@ -1358,7 +1358,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0a1bcd10ef50f846).
 
-- [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L16364)
+- [`crypto\mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L18196)
 
   This function sets up an ECP group context from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -1368,7 +1368,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   recognized.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L16364):**
+  **Call shape [`mbedtls_ecp_tls_read_group`](../../docs/core_catalog/bindings/crypto.lm2#L18196):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
@@ -1380,7 +1380,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_32f7543033ee379b).
 
-- [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L16398)
+- [`crypto\mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L18267)
 
   This function extracts an elliptic curve group ID from a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -1390,7 +1390,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   recognized.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L16398):**
+  **Call shape [`mbedtls_ecp_tls_read_group_id`](../../docs/core_catalog/bindings/crypto.lm2#L18267):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
@@ -1402,7 +1402,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_80997a041782b4ac).
 
-- [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L10770)
+- [`crypto\mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L14751)
 
   This function imports a point from a TLS ECPoint record.
 
@@ -1411,7 +1411,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   failure.
   #MBEDTLS_ERR_ECP_BAD_INPUT_DATA if input is invalid.
 
-  **Call shape [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L10770):**
+  **Call shape [`mbedtls_ecp_tls_read_point`](../../docs/core_catalog/bindings/crypto.lm2#L14751):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
@@ -1423,7 +1423,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2b183f04ff05328e).
 
-- [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L10846)
+- [`crypto\mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L14827)
 
   This function exports an elliptic curve as a TLS ECParameters record as defined in RFC 4492, Section 5.4.
 
@@ -1432,7 +1432,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   buffer is too small to hold the exported group.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L10846):**
+  **Call shape [`mbedtls_ecp_tls_write_group`](../../docs/core_catalog/bindings/crypto.lm2#L14827):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
@@ -1444,7 +1444,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d10d223c023c8899).
 
-- [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L10734)
+- [`crypto\mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L14715)
 
   This function exports a point as a TLS ECPoint record defined in RFC 4492, Section 5.4.
 
@@ -1454,7 +1454,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   is too small to hold the exported point.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L10734):**
+  **Call shape [`mbedtls_ecp_tls_write_point`](../../docs/core_catalog/bindings/crypto.lm2#L14715):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
@@ -1466,7 +1466,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_292970cac4b0d0d1).
 
-- [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16725)
+- [`crypto\mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L18668)
 
   This function exports an elliptic curve private key.
 
@@ -1476,7 +1476,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   representation is larger than the available space in `buf.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L16725):**
+  **Call shape [`mbedtls_ecp_write_key`](../../docs/core_catalog/bindings/crypto.lm2#L18668):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
@@ -1488,7 +1488,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3564a9b0b6f64d21).
 
-- [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10914)
+- [`crypto\mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14917)
 
   This function exports an elliptic curve private key.
 
@@ -1499,7 +1499,7 @@ Load group parameters, prepare a point or key and use the matching representatio
   set in `key.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10914):**
+  **Call shape [`mbedtls_ecp_write_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14917):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_key_ext(input_key input_olen input_buf input_buflen)
@@ -1511,7 +1511,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_943c031142efc9fc).
 
-- [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10893)
+- [`crypto\mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14851)
 
   This function exports an elliptic curve public key.
 
@@ -1542,7 +1542,7 @@ Load group parameters, prepare a point or key and use the matching representatio
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L10893):**
+  **Call shape [`mbedtls_ecp_write_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L14851):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)

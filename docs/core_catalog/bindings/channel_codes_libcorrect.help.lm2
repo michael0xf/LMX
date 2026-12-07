@@ -4,6 +4,7 @@ C99Help_channel_codes_libcorrect:
     []char: component "channel_codes:libcorrect"
     []char: revision "2026-12-06"
     []char: adapterFile "code.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/channel_codes_libcorrect.lmx"
     []char: methodGuide "help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c"
     Brief:
@@ -36,7 +37,7 @@ C99Help_channel_codes_libcorrect:
     ---
     Examples:
         usage:
-            unsigned: x 7
+            uint: x 7
             return: int
             run:
                 return: code\channel\parity(x)
@@ -51,11 +52,11 @@ C99Help_channel_codes_libcorrect:
         behavior:
             return: int
             check:
-                unsigned: input00_00 7
+                uint: input00_00 7
                 int: actual00 C99Help_channel_codes_libcorrect\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
-                unsigned: input01_00 3
+                uint: input01_00 3
                 int: actual01 C99Help_channel_codes_libcorrect\Examples\usage\run(input01_00)
                 if: actual01 != (0)
                     return: 0

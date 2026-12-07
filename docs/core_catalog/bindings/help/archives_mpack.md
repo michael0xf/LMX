@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `message` | `const_char_ptr` | — |
 
 ```c
 void mpack_assert_fail ( const char * message )
@@ -31,7 +31,7 @@ triggered by bugs in MPack or bugs due to incorrect usage of MPack.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_assert_fail`](../document.lm2#L2535):**
+**Call shape [`mpack_assert_fail`](../document.lm2#L2584):**
 
 ```lm2
 document\binary\mpack\mpack_assert_fail(input_message)
@@ -49,7 +49,7 @@ Source: [mpack-platform.h:891](https://github.com/ludocode/mpack/blob/79d3fcd3e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `message` | `const_char_ptr` | — |
 
 ```c
 void mpack_break_hit ( const char * message )
@@ -63,7 +63,7 @@ mpack-config.h for simplicity.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_break_hit`](../document.lm2#L2542):**
+**Call shape [`mpack_break_hit`](../document.lm2#L2591):**
 
 ```lm2
 document\binary\mpack\mpack_break_hit(input_message)
@@ -81,7 +81,7 @@ Source: [mpack-platform.c:103](https://github.com/ludocode/mpack/blob/79d3fcd3e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -106,7 +106,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_build_array ( struct mpack_writer_t * writer )
@@ -131,7 +131,7 @@ see: mpack_complete_array() to complete this array
 see: mpack_start_array() if you already know the size of the array
 see: mpack_build_map() for implementation details
 
-**Call shape [`mpack_build_array`](../document.lm2#L2653):**
+**Call shape [`mpack_build_array`](../document.lm2#L6844):**
 
 ```lm2
 document\binary\mpack\mpack_build_array(input_writer)
@@ -149,7 +149,7 @@ Source: [mpack-writer.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_build_map ( struct mpack_writer_t * writer )
@@ -194,7 +194,7 @@ until everything is written.
 see: mpack_complete_map() to complete this map
 see: mpack_start_map() if you already know the size of the map
 
-**Call shape [`mpack_build_map`](../document.lm2#L2659):**
+**Call shape [`mpack_build_map`](../document.lm2#L6850):**
 
 ```lm2
 document\binary\mpack\mpack_build_map(input_writer)
@@ -212,7 +212,7 @@ Source: [mpack-writer.h:783](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
@@ -220,7 +220,7 @@ MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_builder_compound_pop`](../document.lm2#L6513):**
+**Call shape [`mpack_builder_compound_pop`](../document.lm2#L6775):**
 
 ```lm2
 document\binary\mpack\mpack_builder_compound_pop(input_writer)
@@ -240,7 +240,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
@@ -248,7 +248,7 @@ MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_builder_compound_push`](../document.lm2#L6518):**
+**Call shape [`mpack_builder_compound_push`](../document.lm2#L6780):**
 
 ```lm2
 document\binary\mpack\mpack_builder_compound_push(input_writer)
@@ -268,7 +268,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_complete_array ( struct mpack_writer_t * writer )
@@ -280,7 +280,7 @@ Completes an array being built.
 
 see: mpack_build_array()
 
-**Call shape [`mpack_complete_array`](../document.lm2#L2665):**
+**Call shape [`mpack_complete_array`](../document.lm2#L6856):**
 
 ```lm2
 document\binary\mpack\mpack_complete_array(input_writer)
@@ -298,7 +298,7 @@ Source: [mpack-writer.h:823](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_complete_map ( struct mpack_writer_t * writer )
@@ -310,7 +310,7 @@ Completes a map being built.
 
 see: mpack_build_map()
 
-**Call shape [`mpack_complete_map`](../document.lm2#L2671):**
+**Call shape [`mpack_complete_map`](../document.lm2#L6862):**
 
 ```lm2
 document\binary\mpack\mpack_complete_map(input_writer)
@@ -328,7 +328,7 @@ Source: [mpack-writer.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_discard ( mpack_reader_t * reader )
@@ -338,7 +338,7 @@ Reads and discards the next object. This will read and discard all contained dat
 
 **Native result:** `void`.
 
-**Call shape [`mpack_discard`](../document.lm2#L6215):**
+**Call shape [`mpack_discard`](../document.lm2#L6477):**
 
 ```lm2
 document\binary\mpack\mpack_discard(input_reader)
@@ -356,7 +356,7 @@ Source: [mpack-reader.h:813](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
@@ -368,7 +368,7 @@ This will track reads to ensure that the correct number of elements are read.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_done_array`](../document.lm2#L6221):**
+**Call shape [`mpack_done_array`](../document.lm2#L6483):**
 
 ```lm2
 document\binary\mpack\mpack_done_array(input_reader)
@@ -386,7 +386,7 @@ Source: [mpack-reader.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
@@ -400,7 +400,7 @@ This will track reads to ensure that the correct number of bytes are read.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_done_bin`](../document.lm2#L6227):**
+**Call shape [`mpack_done_bin`](../document.lm2#L6489):**
 
 ```lm2
 document\binary\mpack\mpack_done_bin(input_reader)
@@ -418,7 +418,7 @@ Source: [mpack-reader.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
@@ -434,7 +434,7 @@ This will track reads to ensure that the correct number of bytes are read.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_done_ext`](../document.lm2#L6233):**
+**Call shape [`mpack_done_ext`](../document.lm2#L6495):**
 
 ```lm2
 document\binary\mpack\mpack_done_ext(input_reader)
@@ -452,7 +452,7 @@ Source: [mpack-reader.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
@@ -466,7 +466,7 @@ This will track reads to ensure that the correct number of elements are read.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_done_map`](../document.lm2#L6239):**
+**Call shape [`mpack_done_map`](../document.lm2#L6501):**
 
 ```lm2
 document\binary\mpack\mpack_done_map(input_reader)
@@ -484,7 +484,7 @@ Source: [mpack-reader.h:765](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
@@ -498,7 +498,7 @@ This will track reads to ensure that the correct number of bytes are read.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_done_str`](../document.lm2#L6245):**
+**Call shape [`mpack_done_str`](../document.lm2#L6507):**
 
 ```lm2
 document\binary\mpack\mpack_done_str(input_reader)
@@ -516,8 +516,8 @@ Source: [mpack-reader.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
@@ -530,7 +530,7 @@ or bytes are read.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_done_type`](../document.lm2#L4130):**
+**Call shape [`mpack_done_type`](../document.lm2#L3887):**
 
 ```lm2
 document\binary\mpack\mpack_done_type(input_reader input_type)
@@ -548,7 +548,9 @@ Source: [mpack-reader.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.mpack_error_t` | — |
+| `error` | `mpack_error_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_error_to_string ( mpack_error_t error )
@@ -558,7 +560,7 @@ Converts an MPack error to a string. This function returns an empty string when 
 
 **Native result:** `const char *`.
 
-**Call shape [`mpack_error_to_string`](../document.lm2#L2682):**
+**Call shape [`mpack_error_to_string`](../document.lm2#L5545):**
 
 ```lm2
 document\binary\mpack\mpack_error_to_string(input_error)
@@ -576,7 +578,9 @@ Source: [mpack-common.h:174](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_array ( mpack_reader_t * reader )
@@ -598,7 +602,7 @@ of a billion elements which would throw your parsing code into an
 infinite loop! You should strongly consider using mpack_expect_array_max()
 with a safe maximum size instead.
 
-**Call shape [`mpack_expect_array`](../document.lm2#L6083):**
+**Call shape [`mpack_expect_array`](../document.lm2#L6411):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array(input_reader)
@@ -616,11 +620,13 @@ Source: [mpack-expect.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `element_size` | `size_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `out_count` | `@c.uint32_t` | — |
-| `allow_nil` | `c.bool` | — |
+| `max_count` | `uint32_t` | — |
+| `out_count` | `@uint32_t` | — |
+| `allow_nil` | `native_bool` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_size , uint32_t max_count , uint32_t * out_count , bool allow_nil )
@@ -628,7 +634,7 @@ void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_
 
 **Native result:** `void *`.
 
-**Call shape [`mpack_expect_array_alloc_impl`](../document.lm2#L4882):**
+**Call shape [`mpack_expect_array_alloc_impl`](../document.lm2#L4366):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
@@ -648,8 +654,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
@@ -665,7 +671,7 @@ not match the given count.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_array_match`](../document.lm2#L4170):**
+**Call shape [`mpack_expect_array_match`](../document.lm2#L4419):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_match(input_reader input_count)
@@ -683,8 +689,10 @@ Source: [mpack-expect.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_array_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -702,7 +710,7 @@ greater than max_count.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_array_max`](../document.lm2#L4204):**
+**Call shape [`mpack_expect_array_max`](../document.lm2#L4453):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
@@ -720,9 +728,11 @@ Source: [mpack-expect.h:789](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+| `count` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_expect_array_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -739,7 +749,7 @@ mpack_error_type if the value is not a nil or array.
 **Result:** `true` if an array was read successfully; `false` if nil was read
 or an error occurred.
 
-**Call shape [`mpack_expect_array_max_or_nil`](../document.lm2#L4297):**
+**Call shape [`mpack_expect_array_max_or_nil`](../document.lm2#L4509):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
@@ -757,8 +767,10 @@ Source: [mpack-expect.h:839](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_expect_array_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -784,7 +796,7 @@ of a billion elements which would throw your parsing code into an
 infinite loop! You should strongly consider using mpack_expect_array_max_or_nil()
 with a safe maximum size instead.
 
-**Call shape [`mpack_expect_array_or_nil`](../document.lm2#L4555):**
+**Call shape [`mpack_expect_array_or_nil`](../document.lm2#L4183):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
@@ -802,9 +814,11 @@ Source: [mpack-expect.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_count` | `c.uint32_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_array_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -822,7 +836,7 @@ not fall within the given range.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_array_range`](../document.lm2#L4258):**
+**Call shape [`mpack_expect_array_range`](../document.lm2#L4534):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
@@ -840,7 +854,9 @@ Source: [mpack-expect.h:775](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_bin ( mpack_reader_t * reader )
@@ -856,7 +872,7 @@ mpack_error_type is raised if the value is not a binary blob.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_bin`](../document.lm2#L6089):**
+**Call shape [`mpack_expect_bin`](../document.lm2#L6417):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin(input_reader)
@@ -874,9 +890,11 @@ Source: [mpack-expect.h:1093](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_t * size )
@@ -886,7 +904,7 @@ Reads a binary blob with the given total maximum size, allocating storage for it
 
 **Native result:** `char *`.
 
-**Call shape [`mpack_expect_bin_alloc`](../document.lm2#L4897):**
+**Call shape [`mpack_expect_bin_alloc`](../document.lm2#L4348):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
@@ -904,9 +922,11 @@ Source: [mpack-expect.h:1161](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size )
@@ -920,7 +940,7 @@ under the "raw" type which became string in 1.1.)
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_expect_bin_buf`](../document.lm2#L4615):**
+**Call shape [`mpack_expect_bin_buf`](../document.lm2#L3968):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
@@ -938,8 +958,10 @@ Source: [mpack-expect.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -956,7 +978,7 @@ length does not match.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_bin_max`](../document.lm2#L4235):**
+**Call shape [`mpack_expect_bin_max`](../document.lm2#L4484):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
@@ -974,8 +996,8 @@ Source: [mpack-expect.h:1104](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t count )
@@ -992,7 +1014,7 @@ does not match.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_bin_size`](../document.lm2#L4177):**
+**Call shape [`mpack_expect_bin_size`](../document.lm2#L4426):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
@@ -1010,9 +1032,9 @@ Source: [mpack-expect.h:1124](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
-| `size` | `c.uint32_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t size )
@@ -1029,7 +1051,7 @@ does not match.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_bin_size_buf`](../document.lm2#L4578):**
+**Call shape [`mpack_expect_bin_size_buf`](../document.lm2#L4090):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
@@ -1047,7 +1069,9 @@ Source: [mpack-expect.h:1149](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_expect_bool ( mpack_reader_t * reader )
@@ -1059,7 +1083,7 @@ Reads a boolean.
 
 note: Integers will raise mpack_error_type; the value must be strictly a boolean.
 
-**Call shape [`mpack_expect_bool`](../document.lm2#L5964):**
+**Call shape [`mpack_expect_bool`](../document.lm2#L6371):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bool(input_reader)
@@ -1077,7 +1101,7 @@ Source: [mpack-expect.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -1092,7 +1116,7 @@ Raises mpack_error_type if the value is not a string or contains a null byte.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_cstr`](../document.lm2#L4628):**
+**Call shape [`mpack_expect_cstr`](../document.lm2#L3981):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
@@ -1110,8 +1134,10 @@ Source: [mpack-expect.h:1010](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -1127,7 +1153,7 @@ mpack_error_type If the value is not a string or contains a null byte.
 
 **Native result:** `char *`.
 
-**Call shape [`mpack_expect_cstr_alloc`](../document.lm2#L4827):**
+**Call shape [`mpack_expect_cstr_alloc`](../document.lm2#L4296):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
@@ -1145,8 +1171,8 @@ Source: [mpack-expect.h:1033](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char * cstr )
@@ -1159,7 +1185,7 @@ unless the map has only a single key!
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_cstr_match`](../document.lm2#L3935):**
+**Call shape [`mpack_expect_cstr_match`](../document.lm2#L3495):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
@@ -1177,7 +1203,9 @@ Source: [mpack-expect.h:1072](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mpack_expect_double ( mpack_reader_t * reader )
@@ -1192,7 +1220,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a very large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_expect_double`](../document.lm2#L6150):**
+**Call shape [`mpack_expect_double`](../document.lm2#L6227):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double(input_reader)
@@ -1210,9 +1238,11 @@ Source: [mpack-expect.h:163](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `double` | — |
 | `max_value` | `double` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , double max_value )
@@ -1227,7 +1257,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a very large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_expect_double_range`](../document.lm2#L4390):**
+**Call shape [`mpack_expect_double_range`](../document.lm2#L3615):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
@@ -1245,7 +1275,9 @@ Source: [mpack-expect.h:475](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mpack_expect_double_strict ( mpack_reader_t * reader )
@@ -1257,7 +1289,7 @@ mpack_error_type if the underlying value is not a float or double.
 
 **Native result:** `double`.
 
-**Call shape [`mpack_expect_double_strict`](../document.lm2#L6157):**
+**Call shape [`mpack_expect_double_strict`](../document.lm2#L6234):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double_strict(input_reader)
@@ -1275,9 +1307,11 @@ Source: [mpack-expect.h:186](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The reader |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | An array of expected strings of length count |
+| `reader` | `@mpack_reader_t` | The reader |
+| `strings` | `const_char_ptr_array_parameter` | An array of expected strings of length count |
 | `count` | `size_t` | The number of strings |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_enum ( mpack_reader_t * reader , const char * strings [ ] , size_t count )
@@ -1314,7 +1348,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum(reader, fruits, COUNT);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`mpack_expect_enum`](../document.lm2#L4015):**
+**Call shape [`mpack_expect_enum`](../document.lm2#L3547):**
 
 ```lm2
 document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
@@ -1332,9 +1366,11 @@ Source: [mpack-expect.h:1349](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The reader |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | An array of expected strings of length count |
+| `reader` | `@mpack_reader_t` | The reader |
+| `strings` | `const_char_ptr_array_parameter` | An array of expected strings of length count |
 | `count` | `size_t` | The number of strings |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_enum_optional ( mpack_reader_t * reader , const char * strings [ ] , size_t count )
@@ -1371,7 +1407,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum_optional(reader, fruits, COUNT);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`mpack_expect_enum_optional`](../document.lm2#L4025):**
+**Call shape [`mpack_expect_enum_optional`](../document.lm2#L3557):**
 
 ```lm2
 document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
@@ -1389,8 +1425,10 @@ Source: [mpack-expect.h:1383](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_ext ( mpack_reader_t * reader , int8_t * type )
@@ -1420,7 +1458,7 @@ warning: Be careful when using reserved types. They may no longer be ext
 types in the future, and previously valid data containing reserved types may
 become invalid in the future.
 
-**Call shape [`mpack_expect_ext`](../document.lm2#L4475):**
+**Call shape [`mpack_expect_ext`](../document.lm2#L4103):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext(input_reader input_type)
@@ -1438,10 +1476,12 @@ Source: [mpack-expect.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_expect_ext_alloc ( mpack_reader_t * reader , int8_t * type , size_t maxsize , size_t * size )
@@ -1469,7 +1509,7 @@ note: This requires `MPACK_EXTENSIONS` and `MPACK_MALLOC`.
 
 see: mpack_expect_ext()
 
-**Call shape [`mpack_expect_ext_alloc`](../document.lm2#L4540):**
+**Call shape [`mpack_expect_ext_alloc`](../document.lm2#L4138):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
@@ -1487,10 +1527,12 @@ Source: [mpack-expect.h:1296](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_ext_buf ( mpack_reader_t * reader , int8_t * type , char * buf , size_t size )
@@ -1518,7 +1560,7 @@ note: This requires `MPACK_EXTENSIONS`.
 
 see: mpack_expect_ext()
 
-**Call shape [`mpack_expect_ext_buf`](../document.lm2#L4522):**
+**Call shape [`mpack_expect_ext_buf`](../document.lm2#L4120):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
@@ -1536,9 +1578,11 @@ Source: [mpack-expect.h:1270](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_ext_max ( mpack_reader_t * reader , int8_t * type , uint32_t maxsize )
@@ -1570,7 +1614,7 @@ become invalid in the future.
 
 see: mpack_expect_ext()
 
-**Call shape [`mpack_expect_ext_max`](../document.lm2#L4505):**
+**Call shape [`mpack_expect_ext_max`](../document.lm2#L4168):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
@@ -1588,9 +1632,9 @@ Source: [mpack-expect.h:1202](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * type , uint32_t count )
@@ -1622,7 +1666,7 @@ become invalid in the future.
 
 see: mpack_expect_ext()
 
-**Call shape [`mpack_expect_ext_size`](../document.lm2#L4490):**
+**Call shape [`mpack_expect_ext_size`](../document.lm2#L4153):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
@@ -1640,7 +1684,7 @@ Source: [mpack-expect.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_false ( mpack_reader_t * reader )
@@ -1650,7 +1694,7 @@ Reads a boolean, raising `mpack_error_type` if its value is not `false.`
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_false`](../document.lm2#L6251):**
+**Call shape [`mpack_expect_false`](../document.lm2#L6513):**
 
 ```lm2
 document\binary\mpack\mpack_expect_false(input_reader)
@@ -1668,7 +1712,9 @@ Source: [mpack-expect.h:592](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float mpack_expect_float ( mpack_reader_t * reader )
@@ -1683,7 +1729,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a double or a large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_expect_float`](../document.lm2#L6168):**
+**Call shape [`mpack_expect_float`](../document.lm2#L6245):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float(input_reader)
@@ -1701,9 +1747,11 @@ Source: [mpack-expect.h:150](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `float` | — |
 | `max_value` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , float max_value )
@@ -1718,7 +1766,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a double or a large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_expect_float_range`](../document.lm2#L4406):**
+**Call shape [`mpack_expect_float_range`](../document.lm2#L3631):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
@@ -1736,7 +1784,9 @@ Source: [mpack-expect.h:461](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float mpack_expect_float_strict ( mpack_reader_t * reader )
@@ -1748,7 +1798,7 @@ mpack_error_type if the underlying value is not a float.
 
 **Native result:** `float`.
 
-**Call shape [`mpack_expect_float_strict`](../document.lm2#L6175):**
+**Call shape [`mpack_expect_float_strict`](../document.lm2#L6252):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float_strict(input_reader)
@@ -1766,7 +1816,9 @@ Source: [mpack-expect.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int16_t`.
 
 ```c
 int16_t mpack_expect_i16 ( mpack_reader_t * reader )
@@ -1781,7 +1833,7 @@ Returns zero if an error occurs.
 
 **Native result:** `int16_t`.
 
-**Call shape [`mpack_expect_i16`](../document.lm2#L5974):**
+**Call shape [`mpack_expect_i16`](../document.lm2#L6272):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16(input_reader)
@@ -1799,8 +1851,10 @@ Source: [mpack-expect.h:119](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int16_t` | — |
+
+**LMX result type:** `int16_t`.
 
 ```c
 MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t max_value )
@@ -1815,7 +1869,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `int16_t`.
 
-**Call shape [`mpack_expect_i16_max`](../document.lm2#L3783):**
+**Call shape [`mpack_expect_i16_max`](../document.lm2#L3657):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
@@ -1833,9 +1887,11 @@ Source: [mpack-expect.h:409](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int16_t` | — |
-| `max_value` | `c.int16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int16_t` | — |
+| `max_value` | `int16_t` | — |
+
+**LMX result type:** `int16_t`.
 
 ```c
 int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , int16_t max_value )
@@ -1850,7 +1906,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `int16_t`.
 
-**Call shape [`mpack_expect_i16_range`](../document.lm2#L3798):**
+**Call shape [`mpack_expect_i16_range`](../document.lm2#L3672):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
@@ -1868,7 +1924,9 @@ Source: [mpack-expect.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t mpack_expect_i32 ( mpack_reader_t * reader )
@@ -1883,7 +1941,7 @@ Returns zero if an error occurs.
 
 **Native result:** `int32_t`.
 
-**Call shape [`mpack_expect_i32`](../document.lm2#L5984):**
+**Call shape [`mpack_expect_i32`](../document.lm2#L6282):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32(input_reader)
@@ -1901,8 +1959,10 @@ Source: [mpack-expect.h:129](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int32_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t max_value )
@@ -1917,7 +1977,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `int32_t`.
 
-**Call shape [`mpack_expect_i32_max`](../document.lm2#L3811):**
+**Call shape [`mpack_expect_i32_max`](../document.lm2#L3685):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
@@ -1935,9 +1995,11 @@ Source: [mpack-expect.h:422](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int32_t` | — |
-| `max_value` | `c.int32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int32_t` | — |
+| `max_value` | `int32_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , int32_t max_value )
@@ -1952,7 +2014,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `int32_t`.
 
-**Call shape [`mpack_expect_i32_range`](../document.lm2#L3826):**
+**Call shape [`mpack_expect_i32_range`](../document.lm2#L3700):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
@@ -1970,7 +2032,9 @@ Source: [mpack-expect.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mpack_expect_i64 ( mpack_reader_t * reader )
@@ -1985,7 +2049,7 @@ Returns zero if an error occurs.
 
 **Native result:** `int64_t`.
 
-**Call shape [`mpack_expect_i64`](../document.lm2#L5994):**
+**Call shape [`mpack_expect_i64`](../document.lm2#L6292):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64(input_reader)
@@ -2003,8 +2067,10 @@ Source: [mpack-expect.h:139](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int64_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t max_value )
@@ -2019,7 +2085,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `int64_t`.
 
-**Call shape [`mpack_expect_i64_max`](../document.lm2#L3839):**
+**Call shape [`mpack_expect_i64_max`](../document.lm2#L3713):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
@@ -2037,9 +2103,11 @@ Source: [mpack-expect.h:435](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int64_t` | — |
-| `max_value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int64_t` | — |
+| `max_value` | `int64_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , int64_t max_value )
@@ -2054,7 +2122,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `int64_t`.
 
-**Call shape [`mpack_expect_i64_range`](../document.lm2#L3865):**
+**Call shape [`mpack_expect_i64_range`](../document.lm2#L3739):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
@@ -2072,7 +2140,9 @@ Source: [mpack-expect.h:370](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 int8_t mpack_expect_i8 ( mpack_reader_t * reader )
@@ -2087,7 +2157,7 @@ Returns zero if an error occurs.
 
 **Native result:** `int8_t`.
 
-**Call shape [`mpack_expect_i8`](../document.lm2#L6010):**
+**Call shape [`mpack_expect_i8`](../document.lm2#L6308):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8(input_reader)
@@ -2105,8 +2175,10 @@ Source: [mpack-expect.h:109](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int8_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_value )
@@ -2121,7 +2193,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `int8_t`.
 
-**Call shape [`mpack_expect_i8_max`](../document.lm2#L3878):**
+**Call shape [`mpack_expect_i8_max`](../document.lm2#L3752):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
@@ -2139,9 +2211,11 @@ Source: [mpack-expect.h:396](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int8_t` | — |
-| `max_value` | `c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int8_t` | — |
+| `max_value` | `int8_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8_t max_value )
@@ -2156,7 +2230,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `int8_t`.
 
-**Call shape [`mpack_expect_i8_range`](../document.lm2#L3893):**
+**Call shape [`mpack_expect_i8_range`](../document.lm2#L3767):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
@@ -2174,7 +2248,9 @@ Source: [mpack-expect.h:340](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
@@ -2189,7 +2265,7 @@ Returns zero if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape [`mpack_expect_int`](../document.lm2#L6185):**
+**Call shape [`mpack_expect_int`](../document.lm2#L6262):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int(input_reader)
@@ -2207,8 +2283,8 @@ Source: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
@@ -2221,7 +2297,7 @@ integer or if it does not exactly match the given value.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_int_match`](../document.lm2#L3850):**
+**Call shape [`mpack_expect_int_match`](../document.lm2#L3724):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -2239,8 +2315,10 @@ Source: [mpack-expect.h:558](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `max_value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value )
@@ -2255,7 +2333,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape [`mpack_expect_int_max`](../document.lm2#L4419):**
+**Call shape [`mpack_expect_int_max`](../document.lm2#L3644):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -2273,9 +2351,11 @@ Source: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `int` | — |
 | `max_value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_value , int max_value )
@@ -2290,7 +2370,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `int`.
 
-**Call shape [`mpack_expect_int_range`](../document.lm2#L4434):**
+**Call shape [`mpack_expect_int_range`](../document.lm2#L3782):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -2308,10 +2388,12 @@ Source: [mpack-expect.h:380](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The reader |
-| `keys` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | An array of expected string keys of length count |
-| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | An array of bool flags of length count |
+| `reader` | `@mpack_reader_t` | The reader |
+| `keys` | `const_char_ptr_array_parameter` | An array of expected string keys of length count |
+| `found` | `native_bool_array_parameter` | An array of bool flags of length count |
 | `count` | `size_t` | The number of values in the keys and found arrays |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] , bool found [ ] , size_t count )
@@ -2338,7 +2420,7 @@ The maximum key length is the size of the buffer (keys are read in-place.)
 
 see: `docs`/expect.md
 
-**Call shape [`mpack_expect_key_cstr`](../document.lm2#L3999):**
+**Call shape [`mpack_expect_key_cstr`](../document.lm2#L3531):**
 
 ```lm2
 document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -2356,9 +2438,11 @@ Source: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The reader |
-| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | An array of bool flags of length count |
+| `reader` | `@mpack_reader_t` | The reader |
+| `found` | `native_bool_array_parameter` | An array of bool flags of length count |
 | `count` | `size_t` | The number of values in the found array, and one more than the maximum allowed key |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t count )
@@ -2384,7 +2468,7 @@ otherwise you must call mpack_discard() to discard its content.
 
 see: `docs`/expect.md
 
-**Call shape [`mpack_expect_key_uint`](../document.lm2#L3909):**
+**Call shape [`mpack_expect_key_uint`](../document.lm2#L3903):**
 
 ```lm2
 document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -2402,7 +2486,9 @@ Source: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_map ( mpack_reader_t * reader )
@@ -2433,7 +2519,7 @@ of a billion elements which would throw your parsing code into an
 infinite loop! You should strongly consider using mpack_expect_map_max()
 with a safe maximum size instead.
 
-**Call shape [`mpack_expect_map`](../document.lm2#L6095):**
+**Call shape [`mpack_expect_map`](../document.lm2#L6423):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map(input_reader)
@@ -2451,8 +2537,8 @@ Source: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
@@ -2473,7 +2559,7 @@ note: Maps in JSON are unordered, so it is recommended not to expect
 a specific ordering for your map values in case your data is converted
 to/from JSON.
 
-**Call shape [`mpack_expect_map_match`](../document.lm2#L4184):**
+**Call shape [`mpack_expect_map_match`](../document.lm2#L4433):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -2491,8 +2577,10 @@ Source: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -2515,7 +2603,7 @@ to/from JSON.
 
 Zero is returned if an error occurs.
 
-**Call shape [`mpack_expect_map_max`](../document.lm2#L4211):**
+**Call shape [`mpack_expect_map_max`](../document.lm2#L4460):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -2533,9 +2621,11 @@ Source: [mpack-expect.h:674](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+| `count` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_expect_map_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -2557,7 +2647,7 @@ a specific ordering for your map values in case your data is converted
 to/from JSON. Consider using mpack_expect_key_cstr() or mpack_expect_key_uint()
 to switch on the key; see `docs`/expect.md for examples.
 
-**Call shape [`mpack_expect_map_max_or_nil`](../document.lm2#L4307):**
+**Call shape [`mpack_expect_map_max_or_nil`](../document.lm2#L4519):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -2575,8 +2665,10 @@ Source: [mpack-expect.h:738](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `@uint32_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_expect_map_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -2606,7 +2698,7 @@ of a billion elements which would throw your parsing code into an
 infinite loop! You should strongly consider using mpack_expect_map_max_or_nil()
 with a safe maximum size instead.
 
-**Call shape [`mpack_expect_map_or_nil`](../document.lm2#L4564):**
+**Call shape [`mpack_expect_map_or_nil`](../document.lm2#L4192):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -2624,9 +2716,11 @@ Source: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_count` | `c.uint32_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -2649,7 +2743,7 @@ to/from JSON.
 
 min_count is returned if an error occurs.
 
-**Call shape [`mpack_expect_map_range`](../document.lm2#L4266):**
+**Call shape [`mpack_expect_map_range`](../document.lm2#L4542):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -2667,7 +2761,7 @@ Source: [mpack-expect.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_nil ( mpack_reader_t * reader )
@@ -2679,7 +2773,7 @@ Other Basic Types
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_nil`](../document.lm2#L6257):**
+**Call shape [`mpack_expect_nil`](../document.lm2#L6519):**
 
 ```lm2
 document\binary\mpack\mpack_expect_nil(input_reader)
@@ -2697,7 +2791,9 @@ Source: [mpack-expect.c:320](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
@@ -2709,7 +2805,7 @@ mpack_error_type if the underlying value is not a double.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_expect_raw_double`](../document.lm2#L6123):**
+**Call shape [`mpack_expect_raw_double`](../document.lm2#L6451):**
 
 ```lm2
 document\binary\mpack\mpack_expect_raw_double(input_reader)
@@ -2727,7 +2823,9 @@ Source: [mpack-expect.h:206](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
@@ -2739,7 +2837,7 @@ mpack_error_type if the underlying value is not a float.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_raw_float`](../document.lm2#L6101):**
+**Call shape [`mpack_expect_raw_float`](../document.lm2#L6429):**
 
 ```lm2
 document\binary\mpack\mpack_expect_raw_float(input_reader)
@@ -2757,7 +2855,9 @@ Source: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_str ( mpack_reader_t * reader )
@@ -2777,7 +2877,7 @@ Str, Bin and Ext Functions
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_str`](../document.lm2#L6107):**
+**Call shape [`mpack_expect_str`](../document.lm2#L6435):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str(input_reader)
@@ -2795,9 +2895,11 @@ Source: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `bufsize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -2812,7 +2914,7 @@ NUL bytes are allowed in the string, and no encoding checks are done.
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_expect_str_buf`](../document.lm2#L4593):**
+**Call shape [`mpack_expect_str_buf`](../document.lm2#L3946):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -2830,8 +2932,8 @@ Source: [mpack-expect.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t count )
@@ -2848,7 +2950,7 @@ length does not match.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_str_length`](../document.lm2#L4192):**
+**Call shape [`mpack_expect_str_length`](../document.lm2#L4441):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -2866,8 +2968,8 @@ Source: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -2881,7 +2983,7 @@ unless the map has only a single key!
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_str_match`](../document.lm2#L3981):**
+**Call shape [`mpack_expect_str_match`](../document.lm2#L3599):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -2899,8 +3001,10 @@ Source: [mpack-expect.h:1002](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -2917,7 +3021,7 @@ mpack_error_too_big If the string's length in bytes is larger than the given max
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_str_max`](../document.lm2#L4243):**
+**Call shape [`mpack_expect_str_max`](../document.lm2#L4492):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -2935,8 +3039,8 @@ Source: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `tag` | `c.mpack_tag_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `tag` | `mpack_tag_t` | — |
 
 ```c
 void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
@@ -2959,7 +3063,7 @@ see: mpack_done_str()
 see: mpack_done_bin()
 see: mpack_done_ext()
 
-**Call shape [`mpack_expect_tag`](../document.lm2#L4118):**
+**Call shape [`mpack_expect_tag`](../document.lm2#L3875):**
 
 ```lm2
 document\binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -2977,7 +3081,9 @@ Source: [mpack-expect.h:1330](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
@@ -2989,7 +3095,7 @@ Reads a timestamp.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_expect_timestamp`](../document.lm2#L6063):**
+**Call shape [`mpack_expect_timestamp`](../document.lm2#L6361):**
 
 ```lm2
 document\binary\mpack\mpack_expect_timestamp(input_reader)
@@ -3007,7 +3113,9 @@ Source: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
@@ -3019,7 +3127,7 @@ Reads a timestamp in seconds, truncating the nanoseconds (if any).
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_expect_timestamp_truncate`](../document.lm2#L6000):**
+**Call shape [`mpack_expect_timestamp_truncate`](../document.lm2#L6298):**
 
 ```lm2
 document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -3037,7 +3145,7 @@ Source: [mpack-expect.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_true ( mpack_reader_t * reader )
@@ -3047,7 +3155,7 @@ Reads a boolean, raising `mpack_error_type` if its value is not `true.`
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_true`](../document.lm2#L6263):**
+**Call shape [`mpack_expect_true`](../document.lm2#L6525):**
 
 ```lm2
 document\binary\mpack\mpack_expect_true(input_reader)
@@ -3065,7 +3173,9 @@ Source: [mpack-expect.h:587](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
@@ -3080,7 +3190,7 @@ Returns zero if an error occurs.
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mpack_expect_u16`](../document.lm2#L6073):**
+**Call shape [`mpack_expect_u16`](../document.lm2#L6401):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16(input_reader)
@@ -3098,8 +3208,10 @@ Source: [mpack-expect.h:79](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint16_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t max_value )
@@ -3114,7 +3226,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mpack_expect_u16_max`](../document.lm2#L4143):**
+**Call shape [`mpack_expect_u16_max`](../document.lm2#L4392):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -3132,9 +3244,11 @@ Source: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint16_t` | — |
-| `max_value` | `c.uint16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint16_t` | — |
+| `max_value` | `uint16_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value , uint16_t max_value )
@@ -3149,7 +3263,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mpack_expect_u16_range`](../document.lm2#L4158):**
+**Call shape [`mpack_expect_u16_range`](../document.lm2#L4407):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -3167,7 +3281,9 @@ Source: [mpack-expect.h:234](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
@@ -3182,7 +3298,7 @@ Returns zero if an error occurs.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_u32`](../document.lm2#L6113):**
+**Call shape [`mpack_expect_u32`](../document.lm2#L6441):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32(input_reader)
@@ -3200,8 +3316,10 @@ Source: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t max_value )
@@ -3216,7 +3334,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_u32_max`](../document.lm2#L4223):**
+**Call shape [`mpack_expect_u32_max`](../document.lm2#L4472):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -3234,9 +3352,11 @@ Source: [mpack-expect.h:304](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint32_t` | — |
-| `max_value` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint32_t` | — |
+| `max_value` | `uint32_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value , uint32_t max_value )
@@ -3251,7 +3371,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_expect_u32_range`](../document.lm2#L4280):**
+**Call shape [`mpack_expect_u32_range`](../document.lm2#L4556):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -3269,7 +3389,9 @@ Source: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
@@ -3284,7 +3406,7 @@ Returns zero if an error occurs.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_expect_u64`](../document.lm2#L6129):**
+**Call shape [`mpack_expect_u64`](../document.lm2#L6457):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64(input_reader)
@@ -3302,8 +3424,10 @@ Source: [mpack-expect.h:99](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t max_value )
@@ -3318,7 +3442,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_expect_u64_max`](../document.lm2#L4320):**
+**Call shape [`mpack_expect_u64_max`](../document.lm2#L4569):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -3336,9 +3460,11 @@ Source: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint64_t` | — |
-| `max_value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint64_t` | — |
+| `max_value` | `uint64_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value , uint64_t max_value )
@@ -3353,7 +3479,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_expect_u64_range`](../document.lm2#L4346):**
+**Call shape [`mpack_expect_u64_range`](../document.lm2#L4595):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -3371,7 +3497,9 @@ Source: [mpack-expect.h:254](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpack_reader_t * reader )
@@ -3388,7 +3516,7 @@ Basic Number Functions
 
 **Native result:** `uint8_t`.
 
-**Call shape [`mpack_expect_u8`](../document.lm2#L6139):**
+**Call shape [`mpack_expect_u8`](../document.lm2#L6467):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8(input_reader)
@@ -3406,8 +3534,10 @@ Source: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint8_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max_value )
@@ -3422,7 +3552,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `uint8_t`.
 
-**Call shape [`mpack_expect_u8_max`](../document.lm2#L4359):**
+**Call shape [`mpack_expect_u8_max`](../document.lm2#L4608):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -3440,9 +3570,11 @@ Source: [mpack-expect.h:280](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint8_t` | — |
-| `max_value` | `c.uint8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint8_t` | — |
+| `max_value` | `uint8_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , uint8_t max_value )
@@ -3457,7 +3589,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `uint8_t`.
 
-**Call shape [`mpack_expect_u8_range`](../document.lm2#L4374):**
+**Call shape [`mpack_expect_u8_range`](../document.lm2#L4623):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -3475,7 +3607,9 @@ Source: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
@@ -3490,7 +3624,7 @@ Returns zero if an error occurs.
 
 **Native result:** `unsigned int`.
 
-**Call shape [`mpack_expect_uint`](../document.lm2#L6205):**
+**Call shape [`mpack_expect_uint`](../document.lm2#L6391):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint(input_reader)
@@ -3508,8 +3642,8 @@ Source: [mpack-expect.h:501](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
@@ -3524,7 +3658,7 @@ Matching Number Functions
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_uint_match`](../document.lm2#L4331):**
+**Call shape [`mpack_expect_uint_match`](../document.lm2#L4580):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -3542,8 +3676,10 @@ Source: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `unsigned` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsigned int max_value )
@@ -3558,7 +3694,7 @@ Returns 0 if an error occurs.
 
 **Native result:** `unsigned int`.
 
-**Call shape [`mpack_expect_uint_max`](../document.lm2#L4910):**
+**Call shape [`mpack_expect_uint_max`](../document.lm2#L4379):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -3576,9 +3712,11 @@ Source: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `unsigned` | — |
-| `max_value` | `unsigned` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint` | — |
+| `max_value` | `uint` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , unsigned int min_value , unsigned int max_value )
@@ -3593,7 +3731,7 @@ Returns min_value if an error occurs.
 
 **Native result:** `unsigned int`.
 
-**Call shape [`mpack_expect_uint_range`](../document.lm2#L4925):**
+**Call shape [`mpack_expect_uint_range`](../document.lm2#L4638):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -3611,9 +3749,11 @@ Source: [mpack-expect.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `bufsize` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -3634,7 +3774,7 @@ Raises mpack_error_type if the value is not a string or is not a valid UTF-8 str
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_expect_utf8`](../document.lm2#L4601):**
+**Call shape [`mpack_expect_utf8`](../document.lm2#L3954):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -3652,7 +3792,7 @@ Source: [mpack-expect.h:949](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -3671,7 +3811,7 @@ Raises mpack_error_type if the value is not a string or is not a valid UTF-8 str
 
 **Native result:** `void`.
 
-**Call shape [`mpack_expect_utf8_cstr`](../document.lm2#L4637):**
+**Call shape [`mpack_expect_utf8_cstr`](../document.lm2#L3990):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -3689,8 +3829,10 @@ Source: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -3716,7 +3858,7 @@ invalid UTF-8 or a null byte.
 
 **Native result:** `char *`.
 
-**Call shape [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4836):**
+**Call shape [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4305):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -3734,7 +3876,7 @@ Source: [mpack-expect.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
@@ -3752,7 +3894,7 @@ to ensure that the correct number of elements are written.
 
 see: mpack_start_array()
 
-**Call shape [`mpack_finish_array`](../document.lm2#L6524):**
+**Call shape [`mpack_finish_array`](../document.lm2#L6786):**
 
 ```lm2
 document\binary\mpack\mpack_finish_array(input_writer)
@@ -3770,7 +3912,7 @@ Source: [mpack-writer.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
@@ -3788,7 +3930,7 @@ This will track writes to ensure that the correct number of bytes are written.
 see: mpack_start_bin()
 see: mpack_write_bytes()
 
-**Call shape [`mpack_finish_bin`](../document.lm2#L6530):**
+**Call shape [`mpack_finish_bin`](../document.lm2#L6792):**
 
 ```lm2
 document\binary\mpack\mpack_finish_bin(input_writer)
@@ -3806,7 +3948,7 @@ Source: [mpack-writer.h:1039](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
@@ -3826,7 +3968,7 @@ note: This requires `MPACK_EXTENSIONS`.
 see: mpack_start_ext()
 see: mpack_write_bytes()
 
-**Call shape [`mpack_finish_ext`](../document.lm2#L6536):**
+**Call shape [`mpack_finish_ext`](../document.lm2#L6798):**
 
 ```lm2
 document\binary\mpack\mpack_finish_ext(input_writer)
@@ -3844,7 +3986,7 @@ Source: [mpack-writer.h:1055](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
@@ -3862,7 +4004,7 @@ to ensure that the correct number of elements are written.
 
 see: mpack_start_map()
 
-**Call shape [`mpack_finish_map`](../document.lm2#L6542):**
+**Call shape [`mpack_finish_map`](../document.lm2#L6804):**
 
 ```lm2
 document\binary\mpack\mpack_finish_map(input_writer)
@@ -3880,7 +4022,7 @@ Source: [mpack-writer.h:747](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
@@ -3898,7 +4040,7 @@ This will track writes to ensure that the correct number of elements are written
 see: mpack_start_str()
 see: mpack_write_bytes()
 
-**Call shape [`mpack_finish_str`](../document.lm2#L6548):**
+**Call shape [`mpack_finish_str`](../document.lm2#L6810):**
 
 ```lm2
 document\binary\mpack\mpack_finish_str(input_writer)
@@ -3916,8 +4058,8 @@ Source: [mpack-writer.h:1024](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t type )
@@ -3933,7 +4075,7 @@ mpack_finish_*() function if you want to finish a dynamic type.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_finish_type`](../document.lm2#L5516):**
+**Call shape [`mpack_finish_type`](../document.lm2#L5241):**
 
 ```lm2
 document\binary\mpack\mpack_finish_type(input_writer input_type)
@@ -3951,7 +4093,9 @@ Source: [mpack-writer.h:1073](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `double`.
 
 ```c
 MPACK_INLINE double mpack_load_double ( const char * p )
@@ -3959,7 +4103,7 @@ MPACK_INLINE double mpack_load_double ( const char * p )
 
 **Native result:** `double`.
 
-**Call shape [`mpack_load_double`](../document.lm2#L2625):**
+**Call shape [`mpack_load_double`](../document.lm2#L2600):**
 
 ```lm2
 document\binary\mpack\mpack_load_double(input_p)
@@ -3979,7 +4123,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `float`.
 
 ```c
 MPACK_INLINE float mpack_load_float ( const char * p )
@@ -3987,7 +4133,7 @@ MPACK_INLINE float mpack_load_float ( const char * p )
 
 **Native result:** `float`.
 
-**Call shape [`mpack_load_float`](../document.lm2#L2634):**
+**Call shape [`mpack_load_float`](../document.lm2#L2609):**
 
 ```lm2
 document\binary\mpack\mpack_load_float(input_p)
@@ -4007,7 +4153,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `int16_t`.
 
 ```c
 MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
@@ -4015,7 +4163,7 @@ MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
 
 **Native result:** `int16_t`.
 
-**Call shape [`mpack_load_i16`](../document.lm2#L2551):**
+**Call shape [`mpack_load_i16`](../document.lm2#L2618):**
 
 ```lm2
 document\binary\mpack\mpack_load_i16(input_p)
@@ -4035,7 +4183,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
@@ -4043,7 +4193,7 @@ MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
 
 **Native result:** `int32_t`.
 
-**Call shape [`mpack_load_i32`](../document.lm2#L2560):**
+**Call shape [`mpack_load_i32`](../document.lm2#L2627):**
 
 ```lm2
 document\binary\mpack\mpack_load_i32(input_p)
@@ -4063,7 +4213,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
@@ -4071,7 +4223,7 @@ MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
 
 **Native result:** `int64_t`.
 
-**Call shape [`mpack_load_i64`](../document.lm2#L2569):**
+**Call shape [`mpack_load_i64`](../document.lm2#L2636):**
 
 ```lm2
 document\binary\mpack\mpack_load_i64(input_p)
@@ -4091,7 +4243,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
@@ -4099,7 +4253,7 @@ MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
 
 **Native result:** `int8_t`.
 
-**Call shape [`mpack_load_i8`](../document.lm2#L2578):**
+**Call shape [`mpack_load_i8`](../document.lm2#L2645):**
 
 ```lm2
 document\binary\mpack\mpack_load_i8(input_p)
@@ -4119,7 +4273,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
@@ -4127,7 +4283,7 @@ MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mpack_load_u16`](../document.lm2#L2587):**
+**Call shape [`mpack_load_u16`](../document.lm2#L2654):**
 
 ```lm2
 document\binary\mpack\mpack_load_u16(input_p)
@@ -4147,7 +4303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
@@ -4155,7 +4313,7 @@ MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_load_u32`](../document.lm2#L2596):**
+**Call shape [`mpack_load_u32`](../document.lm2#L2663):**
 
 ```lm2
 document\binary\mpack\mpack_load_u32(input_p)
@@ -4175,7 +4333,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
@@ -4183,7 +4343,7 @@ MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_load_u64`](../document.lm2#L2605):**
+**Call shape [`mpack_load_u64`](../document.lm2#L2672):**
 
 ```lm2
 document\binary\mpack\mpack_load_u64(input_p)
@@ -4203,7 +4363,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
@@ -4216,7 +4378,7 @@ use them for other purposes, but they are undocumented.
 
 **Native result:** `uint8_t`.
 
-**Call shape [`mpack_load_u8`](../document.lm2#L2616):**
+**Call shape [`mpack_load_u8`](../document.lm2#L2683):**
 
 ```lm2
 document\binary\mpack\mpack_load_u8(input_p)
@@ -4234,9 +4396,11 @@ Source: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `s1` | `const_void_ptr` | — |
+| `s2` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
@@ -4249,7 +4413,7 @@ https://en.wikibooks.org/wiki/C_Programming/Strings
 
 **Native result:** `int`.
 
-**Call shape [`mpack_memcmp`](../document.lm2#L3284):**
+**Call shape [`mpack_memcmp`](../document.lm2#L2876):**
 
 ```lm2
 document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
@@ -4267,9 +4431,11 @@ Source: [mpack-platform.c:139](https://github.com/ludocode/mpack/blob/79d3fcd3e0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_archives_mpack_void_MPACK_RESTRICT_c8aeac0d90` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_MPACK_RESTRICT_c90e86bc48` | — |
+| `s1` | `void_ptr_MPACK_RESTRICT` | — |
+| `s2` | `const_void_ptr_MPACK_RESTRICT` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 , size_t n )
@@ -4277,7 +4443,7 @@ void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 
 
 **Native result:** `void *`.
 
-**Call shape [`mpack_memcpy`](../document.lm2#L3298):**
+**Call shape [`mpack_memcpy`](../document.lm2#L5524):**
 
 ```lm2
 document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
@@ -4298,8 +4464,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s1` | `@` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `s2` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
@@ -4307,7 +4475,7 @@ void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
 
 **Native result:** `void *`.
 
-**Call shape [`mpack_memmove`](../document.lm2#L3703):**
+**Call shape [`mpack_memmove`](../document.lm2#L3321):**
 
 ```lm2
 document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
@@ -4331,13 +4499,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `c` | `int` | — |
 | `n` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * mpack_memset ( void * s , int c , size_t n )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`mpack_memset`](../document.lm2#L3717):**
+**Call shape [`mpack_memset`](../document.lm2#L3335):**
 
 ```lm2
 document\binary\mpack\mpack_memset(input_s input_c input_n)
@@ -4357,8 +4527,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `@c.mpack_node_data_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `@mpack_node_data_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t * data )
@@ -4368,7 +4540,7 @@ internal functions
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_node`](../document.lm2#L5181):**
+**Call shape [`mpack_node`](../document.lm2#L4894):**
 
 ```lm2
 document\binary\mpack\mpack_node(input_tree input_data)
@@ -4386,8 +4558,10 @@ Source: [mpack-node.h:275](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
@@ -4397,7 +4571,7 @@ Returns the node in the given array at the given index. If the node is not an ar
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_node_array_at`](../document.lm2#L3601):**
+**Call shape [`mpack_node_array_at`](../document.lm2#L3168):**
 
 ```lm2
 document\binary\mpack\mpack_node_array_at(input_node input_index)
@@ -4415,7 +4589,9 @@ Source: [mpack-node.h:1241](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_array_length ( mpack_node_t node )
@@ -4425,7 +4601,7 @@ Returns the length of the given array node. Raises mpack_error_type and returns 
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_node_array_length`](../document.lm2#L2952):**
+**Call shape [`mpack_node_array_length`](../document.lm2#L5764):**
 
 ```lm2
 document\binary\mpack\mpack_node_array_length(input_node)
@@ -4443,7 +4619,9 @@ Source: [mpack-node.h:1235](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_bin_data ( mpack_node_t node )
@@ -4458,7 +4636,7 @@ returned.
 
 **Native result:** `const char *`.
 
-**Call shape [`mpack_node_bin_data`](../document.lm2#L2772):**
+**Call shape [`mpack_node_bin_data`](../document.lm2#L5576):**
 
 ```lm2
 document\binary\mpack\mpack_node_bin_data(input_node)
@@ -4476,7 +4654,9 @@ Source: [mpack-node.h:1037](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_bin_size ( mpack_node_t node )
@@ -4490,7 +4670,7 @@ If this node is not a bin, `mpack_error_type` is raised and zero is returned.
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_node_bin_size`](../document.lm2#L2958):**
+**Call shape [`mpack_node_bin_size`](../document.lm2#L5770):**
 
 ```lm2
 document\binary\mpack\mpack_node_bin_size(input_node)
@@ -4508,7 +4688,9 @@ Source: [mpack-node.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_bool ( mpack_node_t node )
@@ -4518,7 +4700,7 @@ Returns the bool value of the node. If this node is not of the correct type, fal
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_bool`](../document.lm2#L2694):**
+**Call shape [`mpack_node_bool`](../document.lm2#L5741):**
 
 ```lm2
 document\binary\mpack\mpack_node_bool(input_node)
@@ -4536,7 +4718,7 @@ Source: [mpack-node.h:733](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node to test |
+| `node` | `mpack_node_t` | The string node to test |
 
 ```c
 void mpack_node_check_utf8 ( mpack_node_t node )
@@ -4558,7 +4740,7 @@ Node Data Functions
 see: mpack_node_str()
 see: mpack_node_strlen()
 
-**Call shape [`mpack_node_check_utf8`](../document.lm2#L2990):**
+**Call shape [`mpack_node_check_utf8`](../document.lm2#L5873):**
 
 ```lm2
 document\binary\mpack\mpack_node_check_utf8(input_node)
@@ -4576,7 +4758,7 @@ Source: [mpack-node.c:1484](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node to test |
+| `node` | `mpack_node_t` | The string node to test |
 
 ```c
 void mpack_node_check_utf8_cstr ( mpack_node_t node )
@@ -4602,7 +4784,7 @@ see: mpack_node_strlen()
 see: mpack_node_copy_utf8_cstr()
 see: mpack_node_utf8_cstr_alloc()
 
-**Call shape [`mpack_node_check_utf8_cstr`](../document.lm2#L2996):**
+**Call shape [`mpack_node_check_utf8_cstr`](../document.lm2#L5879):**
 
 ```lm2
 document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
@@ -4620,8 +4802,10 @@ Source: [mpack-node.h:940](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `child` | `size_t` | — |
+
+**LMX result type:** `@mpack_node_data_t`.
 
 ```c
 MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t child )
@@ -4629,7 +4813,7 @@ MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t c
 
 **Native result:** `mpack_node_data_t *`.
 
-**Call shape [`mpack_node_child`](../document.lm2#L3587):**
+**Call shape [`mpack_node_child`](../document.lm2#L3154):**
 
 ```lm2
 document\binary\mpack\mpack_node_child(input_node input_child)
@@ -4649,7 +4833,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node from which to copy data |
+| `node` | `mpack_node_t` | The string node from which to copy data |
 | `buffer` | `@char` | A buffer in which to copy the node's string |
 | `size` | `size_t` | The size of the given buffer |
 
@@ -4666,7 +4850,7 @@ If any error occurs, the buffer will contain an empty null-terminated string.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_copy_cstr`](../document.lm2#L3566):**
+**Call shape [`mpack_node_copy_cstr`](../document.lm2#L3133):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
@@ -4684,9 +4868,11 @@ Source: [mpack-node.h:1077](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node from which to copy data |
+| `node` | `mpack_node_t` | The string node from which to copy data |
 | `buffer` | `@char` | A buffer in which to copy the node's bytes |
 | `bufsize` | `size_t` | The size of the given buffer |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_copy_data ( mpack_node_t node , char * buffer , size_t bufsize )
@@ -4699,7 +4885,7 @@ mpack_error_too_big If the string does not fit in the given buffer
 
 **Result:** The number of bytes in the node, or zero if an error occurs.
 
-**Call shape [`mpack_node_copy_data`](../document.lm2#L3542):**
+**Call shape [`mpack_node_copy_data`](../document.lm2#L3109):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
@@ -4717,9 +4903,11 @@ Source: [mpack-node.h:1047](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node from which to copy data |
+| `node` | `mpack_node_t` | The string node from which to copy data |
 | `buffer` | `@char` | A buffer in which to copy the node's bytes |
 | `bufsize` | `size_t` | The size of the given buffer |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_copy_utf8 ( mpack_node_t node , char * buffer , size_t bufsize )
@@ -4732,7 +4920,7 @@ mpack_error_too_big If the string does not fit in the given buffer
 
 **Result:** The number of bytes in the node, or zero if an error occurs.
 
-**Call shape [`mpack_node_copy_utf8`](../document.lm2#L3552):**
+**Call shape [`mpack_node_copy_utf8`](../document.lm2#L3119):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
@@ -4750,7 +4938,7 @@ Source: [mpack-node.h:1062](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The string node from which to copy data |
+| `node` | `mpack_node_t` | The string node from which to copy data |
 | `buffer` | `@char` | A buffer in which to copy the node's string |
 | `size` | `size_t` | The size of the given buffer |
 
@@ -4767,7 +4955,7 @@ If any error occurs, the buffer will contain an empty null-terminated string.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_copy_utf8_cstr`](../document.lm2#L3575):**
+**Call shape [`mpack_node_copy_utf8_cstr`](../document.lm2#L3142):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
@@ -4785,8 +4973,10 @@ Source: [mpack-node.h:1092](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The node from which to allocate and copy string data |
+| `node` | `mpack_node_t` | The node from which to allocate and copy string data |
 | `maxsize` | `size_t` | The maximum size to allocate, including the null-terminator |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_node_cstr_alloc ( mpack_node_t node , size_t maxsize )
@@ -4804,7 +4994,7 @@ mpack_error_memory If an allocation failure occurs
 
 **Result:** The allocated string, or NULL if any error occurs.
 
-**Call shape [`mpack_node_cstr_alloc`](../document.lm2#L3628):**
+**Call shape [`mpack_node_cstr_alloc`](../document.lm2#L3195):**
 
 ```lm2
 document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
@@ -4822,7 +5012,9 @@ Source: [mpack-node.h:1127](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_data ( mpack_node_t node )
@@ -4844,7 +5036,7 @@ see: mpack_node_copy_cstr()
 see: mpack_node_cstr_alloc()
 see: mpack_node_utf8_cstr_alloc()
 
-**Call shape [`mpack_node_data`](../document.lm2#L2778):**
+**Call shape [`mpack_node_data`](../document.lm2#L5582):**
 
 ```lm2
 document\binary\mpack\mpack_node_data(input_node)
@@ -4862,8 +5054,10 @@ Source: [mpack-node.h:1020](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The node from which to allocate and copy data |
+| `node` | `mpack_node_t` | The node from which to allocate and copy data |
 | `maxsize` | `size_t` | The maximum size to allocate |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_node_data_alloc ( mpack_node_t node , size_t maxsize )
@@ -4881,7 +5075,7 @@ mpack_error_memory If an allocation failure occurs
 
 **Result:** The allocated data, or NULL if any error occurs.
 
-**Call shape [`mpack_node_data_alloc`](../document.lm2#L3636):**
+**Call shape [`mpack_node_data_alloc`](../document.lm2#L3203):**
 
 ```lm2
 document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
@@ -4899,7 +5093,9 @@ Source: [mpack-node.h:1108](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_data_len ( mpack_node_t node )
@@ -4914,7 +5110,7 @@ is returned.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_node_data_len`](../document.lm2#L2845):**
+**Call shape [`mpack_node_data_len`](../document.lm2#L5814):**
 
 ```lm2
 document\binary\mpack\mpack_node_data_len(input_node)
@@ -4932,7 +5128,9 @@ Source: [mpack-node.h:983](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mpack_node_double ( mpack_node_t node )
@@ -4947,7 +5145,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a very large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_node_double`](../document.lm2#L2906):**
+**Call shape [`mpack_node_double`](../document.lm2#L5599):**
 
 ```lm2
 document\binary\mpack\mpack_node_double(input_node)
@@ -4965,7 +5163,9 @@ Source: [mpack-node.h:831](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double mpack_node_double_strict ( mpack_node_t node )
@@ -4977,7 +5177,7 @@ mpack_error_type if the underlying value is not a float or double.
 
 **Native result:** `double`.
 
-**Call shape [`mpack_node_double_strict`](../document.lm2#L2913):**
+**Call shape [`mpack_node_double_strict`](../document.lm2#L5606):**
 
 ```lm2
 document\binary\mpack\mpack_node_double_strict(input_node)
@@ -4995,9 +5195,11 @@ Source: [mpack-node.h:854](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The node |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | An array of expected strings of length count |
+| `node` | `mpack_node_t` | The node |
+| `strings` | `const_char_ptr_array_parameter` | An array of expected strings of length count |
 | `count` | `size_t` | The number of strings |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_enum ( mpack_node_t node , const char * strings [ ] , size_t count )
@@ -5030,7 +5232,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum(node, fruits, COUNT);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`mpack_node_enum`](../document.lm2#L3427):**
+**Call shape [`mpack_node_enum`](../document.lm2#L2953):**
 
 ```lm2
 document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
@@ -5048,9 +5250,11 @@ Source: [mpack-node.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The node |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | An array of expected strings of length count |
+| `node` | `mpack_node_t` | The node |
+| `strings` | `const_char_ptr_array_parameter` | An array of expected strings of length count |
 | `count` | `size_t` | The number of strings |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_enum_optional ( mpack_node_t node , const char * strings [ ] , size_t count )
@@ -5082,7 +5286,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum_optional(node, fruits, COUNT);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`mpack_node_enum_optional`](../document.lm2#L3437):**
+**Call shape [`mpack_node_enum_optional`](../document.lm2#L2963):**
 
 ```lm2
 document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
@@ -5100,7 +5304,9 @@ Source: [mpack-node.h:1197](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
@@ -5110,7 +5316,7 @@ Returns the error state of the node's tree.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_node_error`](../document.lm2#L2794):**
+**Call shape [`mpack_node_error`](../document.lm2#L5700):**
 
 ```lm2
 document\binary\mpack\mpack_node_error(input_node)
@@ -5128,7 +5334,9 @@ Source: [mpack-node.h:616](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 int8_t mpack_node_exttype ( mpack_node_t node )
@@ -5142,7 +5350,7 @@ This returns zero if the tree is in an error state.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_node_exttype`](../document.lm2#L2755):**
+**Call shape [`mpack_node_exttype`](../document.lm2#L5683):**
 
 ```lm2
 document\binary\mpack\mpack_node_exttype(input_node)
@@ -5160,7 +5368,7 @@ Source: [mpack-node.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_false ( mpack_node_t node )
@@ -5170,7 +5378,7 @@ Checks if the given node is of bool type with value false, raising mpack_error_t
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_false`](../document.lm2#L3002):**
+**Call shape [`mpack_node_false`](../document.lm2#L5885):**
 
 ```lm2
 document\binary\mpack\mpack_node_false(input_node)
@@ -5188,8 +5396,8 @@ Source: [mpack-node.h:745](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `node` | `mpack_node_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
@@ -5207,7 +5415,7 @@ Node misc functions
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_flag_error`](../document.lm2#L3449):**
+**Call shape [`mpack_node_flag_error`](../document.lm2#L3052):**
 
 ```lm2
 document\binary\mpack\mpack_node_flag_error(input_node input_error)
@@ -5225,7 +5433,9 @@ Source: [mpack-node.c:1245](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float mpack_node_float ( mpack_node_t node )
@@ -5240,7 +5450,7 @@ mpack_error_type if the underlying value is not a float, double or integer.
 note: Reading a double or a large integer with this function can incur a
 loss of precision.
 
-**Call shape [`mpack_node_float`](../document.lm2#L2924):**
+**Call shape [`mpack_node_float`](../document.lm2#L5617):**
 
 ```lm2
 document\binary\mpack\mpack_node_float(input_node)
@@ -5258,7 +5468,9 @@ Source: [mpack-node.h:818](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float mpack_node_float_strict ( mpack_node_t node )
@@ -5270,7 +5482,7 @@ mpack_error_type if the underlying value is not a float.
 
 **Native result:** `float`.
 
-**Call shape [`mpack_node_float_strict`](../document.lm2#L2931):**
+**Call shape [`mpack_node_float_strict`](../document.lm2#L5624):**
 
 ```lm2
 document\binary\mpack\mpack_node_float_strict(input_node)
@@ -5288,7 +5500,9 @@ Source: [mpack-node.h:844](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int16_t`.
 
 ```c
 int16_t mpack_node_i16 ( mpack_node_t node )
@@ -5298,7 +5512,7 @@ Returns the 16-bit signed value of the node. If this node is not of a compatible
 
 **Native result:** `int16_t`.
 
-**Call shape [`mpack_node_i16`](../document.lm2#L2717):**
+**Call shape [`mpack_node_i16`](../document.lm2#L5645):**
 
 ```lm2
 document\binary\mpack\mpack_node_i16(input_node)
@@ -5316,7 +5530,9 @@ Source: [mpack-node.h:769](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t mpack_node_i32 ( mpack_node_t node )
@@ -5326,7 +5542,7 @@ Returns the 32-bit signed value of the node. If this node is not of a compatible
 
 **Native result:** `int32_t`.
 
-**Call shape [`mpack_node_i32`](../document.lm2#L2728):**
+**Call shape [`mpack_node_i32`](../document.lm2#L5656):**
 
 ```lm2
 document\binary\mpack\mpack_node_i32(input_node)
@@ -5344,7 +5560,9 @@ Source: [mpack-node.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mpack_node_i64 ( mpack_node_t node )
@@ -5354,7 +5572,7 @@ Returns the 64-bit signed value of the node. If this node is not of a compatible
 
 **Native result:** `int64_t`.
 
-**Call shape [`mpack_node_i64`](../document.lm2#L2739):**
+**Call shape [`mpack_node_i64`](../document.lm2#L5667):**
 
 ```lm2
 document\binary\mpack\mpack_node_i64(input_node)
@@ -5372,7 +5590,9 @@ Source: [mpack-node.h:793](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 int8_t mpack_node_i8 ( mpack_node_t node )
@@ -5382,7 +5602,7 @@ Returns the 8-bit signed value of the node. If this node is not of a compatible 
 
 **Native result:** `int8_t`.
 
-**Call shape [`mpack_node_i8`](../document.lm2#L2762):**
+**Call shape [`mpack_node_i8`](../document.lm2#L5690):**
 
 ```lm2
 document\binary\mpack\mpack_node_i8(input_node)
@@ -5400,7 +5620,9 @@ Source: [mpack-node.h:757](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mpack_node_int ( mpack_node_t node )
@@ -5414,7 +5636,7 @@ mpack_error_type If the node is not an integer type or does not fit in the range
 
 **Native result:** `int`.
 
-**Call shape [`mpack_node_int`](../document.lm2#L2941):**
+**Call shape [`mpack_node_int`](../document.lm2#L5634):**
 
 ```lm2
 document\binary\mpack\mpack_node_int(input_node)
@@ -5432,7 +5654,9 @@ Source: [mpack-node.h:808](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_is_missing ( mpack_node_t node )
@@ -5445,7 +5669,7 @@ mpack_node_missing().
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_is_missing`](../document.lm2#L2700):**
+**Call shape [`mpack_node_is_missing`](../document.lm2#L5747):**
 
 ```lm2
 document\binary\mpack\mpack_node_is_missing(input_node)
@@ -5463,7 +5687,9 @@ Source: [mpack-node.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_is_nil ( mpack_node_t node )
@@ -5476,7 +5702,7 @@ mpack_node_nil().
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_is_nil`](../document.lm2#L2706):**
+**Call shape [`mpack_node_is_nil`](../document.lm2#L5753):**
 
 ```lm2
 document\binary\mpack\mpack_node_is_nil(input_node)
@@ -5494,8 +5720,10 @@ Source: [mpack-node.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
@@ -5511,7 +5739,7 @@ mpack_error_data If the node contains more than one entry with the given key
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_map_contains_cstr`](../document.lm2#L3370):**
+**Call shape [`mpack_node_map_contains_cstr`](../document.lm2#L2937):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
@@ -5529,8 +5757,10 @@ Source: [mpack-node.h:1444](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
@@ -5546,7 +5776,7 @@ mpack_error_data If the node contains more than one entry with the given key
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_map_contains_int`](../document.lm2#L3334):**
+**Call shape [`mpack_node_map_contains_int`](../document.lm2#L3040):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
@@ -5564,9 +5794,11 @@ Source: [mpack-node.h:1408](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t length )
@@ -5582,7 +5814,7 @@ mpack_error_data If the node contains more than one entry with the given key
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_map_contains_str`](../document.lm2#L3411):**
+**Call shape [`mpack_node_map_contains_str`](../document.lm2#L3004):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
@@ -5600,8 +5832,10 @@ Source: [mpack-node.h:1432](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
@@ -5617,7 +5851,7 @@ mpack_error_data If the node contains more than one entry with the given key
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_node_map_contains_uint`](../document.lm2#L3500):**
+**Call shape [`mpack_node_map_contains_uint`](../document.lm2#L3247):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
@@ -5635,7 +5869,9 @@ Source: [mpack-node.h:1420](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_map_count ( mpack_node_t node )
@@ -5645,7 +5881,7 @@ Returns the number of key/value pairs in the given map node. Raises mpack_error_
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_node_map_count`](../document.lm2#L2965):**
+**Call shape [`mpack_node_map_count`](../document.lm2#L5777):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_count(input_node)
@@ -5663,8 +5899,10 @@ Source: [mpack-node.h:1249](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_cstr ( mpack_node_t node , const char * cstr )
@@ -5683,7 +5921,7 @@ mpack_error_data If the node does not contain exactly one entry with the given k
 
 **Result:** The value node for the given key, or a nil node in case of error
 
-**Call shape [`mpack_node_map_cstr`](../document.lm2#L3348):**
+**Call shape [`mpack_node_map_cstr`](../document.lm2#L2915):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
@@ -5701,8 +5939,10 @@ Source: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_cstr_optional ( mpack_node_t node , const char * cstr )
@@ -5721,7 +5961,7 @@ not exist, or a nil node in case of error
 
 see: mpack_node_is_missing()
 
-**Call shape [`mpack_node_map_cstr_optional`](../document.lm2#L3358):**
+**Call shape [`mpack_node_map_cstr_optional`](../document.lm2#L2925):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
@@ -5739,8 +5979,10 @@ Source: [mpack-node.h:1391](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_int ( mpack_node_t node , int64_t num )
@@ -5759,7 +6001,7 @@ mpack_error_data If the node does not contain exactly one entry with the given k
 
 **Result:** The value node for the given key, or a nil node in case of error
 
-**Call shape [`mpack_node_map_int`](../document.lm2#L3312):**
+**Call shape [`mpack_node_map_int`](../document.lm2#L3018):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_int(input_node input_num)
@@ -5777,8 +6019,10 @@ Source: [mpack-node.h:1275](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_int_optional ( mpack_node_t node , int64_t num )
@@ -5797,7 +6041,7 @@ not exist, or a nil node in case of error
 
 see: mpack_node_is_missing()
 
-**Call shape [`mpack_node_map_int_optional`](../document.lm2#L3322):**
+**Call shape [`mpack_node_map_int_optional`](../document.lm2#L3028):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
@@ -5815,8 +6059,10 @@ Source: [mpack-node.h:1291](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
@@ -5831,7 +6077,7 @@ mpack_error_data if the given index is out of bounds
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_node_map_key_at`](../document.lm2#L3608):**
+**Call shape [`mpack_node_map_key_at`](../document.lm2#L3175):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_key_at(input_node input_index)
@@ -5849,9 +6095,11 @@ Source: [mpack-node.h:1255](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_str ( mpack_node_t node , const char * str , size_t length )
@@ -5870,7 +6118,7 @@ mpack_error_data If the node does not contain exactly one entry with the given k
 
 **Result:** The value node for the given key, or a nil node in case of error
 
-**Call shape [`mpack_node_map_str`](../document.lm2#L3386):**
+**Call shape [`mpack_node_map_str`](../document.lm2#L2979):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
@@ -5888,9 +6136,11 @@ Source: [mpack-node.h:1341](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_str_optional ( mpack_node_t node , const char * str , size_t length )
@@ -5909,7 +6159,7 @@ not exist, or a nil node in case of error
 
 see: mpack_node_is_missing()
 
-**Call shape [`mpack_node_map_str_optional`](../document.lm2#L3397):**
+**Call shape [`mpack_node_map_str_optional`](../document.lm2#L2990):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
@@ -5927,8 +6177,10 @@ Source: [mpack-node.h:1357](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_uint ( mpack_node_t node , uint64_t num )
@@ -5947,7 +6199,7 @@ mpack_error_data If the node does not contain exactly one entry with the given k
 
 **Result:** The value node for the given key, or a nil node in case of error
 
-**Call shape [`mpack_node_map_uint`](../document.lm2#L3478):**
+**Call shape [`mpack_node_map_uint`](../document.lm2#L3225):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_uint(input_node input_num)
@@ -5965,8 +6217,10 @@ Source: [mpack-node.h:1308](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_uint_optional ( mpack_node_t node , uint64_t num )
@@ -5985,7 +6239,7 @@ not exist, or a nil node in case of error
 
 see: mpack_node_is_missing()
 
-**Call shape [`mpack_node_map_uint_optional`](../document.lm2#L3488):**
+**Call shape [`mpack_node_map_uint_optional`](../document.lm2#L3235):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
@@ -6003,8 +6257,10 @@ Source: [mpack-node.h:1324](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
@@ -6019,7 +6275,7 @@ mpack_error_data if the given index is out of bounds
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_node_map_value_at`](../document.lm2#L3615):**
+**Call shape [`mpack_node_map_value_at`](../document.lm2#L3182):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_value_at(input_node input_index)
@@ -6037,7 +6293,7 @@ Source: [mpack-node.h:1265](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_missing ( mpack_node_t node )
@@ -6049,7 +6305,7 @@ Use mpack_node_is_missing() to return whether the node is missing.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_missing`](../document.lm2#L3008):**
+**Call shape [`mpack_node_missing`](../document.lm2#L5891):**
 
 ```lm2
 document\binary\mpack\mpack_node_missing(input_node)
@@ -6067,7 +6323,7 @@ Source: [mpack-node.h:725](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_nil ( mpack_node_t node )
@@ -6079,7 +6335,7 @@ Use mpack_node_is_nil() to return whether the node is nil.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_nil`](../document.lm2#L3014):**
+**Call shape [`mpack_node_nil`](../document.lm2#L5897):**
 
 ```lm2
 document\binary\mpack\mpack_node_nil(input_node)
@@ -6097,7 +6353,7 @@ Source: [mpack-node.h:717](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print ( mpack_node_t node )
@@ -6109,7 +6365,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_node_print_to_stdout().
 
-**Call shape [`mpack_node_print`](../document.lm2#L3020):**
+**Call shape [`mpack_node_print`](../document.lm2#L5903):**
 
 ```lm2
 document\binary\mpack\mpack_node_print(input_node)
@@ -6127,7 +6383,7 @@ Source: [mpack-node.h:675](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 
@@ -6145,7 +6401,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_print_to_buffer`](../document.lm2#L3527):**
+**Call shape [`mpack_node_print_to_buffer`](../document.lm2#L3094):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
@@ -6163,8 +6419,8 @@ Source: [mpack-node.h:632](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `node` | `mpack_node_t` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -6180,7 +6436,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_print_to_callback`](../document.lm2#L3464):**
+**Call shape [`mpack_node_print_to_callback`](../document.lm2#L3067):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
@@ -6198,8 +6454,8 @@ Source: [mpack-node.h:644](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `file` | `@c.FILE` | — |
+| `node` | `mpack_node_t` | — |
+| `file` | `@FILE` | — |
 
 ```c
 void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
@@ -6212,7 +6468,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_print_to_file`](../document.lm2#L3512):**
+**Call shape [`mpack_node_print_to_file`](../document.lm2#L3079):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_file(input_node input_file)
@@ -6230,7 +6486,7 @@ Source: [mpack-node.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
@@ -6243,7 +6499,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_print_to_stdout`](../document.lm2#L3026):**
+**Call shape [`mpack_node_print_to_stdout`](../document.lm2#L5909):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_stdout(input_node)
@@ -6261,7 +6517,9 @@ Source: [mpack-node.h:664](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mpack_node_raw_double ( mpack_node_t node )
@@ -6273,7 +6531,7 @@ mpack_error_type if the underlying value is not a float or double.
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_node_raw_double`](../document.lm2#L2877):**
+**Call shape [`mpack_node_raw_double`](../document.lm2#L5846):**
 
 ```lm2
 document\binary\mpack\mpack_node_raw_double(input_node)
@@ -6291,7 +6549,9 @@ Source: [mpack-node.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_raw_float ( mpack_node_t node )
@@ -6303,7 +6563,7 @@ mpack_error_type if the underlying value is not a float.
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_node_raw_float`](../document.lm2#L2852):**
+**Call shape [`mpack_node_raw_float`](../document.lm2#L5821):**
 
 ```lm2
 document\binary\mpack\mpack_node_raw_float(input_node)
@@ -6321,7 +6581,9 @@ Source: [mpack-node.h:864](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_str ( mpack_node_t node )
@@ -6342,7 +6604,7 @@ see: mpack_node_copy_cstr()
 see: mpack_node_cstr_alloc()
 see: mpack_node_utf8_cstr_alloc()
 
-**Call shape [`mpack_node_str`](../document.lm2#L2784):**
+**Call shape [`mpack_node_str`](../document.lm2#L5588):**
 
 ```lm2
 document\binary\mpack\mpack_node_str(input_node)
@@ -6360,7 +6622,9 @@ Source: [mpack-node.h:1003](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_node_strlen ( mpack_node_t node )
@@ -6374,7 +6638,7 @@ If this node is not a str, `mpack_error_type` is raised and zero is returned.
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_node_strlen`](../document.lm2#L2971):**
+**Call shape [`mpack_node_strlen`](../document.lm2#L5783):**
 
 ```lm2
 document\binary\mpack\mpack_node_strlen(input_node)
@@ -6392,7 +6656,9 @@ Source: [mpack-node.h:993](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_node_tag ( mpack_node_t node )
@@ -6402,7 +6668,7 @@ Returns a tag describing the given node, or a nil tag if the tree is in an error
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_node_tag`](../document.lm2#L2804):**
+**Call shape [`mpack_node_tag`](../document.lm2#L5710):**
 
 ```lm2
 document\binary\mpack\mpack_node_tag(input_node)
@@ -6420,7 +6686,9 @@ Source: [mpack-node.h:623](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_node_timestamp ( mpack_node_t node )
@@ -6436,7 +6704,7 @@ Node Value Functions
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_node_timestamp`](../document.lm2#L2814):**
+**Call shape [`mpack_node_timestamp`](../document.lm2#L5720):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp(input_node)
@@ -6454,7 +6722,9 @@ Source: [mpack-node.c:1424](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_timestamp_nanoseconds ( mpack_node_t node )
@@ -6468,7 +6738,7 @@ mpack_error_type if the underlying value is not a timestamp.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_node_timestamp_nanoseconds`](../document.lm2#L2859):**
+**Call shape [`mpack_node_timestamp_nanoseconds`](../document.lm2#L5828):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
@@ -6486,7 +6756,9 @@ Source: [mpack-node.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
@@ -6500,7 +6772,7 @@ mpack_error_type if the underlying value is not a timestamp.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_node_timestamp_seconds`](../document.lm2#L2745):**
+**Call shape [`mpack_node_timestamp_seconds`](../document.lm2#L5673):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp_seconds(input_node)
@@ -6518,7 +6790,7 @@ Source: [mpack-node.h:894](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_true ( mpack_node_t node )
@@ -6528,7 +6800,7 @@ Checks if the given node is of bool type with value true, raising mpack_error_ty
 
 **Native result:** `void`.
 
-**Call shape [`mpack_node_true`](../document.lm2#L3032):**
+**Call shape [`mpack_node_true`](../document.lm2#L5915):**
 
 ```lm2
 document\binary\mpack\mpack_node_true(input_node)
@@ -6546,7 +6818,9 @@ Source: [mpack-node.h:739](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `mpack_type_t`.
 
 ```c
 mpack_type_t mpack_node_type ( mpack_node_t node )
@@ -6556,7 +6830,7 @@ Returns the type of the node.
 
 **Native result:** `mpack_type_t`.
 
-**Call shape [`mpack_node_type`](../document.lm2#L2824):**
+**Call shape [`mpack_node_type`](../document.lm2#L5730):**
 
 ```lm2
 document\binary\mpack\mpack_node_type(input_node)
@@ -6574,7 +6848,9 @@ Source: [mpack-node.h:696](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t mpack_node_u16 ( mpack_node_t node )
@@ -6584,7 +6860,7 @@ Returns the 16-bit unsigned value of the node. If this node is not of a compatib
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mpack_node_u16`](../document.lm2#L2835):**
+**Call shape [`mpack_node_u16`](../document.lm2#L5804):**
 
 ```lm2
 document\binary\mpack\mpack_node_u16(input_node)
@@ -6602,7 +6878,9 @@ Source: [mpack-node.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_u32 ( mpack_node_t node )
@@ -6612,7 +6890,7 @@ Returns the 32-bit unsigned value of the node. If this node is not of a compatib
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mpack_node_u32`](../document.lm2#L2866):**
+**Call shape [`mpack_node_u32`](../document.lm2#L5835):**
 
 ```lm2
 document\binary\mpack\mpack_node_u32(input_node)
@@ -6630,7 +6908,9 @@ Source: [mpack-node.h:775](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t mpack_node_u64 ( mpack_node_t node )
@@ -6640,7 +6920,7 @@ Returns the 64-bit unsigned value of the node. If this node is not of a compatib
 
 **Native result:** `uint64_t`.
 
-**Call shape [`mpack_node_u64`](../document.lm2#L2884):**
+**Call shape [`mpack_node_u64`](../document.lm2#L5853):**
 
 ```lm2
 document\binary\mpack\mpack_node_u64(input_node)
@@ -6658,7 +6938,9 @@ Source: [mpack-node.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t mpack_node_u8 ( mpack_node_t node )
@@ -6668,7 +6950,7 @@ Returns the 8-bit unsigned value of the node. If this node is not of a compatibl
 
 **Native result:** `uint8_t`.
 
-**Call shape [`mpack_node_u8`](../document.lm2#L2895):**
+**Call shape [`mpack_node_u8`](../document.lm2#L5864):**
 
 ```lm2
 document\binary\mpack\mpack_node_u8(input_node)
@@ -6686,7 +6968,9 @@ Source: [mpack-node.h:751](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 unsigned int mpack_node_uint ( mpack_node_t node )
@@ -6700,7 +6984,7 @@ mpack_error_type If the node is not an integer type or does not fit in the range
 
 **Native result:** `unsigned int`.
 
-**Call shape [`mpack_node_uint`](../document.lm2#L2981):**
+**Call shape [`mpack_node_uint`](../document.lm2#L5793):**
 
 ```lm2
 document\binary\mpack\mpack_node_uint(input_node)
@@ -6718,8 +7002,10 @@ Source: [mpack-node.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.mpack_node_t` | The node from which to allocate and copy string data |
+| `node` | `mpack_node_t` | The node from which to allocate and copy string data |
 | `maxsize` | `size_t` | The maximum size to allocate, including the null-terminator |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_node_utf8_cstr_alloc ( mpack_node_t node , size_t maxsize )
@@ -6738,7 +7024,7 @@ mpack_error_memory If an allocation failure occurs
 
 **Result:** The allocated string, or NULL if any error occurs.
 
-**Call shape [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3644):**
+**Call shape [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3211):**
 
 ```lm2
 document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
@@ -6756,7 +7042,9 @@ Source: [mpack-node.h:1146](https://github.com/ludocode/mpack/blob/79d3fcd3e0433
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
@@ -6777,7 +7065,7 @@ to/from JSON.
 see: mpack_read_tag()
 see: mpack_discard()
 
-**Call shape [`mpack_peek_tag`](../document.lm2#L6047):**
+**Call shape [`mpack_peek_tag`](../document.lm2#L6345):**
 
 ```lm2
 document\binary\mpack\mpack_peek_tag(input_reader)
@@ -6795,7 +7083,7 @@ Source: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -6808,7 +7096,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_print_data_to_stdout().
 
-**Call shape [`mpack_print`](../document.lm2#L3187):**
+**Call shape [`mpack_print`](../document.lm2#L2779):**
 
 ```lm2
 document\binary\mpack\mpack_print(input_data input_len)
@@ -6826,8 +7114,8 @@ Source: [mpack-reader.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `print` | `@mpack_print_t` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -6836,7 +7124,7 @@ void mpack_print_append ( mpack_print_t * print , const char * data , size_t cou
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_append`](../document.lm2#L3770):**
+**Call shape [`mpack_print_append`](../document.lm2#L3483):**
 
 ```lm2
 document\binary\mpack\mpack_print_append(input_print input_data input_count)
@@ -6856,8 +7144,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `print` | `@mpack_print_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char * cstr )
@@ -6865,7 +7153,7 @@ MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char *
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_append_cstr`](../document.lm2#L3757):**
+**Call shape [`mpack_print_append_cstr`](../document.lm2#L3470):**
 
 ```lm2
 document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
@@ -6885,7 +7173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `data_size` | `size_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
@@ -6904,7 +7192,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_data_to_buffer`](../document.lm2#L3268):**
+**Call shape [`mpack_print_data_to_buffer`](../document.lm2#L2860):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -6922,9 +7210,9 @@ Source: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `size` | `size_t` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -6940,7 +7228,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_data_to_callback`](../document.lm2#L3237):**
+**Call shape [`mpack_print_data_to_callback`](../document.lm2#L2829):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -6958,9 +7246,9 @@ Source: [mpack-reader.h:842](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `file` | `@c.FILE` | — |
+| `file` | `@FILE` | — |
 
 ```c
 void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
@@ -6970,7 +7258,7 @@ Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_data_to_file`](../document.lm2#L3251):**
+**Call shape [`mpack_print_data_to_file`](../document.lm2#L2843):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -6988,7 +7276,7 @@ Source: [mpack-reader.h:853](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -6999,7 +7287,7 @@ Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_data_to_stdout`](../document.lm2#L3194):**
+**Call shape [`mpack_print_data_to_stdout`](../document.lm2#L2786):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
@@ -7018,7 +7306,7 @@ Source: [mpack-reader.h:859](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 | Name | LMX type | Meaning |
 |---|---|---|
 | `context` | `@` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -7027,7 +7315,7 @@ void mpack_print_file_callback ( void * context , const char * data , size_t cou
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_file_callback`](../document.lm2#L3689):**
+**Call shape [`mpack_print_file_callback`](../document.lm2#L3307):**
 
 ```lm2
 document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
@@ -7047,7 +7335,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
+| `print` | `@mpack_print_t` | — |
 
 ```c
 void mpack_print_flush ( mpack_print_t * print )
@@ -7055,7 +7343,7 @@ void mpack_print_flush ( mpack_print_t * print )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_flush`](../document.lm2#L5953):**
+**Call shape [`mpack_print_flush`](../document.lm2#L6215):**
 
 ```lm2
 document\binary\mpack\mpack_print_flush(input_print)
@@ -7075,8 +7363,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@c.FILE` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `file` | `@FILE` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -7087,7 +7375,7 @@ Converts the MessagePack contained in the given `FILE*` to pseudo-JSON for debug
 
 **Native result:** `void`.
 
-**Call shape [`mpack_print_stdfile_to_callback`](../document.lm2#L3746):**
+**Call shape [`mpack_print_stdfile_to_callback`](../document.lm2#L3294):**
 
 ```lm2
 document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -7105,7 +7393,7 @@ Source: [mpack-reader.h:867](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader |
+| `reader` | `@mpack_reader_t` | The MPack reader |
 | `p` | `@char` | The buffer in which to copy the bytes |
 | `count` | `size_t` | The number of bytes to read |
 
@@ -7127,7 +7415,7 @@ to the size of the object.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_read_bytes`](../document.lm2#L4663):**
+**Call shape [`mpack_read_bytes`](../document.lm2#L4016):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -7145,8 +7433,10 @@ Source: [mpack-reader.h:499](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t count )
@@ -7161,7 +7451,7 @@ Returns NULL if any error occurs, or if count is zero.
 
 **Native result:** `char *`.
 
-**Call shape [`mpack_read_bytes_alloc`](../document.lm2#L4801):**
+**Call shape [`mpack_read_bytes_alloc`](../document.lm2#L4270):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -7179,9 +7469,11 @@ Source: [mpack-reader.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
-| `null_terminated` | `c.bool` | — |
+| `null_terminated` | `native_bool` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bool null_terminated )
@@ -7191,7 +7483,7 @@ This can optionally add a null-terminator, but it does not check whether the dat
 
 **Native result:** `char *`.
 
-**Call shape [`mpack_read_bytes_alloc_impl`](../document.lm2#L4864):**
+**Call shape [`mpack_read_bytes_alloc_impl`](../document.lm2#L4333):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -7209,8 +7501,10 @@ Source: [mpack-reader.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -7246,7 +7540,7 @@ mpack_error_too_big if the requested size is larger than the buffer size
 
 see: mpack_should_read_bytes_inplace()
 
-**Call shape [`mpack_read_bytes_inplace`](../document.lm2#L4763):**
+**Call shape [`mpack_read_bytes_inplace`](../document.lm2#L4206):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -7264,7 +7558,7 @@ Source: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 | `byte_count` | `size_t` | — |
@@ -7299,7 +7593,7 @@ see: mpack_peek_tag()
 see: mpack_expect_cstr()
 see: mpack_expect_utf8_cstr()
 
-**Call shape [`mpack_read_cstr`](../document.lm2#L4697):**
+**Call shape [`mpack_read_cstr`](../document.lm2#L4050):**
 
 ```lm2
 document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -7317,7 +7611,7 @@ Source: [mpack-reader.h:544](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -7329,7 +7623,7 @@ Reads count bytes into p, deferring to mpack_read_native_straddle() if more byte
 
 **Native result:** `void`.
 
-**Call shape [`mpack_read_native`](../document.lm2#L4672):**
+**Call shape [`mpack_read_native`](../document.lm2#L4025):**
 
 ```lm2
 document\binary\mpack\mpack_read_native(input_reader input_p input_count)
@@ -7347,7 +7641,7 @@ Source: [mpack-reader.h:916](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -7359,7 +7653,7 @@ Reads count bytes into p. Used when there are not enough bytes left in the buffe
 
 **Native result:** `void`.
 
-**Call shape [`mpack_read_native_straddle`](../document.lm2#L4680):**
+**Call shape [`mpack_read_native_straddle`](../document.lm2#L4033):**
 
 ```lm2
 document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -7377,7 +7671,9 @@ Source: [mpack-reader.c:292](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
@@ -7406,7 +7702,7 @@ see: mpack_done_str()
 see: mpack_done_bin()
 see: mpack_done_ext()
 
-**Call shape [`mpack_read_tag`](../document.lm2#L6053):**
+**Call shape [`mpack_read_tag`](../document.lm2#L6351):**
 
 ```lm2
 document\binary\mpack\mpack_read_tag(input_reader)
@@ -7424,8 +7720,10 @@ Source: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_read_timestamp ( mpack_reader_t * reader , size_t size )
@@ -7447,7 +7745,7 @@ timestamp sizes, or if the nanoseconds are out of range.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_read_timestamp`](../document.lm2#L4848):**
+**Call shape [`mpack_read_timestamp`](../document.lm2#L4317):**
 
 ```lm2
 document\binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -7465,7 +7763,7 @@ Source: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `byte_count` | `size_t` | — |
 
@@ -7496,7 +7794,7 @@ mpack_error_type if the string contains invalid UTF-8.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_read_utf8`](../document.lm2#L4650):**
+**Call shape [`mpack_read_utf8`](../document.lm2#L4003):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -7514,7 +7812,7 @@ Source: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 | `byte_count` | `size_t` | — |
@@ -7552,7 +7850,7 @@ mpack_expect_utf8_cstr() if it's a string.
 see: mpack_peek_tag()
 see: mpack_expect_utf8_cstr()
 
-**Call shape [`mpack_read_utf8_cstr`](../document.lm2#L4707):**
+**Call shape [`mpack_read_utf8_cstr`](../document.lm2#L4060):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -7570,8 +7868,10 @@ Source: [mpack-reader.h:572](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_read_utf8_inplace ( mpack_reader_t * reader , size_t count )
@@ -7611,7 +7911,7 @@ mpack_error_too_big if the requested size is larger than the buffer size
 
 see: mpack_should_read_bytes_inplace()
 
-**Call shape [`mpack_read_utf8_inplace`](../document.lm2#L4771):**
+**Call shape [`mpack_read_utf8_inplace`](../document.lm2#L4214):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -7629,7 +7929,9 @@ Source: [mpack-reader.h:658](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
@@ -7643,7 +7945,7 @@ see: mpack_reader_set_context
 see: mpack_reader_set_fill
 see: mpack_reader_set_skip
 
-**Call shape [`mpack_reader_context`](../document.lm2#L6195):**
+**Call shape [`mpack_reader_context`](../document.lm2#L6381):**
 
 ```lm2
 document\binary\mpack\mpack_reader_context(input_reader)
@@ -7661,7 +7963,9 @@ Source: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
@@ -7680,7 +7984,7 @@ see: mpack_read_tag()
 see: mpack_reader_flag_error()
 see: mpack_error_data
 
-**Call shape [`mpack_reader_destroy`](../document.lm2#L6021):**
+**Call shape [`mpack_reader_destroy`](../document.lm2#L6319):**
 
 ```lm2
 document\binary\mpack\mpack_reader_destroy(input_reader)
@@ -7698,8 +8002,10 @@ Source: [mpack-reader.h:260](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
@@ -7709,7 +8015,7 @@ Ensures there are at least `count` bytes left in the data, raising an error and 
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_reader_ensure`](../document.lm2#L4737):**
+**Call shape [`mpack_reader_ensure`](../document.lm2#L4244):**
 
 ```lm2
 document\binary\mpack\mpack_reader_ensure(input_reader input_count)
@@ -7727,8 +8033,10 @@ Source: [mpack-reader.h:900](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
@@ -7736,7 +8044,7 @@ bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_reader_ensure_straddle`](../document.lm2#L4743):**
+**Call shape [`mpack_reader_ensure_straddle`](../document.lm2#L4250):**
 
 ```lm2
 document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
@@ -7756,7 +8064,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
@@ -7769,7 +8079,7 @@ last time the error flag was checked. The error flag cannot be cleared.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_error`](../document.lm2#L6027):**
+**Call shape [`mpack_reader_error`](../document.lm2#L6325):**
 
 ```lm2
 document\binary\mpack\mpack_reader_error(input_reader)
@@ -7787,8 +8097,8 @@ Source: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7804,7 +8114,7 @@ error callback is called.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_flag_error`](../document.lm2#L4050):**
+**Call shape [`mpack_reader_flag_error`](../document.lm2#L3807):**
 
 ```lm2
 document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -7822,8 +8132,10 @@ Source: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7839,7 +8151,7 @@ this call is ignored and the actual error state of the reader is returned.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_flag_if_error`](../document.lm2#L4039):**
+**Call shape [`mpack_reader_flag_if_error`](../document.lm2#L3796):**
 
 ```lm2
 document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -7857,7 +8169,7 @@ Source: [mpack-reader.h:407](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
 | `buffer` | `@char` | The buffer with which to read MessagePack data. |
 | `size` | `size_t` | The size of the buffer. |
 | `count` | `size_t` | The number of bytes already in the buffer. |
@@ -7870,7 +8182,7 @@ Initializes an MPack reader with the given buffer. The reader does not assume ow
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_init`](../document.lm2#L4723):**
+**Call shape [`mpack_reader_init`](../document.lm2#L4076):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -7888,8 +8200,8 @@ Source: [mpack-reader.h:176](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | The data to parse. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `data` | `const_char_ptr` | The data to parse. |
 | `count` | `size_t` | The number of bytes pointed to by data. |
 
 ```c
@@ -7900,7 +8212,7 @@ Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The 
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_init_data`](../document.lm2#L3968):**
+**Call shape [`mpack_reader_init_data`](../document.lm2#L3586):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -7918,8 +8230,8 @@ Source: [mpack-reader.h:194](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7929,7 +8241,7 @@ Initializes an MPack reader directly into an error state. Use this if you are wr
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_init_error`](../document.lm2#L4058):**
+**Call shape [`mpack_reader_init_error`](../document.lm2#L3815):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -7947,8 +8259,8 @@ Source: [mpack-reader.h:188](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char * filename )
@@ -7960,7 +8272,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_reader_init_filename().
 
-**Call shape [`mpack_reader_init_file`](../document.lm2#L3946):**
+**Call shape [`mpack_reader_init_file`](../document.lm2#L3506):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -7978,8 +8290,8 @@ Source: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filename )
@@ -7991,7 +8303,7 @@ The file will be automatically opened and closed by the reader.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_init_filename`](../document.lm2#L3953):**
+**Call shape [`mpack_reader_init_filename`](../document.lm2#L3513):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -8009,9 +8321,9 @@ Source: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `stdfile` | `@c.FILE` | The FILE. |
-| `close_when_done` | `c.bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be closed when reading is done. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `stdfile` | `@FILE` | The FILE. |
+| `close_when_done` | `native_bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be closed when reading is done. |
 
 ```c
 void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool close_when_done )
@@ -8025,7 +8337,7 @@ warning: The reader is buffered. It will read data in advance of parsing it,
 and it may read more data than it parsed. See mpack_reader_remaining() to
 access the extra data.
 
-**Call shape [`mpack_reader_init_stdfile`](../document.lm2#L4462):**
+**Call shape [`mpack_reader_init_stdfile`](../document.lm2#L3931):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -8043,8 +8355,10 @@ Source: [mpack-reader.h:221](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader from which to query remaining data. |
-| `data` | `c.lmx_archives_mpack_readonly_char_0568350a16` | [out] A pointer to the remaining data, or NULL. |
+| `reader` | `@mpack_reader_t` | The MPack reader from which to query remaining data. |
+| `data` | `const_char_ptr_ptr` | [out] A pointer to the remaining data, or NULL. |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
@@ -8065,7 +8379,7 @@ Returns 0 if the reader is in an error state.
 
 **Result:** The number of bytes remaining in the buffer.
 
-**Call shape [`mpack_reader_remaining`](../document.lm2#L3923):**
+**Call shape [`mpack_reader_remaining`](../document.lm2#L3571):**
 
 ```lm2
 document\binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -8083,7 +8397,7 @@ Source: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
 | `context` | `@` | User data to pass to the reader callbacks. |
 
 ```c
@@ -8096,7 +8410,7 @@ Sets the custom pointer to pass to the reader callbacks, such as fill or teardow
 
 see: mpack_reader_context()
 
-**Call shape [`mpack_reader_set_context`](../document.lm2#L4446):**
+**Call shape [`mpack_reader_set_context`](../document.lm2#L3915):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -8114,8 +8428,8 @@ Source: [mpack-reader.h:285](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `error_fn` | `c.mpack_reader_error_t` | The function to call when an error is flagged on the reader. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `error_fn` | `mpack_reader_error_t` | The function to call when an error is flagged on the reader. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpack_reader_error_t error_fn )
@@ -8133,7 +8447,7 @@ what you can do from an error callback.
 
 see: mpack_reader_error_t
 
-**Call shape [`mpack_reader_set_error_handler`](../document.lm2#L4070):**
+**Call shape [`mpack_reader_set_error_handler`](../document.lm2#L3827):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -8151,8 +8465,8 @@ Source: [mpack-reader.h:346](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `fill` | `c.mpack_reader_fill_t` | The function to fetch additional data into the buffer. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `fill` | `mpack_reader_fill_t` | The function to fetch additional data into the buffer. |
 
 ```c
 void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill )
@@ -8173,7 +8487,7 @@ a custom pointer to pass to the fill function.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_set_fill`](../document.lm2#L4082):**
+**Call shape [`mpack_reader_set_fill`](../document.lm2#L3839):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -8191,8 +8505,8 @@ Source: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `skip` | `c.mpack_reader_skip_t` | The function to discard bytes from the source stream. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `skip` | `mpack_reader_skip_t` | The function to discard bytes from the source stream. |
 
 ```c
 void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip )
@@ -8212,7 +8526,7 @@ size. Data will be skipped with the fill function when necessary.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_set_skip`](../document.lm2#L4094):**
+**Call shape [`mpack_reader_set_skip`](../document.lm2#L3851):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -8230,8 +8544,8 @@ Source: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | The MPack reader. |
-| `teardown` | `c.mpack_reader_teardown_t` | The function to call when the reader is destroyed. |
+| `reader` | `@mpack_reader_t` | The MPack reader. |
+| `teardown` | `mpack_reader_teardown_t` | The function to call when the reader is destroyed. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_reader_teardown_t teardown )
@@ -8244,7 +8558,7 @@ a custom pointer to pass to the teardown function.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_reader_set_teardown`](../document.lm2#L4106):**
+**Call shape [`mpack_reader_set_teardown`](../document.lm2#L3863):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -8262,8 +8576,10 @@ Source: [mpack-reader.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , size_t count )
@@ -8271,7 +8587,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , 
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_track_bytes`](../document.lm2#L4782):**
+**Call shape [`mpack_reader_track_bytes`](../document.lm2#L4225):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
@@ -8291,7 +8607,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader )
@@ -8299,7 +8617,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader 
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_track_element`](../document.lm2#L6032):**
+**Call shape [`mpack_reader_track_element`](../document.lm2#L6330):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_element(input_reader)
@@ -8319,7 +8637,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * reader )
@@ -8327,7 +8647,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * re
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_track_peek_element`](../document.lm2#L6037):**
+**Call shape [`mpack_reader_track_peek_element`](../document.lm2#L6335):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_peek_element(input_reader)
@@ -8347,8 +8667,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * reader , size_t count )
@@ -8356,7 +8678,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * r
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_reader_track_str_bytes_all`](../document.lm2#L4788):**
+**Call shape [`mpack_reader_track_str_bytes_all`](../document.lm2#L4231):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
@@ -8380,13 +8702,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `used_size` | `size_t` | — |
 | `new_size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`mpack_realloc`](../document.lm2#L3731):**
+**Call shape [`mpack_realloc`](../document.lm2#L3349):**
 
 ```lm2
 document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
@@ -8406,7 +8730,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `d` | `c.uint64_t` | — |
+| `d` | `uint64_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
@@ -8420,7 +8746,7 @@ conversion.
 
 **Native result:** `float`.
 
-**Call shape [`mpack_shorten_raw_double_to_float`](../document.lm2#L3115):**
+**Call shape [`mpack_shorten_raw_double_to_float`](../document.lm2#L6917):**
 
 ```lm2
 document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
@@ -8438,8 +8764,10 @@ Source: [mpack-common.h:998](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -8459,7 +8787,7 @@ a normal read if the data is too large.
 
 see: mpack_read_bytes_inplace()
 
-**Call shape [`mpack_should_read_bytes_inplace`](../document.lm2#L4750):**
+**Call shape [`mpack_should_read_bytes_inplace`](../document.lm2#L4257):**
 
 ```lm2
 document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -8477,7 +8805,7 @@ Source: [mpack-reader.h:694](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -8488,7 +8816,7 @@ Skips bytes from the underlying stream. This is used only to skip the contents o
 
 **Native result:** `void`.
 
-**Call shape [`mpack_skip_bytes`](../document.lm2#L4813):**
+**Call shape [`mpack_skip_bytes`](../document.lm2#L4282):**
 
 ```lm2
 document\binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -8506,8 +8834,8 @@ Source: [mpack-reader.h:493](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
@@ -8526,7 +8854,7 @@ mpack_build_array() instead.
 see: mpack_finish_array()
 see: mpack_build_array() to count the number of elements automatically
 
-**Call shape [`mpack_start_array`](../document.lm2#L5619):**
+**Call shape [`mpack_start_array`](../document.lm2#L5423):**
 
 ```lm2
 document\binary\mpack\mpack_start_array(input_writer input_count)
@@ -8544,8 +8872,8 @@ Source: [mpack-writer.h:676](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
@@ -8555,7 +8883,7 @@ Opens a binary blob. `count` bytes should be written with calls to mpack_write_b
 
 **Native result:** `void`.
 
-**Call shape [`mpack_start_bin`](../document.lm2#L5627):**
+**Call shape [`mpack_start_bin`](../document.lm2#L5431):**
 
 ```lm2
 document\binary\mpack\mpack_start_bin(input_writer input_count)
@@ -8573,9 +8901,9 @@ Source: [mpack-writer.h:979](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `exttype` | `c.int8_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `exttype` | `int8_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count )
@@ -8590,7 +8918,7 @@ types [-128, -1] are reserved for future extensions of MessagePack.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_start_ext`](../document.lm2#L5330):**
+**Call shape [`mpack_start_ext`](../document.lm2#L5185):**
 
 ```lm2
 document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
@@ -8608,8 +8936,8 @@ Source: [mpack-writer.h:987](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
@@ -8632,7 +8960,7 @@ in the order they are written, consider use an array instead.
 see: mpack_finish_map()
 see: mpack_build_map() to count the number of key/value pairs automatically
 
-**Call shape [`mpack_start_map`](../document.lm2#L5634):**
+**Call shape [`mpack_start_map`](../document.lm2#L5438):**
 
 ```lm2
 document\binary\mpack\mpack_start_map(input_writer input_count)
@@ -8650,8 +8978,8 @@ Source: [mpack-writer.h:690](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
@@ -8667,7 +8995,7 @@ recommended, especially for compatibility with JSON.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_start_str`](../document.lm2#L5642):**
+**Call shape [`mpack_start_str`](../document.lm2#L5446):**
 
 ```lm2
 document\binary\mpack\mpack_start_str(input_writer input_count)
@@ -8694,7 +9022,7 @@ MPACK_INLINE void mpack_store_double ( char * p , double value )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_double`](../document.lm2#L5896):**
+**Call shape [`mpack_store_double`](../document.lm2#L3360):**
 
 ```lm2
 document\binary\mpack\mpack_store_double(input_p input_value)
@@ -8723,7 +9051,7 @@ MPACK_INLINE void mpack_store_float ( char * p , float value )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_float`](../document.lm2#L5907):**
+**Call shape [`mpack_store_float`](../document.lm2#L3371):**
 
 ```lm2
 document\binary\mpack\mpack_store_float(input_p input_value)
@@ -8744,7 +9072,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int16_t` | — |
+| `val` | `int16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
@@ -8752,7 +9080,7 @@ MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_i16`](../document.lm2#L5808):**
+**Call shape [`mpack_store_i16`](../document.lm2#L3382):**
 
 ```lm2
 document\binary\mpack\mpack_store_i16(input_p input_val)
@@ -8773,7 +9101,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int32_t` | — |
+| `val` | `int32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
@@ -8781,7 +9109,7 @@ MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_i32`](../document.lm2#L5819):**
+**Call shape [`mpack_store_i32`](../document.lm2#L3393):**
 
 ```lm2
 document\binary\mpack\mpack_store_i32(input_p input_val)
@@ -8802,7 +9130,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int64_t` | — |
+| `val` | `int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
@@ -8810,7 +9138,7 @@ MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_i64`](../document.lm2#L5830):**
+**Call shape [`mpack_store_i64`](../document.lm2#L3404):**
 
 ```lm2
 document\binary\mpack\mpack_store_i64(input_p input_val)
@@ -8831,7 +9159,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int8_t` | — |
+| `val` | `int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
@@ -8839,7 +9167,7 @@ MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_i8`](../document.lm2#L5841):**
+**Call shape [`mpack_store_i8`](../document.lm2#L3415):**
 
 ```lm2
 document\binary\mpack\mpack_store_i8(input_p input_val)
@@ -8860,7 +9188,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint16_t` | — |
+| `val` | `uint16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
@@ -8868,7 +9196,7 @@ MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_u16`](../document.lm2#L5852):**
+**Call shape [`mpack_store_u16`](../document.lm2#L3426):**
 
 ```lm2
 document\binary\mpack\mpack_store_u16(input_p input_val)
@@ -8889,7 +9217,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint32_t` | — |
+| `val` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
@@ -8897,7 +9225,7 @@ MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_u32`](../document.lm2#L5863):**
+**Call shape [`mpack_store_u32`](../document.lm2#L3437):**
 
 ```lm2
 document\binary\mpack\mpack_store_u32(input_p input_val)
@@ -8918,7 +9246,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint64_t` | — |
+| `val` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
@@ -8926,7 +9254,7 @@ MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_u64`](../document.lm2#L5874):**
+**Call shape [`mpack_store_u64`](../document.lm2#L3448):**
 
 ```lm2
 document\binary\mpack\mpack_store_u64(input_p input_val)
@@ -8947,7 +9275,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint8_t` | — |
+| `val` | `uint8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
@@ -8955,7 +9283,7 @@ MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_store_u8`](../document.lm2#L5885):**
+**Call shape [`mpack_store_u8`](../document.lm2#L3459):**
 
 ```lm2
 document\binary\mpack\mpack_store_u8(input_p input_val)
@@ -8975,8 +9303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_str_check_no_null ( const char * str , size_t bytes )
@@ -8986,7 +9316,7 @@ Returns true if the given string has no null bytes.
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_str_check_no_null`](../document.lm2#L3206):**
+**Call shape [`mpack_str_check_no_null`](../document.lm2#L2798):**
 
 ```lm2
 document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
@@ -9004,7 +9334,9 @@ Source: [mpack-common.h:1174](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mpack_strlen ( const char * s )
@@ -9012,7 +9344,7 @@ size_t mpack_strlen ( const char * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_strlen`](../document.lm2#L2643):**
+**Call shape [`mpack_strlen`](../document.lm2#L2692):**
 
 ```lm2
 document\binary\mpack\mpack_strlen(input_s)
@@ -9032,7 +9364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `c.int32_t` | — |
+| `count` | `int32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
@@ -9042,7 +9376,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
 
 deprecated: Renamed to mpack_tag_make_array().
 
-**Call shape [`mpack_tag_array`](../document.lm2#L2490):**
+**Call shape [`mpack_tag_array`](../document.lm2#L2732):**
 
 ```lm2
 document\binary\mpack\mpack_tag_array(input_count)
@@ -9060,7 +9394,9 @@ Source: [mpack-common.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
@@ -9075,7 +9411,7 @@ performed if MPACK_DEBUG is not set.)
 
 see: mpack_type_array
 
-**Call shape [`mpack_tag_array_count`](../document.lm2#L6314):**
+**Call shape [`mpack_tag_array_count`](../document.lm2#L6576):**
 
 ```lm2
 document\binary\mpack\mpack_tag_array_count(input_tag)
@@ -9093,7 +9429,9 @@ Source: [mpack-common.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `c.int32_t` | — |
+| `length` | `int32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
@@ -9103,7 +9441,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
 
 deprecated: Renamed to mpack_tag_make_bin().
 
-**Call shape [`mpack_tag_bin`](../document.lm2#L2504):**
+**Call shape [`mpack_tag_bin`](../document.lm2#L2746):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bin(input_length)
@@ -9121,7 +9459,9 @@ Source: [mpack-common.h:820](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
@@ -9136,7 +9476,7 @@ performed if MPACK_DEBUG is not set.)
 
 see: mpack_type_bin
 
-**Call shape [`mpack_tag_bin_length`](../document.lm2#L6320):**
+**Call shape [`mpack_tag_bin_length`](../document.lm2#L6582):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bin_length(input_tag)
@@ -9154,7 +9494,9 @@ Source: [mpack-common.h:567](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.bool` | — |
+| `value` | `native_bool` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
@@ -9164,7 +9506,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
 
 deprecated: Renamed to mpack_tag_make_bool().
 
-**Call shape [`mpack_tag_bool`](../document.lm2#L2474):**
+**Call shape [`mpack_tag_bool`](../document.lm2#L6163):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bool(input_value)
@@ -9182,7 +9524,9 @@ Source: [mpack-common.h:766](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
@@ -9195,7 +9539,7 @@ performed if MPACK_DEBUG is not set.)
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_tag_bool_value`](../document.lm2#L6274):**
+**Call shape [`mpack_tag_bool_value`](../document.lm2#L6566):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bool_value(input_tag)
@@ -9213,7 +9557,9 @@ Source: [mpack-common.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
@@ -9231,7 +9577,7 @@ see: mpack_type_str
 see: mpack_type_bin
 see: mpack_type_ext
 
-**Call shape [`mpack_tag_bytes`](../document.lm2#L6326):**
+**Call shape [`mpack_tag_bytes`](../document.lm2#L6588):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bytes(input_tag)
@@ -9249,8 +9595,10 @@ Source: [mpack-common.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `left` | `c.mpack_tag_t` | — |
-| `right` | `c.mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | — |
+| `right` | `mpack_tag_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
@@ -9269,7 +9617,7 @@ This behaviour is up for debate; see comments in the definition of mpack_tag_cmp
 
 See mpack_tag_equal() for more information on when tags are considered equal.
 
-**Call shape [`mpack_tag_cmp`](../document.lm2#L3059):**
+**Call shape [`mpack_tag_cmp`](../document.lm2#L6009):**
 
 ```lm2
 document\binary\mpack\mpack_tag_cmp(input_left input_right)
@@ -9287,7 +9635,7 @@ Source: [mpack-common.h:652](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `c.mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 
@@ -9302,7 +9650,7 @@ it uses snprintf().) It's strictly for debugging purposes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tag_debug_describe`](../document.lm2#L3658):**
+**Call shape [`mpack_tag_debug_describe`](../document.lm2#L3261):**
 
 ```lm2
 document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
@@ -9320,10 +9668,10 @@ Source: [mpack-common.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `c.mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
-| `prefix` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `prefix` | `const_char_ptr` | — |
 | `prefix_size` | `size_t` | — |
 
 ```c
@@ -9340,7 +9688,7 @@ type. Pass NULL if not a bin or ext.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tag_debug_pseudo_json`](../document.lm2#L3676):**
+**Call shape [`mpack_tag_debug_pseudo_json`](../document.lm2#L3279):**
 
 ```lm2
 document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
@@ -9360,6 +9708,8 @@ Source: [mpack-common.h:689](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 |---|---|---|
 | `value` | `double` | — |
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 ```
@@ -9368,7 +9718,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 
 deprecated: Renamed to mpack_tag_make_double().
 
-**Call shape [`mpack_tag_double`](../document.lm2#L3140):**
+**Call shape [`mpack_tag_double`](../document.lm2#L2712):**
 
 ```lm2
 document\binary\mpack\mpack_tag_double(input_value)
@@ -9386,8 +9736,10 @@ Source: [mpack-common.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `left` | `c.mpack_tag_t` | — |
-| `right` | `c.mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | — |
+| `right` | `mpack_tag_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
@@ -9409,7 +9761,7 @@ warning: Floating point numbers are compared bit-for-bit, not using the language
 operator==. This means that NaNs with matching representation will compare equal.
 This behaviour is up for debate; see comments in the definition of mpack_tag_cmp().
 
-**Call shape [`mpack_tag_equal`](../document.lm2#L3046):**
+**Call shape [`mpack_tag_equal`](../document.lm2#L6022):**
 
 ```lm2
 document\binary\mpack\mpack_tag_equal(input_left input_right)
@@ -9427,8 +9779,10 @@ Source: [mpack-common.h:668](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `exttype` | `c.int8_t` | — |
-| `length` | `c.int32_t` | — |
+| `exttype` | `int8_t` | — |
+| `length` | `int32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
@@ -9438,7 +9792,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
 
 deprecated: Renamed to mpack_tag_make_ext().
 
-**Call shape [`mpack_tag_ext`](../document.lm2#L3162):**
+**Call shape [`mpack_tag_ext`](../document.lm2#L2888):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext(input_exttype input_length)
@@ -9456,7 +9810,9 @@ Source: [mpack-common.h:826](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
@@ -9473,7 +9829,7 @@ note: This requires `MPACK_EXTENSIONS`.
 
 see: mpack_type_ext
 
-**Call shape [`mpack_tag_ext_exttype`](../document.lm2#L6294):**
+**Call shape [`mpack_tag_ext_exttype`](../document.lm2#L6546):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext_exttype(input_tag)
@@ -9491,7 +9847,9 @@ Source: [mpack-common.h:596](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
@@ -9508,7 +9866,7 @@ note: This requires `MPACK_EXTENSIONS`.
 
 see: mpack_type_ext
 
-**Call shape [`mpack_tag_ext_length`](../document.lm2#L6332):**
+**Call shape [`mpack_tag_ext_length`](../document.lm2#L6594):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext_length(input_tag)
@@ -9526,6 +9884,8 @@ Source: [mpack-common.h:581](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 ```
@@ -9534,7 +9894,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 
 deprecated: Renamed to mpack_tag_make_false().
 
-**Call shape [`mpack_tag_false`](../document.lm2#L5916):**
+**Call shape [`mpack_tag_false`](../document.lm2#L6178):**
 
 ```lm2
 document\binary\mpack\mpack_tag_false()
@@ -9554,6 +9914,8 @@ Source: [mpack-common.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 |---|---|---|
 | `value` | `float` | — |
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 ```
@@ -9562,7 +9924,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 
 deprecated: Renamed to mpack_tag_make_float().
 
-**Call shape [`mpack_tag_float`](../document.lm2#L3150):**
+**Call shape [`mpack_tag_float`](../document.lm2#L2722):**
 
 ```lm2
 document\binary\mpack\mpack_tag_float(input_value)
@@ -9580,7 +9942,9 @@ Source: [mpack-common.h:792](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.int64_t` | — |
+| `value` | `int64_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
@@ -9590,7 +9954,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
 
 deprecated: Renamed to mpack_tag_make_int().
 
-**Call shape [`mpack_tag_int`](../document.lm2#L2519):**
+**Call shape [`mpack_tag_int`](../document.lm2#L2761):**
 
 ```lm2
 document\binary\mpack\mpack_tag_int(input_value)
@@ -9608,7 +9972,9 @@ Source: [mpack-common.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
@@ -9628,7 +9994,7 @@ type is `mpack_type_int`.
 
 see: mpack_type_int
 
-**Call shape [`mpack_tag_int_value`](../document.lm2#L6284):**
+**Call shape [`mpack_tag_int_value`](../document.lm2#L6536):**
 
 ```lm2
 document\binary\mpack\mpack_tag_int_value(input_tag)
@@ -9646,7 +10012,9 @@ Source: [mpack-common.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `c.uint32_t` | — |
+| `count` | `uint32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
@@ -9656,7 +10024,7 @@ Generates an array tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_array`](../document.lm2#L3081):**
+**Call shape [`mpack_tag_make_array`](../document.lm2#L6883):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_array(input_count)
@@ -9674,7 +10042,9 @@ Source: [mpack-common.h:373](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `c.uint32_t` | — |
+| `length` | `uint32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
@@ -9684,7 +10054,7 @@ Generates a bin tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_bin`](../document.lm2#L3097):**
+**Call shape [`mpack_tag_make_bin`](../document.lm2#L6899):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_bin(input_length)
@@ -9702,7 +10072,9 @@ Source: [mpack-common.h:397](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.bool` | — |
+| `value` | `native_bool` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
@@ -9712,7 +10084,7 @@ Generates a bool tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_bool`](../document.lm2#L2480):**
+**Call shape [`mpack_tag_make_bool`](../document.lm2#L6169):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_bool(input_value)
@@ -9730,8 +10102,10 @@ Source: [mpack-common.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `exttype` | `c.int8_t` | — |
-| `length` | `c.uint32_t` | — |
+| `exttype` | `int8_t` | — |
+| `length` | `uint32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
@@ -9743,7 +10117,7 @@ Generates an ext tag.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_tag_make_ext`](../document.lm2#L3175):**
+**Call shape [`mpack_tag_make_ext`](../document.lm2#L2901):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
@@ -9761,6 +10135,8 @@ Source: [mpack-common.h:406](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_false ( void )
 ```
@@ -9769,7 +10145,7 @@ Generates a bool tag with value false.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_false`](../document.lm2#L5922):**
+**Call shape [`mpack_tag_make_false`](../document.lm2#L6184):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_false()
@@ -9787,7 +10163,9 @@ Source: [mpack-common.h:321](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.int64_t` | — |
+| `value` | `int64_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
@@ -9797,7 +10175,7 @@ Generates a signed int tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_int`](../document.lm2#L2525):**
+**Call shape [`mpack_tag_make_int`](../document.lm2#L2767):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_int(input_value)
@@ -9815,7 +10193,9 @@ Source: [mpack-common.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `c.uint32_t` | — |
+| `count` | `uint32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
@@ -9825,7 +10205,7 @@ Generates a map tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_map`](../document.lm2#L3087):**
+**Call shape [`mpack_tag_make_map`](../document.lm2#L6889):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_map(input_count)
@@ -9843,6 +10223,8 @@ Source: [mpack-common.h:381](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_nil ( void )
 ```
@@ -9851,7 +10233,7 @@ Generates a nil tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_nil`](../document.lm2#L5928):**
+**Call shape [`mpack_tag_make_nil`](../document.lm2#L6190):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_nil()
@@ -9869,7 +10251,7 @@ Source: [mpack-common.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_double ( uint64_t value )
@@ -9891,7 +10273,7 @@ Source: [mpack-common.h:363](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.uint32_t` | — |
+| `value` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_float ( uint32_t value )
@@ -9913,7 +10295,9 @@ Source: [mpack-common.h:349](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `c.uint32_t` | — |
+| `length` | `uint32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
@@ -9923,7 +10307,7 @@ Generates a str tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_str`](../document.lm2#L3103):**
+**Call shape [`mpack_tag_make_str`](../document.lm2#L6905):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_str(input_length)
@@ -9941,6 +10325,8 @@ Source: [mpack-common.h:389](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_true ( void )
 ```
@@ -9949,7 +10335,7 @@ Generates a bool tag with value true.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_true`](../document.lm2#L5934):**
+**Call shape [`mpack_tag_make_true`](../document.lm2#L6196):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_true()
@@ -9967,7 +10353,9 @@ Source: [mpack-common.h:313](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
@@ -9977,7 +10365,7 @@ Generates an unsigned int tag.
 
 **Native result:** `mpack_tag_t`.
 
-**Call shape [`mpack_tag_make_uint`](../document.lm2#L3125):**
+**Call shape [`mpack_tag_make_uint`](../document.lm2#L6927):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_uint(input_value)
@@ -9995,7 +10383,9 @@ Source: [mpack-common.h:337](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `count` | `c.int32_t` | — |
+| `count` | `int32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
@@ -10005,7 +10395,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
 
 deprecated: Renamed to mpack_tag_make_map().
 
-**Call shape [`mpack_tag_map`](../document.lm2#L2495):**
+**Call shape [`mpack_tag_map`](../document.lm2#L2737):**
 
 ```lm2
 document\binary\mpack\mpack_tag_map(input_count)
@@ -10023,7 +10413,9 @@ Source: [mpack-common.h:810](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
@@ -10038,7 +10430,7 @@ performed if MPACK_DEBUG is not set.)
 
 see: mpack_type_map
 
-**Call shape [`mpack_tag_map_count`](../document.lm2#L6338):**
+**Call shape [`mpack_tag_map_count`](../document.lm2#L6600):**
 
 ```lm2
 document\binary\mpack\mpack_tag_map_count(input_tag)
@@ -10056,6 +10448,8 @@ Source: [mpack-common.h:541](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 ```
@@ -10064,7 +10458,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 
 deprecated: Renamed to mpack_tag_make_nil().
 
-**Call shape [`mpack_tag_nil`](../document.lm2#L5939):**
+**Call shape [`mpack_tag_nil`](../document.lm2#L6201):**
 
 ```lm2
 document\binary\mpack\mpack_tag_nil()
@@ -10082,7 +10476,7 @@ Source: [mpack-common.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_tag_raw_double_value ( mpack_tag_t * tag )
@@ -10104,7 +10498,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_tag_raw_float_value ( mpack_tag_t * tag )
@@ -10126,7 +10520,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `length` | `c.int32_t` | — |
+| `length` | `int32_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
@@ -10136,7 +10532,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
 
 deprecated: Renamed to mpack_tag_make_str().
 
-**Call shape [`mpack_tag_str`](../document.lm2#L2509):**
+**Call shape [`mpack_tag_str`](../document.lm2#L2751):**
 
 ```lm2
 document\binary\mpack\mpack_tag_str(input_length)
@@ -10154,7 +10550,9 @@ Source: [mpack-common.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
@@ -10169,7 +10567,7 @@ performed if MPACK_DEBUG is not set.)
 
 see: mpack_type_str
 
-**Call shape [`mpack_tag_str_length`](../document.lm2#L6344):**
+**Call shape [`mpack_tag_str_length`](../document.lm2#L6606):**
 
 ```lm2
 document\binary\mpack\mpack_tag_str_length(input_tag)
@@ -10187,6 +10585,8 @@ Source: [mpack-common.h:554](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 No arguments.
 
+**LMX result type:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 ```
@@ -10195,7 +10595,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 
 deprecated: Renamed to mpack_tag_make_true().
 
-**Call shape [`mpack_tag_true`](../document.lm2#L5944):**
+**Call shape [`mpack_tag_true`](../document.lm2#L6206):**
 
 ```lm2
 document\binary\mpack\mpack_tag_true()
@@ -10213,7 +10613,9 @@ Source: [mpack-common.h:771](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `mpack_type_t`.
 
 ```c
 MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
@@ -10223,7 +10625,7 @@ Gets the type of a tag.
 
 **Native result:** `mpack_type_t`.
 
-**Call shape [`mpack_tag_type`](../document.lm2#L6304):**
+**Call shape [`mpack_tag_type`](../document.lm2#L6556):**
 
 ```lm2
 document\binary\mpack\mpack_tag_type(input_tag)
@@ -10241,7 +10643,9 @@ Source: [mpack-common.h:429](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
+
+**LMX result type:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
@@ -10251,7 +10655,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
 
 deprecated: Renamed to mpack_tag_make_uint().
 
-**Call shape [`mpack_tag_uint`](../document.lm2#L3130):**
+**Call shape [`mpack_tag_uint`](../document.lm2#L6932):**
 
 ```lm2
 document\binary\mpack\mpack_tag_uint(input_value)
@@ -10269,7 +10673,9 @@ Source: [mpack-common.h:786](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
@@ -10289,7 +10695,7 @@ type is `mpack_type_uint`.
 
 see: mpack_type_uint
 
-**Call shape [`mpack_tag_uint_value`](../document.lm2#L6354):**
+**Call shape [`mpack_tag_uint_value`](../document.lm2#L6616):**
 
 ```lm2
 document\binary\mpack\mpack_tag_uint_value(input_tag)
@@ -10307,9 +10713,11 @@ Source: [mpack-common.h:466](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t count )
@@ -10317,7 +10725,7 @@ mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t cou
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_bytes`](../document.lm2#L4968):**
+**Call shape [`mpack_track_bytes`](../document.lm2#L4720):**
 
 ```lm2
 document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
@@ -10337,7 +10745,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
@@ -10345,7 +10755,7 @@ mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_check_empty`](../document.lm2#L6364):**
+**Call shape [`mpack_track_check_empty`](../document.lm2#L6626):**
 
 ```lm2
 document\binary\mpack\mpack_track_check_empty(input_track)
@@ -10365,8 +10775,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `cancel` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `cancel` | `native_bool` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
@@ -10374,7 +10786,7 @@ mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_destroy`](../document.lm2#L4937):**
+**Call shape [`mpack_track_destroy`](../document.lm2#L4689):**
 
 ```lm2
 document\binary\mpack\mpack_track_destroy(input_track input_cancel)
@@ -10394,8 +10806,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
@@ -10403,7 +10817,7 @@ mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_element`](../document.lm2#L4948):**
+**Call shape [`mpack_track_element`](../document.lm2#L4700):**
 
 ```lm2
 document\binary\mpack\mpack_track_element(input_track input_read)
@@ -10423,7 +10837,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_grow ( mpack_track_t * track )
@@ -10431,7 +10847,7 @@ mpack_error_t mpack_track_grow ( mpack_track_t * track )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_grow`](../document.lm2#L6369):**
+**Call shape [`mpack_track_grow`](../document.lm2#L6631):**
 
 ```lm2
 document\binary\mpack\mpack_track_grow(input_track)
@@ -10451,7 +10867,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_init ( mpack_track_t * track )
@@ -10461,7 +10879,7 @@ seems like a reasonable number. we grow by doubling, and it only needs to be as 
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_init`](../document.lm2#L6376):**
+**Call shape [`mpack_track_init`](../document.lm2#L6638):**
 
 ```lm2
 document\binary\mpack\mpack_track_init(input_track)
@@ -10479,8 +10897,10 @@ Source: [mpack-common.c:362](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
@@ -10488,7 +10908,7 @@ mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_peek_element`](../document.lm2#L4954):**
+**Call shape [`mpack_track_peek_element`](../document.lm2#L4706):**
 
 ```lm2
 document\binary\mpack\mpack_track_peek_element(input_track input_read)
@@ -10508,8 +10928,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
@@ -10517,7 +10939,7 @@ mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_pop`](../document.lm2#L4987):**
+**Call shape [`mpack_track_pop`](../document.lm2#L4650):**
 
 ```lm2
 document\binary\mpack\mpack_track_pop(input_track input_type)
@@ -10537,8 +10959,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t type )
@@ -10546,7 +10970,7 @@ mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t typ
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_pop_builder`](../document.lm2#L4993):**
+**Call shape [`mpack_track_pop_builder`](../document.lm2#L4656):**
 
 ```lm2
 document\binary\mpack\mpack_track_pop_builder(input_track input_type)
@@ -10566,9 +10990,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
-| `count` | `c.uint32_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+| `count` | `uint32_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uint32_t count )
@@ -10576,7 +11002,7 @@ mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uin
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_push`](../document.lm2#L5014):**
+**Call shape [`mpack_track_push`](../document.lm2#L4677):**
 
 ```lm2
 document\binary\mpack\mpack_track_push(input_track input_type input_count)
@@ -10596,8 +11022,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t type )
@@ -10607,7 +11035,7 @@ TODO dedupe this
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_push_builder`](../document.lm2#L5000):**
+**Call shape [`mpack_track_push_builder`](../document.lm2#L4663):**
 
 ```lm2
 document\binary\mpack\mpack_track_push_builder(input_track input_type)
@@ -10625,9 +11053,11 @@ Source: [mpack-common.c:412](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
 | `count` | `size_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , size_t count )
@@ -10635,7 +11065,7 @@ mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , si
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_track_str_bytes_all`](../document.lm2#L4975):**
+**Call shape [`mpack_track_str_bytes_all`](../document.lm2#L4727):**
 
 ```lm2
 document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
@@ -10655,7 +11085,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
@@ -10668,7 +11100,7 @@ Returns the custom context for tree callbacks.
 see: mpack_tree_set_context
 see: mpack_tree_init_stream
 
-**Call shape [`mpack_tree_context`](../document.lm2#L6433):**
+**Call shape [`mpack_tree_context`](../document.lm2#L6695):**
 
 ```lm2
 document\binary\mpack\mpack_tree_context(input_tree)
@@ -10686,7 +11118,9 @@ Source: [mpack-node.h:543](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
@@ -10696,7 +11130,7 @@ Destroys the tree.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_tree_destroy`](../document.lm2#L6397):**
+**Call shape [`mpack_tree_destroy`](../document.lm2#L6649):**
 
 ```lm2
 document\binary\mpack\mpack_tree_destroy(input_tree)
@@ -10714,7 +11148,9 @@ Source: [mpack-node.h:526](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
@@ -10724,7 +11160,7 @@ Returns the error state of the tree.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_tree_error`](../document.lm2#L6403):**
+**Call shape [`mpack_tree_error`](../document.lm2#L6655):**
 
 ```lm2
 document\binary\mpack\mpack_tree_error(input_tree)
@@ -10742,8 +11178,8 @@ Source: [mpack-node.h:505](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10759,7 +11195,7 @@ error callback is called.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_flag_error`](../document.lm2#L5088):**
+**Call shape [`mpack_tree_flag_error`](../document.lm2#L4801):**
 
 ```lm2
 document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
@@ -10777,8 +11213,8 @@ Source: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -10791,7 +11227,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_tree_init_data().
 
-**Call shape [`mpack_tree_init`](../document.lm2#L5028):**
+**Call shape [`mpack_tree_init`](../document.lm2#L4741):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
@@ -10809,8 +11245,8 @@ Source: [mpack-node.h:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -10830,7 +11266,7 @@ pointer must remain valid until after the tree is destroyed.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_init_data`](../document.lm2#L5036):**
+**Call shape [`mpack_tree_init_data`](../document.lm2#L4749):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
@@ -10848,8 +11284,8 @@ Source: [mpack-node.h:306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10859,7 +11295,7 @@ Initializes an MPack tree directly into an error state. Use this if you are writ
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_init_error`](../document.lm2#L5096):**
+**Call shape [`mpack_tree_init_error`](../document.lm2#L4809):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_error(input_tree input_error)
@@ -10877,8 +11313,8 @@ Source: [mpack-node.h:374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The tree to initialize |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | The filename passed to fopen() to read the file |
+| `tree` | `@mpack_tree_t` | The tree to initialize |
+| `filename` | `const_char_ptr` | The filename passed to fopen() to read the file |
 | `max_bytes` | `size_t` | The maximum size of file to load, or 0 for unlimited size. |
 
 ```c
@@ -10891,7 +11327,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_tree_init_filename().
 
-**Call shape [`mpack_tree_init_file`](../document.lm2#L5049):**
+**Call shape [`mpack_tree_init_file`](../document.lm2#L4762):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
@@ -10909,8 +11345,8 @@ Source: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The tree to initialize |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | The filename passed to fopen() to read the file |
+| `tree` | `@mpack_tree_t` | The tree to initialize |
+| `filename` | `const_char_ptr` | The filename passed to fopen() to read the file |
 | `max_bytes` | `size_t` | The maximum size of file to load, or 0 for unlimited size. |
 
 ```c
@@ -10924,7 +11360,7 @@ returns.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_init_filename`](../document.lm2#L5058):**
+**Call shape [`mpack_tree_init_filename`](../document.lm2#L4771):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
@@ -10942,10 +11378,10 @@ Source: [mpack-node.h:382](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
-| `node_pool` | `@c.mpack_node_data_t` | — |
+| `node_pool` | `@mpack_node_data_t` | — |
 | `node_pool_count` | `size_t` | — |
 
 ```c
@@ -10963,7 +11399,7 @@ The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_init_pool`](../document.lm2#L5076):**
+**Call shape [`mpack_tree_init_pool`](../document.lm2#L4789):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
@@ -10981,10 +11417,10 @@ Source: [mpack-node.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The tree to initialize. |
-| `stdfile` | `@c.FILE` | The FILE. |
+| `tree` | `@mpack_tree_t` | The tree to initialize. |
+| `stdfile` | `@FILE` | The FILE. |
 | `max_bytes` | `size_t` | The maximum size of file to load, or 0 for unlimited size. |
-| `close_when_done` | `c.bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be closed when reading is done. |
+| `close_when_done` | `native_bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be closed when reading is done. |
 
 ```c
 void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max_bytes , bool close_when_done )
@@ -11003,7 +11439,7 @@ warning: The tree will read all data in the FILE before parsing it. If this
 is used on stdin, the parser will block until it is closed, even if
 a complete message has been written to it!
 
-**Call shape [`mpack_tree_init_stdfile`](../document.lm2#L5168):**
+**Call shape [`mpack_tree_init_stdfile`](../document.lm2#L4881):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
@@ -11021,8 +11457,8 @@ Source: [mpack-node.h:404](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The tree parser |
-| `read_fn` | `c.mpack_tree_read_t` | The read function |
+| `tree` | `@mpack_tree_t` | The tree parser |
+| `read_fn` | `mpack_tree_read_t` | The read function |
 | `context` | `@` | The context for the read function |
 | `max_message_size` | `size_t` | The maximum size of a message in bytes |
 | `max_message_nodes` | `size_t` | The maximum number of nodes per message. See |
@@ -11053,7 +11489,7 @@ mpack_node_data_t for the size of nodes.
 see: mpack_tree_read_t
 see: mpack_reader_context()
 
-**Call shape [`mpack_tree_init_stream`](../document.lm2#L5126):**
+**Call shape [`mpack_tree_init_stream`](../document.lm2#L4839):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
@@ -11071,7 +11507,9 @@ Source: [mpack-node.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
@@ -11079,7 +11517,7 @@ MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_tree_missing_node`](../document.lm2#L6412):**
+**Call shape [`mpack_tree_missing_node`](../document.lm2#L6664):**
 
 ```lm2
 document\binary\mpack\mpack_tree_missing_node(input_tree)
@@ -11099,7 +11537,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
@@ -11107,7 +11547,7 @@ MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
 
 **Native result:** `mpack_node_t`.
 
-**Call shape [`mpack_tree_nil_node`](../document.lm2#L6417):**
+**Call shape [`mpack_tree_nil_node`](../document.lm2#L6669):**
 
 ```lm2
 document\binary\mpack\mpack_tree_nil_node(input_tree)
@@ -11127,7 +11567,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
 
 ```c
 void mpack_tree_parse ( mpack_tree_t * tree )
@@ -11151,7 +11591,7 @@ There is no way to recover a tree in an error state. It must be destroyed.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_parse`](../document.lm2#L6452):**
+**Call shape [`mpack_tree_parse`](../document.lm2#L6714):**
 
 ```lm2
 document\binary\mpack\mpack_tree_parse(input_tree)
@@ -11169,7 +11609,9 @@ Source: [mpack-node.h:453](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_tree_root ( mpack_tree_t * tree )
@@ -11185,7 +11627,7 @@ Tree functions
 
 warning: You must call mpack_tree_parse() before calling this. If
 
-**Call shape [`mpack_tree_root`](../document.lm2#L6423):**
+**Call shape [`mpack_tree_root`](../document.lm2#L6675):**
 
 ```lm2
 document\binary\mpack\mpack_tree_root(input_tree)
@@ -11203,7 +11645,7 @@ Source: [mpack-node.c:989](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The MPack tree. |
+| `tree` | `@mpack_tree_t` | The MPack tree. |
 | `context` | `@` | User data to pass to the tree callbacks. |
 
 ```c
@@ -11216,7 +11658,7 @@ Sets the custom pointer to pass to the tree callbacks, such as teardown.
 
 see: mpack_reader_context()
 
-**Call shape [`mpack_tree_set_context`](../document.lm2#L5150):**
+**Call shape [`mpack_tree_set_context`](../document.lm2#L4863):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_context(input_tree input_context)
@@ -11234,8 +11676,8 @@ Source: [mpack-node.h:531](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The MPack tree. |
-| `error_fn` | `c.mpack_tree_error_t` | The function to call when an error is flagged on the tree. |
+| `tree` | `@mpack_tree_t` | The MPack tree. |
+| `error_fn` | `mpack_tree_error_t` | The function to call when an error is flagged on the tree. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tree_error_t error_fn )
@@ -11253,7 +11695,7 @@ what you can do from an error callback.
 
 see: mpack_tree_error_t
 
-**Call shape [`mpack_tree_set_error_handler`](../document.lm2#L5108):**
+**Call shape [`mpack_tree_set_error_handler`](../document.lm2#L4821):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
@@ -11271,7 +11713,7 @@ Source: [mpack-node.h:553](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The tree parser |
+| `tree` | `@mpack_tree_t` | The tree parser |
 | `max_message_size` | `size_t` | The maximum size of a message in bytes |
 | `max_message_nodes` | `size_t` | The maximum number of nodes per message. See |
 
@@ -11291,7 +11733,7 @@ mpack_node_data_t for the size of nodes.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_set_limits`](../document.lm2#L5195):**
+**Call shape [`mpack_tree_set_limits`](../document.lm2#L4908):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
@@ -11309,8 +11751,8 @@ Source: [mpack-node.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | The MPack tree. |
-| `teardown` | `c.mpack_tree_teardown_t` | The function to call when the tree is destroyed. |
+| `tree` | `@mpack_tree_t` | The MPack tree. |
+| `teardown` | `mpack_tree_teardown_t` | The function to call when the tree is destroyed. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_teardown_t teardown )
@@ -11323,7 +11765,7 @@ a custom pointer to pass to the teardown function.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_tree_set_teardown`](../document.lm2#L5138):**
+**Call shape [`mpack_tree_set_teardown`](../document.lm2#L4851):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
@@ -11341,7 +11783,9 @@ Source: [mpack-node.h:570](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
@@ -11358,7 +11802,7 @@ be determined if the data is invalid or corrupted.)
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_tree_size`](../document.lm2#L6443):**
+**Call shape [`mpack_tree_size`](../document.lm2#L6705):**
 
 ```lm2
 document\binary\mpack\mpack_tree_size(input_tree)
@@ -11376,7 +11820,9 @@ Source: [mpack-node.h:512](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_tree_try_parse ( mpack_tree_t * tree )
@@ -11404,7 +11850,7 @@ There is no way to recover a tree in an error state. It must be destroyed.
 
 see: mpack_tree_init_stream()
 
-**Call shape [`mpack_tree_try_parse`](../document.lm2#L6387):**
+**Call shape [`mpack_tree_try_parse`](../document.lm2#L6685):**
 
 ```lm2
 document\binary\mpack\mpack_tree_try_parse(input_tree)
@@ -11422,7 +11868,9 @@ Source: [mpack-node.h:472](https://github.com/ludocode/mpack/blob/79d3fcd3e04338
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `c.mpack_type_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * mpack_type_to_string ( mpack_type_t type )
@@ -11432,7 +11880,7 @@ Converts an MPack type to a string. This function returns an empty string when M
 
 **Native result:** `const char *`.
 
-**Call shape [`mpack_type_to_string`](../document.lm2#L3070):**
+**Call shape [`mpack_type_to_string`](../document.lm2#L6103):**
 
 ```lm2
 document\binary\mpack\mpack_type_to_string(input_type)
@@ -11450,8 +11898,10 @@ Source: [mpack-common.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_utf8_check ( const char * str , size_t bytes )
@@ -11461,7 +11911,7 @@ Returns true if the given UTF-8 string is valid.
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_utf8_check`](../document.lm2#L3213):**
+**Call shape [`mpack_utf8_check`](../document.lm2#L2805):**
 
 ```lm2
 document\binary\mpack\mpack_utf8_check(input_str input_bytes)
@@ -11479,8 +11929,10 @@ Source: [mpack-common.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
@@ -11490,7 +11942,7 @@ Returns true if the given UTF-8 string is valid and contains no null characters.
 
 **Native result:** `bool`.
 
-**Call shape [`mpack_utf8_check_no_null`](../document.lm2#L3220):**
+**Call shape [`mpack_utf8_check_no_null`](../document.lm2#L2812):**
 
 ```lm2
 document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
@@ -11508,8 +11960,10 @@ Source: [mpack-common.h:1169](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int8_t` | — |
+
+**LMX result type:** `MPACK_EXTERN_C_END_void`.
 
 ```c
 MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int8_t value )
@@ -11519,7 +11973,7 @@ C++ generic writers for primitive values
 
 **Native result:** `MPACK_EXTERN_C_END void`.
 
-**Call shape [`mpack_write`](../document.lm2#L5288):**
+**Call shape [`mpack_write`](../document.lm2#L5143):**
 
 ```lm2
 document\binary\mpack\mpack_write(input_writer input_value)
@@ -11537,9 +11991,9 @@ Source: [mpack-writer.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t count )
@@ -11554,7 +12008,7 @@ performs both start and finish.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_bin`](../document.lm2#L5411):**
+**Call shape [`mpack_write_bin`](../document.lm2#L5017):**
 
 ```lm2
 document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
@@ -11572,8 +12026,8 @@ Source: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.bool` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `native_bool` | — |
 
 ```c
 void mpack_write_bool ( mpack_writer_t * writer , bool value )
@@ -11583,7 +12037,7 @@ Writes a boolean.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_bool`](../document.lm2#L5207):**
+**Call shape [`mpack_write_bool`](../document.lm2#L5332):**
 
 ```lm2
 document\binary\mpack\mpack_write_bool(input_writer input_value)
@@ -11601,8 +12055,8 @@ Source: [mpack-writer.h:618](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -11631,7 +12085,7 @@ see: mpack_finish_bin()
 see: mpack_finish_ext()
 see: mpack_finish_type()
 
-**Call shape [`mpack_write_bytes`](../document.lm2#L5460):**
+**Call shape [`mpack_write_bytes`](../document.lm2#L5003):**
 
 ```lm2
 document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
@@ -11649,8 +12103,8 @@ Source: [mpack-writer.h:1000](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -11668,7 +12122,7 @@ performs both start and finish.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_cstr`](../document.lm2#L5342):**
+**Call shape [`mpack_write_cstr`](../document.lm2#L4920):**
 
 ```lm2
 document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
@@ -11686,8 +12140,8 @@ Source: [mpack-writer.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -11705,7 +12159,7 @@ performs both start and finish.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_cstr_or_nil`](../document.lm2#L5350):**
+**Call shape [`mpack_write_cstr_or_nil`](../document.lm2#L4928):**
 
 ```lm2
 document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
@@ -11723,7 +12177,7 @@ Source: [mpack-writer.h:887](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `value` | `double` | — |
 
 ```c
@@ -11734,7 +12188,7 @@ Writes a double.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_double`](../document.lm2#L5718):**
+**Call shape [`mpack_write_double`](../document.lm2#L5050):**
 
 ```lm2
 document\binary\mpack\mpack_write_double(input_writer input_value)
@@ -11752,10 +12206,10 @@ Source: [mpack-writer.h:611](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `exttype` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `exttype` | `int8_t` | — |
+| `data` | `const_char_ptr` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * data , uint32_t count )
@@ -11775,7 +12229,7 @@ performs both start and finish.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_write_ext`](../document.lm2#L5315):**
+**Call shape [`mpack_write_ext`](../document.lm2#L5170):**
 
 ```lm2
 document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
@@ -11793,7 +12247,7 @@ Source: [mpack-writer.h:941](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_false ( mpack_writer_t * writer )
@@ -11803,7 +12257,7 @@ Writes a boolean with value false.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_false`](../document.lm2#L6554):**
+**Call shape [`mpack_write_false`](../document.lm2#L6816):**
 
 ```lm2
 document\binary\mpack\mpack_write_false(input_writer)
@@ -11821,7 +12275,7 @@ Source: [mpack-writer.h:624](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `value` | `float` | — |
 
 ```c
@@ -11832,7 +12286,7 @@ Writes a float.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_float`](../document.lm2#L5730):**
+**Call shape [`mpack_write_float`](../document.lm2#L5062):**
 
 ```lm2
 document\binary\mpack\mpack_write_float(input_writer input_value)
@@ -11850,8 +12304,8 @@ Source: [mpack-writer.h:603](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int16_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int16_t` | — |
 
 ```c
 void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
@@ -11861,7 +12315,7 @@ Writes a 16-bit integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_i16`](../document.lm2#L5219):**
+**Call shape [`mpack_write_i16`](../document.lm2#L5074):**
 
 ```lm2
 document\binary\mpack\mpack_write_i16(input_writer input_value)
@@ -11879,8 +12333,8 @@ Source: [mpack-writer.h:562](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int32_t` | — |
 
 ```c
 void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
@@ -11890,7 +12344,7 @@ Writes a 32-bit integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_i32`](../document.lm2#L5231):**
+**Call shape [`mpack_write_i32`](../document.lm2#L5086):**
 
 ```lm2
 document\binary\mpack\mpack_write_i32(input_writer input_value)
@@ -11908,8 +12362,8 @@ Source: [mpack-writer.h:565](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
@@ -11919,7 +12373,7 @@ Writes a 64-bit integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_i64`](../document.lm2#L5254):**
+**Call shape [`mpack_write_i64`](../document.lm2#L5109):**
 
 ```lm2
 document\binary\mpack\mpack_write_i64(input_writer input_value)
@@ -11937,8 +12391,8 @@ Source: [mpack-writer.h:568](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int8_t` | — |
 
 ```c
 void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
@@ -11948,7 +12402,7 @@ Writes an 8-bit integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_i8`](../document.lm2#L5299):**
+**Call shape [`mpack_write_i8`](../document.lm2#L5154):**
 
 ```lm2
 document\binary\mpack\mpack_write_i8(input_writer input_value)
@@ -11966,8 +12420,8 @@ Source: [mpack-writer.h:559](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
@@ -11977,7 +12431,7 @@ Writes an integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_int`](../document.lm2#L5261):**
+**Call shape [`mpack_write_int`](../document.lm2#L5116):**
 
 ```lm2
 document\binary\mpack\mpack_write_int(input_writer input_value)
@@ -11995,9 +12449,9 @@ Source: [mpack-writer.h:571](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `key` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , int8_t value )
@@ -12007,7 +12461,7 @@ C++ generic write for key-value pairs
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_kv`](../document.lm2#L5397):**
+**Call shape [`mpack_write_kv`](../document.lm2#L4975):**
 
 ```lm2
 document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
@@ -12025,7 +12479,7 @@ Source: [mpack-writer.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_nil ( mpack_writer_t * writer )
@@ -12035,7 +12489,7 @@ Writes a nil.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_nil`](../document.lm2#L6560):**
+**Call shape [`mpack_write_nil`](../document.lm2#L6822):**
 
 ```lm2
 document\binary\mpack\mpack_write_nil(input_writer)
@@ -12053,8 +12507,8 @@ Source: [mpack-writer.h:627](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
 
 ```c
@@ -12065,7 +12519,7 @@ Write a pre-encoded messagepack object
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_object_bytes`](../document.lm2#L5446):**
+**Call shape [`mpack_write_object_bytes`](../document.lm2#L4989):**
 
 ```lm2
 document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
@@ -12083,8 +12537,8 @@ Source: [mpack-writer.h:630](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `raw_value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `raw_value` | `uint64_t` | — |
 
 ```c
 void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
@@ -12094,7 +12548,7 @@ Writes a double from a raw uint64_t.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_raw_double`](../document.lm2#L5676):**
+**Call shape [`mpack_write_raw_double`](../document.lm2#L5480):**
 
 ```lm2
 document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
@@ -12112,8 +12566,8 @@ Source: [mpack-writer.h:614](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `raw_value` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `raw_value` | `uint32_t` | — |
 
 ```c
 void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
@@ -12123,7 +12577,7 @@ Writes a float from a raw uint32_t.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_raw_float`](../document.lm2#L5653):**
+**Call shape [`mpack_write_raw_float`](../document.lm2#L5457):**
 
 ```lm2
 document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
@@ -12141,9 +12595,9 @@ Source: [mpack-writer.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `length` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `str` | `const_char_ptr` | — |
+| `length` | `uint32_t` | — |
 
 ```c
 void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -12165,7 +12619,7 @@ Compound helpers and other functions
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_str`](../document.lm2#L5424):**
+**Call shape [`mpack_write_str`](../document.lm2#L5030):**
 
 ```lm2
 document\binary\mpack\mpack_write_str(input_writer input_str input_length)
@@ -12183,8 +12637,8 @@ Source: [mpack-writer.c:1244](https://github.com/ludocode/mpack/blob/79d3fcd3e04
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `tag` | `c.mpack_tag_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `tag` | `mpack_tag_t` | — |
 
 ```c
 void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
@@ -12207,7 +12661,7 @@ see: mpack_finish_bin()
 see: mpack_finish_ext()
 see: mpack_finish_type()
 
-**Call shape [`mpack_write_tag`](../document.lm2#L5492):**
+**Call shape [`mpack_write_tag`](../document.lm2#L5217):**
 
 ```lm2
 document\binary\mpack\mpack_write_tag(input_writer input_tag)
@@ -12225,9 +12679,9 @@ Source: [mpack-writer.h:532](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The writer |
-| `seconds` | `c.int64_t` | The (signed) number of seconds since 1970-01-01T00:00:00Z. |
-| `nanoseconds` | `c.uint32_t` | The additional number of nanoseconds from 0 to 999,999,999 inclusive. |
+| `writer` | `@mpack_writer_t` | The writer |
+| `seconds` | `int64_t` | The (signed) number of seconds since 1970-01-01T00:00:00Z. |
+| `nanoseconds` | `uint32_t` | The additional number of nanoseconds from 0 to 999,999,999 inclusive. |
 
 ```c
 void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_t nanoseconds )
@@ -12239,7 +12693,7 @@ Writes a timestamp.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_write_timestamp`](../document.lm2#L5275):**
+**Call shape [`mpack_write_timestamp`](../document.lm2#L5130):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
@@ -12257,8 +12711,8 @@ Source: [mpack-writer.h:634](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The writer |
-| `seconds` | `c.int64_t` | The (signed) number of seconds since 1970-01-01T00:00:00Z. |
+| `writer` | `@mpack_writer_t` | The writer |
+| `seconds` | `int64_t` | The (signed) number of seconds since 1970-01-01T00:00:00Z. |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int64_t seconds )
@@ -12270,7 +12724,7 @@ Writes a timestamp with the given number of seconds (and zero nanoseconds).
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_write_timestamp_seconds`](../document.lm2#L5243):**
+**Call shape [`mpack_write_timestamp_seconds`](../document.lm2#L5098):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
@@ -12288,8 +12742,8 @@ Source: [mpack-writer.h:645](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `timestamp` | `c.mpack_timestamp_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `timestamp` | `mpack_timestamp_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack_timestamp_t timestamp )
@@ -12301,7 +12755,7 @@ Writes a timestamp.
 
 note: This requires `MPACK_EXTENSIONS`.
 
-**Call shape [`mpack_write_timestamp_struct`](../document.lm2#L5504):**
+**Call shape [`mpack_write_timestamp_struct`](../document.lm2#L5229):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
@@ -12319,7 +12773,7 @@ Source: [mpack-writer.h:657](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_true ( mpack_writer_t * writer )
@@ -12329,7 +12783,7 @@ Writes a boolean with value true.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_true`](../document.lm2#L6566):**
+**Call shape [`mpack_write_true`](../document.lm2#L6828):**
 
 ```lm2
 document\binary\mpack\mpack_write_true(input_writer)
@@ -12347,8 +12801,8 @@ Source: [mpack-writer.h:621](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint16_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint16_t` | — |
 
 ```c
 void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
@@ -12358,7 +12812,7 @@ Writes an 16-bit unsigned integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_u16`](../document.lm2#L5607):**
+**Call shape [`mpack_write_u16`](../document.lm2#L5411):**
 
 ```lm2
 document\binary\mpack\mpack_write_u16(input_writer input_value)
@@ -12376,8 +12830,8 @@ Source: [mpack-writer.h:579](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint32_t` | — |
 
 ```c
 void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
@@ -12387,7 +12841,7 @@ Writes an 32-bit unsigned integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_u32`](../document.lm2#L5664):**
+**Call shape [`mpack_write_u32`](../document.lm2#L5468):**
 
 ```lm2
 document\binary\mpack\mpack_write_u32(input_writer input_value)
@@ -12405,8 +12859,8 @@ Source: [mpack-writer.h:582](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
@@ -12416,7 +12870,7 @@ Writes an 64-bit unsigned integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_u64`](../document.lm2#L5687):**
+**Call shape [`mpack_write_u64`](../document.lm2#L5491):**
 
 ```lm2
 document\binary\mpack\mpack_write_u64(input_writer input_value)
@@ -12434,8 +12888,8 @@ Source: [mpack-writer.h:585](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint8_t` | — |
 
 ```c
 void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
@@ -12445,7 +12899,7 @@ Writes an 8-bit unsigned integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_u8`](../document.lm2#L5706):**
+**Call shape [`mpack_write_u8`](../document.lm2#L5510):**
 
 ```lm2
 document\binary\mpack\mpack_write_u8(input_writer input_value)
@@ -12463,8 +12917,8 @@ Source: [mpack-writer.h:576](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
@@ -12474,7 +12928,7 @@ Writes an unsigned integer in the most efficient packing available.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_uint`](../document.lm2#L5694):**
+**Call shape [`mpack_write_uint`](../document.lm2#L5498):**
 
 ```lm2
 document\binary\mpack\mpack_write_uint(input_writer input_value)
@@ -12492,9 +12946,9 @@ Source: [mpack-writer.h:588](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `length` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `str` | `const_char_ptr` | — |
+| `length` | `uint32_t` | — |
 
 ```c
 void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -12512,7 +12966,7 @@ mpack_error_invalid if the string is not valid UTF-8
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_utf8`](../document.lm2#L5432):**
+**Call shape [`mpack_write_utf8`](../document.lm2#L5038):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
@@ -12530,8 +12984,8 @@ Source: [mpack-writer.h:861](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -12549,7 +13003,7 @@ mpack_error_invalid if the string is not valid UTF-8
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_utf8_cstr`](../document.lm2#L5357):**
+**Call shape [`mpack_write_utf8_cstr`](../document.lm2#L4935):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
@@ -12567,8 +13021,8 @@ Source: [mpack-writer.h:901](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -12586,7 +13040,7 @@ mpack_error_invalid if the string is not valid UTF-8
 
 **Native result:** `void`.
 
-**Call shape [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L5365):**
+**Call shape [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L4943):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
@@ -12604,7 +13058,9 @@ Source: [mpack-writer.h:915](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
@@ -12614,7 +13070,7 @@ Returns the amount of space left in the buffer. This may be reset after a write 
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_writer_buffer_left`](../document.lm2#L6491):**
+**Call shape [`mpack_writer_buffer_left`](../document.lm2#L6753):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_left(input_writer)
@@ -12632,7 +13088,9 @@ Source: [mpack-writer.h:488](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
@@ -12642,7 +13100,7 @@ Returns the (current) size of the buffer. This may change after a write if the f
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_writer_buffer_size`](../document.lm2#L6498):**
+**Call shape [`mpack_writer_buffer_size`](../document.lm2#L6760):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_size(input_writer)
@@ -12660,7 +13118,9 @@ Source: [mpack-writer.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
@@ -12670,7 +13130,7 @@ Returns the number of bytes currently stored in the buffer. This may be less tha
 
 **Native result:** `size_t`.
 
-**Call shape [`mpack_writer_buffer_used`](../document.lm2#L6505):**
+**Call shape [`mpack_writer_buffer_used`](../document.lm2#L6767):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_used(input_writer)
@@ -12688,7 +13148,9 @@ Source: [mpack-writer.h:479](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
@@ -12701,7 +13163,7 @@ Returns the custom context for writer callbacks.
 see: mpack_writer_set_context
 see: mpack_writer_set_flush
 
-**Call shape [`mpack_writer_context`](../document.lm2#L6480):**
+**Call shape [`mpack_writer_context`](../document.lm2#L6742):**
 
 ```lm2
 document\binary\mpack\mpack_writer_context(input_writer)
@@ -12719,7 +13181,9 @@ Source: [mpack-writer.h:394](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
@@ -12751,7 +13215,7 @@ see: mpack_writer_set_teardown
 see: mpack_writer_flag_error
 see: mpack_error_data
 
-**Call shape [`mpack_writer_destroy`](../document.lm2#L6464):**
+**Call shape [`mpack_writer_destroy`](../document.lm2#L6726):**
 
 ```lm2
 document\binary\mpack\mpack_writer_destroy(input_writer)
@@ -12769,7 +13233,9 @@ Source: [mpack-writer.h:330](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**LMX result type:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
@@ -12782,7 +13248,7 @@ last time the error flag was checked. The error flag cannot be cleared.
 
 **Native result:** `mpack_error_t`.
 
-**Call shape [`mpack_writer_error`](../document.lm2#L6470):**
+**Call shape [`mpack_writer_error`](../document.lm2#L6732):**
 
 ```lm2
 document\binary\mpack\mpack_writer_error(input_writer)
@@ -12800,8 +13266,8 @@ Source: [mpack-writer.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12823,7 +13289,7 @@ error callback is called.
 see: mpack_writer_destroy
 see: mpack_error_data
 
-**Call shape [`mpack_writer_flag_error`](../document.lm2#L5472):**
+**Call shape [`mpack_writer_flag_error`](../document.lm2#L5197):**
 
 ```lm2
 document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
@@ -12841,7 +13307,7 @@ Source: [mpack-writer.h:504](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_writer_flush_message ( mpack_writer_t * writer )
@@ -12866,7 +13332,7 @@ finish" bug from causing a never-ending message.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_flush_message`](../document.lm2#L6572):**
+**Call shape [`mpack_writer_flush_message`](../document.lm2#L6834):**
 
 ```lm2
 document\binary\mpack\mpack_writer_flush_message(input_writer)
@@ -12884,7 +13350,7 @@ Source: [mpack-writer.h:459](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
 | `buffer` | `@char` | The buffer into which to write MessagePack data. |
 | `size` | `size_t` | The size of the buffer. |
 
@@ -12901,7 +13367,7 @@ bytes written.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_init`](../document.lm2#L5772):**
+**Call shape [`mpack_writer_init`](../document.lm2#L5374):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
@@ -12919,8 +13385,8 @@ Source: [mpack-writer.h:231](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12930,7 +13396,7 @@ Initializes an MPack writer directly into an error state. Use this if you are wr
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_init_error`](../document.lm2#L5480):**
+**Call shape [`mpack_writer_init_error`](../document.lm2#L5205):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_error(input_writer input_error)
@@ -12948,8 +13414,8 @@ Source: [mpack-writer.h:267](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char * filename )
@@ -12961,7 +13427,7 @@ Deprecated.
 
 deprecated: Renamed to mpack_writer_init_filename().
 
-**Call shape [`mpack_writer_init_file`](../document.lm2#L5376):**
+**Call shape [`mpack_writer_init_file`](../document.lm2#L4954):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
@@ -12979,8 +13445,8 @@ Source: [mpack-writer.h:282](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filename )
@@ -12993,7 +13459,7 @@ mpack_error_io if the file cannot be opened
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_init_filename`](../document.lm2#L5383):**
+**Call shape [`mpack_writer_init_filename`](../document.lm2#L4961):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
@@ -13011,7 +13477,7 @@ Source: [mpack-writer.h:274](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
 | `data` | `@@char` | Where to place the allocated data. |
 | `size` | `@size_t` | Where to write the size of the data. |
 
@@ -13033,7 +13499,7 @@ flushing.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_init_growable`](../document.lm2#L5786):**
+**Call shape [`mpack_writer_init_growable`](../document.lm2#L5388):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
@@ -13051,9 +13517,9 @@ Source: [mpack-writer.h:247](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
-| `stdfile` | `@c.FILE` | The FILE. |
-| `close_when_done` | `c.bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be flushed or closed when writing is done. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
+| `stdfile` | `@FILE` | The FILE. |
+| `close_when_done` | `native_bool` | If true, fclose() will be called on the FILE when it is no longer needed. If false, the file will not be flushed or closed when writing is done. |
 
 ```c
 void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool close_when_done )
@@ -13068,7 +13534,7 @@ between messages, you must flush it first.
 
 see: mpack_writer_flush_message
 
-**Call shape [`mpack_writer_init_stdfile`](../document.lm2#L5758):**
+**Call shape [`mpack_writer_init_stdfile`](../document.lm2#L5360):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
@@ -13086,7 +13552,7 @@ Source: [mpack-writer.h:291](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
 | `context` | `@` | User data to pass to the writer callbacks. |
 
 ```c
@@ -13099,7 +13565,7 @@ Sets the custom pointer to pass to the writer callbacks, such as flush or teardo
 
 see: mpack_writer_context()
 
-**Call shape [`mpack_writer_set_context`](../document.lm2#L5742):**
+**Call shape [`mpack_writer_set_context`](../document.lm2#L5344):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_context(input_writer input_context)
@@ -13117,8 +13583,8 @@ Source: [mpack-writer.h:381](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
-| `error_fn` | `c.mpack_writer_error_t` | The function to call when an error is flagged on the writer. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
+| `error_fn` | `mpack_writer_error_t` | The function to call when an error is flagged on the writer. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpack_writer_error_t error_fn )
@@ -13136,7 +13602,7 @@ what you can do from an error callback.
 
 see: mpack_writer_error_t
 
-**Call shape [`mpack_writer_set_error_handler`](../document.lm2#L5571):**
+**Call shape [`mpack_writer_set_error_handler`](../document.lm2#L5296):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
@@ -13154,8 +13620,8 @@ Source: [mpack-writer.h:420](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
-| `flush` | `c.mpack_writer_flush_t` | The function to write out data from the buffer. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
+| `flush` | `mpack_writer_flush_t` | The function to write out data from the buffer. |
 
 ```c
 void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flush )
@@ -13173,7 +13639,7 @@ a custom pointer to pass to the flush function.
 
 see: mpack_writer_context()
 
-**Call shape [`mpack_writer_set_flush`](../document.lm2#L5583):**
+**Call shape [`mpack_writer_set_flush`](../document.lm2#L5308):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
@@ -13191,8 +13657,8 @@ Source: [mpack-writer.h:404](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | The MPack writer. |
-| `teardown` | `c.mpack_writer_teardown_t` | The function to call when the writer is destroyed. |
+| `writer` | `@mpack_writer_t` | The MPack writer. |
+| `teardown` | `mpack_writer_teardown_t` | The function to call when the writer is destroyed. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_writer_teardown_t teardown )
@@ -13205,7 +13671,7 @@ a custom pointer to pass to the teardown function.
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_set_teardown`](../document.lm2#L5595):**
+**Call shape [`mpack_writer_set_teardown`](../document.lm2#L5320):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
@@ -13223,8 +13689,8 @@ Source: [mpack-writer.h:437](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `version` | `c.mpack_version_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `version` | `mpack_version_t` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_version_t version )
@@ -13239,7 +13705,7 @@ the newest MessagePack features (such as the `str8` type.)
 
 note: This requires `MPACK_COMPATIBILITY`.
 
-**Call shape [`mpack_writer_set_version`](../document.lm2#L5559):**
+**Call shape [`mpack_writer_set_version`](../document.lm2#L5284):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_version(input_writer input_version)
@@ -13257,7 +13723,7 @@ Source: [mpack-writer.h:368](https://github.com/ludocode/mpack/blob/79d3fcd3e043
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -13266,7 +13732,7 @@ void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_track_bytes`](../document.lm2#L5797):**
+**Call shape [`mpack_writer_track_bytes`](../document.lm2#L5399):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
@@ -13286,8 +13752,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
@@ -13295,7 +13761,7 @@ void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_track_pop`](../document.lm2#L5522):**
+**Call shape [`mpack_writer_track_pop`](../document.lm2#L5247):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
@@ -13315,8 +13781,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -13324,7 +13790,7 @@ void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t typ
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_track_pop_builder`](../document.lm2#L5528):**
+**Call shape [`mpack_writer_track_pop_builder`](../document.lm2#L5253):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
@@ -13344,9 +13810,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uint32_t count )
@@ -13354,7 +13820,7 @@ void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uin
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_track_push`](../document.lm2#L5547):**
+**Call shape [`mpack_writer_track_push`](../document.lm2#L5272):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
@@ -13374,8 +13840,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t type )
@@ -13383,7 +13849,7 @@ void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t ty
 
 **Native result:** `void`.
 
-**Call shape [`mpack_writer_track_push_builder`](../document.lm2#L5534):**
+**Call shape [`mpack_writer_track_push_builder`](../document.lm2#L5259):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)

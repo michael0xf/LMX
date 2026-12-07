@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CQUADPACK | [Справка](../../docs/core_catalog/bindings/base_cquadpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2704) | Численное интегрирование с адаптивным разбиением интервала и весовыми функциями. |
-| Sparse Grid HW | [Справка](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L3610) | Правила Кленшоу — Кёртиса и другие разреженные сетки для многомерного интегрирования. |
-| Stroud Rule | [Справка](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L4410) | Многомерное численное интегрирование и вычисление объёмов областей. |
+| CQUADPACK | [Справка](../../docs/core_catalog/bindings/base_cquadpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2974) | Численное интегрирование с адаптивным разбиением интервала и весовыми функциями. |
+| Sparse Grid HW | [Справка](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L3920) | Правила Кленшоу — Кёртиса и другие разреженные сетки для многомерного интегрирования. |
+| Stroud Rule | [Справка](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L4765) | Многомерное численное интегрирование и вычисление объёмов областей. |
 
 ## Содержание
 
@@ -43,9 +43,9 @@
 | `alpha`, `beta`, `option` | Параметры весовой функции и вариант квадратурного правила. |
 | `expon` | Массив показателей монома по каждой из n координат. |
 
-- [`math\integrate\lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6443)
+- [`math\integrate\lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6948)
 
-  **Форма вызова [`lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6443):**
+  **Форма вызова [`lmx_stroud_cn_geg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6948):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
@@ -57,9 +57,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_e69f21b031d76d1d).
 
-- [`math\integrate\lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6180)
+- [`math\integrate\lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6497)
 
-  **Форма вызова [`lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6180):**
+  **Форма вызова [`lmx_stroud_cn_geg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6497):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
@@ -71,9 +71,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_14b5bd5cc7148e3e).
 
-- [`math\integrate\lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6452)
+- [`math\integrate\lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6957)
 
-  **Форма вызова [`lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6452):**
+  **Форма вызова [`lmx_stroud_cn_geg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6957):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
@@ -85,9 +85,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_792c48473feaf000).
 
-- [`math\integrate\lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6186)
+- [`math\integrate\lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6503)
 
-  **Форма вызова [`lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6186):**
+  **Форма вызова [`lmx_stroud_cn_geg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6503):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
@@ -99,9 +99,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f26c435625cf9050).
 
-- [`math\integrate\lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6461)
+- [`math\integrate\lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6966)
 
-  **Форма вызова [`lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6461):**
+  **Форма вызова [`lmx_stroud_cn_geg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6966):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -113,9 +113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_71c7da98339021d0).
 
-- [`math\integrate\lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6192)
+- [`math\integrate\lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6509)
 
-  **Форма вызова [`lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6192):**
+  **Форма вызова [`lmx_stroud_cn_geg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6509):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
@@ -127,9 +127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6098b458c3e91061).
 
-- [`math\integrate\lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6470)
+- [`math\integrate\lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6975)
 
-  **Форма вызова [`lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6470):**
+  **Форма вызова [`lmx_stroud_cn_geg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6975):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
@@ -141,9 +141,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f96b3e082d5727d6).
 
-- [`math\integrate\lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6198)
+- [`math\integrate\lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6515)
 
-  **Форма вызова [`lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6198):**
+  **Форма вызова [`lmx_stroud_cn_geg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6515):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
@@ -155,9 +155,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_61c8765f2641491f).
 
-- [`math\integrate\lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6247)
+- [`math\integrate\lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6918)
 
-  **Форма вызова [`lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6247):**
+  **Форма вызова [`lmx_stroud_cn_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6918):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
@@ -169,9 +169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_ea9c2af2fcfcb492).
 
-- [`math\integrate\lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6406)
+- [`math\integrate\lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6882)
 
-  **Форма вызова [`lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6406):**
+  **Форма вызова [`lmx_stroud_cn_jac_00_1`](../../docs/core_catalog/bindings/math.lm2#L6882):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -183,9 +183,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f3b9239df41014be).
 
-- [`math\integrate\lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6294)
+- [`math\integrate\lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6764)
 
-  **Форма вызова [`lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6294):**
+  **Форма вызова [`lmx_stroud_cn_jac_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6764):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
@@ -197,9 +197,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_058f59116bd7ae10).
 
-- [`math\integrate\lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6416)
+- [`math\integrate\lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6893)
 
-  **Форма вызова [`lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6416):**
+  **Форма вызова [`lmx_stroud_cn_jac_01_1`](../../docs/core_catalog/bindings/math.lm2#L6893):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
@@ -211,9 +211,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a1e6f8e1b55e5e1c).
 
-- [`math\integrate\lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6301)
+- [`math\integrate\lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6772)
 
-  **Форма вызова [`lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6301):**
+  **Форма вызова [`lmx_stroud_cn_jac_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6772):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
@@ -225,9 +225,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0440c5b309b2d4ef).
 
-- [`math\integrate\lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6426)
+- [`math\integrate\lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6904)
 
-  **Форма вызова [`lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6426):**
+  **Форма вызова [`lmx_stroud_cn_jac_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6904):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
@@ -239,9 +239,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_e68e2b611bd16758).
 
-- [`math\integrate\lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6308)
+- [`math\integrate\lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6780)
 
-  **Форма вызова [`lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6308):**
+  **Форма вызова [`lmx_stroud_cn_jac_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6780):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
@@ -253,9 +253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_89f2f4dee6a03815).
 
-- [`math\integrate\lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6371)
+- [`math\integrate\lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6862)
 
-  **Форма вызова [`lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6371):**
+  **Форма вызова [`lmx_stroud_cn_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6862):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
@@ -267,9 +267,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_49f70a3a7bfc106c).
 
-- [`math\integrate\lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6512)
+- [`math\integrate\lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L7123)
 
-  **Форма вызова [`lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6512):**
+  **Форма вызова [`lmx_stroud_cn_leg_01_1`](../../docs/core_catalog/bindings/math.lm2#L7123):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
@@ -281,9 +281,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b776effc8a3c2eeb).
 
-- [`math\integrate\lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4869)
+- [`math\integrate\lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5152)
 
-  **Форма вызова [`lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4869):**
+  **Форма вызова [`lmx_stroud_cn_leg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5152):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
@@ -295,9 +295,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6bb91a01010280b8).
 
-- [`math\integrate\lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6520)
+- [`math\integrate\lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7131)
 
-  **Форма вызова [`lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6520):**
+  **Форма вызова [`lmx_stroud_cn_leg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7131):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
@@ -309,9 +309,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cbe61848e0d74b3f).
 
-- [`math\integrate\lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4874)
+- [`math\integrate\lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5157)
 
-  **Форма вызова [`lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4874):**
+  **Форма вызова [`lmx_stroud_cn_leg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5157):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
@@ -323,9 +323,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d4362c8c29e61711).
 
-- [`math\integrate\lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6528)
+- [`math\integrate\lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L7139)
 
-  **Форма вызова [`lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L6528):**
+  **Форма вызова [`lmx_stroud_cn_leg_03_1`](../../docs/core_catalog/bindings/math.lm2#L7139):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
@@ -337,9 +337,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0d2b38adde2fa606).
 
-- [`math\integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4879)
+- [`math\integrate\lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162)
 
-  **Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4879):**
+  **Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5162):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
@@ -351,9 +351,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9ab55009c97ace03).
 
-- [`math\integrate\lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6536)
+- [`math\integrate\lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L7147)
 
-  **Форма вызова [`lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6536):**
+  **Форма вызова [`lmx_stroud_cn_leg_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L7147):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
@@ -365,9 +365,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1cad0adb909f1205).
 
-- [`math\integrate\lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4884)
+- [`math\integrate\lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5167)
 
-  **Форма вызова [`lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4884):**
+  **Форма вызова [`lmx_stroud_cn_leg_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5167):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
@@ -379,9 +379,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f91b7a26995db3a1).
 
-- [`math\integrate\lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6816)
+- [`math\integrate\lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L7439)
 
-  **Форма вызова [`lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L6816):**
+  **Форма вызова [`lmx_stroud_cn_leg_05_1`](../../docs/core_catalog/bindings/math.lm2#L7439):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
@@ -393,9 +393,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b9557d07e5b3d1a1).
 
-- [`math\integrate\lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4889)
+- [`math\integrate\lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L5172)
 
-  **Форма вызова [`lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4889):**
+  **Форма вызова [`lmx_stroud_cn_leg_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L5172):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
@@ -407,9 +407,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_773ea8b4868cba1b).
 
-- [`math\integrate\lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6544)
+- [`math\integrate\lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L7155)
 
-  **Форма вызова [`lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L6544):**
+  **Форма вызова [`lmx_stroud_cn_leg_05_2`](../../docs/core_catalog/bindings/math.lm2#L7155):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
@@ -421,9 +421,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9ef9a454ae21c815).
 
-- [`math\integrate\lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4894)
+- [`math\integrate\lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L5177)
 
-  **Форма вызова [`lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4894):**
+  **Форма вызова [`lmx_stroud_cn_leg_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L5177):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
@@ -435,9 +435,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_4ba8b64fe66829fa).
 
-- [`math\integrate\lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6064)
+- [`math\integrate\lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7025)
 
-  **Форма вызова [`lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6064):**
+  **Форма вызова [`lmx_stroud_cn_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7025):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
@@ -449,9 +449,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_47f8576b21f5750a).
 
-- [`math\integrate\lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6552)
+- [`math\integrate\lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L7163)
 
-  **Форма вызова [`lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L6552):**
+  **Форма вызова [`lmx_stroud_en_r2_01_1`](../../docs/core_catalog/bindings/math.lm2#L7163):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
@@ -463,9 +463,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_17888aa5a879320f).
 
-- [`math\integrate\lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4899)
+- [`math\integrate\lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5182)
 
-  **Форма вызова [`lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4899):**
+  **Форма вызова [`lmx_stroud_en_r2_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5182):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
@@ -477,9 +477,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_69e6e1d6ee7836de).
 
-- [`math\integrate\lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6560)
+- [`math\integrate\lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7171)
 
-  **Форма вызова [`lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6560):**
+  **Форма вызова [`lmx_stroud_en_r2_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7171):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
@@ -491,9 +491,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c567f3e65d243d98).
 
-- [`math\integrate\lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4904)
+- [`math\integrate\lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5187)
 
-  **Форма вызова [`lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4904):**
+  **Форма вызова [`lmx_stroud_en_r2_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5187):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
@@ -505,9 +505,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_66643105b2f99693).
 
-- [`math\integrate\lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6568)
+- [`math\integrate\lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L7179)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L6568):**
+  **Форма вызова [`lmx_stroud_en_r2_03_1`](../../docs/core_catalog/bindings/math.lm2#L7179):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
@@ -519,9 +519,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_98a32c2f5121d91a).
 
-- [`math\integrate\lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4909)
+- [`math\integrate\lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5192)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L4909):**
+  **Форма вызова [`lmx_stroud_en_r2_03_1_size`](../../docs/core_catalog/bindings/math.lm2#L5192):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
@@ -533,9 +533,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c64c3f7c9569ad5d).
 
-- [`math\integrate\lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6576)
+- [`math\integrate\lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L7187)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L6576):**
+  **Форма вызова [`lmx_stroud_en_r2_03_2`](../../docs/core_catalog/bindings/math.lm2#L7187):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
@@ -547,9 +547,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_52647cba0eabab94).
 
-- [`math\integrate\lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4914)
+- [`math\integrate\lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L5197)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L4914):**
+  **Форма вызова [`lmx_stroud_en_r2_03_2_size`](../../docs/core_catalog/bindings/math.lm2#L5197):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
@@ -561,9 +561,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3624c52ef1c6345f).
 
-- [`math\integrate\lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6584)
+- [`math\integrate\lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L7195)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L6584):**
+  **Форма вызова [`lmx_stroud_en_r2_03_xiu`](../../docs/core_catalog/bindings/math.lm2#L7195):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
@@ -575,9 +575,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f6f5e2bc311479f6).
 
-- [`math\integrate\lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4919)
+- [`math\integrate\lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5202)
 
-  **Форма вызова [`lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4919):**
+  **Форма вызова [`lmx_stroud_en_r2_03_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5202):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
@@ -589,9 +589,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_63f3037f3b547b7c).
 
-- [`math\integrate\lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6825)
+- [`math\integrate\lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L7448)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L6825):**
+  **Форма вызова [`lmx_stroud_en_r2_05_1`](../../docs/core_catalog/bindings/math.lm2#L7448):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
@@ -603,9 +603,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8ccec4fb63a43774).
 
-- [`math\integrate\lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4924)
+- [`math\integrate\lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L5207)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L4924):**
+  **Форма вызова [`lmx_stroud_en_r2_05_1_size`](../../docs/core_catalog/bindings/math.lm2#L5207):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
@@ -617,9 +617,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_638308d5b8f5843a).
 
-- [`math\integrate\lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6592)
+- [`math\integrate\lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L7203)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L6592):**
+  **Форма вызова [`lmx_stroud_en_r2_05_2`](../../docs/core_catalog/bindings/math.lm2#L7203):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
@@ -631,9 +631,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_148bc8672ed345c8).
 
-- [`math\integrate\lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4929)
+- [`math\integrate\lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L5212)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L4929):**
+  **Форма вызова [`lmx_stroud_en_r2_05_2_size`](../../docs/core_catalog/bindings/math.lm2#L5212):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
@@ -645,9 +645,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8c8d0718769b0286).
 
-- [`math\integrate\lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6600)
+- [`math\integrate\lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L7211)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L6600):**
+  **Форма вызова [`lmx_stroud_en_r2_05_3`](../../docs/core_catalog/bindings/math.lm2#L7211):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
@@ -659,9 +659,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_24535b1adbda406e).
 
-- [`math\integrate\lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4934)
+- [`math\integrate\lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L5217)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L4934):**
+  **Форма вызова [`lmx_stroud_en_r2_05_3_size`](../../docs/core_catalog/bindings/math.lm2#L5217):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
@@ -673,9 +673,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7af75b64601b26aa).
 
-- [`math\integrate\lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6608)
+- [`math\integrate\lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L7219)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L6608):**
+  **Форма вызова [`lmx_stroud_en_r2_05_4`](../../docs/core_catalog/bindings/math.lm2#L7219):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
@@ -687,9 +687,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8afeefe2beb54ab2).
 
-- [`math\integrate\lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4939)
+- [`math\integrate\lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L5222)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L4939):**
+  **Форма вызова [`lmx_stroud_en_r2_05_4_size`](../../docs/core_catalog/bindings/math.lm2#L5222):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
@@ -701,9 +701,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9c9b47f9bce50b38).
 
-- [`math\integrate\lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6616)
+- [`math\integrate\lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L7227)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L6616):**
+  **Форма вызова [`lmx_stroud_en_r2_05_5`](../../docs/core_catalog/bindings/math.lm2#L7227):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
@@ -715,9 +715,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6d92c734d6d36a58).
 
-- [`math\integrate\lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4944)
+- [`math\integrate\lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L5227)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L4944):**
+  **Форма вызова [`lmx_stroud_en_r2_05_5_size`](../../docs/core_catalog/bindings/math.lm2#L5227):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
@@ -729,9 +729,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_711539856ebe7055).
 
-- [`math\integrate\lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6624)
+- [`math\integrate\lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L7235)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L6624):**
+  **Форма вызова [`lmx_stroud_en_r2_05_6`](../../docs/core_catalog/bindings/math.lm2#L7235):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
@@ -743,9 +743,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_4771dc46dacec44a).
 
-- [`math\integrate\lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4949)
+- [`math\integrate\lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L5232)
 
-  **Форма вызова [`lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L4949):**
+  **Форма вызова [`lmx_stroud_en_r2_05_6_size`](../../docs/core_catalog/bindings/math.lm2#L5232):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
@@ -757,9 +757,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_5e6799fe509d509b).
 
-- [`math\integrate\lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6834)
+- [`math\integrate\lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L7457)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L6834):**
+  **Форма вызова [`lmx_stroud_en_r2_07_1`](../../docs/core_catalog/bindings/math.lm2#L7457):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
@@ -771,9 +771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_906238075cd2e91c).
 
-- [`math\integrate\lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4954)
+- [`math\integrate\lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L5237)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L4954):**
+  **Форма вызова [`lmx_stroud_en_r2_07_1_size`](../../docs/core_catalog/bindings/math.lm2#L5237):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
@@ -785,9 +785,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f44cedbb0e53b6aa).
 
-- [`math\integrate\lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6632)
+- [`math\integrate\lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L7243)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L6632):**
+  **Форма вызова [`lmx_stroud_en_r2_07_2`](../../docs/core_catalog/bindings/math.lm2#L7243):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
@@ -799,9 +799,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cc261d05297fb562).
 
-- [`math\integrate\lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4959)
+- [`math\integrate\lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L5242)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L4959):**
+  **Форма вызова [`lmx_stroud_en_r2_07_2_size`](../../docs/core_catalog/bindings/math.lm2#L5242):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
@@ -813,9 +813,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8ce2d02c52774653).
 
-- [`math\integrate\lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6843)
+- [`math\integrate\lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L7466)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L6843):**
+  **Форма вызова [`lmx_stroud_en_r2_07_3`](../../docs/core_catalog/bindings/math.lm2#L7466):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
@@ -827,9 +827,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c3ed75496d716a88).
 
-- [`math\integrate\lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4964)
+- [`math\integrate\lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L5247)
 
-  **Форма вызова [`lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L4964):**
+  **Форма вызова [`lmx_stroud_en_r2_07_3_size`](../../docs/core_catalog/bindings/math.lm2#L5247):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
@@ -841,9 +841,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_4a28ab7452a942d8).
 
-- [`math\integrate\lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6852)
+- [`math\integrate\lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L7475)
 
-  **Форма вызова [`lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L6852):**
+  **Форма вызова [`lmx_stroud_en_r2_09_1`](../../docs/core_catalog/bindings/math.lm2#L7475):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
@@ -855,9 +855,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_81b97906a7509ec2).
 
-- [`math\integrate\lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4969)
+- [`math\integrate\lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L5252)
 
-  **Форма вызова [`lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L4969):**
+  **Форма вызова [`lmx_stroud_en_r2_09_1_size`](../../docs/core_catalog/bindings/math.lm2#L5252):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
@@ -869,9 +869,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7af94166149cd83d).
 
-- [`math\integrate\lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6861)
+- [`math\integrate\lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L7484)
 
-  **Форма вызова [`lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L6861):**
+  **Форма вызова [`lmx_stroud_en_r2_11_1`](../../docs/core_catalog/bindings/math.lm2#L7484):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
@@ -883,9 +883,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c6701baf8424a524).
 
-- [`math\integrate\lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4974)
+- [`math\integrate\lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L5257)
 
-  **Форма вызова [`lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L4974):**
+  **Форма вызова [`lmx_stroud_en_r2_11_1_size`](../../docs/core_catalog/bindings/math.lm2#L5257):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
@@ -897,9 +897,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_47247b31203b552f).
 
-- [`math\integrate\lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6053)
+- [`math\integrate\lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7014)
 
-  **Форма вызова [`lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6053):**
+  **Форма вызова [`lmx_stroud_en_r2_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7014):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
@@ -911,9 +911,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a23250b88bb97457).
 
-- [`math\integrate\lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6479)
+- [`math\integrate\lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6984)
 
-  **Форма вызова [`lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6479):**
+  **Форма вызова [`lmx_stroud_epn_glg_00_1`](../../docs/core_catalog/bindings/math.lm2#L6984):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
@@ -925,9 +925,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d687654142b67731).
 
-- [`math\integrate\lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6204)
+- [`math\integrate\lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6521)
 
-  **Форма вызова [`lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6204):**
+  **Форма вызова [`lmx_stroud_epn_glg_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L6521):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
@@ -939,9 +939,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_04676ed7c50d81b5).
 
-- [`math\integrate\lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6488)
+- [`math\integrate\lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6993)
 
-  **Форма вызова [`lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6488):**
+  **Форма вызова [`lmx_stroud_epn_glg_01_1`](../../docs/core_catalog/bindings/math.lm2#L6993):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
@@ -953,9 +953,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c2c387d25b1e8a37).
 
-- [`math\integrate\lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6210)
+- [`math\integrate\lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6527)
 
-  **Форма вызова [`lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6210):**
+  **Форма вызова [`lmx_stroud_epn_glg_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L6527):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
@@ -967,9 +967,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d491621c48e71016).
 
-- [`math\integrate\lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6497)
+- [`math\integrate\lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7002)
 
-  **Форма вызова [`lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6497):**
+  **Форма вызова [`lmx_stroud_epn_glg_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7002):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
@@ -981,9 +981,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9ac5c1040a023ff1).
 
-- [`math\integrate\lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6216)
+- [`math\integrate\lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6533)
 
-  **Форма вызова [`lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6216):**
+  **Форма вызова [`lmx_stroud_epn_glg_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L6533):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
@@ -995,9 +995,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6179eacb9bf67af0).
 
-- [`math\integrate\lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6116)
+- [`math\integrate\lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7077)
 
-  **Форма вызова [`lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6116):**
+  **Форма вызова [`lmx_stroud_epn_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7077):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
@@ -1009,9 +1009,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_4833be718d34293e).
 
-- [`math\integrate\lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6640)
+- [`math\integrate\lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L7251)
 
-  **Форма вызова [`lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L6640):**
+  **Форма вызова [`lmx_stroud_epn_lag_00_1`](../../docs/core_catalog/bindings/math.lm2#L7251):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
@@ -1023,9 +1023,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_50fda1e14f50a70f).
 
-- [`math\integrate\lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4979)
+- [`math\integrate\lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5262)
 
-  **Форма вызова [`lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L4979):**
+  **Форма вызова [`lmx_stroud_epn_lag_00_1_size`](../../docs/core_catalog/bindings/math.lm2#L5262):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
@@ -1037,9 +1037,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0ae0895581218962).
 
-- [`math\integrate\lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6648)
+- [`math\integrate\lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L7259)
 
-  **Форма вызова [`lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L6648):**
+  **Форма вызова [`lmx_stroud_epn_lag_01_1`](../../docs/core_catalog/bindings/math.lm2#L7259):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
@@ -1051,9 +1051,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c09ff87ac4bdb54f).
 
-- [`math\integrate\lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4984)
+- [`math\integrate\lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5267)
 
-  **Форма вызова [`lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L4984):**
+  **Форма вызова [`lmx_stroud_epn_lag_01_1_size`](../../docs/core_catalog/bindings/math.lm2#L5267):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
@@ -1065,9 +1065,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9e7c38d44f7e35a8).
 
-- [`math\integrate\lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6656)
+- [`math\integrate\lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7267)
 
-  **Форма вызова [`lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6656):**
+  **Форма вызова [`lmx_stroud_epn_lag_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7267):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
@@ -1079,9 +1079,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6fe157419b928b12).
 
-- [`math\integrate\lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4989)
+- [`math\integrate\lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5272)
 
-  **Форма вызова [`lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4989):**
+  **Форма вызова [`lmx_stroud_epn_lag_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5272):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
@@ -1093,9 +1093,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_78bc9c4a16e01b94).
 
-- [`math\integrate\lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6070)
+- [`math\integrate\lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7031)
 
-  **Форма вызова [`lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6070):**
+  **Форма вызова [`lmx_stroud_epn_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L7031):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
@@ -1107,9 +1107,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dd81d3b068254bfe).
 
-- [`math\integrate\lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6799)
+- [`math\integrate\lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7388)
 
-  **Форма вызова [`lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L6799):**
+  **Форма вызова [`lmx_stroud_gw_02_xiu`](../../docs/core_catalog/bindings/math.lm2#L7388):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
@@ -1121,9 +1121,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0e8382774b43c3a0).
 
-- [`math\integrate\lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4994)
+- [`math\integrate\lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5277)
 
-  **Форма вызова [`lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L4994):**
+  **Форма вызова [`lmx_stroud_gw_02_xiu_size`](../../docs/core_catalog/bindings/math.lm2#L5277):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
@@ -1147,9 +1147,9 @@
 | `r`, `h` | Радиусы, высота либо границы области в единицах исходных координат. |
 | `xtab`, `ytab`, `weight` | Массивы координат узлов и весов; setup заполняет их, sum применяет к функции. |
 
-- [`math\integrate\lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4576)
+- [`math\integrate\lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4802)
 
-  **Форма вызова [`lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4576):**
+  **Форма вызова [`lmx_stroud_hexagon_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4802):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
@@ -1161,9 +1161,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c76c47c23ddadf36).
 
-- [`math\integrate\lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L5304)
+- [`math\integrate\lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L7683)
 
-  **Форма вызова [`lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L5304):**
+  **Форма вызова [`lmx_stroud_hexagon_sum`](../../docs/core_catalog/bindings/math.lm2#L7683):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -1175,9 +1175,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1a913caf6954ba3d).
 
-- [`math\integrate\lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L6940)
+- [`math\integrate\lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L8142)
 
-  **Форма вызова [`lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L6940):**
+  **Форма вызова [`lmx_stroud_hexagon_unit_area_2d`](../../docs/core_catalog/bindings/math.lm2#L8142):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
@@ -1189,9 +1189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cff0bee98231bf5e).
 
-- [`math\integrate\lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6698)
+- [`math\integrate\lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7320)
 
-  **Форма вызова [`lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6698):**
+  **Форма вызова [`lmx_stroud_hexagon_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7320):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -1203,9 +1203,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_91a9f7639092519d).
 
-- [`math\integrate\lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087)
+- [`math\integrate\lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5377)
 
-  **Форма вызова [`lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5087):**
+  **Форма вызова [`lmx_stroud_hexagon_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5377):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
@@ -1217,9 +1217,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_efe95e54e83b627b).
 
-- [`math\integrate\lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5940)
+- [`math\integrate\lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L6618)
 
-  **Форма вызова [`lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L5940):**
+  **Форма вызова [`lmx_stroud_polygon_1_2d`](../../docs/core_catalog/bindings/math.lm2#L6618):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
@@ -1231,9 +1231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_231bbb7d10dc87a6).
 
-- [`math\integrate\lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5947)
+- [`math\integrate\lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L6627)
 
-  **Форма вызова [`lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L5947):**
+  **Форма вызова [`lmx_stroud_polygon_x_2d`](../../docs/core_catalog/bindings/math.lm2#L6627):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
@@ -1245,9 +1245,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_41634e90b2cc5f99).
 
-- [`math\integrate\lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5954)
+- [`math\integrate\lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L6636)
 
-  **Форма вызова [`lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L5954):**
+  **Форма вызова [`lmx_stroud_polygon_xx_2d`](../../docs/core_catalog/bindings/math.lm2#L6636):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
@@ -1259,9 +1259,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a86e0cfa2f39a577).
 
-- [`math\integrate\lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5961)
+- [`math\integrate\lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L6645)
 
-  **Форма вызова [`lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L5961):**
+  **Форма вызова [`lmx_stroud_polygon_xy_2d`](../../docs/core_catalog/bindings/math.lm2#L6645):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
@@ -1273,9 +1273,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1b8c9cb3a4110e5c).
 
-- [`math\integrate\lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5968)
+- [`math\integrate\lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L6654)
 
-  **Форма вызова [`lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L5968):**
+  **Форма вызова [`lmx_stroud_polygon_y_2d`](../../docs/core_catalog/bindings/math.lm2#L6654):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
@@ -1287,9 +1287,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_28164b187a8b5a70).
 
-- [`math\integrate\lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5975)
+- [`math\integrate\lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L6663)
 
-  **Форма вызова [`lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L5975):**
+  **Форма вызова [`lmx_stroud_polygon_yy_2d`](../../docs/core_catalog/bindings/math.lm2#L6663):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
@@ -1301,9 +1301,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_560f1d80c8ae6ecc).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4800)
+- [`math\integrate\lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L5083)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L4800):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_monomial_3d`](../../docs/core_catalog/bindings/math.lm2#L5083):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
@@ -1315,9 +1315,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2862f92b6a919883).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L4476)
+- [`math\integrate\lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5619)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L4476):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o01_3d`](../../docs/core_catalog/bindings/math.lm2#L5619):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
@@ -1329,9 +1329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b754b34389ee17f3).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L4481)
+- [`math\integrate\lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5640)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L4481):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o05_3d`](../../docs/core_catalog/bindings/math.lm2#L5640):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
@@ -1343,9 +1343,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_64711bbda706d308).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L4486)
+- [`math\integrate\lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5661)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L4486):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o06_3d`](../../docs/core_catalog/bindings/math.lm2#L5661):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
@@ -1357,9 +1357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_daec2873563bffa7).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L4491)
+- [`math\integrate\lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5682)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L4491):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o08_3d`](../../docs/core_catalog/bindings/math.lm2#L5682):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
@@ -1371,9 +1371,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_23726ee6f65dcb20).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L4496)
+- [`math\integrate\lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5703)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L4496):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o08b_3d`](../../docs/core_catalog/bindings/math.lm2#L5703):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
@@ -1385,9 +1385,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_311c62b98ae4404f).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L4501)
+- [`math\integrate\lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5724)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L4501):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o09_3d`](../../docs/core_catalog/bindings/math.lm2#L5724):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
@@ -1399,9 +1399,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_df9f4d7e26f96214).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L4506)
+- [`math\integrate\lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5745)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L4506):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o13_3d`](../../docs/core_catalog/bindings/math.lm2#L5745):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
@@ -1413,9 +1413,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_74de34f117fb6478).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L4511)
+- [`math\integrate\lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5766)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L4511):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o18_3d`](../../docs/core_catalog/bindings/math.lm2#L5766):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
@@ -1427,9 +1427,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_66bd758422c2ceaf).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L4516)
+- [`math\integrate\lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5787)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L4516):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o27_3d`](../../docs/core_catalog/bindings/math.lm2#L5787):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
@@ -1441,9 +1441,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0a9fb039e4efcc89).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L4521)
+- [`math\integrate\lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5808)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L4521):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_o48_3d`](../../docs/core_catalog/bindings/math.lm2#L5808):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
@@ -1455,9 +1455,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_846ce70db78c96ee).
 
-- [`math\integrate\lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L6945)
+- [`math\integrate\lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L8147)
 
-  **Форма вызова [`lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L6945):**
+  **Форма вызова [`lmx_stroud_pyramid_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L8147):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
@@ -1469,9 +1469,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_825a9f718ccc554b).
 
-- [`math\integrate\lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4733)
+- [`math\integrate\lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4967)
 
-  **Форма вызова [`lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4733):**
+  **Форма вызова [`lmx_stroud_pyramid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4967):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
@@ -1495,9 +1495,9 @@
 | `theta1`, `theta2` | Начальный и конечный углы сектора в радианах. |
 | `xtab`, `weight` | Массивы координат узлов и весов; setup заполняет их, sum применяет к функции. |
 
-- [`math\integrate\lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L5987)
+- [`math\integrate\lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L6675)
 
-  **Форма вызова [`lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L5987):**
+  **Форма вызова [`lmx_stroud_legendre_set`](../../docs/core_catalog/bindings/math.lm2#L6675):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
@@ -1509,9 +1509,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_437361ec9b788f1a).
 
-- [`math\integrate\lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5994)
+- [`math\integrate\lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L6682)
 
-  **Форма вызова [`lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L5994):**
+  **Форма вызова [`lmx_stroud_legendre_set_x1`](../../docs/core_catalog/bindings/math.lm2#L6682):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
@@ -1523,9 +1523,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3b68b120f764242d).
 
-- [`math\integrate\lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L6001)
+- [`math\integrate\lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L6689)
 
-  **Форма вызова [`lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L6001):**
+  **Форма вызова [`lmx_stroud_legendre_set_x2`](../../docs/core_catalog/bindings/math.lm2#L6689):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
@@ -1537,9 +1537,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6e9bb3a75ea5d683).
 
-- [`math\integrate\lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L5146)
+- [`math\integrate\lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L7720)
 
-  **Форма вызова [`lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L5146):**
+  **Форма вызова [`lmx_stroud_qmult_1d`](../../docs/core_catalog/bindings/math.lm2#L7720):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
@@ -1551,9 +1551,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0d077bca53284fc9).
 
-- [`math\integrate\lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L5401)
+- [`math\integrate\lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L7739)
 
-  **Форма вызова [`lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L5401):**
+  **Форма вызова [`lmx_stroud_qmult_2d`](../../docs/core_catalog/bindings/math.lm2#L7739):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
@@ -1565,9 +1565,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_eb2606fb3163c367).
 
-- [`math\integrate\lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L5565)
+- [`math\integrate\lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L7764)
 
-  **Форма вызова [`lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L5565):**
+  **Форма вызова [`lmx_stroud_qmult_3d`](../../docs/core_catalog/bindings/math.lm2#L7764):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
@@ -1579,9 +1579,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b156f6c65a98dbd2).
 
-- [`math\integrate\lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5849)
+- [`math\integrate\lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L6222)
 
-  **Форма вызова [`lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L5849):**
+  **Форма вызова [`lmx_stroud_sin_power_int`](../../docs/core_catalog/bindings/math.lm2#L6222):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
@@ -1593,9 +1593,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f741d67df8d64840).
 
-- [`math\integrate\lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6260)
+- [`math\integrate\lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6931)
 
-  **Форма вызова [`lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6260):**
+  **Форма вызова [`lmx_stroud_sphere_monomial_int_nd`](../../docs/core_catalog/bindings/math.lm2#L6931):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
@@ -1607,9 +1607,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_92a76218d04791e6).
 
-- [`math\integrate\lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5063)
+- [`math\integrate\lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5348)
 
-  **Форма вызова [`lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5063):**
+  **Форма вызова [`lmx_stroud_tvec_even`](../../docs/core_catalog/bindings/math.lm2#L5348):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
@@ -1621,9 +1621,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_53c913ac511ebbec).
 
-- [`math\integrate\lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5068)
+- [`math\integrate\lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5353)
 
-  **Форма вызова [`lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5068):**
+  **Форма вызова [`lmx_stroud_tvec_even2`](../../docs/core_catalog/bindings/math.lm2#L5353):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
@@ -1635,9 +1635,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b961159c5b0d5022).
 
-- [`math\integrate\lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5073)
+- [`math\integrate\lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5358)
 
-  **Форма вызова [`lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5073):**
+  **Форма вызова [`lmx_stroud_tvec_even3`](../../docs/core_catalog/bindings/math.lm2#L5358):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
@@ -1649,9 +1649,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c04d0a8f01ab0803).
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L6341)
+- [`math\integrate\lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L6815)
 
-  **Форма вызова [`lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L6341):**
+  **Форма вызова [`lmx_stroud_tvec_even_bracket`](../../docs/core_catalog/bindings/math.lm2#L6815):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
@@ -1663,9 +1663,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_692f4b29891587f9).
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L6348)
+- [`math\integrate\lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L6822)
 
-  **Форма вызова [`lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L6348):**
+  **Форма вызова [`lmx_stroud_tvec_even_bracket2`](../../docs/core_catalog/bindings/math.lm2#L6822):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
@@ -1677,9 +1677,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0422b1d89e5a14c9).
 
-- [`math\integrate\lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L6355)
+- [`math\integrate\lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L6829)
 
-  **Форма вызова [`lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L6355):**
+  **Форма вызова [`lmx_stroud_tvec_even_bracket3`](../../docs/core_catalog/bindings/math.lm2#L6829):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
@@ -1701,9 +1701,9 @@
 | `center` | Координаты вершин области либо её центра. |
 | `r`, `r1`, `r2`, `r3`, `h` | Радиусы, высота либо границы области в единицах исходных координат. |
 
-- [`math\integrate\lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5760)
+- [`math\integrate\lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L6386)
 
-  **Форма вызова [`lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5760):**
+  **Форма вызова [`lmx_stroud_ball_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L6386):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
@@ -1715,9 +1715,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dd7e63da60204428).
 
-- [`math\integrate\lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5768)
+- [`math\integrate\lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L6395)
 
-  **Форма вызова [`lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5768):**
+  **Форма вызова [`lmx_stroud_ball_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L6395):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
@@ -1729,9 +1729,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_98a0cbc63989ff6b).
 
-- [`math\integrate\lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6129)
+- [`math\integrate\lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L7090)
 
-  **Форма вызова [`lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6129):**
+  **Форма вызова [`lmx_stroud_ball_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L7090):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
@@ -1743,9 +1743,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0d3dd27267a1c095).
 
-- [`math\integrate\lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L4451)
+- [`math\integrate\lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5434)
 
-  **Форма вызова [`lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L4451):**
+  **Форма вызова [`lmx_stroud_ball_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5434):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
@@ -1757,9 +1757,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fa293bef8e8da13c).
 
-- [`math\integrate\lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L4456)
+- [`math\integrate\lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5455)
 
-  **Форма вызова [`lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L4456):**
+  **Форма вызова [`lmx_stroud_ball_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5455):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
@@ -1771,9 +1771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3b973aabd259539f).
 
-- [`math\integrate\lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L4461)
+- [`math\integrate\lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5476)
 
-  **Форма вызова [`lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L4461):**
+  **Форма вызова [`lmx_stroud_ball_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L5476):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
@@ -1785,9 +1785,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9504484a69cb4842).
 
-- [`math\integrate\lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5640)
+- [`math\integrate\lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L6282)
 
-  **Форма вызова [`lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L5640):**
+  **Форма вызова [`lmx_stroud_ball_unit_f1_nd`](../../docs/core_catalog/bindings/math.lm2#L6282):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
@@ -1799,9 +1799,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_ecd70706460ff447).
 
-- [`math\integrate\lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5646)
+- [`math\integrate\lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L6289)
 
-  **Форма вызова [`lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L5646):**
+  **Форма вызова [`lmx_stroud_ball_unit_f3_nd`](../../docs/core_catalog/bindings/math.lm2#L6289):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
@@ -1813,7 +1813,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a6fb7da4f2653517).
 
-- [`math\integrate\lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L6935)
+- [`math\integrate\lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L8137)
 
   **Пример LMX:**
 
@@ -1823,7 +1823,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.1887902047863905. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L6935):**
+  **Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L8137):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
@@ -1835,9 +1835,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2b4c9c5c84be171a).
 
-- [`math\integrate\lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013)
+- [`math\integrate\lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5297)
 
-  **Форма вызова [`lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5013):**
+  **Форма вызова [`lmx_stroud_ball_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5297):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
@@ -1849,9 +1849,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_50f15f82b50d24fb).
 
-- [`math\integrate\lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4566)
+- [`math\integrate\lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4792)
 
-  **Форма вызова [`lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4566):**
+  **Форма вызова [`lmx_stroud_ball_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4792):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
@@ -1863,9 +1863,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cf2e9df10c3e64ab).
 
-- [`math\integrate\lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6227)
+- [`math\integrate\lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6544)
 
-  **Форма вызова [`lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6227):**
+  **Форма вызова [`lmx_stroud_ball_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6544):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
@@ -1877,9 +1877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_72f369207abfc050).
 
-- [`math\integrate\lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5800)
+- [`math\integrate\lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L6449)
 
-  **Форма вызова [`lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L5800):**
+  **Форма вызова [`lmx_stroud_cube_shell_nd`](../../docs/core_catalog/bindings/math.lm2#L6449):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
@@ -1891,9 +1891,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_db7fddc183a5a1aa).
 
-- [`math\integrate\lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6321)
+- [`math\integrate\lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6795)
 
-  **Форма вызова [`lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6321):**
+  **Форма вызова [`lmx_stroud_cube_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6795):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
@@ -1905,9 +1905,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3ad2d3904aa03331).
 
-- [`math\integrate\lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4651)
+- [`math\integrate\lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4877)
 
-  **Форма вызова [`lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4651):**
+  **Форма вызова [`lmx_stroud_ellipsoid_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4877):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
@@ -1919,9 +1919,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0f2da83b17aa628c).
 
-- [`math\integrate\lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5776)
+- [`math\integrate\lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6403)
 
-  **Форма вызова [`lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5776):**
+  **Форма вызова [`lmx_stroud_sphere_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6403):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
@@ -1933,9 +1933,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f6d68dd0260c559b).
 
-- [`math\integrate\lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5784)
+- [`math\integrate\lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L6411)
 
-  **Форма вызова [`lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5784):**
+  **Форма вызова [`lmx_stroud_sphere_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L6411):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
@@ -1947,9 +1947,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6258ae52432076ba).
 
-- [`math\integrate\lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4581)
+- [`math\integrate\lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4807)
 
-  **Форма вызова [`lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4581):**
+  **Форма вызова [`lmx_stroud_sphere_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4807):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
@@ -1961,9 +1961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_20f9091bcc02157d).
 
-- [`math\integrate\lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6233)
+- [`math\integrate\lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6550)
 
-  **Форма вызова [`lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6233):**
+  **Форма вызова [`lmx_stroud_sphere_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6550):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
@@ -1975,9 +1975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_56ce6b37a0fcb9ac).
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4739)
+- [`math\integrate\lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4973)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4739):**
+  **Форма вызова [`lmx_stroud_sphere_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4973):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
@@ -1989,9 +1989,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dfd9ab89bdd8c37e).
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4745)
+- [`math\integrate\lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4979)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4745):**
+  **Форма вызова [`lmx_stroud_sphere_cap_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4979):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
@@ -2003,9 +2003,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cdba077df56ae8f6).
 
-- [`math\integrate\lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6274)
+- [`math\integrate\lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6743)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6274):**
+  **Форма вызова [`lmx_stroud_sphere_cap_area_nd`](../../docs/core_catalog/bindings/math.lm2#L6743):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
@@ -2017,9 +2017,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0bcae6515d3cd37d).
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4751)
+- [`math\integrate\lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4985)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4751):**
+  **Форма вызова [`lmx_stroud_sphere_cap_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4985):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
@@ -2031,9 +2031,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d64fe6462b34a6a8).
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4757)
+- [`math\integrate\lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4991)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4757):**
+  **Форма вызова [`lmx_stroud_sphere_cap_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4991):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
@@ -2045,9 +2045,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_e0310a682ecdf295).
 
-- [`math\integrate\lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6281)
+- [`math\integrate\lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6750)
 
-  **Форма вызова [`lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6281):**
+  **Форма вызова [`lmx_stroud_sphere_cap_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6750):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
@@ -2059,9 +2059,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_46e051d0c7410440).
 
-- [`math\integrate\lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5038)
+- [`math\integrate\lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5323)
 
-  **Форма вызова [`lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5038):**
+  **Форма вызова [`lmx_stroud_sphere_k`](../../docs/core_catalog/bindings/math.lm2#L5323):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
@@ -2073,9 +2073,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fe859a2408942225).
 
-- [`math\integrate\lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5730)
+- [`math\integrate\lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6431)
 
-  **Форма вызова [`lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5730):**
+  **Форма вызова [`lmx_stroud_sphere_shell_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6431):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
@@ -2087,9 +2087,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fcda054ab246c9c9).
 
-- [`math\integrate\lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6328)
+- [`math\integrate\lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6802)
 
-  **Форма вызова [`lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6328):**
+  **Форма вызова [`lmx_stroud_sphere_shell_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6802):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
@@ -2101,9 +2101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3ca30e418d302981).
 
-- [`math\integrate\lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5682)
+- [`math\integrate\lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6325)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5682):**
+  **Форма вызова [`lmx_stroud_sphere_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6325):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
@@ -2115,9 +2115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c50d53e96bf97df7).
 
-- [`math\integrate\lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5688)
+- [`math\integrate\lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L6331)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L5688):**
+  **Форма вызова [`lmx_stroud_sphere_unit_04_nd`](../../docs/core_catalog/bindings/math.lm2#L6331):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
@@ -2129,9 +2129,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c7c6da63ea9848c9).
 
-- [`math\integrate\lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5694)
+- [`math\integrate\lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6337)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5694):**
+  **Форма вызова [`lmx_stroud_sphere_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6337):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
@@ -2143,9 +2143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1423c40ad1d67950).
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5700)
+- [`math\integrate\lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L6343)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L5700):**
+  **Форма вызова [`lmx_stroud_sphere_unit_07_1_nd`](../../docs/core_catalog/bindings/math.lm2#L6343):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
@@ -2157,9 +2157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a6ca06bb237fd880).
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5706)
+- [`math\integrate\lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L6349)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5706):**
+  **Форма вызова [`lmx_stroud_sphere_unit_07_2_nd`](../../docs/core_catalog/bindings/math.lm2#L6349):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
@@ -2171,9 +2171,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_575bbaa38ca64ab5).
 
-- [`math\integrate\lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L4526)
+- [`math\integrate\lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5939)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L4526):**
+  **Форма вызова [`lmx_stroud_sphere_unit_07_3d`](../../docs/core_catalog/bindings/math.lm2#L5939):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
@@ -2185,9 +2185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3dac4e9fdca2523f).
 
-- [`math\integrate\lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L4531)
+- [`math\integrate\lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5960)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L4531):**
+  **Форма вызова [`lmx_stroud_sphere_unit_11_3d`](../../docs/core_catalog/bindings/math.lm2#L5960):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
@@ -2199,9 +2199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0c8ec1c4811ba231).
 
-- [`math\integrate\lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5712)
+- [`math\integrate\lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L6355)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L5712):**
+  **Форма вызова [`lmx_stroud_sphere_unit_11_nd`](../../docs/core_catalog/bindings/math.lm2#L6355):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
@@ -2213,9 +2213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7f99ba9f88c2a9e6).
 
-- [`math\integrate\lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L4536)
+- [`math\integrate\lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5981)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L4536):**
+  **Форма вызова [`lmx_stroud_sphere_unit_14_3d`](../../docs/core_catalog/bindings/math.lm2#L5981):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
@@ -2227,9 +2227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_26d176bf0a272d2d).
 
-- [`math\integrate\lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L4541)
+- [`math\integrate\lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L6002)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L4541):**
+  **Форма вызова [`lmx_stroud_sphere_unit_15_3d`](../../docs/core_catalog/bindings/math.lm2#L6002):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
@@ -2241,9 +2241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cece0dc1fde58636).
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L6950)
+- [`math\integrate\lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L8152)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L6950):**
+  **Форма вызова [`lmx_stroud_sphere_unit_area_3d`](../../docs/core_catalog/bindings/math.lm2#L8152):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
@@ -2255,9 +2255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d931db6581491aa1).
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5043)
+- [`math\integrate\lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5328)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5043):**
+  **Форма вызова [`lmx_stroud_sphere_unit_area_nd`](../../docs/core_catalog/bindings/math.lm2#L5328):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
@@ -2269,9 +2269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_54f14aebc41f176f).
 
-- [`math\integrate\lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L6914)
+- [`math\integrate\lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L8116)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L6914):**
+  **Форма вызова [`lmx_stroud_sphere_unit_area_values`](../../docs/core_catalog/bindings/math.lm2#L8116):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
@@ -2283,9 +2283,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8bb4df016378959e).
 
-- [`math\integrate\lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6102)
+- [`math\integrate\lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L7063)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L6102):**
+  **Форма вызова [`lmx_stroud_sphere_unit_monomial_nd`](../../docs/core_catalog/bindings/math.lm2#L7063):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
@@ -2297,9 +2297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_5068d79d710a9bac).
 
-- [`math\integrate\lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4809)
+- [`math\integrate\lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5092)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L4809):**
+  **Форма вызова [`lmx_stroud_sphere_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5092):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
@@ -2311,9 +2311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_686734ce6906027f).
 
-- [`math\integrate\lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L6926)
+- [`math\integrate\lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L8128)
 
-  **Форма вызова [`lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L6926):**
+  **Форма вызова [`lmx_stroud_sphere_unit_volume_values`](../../docs/core_catalog/bindings/math.lm2#L8128):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
@@ -2325,9 +2325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_63d6ed83ea9d4736).
 
-- [`math\integrate\lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4586)
+- [`math\integrate\lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4812)
 
-  **Форма вызова [`lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4586):**
+  **Форма вызова [`lmx_stroud_sphere_volume_2d`](../../docs/core_catalog/bindings/math.lm2#L4812):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
@@ -2339,9 +2339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_26031916c88d5fff).
 
-- [`math\integrate\lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4591)
+- [`math\integrate\lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4817)
 
-  **Форма вызова [`lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4591):**
+  **Форма вызова [`lmx_stroud_sphere_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4817):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
@@ -2353,9 +2353,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_519591a25f865f06).
 
-- [`math\integrate\lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6158)
+- [`math\integrate\lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6475)
 
-  **Форма вызова [`lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6158):**
+  **Форма вызова [`lmx_stroud_sphere_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6475):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
@@ -2388,7 +2388,7 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
 Проверка ожидает нативный результат: `4.1887902047863905 ± 0.000000000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L40) · [Проверка LMX](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L52)
+[Пример LMX](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_stroud_rule.help.lm2#L53)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2405,9 +2405,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 | `theta1`, `theta2` | Начальный и конечный углы сектора в радианах. |
 | `xtab`, `ytab`, `ztab`, `weight` | Массивы координат узлов и весов; setup заполняет их, sum применяет к функции. |
 
-- [`math\integrate\lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4671)
+- [`math\integrate\lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4901)
 
-  **Форма вызова [`lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4671):**
+  **Форма вызова [`lmx_stroud_circle_triangle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4901):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
@@ -2419,9 +2419,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c5434ef19de85a68).
 
-- [`math\integrate\lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5744)
+- [`math\integrate\lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L6369)
 
-  **Форма вызова [`lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L5744):**
+  **Форма вызова [`lmx_stroud_simplex_nd`](../../docs/core_catalog/bindings/math.lm2#L6369):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
@@ -2433,9 +2433,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_638bc8fd28783e1b).
 
-- [`math\integrate\lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5658)
+- [`math\integrate\lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L6301)
 
-  **Форма вызова [`lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L5658):**
+  **Форма вызова [`lmx_stroud_simplex_unit_01_nd`](../../docs/core_catalog/bindings/math.lm2#L6301):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
@@ -2447,9 +2447,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9bcf273291216dd1).
 
-- [`math\integrate\lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5664)
+- [`math\integrate\lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6307)
 
-  **Форма вызова [`lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L5664):**
+  **Форма вызова [`lmx_stroud_simplex_unit_03_nd`](../../docs/core_catalog/bindings/math.lm2#L6307):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
@@ -2461,9 +2461,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7c167de3555ea3ab).
 
-- [`math\integrate\lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5670)
+- [`math\integrate\lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L6313)
 
-  **Форма вызова [`lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L5670):**
+  **Форма вызова [`lmx_stroud_simplex_unit_05_2_nd`](../../docs/core_catalog/bindings/math.lm2#L6313):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
@@ -2475,9 +2475,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_50f44660c03a5bbe).
 
-- [`math\integrate\lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5676)
+- [`math\integrate\lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6319)
 
-  **Форма вызова [`lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L5676):**
+  **Форма вызова [`lmx_stroud_simplex_unit_05_nd`](../../docs/core_catalog/bindings/math.lm2#L6319):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
@@ -2489,9 +2489,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_087efc5f0be7edfa).
 
-- [`math\integrate\lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5033)
+- [`math\integrate\lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5318)
 
-  **Форма вызова [`lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5033):**
+  **Форма вызова [`lmx_stroud_simplex_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5318):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
@@ -2503,9 +2503,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1cade9a6934b73dd).
 
-- [`math\integrate\lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5913)
+- [`math\integrate\lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6589)
 
-  **Форма вызова [`lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5913):**
+  **Форма вызова [`lmx_stroud_simplex_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6589):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
@@ -2517,9 +2517,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d86937e6bd9efc46).
 
-- [`math\integrate\lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L5529)
+- [`math\integrate\lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L7859)
 
-  **Форма вызова [`lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L5529):**
+  **Форма вызова [`lmx_stroud_tetra_07`](../../docs/core_catalog/bindings/math.lm2#L7859):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
@@ -2531,9 +2531,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_34093cdb29fe3e68).
 
-- [`math\integrate\lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L5591)
+- [`math\integrate\lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L7886)
 
-  **Форма вызова [`lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L5591):**
+  **Форма вызова [`lmx_stroud_tetra_sum`](../../docs/core_catalog/bindings/math.lm2#L7886):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
@@ -2545,9 +2545,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d7f8213cbca89d4b).
 
-- [`math\integrate\lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L5513)
+- [`math\integrate\lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L7905)
 
-  **Форма вызова [`lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L5513):**
+  **Форма вызова [`lmx_stroud_tetra_tproduct`](../../docs/core_catalog/bindings/math.lm2#L7905):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
@@ -2559,9 +2559,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fff4421576ecd1d0).
 
-- [`math\integrate\lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6744)
+- [`math\integrate\lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7289)
 
-  **Форма вызова [`lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6744):**
+  **Форма вызова [`lmx_stroud_tetra_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7289):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
@@ -2573,9 +2573,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_228cc93902b1a2d5).
 
-- [`math\integrate\lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5097)
+- [`math\integrate\lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5392)
 
-  **Форма вызова [`lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5097):**
+  **Форма вызова [`lmx_stroud_tetra_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5392):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
@@ -2587,9 +2587,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_17bdfe1fcdbaefee).
 
-- [`math\integrate\lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5611)
+- [`math\integrate\lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7926)
 
-  **Форма вызова [`lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5611):**
+  **Форма вызова [`lmx_stroud_tetra_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7926):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
@@ -2601,9 +2601,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d6594da25572b01a).
 
-- [`math\integrate\lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L6955)
+- [`math\integrate\lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L8157)
 
-  **Форма вызова [`lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L6955):**
+  **Форма вызова [`lmx_stroud_tetra_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L8157):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
@@ -2615,9 +2615,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9fcfb641ec13ff33).
 
-- [`math\integrate\lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4441)
+- [`math\integrate\lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L5056)
 
-  **Форма вызова [`lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L4441):**
+  **Форма вызова [`lmx_stroud_tetra_volume`](../../docs/core_catalog/bindings/math.lm2#L5056):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
@@ -2629,9 +2629,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0a6bdeb3a26cdad1).
 
-- [`math\integrate\lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5132)
+- [`math\integrate\lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L6187)
 
-  **Форма вызова [`lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5132):**
+  **Форма вызова [`lmx_stroud_triangle_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L6187):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
@@ -2643,9 +2643,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b6d422f34e77a568).
 
-- [`math\integrate\lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L5383)
+- [`math\integrate\lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L8045)
 
-  **Форма вызова [`lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L5383):**
+  **Форма вызова [`lmx_stroud_triangle_sub`](../../docs/core_catalog/bindings/math.lm2#L8045):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -2657,9 +2657,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_34b7a4f599c158a3).
 
-- [`math\integrate\lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L5168)
+- [`math\integrate\lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L8085)
 
-  **Форма вызова [`lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L5168):**
+  **Форма вызова [`lmx_stroud_triangle_sum`](../../docs/core_catalog/bindings/math.lm2#L8085):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
@@ -2671,9 +2671,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_ec049ef3a0729dca).
 
-- [`math\integrate\lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L5428)
+- [`math\integrate\lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L8063)
 
-  **Форма вызова [`lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L5428):**
+  **Форма вызова [`lmx_stroud_triangle_sum_adjusted`](../../docs/core_catalog/bindings/math.lm2#L8063):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
@@ -2685,9 +2685,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8b1f78284e0ef887).
 
-- [`math\integrate\lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6716)
+- [`math\integrate\lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L7340)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L6716):**
+  **Форма вызова [`lmx_stroud_triangle_unit_product_set`](../../docs/core_catalog/bindings/math.lm2#L7340):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -2699,9 +2699,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_bfdfcb41539082bd).
 
-- [`math\integrate\lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5102)
+- [`math\integrate\lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5397)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5102):**
+  **Форма вызова [`lmx_stroud_triangle_unit_product_size`](../../docs/core_catalog/bindings/math.lm2#L5397):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
@@ -2713,9 +2713,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_815d8b0d1fb82cd7).
 
-- [`math\integrate\lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6725)
+- [`math\integrate\lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7349)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6725):**
+  **Форма вызова [`lmx_stroud_triangle_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7349):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -2727,9 +2727,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1220b55eedb438ac).
 
-- [`math\integrate\lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5107)
+- [`math\integrate\lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5413)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5107):**
+  **Форма вызова [`lmx_stroud_triangle_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5413):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
@@ -2741,9 +2741,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_aa91749e92415a8e).
 
-- [`math\integrate\lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5437)
+- [`math\integrate\lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L8103)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5437):**
+  **Форма вызова [`lmx_stroud_triangle_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L8103):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -2755,9 +2755,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_76ff4808627daff9).
 
-- [`math\integrate\lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L6960)
+- [`math\integrate\lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L8162)
 
-  **Форма вызова [`lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L6960):**
+  **Форма вызова [`lmx_stroud_triangle_unit_volume`](../../docs/core_catalog/bindings/math.lm2#L8162):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
@@ -2769,9 +2769,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_df9cad8b7a94296e).
 
-- [`math\integrate\lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4420)
+- [`math\integrate\lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L5032)
 
-  **Форма вызова [`lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L4420):**
+  **Форма вызова [`lmx_stroud_triangle_volume`](../../docs/core_catalog/bindings/math.lm2#L5032):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
@@ -2795,9 +2795,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 | `r`, `r1`, `r2`, `a`, `b` | Радиусы, высота либо границы области в единицах исходных координат. |
 | `xtab`, `ytab`, `weight` | Массивы координат узлов и весов; setup заполняет их, sum применяет к функции. |
 
-- [`math\integrate\lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L4471)
+- [`math\integrate\lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5578)
 
-  **Форма вызова [`lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L4471):**
+  **Форма вызова [`lmx_stroud_cube_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5578):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
@@ -2809,9 +2809,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c8c34e0e241c1059).
 
-- [`math\integrate\lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5628)
+- [`math\integrate\lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L6269)
 
-  **Форма вызова [`lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5628):**
+  **Форма вызова [`lmx_stroud_cube_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L6269):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
@@ -2823,9 +2823,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_908f661e789c0d11).
 
-- [`math\integrate\lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018)
+- [`math\integrate\lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5302)
 
-  **Форма вызова [`lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5018):**
+  **Форма вызова [`lmx_stroud_cube_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5302):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
@@ -2837,9 +2837,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a050f42cffbcd016).
 
-- [`math\integrate\lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L5543)
+- [`math\integrate\lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L7778)
 
-  **Форма вызова [`lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L5543):**
+  **Форма вызова [`lmx_stroud_rectangle_3d`](../../docs/core_catalog/bindings/math.lm2#L7778):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
@@ -2851,9 +2851,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cc8e623267a53e7a).
 
-- [`math\integrate\lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L5271)
+- [`math\integrate\lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L7802)
 
-  **Форма вызова [`lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L5271):**
+  **Форма вызова [`lmx_stroud_rectangle_sub_2d`](../../docs/core_catalog/bindings/math.lm2#L7802):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
@@ -2865,9 +2865,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7886309de41437ad).
 
-- [`math\integrate\lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L5315)
+- [`math\integrate\lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L7824)
 
-  **Форма вызова [`lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L5315):**
+  **Форма вызова [`lmx_stroud_square_sum`](../../docs/core_catalog/bindings/math.lm2#L7824):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -2879,9 +2879,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_513cecbaf69d35f0).
 
-- [`math\integrate\lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6707)
+- [`math\integrate\lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7331)
 
-  **Форма вызова [`lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L6707):**
+  **Форма вызова [`lmx_stroud_square_unit_set`](../../docs/core_catalog/bindings/math.lm2#L7331):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -2893,9 +2893,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c36fd3100a8ccda2).
 
-- [`math\integrate\lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5092)
+- [`math\integrate\lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5384)
 
-  **Форма вызова [`lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5092):**
+  **Форма вызова [`lmx_stroud_square_unit_size`](../../docs/core_catalog/bindings/math.lm2#L5384):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
@@ -2907,9 +2907,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_4cdb1c8af4b16393).
 
-- [`math\integrate\lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5419)
+- [`math\integrate\lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7842)
 
-  **Форма вызова [`lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L5419):**
+  **Форма вызова [`lmx_stroud_square_unit_sum`](../../docs/core_catalog/bindings/math.lm2#L7842):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
@@ -2921,9 +2921,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fd3bffe810130ae9).
 
-- [`math\integrate\lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L5472)
+- [`math\integrate\lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L8002)
 
-  **Форма вызова [`lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L5472):**
+  **Форма вызова [`lmx_stroud_torus_square_14c`](../../docs/core_catalog/bindings/math.lm2#L8002):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
@@ -2935,9 +2935,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b5a1f00e7c2d3b84).
 
-- [`math\integrate\lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L5479)
+- [`math\integrate\lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L8017)
 
-  **Форма вызова [`lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L5479):**
+  **Форма вызова [`lmx_stroud_torus_square_5c2`](../../docs/core_catalog/bindings/math.lm2#L8017):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
@@ -2949,9 +2949,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_898ca0376dff73c3).
 
-- [`math\integrate\lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4626)
+- [`math\integrate\lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4852)
 
-  **Форма вызова [`lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4626):**
+  **Форма вызова [`lmx_stroud_torus_square_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4852):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
@@ -2963,9 +2963,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_053e897b2ea2ce93).
 
-- [`math\integrate\lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4632)
+- [`math\integrate\lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4858)
 
-  **Форма вызова [`lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4632):**
+  **Форма вызова [`lmx_stroud_torus_square_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4858):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
@@ -2990,9 +2990,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 | `theta1`, `theta2` | Начальный и конечный углы сектора в радианах. |
 | `xtab`, `ytab`, `weight`, `ra`, `rw`, `ta`, `tw` | Массивы координат узлов и весов; setup заполняет их, sum применяет к функции. |
 
-- [`math\integrate\lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L5247)
+- [`math\integrate\lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L7544)
 
-  **Форма вызова [`lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L5247):**
+  **Форма вызова [`lmx_stroud_circle_annulus`](../../docs/core_catalog/bindings/math.lm2#L7544):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
@@ -3004,9 +3004,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2d12d70a31307ab8).
 
-- [`math\integrate\lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4689)
+- [`math\integrate\lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4921)
 
-  **Форма вызова [`lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4689):**
+  **Форма вызова [`lmx_stroud_circle_annulus_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4921):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
@@ -3018,9 +3018,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c2f66fb8690d7d00).
 
-- [`math\integrate\lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L5229)
+- [`math\integrate\lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L7569)
 
-  **Форма вызова [`lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L5229):**
+  **Форма вызова [`lmx_stroud_circle_annulus_sector`](../../docs/core_catalog/bindings/math.lm2#L7569):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
@@ -3032,9 +3032,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f97c252d46251905).
 
-- [`math\integrate\lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4704)
+- [`math\integrate\lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4938)
 
-  **Форма вызова [`lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4704):**
+  **Форма вызова [`lmx_stroud_circle_annulus_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4938):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
@@ -3046,9 +3046,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_38cf4392d684cba6).
 
-- [`math\integrate\lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4571)
+- [`math\integrate\lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4797)
 
-  **Форма вызова [`lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4571):**
+  **Форма вызова [`lmx_stroud_circle_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4797):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
@@ -3060,9 +3060,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a3dc068ea23ecc18).
 
-- [`math\integrate\lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4715)
+- [`math\integrate\lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4949)
 
-  **Форма вызова [`lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4715):**
+  **Форма вызова [`lmx_stroud_circle_cap_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4949):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
@@ -3074,9 +3074,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_44d81b678a05c09b).
 
-- [`math\integrate\lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L5331)
+- [`math\integrate\lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L7585)
 
-  **Форма вызова [`lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L5331):**
+  **Форма вызова [`lmx_stroud_circle_cum`](../../docs/core_catalog/bindings/math.lm2#L7585):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
@@ -3088,9 +3088,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_22716804c9d869b6).
 
-- [`math\integrate\lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6886)
+- [`math\integrate\lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L7509)
 
-  **Форма вызова [`lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L6886):**
+  **Форма вызова [`lmx_stroud_circle_rt_set`](../../docs/core_catalog/bindings/math.lm2#L7509):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
@@ -3102,9 +3102,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_f2a82be6f69e6472).
 
-- [`math\integrate\lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6901)
+- [`math\integrate\lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L7524)
 
-  **Форма вызова [`lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L6901):**
+  **Форма вызова [`lmx_stroud_circle_rt_size`](../../docs/core_catalog/bindings/math.lm2#L7524):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
@@ -3116,9 +3116,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2f7d3d83a39965f4).
 
-- [`math\integrate\lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L5359)
+- [`math\integrate\lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L7613)
 
-  **Форма вызова [`lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L5359):**
+  **Форма вызова [`lmx_stroud_circle_rt_sum`](../../docs/core_catalog/bindings/math.lm2#L7613):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
@@ -3130,9 +3130,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fe4463ccaba2852f).
 
-- [`math\integrate\lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L5207)
+- [`math\integrate\lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L7636)
 
-  **Форма вызова [`lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L5207):**
+  **Форма вызова [`lmx_stroud_circle_sector`](../../docs/core_catalog/bindings/math.lm2#L7636):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
@@ -3144,9 +3144,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_23aced4951d3a3e5).
 
-- [`math\integrate\lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4664)
+- [`math\integrate\lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4892)
 
-  **Форма вызова [`lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4664):**
+  **Форма вызова [`lmx_stroud_circle_sector_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4892):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
@@ -3158,9 +3158,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dc2bf4584b255c2b).
 
-- [`math\integrate\lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6689)
+- [`math\integrate\lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L7310)
 
-  **Форма вызова [`lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L6689):**
+  **Форма вызова [`lmx_stroud_circle_xy_set`](../../docs/core_catalog/bindings/math.lm2#L7310):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
@@ -3172,9 +3172,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_609bf4e9a98107e9).
 
-- [`math\integrate\lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5082)
+- [`math\integrate\lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5371)
 
-  **Форма вызова [`lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5082):**
+  **Форма вызова [`lmx_stroud_circle_xy_size`](../../docs/core_catalog/bindings/math.lm2#L5371):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
@@ -3186,9 +3186,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b2cf54c765dbd05c).
 
-- [`math\integrate\lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L5293)
+- [`math\integrate\lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L7660)
 
-  **Форма вызова [`lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L5293):**
+  **Форма вызова [`lmx_stroud_circle_xy_sum`](../../docs/core_catalog/bindings/math.lm2#L7660):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
@@ -3200,9 +3200,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1b6cf91ad3eba4fc).
 
-- [`math\integrate\lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L4466)
+- [`math\integrate\lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5557)
 
-  **Форма вызова [`lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L4466):**
+  **Форма вызова [`lmx_stroud_cone_unit_3d`](../../docs/core_catalog/bindings/math.lm2#L5557):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
@@ -3214,9 +3214,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fb8d50ab928dedf6).
 
-- [`math\integrate\lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4721)
+- [`math\integrate\lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4955)
 
-  **Форма вызова [`lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4721):**
+  **Форма вызова [`lmx_stroud_cone_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4955):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
@@ -3228,9 +3228,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_572cf84ee3cf5792).
 
-- [`math\integrate\lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L5495)
+- [`math\integrate\lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7958)
 
-  **Форма вызова [`lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L5495):**
+  **Форма вызова [`lmx_stroud_torus_1`](../../docs/core_catalog/bindings/math.lm2#L7958):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
@@ -3242,9 +3242,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_c913fc611506bfef).
 
-- [`math\integrate\lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L5451)
+- [`math\integrate\lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7941)
 
-  **Форма вызова [`lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L5451):**
+  **Форма вызова [`lmx_stroud_torus_14s`](../../docs/core_catalog/bindings/math.lm2#L7941):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
@@ -3256,9 +3256,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_0574f5136588a64a).
 
-- [`math\integrate\lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L5458)
+- [`math\integrate\lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7973)
 
-  **Форма вызова [`lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L5458):**
+  **Форма вызова [`lmx_stroud_torus_5s2`](../../docs/core_catalog/bindings/math.lm2#L7973):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
@@ -3270,9 +3270,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fca3c2110183fe58).
 
-- [`math\integrate\lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L5465)
+- [`math\integrate\lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7987)
 
-  **Форма вызова [`lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L5465):**
+  **Форма вызова [`lmx_stroud_torus_6s2`](../../docs/core_catalog/bindings/math.lm2#L7987):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
@@ -3284,9 +3284,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fe5bd0d78b5a7ca5).
 
-- [`math\integrate\lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4620)
+- [`math\integrate\lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4846)
 
-  **Форма вызова [`lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4620):**
+  **Форма вызова [`lmx_stroud_torus_area_3d`](../../docs/core_catalog/bindings/math.lm2#L4846):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
@@ -3298,9 +3298,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_edbef63f63cdb301).
 
-- [`math\integrate\lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4638)
+- [`math\integrate\lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4864)
 
-  **Форма вызова [`lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4638):**
+  **Форма вызова [`lmx_stroud_torus_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4864):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
@@ -3325,11 +3325,11 @@ C99Help_base_stroud_rule\Examples\usage\run()
 | `x`, `w`, `n`, `l` | Для генераторов правил — узлы, веса, их число и уровень правила. |
 | `boun`, `inf` | Конечная граница и выбор направления бесконечного интервала. |
 
-- [`math\integrate\lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3302)
+- [`math\integrate\lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3677)
 
   Гаусса-Кронрода для интегрирования в конечном диапазоне.
 
-  **Форма вызова [`lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3302):**
+  **Форма вызова [`lmx_quadpack_G_K15`](../../docs/core_catalog/bindings/math.lm2#L3677):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3341,11 +3341,11 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_503910d32201e417).
 
-- [`math\integrate\lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3410)
+- [`math\integrate\lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3785)
 
   Гаусса-Кронрода для интегрирования в бесконечном диапазоне.
 
-  **Форма вызова [`lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3410):**
+  **Форма вызова [`lmx_quadpack_G_K15I`](../../docs/core_catalog/bindings/math.lm2#L3785):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3357,11 +3357,11 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_4ad1d122c9cf0e29).
 
-- [`math\integrate\lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L2828)
+- [`math\integrate\lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3820)
 
   Гаусса-Кронрода для интегрирования весовой function.
 
-  **Форма вызова [`lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L2828):**
+  **Форма вызова [`lmx_quadpack_G_K15W`](../../docs/core_catalog/bindings/math.lm2#L3820):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3373,9 +3373,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_e8c5411c6cf317f1).
 
-- [`math\integrate\lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3313)
+- [`math\integrate\lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3688)
 
-  **Форма вызова [`lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3313):**
+  **Форма вызова [`lmx_quadpack_G_K21`](../../docs/core_catalog/bindings/math.lm2#L3688):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3387,9 +3387,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_2e6d36976c9173b7).
 
-- [`math\integrate\lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3324)
+- [`math\integrate\lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3699)
 
-  **Форма вызова [`lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3324):**
+  **Форма вызова [`lmx_quadpack_G_K31`](../../docs/core_catalog/bindings/math.lm2#L3699):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3401,9 +3401,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_eec263c026e1be57).
 
-- [`math\integrate\lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3335)
+- [`math\integrate\lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3710)
 
-  **Форма вызова [`lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3335):**
+  **Форма вызова [`lmx_quadpack_G_K41`](../../docs/core_catalog/bindings/math.lm2#L3710):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3415,9 +3415,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_64922beb7488b62e).
 
-- [`math\integrate\lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3346)
+- [`math\integrate\lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3721)
 
-  **Форма вызова [`lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3346):**
+  **Форма вызова [`lmx_quadpack_G_K51`](../../docs/core_catalog/bindings/math.lm2#L3721):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3429,9 +3429,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_dba2592ecfa43e3e).
 
-- [`math\integrate\lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3357)
+- [`math\integrate\lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3732)
 
-  **Форма вызова [`lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3357):**
+  **Форма вызова [`lmx_quadpack_G_K61`](../../docs/core_catalog/bindings/math.lm2#L3732):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -3443,9 +3443,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_eb980b36bb702032).
 
-- [`math\integrate\lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3876)
+- [`math\integrate\lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L4147)
 
-  **Форма вызова [`lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L3876):**
+  **Форма вызова [`lmx_sparse_cc`](../../docs/core_catalog/bindings/math.lm2#L4147):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
@@ -3457,7 +3457,7 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_fa156a7169e8f8e5).
 
-- [`math\integrate\lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3682)
+- [`math\integrate\lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3992)
 
   **Пример LMX:**
 
@@ -3467,7 +3467,7 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 5. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3682):**
+  **Форма вызова [`lmx_sparse_cce_order`](../../docs/core_catalog/bindings/math.lm2#L3992):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
@@ -3479,9 +3479,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_3f328afa80aba66f).
 
-- [`math\integrate\lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3687)
+- [`math\integrate\lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3997)
 
-  **Форма вызова [`lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3687):**
+  **Форма вызова [`lmx_sparse_ccl_order`](../../docs/core_catalog/bindings/math.lm2#L3997):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
@@ -3493,9 +3493,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_0bb0caf1568caef1).
 
-- [`math\integrate\lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3692)
+- [`math\integrate\lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L4002)
 
-  **Форма вызова [`lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L3692):**
+  **Форма вызова [`lmx_sparse_ccs_order`](../../docs/core_catalog/bindings/math.lm2#L4002):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
@@ -3507,9 +3507,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_a03526b6db4d8f63).
 
-- [`math\integrate\lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3883)
+- [`math\integrate\lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L4154)
 
-  **Форма вызова [`lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L3883):**
+  **Форма вызова [`lmx_sparse_gqn`](../../docs/core_catalog/bindings/math.lm2#L4154):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
@@ -3521,9 +3521,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_054f664d7cc7334b).
 
-- [`math\integrate\lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3697)
+- [`math\integrate\lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L4007)
 
-  **Форма вызова [`lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L3697):**
+  **Форма вызова [`lmx_sparse_gqn2_order`](../../docs/core_catalog/bindings/math.lm2#L4007):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
@@ -3535,9 +3535,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_ae2124eb7d074bc9).
 
-- [`math\integrate\lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3702)
+- [`math\integrate\lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L4012)
 
-  **Форма вызова [`lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L3702):**
+  **Форма вызова [`lmx_sparse_gqn_order`](../../docs/core_catalog/bindings/math.lm2#L4012):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
@@ -3549,9 +3549,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f71b55cd3e6f56bf).
 
-- [`math\integrate\lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3890)
+- [`math\integrate\lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L4161)
 
-  **Форма вызова [`lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L3890):**
+  **Форма вызова [`lmx_sparse_gqu`](../../docs/core_catalog/bindings/math.lm2#L4161):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
@@ -3563,9 +3563,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_71a0683b022c6735).
 
-- [`math\integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L3707)
+- [`math\integrate\lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017)
 
-  **Форма вызова [`lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L3707):**
+  **Форма вызова [`lmx_sparse_gqu_order`](../../docs/core_catalog/bindings/math.lm2#L4017):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
@@ -3577,9 +3577,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_bdbbee1ccb7cb112).
 
-- [`math\integrate\lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3897)
+- [`math\integrate\lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L4168)
 
-  **Форма вызова [`lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L3897):**
+  **Форма вызова [`lmx_sparse_kpn`](../../docs/core_catalog/bindings/math.lm2#L4168):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
@@ -3591,9 +3591,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_a1aab498d4e8cea6).
 
-- [`math\integrate\lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3712)
+- [`math\integrate\lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L4022)
 
-  **Форма вызова [`lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L3712):**
+  **Форма вызова [`lmx_sparse_kpn_order`](../../docs/core_catalog/bindings/math.lm2#L4022):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
@@ -3605,9 +3605,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f756b6934fee4c63).
 
-- [`math\integrate\lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3904)
+- [`math\integrate\lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L4175)
 
-  **Форма вызова [`lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L3904):**
+  **Форма вызова [`lmx_sparse_kpu`](../../docs/core_catalog/bindings/math.lm2#L4175):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
@@ -3619,9 +3619,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_de3c2cb2f132d4a4).
 
-- [`math\integrate\lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3717)
+- [`math\integrate\lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L4027)
 
-  **Форма вызова [`lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L3717):**
+  **Форма вызова [`lmx_sparse_kpu_order`](../../docs/core_catalog/bindings/math.lm2#L4027):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
@@ -3633,9 +3633,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_36c3d264245cd136).
 
-- [`math\integrate\lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4114)
+- [`math\integrate\lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4426)
 
-  **Форма вызова [`lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4114):**
+  **Форма вызова [`lmx_sparse_quad_rule_print`](../../docs/core_catalog/bindings/math.lm2#L4426):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
@@ -3647,9 +3647,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_4d71ee1acfcfe636).
 
-- [`math\integrate\lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3801)
+- [`math\integrate\lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L4097)
 
-  **Форма вызова [`lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L3801):**
+  **Форма вызова [`lmx_sparse_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L4097):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
@@ -3661,9 +3661,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_b9402640310133f9).
 
-- [`math\integrate\lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4097)
+- [`math\integrate\lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4409)
 
-  **Форма вызова [`lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4097):**
+  **Форма вызова [`lmx_sparse_rule_sort`](../../docs/core_catalog/bindings/math.lm2#L4409):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
@@ -3675,9 +3675,9 @@ C99Help_base_stroud_rule\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f9361a2476db9801).
 
-- [`math\integrate\lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5835)
+- [`math\integrate\lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L6208)
 
-  **Форма вызова [`lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L5835):**
+  **Форма вызова [`lmx_stroud_rule_adjust`](../../docs/core_catalog/bindings/math.lm2#L6208):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
@@ -3711,7 +3711,7 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
 Проверка ожидает нативный результат: `5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_sparse_grid_hw.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3735,9 +3735,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 | `seed` | Изменяемое состояние генератора случайных чисел во вспомогательных операциях. |
 | `roff`, `i`, `j`, `i1`, `i2`, `ilo`, `jlo`, `ihi`, `jhi` | Смещение/индексы и границы выбранного фрагмента массива. |
 
-- [`math\integrate\lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3631)
+- [`math\integrate\lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3941)
 
-  **Форма вызова [`lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3631):**
+  **Форма вызова [`lmx_sparse_fn_integral`](../../docs/core_catalog/bindings/math.lm2#L3941):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
@@ -3749,9 +3749,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_d9a08dbbd164a0cd).
 
-- [`math\integrate\lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4075)
+- [`math\integrate\lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4371)
 
-  **Форма вызова [`lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4075):**
+  **Форма вызова [`lmx_sparse_fn_value`](../../docs/core_catalog/bindings/math.lm2#L4371):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
@@ -3763,9 +3763,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_243072d639cc1dc5).
 
-- [`math\integrate\lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3636)
+- [`math\integrate\lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3946)
 
-  **Форма вызова [`lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3636):**
+  **Форма вызова [`lmx_sparse_fu_integral`](../../docs/core_catalog/bindings/math.lm2#L3946):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
@@ -3777,9 +3777,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f5494d257c69f42e).
 
-- [`math\integrate\lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4082)
+- [`math\integrate\lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4378)
 
-  **Форма вызова [`lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4082):**
+  **Форма вызова [`lmx_sparse_fu_value`](../../docs/core_catalog/bindings/math.lm2#L4378):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
@@ -3791,9 +3791,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f034acd3ce33d027).
 
-- [`math\integrate\lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3622)
+- [`math\integrate\lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3932)
 
-  **Форма вызова [`lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3622):**
+  **Форма вызова [`lmx_sparse_get_seq`](../../docs/core_catalog/bindings/math.lm2#L3932):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
@@ -3805,9 +3805,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_825e28996303e99b).
 
-- [`math\integrate\lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3737)
+- [`math\integrate\lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L4048)
 
-  **Форма вызова [`lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L3737):**
+  **Форма вызова [`lmx_sparse_i4_choose`](../../docs/core_catalog/bindings/math.lm2#L4048):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
@@ -3819,9 +3819,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_32d2ef686613e5ab).
 
-- [`math\integrate\lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3726)
+- [`math\integrate\lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4037)
 
-  **Форма вызова [`lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L3726):**
+  **Форма вызова [`lmx_sparse_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L4037):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
@@ -3833,9 +3833,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_6a4ebd4d5476d844).
 
-- [`math\integrate\lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3656)
+- [`math\integrate\lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3966)
 
-  **Форма вызова [`lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3656):**
+  **Форма вызова [`lmx_sparse_i4_max`](../../docs/core_catalog/bindings/math.lm2#L3966):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
@@ -3847,9 +3847,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f1098ad99975f5bd).
 
-- [`math\integrate\lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3662)
+- [`math\integrate\lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3972)
 
-  **Форма вызова [`lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3662):**
+  **Форма вызова [`lmx_sparse_i4_min`](../../docs/core_catalog/bindings/math.lm2#L3972):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
@@ -3861,9 +3861,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_35f0ec3f3cabee4a).
 
-- [`math\integrate\lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3645)
+- [`math\integrate\lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3955)
 
-  **Форма вызова [`lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3645):**
+  **Форма вызова [`lmx_sparse_i4_mop`](../../docs/core_catalog/bindings/math.lm2#L3955):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
@@ -3875,9 +3875,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_af88064caed3e68e).
 
-- [`math\integrate\lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3673)
+- [`math\integrate\lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3983)
 
-  **Форма вызова [`lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3673):**
+  **Форма вызова [`lmx_sparse_i4_power`](../../docs/core_catalog/bindings/math.lm2#L3983):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
@@ -3889,9 +3889,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_f2d8ab7c06fde24b).
 
-- [`math\integrate\lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4243)
+- [`math\integrate\lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4543)
 
-  **Форма вызова [`lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4243):**
+  **Форма вызова [`lmx_sparse_i4mat_print`](../../docs/core_catalog/bindings/math.lm2#L4543):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
@@ -3903,9 +3903,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_b748b42163c8afa5).
 
-- [`math\integrate\lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4228)
+- [`math\integrate\lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4528)
 
-  **Форма вызова [`lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4228):**
+  **Форма вызова [`lmx_sparse_i4mat_print_some`](../../docs/core_catalog/bindings/math.lm2#L4528):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -3917,9 +3917,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_b34539324294eec9).
 
-- [`math\integrate\lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4018)
+- [`math\integrate\lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4314)
 
-  **Форма вызова [`lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4018):**
+  **Форма вызова [`lmx_sparse_i4vec_cum0_new`](../../docs/core_catalog/bindings/math.lm2#L4314):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
@@ -3931,9 +3931,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_1d0abb9cdf9922b3).
 
-- [`math\integrate\lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4054)
+- [`math\integrate\lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4350)
 
-  **Форма вызова [`lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4054):**
+  **Форма вызова [`lmx_sparse_i4vec_print`](../../docs/core_catalog/bindings/math.lm2#L4350):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
@@ -3945,9 +3945,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_23a5d0bfa4e94e7d).
 
-- [`math\integrate\lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4001)
+- [`math\integrate\lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4297)
 
-  **Форма вызова [`lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4001):**
+  **Форма вызова [`lmx_sparse_i4vec_product`](../../docs/core_catalog/bindings/math.lm2#L4297):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
@@ -3959,9 +3959,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_c206b04bde242206).
 
-- [`math\integrate\lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4007)
+- [`math\integrate\lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4303)
 
-  **Форма вызова [`lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4007):**
+  **Форма вызова [`lmx_sparse_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4303):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
@@ -3973,9 +3973,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_dc74f509b3ff66a9).
 
-- [`math\integrate\lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4061)
+- [`math\integrate\lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4357)
 
-  **Форма вызова [`lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4061):**
+  **Форма вызова [`lmx_sparse_i4vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4357):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
@@ -3987,9 +3987,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_39df382874b79cad).
 
-- [`math\integrate\lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3743)
+- [`math\integrate\lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L4054)
 
-  **Форма вызова [`lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L3743):**
+  **Форма вызова [`lmx_sparse_num_seq`](../../docs/core_catalog/bindings/math.lm2#L4054):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
@@ -4001,9 +4001,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_131b799265049547).
 
-- [`math\integrate\lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L3780)
+- [`math\integrate\lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4644)
 
-  **Форма вызова [`lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L3780):**
+  **Форма вызова [`lmx_sparse_nwspgr`](../../docs/core_catalog/bindings/math.lm2#L4644):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
@@ -4015,9 +4015,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_8ef60fba332a9c76).
 
-- [`math\integrate\lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L3757)
+- [`math\integrate\lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4619)
 
-  **Форма вызова [`lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L3757):**
+  **Форма вызова [`lmx_sparse_nwspgr_size`](../../docs/core_catalog/bindings/math.lm2#L4619):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
@@ -4029,9 +4029,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_40334215c1498655).
 
-- [`math\integrate\lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4309)
+- [`math\integrate\lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4654)
 
-  **Форма вызова [`lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4309):**
+  **Форма вызова [`lmx_sparse_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L4654):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
@@ -4043,9 +4043,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_dfc10c309502fbe4).
 
-- [`math\integrate\lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L3990)
+- [`math\integrate\lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4286)
 
-  **Форма вызова [`lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L3990):**
+  **Форма вызова [`lmx_sparse_r8cvv_offset`](../../docs/core_catalog/bindings/math.lm2#L4286):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
@@ -4057,9 +4057,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_dded2b400a27c4fb).
 
-- [`math\integrate\lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L3958)
+- [`math\integrate\lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4254)
 
-  **Форма вызова [`lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L3958):**
+  **Форма вызова [`lmx_sparse_r8cvv_print`](../../docs/core_catalog/bindings/math.lm2#L4254):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
@@ -4071,9 +4071,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_b7e47b9e7be4a1b6).
 
-- [`math\integrate\lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3941)
+- [`math\integrate\lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L4218)
 
-  **Форма вызова [`lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L3941):**
+  **Форма вызова [`lmx_sparse_r8cvv_rget_new`](../../docs/core_catalog/bindings/math.lm2#L4218):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
@@ -4085,9 +4085,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_8d6e703a8830ddf7).
 
-- [`math\integrate\lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3923)
+- [`math\integrate\lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L4237)
 
-  **Форма вызова [`lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L3923):**
+  **Форма вызова [`lmx_sparse_r8cvv_rset`](../../docs/core_catalog/bindings/math.lm2#L4237):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
@@ -4099,9 +4099,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_87e59a5c74bba415).
 
-- [`math\integrate\lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4257)
+- [`math\integrate\lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4557)
 
-  **Форма вызова [`lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4257):**
+  **Форма вызова [`lmx_sparse_r8mat_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4557):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
@@ -4113,9 +4113,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_d69cc6c96f475a19).
 
-- [`math\integrate\lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4205)
+- [`math\integrate\lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4501)
 
-  **Форма вызова [`lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4205):**
+  **Форма вызова [`lmx_sparse_r8mat_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4501):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
@@ -4127,9 +4127,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_4a168f806e29c712).
 
-- [`math\integrate\lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4190)
+- [`math\integrate\lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4486)
 
-  **Форма вызова [`lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4190):**
+  **Форма вызова [`lmx_sparse_r8mat_transpose_print_some`](../../docs/core_catalog/bindings/math.lm2#L4486):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
@@ -4141,9 +4141,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_26cf9f010176a88f).
 
-- [`math\integrate\lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4264)
+- [`math\integrate\lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4564)
 
-  **Форма вызова [`lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4264):**
+  **Форма вызова [`lmx_sparse_r8mat_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4564):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
@@ -4155,9 +4155,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_79507666fe5f37b4).
 
-- [`math\integrate\lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3864)
+- [`math\integrate\lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L4135)
 
-  **Форма вызова [`lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L3864):**
+  **Форма вызова [`lmx_sparse_r8vec_copy`](../../docs/core_catalog/bindings/math.lm2#L4135):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
@@ -4169,9 +4169,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_2d856230c5e48b71).
 
-- [`math\integrate\lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4167)
+- [`math\integrate\lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4463)
 
-  **Форма вызова [`lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4167):**
+  **Форма вызова [`lmx_sparse_r8vec_direct_product`](../../docs/core_catalog/bindings/math.lm2#L4463):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
@@ -4183,9 +4183,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_70a197e5934a0973).
 
-- [`math\integrate\lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4149)
+- [`math\integrate\lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4445)
 
-  **Форма вызова [`lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4149):**
+  **Форма вызова [`lmx_sparse_r8vec_direct_product2`](../../docs/core_catalog/bindings/math.lm2#L4445):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
@@ -4197,9 +4197,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_c51bfc183c00966c).
 
-- [`math\integrate\lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3852)
+- [`math\integrate\lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L4123)
 
-  **Форма вызова [`lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L3852):**
+  **Форма вызова [`lmx_sparse_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L4123):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
@@ -4211,9 +4211,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_9ac12f74d9bc8647).
 
-- [`math\integrate\lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4276)
+- [`math\integrate\lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4578)
 
-  **Форма вызова [`lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4276):**
+  **Форма вызова [`lmx_sparse_r8vec_normal_01_new`](../../docs/core_catalog/bindings/math.lm2#L4578):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
@@ -4225,9 +4225,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_df9e8b5ad8dfe5d4).
 
-- [`math\integrate\lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L3971)
+- [`math\integrate\lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4267)
 
-  **Форма вызова [`lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L3971):**
+  **Форма вызова [`lmx_sparse_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L4267):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
@@ -4239,9 +4239,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_59e36911b4825f45).
 
-- [`math\integrate\lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3813)
+- [`math\integrate\lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4109)
 
-  **Форма вызова [`lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L3813):**
+  **Форма вызова [`lmx_sparse_r8vec_sum`](../../docs/core_catalog/bindings/math.lm2#L4109):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
@@ -4253,9 +4253,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_1e1fc2a0f21cba3a).
 
-- [`math\integrate\lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L3978)
+- [`math\integrate\lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4274)
 
-  **Форма вызова [`lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L3978):**
+  **Форма вызова [`lmx_sparse_r8vec_transpose_print`](../../docs/core_catalog/bindings/math.lm2#L4274):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
@@ -4267,9 +4267,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_c275a9d34f8ccf4a).
 
-- [`math\integrate\lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282)
+- [`math\integrate\lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4584)
 
-  **Форма вызова [`lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4282):**
+  **Форма вызова [`lmx_sparse_r8vec_uniform_01_new`](../../docs/core_catalog/bindings/math.lm2#L4584):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
@@ -4281,9 +4281,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_b451e74d53563739).
 
-- [`math\integrate\lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4299)
+- [`math\integrate\lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4602)
 
-  **Форма вызова [`lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4299):**
+  **Форма вызова [`lmx_sparse_sort_heap_external`](../../docs/core_catalog/bindings/math.lm2#L4602):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
@@ -4295,9 +4295,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_2e76b0db8c0f4d12).
 
-- [`math\integrate\lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4130)
+- [`math\integrate\lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4394)
 
-  **Форма вызова [`lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4130):**
+  **Форма вызова [`lmx_sparse_symmetric_sparse_size`](../../docs/core_catalog/bindings/math.lm2#L4394):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
@@ -4309,9 +4309,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_aef59598771a4dfc).
 
-- [`math\integrate\lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4041)
+- [`math\integrate\lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4337)
 
-  **Форма вызова [`lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4041):**
+  **Форма вызова [`lmx_sparse_tensor_product`](../../docs/core_catalog/bindings/math.lm2#L4337):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
@@ -4323,9 +4323,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sparse_grid_hw.ru.md#method-capi_2e10068388e92b71).
 
-- [`math\integrate\lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3838)
+- [`math\integrate\lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L4200)
 
-  **Форма вызова [`lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L3838):**
+  **Форма вызова [`lmx_sparse_tensor_product_cell`](../../docs/core_catalog/bindings/math.lm2#L4200):**
 
   ```lm2
   math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
@@ -4351,11 +4351,11 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 | `omega`, `integr`, `alfa`, `beta`, `c` | Параметры веса/особенности: частота осцилляций, вид веса, степени на концах либо положение Cauchy-особенности. |
 | `chebmo`, `maxp1` | Рабочая таблица моментов Chebyshev и её размер. |
 
-- [`math\integrate\c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L2774)
+- [`math\integrate\c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3084)
 
   inf=1: [связанный,+бесконечность); inf=-1: (-бесконечность,связка]; inf=2: вся реальная строка.
 
-  **Форма вызова [`c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L2774):**
+  **Форма вызова [`c99_quad_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3084):**
 
   ```lm2
   math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -4367,11 +4367,11 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_7b935e9c40a7af12).
 
-- [`math\integrate\c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2728)
+- [`math\integrate\c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L3038)
 
   Простые callback, соответствующие предлагаемому интерфейсу; используйте lmx_quadpack_*, когда callback требуются пользовательские данные. Недопустимые argument возвращают NAN и ier=6 при предоставлении.
 
-  **Форма вызова [`c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L2728):**
+  **Форма вызова [`c99_quad_dqags`](../../docs/core_catalog/bindings/math.lm2#L3038):**
 
   ```lm2
   math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -4383,11 +4383,11 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_38c8a21c4af2c115).
 
-- [`math\integrate\c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2749)
+- [`math\integrate\c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L3059)
 
   Собственная подпрограмма точки CQUADPACK 21 называется G_K21, а не dqk21.
 
-  **Форма вызова [`c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L2749):**
+  **Форма вызова [`c99_quad_dqk21`](../../docs/core_catalog/bindings/math.lm2#L3059):**
 
   ```lm2
   math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
@@ -4399,11 +4399,11 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_54d41e5bca757aee).
 
-- [`math\integrate\c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2793)
+- [`math\integrate\c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L3103)
 
   Детерминированная квадратура Соболя на [0,1]^dim; нет вероятностной оценки ошибки. Эта удобная оболочка намеренно ограничивает яркость до 40; родной Соболь поддерживает до 1111. Недопустимые argument/результаты с неконечным подынтегральным выражением возвращают NAN. Первая выборка представляет собой полностью нулевую точку, поэтому особенности конечной точки требуют внимания.
 
-  **Форма вызова [`c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L2793):**
+  **Форма вызова [`c99_quad_qmc_sobol`](../../docs/core_catalog/bindings/math.lm2#L3103):**
 
   ```lm2
   math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
@@ -4415,9 +4415,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_bfe184924f58ef50).
 
-- [`math\integrate\lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L2968)
+- [`math\integrate\lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3313)
 
-  **Форма вызова [`lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L2968):**
+  **Форма вызова [`lmx_quadpack_dqag`](../../docs/core_catalog/bindings/math.lm2#L3313):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
@@ -4429,9 +4429,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_a382b3fa4037ba3e).
 
-- [`math\integrate\lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L2940)
+- [`math\integrate\lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3343)
 
-  **Форма вызова [`lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L2940):**
+  **Форма вызова [`lmx_quadpack_dqage`](../../docs/core_catalog/bindings/math.lm2#L3343):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
@@ -4443,9 +4443,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_219e355f12062827).
 
-- [`math\integrate\lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3383)
+- [`math\integrate\lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3758)
 
-  **Форма вызова [`lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3383):**
+  **Форма вызова [`lmx_quadpack_dqagi`](../../docs/core_catalog/bindings/math.lm2#L3758):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4457,9 +4457,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_9389898cca6fcde1).
 
-- [`math\integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3279)
+- [`math\integrate\lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654)
 
-  **Форма вызова [`lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3279):**
+  **Форма вызова [`lmx_quadpack_dqagp`](../../docs/core_catalog/bindings/math.lm2#L3654):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4471,9 +4471,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_72153020ea6b03ef).
 
-- [`math\integrate\lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3042)
+- [`math\integrate\lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3417)
 
-  **Форма вызова [`lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3042):**
+  **Форма вызова [`lmx_quadpack_dqags`](../../docs/core_catalog/bindings/math.lm2#L3417):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4485,9 +4485,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_81215fa712490452).
 
-- [`math\integrate\lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L2856)
+- [`math\integrate\lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3231)
 
-  **Форма вызова [`lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L2856):**
+  **Форма вызова [`lmx_quadpack_dqawc`](../../docs/core_catalog/bindings/math.lm2#L3231):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4499,9 +4499,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_440b608fb8f9d7e0).
 
-- [`math\integrate\lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L2870)
+- [`math\integrate\lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3245)
 
-  **Форма вызова [`lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L2870):**
+  **Форма вызова [`lmx_quadpack_dqawce`](../../docs/core_catalog/bindings/math.lm2#L3245):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4513,9 +4513,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_0f4ff5e7194ca835).
 
-- [`math\integrate\lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3249)
+- [`math\integrate\lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3624)
 
-  **Форма вызова [`lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3249):**
+  **Форма вызова [`lmx_quadpack_dqawf`](../../docs/core_catalog/bindings/math.lm2#L3624):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
@@ -4527,9 +4527,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_1fbd99f93a607102).
 
-- [`math\integrate\lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3223)
+- [`math\integrate\lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3598)
 
-  **Форма вызова [`lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3223):**
+  **Форма вызова [`lmx_quadpack_dqawfe`](../../docs/core_catalog/bindings/math.lm2#L3598):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
@@ -4541,9 +4541,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_aafa8fef1ef45378).
 
-- [`math\integrate\lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3085)
+- [`math\integrate\lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3498)
 
-  **Форма вызова [`lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3085):**
+  **Форма вызова [`lmx_quadpack_dqawo`](../../docs/core_catalog/bindings/math.lm2#L3498):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4555,9 +4555,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_e6e672d3c4396ba9).
 
-- [`math\integrate\lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3000)
+- [`math\integrate\lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3375)
 
-  **Форма вызова [`lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3000):**
+  **Форма вызова [`lmx_quadpack_dqaws`](../../docs/core_catalog/bindings/math.lm2#L3375):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4569,9 +4569,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_a4952e18580db977).
 
-- [`math\integrate\lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3016)
+- [`math\integrate\lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3391)
 
-  **Форма вызова [`lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3016):**
+  **Форма вызова [`lmx_quadpack_dqawse`](../../docs/core_catalog/bindings/math.lm2#L3391):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4583,9 +4583,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_b02dabc0d587e44b).
 
-- [`math\integrate\lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3185)
+- [`math\integrate\lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3560)
 
-  **Форма вызова [`lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3185):**
+  **Форма вызова [`lmx_quadpack_dqc25c`](../../docs/core_catalog/bindings/math.lm2#L3560):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
@@ -4597,9 +4597,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_cd789348e974e9da).
 
-- [`math\integrate\lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3161)
+- [`math\integrate\lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3536)
 
-  **Форма вызова [`lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3161):**
+  **Форма вызова [`lmx_quadpack_dqc25o`](../../docs/core_catalog/bindings/math.lm2#L3536):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
@@ -4611,9 +4611,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_7aa5e37a0eea92f0).
 
-- [`math\integrate\lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L2910)
+- [`math\integrate\lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3285)
 
-  **Форма вызова [`lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L2910):**
+  **Форма вызова [`lmx_quadpack_dqc25s`](../../docs/core_catalog/bindings/math.lm2#L3285):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
@@ -4625,9 +4625,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_ac5d8c554e2f2dc9).
 
-- [`math\integrate\lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3543)
+- [`math\integrate\lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3853)
 
-  **Форма вызова [`lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3543):**
+  **Форма вызова [`lmx_quadpack_dqcheb`](../../docs/core_catalog/bindings/math.lm2#L3853):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
@@ -4639,9 +4639,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_cc67f6ee532b4a27).
 
-- [`math\integrate\lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3528)
+- [`math\integrate\lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3838)
 
-  **Форма вызова [`lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3528):**
+  **Форма вызова [`lmx_quadpack_dqext`](../../docs/core_catalog/bindings/math.lm2#L3838):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
@@ -4653,9 +4653,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_77bfb95c3e90f9c8).
 
-- [`math\integrate\lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3123)
+- [`math\integrate\lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3468)
 
-  **Форма вызова [`lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3123):**
+  **Форма вызова [`lmx_quadpack_dqfour`](../../docs/core_catalog/bindings/math.lm2#L3468):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
@@ -4667,9 +4667,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_09e8995e5e6c6360).
 
-- [`math\integrate\lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L3431)
+- [`math\integrate\lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L3124)
 
-  **Форма вызова [`lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L3431):**
+  **Форма вызова [`lmx_quadpack_dqmomo`](../../docs/core_catalog/bindings/math.lm2#L3124):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
@@ -4681,9 +4681,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_02c064fd694cb0a5).
 
-- [`math\integrate\lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3055)
+- [`math\integrate\lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3430)
 
-  **Форма вызова [`lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3055):**
+  **Форма вызова [`lmx_quadpack_dqng`](../../docs/core_catalog/bindings/math.lm2#L3430):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -4695,9 +4695,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_aae7fd6985114d60).
 
-- [`math\integrate\lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3510)
+- [`math\integrate\lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3203)
 
-  **Форма вызова [`lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3510):**
+  **Форма вызова [`lmx_quadpack_dqsort`](../../docs/core_catalog/bindings/math.lm2#L3203):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
@@ -4709,7 +4709,7 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_60c93f9fa0e1d57b).
 
-- [`math\integrate\lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3470)
+- [`math\integrate\lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3163)
 
   **Пример LMX:**
 
@@ -4719,7 +4719,7 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.5. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3470):**
+  **Форма вызова [`lmx_quadpack_dqwgtc`](../../docs/core_catalog/bindings/math.lm2#L3163):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
@@ -4731,9 +4731,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_1ac1cfcc2ebda39f).
 
-- [`math\integrate\lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3489)
+- [`math\integrate\lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3182)
 
-  **Форма вызова [`lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3489):**
+  **Форма вызова [`lmx_quadpack_dqwgto`](../../docs/core_catalog/bindings/math.lm2#L3182):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
@@ -4745,9 +4745,9 @@ C99Help_base_sparse_grid_hw\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cquadpack.ru.md#method-capi_fd00fcd6e99cabca).
 
-- [`math\integrate\lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L3451)
+- [`math\integrate\lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L3144)
 
-  **Форма вызова [`lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L3451):**
+  **Форма вызова [`lmx_quadpack_dqwgts`](../../docs/core_catalog/bindings/math.lm2#L3144):**
 
   ```lm2
   math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)
@@ -4786,7 +4786,7 @@ C99Help_base_cquadpack\Examples\usage\run()
 
 Проверка ожидает нативный результат: `0.5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/base_cquadpack.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4801,9 +4801,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 | `x`, `y`, `z`, `v`, `point_num` | Точки вычисления и их число либо вершины области. |
 | `alpha`, `beta`, `r`, `r1`, `r2`, `theta1`, `theta2`, `h` | Параметры веса и геометрии; углы секторов — в радианах. |
 
-- [`math\integrate\lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5874)
+- [`math\integrate\lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6247)
 
-  **Форма вызова [`lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5874):**
+  **Форма вызова [`lmx_stroud_c1_geg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6247):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
@@ -4815,9 +4815,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_d30265383ff5ca27).
 
-- [`math\integrate\lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5862)
+- [`math\integrate\lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6235)
 
-  **Форма вызова [`lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5862):**
+  **Форма вызова [`lmx_stroud_c1_jac_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6235):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
@@ -4829,9 +4829,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1bdab8dbd676df1f).
 
-- [`math\integrate\lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4818)
+- [`math\integrate\lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5101)
 
-  **Форма вызова [`lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4818):**
+  **Форма вызова [`lmx_stroud_c1_leg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5101):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
@@ -4843,9 +4843,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_cf09a54c2f25b567).
 
-- [`math\integrate\lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4602)
+- [`math\integrate\lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4828)
 
-  **Форма вызова [`lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4602):**
+  **Форма вызова [`lmx_stroud_ellipse_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4828):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
@@ -4857,9 +4857,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b6d5faaaa754c9b1).
 
-- [`math\integrate\lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6169)
+- [`math\integrate\lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6486)
 
-  **Форма вызова [`lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6169):**
+  **Форма вызова [`lmx_stroud_ep1_glg_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L6486):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
@@ -4871,9 +4871,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_832770604fa2bd8d).
 
-- [`math\integrate\lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4823)
+- [`math\integrate\lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5106)
 
-  **Форма вызова [`lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L4823):**
+  **Форма вызова [`lmx_stroud_ep1_lag_monomial_integral`](../../docs/core_catalog/bindings/math.lm2#L5106):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
@@ -4885,9 +4885,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_46d810aa43eb3a4b).
 
-- [`math\integrate\lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678)
+- [`math\integrate\lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4910)
 
-  **Форма вызова [`lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4678):**
+  **Форма вызова [`lmx_stroud_lens_half_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4910):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
@@ -4899,9 +4899,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_135a24308bbb4716).
 
-- [`math\integrate\lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4727)
+- [`math\integrate\lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4961)
 
-  **Форма вызова [`lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4727):**
+  **Форма вызова [`lmx_stroud_lens_half_h_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4961):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
@@ -4913,9 +4913,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_354fd849422721c6).
 
-- [`math\integrate\lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4768)
+- [`math\integrate\lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L5002)
 
-  **Форма вызова [`lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L4768):**
+  **Форма вызова [`lmx_stroud_lens_half_w_area_2d`](../../docs/core_catalog/bindings/math.lm2#L5002):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
@@ -4927,9 +4927,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_176d780814271bbe).
 
-- [`math\integrate\lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6672)
+- [`math\integrate\lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L7365)
 
-  **Форма вызова [`lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L6672):**
+  **Форма вызова [`lmx_stroud_monomial_value`](../../docs/core_catalog/bindings/math.lm2#L7365):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
@@ -4941,9 +4941,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_9a3a7e6df36aa051).
 
-- [`math\integrate\lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5023)
+- [`math\integrate\lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5307)
 
-  **Форма вызова [`lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5023):**
+  **Форма вызова [`lmx_stroud_octahedron_unit_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5307):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
@@ -4955,9 +4955,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_8c758c9e35d8c67a).
 
-- [`math\integrate\lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4434)
+- [`math\integrate\lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L5049)
 
-  **Форма вызова [`lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L4434):**
+  **Форма вызова [`lmx_stroud_parallelipiped_volume_3d`](../../docs/core_catalog/bindings/math.lm2#L5049):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
@@ -4969,9 +4969,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3dffc84cf54a6eda).
 
-- [`math\integrate\lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5907)
+- [`math\integrate\lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6583)
 
-  **Форма вызова [`lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L5907):**
+  **Форма вызова [`lmx_stroud_parallelipiped_volume_nd`](../../docs/core_catalog/bindings/math.lm2#L6583):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
@@ -4993,9 +4993,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 | `pivot`, `more` | Перестановка pivot и состояние продолжения перебора. |
 | `func`, `center`, `r`, `theta1` | Callback функции и геометрические параметры её вычисления. |
 
-- [`math\integrate\lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4608)
+- [`math\integrate\lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4834)
 
-  **Форма вызова [`lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4608):**
+  **Форма вызова [`lmx_stroud_ellipse_circumference_2d`](../../docs/core_catalog/bindings/math.lm2#L4834):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
@@ -5007,9 +5007,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_1d7a5a3499cf6da3).
 
-- [`math\integrate\lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4614)
+- [`math\integrate\lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4840)
 
-  **Форма вызова [`lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4614):**
+  **Форма вызова [`lmx_stroud_ellipse_eccentricity_2d`](../../docs/core_catalog/bindings/math.lm2#L4840):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
@@ -5021,9 +5021,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_98e3616312addd46).
 
-- [`math\integrate\lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4999)
+- [`math\integrate\lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L5282)
 
-  **Форма вызова [`lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L4999):**
+  **Форма вызова [`lmx_stroud_i4_factorial`](../../docs/core_catalog/bindings/math.lm2#L5282):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
@@ -5035,9 +5035,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_55c7d37256505edc).
 
-- [`math\integrate\lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L5004)
+- [`math\integrate\lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L5288)
 
-  **Форма вызова [`lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L5004):**
+  **Форма вызова [`lmx_stroud_i4_factorial2`](../../docs/core_catalog/bindings/math.lm2#L5288):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
@@ -5049,9 +5049,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_686766daeca40dcd).
 
-- [`math\integrate\lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4834)
+- [`math\integrate\lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L5117)
 
-  **Форма вызова [`lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L4834):**
+  **Форма вызова [`lmx_stroud_i4_max`](../../docs/core_catalog/bindings/math.lm2#L5117):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
@@ -5063,9 +5063,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_ec4b8edab8b710f0).
 
-- [`math\integrate\lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4840)
+- [`math\integrate\lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L5123)
 
-  **Форма вызова [`lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L4840):**
+  **Форма вызова [`lmx_stroud_i4_min`](../../docs/core_catalog/bindings/math.lm2#L5123):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
@@ -5077,9 +5077,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_6da25bda5604ac78).
 
-- [`math\integrate\lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4860)
+- [`math\integrate\lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L5143)
 
-  **Форма вызова [`lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L4860):**
+  **Форма вызова [`lmx_stroud_i4_power`](../../docs/core_catalog/bindings/math.lm2#L5143):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
@@ -5091,9 +5091,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_79b18c5f020905a4).
 
-- [`math\integrate\lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6081)
+- [`math\integrate\lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L7042)
 
-  **Форма вызова [`lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L6081):**
+  **Форма вызова [`lmx_stroud_i4vec_sum`](../../docs/core_catalog/bindings/math.lm2#L7042):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
@@ -5105,9 +5105,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_70de51bb5a33c4ea).
 
-- [`math\integrate\lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6091)
+- [`math\integrate\lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L7052)
 
-  **Форма вызова [`lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6091):**
+  **Форма вызова [`lmx_stroud_i4vec_zero`](../../docs/core_catalog/bindings/math.lm2#L7052):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
@@ -5119,9 +5119,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dbf365fb3b64ed62).
 
-- [`math\integrate\lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6776)
+- [`math\integrate\lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L7421)
 
-  **Форма вызова [`lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L6776):**
+  **Форма вызова [`lmx_stroud_ksub_next2`](../../docs/core_catalog/bindings/math.lm2#L7421):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
@@ -5133,9 +5133,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_98eb53ce6a889d55).
 
-- [`math\integrate\lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L5188)
+- [`math\integrate\lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L7706)
 
-  **Форма вызова [`lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L5188):**
+  **Форма вызова [`lmx_stroud_lens_half_2d`](../../docs/core_catalog/bindings/math.lm2#L7706):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
@@ -5147,9 +5147,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_688a31987eff7ef5).
 
-- [`math\integrate\lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5652)
+- [`math\integrate\lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L6295)
 
-  **Форма вызова [`lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L5652):**
+  **Форма вызова [`lmx_stroud_octahedron_unit_nd`](../../docs/core_catalog/bindings/math.lm2#L6295):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
@@ -5161,9 +5161,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2fac9c4d461dade6).
 
-- [`math\integrate\lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5814)
+- [`math\integrate\lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L6463)
 
-  **Форма вызова [`lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L5814):**
+  **Форма вызова [`lmx_stroud_qmdpt`](../../docs/core_catalog/bindings/math.lm2#L6463):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
@@ -5175,9 +5175,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_91fbaec1439513f6).
 
-- [`math\integrate\lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4777)
+- [`math\integrate\lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L5011)
 
-  **Форма вызова [`lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L4777):**
+  **Форма вызова [`lmx_stroud_r8_asin`](../../docs/core_catalog/bindings/math.lm2#L5011):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
@@ -5189,9 +5189,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_06d730f60840ade4).
 
-- [`math\integrate\lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5054)
+- [`math\integrate\lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5339)
 
-  **Форма вызова [`lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5054):**
+  **Форма вызова [`lmx_stroud_r8_choose`](../../docs/core_catalog/bindings/math.lm2#L5339):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
@@ -5203,9 +5203,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_dafb17e3da67d36c).
 
-- [`math\integrate\lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5028)
+- [`math\integrate\lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5313)
 
-  **Форма вызова [`lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5028):**
+  **Форма вызова [`lmx_stroud_r8_factorial`](../../docs/core_catalog/bindings/math.lm2#L5313):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
@@ -5217,9 +5217,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_878fdb997abdcda7).
 
-- [`math\integrate\lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4557)
+- [`math\integrate\lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4783)
 
-  **Форма вызова [`lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4557):**
+  **Форма вызова [`lmx_stroud_r8_hyper_2f1`](../../docs/core_catalog/bindings/math.lm2#L4783):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
@@ -5231,9 +5231,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_df817a91b497b93a).
 
-- [`math\integrate\lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4849)
+- [`math\integrate\lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L5132)
 
-  **Форма вызова [`lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L4849):**
+  **Форма вызова [`lmx_stroud_r8_mop`](../../docs/core_catalog/bindings/math.lm2#L5132):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
@@ -5245,9 +5245,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a8f58ed01db375c3).
 
-- [`math\integrate\lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4786)
+- [`math\integrate\lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L5020)
 
-  **Форма вызова [`lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L4786):**
+  **Форма вызова [`lmx_stroud_r8_psi`](../../docs/core_catalog/bindings/math.lm2#L5020):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
@@ -5259,9 +5259,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_594e080715f4c13e).
 
-- [`math\integrate\lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L6981)
+- [`math\integrate\lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L8183)
 
-  **Форма вызова [`lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L6981):**
+  **Форма вызова [`lmx_stroud_r8_swap`](../../docs/core_catalog/bindings/math.lm2#L8183):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
@@ -5273,9 +5273,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fe1904e4d45e6e4a).
 
-- [`math\integrate\lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L6993)
+- [`math\integrate\lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L8195)
 
-  **Форма вызова [`lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L6993):**
+  **Форма вызова [`lmx_stroud_r8_swap3`](../../docs/core_catalog/bindings/math.lm2#L8195):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
@@ -5287,9 +5287,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_b372d6b809fb2caf).
 
-- [`math\integrate\lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7003)
+- [`math\integrate\lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L8205)
 
-  **Форма вызова [`lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L7003):**
+  **Форма вызова [`lmx_stroud_r8_uniform_01`](../../docs/core_catalog/bindings/math.lm2#L8205):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
@@ -5301,9 +5301,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_113be0e0bd81cd96).
 
-- [`math\integrate\lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L6015)
+- [`math\integrate\lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L6703)
 
-  **Форма вызова [`lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L6015):**
+  **Форма вызова [`lmx_stroud_r8ge_det`](../../docs/core_catalog/bindings/math.lm2#L6703):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
@@ -5315,9 +5315,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_78311f7283ee1eaa).
 
-- [`math\integrate\lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L6028)
+- [`math\integrate\lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L6716)
 
-  **Форма вызова [`lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L6028):**
+  **Форма вызова [`lmx_stroud_r8ge_fa`](../../docs/core_catalog/bindings/math.lm2#L6716):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
@@ -5329,9 +5329,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_3654498da42fab71).
 
-- [`math\integrate\lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5927)
+- [`math\integrate\lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L6603)
 
-  **Форма вызова [`lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L5927):**
+  **Форма вызова [`lmx_stroud_r8vec_dot_product`](../../docs/core_catalog/bindings/math.lm2#L6603):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
@@ -5343,9 +5343,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_291939d55f6b2d0d).
 
-- [`math\integrate\lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L6387)
+- [`math\integrate\lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L6846)
 
-  **Форма вызова [`lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L6387):**
+  **Форма вызова [`lmx_stroud_r8vec_even_select`](../../docs/core_catalog/bindings/math.lm2#L6846):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
@@ -5357,9 +5357,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_a83af54682d689ff).
 
-- [`math\integrate\lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5886)
+- [`math\integrate\lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L6562)
 
-  **Форма вызова [`lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L5886):**
+  **Форма вызова [`lmx_stroud_r8vec_mirror_next`](../../docs/core_catalog/bindings/math.lm2#L6562):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
@@ -5371,9 +5371,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_7385b5e6bc48357d).
 
-- [`math\integrate\lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L6041)
+- [`math\integrate\lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L6729)
 
-  **Форма вызова [`lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L6041):**
+  **Форма вызова [`lmx_stroud_r8vec_print`](../../docs/core_catalog/bindings/math.lm2#L6729):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
@@ -5385,9 +5385,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_03e5a330d4dbcb28).
 
-- [`math\integrate\lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5896)
+- [`math\integrate\lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6572)
 
-  **Форма вызова [`lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L5896):**
+  **Форма вызова [`lmx_stroud_r8vec_zero`](../../docs/core_catalog/bindings/math.lm2#L6572):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
@@ -5399,9 +5399,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_fe3874572f45b73b).
 
-- [`math\integrate\lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L6970)
+- [`math\integrate\lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L8172)
 
-  **Форма вызова [`lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L6970):**
+  **Форма вызова [`lmx_stroud_s_len_trim`](../../docs/core_catalog/bindings/math.lm2#L8172):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
@@ -5413,9 +5413,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_2db24fdd5bc2ff0a).
 
-- [`math\integrate\lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6146)
+- [`math\integrate\lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L7108)
 
-  **Форма вызова [`lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L6146):**
+  **Форма вызова [`lmx_stroud_subset_gray_next`](../../docs/core_catalog/bindings/math.lm2#L7108):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
@@ -5427,9 +5427,9 @@ C99Help_base_cquadpack\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stroud_rule.ru.md#method-capi_db077263fe2bcc74).
 
-- [`math\integrate\lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6759)
+- [`math\integrate\lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L7403)
 
-  **Форма вызова [`lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L6759):**
+  **Форма вызова [`lmx_stroud_vec_lex_next`](../../docs/core_catalog/bindings/math.lm2#L7403):**
 
   ```lm2
   math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)

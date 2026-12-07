@@ -12,7 +12,7 @@ A spline is defined by degree, dimension, knots and control points. Create or in
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| TinySpline | [Help](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L35630) | B-spline construction, evaluation and knot/control-point operations. |
+| TinySpline | [Help](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38376) | B-spline construction, evaluation and knot/control-point operations. |
 
 ## Contents
 
@@ -34,7 +34,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 | `index`, `value`, `epsilon`, `persnickety`, `ascending`, `max_iter` | Coordinate and search target, tolerance, monotonic direction and search stopping conditions. |
 | `status` | Destination for error code and message. |
 
-- [`math\spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L36062)
+- [`math\spline\ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L38971)
 
   Tries to find a point P on `spline` such that:
 
@@ -48,7 +48,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L36062):**
+  **Call shape [`ts_bspline_bisect`](../../docs/core_catalog/bindings/math.lm2#L38971):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
@@ -60,7 +60,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a837e2c0527b211c).
 
-- [`math\spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L36126)
+- [`math\spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L38913)
 
   Evaluates `spline` at `knot` and stores the result (see ::tsDeBoorNet) in net.
 
@@ -71,7 +71,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L36126):**
+  **Call shape [`ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L38913):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
@@ -83,7 +83,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_37afc99e7f92c7fc).
 
-- [`math\spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L35960)
+- [`math\spline\ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38566)
 
   Evaluates `spline` at each knot in `knots` and stores the evaluated points (see ::ts_deboornet_result) in `points.` If `knots` contains one or more knots where `spline` is discontinuous at, only the first point of the corresponding evaluation result is taken. After calling this function \p points contains exactly \code num * ts_bspline_dimension(spline) \endcode values.
 
@@ -94,7 +94,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L35960):**
+  **Call shape [`ts_bspline_eval_all`](../../docs/core_catalog/bindings/math.lm2#L38566):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
@@ -106,7 +106,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a0ea985dde9d99b2).
 
-- [`math\spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L36413)
+- [`math\spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38762)
 
   Returns the knot of `spline` at `index.`
 
@@ -115,7 +115,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L36413):**
+  **Call shape [`ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L38762):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
@@ -127,7 +127,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_5170e724aa0e6df2).
 
-- [`math\spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L36380)
+- [`math\spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L38729)
 
   Generates a sequence of `num` different knots, passes this sequence to ::ts_bspline_eval_all, and stores the resultant points in `points.` The sequence of knots is generated using ::ts_bspline_uniform_knot_seq. If \p num is 0, the default value `100` is used as fallback.
 
@@ -136,7 +136,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L36380):**
+  **Call shape [`ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L38729):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
@@ -157,7 +157,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 | `epsilon` | Tolerance for coincident point/knot checks. |
 | `deriv`, `status` | Output derivative spline and detailed status. |
 
-- [`math\spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L36358)
+- [`math\spline\ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L38832)
 
   Returns the `n`'th derivative of `spline` as ::tsBSpline instance. The derivative of a spline `s` of degree `d` (`d` > 0) with `m` control points and `n` knots is another spline `s`' of degree `d`-1 with `m`-1 control points and `n`-2 knots, defined over `s` as:
 
@@ -169,7 +169,7 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L36358):**
+  **Call shape [`ts_bspline_derive`](../../docs/core_catalog/bindings/math.lm2#L38832):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
@@ -198,7 +198,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `result`, `split`, `beziers` | Destination for the new spline/result of the selected transformation. |
 | `status` | File/JSON representation and detailed operation status. |
 
-- [`math\spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L36815)
+- [`math\spline\ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L39376)
 
   Sets the knot of `spline` at `index.`
 
@@ -211,7 +211,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MULTIPLICITY
   If setting the knot at `index` results in a knot vector containing
 
-  **Call shape [`ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L36815):**
+  **Call shape [`ts_bspline_set_knot_at`](../../docs/core_catalog/bindings/math.lm2#L39376):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
@@ -223,7 +223,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_af9820033ee8c061).
 
-- [`math\spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L36795)
+- [`math\spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L39356)
 
   Sets the control point of `spline` at `index.` Creates a deep copy of ctrlp.
 
@@ -232,7 +232,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L36795):**
+  **Call shape [`ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L39356):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
@@ -244,7 +244,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_82a94117953eb0b9).
 
-- [`math\spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L36310)
+- [`math\spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L38707)
 
   Returns the pointer to the control point of `spline` at `index.` Note that the type of the out parameter `ctrlp` is `const` for a reason. Clients should only read the returned array. When suppressing the constness of \p ctrlp and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of \p spline. If one of the control points of a spline needs to be changed, use ::ts_bspline_set_control_points to copy the new control point to the spline.
 
@@ -253,7 +253,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_INDEX_ERROR
   If `index` is out of range.
 
-  **Call shape [`ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L36310):**
+  **Call shape [`ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L38707):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
@@ -265,7 +265,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_e19fa71767afcd8f).
 
-- [`math\spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L36258)
+- [`math\spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L38624)
 
   Returns a deep copy of the control points of `spline.`
 
@@ -274,7 +274,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L36258):**
+  **Call shape [`ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L38624):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
@@ -286,13 +286,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_6f87a8888e8bc9cd).
 
-- [`math\spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L35643)
+- [`math\spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39534)
 
   Returns the pointer to the control point array of `spline.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `spline.` If the control points of a spline need to be changed, use ::ts_bspline_control_points to obtain a copy of the control point array and ::ts_bspline_set_control_points to copy the changed values back to the spline.
 
   **Result:** Pointer to the control point array of `spline.`
 
-  **Call shape [`ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L35643):**
+  **Call shape [`ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39534):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
@@ -304,7 +304,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_84de9b6415bcccab).
 
-- [`math\spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36435)
+- [`math\spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38784)
 
   Short-cut function for ::ts_chord_lengths_equidistant_knot_seq. The ordering of the parameters (in particular, `num_samples` after `knots`) is aligned to ::ts_bspline_uniform_knot_seq so that it is easier for users to replace one call with the other.
 
@@ -313,7 +313,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36435):**
+  **Call shape [`ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38784):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
@@ -325,7 +325,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_3187c083f3c9565d).
 
-- [`math\spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L36194)
+- [`math\spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L38939)
 
   Inserts `knot` `num` times into the knot vector of `spline.` The operation fails if `result` would have an invalid knot vector (i.e., multiplicity(knot) > order(result)). If `spline` != `result`, the internal state of `spline` is not modified, that is, `result` is a new, independent ::tsBSpline instance.
 
@@ -339,7 +339,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L36194):**
+  **Call shape [`ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L38939):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
@@ -351,7 +351,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0e97972d6b897f17).
 
-- [`math\spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L36274)
+- [`math\spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L38640)
 
   Returns a deep copy of the knots of `spline.`
 
@@ -360,7 +360,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L36274):**
+  **Call shape [`ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L38640):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
@@ -372,13 +372,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_522631c370b9ea3e).
 
-- [`math\spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L35652)
+- [`math\spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L39543)
 
   Returns the pointer to the knot vector of `spline.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `spline.` If the knot vector of a spline needs to be changed, use ::ts_bspline_knots to obtain a copy of the knot vector and ::ts_bspline_set_knots to copy the changed values back to the spline.
 
   **Result:** Pointer to the knot vector of `spline.`
 
-  **Call shape [`ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L35652):**
+  **Call shape [`ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L39543):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
@@ -390,13 +390,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d4dc7982c5ac9af7).
 
-- [`math\spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L35678)
+- [`math\spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L39569)
 
   Returns the length of the control point array of `spline.`
 
   **Result:** The length of the control point array of `spline.`
 
-  **Call shape [`ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L35678):**
+  **Call shape [`ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L39569):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
@@ -430,13 +430,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_24c2519de7526684).
 
-- [`math\spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L35685)
+- [`math\spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L39576)
 
   Returns the number of control points of `spline.`
 
   **Result:** The number of control points of `spline.`
 
-  **Call shape [`ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L35685):**
+  **Call shape [`ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L39576):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
@@ -448,13 +448,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7b197ea5261c1951).
 
-- [`math\spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L35692)
+- [`math\spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L39583)
 
   Returns the number of knots of `spline.`
 
   **Result:** The number of knots of `spline.`
 
-  **Call shape [`ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L35692):**
+  **Call shape [`ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L39583):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_num_knots(input_spline)
@@ -466,14 +466,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0e7bd610b395c7f5).
 
-- [`math\spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L36761)
+- [`math\spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L39322)
 
   Sets the control points of `spline.` Creates a deep copy of `ctrlp.`
 
   **Result:** TS_SUCCESS
   On success.
 
-  **Call shape [`ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L36761):**
+  **Call shape [`ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L39322):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
@@ -485,7 +485,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_6940683127885d1b).
 
-- [`math\spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L36777)
+- [`math\spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L39338)
 
   Sets the knots of `spline.` Creates a deep copy of `knots.`
 
@@ -496,7 +496,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MULTIPLICITY
   If there is a knot with multiplicity > order
 
-  **Call shape [`ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L36777):**
+  **Call shape [`ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L39338):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
@@ -527,13 +527,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d76819be90614b1f).
 
-- [`math\spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L35707)
+- [`math\spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L39598)
 
   Returns the size of the control point array of `spline.` This function may be useful when copying control points using `memcpy` or `memmove.`
 
   **Result:** The size of the control point array of `spline.`
 
-  **Call shape [`ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L35707):**
+  **Call shape [`ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L39598):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
@@ -545,14 +545,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7a6f044689f7e607).
 
-- [`math\spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L35715)
+- [`math\spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L39606)
 
   Returns the size of the knot array of `spline.` This function may be useful when copying knots using `memcpy` or `memmove.`
 
   **Result:** TS_SUCCESS
   The size of the knot array of `spline.`
 
-  **Call shape [`ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L35715):**
+  **Call shape [`ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L39606):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
@@ -564,7 +564,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0c096a11049bf1f0).
 
-- [`math\spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L36149)
+- [`math\spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L38874)
 
   Splits `spline` at `knot.` That is, `knot` is inserted into `spline` \c n times such that the multiplicity of `knot` is equal the spline's order. If `spline` != `split`, the internal state of `spline` is not modified, that is, `split` is a new, independent ::tsBSpline instance.
 
@@ -575,7 +575,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L36149):**
+  **Call shape [`ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L38874):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
@@ -587,7 +587,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_01f096ef287d5061).
 
-- [`math\spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L36212)
+- [`math\spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L38658)
 
   Decomposes `spline` into a sequence of Bezier curves by splitting it at each internal knot. If `spline` != `beziers`, the internal state of \p spline is not modified, that is, `beziers` is a new, independent ::tsBSpline instance.
 
@@ -596,7 +596,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L36212):**
+  **Call shape [`ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L38658):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
@@ -608,11 +608,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_916c92613fb4dca3).
 
-- [`math\spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36395)
+- [`math\spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38744)
 
   Generates a sequence of `num` knots with uniform distribution. `Uniform` means that consecutive knots in `knots` have the same distance.
 
-  **Call shape [`ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36395):**
+  **Call shape [`ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L38744):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
@@ -633,7 +633,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `knot`, `len`, `t`, `knot_seq`, `num_knot_seq` | Sought parameter/length or normalized length fraction; output-parameter array and size. |
 | `x`, `y`, `status` | Input values to compare and destination for detailed status. |
 
-- [`math\spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36543)
+- [`math\spline\ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L39154)
 
   Generates a sequence of `num_knot_seq` knots with equidistant distribution. Equidistant means that the points evaluated from consecutive knots in \p knot_seq have the same distance along the spline. This is also known as 'reparametrization by arc length'.
 
@@ -642,7 +642,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L36543):**
+  **Call shape [`ts_chord_lengths_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L39154):**
 
   ```lm2
   math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
@@ -654,7 +654,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ff2f536d6bf71f54).
 
-- [`math\spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L36618)
+- [`math\spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L39179)
 
   Maps `len` to a knot, `k`, such that <tt>ts_bspline_eval(..., k ...)</tt> yields a point whose length, with respect to <tt>knots[0]</tt>, is close to len. Note that `len` is clamped to the domain of `lengths.` The domain of the result, `knot`, is <tt>[knots[0], knots[num-1]]</tt>.
 
@@ -665,7 +665,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L36618):**
+  **Call shape [`ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L39179):**
 
   ```lm2
   math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
@@ -677,7 +677,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_41cfd8d301e8c6d3).
 
-- [`math\spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L36643)
+- [`math\spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L39204)
 
   Same as ::ts_chord_lengths_length_to_knot, except that this function takes a chord length parameter, `t`, with domain [0, 1] (clamped), which indicates the to be evaluated relative proportion of the total length (<tt>lengths[num-1]</tt>).
 
@@ -686,7 +686,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_NO_RESULT
   If `num` is `0.`
 
-  **Call shape [`ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L36643):**
+  **Call shape [`ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L39204):**
 
   ```lm2
   math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
@@ -698,7 +698,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_afc6e9ad862f41c0).
 
-- [`math\spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L35843)
+- [`math\spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L39840)
 
   Returns whether the knots `x` and `y` are equal with respect to the epsilon environment ::TS_KNOT_EPSILON (i.e., their distance is <u>less</u> than ::TS_KNOT_EPSILON).
 
@@ -707,7 +707,7 @@ Knots divide the parameter domain into spans, while control points determine the
   0
   If `x` and `y` are not equal.
 
-  **Call shape [`ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L35843):**
+  **Call shape [`ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L39840):**
 
   ```lm2
   math\spline\tinyspline\ts_knots_equal(input_x input_y)
@@ -728,13 +728,13 @@ Knots divide the parameter domain into spans, while control points determine the
 | `points` | Copy destination or result array. `_ptr` forms return internal storage; copying getters allocate a separate array. |
 | `status` | Destination for error code and message. |
 
-- [`math\spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L35751)
+- [`math\spline\ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L39719)
 
   Returns the knot (sometimes also referred to as `u` or `t`) of `net.`
 
   **Result:** The knot of `net.`
 
-  **Call shape [`ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L35751):**
+  **Call shape [`ts_deboornet_knot`](../../docs/core_catalog/bindings/math.lm2#L39719):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_knot(input_net)
@@ -746,13 +746,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c8ff36c353804dc7).
 
-- [`math\spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L35777)
+- [`math\spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L39657)
 
   Returns the length of the point array of `net.`
 
   **Result:** The length of the point array of `net.`
 
-  **Call shape [`ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L35777):**
+  **Call shape [`ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L39657):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_len_points(input_net)
@@ -764,14 +764,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_bd316808e8f29b56).
 
-- [`math\spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L35798)
+- [`math\spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L39678)
 
   Returns the number of insertion that were necessary to evaluate the knot of net.
 
   **Result:** The number of insertions that were necessary to evaluate the knot of \p
   net.
 
-  **Call shape [`ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L35798):**
+  **Call shape [`ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L39678):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
@@ -783,13 +783,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_9dea3e64d3857fc3).
 
-- [`math\spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L35805)
+- [`math\spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L39685)
 
   Returns the number of points of `net.`
 
   **Result:** The number of points of `net.`
 
-  **Call shape [`ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L35805):**
+  **Call shape [`ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L39685):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_num_points(input_net)
@@ -801,7 +801,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_af70ee10e6bb6d9a).
 
-- [`math\spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L36468)
+- [`math\spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L39013)
 
   Returns a deep copy of the points of `net.`
 
@@ -810,7 +810,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L36468):**
+  **Call shape [`ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L39013):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
@@ -822,13 +822,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_21321713ff2d87ff).
 
-- [`math\spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L35730)
+- [`math\spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39621)
 
   Returns the pointer to the point array of `net.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `net.` To obtain a copy of the points of `net`, use ::ts_deboornet_points.
 
   **Result:** Pointer to the point array of `net.`
 
-  **Call shape [`ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L35730):**
+  **Call shape [`ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L39621):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
@@ -840,13 +840,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4ca3b621019c8fb2).
 
-- [`math\spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L35820)
+- [`math\spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L39700)
 
   Returns the size of the point array of `net.` This function may be useful when copying points using `memcpy` or `memmove.`
 
   **Result:** The size of the point array of `net.`
 
-  **Call shape [`ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L35820):**
+  **Call shape [`ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L39700):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_sof_points(input_net)
@@ -874,7 +874,7 @@ Knots divide the parameter domain into spans, while control points determine the
 | `epsilon`, `alpha`, `amount` | Tolerance, interpolation parameter or change amount, as used by the operation. |
 | `path`, `json`, `status` | File/JSON representation and detailed operation status. |
 
-- [`math\spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L36745)
+- [`math\spline\ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L39253)
 
   Interpolates a cubic spline with natural end conditions. For more details see:
 
@@ -887,7 +887,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L36745):**
+  **Call shape [`ts_bspline_interpolate_cubic_natural`](../../docs/core_catalog/bindings/math.lm2#L39253):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
@@ -899,7 +899,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_22bf8697fa005b0a).
 
-- [`math\spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L36723)
+- [`math\spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L39290)
 
   Interpolates a piecewise cubic spline by translating the given catmull-rom control points into a sequence of bezier curves. In order to avoid division by zero, successive control points with distance less than or equal to \p epsilon are filtered out. If the resultant sequence contains only a single point, a cubic point (i.e., a spline with four times the same control point) is created. Optionally, the first and last control point can be specified (see `first` and `last`).
 
@@ -912,7 +912,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L36723):**
+  **Call shape [`ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L39290):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
@@ -924,7 +924,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_894237e6d03e2d01).
 
-- [`math\spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L36335)
+- [`math\spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L38809)
 
   Elevates the degree of `spline` by `amount` and stores the result in elevated. If `spline` != `elevated`, the internal state of `spline` is not modified, that is, `elevated` is a new, independent ::tsBSpline instance.
 
@@ -933,7 +933,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L36335):**
+  **Call shape [`ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L38809):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
@@ -945,7 +945,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d523bff22a06794d).
 
-- [`math\spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L36030)
+- [`math\spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L38490)
 
   Modifies the splines `s1` and `s2` such that they have same degree and number of control points/knots (without modifying the shape of `s1` and s2). The resulting splines are stored in `s1_out` and `s2_out.` If s1 != `s1_out`, the internal state of `s1` is not modified, that is, s1_out is a new, independent ::tsBSpline instance. The same is true for s2 and `s2_out.`
 
@@ -954,7 +954,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L36030):**
+  **Call shape [`ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L38490):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
@@ -966,7 +966,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7b6db2ab32a288d0).
 
-- [`math\spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L36002)
+- [`math\spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L38591)
 
   Computes the cumulative chord lengths of the points of the given knots. Note that the first length (i.e., <tt>lengths[0]</tt>) is always `0`, even if the minimum of the domain of `spline` is less than the first knot (i.e., <tt>knots[0]</tt>). Also, the returned lengths may be inaccurate if `spline` is discontinuous (i.e., the multiplicity of one of the interior knots is equal to the order of spline) with unequal evaluation points---in such case only the first result of the evaluation is included in the calculation.
 
@@ -979,7 +979,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L36002):**
+  **Call shape [`ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L38591):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
@@ -991,7 +991,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c5e2a8abe1aefce7).
 
-- [`math\spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L35937)
+- [`math\spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L38543)
 
   Computes a sequence of three-dimensional frames (see ::tsFrame) for the spline `spline.` The position of the frames corresponds to the knots in \p knots. The implementation is based on:
 
@@ -1000,7 +1000,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L35937):**
+  **Call shape [`ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L38543):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
@@ -1012,7 +1012,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b32bba86cf117101).
 
-- [`math\spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L36227)
+- [`math\spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L38673)
 
   Creates a deep copy of `src` and stores the copied data in `dest.` `src` and `dest` can be the same instance.
 
@@ -1021,7 +1021,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L36227):**
+  **Call shape [`ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L38673):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
@@ -1033,13 +1033,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0eae1124a01e6d90).
 
-- [`math\spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L35663)
+- [`math\spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L39554)
 
   Returns the degree of `spline.`
 
   **Result:** The degree of `spline.`
 
-  **Call shape [`ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L35663):**
+  **Call shape [`ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L39554):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_degree(input_spline)
@@ -1051,13 +1051,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b9568333041150bd).
 
-- [`math\spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L35671)
+- [`math\spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L39562)
 
   Returns the dimensionality of `spline`, that is, the number of components of its control points (::ts_bspline_control_points). One-dimensional splines are possible, albeit their benefit might be questionable.
 
   **Result:** The dimension of `spline` (>= 1).
 
-  **Call shape [`ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L35671):**
+  **Call shape [`ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L39562):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_dimension(input_spline)
@@ -1069,11 +1069,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8404a984ba4244d3).
 
-- [`math\spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L36241)
+- [`math\spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L38687)
 
   Returns the domain of `spline.`
 
-  **Call shape [`ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L36241):**
+  **Call shape [`ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L38687):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
@@ -1085,11 +1085,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_72e6f7af0c67fd49).
 
-- [`math\spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L36968)
+- [`math\spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L39729)
 
   Releases the data of `spline.` After calling this function, the data of \p spline points to NULL.
 
-  **Call shape [`ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L36968):**
+  **Call shape [`ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L39729):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_free(input_spline)
@@ -1101,13 +1101,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8657027055ba7ff5).
 
-- [`math\spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L36948)
+- [`math\spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L39509)
 
   Creates a new spline whose data points to NULL.
 
   **Result:** A new spline whose data points to NULL.
 
-  **Call shape [`ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L36948):**
+  **Call shape [`ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L39509):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_init()
@@ -1119,7 +1119,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f4652f5971a4ed11).
 
-- [`math\spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L36168)
+- [`math\spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L38851)
 
   Checks whether the distance of the endpoints of `spline` is less than or equal to `epsilon` for the first 'ts_bspline_degree - 1' derivatives (starting with the zeroth derivative).
 
@@ -1128,7 +1128,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L36168):**
+  **Call shape [`ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L38851):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
@@ -1140,7 +1140,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_a4d026b7b3872551).
 
-- [`math\spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L35884)
+- [`math\spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L38445)
 
   Loads `spline` from a JSON ASCII file.
 
@@ -1166,7 +1166,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L35884):**
+  **Call shape [`ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L38445):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
@@ -1178,7 +1178,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d30a210085c3ff5b).
 
-- [`math\spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L35911)
+- [`math\spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38517)
 
   Interpolates between `origin` and `target` with respect to the time parameter `t` (domain: [0, 1]; clamped if necessary). The resulting spline is stored in `out.` Because it is to be expected that this function is called several times in a row (e.g., to have a smooth transition from one spline to another), memory for `out` is allocated only if it points to NULL or if it has to be enlarged to store the result of the interpolation (which can only happen if `origin` or `target`---or both---have been changed since the last call). This way, this function can be used as follows:
 
@@ -1187,7 +1187,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L35911):**
+  **Call shape [`ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38517):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
@@ -1199,11 +1199,11 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_1c956098b7f6f2cd).
 
-- [`math\spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L36981)
+- [`math\spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L39742)
 
   Moves the ownership of the data of `src` to `dest.` After calling this function, the data of `src` points to NULL. Does not release the data of \p dest. `src` and `dest` can be the same instance (in this case, the data of src remains).
 
-  **Call shape [`ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L36981):**
+  **Call shape [`ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L39742):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_move(input_src input_dest)
@@ -1215,7 +1215,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_503dc6452e631239).
 
-- [`math\spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L36937)
+- [`math\spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L39498)
 
   Creates a new spline and stores the result in `spline.`
 
@@ -1231,7 +1231,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L36937):**
+  **Call shape [`ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L39498):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
@@ -1243,13 +1243,13 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_9764fc9f72f28155).
 
-- [`math\spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L35699)
+- [`math\spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L39590)
 
   Returns the order (degree + 1) of `spline.`
 
   **Result:** The order of `spline.`
 
-  **Call shape [`ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L35699):**
+  **Call shape [`ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L39590):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_order(input_spline)
@@ -1261,7 +1261,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_69578d70d1f9f4d1).
 
-- [`math\spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L35864)
+- [`math\spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L38425)
 
   Parses `json` and stores the result in `spline.`
 
@@ -1285,7 +1285,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L35864):**
+  **Call shape [`ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L38425):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
@@ -1297,7 +1297,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c87a34de1164300d).
 
-- [`math\spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L35977)
+- [`math\spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L38462)
 
   Saves `spline` as JSON ASCII file.
 
@@ -1308,7 +1308,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L35977):**
+  **Call shape [`ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L38462):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
@@ -1320,7 +1320,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_204054b3e0e0b02f).
 
-- [`math\spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L36087)
+- [`math\spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L38996)
 
   Extracts a sub-spline from `spline` with respect to the given domain <tt>[knot0, knot1]</tt>. The knots `knot0` and `knot1` must lie within the domain of `spline` and must not be equal according to ::ts_knots_equal. However, `knot0` can be greater than `knot1.` In this case, the control points of the sub-spline are reversed.
 
@@ -1333,7 +1333,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If memory allocation failed.
 
-  **Call shape [`ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L36087):**
+  **Call shape [`ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L38996):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
@@ -1345,7 +1345,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_cba29c1ba89ed05a).
 
-- [`math\spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L36107)
+- [`math\spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L38894)
 
   Straightens the control points of `spline` according to `beta` (0 yields a line connecting the first and the last control point; 1 keeps the original shape). The value of `beta` is clamped to [0, 1]. If `spline` != `out`, the internal state of `spline` is not modified, that is, `out` is a new, independent ::tsBSpline instance.
 
@@ -1354,7 +1354,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L36107):**
+  **Call shape [`ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L38894):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
@@ -1366,7 +1366,7 @@ Knots divide the parameter domain into spans, while control points determine the
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_7f3c3fef0d0b83dd).
 
-- [`math\spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L36290)
+- [`math\spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L38607)
 
   Serializes `spline` to a null-terminated JSON string and stores the result in `json.`
 
@@ -1375,7 +1375,7 @@ Knots divide the parameter domain into spans, while control points determine the
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L36290):**
+  **Call shape [`ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L38607):**
 
   ```lm2
   math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
@@ -1397,7 +1397,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_base_tinyspline_readonly_tsBSpline_c3bb39b578: spline
+        @math\spline\tinyspline\const_tsBSpline: spline
         return: size_t
         run:
             return: math\spline\ts_bspline_degree(spline)
@@ -1415,7 +1415,7 @@ Conditions of this example:
 
 The check expects the native result: `3`.
 
-[LMX example](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L59)
+[LMX example](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/base_tinyspline.help.lm2#L60)
 
 Test execution status: `NOT_RUN`.
 
@@ -1429,11 +1429,11 @@ Test execution status: `NOT_RUN`.
 | `val`, `w` | Scalar multiplier or weight for the selected vector operation. |
 | `arr`, `num`, `buf` | Numeric array, its length and the auxiliary operation’s output buffer. |
 
-- [`math\spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L36913)
+- [`math\spline\ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L39426)
 
   Fills the given array `arr` with `val.`
 
-  **Call shape [`ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L36913):**
+  **Call shape [`ts_arr_fill`](../../docs/core_catalog/bindings/math.lm2#L39426):**
 
   ```lm2
   math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
@@ -1445,13 +1445,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_aefed93ad97c6831).
 
-- [`math\spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L36559)
+- [`math\spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L39096)
 
   Returns the euclidean distance of the points `x` and `y.`
 
   **Result:** The euclidean distance of the points `x` and `y.`
 
-  **Call shape [`ts_distance`](../../docs/core_catalog/bindings/math.lm2#L36559):**
+  **Call shape [`ts_distance`](../../docs/core_catalog/bindings/math.lm2#L39096):**
 
   ```lm2
   math\spline\tinyspline\ts_distance(input_x input_y input_dim)
@@ -1463,11 +1463,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_11cf973f7a63348a).
 
-- [`math\spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L36865)
+- [`math\spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L39440)
 
   Initializes vector `out` with `x` and `y.`
 
-  **Call shape [`ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L36865):**
+  **Call shape [`ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L39440):**
 
   ```lm2
   math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
@@ -1479,11 +1479,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_923e11b4323d2be7).
 
-- [`math\spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L36831)
+- [`math\spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L39392)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `2`). If `dim` is less than \c 2, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `2`) are ignored.
 
-  **Call shape [`ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L36831):**
+  **Call shape [`ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L39392):**
 
   ```lm2
   math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
@@ -1495,11 +1495,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_71da2152710458bf).
 
-- [`math\spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L36498)
+- [`math\spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L39059)
 
   Computes the cross product (also known as vector product or directed area product) of the vectors `x` and `y.`
 
-  **Call shape [`ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L36498):**
+  **Call shape [`ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L39059):**
 
   ```lm2
   math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
@@ -1511,11 +1511,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8519118d6296158d).
 
-- [`math\spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L36881)
+- [`math\spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L39456)
 
   Initializes vector `out` with `x`, `y`, and `z.`
 
-  **Call shape [`ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L36881):**
+  **Call shape [`ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L39456):**
 
   ```lm2
   math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
@@ -1527,11 +1527,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f378123879926c64).
 
-- [`math\spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L36841)
+- [`math\spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L39402)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `3`). If `dim` is less than \c 3, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `3`) are ignored.
 
-  **Call shape [`ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L36841):**
+  **Call shape [`ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L39402):**
 
   ```lm2
   math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
@@ -1543,11 +1543,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_8a20ae5ad8133ebe).
 
-- [`math\spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L36899)
+- [`math\spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L39474)
 
   Initializes vector `out` with `x`, `y`, `z`, and `w.`
 
-  **Call shape [`ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L36899):**
+  **Call shape [`ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L39474):**
 
   ```lm2
   math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
@@ -1559,11 +1559,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_dbe6ab8567f68cdb).
 
-- [`math\spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L36851)
+- [`math\spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L39412)
 
   Copies the values of vector `x` (a vector with dimensionality `dim`) to vector `out` (a vector with dimensionality `4`). If `dim` is less than \c 4, the remaining values of `out` are set to `0.` Excess values in `x` (i.e., `dim` is greater than `4`) are ignored.
 
-  **Call shape [`ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L36851):**
+  **Call shape [`ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L39412):**
 
   ```lm2
   math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
@@ -1575,11 +1575,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_5b2487291c05da22).
 
-- [`math\spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L36584)
+- [`math\spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L39121)
 
   Adds vector `y` to vector `x` and stores the result in vector `out.`
 
-  **Call shape [`ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L36584):**
+  **Call shape [`ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L39121):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
@@ -1591,13 +1591,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b3777778aa982c37).
 
-- [`math\spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L36519)
+- [`math\spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L39080)
 
   Computes the angle in degrees between the vectors `x` and `y.` The angle returned is unsigned, that is, the smaller of the two possible angles is computed. The nullable parameter `buf` servers as a buffer in case `x` or y (or both) are not normalized. If `buf` is `NULL`, it is expected that x and `y` are already normalized. If `buf` is not `NULL`, a storage twice the size of `dim` is expected in which the normalized vectors of `x` and `y` are stored.
 
   **Result:** The angle between `x` and \y with <tt>0.0 <= angle <= 180.0</tt>.
 
-  **Call shape [`ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L36519):**
+  **Call shape [`ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L39080):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
@@ -1609,13 +1609,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_2cf94013f85c7b9c).
 
-- [`math\spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L36568)
+- [`math\spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L39105)
 
   Computes the dot product (also known as scalar product) of the vectors `x` and `y.`
 
   **Result:** The dot product of `x` and \y.
 
-  **Call shape [`ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L36568):**
+  **Call shape [`ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L39105):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
@@ -1627,11 +1627,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ad6807bb3254aaed).
 
-- [`math\spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L36656)
+- [`math\spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L39217)
 
   Determines the length of vector `x.`
 
-  **Call shape [`ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L36656):**
+  **Call shape [`ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L39217):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_mag(input_x input_dim)
@@ -1643,11 +1643,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_f9d257dbf8abb87c).
 
-- [`math\spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L36672)
+- [`math\spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L39306)
 
   Multiplies vector `x` with scalar `val` and stores the result in vector \p out.
 
-  **Call shape [`ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L36672):**
+  **Call shape [`ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L39306):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
@@ -1659,11 +1659,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4cf8935b54fa8dfb).
 
-- [`math\spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L36686)
+- [`math\spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L39231)
 
   Normalizes vector `x.`
 
-  **Call shape [`ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L36686):**
+  **Call shape [`ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L39231):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
@@ -1675,11 +1675,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_36c6b931971c960a).
 
-- [`math\spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L36593)
+- [`math\spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L39130)
 
   Subtracts vector `y` from vector `x` and stores the result in vector \p out.
 
-  **Call shape [`ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L36593):**
+  **Call shape [`ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L39130):**
 
   ```lm2
   math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
@@ -1700,7 +1700,7 @@ Test execution status: `NOT_RUN`.
 | `dest`, `result` | Copy destination or result array. `_ptr` forms return internal storage; copying getters allocate a separate array. |
 | `status` | Destination for error code and message. |
 
-- [`math\spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L36451)
+- [`math\spline\ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L39045)
 
   Creates a deep copy of `src` and stores the copied data in `dest.` `src` and `dest` can be the same instance.
 
@@ -1709,7 +1709,7 @@ Test execution status: `NOT_RUN`.
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L36451):**
+  **Call shape [`ts_deboornet_copy`](../../docs/core_catalog/bindings/math.lm2#L39045):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
@@ -1721,13 +1721,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_0226c6eb97a130a3).
 
-- [`math\spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L35763)
+- [`math\spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L39643)
 
   Returns the dimensionality of `net`, that is, the number of components of its points (::ts_deboornet_points) and result (::ts_deboornet_result). One-dimensional nets are possible, albeit their benefit might be questionable.
 
   **Result:** The dimensionality of `net` (>= 1).
 
-  **Call shape [`ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L35763):**
+  **Call shape [`ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L39643):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_dimension(input_net)
@@ -1739,11 +1739,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_4c3418ee73e68b5b).
 
-- [`math\spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L36991)
+- [`math\spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L39752)
 
   Releases the data of `net.` After calling this function, the data of `net` points to NULL.
 
-  **Call shape [`ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L36991):**
+  **Call shape [`ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L39752):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_free(input_net)
@@ -1755,13 +1755,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_c122e749cb3877d8).
 
-- [`math\spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L35770)
+- [`math\spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L39650)
 
   Returns the index of the knot of `net.`
 
   **Result:** The index [u_k, u_k+1) with `u` being the knot of `net.`
 
-  **Call shape [`ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L35770):**
+  **Call shape [`ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L39650):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_index(input_net)
@@ -1773,13 +1773,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_89c6be87f7acbfb0).
 
-- [`math\spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L36958)
+- [`math\spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L39519)
 
   Creates a new net whose data points to NULL.
 
   **Result:** A new net whose data points to NULL.
 
-  **Call shape [`ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L36958):**
+  **Call shape [`ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L39519):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_init()
@@ -1791,13 +1791,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b573617556259361).
 
-- [`math\spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L35784)
+- [`math\spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L39664)
 
   Returns the length of the result array of `net.`
 
   **Result:** The length of the result array of `net.`
 
-  **Call shape [`ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L35784):**
+  **Call shape [`ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L39664):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_len_result(input_net)
@@ -1809,11 +1809,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_82f91564951781e9).
 
-- [`math\spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L37004)
+- [`math\spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L39765)
 
   Moves the ownership of the data of `src` to `dest.` After calling this function, the data of `src` points to NULL. Does not release the data of \p dest. `src` and `dest` can be the same instance (in this case, the data of src remains).
 
-  **Call shape [`ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L37004):**
+  **Call shape [`ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L39765):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
@@ -1825,13 +1825,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_b9943cd4b522823b).
 
-- [`math\spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L35791)
+- [`math\spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L39671)
 
   Returns the multiplicity of the knot of `net.`
 
   **Result:** The multiplicity of the knot of `net.`
 
-  **Call shape [`ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L35791):**
+  **Call shape [`ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L39671):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
@@ -1843,13 +1843,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_327a15fa40419f0a).
 
-- [`math\spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L35812)
+- [`math\spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L39692)
 
   Returns the number of points in the result array of `net` (1 <= num_result <= 2).
 
   **Result:** The number of points in the result array of `net.`
 
-  **Call shape [`ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L35812):**
+  **Call shape [`ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L39692):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_num_result(input_net)
@@ -1861,7 +1861,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ae9eb1c9b5d8f34f).
 
-- [`math\spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L36484)
+- [`math\spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L39029)
 
   Returns a deep copy of the result of `net.`
 
@@ -1870,7 +1870,7 @@ Test execution status: `NOT_RUN`.
   TS_MALLOC
   If allocating memory failed.
 
-  **Call shape [`ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L36484):**
+  **Call shape [`ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L39029):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
@@ -1882,13 +1882,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_12a3d0efd1a73671).
 
-- [`math\spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L35740)
+- [`math\spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L39631)
 
   Returns the pointer to the result array of `net.` Note that the return type of this function is `const` for a reason. Clients should only read the returned array. When suppressing the constness and writing to the array against better knowledge, the client is on its own with regard to the consistency of the internal state of `net.` To obtain a copy of the result of `net`, use ::ts_deboornet_result.
 
   **Result:** Pointer to the result array of `net.`
 
-  **Call shape [`ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L35740):**
+  **Call shape [`ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L39631):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
@@ -1900,14 +1900,14 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_ee9a252266b30df6).
 
-- [`math\spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L35828)
+- [`math\spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L39708)
 
   Returns the size of the result array of `net.` This function may be useful when copying results using `memcpy` or `memmove.`
 
   **Result:** TS_SUCCESS
   The size of the result array of `net.`
 
-  **Call shape [`ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L35828):**
+  **Call shape [`ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L39708):**
 
   ```lm2
   math\spline\tinyspline\ts_deboornet_sof_result(input_net)

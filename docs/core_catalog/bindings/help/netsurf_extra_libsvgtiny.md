@@ -13,6 +13,8 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 No arguments.
 
+**LMX result type:** `@struct_svgtiny_diagram`.
+
 ```c
 struct svgtiny_diagram * svgtiny_create ( void )
 ```
@@ -21,7 +23,7 @@ Create a new svgtiny_diagram structure.
 
 **Native result:** `struct svgtiny_diagram *`.
 
-**Call shape [`svgtiny_create`](../image.lm2#L70839):**
+**Call shape [`svgtiny_create`](../image.lm2#L80379):**
 
 ```lm2
 image\svg\libsvgtiny\svgtiny_create()
@@ -39,7 +41,7 @@ Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `svg` | `c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f` | — |
+| `svg` | `@struct_svgtiny_diagram` | — |
 
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
@@ -49,7 +51,7 @@ Free all memory used by a diagram.
 
 **Native result:** `void`.
 
-**Call shape [`svgtiny_free`](../image.lm2#L70808):**
+**Call shape [`svgtiny_free`](../image.lm2#L80389):**
 
 ```lm2
 image\svg\libsvgtiny\svgtiny_free(input_svg)
@@ -67,12 +69,14 @@ Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `diagram` | `c.lmx_netsurf_extra_libsvgtiny_struct_svgtiny_diagram_5da323e60f` | — |
-| `buffer` | `c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7` | — |
+| `diagram` | `@struct_svgtiny_diagram` | — |
+| `buffer` | `const_char_ptr` | — |
 | `size` | `size_t` | — |
-| `url` | `c.lmx_netsurf_extra_libsvgtiny_readonly_char_ad204fcef7` | — |
+| `url` | `const_char_ptr` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
+
+**LMX result type:** `svgtiny_code`.
 
 ```c
 svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )
@@ -82,7 +86,7 @@ Parse a block of memory into a svgtiny_diagram.
 
 **Native result:** `svgtiny_code`.
 
-**Call shape [`svgtiny_parse`](../image.lm2#L70829):**
+**Call shape [`svgtiny_parse`](../image.lm2#L80369):**
 
 ```lm2
 image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)

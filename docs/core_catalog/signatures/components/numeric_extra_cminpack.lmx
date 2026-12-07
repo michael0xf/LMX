@@ -48,57 +48,57 @@ C99SignatureData_numeric_extra_cminpack:
 
 C99Signatures_numeric_extra_cminpack:
     Facades:
-        chkder :: math\fit\cminpack\mixed_int_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473_945ea080682c\m_n_x_fvec_fjac_ldfjac_xp_fvecp_mode_err_to_void
-        covar :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_cea6046f5ca3\n_r_ldr_ipvt_tol_wa_to_void
-        covar1 :: math\fit\cminpack\mixed_int_int_double_ref_double_int_c_lmx_numeric_extra_cminpack_rea_f0a9d12536e8\m_n_fsumsq_r_ldr_ipvt_tol_wa
-        dogleg :: math\fit\cminpack\mixed_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473b_in_06d37e12fb13\n_r_lr_diag_qtb_delta_x_wa1_wa2_to_void
+        chkder :: math\fit\cminpack\mixed_int_int_const_double_ptr_ref_double_ref_double_int_ref_double_8b7c951ebf1f\m_n_x_fvec_fjac_ldfjac_xp_fvecp_mode_err_to_void
+        covar :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_double_ref_double\n_r_ldr_ipvt_tol_wa_to_void
+        covar1 :: math\fit\cminpack\mixed_int_int_double_ref_double_int_const_int_ptr_double_ref_double\m_n_fsumsq_r_ldr_ipvt_tol_wa
+        dogleg :: math\fit\cminpack\mixed_int_const_double_ptr_int_const_double_ptr_const_double_ptr_dou_5d90aea431ea\n_r_lr_diag_qtb_delta_x_wa1_wa2_to_void
         dpmpar :: math\fit\cminpack\int\i_to_double
-        enorm :: math\fit\cminpack\mixed_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473b\nx_to_double
-        fdjac1 :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_c_lmx_numeric_extra_cmi_e7ecec9c8694\fcn_nn_p_n_x_fvec_fjac_ldfjac_ml_mu_epsfcn_wa1_wa2_to_int
-        fdjac2 :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_c_lmx_numeric_extra_9605ade8b946\fcn_mn_p_m_n_x_fvec_fjac_ldfjac_epsfcn_wa_to_int
-        hybrd :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_ref_double_double_int_i_55061e7c2919\fcn_nn_p_n_x_fvec_xtol_maxfev_ml_mu_epsfcn_diag_mode_factor_nprint_n_5e65fc6c1964
-        hybrd1 :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_ref_double_double_ref_double_int\fcn_nn_p_n_x_fvec_tol_wa_lwa_to_int
-        hybrj :: math\fit\cminpack\mixed_c_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_doubl_2866bda0cbd3\fcnder_nn_p_n_x_fvec_fjac_ldfjac_xtol_maxfev_diag_mode_factor_nprint_63b76d986f5f
-        hybrj1 :: math\fit\cminpack\mixed_c_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_doubl_6fadb1e9ebc8\fcnder_nn_p_n_x_fvec_fjac_ldfjac_tol_wa_lwa_to_int
-        lmder :: math\fit\cminpack\mixed_c_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_d_b2d8ea8ddf6a\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mode_f_04351a20aa03
-        lmder1 :: math\fit\cminpack\mixed_c_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_d_42c8658b06eb\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
-        lmdif :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_d_6dfb2f6042fb\fcn_mn_p_m_n_x_fvec_ftol_xtol_gtol_maxfev_epsfcn_diag_mode_factor_np_cd52e45240f7
-        lmdif1 :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_r_a5a6de9c250e\fcn_mn_p_m_n_x_fvec_tol_iwa_wa_lwa_to_int
-        lmpar :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_4af391598b97\n_r_ldr_ipvt_diag_qtb_delta_par_x_sdiag_wa1_wa2_to_void
-        lmstr :: math\fit\cminpack\mixed_c_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_re_a02d31bbd11e\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mod_ec463376bf30
-        lmstr1 :: math\fit\cminpack\mixed_c_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_re_afd2f8a7c955\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
+        enorm :: math\fit\cminpack\mixed_int_const_double_ptr\nx_to_double
+        fdjac1 :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_const_double_ptr_ref_doub_1cf2d68e55b7\fcn_nn_p_n_x_fvec_fjac_ldfjac_ml_mu_epsfcn_wa1_wa2_to_int
+        fdjac2 :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_const_double_ptr_ref_822ccc2cf73f\fcn_mn_p_m_n_x_fvec_fjac_ldfjac_epsfcn_wa_to_int
+        hybrd :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_ref_double_double_int_int_2ba937723620\fcn_nn_p_n_x_fvec_xtol_maxfev_ml_mu_epsfcn_diag_mode_factor_nprint_n_5e65fc6c1964
+        hybrd1 :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_ref_double_double_ref_double_int\fcn_nn_p_n_x_fvec_tol_wa_lwa_to_int
+        hybrj :: math\fit\cminpack\mixed_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_double_f179540e310d\fcnder_nn_p_n_x_fvec_fjac_ldfjac_xtol_maxfev_diag_mode_factor_nprint_63b76d986f5f
+        hybrj1 :: math\fit\cminpack\mixed_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_double_14c3af5b6479\fcnder_nn_p_n_x_fvec_fjac_ldfjac_tol_wa_lwa_to_int
+        lmder :: math\fit\cminpack\mixed_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_dou_bb0f1bd551bb\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mode_f_04351a20aa03
+        lmder1 :: math\fit\cminpack\mixed_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_dou_3c12496ab072\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
+        lmdif :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_dou_6bccd53547c8\fcn_mn_p_m_n_x_fvec_ftol_xtol_gtol_maxfev_epsfcn_diag_mode_factor_np_cd52e45240f7
+        lmdif1 :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_ref_int_ref_double_int\fcn_mn_p_m_n_x_fvec_tol_iwa_wa_lwa_to_int
+        lmpar :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_const_double_ptr_const_double_42a184f1511f\n_r_ldr_ipvt_diag_qtb_delta_par_x_sdiag_wa1_wa2_to_void
+        lmstr :: math\fit\cminpack\mixed_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_ref_3d53af723c22\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mod_ec463376bf30
+        lmstr1 :: math\fit\cminpack\mixed_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_ref_07207cc00c21\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
         qform :: math\fit\cminpack\mixed_int_int_ref_double_int_ref_double\m_n_q_ldq_wa_to_void
         qrfac :: math\fit\cminpack\mixed_int_int_ref_double_int_int_ref_int_int_ref_double_ref_double_ref_double\m_n_a_lda_pivot_ipvt_lipvt_rdiag_acnorm_wa_to_void
-        qrsolv :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_951cbce49389\n_r_ldr_ipvt_diag_qtb_x_sdiag_wa_to_void
-        r1mpyq :: math\fit\cminpack\mixed_int_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_d_2b4ad9b13311\m_n_a_lda_v_w_to_void
-        r1updt :: math\fit\cminpack\mixed_int_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_d_b8108725b6f4\m_n_s_ls_u_v_w_sing_to_void
-        rwupdt :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_doubl_05623368539f\n_r_ldr_w_b_alpha_cos_sin_to_void
+        qrsolv :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_const_double_ptr_const_double_ea30bc83b5b9\n_r_ldr_ipvt_diag_qtb_x_sdiag_wa_to_void
+        r1mpyq :: math\fit\cminpack\mixed_int_int_ref_double_int_const_double_ptr_const_double_ptr\m_n_a_lda_v_w_to_void
+        r1updt :: math\fit\cminpack\mixed_int_int_ref_double_int_const_double_ptr_ref_double_ref_double_ref_int\m_n_s_ls_u_v_w_sing_to_void
+        rwupdt :: math\fit\cminpack\mixed_int_ref_double_int_const_double_ptr_ref_double_ref_double_ref_double_ref_double\n_r_ldr_w_b_alpha_cos_sin_to_void
     Native:
-        chkder :: math\fit\cminpack\mixed_int_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473_945ea080682c\m_n_x_fvec_fjac_ldfjac_xp_fvecp_mode_err_to_void
-        covar :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_cea6046f5ca3\n_r_ldr_ipvt_tol_wa_to_void
-        covar1 :: math\fit\cminpack\mixed_int_int_double_ref_double_int_c_lmx_numeric_extra_cminpack_rea_f0a9d12536e8\m_n_fsumsq_r_ldr_ipvt_tol_wa
-        dogleg :: math\fit\cminpack\mixed_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473b_in_06d37e12fb13\n_r_lr_diag_qtb_delta_x_wa1_wa2_to_void
+        chkder :: math\fit\cminpack\mixed_int_int_const_double_ptr_ref_double_ref_double_int_ref_double_8b7c951ebf1f\m_n_x_fvec_fjac_ldfjac_xp_fvecp_mode_err_to_void
+        covar :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_double_ref_double\n_r_ldr_ipvt_tol_wa_to_void
+        covar1 :: math\fit\cminpack\mixed_int_int_double_ref_double_int_const_int_ptr_double_ref_double\m_n_fsumsq_r_ldr_ipvt_tol_wa
+        dogleg :: math\fit\cminpack\mixed_int_const_double_ptr_int_const_double_ptr_const_double_ptr_dou_5d90aea431ea\n_r_lr_diag_qtb_delta_x_wa1_wa2_to_void
         dpmpar :: math\fit\cminpack\int\i_to_double
-        enorm :: math\fit\cminpack\mixed_int_c_lmx_numeric_extra_cminpack_readonly_double_4d0578473b\nx_to_double
-        fdjac1 :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_c_lmx_numeric_extra_cmi_e7ecec9c8694\fcn_nn_p_n_x_fvec_fjac_ldfjac_ml_mu_epsfcn_wa1_wa2_to_int
-        fdjac2 :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_c_lmx_numeric_extra_9605ade8b946\fcn_mn_p_m_n_x_fvec_fjac_ldfjac_epsfcn_wa_to_int
-        hybrd :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_ref_double_double_int_i_55061e7c2919\fcn_nn_p_n_x_fvec_xtol_maxfev_ml_mu_epsfcn_diag_mode_factor_nprint_n_5e65fc6c1964
-        hybrd1 :: math\fit\cminpack\mixed_c_cminpack_func_nn_ref__int_ref_double_ref_double_double_ref_double_int\fcn_nn_p_n_x_fvec_tol_wa_lwa_to_int
-        hybrj :: math\fit\cminpack\mixed_c_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_doubl_2866bda0cbd3\fcnder_nn_p_n_x_fvec_fjac_ldfjac_xtol_maxfev_diag_mode_factor_nprint_63b76d986f5f
-        hybrj1 :: math\fit\cminpack\mixed_c_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_doubl_6fadb1e9ebc8\fcnder_nn_p_n_x_fvec_fjac_ldfjac_tol_wa_lwa_to_int
-        lmder :: math\fit\cminpack\mixed_c_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_d_b2d8ea8ddf6a\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mode_f_04351a20aa03
-        lmder1 :: math\fit\cminpack\mixed_c_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_d_42c8658b06eb\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
-        lmdif :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_d_6dfb2f6042fb\fcn_mn_p_m_n_x_fvec_ftol_xtol_gtol_maxfev_epsfcn_diag_mode_factor_np_cd52e45240f7
-        lmdif1 :: math\fit\cminpack\mixed_c_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_r_a5a6de9c250e\fcn_mn_p_m_n_x_fvec_tol_iwa_wa_lwa_to_int
-        lmpar :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_4af391598b97\n_r_ldr_ipvt_diag_qtb_delta_par_x_sdiag_wa1_wa2_to_void
-        lmstr :: math\fit\cminpack\mixed_c_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_re_a02d31bbd11e\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mod_ec463376bf30
-        lmstr1 :: math\fit\cminpack\mixed_c_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_re_afd2f8a7c955\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
+        enorm :: math\fit\cminpack\mixed_int_const_double_ptr\nx_to_double
+        fdjac1 :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_const_double_ptr_ref_doub_1cf2d68e55b7\fcn_nn_p_n_x_fvec_fjac_ldfjac_ml_mu_epsfcn_wa1_wa2_to_int
+        fdjac2 :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_const_double_ptr_ref_822ccc2cf73f\fcn_mn_p_m_n_x_fvec_fjac_ldfjac_epsfcn_wa_to_int
+        hybrd :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_ref_double_double_int_int_2ba937723620\fcn_nn_p_n_x_fvec_xtol_maxfev_ml_mu_epsfcn_diag_mode_factor_nprint_n_5e65fc6c1964
+        hybrd1 :: math\fit\cminpack\mixed_cminpack_func_nn_ref__int_ref_double_ref_double_double_ref_double_int\fcn_nn_p_n_x_fvec_tol_wa_lwa_to_int
+        hybrj :: math\fit\cminpack\mixed_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_double_f179540e310d\fcnder_nn_p_n_x_fvec_fjac_ldfjac_xtol_maxfev_diag_mode_factor_nprint_63b76d986f5f
+        hybrj1 :: math\fit\cminpack\mixed_cminpack_funcder_nn_ref__int_ref_double_ref_double_ref_double_14c3af5b6479\fcnder_nn_p_n_x_fvec_fjac_ldfjac_tol_wa_lwa_to_int
+        lmder :: math\fit\cminpack\mixed_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_dou_bb0f1bd551bb\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mode_f_04351a20aa03
+        lmder1 :: math\fit\cminpack\mixed_cminpack_funcder_mn_ref__int_int_ref_double_ref_double_ref_dou_3c12496ab072\fcnder_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
+        lmdif :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_dou_6bccd53547c8\fcn_mn_p_m_n_x_fvec_ftol_xtol_gtol_maxfev_epsfcn_diag_mode_factor_np_cd52e45240f7
+        lmdif1 :: math\fit\cminpack\mixed_cminpack_func_mn_ref__int_int_ref_double_ref_double_double_ref_int_ref_double_int\fcn_mn_p_m_n_x_fvec_tol_iwa_wa_lwa_to_int
+        lmpar :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_const_double_ptr_const_double_42a184f1511f\n_r_ldr_ipvt_diag_qtb_delta_par_x_sdiag_wa1_wa2_to_void
+        lmstr :: math\fit\cminpack\mixed_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_ref_3d53af723c22\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_ftol_xtol_gtol_maxfev_diag_mod_ec463376bf30
+        lmstr1 :: math\fit\cminpack\mixed_cminpack_funcderstr_mn_ref__int_int_ref_double_ref_double_ref_07207cc00c21\fcnderstr_mn_p_m_n_x_fvec_fjac_ldfjac_tol_ipvt_wa_lwa_to_int
         qform :: math\fit\cminpack\mixed_int_int_ref_double_int_ref_double\m_n_q_ldq_wa_to_void
         qrfac :: math\fit\cminpack\mixed_int_int_ref_double_int_int_ref_int_int_ref_double_ref_double_ref_double\m_n_a_lda_pivot_ipvt_lipvt_rdiag_acnorm_wa_to_void
-        qrsolv :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_int_e_951cbce49389\n_r_ldr_ipvt_diag_qtb_x_sdiag_wa_to_void
-        r1mpyq :: math\fit\cminpack\mixed_int_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_d_2b4ad9b13311\m_n_a_lda_v_w_to_void
-        r1updt :: math\fit\cminpack\mixed_int_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_d_b8108725b6f4\m_n_s_ls_u_v_w_sing_to_void
-        rwupdt :: math\fit\cminpack\mixed_int_ref_double_int_c_lmx_numeric_extra_cminpack_readonly_doubl_05623368539f\n_r_ldr_w_b_alpha_cos_sin_to_void
+        qrsolv :: math\fit\cminpack\mixed_int_ref_double_int_const_int_ptr_const_double_ptr_const_double_ea30bc83b5b9\n_r_ldr_ipvt_diag_qtb_x_sdiag_wa_to_void
+        r1mpyq :: math\fit\cminpack\mixed_int_int_ref_double_int_const_double_ptr_const_double_ptr\m_n_a_lda_v_w_to_void
+        r1updt :: math\fit\cminpack\mixed_int_int_ref_double_int_const_double_ptr_ref_double_ref_double_ref_int\m_n_s_ls_u_v_w_sing_to_void
+        rwupdt :: math\fit\cminpack\mixed_int_ref_double_int_const_double_ptr_ref_double_ref_double_ref_double_ref_double\n_r_ldr_w_b_alpha_cos_sin_to_void
     Callbacks:
         cminpack_func_mn :: C99SignatureData_numeric_extra_cminpack\d_0b0b90bbe2a0f748b910
         cminpack_func_nn :: C99SignatureData_numeric_extra_cminpack\d_1fe3198ea5379bafb3e3

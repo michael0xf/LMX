@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.cs_error_t` | — |
+| `error` | `cs_error_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * cs_error_as_string ( cs_error_t error )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`cs_error_as_string`](../audio.lm2#L760):**
+**Форма вызова [`cs_error_as_string`](../audio.lm2#L953):**
 
 ```lm2
 audio\cute_sound\cs_error_as_string(input_error)
@@ -41,15 +43,15 @@ audio\cute_sound\cs_error_as_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@c.cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | — |
 
 ```c
 void cs_free_audio_source ( cs_audio_source_t * audio )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_free_audio_source`](../audio.lm2#L1148):**
+**Форма вызова [`cs_free_audio_source`](../audio.lm2#L1398):**
 
 ```lm2
 audio\cute_sound\cs_free_audio_source(input_audio)
@@ -69,15 +71,17 @@ audio\cute_sound\cs_free_audio_source(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
+| `audio` | `@const_cs_audio_source_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cs_get_channel_count ( const cs_audio_source_t * audio )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cs_get_channel_count`](../audio.lm2#L826):**
+**Форма вызова [`cs_get_channel_count`](../audio.lm2#L1379):**
 
 ```lm2
 audio\cute_sound\cs_get_channel_count(input_audio)
@@ -97,13 +101,15 @@ audio\cute_sound\cs_get_channel_count(input_audio)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * cs_get_context_ptr ( )
 ```
 
 Иногда полезно для махинаций с динамическими библиотеками.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Форма вызова `cs_get_context_ptr`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -117,11 +123,13 @@ void * cs_get_context_ptr ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * cs_get_global_context ( )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Форма вызова `cs_get_global_context`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -137,11 +145,13 @@ void * cs_get_global_context ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * cs_get_global_user_allocator_context ( )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Форма вызова `cs_get_global_user_allocator_context`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -157,15 +167,17 @@ void * cs_get_global_user_allocator_context ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
+| `audio` | `@const_cs_audio_source_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cs_get_sample_count ( const cs_audio_source_t * audio )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cs_get_sample_count`](../audio.lm2#L831):**
+**Форма вызова [`cs_get_sample_count`](../audio.lm2#L1384):**
 
 ```lm2
 audio\cute_sound\cs_get_sample_count(input_audio)
@@ -185,15 +197,17 @@ audio\cute_sound\cs_get_sample_count(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11` | — |
+| `audio` | `@const_cs_audio_source_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cs_get_sample_rate ( const cs_audio_source_t * audio )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cs_get_sample_rate`](../audio.lm2#L836):**
+**Форма вызова [`cs_get_sample_rate`](../audio.lm2#L1389):**
 
 ```lm2
 audio\cute_sound\cs_get_sample_rate(input_audio)
@@ -213,8 +227,10 @@ audio\cute_sound\cs_get_sample_rate(input_audio)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `play_frequency_in_Hz` | `unsigned` | — |
+| `play_frequency_in_Hz` | `uint` | — |
 | `user_allocator_context` | `@` | — |
+
+**Тип результата LMX:** `cs_error_t`.
 
 ```c
 cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_context )
@@ -222,9 +238,9 @@ cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_conte
 
 play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
 
-**Native result:** `cs_error_t`.
+**Нативный результат:** `cs_error_t`.
 
-**Форма вызова [`cs_init`](../audio.lm2#L1114):**
+**Форма вызова [`cs_init`](../audio.lm2#L1327):**
 
 ```lm2
 audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context)
@@ -242,8 +258,10 @@ audio\cute_sound\cs_init(input_play_frequency_in_Hz input_user_allocator_context
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b` | — |
-| `err` | `@c.cs_error_t` | — |
+| `path` | `const_char_ptr` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
@@ -251,9 +269,9 @@ cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
 
 Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_load_ogg`](../audio.lm2#L975):**
+**Форма вызова [`cs_load_ogg`](../audio.lm2#L1124):**
 
 ```lm2
 audio\cute_sound\cs_load_ogg(input_path input_err)
@@ -271,8 +289,10 @@ audio\cute_sound\cs_load_ogg(input_path input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.SDL_RWops` | — |
-| `err` | `@c.cs_error_t` | — |
+| `rw` | `@SDL_RWops` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
@@ -280,9 +300,9 @@ cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
 
 Предоставляет возможность использовать cs_load_ogg с object SDL_RWops.
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_load_ogg_rw`](../audio.lm2#L1055):**
+**Форма вызова [`cs_load_ogg_rw`](../audio.lm2#L1268):**
 
 ```lm2
 audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
@@ -300,8 +320,10 @@ audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_sound_readonly_char_c49aef2e7b` | — |
-| `err` | `@c.cs_error_t` | — |
+| `path` | `const_char_ptr` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
@@ -319,9 +341,9 @@ cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 
 Поддерживаются только конфигурации моно- и стереоканалов.
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_load_wav`](../audio.lm2#L982):**
+**Форма вызова [`cs_load_wav`](../audio.lm2#L1131):**
 
 ```lm2
 audio\cute_sound\cs_load_wav(input_path input_err)
@@ -339,8 +361,10 @@ audio\cute_sound\cs_load_wav(input_path input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.SDL_RWops` | — |
-| `err` | `@c.cs_error_t` | — |
+| `context` | `@SDL_RWops` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
@@ -348,9 +372,9 @@ cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
 
 Предоставляет возможность использовать cs_load_wav с object SDL_RWops.
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_load_wav_rw`](../audio.lm2#L1043):**
+**Форма вызова [`cs_load_wav_rw`](../audio.lm2#L1256):**
 
 ```lm2
 audio\cute_sound\cs_load_wav_rw(input_context input_err)
@@ -368,16 +392,16 @@ audio\cute_sound\cs_load_wav_rw(input_context input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@c.cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | — |
 | `cross_fade_time` | `float` | — |
 
 ```c
 void cs_music_crossfade ( cs_audio_source_t * audio , float cross_fade_time )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_crossfade`](../audio.lm2#L1078):**
+**Форма вызова [`cs_music_crossfade`](../audio.lm2#L1291):**
 
 ```lm2
 audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
@@ -397,11 +421,13 @@ audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double cs_music_get_time ( )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова `cs_music_get_time`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -421,7 +447,7 @@ C-объявление не задаёт прототип аргументов.
 void cs_music_pause ( )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `cs_music_pause`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -437,16 +463,16 @@ void cs_music_pause ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@c.cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | — |
 | `fade_in_time` | `float` | — |
 
 ```c
 void cs_music_play ( cs_audio_source_t * audio , float fade_in_time )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_play`](../audio.lm2#L1088):**
+**Форма вызова [`cs_music_play`](../audio.lm2#L1301):**
 
 ```lm2
 audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
@@ -470,7 +496,7 @@ C-объявление не задаёт прототип аргументов.
 void cs_music_resume ( )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `cs_music_resume`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -486,15 +512,15 @@ void cs_music_resume ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `true_to_loop` | `c.bool` | — |
+| `true_to_loop` | `native_bool` | — |
 
 ```c
 void cs_music_set_loop ( bool true_to_loop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_set_loop`](../audio.lm2#L750):**
+**Форма вызова [`cs_music_set_loop`](../audio.lm2#L1344):**
 
 ```lm2
 audio\cute_sound\cs_music_set_loop(input_true_to_loop)
@@ -520,9 +546,9 @@ audio\cute_sound\cs_music_set_loop(input_true_to_loop)
 void cs_music_set_pitch ( float pitch )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_set_pitch`](../audio.lm2#L880):**
+**Форма вызова [`cs_music_set_pitch`](../audio.lm2#L1093):**
 
 ```lm2
 audio\cute_sound\cs_music_set_pitch(input_pitch)
@@ -544,13 +570,15 @@ audio\cute_sound\cs_music_set_pitch(input_pitch)
 |---|---|---|
 | `time_in_seconds` | `double` | — |
 
+**Тип результата LMX:** `cs_error_t`.
+
 ```c
 cs_error_t cs_music_set_time ( double time_in_seconds )
 ```
 
-**Native result:** `cs_error_t`.
+**Нативный результат:** `cs_error_t`.
 
-**Форма вызова [`cs_music_set_time`](../audio.lm2#L846):**
+**Форма вызова [`cs_music_set_time`](../audio.lm2#L1059):**
 
 ```lm2
 audio\cute_sound\cs_music_set_time(input_time_in_seconds)
@@ -576,9 +604,9 @@ audio\cute_sound\cs_music_set_time(input_time_in_seconds)
 void cs_music_set_volume ( float volume_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_set_volume`](../audio.lm2#L888):**
+**Форма вызова [`cs_music_set_volume`](../audio.lm2#L1101):**
 
 ```lm2
 audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
@@ -604,9 +632,9 @@ audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
 void cs_music_stop ( float fade_out_time )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_stop`](../audio.lm2#L864):**
+**Форма вызова [`cs_music_stop`](../audio.lm2#L1077):**
 
 ```lm2
 audio\cute_sound\cs_music_stop(input_fade_out_time)
@@ -626,7 +654,7 @@ audio\cute_sound\cs_music_stop(input_fade_out_time)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@c.cs_audio_source_t` | — |
+| `audio` | `@cs_audio_source_t` | — |
 | `fade_out_time` | `float` | — |
 | `fade_in_time` | `float` | — |
 
@@ -634,9 +662,9 @@ audio\cute_sound\cs_music_stop(input_fade_out_time)
 void cs_music_switch_to ( cs_audio_source_t * audio , float fade_out_time , float fade_in_time )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_music_switch_to`](../audio.lm2#L1101):**
+**Форма вызова [`cs_music_switch_to`](../audio.lm2#L1314):**
 
 ```lm2
 audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
@@ -656,7 +684,7 @@ audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `on_finish` | `c.lmx_bundles_extra_cute_sound_void_void_d90dfaf04b` | — |
+| `on_finish` | `cs_on_music_finished_callback_on_finish_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -665,9 +693,9 @@ void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * ud
 
 Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_on_music_finished_callback`](../audio.lm2#L1030):**
+**Форма вызова [`cs_on_music_finished_callback`](../audio.lm2#L1166):**
 
 ```lm2
 audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
@@ -685,7 +713,7 @@ audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `on_finish` | `c.lmx_bundles_extra_cute_sound_void_cs_playing_sound_t_void_acdde46711` | — |
+| `on_finish` | `cs_on_sound_finished_callback_on_finish_callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -694,9 +722,9 @@ void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t ,
 
 Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_on_sound_finished_callback`](../audio.lm2#L1017):**
+**Форма вызова [`cs_on_sound_finished_callback`](../audio.lm2#L1179):**
 
 ```lm2
 audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
@@ -714,16 +742,18 @@ audio\cute_sound\cs_on_sound_finished_callback(input_on_finish input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `audio` | `@c.cs_audio_source_t` | — |
-| `params` | `c.cs_sound_params_t` | — |
+| `audio` | `@cs_audio_source_t` | — |
+| `params` | `cs_sound_params_t` | — |
+
+**Тип результата LMX:** `cs_playing_sound_t`.
 
 ```c
 cs_playing_sound_t cs_play_sound ( cs_audio_source_t * audio , cs_sound_params_t params )
 ```
 
-**Native result:** `cs_playing_sound_t`.
+**Нативный результат:** `cs_playing_sound_t`.
 
-**Форма вызова [`cs_play_sound`](../audio.lm2#L1067):**
+**Форма вызова [`cs_play_sound`](../audio.lm2#L1280):**
 
 ```lm2
 audio\cute_sound\cs_play_sound(input_audio input_params)
@@ -743,9 +773,11 @@ audio\cute_sound\cs_play_sound(input_audio input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_sound_readonly_void_b65f214c75` | — |
+| `memory` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `err` | `@c.cs_error_t` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_error_t * err )
@@ -753,9 +785,9 @@ cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_err
 
 Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_read_mem_ogg`](../audio.lm2#L997):**
+**Форма вызова [`cs_read_mem_ogg`](../audio.lm2#L1146):**
 
 ```lm2
 audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
@@ -773,17 +805,19 @@ audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_sound_readonly_void_b65f214c75` | — |
+| `memory` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `err` | `@c.cs_error_t` | — |
+| `err` | `@cs_error_t` | — |
+
+**Тип результата LMX:** `@cs_audio_source_t`.
 
 ```c
 cs_audio_source_t * cs_read_mem_wav ( const void * memory , size_t size , cs_error_t * err )
 ```
 
-**Native result:** `cs_audio_source_t *`.
+**Нативный результат:** `cs_audio_source_t *`.
 
-**Форма вызова [`cs_read_mem_wav`](../audio.lm2#L1004):**
+**Форма вызова [`cs_read_mem_wav`](../audio.lm2#L1153):**
 
 ```lm2
 audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
@@ -809,9 +843,9 @@ audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
 void cs_set_context_ptr ( void * ctx )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_context_ptr`](../audio.lm2#L1131):**
+**Форма вызова [`cs_set_context_ptr`](../audio.lm2#L1361):**
 
 ```lm2
 audio\cute_sound\cs_set_context_ptr(input_ctx)
@@ -837,9 +871,9 @@ audio\cute_sound\cs_set_context_ptr(input_ctx)
 void cs_set_global_context ( void * context )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_global_context`](../audio.lm2#L1123):**
+**Форма вызова [`cs_set_global_context`](../audio.lm2#L1353):**
 
 ```lm2
 audio\cute_sound\cs_set_global_context(input_context)
@@ -865,9 +899,9 @@ audio\cute_sound\cs_set_global_context(input_context)
 void cs_set_global_pan ( float pan_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_global_pan`](../audio.lm2#L872):**
+**Форма вызова [`cs_set_global_pan`](../audio.lm2#L1085):**
 
 ```lm2
 audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
@@ -887,15 +921,15 @@ audio\cute_sound\cs_set_global_pan(input_pan_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `true_for_paused` | `c.bool` | — |
+| `true_for_paused` | `native_bool` | — |
 
 ```c
 void cs_set_global_pause ( bool true_for_paused )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_global_pause`](../audio.lm2#L742):**
+**Форма вызова [`cs_set_global_pause`](../audio.lm2#L1336):**
 
 ```lm2
 audio\cute_sound\cs_set_global_pause(input_true_for_paused)
@@ -921,9 +955,9 @@ audio\cute_sound\cs_set_global_pause(input_true_for_paused)
 void cs_set_global_user_allocator_context ( void * user_allocator_context )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_global_user_allocator_context`](../audio.lm2#L1139):**
+**Форма вызова [`cs_set_global_user_allocator_context`](../audio.lm2#L1369):**
 
 ```lm2
 audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
@@ -949,9 +983,9 @@ audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_conte
 void cs_set_global_volume ( float volume_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_global_volume`](../audio.lm2#L893):**
+**Форма вызова [`cs_set_global_volume`](../audio.lm2#L1106):**
 
 ```lm2
 audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
@@ -977,9 +1011,9 @@ audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
 void cs_set_playing_sounds_volume ( float volume_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_set_playing_sounds_volume`](../audio.lm2#L898):**
+**Форма вызова [`cs_set_playing_sounds_volume`](../audio.lm2#L1111):**
 
 ```lm2
 audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
@@ -1003,7 +1037,7 @@ C-объявление не задаёт прототип аргументов.
 void cs_shutdown ( )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `cs_shutdown`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1019,15 +1053,17 @@ void cs_shutdown ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cs_sound_get_is_looped ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cs_sound_get_is_looped`](../audio.lm2#L770):**
+**Форма вызова [`cs_sound_get_is_looped`](../audio.lm2#L1021):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_is_looped(input_sound)
@@ -1047,15 +1083,17 @@ audio\cute_sound\cs_sound_get_is_looped(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cs_sound_get_is_paused ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cs_sound_get_is_paused`](../audio.lm2#L775):**
+**Форма вызова [`cs_sound_get_is_paused`](../audio.lm2#L1026):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_is_paused(input_sound)
@@ -1075,15 +1113,17 @@ audio\cute_sound\cs_sound_get_is_paused(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float cs_sound_get_pan ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`cs_sound_get_pan`](../audio.lm2#L798):**
+**Форма вызова [`cs_sound_get_pan`](../audio.lm2#L1002):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_pan(input_sound)
@@ -1103,15 +1143,17 @@ audio\cute_sound\cs_sound_get_pan(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float cs_sound_get_pitch ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`cs_sound_get_pitch`](../audio.lm2#L803):**
+**Форма вызова [`cs_sound_get_pitch`](../audio.lm2#L1007):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_pitch(input_sound)
@@ -1131,15 +1173,17 @@ audio\cute_sound\cs_sound_get_pitch(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double cs_sound_get_time ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`cs_sound_get_time`](../audio.lm2#L789):**
+**Форма вызова [`cs_sound_get_time`](../audio.lm2#L993):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_time(input_sound)
@@ -1159,15 +1203,17 @@ audio\cute_sound\cs_sound_get_time(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float cs_sound_get_volume ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`cs_sound_get_volume`](../audio.lm2#L808):**
+**Форма вызова [`cs_sound_get_volume`](../audio.lm2#L1012):**
 
 ```lm2
 audio\cute_sound\cs_sound_get_volume(input_sound)
@@ -1187,15 +1233,17 @@ audio\cute_sound\cs_sound_get_volume(input_sound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool cs_sound_is_active ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`cs_sound_is_active`](../audio.lm2#L780):**
+**Форма вызова [`cs_sound_is_active`](../audio.lm2#L1031):**
 
 ```lm2
 audio\cute_sound\cs_sound_is_active(input_sound)
@@ -1215,11 +1263,13 @@ audio\cute_sound\cs_sound_is_active(input_sound)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `cs_sound_params_t`.
+
 ```c
 cs_sound_params_t cs_sound_params_default ( )
 ```
 
-**Native result:** `cs_sound_params_t`.
+**Нативный результат:** `cs_sound_params_t`.
 
 **Форма вызова `cs_sound_params_default`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1235,16 +1285,16 @@ cs_sound_params_t cs_sound_params_default ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
-| `true_for_looped` | `c.bool` | — |
+| `sound` | `cs_playing_sound_t` | — |
+| `true_for_looped` | `native_bool` | — |
 
 ```c
 void cs_sound_set_is_looped ( cs_playing_sound_t sound , bool true_for_looped )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_set_is_looped`](../audio.lm2#L909):**
+**Форма вызова [`cs_sound_set_is_looped`](../audio.lm2#L1233):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
@@ -1264,16 +1314,16 @@ audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
-| `true_for_paused` | `c.bool` | — |
+| `sound` | `cs_playing_sound_t` | — |
+| `true_for_paused` | `native_bool` | — |
 
 ```c
 void cs_sound_set_is_paused ( cs_playing_sound_t sound , bool true_for_paused )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_set_is_paused`](../audio.lm2#L919):**
+**Форма вызова [`cs_sound_set_is_paused`](../audio.lm2#L1243):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
@@ -1293,16 +1343,16 @@ audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
 | `pan_0_to_1` | `float` | — |
 
 ```c
 void cs_sound_set_pan ( cs_playing_sound_t sound , float pan_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_set_pan`](../audio.lm2#L942):**
+**Форма вызова [`cs_sound_set_pan`](../audio.lm2#L1202):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
@@ -1322,16 +1372,16 @@ audio\cute_sound\cs_sound_set_pan(input_sound input_pan_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
 | `pitch` | `float` | — |
 
 ```c
 void cs_sound_set_pitch ( cs_playing_sound_t sound , float pitch )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_set_pitch`](../audio.lm2#L952):**
+**Форма вызова [`cs_sound_set_pitch`](../audio.lm2#L1212):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
@@ -1351,16 +1401,18 @@ audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
 | `time_in_seconds` | `double` | — |
+
+**Тип результата LMX:** `cs_error_t`.
 
 ```c
 cs_error_t cs_sound_set_time ( cs_playing_sound_t sound , double time_in_seconds )
 ```
 
-**Native result:** `cs_error_t`.
+**Нативный результат:** `cs_error_t`.
 
-**Форма вызова [`cs_sound_set_time`](../audio.lm2#L931):**
+**Форма вызова [`cs_sound_set_time`](../audio.lm2#L1191):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
@@ -1380,16 +1432,16 @@ audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
 | `volume_0_to_1` | `float` | — |
 
 ```c
 void cs_sound_set_volume ( cs_playing_sound_t sound , float volume_0_to_1 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_set_volume`](../audio.lm2#L962):**
+**Форма вызова [`cs_sound_set_volume`](../audio.lm2#L1222):**
 
 ```lm2
 audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
@@ -1409,15 +1461,15 @@ audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sound` | `c.cs_playing_sound_t` | — |
+| `sound` | `cs_playing_sound_t` | — |
 
 ```c
 void cs_sound_stop ( cs_playing_sound_t sound )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_sound_stop`](../audio.lm2#L816):**
+**Форма вызова [`cs_sound_stop`](../audio.lm2#L1039):**
 
 ```lm2
 audio\cute_sound\cs_sound_stop(input_sound)
@@ -1441,7 +1493,7 @@ C-объявление не задаёт прототип аргументов.
 void cs_stop_all_playing_sounds ( )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `cs_stop_all_playing_sounds`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1465,9 +1517,9 @@ void cs_update ( float dt )
 
 Вызовите эту function один раз за игровой такт.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cs_update`](../audio.lm2#L856):**
+**Форма вызова [`cs_update`](../audio.lm2#L1069):**
 
 ```lm2
 audio\cute_sound\cs_update(input_dt)

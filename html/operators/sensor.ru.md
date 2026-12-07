@@ -13,7 +13,7 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | Fusion | [Справка](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L5) | Оценка ориентации по инерциальным датчикам, операции с векторами и кватернионами. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L745) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/sensor.lm2#L915) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -31,11 +31,11 @@
 | `data`, `num_values` | Выходной массив float и его вместимость в элементах. |
 | `count` | Место для числа устройств в возвращаемом списке. |
 
-- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885)
+- [`sensor\CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1095)
 
   Закройте датчик, ранее открытый с помощью SDL_OpenSensor().
 
-  **Форма вызова [`SDL_CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L885):**
+  **Форма вызова [`SDL_CloseSensor`](../../docs/core_catalog/bindings/sensor.lm2#L1095):**
 
   ```lm2
   sensor\sdl\CloseSensor(input_sensor)
@@ -47,13 +47,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6550226b781facf6).
 
-- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811)
+- [`sensor\GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1021)
 
   Получить текущее состояние открытого датчика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L811):**
+  **Форма вызова [`SDL_GetSensorData`](../../docs/core_catalog/bindings/sensor.lm2#L1021):**
 
   ```lm2
   sensor\sdl\GetSensorData(input_sensor input_data input_num_values)
@@ -65,13 +65,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_35fbd87682928b01).
 
-- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788)
+- [`sensor\GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L988)
 
   Верните SDL_Sensor, связанный с instance ID.
 
   **Результат:** object SDL_Sensor или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L788):**
+  **Форма вызова [`SDL_GetSensorFromID`](../../docs/core_catalog/bindings/sensor.lm2#L988):**
 
   ```lm2
   sensor\sdl\GetSensorFromID(input_instance_id)
@@ -83,13 +83,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_950165937fc50292).
 
-- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843)
+- [`sensor\GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1053)
 
   Получите instance ID датчика.
 
   **Результат:** instance датчика ID или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L843):**
+  **Форма вызова [`SDL_GetSensorID`](../../docs/core_catalog/bindings/sensor.lm2#L1053):**
 
   ```lm2
   sensor\sdl\GetSensorID(input_sensor)
@@ -101,13 +101,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a17c09194c9795fe).
 
-- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865)
+- [`sensor\GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1075)
 
   Получите имя датчика, зависящее от реализации.
 
   **Результат:** название датчика или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L865):**
+  **Форма вызова [`SDL_GetSensorName`](../../docs/core_catalog/bindings/sensor.lm2#L1075):**
 
   ```lm2
   sensor\sdl\GetSensorName(input_sensor)
@@ -119,13 +119,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4a8f8ae1dc5b9b3f).
 
-- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766)
+- [`sensor\GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L966)
 
   Получите имя датчика, зависящее от реализации.
 
   **Результат:** имя датчика или NULL, если `instance_id` недействителен.
 
-  **Форма вызова [`SDL_GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L766):**
+  **Форма вызова [`SDL_GetSensorNameForID`](../../docs/core_catalog/bindings/sensor.lm2#L966):**
 
   ```lm2
   sensor\sdl\GetSensorNameForID(input_instance_id)
@@ -137,13 +137,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8966b99c8352ffa6).
 
-- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876)
+- [`sensor\GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1086)
 
   Получите type датчика, зависящий от платформы.
 
   **Результат:** type, зависящий от платформы датчика, или -1, если `sensor` — NULL.
 
-  **Форма вызова [`SDL_GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L876):**
+  **Форма вызова [`SDL_GetSensorNonPortableType`](../../docs/core_catalog/bindings/sensor.lm2#L1086):**
 
   ```lm2
   sensor\sdl\GetSensorNonPortableType(input_sensor)
@@ -155,13 +155,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b5a7a1707768e01).
 
-- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777)
+- [`sensor\GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L977)
 
   Получите type датчика, зависящий от платформы.
 
   **Результат:** type, зависящий от платформы датчика, или -1, если `instance_id` недействителен.
 
-  **Форма вызова [`SDL_GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L777):**
+  **Форма вызова [`SDL_GetSensorNonPortableTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L977):**
 
   ```lm2
   sensor\sdl\GetSensorNonPortableTypeForID(input_instance_id)
@@ -173,13 +173,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_79f4dfc052322398).
 
-- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832)
+- [`sensor\GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1042)
 
   Получите свойства, связанные с датчиком.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L832):**
+  **Форма вызова [`SDL_GetSensorProperties`](../../docs/core_catalog/bindings/sensor.lm2#L1042):**
 
   ```lm2
   sensor\sdl\GetSensorProperties(input_sensor)
@@ -191,13 +191,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f36eeb82a091742d).
 
-- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854)
+- [`sensor\GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1064)
 
   Получите type датчика.
 
   **Результат:** type SDL_SensorType или `SDL_SENSOR_INVALID`, если `sensor` равен NULL.
 
-  **Форма вызова [`SDL_GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L854):**
+  **Форма вызова [`SDL_GetSensorType`](../../docs/core_catalog/bindings/sensor.lm2#L1064):**
 
   ```lm2
   sensor\sdl\GetSensorType(input_sensor)
@@ -209,13 +209,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cc37b95b3eb3c10d).
 
-- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755)
+- [`sensor\GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L955)
 
   Получите type датчика.
 
   **Результат:** SDL_SensorType или `SDL_SENSOR_INVALID`, если `instance_id` недействителен.
 
-  **Форма вызова [`SDL_GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L755):**
+  **Форма вызова [`SDL_GetSensorTypeForID`](../../docs/core_catalog/bindings/sensor.lm2#L955):**
 
   ```lm2
   sensor\sdl\GetSensorTypeForID(input_instance_id)
@@ -227,13 +227,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00f401ece934abd5).
 
-- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898)
+- [`sensor\GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1108)
 
   Получите список подключенных в данный момент датчиков.
 
   **Результат:** array ID instance sensors, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L898):**
+  **Форма вызова [`SDL_GetSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1108):**
 
   ```lm2
   sensor\sdl\GetSensors(input_count)
@@ -245,13 +245,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b052d524ffee5cf5).
 
-- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795)
+- [`sensor\OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L995)
 
   Откройте датчик для использования.
 
   **Результат:** object SDL_Sensor или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L795):**
+  **Форма вызова [`SDL_OpenSensor`](../../docs/core_catalog/bindings/sensor.lm2#L995):**
 
   ```lm2
   sensor\sdl\OpenSensor(input_instance_id)
@@ -263,11 +263,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1136487c5b20fe1).
 
-- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820)
+- [`sensor\UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1030)
 
   Обновите текущее состояние открытых датчиков.
 
-  **Форма вызова [`SDL_UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L820):**
+  **Форма вызова [`SDL_UpdateSensors`](../../docs/core_catalog/bindings/sensor.lm2#L1030):**
 
   ```lm2
   sensor\sdl\UpdateSensors()
@@ -292,13 +292,13 @@
 | `uncalibrated`, `misalignment`, `sensitivity`, `offset`, `softIronMatrix`, `hardIronOffset` | Исходный вектор и параметры калибровки: матрицы перекоса/soft iron, чувствительность и смещения. |
 | `convention` | Соглашение координат NWU, ENU или NED. |
 
-- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81)
+- [`sensor\FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L181)
 
   Возвращает ускорение земли.
 
   **Результат:** Ускорение Земли в g.
 
-  **Форма вызова [`FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L81):**
+  **Форма вызова [`FusionAhrsGetEarthAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L181):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
@@ -310,13 +310,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_42ea576fdd179681).
 
-- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48)
+- [`sensor\FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L148)
 
   Возвращает flag.
 
   **Результат:** flag.
 
-  **Форма вызова [`FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L48):**
+  **Форма вызова [`FusionAhrsGetFlags`](../../docs/core_catalog/bindings/sensor.lm2#L148):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetFlags(input_ahrs)
@@ -328,13 +328,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_8e43735e0344f0a3).
 
-- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88)
+- [`sensor\FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L188)
 
   Возвращает направление силы тяжести.
 
   **Результат:** Направление силы тяжести как единичный вектор.
 
-  **Форма вызова [`FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L88):**
+  **Форма вызова [`FusionAhrsGetGravity`](../../docs/core_catalog/bindings/sensor.lm2#L188):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetGravity(input_ahrs)
@@ -346,13 +346,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_be1318cb7cc1a833).
 
-- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59)
+- [`sensor\FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L159)
 
   Возвращает внутренние состояния.
 
   **Результат:** Внутренние состояния.
 
-  **Форма вызова [`FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L59):**
+  **Форма вызова [`FusionAhrsGetInternalStates`](../../docs/core_catalog/bindings/sensor.lm2#L159):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
@@ -364,13 +364,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_31623832b395a578).
 
-- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95)
+- [`sensor\FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L195)
 
   Возвращает линейное ускорение.
 
   **Результат:** Линейное ускорение в g.
 
-  **Форма вызова [`FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L95):**
+  **Форма вызова [`FusionAhrsGetLinearAcceleration`](../../docs/core_catalog/bindings/sensor.lm2#L195):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
@@ -382,13 +382,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_3271a64aea65db7a).
 
-- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70)
+- [`sensor\FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L170)
 
   Возвращает кватернион.
 
   **Результат:** Кватернион.
 
-  **Форма вызова [`FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L70):**
+  **Форма вызова [`FusionAhrsGetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L170):**
 
   ```lm2
   sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
@@ -400,11 +400,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_5e37f6e3b0ff843b).
 
-- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13)
+- [`sensor\FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L43)
 
   Инициализирует structure AHRS.
 
-  **Форма вызова [`FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L13):**
+  **Форма вызова [`FusionAhrsInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L43):**
 
   ```lm2
   sensor\fusion\FusionAhrsInitialise(input_ahrs)
@@ -416,11 +416,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_c67c71481b79fcca).
 
-- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19)
+- [`sensor\FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L49)
 
   Перезапускает алгоритм AHRS.
 
-  **Форма вызова [`FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L19):**
+  **Форма вызова [`FusionAhrsRestart`](../../docs/core_catalog/bindings/sensor.lm2#L49):**
 
   ```lm2
   sensor\fusion\FusionAhrsRestart(input_ahrs)
@@ -432,11 +432,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_7ff3f79cec07aebb).
 
-- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446)
+- [`sensor\FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L628)
 
   Устанавливает заголовок.
 
-  **Форма вызова [`FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L446):**
+  **Форма вызова [`FusionAhrsSetHeading`](../../docs/core_catalog/bindings/sensor.lm2#L628):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
@@ -448,11 +448,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_f5c7bea81bbc53e6).
 
-- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470)
+- [`sensor\FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L570)
 
   Устанавливает кватернион.
 
-  **Форма вызова [`FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L470):**
+  **Форма вызова [`FusionAhrsSetQuaternion`](../../docs/core_catalog/bindings/sensor.lm2#L570):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
@@ -464,11 +464,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_9fa27daae68e38bf).
 
-- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458)
+- [`sensor\FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L640)
 
   Устанавливает период выборки. Период выборки должен быть примерно равен текущим настройкам. Эта function предназначена для вызова перед каждым обновлением алгоритма для компенсации ошибок тактовой частоты выборки гироскопа.
 
-  **Форма вызова [`FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L458):**
+  **Форма вызова [`FusionAhrsSetSamplePeriod`](../../docs/core_catalog/bindings/sensor.lm2#L640):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
@@ -480,11 +480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_e44944b8c962200d).
 
-- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388)
+- [`sensor\FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L558)
 
   Устанавливает настройки.
 
-  **Форма вызова [`FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L388):**
+  **Форма вызова [`FusionAhrsSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L558):**
 
   ```lm2
   sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
@@ -496,11 +496,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_59fca9fc6c8a3e2f).
 
-- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26)
+- [`sensor\FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L56)
 
   Пропускает запуск. Эта function предназначена для вызова перед первым обновлением алгоритма, когда начальная ориентация уже известна.
 
-  **Форма вызова [`FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L26):**
+  **Форма вызова [`FusionAhrsSkipStartup`](../../docs/core_catalog/bindings/sensor.lm2#L56):**
 
   ```lm2
   sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
@@ -512,11 +512,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_78a42c12935d4572).
 
-- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404)
+- [`sensor\FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L600)
 
   Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и магнитометра.
 
-  **Форма вызова [`FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L404):**
+  **Форма вызова [`FusionAhrsUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L600):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
@@ -528,11 +528,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_1cd9124b3ec908f2).
 
-- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420)
+- [`sensor\FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L616)
 
   Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и внешнего измерения курса.
 
-  **Форма вызова [`FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L420):**
+  **Форма вызова [`FusionAhrsUpdateExternalHeading`](../../docs/core_catalog/bindings/sensor.lm2#L616):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
@@ -544,11 +544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_8c2330c4add6a873).
 
-- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434)
+- [`sensor\FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L584)
 
   Обновляет алгоритм AHRS с использованием гироскопа и акселерометра.
 
-  **Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L434):**
+  **Форма вызова [`FusionAhrsUpdateNoMagnetometer`](../../docs/core_catalog/bindings/sensor.lm2#L584):**
 
   ```lm2
   sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
@@ -560,13 +560,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_54055d5cdb39db85).
 
-- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107)
+- [`sensor\FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L227)
 
   Возвращает offset гироскопа.
 
   **Результат:** offset гироскопа в градусах в секунду.
 
-  **Форма вызова [`FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L107):**
+  **Форма вызова [`FusionBiasGetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L227):**
 
   ```lm2
   sensor\fusion\FusionBiasGetOffset(input_bias)
@@ -578,11 +578,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_be0112f7c0cc6633).
 
-- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36)
+- [`sensor\FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L76)
 
   Инициализирует structure смещения.
 
-  **Форма вызова [`FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L36):**
+  **Форма вызова [`FusionBiasInitialise`](../../docs/core_catalog/bindings/sensor.lm2#L76):**
 
   ```lm2
   sensor\fusion\FusionBiasInitialise(input_bias)
@@ -594,11 +594,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_34fbc5f6932b6c23).
 
-- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497)
+- [`sensor\FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L679)
 
   Устанавливает offset гироскопа.
 
-  **Форма вызова [`FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L497):**
+  **Форма вызова [`FusionBiasSetOffset`](../../docs/core_catalog/bindings/sensor.lm2#L679):**
 
   ```lm2
   sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
@@ -610,11 +610,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_9162f777b693ce80).
 
-- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509)
+- [`sensor\FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L667)
 
   Устанавливает настройки.
 
-  **Форма вызова [`FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L509):**
+  **Форма вызова [`FusionBiasSetSettings`](../../docs/core_catalog/bindings/sensor.lm2#L667):**
 
   ```lm2
   sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
@@ -626,13 +626,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_dbfb7945985828c5).
 
-- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485)
+- [`sensor\FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L655)
 
   Обновляет алгоритм offset и возвращает гироскоп с коррекцией offset. Эту function необходимо вызывать для каждой выборки гироскопа с настроенной частотой выборки.
 
   **Результат:** Гироскоп с поправкой на offset в градусах в секунду.
 
-  **Форма вызова [`FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L485):**
+  **Форма вызова [`FusionBiasUpdate`](../../docs/core_catalog/bindings/sensor.lm2#L655):**
 
   ```lm2
   sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
@@ -644,13 +644,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_59c9f5d3e31cdfd0).
 
-- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643)
+- [`sensor\FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L799)
 
   Вычисляет магнитный курс.
 
   **Результат:** Магнитный курс в градусах.
 
-  **Форма вызова [`FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L643):**
+  **Форма вызова [`FusionCompass`](../../docs/core_catalog/bindings/sensor.lm2#L799):**
 
   ```lm2
   sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
@@ -662,13 +662,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_6a728d8d6d52e9bc).
 
-- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599)
+- [`sensor\FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L769)
 
   Модель датчика гироскопа и акселерометра.
 
   **Результат:** Калиброванный гироскоп или акселерометр.
 
-  **Форма вызова [`FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L599):**
+  **Форма вызова [`FusionModelInertial`](../../docs/core_catalog/bindings/sensor.lm2#L769):**
 
   ```lm2
   sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
@@ -680,13 +680,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_aa61c5d1e387690f).
 
-- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581)
+- [`sensor\FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L751)
 
   Модель датчика магнитометра.
 
   **Результат:** Калиброванный магнитометр.
 
-  **Форма вызова [`FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L581):**
+  **Форма вызова [`FusionModelMagnetic`](../../docs/core_catalog/bindings/sensor.lm2#L751):**
 
   ```lm2
   sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
@@ -707,13 +707,13 @@
 | `s`, `value`, `x` | Скалярный множитель или аргумент числовой операции. |
 | `degrees`, `radians` | Угол в градусах/радианах для явного преобразования единиц. |
 
-- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364)
+- [`sensor\FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L534)
 
   Возвращает арксинус значения. Значения, выходящие за пределы диапазона, фиксируются, чтобы избежать результата NaN.
 
   **Результат:** Арксинус значения.
 
-  **Форма вызова [`FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L364):**
+  **Форма вызова [`FusionArcSin`](../../docs/core_catalog/bindings/sensor.lm2#L534):**
 
   ```lm2
   sensor\fusion\FusionArcSin(input_value)
@@ -725,7 +725,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_b18000eeb1985988).
 
-- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342)
+- [`sensor\FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L512)
 
   Преобразует градусы в радианы.
 
@@ -739,7 +739,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 3.141592653589793. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L342):**
+  **Форма вызова [`FusionDegreesToRadians`](../../docs/core_catalog/bindings/sensor.lm2#L512):**
 
   ```lm2
   sensor\fusion\FusionDegreesToRadians(input_degrees)
@@ -751,13 +751,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_dfee8ba25a523c7d).
 
-- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376)
+- [`sensor\FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L546)
 
   Вычисляет обратную величину квадратного корня. См. https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/.
 
   **Результат:** Обратная величина квадратному корню из x.
 
-  **Форма вызова [`FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L376):**
+  **Форма вызова [`FusionFastInverseSqrt`](../../docs/core_catalog/bindings/sensor.lm2#L546):**
 
   ```lm2
   sensor\fusion\FusionFastInverseSqrt(input_x)
@@ -769,13 +769,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_ec8de1bb8135359f).
 
-- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523)
+- [`sensor\FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L693)
 
   Возвращает произведение матрицы и вектора: M * v.
 
   **Результат:** Умножение матрицы и вектора.
 
-  **Форма вызова [`FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L523):**
+  **Форма вызова [`FusionMatrixMultiply`](../../docs/core_catalog/bindings/sensor.lm2#L693):**
 
   ```lm2
   sensor\fusion\FusionMatrixMultiply(input_m input_v)
@@ -787,13 +787,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_759132bf635fd23f).
 
-- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537)
+- [`sensor\FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L707)
 
   Возвращает масштабированную матрицу.
 
   **Результат:** Масштабированная матрица.
 
-  **Форма вызова [`FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L537):**
+  **Форма вызова [`FusionMatrixScale`](../../docs/core_catalog/bindings/sensor.lm2#L707):**
 
   ```lm2
   sensor\fusion\FusionMatrixScale(input_m input_s)
@@ -805,13 +805,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_4d7830d7412f265f).
 
-- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133)
+- [`sensor\FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L283)
 
   Возвращает сумму двух кватернионов.
 
   **Результат:** Сумма двух кватернионов.
 
-  **Форма вызова [`FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L133):**
+  **Форма вызова [`FusionQuaternionAdd`](../../docs/core_catalog/bindings/sensor.lm2#L283):**
 
   ```lm2
   sensor\fusion\FusionQuaternionAdd(input_a input_b)
@@ -823,13 +823,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_b4c472f1e46a1b36).
 
-- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141)
+- [`sensor\FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L291)
 
   Возвращает произведение Адамара (поэлементное).
 
   **Результат:** Произведение Адамара (поэлементное).
 
-  **Форма вызова [`FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L141):**
+  **Форма вызова [`FusionQuaternionHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L291):**
 
   ```lm2
   sensor\fusion\FusionQuaternionHadamard(input_a input_b)
@@ -841,13 +841,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_72c8501d62a919ac).
 
-- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193)
+- [`sensor\FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L343)
 
   Возвращает норму кватерниона.
 
   **Результат:** Кватернионная норма.
 
-  **Форма вызова [`FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L193):**
+  **Форма вызова [`FusionQuaternionNorm`](../../docs/core_catalog/bindings/sensor.lm2#L343):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNorm(input_q)
@@ -859,13 +859,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_201b67b38aa81548).
 
-- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200)
+- [`sensor\FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L350)
 
   Возвращает квадрат нормы кватерниона.
 
   **Результат:** Норма кватерниона в квадрате.
 
-  **Форма вызова [`FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L200):**
+  **Форма вызова [`FusionQuaternionNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L350):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNormSquared(input_q)
@@ -877,13 +877,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_75befd6da64c69ed).
 
-- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182)
+- [`sensor\FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L332)
 
   Возвращает нормализованный кватернион.
 
   **Результат:** Нормализованный кватернион.
 
-  **Форма вызова [`FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L182):**
+  **Форма вызова [`FusionQuaternionNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L332):**
 
   ```lm2
   sensor\fusion\FusionQuaternionNormalise(input_q)
@@ -895,13 +895,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_57cacfb8e74f78b1).
 
-- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149)
+- [`sensor\FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L299)
 
   Возвращает произведение кватернионов: a * b.
 
   **Результат:** Кватернионное произведение.
 
-  **Форма вызова [`FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L149):**
+  **Форма вызова [`FusionQuaternionProduct`](../../docs/core_catalog/bindings/sensor.lm2#L299):**
 
   ```lm2
   sensor\fusion\FusionQuaternionProduct(input_a input_b)
@@ -913,13 +913,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_6ae9c3e734513099).
 
-- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565)
+- [`sensor\FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L735)
 
   Возвращает масштабированный кватернион.
 
   **Результат:** Масштабированный кватернион.
 
-  **Форма вызова [`FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L565):**
+  **Форма вызова [`FusionQuaternionScale`](../../docs/core_catalog/bindings/sensor.lm2#L735):**
 
   ```lm2
   sensor\fusion\FusionQuaternionScale(input_q input_s)
@@ -931,13 +931,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_9555842eeb11ffbf).
 
-- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207)
+- [`sensor\FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L357)
 
   Возвращает сумму элементов.
 
   **Результат:** Сумма элементов.
 
-  **Форма вызова [`FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L207):**
+  **Форма вызова [`FusionQuaternionSum`](../../docs/core_catalog/bindings/sensor.lm2#L357):**
 
   ```lm2
   sensor\fusion\FusionQuaternionSum(input_q)
@@ -949,13 +949,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_2cf6f6c42310e9ac).
 
-- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160)
+- [`sensor\FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L310)
 
   Преобразует кватернион в углы Эйлера.
 
   **Результат:** Углы Эйлера.
 
-  **Форма вызова [`FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L160):**
+  **Форма вызова [`FusionQuaternionToEuler`](../../docs/core_catalog/bindings/sensor.lm2#L310):**
 
   ```lm2
   sensor\fusion\FusionQuaternionToEuler(input_q)
@@ -967,13 +967,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_03c4e193bdcaf6ff).
 
-- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171)
+- [`sensor\FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L321)
 
   Преобразует кватернион в матрицу вращения.
 
   **Результат:** Матрица вращения.
 
-  **Форма вызова [`FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L171):**
+  **Форма вызова [`FusionQuaternionToMatrix`](../../docs/core_catalog/bindings/sensor.lm2#L321):**
 
   ```lm2
   sensor\fusion\FusionQuaternionToMatrix(input_q)
@@ -985,13 +985,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_e0e0ed3c0b0faf65).
 
-- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551)
+- [`sensor\FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L721)
 
   Возвращает произведение кватерниона на вектор: q * v. Вектор рассматривается как кватернион с w = 0.
 
   **Результат:** Кватернионно-векторное произведение.
 
-  **Форма вызова [`FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L551):**
+  **Форма вызова [`FusionQuaternionVectorProduct`](../../docs/core_catalog/bindings/sensor.lm2#L721):**
 
   ```lm2
   sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
@@ -1003,13 +1003,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_be35048c3fefb59e).
 
-- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353)
+- [`sensor\FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L523)
 
   Преобразует радианы в градусы.
 
   **Результат:** Степени.
 
-  **Форма вызова [`FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L353):**
+  **Форма вызова [`FusionRadiansToDegrees`](../../docs/core_catalog/bindings/sensor.lm2#L523):**
 
   ```lm2
   sensor\fusion\FusionRadiansToDegrees(input_radians)
@@ -1021,13 +1021,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_35c7a1c25d1d4f6d).
 
-- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233)
+- [`sensor\FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L403)
 
   Возвращает сумму двух векторов.
 
   **Результат:** Сумма двух векторов.
 
-  **Форма вызова [`FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L233):**
+  **Форма вызова [`FusionVectorAdd`](../../docs/core_catalog/bindings/sensor.lm2#L403):**
 
   ```lm2
   sensor\fusion\FusionVectorAdd(input_a input_b)
@@ -1039,13 +1039,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_c7ea014fad2437f9).
 
-- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241)
+- [`sensor\FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L411)
 
   Возвращает векторное произведение: крест b.
 
   **Результат:** Перекрестное произведение.
 
-  **Форма вызова [`FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L241):**
+  **Форма вызова [`FusionVectorCross`](../../docs/core_catalog/bindings/sensor.lm2#L411):**
 
   ```lm2
   sensor\fusion\FusionVectorCross(input_a input_b)
@@ -1057,13 +1057,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_7889087a92396a4d).
 
-- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283)
+- [`sensor\FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L440)
 
   Возвращает скалярное произведение.
 
   **Результат:** Точечное произведение.
 
-  **Форма вызова [`FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L283):**
+  **Форма вызова [`FusionVectorDot`](../../docs/core_catalog/bindings/sensor.lm2#L440):**
 
   ```lm2
   sensor\fusion\FusionVectorDot(input_a input_b)
@@ -1075,13 +1075,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_b6b28cbf2b9567e5).
 
-- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270)
+- [`sensor\FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L453)
 
   Возвращает true, если векторы равны.
 
   **Результат:** Верно, если векторы равны.
 
-  **Форма вызова [`FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L270):**
+  **Форма вызова [`FusionVectorEqual`](../../docs/core_catalog/bindings/sensor.lm2#L453):**
 
   ```lm2
   sensor\fusion\FusionVectorEqual(input_a input_b)
@@ -1093,13 +1093,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_44f740c921eef6bc).
 
-- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249)
+- [`sensor\FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L419)
 
   Возвращает произведение Адамара (поэлементное).
 
   **Результат:** Произведение Адамара (поэлементное).
 
-  **Форма вызова [`FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L249):**
+  **Форма вызова [`FusionVectorHadamard`](../../docs/core_catalog/bindings/sensor.lm2#L419):**
 
   ```lm2
   sensor\fusion\FusionVectorHadamard(input_a input_b)
@@ -1111,13 +1111,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_20d9d586701c5734).
 
-- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305)
+- [`sensor\FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L500)
 
   Возвращает true, если вектор равен нулю.
 
   **Результат:** Истинно, если вектор равен нулю.
 
-  **Форма вызова [`FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L305):**
+  **Форма вызова [`FusionVectorIsZero`](../../docs/core_catalog/bindings/sensor.lm2#L500):**
 
   ```lm2
   sensor\fusion\FusionVectorIsZero(input_v)
@@ -1129,13 +1129,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_dae2363464d74ddf).
 
-- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316)
+- [`sensor\FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L475)
 
   Возвращает величину вектора.
 
   **Результат:** Величина вектора.
 
-  **Форма вызова [`FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L316):**
+  **Форма вызова [`FusionVectorNorm`](../../docs/core_catalog/bindings/sensor.lm2#L475):**
 
   ```lm2
   sensor\fusion\FusionVectorNorm(input_v)
@@ -1147,13 +1147,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_a9bea39014c06d51).
 
-- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323)
+- [`sensor\FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L482)
 
   Возвращает квадрат величины вектора.
 
   **Результат:** Величина вектора в квадрате.
 
-  **Форма вызова [`FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L323):**
+  **Форма вызова [`FusionVectorNormSquared`](../../docs/core_catalog/bindings/sensor.lm2#L482):**
 
   ```lm2
   sensor\fusion\FusionVectorNormSquared(input_v)
@@ -1165,13 +1165,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_a94df8d27e4f179c).
 
-- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294)
+- [`sensor\FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L464)
 
   Возвращает нормализованный вектор.
 
   **Результат:** Нормализованный вектор.
 
-  **Форма вызова [`FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L294):**
+  **Форма вызова [`FusionVectorNormalise`](../../docs/core_catalog/bindings/sensor.lm2#L464):**
 
   ```lm2
   sensor\fusion\FusionVectorNormalise(input_v)
@@ -1183,13 +1183,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_0b84d7006acb1d6e).
 
-- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627)
+- [`sensor\FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L813)
 
   Возвращает масштабированный вектор.
 
   **Результат:** Масштабированный вектор.
 
-  **Форма вызова [`FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L627):**
+  **Форма вызова [`FusionVectorScale`](../../docs/core_catalog/bindings/sensor.lm2#L813):**
 
   ```lm2
   sensor\fusion\FusionVectorScale(input_v input_s)
@@ -1201,13 +1201,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_be8af8241c0f719e).
 
-- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257)
+- [`sensor\FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L427)
 
   Возвращает вычитание двух векторов: a - b.
 
   **Результат:** Вычитание двух векторов.
 
-  **Форма вызова [`FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L257):**
+  **Форма вызова [`FusionVectorSubtract`](../../docs/core_catalog/bindings/sensor.lm2#L427):**
 
   ```lm2
   sensor\fusion\FusionVectorSubtract(input_a input_b)
@@ -1219,13 +1219,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_76a3850b6af6b646).
 
-- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330)
+- [`sensor\FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L489)
 
   Возвращает сумму элементов.
 
   **Результат:** Сумма элементов.
 
-  **Форма вызова [`FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L330):**
+  **Форма вызова [`FusionVectorSum`](../../docs/core_catalog/bindings/sensor.lm2#L489):**
 
   ```lm2
   sensor\fusion\FusionVectorSum(input_v)
@@ -1245,7 +1245,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees 180.0
+        const_float: degrees 180.0
         return: float
         run:
             return: sensor\FusionDegreesToRadians(degrees)
@@ -1259,7 +1259,7 @@ C99Help_control_extra_fusion\Examples\usage\run()
 
 Проверка ожидает нативный результат: `3.141592653589793 ± 0.000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_fusion.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1271,13 +1271,13 @@ C99Help_control_extra_fusion\Examples\usage\run()
 | `alignment`, `convention` | Перестановка/направления осей датчика и координатное соглашение; функции `ToString` возвращают их названия. |
 | `sensor` | Трёхкомпонентный вектор показаний Fusion; `FusionRemap` возвращает его с переставленными осями и выбранными знаками. |
 
-- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119)
+- [`sensor\FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L249)
 
   Возвращает строковое представление соглашения о земных осях.
 
   **Результат:** Строковое представление соглашения о земных осях.
 
-  **Форма вызова [`FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L119):**
+  **Форма вызова [`FusionConventionToString`](../../docs/core_catalog/bindings/sensor.lm2#L249):**
 
   ```lm2
   sensor\fusion\FusionConventionToString(input_convention)
@@ -1289,13 +1289,13 @@ C99Help_control_extra_fusion\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_05764c99e17b0f39).
 
-- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613)
+- [`sensor\FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L783)
 
   Переназначает оси датчика на каркас тела.
 
   **Результат:** Датчик переназначен на корпус кузова.
 
-  **Форма вызова [`FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L613):**
+  **Форма вызова [`FusionRemap`](../../docs/core_catalog/bindings/sensor.lm2#L783):**
 
   ```lm2
   sensor\fusion\FusionRemap(input_sensor input_alignment)
@@ -1307,13 +1307,13 @@ C99Help_control_extra_fusion\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fusion.ru.md#method-capi_2f13d24f58d1e3fa).
 
-- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219)
+- [`sensor\FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L379)
 
   Возвращает строковое представление alignment.
 
   **Результат:** Строковое представление alignment.
 
-  **Форма вызова [`FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L219):**
+  **Форма вызова [`FusionRemapAlignmentToString`](../../docs/core_catalog/bindings/sensor.lm2#L379):**
 
   ```lm2
   sensor\fusion\FusionRemapAlignmentToString(input_alignment)

@@ -1,48 +1,49 @@
 {
-  "format": "lmx.native-method-help.v1",
-  "methods": 33256,
   "components": 181,
   "counts": {
-    "declaration_only": 16114,
-    "available": 32707,
     "arguments": 87672,
-    "arguments_with_source_prose": 23632,
+    "arguments_with_lmx_types": 87672,
+    "arguments_with_reviewed_meaning": 26287,
+    "arguments_with_source_prose": 49919,
+    "arguments_without_meaning": 37753,
+    "available": 32707,
+    "declaration_comment": 17136,
+    "declaration_only": 16114,
+    "reviewed_supplement": 6,
+    "unavailable": 549,
     "upstream_examples": 114,
     "upstream_usage_excerpts": 649,
-    "written_examples": 30,
-    "declaration_comment": 17136,
-    "unavailable": 549,
-    "reviewed_supplement": 6
+    "written_examples": 30
   },
-  "execution": "NOT_RUN",
-  "source_revision": "43981fc237f54a0f3aba678fe2af357a6956b472",
+  "definition": "Source prose coverage counts exact declaration comments or reviewed source-based explanations. Prepared-object contents describe the information held by a value; they do not infer ownership or pointer direction. Generated call shapes are not argument meanings.",
   "evidence_issues": [
     {
-      "path": "third_party/lmx_c99_compact/examples/upstream/pl_mpeg/pl_mpeg_extract_frames.c",
-      "expected_sha256": "7f666b0007625bb6b3a53484eaba7209238992ecd90f413fa47364174b3f0763",
       "actual_sha256": "8608699e573fde6e6bfdb0115304e36f95ea95b378b6d2b76ef7daa6e130609c",
+      "expected_sha256": "7f666b0007625bb6b3a53484eaba7209238992ecd90f413fa47364174b3f0763",
+      "path": "third_party/lmx_c99_compact/examples/upstream/pl_mpeg/pl_mpeg_extract_frames.c",
       "status": "modified_retained_example_not_used_as_upstream"
     },
     {
-      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_read.c",
-      "expected_sha256": "569716294a9d0eda423151b1c30375c66daf2f0275066534c62e349b84978413",
       "actual_sha256": "86f1e073c5bca69058c233418df335bebb4aea2e5c75fad322feaafa115f5ffa",
+      "expected_sha256": "569716294a9d0eda423151b1c30375c66daf2f0275066534c62e349b84978413",
+      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_read.c",
       "status": "modified_retained_example_not_used_as_upstream"
     },
     {
-      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_read_advanced.c",
-      "expected_sha256": "ae2240ab3adbac47d2e7b94d1e765702d1e1490d80cf2578bd169d315e638f08",
       "actual_sha256": "aa30309a794dae5a26113363637c8dc9abfb91acba5ab9b6c5e6a50aa2d53aa9",
+      "expected_sha256": "ae2240ab3adbac47d2e7b94d1e765702d1e1490d80cf2578bd169d315e638f08",
+      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_read_advanced.c",
       "status": "modified_retained_example_not_used_as_upstream"
     },
     {
-      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_write.c",
-      "expected_sha256": "a785882dd416d1c817de1f92feea105a39c18a7f5a594035506d85aecef95a2e",
       "actual_sha256": "8423a6d2a5841b88b63f7fba2cc9085e3e0999d1e743503df964ad619a0e5d18",
+      "expected_sha256": "a785882dd416d1c817de1f92feea105a39c18a7f5a594035506d85aecef95a2e",
+      "path": "third_party/lmx_c99_compact/examples/upstream/xlsxio/examples/example_xlsxio_write.c",
       "status": "modified_retained_example_not_used_as_upstream"
     }
   ],
-  "definition": "Source prose coverage counts exact declaration comments or individually reviewed supplements, never a generated call shape.",
+  "execution": "NOT_RUN",
+  "format": "lmx.native-method-help.v1",
   "gaps": [
     "capi_0000e6895c02782f",
     "capi_0003c362653ff32c",
@@ -16158,5 +16159,21 @@
     "capi_fff201e7df797ce8",
     "capi_fff4421576ecd1d0",
     "capi_fff52be508d1f2a4"
-  ]
+  ],
+  "meaning_kinds": {
+    "declaration_documentation": 23632,
+    "explicit_async_argument_role": 94,
+    "explicit_async_callsite_role": 184,
+    "khronos_reference": 4768,
+    "khronos_registry_parameter_role": 1586,
+    "pinned_source_documentation": 7869,
+    "prepared_object_content": 2762,
+    "reviewed_operation_role": 718,
+    "reviewed_preprocessed_operation_role": 903,
+    "reviewed_unnamed_parameter_role": 14,
+    "verified_family": 6694,
+    "versioned_doxygen_alias_role": 695
+  },
+  "methods": 33256,
+  "source_revision": "43981fc237f54a0f3aba678fe2af357a6956b472"
 }

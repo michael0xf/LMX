@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `message` | `const_char_ptr` | — |
 
 ```c
 void mpack_assert_fail ( const char * message )
@@ -27,9 +27,9 @@ void mpack_assert_fail ( const char * message )
 
 Утверждения используются только тогда, когда включен `MPACK_DEBUG`, и могут быть вызваны ошибками в MPack или ошибками из-за неправильного использования MPack.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_assert_fail`](../document.lm2#L2535):**
+**Форма вызова [`mpack_assert_fail`](../document.lm2#L2584):**
 
 ```lm2
 document\binary\mpack\mpack_assert_fail(input_message)
@@ -47,7 +47,7 @@ document\binary\mpack\mpack_assert_fail(input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `message` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `message` | `const_char_ptr` | — |
 
 ```c
 void mpack_break_hit ( const char * message )
@@ -57,9 +57,9 @@ void mpack_break_hit ( const char * message )
 
 MPACK_CUSTOM_BREAK доступен для определения отдельного обработчика прерывания (который необходим для набора модульных тестов), но для простоты он не предлагается в mpack-config.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_break_hit`](../document.lm2#L2542):**
+**Форма вызова [`mpack_break_hit`](../document.lm2#L2591):**
 
 ```lm2
 document\binary\mpack\mpack_break_hit(input_message)
@@ -77,7 +77,7 @@ document\binary\mpack\mpack_break_hit(input_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `format` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -86,7 +86,7 @@ document\binary\mpack\mpack_break_hit(input_message)
 void mpack_break_hit_format ( const char * format , ... )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `mpack_break_hit_format`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -102,7 +102,7 @@ void mpack_break_hit_format ( const char * format , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_build_array ( struct mpack_writer_t * writer )
@@ -116,13 +116,13 @@ void mpack_build_array ( struct mpack_writer_t * writer )
 
 Контейнеры Builder могут быть вложены в обычные контейнеры (известного размера) и наоборот. Вы можете вызвать mpack_build_array(), затем внутри него mpack_start_array(), затем внутри него mpack_build_array() и так далее.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_complete_array() для завершения этого array.
 см.: mpack_start_array(), если вы уже знаете размер array.
 подробности реализации см. в mpack_build_map().
 
-**Форма вызова [`mpack_build_array`](../document.lm2#L2653):**
+**Форма вызова [`mpack_build_array`](../document.lm2#L6844):**
 
 ```lm2
 document\binary\mpack\mpack_build_array(input_writer)
@@ -140,7 +140,7 @@ document\binary\mpack\mpack_build_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_build_map ( struct mpack_writer_t * writer )
@@ -161,14 +161,14 @@ void mpack_build_map ( struct mpack_writer_t * writer )
 
 Хорошая стратегия — использовать это на ранних этапах разработки, когда ваши сообщения постоянно меняются, а затем ближе к выпуску, когда format сообщений стабилизируются, заменить все вызовы сборки вызовами запуска с заранее вычисленными размерами. Или не делайте этого, если обнаружите, что сборщик мало влияет на производительность, потому что даже со сборщиками MPack работает чрезвычайно быстро.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Когда array или карта начинает создаваться, ничего не будет сброшено до завершения. Если вы создаете большое сообщение, которое не помещается в output stream, вы не получите сообщение об ошибке, пока все не будет записано.
 
 см.: mpack_complete_map(), чтобы завершить эту карту.
 см.: mpack_start_map(), если вы уже знаете размер карты.
 
-**Форма вызова [`mpack_build_map`](../document.lm2#L2659):**
+**Форма вызова [`mpack_build_map`](../document.lm2#L6850):**
 
 ```lm2
 document\binary\mpack\mpack_build_map(input_writer)
@@ -186,15 +186,15 @@ document\binary\mpack\mpack_build_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_builder_compound_pop`](../document.lm2#L6513):**
+**Форма вызова [`mpack_builder_compound_pop`](../document.lm2#L6775):**
 
 ```lm2
 document\binary\mpack\mpack_builder_compound_pop(input_writer)
@@ -214,15 +214,15 @@ document\binary\mpack\mpack_builder_compound_pop(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_builder_compound_push`](../document.lm2#L6518):**
+**Форма вызова [`mpack_builder_compound_push`](../document.lm2#L6780):**
 
 ```lm2
 document\binary\mpack\mpack_builder_compound_push(input_writer)
@@ -242,7 +242,7 @@ document\binary\mpack\mpack_builder_compound_push(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_complete_array ( struct mpack_writer_t * writer )
@@ -250,11 +250,11 @@ void mpack_complete_array ( struct mpack_writer_t * writer )
 
 Завершает строящийся array.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_build_array()
 
-**Форма вызова [`mpack_complete_array`](../document.lm2#L2665):**
+**Форма вызова [`mpack_complete_array`](../document.lm2#L6856):**
 
 ```lm2
 document\binary\mpack\mpack_complete_array(input_writer)
@@ -272,7 +272,7 @@ document\binary\mpack\mpack_complete_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `c.lmx_archives_mpack_struct_mpack_writer_t_9d0b31c931` | — |
+| `writer` | `@struct_mpack_writer_t` | — |
 
 ```c
 void mpack_complete_map ( struct mpack_writer_t * writer )
@@ -280,11 +280,11 @@ void mpack_complete_map ( struct mpack_writer_t * writer )
 
 Завершает построение карты.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_build_map()
 
-**Форма вызова [`mpack_complete_map`](../document.lm2#L2671):**
+**Форма вызова [`mpack_complete_map`](../document.lm2#L6862):**
 
 ```lm2
 document\binary\mpack\mpack_complete_map(input_writer)
@@ -302,7 +302,7 @@ document\binary\mpack\mpack_complete_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_discard ( mpack_reader_t * reader )
@@ -310,9 +310,9 @@ void mpack_discard ( mpack_reader_t * reader )
 
 Считывает и отбрасывает следующий object. Это также прочитает и отбросит все содержащиеся данные, если это составной type.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_discard`](../document.lm2#L6215):**
+**Форма вызова [`mpack_discard`](../document.lm2#L6477):**
 
 ```lm2
 document\binary\mpack\mpack_discard(input_reader)
@@ -330,7 +330,7 @@ document\binary\mpack\mpack_discard(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
@@ -340,9 +340,9 @@ MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
 
 Это будет отслеживать чтения, чтобы гарантировать, что будет прочитано правильное количество элементов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_done_array`](../document.lm2#L6221):**
+**Форма вызова [`mpack_done_array`](../document.lm2#L6483):**
 
 ```lm2
 document\binary\mpack\mpack_done_array(input_reader)
@@ -360,7 +360,7 @@ document\binary\mpack\mpack_done_array(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
@@ -372,9 +372,9 @@ mpack_done_bin(mpack_reader_t* читатель)
 
 Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_done_bin`](../document.lm2#L6227):**
+**Форма вызова [`mpack_done_bin`](../document.lm2#L6489):**
 
 ```lm2
 document\binary\mpack\mpack_done_bin(input_reader)
@@ -392,7 +392,7 @@ document\binary\mpack\mpack_done_bin(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
@@ -404,11 +404,11 @@ mpack_done_ext(mpack_reader_t* читатель)
 
 Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_done_ext`](../document.lm2#L6233):**
+**Форма вызова [`mpack_done_ext`](../document.lm2#L6495):**
 
 ```lm2
 document\binary\mpack\mpack_done_ext(input_reader)
@@ -426,7 +426,7 @@ document\binary\mpack\mpack_done_ext(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
@@ -438,9 +438,9 @@ mpack_done_map(mpack_reader_t* читатель)
 
 Это будет отслеживать чтения, чтобы гарантировать, что будет прочитано правильное количество элементов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_done_map`](../document.lm2#L6239):**
+**Форма вызова [`mpack_done_map`](../document.lm2#L6501):**
 
 ```lm2
 document\binary\mpack\mpack_done_map(input_reader)
@@ -458,7 +458,7 @@ document\binary\mpack\mpack_done_map(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
@@ -470,9 +470,9 @@ mpack_done_str(mpack_reader_t* читатель)
 
 Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_done_str`](../document.lm2#L6245):**
+**Форма вызова [`mpack_done_str`](../document.lm2#L6507):**
 
 ```lm2
 document\binary\mpack\mpack_done_str(input_reader)
@@ -490,8 +490,8 @@ document\binary\mpack\mpack_done_str(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
@@ -501,9 +501,9 @@ void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
 
 Это будет отслеживать операции чтения, чтобы гарантировать, что будет прочитано правильное количество элементов или byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_done_type`](../document.lm2#L4130):**
+**Форма вызова [`mpack_done_type`](../document.lm2#L3887):**
 
 ```lm2
 document\binary\mpack\mpack_done_type(input_reader input_type)
@@ -521,7 +521,9 @@ document\binary\mpack\mpack_done_type(input_reader input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.mpack_error_t` | — |
+| `error` | `mpack_error_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_error_to_string ( mpack_error_t error )
@@ -529,9 +531,9 @@ const char * mpack_error_to_string ( mpack_error_t error )
 
 Преобразует ошибку MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mpack_error_to_string`](../document.lm2#L2682):**
+**Форма вызова [`mpack_error_to_string`](../document.lm2#L5545):**
 
 ```lm2
 document\binary\mpack\mpack_error_to_string(input_error)
@@ -549,7 +551,9 @@ document\binary\mpack\mpack_error_to_string(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_array ( mpack_reader_t * reader )
@@ -560,11 +564,11 @@ uint32_t mpack_expect_array ( mpack_reader_t * reader )
 Далее следует количество значений, равное количеству элементов array.
 mpack_done_array() должен быть вызван после того, как все элементы будут прочитаны.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max() с безопасным максимальным размером.
 
-**Форма вызова [`mpack_expect_array`](../document.lm2#L6083):**
+**Форма вызова [`mpack_expect_array`](../document.lm2#L6411):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array(input_reader)
@@ -582,19 +586,21 @@ document\binary\mpack\mpack_expect_array(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `element_size` | `size_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `out_count` | `@c.uint32_t` | — |
-| `allow_nil` | `c.bool` | — |
+| `max_count` | `uint32_t` | — |
+| `out_count` | `@uint32_t` | — |
+| `allow_nil` | `native_bool` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_size , uint32_t max_count , uint32_t * out_count , bool allow_nil )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mpack_expect_array_alloc_impl`](../document.lm2#L4882):**
+**Форма вызова [`mpack_expect_array_alloc_impl`](../document.lm2#L4366):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
@@ -614,8 +620,8 @@ document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
@@ -628,9 +634,9 @@ mpack_done_array() должен быть вызван после того, ка�
 
 mpack_error_type, если значение не является array или его размер не соответствует заданному счетчику.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_array_match`](../document.lm2#L4170):**
+**Форма вызова [`mpack_expect_array_match`](../document.lm2#L4419):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_match(input_reader input_count)
@@ -648,8 +654,10 @@ document\binary\mpack\mpack_expect_array_match(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_array_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -664,9 +672,9 @@ mpack_done_array() должен быть вызван после того, ка�
 
 mpack_error_type, если значение не является array или его размер больше max_count.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_array_max`](../document.lm2#L4204):**
+**Форма вызова [`mpack_expect_array_max`](../document.lm2#L4453):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
@@ -684,9 +692,11 @@ document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+| `count` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_expect_array_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -700,7 +710,7 @@ mpack_error_type, если значение не равно нулю или arra
 
 **Результат:** `true`, если array прочитан успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-**Форма вызова [`mpack_expect_array_max_or_nil`](../document.lm2#L4297):**
+**Форма вызова [`mpack_expect_array_max_or_nil`](../document.lm2#L4509):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
@@ -718,8 +728,10 @@ document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_expect_array_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -735,7 +747,7 @@ mpack_error_type, если значение не равно нулю или arra
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max_or_nil() с безопасным максимальным размером.
 
-**Форма вызова [`mpack_expect_array_or_nil`](../document.lm2#L4555):**
+**Форма вызова [`mpack_expect_array_or_nil`](../document.lm2#L4183):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
@@ -753,9 +765,11 @@ document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_count` | `c.uint32_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_array_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -770,9 +784,9 @@ min_count возвращается в случае возникновения о
 
 mpack_error_type, если значение не является array или его размер не попадает в заданный диапазон.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_array_range`](../document.lm2#L4258):**
+**Форма вызова [`mpack_expect_array_range`](../document.lm2#L4534):**
 
 ```lm2
 document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
@@ -790,7 +804,9 @@ document\binary\mpack\mpack_expect_array_range(input_reader input_min_count inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_bin ( mpack_reader_t * reader )
@@ -802,9 +818,9 @@ uint32_t mpack_expect_bin ( mpack_reader_t * reader )
 
 mpack_error_type возникает, если значение не является двоичным двоичным объектом.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_bin`](../document.lm2#L6089):**
+**Форма вызова [`mpack_expect_bin`](../document.lm2#L6417):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin(input_reader)
@@ -822,9 +838,11 @@ document\binary\mpack\mpack_expect_bin(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_t * size )
@@ -832,9 +850,9 @@ char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_
 
 Считывает двоичный объект с заданным общим максимальным размером, выделяя для него storage.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`mpack_expect_bin_alloc`](../document.lm2#L4897):**
+**Форма вызова [`mpack_expect_bin_alloc`](../document.lm2#L4348):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
@@ -852,9 +870,11 @@ document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size )
@@ -864,9 +884,9 @@ size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size
 
 Для совместимости будет принято, является ли базовый type строковым или двоичным (поскольку в MessagePack 1.0 string и двоичные данные были объединены в type "raw", который стал string в 1.1).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_expect_bin_buf`](../document.lm2#L4615):**
+**Форма вызова [`mpack_expect_bin_buf`](../document.lm2#L3968):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
@@ -884,8 +904,10 @@ document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -897,9 +919,9 @@ MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t 
 
 mpack_error_type возникает, если значение не является двоичным объектом или его длина не совпадает.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_bin_max`](../document.lm2#L4235):**
+**Форма вызова [`mpack_expect_bin_max`](../document.lm2#L4484):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
@@ -917,8 +939,8 @@ document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t count )
@@ -930,9 +952,9 @@ MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t cou
 
 mpack_error_type, если значение не является двоичным объектом или его размер не соответствует.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_bin_size`](../document.lm2#L4177):**
+**Форма вызова [`mpack_expect_bin_size`](../document.lm2#L4426):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
@@ -950,9 +972,9 @@ document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
-| `size` | `c.uint32_t` | — |
+| `size` | `uint32_t` | — |
 
 ```c
 void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t size )
@@ -964,9 +986,9 @@ void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t
 
 mpack_error_type , если значение не является двоичным объектом или его размер не совпадает.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_bin_size_buf`](../document.lm2#L4578):**
+**Форма вызова [`mpack_expect_bin_size_buf`](../document.lm2#L4090):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
@@ -984,7 +1006,9 @@ document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_expect_bool ( mpack_reader_t * reader )
@@ -992,11 +1016,11 @@ bool mpack_expect_bool ( mpack_reader_t * reader )
 
 Считывает boolean значение.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 примечание: integer повышают mpack_error_type; значение должно быть строго boolean.
 
-**Форма вызова [`mpack_expect_bool`](../document.lm2#L5964):**
+**Форма вызова [`mpack_expect_bool`](../document.lm2#L6371):**
 
 ```lm2
 document\binary\mpack\mpack_expect_bool(input_reader)
@@ -1014,7 +1038,7 @@ document\binary\mpack\mpack_expect_bool(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -1027,9 +1051,9 @@ void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
 Вызывает mpack_error_too_big, если недостаточно места для string и нулевого терминатора.
 Вызывает mpack_error_type, если значение не является string или содержит null terminator.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_cstr`](../document.lm2#L4628):**
+**Форма вызова [`mpack_expect_cstr`](../document.lm2#L3981):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
@@ -1047,8 +1071,10 @@ document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -1061,9 +1087,9 @@ char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 mpack_error_too_big Если string плюс нулевой знак-терминатор превышает заданный максимальный размер.
 mpack_error_type Если значение не является string или содержит null terminator.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`mpack_expect_cstr_alloc`](../document.lm2#L4827):**
+**Форма вызова [`mpack_expect_cstr_alloc`](../document.lm2#L4296):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
@@ -1081,8 +1107,8 @@ document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char * cstr )
@@ -1092,9 +1118,9 @@ MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char
 
 Помните, что в JSON карты не упорядочены. Не используйте это для ключей карты, если на карте нет только одного ключа!
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_cstr_match`](../document.lm2#L3935):**
+**Форма вызова [`mpack_expect_cstr_match`](../document.lm2#L3495):**
 
 ```lm2
 document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
@@ -1112,7 +1138,9 @@ document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mpack_expect_double ( mpack_reader_t * reader )
@@ -1122,11 +1150,11 @@ double mpack_expect_double ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_expect_double`](../document.lm2#L6150):**
+**Форма вызова [`mpack_expect_double`](../document.lm2#L6227):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double(input_reader)
@@ -1144,9 +1172,11 @@ document\binary\mpack\mpack_expect_double(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `double` | — |
 | `max_value` | `double` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , double max_value )
@@ -1156,11 +1186,11 @@ double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , 
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_expect_double_range`](../document.lm2#L4390):**
+**Форма вызова [`mpack_expect_double_range`](../document.lm2#L3615):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
@@ -1178,7 +1208,9 @@ document\binary\mpack\mpack_expect_double_range(input_reader input_min_value inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mpack_expect_double_strict ( mpack_reader_t * reader )
@@ -1188,9 +1220,9 @@ double mpack_expect_double_strict ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не является float или double.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`mpack_expect_double_strict`](../document.lm2#L6157):**
+**Форма вызова [`mpack_expect_double_strict`](../document.lm2#L6234):**
 
 ```lm2
 document\binary\mpack\mpack_expect_double_strict(input_reader)
@@ -1208,9 +1240,11 @@ document\binary\mpack\mpack_expect_double_strict(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
+| `reader` | `@mpack_reader_t` | Читатель |
+| `strings` | `const_char_ptr_array_parameter` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_enum ( mpack_reader_t * reader , const char * strings [ ] , size_t count )
@@ -1241,7 +1275,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum(reader, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`mpack_expect_enum`](../document.lm2#L4015):**
+**Форма вызова [`mpack_expect_enum`](../document.lm2#L3547):**
 
 ```lm2
 document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
@@ -1259,9 +1293,11 @@ document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
+| `reader` | `@mpack_reader_t` | Читатель |
+| `strings` | `const_char_ptr_array_parameter` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_enum_optional ( mpack_reader_t * reader , const char * strings [ ] , size_t count )
@@ -1292,7 +1328,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum_optional(reader, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`mpack_expect_enum_optional`](../document.lm2#L4025):**
+**Форма вызова [`mpack_expect_enum_optional`](../document.lm2#L3557):**
 
 ```lm2
 document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
@@ -1310,8 +1346,10 @@ document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_ext ( mpack_reader_t * reader , int8_t * type )
@@ -1325,7 +1363,7 @@ type будет определяемым пользователем type в ди
 
 mpack_error_type ). Возникает, если значение не является большим двоичным объектом расширения. Значение type @p равно нулю, если возникает ошибка.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
 
@@ -1333,7 +1371,7 @@ mpack_error_type ). Возникает, если значение не явля�
 
 предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
 
-**Форма вызова [`mpack_expect_ext`](../document.lm2#L4475):**
+**Форма вызова [`mpack_expect_ext`](../document.lm2#L4103):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext(input_reader input_type)
@@ -1351,10 +1389,12 @@ document\binary\mpack\mpack_expect_ext(input_reader input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
 | `maxsize` | `size_t` | — |
 | `size` | `@size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_expect_ext_alloc ( mpack_reader_t * reader , int8_t * type , size_t maxsize , size_t * size )
@@ -1366,7 +1406,7 @@ mpack_error_type возникает, если значение не являет
 
 type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
 
@@ -1376,7 +1416,7 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова [`mpack_expect_ext_alloc`](../document.lm2#L4540):**
+**Форма вызова [`mpack_expect_ext_alloc`](../document.lm2#L4138):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
@@ -1394,10 +1434,12 @@ document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_ext_buf ( mpack_reader_t * reader , int8_t * type , char * buf , size_t size )
@@ -1409,7 +1451,7 @@ mpack_error_type возникает, если значение не являет
 
 type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
 
@@ -1419,7 +1461,7 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова [`mpack_expect_ext_buf`](../document.lm2#L4522):**
+**Форма вызова [`mpack_expect_ext_buf`](../document.lm2#L4120):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
@@ -1437,9 +1479,11 @@ document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_ext_max ( mpack_reader_t * reader , int8_t * type , uint32_t maxsize )
@@ -1453,7 +1497,7 @@ mpack_error_type возникает, если значение не являет
 
 type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
 
@@ -1463,7 +1507,7 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова [`mpack_expect_ext_max`](../document.lm2#L4505):**
+**Форма вызова [`mpack_expect_ext_max`](../document.lm2#L4168):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
@@ -1481,9 +1525,9 @@ document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `type` | `@c.int8_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `type` | `@int8_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * type , uint32_t count )
@@ -1497,7 +1541,7 @@ mpack_error_type возникает, если значение не являет
 
 type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
 
@@ -1507,7 +1551,7 @@ type будет определяемым пользователем type в ди
 
 см.: mpack_expect_ext()
 
-**Форма вызова [`mpack_expect_ext_size`](../document.lm2#L4490):**
+**Форма вызова [`mpack_expect_ext_size`](../document.lm2#L4153):**
 
 ```lm2
 document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
@@ -1525,7 +1569,7 @@ document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_false ( mpack_reader_t * reader )
@@ -1533,9 +1577,9 @@ void mpack_expect_false ( mpack_reader_t * reader )
 
 Считывает boolean значение, повышая `mpack_error_type`, если его значение не `false.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_false`](../document.lm2#L6251):**
+**Форма вызова [`mpack_expect_false`](../document.lm2#L6513):**
 
 ```lm2
 document\binary\mpack\mpack_expect_false(input_reader)
@@ -1553,7 +1597,9 @@ document\binary\mpack\mpack_expect_false(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float mpack_expect_float ( mpack_reader_t * reader )
@@ -1563,11 +1609,11 @@ float mpack_expect_float ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_expect_float`](../document.lm2#L6168):**
+**Форма вызова [`mpack_expect_float`](../document.lm2#L6245):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float(input_reader)
@@ -1585,9 +1631,11 @@ document\binary\mpack\mpack_expect_float(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `float` | — |
 | `max_value` | `float` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , float max_value )
@@ -1597,11 +1645,11 @@ float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , flo
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_expect_float_range`](../document.lm2#L4406):**
+**Форма вызова [`mpack_expect_float_range`](../document.lm2#L3631):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
@@ -1619,7 +1667,9 @@ document\binary\mpack\mpack_expect_float_range(input_reader input_min_value inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float mpack_expect_float_strict ( mpack_reader_t * reader )
@@ -1629,9 +1679,9 @@ float mpack_expect_float_strict ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не float.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`mpack_expect_float_strict`](../document.lm2#L6175):**
+**Форма вызова [`mpack_expect_float_strict`](../document.lm2#L6252):**
 
 ```lm2
 document\binary\mpack\mpack_expect_float_strict(input_reader)
@@ -1649,7 +1699,9 @@ document\binary\mpack\mpack_expect_float_strict(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int16_t`.
 
 ```c
 int16_t mpack_expect_i16 ( mpack_reader_t * reader )
@@ -1661,9 +1713,9 @@ int16_t mpack_expect_i16 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `int16_t`.
+**Нативный результат:** `int16_t`.
 
-**Форма вызова [`mpack_expect_i16`](../document.lm2#L5974):**
+**Форма вызова [`mpack_expect_i16`](../document.lm2#L6272):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16(input_reader)
@@ -1681,8 +1733,10 @@ document\binary\mpack\mpack_expect_i16(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int16_t` | — |
+
+**Тип результата LMX:** `int16_t`.
 
 ```c
 MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t max_value )
@@ -1694,9 +1748,9 @@ MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t ma
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `int16_t`.
+**Нативный результат:** `int16_t`.
 
-**Форма вызова [`mpack_expect_i16_max`](../document.lm2#L3783):**
+**Форма вызова [`mpack_expect_i16_max`](../document.lm2#L3657):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
@@ -1714,9 +1768,11 @@ document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int16_t` | — |
-| `max_value` | `c.int16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int16_t` | — |
+| `max_value` | `int16_t` | — |
+
+**Тип результата LMX:** `int16_t`.
 
 ```c
 int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , int16_t max_value )
@@ -1728,9 +1784,9 @@ int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , i
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `int16_t`.
+**Нативный результат:** `int16_t`.
 
-**Форма вызова [`mpack_expect_i16_range`](../document.lm2#L3798):**
+**Форма вызова [`mpack_expect_i16_range`](../document.lm2#L3672):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
@@ -1748,7 +1804,9 @@ document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t mpack_expect_i32 ( mpack_reader_t * reader )
@@ -1760,9 +1818,9 @@ int32_t mpack_expect_i32 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mpack_expect_i32`](../document.lm2#L5984):**
+**Форма вызова [`mpack_expect_i32`](../document.lm2#L6282):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32(input_reader)
@@ -1780,8 +1838,10 @@ document\binary\mpack\mpack_expect_i32(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int32_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t max_value )
@@ -1793,9 +1853,9 @@ MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t ma
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mpack_expect_i32_max`](../document.lm2#L3811):**
+**Форма вызова [`mpack_expect_i32_max`](../document.lm2#L3685):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
@@ -1813,9 +1873,11 @@ document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int32_t` | — |
-| `max_value` | `c.int32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int32_t` | — |
+| `max_value` | `int32_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , int32_t max_value )
@@ -1827,9 +1889,9 @@ int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , i
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mpack_expect_i32_range`](../document.lm2#L3826):**
+**Форма вызова [`mpack_expect_i32_range`](../document.lm2#L3700):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
@@ -1847,7 +1909,9 @@ document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mpack_expect_i64 ( mpack_reader_t * reader )
@@ -1859,9 +1923,9 @@ int64_t mpack_expect_i64 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mpack_expect_i64`](../document.lm2#L5994):**
+**Форма вызова [`mpack_expect_i64`](../document.lm2#L6292):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64(input_reader)
@@ -1879,8 +1943,10 @@ document\binary\mpack\mpack_expect_i64(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int64_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t max_value )
@@ -1892,9 +1958,9 @@ MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t ma
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mpack_expect_i64_max`](../document.lm2#L3839):**
+**Форма вызова [`mpack_expect_i64_max`](../document.lm2#L3713):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
@@ -1912,9 +1978,11 @@ document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int64_t` | — |
-| `max_value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int64_t` | — |
+| `max_value` | `int64_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , int64_t max_value )
@@ -1926,9 +1994,9 @@ int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , i
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mpack_expect_i64_range`](../document.lm2#L3865):**
+**Форма вызова [`mpack_expect_i64_range`](../document.lm2#L3739):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
@@ -1946,7 +2014,9 @@ document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 int8_t mpack_expect_i8 ( mpack_reader_t * reader )
@@ -1958,9 +2028,9 @@ int8_t mpack_expect_i8 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
-**Форма вызова [`mpack_expect_i8`](../document.lm2#L6010):**
+**Форма вызова [`mpack_expect_i8`](../document.lm2#L6308):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8(input_reader)
@@ -1978,8 +2048,10 @@ document\binary\mpack\mpack_expect_i8(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `int8_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_value )
@@ -1991,9 +2063,9 @@ MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_v
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
-**Форма вызова [`mpack_expect_i8_max`](../document.lm2#L3878):**
+**Форма вызова [`mpack_expect_i8_max`](../document.lm2#L3752):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
@@ -2011,9 +2083,11 @@ document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.int8_t` | — |
-| `max_value` | `c.int8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `int8_t` | — |
+| `max_value` | `int8_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8_t max_value )
@@ -2025,9 +2099,9 @@ int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
-**Форма вызова [`mpack_expect_i8_range`](../document.lm2#L3893):**
+**Форма вызова [`mpack_expect_i8_range`](../document.lm2#L3767):**
 
 ```lm2
 document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
@@ -2045,7 +2119,9 @@ document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
@@ -2057,9 +2133,9 @@ MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpack_expect_int`](../document.lm2#L6185):**
+**Форма вызова [`mpack_expect_int`](../document.lm2#L6262):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int(input_reader)
@@ -2077,8 +2153,8 @@ document\binary\mpack\mpack_expect_int(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `value` | `c.int64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
@@ -2088,9 +2164,9 @@ void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
 
 mpack_error_type возникает, если значение не может быть представлено как integer со знаком или если оно не совсем соответствует заданному значению.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_int_match`](../document.lm2#L3850):**
+**Форма вызова [`mpack_expect_int_match`](../document.lm2#L3724):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -2108,8 +2184,10 @@ document\binary\mpack\mpack_expect_int_match(input_reader input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `max_value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value )
@@ -2121,9 +2199,9 @@ MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value 
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpack_expect_int_max`](../document.lm2#L4419):**
+**Форма вызова [`mpack_expect_int_max`](../document.lm2#L3644):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -2141,9 +2219,11 @@ document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `min_value` | `int` | — |
 | `max_value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_value , int max_value )
@@ -2155,9 +2235,9 @@ MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_valu
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpack_expect_int_range`](../document.lm2#L4434):**
+**Форма вызова [`mpack_expect_int_range`](../document.lm2#L3782):**
 
 ```lm2
 document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -2175,10 +2255,12 @@ document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель |
-| `keys` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых строковых ключей определенной длины. |
-| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | array flag подсчета длины bool. |
+| `reader` | `@mpack_reader_t` | Читатель |
+| `keys` | `const_char_ptr_array_parameter` | array ожидаемых строковых ключей определенной длины. |
+| `found` | `native_bool_array_parameter` | array flag подсчета длины bool. |
 | `count` | `size_t` | Количество значений в ключах и найденных array |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] , bool found [ ] , size_t count )
@@ -2194,11 +2276,11 @@ size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] ,
 
 Максимальная длина ключа равна размеру buffer (ключи считываются на месте).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 см.: `docs`/expect.md
 
-**Форма вызова [`mpack_expect_key_cstr`](../document.lm2#L3999):**
+**Форма вызова [`mpack_expect_key_cstr`](../document.lm2#L3531):**
 
 ```lm2
 document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -2216,9 +2298,11 @@ document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель |
-| `found` | `c.lmx_archives_mpack_bool_efe5c426d6` | array flag подсчета длины bool. |
+| `reader` | `@mpack_reader_t` | Читатель |
+| `found` | `native_bool_array_parameter` | array flag подсчета длины bool. |
 | `count` | `size_t` | Количество значений в найденном array и на одно больше, чем максимально допустимый ключ. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t count )
@@ -2232,11 +2316,11 @@ size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t
 
 Если ключ не является неотрицательным integer или ключ имеет значение `count` или больше, возвращается `count` и ошибка не помечается. Если вам нужна ошибка для нераспознанных ключей, отметьте ошибку в случае по умолчанию в вашем коммутаторе; в противном случае вам придется вызвать mpack_discard(), чтобы удалить его содержимое.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 см.: `docs`/expect.md
 
-**Форма вызова [`mpack_expect_key_uint`](../document.lm2#L3909):**
+**Форма вызова [`mpack_expect_key_uint`](../document.lm2#L3903):**
 
 ```lm2
 document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -2254,7 +2338,9 @@ document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_map ( mpack_reader_t * reader )
@@ -2268,13 +2354,13 @@ mpack_error_type, если значение не является картой.
 
 type соединений
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max() с безопасным максимальным размером.
 
-**Форма вызова [`mpack_expect_map`](../document.lm2#L6095):**
+**Форма вызова [`mpack_expect_map`](../document.lm2#L6423):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map(input_reader)
@@ -2292,8 +2378,8 @@ document\binary\mpack\mpack_expect_map(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
@@ -2305,11 +2391,11 @@ void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
 
 mpack_error_type, если значение не является картой или его размер не соответствует заданному счетчику.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
-**Форма вызова [`mpack_expect_map_match`](../document.lm2#L4184):**
+**Форма вызова [`mpack_expect_map_match`](../document.lm2#L4433):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -2327,8 +2413,10 @@ document\binary\mpack\mpack_expect_map_match(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t max_count )
@@ -2340,13 +2428,13 @@ MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t 
 
 mpack_error_type, если значение не является картой или его размер превышает max_count.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
 Ноль возвращается в случае возникновения ошибки.
 
-**Форма вызова [`mpack_expect_map_max`](../document.lm2#L4211):**
+**Форма вызова [`mpack_expect_map_max`](../document.lm2#L4460):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -2364,9 +2452,11 @@ document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_count` | `c.uint32_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_count` | `uint32_t` | — |
+| `count` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_expect_map_max_or_nil ( mpack_reader_t * reader , uint32_t max_count , uint32_t * count )
@@ -2382,7 +2472,7 @@ mpack_error_type, если значение не равно нулю или ка
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него. Рассмотрите возможность использования mpack_expect_key_cstr() или mpack_expect_key_uint() для включения ключа; примеры см. в `docs`/expect.md.
 
-**Форма вызова [`mpack_expect_map_max_or_nil`](../document.lm2#L4307):**
+**Форма вызова [`mpack_expect_map_max_or_nil`](../document.lm2#L4519):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -2400,8 +2490,10 @@ document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `@c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `@uint32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_expect_map_or_nil ( mpack_reader_t * reader , uint32_t * count )
@@ -2419,7 +2511,7 @@ mpack_error_type, если значение не равно нулю или ка
 
 предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max_or_nil() с безопасным максимальным размером.
 
-**Форма вызова [`mpack_expect_map_or_nil`](../document.lm2#L4564):**
+**Форма вызова [`mpack_expect_map_or_nil`](../document.lm2#L4192):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -2437,9 +2529,11 @@ document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_count` | `c.uint32_t` | — |
-| `max_count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_count` | `uint32_t` | — |
+| `max_count` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count , uint32_t max_count )
@@ -2451,13 +2545,13 @@ uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count ,
 
 mpack_error_type, если значение не является картой или ее размер не попадает в заданный диапазон.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 примечание: Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в/из JSON.
 
 min_count  возвращается в случае возникновения ошибки.
 
-**Форма вызова [`mpack_expect_map_range`](../document.lm2#L4266):**
+**Форма вызова [`mpack_expect_map_range`](../document.lm2#L4542):**
 
 ```lm2
 document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -2475,7 +2569,7 @@ document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_nil ( mpack_reader_t * reader )
@@ -2485,9 +2579,9 @@ void mpack_expect_nil ( mpack_reader_t * reader )
 
 Другие основные type
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_nil`](../document.lm2#L6257):**
+**Форма вызова [`mpack_expect_nil`](../document.lm2#L6519):**
 
 ```lm2
 document\binary\mpack\mpack_expect_nil(input_reader)
@@ -2505,7 +2599,9 @@ document\binary\mpack\mpack_expect_nil(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
@@ -2515,9 +2611,9 @@ uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не double.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_expect_raw_double`](../document.lm2#L6123):**
+**Форма вызова [`mpack_expect_raw_double`](../document.lm2#L6451):**
 
 ```lm2
 document\binary\mpack\mpack_expect_raw_double(input_reader)
@@ -2535,7 +2631,9 @@ document\binary\mpack\mpack_expect_raw_double(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
@@ -2545,9 +2643,9 @@ uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
 
 mpack_error_type, если базовое значение не float.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_raw_float`](../document.lm2#L6101):**
+**Форма вызова [`mpack_expect_raw_float`](../document.lm2#L6429):**
 
 ```lm2
 document\binary\mpack\mpack_expect_raw_float(input_reader)
@@ -2565,7 +2663,9 @@ document\binary\mpack\mpack_expect_raw_float(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_str ( mpack_reader_t * reader )
@@ -2581,9 +2681,9 @@ mpack_error_type возникает, если значение не являет
 
 function Str, Bin и Ext
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_str`](../document.lm2#L6107):**
+**Форма вызова [`mpack_expect_str`](../document.lm2#L6435):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str(input_reader)
@@ -2601,9 +2701,11 @@ document\binary\mpack\mpack_expect_str(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `bufsize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -2615,9 +2717,9 @@ size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufs
 
 В string разрешены byte NUL, проверки кодировки не выполняются.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_expect_str_buf`](../document.lm2#L4593):**
+**Форма вызова [`mpack_expect_str_buf`](../document.lm2#L3946):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -2635,8 +2737,8 @@ document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `count` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t count )
@@ -2648,9 +2750,9 @@ MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t c
 
 mpack_error_type возникает, если значение не является string или если его длина не совпадает.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_str_length`](../document.lm2#L4192):**
+**Форма вызова [`mpack_expect_str_length`](../document.lm2#L4441):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -2668,8 +2770,8 @@ document\binary\mpack\mpack_expect_str_length(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -2680,9 +2782,9 @@ void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_
 
 Помните, что в JSON карты не упорядочены. Не используйте это для ключей карты, если на карте нет только одного ключа!
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_str_match`](../document.lm2#L3981):**
+**Форма вызова [`mpack_expect_str_match`](../document.lm2#L3599):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -2700,8 +2802,10 @@ document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `maxsize` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `maxsize` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t maxsize )
@@ -2714,9 +2818,9 @@ MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t 
 mpack_error_type Если значение не является string.
 mpack_error_too_big Если длина string в byte превышает заданный максимальный размер.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_str_max`](../document.lm2#L4243):**
+**Форма вызова [`mpack_expect_str_max`](../document.lm2#L4492):**
 
 ```lm2
 document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -2734,8 +2838,8 @@ document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `tag` | `c.mpack_tag_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `tag` | `mpack_tag_t` | — |
 
 ```c
 void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
@@ -2747,7 +2851,7 @@ void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
 
 mpack_error_type, если тег не соответствует
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_read_bytes()
 см.: mpack_done_array()
@@ -2756,7 +2860,7 @@ mpack_error_type, если тег не соответствует
 см.: mpack_done_bin()
 см.: mpack_done_ext()
 
-**Форма вызова [`mpack_expect_tag`](../document.lm2#L4118):**
+**Форма вызова [`mpack_expect_tag`](../document.lm2#L3875):**
 
 ```lm2
 document\binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -2774,7 +2878,9 @@ document\binary\mpack\mpack_expect_tag(input_reader input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
@@ -2782,11 +2888,11 @@ mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
 
 Считывает метку времени.
 
-**Native result:** `mpack_timestamp_t`.
+**Нативный результат:** `mpack_timestamp_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_expect_timestamp`](../document.lm2#L6063):**
+**Форма вызова [`mpack_expect_timestamp`](../document.lm2#L6361):**
 
 ```lm2
 document\binary\mpack\mpack_expect_timestamp(input_reader)
@@ -2804,7 +2910,9 @@ document\binary\mpack\mpack_expect_timestamp(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
@@ -2812,11 +2920,11 @@ int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
 
 Считывает метку времени в секундах, усекая наносекунды (если есть).
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_expect_timestamp_truncate`](../document.lm2#L6000):**
+**Форма вызова [`mpack_expect_timestamp_truncate`](../document.lm2#L6298):**
 
 ```lm2
 document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -2834,7 +2942,7 @@ document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 
 ```c
 void mpack_expect_true ( mpack_reader_t * reader )
@@ -2842,9 +2950,9 @@ void mpack_expect_true ( mpack_reader_t * reader )
 
 Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_true`](../document.lm2#L6263):**
+**Форма вызова [`mpack_expect_true`](../document.lm2#L6525):**
 
 ```lm2
 document\binary\mpack\mpack_expect_true(input_reader)
@@ -2862,7 +2970,9 @@ document\binary\mpack\mpack_expect_true(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
@@ -2874,9 +2984,9 @@ uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mpack_expect_u16`](../document.lm2#L6073):**
+**Форма вызова [`mpack_expect_u16`](../document.lm2#L6401):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16(input_reader)
@@ -2894,8 +3004,10 @@ document\binary\mpack\mpack_expect_u16(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t max_value )
@@ -2907,9 +3019,9 @@ MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t 
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mpack_expect_u16_max`](../document.lm2#L4143):**
+**Форма вызова [`mpack_expect_u16_max`](../document.lm2#L4392):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -2927,9 +3039,11 @@ document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint16_t` | — |
-| `max_value` | `c.uint16_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint16_t` | — |
+| `max_value` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value , uint16_t max_value )
@@ -2941,9 +3055,9 @@ uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value ,
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mpack_expect_u16_range`](../document.lm2#L4158):**
+**Форма вызова [`mpack_expect_u16_range`](../document.lm2#L4407):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -2961,7 +3075,9 @@ document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
@@ -2973,9 +3089,9 @@ uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_u32`](../document.lm2#L6113):**
+**Форма вызова [`mpack_expect_u32`](../document.lm2#L6441):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32(input_reader)
@@ -2993,8 +3109,10 @@ document\binary\mpack\mpack_expect_u32(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t max_value )
@@ -3006,9 +3124,9 @@ MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t 
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_u32_max`](../document.lm2#L4223):**
+**Форма вызова [`mpack_expect_u32_max`](../document.lm2#L4472):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -3026,9 +3144,11 @@ document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint32_t` | — |
-| `max_value` | `c.uint32_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint32_t` | — |
+| `max_value` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value , uint32_t max_value )
@@ -3040,9 +3160,9 @@ uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value ,
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_expect_u32_range`](../document.lm2#L4280):**
+**Форма вызова [`mpack_expect_u32_range`](../document.lm2#L4556):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -3060,7 +3180,9 @@ document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
@@ -3072,9 +3194,9 @@ uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_expect_u64`](../document.lm2#L6129):**
+**Форма вызова [`mpack_expect_u64`](../document.lm2#L6457):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64(input_reader)
@@ -3092,8 +3214,10 @@ document\binary\mpack\mpack_expect_u64(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t max_value )
@@ -3105,9 +3229,9 @@ MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t 
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_expect_u64_max`](../document.lm2#L4320):**
+**Форма вызова [`mpack_expect_u64_max`](../document.lm2#L4569):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -3125,9 +3249,11 @@ document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint64_t` | — |
-| `max_value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint64_t` | — |
+| `max_value` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value , uint64_t max_value )
@@ -3139,9 +3265,9 @@ uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value ,
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_expect_u64_range`](../document.lm2#L4346):**
+**Форма вызова [`mpack_expect_u64_range`](../document.lm2#L4595):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -3159,7 +3285,9 @@ document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpack_reader_t * reader )
@@ -3173,9 +3301,9 @@ MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpac
 
 Основные числовые function
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`mpack_expect_u8`](../document.lm2#L6139):**
+**Форма вызова [`mpack_expect_u8`](../document.lm2#L6467):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8(input_reader)
@@ -3193,8 +3321,10 @@ document\binary\mpack\mpack_expect_u8(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `c.uint8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max_value )
@@ -3206,9 +3336,9 @@ MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`mpack_expect_u8_max`](../document.lm2#L4359):**
+**Форма вызова [`mpack_expect_u8_max`](../document.lm2#L4608):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -3226,9 +3356,11 @@ document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `c.uint8_t` | — |
-| `max_value` | `c.uint8_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint8_t` | — |
+| `max_value` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , uint8_t max_value )
@@ -3240,9 +3372,9 @@ uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , ui
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`mpack_expect_u8_range`](../document.lm2#L4374):**
+**Форма вызова [`mpack_expect_u8_range`](../document.lm2#L4623):**
 
 ```lm2
 document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -3260,7 +3392,9 @@ document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
@@ -3272,9 +3406,9 @@ MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
 
 Возвращает ноль в случае возникновения ошибки.
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`mpack_expect_uint`](../document.lm2#L6205):**
+**Форма вызова [`mpack_expect_uint`](../document.lm2#L6391):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint(input_reader)
@@ -3292,8 +3426,8 @@ document\binary\mpack\mpack_expect_uint(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `value` | `c.uint64_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
@@ -3305,9 +3439,9 @@ mpack_error_type возникает, если значение не может �
 
 function сопоставления чисел
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_uint_match`](../document.lm2#L4331):**
+**Форма вызова [`mpack_expect_uint_match`](../document.lm2#L4580):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -3325,8 +3459,10 @@ document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `max_value` | `unsigned` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `max_value` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsigned int max_value )
@@ -3338,9 +3474,9 @@ MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsi
 
 Возвращает 0 в случае возникновения ошибки.
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`mpack_expect_uint_max`](../document.lm2#L4910):**
+**Форма вызова [`mpack_expect_uint_max`](../document.lm2#L4379):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -3358,9 +3494,11 @@ document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `min_value` | `unsigned` | — |
-| `max_value` | `unsigned` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `min_value` | `uint` | — |
+| `max_value` | `uint` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , unsigned int min_value , unsigned int max_value )
@@ -3372,9 +3510,9 @@ MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , un
 
 Возвращает min_value в случае возникновения ошибки.
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`mpack_expect_uint_range`](../document.lm2#L4925):**
+**Форма вызова [`mpack_expect_uint_range`](../document.lm2#L4638):**
 
 ```lm2
 document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -3392,9 +3530,11 @@ document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `bufsize` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize )
@@ -3411,9 +3551,9 @@ size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize
 . Поднимает mpack_error_too_big, если для string недостаточно места.
 Вызывает mpack_error_type, если значение не является string или не является допустимой string UTF-8 .
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_expect_utf8`](../document.lm2#L4601):**
+**Форма вызова [`mpack_expect_utf8`](../document.lm2#L3954):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -3431,7 +3571,7 @@ document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `size` | `size_t` | — |
 
@@ -3446,9 +3586,9 @@ void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size
 Вызывает mpack_error_too_big, если недостаточно места для string и нулевого терминатора.
 Вызывает mpack_error_type, если значение не является string или не является допустимой string UTF-8 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_expect_utf8_cstr`](../document.lm2#L4637):**
+**Форма вызова [`mpack_expect_utf8_cstr`](../document.lm2#L3990):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -3466,8 +3606,10 @@ document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `maxsize` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
@@ -3484,9 +3626,9 @@ char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 mpack_error_too_big Если string плюс нулевой знак-терминатор превышает заданный максимальный размер.
 mpack_error_type Если значение не является string или содержит недопустимый UTF-8  или null terminator.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4836):**
+**Форма вызова [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4305):**
 
 ```lm2
 document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -3504,7 +3646,7 @@ document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
@@ -3516,11 +3658,11 @@ MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
 
 В режиме отладки (или если MPACK_WRITE_TRACKING не 0) будет отслеживаться запись, чтобы гарантировать запись правильного количества элементов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_start_array()
 
-**Форма вызова [`mpack_finish_array`](../document.lm2#L6524):**
+**Форма вызова [`mpack_finish_array`](../document.lm2#L6786):**
 
 ```lm2
 document\binary\mpack\mpack_finish_array(input_writer)
@@ -3538,7 +3680,7 @@ document\binary\mpack\mpack_finish_array(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
@@ -3550,12 +3692,12 @@ MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
 
 Это будет отслеживать записи, чтобы гарантировать, что записано правильное количество byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_start_bin()
 см.: mpack_write_bytes()
 
-**Форма вызова [`mpack_finish_bin`](../document.lm2#L6530):**
+**Форма вызова [`mpack_finish_bin`](../document.lm2#L6792):**
 
 ```lm2
 document\binary\mpack\mpack_finish_bin(input_writer)
@@ -3573,7 +3715,7 @@ document\binary\mpack\mpack_finish_bin(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
@@ -3585,14 +3727,14 @@ MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
 
 Это будет отслеживать записи, чтобы гарантировать, что записано правильное количество byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
 см.: mpack_start_ext()
 см.: mpack_write_bytes()
 
-**Форма вызова [`mpack_finish_ext`](../document.lm2#L6536):**
+**Форма вызова [`mpack_finish_ext`](../document.lm2#L6798):**
 
 ```lm2
 document\binary\mpack\mpack_finish_ext(input_writer)
@@ -3610,7 +3752,7 @@ document\binary\mpack\mpack_finish_ext(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
@@ -3622,11 +3764,11 @@ MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
 
 В режиме отладки (или если MPACK_WRITE_TRACKING не 0) будет отслеживаться запись, чтобы гарантировать запись правильного количества элементов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_start_map()
 
-**Форма вызова [`mpack_finish_map`](../document.lm2#L6542):**
+**Форма вызова [`mpack_finish_map`](../document.lm2#L6804):**
 
 ```lm2
 document\binary\mpack\mpack_finish_map(input_writer)
@@ -3644,7 +3786,7 @@ document\binary\mpack\mpack_finish_map(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
@@ -3656,12 +3798,12 @@ MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
 
 Это будет отслеживать записи, чтобы гарантировать запись правильного количества элементов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_start_str()
 см.: mpack_write_bytes()
 
-**Форма вызова [`mpack_finish_str`](../document.lm2#L6548):**
+**Форма вызова [`mpack_finish_str`](../document.lm2#L6810):**
 
 ```lm2
 document\binary\mpack\mpack_finish_str(input_writer)
@@ -3679,8 +3821,8 @@ document\binary\mpack\mpack_finish_str(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t type )
@@ -3692,9 +3834,9 @@ MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t typ
 
 Ее можно вызвать с соответствующим type вместо соответствующей function mpack_finish_*(), если вы хотите завершить динамический type.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_finish_type`](../document.lm2#L5516):**
+**Форма вызова [`mpack_finish_type`](../document.lm2#L5241):**
 
 ```lm2
 document\binary\mpack\mpack_finish_type(input_writer input_type)
@@ -3712,15 +3854,17 @@ document\binary\mpack\mpack_finish_type(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 MPACK_INLINE double mpack_load_double ( const char * p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`mpack_load_double`](../document.lm2#L2625):**
+**Форма вызова [`mpack_load_double`](../document.lm2#L2600):**
 
 ```lm2
 document\binary\mpack\mpack_load_double(input_p)
@@ -3740,15 +3884,17 @@ document\binary\mpack\mpack_load_double(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 MPACK_INLINE float mpack_load_float ( const char * p )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`mpack_load_float`](../document.lm2#L2634):**
+**Форма вызова [`mpack_load_float`](../document.lm2#L2609):**
 
 ```lm2
 document\binary\mpack\mpack_load_float(input_p)
@@ -3768,15 +3914,17 @@ document\binary\mpack\mpack_load_float(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int16_t`.
 
 ```c
 MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
 ```
 
-**Native result:** `int16_t`.
+**Нативный результат:** `int16_t`.
 
-**Форма вызова [`mpack_load_i16`](../document.lm2#L2551):**
+**Форма вызова [`mpack_load_i16`](../document.lm2#L2618):**
 
 ```lm2
 document\binary\mpack\mpack_load_i16(input_p)
@@ -3796,15 +3944,17 @@ document\binary\mpack\mpack_load_i16(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mpack_load_i32`](../document.lm2#L2560):**
+**Форма вызова [`mpack_load_i32`](../document.lm2#L2627):**
 
 ```lm2
 document\binary\mpack\mpack_load_i32(input_p)
@@ -3824,15 +3974,17 @@ document\binary\mpack\mpack_load_i32(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
 ```
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mpack_load_i64`](../document.lm2#L2569):**
+**Форма вызова [`mpack_load_i64`](../document.lm2#L2636):**
 
 ```lm2
 document\binary\mpack\mpack_load_i64(input_p)
@@ -3852,15 +4004,17 @@ document\binary\mpack\mpack_load_i64(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
 ```
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
-**Форма вызова [`mpack_load_i8`](../document.lm2#L2578):**
+**Форма вызова [`mpack_load_i8`](../document.lm2#L2645):**
 
 ```lm2
 document\binary\mpack\mpack_load_i8(input_p)
@@ -3880,15 +4034,17 @@ document\binary\mpack\mpack_load_i8(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mpack_load_u16`](../document.lm2#L2587):**
+**Форма вызова [`mpack_load_u16`](../document.lm2#L2654):**
 
 ```lm2
 document\binary\mpack\mpack_load_u16(input_p)
@@ -3908,15 +4064,17 @@ document\binary\mpack\mpack_load_u16(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_load_u32`](../document.lm2#L2596):**
+**Форма вызова [`mpack_load_u32`](../document.lm2#L2663):**
 
 ```lm2
 document\binary\mpack\mpack_load_u32(input_p)
@@ -3936,15 +4094,17 @@ document\binary\mpack\mpack_load_u32(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_load_u64`](../document.lm2#L2605):**
+**Форма вызова [`mpack_load_u64`](../document.lm2#L2672):**
 
 ```lm2
 document\binary\mpack\mpack_load_u64(input_p)
@@ -3964,7 +4124,9 @@ document\binary\mpack\mpack_load_u64(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `p` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
@@ -3974,9 +4136,9 @@ MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
 
 Они останутся общедоступными в API, поэтому не стесняйтесь использовать их для других целей, но они недокументированы.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`mpack_load_u8`](../document.lm2#L2616):**
+**Форма вызова [`mpack_load_u8`](../document.lm2#L2683):**
 
 ```lm2
 document\binary\mpack\mpack_load_u8(input_p)
@@ -3994,9 +4156,11 @@ document\binary\mpack\mpack_load_u8(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `s1` | `const_void_ptr` | — |
+| `s2` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
@@ -4007,9 +4171,9 @@ int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
 Нижеприведенное адаптировано из викибука C:
 https://en.wikibooks.org/wiki/C_Programming/Strings
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpack_memcmp`](../document.lm2#L3284):**
+**Форма вызова [`mpack_memcmp`](../document.lm2#L2876):**
 
 ```lm2
 document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
@@ -4027,17 +4191,19 @@ document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_archives_mpack_void_MPACK_RESTRICT_c8aeac0d90` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_MPACK_RESTRICT_c90e86bc48` | — |
+| `s1` | `void_ptr_MPACK_RESTRICT` | — |
+| `s2` | `const_void_ptr_MPACK_RESTRICT` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mpack_memcpy`](../document.lm2#L3298):**
+**Форма вызова [`mpack_memcpy`](../document.lm2#L5524):**
 
 ```lm2
 document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
@@ -4058,16 +4224,18 @@ document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s1` | `@` | — |
-| `s2` | `c.lmx_archives_mpack_readonly_void_4523f5a075` | — |
+| `s2` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mpack_memmove`](../document.lm2#L3703):**
+**Форма вызова [`mpack_memmove`](../document.lm2#L3321):**
 
 ```lm2
 document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
@@ -4091,13 +4259,15 @@ document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 | `c` | `int` | — |
 | `n` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * mpack_memset ( void * s , int c , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mpack_memset`](../document.lm2#L3717):**
+**Форма вызова [`mpack_memset`](../document.lm2#L3335):**
 
 ```lm2
 document\binary\mpack\mpack_memset(input_s input_c input_n)
@@ -4117,8 +4287,10 @@ document\binary\mpack\mpack_memset(input_s input_c input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `@c.mpack_node_data_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `@mpack_node_data_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t * data )
@@ -4126,9 +4298,9 @@ MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t *
 
 внутренние function
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_node`](../document.lm2#L5181):**
+**Форма вызова [`mpack_node`](../document.lm2#L4894):**
 
 ```lm2
 document\binary\mpack\mpack_node(input_tree input_data)
@@ -4146,8 +4318,10 @@ document\binary\mpack\mpack_node(input_tree input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
@@ -4155,9 +4329,9 @@ mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
 
 Возвращает узел данного array по заданному index. Если узел не является array, возникает `mpack_error_type` и возвращается нулевой узел. Если данный index выходит за пределы, возникает `mpack_error_data` и возвращается нулевой узел.
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_node_array_at`](../document.lm2#L3601):**
+**Форма вызова [`mpack_node_array_at`](../document.lm2#L3168):**
 
 ```lm2
 document\binary\mpack\mpack_node_array_at(input_node input_index)
@@ -4175,7 +4349,9 @@ document\binary\mpack\mpack_node_array_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_array_length ( mpack_node_t node )
@@ -4183,9 +4359,9 @@ size_t mpack_node_array_length ( mpack_node_t node )
 
 Возвращает длину данного узла array. Вызывает mpack_error_type и возвращает 0, если данный узел не является array.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_node_array_length`](../document.lm2#L2952):**
+**Форма вызова [`mpack_node_array_length`](../document.lm2#L5764):**
 
 ```lm2
 document\binary\mpack\mpack_node_array_length(input_node)
@@ -4203,7 +4379,9 @@ document\binary\mpack\mpack_node_array_length(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_bin_data ( mpack_node_t node )
@@ -4215,9 +4393,9 @@ pointer действителен, пока действительны данны
 
 Если этот узел не является контейнером, возникает `mpack_error_type` и возвращается `NULL`.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mpack_node_bin_data`](../document.lm2#L2772):**
+**Форма вызова [`mpack_node_bin_data`](../document.lm2#L5576):**
 
 ```lm2
 document\binary\mpack\mpack_node_bin_data(input_node)
@@ -4235,7 +4413,9 @@ document\binary\mpack\mpack_node_bin_data(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_bin_size ( mpack_node_t node )
@@ -4247,9 +4427,9 @@ size_t mpack_node_bin_size ( mpack_node_t node )
 
 Если этот узел не является интервалом, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_node_bin_size`](../document.lm2#L2958):**
+**Форма вызова [`mpack_node_bin_size`](../document.lm2#L5770):**
 
 ```lm2
 document\binary\mpack\mpack_node_bin_size(input_node)
@@ -4267,7 +4447,9 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_bool ( mpack_node_t node )
@@ -4275,9 +4457,9 @@ bool mpack_node_bool ( mpack_node_t node )
 
 Возвращает значение bool узла. Если этот узел имеет неправильный type, возвращается false и возникает mpack_error_type.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_bool`](../document.lm2#L2694):**
+**Форма вызова [`mpack_node_bool`](../document.lm2#L5741):**
 
 ```lm2
 document\binary\mpack\mpack_node_bool(input_node)
@@ -4295,7 +4477,7 @@ document\binary\mpack\mpack_node_bool(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел string для тестирования |
+| `node` | `mpack_node_t` | Узел string для тестирования |
 
 ```c
 void mpack_node_check_utf8 ( mpack_node_t node )
@@ -4309,12 +4491,12 @@ mpack_error_type Если этот узел не является string или 
 
 Node
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_node_str()
 см.: mpack_node_strlen()
 
-**Форма вызова [`mpack_node_check_utf8`](../document.lm2#L2990):**
+**Форма вызова [`mpack_node_check_utf8`](../document.lm2#L5873):**
 
 ```lm2
 document\binary\mpack\mpack_node_check_utf8(input_node)
@@ -4332,7 +4514,7 @@ document\binary\mpack\mpack_node_check_utf8(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел string для тестирования |
+| `node` | `mpack_node_t` | Узел string для тестирования |
 
 ```c
 void mpack_node_check_utf8_cstr ( mpack_node_t node )
@@ -4348,14 +4530,14 @@ void mpack_node_check_utf8_cstr ( mpack_node_t node )
 mpack_error_type Если этот узел не является string, не содержит допустимого UTF-8,
  или содержит byte NUL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_node_str()
 см.: mpack_node_strlen()
 см.: mpack_node_copy_utf8_cstr()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова [`mpack_node_check_utf8_cstr`](../document.lm2#L2996):**
+**Форма вызова [`mpack_node_check_utf8_cstr`](../document.lm2#L5879):**
 
 ```lm2
 document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
@@ -4373,16 +4555,18 @@ document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `child` | `size_t` | — |
+
+**Тип результата LMX:** `@mpack_node_data_t`.
 
 ```c
 MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t child )
 ```
 
-**Native result:** `mpack_node_data_t *`.
+**Нативный результат:** `mpack_node_data_t *`.
 
-**Форма вызова [`mpack_node_child`](../document.lm2#L3587):**
+**Форма вызова [`mpack_node_child`](../document.lm2#L3154):**
 
 ```lm2
 document\binary\mpack\mpack_node_child(input_node input_child)
@@ -4402,7 +4586,7 @@ document\binary\mpack\mpack_node_child(input_node input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
 | `buffer` | `@char` | buffer, в который можно скопировать string узла. |
 | `size` | `size_t` | Размер данного buffer |
 
@@ -4416,9 +4600,9 @@ void mpack_node_copy_cstr ( mpack_node_t node , char * buffer , size_t size )
 
 Если произойдет какая-либо ошибка, buffer будет содержать пустую string с нулевым завершением.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_copy_cstr`](../document.lm2#L3566):**
+**Форма вызова [`mpack_node_copy_cstr`](../document.lm2#L3133):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
@@ -4436,9 +4620,11 @@ document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
 | `buffer` | `@char` | buffer, в который копируются byte узла. |
 | `bufsize` | `size_t` | Размер данного buffer |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_copy_data ( mpack_node_t node , char * buffer , size_t bufsize )
@@ -4450,7 +4636,7 @@ mpack_error_type Если этот узел не является type str, bin 
 
 **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-**Форма вызова [`mpack_node_copy_data`](../document.lm2#L3542):**
+**Форма вызова [`mpack_node_copy_data`](../document.lm2#L3109):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
@@ -4468,9 +4654,11 @@ document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
 | `buffer` | `@char` | buffer, в который копируются byte узла. |
 | `bufsize` | `size_t` | Размер данного buffer |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_copy_utf8 ( mpack_node_t node , char * buffer , size_t bufsize )
@@ -4482,7 +4670,7 @@ mpack_error_type Если этот узел не является string mpack_e
 
 **Результат:** Число byte в узле или ноль в случае возникновения ошибки.
 
-**Форма вызова [`mpack_node_copy_utf8`](../document.lm2#L3552):**
+**Форма вызова [`mpack_node_copy_utf8`](../document.lm2#L3119):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
@@ -4500,7 +4688,7 @@ document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Строковый узел, из которого копируются данные |
+| `node` | `mpack_node_t` | Строковый узел, из которого копируются данные |
 | `buffer` | `@char` | buffer, в который можно скопировать string узла. |
 | `size` | `size_t` | Размер данного buffer |
 
@@ -4514,9 +4702,9 @@ void mpack_node_copy_utf8_cstr ( mpack_node_t node , char * buffer , size_t size
 
 Если произойдет какая-либо ошибка, buffer будет содержать пустую string с нулевым завершением.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_copy_utf8_cstr`](../document.lm2#L3575):**
+**Форма вызова [`mpack_node_copy_utf8_cstr`](../document.lm2#L3142):**
 
 ```lm2
 document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
@@ -4534,8 +4722,10 @@ document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
+| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
 | `maxsize` | `size_t` | Максимальный размер для выделения, включая нулевой терминатор. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_node_cstr_alloc ( mpack_node_t node , size_t maxsize )
@@ -4549,7 +4739,7 @@ mpack_error_type Если этот узел не является string или 
 
 **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-**Форма вызова [`mpack_node_cstr_alloc`](../document.lm2#L3628):**
+**Форма вызова [`mpack_node_cstr_alloc`](../document.lm2#L3195):**
 
 ```lm2
 document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
@@ -4567,7 +4757,9 @@ document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_data ( mpack_node_t node )
@@ -4577,7 +4769,7 @@ const char * mpack_node_data ( mpack_node_t node )
 
 NULL возвращается.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 Примечание. string не завершаются нулем! Используйте одну из function cstr для получения string, завершающейся нулем.
 
@@ -4588,7 +4780,7 @@ pointer действителен, пока действительны данны
 см.: mpack_node_cstr_alloc()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова [`mpack_node_data`](../document.lm2#L2778):**
+**Форма вызова [`mpack_node_data`](../document.lm2#L5582):**
 
 ```lm2
 document\binary\mpack\mpack_node_data(input_node)
@@ -4606,8 +4798,10 @@ document\binary\mpack\mpack_node_data(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать данные |
+| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать данные |
 | `maxsize` | `size_t` | Максимальный размер для выделения |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_node_data_alloc ( mpack_node_t node , size_t maxsize )
@@ -4621,7 +4815,7 @@ mpack_error_type Если этот узел не имеет type str, bin или
 
 **Результат:** Выделенные данные или NULL в случае возникновения ошибки.
 
-**Форма вызова [`mpack_node_data_alloc`](../document.lm2#L3636):**
+**Форма вызова [`mpack_node_data_alloc`](../document.lm2#L3203):**
 
 ```lm2
 document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
@@ -4639,7 +4833,9 @@ document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_data_len ( mpack_node_t node )
@@ -4651,9 +4847,9 @@ uint32_t mpack_node_data_len ( mpack_node_t node )
 
 Если этот узел не является строкой, bin или ext, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_node_data_len`](../document.lm2#L2845):**
+**Форма вызова [`mpack_node_data_len`](../document.lm2#L5814):**
 
 ```lm2
 document\binary\mpack\mpack_node_data_len(input_node)
@@ -4671,7 +4867,9 @@ document\binary\mpack\mpack_node_data_len(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mpack_node_double ( mpack_node_t node )
@@ -4681,11 +4879,11 @@ double mpack_node_double ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_node_double`](../document.lm2#L2906):**
+**Форма вызова [`mpack_node_double`](../document.lm2#L5599):**
 
 ```lm2
 document\binary\mpack\mpack_node_double(input_node)
@@ -4703,7 +4901,9 @@ document\binary\mpack\mpack_node_double(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mpack_node_double_strict ( mpack_node_t node )
@@ -4713,9 +4913,9 @@ double mpack_node_double_strict ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не является float или double.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`mpack_node_double_strict`](../document.lm2#L2913):**
+**Форма вызова [`mpack_node_double_strict`](../document.lm2#L5606):**
 
 ```lm2
 document\binary\mpack\mpack_node_double_strict(input_node)
@@ -4733,9 +4933,11 @@ document\binary\mpack\mpack_node_double_strict(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
+| `node` | `mpack_node_t` | Узел |
+| `strings` | `const_char_ptr_array_parameter` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_enum ( mpack_node_t node , const char * strings [ ] , size_t count )
@@ -4762,7 +4964,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum(node, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`mpack_node_enum`](../document.lm2#L3427):**
+**Форма вызова [`mpack_node_enum`](../document.lm2#L2953):**
 
 ```lm2
 document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
@@ -4780,9 +4982,11 @@ document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел |
-| `strings` | `c.lmx_archives_mpack_readonly_char_f155a3e538` | array ожидаемых string длины |
+| `node` | `mpack_node_t` | Узел |
+| `strings` | `const_char_ptr_array_parameter` | array ожидаемых string длины |
 | `count` | `size_t` | Количество string |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_enum_optional ( mpack_node_t node , const char * strings [ ] , size_t count )
@@ -4809,7 +5013,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum_optional(node, fruits, COUNT);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`mpack_node_enum_optional`](../document.lm2#L3437):**
+**Форма вызова [`mpack_node_enum_optional`](../document.lm2#L2963):**
 
 ```lm2
 document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
@@ -4827,7 +5031,9 @@ document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
@@ -4835,9 +5041,9 @@ MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
 
 Возвращает состояние ошибки дерева узла.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_node_error`](../document.lm2#L2794):**
+**Форма вызова [`mpack_node_error`](../document.lm2#L5700):**
 
 ```lm2
 document\binary\mpack\mpack_node_error(input_node)
@@ -4855,7 +5061,9 @@ document\binary\mpack\mpack_node_error(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 int8_t mpack_node_exttype ( mpack_node_t node )
@@ -4865,11 +5073,11 @@ int8_t mpack_node_exttype ( mpack_node_t node )
 
 Это возвращает ноль, если дерево находится в состоянии ошибки.
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_node_exttype`](../document.lm2#L2755):**
+**Форма вызова [`mpack_node_exttype`](../document.lm2#L5683):**
 
 ```lm2
 document\binary\mpack\mpack_node_exttype(input_node)
@@ -4887,7 +5095,7 @@ document\binary\mpack\mpack_node_exttype(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_false ( mpack_node_t node )
@@ -4895,9 +5103,9 @@ void mpack_node_false ( mpack_node_t node )
 
 Проверяет, имеет ли данный узел type bool со значением false, в противном случае вызывает mpack_error_type.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_false`](../document.lm2#L3002):**
+**Форма вызова [`mpack_node_false`](../document.lm2#L5885):**
 
 ```lm2
 document\binary\mpack\mpack_node_false(input_node)
@@ -4915,8 +5123,8 @@ document\binary\mpack\mpack_node_false(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `node` | `mpack_node_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
@@ -4930,9 +5138,9 @@ void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
 
 Различные function узла
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_flag_error`](../document.lm2#L3449):**
+**Форма вызова [`mpack_node_flag_error`](../document.lm2#L3052):**
 
 ```lm2
 document\binary\mpack\mpack_node_flag_error(input_node input_error)
@@ -4950,7 +5158,9 @@ document\binary\mpack\mpack_node_flag_error(input_node input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float mpack_node_float ( mpack_node_t node )
@@ -4960,11 +5170,11 @@ float mpack_node_float ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не является integer float, double or.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
 
-**Форма вызова [`mpack_node_float`](../document.lm2#L2924):**
+**Форма вызова [`mpack_node_float`](../document.lm2#L5617):**
 
 ```lm2
 document\binary\mpack\mpack_node_float(input_node)
@@ -4982,7 +5192,9 @@ document\binary\mpack\mpack_node_float(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float mpack_node_float_strict ( mpack_node_t node )
@@ -4992,9 +5204,9 @@ float mpack_node_float_strict ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не float.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`mpack_node_float_strict`](../document.lm2#L2931):**
+**Форма вызова [`mpack_node_float_strict`](../document.lm2#L5624):**
 
 ```lm2
 document\binary\mpack\mpack_node_float_strict(input_node)
@@ -5012,7 +5224,9 @@ document\binary\mpack\mpack_node_float_strict(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int16_t`.
 
 ```c
 int16_t mpack_node_i16 ( mpack_node_t node )
@@ -5020,9 +5234,9 @@ int16_t mpack_node_i16 ( mpack_node_t node )
 
 Возвращает значение узла со знаком 16-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `int16_t`.
+**Нативный результат:** `int16_t`.
 
-**Форма вызова [`mpack_node_i16`](../document.lm2#L2717):**
+**Форма вызова [`mpack_node_i16`](../document.lm2#L5645):**
 
 ```lm2
 document\binary\mpack\mpack_node_i16(input_node)
@@ -5040,7 +5254,9 @@ document\binary\mpack\mpack_node_i16(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t mpack_node_i32 ( mpack_node_t node )
@@ -5048,9 +5264,9 @@ int32_t mpack_node_i32 ( mpack_node_t node )
 
 Возвращает значение узла со знаком 32-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mpack_node_i32`](../document.lm2#L2728):**
+**Форма вызова [`mpack_node_i32`](../document.lm2#L5656):**
 
 ```lm2
 document\binary\mpack\mpack_node_i32(input_node)
@@ -5068,7 +5284,9 @@ document\binary\mpack\mpack_node_i32(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mpack_node_i64 ( mpack_node_t node )
@@ -5076,9 +5294,9 @@ int64_t mpack_node_i64 ( mpack_node_t node )
 
 Возвращает значение узла со знаком 64-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mpack_node_i64`](../document.lm2#L2739):**
+**Форма вызова [`mpack_node_i64`](../document.lm2#L5667):**
 
 ```lm2
 document\binary\mpack\mpack_node_i64(input_node)
@@ -5096,7 +5314,9 @@ document\binary\mpack\mpack_node_i64(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 int8_t mpack_node_i8 ( mpack_node_t node )
@@ -5104,9 +5324,9 @@ int8_t mpack_node_i8 ( mpack_node_t node )
 
 Возвращает значение узла со знаком 8-bit. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
-**Форма вызова [`mpack_node_i8`](../document.lm2#L2762):**
+**Форма вызова [`mpack_node_i8`](../document.lm2#L5690):**
 
 ```lm2
 document\binary\mpack\mpack_node_i8(input_node)
@@ -5124,7 +5344,9 @@ document\binary\mpack\mpack_node_i8(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpack_node_int ( mpack_node_t node )
@@ -5136,9 +5358,9 @@ int mpack_node_int ( mpack_node_t node )
 
 mpack_error_type Если узел не является integer type или не входит в диапазон int
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mpack_node_int`](../document.lm2#L2941):**
+**Форма вызова [`mpack_node_int`](../document.lm2#L5634):**
 
 ```lm2
 document\binary\mpack\mpack_node_int(input_node)
@@ -5156,7 +5378,9 @@ document\binary\mpack\mpack_node_int(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_is_missing ( mpack_node_t node )
@@ -5166,9 +5390,9 @@ bool mpack_node_is_missing ( mpack_node_t node )
 
 Чтобы убедиться, что узел отсутствует, и в противном случае отметить ошибку, используйте mpack_node_missing().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_is_missing`](../document.lm2#L2700):**
+**Форма вызова [`mpack_node_is_missing`](../document.lm2#L5747):**
 
 ```lm2
 document\binary\mpack\mpack_node_is_missing(input_node)
@@ -5186,7 +5410,9 @@ document\binary\mpack\mpack_node_is_missing(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_is_nil ( mpack_node_t node )
@@ -5196,9 +5422,9 @@ bool mpack_node_is_nil ( mpack_node_t node )
 
 Чтобы гарантировать, что узел равен нулю, и в противном случае пометить ошибку, используйте mpack_node_nil().
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_is_nil`](../document.lm2#L2706):**
+**Форма вызова [`mpack_node_is_nil`](../document.lm2#L5753):**
 
 ```lm2
 document\binary\mpack\mpack_node_is_nil(input_node)
@@ -5216,8 +5442,10 @@ document\binary\mpack\mpack_node_is_nil(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
@@ -5229,9 +5457,9 @@ bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
 
 mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_map_contains_cstr`](../document.lm2#L3370):**
+**Форма вызова [`mpack_node_map_contains_cstr`](../document.lm2#L2937):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
@@ -5249,8 +5477,10 @@ document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
@@ -5262,9 +5492,9 @@ bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
 
 mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_map_contains_int`](../document.lm2#L3334):**
+**Форма вызова [`mpack_node_map_contains_int`](../document.lm2#L3040):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
@@ -5282,9 +5512,11 @@ document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t length )
@@ -5296,9 +5528,9 @@ bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t
 
 mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_map_contains_str`](../document.lm2#L3411):**
+**Форма вызова [`mpack_node_map_contains_str`](../document.lm2#L3004):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
@@ -5316,8 +5548,10 @@ document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
@@ -5329,9 +5563,9 @@ bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
 
 mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_node_map_contains_uint`](../document.lm2#L3500):**
+**Форма вызова [`mpack_node_map_contains_uint`](../document.lm2#L3247):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
@@ -5349,7 +5583,9 @@ document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_map_count ( mpack_node_t node )
@@ -5357,9 +5593,9 @@ size_t mpack_node_map_count ( mpack_node_t node )
 
 Возвращает количество пар ключ/значение в данном узле карты. Вызывает mpack_error_type и возвращает 0, если данный узел не является картой.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_node_map_count`](../document.lm2#L2965):**
+**Форма вызова [`mpack_node_map_count`](../document.lm2#L5777):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_count(input_node)
@@ -5377,8 +5613,10 @@ document\binary\mpack\mpack_node_map_count(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_cstr ( mpack_node_t node , const char * cstr )
@@ -5394,7 +5632,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова [`mpack_node_map_cstr`](../document.lm2#L3348):**
+**Форма вызова [`mpack_node_map_cstr`](../document.lm2#L2915):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
@@ -5412,8 +5650,10 @@ document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_cstr_optional ( mpack_node_t node , const char * cstr )
@@ -5429,7 +5669,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова [`mpack_node_map_cstr_optional`](../document.lm2#L3358):**
+**Форма вызова [`mpack_node_map_cstr_optional`](../document.lm2#L2925):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
@@ -5447,8 +5687,10 @@ document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_int ( mpack_node_t node , int64_t num )
@@ -5464,7 +5706,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова [`mpack_node_map_int`](../document.lm2#L3312):**
+**Форма вызова [`mpack_node_map_int`](../document.lm2#L3018):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_int(input_node input_num)
@@ -5482,8 +5724,10 @@ document\binary\mpack\mpack_node_map_int(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.int64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `int64_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_int_optional ( mpack_node_t node , int64_t num )
@@ -5499,7 +5743,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова [`mpack_node_map_int_optional`](../document.lm2#L3322):**
+**Форма вызова [`mpack_node_map_int_optional`](../document.lm2#L3028):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
@@ -5517,8 +5761,10 @@ document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
@@ -5530,9 +5776,9 @@ mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
 
 mpack_error_type, если узел не является картой. mpack_error_data, если данный index выходит за пределы.
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_node_map_key_at`](../document.lm2#L3608):**
+**Форма вызова [`mpack_node_map_key_at`](../document.lm2#L3175):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_key_at(input_node input_index)
@@ -5550,9 +5796,11 @@ document\binary\mpack\mpack_node_map_key_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_str ( mpack_node_t node , const char * str , size_t length )
@@ -5568,7 +5816,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова [`mpack_node_map_str`](../document.lm2#L3386):**
+**Форма вызова [`mpack_node_map_str`](../document.lm2#L2979):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
@@ -5586,9 +5834,11 @@ document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `node` | `mpack_node_t` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_str_optional ( mpack_node_t node , const char * str , size_t length )
@@ -5604,7 +5854,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова [`mpack_node_map_str_optional`](../document.lm2#L3397):**
+**Форма вызова [`mpack_node_map_str_optional`](../document.lm2#L2990):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
@@ -5622,8 +5872,10 @@ document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_len
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_uint ( mpack_node_t node , uint64_t num )
@@ -5639,7 +5891,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 **Результат:** Узел значения для данного ключа или нулевой узел в случае ошибки.
 
-**Форма вызова [`mpack_node_map_uint`](../document.lm2#L3478):**
+**Форма вызова [`mpack_node_map_uint`](../document.lm2#L3225):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_uint(input_node input_num)
@@ -5657,8 +5909,10 @@ document\binary\mpack\mpack_node_map_uint(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `num` | `c.uint64_t` | — |
+| `node` | `mpack_node_t` | — |
+| `num` | `uint64_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_uint_optional ( mpack_node_t node , uint64_t num )
@@ -5674,7 +5928,7 @@ mpack_error_type Если узел не является картой mpack_erro
 
 см.: mpack_node_is_missing()
 
-**Форма вызова [`mpack_node_map_uint_optional`](../document.lm2#L3488):**
+**Форма вызова [`mpack_node_map_uint_optional`](../document.lm2#L3235):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
@@ -5692,8 +5946,10 @@ document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `index` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
@@ -5705,9 +5961,9 @@ mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
 
 mpack_error_type, если узел не является картой. mpack_error_data, если данный index выходит за пределы.
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_node_map_value_at`](../document.lm2#L3615):**
+**Форма вызова [`mpack_node_map_value_at`](../document.lm2#L3182):**
 
 ```lm2
 document\binary\mpack\mpack_node_map_value_at(input_node input_index)
@@ -5725,7 +5981,7 @@ document\binary\mpack\mpack_node_map_value_at(input_node input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_missing ( mpack_node_t node )
@@ -5735,9 +5991,9 @@ void mpack_node_missing ( mpack_node_t node )
 
 Используйте mpack_node_is_missing(), чтобы узнать, отсутствует ли узел.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_missing`](../document.lm2#L3008):**
+**Форма вызова [`mpack_node_missing`](../document.lm2#L5891):**
 
 ```lm2
 document\binary\mpack\mpack_node_missing(input_node)
@@ -5755,7 +6011,7 @@ document\binary\mpack\mpack_node_missing(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_nil ( mpack_node_t node )
@@ -5765,9 +6021,9 @@ void mpack_node_nil ( mpack_node_t node )
 
 Используйте mpack_node_is_nil(), чтобы узнать, равен ли узел нулю.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_nil`](../document.lm2#L3014):**
+**Форма вызова [`mpack_node_nil`](../document.lm2#L5897):**
 
 ```lm2
 document\binary\mpack\mpack_node_nil(input_node)
@@ -5785,7 +6041,7 @@ document\binary\mpack\mpack_node_nil(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print ( mpack_node_t node )
@@ -5793,11 +6049,11 @@ MPACK_INLINE void mpack_node_print ( mpack_node_t node )
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_node_print_to_stdout().
 
-**Форма вызова [`mpack_node_print`](../document.lm2#L3020):**
+**Форма вызова [`mpack_node_print`](../document.lm2#L5903):**
 
 ```lm2
 document\binary\mpack\mpack_node_print(input_node)
@@ -5815,7 +6071,7 @@ document\binary\mpack\mpack_node_print(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 
@@ -5829,9 +6085,9 @@ void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buf
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_print_to_buffer`](../document.lm2#L3527):**
+**Форма вызова [`mpack_node_print_to_buffer`](../document.lm2#L3094):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
@@ -5849,8 +6105,8 @@ document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `node` | `mpack_node_t` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -5863,9 +6119,9 @@ void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t c
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_print_to_callback`](../document.lm2#L3464):**
+**Форма вызова [`mpack_node_print_to_callback`](../document.lm2#L3067):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
@@ -5883,8 +6139,8 @@ document\binary\mpack\mpack_node_print_to_callback(input_node input_callback inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
-| `file` | `@c.FILE` | — |
+| `node` | `mpack_node_t` | — |
+| `file` | `@FILE` | — |
 
 ```c
 void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
@@ -5894,9 +6150,9 @@ void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_print_to_file`](../document.lm2#L3512):**
+**Форма вызова [`mpack_node_print_to_file`](../document.lm2#L3079):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_file(input_node input_file)
@@ -5914,7 +6170,7 @@ document\binary\mpack\mpack_node_print_to_file(input_node input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
@@ -5924,9 +6180,9 @@ MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_print_to_stdout`](../document.lm2#L3026):**
+**Форма вызова [`mpack_node_print_to_stdout`](../document.lm2#L5909):**
 
 ```lm2
 document\binary\mpack\mpack_node_print_to_stdout(input_node)
@@ -5944,7 +6200,9 @@ document\binary\mpack\mpack_node_print_to_stdout(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mpack_node_raw_double ( mpack_node_t node )
@@ -5954,9 +6212,9 @@ uint64_t mpack_node_raw_double ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не является float или double.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_node_raw_double`](../document.lm2#L2877):**
+**Форма вызова [`mpack_node_raw_double`](../document.lm2#L5846):**
 
 ```lm2
 document\binary\mpack\mpack_node_raw_double(input_node)
@@ -5974,7 +6232,9 @@ document\binary\mpack\mpack_node_raw_double(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_raw_float ( mpack_node_t node )
@@ -5984,9 +6244,9 @@ uint32_t mpack_node_raw_float ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не float.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_node_raw_float`](../document.lm2#L2852):**
+**Форма вызова [`mpack_node_raw_float`](../document.lm2#L5821):**
 
 ```lm2
 document\binary\mpack\mpack_node_raw_float(input_node)
@@ -6004,7 +6264,9 @@ document\binary\mpack\mpack_node_raw_float(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_node_str ( mpack_node_t node )
@@ -6012,7 +6274,7 @@ const char * mpack_node_str ( mpack_node_t node )
 
 Возвращает pointer на данные, содержащиеся в этом узле, гарантируя, что узел является string.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 предупреждение: string не завершаются нулем! Используйте одну из function cstr для получения string, завершающейся нулем.
 
@@ -6024,7 +6286,7 @@ pointer действителен, пока действительны данны
 см.: mpack_node_cstr_alloc()
 см.: mpack_node_utf8_cstr_alloc()
 
-**Форма вызова [`mpack_node_str`](../document.lm2#L2784):**
+**Форма вызова [`mpack_node_str`](../document.lm2#L5588):**
 
 ```lm2
 document\binary\mpack\mpack_node_str(input_node)
@@ -6042,7 +6304,9 @@ document\binary\mpack\mpack_node_str(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_node_strlen ( mpack_node_t node )
@@ -6054,9 +6318,9 @@ size_t mpack_node_strlen ( mpack_node_t node )
 
 Если этот узел не является строкой, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_node_strlen`](../document.lm2#L2971):**
+**Форма вызова [`mpack_node_strlen`](../document.lm2#L5783):**
 
 ```lm2
 document\binary\mpack\mpack_node_strlen(input_node)
@@ -6074,7 +6338,9 @@ document\binary\mpack\mpack_node_strlen(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_node_tag ( mpack_node_t node )
@@ -6082,9 +6348,9 @@ mpack_tag_t mpack_node_tag ( mpack_node_t node )
 
 Возвращает тег, описывающий данный узел, или нулевой тег, если дерево находится в состоянии ошибки.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_node_tag`](../document.lm2#L2804):**
+**Форма вызова [`mpack_node_tag`](../document.lm2#L5710):**
 
 ```lm2
 document\binary\mpack\mpack_node_tag(input_node)
@@ -6102,7 +6368,9 @@ document\binary\mpack\mpack_node_tag(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_node_timestamp ( mpack_node_t node )
@@ -6114,11 +6382,11 @@ mpack_error_type, если базовое значение не является
 
 function значений узла
 
-**Native result:** `mpack_timestamp_t`.
+**Нативный результат:** `mpack_timestamp_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_node_timestamp`](../document.lm2#L2814):**
+**Форма вызова [`mpack_node_timestamp`](../document.lm2#L5720):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp(input_node)
@@ -6136,7 +6404,9 @@ document\binary\mpack\mpack_node_timestamp(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_timestamp_nanoseconds ( mpack_node_t node )
@@ -6150,7 +6420,7 @@ mpack_error_type, если базовое значение не является
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_node_timestamp_nanoseconds`](../document.lm2#L2859):**
+**Форма вызова [`mpack_node_timestamp_nanoseconds`](../document.lm2#L5828):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
@@ -6168,7 +6438,9 @@ document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
@@ -6178,11 +6450,11 @@ int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
 
 mpack_error_type, если базовое значение не является меткой времени.
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_node_timestamp_seconds`](../document.lm2#L2745):**
+**Форма вызова [`mpack_node_timestamp_seconds`](../document.lm2#L5673):**
 
 ```lm2
 document\binary\mpack\mpack_node_timestamp_seconds(input_node)
@@ -6200,7 +6472,7 @@ document\binary\mpack\mpack_node_timestamp_seconds(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
 
 ```c
 void mpack_node_true ( mpack_node_t node )
@@ -6208,9 +6480,9 @@ void mpack_node_true ( mpack_node_t node )
 
 Проверяет, имеет ли данный узел type bool со значением true, в противном случае вызывает mpack_error_type.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_node_true`](../document.lm2#L3032):**
+**Форма вызова [`mpack_node_true`](../document.lm2#L5915):**
 
 ```lm2
 document\binary\mpack\mpack_node_true(input_node)
@@ -6228,7 +6500,9 @@ document\binary\mpack\mpack_node_true(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `mpack_type_t`.
 
 ```c
 mpack_type_t mpack_node_type ( mpack_node_t node )
@@ -6236,9 +6510,9 @@ mpack_type_t mpack_node_type ( mpack_node_t node )
 
 Возвращает type узла.
 
-**Native result:** `mpack_type_t`.
+**Нативный результат:** `mpack_type_t`.
 
-**Форма вызова [`mpack_node_type`](../document.lm2#L2824):**
+**Форма вызова [`mpack_node_type`](../document.lm2#L5730):**
 
 ```lm2
 document\binary\mpack\mpack_node_type(input_node)
@@ -6256,7 +6530,9 @@ document\binary\mpack\mpack_node_type(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t mpack_node_u16 ( mpack_node_t node )
@@ -6264,9 +6540,9 @@ uint16_t mpack_node_u16 ( mpack_node_t node )
 
 Возвращает unsigned значение 16-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mpack_node_u16`](../document.lm2#L2835):**
+**Форма вызова [`mpack_node_u16`](../document.lm2#L5804):**
 
 ```lm2
 document\binary\mpack\mpack_node_u16(input_node)
@@ -6284,7 +6560,9 @@ document\binary\mpack\mpack_node_u16(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mpack_node_u32 ( mpack_node_t node )
@@ -6292,9 +6570,9 @@ uint32_t mpack_node_u32 ( mpack_node_t node )
 
 Возвращает unsigned значение 32-bit узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mpack_node_u32`](../document.lm2#L2866):**
+**Форма вызова [`mpack_node_u32`](../document.lm2#L5835):**
 
 ```lm2
 document\binary\mpack\mpack_node_u32(input_node)
@@ -6312,7 +6590,9 @@ document\binary\mpack\mpack_node_u32(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mpack_node_u64 ( mpack_node_t node )
@@ -6320,9 +6600,9 @@ uint64_t mpack_node_u64 ( mpack_node_t node )
 
 Возвращает 64-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mpack_node_u64`](../document.lm2#L2884):**
+**Форма вызова [`mpack_node_u64`](../document.lm2#L5853):**
 
 ```lm2
 document\binary\mpack\mpack_node_u64(input_node)
@@ -6340,7 +6620,9 @@ document\binary\mpack\mpack_node_u64(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 uint8_t mpack_node_u8 ( mpack_node_t node )
@@ -6348,9 +6630,9 @@ uint8_t mpack_node_u8 ( mpack_node_t node )
 
 Возвращает 8-битное unsigned значение узла. Если этот узел несовместимого type, возникает `mpack_error_type` и возвращается ноль.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`mpack_node_u8`](../document.lm2#L2895):**
+**Форма вызова [`mpack_node_u8`](../document.lm2#L5864):**
 
 ```lm2
 document\binary\mpack\mpack_node_u8(input_node)
@@ -6368,7 +6650,9 @@ document\binary\mpack\mpack_node_u8(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | — |
+| `node` | `mpack_node_t` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned int mpack_node_uint ( mpack_node_t node )
@@ -6380,9 +6664,9 @@ unsigned int mpack_node_uint ( mpack_node_t node )
 
 mpack_error_type Если узел не является integer type или не помещается в диапазон unsigned значений int
 
-**Native result:** `unsigned int`.
+**Нативный результат:** `unsigned int`.
 
-**Форма вызова [`mpack_node_uint`](../document.lm2#L2981):**
+**Форма вызова [`mpack_node_uint`](../document.lm2#L5793):**
 
 ```lm2
 document\binary\mpack\mpack_node_uint(input_node)
@@ -6400,8 +6684,10 @@ document\binary\mpack\mpack_node_uint(input_node)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `node` | `c.mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
+| `node` | `mpack_node_t` | Узел, из которого можно выделить и скопировать строковые данные. |
 | `maxsize` | `size_t` | Максимальный размер для выделения, включая нулевой терминатор. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_node_utf8_cstr_alloc ( mpack_node_t node , size_t maxsize )
@@ -6416,7 +6702,7 @@ mpack_error_type Если этот узел не является string, он �
 
 **Результат:** Выделенная string или NULL в случае возникновения ошибки.
 
-**Форма вызова [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3644):**
+**Форма вызова [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3211):**
 
 ```lm2
 document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
@@ -6434,7 +6720,9 @@ document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
@@ -6444,14 +6732,14 @@ mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
 
 В случае возникновения ошибки считыватель переходит в состояние ошибки и возвращается нулевой тег. Если считыватель уже находится в состоянии ошибки, возвращается нулевой тег.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
 см.: mpack_read_tag()
 см.: mpack_discard()
 
-**Форма вызова [`mpack_peek_tag`](../document.lm2#L6047):**
+**Форма вызова [`mpack_peek_tag`](../document.lm2#L6345):**
 
 ```lm2
 document\binary\mpack\mpack_peek_tag(input_reader)
@@ -6469,7 +6757,7 @@ document\binary\mpack\mpack_peek_tag(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -6478,11 +6766,11 @@ MPACK_INLINE void mpack_print ( const char * data , size_t len )
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_print_data_to_stdout().
 
-**Форма вызова [`mpack_print`](../document.lm2#L3187):**
+**Форма вызова [`mpack_print`](../document.lm2#L2779):**
 
 ```lm2
 document\binary\mpack\mpack_print(input_data input_len)
@@ -6500,17 +6788,17 @@ document\binary\mpack\mpack_print(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `print` | `@mpack_print_t` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
 void mpack_print_append ( mpack_print_t * print , const char * data , size_t count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_append`](../document.lm2#L3770):**
+**Форма вызова [`mpack_print_append`](../document.lm2#L3483):**
 
 ```lm2
 document\binary\mpack\mpack_print_append(input_print input_data input_count)
@@ -6530,16 +6818,16 @@ document\binary\mpack\mpack_print_append(input_print input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `print` | `@mpack_print_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char * cstr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_append_cstr`](../document.lm2#L3757):**
+**Форма вызова [`mpack_print_append_cstr`](../document.lm2#L3470):**
 
 ```lm2
 document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
@@ -6559,7 +6847,7 @@ document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `data_size` | `size_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
@@ -6574,9 +6862,9 @@ void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * 
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_data_to_buffer`](../document.lm2#L3268):**
+**Форма вызова [`mpack_print_data_to_buffer`](../document.lm2#L2860):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -6594,9 +6882,9 @@ document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `size` | `size_t` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -6609,9 +6897,9 @@ void mpack_print_data_to_callback ( const char * data , size_t size , mpack_prin
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_data_to_callback`](../document.lm2#L3237):**
+**Форма вызова [`mpack_print_data_to_callback`](../document.lm2#L2829):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -6629,9 +6917,9 @@ document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `file` | `@c.FILE` | — |
+| `file` | `@FILE` | — |
 
 ```c
 void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
@@ -6639,9 +6927,9 @@ void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
 
 Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_data_to_file`](../document.lm2#L3251):**
+**Форма вызова [`mpack_print_data_to_file`](../document.lm2#L2843):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -6659,7 +6947,7 @@ document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
 
 ```c
@@ -6668,9 +6956,9 @@ MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
 
 Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_data_to_stdout`](../document.lm2#L3194):**
+**Форма вызова [`mpack_print_data_to_stdout`](../document.lm2#L2786):**
 
 ```lm2
 document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
@@ -6689,16 +6977,16 @@ document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `context` | `@` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
 void mpack_print_file_callback ( void * context , const char * data , size_t count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_file_callback`](../document.lm2#L3689):**
+**Форма вызова [`mpack_print_file_callback`](../document.lm2#L3307):**
 
 ```lm2
 document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
@@ -6718,15 +7006,15 @@ document\binary\mpack\mpack_print_file_callback(input_context input_data input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `print` | `@c.mpack_print_t` | — |
+| `print` | `@mpack_print_t` | — |
 
 ```c
 void mpack_print_flush ( mpack_print_t * print )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_flush`](../document.lm2#L5953):**
+**Форма вызова [`mpack_print_flush`](../document.lm2#L6215):**
 
 ```lm2
 document\binary\mpack\mpack_print_flush(input_print)
@@ -6746,8 +7034,8 @@ document\binary\mpack\mpack_print_flush(input_print)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.FILE` | — |
-| `callback` | `c.mpack_print_callback_t` | — |
+| `file` | `@FILE` | — |
+| `callback` | `mpack_print_callback_t` | — |
 | `context` | `@` | — |
 
 ```c
@@ -6756,9 +7044,9 @@ void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t call
 
 Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_print_stdfile_to_callback`](../document.lm2#L3746):**
+**Форма вызова [`mpack_print_stdfile_to_callback`](../document.lm2#L3294):**
 
 ```lm2
 document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -6776,7 +7064,7 @@ document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack |
+| `reader` | `@mpack_reader_t` | Читатель MPack |
 | `p` | `@char` | buffer, в который копируются byte |
 | `count` | `size_t` | Количество byte для чтения |
 
@@ -6792,9 +7080,9 @@ Str, bin или ext должны быть открыты вызовом mpack_re
 
 Это можно вызывать несколько раз для одной строки, ячейки или расширения для чтения данных по частям. Общий объем прочитанных данных должен соответствовать размеру object.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_read_bytes`](../document.lm2#L4663):**
+**Форма вызова [`mpack_read_bytes`](../document.lm2#L4016):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -6812,8 +7100,10 @@ document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t count )
@@ -6825,9 +7115,9 @@ MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t co
 
 Возвращает NULL, если возникает какая-либо ошибка или счетчик равен нулю.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`mpack_read_bytes_alloc`](../document.lm2#L4801):**
+**Форма вызова [`mpack_read_bytes_alloc`](../document.lm2#L4270):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -6845,9 +7135,11 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
-| `null_terminated` | `c.bool` | — |
+| `null_terminated` | `native_bool` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bool null_terminated )
@@ -6855,9 +7147,9 @@ char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bo
 
 При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`mpack_read_bytes_alloc_impl`](../document.lm2#L4864):**
+**Форма вызова [`mpack_read_bytes_alloc_impl`](../document.lm2#L4333):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -6875,8 +7167,10 @@ document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -6898,11 +7192,11 @@ NULL возвращается, если считыватель находитс�
 
 mpack_error_too_big, если запрошенный размер больше размера buffer
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 см.: mpack_should_read_bytes_inplace()
 
-**Форма вызова [`mpack_read_bytes_inplace`](../document.lm2#L4763):**
+**Форма вызова [`mpack_read_bytes_inplace`](../document.lm2#L4206):**
 
 ```lm2
 document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -6920,7 +7214,7 @@ document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 | `byte_count` | `size_t` | — |
@@ -6939,7 +7233,7 @@ string должна быть открыта вызовом mpack_read_tag(), к�
 
 mpack_error_too_big, если string плюс нулевой знак-терминатор превышает заданный размер buffer. mpack_error_type, если string содержит null terminator.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Если вы знаете, что object будет string до его чтения, настоятельно рекомендуется вместо этого использовать mpack_expect_cstr().
 В качестве альтернативы вы можете использовать mpack_peek_tag() и вызвать mpack_expect_cstr(), если это string.
@@ -6948,7 +7242,7 @@ mpack_error_too_big, если string плюс нулевой знак-терми
 см.: mpack_expect_cstr()
 см.: mpack_expect_utf8_cstr()
 
-**Форма вызова [`mpack_read_cstr`](../document.lm2#L4697):**
+**Форма вызова [`mpack_read_cstr`](../document.lm2#L4050):**
 
 ```lm2
 document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -6966,7 +7260,7 @@ document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -6976,9 +7270,9 @@ MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_
 
 Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_read_native`](../document.lm2#L4672):**
+**Форма вызова [`mpack_read_native`](../document.lm2#L4025):**
 
 ```lm2
 document\binary\mpack\mpack_read_native(input_reader input_p input_count)
@@ -6996,7 +7290,7 @@ document\binary\mpack\mpack_read_native(input_reader input_p input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `count` | `size_t` | — |
 
@@ -7006,9 +7300,9 @@ void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t co
 
 Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_read_native_straddle`](../document.lm2#L4680):**
+**Форма вызова [`mpack_read_native_straddle`](../document.lm2#L4033):**
 
 ```lm2
 document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -7026,7 +7320,9 @@ document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
@@ -7038,7 +7334,7 @@ mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
 
 Если type является составным (т. е. является картой, array, string, двоичным type или type расширения), для получения содержащихся данных требуются дополнительные операции чтения, и после завершения должна быть вызвана соответствующая function Done.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
 
@@ -7049,7 +7345,7 @@ mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
 см.: mpack_done_bin()
 см.: mpack_done_ext()
 
-**Форма вызова [`mpack_read_tag`](../document.lm2#L6053):**
+**Форма вызова [`mpack_read_tag`](../document.lm2#L6351):**
 
 ```lm2
 document\binary\mpack\mpack_read_tag(input_reader)
@@ -7067,8 +7363,10 @@ document\binary\mpack\mpack_read_tag(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_timestamp_t`.
 
 ```c
 mpack_timestamp_t mpack_read_timestamp ( mpack_reader_t * reader , size_t size )
@@ -7082,11 +7380,11 @@ object ext типа ext `MPACK_EXTTYPE_TIMESTAMP` должен быть откр
 
 mpack_error_invalid, если размер не входит в число поддерживаемых размеров метки времени или если наносекунды выходят за пределы допустимого диапазона.
 
-**Native result:** `mpack_timestamp_t`.
+**Нативный результат:** `mpack_timestamp_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_read_timestamp`](../document.lm2#L4848):**
+**Форма вызова [`mpack_read_timestamp`](../document.lm2#L4317):**
 
 ```lm2
 document\binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -7104,7 +7402,7 @@ document\binary\mpack\mpack_read_timestamp(input_reader input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `p` | `@char` | — |
 | `byte_count` | `size_t` | — |
 
@@ -7126,9 +7424,9 @@ string должна быть открыта вызовом mpack_read_tag(), к�
 
 mpack_error_type, если string содержит недопустимый UTF-8..
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_read_utf8`](../document.lm2#L4650):**
+**Форма вызова [`mpack_read_utf8`](../document.lm2#L4003):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -7146,7 +7444,7 @@ document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `buf` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 | `byte_count` | `size_t` | — |
@@ -7167,7 +7465,7 @@ string должна быть открыта вызовом mpack_read_tag(), к�
 
 mpack_error_too_big, если string плюс нулевой знак-терминатор превышает заданный размер buffer. mpack_error_type, если string содержит недопустимый UTF-8  или null terminator.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 Примечание. Если вы знаете, что object будет string, прежде чем читать его, настоятельно рекомендуется вместо этого использовать mpack_expect_utf8_cstr().
 В качестве альтернативы вы можете использовать mpack_peek_tag() и вызвать mpack_expect_utf8_cstr(), если это string.
@@ -7175,7 +7473,7 @@ mpack_error_too_big, если string плюс нулевой знак-терми
 см.: mpack_peek_tag()
 см.: mpack_expect_utf8_cstr()
 
-**Форма вызова [`mpack_read_utf8_cstr`](../document.lm2#L4707):**
+**Форма вызова [`mpack_read_utf8_cstr`](../document.lm2#L4060):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -7193,8 +7491,10 @@ document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_read_utf8_inplace ( mpack_reader_t * reader , size_t count )
@@ -7219,11 +7519,11 @@ NULL возвращается, если считыватель находитс�
 mpack_error_type, если string содержит недопустимый UTF-8
 mpack_error_too_big , если запрошенный размер больше размера buffer
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 см.: mpack_should_read_bytes_inplace()
 
-**Форма вызова [`mpack_read_utf8_inplace`](../document.lm2#L4771):**
+**Форма вызова [`mpack_read_utf8_inplace`](../document.lm2#L4214):**
 
 ```lm2
 document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -7241,7 +7541,9 @@ document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
@@ -7249,13 +7551,13 @@ MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
 
 Возвращает пользовательский context для callback чтения.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 см.: mpack_reader_set_context
 см.: mpack_reader_set_fill
 см.: mpack_reader_set_skip
 
-**Форма вызова [`mpack_reader_context`](../document.lm2#L6195):**
+**Форма вызова [`mpack_reader_context`](../document.lm2#L6381):**
 
 ```lm2
 document\binary\mpack\mpack_reader_context(input_reader)
@@ -7273,7 +7575,9 @@ document\binary\mpack\mpack_reader_context(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
@@ -7283,13 +7587,13 @@ mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
 
 Это будет подтверждено в режиме отслеживания, если считыватель не находится в состоянии ошибки и имеет какие-либо незавершенные чтения. Если вы хотите отменить чтение в середине документа, вам необходимо пометить ошибку в считывателе перед его уничтожением (например, mpack_error_data).
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
 см.: mpack_read_tag()
 см.: mpack_reader_flag_error()
 см.: mpack_error_data
 
-**Форма вызова [`mpack_reader_destroy`](../document.lm2#L6021):**
+**Форма вызова [`mpack_reader_destroy`](../document.lm2#L6319):**
 
 ```lm2
 document\binary\mpack\mpack_reader_destroy(input_reader)
@@ -7307,8 +7611,10 @@ document\binary\mpack\mpack_reader_destroy(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
@@ -7316,9 +7622,9 @@ MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
 
 Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_reader_ensure`](../document.lm2#L4737):**
+**Форма вызова [`mpack_reader_ensure`](../document.lm2#L4244):**
 
 ```lm2
 document\binary\mpack\mpack_reader_ensure(input_reader input_count)
@@ -7336,16 +7642,18 @@ document\binary\mpack\mpack_reader_ensure(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_reader_ensure_straddle`](../document.lm2#L4743):**
+**Форма вызова [`mpack_reader_ensure_straddle`](../document.lm2#L4250):**
 
 ```lm2
 document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
@@ -7365,7 +7673,9 @@ document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
@@ -7375,9 +7685,9 @@ MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
 
 Если считыватель находится в состоянии ошибки, вам следует удалить все данные с момента последней проверки flag ошибки. flag ошибки не может быть сброшен.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_error`](../document.lm2#L6027):**
+**Форма вызова [`mpack_reader_error`](../document.lm2#L6325):**
 
 ```lm2
 document\binary\mpack\mpack_reader_error(input_reader)
@@ -7395,8 +7705,8 @@ document\binary\mpack\mpack_reader_error(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7408,9 +7718,9 @@ void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
 
 Если считыватель уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_flag_error`](../document.lm2#L4050):**
+**Форма вызова [`mpack_reader_flag_error`](../document.lm2#L3807):**
 
 ```lm2
 document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -7428,8 +7738,10 @@ document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7441,9 +7753,9 @@ MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader 
 
 Если задана ошибка mpack_ok или считыватель уже находится в состоянии ошибки, этот вызов игнорируется и возвращается фактическое состояние ошибки считывателя.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_flag_if_error`](../document.lm2#L4039):**
+**Форма вызова [`mpack_reader_flag_if_error`](../document.lm2#L3796):**
 
 ```lm2
 document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -7461,7 +7773,7 @@ document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
 | `buffer` | `@char` | buffer, с помощью которого можно читать данные MessagePack. |
 | `size` | `size_t` | Размер buffer. |
 | `count` | `size_t` | Количество byte, уже находящихся в buffer. |
@@ -7472,9 +7784,9 @@ void mpack_reader_init ( mpack_reader_t * reader , char * buffer , size_t size ,
 
 Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_init`](../document.lm2#L4723):**
+**Форма вызова [`mpack_reader_init`](../document.lm2#L4076):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -7492,8 +7804,8 @@ document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Данные для анализа. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `data` | `const_char_ptr` | Данные для анализа. |
 | `count` | `size_t` | Количество byte, на которые указывают данные. |
 
 ```c
@@ -7502,9 +7814,9 @@ void mpack_reader_init_data ( mpack_reader_t * reader , const char * data , size
 
 Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_init_data`](../document.lm2#L3968):**
+**Форма вызова [`mpack_reader_init_data`](../document.lm2#L3586):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -7522,8 +7834,8 @@ document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
@@ -7531,9 +7843,9 @@ void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
 
 Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_init_error`](../document.lm2#L4058):**
+**Форма вызова [`mpack_reader_init_error`](../document.lm2#L3815):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -7551,8 +7863,8 @@ document\binary\mpack\mpack_reader_init_error(input_reader input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char * filename )
@@ -7560,11 +7872,11 @@ MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char 
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_reader_init_filename().
 
-**Форма вызова [`mpack_reader_init_file`](../document.lm2#L3946):**
+**Форма вызова [`mpack_reader_init_file`](../document.lm2#L3506):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -7582,8 +7894,8 @@ document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `reader` | `@mpack_reader_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filename )
@@ -7593,9 +7905,9 @@ void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filenam
 
 Файл будет автоматически открыт и закрыт программой чтения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_init_filename`](../document.lm2#L3953):**
+**Форма вызова [`mpack_reader_init_filename`](../document.lm2#L3513):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -7613,9 +7925,9 @@ document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `stdfile` | `@c.FILE` | FILE. |
-| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `stdfile` | `@FILE` | FILE. |
+| `close_when_done` | `native_bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
 
 ```c
 void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool close_when_done )
@@ -7623,11 +7935,11 @@ void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool
 
 Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предупреждение: считыватель находится в буфере. Он будет считывать данные перед их анализом и может прочитать больше данных, чем было проанализировано. См. mpack_reader_remaining() для доступа к дополнительным данным.
 
-**Форма вызова [`mpack_reader_init_stdfile`](../document.lm2#L4462):**
+**Форма вызова [`mpack_reader_init_stdfile`](../document.lm2#L3931):**
 
 ```lm2
 document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -7645,8 +7957,10 @@ document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Устройство чтения MPack, из которого можно запросить оставшиеся данные. |
-| `data` | `c.lmx_archives_mpack_readonly_char_0568350a16` | [out] pointer на оставшиеся данные или NULL. |
+| `reader` | `@mpack_reader_t` | Устройство чтения MPack, из которого можно запросить оставшиеся данные. |
+| `data` | `const_char_ptr_ptr` | [out] pointer на оставшиеся данные или NULL. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
@@ -7662,7 +7976,7 @@ size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
 
 **Результат:** Количество byte, оставшихся в buffer.
 
-**Форма вызова [`mpack_reader_remaining`](../document.lm2#L3923):**
+**Форма вызова [`mpack_reader_remaining`](../document.lm2#L3571):**
 
 ```lm2
 document\binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -7680,7 +7994,7 @@ document\binary\mpack\mpack_reader_remaining(input_reader input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
 | `context` | `@` | Пользовательские данные для передачи в callback читателя. |
 
 ```c
@@ -7689,11 +8003,11 @@ MPACK_INLINE void mpack_reader_set_context ( mpack_reader_t * reader , void * co
 
 Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_reader_context()
 
-**Форма вызова [`mpack_reader_set_context`](../document.lm2#L4446):**
+**Форма вызова [`mpack_reader_set_context`](../document.lm2#L3915):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -7711,8 +8025,8 @@ document\binary\mpack\mpack_reader_set_context(input_reader input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `error_fn` | `c.mpack_reader_error_t` | function, вызываемая при обнаружении ошибки на считывателе. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `error_fn` | `mpack_reader_error_t` | function, вызываемая при обнаружении ошибки на считывателе. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpack_reader_error_t error_fn )
@@ -7724,11 +8038,11 @@ MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpa
 
 См. определение mpack_reader_error_t для получения дополнительной информации о том, что вы можете сделать с помощью callback при ошибке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_reader_error_t
 
-**Форма вызова [`mpack_reader_set_error_handler`](../document.lm2#L4070):**
+**Форма вызова [`mpack_reader_set_error_handler`](../document.lm2#L3827):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -7746,8 +8060,8 @@ document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `fill` | `c.mpack_reader_fill_t` | function для извлечения дополнительных данных в buffer. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `fill` | `mpack_reader_fill_t` | function для извлечения дополнительных данных в buffer. |
 
 ```c
 void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill )
@@ -7761,9 +8075,9 @@ void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill 
 
 Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для передачи в function заполнения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_set_fill`](../document.lm2#L4082):**
+**Форма вызова [`mpack_reader_set_fill`](../document.lm2#L3839):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -7781,8 +8095,8 @@ document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `skip` | `c.mpack_reader_skip_t` | function для удаления byte из исходного stream. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `skip` | `mpack_reader_skip_t` | function для удаления byte из исходного stream. |
 
 ```c
 void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip )
@@ -7796,9 +8110,9 @@ void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip 
 
 function пропуска игнорируется в сборках, оптимизированных по размеру, чтобы уменьшить размер кода. При необходимости данные будут пропущены с помощью function заполнения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_set_skip`](../document.lm2#L4094):**
+**Форма вызова [`mpack_reader_set_skip`](../document.lm2#L3851):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -7816,8 +8130,8 @@ document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | Читатель MPack. |
-| `teardown` | `c.mpack_reader_teardown_t` | function, вызываемая при уничтожении средства чтения. |
+| `reader` | `@mpack_reader_t` | Читатель MPack. |
+| `teardown` | `mpack_reader_teardown_t` | function, вызываемая при уничтожении средства чтения. |
 
 ```c
 MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_reader_teardown_t teardown )
@@ -7827,9 +8141,9 @@ MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_re
 
 Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для передачи function удаления.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_reader_set_teardown`](../document.lm2#L4106):**
+**Форма вызова [`mpack_reader_set_teardown`](../document.lm2#L3863):**
 
 ```lm2
 document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -7847,16 +8161,18 @@ document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , size_t count )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_track_bytes`](../document.lm2#L4782):**
+**Форма вызова [`mpack_reader_track_bytes`](../document.lm2#L4225):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
@@ -7876,15 +8192,17 @@ document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_track_element`](../document.lm2#L6032):**
+**Форма вызова [`mpack_reader_track_element`](../document.lm2#L6330):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_element(input_reader)
@@ -7904,15 +8222,17 @@ document\binary\mpack\mpack_reader_track_element(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * reader )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_track_peek_element`](../document.lm2#L6037):**
+**Форма вызова [`mpack_reader_track_peek_element`](../document.lm2#L6335):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_peek_element(input_reader)
@@ -7932,16 +8252,18 @@ document\binary\mpack\mpack_reader_track_peek_element(input_reader)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * reader , size_t count )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_reader_track_str_bytes_all`](../document.lm2#L4788):**
+**Форма вызова [`mpack_reader_track_str_bytes_all`](../document.lm2#L4231):**
 
 ```lm2
 document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
@@ -7965,13 +8287,15 @@ document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 | `used_size` | `size_t` | — |
 | `new_size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mpack_realloc`](../document.lm2#L3731):**
+**Форма вызова [`mpack_realloc`](../document.lm2#L3349):**
 
 ```lm2
 document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
@@ -7991,7 +8315,9 @@ document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `c.uint64_t` | — |
+| `d` | `uint64_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
@@ -8001,9 +8327,9 @@ MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
 
 Мантисса усекается, а не округляется, а субнормальные числа устанавливаются в 0, поэтому это может быть не так точно, как реальное преобразование double в float.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`mpack_shorten_raw_double_to_float`](../document.lm2#L3115):**
+**Форма вызова [`mpack_shorten_raw_double_to_float`](../document.lm2#L6917):**
 
 ```lm2
 document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
@@ -8021,8 +8347,10 @@ document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
@@ -8034,11 +8362,11 @@ MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , si
 
 Используйте это, если вы ожидаете данные произвольного размера и хотите, чтобы чтение на месте было максимально эффективным, когда это возможно, но вернетесь к обычному чтению, если данные слишком велики.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 см.: mpack_read_bytes_inplace()
 
-**Форма вызова [`mpack_should_read_bytes_inplace`](../document.lm2#L4750):**
+**Форма вызова [`mpack_should_read_bytes_inplace`](../document.lm2#L4257):**
 
 ```lm2
 document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -8056,7 +8384,7 @@ document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `@c.mpack_reader_t` | — |
+| `reader` | `@mpack_reader_t` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -8065,9 +8393,9 @@ void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
 
 Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_skip_bytes`](../document.lm2#L4813):**
+**Форма вызова [`mpack_skip_bytes`](../document.lm2#L4282):**
 
 ```lm2
 document\binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -8085,8 +8413,8 @@ document\binary\mpack\mpack_skip_bytes(input_reader input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
@@ -8098,12 +8426,12 @@ void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
 
 Если вы не знаете заранее количество записываемых элементов, вместо этого вызовите mpack_build_array().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_finish_array()
 см.: mpack_build_array() для автоматического подсчета количества элементов.
 
-**Форма вызова [`mpack_start_array`](../document.lm2#L5619):**
+**Форма вызова [`mpack_start_array`](../document.lm2#L5423):**
 
 ```lm2
 document\binary\mpack\mpack_start_array(input_writer input_count)
@@ -8121,8 +8449,8 @@ document\binary\mpack\mpack_start_array(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
@@ -8130,9 +8458,9 @@ void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
 
 Открывает двоичный объект. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_bin().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_start_bin`](../document.lm2#L5627):**
+**Форма вызова [`mpack_start_bin`](../document.lm2#L5431):**
 
 ```lm2
 document\binary\mpack\mpack_start_bin(input_writer input_count)
@@ -8150,9 +8478,9 @@ document\binary\mpack\mpack_start_bin(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `exttype` | `c.int8_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `exttype` | `int8_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count )
@@ -8162,11 +8490,11 @@ void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count
 
 type расширений [0, 127] a доступны для type, специфичных для приложения. type расширений [-128, -1] a зарезервированы для будущих расширений MessagePack.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_start_ext`](../document.lm2#L5330):**
+**Форма вызова [`mpack_start_ext`](../document.lm2#L5185):**
 
 ```lm2
 document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
@@ -8184,8 +8512,8 @@ document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
@@ -8199,12 +8527,12 @@ void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
 
 Помните, что хотя элементы карты в MessagePack упорядочены неявно, в JSON они не упорядочены. Если вам нужно, чтобы элементы считывались обратно в том порядке, в котором они записаны, рассмотрите возможность использования вместо этого array.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_finish_map()
 см.: mpack_build_map() для автоматического подсчета количества пар ключ/значение.
 
-**Форма вызова [`mpack_start_map`](../document.lm2#L5634):**
+**Форма вызова [`mpack_start_map`](../document.lm2#L5438):**
 
 ```lm2
 document\binary\mpack\mpack_start_map(input_writer input_count)
@@ -8222,8 +8550,8 @@ document\binary\mpack\mpack_start_map(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
@@ -8235,9 +8563,9 @@ void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
 
 MPack не заботится о базовой кодировке, но настоятельно рекомендуется использовать UTF-8 , особенно для совместимости с JSON.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_start_str`](../document.lm2#L5642):**
+**Форма вызова [`mpack_start_str`](../document.lm2#L5446):**
 
 ```lm2
 document\binary\mpack\mpack_start_str(input_writer input_count)
@@ -8262,9 +8590,9 @@ document\binary\mpack\mpack_start_str(input_writer input_count)
 MPACK_INLINE void mpack_store_double ( char * p , double value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_double`](../document.lm2#L5896):**
+**Форма вызова [`mpack_store_double`](../document.lm2#L3360):**
 
 ```lm2
 document\binary\mpack\mpack_store_double(input_p input_value)
@@ -8291,9 +8619,9 @@ document\binary\mpack\mpack_store_double(input_p input_value)
 MPACK_INLINE void mpack_store_float ( char * p , float value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_float`](../document.lm2#L5907):**
+**Форма вызова [`mpack_store_float`](../document.lm2#L3371):**
 
 ```lm2
 document\binary\mpack\mpack_store_float(input_p input_value)
@@ -8314,15 +8642,15 @@ document\binary\mpack\mpack_store_float(input_p input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int16_t` | — |
+| `val` | `int16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_i16`](../document.lm2#L5808):**
+**Форма вызова [`mpack_store_i16`](../document.lm2#L3382):**
 
 ```lm2
 document\binary\mpack\mpack_store_i16(input_p input_val)
@@ -8343,15 +8671,15 @@ document\binary\mpack\mpack_store_i16(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int32_t` | — |
+| `val` | `int32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_i32`](../document.lm2#L5819):**
+**Форма вызова [`mpack_store_i32`](../document.lm2#L3393):**
 
 ```lm2
 document\binary\mpack\mpack_store_i32(input_p input_val)
@@ -8372,15 +8700,15 @@ document\binary\mpack\mpack_store_i32(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int64_t` | — |
+| `val` | `int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_i64`](../document.lm2#L5830):**
+**Форма вызова [`mpack_store_i64`](../document.lm2#L3404):**
 
 ```lm2
 document\binary\mpack\mpack_store_i64(input_p input_val)
@@ -8401,15 +8729,15 @@ document\binary\mpack\mpack_store_i64(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.int8_t` | — |
+| `val` | `int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_i8`](../document.lm2#L5841):**
+**Форма вызова [`mpack_store_i8`](../document.lm2#L3415):**
 
 ```lm2
 document\binary\mpack\mpack_store_i8(input_p input_val)
@@ -8430,15 +8758,15 @@ document\binary\mpack\mpack_store_i8(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint16_t` | — |
+| `val` | `uint16_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_u16`](../document.lm2#L5852):**
+**Форма вызова [`mpack_store_u16`](../document.lm2#L3426):**
 
 ```lm2
 document\binary\mpack\mpack_store_u16(input_p input_val)
@@ -8459,15 +8787,15 @@ document\binary\mpack\mpack_store_u16(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint32_t` | — |
+| `val` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_u32`](../document.lm2#L5863):**
+**Форма вызова [`mpack_store_u32`](../document.lm2#L3437):**
 
 ```lm2
 document\binary\mpack\mpack_store_u32(input_p input_val)
@@ -8488,15 +8816,15 @@ document\binary\mpack\mpack_store_u32(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint64_t` | — |
+| `val` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_u64`](../document.lm2#L5874):**
+**Форма вызова [`mpack_store_u64`](../document.lm2#L3448):**
 
 ```lm2
 document\binary\mpack\mpack_store_u64(input_p input_val)
@@ -8517,15 +8845,15 @@ document\binary\mpack\mpack_store_u64(input_p input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@char` | — |
-| `val` | `c.uint8_t` | — |
+| `val` | `uint8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_store_u8`](../document.lm2#L5885):**
+**Форма вызова [`mpack_store_u8`](../document.lm2#L3459):**
 
 ```lm2
 document\binary\mpack\mpack_store_u8(input_p input_val)
@@ -8545,8 +8873,10 @@ document\binary\mpack\mpack_store_u8(input_p input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_str_check_no_null ( const char * str , size_t bytes )
@@ -8554,9 +8884,9 @@ bool mpack_str_check_no_null ( const char * str , size_t bytes )
 
 Возвращает true, если данная string не содержит нулевых byte.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_str_check_no_null`](../document.lm2#L3206):**
+**Форма вызова [`mpack_str_check_no_null`](../document.lm2#L2798):**
 
 ```lm2
 document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
@@ -8574,15 +8904,17 @@ document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mpack_strlen ( const char * s )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_strlen`](../document.lm2#L2643):**
+**Форма вызова [`mpack_strlen`](../document.lm2#L2692):**
 
 ```lm2
 document\binary\mpack\mpack_strlen(input_s)
@@ -8602,17 +8934,19 @@ document\binary\mpack\mpack_strlen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `c.int32_t` | — |
+| `count` | `int32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_array().
 
-**Форма вызова [`mpack_tag_array`](../document.lm2#L2490):**
+**Форма вызова [`mpack_tag_array`](../document.lm2#L2732):**
 
 ```lm2
 document\binary\mpack\mpack_tag_array(input_count)
@@ -8630,7 +8964,9 @@ document\binary\mpack\mpack_tag_array(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
@@ -8640,11 +8976,11 @@ MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_array`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 см.: mpack_type_array
 
-**Форма вызова [`mpack_tag_array_count`](../document.lm2#L6314):**
+**Форма вызова [`mpack_tag_array_count`](../document.lm2#L6576):**
 
 ```lm2
 document\binary\mpack\mpack_tag_array_count(input_tag)
@@ -8662,17 +8998,19 @@ document\binary\mpack\mpack_tag_array_count(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `c.int32_t` | — |
+| `length` | `int32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_bin().
 
-**Форма вызова [`mpack_tag_bin`](../document.lm2#L2504):**
+**Форма вызова [`mpack_tag_bin`](../document.lm2#L2746):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bin(input_length)
@@ -8690,7 +9028,9 @@ document\binary\mpack\mpack_tag_bin(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
@@ -8700,11 +9040,11 @@ MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_bin`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 см.: mpack_type_bin
 
-**Форма вызова [`mpack_tag_bin_length`](../document.lm2#L6320):**
+**Форма вызова [`mpack_tag_bin_length`](../document.lm2#L6582):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bin_length(input_tag)
@@ -8722,17 +9062,19 @@ document\binary\mpack\mpack_tag_bin_length(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.bool` | — |
+| `value` | `native_bool` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_bool().
 
-**Форма вызова [`mpack_tag_bool`](../document.lm2#L2474):**
+**Форма вызова [`mpack_tag_bool`](../document.lm2#L6163):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bool(input_value)
@@ -8750,7 +9092,9 @@ document\binary\mpack\mpack_tag_bool(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
@@ -8760,9 +9104,9 @@ MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_bool`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_tag_bool_value`](../document.lm2#L6274):**
+**Форма вызова [`mpack_tag_bool_value`](../document.lm2#L6566):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bool_value(input_tag)
@@ -8780,7 +9124,9 @@ document\binary\mpack\mpack_tag_bool_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
@@ -8790,13 +9136,13 @@ MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_str`, @ref mpack_type_bin или `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 см.: mpack_type_str
 см.: mpack_type_bin
 см.: mpack_type_ext
 
-**Форма вызова [`mpack_tag_bytes`](../document.lm2#L6326):**
+**Форма вызова [`mpack_tag_bytes`](../document.lm2#L6588):**
 
 ```lm2
 document\binary\mpack\mpack_tag_bytes(input_tag)
@@ -8814,8 +9160,10 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `c.mpack_tag_t` | — |
-| `right` | `c.mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | — |
+| `right` | `mpack_tag_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
@@ -8823,7 +9171,7 @@ int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
 
 Сравнивает два тега с произвольным фиксированным порядком. Возвращает 0, если теги равны, отрицательное integer, если левое идет раньше правого, или положительное integer в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 предупреждение: сохранение порядка в разных версиях MPack не гарантируется; не полагайтесь на него в постоянных данных.
 
@@ -8832,7 +9180,7 @@ int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
 
 См. mpack_tag_equal() для получения дополнительной информации о том, когда теги считаются равными.
 
-**Форма вызова [`mpack_tag_cmp`](../document.lm2#L3059):**
+**Форма вызова [`mpack_tag_cmp`](../document.lm2#L6009):**
 
 ```lm2
 document\binary\mpack\mpack_tag_cmp(input_left input_right)
@@ -8850,7 +9198,7 @@ document\binary\mpack\mpack_tag_cmp(input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `c.mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
 
@@ -8862,9 +9210,9 @@ void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_
 
 Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tag_debug_describe`](../document.lm2#L3658):**
+**Форма вызова [`mpack_tag_debug_describe`](../document.lm2#L3261):**
 
 ```lm2
 document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
@@ -8882,10 +9230,10 @@ document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `c.mpack_tag_t` | — |
+| `tag` | `mpack_tag_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `size_t` | — |
-| `prefix` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `prefix` | `const_char_ptr` | — |
 | `prefix_size` | `size_t` | — |
 
 ```c
@@ -8898,9 +9246,9 @@ void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buff
 
 Префикс используется для печати первых нескольких шестнадцатеричных byte type bin или ext. Передайте NULL, если не бин или доб.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tag_debug_pseudo_json`](../document.lm2#L3676):**
+**Форма вызова [`mpack_tag_debug_pseudo_json`](../document.lm2#L3279):**
 
 ```lm2
 document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
@@ -8920,15 +9268,17 @@ document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_b
 |---|---|---|
 | `value` | `double` | — |
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_double().
 
-**Форма вызова [`mpack_tag_double`](../document.lm2#L3140):**
+**Форма вызова [`mpack_tag_double`](../document.lm2#L2712):**
 
 ```lm2
 document\binary\mpack\mpack_tag_double(input_value)
@@ -8946,8 +9296,10 @@ document\binary\mpack\mpack_tag_double(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `left` | `c.mpack_tag_t` | — |
-| `right` | `c.mpack_tag_t` | — |
+| `left` | `mpack_tag_t` | — |
+| `right` | `mpack_tag_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
@@ -8959,12 +9311,12 @@ MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
 
 "extension type" object расширения считается частью значения и должен точно совпадать.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 предупреждение: числа с плавающей запятой сравниваются побитово, без использования operator языка ==. Это означает, что NaN с совпадающим представлением будут сравниваться равными.
 Такое поведение подлежит обсуждению; см. комментарии в определении mpack_tag_cmp().
 
-**Форма вызова [`mpack_tag_equal`](../document.lm2#L3046):**
+**Форма вызова [`mpack_tag_equal`](../document.lm2#L6022):**
 
 ```lm2
 document\binary\mpack\mpack_tag_equal(input_left input_right)
@@ -8982,18 +9334,20 @@ document\binary\mpack\mpack_tag_equal(input_left input_right)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `c.int8_t` | — |
-| `length` | `c.int32_t` | — |
+| `exttype` | `int8_t` | — |
+| `length` | `int32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_ext().
 
-**Форма вызова [`mpack_tag_ext`](../document.lm2#L3162):**
+**Форма вызова [`mpack_tag_ext`](../document.lm2#L2888):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext(input_exttype input_length)
@@ -9011,7 +9365,9 @@ document\binary\mpack\mpack_tag_ext(input_exttype input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `int8_t`.
 
 ```c
 MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
@@ -9021,13 +9377,13 @@ MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `int8_t`.
+**Нативный результат:** `int8_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
 см.: mpack_type_ext
 
-**Форма вызова [`mpack_tag_ext_exttype`](../document.lm2#L6294):**
+**Форма вызова [`mpack_tag_ext_exttype`](../document.lm2#L6546):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext_exttype(input_tag)
@@ -9045,7 +9401,9 @@ document\binary\mpack\mpack_tag_ext_exttype(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
@@ -9055,13 +9413,13 @@ MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
 см.: mpack_type_ext
 
-**Форма вызова [`mpack_tag_ext_length`](../document.lm2#L6332):**
+**Форма вызова [`mpack_tag_ext_length`](../document.lm2#L6594):**
 
 ```lm2
 document\binary\mpack\mpack_tag_ext_length(input_tag)
@@ -9079,15 +9437,17 @@ document\binary\mpack\mpack_tag_ext_length(input_tag)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_false().
 
-**Форма вызова [`mpack_tag_false`](../document.lm2#L5916):**
+**Форма вызова [`mpack_tag_false`](../document.lm2#L6178):**
 
 ```lm2
 document\binary\mpack\mpack_tag_false()
@@ -9107,15 +9467,17 @@ document\binary\mpack\mpack_tag_false()
 |---|---|---|
 | `value` | `float` | — |
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_float().
 
-**Форма вызова [`mpack_tag_float`](../document.lm2#L3150):**
+**Форма вызова [`mpack_tag_float`](../document.lm2#L2722):**
 
 ```lm2
 document\binary\mpack\mpack_tag_float(input_value)
@@ -9133,17 +9495,19 @@ document\binary\mpack\mpack_tag_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.int64_t` | — |
+| `value` | `int64_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_int().
 
-**Форма вызова [`mpack_tag_int`](../document.lm2#L2519):**
+**Форма вызова [`mpack_tag_int`](../document.lm2#L2761):**
 
 ```lm2
 document\binary\mpack\mpack_tag_int(input_value)
@@ -9161,7 +9525,9 @@ document\binary\mpack\mpack_tag_int(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
@@ -9171,13 +9537,13 @@ MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_int`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
 предупреждение: это не преобразует подписанные и неподписанные теги! Положительное integer может храниться в теге как `mpack_type_int` или @ref mpack_type_uint. Сначала вы должны проверить type; это можно использовать только в том случае, если type `mpack_type_int`.
 
 см.: mpack_type_int
 
-**Форма вызова [`mpack_tag_int_value`](../document.lm2#L6284):**
+**Форма вызова [`mpack_tag_int_value`](../document.lm2#L6536):**
 
 ```lm2
 document\binary\mpack\mpack_tag_int_value(input_tag)
@@ -9195,7 +9561,9 @@ document\binary\mpack\mpack_tag_int_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `c.uint32_t` | — |
+| `count` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
@@ -9203,9 +9571,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
 
 Создает тег array.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_array`](../document.lm2#L3081):**
+**Форма вызова [`mpack_tag_make_array`](../document.lm2#L6883):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_array(input_count)
@@ -9223,7 +9591,9 @@ document\binary\mpack\mpack_tag_make_array(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `c.uint32_t` | — |
+| `length` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
@@ -9231,9 +9601,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
 
 Генерирует тег bin.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_bin`](../document.lm2#L3097):**
+**Форма вызова [`mpack_tag_make_bin`](../document.lm2#L6899):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_bin(input_length)
@@ -9251,7 +9621,9 @@ document\binary\mpack\mpack_tag_make_bin(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.bool` | — |
+| `value` | `native_bool` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
@@ -9259,9 +9631,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
 
 Создает тег bool.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_bool`](../document.lm2#L2480):**
+**Форма вызова [`mpack_tag_make_bool`](../document.lm2#L6169):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_bool(input_value)
@@ -9279,8 +9651,10 @@ document\binary\mpack\mpack_tag_make_bool(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `exttype` | `c.int8_t` | — |
-| `length` | `c.uint32_t` | — |
+| `exttype` | `int8_t` | — |
+| `length` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
@@ -9288,11 +9662,11 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
 
 Создает тег ext.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_tag_make_ext`](../document.lm2#L3175):**
+**Форма вызова [`mpack_tag_make_ext`](../document.lm2#L2901):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
@@ -9310,15 +9684,17 @@ document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_false ( void )
 ```
 
 Создает тег bool со значением false.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_false`](../document.lm2#L5922):**
+**Форма вызова [`mpack_tag_make_false`](../document.lm2#L6184):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_false()
@@ -9336,7 +9712,9 @@ document\binary\mpack\mpack_tag_make_false()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.int64_t` | — |
+| `value` | `int64_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
@@ -9344,9 +9722,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
 
 Создает подписанный тег int.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_int`](../document.lm2#L2525):**
+**Форма вызова [`mpack_tag_make_int`](../document.lm2#L2767):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_int(input_value)
@@ -9364,7 +9742,9 @@ document\binary\mpack\mpack_tag_make_int(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `c.uint32_t` | — |
+| `count` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
@@ -9372,9 +9752,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
 
 Создает тег карты.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_map`](../document.lm2#L3087):**
+**Форма вызова [`mpack_tag_make_map`](../document.lm2#L6889):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_map(input_count)
@@ -9392,15 +9772,17 @@ document\binary\mpack\mpack_tag_make_map(input_count)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_nil ( void )
 ```
 
 Генерирует нулевой тег.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_nil`](../document.lm2#L5928):**
+**Форма вызова [`mpack_tag_make_nil`](../document.lm2#L6190):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_nil()
@@ -9418,7 +9800,7 @@ document\binary\mpack\mpack_tag_make_nil()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_double ( uint64_t value )
@@ -9426,7 +9808,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 Генерирует тег double из необработанного uint64_t.
 
-**Native result:** `mpack_tag_t mpack_tag_make_double ( double value ) mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t mpack_tag_make_double ( double value ) mpack_tag_t`.
 
 **Форма вызова `mpack_tag_make_raw_double`:** Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -9440,7 +9822,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_double ( double value ) MPACK_INLINE mpa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint32_t` | — |
+| `value` | `uint32_t` | — |
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack_tag_t mpack_tag_make_raw_float ( uint32_t value )
@@ -9448,7 +9830,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 
 Генерирует тег float из необработанного uint32_t.
 
-**Native result:** `mpack_tag_t mpack_tag_make_float ( float value ) mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t mpack_tag_make_float ( float value ) mpack_tag_t`.
 
 **Форма вызова `mpack_tag_make_raw_float`:** Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -9462,7 +9844,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_float ( float value ) MPACK_INLINE mpack
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `c.uint32_t` | — |
+| `length` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
@@ -9470,9 +9854,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
 
 Создает тег str.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_str`](../document.lm2#L3103):**
+**Форма вызова [`mpack_tag_make_str`](../document.lm2#L6905):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_str(input_length)
@@ -9490,15 +9874,17 @@ document\binary\mpack\mpack_tag_make_str(input_length)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_true ( void )
 ```
 
 Создает тег bool со значением true.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_true`](../document.lm2#L5934):**
+**Форма вызова [`mpack_tag_make_true`](../document.lm2#L6196):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_true()
@@ -9516,7 +9902,9 @@ document\binary\mpack\mpack_tag_make_true()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
@@ -9524,9 +9912,9 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
 
 Создает unsigned тег int.
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
-**Форма вызова [`mpack_tag_make_uint`](../document.lm2#L3125):**
+**Форма вызова [`mpack_tag_make_uint`](../document.lm2#L6927):**
 
 ```lm2
 document\binary\mpack\mpack_tag_make_uint(input_value)
@@ -9544,17 +9932,19 @@ document\binary\mpack\mpack_tag_make_uint(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `count` | `c.int32_t` | — |
+| `count` | `int32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_map().
 
-**Форма вызова [`mpack_tag_map`](../document.lm2#L2495):**
+**Форма вызова [`mpack_tag_map`](../document.lm2#L2737):**
 
 ```lm2
 document\binary\mpack\mpack_tag_map(input_count)
@@ -9572,7 +9962,9 @@ document\binary\mpack\mpack_tag_map(input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
@@ -9582,11 +9974,11 @@ MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_map`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 см.: mpack_type_map
 
-**Форма вызова [`mpack_tag_map_count`](../document.lm2#L6338):**
+**Форма вызова [`mpack_tag_map_count`](../document.lm2#L6600):**
 
 ```lm2
 document\binary\mpack\mpack_tag_map_count(input_tag)
@@ -9604,15 +9996,17 @@ document\binary\mpack\mpack_tag_map_count(input_tag)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_nil().
 
-**Форма вызова [`mpack_tag_nil`](../document.lm2#L5939):**
+**Форма вызова [`mpack_tag_nil`](../document.lm2#L6201):**
 
 ```lm2
 document\binary\mpack\mpack_tag_nil()
@@ -9630,13 +10024,13 @@ document\binary\mpack\mpack_tag_nil()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_tag_raw_double_value ( mpack_tag_t * tag )
 ```
 
-**Native result:** `double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t`.
+**Нативный результат:** `double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t`.
 
 **Форма вызова `mpack_tag_raw_double_value`:** Результат: для объявления в скобках не определена цель
 
@@ -9652,13 +10046,13 @@ MPACK_INLINE double mpack_tag_double_value ( mpack_tag_t * tag ) uint64_t mpack_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
 
 ```c
 MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_tag_raw_float_value ( mpack_tag_t * tag )
 ```
 
-**Native result:** `float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t`.
+**Нативный результат:** `float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t`.
 
 **Форма вызова `mpack_tag_raw_float_value`:** Результат: для объявления в скобках не определена цель
 
@@ -9674,17 +10068,19 @@ MPACK_INLINE float mpack_tag_float_value ( mpack_tag_t * tag ) uint32_t mpack_ta
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `length` | `c.int32_t` | — |
+| `length` | `int32_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_str().
 
-**Форма вызова [`mpack_tag_str`](../document.lm2#L2509):**
+**Форма вызова [`mpack_tag_str`](../document.lm2#L2751):**
 
 ```lm2
 document\binary\mpack\mpack_tag_str(input_length)
@@ -9702,7 +10098,9 @@ document\binary\mpack\mpack_tag_str(input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
@@ -9712,11 +10110,11 @@ MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_str`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 см.: mpack_type_str
 
-**Форма вызова [`mpack_tag_str_length`](../document.lm2#L6344):**
+**Форма вызова [`mpack_tag_str_length`](../document.lm2#L6606):**
 
 ```lm2
 document\binary\mpack\mpack_tag_str_length(input_tag)
@@ -9734,15 +10132,17 @@ document\binary\mpack\mpack_tag_str_length(input_tag)
 
 Без аргументов.
 
+**Тип результата LMX:** `mpack_tag_t`.
+
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_true().
 
-**Форма вызова [`mpack_tag_true`](../document.lm2#L5944):**
+**Форма вызова [`mpack_tag_true`](../document.lm2#L6206):**
 
 ```lm2
 document\binary\mpack\mpack_tag_true()
@@ -9760,7 +10160,9 @@ document\binary\mpack\mpack_tag_true()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `mpack_type_t`.
 
 ```c
 MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
@@ -9768,9 +10170,9 @@ MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
 
 Получает type тега.
 
-**Native result:** `mpack_type_t`.
+**Нативный результат:** `mpack_type_t`.
 
-**Форма вызова [`mpack_tag_type`](../document.lm2#L6304):**
+**Форма вызова [`mpack_tag_type`](../document.lm2#L6556):**
 
 ```lm2
 document\binary\mpack\mpack_tag_type(input_tag)
@@ -9788,17 +10190,19 @@ document\binary\mpack\mpack_tag_type(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
+| `value` | `uint64_t` | — |
+
+**Тип результата LMX:** `mpack_tag_t`.
 
 ```c
 MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
 ```
 
-**Native result:** `mpack_tag_t`.
+**Нативный результат:** `mpack_tag_t`.
 
 устарел: переименован в mpack_tag_make_uint().
 
-**Форма вызова [`mpack_tag_uint`](../document.lm2#L3130):**
+**Форма вызова [`mpack_tag_uint`](../document.lm2#L6932):**
 
 ```lm2
 document\binary\mpack\mpack_tag_uint(input_value)
@@ -9816,7 +10220,9 @@ document\binary\mpack\mpack_tag_uint(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tag` | `@c.mpack_tag_t` | — |
+| `tag` | `@mpack_tag_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
@@ -9826,13 +10232,13 @@ MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
 
 Это утверждает, что type тега — `mpack_type_uint`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
 предупреждение: это не преобразует подписанные и неподписанные теги! Положительное integer может храниться в теге как `mpack_type_int` или @ref mpack_type_uint. Сначала вы должны проверить type; это можно использовать только в том случае, если type `mpack_type_uint`.
 
 см.: mpack_type_uint
 
-**Форма вызова [`mpack_tag_uint_value`](../document.lm2#L6354):**
+**Форма вызова [`mpack_tag_uint_value`](../document.lm2#L6616):**
 
 ```lm2
 document\binary\mpack\mpack_tag_uint_value(input_tag)
@@ -9850,17 +10256,19 @@ document\binary\mpack\mpack_tag_uint_value(input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t count )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_bytes`](../document.lm2#L4968):**
+**Форма вызова [`mpack_track_bytes`](../document.lm2#L4720):**
 
 ```lm2
 document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
@@ -9880,15 +10288,17 @@ document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_check_empty`](../document.lm2#L6364):**
+**Форма вызова [`mpack_track_check_empty`](../document.lm2#L6626):**
 
 ```lm2
 document\binary\mpack\mpack_track_check_empty(input_track)
@@ -9908,16 +10318,18 @@ document\binary\mpack\mpack_track_check_empty(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `cancel` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `cancel` | `native_bool` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_destroy`](../document.lm2#L4937):**
+**Форма вызова [`mpack_track_destroy`](../document.lm2#L4689):**
 
 ```lm2
 document\binary\mpack\mpack_track_destroy(input_track input_cancel)
@@ -9937,16 +10349,18 @@ document\binary\mpack\mpack_track_destroy(input_track input_cancel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_element`](../document.lm2#L4948):**
+**Форма вызова [`mpack_track_element`](../document.lm2#L4700):**
 
 ```lm2
 document\binary\mpack\mpack_track_element(input_track input_read)
@@ -9966,15 +10380,17 @@ document\binary\mpack\mpack_track_element(input_track input_read)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_grow ( mpack_track_t * track )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_grow`](../document.lm2#L6369):**
+**Форма вызова [`mpack_track_grow`](../document.lm2#L6631):**
 
 ```lm2
 document\binary\mpack\mpack_track_grow(input_track)
@@ -9994,7 +10410,9 @@ document\binary\mpack\mpack_track_grow(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
+| `track` | `@mpack_track_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_init ( mpack_track_t * track )
@@ -10002,9 +10420,9 @@ mpack_error_t mpack_track_init ( mpack_track_t * track )
 
 кажется разумным числом. мы растем за счет удвоения, и его длина должна быть равна максимальной глубине сообщения.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_init`](../document.lm2#L6376):**
+**Форма вызова [`mpack_track_init`](../document.lm2#L6638):**
 
 ```lm2
 document\binary\mpack\mpack_track_init(input_track)
@@ -10022,16 +10440,18 @@ document\binary\mpack\mpack_track_init(input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_peek_element`](../document.lm2#L4954):**
+**Форма вызова [`mpack_track_peek_element`](../document.lm2#L4706):**
 
 ```lm2
 document\binary\mpack\mpack_track_peek_element(input_track input_read)
@@ -10051,16 +10471,18 @@ document\binary\mpack\mpack_track_peek_element(input_track input_read)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_pop`](../document.lm2#L4987):**
+**Форма вызова [`mpack_track_pop`](../document.lm2#L4650):**
 
 ```lm2
 document\binary\mpack\mpack_track_pop(input_track input_type)
@@ -10080,16 +10502,18 @@ document\binary\mpack\mpack_track_pop(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t type )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_pop_builder`](../document.lm2#L4993):**
+**Форма вызова [`mpack_track_pop_builder`](../document.lm2#L4656):**
 
 ```lm2
 document\binary\mpack\mpack_track_pop_builder(input_track input_type)
@@ -10109,17 +10533,19 @@ document\binary\mpack\mpack_track_pop_builder(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
-| `count` | `c.uint32_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+| `count` | `uint32_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uint32_t count )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_push`](../document.lm2#L5014):**
+**Форма вызова [`mpack_track_push`](../document.lm2#L4677):**
 
 ```lm2
 document\binary\mpack\mpack_track_push(input_track input_type input_count)
@@ -10139,8 +10565,10 @@ document\binary\mpack\mpack_track_push(input_track input_type input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `track` | `@mpack_track_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t type )
@@ -10148,9 +10576,9 @@ mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t ty
 
 TODO дедупликация этого
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_push_builder`](../document.lm2#L5000):**
+**Форма вызова [`mpack_track_push_builder`](../document.lm2#L4663):**
 
 ```lm2
 document\binary\mpack\mpack_track_push_builder(input_track input_type)
@@ -10168,17 +10596,19 @@ document\binary\mpack\mpack_track_push_builder(input_track input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `track` | `@c.mpack_track_t` | — |
-| `read` | `c.bool` | — |
+| `track` | `@mpack_track_t` | — |
+| `read` | `native_bool` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , size_t count )
 ```
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_track_str_bytes_all`](../document.lm2#L4975):**
+**Форма вызова [`mpack_track_str_bytes_all`](../document.lm2#L4727):**
 
 ```lm2
 document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
@@ -10198,7 +10628,9 @@ document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
@@ -10206,12 +10638,12 @@ MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
 
 Возвращает пользовательский context для callback дерева.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 см.: mpack_tree_set_context
 см.: mpack_tree_init_stream
 
-**Форма вызова [`mpack_tree_context`](../document.lm2#L6433):**
+**Форма вызова [`mpack_tree_context`](../document.lm2#L6695):**
 
 ```lm2
 document\binary\mpack\mpack_tree_context(input_tree)
@@ -10229,7 +10661,9 @@ document\binary\mpack\mpack_tree_context(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
@@ -10237,9 +10671,9 @@ mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
 
 Уничтожает дерево.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_tree_destroy`](../document.lm2#L6397):**
+**Форма вызова [`mpack_tree_destroy`](../document.lm2#L6649):**
 
 ```lm2
 document\binary\mpack\mpack_tree_destroy(input_tree)
@@ -10257,7 +10691,9 @@ document\binary\mpack\mpack_tree_destroy(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
@@ -10265,9 +10701,9 @@ MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
 
 Возвращает состояние ошибки дерева.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_tree_error`](../document.lm2#L6403):**
+**Форма вызова [`mpack_tree_error`](../document.lm2#L6655):**
 
 ```lm2
 document\binary\mpack\mpack_tree_error(input_tree)
@@ -10285,8 +10721,8 @@ document\binary\mpack\mpack_tree_error(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10298,9 +10734,9 @@ void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
 
 Если дерево уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_flag_error`](../document.lm2#L5088):**
+**Форма вызова [`mpack_tree_flag_error`](../document.lm2#L4801):**
 
 ```lm2
 document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
@@ -10318,8 +10754,8 @@ document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -10328,11 +10764,11 @@ MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , si
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_tree_init_data().
 
-**Форма вызова [`mpack_tree_init`](../document.lm2#L5028):**
+**Форма вызова [`mpack_tree_init`](../document.lm2#L4741):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
@@ -10350,8 +10786,8 @@ document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 
 ```c
@@ -10366,9 +10802,9 @@ void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t len
 
 Любые datatype string или blob ссылаются на исходные данные, поэтому данный pointer данных должен оставаться действительным до тех пор, пока дерево не будет уничтожено.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_init_data`](../document.lm2#L5036):**
+**Форма вызова [`mpack_tree_init_data`](../document.lm2#L4749):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
@@ -10386,8 +10822,8 @@ document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
@@ -10395,9 +10831,9 @@ void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
 
 Инициализирует дерево MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для другой function <tt>mpack_tree_init*()</tt> , установка которой может привести к сбою.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_init_error`](../document.lm2#L5096):**
+**Форма вызова [`mpack_tree_init_error`](../document.lm2#L4809):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_error(input_tree input_error)
@@ -10415,8 +10851,8 @@ document\binary\mpack\mpack_tree_init_error(input_tree input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево для инициализации |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Имя файла, переданное в fopen() для чтения файла. |
+| `tree` | `@mpack_tree_t` | Дерево для инициализации |
+| `filename` | `const_char_ptr` | Имя файла, переданное в fopen() для чтения файла. |
 | `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
 
 ```c
@@ -10425,11 +10861,11 @@ MPACK_INLINE void mpack_tree_init_file ( mpack_tree_t * tree , const char * file
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_tree_init_filename().
 
-**Форма вызова [`mpack_tree_init_file`](../document.lm2#L5049):**
+**Форма вызова [`mpack_tree_init_file`](../document.lm2#L4762):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
@@ -10447,8 +10883,8 @@ document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево для инициализации |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | Имя файла, переданное в fopen() для чтения файла. |
+| `tree` | `@mpack_tree_t` | Дерево для инициализации |
+| `filename` | `const_char_ptr` | Имя файла, переданное в fopen() для чтения файла. |
 | `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
 
 ```c
@@ -10459,9 +10895,9 @@ void mpack_tree_init_filename ( mpack_tree_t * tree , const char * filename , si
 
 Файл открывается, полностью загружается в memory и закрывается до возврата этого вызова.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_init_filename`](../document.lm2#L5058):**
+**Форма вызова [`mpack_tree_init_filename`](../document.lm2#L4771):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
@@ -10479,10 +10915,10 @@ document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `tree` | `@mpack_tree_t` | — |
+| `data` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
-| `node_pool` | `@c.mpack_node_data_t` | — |
+| `node_pool` | `@mpack_node_data_t` | — |
 | `node_pool_count` | `size_t` | — |
 
 ```c
@@ -10497,9 +10933,9 @@ void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t len
 
 Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_init_pool`](../document.lm2#L5076):**
+**Форма вызова [`mpack_tree_init_pool`](../document.lm2#L4789):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
@@ -10517,10 +10953,10 @@ document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево для инициализации. |
-| `stdfile` | `@c.FILE` | FILE. |
+| `tree` | `@mpack_tree_t` | Дерево для инициализации. |
+| `stdfile` | `@FILE` | FILE. |
 | `max_bytes` | `size_t` | Максимальный размер загружаемого файла или 0 для неограниченного размера. |
-| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
+| `close_when_done` | `native_bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет закрыт после завершения чтения. |
 
 ```c
 void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max_bytes , bool close_when_done )
@@ -10532,11 +10968,11 @@ void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max
 
 FILE полностью загружается в memory (и закрывается, если требуется) до возврата этого вызова.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 предупреждение: дерево прочитает все данные в FILE перед их анализом. Если это используется на стандартном вводе, parser будет блокироваться до тех пор, пока не закроется, даже если в него было записано полное сообщение!
 
-**Форма вызова [`mpack_tree_init_stdfile`](../document.lm2#L5168):**
+**Форма вызова [`mpack_tree_init_stdfile`](../document.lm2#L4881):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
@@ -10554,8 +10990,8 @@ document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | parser дерева |
-| `read_fn` | `c.mpack_tree_read_t` | function чтения |
+| `tree` | `@mpack_tree_t` | parser дерева |
+| `read_fn` | `mpack_tree_read_t` | function чтения |
 | `context` | `@` | context для function чтения |
 | `max_message_size` | `size_t` | Максимальный размер сообщения в byte |
 | `max_message_nodes` | `size_t` | Максимальное количество узлов в сообщении. См. |
@@ -10574,12 +11010,12 @@ stream будет использовать расширяемый внутрен
 
 mpack_node_data_t  для размера узлов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_tree_read_t
 см.: mpack_reader_context()
 
-**Форма вызова [`mpack_tree_init_stream`](../document.lm2#L5126):**
+**Форма вызова [`mpack_tree_init_stream`](../document.lm2#L4839):**
 
 ```lm2
 document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
@@ -10597,15 +11033,17 @@ document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_cont
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
 ```
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_tree_missing_node`](../document.lm2#L6412):**
+**Форма вызова [`mpack_tree_missing_node`](../document.lm2#L6664):**
 
 ```lm2
 document\binary\mpack\mpack_tree_missing_node(input_tree)
@@ -10625,15 +11063,17 @@ document\binary\mpack\mpack_tree_missing_node(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
 ```
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
-**Форма вызова [`mpack_tree_nil_node`](../document.lm2#L6417):**
+**Форма вызова [`mpack_tree_nil_node`](../document.lm2#L6669):**
 
 ```lm2
 document\binary\mpack\mpack_tree_nil_node(input_tree)
@@ -10653,7 +11093,7 @@ document\binary\mpack\mpack_tree_nil_node(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
 
 ```c
 void mpack_tree_parse ( mpack_tree_t * tree )
@@ -10670,9 +11110,9 @@ void mpack_tree_parse ( mpack_tree_t * tree )
 
 Невозможно восстановить дерево в состоянии ошибки. Его необходимо уничтожить.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_parse`](../document.lm2#L6452):**
+**Форма вызова [`mpack_tree_parse`](../document.lm2#L6714):**
 
 ```lm2
 document\binary\mpack\mpack_tree_parse(input_tree)
@@ -10690,7 +11130,9 @@ document\binary\mpack\mpack_tree_parse(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `mpack_node_t`.
 
 ```c
 mpack_node_t mpack_tree_root ( mpack_tree_t * tree )
@@ -10702,11 +11144,11 @@ mpack_tree_parse() никогда не вызывался, дерево подт
 
 Древовидные function
 
-**Native result:** `mpack_node_t`.
+**Нативный результат:** `mpack_node_t`.
 
 предупреждение: перед вызовом этого метода необходимо вызвать mpack_tree_parse(). Если
 
-**Форма вызова [`mpack_tree_root`](../document.lm2#L6423):**
+**Форма вызова [`mpack_tree_root`](../document.lm2#L6675):**
 
 ```lm2
 document\binary\mpack\mpack_tree_root(input_tree)
@@ -10724,7 +11166,7 @@ document\binary\mpack\mpack_tree_root(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
+| `tree` | `@mpack_tree_t` | Дерево MPack. |
 | `context` | `@` | Пользовательские данные для передачи в callback дерева. |
 
 ```c
@@ -10733,11 +11175,11 @@ MPACK_INLINE void mpack_tree_set_context ( mpack_tree_t * tree , void * context 
 
 Устанавливает пользовательский pointer для передачи в callback дерева, такие как демонтаж.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_reader_context()
 
-**Форма вызова [`mpack_tree_set_context`](../document.lm2#L5150):**
+**Форма вызова [`mpack_tree_set_context`](../document.lm2#L4863):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_context(input_tree input_context)
@@ -10755,8 +11197,8 @@ document\binary\mpack\mpack_tree_set_context(input_tree input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
-| `error_fn` | `c.mpack_tree_error_t` | function, вызываемая при обнаружении ошибки в дереве. |
+| `tree` | `@mpack_tree_t` | Дерево MPack. |
+| `error_fn` | `mpack_tree_error_t` | function, вызываемая при обнаружении ошибки в дереве. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tree_error_t error_fn )
@@ -10768,11 +11210,11 @@ MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tre
 
 См. определение mpack_tree_error_t для получения дополнительной информации о том, что вы можете сделать с помощью callback при ошибке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_tree_error_t
 
-**Форма вызова [`mpack_tree_set_error_handler`](../document.lm2#L5108):**
+**Форма вызова [`mpack_tree_set_error_handler`](../document.lm2#L4821):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
@@ -10790,7 +11232,7 @@ document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | parser дерева |
+| `tree` | `@mpack_tree_t` | parser дерева |
 | `max_message_size` | `size_t` | Максимальный размер сообщения в byte |
 | `max_message_nodes` | `size_t` | Максимальное количество узлов в сообщении. См. |
 
@@ -10806,9 +11248,9 @@ void mpack_tree_set_limits ( mpack_tree_t * tree , size_t max_message_size , siz
 
 mpack_node_data_t для размера узлов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_set_limits`](../document.lm2#L5195):**
+**Форма вызова [`mpack_tree_set_limits`](../document.lm2#L4908):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
@@ -10826,8 +11268,8 @@ document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | Дерево MPack. |
-| `teardown` | `c.mpack_tree_teardown_t` | function, вызываемая при уничтожении дерева. |
+| `tree` | `@mpack_tree_t` | Дерево MPack. |
+| `teardown` | `mpack_tree_teardown_t` | function, вызываемая при уничтожении дерева. |
 
 ```c
 MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_teardown_t teardown )
@@ -10837,9 +11279,9 @@ MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_tea
 
 Обычно это следует использовать с mpack_tree_set_context() для регистрации пользовательского pointer для передачи function удаления.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_tree_set_teardown`](../document.lm2#L5138):**
+**Форма вызова [`mpack_tree_set_teardown`](../document.lm2#L4851):**
 
 ```lm2
 document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
@@ -10857,7 +11299,9 @@ document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
@@ -10869,9 +11313,9 @@ MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
 
 Это значение равно нулю, если во время анализа дерева произошла ошибка (поскольку часть данных, которую занимает первый полный object, не может быть определена, если данные недействительны или повреждены).
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_tree_size`](../document.lm2#L6443):**
+**Форма вызова [`mpack_tree_size`](../document.lm2#L6705):**
 
 ```lm2
 document\binary\mpack\mpack_tree_size(input_tree)
@@ -10889,7 +11333,9 @@ document\binary\mpack\mpack_tree_size(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tree` | `@c.mpack_tree_t` | — |
+| `tree` | `@mpack_tree_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_tree_try_parse ( mpack_tree_t * tree )
@@ -10905,11 +11351,11 @@ bool mpack_tree_try_parse ( mpack_tree_t * tree )
 
 Невозможно восстановить дерево в состоянии ошибки. Его необходимо уничтожить.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 см.: mpack_tree_init_stream()
 
-**Форма вызова [`mpack_tree_try_parse`](../document.lm2#L6387):**
+**Форма вызова [`mpack_tree_try_parse`](../document.lm2#L6685):**
 
 ```lm2
 document\binary\mpack\mpack_tree_try_parse(input_tree)
@@ -10927,7 +11373,9 @@ document\binary\mpack\mpack_tree_try_parse(input_tree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.mpack_type_t` | — |
+| `type` | `mpack_type_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mpack_type_to_string ( mpack_type_t type )
@@ -10935,9 +11383,9 @@ const char * mpack_type_to_string ( mpack_type_t type )
 
 Преобразует type MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mpack_type_to_string`](../document.lm2#L3070):**
+**Форма вызова [`mpack_type_to_string`](../document.lm2#L6103):**
 
 ```lm2
 document\binary\mpack\mpack_type_to_string(input_type)
@@ -10955,8 +11403,10 @@ document\binary\mpack\mpack_type_to_string(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_utf8_check ( const char * str , size_t bytes )
@@ -10964,9 +11414,9 @@ bool mpack_utf8_check ( const char * str , size_t bytes )
 
 Возвращает true, если заданная string UTF-8  действительна.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_utf8_check`](../document.lm2#L3213):**
+**Форма вызова [`mpack_utf8_check`](../document.lm2#L2805):**
 
 ```lm2
 document\binary\mpack\mpack_utf8_check(input_str input_bytes)
@@ -10984,8 +11434,10 @@ document\binary\mpack\mpack_utf8_check(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `str` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
@@ -10993,9 +11445,9 @@ bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
 
 Возвращает true, если заданная string UTF-8  действительна и не содержит нулевых символов.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mpack_utf8_check_no_null`](../document.lm2#L3220):**
+**Форма вызова [`mpack_utf8_check_no_null`](../document.lm2#L2812):**
 
 ```lm2
 document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
@@ -11013,8 +11465,10 @@ document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int8_t` | — |
+
+**Тип результата LMX:** `MPACK_EXTERN_C_END_void`.
 
 ```c
 MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int8_t value )
@@ -11022,9 +11476,9 @@ MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int
 
 Универсальные средства записи C++ для примитивных значений
 
-**Native result:** `MPACK_EXTERN_C_END void`.
+**Нативный результат:** `MPACK_EXTERN_C_END void`.
 
-**Форма вызова [`mpack_write`](../document.lm2#L5288):**
+**Форма вызова [`mpack_write`](../document.lm2#L5143):**
 
 ```lm2
 document\binary\mpack\mpack_write(input_writer input_value)
@@ -11042,9 +11496,9 @@ document\binary\mpack\mpack_write(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t count )
@@ -11056,9 +11510,9 @@ void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t co
 
 Вам не следует вызывать mpack_finish_bin() после этого вызова; это выполняет как старт, так и финиш.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_bin`](../document.lm2#L5411):**
+**Форма вызова [`mpack_write_bin`](../document.lm2#L5017):**
 
 ```lm2
 document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
@@ -11076,8 +11530,8 @@ document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.bool` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `native_bool` | — |
 
 ```c
 void mpack_write_bool ( mpack_writer_t * writer , bool value )
@@ -11085,9 +11539,9 @@ void mpack_write_bool ( mpack_writer_t * writer , bool value )
 
 Записывает boolean значение.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_bool`](../document.lm2#L5207):**
+**Форма вызова [`mpack_write_bool`](../document.lm2#L5332):**
 
 ```lm2
 document\binary\mpack\mpack_write_bool(input_writer input_value)
@@ -11105,8 +11559,8 @@ document\binary\mpack\mpack_write_bool(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
 | `count` | `size_t` | — |
 
 ```c
@@ -11121,7 +11575,7 @@ void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t co
 
 Чтобы сразу записать целую string, двоичный объект или type расширения, используйте вместо этого одну из function mpack_write_*().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_write_tag()
 см.: mpack_start_str()
@@ -11132,7 +11586,7 @@ void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t co
 см.: mpack_finish_ext()
 см.: mpack_finish_type()
 
-**Форма вызова [`mpack_write_bytes`](../document.lm2#L5460):**
+**Форма вызова [`mpack_write_bytes`](../document.lm2#L5003):**
 
 ```lm2
 document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
@@ -11150,8 +11604,8 @@ document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -11163,9 +11617,9 @@ MPack не заботится о базовой кодировке, но нас�
 
 . Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_cstr`](../document.lm2#L5342):**
+**Форма вызова [`mpack_write_cstr`](../document.lm2#L4920):**
 
 ```lm2
 document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
@@ -11183,8 +11637,8 @@ document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -11196,9 +11650,9 @@ MPack не заботится о базовой кодировке, но нас�
 
 . Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_cstr_or_nil`](../document.lm2#L5350):**
+**Форма вызова [`mpack_write_cstr_or_nil`](../document.lm2#L4928):**
 
 ```lm2
 document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
@@ -11216,7 +11670,7 @@ document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `value` | `double` | — |
 
 ```c
@@ -11225,9 +11679,9 @@ void mpack_write_double ( mpack_writer_t * writer , double value )
 
 Пишет double.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_double`](../document.lm2#L5718):**
+**Форма вызова [`mpack_write_double`](../document.lm2#L5050):**
 
 ```lm2
 document\binary\mpack\mpack_write_double(input_writer input_value)
@@ -11245,10 +11699,10 @@ document\binary\mpack\mpack_write_double(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `exttype` | `c.int8_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `exttype` | `int8_t` | — |
+| `data` | `const_char_ptr` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * data , uint32_t count )
@@ -11262,11 +11716,11 @@ type расширений [0, 127] a доступны для type, специф�
 
 Вам не следует вызывать mpack_finish_ext() после этого вызова; это выполняет как старт, так и финиш.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_write_ext`](../document.lm2#L5315):**
+**Форма вызова [`mpack_write_ext`](../document.lm2#L5170):**
 
 ```lm2
 document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
@@ -11284,7 +11738,7 @@ document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_false ( mpack_writer_t * writer )
@@ -11292,9 +11746,9 @@ void mpack_write_false ( mpack_writer_t * writer )
 
 Записывает boolean значение со значением false.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_false`](../document.lm2#L6554):**
+**Форма вызова [`mpack_write_false`](../document.lm2#L6816):**
 
 ```lm2
 document\binary\mpack\mpack_write_false(input_writer)
@@ -11312,7 +11766,7 @@ document\binary\mpack\mpack_write_false(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `value` | `float` | — |
 
 ```c
@@ -11321,9 +11775,9 @@ void mpack_write_float ( mpack_writer_t * writer , float value )
 
 Пишет float.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_float`](../document.lm2#L5730):**
+**Форма вызова [`mpack_write_float`](../document.lm2#L5062):**
 
 ```lm2
 document\binary\mpack\mpack_write_float(input_writer input_value)
@@ -11341,8 +11795,8 @@ document\binary\mpack\mpack_write_float(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int16_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int16_t` | — |
 
 ```c
 void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
@@ -11350,9 +11804,9 @@ void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
 
 Записывает 16-битное integer в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_i16`](../document.lm2#L5219):**
+**Форма вызова [`mpack_write_i16`](../document.lm2#L5074):**
 
 ```lm2
 document\binary\mpack\mpack_write_i16(input_writer input_value)
@@ -11370,8 +11824,8 @@ document\binary\mpack\mpack_write_i16(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int32_t` | — |
 
 ```c
 void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
@@ -11379,9 +11833,9 @@ void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
 
 Записывает 32-битное integer в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_i32`](../document.lm2#L5231):**
+**Форма вызова [`mpack_write_i32`](../document.lm2#L5086):**
 
 ```lm2
 document\binary\mpack\mpack_write_i32(input_writer input_value)
@@ -11399,8 +11853,8 @@ document\binary\mpack\mpack_write_i32(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
@@ -11408,9 +11862,9 @@ void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
 
 Записывает 64-битное integer в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_i64`](../document.lm2#L5254):**
+**Форма вызова [`mpack_write_i64`](../document.lm2#L5109):**
 
 ```lm2
 document\binary\mpack\mpack_write_i64(input_writer input_value)
@@ -11428,8 +11882,8 @@ document\binary\mpack\mpack_write_i64(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int8_t` | — |
 
 ```c
 void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
@@ -11437,9 +11891,9 @@ void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
 
 Записывает 8-битное integer в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_i8`](../document.lm2#L5299):**
+**Форма вызова [`mpack_write_i8`](../document.lm2#L5154):**
 
 ```lm2
 document\binary\mpack\mpack_write_i8(input_writer input_value)
@@ -11457,8 +11911,8 @@ document\binary\mpack\mpack_write_i8(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.int64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `int64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
@@ -11466,9 +11920,9 @@ MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
 
 Записывает integer в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_int`](../document.lm2#L5261):**
+**Форма вызова [`mpack_write_int`](../document.lm2#L5116):**
 
 ```lm2
 document\binary\mpack\mpack_write_int(input_writer input_value)
@@ -11486,9 +11940,9 @@ document\binary\mpack\mpack_write_int(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `key` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `value` | `c.int8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `int8_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , int8_t value )
@@ -11496,9 +11950,9 @@ MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , 
 
 Универсальная запись C++ для пар ключ-значение
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_kv`](../document.lm2#L5397):**
+**Форма вызова [`mpack_write_kv`](../document.lm2#L4975):**
 
 ```lm2
 document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
@@ -11516,7 +11970,7 @@ document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_nil ( mpack_writer_t * writer )
@@ -11524,9 +11978,9 @@ void mpack_write_nil ( mpack_writer_t * writer )
 
 Пишет ноль.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_nil`](../document.lm2#L6560):**
+**Форма вызова [`mpack_write_nil`](../document.lm2#L6822):**
 
 ```lm2
 document\binary\mpack\mpack_write_nil(input_writer)
@@ -11544,8 +11998,8 @@ document\binary\mpack\mpack_write_nil(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `data` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `data` | `const_char_ptr` | — |
 | `bytes` | `size_t` | — |
 
 ```c
@@ -11554,9 +12008,9 @@ void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , si
 
 Напишите предварительно закодированный object пакета сообщений.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_object_bytes`](../document.lm2#L5446):**
+**Форма вызова [`mpack_write_object_bytes`](../document.lm2#L4989):**
 
 ```lm2
 document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
@@ -11574,8 +12028,8 @@ document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_byt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `raw_value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `raw_value` | `uint64_t` | — |
 
 ```c
 void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
@@ -11583,9 +12037,9 @@ void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
 
 Записывает double из необработанного uint64_t.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_raw_double`](../document.lm2#L5676):**
+**Форма вызова [`mpack_write_raw_double`](../document.lm2#L5480):**
 
 ```lm2
 document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
@@ -11603,8 +12057,8 @@ document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `raw_value` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `raw_value` | `uint32_t` | — |
 
 ```c
 void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
@@ -11612,9 +12066,9 @@ void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
 
 Записывает float из необработанного uint32_t.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_raw_float`](../document.lm2#L5653):**
+**Форма вызова [`mpack_write_raw_float`](../document.lm2#L5457):**
 
 ```lm2
 document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
@@ -11632,9 +12086,9 @@ document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `length` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `str` | `const_char_ptr` | — |
+| `length` | `uint32_t` | — |
 
 ```c
 void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -11650,9 +12104,9 @@ MPack не заботится о базовой кодировке, но нас�
 
 Составные помощники и другие function
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_str`](../document.lm2#L5424):**
+**Форма вызова [`mpack_write_str`](../document.lm2#L5030):**
 
 ```lm2
 document\binary\mpack\mpack_write_str(input_writer input_str input_length)
@@ -11670,8 +12124,8 @@ document\binary\mpack\mpack_write_str(input_writer input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `tag` | `c.mpack_tag_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `tag` | `mpack_tag_t` | — |
 
 ```c
 void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
@@ -11681,7 +12135,7 @@ void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
 
 Если значение представляет собой карту, array, string, двоичный type или type расширения, содержащиеся в нем элементы или byte должны быть записаны отдельно и должна быть вызвана соответствующая function завершения (как если бы была вызвана одна из function mpack_start_*().)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_write_bytes()
 см.: mpack_finish_map()
@@ -11691,7 +12145,7 @@ void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
 см.: mpack_finish_ext()
 см.: mpack_finish_type()
 
-**Форма вызова [`mpack_write_tag`](../document.lm2#L5492):**
+**Форма вызова [`mpack_write_tag`](../document.lm2#L5217):**
 
 ```lm2
 document\binary\mpack\mpack_write_tag(input_writer input_tag)
@@ -11709,9 +12163,9 @@ document\binary\mpack\mpack_write_tag(input_writer input_tag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Писатель |
-| `seconds` | `c.int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
-| `nanoseconds` | `c.uint32_t` | Дополнительное количество наносекунд от 0 до 999,999,999  включительно. |
+| `writer` | `@mpack_writer_t` | Писатель |
+| `seconds` | `int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
+| `nanoseconds` | `uint32_t` | Дополнительное количество наносекунд от 0 до 999,999,999  включительно. |
 
 ```c
 void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_t nanoseconds )
@@ -11719,11 +12173,11 @@ void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_
 
 Записывает timestamp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_write_timestamp`](../document.lm2#L5275):**
+**Форма вызова [`mpack_write_timestamp`](../document.lm2#L5130):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
@@ -11741,8 +12195,8 @@ document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nan
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Писатель |
-| `seconds` | `c.int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
+| `writer` | `@mpack_writer_t` | Писатель |
+| `seconds` | `int64_t` | Число секунд (со знаком) с момента 1970-01-01T00:00:00Z. |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int64_t seconds )
@@ -11750,11 +12204,11 @@ MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int6
 
 Записывает метку времени с заданным количеством секунд (и нулевыми наносекундами).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_write_timestamp_seconds`](../document.lm2#L5243):**
+**Форма вызова [`mpack_write_timestamp_seconds`](../document.lm2#L5098):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
@@ -11772,8 +12226,8 @@ document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `timestamp` | `c.mpack_timestamp_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `timestamp` | `mpack_timestamp_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack_timestamp_t timestamp )
@@ -11781,11 +12235,11 @@ MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack
 
 Записывает timestamp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_EXTENSIONS`.
 
-**Форма вызова [`mpack_write_timestamp_struct`](../document.lm2#L5504):**
+**Форма вызова [`mpack_write_timestamp_struct`](../document.lm2#L5229):**
 
 ```lm2
 document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
@@ -11803,7 +12257,7 @@ document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_write_true ( mpack_writer_t * writer )
@@ -11811,9 +12265,9 @@ void mpack_write_true ( mpack_writer_t * writer )
 
 Записывает boolean значение со значением true.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_true`](../document.lm2#L6566):**
+**Форма вызова [`mpack_write_true`](../document.lm2#L6828):**
 
 ```lm2
 document\binary\mpack\mpack_write_true(input_writer)
@@ -11831,8 +12285,8 @@ document\binary\mpack\mpack_write_true(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint16_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint16_t` | — |
 
 ```c
 void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
@@ -11840,9 +12294,9 @@ void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
 
 Записывает 16-битное integer без знака в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_u16`](../document.lm2#L5607):**
+**Форма вызова [`mpack_write_u16`](../document.lm2#L5411):**
 
 ```lm2
 document\binary\mpack\mpack_write_u16(input_writer input_value)
@@ -11860,8 +12314,8 @@ document\binary\mpack\mpack_write_u16(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint32_t` | — |
 
 ```c
 void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
@@ -11869,9 +12323,9 @@ void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
 
 Записывает 32-битное integer без знака в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_u32`](../document.lm2#L5664):**
+**Форма вызова [`mpack_write_u32`](../document.lm2#L5468):**
 
 ```lm2
 document\binary\mpack\mpack_write_u32(input_writer input_value)
@@ -11889,8 +12343,8 @@ document\binary\mpack\mpack_write_u32(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
@@ -11898,9 +12352,9 @@ void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
 
 Записывает 64-битное integer без знака в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_u64`](../document.lm2#L5687):**
+**Форма вызова [`mpack_write_u64`](../document.lm2#L5491):**
 
 ```lm2
 document\binary\mpack\mpack_write_u64(input_writer input_value)
@@ -11918,8 +12372,8 @@ document\binary\mpack\mpack_write_u64(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint8_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint8_t` | — |
 
 ```c
 void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
@@ -11927,9 +12381,9 @@ void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
 
 Записывает 8-битное integer без знака в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_u8`](../document.lm2#L5706):**
+**Форма вызова [`mpack_write_u8`](../document.lm2#L5510):**
 
 ```lm2
 document\binary\mpack\mpack_write_u8(input_writer input_value)
@@ -11947,8 +12401,8 @@ document\binary\mpack\mpack_write_u8(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `value` | `c.uint64_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `value` | `uint64_t` | — |
 
 ```c
 MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
@@ -11956,9 +12410,9 @@ MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
 
 Записывает integer без знака в наиболее эффективной доступной упаковке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_uint`](../document.lm2#L5694):**
+**Форма вызова [`mpack_write_uint`](../document.lm2#L5498):**
 
 ```lm2
 document\binary\mpack\mpack_write_uint(input_writer input_value)
@@ -11976,9 +12430,9 @@ document\binary\mpack\mpack_write_uint(input_writer input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `str` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
-| `length` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `str` | `const_char_ptr` | — |
+| `length` | `uint32_t` | — |
 
 ```c
 void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t length )
@@ -11992,9 +12446,9 @@ void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t le
 
 mpack_error_invalid, если string недействительна UTF-8
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_utf8`](../document.lm2#L5432):**
+**Форма вызова [`mpack_write_utf8`](../document.lm2#L5038):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
@@ -12012,8 +12466,8 @@ document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
@@ -12027,9 +12481,9 @@ void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
 
 mpack_error_invalid, если string недействительна UTF-8
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_utf8_cstr`](../document.lm2#L5357):**
+**Форма вызова [`mpack_write_utf8_cstr`](../document.lm2#L4935):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
@@ -12047,8 +12501,8 @@ document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `cstr` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `cstr` | `const_char_ptr` | — |
 
 ```c
 void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
@@ -12062,9 +12516,9 @@ void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr 
 
 mpack_error_invalid, если string недействительна UTF-8
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L5365):**
+**Форма вызова [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L4943):**
 
 ```lm2
 document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
@@ -12082,7 +12536,9 @@ document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
@@ -12090,9 +12546,9 @@ MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
 
 Возвращает объем оставшегося места в buffer. Это значение может быть сброшено после записи, если byte сбрасываются в базовый stream.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_writer_buffer_left`](../document.lm2#L6491):**
+**Форма вызова [`mpack_writer_buffer_left`](../document.lm2#L6753):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_left(input_writer)
@@ -12110,7 +12566,9 @@ document\binary\mpack\mpack_writer_buffer_left(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
@@ -12118,9 +12576,9 @@ MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
 
 Возвращает (текущий) размер buffer. Это может измениться после записи, если callback сброса изменит buffer.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_writer_buffer_size`](../document.lm2#L6498):**
+**Форма вызова [`mpack_writer_buffer_size`](../document.lm2#L6760):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_size(input_writer)
@@ -12138,7 +12596,9 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
@@ -12146,9 +12606,9 @@ MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
 
 Возвращает количество byte, хранящихся в данный момент в buffer. Это может быть меньше общего количества записанных byte, если byte были сброшены в базовый stream.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mpack_writer_buffer_used`](../document.lm2#L6505):**
+**Форма вызова [`mpack_writer_buffer_used`](../document.lm2#L6767):**
 
 ```lm2
 document\binary\mpack\mpack_writer_buffer_used(input_writer)
@@ -12166,7 +12626,9 @@ document\binary\mpack\mpack_writer_buffer_used(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
@@ -12174,12 +12636,12 @@ MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
 
 Возвращает пользовательский context для callback записи.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 см.: mpack_writer_set_context
 см.: mpack_writer_set_flush
 
-**Форма вызова [`mpack_writer_context`](../document.lm2#L6480):**
+**Форма вызова [`mpack_writer_context`](../document.lm2#L6742):**
 
 ```lm2
 document\binary\mpack\mpack_writer_context(input_writer)
@@ -12197,7 +12659,9 @@ document\binary\mpack\mpack_writer_context(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
@@ -12211,7 +12675,7 @@ mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
 
 Обратите внимание, что программа записи может вызвать ошибку и вызвать обработчик ошибок во время финальной очистки. Выполнять longjmp или выбрасывать этот обработчик ошибок безопасно, но если вы это сделаете, модуль записи не будет уничтожен и function удаления не будет вызвана. Вы по-прежнему можете получить состояние ошибки записи, и вам придется снова вызвать `mpack_writer_destroy`(). (Второй вызов гарантированно не приведет к повторному вызову вашего обработчика ошибок, поскольку модуль записи уже находится в состоянии ошибки.)
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
 см.: mpack_writer_set_error_handler
 см.: mpack_writer_set_flush
@@ -12219,7 +12683,7 @@ mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
 см.: mpack_writer_flag_error
 см.: mpack_error_data
 
-**Форма вызова [`mpack_writer_destroy`](../document.lm2#L6464):**
+**Форма вызова [`mpack_writer_destroy`](../document.lm2#L6726):**
 
 ```lm2
 document\binary\mpack\mpack_writer_destroy(input_writer)
@@ -12237,7 +12701,9 @@ document\binary\mpack\mpack_writer_destroy(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+
+**Тип результата LMX:** `mpack_error_t`.
 
 ```c
 MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
@@ -12247,9 +12713,9 @@ MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
 
 Если модуль записи находится в состоянии ошибки, вам следует удалить все данные с момента последней проверки flag ошибки. flag ошибки не может быть сброшен.
 
-**Native result:** `mpack_error_t`.
+**Нативный результат:** `mpack_error_t`.
 
-**Форма вызова [`mpack_writer_error`](../document.lm2#L6470):**
+**Форма вызова [`mpack_writer_error`](../document.lm2#L6732):**
 
 ```lm2
 document\binary\mpack\mpack_writer_error(input_writer)
@@ -12267,8 +12733,8 @@ document\binary\mpack\mpack_writer_error(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12280,12 +12746,12 @@ void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
 
 Если средство записи уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_writer_destroy
 см.: mpack_error_data
 
-**Форма вызова [`mpack_writer_flag_error`](../document.lm2#L5472):**
+**Форма вызова [`mpack_writer_flag_error`](../document.lm2#L5197):**
 
 ```lm2
 document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
@@ -12303,7 +12769,7 @@ document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 
 ```c
 void mpack_writer_flush_message ( mpack_writer_t * writer )
@@ -12319,9 +12785,9 @@ void mpack_writer_flush_message ( mpack_writer_t * writer )
 
 Если отслеживание записи включено, это приведет к прерыванию и пометке @ref mpack_error_bug, если у средства записи есть какие-либо открытые составные type, гарантируя, что ни один составной type еще не открыт. Это предотвращает появление бесконечного сообщения из-за ошибки «отсутствует завершение».
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_flush_message`](../document.lm2#L6572):**
+**Форма вызова [`mpack_writer_flush_message`](../document.lm2#L6834):**
 
 ```lm2
 document\binary\mpack\mpack_writer_flush_message(input_writer)
@@ -12339,7 +12805,7 @@ document\binary\mpack\mpack_writer_flush_message(input_writer)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
 | `buffer` | `@char` | buffer, в который записываются данные MessagePack. |
 | `size` | `size_t` | Размер buffer. |
 
@@ -12351,9 +12817,9 @@ void mpack_writer_init ( mpack_writer_t * writer , char * buffer , size_t size )
 
 Попытка записи за пределы buffer приведет к ошибке mpack_error_too_big, если только с помощью mpack_writer_set_flush() не установлена function очистки. Чтобы использовать данные без очистки, вызовите mpack_writer_buffer_used(), чтобы определить количество записанных byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_init`](../document.lm2#L5772):**
+**Форма вызова [`mpack_writer_init`](../document.lm2#L5374):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
@@ -12371,8 +12837,8 @@ document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `error` | `c.mpack_error_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `error` | `mpack_error_t` | — |
 
 ```c
 void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
@@ -12380,9 +12846,9 @@ void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
 
 Инициализирует модуль записи MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для mpack_writer_init(), которая может привести к сбою при настройке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_init_error`](../document.lm2#L5480):**
+**Форма вызова [`mpack_writer_init_error`](../document.lm2#L5205):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_error(input_writer input_error)
@@ -12400,8 +12866,8 @@ document\binary\mpack\mpack_writer_init_error(input_writer input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char * filename )
@@ -12409,11 +12875,11 @@ MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char 
 
 Устарело.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 устарел: переименован в mpack_writer_init_filename().
 
-**Форма вызова [`mpack_writer_init_file`](../document.lm2#L5376):**
+**Форма вызова [`mpack_writer_init_file`](../document.lm2#L4954):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
@@ -12431,8 +12897,8 @@ document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `filename` | `c.lmx_archives_mpack_readonly_char_75dfc94d20` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `filename` | `const_char_ptr` | — |
 
 ```c
 void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filename )
@@ -12442,9 +12908,9 @@ void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filenam
 
 mpack_error_memory, если выделение не удалось. mpack_error_io, если файл невозможно открыть.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_init_filename`](../document.lm2#L5383):**
+**Форма вызова [`mpack_writer_init_filename`](../document.lm2#L4961):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
@@ -12462,7 +12928,7 @@ document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
 | `data` | `@@char` | Где разместить выделенные данные. |
 | `size` | `@size_t` | Где писать размер данных. |
 
@@ -12478,9 +12944,9 @@ void mpack_writer_init_growable ( mpack_writer_t * writer , char * * data , size
 
 mpack_error_memory, если buffer не увеличивается при очистке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_init_growable`](../document.lm2#L5786):**
+**Форма вызова [`mpack_writer_init_growable`](../document.lm2#L5388):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
@@ -12498,9 +12964,9 @@ document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
-| `stdfile` | `@c.FILE` | FILE. |
-| `close_when_done` | `c.bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет сброшен или закрыт после завершения записи. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
+| `stdfile` | `@FILE` | FILE. |
+| `close_when_done` | `native_bool` | Если это правда, fclose() будет вызываться для FILE, когда он больше не нужен. Если значение равно false, файл не будет сброшен или закрыт после завершения записи. |
 
 ```c
 void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool close_when_done )
@@ -12508,13 +12974,13 @@ void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool
 
 Инициализирует модуль записи MPack, который записывает в libc FILE. Это можно использовать для записи в стандартный вывод или стандартный поток ошибок или в файл, открытый отдельно.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: запись находится в буфере. Если вы хотите записать другие данные в FILE между сообщениями, вы должны сначала очистить его.
 
 см.: mpack_writer_flush_message
 
-**Форма вызова [`mpack_writer_init_stdfile`](../document.lm2#L5758):**
+**Форма вызова [`mpack_writer_init_stdfile`](../document.lm2#L5360):**
 
 ```lm2
 document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
@@ -12532,7 +12998,7 @@ document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
 | `context` | `@` | Пользовательские данные для передачи в callback средства записи. |
 
 ```c
@@ -12541,11 +13007,11 @@ MPACK_INLINE void mpack_writer_set_context ( mpack_writer_t * writer , void * co
 
 Устанавливает пользовательский pointer для передачи в callback средства записи, такие как сброс или удаление.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_writer_context()
 
-**Форма вызова [`mpack_writer_set_context`](../document.lm2#L5742):**
+**Форма вызова [`mpack_writer_set_context`](../document.lm2#L5344):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_context(input_writer input_context)
@@ -12563,8 +13029,8 @@ document\binary\mpack\mpack_writer_set_context(input_writer input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
-| `error_fn` | `c.mpack_writer_error_t` | function, вызываемая при обнаружении ошибки в записывающем устройстве. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
+| `error_fn` | `mpack_writer_error_t` | function, вызываемая при обнаружении ошибки в записывающем устройстве. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpack_writer_error_t error_fn )
@@ -12576,11 +13042,11 @@ MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpa
 
 См. определение mpack_writer_error_t для получения дополнительной информации о том, что можно сделать с помощью callback при ошибке.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_writer_error_t
 
-**Форма вызова [`mpack_writer_set_error_handler`](../document.lm2#L5571):**
+**Форма вызова [`mpack_writer_set_error_handler`](../document.lm2#L5296):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
@@ -12598,8 +13064,8 @@ document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
-| `flush` | `c.mpack_writer_flush_t` | function записи данных из buffer. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
+| `flush` | `mpack_writer_flush_t` | function записи данных из buffer. |
 
 ```c
 void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flush )
@@ -12611,11 +13077,11 @@ void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flu
 
 Обычно это следует использовать с mpack_writer_set_context() для регистрации пользовательского pointer для передачи в function сброса.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: mpack_writer_context()
 
-**Форма вызова [`mpack_writer_set_flush`](../document.lm2#L5583):**
+**Форма вызова [`mpack_writer_set_flush`](../document.lm2#L5308):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
@@ -12633,8 +13099,8 @@ document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | Автор MPack. |
-| `teardown` | `c.mpack_writer_teardown_t` | function, вызываемая при уничтожении средства записи. |
+| `writer` | `@mpack_writer_t` | Автор MPack. |
+| `teardown` | `mpack_writer_teardown_t` | function, вызываемая при уничтожении средства записи. |
 
 ```c
 MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_writer_teardown_t teardown )
@@ -12644,9 +13110,9 @@ MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_wr
 
 Обычно это следует использовать с mpack_writer_set_context() для регистрации пользовательского pointer для передачи function удаления.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_set_teardown`](../document.lm2#L5595):**
+**Форма вызова [`mpack_writer_set_teardown`](../document.lm2#L5320):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
@@ -12664,8 +13130,8 @@ document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `version` | `c.mpack_version_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `version` | `mpack_version_t` | — |
 
 ```c
 MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_version_t version )
@@ -12675,11 +13141,11 @@ MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_ver
 
 Это можно использовать для взаимодействия со старыми библиотеками, которые не поддерживают новейшие функции MessagePack (например, type `str8`).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: для этого требуется `MPACK_COMPATIBILITY`.
 
-**Форма вызова [`mpack_writer_set_version`](../document.lm2#L5559):**
+**Форма вызова [`mpack_writer_set_version`](../document.lm2#L5284):**
 
 ```lm2
 document\binary\mpack\mpack_writer_set_version(input_writer input_version)
@@ -12697,16 +13163,16 @@ document\binary\mpack\mpack_writer_set_version(input_writer input_version)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
+| `writer` | `@mpack_writer_t` | — |
 | `count` | `size_t` | — |
 
 ```c
 void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_track_bytes`](../document.lm2#L5797):**
+**Форма вызова [`mpack_writer_track_bytes`](../document.lm2#L5399):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
@@ -12726,16 +13192,16 @@ document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_track_pop`](../document.lm2#L5522):**
+**Форма вызова [`mpack_writer_track_pop`](../document.lm2#L5247):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
@@ -12755,16 +13221,16 @@ document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t type )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_track_pop_builder`](../document.lm2#L5528):**
+**Форма вызова [`mpack_writer_track_pop_builder`](../document.lm2#L5253):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
@@ -12784,17 +13250,17 @@ document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
-| `count` | `c.uint32_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
+| `count` | `uint32_t` | — |
 
 ```c
 void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uint32_t count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_track_push`](../document.lm2#L5547):**
+**Форма вызова [`mpack_writer_track_push`](../document.lm2#L5272):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
@@ -12814,16 +13280,16 @@ document\binary\mpack\mpack_writer_track_push(input_writer input_type input_coun
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `writer` | `@c.mpack_writer_t` | — |
-| `type` | `c.mpack_type_t` | — |
+| `writer` | `@mpack_writer_t` | — |
+| `type` | `mpack_type_t` | — |
 
 ```c
 void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t type )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mpack_writer_track_push_builder`](../document.lm2#L5534):**
+**Форма вызова [`mpack_writer_track_push_builder`](../document.lm2#L5259):**
 
 ```lm2
 document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)

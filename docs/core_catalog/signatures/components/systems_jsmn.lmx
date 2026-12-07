@@ -22,13 +22,13 @@ C99SignatureData_systems_jsmn:
 
 C99Signatures_systems_jsmn:
     Facades:
-        jsmn_init :: document\json\jsmn\ref_c_jsmn_parser\parser_to_void
-        jsmn_parse :: document\json\jsmn\mixed_ref_c_jsmn_parser_c_lmx_systems_jsmn_readonly_char_ce5e7b48c5_68e928018dda\parser_js_len_tokens_num_tokens_to_int
+        jsmn_init :: document\json\jsmn\ref_jsmn_parser\parser_to_void
+        jsmn_parse :: document\json\jsmn\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\parser_js_len_tokens_num_tokens_to_int
     Native:
         jsmn_alloc_token :: C99SignatureData_systems_jsmn\d_67508b76ce2dab5daca1
         jsmn_fill_token :: C99SignatureData_systems_jsmn\d_2bf77991cd0ba1717b27
-        jsmn_init :: document\json\jsmn\ref_c_jsmn_parser\parser_to_void
-        jsmn_parse :: document\json\jsmn\mixed_ref_c_jsmn_parser_c_lmx_systems_jsmn_readonly_char_ce5e7b48c5_68e928018dda\parser_js_len_tokens_num_tokens_to_int
+        jsmn_init :: document\json\jsmn\ref_jsmn_parser\parser_to_void
+        jsmn_parse :: document\json\jsmn\mixed_ref_jsmn_parser_const_char_ptr_const_size_t_ref_jsmntok_t_const_uint\parser_js_len_tokens_num_tokens_to_int
         jsmn_parse_primitive :: C99SignatureData_systems_jsmn\d_1d3a7885ac6fe7591ba8
         jsmn_parse_string :: C99SignatureData_systems_jsmn\d_1d3a7885ac6fe7591ba8
 

@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `c.uint64_t` | — |
+| `delta` | `uint64_t` | — |
 
 ```c
 extern void pcg32_advance ( uint64_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg32_advance`](../random.lm2#L1383):**
+**Форма вызова [`pcg32_advance`](../random.lm2#L2662):**
 
 ```lm2
 random\pcg_c\pcg32_advance(input_delta)
@@ -41,15 +41,17 @@ random\pcg_c\pcg32_advance(input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `c.uint32_t` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t pcg32_boundedrand ( uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg32_boundedrand`](../random.lm2#L1321):**
+**Форма вызова [`pcg32_boundedrand`](../random.lm2#L2600):**
 
 ```lm2
 random\pcg_c\pcg32_boundedrand(input_bound)
@@ -69,13 +71,15 @@ random\pcg_c\pcg32_boundedrand(input_bound)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 extern uint32_t pcg32_random ( void )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg32_random`](../random.lm2#L2447):**
+**Форма вызова [`pcg32_random`](../random.lm2#L1751):**
 
 ```lm2
 random\pcg_c\pcg32_random()
@@ -95,16 +99,16 @@ random\pcg_c\pcg32_random()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.uint64_t` | — |
-| `seq` | `c.uint64_t` | — |
+| `seed` | `uint64_t` | — |
+| `seq` | `uint64_t` | — |
 
 ```c
 extern void pcg32_srandom ( uint64_t seed , uint64_t seq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg32_srandom`](../random.lm2#L1393):**
+**Форма вызова [`pcg32_srandom`](../random.lm2#L2672):**
 
 ```lm2
 random\pcg_c\pcg32_srandom(input_seed input_seq)
@@ -124,15 +128,15 @@ random\pcg_c\pcg32_srandom(input_seed input_seq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delta` | `c.pcg128_t` | — |
+| `delta` | `pcg128_t` | — |
 
 ```c
 extern void pcg64_advance ( pcg128_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg64_advance`](../random.lm2#L1200):**
+**Форма вызова [`pcg64_advance`](../random.lm2#L1778):**
 
 ```lm2
 random\pcg_c\pcg64_advance(input_delta)
@@ -152,15 +156,17 @@ random\pcg_c\pcg64_advance(input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bound` | `c.uint64_t` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t pcg64_boundedrand ( uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg64_boundedrand`](../random.lm2#L1375):**
+**Форма вызова [`pcg64_boundedrand`](../random.lm2#L2654):**
 
 ```lm2
 random\pcg_c\pcg64_boundedrand(input_bound)
@@ -180,13 +186,15 @@ random\pcg_c\pcg64_boundedrand(input_bound)
 
 Без аргументов.
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 extern uint64_t pcg64_random ( void )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg64_random`](../random.lm2#L2455):**
+**Форма вызова [`pcg64_random`](../random.lm2#L1759):**
 
 ```lm2
 random\pcg_c\pcg64_random()
@@ -206,16 +214,16 @@ random\pcg_c\pcg64_random()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.pcg128_t` | — |
-| `seq` | `c.pcg128_t` | — |
+| `seed` | `pcg128_t` | — |
+| `seq` | `pcg128_t` | — |
 
 ```c
 extern void pcg64_srandom ( pcg128_t seed , pcg128_t seq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg64_srandom`](../random.lm2#L1210):**
+**Форма вызова [`pcg64_srandom`](../random.lm2#L1788):**
 
 ```lm2
 random\pcg_c\pcg64_srandom(input_seed input_seq)
@@ -235,18 +243,20 @@ random\pcg_c\pcg64_srandom(input_seed input_seq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
-| `delta` | `c.pcg128_t` | — |
-| `cur_mult` | `c.pcg128_t` | — |
-| `cur_plus` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+| `delta` | `pcg128_t` | — |
+| `cur_mult` | `pcg128_t` | — |
+| `cur_plus` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 extern pcg128_t pcg_advance_lcg_128 ( pcg128_t state , pcg128_t delta , pcg128_t cur_mult , pcg128_t cur_plus )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_advance_lcg_128`](../random.lm2#L1239):**
+**Форма вызова [`pcg_advance_lcg_128`](../random.lm2#L1817):**
 
 ```lm2
 random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
@@ -266,10 +276,12 @@ random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint16_t` | — |
-| `delta` | `c.uint16_t` | — |
-| `cur_mult` | `c.uint16_t` | — |
-| `cur_plus` | `c.uint16_t` | — |
+| `state` | `uint16_t` | — |
+| `delta` | `uint16_t` | — |
+| `cur_mult` | `uint16_t` | — |
+| `cur_plus` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t cur_mult , uint16_t cur_plus )
@@ -281,9 +293,9 @@ extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t 
 
 Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_advance_lcg_16`](../random.lm2#L1289):**
+**Форма вызова [`pcg_advance_lcg_16`](../random.lm2#L2568):**
 
 ```lm2
 random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
@@ -301,10 +313,12 @@ random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint32_t` | — |
-| `delta` | `c.uint32_t` | — |
-| `cur_mult` | `c.uint32_t` | — |
-| `cur_plus` | `c.uint32_t` | — |
+| `state` | `uint32_t` | — |
+| `delta` | `uint32_t` | — |
+| `cur_mult` | `uint32_t` | — |
+| `cur_plus` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t cur_mult , uint32_t cur_plus )
@@ -316,9 +330,9 @@ extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t 
 
 Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_advance_lcg_32`](../random.lm2#L1346):**
+**Форма вызова [`pcg_advance_lcg_32`](../random.lm2#L2625):**
 
 ```lm2
 random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
@@ -336,10 +350,12 @@ random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
-| `delta` | `c.uint64_t` | — |
-| `cur_mult` | `c.uint64_t` | — |
-| `cur_plus` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+| `delta` | `uint64_t` | — |
+| `cur_mult` | `uint64_t` | — |
+| `cur_plus` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t cur_mult , uint64_t cur_plus )
@@ -351,9 +367,9 @@ extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t 
 
 Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_advance_lcg_64`](../random.lm2#L1424):**
+**Форма вызова [`pcg_advance_lcg_64`](../random.lm2#L2703):**
 
 ```lm2
 random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
@@ -371,10 +387,12 @@ random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint8_t` | — |
-| `delta` | `c.uint8_t` | — |
-| `cur_mult` | `c.uint8_t` | — |
-| `cur_plus` | `c.uint8_t` | — |
+| `state` | `uint8_t` | — |
+| `delta` | `uint8_t` | — |
+| `cur_mult` | `uint8_t` | — |
+| `cur_plus` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_mult , uint8_t cur_plus )
@@ -388,9 +406,9 @@ extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_m
 
 Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_advance_lcg_8`](../random.lm2#L1476):**
+**Форма вызова [`pcg_advance_lcg_8`](../random.lm2#L2755):**
 
 ```lm2
 random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
@@ -408,16 +426,16 @@ random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `delta` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `delta` | `pcg128_t` | — |
 
 ```c
 inline void pcg_mcg_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_128_advance_r`](../random.lm2#L1516):**
+**Форма вызова [`pcg_mcg_128_advance_r`](../random.lm2#L832):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
@@ -437,16 +455,18 @@ random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../random.lm2#L1562):**
+**Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../random.lm2#L878):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -466,15 +486,17 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../random.lm2#L624):**
+**Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../random.lm2#L1875):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
@@ -494,16 +516,16 @@ random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `initstate` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `initstate` | `pcg128_t` | — |
 
 ```c
 inline void pcg_mcg_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_128_srandom_r`](../random.lm2#L1538):**
+**Форма вызова [`pcg_mcg_128_srandom_r`](../random.lm2#L854):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
@@ -523,15 +545,15 @@ random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
 
 ```c
 inline void pcg_mcg_128_step_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_128_step_r`](../random.lm2#L687):**
+**Форма вызова [`pcg_mcg_128_step_r`](../random.lm2#L1938):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_step_r(input_rng)
@@ -551,16 +573,18 @@ random\pcg_c\pcg_mcg_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1568):**
+**Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../random.lm2#L884):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -580,15 +604,17 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../random.lm2#L629):**
+**Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../random.lm2#L1880):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
@@ -608,16 +634,18 @@ random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1574):**
+**Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../random.lm2#L890):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -637,15 +665,17 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../random.lm2#L634):**
+**Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../random.lm2#L1885):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
@@ -665,16 +695,18 @@ random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1580):**
+**Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../random.lm2#L896):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -694,15 +726,17 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_mcg_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../random.lm2#L639):**
+**Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../random.lm2#L1890):**
 
 ```lm2
 random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
@@ -722,16 +756,16 @@ random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `delta` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `delta` | `uint16_t` | — |
 
 ```c
 inline void pcg_mcg_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_16_advance_r`](../random.lm2#L1656):**
+**Форма вызова [`pcg_mcg_16_advance_r`](../random.lm2#L972):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
@@ -751,16 +785,18 @@ random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../random.lm2#L1702):**
+**Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../random.lm2#L1018):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -780,15 +816,17 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../random.lm2#L721):**
+**Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../random.lm2#L1972):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
@@ -808,16 +846,16 @@ random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `initstate` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `initstate` | `uint16_t` | — |
 
 ```c
 inline void pcg_mcg_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_16_srandom_r`](../random.lm2#L1678):**
+**Форма вызова [`pcg_mcg_16_srandom_r`](../random.lm2#L994):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
@@ -837,15 +875,15 @@ random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
 
 ```c
 inline void pcg_mcg_16_step_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_16_step_r`](../random.lm2#L772):**
+**Форма вызова [`pcg_mcg_16_step_r`](../random.lm2#L2023):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_step_r(input_rng)
@@ -865,16 +903,18 @@ random\pcg_c\pcg_mcg_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1708):**
+**Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1024):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -894,15 +934,17 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../random.lm2#L726):**
+**Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../random.lm2#L1977):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
@@ -922,16 +964,18 @@ random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1714):**
+**Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1030):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -951,15 +995,17 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_mcg_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../random.lm2#L731):**
+**Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../random.lm2#L1982):**
 
 ```lm2
 random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
@@ -979,16 +1025,16 @@ random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `delta` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `delta` | `uint32_t` | — |
 
 ```c
 inline void pcg_mcg_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_32_advance_r`](../random.lm2#L1838):**
+**Форма вызова [`pcg_mcg_32_advance_r`](../random.lm2#L1154):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
@@ -1008,16 +1054,18 @@ random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../random.lm2#L1762):**
+**Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../random.lm2#L1078):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -1037,15 +1085,17 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../random.lm2#L792):**
+**Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../random.lm2#L2043):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
@@ -1065,16 +1115,16 @@ random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `initstate` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `initstate` | `uint32_t` | — |
 
 ```c
 inline void pcg_mcg_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_32_srandom_r`](../random.lm2#L1860):**
+**Форма вызова [`pcg_mcg_32_srandom_r`](../random.lm2#L1176):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
@@ -1094,15 +1144,15 @@ random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
 
 ```c
 inline void pcg_mcg_32_step_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_32_step_r`](../random.lm2#L854):**
+**Форма вызова [`pcg_mcg_32_step_r`](../random.lm2#L2105):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_step_r(input_rng)
@@ -1122,16 +1172,18 @@ random\pcg_c\pcg_mcg_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1768):**
+**Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1084):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -1151,15 +1203,17 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../random.lm2#L797):**
+**Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../random.lm2#L2048):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
@@ -1179,16 +1233,18 @@ random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1774):**
+**Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1090):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -1208,15 +1264,17 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_mcg_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../random.lm2#L802):**
+**Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../random.lm2#L2053):**
 
 ```lm2
 random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
@@ -1236,16 +1294,16 @@ random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `delta` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `delta` | `uint64_t` | — |
 
 ```c
 inline void pcg_mcg_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_64_advance_r`](../random.lm2#L1990):**
+**Форма вызова [`pcg_mcg_64_advance_r`](../random.lm2#L1306):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
@@ -1265,16 +1323,18 @@ random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../random.lm2#L1884):**
+**Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../random.lm2#L1200):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -1294,15 +1354,17 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../random.lm2#L874):**
+**Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../random.lm2#L2125):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
@@ -1322,16 +1384,16 @@ random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `initstate` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `initstate` | `uint64_t` | — |
 
 ```c
 inline void pcg_mcg_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_64_srandom_r`](../random.lm2#L2012):**
+**Форма вызова [`pcg_mcg_64_srandom_r`](../random.lm2#L1328):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
@@ -1351,15 +1413,15 @@ random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
 
 ```c
 inline void pcg_mcg_64_step_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_64_step_r`](../random.lm2#L963):**
+**Форма вызова [`pcg_mcg_64_step_r`](../random.lm2#L2214):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_step_r(input_rng)
@@ -1379,16 +1441,18 @@ random\pcg_c\pcg_mcg_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1890):**
+**Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1206):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -1408,15 +1472,17 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../random.lm2#L879):**
+**Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../random.lm2#L2130):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
@@ -1436,16 +1502,18 @@ random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1896):**
+**Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1212):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -1465,15 +1533,17 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../random.lm2#L884):**
+**Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../random.lm2#L2135):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
@@ -1493,16 +1563,18 @@ random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1902):**
+**Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1218):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -1522,15 +1594,17 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_mcg_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../random.lm2#L889):**
+**Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../random.lm2#L2140):**
 
 ```lm2
 random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
@@ -1550,16 +1624,16 @@ random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `delta` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `delta` | `uint8_t` | — |
 
 ```c
 inline void pcg_mcg_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_8_advance_r`](../random.lm2#L2046):**
+**Форма вызова [`pcg_mcg_8_advance_r`](../random.lm2#L1362):**
 
 ```lm2
 random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
@@ -1579,16 +1653,16 @@ random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `initstate` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `initstate` | `uint8_t` | — |
 
 ```c
 inline void pcg_mcg_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_8_srandom_r`](../random.lm2#L2068):**
+**Форма вызова [`pcg_mcg_8_srandom_r`](../random.lm2#L1384):**
 
 ```lm2
 random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
@@ -1608,15 +1682,15 @@ random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `rng` | `@struct_pcg_state_8` | — |
 
 ```c
 inline void pcg_mcg_8_step_r ( struct pcg_state_8 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_mcg_8_step_r`](../random.lm2#L993):**
+**Форма вызова [`pcg_mcg_8_step_r`](../random.lm2#L2244):**
 
 ```lm2
 random\pcg_c\pcg_mcg_8_step_r(input_rng)
@@ -1636,16 +1710,16 @@ random\pcg_c\pcg_mcg_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `delta` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `delta` | `pcg128_t` | — |
 
 ```c
 inline void pcg_oneseq_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_128_advance_r`](../random.lm2#L1522):**
+**Форма вызова [`pcg_oneseq_128_advance_r`](../random.lm2#L838):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
@@ -1665,16 +1739,18 @@ random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L1586):**
+**Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L902):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -1694,15 +1770,17 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../random.lm2#L644):**
+**Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../random.lm2#L1895):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
@@ -1722,16 +1800,18 @@ random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1488):**
+**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L804):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -1751,15 +1831,17 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_oneseq_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../random.lm2#L600):**
+**Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../random.lm2#L1851):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -1779,16 +1861,16 @@ random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `initstate` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `initstate` | `pcg128_t` | — |
 
 ```c
 inline void pcg_oneseq_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_128_srandom_r`](../random.lm2#L1544):**
+**Форма вызова [`pcg_oneseq_128_srandom_r`](../random.lm2#L860):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
@@ -1808,15 +1890,15 @@ random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
 
 ```c
 inline void pcg_oneseq_128_step_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_128_step_r`](../random.lm2#L692):**
+**Форма вызова [`pcg_oneseq_128_step_r`](../random.lm2#L1943):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_step_r(input_rng)
@@ -1836,16 +1918,18 @@ random\pcg_c\pcg_oneseq_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1592):**
+**Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L908):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -1865,15 +1949,17 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../random.lm2#L649):**
+**Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../random.lm2#L1900):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
@@ -1893,16 +1979,18 @@ random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1598):**
+**Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L914):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -1922,15 +2010,17 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../random.lm2#L654):**
+**Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../random.lm2#L1905):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
@@ -1950,16 +2040,18 @@ random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1604):**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L920):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -1979,15 +2071,17 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../random.lm2#L659):**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../random.lm2#L1910):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
@@ -2007,16 +2101,18 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1494):**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L810):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -2036,15 +2132,17 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_oneseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L605):**
+**Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L1856):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -2064,16 +2162,16 @@ random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `delta` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `delta` | `uint16_t` | — |
 
 ```c
 inline void pcg_oneseq_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_16_advance_r`](../random.lm2#L1662):**
+**Форма вызова [`pcg_oneseq_16_advance_r`](../random.lm2#L978):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
@@ -2093,16 +2191,18 @@ random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1720):**
+**Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1036):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -2122,7 +2222,9 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
@@ -2130,9 +2232,9 @@ inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 
 function генерации для RXS M
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../random.lm2#L737):**
+**Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../random.lm2#L1988):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
@@ -2150,16 +2252,18 @@ random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1640):**
+**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L956):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -2179,15 +2283,17 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../random.lm2#L707):**
+**Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../random.lm2#L1958):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -2207,16 +2313,16 @@ random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `initstate` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `initstate` | `uint16_t` | — |
 
 ```c
 inline void pcg_oneseq_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_16_srandom_r`](../random.lm2#L1684):**
+**Форма вызова [`pcg_oneseq_16_srandom_r`](../random.lm2#L1000):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
@@ -2236,15 +2342,15 @@ random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
 
 ```c
 inline void pcg_oneseq_16_step_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_16_step_r`](../random.lm2#L777):**
+**Форма вызова [`pcg_oneseq_16_step_r`](../random.lm2#L2028):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_step_r(input_rng)
@@ -2264,16 +2370,18 @@ random\pcg_c\pcg_oneseq_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1726):**
+**Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1042):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -2293,7 +2401,9 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
@@ -2301,9 +2411,9 @@ inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 
 function генерации для XSH RR
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../random.lm2#L743):**
+**Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../random.lm2#L1994):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
@@ -2321,16 +2431,18 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1732):**
+**Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1048):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -2350,7 +2462,9 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
@@ -2358,9 +2472,9 @@ inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 
 function генерации для XSH RS
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../random.lm2#L749):**
+**Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../random.lm2#L2000):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
@@ -2378,16 +2492,16 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `delta` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `delta` | `uint32_t` | — |
 
 ```c
 inline void pcg_oneseq_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_32_advance_r`](../random.lm2#L1844):**
+**Форма вызова [`pcg_oneseq_32_advance_r`](../random.lm2#L1160):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
@@ -2407,16 +2521,18 @@ random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1780):**
+**Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1096):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -2436,15 +2552,17 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../random.lm2#L807):**
+**Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../random.lm2#L2058):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
@@ -2464,16 +2582,18 @@ random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1822):**
+**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1138):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -2493,15 +2613,17 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../random.lm2#L841):**
+**Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../random.lm2#L2092):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -2521,16 +2643,16 @@ random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `initstate` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `initstate` | `uint32_t` | — |
 
 ```c
 inline void pcg_oneseq_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_32_srandom_r`](../random.lm2#L1866):**
+**Форма вызова [`pcg_oneseq_32_srandom_r`](../random.lm2#L1182):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
@@ -2550,15 +2672,15 @@ random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
 
 ```c
 inline void pcg_oneseq_32_step_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_32_step_r`](../random.lm2#L859):**
+**Форма вызова [`pcg_oneseq_32_step_r`](../random.lm2#L2110):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_step_r(input_rng)
@@ -2578,16 +2700,18 @@ random\pcg_c\pcg_oneseq_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1786):**
+**Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1102):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -2607,15 +2731,17 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../random.lm2#L812):**
+**Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../random.lm2#L2063):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
@@ -2635,16 +2761,18 @@ random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1792):**
+**Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1108):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -2664,15 +2792,17 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_oneseq_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../random.lm2#L817):**
+**Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../random.lm2#L2068):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
@@ -2692,16 +2822,16 @@ random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `delta` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `delta` | `uint64_t` | — |
 
 ```c
 inline void pcg_oneseq_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_64_advance_r`](../random.lm2#L1996):**
+**Форма вызова [`pcg_oneseq_64_advance_r`](../random.lm2#L1312):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
@@ -2721,16 +2851,18 @@ random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1908):**
+**Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1224):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -2750,15 +2882,17 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../random.lm2#L894):**
+**Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../random.lm2#L2145):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
@@ -2778,16 +2912,18 @@ random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1962):**
+**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1278):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -2807,15 +2943,17 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../random.lm2#L939):**
+**Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../random.lm2#L2190):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -2835,16 +2973,16 @@ random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `initstate` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `initstate` | `uint64_t` | — |
 
 ```c
 inline void pcg_oneseq_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_64_srandom_r`](../random.lm2#L2018):**
+**Форма вызова [`pcg_oneseq_64_srandom_r`](../random.lm2#L1334):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
@@ -2864,15 +3002,15 @@ random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
 
 ```c
 inline void pcg_oneseq_64_step_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_64_step_r`](../random.lm2#L968):**
+**Форма вызова [`pcg_oneseq_64_step_r`](../random.lm2#L2219):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_step_r(input_rng)
@@ -2892,16 +3030,18 @@ random\pcg_c\pcg_oneseq_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1914):**
+**Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1230):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -2921,15 +3061,17 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../random.lm2#L899):**
+**Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../random.lm2#L2150):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
@@ -2949,16 +3091,18 @@ random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1920):**
+**Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1236):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -2978,15 +3122,17 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../random.lm2#L904):**
+**Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../random.lm2#L2155):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
@@ -3006,16 +3152,18 @@ random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1926):**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1242):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -3035,7 +3183,9 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
@@ -3043,9 +3193,9 @@ inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 
 function генерации для XSL RR ( определены только для type "large")
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../random.lm2#L910):**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../random.lm2#L2161):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
@@ -3063,16 +3213,18 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1968):**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1284):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -3092,7 +3244,9 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
@@ -3100,9 +3254,9 @@ inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng 
 
 function генерации для XSL RR RR ( определены только для type "large")
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L945):**
+**Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L2196):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -3120,16 +3274,16 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `delta` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `delta` | `uint8_t` | — |
 
 ```c
 inline void pcg_oneseq_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_8_advance_r`](../random.lm2#L2052):**
+**Форма вызова [`pcg_oneseq_8_advance_r`](../random.lm2#L1368):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
@@ -3149,16 +3303,18 @@ random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_8 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L2036):**
+**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L1352):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -3178,7 +3334,9 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
@@ -3186,9 +3344,9 @@ inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
 
 function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../random.lm2#L985):**
+**Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../random.lm2#L2236):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -3206,8 +3364,8 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `initstate` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `initstate` | `uint8_t` | — |
 
 ```c
 inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
@@ -3215,9 +3373,9 @@ inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstat
 
 function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_8_srandom_r`](../random.lm2#L2076):**
+**Форма вызова [`pcg_oneseq_8_srandom_r`](../random.lm2#L1392):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
@@ -3235,7 +3393,7 @@ random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `rng` | `@struct_pcg_state_8` | — |
 
 ```c
 inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
@@ -3243,9 +3401,9 @@ inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
 
 function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_oneseq_8_step_r`](../random.lm2#L1000):**
+**Форма вызова [`pcg_oneseq_8_step_r`](../random.lm2#L2251):**
 
 ```lm2
 random\pcg_c\pcg_oneseq_8_step_r(input_rng)
@@ -3263,15 +3421,17 @@ random\pcg_c\pcg_oneseq_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_rxs_m_128_64 ( pcg128_t state )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_rxs_m_128_64`](../random.lm2#L1248):**
+**Форма вызова [`pcg_output_rxs_m_128_64`](../random.lm2#L1826):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_128_64(input_state)
@@ -3291,7 +3451,9 @@ random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint16_t` | — |
+| `state` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
@@ -3299,9 +3461,9 @@ inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
 
 RXS М
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_output_rxs_m_16_8`](../random.lm2#L1299):**
+**Форма вызова [`pcg_output_rxs_m_16_8`](../random.lm2#L2578):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_16_8(input_state)
@@ -3319,15 +3481,17 @@ random\pcg_c\pcg_output_rxs_m_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint32_t` | — |
+| `state` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_output_rxs_m_32_16 ( uint32_t state )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_output_rxs_m_32_16`](../random.lm2#L1355):**
+**Форма вызова [`pcg_output_rxs_m_32_16`](../random.lm2#L2634):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_32_16(input_state)
@@ -3347,15 +3511,17 @@ random\pcg_c\pcg_output_rxs_m_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_output_rxs_m_64_32 ( uint64_t state )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_output_rxs_m_64_32`](../random.lm2#L1433):**
+**Форма вызова [`pcg_output_rxs_m_64_32`](../random.lm2#L2712):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_64_32(input_state)
@@ -3375,15 +3541,17 @@ random\pcg_c\pcg_output_rxs_m_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_output_rxs_m_xs_128_128 ( pcg128_t state )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_output_rxs_m_xs_128_128`](../random.lm2#L1219):**
+**Форма вызова [`pcg_output_rxs_m_xs_128_128`](../random.lm2#L1797):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
@@ -3403,15 +3571,17 @@ random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint16_t` | — |
+| `state` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_output_rxs_m_xs_16_16 ( uint16_t state )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_output_rxs_m_xs_16_16`](../random.lm2#L1273):**
+**Форма вызова [`pcg_output_rxs_m_xs_16_16`](../random.lm2#L2552):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
@@ -3431,15 +3601,17 @@ random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint32_t` | — |
+| `state` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_output_rxs_m_xs_32_32 ( uint32_t state )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_output_rxs_m_xs_32_32`](../random.lm2#L1330):**
+**Форма вызова [`pcg_output_rxs_m_xs_32_32`](../random.lm2#L2609):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
@@ -3459,15 +3631,17 @@ random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_rxs_m_xs_64_64 ( uint64_t state )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_rxs_m_xs_64_64`](../random.lm2#L1402):**
+**Форма вызова [`pcg_output_rxs_m_xs_64_64`](../random.lm2#L2681):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
@@ -3487,7 +3661,9 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint8_t` | — |
+| `state` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
@@ -3495,9 +3671,9 @@ inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
 
 RXS М XS
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_output_rxs_m_xs_8_8`](../random.lm2#L1460):**
+**Форма вызова [`pcg_output_rxs_m_xs_8_8`](../random.lm2#L2739):**
 
 ```lm2
 random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
@@ -3515,15 +3691,17 @@ random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_xsh_rr_128_64 ( pcg128_t state )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_xsh_rr_128_64`](../random.lm2#L1253):**
+**Форма вызова [`pcg_output_xsh_rr_128_64`](../random.lm2#L1831):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
@@ -3543,7 +3721,9 @@ random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint16_t` | — |
+| `state` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
@@ -3551,9 +3731,9 @@ inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
 
 XSH RR
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_output_xsh_rr_16_8`](../random.lm2#L1305):**
+**Форма вызова [`pcg_output_xsh_rr_16_8`](../random.lm2#L2584):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
@@ -3571,15 +3751,17 @@ random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint32_t` | — |
+| `state` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_output_xsh_rr_32_16 ( uint32_t state )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_output_xsh_rr_32_16`](../random.lm2#L1360):**
+**Форма вызова [`pcg_output_xsh_rr_32_16`](../random.lm2#L2639):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
@@ -3599,15 +3781,17 @@ random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_output_xsh_rr_64_32 ( uint64_t state )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_output_xsh_rr_64_32`](../random.lm2#L1438):**
+**Форма вызова [`pcg_output_xsh_rr_64_32`](../random.lm2#L2717):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
@@ -3627,15 +3811,17 @@ random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_xsh_rs_128_64 ( pcg128_t state )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_xsh_rs_128_64`](../random.lm2#L1258):**
+**Форма вызова [`pcg_output_xsh_rs_128_64`](../random.lm2#L1836):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
@@ -3655,7 +3841,9 @@ random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint16_t` | — |
+| `state` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
@@ -3663,9 +3851,9 @@ inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
 
 XSH RS
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_output_xsh_rs_16_8`](../random.lm2#L1311):**
+**Форма вызова [`pcg_output_xsh_rs_16_8`](../random.lm2#L2590):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
@@ -3683,15 +3871,17 @@ random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint32_t` | — |
+| `state` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_output_xsh_rs_32_16 ( uint32_t state )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_output_xsh_rs_32_16`](../random.lm2#L1365):**
+**Форма вызова [`pcg_output_xsh_rs_32_16`](../random.lm2#L2644):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
@@ -3711,15 +3901,17 @@ random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_output_xsh_rs_64_32 ( uint64_t state )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_output_xsh_rs_64_32`](../random.lm2#L1443):**
+**Форма вызова [`pcg_output_xsh_rs_64_32`](../random.lm2#L2722):**
 
 ```lm2
 random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
@@ -3739,15 +3931,17 @@ random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_xsl_rr_128_64 ( pcg128_t state )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_xsl_rr_128_64`](../random.lm2#L1263):**
+**Форма вызова [`pcg_output_xsl_rr_128_64`](../random.lm2#L1841):**
 
 ```lm2
 random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
@@ -3767,7 +3961,9 @@ random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
@@ -3775,9 +3971,9 @@ inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
 
 XSL RR (определен только для >= bit 64)
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_output_xsl_rr_64_32`](../random.lm2#L1449):**
+**Форма вызова [`pcg_output_xsl_rr_64_32`](../random.lm2#L2728):**
 
 ```lm2
 random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
@@ -3795,15 +3991,17 @@ random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.pcg128_t` | — |
+| `state` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_output_xsl_rr_rr_128_128 ( pcg128_t state )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../random.lm2#L1224):**
+**Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../random.lm2#L1802):**
 
 ```lm2
 random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
@@ -3823,7 +4021,9 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.uint64_t` | — |
+| `state` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
@@ -3831,9 +4031,9 @@ inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
 
 XSL RR RR (определен только для >= bit 64)
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../random.lm2#L1408):**
+**Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../random.lm2#L2687):**
 
 ```lm2
 random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
@@ -3851,16 +4051,18 @@ random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.pcg128_t` | — |
-| `rot` | `unsigned` | — |
+| `value` | `pcg128_t` | — |
+| `rot` | `uint` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_rotr_128 ( pcg128_t value , unsigned int rot )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_rotr_128`](../random.lm2#L2389):**
+**Форма вызова [`pcg_rotr_128`](../random.lm2#L792):**
 
 ```lm2
 random\pcg_c\pcg_rotr_128(input_value input_rot)
@@ -3880,16 +4082,18 @@ random\pcg_c\pcg_rotr_128(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint16_t` | — |
-| `rot` | `unsigned` | — |
+| `value` | `uint16_t` | — |
+| `rot` | `uint` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_rotr_16 ( uint16_t value , unsigned int rot )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_rotr_16`](../random.lm2#L2401):**
+**Форма вызова [`pcg_rotr_16`](../random.lm2#L1705):**
 
 ```lm2
 random\pcg_c\pcg_rotr_16(input_value input_rot)
@@ -3909,16 +4113,18 @@ random\pcg_c\pcg_rotr_16(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint32_t` | — |
-| `rot` | `unsigned` | — |
+| `value` | `uint32_t` | — |
+| `rot` | `uint` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_rotr_32 ( uint32_t value , unsigned int rot )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_rotr_32`](../random.lm2#L2413):**
+**Форма вызова [`pcg_rotr_32`](../random.lm2#L1717):**
 
 ```lm2
 random\pcg_c\pcg_rotr_32(input_value input_rot)
@@ -3938,16 +4144,18 @@ random\pcg_c\pcg_rotr_32(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint64_t` | — |
-| `rot` | `unsigned` | — |
+| `value` | `uint64_t` | — |
+| `rot` | `uint` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_rotr_64 ( uint64_t value , unsigned int rot )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_rotr_64`](../random.lm2#L2425):**
+**Форма вызова [`pcg_rotr_64`](../random.lm2#L1729):**
 
 ```lm2
 random\pcg_c\pcg_rotr_64(input_value input_rot)
@@ -3967,8 +4175,10 @@ random\pcg_c\pcg_rotr_64(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.uint8_t` | — |
-| `rot` | `unsigned` | — |
+| `value` | `uint8_t` | — |
+| `rot` | `uint` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
@@ -3976,9 +4186,9 @@ inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
 
 Поворот вспомогательных function.
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_rotr_8`](../random.lm2#L2438):**
+**Форма вызова [`pcg_rotr_8`](../random.lm2#L1742):**
 
 ```lm2
 random\pcg_c\pcg_rotr_8(input_value input_rot)
@@ -3996,16 +4206,16 @@ random\pcg_c\pcg_rotr_8(input_value input_rot)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `delta` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `delta` | `pcg128_t` | — |
 
 ```c
 inline void pcg_setseq_128_advance_r ( struct pcg_state_setseq_128 * rng , pcg128_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_128_advance_r`](../random.lm2#L2110):**
+**Форма вызова [`pcg_setseq_128_advance_r`](../random.lm2#L1426):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
@@ -4025,16 +4235,18 @@ random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_rxs_m_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L2122):**
+**Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../random.lm2#L1451):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -4054,15 +4266,17 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_rxs_m_64_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../random.lm2#L1029):**
+**Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../random.lm2#L2280):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
@@ -4082,16 +4296,18 @@ random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_setseq_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_setseq_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L2094):**
+**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1410):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -4111,15 +4327,17 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_setseq_128_rxs_m_xs_128_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../random.lm2#L1015):**
+**Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../random.lm2#L2266):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
@@ -4139,17 +4357,17 @@ random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `initstate` | `c.pcg128_t` | — |
-| `initseq` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `initstate` | `pcg128_t` | — |
+| `initseq` | `pcg128_t` | — |
 
 ```c
 inline void pcg_setseq_128_srandom_r ( struct pcg_state_setseq_128 * rng , pcg128_t initstate , pcg128_t initseq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_128_srandom_r`](../random.lm2#L2153):**
+**Форма вызова [`pcg_setseq_128_srandom_r`](../random.lm2#L1439):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
@@ -4169,15 +4387,15 @@ random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
 
 ```c
 inline void pcg_setseq_128_step_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_128_step_r`](../random.lm2#L1052):**
+**Форма вызова [`pcg_setseq_128_step_r`](../random.lm2#L2303):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_step_r(input_rng)
@@ -4197,16 +4415,18 @@ random\pcg_c\pcg_setseq_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rr_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L2128):**
+**Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1457):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -4226,15 +4446,17 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rr_64_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../random.lm2#L1034):**
+**Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../random.lm2#L2285):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
@@ -4254,16 +4476,18 @@ random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rs_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L2134):**
+**Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1463):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -4283,15 +4507,17 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsh_rs_64_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../random.lm2#L1039):**
+**Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../random.lm2#L2290):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
@@ -4311,16 +4537,18 @@ random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsl_rr_64_boundedrand_r ( struct pcg_state_setseq_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L2140):**
+**Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1469):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -4340,15 +4568,17 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_128_xsl_rr_64_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../random.lm2#L1044):**
+**Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../random.lm2#L2295):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
@@ -4368,16 +4598,18 @@ random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_setseq_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L2100):**
+**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1416):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -4397,15 +4629,17 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_128_792efa7b7c` | — |
+| `rng` | `@struct_pcg_state_setseq_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_setseq_128_xsl_rr_rr_128_random_r ( struct pcg_state_setseq_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L1020):**
+**Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../random.lm2#L2271):**
 
 ```lm2
 random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
@@ -4425,16 +4659,16 @@ random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `delta` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `delta` | `uint16_t` | — |
 
 ```c
 inline void pcg_setseq_16_advance_r ( struct pcg_state_setseq_16 * rng , uint16_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_16_advance_r`](../random.lm2#L2188):**
+**Форма вызова [`pcg_setseq_16_advance_r`](../random.lm2#L1491):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
@@ -4454,16 +4688,18 @@ random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_rxs_m_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L2200):**
+**Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../random.lm2#L1516):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -4483,15 +4719,17 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_rxs_m_8_random_r ( struct pcg_state_setseq_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../random.lm2#L1071):**
+**Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../random.lm2#L2322):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
@@ -4511,16 +4749,18 @@ random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L2178):**
+**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1481):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -4540,15 +4780,17 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_16_rxs_m_xs_16_random_r ( struct pcg_state_setseq_16 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../random.lm2#L1062):**
+**Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../random.lm2#L2313):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
@@ -4568,17 +4810,17 @@ random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `initstate` | `c.uint16_t` | — |
-| `initseq` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `initstate` | `uint16_t` | — |
+| `initseq` | `uint16_t` | — |
 
 ```c
 inline void pcg_setseq_16_srandom_r ( struct pcg_state_setseq_16 * rng , uint16_t initstate , uint16_t initseq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_16_srandom_r`](../random.lm2#L2166):**
+**Форма вызова [`pcg_setseq_16_srandom_r`](../random.lm2#L1504):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
@@ -4598,15 +4840,15 @@ random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
 
 ```c
 inline void pcg_setseq_16_step_r ( struct pcg_state_setseq_16 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_16_step_r`](../random.lm2#L1089):**
+**Форма вызова [`pcg_setseq_16_step_r`](../random.lm2#L2340):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_step_r(input_rng)
@@ -4626,16 +4868,18 @@ random\pcg_c\pcg_setseq_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rr_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L2206):**
+**Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1522):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -4655,15 +4899,17 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rr_8_random_r ( struct pcg_state_setseq_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../random.lm2#L1076):**
+**Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../random.lm2#L2327):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
@@ -4683,16 +4929,18 @@ random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rs_8_boundedrand_r ( struct pcg_state_setseq_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L2212):**
+**Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1528):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -4712,15 +4960,17 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_16_1cd2c8ea5a` | — |
+| `rng` | `@struct_pcg_state_setseq_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_16_xsh_rs_8_random_r ( struct pcg_state_setseq_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../random.lm2#L1081):**
+**Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../random.lm2#L2332):**
 
 ```lm2
 random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
@@ -4740,16 +4990,16 @@ random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `delta` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `delta` | `uint32_t` | — |
 
 ```c
 inline void pcg_setseq_32_advance_r ( struct pcg_state_setseq_32 * rng , uint32_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_32_advance_r`](../random.lm2#L2258):**
+**Форма вызова [`pcg_setseq_32_advance_r`](../random.lm2#L1574):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
@@ -4769,16 +5019,18 @@ random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_rxs_m_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L2224):**
+**Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../random.lm2#L1540):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -4798,15 +5050,17 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_rxs_m_16_random_r ( struct pcg_state_setseq_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../random.lm2#L1099):**
+**Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../random.lm2#L2350):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
@@ -4826,16 +5080,18 @@ random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L2248):**
+**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1564):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -4855,15 +5111,17 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_32_rxs_m_xs_32_random_r ( struct pcg_state_setseq_32 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../random.lm2#L1118):**
+**Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../random.lm2#L2369):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
@@ -4883,17 +5141,17 @@ random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `initstate` | `c.uint32_t` | — |
-| `initseq` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `initstate` | `uint32_t` | — |
+| `initseq` | `uint32_t` | — |
 
 ```c
 inline void pcg_setseq_32_srandom_r ( struct pcg_state_setseq_32 * rng , uint32_t initstate , uint32_t initseq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_32_srandom_r`](../random.lm2#L2271):**
+**Форма вызова [`pcg_setseq_32_srandom_r`](../random.lm2#L1587):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
@@ -4913,15 +5171,15 @@ random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
 
 ```c
 inline void pcg_setseq_32_step_r ( struct pcg_state_setseq_32 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_32_step_r`](../random.lm2#L1126):**
+**Форма вызова [`pcg_setseq_32_step_r`](../random.lm2#L2377):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_step_r(input_rng)
@@ -4941,16 +5199,18 @@ random\pcg_c\pcg_setseq_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rr_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L2230):**
+**Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1546):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -4970,15 +5230,17 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rr_16_random_r ( struct pcg_state_setseq_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../random.lm2#L1104):**
+**Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../random.lm2#L2355):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
@@ -4998,16 +5260,18 @@ random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rs_16_boundedrand_r ( struct pcg_state_setseq_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L2236):**
+**Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1552):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -5027,15 +5291,17 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_32_ab0b1f6cd3` | — |
+| `rng` | `@struct_pcg_state_setseq_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_setseq_32_xsh_rs_16_random_r ( struct pcg_state_setseq_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../random.lm2#L1109):**
+**Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../random.lm2#L2360):**
 
 ```lm2
 random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
@@ -5055,16 +5321,16 @@ random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `delta` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `delta` | `uint64_t` | — |
 
 ```c
 inline void pcg_setseq_64_advance_r ( struct pcg_state_setseq_64 * rng , uint64_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_64_advance_r`](../random.lm2#L2329):**
+**Форма вызова [`pcg_setseq_64_advance_r`](../random.lm2#L1645):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
@@ -5084,16 +5350,18 @@ random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_rxs_m_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L2283):**
+**Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../random.lm2#L1599):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -5113,15 +5381,17 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_rxs_m_32_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../random.lm2#L1136):**
+**Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../random.lm2#L2387):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
@@ -5141,16 +5411,18 @@ random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L2313):**
+**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1629):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -5170,15 +5442,17 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_64_rxs_m_xs_64_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../random.lm2#L1160):**
+**Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../random.lm2#L2411):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
@@ -5198,17 +5472,17 @@ random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `initstate` | `c.uint64_t` | — |
-| `initseq` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `initstate` | `uint64_t` | — |
+| `initseq` | `uint64_t` | — |
 
 ```c
 inline void pcg_setseq_64_srandom_r ( struct pcg_state_setseq_64 * rng , uint64_t initstate , uint64_t initseq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_64_srandom_r`](../random.lm2#L2342):**
+**Форма вызова [`pcg_setseq_64_srandom_r`](../random.lm2#L1658):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
@@ -5228,15 +5502,15 @@ random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
 
 ```c
 inline void pcg_setseq_64_step_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_64_step_r`](../random.lm2#L1173):**
+**Форма вызова [`pcg_setseq_64_step_r`](../random.lm2#L2424):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_step_r(input_rng)
@@ -5256,16 +5530,18 @@ random\pcg_c\pcg_setseq_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rr_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L2289):**
+**Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1605):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -5285,15 +5561,17 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rr_32_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../random.lm2#L1141):**
+**Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../random.lm2#L2392):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
@@ -5313,16 +5591,18 @@ random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rs_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L2295):**
+**Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1611):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -5342,15 +5622,17 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsh_rs_32_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../random.lm2#L1146):**
+**Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../random.lm2#L2397):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
@@ -5370,16 +5652,18 @@ random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsl_rr_32_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L2301):**
+**Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1617):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -5399,15 +5683,17 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_setseq_64_xsl_rr_32_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../random.lm2#L1151):**
+**Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../random.lm2#L2402):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
@@ -5427,16 +5713,18 @@ random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_setseq_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L2319):**
+**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1635):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -5456,15 +5744,17 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_64_e6c1b0aaf3` | — |
+| `rng` | `@struct_pcg_state_setseq_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_setseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_setseq_64 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L1165):**
+**Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../random.lm2#L2416):**
 
 ```lm2
 random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
@@ -5484,16 +5774,16 @@ random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
-| `delta` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | — |
+| `delta` | `uint8_t` | — |
 
 ```c
 inline void pcg_setseq_8_advance_r ( struct pcg_state_setseq_8 * rng , uint8_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_8_advance_r`](../random.lm2#L2364):**
+**Форма вызова [`pcg_setseq_8_advance_r`](../random.lm2#L1680):**
 
 ```lm2
 random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
@@ -5513,16 +5803,18 @@ random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_8_rxs_m_xs_8_boundedrand_r ( struct pcg_state_setseq_8 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L2354):**
+**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../random.lm2#L1670):**
 
 ```lm2
 random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
@@ -5542,15 +5834,17 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_setseq_8_rxs_m_xs_8_random_r ( struct pcg_state_setseq_8 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../random.lm2#L1183):**
+**Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../random.lm2#L2434):**
 
 ```lm2
 random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
@@ -5570,17 +5864,17 @@ random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
-| `initstate` | `c.uint8_t` | — |
-| `initseq` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | — |
+| `initstate` | `uint8_t` | — |
+| `initseq` | `uint8_t` | — |
 
 ```c
 inline void pcg_setseq_8_srandom_r ( struct pcg_state_setseq_8 * rng , uint8_t initstate , uint8_t initseq )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_8_srandom_r`](../random.lm2#L2377):**
+**Форма вызова [`pcg_setseq_8_srandom_r`](../random.lm2#L1693):**
 
 ```lm2
 random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
@@ -5600,15 +5894,15 @@ random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_setseq_8_c06601654e` | — |
+| `rng` | `@struct_pcg_state_setseq_8` | — |
 
 ```c
 inline void pcg_setseq_8_step_r ( struct pcg_state_setseq_8 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_setseq_8_step_r`](../random.lm2#L1191):**
+**Форма вызова [`pcg_setseq_8_step_r`](../random.lm2#L2442):**
 
 ```lm2
 random\pcg_c\pcg_setseq_8_step_r(input_rng)
@@ -5628,16 +5922,16 @@ random\pcg_c\pcg_setseq_8_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `delta` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `delta` | `pcg128_t` | — |
 
 ```c
 inline void pcg_unique_128_advance_r ( struct pcg_state_128 * rng , pcg128_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_128_advance_r`](../random.lm2#L1528):**
+**Форма вызова [`pcg_unique_128_advance_r`](../random.lm2#L844):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
@@ -5657,16 +5951,18 @@ random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_rxs_m_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../random.lm2#L1610):**
+**Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../random.lm2#L926):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
@@ -5686,15 +5982,17 @@ random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_rxs_m_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../random.lm2#L664):**
+**Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../random.lm2#L1915):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
@@ -5714,16 +6012,18 @@ random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_unique_128_rxs_m_xs_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L1500):**
+**Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../random.lm2#L816):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
@@ -5743,15 +6043,17 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_unique_128_rxs_m_xs_128_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../random.lm2#L610):**
+**Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../random.lm2#L1861):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
@@ -5771,16 +6073,16 @@ random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `initstate` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `initstate` | `pcg128_t` | — |
 
 ```c
 inline void pcg_unique_128_srandom_r ( struct pcg_state_128 * rng , pcg128_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_128_srandom_r`](../random.lm2#L1550):**
+**Форма вызова [`pcg_unique_128_srandom_r`](../random.lm2#L866):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
@@ -5800,15 +6102,15 @@ random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
 
 ```c
 inline void pcg_unique_128_step_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_128_step_r`](../random.lm2#L697):**
+**Форма вызова [`pcg_unique_128_step_r`](../random.lm2#L1948):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_step_r(input_rng)
@@ -5828,16 +6130,18 @@ random\pcg_c\pcg_unique_128_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../random.lm2#L1616):**
+**Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../random.lm2#L932):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
@@ -5857,15 +6161,17 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../random.lm2#L669):**
+**Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../random.lm2#L1920):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
@@ -5885,16 +6191,18 @@ random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rs_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../random.lm2#L1622):**
+**Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../random.lm2#L938):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
@@ -5914,15 +6222,17 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsh_rs_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../random.lm2#L674):**
+**Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../random.lm2#L1925):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
@@ -5942,16 +6252,18 @@ random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsl_rr_64_boundedrand_r ( struct pcg_state_128 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../random.lm2#L1628):**
+**Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../random.lm2#L944):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
@@ -5971,15 +6283,17 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_128_xsl_rr_64_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../random.lm2#L679):**
+**Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../random.lm2#L1930):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
@@ -5999,16 +6313,18 @@ random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
-| `bound` | `c.pcg128_t` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+| `bound` | `pcg128_t` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_unique_128_xsl_rr_rr_128_boundedrand_r ( struct pcg_state_128 * rng , pcg128_t bound )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L1506):**
+**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../random.lm2#L822):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
@@ -6028,15 +6344,17 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_128_74d4358782` | — |
+| `rng` | `@struct_pcg_state_128` | — |
+
+**Тип результата LMX:** `pcg128_t`.
 
 ```c
 inline pcg128_t pcg_unique_128_xsl_rr_rr_128_random_r ( struct pcg_state_128 * rng )
 ```
 
-**Native result:** `pcg128_t`.
+**Нативный результат:** `pcg128_t`.
 
-**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../random.lm2#L615):**
+**Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../random.lm2#L1866):**
 
 ```lm2
 random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
@@ -6056,16 +6374,16 @@ random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `delta` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `delta` | `uint16_t` | — |
 
 ```c
 inline void pcg_unique_16_advance_r ( struct pcg_state_16 * rng , uint16_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_16_advance_r`](../random.lm2#L1668):**
+**Форма вызова [`pcg_unique_16_advance_r`](../random.lm2#L984):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
@@ -6085,16 +6403,18 @@ random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_rxs_m_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../random.lm2#L1738):**
+**Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../random.lm2#L1054):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
@@ -6114,15 +6434,17 @@ random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../random.lm2#L754):**
+**Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../random.lm2#L2005):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
@@ -6142,16 +6464,18 @@ random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_16_rxs_m_xs_16_boundedrand_r ( struct pcg_state_16 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L1646):**
+**Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../random.lm2#L962):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
@@ -6171,15 +6495,17 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_16_rxs_m_xs_16_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../random.lm2#L712):**
+**Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../random.lm2#L1963):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
@@ -6199,16 +6525,16 @@ random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `initstate` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `initstate` | `uint16_t` | — |
 
 ```c
 inline void pcg_unique_16_srandom_r ( struct pcg_state_16 * rng , uint16_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_16_srandom_r`](../random.lm2#L1690):**
+**Форма вызова [`pcg_unique_16_srandom_r`](../random.lm2#L1006):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
@@ -6228,15 +6554,15 @@ random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
 
 ```c
 inline void pcg_unique_16_step_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_16_step_r`](../random.lm2#L782):**
+**Форма вызова [`pcg_unique_16_step_r`](../random.lm2#L2033):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_step_r(input_rng)
@@ -6256,16 +6582,18 @@ random\pcg_c\pcg_unique_16_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rr_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1744):**
+**Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../random.lm2#L1060):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
@@ -6285,15 +6613,17 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../random.lm2#L759):**
+**Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../random.lm2#L2010):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
@@ -6313,16 +6643,18 @@ random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
-| `bound` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+| `bound` | `uint8_t` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rs_8_boundedrand_r ( struct pcg_state_16 * rng , uint8_t bound )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1750):**
+**Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../random.lm2#L1066):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
@@ -6342,15 +6674,17 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_16_7cbff6e0d7` | — |
+| `rng` | `@struct_pcg_state_16` | — |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 inline uint8_t pcg_unique_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 ```
 
-**Native result:** `uint8_t`.
+**Нативный результат:** `uint8_t`.
 
-**Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../random.lm2#L764):**
+**Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../random.lm2#L2015):**
 
 ```lm2
 random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
@@ -6370,16 +6704,16 @@ random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `delta` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `delta` | `uint32_t` | — |
 
 ```c
 inline void pcg_unique_32_advance_r ( struct pcg_state_32 * rng , uint32_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_32_advance_r`](../random.lm2#L1850):**
+**Форма вызова [`pcg_unique_32_advance_r`](../random.lm2#L1166):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
@@ -6399,16 +6733,18 @@ random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_rxs_m_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../random.lm2#L1798):**
+**Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../random.lm2#L1114):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
@@ -6428,15 +6764,17 @@ random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_rxs_m_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../random.lm2#L822):**
+**Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../random.lm2#L2073):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
@@ -6456,16 +6794,18 @@ random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_32_rxs_m_xs_32_boundedrand_r ( struct pcg_state_32 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1828):**
+**Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../random.lm2#L1144):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
@@ -6485,15 +6825,17 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_32_rxs_m_xs_32_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../random.lm2#L846):**
+**Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../random.lm2#L2097):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
@@ -6513,16 +6855,16 @@ random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `initstate` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `initstate` | `uint32_t` | — |
 
 ```c
 inline void pcg_unique_32_srandom_r ( struct pcg_state_32 * rng , uint32_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_32_srandom_r`](../random.lm2#L1872):**
+**Форма вызова [`pcg_unique_32_srandom_r`](../random.lm2#L1188):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
@@ -6542,15 +6884,15 @@ random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
 
 ```c
 inline void pcg_unique_32_step_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_32_step_r`](../random.lm2#L864):**
+**Форма вызова [`pcg_unique_32_step_r`](../random.lm2#L2115):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_step_r(input_rng)
@@ -6570,16 +6912,18 @@ random\pcg_c\pcg_unique_32_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rr_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1804):**
+**Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../random.lm2#L1120):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
@@ -6599,15 +6943,17 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rr_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../random.lm2#L827):**
+**Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../random.lm2#L2078):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
@@ -6627,16 +6973,18 @@ random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
-| `bound` | `c.uint16_t` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+| `bound` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rs_16_boundedrand_r ( struct pcg_state_32 * rng , uint16_t bound )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1810):**
+**Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../random.lm2#L1126):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
@@ -6656,15 +7004,17 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_32_3f3bca7386` | — |
+| `rng` | `@struct_pcg_state_32` | — |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 inline uint16_t pcg_unique_32_xsh_rs_16_random_r ( struct pcg_state_32 * rng )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../random.lm2#L832):**
+**Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../random.lm2#L2083):**
 
 ```lm2
 random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
@@ -6684,16 +7034,16 @@ random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `delta` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `delta` | `uint64_t` | — |
 
 ```c
 inline void pcg_unique_64_advance_r ( struct pcg_state_64 * rng , uint64_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_64_advance_r`](../random.lm2#L2002):**
+**Форма вызова [`pcg_unique_64_advance_r`](../random.lm2#L1318):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
@@ -6713,16 +7063,18 @@ random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_rxs_m_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../random.lm2#L1932):**
+**Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../random.lm2#L1248):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
@@ -6742,15 +7094,17 @@ random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_rxs_m_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../random.lm2#L915):**
+**Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../random.lm2#L2166):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
@@ -6770,16 +7124,18 @@ random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_64_rxs_m_xs_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1974):**
+**Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../random.lm2#L1290):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
@@ -6799,15 +7155,17 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_64_rxs_m_xs_64_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../random.lm2#L950):**
+**Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../random.lm2#L2201):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
@@ -6827,16 +7185,16 @@ random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `initstate` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `initstate` | `uint64_t` | — |
 
 ```c
 inline void pcg_unique_64_srandom_r ( struct pcg_state_64 * rng , uint64_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_64_srandom_r`](../random.lm2#L2024):**
+**Форма вызова [`pcg_unique_64_srandom_r`](../random.lm2#L1340):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
@@ -6856,15 +7214,15 @@ random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
 
 ```c
 inline void pcg_unique_64_step_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_64_step_r`](../random.lm2#L973):**
+**Форма вызова [`pcg_unique_64_step_r`](../random.lm2#L2224):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_step_r(input_rng)
@@ -6884,16 +7242,18 @@ random\pcg_c\pcg_unique_64_step_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1938):**
+**Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../random.lm2#L1254):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
@@ -6913,15 +7273,17 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../random.lm2#L920):**
+**Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../random.lm2#L2171):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
@@ -6941,16 +7303,18 @@ random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rs_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1944):**
+**Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../random.lm2#L1260):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
@@ -6970,15 +7334,17 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsh_rs_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../random.lm2#L925):**
+**Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../random.lm2#L2176):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
@@ -6998,16 +7364,18 @@ random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint32_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsl_rr_32_boundedrand_r ( struct pcg_state_64 * rng , uint32_t bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1950):**
+**Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../random.lm2#L1266):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
@@ -7027,15 +7395,17 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 inline uint32_t pcg_unique_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../random.lm2#L930):**
+**Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../random.lm2#L2181):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
@@ -7055,16 +7425,18 @@ random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
-| `bound` | `c.uint64_t` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+| `bound` | `uint64_t` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_64_xsl_rr_rr_64_boundedrand_r ( struct pcg_state_64 * rng , uint64_t bound )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1980):**
+**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../random.lm2#L1296):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
@@ -7084,15 +7456,17 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_64_2d75b18fde` | — |
+| `rng` | `@struct_pcg_state_64` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 inline uint64_t pcg_unique_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../random.lm2#L955):**
+**Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../random.lm2#L2206):**
 
 ```lm2
 random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
@@ -7112,16 +7486,16 @@ random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `delta` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `delta` | `uint8_t` | — |
 
 ```c
 inline void pcg_unique_8_advance_r ( struct pcg_state_8 * rng , uint8_t delta )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_8_advance_r`](../random.lm2#L2058):**
+**Форма вызова [`pcg_unique_8_advance_r`](../random.lm2#L1374):**
 
 ```lm2
 random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
@@ -7141,16 +7515,16 @@ random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
-| `initstate` | `c.uint8_t` | — |
+| `rng` | `@struct_pcg_state_8` | — |
+| `initstate` | `uint8_t` | — |
 
 ```c
 inline void pcg_unique_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_8_srandom_r`](../random.lm2#L2082):**
+**Форма вызова [`pcg_unique_8_srandom_r`](../random.lm2#L1398):**
 
 ```lm2
 random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
@@ -7170,15 +7544,15 @@ random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rng` | `c.lmx_numeric_extra_pcg_c_struct_pcg_state_8_ab2afbf123` | — |
+| `rng` | `@struct_pcg_state_8` | — |
 
 ```c
 inline void pcg_unique_8_step_r ( struct pcg_state_8 * rng )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pcg_unique_8_step_r`](../random.lm2#L1005):**
+**Форма вызова [`pcg_unique_8_step_r`](../random.lm2#L2256):**
 
 ```lm2
 random\pcg_c\pcg_unique_8_step_r(input_rng)

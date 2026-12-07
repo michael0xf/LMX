@@ -14,9 +14,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -24,7 +26,7 @@ int chainback_viterbi27 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi27`](../code.lm2#L152):**
+**Call shape [`chainback_viterbi27`](../code.lm2#L214):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi27(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -45,9 +47,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -55,7 +59,7 @@ int chainback_viterbi29 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi29`](../code.lm2#L160):**
+**Call shape [`chainback_viterbi29`](../code.lm2#L222):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi29(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -76,9 +80,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -86,7 +92,7 @@ int chainback_viterbi39 ( void * vit , unsigned char * decoded , unsigned int n_
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi39`](../code.lm2#L168):**
+**Call shape [`chainback_viterbi39`](../code.lm2#L230):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi39(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -107,9 +113,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `decoded` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
-| `n_decoded_bits` | `unsigned` | — |
-| `_mystery` | `unsigned` | — |
+| `decoded` | `@uchar` | — |
+| `n_decoded_bits` | `uint` | — |
+| `_mystery` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n_decoded_bits , unsigned int _mystery )
@@ -117,7 +125,7 @@ int chainback_viterbi615 ( void * vit , unsigned char * decoded , unsigned int n
 
 **Native result:** `int`.
 
-**Call shape [`chainback_viterbi615`](../code.lm2#L176):**
+**Call shape [`chainback_viterbi615`](../code.lm2#L238):**
 
 ```lm2
 code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_decoded_bits input__mystery)
@@ -139,7 +147,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `inv_rate` | `size_t` | — |
 | `order` | `size_t` | — |
-| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
+| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+
+**LMX result type:** `@correct_convolutional`.
 
 ```c
 correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -151,7 +161,7 @@ If this call is successful, it returns a non-NULL pointer.
 
 **Native result:** `correct_convolutional *`.
 
-**Call shape [`correct_convolutional_create`](../code.lm2#L414):**
+**Call shape [`correct_convolutional_create`](../code.lm2#L446):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
@@ -169,10 +179,12 @@ Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -200,7 +212,7 @@ hard decoder
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode`](../code.lm2#L226):**
+**Call shape [`correct_convolutional_decode`](../code.lm2#L258):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -218,10 +230,12 @@ Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `conv` | `@correct_convolutional` | — |
+| `encoded` | `@const_correct_convolutional_soft_t` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -246,7 +260,7 @@ it fails, it returns -1.
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L263):**
+**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L295):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -264,7 +278,7 @@ Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | — |
 
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
@@ -274,7 +288,7 @@ correct_convolutional_destroy releases all resources associated with conv. This 
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_destroy`](../code.lm2#L472):**
+**Call shape [`correct_convolutional_destroy`](../code.lm2#L522):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_destroy(input_conv)
@@ -292,10 +306,12 @@ Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_len` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
@@ -315,7 +331,7 @@ assume that encoded length is long enough?
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode`](../code.lm2#L244):**
+**Call shape [`correct_convolutional_encode`](../code.lm2#L276):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
@@ -333,8 +349,10 @@ Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional` | — |
+| `conv` | `@correct_convolutional` | — |
 | `msg_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )
@@ -344,7 +362,7 @@ correct_convolutional_encode_len returns the number of *bits* in a msg_len of gi
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_encode_len`](../code.lm2#L278):**
+**Call shape [`correct_convolutional_encode_len`](../code.lm2#L310):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode_len(input_conv input_msg_len)
@@ -364,7 +382,9 @@ Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 |---|---|---|
 | `rate` | `size_t` | — |
 | `order` | `size_t` | — |
-| `poly` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_polynomial_t_abd0186d0f` | — |
+| `poly` | `@const_correct_convolutional_polynomial_t` | — |
+
+**LMX result type:** `@correct_convolutional_sse`.
 
 ```c
 correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )
@@ -374,7 +394,7 @@ SSE versions of libcorrect's convolutional encoder/decoder. These instances shou
 
 **Native result:** `correct_convolutional_sse *`.
 
-**Call shape [`correct_convolutional_sse_create`](../code.lm2#L429):**
+**Call shape [`correct_convolutional_sse_create`](../code.lm2#L461):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_create(input_rate input_order input_poly)
@@ -392,10 +412,12 @@ Source: [correct-sse.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -403,7 +425,7 @@ ssize_t correct_convolutional_sse_decode ( correct_convolutional_sse * conv , co
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L310):**
+**Call shape [`correct_convolutional_sse_decode`](../code.lm2#L326):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -423,10 +445,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_correct_convolutional_soft_t_d05e451b20` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `encoded` | `@const_correct_convolutional_soft_t` | — |
 | `num_encoded_bits` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
@@ -434,7 +458,7 @@ ssize_t correct_convolutional_sse_decode_soft ( correct_convolutional_sse * conv
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L294):**
+**Call shape [`correct_convolutional_sse_decode_soft`](../code.lm2#L357):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
@@ -454,7 +478,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | — |
 
 ```c
 void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
@@ -462,7 +486,7 @@ void correct_convolutional_sse_destroy ( correct_convolutional_sse * conv )
 
 **Native result:** `void`.
 
-**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L481):**
+**Call shape [`correct_convolutional_sse_destroy`](../code.lm2#L531):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_destroy(input_conv)
@@ -482,10 +506,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `conv` | `@correct_convolutional_sse` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_len` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
@@ -493,7 +519,7 @@ size_t correct_convolutional_sse_encode ( correct_convolutional_sse * conv , con
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L325):**
+**Call shape [`correct_convolutional_sse_encode`](../code.lm2#L341):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode(input_conv input_msg input_msg_len input_encoded)
@@ -513,8 +539,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `conv` | `@c.correct_convolutional_sse` | — |
+| `conv` | `@correct_convolutional_sse` | — |
 | `msg_len` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv , size_t msg_len )
@@ -522,7 +550,7 @@ size_t correct_convolutional_sse_encode_len ( correct_convolutional_sse * conv ,
 
 **Native result:** `size_t`.
 
-**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L337):**
+**Call shape [`correct_convolutional_sse_encode_len`](../code.lm2#L369):**
 
 ```lm2
 code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_msg_len)
@@ -542,10 +570,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `primitive_polynomial` | `c.uint16_t` | — |
-| `first_consecutive_root` | `c.uint8_t` | — |
-| `generator_root_gap` | `c.uint8_t` | — |
+| `primitive_polynomial` | `uint16_t` | — |
+| `first_consecutive_root` | `uint8_t` | — |
+| `generator_root_gap` | `uint8_t` | — |
 | `num_roots` | `size_t` | — |
+
+**LMX result type:** `@correct_reed_solomon`.
 
 ```c
 correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )
@@ -566,7 +596,7 @@ values produce valid codes.
 
 **Native result:** `correct_reed_solomon *`.
 
-**Call shape [`correct_reed_solomon_create`](../code.lm2#L52):**
+**Call shape [`correct_reed_solomon_create`](../code.lm2#L479):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
@@ -584,10 +614,12 @@ Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `encoded_length` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )
@@ -608,7 +640,7 @@ if it has decoded or -1 if it has encountered an error.
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode`](../code.lm2#L355):**
+**Call shape [`correct_reed_solomon_decode`](../code.lm2#L411):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode(input_rs input_encoded input_encoded_length input_msg)
@@ -626,12 +658,14 @@ Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `encoded` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `encoded` | `const_uint8_t_ptr` | — |
 | `encoded_length` | `size_t` | — |
-| `erasure_locations` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `erasure_locations` | `const_uint8_t_ptr` | — |
 | `erasure_length` | `size_t` | — |
-| `msg` | `@c.uint8_t` | — |
+| `msg` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )
@@ -660,7 +694,7 @@ if it has decoded or -1 if it has encountered an error.
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L397):**
+**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
@@ -678,7 +712,7 @@ Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
+| `rs` | `@correct_reed_solomon` | — |
 
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
@@ -688,7 +722,7 @@ correct_reed_solomon_destroy releases the resources associated with rs. This poi
 
 **Native result:** `void`.
 
-**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L492):**
+**Call shape [`correct_reed_solomon_destroy`](../code.lm2#L542):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_destroy(input_rs)
@@ -706,10 +740,12 @@ Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rs` | `@c.correct_reed_solomon` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_uint8_t_33acbbccd7` | — |
+| `rs` | `@correct_reed_solomon` | — |
+| `msg` | `const_uint8_t_ptr` | — |
 | `msg_length` | `size_t` | — |
-| `encoded` | `@c.uint8_t` | — |
+| `encoded` | `@uint8_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )
@@ -727,7 +763,7 @@ This function returns the number of bytes written to encoded.
 
 **Native result:** `ssize_t`.
 
-**Call shape [`correct_reed_solomon_encode`](../code.lm2#L373):**
+**Call shape [`correct_reed_solomon_encode`](../code.lm2#L429):**
 
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
@@ -747,6 +783,8 @@ Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * create_viterbi27 ( int num_decoded_bits )
 ```
@@ -757,7 +795,7 @@ Rate 1/2, k = 7
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi27`](../code.lm2#L16):**
+**Call shape [`create_viterbi27`](../code.lm2#L66):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi27(input_num_decoded_bits)
@@ -777,6 +815,8 @@ Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * create_viterbi29 ( int num_decoded_bits )
 ```
@@ -785,7 +825,7 @@ Rate 1/2, k = 9
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi29`](../code.lm2#L22):**
+**Call shape [`create_viterbi29`](../code.lm2#L72):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
@@ -805,6 +845,8 @@ Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * create_viterbi39 ( int num_decoded_bits )
 ```
@@ -813,7 +855,7 @@ Rate 1/3, k = 9
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi39`](../code.lm2#L28):**
+**Call shape [`create_viterbi39`](../code.lm2#L78):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
@@ -833,6 +875,8 @@ Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 |---|---|---|
 | `num_decoded_bits` | `int` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * create_viterbi615 ( int num_decoded_bits )
 ```
@@ -841,7 +885,7 @@ Rate 1/6, k = 15
 
 **Native result:** `void *`.
 
-**Call shape [`create_viterbi615`](../code.lm2#L34):**
+**Call shape [`create_viterbi615`](../code.lm2#L84):**
 
 ```lm2
 code\channel\libcorrect\create_viterbi615(input_num_decoded_bits)
@@ -860,7 +904,7 @@ Source: [fec_shim.c:233](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@` | — |
-| `block` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `block` | `@uchar` | — |
 | `erasure_locations` | `@int` | — |
 | `num_erasures` | `int` | — |
 
@@ -870,7 +914,7 @@ void decode_rs_char ( void * rs , unsigned char * block , int * erasure_location
 
 **Native result:** `void`.
 
-**Call shape [`decode_rs_char`](../code.lm2#L136):**
+**Call shape [`decode_rs_char`](../code.lm2#L198):**
 
 ```lm2
 code\channel\libcorrect\decode_rs_char(input_rs input_block input_erasure_locations input_num_erasures)
@@ -898,7 +942,7 @@ void delete_viterbi27 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi27`](../code.lm2#L446):**
+**Call shape [`delete_viterbi27`](../code.lm2#L496):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi27(input_vit)
@@ -926,7 +970,7 @@ void delete_viterbi29 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi29`](../code.lm2#L451):**
+**Call shape [`delete_viterbi29`](../code.lm2#L501):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi29(input_vit)
@@ -954,7 +998,7 @@ void delete_viterbi39 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi39`](../code.lm2#L456):**
+**Call shape [`delete_viterbi39`](../code.lm2#L506):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi39(input_vit)
@@ -982,7 +1026,7 @@ void delete_viterbi615 ( void * vit )
 
 **Native result:** `void`.
 
-**Call shape [`delete_viterbi615`](../code.lm2#L461):**
+**Call shape [`delete_viterbi615`](../code.lm2#L511):**
 
 ```lm2
 code\channel\libcorrect\delete_viterbi615(input_vit)
@@ -1003,8 +1047,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rs` | `@` | — |
-| `msg` | `c.lmx_channel_codes_libcorrect_readonly_unsigned_char_d07518cf1a` | — |
-| `parity` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `msg` | `const_uchar_ptr` | — |
+| `parity` | `@uchar` | — |
 
 ```c
 void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * parity )
@@ -1012,7 +1056,7 @@ void encode_rs_char ( void * rs , const unsigned char * msg , unsigned char * pa
 
 **Native result:** `void`.
 
-**Call shape [`encode_rs_char`](../code.lm2#L86):**
+**Call shape [`encode_rs_char`](../code.lm2#L118):**
 
 ```lm2
 code\channel\libcorrect\encode_rs_char(input_rs input_msg input_parity)
@@ -1040,7 +1084,7 @@ void free_rs_char ( void * rs )
 
 **Native result:** `void`.
 
-**Call shape [`free_rs_char`](../code.lm2#L438):**
+**Call shape [`free_rs_char`](../code.lm2#L488):**
 
 ```lm2
 code\channel\libcorrect\free_rs_char(input_rs)
@@ -1065,7 +1109,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `first_consecutive_root` | `int` | — |
 | `root_gap` | `int` | — |
 | `number_roots` | `int` | — |
-| `pad` | `unsigned` | — |
+| `pad` | `uint` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )
@@ -1075,7 +1121,7 @@ Reed-Solomon
 
 **Native result:** `void *`.
 
-**Call shape [`init_rs_char`](../code.lm2#L73):**
+**Call shape [`init_rs_char`](../code.lm2#L105):**
 
 ```lm2
 code\channel\libcorrect\init_rs_char(input_symbol_size input_primitive_polynomial input_first_consecutive_root input_root_gap input_number_roots input_pad)
@@ -1096,13 +1142,15 @@ Source: [fec_shim.h:8](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int init_viterbi27 ( void * vit , int _mystery )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi27`](../code.lm2#L188):**
+**Call shape [`init_viterbi27`](../code.lm2#L130):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi27(input_vit input__mystery)
@@ -1125,13 +1173,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int init_viterbi29 ( void * vit , int _mystery )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi29`](../code.lm2#L194):**
+**Call shape [`init_viterbi29`](../code.lm2#L136):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi29(input_vit input__mystery)
@@ -1154,13 +1204,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int init_viterbi39 ( void * vit , int _mystery )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi39`](../code.lm2#L200):**
+**Call shape [`init_viterbi39`](../code.lm2#L142):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi39(input_vit input__mystery)
@@ -1183,13 +1235,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `vit` | `@` | — |
 | `_mystery` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int init_viterbi615 ( void * vit , int _mystery )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`init_viterbi615`](../code.lm2#L206):**
+**Call shape [`init_viterbi615`](../code.lm2#L148):**
 
 ```lm2
 code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
@@ -1209,7 +1263,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `unsigned` | — |
+| `x` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int parity ( unsigned int x )
@@ -1227,7 +1283,7 @@ code\channel\libcorrect\parity(7)
 
 Source-grounded example from the component help. Expected result: 1. Execution: NOT_RUN.
 
-**Call shape [`parity`](../code.lm2#L503):**
+**Call shape [`parity`](../code.lm2#L553):**
 
 ```lm2
 code\channel\libcorrect\parity(input_x)
@@ -1246,8 +1302,10 @@ Source: [fec_shim.h:64](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1255,7 +1313,7 @@ int update_viterbi27_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi27_blk`](../code.lm2#L100):**
+**Call shape [`update_viterbi27_blk`](../code.lm2#L162):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi27_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1276,8 +1334,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1285,7 +1345,7 @@ int update_viterbi29_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi29_blk`](../code.lm2#L107):**
+**Call shape [`update_viterbi29_blk`](../code.lm2#L169):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi29_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1306,8 +1366,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1315,7 +1377,7 @@ int update_viterbi39_blk ( void * vit , unsigned char * encoded_soft , int n_enc
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi39_blk`](../code.lm2#L114):**
+**Call shape [`update_viterbi39_blk`](../code.lm2#L176):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi39_blk(input_vit input_encoded_soft input_n_encoded_groups)
@@ -1336,8 +1398,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `vit` | `@` | — |
-| `encoded_soft` | `c.lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5` | — |
+| `encoded_soft` | `@uchar` | — |
 | `n_encoded_groups` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_encoded_groups )
@@ -1345,7 +1409,7 @@ int update_viterbi615_blk ( void * vit , unsigned char * encoded_soft , int n_en
 
 **Native result:** `int`.
 
-**Call shape [`update_viterbi615_blk`](../code.lm2#L121):**
+**Call shape [`update_viterbi615_blk`](../code.lm2#L183):**
 
 ```lm2
 code\channel\libcorrect\update_viterbi615_blk(input_vit input_encoded_soft input_n_encoded_groups)

@@ -12,7 +12,7 @@ DNS resolves names to addresses and returns other domain records. Create a resol
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| c-ares | [Help](../../docs/core_catalog/bindings/network_extra_cares.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L4245) | Perform asynchronous DNS queries and related address conversions; this example only parses local text. |
+| c-ares | [Help](../../docs/core_catalog/bindings/network_extra_cares.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L5365) | Perform asynchronous DNS queries and related address conversions; this example only parses local text. |
 
 ## Contents
 
@@ -53,13 +53,13 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buflen`, `qbuf`, `qlen` | Mkquery returns an allocated packet and byte length through buf/buflen. Send reads qlen bytes of a prepared packet at qbuf. |
 | `callback`, `arg`, `qid` | Callback receives the response and supplied arg when the query completes. Qid receives the assigned query ID. |
 
-- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385)
+- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6508)
 
   Add a query to the DNS Record. Typically a record will have only 1 query. Most DNS servers will reject queries with more than 1 question.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L5385):**
+  **Call shape [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6508):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
@@ -71,13 +71,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8f93739099bd771c).
 
-- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432)
+- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7259)
 
   Get the count of queries in the DNS Record
 
   **Result:** count of queries
 
-  **Call shape [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L4432):**
+  **Call shape [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7259):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
@@ -105,13 +105,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db).
 
-- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150)
+- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
 
   Perform a DNS query with a callback containing the parsed DNS record.
 
   **Result:** One of the c-ares status codes.
 
-  **Call shape [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5150):**
+  **Call shape [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235):**
 
   ```lm2
   net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
@@ -133,7 +133,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1e5f90fa5f6dcce2).
 
-- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087)
+- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6357)
 
   Search for a complete DNS message.
 
@@ -141,7 +141,7 @@ The following methods operate on the selected family’s state and data.
   ARES_EFORMERR due to misuse, this error code will also be sent
   to the provided callback.
 
-  **Call shape [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5087):**
+  **Call shape [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6357):**
 
   ```lm2
   net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
@@ -161,13 +161,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91).
 
-- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067)
+- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6337)
 
   Send a DNS query as an ares_dns_record_t with a callback containing the parsed DNS record.
 
   **Result:** One of the c-ares status codes.
 
-  **Call shape [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L5067):**
+  **Call shape [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6337):**
 
   ```lm2
   net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
@@ -189,13 +189,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `channel`, `node`, `service`, `addr`, `addrlen`, `family`, `sa`, `salen`, `flags` | Channel performs lookup by node/name, service, or address addr/sa. Family selects the address family; addrlen/salen gives the address size in bytes. Flags controls getnameinfo. |
 | `hints`, `callback`, `arg`, `host` | Hints constrains getaddrinfo results. Callback receives the asynchronous result with arg; gethostbyname_file returns host directly through a pointer. |
 
-- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644)
+- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6835)
 
   Get the data about the query at the provided index.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L4644):**
+  **Call shape [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6835):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
@@ -207,13 +207,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_feb5df27859f4cd1).
 
-- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432)
+- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6541)
 
   Replace the question name with a new name. This may be used when performing a search with aliases.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L5432):**
+  **Call shape [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6541):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
@@ -225,9 +225,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_7b3036322d12205c).
 
-- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169)
+- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6254)
 
-  **Call shape [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L5169):**
+  **Call shape [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6254):**
 
   ```lm2
   net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
@@ -239,9 +239,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_15f3c8db47e42d04).
 
-- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279)
+- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6301)
 
-  **Call shape [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L5279):**
+  **Call shape [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6301):**
 
   ```lm2
   net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
@@ -261,9 +261,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7).
 
-- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125)
+- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6270)
 
-  **Call shape [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L5125):**
+  **Call shape [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6270):**
 
   ```lm2
   net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
@@ -275,9 +275,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_029ba1da4ebb3bdf).
 
-- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248)
+- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6417)
 
-  **Call shape [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L5248):**
+  **Call shape [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6417):**
 
   ```lm2
   net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
@@ -295,13 +295,13 @@ Settings control subsequent work; a callback connects an event to an application
 
 `dnsrec` is the DNS record; `idx` selects a question in its array, and `qtype` sets that question’s new type.
 
-- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416)
+- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6525)
 
   Replace the question type with a different type. This may be used when needing to query more than one address class (e.g. A and AAAA)
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L5416):**
+  **Call shape [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6525):**
 
   ```lm2
   net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
@@ -331,13 +331,13 @@ The following methods operate on the selected family’s state and data.
 | `host`, `addrttls`, `naddrttls`, `caa_out`, `mx_out`, `naptr_out`, `soa_out`, `srv_out`, `txt_out`, `uri_out` | Parse_*_reply returns the decoded response through its corresponding output. Naddrttls supplies addrttls capacity in entries and receives the count of addresses with TTL written. |
 | `qclass`, `str`, `opcode`, `rcode`, `qtype`, `section` | Fromstr reads str and writes enum qclass/qtype. Tostr converts the supplied class/type/opcode/rcode/section/key to text. |
 
-- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489)
+- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7334)
 
   Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
 
   **Result:** String representing PTR, use ares_free_string() to free
 
-  **Call shape [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L4489):**
+  **Call shape [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7334):**
 
   ```lm2
   net\dns\cares\ares_dns_addr_to_ptr(input_addr)
@@ -349,13 +349,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_95809b6660a7f8f9).
 
-- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321)
+- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6444)
 
   Convert DNS class name as string to ares_dns_class_t
 
   **Result:** ARES_TRUE on success
 
-  **Call shape [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5321):**
+  **Call shape [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6444):**
 
   ```lm2
   net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
@@ -367,13 +367,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_61f2a9a5a248f604).
 
-- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255)
+- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5445)
 
   String representation of DNS Class
 
   **Result:** string
 
-  **Call shape [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L4255):**
+  **Call shape [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5445):**
 
   ```lm2
   net\dns\cares\ares_dns_class_tostr(input_qclass)
@@ -385,13 +385,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_879a54335204b2d6).
 
-- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267)
+- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5477)
 
   String representation of DNS OpCode
 
   **Result:** string
 
-  **Call shape [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4267):**
+  **Call shape [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5477):**
 
   ```lm2
   net\dns\cares\ares_dns_opcode_tostr(input_opcode)
@@ -403,13 +403,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_98de33338fcca3e0).
 
-- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928)
+- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L6051)
 
   Parse a complete DNS message.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L4928):**
+  **Call shape [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L6051):**
 
   ```lm2
   net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
@@ -421,13 +421,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9b15b418c478e2b5).
 
-- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873)
+- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5996)
 
   Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the starting pointer of the network byte order address and the length of the address (4 or 16).
 
   **Result:** Pointer to start of binary address or NULL on error.
 
-  **Call shape [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L4873):**
+  **Call shape [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5996):**
 
   ```lm2
   net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
@@ -439,13 +439,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_96d1bd314071e312).
 
-- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279)
+- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5509)
 
   Convert DNS response code as string to from ares_dns_rcode_t
 
   **Result:** ARES_TRUE on success
 
-  **Call shape [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L4279):**
+  **Call shape [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5509):**
 
   ```lm2
   net\dns\cares\ares_dns_rcode_tostr(input_rcode)
@@ -457,13 +457,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1ad890c4da890955).
 
-- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335)
+- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6458)
 
   Convert DNS record type as string to ares_dns_rec_type_t
 
   **Result:** ARES_TRUE on success
 
-  **Call shape [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L5335):**
+  **Call shape [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6458):**
 
   ```lm2
   net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
@@ -475,13 +475,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b3d075c874774e31).
 
-- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291)
+- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5531)
 
   String representation of DNS Record Type
 
   **Result:** string
 
-  **Call shape [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L4291):**
+  **Call shape [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5531):**
 
   ```lm2
   net\dns\cares\ares_dns_rec_type_tostr(input_type)
@@ -493,13 +493,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_49cb5484744d2db5).
 
-- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421)
+- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7248)
 
   Duplicate a complete DNS message. This does not copy internal members (such as the ttl decrement capability).
 
   **Result:** duplicated DNS record object, or NULL on out of memory.
 
-  **Call shape [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L4421):**
+  **Call shape [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7248):**
 
   ```lm2
   net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
@@ -511,13 +511,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_e2c34a778b222905).
 
-- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690)
+- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L7091)
 
   Add a Resource Record to the DNS Record.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L5690):**
+  **Call shape [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L7091):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
@@ -529,13 +529,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_78cd562107992c9e).
 
-- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658)
+- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6781)
 
   Get the count of Resource Records in the provided section
 
   **Result:** count of resource records.
 
-  **Call shape [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L4658):**
+  **Call shape [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6781):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
@@ -547,13 +547,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_93fa1976bf4969f0).
 
-- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351)
+- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6474)
 
   Remove the resource record based on the section and index
 
   **Result:** ARES_SUCCESS on success, otherwise an error code.
 
-  **Call shape [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L5351):**
+  **Call shape [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6474):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
@@ -565,13 +565,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_358a6f7ab279bd96).
 
-- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517)
+- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6591)
 
   Add binary array value (ABINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value will Be added as the last element in the array.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L5517):**
+  **Call shape [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6591):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
@@ -583,13 +583,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6da5cbfe3dd8e37a).
 
-- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599)
+- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6653)
 
   Delete binary array value (ABINP) data for specified resource record and key by specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value at the index will be deleted.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L5599):**
+  **Call shape [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6653):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
@@ -601,13 +601,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a4e765215250b1c0).
 
-- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482)
+- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6703)
 
   Delete the option for the RR by id
 
   **Result:** ARES_SUCCESS if removed, ARES_ENOTFOUND if not found
 
-  **Call shape [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L5482):**
+  **Call shape [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6703):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
@@ -619,13 +619,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_777c43a0f5fc5d04).
 
-- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303)
+- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5563)
 
   Retrieve the datatype associated with a Resource Record key.
 
   **Result:** datatype
 
-  **Call shape [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L4303):**
+  **Call shape [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5563):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_datatype(input_key)
@@ -637,13 +637,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_f99422192939846c).
 
-- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314)
+- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5574)
 
   Retrieve the DNS Resource Record type associated with a Resource Record key.
 
   **Result:** DNS Resource Record Type
 
-  **Call shape [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L4314):**
+  **Call shape [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5574):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
@@ -655,13 +655,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_e0cb70d9a0b6cc87).
 
-- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325)
+- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5585)
 
   String representation of DNS Resource Record Parameter
 
   **Result:** string
 
-  **Call shape [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L4325):**
+  **Call shape [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5585):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_key_tostr(input_key)
@@ -673,13 +673,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c128aed7d890fa57).
 
-- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337)
+- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5617)
 
   String representation of DNS Resource Record section
 
   **Result:** string
 
-  **Call shape [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L4337):**
+  **Call shape [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5617):**
 
   ```lm2
   net\dns\cares\ares_dns_section_tostr(input_section)
@@ -691,13 +691,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a83a786e726ddfe5).
 
-- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623)
+- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6814)
 
   Write a complete DNS message
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L4623):**
+  **Call shape [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6814):**
 
   ```lm2
   net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
@@ -816,13 +816,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `dnsrec`, `dns_rr`, `rr`, `sect`, `idx`, `key`, `opt`, `type` | Dnsrec holds a message, dns_rr/rr an individual record. Sect/idx selects a record, key a field; opt or idx selects a field option. Type selects the record type whose keys are queried. |
 | `len`, `val`, `val_len`, `cnt` | Len/val_len receives the binary value’s byte size; val receives the option-data pointer. Cnt receives the key count returned by get_keys. Getter data belongs to the record. |
 
-- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564)
+- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5965)
 
   The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the best match for a datatype for interpreting the option record.
 
   **Result:** Datatype
 
-  **Call shape [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L4564):**
+  **Call shape [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5965):**
 
   ```lm2
   net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
@@ -834,13 +834,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5e31b73e9347383e).
 
-- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578)
+- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5979)
 
   The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the name if the option is known.
 
   **Result:** name, or NULL if not known.
 
-  **Call shape [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L4578):**
+  **Call shape [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5979):**
 
   ```lm2
   net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
@@ -852,13 +852,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_540c65abe4f2515c).
 
-- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403)
+- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7270)
 
   Get the DNS Record Flags
 
   **Result:** One or more \ares_dns_flags_t
 
-  **Call shape [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L4403):**
+  **Call shape [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7270):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
@@ -870,13 +870,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d64466ec580d39c).
 
-- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410)
+- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7277)
 
   Get the DNS Query ID
 
   **Result:** DNS query id
 
-  **Call shape [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L4410):**
+  **Call shape [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7277):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_id(input_dnsrec)
@@ -888,13 +888,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fbe2e96ca80ea351).
 
-- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381)
+- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7226)
 
   Get the DNS Record OpCode
 
   **Result:** opcode
 
-  **Call shape [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L4381):**
+  **Call shape [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7226):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
@@ -906,13 +906,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_25afe6be428f43fe).
 
-- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392)
+- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7237)
 
   Get the DNS Record RCode
 
   **Result:** rcode
 
-  **Call shape [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L4392):**
+  **Call shape [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7237):**
 
   ```lm2
   net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
@@ -924,13 +924,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_11b9d00c9dbfb9d6).
 
-- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366)
+- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6489)
 
   Fetch a writable resource record based on the section and index.
 
   **Result:** NULL on misuse, otherwise a writable pointer to the resource record
 
-  **Call shape [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L5366):**
+  **Call shape [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6489):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
@@ -942,13 +942,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_7945c9ae1a81faf1).
 
-- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674)
+- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6797)
 
   Fetch a non-writeable resource record based on the section and index.
 
   **Result:** NULL on misuse, otherwise a const pointer to the resource record
 
-  **Call shape [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L4674):**
+  **Call shape [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6797):**
 
   ```lm2
   net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
@@ -960,13 +960,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c2cd2732de18ff7f).
 
-- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856)
+- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6996)
 
   Retrieve a pointer to the binary array data from the specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. If ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length. If want all array membersconcatenated, may use ares_dns_rr_get_bin() instead.
 
   **Result:** pointer binary data or NULL on error
 
-  **Call shape [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L4856):**
+  **Call shape [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6996):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
@@ -978,13 +978,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8fbd989b9fbc671a).
 
-- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794)
+- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6890)
 
   Retrieve the count of the array of stored binary values. Can only be used on keys with datatype ARES_DATATYPE_ABINP.
 
   **Result:** count of values
 
-  **Call shape [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L4794):**
+  **Call shape [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6890):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
@@ -996,13 +996,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8a052f9607f2f9ec).
 
-- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754)
+- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6876)
 
   Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR.
 
   **Result:** pointer to ipv4 address or NULL on error
 
-  **Call shape [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L4754):**
+  **Call shape [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6876):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
@@ -1014,13 +1014,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2204be01d024ac10).
 
-- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741)
+- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6863)
 
   Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR6.
 
   **Result:** pointer to ipv6 address or NULL on error
 
-  **Call shape [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L4741):**
+  **Call shape [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6863):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
@@ -1032,13 +1032,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d0a7c50d45265781).
 
-- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713)
+- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6955)
 
   Retrieve a pointer to the binary data. Can only be used on keys with datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP, or ARES_DATATYPE_ABINP. If BINP or ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length.
 
   **Result:** pointer binary data or NULL on error
 
-  **Call shape [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L4713):**
+  **Call shape [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6955):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
@@ -1050,13 +1050,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c8514c8a7bc40dc7).
 
-- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444)
+- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7289)
 
   Retrieve the resource record class
 
   **Result:** class
 
-  **Call shape [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L4444):**
+  **Call shape [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7289):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_class(input_rr)
@@ -1068,13 +1068,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1a51fa52f61f403b).
 
-- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549)
+- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5950)
 
   Retrieve a list of Resource Record keys that can be set or retrieved for the Resource record type.
 
   **Result:** array of keys associated with Resource Record
 
-  **Call shape [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L4549):**
+  **Call shape [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5950):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
@@ -1086,13 +1086,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_85f538d133a7931c).
 
-- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466)
+- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7311)
 
   Retrieve the resource record Name/Hostname
 
   **Result:** Name
 
-  **Call shape [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L4466):**
+  **Call shape [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7311):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_name(input_rr)
@@ -1104,13 +1104,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4868370ad7e232c1).
 
-- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836)
+- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6976)
 
   Retrieve the option for the RR by index.
 
   **Result:** option key/id on success, 65535 on misuse.
 
-  **Call shape [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L4836):**
+  **Call shape [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6976):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
@@ -1122,13 +1122,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_f9aed0058419a873).
 
-- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695)
+- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L7017)
 
   Retrieve the option for the RR by the option key/id.
 
   **Result:** ARES_TRUE on success, ARES_FALSE on misuse.
 
-  **Call shape [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L4695):**
+  **Call shape [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L7017):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1140,13 +1140,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_68caaf0ae8f9f305).
 
-- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802)
+- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6898)
 
   Retrieve the number of options stored for the RR.
 
   **Result:** count, or 0 if none.
 
-  **Call shape [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L4802):**
+  **Call shape [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6898):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
@@ -1158,13 +1158,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_70f991f790b56231).
 
-- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728)
+- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6850)
 
   Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DATATYPE_STR and ARES_DATATYPE_NAME.
 
   **Result:** pointer string or NULL on error
 
-  **Call shape [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L4728):**
+  **Call shape [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6850):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
@@ -1176,13 +1176,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a4adb4b74aeb9a31).
 
-- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477)
+- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7322)
 
   Retrieve the resource record TTL
 
   **Result:** TTL
 
-  **Call shape [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L4477):**
+  **Call shape [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7322):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_ttl(input_rr)
@@ -1194,13 +1194,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4226932c0c050588).
 
-- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455)
+- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7300)
 
   Retrieve the resource record type
 
   **Result:** type
 
-  **Call shape [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L4455):**
+  **Call shape [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7300):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_type(input_rr)
@@ -1212,13 +1212,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_f70f85b99395bb80).
 
-- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780)
+- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6937)
 
   Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U16.
 
   **Result:** 16bit unsigned integer
 
-  **Call shape [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L4780):**
+  **Call shape [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6937):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
@@ -1230,13 +1230,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_68cb4a1d8764fbf1).
 
-- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815)
+- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6924)
 
   Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U32.
 
   **Result:** 32bit unsigned integer
 
-  **Call shape [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L4815):**
+  **Call shape [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6924):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
@@ -1248,13 +1248,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_93ce5fc85bf98ea8).
 
-- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767)
+- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6911)
 
   Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U8.
 
   **Result:** 8bit unsigned integer
 
-  **Call shape [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L4767):**
+  **Call shape [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6911):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
@@ -1272,13 +1272,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `dnsrec`, `id`, `flags`, `opcode`, `rcode` — Dnsrec receives a new DNS message. Id, flags, opcode, and rcode sets its header: identifier, flags, operation, and response code.
 
-- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665)
+- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L7066)
 
   Create a new DNS record object
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L5665):**
+  **Call shape [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L7066):**
 
   ```lm2
   net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
@@ -1296,11 +1296,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `dnsrec` is the DNS record that destroy releases along with its owned data.
 
-- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791)
+- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7192)
 
   Destroy a DNS record object
 
-  **Call shape [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L5791):**
+  **Call shape [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7192):**
 
   ```lm2
   net\dns\cares\ares_dns_record_destroy(input_dnsrec)
@@ -1321,13 +1321,13 @@ Settings control subsequent work; a callback connects an event to an application
 | `dnsrec`, `id`, `dns_rr`, `key`, `opt` | Set_id changes the dnsrec message ID. Other setters select key in dns_rr; set_opt also selects option ID opt. |
 | `addr`, `val`, `len`, `val_len` | Addr/val is the new field value: an address, string, number, or binary data. Len/val_len specifies the binary-data length in bytes. |
 
-- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399)
+- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6555)
 
   Overwrite the DNS query id
 
   **Result:** ARES_TRUE on success, ARES_FALSE on usage error
 
-  **Call shape [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L5399):**
+  **Call shape [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6555):**
 
   ```lm2
   net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
@@ -1339,13 +1339,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_94a9d522015c7d62).
 
-- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466)
+- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6636)
 
   Set ipv4 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L5466):**
+  **Call shape [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6636):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
@@ -1357,13 +1357,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ea14c86843b97f38).
 
-- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565)
+- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6619)
 
   Set ipv6 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR6
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L5565):**
+  **Call shape [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6619):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
@@ -1375,13 +1375,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_e8a43ab044c688a9).
 
-- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528)
+- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6602)
 
   Set binary (BIN or BINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_BIN or ARES_DATATYPE_BINP.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L5528):**
+  **Call shape [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6602):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
@@ -1393,13 +1393,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6ff1a0624ffafe35).
 
-- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548)
+- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6739)
 
   Set the option for the RR
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L5548):**
+  **Call shape [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6739):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
@@ -1411,13 +1411,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2f32d2f215d6b02f).
 
-- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582)
+- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6572)
 
   Set string data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_STR or ARES_DATATYPE_NAME.
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L5582):**
+  **Call shape [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6572):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
@@ -1429,13 +1429,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8c8b5e2d0478c77e).
 
-- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498)
+- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6719)
 
   Set 16bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U16
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L5498):**
+  **Call shape [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6719):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
@@ -1447,13 +1447,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_f1f3015036ab5d79).
 
-- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616)
+- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6687)
 
   Set 32bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U32
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L5616):**
+  **Call shape [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6687):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
@@ -1465,13 +1465,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1d710394ee00f7a6).
 
-- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449)
+- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6670)
 
   Set 8bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U8
 
   **Result:** ARES_SUCCESS on success
 
-  **Call shape [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L5449):**
+  **Call shape [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6670):**
 
   ```lm2
   net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
@@ -1494,9 +1494,9 @@ Conversions distinguish textual names, numeric addresses and structured represen
 | `af`, `src`, `dst`, `size` | Ntop reads binary src and writes text into dst with size-byte capacity. Pton reads text src and writes binary dst; af selects IPv4/IPv6. |
 | `host`, `ai` | The hostent or addrinfo object to release with its matching function. |
 
-- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909)
+- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L6014)
 
-  **Call shape [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L4909):**
+  **Call shape [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L6014):**
 
   ```lm2
   net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
@@ -1508,9 +1508,9 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_cdc4f4f22f9795a8).
 
-- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891)
+- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L6032)
 
-  **Call shape [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L4891):**
+  **Call shape [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L6032):**
 
   ```lm2
   net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
@@ -1522,9 +1522,9 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c486dcf8191f6586).
 
-- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516)
+- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7371)
 
-  **Call shape [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L4516):**
+  **Call shape [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7371):**
 
   ```lm2
   net\dns\cares\ares_free_hostent(input_host)
@@ -1536,9 +1536,9 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_68fdf2dc52c98222).
 
-- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498)
+- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7353)
 
-  **Call shape [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L4498):**
+  **Call shape [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7353):**
 
   ```lm2
   net\dns\cares\ares_freeaddrinfo(input_ai)
@@ -1550,7 +1550,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5f018e78b7c0d450).
 
-- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965)
+- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L6104)
 
   char * inet_ntop(af, src, dst, size) convert a network format address to presentation format.
 
@@ -1558,7 +1558,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
   author:
   Paul Vixie, 1996.
 
-  **Call shape [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L4965):**
+  **Call shape [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L6104):**
 
   ```lm2
   net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
@@ -1570,7 +1570,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2a1d5121729b5dcd).
 
-- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947)
+- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L6086)
 
   int inet_pton(af, src, dst) convert an address (not a network) from presentation to network format, like POSIX inet_pton(). A "/bits" prefix length denotes a prefix, not an address (RFC 4291 Section 2.3 vs. the address text forms of Section 2.2), and is rejected; dst is always fully written on success (4 bytes for AF_INET, 16 bytes for AF_INET6). For a network with a prefix length, use ares_inet_net_pton().
 
@@ -1578,7 +1578,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
   inet_pton() does for any unparsable input), or -1 with errno set to
   EAFNOSUPPORT if af is not supported.
 
-  **Call shape [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L4947):**
+  **Call shape [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L6086):**
 
   ```lm2
   net\dns\cares\ares_inet_pton(input_af input_src input_dst)
@@ -1601,7 +1601,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 Examples:
     usage:
         int: af
-        c.lmx_network_extra_cares_readonly_char_0fe7ee42a3: src
+        const_char_ptr: src
         @: dst
         return: int
         run:
@@ -1631,7 +1631,7 @@ The check observes the result and output data:
 | Observe the third network-order output byte. | `0` |
 | Observe the fourth network-order output byte. | `1` |
 
-[LMX example](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L62) · [LMX test](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L101)
+[LMX example](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L63) · [LMX test](../../docs/core_catalog/bindings/network_extra_cares.help.lm2#L102)
 
 Test execution status: `NOT_RUN`.
 
@@ -1651,11 +1651,11 @@ The following methods operate on the selected family’s state and data.
 | `timeout_ms`, `maxtv`, `tv` | Queue_wait_empty waits at most timeout_ms milliseconds. Timeout compares the resolver’s next deadline with maxtv and writes the selected wait into tv when needed. |
 | `options`, `optmask`, `code` | Save_options writes settings into options and their mask into optmask. Code selects the strerror message. |
 
-- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771)
+- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7172)
 
   ares_cancel() cancels all ongoing requests/resolves that might be going on on the given channel. It does NOT kill the channel, use ares_destroy() for that.
 
-  **Call shape [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L5771):**
+  **Call shape [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7172):**
 
   ```lm2
   net\dns\cares\ares_cancel(input_channel)
@@ -1667,11 +1667,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_83856ee6421bfdc5).
 
-- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629)
+- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L7030)
 
   ares_dup() duplicates a channel handle with all its options and returns a new channel handle
 
-  **Call shape [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L5629):**
+  **Call shape [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L7030):**
 
   ```lm2
   net\dns\cares\ares_dup(input_dest input_src)
@@ -1701,9 +1701,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_86dbe5150ff40109).
 
-- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046)
+- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6169)
 
-  **Call shape [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L5046):**
+  **Call shape [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6169):**
 
   ```lm2
   net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
@@ -1715,14 +1715,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a37d80311d6830f).
 
-- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109)
+- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6379)
 
   Process events on multiple file descriptors based on the event mask associated with each file descriptor. Recommended over calling ares_process_fd() multiple times since it would trigger additional logic such as timeout processing on each call.
 
   **Result:** ARES_ENOMEM on out of memory, ARES_EFORMERR on misuse,
   otherwise ARES_SUCCESS
 
-  **Call shape [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L5109):**
+  **Call shape [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6379):**
 
   ```lm2
   net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
@@ -1734,9 +1734,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b34497ee63110d14).
 
-- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781)
+- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7182)
 
-  **Call shape [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L5781):**
+  **Call shape [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7182):**
 
   ```lm2
   net\dns\cares\ares_process_pending_write(input_channel)
@@ -1748,13 +1748,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_43e22a64386cf964).
 
-- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369)
+- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7214)
 
   Retrieve the total number of active queries pending answers from servers. Some c-ares requests may spawn multiple queries, such as ares_getaddrinfo() when using AF_UNSPEC, which will be reflected in this number.
 
   **Result:** Number of active queries to servers
 
-  **Call shape [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L4369):**
+  **Call shape [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7214):**
 
   ```lm2
   net\dns\cares\ares_queue_active_queries(input_channel)
@@ -1766,14 +1766,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_699c3c3096d1aba2).
 
-- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294)
+- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6316)
 
   Block until notified that there are no longer any queries in queue, or the specified timeout has expired.
 
   **Result:** ARES_ENOTIMP if not built with threading support, ARES_ETIMEOUT
   if requested timeout expires, ARES_SUCCESS when queue is empty.
 
-  **Call shape [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L5294):**
+  **Call shape [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6316):**
 
   ```lm2
   net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
@@ -1785,9 +1785,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_71af72266a23225e).
 
-- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592)
+- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6753)
 
-  **Call shape [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L4592):**
+  **Call shape [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6753):**
 
   ```lm2
   net\dns\cares\ares_save_options(input_channel input_options input_optmask)
@@ -1799,9 +1799,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_7ebe9fafc20a6270).
 
-- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526)
+- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5907)
 
-  **Call shape [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L4526):**
+  **Call shape [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5907):**
 
   ```lm2
   net\dns\cares\ares_strerror(input_code)
@@ -1813,13 +1813,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_62a605ecb60b1bde).
 
-- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701)
+- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L7102)
 
   Whether or not the c-ares library was built with threadsafety
 
   **Result:** ARES_TRUE if built with threadsafety, ARES_FALSE if not
 
-  **Call shape [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L5701):**
+  **Call shape [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L7102):**
 
   ```lm2
   net\dns\cares\ares_threadsafety()
@@ -1831,9 +1831,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a168d376a044b0de).
 
-- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606)
+- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6767)
 
-  **Call shape [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L4606):**
+  **Call shape [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6767):**
 
   ```lm2
   net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
@@ -1851,9 +1851,9 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel`, `options`, `dataptr`, `str` — Destroy releases channel; destroy_options releases saved options. Free_data/free_string releases a c-ares result of the corresponding kind through dataptr/str. Library_cleanup takes no arguments.
 
-- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776)
+- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7177)
 
-  **Call shape [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L5776):**
+  **Call shape [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7177):**
 
   ```lm2
   net\dns\cares\ares_destroy(input_channel)
@@ -1865,9 +1865,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_792ff55d21c6ae27).
 
-- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507)
+- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7362)
 
-  **Call shape [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L4507):**
+  **Call shape [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7362):**
 
   ```lm2
   net\dns\cares\ares_destroy_options(input_options)
@@ -1879,11 +1879,11 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_091731932eef1916).
 
-- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734)
+- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7135)
 
   * ares_free_data() - c-ares external API function. * * This function must be used by the application to free data memory that * has been internally allocated by some c-ares function and for which a * pointer has already been returned to the calling application. The list * of c-ares functions returning pointers that must be free'ed using this * function is: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
-  **Call shape [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L5734):**
+  **Call shape [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7135):**
 
   ```lm2
   net\dns\cares\ares_free_data(input_dataptr)
@@ -1895,9 +1895,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1064b31d55f5f3a).
 
-- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742)
+- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7143)
 
-  **Call shape [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L5742):**
+  **Call shape [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7143):**
 
   ```lm2
   net\dns\cares\ares_free_string(input_str)
@@ -1909,9 +1909,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c49114d93684ea26).
 
-- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721)
+- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7122)
 
-  **Call shape [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L5721):**
+  **Call shape [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7122):**
 
   ```lm2
   net\dns\cares\ares_library_cleanup()
@@ -1940,9 +1940,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006).
 
-- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357)
+- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7202)
 
-  **Call shape [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L4357):**
+  **Call shape [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7202):**
 
   ```lm2
   net\dns\cares\ares_get_servers_csv(input_channel)
@@ -1970,9 +1970,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea).
 
-- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801)
+- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7344)
 
-  **Call shape [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L5801):**
+  **Call shape [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L7344):**
 
   ```lm2
   net\dns\cares\ares_version(input_version)
@@ -2003,9 +2003,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_59e2ba490163eff2).
 
-- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643)
+- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L7044)
 
-  **Call shape [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L5643):**
+  **Call shape [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L7044):**
 
   ```lm2
   net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
@@ -2017,9 +2017,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_991c18a082ed5e40).
 
-- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709)
+- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L7110)
 
-  **Call shape [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L5709):**
+  **Call shape [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L7110):**
 
   ```lm2
   net\dns\cares\ares_library_android_initialized()
@@ -2031,9 +2031,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_e8addecd50cc7713).
 
-- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535)
+- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5916)
 
-  **Call shape [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L4535):**
+  **Call shape [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5916):**
 
   ```lm2
   net\dns\cares\ares_library_init(input_flags)
@@ -2045,9 +2045,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a55036aae11e3df).
 
-- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347)
+- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936)
 
-  **Call shape [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L4347):**
+  **Call shape [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5936):**
 
   ```lm2
   net\dns\cares\ares_library_init_android(input_connectivity_manager)
@@ -2059,9 +2059,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6baf33201308c6cb).
 
-- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751)
+- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7152)
 
-  **Call shape [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L5751):**
+  **Call shape [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7152):**
 
   ```lm2
   net\dns\cares\ares_library_init_jvm(input_jvm)
@@ -2073,9 +2073,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_698a5eec775b2fb5).
 
-- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981)
+- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L6067)
 
-  **Call shape [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L4981):**
+  **Call shape [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L6067):**
 
   ```lm2
   net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
@@ -2087,9 +2087,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc92568cc42f1100).
 
-- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714)
+- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L7115)
 
-  **Call shape [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L5714):**
+  **Call shape [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L7115):**
 
   ```lm2
   net\dns\cares\ares_library_initialized()
@@ -2101,9 +2101,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_cd8b686efdaccac9).
 
-- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761)
+- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7162)
 
-  **Call shape [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L5761):**
+  **Call shape [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7162):**
 
   ```lm2
   net\dns\cares\ares_reinit(input_channel)
@@ -2125,11 +2125,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `servers`, `sortstr` | Servers supplies DNS servers as an address list or CSV string. Sortstr specifies result-address ordering by network. |
 | `callback`, `user_data`, `funcs` | Callback with user_data handles socket creation/configuration, server-state changes, or pending writes, as selected by the setter. Funcs supplies socket functions with the same user_data. |
 
-- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181)
+- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6181)
 
   local_dev_name should be null terminated.
 
-  **Call shape [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L5181):**
+  **Call shape [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6181):**
 
   ```lm2
   net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
@@ -2141,11 +2141,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_14f8ddbc0fe0c1be).
 
-- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307)
+- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6430)
 
   These next 3 configure local binding for the out-going socket connection. Use these to specify source IP and/or network device on multi-homed systems.
 
-  **Call shape [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L5307):**
+  **Call shape [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6430):**
 
   ```lm2
   net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
@@ -2157,11 +2157,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c5996966a624fd1e).
 
-- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260)
+- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6282)
 
   local_ip6 should be 16 bytes in length
 
-  **Call shape [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L5260):**
+  **Call shape [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6282):**
 
   ```lm2
   net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
@@ -2173,9 +2173,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5a81d39361521666).
 
-- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994)
+- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L6117)
 
-  **Call shape [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L4994):**
+  **Call shape [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L6117):**
 
   ```lm2
   net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
@@ -2187,9 +2187,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_95ed920f8fd47384).
 
-- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007)
+- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6130)
 
-  **Call shape [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L5007):**
+  **Call shape [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6130):**
 
   ```lm2
   net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
@@ -2209,11 +2209,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5).
 
-- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193)
+- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6193)
 
   Incoming string format: host[:port][,host[:port]]...
 
-  **Call shape [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L5193):**
+  **Call shape [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6193):**
 
   ```lm2
   net\dns\cares\ares_set_servers_csv(input_channel input_servers)
@@ -2233,9 +2233,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af).
 
-- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199)
+- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6199)
 
-  **Call shape [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L5199):**
+  **Call shape [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6199):**
 
   ```lm2
   net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
@@ -2247,9 +2247,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_25b6328d8178cc30).
 
-- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033)
+- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6156)
 
-  **Call shape [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L5033):**
+  **Call shape [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6156):**
 
   ```lm2
   net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
@@ -2261,9 +2261,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8fdfc5ebc0e98255).
 
-- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020)
+- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6143)
 
-  **Call shape [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L5020):**
+  **Call shape [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6143):**
 
   ```lm2
   net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
@@ -2283,14 +2283,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6).
 
-- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229)
+- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6398)
 
   Override the native socket functions for the OS with the provided set. An optional user data thunk may be specified which will be passed to each registered callback. Replaces ares_set_socket_functions().
 
   **Result:** ARES_SUCCESS on success, or another error code such as ARES_EFORMERR
   on misuse.
 
-  **Call shape [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L5229):**
+  **Call shape [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6398):**
 
   ```lm2
   net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
@@ -2302,9 +2302,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8ed3763acd42b9f5).
 
-- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210)
+- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6210)
 
-  **Call shape [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L5210):**
+  **Call shape [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6210):**
 
   ```lm2
   net\dns\cares\ares_set_sortlist(input_channel input_sortstr)

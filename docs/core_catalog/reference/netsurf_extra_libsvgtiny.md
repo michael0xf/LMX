@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libsvgtiny.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\svg](../bindings/image.lm2#L70800).
+Адаптеры: [image\svg](../bindings/image.lm2#L80350).
 
 Версия: `0.1.8`.
 Записей: **7**; кандидатов вызова: **3**; scalar prototypes: **0**.

@@ -17,35 +17,35 @@ C99SignatureData_systems_microtar:
 
 C99Signatures_systems_microtar:
     Facades:
-        mtar_close :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_finalize :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_find :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_ref_c_mtar_header_t\tar_name_h_to_int
-        mtar_next :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_open :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_c_6ccd882a62f5\tar_filename_mode_to_int
-        mtar_read_data :: archive\microtar\mixed_ref_c_mtar_t_ref__unsigned\tar_ptr_size_to_int
-        mtar_read_header :: archive\microtar\mixed_ref_c_mtar_t_ref_c_mtar_header_t\tar_h_to_int
-        mtar_rewind :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_seek :: archive\microtar\mixed_ref_c_mtar_t_unsigned\tar_pos_to_int
-        mtar_strerror :: archive\microtar\int\err_to_c_lmx_systems_microtar_readonly_char_22a332ebed
-        mtar_write_data :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_void_c89180ec7e_unsigned\tar_data_size_to_int
-        mtar_write_dir_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c\tar_name_to_int
-        mtar_write_file_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_unsigned\tar_name_size_to_int
-        mtar_write_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe\tar_h_to_int
+        mtar_close :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_finalize :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_find :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_ref_mtar_header_t\tar_name_h_to_int
+        mtar_next :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_open :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_const_char_ptr\tar_filename_mode_to_int
+        mtar_read_data :: archive\microtar\mixed_ref_mtar_t_ref__uint\tar_ptr_size_to_int
+        mtar_read_header :: archive\microtar\mixed_ref_mtar_t_ref_mtar_header_t\tar_h_to_int
+        mtar_rewind :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_seek :: archive\microtar\mixed_ref_mtar_t_uint\tar_pos_to_int
+        mtar_strerror :: archive\microtar\int\err_to_const_char_ptr
+        mtar_write_data :: archive\microtar\mixed_ref_mtar_t_const_void_ptr_uint\tar_data_size_to_int
+        mtar_write_dir_header :: archive\microtar\mixed_ref_mtar_t_const_char_ptr\tar_name_to_int
+        mtar_write_file_header :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_uint\tar_name_size_to_int
+        mtar_write_header :: archive\microtar\mixed_ref_mtar_t_ref_const_mtar_header_t\tar_h_to_int
     Native:
-        mtar_close :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_finalize :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_find :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_ref_c_mtar_header_t\tar_name_h_to_int
-        mtar_next :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_open :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_c_6ccd882a62f5\tar_filename_mode_to_int
-        mtar_read_data :: archive\microtar\mixed_ref_c_mtar_t_ref__unsigned\tar_ptr_size_to_int
-        mtar_read_header :: archive\microtar\mixed_ref_c_mtar_t_ref_c_mtar_header_t\tar_h_to_int
-        mtar_rewind :: archive\microtar\ref_c_mtar_t\tar_to_int
-        mtar_seek :: archive\microtar\mixed_ref_c_mtar_t_unsigned\tar_pos_to_int
-        mtar_strerror :: archive\microtar\int\err_to_c_lmx_systems_microtar_readonly_char_22a332ebed
-        mtar_write_data :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_void_c89180ec7e_unsigned\tar_data_size_to_int
-        mtar_write_dir_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c\tar_name_to_int
-        mtar_write_file_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_char_2bd54a6f3c_unsigned\tar_name_size_to_int
-        mtar_write_header :: archive\microtar\mixed_ref_c_mtar_t_c_lmx_systems_microtar_readonly_mtar_header_t_3c79f01fbe\tar_h_to_int
+        mtar_close :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_finalize :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_find :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_ref_mtar_header_t\tar_name_h_to_int
+        mtar_next :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_open :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_const_char_ptr\tar_filename_mode_to_int
+        mtar_read_data :: archive\microtar\mixed_ref_mtar_t_ref__uint\tar_ptr_size_to_int
+        mtar_read_header :: archive\microtar\mixed_ref_mtar_t_ref_mtar_header_t\tar_h_to_int
+        mtar_rewind :: archive\microtar\ref_mtar_t\tar_to_int
+        mtar_seek :: archive\microtar\mixed_ref_mtar_t_uint\tar_pos_to_int
+        mtar_strerror :: archive\microtar\int\err_to_const_char_ptr
+        mtar_write_data :: archive\microtar\mixed_ref_mtar_t_const_void_ptr_uint\tar_data_size_to_int
+        mtar_write_dir_header :: archive\microtar\mixed_ref_mtar_t_const_char_ptr\tar_name_to_int
+        mtar_write_file_header :: archive\microtar\mixed_ref_mtar_t_const_char_ptr_uint\tar_name_size_to_int
+        mtar_write_header :: archive\microtar\mixed_ref_mtar_t_ref_const_mtar_header_t\tar_h_to_int
     Callbacks:
         close :: C99SignatureData_systems_microtar\d_c78e78c1eaed24365aab
         read :: C99SignatureData_systems_microtar\d_786ef7c27e5cc19f545a

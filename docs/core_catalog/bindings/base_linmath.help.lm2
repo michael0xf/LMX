@@ -4,6 +4,7 @@ C99Help_base_linmath:
     []char: component "base:linmath"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_linmath.lmx"
     []char: methodGuide "help/base_linmath.md#method-capi_5c0df10b87cda4a9"
     Brief:
@@ -40,7 +41,7 @@ C99Help_base_linmath:
     ---
     Examples:
         usage:
-            c.lmx_base_linmath_vec2_const_ccf9ce96d0: v
+            math\linear\linmath\vec2_const: v
             return: float
             run:
                 return: math\linear\vec2_len(v)
@@ -53,10 +54,10 @@ C99Help_base_linmath:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the Euclidean length of the two-vector (3,4)."
         behavior:
-            c.lmx_base_linmath_vec2_const_ccf9ce96d0: v
+            math\linear\linmath\vec2_const: v
             return: int
             check:
-                c.lmx_base_linmath_vec2_const_ccf9ce96d0: input00_00 v
+                math\linear\linmath\vec2_const: input00_00 v
                 float: actual00 C99Help_base_linmath\Examples\usage\run(input00_00)
                 if: actual00 < (5.0) - (0.000001)
                     return: 0

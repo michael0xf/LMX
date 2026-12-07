@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
@@ -27,7 +29,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion`](../ui.lm2#L10415):**
+**Call shape [`ic_add_completion`](../ui.lm2#L11827):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -45,10 +47,12 @@ Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+| `display` | `const_char_ptr` | — |
+| `help` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )
@@ -61,7 +65,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_ex`](../ui.lm2#L10350):**
+**Call shape [`ic_add_completion_ex`](../ui.lm2#L11867):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -79,12 +83,14 @@ Source: [isocline.h:182](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `delete_before` | `c.long` | — |
-| `delete_after` | `c.long` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+| `display` | `const_char_ptr` | — |
+| `help` | `const_char_ptr` | — |
+| `delete_before` | `long` | — |
+| `delete_after` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )
@@ -97,7 +103,7 @@ If `false` is returned, the callback should try to return and not add more compl
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completion_prim`](../ui.lm2#L10291):**
+**Call shape [`ic_add_completion_prim`](../ui.lm2#L11891):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -115,9 +121,11 @@ Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `completions` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `completions` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )
@@ -134,7 +142,7 @@ Completer functions
 
 **Native result:** `bool`.
 
-**Call shape [`ic_add_completions`](../ui.lm2#L10308):**
+**Call shape [`ic_add_completions`](../ui.lm2#L11908):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -152,6 +160,8 @@ Source: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badb
 
 No arguments.
 
+**LMX result type:** `native_bool`.
+
 ```c
 bool ic_async_stop ( void )
 ```
@@ -160,7 +170,7 @@ bool ic_async_stop ( void )
 
 **Native result:** `bool`.
 
-**Call shape [`ic_async_stop`](../ui.lm2#L10470):**
+**Call shape [`ic_async_stop`](../ui.lm2#L12152):**
 
 ```lm2
 ui\terminal\isocline\ic_async_stop()
@@ -178,8 +188,10 @@ Source: [isocline.c:149](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_digit ( const char * s , long len )
@@ -189,7 +201,7 @@ Convenience: character class for digits (`[0-9]`).
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_digit`](../ui.lm2#L10084):**
+**Call shape [`ic_char_is_digit`](../ui.lm2#L11604):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -207,8 +219,10 @@ Source: [stringbuf.c:976](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_filename_letter ( const char * s , long len )
@@ -220,7 +234,7 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L10091):**
+**Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11611):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -238,8 +252,10 @@ Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_hexdigit ( const char * s , long len )
@@ -249,7 +265,7 @@ Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L10098):**
+**Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11618):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -267,8 +283,10 @@ Source: [stringbuf.c:983](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_idletter ( const char * s , long len )
@@ -278,7 +296,7 @@ Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any uni
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_idletter`](../ui.lm2#L10105):**
+**Call shape [`ic_char_is_idletter`](../ui.lm2#L11625):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -296,8 +314,10 @@ Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_letter ( const char * s , long len )
@@ -307,7 +327,7 @@ Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_letter`](../ui.lm2#L10112):**
+**Call shape [`ic_char_is_letter`](../ui.lm2#L11632):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -325,8 +345,10 @@ Source: [stringbuf.c:990](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_nonseparator ( const char * s , long len )
@@ -336,7 +358,7 @@ Convenience: character class for non-separators.
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L10119):**
+**Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11639):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -354,8 +376,10 @@ Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_nonwhite ( const char * s , long len )
@@ -365,7 +389,7 @@ Convenience: character class for non-whitespace `[^ \t\r\n]`.
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L10126):**
+**Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11646):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -383,8 +407,10 @@ Source: [stringbuf.c:958](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_separator ( const char * s , long len )
@@ -396,7 +422,7 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_separator`](../ui.lm2#L10134):**
+**Call shape [`ic_char_is_separator`](../ui.lm2#L11654):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -414,8 +440,10 @@ Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_char_is_white ( const char * s , long len )
@@ -425,7 +453,7 @@ Convenience: character class for whitespace `[ \t\r\n]`.
 
 **Native result:** `bool`.
 
-**Call shape [`ic_char_is_white`](../ui.lm2#L10141):**
+**Call shape [`ic_char_is_white`](../ui.lm2#L11661):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_white(input_s input_len)
@@ -443,11 +471,11 @@ Source: [stringbuf.c:951](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
 | `dir_separator` | `char` | — |
-| `roots` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `extensions` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `roots` | `const_char_ptr` | — |
+| `extensions` | `const_char_ptr` | — |
 
 ```c
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
@@ -457,7 +485,7 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 
 **Native result:** `void`.
 
-**Call shape [`ic_complete_filename`](../ui.lm2#L10401):**
+**Call shape [`ic_complete_filename`](../ui.lm2#L11848):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -475,10 +503,10 @@ Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `@c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `@ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -490,7 +518,7 @@ Complete a quoted _word_. Calls the user provided function `fun` to complete whi
 
 see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 
-**Call shape [`ic_complete_qword`](../ui.lm2#L10368):**
+**Call shape [`ic_complete_qword`](../ui.lm2#L11949):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -508,12 +536,12 @@ Source: [isocline.h:234](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 | `escape_char` | `char` | — |
-| `quote_chars` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `quote_chars` | `const_char_ptr` | — |
 
 ```c
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
@@ -525,7 +553,7 @@ Complete a _word_. Calls the user provided function `fun` to complete while taki
 
 see: ic_complete_word() which uses the default values for `non_word_chars`, `quote_chars` and `\` for escape characters.
 
-**Call shape [`ic_complete_qword_ex`](../ui.lm2#L10331):**
+**Call shape [`ic_complete_qword_ex`](../ui.lm2#L11931):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -543,10 +571,10 @@ Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `@c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `@ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -558,7 +586,7 @@ Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to comp
 
 see: ic_complete_qword() for completing quoted and escaped tokens.
 
-**Call shape [`ic_complete_word`](../ui.lm2#L10380):**
+**Call shape [`ic_complete_word`](../ui.lm2#L11961):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -576,7 +604,9 @@ Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * ic_completion_arg ( const ic_completion_env_t * cenv )
@@ -586,7 +616,7 @@ Get the completion argument passed to `ic_set_completer`.
 
 **Native result:** `void *`.
 
-**Call shape [`ic_completion_arg`](../ui.lm2#L10012):**
+**Call shape [`ic_completion_arg`](../ui.lm2#L12235):**
 
 ```lm2
 ui\terminal\isocline\ic_completion_arg(input_cenv)
@@ -604,8 +634,10 @@ Source: [isocline.h:417](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `cursor` | `@c.long` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `cursor` | `@long` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
@@ -627,7 +659,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_auto_tab ( bool enable )
@@ -637,7 +671,7 @@ Disable or enable automatic tab completion after a completion to expand as far a
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_auto_tab`](../ui.lm2#L9750):**
+**Call shape [`ic_enable_auto_tab`](../ui.lm2#L12017):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -655,7 +689,9 @@ Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_beep ( bool enable )
@@ -665,7 +701,7 @@ Disable or enable sound (enabled by default). A beep is used when tab cannot fin
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_beep`](../ui.lm2#L9757):**
+**Call shape [`ic_enable_beep`](../ui.lm2#L12024):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_beep(input_enable)
@@ -683,7 +719,9 @@ Source: [isocline.h:337](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_brace_insertion ( bool enable )
@@ -693,7 +731,7 @@ Enable automatic brace insertion (enabled by default).
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L9763):**
+**Call shape [`ic_enable_brace_insertion`](../ui.lm2#L12030):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -711,7 +749,9 @@ Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_brace_matching ( bool enable )
@@ -721,7 +761,7 @@ Enable highlighting of matching braces (and error highlight unmatched braces).`
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_brace_matching`](../ui.lm2#L9769):**
+**Call shape [`ic_enable_brace_matching`](../ui.lm2#L12036):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -739,7 +779,9 @@ Source: [isocline.h:388](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_color ( bool enable )
@@ -749,7 +791,7 @@ Disable or enable color output (enabled by default). Returns the previous settin
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_color`](../ui.lm2#L9775):**
+**Call shape [`ic_enable_color`](../ui.lm2#L12042):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_color(input_enable)
@@ -767,7 +809,9 @@ Source: [isocline.h:342](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_completion_preview ( bool enable )
@@ -777,7 +821,7 @@ Disable or enable preview of a completion selection (enabled by default) Returns
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_completion_preview`](../ui.lm2#L9781):**
+**Call shape [`ic_enable_completion_preview`](../ui.lm2#L12048):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -795,7 +839,9 @@ Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_highlight ( bool enable )
@@ -805,7 +851,7 @@ Disable or enable syntax highlighting (enabled by default). This applies regardl
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_highlight`](../ui.lm2#L9788):**
+**Call shape [`ic_enable_highlight`](../ui.lm2#L12055):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_highlight(input_enable)
@@ -823,7 +869,9 @@ Source: [isocline.h:377](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_hint ( bool enable )
@@ -833,7 +881,7 @@ Disable or enable hinting (enabled by default) Shows a hint inline when there is
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_hint`](../ui.lm2#L9795):**
+**Call shape [`ic_enable_hint`](../ui.lm2#L12062):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_hint(input_enable)
@@ -851,7 +899,9 @@ Source: [isocline.h:369](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_history_duplicates ( bool enable )
@@ -861,7 +911,7 @@ Disable or enable duplicate entries in the history (disabled by default). Return
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L9801):**
+**Call shape [`ic_enable_history_duplicates`](../ui.lm2#L12068):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -879,7 +929,9 @@ Source: [isocline.h:346](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_inline_help ( bool enable )
@@ -889,7 +941,7 @@ Disable or enable display of short help messages for history search etc. (full h
 
 **Result:** the previous setting.
 
-**Call shape [`ic_enable_inline_help`](../ui.lm2#L9809):**
+**Call shape [`ic_enable_inline_help`](../ui.lm2#L12076):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_inline_help(input_enable)
@@ -907,7 +959,9 @@ Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_multiline ( bool enable )
@@ -917,7 +971,7 @@ Disable or enable multi-line input (enabled by default). Returns the previous se
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline`](../ui.lm2#L9815):**
+**Call shape [`ic_enable_multiline`](../ui.lm2#L12082):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline(input_enable)
@@ -935,7 +989,9 @@ Source: [isocline.h:333](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_enable_multiline_indent ( bool enable )
@@ -945,7 +1001,7 @@ Disable or enable automatic identation of continuation lines in multiline input 
 
 **Native result:** `bool`.
 
-**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L9822):**
+**Call shape [`ic_enable_multiline_indent`](../ui.lm2#L12089):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -973,7 +1029,7 @@ Free a potentially custom alloc'd pointer (in particular, the result returned fr
 
 **Native result:** `void`.
 
-**Call shape [`ic_free`](../ui.lm2#L10551):**
+**Call shape [`ic_free`](../ui.lm2#L12208):**
 
 ```lm2
 ui\terminal\isocline\ic_free(input_p)
@@ -991,6 +1047,8 @@ Source: [isocline.h:612](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * ic_get_continuation_prompt_marker ( void )
 ```
@@ -999,7 +1057,7 @@ Get the current continuation prompt marker.
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L10479):**
+**Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L12126):**
 
 ```lm2
 ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -1017,6 +1075,8 @@ Source: [isocline.h:330](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * ic_get_prompt_marker ( void )
 ```
@@ -1025,7 +1085,7 @@ Get the current prompt marker.
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_get_prompt_marker`](../ui.lm2#L10485):**
+**Call shape [`ic_get_prompt_marker`](../ui.lm2#L12132):**
 
 ```lm2
 ui\terminal\isocline\ic_get_prompt_marker()
@@ -1043,7 +1103,9 @@ Source: [isocline.h:327](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_has_completions ( const ic_completion_env_t * cenv )
@@ -1053,7 +1115,7 @@ Do we have already some completions?
 
 **Native result:** `bool`.
 
-**Call shape [`ic_has_completions`](../ui.lm2#L9996):**
+**Call shape [`ic_has_completions`](../ui.lm2#L12219):**
 
 ```lm2
 ui\terminal\isocline\ic_has_completions(input_cenv)
@@ -1071,10 +1133,10 @@ Source: [isocline.h:420](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `henv` | `@c.ic_highlight_env_t` | — |
-| `pos` | `c.long` | — |
-| `count` | `c.long` | — |
-| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `henv` | `@ic_highlight_env_t` | — |
+| `pos` | `long` | — |
+| `count` | `long` | — |
+| `style` | `const_char_ptr` | — |
 
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
@@ -1084,7 +1146,7 @@ Set the style of characters starting at position `pos`.
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight`](../ui.lm2#L10447):**
+**Call shape [`ic_highlight`](../ui.lm2#L11993):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -1102,9 +1164,9 @@ Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `henv` | `@c.ic_highlight_env_t` | — |
-| `input` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `formatted` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `henv` | `@ic_highlight_env_t` | — |
+| `input` | `const_char_ptr` | — |
+| `formatted` | `const_char_ptr` | — |
 
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
@@ -1114,7 +1176,7 @@ Experimental: Convenience function for highlighting with bbcodes. Can be called 
 
 **Native result:** `void`.
 
-**Call shape [`ic_highlight_formatted`](../ui.lm2#L10431):**
+**Call shape [`ic_highlight_formatted`](../ui.lm2#L11977):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -1132,7 +1194,7 @@ Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `entry` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `entry` | `const_char_ptr` | — |
 
 ```c
 void ic_history_add ( const char * entry )
@@ -1142,7 +1204,7 @@ Add an entry to the history
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_add`](../ui.lm2#L9874):**
+**Call shape [`ic_history_add`](../ui.lm2#L11357):**
 
 ```lm2
 ui\terminal\isocline\ic_history_add(input_entry)
@@ -1168,7 +1230,7 @@ Clear the history.
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_clear`](../ui.lm2#L10503):**
+**Call shape [`ic_history_clear`](../ui.lm2#L12160):**
 
 ```lm2
 ui\terminal\isocline\ic_history_clear()
@@ -1194,7 +1256,7 @@ Remove the last entry in the history. The last returned input from ic_readline()
 
 **Native result:** `void`.
 
-**Call shape [`ic_history_remove_last`](../ui.lm2#L10510):**
+**Call shape [`ic_history_remove_last`](../ui.lm2#L12167):**
 
 ```lm2
 ui\terminal\isocline\ic_history_remove_last()
@@ -1212,9 +1274,9 @@ Source: [isocline.h:133](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_malloc` | `@c.ic_malloc_fun_t` | — |
-| `_realloc` | `@c.ic_realloc_fun_t` | — |
-| `_free` | `@c.ic_free_fun_t` | — |
+| `_malloc` | `@ic_malloc_fun_t` | — |
+| `_realloc` | `@ic_realloc_fun_t` | — |
+| `_free` | `@ic_free_fun_t` | — |
 
 ```c
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
@@ -1236,9 +1298,11 @@ Source: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )
@@ -1250,7 +1314,7 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 
 **Native result:** `long`.
 
-**Call shape [`ic_is_token`](../ui.lm2#L10177):**
+**Call shape [`ic_is_token`](../ui.lm2#L11697):**
 
 ```lm2
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -1268,8 +1332,10 @@ Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_istarts_with ( const char * s , const char * prefix )
@@ -1279,7 +1345,7 @@ Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) cas
 
 **Native result:** `bool`.
 
-**Call shape [`ic_istarts_with`](../ui.lm2#L9921):**
+**Call shape [`ic_istarts_with`](../ui.lm2#L11414):**
 
 ```lm2
 ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -1299,6 +1365,8 @@ Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83
 |---|---|---|
 | `sz` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * ic_malloc ( size_t sz )
 ```
@@ -1307,7 +1375,7 @@ Allocate using the current memory allocator.
 
 **Native result:** `void *`.
 
-**Call shape [`ic_malloc`](../ui.lm2#L10562):**
+**Call shape [`ic_malloc`](../ui.lm2#L12246):**
 
 ```lm2
 ui\terminal\isocline\ic_malloc(input_sz)
@@ -1325,10 +1393,12 @@ Source: [isocline.h:615](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
-| `tokens` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+| `tokens` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )
@@ -1343,7 +1413,7 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_any_token`](../ui.lm2#L10215):**
+**Call shape [`ic_match_any_token`](../ui.lm2#L11735):**
 
 ```lm2
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -1361,10 +1431,12 @@ Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
-| `token` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+| `token` | `const_char_ptr` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )
@@ -1378,7 +1450,7 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 
 **Native result:** `long`.
 
-**Call shape [`ic_match_token`](../ui.lm2#L10196):**
+**Call shape [`ic_match_token`](../ui.lm2#L11716):**
 
 ```lm2
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1396,8 +1468,10 @@ Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_next_char ( const char * s , long pos )
@@ -1407,7 +1481,7 @@ Convenience: return the position of the next code point in a UTF-8 string `s` fr
 
 **Native result:** `long`.
 
-**Call shape [`ic_next_char`](../ui.lm2#L10154):**
+**Call shape [`ic_next_char`](../ui.lm2#L11674):**
 
 ```lm2
 ui\terminal\isocline\ic_next_char(input_s input_pos)
@@ -1425,8 +1499,10 @@ Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_prev_char ( const char * s , long pos )
@@ -1436,7 +1512,7 @@ long ic_prev_char ( const char * s , long pos )
 
 **Native result:** `long`.
 
-**Call shape [`ic_prev_char`](../ui.lm2#L10162):**
+**Call shape [`ic_prev_char`](../ui.lm2#L11682):**
 
 ```lm2
 ui\terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1454,7 +1530,7 @@ Source: [stringbuf.c:914](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_print ( const char * s )
@@ -1462,7 +1538,7 @@ void ic_print ( const char * s )
 
 **Native result:** `void`.
 
-**Call shape [`ic_print`](../ui.lm2#L9946):**
+**Call shape [`ic_print`](../ui.lm2#L11429):**
 
 ```lm2
 ui\terminal\isocline\ic_print(input_s)
@@ -1482,7 +1558,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1509,7 +1585,7 @@ Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_println ( const char * s )
@@ -1521,7 +1597,7 @@ Print with bbcode markup ending with a newline.
 
 see: ic_print()
 
-**Call shape [`ic_println`](../ui.lm2#L9952):**
+**Call shape [`ic_println`](../ui.lm2#L11435):**
 
 ```lm2
 ui\terminal\isocline\ic_println(input_s)
@@ -1539,7 +1615,9 @@ Source: [isocline.h:94](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | The prompt text, can be NULL for the default (""). The displayed prompt becomes `prompt_text` followed by the `prompt_marker` ("> "). |
+| `prompt_text` | `const_char_ptr` | The prompt text, can be NULL for the default (""). The displayed prompt becomes `prompt_text` followed by the `prompt_marker` ("> "). |
+
+**LMX result type:** `@char`.
 
 ```c
 char * ic_readline ( const char * prompt_text )
@@ -1558,7 +1636,7 @@ See also `ic_set_prompt_marker`(), `ic_style_def`()
 
 see: ic_set_prompt_marker(), ic_style_def()
 
-**Call shape [`ic_readline`](../ui.lm2#L9909):**
+**Call shape [`ic_readline`](../ui.lm2#L11392):**
 
 ```lm2
 ui\terminal\isocline\ic_readline(input_prompt_text)
@@ -1576,11 +1654,13 @@ Source: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `completer` | `@c.ic_completer_fun_t` | — |
+| `prompt_text` | `const_char_ptr` | — |
+| `completer` | `@ic_completer_fun_t` | — |
 | `completer_arg` | `@` | — |
-| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `highlighter` | `@ic_highlight_fun_t` | — |
 | `highlighter_arg` | `@` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )
@@ -1590,7 +1670,7 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 
 **Native result:** `char *`.
 
-**Call shape [`ic_readline_ex`](../ui.lm2#L10254):**
+**Call shape [`ic_readline_ex`](../ui.lm2#L11755):**
 
 ```lm2
 ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -1608,7 +1688,7 @@ Source: [isocline.c:455](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `completer` | `@c.ic_completer_fun_t` | The completion function |
+| `completer` | `@ic_completer_fun_t` | The completion function |
 | `arg` | `@` | Argument passed to the `completer.` There can only be one default completion function, setting it again disables the previous one. The initial completer use `ic_complete_filename`. |
 
 ```c
@@ -1619,7 +1699,7 @@ Set the default completion handler.
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_completer`](../ui.lm2#L10267):**
+**Call shape [`ic_set_default_completer`](../ui.lm2#L11813):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -1637,7 +1717,7 @@ Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `highlighter` | `@ic_highlight_fun_t` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -1648,7 +1728,7 @@ Set a syntax highlighter. There can only be one highlight function, setting it a
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_default_highlighter`](../ui.lm2#L10459):**
+**Call shape [`ic_set_default_highlighter`](../ui.lm2#L12005):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -1666,7 +1746,9 @@ Source: [isocline.h:279](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `delay_ms` | `c.long` | — |
+| `delay_ms` | `long` | — |
+
+**LMX result type:** `long`.
 
 ```c
 long ic_set_hint_delay ( long delay_ms )
@@ -1676,7 +1758,7 @@ Set millisecond delay before a hint is displayed. Can be zero. (500ms by default
 
 **Native result:** `long`.
 
-**Call shape [`ic_set_hint_delay`](../ui.lm2#L10023):**
+**Call shape [`ic_set_hint_delay`](../ui.lm2#L11569):**
 
 ```lm2
 ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -1694,8 +1776,8 @@ Source: [isocline.h:374](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `max_entries` | `c.long` | — |
+| `fname` | `const_char_ptr` | — |
+| `max_entries` | `long` | — |
 
 ```c
 void ic_set_history ( const char * fname , long max_entries )
@@ -1703,7 +1785,7 @@ void ic_set_history ( const char * fname , long max_entries )
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_history`](../ui.lm2#L10072):**
+**Call shape [`ic_set_history`](../ui.lm2#L11592):**
 
 ```lm2
 ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -1723,7 +1805,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `brace_pairs` | `const_char_ptr` | — |
 
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
@@ -1733,7 +1815,7 @@ Set matching brace pairs for automatic insertion. Pass `NULL` for the default `(
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_insertion_braces`](../ui.lm2#L9859):**
+**Call shape [`ic_set_insertion_braces`](../ui.lm2#L11342):**
 
 ```lm2
 ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -1751,7 +1833,7 @@ Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `brace_pairs` | `const_char_ptr` | — |
 
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
@@ -1761,7 +1843,7 @@ Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_matching_braces`](../ui.lm2#L9865):**
+**Call shape [`ic_set_matching_braces`](../ui.lm2#L11348):**
 
 ```lm2
 ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -1779,8 +1861,8 @@ Source: [isocline.h:391](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `continuation_prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `prompt_marker` | `const_char_ptr` | — |
+| `continuation_prompt_marker` | `const_char_ptr` | — |
 
 ```c
 void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )
@@ -1788,7 +1870,7 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_prompt_marker`](../ui.lm2#L9893):**
+**Call shape [`ic_set_prompt_marker`](../ui.lm2#L11376):**
 
 ```lm2
 ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -1808,8 +1890,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `initial_delay_ms` | `c.long` | — |
-| `followup_delay_ms` | `c.long` | — |
+| `initial_delay_ms` | `long` | — |
+| `followup_delay_ms` | `long` | — |
 
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
@@ -1819,7 +1901,7 @@ Set millisecond delay for reading escape sequences in order to distinguish a lon
 
 **Native result:** `void`.
 
-**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L10035):**
+**Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11581):**
 
 ```lm2
 ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -1837,8 +1919,10 @@ Source: [isocline.h:383](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_starts_with ( const char * s , const char * prefix )
@@ -1852,7 +1936,7 @@ String matching
 
 **Native result:** `bool`.
 
-**Call shape [`ic_starts_with`](../ui.lm2#L9928):**
+**Call shape [`ic_starts_with`](../ui.lm2#L11421):**
 
 ```lm2
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -1870,7 +1954,9 @@ Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool ic_stop_completing ( const ic_completion_env_t * cenv )
@@ -1880,7 +1966,7 @@ Do we already have enough completions and should we return if possible? (for imp
 
 **Native result:** `bool`.
 
-**Call shape [`ic_stop_completing`](../ui.lm2#L10002):**
+**Call shape [`ic_stop_completing`](../ui.lm2#L12225):**
 
 ```lm2
 ui\terminal\isocline\ic_stop_completing(input_cenv)
@@ -1898,7 +1984,9 @@ Source: [isocline.h:423](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * ic_strdup ( const char * s )
@@ -1908,7 +1996,7 @@ Duplicate a string using the current memory allocator.
 
 **Native result:** `const char *`.
 
-**Call shape [`ic_strdup`](../ui.lm2#L9938):**
+**Call shape [`ic_strdup`](../ui.lm2#L11402):**
 
 ```lm2
 ui\terminal\isocline\ic_strdup(input_s)
@@ -1934,7 +2022,7 @@ End a global style.
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_close`](../ui.lm2#L10516):**
+**Call shape [`ic_style_close`](../ui.lm2#L12173):**
 
 ```lm2
 ui\terminal\isocline\ic_style_close()
@@ -1952,8 +2040,8 @@ Source: [isocline.h:116](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style_name` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | The name of the style. |
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | The `fmt` string is the content of a tag and can contain other styles. This is very useful to theme the output of a program by assigning standard styles like `em` or `warning` etc. |
+| `style_name` | `const_char_ptr` | The name of the style. |
+| `fmt` | `const_char_ptr` | The `fmt` string is the content of a tag and can contain other styles. This is very useful to theme the output of a program by assigning standard styles like `em` or `warning` etc. |
 
 ```c
 void ic_style_def ( const char * style_name , const char * fmt )
@@ -1963,7 +2051,7 @@ Define or redefine a style.
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_def`](../ui.lm2#L9976):**
+**Call shape [`ic_style_def`](../ui.lm2#L11459):**
 
 ```lm2
 ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -1981,7 +2069,7 @@ Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 
 ```c
 void ic_style_open ( const char * fmt )
@@ -1991,7 +2079,7 @@ Start a global style that is only reset when calling a matching ic_style_close()
 
 **Native result:** `void`.
 
-**Call shape [`ic_style_open`](../ui.lm2#L9883):**
+**Call shape [`ic_style_open`](../ui.lm2#L11366):**
 
 ```lm2
 ui\terminal\isocline\ic_style_open(input_fmt)
@@ -2009,7 +2097,7 @@ Source: [isocline.h:113](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_bold ( bool enable )
@@ -2019,7 +2107,7 @@ Set text attribute to bold.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_bold`](../ui.lm2#L9831):**
+**Call shape [`ic_term_bold`](../ui.lm2#L12098):**
 
 ```lm2
 ui\terminal\isocline\ic_term_bold(input_enable)
@@ -2037,7 +2125,7 @@ Source: [isocline.h:548](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `foreground` | `c.bool` | — |
+| `foreground` | `native_bool` | — |
 | `color` | `int` | — |
 
 ```c
@@ -2048,7 +2136,7 @@ Set text attribute to ansi color palette index between 0 and 255 (or 256 for the
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_ansi`](../ui.lm2#L10061):**
+**Call shape [`ic_term_color_ansi`](../ui.lm2#L11787):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -2066,8 +2154,8 @@ Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `foreground` | `c.bool` | — |
-| `color` | `c.uint32_t` | — |
+| `foreground` | `native_bool` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
@@ -2077,7 +2165,7 @@ Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (aut
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_color_rgb`](../ui.lm2#L10048):**
+**Call shape [`ic_term_color_rgb`](../ui.lm2#L11800):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -2103,7 +2191,7 @@ Call this when done with the terminal functions.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_done`](../ui.lm2#L10522):**
+**Call shape [`ic_term_done`](../ui.lm2#L12179):**
 
 ```lm2
 ui\terminal\isocline\ic_term_done()
@@ -2129,7 +2217,7 @@ Flush the terminal output. (happens automatically on newline characters ('\n') a
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_flush`](../ui.lm2#L10528):**
+**Call shape [`ic_term_flush`](../ui.lm2#L12185):**
 
 ```lm2
 ui\terminal\isocline\ic_term_flush()
@@ -2147,6 +2235,8 @@ Source: [isocline.h:527](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int ic_term_get_color_bits ( void )
 ```
@@ -2161,7 +2251,7 @@ Get the palette used by the terminal: This is usually initialized from the COLOR
 
 **Native result:** `int`.
 
-**Call shape [`ic_term_get_color_bits`](../ui.lm2#L10495):**
+**Call shape [`ic_term_get_color_bits`](../ui.lm2#L12142):**
 
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
@@ -2187,7 +2277,7 @@ void ic_term_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_init`](../ui.lm2#L10535):**
+**Call shape [`ic_term_init`](../ui.lm2#L12192):**
 
 ```lm2
 ui\terminal\isocline\ic_term_init()
@@ -2205,7 +2295,7 @@ Source: [isocline.c:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_italic ( bool enable )
@@ -2215,7 +2305,7 @@ Set text attribute to italic.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_italic`](../ui.lm2#L9837):**
+**Call shape [`ic_term_italic`](../ui.lm2#L12104):**
 
 ```lm2
 ui\terminal\isocline\ic_term_italic(input_enable)
@@ -2241,7 +2331,7 @@ Reset the text attributes.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reset`](../ui.lm2#L10541):**
+**Call shape [`ic_term_reset`](../ui.lm2#L12198):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reset()
@@ -2259,7 +2349,7 @@ Source: [isocline.h:568](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_reverse ( bool enable )
@@ -2269,7 +2359,7 @@ Set text attribute to reverse video.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_reverse`](../ui.lm2#L9843):**
+**Call shape [`ic_term_reverse`](../ui.lm2#L12110):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reverse(input_enable)
@@ -2287,7 +2377,7 @@ Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `style` | `const_char_ptr` | — |
 
 ```c
 void ic_term_style ( const char * style )
@@ -2297,7 +2387,7 @@ Set text attributes from a style.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_style`](../ui.lm2#L9985):**
+**Call shape [`ic_term_style`](../ui.lm2#L11468):**
 
 ```lm2
 ui\terminal\isocline\ic_term_style(input_style)
@@ -2315,7 +2405,7 @@ Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_underline ( bool enable )
@@ -2325,7 +2415,7 @@ Set text attribute to underline.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_underline`](../ui.lm2#L9849):**
+**Call shape [`ic_term_underline`](../ui.lm2#L12116):**
 
 ```lm2
 ui\terminal\isocline\ic_term_underline(input_enable)
@@ -2343,8 +2433,8 @@ Source: [isocline.h:551](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void ic_term_vwritef ( const char * fmt , va_list args )
@@ -2354,7 +2444,7 @@ Write a formatted string to the console.
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_vwritef`](../ui.lm2#L10227):**
+**Call shape [`ic_term_vwritef`](../ui.lm2#L11767):**
 
 ```lm2
 ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -2372,7 +2462,7 @@ Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_term_write ( const char * s )
@@ -2382,7 +2472,7 @@ Write a string to the console (and process CSI escape sequences).
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_write`](../ui.lm2#L9958):**
+**Call shape [`ic_term_write`](../ui.lm2#L11441):**
 
 ```lm2
 ui\terminal\isocline\ic_term_write(input_s)
@@ -2400,7 +2490,7 @@ Source: [isocline.h:531](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -2425,7 +2515,7 @@ Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_term_writeln ( const char * s )
@@ -2435,7 +2525,7 @@ Write a string to the console and end with a newline (and process CSI escape seq
 
 **Native result:** `void`.
 
-**Call shape [`ic_term_writeln`](../ui.lm2#L9964):**
+**Call shape [`ic_term_writeln`](../ui.lm2#L11447):**
 
 ```lm2
 ui\terminal\isocline\ic_term_writeln(input_s)
@@ -2453,8 +2543,8 @@ Source: [isocline.h:534](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void ic_vprintf ( const char * fmt , va_list args )
@@ -2466,7 +2556,7 @@ Print formatted with bbcode markup.
 
 see: ic_print
 
-**Call shape [`ic_vprintf`](../ui.lm2#L10234):**
+**Call shape [`ic_vprintf`](../ui.lm2#L11774):**
 
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)

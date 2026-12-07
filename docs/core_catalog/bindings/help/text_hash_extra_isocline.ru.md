@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
@@ -25,9 +27,9 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
 Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_add_completion`](../ui.lm2#L10415):**
+**Форма вызова [`ic_add_completion`](../ui.lm2#L11827):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -45,10 +47,12 @@ ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+| `display` | `const_char_ptr` | — |
+| `help` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )
@@ -59,9 +63,9 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
 Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_add_completion_ex`](../ui.lm2#L10350):**
+**Форма вызова [`ic_add_completion_ex`](../ui.lm2#L11867):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -79,12 +83,14 @@ ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_disp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `completion` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `display` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `help` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `delete_before` | `c.long` | — |
-| `delete_after` | `c.long` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `completion` | `const_char_ptr` | — |
+| `display` | `const_char_ptr` | — |
+| `help` | `const_char_ptr` | — |
+| `delete_before` | `long` | — |
+| `delete_after` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )
@@ -95,9 +101,9 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
 Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_add_completion_prim`](../ui.lm2#L10291):**
+**Форма вызова [`ic_add_completion_prim`](../ui.lm2#L11891):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -115,9 +121,11 @@ ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_di
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `completions` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `completions` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )
@@ -131,9 +139,9 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 ------------------------------------------------------------- Полные function
 -------------------------------------------------------------
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_add_completions`](../ui.lm2#L10308):**
+**Форма вызова [`ic_add_completions`](../ui.lm2#L11908):**
 
 ```lm2
 ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -151,15 +159,17 @@ ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completion
 
 Без аргументов.
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 bool ic_async_stop ( void )
 ```
 
 ------------------------------------------------------------ Интерфейс -------------------------------------------------------------
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_async_stop`](../ui.lm2#L10470):**
+**Форма вызова [`ic_async_stop`](../ui.lm2#L12152):**
 
 ```lm2
 ui\terminal\isocline\ic_async_stop()
@@ -177,8 +187,10 @@ ui\terminal\isocline\ic_async_stop()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_digit ( const char * s , long len )
@@ -186,9 +198,9 @@ bool ic_char_is_digit ( const char * s , long len )
 
 Удобство: class символов для цифр (`[0-9]`).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_digit`](../ui.lm2#L10084):**
+**Форма вызова [`ic_char_is_digit`](../ui.lm2#L11604):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -206,8 +218,10 @@ ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_filename_letter ( const char * s , long len )
@@ -217,9 +231,9 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 
 Удобство: class символов для букв имени файла (`[^ \t\r\n`@$><=;|&{(]`).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_filename_letter`](../ui.lm2#L10091):**
+**Форма вызова [`ic_char_is_filename_letter`](../ui.lm2#L11611):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -237,8 +251,10 @@ ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_hexdigit ( const char * s , long len )
@@ -246,9 +262,9 @@ bool ic_char_is_hexdigit ( const char * s , long len )
 
 Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_hexdigit`](../ui.lm2#L10098):**
+**Форма вызова [`ic_char_is_hexdigit`](../ui.lm2#L11618):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -266,8 +282,10 @@ ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_idletter ( const char * s , long len )
@@ -275,9 +293,9 @@ bool ic_char_is_idletter ( const char * s , long len )
 
 Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_idletter`](../ui.lm2#L10105):**
+**Форма вызова [`ic_char_is_idletter`](../ui.lm2#L11625):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -295,8 +313,10 @@ ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_letter ( const char * s , long len )
@@ -304,9 +324,9 @@ bool ic_char_is_letter ( const char * s , long len )
 
 Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_letter`](../ui.lm2#L10112):**
+**Форма вызова [`ic_char_is_letter`](../ui.lm2#L11632):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -324,8 +344,10 @@ ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_nonseparator ( const char * s , long len )
@@ -333,9 +355,9 @@ bool ic_char_is_nonseparator ( const char * s , long len )
 
 Удобство: class символов для неразделителей.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_nonseparator`](../ui.lm2#L10119):**
+**Форма вызова [`ic_char_is_nonseparator`](../ui.lm2#L11639):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -353,8 +375,10 @@ ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_nonwhite ( const char * s , long len )
@@ -362,9 +386,9 @@ bool ic_char_is_nonwhite ( const char * s , long len )
 
 Удобство: class символов для непробельных `[^ \t\r\n]`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_nonwhite`](../ui.lm2#L10126):**
+**Форма вызова [`ic_char_is_nonwhite`](../ui.lm2#L11646):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -382,8 +406,10 @@ ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_separator ( const char * s , long len )
@@ -393,9 +419,9 @@ bool ic_char_is_separator ( const char * s , long len )
 
 Удобство: class символов для разделителей `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_separator`](../ui.lm2#L10134):**
+**Форма вызова [`ic_char_is_separator`](../ui.lm2#L11654):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -413,8 +439,10 @@ ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `len` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `len` | `long` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_char_is_white ( const char * s , long len )
@@ -422,9 +450,9 @@ bool ic_char_is_white ( const char * s , long len )
 
 Удобство: class символов для пробелов `[ \t\r\n]`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_char_is_white`](../ui.lm2#L10141):**
+**Форма вызова [`ic_char_is_white`](../ui.lm2#L11661):**
 
 ```lm2
 ui\terminal\isocline\ic_char_is_white(input_s input_len)
@@ -442,11 +470,11 @@ ui\terminal\isocline\ic_char_is_white(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
 | `dir_separator` | `char` | — |
-| `roots` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `extensions` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `roots` | `const_char_ptr` | — |
+| `extensions` | `const_char_ptr` | — |
 
 ```c
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
@@ -454,9 +482,9 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 
 Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым ("."). Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`. Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_complete_filename`](../ui.lm2#L10401):**
+**Форма вызова [`ic_complete_filename`](../ui.lm2#L11848):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -474,10 +502,10 @@ ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_sepa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `@c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `@ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -485,11 +513,11 @@ void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_c
 
 Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются. Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_complete_quoted_word() для настройки границы слова, кавычек и т. д.
 
-**Форма вызова [`ic_complete_qword`](../ui.lm2#L10368):**
+**Форма вызова [`ic_complete_qword`](../ui.lm2#L11949):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -507,12 +535,12 @@ ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 | `escape_char` | `char` | — |
-| `quote_chars` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `quote_chars` | `const_char_ptr` | — |
 
 ```c
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
@@ -520,11 +548,11 @@ void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , i
 
 Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_complete_word(), который использует значения по умолчанию для `non_word_chars`, `quote_chars`  и `\` для escape-символов.
 
-**Форма вызова [`ic_complete_qword_ex`](../ui.lm2#L10331):**
+**Форма вызова [`ic_complete_qword_ex`](../ui.lm2#L11931):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -542,10 +570,10 @@ ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `fun` | `@c.ic_completer_fun_t` | — |
-| `is_word_char` | `@c.ic_is_char_class_fun_t` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `prefix` | `const_char_ptr` | — |
+| `fun` | `@ic_completer_fun_t` | — |
+| `is_word_char` | `@ic_is_char_class_fun_t` | — |
 
 ```c
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
@@ -553,11 +581,11 @@ void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_co
 
 Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_complete_qword() для завершения цитируемых и экранированных token.
 
-**Форма вызова [`ic_complete_word`](../ui.lm2#L10380):**
+**Форма вызова [`ic_complete_word`](../ui.lm2#L11961):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -575,7 +603,9 @@ ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * ic_completion_arg ( const ic_completion_env_t * cenv )
@@ -583,9 +613,9 @@ void * ic_completion_arg ( const ic_completion_env_t * cenv )
 
 Получите argument завершения, переданный в `ic_set_completer`.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`ic_completion_arg`](../ui.lm2#L10012):**
+**Форма вызова [`ic_completion_arg`](../ui.lm2#L12235):**
 
 ```lm2
 ui\terminal\isocline\ic_completion_arg(input_cenv)
@@ -603,14 +633,16 @@ ui\terminal\isocline\ic_completion_arg(input_cenv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `@c.ic_completion_env_t` | — |
-| `cursor` | `@c.long` | — |
+| `cenv` | `@ic_completion_env_t` | — |
+| `cursor` | `@long` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Форма вызова `ic_completion_input`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -626,7 +658,9 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_auto_tab ( bool enable )
@@ -634,9 +668,9 @@ bool ic_enable_auto_tab ( bool enable )
 
 Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_auto_tab`](../ui.lm2#L9750):**
+**Форма вызова [`ic_enable_auto_tab`](../ui.lm2#L12017):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -654,7 +688,9 @@ ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_beep ( bool enable )
@@ -662,9 +698,9 @@ bool ic_enable_beep ( bool enable )
 
 Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_beep`](../ui.lm2#L9757):**
+**Форма вызова [`ic_enable_beep`](../ui.lm2#L12024):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_beep(input_enable)
@@ -682,7 +718,9 @@ ui\terminal\isocline\ic_enable_beep(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_brace_insertion ( bool enable )
@@ -690,9 +728,9 @@ bool ic_enable_brace_insertion ( bool enable )
 
 Включить автоматическую вставку скобок (включено по умолчанию).
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_brace_insertion`](../ui.lm2#L9763):**
+**Форма вызова [`ic_enable_brace_insertion`](../ui.lm2#L12030):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -710,7 +748,9 @@ ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_brace_matching ( bool enable )
@@ -718,9 +758,9 @@ bool ic_enable_brace_matching ( bool enable )
 
 Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_brace_matching`](../ui.lm2#L9769):**
+**Форма вызова [`ic_enable_brace_matching`](../ui.lm2#L12036):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -738,7 +778,9 @@ ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_color ( bool enable )
@@ -746,9 +788,9 @@ bool ic_enable_color ( bool enable )
 
 Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_color`](../ui.lm2#L9775):**
+**Форма вызова [`ic_enable_color`](../ui.lm2#L12042):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_color(input_enable)
@@ -766,7 +808,9 @@ ui\terminal\isocline\ic_enable_color(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_completion_preview ( bool enable )
@@ -774,9 +818,9 @@ bool ic_enable_completion_preview ( bool enable )
 
 Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_completion_preview`](../ui.lm2#L9781):**
+**Форма вызова [`ic_enable_completion_preview`](../ui.lm2#L12048):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -794,7 +838,9 @@ ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_highlight ( bool enable )
@@ -802,9 +848,9 @@ bool ic_enable_highlight ( bool enable )
 
 Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_highlight`](../ui.lm2#L9788):**
+**Форма вызова [`ic_enable_highlight`](../ui.lm2#L12055):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_highlight(input_enable)
@@ -822,7 +868,9 @@ ui\terminal\isocline\ic_enable_highlight(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_hint ( bool enable )
@@ -832,7 +880,7 @@ bool ic_enable_hint ( bool enable )
 
 **Результат:** предыдущую настройку.
 
-**Форма вызова [`ic_enable_hint`](../ui.lm2#L9795):**
+**Форма вызова [`ic_enable_hint`](../ui.lm2#L12062):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_hint(input_enable)
@@ -850,7 +898,9 @@ ui\terminal\isocline\ic_enable_hint(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_history_duplicates ( bool enable )
@@ -858,9 +908,9 @@ bool ic_enable_history_duplicates ( bool enable )
 
 Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_history_duplicates`](../ui.lm2#L9801):**
+**Форма вызова [`ic_enable_history_duplicates`](../ui.lm2#L12068):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -878,7 +928,9 @@ ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_inline_help ( bool enable )
@@ -888,7 +940,7 @@ bool ic_enable_inline_help ( bool enable )
 
 **Результат:** предыдущую настройку.
 
-**Форма вызова [`ic_enable_inline_help`](../ui.lm2#L9809):**
+**Форма вызова [`ic_enable_inline_help`](../ui.lm2#L12076):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_inline_help(input_enable)
@@ -906,7 +958,9 @@ ui\terminal\isocline\ic_enable_inline_help(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_multiline ( bool enable )
@@ -914,9 +968,9 @@ bool ic_enable_multiline ( bool enable )
 
 Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_multiline`](../ui.lm2#L9815):**
+**Форма вызова [`ic_enable_multiline`](../ui.lm2#L12082):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline(input_enable)
@@ -934,7 +988,9 @@ ui\terminal\isocline\ic_enable_multiline(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_enable_multiline_indent ( bool enable )
@@ -942,9 +998,9 @@ bool ic_enable_multiline_indent ( bool enable )
 
 Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_enable_multiline_indent`](../ui.lm2#L9822):**
+**Форма вызова [`ic_enable_multiline_indent`](../ui.lm2#L12089):**
 
 ```lm2
 ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -970,9 +1026,9 @@ void ic_free ( void * p )
 
 Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_free`](../ui.lm2#L10551):**
+**Форма вызова [`ic_free`](../ui.lm2#L12208):**
 
 ```lm2
 ui\terminal\isocline\ic_free(input_p)
@@ -990,15 +1046,17 @@ ui\terminal\isocline\ic_free(input_p)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * ic_get_continuation_prompt_marker ( void )
 ```
 
 Получите текущий маркер приглашения продолжения.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ic_get_continuation_prompt_marker`](../ui.lm2#L10479):**
+**Форма вызова [`ic_get_continuation_prompt_marker`](../ui.lm2#L12126):**
 
 ```lm2
 ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -1016,15 +1074,17 @@ ui\terminal\isocline\ic_get_continuation_prompt_marker()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * ic_get_prompt_marker ( void )
 ```
 
 Получите текущий маркер подсказки.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ic_get_prompt_marker`](../ui.lm2#L10485):**
+**Форма вызова [`ic_get_prompt_marker`](../ui.lm2#L12132):**
 
 ```lm2
 ui\terminal\isocline\ic_get_prompt_marker()
@@ -1042,7 +1102,9 @@ ui\terminal\isocline\ic_get_prompt_marker()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_has_completions ( const ic_completion_env_t * cenv )
@@ -1050,9 +1112,9 @@ bool ic_has_completions ( const ic_completion_env_t * cenv )
 
 Есть ли у нас уже какие-то доработки?
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_has_completions`](../ui.lm2#L9996):**
+**Форма вызова [`ic_has_completions`](../ui.lm2#L12219):**
 
 ```lm2
 ui\terminal\isocline\ic_has_completions(input_cenv)
@@ -1070,10 +1132,10 @@ ui\terminal\isocline\ic_has_completions(input_cenv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `henv` | `@c.ic_highlight_env_t` | — |
-| `pos` | `c.long` | — |
-| `count` | `c.long` | — |
-| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `henv` | `@ic_highlight_env_t` | — |
+| `pos` | `long` | — |
+| `count` | `long` | — |
+| `style` | `const_char_ptr` | — |
 
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
@@ -1081,9 +1143,9 @@ void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const ch
 
 Установите стиль символов, начиная с позиции `pos`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_highlight`](../ui.lm2#L10447):**
+**Форма вызова [`ic_highlight`](../ui.lm2#L11993):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -1101,9 +1163,9 @@ ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `henv` | `@c.ic_highlight_env_t` | — |
-| `input` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `formatted` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `henv` | `@ic_highlight_env_t` | — |
+| `input` | `const_char_ptr` | — |
+| `formatted` | `const_char_ptr` | — |
 
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
@@ -1111,9 +1173,9 @@ void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , c
 
 Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_highlight_formatted`](../ui.lm2#L10431):**
+**Форма вызова [`ic_highlight_formatted`](../ui.lm2#L11977):**
 
 ```lm2
 ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -1131,7 +1193,7 @@ ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `entry` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `entry` | `const_char_ptr` | — |
 
 ```c
 void ic_history_add ( const char * entry )
@@ -1139,9 +1201,9 @@ void ic_history_add ( const char * entry )
 
 Добавить запись в историю
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_history_add`](../ui.lm2#L9874):**
+**Форма вызова [`ic_history_add`](../ui.lm2#L11357):**
 
 ```lm2
 ui\terminal\isocline\ic_history_add(input_entry)
@@ -1165,9 +1227,9 @@ void ic_history_clear ( void )
 
 Очистите историю.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_history_clear`](../ui.lm2#L10503):**
+**Форма вызова [`ic_history_clear`](../ui.lm2#L12160):**
 
 ```lm2
 ui\terminal\isocline\ic_history_clear()
@@ -1191,9 +1253,9 @@ void ic_history_remove_last ( void )
 
 Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_history_remove_last`](../ui.lm2#L10510):**
+**Форма вызова [`ic_history_remove_last`](../ui.lm2#L12167):**
 
 ```lm2
 ui\terminal\isocline\ic_history_remove_last()
@@ -1211,9 +1273,9 @@ ui\terminal\isocline\ic_history_remove_last()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `_malloc` | `@c.ic_malloc_fun_t` | — |
-| `_realloc` | `@c.ic_realloc_fun_t` | — |
-| `_free` | `@c.ic_free_fun_t` | — |
+| `_malloc` | `@ic_malloc_fun_t` | — |
+| `_realloc` | `@ic_realloc_fun_t` | — |
+| `_free` | `@ic_free_fun_t` | — |
 
 ```c
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
@@ -1221,7 +1283,7 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 Инициализируйте с помощью пользовательских function распределения. Эту function следует вызывать как первую function в программе!
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `ic_init_custom_alloc`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1235,9 +1297,11 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )
@@ -1247,9 +1311,9 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 
 Удобство: если это начало token, возвращает длину (или <= 0, если не найден).
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_is_token`](../ui.lm2#L10177):**
+**Форма вызова [`ic_is_token`](../ui.lm2#L11697):**
 
 ```lm2
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -1267,8 +1331,10 @@ ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_istarts_with ( const char * s , const char * prefix )
@@ -1276,9 +1342,9 @@ bool ic_istarts_with ( const char * s , const char * prefix )
 
 Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_istarts_with`](../ui.lm2#L9921):**
+**Форма вызова [`ic_istarts_with`](../ui.lm2#L11414):**
 
 ```lm2
 ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -1298,15 +1364,17 @@ ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 |---|---|---|
 | `sz` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * ic_malloc ( size_t sz )
 ```
 
 Выделить с помощью текущего memory allocator.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`ic_malloc`](../ui.lm2#L10562):**
+**Форма вызова [`ic_malloc`](../ui.lm2#L12246):**
 
 ```lm2
 ui\terminal\isocline\ic_malloc(input_sz)
@@ -1324,10 +1392,12 @@ ui\terminal\isocline\ic_malloc(input_sz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
-| `tokens` | `c.lmx_text_hash_extra_isocline_readonly_char_e2e066f413` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+| `tokens` | `const_char_ptr_ptr` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )
@@ -1340,9 +1410,9 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 Гарантирует несовпадение префиксов или суффиксов.
 Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0.
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_match_any_token`](../ui.lm2#L10215):**
+**Форма вызова [`ic_match_any_token`](../ui.lm2#L11735):**
 
 ```lm2
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -1360,10 +1430,12 @@ ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
-| `is_token_char` | `@c.ic_is_char_class_fun_t` | — |
-| `token` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+| `is_token_char` | `@ic_is_char_class_fun_t` | — |
+| `token` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )
@@ -1375,9 +1447,9 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte).
 Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0.
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_match_token`](../ui.lm2#L10196):**
+**Форма вызова [`ic_match_token`](../ui.lm2#L11716):**
 
 ```lm2
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1395,8 +1467,10 @@ ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_next_char ( const char * s , long pos )
@@ -1404,9 +1478,9 @@ long ic_next_char ( const char * s , long pos )
 
 Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_next_char`](../ui.lm2#L10154):**
+**Форма вызова [`ic_next_char`](../ui.lm2#L11674):**
 
 ```lm2
 ui\terminal\isocline\ic_next_char(input_s input_pos)
@@ -1424,8 +1498,10 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `pos` | `c.long` | — |
+| `s` | `const_char_ptr` | — |
+| `pos` | `long` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_prev_char ( const char * s , long pos )
@@ -1433,9 +1509,9 @@ long ic_prev_char ( const char * s , long pos )
 
 ------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_prev_char`](../ui.lm2#L10162):**
+**Форма вызова [`ic_prev_char`](../ui.lm2#L11682):**
 
 ```lm2
 ui\terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1453,15 +1529,15 @@ ui\terminal\isocline\ic_prev_char(input_s input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_print ( const char * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_print`](../ui.lm2#L9946):**
+**Форма вызова [`ic_print`](../ui.lm2#L11429):**
 
 ```lm2
 ui\terminal\isocline\ic_print(input_s)
@@ -1481,7 +1557,7 @@ ui\terminal\isocline\ic_print(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1492,7 +1568,7 @@ void ic_printf ( const char * fmt , ... )
 
 Печать в формате с разметкой bbcode.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_print()
 
@@ -1508,7 +1584,7 @@ void ic_printf ( const char * fmt , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_println ( const char * s )
@@ -1516,11 +1592,11 @@ void ic_println ( const char * s )
 
 Печать с разметкой bbcode, заканчивающейся новой строкой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_print()
 
-**Форма вызова [`ic_println`](../ui.lm2#L9952):**
+**Форма вызова [`ic_println`](../ui.lm2#L11435):**
 
 ```lm2
 ui\terminal\isocline\ic_println(input_s)
@@ -1538,7 +1614,9 @@ ui\terminal\isocline\ic_println(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | Текст подсказки может быть NULL по умолчанию (""). Отображаемое приглашение принимает вид `prompt_text`, за которым следует `prompt_marker` ("> ").. |
+| `prompt_text` | `const_char_ptr` | Текст подсказки может быть NULL по умолчанию (""). Отображаемое приглашение принимает вид `prompt_text`, за которым следует `prompt_marker` ("> ").. |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ic_readline ( const char * prompt_text )
@@ -1554,7 +1632,7 @@ char * ic_readline ( const char * prompt_text )
 
 см.: ic_set_prompt_marker(), ic_style_def()
 
-**Форма вызова [`ic_readline`](../ui.lm2#L9909):**
+**Форма вызова [`ic_readline`](../ui.lm2#L11392):**
 
 ```lm2
 ui\terminal\isocline\ic_readline(input_prompt_text)
@@ -1572,11 +1650,13 @@ ui\terminal\isocline\ic_readline(input_prompt_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_text` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `completer` | `@c.ic_completer_fun_t` | — |
+| `prompt_text` | `const_char_ptr` | — |
+| `completer` | `@ic_completer_fun_t` | — |
 | `completer_arg` | `@` | — |
-| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `highlighter` | `@ic_highlight_fun_t` | — |
 | `highlighter_arg` | `@` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )
@@ -1584,9 +1664,9 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 
 ------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`ic_readline_ex`](../ui.lm2#L10254):**
+**Форма вызова [`ic_readline_ex`](../ui.lm2#L11755):**
 
 ```lm2
 ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -1604,7 +1684,7 @@ ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `completer` | `@c.ic_completer_fun_t` | function завершения |
+| `completer` | `@ic_completer_fun_t` | function завершения |
 | `arg` | `@` | argument передается в `completer.`. Может быть только одна function завершения по умолчанию, ее повторная установка отключает предыдущую. Первоначальный комплектатор использует `ic_complete_filename`. |
 
 ```c
@@ -1613,9 +1693,9 @@ void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 
 Установите обработчик завершения по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_default_completer`](../ui.lm2#L10267):**
+**Форма вызова [`ic_set_default_completer`](../ui.lm2#L11813):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -1633,7 +1713,7 @@ ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `highlighter` | `@c.ic_highlight_fun_t` | — |
+| `highlighter` | `@ic_highlight_fun_t` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -1642,9 +1722,9 @@ void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg 
 
 Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_default_highlighter`](../ui.lm2#L10459):**
+**Форма вызова [`ic_set_default_highlighter`](../ui.lm2#L12005):**
 
 ```lm2
 ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -1662,7 +1742,9 @@ ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `delay_ms` | `c.long` | — |
+| `delay_ms` | `long` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long ic_set_hint_delay ( long delay_ms )
@@ -1670,9 +1752,9 @@ long ic_set_hint_delay ( long delay_ms )
 
 Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`ic_set_hint_delay`](../ui.lm2#L10023):**
+**Форма вызова [`ic_set_hint_delay`](../ui.lm2#L11569):**
 
 ```lm2
 ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -1690,16 +1772,16 @@ ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fname` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `max_entries` | `c.long` | — |
+| `fname` | `const_char_ptr` | — |
+| `max_entries` | `long` | — |
 
 ```c
 void ic_set_history ( const char * fname , long max_entries )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_history`](../ui.lm2#L10072):**
+**Форма вызова [`ic_set_history`](../ui.lm2#L11592):**
 
 ```lm2
 ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -1719,7 +1801,7 @@ ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `brace_pairs` | `const_char_ptr` | — |
 
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
@@ -1727,9 +1809,9 @@ void ic_set_insertion_braces ( const char * brace_pairs )
 
 Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_insertion_braces`](../ui.lm2#L9859):**
+**Форма вызова [`ic_set_insertion_braces`](../ui.lm2#L11342):**
 
 ```lm2
 ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -1747,7 +1829,7 @@ ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `brace_pairs` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `brace_pairs` | `const_char_ptr` | — |
 
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
@@ -1755,9 +1837,9 @@ void ic_set_matching_braces ( const char * brace_pairs )
 
 Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_matching_braces`](../ui.lm2#L9865):**
+**Форма вызова [`ic_set_matching_braces`](../ui.lm2#L11348):**
 
 ```lm2
 ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -1775,16 +1857,16 @@ ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `continuation_prompt_marker` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `prompt_marker` | `const_char_ptr` | — |
+| `continuation_prompt_marker` | `const_char_ptr` | — |
 
 ```c
 void ic_set_prompt_marker ( const char * prompt_marker , const char * continuation_prompt_marker )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_prompt_marker`](../ui.lm2#L9893):**
+**Форма вызова [`ic_set_prompt_marker`](../ui.lm2#L11376):**
 
 ```lm2
 ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -1804,8 +1886,8 @@ ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `initial_delay_ms` | `c.long` | — |
-| `followup_delay_ms` | `c.long` | — |
+| `initial_delay_ms` | `long` | — |
+| `followup_delay_ms` | `long` | — |
 
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
@@ -1813,9 +1895,9 @@ void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 
 Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_set_tty_esc_delay`](../ui.lm2#L10035):**
+**Форма вызова [`ic_set_tty_esc_delay`](../ui.lm2#L11581):**
 
 ```lm2
 ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -1833,8 +1915,10 @@ ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `prefix` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_starts_with ( const char * s , const char * prefix )
@@ -1845,9 +1929,9 @@ bool ic_starts_with ( const char * s , const char * prefix )
 ------------------------------------------------------------- Сопоставление string
 -------------------------------------------------------------
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_starts_with`](../ui.lm2#L9928):**
+**Форма вызова [`ic_starts_with`](../ui.lm2#L11421):**
 
 ```lm2
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -1865,7 +1949,9 @@ ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cenv` | `c.lmx_text_hash_extra_isocline_readonly_ic_completion_env_t_bcb1876fa4` | — |
+| `cenv` | `@const_ic_completion_env_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool ic_stop_completing ( const ic_completion_env_t * cenv )
@@ -1873,9 +1959,9 @@ bool ic_stop_completing ( const ic_completion_env_t * cenv )
 
 Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`ic_stop_completing`](../ui.lm2#L10002):**
+**Форма вызова [`ic_stop_completing`](../ui.lm2#L12225):**
 
 ```lm2
 ui\terminal\isocline\ic_stop_completing(input_cenv)
@@ -1893,7 +1979,9 @@ ui\terminal\isocline\ic_stop_completing(input_cenv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * ic_strdup ( const char * s )
@@ -1901,9 +1989,9 @@ const char * ic_strdup ( const char * s )
 
 Дублируйте string, используя текущий memory allocator.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ic_strdup`](../ui.lm2#L9938):**
+**Форма вызова [`ic_strdup`](../ui.lm2#L11402):**
 
 ```lm2
 ui\terminal\isocline\ic_strdup(input_s)
@@ -1927,9 +2015,9 @@ void ic_style_close ( void )
 
 Покончить с глобальным стилем.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_style_close`](../ui.lm2#L10516):**
+**Форма вызова [`ic_style_close`](../ui.lm2#L12173):**
 
 ```lm2
 ui\terminal\isocline\ic_style_close()
@@ -1947,8 +2035,8 @@ ui\terminal\isocline\ic_style_close()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style_name` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | Название стиля. |
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | string `fmt` является содержимым тега и может содержать другие стили. Это очень полезно для оформления вывода программы путем назначения стандартных стилей, таких как `em` или `warning` и т. д. |
+| `style_name` | `const_char_ptr` | Название стиля. |
+| `fmt` | `const_char_ptr` | string `fmt` является содержимым тега и может содержать другие стили. Это очень полезно для оформления вывода программы путем назначения стандартных стилей, таких как `em` или `warning` и т. д. |
 
 ```c
 void ic_style_def ( const char * style_name , const char * fmt )
@@ -1956,9 +2044,9 @@ void ic_style_def ( const char * style_name , const char * fmt )
 
 Определите или переопределите стиль.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_style_def`](../ui.lm2#L9976):**
+**Форма вызова [`ic_style_def`](../ui.lm2#L11459):**
 
 ```lm2
 ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -1976,7 +2064,7 @@ ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 
 ```c
 void ic_style_open ( const char * fmt )
@@ -1984,9 +2072,9 @@ void ic_style_open ( const char * fmt )
 
 Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_style_open`](../ui.lm2#L9883):**
+**Форма вызова [`ic_style_open`](../ui.lm2#L11366):**
 
 ```lm2
 ui\terminal\isocline\ic_style_open(input_fmt)
@@ -2004,7 +2092,7 @@ ui\terminal\isocline\ic_style_open(input_fmt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_bold ( bool enable )
@@ -2012,9 +2100,9 @@ void ic_term_bold ( bool enable )
 
 Установите атрибут текста полужирным шрифтом.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_bold`](../ui.lm2#L9831):**
+**Форма вызова [`ic_term_bold`](../ui.lm2#L12098):**
 
 ```lm2
 ui\terminal\isocline\ic_term_bold(input_enable)
@@ -2032,7 +2120,7 @@ ui\terminal\isocline\ic_term_bold(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `foreground` | `c.bool` | — |
+| `foreground` | `native_bool` | — |
 | `color` | `int` | — |
 
 ```c
@@ -2041,9 +2129,9 @@ void ic_term_color_ansi ( bool foreground , int color )
 
 Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_color_ansi`](../ui.lm2#L10061):**
+**Форма вызова [`ic_term_color_ansi`](../ui.lm2#L11787):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -2061,8 +2149,8 @@ ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `foreground` | `c.bool` | — |
-| `color` | `c.uint32_t` | — |
+| `foreground` | `native_bool` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
@@ -2070,9 +2158,9 @@ void ic_term_color_rgb ( bool foreground , uint32_t color )
 
 Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_color_rgb`](../ui.lm2#L10048):**
+**Форма вызова [`ic_term_color_rgb`](../ui.lm2#L11800):**
 
 ```lm2
 ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -2096,9 +2184,9 @@ void ic_term_done ( void )
 
 Вызовите это, когда закончите с function терминала.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_done`](../ui.lm2#L10522):**
+**Форма вызова [`ic_term_done`](../ui.lm2#L12179):**
 
 ```lm2
 ui\terminal\isocline\ic_term_done()
@@ -2122,9 +2210,9 @@ void ic_term_flush ( void )
 
 Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_flush`](../ui.lm2#L10528):**
+**Форма вызова [`ic_term_flush`](../ui.lm2#L12185):**
 
 ```lm2
 ui\terminal\isocline\ic_term_flush()
@@ -2142,6 +2230,8 @@ ui\terminal\isocline\ic_term_flush()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int ic_term_get_color_bits ( void )
 ```
@@ -2154,9 +2244,9 @@ int ic_term_get_color_bits ( void )
 - 8: terminal с палитрой ANSI из 256 цветов.     (`256color`/`8bit`)
 - 24: true-color terminal с полным набором RGB цветов. (`truecolor`/`24bit`/`direct`)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ic_term_get_color_bits`](../ui.lm2#L10495):**
+**Форма вызова [`ic_term_get_color_bits`](../ui.lm2#L12142):**
 
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
@@ -2180,9 +2270,9 @@ void ic_term_init ( void )
 
 ------------------------------------------------------------ Терминал -------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_init`](../ui.lm2#L10535):**
+**Форма вызова [`ic_term_init`](../ui.lm2#L12192):**
 
 ```lm2
 ui\terminal\isocline\ic_term_init()
@@ -2200,7 +2290,7 @@ ui\terminal\isocline\ic_term_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_italic ( bool enable )
@@ -2208,9 +2298,9 @@ void ic_term_italic ( bool enable )
 
 Установите для атрибута текста курсив.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_italic`](../ui.lm2#L9837):**
+**Форма вызова [`ic_term_italic`](../ui.lm2#L12104):**
 
 ```lm2
 ui\terminal\isocline\ic_term_italic(input_enable)
@@ -2234,9 +2324,9 @@ void ic_term_reset ( void )
 
 Сбросьте атрибуты текста.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_reset`](../ui.lm2#L10541):**
+**Форма вызова [`ic_term_reset`](../ui.lm2#L12198):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reset()
@@ -2254,7 +2344,7 @@ ui\terminal\isocline\ic_term_reset()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_reverse ( bool enable )
@@ -2262,9 +2352,9 @@ void ic_term_reverse ( bool enable )
 
 Установите текстовый атрибут для обратного видео.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_reverse`](../ui.lm2#L9843):**
+**Форма вызова [`ic_term_reverse`](../ui.lm2#L12110):**
 
 ```lm2
 ui\terminal\isocline\ic_term_reverse(input_enable)
@@ -2282,7 +2372,7 @@ ui\terminal\isocline\ic_term_reverse(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `style` | `const_char_ptr` | — |
 
 ```c
 void ic_term_style ( const char * style )
@@ -2290,9 +2380,9 @@ void ic_term_style ( const char * style )
 
 Установите атрибуты текста из стиля.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_style`](../ui.lm2#L9985):**
+**Форма вызова [`ic_term_style`](../ui.lm2#L11468):**
 
 ```lm2
 ui\terminal\isocline\ic_term_style(input_style)
@@ -2310,7 +2400,7 @@ ui\terminal\isocline\ic_term_style(input_style)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `enable` | `c.bool` | — |
+| `enable` | `native_bool` | — |
 
 ```c
 void ic_term_underline ( bool enable )
@@ -2318,9 +2408,9 @@ void ic_term_underline ( bool enable )
 
 Установите для атрибута текста значение подчеркивания.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_underline`](../ui.lm2#L9849):**
+**Форма вызова [`ic_term_underline`](../ui.lm2#L12116):**
 
 ```lm2
 ui\terminal\isocline\ic_term_underline(input_enable)
@@ -2338,8 +2428,8 @@ ui\terminal\isocline\ic_term_underline(input_enable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void ic_term_vwritef ( const char * fmt , va_list args )
@@ -2347,9 +2437,9 @@ void ic_term_vwritef ( const char * fmt , va_list args )
 
 Запишите форматированную string в консоль.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_vwritef`](../ui.lm2#L10227):**
+**Форма вызова [`ic_term_vwritef`](../ui.lm2#L11767):**
 
 ```lm2
 ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -2367,7 +2457,7 @@ ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_term_write ( const char * s )
@@ -2375,9 +2465,9 @@ void ic_term_write ( const char * s )
 
 Запишите string в консоль (и обработайте escape-последовательности CSI).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_write`](../ui.lm2#L9958):**
+**Форма вызова [`ic_term_write`](../ui.lm2#L11441):**
 
 ```lm2
 ui\terminal\isocline\ic_term_write(input_s)
@@ -2395,7 +2485,7 @@ ui\terminal\isocline\ic_term_write(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2406,7 +2496,7 @@ void ic_term_writef ( const char * fmt , ... )
 
 Запишите форматированную string в консоль. (и обрабатывать escape-последовательности CSI)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `ic_term_writef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2420,7 +2510,7 @@ void ic_term_writef ( const char * fmt , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
+| `s` | `const_char_ptr` | — |
 
 ```c
 void ic_term_writeln ( const char * s )
@@ -2428,9 +2518,9 @@ void ic_term_writeln ( const char * s )
 
 Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ic_term_writeln`](../ui.lm2#L9964):**
+**Форма вызова [`ic_term_writeln`](../ui.lm2#L11447):**
 
 ```lm2
 ui\terminal\isocline\ic_term_writeln(input_s)
@@ -2448,8 +2538,8 @@ ui\terminal\isocline\ic_term_writeln(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32` | — |
-| `args` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void ic_vprintf ( const char * fmt , va_list args )
@@ -2457,11 +2547,11 @@ void ic_vprintf ( const char * fmt , va_list args )
 
 Печать в формате с разметкой bbcode.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: ic_print
 
-**Форма вызова [`ic_vprintf`](../ui.lm2#L10234):**
+**Форма вызова [`ic_vprintf`](../ui.lm2#L11774):**
 
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)

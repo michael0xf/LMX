@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2466) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7227) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2566) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7597) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
 
 <a id="purpose-read"></a>
 ## Декодирование и чтение
@@ -26,11 +26,11 @@
 | `max_count`, `count`, `min_count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `substream` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095)
+- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423)
 
   Считывает начало карты, возвращая количество ее элементов.
 
-  **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095):**
+  **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map(input_reader)
@@ -42,11 +42,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2695176d71d17b37).
 
-- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184)
+- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433)
 
   Считывает начало карты точного заданного размера.
 
-  **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184):**
+  **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -58,11 +58,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ebcda0a4de06fc59).
 
-- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211)
+- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460)
 
   Считывает начало карты с количеством элементов не более `max_count`, возвращая количество элементов.
 
-  **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211):**
+  **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -74,13 +74,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9c8835183203dd0).
 
-- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307)
+- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519)
 
   Считывает нулевой узел или начало карты с числом элементов не более max_count, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307):**
+  **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -92,13 +92,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_83f1122d9b0e9f9f).
 
-- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564)
+- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192)
 
   Считывает нулевой узел или начало карты, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
   **Результат:** `true`, если карта была прочитана успешно; `false`, если было прочитано ноль или произошла ошибка.
 
-  **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564):**
+  **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -110,11 +110,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e6daeed1dae0a129).
 
-- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266)
+- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542)
 
   Считывает начало карты с количеством элементов в заданном диапазоне, возвращая количество элементов.
 
-  **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266):**
+  **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -126,9 +126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe34f26774ae497e).
 
-- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734)
+- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214)
 
-  **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734):**
+  **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214):**
 
   ```lm2
   document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -149,11 +149,11 @@
 | `max_value`, `min_value`, `count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185)
+- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262)
 
   Читает подписанный int.
 
-  **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185):**
+  **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int(input_reader)
@@ -165,11 +165,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f2bf8284f9403728).
 
-- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850)
+- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724)
 
   Считывает integer со знаком, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850):**
+  **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -181,11 +181,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a081dd9a25a06bbd).
 
-- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419)
+- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644)
 
   Считывает int, гарантируя, что оно равно как минимум нулю и максимум `max_value.`.
 
-  **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419):**
+  **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -197,11 +197,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25ec711bdab9964b).
 
-- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434)
+- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782)
 
   Считывает integer со знаком, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434):**
+  **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -213,11 +213,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_00ca852fbe767f76).
 
-- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909)
+- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903)
 
   Ожидает unsigned integer ключ сопоставления между 0 и count-1, помечая его как найденный в заданном array bool и возвращая его.
 
-  **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909):**
+  **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -229,11 +229,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ffe428eb0d09b6d3).
 
-- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123)
+- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451)
 
   Считывает double как необработанный uint64_t. Базовое значение должно быть double, а не float или integer.
 
-  **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123):**
+  **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_double(input_reader)
@@ -245,11 +245,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2d6645d0c452875a).
 
-- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101)
+- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429)
 
   Считывает float как необработанный uint32_t. Базовое значение должно быть float, а не double или integer.
 
-  **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101):**
+  **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_float(input_reader)
@@ -261,11 +261,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4c9af48cacde3dd).
 
-- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073)
+- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401)
 
   Считывает 16-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073):**
+  **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16(input_reader)
@@ -277,11 +277,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09bab1f53ec43ac3).
 
-- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143)
+- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143):**
+  **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -293,11 +293,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_47fd46011a639476).
 
-- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158)
+- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158):**
+  **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -309,11 +309,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bac13dc6229960b).
 
-- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113)
+- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441)
 
   Считывает 32-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113):**
+  **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32(input_reader)
@@ -325,11 +325,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75d3b006576e23e5).
 
-- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223)
+- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223):**
+  **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -341,11 +341,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_84737ce81f332b69).
 
-- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280)
+- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280):**
+  **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -357,11 +357,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f72275830625a29c).
 
-- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129)
+- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457)
 
   Считывает 64-битное integer без знака.
 
-  **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129):**
+  **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64(input_reader)
@@ -373,11 +373,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a84ea7f7ebec7c62).
 
-- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320)
+- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320):**
+  **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -389,11 +389,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b750c55b3350c29e).
 
-- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346)
+- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346):**
+  **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -405,11 +405,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f7491fc550158fc5).
 
-- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139)
+- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467)
 
   Считывает 8-битное unsigned integer.
 
-  **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139):**
+  **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8(input_reader)
@@ -421,11 +421,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d570d5884efe3c5d).
 
-- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359)
+- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359):**
+  **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -437,11 +437,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6403a3d0fc9843b4).
 
-- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374)
+- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374):**
+  **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -453,11 +453,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9054a6c98d5921b6).
 
-- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205)
+- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391)
 
   Считывает unsigned int.
 
-  **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205):**
+  **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint(input_reader)
@@ -469,11 +469,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fc299a26c547ba2b).
 
-- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331)
+- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580)
 
   Считывает integer без знака, гарантируя, что оно точно соответствует заданному значению.
 
-  **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331):**
+  **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -485,11 +485,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_628b53b4d678f805).
 
-- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910)
+- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379)
 
   Считывает unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
-  **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910):**
+  **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -501,11 +501,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02a4967853584783).
 
-- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925)
+- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638)
 
   Считывает integer без знака, гарантируя, что оно попадает в заданный диапазон.
 
-  **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925):**
+  **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -517,9 +517,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9304db0c9d430523).
 
-- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625)
+- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600)
 
-  **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625):**
+  **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600):**
 
   ```lm2
   document\binary\mpack\mpack_load_double(input_p)
@@ -531,9 +531,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ac084f2e86f8c33d).
 
-- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634)
+- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609)
 
-  **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634):**
+  **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609):**
 
   ```lm2
   document\binary\mpack\mpack_load_float(input_p)
@@ -545,9 +545,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ad5b8b18ae7ae7).
 
-- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587)
+- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654)
 
-  **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587):**
+  **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654):**
 
   ```lm2
   document\binary\mpack\mpack_load_u16(input_p)
@@ -559,9 +559,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee5b3617036a9f8a).
 
-- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596)
+- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663)
 
-  **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596):**
+  **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663):**
 
   ```lm2
   document\binary\mpack\mpack_load_u32(input_p)
@@ -573,9 +573,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fabc9d138d370636).
 
-- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605)
+- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672)
 
-  **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605):**
+  **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672):**
 
   ```lm2
   document\binary\mpack\mpack_load_u64(input_p)
@@ -587,11 +587,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea2de03725d4048e).
 
-- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616)
+- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683)
 
   Помощники для выполнения невыровненных сетевых загрузок и сохранений по произвольным address. Встроенные функции подкачки byte используются, если они доступны и повышают производительность.
 
-  **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616):**
+  **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683):**
 
   ```lm2
   document\binary\mpack\mpack_load_u8(input_p)
@@ -603,11 +603,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_64e6d84257f9a2fe).
 
-- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187)
+- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779)
 
   Устарело.
 
-  **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187):**
+  **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779):**
 
   ```lm2
   document\binary\mpack\mpack_print(input_data input_len)
@@ -619,11 +619,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5adc8578eaba33c6).
 
-- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268)
+- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860)
 
   Преобразует большой двоичный объект MessagePack в string псевдо-JSON для целей отладки, помещая результат в заданный buffer с нулевым завершающим элементом.
 
-  **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268):**
+  **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -635,11 +635,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0dfc6ec159c6765e).
 
-- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237)
+- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829)
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237):**
+  **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -651,11 +651,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4ff647658d9177c).
 
-- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251)
+- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
-  **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251):**
+  **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -667,11 +667,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ec8e994b6b825516).
 
-- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194)
+- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
-  **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194):**
+  **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
@@ -683,11 +683,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1f760cb728faa6ab).
 
-- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746)
+- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294)
 
   Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
-  **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746):**
+  **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294):**
 
   ```lm2
   document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -699,11 +699,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_de464fa28dbcde42).
 
-- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426)
+- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872)
 
   Декодируйте значение bool в format varint.
 
-  **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426):**
+  **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872):**
 
   ```lm2
   document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -715,11 +715,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d09f8c7bad46bb3c).
 
-- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526)
+- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846)
 
   Декодируйте значение double в переменную float.
 
-  **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526):**
+  **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846):**
 
   ```lm2
   document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -731,11 +731,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_ec49aebf299e2229).
 
-- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439)
+- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859)
 
   Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
-  **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439):**
+  **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859):**
 
   ```lm2
   document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -747,11 +747,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d9aadb871499d889).
 
-- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513)
+- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513):**
+  **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -763,11 +763,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_d4b0434a59cbbe38).
 
-- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500)
+- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
-  **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500):**
+  **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -788,11 +788,11 @@
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `substream`, `wire_type`, `eof` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999)
+- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531)
 
   Ожидает ключ сопоставления string, соответствующий одной из string в заданном списке ключей, помечая его как найденный в заданном array bool и возвращая его index.
 
-  **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999):**
+  **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_728bef234dd6cd2e).
 
-- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257)
+- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519)
 
   Считывает ноль, повышая `mpack_error_type`, если значение не равно нулю.
 
-  **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257):**
+  **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519):**
 
   ```lm2
   document\binary\mpack\mpack_expect_nil(input_reader)
@@ -820,11 +820,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e8b572be8ba15ca).
 
-- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107)
+- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435)
 
   Считывает начало string, возвращая ее размер в byte.
 
-  **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107):**
+  **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str(input_reader)
@@ -836,11 +836,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_53a88264dfa354b5).
 
-- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593)
+- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946)
 
   Считывает string не более заданного размера, записывает ее в заданный buffer и возвращает ее размер в byte.
 
-  **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593):**
+  **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -852,11 +852,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_af21388162d283a7).
 
-- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192)
+- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441)
 
   Считывает начало string, вызывая ошибку, если ее длина не равна точно заданному количеству byte (без учета null terminator-терминатора).
 
-  **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192):**
+  **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -868,11 +868,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b74af754eae42b81).
 
-- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981)
+- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599)
 
   Считывает string, гарантируя, что она точно соответствует заданной string.
 
-  **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981):**
+  **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -884,11 +884,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bae4a17def543ac5).
 
-- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243)
+- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492)
 
   Считывает начало string, вызывая ошибку, если ее длина не превышает заданного количества byte (не включая нуль-терминатор).
 
-  **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243):**
+  **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -900,11 +900,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_566153917c9bf9ac).
 
-- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118)
+- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875)
 
   Считывает заголовок object MessagePack (тег MPack), ожидая, что он точно соответствует данному тегу.
 
-  **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118):**
+  **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875):**
 
   ```lm2
   document\binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -916,11 +916,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_5fa7a2d8d2b5f434).
 
-- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637)
+- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990)
 
   Считывает string в заданный buffer, проверяет, является ли она допустимой string UTF-8  без символов NUL, и добавляет в конец нулевой знак завершения.
 
-  **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637):**
+  **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -932,11 +932,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fe8a49510e768682).
 
-- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836)
+- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305)
 
   Считывает string с заданным общим максимальным размером (включая место для нулевого терминатора), выделяет для нее память, проверяет ее правильность UTF-8  без null terminator и добавляет нулевой терминатор в конец. Вы принимаете на себя владение возвращенным pointer, если чтение прошло успешно.
 
-  **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836):**
+  **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -948,11 +948,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_56d5a1ef07d611bb).
 
-- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047)
+- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345)
 
   Анализирует следующий заголовок object MessagePack (тег MPack), не перемещая средство чтения.
 
-  **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047):**
+  **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345):**
 
   ```lm2
   document\binary\mpack\mpack_peek_tag(input_reader)
@@ -964,11 +964,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_863d677abecce32f).
 
-- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663)
+- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016)
 
   Считывает byte из string, двоичного object или object расширения, копируя их в заданный buffer.
 
-  **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663):**
+  **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -980,11 +980,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_675fd5820161b808).
 
-- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801)
+- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270)
 
   Считывает byte из string, двоичного object большого двоичного object или object расширения, выделяя для них память и возвращая выделенный pointer.
 
-  **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801):**
+  **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -996,11 +996,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a1ec6f051041eb91).
 
-- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864)
+- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333)
 
   При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
-  **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864):**
+  **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -1012,11 +1012,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a4699eac5684a223).
 
-- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763)
+- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206)
 
   Считывает byte из string, двоичного object или object расширения прямо в buffer. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763):**
+  **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -1028,11 +1028,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b39737ed81988f2d).
 
-- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697)
+- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050)
 
   Считывает byte из string, проверяет, что string не содержит byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697):**
+  **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050):**
 
   ```lm2
   document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1044,11 +1044,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9615a53f959fe922).
 
-- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680)
+- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033)
 
   Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
-  **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680):**
+  **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033):**
 
   ```lm2
   document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -1060,11 +1060,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41edf4a40ada7cae).
 
-- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053)
+- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351)
 
   Считывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053):**
+  **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351):**
 
   ```lm2
   document\binary\mpack\mpack_read_tag(input_reader)
@@ -1076,11 +1076,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_927f3a2034dcf784).
 
-- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707)
+- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060)
 
   Считывает byte из string, проверяет, что string действительна UTF-8  без byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
-  **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707):**
+  **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1092,11 +1092,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7bb9e3119a3a22ba).
 
-- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195)
+- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381)
 
   Возвращает пользовательский context для callback чтения.
 
-  **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195):**
+  **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381):**
 
   ```lm2
   document\binary\mpack\mpack_reader_context(input_reader)
@@ -1108,11 +1108,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d54be581eb873cb0).
 
-- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021)
+- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319)
 
   Очищает программу чтения MPack, гарантируя, что все составные элементы будут полностью прочитаны. Возвращает окончательное состояние ошибки считывателя.
 
-  **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021):**
+  **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319):**
 
   ```lm2
   document\binary\mpack\mpack_reader_destroy(input_reader)
@@ -1124,9 +1124,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0a8fe877c8a9bdb).
 
-- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743)
+- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250)
 
-  **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743):**
+  **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
@@ -1138,11 +1138,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_455c9ae42eac5e70).
 
-- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446)
+- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915)
 
   Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
-  **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446):**
+  **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -1154,9 +1154,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8e4db64feb283ff9).
 
-- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782)
+- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225)
 
-  **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782):**
+  **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
@@ -1168,9 +1168,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4de283f9ad930ecc).
 
-- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788)
+- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231)
 
-  **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788):**
+  **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
@@ -1182,11 +1182,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c31a2eef012734fe).
 
-- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750)
+- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257)
 
   Возвращает true, если прочитать заданное количество byte на месте — хорошая идея.
 
-  **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750):**
+  **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257):**
 
   ```lm2
   document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -1198,11 +1198,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c61408ee6c15329f).
 
-- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813)
+- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282)
 
   Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
-  **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813):**
+  **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282):**
 
   ```lm2
   document\binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -1214,11 +1214,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8a3379c356e9cefb).
 
-- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487)
+- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920)
 
   Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
-  **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487):**
+  **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920):**
 
   ```lm2
   document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -1230,11 +1230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_bc02e1b443fd3ecf).
 
-- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249)
+- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669)
 
   Создайте input stream для чтения из buffer memory.
 
-  **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249):**
+  **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669):**
 
   ```lm2
   document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1246,11 +1246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_749724f6a09cbfc0).
 
-- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741)
+- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221)
 
   Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
-  **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741):**
+  **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221):**
 
   ```lm2
   document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1271,11 +1271,11 @@
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063)
+- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361)
 
   Считывает метку времени.
 
-  **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063):**
+  **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp(input_reader)
@@ -1287,11 +1287,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1b2d28b4599b0a6).
 
-- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000)
+- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298)
 
   Считывает метку времени в секундах, усекая наносекунды (если есть).
 
-  **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000):**
+  **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -1303,11 +1303,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3fc710510143c7a5).
 
-- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263)
+- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525)
 
   Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
-  **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263):**
+  **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525):**
 
   ```lm2
   document\binary\mpack\mpack_expect_true(input_reader)
@@ -1319,11 +1319,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_79f2e7587c7af157).
 
-- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601)
+- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954)
 
   Считывает string в заданный buffer, проверяя, что она является допустимой string UTF-8 , и возвращает ее размер в byte.
 
-  **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601):**
+  **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -1335,9 +1335,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d6ca39c32a2b0212).
 
-- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551)
+- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618)
 
-  **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551):**
+  **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618):**
 
   ```lm2
   document\binary\mpack\mpack_load_i16(input_p)
@@ -1349,9 +1349,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ea1d35da5185199d).
 
-- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560)
+- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627)
 
-  **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560):**
+  **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627):**
 
   ```lm2
   document\binary\mpack\mpack_load_i32(input_p)
@@ -1363,9 +1363,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_81dc0dbe66d1c079).
 
-- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569)
+- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636)
 
-  **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569):**
+  **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636):**
 
   ```lm2
   document\binary\mpack\mpack_load_i64(input_p)
@@ -1377,9 +1377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_807438a07dbf2212).
 
-- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578)
+- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645)
 
-  **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578):**
+  **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645):**
 
   ```lm2
   document\binary\mpack\mpack_load_i8(input_p)
@@ -1391,11 +1391,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_596d455ce88dd80c).
 
-- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672)
+- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025)
 
   Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
-  **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672):**
+  **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025):**
 
   ```lm2
   document\binary\mpack\mpack_read_native(input_reader input_p input_count)
@@ -1407,11 +1407,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f6cc7b7f97944949).
 
-- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848)
+- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317)
 
   Считывает метку времени, содержащуюся в object ext заданного размера, закрывая type ext.
 
-  **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848):**
+  **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317):**
 
   ```lm2
   document\binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -1423,11 +1423,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fdf53eb3fd9766f4).
 
-- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650)
+- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003)
 
   Считывает byte из string, проверяет правильность string UTF-8,  и копирует byte в заданный buffer.
 
-  **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650):**
+  **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -1439,11 +1439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cf8a083eca503f7d).
 
-- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771)
+- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214)
 
   Считывает byte из string в buffer и проверяет их корректность. UTF-8. Это можно использовать, чтобы избежать копирования данных.
 
-  **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771):**
+  **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -1455,11 +1455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ee785aa1eca1d1da).
 
-- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737)
+- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244)
 
   Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
-  **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737):**
+  **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure(input_reader input_count)
@@ -1471,11 +1471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02d8d75f5a0de138).
 
-- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027)
+- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325)
 
   Запрашивает состояние ошибки устройства чтения MPack.
 
-  **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027):**
+  **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325):**
 
   ```lm2
   document\binary\mpack\mpack_reader_error(input_reader)
@@ -1487,11 +1487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f54528396792673e).
 
-- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050)
+- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807)
 
   Переводит считыватель в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050):**
+  **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -1503,11 +1503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a251d440ae43e8b5).
 
-- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039)
+- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796)
 
   Переводит устройство чтения в заданное состояние ошибки, если данная ошибка не mpack_ok, возвращая результирующее состояние ошибки устройства чтения.
 
-  **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039):**
+  **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -1519,11 +1519,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c5c353a24a8ce9ee).
 
-- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723)
+- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076)
 
   Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
-  **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723):**
+  **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -1535,11 +1535,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e6b4f7e3f7d3a65).
 
-- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968)
+- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586)
 
   Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
-  **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968):**
+  **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -1551,11 +1551,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e21b7ebab4e06978).
 
-- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058)
+- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815)
 
   Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058):**
+  **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -1567,11 +1567,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1d1b2b0177d3cd17).
 
-- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946)
+- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506)
 
   Устарело.
 
-  **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946):**
+  **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -1583,11 +1583,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ddea6cdbba07c56b).
 
-- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953)
+- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513)
 
   Инициализирует программу чтения MPack, которая читает из файла.
 
-  **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953):**
+  **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -1599,11 +1599,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a09420e7a56f0e54).
 
-- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462)
+- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931)
 
   Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
-  **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462):**
+  **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -1615,13 +1615,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_eb42b1da50ca6f79).
 
-- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923)
+- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571)
 
   Возвращает byte, оставшиеся в buffer читателя.
 
   **Результат:** Количество byte, оставшихся в buffer.
 
-  **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923):**
+  **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571):**
 
   ```lm2
   document\binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -1633,11 +1633,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2ecef6c77da38e70).
 
-- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070)
+- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827)
 
   Устанавливает function ошибки, которая будет вызываться при обнаружении ошибки на считывателе.
 
-  **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070):**
+  **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -1649,11 +1649,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_87144ef21b8a653b).
 
-- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082)
+- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839)
 
   Устанавливает function заполнения для пополнения buffer данных, когда в нем заканчиваются данные.
 
-  **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082):**
+  **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -1665,11 +1665,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_03394e2272c173ed).
 
-- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094)
+- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851)
 
   Устанавливает function пропуска для удаления byte из исходного stream.
 
-  **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094):**
+  **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -1681,11 +1681,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c2ba0969be333332).
 
-- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106)
+- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении устройства чтения.
 
-  **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106):**
+  **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -1697,9 +1697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4809df38bfd0bd91).
 
-- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032)
+- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330)
 
-  **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032):**
+  **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_element(input_reader)
@@ -1711,9 +1711,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba9f4684e5afe6a4).
 
-- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037)
+- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335)
 
-  **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037):**
+  **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_peek_element(input_reader)
@@ -1725,11 +1725,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_61a9de2112d48bf1).
 
-- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380)
+- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816)
 
   Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
 
-  **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380):**
+  **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816):**
 
   ```lm2
   document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -1741,11 +1741,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_eacca447bf380600).
 
-- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363)
+- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833)
 
   Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
 
-  **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363):**
+  **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833):**
 
   ```lm2
   document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -1757,11 +1757,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fa118257211c9d67).
 
-- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406)
+- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792)
 
   Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
-  **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406):**
+  **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -1773,11 +1773,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_442a0972c3731f98).
 
-- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413)
+- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799)
 
   Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
-  **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413):**
+  **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -1789,11 +1789,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_840a79ecd2f52735).
 
-- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455)
+- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888)
 
   function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
-  **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455):**
+  **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888):**
 
   ```lm2
   document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1805,11 +1805,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_82670cb00e26698b).
 
-- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263)
+- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683)
 
   Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
-  **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263):**
+  **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683):**
 
   ```lm2
   document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1821,11 +1821,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_e214601120be9049).
 
-- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393)
+- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779)
 
   Пропустите данные payload field, учитывая type провода.
 
-  **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393):**
+  **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779):**
 
   ```lm2
   document\binary\nanopb\pb_skip_field(input_stream input_wire_type)

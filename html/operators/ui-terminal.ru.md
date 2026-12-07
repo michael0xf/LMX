@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L10689) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
-| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9740) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
+| libvterm | [Справка](../../docs/core_catalog/bindings/systems_libvterm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L12373) | Парсер виртуального терминала обрабатывает байтовые последовательности без реального окна терминала. |
+| Isocline | [Справка](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L11334) | Интерактивное редактирование строк и компактные предикаты символов для дополнения и синтаксической классификации. |
 
 ## Содержание
 
@@ -46,11 +46,11 @@
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Обработчики дополнения и подсветки для одного readline_ex с соответствующими данными. |
 | `s`, `pos`, `is_token_char`, `tokens` | Входная строка и позиция токена в байтах. Is_token_char определяет допустимые символы, tokens — список проверяемых строк с завершающим NULL. |
 
-- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L10415)
+- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11827)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L10415):**
+  **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11827):**
 
   ```lm2
   ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
@@ -62,11 +62,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_21b85d747195a51c).
 
-- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L10350)
+- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11867)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L10350):**
+  **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11867):**
 
   ```lm2
   ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
@@ -78,11 +78,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_786036d83e0e4089).
 
-- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L10291)
+- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11891)
 
   Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
 
-  **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L10291):**
+  **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11891):**
 
   ```lm2
   ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
@@ -94,11 +94,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9e8bb2abb1549007).
 
-- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L10308)
+- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11908)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
 
-  **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L10308):**
+  **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11908):**
 
   ```lm2
   ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
@@ -110,11 +110,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_74fe044a4c08fee3).
 
-- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L10401)
+- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848)
 
   Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым ("."). Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`. Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
 
-  **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L10401):**
+  **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
@@ -126,11 +126,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5905a580de9b7c96).
 
-- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L10368)
+- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949)
 
   Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются. Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
 
-  **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L10368):**
+  **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
@@ -142,11 +142,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5c5092158630d737).
 
-- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L10331)
+- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11931)
 
   Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
-  **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L10331):**
+  **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11931):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
@@ -158,11 +158,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_348e806bef8cd59e).
 
-- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L10380)
+- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11961)
 
   Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
 
-  **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L10380):**
+  **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11961):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
@@ -174,11 +174,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_1d78493910db1d65).
 
-- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L10012)
+- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L12235)
 
   Получите argument завершения, переданный в `ic_set_completer`.
 
-  **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L10012):**
+  **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L12235):**
 
   ```lm2
   ui\terminal\isocline\ic_completion_arg(input_cenv)
@@ -198,11 +198,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2ba5b3b835203e44).
 
-- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L9874)
+- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L11357)
 
   Добавить запись в историю
 
-  **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L9874):**
+  **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L11357):**
 
   ```lm2
   ui\terminal\isocline\ic_history_add(input_entry)
@@ -214,11 +214,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_500d39e44a73e125).
 
-- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L10503)
+- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L12160)
 
   Очистите историю.
 
-  **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L10503):**
+  **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L12160):**
 
   ```lm2
   ui\terminal\isocline\ic_history_clear()
@@ -230,11 +230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_abff5f08250e384c).
 
-- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L10510)
+- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L12167)
 
   Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
-  **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L10510):**
+  **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L12167):**
 
   ```lm2
   ui\terminal\isocline\ic_history_remove_last()
@@ -246,11 +246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_7421b425a9a54bdf).
 
-- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L10215)
+- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11735)
 
   Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
 
-  **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L10215):**
+  **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11735):**
 
   ```lm2
   ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
@@ -262,7 +262,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_6ec3857fc0d04bd9).
 
-- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L9909)
+- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L11392)
 
   Прочитайте вводимые пользователем данные, используя широкие возможности редактирования.
 
@@ -272,7 +272,7 @@
   Если стандартный ввод (`stdin`) не имеет возможности редактирования (например, тупой терминал (например, `TERM`=`dumb`), , работающий в отладочной программе, канале или перенаправленном файле и т. д.), ввод считывается непосредственно из input stream до следующей строки без возможности редактирования.
   См. также `ic_set_prompt_marker`(), `ic_style_def`().
 
-  **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L9909):**
+  **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L11392):**
 
   ```lm2
   ui\terminal\isocline\ic_readline(input_prompt_text)
@@ -284,11 +284,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_209ce23533dedb8d).
 
-- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L10254)
+- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11755)
 
   ------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
-  **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L10254):**
+  **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11755):**
 
   ```lm2
   ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
@@ -310,11 +310,11 @@
 | `fname`, `max_entries` | Файл истории и предел записей; fname = NULL отключает сохранение на диск, max_entries = -1 выбирает стандартный предел. |
 | `delay_ms` | Задержка перед показом подсказки в миллисекундах. |
 
-- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L9801)
+- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L12068)
 
   Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L9801):**
+  **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L12068):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
@@ -326,11 +326,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a2e86ada4ec39d1c).
 
-- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L10023)
+- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11569)
 
   Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
-  **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L10023):**
+  **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11569):**
 
   ```lm2
   ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
@@ -342,9 +342,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_92c9323cfd89adde).
 
-- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072)
+- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11592)
 
-  **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L10072):**
+  **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11592):**
 
   ```lm2
   ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
@@ -371,11 +371,11 @@
 | `screen`, `default_fg`, `default_bg`, `state` | Экран/состояние VTerm и входные цвета текста и фона по умолчанию. |
 | `index`, `col` | Индекс палитры и новое значение VTermColor для этой записи. |
 
-- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L9775)
+- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L12042)
 
   Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L9775):**
+  **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L12042):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_color(input_enable)
@@ -387,11 +387,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_24d07236d0cdd56d).
 
-- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11117)
+- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12901)
 
   Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
-  **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11117):**
+  **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12901):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -403,9 +403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_2cffd7d8c381b9e0).
 
-- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205)
+- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13001)
 
-  **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L11205):**
+  **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13001):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -417,9 +417,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_6d26dc0bcdfb03b0).
 
-- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282)
+- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12988)
 
-  **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L11282):**
+  **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12988):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -437,11 +437,11 @@
 
 Без аргументов. Закрывает область стиля, открытую ic_style_open, и восстанавливает предшествующий стиль.
 
-- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L10516)
+- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L12173)
 
   Покончить с глобальным стилем.
 
-  **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L10516):**
+  **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L12173):**
 
   ```lm2
   ui\terminal\isocline\ic_style_close()
@@ -464,11 +464,11 @@
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb записывает VTermColor в col из индекса idx либо входных RGB-компонентов 0…255. |
 | `screen`, `state` | Convert_color_to_rgb использует палитру этого screen/state и заменяет переданный col его RGB-значением. |
 
-- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L9976)
+- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11459)
 
   Определите или переопределите стиль.
 
-  **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L9976):**
+  **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11459):**
 
   ```lm2
   ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
@@ -480,11 +480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5f3f2441b053e3a5).
 
-- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L9883)
+- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L11366)
 
   Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
-  **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L9883):**
+  **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L11366):**
 
   ```lm2
   ui\terminal\isocline\ic_style_open(input_fmt)
@@ -496,11 +496,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_b111cd99f579832a).
 
-- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L10061)
+- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11787)
 
   Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L10061):**
+  **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11787):**
 
   ```lm2
   ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
@@ -512,11 +512,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3006fe08e240fc02).
 
-- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10048)
+- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11800)
 
   Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
-  **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10048):**
+  **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11800):**
 
   ```lm2
   ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
@@ -528,11 +528,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e466eb5c034acf7b).
 
-- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L9985)
+- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11468)
 
   Установите атрибуты текста из стиля.
 
-  **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L9985):**
+  **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11468):**
 
   ```lm2
   ui\terminal\isocline\ic_term_style(input_style)
@@ -544,11 +544,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9f547aee30db0611).
 
-- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L11051)
+- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12813)
 
   Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
-  **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L11051):**
+  **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12813):**
 
   ```lm2
   ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
@@ -560,11 +560,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_be609c042b02976e).
 
-- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11067)
+- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12829)
 
   Создает новый instance VTermColor, представляющий заданные значения RGB.
 
-  **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11067):**
+  **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12829):**
 
   ```lm2
   ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
@@ -576,11 +576,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_83ea1f683507bbe2).
 
-- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10884)
+- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13231)
 
   То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
-  **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10884):**
+  **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13231):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -592,11 +592,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_045d2378cdbcc563).
 
-- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10998)
+- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13332)
 
   Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
-  **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
+  **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L13332):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -620,11 +620,11 @@
 
 Ic_term_get_color_bits без аргументов возвращает поддерживаемую терминалом глубину цвета.
 
-- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L10495)
+- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L12142)
 
   Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
 
-  **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L10495):**
+  **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L12142):**
 
   ```lm2
   ui\terminal\isocline\ic_term_get_color_bits()
@@ -636,11 +636,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_fbf6ed1ab4f53088).
 
-- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L10733)
+- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13510)
 
   Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
-  **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L10733):**
+  **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13510):**
 
   ```lm2
   ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -652,9 +652,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_227a9c57f3389ea0).
 
-- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697)
+- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12421)
 
-  **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L10697):**
+  **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12421):**
 
   ```lm2
   ui\terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -666,9 +666,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f01f95274566fd96).
 
-- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900)
+- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L13247)
 
-  **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L10900):**
+  **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L13247):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -680,9 +680,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_683b0a4f8e541da8).
 
-- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985)
+- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13345)
 
-  **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L10985):**
+  **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L13345):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -694,9 +694,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_3e04f86b8912a23e).
 
-- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972)
+- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L13319)
 
-  **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L10972):**
+  **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L13319):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -708,9 +708,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_bf437423a05bbe50).
 
-- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947)
+- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L13294)
 
-  **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L10947):**
+  **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L13294):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -738,11 +738,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 | `vt` | Терминал, у которого запрашивается режим UTF-8. |
 | `screen`, `chars`, `len`, `rect`, `str` | Из прямоугольника screen извлекаются кодовые точки в chars либо UTF-8 в str. Len — ёмкость в элементах uint32_t для chars и в байтах для str; результат сообщает требуемую длину. Завершающий NUL не добавляется. |
 
-- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L10084)
+- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11604)
 
   Удобство: class символов для цифр (`[0-9]`).
 
-  **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L10084):**
+  **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11604):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_digit(input_s input_len)
@@ -754,11 +754,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_431c8368cb0a34c1).
 
-- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L10091)
+- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11611)
 
   Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
-  **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L10091):**
+  **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11611):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
@@ -770,11 +770,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_4f68658d91d0157b).
 
-- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L10098)
+- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11618)
 
   Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
-  **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L10098):**
+  **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11618):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
@@ -786,11 +786,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_383867abf4cdf41d).
 
-- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L10105)
+- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11625)
 
   Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
-  **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L10105):**
+  **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11625):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
@@ -802,11 +802,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_10c607ac1a8c31d5).
 
-- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L10112)
+- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11632)
 
   Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
-  **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L10112):**
+  **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11632):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_letter(input_s input_len)
@@ -818,11 +818,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_b92b4ce8654985ba).
 
-- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L10119)
+- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11639)
 
   Удобство: class символов для неразделителей.
 
-  **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L10119):**
+  **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11639):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
@@ -834,11 +834,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e821a131fb52d595).
 
-- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L10126)
+- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11646)
 
   Удобство: class символов для непробельных `[^ \t\r\n]`.
 
-  **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L10126):**
+  **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11646):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
@@ -850,11 +850,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_179df7be17a1b099).
 
-- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L10134)
+- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11654)
 
   Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
 
-  **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L10134):**
+  **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11654):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_separator(input_s input_len)
@@ -866,11 +866,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d86adefe37be8572).
 
-- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L10141)
+- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11661)
 
   Удобство: class символов для пробелов `[ \t\r\n]`.
 
-  **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L10141):**
+  **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11661):**
 
   ```lm2
   ui\terminal\isocline\ic_char_is_white(input_s input_len)
@@ -882,11 +882,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d8ef1e0e6a226db6).
 
-- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L10177)
+- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11697)
 
   Удобство: если это начало token, верните длину. В противном случае верните 0.
 
-  **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L10177):**
+  **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11697):**
 
   ```lm2
   ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
@@ -898,9 +898,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_bfb5c7eccd0dffdb).
 
-- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743)
+- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13476)
 
-  **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L10743):**
+  **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13476):**
 
   ```lm2
   ui\terminal\libvterm\vterm_get_utf8(input_vt)
@@ -912,11 +912,11 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_a997d3a3397f5c92).
 
-- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L10917)
+- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L13280)
 
   Ни одна из этих function NUL-завершает buffer
 
-  **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L10917):**
+  **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L13280):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -928,9 +928,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_7fa46852b5b4ab83).
 
-- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933)
+- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L13263)
 
-  **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L10933):**
+  **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L13263):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -952,9 +952,9 @@ Ic_term_get_color_bits без аргументов возвращает подд
 ```lm2
 Examples:
     usage:
-        c.lmx_text_hash_extra_isocline_readonly_char_0bb453ed32: s
-        c.long: len
-        return: c.bool
+        const_char_ptr: s
+        long: len
+        return: native_bool
         run:
             return: ui\terminal\ic_char_is_digit(s len)
 ```
@@ -973,7 +973,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L66)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L53) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_isocline.help.lm2#L67)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -987,11 +987,11 @@ Examples:
 | `is_token_char`, `token` | Match_token проверяет совпадение с token, учитывая границы, заданные is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar отправляет терминалу введённую кодовую точку c с маской модификаторов mod. |
 
-- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L10196)
+- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11716)
 
   Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
 
-  **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L10196):**
+  **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11716):**
 
   ```lm2
   ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
@@ -1003,11 +1003,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d6fdec3a5dc59fb4).
 
-- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L10154)
+- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11674)
 
   Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
-  **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L10154):**
+  **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11674):**
 
   ```lm2
   ui\terminal\isocline\ic_next_char(input_s input_pos)
@@ -1019,11 +1019,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9281e5076b28b044).
 
-- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L10162)
+- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11682)
 
   ------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
-  **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L10162):**
+  **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11682):**
 
   ```lm2
   ui\terminal\isocline\ic_prev_char(input_s input_pos)
@@ -1035,9 +1035,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_7bf81d9788fd6f6e).
 
-- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348)
+- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L13192)
 
-  **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L11348):**
+  **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L13192):**
 
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -1055,7 +1055,7 @@ Examples:
 
 Vt выбирает терминал; is_utf8 включает или выключает UTF-8 при разборе входящего текста.
 
-- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L11359)
+- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13082)
 
   **Фрагмент исходного примера:**
 
@@ -1077,7 +1077,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L11359):**
+  **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13082):**
 
   ```lm2
   ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1105,9 +1105,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 | `dest`, `src`, `copycell`, `user` | Входные прямоугольники назначения и источника; copycell переносит отдельные ячейки, получая user. |
 | `screen` | Flush_damage передаёт накопленные изменения экрана зарегистрированному обработчику. |
 
-- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946)
+- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11429)
 
-  **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L9946):**
+  **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11429):**
 
   ```lm2
   ui\terminal\isocline\ic_print(input_s)
@@ -1129,11 +1129,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2e76b63a2d3af3e1).
 
-- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L9952)
+- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11435)
 
   Печать с разметкой bbcode, заканчивающейся новой строкой.
 
-  **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L9952):**
+  **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11435):**
 
   ```lm2
   ui\terminal\isocline\ic_println(input_s)
@@ -1145,11 +1145,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8622c71372dcb45a).
 
-- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L10528)
+- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L12185)
 
   Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
-  **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L10528):**
+  **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L12185):**
 
   ```lm2
   ui\terminal\isocline\ic_term_flush()
@@ -1161,11 +1161,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a173d8b3151bc214).
 
-- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L10227)
+- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11767)
 
   Запишите форматированную string в консоль.
 
-  **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L10227):**
+  **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11767):**
 
   ```lm2
   ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
@@ -1177,11 +1177,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_642ef950c2bf7970).
 
-- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L9958)
+- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11441)
 
   Запишите string в консоль (и обработайте escape-последовательности CSI).
 
-  **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L9958):**
+  **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11441):**
 
   ```lm2
   ui\terminal\isocline\ic_term_write(input_s)
@@ -1203,11 +1203,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e01127a75d27b729).
 
-- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L9964)
+- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11447)
 
   Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
-  **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L9964):**
+  **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11447):**
 
   ```lm2
   ui\terminal\isocline\ic_term_writeln(input_s)
@@ -1219,11 +1219,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_1e4f6762a2e26e9d).
 
-- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L10234)
+- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11774)
 
   Печать в формате с разметкой bbcode.
 
-  **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L10234):**
+  **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11774):**
 
   ```lm2
   ui\terminal\isocline\ic_vprintf(input_fmt input_args)
@@ -1235,9 +1235,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_204c76298c197590).
 
-- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826)
+- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12765)
 
-  **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L10826):**
+  **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12765):**
 
   ```lm2
   ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -1249,7 +1249,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_019a709477c59251).
 
-- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L11335)
+- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L13071)
 
   **Фрагмент исходного примера:**
 
@@ -1271,7 +1271,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L11335):**
+  **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L13071):**
 
   ```lm2
   ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -1283,11 +1283,11 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1c04d5e5b12cc7e6).
 
-- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L11430)
+- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L13166)
 
   Это тоже
 
-  **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L11430):**
+  **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L13166):**
 
   ```lm2
   ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -1299,9 +1299,9 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_2f4df65fd6cac47e).
 
-- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499)
+- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L13438)
 
-  **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L11499):**
+  **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L13438):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1323,8 +1323,8 @@ Vt выбирает терминал; is_utf8 включает или выклю
 ```lm2
 Examples:
     usage:
-        @c.VTerm: vt
-        c.lmx_systems_libvterm_readonly_char_397309c12c: bytes
+        @ui\terminal\libvterm\VTerm: vt
+        const_char_ptr: bytes
         size_t: len
         return: size_t
         run:
@@ -1353,7 +1353,7 @@ Examples:
 | The state-layer cursor remains on the first row. | `0` |
 | The state-layer cursor advances once per printable ASCII character; this also verifies parsing effects. | `3` |
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L62) · [Проверка LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L89)
+[Пример LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L63) · [Проверка LMX](../../docs/core_catalog/bindings/systems_libvterm.help.lm2#L90)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1366,9 +1366,9 @@ Examples:
 | `vt` | Терминал для запроса занятого места, свободного места или общей ёмкости выходного буфера в байтах. |
 | `screen`, `pos`, `cell` | Get_cell читает ячейку screen в позиции pos и записывает её описание в cell. |
 
-- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752)
+- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13485)
 
-  **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L10752):**
+  **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13485):**
 
   ```lm2
   ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -1380,9 +1380,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_bc77f92f848ea8a1).
 
-- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757)
+- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13490)
 
-  **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L10757):**
+  **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13490):**
 
   ```lm2
   ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -1394,11 +1394,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1e940cdd92a9508d).
 
-- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L10764)
+- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13497)
 
   Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
-  **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L10764):**
+  **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13497):**
 
   ```lm2
   ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -1410,11 +1410,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_4189fea112c1b213).
 
-- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L10872)
+- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L13219)
 
   Копирование внутреннего представления ячейки экрана во внешнее
 
-  **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L10872):**
+  **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L13219):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1435,9 +1435,9 @@ Examples:
 | `vt` | Терминал, выходные байты которого получает обработчик. |
 | `func`, `user` | Callback получает выходной буфер, его длину и user вместо накопления этих байтов для output_read. |
 
-- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415)
+- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L13151)
 
-  **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L11415):**
+  **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L13151):**
 
   ```lm2
   ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -1461,9 +1461,9 @@ Examples:
 | `button`, `pressed` | Номер кнопки мыши и её новое состояние: true — нажата, false — отпущена. |
 | `row`, `col` | Входная позиция мыши в строках и столбцах терминальных ячеек. |
 
-- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471)
+- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L13410)
 
-  **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L11471):**
+  **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L13410):**
 
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -1475,9 +1475,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_90536870260477b1).
 
-- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295)
+- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L13057)
 
-  **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L11295):**
+  **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L13057):**
 
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -1489,9 +1489,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f505fd0f1bb22226).
 
-- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476)
+- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L13415)
 
-  **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L11476):**
+  **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L13415):**
 
   ```lm2
   ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -1503,9 +1503,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_7aa2b2b1cb10b997).
 
-- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374)
+- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L13125)
 
-  **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L11374):**
+  **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L13125):**
 
   ```lm2
   ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -1517,9 +1517,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_efd529beb786bf8f).
 
-- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402)
+- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L13110)
 
-  **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L11402):**
+  **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L13110):**
 
   ```lm2
   ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -1542,11 +1542,11 @@ Examples:
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect перемещает содержимое rect на заданное число строк/столбцов. Moverect переносит сохранённую область, eraserect очищает освободившуюся; оба получают user. |
 | `state`, `cursorpos` | Get_cursorpos записывает текущую позицию курсора state в cursorpos. |
 
-- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L11081)
+- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12843)
 
   переместить прямоугольник
 
-  **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L11081):**
+  **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12843):**
 
   ```lm2
   ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
@@ -1558,9 +1558,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_458aa5ed4a42d0b0).
 
-- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845)
+- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12784)
 
-  **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L10845):**
+  **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12784):**
 
   ```lm2
   ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1572,9 +1572,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fccd963344d5302c).
 
-- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009)
+- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L13356)
 
-  **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L11009):**
+  **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L13356):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -1606,11 +1606,11 @@ Examples:
 | `a`, `b`, `r`, `p` | Входные позиции для сравнения либо прямоугольник r и позиция p для проверки принадлежности. |
 | `state`, `mask`, `frag` | State получает уведомление о фокусе или отправляет выделение. Mask выбирает вид выделения, frag содержит байты и признаки первого/последнего фрагмента. |
 
-- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L10470)
+- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L12152)
 
   ------------------------------------------------------------ Интерфейс -------------------------------------------------------------
 
-  **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L10470):**
+  **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L12152):**
 
   ```lm2
   ui\terminal\isocline\ic_async_stop()
@@ -1622,11 +1622,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_f93fe91368a8df4e).
 
-- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L10447)
+- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11993)
 
   Установите стиль символов, начиная с позиции `pos`.
 
-  **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L10447):**
+  **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11993):**
 
   ```lm2
   ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
@@ -1638,11 +1638,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_9741ce80f92e34e8).
 
-- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L10431)
+- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11977)
 
   Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
-  **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L10431):**
+  **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11977):**
 
   ```lm2
   ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
@@ -1654,11 +1654,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d7f50b7bf1ecd77c).
 
-- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L9921)
+- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11414)
 
   Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
-  **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L9921):**
+  **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11414):**
 
   ```lm2
   ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
@@ -1670,11 +1670,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_641e05dcd89c8be1).
 
-- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L9928)
+- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11421)
 
   Удобство: string `s` начинается с заданного `prefix`?
 
-  **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L9928):**
+  **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11421):**
 
   ```lm2
   ui\terminal\isocline\ic_starts_with(input_s input_prefix)
@@ -1686,11 +1686,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_687d1351069a49c0).
 
-- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L10002)
+- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L12225)
 
   Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
-  **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L10002):**
+  **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L12225):**
 
   ```lm2
   ui\terminal\isocline\ic_stop_completing(input_cenv)
@@ -1702,11 +1702,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5c9430ea973b3a65).
 
-- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L9938)
+- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11402)
 
   Дублируйте string, используя текущий memory allocator.
 
-  **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L9938):**
+  **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11402):**
 
   ```lm2
   ui\terminal\isocline\ic_strdup(input_s)
@@ -1718,11 +1718,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_cbe84f70431e3246).
 
-- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L9831)
+- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L12098)
 
   Установите атрибут текста полужирным шрифтом.
 
-  **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L9831):**
+  **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L12098):**
 
   ```lm2
   ui\terminal\isocline\ic_term_bold(input_enable)
@@ -1734,11 +1734,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_28cc46224cff211a).
 
-- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L10522)
+- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L12179)
 
   Вызовите это, когда закончите с function терминала.
 
-  **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L10522):**
+  **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L12179):**
 
   ```lm2
   ui\terminal\isocline\ic_term_done()
@@ -1750,11 +1750,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e446d263db9c2f4d).
 
-- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L9837)
+- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L12104)
 
   Установите для атрибута текста курсив.
 
-  **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L9837):**
+  **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L12104):**
 
   ```lm2
   ui\terminal\isocline\ic_term_italic(input_enable)
@@ -1766,11 +1766,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_29f3f8112c79c04e).
 
-- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L9843)
+- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L12110)
 
   Установите текстовый атрибут для обратного видео.
 
-  **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L9843):**
+  **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L12110):**
 
   ```lm2
   ui\terminal\isocline\ic_term_reverse(input_enable)
@@ -1782,11 +1782,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e1e6569a5de43718).
 
-- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L9849)
+- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L12116)
 
   Установите для атрибута текста значение подчеркивания.
 
-  **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L9849):**
+  **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L12116):**
 
   ```lm2
   ui\terminal\isocline\ic_term_underline(input_enable)
@@ -1798,11 +1798,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_726446a333202550).
 
-- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L10775)
+- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13521)
 
   Удобный макрос для значений по умолчанию из field компоновщика.
 
-  **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L10775):**
+  **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13521):**
 
   ```lm2
   ui\terminal\libvterm\vterm_build(input_builder)
@@ -1814,9 +1814,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f1bdb717b32b3dfe).
 
-- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449)
+- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L13388)
 
-  **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L11449):**
+  **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L13388):**
 
   ```lm2
   ui\terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -1828,9 +1828,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1a9f4034070d4c76).
 
-- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458)
+- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L13397)
 
-  **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L11458):**
+  **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L13397):**
 
   ```lm2
   ui\terminal\libvterm\vterm_obtain_state(input_vt)
@@ -1842,11 +1842,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_d1da4cd62d5f5846).
 
-- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L10710)
+- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12494)
 
   упорядочить точки по порядку потока на экране
 
-  **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L10710):**
+  **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12494):**
 
   ```lm2
   ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
@@ -1858,11 +1858,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_e5cf20a7d347d0f6).
 
-- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L10811)
+- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12750)
 
   true, если прямоугольник содержит точку
 
-  **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L10811):**
+  **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12750):**
 
   ```lm2
   ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
@@ -1874,9 +1874,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_eaa1e66a9ccf2476).
 
-- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522)
+- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13461)
 
-  **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L11522):**
+  **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13461):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1888,9 +1888,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_faf312a9966e23c4).
 
-- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527)
+- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13466)
 
-  **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L11527):**
+  **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13466):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1902,9 +1902,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_a14240399b2d9956).
 
-- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192)
+- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12954)
 
-  **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L11192):**
+  **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12954):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -1932,11 +1932,11 @@ Examples:
 | `buffer`, `buflen` | Рабочий буфер передачи выделения и его ёмкость в байтах. |
 | `prop`, `val` | Set_termprop получает ID свойства и входное значение соответствующего типа. |
 
-- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L9750)
+- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L12017)
 
   Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L9750):**
+  **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L12017):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_auto_tab(input_enable)
@@ -1948,11 +1948,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8b28f10be45f8b3b).
 
-- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L9757)
+- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L12024)
 
   Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L9757):**
+  **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L12024):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_beep(input_enable)
@@ -1964,11 +1964,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_80c8c2b51174a179).
 
-- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L9763)
+- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L12030)
 
   Включить автоматическую вставку скобок (включено по умолчанию).
 
-  **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L9763):**
+  **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L12030):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
@@ -1980,11 +1980,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_e8b4777b3c3a90ca).
 
-- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L9769)
+- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L12036)
 
   Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
-  **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L9769):**
+  **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L12036):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_brace_matching(input_enable)
@@ -1996,11 +1996,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_15dd6f79bd8d6688).
 
-- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L9781)
+- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L12048)
 
   Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
-  **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L9781):**
+  **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L12048):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_completion_preview(input_enable)
@@ -2012,11 +2012,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_622cbac067f022e1).
 
-- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L9788)
+- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L12055)
 
   Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L9788):**
+  **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L12055):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_highlight(input_enable)
@@ -2028,13 +2028,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2a95c471382a3a05).
 
-- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L9795)
+- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L12062)
 
   Отключить или включить подсказку (по умолчанию включено). Показывает встроенную подсказку, когда существует одно возможное завершение.
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L9795):**
+  **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L12062):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_hint(input_enable)
@@ -2046,13 +2046,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2322d43fc14d4e73).
 
-- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L9809)
+- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L12076)
 
   Отключить или включить отображение коротких справочных сообщений для поиска по истории и т. д. (полная справка всегда отображается при нажатии F1, независимо от этой настройки)
 
   **Результат:** предыдущую настройку.
 
-  **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L9809):**
+  **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L12076):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_inline_help(input_enable)
@@ -2064,11 +2064,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_dfc58e9acc2bffe6).
 
-- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L9815)
+- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L12082)
 
   Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L9815):**
+  **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L12082):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_multiline(input_enable)
@@ -2080,11 +2080,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_422d348f9b1d291d).
 
-- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L9822)
+- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L12089)
 
   Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
-  **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L9822):**
+  **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L12089):**
 
   ```lm2
   ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
@@ -2096,11 +2096,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_98333dcc06c73619).
 
-- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L10267)
+- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11813)
 
   Установите обработчик завершения по умолчанию.
 
-  **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L10267):**
+  **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11813):**
 
   ```lm2
   ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
@@ -2112,11 +2112,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3393fa33dc42a126).
 
-- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L10459)
+- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L12005)
 
   Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
-  **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L10459):**
+  **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L12005):**
 
   ```lm2
   ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
@@ -2128,11 +2128,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_8d62eb5031ab95ec).
 
-- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L9859)
+- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L11342)
 
   Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
-  **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L9859):**
+  **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L11342):**
 
   ```lm2
   ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
@@ -2144,11 +2144,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_a50a297a2d4013fe).
 
-- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L9865)
+- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L11348)
 
   Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
-  **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L9865):**
+  **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L11348):**
 
   ```lm2
   ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
@@ -2160,9 +2160,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_80a212c5dc28c113).
 
-- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893)
+- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11376)
 
-  **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L9893):**
+  **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11376):**
 
   ```lm2
   ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
@@ -2174,11 +2174,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_d8d999215646486a).
 
-- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L10035)
+- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11581)
 
   Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
-  **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L10035):**
+  **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11581):**
 
   ```lm2
   ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
@@ -2190,7 +2190,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_6c5fcf7acf42bfcd).
 
-- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11321)
+- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13179)
 
   **Фрагмент исходного примера:**
 
@@ -2212,7 +2212,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11321):**
+  **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13179):**
 
   ```lm2
   ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -2224,7 +2224,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_73924eec648e5832).
 
-- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L11308)
+- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L13138)
 
   Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
 
@@ -2248,7 +2248,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L11308):**
+  **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L13138):**
 
   ```lm2
   ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -2260,11 +2260,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_4452c67a1ff86acb).
 
-- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L11155)
+- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12866)
 
   Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
-  **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L11155):**
+  **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12866):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -2276,9 +2276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_05c683806eaffc60).
 
-- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103)
+- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12887)
 
-  **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L11103):**
+  **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12887):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -2290,9 +2290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_ed1341e7a5f773e4).
 
-- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130)
+- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12914)
 
-  **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11130):**
+  **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12914):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -2304,9 +2304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f0098d09cae5d12a).
 
-- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092)
+- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12854)
 
-  **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L11092):**
+  **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12854):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -2318,9 +2318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_aee53d16e0045d42).
 
-- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143)
+- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12927)
 
-  **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11143):**
+  **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12927):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -2332,9 +2332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_886cfa9f8a24aec6).
 
-- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259)
+- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12965)
 
-  **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L11259):**
+  **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12965):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2346,9 +2346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_11e3f68f71657fea).
 
-- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235)
+- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13031)
 
-  **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11235):**
+  **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13031):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2360,9 +2360,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_63fc385ca2cbf368).
 
-- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222)
+- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13018)
 
-  **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L11222):**
+  **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L13018):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2374,9 +2374,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_da1727c93f89e1a5).
 
-- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179)
+- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12941)
 
-  **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L11179):**
+  **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12941):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2388,9 +2388,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_8c3ccc8ff2f4f1e0).
 
-- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248)
+- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L13044)
 
-  **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L11248):**
+  **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L13044):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
@@ -2408,11 +2408,11 @@ Examples:
 
 P — память, выделенная isocline, для ic_free. Vt — терминал VTerm для vterm_free.
 
-- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L10551)
+- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L12208)
 
   Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
-  **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L10551):**
+  **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L12208):**
 
   ```lm2
   ui\terminal\isocline\ic_free(input_p)
@@ -2424,7 +2424,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_687bed36b02f2175).
 
-- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L11466)
+- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L13405)
 
   **Фрагмент исходного примера:**
 
@@ -2442,7 +2442,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
+  **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L13405):**
 
   ```lm2
   ui\terminal\libvterm\vterm_free(input_vt)
@@ -2467,11 +2467,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size записывает число строк/столбцов через rowsp/colsp; set_size принимает новые размеры rows/cols. |
 | `pos`, `row` | Позиция ячейки для is_eol либо индекс строки для get_lineinfo. |
 
-- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10479)
+- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12126)
 
   Получите текущий маркер приглашения продолжения.
 
-  **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10479):**
+  **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12126):**
 
   ```lm2
   ui\terminal\isocline\ic_get_continuation_prompt_marker()
@@ -2483,11 +2483,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5f0f01bf97f0d71a).
 
-- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10485)
+- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12132)
 
   Получите текущий маркер подсказки.
 
-  **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10485):**
+  **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L12132):**
 
   ```lm2
   ui\terminal\isocline\ic_get_prompt_marker()
@@ -2499,11 +2499,11 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_2b0d81eabe873216).
 
-- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L9996)
+- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L12219)
 
   Есть ли у нас уже какие-то доработки?
 
-  **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L9996):**
+  **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L12219):**
 
   ```lm2
   ui\terminal\isocline\ic_has_completions(input_cenv)
@@ -2515,9 +2515,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_997c2493e3e5d4c7).
 
-- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786)
+- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12725)
 
-  **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L10786):**
+  **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12725):**
 
   ```lm2
   ui\terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -2529,9 +2529,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_f67aa59dbb9b9df8).
 
-- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720)
+- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12514)
 
-  **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L10720):**
+  **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12514):**
 
   ```lm2
   ui\terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -2543,9 +2543,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_30fadd04f31dc713).
 
-- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022)
+- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L13369)
 
-  **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L11022):**
+  **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L13369):**
 
   ```lm2
   ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -2557,9 +2557,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_04ecb73768a778a9).
 
-- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440)
+- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13379)
 
-  **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11440):**
+  **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13379):**
 
   ```lm2
   ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -2571,9 +2571,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_b56507befabaa18b).
 
-- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486)
+- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13425)
 
-  **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11486):**
+  **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13425):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -2585,9 +2585,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_c0e2b2ac90c6fc92).
 
-- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491)
+- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13430)
 
-  **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11491):**
+  **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13430):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -2599,9 +2599,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_cd6e95f0fd7d1944).
 
-- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857)
+- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L13204)
 
-  **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L10857):**
+  **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L13204):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -2613,9 +2613,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_1efba1fdf20de5cb).
 
-- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387)
+- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L13095)
 
-  **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L11387):**
+  **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L13095):**
 
   ```lm2
   ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -2627,9 +2627,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_b7a6ef968218c237).
 
-- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509)
+- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13448)
 
-  **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L11509):**
+  **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L13448):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -2641,9 +2641,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_c137b70e854df2ee).
 
-- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959)
+- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L13306)
 
-  **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L10959):**
+  **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L13306):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -2655,9 +2655,9 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_fb542d4f37658ab1).
 
-- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514)
+- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13453)
 
-  **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L11514):**
+  **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L13453):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -2692,11 +2692,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_657f2b3320c8eced).
 
-- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L10562)
+- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L12246)
 
   Выделить с помощью текущего memory allocator.
 
-  **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L10562):**
+  **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L12246):**
 
   ```lm2
   ui\terminal\isocline\ic_malloc(input_sz)
@@ -2708,11 +2708,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_5e2f6139bac65a1b).
 
-- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L10535)
+- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L12192)
 
   ------------------------------------------------------------ Терминал -------------------------------------------------------------
 
-  **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L10535):**
+  **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L12192):**
 
   ```lm2
   ui\terminal\isocline\ic_term_init()
@@ -2724,11 +2724,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_3957c08faa95c2f2).
 
-- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L10541)
+- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L12198)
 
   Сбросьте атрибуты текста.
 
-  **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L10541):**
+  **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L12198):**
 
   ```lm2
   ui\terminal\isocline\ic_term_reset()
@@ -2740,7 +2740,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_fd31b148a34a0d13).
 
-- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L10798)
+- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12737)
 
   Удобный ярлык для случаев по умолчанию
 
@@ -2764,7 +2764,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-  **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L10798):**
+  **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12737):**
 
   ```lm2
   ui\terminal\libvterm\vterm_new(input_rows input_cols)
@@ -2776,11 +2776,11 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_89640449f9e1bbb3).
 
-- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L11039)
+- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12801)
 
   Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
-  **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L11039):**
+  **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12801):**
 
   ```lm2
   ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -2792,9 +2792,9 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_492ac9a7dec72247).
 
-- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165)
+- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12876)
 
-  **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L11165):**
+  **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12876):**
 
   ```lm2
   ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -2806,9 +2806,9 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libvterm.ru.md#method-capi_5ce61d39f0b6a75b).
 
-- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269)
+- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12975)
 
-  **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
+  **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12975):**
 
   ```lm2
   ui\terminal\libvterm\vterm_state_reset(input_state input_hard)

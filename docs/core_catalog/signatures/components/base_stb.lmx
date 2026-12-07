@@ -2590,29 +2590,29 @@ C99SignatureData_base_stb:
 
 C99Signatures_base_stb:
     Facades:
-        hexwave_change :: image\stb\mixed_ref_c_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_c_lmx_base_stb_STB_HE_c11380b47eb3
-        hexwave_create :: image\stb\mixed_ref_c_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_c_lmx_base_stb_STB_HE_c11380b47eb3
-        hexwave_generate_samples :: image\stb\mixed_ref_float_int_ref_c_HexWave_float\output_num_samples_hex_freq_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
-        hexwave_init :: image\stb\mixed_int_int_ref_float\width_oversample_user_buffer_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
-        hexwave_shutdown :: image\stb\ref_float\user_buffer_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
-        stb_c_lexer_get_location :: image\stb\mixed_c_lmx_base_stb_readonly_stb_lexer_4f7f469d83_c_lmx_base_stb_re_e5997822eb93\lexer_where_loc_to_void
-        stb_c_lexer_get_token :: image\stb\ref_c_stb_lexer\lexer_to_int
-        stb_c_lexer_init :: image\stb\mixed_ref_c_stb_lexer_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_dd6283a17a02\lexer_input_stream_input_stream_end_string_store_store_length_to_void
-        stb_compress_bc4_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_273d7fbcdef8\dest_src_r_one_byte_per_pixel_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
-        stb_compress_bc5_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_273d7fbcdef8\dest_src_rg_two_byte_per_pixel_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
-        stb_compress_dxt_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_322309b88b26\dest_src_rgba_four_bytes_per_pixel_alpha_mode_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
+        hexwave_change :: image\stb\mixed_ref_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_STB_HEXWAVE_DEF_void
+        hexwave_create :: image\stb\mixed_ref_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_STB_HEXWAVE_DEF_void
+        hexwave_generate_samples :: image\stb\mixed_ref_float_int_ref_HexWave_float\output_num_samples_hex_freq_to_STB_HEXWAVE_DEF_void
+        hexwave_init :: image\stb\mixed_int_int_ref_float\width_oversample_user_buffer_to_STB_HEXWAVE_DEF_void
+        hexwave_shutdown :: image\stb\ref_float\user_buffer_to_STB_HEXWAVE_DEF_void
+        stb_c_lexer_get_location :: image\stb\mixed_ref_const_stb_lexer_const_char_ptr_ref_stb_lex_location\lexer_where_loc_to_void
+        stb_c_lexer_get_token :: image\stb\ref_stb_lexer\lexer_to_int
+        stb_c_lexer_init :: image\stb\mixed_ref_stb_lexer_const_char_ptr_const_char_ptr_ref_char_int\lexer_input_stream_input_stream_end_string_store_store_length_to_void
+        stb_compress_bc4_block :: image\stb\mixed_ref_uchar_const_uchar_ptr\dest_src_r_one_byte_per_pixel_to_STBDDEF_void
+        stb_compress_bc5_block :: image\stb\mixed_ref_uchar_const_uchar_ptr\dest_src_rg_two_byte_per_pixel_to_STBDDEF_void
+        stb_compress_dxt_block :: image\stb\mixed_ref_uchar_const_uchar_ptr_int_int\dest_src_rgba_four_bytes_per_pixel_alpha_mode_to_STBDDEF_void
         stb_div_eucl :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_div_floor :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_div_trunc :: image\stb\int\value_to_be_divided_value_to_divide_by
-        stb_include_file :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_base_stb_readonl_abf80d0d984b\filename_inject_path_to_includes_error_to_ref_char
+        stb_include_file :: image\stb\mixed_const_char_ptr_const_char_ptr_const_char_ptr_char_array_256_parameter\filename_inject_path_to_includes_error_to_ref_char
         stb_include_free :: image\stb\ref_char\p_to_void
-        stb_include_string :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_base_stb_readonl_2465ff6e74ef\str_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
-        stb_include_strings :: image\stb\mixed_c_lmx_base_stb_readonly_char_602e42481f_int_c_lmx_base_stb_rea_c1b50b9f7aa3\strs_count_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
-        stb_leakcheck_calloc :: image\stb\mixed_size_t_size_t_c_lmx_base_stb_readonly_char_46009721b1_int\nelem_sz_file_line_to_ref_
+        stb_include_string :: image\stb\mixed_const_char_ptr_const_char_ptr_const_char_ptr_const_char_ptr_ch_c1459e91b2ec\str_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
+        stb_include_strings :: image\stb\mixed_const_char_ptr_ptr_int_const_char_ptr_const_char_ptr_const_cha_2f0a5fc80a7b\strs_count_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
+        stb_leakcheck_calloc :: image\stb\mixed_size_t_size_t_const_char_ptr_int\nelem_sz_file_line_to_ref_
         stb_leakcheck_dumpmem :: image\stb\none\empty_to_void
         stb_leakcheck_free :: image\stb\ref_\ptr_to_void
-        stb_leakcheck_malloc :: image\stb\mixed_size_t_c_lmx_base_stb_readonly_char_46009721b1_int\sz_file_line_to_ref_
-        stb_leakcheck_realloc :: image\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_char_46009721b1_int\ptr_sz_file_line
+        stb_leakcheck_malloc :: image\stb\mixed_size_t_const_char_ptr_int\sz_file_line_to_ref_
+        stb_leakcheck_realloc :: image\stb\mixed_ref__size_t_const_char_ptr_int\ptr_sz_file_line
         stb_mod_eucl :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_mod_floor :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_mod_trunc :: image\stb\int\value_to_be_divided_value_to_divide_by
@@ -2620,246 +2620,246 @@ C99Signatures_base_stb:
         stb_perlin_noise3 :: math\stb\mixed_float_float_float_int_int_int\x_y_z_x_wrap_y_wrap_z_wrap
         stb_perlin_noise3_derivatives :: math\stb\mixed_float_float_float_int_int_int_int_ref_float_ref_float_ref_float\x_y_z_x_wrap_y_wrap_z_wrap_seed_dx_dy_dz
         stb_perlin_noise3_seed :: math\stb\mixed_float_float_float_int_int_int_int\x_y_z_x_wrap_y_wrap_z_wrap_seed
-        stb_perlin_noise3_wrap_nonpow2 :: math\stb\mixed_float_float_float_int_int_int_c_lmx_base_stb_unsigned_char_60a4c884d4\x_y_z_x_wrap_y_wrap_z_wrap_seed
+        stb_perlin_noise3_wrap_nonpow2 :: math\stb\mixed_float_float_float_int_int_int_uchar\x_y_z_x_wrap_y_wrap_z_wrap_seed
         stb_perlin_ridge_noise3 :: math\stb\mixed_float_float_float_float_float_float_int\x_y_z_lacunarity_gain_offset_octaves
         stb_perlin_turbulence_noise3 :: math\stb\mixed_float_float_float_float_float_int\x_y_z_lacunarity_gain_octaves
-        stbcc_get_unique_id :: image\stb\mixed_ref_c_stbcc_grid_int_int\gxy_to_unsigned
+        stbcc_get_unique_id :: image\stb\mixed_ref_stbcc_grid_int_int\gxy_to_uint
         stbcc_grid_sizeof :: image\stb\none\empty_to_size_t
-        stbcc_init_grid :: image\stb\mixed_ref_c_stbcc_grid_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int\g_map_w_h_to_void
-        stbcc_query_grid_node_connection :: image\stb\mixed_ref_c_stbcc_grid_int_int_int_int\g_x1_y1_x2_y2_to_int
-        stbcc_query_grid_open :: image\stb\mixed_ref_c_stbcc_grid_int_int\gxy_to_int
-        stbcc_update_batch_begin :: image\stb\ref_c_stbcc_grid\g_to_void
-        stbcc_update_batch_end :: image\stb\ref_c_stbcc_grid\g_to_void
-        stbcc_update_grid :: image\stb\mixed_ref_c_stbcc_grid_int_int_int\g_x_y_solid_to_void
+        stbcc_init_grid :: image\stb\mixed_ref_stbcc_grid_ref_uchar_int_int\g_map_w_h_to_void
+        stbcc_query_grid_node_connection :: image\stb\mixed_ref_stbcc_grid_int_int_int_int\g_x1_y1_x2_y2_to_int
+        stbcc_query_grid_open :: image\stb\mixed_ref_stbcc_grid_int_int\gxy_to_int
+        stbcc_update_batch_begin :: image\stb\ref_stbcc_grid\g_to_void
+        stbcc_update_batch_end :: image\stb\ref_stbcc_grid\g_to_void
+        stbcc_update_grid :: image\stb\mixed_ref_stbcc_grid_int_int_int\g_x_y_solid_to_void
         stbds_arrfreef :: seq\stb\ref_\a_to_void
         stbds_arrgrowf :: seq\stb\mixed_ref__size_t_size_t_size_t\a_elemsize_addlen_min_cap
         stbds_hash_bytes :: seq\stb\mixed_ref__size_t_size_t\p_len_seed_to_size_t
         stbds_hash_string :: seq\stb\mixed_ref_char_size_t\str_seed_to_size_t
-        stbds_hmdel_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_size_t_int\a_elemsize_key_keysize_keyoffset_mode
+        stbds_hmdel_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_size_t_int\a_elemsize_key_keysize_keyoffset_mode
         stbds_hmfree_func :: seq\stb\mixed_ref__size_t\p_elemsize_to_void
-        stbds_hmget_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_int\a_elemsize_key_keysize_mode
-        stbds_hmget_key_ts :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_ref_c_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode
+        stbds_hmget_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode
+        stbds_hmget_key_ts :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode
         stbds_hminit_impl :: seq\stb\mixed_ref__size_t\a_elemsize
         stbds_hmput_default :: seq\stb\mixed_ref__size_t\a_elemsize
-        stbds_hmput_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_int\a_elemsize_key_keysize_mode
+        stbds_hmput_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode
         stbds_rand_seed :: seq\stb\size_t\seed_to_void
         stbds_shmode_func :: seq\stb\mixed_size_t_int\elemsize_mode_to_ref_
-        stbds_stralloc :: seq\stb\mixed_ref_c_stbds_string_arena_ref_char\a_str_to_ref_char
-        stbds_strreset :: seq\stb\ref_c_stbds_string_arena\a_to_void
+        stbds_stralloc :: seq\stb\mixed_ref_stbds_string_arena_ref_char\a_str_to_ref_char
+        stbds_strreset :: seq\stb\ref_stbds_string_arena\a_to_void
         stbds_unit_tests :: seq\stb\none\empty_to_void
-        stbhw_build_tileset_from_image :: image\stb\mixed_ref_c_stbhw_tileset_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int_int\ts_pixels_stride_in_bytes_w_h_to_int
-        stbhw_free_tileset :: image\stb\ref_c_stbhw_tileset\ts_to_void
-        stbhw_generate_image :: image\stb\mixed_ref_c_stbhw_tileset_ref_ref_int_c_lmx_base_stb_unsigned_char_c_dfecfd64fdfa\ts_weighting_pixels_stride_in_bytes_w_h_to_int
-        stbhw_get_last_error :: image\stb\none\empty_to_c_lmx_base_stb_readonly_char_b3472c0267
-        stbhw_get_template_size :: image\stb\mixed_ref_c_stbhw_config_ref_int_ref_int\cwh_to_void
-        stbhw_make_template :: image\stb\mixed_ref_c_stbhw_config_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int_int\c_data_w_h_stride_in_bytes_to_int
+        stbhw_build_tileset_from_image :: image\stb\mixed_ref_stbhw_tileset_ref_uchar_int_int_int\ts_pixels_stride_in_bytes_w_h_to_int
+        stbhw_free_tileset :: image\stb\ref_stbhw_tileset\ts_to_void
+        stbhw_generate_image :: image\stb\mixed_ref_stbhw_tileset_ref_ref_int_ref_uchar_int_int_int\ts_weighting_pixels_stride_in_bytes_w_h_to_int
+        stbhw_get_last_error :: image\stb\none\empty_to_const_char_ptr
+        stbhw_get_template_size :: image\stb\mixed_ref_stbhw_config_ref_int_ref_int\cwh_to_void
+        stbhw_make_template :: image\stb\mixed_ref_stbhw_config_ref_uchar_int_int_int\c_data_w_h_stride_in_bytes_to_int
         stbi_convert_iphone_png_to_rgb :: image\stb\int\flag_true_if_should_convert_to_void
         stbi_convert_iphone_png_to_rgb_thread :: image\stb\int\flag_true_if_should_convert_to_void
-        stbi_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_c_lmx_base_stb_readonly_wchar_t_fa1c515c6b\buffer_bufferlen_input_to_int
-        stbi_failure_reason :: image\stb\none\empty_to_c_lmx_base_stb_readonly_char_b3472c0267
+        stbi_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_const_wchar_t_ptr\buffer_bufferlen_input_to_int
+        stbi_failure_reason :: image\stb\none\empty_to_const_char_ptr
         stbi_flip_vertically_on_write :: image\stb\int\flip_boolean_to_void
         stbi_hdr_to_ldr_gamma :: image\stb\float\gamma_to_void
         stbi_hdr_to_ldr_scale :: image\stb\float\scale_to_void
         stbi_image_free :: image\stb\ref_\retval_from_stbi_load_to_void
-        stbi_info :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int\filename_x_y_comp_to_int
-        stbi_info2 :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_c_stbi_info_res
-        stbi_info2_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_c_stbi_info_res
-        stbi_info2_from_file :: image\stb\ref_c_FILE\f_to_c_stbi_info_res
-        stbi_info2_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_c_stbi_info_res
-        stbi_info_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int\clbk_user_x_y_comp_to_int
-        stbi_info_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int\f_x_y_comp_to_int
-        stbi_info_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int\buffer_len_x_y_comp_to_int
-        stbi_is_16_bit :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_int
-        stbi_is_16_bit_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_int
-        stbi_is_16_bit_from_file :: image\stb\ref_c_FILE\f_to_int
-        stbi_is_16_bit_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_int
-        stbi_is_hdr :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_int
-        stbi_is_hdr_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_int
-        stbi_is_hdr_from_file :: image\stb\ref_c_FILE\f_to_int
-        stbi_is_hdr_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_int
+        stbi_info :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int\filename_x_y_comp_to_int
+        stbi_info2 :: image\stb\const_char_ptr\filename_to_stbi_info_res
+        stbi_info2_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_stbi_info_res
+        stbi_info2_from_file :: image\stb\ref_FILE\f_to_stbi_info_res
+        stbi_info2_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_stbi_info_res
+        stbi_info_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int\clbk_user_x_y_comp_to_int
+        stbi_info_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int\f_x_y_comp_to_int
+        stbi_info_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int\buffer_len_x_y_comp_to_int
+        stbi_is_16_bit :: image\stb\const_char_ptr\filename_to_int
+        stbi_is_16_bit_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_int
+        stbi_is_16_bit_from_file :: image\stb\ref_FILE\f_to_int
+        stbi_is_16_bit_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_int
+        stbi_is_hdr :: image\stb\const_char_ptr\filename_to_int
+        stbi_is_hdr_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_int
+        stbi_is_hdr_from_file :: image\stb\ref_FILE\f_to_int
+        stbi_is_hdr_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_int
         stbi_ldr_to_hdr_gamma :: image\stb\float\gamma_to_void
         stbi_ldr_to_hdr_scale :: image\stb\float\scale_to_void
-        stbi_load :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_16 :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_16_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_16_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_from_file_16 :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_gif_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_ref_int_ref_in_fd6a0b00a210\buffer_len_delays_x_y_z_comp_req_comp_to_ref_c_stbi_uc
-        stbi_loadf :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_load :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_16 :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_16_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_16_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_from_file_16 :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_gif_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_ref_int_ref_int_ref_int_ref_int_ref_int_int\buffer_len_delays_x_y_z_comp_req_comp_to_ref_stbi_uc
+        stbi_loadf :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_float
         stbi_set_flip_vertically_on_load :: image\stb\int\flag_true_if_should_flip_to_void
         stbi_set_flip_vertically_on_load_thread :: image\stb\int\flag_true_if_should_flip_to_void
         stbi_set_unpremultiply_on_load :: image\stb\int\flag_true_if_should_unpremultiply_to_void
         stbi_set_unpremultiply_on_load_thread :: image\stb\int\flag_true_if_should_unpremultiply_to_void
-        stbi_write_bmp :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_200d197019a2\filename_w_h_comp_data_to_int
-        stbi_write_bmp_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_bmp_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_bmp_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3\func_context_w_h_comp_data_to_int
-        stbi_write_hdr :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_528cdd574e14\filename_w_h_comp_data_to_int
-        stbi_write_hdr_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_af34359f491e\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_hdr_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_ca414c03967d\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_hdr_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_float_d5cd6b2aae\func_context_w_h_comp_data_to_int
-        stbi_write_jpg :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_18d2804fbcec\filename_x_y_comp_data_quality_to_int
-        stbi_write_jpg_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_f74018016f8f\filename_x_y_comp_data_stride_in_bytes_quality_to_int
-        stbi_write_jpg_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_4c884f83f7b6\func_context_x_y_comp_data_stride_in_bytes_quality_to_int
-        stbi_write_jpg_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3_int\func_context_x_y_comp_data_quality_to_int
-        stbi_write_png :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_png_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_tga :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_200d197019a2\filename_w_h_comp_data_to_int
-        stbi_write_tga_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_tga_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_tga_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3\func_context_w_h_comp_data_to_int
-        stbi_zlib_decode_buffer :: image\stb\mixed_ref_char_int_c_lmx_base_stb_readonly_char_46009721b1_int\obuffer_olen_ibuffer_ilen_to_int
-        stbi_zlib_decode_malloc :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_ref_int\buffer_len_outlen_to_ref_char
-        stbi_zlib_decode_malloc_guesssize :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_int_ref_int\buffer_len_initial_size_outlen_to_ref_char
-        stbi_zlib_decode_malloc_guesssize_headerflag :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_int_ref_int_int\buffer_len_initial_size_outlen_parse_header_to_ref_char
-        stbi_zlib_decode_noheader_buffer :: image\stb\mixed_ref_char_int_c_lmx_base_stb_readonly_char_46009721b1_int\obuffer_olen_ibuffer_ilen_to_int
-        stbi_zlib_decode_noheader_malloc :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_ref_int\buffer_len_outlen_to_ref_char
-        stbir_build_samplers :: image\stb\ref_c_STBIR_RESIZE\resize_to_int
-        stbir_build_samplers_with_splits :: image\stb\mixed_ref_c_STBIR_RESIZE_int\resize_try_splits_to_int
-        stbir_free_samplers :: image\stb\ref_c_STBIR_RESIZE\resize_to_void
-        stbir_resize :: image\stb\mixed_c_lmx_base_stb_readonly_void_1b8e3c95f3_int_int_c_stbir_int64_3d47e2396726\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_9e5071bfa200
-        stbir_resize_build_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213\out_info_resize_to_void
-        stbir_resize_extended :: image\stb\ref_c_STBIR_RESIZE\resize_to_int
-        stbir_resize_extended_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213\out_info_resize_to_void
-        stbir_resize_extended_split :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int\resize_split_start_split_count_to_int
-        stbir_resize_float_linear :: image\stb\mixed_c_lmx_base_stb_readonly_float_d5cd6b2aae_int_int_c_stbir_int64_7f2dd8d5bf40\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_ba06513a9862
-        stbir_resize_init :: image\stb\mixed_ref_c_STBIR_RESIZE_c_lmx_base_stb_readonly_void_1b8e3c95f3_int_be90c81debef\resize_input_pixels_input_w_input_h_input_stride_in_bytes_output_pix_c02d8486f298
-        stbir_resize_split_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213_int_int\out_info_resize_split_start_split_num_to_void
-        stbir_resize_uint8_linear :: image\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_int_c_stb_af70e1f6efd3\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_15644d3d84be
-        stbir_resize_uint8_srgb :: image\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_int_c_stb_af70e1f6efd3\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_15644d3d84be
-        stbir_set_buffer_ptrs :: image\stb\mixed_ref_c_STBIR_RESIZE_c_lmx_base_stb_readonly_void_1b8e3c95f3_c_s_d5a806b2c1cb\resize_input_pixels_input_stride_in_bytes_output_pixels_output_stride_in_bytes_to_void
-        stbir_set_datatypes :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_datatype_c_stbir_datatype\resize_input_type_output_type_to_void
-        stbir_set_edgemodes :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_edge_c_stbir_edge\resize_horizontal_edge_vertical_edge_to_int
-        stbir_set_filter_callbacks :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir__kernel_callback_ref_c_stbir__s_167c3b19e36b\resize_horizontal_filter_horizontal_support_vertical_filter_vertical_support_to_int
-        stbir_set_filter_callbacks_new :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir__kernel_callback_new_ref_c_stbi_6266d36ba499\resize_horizontal_filter_horizontal_support_horizontal_radius_vertic_6d64ef3fd973
-        stbir_set_filters :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_filter_c_stbir_filter\resize_horizontal_filter_vertical_filter_to_int
-        stbir_set_input_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_real_c_stbir_real_c_stbir_real_c_stbir_real\resize_s0_t0_s1_t1_to_int
-        stbir_set_non_pm_alpha_speed_over_quality :: image\stb\mixed_ref_c_STBIR_RESIZE_int\resize_non_pma_alpha_speed_over_quality_to_int
-        stbir_set_output_pixel_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
-        stbir_set_pixel_callbacks :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir_input_callback_ref_c_stbir_output_callback\resize_input_cb_output_cb_to_void
-        stbir_set_pixel_layouts :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_pixel_layout_c_stbir_pixel_layout\resize_input_pixel_layout_output_pixel_layout_to_int
-        stbir_set_pixel_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
-        stbir_set_user_data :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_\resize_user_data_to_void
-        stbiw_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_c_lmx_base_stb_readonly_wchar_t_fa1c515c6b\buffer_bufferlen_input_to_int
-        stbrp_init_target :: image\stb\mixed_ref_c_stbrp_context_int_int_ref_c_stbrp_node_int\context_width_height_nodes_num_nodes_to_void
-        stbrp_pack_rects :: image\stb\mixed_ref_c_stbrp_context_ref_c_stbrp_rect_int\context_rects_num_rects_to_int
-        stbrp_setup_allow_out_of_mem :: image\stb\mixed_ref_c_stbrp_context_int\context_allow_out_of_mem_to_void
-        stbrp_setup_heuristic :: image\stb\mixed_ref_c_stbrp_context_int\context_heuristic_to_void
+        stbi_write_bmp :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr\filename_w_h_comp_data_to_int
+        stbi_write_bmp_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_bmp_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_bmp_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr\func_context_w_h_comp_data_to_int
+        stbi_write_hdr :: image\stb\mixed_const_char_ptr_int_int_int_const_float_ptr\filename_w_h_comp_data_to_int
+        stbi_write_hdr_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_float_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_hdr_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_float_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_hdr_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_float_ptr\func_context_w_h_comp_data_to_int
+        stbi_write_jpg :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_int\filename_x_y_comp_data_quality_to_int
+        stbi_write_jpg_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t_int\filename_x_y_comp_data_stride_in_bytes_quality_to_int
+        stbi_write_jpg_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t_int\func_context_x_y_comp_data_stride_in_bytes_quality_to_int
+        stbi_write_jpg_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_int\func_context_x_y_comp_data_quality_to_int
+        stbi_write_png :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_png_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_tga :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr\filename_w_h_comp_data_to_int
+        stbi_write_tga_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_tga_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_tga_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr\func_context_w_h_comp_data_to_int
+        stbi_zlib_decode_buffer :: image\stb\mixed_ref_char_int_const_char_ptr_int\obuffer_olen_ibuffer_ilen_to_int
+        stbi_zlib_decode_malloc :: image\stb\mixed_const_char_ptr_int_ref_int\buffer_len_outlen_to_ref_char
+        stbi_zlib_decode_malloc_guesssize :: image\stb\mixed_const_char_ptr_int_int_ref_int\buffer_len_initial_size_outlen_to_ref_char
+        stbi_zlib_decode_malloc_guesssize_headerflag :: image\stb\mixed_const_char_ptr_int_int_ref_int_int\buffer_len_initial_size_outlen_parse_header_to_ref_char
+        stbi_zlib_decode_noheader_buffer :: image\stb\mixed_ref_char_int_const_char_ptr_int\obuffer_olen_ibuffer_ilen_to_int
+        stbi_zlib_decode_noheader_malloc :: image\stb\mixed_const_char_ptr_int_ref_int\buffer_len_outlen_to_ref_char
+        stbir_build_samplers :: image\stb\ref_STBIR_RESIZE\resize_to_int
+        stbir_build_samplers_with_splits :: image\stb\mixed_ref_STBIR_RESIZE_int\resize_try_splits_to_int
+        stbir_free_samplers :: image\stb\ref_STBIR_RESIZE\resize_to_void
+        stbir_resize :: image\stb\mixed_const_void_ptr_int_int_stbir_int64_ref__int_int_stbir_int64_st_cc403e114ad4\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_9e5071bfa200
+        stbir_resize_build_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const\out_info_resize_to_void
+        stbir_resize_extended :: image\stb\ref_STBIR_RESIZE\resize_to_int
+        stbir_resize_extended_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const\out_info_resize_to_void
+        stbir_resize_extended_split :: image\stb\mixed_ref_STBIR_RESIZE_int_int\resize_split_start_split_count_to_int
+        stbir_resize_float_linear :: image\stb\mixed_const_float_ptr_int_int_stbir_int64_ref_float_int_int_stbir_in_cd4714a29ce8\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_ba06513a9862
+        stbir_resize_init :: image\stb\mixed_ref_STBIR_RESIZE_const_void_ptr_int_int_stbir_int64_ref__int_i_89e268b364a8\resize_input_pixels_input_w_input_h_input_stride_in_bytes_output_pix_c02d8486f298
+        stbir_resize_split_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const_int_int\out_info_resize_split_start_split_num_to_void
+        stbir_resize_uint8_linear :: image\stb\mixed_const_uchar_ptr_int_int_stbir_int64_ref_uchar_int_int_stbir_in_4252633b2090\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_79bf088bdac6
+        stbir_resize_uint8_srgb :: image\stb\mixed_const_uchar_ptr_int_int_stbir_int64_ref_uchar_int_int_stbir_in_4252633b2090\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_79bf088bdac6
+        stbir_set_buffer_ptrs :: image\stb\mixed_ref_STBIR_RESIZE_const_void_ptr_stbir_int64_ref__stbir_int64\resize_input_pixels_input_stride_in_bytes_output_pixels_output_stride_in_bytes_to_void
+        stbir_set_datatypes :: image\stb\mixed_ref_STBIR_RESIZE_stbir_datatype_stbir_datatype\resize_input_type_output_type_to_void
+        stbir_set_edgemodes :: image\stb\mixed_ref_STBIR_RESIZE_stbir_edge_stbir_edge\resize_horizontal_edge_vertical_edge_to_int
+        stbir_set_filter_callbacks :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir__kernel_callback_ref_stbir__support_b75683db38a0\resize_horizontal_filter_horizontal_support_vertical_filter_vertical_support_to_int
+        stbir_set_filter_callbacks_new :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir__kernel_callback_new_ref_stbir__sup_a29a67aa12a1\resize_horizontal_filter_horizontal_support_horizontal_radius_vertic_6d64ef3fd973
+        stbir_set_filters :: image\stb\mixed_ref_STBIR_RESIZE_stbir_filter_stbir_filter\resize_horizontal_filter_vertical_filter_to_int
+        stbir_set_input_subrect :: image\stb\mixed_ref_STBIR_RESIZE_stbir_real_stbir_real_stbir_real_stbir_real\resize_s0_t0_s1_t1_to_int
+        stbir_set_non_pm_alpha_speed_over_quality :: image\stb\mixed_ref_STBIR_RESIZE_int\resize_non_pma_alpha_speed_over_quality_to_int
+        stbir_set_output_pixel_subrect :: image\stb\mixed_ref_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
+        stbir_set_pixel_callbacks :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir_input_callback_ref_stbir_output_callback\resize_input_cb_output_cb_to_void
+        stbir_set_pixel_layouts :: image\stb\mixed_ref_STBIR_RESIZE_stbir_pixel_layout_stbir_pixel_layout\resize_input_pixel_layout_output_pixel_layout_to_int
+        stbir_set_pixel_subrect :: image\stb\mixed_ref_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
+        stbir_set_user_data :: image\stb\mixed_ref_STBIR_RESIZE_ref_\resize_user_data_to_void
+        stbiw_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_const_wchar_t_ptr\buffer_bufferlen_input_to_int
+        stbrp_init_target :: image\stb\mixed_ref_stbrp_context_int_int_ref_stbrp_node_int\context_width_height_nodes_num_nodes_to_void
+        stbrp_pack_rects :: image\stb\mixed_ref_stbrp_context_ref_stbrp_rect_int\context_rects_num_rects_to_int
+        stbrp_setup_allow_out_of_mem :: image\stb\mixed_ref_stbrp_context_int\context_allow_out_of_mem_to_void
+        stbrp_setup_heuristic :: image\stb\mixed_ref_stbrp_context_int\context_heuristic_to_void
         stbsp_set_separators :: text\stb\char\comma_period_to_void
-        stbsp_vsnprintf :: text\stb\mixed_ref_char_int_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\buf_count_fmt_va_to_int
-        stbsp_vsprintf :: text\stb\mixed_ref_char_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\buf_fmt_va_to_int
-        stbsp_vsprintfcb :: text\stb\mixed_ref_c_STBSP_SPRINTFCB_ref__ref_char_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\callback_user_buf_fmt_va_to_int
-        stbte_action :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_enum_stbte_action_dc1e748446\tm_act_to_void
-        stbte_clear_map :: image\stb\ref_c_stbte_tilemap\tm_to_void
-        stbte_create_map :: image\stb\int\map_x_map_y_map_layers_spacing_x_spacing_y_max_tiles_to_ref_c_stbte_tilemap
-        stbte_define_tile :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_unsigned_short_a87f2775c6_u_a24e826ba206\tm_id_layermask_category_to_void
-        stbte_draw :: image\stb\ref_c_stbte_tilemap\tm_to_void
-        stbte_get_dimensions :: image\stb\mixed_ref_c_stbte_tilemap_ref_int_ref_int\tm_max_x_max_y_to_void
-        stbte_get_link :: image\stb\mixed_ref_c_stbte_tilemap_int_int_ref_int_ref_int\tm_x_y_destx_desty_to_void
-        stbte_get_properties :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_x_y_to_ref_float
-        stbte_get_tile :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_x_y_to_ref_c_short
-        stbte_mouse_button :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int_int_int\tm_x_y_right_down_shifted_scrollkey_to_void
-        stbte_mouse_move :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_x_y_shifted_scrollkey_to_void
-        stbte_mouse_sdl :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_readonly_void_1b8e3c95f3_float_float_int_int\tm_sdl_event_xscale_yscale_xoffset_yoffset_to_void
-        stbte_mouse_wheel :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int\tm_x_y_vscroll_to_void
-        stbte_set_background_tile :: image\stb\mixed_ref_c_stbte_tilemap_c_short\tm_id_to_void
-        stbte_set_dimensions :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_max_x_max_y_to_void
+        stbsp_vsnprintf :: text\stb\mixed_ref_char_int_const_char_ptr_va_list\buf_count_fmt_va_to_int
+        stbsp_vsprintf :: text\stb\mixed_ref_char_const_char_ptr_va_list\buf_fmt_va_to_int
+        stbsp_vsprintfcb :: text\stb\mixed_ref_STBSP_SPRINTFCB_ref__ref_char_const_char_ptr_va_list\callback_user_buf_fmt_va_to_int
+        stbte_action :: image\stb\mixed_ref_stbte_tilemap_enum_stbte_action\tm_act_to_void
+        stbte_clear_map :: image\stb\ref_stbte_tilemap\tm_to_void
+        stbte_create_map :: image\stb\int\map_x_map_y_map_layers_spacing_x_spacing_y_max_tiles_to_ref_stbte_tilemap
+        stbte_define_tile :: image\stb\mixed_ref_stbte_tilemap_ushort_uint_const_char_ptr\tm_id_layermask_category_to_void
+        stbte_draw :: image\stb\ref_stbte_tilemap\tm_to_void
+        stbte_get_dimensions :: image\stb\mixed_ref_stbte_tilemap_ref_int_ref_int\tm_max_x_max_y_to_void
+        stbte_get_link :: image\stb\mixed_ref_stbte_tilemap_int_int_ref_int_ref_int\tm_x_y_destx_desty_to_void
+        stbte_get_properties :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_x_y_to_ref_float
+        stbte_get_tile :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_x_y_to_ref_short
+        stbte_mouse_button :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int_int_int\tm_x_y_right_down_shifted_scrollkey_to_void
+        stbte_mouse_move :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_x_y_shifted_scrollkey_to_void
+        stbte_mouse_sdl :: image\stb\mixed_ref_stbte_tilemap_const_void_ptr_float_float_int_int\tm_sdl_event_xscale_yscale_xoffset_yoffset_to_void
+        stbte_mouse_wheel :: image\stb\mixed_ref_stbte_tilemap_int_int_int\tm_x_y_vscroll_to_void
+        stbte_set_background_tile :: image\stb\mixed_ref_stbte_tilemap_short\tm_id_to_void
+        stbte_set_dimensions :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_max_x_max_y_to_void
         stbte_set_display :: image\stb\int\x0_y0_x1_y1_to_void
-        stbte_set_layername :: image\stb\mixed_ref_c_stbte_tilemap_int_c_lmx_base_stb_readonly_char_46009721b1\tm_layer_layername_to_void
-        stbte_set_link :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_x_y_destx_desty_to_void
-        stbte_set_property :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_float\tm_x_y_n_val_to_void
+        stbte_set_layername :: image\stb\mixed_ref_stbte_tilemap_int_const_char_ptr\tm_layer_layername_to_void
+        stbte_set_link :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_x_y_destx_desty_to_void
+        stbte_set_property :: image\stb\mixed_ref_stbte_tilemap_int_int_int_float\tm_x_y_n_val_to_void
         stbte_set_sidewidths :: image\stb\int\left_right_to_void
-        stbte_set_spacing :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_spacing_x_spacing_y_palette_spacing_x_palette_spacing_y_to_void
-        stbte_set_tile :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_c_lmx_base_stb_signed_short_1caa53896c\tm_x_y_layer_tile_to_void
-        stbte_tick :: image\stb\mixed_ref_c_stbte_tilemap_float\tm_time_in_seconds_since_last_frame_to_void
-        stbtt_BakeFontBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_float_c_l_770410e879e0\data_offset_pixel_height_pixels_pw_ph_first_char_num_chars_chardata_to_int
-        stbtt_CompareUTF8toUTF16_bigendian :: text\font\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_c_lmx_base_stb_rea_16a0aaeef2d8\s1_len1_s2_len2_to_int
-        stbtt_FindGlyphIndex :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_unicode_codepoint_to_int
-        stbtt_FindMatchingFont :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_c_lmx_base_st_1982b9f62c17\fontdata_name_flags_to_int
-        stbtt_FindSVGDoc :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_gl_to_c_lmx_base_stb_unsigned_char_eea874d57c
-        stbtt_FreeBitmap :: text\font\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_ref_\bitmap_userdata_to_void
-        stbtt_FreeSDF :: text\font\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_ref_\bitmap_userdata_to_void
-        stbtt_FreeShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_c_stbtt_vertex\info_vertices_to_void
-        stbtt_GetBakedQuad :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236_int_int_int_6e2a5e5084c7\chardata_pw_ph_char_index_xpos_ypos_q_opengl_fillrule_to_void
-        stbtt_GetCodepointBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_5ee9d8611d04\info_scale_x_scale_y_codepoint_width_height_xoff_yoff_to_c_lmx_base_0c5f1a4a9d28
-        stbtt_GetCodepointBitmapBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_512f0cb5ae43\font_codepoint_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetCodepointBitmapBoxSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_6bb14546ffa7\font_codepoint_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetCodepointBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_00dd8e803eee\info_scale_x_scale_y_shift_x_shift_y_codepoint_width_height_xoff_yof_ddabc7514003
-        stbtt_GetCodepointBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_23e1bb2ce4e0\info_codepoint_x0_y0_x1_y1_to_int
-        stbtt_GetCodepointHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_codepoint_advanceWidth_leftSideBearing_to_void
-        stbtt_GetCodepointKernAdvance :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_int\info_ch1_ch2_to_int
-        stbtt_GetCodepointSDF :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_int_in_a8eec44a6518\info_scale_codepoint_padding_onedge_value_pixel_dist_scale_width_hei_32bce7a6bc4b
-        stbtt_GetCodepointSVG :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_c_lmx_ba_72c03372a4f9\info_unicode_codepoint_svg_to_int
-        stbtt_GetCodepointShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_ref_c_stbtt_vertex\info_unicode_codepoint_vertices_to_int
-        stbtt_GetFontBoundingBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int_ref_int\info_x0_y0_x1_y1_to_void
-        stbtt_GetFontHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_vertTypoAscender_vertTypoDescender_vertTypoLineGap_to_void
-        stbtt_GetFontNameDefault :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_char_size_t\font_output_buffer_output_buffer_len_to_int
-        stbtt_GetFontNameString :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_int_int_int_int\font_length_platformID_encodingID_languageID_nameID_to_c_lmx_base_st_f712ee761263
-        stbtt_GetFontOffsetForIndex :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int\data_index_to_int
-        stbtt_GetFontUnderlineMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int\info_position_thickness_to_int
-        stbtt_GetFontVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_ascent_descent_lineGap_to_void
-        stbtt_GetFontVMetricsOS2 :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_typoAscent_typoDescent_typoLineGap_to_int
-        stbtt_GetGlyphBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_5ee9d8611d04\info_scale_x_scale_y_glyph_width_height_xoff_yoff_to_c_lmx_base_stb_c28ffb7e6765
-        stbtt_GetGlyphBitmapBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_512f0cb5ae43\font_glyph_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetGlyphBitmapBoxSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_6bb14546ffa7\font_glyph_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetGlyphBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_00dd8e803eee\info_scale_x_scale_y_shift_x_shift_y_glyph_width_height_xoff_yoff_to_657954772f6c
-        stbtt_GetGlyphBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_23e1bb2ce4e0\info_glyph_index_x0_y0_x1_y1_to_int
-        stbtt_GetGlyphHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_glyph_index_advanceWidth_leftSideBearing_to_void
-        stbtt_GetGlyphKernAdvance :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_int\info_glyph1_glyph2_to_int
-        stbtt_GetGlyphSDF :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_int_in_a8eec44a6518\info_scale_glyph_padding_onedge_value_pixel_dist_scale_width_height_84577908ae3e
-        stbtt_GetGlyphSVG :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_c_lmx_ba_72c03372a4f9\info_gl_svg_to_int
-        stbtt_GetGlyphShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_ref_c_stbtt_vertex\info_glyph_index_vertices_to_int
-        stbtt_GetGlyphVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_glyph_index_advanceHeight_topSideBearing_to_void
-        stbtt_GetKerningTable :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_c_stbtt_kerningentry_int\info_table_table_length_to_int
-        stbtt_GetKerningTableLength :: text\font\stb\c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0\info_to_int
-        stbtt_GetNumberOfFonts :: text\font\stb\c_lmx_base_stb_readonly_unsigned_char_d9484717b7\data_to_int
-        stbtt_GetPackedQuad :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_packedchar_f885680d42_int_int_in_76aa2f64228c\chardata_pw_ph_char_index_xpos_ypos_q_align_to_integer_to_void
-        stbtt_GetScaledFontVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_float_ref_6ca4f8972c77\fontdata_index_size_ascent_descent_lineGap_to_void
-        stbtt_InitFont :: text\font\stb\mixed_ref_c_stbtt_fontinfo_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int\info_data_offset_to_int
-        stbtt_IsGlyphEmpty :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_glyph_index_to_int
-        stbtt_MakeCodepointBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_745d42df488f\info_output_out_w_out_h_out_stride_scale_x_scale_y_codepoint_to_void
-        stbtt_MakeCodepointBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_04277910b08b\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_codepoint_to_void
-        stbtt_MakeCodepointBitmapSubpixelPrefilter :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_d88e55a8b214\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_9fb28bd9f729
-        stbtt_MakeGlyphBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_745d42df488f\info_output_out_w_out_h_out_stride_scale_x_scale_y_glyph_to_void
-        stbtt_MakeGlyphBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_04277910b08b\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_glyph_to_void
-        stbtt_MakeGlyphBitmapSubpixelPrefilter :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_d88e55a8b214\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_063cb0c584ed
-        stbtt_PackBegin :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_unsigned_char_c72e7168_137c348c79db\spc_pixels_width_height_stride_in_bytes_padding_alloc_context_to_int
-        stbtt_PackEnd :: text\font\stb\ref_c_stbtt_pack_context\spc_to_void
-        stbtt_PackFontRange :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_unsigned_char_99db44426d30\spc_fontdata_font_index_font_size_first_unicode_char_in_range_num_ch_fe7b17c6d939
-        stbtt_PackFontRanges :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_unsigned_char_4d29977f410b\spc_fontdata_font_index_ranges_num_ranges_to_int
-        stbtt_PackFontRangesGatherRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_stbtt_fontinf_cb14b3637bd3\spc_info_ranges_num_ranges_rects_to_int
-        stbtt_PackFontRangesPackRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_ref_c_stbrp_rect_int\spc_rects_num_rects_to_void
-        stbtt_PackFontRangesRenderIntoRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_stbtt_fontinf_cb14b3637bd3\spc_info_ranges_num_ranges_rects_to_int
-        stbtt_PackSetOversampling :: text\font\stb\mixed_ref_c_stbtt_pack_context_unsigned_unsigned\spc_h_oversample_v_oversample_to_void
-        stbtt_PackSetSkipMissingCodepoints :: text\font\stb\mixed_ref_c_stbtt_pack_context_int\spc_skip_to_void
-        stbtt_Rasterize :: text\font\stb\mixed_ref_c_stbtt__bitmap_float_ref_c_stbtt_vertex_int_float_float_f_4696103a6ef7\result_flatness_in_pixels_vertices_num_verts_scale_x_scale_y_shift_x_faeb6cfd5616
-        stbtt_ScaleForMappingEmToPixels :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
-        stbtt_ScaleForPixelHeight :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
-        stbtt_ScaleForPixelWidth :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
-        stbvox_get_bounds :: image\stb\mixed_ref_c_stbvox_mesh_maker_c_lmx_base_stb_float_2_3_d8b52270d5\mm_bounds_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_get_buffer_count :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_buffer_size_per_quad :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_slot_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_fragment_shader :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_get_fragment_shader_alpha_only :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_get_input_description :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_stbvox_input_description_85ee06825e
-        stbvox_get_quad_count :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_mesh_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_transform :: image\stb\mixed_ref_c_stbvox_mesh_maker_c_lmx_base_stb_float_3_3_ea399588b6\mm_transform_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_get_uniform_info :: image\stb\mixed_ref_c_stbvox_uniform_info_int\info_uniform_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_vertex_shader :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_init_mesh_maker :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_make_mesh :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_reset_buffers :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_buffer :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_ref__size_t\mm_mesh_slot_buffer_len_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_default_mesh :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_mesh_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_input_range :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_int_int_int_int\mm_x0_y0_z0_x1_y1_z1_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_input_stride :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int\mm_x_stride_in_elements_y_stride_in_elements_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_mesh_coordinates :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_int\mm_x_y_z_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
+        stbte_set_spacing :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_spacing_x_spacing_y_palette_spacing_x_palette_spacing_y_to_void
+        stbte_set_tile :: image\stb\mixed_ref_stbte_tilemap_int_int_int_short\tm_x_y_layer_tile_to_void
+        stbte_tick :: image\stb\mixed_ref_stbte_tilemap_float\tm_time_in_seconds_since_last_frame_to_void
+        stbtt_BakeFontBitmap :: text\font\stb\mixed_const_uchar_ptr_int_float_ref_uchar_int_int_int_int_ref_stbtt_bakedchar\data_offset_pixel_height_pixels_pw_ph_first_char_num_chars_chardata_to_int
+        stbtt_CompareUTF8toUTF16_bigendian :: text\font\stb\mixed_const_char_ptr_int_const_char_ptr_int\s1_len1_s2_len2_to_int
+        stbtt_FindGlyphIndex :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_unicode_codepoint_to_int
+        stbtt_FindMatchingFont :: text\font\stb\mixed_const_uchar_ptr_const_char_ptr_int\fontdata_name_flags_to_int
+        stbtt_FindSVGDoc :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_gl_to_ref_uchar
+        stbtt_FreeBitmap :: text\font\stb\mixed_ref_uchar_ref_\bitmap_userdata_to_void
+        stbtt_FreeSDF :: text\font\stb\mixed_ref_uchar_ref_\bitmap_userdata_to_void
+        stbtt_FreeShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_stbtt_vertex\info_vertices_to_void
+        stbtt_GetBakedQuad :: text\font\stb\mixed_ref_const_stbtt_bakedchar_int_int_int_ref_float_ref_float_ref_36d1278203c1\chardata_pw_ph_char_index_xpos_ypos_q_opengl_fillrule_to_void
+        stbtt_GetCodepointBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_int_ref_int_ref_int_ref_int_ref_int\info_scale_x_scale_y_codepoint_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetCodepointBitmapBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_ref_int_ref_int_ref_int_ref_int\font_codepoint_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetCodepointBitmapBoxSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_float_float_ref_int_r_b411a5de2148\font_codepoint_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetCodepointBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_float_float_int_ref_int_r_f4f1c050127c\info_scale_x_scale_y_shift_x_shift_y_codepoint_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetCodepointBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int_ref_int_ref_int\info_codepoint_x0_y0_x1_y1_to_int
+        stbtt_GetCodepointHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_codepoint_advanceWidth_leftSideBearing_to_void
+        stbtt_GetCodepointKernAdvance :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_int\info_ch1_ch2_to_int
+        stbtt_GetCodepointSDF :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_int_int_uchar_float_ref_int_ref_int_ref_int_ref_int\info_scale_codepoint_padding_onedge_value_pixel_dist_scale_width_hei_3dd4e4f75caf
+        stbtt_GetCodepointSVG :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_const_char_ptr_ptr\info_unicode_codepoint_svg_to_int
+        stbtt_GetCodepointShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_ref_stbtt_vertex\info_unicode_codepoint_vertices_to_int
+        stbtt_GetFontBoundingBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int_ref_int\info_x0_y0_x1_y1_to_void
+        stbtt_GetFontHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_vertTypoAscender_vertTypoDescender_vertTypoLineGap_to_void
+        stbtt_GetFontNameDefault :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_char_size_t\font_output_buffer_output_buffer_len_to_int
+        stbtt_GetFontNameString :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_int_int_int_int\font_length_platformID_encodingID_languageID_nameID_to_const_char_ptr
+        stbtt_GetFontOffsetForIndex :: text\font\stb\mixed_const_uchar_ptr_int\data_index_to_int
+        stbtt_GetFontUnderlineMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int\info_position_thickness_to_int
+        stbtt_GetFontVMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_ascent_descent_lineGap_to_void
+        stbtt_GetFontVMetricsOS2 :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_typoAscent_typoDescent_typoLineGap_to_int
+        stbtt_GetGlyphBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_int_ref_int_ref_int_ref_int_ref_int\info_scale_x_scale_y_glyph_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetGlyphBitmapBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_ref_int_ref_int_ref_int_ref_int\font_glyph_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetGlyphBitmapBoxSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_float_float_ref_int_r_b411a5de2148\font_glyph_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetGlyphBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_float_float_int_ref_int_r_f4f1c050127c\info_scale_x_scale_y_shift_x_shift_y_glyph_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetGlyphBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int_ref_int_ref_int\info_glyph_index_x0_y0_x1_y1_to_int
+        stbtt_GetGlyphHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_glyph_index_advanceWidth_leftSideBearing_to_void
+        stbtt_GetGlyphKernAdvance :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_int\info_glyph1_glyph2_to_int
+        stbtt_GetGlyphSDF :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_int_int_uchar_float_ref_int_ref_int_ref_int_ref_int\info_scale_glyph_padding_onedge_value_pixel_dist_scale_width_height_ff4ea36627cc
+        stbtt_GetGlyphSVG :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_const_char_ptr_ptr\info_gl_svg_to_int
+        stbtt_GetGlyphShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_ref_stbtt_vertex\info_glyph_index_vertices_to_int
+        stbtt_GetGlyphVMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_glyph_index_advanceHeight_topSideBearing_to_void
+        stbtt_GetKerningTable :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_stbtt_kerningentry_int\info_table_table_length_to_int
+        stbtt_GetKerningTableLength :: text\font\stb\ref_const_stbtt_fontinfo\info_to_int
+        stbtt_GetNumberOfFonts :: text\font\stb\const_uchar_ptr\data_to_int
+        stbtt_GetPackedQuad :: text\font\stb\mixed_ref_const_stbtt_packedchar_int_int_int_ref_float_ref_float_ref_f039fd24da68\chardata_pw_ph_char_index_xpos_ypos_q_align_to_integer_to_void
+        stbtt_GetScaledFontVMetrics :: text\font\stb\mixed_const_uchar_ptr_int_float_ref_float_ref_float_ref_float\fontdata_index_size_ascent_descent_lineGap_to_void
+        stbtt_InitFont :: text\font\stb\mixed_ref_stbtt_fontinfo_const_uchar_ptr_int\info_data_offset_to_int
+        stbtt_IsGlyphEmpty :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_glyph_index_to_int
+        stbtt_MakeCodepointBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_codepoint_to_void
+        stbtt_MakeCodepointBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_codepoint_to_void
+        stbtt_MakeCodepointBitmapSubpixelPrefilter :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_flo_8d56ebf2c915\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_9fb28bd9f729
+        stbtt_MakeGlyphBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_glyph_to_void
+        stbtt_MakeGlyphBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_glyph_to_void
+        stbtt_MakeGlyphBitmapSubpixelPrefilter :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_flo_8d56ebf2c915\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_063cb0c584ed
+        stbtt_PackBegin :: text\font\stb\mixed_ref_stbtt_pack_context_ref_uchar_int_int_int_int_ref_\spc_pixels_width_height_stride_in_bytes_padding_alloc_context_to_int
+        stbtt_PackEnd :: text\font\stb\ref_stbtt_pack_context\spc_to_void
+        stbtt_PackFontRange :: text\font\stb\mixed_ref_stbtt_pack_context_const_uchar_ptr_int_float_int_int_ref_stbtt_packedchar\spc_fontdata_font_index_font_size_first_unicode_char_in_range_num_ch_fe7b17c6d939
+        stbtt_PackFontRanges :: text\font\stb\mixed_ref_stbtt_pack_context_const_uchar_ptr_int_ref_stbtt_pack_range_int\spc_fontdata_font_index_ranges_num_ranges_to_int
+        stbtt_PackFontRangesGatherRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_const_stbtt_fontinfo_ref_stbtt_pack_91e817327d5e\spc_info_ranges_num_ranges_rects_to_int
+        stbtt_PackFontRangesPackRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_stbrp_rect_int\spc_rects_num_rects_to_void
+        stbtt_PackFontRangesRenderIntoRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_const_stbtt_fontinfo_ref_stbtt_pack_91e817327d5e\spc_info_ranges_num_ranges_rects_to_int
+        stbtt_PackSetOversampling :: text\font\stb\mixed_ref_stbtt_pack_context_uint_uint\spc_h_oversample_v_oversample_to_void
+        stbtt_PackSetSkipMissingCodepoints :: text\font\stb\mixed_ref_stbtt_pack_context_int\spc_skip_to_void
+        stbtt_Rasterize :: text\font\stb\mixed_ref_stbtt__bitmap_float_ref_stbtt_vertex_int_float_float_float_eef03d3d3819\result_flatness_in_pixels_vertices_num_verts_scale_x_scale_y_shift_x_faeb6cfd5616
+        stbtt_ScaleForMappingEmToPixels :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
+        stbtt_ScaleForPixelHeight :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
+        stbtt_ScaleForPixelWidth :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
+        stbvox_get_bounds :: image\stb\mixed_ref_stbvox_mesh_maker_float_array_2_by_3_parameter\mm_bounds_to_STBVXDEC_void
+        stbvox_get_buffer_count :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_int
+        stbvox_get_buffer_size_per_quad :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_slot_to_STBVXDEC_int
+        stbvox_get_fragment_shader :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_get_fragment_shader_alpha_only :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_get_input_description :: image\stb\ref_stbvox_mesh_maker\mm_to_ref_STBVXDEC_stbvox_input_description
+        stbvox_get_quad_count :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_mesh_to_STBVXDEC_int
+        stbvox_get_transform :: image\stb\mixed_ref_stbvox_mesh_maker_float_array_3_by_3_parameter\mm_transform_to_STBVXDEC_void
+        stbvox_get_uniform_info :: image\stb\mixed_ref_stbvox_uniform_info_int\info_uniform_to_STBVXDEC_int
+        stbvox_get_vertex_shader :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_init_mesh_maker :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_void
+        stbvox_make_mesh :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_int
+        stbvox_reset_buffers :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_void
+        stbvox_set_buffer :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_ref__size_t\mm_mesh_slot_buffer_len_to_STBVXDEC_void
+        stbvox_set_default_mesh :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_mesh_to_STBVXDEC_void
+        stbvox_set_input_range :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_int_int_int_int\mm_x0_y0_z0_x1_y1_z1_to_STBVXDEC_void
+        stbvox_set_input_stride :: image\stb\mixed_ref_stbvox_mesh_maker_int_int\mm_x_stride_in_elements_y_stride_in_elements_to_STBVXDEC_void
+        stbvox_set_mesh_coordinates :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_int\mm_x_y_z_to_STBVXDEC_void
         strkey :: image\stb\int\n_to_ref_char
     Native:
         _mm_castpd_ps :: C99SignatureData_base_stb\d_922b3b3db99ecf006e8b
@@ -2872,12 +2872,12 @@ C99Signatures_base_stb:
         hex_add_oversampled_bleplike :: C99SignatureData_base_stb\d_0ca7bdf3f21adfde6f56
         hex_blamp :: C99SignatureData_base_stb\d_5658ec48d81e63f27b26
         hex_blep :: C99SignatureData_base_stb\d_5658ec48d81e63f27b26
-        hexwave_change :: image\stb\mixed_ref_c_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_c_lmx_base_stb_STB_HE_c11380b47eb3
-        hexwave_create :: image\stb\mixed_ref_c_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_c_lmx_base_stb_STB_HE_c11380b47eb3
+        hexwave_change :: image\stb\mixed_ref_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_STB_HEXWAVE_DEF_void
+        hexwave_create :: image\stb\mixed_ref_HexWave_int_float_float_float\hex_reflect_peak_time_half_height_zero_wait_to_STB_HEXWAVE_DEF_void
         hexwave_generate_linesegs :: C99SignatureData_base_stb\d_793bfc248084e575c2ab
-        hexwave_generate_samples :: image\stb\mixed_ref_float_int_ref_c_HexWave_float\output_num_samples_hex_freq_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
-        hexwave_init :: image\stb\mixed_int_int_ref_float\width_oversample_user_buffer_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
-        hexwave_shutdown :: image\stb\ref_float\user_buffer_to_c_lmx_base_stb_STB_HEXWAVE_DEF_void_e960a8aa2d
+        hexwave_generate_samples :: image\stb\mixed_ref_float_int_ref_HexWave_float\output_num_samples_hex_freq_to_STB_HEXWAVE_DEF_void
+        hexwave_init :: image\stb\mixed_int_int_ref_float\width_oversample_user_buffer_to_STB_HEXWAVE_DEF_void
+        hexwave_shutdown :: image\stb\ref_float\user_buffer_to_STB_HEXWAVE_DEF_void
         is_word_boundary :: C99SignatureData_base_stb\d_e3213bd03b3b8515a44a
         load_jpeg_image :: C99SignatureData_base_stb\d_4eed5775012439a20dc0
         my_stbtt_initfont :: C99SignatureData_base_stb\d_bb5bb1b3a77487eecdeb
@@ -2917,12 +2917,12 @@ C99Signatures_base_stb:
         stb__perlin_lerp :: C99SignatureData_base_stb\d_5859c67a9901e8092255
         stb__perlin_noise3_impl :: C99SignatureData_base_stb\d_a63b3f0341dd4d557746
         stb__strchr :: C99SignatureData_base_stb\d_52d14dd269ac32da8994
-        stb_c_lexer_get_location :: image\stb\mixed_c_lmx_base_stb_readonly_stb_lexer_4f7f469d83_c_lmx_base_stb_re_e5997822eb93\lexer_where_loc_to_void
-        stb_c_lexer_get_token :: image\stb\ref_c_stb_lexer\lexer_to_int
-        stb_c_lexer_init :: image\stb\mixed_ref_c_stb_lexer_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_dd6283a17a02\lexer_input_stream_input_stream_end_string_store_store_length_to_void
-        stb_compress_bc4_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_273d7fbcdef8\dest_src_r_one_byte_per_pixel_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
-        stb_compress_bc5_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_273d7fbcdef8\dest_src_rg_two_byte_per_pixel_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
-        stb_compress_dxt_block :: image\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_c_lmx_base_stb_readonl_322309b88b26\dest_src_rgba_four_bytes_per_pixel_alpha_mode_to_c_lmx_base_stb_STBDDEF_void_d476f107c2
+        stb_c_lexer_get_location :: image\stb\mixed_ref_const_stb_lexer_const_char_ptr_ref_stb_lex_location\lexer_where_loc_to_void
+        stb_c_lexer_get_token :: image\stb\ref_stb_lexer\lexer_to_int
+        stb_c_lexer_init :: image\stb\mixed_ref_stb_lexer_const_char_ptr_const_char_ptr_ref_char_int\lexer_input_stream_input_stream_end_string_store_store_length_to_void
+        stb_compress_bc4_block :: image\stb\mixed_ref_uchar_const_uchar_ptr\dest_src_r_one_byte_per_pixel_to_STBDDEF_void
+        stb_compress_bc5_block :: image\stb\mixed_ref_uchar_const_uchar_ptr\dest_src_rg_two_byte_per_pixel_to_STBDDEF_void
+        stb_compress_dxt_block :: image\stb\mixed_ref_uchar_const_uchar_ptr_int_int\dest_src_rgba_four_bytes_per_pixel_alpha_mode_to_STBDDEF_void
         stb_div_eucl :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_div_floor :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_div_trunc :: image\stb\int\value_to_be_divided_value_to_divide_by
@@ -2933,20 +2933,20 @@ C99Signatures_base_stb:
         stb_easy_font_width :: C99SignatureData_base_stb\d_50961ad537d5c2c0b945
         stb_include_append :: C99SignatureData_base_stb\d_a16880d285d5df598562
         stb_include_append_include :: C99SignatureData_base_stb\d_5632b42f583c2be80a7c
-        stb_include_file :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_base_stb_readonl_abf80d0d984b\filename_inject_path_to_includes_error_to_ref_char
+        stb_include_file :: image\stb\mixed_const_char_ptr_const_char_ptr_const_char_ptr_char_array_256_parameter\filename_inject_path_to_includes_error_to_ref_char
         stb_include_find_includes :: C99SignatureData_base_stb\d_e22852c48dd8f4840055
         stb_include_free :: image\stb\ref_char\p_to_void
         stb_include_free_includes :: C99SignatureData_base_stb\d_257e0c38cdbfb9ee0feb
         stb_include_isspace :: C99SignatureData_base_stb\d_dbf34140ee81bf07b5cc
         stb_include_itoa :: C99SignatureData_base_stb\d_0eb492eb3d35d4d185fd
         stb_include_load_file :: C99SignatureData_base_stb\d_1d9c90bb5fa0961e0476
-        stb_include_string :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_c_lmx_base_stb_readonl_2465ff6e74ef\str_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
-        stb_include_strings :: image\stb\mixed_c_lmx_base_stb_readonly_char_602e42481f_int_c_lmx_base_stb_rea_c1b50b9f7aa3\strs_count_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
-        stb_leakcheck_calloc :: image\stb\mixed_size_t_size_t_c_lmx_base_stb_readonly_char_46009721b1_int\nelem_sz_file_line_to_ref_
+        stb_include_string :: image\stb\mixed_const_char_ptr_const_char_ptr_const_char_ptr_const_char_ptr_ch_c1459e91b2ec\str_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
+        stb_include_strings :: image\stb\mixed_const_char_ptr_ptr_int_const_char_ptr_const_char_ptr_const_cha_2f0a5fc80a7b\strs_count_inject_path_to_includes_filename_for_line_directive_error_to_ref_char
+        stb_leakcheck_calloc :: image\stb\mixed_size_t_size_t_const_char_ptr_int\nelem_sz_file_line_to_ref_
         stb_leakcheck_dumpmem :: image\stb\none\empty_to_void
         stb_leakcheck_free :: image\stb\ref_\ptr_to_void
-        stb_leakcheck_malloc :: image\stb\mixed_size_t_c_lmx_base_stb_readonly_char_46009721b1_int\sz_file_line_to_ref_
-        stb_leakcheck_realloc :: image\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_char_46009721b1_int\ptr_sz_file_line
+        stb_leakcheck_malloc :: image\stb\mixed_size_t_const_char_ptr_int\sz_file_line_to_ref_
+        stb_leakcheck_realloc :: image\stb\mixed_ref__size_t_const_char_ptr_int\ptr_sz_file_line
         stb_mod_eucl :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_mod_floor :: image\stb\int\value_to_be_divided_value_to_divide_by
         stb_mod_trunc :: image\stb\int\value_to_be_divided_value_to_divide_by
@@ -2955,7 +2955,7 @@ C99Signatures_base_stb:
         stb_perlin_noise3_derivatives :: math\stb\mixed_float_float_float_int_int_int_int_ref_float_ref_float_ref_float\x_y_z_x_wrap_y_wrap_z_wrap_seed_dx_dy_dz
         stb_perlin_noise3_internal :: C99SignatureData_base_stb\d_6d9b34654a067c286ea2
         stb_perlin_noise3_seed :: math\stb\mixed_float_float_float_int_int_int_int\x_y_z_x_wrap_y_wrap_z_wrap_seed
-        stb_perlin_noise3_wrap_nonpow2 :: math\stb\mixed_float_float_float_int_int_int_c_lmx_base_stb_unsigned_char_60a4c884d4\x_y_z_x_wrap_y_wrap_z_wrap_seed
+        stb_perlin_noise3_wrap_nonpow2 :: math\stb\mixed_float_float_float_int_int_int_uchar\x_y_z_x_wrap_y_wrap_z_wrap_seed
         stb_perlin_ridge_noise3 :: math\stb\mixed_float_float_float_float_float_float_int\x_y_z_lacunarity_gain_offset_octaves
         stb_perlin_turbulence_noise3 :: math\stb\mixed_float_float_float_float_float_int\x_y_z_lacunarity_gain_octaves
         stb_text_create_undo_record :: C99SignatureData_base_stb\d_e5d0c669c1c9ad82685f
@@ -2994,14 +2994,14 @@ C99Signatures_base_stb:
         stbcc__incluster_union :: C99SignatureData_base_stb\d_89a492a3c3c66b3c531d
         stbcc__remove_clump_connection :: C99SignatureData_base_stb\d_c5945d5751af9d41147b
         stbcc__switch_root :: C99SignatureData_base_stb\d_f7b67e9b6346b9960ee2
-        stbcc_get_unique_id :: image\stb\mixed_ref_c_stbcc_grid_int_int\gxy_to_unsigned
+        stbcc_get_unique_id :: image\stb\mixed_ref_stbcc_grid_int_int\gxy_to_uint
         stbcc_grid_sizeof :: image\stb\none\empty_to_size_t
-        stbcc_init_grid :: image\stb\mixed_ref_c_stbcc_grid_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int\g_map_w_h_to_void
-        stbcc_query_grid_node_connection :: image\stb\mixed_ref_c_stbcc_grid_int_int_int_int\g_x1_y1_x2_y2_to_int
-        stbcc_query_grid_open :: image\stb\mixed_ref_c_stbcc_grid_int_int\gxy_to_int
-        stbcc_update_batch_begin :: image\stb\ref_c_stbcc_grid\g_to_void
-        stbcc_update_batch_end :: image\stb\ref_c_stbcc_grid\g_to_void
-        stbcc_update_grid :: image\stb\mixed_ref_c_stbcc_grid_int_int_int\g_x_y_solid_to_void
+        stbcc_init_grid :: image\stb\mixed_ref_stbcc_grid_ref_uchar_int_int\g_map_w_h_to_void
+        stbcc_query_grid_node_connection :: image\stb\mixed_ref_stbcc_grid_int_int_int_int\g_x1_y1_x2_y2_to_int
+        stbcc_query_grid_open :: image\stb\mixed_ref_stbcc_grid_int_int\gxy_to_int
+        stbcc_update_batch_begin :: image\stb\ref_stbcc_grid\g_to_void
+        stbcc_update_batch_end :: image\stb\ref_stbcc_grid\g_to_void
+        stbcc_update_grid :: image\stb\mixed_ref_stbcc_grid_int_int_int\g_x_y_solid_to_void
         stbdiv_check :: C99SignatureData_base_stb\d_bc38c33f749e4ee23cef
         stbds_arrfreef :: seq\stb\ref_\a_to_void
         stbds_arrgrowf :: seq\stb\mixed_ref__size_t_size_t_size_t\a_elemsize_addlen_min_cap
@@ -3009,18 +3009,18 @@ C99Signatures_base_stb:
         stbds_hash_bytes :: seq\stb\mixed_ref__size_t_size_t\p_len_seed_to_size_t
         stbds_hash_string :: seq\stb\mixed_ref_char_size_t\str_seed_to_size_t
         stbds_hm_find_slot :: C99SignatureData_base_stb\d_33a7d61b22d4ef3c2d22
-        stbds_hmdel_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_size_t_int\a_elemsize_key_keysize_keyoffset_mode
+        stbds_hmdel_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_size_t_int\a_elemsize_key_keysize_keyoffset_mode
         stbds_hmdel_key_wrapper_07d54f3d9e05ce24 :: C99SignatureData_base_stb\d_a56447fe134a1052915d
         stbds_hmfree_func :: seq\stb\mixed_ref__size_t\p_elemsize_to_void
-        stbds_hmget_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_int\a_elemsize_key_keysize_mode
-        stbds_hmget_key_ts :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_ref_c_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode
+        stbds_hmget_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode
+        stbds_hmget_key_ts :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_ref_ptrdiff_t_int\a_elemsize_key_keysize_temp_mode
         stbds_hmget_key_ts_wrapper_3335b6591ce4d522 :: C99SignatureData_base_stb\d_05f9d1e7c5ab03e23d5c
         stbds_hmget_key_wrapper_cc3f1fe7e118387f :: C99SignatureData_base_stb\d_e694a491d07d438c10f0
         stbds_hminit_impl :: seq\stb\mixed_ref__size_t\a_elemsize
         stbds_hminit_wrapper_f4cf0c917ceb91f7 :: C99SignatureData_base_stb\d_b50ef972c8b1f0e6a814
         stbds_hmput_default :: seq\stb\mixed_ref__size_t\a_elemsize
         stbds_hmput_default_wrapper_14bed095c196f652 :: C99SignatureData_base_stb\d_b50ef972c8b1f0e6a814
-        stbds_hmput_key :: seq\stb\mixed_ref__size_t_c_lmx_base_stb_readonly_void_1b8e3c95f3_size_t_int\a_elemsize_key_keysize_mode
+        stbds_hmput_key :: seq\stb\mixed_ref__size_t_const_void_ptr_size_t_int\a_elemsize_key_keysize_mode
         stbds_hmput_key_wrapper_81e3cbde997e4fac :: C99SignatureData_base_stb\d_e694a491d07d438c10f0
         stbds_is_key_equal :: C99SignatureData_base_stb\d_c3c6d3ea9527f49c3b91
         stbds_log2 :: C99SignatureData_base_stb\d_c992f9893c274e04007f
@@ -3030,8 +3030,8 @@ C99Signatures_base_stb:
         stbds_shmode_func :: seq\stb\mixed_size_t_int\elemsize_mode_to_ref_
         stbds_shmode_func_wrapper_76f2d81e08968e35 :: C99SignatureData_base_stb\d_ceb25ac707db03995f4d
         stbds_siphash_bytes :: C99SignatureData_base_stb\d_1d6ed67d2d24359cd6b1
-        stbds_stralloc :: seq\stb\mixed_ref_c_stbds_string_arena_ref_char\a_str_to_ref_char
-        stbds_strreset :: seq\stb\ref_c_stbds_string_arena\a_to_void
+        stbds_stralloc :: seq\stb\mixed_ref_stbds_string_arena_ref_char\a_str_to_ref_char
+        stbds_strreset :: seq\stb\ref_stbds_string_arena\a_to_void
         stbds_unit_tests :: seq\stb\none\empty_to_void
         stbhw__change_color :: C99SignatureData_base_stb\d_4902fecbcace6fa39355
         stbhw__choose_tile :: C99SignatureData_base_stb\d_3bcf925e4c408797e269
@@ -3055,12 +3055,12 @@ C99Signatures_base_stb:
         stbhw__set_pixel :: C99SignatureData_base_stb\d_18febf0872c180606f18
         stbhw__stbhw__set_pixel_whiten :: C99SignatureData_base_stb\d_18febf0872c180606f18
         stbhw__weighted :: C99SignatureData_base_stb\d_49f23935d51134aef223
-        stbhw_build_tileset_from_image :: image\stb\mixed_ref_c_stbhw_tileset_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int_int\ts_pixels_stride_in_bytes_w_h_to_int
-        stbhw_free_tileset :: image\stb\ref_c_stbhw_tileset\ts_to_void
-        stbhw_generate_image :: image\stb\mixed_ref_c_stbhw_tileset_ref_ref_int_c_lmx_base_stb_unsigned_char_c_dfecfd64fdfa\ts_weighting_pixels_stride_in_bytes_w_h_to_int
-        stbhw_get_last_error :: image\stb\none\empty_to_c_lmx_base_stb_readonly_char_b3472c0267
-        stbhw_get_template_size :: image\stb\mixed_ref_c_stbhw_config_ref_int_ref_int\cwh_to_void
-        stbhw_make_template :: image\stb\mixed_ref_c_stbhw_config_c_lmx_base_stb_unsigned_char_c72e7168e1_int_int_int\c_data_w_h_stride_in_bytes_to_int
+        stbhw_build_tileset_from_image :: image\stb\mixed_ref_stbhw_tileset_ref_uchar_int_int_int\ts_pixels_stride_in_bytes_w_h_to_int
+        stbhw_free_tileset :: image\stb\ref_stbhw_tileset\ts_to_void
+        stbhw_generate_image :: image\stb\mixed_ref_stbhw_tileset_ref_ref_int_ref_uchar_int_int_int\ts_weighting_pixels_stride_in_bytes_w_h_to_int
+        stbhw_get_last_error :: image\stb\none\empty_to_const_char_ptr
+        stbhw_get_template_size :: image\stb\mixed_ref_stbhw_config_ref_int_ref_int\cwh_to_void
+        stbhw_make_template :: image\stb\mixed_ref_stbhw_config_ref_uchar_int_int_int\c_data_w_h_stride_in_bytes_to_int
         stbi__YCbCr_to_RGB_row :: C99SignatureData_base_stb\d_372eab934040e69006ad
         stbi__YCbCr_to_RGB_simd :: C99SignatureData_base_stb\d_372eab934040e69006ad
         stbi__addints_valid :: C99SignatureData_base_stb\d_32873de35c7d13c9685d
@@ -3198,77 +3198,77 @@ C99Signatures_base_stb:
         stbi__zreceive :: C99SignatureData_base_stb\d_78ddcd888242535a2efb
         stbi_convert_iphone_png_to_rgb :: image\stb\int\flag_true_if_should_convert_to_void
         stbi_convert_iphone_png_to_rgb_thread :: image\stb\int\flag_true_if_should_convert_to_void
-        stbi_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_c_lmx_base_stb_readonly_wchar_t_fa1c515c6b\buffer_bufferlen_input_to_int
-        stbi_failure_reason :: image\stb\none\empty_to_c_lmx_base_stb_readonly_char_b3472c0267
+        stbi_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_const_wchar_t_ptr\buffer_bufferlen_input_to_int
+        stbi_failure_reason :: image\stb\none\empty_to_const_char_ptr
         stbi_flip_vertically_on_write :: image\stb\int\flip_boolean_to_void
         stbi_hdr_to_ldr_gamma :: image\stb\float\gamma_to_void
         stbi_hdr_to_ldr_scale :: image\stb\float\scale_to_void
         stbi_image_free :: image\stb\ref_\retval_from_stbi_load_to_void
-        stbi_info :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int\filename_x_y_comp_to_int
-        stbi_info2 :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_c_stbi_info_res
-        stbi_info2_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_c_stbi_info_res
-        stbi_info2_from_file :: image\stb\ref_c_FILE\f_to_c_stbi_info_res
-        stbi_info2_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_c_stbi_info_res
-        stbi_info_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int\clbk_user_x_y_comp_to_int
-        stbi_info_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int\f_x_y_comp_to_int
-        stbi_info_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int\buffer_len_x_y_comp_to_int
-        stbi_is_16_bit :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_int
-        stbi_is_16_bit_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_int
-        stbi_is_16_bit_from_file :: image\stb\ref_c_FILE\f_to_int
-        stbi_is_16_bit_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_int
-        stbi_is_hdr :: image\stb\c_lmx_base_stb_char_const_a0f1b057b1\filename_to_int
-        stbi_is_hdr_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref_\clbk_user_to_int
-        stbi_is_hdr_from_file :: image\stb\ref_c_FILE\f_to_int
-        stbi_is_hdr_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int\buffer_len_to_int
+        stbi_info :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int\filename_x_y_comp_to_int
+        stbi_info2 :: image\stb\const_char_ptr\filename_to_stbi_info_res
+        stbi_info2_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_stbi_info_res
+        stbi_info2_from_file :: image\stb\ref_FILE\f_to_stbi_info_res
+        stbi_info2_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_stbi_info_res
+        stbi_info_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int\clbk_user_x_y_comp_to_int
+        stbi_info_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int\f_x_y_comp_to_int
+        stbi_info_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int\buffer_len_x_y_comp_to_int
+        stbi_is_16_bit :: image\stb\const_char_ptr\filename_to_int
+        stbi_is_16_bit_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_int
+        stbi_is_16_bit_from_file :: image\stb\ref_FILE\f_to_int
+        stbi_is_16_bit_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_int
+        stbi_is_hdr :: image\stb\const_char_ptr\filename_to_int
+        stbi_is_hdr_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref_\clbk_user_to_int
+        stbi_is_hdr_from_file :: image\stb\ref_FILE\f_to_int
+        stbi_is_hdr_from_memory :: image\stb\mixed_ref_stbi_uc_const_int\buffer_len_to_int
         stbi_ldr_to_hdr_gamma :: image\stb\float\gamma_to_void
         stbi_ldr_to_hdr_scale :: image\stb\float\scale_to_void
-        stbi_load :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_16 :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_16_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_16_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_from_file_16 :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_c_stbi_us
-        stbi_load_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_c_stbi_uc
-        stbi_load_gif_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_ref_int_ref_in_fd6a0b00a210\buffer_len_delays_x_y_z_comp_req_comp_to_ref_c_stbi_uc
-        stbi_loadf :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_callbacks :: image\stb\mixed_c_lmx_base_stb_stbi_io_callbacks_const_983cb25737_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_file :: image\stb\mixed_ref_c_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_float
-        stbi_loadf_from_memory :: image\stb\mixed_c_lmx_base_stb_stbi_uc_const_58730e24d1_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_load :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_16 :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_16_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_16_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_from_file_16 :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_stbi_us
+        stbi_load_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_stbi_uc
+        stbi_load_gif_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_ref_int_ref_int_ref_int_ref_int_ref_int_int\buffer_len_delays_x_y_z_comp_req_comp_to_ref_stbi_uc
+        stbi_loadf :: image\stb\mixed_const_char_ptr_ref_int_ref_int_ref_int_int\filename_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_callbacks :: image\stb\mixed_ref_stbi_io_callbacks_const_ref__ref_int_ref_int_ref_int_int\clbk_user_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_file :: image\stb\mixed_ref_FILE_ref_int_ref_int_ref_int_int\f_x_y_channels_in_file_desired_channels_to_ref_float
+        stbi_loadf_from_memory :: image\stb\mixed_ref_stbi_uc_const_int_ref_int_ref_int_ref_int_int\buffer_len_x_y_channels_in_file_desired_channels_to_ref_float
         stbi_set_flip_vertically_on_load :: image\stb\int\flag_true_if_should_flip_to_void
         stbi_set_flip_vertically_on_load_thread :: image\stb\int\flag_true_if_should_flip_to_void
         stbi_set_unpremultiply_on_load :: image\stb\int\flag_true_if_should_unpremultiply_to_void
         stbi_set_unpremultiply_on_load_thread :: image\stb\int\flag_true_if_should_unpremultiply_to_void
-        stbi_write_bmp :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_200d197019a2\filename_w_h_comp_data_to_int
+        stbi_write_bmp :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr\filename_w_h_comp_data_to_int
         stbi_write_bmp_core :: C99SignatureData_base_stb\d_1bf5d0a8f896f0a4cba7
-        stbi_write_bmp_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_bmp_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_bmp_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3\func_context_w_h_comp_data_to_int
-        stbi_write_hdr :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_528cdd574e14\filename_w_h_comp_data_to_int
+        stbi_write_bmp_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_bmp_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_bmp_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr\func_context_w_h_comp_data_to_int
+        stbi_write_hdr :: image\stb\mixed_const_char_ptr_int_int_int_const_float_ptr\filename_w_h_comp_data_to_int
         stbi_write_hdr_core :: C99SignatureData_base_stb\d_1bf5d0a8f896f0a4cba7
-        stbi_write_hdr_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_af34359f491e\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_hdr_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_ca414c03967d\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_hdr_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_float_d5cd6b2aae\func_context_w_h_comp_data_to_int
-        stbi_write_jpg :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_18d2804fbcec\filename_x_y_comp_data_quality_to_int
+        stbi_write_hdr_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_float_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_hdr_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_float_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_hdr_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_float_ptr\func_context_w_h_comp_data_to_int
+        stbi_write_jpg :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_int\filename_x_y_comp_data_quality_to_int
         stbi_write_jpg_core :: C99SignatureData_base_stb\d_8c8ff65432b9046ab18c
-        stbi_write_jpg_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_f74018016f8f\filename_x_y_comp_data_stride_in_bytes_quality_to_int
-        stbi_write_jpg_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_4c884f83f7b6\func_context_x_y_comp_data_stride_in_bytes_quality_to_int
-        stbi_write_jpg_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3_int\func_context_x_y_comp_data_quality_to_int
-        stbi_write_png :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_png_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_jpg_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t_int\filename_x_y_comp_data_stride_in_bytes_quality_to_int
+        stbi_write_jpg_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t_int\func_context_x_y_comp_data_stride_in_bytes_quality_to_int
+        stbi_write_jpg_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_int\func_context_x_y_comp_data_quality_to_int
+        stbi_write_png :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_png_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
         stbi_write_png_to_mem :: C99SignatureData_base_stb\d_a142fee33cab9ab38ec9
-        stbi_write_tga :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_200d197019a2\filename_w_h_comp_data_to_int
+        stbi_write_tga :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr\filename_w_h_comp_data_to_int
         stbi_write_tga_core :: C99SignatureData_base_stb\d_1bf5d0a8f896f0a4cba7
-        stbi_write_tga_strided :: image\stb\mixed_c_lmx_base_stb_char_const_a0f1b057b1_int_int_int_c_lmx_base_st_6b73e3d68105\filename_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_tga_strided_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_63824a21fefd\func_context_w_h_comp_data_stride_in_bytes_to_int
-        stbi_write_tga_to_func :: image\stb\mixed_ref_c_stbi_write_func_ref__int_int_int_c_lmx_base_stb_readonly_void_1b8e3c95f3\func_context_w_h_comp_data_to_int
+        stbi_write_tga_strided :: image\stb\mixed_const_char_ptr_int_int_int_const_void_ptr_ptrdiff_t\filename_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_tga_strided_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr_ptrdiff_t\func_context_w_h_comp_data_stride_in_bytes_to_int
+        stbi_write_tga_to_func :: image\stb\mixed_ref_stbi_write_func_ref__int_int_int_const_void_ptr\func_context_w_h_comp_data_to_int
         stbi_zlib_compress :: C99SignatureData_base_stb\d_c0a42723115ba93d189c
-        stbi_zlib_decode_buffer :: image\stb\mixed_ref_char_int_c_lmx_base_stb_readonly_char_46009721b1_int\obuffer_olen_ibuffer_ilen_to_int
-        stbi_zlib_decode_malloc :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_ref_int\buffer_len_outlen_to_ref_char
-        stbi_zlib_decode_malloc_guesssize :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_int_ref_int\buffer_len_initial_size_outlen_to_ref_char
-        stbi_zlib_decode_malloc_guesssize_headerflag :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_int_ref_int_int\buffer_len_initial_size_outlen_parse_header_to_ref_char
-        stbi_zlib_decode_noheader_buffer :: image\stb\mixed_ref_char_int_c_lmx_base_stb_readonly_char_46009721b1_int\obuffer_olen_ibuffer_ilen_to_int
-        stbi_zlib_decode_noheader_malloc :: image\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_ref_int\buffer_len_outlen_to_ref_char
+        stbi_zlib_decode_buffer :: image\stb\mixed_ref_char_int_const_char_ptr_int\obuffer_olen_ibuffer_ilen_to_int
+        stbi_zlib_decode_malloc :: image\stb\mixed_const_char_ptr_int_ref_int\buffer_len_outlen_to_ref_char
+        stbi_zlib_decode_malloc_guesssize :: image\stb\mixed_const_char_ptr_int_int_ref_int\buffer_len_initial_size_outlen_to_ref_char
+        stbi_zlib_decode_malloc_guesssize_headerflag :: image\stb\mixed_const_char_ptr_int_int_ref_int_int\buffer_len_initial_size_outlen_parse_header_to_ref_char
+        stbi_zlib_decode_noheader_buffer :: image\stb\mixed_ref_char_int_const_char_ptr_int\obuffer_olen_ibuffer_ilen_to_int
+        stbi_zlib_decode_noheader_malloc :: image\stb\mixed_const_char_ptr_int_ref_int\buffer_len_outlen_to_ref_char
         stbir__4K_alias_place :: C99SignatureData_base_stb\d_dd86fe199ee3f5479e7d
         stbir__4K_alias_skew_buffers :: C99SignatureData_base_stb\d_b8cc52b7626b52af9c30
         stbir__alloc_internal_mem_and_build_samplers :: C99SignatureData_base_stb\d_95b0b8c2fd0fe4cd1da4
@@ -3410,35 +3410,35 @@ C99Signatures_base_stb:
         stbir__vertical_gather_loop :: C99SignatureData_base_stb\d_bae9f006c62877f79391
         stbir__vertical_scatter_loop :: C99SignatureData_base_stb\d_bae9f006c62877f79391
         stbir__vertical_width_times_channels :: C99SignatureData_base_stb\d_8798d6ad3965a7da6076
-        stbir_build_samplers :: image\stb\ref_c_STBIR_RESIZE\resize_to_int
-        stbir_build_samplers_with_splits :: image\stb\mixed_ref_c_STBIR_RESIZE_int\resize_try_splits_to_int
-        stbir_free_samplers :: image\stb\ref_c_STBIR_RESIZE\resize_to_void
+        stbir_build_samplers :: image\stb\ref_STBIR_RESIZE\resize_to_int
+        stbir_build_samplers_with_splits :: image\stb\mixed_ref_STBIR_RESIZE_int\resize_try_splits_to_int
+        stbir_free_samplers :: image\stb\ref_STBIR_RESIZE\resize_to_void
         stbir_make16x2_ad5717f27fa4a112 :: C99SignatureData_base_stb\d_25b9e5b7dc2e79257eef
         stbir_make8x2_b6c997a4459050af :: C99SignatureData_base_stb\d_6712d156716542d9c3f2
         stbir_quick_resize_helper :: C99SignatureData_base_stb\d_3f8c68a4bee558451e99
-        stbir_resize :: image\stb\mixed_c_lmx_base_stb_readonly_void_1b8e3c95f3_int_int_c_stbir_int64_3d47e2396726\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_9e5071bfa200
-        stbir_resize_build_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213\out_info_resize_to_void
-        stbir_resize_extended :: image\stb\ref_c_STBIR_RESIZE\resize_to_int
-        stbir_resize_extended_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213\out_info_resize_to_void
-        stbir_resize_extended_split :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int\resize_split_start_split_count_to_int
-        stbir_resize_float_linear :: image\stb\mixed_c_lmx_base_stb_readonly_float_d5cd6b2aae_int_int_c_stbir_int64_7f2dd8d5bf40\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_ba06513a9862
-        stbir_resize_init :: image\stb\mixed_ref_c_STBIR_RESIZE_c_lmx_base_stb_readonly_void_1b8e3c95f3_int_be90c81debef\resize_input_pixels_input_w_input_h_input_stride_in_bytes_output_pix_c02d8486f298
-        stbir_resize_split_profile_info :: image\stb\mixed_ref_c_STBIR_PROFILE_INFO_c_lmx_base_stb_STBIR_RESIZE_const_28df96d213_int_int\out_info_resize_split_start_split_num_to_void
-        stbir_resize_uint8_linear :: image\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_int_c_stb_af70e1f6efd3\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_15644d3d84be
-        stbir_resize_uint8_srgb :: image\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_int_c_stb_af70e1f6efd3\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_15644d3d84be
-        stbir_set_buffer_ptrs :: image\stb\mixed_ref_c_STBIR_RESIZE_c_lmx_base_stb_readonly_void_1b8e3c95f3_c_s_d5a806b2c1cb\resize_input_pixels_input_stride_in_bytes_output_pixels_output_stride_in_bytes_to_void
-        stbir_set_datatypes :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_datatype_c_stbir_datatype\resize_input_type_output_type_to_void
-        stbir_set_edgemodes :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_edge_c_stbir_edge\resize_horizontal_edge_vertical_edge_to_int
-        stbir_set_filter_callbacks :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir__kernel_callback_ref_c_stbir__s_167c3b19e36b\resize_horizontal_filter_horizontal_support_vertical_filter_vertical_support_to_int
-        stbir_set_filter_callbacks_new :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir__kernel_callback_new_ref_c_stbi_6266d36ba499\resize_horizontal_filter_horizontal_support_horizontal_radius_vertic_6d64ef3fd973
-        stbir_set_filters :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_filter_c_stbir_filter\resize_horizontal_filter_vertical_filter_to_int
-        stbir_set_input_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_real_c_stbir_real_c_stbir_real_c_stbir_real\resize_s0_t0_s1_t1_to_int
-        stbir_set_non_pm_alpha_speed_over_quality :: image\stb\mixed_ref_c_STBIR_RESIZE_int\resize_non_pma_alpha_speed_over_quality_to_int
-        stbir_set_output_pixel_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
-        stbir_set_pixel_callbacks :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_c_stbir_input_callback_ref_c_stbir_output_callback\resize_input_cb_output_cb_to_void
-        stbir_set_pixel_layouts :: image\stb\mixed_ref_c_STBIR_RESIZE_c_stbir_pixel_layout_c_stbir_pixel_layout\resize_input_pixel_layout_output_pixel_layout_to_int
-        stbir_set_pixel_subrect :: image\stb\mixed_ref_c_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
-        stbir_set_user_data :: image\stb\mixed_ref_c_STBIR_RESIZE_ref_\resize_user_data_to_void
+        stbir_resize :: image\stb\mixed_const_void_ptr_int_int_stbir_int64_ref__int_int_stbir_int64_st_cc403e114ad4\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_9e5071bfa200
+        stbir_resize_build_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const\out_info_resize_to_void
+        stbir_resize_extended :: image\stb\ref_STBIR_RESIZE\resize_to_int
+        stbir_resize_extended_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const\out_info_resize_to_void
+        stbir_resize_extended_split :: image\stb\mixed_ref_STBIR_RESIZE_int_int\resize_split_start_split_count_to_int
+        stbir_resize_float_linear :: image\stb\mixed_const_float_ptr_int_int_stbir_int64_ref_float_int_int_stbir_in_cd4714a29ce8\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_ba06513a9862
+        stbir_resize_init :: image\stb\mixed_ref_STBIR_RESIZE_const_void_ptr_int_int_stbir_int64_ref__int_i_89e268b364a8\resize_input_pixels_input_w_input_h_input_stride_in_bytes_output_pix_c02d8486f298
+        stbir_resize_split_profile_info :: image\stb\mixed_ref_STBIR_PROFILE_INFO_ref_STBIR_RESIZE_const_int_int\out_info_resize_split_start_split_num_to_void
+        stbir_resize_uint8_linear :: image\stb\mixed_const_uchar_ptr_int_int_stbir_int64_ref_uchar_int_int_stbir_in_4252633b2090\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_79bf088bdac6
+        stbir_resize_uint8_srgb :: image\stb\mixed_const_uchar_ptr_int_int_stbir_int64_ref_uchar_int_int_stbir_in_4252633b2090\input_pixels_input_w_input_h_input_stride_in_bytes_output_pixels_out_79bf088bdac6
+        stbir_set_buffer_ptrs :: image\stb\mixed_ref_STBIR_RESIZE_const_void_ptr_stbir_int64_ref__stbir_int64\resize_input_pixels_input_stride_in_bytes_output_pixels_output_stride_in_bytes_to_void
+        stbir_set_datatypes :: image\stb\mixed_ref_STBIR_RESIZE_stbir_datatype_stbir_datatype\resize_input_type_output_type_to_void
+        stbir_set_edgemodes :: image\stb\mixed_ref_STBIR_RESIZE_stbir_edge_stbir_edge\resize_horizontal_edge_vertical_edge_to_int
+        stbir_set_filter_callbacks :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir__kernel_callback_ref_stbir__support_b75683db38a0\resize_horizontal_filter_horizontal_support_vertical_filter_vertical_support_to_int
+        stbir_set_filter_callbacks_new :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir__kernel_callback_new_ref_stbir__sup_a29a67aa12a1\resize_horizontal_filter_horizontal_support_horizontal_radius_vertic_6d64ef3fd973
+        stbir_set_filters :: image\stb\mixed_ref_STBIR_RESIZE_stbir_filter_stbir_filter\resize_horizontal_filter_vertical_filter_to_int
+        stbir_set_input_subrect :: image\stb\mixed_ref_STBIR_RESIZE_stbir_real_stbir_real_stbir_real_stbir_real\resize_s0_t0_s1_t1_to_int
+        stbir_set_non_pm_alpha_speed_over_quality :: image\stb\mixed_ref_STBIR_RESIZE_int\resize_non_pma_alpha_speed_over_quality_to_int
+        stbir_set_output_pixel_subrect :: image\stb\mixed_ref_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
+        stbir_set_pixel_callbacks :: image\stb\mixed_ref_STBIR_RESIZE_ref_stbir_input_callback_ref_stbir_output_callback\resize_input_cb_output_cb_to_void
+        stbir_set_pixel_layouts :: image\stb\mixed_ref_STBIR_RESIZE_stbir_pixel_layout_stbir_pixel_layout\resize_input_pixel_layout_output_pixel_layout_to_int
+        stbir_set_pixel_subrect :: image\stb\mixed_ref_STBIR_RESIZE_int_int_int_int\resize_subx_suby_subw_subh_to_int
+        stbir_set_user_data :: image\stb\mixed_ref_STBIR_RESIZE_ref_\resize_user_data_to_void
         stbir_simd_memcpy :: C99SignatureData_base_stb\d_5f53be74cbb2e0ea3c2b
         stbiw__addsizes_valid :: C99SignatureData_base_stb\d_32873de35c7d13c9685d
         stbiw__crc32 :: C99SignatureData_base_stb\d_64c92e37f0ac10d63f4c
@@ -3470,24 +3470,24 @@ C99Signatures_base_stb:
         stbiw__zlib_bitrev :: C99SignatureData_base_stb\d_0673dce05a3df83bc0da
         stbiw__zlib_countm :: C99SignatureData_base_stb\d_f9b9ef58ec257a29375f
         stbiw__zlib_flushf :: C99SignatureData_base_stb\d_306af7919c3a7ec2ab79
-        stbiw_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_c_lmx_base_stb_readonly_wchar_t_fa1c515c6b\buffer_bufferlen_input_to_int
+        stbiw_convert_wchar_to_utf8 :: image\stb\mixed_ref_char_size_t_const_wchar_t_ptr\buffer_bufferlen_input_to_int
         stblkck_internal_print :: C99SignatureData_base_stb\d_f8b763653e3857a711e3
         stbrp__skyline_find_best_pos :: C99SignatureData_base_stb\d_399195ae190f910d270e
         stbrp__skyline_find_min_y :: C99SignatureData_base_stb\d_20be314ad7b53e3a31a9
         stbrp__skyline_pack_rectangle :: C99SignatureData_base_stb\d_73ad59ac04bb77b1e17c
-        stbrp_init_target :: image\stb\mixed_ref_c_stbrp_context_int_int_ref_c_stbrp_node_int\context_width_height_nodes_num_nodes_to_void
-        stbrp_pack_rects :: image\stb\mixed_ref_c_stbrp_context_ref_c_stbrp_rect_int\context_rects_num_rects_to_int
-        stbrp_setup_allow_out_of_mem :: image\stb\mixed_ref_c_stbrp_context_int\context_allow_out_of_mem_to_void
-        stbrp_setup_heuristic :: image\stb\mixed_ref_c_stbrp_context_int\context_heuristic_to_void
+        stbrp_init_target :: image\stb\mixed_ref_stbrp_context_int_int_ref_stbrp_node_int\context_width_height_nodes_num_nodes_to_void
+        stbrp_pack_rects :: image\stb\mixed_ref_stbrp_context_ref_stbrp_rect_int\context_rects_num_rects_to_int
+        stbrp_setup_allow_out_of_mem :: image\stb\mixed_ref_stbrp_context_int\context_allow_out_of_mem_to_void
+        stbrp_setup_heuristic :: image\stb\mixed_ref_stbrp_context_int\context_heuristic_to_void
         stbsp__clamp_callback :: C99SignatureData_base_stb\d_a6dc36e548fc6350a9d5
         stbsp__count_clamp_callback :: C99SignatureData_base_stb\d_a6dc36e548fc6350a9d5
         stbsp__lead_sign :: C99SignatureData_base_stb\d_9a8ebc18b7c5eda76639
         stbsp__raise_to_power10 :: C99SignatureData_base_stb\d_d8ceb29fa25b3b33dabf
         stbsp__strlen_limited :: C99SignatureData_base_stb\d_26c064793b510845db0d
         stbsp_set_separators :: text\stb\char\comma_period_to_void
-        stbsp_vsnprintf :: text\stb\mixed_ref_char_int_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\buf_count_fmt_va_to_int
-        stbsp_vsprintf :: text\stb\mixed_ref_char_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\buf_fmt_va_to_int
-        stbsp_vsprintfcb :: text\stb\mixed_ref_c_STBSP_SPRINTFCB_ref__ref_char_c_lmx_base_stb_char_const_a0f1b057b1_c_va_list\callback_user_buf_fmt_va_to_int
+        stbsp_vsnprintf :: text\stb\mixed_ref_char_int_const_char_ptr_va_list\buf_count_fmt_va_to_int
+        stbsp_vsprintf :: text\stb\mixed_ref_char_const_char_ptr_va_list\buf_fmt_va_to_int
+        stbsp_vsprintfcb :: text\stb\mixed_ref_STBSP_SPRINTFCB_ref__ref_char_const_char_ptr_va_list\callback_user_buf_fmt_va_to_int
         stbte__activate :: C99SignatureData_base_stb\d_ebb946f08ce87aa24c64
         stbte__activate_map :: C99SignatureData_base_stb\d_fb64fee0f88032450630
         stbte__alert :: C99SignatureData_base_stb\d_c884d152651d1be26cd7
@@ -3578,101 +3578,101 @@ C99Signatures_base_stb:
         stbte__undo_record_prop_float :: C99SignatureData_base_stb\d_414147ed4a252598ff2c
         stbte__write_redo :: C99SignatureData_base_stb\d_a8b2990d40dc8bcb08af
         stbte__write_undo :: C99SignatureData_base_stb\d_a8b2990d40dc8bcb08af
-        stbte_action :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_enum_stbte_action_dc1e748446\tm_act_to_void
-        stbte_clear_map :: image\stb\ref_c_stbte_tilemap\tm_to_void
-        stbte_create_map :: image\stb\int\map_x_map_y_map_layers_spacing_x_spacing_y_max_tiles_to_ref_c_stbte_tilemap
-        stbte_define_tile :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_unsigned_short_a87f2775c6_u_a24e826ba206\tm_id_layermask_category_to_void
-        stbte_draw :: image\stb\ref_c_stbte_tilemap\tm_to_void
-        stbte_get_dimensions :: image\stb\mixed_ref_c_stbte_tilemap_ref_int_ref_int\tm_max_x_max_y_to_void
-        stbte_get_link :: image\stb\mixed_ref_c_stbte_tilemap_int_int_ref_int_ref_int\tm_x_y_destx_desty_to_void
-        stbte_get_properties :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_x_y_to_ref_float
-        stbte_get_tile :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_x_y_to_ref_c_short
-        stbte_mouse_button :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int_int_int\tm_x_y_right_down_shifted_scrollkey_to_void
-        stbte_mouse_move :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_x_y_shifted_scrollkey_to_void
-        stbte_mouse_sdl :: image\stb\mixed_ref_c_stbte_tilemap_c_lmx_base_stb_readonly_void_1b8e3c95f3_float_float_int_int\tm_sdl_event_xscale_yscale_xoffset_yoffset_to_void
-        stbte_mouse_wheel :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int\tm_x_y_vscroll_to_void
-        stbte_set_background_tile :: image\stb\mixed_ref_c_stbte_tilemap_c_short\tm_id_to_void
-        stbte_set_dimensions :: image\stb\mixed_ref_c_stbte_tilemap_int_int\tm_max_x_max_y_to_void
+        stbte_action :: image\stb\mixed_ref_stbte_tilemap_enum_stbte_action\tm_act_to_void
+        stbte_clear_map :: image\stb\ref_stbte_tilemap\tm_to_void
+        stbte_create_map :: image\stb\int\map_x_map_y_map_layers_spacing_x_spacing_y_max_tiles_to_ref_stbte_tilemap
+        stbte_define_tile :: image\stb\mixed_ref_stbte_tilemap_ushort_uint_const_char_ptr\tm_id_layermask_category_to_void
+        stbte_draw :: image\stb\ref_stbte_tilemap\tm_to_void
+        stbte_get_dimensions :: image\stb\mixed_ref_stbte_tilemap_ref_int_ref_int\tm_max_x_max_y_to_void
+        stbte_get_link :: image\stb\mixed_ref_stbte_tilemap_int_int_ref_int_ref_int\tm_x_y_destx_desty_to_void
+        stbte_get_properties :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_x_y_to_ref_float
+        stbte_get_tile :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_x_y_to_ref_short
+        stbte_mouse_button :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int_int_int\tm_x_y_right_down_shifted_scrollkey_to_void
+        stbte_mouse_move :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_x_y_shifted_scrollkey_to_void
+        stbte_mouse_sdl :: image\stb\mixed_ref_stbte_tilemap_const_void_ptr_float_float_int_int\tm_sdl_event_xscale_yscale_xoffset_yoffset_to_void
+        stbte_mouse_wheel :: image\stb\mixed_ref_stbte_tilemap_int_int_int\tm_x_y_vscroll_to_void
+        stbte_set_background_tile :: image\stb\mixed_ref_stbte_tilemap_short\tm_id_to_void
+        stbte_set_dimensions :: image\stb\mixed_ref_stbte_tilemap_int_int\tm_max_x_max_y_to_void
         stbte_set_display :: image\stb\int\x0_y0_x1_y1_to_void
-        stbte_set_layername :: image\stb\mixed_ref_c_stbte_tilemap_int_c_lmx_base_stb_readonly_char_46009721b1\tm_layer_layername_to_void
-        stbte_set_link :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_x_y_destx_desty_to_void
-        stbte_set_property :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_float\tm_x_y_n_val_to_void
+        stbte_set_layername :: image\stb\mixed_ref_stbte_tilemap_int_const_char_ptr\tm_layer_layername_to_void
+        stbte_set_link :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_x_y_destx_desty_to_void
+        stbte_set_property :: image\stb\mixed_ref_stbte_tilemap_int_int_int_float\tm_x_y_n_val_to_void
         stbte_set_sidewidths :: image\stb\int\left_right_to_void
-        stbte_set_spacing :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_int\tm_spacing_x_spacing_y_palette_spacing_x_palette_spacing_y_to_void
-        stbte_set_tile :: image\stb\mixed_ref_c_stbte_tilemap_int_int_int_c_lmx_base_stb_signed_short_1caa53896c\tm_x_y_layer_tile_to_void
-        stbte_tick :: image\stb\mixed_ref_c_stbte_tilemap_float\tm_time_in_seconds_since_last_frame_to_void
-        stbtt_BakeFontBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_float_c_l_770410e879e0\data_offset_pixel_height_pixels_pw_ph_first_char_num_chars_chardata_to_int
+        stbte_set_spacing :: image\stb\mixed_ref_stbte_tilemap_int_int_int_int\tm_spacing_x_spacing_y_palette_spacing_x_palette_spacing_y_to_void
+        stbte_set_tile :: image\stb\mixed_ref_stbte_tilemap_int_int_int_short\tm_x_y_layer_tile_to_void
+        stbte_tick :: image\stb\mixed_ref_stbte_tilemap_float\tm_time_in_seconds_since_last_frame_to_void
+        stbtt_BakeFontBitmap :: text\font\stb\mixed_const_uchar_ptr_int_float_ref_uchar_int_int_int_int_ref_stbtt_bakedchar\data_offset_pixel_height_pixels_pw_ph_first_char_num_chars_chardata_to_int
         stbtt_BakeFontBitmap_internal :: C99SignatureData_base_stb\d_f9782c46888d5dc9e669
-        stbtt_CompareUTF8toUTF16_bigendian :: text\font\stb\mixed_c_lmx_base_stb_readonly_char_46009721b1_int_c_lmx_base_stb_rea_16a0aaeef2d8\s1_len1_s2_len2_to_int
+        stbtt_CompareUTF8toUTF16_bigendian :: text\font\stb\mixed_const_char_ptr_int_const_char_ptr_int\s1_len1_s2_len2_to_int
         stbtt_CompareUTF8toUTF16_bigendian_internal :: C99SignatureData_base_stb\d_9da1b4d228b2673dc29c
-        stbtt_FindGlyphIndex :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_unicode_codepoint_to_int
-        stbtt_FindMatchingFont :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_c_lmx_base_st_1982b9f62c17\fontdata_name_flags_to_int
+        stbtt_FindGlyphIndex :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_unicode_codepoint_to_int
+        stbtt_FindMatchingFont :: text\font\stb\mixed_const_uchar_ptr_const_char_ptr_int\fontdata_name_flags_to_int
         stbtt_FindMatchingFont_internal :: C99SignatureData_base_stb\d_eda12a8eb715883a48d5
-        stbtt_FindSVGDoc :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_gl_to_c_lmx_base_stb_unsigned_char_eea874d57c
+        stbtt_FindSVGDoc :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_gl_to_ref_uchar
         stbtt_FlattenCurves :: C99SignatureData_base_stb\d_c0d90a05fae29132cff2
-        stbtt_FreeBitmap :: text\font\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_ref_\bitmap_userdata_to_void
-        stbtt_FreeSDF :: text\font\stb\mixed_c_lmx_base_stb_unsigned_char_c72e7168e1_ref_\bitmap_userdata_to_void
-        stbtt_FreeShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_c_stbtt_vertex\info_vertices_to_void
-        stbtt_GetBakedQuad :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236_int_int_int_6e2a5e5084c7\chardata_pw_ph_char_index_xpos_ypos_q_opengl_fillrule_to_void
-        stbtt_GetCodepointBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_5ee9d8611d04\info_scale_x_scale_y_codepoint_width_height_xoff_yoff_to_c_lmx_base_0c5f1a4a9d28
-        stbtt_GetCodepointBitmapBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_512f0cb5ae43\font_codepoint_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetCodepointBitmapBoxSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_6bb14546ffa7\font_codepoint_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetCodepointBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_00dd8e803eee\info_scale_x_scale_y_shift_x_shift_y_codepoint_width_height_xoff_yof_ddabc7514003
-        stbtt_GetCodepointBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_23e1bb2ce4e0\info_codepoint_x0_y0_x1_y1_to_int
-        stbtt_GetCodepointHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_codepoint_advanceWidth_leftSideBearing_to_void
-        stbtt_GetCodepointKernAdvance :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_int\info_ch1_ch2_to_int
-        stbtt_GetCodepointSDF :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_int_in_a8eec44a6518\info_scale_codepoint_padding_onedge_value_pixel_dist_scale_width_hei_32bce7a6bc4b
-        stbtt_GetCodepointSVG :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_c_lmx_ba_72c03372a4f9\info_unicode_codepoint_svg_to_int
-        stbtt_GetCodepointShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_ref_c_stbtt_vertex\info_unicode_codepoint_vertices_to_int
+        stbtt_FreeBitmap :: text\font\stb\mixed_ref_uchar_ref_\bitmap_userdata_to_void
+        stbtt_FreeSDF :: text\font\stb\mixed_ref_uchar_ref_\bitmap_userdata_to_void
+        stbtt_FreeShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_stbtt_vertex\info_vertices_to_void
+        stbtt_GetBakedQuad :: text\font\stb\mixed_ref_const_stbtt_bakedchar_int_int_int_ref_float_ref_float_ref_36d1278203c1\chardata_pw_ph_char_index_xpos_ypos_q_opengl_fillrule_to_void
+        stbtt_GetCodepointBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_int_ref_int_ref_int_ref_int_ref_int\info_scale_x_scale_y_codepoint_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetCodepointBitmapBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_ref_int_ref_int_ref_int_ref_int\font_codepoint_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetCodepointBitmapBoxSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_float_float_ref_int_r_b411a5de2148\font_codepoint_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetCodepointBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_float_float_int_ref_int_r_f4f1c050127c\info_scale_x_scale_y_shift_x_shift_y_codepoint_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetCodepointBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int_ref_int_ref_int\info_codepoint_x0_y0_x1_y1_to_int
+        stbtt_GetCodepointHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_codepoint_advanceWidth_leftSideBearing_to_void
+        stbtt_GetCodepointKernAdvance :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_int\info_ch1_ch2_to_int
+        stbtt_GetCodepointSDF :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_int_int_uchar_float_ref_int_ref_int_ref_int_ref_int\info_scale_codepoint_padding_onedge_value_pixel_dist_scale_width_hei_3dd4e4f75caf
+        stbtt_GetCodepointSVG :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_const_char_ptr_ptr\info_unicode_codepoint_svg_to_int
+        stbtt_GetCodepointShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_ref_stbtt_vertex\info_unicode_codepoint_vertices_to_int
         stbtt_GetCodepointVMetrics :: C99SignatureData_base_stb\d_dc5f90f8dc3b1953b98d
-        stbtt_GetFontBoundingBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int_ref_int\info_x0_y0_x1_y1_to_void
-        stbtt_GetFontHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_vertTypoAscender_vertTypoDescender_vertTypoLineGap_to_void
-        stbtt_GetFontNameDefault :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_char_size_t\font_output_buffer_output_buffer_len_to_int
-        stbtt_GetFontNameString :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_int_int_int_int\font_length_platformID_encodingID_languageID_nameID_to_c_lmx_base_st_f712ee761263
-        stbtt_GetFontOffsetForIndex :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int\data_index_to_int
+        stbtt_GetFontBoundingBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int_ref_int\info_x0_y0_x1_y1_to_void
+        stbtt_GetFontHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_vertTypoAscender_vertTypoDescender_vertTypoLineGap_to_void
+        stbtt_GetFontNameDefault :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_char_size_t\font_output_buffer_output_buffer_len_to_int
+        stbtt_GetFontNameString :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_int_int_int_int\font_length_platformID_encodingID_languageID_nameID_to_const_char_ptr
+        stbtt_GetFontOffsetForIndex :: text\font\stb\mixed_const_uchar_ptr_int\data_index_to_int
         stbtt_GetFontOffsetForIndex_internal :: C99SignatureData_base_stb\d_eed6118ea2cf19a6e718
-        stbtt_GetFontUnderlineMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int\info_position_thickness_to_int
-        stbtt_GetFontVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_ascent_descent_lineGap_to_void
-        stbtt_GetFontVMetricsOS2 :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_int_ref_int_ref_int\info_typoAscent_typoDescent_typoLineGap_to_int
-        stbtt_GetGlyphBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_5ee9d8611d04\info_scale_x_scale_y_glyph_width_height_xoff_yoff_to_c_lmx_base_stb_c28ffb7e6765
-        stbtt_GetGlyphBitmapBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_512f0cb5ae43\font_glyph_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetGlyphBitmapBoxSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_float_fl_6bb14546ffa7\font_glyph_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
-        stbtt_GetGlyphBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_float_00dd8e803eee\info_scale_x_scale_y_shift_x_shift_y_glyph_width_height_xoff_yoff_to_657954772f6c
-        stbtt_GetGlyphBox :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_23e1bb2ce4e0\info_glyph_index_x0_y0_x1_y1_to_int
-        stbtt_GetGlyphHMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_glyph_index_advanceWidth_leftSideBearing_to_void
-        stbtt_GetGlyphKernAdvance :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_int\info_glyph1_glyph2_to_int
-        stbtt_GetGlyphSDF :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float_int_in_a8eec44a6518\info_scale_glyph_padding_onedge_value_pixel_dist_scale_width_height_84577908ae3e
-        stbtt_GetGlyphSVG :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_c_lmx_ba_72c03372a4f9\info_gl_svg_to_int
-        stbtt_GetGlyphShape :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_ref_c_stbtt_vertex\info_glyph_index_vertices_to_int
-        stbtt_GetGlyphVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int_ref_int_ref_int\info_glyph_index_advanceHeight_topSideBearing_to_void
-        stbtt_GetKerningTable :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_ref_c_stbtt_kerningentry_int\info_table_table_length_to_int
-        stbtt_GetKerningTableLength :: text\font\stb\c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0\info_to_int
-        stbtt_GetNumberOfFonts :: text\font\stb\c_lmx_base_stb_readonly_unsigned_char_d9484717b7\data_to_int
+        stbtt_GetFontUnderlineMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int\info_position_thickness_to_int
+        stbtt_GetFontVMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_ascent_descent_lineGap_to_void
+        stbtt_GetFontVMetricsOS2 :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_int_ref_int_ref_int\info_typoAscent_typoDescent_typoLineGap_to_int
+        stbtt_GetGlyphBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_int_ref_int_ref_int_ref_int_ref_int\info_scale_x_scale_y_glyph_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetGlyphBitmapBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_ref_int_ref_int_ref_int_ref_int\font_glyph_scale_x_scale_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetGlyphBitmapBoxSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_float_float_float_float_ref_int_r_b411a5de2148\font_glyph_scale_x_scale_y_shift_x_shift_y_ix0_iy0_ix1_iy1_to_void
+        stbtt_GetGlyphBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_float_float_float_int_ref_int_r_f4f1c050127c\info_scale_x_scale_y_shift_x_shift_y_glyph_width_height_xoff_yoff_to_ref_uchar
+        stbtt_GetGlyphBox :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int_ref_int_ref_int\info_glyph_index_x0_y0_x1_y1_to_int
+        stbtt_GetGlyphHMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_glyph_index_advanceWidth_leftSideBearing_to_void
+        stbtt_GetGlyphKernAdvance :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_int\info_glyph1_glyph2_to_int
+        stbtt_GetGlyphSDF :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float_int_int_uchar_float_ref_int_ref_int_ref_int_ref_int\info_scale_glyph_padding_onedge_value_pixel_dist_scale_width_height_ff4ea36627cc
+        stbtt_GetGlyphSVG :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_const_char_ptr_ptr\info_gl_svg_to_int
+        stbtt_GetGlyphShape :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_ref_stbtt_vertex\info_glyph_index_vertices_to_int
+        stbtt_GetGlyphVMetrics :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int_ref_int_ref_int\info_glyph_index_advanceHeight_topSideBearing_to_void
+        stbtt_GetKerningTable :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_stbtt_kerningentry_int\info_table_table_length_to_int
+        stbtt_GetKerningTableLength :: text\font\stb\ref_const_stbtt_fontinfo\info_to_int
+        stbtt_GetNumberOfFonts :: text\font\stb\const_uchar_ptr\data_to_int
         stbtt_GetNumberOfFonts_internal :: C99SignatureData_base_stb\d_e038f4bc0ba71d6fa131
-        stbtt_GetPackedQuad :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_packedchar_f885680d42_int_int_in_76aa2f64228c\chardata_pw_ph_char_index_xpos_ypos_q_align_to_integer_to_void
-        stbtt_GetScaledFontVMetrics :: text\font\stb\mixed_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int_float_ref_6ca4f8972c77\fontdata_index_size_ascent_descent_lineGap_to_void
-        stbtt_InitFont :: text\font\stb\mixed_ref_c_stbtt_fontinfo_c_lmx_base_stb_readonly_unsigned_char_d9484717b7_int\info_data_offset_to_int
+        stbtt_GetPackedQuad :: text\font\stb\mixed_ref_const_stbtt_packedchar_int_int_int_ref_float_ref_float_ref_f039fd24da68\chardata_pw_ph_char_index_xpos_ypos_q_align_to_integer_to_void
+        stbtt_GetScaledFontVMetrics :: text\font\stb\mixed_const_uchar_ptr_int_float_ref_float_ref_float_ref_float\fontdata_index_size_ascent_descent_lineGap_to_void
+        stbtt_InitFont :: text\font\stb\mixed_ref_stbtt_fontinfo_const_uchar_ptr_int\info_data_offset_to_int
         stbtt_InitFont_internal :: C99SignatureData_base_stb\d_c084df99177f86863a76
-        stbtt_IsGlyphEmpty :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_int\info_glyph_index_to_int
-        stbtt_MakeCodepointBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_745d42df488f\info_output_out_w_out_h_out_stride_scale_x_scale_y_codepoint_to_void
-        stbtt_MakeCodepointBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_04277910b08b\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_codepoint_to_void
-        stbtt_MakeCodepointBitmapSubpixelPrefilter :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_d88e55a8b214\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_9fb28bd9f729
-        stbtt_MakeGlyphBitmap :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_745d42df488f\info_output_out_w_out_h_out_stride_scale_x_scale_y_glyph_to_void
-        stbtt_MakeGlyphBitmapSubpixel :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_04277910b08b\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_glyph_to_void
-        stbtt_MakeGlyphBitmapSubpixelPrefilter :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_c_lmx_base_s_d88e55a8b214\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_063cb0c584ed
-        stbtt_PackBegin :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_unsigned_char_c72e7168_137c348c79db\spc_pixels_width_height_stride_in_bytes_padding_alloc_context_to_int
-        stbtt_PackEnd :: text\font\stb\ref_c_stbtt_pack_context\spc_to_void
-        stbtt_PackFontRange :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_unsigned_char_99db44426d30\spc_fontdata_font_index_font_size_first_unicode_char_in_range_num_ch_fe7b17c6d939
-        stbtt_PackFontRanges :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_unsigned_char_4d29977f410b\spc_fontdata_font_index_ranges_num_ranges_to_int
-        stbtt_PackFontRangesGatherRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_stbtt_fontinf_cb14b3637bd3\spc_info_ranges_num_ranges_rects_to_int
-        stbtt_PackFontRangesPackRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_ref_c_stbrp_rect_int\spc_rects_num_rects_to_void
-        stbtt_PackFontRangesRenderIntoRects :: text\font\stb\mixed_ref_c_stbtt_pack_context_c_lmx_base_stb_readonly_stbtt_fontinf_cb14b3637bd3\spc_info_ranges_num_ranges_rects_to_int
-        stbtt_PackSetOversampling :: text\font\stb\mixed_ref_c_stbtt_pack_context_unsigned_unsigned\spc_h_oversample_v_oversample_to_void
-        stbtt_PackSetSkipMissingCodepoints :: text\font\stb\mixed_ref_c_stbtt_pack_context_int\spc_skip_to_void
-        stbtt_Rasterize :: text\font\stb\mixed_ref_c_stbtt__bitmap_float_ref_c_stbtt_vertex_int_float_float_f_4696103a6ef7\result_flatness_in_pixels_vertices_num_verts_scale_x_scale_y_shift_x_faeb6cfd5616
-        stbtt_ScaleForMappingEmToPixels :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
-        stbtt_ScaleForPixelHeight :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
-        stbtt_ScaleForPixelWidth :: text\font\stb\mixed_c_lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0_float\info_pixels_to_float
+        stbtt_IsGlyphEmpty :: text\font\stb\mixed_ref_const_stbtt_fontinfo_int\info_glyph_index_to_int
+        stbtt_MakeCodepointBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_codepoint_to_void
+        stbtt_MakeCodepointBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_codepoint_to_void
+        stbtt_MakeCodepointBitmapSubpixelPrefilter :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_flo_8d56ebf2c915\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_9fb28bd9f729
+        stbtt_MakeGlyphBitmap :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_glyph_to_void
+        stbtt_MakeGlyphBitmapSubpixel :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_float_float_int\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_glyph_to_void
+        stbtt_MakeGlyphBitmapSubpixelPrefilter :: text\font\stb\mixed_ref_const_stbtt_fontinfo_ref_uchar_int_int_int_float_float_flo_8d56ebf2c915\info_output_out_w_out_h_out_stride_scale_x_scale_y_shift_x_shift_y_o_063cb0c584ed
+        stbtt_PackBegin :: text\font\stb\mixed_ref_stbtt_pack_context_ref_uchar_int_int_int_int_ref_\spc_pixels_width_height_stride_in_bytes_padding_alloc_context_to_int
+        stbtt_PackEnd :: text\font\stb\ref_stbtt_pack_context\spc_to_void
+        stbtt_PackFontRange :: text\font\stb\mixed_ref_stbtt_pack_context_const_uchar_ptr_int_float_int_int_ref_stbtt_packedchar\spc_fontdata_font_index_font_size_first_unicode_char_in_range_num_ch_fe7b17c6d939
+        stbtt_PackFontRanges :: text\font\stb\mixed_ref_stbtt_pack_context_const_uchar_ptr_int_ref_stbtt_pack_range_int\spc_fontdata_font_index_ranges_num_ranges_to_int
+        stbtt_PackFontRangesGatherRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_const_stbtt_fontinfo_ref_stbtt_pack_91e817327d5e\spc_info_ranges_num_ranges_rects_to_int
+        stbtt_PackFontRangesPackRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_stbrp_rect_int\spc_rects_num_rects_to_void
+        stbtt_PackFontRangesRenderIntoRects :: text\font\stb\mixed_ref_stbtt_pack_context_ref_const_stbtt_fontinfo_ref_stbtt_pack_91e817327d5e\spc_info_ranges_num_ranges_rects_to_int
+        stbtt_PackSetOversampling :: text\font\stb\mixed_ref_stbtt_pack_context_uint_uint\spc_h_oversample_v_oversample_to_void
+        stbtt_PackSetSkipMissingCodepoints :: text\font\stb\mixed_ref_stbtt_pack_context_int\spc_skip_to_void
+        stbtt_Rasterize :: text\font\stb\mixed_ref_stbtt__bitmap_float_ref_stbtt_vertex_int_float_float_float_eef03d3d3819\result_flatness_in_pixels_vertices_num_verts_scale_x_scale_y_shift_x_faeb6cfd5616
+        stbtt_ScaleForMappingEmToPixels :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
+        stbtt_ScaleForPixelHeight :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
+        stbtt_ScaleForPixelWidth :: text\font\stb\mixed_ref_const_stbtt_fontinfo_float\info_pixels_to_float
         stbtt__CompareUTF8toUTF16_bigendian_prefix :: C99SignatureData_base_stb\d_9da1b4d228b2673dc29c
         stbtt__ConvertUTF16BEtoUTF8 :: C99SignatureData_base_stb\d_695624088c87c70096f7
         stbtt__GetCoverageIndex :: C99SignatureData_base_stb\d_c27309f83f030a927a51
@@ -3740,31 +3740,31 @@ C99Signatures_base_stb:
         stbvox_bring_up_to_date :: C99SignatureData_base_stb\d_ebfceadacd478ed98b14
         stbvox_build_default_palette :: C99SignatureData_base_stb\d_bb5bb1b3a77487eecdeb
         stbvox_compute_mesh_face_value :: C99SignatureData_base_stb\d_cc566e63b3c334bc4dac
-        stbvox_get_bounds :: image\stb\mixed_ref_c_stbvox_mesh_maker_c_lmx_base_stb_float_2_3_d8b52270d5\mm_bounds_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_get_buffer_count :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_buffer_size_per_quad :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_slot_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_fragment_shader :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_get_fragment_shader_alpha_only :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_get_input_description :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_stbvox_input_description_85ee06825e
-        stbvox_get_quad_count :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_mesh_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
+        stbvox_get_bounds :: image\stb\mixed_ref_stbvox_mesh_maker_float_array_2_by_3_parameter\mm_bounds_to_STBVXDEC_void
+        stbvox_get_buffer_count :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_int
+        stbvox_get_buffer_size_per_quad :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_slot_to_STBVXDEC_int
+        stbvox_get_fragment_shader :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_get_fragment_shader_alpha_only :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_get_input_description :: image\stb\ref_stbvox_mesh_maker\mm_to_ref_STBVXDEC_stbvox_input_description
+        stbvox_get_quad_count :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_mesh_to_STBVXDEC_int
         stbvox_get_quad_vertex_pointer :: C99SignatureData_base_stb\d_445af5dc10b11081c2c1
-        stbvox_get_transform :: image\stb\mixed_ref_c_stbvox_mesh_maker_c_lmx_base_stb_float_3_3_ea399588b6\mm_transform_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_get_uniform_info :: image\stb\mixed_ref_c_stbvox_uniform_info_int\info_uniform_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
-        stbvox_get_vertex_shader :: image\stb\none\empty_to_c_lmx_base_stb_STBVXDEC_char_2676af0b3b
-        stbvox_init_mesh_maker :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
+        stbvox_get_transform :: image\stb\mixed_ref_stbvox_mesh_maker_float_array_3_by_3_parameter\mm_transform_to_STBVXDEC_void
+        stbvox_get_uniform_info :: image\stb\mixed_ref_stbvox_uniform_info_int\info_uniform_to_STBVXDEC_int
+        stbvox_get_vertex_shader :: image\stb\none\empty_to_ref_STBVXDEC_char
+        stbvox_init_mesh_maker :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_void
         stbvox_make_03_split_mesh_for_face :: C99SignatureData_base_stb\d_644adf654d33795f7bc7
         stbvox_make_12_split_mesh_for_face :: C99SignatureData_base_stb\d_644adf654d33795f7bc7
-        stbvox_make_mesh :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_int_c9464946dc
+        stbvox_make_mesh :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_int
         stbvox_make_mesh_for_block :: C99SignatureData_base_stb\d_dd247589eda114b3f4b3
         stbvox_make_mesh_for_block_with_geo :: C99SignatureData_base_stb\d_469242dc93b62e32256b
         stbvox_make_mesh_for_column :: C99SignatureData_base_stb\d_66a8037c1e6337de6906
         stbvox_make_mesh_for_face :: C99SignatureData_base_stb\d_6394b6ca783bdeddd7d9
-        stbvox_reset_buffers :: image\stb\ref_c_stbvox_mesh_maker\mm_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_buffer :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_ref__size_t\mm_mesh_slot_buffer_len_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_default_mesh :: image\stb\mixed_ref_c_stbvox_mesh_maker_int\mm_mesh_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_input_range :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_int_int_int_int\mm_x0_y0_z0_x1_y1_z1_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_input_stride :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int\mm_x_stride_in_elements_y_stride_in_elements_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
-        stbvox_set_mesh_coordinates :: image\stb\mixed_ref_c_stbvox_mesh_maker_int_int_int\mm_x_y_z_to_c_lmx_base_stb_STBVXDEC_void_3764969c1b
+        stbvox_reset_buffers :: image\stb\ref_stbvox_mesh_maker\mm_to_STBVXDEC_void
+        stbvox_set_buffer :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_ref__size_t\mm_mesh_slot_buffer_len_to_STBVXDEC_void
+        stbvox_set_default_mesh :: image\stb\mixed_ref_stbvox_mesh_maker_int\mm_mesh_to_STBVXDEC_void
+        stbvox_set_input_range :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_int_int_int_int\mm_x0_y0_z0_x1_y1_z1_to_STBVXDEC_void
+        stbvox_set_input_stride :: image\stb\mixed_ref_stbvox_mesh_maker_int_int\mm_x_stride_in_elements_y_stride_in_elements_to_STBVXDEC_void
+        stbvox_set_mesh_coordinates :: image\stb\mixed_ref_stbvox_mesh_maker_int_int_int\mm_x_y_z_to_STBVXDEC_void
         strkey :: image\stb\int\n_to_ref_char
         test :: C99SignatureData_base_stb\d_026ec9df0f922c6d56d0
         testh :: C99SignatureData_base_stb\d_026ec9df0f922c6d56d0

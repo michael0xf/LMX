@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L179) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
+| LMX Static Embeddings | [Справка](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L209) | Усреднение векторов из таблицы с необязательной L2-нормализацией. |
 
 <a id="purpose-utilities"></a>
 ## Средний вектор и результат операции
@@ -27,9 +27,9 @@
 | `output`, `output_count` | Буфер минимум из `dimensions` float-элементов; вместимость задаётся в элементах. |
 | `status` | Код результата для текстового описания. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237)
 
-  **Форма вызова [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L187):**
+  **Форма вызова [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -41,11 +41,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.ru.md#method-capi_2d81a5a9e0f0d3cc).
 
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258)
 
   Среднее арифметическое строк, выбранных по идентификаторам, необязательно нормализованное по L2.
 
-  **Форма вызова [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L208):**
+  **Форма вызова [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -67,13 +67,13 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e: table
-        c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e: ids
+        @ml\embedding\static_embeddings\const_lmx_embedding_table: table
+        const_uint32_t_ptr: ids
         size_t: token_count
         int: normalize
         @float: output
         size_t: output_count
-        return: c.lmx_embedding_status
+        return: ml\embedding\static_embeddings\lmx_embedding_status
         run:
             return: ml\embedding\lmx_static_embeddings_encode_ids(table ids token_count normalize output output_count)
 ```
@@ -102,6 +102,6 @@ Examples:
 | Read output[0] through an admitted float-buffer observer. | `0.5` |
 | Read output[1] through an admitted float-buffer observer. | `0.5` |
 
-[Пример LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L75) · [Проверка LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L105)
+[Пример LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L76) · [Проверка LMX](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2#L106)
 
 Статус исполнения проверок: `NOT_RUN`.

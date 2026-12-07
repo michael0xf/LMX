@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `destination` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `destination` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`areNeighborCells`](../geo.lm2#L2484):**
+**Форма вызова [`areNeighborCells`](../geo.lm2#L2867):**
 
 ```lm2
 geo\h3\areNeighborCells(input_origin input_destination input_out)
@@ -43,16 +45,18 @@ geo\h3\areNeighborCells(input_origin input_destination input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellAreaKm2 ( H3Index h , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellAreaKm2`](../geo.lm2#L2826):**
+**Форма вызова [`cellAreaKm2`](../geo.lm2#L3252):**
 
 ```lm2
 geo\h3\cellAreaKm2(input_h input_out)
@@ -72,16 +76,18 @@ geo\h3\cellAreaKm2(input_h input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellAreaM2 ( H3Index h , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellAreaM2`](../geo.lm2#L2832):**
+**Форма вызова [`cellAreaM2`](../geo.lm2#L3258):**
 
 ```lm2
 geo\h3\cellAreaM2(input_h input_out)
@@ -101,16 +107,18 @@ geo\h3\cellAreaM2(input_h input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `out` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellAreaRads2 ( H3Index h , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellAreaRads2`](../geo.lm2#L2838):**
+**Форма вызова [`cellAreaRads2`](../geo.lm2#L3264):**
 
 ```lm2
 geo\h3\cellAreaRads2(input_h input_out)
@@ -130,14 +138,16 @@ geo\h3\cellAreaRads2(input_h input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
-| `gp` | `@c.CellBoundary` | — |
+| `h3` | `H3Index` | — |
+| `gp` | `@CellBoundary` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToBoundary ( H3Index h3 , CellBoundary * gp )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -159,7 +169,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cellToBoundary`](../geo.lm2#L2683):**
+**Форма вызова [`cellToBoundary`](../geo.lm2#L3093):**
 
 ```lm2
 geo\h3\cellToBoundary(input_h3 input_gp)
@@ -179,17 +189,19 @@ geo\h3\cellToBoundary(input_h3 input_gp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `child` | `@c.H3Index` | — |
+| `child` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToCenterChild`](../geo.lm2#L2514):**
+**Форма вызова [`cellToCenterChild`](../geo.lm2#L2924):**
 
 ```lm2
 geo\h3\cellToCenterChild(input_h input_childRes input_child)
@@ -209,17 +221,19 @@ geo\h3\cellToCenterChild(input_h input_childRes input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `child` | `c.H3Index` | — |
+| `child` | `H3Index` | — |
 | `parentRes` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToChildPos`](../geo.lm2#L2633):**
+**Форма вызова [`cellToChildPos`](../geo.lm2#L3057):**
 
 ```lm2
 geo\h3\cellToChildPos(input_child input_parentRes input_out)
@@ -239,17 +253,19 @@ geo\h3\cellToChildPos(input_child input_parentRes input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `children` | `@c.H3Index` | — |
+| `children` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToChildren`](../geo.lm2#L2527):**
+**Форма вызова [`cellToChildren`](../geo.lm2#L2937):**
 
 ```lm2
 geo\h3\cellToChildren(input_h input_childRes input_children)
@@ -269,17 +285,19 @@ geo\h3\cellToChildren(input_h input_childRes input_children)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToChildrenSize`](../geo.lm2#L2646):**
+**Форма вызова [`cellToChildrenSize`](../geo.lm2#L3070):**
 
 ```lm2
 geo\h3\cellToChildrenSize(input_h input_childRes input_out)
@@ -299,14 +317,16 @@ geo\h3\cellToChildrenSize(input_h input_childRes input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
-| `g` | `@c.LatLng` | — |
+| `h3` | `H3Index` | — |
+| `g` | `@LatLng` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -327,7 +347,7 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cellToLatLng`](../geo.lm2#L2766):**
+**Форма вызова [`cellToLatLng`](../geo.lm2#L3176):**
 
 ```lm2
 geo\h3\cellToLatLng(input_h3 input_g)
@@ -347,18 +367,20 @@ geo\h3\cellToLatLng(input_h3 input_g)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `h3` | `c.H3Index` | — |
-| `mode` | `c.uint32_t` | — |
-| `out` | `@c.CoordIJ` | — |
+| `origin` | `H3Index` | — |
+| `h3` | `H3Index` | — |
+| `mode` | `uint32_t` | — |
+| `out` | `@CoordIJ` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToLocalIj`](../geo.lm2#L2416):**
+**Форма вызова [`cellToLocalIj`](../geo.lm2#L2910):**
 
 ```lm2
 geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
@@ -378,17 +400,19 @@ geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `parentRes` | `int` | — |
-| `parent` | `@c.H3Index` | — |
+| `parent` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToParent`](../geo.lm2#L2540):**
+**Форма вызова [`cellToParent`](../geo.lm2#L2950):**
 
 ```lm2
 geo\h3\cellToParent(input_h input_parentRes input_parent)
@@ -408,17 +432,19 @@ geo\h3\cellToParent(input_h input_parentRes input_parent)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `vertexNum` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToVertex`](../geo.lm2#L2587):**
+**Форма вызова [`cellToVertex`](../geo.lm2#L2997):**
 
 ```lm2
 geo\h3\cellToVertex(input_origin input_vertexNum input_out)
@@ -438,16 +464,18 @@ geo\h3\cellToVertex(input_origin input_vertexNum input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `vertexes` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `vertexes` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellToVertexes`](../geo.lm2#L2740):**
+**Форма вызова [`cellToVertexes`](../geo.lm2#L3150):**
 
 ```lm2
 geo\h3\cellToVertexes(input_origin input_vertexes)
@@ -467,15 +495,17 @@ geo\h3\cellToVertexes(input_origin input_vertexes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `destination` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `destination` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellsToDirectedEdge ( H3Index origin , H3Index destination , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -497,7 +527,7 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`cellsToDirectedEdge`](../geo.lm2#L2430):**
+**Форма вызова [`cellsToDirectedEdge`](../geo.lm2#L2840):**
 
 ```lm2
 geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
@@ -517,17 +547,19 @@ geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numHexes` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
-| `out` | `@c.LinkedGeoPolygon` | — |
+| `h3Set` | `@const_H3Index` | — |
+| `numHexes` | `const_int` | — |
+| `out` | `@LinkedGeoPolygon` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes , LinkedGeoPolygon * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`cellsToLinkedMultiPolygon`](../geo.lm2#L2967):**
+**Форма вызова [`cellsToLinkedMultiPolygon`](../geo.lm2#L3526):**
 
 ```lm2
 geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
@@ -547,18 +579,20 @@ geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `childPos` | `c.int64_t` | — |
-| `parent` | `c.H3Index` | — |
+| `childPos` | `int64_t` | — |
+| `parent` | `H3Index` | — |
 | `childRes` | `int` | — |
-| `child` | `@c.H3Index` | — |
+| `child` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3Index * child )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`childPosToCell`](../geo.lm2#L2872):**
+**Форма вызова [`childPosToCell`](../geo.lm2#L3310):**
 
 ```lm2
 geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
@@ -578,15 +612,17 @@ geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `compactedSet` | `@c.H3Index` | — |
-| `numHexes` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
+| `h3Set` | `@const_H3Index` | — |
+| `compactedSet` | `@H3Index` | — |
+| `numHexes` | `const_int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error compactCells ( const H3Index * h3Set , H3Index * compactedSet , const int64_t numHexes )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -608,7 +644,7 @@ for (int i = 0; i < inputSize; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`compactCells`](../geo.lm2#L2999):**
+**Форма вызова [`compactCells`](../geo.lm2#L3540):**
 
 ```lm2
 geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
@@ -630,16 +666,18 @@ geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 |---|---|---|
 | `res` | `int` | — |
 | `baseCellNumber` | `int` | — |
-| `digits` | `c.lmx_geospatial_h3_readonly_int_097c4df644` | — |
-| `out` | `@c.H3Index` | — |
+| `digits` | `const_int_ptr` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`constructCell`](../geo.lm2#L3041):**
+**Форма вызова [`constructCell`](../geo.lm2#L3326):**
 
 ```lm2
 geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
@@ -661,11 +699,13 @@ geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 |---|---|---|
 | `degrees` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double degsToRads ( double degrees )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Фрагмент исходного примера:**
 
@@ -687,7 +727,7 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`degsToRads`](../geo.lm2#L2391):**
+**Форма вызова [`degsToRads`](../geo.lm2#L2817):**
 
 ```lm2
 geo\h3\degsToRads(input_degrees)
@@ -707,15 +747,17 @@ geo\h3\degsToRads(input_degrees)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.H3Error` | — |
+| `err` | `H3Error` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * describeH3Error ( H3Error err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`describeH3Error`](../geo.lm2#L2304):**
+**Форма вызова [`describeH3Error`](../geo.lm2#L2684):**
 
 ```lm2
 geo\h3\describeH3Error(input_err)
@@ -735,15 +777,15 @@ geo\h3\describeH3Error(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `@c.LinkedGeoPolygon` | — |
+| `polygon` | `@LinkedGeoPolygon` | — |
 
 ```c
 void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`destroyLinkedMultiPolygon`](../geo.lm2#L3161):**
+**Форма вызова [`destroyLinkedMultiPolygon`](../geo.lm2#L3587):**
 
 ```lm2
 geo\h3\destroyLinkedMultiPolygon(input_polygon)
@@ -763,14 +805,16 @@ geo\h3\destroyLinkedMultiPolygon(input_polygon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `gb` | `@c.CellBoundary` | — |
+| `edge` | `H3Index` | — |
+| `gb` | `@CellBoundary` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error directedEdgeToBoundary ( H3Index edge , CellBoundary * gb )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -792,7 +836,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`directedEdgeToBoundary`](../geo.lm2#L2672):**
+**Форма вызова [`directedEdgeToBoundary`](../geo.lm2#L3082):**
 
 ```lm2
 geo\h3\directedEdgeToBoundary(input_edge input_gb)
@@ -812,16 +856,18 @@ geo\h3\directedEdgeToBoundary(input_edge input_gb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `originDestination` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `originDestination` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`directedEdgeToCells`](../geo.lm2#L2695):**
+**Форма вызова [`directedEdgeToCells`](../geo.lm2#L3105):**
 
 ```lm2
 geo\h3\directedEdgeToCells(input_edge input_originDestination)
@@ -841,16 +887,18 @@ geo\h3\directedEdgeToCells(input_edge input_originDestination)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error edgeLengthKm ( H3Index edge , double * length )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`edgeLengthKm`](../geo.lm2#L2803):**
+**Форма вызова [`edgeLengthKm`](../geo.lm2#L3229):**
 
 ```lm2
 geo\h3\edgeLengthKm(input_edge input_length)
@@ -870,16 +918,18 @@ geo\h3\edgeLengthKm(input_edge input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error edgeLengthM ( H3Index edge , double * length )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`edgeLengthM`](../geo.lm2#L2809):**
+**Форма вызова [`edgeLengthM`](../geo.lm2#L3235):**
 
 ```lm2
 geo\h3\edgeLengthM(input_edge input_length)
@@ -899,16 +949,18 @@ geo\h3\edgeLengthM(input_edge input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
 | `length` | `@double` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error edgeLengthRads ( H3Index edge , double * length )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`edgeLengthRads`](../geo.lm2#L2815):**
+**Форма вызова [`edgeLengthRads`](../geo.lm2#L3241):**
 
 ```lm2
 geo\h3\edgeLengthRads(input_edge input_length)
@@ -928,17 +980,19 @@ geo\h3\edgeLengthRads(input_edge input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `v1` | `@c.H3Index` | — |
-| `v2` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `v1` | `@H3Index` | — |
+| `v2` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`edgeToVertexes`](../geo.lm2#L2754):**
+**Форма вызова [`edgeToVertexes`](../geo.lm2#L3164):**
 
 ```lm2
 geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
@@ -958,15 +1012,17 @@ geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int getBaseCellNumber ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`getBaseCellNumber`](../geo.lm2#L2323):**
+**Форма вызова [`getBaseCellNumber`](../geo.lm2#L2713):**
 
 ```lm2
 geo\h3\getBaseCellNumber(input_h)
@@ -986,16 +1042,18 @@ geo\h3\getBaseCellNumber(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getDirectedEdgeDestination`](../geo.lm2#L2706):**
+**Форма вызова [`getDirectedEdgeDestination`](../geo.lm2#L3116):**
 
 ```lm2
 geo\h3\getDirectedEdgeDestination(input_edge input_out)
@@ -1015,16 +1073,18 @@ geo\h3\getDirectedEdgeDestination(input_edge input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getDirectedEdgeOrigin`](../geo.lm2#L2712):**
+**Форма вызова [`getDirectedEdgeOrigin`](../geo.lm2#L3122):**
 
 ```lm2
 geo\h3\getDirectedEdgeOrigin(input_edge input_out)
@@ -1047,13 +1107,15 @@ geo\h3\getDirectedEdgeOrigin(input_edge input_out)
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**Тип результата LMX:** `H3Error`.
+
 ```c
 H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getHexagonAreaAvgKm2`](../geo.lm2#L3094):**
+**Форма вызова [`getHexagonAreaAvgKm2`](../geo.lm2#L3350):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgKm2(input_res input_out)
@@ -1076,13 +1138,15 @@ geo\h3\getHexagonAreaAvgKm2(input_res input_out)
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**Тип результата LMX:** `H3Error`.
+
 ```c
 H3Error getHexagonAreaAvgM2 ( int res , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getHexagonAreaAvgM2`](../geo.lm2#L3100):**
+**Форма вызова [`getHexagonAreaAvgM2`](../geo.lm2#L3356):**
 
 ```lm2
 geo\h3\getHexagonAreaAvgM2(input_res input_out)
@@ -1105,13 +1169,15 @@ geo\h3\getHexagonAreaAvgM2(input_res input_out)
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**Тип результата LMX:** `H3Error`.
+
 ```c
 H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3106):**
+**Форма вызова [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3362):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
@@ -1134,13 +1200,15 @@ geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 | `res` | `int` | — |
 | `out` | `@double` | — |
 
+**Тип результата LMX:** `H3Error`.
+
 ```c
 H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3112):**
+**Форма вызова [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3368):**
 
 ```lm2
 geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
@@ -1160,16 +1228,18 @@ geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
+| `h3` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getIcosahedronFaces`](../geo.lm2#L2850):**
+**Форма вызова [`getIcosahedronFaces`](../geo.lm2#L3276):**
 
 ```lm2
 geo\h3\getIcosahedronFaces(input_h3 input_out)
@@ -1189,17 +1259,19 @@ geo\h3\getIcosahedronFaces(input_h3 input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `res` | `int` | — |
 | `out` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getIndexDigit ( H3Index h , int res , int * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getIndexDigit`](../geo.lm2#L2660):**
+**Форма вызова [`getIndexDigit`](../geo.lm2#L3043):**
 
 ```lm2
 geo\h3\getIndexDigit(input_h input_res input_out)
@@ -1220,15 +1292,17 @@ geo\h3\getIndexDigit(input_h input_res input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getNumCells ( int res , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getNumCells`](../geo.lm2#L3082):**
+**Форма вызова [`getNumCells`](../geo.lm2#L3397):**
 
 ```lm2
 geo\h3\getNumCells(input_res input_out)
@@ -1249,15 +1323,17 @@ geo\h3\getNumCells(input_res input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `res` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getPentagons ( int res , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getPentagons`](../geo.lm2#L3053):**
+**Форма вызова [`getPentagons`](../geo.lm2#L3338):**
 
 ```lm2
 geo\h3\getPentagons(input_res input_out)
@@ -1277,15 +1353,17 @@ geo\h3\getPentagons(input_res input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error getRes0Cells ( H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`getRes0Cells`](../geo.lm2#L3152):**
+**Форма вызова [`getRes0Cells`](../geo.lm2#L3578):**
 
 ```lm2
 geo\h3\getRes0Cells(input_out)
@@ -1305,15 +1383,17 @@ geo\h3\getRes0Cells(input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int getResolution ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`getResolution`](../geo.lm2#L2328):**
+**Форма вызова [`getResolution`](../geo.lm2#L2718):**
 
 ```lm2
 geo\h3\getResolution(input_h)
@@ -1333,16 +1413,18 @@ geo\h3\getResolution(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`greatCircleDistanceKm`](../geo.lm2#L2369):**
+**Форма вызова [`greatCircleDistanceKm`](../geo.lm2#L3599):**
 
 ```lm2
 geo\h3\greatCircleDistanceKm(input_a input_b)
@@ -1362,16 +1444,18 @@ geo\h3\greatCircleDistanceKm(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`greatCircleDistanceM`](../geo.lm2#L2375):**
+**Форма вызова [`greatCircleDistanceM`](../geo.lm2#L3605):**
 
 ```lm2
 geo\h3\greatCircleDistanceM(input_a input_b)
@@ -1391,16 +1475,18 @@ geo\h3\greatCircleDistanceM(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
-| `b` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `a` | `@const_LatLng` | — |
+| `b` | `@const_LatLng` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`greatCircleDistanceRads`](../geo.lm2#L2381):**
+**Форма вызова [`greatCircleDistanceRads`](../geo.lm2#L3611):**
 
 ```lm2
 geo\h3\greatCircleDistanceRads(input_a input_b)
@@ -1420,15 +1506,17 @@ geo\h3\greatCircleDistanceRads(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDisk ( H3Index origin , int k , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -1450,7 +1538,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`gridDisk`](../geo.lm2#L2553):**
+**Форма вызова [`gridDisk`](../geo.lm2#L2963):**
 
 ```lm2
 geo\h3\gridDisk(input_origin input_k input_out)
@@ -1470,18 +1558,20 @@ geo\h3\gridDisk(input_origin input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * distances )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridDiskDistances`](../geo.lm2#L2603):**
+**Форма вызова [`gridDiskDistances`](../geo.lm2#L3013):**
 
 ```lm2
 geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
@@ -1501,18 +1591,20 @@ geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * distances )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridDiskDistancesSafe`](../geo.lm2#L2611):**
+**Форма вызова [`gridDiskDistancesSafe`](../geo.lm2#L3021):**
 
 ```lm2
 geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
@@ -1532,18 +1624,20 @@ geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
 | `distances` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int * distances )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridDiskDistancesUnsafe`](../geo.lm2#L2619):**
+**Форма вызова [`gridDiskDistancesUnsafe`](../geo.lm2#L3029):**
 
 ```lm2
 geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
@@ -1563,17 +1657,19 @@ geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridDiskUnsafe`](../geo.lm2#L2560):**
+**Форма вызова [`gridDiskUnsafe`](../geo.lm2#L2970):**
 
 ```lm2
 geo\h3\gridDiskUnsafe(input_origin input_k input_out)
@@ -1593,18 +1689,20 @@ geo\h3\gridDiskUnsafe(input_origin input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3Set` | `@c.H3Index` | — |
+| `h3Set` | `@H3Index` | — |
 | `length` | `int` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridDisksUnsafe`](../geo.lm2#L3128):**
+**Форма вызова [`gridDisksUnsafe`](../geo.lm2#L3413):**
 
 ```lm2
 geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
@@ -1624,15 +1722,17 @@ geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `h3` | `c.H3Index` | — |
-| `distance` | `@c.int64_t` | — |
+| `origin` | `H3Index` | — |
+| `h3` | `H3Index` | — |
+| `distance` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridDistance ( H3Index origin , H3Index h3 , int64_t * distance )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -1654,7 +1754,7 @@ printf(
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`gridDistance`](../geo.lm2#L2457):**
+**Форма вызова [`gridDistance`](../geo.lm2#L2881):**
 
 ```lm2
 geo\h3\gridDistance(input_origin input_h3 input_distance)
@@ -1674,17 +1774,19 @@ geo\h3\gridDistance(input_origin input_h3 input_distance)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.H3Index` | — |
-| `end` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `start` | `H3Index` | — |
+| `end` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridPathCells`](../geo.lm2#L2443):**
+**Форма вызова [`gridPathCells`](../geo.lm2#L2853):**
 
 ```lm2
 geo\h3\gridPathCells(input_start input_end input_out)
@@ -1704,17 +1806,19 @@ geo\h3\gridPathCells(input_start input_end input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start` | `c.H3Index` | — |
-| `end` | `c.H3Index` | — |
-| `size` | `@c.int64_t` | — |
+| `start` | `H3Index` | — |
+| `end` | `H3Index` | — |
+| `size` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridPathCellsSize`](../geo.lm2#L2470):**
+**Форма вызова [`gridPathCellsSize`](../geo.lm2#L2894):**
 
 ```lm2
 geo\h3\gridPathCellsSize(input_start input_end input_size)
@@ -1734,17 +1838,19 @@ geo\h3\gridPathCellsSize(input_start input_end input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridRing ( H3Index origin , int k , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridRing`](../geo.lm2#L2567):**
+**Форма вызова [`gridRing`](../geo.lm2#L2977):**
 
 ```lm2
 geo\h3\gridRing(input_origin input_k input_out)
@@ -1764,17 +1870,19 @@ geo\h3\gridRing(input_origin input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
+| `origin` | `H3Index` | — |
 | `k` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`gridRingUnsafe`](../geo.lm2#L2574):**
+**Форма вызова [`gridRingUnsafe`](../geo.lm2#L2984):**
 
 ```lm2
 geo\h3\gridRingUnsafe(input_origin input_k input_out)
@@ -1794,17 +1902,19 @@ geo\h3\gridRingUnsafe(input_origin input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
 | `str` | `@char` | — |
 | `sz` | `size_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error h3ToString ( H3Index h , char * str , size_t sz )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`h3ToString`](../geo.lm2#L2791):**
+**Форма вызова [`h3ToString`](../geo.lm2#L3201):**
 
 ```lm2
 geo\h3\h3ToString(input_h input_str input_sz)
@@ -1824,15 +1934,17 @@ geo\h3\h3ToString(input_h input_str input_sz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isPentagon ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isPentagon`](../geo.lm2#L2333):**
+**Форма вызова [`isPentagon`](../geo.lm2#L2723):**
 
 ```lm2
 geo\h3\isPentagon(input_h)
@@ -1852,15 +1964,17 @@ geo\h3\isPentagon(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isResClassIII ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isResClassIII`](../geo.lm2#L2338):**
+**Форма вызова [`isResClassIII`](../geo.lm2#L2728):**
 
 ```lm2
 geo\h3\isResClassIII(input_h)
@@ -1880,15 +1994,17 @@ geo\h3\isResClassIII(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isValidCell ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isValidCell`](../geo.lm2#L2343):**
+**Форма вызова [`isValidCell`](../geo.lm2#L2733):**
 
 ```lm2
 geo\h3\isValidCell(input_h)
@@ -1908,15 +2024,17 @@ geo\h3\isValidCell(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
+| `edge` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isValidDirectedEdge ( H3Index edge )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isValidDirectedEdge`](../geo.lm2#L2314):**
+**Форма вызова [`isValidDirectedEdge`](../geo.lm2#L2704):**
 
 ```lm2
 geo\h3\isValidDirectedEdge(input_edge)
@@ -1936,15 +2054,17 @@ geo\h3\isValidDirectedEdge(input_edge)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.H3Index` | — |
+| `h` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isValidIndex ( H3Index h )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isValidIndex`](../geo.lm2#L2348):**
+**Форма вызова [`isValidIndex`](../geo.lm2#L2738):**
 
 ```lm2
 geo\h3\isValidIndex(input_h)
@@ -1964,15 +2084,17 @@ geo\h3\isValidIndex(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vertex` | `c.H3Index` | — |
+| `vertex` | `H3Index` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int isValidVertex ( H3Index vertex )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`isValidVertex`](../geo.lm2#L2357):**
+**Форма вызова [`isValidVertex`](../geo.lm2#L2747):**
 
 ```lm2
 geo\h3\isValidVertex(input_vertex)
@@ -1992,15 +2114,17 @@ geo\h3\isValidVertex(input_vertex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `g` | `c.lmx_geospatial_h3_readonly_LatLng_c4703fb709` | — |
+| `g` | `@const_LatLng` | — |
 | `res` | `int` | — |
-| `out` | `@c.H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error latLngToCell ( const LatLng * g , int res , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -2022,7 +2146,7 @@ CellBoundary boundary;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`latLngToCell`](../geo.lm2#L3013):**
+**Форма вызова [`latLngToCell`](../geo.lm2#L3554):**
 
 ```lm2
 geo\h3\latLngToCell(input_g input_res input_out)
@@ -2042,18 +2166,20 @@ geo\h3\latLngToCell(input_g input_res input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `ij` | `c.lmx_geospatial_h3_readonly_CoordIJ_0ce685c46e` | — |
-| `mode` | `c.uint32_t` | — |
-| `out` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `ij` | `@const_CoordIJ` | — |
+| `mode` | `uint32_t` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`localIjToCell`](../geo.lm2#L2500):**
+**Форма вызова [`localIjToCell`](../geo.lm2#L3217):**
 
 ```lm2
 geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
@@ -2073,16 +2199,18 @@ geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h3` | `c.H3Index` | — |
+| `h3` | `H3Index` | — |
 | `out` | `@int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error maxFaceCount ( H3Index h3 , int * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`maxFaceCount`](../geo.lm2#L2856):**
+**Форма вызова [`maxFaceCount`](../geo.lm2#L3282):**
 
 ```lm2
 geo\h3\maxFaceCount(input_h3 input_out)
@@ -2103,13 +2231,15 @@ geo\h3\maxFaceCount(input_h3 input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `k` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error maxGridDiskSize ( int k , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -2131,7 +2261,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`maxGridDiskSize`](../geo.lm2#L3065):**
+**Форма вызова [`maxGridDiskSize`](../geo.lm2#L3380):**
 
 ```lm2
 geo\h3\maxGridDiskSize(input_k input_out)
@@ -2152,15 +2282,17 @@ geo\h3\maxGridDiskSize(input_k input_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `k` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error maxGridRingSize ( int k , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`maxGridRingSize`](../geo.lm2#L3071):**
+**Форма вызова [`maxGridRingSize`](../geo.lm2#L3386):**
 
 ```lm2
 geo\h3\maxGridRingSize(input_k input_out)
@@ -2180,18 +2312,20 @@ geo\h3\maxGridRingSize(input_k input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `geoPolygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.int64_t` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32_t flags , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`maxPolygonToCellsSize`](../geo.lm2#L2904):**
+**Форма вызова [`maxPolygonToCellsSize`](../geo.lm2#L3463):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
@@ -2211,18 +2345,20 @@ geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `polygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.int64_t` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L2919):**
+**Форма вызова [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3478):**
 
 ```lm2
 geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
@@ -2242,16 +2378,18 @@ geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `origin` | `c.H3Index` | — |
-| `edges` | `@c.H3Index` | — |
+| `origin` | `H3Index` | — |
+| `edges` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`originToDirectedEdges`](../geo.lm2#L2729):**
+**Форма вызова [`originToDirectedEdges`](../geo.lm2#L3139):**
 
 ```lm2
 geo\h3\originToDirectedEdges(input_origin input_edges)
@@ -2271,13 +2409,15 @@ geo\h3\originToDirectedEdges(input_origin input_edges)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int pentagonCount ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pentagonCount`](../geo.lm2#L3137):**
+**Форма вызова [`pentagonCount`](../geo.lm2#L3563):**
 
 ```lm2
 geo\h3\pentagonCount()
@@ -2297,18 +2437,20 @@ geo\h3\pentagonCount()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `geoPolygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `geoPolygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `out` | `@c.H3Index` | — |
+| `flags` | `uint32_t` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flags , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`polygonToCells`](../geo.lm2#L2888):**
+**Форма вызова [`polygonToCells`](../geo.lm2#L3447):**
 
 ```lm2
 geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
@@ -2328,19 +2470,21 @@ geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `polygon` | `c.lmx_geospatial_h3_readonly_GeoPolygon_e481b104a6` | — |
+| `polygon` | `@const_GeoPolygon` | — |
 | `res` | `int` | — |
-| `flags` | `c.uint32_t` | — |
-| `size` | `c.int64_t` | — |
-| `out` | `@c.H3Index` | — |
+| `flags` | `uint32_t` | — |
+| `size` | `int64_t` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint32_t flags , int64_t size , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`polygonToCellsExperimental`](../geo.lm2#L2937):**
+**Форма вызова [`polygonToCellsExperimental`](../geo.lm2#L3431):**
 
 ```lm2
 geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
@@ -2362,11 +2506,13 @@ geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size
 |---|---|---|
 | `radians` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double radsToDegs ( double radians )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Фрагмент исходного примера:**
 
@@ -2388,7 +2534,7 @@ double radsToDegs ( double radians )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`radsToDegs`](../geo.lm2#L2400):**
+**Форма вызова [`radsToDegs`](../geo.lm2#L2826):**
 
 ```lm2
 geo\h3\radsToDegs(input_radians)
@@ -2408,13 +2554,15 @@ geo\h3\radsToDegs(input_radians)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int res0CellCount ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`res0CellCount`](../geo.lm2#L3142):**
+**Форма вызова [`res0CellCount`](../geo.lm2#L3568):**
 
 ```lm2
 geo\h3\res0CellCount()
@@ -2434,16 +2582,18 @@ geo\h3\res0CellCount()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `edge` | `c.H3Index` | — |
-| `out` | `@c.H3Index` | — |
+| `edge` | `H3Index` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`reverseDirectedEdge`](../geo.lm2#L2718):**
+**Форма вызова [`reverseDirectedEdge`](../geo.lm2#L3128):**
 
 ```lm2
 geo\h3\reverseDirectedEdge(input_edge input_out)
@@ -2463,14 +2613,16 @@ geo\h3\reverseDirectedEdge(input_edge input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_geospatial_h3_readonly_char_0d079e5d7c` | — |
-| `out` | `@c.H3Index` | — |
+| `str` | `const_char_ptr` | — |
+| `out` | `@H3Index` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error stringToH3 ( const char * str , H3Index * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -2492,7 +2644,7 @@ int main(int argc, char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`stringToH3`](../geo.lm2#L3025):**
+**Форма вызова [`stringToH3`](../geo.lm2#L3294):**
 
 ```lm2
 geo\h3\stringToH3(input_str input_out)
@@ -2512,17 +2664,19 @@ geo\h3\stringToH3(input_str input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `outSet` | `@c.H3Index` | — |
-| `numOut` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
+| `compactedSet` | `@const_H3Index` | — |
+| `numCompacted` | `const_int64_t` | — |
+| `outSet` | `@H3Index` | — |
+| `numOut` | `const_int64_t` | — |
+| `res` | `const_int` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error uncompactCells ( const H3Index * compactedSet , const int64_t numCompacted , H3Index * outSet , const int64_t numOut , const int res )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -2544,7 +2698,7 @@ printf("Uncompacted:\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`uncompactCells`](../geo.lm2#L2985):**
+**Форма вызова [`uncompactCells`](../geo.lm2#L3512):**
 
 ```lm2
 geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
@@ -2564,16 +2718,18 @@ geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compactedSet` | `c.lmx_geospatial_h3_readonly_H3Index_5966ee3502` | — |
-| `numCompacted` | `c.lmx_geospatial_h3_readonly_int64_t_4e841f4da8` | — |
-| `res` | `c.lmx_geospatial_h3_readonly_int_533db47065` | — |
-| `out` | `@c.int64_t` | — |
+| `compactedSet` | `@const_H3Index` | — |
+| `numCompacted` | `const_int64_t` | — |
+| `res` | `const_int` | — |
+| `out` | `@int64_t` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error uncompactCellsSize ( const H3Index * compactedSet , const int64_t numCompacted , const int res , int64_t * out )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
 **Фрагмент исходного примера:**
 
@@ -2595,7 +2751,7 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`uncompactCellsSize`](../geo.lm2#L2953):**
+**Форма вызова [`uncompactCellsSize`](../geo.lm2#L3494):**
 
 ```lm2
 geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
@@ -2615,16 +2771,18 @@ geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vertex` | `c.H3Index` | — |
-| `point` | `@c.LatLng` | — |
+| `vertex` | `H3Index` | — |
+| `point` | `@LatLng` | — |
+
+**Тип результата LMX:** `H3Error`.
 
 ```c
 H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 ```
 
-**Native result:** `H3Error`.
+**Нативный результат:** `H3Error`.
 
-**Форма вызова [`vertexToLatLng`](../geo.lm2#L2777):**
+**Форма вызова [`vertexToLatLng`](../geo.lm2#L3187):**
 
 ```lm2
 geo\h3\vertexToLatLng(input_vertex input_point)

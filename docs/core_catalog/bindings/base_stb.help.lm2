@@ -4,6 +4,7 @@ C99Help_base_stb:
     []char: component "base:stb"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_stb.lmx"
     []char: methodGuide "help/base_stb.md#method-capi_6da1feb467611d74"
     Brief:

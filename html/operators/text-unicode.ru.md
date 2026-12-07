@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8457) | Строки, память и переносимые операции стандартной библиотеки. |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8579) | Память, строки, контейнеры, файлы и системные службы. |
-| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8678) | Кодировки, потоковые преобразования и буферы для обработки текста. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L8353) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9757) | Обход UTF-8, преобразование кодировок и операции широких строк. |
-| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9488) | Определение Unicode-границ строк, слов и графем. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9778) | Строки, память и переносимые операции стандартной библиотеки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9930) | Память, строки, контейнеры, файлы и системные службы. |
+| LibParserUtils | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L10079) | Кодировки, потоковые преобразования и буферы для обработки текста. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9624) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L11298) | Обход UTF-8, преобразование кодировок и операции широких строк. |
+| libunibreak | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L10989) | Определение Unicode-границ строк, слов и графем. |
 
 ## Содержание
 
@@ -34,9 +34,9 @@
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `sourcelen`, `destlen` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646)
+- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000)
 
-  **Форма вызова [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L8646):**
+  **Форма вызова [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L10000):**
 
   ```lm2
   text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
@@ -48,9 +48,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9b8bf49592e22b60).
 
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609)
+- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012)
 
-  **Форма вызова [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L8609):**
+  **Форма вызова [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L10012):**
 
   ```lm2
   text\unicode\gb\utf8_encode_rune(input_buf input_r)
@@ -62,11 +62,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8527b4eb59ec7881).
 
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661)
+- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L8661):**
+  **Форма вызова [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9963):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
@@ -78,9 +78,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_06ef0a0dbb1f479c).
 
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597)
+- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032)
 
-  **Форма вызова [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L8597):**
+  **Форма вызова [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L10032):**
 
   ```lm2
   text\unicode\gb\utf8_to_ucs2_buf(input_str)
@@ -92,7 +92,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e69b748cc1d51c04).
 
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053)
+- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397)
 
   Декодируйте фрагмент данных в кодировке кодека в UCS-4.
 
@@ -102,7 +102,7 @@
 
   Вызовите это с исходной длиной 0, чтобы очистить все buffer.
 
-  **Форма вызова [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L9053):**
+  **Форма вызова [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10397):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -114,7 +114,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_c049d180df59dd7c).
 
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065)
+- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409)
 
   Закодируйте фрагмент данных UCS-4  в кодировку кодека.
 
@@ -122,7 +122,7 @@
 
   source, sourcelen, dest и destlen будут соответствующим образом обновлены при выходе
 
-  **Форма вызова [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L9065):**
+  **Форма вызова [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10409):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
@@ -134,13 +134,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_7bd8f79ee87a27f5).
 
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845)
+- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215)
 
   Преобразование последовательности UTF-16  в один символ UCS-4 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8845):**
+  **Форма вызова [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10215):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -152,13 +152,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_f463b7e3aae915c8).
 
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855)
+- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225)
 
   Преобразование многобайтовой последовательности UTF-8  в один символ UCS-4 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8855):**
+  **Форма вызова [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10225):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
@@ -170,13 +170,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_cd9cb5717e85bcd9).
 
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802)
+- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326)
 
   Перебрать вектор
 
   **Результат:** pointer на текущий элемент или NULL, если его больше нет.
 
-  **Форма вызова [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L8802):**
+  **Форма вызова [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10326):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
@@ -198,13 +198,13 @@
 | `codepoint` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Две широкие строки с пределом сравнения либо один широкий символ для проверки/изменения регистра. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820)
+- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381)
 
   Сравните две широкие string с нулевым завершением, без учета регистра.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L9820):**
+  **Форма вызова [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11381):**
 
   ```lm2
   text\unicode\sdl\wcscasecmp(input_str1 input_str2)
@@ -216,13 +216,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_616a127f38ad2fd3).
 
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977)
+- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538)
 
   Сравните две широкие string без учета регистра до числа wchar_t.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L9977):**
+  **Форма вызова [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11538):**
 
   ```lm2
   text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
@@ -234,9 +234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a7acf6bc2849aae).
 
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519)
+- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870)
 
-  **Форма вызова [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L8519):**
+  **Форма вызова [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9870):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -248,9 +248,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6d928da308b2070e).
 
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539)
+- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890)
 
-  **Форма вызова [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L8539):**
+  **Форма вызова [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9890):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -262,9 +262,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_882686ad9b257eb6).
 
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475)
+- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826)
 
-  **Форма вызова [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L8475):**
+  **Форма вызова [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9826):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -276,9 +276,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6802a02e168f542e).
 
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480)
+- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831)
 
-  **Форма вызова [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L8480):**
+  **Форма вызова [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9831):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -300,11 +300,11 @@
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Текст, кодовая точка или контекст codec. Encoding/decoding преобразует между кодовыми точками и байтами выбранной кодировки. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401)
+- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688)
 
   Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
-  **Форма вызова [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L8401):**
+  **Форма вызова [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9688):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
@@ -316,11 +316,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9932eefd88a9c5ec).
 
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714)
+- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245)
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-  **Форма вызова [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L9714):**
+  **Форма вызова [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L11245):**
 
   ```lm2
   text\unicode\libunibreak\init_graphemebreak()
@@ -332,9 +332,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_b48deb2d01ed6ab5).
 
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494)
+- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845)
 
-  **Форма вызова [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L8494):**
+  **Форма вызова [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9845):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -346,9 +346,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_948646d5de508299).
 
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509)
+- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860)
 
-  **Форма вызова [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L8509):**
+  **Форма вызова [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9860):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -360,9 +360,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_925fe7e90e803d0c).
 
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534)
+- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885)
 
-  **Форма вызова [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L8534):**
+  **Форма вызова [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9885):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -374,9 +374,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_c343c25b57e928b5).
 
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544)
+- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895)
 
-  **Форма вызова [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L8544):**
+  **Форма вызова [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9895):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -388,9 +388,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_ba7b1015a91ce359).
 
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556)
+- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907)
 
-  **Форма вызова [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L8556):**
+  **Форма вызова [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9907):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -402,9 +402,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6afd8f3ab868a826).
 
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465)
+- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806)
 
-  **Форма вызова [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L8465):**
+  **Форма вызова [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9806):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
@@ -416,13 +416,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b60b4a06924be000).
 
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747)
+- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102)
 
   Создайте кодек кодировки
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
-  **Форма вызова [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L8747):**
+  **Форма вызова [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L10102):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
@@ -434,13 +434,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_04c781057d8334f5).
 
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312)
+- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790)
 
   Уничтожить кодек кодировки
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L9312):**
+  **Форма вызова [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10790):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
@@ -452,13 +452,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_debcb3d5f7419d5a).
 
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319)
+- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797)
 
   Сбросить кодек кодировки
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L9319):**
+  **Форма вызова [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10797):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
@@ -470,13 +470,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_4ddda6200d64308c).
 
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081)
+- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425)
 
   Настройте кодек кодировки
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L9081):**
+  **Форма вызова [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10425):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
@@ -488,13 +488,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_ef302159dd710cef).
 
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761)
+- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116)
 
   Преобразование псевдонима кодировки в значение перечисления MIB.
 
   **Результат:** Значение перечисления MIB или 0, если не найдено.
 
-  **Форма вызова [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L8761):**
+  **Форма вызова [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L10116):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
@@ -506,13 +506,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_3cad491b1a01facf).
 
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700)
+- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893)
 
   Определите, представляет ли значение перечисления MIB вариант Юникода.
 
   **Результат:** true, если вариант Unicode, и false в противном случае
 
-  **Форма вызова [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L8700):**
+  **Форма вызова [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10893):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
@@ -524,13 +524,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_cdf1f7738e4412c0).
 
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711)
+- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882)
 
   Преобразование значения перечисления MIB в псевдоним кодировки.
 
   **Результат:** pointer на каноническое имя или NULL, если не найден.
 
-  **Форма вызова [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L8711):**
+  **Форма вызова [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10882):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
@@ -542,13 +542,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_6840abf2d887854c).
 
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917)
+- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164)
 
   Вычислить длину (в byte) символа UTF-16 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8917):**
+  **Форма вызова [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10164):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
@@ -560,13 +560,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_93f153b163b8b053).
 
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966)
+- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652)
 
   Преобразование одного символа UCS-4  в последовательность UTF-16 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8966):**
+  **Форма вызова [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10652):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
@@ -578,13 +578,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_26c262fad9d07c2d).
 
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941)
+- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188)
 
   Вычислить длину (в символах) ограниченной string UTF-16
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L8941):**
+  **Форма вызова [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L10188):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
@@ -596,13 +596,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_4dea5386af0e80ae).
 
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873)
+- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268)
 
   Найти следующую легальную string UTF-16 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L8873):**
+  **Форма вызова [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10268):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
@@ -614,13 +614,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_160b021ed14ce03c).
 
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883)
+- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278)
 
   Найти следующую легальную string UTF-16 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8883):**
+  **Форма вызова [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10278):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
@@ -632,13 +632,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_0452c044155478b6).
 
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818)
+- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241)
 
   Найти предыдущую легальную string UTF-16 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L8818):**
+  **Форма вызова [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L10241):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
@@ -650,13 +650,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_d47d8579e47d8dd3).
 
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925)
+- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172)
 
   Вычислить длину (в byte) символа UTF-8 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L8925):**
+  **Форма вызова [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L10172):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
@@ -668,13 +668,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_1463e704c4b4154e).
 
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982)
+- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636)
 
   Преобразование одного символа UCS-4  в многобайтовую последовательность UTF-8 .
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L8982):**
+  **Форма вызова [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10636):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
@@ -686,13 +686,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_adc30cec288227d4).
 
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950)
+- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197)
 
   Вычислить длину (в символах) ограниченной string UTF-8
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L8950):**
+  **Форма вызова [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L10197):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
@@ -704,13 +704,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_2dff577fc7fcdab5).
 
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893)
+- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288)
 
   Найти следующую легальную string UTF-8 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L8893):**
+  **Форма вызова [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10288):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
@@ -722,13 +722,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_2ae203aaf4047d5e).
 
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903)
+- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298)
 
   Найти следующую легальную string UTF-8 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L8903):**
+  **Форма вызова [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10298):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
@@ -740,13 +740,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_8dd06372deeb00e9).
 
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827)
+- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250)
 
   Найти предыдущую легальную string UTF-8 char in.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L8827):**
+  **Форма вызова [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10250):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
@@ -758,13 +758,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_a13930b2a05273c6).
 
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124)
+- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443)
 
   Изменить кодировку документа
 
   **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
-  **Форма вызова [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L9124):**
+  **Форма вызова [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10443):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
@@ -776,13 +776,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_b0ea4f7728cf491e).
 
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138)
+- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482)
 
   Прочитать кодировку документа
 
   **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
-  **Форма вызова [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L9138):**
+  **Форма вызова [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10482):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
@@ -794,11 +794,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_b4999d551a756095).
 
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522)
+- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-16 .
 
-  **Форма вызова [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9522):**
+  **Форма вызова [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11088):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -810,11 +810,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_bb669dd7d9c42054).
 
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560)
+- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-32 .
 
-  **Форма вызова [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9560):**
+  **Форма вызова [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11126):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -826,11 +826,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_984d1a666f433106).
 
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616)
+- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182)
 
   Устанавливает информацию о разрыве графемы для входной string UTF-8 .
 
-  **Форма вызова [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9616):**
+  **Форма вызова [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11182):**
 
   ```lm2
   text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -842,14 +842,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_b891eef88b9d3255).
 
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653)
+- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034)
 
   Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
 
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L9653):**
+  **Форма вызова [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L11034):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -861,14 +861,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_2853df539df9a409).
 
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662)
+- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043)
 
   Получает следующий символ Юникода в последовательности UTF-32 . index будет повышен до следующего символа.
 
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L9662):**
+  **Форма вызова [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L11043):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -880,14 +880,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_72611734c5fad56d).
 
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671)
+- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052)
 
   Прототип function
 
   **Результат:** символ Юникода, начинающийся с index; или
   #EOS, если обнаружен конец ввода
 
-  **Форма вызова [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L9671):**
+  **Форма вызова [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L11052):**
 
   ```lm2
   text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
@@ -909,9 +909,9 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: alias
+        const_char_ptr: alias
         size_t: len
-        return: c.uint16_t
+        return: uint16_t
         run:
             return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
 ```
@@ -925,7 +925,7 @@ Examples:
 
 Проверка ожидает нативный результат: `106`.
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libparserutils.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -942,13 +942,13 @@ Examples:
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Входной/выходной диапазон и оставшееся число байтов. Iconv обновляет адреса и остатки по мере преобразования; cd сохраняет состояние между порциями. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Имена целевой/исходной кодировки или набор преобразователей; dst принимает кодирование одной кодовой точки в соответствующих помощниках. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885)
+- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446)
 
   Преобразование одного кода Unicode в UTF-8.
 
   **Результат:** первый byte после недавно записанной последовательности UTF-8 .
 
-  **Форма вызова [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L9885):**
+  **Форма вызова [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11446):**
 
   ```lm2
   text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
@@ -960,13 +960,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_172dc0a169832184).
 
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L9871)
+- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11432)
 
   Эта function преобразует текст между кодировками, считывает и записывает в buffer.
 
   **Результат:** количество успешных конверсий или отрицательный error code.
 
-  **Форма вызова [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L9871):**
+  **Форма вызова [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11432):**
 
   ```lm2
   text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
@@ -978,13 +978,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9511f82395c650da).
 
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767)
+- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318)
 
   Эта function освобождает context, используемый для преобразования набора символов.
 
   **Результат:** 0 в случае успеха или -1 в случае неудачи.
 
-  **Форма вызова [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L9767):**
+  **Форма вызова [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11318):**
 
   ```lm2
   text\unicode\sdl\iconv_close(input_cd)
@@ -996,13 +996,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_994f5ea02e503ed1).
 
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792)
+- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353)
 
   Эта function выделяет context для указанного преобразования набора символов.
 
   **Результат:** handle, который должен быть освобожден с помощью SDL_iconv_close или SDL_ICONV_ERROR в случае сбоя.
 
-  **Форма вызова [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L9792):**
+  **Форма вызова [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11353):**
 
   ```lm2
   text\unicode\sdl\iconv_open(input_tocode input_fromcode)
@@ -1014,13 +1014,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af0ca4df868b57ca).
 
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917)
+- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464)
 
   Вспомогательная function для преобразования кодировки string за один вызов.
 
   **Результат:** новая string, преобразованная в новую кодировку, или NULL в случае ошибки.
 
-  **Форма вызова [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L9917):**
+  **Форма вызова [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11464):**
 
   ```lm2
   text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
@@ -1032,11 +1032,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c30d16424e8c326c).
 
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372)
+- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709)
 
   Преобразование buffer текста из одной кодовой страницы в другую.
 
-  **Форма вызова [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L8372):**
+  **Форма вызова [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9709):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
@@ -1048,11 +1048,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_da7b3914d672e787).
 
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385)
+- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735)
 
   Преобразование однобайтового символа из одной кодировки в другую.
 
-  **Форма вызова [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L8385):**
+  **Форма вызова [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9735):**
 
   ```lm2
   text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
@@ -1072,13 +1072,13 @@ Examples:
 | `len`, `lang`, `brks`, `maxlen` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Текущий адрес/остаток строки, начальная позиция или ёмкость назначения. Имена с bytes явно считают байты; wstr задаёт широкую строку. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899)
+- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478)
 
   Декодируйте string UTF-8  в обратном порядке, по одному коду Unicode за раз.
 
   **Результат:** предыдущий код Unicode в string.
 
-  **Форма вызова [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L9899):**
+  **Форма вызова [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11478):**
 
   ```lm2
   text\unicode\sdl\StepBackUTF8(input_start input_pstr)
@@ -1090,13 +1090,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8dce1d7a320a0bbf).
 
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945)
+- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492)
 
   Декодируйте string UTF-8 , по одному коду Unicode за раз.
 
   **Результат:** первый код Unicode в string.
 
-  **Форма вызова [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L9945):**
+  **Форма вызова [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11492):**
 
   ```lm2
   text\unicode\sdl\StepUTF8(input_pstr input_pslen)
@@ -1120,13 +1120,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f71fbcd8b02164bf).
 
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779)
+- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340)
 
   Подсчитайте количество кодовых точек в string UTF-8 .
 
   **Результат:** Длина (в кодовых точках, исключая нулевой терминатор) `src`.
 
-  **Форма вызова [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L9779):**
+  **Форма вызова [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11340):**
 
   ```lm2
   text\unicode\sdl\utf8strlen(input_str)
@@ -1138,13 +1138,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f6833a187aa35088).
 
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931)
+- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506)
 
   Подсчитайте количество кодовых точек в string UTF-8  до n byte.
 
   **Результат:** Длина (в кодовых точках, исключая нулевой терминатор) `src`, но не более `maxlen`.
 
-  **Форма вызова [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L9931):**
+  **Форма вызова [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11506):**
 
   ```lm2
   text\unicode\sdl\utf8strnlen(input_str input_bytes)
@@ -1156,13 +1156,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_04c99759c8a1ec7c).
 
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851)
+- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412)
 
   Это работает точно так же, как wcslen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (в значениях wchar_t, исключая нулевой терминатор) `wstr`.
 
-  **Форма вызова [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L9851):**
+  **Форма вызова [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11412):**
 
   ```lm2
   text\unicode\sdl\wcslen(input_wstr)
@@ -1174,13 +1174,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f96eeef53aa2484b).
 
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019)
+- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580)
 
   Это работает точно так же, как wcsnlen(), но не требует доступа к среде выполнения C.
 
   **Результат:** длина (широкими символами, исключая нулевой терминатор) `wstr`, но не более `maxlen`.
 
-  **Форма вызова [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L10019):**
+  **Форма вызова [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11580):**
 
   ```lm2
   text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
@@ -1192,9 +1192,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91eb041f35d1f136).
 
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632)
+- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986)
 
-  **Форма вызова [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L8632):**
+  **Форма вызова [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9986):**
 
   ```lm2
   text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
@@ -1206,11 +1206,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b6b84074b4d9a383).
 
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588)
+- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L8588):**
+  **Форма вызова [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L10023):**
 
   ```lm2
   text\unicode\gb\utf8_strlen(input_str)
@@ -1222,9 +1222,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_842915c2c0b900ee).
 
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621)
+- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975)
 
-  **Форма вызова [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L8621):**
+  **Форма вызова [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9975):**
 
   ```lm2
   text\unicode\gb\utf8_strnlen(input_str input_max_len)
@@ -1236,11 +1236,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9ca4fb80693dddb9).
 
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626)
+- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
-  **Форма вызова [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9626):**
+  **Форма вызова [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11192):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -1252,13 +1252,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_ca52386c878ed1f0).
 
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599)
+- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
   **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-  **Форма вызова [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9599):**
+  **Форма вызова [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11165):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -1270,11 +1270,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_db82fc500e67e2c2).
 
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636)
+- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-8 .
 
-  **Форма вызова [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L9636):**
+  **Форма вызова [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L11202):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -1292,13 +1292,13 @@ Examples:
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | Потоковый буфер/вектор и добавляемые данные с длиной. Item_size задаёт размер элемента, chunk_size — рост хранения; enc/csdetect настраивает определение кодировки. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998)
+- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342)
 
   Добавить данные в buffer memory
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L8998):**
+  **Форма вызова [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10342):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
@@ -1318,13 +1318,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_1e156a884096905a).
 
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392)
+- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870)
 
   Создать buffer memory
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
-  **Форма вызова [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L9392):**
+  **Форма вызова [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10870):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
@@ -1336,13 +1336,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_a69a57eb940bae13).
 
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288)
+- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766)
 
   Уничтожить buffer memory
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L9288):**
+  **Форма вызова [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10766):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
@@ -1354,13 +1354,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_b619cbe29f2671f5).
 
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032)
+- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376)
 
   Отбросить раздел buffer memory
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L9032):**
+  **Форма вызова [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10376):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
@@ -1372,13 +1372,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_10d0a5d1797e2861).
 
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295)
+- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773)
 
   Расширить объем пространства, выделенного для buffer memory.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L9295):**
+  **Форма вызова [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10773):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
@@ -1390,13 +1390,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_cb8a4a9f70641602).
 
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016)
+- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360)
 
   Вставка данных в buffer memory
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L9016):**
+  **Форма вызова [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10360):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
@@ -1408,9 +1408,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_acf24a41f17c67d9).
 
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300)
+- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778)
 
-  **Форма вызова [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L9300):**
+  **Форма вызова [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10778):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
@@ -1422,11 +1422,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_93d408d1105e17fa).
 
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150)
+- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494)
 
   Переместить текущую позицию stream
 
-  **Форма вызова [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L9150):**
+  **Форма вызова [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10494):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
@@ -1438,13 +1438,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_2c34957c0bb6eecd).
 
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097)
+- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459)
 
   Добавить данные во input stream
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L9097):**
+  **Форма вызова [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10459):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
@@ -1456,7 +1456,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_7942889af8a252d3).
 
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732)
+- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150)
 
   Создать input stream
 
@@ -1464,7 +1464,7 @@ Examples:
 
   Значение 0 определяется как источник кодирования с самым низким приоритетом (т. е. резервная кодировка по умолчанию). Помимо этого, никакая дальнейшая интерпретация источника кодирования не производится.
 
-  **Форма вызова [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L8732):**
+  **Форма вызова [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L10150):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
@@ -1476,13 +1476,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_4df13508fa7c1813).
 
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331)
+- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809)
 
   Уничтожить input stream
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L9331):**
+  **Форма вызова [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10809):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
@@ -1494,13 +1494,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_9cf443765e870cef).
 
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106)
+- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468)
 
   Вставить данные в stream в текущем местоположении
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L9106):**
+  **Форма вызова [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10468):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
@@ -1512,7 +1512,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_935aadb691a208c5).
 
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173)
+- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517)
 
   Посмотрите на символ в stream, который начинается со offset byte от курсора.
 
@@ -1525,7 +1525,7 @@ Examples:
 
   После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-  **Форма вызова [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L9173):**
+  **Форма вызова [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10517):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
@@ -1537,7 +1537,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_4a25dca357aa3913).
 
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188)
+- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532)
 
   Медленная форма css_inputstream_peek.
 
@@ -1550,7 +1550,7 @@ Examples:
 
   После того как курсор stream пройдёт символ, на который указывает результат этого вызова (то есть parserutils_inputstream_advance передвинет курсор за этот символ), действительность данных по возвращённому pointer больше не гарантируется. Поэтому разыменовывать pointer после того, как курсор прошёл соответствующие данные, — ошибка.
 
-  **Форма вызова [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L9188):**
+  **Форма вызова [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10532):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
@@ -1562,13 +1562,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_b79a2aa160f8aa4c).
 
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230)
+- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574)
 
   Добавить элемент в вектор
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L9230):**
+  **Форма вызова [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10574):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
@@ -1580,13 +1580,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_711ead8bf76592cd).
 
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366)
+- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844)
 
   Очистить вектор
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L9366):**
+  **Форма вызова [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10844):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_clear(input_vector)
@@ -1598,13 +1598,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_184c390952db5836).
 
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276)
+- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620)
 
   Создать вектор
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
-  **Форма вызова [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L9276):**
+  **Форма вызова [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10620):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
@@ -1616,13 +1616,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_08a182e582fef122).
 
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373)
+- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851)
 
   Уничтожить instance вектора
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L9373):**
+  **Форма вызова [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10851):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
@@ -1634,13 +1634,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_74e0c63baae83f74).
 
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244)
+- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588)
 
   Получите длину (в элементах) вектора.
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L9244):**
+  **Форма вызова [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10588):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
@@ -1652,13 +1652,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_8c0aae38811a975b).
 
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788)
+- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312)
 
   Просмотр элемента в векторе
 
   **Результат:** pointer на элемент или NULL, если его больше нет.
 
-  **Форма вызова [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L8788):**
+  **Форма вызова [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10312):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
@@ -1670,13 +1670,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_ab370ec5422c0da5).
 
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380)
+- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858)
 
   Удалить последний элемент из вектора
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L9380):**
+  **Форма вызова [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10858):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
@@ -1696,13 +1696,13 @@ Examples:
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Длина текста и язык для определения границ; brks принимает классы разрывов. Off/nextoff/prevoff задают позиции обхода UTF-8; codepoint — отдельный символ. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | Стек элементов, широкие строки для сравнения/поиска или параметры численного разбора. Endp получает конец числа, topage/frompage выбирают кодовые страницы. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829)
+- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390)
 
   Сравните две широкие string с нулевым завершением.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L9829):**
+  **Форма вызова [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11390):**
 
   ```lm2
   text\unicode\sdl\wcscmp(input_str1 input_str2)
@@ -1714,13 +1714,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f4a78867c528b5a7).
 
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840)
+- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401)
 
   Выделить копию широкой string.
 
   **Результат:** pointer на вновь выделенную широкую string.
 
-  **Форма вызова [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L9840):**
+  **Форма вызова [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11401):**
 
   ```lm2
   text\unicode\sdl\wcsdup(input_wstr)
@@ -1756,13 +1756,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5a93a0f7c9fda842).
 
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987)
+- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548)
 
   Сравните две широкие string до числа значений wchar_t.
 
   **Результат:** меньше нуля, если str1 "less than" str2, больше нуля, если str1 "greater than" str2, и ноль, если string совпадают точно.
 
-  **Форма вызова [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L9987):**
+  **Форма вызова [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11548):**
 
   ```lm2
   text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
@@ -1774,13 +1774,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_147056fcd3402bff).
 
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961)
+- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522)
 
   Найдите в широкой string, содержащей до n символов, первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L9961):**
+  **Форма вызова [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11522):**
 
   ```lm2
   text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
@@ -1792,13 +1792,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97897331e4104cd3).
 
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806)
+- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367)
 
   Найдите в широкой string первый instance определенной подстроки.
 
   **Результат:** pointer на первый instance `needle` в string или NULL, если он не найден.
 
-  **Форма вызова [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L9806):**
+  **Форма вызова [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11367):**
 
   ```lm2
   text\unicode\sdl\wcsstr(input_haystack input_needle)
@@ -1810,13 +1810,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef21f7e5b5e7854a).
 
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005)
+- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566)
 
   Разберите `long` по широкой string.
 
   **Результат:** проанализированный `long` или 0, если число не может быть проанализировано.
 
-  **Форма вызова [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L10005):**
+  **Форма вызова [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11566):**
 
   ```lm2
   text\unicode\sdl\wcstol(input_str input_endp input_base)
@@ -1828,11 +1828,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dbfe64c20694616d).
 
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442)
+- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763)
 
   Закройте handle перевода кодовой страницы.
 
-  **Форма вызова [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L8442):**
+  **Форма вызова [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9763):**
 
   ```lm2
   text\unicode\apr_util\xlate_close(input_convset)
@@ -1844,11 +1844,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9754210f03d3130e).
 
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431)
+- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752)
 
   Настройте преобразование текста из одной кодировки в другую.
 
-  **Форма вызова [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L8431):**
+  **Форма вызова [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9752):**
 
   ```lm2
   text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
@@ -1860,11 +1860,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3adafe90012d66e6).
 
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414)
+- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722)
 
   Узнайте, является ли указанное преобразование однобайтовым.
 
-  **Форма вызова [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L8414):**
+  **Форма вызова [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9722):**
 
   ```lm2
   text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
@@ -1876,11 +1876,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_26558b64b2b7c8b6).
 
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720)
+- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251)
 
   Ничего не делает. Это сохранено для двоичной совместимости.
 
-  **Форма вызова [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L9720):**
+  **Форма вызова [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L11251):**
 
   ```lm2
   text\unicode\libunibreak\init_linebreak()
@@ -1892,11 +1892,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_d24606064a58768e).
 
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726)
+- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257)
 
   Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-  **Форма вызова [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L9726):**
+  **Форма вызова [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L11257):**
 
   ```lm2
   text\unicode\libunibreak\init_wordbreak()
@@ -1908,14 +1908,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_4de5968266451706).
 
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705)
+- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236)
 
   Сообщает, может ли произойти разрыв строки между двумя символами Юникода. Это function-оболочка, предоставляющая простой интерфейс. Вообще говоря, вместо этого лучше использовать #set_linebreaks_utf32, поскольку сложные случаи совмещения знаков, пробелов и т. д. не могут быть корректно обработаны.
 
   **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
   #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
 
-  **Форма вызова [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L9705):**
+  **Форма вызова [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L11236):**
 
   ```lm2
   text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -1927,9 +1927,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_2478e5bc67112c89).
 
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489)
+- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840)
 
-  **Форма вызова [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L8489):**
+  **Форма вызова [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9840):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -1941,9 +1941,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6eeefe0602ba068d).
 
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499)
+- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850)
 
-  **Форма вызова [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L8499):**
+  **Форма вызова [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9850):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -1955,9 +1955,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_6962c9adda983a8a).
 
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504)
+- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855)
 
-  **Форма вызова [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L8504):**
+  **Форма вызова [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9855):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -1969,9 +1969,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_4c4d278fdc6084fe).
 
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514)
+- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865)
 
-  **Форма вызова [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L8514):**
+  **Форма вызова [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9865):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -1983,9 +1983,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_2807173db2507c60).
 
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524)
+- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875)
 
-  **Форма вызова [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L8524):**
+  **Форма вызова [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9875):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -1997,9 +1997,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_1829053fbb0edc07).
 
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529)
+- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880)
 
-  **Форма вызова [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L8529):**
+  **Форма вызова [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9880):**
 
   ```lm2
   text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -2011,13 +2011,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_324696f2076e537b).
 
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774)
+- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129)
 
   Преобразование string в значение ошибки parserutils
 
   **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
-  **Форма вызова [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L8774):**
+  **Форма вызова [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L10129):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
@@ -2029,13 +2029,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_99e3cf4a3252993f).
 
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688)
+- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724)
 
   Преобразование значения ошибки parserutils в string
 
   **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
-  **Форма вызова [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L8688):**
+  **Форма вызова [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10724):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_error_to_string(input_error)
@@ -2047,13 +2047,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_63e55d793af8587b).
 
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260)
+- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604)
 
   Создать stack
 
   **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
-  **Форма вызова [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L9260):**
+  **Форма вызова [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10604):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
@@ -2065,13 +2065,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_9ff3080f9aa1aa5d).
 
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343)
+- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821)
 
   Уничтожить instance stack
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L9343):**
+  **Форма вызова [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10821):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
@@ -2083,13 +2083,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_ef8677069caf987b).
 
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354)
+- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832)
 
   Получить pointer на текущий элемент в stack
 
   **Результат:** pointer на элемент в stack или NULL, если его нет.
 
-  **Форма вызова [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L9354):**
+  **Форма вызова [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10832):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
@@ -2101,13 +2101,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_911edf4d67cb15ec).
 
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216)
+- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560)
 
   Вытащить элемент из stack
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L9216):**
+  **Форма вызова [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10560):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
@@ -2119,13 +2119,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_62acb99751c38669).
 
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202)
+- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546)
 
   Поместите элемент в stack
 
   **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
-  **Форма вызова [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L9202):**
+  **Форма вызова [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10546):**
 
   ```lm2
   text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
@@ -2137,11 +2137,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.ru.md#method-capi_8ab6e302a470f631).
 
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532)
+- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
-  **Форма вызова [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9532):**
+  **Форма вызова [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11098):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -2153,13 +2153,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_f06785d5966c5853).
 
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505)
+- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
   **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-  **Форма вызова [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L9505):**
+  **Форма вызова [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L11071):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -2171,11 +2171,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_f8eac6bcfe9283d7).
 
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570)
+- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136)
 
   Устанавливает информацию о разрыве строки для входной строки UTF-32 .
 
-  **Форма вызова [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9570):**
+  **Форма вызова [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11136):**
 
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -2187,11 +2187,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_064a12979df5095d).
 
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542)
+- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
-  **Форма вызова [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L9542):**
+  **Форма вызова [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L11108):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -2203,11 +2203,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_cb2d23e092c29375).
 
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580)
+- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146)
 
   Устанавливает информацию о разбиении на слова для входной string UTF-32 .
 
-  **Форма вызова [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L9580):**
+  **Форма вызова [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L11146):**
 
   ```lm2
   text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -2219,9 +2219,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libunibreak.ru.md#method-capi_7f28fbd1caf64b93).
 
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687)
+- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218)
 
-  **Форма вызова [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L9687):**
+  **Форма вызова [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L11218):**
 
   ```lm2
   text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
@@ -2243,9 +2243,9 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.utf32_t: char1
-        c.utf32_t: char2
-        c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+        text\unicode\libunibreak\utf32_t: char1
+        text\unicode\libunibreak\utf32_t: char2
+        const_char_ptr: lang
         return: int
         run:
             return: text\unicode\is_line_breakable(char1 char2 lang)
@@ -2265,6 +2265,6 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libunibreak.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.

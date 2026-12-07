@@ -4,6 +4,7 @@ C99Help_systems_libvterm:
     []char: component "systems:libvterm"
     []char: revision "2026-12-06"
     []char: adapterFile "ui.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_libvterm.lmx"
     []char: methodGuide "help/systems_libvterm.md#method-capi_1c04d5e5b12cc7e6"
     Brief:
@@ -50,13 +51,13 @@ C99Help_systems_libvterm:
             []char: valueNotation "3"
     ---
     Contracts:
-        ObserveCursorRow :: (@c.VTerm: input0; c.lmx_systems_libvterm_readonly_char_397309c12c: input1; size_t: input2; size_t: nativeResult; return: int)
-        ObserveCursorCol :: (@c.VTerm: input0; c.lmx_systems_libvterm_readonly_char_397309c12c: input1; size_t: input2; size_t: nativeResult; return: int)
+        ObserveCursorRow :: (@ui\terminal\libvterm\VTerm: input0; const_char_ptr: input1; size_t: input2; size_t: nativeResult; return: int)
+        ObserveCursorCol :: (@ui\terminal\libvterm\VTerm: input0; const_char_ptr: input1; size_t: input2; size_t: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.VTerm: vt
-            c.lmx_systems_libvterm_readonly_char_397309c12c: bytes
+            @ui\terminal\libvterm\VTerm: vt
+            const_char_ptr: bytes
             size_t: len
             return: size_t
             run:
@@ -80,8 +81,8 @@ C99Help_systems_libvterm:
             []char: resultType "int"
             []char: expected "3"
         behavior:
-            @c.VTerm: vt
-            c.lmx_systems_libvterm_readonly_char_397309c12c: bytes
+            @ui\terminal\libvterm\VTerm: vt
+            const_char_ptr: bytes
             size_t: len
             @C99Help_systems_libvterm\Contracts\ObserveCursorRow: observeCursorRow
             @C99Help_systems_libvterm\Contracts\ObserveCursorCol: observeCursorCol
@@ -90,8 +91,8 @@ C99Help_systems_libvterm:
                 throws: copy(@observeCursorRow\throws) copy(@observeCursorCol\throws)
                 @C99Help_systems_libvterm\Contracts\ObserveCursorRow: savedCursorRow observeCursorRow
                 @C99Help_systems_libvterm\Contracts\ObserveCursorCol: savedCursorCol observeCursorCol
-                @c.VTerm: input00_00 vt
-                c.lmx_systems_libvterm_readonly_char_397309c12c: input00_01 bytes
+                @ui\terminal\libvterm\VTerm: input00_00 vt
+                const_char_ptr: input00_01 bytes
                 size_t: input00_02 len
                 size_t: actual00 C99Help_systems_libvterm\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3)

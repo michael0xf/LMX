@@ -4,6 +4,7 @@ C99Help_micro_mlp_tinn:
     []char: component "micro_mlp:tinn"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/micro_mlp_tinn.lmx"
     []char: methodGuide "help/micro_mlp_tinn.md#method-capi_4fb2d4d5251fa733"
     Brief:
@@ -53,13 +54,13 @@ C99Help_micro_mlp_tinn:
             []char: valueNotation "0.0"
     ---
     Contracts:
-        ObservePrediction :: (c.Tinn: input0; c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input1; c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input2; float: input3; float: nativeResult; return: float)
+        ObservePrediction :: (ml\tinn\Tinn: input0; const_float_ptr: input1; const_float_ptr: input2; float: input3; float: nativeResult; return: float)
     ---
     Examples:
         usage:
-            c.Tinn: arg1
-            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: in
-            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: tg
+            ml\tinn\Tinn: arg1
+            const_float_ptr: in
+            const_float_ptr: tg
             float: rate
             return: float
             run:
@@ -78,18 +79,18 @@ C99Help_micro_mlp_tinn:
             []char: resultType "float"
             []char: expected "0.5"
         behavior:
-            c.Tinn: arg1
-            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: in
-            c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: tg
+            ml\tinn\Tinn: arg1
+            const_float_ptr: in
+            const_float_ptr: tg
             float: rate
             @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: observePrediction
             return: int
             check:
                 throws: copy(@observePrediction\throws)
                 @C99Help_micro_mlp_tinn\Contracts\ObservePrediction: savedPrediction observePrediction
-                c.Tinn: input00_00 arg1
-                c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_01 in
-                c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: input00_02 tg
+                ml\tinn\Tinn: input00_00 arg1
+                const_float_ptr: input00_01 in
+                const_float_ptr: input00_02 tg
                 float: input00_03 rate
                 float: actual00 C99Help_micro_mlp_tinn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0.0)

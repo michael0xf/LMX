@@ -12,7 +12,7 @@ Translation, rotation and scaling build or modify a transformation matrix. Opera
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-transforms"></a>
 ## Translation, rotation and scale
@@ -28,11 +28,11 @@ Affine transformations and their translation, rotation and scale components.
 | `m` | Source 4 × 4 transform. |
 | `t`, `r`, `s` | Decomposition outputs: translation, rotation and scale; `s` holds three scale factors. |
 
-- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L21211)
+- [`math\linear\decompose`](../../docs/core_catalog/bindings/math.lm2#L19021)
 
   decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
 
-  **Call shape [`glm_decompose`](../../docs/core_catalog/bindings/math.lm2#L21211):**
+  **Call shape [`glm_decompose`](../../docs/core_catalog/bindings/math.lm2#L19021):**
 
   ```lm2
   math\linear\cglm\decompose(input_m input_t input_r input_s)
@@ -44,11 +44,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee4e3350297a7afc).
 
-- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20930)
+- [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18665)
 
   decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
 
-  **Call shape [`glm_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20930):**
+  **Call shape [`glm_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18665):**
 
   ```lm2
   math\linear\cglm\decompose_rs(input_m input_r input_s)
@@ -60,11 +60,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0750098ddcf7d710).
 
-- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20966)
+- [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18740)
 
   decompose scale vector
 
-  **Call shape [`glm_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20966):**
+  **Call shape [`glm_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18740):**
 
   ```lm2
   math\linear\cglm\decompose_scalev(input_m input_s)
@@ -76,9 +76,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_765c65b6bb15f26e).
 
-- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L21219)
+- [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L19029)
 
-  **Call shape [`glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L21219):**
+  **Call shape [`glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L19029):**
 
   ```lm2
   math\linear\cglm\glmc_decompose(input_m input_t input_r input_s)
@@ -90,9 +90,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3236caa3369e151c).
 
-- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20937)
+- [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18672)
 
-  **Call shape [`glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L20937):**
+  **Call shape [`glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18672):**
 
   ```lm2
   math\linear\cglm\glmc_decompose_rs(input_m input_r input_s)
@@ -104,9 +104,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_98925863688f663d).
 
-- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20972)
+- [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18746)
 
-  **Call shape [`glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L20972):**
+  **Call shape [`glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L18746):**
 
   ```lm2
   math\linear\cglm\glmc_decompose_scalev(input_m input_s)
@@ -118,11 +118,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf7337b30664a723).
 
-- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L22253)
+- [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L20022)
 
   decompose affine transform, TODO: extract shear factors. DON'T pass projected matrix here
 
-  **Call shape [`glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L22253):**
+  **Call shape [`glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L20022):**
 
   ```lm2
   math\linear\cglm\glms_decompose(input_m input_t input_r input_s)
@@ -134,11 +134,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3966b093b128b866).
 
-- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L22213)
+- [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19858)
 
   decompose rotation matrix (mat4) and scale vector [Sx, Sy, Sz] DON'T pass projected matrix here
 
-  **Call shape [`glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L22213):**
+  **Call shape [`glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L19858):**
 
   ```lm2
   math\linear\cglm\glms_decompose_rs(input_m input_r input_s)
@@ -150,13 +150,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c354b7e8d10cf671).
 
-- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L11157)
+- [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13443)
 
   decompose scale vector
 
   **Result:** scale vector (Sx, Sy, Sz)
 
-  **Call shape [`glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L11157):**
+  **Call shape [`glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L13443):**
 
   ```lm2
   math\linear\cglm\glms_decompose_scalev(input_m)
@@ -179,11 +179,11 @@ Affine transformations and their translation, rotation and scale components.
 | `ord` | Euler axis order for the operation that accepts an explicit order. |
 | `dest` | Destination matrix; `glms_*` returns it by value. |
 
-- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L23601)
+- [`math\linear\euler`](../../docs/core_catalog/bindings/math.lm2#L21758)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler`](../../docs/core_catalog/bindings/math.lm2#L23601):**
+  **Call shape [`glm_euler`](../../docs/core_catalog/bindings/math.lm2#L21758):**
 
   ```lm2
   math\linear\cglm\euler(input_angles input_dest)
@@ -195,11 +195,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b5a142f8a83dc26).
 
-- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20949)
+- [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18723)
 
   extract euler angles (in radians) using xyz order
 
-  **Call shape [`glm_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20949):**
+  **Call shape [`glm_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18723):**
 
   ```lm2
   math\linear\cglm\euler_angles(input_m input_dest)
@@ -211,11 +211,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e2bac74ff3f0483).
 
-- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23549)
+- [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21702)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23549):**
+  **Call shape [`glm_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21702):**
 
   ```lm2
   math\linear\cglm\euler_by_order(input_angles input_ord input_dest)
@@ -227,11 +227,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25b0fb5a8eeaa8f2).
 
-- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L9528)
+- [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L10343)
 
   Types: enum glm_euler_seq
 
-  **Call shape [`glm_euler_order`](../../docs/core_catalog/bindings/math.lm2#L9528):**
+  **Call shape [`glm_euler_order`](../../docs/core_catalog/bindings/math.lm2#L10343):**
 
   ```lm2
   math\linear\cglm\euler_order(input_ord)
@@ -243,11 +243,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2367eaea45e994ce).
 
-- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23608)
+- [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21765)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23608):**
+  **Call shape [`glm_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21765):**
 
   ```lm2
   math\linear\cglm\euler_xyz(input_angles input_dest)
@@ -259,11 +259,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cd73a15c2f8d075c).
 
-- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23615)
+- [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21772)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23615):**
+  **Call shape [`glm_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21772):**
 
   ```lm2
   math\linear\cglm\euler_xzy(input_angles input_dest)
@@ -275,11 +275,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3151f28edabae23f).
 
-- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23622)
+- [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21779)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23622):**
+  **Call shape [`glm_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21779):**
 
   ```lm2
   math\linear\cglm\euler_yxz(input_angles input_dest)
@@ -291,11 +291,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61e19178f28b2ac).
 
-- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23629)
+- [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21786)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23629):**
+  **Call shape [`glm_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21786):**
 
   ```lm2
   math\linear\cglm\euler_yzx(input_angles input_dest)
@@ -307,11 +307,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f12ffc562ae2e325).
 
-- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23636)
+- [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21793)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23636):**
+  **Call shape [`glm_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21793):**
 
   ```lm2
   math\linear\cglm\euler_zxy(input_angles input_dest)
@@ -323,11 +323,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_134aadb293e1d4c4).
 
-- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23643)
+- [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21800)
 
   build rotation matrix from euler angles
 
-  **Call shape [`glm_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23643):**
+  **Call shape [`glm_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21800):**
 
   ```lm2
   math\linear\cglm\euler_zyx(input_angles input_dest)
@@ -339,11 +339,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d5f2c6009e708c3).
 
-- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L21681)
+- [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L18462)
 
   rotate existing transform matrix around given axis by angle at ORIGIN (0,0,0)
 
-  **Call shape [`glm_rotate`](../../docs/core_catalog/bindings/math.lm2#L21681):**
+  **Call shape [`glm_rotate`](../../docs/core_catalog/bindings/math.lm2#L18462):**
 
   ```lm2
   math\linear\cglm\rotate(input_m input_angle input_axis)
@@ -355,11 +355,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_674e797456f0faf7).
 
-- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19685)
+- [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713)
 
   rotate existing 2d transform matrix around Z axis by angle and store result in same matrix
 
-  **Call shape [`glm_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19685):**
+  **Call shape [`glm_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16713):**
 
   ```lm2
   math\linear\cglm\rotate2d(input_m input_angle)
@@ -371,11 +371,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f9961a304b5c67f7).
 
-- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19692)
+- [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16720)
 
   creates NEW rotation matrix by angle around Z axis
 
-  **Call shape [`glm_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19692):**
+  **Call shape [`glm_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16720):**
 
   ```lm2
   math\linear\cglm\rotate2d_make(input_m input_angle)
@@ -387,11 +387,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3010c38543d4eac7).
 
-- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19809)
+- [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16837)
 
   rotate existing 2d transform matrix around Z axis by angle and store result in dest
 
-  **Call shape [`glm_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19809):**
+  **Call shape [`glm_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16837):**
 
   ```lm2
   math\linear\cglm\rotate2d_to(input_m input_angle input_dest)
@@ -403,11 +403,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca370cce394b41f2).
 
-- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21154)
+- [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18856)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
-  **Call shape [`glm_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21154):**
+  **Call shape [`glm_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18856):**
 
   ```lm2
   math\linear\cglm\rotate_at(input_m input_pivot input_angle input_axis)
@@ -419,11 +419,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_260c78ee7f12c095).
 
-- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21163)
+- [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18865)
 
   creates NEW rotation matrix by angle and axis at given point
 
-  **Call shape [`glm_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21163):**
+  **Call shape [`glm_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18865):**
 
   ```lm2
   math\linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
@@ -435,11 +435,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_994e77361ae3db02).
 
-- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21689)
+- [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18470)
 
   creates NEW rotation matrix by angle and axis
 
-  **Call shape [`glm_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21689):**
+  **Call shape [`glm_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18470):**
 
   ```lm2
   math\linear\cglm\rotate_make(input_m input_angle input_axis)
@@ -451,11 +451,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ec7a8aa41339ef).
 
-- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21566)
+- [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17824)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
-  **Call shape [`glm_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21566):**
+  **Call shape [`glm_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17824):**
 
   ```lm2
   math\linear\cglm\rotate_x(input_m input_angle input_dest)
@@ -467,11 +467,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e8c1251aace1671).
 
-- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21574)
+- [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17832)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
-  **Call shape [`glm_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21574):**
+  **Call shape [`glm_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17832):**
 
   ```lm2
   math\linear\cglm\rotate_y(input_m input_angle input_dest)
@@ -483,11 +483,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45dfe06757905527).
 
-- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21582)
+- [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17840)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
-  **Call shape [`glm_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21582):**
+  **Call shape [`glm_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17840):**
 
   ```lm2
   math\linear\cglm\rotate_z(input_m input_angle input_dest)
@@ -499,11 +499,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b7f12150a81bf3d).
 
-- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L21697)
+- [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L18478)
 
   rotate existing transform matrix around given axis by angle
 
-  **Call shape [`glm_rotated`](../../docs/core_catalog/bindings/math.lm2#L21697):**
+  **Call shape [`glm_rotated`](../../docs/core_catalog/bindings/math.lm2#L18478):**
 
   ```lm2
   math\linear\cglm\rotated(input_m input_angle input_axis)
@@ -515,11 +515,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_848fc83c8915ade9).
 
-- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L19699)
+- [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16727)
 
   rotate existing transform matrix by angle
 
-  **Call shape [`glm_rotated2d`](../../docs/core_catalog/bindings/math.lm2#L19699):**
+  **Call shape [`glm_rotated2d`](../../docs/core_catalog/bindings/math.lm2#L16727):**
 
   ```lm2
   math\linear\cglm\rotated2d(input_m input_angle)
@@ -531,11 +531,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_604e23129874b13a).
 
-- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21172)
+- [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18874)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
-  **Call shape [`glm_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21172):**
+  **Call shape [`glm_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18874):**
 
   ```lm2
   math\linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
@@ -547,11 +547,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cd8e0db8076921).
 
-- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21590)
+- [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17848)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
-  **Call shape [`glm_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21590):**
+  **Call shape [`glm_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17848):**
 
   ```lm2
   math\linear\cglm\rotated_x(input_m input_angle input_dest)
@@ -563,11 +563,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ced4a3765ba1660c).
 
-- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21598)
+- [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17856)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
-  **Call shape [`glm_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21598):**
+  **Call shape [`glm_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17856):**
 
   ```lm2
   math\linear\cglm\rotated_y(input_m input_angle input_dest)
@@ -579,11 +579,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c082ad52be71356).
 
-- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21606)
+- [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17864)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
-  **Call shape [`glm_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21606):**
+  **Call shape [`glm_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17864):**
 
   ```lm2
   math\linear\cglm\rotated_z(input_m input_angle input_dest)
@@ -595,11 +595,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7c3f3854b4b6eec).
 
-- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L21705)
+- [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L18486)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
-  **Call shape [`glm_spin`](../../docs/core_catalog/bindings/math.lm2#L21705):**
+  **Call shape [`glm_spin`](../../docs/core_catalog/bindings/math.lm2#L18486):**
 
   ```lm2
   math\linear\cglm\spin(input_m input_angle input_axis)
@@ -611,11 +611,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f188d36ef0d6a7e4).
 
-- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L21713)
+- [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L18494)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
-  **Call shape [`glm_spinned`](../../docs/core_catalog/bindings/math.lm2#L21713):**
+  **Call shape [`glm_spinned`](../../docs/core_catalog/bindings/math.lm2#L18494):**
 
   ```lm2
   math\linear\cglm\spinned(input_m input_angle input_axis)
@@ -627,9 +627,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79f97dce923f2325).
 
-- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L23649)
+- [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21806)
 
-  **Call shape [`glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L23649):**
+  **Call shape [`glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L21806):**
 
   ```lm2
   math\linear\cglm\glmc_euler(input_angles input_dest)
@@ -641,9 +641,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24490ebfaa3b79b8).
 
-- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20955)
+- [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18729)
 
-  **Call shape [`glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L20955):**
+  **Call shape [`glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L18729):**
 
   ```lm2
   math\linear\cglm\glmc_euler_angles(input_m input_dest)
@@ -655,9 +655,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bb82a22e4078e6d).
 
-- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23536)
+- [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21689)
 
-  **Call shape [`glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23536):**
+  **Call shape [`glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L21689):**
 
   ```lm2
   math\linear\cglm\glmc_euler_by_order(input_angles input_axis input_dest)
@@ -669,9 +669,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13687b33e6dd1e01).
 
-- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23655)
+- [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21812)
 
-  **Call shape [`glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L23655):**
+  **Call shape [`glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L21812):**
 
   ```lm2
   math\linear\cglm\glmc_euler_xyz(input_angles input_dest)
@@ -683,9 +683,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b94690fd3109323).
 
-- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23661)
+- [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21818)
 
-  **Call shape [`glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L23661):**
+  **Call shape [`glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L21818):**
 
   ```lm2
   math\linear\cglm\glmc_euler_xzy(input_angles input_dest)
@@ -697,9 +697,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cf29b3cc93f5966).
 
-- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23667)
+- [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21824)
 
-  **Call shape [`glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L23667):**
+  **Call shape [`glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L21824):**
 
   ```lm2
   math\linear\cglm\glmc_euler_yxz(input_angles input_dest)
@@ -711,9 +711,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_089e817ecfbdadfd).
 
-- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23673)
+- [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21830)
 
-  **Call shape [`glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L23673):**
+  **Call shape [`glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L21830):**
 
   ```lm2
   math\linear\cglm\glmc_euler_yzx(input_angles input_dest)
@@ -725,9 +725,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e5c23f59835ffd5).
 
-- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23679)
+- [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21836)
 
-  **Call shape [`glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L23679):**
+  **Call shape [`glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L21836):**
 
   ```lm2
   math\linear\cglm\glmc_euler_zxy(input_angles input_dest)
@@ -739,9 +739,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c9743ec23174a74f).
 
-- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23685)
+- [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21842)
 
-  **Call shape [`glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L23685):**
+  **Call shape [`glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L21842):**
 
   ```lm2
   math\linear\cglm\glmc_euler_zyx(input_angles input_dest)
@@ -753,9 +753,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_687f287b1d6a5af8).
 
-- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L21645)
+- [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18426)
 
-  **Call shape [`glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L21645):**
+  **Call shape [`glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L18426):**
 
   ```lm2
   math\linear\cglm\glmc_rotate(input_m input_angle input_axis)
@@ -767,9 +767,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_504c959727116bc2).
 
-- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19672)
+- [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16700)
 
-  **Call shape [`glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19672):**
+  **Call shape [`glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16700):**
 
   ```lm2
   math\linear\cglm\glmc_rotate2d(input_m input_angle)
@@ -781,9 +781,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7fde0eb18d3f0bd).
 
-- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19678)
+- [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16706)
 
-  **Call shape [`glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19678):**
+  **Call shape [`glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16706):**
 
   ```lm2
   math\linear\cglm\glmc_rotate2d_make(input_m input_angle)
@@ -795,9 +795,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c8bcac42bcc748a).
 
-- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19801)
+- [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16829)
 
-  **Call shape [`glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19801):**
+  **Call shape [`glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16829):**
 
   ```lm2
   math\linear\cglm\glmc_rotate2d_to(input_m input_angle input_dest)
@@ -809,9 +809,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d229b74c5f2ac8a3).
 
-- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21129)
+- [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18831)
 
-  **Call shape [`glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L21129):**
+  **Call shape [`glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18831):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_at(input_m input_pivot input_angle input_axis)
@@ -823,9 +823,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_808010da50ff98e3).
 
-- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21137)
+- [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18839)
 
-  **Call shape [`glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L21137):**
+  **Call shape [`glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L18839):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_atm(input_m input_pivot input_angle input_axis)
@@ -837,9 +837,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e9a2e88d2151de5).
 
-- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21652)
+- [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18433)
 
-  **Call shape [`glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L21652):**
+  **Call shape [`glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L18433):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_make(input_m input_angle input_axis)
@@ -851,9 +851,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1963a26a41ea9ba4).
 
-- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21618)
+- [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17876)
 
-  **Call shape [`glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L21618):**
+  **Call shape [`glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L17876):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_x(input_m input_rad input_dest)
@@ -865,9 +865,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3e1eb07abd48f16).
 
-- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21625)
+- [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17883)
 
-  **Call shape [`glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L21625):**
+  **Call shape [`glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L17883):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_y(input_m input_rad input_dest)
@@ -879,9 +879,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c57e5bc4feafa26).
 
-- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21632)
+- [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17890)
 
-  **Call shape [`glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L21632):**
+  **Call shape [`glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L17890):**
 
   ```lm2
   math\linear\cglm\glmc_rotate_z(input_m input_rad input_dest)
@@ -893,9 +893,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_448f311b0c170f38).
 
-- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L21659)
+- [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18440)
 
-  **Call shape [`glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L21659):**
+  **Call shape [`glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L18440):**
 
   ```lm2
   math\linear\cglm\glmc_rotated(input_m input_angle input_axis)
@@ -907,9 +907,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d7ee7b4be4a50c5).
 
-- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21145)
+- [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18847)
 
-  **Call shape [`glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L21145):**
+  **Call shape [`glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18847):**
 
   ```lm2
   math\linear\cglm\glmc_rotated_at(input_m input_pivot input_angle input_axis)
@@ -921,9 +921,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c7bc5e0d695c0cb).
 
-- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21544)
+- [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17802)
 
-  **Call shape [`glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L21544):**
+  **Call shape [`glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L17802):**
 
   ```lm2
   math\linear\cglm\glmc_rotated_x(input_m input_angle input_dest)
@@ -935,9 +935,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7f55c5a33a8f718).
 
-- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21551)
+- [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17809)
 
-  **Call shape [`glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L21551):**
+  **Call shape [`glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L17809):**
 
   ```lm2
   math\linear\cglm\glmc_rotated_y(input_m input_angle input_dest)
@@ -949,9 +949,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1131a1cd357db59a).
 
-- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21558)
+- [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17816)
 
-  **Call shape [`glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L21558):**
+  **Call shape [`glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L17816):**
 
   ```lm2
   math\linear\cglm\glmc_rotated_z(input_m input_angle input_dest)
@@ -963,9 +963,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_faa3770f45edd9cc).
 
-- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L21666)
+- [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18447)
 
-  **Call shape [`glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L21666):**
+  **Call shape [`glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L18447):**
 
   ```lm2
   math\linear\cglm\glmc_spin(input_m input_angle input_axis)
@@ -977,9 +977,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53088fc0066ffbd7).
 
-- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L21673)
+- [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18454)
 
-  **Call shape [`glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L21673):**
+  **Call shape [`glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L18454):**
 
   ```lm2
   math\linear\cglm\glmc_spinned(input_m input_angle input_axis)
@@ -991,13 +991,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00ba0b6d639fe725).
 
-- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L11164)
+- [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13450)
 
   extract euler angles (in radians) using xyz order
 
   **Result:** angles vector [x, y, z]
 
-  **Call shape [`glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L11164):**
+  **Call shape [`glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L13450):**
 
   ```lm2
   math\linear\cglm\glms_euler_angles(input_m)
@@ -1009,13 +1009,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_03bd77ff589b850d).
 
-- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L24983)
+- [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23208)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L24983):**
+  **Call shape [`glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L23208):**
 
   ```lm2
   math\linear\cglm\glms_euler_by_order(input_angles input_ord)
@@ -1027,13 +1027,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1e22124add70ee9).
 
-- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L13582)
+- [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27775)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L13582):**
+  **Call shape [`glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L27775):**
 
   ```lm2
   math\linear\cglm\glms_euler_xyz(input_angles)
@@ -1045,13 +1045,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aa101906f5ff035).
 
-- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L13589)
+- [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27782)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L13589):**
+  **Call shape [`glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L27782):**
 
   ```lm2
   math\linear\cglm\glms_euler_xzy(input_angles)
@@ -1063,13 +1063,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_487f4d552ff46034).
 
-- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L13596)
+- [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27789)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L13596):**
+  **Call shape [`glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L27789):**
 
   ```lm2
   math\linear\cglm\glms_euler_yxz(input_angles)
@@ -1081,13 +1081,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_404231bc66f827bc).
 
-- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L13603)
+- [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27796)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L13603):**
+  **Call shape [`glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L27796):**
 
   ```lm2
   math\linear\cglm\glms_euler_yzx(input_angles)
@@ -1099,13 +1099,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f5e3d9d504a6c62).
 
-- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L13610)
+- [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27803)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L13610):**
+  **Call shape [`glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L27803):**
 
   ```lm2
   math\linear\cglm\glms_euler_zxy(input_angles)
@@ -1117,13 +1117,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d25f7221f4843e6).
 
-- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L13617)
+- [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27810)
 
   build rotation matrix from euler angles
 
   **Result:** rotation matrix
 
-  **Call shape [`glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L13617):**
+  **Call shape [`glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L27810):**
 
   ```lm2
   math\linear\cglm\glms_euler_zyx(input_angles)
@@ -1135,13 +1135,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4dca3d499e2d8e29).
 
-- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L22670)
+- [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19786)
 
   rotate existing transform matrix around given axis by angle
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L22670):**
+  **Call shape [`glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L19786):**
 
   ```lm2
   math\linear\cglm\glms_rotate(input_m input_angle input_axis)
@@ -1153,13 +1153,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79c1de3a9c9c3825).
 
-- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19927)
+- [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L17100)
 
   rotate existing 2d transform matrix around given axis by angle
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L19927):**
+  **Call shape [`glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L17100):**
 
   ```lm2
   math\linear\cglm\glms_rotate2d(input_m input_angle)
@@ -1171,13 +1171,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1761efb7885599e9).
 
-- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15759)
+- [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9247)
 
   creates NEW 2d rotation matrix by angle and axis
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15759):**
+  **Call shape [`glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L9247):**
 
   ```lm2
   math\linear\cglm\glms_rotate2d_make(input_angle)
@@ -1189,13 +1189,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3acabfab1c23df1f).
 
-- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19935)
+- [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17108)
 
   rotate existing 2d transform matrix around given axis by angle
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19935):**
+  **Call shape [`glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17108):**
 
   ```lm2
   math\linear\cglm\glms_rotate2d_to(input_m input_angle)
@@ -1207,13 +1207,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d3c88112b76ab2d).
 
-- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22326)
+- [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19959)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L22326):**
+  **Call shape [`glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L19959):**
 
   ```lm2
   math\linear\cglm\glms_rotate_at(input_m input_pivot input_angle input_axis)
@@ -1225,13 +1225,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1bf53f7ceb2572).
 
-- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L25366)
+- [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23178)
 
   creates NEW rotation matrix by angle and axis at given point
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L25366):**
+  **Call shape [`glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L23178):**
 
   ```lm2
   math\linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
@@ -1243,13 +1243,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d03a608364ab0b2).
 
-- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L26907)
+- [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14968)
 
   creates NEW rotation matrix by angle and axis
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L26907):**
+  **Call shape [`glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14968):**
 
   ```lm2
   math\linear\cglm\glms_rotate_make(input_angle input_axis)
@@ -1261,13 +1261,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abc30726c7edb673).
 
-- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L22388)
+- [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L19159)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L22388):**
+  **Call shape [`glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L19159):**
 
   ```lm2
   math\linear\cglm\glms_rotate_x(input_m input_angle)
@@ -1279,13 +1279,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_640cac6493bc0d69).
 
-- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L22396)
+- [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L19167)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L22396):**
+  **Call shape [`glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L19167):**
 
   ```lm2
   math\linear\cglm\glms_rotate_y(input_m input_angle)
@@ -1297,13 +1297,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ad2dadf2660013d).
 
-- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L22404)
+- [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L19175)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L22404):**
+  **Call shape [`glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L19175):**
 
   ```lm2
   math\linear\cglm\glms_rotate_z(input_m input_angle)
@@ -1315,13 +1315,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7dce83d7b211f764).
 
-- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L22679)
+- [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19795)
 
   rotate existing transform matrix around given axis by angle
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L22679):**
+  **Call shape [`glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L19795):**
 
   ```lm2
   math\linear\cglm\glms_rotated(input_m input_angle input_axis)
@@ -1333,13 +1333,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f4738b9e1ffee8c).
 
-- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L22336)
+- [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19969)
 
   rotate existing transform around given axis by angle at given pivot point (rotation center)
 
   **Result:** affine transform
 
-  **Call shape [`glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L22336):**
+  **Call shape [`glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L19969):**
 
   ```lm2
   math\linear\cglm\glms_rotated_at(input_m input_pivot input_angle input_axis)
@@ -1351,13 +1351,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f78dacd289a42016).
 
-- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L22412)
+- [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L19183)
 
   rotate existing transform matrix around X axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L22412):**
+  **Call shape [`glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L19183):**
 
   ```lm2
   math\linear\cglm\glms_rotated_x(input_m input_angle)
@@ -1369,13 +1369,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_95cb96c9ffc1b0a5).
 
-- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L22420)
+- [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L19191)
 
   rotate existing transform matrix around Y axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L22420):**
+  **Call shape [`glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L19191):**
 
   ```lm2
   math\linear\cglm\glms_rotated_y(input_m input_angle)
@@ -1387,13 +1387,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fccbb0076ad6baf4).
 
-- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L22428)
+- [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L19199)
 
   rotate existing transform matrix around Z axis by angle and store result in dest
 
   **Result:** rotated matrix
 
-  **Call shape [`glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L22428):**
+  **Call shape [`glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L19199):**
 
   ```lm2
   math\linear\cglm\glms_rotated_z(input_m input_angle)
@@ -1405,13 +1405,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e3d114dbc78b828).
 
-- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L22688)
+- [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19804)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
   **Result:** affine transform
 
-  **Call shape [`glms_spin`](../../docs/core_catalog/bindings/math.lm2#L22688):**
+  **Call shape [`glms_spin`](../../docs/core_catalog/bindings/math.lm2#L19804):**
 
   ```lm2
   math\linear\cglm\glms_spin(input_m input_angle input_axis)
@@ -1423,13 +1423,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26a958d89488bff9).
 
-- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L22697)
+- [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19813)
 
   rotate existing transform matrix around given axis by angle around self (doesn't affected by position)
 
   **Result:** affine transform
 
-  **Call shape [`glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L22697):**
+  **Call shape [`glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L19813):**
 
   ```lm2
   math\linear\cglm\glms_spinned(input_m input_angle input_axis)
@@ -1450,7 +1450,7 @@ Affine transformations and their translation, rotation and scale components.
 | `dest` | Destination matrix; `glms_*` returns a structure by value. |
 | `mat`, `m` | Matrix to invert in place. Fast rigid-transform forms expect rotation and translation. |
 
-- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10960)
+- [`math\linear\inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13202)
 
   inverse orthonormal rotation + translation matrix (ridig-body)
 
@@ -1463,7 +1463,7 @@ Affine transformations and their translation, rotation and scale components.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10960):**
+  **Call shape [`glm_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13202):**
 
   ```lm2
   math\linear\cglm\inv_tr(input_mat)
@@ -1475,11 +1475,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_19e57f9925f5bc06).
 
-- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L10761)
+- [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L13003)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
-  **Call shape [`glm_mul`](../../docs/core_catalog/bindings/math.lm2#L10761):**
+  **Call shape [`glm_mul`](../../docs/core_catalog/bindings/math.lm2#L13003):**
 
   ```lm2
   math\linear\cglm\mul(input_m1 input_m2 input_dest)
@@ -1491,11 +1491,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abb128b2e2eccbd4).
 
-- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10769)
+- [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13011)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
-  **Call shape [`glm_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10769):**
+  **Call shape [`glm_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13011):**
 
   ```lm2
   math\linear\cglm\mul_rot(input_m1 input_m2 input_dest)
@@ -1507,9 +1507,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b22350a52c100b7).
 
-- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10944)
+- [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13186)
 
-  **Call shape [`glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L10944):**
+  **Call shape [`glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13186):**
 
   ```lm2
   math\linear\cglm\glmc_inv_tr(input_mat)
@@ -1521,11 +1521,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0b5fd4429197724).
 
-- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L10738)
+- [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12980)
 
   affine-mat
 
-  **Call shape [`glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L10738):**
+  **Call shape [`glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12980):**
 
   ```lm2
   math\linear\cglm\glmc_mul(input_m1 input_m2 input_dest)
@@ -1537,9 +1537,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_467db865ea87fa70).
 
-- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10745)
+- [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12987)
 
-  **Call shape [`glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L10745):**
+  **Call shape [`glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12987):**
 
   ```lm2
   math\linear\cglm\glmc_mul_rot(input_m1 input_m2 input_dest)
@@ -1551,7 +1551,7 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d60c1167076b0276).
 
-- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L11103)
+- [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13375)
 
   inverse orthonormal rotation + translation matrix (ridig-body)
 
@@ -1566,7 +1566,7 @@ Affine transformations and their translation, rotation and scale components.
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L11103):**
+  **Call shape [`glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L13375):**
 
   ```lm2
   math\linear\cglm\glms_inv_tr(input_m)
@@ -1578,13 +1578,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d67d01b3093a633).
 
-- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L11127)
+- [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13399)
 
   this is similar to glms_mat4_mul but specialized to affine transform
 
   **Result:** destination matrix
 
-  **Call shape [`glms_mul`](../../docs/core_catalog/bindings/math.lm2#L11127):**
+  **Call shape [`glms_mul`](../../docs/core_catalog/bindings/math.lm2#L13399):**
 
   ```lm2
   math\linear\cglm\glms_mul(input_m1 input_m2)
@@ -1596,13 +1596,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3d8c2fae79ca6db).
 
-- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L11135)
+- [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13407)
 
   this is similar to glm_mat4_mul but specialized to affine transform
 
   **Result:** destination matrix
 
-  **Call shape [`glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L11135):**
+  **Call shape [`glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L13407):**
 
   ```lm2
   math\linear\cglm\glms_mul_rot(input_m1 input_m2)
@@ -1623,11 +1623,11 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `s` | `v` specifies per-axis scaling (two or three components); `s` applies one scale to all axes. |
 | `dest` | Separate destination in `_to` forms; `glms_*` returns the matrix by value. |
 
-- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L21014)
+- [`math\linear\scale`](../../docs/core_catalog/bindings/math.lm2#L18788)
 
   scales existing transform matrix by v vector and stores result in same matrix
 
-  **Call shape [`glm_scale`](../../docs/core_catalog/bindings/math.lm2#L21014):**
+  **Call shape [`glm_scale`](../../docs/core_catalog/bindings/math.lm2#L18788):**
 
   ```lm2
   math\linear\cglm\scale(input_m input_v)
@@ -1639,11 +1639,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53c148b2166e98da).
 
-- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L19536)
+- [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L16950)
 
   scales existing 2d transform matrix by v vector and stores result in same matrix
 
-  **Call shape [`glm_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19536):**
+  **Call shape [`glm_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16950):**
 
   ```lm2
   math\linear\cglm\scale2d(input_m input_v)
@@ -1655,11 +1655,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af764a2fede23380).
 
-- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19543)
+- [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16957)
 
   creates NEW 2d scale matrix by v vector
 
-  **Call shape [`glm_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19543):**
+  **Call shape [`glm_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16957):**
 
   ```lm2
   math\linear\cglm\scale2d_make(input_m input_v)
@@ -1671,11 +1671,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f612b2ae40f1dfd9).
 
-- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19599)
+- [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L17013)
 
   scale existing 2d transform matrix by v vector and store result in dest
 
-  **Call shape [`glm_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19599):**
+  **Call shape [`glm_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L17013):**
 
   ```lm2
   math\linear\cglm\scale2d_to(input_m input_v input_dest)
@@ -1687,11 +1687,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_644c881e932eb184).
 
-- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19745)
+- [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16773)
 
   applies uniform scale to existing 2d transform matrix v = [s, s] and stores result in same matrix
 
-  **Call shape [`glm_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19745):**
+  **Call shape [`glm_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16773):**
 
   ```lm2
   math\linear\cglm\scale2d_uni(input_m input_s)
@@ -1703,11 +1703,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a02c47a1c0722a2).
 
-- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L21021)
+- [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L18795)
 
   creates NEW scale matrix by v vector
 
-  **Call shape [`glm_scale_make`](../../docs/core_catalog/bindings/math.lm2#L21021):**
+  **Call shape [`glm_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18795):**
 
   ```lm2
   math\linear\cglm\scale_make(input_m input_v)
@@ -1719,11 +1719,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1806d00676d6abb3).
 
-- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L21077)
+- [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L18932)
 
   scale existing transform matrix by v vector and store result in dest
 
-  **Call shape [`glm_scale_to`](../../docs/core_catalog/bindings/math.lm2#L21077):**
+  **Call shape [`glm_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18932):**
 
   ```lm2
   math\linear\cglm\scale_to(input_m input_v input_dest)
@@ -1735,11 +1735,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa01f282a4e5bb3d).
 
-- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21386)
+- [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17570)
 
   applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
 
-  **Call shape [`glm_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21386):**
+  **Call shape [`glm_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17570):**
 
   ```lm2
   math\linear\cglm\scale_uni(input_m input_s)
@@ -1751,11 +1751,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d9e31e8b46e60768).
 
-- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L19550)
+- [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16964)
 
   scale existing 2d transform matrix by v vector
 
-  **Call shape [`glm_scaled2d`](../../docs/core_catalog/bindings/math.lm2#L19550):**
+  **Call shape [`glm_scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16964):**
 
   ```lm2
   math\linear\cglm\scaled2d(input_m input_v)
@@ -1767,11 +1767,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_61f65cd24444f256).
 
-- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19752)
+- [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16780)
 
   applies uniform scale to existing 2d transform matrix v = [s, s]
 
-  **Call shape [`glm_scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19752):**
+  **Call shape [`glm_scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16780):**
 
   ```lm2
   math\linear\cglm\scaled2d_uni(input_m input_s)
@@ -1783,13 +1783,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e36ea5fbefbd1031).
 
-- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10797)
+- [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13039)
 
   returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
 
   **Result:** boolean
 
-  **Call shape [`glm_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10797):**
+  **Call shape [`glm_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13039):**
 
   ```lm2
   math\linear\cglm\uniscaled(input_m)
@@ -1801,9 +1801,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929aedc1cfbbc4a).
 
-- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L20982)
+- [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18756)
 
-  **Call shape [`glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L20982):**
+  **Call shape [`glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L18756):**
 
   ```lm2
   math\linear\cglm\glmc_scale(input_m input_v)
@@ -1815,9 +1815,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a432ef5d8e387e80).
 
-- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19511)
+- [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16925)
 
-  **Call shape [`glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19511):**
+  **Call shape [`glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16925):**
 
   ```lm2
   math\linear\cglm\glmc_scale2d(input_m input_v)
@@ -1829,9 +1829,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81f8ab0a30082520).
 
-- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19517)
+- [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16931)
 
-  **Call shape [`glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L19517):**
+  **Call shape [`glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L16931):**
 
   ```lm2
   math\linear\cglm\glmc_scale2d_make(input_m input_v)
@@ -1843,9 +1843,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c9ed47d4995d312).
 
-- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19584)
+- [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16998)
 
-  **Call shape [`glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L19584):**
+  **Call shape [`glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16998):**
 
   ```lm2
   math\linear\cglm\glmc_scale2d_to(input_m input_v input_dest)
@@ -1857,9 +1857,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ebec7ec98570fd7).
 
-- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19731)
+- [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16759)
 
-  **Call shape [`glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19731):**
+  **Call shape [`glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16759):**
 
   ```lm2
   math\linear\cglm\glmc_scale2d_uni(input_m input_s)
@@ -1871,9 +1871,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0236246fc67a950c).
 
-- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L20988)
+- [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18762)
 
-  **Call shape [`glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L20988):**
+  **Call shape [`glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L18762):**
 
   ```lm2
   math\linear\cglm\glmc_scale_make(input_m input_v)
@@ -1885,9 +1885,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24ef697dae90c37c).
 
-- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L21055)
+- [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18910)
 
-  **Call shape [`glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L21055):**
+  **Call shape [`glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L18910):**
 
   ```lm2
   math\linear\cglm\glmc_scale_to(input_m input_v input_dest)
@@ -1899,9 +1899,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe216667d0ac2873).
 
-- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21365)
+- [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17549)
 
-  **Call shape [`glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L21365):**
+  **Call shape [`glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L17549):**
 
   ```lm2
   math\linear\cglm\glmc_scale_uni(input_m input_s)
@@ -1913,9 +1913,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a472e6c47cfed6bd).
 
-- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10806)
+- [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13074)
 
-  **Call shape [`glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L10806):**
+  **Call shape [`glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13074):**
 
   ```lm2
   math\linear\cglm\glmc_uniscaled(input_m)
@@ -1927,13 +1927,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_195f22cde9da583d).
 
-- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L22267)
+- [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19897)
 
   scales existing transform matrix by v vector and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale`](../../docs/core_catalog/bindings/math.lm2#L22267):**
+  **Call shape [`glms_scale`](../../docs/core_catalog/bindings/math.lm2#L19897):**
 
   ```lm2
   math\linear\cglm\glms_scale(input_m input_v)
@@ -1945,13 +1945,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fed5eb83a6784dbf).
 
-- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19887)
+- [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L17224)
 
   scales existing 2d transform matrix by v vector and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L19887):**
+  **Call shape [`glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L17224):**
 
   ```lm2
   math\linear\cglm\glms_scale2d(input_m input_v)
@@ -1963,13 +1963,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_82d880d21bb4516a).
 
-- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L12415)
+- [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L26400)
 
   creates NEW 2d scale matrix by v vector
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L12415):**
+  **Call shape [`glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L26400):**
 
   ```lm2
   math\linear\cglm\glms_scale2d_make(input_v)
@@ -1981,13 +1981,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f04a5aa719e6c3c2).
 
-- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19954)
+- [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L17127)
 
   applies uniform scale to existing 2d transform matrix v = [s, s, s] and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L19954):**
+  **Call shape [`glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L17127):**
 
   ```lm2
   math\linear\cglm\glms_scale2d_uni(input_m input_s)
@@ -1999,13 +1999,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85a6d8baf3b65bf6).
 
-- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L14066)
+- [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L28317)
 
   creates NEW scale matrix by v vector
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L14066):**
+  **Call shape [`glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L28317):**
 
   ```lm2
   math\linear\cglm\glms_scale_make(input_v)
@@ -2017,13 +2017,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f169d768f25403c).
 
-- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L22453)
+- [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L19224)
 
   applies uniform scale to existing transform matrix v = [s, s, s] and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L22453):**
+  **Call shape [`glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L19224):**
 
   ```lm2
   math\linear\cglm\glms_scale_uni(input_m input_s)
@@ -2035,13 +2035,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04121f8d10bfe9b5).
 
-- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L11146)
+- [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13418)
 
   returns true if matrix is uniform scaled. This is helpful for creating normal matrix.
 
   **Result:** boolean
 
-  **Call shape [`glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L11146):**
+  **Call shape [`glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L13418):**
 
   ```lm2
   math\linear\cglm\glms_uniscaled(input_m)
@@ -2062,11 +2062,11 @@ Affine transformations and their translation, rotation and scale components.
 | `v`, `x`, `y`, `z` | Translation vector or its component along the selected axis. |
 | `dest`, `to` | Separate destination. Forms without one modify `m`; `glms_*` returns a matrix by value. |
 
-- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L21028)
+- [`math\linear\translate`](../../docs/core_catalog/bindings/math.lm2#L18802)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
-  **Call shape [`glm_translate`](../../docs/core_catalog/bindings/math.lm2#L21028):**
+  **Call shape [`glm_translate`](../../docs/core_catalog/bindings/math.lm2#L18802):**
 
   ```lm2
   math\linear\cglm\translate(input_m input_v)
@@ -2078,11 +2078,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d6eba2295d625e1).
 
-- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L19557)
+- [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16971)
 
   translate existing 2d transform matrix by v vector and stores result in same matrix
 
-  **Call shape [`glm_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19557):**
+  **Call shape [`glm_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16971):**
 
   ```lm2
   math\linear\cglm\translate2d(input_m input_v)
@@ -2094,11 +2094,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf53858322cb7a59).
 
-- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19564)
+- [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16978)
 
   creates NEW translate 2d transform matrix by v vector
 
-  **Call shape [`glm_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19564):**
+  **Call shape [`glm_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16978):**
 
   ```lm2
   math\linear\cglm\translate2d_make(input_m input_v)
@@ -2110,11 +2110,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c32cb9303e1c645a).
 
-- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19607)
+- [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17021)
 
   translate existing 2d transform matrix by v vector and store result in dest
 
-  **Call shape [`glm_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19607):**
+  **Call shape [`glm_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17021):**
 
   ```lm2
   math\linear\cglm\translate2d_to(input_m input_v input_dest)
@@ -2126,11 +2126,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2f67c42317f5a28).
 
-- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19763)
+- [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16791)
 
   translate existing 2d transform matrix by x factor
 
-  **Call shape [`glm_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19763):**
+  **Call shape [`glm_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16791):**
 
   ```lm2
   math\linear\cglm\translate2d_x(input_m input_x)
@@ -2142,11 +2142,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12a1f0b3e72f4dd9).
 
-- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19781)
+- [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16809)
 
   translate existing 2d transform matrix by y factor
 
-  **Call shape [`glm_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19781):**
+  **Call shape [`glm_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16809):**
 
   ```lm2
   math\linear\cglm\translate2d_y(input_m input_y)
@@ -2158,11 +2158,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ab024df03c027cd9).
 
-- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L21035)
+- [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L18809)
 
   creates NEW translate transform matrix by v vector
 
-  **Call shape [`glm_translate_make`](../../docs/core_catalog/bindings/math.lm2#L21035):**
+  **Call shape [`glm_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18809):**
 
   ```lm2
   math\linear\cglm\translate_make(input_m input_v)
@@ -2174,11 +2174,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_269d58050d17e405).
 
-- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L21085)
+- [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L18940)
 
   translate existing transform matrix by v vector and store result in dest
 
-  **Call shape [`glm_translate_to`](../../docs/core_catalog/bindings/math.lm2#L21085):**
+  **Call shape [`glm_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18940):**
 
   ```lm2
   math\linear\cglm\translate_to(input_m input_v input_dest)
@@ -2190,11 +2190,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5905c7f19f905f37).
 
-- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L21403)
+- [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L17587)
 
   translate existing transform matrix by x factor
 
-  **Call shape [`glm_translate_x`](../../docs/core_catalog/bindings/math.lm2#L21403):**
+  **Call shape [`glm_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17587):**
 
   ```lm2
   math\linear\cglm\translate_x(input_m input_x)
@@ -2206,11 +2206,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96053cbb0178f46e).
 
-- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L21427)
+- [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L17611)
 
   translate existing transform matrix by y factor
 
-  **Call shape [`glm_translate_y`](../../docs/core_catalog/bindings/math.lm2#L21427):**
+  **Call shape [`glm_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17611):**
 
   ```lm2
   math\linear\cglm\translate_y(input_m input_y)
@@ -2222,11 +2222,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0309d1552b5e9b6).
 
-- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L21451)
+- [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L17635)
 
   translate existing transform matrix by z factor
 
-  **Call shape [`glm_translate_z`](../../docs/core_catalog/bindings/math.lm2#L21451):**
+  **Call shape [`glm_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17635):**
 
   ```lm2
   math\linear\cglm\translate_z(input_m input_z)
@@ -2238,11 +2238,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_869f8c2fa412b8ac).
 
-- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L21042)
+- [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L18816)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
-  **Call shape [`glm_translated`](../../docs/core_catalog/bindings/math.lm2#L21042):**
+  **Call shape [`glm_translated`](../../docs/core_catalog/bindings/math.lm2#L18816):**
 
   ```lm2
   math\linear\cglm\translated(input_m input_v)
@@ -2254,11 +2254,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b77c48ea2eda439).
 
-- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L19571)
+- [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16985)
 
   translate existing transform matrix by v vector and store result in same matrix
 
-  **Call shape [`glm_translated2d`](../../docs/core_catalog/bindings/math.lm2#L19571):**
+  **Call shape [`glm_translated2d`](../../docs/core_catalog/bindings/math.lm2#L16985):**
 
   ```lm2
   math\linear\cglm\translated2d(input_m input_v)
@@ -2270,11 +2270,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_622923ed467b06ed).
 
-- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L19770)
+- [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16798)
 
   translate existing transform matrix by x factor
 
-  **Call shape [`glm_translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L19770):**
+  **Call shape [`glm_translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L16798):**
 
   ```lm2
   math\linear\cglm\translated2d_x(input_m input_x)
@@ -2286,11 +2286,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bc28884ff3271e9).
 
-- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L19788)
+- [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16816)
 
   translate existing transform matrix by y factor
 
-  **Call shape [`glm_translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L19788):**
+  **Call shape [`glm_translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L16816):**
 
   ```lm2
   math\linear\cglm\translated2d_y(input_m input_y)
@@ -2302,11 +2302,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f31467360826740e).
 
-- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L21093)
+- [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L18948)
 
   translate existing transform matrix by v vector and store result in dest
 
-  **Call shape [`glm_translated_to`](../../docs/core_catalog/bindings/math.lm2#L21093):**
+  **Call shape [`glm_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18948):**
 
   ```lm2
   math\linear\cglm\translated_to(input_m input_v input_dest)
@@ -2318,11 +2318,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2879d0e2e9fb865).
 
-- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L21410)
+- [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L17594)
 
   translate existing transform matrix by x factor
 
-  **Call shape [`glm_translated_x`](../../docs/core_catalog/bindings/math.lm2#L21410):**
+  **Call shape [`glm_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17594):**
 
   ```lm2
   math\linear\cglm\translated_x(input_m input_x)
@@ -2334,11 +2334,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf8e2fbdadb74f6c).
 
-- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L21434)
+- [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L17618)
 
   translate existing transform matrix by y factor
 
-  **Call shape [`glm_translated_y`](../../docs/core_catalog/bindings/math.lm2#L21434):**
+  **Call shape [`glm_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17618):**
 
   ```lm2
   math\linear\cglm\translated_y(input_m input_y)
@@ -2350,11 +2350,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5a1f8259f59dff).
 
-- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L21458)
+- [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L17642)
 
   translate existing transform matrix by z factor
 
-  **Call shape [`glm_translated_z`](../../docs/core_catalog/bindings/math.lm2#L21458):**
+  **Call shape [`glm_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17642):**
 
   ```lm2
   math\linear\cglm\translated_z(input_m input_z)
@@ -2366,9 +2366,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aaacc16b130be81d).
 
-- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L20994)
+- [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18768)
 
-  **Call shape [`glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L20994):**
+  **Call shape [`glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L18768):**
 
   ```lm2
   math\linear\cglm\glmc_translate(input_m input_v)
@@ -2380,9 +2380,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc07e9b43767bd3e).
 
-- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19523)
+- [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16937)
 
-  **Call shape [`glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19523):**
+  **Call shape [`glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16937):**
 
   ```lm2
   math\linear\cglm\glmc_translate2d(input_m input_v)
@@ -2394,9 +2394,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1edda1cfe74a2ec9).
 
-- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19529)
+- [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16943)
 
-  **Call shape [`glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L19529):**
+  **Call shape [`glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16943):**
 
   ```lm2
   math\linear\cglm\glmc_translate2d_make(input_m input_v)
@@ -2408,9 +2408,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e57098fa87b3d7c).
 
-- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19591)
+- [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17005)
 
-  **Call shape [`glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L19591):**
+  **Call shape [`glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L17005):**
 
   ```lm2
   math\linear\cglm\glmc_translate2d_to(input_m input_v input_dest)
@@ -2422,9 +2422,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2448c015c737cf0d).
 
-- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19709)
+- [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16737)
 
-  **Call shape [`glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19709):**
+  **Call shape [`glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16737):**
 
   ```lm2
   math\linear\cglm\glmc_translate2d_x(input_m input_to)
@@ -2436,9 +2436,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1abaf2af04240436).
 
-- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19715)
+- [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16743)
 
-  **Call shape [`glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19715):**
+  **Call shape [`glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16743):**
 
   ```lm2
   math\linear\cglm\glmc_translate2d_y(input_m input_to)
@@ -2450,9 +2450,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3650a98de0db1ae2).
 
-- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L21000)
+- [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18774)
 
-  **Call shape [`glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L21000):**
+  **Call shape [`glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L18774):**
 
   ```lm2
   math\linear\cglm\glmc_translate_make(input_m input_v)
@@ -2464,9 +2464,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c06d15c43334fa7b).
 
-- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L21062)
+- [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18917)
 
-  **Call shape [`glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L21062):**
+  **Call shape [`glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L18917):**
 
   ```lm2
   math\linear\cglm\glmc_translate_to(input_m input_v input_dest)
@@ -2478,9 +2478,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c44fcfa634d90e3).
 
-- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L21331)
+- [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17515)
 
-  **Call shape [`glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L21331):**
+  **Call shape [`glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L17515):**
 
   ```lm2
   math\linear\cglm\glmc_translate_x(input_m input_to)
@@ -2492,9 +2492,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a269feda1b43e05).
 
-- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L21337)
+- [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17521)
 
-  **Call shape [`glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L21337):**
+  **Call shape [`glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L17521):**
 
   ```lm2
   math\linear\cglm\glmc_translate_y(input_m input_to)
@@ -2506,9 +2506,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93989e2951d06c47).
 
-- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L21343)
+- [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17527)
 
-  **Call shape [`glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L21343):**
+  **Call shape [`glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L17527):**
 
   ```lm2
   math\linear\cglm\glmc_translate_z(input_m input_to)
@@ -2520,11 +2520,11 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee71809b0b329ca).
 
-- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L21007)
+- [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18781)
 
   affine-post
 
-  **Call shape [`glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L21007):**
+  **Call shape [`glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L18781):**
 
   ```lm2
   math\linear\cglm\glmc_translated(input_m input_v)
@@ -2536,9 +2536,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6670757ec7485a).
 
-- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L21069)
+- [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18924)
 
-  **Call shape [`glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L21069):**
+  **Call shape [`glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L18924):**
 
   ```lm2
   math\linear\cglm\glmc_translated_to(input_m input_v input_dest)
@@ -2550,9 +2550,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c99153b3189874a9).
 
-- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L21396)
+- [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17580)
 
-  **Call shape [`glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L21396):**
+  **Call shape [`glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L17580):**
 
   ```lm2
   math\linear\cglm\glmc_translated_x(input_m input_x)
@@ -2564,9 +2564,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d8a343d7b275064).
 
-- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L21420)
+- [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17604)
 
-  **Call shape [`glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L21420):**
+  **Call shape [`glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L17604):**
 
   ```lm2
   math\linear\cglm\glmc_translated_y(input_m input_y)
@@ -2578,9 +2578,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c543366b2ec1334c).
 
-- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L21444)
+- [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17628)
 
-  **Call shape [`glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L21444):**
+  **Call shape [`glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L17628):**
 
   ```lm2
   math\linear\cglm\glmc_translated_z(input_m input_z)
@@ -2592,13 +2592,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_153af0186915b98a).
 
-- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L22275)
+- [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19905)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate`](../../docs/core_catalog/bindings/math.lm2#L22275):**
+  **Call shape [`glms_translate`](../../docs/core_catalog/bindings/math.lm2#L19905):**
 
   ```lm2
   math\linear\cglm\glms_translate(input_m input_v)
@@ -2610,13 +2610,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d01a2e10164b7ff6).
 
-- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19895)
+- [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L17232)
 
   translate existing 2d transform matrix by v vector and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L19895):**
+  **Call shape [`glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L17232):**
 
   ```lm2
   math\linear\cglm\glms_translate2d(input_m input_v)
@@ -2628,13 +2628,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86988cb2dbcd8703).
 
-- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L12422)
+- [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L26407)
 
   creates NEW translate 2d transform matrix by v vector
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L12422):**
+  **Call shape [`glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L26407):**
 
   ```lm2
   math\linear\cglm\glms_translate2d_make(input_v)
@@ -2646,13 +2646,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c62b9eb5c544293).
 
-- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19967)
+- [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L17140)
 
   translate existing 2d transform matrix by x factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L19967):**
+  **Call shape [`glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L17140):**
 
   ```lm2
   math\linear\cglm\glms_translate2d_x(input_m input_x)
@@ -2664,13 +2664,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e55aa34951ca891d).
 
-- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19980)
+- [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L17153)
 
   translate existing 2d transform matrix by y factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L19980):**
+  **Call shape [`glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L17153):**
 
   ```lm2
   math\linear\cglm\glms_translate2d_y(input_m input_y)
@@ -2682,13 +2682,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cbeaf44c40af8181).
 
-- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L14073)
+- [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L28324)
 
   creates NEW translate transform matrix by v vector
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L14073):**
+  **Call shape [`glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L28324):**
 
   ```lm2
   math\linear\cglm\glms_translate_make(input_v)
@@ -2700,13 +2700,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e49c93bffbd907de).
 
-- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L22466)
+- [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L19237)
 
   translate existing transform matrix by x factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L22466):**
+  **Call shape [`glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L19237):**
 
   ```lm2
   math\linear\cglm\glms_translate_x(input_m input_x)
@@ -2718,13 +2718,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_243df55e019c91d6).
 
-- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L22487)
+- [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L19258)
 
   translate existing transform matrix by y factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L22487):**
+  **Call shape [`glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L19258):**
 
   ```lm2
   math\linear\cglm\glms_translate_y(input_m input_y)
@@ -2736,13 +2736,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_129aaeb9b483c224).
 
-- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L22508)
+- [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L19279)
 
   translate existing transform matrix by z factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L22508):**
+  **Call shape [`glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L19279):**
 
   ```lm2
   math\linear\cglm\glms_translate_z(input_m input_z)
@@ -2754,13 +2754,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85193743e88f4089).
 
-- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L22283)
+- [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19913)
 
   translate existing transform matrix by v vector and stores result in same matrix
 
   **Result:** affine transform
 
-  **Call shape [`glms_translated`](../../docs/core_catalog/bindings/math.lm2#L22283):**
+  **Call shape [`glms_translated`](../../docs/core_catalog/bindings/math.lm2#L19913):**
 
   ```lm2
   math\linear\cglm\glms_translated(input_m input_v)
@@ -2772,13 +2772,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e26d4ad76d05854).
 
-- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L22474)
+- [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L19245)
 
   translate existing transform matrix by x factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L22474):**
+  **Call shape [`glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L19245):**
 
   ```lm2
   math\linear\cglm\glms_translated_x(input_m input_x)
@@ -2790,13 +2790,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a54bd45f8d4f5004).
 
-- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L22495)
+- [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L19266)
 
   translate existing transform matrix by y factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L22495):**
+  **Call shape [`glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L19266):**
 
   ```lm2
   math\linear\cglm\glms_translated_y(input_m input_y)
@@ -2808,13 +2808,13 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57c8221e2cd33fb9).
 
-- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L22516)
+- [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L19287)
 
   translate existing transform matrix by z factor
 
   **Result:** affine transform
 
-  **Call shape [`glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L22516):**
+  **Call shape [`glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L19287):**
 
   ```lm2
   math\linear\cglm\glms_translated_z(input_m input_z)

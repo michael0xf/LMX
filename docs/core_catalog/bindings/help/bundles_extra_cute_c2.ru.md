@@ -13,16 +13,18 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2AABB` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2AABB` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2AABBtoAABB`](../geo.lm2#L22):**
+**Форма вызова [`c2AABBtoAABB`](../geo.lm2#L42):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
@@ -42,17 +44,17 @@ geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2AABB` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2AABB` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2AABBtoAABBManifold`](../geo.lm2#L283):**
+**Форма вызова [`c2AABBtoAABBManifold`](../geo.lm2#L453):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
@@ -72,16 +74,18 @@ geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2Capsule` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2AABBtoCapsule`](../geo.lm2#L295):**
+**Форма вызова [`c2AABBtoCapsule`](../geo.lm2#L465):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
@@ -101,17 +105,17 @@ geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2AABBtoCapsuleManifold`](../geo.lm2#L308):**
+**Форма вызова [`c2AABBtoCapsuleManifold`](../geo.lm2#L478):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
@@ -131,17 +135,19 @@ geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2AABB` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2AABBtoPoly`](../geo.lm2#L322):**
+**Форма вызова [`c2AABBtoPoly`](../geo.lm2#L492):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
@@ -161,10 +167,10 @@ geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -172,9 +178,9 @@ CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x 
 
 Формирует c2Poly и использует c2PolytoPolyManifold.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2AABBtoPolyManifold`](../geo.lm2#L338):**
+**Форма вызова [`c2AABBtoPolyManifold`](../geo.lm2#L508):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
@@ -192,15 +198,17 @@ geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Absv ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Absv`](../geo.lm2#L118):**
+**Форма вызова [`c2Absv`](../geo.lm2#L258):**
 
 ```lm2
 geo\collision\cute_c2\c2Absv(input_a)
@@ -220,16 +228,18 @@ geo\collision\cute_c2\c2Absv(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Add ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Add`](../geo.lm2#L186):**
+**Форма вызова [`c2Add`](../geo.lm2#L326):**
 
 ```lm2
 geo\collision\cute_c2\c2Add(input_a input_b)
@@ -249,16 +259,16 @@ geo\collision\cute_c2\c2Add(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `@c.c2v` | — |
-| `bb` | `@c.c2AABB` | — |
+| `out` | `@c2v` | — |
+| `bb` | `@c2AABB` | — |
 
 ```c
 C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 ```
 
-**Native result:** `C2_INLINE void`.
+**Нативный результат:** `C2_INLINE void`.
 
-**Форма вызова [`c2BBVerts`](../geo.lm2#L913):**
+**Форма вызова [`c2BBVerts`](../geo.lm2#L1046):**
 
 ```lm2
 geo\collision\cute_c2\c2BBVerts(input_out input_bb)
@@ -278,15 +288,17 @@ geo\collision\cute_c2\c2BBVerts(input_out input_bb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2CCW90 ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2CCW90`](../geo.lm2#L123):**
+**Форма вызова [`c2CCW90`](../geo.lm2#L263):**
 
 ```lm2
 geo\collision\cute_c2\c2CCW90(input_a)
@@ -306,16 +318,18 @@ geo\collision\cute_c2\c2CCW90(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `c2Capsule` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CapsuletoCapsule`](../geo.lm2#L34):**
+**Форма вызова [`c2CapsuletoCapsule`](../geo.lm2#L64):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
@@ -335,17 +349,17 @@ geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CapsuletoCapsuleManifold`](../geo.lm2#L351):**
+**Форма вызова [`c2CapsuletoCapsuleManifold`](../geo.lm2#L521):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
@@ -365,17 +379,19 @@ geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * bx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CapsuletoPoly`](../geo.lm2#L365):**
+**Форма вызова [`c2CapsuletoPoly`](../geo.lm2#L535):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
@@ -395,18 +411,18 @@ geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CapsuletoPolyManifold`](../geo.lm2#L380):**
+**Форма вызова [`c2CapsuletoPolyManifold`](../geo.lm2#L550):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
@@ -426,19 +442,21 @@ geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+| `out` | `@c2Raycast` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE typeB , c2Raycast * out )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CastRay`](../geo.lm2#L554):**
+**Форма вызова [`c2CastRay`](../geo.lm2#L708):**
 
 ```lm2
 geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
@@ -458,16 +476,18 @@ geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2AABB` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2AABB` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CircletoAABB`](../geo.lm2#L392):**
+**Форма вызова [`c2CircletoAABB`](../geo.lm2#L562):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
@@ -487,17 +507,17 @@ geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2AABB` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2AABB` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CircletoAABBManifold`](../geo.lm2#L405):**
+**Форма вызова [`c2CircletoAABBManifold`](../geo.lm2#L575):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
@@ -517,8 +537,10 @@ geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Capsule` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
@@ -526,9 +548,9 @@ CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
 
 См.: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CircletoCapsule`](../geo.lm2#L418):**
+**Форма вызова [`c2CircletoCapsule`](../geo.lm2#L588):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
@@ -546,17 +568,17 @@ geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CircletoCapsuleManifold`](../geo.lm2#L431):**
+**Форма вызова [`c2CircletoCapsuleManifold`](../geo.lm2#L601):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
@@ -576,8 +598,10 @@ geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Circle` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Circle` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
@@ -585,9 +609,9 @@ CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
 
 boolean обнаружение столкновений, эти версии работают быстрее, чем версии коллектора, но дают только результат YES/нет результата.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CircletoCircle`](../geo.lm2#L47):**
+**Форма вызова [`c2CircletoCircle`](../geo.lm2#L87):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
@@ -605,9 +629,9 @@ geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Circle` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Circle` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
@@ -615,9 +639,9 @@ CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold
 
 создание многообразия. Эти function (обычно) медленнее, чем boolean версии, но вычисляют одну или две точки, представляющие плоскость контакта. Эта информация обычно необходима для разрешения и предотвращения столкновений фигур. Если конфликта не произошло, элемент счетчика структуры коллектора устанавливается на 0.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CircletoCircleManifold`](../geo.lm2#L447):**
+**Форма вызова [`c2CircletoCircleManifold`](../geo.lm2#L617):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
@@ -635,17 +659,19 @@ geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2Circle` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2CircletoPoly`](../geo.lm2#L476):**
+**Форма вызова [`c2CircletoPoly`](../geo.lm2#L631):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
@@ -665,18 +691,18 @@ geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2CircletoPolyManifold`](../geo.lm2#L462):**
+**Форма вызова [`c2CircletoPolyManifold`](../geo.lm2#L646):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
@@ -696,17 +722,19 @@ geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `lo` | `c.c2v` | — |
-| `hi` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `lo` | `c2v` | — |
+| `hi` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Clampv`](../geo.lm2#L156):**
+**Форма вызова [`c2Clampv`](../geo.lm2#L296):**
 
 ```lm2
 geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
@@ -726,21 +754,21 @@ geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `const_void_ptr` | — |
+| `ax` | `@const_c2x` | — |
+| `typeA` | `C2_TYPE` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2Collide`](../geo.lm2#L837):**
+**Форма вызова [`c2Collide`](../geo.lm2#L970):**
 
 ```lm2
 geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
@@ -760,12 +788,14 @@ geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
+| `A` | `const_void_ptr` | — |
+| `ax` | `@const_c2x` | — |
+| `typeA` | `C2_TYPE` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB )
@@ -773,9 +803,9 @@ CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 Общие процедуры обнаружения коллизий, полезные для игр, которые хотят использовать некоторый полиморфизм для написания более общего кода. Внутренне вызывает различные вышеуказанные function. Для AABB/кругов/капсул ax и bx игнорируются. Для полигонов ax и bx могут определять трансформации модели в мир (только для полигонов) или быть NULL для тождественных преобразований.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2Collided`](../geo.lm2#L861):**
+**Форма вызова [`c2Collided`](../geo.lm2#L994):**
 
 ```lm2
 geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
@@ -793,16 +823,18 @@ geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Det2 ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Det2`](../geo.lm2#L221):**
+**Форма вызова [`c2Det2`](../geo.lm2#L361):**
 
 ```lm2
 geo\collision\cute_c2\c2Det2(input_a input_b)
@@ -822,16 +854,18 @@ geo\collision\cute_c2\c2Det2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.c2h` | — |
-| `p` | `c.c2v` | — |
+| `h` | `c2h` | — |
+| `p` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Dist ( c2h h , c2v p )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Dist`](../geo.lm2#L577):**
+**Форма вызова [`c2Dist`](../geo.lm2#L747):**
 
 ```lm2
 geo\collision\cute_c2\c2Dist(input_h input_p)
@@ -851,16 +885,18 @@ geo\collision\cute_c2\c2Dist(input_h input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
 | `b` | `float` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Div ( c2v a , float b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Div`](../geo.lm2#L668):**
+**Форма вызова [`c2Div`](../geo.lm2#L838):**
 
 ```lm2
 geo\collision\cute_c2\c2Div(input_a input_b)
@@ -880,16 +916,18 @@ geo\collision\cute_c2\c2Div(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Dot ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Dot`](../geo.lm2#L227):**
+**Форма вызова [`c2Dot`](../geo.lm2#L367):**
 
 ```lm2
 geo\collision\cute_c2\c2Dot(input_a input_b)
@@ -909,17 +947,19 @@ geo\collision\cute_c2\c2Dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `outA` | `@c.c2v` | — |
-| `outB` | `@c.c2v` | — |
+| `A` | `const_void_ptr` | — |
+| `typeA` | `C2_TYPE` | — |
+| `ax_ptr` | `@const_c2x` | — |
+| `B` | `const_void_ptr` | — |
+| `typeB` | `C2_TYPE` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `outA` | `@c2v` | — |
+| `outB` | `@c2v` | — |
 | `use_radius` | `int` | — |
 | `iterations` | `@int` | — |
-| `cache` | `@c.c2GJKCache` | — |
+| `cache` | `@c2GJKCache` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v * outA , c2v * outB , int use_radius , int * iterations , c2GJKCache * cache )
@@ -935,9 +975,9 @@ use_radius будет применять радиусы для капсул и �
 важное замечание:
 function GJK чувствительна к крупным фигурам, поскольку внутри нее вычисляются значения площади со знаком. `c2GJK` в cute c2 называется по-разному, поэтому постарайтесь убедиться, что все ваши формы столкновений не являются гигантскими. Например, постарайтесь, чтобы объем всех ваших фигур был меньше 100.0f. Если вам нужны большие формы, вам следует использовать крошечную геометрию столкновений для всех симпатичных function c2 и просто отображать геометрию на экране больше, увеличивая ее масштаб.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`c2GJK`](../geo.lm2#L789):**
+**Форма вызова [`c2GJK`](../geo.lm2#L949):**
 
 ```lm2
 geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
@@ -955,15 +995,17 @@ geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Hmax ( c2v a )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Hmax`](../geo.lm2#L165):**
+**Форма вызова [`c2Hmax`](../geo.lm2#L305):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmax(input_a)
@@ -983,15 +1025,17 @@ geo\collision\cute_c2\c2Hmax(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Hmin ( c2v a )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Hmin`](../geo.lm2#L170):**
+**Форма вызова [`c2Hmin`](../geo.lm2#L310):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmin(input_a)
@@ -1011,8 +1055,10 @@ geo\collision\cute_c2\c2Hmin(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verts` | `@c.c2v` | — |
+| `verts` | `@c2v` | — |
 | `count` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2Hull ( c2v * verts , int count )
@@ -1020,9 +1066,9 @@ CUTE_C2_API int c2Hull ( c2v * verts , int count )
 
 Вычисляет двумерную выпуклую оболочку. Ничего не будет делать, если подано менее двух вертов. Если указано более C2_MAX_POLYGON_VERTS, дополнительные параметры игнорируются.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2Hull`](../geo.lm2#L902):**
+**Форма вызова [`c2Hull`](../geo.lm2#L1035):**
 
 ```lm2
 geo\collision\cute_c2\c2Hull(input_verts input_count)
@@ -1041,7 +1087,7 @@ geo\collision\cute_c2\c2Hull(input_verts input_count)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `shape` | `@` | — |
-| `type` | `c.C2_TYPE` | — |
+| `type` | `C2_TYPE` | — |
 | `skin_factor` | `float` | — |
 
 ```c
@@ -1056,9 +1102,9 @@ CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
 Сдувание фигуры позволяет избежать этой проблемы, но сдувание очень маленькой фигуры может перевернуть ее.
 плоскости и в результате получается нечто, что больше не является выпуклым. Обязательно выберите подходящий скин-фактор, например 1.0e-6f.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2Inflate`](../geo.lm2#L888):**
+**Форма вызова [`c2Inflate`](../geo.lm2#L1021):**
 
 ```lm2
 geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
@@ -1076,18 +1122,20 @@ geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `da` | `float` | — |
 | `db` | `float` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Intersect`](../geo.lm2#L656):**
+**Форма вызова [`c2Intersect`](../geo.lm2#L826):**
 
 ```lm2
 geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
@@ -1107,15 +1155,17 @@ geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 C2_INLINE float c2Len ( c2v a )
 ```
 
-**Native result:** `C2_INLINE float`.
+**Нативный результат:** `C2_INLINE float`.
 
-**Форма вызова [`c2Len`](../geo.lm2#L175):**
+**Форма вызова [`c2Len`](../geo.lm2#L315):**
 
 ```lm2
 geo\collision\cute_c2\c2Len(input_a)
@@ -1135,17 +1185,19 @@ geo\collision\cute_c2\c2Len(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `t` | `float` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Lerp`](../geo.lm2#L640):**
+**Форма вызова [`c2Lerp`](../geo.lm2#L810):**
 
 ```lm2
 geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
@@ -1165,7 +1217,7 @@ geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.c2Poly` | — |
+| `p` | `@c2Poly` | — |
 
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
@@ -1173,9 +1225,9 @@ CUTE_C2_API void c2MakePoly ( c2Poly * p )
 
 запускает c2Hull и c2Norms, предполагает, что для p->verts и p->count установлены действительные значения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2MakePoly`](../geo.lm2#L954):**
+**Форма вызова [`c2MakePoly`](../geo.lm2#L1124):**
 
 ```lm2
 geo\collision\cute_c2\c2MakePoly(input_p)
@@ -1193,16 +1245,18 @@ geo\collision\cute_c2\c2MakePoly(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Maxv`](../geo.lm2#L192):**
+**Форма вызова [`c2Maxv`](../geo.lm2#L332):**
 
 ```lm2
 geo\collision\cute_c2\c2Maxv(input_a input_b)
@@ -1222,16 +1276,18 @@ geo\collision\cute_c2\c2Maxv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Minv ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Minv`](../geo.lm2#L198):**
+**Форма вызова [`c2Minv`](../geo.lm2#L338):**
 
 ```lm2
 geo\collision\cute_c2\c2Minv(input_a input_b)
@@ -1251,16 +1307,18 @@ geo\collision\cute_c2\c2Minv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2m` | — |
+| `a` | `c2m` | — |
+| `b` | `c2m` | — |
+
+**Тип результата LMX:** `c2m`.
 
 ```c
 C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 ```
 
-**Native result:** `C2_INLINE c2m`.
+**Нативный результат:** `C2_INLINE c2m`.
 
-**Форма вызова [`c2Mulmm`](../geo.lm2#L70):**
+**Форма вызова [`c2Mulmm`](../geo.lm2#L190):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmm(input_a input_b)
@@ -1280,16 +1338,18 @@ geo\collision\cute_c2\c2Mulmm(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2m` | — |
+| `a` | `c2m` | — |
+| `b` | `c2m` | — |
+
+**Тип результата LMX:** `c2m`.
 
 ```c
 C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 ```
 
-**Native result:** `C2_INLINE c2m`.
+**Нативный результат:** `C2_INLINE c2m`.
 
-**Форма вызова [`c2MulmmT`](../geo.lm2#L76):**
+**Форма вызова [`c2MulmmT`](../geo.lm2#L196):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmmT(input_a input_b)
@@ -1309,16 +1369,18 @@ geo\collision\cute_c2\c2MulmmT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2m` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Mulmv`](../geo.lm2#L589):**
+**Форма вызова [`c2Mulmv`](../geo.lm2#L759):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmv(input_a input_b)
@@ -1338,16 +1400,18 @@ geo\collision\cute_c2\c2Mulmv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2m` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2MulmvT`](../geo.lm2#L595):**
+**Форма вызова [`c2MulmvT`](../geo.lm2#L765):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmvT(input_a input_b)
@@ -1367,16 +1431,18 @@ geo\collision\cute_c2\c2MulmvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2r` | — |
+| `a` | `c2r` | — |
+| `b` | `c2r` | — |
+
+**Тип результата LMX:** `c2r`.
 
 ```c
 C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 ```
 
-**Native result:** `C2_INLINE c2r`.
+**Нативный результат:** `C2_INLINE c2r`.
 
-**Форма вызова [`c2Mulrr`](../geo.lm2#L88):**
+**Форма вызова [`c2Mulrr`](../geo.lm2#L218):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrr(input_a input_b)
@@ -1396,16 +1462,18 @@ geo\collision\cute_c2\c2Mulrr(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2r` | — |
+| `a` | `c2r` | — |
+| `b` | `c2r` | — |
+
+**Тип результата LMX:** `c2r`.
 
 ```c
 C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 ```
 
-**Native result:** `C2_INLINE c2r`.
+**Нативный результат:** `C2_INLINE c2r`.
 
-**Форма вызова [`c2MulrrT`](../geo.lm2#L94):**
+**Форма вызова [`c2MulrrT`](../geo.lm2#L224):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrrT(input_a input_b)
@@ -1425,16 +1493,18 @@ geo\collision\cute_c2\c2MulrrT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2r` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Mulrv`](../geo.lm2#L607):**
+**Форма вызова [`c2Mulrv`](../geo.lm2#L777):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrv(input_a input_b)
@@ -1454,16 +1524,18 @@ geo\collision\cute_c2\c2Mulrv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2r` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2MulrvT`](../geo.lm2#L613):**
+**Форма вызова [`c2MulrvT`](../geo.lm2#L783):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrvT(input_a input_b)
@@ -1483,16 +1555,18 @@ geo\collision\cute_c2\c2MulrvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
 | `b` | `float` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulvs ( c2v a , float b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Mulvs`](../geo.lm2#L674):**
+**Форма вызова [`c2Mulvs`](../geo.lm2#L844):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvs(input_a input_b)
@@ -1512,16 +1586,18 @@ geo\collision\cute_c2\c2Mulvs(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Mulvv`](../geo.lm2#L204):**
+**Форма вызова [`c2Mulvv`](../geo.lm2#L344):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvv(input_a input_b)
@@ -1541,16 +1617,18 @@ geo\collision\cute_c2\c2Mulvv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2h` | — |
+| `a` | `c2x` | — |
+| `b` | `c2h` | — |
+
+**Тип результата LMX:** `c2h`.
 
 ```c
 C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 ```
 
-**Native result:** `C2_INLINE c2h`.
+**Нативный результат:** `C2_INLINE c2h`.
 
-**Форма вызова [`c2Mulxh`](../geo.lm2#L697):**
+**Форма вызова [`c2Mulxh`](../geo.lm2#L867):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxh(input_a input_b)
@@ -1570,16 +1648,18 @@ geo\collision\cute_c2\c2Mulxh(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2h` | — |
+| `a` | `c2x` | — |
+| `b` | `c2h` | — |
+
+**Тип результата LMX:** `c2h`.
 
 ```c
 C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 ```
 
-**Native result:** `C2_INLINE c2h`.
+**Нативный результат:** `C2_INLINE c2h`.
 
-**Форма вызова [`c2MulxhT`](../geo.lm2#L703):**
+**Форма вызова [`c2MulxhT`](../geo.lm2#L873):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxhT(input_a input_b)
@@ -1599,16 +1679,18 @@ geo\collision\cute_c2\c2MulxhT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2x` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Mulxv`](../geo.lm2#L715):**
+**Форма вызова [`c2Mulxv`](../geo.lm2#L885):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxv(input_a input_b)
@@ -1628,16 +1710,18 @@ geo\collision\cute_c2\c2Mulxv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2x` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2MulxvT`](../geo.lm2#L721):**
+**Форма вызова [`c2MulxvT`](../geo.lm2#L891):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxvT(input_a input_b)
@@ -1657,16 +1741,18 @@ geo\collision\cute_c2\c2MulxvT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2x` | — |
+| `a` | `c2x` | — |
+| `b` | `c2x` | — |
+
+**Тип результата LMX:** `c2x`.
 
 ```c
 C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 ```
 
-**Native result:** `C2_INLINE c2x`.
+**Нативный результат:** `C2_INLINE c2x`.
 
-**Форма вызова [`c2Mulxx`](../geo.lm2#L239):**
+**Форма вызова [`c2Mulxx`](../geo.lm2#L389):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxx(input_a input_b)
@@ -1686,16 +1772,18 @@ geo\collision\cute_c2\c2Mulxx(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2x` | — |
+| `a` | `c2x` | — |
+| `b` | `c2x` | — |
+
+**Тип результата LMX:** `c2x`.
 
 ```c
 C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 ```
 
-**Native result:** `C2_INLINE c2x`.
+**Нативный результат:** `C2_INLINE c2x`.
 
-**Форма вызова [`c2MulxxT`](../geo.lm2#L245):**
+**Форма вызова [`c2MulxxT`](../geo.lm2#L395):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxxT(input_a input_b)
@@ -1715,15 +1803,17 @@ geo\collision\cute_c2\c2MulxxT(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Neg ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Neg`](../geo.lm2#L128):**
+**Форма вызова [`c2Neg`](../geo.lm2#L268):**
 
 ```lm2
 geo\collision\cute_c2\c2Neg(input_a)
@@ -1743,15 +1833,17 @@ geo\collision\cute_c2\c2Neg(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Norm ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Norm`](../geo.lm2#L133):**
+**Форма вызова [`c2Norm`](../geo.lm2#L273):**
 
 ```lm2
 geo\collision\cute_c2\c2Norm(input_a)
@@ -1771,17 +1863,17 @@ geo\collision\cute_c2\c2Norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `verts` | `@c.c2v` | — |
-| `norms` | `@c.c2v` | — |
+| `verts` | `@c2v` | — |
+| `norms` | `@c2v` | — |
 | `count` | `int` | — |
 
 ```c
 CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2Norms`](../geo.lm2#L926):**
+**Форма вызова [`c2Norms`](../geo.lm2#L1059):**
 
 ```lm2
 geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
@@ -1801,7 +1893,9 @@ geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.c2h` | — |
+| `h` | `c2h` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Origin ( c2h h )
@@ -1809,9 +1903,9 @@ C2_INLINE c2v c2Origin ( c2h h )
 
 полупространственные операции
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Origin`](../geo.lm2#L58):**
+**Форма вызова [`c2Origin`](../geo.lm2#L168):**
 
 ```lm2
 geo\collision\cute_c2\c2Origin(input_h)
@@ -1829,17 +1923,19 @@ geo\collision\cute_c2\c2Origin(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `kTol` | `float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 ```
 
-**Native result:** `C2_INLINE int`.
+**Нативный результат:** `C2_INLINE int`.
 
-**Форма вызова [`c2Parallel`](../geo.lm2#L627):**
+**Форма вызова [`c2Parallel`](../geo.lm2#L797):**
 
 ```lm2
 geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
@@ -1859,18 +1955,20 @@ geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `@const_c2Poly` | — |
+| `ax` | `@const_c2x` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2PolytoPoly`](../geo.lm2#L758):**
+**Форма вызова [`c2PolytoPoly`](../geo.lm2#L1075):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
@@ -1890,11 +1988,11 @@ geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `@const_c2Poly` | — |
+| `ax` | `@const_c2x` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -1902,9 +2000,9 @@ CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , cons
 
 Полный обзор алгоритма см. в лекции Дирка Грегориуса 2013 GDC  по теореме о разделяющей оси. Краткое описание: Испытание A на гранях B, испытание B на гранях A. Определить опорную и инцидентную формы (обозначенные r и i соответственно). Определить опорную грань как ось минимального проникновения. Найти падающую грань, которая наиболее антинормальна. Обрезать инцидентную грань по боковым плоскостям эталонной грани. Сохранять все точки позади эталонной грани.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`c2PolytoPolyManifold`](../geo.lm2#L742):**
+**Форма вызова [`c2PolytoPolyManifold`](../geo.lm2#L1096):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
@@ -1922,16 +2020,18 @@ geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.c2h` | — |
-| `p` | `c.c2v` | — |
+| `h` | `c2h` | — |
+| `p` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Project ( c2h h , c2v p )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Project`](../geo.lm2#L566):**
+**Форма вызова [`c2Project`](../geo.lm2#L736):**
 
 ```lm2
 geo\collision\cute_c2\c2Project(input_h input_p)
@@ -1951,17 +2051,19 @@ geo\collision\cute_c2\c2Project(input_h input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2AABB` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2AABB` | — |
+| `out` | `@c2Raycast` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2RaytoAABB`](../geo.lm2#L490):**
+**Форма вызова [`c2RaytoAABB`](../geo.lm2#L660):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
@@ -1981,17 +2083,19 @@ geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2Capsule` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2Capsule` | — |
+| `out` | `@c2Raycast` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2RaytoCapsule`](../geo.lm2#L504):**
+**Форма вызова [`c2RaytoCapsule`](../geo.lm2#L674):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
@@ -2011,9 +2115,11 @@ geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2Circle` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2Circle` | — |
+| `out` | `@c2Raycast` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
@@ -2021,9 +2127,9 @@ CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
 
 Вывод операций с лучами помещается в структуру c2Raycast, которая представляет местоположение попадания луча. параметр out не содержит значимой информации, если эти функции возвращают 0
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2RaytoCircle`](../geo.lm2#L520):**
+**Форма вызова [`c2RaytoCircle`](../geo.lm2#L690):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
@@ -2041,18 +2147,20 @@ geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `out` | `@c2Raycast` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , c2Raycast * out )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`c2RaytoPoly`](../geo.lm2#L536):**
+**Форма вызова [`c2RaytoPoly`](../geo.lm2#L724):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
@@ -2074,15 +2182,17 @@ geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
 |---|---|---|
 | `radians` | `float` | — |
 
+**Тип результата LMX:** `c2r`.
+
 ```c
 C2_INLINE c2r c2Rot ( float radians )
 ```
 
 ротация
 
-**Native result:** `C2_INLINE c2r`.
+**Нативный результат:** `C2_INLINE c2r`.
 
-**Форма вызова [`c2Rot`](../geo.lm2#L256):**
+**Форма вызова [`c2Rot`](../geo.lm2#L426):**
 
 ```lm2
 geo\collision\cute_c2\c2Rot(input_radians)
@@ -2100,13 +2210,15 @@ geo\collision\cute_c2\c2Rot(input_radians)
 
 Без аргументов.
 
+**Тип результата LMX:** `c2r`.
+
 ```c
 C2_INLINE c2r c2RotIdentity ( void )
 ```
 
-**Native result:** `C2_INLINE c2r`.
+**Нативный результат:** `C2_INLINE c2r`.
 
-**Форма вызова [`c2RotIdentity`](../geo.lm2#L935):**
+**Форма вызова [`c2RotIdentity`](../geo.lm2#L1105):**
 
 ```lm2
 geo\collision\cute_c2\c2RotIdentity()
@@ -2126,15 +2238,17 @@ geo\collision\cute_c2\c2RotIdentity()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.c2r` | — |
+| `r` | `c2r` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2RotX ( c2r r )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2RotX`](../geo.lm2#L103):**
+**Форма вызова [`c2RotX`](../geo.lm2#L233):**
 
 ```lm2
 geo\collision\cute_c2\c2RotX(input_r)
@@ -2154,15 +2268,17 @@ geo\collision\cute_c2\c2RotX(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.c2r` | — |
+| `r` | `c2r` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2RotY ( c2r r )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2RotY`](../geo.lm2#L108):**
+**Форма вызова [`c2RotY`](../geo.lm2#L238):**
 
 ```lm2
 geo\collision\cute_c2\c2RotY(input_r)
@@ -2182,15 +2298,17 @@ geo\collision\cute_c2\c2RotY(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2SafeNorm ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2SafeNorm`](../geo.lm2#L138):**
+**Форма вызова [`c2SafeNorm`](../geo.lm2#L278):**
 
 ```lm2
 geo\collision\cute_c2\c2SafeNorm(input_a)
@@ -2218,9 +2336,9 @@ geo\collision\cute_c2\c2SafeNorm(input_a)
 C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 ```
 
-**Native result:** `C2_INLINE void`.
+**Нативный результат:** `C2_INLINE void`.
 
-**Форма вызова [`c2SinCos`](../geo.lm2#L874):**
+**Форма вызова [`c2SinCos`](../geo.lm2#L1007):**
 
 ```lm2
 geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
@@ -2240,15 +2358,17 @@ geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Skew ( c2v a )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Skew`](../geo.lm2#L143):**
+**Форма вызова [`c2Skew`](../geo.lm2#L283):**
 
 ```lm2
 geo\collision\cute_c2\c2Skew(input_a)
@@ -2268,16 +2388,18 @@ geo\collision\cute_c2\c2Skew(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**Тип результата LMX:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Sub ( c2v a , c2v b )
 ```
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2Sub`](../geo.lm2#L210):**
+**Форма вызова [`c2Sub`](../geo.lm2#L350):**
 
 ```lm2
 geo\collision\cute_c2\c2Sub(input_a input_b)
@@ -2297,15 +2419,17 @@ geo\collision\cute_c2\c2Sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `vA` | `c.c2v` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `vB` | `c.c2v` | — |
+| `A` | `const_void_ptr` | — |
+| `typeA` | `C2_TYPE` | — |
+| `ax_ptr` | `@const_c2x` | — |
+| `vA` | `c2v` | — |
+| `B` | `const_void_ptr` | — |
+| `typeB` | `C2_TYPE` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `vB` | `c2v` | — |
 | `use_radius` | `int` | — |
+
+**Тип результата LMX:** `c2TOIResult`.
 
 ```c
 CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , c2v vA , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v vB , int use_radius )
@@ -2329,9 +2453,9 @@ function c2TOI можно использовать для реализации "
 4. Вычислите коллектор столкновений между завышенными фигурами (например, используйте c2PolytoPolyManifold).
 5. Аккуратно раздвиньте фигуры. Это даст следующему вызову c2TOI некоторую передышку.
 
-**Native result:** `c2TOIResult`.
+**Нативный результат:** `c2TOIResult`.
 
-**Форма вызова [`c2TOI`](../geo.lm2#L816):**
+**Форма вызова [`c2TOI`](../geo.lm2#L918):**
 
 ```lm2
 geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
@@ -2349,16 +2473,18 @@ geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.c2v` | — |
+| `p` | `c2v` | — |
 | `radians` | `float` | — |
+
+**Тип результата LMX:** `c2x`.
 
 ```c
 C2_INLINE c2x c2Transform ( c2v p , float radians )
 ```
 
-**Native result:** `C2_INLINE c2x`.
+**Нативный результат:** `C2_INLINE c2x`.
 
-**Форма вызова [`c2Transform`](../geo.lm2#L685):**
+**Форма вызова [`c2Transform`](../geo.lm2#L855):**
 
 ```lm2
 geo\collision\cute_c2\c2Transform(input_p input_radians)
@@ -2381,6 +2507,8 @@ geo\collision\cute_c2\c2Transform(input_p input_radians)
 | `x` | `float` | — |
 | `y` | `float` | — |
 
+**Тип результата LMX:** `c2v`.
+
 ```c
 C2_INLINE c2v c2V ( float x , float y )
 ```
@@ -2391,9 +2519,9 @@ function Mul используются для выполнения умножен
 
 векторные операции
 
-**Native result:** `C2_INLINE c2v`.
+**Нативный результат:** `C2_INLINE c2v`.
 
-**Форма вызова [`c2V`](../geo.lm2#L270):**
+**Форма вызова [`c2V`](../geo.lm2#L440):**
 
 ```lm2
 geo\collision\cute_c2\c2V(input_x input_y)
@@ -2411,15 +2539,17 @@ geo\collision\cute_c2\c2V(input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `c2x`.
+
 ```c
 C2_INLINE c2x c2xIdentity ( void )
 ```
 
 трансформировать операции
 
-**Native result:** `C2_INLINE c2x`.
+**Нативный результат:** `C2_INLINE c2x`.
 
-**Форма вызова [`c2xIdentity`](../geo.lm2#L944):**
+**Форма вызова [`c2xIdentity`](../geo.lm2#L1114):**
 
 ```lm2
 geo\collision\cute_c2\c2xIdentity()

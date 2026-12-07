@@ -24,17 +24,17 @@ C99SignatureData_knowledge_extra_liblbfgs:
 
 C99Signatures_knowledge_extra_liblbfgs:
     Facades:
-        lbfgs :: math\optimize\liblbfgs\mixed_int_ref_c_lbfgsfloatval_t_ref_c_lbfgsfloatval_t_c_lbfgs_evalua_495cc9b80166\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param
-        lbfgs_free :: math\optimize\liblbfgs\ref_c_lbfgsfloatval_t\x_to_void
-        lbfgs_malloc :: math\optimize\liblbfgs\int\n_to_ref_c_lbfgsfloatval_t
-        lbfgs_parameter_init :: math\optimize\liblbfgs\ref_c_lbfgs_parameter_t\param_to_void
-        lbfgs_strerror :: math\optimize\liblbfgs\int\err_to_c_lmx_knowledge_extra_liblbfgs_readonly_char_61d0ffc747
+        lbfgs :: math\optimize\liblbfgs\mixed_int_ref_lbfgsfloatval_t_ref_lbfgsfloatval_t_lbfgs_evaluate_t_l_c0b979e984c4\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param
+        lbfgs_free :: math\optimize\liblbfgs\ref_lbfgsfloatval_t\x_to_void
+        lbfgs_malloc :: math\optimize\liblbfgs\int\n_to_ref_lbfgsfloatval_t
+        lbfgs_parameter_init :: math\optimize\liblbfgs\ref_lbfgs_parameter_t\param_to_void
+        lbfgs_strerror :: math\optimize\liblbfgs\int\err_to_const_char_ptr
     Native:
-        lbfgs :: math\optimize\liblbfgs\mixed_int_ref_c_lbfgsfloatval_t_ref_c_lbfgsfloatval_t_c_lbfgs_evalua_495cc9b80166\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param
-        lbfgs_free :: math\optimize\liblbfgs\ref_c_lbfgsfloatval_t\x_to_void
-        lbfgs_malloc :: math\optimize\liblbfgs\int\n_to_ref_c_lbfgsfloatval_t
-        lbfgs_parameter_init :: math\optimize\liblbfgs\ref_c_lbfgs_parameter_t\param_to_void
-        lbfgs_strerror :: math\optimize\liblbfgs\int\err_to_c_lmx_knowledge_extra_liblbfgs_readonly_char_61d0ffc747
+        lbfgs :: math\optimize\liblbfgs\mixed_int_ref_lbfgsfloatval_t_ref_lbfgsfloatval_t_lbfgs_evaluate_t_l_c0b979e984c4\n_x_ptr_fx_proc_evaluate_proc_progress_instance_param
+        lbfgs_free :: math\optimize\liblbfgs\ref_lbfgsfloatval_t\x_to_void
+        lbfgs_malloc :: math\optimize\liblbfgs\int\n_to_ref_lbfgsfloatval_t
+        lbfgs_parameter_init :: math\optimize\liblbfgs\ref_lbfgs_parameter_t\param_to_void
+        lbfgs_strerror :: math\optimize\liblbfgs\int\err_to_const_char_ptr
     Callbacks:
         lbfgs_evaluate_t :: C99SignatureData_knowledge_extra_liblbfgs\d_d53ff46b5d377b90b44f
         lbfgs_progress_t :: C99SignatureData_knowledge_extra_liblbfgs\d_c444deb7c23d359c7cd5

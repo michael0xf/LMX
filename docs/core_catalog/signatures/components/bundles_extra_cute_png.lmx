@@ -180,22 +180,22 @@ C99SignatureData_bundles_extra_cute_png:
 
 C99Signatures_bundles_extra_cute_png:
     Facades:
-        cp_default_save_atlas :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225_c_lmx_bu_e254a6a40b71\out_path_image_out_path_atlas_txt_atlas_imgs_img_count_names_to_int
-        cp_depallete_indexed_image :: image\cute_png\ref_c_cp_indexed_image_t\img_to_c_cp_image_t
-        cp_flip_image_horizontal :: image\cute_png\ref_c_cp_image_t\img_to_void
-        cp_free_indexed_png :: image\cute_png\ref_c_cp_indexed_image_t\img_to_void
-        cp_free_png :: image\cute_png\ref_c_cp_image_t\img_to_void
+        cp_default_save_atlas :: image\cute_png\mixed_const_char_ptr_const_char_ptr_ref_const_cp_image_t_ref_const_c_cbb4127ed5c3\out_path_image_out_path_atlas_txt_atlas_imgs_img_count_names_to_int
+        cp_depallete_indexed_image :: image\cute_png\ref_cp_indexed_image_t\img_to_cp_image_t
+        cp_flip_image_horizontal :: image\cute_png\ref_cp_image_t\img_to_void
+        cp_free_indexed_png :: image\cute_png\ref_cp_indexed_image_t\img_to_void
+        cp_free_png :: image\cute_png\ref_cp_image_t\img_to_void
         cp_inflate :: image\cute_png\mixed_ref__int_ref__int\in_in_bytes_out_out_bytes_to_int
-        cp_load_blank :: image\cute_png\int\wh_to_c_cp_image_t
-        cp_load_indexed_png :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225\file_name_to_c_cp_indexed_image_t
-        cp_load_indexed_png_mem :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int\png_data_png_length_to_c_cp_indexed_image_t
-        cp_load_png :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225\file_name_to_c_cp_image_t
-        cp_load_png_mem :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int\png_data_png_length_to_c_cp_image_t
-        cp_load_png_wh :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int_ref_int_ref_int\png_data_png_length_w_h_to_void
-        cp_make_atlas :: image\cute_png\mixed_int_int_c_lmx_bundles_extra_cute_png_readonly_cp_image_t_37037_000261a9f87b\atlasWidth_atlasHeight_pngs_png_count_imgs_out_to_c_cp_image_t
-        cp_premultiply :: image\cute_png\ref_c_cp_image_t\img_to_void
-        cp_save_png :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225_c_lmx_bu_2d0a2803a284\file_name_img_to_int
-        cp_save_png_to_memory :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3\img_to_c_cp_saved_png_t
+        cp_load_blank :: image\cute_png\int\wh_to_cp_image_t
+        cp_load_indexed_png :: image\cute_png\const_char_ptr\file_name_to_cp_indexed_image_t
+        cp_load_indexed_png_mem :: image\cute_png\mixed_const_void_ptr_int\png_data_png_length_to_cp_indexed_image_t
+        cp_load_png :: image\cute_png\const_char_ptr\file_name_to_cp_image_t
+        cp_load_png_mem :: image\cute_png\mixed_const_void_ptr_int\png_data_png_length_to_cp_image_t
+        cp_load_png_wh :: image\cute_png\mixed_const_void_ptr_int_ref_int_ref_int\png_data_png_length_w_h_to_void
+        cp_make_atlas :: image\cute_png\mixed_int_int_ref_const_cp_image_t_int_ref_cp_atlas_image_t\atlasWidth_atlasHeight_pngs_png_count_imgs_out_to_cp_image_t
+        cp_premultiply :: image\cute_png\ref_cp_image_t\img_to_void
+        cp_save_png :: image\cute_png\mixed_const_char_ptr_ref_const_cp_image_t\file_name_img_to_int
+        cp_save_png_to_memory :: image\cute_png\ref_const_cp_image_t\img_to_cp_saved_png_t
     Native:
         cp_add :: C99SignatureData_bundles_extra_cute_png\d_9f4498bc2be76c8df98c
         cp_begin_chunk :: C99SignatureData_bundles_extra_cute_png\d_da01d311624573926af7
@@ -206,41 +206,41 @@ C99Signatures_bundles_extra_cute_png:
         cp_consume_bits :: C99SignatureData_bundles_extra_cute_png\d_c73cb19fbac3385097db
         cp_convert :: C99SignatureData_bundles_extra_cute_png\d_9445e7d8c1b834dc8365
         cp_decode :: C99SignatureData_bundles_extra_cute_png\d_ac23f65b8eada51b51ad
-        cp_default_save_atlas :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225_c_lmx_bu_e254a6a40b71\out_path_image_out_path_atlas_txt_atlas_imgs_img_count_names_to_int
+        cp_default_save_atlas :: image\cute_png\mixed_const_char_ptr_const_char_ptr_ref_const_cp_image_t_ref_const_c_cbb4127ed5c3\out_path_image_out_path_atlas_txt_atlas_imgs_img_count_names_to_int
         cp_depalette :: C99SignatureData_bundles_extra_cute_png\d_5be0f096595bc5107fd4
-        cp_depallete_indexed_image :: image\cute_png\ref_c_cp_indexed_image_t\img_to_c_cp_image_t
+        cp_depallete_indexed_image :: image\cute_png\ref_cp_indexed_image_t\img_to_cp_image_t
         cp_dynamic :: C99SignatureData_bundles_extra_cute_png\d_8416a272ed902b2710d4
         cp_encode_distance :: C99SignatureData_bundles_extra_cute_png\d_39e304419fb6319f5112
         cp_encode_literal :: C99SignatureData_bundles_extra_cute_png\d_62d4e4a50eda33a136fe
         cp_encode_match :: C99SignatureData_bundles_extra_cute_png\d_1d0a17f0a18c427fa99e
         cp_find :: C99SignatureData_bundles_extra_cute_png\d_cbe597cdee287a3f928f
         cp_fixed :: C99SignatureData_bundles_extra_cute_png\d_8416a272ed902b2710d4
-        cp_flip_image_horizontal :: image\cute_png\ref_c_cp_image_t\img_to_void
-        cp_free_indexed_png :: image\cute_png\ref_c_cp_indexed_image_t\img_to_void
-        cp_free_png :: image\cute_png\ref_c_cp_image_t\img_to_void
+        cp_flip_image_horizontal :: image\cute_png\ref_cp_image_t\img_to_void
+        cp_free_indexed_png :: image\cute_png\ref_cp_indexed_image_t\img_to_void
+        cp_free_png :: image\cute_png\ref_cp_image_t\img_to_void
         cp_get_alpha_for_indexed_image :: C99SignatureData_bundles_extra_cute_png\d_e239f27ce901d539bc31
         cp_get_chunk_byte_length :: C99SignatureData_bundles_extra_cute_png\d_9bf711fa2b56e1cc8ddf
         cp_inflate :: image\cute_png\mixed_ref__int_ref__int\in_in_bytes_out_out_bytes_to_int
-        cp_load_blank :: image\cute_png\int\wh_to_c_cp_image_t
-        cp_load_indexed_png :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225\file_name_to_c_cp_indexed_image_t
-        cp_load_indexed_png_mem :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int\png_data_png_length_to_c_cp_indexed_image_t
-        cp_load_png :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225\file_name_to_c_cp_image_t
-        cp_load_png_mem :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int\png_data_png_length_to_c_cp_image_t
-        cp_load_png_wh :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_void_d14e4fac31_int_ref_int_ref_int\png_data_png_length_w_h_to_void
+        cp_load_blank :: image\cute_png\int\wh_to_cp_image_t
+        cp_load_indexed_png :: image\cute_png\const_char_ptr\file_name_to_cp_indexed_image_t
+        cp_load_indexed_png_mem :: image\cute_png\mixed_const_void_ptr_int\png_data_png_length_to_cp_indexed_image_t
+        cp_load_png :: image\cute_png\const_char_ptr\file_name_to_cp_image_t
+        cp_load_png_mem :: image\cute_png\mixed_const_void_ptr_int\png_data_png_length_to_cp_image_t
+        cp_load_png_wh :: image\cute_png\mixed_const_void_ptr_int_ref_int_ref_int\png_data_png_length_w_h_to_void
         cp_lz77_compress :: C99SignatureData_bundles_extra_cute_png\d_8593564ffbad9b25456d
         cp_lz77_find_match :: C99SignatureData_bundles_extra_cute_png\d_af938696d03606dee80e
         cp_lz77_hash :: C99SignatureData_bundles_extra_cute_png\d_319440944c46a29bfd1b
         cp_lz77_init :: C99SignatureData_bundles_extra_cute_png\d_ac7c909b5e0657b2ebc0
         cp_lz77_insert :: C99SignatureData_bundles_extra_cute_png\d_b6f6b78b4bb20e09bb6d
         cp_make32 :: C99SignatureData_bundles_extra_cute_png\d_c3e9d931984e22bf4824
-        cp_make_atlas :: image\cute_png\mixed_int_int_c_lmx_bundles_extra_cute_png_readonly_cp_image_t_37037_000261a9f87b\atlasWidth_atlasHeight_pngs_png_count_imgs_out_to_c_cp_image_t
+        cp_make_atlas :: image\cute_png\mixed_int_int_ref_const_cp_image_t_int_ref_cp_atlas_image_t\atlasWidth_atlasHeight_pngs_png_count_imgs_out_to_cp_image_t
         cp_make_pixel :: C99SignatureData_bundles_extra_cute_png\d_9ecfe129ec211f050296
         cp_make_pixel_a :: C99SignatureData_bundles_extra_cute_png\d_2a24ff2172ac804afa7b
         cp_out_size :: C99SignatureData_bundles_extra_cute_png\d_1c490e4bcf90975f4ce6
         cp_paeth :: C99SignatureData_bundles_extra_cute_png\d_93b150c3a14df9034064
         cp_peak_bits :: C99SignatureData_bundles_extra_cute_png\d_d715cbba1e29596a37b2
         cp_perimeter_pred :: C99SignatureData_bundles_extra_cute_png\d_5cecadb5fa78f65c7f98
-        cp_premultiply :: image\cute_png\ref_c_cp_image_t\img_to_void
+        cp_premultiply :: image\cute_png\ref_cp_image_t\img_to_void
         cp_ptr :: C99SignatureData_bundles_extra_cute_png\d_d26977ba070310e21c94
         cp_put32 :: C99SignatureData_bundles_extra_cute_png\d_62d4e4a50eda33a136fe
         cp_put8 :: C99SignatureData_bundles_extra_cute_png\d_df38ed3806a6575eefe8
@@ -252,8 +252,8 @@ C99Signatures_bundles_extra_cute_png:
         cp_rev16 :: C99SignatureData_bundles_extra_cute_png\d_3cafc5f6d8d16d6cf754
         cp_save_data :: C99SignatureData_bundles_extra_cute_png\d_a1d5ac9411393de534e4
         cp_save_header :: C99SignatureData_bundles_extra_cute_png\d_50b1986037701b234436
-        cp_save_png :: image\cute_png\mixed_c_lmx_bundles_extra_cute_png_readonly_char_2ed46b7225_c_lmx_bu_2d0a2803a284\file_name_img_to_int
-        cp_save_png_to_memory :: image\cute_png\c_lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3\img_to_c_cp_saved_png_t
+        cp_save_png :: image\cute_png\mixed_const_char_ptr_ref_const_cp_image_t\file_name_img_to_int
+        cp_save_png_to_memory :: image\cute_png\ref_const_cp_image_t\img_to_cp_saved_png_t
         cp_stored :: C99SignatureData_bundles_extra_cute_png\d_8416a272ed902b2710d4
         cp_sub :: C99SignatureData_bundles_extra_cute_png\d_9f4498bc2be76c8df98c
         cp_unfilter :: C99SignatureData_bundles_extra_cute_png\d_66a0f13d4dbd4f911139

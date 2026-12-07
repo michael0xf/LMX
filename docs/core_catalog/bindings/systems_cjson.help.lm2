@@ -4,6 +4,7 @@ C99Help_systems_cjson:
     []char: component "systems:cjson"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_cjson.lmx"
     []char: methodGuide "help/systems_cjson.md#method-capi_7996a557560719f4"
     Brief:
@@ -46,7 +47,7 @@ C99Help_systems_cjson:
     ---
     Examples:
         usage:
-            c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+            @document\json\cjson\const_cJSON: array
             return: int
             run:
                 return: document\json\GetArraySize(array)
@@ -59,10 +60,10 @@ C99Help_systems_cjson:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Parse [1,2,3] and count the three child items."
         behavior:
-            c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: array
+            @document\json\cjson\const_cJSON: array
             return: int
             check:
-                c.lmx_systems_cjson_readonly_cJSON_8d0cc1e28d: input00_00 array
+                @document\json\cjson\const_cJSON: input00_00 array
                 int: actual00 C99Help_systems_cjson\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

@@ -14,8 +14,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Dimensions of the variable |
-| `subs` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Array of dimension subscripts |
+| `dims` | `const_int_ptr` | Dimensions of the variable |
+| `subs` | `const_int_ptr` | Array of dimension subscripts |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_CalcSingleSubscript ( int rank , const int * dims , const int * subs )
@@ -36,7 +38,7 @@ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ]
 
 **Result:** Single (linear) subscript
 
-**Call shape [`Mat_CalcSingleSubscript`](../document.lm2#L63009):**
+**Call shape [`Mat_CalcSingleSubscript`](../document.lm2#L69359):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -55,9 +57,11 @@ Source: [mat.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Dimensions of the variable |
-| `subs` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Array of dimension subscripts |
+| `dims` | `const_size_t_ptr` | Dimensions of the variable |
+| `subs` | `const_size_t_ptr` | Array of dimension subscripts |
 | `index` | `@size_t` | [out] Single (linear) subscript |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_CalcSingleSubscript2 ( int rank , const size_t * dims , const size_t * subs , size_t * index )
@@ -76,7 +80,7 @@ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ]
 
 **Result:** 0 on success
 
-**Call shape [`Mat_CalcSingleSubscript2`](../document.lm2#L63043):**
+**Call shape [`Mat_CalcSingleSubscript2`](../document.lm2#L69393):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -95,8 +99,10 @@ Source: [mat.c:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | Dimensions of the variable |
+| `dims` | `const_int_ptr` | Dimensions of the variable |
 | `index` | `int` | Linear index |
+
+**LMX result type:** `@EXTERN_int`.
 
 ```c
 EXTERN int * Mat_CalcSubscripts ( int rank , const int * dims , int index )
@@ -117,7 +123,7 @@ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m
 
 **Result:** Array of dimension subscripts
 
-**Call shape [`Mat_CalcSubscripts`](../document.lm2#L63025):**
+**Call shape [`Mat_CalcSubscripts`](../document.lm2#L69375):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -136,8 +142,10 @@ Source: [mat.c:2253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | Dimensions of the variable |
+| `dims` | `const_size_t_ptr` | Dimensions of the variable |
 | `index` | `size_t` | Linear index |
+
+**LMX result type:** `@EXTERN_size_t`.
 
 ```c
 EXTERN size_t * Mat_CalcSubscripts2 ( int rank , const size_t * dims , size_t index )
@@ -158,7 +166,7 @@ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m
 
 **Result:** Array of dimension subscripts
 
-**Call shape [`Mat_CalcSubscripts2`](../document.lm2#L63059):**
+**Call shape [`Mat_CalcSubscripts2`](../document.lm2#L69409):**
 
 ```lm2
 document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -176,7 +184,9 @@ Source: [mat.c:2295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Close ( mat_t * mat )
@@ -188,7 +198,7 @@ Closes the given Matlab MAT file and frees any memory with it.
 
 **Result:** 0 on success
 
-**Call shape [`Mat_Close`](../document.lm2#L63324):**
+**Call shape [`Mat_Close`](../document.lm2#L69980):**
 
 ```lm2
 document\matrix\matio\Mat_Close(input_mat)
@@ -206,9 +216,11 @@ Source: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of MAT file to create |
-| `hdr_str` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Optional header string, NULL to use default |
-| `mat_file_ver` | `c.lmx_knowledge_extra_matio_enum_mat_ft_7df6752057` | MAT file version to create |
+| `matname` | `const_char_ptr` | Name of MAT file to create |
+| `hdr_str` | `const_char_ptr` | Optional header string, NULL to use default |
+| `mat_file_ver` | `enum_mat_ft` | MAT file version to create |
+
+**LMX result type:** `@EXTERN_mat_t`.
 
 ```c
 EXTERN mat_t * Mat_CreateVer ( const char * matname , const char * hdr_str , enum mat_ft mat_file_ver )
@@ -228,7 +240,7 @@ NULL terminated.
 **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
 simple FILE * and should not be used as one.
 
-**Call shape [`Mat_CreateVer`](../document.lm2#L62721):**
+**Call shape [`Mat_CreateVer`](../document.lm2#L69261):**
 
 ```lm2
 document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -246,10 +258,12 @@ Source: [mat.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | format string identical to printf format |
+| `format` | `const_char_ptr` | format string identical to printf format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
@@ -270,10 +284,12 @@ Source: [matio.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 | Name | LMX type | Meaning |
 |---|---|---|
 | `level` | `int` | debug level |
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | message format |
+| `format` | `const_char_ptr` | message format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
@@ -293,10 +309,12 @@ Source: [matio.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | format string identical to printf format |
+| `format` | `const_char_ptr` | format string identical to printf format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_MATIO_NORETURN_void`.
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETURNATTR MATIO_FORMATATTR_PRINTF1
@@ -316,8 +334,10 @@ Source: [matio.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
+| `mat` | `@mat_t` | Pointer to the MAT file |
 | `n` | `@size_t` | [out] Number of variables in the given MAT file |
+
+**LMX result type:** `@EXTERN_char_ptr_const`.
 
 ```c
 EXTERN char * const * Mat_GetDir ( mat_t * mat , size_t * n )
@@ -329,7 +349,7 @@ Gets a list of the variables of a MAT file
 
 **Result:** Array of variable names
 
-**Call shape [`Mat_GetDir`](../document.lm2#L63227):**
+**Call shape [`Mat_GetDir`](../document.lm2#L69782):**
 
 ```lm2
 document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -347,7 +367,9 @@ Source: [mat.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | Pointer to the MAT file |
+| `mat` | `@const_mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `EXTERN_enum_mat_acc`.
 
 ```c
 EXTERN enum mat_acc Mat_GetFileAccessMode ( const mat_t * mat )
@@ -359,7 +381,7 @@ Gets the file access mode of the given MAT file
 
 **Result:** MAT file access mode
 
-**Call shape [`Mat_GetFileAccessMode`](../document.lm2#L62567):**
+**Call shape [`Mat_GetFileAccessMode`](../document.lm2#L69879):**
 
 ```lm2
 document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -377,7 +399,9 @@ Source: [mat.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | Pointer to the MAT file |
+| `mat` | `@const_mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_GetFilename ( const mat_t * mat )
@@ -389,7 +413,7 @@ Gets the filename for the given MAT file
 
 **Result:** MAT filename
 
-**Call shape [`Mat_GetFilename`](../document.lm2#L62589):**
+**Call shape [`Mat_GetFilename`](../document.lm2#L69901):**
 
 ```lm2
 document\matrix\matio\Mat_GetFilename(input_mat)
@@ -407,7 +431,9 @@ Source: [mat.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | Pointer to the MAT file |
+| `mat` | `@const_mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_GetHeader ( const mat_t * mat )
@@ -419,7 +445,7 @@ Gets the header for the given MAT file
 
 **Result:** MAT header
 
-**Call shape [`Mat_GetHeader`](../document.lm2#L62596):**
+**Call shape [`Mat_GetHeader`](../document.lm2#L69908):**
 
 ```lm2
 document\matrix\matio\Mat_GetHeader(input_mat)
@@ -441,6 +467,8 @@ Source: [mat.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | `minor` | `@int` | Pointer to store the library minor version number |
 | `release` | `@int` | Pointer to store the library release version number |
 
+**LMX result type:** `EXTERN_void`.
+
 ```c
 EXTERN void Mat_GetLibraryVersion ( int * major , int * minor , int * release )
 ```
@@ -453,7 +481,7 @@ Gets the version number of the library
 
 **Native result:** `EXTERN void`.
 
-**Call shape [`Mat_GetLibraryVersion`](../document.lm2#L63375):**
+**Call shape [`Mat_GetLibraryVersion`](../document.lm2#L69968):**
 
 ```lm2
 document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -471,7 +499,9 @@ Source: [mat.c:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | Pointer to the MAT file |
+| `mat` | `@const_mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `EXTERN_enum_mat_ft`.
 
 ```c
 EXTERN enum mat_ft Mat_GetVersion ( const mat_t * mat )
@@ -483,7 +513,7 @@ Gets the version of the given MAT file
 
 **Result:** MAT file version
 
-**Call shape [`Mat_GetVersion`](../document.lm2#L62578):**
+**Call shape [`Mat_GetVersion`](../document.lm2#L69890):**
 
 ```lm2
 document\matrix\matio\Mat_GetVersion(input_mat)
@@ -501,7 +531,9 @@ Source: [mat.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `helpstr` | `c.lmx_knowledge_extra_matio_readonly_char_fddbeeafc3` | array of strings with NULL as its last element |
+| `helpstr` | `const_char_ptr_array_parameter` | array of strings with NULL as its last element |
+
+**LMX result type:** `EXTERN_MATIO_NORETURN_void`.
 
 ```c
 EXTERN MATIO_NORETURN void Mat_Help ( const char * helpstr [ ] )
@@ -523,7 +555,7 @@ Mat_Help(helpstr);
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`Mat_Help`](../document.lm2#L62555):**
+**Call shape [`Mat_Help`](../document.lm2#L69094):**
 
 ```lm2
 document\matrix\matio\Mat_Help(input_helpstr)
@@ -541,6 +573,8 @@ Source: [io.c:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 No arguments.
 
+**LMX result type:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_LogClose ( void )
 ```
@@ -549,7 +583,7 @@ Closes the logging system
 
 **Native result:** `EXTERN int`.
 
-**Call shape [`Mat_LogClose`](../document.lm2#L63303):**
+**Call shape [`Mat_LogClose`](../document.lm2#L69858):**
 
 ```lm2
 document\matrix\matio\Mat_LogClose()
@@ -567,7 +601,9 @@ Source: [io.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the program initializing the logging functions |
+| `prog_name` | `const_char_ptr` | Name of the program initializing the logging functions |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_LogInit ( const char * prog_name )
@@ -577,7 +613,7 @@ Initializes the logging system
 
 **Result:** 0 on success
 
-**Call shape [`Mat_LogInit`](../document.lm2#L62544):**
+**Call shape [`Mat_LogInit`](../document.lm2#L69083):**
 
 ```lm2
 document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -595,8 +631,10 @@ Source: [io.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prog_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the program initializing the logging functions |
-| `log_func` | `c.lmx_knowledge_extra_matio_void_int_log_level_readonly_char_message_b144e94906` | pointer to the function to do the logging |
+| `prog_name` | `const_char_ptr` | Name of the program initializing the logging functions |
+| `log_func` | `Mat_LogInitFunc_log_func_callback` | pointer to the function to do the logging |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_LogInitFunc ( const char * prog_name , void ( * log_func ) ( int log_level , const char * message ) )
@@ -606,7 +644,7 @@ Initializes the logging system
 
 **Result:** 0 on success
 
-**Call shape [`Mat_LogInitFunc`](../document.lm2#L62735):**
+**Call shape [`Mat_LogInitFunc`](../document.lm2#L69244):**
 
 ```lm2
 document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -624,10 +662,12 @@ Source: [io.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | message format |
+| `format` | `const_char_ptr` | message format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
@@ -647,8 +687,10 @@ Source: [matio.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of MAT file to open |
+| `matname` | `const_char_ptr` | Name of MAT file to open |
 | `mode` | `int` | File access mode (MAT_ACC_RDONLY,MAT_ACC_RDWR,etc). |
+
+**LMX result type:** `@EXTERN_mat_t`.
 
 ```c
 EXTERN mat_t * Mat_Open ( const char * matname , int mode )
@@ -661,7 +703,7 @@ Tries to open a Matlab MAT file with the given name
 **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
 simple FILE * and should not be used as one.
 
-**Call shape [`Mat_Open`](../document.lm2#L62750):**
+**Call shape [`Mat_Open`](../document.lm2#L69305):**
 
 ```lm2
 document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -679,7 +721,9 @@ Source: [mat.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_Rewind ( mat_t * mat )
@@ -691,7 +735,7 @@ Rewinds a Matlab MAT file to the first variable
 
 **Result:** 0 on success
 
-**Call shape [`Mat_Rewind`](../document.lm2#L63331):**
+**Call shape [`Mat_Rewind`](../document.lm2#L69987):**
 
 ```lm2
 document\matrix\matio\Mat_Rewind(input_mat)
@@ -711,6 +755,8 @@ Source: [mat.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 |---|---|---|
 | `d` | `int` | sets logging debug level |
 
+**LMX result type:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_SetDebug ( int d )
 ```
@@ -722,7 +768,7 @@ program to determine what information should be printed to the screen
 
 **Native result:** `EXTERN int`.
 
-**Call shape [`Mat_SetDebug`](../document.lm2#L62663):**
+**Call shape [`Mat_SetDebug`](../document.lm2#L69188):**
 
 ```lm2
 document\matrix\matio\Mat_SetDebug(input_d)
@@ -743,6 +789,8 @@ Source: [io.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 | `verb` | `int` | sets logging verbosity level |
 | `s` | `int` | sets logging silent level |
 
+**LMX result type:** `EXTERN_int`.
+
 ```c
 EXTERN int Mat_SetVerbose ( int verb , int s )
 ```
@@ -756,7 +804,7 @@ programs to determine what information should be printed to the screen
 
 **Native result:** `EXTERN int`.
 
-**Call shape [`Mat_SetVerbose`](../document.lm2#L62675):**
+**Call shape [`Mat_SetVerbose`](../document.lm2#L69200):**
 
 ```lm2
 document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -774,7 +822,9 @@ Source: [io.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | Data type enumeration |
+| `data_type` | `enum_matio_types` | Data type enumeration |
+
+**LMX result type:** `EXTERN_size_t`.
 
 ```c
 EXTERN size_t Mat_SizeOf ( enum matio_types data_type )
@@ -784,7 +834,7 @@ Calculate the size of MAT data types
 
 **Result:** size of the data type in bytes
 
-**Call shape [`Mat_SizeOf`](../document.lm2#L62532):**
+**Call shape [`Mat_SizeOf`](../document.lm2#L69166):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -804,6 +854,8 @@ Source: [io.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 |---|---|---|
 | `class_type` | `int` | Matlab class type (MAT_C_*) |
 
+**LMX result type:** `EXTERN_size_t`.
+
 ```c
 EXTERN size_t Mat_SizeOfClass ( int class_type )
 ```
@@ -814,7 +866,7 @@ Returns the size (in bytes) of the matlab class class_type
 
 **Result:** Size of the class
 
-**Call shape [`Mat_SizeOfClass`](../document.lm2#L62653):**
+**Call shape [`Mat_SizeOfClass`](../document.lm2#L69178):**
 
 ```lm2
 document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -832,8 +884,10 @@ Source: [mat.c:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | Pointer to the Structure MAT variable |
-| `fieldname` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of field to be added |
+| `matvar` | `@matvar_t` | Pointer to the Structure MAT variable |
+| `fieldname` | `const_char_ptr` | Name of field to be added |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarAddStructField ( matvar_t * matvar , const char * fieldname )
@@ -849,7 +903,7 @@ element).
 
 deprecated: Use Mat_VarAddStructField2 instead.
 
-**Call shape [`Mat_VarAddStructField`](../document.lm2#L63241):**
+**Call shape [`Mat_VarAddStructField`](../document.lm2#L69796):**
 
 ```lm2
 document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -867,6 +921,8 @@ Source: [matvar_struct.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 No arguments.
 
+**LMX result type:** `@EXTERN_matvar_t`.
+
 ```c
 EXTERN matvar_t * Mat_VarCalloc ( void )
 ```
@@ -877,7 +933,7 @@ Allocates memory for a new matvar_t and initializes all the fields
 
 **Native result:** `EXTERN matvar_t *`.
 
-**Call shape [`Mat_VarCalloc`](../document.lm2#L63312):**
+**Call shape [`Mat_VarCalloc`](../document.lm2#L69867):**
 
 ```lm2
 document\matrix\matio\Mat_VarCalloc()
@@ -895,13 +951,15 @@ Source: [mat.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the variable to create |
-| `class_type` | `c.lmx_knowledge_extra_matio_enum_matio_classes_97adcd2a6f` | class type of the variable in Matlab(one of the mx Classes) |
-| `data_type` | `c.lmx_knowledge_extra_matio_enum_matio_types_a7e382fc44` | data type of the variable (one of the MAT_T_ Types) |
+| `name` | `const_char_ptr` | Name of the variable to create |
+| `class_type` | `enum_matio_classes` | class type of the variable in Matlab(one of the mx Classes) |
+| `data_type` | `enum_matio_types` | data type of the variable (one of the MAT_T_ Types) |
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array of dimensions of the variable of size rank |
-| `data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | pointer to the data |
+| `dims` | `const_size_t_ptr` | array of dimensions of the variable of size rank |
+| `data` | `const_void_ptr` | pointer to the data |
 | `opt` | `int` | 0, or bitwise or of the following options: - MAT_F_DONT_COPY_DATA to just use the pointer to the data and not copy the data itself. Note that the pointer should not be freed until you are done with the mat variable.  The Mat_VarFree function will NOT free data that was created with MAT_F_DONT_COPY_DATA, so free it yourself. - MAT_F_COMPLEX to specify that the data is complex.  The data variable should be a pointer to a mat_complex_split_t type. - MAT_F_GLOBAL to assign the variable as a global variable - MAT_F_LOGICAL to specify that it is a logical variable |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarCreate ( const char * name , enum matio_classes class_type , enum matio_types data_type , int rank , const size_t * dims , const void * data , int opt )
@@ -957,7 +1015,7 @@ Example included in the pinned source documentation; not executed here.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`Mat_VarCreate`](../document.lm2#L62704):**
+**Call shape [`Mat_VarCreate`](../document.lm2#L69290):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -975,11 +1033,13 @@ Source: [mat.c:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the structure variable to create |
+| `name` | `const_char_ptr` | Name of the structure variable to create |
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array of dimensions of the variable of size rank |
-| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | Array of `nfields` fieldnames |
-| `nfields` | `unsigned` | Number of fields in the structure |
+| `dims` | `const_size_t_ptr` | array of dimensions of the variable of size rank |
+| `fields` | `const_char_ptr_const_ptr` | Array of `nfields` fieldnames |
+| `nfields` | `uint` | Number of fields in the structure |
+
+**LMX result type:** `@EXTERN_MATIO_DEPRECATED_matvar_t`.
 
 ```c
 EXTERN MATIO_DEPRECATED matvar_t * Mat_VarCreateStruct ( const char * name , int rank , const size_t * dims , const char * const * fields , unsigned nfields )
@@ -989,7 +1049,7 @@ Creates a structure MATLAB variable with the given name and fields
 
 **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-**Call shape [`Mat_VarCreateStruct`](../document.lm2#L62788):**
+**Call shape [`Mat_VarCreateStruct`](../document.lm2#L69343):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -1007,10 +1067,12 @@ Source: [matvar_struct.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the structure variable to create |
+| `name` | `const_char_ptr` | Name of the structure variable to create |
 | `rank` | `int` | Rank of the variable |
-| `dims` | `c.lmx_knowledge_extra_matio_readonly_size_t_b27da5887f` | array of dimensions of the variable of size rank |
-| `fields` | `c.lmx_knowledge_extra_matio_readonly_char_const_88fc9306c6` | NULL-terminated array of fieldnames |
+| `dims` | `const_size_t_ptr` | array of dimensions of the variable of size rank |
+| `fields` | `const_char_ptr_const_ptr` | NULL-terminated array of fieldnames |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarCreateStruct2 ( const char * name , int rank , const size_t * dims , const char * const * fields )
@@ -1020,7 +1082,7 @@ Creates a structure MATLAB variable with the given name and fields
 
 **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-**Call shape [`Mat_VarCreateStruct2`](../document.lm2#L62768):**
+**Call shape [`Mat_VarCreateStruct2`](../document.lm2#L69323):**
 
 ```lm2
 document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -1038,8 +1100,10 @@ Source: [matvar_struct.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the mat_t file structure |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the variable to delete |
+| `mat` | `@mat_t` | Pointer to the mat_t file structure |
+| `name` | `const_char_ptr` | Name of the variable to delete |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarDelete ( mat_t * mat , const char * name )
@@ -1049,7 +1113,7 @@ Deletes a variable from a file
 
 **Result:** 0 on success
 
-**Call shape [`Mat_VarDelete`](../document.lm2#L63073):**
+**Call shape [`Mat_VarDelete`](../document.lm2#L69628):**
 
 ```lm2
 document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -1067,8 +1131,10 @@ Source: [mat.c:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | pointer to the matvar_t structure to be duplicated |
+| `in` | `@const_matvar_t` | pointer to the matvar_t structure to be duplicated |
 | `opt` | `int` | 0 does a shallow duplicate and only assigns the data pointer to the duplicated array.  1 will do a deep duplicate and actually duplicate the contents of the data.  Warning: If you do a shallow copy and free both structures, the data will be freed twice and memory will be corrupted.  This may be fixed in a later release. |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarDuplicate ( const matvar_t * in , int opt )
@@ -1080,7 +1146,7 @@ Provides a clean function for duplicating a matvar_t structure.
 
 **Result:** Pointer to the duplicated matvar_t structure.
 
-**Call shape [`Mat_VarDuplicate`](../document.lm2#L62895):**
+**Call shape [`Mat_VarDuplicate`](../document.lm2#L69516):**
 
 ```lm2
 document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -1098,7 +1164,9 @@ Source: [mat.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | Pointer to the matvar_t structure |
+| `matvar` | `@matvar_t` | Pointer to the matvar_t structure |
+
+**LMX result type:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_VarFree ( matvar_t * matvar )
@@ -1111,7 +1179,7 @@ MAT variable if it's non-NULL and MAT_F_DONT_COPY_DATA was not used.
 
 **Native result:** `EXTERN void`.
 
-**Call shape [`Mat_VarFree`](../document.lm2#L63360):**
+**Call shape [`Mat_VarFree`](../document.lm2#L70016):**
 
 ```lm2
 document\matrix\matio\Mat_VarFree(input_matvar)
@@ -1129,8 +1197,10 @@ Source: [mat.c:1976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the Cell Array MAT variable |
+| `matvar` | `@const_matvar_t` | Pointer to the Cell Array MAT variable |
 | `index` | `int` | linear index of cell to return |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetCell ( const matvar_t * matvar , int index )
@@ -1143,7 +1213,7 @@ MAT file must be a version 5 matlab file.
 
 **Result:** Pointer to the Cell Array Field on success, NULL on error
 
-**Call shape [`Mat_VarGetCell`](../document.lm2#L62908):**
+**Call shape [`Mat_VarGetCell`](../document.lm2#L69529):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -1161,10 +1231,12 @@ Source: [matvar_cell.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Cell Array matlab variable |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with 0-relative starting coordinates for each dimension. |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with strides for each dimension. |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with the number of elements to read in each dimension. |
+| `matvar` | `@const_matvar_t` | Cell Array matlab variable |
+| `start` | `const_int_ptr` | vector of length rank with 0-relative starting coordinates for each dimension. |
+| `stride` | `const_int_ptr` | vector of length rank with strides for each dimension. |
+| `edge` | `const_int_ptr` | vector of length rank with the number of elements to read in each dimension. |
+
+**LMX result type:** `@@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * * Mat_VarGetCells ( const matvar_t * matvar , const int * start , const int * stride , const int * edge )
@@ -1182,7 +1254,7 @@ Note that this function is limited to structure arrays with a rank less than
 
 **Result:** an array of pointers to the cells
 
-**Call shape [`Mat_VarGetCells`](../document.lm2#L62842):**
+**Call shape [`Mat_VarGetCells`](../document.lm2#L69479):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -1200,10 +1272,12 @@ Source: [matvar_cell.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Cell Array matlab variable |
+| `matvar` | `@const_matvar_t` | Cell Array matlab variable |
 | `start` | `int` | starting index |
 | `stride` | `int` | stride |
 | `edge` | `int` | Number of cells to get |
+
+**LMX result type:** `@@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * * Mat_VarGetCellsLinear ( const matvar_t * matvar , int start , int stride , int edge )
@@ -1219,7 +1293,7 @@ MAT file version must be 5.
 
 **Result:** an array of pointers to the cells
 
-**Call shape [`Mat_VarGetCellsLinear`](../document.lm2#L62938):**
+**Call shape [`Mat_VarGetCellsLinear`](../document.lm2#L69559):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -1237,7 +1311,9 @@ Source: [matvar_cell.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the matvar_t structure |
+| `matvar` | `@const_matvar_t` | Pointer to the matvar_t structure |
+
+**LMX result type:** `@EXTERN_const_char`.
 
 ```c
 EXTERN const char * Mat_VarGetClassName ( const matvar_t * matvar )
@@ -1247,7 +1323,7 @@ Returns the MCOS class name for an opaque/object variable
 
 **Result:** Class name string, or NULL if not an MCOS variable
 
-**Call shape [`Mat_VarGetClassName`](../document.lm2#L62619):**
+**Call shape [`Mat_VarGetClassName`](../document.lm2#L69953):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -1265,7 +1341,9 @@ Source: [mat.c:2642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Structure matlab variable |
+| `matvar` | `@const_matvar_t` | Structure matlab variable |
+
+**LMX result type:** `EXTERN_unsigned`.
 
 ```c
 EXTERN unsigned Mat_VarGetNumberOfFields ( const matvar_t * matvar )
@@ -1277,7 +1355,7 @@ Returns the number of fields in the given structure.
 
 **Result:** Number of fields
 
-**Call shape [`Mat_VarGetNumberOfFields`](../document.lm2#L62641):**
+**Call shape [`Mat_VarGetNumberOfFields`](../document.lm2#L69931):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -1295,7 +1373,9 @@ Source: [matvar_struct.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | matlab variable |
+| `matvar` | `@const_matvar_t` | matlab variable |
+
+**LMX result type:** `EXTERN_size_t`.
 
 ```c
 EXTERN size_t Mat_VarGetSize ( const matvar_t * matvar )
@@ -1305,7 +1385,7 @@ Calculates the size of a matlab variable in bytes
 
 **Result:** size of the variable in bytes, or 0 on error
 
-**Call shape [`Mat_VarGetSize`](../document.lm2#L62630):**
+**Call shape [`Mat_VarGetSize`](../document.lm2#L69920):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -1323,10 +1403,12 @@ Source: [mat.c:2339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the Structure MAT variable |
+| `matvar` | `@const_matvar_t` | Pointer to the Structure MAT variable |
 | `name_or_index` | `@` | Name of the field, or the 1-relative index of the field If the index is used, it should be the address of an integer variable whose value is the index number. |
 | `opt` | `int` | MAT_BY_NAME if the name_or_index is the name or MAT_BY_INDEX if the index was passed. |
 | `index` | `int` | linear index of the structure to find the field of |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructField ( const matvar_t * matvar , void * name_or_index , int opt , int index )
@@ -1338,7 +1420,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 **Result:** Pointer to the Structure Field on success, NULL on error
 
-**Call shape [`Mat_VarGetStructField`](../document.lm2#L62977):**
+**Call shape [`Mat_VarGetStructField`](../document.lm2#L69598):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -1356,9 +1438,11 @@ Source: [matvar_struct.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the Structure MAT variable |
+| `matvar` | `@const_matvar_t` | Pointer to the Structure MAT variable |
 | `field_index` | `size_t` | 0-relative index of the field. |
 | `index` | `size_t` | linear index of the structure array |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructFieldByIndex ( const matvar_t * matvar , size_t field_index , size_t index )
@@ -1370,7 +1454,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 **Result:** Pointer to the structure field on success, NULL on error
 
-**Call shape [`Mat_VarGetStructFieldByIndex`](../document.lm2#L62993):**
+**Call shape [`Mat_VarGetStructFieldByIndex`](../document.lm2#L69614):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -1388,9 +1472,11 @@ Source: [matvar_struct.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the Structure MAT variable |
-| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the structure field |
+| `matvar` | `@const_matvar_t` | Pointer to the Structure MAT variable |
+| `field_name` | `const_char_ptr` | Name of the structure field |
 | `index` | `size_t` | linear index of the structure array |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructFieldByName ( const matvar_t * matvar , const char * field_name , size_t index )
@@ -1402,7 +1488,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 **Result:** Pointer to the structure field on success, NULL on error
 
-**Call shape [`Mat_VarGetStructFieldByName`](../document.lm2#L62878):**
+**Call shape [`Mat_VarGetStructFieldByName`](../document.lm2#L69461):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -1420,7 +1506,9 @@ Source: [matvar_struct.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Structure matlab variable |
+| `matvar` | `@const_matvar_t` | Structure matlab variable |
+
+**LMX result type:** `@EXTERN_char_ptr_const`.
 
 ```c
 EXTERN char * const * Mat_VarGetStructFieldnames ( const matvar_t * matvar )
@@ -1433,7 +1521,7 @@ internal to the structure and should not be free'd.
 
 **Result:** Array of fieldnames
 
-**Call shape [`Mat_VarGetStructFieldnames`](../document.lm2#L62608):**
+**Call shape [`Mat_VarGetStructFieldnames`](../document.lm2#L69942):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -1451,11 +1539,13 @@ Source: [matvar_struct.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Structure matlab variable |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with 0-relative starting coordinates for each dimension. |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with strides for each dimension. |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | vector of length rank with the number of elements to read in each dimension. |
+| `matvar` | `@const_matvar_t` | Structure matlab variable |
+| `start` | `const_int_ptr` | vector of length rank with 0-relative starting coordinates for each dimension. |
+| `stride` | `const_int_ptr` | vector of length rank with strides for each dimension. |
+| `edge` | `const_int_ptr` | vector of length rank with the number of elements to read in each dimension. |
 | `copy_fields` | `int` | 1 to copy the fields, 0 to just set pointers to them. |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructs ( const matvar_t * matvar , const int * start , const int * stride , const int * edge , int copy_fields )
@@ -1474,7 +1564,7 @@ Note that this function is limited to structure arrays with a rank less than
 
 **Result:** A new structure array with fields indexed from `matvar.`
 
-**Call shape [`Mat_VarGetStructs`](../document.lm2#L62862):**
+**Call shape [`Mat_VarGetStructs`](../document.lm2#L69499):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1492,11 +1582,13 @@ Source: [matvar_struct.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Structure matlab variable |
+| `matvar` | `@const_matvar_t` | Structure matlab variable |
 | `start` | `int` | starting index (0-relative) |
 | `stride` | `int` | stride (1 reads consecutive elements) |
 | `edge` | `int` | Number of elements to read |
 | `copy_fields` | `int` | 1 to copy the fields, 0 to just set pointers to them. |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarGetStructsLinear ( const matvar_t * matvar , int start , int stride , int edge , int copy_fields )
@@ -1513,7 +1605,7 @@ MAT file version must be 5.
 
 **Result:** A new structure with fields indexed from matvar
 
-**Call shape [`Mat_VarGetStructsLinear`](../document.lm2#L62958):**
+**Call shape [`Mat_VarGetStructsLinear`](../document.lm2#L69579):**
 
 ```lm2
 document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -1531,8 +1623,10 @@ Source: [matvar_struct.c:482](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `c.lmx_knowledge_extra_matio_readonly_matvar_t_2432000ab1` | Pointer to the matvar_t structure |
+| `matvar` | `@const_matvar_t` | Pointer to the matvar_t structure |
 | `printdata` | `int` | set to 1 if the Variables data should be printed, else 0 |
+
+**LMX result type:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_VarPrint ( const matvar_t * matvar , int printdata )
@@ -1544,7 +1638,7 @@ Prints to stdout the values of the `matvar_t` structure
 
 **Native result:** `EXTERN void`.
 
-**Call shape [`Mat_VarPrint`](../document.lm2#L62920):**
+**Call shape [`Mat_VarPrint`](../document.lm2#L69541):**
 
 ```lm2
 document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -1562,8 +1656,10 @@ Source: [mat.c:2473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the variable to read |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+| `name` | `const_char_ptr` | Name of the variable to read |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarRead ( mat_t * mat , const char * name )
@@ -1576,7 +1672,7 @@ Reads the next variable in the Matlab MAT file
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarRead`](../document.lm2#L63086):**
+**Call shape [`Mat_VarRead`](../document.lm2#L69641):**
 
 ```lm2
 document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -1594,12 +1690,14 @@ Source: [mat.c:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT file to read data from |
-| `matvar` | `@c.matvar_t` | MAT variable information |
+| `mat` | `@mat_t` | MAT file to read data from |
+| `matvar` | `@matvar_t` | MAT variable information |
 | `data` | `@` | pointer to store data in (must be pre-allocated) |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array of starting indices |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride of data |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array specifying the number to read in each direction |
+| `start` | `const_int_ptr` | array of starting indices |
+| `stride` | `const_int_ptr` | stride of data |
+| `edge` | `const_int_ptr` | array specifying the number to read in each direction |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadData ( mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -1612,7 +1710,7 @@ Mat_VarReadInfo.
 
 **Result:** 0 on success
 
-**Call shape [`Mat_VarReadData`](../document.lm2#L63191):**
+**Call shape [`Mat_VarReadData`](../document.lm2#L69746):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1630,8 +1728,10 @@ Source: [mat.c:2661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Matlab MAT file structure pointer |
-| `matvar` | `@c.matvar_t` | Variable whose data is to be read |
+| `mat` | `@mat_t` | Matlab MAT file structure pointer |
+| `matvar` | `@matvar_t` | Variable whose data is to be read |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadDataAll ( mat_t * mat , matvar_t * matvar )
@@ -1643,7 +1743,7 @@ Allocates memory and reads the data for a given matlab variable.
 
 **Result:** non-zero on error
 
-**Call shape [`Mat_VarReadDataAll`](../document.lm2#L63133):**
+**Call shape [`Mat_VarReadDataAll`](../document.lm2#L69688):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -1661,12 +1761,14 @@ Source: [mat.c:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT file to read data from |
-| `matvar` | `@c.matvar_t` | MAT variable information |
+| `mat` | `@mat_t` | MAT file to read data from |
+| `matvar` | `@matvar_t` | MAT variable information |
 | `data` | `@` | pointer to store data in (must be pre-allocated) |
 | `start` | `int` | starting index |
 | `stride` | `int` | stride of data |
 | `edge` | `int` | number of elements to read |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarReadDataLinear ( mat_t * mat , matvar_t * matvar , void * data , int start , int stride , int edge )
@@ -1679,7 +1781,7 @@ variable must have been read by Mat_VarReadInfo.
 
 **Result:** 0 on success
 
-**Call shape [`Mat_VarReadDataLinear`](../document.lm2#L63213):**
+**Call shape [`Mat_VarReadDataLinear`](../document.lm2#L69768):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1697,8 +1799,10 @@ Source: [mat.c:2739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
-| `name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the variable to read |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+| `name` | `const_char_ptr` | Name of the variable to read |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadInfo ( mat_t * mat , const char * name )
@@ -1713,7 +1817,7 @@ Matlab MAT file
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarReadInfo`](../document.lm2#L63094):**
+**Call shape [`Mat_VarReadInfo`](../document.lm2#L69649):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -1731,7 +1835,9 @@ Source: [mat.c:2863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNext ( mat_t * mat )
@@ -1744,7 +1850,7 @@ Reads the next variable in the Matlab MAT file
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarReadNext`](../document.lm2#L63342):**
+**Call shape [`Mat_VarReadNext`](../document.lm2#L69998):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -1762,7 +1868,9 @@ Source: [mat.c:2980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfo ( mat_t * mat )
@@ -1777,7 +1885,7 @@ file is positioned past the current variable.
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarReadNextInfo`](../document.lm2#L63349):**
+**Call shape [`Mat_VarReadNextInfo`](../document.lm2#L70005):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -1795,9 +1903,11 @@ Source: [mat.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
-| `pred` | `c.mat_iter_pred_t` | User callback function |
-| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | User data to be passed to the callback function |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+| `pred` | `mat_iter_pred_t` | User callback function |
+| `user_data` | `const_void_ptr` | User data to be passed to the callback function |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextInfoPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1814,7 +1924,7 @@ After reading, the MAT file is positioned past the current variable.
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarReadNextInfoPredicate`](../document.lm2#L63110):**
+**Call shape [`Mat_VarReadNextInfoPredicate`](../document.lm2#L69665):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -1832,9 +1942,11 @@ Source: [mat.c:2811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | Pointer to the MAT file |
-| `pred` | `c.mat_iter_pred_t` | — |
-| `user_data` | `c.lmx_knowledge_extra_matio_readonly_void_ab4e030e2f` | — |
+| `mat` | `@mat_t` | Pointer to the MAT file |
+| `pred` | `mat_iter_pred_t` | — |
+| `user_data` | `const_void_ptr` | — |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarReadNextPredicate ( mat_t * mat , mat_iter_pred_t pred , const void * user_data )
@@ -1849,7 +1961,7 @@ If skipped tries to read next till accepted or EOF.
 **Result:** Pointer to the `matvar_t` structure containing the MAT
 variable information
 
-**Call shape [`Mat_VarReadNextPredicate`](../document.lm2#L63119):**
+**Call shape [`Mat_VarReadNextPredicate`](../document.lm2#L69674):**
 
 ```lm2
 document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -1867,9 +1979,11 @@ Source: [mat.c:2994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | Pointer to the cell array variable |
+| `matvar` | `@matvar_t` | Pointer to the cell array variable |
 | `index` | `int` | 0-relative linear index of the cell to set |
-| `cell` | `@c.matvar_t` | Pointer to the cell to set |
+| `cell` | `@matvar_t` | Pointer to the cell to set |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetCell ( matvar_t * matvar , int index , matvar_t * cell )
@@ -1882,7 +1996,7 @@ Sets the element of the cell array at the given 0-relative index to `cell.`
 **Result:** Pointer to the previous cell element, or NULL if there was no
 previous cell element or error.
 
-**Call shape [`Mat_VarSetCell`](../document.lm2#L63275):**
+**Call shape [`Mat_VarSetCell`](../document.lm2#L69830):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -1900,10 +2014,12 @@ Source: [matvar_cell.c:170](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | Pointer to the structure MAT variable |
+| `matvar` | `@matvar_t` | Pointer to the structure MAT variable |
 | `field_index` | `size_t` | 0-relative index of the field. |
 | `index` | `size_t` | linear index of the structure array |
-| `field` | `@c.matvar_t` | New field variable |
+| `field` | `@matvar_t` | New field variable |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByIndex ( matvar_t * matvar , size_t field_index , size_t index , matvar_t * field )
@@ -1917,7 +2033,7 @@ field.
 
 **Result:** Pointer to the previous field (NULL if no previous field)
 
-**Call shape [`Mat_VarSetStructFieldByIndex`](../document.lm2#L63293):**
+**Call shape [`Mat_VarSetStructFieldByIndex`](../document.lm2#L69848):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -1935,10 +2051,12 @@ Source: [matvar_struct.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `matvar` | `@c.matvar_t` | Pointer to the Structure MAT variable |
-| `field_name` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | Name of the structure field |
+| `matvar` | `@matvar_t` | Pointer to the Structure MAT variable |
+| `field_name` | `const_char_ptr` | Name of the structure field |
 | `index` | `size_t` | linear index of the structure array |
-| `field` | `@c.matvar_t` | New field variable |
+| `field` | `@matvar_t` | New field variable |
+
+**LMX result type:** `@EXTERN_matvar_t`.
 
 ```c
 EXTERN matvar_t * Mat_VarSetStructFieldByName ( matvar_t * matvar , const char * field_name , size_t index , matvar_t * field )
@@ -1951,7 +2069,7 @@ field.
 
 **Result:** Pointer to the previous field (NULL if no previous field)
 
-**Call shape [`Mat_VarSetStructFieldByName`](../document.lm2#L63259):**
+**Call shape [`Mat_VarSetStructFieldByName`](../document.lm2#L69814):**
 
 ```lm2
 document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -1969,9 +2087,11 @@ Source: [matvar_struct.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT file to write to |
-| `matvar` | `@c.matvar_t` | MAT variable information to write |
-| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Whether or not to compress the data (Only valid for version 5 and 7.3 MAT files and variables with numeric data) |
+| `mat` | `@mat_t` | MAT file to write to |
+| `matvar` | `@matvar_t` | MAT variable information to write |
+| `compress` | `enum_matio_compression` | Whether or not to compress the data (Only valid for version 5 and 7.3 MAT files and variables with numeric data) |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWrite ( mat_t * mat , matvar_t * matvar , enum matio_compression compress )
@@ -1984,7 +2104,7 @@ The variable will be written to the end of the file.
 
 **Result:** 0 on success
 
-**Call shape [`Mat_VarWrite`](../document.lm2#L63150):**
+**Call shape [`Mat_VarWrite`](../document.lm2#L69705):**
 
 ```lm2
 document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -2002,10 +2122,12 @@ Source: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `@c.mat_t` | MAT file to write to |
-| `matvar` | `@c.matvar_t` | MAT variable information to write |
-| `compress` | `c.lmx_knowledge_extra_matio_enum_matio_compression_9b4ee9c285` | Whether or not to compress the data (Only valid for version 7.3 MAT files and variables with numeric data) |
+| `mat` | `@mat_t` | MAT file to write to |
+| `matvar` | `@matvar_t` | MAT variable information to write |
+| `compress` | `enum_matio_compression` | Whether or not to compress the data (Only valid for version 7.3 MAT files and variables with numeric data) |
 | `dim` | `int` | dimension to append data (Only valid for version 7.3 MAT files and variables with numeric data) |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteAppend ( mat_t * mat , matvar_t * matvar , enum matio_compression compress , int dim )
@@ -2019,7 +2141,7 @@ not yet exist or appended to the existing variable.
 
 **Result:** 0 on success
 
-**Call shape [`Mat_VarWriteAppend`](../document.lm2#L63169):**
+**Call shape [`Mat_VarWriteAppend`](../document.lm2#L69724):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -2037,12 +2159,14 @@ Source: [mat.c:3183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT file to write to |
-| `matvar` | `@c.matvar_t` | MAT variable information to write |
+| `mat` | `@const_mat_t` | MAT file to write to |
+| `matvar` | `@matvar_t` | MAT variable information to write |
 | `data` | `@` | pointer to the data to write |
-| `start` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array of starting indices |
-| `stride` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | stride of data |
-| `edge` | `c.lmx_knowledge_extra_matio_readonly_int_f3e979897c` | array specifying the number to read in each direction |
+| `start` | `const_int_ptr` | array of starting indices |
+| `stride` | `const_int_ptr` | stride of data |
+| `edge` | `const_int_ptr` | array specifying the number to read in each direction |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteData ( const mat_t * mat , matvar_t * matvar , void * data , const int * start , const int * stride , const int * edge )
@@ -2058,7 +2182,7 @@ written with Mat_VarWriteInfo.
 deprecated:
 see: Mat_VarWrite/Mat_VarWriteAppend
 
-**Call shape [`Mat_VarWriteData`](../document.lm2#L62810):**
+**Call shape [`Mat_VarWriteData`](../document.lm2#L69445):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -2076,8 +2200,10 @@ Source: [mat.c:3062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mat` | `c.lmx_knowledge_extra_matio_readonly_mat_t_181a6abfe7` | MAT file to write to |
-| `matvar` | `@c.matvar_t` | MAT variable information to write |
+| `mat` | `@const_mat_t` | MAT file to write to |
+| `matvar` | `@matvar_t` | MAT variable information to write |
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VarWriteInfo ( const mat_t * mat , matvar_t * matvar )
@@ -2093,7 +2219,7 @@ The variable will be written to the end of the file.
 deprecated:
 see: Mat_VarWrite/Mat_VarWriteAppend
 
-**Call shape [`Mat_VarWriteInfo`](../document.lm2#L62824):**
+**Call shape [`Mat_VarWriteInfo`](../document.lm2#L69423):**
 
 ```lm2
 document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -2112,10 +2238,12 @@ Source: [mat.c:3041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 | Name | LMX type | Meaning |
 |---|---|---|
 | `level` | `int` | verbose level |
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | message format |
+| `format` | `const_char_ptr` | message format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_int`.
 
 ```c
 EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMATATTR_PRINTF2
@@ -2135,10 +2263,12 @@ Source: [matio.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_knowledge_extra_matio_readonly_char_3fc2c73821` | format string identical to printf format |
+| `format` | `const_char_ptr` | format string identical to printf format |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `EXTERN_void`.
 
 ```c
 EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1

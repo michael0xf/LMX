@@ -4,6 +4,7 @@ C99Help_archives_mpack:
     []char: component "archives:mpack"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/archives_mpack.lmx"
     []char: methodGuide "help/archives_mpack.md#method-capi_16462462601c975c"
     Brief:
@@ -13,8 +14,8 @@ C99Help_archives_mpack:
         []char: nativeSymbol "mpack_tag_array_count"
         []char: cDeclaration "MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "v1.1.1"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_archives_mpack:
     ---
     Examples:
         usage:
-            @c.mpack_tag_t: tag
-            return: c.uint32_t
+            @document\binary\mpack\mpack_tag_t: tag
+            return: uint32_t
             run:
                 return: document\binary\mpack_tag_array_count(tag)
     ---
@@ -54,11 +55,11 @@ C99Help_archives_mpack:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read the element count from a valid array tag."
         behavior:
-            @c.mpack_tag_t: tag
+            @document\binary\mpack\mpack_tag_t: tag
             return: int
             check:
-                @c.mpack_tag_t: input00_00 tag
-                c.uint32_t: actual00 C99Help_archives_mpack\Examples\usage\run(input00_00)
+                @document\binary\mpack\mpack_tag_t: input00_00 tag
+                uint32_t: actual00 C99Help_archives_mpack\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

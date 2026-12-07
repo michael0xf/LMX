@@ -24,12 +24,12 @@ C99SignatureData_media_jo_mpeg:
 
 C99Signatures_media_jo_mpeg:
     Facades:
-        jo_write_mpeg :: video\jo_mpeg\mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2_int_int_int\fp_rgbx_width_height_fps_to_void
+        jo_write_mpeg :: video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void
     Native:
         jo_DCT :: C99SignatureData_media_jo_mpeg\d_bb4b844e1dc1ecd5488c
         jo_processDU :: C99SignatureData_media_jo_mpeg\d_881c6ac4c1227b58177e
         jo_writeBits :: C99SignatureData_media_jo_mpeg\d_09d1ddc4386716c59f98
-        jo_write_mpeg :: video\jo_mpeg\mixed_ref_c_FILE_c_lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2_int_int_int\fp_rgbx_width_height_fps_to_void
+        jo_write_mpeg :: video\jo_mpeg\mixed_ref_FILE_const_uchar_ptr_int_int_int\fp_rgbx_width_height_fps_to_void
 
 C99SignatureIndex_media_jo_mpeg:
     []char: format "lmx.named-c-contracts.v1"

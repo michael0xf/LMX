@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `status` | `c.lmx_embedding_status` | — |
+| `status` | `lmx_embedding_status` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * lmx_embedding_status_string ( lmx_embedding_status status )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L187):**
+**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L237):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -41,12 +43,14 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `table` | `c.lmx_embeddings_static_embeddings_readonly_lmx_embedding_table_f0a06efe9e` | — |
-| `ids` | `c.lmx_embeddings_static_embeddings_readonly_uint32_t_a151c2d01e` | — |
+| `table` | `@const_lmx_embedding_table` | — |
+| `ids` | `const_uint32_t_ptr` | — |
 | `token_count` | `size_t` | — |
 | `normalize` | `int` | — |
 | `output` | `@float` | — |
 | `output_count` | `size_t` | — |
+
+**Тип результата LMX:** `lmx_embedding_status`.
 
 ```c
 lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )
@@ -62,9 +66,9 @@ output_count должен быть не меньше table->dimensions; лишн
 В возврате, отличном от OK, содержимое вывода не указано и не должно использоваться.
 Для среднего значения используется аккумулятор double. Результатом являются числа с плавающей запятой C, а не обещание побитового вывода NumPy/Model2Vec.
 
-**Native result:** `lmx_embedding_status`.
+**Нативный результат:** `lmx_embedding_status`.
 
-**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L208):**
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)

@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26473) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 <a id="purpose-forms"></a>
 ## Forms and input controls
@@ -25,9 +25,9 @@ Form controls store values, selection state and availability. Input, select, tex
 | `action`, `method`, `enctype`, `accept_charset`, `target` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `col`, `len` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28249)
+- [`document\dom\dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L29388)
 
-  **Call shape [`dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28249):**
+  **Call shape [`dom_html_form_element_get_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L29388):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_accept_charset)
@@ -39,9 +39,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf7f068a88a7bdf1).
 
-- [`document\dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28260)
+- [`document\dom\dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L29399)
 
-  **Call shape [`dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L28260):**
+  **Call shape [`dom_html_form_element_get_action`](../../docs/core_catalog/bindings/document.lm2#L29399):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
@@ -53,13 +53,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_511731d00cf621d7).
 
-- [`document\dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28167)
+- [`document\dom\dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L29446)
 
   Get the form controls under this form element
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L28167):**
+  **Call shape [`dom_html_form_element_get_elements`](../../docs/core_catalog/bindings/document.lm2#L29446):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
@@ -71,9 +71,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1687bde682a20db7).
 
-- [`document\dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28271)
+- [`document\dom\dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L29410)
 
-  **Call shape [`dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L28271):**
+  **Call shape [`dom_html_form_element_get_enctype`](../../docs/core_catalog/bindings/document.lm2#L29410):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
@@ -85,13 +85,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bb84e603a43c6775).
 
-- [`document\dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28237)
+- [`document\dom\dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L29460)
 
   Get the number of form controls under this form element
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L28237):**
+  **Call shape [`dom_html_form_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L29460):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_length(input_ele input_len)
@@ -103,9 +103,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_28592d1167b2e5cd).
 
-- [`document\dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28282)
+- [`document\dom\dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L29421)
 
-  **Call shape [`dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L28282):**
+  **Call shape [`dom_html_form_element_get_method`](../../docs/core_catalog/bindings/document.lm2#L29421):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
@@ -117,9 +117,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_de9e437feb9669e9).
 
-- [`document\dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28293)
+- [`document\dom\dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L29432)
 
-  **Call shape [`dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L28293):**
+  **Call shape [`dom_html_form_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L29432):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
@@ -131,13 +131,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_748cf4e2c7674602).
 
-- [`document\dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L33578)
+- [`document\dom\dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L36533)
 
   Reset this form
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L33578):**
+  **Call shape [`dom_html_form_element_reset`](../../docs/core_catalog/bindings/document.lm2#L36533):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_reset(input_ele)
@@ -149,9 +149,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a4caa5f9232517cf).
 
-- [`document\dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28179)
+- [`document\dom\dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L29332)
 
-  **Call shape [`dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L28179):**
+  **Call shape [`dom_html_form_element_set_accept_charset`](../../docs/core_catalog/bindings/document.lm2#L29332):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_accept_charset)
@@ -163,9 +163,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c246d2a418376b82).
 
-- [`document\dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28190)
+- [`document\dom\dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L29343)
 
-  **Call shape [`dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L28190):**
+  **Call shape [`dom_html_form_element_set_action`](../../docs/core_catalog/bindings/document.lm2#L29343):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
@@ -177,9 +177,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_85ae3ed7f4bade9e).
 
-- [`document\dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28201)
+- [`document\dom\dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L29354)
 
-  **Call shape [`dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L28201):**
+  **Call shape [`dom_html_form_element_set_enctype`](../../docs/core_catalog/bindings/document.lm2#L29354):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
@@ -191,9 +191,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7cbdae01e628c791).
 
-- [`document\dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28212)
+- [`document\dom\dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L29365)
 
-  **Call shape [`dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L28212):**
+  **Call shape [`dom_html_form_element_set_method`](../../docs/core_catalog/bindings/document.lm2#L29365):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
@@ -205,9 +205,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_149d134424d6c3e6).
 
-- [`document\dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28223)
+- [`document\dom\dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L29376)
 
-  **Call shape [`dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L28223):**
+  **Call shape [`dom_html_form_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L29376):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
@@ -219,13 +219,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9abb2c28aa279855).
 
-- [`document\dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L33585)
+- [`document\dom\dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L36540)
 
   Submit this form
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L33585):**
+  **Call shape [`dom_html_form_element_submit`](../../docs/core_catalog/bindings/document.lm2#L36540):**
 
   ```lm2
   document\dom\libdom\dom_html_form_element_submit(input_ele)
@@ -246,9 +246,9 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `form`, `type`, `default_value` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `tab_index`, `access_key`, `checked`, `default_checked`, `read_only`, `max_length`, `size` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27695)
+- [`document\dom\dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L28850)
 
-  **Call shape [`dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27695):**
+  **Call shape [`dom_html_button_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L28850):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_access_key(input_button input_access_key)
@@ -260,13 +260,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_60208146b16e27cc).
 
-- [`document\dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27625)
+- [`document\dom\dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L28826)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L27625):**
+  **Call shape [`dom_html_button_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L28826):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disabled)
@@ -278,9 +278,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4dae1c164648a04e).
 
-- [`document\dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27683)
+- [`document\dom\dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28838)
 
-  **Call shape [`dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L27683):**
+  **Call shape [`dom_html_button_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28838):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
@@ -292,9 +292,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_539bd056c605830e).
 
-- [`document\dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27706)
+- [`document\dom\dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28861)
 
-  **Call shape [`dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27706):**
+  **Call shape [`dom_html_button_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28861):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
@@ -306,9 +306,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_11e5d54dbb4f8cb7).
 
-- [`document\dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27671)
+- [`document\dom\dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28812)
 
-  **Call shape [`dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27671):**
+  **Call shape [`dom_html_button_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28812):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab_index)
@@ -320,9 +320,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08c336c79b821f00).
 
-- [`document\dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27717)
+- [`document\dom\dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L28872)
 
-  **Call shape [`dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27717):**
+  **Call shape [`dom_html_button_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L28872):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
@@ -334,9 +334,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f20f751dc5fc6f32).
 
-- [`document\dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L27728)
+- [`document\dom\dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L28883)
 
-  **Call shape [`dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L27728):**
+  **Call shape [`dom_html_button_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L28883):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
@@ -348,9 +348,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4949959d8f9c6872).
 
-- [`document\dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27637)
+- [`document\dom\dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L28778)
 
-  **Call shape [`dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27637):**
+  **Call shape [`dom_html_button_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L28778):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_set_access_key(input_button input_access_key)
@@ -362,13 +362,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4b16a01033af5df4).
 
-- [`document\dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27599)
+- [`document\dom\dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L28766)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L27599):**
+  **Call shape [`dom_html_button_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L28766):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disabled)
@@ -380,9 +380,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e5d19e4905587996).
 
-- [`document\dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27648)
+- [`document\dom\dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28789)
 
-  **Call shape [`dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27648):**
+  **Call shape [`dom_html_button_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28789):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
@@ -394,9 +394,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5ea35bc137f167ca).
 
-- [`document\dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27611)
+- [`document\dom\dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28895)
 
-  **Call shape [`dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27611):**
+  **Call shape [`dom_html_button_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L28895):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab_index)
@@ -408,9 +408,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5459ca240bfbbb7e).
 
-- [`document\dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27659)
+- [`document\dom\dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L28800)
 
-  **Call shape [`dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L27659):**
+  **Call shape [`dom_html_button_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L28800):**
 
   ```lm2
   document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
@@ -422,13 +422,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8d57456a6152ba3e).
 
-- [`document\dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33597)
+- [`document\dom\dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36552)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33597):**
+  **Call shape [`dom_html_input_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36552):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_blur(input_ele)
@@ -440,13 +440,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_55465c380e16d950).
 
-- [`document\dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L33604)
+- [`document\dom\dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L36559)
 
   Click this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L33604):**
+  **Call shape [`dom_html_input_element_click`](../../docs/core_catalog/bindings/document.lm2#L36559):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_click(input_ele)
@@ -458,13 +458,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f5814ba39534c6c3).
 
-- [`document\dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33611)
+- [`document\dom\dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36566)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33611):**
+  **Call shape [`dom_html_input_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36566):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_focus(input_ele)
@@ -476,9 +476,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6786063f49a1ee52).
 
-- [`document\dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29467)
+- [`document\dom\dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L30612)
 
-  **Call shape [`dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L29467):**
+  **Call shape [`dom_html_input_element_get_accept`](../../docs/core_catalog/bindings/document.lm2#L30612):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
@@ -490,9 +490,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7ca57ad5a28fb272).
 
-- [`document\dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29478)
+- [`document\dom\dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30623)
 
-  **Call shape [`dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29478):**
+  **Call shape [`dom_html_input_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30623):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_access_key(input_input input_access_key)
@@ -504,9 +504,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7153e33a136344b7).
 
-- [`document\dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29489)
+- [`document\dom\dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30634)
 
-  **Call shape [`dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29489):**
+  **Call shape [`dom_html_input_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30634):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
@@ -518,9 +518,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_390a8211bc3367d0).
 
-- [`document\dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29500)
+- [`document\dom\dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L30645)
 
-  **Call shape [`dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29500):**
+  **Call shape [`dom_html_input_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L30645):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
@@ -532,13 +532,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_18f02fae6dd59242).
 
-- [`document\dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29267)
+- [`document\dom\dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L30549)
 
   Get the checked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L29267):**
+  **Call shape [`dom_html_input_element_get_checked`](../../docs/core_catalog/bindings/document.lm2#L30549):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked)
@@ -550,13 +550,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_382893322c54de57).
 
-- [`document\dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29280)
+- [`document\dom\dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L30562)
 
   Get the defaultChecked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29280):**
+  **Call shape [`dom_html_input_element_get_default_checked`](../../docs/core_catalog/bindings/document.lm2#L30562):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_default_checked(input_input input_default_checked)
@@ -568,13 +568,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d67032cc2a46a01).
 
-- [`document\dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29513)
+- [`document\dom\dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L30658)
 
   Get the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L29513):**
+  **Call shape [`dom_html_input_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L30658):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_default_value(input_input input_default_value)
@@ -586,13 +586,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7fda0491e39f2897).
 
-- [`document\dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29293)
+- [`document\dom\dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30575)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L29293):**
+  **Call shape [`dom_html_input_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30575):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabled)
@@ -604,9 +604,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2cd56a0038463e07).
 
-- [`document\dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29455)
+- [`document\dom\dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30600)
 
-  **Call shape [`dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29455):**
+  **Call shape [`dom_html_input_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30600):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
@@ -618,9 +618,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0d3f24070fdf8bbb).
 
-- [`document\dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29432)
+- [`document\dom\dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L30524)
 
-  **Call shape [`dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L29432):**
+  **Call shape [`dom_html_input_element_get_max_length`](../../docs/core_catalog/bindings/document.lm2#L30524):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_length)
@@ -632,9 +632,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b8b4940db58b1269).
 
-- [`document\dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29524)
+- [`document\dom\dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30669)
 
-  **Call shape [`dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29524):**
+  **Call shape [`dom_html_input_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30669):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
@@ -646,13 +646,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e9c637c65ca4e62b).
 
-- [`document\dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29306)
+- [`document\dom\dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L30588)
 
   Get the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L29306):**
+  **Call shape [`dom_html_input_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L30588):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_only)
@@ -664,9 +664,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ede9d40d39a46322).
 
-- [`document\dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29420)
+- [`document\dom\dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L30512)
 
-  **Call shape [`dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L29420):**
+  **Call shape [`dom_html_input_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L30512):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
@@ -678,9 +678,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebd2ef10d7ef2f3d).
 
-- [`document\dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29535)
+- [`document\dom\dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L30680)
 
-  **Call shape [`dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29535):**
+  **Call shape [`dom_html_input_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L30680):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
@@ -692,9 +692,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6c7d45c526673c73).
 
-- [`document\dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29443)
+- [`document\dom\dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30535)
 
-  **Call shape [`dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29443):**
+  **Call shape [`dom_html_input_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30535):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_index)
@@ -706,9 +706,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_722e2265af08847f).
 
-- [`document\dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29546)
+- [`document\dom\dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30691)
 
-  **Call shape [`dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L29546):**
+  **Call shape [`dom_html_input_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30691):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
@@ -720,9 +720,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8455057e974dcab1).
 
-- [`document\dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29557)
+- [`document\dom\dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30702)
 
-  **Call shape [`dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29557):**
+  **Call shape [`dom_html_input_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30702):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map)
@@ -734,9 +734,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_401414b6842cf83e).
 
-- [`document\dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29568)
+- [`document\dom\dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30713)
 
-  **Call shape [`dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L29568):**
+  **Call shape [`dom_html_input_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30713):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
@@ -748,13 +748,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ef69e3801d2bf568).
 
-- [`document\dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L33618)
+- [`document\dom\dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L36573)
 
   Select this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L33618):**
+  **Call shape [`dom_html_input_element_select`](../../docs/core_catalog/bindings/document.lm2#L36573):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_select(input_ele)
@@ -766,9 +766,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0cdcd96195f1c242).
 
-- [`document\dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29318)
+- [`document\dom\dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L30410)
 
-  **Call shape [`dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L29318):**
+  **Call shape [`dom_html_input_element_set_accept`](../../docs/core_catalog/bindings/document.lm2#L30410):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
@@ -780,9 +780,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_676c5496b7514b67).
 
-- [`document\dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29329)
+- [`document\dom\dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30421)
 
-  **Call shape [`dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29329):**
+  **Call shape [`dom_html_input_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30421):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_access_key(input_input input_access_key)
@@ -794,9 +794,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_36d7faa55b8e6f22).
 
-- [`document\dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29340)
+- [`document\dom\dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30432)
 
-  **Call shape [`dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29340):**
+  **Call shape [`dom_html_input_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30432):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
@@ -808,9 +808,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_482d13d40748a60b).
 
-- [`document\dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29351)
+- [`document\dom\dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L30443)
 
-  **Call shape [`dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29351):**
+  **Call shape [`dom_html_input_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L30443):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
@@ -822,13 +822,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d966aa62c648f77).
 
-- [`document\dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29179)
+- [`document\dom\dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L30359)
 
   Set the checked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L29179):**
+  **Call shape [`dom_html_input_element_set_checked`](../../docs/core_catalog/bindings/document.lm2#L30359):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked)
@@ -840,13 +840,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2425e0d08692d18a).
 
-- [`document\dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29192)
+- [`document\dom\dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L30372)
 
   Set the defaultChecked property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L29192):**
+  **Call shape [`dom_html_input_element_set_default_checked`](../../docs/core_catalog/bindings/document.lm2#L30372):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_default_checked(input_input input_default_checked)
@@ -858,13 +858,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2ec129e88aa6052e).
 
-- [`document\dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29364)
+- [`document\dom\dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L30456)
 
   Set the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L29364):**
+  **Call shape [`dom_html_input_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L30456):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_default_value(input_input input_default_value)
@@ -876,13 +876,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8f4bc41b617746d9).
 
-- [`document\dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29205)
+- [`document\dom\dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30385)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L29205):**
+  **Call shape [`dom_html_input_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30385):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabled)
@@ -894,9 +894,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_931ef66083aee89a).
 
-- [`document\dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29242)
+- [`document\dom\dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L30725)
 
-  **Call shape [`dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L29242):**
+  **Call shape [`dom_html_input_element_set_max_length`](../../docs/core_catalog/bindings/document.lm2#L30725):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_length)
@@ -908,9 +908,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4758bbbf1a5d2fb2).
 
-- [`document\dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29375)
+- [`document\dom\dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30467)
 
-  **Call shape [`dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29375):**
+  **Call shape [`dom_html_input_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30467):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
@@ -922,13 +922,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b902b24ebb479cfd).
 
-- [`document\dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29218)
+- [`document\dom\dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L30398)
 
   Set the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L29218):**
+  **Call shape [`dom_html_input_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L30398):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_only)
@@ -940,9 +940,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_33674863fbfd973e).
 
-- [`document\dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29230)
+- [`document\dom\dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L30345)
 
-  **Call shape [`dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L29230):**
+  **Call shape [`dom_html_input_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L30345):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_size(input_input input_size)
@@ -954,9 +954,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d638dec61d6b0114).
 
-- [`document\dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29386)
+- [`document\dom\dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L30478)
 
-  **Call shape [`dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29386):**
+  **Call shape [`dom_html_input_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L30478):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
@@ -968,9 +968,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8b69e9358d3491e7).
 
-- [`document\dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29253)
+- [`document\dom\dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30736)
 
-  **Call shape [`dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L29253):**
+  **Call shape [`dom_html_input_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30736):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_index)
@@ -982,9 +982,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_801c60260a23a4a3).
 
-- [`document\dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29397)
+- [`document\dom\dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30489)
 
-  **Call shape [`dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29397):**
+  **Call shape [`dom_html_input_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30489):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map)
@@ -996,9 +996,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b16655879bbcc0ce).
 
-- [`document\dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29408)
+- [`document\dom\dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30500)
 
-  **Call shape [`dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L29408):**
+  **Call shape [`dom_html_input_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30500):**
 
   ```lm2
   document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
@@ -1020,11 +1020,11 @@ Form controls store values, selection state and availability. Input, select, tex
 | `disabled`, `selected`, `default_selected`, `multiple`, `size`, `tab_index` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `option`, `col`, `index`, `len`, `node`, `select`, `before`, `opt_group` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31422)
+- [`document\dom\dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L32753)
 
   Functions
 
-  **Call shape [`dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L31422):**
+  **Call shape [`dom__html_select_element_add`](../../docs/core_catalog/bindings/document.lm2#L32753):**
 
   ```lm2
   document\dom\libdom\dom__html_select_element_add(input_select input_ele input_before)
@@ -1036,13 +1036,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0dbb77b8862760f5).
 
-- [`document\dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31436)
+- [`document\dom\dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L32738)
 
   The collection of OPTION elements of this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L31436):**
+  **Call shape [`dom__html_select_element_get_options`](../../docs/core_catalog/bindings/document.lm2#L32738):**
 
   ```lm2
   document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
@@ -1062,13 +1062,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ddccbd493f1616c9).
 
-- [`document\dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30770)
+- [`document\dom\dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31980)
 
   Get the defaultSelected property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30770):**
+  **Call shape [`dom_html_option_element_get_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31980):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_default_selected(input_option input_default_selected)
@@ -1080,13 +1080,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6064da74e61ddc54).
 
-- [`document\dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30783)
+- [`document\dom\dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31993)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30783):**
+  **Call shape [`dom_html_option_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31993):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disabled)
@@ -1098,11 +1098,11 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_953bb1c777e43382).
 
-- [`document\dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30850)
+- [`document\dom\dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L32019)
 
   Public APIs
 
-  **Call shape [`dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30850):**
+  **Call shape [`dom_html_option_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L32019):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
@@ -1114,13 +1114,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_28613e4d7584f674).
 
-- [`document\dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L30837)
+- [`document\dom\dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L31966)
 
   Obtain the index of this option in its parent
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L30837):**
+  **Call shape [`dom_html_option_element_get_index`](../../docs/core_catalog/bindings/document.lm2#L31966):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
@@ -1132,13 +1132,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c5a177184d7d8e78).
 
-- [`document\dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30864)
+- [`document\dom\dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L32033)
 
   Get the label property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L30864):**
+  **Call shape [`dom_html_option_element_get_label`](../../docs/core_catalog/bindings/document.lm2#L32033):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
@@ -1150,13 +1150,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f37746753c57f07e).
 
-- [`document\dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L30796)
+- [`document\dom\dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L32006)
 
   Get the selected property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L30796):**
+  **Call shape [`dom_html_option_element_get_selected`](../../docs/core_catalog/bindings/document.lm2#L32006):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_selected(input_option input_selected)
@@ -1168,13 +1168,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6e42eb4232eee980).
 
-- [`document\dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L30877)
+- [`document\dom\dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L32046)
 
   Get the text contained in the option
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise
 
-  **Call shape [`dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L30877):**
+  **Call shape [`dom_html_option_element_get_text`](../../docs/core_catalog/bindings/document.lm2#L32046):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
@@ -1186,13 +1186,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fc27b625ad228843).
 
-- [`document\dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30890)
+- [`document\dom\dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L32059)
 
   Get the value property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L30890):**
+  **Call shape [`dom_html_option_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L32059):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
@@ -1204,13 +1204,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebb5b5fc905c9d34).
 
-- [`document\dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30730)
+- [`document\dom\dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31899)
 
   Set the defaultSelected property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L30730):**
+  **Call shape [`dom_html_option_element_set_default_selected`](../../docs/core_catalog/bindings/document.lm2#L31899):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_set_default_selected(input_option input_default_selected)
@@ -1222,13 +1222,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_df040ba60c044e13).
 
-- [`document\dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30743)
+- [`document\dom\dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31912)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30743):**
+  **Call shape [`dom_html_option_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31912):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disabled)
@@ -1240,13 +1240,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fd1ee1bc775e5e4f).
 
-- [`document\dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30810)
+- [`document\dom\dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31939)
 
   Set the label property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L30810):**
+  **Call shape [`dom_html_option_element_set_label`](../../docs/core_catalog/bindings/document.lm2#L31939):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
@@ -1258,13 +1258,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a4eee432c9262df7).
 
-- [`document\dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L30756)
+- [`document\dom\dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L31925)
 
   Set the selected property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L30756):**
+  **Call shape [`dom_html_option_element_set_selected`](../../docs/core_catalog/bindings/document.lm2#L31925):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_set_selected(input_option input_selected)
@@ -1276,13 +1276,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_19b85361600d53a0).
 
-- [`document\dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30823)
+- [`document\dom\dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31952)
 
   Set the value property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L30823):**
+  **Call shape [`dom_html_option_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31952):**
 
   ```lm2
   document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
@@ -1294,13 +1294,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e97334399bfadd4).
 
-- [`document\dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L30950)
+- [`document\dom\dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L32089)
 
   Get the length of this dom_html_options_collection
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L30950):**
+  **Call shape [`dom_html_options_collection_get_length`](../../docs/core_catalog/bindings/document.lm2#L32089):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
@@ -1312,13 +1312,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b9cd26c0e24f905c).
 
-- [`document\dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L30920)
+- [`document\dom\dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L32119)
 
   Get the node with certain index
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L30920):**
+  **Call shape [`dom_html_options_collection_item`](../../docs/core_catalog/bindings/document.lm2#L32119):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_item(input_col input_index input_node)
@@ -1330,13 +1330,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efc58562932d9a07).
 
-- [`document\dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L30936)
+- [`document\dom\dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L32075)
 
   Get the node in the collection according name
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L30936):**
+  **Call shape [`dom_html_options_collection_named_item`](../../docs/core_catalog/bindings/document.lm2#L32075):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_named_item(input_col input_name input_node)
@@ -1348,11 +1348,11 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_01728e8500111ac8).
 
-- [`document\dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33628)
+- [`document\dom\dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L36583)
 
   Claim a reference on this collection
 
-  **Call shape [`dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L33628):**
+  **Call shape [`dom_html_options_collection_ref`](../../docs/core_catalog/bindings/document.lm2#L36583):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_ref(input_col)
@@ -1364,13 +1364,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d182eee94abb5bfe).
 
-- [`document\dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L30904)
+- [`document\dom\dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L32103)
 
   Set the length of this dom_html_options_collection
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L30904):**
+  **Call shape [`dom_html_options_collection_set_length`](../../docs/core_catalog/bindings/document.lm2#L32103):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
@@ -1382,11 +1382,11 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2f4baafd8a6c2be).
 
-- [`document\dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33634)
+- [`document\dom\dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L36589)
 
   Relese a reference on this collection
 
-  **Call shape [`dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L33634):**
+  **Call shape [`dom_html_options_collection_unref`](../../docs/core_catalog/bindings/document.lm2#L36589):**
 
   ```lm2
   document\dom\libdom\dom_html_options_collection_unref(input_col)
@@ -1398,13 +1398,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1c8e692e399103c1).
 
-- [`document\dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L24514)
+- [`document\dom\dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36783)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L24514):**
+  **Call shape [`dom_html_select_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36783):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_blur(input_ele)
@@ -1416,13 +1416,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ae2fef6cdc3bf79b).
 
-- [`document\dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L24521)
+- [`document\dom\dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36790)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L24521):**
+  **Call shape [`dom_html_select_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36790):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_focus(input_ele)
@@ -1434,13 +1434,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bff1061d97c5f181).
 
-- [`document\dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31464)
+- [`document\dom\dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32657)
 
   Whether this element is disabled
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L31464):**
+  **Call shape [`dom_html_select_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32657):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disabled)
@@ -1452,13 +1452,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f6e2d958cf0e1ec0).
 
-- [`document\dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31572)
+- [`document\dom\dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L32684)
 
   Get the form associated with a select
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31572):**
+  **Call shape [`dom_html_select_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L32684):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
@@ -1470,13 +1470,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2700b8990220d450).
 
-- [`document\dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31558)
+- [`document\dom\dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L32767)
 
   Get the number of options in this select element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L31558):**
+  **Call shape [`dom_html_select_element_get_length`](../../docs/core_catalog/bindings/document.lm2#L32767):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
@@ -1488,13 +1488,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7dab384888552642).
 
-- [`document\dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31477)
+- [`document\dom\dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L32670)
 
   Whether this element can be multiple selected
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L31477):**
+  **Call shape [`dom_html_select_element_get_multiple`](../../docs/core_catalog/bindings/document.lm2#L32670):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multiple)
@@ -1506,13 +1506,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8a40ba97213a57e3).
 
-- [`document\dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31586)
+- [`document\dom\dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L32698)
 
   Get the name property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31586):**
+  **Call shape [`dom_html_select_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L32698):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
@@ -1524,13 +1524,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_dbd2c5732153f61c).
 
-- [`document\dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31518)
+- [`document\dom\dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L32617)
 
   Get the ordinal index of the selected option
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31518):**
+  **Call shape [`dom_html_select_element_get_selected_index`](../../docs/core_catalog/bindings/document.lm2#L32617):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_index)
@@ -1542,13 +1542,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2db8606d1ad09627).
 
-- [`document\dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31531)
+- [`document\dom\dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L32630)
 
   Get the size property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L31531):**
+  **Call shape [`dom_html_select_element_get_size`](../../docs/core_catalog/bindings/document.lm2#L32630):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
@@ -1560,13 +1560,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2f7aac0e6793d12e).
 
-- [`document\dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31544)
+- [`document\dom\dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32643)
 
   Get the tabindex property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31544):**
+  **Call shape [`dom_html_select_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32643):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_index)
@@ -1578,13 +1578,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9c3174129deb0c8f).
 
-- [`document\dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31599)
+- [`document\dom\dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32711)
 
   Get the type of selection control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31599):**
+  **Call shape [`dom_html_select_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L32711):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
@@ -1596,13 +1596,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e4f5fb370fb547a6).
 
-- [`document\dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31612)
+- [`document\dom\dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L32724)
 
   Get the value of this form control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31612):**
+  **Call shape [`dom_html_select_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L32724):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
@@ -1614,9 +1614,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7b009e187169dd64).
 
-- [`document\dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31373)
+- [`document\dom\dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L32515)
 
-  **Call shape [`dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L31373):**
+  **Call shape [`dom_html_select_element_remove`](../../docs/core_catalog/bindings/document.lm2#L32515):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
@@ -1628,13 +1628,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f1c90ccabe7672af).
 
-- [`document\dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31348)
+- [`document\dom\dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32563)
 
   Set the disabled status of this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L31348):**
+  **Call shape [`dom_html_select_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32563):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disabled)
@@ -1646,7 +1646,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_313f2d68462bba87).
 
-- [`document\dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31450)
+- [`document\dom\dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L32781)
 
   Set the number of options in this select element
 
@@ -1654,7 +1654,7 @@ Form controls store values, selection state and availability. Input, select, tex
 
   todo: how to deal with set the len of the children option objects?
 
-  **Call shape [`dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L31450):**
+  **Call shape [`dom_html_select_element_set_length`](../../docs/core_catalog/bindings/document.lm2#L32781):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
@@ -1666,13 +1666,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9459654aa2d4df38).
 
-- [`document\dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31361)
+- [`document\dom\dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L32576)
 
   Set whether this element can be multiple selected
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L31361):**
+  **Call shape [`dom_html_select_element_set_multiple`](../../docs/core_catalog/bindings/document.lm2#L32576):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multiple)
@@ -1684,13 +1684,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_aca48347373e92de).
 
-- [`document\dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31491)
+- [`document\dom\dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L32590)
 
   Set the name property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31491):**
+  **Call shape [`dom_html_select_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L32590):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
@@ -1702,13 +1702,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_013cd27fd0d87091).
 
-- [`document\dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31381)
+- [`document\dom\dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L32523)
 
   Set the ordinal index of the selected option
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L31381):**
+  **Call shape [`dom_html_select_element_set_selected_index`](../../docs/core_catalog/bindings/document.lm2#L32523):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_index)
@@ -1720,13 +1720,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_687b7f7b915f167a).
 
-- [`document\dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31394)
+- [`document\dom\dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L32536)
 
   Set the size property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L31394):**
+  **Call shape [`dom_html_select_element_set_size`](../../docs/core_catalog/bindings/document.lm2#L32536):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_size(input_ele input_size)
@@ -1738,13 +1738,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3d4d14ddae1d214d).
 
-- [`document\dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31407)
+- [`document\dom\dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32549)
 
   Set the tabindex property
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L31407):**
+  **Call shape [`dom_html_select_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32549):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_index)
@@ -1756,13 +1756,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50893561f482bab5).
 
-- [`document\dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31504)
+- [`document\dom\dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L32603)
 
   Set the value of this form control
 
   **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
-  **Call shape [`dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31504):**
+  **Call shape [`dom_html_select_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L32603):**
 
   ```lm2
   document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
@@ -1783,13 +1783,13 @@ Form controls store values, selection state and availability. Input, select, tex
 | `name`, `value`, `default_value`, `form`, `type` | The associated form, its target/method/encoding or a field’s string value. Default_value and value represent the initial and current values. |
 | `disabled`, `read_only`, `rows`, `cols`, `tab_index`, `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 
-- [`document\dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33672)
+- [`document\dom\dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36627)
 
   Blur this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L33672):**
+  **Call shape [`dom_html_text_area_element_blur`](../../docs/core_catalog/bindings/document.lm2#L36627):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_blur(input_ele)
@@ -1801,13 +1801,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5834803e39f58b3d).
 
-- [`document\dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33679)
+- [`document\dom\dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36634)
 
   Focus this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L33679):**
+  **Call shape [`dom_html_text_area_element_focus`](../../docs/core_catalog/bindings/document.lm2#L36634):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_focus(input_ele)
@@ -1819,9 +1819,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_58fa931c5f79750b).
 
-- [`document\dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33073)
+- [`document\dom\dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L34208)
 
-  **Call shape [`dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L33073):**
+  **Call shape [`dom_html_text_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L34208):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area input_access_key)
@@ -1833,9 +1833,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3a4c98494b4f54d1).
 
-- [`document\dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33027)
+- [`document\dom\dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L34135)
 
-  **Call shape [`dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L33027):**
+  **Call shape [`dom_html_text_area_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L34135):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_cols)
@@ -1847,13 +1847,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c5b12ee2bdf69728).
 
-- [`document\dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33086)
+- [`document\dom\dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L34221)
 
   Get the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L33086):**
+  **Call shape [`dom_html_text_area_element_get_default_value`](../../docs/core_catalog/bindings/document.lm2#L34221):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area input_default_value)
@@ -1865,13 +1865,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e6ccc14cba74d18b).
 
-- [`document\dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32953)
+- [`document\dom\dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L34171)
 
   Get the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L32953):**
+  **Call shape [`dom_html_text_area_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L34171):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area input_disabled)
@@ -1883,9 +1883,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_849548b24122d699).
 
-- [`document\dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33061)
+- [`document\dom\dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L34196)
 
-  **Call shape [`dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L33061):**
+  **Call shape [`dom_html_text_area_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L34196):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_form)
@@ -1897,9 +1897,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e0f4f75a52870ea2).
 
-- [`document\dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33097)
+- [`document\dom\dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L34232)
 
-  **Call shape [`dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L33097):**
+  **Call shape [`dom_html_text_area_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L34232):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_name)
@@ -1911,13 +1911,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2aadcf3288c98bc1).
 
-- [`document\dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L32966)
+- [`document\dom\dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L34184)
 
   Get the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L32966):**
+  **Call shape [`dom_html_text_area_element_get_read_only`](../../docs/core_catalog/bindings/document.lm2#L34184):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area input_read_only)
@@ -1929,9 +1929,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1dffd820ec8353b1).
 
-- [`document\dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33038)
+- [`document\dom\dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34146)
 
-  **Call shape [`dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33038):**
+  **Call shape [`dom_html_text_area_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34146):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_rows(input_text_area input_rows)
@@ -1943,9 +1943,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f87ca8e1ec325103).
 
-- [`document\dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33049)
+- [`document\dom\dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L34157)
 
-  **Call shape [`dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L33049):**
+  **Call shape [`dom_html_text_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L34157):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area input_tab_index)
@@ -1957,9 +1957,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9a15595e2059bbaa).
 
-- [`document\dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33108)
+- [`document\dom\dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L34243)
 
-  **Call shape [`dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L33108):**
+  **Call shape [`dom_html_text_area_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L34243):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_type)
@@ -1971,13 +1971,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ff68915e4fa87800).
 
-- [`document\dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33121)
+- [`document\dom\dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L34256)
 
   Get the value property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L33121):**
+  **Call shape [`dom_html_text_area_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L34256):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_value)
@@ -1989,13 +1989,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08a066ac532aea5a).
 
-- [`document\dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L33686)
+- [`document\dom\dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L36641)
 
   Select this control
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L33686):**
+  **Call shape [`dom_html_text_area_element_select`](../../docs/core_catalog/bindings/document.lm2#L36641):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_select(input_ele)
@@ -2007,9 +2007,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1ba941f6b32a98c).
 
-- [`document\dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L32978)
+- [`document\dom\dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L34086)
 
-  **Call shape [`dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L32978):**
+  **Call shape [`dom_html_text_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L34086):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area input_access_key)
@@ -2021,9 +2021,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3ced66a9ef5ea515).
 
-- [`document\dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L32917)
+- [`document\dom\dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L34268)
 
-  **Call shape [`dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L32917):**
+  **Call shape [`dom_html_text_area_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L34268):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_cols)
@@ -2035,13 +2035,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2671760ae9a61793).
 
-- [`document\dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L32991)
+- [`document\dom\dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L34099)
 
   Set the defaultValue property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L32991):**
+  **Call shape [`dom_html_text_area_element_set_default_value`](../../docs/core_catalog/bindings/document.lm2#L34099):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area input_default_value)
@@ -2053,13 +2053,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ebf24f00a2147ff0).
 
-- [`document\dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32892)
+- [`document\dom\dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L34061)
 
   Set the disabled property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L32892):**
+  **Call shape [`dom_html_text_area_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L34061):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area input_disabled)
@@ -2071,9 +2071,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db061440ab21df20).
 
-- [`document\dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33002)
+- [`document\dom\dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L34110)
 
-  **Call shape [`dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L33002):**
+  **Call shape [`dom_html_text_area_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L34110):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_name)
@@ -2085,13 +2085,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f5fd45fda6412908).
 
-- [`document\dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L32905)
+- [`document\dom\dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L34074)
 
   Set the readOnly property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L32905):**
+  **Call shape [`dom_html_text_area_element_set_read_only`](../../docs/core_catalog/bindings/document.lm2#L34074):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area input_read_only)
@@ -2103,9 +2103,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9063d959d5bb97d8).
 
-- [`document\dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L32928)
+- [`document\dom\dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L34279)
 
-  **Call shape [`dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L32928):**
+  **Call shape [`dom_html_text_area_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L34279):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_rows)
@@ -2117,9 +2117,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_49fdcdefee9fc2d4).
 
-- [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32939)
+- [`document\dom\dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L34290)
 
-  **Call shape [`dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L32939):**
+  **Call shape [`dom_html_text_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L34290):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area input_tab_index)
@@ -2131,13 +2131,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b867f43a4314063).
 
-- [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33015)
+- [`document\dom\dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L34123)
 
   Set the value property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L33015):**
+  **Call shape [`dom_html_text_area_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L34123):**
 
   ```lm2
   document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_value)
@@ -2159,9 +2159,9 @@ Form controls store values, selection state and availability. Input, select, tex
 | `access_key` | Availability/selection state and input limits. Checked/selected is current state, default_* is initial state, and rows/cols controls text-field dimensions. |
 | `html_for`, `col` | A list item and insertion position, index or returned collection. Html_for links a label to a form-control ID. |
 
-- [`document\dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L25291)
+- [`document\dom\dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L35098)
 
-  **Call shape [`dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L25291):**
+  **Call shape [`dom_document_get_input_encoding`](../../docs/core_catalog/bindings/document.lm2#L35098):**
 
   ```lm2
   document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
@@ -2169,13 +2169,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323)
+  Source: [document.h:323](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/document.h#L323) · [document.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libdom/src/core/document.h#L39)
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6e4bf9ae39c65aa6).
 
-- [`document\dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L27925)
+- [`document\dom\dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L29202)
 
-  **Call shape [`dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L27925):**
+  **Call shape [`dom_html_document_get_forms`](../../docs/core_catalog/bindings/document.lm2#L29202):**
 
   ```lm2
   document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
@@ -2187,13 +2187,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_758854657d378332).
 
-- [`document\dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28085)
+- [`document\dom\dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29252)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L28085):**
+  **Call shape [`dom_html_field_set_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29252):**
 
   ```lm2
   document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
@@ -2205,13 +2205,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f2be6f0c4f588a55).
 
-- [`document\dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29582)
+- [`document\dom\dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30774)
 
   Get the form element which contains this element
 
   **Result:** DOM_NO_ERR on success.
 
-  **Call shape [`dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29582):**
+  **Call shape [`dom_html_isindex_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30774):**
 
   ```lm2
   document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
@@ -2223,9 +2223,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_47daf23bcb4b4c70).
 
-- [`document\dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29655)
+- [`document\dom\dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30823)
 
-  **Call shape [`dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L29655):**
+  **Call shape [`dom_html_label_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L30823):**
 
   ```lm2
   document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access_key)
@@ -2237,13 +2237,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8be4cbea49bd8977).
 
-- [`document\dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29643)
+- [`document\dom\dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30811)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29643):**
+  **Call shape [`dom_html_label_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30811):**
 
   ```lm2
   document\dom\libdom\dom_html_label_element_get_form(input_ele input_form)
@@ -2255,9 +2255,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b42e50bc2d8e7d76).
 
-- [`document\dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29666)
+- [`document\dom\dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L30834)
 
-  **Call shape [`dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L29666):**
+  **Call shape [`dom_html_label_element_get_html_for`](../../docs/core_catalog/bindings/document.lm2#L30834):**
 
   ```lm2
   document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for)
@@ -2269,9 +2269,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_21dc87df11428144).
 
-- [`document\dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29618)
+- [`document\dom\dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30786)
 
-  **Call shape [`dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L29618):**
+  **Call shape [`dom_html_label_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L30786):**
 
   ```lm2
   document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access_key)
@@ -2283,9 +2283,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_726bcc992c9cba30).
 
-- [`document\dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29629)
+- [`document\dom\dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L30797)
 
-  **Call shape [`dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L29629):**
+  **Call shape [`dom_html_label_element_set_html_for`](../../docs/core_catalog/bindings/document.lm2#L30797):**
 
   ```lm2
   document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for)
@@ -2297,13 +2297,13 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9665f8ece46a1e88).
 
-- [`document\dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29703)
+- [`document\dom\dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30871)
 
   Get the dom_html_form_element object
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L29703):**
+  **Call shape [`dom_html_legend_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30871):**
 
   ```lm2
   document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
@@ -2315,9 +2315,9 @@ Form controls store values, selection state and availability. Input, select, tex
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c64015770f9fc4ec).
 
-- [`document\dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30444)
+- [`document\dom\dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31579)
 
-  **Call shape [`dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L30444):**
+  **Call shape [`dom_html_object_element_get_form`](../../docs/core_catalog/bindings/document.lm2#L31579):**
 
   ```lm2
   document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)

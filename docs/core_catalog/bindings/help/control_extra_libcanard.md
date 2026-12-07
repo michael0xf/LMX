@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
+| `self` | `canard_t_ptr_const` | — |
 
 ```c
 void canard_destroy ( canard_t * const self )
@@ -23,7 +23,7 @@ The application MUST destroy all subscriptions before invoking this (this is ass
 
 **Native result:** `void`.
 
-**Call shape [`canard_destroy`](../net.lm2#L887):**
+**Call shape [`canard_destroy`](../net.lm2#L1157):**
 
 ```lm2
 net\can\libcanard\canard_destroy(input_self)
@@ -41,9 +41,11 @@ Source: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
-| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
-| `port_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
+| `self` | `const_canard_t_ptr_const` | — |
+| `kind` | `const_canard_kind_t` | — |
+| `port_id` | `const_uint16_t` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )
@@ -53,7 +55,7 @@ Returns the installed subscription if found, otherwise NULL. Invalid kind values
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_find_subscription`](../net.lm2#L1372):**
+**Call shape [`canard_find_subscription`](../net.lm2#L1742):**
 
 ```lm2
 net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -71,11 +73,13 @@ Source: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `timestamp` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_index` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `extended_can_id` | `c.lmx_control_extra_libcanard_readonly_uint32_t_1bf8506097` | — |
-| `can_data` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `timestamp` | `const_canard_us_t` | — |
+| `iface_index` | `const_uint_least8_t` | — |
+| `extended_can_id` | `const_uint32_t` | — |
+| `can_data` | `const_canard_bytes_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )
@@ -85,7 +89,7 @@ True if successfully processed, false if any of the arguments are invalid. Other
 
 **Native result:** `bool`.
 
-**Call shape [`canard_ingest_frame`](../net.lm2#L1159):**
+**Call shape [`canard_ingest_frame`](../net.lm2#L1605):**
 
 ```lm2
 net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -103,7 +107,9 @@ Source: [canard.h:422](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kind` | `c.lmx_control_extra_libcanard_readonly_canard_kind_t_db54b4b7a1` | — |
+| `kind` | `const_canard_kind_t` | — |
+
+**LMX result type:** `uint_least8_t`.
 
 ```c
 static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
@@ -111,7 +117,7 @@ static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 
 **Native result:** `uint_least8_t`.
 
-**Call shape [`canard_kind_version`](../net.lm2#L909):**
+**Call shape [`canard_kind_version`](../net.lm2#L1209):**
 
 ```lm2
 net\can\libcanard\canard_kind_version(input_kind)
@@ -131,13 +137,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_vtable_t_const_ec5f78cca5` | — |
-| `memory` | `c.lmx_control_extra_libcanard_readonly_canard_mem_set_t_f0af50971f` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `tx_queue_capacity` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `prng_seed` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
-| `filter_count` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `vtable` | `const_canard_vtable_t_ptr_const` | — |
+| `memory` | `const_canard_mem_set_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `tx_queue_capacity` | `const_size_t` | — |
+| `prng_seed` | `const_uint64_t` | — |
+| `filter_count` | `const_size_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )
@@ -173,7 +181,7 @@ Returns true on success, false if any of the parameters are invalid.
 
 **Native result:** `bool`.
 
-**Call shape [`canard_new`](../net.lm2#L1109):**
+**Call shape [`canard_new`](../net.lm2#L1697):**
 
 ```lm2
 net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
@@ -191,7 +199,9 @@ Source: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_readonly_canard_t_const_0d396a06e1` | — |
+| `self` | `const_canard_t_ptr_const` | — |
+
+**LMX result type:** `uint_least8_t`.
 
 ```c
 uint_least8_t canard_pending_ifaces ( const canard_t * const self )
@@ -201,7 +211,7 @@ Returns a bitmap of interfaces that have pending transmissions. This is useful f
 
 **Native result:** `uint_least8_t`.
 
-**Call shape [`canard_pending_ifaces`](../net.lm2#L920):**
+**Call shape [`canard_pending_ifaces`](../net.lm2#L1260):**
 
 ```lm2
 net\can\libcanard\canard_pending_ifaces(input_self)
@@ -219,8 +229,8 @@ Source: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `tx_ready_iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `tx_ready_iface_bitmap` | `const_uint_least8_t` | — |
 
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
@@ -230,7 +240,7 @@ This must be invoked periodically to ensure liveliness. The function must be cal
 
 **Native result:** `void`.
 
-**Call shape [`canard_poll`](../net.lm2#L1307):**
+**Call shape [`canard_poll`](../net.lm2#L1726):**
 
 ```lm2
 net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -248,14 +258,16 @@ Source: [canard.h:411](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -263,7 +275,7 @@ bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , c
 
 **Native result:** `bool`.
 
-**Call shape [`canard_publish_13b`](../net.lm2#L1206):**
+**Call shape [`canard_publish_13b`](../net.lm2#L1629):**
 
 ```lm2
 net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -283,14 +295,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -307,7 +321,7 @@ increments no counter.
 
 **Native result:** `bool`.
 
-**Call shape [`canard_publish_16b`](../net.lm2#L1222):**
+**Call shape [`canard_publish_16b`](../net.lm2#L1645):**
 
 ```lm2
 net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -325,8 +339,8 @@ Source: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `obj` | `const_canard_bytes_t` | — |
 
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
@@ -336,7 +350,7 @@ Release a TX frame retained earlier. self shall own the underlying tx_frame reso
 
 **Native result:** `void`.
 
-**Call shape [`canard_refcount_dec`](../net.lm2#L1017):**
+**Call shape [`canard_refcount_dec`](../net.lm2#L1477):**
 
 ```lm2
 net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -354,7 +368,7 @@ Source: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_t_41ae134ab4` | — |
+| `obj` | `const_canard_bytes_t` | — |
 
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
@@ -364,7 +378,7 @@ Retain a TX frame view obtained from tx() so it may outlive the callback and the
 
 **Native result:** `void`.
 
-**Call shape [`canard_refcount_inc`](../net.lm2#L899):**
+**Call shape [`canard_refcount_inc`](../net.lm2#L1189):**
 
 ```lm2
 net\can\libcanard\canard_refcount_inc(input_obj)
@@ -382,14 +396,16 @@ Source: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `service_id` | `const_uint16_t` | — |
+| `server_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -399,7 +415,7 @@ Enqueue a service request on all ifaces; other semantics, failure modes, and mem
 
 **Native result:** `bool`.
 
-**Call shape [`canard_request`](../net.lm2#L1004):**
+**Call shape [`canard_request`](../net.lm2#L1528):**
 
 ```lm2
 net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -417,14 +433,16 @@ Source: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `service_id` | `const_uint16_t` | — |
+| `client_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -434,7 +452,7 @@ Enqueue a service response on all ifaces; other semantics, failure modes, and me
 
 **Native result:** `bool`.
 
-**Call shape [`canard_respond`](../net.lm2#L979):**
+**Call shape [`canard_respond`](../net.lm2#L1503):**
 
 ```lm2
 net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -452,8 +470,10 @@ Source: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `node_id` | `const_uint_least8_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
@@ -463,7 +483,7 @@ This can be invoked after initialization to manually assign the desired node-ID.
 
 **Native result:** `bool`.
 
-**Call shape [`canard_set_node_id`](../net.lm2#L1294):**
+**Call shape [`canard_set_node_id`](../net.lm2#L1713):**
 
 ```lm2
 net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -481,12 +501,14 @@ Source: [canard.h:404](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -494,7 +516,7 @@ canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_su
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_13b`](../net.lm2#L1265):**
+**Call shape [`canard_subscribe_13b`](../net.lm2#L1358):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -514,12 +536,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `subject_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `subject_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -536,7 +560,7 @@ or NULL if any of the arguments are invalid. Clobbers the passed subscription on
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_16b`](../net.lm2#L1278):**
+**Call shape [`canard_subscribe_16b`](../net.lm2#L1371):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -554,12 +578,14 @@ Source: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `service_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -569,7 +595,7 @@ Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to s
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_request`](../net.lm2#L1246):**
+**Call shape [`canard_subscribe_request`](../net.lm2#L1339):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -587,11 +613,13 @@ Source: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `service_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `service_id` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -601,7 +629,7 @@ There may be at most one response subscription per service-ID. Response transfer
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_response`](../net.lm2#L953):**
+**Call shape [`canard_subscribe_response`](../net.lm2#L1417):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -619,8 +647,8 @@ Source: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
 
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
@@ -630,7 +658,7 @@ This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log
 
 **Native result:** `void`.
 
-**Call shape [`canard_unsubscribe`](../net.lm2#L1085):**
+**Call shape [`canard_unsubscribe`](../net.lm2#L1315):**
 
 ```lm2
 net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -648,7 +676,9 @@ Source: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data_type_signature` | `c.lmx_control_extra_libcanard_readonly_uint64_t_1e4a96f315` | — |
+| `data_type_signature` | `const_uint64_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )
@@ -658,7 +688,7 @@ Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the littl
 
 **Native result:** `uint16_t`.
 
-**Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L932):**
+**Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1292):**
 
 ```lm2
 net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -676,15 +706,17 @@ Source: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `iface_bitmap` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `iface_bitmap` | `const_uint_least8_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint16_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -730,7 +762,7 @@ A nonzero local node-ID is required.
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_publish`](../net.lm2#L1137):**
+**Call shape [`canard_v0_publish`](../net.lm2#L1673):**
 
 ```lm2
 net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -748,15 +780,17 @@ Source: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `server_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `server_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -766,7 +800,7 @@ Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID a
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_request`](../net.lm2#L1072):**
+**Call shape [`canard_v0_request`](../net.lm2#L1583):**
 
 ```lm2
 net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -784,15 +818,17 @@ Source: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `deadline` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `priority` | `c.lmx_control_extra_libcanard_readonly_canard_prio_t_5bc7e4f212` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `client_node_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `transfer_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `payload` | `c.lmx_control_extra_libcanard_readonly_canard_bytes_chain_t_222cb40f1f` | — |
-| `user_context` | `c.lmx_control_extra_libcanard_void_const_e48d8ade70` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `deadline` | `const_canard_us_t` | — |
+| `priority` | `const_canard_prio_t` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `client_node_id` | `const_uint_least8_t` | — |
+| `transfer_id` | `const_uint_least8_t` | — |
+| `payload` | `const_canard_bytes_chain_t` | — |
+| `user_context` | `void_ptr_const` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
@@ -802,7 +838,7 @@ Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID 
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_respond`](../net.lm2#L1045):**
+**Call shape [`canard_v0_respond`](../net.lm2#L1556):**
 
 ```lm2
 net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -820,13 +856,15 @@ Source: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint16_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -836,7 +874,7 @@ Register a legacy v0 message subscription. Subscription updates are log-time; pe
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe`](../net.lm2#L1332):**
+**Call shape [`canard_v0_subscribe`](../net.lm2#L1396):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -854,13 +892,15 @@ Source: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `transfer_id_timeout` | `c.lmx_control_extra_libcanard_readonly_canard_us_t_2d8a49ec78` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `transfer_id_timeout` | `const_canard_us_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
@@ -870,7 +910,7 @@ Register a legacy v0 request subscription. Subscription updates are log-time; pe
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe_request`](../net.lm2#L1356):**
+**Call shape [`canard_v0_subscribe_request`](../net.lm2#L1441):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -888,12 +928,14 @@ Source: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `self` | `c.lmx_control_extra_libcanard_canard_t_const_ba47eaac1e` | — |
-| `subscription` | `c.lmx_control_extra_libcanard_canard_subscription_t_const_9003a9919e` | — |
-| `data_type_id` | `c.lmx_control_extra_libcanard_readonly_uint_least8_t_2494955f49` | — |
-| `crc_seed` | `c.lmx_control_extra_libcanard_readonly_uint16_t_65dd79a0c1` | — |
-| `extent` | `c.lmx_control_extra_libcanard_readonly_size_t_b7f507d32c` | — |
-| `vtable` | `c.lmx_control_extra_libcanard_readonly_canard_subscription_vtable_t_const_f70197ed75` | — |
+| `self` | `canard_t_ptr_const` | — |
+| `subscription` | `canard_subscription_t_ptr_const` | — |
+| `data_type_id` | `const_uint_least8_t` | — |
+| `crc_seed` | `const_uint16_t` | — |
+| `extent` | `const_size_t` | — |
+| `vtable` | `const_canard_subscription_vtable_t_ptr_const` | — |
+
+**LMX result type:** `@canard_subscription_t`.
 
 ```c
 canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )
@@ -903,7 +945,7 @@ Register a legacy v0 response subscription. Response transfers necessarily have 
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe_response`](../net.lm2#L1182):**
+**Call shape [`canard_v0_subscribe_response`](../net.lm2#L1464):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)

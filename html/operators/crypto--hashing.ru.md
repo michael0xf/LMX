@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L23393) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L27024) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-hashing"></a>
 ## Криптографические хеши
@@ -30,9 +30,9 @@
 | `hash`, `hash_size`, `out`, `outlen` | Буфер результата выбранной длины. Monocypher допускает 1…64 байта; границы libsodium generichash возвращают bytes_min/bytes_max. |
 | `key`, `key_size`, `keylen`, `k`, `salt`, `personal` | Optional `key` включает keyed hashing; `salt`/`personal` — отдельные фиксированные поля BLAKE2b. Размеры задаются аргументами или size-функциями семейства. |
 
-- [`crypto\crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L24184)
+- [`crypto\crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L27548)
 
-  **Форма вызова [`crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L24184):**
+  **Форма вызова [`crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L27548):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
@@ -44,9 +44,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_5e60129d361b6c2e).
 
-- [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L23878)
+- [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307)
 
-  **Форма вызова [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L23878):**
+  **Форма вызова [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
@@ -58,9 +58,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_c2e3c77fe7175bf2).
 
-- [`crypto\crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L23889)
+- [`crypto\crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L27318)
 
-  **Форма вызова [`crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L23889):**
+  **Форма вызова [`crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L27318):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
@@ -72,9 +72,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_de7d476f373255e6).
 
-- [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L24203)
+- [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L27590)
 
-  **Форма вызова [`crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L24203):**
+  **Форма вызова [`crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L27590):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
@@ -86,9 +86,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_8951e2d212bfaa25).
 
-- [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L23904)
+- [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L27333)
 
-  **Форма вызова [`crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L23904):**
+  **Форма вызова [`crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L27333):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
@@ -100,9 +100,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_e88c50881d8249e9).
 
-- [`crypto\crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L23867)
+- [`crypto\crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L27296)
 
-  **Форма вызова [`crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L23867):**
+  **Форма вызова [`crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L27296):**
 
   ```lm2
   crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
@@ -114,9 +114,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_4e926c77875958ce).
 
-- [`crypto\crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L4494)
+- [`crypto\crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L6298)
 
-  **Форма вызова [`crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L4494):**
+  **Форма вызова [`crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L6298):**
 
   ```lm2
   crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -128,9 +128,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c8a6c632c84db84a).
 
-- [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L4504)
+- [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L6308)
 
-  **Форма вызова [`crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L4504):**
+  **Форма вызова [`crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L6308):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -142,9 +142,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d806aa9ec556a34b).
 
-- [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6735)
+- [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7631)
 
-  **Форма вызова [`crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6735):**
+  **Форма вызова [`crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7631):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes()
@@ -156,9 +156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_72b3843556087515).
 
-- [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6740)
+- [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7636)
 
-  **Форма вызова [`crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6740):**
+  **Форма вызова [`crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7636):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes_max()
@@ -170,9 +170,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f9e82d6aa8a7d7f).
 
-- [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6745)
+- [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7641)
 
-  **Форма вызова [`crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6745):**
+  **Форма вызова [`crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7641):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_bytes_min()
@@ -184,9 +184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e6b416c7ee16636b).
 
-- [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L5311)
+- [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L3482)
 
-  **Форма вызова [`crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L5311):**
+  **Форма вызова [`crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L3482):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
@@ -198,9 +198,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3f4abf1f7e8a0eb3).
 
-- [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L5297)
+- [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L3454)
 
-  **Форма вызова [`crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L5297):**
+  **Форма вызова [`crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L3454):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
@@ -212,9 +212,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_48d556df15562733).
 
-- [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5281)
+- [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L3438)
 
-  **Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5281):**
+  **Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L3438):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
@@ -226,9 +226,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_09290d29072afe9d).
 
-- [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6750)
+- [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7646)
 
-  **Форма вызова [`crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6750):**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7646):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes()
@@ -240,9 +240,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_37e756dafb32657b).
 
-- [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6755)
+- [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7651)
 
-  **Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6755):**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7651):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
@@ -254,9 +254,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9615c21f0ae27bdd).
 
-- [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6760)
+- [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7656)
 
-  **Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6760):**
+  **Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7656):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
@@ -268,9 +268,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5cf782cf8c7c8182).
 
-- [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1983)
+- [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9304)
 
-  **Форма вызова [`crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1983):**
+  **Форма вызова [`crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9304):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
@@ -282,9 +282,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2df59edb54659bf3).
 
-- [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6765)
+- [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7661)
 
-  **Форма вызова [`crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6765):**
+  **Форма вызова [`crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7661):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_personalbytes()
@@ -296,9 +296,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bde5f69321a76126).
 
-- [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L4474)
+- [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L6278)
 
-  **Форма вызова [`crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L4474):**
+  **Форма вызова [`crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L6278):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
@@ -310,9 +310,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4063df9357bae65c).
 
-- [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6770)
+- [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7666)
 
-  **Форма вызова [`crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6770):**
+  **Форма вызова [`crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7666):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_saltbytes()
@@ -324,9 +324,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cdcf74da9d8e831e).
 
-- [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6775)
+- [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7671)
 
-  **Форма вызова [`crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6775):**
+  **Форма вызова [`crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7671):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_statebytes()
@@ -338,9 +338,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6e71cf5c8a43e194).
 
-- [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L5261)
+- [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L3468)
 
-  **Форма вызова [`crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L5261):**
+  **Форма вызова [`crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L3468):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
@@ -352,9 +352,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_54f52e316d308e19).
 
-- [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6780)
+- [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7676)
 
-  **Форма вызова [`crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6780):**
+  **Форма вызова [`crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7676):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes()
@@ -366,9 +366,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_28e5aa1bee01d7ed).
 
-- [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6785)
+- [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7681)
 
-  **Форма вызова [`crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6785):**
+  **Форма вызова [`crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7681):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes_max()
@@ -380,9 +380,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2a17499bfce61233).
 
-- [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
+- [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7686)
 
-  **Форма вызова [`crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6790):**
+  **Форма вызова [`crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7686):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_bytes_min()
@@ -394,9 +394,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63f80d14249275be).
 
-- [`crypto\crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L5355)
+- [`crypto\crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L3526)
 
-  **Форма вызова [`crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L5355):**
+  **Форма вызова [`crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L3526):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
@@ -408,9 +408,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55211ebc650d742e).
 
-- [`crypto\crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L5341)
+- [`crypto\crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L3498)
 
-  **Форма вызова [`crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L5341):**
+  **Форма вызова [`crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L3498):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
@@ -422,9 +422,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ae3b449211c373f6).
 
-- [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
+- [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7691)
 
-  **Форма вызова [`crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795):**
+  **Форма вызова [`crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7691):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes()
@@ -436,9 +436,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a6440a958585e948).
 
-- [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
+- [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7696)
 
-  **Форма вызова [`crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6800):**
+  **Форма вызова [`crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7696):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes_max()
@@ -450,9 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_98b5e18c9b1476f2).
 
-- [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
+- [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7701)
 
-  **Форма вызова [`crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6805):**
+  **Форма вызова [`crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7701):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keybytes_min()
@@ -464,9 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a5aa1648340c067c).
 
-- [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1974)
+- [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9285)
 
-  **Форма вызова [`crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L1974):**
+  **Форма вызова [`crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9285):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_keygen(input_k)
@@ -478,9 +478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_de3b10edf5ccb5fc).
 
-- [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6070)
+- [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7009)
 
-  **Форма вызова [`crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6070):**
+  **Форма вызова [`crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7009):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_primitive()
@@ -492,9 +492,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3b43a6c244ba6260).
 
-- [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
+- [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7706)
 
-  **Форма вызова [`crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810):**
+  **Форма вызова [`crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7706):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_statebytes()
@@ -506,9 +506,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f36cc9305a2e29d3).
 
-- [`crypto\crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L5325)
+- [`crypto\crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L3512)
 
-  **Форма вызова [`crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L5325):**
+  **Форма вызова [`crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L3512):**
 
   ```lm2
   crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
@@ -532,9 +532,9 @@
 | `out`, `output`, `hash`, `hash_size`, `hash_length` | Compute/finish записывает `hash` в буфер заданной ёмкости; compare/verify читает ожидаемый `hash`. `hash_length` сообщает длину или задаёт её в форме verify. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L2872)
+- [`crypto\crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4702)
 
-  **Форма вызова [`crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L2872):**
+  **Форма вызова [`crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4702):**
 
   ```lm2
   crypto\libsodium\crypto_hash(input_out input_in input_inlen)
@@ -546,9 +546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5d8e52e8566b5e2b).
 
-- [`crypto\crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815)
+- [`crypto\crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7711)
 
-  **Форма вызова [`crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6815):**
+  **Форма вызова [`crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7711):**
 
   ```lm2
   crypto\libsodium\crypto_hash_bytes()
@@ -560,9 +560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_00579edfd8132c1d).
 
-- [`crypto\crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6075)
+- [`crypto\crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7014)
 
-  **Форма вызова [`crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6075):**
+  **Форма вызова [`crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7014):**
 
   ```lm2
   crypto\libsodium\crypto_hash_primitive()
@@ -574,13 +574,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d349983683efb6ca).
 
-- [`crypto\mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L18438)
+- [`crypto\mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L20334)
 
   RIPEMD-160  Блок данных процесса (только для внутреннего использования)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L18438):**
+  **Форма вызова [`mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L20334):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
@@ -592,14 +592,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_505a6f56bf5019c7).
 
-- [`crypto\mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L11103)
+- [`crypto\mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L15101)
 
   Эта function вычисляет дайджест сообщения buffer в соответствии с настраиваемым алгоритмом дайджеста сообщения за один вызов.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова [`mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L11103):**
+  **Форма вызова [`mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L15101):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
@@ -611,7 +611,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c3918559f4ddfa8f).
 
-- [`crypto\mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17285)
+- [`crypto\mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19257)
 
   Эта function клонирует состояние context дайджеста сообщения.
 
@@ -619,7 +619,7 @@
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
   #MBEDTLS_ERR_MD_FEATURE_UNAVAILABLE, если оба context не используют один и тот же механизм. Этого можно избежать, переместив вызов psa_crypto_init() перед первым вызовом mbedtls_md_setup().
 
-  **Форма вызова [`mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17285):**
+  **Форма вызова [`mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19257):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
@@ -631,7 +631,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7e900febdba2aac9).
 
-- [`crypto\mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L11120)
+- [`crypto\mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L14974)
 
   Эта function вычисляет результат контрольной суммы дайджеста сообщения для содержимого предоставленного файла.
 
@@ -639,7 +639,7 @@
   #MBEDTLS_ERR_MD_FILE_IO_ERROR при ошибке ввода-вывода при доступе к файлу, указанному `path.`.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA, если `md_info` был NULL.
 
-  **Форма вызова [`mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L11120):**
+  **Форма вызова [`mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L14974):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
@@ -651,14 +651,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_019bd87bfba84611).
 
-- [`crypto\mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17365)
+- [`crypto\mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19289)
 
   Эта function завершает операцию дайджеста и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова [`mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17365):**
+  **Форма вызова [`mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19289):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
@@ -670,7 +670,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2421f501f242ae0e).
 
-- [`crypto\mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L21412)
+- [`crypto\mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L24957)
 
   Эта function очищает внутреннюю structure `ctx` и любую встроенную внутреннюю structure, но не освобождает сам ctx.
 
@@ -694,7 +694,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L21412):**
+  **Форма вызова [`mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L24957):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_free(input_ctx)
@@ -706,13 +706,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_934cceda0091a734).
 
-- [`crypto\mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9394)
+- [`crypto\mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L24040)
 
   Эта function возвращает имя дайджеста сообщения для заданной информационной structure дайджеста сообщения.
 
   **Результат:** Имя дайджеста сообщения.
 
-  **Форма вызова [`mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L9394):**
+  **Форма вызова [`mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L24040):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_get_name(input_md_info)
@@ -724,7 +724,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3b0e70bda7841c6c).
 
-- [`crypto\mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L9405)
+- [`crypto\mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L24062)
 
   Эта function извлекает размер дайджеста сообщения из информационной structure дайджеста сообщения.
 
@@ -750,7 +750,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L9405):**
+  **Форма вызова [`mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L24062):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_get_size(input_md_info)
@@ -762,13 +762,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4febc6afb8366bc4).
 
-- [`crypto\mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9908)
+- [`crypto\mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12286)
 
   Эта function дает размер дайджеста сообщения, связанный с type дайджеста сообщения.
 
   **Результат:** Размер вывода дайджеста сообщения в byte или 0, если type дайджеста сообщения неизвестен.
 
-  **Форма вызова [`mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9908):**
+  **Форма вызова [`mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12286):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
@@ -780,13 +780,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3526697e9aa236d2).
 
-- [`crypto\mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9416)
+- [`crypto\mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L24051)
 
   Эта function извлекает type дайджеста сообщения из информационной structure дайджеста сообщения.
 
   **Результат:** type дайджеста сообщения.
 
-  **Форма вызова [`mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L9416):**
+  **Форма вызова [`mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L24051):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_get_type(input_md_info)
@@ -798,14 +798,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f53116bade0c7f97).
 
-- [`crypto\mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L9382)
+- [`crypto\mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L24028)
 
   Эта function возвращает информацию о дайджесте сообщения из заданного context.
 
   **Результат:** Информация дайджеста сообщения, связанная с `ctx.`
   `NULL` , если `ctx`: `NULL.`.
 
-  **Форма вызова [`mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L9382):**
+  **Форма вызова [`mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L24028):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_info_from_ctx(input_ctx)
@@ -817,14 +817,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d8d94da08f2801f0).
 
-- [`crypto\mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9108)
+- [`crypto\mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L10919)
 
   Эта function возвращает информацию о дайджесте сообщения, связанную с данным именем дайджеста.
 
   **Результат:** Информация о дайджесте сообщения, связанная с `md_name.`
   NULL , если соответствующая информация о дайджесте сообщения не найдена.
 
-  **Форма вызова [`mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9108):**
+  **Форма вызова [`mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L10919):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_info_from_string(input_md_name)
@@ -836,7 +836,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c7c435961b900b46).
 
-- [`crypto\mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9897)
+- [`crypto\mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12275)
 
   Эта function возвращает информацию о дайджесте сообщения, связанную с данным type дайджеста.
 
@@ -863,7 +863,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9897):**
+  **Форма вызова [`mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12275):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
@@ -875,7 +875,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0075fb115fb5cc43).
 
-- [`crypto\mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L21418)
+- [`crypto\mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L24963)
 
   Эта function инициализирует context дайджеста сообщения, не привязывая его к определенному алгоритму дайджеста сообщения.
 
@@ -899,7 +899,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L21418):**
+  **Форма вызова [`mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L24963):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_init(input_ctx)
@@ -911,14 +911,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_636b128c08ddfed9).
 
-- [`crypto\mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20619)
+- [`crypto\mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L23185)
 
   Эта function возвращает список дайджестов, поддерживаемых общим модулем дайджеста.
 
   **Результат:** Статически выделенный array дайджестов. Каждый элемент в возвращаемом списке представляет собой integer, принадлежащее перечислению дайджеста сообщения #mbedtls_md_type_t.
   Последняя запись — 0.
 
-  **Форма вызова [`mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20619):**
+  **Форма вызова [`mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L23185):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_list()
@@ -930,13 +930,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d052f623c320b3f).
 
-- [`crypto\mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9919)
+- [`crypto\mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12263)
 
   Эта function возвращает идентификатор алгоритма PSA, связанный с данным type дайджеста.
 
   **Результат:** Идентификатор алгоритма PSA, связанный с `md_type`, независимо от того, поддерживается он или нет.
 
-  **Форма вызова [`mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L9919):**
+  **Форма вызова [`mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L12263):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
@@ -948,7 +948,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5439f7bf1522f2cd).
 
-- [`crypto\mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17269)
+- [`crypto\mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19275)
 
   Эта function выбирает используемый алгоритм дайджеста сообщения и выделяет внутренние structure.
 
@@ -976,7 +976,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17269):**
+  **Форма вызова [`mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19275):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
@@ -988,14 +988,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6a5ed46942b97c49).
 
-- [`crypto\mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21402)
+- [`crypto\mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L24947)
 
   Эта function запускает вычисление дайджеста сообщения.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова [`mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21402):**
+  **Форма вызова [`mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L24947):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_starts(input_ctx)
@@ -1007,13 +1007,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_00245f351c88900d).
 
-- [`crypto\mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10010)
+- [`crypto\mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L23452)
 
   Эта function возвращает заданный type дайджеста, связанный с идентификатором алгоритма PSA.
 
   **Результат:** type MD, связанный с `psa_alg`, независимо от того, поддерживается он или нет.
 
-  **Форма вызова [`mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L10010):**
+  **Форма вызова [`mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L23452):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
@@ -1025,14 +1025,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f76792e9abcce007).
 
-- [`crypto\mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L17310)
+- [`crypto\mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L19200)
 
   Эта function передает input buffer в текущие вычисления дайджеста сообщения.
 
   **Результат:** `0` об успехе.
   #MBEDTLS_ERR_MD_BAD_INPUT_DATA при сбое проверки parameter.
 
-  **Форма вызова [`mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L17310):**
+  **Форма вызова [`mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L19200):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
@@ -1044,13 +1044,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9f1433d950cf3449).
 
-- [`crypto\mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L12016)
+- [`crypto\mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L13073)
 
   Выход = RIPEMD-160( input buffer)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L12016):**
+  **Форма вызова [`mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L13073):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
@@ -1062,11 +1062,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7d092b325eaa8d1b).
 
-- [`crypto\mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18408)
+- [`crypto\mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20362)
 
   Клонировать (состояние) context RIPEMD-160
 
-  **Форма вызова [`mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18408):**
+  **Форма вызова [`mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20362):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
@@ -1078,13 +1078,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9a20283a3565c8d).
 
-- [`crypto\mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18452)
+- [`crypto\mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20376)
 
   RIPEMD-160 финальный дайджест
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18452):**
+  **Форма вызова [`mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20376):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
@@ -1096,11 +1096,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ee0abe73fa8af672).
 
-- [`crypto\mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L21599)
+- [`crypto\mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L25144)
 
   Очистить context RIPEMD-160
 
-  **Форма вызова [`mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L21599):**
+  **Форма вызова [`mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L25144):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_free(input_ctx)
@@ -1112,11 +1112,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_87b47935e48c4321).
 
-- [`crypto\mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L21605)
+- [`crypto\mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L25150)
 
   Инициализировать context RIPEMD-160
 
-  **Форма вызова [`mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L21605):**
+  **Форма вызова [`mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L25150):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
@@ -1128,13 +1128,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d2f953e9a54d93e1).
 
-- [`crypto\mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10245)
+- [`crypto\mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11639)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10245):**
+  **Форма вызова [`mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11639):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_self_test(input_verbose)
@@ -1146,13 +1146,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_58d28472cbd6864e).
 
-- [`crypto\mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21590)
+- [`crypto\mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L25135)
 
   RIPEMD-160  Настройка context
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21590):**
+  **Форма вызова [`mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L25135):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_starts(input_ctx)
@@ -1164,13 +1164,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1c1ba001f42cc30f).
 
-- [`crypto\mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L18424)
+- [`crypto\mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L20350)
 
   RIPEMD-160 buffer процесса
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L18424):**
+  **Форма вызова [`mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L20350):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
@@ -1182,13 +1182,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0149aca2a0c79e4d).
 
-- [`crypto\psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9999)
+- [`crypto\psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L23441)
 
   Проверьте, способен ли PSA обрабатывать указанный алгоритм хеширования.
 
   **Результат:** 1, если PSA может обрабатывать `hash_alg`, 0 , в противном случае.
 
-  **Форма вызова [`psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L9999):**
+  **Форма вызова [`psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L23441):**
 
   ```lm2
   crypto\mbedtls\psa_can_do_hash(input_hash_alg)
@@ -1200,7 +1200,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc6d82ccbdc14de7).
 
-- [`crypto\psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21757)
+- [`crypto\psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25302)
 
   Прервать хеш-операцию.
 
@@ -1211,7 +1211,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L21757):**
+  **Форма вызова [`psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L25302):**
 
   ```lm2
   crypto\mbedtls\psa_hash_abort(input_operation)
@@ -1223,7 +1223,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9702a6908145c2a5).
 
-- [`crypto\psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L11631)
+- [`crypto\psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L15612)
 
   Клонировать хеш-операцию.
 
@@ -1235,7 +1235,7 @@
   #PSA_ERROR_BAD_STATE Состояние `source_operation` недопустимо (оно должно быть активно), либо состояние `target_operation` недопустимо (оно должно быть неактивно), либо библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L11631):**
+  **Форма вызова [`psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L15612):**
 
   ```lm2
   crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
@@ -1247,7 +1247,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a8e3aed226ba5b25).
 
-- [`crypto\psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L13697)
+- [`crypto\psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L14089)
 
   Вычислите хэш (дайджест) сообщения и сравните его с эталонным значением.
 
@@ -1262,7 +1262,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L13697):**
+  **Форма вызова [`psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L14089):**
 
   ```lm2
   crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
@@ -1274,7 +1274,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ee3e5344a7eb90cc).
 
-- [`crypto\psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13725)
+- [`crypto\psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L14117)
 
   Вычислить хэш (дайджест) сообщения.
 
@@ -1289,7 +1289,7 @@
   #PSA_ERROR_BAD_STATE Библиотека ранее не инициализировалась функцией psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L13725):**
+  **Форма вызова [`psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L14117):**
 
   ```lm2
   crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
@@ -1301,7 +1301,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c525885a58630df9).
 
-- [`crypto\psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19663)
+- [`crypto\psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21587)
 
   Завершить вычисление хеша сообщения.
 
@@ -1315,7 +1315,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19663):**
+  **Форма вызова [`psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21587):**
 
   ```lm2
   crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
@@ -1327,11 +1327,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8f2d29dde693ab5).
 
-- [`crypto\psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20701)
+- [`crypto\psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23240)
 
   Возвращает начальное значение для object хэш-операции.
 
-  **Форма вызова [`psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20701):**
+  **Форма вызова [`psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L23240):**
 
   ```lm2
   crypto\mbedtls\psa_hash_operation_init()
@@ -1343,7 +1343,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3256e59710e9a325).
 
-- [`crypto\psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19638)
+- [`crypto\psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21562)
 
   Настройте многочастную хэш-операцию.
 
@@ -1357,7 +1357,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть неактивным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19638):**
+  **Форма вызова [`psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21562):**
 
   ```lm2
   crypto\mbedtls\psa_hash_setup(input_operation input_alg)
@@ -1369,7 +1369,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7b09c6411c0f6635).
 
-- [`crypto\psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19617)
+- [`crypto\psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L21541)
 
   Добавьте фрагмент сообщения в составную операцию хеширования.
 
@@ -1381,7 +1381,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19617):**
+  **Форма вызова [`psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L21541):**
 
   ```lm2
   crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
@@ -1393,7 +1393,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e9cad265ab36544c).
 
-- [`crypto\psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19598)
+- [`crypto\psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L21522)
 
   Завершите вычисление хеша сообщения и сравните его с ожидаемым значением.
 
@@ -1406,7 +1406,7 @@
   #PSA_ERROR_BAD_STATE Недопустимое состояние операции (оно должно быть активным), или библиотека не была ранее инициализирована с помощью psa_crypto_init().
   Приведет ли ошибка инициализации к появлению этого error code, зависит от реализации.
 
-  **Форма вызова [`psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19598):**
+  **Форма вызова [`psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L21522):**
 
   ```lm2
   crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
@@ -1429,9 +1429,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `is224`, `is384`, `output`, `out` | `is224` выбирает SHA-224 вместо SHA-256, `is384` — SHA-384 вместо SHA-512. Используйте выходной буфер по контракту функции: SHA-256 API объявляет 32 байта, SHA-512 API — 64. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L2879)
+- [`crypto\crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4709)
 
-  **Форма вызова [`crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L2879):**
+  **Форма вызова [`crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4709):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
@@ -1443,9 +1443,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_95f857204b37b4fc).
 
-- [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820)
+- [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7716)
 
-  **Форма вызова [`crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6820):**
+  **Форма вызова [`crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7716):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_bytes()
@@ -1457,9 +1457,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b69266aa468fc95e).
 
-- [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5381)
+- [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3552)
 
-  **Форма вызова [`crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5381):**
+  **Форма вызова [`crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3552):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
@@ -1471,9 +1471,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ea5d2941a3f7f43c).
 
-- [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7910)
+- [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8849)
 
-  **Форма вызова [`crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7910):**
+  **Форма вызова [`crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8849):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_init(input_state)
@@ -1485,9 +1485,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f366ff213529d8d2).
 
-- [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825)
+- [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7721)
 
-  **Форма вызова [`crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6825):**
+  **Форма вызова [`crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7721):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_statebytes()
@@ -1499,9 +1499,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0f0c8c4409573354).
 
-- [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5369)
+- [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3540)
 
-  **Форма вызова [`crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5369):**
+  **Форма вызова [`crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3540):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
@@ -1513,9 +1513,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_df6c8df17efedd20).
 
-- [`crypto\crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L2900)
+- [`crypto\crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L4730)
 
-  **Форма вызова [`crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L2900):**
+  **Форма вызова [`crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L4730):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
@@ -1527,9 +1527,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e9838d728a64b785).
 
-- [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850)
+- [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
 
-  **Форма вызова [`crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6850):**
+  **Форма вызова [`crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_bytes()
@@ -1541,9 +1541,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f051f5c2bcd74c8).
 
-- [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5459)
+- [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3632)
 
-  **Форма вызова [`crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5459):**
+  **Форма вызова [`crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3632):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
@@ -1555,9 +1555,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4e1756a23d8a7cec).
 
-- [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7940)
+- [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8879)
 
-  **Форма вызова [`crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7940):**
+  **Форма вызова [`crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8879):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_init(input_state)
@@ -1569,9 +1569,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ef79d7b64756e47).
 
-- [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855)
+- [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
 
-  **Форма вызова [`crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855):**
+  **Форма вызова [`crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_statebytes()
@@ -1583,9 +1583,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_470548968e84e85f).
 
-- [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5447)
+- [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3620)
 
-  **Форма вызова [`crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5447):**
+  **Форма вызова [`crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3620):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
@@ -1597,14 +1597,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_92a09b6955b1f336).
 
-- [`crypto\mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L19017)
+- [`crypto\mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L20929)
 
   Эта function обрабатывает один блок данных в рамках текущего вычисления SHA-256 . Эта function предназначена только для внутреннего использования.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L19017):**
+  **Форма вызова [`mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L20929):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
@@ -1616,14 +1616,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9b109b89716dca82).
 
-- [`crypto\mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L19170)
+- [`crypto\mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L21064)
 
   Эта function обрабатывает один блок данных в рамках текущего вычисления SHA-512 . Эта function предназначена только для внутреннего использования.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L19170):**
+  **Форма вызова [`mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L21064):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
@@ -1635,14 +1635,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_63412c52608a7fb8).
 
-- [`crypto\mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10266)
+- [`crypto\mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11660)
 
   Процедура проверки SHA-224 .
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10266):**
+  **Форма вызова [`mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11660):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha224_self_test(input_verbose)
@@ -1654,7 +1654,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dd34d33c707ffd6).
 
-- [`crypto\mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L12046)
+- [`crypto\mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L13022)
 
   Эта function вычисляет контрольную сумму SHA-224  или SHA-256  buffer.
 
@@ -1681,7 +1681,7 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L12046):**
+  **Форма вызова [`mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L13022):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
@@ -1693,11 +1693,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0fcc607dc4263d4b).
 
-- [`crypto\mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19001)
+- [`crypto\mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20973)
 
   Эта function клонирует состояние context SHA-256 .
 
-  **Форма вызова [`mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19001):**
+  **Форма вызова [`mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20973):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_clone(input_dst input_src)
@@ -1709,14 +1709,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2274a9642a496a8c).
 
-- [`crypto\mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19051)
+- [`crypto\mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20989)
 
   Эта function завершает операцию SHA-256  и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19051):**
+  **Форма вызова [`mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20989):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
@@ -1728,11 +1728,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d4142611c0895ad).
 
-- [`crypto\mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L21672)
+- [`crypto\mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L25217)
 
   Эта function очищает context SHA-256 .
 
-  **Форма вызова [`mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L21672):**
+  **Форма вызова [`mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L25217):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_free(input_ctx)
@@ -1744,11 +1744,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2fcfc72f538e5198).
 
-- [`crypto\mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L21678)
+- [`crypto\mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L25223)
 
   Эта function инициализирует context SHA-256 .
 
-  **Форма вызова [`mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L21678):**
+  **Форма вызова [`mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L25223):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_init(input_ctx)
@@ -1760,14 +1760,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b9b17265614d21da).
 
-- [`crypto\mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10273)
+- [`crypto\mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11667)
 
   Процедура проверки SHA-256 .
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10273):**
+  **Форма вызова [`mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11667):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_self_test(input_verbose)
@@ -1779,14 +1779,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_671e6b335ea324ec).
 
-- [`crypto\mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19065)
+- [`crypto\mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L20961)
 
   Эта function запускает вычисление контрольной суммы SHA-224  или SHA-256 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19065):**
+  **Форма вызова [`mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L20961):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
@@ -1798,14 +1798,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9528e6a9b53078c9).
 
-- [`crypto\mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L19035)
+- [`crypto\mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L20947)
 
   Эта function передает input buffer в текущий расчет контрольной суммы SHA-256 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L19035):**
+  **Форма вызова [`mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L20947):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
@@ -1817,14 +1817,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_252c9b4fe3fc997a).
 
-- [`crypto\mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10280)
+- [`crypto\mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11674)
 
   Процедура проверки SHA-384 .
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10280):**
+  **Форма вызова [`mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11674):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha384_self_test(input_verbose)
@@ -1836,14 +1836,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_19264019035f4ed4).
 
-- [`crypto\mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L12065)
+- [`crypto\mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L13041)
 
   Эта function вычисляет контрольную сумму SHA-512  или SHA-384  buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L12065):**
+  **Форма вызова [`mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L13041):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
@@ -1855,11 +1855,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e82c281c56f24056).
 
-- [`crypto\mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19136)
+- [`crypto\mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L21108)
 
   Эта function клонирует состояние context SHA-512 .
 
-  **Форма вызова [`mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19136):**
+  **Форма вызова [`mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L21108):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_clone(input_dst input_src)
@@ -1871,14 +1871,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_29a57fccb8d68573).
 
-- [`crypto\mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19186)
+- [`crypto\mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21124)
 
   Эта function завершает операцию SHA-512  и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19186):**
+  **Форма вызова [`mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21124):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
@@ -1890,11 +1890,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e879c12e86f44bf9).
 
-- [`crypto\mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L21706)
+- [`crypto\mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L25251)
 
   Эта function очищает context SHA-512 .
 
-  **Форма вызова [`mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L21706):**
+  **Форма вызова [`mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L25251):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_free(input_ctx)
@@ -1906,11 +1906,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_942c99ffd8d82af5).
 
-- [`crypto\mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L21712)
+- [`crypto\mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L25257)
 
   Эта function инициализирует context SHA-512 .
 
-  **Форма вызова [`mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L21712):**
+  **Форма вызова [`mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L25257):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_init(input_ctx)
@@ -1922,14 +1922,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ba318841d87ad5b).
 
-- [`crypto\mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10294)
+- [`crypto\mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11688)
 
   Процедура проверки SHA-512 .
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10294):**
+  **Форма вызова [`mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11688):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_self_test(input_verbose)
@@ -1941,14 +1941,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_00a4474fdd7edfe7).
 
-- [`crypto\mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19200)
+- [`crypto\mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21096)
 
   Эта function запускает вычисление контрольной суммы SHA-384  или SHA-512 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19200):**
+  **Форма вызова [`mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21096):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
@@ -1960,14 +1960,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7df63bd0dea8397c).
 
-- [`crypto\mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L19154)
+- [`crypto\mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L21082)
 
   Эта function передает input buffer в текущий расчет контрольной суммы SHA-512 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L19154):**
+  **Форма вызова [`mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L21082):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
@@ -1990,9 +1990,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `output`, `olen`, `out` | Выходной буфер принимает hash выбранного размера. Libsodium SHA3-256/512 записывает 32/64 байта; Mbed TLS получает ёмкость `olen`. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L2886)
+- [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L4716)
 
-  **Форма вызова [`crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L2886):**
+  **Форма вызова [`crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L4716):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
@@ -2004,9 +2004,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d57bb3043ad5fbe9).
 
-- [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830)
+- [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
 
-  **Форма вызова [`crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6830):**
+  **Форма вызова [`crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_bytes()
@@ -2018,9 +2018,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1170f6d3d2021fea).
 
-- [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5407)
+- [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3579)
 
-  **Форма вызова [`crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L5407):**
+  **Форма вызова [`crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L3579):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
@@ -2032,9 +2032,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_89104bc4c8b0a7df).
 
-- [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7920)
+- [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8859)
 
-  **Форма вызова [`crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7920):**
+  **Форма вызова [`crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8859):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_init(input_state)
@@ -2046,9 +2046,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_086b121892e32ee7).
 
-- [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835)
+- [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
 
-  **Форма вызова [`crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6835):**
+  **Форма вызова [`crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_statebytes()
@@ -2060,9 +2060,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a69894b7b3632f56).
 
-- [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5395)
+- [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3567)
 
-  **Форма вызова [`crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5395):**
+  **Форма вызова [`crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3567):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
@@ -2074,9 +2074,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_30b164620f72ae91).
 
-- [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L2893)
+- [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L4723)
 
-  **Форма вызова [`crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L2893):**
+  **Форма вызова [`crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L4723):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
@@ -2088,9 +2088,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0407636f120105f4).
 
-- [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840)
+- [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
 
-  **Форма вызова [`crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6840):**
+  **Форма вызова [`crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_bytes()
@@ -2102,9 +2102,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_22023f12c73f53f4).
 
-- [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5433)
+- [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3606)
 
-  **Форма вызова [`crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L5433):**
+  **Форма вызова [`crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L3606):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
@@ -2116,9 +2116,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a0870bf61a990a1).
 
-- [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7930)
+- [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8869)
 
-  **Форма вызова [`crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L7930):**
+  **Форма вызова [`crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8869):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_init(input_state)
@@ -2130,9 +2130,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3305ed985fa3d92e).
 
-- [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845)
+- [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
 
-  **Форма вызова [`crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6845):**
+  **Форма вызова [`crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7741):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_statebytes()
@@ -2144,9 +2144,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8061f4dab2a138a5).
 
-- [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5421)
+- [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3594)
 
-  **Форма вызова [`crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L5421):**
+  **Форма вызова [`crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L3594):**
 
   ```lm2
   crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
@@ -2158,14 +2158,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_868943eed543030f).
 
-- [`crypto\mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L13096)
+- [`crypto\mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L13460)
 
   Эта function вычисляет контрольную сумму SHA-3  buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L13096):**
+  **Форма вызова [`mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L13460):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
@@ -2177,11 +2177,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c8b59f7c02b51b1f).
 
-- [`crypto\mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19077)
+- [`crypto\mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L21031)
 
   Эта function клонирует состояние context SHA-3 .
 
-  **Форма вызова [`mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19077):**
+  **Форма вызова [`mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L21031):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_clone(input_dst input_src)
@@ -2193,14 +2193,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_043a04733372503d).
 
-- [`crypto\mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19124)
+- [`crypto\mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21048)
 
   Эта function завершает операцию SHA-3  и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19124):**
+  **Форма вызова [`mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L21048):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
@@ -2212,11 +2212,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_319fda030e26ba0d).
 
-- [`crypto\mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21689)
+- [`crypto\mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L25234)
 
   Эта function очищает context SHA-3 .
 
-  **Форма вызова [`mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L21689):**
+  **Форма вызова [`mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L25234):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_free(input_ctx)
@@ -2228,11 +2228,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8723cc5d636245dc).
 
-- [`crypto\mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21695)
+- [`crypto\mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L25240)
 
   Эта function инициализирует context SHA-3 .
 
-  **Форма вызова [`mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L21695):**
+  **Форма вызова [`mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L25240):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_init(input_ctx)
@@ -2244,13 +2244,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b1cac73fbd9b2ed5).
 
-- [`crypto\mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10287)
+- [`crypto\mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11681)
 
   Процедура проверки алгоритмов, реализуемых этим модулем: SHA3-224, SHA3-256, SHA3-384, SHA3-512..
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10287):**
+  **Форма вызова [`mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11681):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_self_test(input_verbose)
@@ -2262,14 +2262,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46a868fa94a5b351).
 
-- [`crypto\mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19107)
+- [`crypto\mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21019)
 
   Эта function запускает вычисление контрольной суммы SHA-3 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L19107):**
+  **Форма вызова [`mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21019):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
@@ -2281,14 +2281,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0666b050cd298d42).
 
-- [`crypto\mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L19093)
+- [`crypto\mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L21005)
 
   Эта function передает input buffer в текущий расчет контрольной суммы SHA-3 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L19093):**
+  **Форма вызова [`mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L21005):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
@@ -2310,9 +2310,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `k` | 16-байтовый ключ SipHash; keygen заполняет его новым значением. |
 | `out` | SipHash-2-4 записывает 8 байтов, SipHash-x-2-4 — 16. Запросы байты/keybytes возвращают размеры выбранного семейства. |
 
-- [`crypto\crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L3714)
+- [`crypto\crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L4827)
 
-  **Форма вызова [`crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L3714):**
+  **Форма вызова [`crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L4827):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
@@ -2324,9 +2324,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1382e5ff597851f8).
 
-- [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7582)
+- [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8478)
 
-  **Форма вызова [`crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7582):**
+  **Форма вызова [`crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8478):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_bytes()
@@ -2338,9 +2338,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_adbf3548fef99c63).
 
-- [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7587)
+- [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8483)
 
-  **Форма вызова [`crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7587):**
+  **Форма вызова [`crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8483):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_keybytes()
@@ -2352,9 +2352,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_401e4b237c1345b7).
 
-- [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2100)
+- [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9735)
 
-  **Форма вызова [`crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L2100):**
+  **Форма вызова [`crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L9735):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_keygen(input_k)
@@ -2366,9 +2366,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_94ae35f17f5baa62).
 
-- [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6135)
+- [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7074)
 
-  **Форма вызова [`crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6135):**
+  **Форма вызова [`crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L7074):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_primitive()
@@ -2380,9 +2380,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_183f7e2526bf8917).
 
-- [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L3722)
+- [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L4835)
 
-  **Форма вызова [`crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L3722):**
+  **Форма вызова [`crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L4835):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
@@ -2394,11 +2394,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4bb7ee347a69aeee).
 
-- [`crypto\crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7593)
+- [`crypto\crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8489)
 
   -- 64-битовый вывод --
 
-  **Форма вызова [`crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7593):**
+  **Форма вызова [`crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8489):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphash24_bytes()
@@ -2410,9 +2410,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_22acf1124dc20a15).
 
-- [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7598)
+- [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8494)
 
-  **Форма вызова [`crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7598):**
+  **Форма вызова [`crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8494):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphash24_keybytes()
@@ -2424,9 +2424,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ed5a34d677bc745e).
 
-- [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L3730)
+- [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L4843)
 
-  **Форма вызова [`crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L3730):**
+  **Форма вызова [`crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L4843):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
@@ -2438,11 +2438,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b01501328ec63eb3).
 
-- [`crypto\crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7604)
+- [`crypto\crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8500)
 
   -- 128-битовый вывод --
 
-  **Форма вызова [`crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7604):**
+  **Форма вызова [`crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L8500):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphashx24_bytes()
@@ -2454,9 +2454,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_61db3ef0fcc848b9).
 
-- [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7609)
+- [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8505)
 
-  **Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7609):**
+  **Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L8505):**
 
   ```lm2
   crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
@@ -2478,9 +2478,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `in`, `inlen` | Update добавляет `inlen` входных байтов до перехода к squeeze. |
 | `out`, `outlen` | Squeeze записывает `outlen` байтов; последующие squeeze продолжают тот же выходной поток. |
 
-- [`crypto\crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L4538)
+- [`crypto\crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L6227)
 
-  **Форма вызова [`crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L4538):**
+  **Форма вызова [`crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L6227):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
@@ -2492,9 +2492,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_93a836c5988702f1).
 
-- [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811)
+- [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8707)
 
-  **Форма вызова [`crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7811):**
+  **Форма вызова [`crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8707):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_blockbytes()
@@ -2506,9 +2506,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e644f993f2530e0d).
 
-- [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6173)
+- [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8770)
 
-  **Форма вызова [`crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6173):**
+  **Форма вызова [`crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8770):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_domain_standard()
@@ -2520,9 +2520,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_79ea91219824f03f).
 
-- [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L7979)
+- [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8918)
 
-  **Форма вызова [`crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L7979):**
+  **Форма вызова [`crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8918):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_init(input_state)
@@ -2534,9 +2534,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fa465ecf37413e94).
 
-- [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5817)
+- [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3998)
 
-  **Форма вызова [`crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5817):**
+  **Форма вызова [`crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3998):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
@@ -2548,9 +2548,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_57982193ec5716dd).
 
-- [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5805)
+- [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3986)
 
-  **Форма вызова [`crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5805):**
+  **Форма вызова [`crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3986):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
@@ -2562,9 +2562,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5ff996e491230b8c).
 
-- [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7816)
+- [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8712)
 
-  **Форма вызова [`crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7816):**
+  **Форма вызова [`crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8712):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_statebytes()
@@ -2576,9 +2576,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_56c9e7bf4e8f431d).
 
-- [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5791)
+- [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3972)
 
-  **Форма вызова [`crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5791):**
+  **Форма вызова [`crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3972):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
@@ -2590,11 +2590,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6b66edf1330c0f2f).
 
-- [`crypto\crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L4547)
+- [`crypto\crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L6236)
 
   Одноразовый API
 
-  **Форма вызова [`crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L4547):**
+  **Форма вызова [`crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L6236):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
@@ -2606,9 +2606,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3783f8d2f82e4bd6).
 
-- [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7821)
+- [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8717)
 
-  **Форма вызова [`crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7821):**
+  **Форма вызова [`crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8717):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_blockbytes()
@@ -2620,9 +2620,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2e97c50700611d79).
 
-- [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6178)
+- [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8775)
 
-  **Форма вызова [`crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6178):**
+  **Форма вызова [`crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8775):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_domain_standard()
@@ -2634,11 +2634,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a259f870aec4a94).
 
-- [`crypto\crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7990)
+- [`crypto\crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8929)
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова [`crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L7990):**
+  **Форма вызова [`crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8929):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_init(input_state)
@@ -2650,11 +2650,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8264828249d86d9f).
 
-- [`crypto\crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5858)
+- [`crypto\crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4039)
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова [`crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5858):**
+  **Форма вызова [`crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4039):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
@@ -2666,9 +2666,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a5d959876c1caa51).
 
-- [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5845)
+- [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4026)
 
-  **Форма вызова [`crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5845):**
+  **Форма вызова [`crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4026):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
@@ -2680,9 +2680,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_30de41b83d1de438).
 
-- [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826)
+- [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8722)
 
-  **Форма вызова [`crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7826):**
+  **Форма вызова [`crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8722):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_statebytes()
@@ -2694,9 +2694,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6ecc471b820c0130).
 
-- [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5831)
+- [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L4012)
 
-  **Форма вызова [`crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5831):**
+  **Форма вызова [`crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L4012):**
 
   ```lm2
   crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
@@ -2708,11 +2708,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_21a66c96a811a4b6).
 
-- [`crypto\crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L4556)
+- [`crypto\crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L6245)
 
   Одноразовый API
 
-  **Форма вызова [`crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L4556):**
+  **Форма вызова [`crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L6245):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
@@ -2724,9 +2724,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e908d5477c3661cf).
 
-- [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831)
+- [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8727)
 
-  **Форма вызова [`crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7831):**
+  **Форма вызова [`crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8727):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_blockbytes()
@@ -2738,9 +2738,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f41998f4f8ab1c89).
 
-- [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6183)
+- [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8780)
 
-  **Форма вызова [`crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6183):**
+  **Форма вызова [`crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8780):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_domain_standard()
@@ -2752,11 +2752,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4f3184d46e464c7f).
 
-- [`crypto\crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8001)
+- [`crypto\crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8940)
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова [`crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8001):**
+  **Форма вызова [`crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8940):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_init(input_state)
@@ -2768,11 +2768,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_326fdb0e88f76312).
 
-- [`crypto\crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5899)
+- [`crypto\crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4080)
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5899):**
+  **Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4080):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
@@ -2784,9 +2784,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8d21f64eb02fb234).
 
-- [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5886)
+- [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4067)
 
-  **Форма вызова [`crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5886):**
+  **Форма вызова [`crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4067):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
@@ -2798,9 +2798,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d273fac014618487).
 
-- [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7836)
+- [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8732)
 
-  **Форма вызова [`crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7836):**
+  **Форма вызова [`crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8732):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_statebytes()
@@ -2812,9 +2812,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a60dc5e9a26c7a50).
 
-- [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5872)
+- [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L4053)
 
-  **Форма вызова [`crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L5872):**
+  **Форма вызова [`crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L4053):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
@@ -2826,11 +2826,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7507491dfbbd387e).
 
-- [`crypto\crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L4565)
+- [`crypto\crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L6254)
 
   Одноразовый API
 
-  **Форма вызова [`crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L4565):**
+  **Форма вызова [`crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L6254):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
@@ -2842,9 +2842,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_38fe4972efe96d07).
 
-- [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7841)
+- [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8737)
 
-  **Форма вызова [`crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7841):**
+  **Форма вызова [`crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8737):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_blockbytes()
@@ -2856,9 +2856,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b0ddad6d96311bc2).
 
-- [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6188)
+- [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8785)
 
-  **Форма вызова [`crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L6188):**
+  **Форма вызова [`crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8785):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_domain_standard()
@@ -2870,11 +2870,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bd0eb82f2ac1d396).
 
-- [`crypto\crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8012)
+- [`crypto\crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8951)
 
   Потоковая передача API со стандартным доменом
 
-  **Форма вызова [`crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8012):**
+  **Форма вызова [`crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8951):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_init(input_state)
@@ -2886,11 +2886,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6fcaf065b23f19f7).
 
-- [`crypto\crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5940)
+- [`crypto\crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4121)
 
   Потоковая передача API с личным доменом
 
-  **Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L5940):**
+  **Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L4121):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
@@ -2902,9 +2902,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_51dde345cd220eb3).
 
-- [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5927)
+- [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4108)
 
-  **Форма вызова [`crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L5927):**
+  **Форма вызова [`crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L4108):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
@@ -2916,9 +2916,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_848f1f02a905bfeb).
 
-- [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846)
+- [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8742)
 
-  **Форма вызова [`crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7846):**
+  **Форма вызова [`crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8742):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_statebytes()
@@ -2930,9 +2930,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_507d295a6f5a4429).
 
-- [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5913)
+- [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L4094)
 
-  **Форма вызова [`crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L5913):**
+  **Форма вызова [`crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L4094):**
 
   ```lm2
   crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
@@ -2954,13 +2954,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `input`, `ilen`, `data` | `input`/`ilen` задаёт очередные байты сообщения; `internal_process` получает один полный блок выбранного хеша. |
 | `output`, `verbose` | `output` принимает 16 байтов результата MD5; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L17237)
+- [`crypto\mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L19133)
 
   MD5 Блок данных процесса (только для внутреннего использования)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L17237):**
+  **Форма вызова [`mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L19133):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
@@ -2972,13 +2972,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6079a66a6ea08f46).
 
-- [`crypto\mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L12081)
+- [`crypto\mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L13057)
 
   Выход = MD5 (input buffer)
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L12081):**
+  **Форма вызова [`mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L13057):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
@@ -2990,11 +2990,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_efb58874df2e76df).
 
-- [`crypto\mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17207)
+- [`crypto\mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19161)
 
   Клонировать (состояние) context MD5
 
-  **Форма вызова [`mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17207):**
+  **Форма вызова [`mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L19161):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
@@ -3006,13 +3006,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_96ea8b7e6cea2255).
 
-- [`crypto\mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17251)
+- [`crypto\mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19175)
 
   MD5 окончательный дайджест
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17251):**
+  **Форма вызова [`mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19175):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
@@ -3024,11 +3024,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8b0f459c60e80d0d).
 
-- [`crypto\mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L21377)
+- [`crypto\mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L24922)
 
   Очистить context MD5
 
-  **Форма вызова [`mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L21377):**
+  **Форма вызова [`mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L24922):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_free(input_ctx)
@@ -3040,11 +3040,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_872e82c1c56e0736).
 
-- [`crypto\mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L21383)
+- [`crypto\mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L24928)
 
   Инициализировать context MD5
 
-  **Форма вызова [`mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L21383):**
+  **Форма вызова [`mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L24928):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_init(input_ctx)
@@ -3056,13 +3056,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3f220489cb0b085a).
 
-- [`crypto\mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10203)
+- [`crypto\mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11597)
 
   План осмотра
 
   **Результат:** 0 в случае успеха или 1, если тест не пройден.
 
-  **Форма вызова [`mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10203):**
+  **Форма вызова [`mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11597):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
@@ -3074,13 +3074,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dc4c752f7b206c5b).
 
-- [`crypto\mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21368)
+- [`crypto\mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L24913)
 
   MD5 Настройка context
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21368):**
+  **Форма вызова [`mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L24913):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_starts(input_ctx)
@@ -3092,13 +3092,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4d735a695f10ed0d).
 
-- [`crypto\mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L17223)
+- [`crypto\mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L19149)
 
   MD5 buffer процесса
 
   **Результат:** 0 в случае успеха
 
-  **Форма вызова [`mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L17223):**
+  **Форма вызова [`mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L19149):**
 
   ```lm2
   crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
@@ -3120,14 +3120,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `input`, `ilen`, `data` | `input`/`ilen` задаёт очередные байты сообщения; `internal_process` получает один полный блок выбранного хеша. |
 | `output`, `verbose` | `output` принимает 20 байтов результата SHA-1; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18974)
+- [`crypto\mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L20869)
 
   SHA-1  Блок данных процесса (только для внутреннего использования).
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18974):**
+  **Форма вызова [`mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L20869):**
 
   ```lm2
   crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
@@ -3139,14 +3139,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c7a49e2983da107b).
 
-- [`crypto\mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L12026)
+- [`crypto\mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L13083)
 
   Эта function вычисляет контрольную сумму SHA-1  buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L12026):**
+  **Форма вызова [`mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L13083):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
@@ -3158,11 +3158,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6397ebecfa78b385).
 
-- [`crypto\mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18942)
+- [`crypto\mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20898)
 
   Эта function клонирует состояние context SHA-1 .
 
-  **Форма вызова [`mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18942):**
+  **Форма вызова [`mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L20898):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
@@ -3174,14 +3174,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a989ca8767eb8772).
 
-- [`crypto\mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18989)
+- [`crypto\mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20913)
 
   Эта function завершает операцию SHA-1  и записывает результат в output buffer.
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18989):**
+  **Форма вызова [`mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L20913):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
@@ -3193,11 +3193,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_522831cbcb0b2f6d).
 
-- [`crypto\mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L21655)
+- [`crypto\mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L25200)
 
   Эта function очищает context SHA-1 .
 
-  **Форма вызова [`mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L21655):**
+  **Форма вызова [`mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L25200):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_free(input_ctx)
@@ -3209,11 +3209,11 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8eb3406876532b8b).
 
-- [`crypto\mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L21661)
+- [`crypto\mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L25206)
 
   Эта function инициализирует context SHA-1 .
 
-  **Форма вызова [`mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L21661):**
+  **Форма вызова [`mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L25206):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_init(input_ctx)
@@ -3225,14 +3225,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_551bf28c8ae056f1).
 
-- [`crypto\mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10259)
+- [`crypto\mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11653)
 
   Процедура проверки SHA-1 .
 
   **Результат:** `0` об успехе.
   `1` при сбое.
 
-  **Форма вызова [`mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10259):**
+  **Форма вызова [`mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L11653):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
@@ -3244,14 +3244,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bbefdb203fce0d67).
 
-- [`crypto\mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21645)
+- [`crypto\mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L25190)
 
   Эта function запускает вычисление контрольной суммы SHA-1 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L21645):**
+  **Форма вызова [`mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L25190):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
@@ -3263,14 +3263,14 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_319b4dd7342d3601).
 
-- [`crypto\mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18959)
+- [`crypto\mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L20886)
 
   Эта function передает input buffer в текущий расчет контрольной суммы SHA-1 .
 
   **Результат:** `0` об успехе.
   Отрицательный error code в случае сбоя.
 
-  **Форма вызова [`mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18959):**
+  **Форма вызова [`mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L20886):**
 
   ```lm2
   crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
@@ -3291,9 +3291,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 | `state` | Состояние Keccak-f[1600] содержит 25 слов по 64 бита; permutation обновляет его на месте. |
 | `bytes`, `offset`, `length` | Inject XOR-добавляет входные байты в состояние, extract читает байты из него. `offset` и `length` выбирают байтовый участок состояния. |
 
-- [`crypto\crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2397)
+- [`crypto\crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L3260)
 
-  **Форма вызова [`crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2397):**
+  **Форма вызова [`crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L3260):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
@@ -3305,9 +3305,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fd746443603983d8).
 
-- [`crypto\crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L7890)
+- [`crypto\crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L8829)
 
-  **Форма вызова [`crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L7890):**
+  **Форма вызова [`crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L8829):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_init(input_state)
@@ -3319,9 +3319,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_807fd9887812d7b3).
 
-- [`crypto\crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L7895)
+- [`crypto\crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L8834)
 
-  **Форма вызова [`crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L7895):**
+  **Форма вызова [`crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L8834):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
@@ -3333,9 +3333,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_77de5e3beb292894).
 
-- [`crypto\crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L7900)
+- [`crypto\crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L8839)
 
-  **Форма вызова [`crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L7900):**
+  **Форма вызова [`crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L8839):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
@@ -3347,9 +3347,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d2fba2af27313a62).
 
-- [`crypto\crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6650)
+- [`crypto\crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7546)
 
-  **Форма вызова [`crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6650):**
+  **Форма вызова [`crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7546):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_statebytes()
@@ -3361,9 +3361,9 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6146eb8bcf25c1c2).
 
-- [`crypto\crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5247)
+- [`crypto\crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L3418)
 
-  **Форма вызова [`crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L5247):**
+  **Форма вызова [`crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L3418):**
 
   ```lm2
   crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)

@@ -24,11 +24,11 @@ C99SignatureData_documents_md4c:
 
 C99Signatures_documents_md4c:
     Facades:
-        md_html :: document\markup\md4c\mixed_c_lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c_c_MD_SIZE_c_l_5f038121ff8e\input_input_size_process_output_userdata_parser_flags_renderer_flags_to_int
-        md_parse :: document\markup\md4c\mixed_c_lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c_c_MD_SIZE_c_l_8d12f62b314c\text_size_parser_userdata_to_int
+        md_html :: document\markup\md4c\mixed_ref_const_MD_CHAR_MD_SIZE_md_html_process_output_callback_ref__uint_uint\input_input_size_process_output_userdata_parser_flags_renderer_flags_to_int
+        md_parse :: document\markup\md4c\mixed_ref_const_MD_CHAR_MD_SIZE_ref_const_MD_PARSER_ref_\text_size_parser_userdata_to_int
     Native:
-        md_html :: document\markup\md4c\mixed_c_lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c_c_MD_SIZE_c_l_5f038121ff8e\input_input_size_process_output_userdata_parser_flags_renderer_flags_to_int
-        md_parse :: document\markup\md4c\mixed_c_lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c_c_MD_SIZE_c_l_8d12f62b314c\text_size_parser_userdata_to_int
+        md_html :: document\markup\md4c\mixed_ref_const_MD_CHAR_MD_SIZE_md_html_process_output_callback_ref__uint_uint\input_input_size_process_output_userdata_parser_flags_renderer_flags_to_int
+        md_parse :: document\markup\md4c\mixed_ref_const_MD_CHAR_MD_SIZE_ref_const_MD_PARSER_ref_\text_size_parser_userdata_to_int
     Callbacks:
         debug_log :: C99SignatureData_documents_md4c\d_4a1f5859a775ab0cd584
         enter_block :: C99SignatureData_documents_md4c\d_d72dc9a713256a037421

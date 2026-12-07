@@ -15,17 +15,19 @@
 |---|---|---|
 | `f` | `float` | — |
 
+**Тип результата LMX:** `uint16_t`.
+
 ```c
 static inline uint16_t fp16_alt_from_fp32_value ( float f )
 ```
 
 Преобразуйте битовое число с плавающей запятой 32 в format single precision IEEE в битовое число с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова [`fp16_alt_from_fp32_value`](../number.lm2#L11629):**
+**Форма вызова [`fp16_alt_from_fp32_value`](../number.lm2#L12780):**
 
 ```lm2
 number\float\fp16\fp16_alt_from_fp32_value(input_f)
@@ -43,7 +45,9 @@ number\float\fp16\fp16_alt_from_fp32_value(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
@@ -51,11 +55,11 @@ static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 
 Преобразование битового числа с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении в битное число с плавающей запятой 32 в format single precision IEEE в битовом представлении.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 примечание: реализация не использует никаких операций с плавающей запятой.
 
-**Форма вызова [`fp16_alt_to_fp32_bits`](../number.lm2#L11592):**
+**Форма вызова [`fp16_alt_to_fp32_bits`](../number.lm2#L12846):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_bits(input_h)
@@ -73,7 +77,9 @@ number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float fp16_alt_to_fp32_value ( uint16_t h )
@@ -81,11 +87,11 @@ static inline float fp16_alt_to_fp32_value ( uint16_t h )
 
 Преобразуйте битовое число с плавающей запятой 16 в альтернативном format половинной точности ARM в битовом представлении в битовое число с плавающей запятой 32 в format single precision IEEE.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова [`fp16_alt_to_fp32_value`](../number.lm2#L11610):**
+**Форма вызова [`fp16_alt_to_fp32_value`](../number.lm2#L12828):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_value(input_h)
@@ -105,17 +111,19 @@ number\float\fp16\fp16_alt_to_fp32_value(input_h)
 |---|---|---|
 | `f` | `float` | — |
 
+**Тип результата LMX:** `uint16_t`.
+
 ```c
 static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 ```
 
 Преобразование битового числа с плавающей запятой 32 в format single precision IEEE в битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова [`fp16_ieee_from_fp32_value`](../number.lm2#L11636):**
+**Форма вызова [`fp16_ieee_from_fp32_value`](../number.lm2#L12787):**
 
 ```lm2
 number\float\fp16\fp16_ieee_from_fp32_value(input_f)
@@ -133,7 +141,9 @@ number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
@@ -141,11 +151,11 @@ static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 
 Преобразуйте битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении в битовое число с плавающей запятой 32 в format single precision IEEE в битовом представлении.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
 примечание: реализация не использует никаких операций с плавающей запятой.
 
-**Форма вызова [`fp16_ieee_to_fp32_bits`](../number.lm2#L11599):**
+**Форма вызова [`fp16_ieee_to_fp32_bits`](../number.lm2#L12853):**
 
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
@@ -163,7 +173,9 @@ number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.uint16_t` | — |
+| `h` | `uint16_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float fp16_ieee_to_fp32_value ( uint16_t h )
@@ -171,11 +183,11 @@ static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 
 Преобразуйте битовое число с плавающей запятой 16 в format половинной точности IEEE в битовом представлении в число с плавающей запятой 32 в format single precision IEEE.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
 Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
 
-**Форма вызова [`fp16_ieee_to_fp32_value`](../number.lm2#L11617):**
+**Форма вызова [`fp16_ieee_to_fp32_value`](../number.lm2#L12835):**
 
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_value(input_h)
@@ -195,13 +207,15 @@ number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 |---|---|---|
 | `value` | `float` | — |
 
+**Тип результата LMX:** `uint16_t`.
+
 ```c
 uint16_t lmx_fp16_alt_from_float ( float value )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`lmx_fp16_alt_from_float`](../number.lm2#L11645):**
+**Форма вызова [`lmx_fp16_alt_from_float`](../number.lm2#L12796):**
 
 ```lm2
 number\float\fp16\lmx_fp16_alt_from_float(input_value)
@@ -221,15 +235,17 @@ number\float\fp16\lmx_fp16_alt_from_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `c.uint16_t` | — |
+| `encoded` | `uint16_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float lmx_fp16_alt_to_float ( uint16_t encoded )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`lmx_fp16_alt_to_float`](../number.lm2#L11575):**
+**Форма вызова [`lmx_fp16_alt_to_float`](../number.lm2#L12811):**
 
 ```lm2
 number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
@@ -251,13 +267,15 @@ number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
 |---|---|---|
 | `value` | `float` | — |
 
+**Тип результата LMX:** `uint16_t`.
+
 ```c
 uint16_t lmx_fp16_ieee_from_float ( float value )
 ```
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`lmx_fp16_ieee_from_float`](../number.lm2#L11650):**
+**Форма вызова [`lmx_fp16_ieee_from_float`](../number.lm2#L12801):**
 
 ```lm2
 number\float\fp16\lmx_fp16_ieee_from_float(input_value)
@@ -277,7 +295,9 @@ number\float\fp16\lmx_fp16_ieee_from_float(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoded` | `c.uint16_t` | — |
+| `encoded` | `uint16_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float lmx_fp16_ieee_to_float ( uint16_t encoded )
@@ -285,9 +305,9 @@ float lmx_fp16_ieee_to_float ( uint16_t encoded )
 
 Явные скалярные записи C только для заголовка FP16; родная половина ABI не нужна.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`lmx_fp16_ieee_to_float`](../number.lm2#L11581):**
+**Форма вызова [`lmx_fp16_ieee_to_float`](../number.lm2#L12817):**
 
 ```lm2
 number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)

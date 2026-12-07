@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libfixmath | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L11001) | Знаковая арифметика с фиксированной точкой 16.16. |
+| libfixmath | [Справка](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L12184) | Знаковая арифметика с фиксированной точкой 16.16. |
 
 ## Содержание
 
@@ -34,9 +34,9 @@
 | `degrees`, `radians` | Угол в указанных единицах, представленный как Q16.16. |
 | `buf`, `decimals` | Текстовый буфер и число знаков после точки при форматировании. |
 
-- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L11068)
+- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12283)
 
-  **Форма вызова [`fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L11068):**
+  **Форма вызова [`fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12283):**
 
   ```lm2
   number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
@@ -48,9 +48,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_4ced96fa229099f7).
 
-- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L11333)
+- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12204)
 
-  **Форма вызова [`fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L11333):**
+  **Форма вызова [`fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12204):**
 
   ```lm2
   number\fixed\libfixmath\fix16_from_dbl(input_a)
@@ -62,9 +62,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_0b74335b08296221).
 
-- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L11343)
+- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12501)
 
-  **Форма вызова [`fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L11343):**
+  **Форма вызова [`fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12501):**
 
   ```lm2
   number\fixed\libfixmath\fix16_from_float(input_a)
@@ -76,11 +76,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_cb945eb05321070c).
 
-- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L11355)
+- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12534)
 
   function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
 
-  **Форма вызова [`fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L11355):**
+  **Форма вызова [`fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12534):**
 
   ```lm2
   number\fixed\libfixmath\fix16_from_int(input_a)
@@ -92,11 +92,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_cd4c00569622717f).
 
-- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L11299)
+- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12194)
 
   Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
 
-  **Форма вызова [`fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L11299):**
+  **Форма вызова [`fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12194):**
 
   ```lm2
   number\fixed\libfixmath\fix16_from_str(input_buf)
@@ -108,9 +108,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_98f8c7b426021d21).
 
-- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L11199)
+- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12414)
 
-  **Форма вызова [`fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L11199):**
+  **Форма вызова [`fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12414):**
 
   ```lm2
   number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
@@ -122,9 +122,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_0b3b143c38652344).
 
-- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L11009)
+- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12224)
 
-  **Форма вызова [`fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L11009):**
+  **Форма вызова [`fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12224):**
 
   ```lm2
   number\fixed\libfixmath\fix16_to_dbl(input_a)
@@ -136,9 +136,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_c269317eb1c9bd72).
 
-- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L11018)
+- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12233)
 
-  **Форма вызова [`fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L11018):**
+  **Форма вызова [`fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12233):**
 
   ```lm2
   number\fixed\libfixmath\fix16_to_float(input_a)
@@ -150,9 +150,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_1dd2bf772f44f74d).
 
-- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L11027)
+- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12242)
 
-  **Форма вызова [`fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L11027):**
+  **Форма вызова [`fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12242):**
 
   ```lm2
   number\fixed\libfixmath\fix16_to_int(input_a)
@@ -164,11 +164,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_52b512171b319b92).
 
-- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L11412)
+- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12591)
 
   Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
 
-  **Форма вызова [`fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L11412):**
+  **Форма вызова [`fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12591):**
 
   ```lm2
   number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
@@ -190,7 +190,7 @@
 ```lm2
 Examples:
     usage:
-        c.fix16_t: a
+        number\fixed\libfixmath\fix16_t: a
         return: float
         run:
             return: number\fixed\fix16_to_float(a)
@@ -208,7 +208,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1.5`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_libfixmath.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -217,9 +217,9 @@ Examples:
 
 **Аргументы:** `x`, `y`, `lo`, `hi` — Значения Q16.16 для сравнения; `lo`/`hi` задают границы clamp.
 
-- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L11252)
+- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12467)
 
-  **Форма вызова [`fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L11252):**
+  **Форма вызова [`fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12467):**
 
   ```lm2
   number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
@@ -231,9 +231,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_bfe4e31e1a1a5f32).
 
-- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L11263)
+- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12478)
 
-  **Форма вызова [`fix16_max`](../../docs/core_catalog/bindings/number.lm2#L11263):**
+  **Форма вызова [`fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12478):**
 
   ```lm2
   number\fixed\libfixmath\fix16_max(input_x input_y)
@@ -245,9 +245,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_f1fe33966d5d494f).
 
-- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L11269)
+- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12484)
 
-  **Форма вызова [`fix16_min`](../../docs/core_catalog/bindings/number.lm2#L11269):**
+  **Форма вызова [`fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12484):**
 
   ```lm2
   number\fixed\libfixmath\fix16_min(input_x input_y)
@@ -271,11 +271,11 @@ Examples:
 | `inVal` | В `fract32_smul/usmul` — обычное целое, умножаемое на долю; результат также целый. |
 | `in` | В `fix_abs` — исходное знаковое представление; возвращается его беззнаковый модуль. |
 
-- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L11211)
+- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12426)
 
   Макрос для определения константных значений fix16_t. Вышеуказанные function нельзя использовать, например. инициализаторы глобальных переменных, и их имена также довольно длинные. Этот макрос полезен для констант, связанных с кодом, например. F16(1.234).
 
-  **Форма вызова [`fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L11211):**
+  **Форма вызова [`fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12426):**
 
   ```lm2
   number\fixed\libfixmath\fix16_abs(input_x)
@@ -287,11 +287,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_f581149da0d44ac4).
 
-- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L11040)
+- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12255)
 
   Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
 
-  **Форма вызова [`fix16_add`](../../docs/core_catalog/bindings/number.lm2#L11040):**
+  **Форма вызова [`fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12255):**
 
   ```lm2
   number\fixed\libfixmath\fix16_add(input_a input_b)
@@ -303,11 +303,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_be05e5e850bf4240).
 
-- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L11108)
+- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12323)
 
   Делит первое заданное значение fix16_t на второе и возвращает результат.
 
-  **Форма вызова [`fix16_div`](../../docs/core_catalog/bindings/number.lm2#L11108):**
+  **Форма вызова [`fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12323):**
 
   ```lm2
   number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
@@ -319,9 +319,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_472d068a83364174).
 
-- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L11369)
+- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12548)
 
-  **Форма вызова [`fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L11369):**
+  **Форма вызова [`fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12548):**
 
   ```lm2
   number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
@@ -333,9 +333,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_55ece7578072760e).
 
-- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L11383)
+- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12562)
 
-  **Форма вызова [`fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L11383):**
+  **Форма вызова [`fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12562):**
 
   ```lm2
   number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
@@ -347,11 +347,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_5dcf640c7bc03370).
 
-- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L11398)
+- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12577)
 
   Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
-  **Форма вызова [`fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L11398):**
+  **Форма вызова [`fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12577):**
 
   ```lm2
   number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
@@ -363,11 +363,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_6a73e0cff94b57dd).
 
-- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L11276)
+- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12491)
 
   Делит первое заданное значение fix16_t на второе и возвращает результат.
 
-  **Форма вызова [`fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L11276):**
+  **Форма вызова [`fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12491):**
 
   ```lm2
   number\fixed\libfixmath\fix16_mod(input_x input_y)
@@ -379,11 +379,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_498a72045e026dfe).
 
-- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L11115)
+- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12330)
 
   Умножает два заданных значения fix16_t и возвращает результат.
 
-  **Форма вызова [`fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L11115):**
+  **Форма вызова [`fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12330):**
 
   ```lm2
   number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
@@ -395,11 +395,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_dd1cc40a9a41698c).
 
-- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L11047)
+- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12262)
 
   Насыщающая арифметика
 
-  **Форма вызова [`fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L11047):**
+  **Форма вызова [`fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12262):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sadd(input_a input_b)
@@ -411,11 +411,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_42c3fc7a50803630).
 
-- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L11122)
+- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12337)
 
   Выполняет насыщенное деление (с защитой от переполнения) первого fix16_t на второе и возвращает результат.
 
-  **Форма вызова [`fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L11122):**
+  **Форма вызова [`fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12337):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
@@ -427,11 +427,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_3767905c9b5ab296).
 
-- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L11129)
+- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12344)
 
   Выполняет насыщенное умножение (с защитой от переполнения) двух данных fix16_t и возвращает результат.
 
-  **Форма вызова [`fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L11129):**
+  **Форма вызова [`fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12344):**
 
   ```lm2
   number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
@@ -443,11 +443,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_18cdc5209b5d00e9).
 
-- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L11239)
+- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12454)
 
   Возвращает квадрат заданного fix16_t.
 
-  **Форма вызова [`fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L11239):**
+  **Форма вызова [`fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12454):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sq(input_x)
@@ -459,9 +459,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_0516cccff336be1e).
 
-- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L11053)
+- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12268)
 
-  **Форма вызова [`fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L11053):**
+  **Форма вызова [`fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12268):**
 
   ```lm2
   number\fixed\libfixmath\fix16_ssub(input_a input_b)
@@ -473,9 +473,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_c0e4bdc947968493).
 
-- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L11059)
+- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12274)
 
-  **Форма вызова [`fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L11059):**
+  **Форма вызова [`fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12274):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sub(input_a input_b)
@@ -487,9 +487,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_0844185161ffa34f).
 
-- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L11190)
+- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12405)
 
-  **Форма вызова [`fix_abs`](../../docs/core_catalog/bindings/number.lm2#L11190):**
+  **Форма вызова [`fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12405):**
 
   ```lm2
   number\fixed\libfixmath\fix_abs(input_in)
@@ -501,11 +501,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_1a4383b698cc066d).
 
-- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L11287)
+- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12522)
 
   Инвертирует заданную дробь, меняя местами числитель и знаменатель.
 
-  **Форма вызова [`fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L11287):**
+  **Форма вызова [`fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12522):**
 
   ```lm2
   number\fixed\libfixmath\fract32_invert(input_inFract)
@@ -517,11 +517,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_2ba7596543c72b46).
 
-- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L11426)
+- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12605)
 
   Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
 
-  **Форма вызова [`fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L11426):**
+  **Форма вызова [`fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12605):**
 
   ```lm2
   number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
@@ -533,11 +533,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_c700a5e255bdb3df).
 
-- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L11440)
+- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12619)
 
   Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
 
-  **Форма вызова [`fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L11440):**
+  **Форма вызова [`fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12619):**
 
   ```lm2
   number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
@@ -554,11 +554,11 @@ Examples:
 
 **Аргументы:** `inVal` — Беззнаковое целое для `uint32_log2`; результат — целая часть двоичного логарифма.
 
-- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L11323)
+- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12643)
 
   Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
 
-  **Форма вызова [`uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L11323):**
+  **Форма вызова [`uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12643):**
 
   ```lm2
   number\fixed\libfixmath\uint32_log2(input_inVal)
@@ -575,9 +575,9 @@ Examples:
 
 **Аргументы:** `x` — Значение Q16.16; floor/ceil возвращают целое значение, по-прежнему закодированное как Q16.16.
 
-- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L11216)
+- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12431)
 
-  **Форма вызова [`fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L11216):**
+  **Форма вызова [`fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12431):**
 
   ```lm2
   number\fixed\libfixmath\fix16_ceil(input_x)
@@ -589,9 +589,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_5c0074ee8322ff16).
 
-- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L11221)
+- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12436)
 
-  **Форма вызова [`fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L11221):**
+  **Форма вызова [`fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12436):**
 
   ```lm2
   number\fixed\libfixmath\fix16_floor(input_x)
@@ -611,11 +611,11 @@ Examples:
 | `inAngle` | Угол в радианах, представленный как Q16.16. |
 | `inValue`, `inX`, `inY` | Аргумент обратной тригонометрической функции либо координаты atan2; результат — радианы в Q16.16. |
 
-- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L11139)
+- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12354)
 
   Возвращает арккосинус заданного fix16_t.
 
-  **Форма вызова [`fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L11139):**
+  **Форма вызова [`fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12354):**
 
   ```lm2
   number\fixed\libfixmath\fix16_acos(input_inValue)
@@ -627,11 +627,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_6054a6a29935a63c).
 
-- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L11145)
+- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12360)
 
   Возвращает арксинус заданного fix16_t.
 
-  **Форма вызова [`fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L11145):**
+  **Форма вызова [`fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12360):**
 
   ```lm2
   number\fixed\libfixmath\fix16_asin(input_inValue)
@@ -643,11 +643,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_30833f9368e6b123).
 
-- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L11151)
+- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12366)
 
   Возвращает арктангенс заданного fix16_t.
 
-  **Форма вызова [`fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L11151):**
+  **Форма вызова [`fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12366):**
 
   ```lm2
   number\fixed\libfixmath\fix16_atan(input_inValue)
@@ -659,11 +659,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_2eb2d97760baedd6).
 
-- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L11181)
+- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12396)
 
   Возвращает арктангенс inY/inX..
 
-  **Форма вызова [`fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L11181):**
+  **Форма вызова [`fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12396):**
 
   ```lm2
   number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
@@ -675,11 +675,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_faa89674796e4407).
 
-- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L11078)
+- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12293)
 
   Возвращает косинус заданного fix16_t.
 
-  **Форма вызова [`fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L11078):**
+  **Форма вызова [`fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12293):**
 
   ```lm2
   number\fixed\libfixmath\fix16_cos(input_inAngle)
@@ -691,11 +691,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_f2280b5d9af141f7).
 
-- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L11084)
+- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12299)
 
   Возвращает синус заданного fix16_t.
 
-  **Форма вызова [`fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L11084):**
+  **Форма вызова [`fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12299):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sin(input_inAngle)
@@ -707,11 +707,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_fec4d45ce59e88c5).
 
-- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L11090)
+- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12305)
 
   Возвращает синус заданного fix16_t.
 
-  **Форма вызова [`fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L11090):**
+  **Форма вызова [`fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12305):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
@@ -723,11 +723,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_e120abc61c965d4c).
 
-- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L11096)
+- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12311)
 
   Возвращает тангенс заданного fix16_t.
 
-  **Форма вызова [`fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L11096):**
+  **Форма вызова [`fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12311):**
 
   ```lm2
   number\fixed\libfixmath\fix16_tan(input_inAngle)
@@ -744,11 +744,11 @@ Examples:
 
 **Аргументы:** `inValue`, `x` — Аргумент exp/log/sqrt в Q16.16; результат имеет тот же формат.
 
-- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L11157)
+- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12372)
 
   Возвращает показатель степени (e^) заданного fix16_t.
 
-  **Форма вызова [`fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L11157):**
+  **Форма вызова [`fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12372):**
 
   ```lm2
   number\fixed\libfixmath\fix16_exp(input_inValue)
@@ -760,11 +760,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_e5be00fd202178d4).
 
-- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L11163)
+- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12378)
 
   Возвращает натуральный логарифм заданного значения fix16_t.
 
-  **Форма вызова [`fix16_log`](../../docs/core_catalog/bindings/number.lm2#L11163):**
+  **Форма вызова [`fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12378):**
 
   ```lm2
   number\fixed\libfixmath\fix16_log(input_inValue)
@@ -776,11 +776,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_bd92956fb2a056d2).
 
-- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L11227)
+- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12442)
 
   Возвращает базовый логарифм 2 заданного fix16_t.
 
-  **Форма вызова [`fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L11227):**
+  **Форма вызова [`fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12442):**
 
   ```lm2
   number\fixed\libfixmath\fix16_log2(input_x)
@@ -792,11 +792,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_ea6f20bd7953971d).
 
-- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L11233)
+- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12448)
 
   Возвращает насыщенный логарифм 2 по основанию заданного fix16_t.
 
-  **Форма вызова [`fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L11233):**
+  **Форма вызова [`fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12448):**
 
   ```lm2
   number\fixed\libfixmath\fix16_slog2(input_x)
@@ -808,11 +808,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_libfixmath.ru.md#method-capi_5ead741d9d33ef88).
 
-- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11169)
+- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12384)
 
   Возвращает квадратный корень из заданного значения fix16_t.
 
-  **Форма вызова [`fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L11169):**
+  **Форма вызова [`fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12384):**
 
   ```lm2
   number\fixed\libfixmath\fix16_sqrt(input_inValue)
@@ -829,13 +829,13 @@ Examples:
 
 **Аргументы:** `inNumerator`, `inDenominator` — Беззнаковые числитель и знаменатель; `fract32_create` кодирует их отношение как 32-битную дробную долю.
 
-- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L11313)
+- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12633)
 
   Создает дробь, используя integer без знака.
 
   **Результат:** дробь, используя заданные числитель и знаменатель
 
-  **Форма вызова [`fract32_create`](../../docs/core_catalog/bindings/number.lm2#L11313):**
+  **Форма вызова [`fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12633):**
 
   ```lm2
   number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)

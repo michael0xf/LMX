@@ -4,6 +4,7 @@ C99Help_control_extra_lwip:
     []char: component "control_extra:lwip"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_lwip.lmx"
     []char: methodGuide "help/control_extra_lwip.md#method-capi_d07e10ad3700a329"
     Brief:
@@ -13,8 +14,8 @@ C99Help_control_extra_lwip:
         []char: nativeSymbol "ip4_addr_netmask_valid"
         []char: cDeclaration "u8_t ip4_addr_netmask_valid ( u32_t netmask )"
         []char: nativeResult "u8_t"
-        []char: resultModel "c.u8_t"
-        []char: adapterResult "c.u8_t"
+        []char: resultModel "u8_t"
+        []char: adapterResult "u8_t"
         []char: version "2.2.2 development snapshot (header 2.2.2, exact commit below)"
         []char: license "BSD-3-Clause; required ppp_impl.h also retains permissive MBSI/Global Election Systems notice"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_control_extra_lwip:
     ---
     Examples:
         usage:
-            c.u32_t: netmask
-            return: c.u8_t
+            net\lwip\u32_t: netmask
+            return: net\lwip\u8_t
             run:
                 return: net\ip4_addr_netmask_valid(netmask)
     ---
@@ -54,11 +55,11 @@ C99Help_control_extra_lwip:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check the full-width IPv4 subnet mask 255.255.255.255."
         behavior:
-            c.u32_t: netmask
+            net\lwip\u32_t: netmask
             return: int
             check:
-                c.u32_t: input00_00 netmask
-                c.u8_t: actual00 C99Help_control_extra_lwip\Examples\usage\run(input00_00)
+                net\lwip\u32_t: input00_00 netmask
+                net\lwip\u8_t: actual00 C99Help_control_extra_lwip\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0
                 return: 1

@@ -91,23 +91,23 @@ C99SignatureData_netsurf_extra_libhubbub:
 
 C99Signatures_netsurf_extra_libhubbub:
     Facades:
-        hubbub_error_to_string :: document\html\libhubbub\c_hubbub_error\error_to_c_lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2
-        hubbub_parser_completed :: document\html\libhubbub\ref_c_hubbub_parser\parser_to_c_hubbub_error
-        hubbub_parser_create :: document\html\libhubbub\mixed_c_lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee_c_bool_b3d8ff384bb1\enc_fix_enc_parser_to_c_hubbub_error
-        hubbub_parser_destroy :: document\html\libhubbub\ref_c_hubbub_parser\parser_to_c_hubbub_error
-        hubbub_parser_insert_chunk :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_lmx_netsurf_extra_libhubbub_readonly_uin_bacb70cf65d2\parser_data_len_to_c_hubbub_error
-        hubbub_parser_parse_chunk :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_lmx_netsurf_extra_libhubbub_readonly_uin_bacb70cf65d2\parser_data_len_to_c_hubbub_error
-        hubbub_parser_read_charset :: document\html\libhubbub\mixed_ref_c_hubbub_parser_ref_c_hubbub_charset_source\parser_source_to_c_lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2
-        hubbub_parser_setopt :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_hubbub_parser_opttype_ref_c_hubbub_parser_optparams\parser_type_params_to_c_hubbub_error
+        hubbub_error_to_string :: document\html\libhubbub\hubbub_error_arguments\error_to_const_char_ptr
+        hubbub_parser_completed :: document\html\libhubbub\ref_hubbub_parser\parser_to_hubbub_error
+        hubbub_parser_create :: document\html\libhubbub\mixed_const_char_ptr_native_bool_ref_ref_hubbub_parser\enc_fix_enc_parser_to_hubbub_error
+        hubbub_parser_destroy :: document\html\libhubbub\ref_hubbub_parser\parser_to_hubbub_error
+        hubbub_parser_insert_chunk :: document\html\libhubbub\mixed_ref_hubbub_parser_const_uint8_t_ptr_size_t\parser_data_len_to_hubbub_error
+        hubbub_parser_parse_chunk :: document\html\libhubbub\mixed_ref_hubbub_parser_const_uint8_t_ptr_size_t\parser_data_len_to_hubbub_error
+        hubbub_parser_read_charset :: document\html\libhubbub\mixed_ref_hubbub_parser_ref_hubbub_charset_source\parser_source_to_const_char_ptr
+        hubbub_parser_setopt :: document\html\libhubbub\mixed_ref_hubbub_parser_hubbub_parser_opttype_ref_hubbub_parser_optparams\parser_type_params_to_hubbub_error
     Native:
-        hubbub_error_to_string :: document\html\libhubbub\c_hubbub_error\error_to_c_lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2
-        hubbub_parser_completed :: document\html\libhubbub\ref_c_hubbub_parser\parser_to_c_hubbub_error
-        hubbub_parser_create :: document\html\libhubbub\mixed_c_lmx_netsurf_extra_libhubbub_readonly_char_57dec632ee_c_bool_b3d8ff384bb1\enc_fix_enc_parser_to_c_hubbub_error
-        hubbub_parser_destroy :: document\html\libhubbub\ref_c_hubbub_parser\parser_to_c_hubbub_error
-        hubbub_parser_insert_chunk :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_lmx_netsurf_extra_libhubbub_readonly_uin_bacb70cf65d2\parser_data_len_to_c_hubbub_error
-        hubbub_parser_parse_chunk :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_lmx_netsurf_extra_libhubbub_readonly_uin_bacb70cf65d2\parser_data_len_to_c_hubbub_error
-        hubbub_parser_read_charset :: document\html\libhubbub\mixed_ref_c_hubbub_parser_ref_c_hubbub_charset_source\parser_source_to_c_lmx_netsurf_extra_libhubbub_readonly_char_e422e839f2
-        hubbub_parser_setopt :: document\html\libhubbub\mixed_ref_c_hubbub_parser_c_hubbub_parser_opttype_ref_c_hubbub_parser_optparams\parser_type_params_to_c_hubbub_error
+        hubbub_error_to_string :: document\html\libhubbub\hubbub_error_arguments\error_to_const_char_ptr
+        hubbub_parser_completed :: document\html\libhubbub\ref_hubbub_parser\parser_to_hubbub_error
+        hubbub_parser_create :: document\html\libhubbub\mixed_const_char_ptr_native_bool_ref_ref_hubbub_parser\enc_fix_enc_parser_to_hubbub_error
+        hubbub_parser_destroy :: document\html\libhubbub\ref_hubbub_parser\parser_to_hubbub_error
+        hubbub_parser_insert_chunk :: document\html\libhubbub\mixed_ref_hubbub_parser_const_uint8_t_ptr_size_t\parser_data_len_to_hubbub_error
+        hubbub_parser_parse_chunk :: document\html\libhubbub\mixed_ref_hubbub_parser_const_uint8_t_ptr_size_t\parser_data_len_to_hubbub_error
+        hubbub_parser_read_charset :: document\html\libhubbub\mixed_ref_hubbub_parser_ref_hubbub_charset_source\parser_source_to_const_char_ptr
+        hubbub_parser_setopt :: document\html\libhubbub\mixed_ref_hubbub_parser_hubbub_parser_opttype_ref_hubbub_parser_optparams\parser_type_params_to_hubbub_error
     Callbacks:
         hubbub_error_handler :: C99SignatureData_netsurf_extra_libhubbub\d_8770df9fde6e1997ad78
         hubbub_token_handler :: C99SignatureData_netsurf_extra_libhubbub\d_dff967510693fa0ad678

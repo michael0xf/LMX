@@ -4,6 +4,7 @@ C99Help_xlsxio_minizip:
     []char: component "xlsxio:minizip"
     []char: revision "2026-12-06"
     []char: adapterFile "archive.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/xlsxio_minizip.lmx"
     []char: methodGuide "help/xlsxio_minizip.md#method-capi_7663e78276659375"
     Brief:
@@ -48,8 +49,8 @@ C99Help_xlsxio_minizip:
     ---
     Examples:
         usage:
-            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
-            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+            const_char_ptr: fileName1
+            const_char_ptr: fileName2
             int: iCaseSensitivity
             return: int
             run:
@@ -63,13 +64,13 @@ C99Help_xlsxio_minizip:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare Report.xml and report.XML using explicit case-insensitive matching."
         behavior:
-            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName1
-            c.lmx_xlsxio_minizip_readonly_char_89fe709c25: fileName2
+            const_char_ptr: fileName1
+            const_char_ptr: fileName2
             int: iCaseSensitivity
             return: int
             check:
-                c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_00 fileName1
-                c.lmx_xlsxio_minizip_readonly_char_89fe709c25: input00_01 fileName2
+                const_char_ptr: input00_00 fileName1
+                const_char_ptr: input00_01 fileName2
                 int: input00_02 iCaseSensitivity
                 int: actual00 C99Help_xlsxio_minizip\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)

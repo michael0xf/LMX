@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `@c.pdfio_array_t` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `@pdfio_array_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC
@@ -24,7 +26,7 @@ Functions...
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendArray`](../document.lm2#L91980):**
+**Call shape [`pdfioArrayAppendArray`](../document.lm2#L102126):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendArray(input_a input_value)
@@ -42,9 +44,11 @@ Source: [pdfio.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `const_uchar_ptr` | [in] Value |
 | `valuelen` | `size_t` | [in] Length of value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
@@ -52,7 +56,7 @@ extern bool pdfioArrayAppendBinary ( pdfio_array_t * a , const unsigned char * v
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendBinary`](../document.lm2#L90266):**
+**Call shape [`pdfioArrayAppendBinary`](../document.lm2#L100232):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendBinary(input_a input_value input_valuelen)
@@ -70,8 +74,10 @@ Source: [pdfio.h:133](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `c.bool` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `native_bool` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PUBLIC
@@ -79,7 +85,7 @@ extern bool pdfioArrayAppendBoolean ( pdfio_array_t * a , bool value ) _PDFIO_PU
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendBoolean`](../document.lm2#L90234):**
+**Call shape [`pdfioArrayAppendBoolean`](../document.lm2#L100256):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendBoolean(input_a input_value)
@@ -97,8 +103,10 @@ Source: [pdfio.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `c.time_t` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `time_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUBLIC
@@ -106,7 +114,7 @@ extern bool pdfioArrayAppendDate ( pdfio_array_t * a , time_t value ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendDate`](../document.lm2#L90278):**
+**Call shape [`pdfioArrayAppendDate`](../document.lm2#L100407):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendDate(input_a input_value)
@@ -124,8 +132,10 @@ Source: [pdfio.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `@c.pdfio_dict_t` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `@pdfio_dict_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _PDFIO_PUBLIC
@@ -133,7 +143,7 @@ extern bool pdfioArrayAppendDict ( pdfio_array_t * a , pdfio_dict_t * value ) _P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendDict`](../document.lm2#L90302):**
+**Call shape [`pdfioArrayAppendDict`](../document.lm2#L100268):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendDict(input_a input_value)
@@ -151,8 +161,10 @@ Source: [pdfio.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `const_char_ptr` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
@@ -160,7 +172,7 @@ extern bool pdfioArrayAppendName ( pdfio_array_t * a , const char * value ) _PDF
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendName`](../document.lm2#L90246):**
+**Call shape [`pdfioArrayAppendName`](../document.lm2#L100212):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendName(input_a input_value)
@@ -178,8 +190,10 @@ Source: [pdfio.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `value` | `double` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_PUBLIC
@@ -187,7 +201,7 @@ extern bool pdfioArrayAppendNumber ( pdfio_array_t * a , double value ) _PDFIO_P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendNumber`](../document.lm2#L90290):**
+**Call shape [`pdfioArrayAppendNumber`](../document.lm2#L100244):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendNumber(input_a input_value)
@@ -205,8 +219,10 @@ Source: [pdfio.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `@c.pdfio_obj_t` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `@pdfio_obj_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDFIO_PUBLIC
@@ -214,7 +230,7 @@ extern bool pdfioArrayAppendObj ( pdfio_array_t * a , pdfio_obj_t * value ) _PDF
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendObj`](../document.lm2#L90314):**
+**Call shape [`pdfioArrayAppendObj`](../document.lm2#L100280):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendObj(input_a input_value)
@@ -232,8 +248,10 @@ Source: [pdfio.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `a` | `@pdfio_array_t` | [in] Array |
+| `value` | `const_char_ptr` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _PDFIO_PUBLIC
@@ -241,7 +259,7 @@ extern bool pdfioArrayAppendString ( pdfio_array_t * a , const char * value ) _P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayAppendString`](../document.lm2#L90252):**
+**Call shape [`pdfioArrayAppendString`](../document.lm2#L100218):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayAppendString(input_a input_value)
@@ -259,8 +277,10 @@ Source: [pdfio.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `a` | `@c.pdfio_array_t` | [in] Original array |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `a` | `@pdfio_array_t` | [in] Original array |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a ) _PDFIO_PUBLIC
@@ -268,7 +288,7 @@ extern pdfio_array_t * pdfioArrayCopy ( pdfio_file_t * pdf , pdfio_array_t * a )
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCopy`](../document.lm2#L91015):**
+**Call shape [`pdfioArrayCopy`](../document.lm2#L100976):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCopy(input_pdf input_a)
@@ -286,7 +306,9 @@ Source: [pdfio.h:141](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -294,7 +316,7 @@ extern pdfio_array_t * pdfioArrayCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreate`](../document.lm2#L92072):**
+**Call shape [`pdfioArrayCreate`](../document.lm2#L102204):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreate(input_pdf)
@@ -314,8 +336,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `icc_object` | `@c.pdfio_obj_t` | [in] ICC profile object |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `icc_object` | `@pdfio_obj_t` | [in] ICC profile object |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC
@@ -327,7 +351,7 @@ Color array functions...
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L91086):**
+**Call shape [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L101047):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
@@ -345,11 +369,13 @@ Source: [pdfio-content.h:60](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `num_colors` | `size_t` | [in] Number of colors (1 or 3) |
 | `gamma` | `double` | [in] Gamma value |
-| `matrix` | `c.lmx_pdf_extra_pdfio_readonly_double_3_3_a27c7b94a2` | [in] XYZ transform |
-| `white_point` | `c.lmx_pdf_extra_pdfio_readonly_double_3_55995bbdd1` | [in] White point |
+| `matrix` | `const_double_array_3_by_3_parameter` | [in] XYZ transform |
+| `white_point` | `const_double_array_3_parameter` | [in] White point |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , size_t num_colors , double gamma , const double matrix [ 3 ] [ 3 ] , const double white_point [ 3 ] ) _PDFIO_PUBLIC
@@ -357,7 +383,7 @@ extern pdfio_array_t * pdfioArrayCreateColorFromMatrix ( pdfio_file_t * pdf , si
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreateColorFromMatrix`](../document.lm2#L91183):**
+**Call shape [`pdfioArrayCreateColorFromMatrix`](../document.lm2#L101130):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromMatrix(input_pdf input_num_colors input_gamma input_matrix input_white_point)
@@ -375,9 +401,11 @@ Source: [pdfio-content.h:66](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `num_colors` | `size_t` | [in] Number of colors |
-| `colors` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] RGB values for colors |
+| `colors` | `const_uchar_ptr` | [in] RGB values for colors |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , size_t num_colors , const unsigned char * colors ) _PDFIO_PUBLIC
@@ -385,7 +413,7 @@ extern pdfio_array_t * pdfioArrayCreateColorFromPalette ( pdfio_file_t * pdf , s
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreateColorFromPalette`](../document.lm2#L91151):**
+**Call shape [`pdfioArrayCreateColorFromPalette`](../document.lm2#L101112):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromPalette(input_pdf input_num_colors input_colors)
@@ -403,7 +431,7 @@ Source: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `num_colors` | `size_t` | [in] Number of colors (1 or 3) |
 | `gamma` | `double` | [in] Gama value |
 | `wx` | `double` | [in] White point X chromacity |
@@ -415,13 +443,15 @@ Source: [pdfio-content.h:67](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 | `bx` | `double` | [in] Blue X chromacity |
 | `by` | `double` | [in] Blue Y chromacity |
 
+**LMX result type:** `@pdfio_array_t`.
+
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromPrimaries ( pdfio_file_t * pdf , size_t num_colors , double gamma , double wx , double wy , double rx , double ry , double gx , double gy , double bx , double by ) _PDFIO_PUBLIC
 ```
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreateColorFromPrimaries`](../document.lm2#L91213):**
+**Call shape [`pdfioArrayCreateColorFromPrimaries`](../document.lm2#L101160):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromPrimaries(input_pdf input_num_colors input_gamma input_wx input_wy input_rx input_ry input_gx input_gy input_bx input_by)
@@ -439,9 +469,11 @@ Source: [pdfio-content.h:68](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `num_colors` | `size_t` | [in] Number of colors (1, 3, or 4) |
-| `cs` | `c.pdfio_cs_t` | [in] Color space enumeration |
+| `cs` | `pdfio_cs_t` | [in] Color space enumeration |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , size_t num_colors , pdfio_cs_t cs )
@@ -449,7 +481,7 @@ extern pdfio_array_t * pdfioArrayCreateColorFromStandard ( pdfio_file_t * pdf , 
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayCreateColorFromStandard`](../document.lm2#L91165):**
+**Call shape [`pdfioArrayCreateColorFromStandard`](../document.lm2#L101174):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromStandard(input_pdf input_num_colors input_cs)
@@ -467,8 +499,10 @@ Source: [pdfio-content.h:69](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -476,7 +510,7 @@ extern pdfio_array_t * pdfioArrayGetArray ( pdfio_array_t * a , size_t n ) _PDFI
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioArrayGetArray`](../document.lm2#L90326):**
+**Call shape [`pdfioArrayGetArray`](../document.lm2#L100292):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetArray(input_a input_n)
@@ -494,9 +528,11 @@ Source: [pdfio.h:143](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
 | `length` | `@size_t` | [out] Length of string |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size_t * length ) _PDFIO_PUBLIC
@@ -504,7 +540,7 @@ extern unsigned char * pdfioArrayGetBinary ( pdfio_array_t * a , size_t n , size
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`pdfioArrayGetBinary`](../document.lm2#L90429):**
+**Call shape [`pdfioArrayGetBinary`](../document.lm2#L100395):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetBinary(input_a input_n input_length)
@@ -522,8 +558,10 @@ Source: [pdfio.h:144](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -531,7 +569,7 @@ extern bool pdfioArrayGetBoolean ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayGetBoolean`](../document.lm2#L90337):**
+**Call shape [`pdfioArrayGetBoolean`](../document.lm2#L100331):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetBoolean(input_a input_n)
@@ -549,8 +587,10 @@ Source: [pdfio.h:145](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `time_t`.
 
 ```c
 extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -558,7 +598,7 @@ extern time_t pdfioArrayGetDate ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Call shape [`pdfioArrayGetDate`](../document.lm2#L90382):**
+**Call shape [`pdfioArrayGetDate`](../document.lm2#L100381):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetDate(input_a input_n)
@@ -576,8 +616,10 @@ Source: [pdfio.h:146](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -585,7 +627,7 @@ extern pdfio_dict_t * pdfioArrayGetDict ( pdfio_array_t * a , size_t n ) _PDFIO_
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioArrayGetDict`](../document.lm2#L90404):**
+**Call shape [`pdfioArrayGetDict`](../document.lm2#L100359):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetDict(input_a input_n)
@@ -603,8 +645,10 @@ Source: [pdfio.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -612,7 +656,7 @@ extern const char * pdfioArrayGetName ( pdfio_array_t * a , size_t n ) _PDFIO_PU
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioArrayGetName`](../document.lm2#L90354):**
+**Call shape [`pdfioArrayGetName`](../document.lm2#L100303):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetName(input_a input_n)
@@ -630,8 +674,10 @@ Source: [pdfio.h:148](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `double`.
 
 ```c
 extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -639,7 +685,7 @@ extern double pdfioArrayGetNumber ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Call shape [`pdfioArrayGetNumber`](../document.lm2#L90393):**
+**Call shape [`pdfioArrayGetNumber`](../document.lm2#L100320):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetNumber(input_a input_n)
@@ -657,8 +703,10 @@ Source: [pdfio.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -666,7 +714,7 @@ extern pdfio_obj_t * pdfioArrayGetObj ( pdfio_array_t * a , size_t n ) _PDFIO_PU
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioArrayGetObj`](../document.lm2#L90415):**
+**Call shape [`pdfioArrayGetObj`](../document.lm2#L100370):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetObj(input_a input_n)
@@ -684,7 +732,9 @@ Source: [pdfio.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | — |
+| `a` | `@pdfio_array_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC
@@ -692,7 +742,7 @@ extern size_t pdfioArrayGetSize ( pdfio_array_t * a ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioArrayGetSize`](../document.lm2#L91968):**
+**Call shape [`pdfioArrayGetSize`](../document.lm2#L102114):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetSize(input_a)
@@ -712,8 +762,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -721,7 +773,7 @@ extern const char * pdfioArrayGetString ( pdfio_array_t * a , size_t n ) _PDFIO_
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioArrayGetString`](../document.lm2#L90360):**
+**Call shape [`pdfioArrayGetString`](../document.lm2#L100309):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetString(input_a input_n)
@@ -739,8 +791,10 @@ Source: [pdfio.h:152](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `pdfio_valtype_t`.
 
 ```c
 extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -748,7 +802,7 @@ extern pdfio_valtype_t pdfioArrayGetType ( pdfio_array_t * a , size_t n ) _PDFIO
 
 **Native result:** `pdfio_valtype_t`.
 
-**Call shape [`pdfioArrayGetType`](../document.lm2#L90371):**
+**Call shape [`pdfioArrayGetType`](../document.lm2#L100348):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayGetType(input_a input_n)
@@ -766,8 +820,10 @@ Source: [pdfio.h:153](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.pdfio_array_t` | [in] Array |
+| `a` | `@pdfio_array_t` | [in] Array |
 | `n` | `size_t` | [in] Index |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
@@ -775,7 +831,7 @@ extern bool pdfioArrayRemove ( pdfio_array_t * a , size_t n ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioArrayRemove`](../document.lm2#L90343):**
+**Call shape [`pdfioArrayRemove`](../document.lm2#L100337):**
 
 ```lm2
 document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
@@ -793,9 +849,11 @@ Source: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `tag` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Tag name of marked content |
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary of parameters or `NULL` if none |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `tag` | `const_char_ptr` | [in] Tag name of marked content |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary of parameters or `NULL` if none |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -805,7 +863,7 @@ PDF content drawing functions...
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentBeginMarked`](../document.lm2#L91336):**
+**Call shape [`pdfioContentBeginMarked`](../document.lm2#L101321):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentBeginMarked(input_st input_tag input_dict)
@@ -823,8 +881,10 @@ Source: [pdfio-content.h:71](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `even_odd` | `c.bool` | [in] Even/odd fill vs. non-zero winding rule |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `even_odd` | `native_bool` | [in] Even/odd fill vs. non-zero winding rule |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -832,7 +892,7 @@ extern bool pdfioContentClip ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentClip`](../document.lm2#L91277):**
+**Call shape [`pdfioContentClip`](../document.lm2#L101717):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentClip(input_st input_even_odd)
@@ -850,12 +910,14 @@ Source: [pdfio-content.h:73](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Image name |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `name` | `const_char_ptr` | [in] Image name |
 | `x` | `double` | [in] X offset of image |
 | `y` | `double` | [in] Y offset of image |
 | `w` | `double` | [in] Width of image |
 | `h` | `double` | [in] Height of image |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , double x , double y , double w , double h ) _PDFIO_PUBLIC
@@ -863,7 +925,7 @@ extern bool pdfioContentDrawImage ( pdfio_stream_t * st , const char * name , do
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentDrawImage`](../document.lm2#L91356):**
+**Call shape [`pdfioContentDrawImage`](../document.lm2#L101306):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentDrawImage(input_st input_name input_x input_y input_w input_h)
@@ -881,7 +943,9 @@ Source: [pdfio-content.h:74](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -889,7 +953,7 @@ extern bool pdfioContentEndMarked ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentEndMarked`](../document.lm2#L92214):**
+**Call shape [`pdfioContentEndMarked`](../document.lm2#L102360):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentEndMarked(input_st)
@@ -907,8 +971,10 @@ Source: [pdfio-content.h:75](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `even_odd` | `c.bool` | [in] Even/odd fill vs. non-zero winding rule |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `even_odd` | `native_bool` | [in] Even/odd fill vs. non-zero winding rule |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -916,7 +982,7 @@ extern bool pdfioContentFill ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentFill`](../document.lm2#L91283):**
+**Call shape [`pdfioContentFill`](../document.lm2#L101723):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentFill(input_st input_even_odd)
@@ -934,8 +1000,10 @@ Source: [pdfio-content.h:76](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `even_odd` | `c.bool` | [in] Even/odd fill vs. non-zero winding |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `even_odd` | `native_bool` | [in] Even/odd fill vs. non-zero winding |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _PDFIO_PUBLIC
@@ -943,7 +1011,7 @@ extern bool pdfioContentFillAndStroke ( pdfio_stream_t * st , bool even_odd ) _P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentFillAndStroke`](../document.lm2#L91289):**
+**Call shape [`pdfioContentFillAndStroke`](../document.lm2#L101729):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentFillAndStroke(input_st input_even_odd)
@@ -961,8 +1029,10 @@ Source: [pdfio-content.h:77](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `m` | `c.pdfio_matrix_t` | [in] Transform matrix |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `m` | `pdfio_matrix_t` | [in] Transform matrix |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
@@ -970,7 +1040,7 @@ extern bool pdfioContentMatrixConcat ( pdfio_stream_t * st , pdfio_matrix_t m ) 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentMatrixConcat`](../document.lm2#L91449):**
+**Call shape [`pdfioContentMatrixConcat`](../document.lm2#L101797):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixConcat(input_st input_m)
@@ -988,8 +1058,10 @@ Source: [pdfio-content.h:78](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `degrees` | `double` | [in] Rotation angle in degrees counter-clockwise |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _PDFIO_PUBLIC
@@ -997,7 +1069,7 @@ extern bool pdfioContentMatrixRotate ( pdfio_stream_t * st , double degrees ) _P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentMatrixRotate`](../document.lm2#L91479):**
+**Call shape [`pdfioContentMatrixRotate`](../document.lm2#L101347):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixRotate(input_st input_degrees)
@@ -1015,9 +1087,11 @@ Source: [pdfio-content.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `sx` | `double` | [in] X scale |
 | `sy` | `double` | [in] Y scale |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double sy ) _PDFIO_PUBLIC
@@ -1025,7 +1099,7 @@ extern bool pdfioContentMatrixScale ( pdfio_stream_t * st , double sx , double s
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentMatrixScale`](../document.lm2#L91605):**
+**Call shape [`pdfioContentMatrixScale`](../document.lm2#L101473):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixScale(input_st input_sx input_sy)
@@ -1043,9 +1117,11 @@ Source: [pdfio-content.h:80](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `tx` | `double` | [in] X offset |
 | `ty` | `double` | [in] Y offset |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -1053,7 +1129,7 @@ extern bool pdfioContentMatrixTranslate ( pdfio_stream_t * st , double tx , doub
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentMatrixTranslate`](../document.lm2#L91618):**
+**Call shape [`pdfioContentMatrixTranslate`](../document.lm2#L101486):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentMatrixTranslate(input_st input_tx input_ty)
@@ -1071,7 +1147,9 @@ Source: [pdfio-content.h:81](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1079,7 +1157,7 @@ extern bool pdfioContentPathClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathClose`](../document.lm2#L92219):**
+**Call shape [`pdfioContentPathClose`](../document.lm2#L102365):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathClose(input_st)
@@ -1097,7 +1175,7 @@ Source: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x1` | `double` | [in] X position 1 |
 | `y1` | `double` | [in] Y position 1 |
 | `x2` | `double` | [in] X position 2 |
@@ -1105,13 +1183,15 @@ Source: [pdfio-content.h:82](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 | `x3` | `double` | [in] X position 3 |
 | `y3` | `double` | [in] Y position 3 |
 
+**LMX result type:** `native_bool`.
+
 ```c
 extern bool pdfioContentPathCurve ( pdfio_stream_t * st , double x1 , double y1 , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
 ```
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathCurve`](../document.lm2#L91825):**
+**Call shape [`pdfioContentPathCurve`](../document.lm2#L101675):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve(input_st input_x1 input_y1 input_x2 input_y2 input_x3 input_y3)
@@ -1129,11 +1209,13 @@ Source: [pdfio-content.h:83](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x1` | `double` | [in] X position 1 |
 | `y1` | `double` | [in] Y position 1 |
 | `x3` | `double` | [in] X position 3 |
 | `y3` | `double` | [in] Y position 3 |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y1 , double x3 , double y3 ) _PDFIO_PUBLIC
@@ -1141,7 +1223,7 @@ extern bool pdfioContentPathCurve13 ( pdfio_stream_t * st , double x1 , double y
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathCurve13`](../document.lm2#L91769):**
+**Call shape [`pdfioContentPathCurve13`](../document.lm2#L101619):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve13(input_st input_x1 input_y1 input_x3 input_y3)
@@ -1159,11 +1241,13 @@ Source: [pdfio-content.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x2` | `double` | [in] X position 2 |
 | `y2` | `double` | [in] Y position 2 |
 | `x3` | `double` | [in] X position 3 |
 | `y3` | `double` | [in] Y position 3 |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y2 , double x3 , double y3 ) _PDFIO_PUBLIC
@@ -1171,7 +1255,7 @@ extern bool pdfioContentPathCurve23 ( pdfio_stream_t * st , double x2 , double y
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathCurve23`](../document.lm2#L91786):**
+**Call shape [`pdfioContentPathCurve23`](../document.lm2#L101636):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathCurve23(input_st input_x2 input_y2 input_x3 input_y3)
@@ -1189,7 +1273,9 @@ Source: [pdfio-content.h:85](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1197,7 +1283,7 @@ extern bool pdfioContentPathEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathEnd`](../document.lm2#L92224):**
+**Call shape [`pdfioContentPathEnd`](../document.lm2#L102370):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathEnd(input_st)
@@ -1217,9 +1303,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x` | `double` | [in] X position |
 | `y` | `double` | [in] Y position |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
@@ -1227,7 +1315,7 @@ extern bool pdfioContentPathLineTo ( pdfio_stream_t * st , double x , double y )
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathLineTo`](../document.lm2#L91645):**
+**Call shape [`pdfioContentPathLineTo`](../document.lm2#L101513):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathLineTo(input_st input_x input_y)
@@ -1245,9 +1333,11 @@ Source: [pdfio-content.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x` | `double` | [in] X position |
 | `y` | `double` | [in] Y position |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y ) _PDFIO_PUBLIC
@@ -1255,7 +1345,7 @@ extern bool pdfioContentPathMoveTo ( pdfio_stream_t * st , double x , double y )
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathMoveTo`](../document.lm2#L91652):**
+**Call shape [`pdfioContentPathMoveTo`](../document.lm2#L101520):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathMoveTo(input_st input_x input_y)
@@ -1273,11 +1363,13 @@ Source: [pdfio-content.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `x` | `double` | [in] X offset |
 | `y` | `double` | [in] Y offset |
 | `width` | `double` | [in] Width |
 | `height` | `double` | [in] Height |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , double width , double height ) _PDFIO_PUBLIC
@@ -1285,7 +1377,7 @@ extern bool pdfioContentPathRect ( pdfio_stream_t * st , double x , double y , d
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentPathRect`](../document.lm2#L91803):**
+**Call shape [`pdfioContentPathRect`](../document.lm2#L101653):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentPathRect(input_st input_x input_y input_width input_height)
@@ -1303,7 +1395,9 @@ Source: [pdfio-content.h:89](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1311,7 +1405,7 @@ extern bool pdfioContentRestore ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentRestore`](../document.lm2#L92229):**
+**Call shape [`pdfioContentRestore`](../document.lm2#L102375):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentRestore(input_st)
@@ -1329,7 +1423,9 @@ Source: [pdfio-content.h:90](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -1337,7 +1433,7 @@ extern bool pdfioContentSave ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSave`](../document.lm2#L92234):**
+**Call shape [`pdfioContentSave`](../document.lm2#L102380):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSave(input_st)
@@ -1357,10 +1453,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `phase` | `double` | [in] Phase (offset within pattern) |
 | `on` | `double` | [in] On length |
 | `off` | `double` | [in] Off length |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , double on , double off ) _PDFIO_PUBLIC
@@ -1368,7 +1466,7 @@ extern bool pdfioContentSetDashPattern ( pdfio_stream_t * st , double phase , do
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetDashPattern`](../document.lm2#L91686):**
+**Call shape [`pdfioContentSetDashPattern`](../document.lm2#L101536):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetDashPattern(input_st input_phase input_on input_off)
@@ -1386,11 +1484,13 @@ Source: [pdfio-content.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `c` | `double` | [in] Cyan value (0.0 to 1.0) |
 | `m` | `double` | [in] Magenta value (0.0 to 1.0) |
 | `y` | `double` | [in] Yellow value (0.0 to 1.0) |
 | `k` | `double` | [in] Black value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
@@ -1398,7 +1498,7 @@ extern bool pdfioContentSetFillColorDeviceCMYK ( pdfio_stream_t * st , double c 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorDeviceCMYK`](../document.lm2#L91743):**
+**Call shape [`pdfioContentSetFillColorDeviceCMYK`](../document.lm2#L101593):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -1416,8 +1516,10 @@ Source: [pdfio-content.h:93](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `g` | `double` | [in] Gray value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1425,7 +1527,7 @@ extern bool pdfioContentSetFillColorDeviceGray ( pdfio_stream_t * st , double g 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorDeviceGray`](../document.lm2#L91501):**
+**Call shape [`pdfioContentSetFillColorDeviceGray`](../document.lm2#L101369):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceGray(input_st input_g)
@@ -1443,10 +1545,12 @@ Source: [pdfio-content.h:94](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `r` | `double` | [in] Red value (0.0 to 1.0) |
 | `g` | `double` | [in] Green value (0.0 to 1.0) |
 | `b` | `double` | [in] Blue value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1454,7 +1558,7 @@ extern bool pdfioContentSetFillColorDeviceRGB ( pdfio_stream_t * st , double r ,
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorDeviceRGB`](../document.lm2#L91701):**
+**Call shape [`pdfioContentSetFillColorDeviceRGB`](../document.lm2#L101551):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorDeviceRGB(input_st input_r input_g input_b)
@@ -1472,8 +1576,10 @@ Source: [pdfio-content.h:95](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `g` | `double` | [in] Gray value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1481,7 +1587,7 @@ extern bool pdfioContentSetFillColorGray ( pdfio_stream_t * st , double g ) _PDF
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorGray`](../document.lm2#L91507):**
+**Call shape [`pdfioContentSetFillColorGray`](../document.lm2#L101375):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorGray(input_st input_g)
@@ -1499,10 +1605,12 @@ Source: [pdfio-content.h:96](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `r` | `double` | [in] Red value (0.0 to 1.0) |
 | `g` | `double` | [in] Green value (0.0 to 1.0) |
 | `b` | `double` | [in] Blue value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1510,7 +1618,7 @@ extern bool pdfioContentSetFillColorRGB ( pdfio_stream_t * st , double r , doubl
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorRGB`](../document.lm2#L91709):**
+**Call shape [`pdfioContentSetFillColorRGB`](../document.lm2#L101559):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorRGB(input_st input_r input_g input_b)
@@ -1528,8 +1636,10 @@ Source: [pdfio-content.h:97](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Color space name |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `name` | `const_char_ptr` | [in] Color space name |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
@@ -1537,7 +1647,7 @@ extern bool pdfioContentSetFillColorSpace ( pdfio_stream_t * st , const char * n
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFillColorSpace`](../document.lm2#L91368):**
+**Call shape [`pdfioContentSetFillColorSpace`](../document.lm2#L101255):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFillColorSpace(input_st input_name)
@@ -1555,8 +1665,10 @@ Source: [pdfio-content.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `f` | `double` | [in] Flatness value (0.0 to 100.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PUBLIC
@@ -1564,7 +1676,7 @@ extern bool pdfioContentSetFlatness ( pdfio_stream_t * st , double f ) _PDFIO_PU
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetFlatness`](../document.lm2#L91490):**
+**Call shape [`pdfioContentSetFlatness`](../document.lm2#L101358):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetFlatness(input_st input_f)
@@ -1582,8 +1694,10 @@ Source: [pdfio-content.h:99](https://github.com/michaelrsweet/pdfio/blob/fb05e16
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `lc` | `c.pdfio_linecap_t` | [in] Line cap value |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `lc` | `pdfio_linecap_t` | [in] Line cap value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) _PDFIO_PUBLIC
@@ -1591,7 +1705,7 @@ extern bool pdfioContentSetLineCap ( pdfio_stream_t * st , pdfio_linecap_t lc ) 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetLineCap`](../document.lm2#L91425):**
+**Call shape [`pdfioContentSetLineCap`](../document.lm2#L101773):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineCap(input_st input_lc)
@@ -1609,8 +1723,10 @@ Source: [pdfio-content.h:100](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `lj` | `c.pdfio_linejoin_t` | [in] Line join value |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `lj` | `pdfio_linejoin_t` | [in] Line join value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj ) _PDFIO_PUBLIC
@@ -1618,7 +1734,7 @@ extern bool pdfioContentSetLineJoin ( pdfio_stream_t * st , pdfio_linejoin_t lj 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetLineJoin`](../document.lm2#L91437):**
+**Call shape [`pdfioContentSetLineJoin`](../document.lm2#L101785):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineJoin(input_st input_lj)
@@ -1636,8 +1752,10 @@ Source: [pdfio-content.h:101](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `width` | `double` | [in] Line width value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDFIO_PUBLIC
@@ -1645,7 +1763,7 @@ extern bool pdfioContentSetLineWidth ( pdfio_stream_t * st , double width ) _PDF
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetLineWidth`](../document.lm2#L91591):**
+**Call shape [`pdfioContentSetLineWidth`](../document.lm2#L101459):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetLineWidth(input_st input_width)
@@ -1663,8 +1781,10 @@ Source: [pdfio-content.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `limit` | `double` | [in] Miter limit value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PDFIO_PUBLIC
@@ -1672,7 +1792,7 @@ extern bool pdfioContentSetMiterLimit ( pdfio_stream_t * st , double limit ) _PD
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetMiterLimit`](../document.lm2#L91541):**
+**Call shape [`pdfioContentSetMiterLimit`](../document.lm2#L101409):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetMiterLimit(input_st input_limit)
@@ -1690,11 +1810,13 @@ Source: [pdfio-content.h:103](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `c` | `double` | [in] Cyan value (0.0 to 1.0) |
 | `m` | `double` | [in] Magenta value (0.0 to 1.0) |
 | `y` | `double` | [in] Yellow value (0.0 to 1.0) |
 | `k` | `double` | [in] Black value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double c , double m , double y , double k ) _PDFIO_PUBLIC
@@ -1702,7 +1824,7 @@ extern bool pdfioContentSetStrokeColorDeviceCMYK ( pdfio_stream_t * st , double 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorDeviceCMYK`](../document.lm2#L91752):**
+**Call shape [`pdfioContentSetStrokeColorDeviceCMYK`](../document.lm2#L101602):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceCMYK(input_st input_c input_m input_y input_k)
@@ -1720,8 +1842,10 @@ Source: [pdfio-content.h:104](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `g` | `double` | [in] Gray value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1729,7 +1853,7 @@ extern bool pdfioContentSetStrokeColorDeviceGray ( pdfio_stream_t * st , double 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorDeviceGray`](../document.lm2#L91513):**
+**Call shape [`pdfioContentSetStrokeColorDeviceGray`](../document.lm2#L101381):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceGray(input_st input_g)
@@ -1747,10 +1871,12 @@ Source: [pdfio-content.h:105](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `r` | `double` | [in] Red value (0.0 to 1.0) |
 | `g` | `double` | [in] Green value (0.0 to 1.0) |
 | `b` | `double` | [in] Blue value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1758,7 +1884,7 @@ extern bool pdfioContentSetStrokeColorDeviceRGB ( pdfio_stream_t * st , double r
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorDeviceRGB`](../document.lm2#L91717):**
+**Call shape [`pdfioContentSetStrokeColorDeviceRGB`](../document.lm2#L101567):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorDeviceRGB(input_st input_r input_g input_b)
@@ -1776,8 +1902,10 @@ Source: [pdfio-content.h:106](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `g` | `double` | [in] Gray value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _PDFIO_PUBLIC
@@ -1785,7 +1913,7 @@ extern bool pdfioContentSetStrokeColorGray ( pdfio_stream_t * st , double g ) _P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorGray`](../document.lm2#L91519):**
+**Call shape [`pdfioContentSetStrokeColorGray`](../document.lm2#L101387):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorGray(input_st input_g)
@@ -1803,10 +1931,12 @@ Source: [pdfio-content.h:107](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `r` | `double` | [in] Red value (0.0 to 1.0) |
 | `g` | `double` | [in] Green value (0.0 to 1.0) |
 | `b` | `double` | [in] Blue value (0.0 to 1.0) |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , double g , double b ) _PDFIO_PUBLIC
@@ -1814,7 +1944,7 @@ extern bool pdfioContentSetStrokeColorRGB ( pdfio_stream_t * st , double r , dou
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorRGB`](../document.lm2#L91725):**
+**Call shape [`pdfioContentSetStrokeColorRGB`](../document.lm2#L101575):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorRGB(input_st input_r input_g input_b)
@@ -1832,8 +1962,10 @@ Source: [pdfio-content.h:108](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Color space name |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `name` | `const_char_ptr` | [in] Color space name |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char * name ) _PDFIO_PUBLIC
@@ -1841,7 +1973,7 @@ extern bool pdfioContentSetStrokeColorSpace ( pdfio_stream_t * st , const char *
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetStrokeColorSpace`](../document.lm2#L91374):**
+**Call shape [`pdfioContentSetStrokeColorSpace`](../document.lm2#L101261):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetStrokeColorSpace(input_st input_name)
@@ -1859,8 +1991,10 @@ Source: [pdfio-content.h:109](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `spacing` | `double` | [in] Character spacing |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
@@ -1868,7 +2002,7 @@ extern bool pdfioContentSetTextCharacterSpacing ( pdfio_stream_t * st , double s
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextCharacterSpacing`](../document.lm2#L91574):**
+**Call shape [`pdfioContentSetTextCharacterSpacing`](../document.lm2#L101442):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextCharacterSpacing(input_st input_spacing)
@@ -1886,9 +2020,11 @@ Source: [pdfio-content.h:110](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Font name |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `name` | `const_char_ptr` | [in] Font name |
 | `size` | `double` | [in] Font size |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , double size ) _PDFIO_PUBLIC
@@ -1896,7 +2032,7 @@ extern bool pdfioContentSetTextFont ( pdfio_stream_t * st , const char * name , 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextFont`](../document.lm2#L91399):**
+**Call shape [`pdfioContentSetTextFont`](../document.lm2#L101286):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextFont(input_st input_name input_size)
@@ -1914,8 +2050,10 @@ Source: [pdfio-content.h:111](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `leading` | `double` | [in] Leading (line height) value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) _PDFIO_PUBLIC
@@ -1923,7 +2061,7 @@ extern bool pdfioContentSetTextLeading ( pdfio_stream_t * st , double leading ) 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextLeading`](../document.lm2#L91530):**
+**Call shape [`pdfioContentSetTextLeading`](../document.lm2#L101398):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextLeading(input_st input_leading)
@@ -1941,8 +2079,10 @@ Source: [pdfio-content.h:112](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `m` | `c.pdfio_matrix_t` | [in] Transform matrix |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `m` | `pdfio_matrix_t` | [in] Transform matrix |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m ) _PDFIO_PUBLIC
@@ -1950,7 +2090,7 @@ extern bool pdfioContentSetTextMatrix ( pdfio_stream_t * st , pdfio_matrix_t m )
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextMatrix`](../document.lm2#L91455):**
+**Call shape [`pdfioContentSetTextMatrix`](../document.lm2#L101803):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextMatrix(input_st input_m)
@@ -1968,8 +2108,10 @@ Source: [pdfio-content.h:113](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `mode` | `c.pdfio_textrendering_t` | [in] Text rendering mode |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `mode` | `pdfio_textrendering_t` | [in] Text rendering mode |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textrendering_t mode ) _PDFIO_PUBLIC
@@ -1977,7 +2119,7 @@ extern bool pdfioContentSetTextRenderingMode ( pdfio_stream_t * st , pdfio_textr
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextRenderingMode`](../document.lm2#L91467):**
+**Call shape [`pdfioContentSetTextRenderingMode`](../document.lm2#L101815):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextRenderingMode(input_st input_mode)
@@ -1995,8 +2137,10 @@ Source: [pdfio-content.h:114](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `rise` | `double` | [in] Y offset |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO_PUBLIC
@@ -2004,7 +2148,7 @@ extern bool pdfioContentSetTextRise ( pdfio_stream_t * st , double rise ) _PDFIO
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextRise`](../document.lm2#L91563):**
+**Call shape [`pdfioContentSetTextRise`](../document.lm2#L101431):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextRise(input_st input_rise)
@@ -2022,8 +2166,10 @@ Source: [pdfio-content.h:115](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `spacing` | `double` | [in] Spacing between words |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacing ) _PDFIO_PUBLIC
@@ -2031,7 +2177,7 @@ extern bool pdfioContentSetTextWordSpacing ( pdfio_stream_t * st , double spacin
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextWordSpacing`](../document.lm2#L91580):**
+**Call shape [`pdfioContentSetTextWordSpacing`](../document.lm2#L101448):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextWordSpacing(input_st input_spacing)
@@ -2049,8 +2195,10 @@ Source: [pdfio-content.h:116](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `percent` | `double` | [in] Horizontal scaling in percent |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent ) _PDFIO_PUBLIC
@@ -2058,7 +2206,7 @@ extern bool pdfioContentSetTextXScaling ( pdfio_stream_t * st , double percent )
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentSetTextXScaling`](../document.lm2#L91552):**
+**Call shape [`pdfioContentSetTextXScaling`](../document.lm2#L101420):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentSetTextXScaling(input_st input_percent)
@@ -2076,7 +2224,9 @@ Source: [pdfio-content.h:117](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2084,7 +2234,7 @@ extern bool pdfioContentStroke ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentStroke`](../document.lm2#L92239):**
+**Call shape [`pdfioContentStroke`](../document.lm2#L102385):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentStroke(input_st)
@@ -2104,7 +2254,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2112,7 +2264,7 @@ extern bool pdfioContentTextBegin ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextBegin`](../document.lm2#L92244):**
+**Call shape [`pdfioContentTextBegin`](../document.lm2#L102390):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextBegin(input_st)
@@ -2130,7 +2282,9 @@ Source: [pdfio-content.h:119](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2138,7 +2292,7 @@ extern bool pdfioContentTextEnd ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextEnd`](../document.lm2#L92249):**
+**Call shape [`pdfioContentTextEnd`](../document.lm2#L102395):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextEnd(input_st)
@@ -2158,9 +2312,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.pdfio_obj_t` | [in] Font object created by @link pdfioFileCreateFontObjFromFile@ |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] UTF-8 string |
+| `font` | `@pdfio_obj_t` | [in] Font object created by @link pdfioFileCreateFontObjFromFile@ |
+| `s` | `const_char_ptr` | [in] UTF-8 string |
 | `size` | `double` | [in] Font size/height |
+
+**LMX result type:** `double`.
 
 ```c
 extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , double size ) _PDFIO_PUBLIC
@@ -2168,7 +2324,7 @@ extern double pdfioContentTextMeasure ( pdfio_obj_t * font , const char * s , do
 
 **Native result:** `double`.
 
-**Call shape [`pdfioContentTextMeasure`](../document.lm2#L91239):**
+**Call shape [`pdfioContentTextMeasure`](../document.lm2#L101205):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMeasure(input_font input_s input_size)
@@ -2186,9 +2342,11 @@ Source: [pdfio-content.h:121](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `tx` | `double` | [in] X offset |
 | `ty` | `double` | [in] Y offset |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -2196,7 +2354,7 @@ extern bool pdfioContentTextMoveLine ( pdfio_stream_t * st , double tx , double 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextMoveLine`](../document.lm2#L91625):**
+**Call shape [`pdfioContentTextMoveLine`](../document.lm2#L101493):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMoveLine(input_st input_tx input_ty)
@@ -2214,9 +2372,11 @@ Source: [pdfio-content.h:122](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `tx` | `double` | [in] X offset |
 | `ty` | `double` | [in] Y offset |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty ) _PDFIO_PUBLIC
@@ -2224,7 +2384,7 @@ extern bool pdfioContentTextMoveTo ( pdfio_stream_t * st , double tx , double ty
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextMoveTo`](../document.lm2#L91632):**
+**Call shape [`pdfioContentTextMoveTo`](../document.lm2#L101500):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextMoveTo(input_st input_tx input_ty)
@@ -2242,7 +2402,9 @@ Source: [pdfio-content.h:123](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2250,7 +2412,7 @@ extern bool pdfioContentTextNewLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextNewLine`](../document.lm2#L92254):**
+**Call shape [`pdfioContentTextNewLine`](../document.lm2#L102400):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNewLine(input_st)
@@ -2268,11 +2430,13 @@ Source: [pdfio-content.h:124](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `ws` | `double` | [in] Word spacing or `0.0` for none |
 | `cs` | `double` | [in] Character spacing or `0.0` for none |
-| `unicode` | `c.bool` | [in] Unicode text? |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String to show |
+| `unicode` | `native_bool` | [in] Unicode text? |
+| `s` | `const_char_ptr` | [in] String to show |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * s ) _PDFIO_PUBLIC
@@ -2280,7 +2444,7 @@ extern bool pdfioContentTextNewLineShow ( pdfio_stream_t * st , double ws , doub
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextNewLineShow`](../document.lm2#L91670):**
+**Call shape [`pdfioContentTextNewLineShow`](../document.lm2#L101693):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNewLineShow(input_st input_ws input_cs input_unicode input_s)
@@ -2298,14 +2462,16 @@ Source: [pdfio-content.h:125](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `ws` | `double` | [in] Word spacing or `0.0` for none |
 | `cs` | `double` | [in] Character spacing or `0.0` for none |
-| `unicode` | `c.bool` | [in] Unicode text? |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] `printf`-style format string |
+| `unicode` | `native_bool` | [in] Unicode text? |
+| `format` | `const_char_ptr` | [in] `printf`-style format string |
 | `varargs` | `[]lmx` | [in] Additional arguments as needed |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNewLineShowf ( pdfio_stream_t * st , double ws , double cs , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
@@ -2325,7 +2491,9 @@ Source: [pdfio-content.h:126](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -2333,7 +2501,7 @@ extern bool pdfioContentTextNextLine ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextNextLine`](../document.lm2#L92259):**
+**Call shape [`pdfioContentTextNextLine`](../document.lm2#L102405):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextNextLine(input_st)
@@ -2351,9 +2519,11 @@ Source: [pdfio-content.h:127](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `unicode` | `c.bool` | [in] Unicode text? |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String to show |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `unicode` | `native_bool` | [in] Unicode text? |
+| `s` | `const_char_ptr` | [in] String to show |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const char * s ) _PDFIO_PUBLIC
@@ -2361,7 +2531,7 @@ extern bool pdfioContentTextShow ( pdfio_stream_t * st , bool unicode , const ch
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextShow`](../document.lm2#L91303):**
+**Call shape [`pdfioContentTextShow`](../document.lm2#L101743):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextShow(input_st input_unicode input_s)
@@ -2379,11 +2549,13 @@ Source: [pdfio-content.h:128](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `unicode` | `c.bool` | [in] Unicode text? |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `unicode` | `native_bool` | [in] Unicode text? |
 | `num_fragments` | `size_t` | [in] Number of text fragments |
-| `offsets` | `c.lmx_pdf_extra_pdfio_readonly_double_cefd6b01b1` | [in] Text offsets before fragments |
-| `fragments` | `c.lmx_pdf_extra_pdfio_readonly_char_const_b8a26da8ca` | [in] Text fragments |
+| `offsets` | `const_double_ptr` | [in] Text offsets before fragments |
+| `fragments` | `const_char_ptr_const_ptr` | [in] Text fragments |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode , size_t num_fragments , const double * offsets , const char * const * fragments ) _PDFIO_PUBLIC
@@ -2391,7 +2563,7 @@ extern bool pdfioContentTextShowJustified ( pdfio_stream_t * st , bool unicode ,
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioContentTextShowJustified`](../document.lm2#L91321):**
+**Call shape [`pdfioContentTextShowJustified`](../document.lm2#L101761):**
 
 ```lm2
 document\pdf\pdfio\pdfioContentTextShowJustified(input_st input_unicode input_num_fragments input_offsets input_fragments)
@@ -2409,12 +2581,14 @@ Source: [pdfio-content.h:130](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `unicode` | `c.bool` | [in] Unicode text? |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] `printf`-style format string |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `unicode` | `native_bool` | [in] Unicode text? |
+| `format` | `const_char_ptr` | [in] `printf`-style format string |
 | `varargs` | `[]lmx` | [in] Additional arguments as needed |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioContentTextShowf ( pdfio_stream_t * st , bool unicode , const char * format , ... ) _PDFIO_PUBLIC
@@ -2434,8 +2608,10 @@ Source: [pdfio-content.h:129](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2443,7 +2619,7 @@ extern bool pdfioDictClear ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictClear`](../document.lm2#L90452):**
+**Call shape [`pdfioDictClear`](../document.lm2#L100458):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictClear(input_dict input_key)
@@ -2461,8 +2637,10 @@ Source: [pdfio.h:156](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `dict` | `@c.pdfio_dict_t` | [in] Original dictionary |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `dict` | `@pdfio_dict_t` | [in] Original dictionary |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -2470,7 +2648,7 @@ extern pdfio_dict_t * pdfioDictCopy ( pdfio_file_t * pdf , pdfio_dict_t * dict )
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioDictCopy`](../document.lm2#L91038):**
+**Call shape [`pdfioDictCopy`](../document.lm2#L100999):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictCopy(input_pdf input_dict)
@@ -2488,7 +2666,9 @@ Source: [pdfio.h:157](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -2496,7 +2676,7 @@ extern pdfio_dict_t * pdfioDictCreate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioDictCreate`](../document.lm2#L92086):**
+**Call shape [`pdfioDictCreate`](../document.lm2#L102218):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictCreate(input_pdf)
@@ -2516,8 +2696,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2525,7 +2707,7 @@ extern pdfio_array_t * pdfioDictGetArray ( pdfio_dict_t * dict , const char * ke
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioDictGetArray`](../document.lm2#L90525):**
+**Call shape [`pdfioDictGetArray`](../document.lm2#L100492):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetArray(input_dict input_key)
@@ -2543,9 +2725,11 @@ Source: [pdfio.h:159](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
 | `length` | `@size_t` | [out] Length of value |
+
+**LMX result type:** `@uchar`.
 
 ```c
 extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * key , size_t * length ) _PDFIO_PUBLIC
@@ -2553,7 +2737,7 @@ extern unsigned char * pdfioDictGetBinary ( pdfio_dict_t * dict , const char * k
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`pdfioDictGetBinary`](../document.lm2#L90592):**
+**Call shape [`pdfioDictGetBinary`](../document.lm2#L100696):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetBinary(input_dict input_key input_length)
@@ -2571,8 +2755,10 @@ Source: [pdfio.h:160](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2580,7 +2766,7 @@ extern bool pdfioDictGetBoolean ( pdfio_dict_t * dict , const char * key ) _PDFI
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictGetBoolean`](../document.lm2#L90458):**
+**Call shape [`pdfioDictGetBoolean`](../document.lm2#L100464):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetBoolean(input_dict input_key)
@@ -2598,8 +2784,10 @@ Source: [pdfio.h:161](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `time_t`.
 
 ```c
 extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2607,7 +2795,7 @@ extern time_t pdfioDictGetDate ( pdfio_dict_t * dict , const char * key ) _PDFIO
 
 **Native result:** `time_t`.
 
-**Call shape [`pdfioDictGetDate`](../document.lm2#L90503):**
+**Call shape [`pdfioDictGetDate`](../document.lm2#L100514):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetDate(input_dict input_key)
@@ -2625,8 +2813,10 @@ Source: [pdfio.h:162](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2634,7 +2824,7 @@ extern pdfio_dict_t * pdfioDictGetDict ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioDictGetDict`](../document.lm2#L90441):**
+**Call shape [`pdfioDictGetDict`](../document.lm2#L100419):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetDict(input_dict input_key)
@@ -2652,8 +2842,10 @@ Source: [pdfio.h:163](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
 | `n` | `size_t` | [in] Pair index (`0`-based) |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PUBLIC
@@ -2661,7 +2853,7 @@ extern const char * pdfioDictGetKey ( pdfio_dict_t * dict , size_t n ) _PDFIO_PU
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioDictGetKey`](../document.lm2#L90757):**
+**Call shape [`pdfioDictGetKey`](../document.lm2#L100735):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetKey(input_dict input_n)
@@ -2679,8 +2871,10 @@ Source: [pdfio.h:164](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2688,7 +2882,7 @@ extern const char * pdfioDictGetName ( pdfio_dict_t * dict , const char * key ) 
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioDictGetName`](../document.lm2#L90475):**
+**Call shape [`pdfioDictGetName`](../document.lm2#L100430):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetName(input_dict input_key)
@@ -2706,7 +2900,9 @@ Source: [pdfio.h:165](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | — |
+| `dict` | `@pdfio_dict_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -2714,7 +2910,7 @@ extern size_t pdfioDictGetNumPairs ( pdfio_dict_t * dict ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioDictGetNumPairs`](../document.lm2#L91990):**
+**Call shape [`pdfioDictGetNumPairs`](../document.lm2#L102136):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetNumPairs(input_dict)
@@ -2734,8 +2930,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `double`.
 
 ```c
 extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2743,7 +2941,7 @@ extern double pdfioDictGetNumber ( pdfio_dict_t * dict , const char * key ) _PDF
 
 **Native result:** `double`.
 
-**Call shape [`pdfioDictGetNumber`](../document.lm2#L90514):**
+**Call shape [`pdfioDictGetNumber`](../document.lm2#L100447):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetNumber(input_dict input_key)
@@ -2761,8 +2959,10 @@ Source: [pdfio.h:167](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2770,7 +2970,7 @@ extern pdfio_obj_t * pdfioDictGetObj ( pdfio_dict_t * dict , const char * key ) 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioDictGetObj`](../document.lm2#L90536):**
+**Call shape [`pdfioDictGetObj`](../document.lm2#L100503):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetObj(input_dict input_key)
@@ -2788,9 +2988,11 @@ Source: [pdfio.h:168](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `rect` | `@c.pdfio_rect_t` | [in] Rectangle |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `rect` | `@pdfio_rect_t` | [in] Rectangle |
+
+**LMX result type:** `@pdfio_rect_t`.
 
 ```c
 extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * rect ) _PDFIO_PUBLIC
@@ -2798,7 +3000,7 @@ extern pdfio_rect_t * pdfioDictGetRect ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `pdfio_rect_t *`.
 
-**Call shape [`pdfioDictGetRect`](../document.lm2#L90719):**
+**Call shape [`pdfioDictGetRect`](../document.lm2#L100669):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetRect(input_dict input_key input_rect)
@@ -2816,8 +3018,10 @@ Source: [pdfio.h:169](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2825,7 +3029,7 @@ extern const char * pdfioDictGetString ( pdfio_dict_t * dict , const char * key 
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioDictGetString`](../document.lm2#L90481):**
+**Call shape [`pdfioDictGetString`](../document.lm2#L100436):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetString(input_dict input_key)
@@ -2843,8 +3047,10 @@ Source: [pdfio.h:170](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `pdfio_valtype_t`.
 
 ```c
 extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -2852,7 +3058,7 @@ extern pdfio_valtype_t pdfioDictGetType ( pdfio_dict_t * dict , const char * key
 
 **Native result:** `pdfio_valtype_t`.
 
-**Call shape [`pdfioDictGetType`](../document.lm2#L90492):**
+**Call shape [`pdfioDictGetType`](../document.lm2#L100481):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictGetType(input_dict input_key)
@@ -2870,8 +3076,8 @@ Source: [pdfio.h:171](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `cb` | `c.pdfio_dict_cb_t` | [in] Callback function |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `cb` | `pdfio_dict_cb_t` | [in] Callback function |
 | `cb_data` | `@` | [in] Callback data |
 
 ```c
@@ -2880,7 +3086,7 @@ extern void pdfioDictIterateKeys ( pdfio_dict_t * dict , pdfio_dict_cb_t cb , vo
 
 **Native result:** `void`.
 
-**Call shape [`pdfioDictIterateKeys`](../document.lm2#L90745):**
+**Call shape [`pdfioDictIterateKeys`](../document.lm2#L100723):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictIterateKeys(input_dict input_cb input_cb_data)
@@ -2898,9 +3104,11 @@ Source: [pdfio.h:172](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `@c.pdfio_array_t` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `@pdfio_array_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_array_t * value ) _PDFIO_PUBLIC
@@ -2908,7 +3116,7 @@ extern bool pdfioDictSetArray ( pdfio_dict_t * dict , const char * key , pdfio_a
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetArray`](../document.lm2#L90657):**
+**Call shape [`pdfioDictSetArray`](../document.lm2#L100593):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetArray(input_dict input_key input_value)
@@ -2926,10 +3134,12 @@ Source: [pdfio.h:173](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `const_uchar_ptr` | [in] Value |
 | `valuelen` | `size_t` | [in] Length of value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const unsigned char * value , size_t valuelen ) _PDFIO_PUBLIC
@@ -2937,7 +3147,7 @@ extern bool pdfioDictSetBinary ( pdfio_dict_t * dict , const char * key , const 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetBinary`](../document.lm2#L90643):**
+**Call shape [`pdfioDictSetBinary`](../document.lm2#L100551):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetBinary(input_dict input_key input_value input_valuelen)
@@ -2955,9 +3165,11 @@ Source: [pdfio.h:174](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `c.bool` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `native_bool` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool value ) _PDFIO_PUBLIC
@@ -2965,7 +3177,7 @@ extern bool pdfioDictSetBoolean ( pdfio_dict_t * dict , const char * key , bool 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetBoolean`](../document.lm2#L90550):**
+**Call shape [`pdfioDictSetBoolean`](../document.lm2#L100579):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetBoolean(input_dict input_key input_value)
@@ -2983,9 +3195,11 @@ Source: [pdfio.h:175](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `c.time_t` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `time_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t value ) _PDFIO_PUBLIC
@@ -2993,7 +3207,7 @@ extern bool pdfioDictSetDate ( pdfio_dict_t * dict , const char * key , time_t v
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetDate`](../document.lm2#L90564):**
+**Call shape [`pdfioDictSetDate`](../document.lm2#L100710):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetDate(input_dict input_key input_value)
@@ -3011,9 +3225,11 @@ Source: [pdfio.h:176](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `@c.pdfio_dict_t` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `@pdfio_dict_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_dict_t * value ) _PDFIO_PUBLIC
@@ -3021,7 +3237,7 @@ extern bool pdfioDictSetDict ( pdfio_dict_t * dict , const char * key , pdfio_di
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetDict`](../document.lm2#L90627):**
+**Call shape [`pdfioDictSetDict`](../document.lm2#L100621):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetDict(input_dict input_key input_value)
@@ -3039,9 +3255,11 @@ Source: [pdfio.h:177](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `const_char_ptr` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
@@ -3049,7 +3267,7 @@ extern bool pdfioDictSetName ( pdfio_dict_t * dict , const char * key , const ch
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetName`](../document.lm2#L90606):**
+**Call shape [`pdfioDictSetName`](../document.lm2#L100528):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetName(input_dict input_key input_value)
@@ -3067,8 +3285,10 @@ Source: [pdfio.h:178](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_PUBLIC
@@ -3076,7 +3296,7 @@ extern bool pdfioDictSetNull ( pdfio_dict_t * dict , const char * key ) _PDFIO_P
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetNull`](../document.lm2#L90464):**
+**Call shape [`pdfioDictSetNull`](../document.lm2#L100470):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetNull(input_dict input_key)
@@ -3094,9 +3314,11 @@ Source: [pdfio.h:179](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
 | `value` | `double` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double value ) _PDFIO_PUBLIC
@@ -3104,7 +3326,7 @@ extern bool pdfioDictSetNumber ( pdfio_dict_t * dict , const char * key , double
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetNumber`](../document.lm2#L90578):**
+**Call shape [`pdfioDictSetNumber`](../document.lm2#L100565):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetNumber(input_dict input_key input_value)
@@ -3122,9 +3344,11 @@ Source: [pdfio.h:180](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `@c.pdfio_obj_t` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `@pdfio_obj_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj_t * value ) _PDFIO_PUBLIC
@@ -3132,7 +3356,7 @@ extern bool pdfioDictSetObj ( pdfio_dict_t * dict , const char * key , pdfio_obj
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetObj`](../document.lm2#L90685):**
+**Call shape [`pdfioDictSetObj`](../document.lm2#L100635):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetObj(input_dict input_key input_value)
@@ -3150,9 +3374,11 @@ Source: [pdfio.h:181](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `@c.pdfio_rect_t` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `@pdfio_rect_t` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_rect_t * value ) _PDFIO_PUBLIC
@@ -3160,7 +3386,7 @@ extern bool pdfioDictSetRect ( pdfio_dict_t * dict , const char * key , pdfio_re
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetRect`](../document.lm2#L90732):**
+**Call shape [`pdfioDictSetRect`](../document.lm2#L100682):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetRect(input_dict input_key input_value)
@@ -3178,9 +3404,11 @@ Source: [pdfio.h:182](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `value` | `const_char_ptr` | [in] Value |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const char * value ) _PDFIO_PUBLIC
@@ -3188,7 +3416,7 @@ extern bool pdfioDictSetString ( pdfio_dict_t * dict , const char * key , const 
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioDictSetString`](../document.lm2#L90613):**
+**Call shape [`pdfioDictSetString`](../document.lm2#L100535):**
 
 ```lm2
 document\pdf\pdfio\pdfioDictSetString(input_dict input_key input_value)
@@ -3206,12 +3434,14 @@ Source: [pdfio.h:183](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Dictionary |
-| `key` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Key |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] `printf`-style format string |
+| `dict` | `@pdfio_dict_t` | [in] Dictionary |
+| `key` | `const_char_ptr` | [in] Key |
+| `format` | `const_char_ptr` | [in] `printf`-style format string |
 | `varargs` | `[]lmx` | [in] Additional arguments as needed |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const char * format , ... ) _PDFIO_PUBLIC
@@ -3231,13 +3461,13 @@ Source: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `subtype` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Intent subtype (standard) |
-| `condition` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Condition name or `NULL` for none |
-| `cond_id` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Identifier such as registration name or `NULL` for none |
-| `reg_name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Registry URL or `NULL` for none |
-| `info` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Description or `NULL` for none |
-| `profile` | `@c.pdfio_obj_t` | [in] ICC profile object or `NULL` for none |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `subtype` | `const_char_ptr` | [in] Intent subtype (standard) |
+| `condition` | `const_char_ptr` | [in] Condition name or `NULL` for none |
+| `cond_id` | `const_char_ptr` | [in] Identifier such as registration name or `NULL` for none |
+| `reg_name` | `const_char_ptr` | [in] Registry URL or `NULL` for none |
+| `info` | `const_char_ptr` | [in] Description or `NULL` for none |
+| `profile` | `@pdfio_obj_t` | [in] ICC profile object or `NULL` for none |
 
 ```c
 extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC
@@ -3247,7 +3477,7 @@ Resource helpers...
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileAddOutputIntent`](../document.lm2#L90900):**
+**Call shape [`pdfioFileAddOutputIntent`](../document.lm2#L100837):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileAddOutputIntent(input_pdf input_subtype input_condition input_cond_id input_reg_name input_info input_profile)
@@ -3265,7 +3495,9 @@ Source: [pdfio-content.h:132](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3273,7 +3505,7 @@ extern bool pdfioFileClose ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioFileClose`](../document.lm2#L92000):**
+**Call shape [`pdfioFileClose`](../document.lm2#L102195):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileClose(input_pdf)
@@ -3293,12 +3525,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] PDF version number or `NULL` for default (2.0) |
-| `media_box` | `@c.pdfio_rect_t` | [in] Default MediaBox for pages |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox for pages |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
+| `filename` | `const_char_ptr` | [in] Filename |
+| `version` | `const_char_ptr` | [in] PDF version number or `NULL` for default (2.0) |
+| `media_box` | `@pdfio_rect_t` | [in] Default MediaBox for pages |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox for pages |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
 | `error_data` | `@` | [in] Error callback data, if any |
+
+**LMX result type:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3306,7 +3540,7 @@ extern pdfio_file_t * pdfioFileCreate ( const char * filename , const char * ver
 
 **Native result:** `pdfio_file_t *`.
 
-**Call shape [`pdfioFileCreate`](../document.lm2#L90147):**
+**Call shape [`pdfioFileCreate`](../document.lm2#L100103):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreate(input_filename input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3324,8 +3558,10 @@ Source: [pdfio.h:187](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `array` | `@c.pdfio_array_t` | [in] Object array |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `array` | `@pdfio_array_t` | [in] Object array |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_t * array ) _PDFIO_PUBLIC
@@ -3333,7 +3569,7 @@ extern pdfio_obj_t * pdfioFileCreateArrayObj ( pdfio_file_t * pdf , pdfio_array_
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateArrayObj`](../document.lm2#L91026):**
+**Call shape [`pdfioFileCreateArrayObj`](../document.lm2#L100987):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateArrayObj(input_pdf input_array)
@@ -3351,8 +3587,10 @@ Source: [pdfio.h:188](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Font name |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `name` | `const_char_ptr` | [in] Font name |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
@@ -3360,7 +3598,7 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromBase ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateFontObjFromBase`](../document.lm2#L90769):**
+**Call shape [`pdfioFileCreateFontObjFromBase`](../document.lm2#L100747):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromBase(input_pdf input_name)
@@ -3378,10 +3616,12 @@ Source: [pdfio-content.h:134](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Font data in memory |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `data` | `const_void_ptr` | [in] Font data in memory |
 | `datasize` | `size_t` | [in] Size of font in memory |
-| `unicode` | `c.bool` | [in] Force Unicode |
+| `unicode` | `native_bool` | [in] Force Unicode |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const void * data , size_t datasize , bool unicode ) _PDFIO_PUBLIC
@@ -3389,7 +3629,7 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromData ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateFontObjFromData`](../document.lm2#L90956):**
+**Call shape [`pdfioFileCreateFontObjFromData`](../document.lm2#L100934):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromData(input_pdf input_data input_datasize input_unicode)
@@ -3407,9 +3647,11 @@ Source: [pdfio-content.h:135](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
-| `unicode` | `c.bool` | [in] Force Unicode |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `filename` | `const_char_ptr` | [in] Filename |
+| `unicode` | `native_bool` | [in] Force Unicode |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const char * filename , bool unicode ) _PDFIO_PUBLIC
@@ -3417,7 +3659,7 @@ extern pdfio_obj_t * pdfioFileCreateFontObjFromFile ( pdfio_file_t * pdf , const
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateFontObjFromFile`](../document.lm2#L90864):**
+**Call shape [`pdfioFileCreateFontObjFromFile`](../document.lm2#L100864):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateFontObjFromFile(input_pdf input_filename input_unicode)
@@ -3435,10 +3677,12 @@ Source: [pdfio-content.h:136](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] ICC profile buffer |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `data` | `const_uchar_ptr` | [in] ICC profile buffer |
 | `datalen` | `size_t` | [in] Length of ICC profile |
 | `num_colors` | `size_t` | [in] Number of color components (1, 3, or 4) |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t datalen , size_t num_colors ) _PDFIO_PUBLIC
@@ -3446,7 +3690,7 @@ extern pdfio_obj_t * pdfioFileCreateICCObjFromData ( pdfio_file_t * pdf , const 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateICCObjFromData`](../document.lm2#L90940):**
+**Call shape [`pdfioFileCreateICCObjFromData`](../document.lm2#L100894):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateICCObjFromData(input_pdf input_data input_datalen input_num_colors)
@@ -3464,9 +3708,11 @@ Source: [pdfio-content.h:137](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `filename` | `const_char_ptr` | [in] Filename |
 | `num_colors` | `size_t` | [in] Number of color components (1, 3, or 4) |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const char * filename , size_t num_colors ) _PDFIO_PUBLIC
@@ -3474,7 +3720,7 @@ extern pdfio_obj_t * pdfioFileCreateICCObjFromFile ( pdfio_file_t * pdf , const 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateICCObjFromFile`](../document.lm2#L90878):**
+**Call shape [`pdfioFileCreateICCObjFromFile`](../document.lm2#L100878):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateICCObjFromFile(input_pdf input_filename input_num_colors)
@@ -3492,14 +3738,16 @@ Source: [pdfio-content.h:138](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_unsigned_char_51a98d5b9e` | [in] Pointer to image data |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `data` | `const_uchar_ptr` | [in] Pointer to image data |
 | `width` | `size_t` | [in] Width of image |
 | `height` | `size_t` | [in] Height of image |
 | `num_colors` | `size_t` | [in] Number of colors |
-| `color_data` | `@c.pdfio_array_t` | [in] Colorspace data or `NULL` for default |
-| `alpha` | `c.bool` | [in] `true` if data contains an alpha channel |
-| `interpolate` | `c.bool` | [in] Interpolate image data? |
+| `color_data` | `@pdfio_array_t` | [in] Colorspace data or `NULL` for default |
+| `alpha` | `native_bool` | [in] `true` if data contains an alpha channel |
+| `interpolate` | `native_bool` | [in] Interpolate image data? |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , const unsigned char * data , size_t width , size_t height , size_t num_colors , pdfio_array_t * color_data , bool alpha , bool interpolate ) _PDFIO_PUBLIC
@@ -3507,7 +3755,7 @@ extern pdfio_obj_t * pdfioFileCreateImageObjFromData ( pdfio_file_t * pdf , cons
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateImageObjFromData`](../document.lm2#L90924):**
+**Call shape [`pdfioFileCreateImageObjFromData`](../document.lm2#L100918):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateImageObjFromData(input_pdf input_data input_width input_height input_num_colors input_color_data input_alpha input_interpolate)
@@ -3525,9 +3773,11 @@ Source: [pdfio-content.h:139](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
-| `interpolate` | `c.bool` | [in] Interpolate image data? |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `filename` | `const_char_ptr` | [in] Filename |
+| `interpolate` | `native_bool` | [in] Interpolate image data? |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , const char * filename , bool interpolate ) _PDFIO_PUBLIC
@@ -3535,7 +3785,7 @@ extern pdfio_obj_t * pdfioFileCreateImageObjFromFile ( pdfio_file_t * pdf , cons
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateImageObjFromFile`](../document.lm2#L90851):**
+**Call shape [`pdfioFileCreateImageObjFromFile`](../document.lm2#L100851):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateImageObjFromFile(input_pdf input_filename input_interpolate)
@@ -3553,8 +3803,10 @@ Source: [pdfio-content.h:140](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Name value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `name` | `const_char_ptr` | [in] Name value |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * name ) _PDFIO_PUBLIC
@@ -3562,7 +3814,7 @@ extern pdfio_obj_t * pdfioFileCreateNameObj ( pdfio_file_t * pdf , const char * 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateNameObj`](../document.lm2#L90775):**
+**Call shape [`pdfioFileCreateNameObj`](../document.lm2#L100753):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateNameObj(input_pdf input_name)
@@ -3580,8 +3832,10 @@ Source: [pdfio.h:189](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `number` | `double` | [in] Number value |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double number ) _PDFIO_PUBLIC
@@ -3589,7 +3843,7 @@ extern pdfio_obj_t * pdfioFileCreateNumberObj ( pdfio_file_t * pdf , double numb
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateNumberObj`](../document.lm2#L91003):**
+**Call shape [`pdfioFileCreateNumberObj`](../document.lm2#L100946):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateNumberObj(input_pdf input_number)
@@ -3607,8 +3861,10 @@ Source: [pdfio.h:190](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `dict` | `@c.pdfio_dict_t` | [in] Object dictionary |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `dict` | `@pdfio_dict_t` | [in] Object dictionary |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -3616,7 +3872,7 @@ extern pdfio_obj_t * pdfioFileCreateObj ( pdfio_file_t * pdf , pdfio_dict_t * di
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateObj`](../document.lm2#L91049):**
+**Call shape [`pdfioFileCreateObj`](../document.lm2#L101010):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateObj(input_pdf input_dict)
@@ -3634,13 +3890,15 @@ Source: [pdfio.h:191](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `output_cb` | `c.pdfio_output_cb_t` | [in] Output callback function |
+| `output_cb` | `pdfio_output_cb_t` | [in] Output callback function |
 | `output_ctx` | `@` | [in] Output callback data |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] PDF version number or `NULL` for default (2.0) |
-| `media_box` | `@c.pdfio_rect_t` | [in] Default MediaBox for pages |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox for pages |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
+| `version` | `const_char_ptr` | [in] PDF version number or `NULL` for default (2.0) |
+| `media_box` | `@pdfio_rect_t` | [in] Default MediaBox for pages |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox for pages |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
 | `error_data` | `@` | [in] Error callback data, if any |
+
+**LMX result type:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void * output_ctx , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3648,7 +3906,7 @@ extern pdfio_file_t * pdfioFileCreateOutput ( pdfio_output_cb_t output_cb , void
 
 **Native result:** `pdfio_file_t *`.
 
-**Call shape [`pdfioFileCreateOutput`](../document.lm2#L90222):**
+**Call shape [`pdfioFileCreateOutput`](../document.lm2#L100178):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3666,8 +3924,10 @@ Source: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `dict` | `@c.pdfio_dict_t` | [in] Page dictionary |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `dict` | `@pdfio_dict_t` | [in] Page dictionary |
+
+**LMX result type:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
@@ -3677,7 +3937,7 @@ TODO: Add number, array, string, etc. versions of pdfioFileCreateObject?
 
 **Native result:** `pdfio_stream_t *`.
 
-**Call shape [`pdfioFileCreatePage`](../document.lm2#L91061):**
+**Call shape [`pdfioFileCreatePage`](../document.lm2#L101022):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreatePage(input_pdf input_dict)
@@ -3695,8 +3955,10 @@ Source: [pdfio.h:193](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `s` | `const_char_ptr` | [in] String |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
@@ -3704,7 +3966,7 @@ extern pdfio_obj_t * pdfioFileCreateStringObj ( pdfio_file_t * pdf , const char 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileCreateStringObj`](../document.lm2#L90786):**
+**Call shape [`pdfioFileCreateStringObj`](../document.lm2#L100775):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateStringObj(input_pdf input_s)
@@ -3724,11 +3986,13 @@ Source: [pdfio.h:195](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 |---|---|---|
 | `buffer` | `@char` | [in] Filename buffer |
 | `bufsize` | `size_t` | [in] Size of filename buffer |
-| `version` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] PDF version number or `NULL` for default (2.0) |
-| `media_box` | `@c.pdfio_rect_t` | [in] Default MediaBox for pages |
-| `crop_box` | `@c.pdfio_rect_t` | [in] Default CropBox for pages |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
+| `version` | `const_char_ptr` | [in] PDF version number or `NULL` for default (2.0) |
+| `media_box` | `@pdfio_rect_t` | [in] Default MediaBox for pages |
+| `crop_box` | `@pdfio_rect_t` | [in] Default CropBox for pages |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
 | `error_data` | `@` | [in] Error callback data, if any |
+
+**LMX result type:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize , const char * version , pdfio_rect_t * media_box , pdfio_rect_t * crop_box , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -3736,7 +4000,7 @@ extern pdfio_file_t * pdfioFileCreateTemporary ( char * buffer , size_t bufsize 
 
 **Native result:** `pdfio_file_t *`.
 
-**Call shape [`pdfioFileCreateTemporary`](../document.lm2#L91958):**
+**Call shape [`pdfioFileCreateTemporary`](../document.lm2#L100200):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileCreateTemporary(input_buffer input_bufsize input_version input_media_box input_crop_box input_error_cb input_error_data)
@@ -3754,8 +4018,10 @@ Source: [pdfio.h:196](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `number` | `size_t` | [in] Object number (1 to N) |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PDFIO_PUBLIC
@@ -3763,7 +4029,7 @@ extern pdfio_obj_t * pdfioFileFindObj ( pdfio_file_t * pdf , size_t number ) _PD
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileFindObj`](../document.lm2#L91137):**
+**Call shape [`pdfioFileFindObj`](../document.lm2#L101098):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileFindObj(input_pdf input_number)
@@ -3781,7 +4047,9 @@ Source: [pdfio.h:197](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3789,7 +4057,7 @@ extern const char * pdfioFileGetAuthor ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetAuthor`](../document.lm2#L92009):**
+**Call shape [`pdfioFileGetAuthor`](../document.lm2#L102146):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetAuthor(input_pdf)
@@ -3809,7 +4077,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3817,7 +4087,7 @@ extern pdfio_dict_t * pdfioFileGetCatalog ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioFileGetCatalog`](../document.lm2#L92091):**
+**Call shape [`pdfioFileGetCatalog`](../document.lm2#L102223):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCatalog(input_pdf)
@@ -3837,7 +4107,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+
+**LMX result type:** `time_t`.
 
 ```c
 extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3845,7 +4117,7 @@ extern time_t pdfioFileGetCreationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Call shape [`pdfioFileGetCreationDate`](../document.lm2#L92058):**
+**Call shape [`pdfioFileGetCreationDate`](../document.lm2#L102246):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCreationDate(input_pdf)
@@ -3863,7 +4135,9 @@ Source: [pdfio.h:200](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3871,7 +4145,7 @@ extern const char * pdfioFileGetCreator ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetCreator`](../document.lm2#L92014):**
+**Call shape [`pdfioFileGetCreator`](../document.lm2#L102151):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetCreator(input_pdf)
@@ -3891,7 +4165,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3899,7 +4175,7 @@ extern pdfio_array_t * pdfioFileGetID ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioFileGetID`](../document.lm2#L92077):**
+**Call shape [`pdfioFileGetID`](../document.lm2#L102209):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetID(input_pdf)
@@ -3919,7 +4195,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3927,7 +4205,7 @@ extern const char * pdfioFileGetKeywords ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetKeywords`](../document.lm2#L92019):**
+**Call shape [`pdfioFileGetKeywords`](../document.lm2#L102156):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetKeywords(input_pdf)
@@ -3947,7 +4225,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3955,7 +4235,7 @@ extern const char * pdfioFileGetLanguage ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetLanguage`](../document.lm2#L92024):**
+**Call shape [`pdfioFileGetLanguage`](../document.lm2#L102161):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetLanguage(input_pdf)
@@ -3975,7 +4255,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+
+**LMX result type:** `time_t`.
 
 ```c
 extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -3983,7 +4265,7 @@ extern time_t pdfioFileGetModificationDate ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `time_t`.
 
-**Call shape [`pdfioFileGetModificationDate`](../document.lm2#L92063):**
+**Call shape [`pdfioFileGetModificationDate`](../document.lm2#L102251):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetModificationDate(input_pdf)
@@ -4001,7 +4283,9 @@ Source: [pdfio.h:205](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4009,7 +4293,7 @@ extern const char * pdfioFileGetName ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetName`](../document.lm2#L92029):**
+**Call shape [`pdfioFileGetName`](../document.lm2#L102166):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetName(input_pdf)
@@ -4029,7 +4313,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4037,7 +4323,7 @@ extern size_t pdfioFileGetNumObjs ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioFileGetNumObjs`](../document.lm2#L92100):**
+**Call shape [`pdfioFileGetNumObjs`](../document.lm2#L102232):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetNumObjs(input_pdf)
@@ -4055,7 +4341,9 @@ Source: [pdfio.h:207](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4063,7 +4351,7 @@ extern size_t pdfioFileGetNumPages ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioFileGetNumPages`](../document.lm2#L92105):**
+**Call shape [`pdfioFileGetNumPages`](../document.lm2#L102237):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetNumPages(input_pdf)
@@ -4083,8 +4371,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `n` | `size_t` | [in] Object index (starting at 0) |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
@@ -4092,7 +4382,7 @@ extern pdfio_obj_t * pdfioFileGetObj ( pdfio_file_t * pdf , size_t n ) _PDFIO_PU
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileGetObj`](../document.lm2#L91120):**
+**Call shape [`pdfioFileGetObj`](../document.lm2#L101081):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetObj(input_pdf input_n)
@@ -4110,8 +4400,10 @@ Source: [pdfio.h:209](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
 | `n` | `size_t` | [in] Page index (starting at 0) |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_PUBLIC
@@ -4119,7 +4411,7 @@ extern pdfio_obj_t * pdfioFileGetPage ( pdfio_file_t * pdf , size_t n ) _PDFIO_P
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioFileGetPage`](../document.lm2#L91126):**
+**Call shape [`pdfioFileGetPage`](../document.lm2#L101087):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetPage(input_pdf input_n)
@@ -4137,8 +4429,10 @@ Source: [pdfio.h:210](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `encryption` | `@c.pdfio_encryption_t` | [out] Type of encryption used or `NULL` to ignore |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `encryption` | `@pdfio_encryption_t` | [out] Type of encryption used or `NULL` to ignore |
+
+**LMX result type:** `pdfio_permission_t`.
 
 ```c
 extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_encryption_t * encryption ) _PDFIO_PUBLIC
@@ -4146,7 +4440,7 @@ extern pdfio_permission_t pdfioFileGetPermissions ( pdfio_file_t * pdf , pdfio_e
 
 **Native result:** `pdfio_permission_t`.
 
-**Call shape [`pdfioFileGetPermissions`](../document.lm2#L91073):**
+**Call shape [`pdfioFileGetPermissions`](../document.lm2#L101034):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetPermissions(input_pdf input_encryption)
@@ -4164,7 +4458,9 @@ Source: [pdfio.h:211](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4172,7 +4468,7 @@ extern const char * pdfioFileGetProducer ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetProducer`](../document.lm2#L92034):**
+**Call shape [`pdfioFileGetProducer`](../document.lm2#L102171):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetProducer(input_pdf)
@@ -4192,7 +4488,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4200,7 +4498,7 @@ extern const char * pdfioFileGetSubject ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetSubject`](../document.lm2#L92039):**
+**Call shape [`pdfioFileGetSubject`](../document.lm2#L102176):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetSubject(input_pdf)
@@ -4220,7 +4518,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | — |
+| `pdf` | `@pdfio_file_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4228,7 +4528,7 @@ extern const char * pdfioFileGetTitle ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetTitle`](../document.lm2#L92044):**
+**Call shape [`pdfioFileGetTitle`](../document.lm2#L102181):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetTitle(input_pdf)
@@ -4248,7 +4548,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
@@ -4256,7 +4558,7 @@ extern const char * pdfioFileGetVersion ( pdfio_file_t * pdf ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioFileGetVersion`](../document.lm2#L92049):**
+**Call shape [`pdfioFileGetVersion`](../document.lm2#L102186):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileGetVersion(input_pdf)
@@ -4274,11 +4576,13 @@ Source: [pdfio.h:215](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
-| `password_cb` | `c.pdfio_password_cb_t` | [in] Password callback or `NULL` for none |
+| `filename` | `const_char_ptr` | [in] Filename |
+| `password_cb` | `pdfio_password_cb_t` | [in] Password callback or `NULL` for none |
 | `password_data` | `@` | — |
-| `error_cb` | `c.pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
+| `error_cb` | `pdfio_error_cb_t` | [in] Error callback or `NULL` for default |
 | `error_data` | `@` | [in] Error callback data, if any |
+
+**LMX result type:** `@pdfio_file_t`.
 
 ```c
 extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_t password_cb , void * password_data , pdfio_error_cb_t error_cb , void * error_data ) _PDFIO_PUBLIC
@@ -4286,7 +4590,7 @@ extern pdfio_file_t * pdfioFileOpen ( const char * filename , pdfio_password_cb_
 
 **Native result:** `pdfio_file_t *`.
 
-**Call shape [`pdfioFileOpen`](../document.lm2#L90165):**
+**Call shape [`pdfioFileOpen`](../document.lm2#L100121):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileOpen(input_filename input_password_cb input_password_data input_error_cb input_error_data)
@@ -4304,8 +4608,8 @@ Source: [pdfio.h:216](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4313,7 +4617,7 @@ extern void pdfioFileSetAuthor ( pdfio_file_t * pdf , const char * value ) _PDFI
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetAuthor`](../document.lm2#L90807):**
+**Call shape [`pdfioFileSetAuthor`](../document.lm2#L100785):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetAuthor(input_pdf input_value)
@@ -4331,8 +4635,8 @@ Source: [pdfio.h:217](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.time_t` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `time_t` | [in] Value |
 
 ```c
 extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
@@ -4340,7 +4644,7 @@ extern void pdfioFileSetCreationDate ( pdfio_file_t * pdf , time_t value ) _PDFI
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetCreationDate`](../document.lm2#L90985):**
+**Call shape [`pdfioFileSetCreationDate`](../document.lm2#L101185):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetCreationDate(input_pdf input_value)
@@ -4358,8 +4662,8 @@ Source: [pdfio.h:218](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4367,7 +4671,7 @@ extern void pdfioFileSetCreator ( pdfio_file_t * pdf , const char * value ) _PDF
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetCreator`](../document.lm2#L90813):**
+**Call shape [`pdfioFileSetCreator`](../document.lm2#L100791):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetCreator(input_pdf input_value)
@@ -4385,8 +4689,8 @@ Source: [pdfio.h:219](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4394,7 +4698,7 @@ extern void pdfioFileSetKeywords ( pdfio_file_t * pdf , const char * value ) _PD
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetKeywords`](../document.lm2#L90819):**
+**Call shape [`pdfioFileSetKeywords`](../document.lm2#L100797):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetKeywords(input_pdf input_value)
@@ -4412,8 +4716,8 @@ Source: [pdfio.h:220](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4421,7 +4725,7 @@ extern void pdfioFileSetLanguage ( pdfio_file_t * pdf , const char * value ) _PD
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetLanguage`](../document.lm2#L90825):**
+**Call shape [`pdfioFileSetLanguage`](../document.lm2#L100803):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetLanguage(input_pdf input_value)
@@ -4439,8 +4743,8 @@ Source: [pdfio.h:221](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.time_t` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `time_t` | [in] Value |
 
 ```c
 extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _PDFIO_PUBLIC
@@ -4448,7 +4752,7 @@ extern void pdfioFileSetModificationDate ( pdfio_file_t * pdf , time_t value ) _
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetModificationDate`](../document.lm2#L90991):**
+**Call shape [`pdfioFileSetModificationDate`](../document.lm2#L101191):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetModificationDate(input_pdf input_value)
@@ -4466,11 +4770,13 @@ Source: [pdfio.h:222](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `permissions` | `c.pdfio_permission_t` | [in] Use permissions |
-| `encryption` | `c.pdfio_encryption_t` | [in] Type of encryption to use |
-| `owner_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Owner password, if any |
-| `user_password` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] User password, if any |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `permissions` | `pdfio_permission_t` | [in] Use permissions |
+| `encryption` | `pdfio_encryption_t` | [in] Type of encryption to use |
+| `owner_password` | `const_char_ptr` | [in] Owner password, if any |
+| `user_password` | `const_char_ptr` | [in] User password, if any |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t permissions , pdfio_encryption_t encryption , const char * owner_password , const char * user_password ) _PDFIO_PUBLIC
@@ -4478,7 +4784,7 @@ extern bool pdfioFileSetPermissions ( pdfio_file_t * pdf , pdfio_permission_t pe
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioFileSetPermissions`](../document.lm2#L90974):**
+**Call shape [`pdfioFileSetPermissions`](../document.lm2#L100964):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetPermissions(input_pdf input_permissions input_encryption input_owner_password input_user_password)
@@ -4496,8 +4802,8 @@ Source: [pdfio.h:223](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4505,7 +4811,7 @@ extern void pdfioFileSetSubject ( pdfio_file_t * pdf , const char * value ) _PDF
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetSubject`](../document.lm2#L90831):**
+**Call shape [`pdfioFileSetSubject`](../document.lm2#L100809):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetSubject(input_pdf input_value)
@@ -4523,8 +4829,8 @@ Source: [pdfio.h:224](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `value` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Value |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `value` | `const_char_ptr` | [in] Value |
 
 ```c
 extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO_PUBLIC
@@ -4532,7 +4838,7 @@ extern void pdfioFileSetTitle ( pdfio_file_t * pdf , const char * value ) _PDFIO
 
 **Native result:** `void`.
 
-**Call shape [`pdfioFileSetTitle`](../document.lm2#L90837):**
+**Call shape [`pdfioFileSetTitle`](../document.lm2#L100815):**
 
 ```lm2
 document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
@@ -4550,7 +4856,9 @@ Source: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Image object |
+| `obj` | `@pdfio_obj_t` | [in] Image object |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4560,7 +4868,7 @@ Image object helpers...
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioImageGetBytesPerLine`](../document.lm2#L92185):**
+**Call shape [`pdfioImageGetBytesPerLine`](../document.lm2#L102322):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetBytesPerLine(input_obj)
@@ -4578,7 +4886,9 @@ Source: [pdfio-content.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4586,7 +4896,7 @@ extern double pdfioImageGetHeight ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Call shape [`pdfioImageGetHeight`](../document.lm2#L92152):**
+**Call shape [`pdfioImageGetHeight`](../document.lm2#L102280):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetHeight(input_obj)
@@ -4606,7 +4916,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `double`.
 
 ```c
 extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4614,7 +4926,7 @@ extern double pdfioImageGetWidth ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `double`.
 
-**Call shape [`pdfioImageGetWidth`](../document.lm2#L92157):**
+**Call shape [`pdfioImageGetWidth`](../document.lm2#L102285):**
 
 ```lm2
 document\pdf\pdfio\pdfioImageGetWidth(input_obj)
@@ -4634,7 +4946,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4642,7 +4956,7 @@ extern bool pdfioObjClose ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioObjClose`](../document.lm2#L92115):**
+**Call shape [`pdfioObjClose`](../document.lm2#L102294):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjClose(input_obj)
@@ -4662,8 +4976,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `srcobj` | `@c.pdfio_obj_t` | [in] Object to copy |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `srcobj` | `@pdfio_obj_t` | [in] Object to copy |
+
+**LMX result type:** `@pdfio_obj_t`.
 
 ```c
 extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) _PDFIO_PUBLIC
@@ -4671,7 +4987,7 @@ extern pdfio_obj_t * pdfioObjCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcobj ) 
 
 **Native result:** `pdfio_obj_t *`.
 
-**Call shape [`pdfioObjCopy`](../document.lm2#L91097):**
+**Call shape [`pdfioObjCopy`](../document.lm2#L101058):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjCopy(input_pdf input_srcobj)
@@ -4689,8 +5005,10 @@ Source: [pdfio.h:228](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Object |
-| `compression` | `c.pdfio_filter_t` | [in] Type of compression to apply |
+| `obj` | `@pdfio_obj_t` | [in] Object |
+| `compression` | `pdfio_filter_t` | [in] Type of compression to apply |
+
+**LMX result type:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_t compression ) _PDFIO_PUBLIC
@@ -4698,7 +5016,7 @@ extern pdfio_stream_t * pdfioObjCreateStream ( pdfio_obj_t * obj , pdfio_filter_
 
 **Native result:** `pdfio_stream_t *`.
 
-**Call shape [`pdfioObjCreateStream`](../document.lm2#L91251):**
+**Call shape [`pdfioObjCreateStream`](../document.lm2#L101229):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjCreateStream(input_obj input_compression)
@@ -4716,7 +5034,9 @@ Source: [pdfio.h:229](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `@pdfio_array_t`.
 
 ```c
 extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4724,7 +5044,7 @@ extern pdfio_array_t * pdfioObjGetArray ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_array_t *`.
 
-**Call shape [`pdfioObjGetArray`](../document.lm2#L92166):**
+**Call shape [`pdfioObjGetArray`](../document.lm2#L102303):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetArray(input_obj)
@@ -4744,7 +5064,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `@pdfio_dict_t`.
 
 ```c
 extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4752,7 +5074,7 @@ extern pdfio_dict_t * pdfioObjGetDict ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `pdfio_dict_t *`.
 
-**Call shape [`pdfioObjGetDict`](../document.lm2#L92175):**
+**Call shape [`pdfioObjGetDict`](../document.lm2#L102312):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetDict(input_obj)
@@ -4772,7 +5094,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `ushort`.
 
 ```c
 extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4780,7 +5104,7 @@ extern unsigned short pdfioObjGetGeneration ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `unsigned short`.
 
-**Call shape [`pdfioObjGetGeneration`](../document.lm2#L92143):**
+**Call shape [`pdfioObjGetGeneration`](../document.lm2#L102341):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetGeneration(input_obj)
@@ -4800,7 +5124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4808,7 +5134,7 @@ extern size_t pdfioObjGetLength ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioObjGetLength`](../document.lm2#L92190):**
+**Call shape [`pdfioObjGetLength`](../document.lm2#L102327):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetLength(input_obj)
@@ -4828,7 +5154,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4836,7 +5164,7 @@ extern const char * pdfioObjGetName ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioObjGetName`](../document.lm2#L92124):**
+**Call shape [`pdfioObjGetName`](../document.lm2#L102261):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetName(input_obj)
@@ -4856,7 +5184,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4864,7 +5194,7 @@ extern size_t pdfioObjGetNumber ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioObjGetNumber`](../document.lm2#L92195):**
+**Call shape [`pdfioObjGetNumber`](../document.lm2#L102332):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetNumber(input_obj)
@@ -4884,7 +5214,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4892,7 +5224,7 @@ extern const char * pdfioObjGetSubtype ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioObjGetSubtype`](../document.lm2#L92129):**
+**Call shape [`pdfioObjGetSubtype`](../document.lm2#L102266):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetSubtype(input_obj)
@@ -4912,7 +5244,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | — |
+| `obj` | `@pdfio_obj_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -4920,7 +5254,7 @@ extern const char * pdfioObjGetType ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 
 **Native result:** `const char *`.
 
-**Call shape [`pdfioObjGetType`](../document.lm2#L92134):**
+**Call shape [`pdfioObjGetType`](../document.lm2#L102271):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjGetType(input_obj)
@@ -4940,8 +5274,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `obj` | `@c.pdfio_obj_t` | [in] Object |
-| `decode` | `c.bool` | [in] Decode/decompress data? |
+| `obj` | `@pdfio_obj_t` | [in] Object |
+| `decode` | `native_bool` | [in] Decode/decompress data? |
+
+**LMX result type:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _PDFIO_PUBLIC
@@ -4949,7 +5285,7 @@ extern pdfio_stream_t * pdfioObjOpenStream ( pdfio_obj_t * obj , bool decode ) _
 
 **Native result:** `pdfio_stream_t *`.
 
-**Call shape [`pdfioObjOpenStream`](../document.lm2#L91225):**
+**Call shape [`pdfioObjOpenStream`](../document.lm2#L101217):**
 
 ```lm2
 document\pdf\pdfio\pdfioObjOpenStream(input_obj input_decode)
@@ -4967,8 +5303,10 @@ Source: [pdfio.h:238](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `srcpage` | `@c.pdfio_obj_t` | [in] Source page |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `srcpage` | `@pdfio_obj_t` | [in] Source page |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_PUBLIC
@@ -4976,7 +5314,7 @@ extern bool pdfioPageCopy ( pdfio_file_t * pdf , pdfio_obj_t * srcpage ) _PDFIO_
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioPageCopy`](../document.lm2#L91108):**
+**Call shape [`pdfioPageCopy`](../document.lm2#L101069):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
@@ -4994,9 +5332,11 @@ Source: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Page dictionary |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Color space name |
-| `data` | `@c.pdfio_array_t` | [in] Color space array |
+| `dict` | `@pdfio_dict_t` | [in] Page dictionary |
+| `name` | `const_char_ptr` | [in] Color space name |
+| `data` | `@pdfio_array_t` | [in] Color space array |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC
@@ -5006,7 +5346,7 @@ Page dictionary helpers...
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioPageDictAddColorSpace`](../document.lm2#L90671):**
+**Call shape [`pdfioPageDictAddColorSpace`](../document.lm2#L100607):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddColorSpace(input_dict input_name input_data)
@@ -5024,9 +5364,11 @@ Source: [pdfio-content.h:147](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Page dictionary |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Font name; must not contain spaces |
-| `obj` | `@c.pdfio_obj_t` | [in] Font object |
+| `dict` | `@pdfio_dict_t` | [in] Page dictionary |
+| `name` | `const_char_ptr` | [in] Font name; must not contain spaces |
+| `obj` | `@pdfio_obj_t` | [in] Font object |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5034,7 +5376,7 @@ extern bool pdfioPageDictAddFont ( pdfio_dict_t * dict , const char * name , pdf
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioPageDictAddFont`](../document.lm2#L90698):**
+**Call shape [`pdfioPageDictAddFont`](../document.lm2#L100648):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddFont(input_dict input_name input_obj)
@@ -5052,9 +5394,11 @@ Source: [pdfio-content.h:149](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dict` | `@c.pdfio_dict_t` | [in] Page dictionary |
-| `name` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Image name |
-| `obj` | `@c.pdfio_obj_t` | [in] Image object |
+| `dict` | `@pdfio_dict_t` | [in] Page dictionary |
+| `name` | `const_char_ptr` | [in] Image name |
+| `obj` | `@pdfio_obj_t` | [in] Image object |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pdfio_obj_t * obj ) _PDFIO_PUBLIC
@@ -5062,7 +5406,7 @@ extern bool pdfioPageDictAddImage ( pdfio_dict_t * dict , const char * name , pd
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioPageDictAddImage`](../document.lm2#L90705):**
+**Call shape [`pdfioPageDictAddImage`](../document.lm2#L100655):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageDictAddImage(input_dict input_name input_obj)
@@ -5080,7 +5424,9 @@ Source: [pdfio-content.h:150](https://github.com/michaelrsweet/pdfio/blob/fb05e1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `page` | `@c.pdfio_obj_t` | [in] Page object |
+| `page` | `@pdfio_obj_t` | [in] Page object |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC
@@ -5088,7 +5434,7 @@ extern size_t pdfioPageGetNumStreams ( pdfio_obj_t * page ) _PDFIO_PUBLIC
 
 **Native result:** `size_t`.
 
-**Call shape [`pdfioPageGetNumStreams`](../document.lm2#L92204):**
+**Call shape [`pdfioPageGetNumStreams`](../document.lm2#L102350):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageGetNumStreams(input_page)
@@ -5106,9 +5452,11 @@ Source: [pdfio.h:241](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `page` | `@c.pdfio_obj_t` | [in] Page object |
+| `page` | `@pdfio_obj_t` | [in] Page object |
 | `n` | `size_t` | [in] Stream index (0-based) |
-| `decode` | `c.bool` | [in] `true` to decode/decompress stream |
+| `decode` | `native_bool` | [in] `true` to decode/decompress stream |
+
+**LMX result type:** `@pdfio_stream_t`.
 
 ```c
 extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bool decode ) _PDFIO_PUBLIC
@@ -5116,7 +5464,7 @@ extern pdfio_stream_t * pdfioPageOpenStream ( pdfio_obj_t * page , size_t n , bo
 
 **Native result:** `pdfio_stream_t *`.
 
-**Call shape [`pdfioPageOpenStream`](../document.lm2#L91265):**
+**Call shape [`pdfioPageOpenStream`](../document.lm2#L101243):**
 
 ```lm2
 document\pdf\pdfio\pdfioPageOpenStream(input_page input_n input_decode)
@@ -5134,7 +5482,9 @@ Source: [pdfio.h:242](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | — |
+| `st` | `@pdfio_stream_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
@@ -5142,7 +5492,7 @@ extern bool pdfioStreamClose ( pdfio_stream_t * st ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamClose`](../document.lm2#L92264):**
+**Call shape [`pdfioStreamClose`](../document.lm2#L102410):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamClose(input_st)
@@ -5162,8 +5512,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `bytes` | `size_t` | [in] Number of bytes to consume |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUBLIC
@@ -5171,7 +5523,7 @@ extern bool pdfioStreamConsume ( pdfio_stream_t * st , size_t bytes ) _PDFIO_PUB
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamConsume`](../document.lm2#L91884):**
+**Call shape [`pdfioStreamConsume`](../document.lm2#L101862):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamConsume(input_st input_bytes)
@@ -5189,9 +5541,11 @@ Source: [pdfio.h:245](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `buffer` | `@char` | [in] String buffer |
 | `bufsize` | `size_t` | [in] Size of string buffer |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t bufsize ) _PDFIO_PUBLIC
@@ -5199,7 +5553,7 @@ extern bool pdfioStreamGetToken ( pdfio_stream_t * st , char * buffer , size_t b
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamGetToken`](../document.lm2#L91872):**
+**Call shape [`pdfioStreamGetToken`](../document.lm2#L101850):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamGetToken(input_st input_buffer input_bufsize)
@@ -5217,9 +5571,11 @@ Source: [pdfio.h:246](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `buffer` | `@` | [in] Buffer |
 | `bytes` | `size_t` | [in] Size of buffer |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5227,7 +5583,7 @@ extern ssize_t pdfioStreamPeek ( pdfio_stream_t * st , void * buffer , size_t by
 
 **Native result:** `ssize_t`.
 
-**Call shape [`pdfioStreamPeek`](../document.lm2#L91851):**
+**Call shape [`pdfioStreamPeek`](../document.lm2#L101829):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPeek(input_st input_buffer input_bytes)
@@ -5245,11 +5601,13 @@ Source: [pdfio.h:247](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] `printf`-style format string |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `format` | `const_char_ptr` | [in] `printf`-style format string |
 | `varargs` | `[]lmx` | [in] Additional arguments as needed |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPrintf ( pdfio_stream_t * st , const char * format , ... ) _PDFIO_PUBLIC
@@ -5269,8 +5627,10 @@ Source: [pdfio.h:248](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `ch` | `int` | [in] Character |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC
@@ -5278,7 +5638,7 @@ extern bool pdfioStreamPutChar ( pdfio_stream_t * st , int ch ) _PDFIO_PUBLIC
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamPutChar`](../document.lm2#L91837):**
+**Call shape [`pdfioStreamPutChar`](../document.lm2#L101705):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPutChar(input_st input_ch)
@@ -5296,8 +5656,10 @@ Source: [pdfio.h:249](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Literal string |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `s` | `const_char_ptr` | [in] Literal string |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBLIC
@@ -5305,7 +5667,7 @@ extern bool pdfioStreamPuts ( pdfio_stream_t * st , const char * s ) _PDFIO_PUBL
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamPuts`](../document.lm2#L91385):**
+**Call shape [`pdfioStreamPuts`](../document.lm2#L101272):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamPuts(input_st input_s)
@@ -5323,9 +5685,11 @@ Source: [pdfio.h:250](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
+| `st` | `@pdfio_stream_t` | [in] Stream |
 | `buffer` | `@` | [in] Buffer |
 | `bytes` | `size_t` | [in] Bytes to read |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5333,7 +5697,7 @@ extern ssize_t pdfioStreamRead ( pdfio_stream_t * st , void * buffer , size_t by
 
 **Native result:** `ssize_t`.
 
-**Call shape [`pdfioStreamRead`](../document.lm2#L91858):**
+**Call shape [`pdfioStreamRead`](../document.lm2#L101836):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamRead(input_st input_buffer input_bytes)
@@ -5351,9 +5715,11 @@ Source: [pdfio.h:251](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `st` | `@c.pdfio_stream_t` | [in] Stream |
-| `buffer` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Data to write |
+| `st` | `@pdfio_stream_t` | [in] Stream |
+| `buffer` | `const_void_ptr` | [in] Data to write |
 | `bytes` | `size_t` | [in] Number of bytes to write |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_t bytes ) _PDFIO_PUBLIC
@@ -5361,7 +5727,7 @@ extern bool pdfioStreamWrite ( pdfio_stream_t * st , const void * buffer , size_
 
 **Native result:** `bool`.
 
-**Call shape [`pdfioStreamWrite`](../document.lm2#L91413):**
+**Call shape [`pdfioStreamWrite`](../document.lm2#L101335):**
 
 ```lm2
 document\pdf\pdfio\pdfioStreamWrite(input_st input_buffer input_bytes)
@@ -5379,8 +5745,10 @@ Source: [pdfio.h:252](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Nul-terminated string |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `s` | `const_char_ptr` | [in] Nul-terminated string |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_PUBLIC
@@ -5388,7 +5756,7 @@ extern char * pdfioStringCreate ( pdfio_file_t * pdf , const char * s ) _PDFIO_P
 
 **Native result:** `char *`.
 
-**Call shape [`pdfioStringCreate`](../document.lm2#L90797):**
+**Call shape [`pdfioStringCreate`](../document.lm2#L100764):**
 
 ```lm2
 document\pdf\pdfio\pdfioStringCreate(input_pdf input_s)
@@ -5406,11 +5774,13 @@ Source: [pdfio.h:254](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pdf` | `@c.pdfio_file_t` | [in] PDF file |
-| `format` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] `printf`-style format string |
+| `pdf` | `@pdfio_file_t` | [in] PDF file |
+| `format` | `const_char_ptr` | [in] `printf`-style format string |
 | `varargs` | `[]lmx` | [in] Additional args as needed |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ... ) _PDFIO_PUBLIC
@@ -5430,10 +5800,12 @@ Source: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] Filename |
+| `filename` | `const_char_ptr` | [in] Filename |
 | `idx` | `size_t` | [in] Font number to create in collection (0-based) |
-| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback or `NULL` to log to stderr |
+| `err_cb` | `ttf_err_cb_t` | [in] Error callback or `NULL` to log to stderr |
 | `err_data` | `@` | [in] Error callback data |
+
+**LMX result type:** `@ttf_t`.
 
 ```c
 extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )
@@ -5443,7 +5815,7 @@ Functions...
 
 **Native result:** `ttf_t *`.
 
-**Call shape [`ttfCreate`](../document.lm2#L90182):**
+**Call shape [`ttfCreate`](../document.lm2#L100138):**
 
 ```lm2
 document\pdf\pdfio\ttfCreate(input_filename input_idx input_err_cb input_err_data)
@@ -5461,11 +5833,13 @@ Source: [ttf.h:79](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_pdf_extra_pdfio_readonly_void_c798e83306` | [in] Buffer |
+| `data` | `const_void_ptr` | [in] Buffer |
 | `data_size` | `size_t` | [in] Size of buffer in bytes |
 | `idx` | `size_t` | [in] Font number to create in collection (0-based) |
-| `err_cb` | `c.ttf_err_cb_t` | [in] Error callback or `NULL` to log to stderr |
+| `err_cb` | `ttf_err_cb_t` | [in] Error callback or `NULL` to log to stderr |
 | `err_data` | `@` | [in] Error callback data |
+
+**LMX result type:** `@ttf_t`.
 
 ```c
 extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx , ttf_err_cb_t err_cb , void * err_data )
@@ -5473,7 +5847,7 @@ extern ttf_t * ttfCreateData ( const void * data , size_t data_size , size_t idx
 
 **Native result:** `ttf_t *`.
 
-**Call shape [`ttfCreateData`](../document.lm2#L90200):**
+**Call shape [`ttfCreateData`](../document.lm2#L100156):**
 
 ```lm2
 document\pdf\pdfio\ttfCreateData(input_data input_data_size input_idx input_err_cb input_err_data)
@@ -5491,7 +5865,7 @@ Source: [ttf.h:84](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
 
 ```c
 extern void ttfDelete ( ttf_t * font )
@@ -5499,7 +5873,7 @@ extern void ttfDelete ( ttf_t * font )
 
 **Native result:** `void`.
 
-**Call shape [`ttfDelete`](../document.lm2#L92385):**
+**Call shape [`ttfDelete`](../document.lm2#L102531):**
 
 ```lm2
 document\pdf\pdfio\ttfDelete(input_font)
@@ -5519,7 +5893,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetAscent ( ttf_t * font )
@@ -5527,7 +5903,7 @@ extern int ttfGetAscent ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetAscent`](../document.lm2#L92343):**
+**Call shape [`ttfGetAscent`](../document.lm2#L102453):**
 
 ```lm2
 document\pdf\pdfio\ttfGetAscent(input_font)
@@ -5547,8 +5923,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font |
-| `bounds` | `@c.ttf_rect_t` | [in] Bounds buffer |
+| `font` | `@ttf_t` | [in] Font |
+| `bounds` | `@ttf_rect_t` | [in] Bounds buffer |
+
+**LMX result type:** `@ttf_rect_t`.
 
 ```c
 extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )
@@ -5556,7 +5934,7 @@ extern ttf_rect_t * ttfGetBounds ( ttf_t * font , ttf_rect_t * bounds )
 
 **Native result:** `ttf_rect_t *`.
 
-**Call shape [`ttfGetBounds`](../document.lm2#L91924):**
+**Call shape [`ttfGetBounds`](../document.lm2#L101914):**
 
 ```lm2
 document\pdf\pdfio\ttfGetBounds(input_font input_bounds)
@@ -5574,8 +5952,10 @@ Source: [ttf.h:87](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font |
+| `font` | `@ttf_t` | [in] Font |
 | `num_cmap` | `@size_t` | [out] Number of entries in table |
+
+**LMX result type:** `const_int_ptr`.
 
 ```c
 extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )
@@ -5583,7 +5963,7 @@ extern const int * ttfGetCMap ( ttf_t * font , size_t * num_cmap )
 
 **Native result:** `const int *`.
 
-**Call shape [`ttfGetCMap`](../document.lm2#L91936):**
+**Call shape [`ttfGetCMap`](../document.lm2#L101902):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCMap(input_font input_num_cmap)
@@ -5601,7 +5981,9 @@ Source: [ttf.h:88](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetCapHeight ( ttf_t * font )
@@ -5609,7 +5991,7 @@ extern int ttfGetCapHeight ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetCapHeight`](../document.lm2#L92348):**
+**Call shape [`ttfGetCapHeight`](../document.lm2#L102458):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCapHeight(input_font)
@@ -5629,7 +6011,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetCopyright ( ttf_t * font )
@@ -5637,7 +6021,7 @@ extern const char * ttfGetCopyright ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Call shape [`ttfGetCopyright`](../document.lm2#L92283):**
+**Call shape [`ttfGetCopyright`](../document.lm2#L102420):**
 
 ```lm2
 document\pdf\pdfio\ttfGetCopyright(input_font)
@@ -5657,7 +6041,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetDescent ( ttf_t * font )
@@ -5665,7 +6051,7 @@ extern int ttfGetDescent ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetDescent`](../document.lm2#L92353):**
+**Call shape [`ttfGetDescent`](../document.lm2#L102463):**
 
 ```lm2
 document\pdf\pdfio\ttfGetDescent(input_font)
@@ -5685,10 +6071,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font |
+| `font` | `@ttf_t` | [in] Font |
 | `size` | `float` | [in] Font size |
-| `s` | `c.lmx_pdf_extra_pdfio_readonly_char_2c3dce85dc` | [in] String |
-| `extents` | `@c.ttf_rect_t` | [out] Extents of the string |
+| `s` | `const_char_ptr` | [in] String |
+| `extents` | `@ttf_rect_t` | [out] Extents of the string |
+
+**LMX result type:** `@ttf_rect_t`.
 
 ```c
 extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s , ttf_rect_t * extents )
@@ -5696,7 +6084,7 @@ extern ttf_rect_t * ttfGetExtents ( ttf_t * font , float size , const char * s ,
 
 **Native result:** `ttf_rect_t *`.
 
-**Call shape [`ttfGetExtents`](../document.lm2#L91900):**
+**Call shape [`ttfGetExtents`](../document.lm2#L101878):**
 
 ```lm2
 document\pdf\pdfio\ttfGetExtents(input_font input_size input_s input_extents)
@@ -5714,7 +6102,9 @@ Source: [ttf.h:92](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetFamily ( ttf_t * font )
@@ -5722,7 +6112,7 @@ extern const char * ttfGetFamily ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Call shape [`ttfGetFamily`](../document.lm2#L92288):**
+**Call shape [`ttfGetFamily`](../document.lm2#L102425):**
 
 ```lm2
 document\pdf\pdfio\ttfGetFamily(input_font)
@@ -5742,7 +6132,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 extern float ttfGetItalicAngle ( ttf_t * font )
@@ -5750,7 +6142,7 @@ extern float ttfGetItalicAngle ( ttf_t * font )
 
 **Native result:** `float`.
 
-**Call shape [`ttfGetItalicAngle`](../document.lm2#L92334):**
+**Call shape [`ttfGetItalicAngle`](../document.lm2#L102444):**
 
 ```lm2
 document\pdf\pdfio\ttfGetItalicAngle(input_font)
@@ -5770,7 +6162,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetMaxChar ( ttf_t * font )
@@ -5778,7 +6172,7 @@ extern int ttfGetMaxChar ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetMaxChar`](../document.lm2#L92358):**
+**Call shape [`ttfGetMaxChar`](../document.lm2#L102468):**
 
 ```lm2
 document\pdf\pdfio\ttfGetMaxChar(input_font)
@@ -5798,7 +6192,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetMinChar ( ttf_t * font )
@@ -5806,7 +6202,7 @@ extern int ttfGetMinChar ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetMinChar`](../document.lm2#L92363):**
+**Call shape [`ttfGetMinChar`](../document.lm2#L102473):**
 
 ```lm2
 document\pdf\pdfio\ttfGetMinChar(input_font)
@@ -5826,7 +6222,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 extern size_t ttfGetNumFonts ( ttf_t * font )
@@ -5834,7 +6232,7 @@ extern size_t ttfGetNumFonts ( ttf_t * font )
 
 **Native result:** `size_t`.
 
-**Call shape [`ttfGetNumFonts`](../document.lm2#L92377):**
+**Call shape [`ttfGetNumFonts`](../document.lm2#L102496):**
 
 ```lm2
 document\pdf\pdfio\ttfGetNumFonts(input_font)
@@ -5854,7 +6252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font |
+| `font` | `@ttf_t` | [in] Font |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetPostScriptName ( ttf_t * font )
@@ -5862,7 +6262,7 @@ extern const char * ttfGetPostScriptName ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Call shape [`ttfGetPostScriptName`](../document.lm2#L92293):**
+**Call shape [`ttfGetPostScriptName`](../document.lm2#L102430):**
 
 ```lm2
 document\pdf\pdfio\ttfGetPostScriptName(input_font)
@@ -5880,7 +6280,9 @@ Source: [ttf.h:98](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `ttf_stretch_t`.
 
 ```c
 extern ttf_stretch_t ttfGetStretch ( ttf_t * font )
@@ -5888,7 +6290,7 @@ extern ttf_stretch_t ttfGetStretch ( ttf_t * font )
 
 **Native result:** `ttf_stretch_t`.
 
-**Call shape [`ttfGetStretch`](../document.lm2#L92307):**
+**Call shape [`ttfGetStretch`](../document.lm2#L102505):**
 
 ```lm2
 document\pdf\pdfio\ttfGetStretch(input_font)
@@ -5908,7 +6310,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `ttf_style_t`.
 
 ```c
 extern ttf_style_t ttfGetStyle ( ttf_t * font )
@@ -5916,7 +6320,7 @@ extern ttf_style_t ttfGetStyle ( ttf_t * font )
 
 **Native result:** `ttf_style_t`.
 
-**Call shape [`ttfGetStyle`](../document.lm2#L92316):**
+**Call shape [`ttfGetStyle`](../document.lm2#L102514):**
 
 ```lm2
 document\pdf\pdfio\ttfGetStyle(input_font)
@@ -5936,7 +6340,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern const char * ttfGetVersion ( ttf_t * font )
@@ -5944,7 +6350,7 @@ extern const char * ttfGetVersion ( ttf_t * font )
 
 **Native result:** `const char *`.
 
-**Call shape [`ttfGetVersion`](../document.lm2#L92298):**
+**Call shape [`ttfGetVersion`](../document.lm2#L102435):**
 
 ```lm2
 document\pdf\pdfio\ttfGetVersion(input_font)
@@ -5964,7 +6370,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `ttf_weight_t`.
 
 ```c
 extern ttf_weight_t ttfGetWeight ( ttf_t * font )
@@ -5972,7 +6380,7 @@ extern ttf_weight_t ttfGetWeight ( ttf_t * font )
 
 **Native result:** `ttf_weight_t`.
 
-**Call shape [`ttfGetWeight`](../document.lm2#L92325):**
+**Call shape [`ttfGetWeight`](../document.lm2#L102523):**
 
 ```lm2
 document\pdf\pdfio\ttfGetWeight(input_font)
@@ -5992,8 +6400,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | [in] Font |
+| `font` | `@ttf_t` | [in] Font |
 | `ch` | `int` | [in] Unicode character |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetWidth ( ttf_t * font , int ch )
@@ -6001,7 +6411,7 @@ extern int ttfGetWidth ( ttf_t * font , int ch )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetWidth`](../document.lm2#L91912):**
+**Call shape [`ttfGetWidth`](../document.lm2#L101890):**
 
 ```lm2
 document\pdf\pdfio\ttfGetWidth(input_font input_ch)
@@ -6019,7 +6429,9 @@ Source: [ttf.h:102](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int ttfGetXHeight ( ttf_t * font )
@@ -6027,7 +6439,7 @@ extern int ttfGetXHeight ( ttf_t * font )
 
 **Native result:** `int`.
 
-**Call shape [`ttfGetXHeight`](../document.lm2#L92368):**
+**Call shape [`ttfGetXHeight`](../document.lm2#L102478):**
 
 ```lm2
 document\pdf\pdfio\ttfGetXHeight(input_font)
@@ -6047,7 +6459,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `@c.ttf_t` | — |
+| `font` | `@ttf_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 extern bool ttfIsFixedPitch ( ttf_t * font )
@@ -6055,7 +6469,7 @@ extern bool ttfIsFixedPitch ( ttf_t * font )
 
 **Native result:** `bool`.
 
-**Call shape [`ttfIsFixedPitch`](../document.lm2#L92274):**
+**Call shape [`ttfIsFixedPitch`](../document.lm2#L102487):**
 
 ```lm2
 document\pdf\pdfio\ttfIsFixedPitch(input_font)

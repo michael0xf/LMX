@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2277) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L56595) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2707) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-transforms"></a>
 ## Координаты и преобразования
@@ -46,11 +46,11 @@ Scissor:
 | `render_pass`, `cb`, `origin_top_left` | Графический проход/командный буфер и выбор начала координат в левом верхнем углу. |
 | `xcoeff`, `ycoeff` | Коэффициенты коррекции viewport по двум осям. |
 
-- [`image\gpu\SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L42680)
+- [`image\gpu\SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L46945)
 
   Устанавливает текущее состояние ножниц в командном buffer.
 
-  **Форма вызова [`SDL_SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L42680):**
+  **Форма вызова [`SDL_SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L46945):**
 
   ```lm2
   image\gpu\sdl\SetGPUScissor(input_render_pass input_scissor)
@@ -62,11 +62,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_351edea5ef675107).
 
-- [`image\gpu\SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L42654)
+- [`image\gpu\SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L46933)
 
   Устанавливает текущее состояние viewport в command buffer.
 
-  **Форма вызова [`SDL_SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L42654):**
+  **Форма вызова [`SDL_SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L46933):**
 
   ```lm2
   image\gpu\sdl\SetGPUViewport(input_render_pass input_viewport)
@@ -78,9 +78,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_990fc23d2f0fa137).
 
-- [`image\gpu\glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L39391)
+- [`image\gpu\glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L43893)
 
-  **Форма вызова [`glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L39391):**
+  **Форма вызова [`glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L43893):**
 
   ```lm2
   image\gpu\sdl\glMulticastScissorArrayvNVX(input_gpu input_first input_count input_v)
@@ -92,9 +92,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be8af08240e28906).
 
-- [`image\gpu\glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L39375)
+- [`image\gpu\glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L43877)
 
-  **Форма вызова [`glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L39375):**
+  **Форма вызова [`glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L43877):**
 
   ```lm2
   image\gpu\sdl\glMulticastViewportArrayvNVX(input_gpu input_first input_count input_v)
@@ -106,9 +106,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f6cc2075399c7de).
 
-- [`image\gpu\glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L38898)
+- [`image\gpu\glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L43228)
 
-  **Форма вызова [`glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L38898):**
+  **Форма вызова [`glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L43228):**
 
   ```lm2
   image\gpu\sdl\glMulticastViewportPositionWScaleNVX(input_gpu input_index input_xcoeff input_ycoeff)
@@ -120,9 +120,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_744ff04aff94a034).
 
-- [`image\gpu\glScissor`](../../docs/core_catalog/bindings/image.lm2#L25353)
+- [`image\gpu\glScissor`](../../docs/core_catalog/bindings/image.lm2#L28787)
 
-  **Форма вызова [`glScissor`](../../docs/core_catalog/bindings/image.lm2#L25353):**
+  **Форма вызова [`glScissor`](../../docs/core_catalog/bindings/image.lm2#L28787):**
 
   ```lm2
   image\gpu\sdl\glScissor(input_x input_y input_width input_height)
@@ -134,9 +134,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76b1bb012cfefc12).
 
-- [`image\gpu\glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L37449)
+- [`image\gpu\glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L41997)
 
-  **Форма вызова [`glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L37449):**
+  **Форма вызова [`glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L41997):**
 
   ```lm2
   image\gpu\sdl\glScissorArrayv(input_first input_count input_v)
@@ -148,9 +148,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59ad89ba04c3e047).
 
-- [`image\gpu\glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37469)
+- [`image\gpu\glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L42018)
 
-  **Форма вызова [`glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37469):**
+  **Форма вызова [`glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L42018):**
 
   ```lm2
   image\gpu\sdl\glScissorArrayvNV(input_first input_count input_v)
@@ -162,9 +162,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09c69453404b3d1c).
 
-- [`image\gpu\glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L37476)
+- [`image\gpu\glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L42026)
 
-  **Форма вызова [`glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L37476):**
+  **Форма вызова [`glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L42026):**
 
   ```lm2
   image\gpu\sdl\glScissorArrayvOES(input_first input_count input_v)
@@ -176,9 +176,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d857a4fbd25c24fa).
 
-- [`image\gpu\glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37456)
+- [`image\gpu\glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L42004)
 
-  **Форма вызова [`glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37456):**
+  **Форма вызова [`glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L42004):**
 
   ```lm2
   image\gpu\sdl\glScissorExclusiveArrayvNV(input_first input_count input_v)
@@ -190,9 +190,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_74e10a321ac06215).
 
-- [`image\gpu\glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L25338)
+- [`image\gpu\glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L28770)
 
-  **Форма вызова [`glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L25338):**
+  **Форма вызова [`glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L28770):**
 
   ```lm2
   image\gpu\sdl\glScissorExclusiveNV(input_x input_y input_width input_height)
@@ -200,13 +200,13 @@ Scissor:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [SDL_opengl_glext.h:11348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11348)
+  Источник: [SDL_opengl_glext.h:11348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L11348) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a4ae57719af57dbb).
 
-- [`image\gpu\glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L34911)
+- [`image\gpu\glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L39077)
 
-  **Форма вызова [`glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L34911):**
+  **Форма вызова [`glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L39077):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexed(input_index input_left input_bottom input_width input_height)
@@ -218,9 +218,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09f0ae7c91b1d2b2).
 
-- [`image\gpu\glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L34928)
+- [`image\gpu\glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L39094)
 
-  **Форма вызова [`glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L34928):**
+  **Форма вызова [`glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L39094):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexedNV(input_index input_left input_bottom input_width input_height)
@@ -232,9 +232,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a56ddfaf95a65b0a).
 
-- [`image\gpu\glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L34937)
+- [`image\gpu\glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L39103)
 
-  **Форма вызова [`glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L34937):**
+  **Форма вызова [`glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L39103):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexedOES(input_index input_left input_bottom input_width input_height)
@@ -246,9 +246,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_71aefafcdde57300).
 
-- [`image\gpu\glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L40539)
+- [`image\gpu\glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L45001)
 
-  **Форма вызова [`glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L40539):**
+  **Форма вызова [`glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L45001):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexedv(input_index input_v)
@@ -260,9 +260,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efef9609c2e2c68d).
 
-- [`image\gpu\glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L40622)
+- [`image\gpu\glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L45097)
 
-  **Форма вызова [`glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L40622):**
+  **Форма вызова [`glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L45097):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexedvNV(input_index input_v)
@@ -274,9 +274,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b7e46c86e270cc1c).
 
-- [`image\gpu\glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L40628)
+- [`image\gpu\glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L45104)
 
-  **Форма вызова [`glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L40628):**
+  **Форма вызова [`glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L45104):**
 
   ```lm2
   image\gpu\sdl\glScissorIndexedvOES(input_index input_v)
@@ -288,9 +288,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8aad921febdd29a2).
 
-- [`image\gpu\glViewport`](../../docs/core_catalog/bindings/image.lm2#L25361)
+- [`image\gpu\glViewport`](../../docs/core_catalog/bindings/image.lm2#L28797)
 
-  **Форма вызова [`glViewport`](../../docs/core_catalog/bindings/image.lm2#L25361):**
+  **Форма вызова [`glViewport`](../../docs/core_catalog/bindings/image.lm2#L28797):**
 
   ```lm2
   image\gpu\sdl\glViewport(input_x input_y input_width input_height)
@@ -302,9 +302,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea06f3e35a61e3f5).
 
-- [`image\gpu\glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L37319)
+- [`image\gpu\glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L41866)
 
-  **Форма вызова [`glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L37319):**
+  **Форма вызова [`glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L41866):**
 
   ```lm2
   image\gpu\sdl\glViewportArrayv(input_first input_count input_v)
@@ -316,9 +316,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32f4ea19a7d44d17).
 
-- [`image\gpu\glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37346)
+- [`image\gpu\glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L41893)
 
-  **Форма вызова [`glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L37346):**
+  **Форма вызова [`glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L41893):**
 
   ```lm2
   image\gpu\sdl\glViewportArrayvNV(input_first input_count input_v)
@@ -330,9 +330,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54646a04d2e1c014).
 
-- [`image\gpu\glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L37353)
+- [`image\gpu\glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L41900)
 
-  **Форма вызова [`glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L37353):**
+  **Форма вызова [`glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L41900):**
 
   ```lm2
   image\gpu\sdl\glViewportArrayvOES(input_first input_count input_v)
@@ -344,9 +344,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_85747f09a58eb85a).
 
-- [`image\gpu\glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L33187)
+- [`image\gpu\glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L37212)
 
-  **Форма вызова [`glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L33187):**
+  **Форма вызова [`glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L37212):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedf(input_index input_x input_y input_w input_h)
@@ -358,9 +358,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_306402e52fc437c1).
 
-- [`image\gpu\glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L33204)
+- [`image\gpu\glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L37233)
 
-  **Форма вызова [`glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L33204):**
+  **Форма вызова [`glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L37233):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedfNV(input_index input_x input_y input_w input_h)
@@ -372,9 +372,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c478ee3a85295a3).
 
-- [`image\gpu\glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L33213)
+- [`image\gpu\glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L37246)
 
-  **Форма вызова [`glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L33213):**
+  **Форма вызова [`glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L37246):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedfOES(input_index input_x input_y input_w input_h)
@@ -386,9 +386,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db7ac86be835a5f3).
 
-- [`image\gpu\glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L40439)
+- [`image\gpu\glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L44928)
 
-  **Форма вызова [`glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L40439):**
+  **Форма вызова [`glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L44928):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedfv(input_index input_v)
@@ -400,9 +400,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86dcef32980d62e3).
 
-- [`image\gpu\glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L40450)
+- [`image\gpu\glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L44940)
 
-  **Форма вызова [`glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L40450):**
+  **Форма вызова [`glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L44940):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedfvNV(input_index input_v)
@@ -414,9 +414,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_73c3083a2e9ae903).
 
-- [`image\gpu\glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L40456)
+- [`image\gpu\glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L44947)
 
-  **Форма вызова [`glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L40456):**
+  **Форма вызова [`glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L44947):**
 
   ```lm2
   image\gpu\sdl\glViewportIndexedfvOES(input_index input_v)
@@ -428,9 +428,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0da1d044b089a2d4).
 
-- [`image\gpu\glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L33109)
+- [`image\gpu\glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L37130)
 
-  **Форма вызова [`glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L33109):**
+  **Форма вызова [`glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L37130):**
 
   ```lm2
   image\gpu\sdl\glViewportPositionWScaleNV(input_index input_xcoeff input_ycoeff)
@@ -442,11 +442,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bbb46f0171d8c85e).
 
-- [`image\gpu\scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L53182)
+- [`image\gpu\scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L58382)
 
   записать команду apply-viewport (integer вариант)
 
-  **Форма вызова [`scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L53182):**
+  **Форма вызова [`scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L58382):**
 
   ```lm2
   image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -458,11 +458,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_5d0e3812176532b4).
 
-- [`image\gpu\scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53106)
+- [`image\gpu\scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L58300)
 
   записать команду apply-viewport (вариант float)
 
-  **Форма вызова [`scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53106):**
+  **Форма вызова [`scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L58300):**
 
   ```lm2
   image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
@@ -474,9 +474,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_8f6b065fa88c7568).
 
-- [`image\gpu\sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L53836)
+- [`image\gpu\sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L58141)
 
-  **Форма вызова [`sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L53836):**
+  **Форма вызова [`sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L58141):**
 
   ```lm2
   image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
@@ -488,9 +488,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fbde6b549d6a895c).
 
-- [`image\gpu\sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53618)
+- [`image\gpu\sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L57912)
 
-  **Форма вызова [`sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53618):**
+  **Форма вызова [`sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L57912):**
 
   ```lm2
   image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
@@ -502,9 +502,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b8ac36f1eb9b01b3).
 
-- [`image\gpu\sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L53811)
+- [`image\gpu\sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L58116)
 
-  **Форма вызова [`sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L53811):**
+  **Форма вызова [`sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L58116):**
 
   ```lm2
   image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
@@ -516,9 +516,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6d7c8c06e2cf9134).
 
-- [`image\gpu\sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53593)
+- [`image\gpu\sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L57887)
 
-  **Форма вызова [`sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L53593):**
+  **Форма вызова [`sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L57887):**
 
   ```lm2
   image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
@@ -543,9 +543,9 @@ Scissor:
 | `left`, `right`, `bottom`, `top`, `zNear`, `zFar` | Границы проекционного объёма. |
 | `pname`, `params`, `mantissa`, `exponent` | Выбранная матрица/свойство и выходные компоненты; запрос fixed-point матрицы возвращает мантиссы и показатели отдельно. |
 
-- [`image\gpu\glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L5544)
+- [`image\gpu\glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L7259)
 
-  **Форма вызова [`glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L5544):**
+  **Форма вызова [`glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L7259):**
 
   ```lm2
   image\gpu\sdl\glCurrentPaletteMatrixARB(input_index)
@@ -557,9 +557,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aaacbd352152e81).
 
-- [`image\gpu\glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L21347)
+- [`image\gpu\glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L24516)
 
-  **Форма вызова [`glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L21347):**
+  **Форма вызова [`glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L24516):**
 
   ```lm2
   image\gpu\sdl\glGetTrackMatrixivNV(input_target input_address input_pname input_params)
@@ -571,9 +571,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cada34454d83f9f2).
 
-- [`image\gpu\glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L44356)
+- [`image\gpu\glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L48802)
 
-  **Форма вызова [`glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L44356):**
+  **Форма вызова [`glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L48802):**
 
   ```lm2
   image\gpu\sdl\glLoadIdentity()
@@ -585,9 +585,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf2c5410693e72f6).
 
-- [`image\gpu\glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8144)
+- [`image\gpu\glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L49518)
 
-  **Форма вызова [`glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8144):**
+  **Форма вызова [`glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L49518):**
 
   ```lm2
   image\gpu\sdl\glLoadMatrixd(input_m)
@@ -599,9 +599,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_92791e268cf7d482).
 
-- [`image\gpu\glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8516)
+- [`image\gpu\glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L49901)
 
-  **Форма вызова [`glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8516):**
+  **Форма вызова [`glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L49901):**
 
   ```lm2
   image\gpu\sdl\glLoadMatrixf(input_m)
@@ -613,9 +613,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a67a5ce60d961614).
 
-- [`image\gpu\glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8404)
+- [`image\gpu\glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49800)
 
-  **Форма вызова [`glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8404):**
+  **Форма вызова [`glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49800):**
 
   ```lm2
   image\gpu\sdl\glLoadMatrixxOES(input_m)
@@ -627,9 +627,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df71ba893e9b1959).
 
-- [`image\gpu\glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8083)
+- [`image\gpu\glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10562)
 
-  **Форма вызова [`glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8083):**
+  **Форма вызова [`glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10562):**
 
   ```lm2
   image\gpu\sdl\glLoadTransposeMatrixd(input_m)
@@ -641,9 +641,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_990ff1934328b521).
 
-- [`image\gpu\glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L8130)
+- [`image\gpu\glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L49502)
 
-  **Форма вызова [`glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L8130):**
+  **Форма вызова [`glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L49502):**
 
   ```lm2
   image\gpu\sdl\glLoadTransposeMatrixdARB(input_m)
@@ -655,9 +655,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67fab33c3c73495e).
 
-- [`image\gpu\glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8440)
+- [`image\gpu\glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10619)
 
-  **Форма вызова [`glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8440):**
+  **Форма вызова [`glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10619):**
 
   ```lm2
   image\gpu\sdl\glLoadTransposeMatrixf(input_m)
@@ -669,9 +669,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_020df8f2f183ce73).
 
-- [`image\gpu\glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L8502)
+- [`image\gpu\glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L49885)
 
-  **Форма вызова [`glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L8502):**
+  **Форма вызова [`glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L49885):**
 
   ```lm2
   image\gpu\sdl\glLoadTransposeMatrixfARB(input_m)
@@ -683,9 +683,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_685fa3510c08c6d7).
 
-- [`image\gpu\glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8409)
+- [`image\gpu\glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49805)
 
-  **Форма вызова [`glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8409):**
+  **Форма вызова [`glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49805):**
 
   ```lm2
   image\gpu\sdl\glLoadTransposeMatrixxOES(input_m)
@@ -697,9 +697,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_322066f797d704d5).
 
-- [`image\gpu\glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L11792)
+- [`image\gpu\glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L13665)
 
-  **Форма вызова [`glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L11792):**
+  **Форма вызова [`glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L13665):**
 
   ```lm2
   image\gpu\sdl\glMatrixFrustumEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
@@ -711,9 +711,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a93d994a2172bab8).
 
-- [`image\gpu\glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L26550)
+- [`image\gpu\glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L30142)
 
-  **Форма вызова [`glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L26550):**
+  **Форма вызова [`glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L30142):**
 
   ```lm2
   image\gpu\sdl\glMatrixIndexubvARB(input_size input_indices)
@@ -725,9 +725,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_01526a460b616017).
 
-- [`image\gpu\glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L26573)
+- [`image\gpu\glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L30165)
 
-  **Форма вызова [`glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L26573):**
+  **Форма вызова [`glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L30165):**
 
   ```lm2
   image\gpu\sdl\glMatrixIndexuivARB(input_size input_indices)
@@ -739,9 +739,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_932059093bb0b027).
 
-- [`image\gpu\glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L26596)
+- [`image\gpu\glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L30188)
 
-  **Форма вызова [`glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L26596):**
+  **Форма вызова [`glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L30188):**
 
   ```lm2
   image\gpu\sdl\glMatrixIndexusvARB(input_size input_indices)
@@ -753,9 +753,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_50fa55e57783c998).
 
-- [`image\gpu\glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L23193)
+- [`image\gpu\glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L26918)
 
-  **Форма вызова [`glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L23193):**
+  **Форма вызова [`glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L26918):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoad3x2fNV(input_matrixMode input_m)
@@ -767,9 +767,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78b6f6f7978eac17).
 
-- [`image\gpu\glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23199)
+- [`image\gpu\glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26924)
 
-  **Форма вызова [`glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23199):**
+  **Форма вызова [`glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26924):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoad3x3fNV(input_matrixMode input_m)
@@ -781,9 +781,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c6f7c2a39167ff95).
 
-- [`image\gpu\glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L3465)
+- [`image\gpu\glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L4967)
 
-  **Форма вызова [`glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L3465):**
+  **Форма вызова [`glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L4967):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoadIdentityEXT(input_mode)
@@ -795,9 +795,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_669d30ebefd91f79).
 
-- [`image\gpu\glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23205)
+- [`image\gpu\glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26930)
 
-  **Форма вызова [`glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23205):**
+  **Форма вызова [`glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26930):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoadTranspose3x3fNV(input_matrixMode input_m)
@@ -809,9 +809,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fd701296980d4978).
 
-- [`image\gpu\glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L22995)
+- [`image\gpu\glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L26694)
 
-  **Форма вызова [`glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L22995):**
+  **Форма вызова [`glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L26694):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoadTransposedEXT(input_mode input_m)
@@ -823,9 +823,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e1ec3fb2f8385c1).
 
-- [`image\gpu\glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L23234)
+- [`image\gpu\glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L26959)
 
-  **Форма вызова [`glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L23234):**
+  **Форма вызова [`glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L26959):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoadTransposefEXT(input_mode input_m)
@@ -837,9 +837,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2f22b038094880b).
 
-- [`image\gpu\glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L23001)
+- [`image\gpu\glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L26700)
 
-  **Форма вызова [`glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L23001):**
+  **Форма вызова [`glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L26700):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoaddEXT(input_mode input_m)
@@ -851,9 +851,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09757bcd16b48d84).
 
-- [`image\gpu\glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L23240)
+- [`image\gpu\glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L26965)
 
-  **Форма вызова [`glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L23240):**
+  **Форма вызова [`glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L26965):**
 
   ```lm2
   image\gpu\sdl\glMatrixLoadfEXT(input_mode input_m)
@@ -865,11 +865,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_157d9d7af896c94a).
 
-- [`image\gpu\glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L3536)
+- [`image\gpu\glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L5049)
 
   Трансформация
 
-  **Форма вызова [`glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L3536):**
+  **Форма вызова [`glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L5049):**
 
   ```lm2
   image\gpu\sdl\glMatrixMode(input_mode)
@@ -881,9 +881,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_507b59813c4fb107).
 
-- [`image\gpu\glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L23211)
+- [`image\gpu\glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L26936)
 
-  **Форма вызова [`glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L23211):**
+  **Форма вызова [`glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L26936):**
 
   ```lm2
   image\gpu\sdl\glMatrixMult3x2fNV(input_matrixMode input_m)
@@ -895,9 +895,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b86b99784b4e7f27).
 
-- [`image\gpu\glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23217)
+- [`image\gpu\glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26942)
 
-  **Форма вызова [`glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23217):**
+  **Форма вызова [`glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26942):**
 
   ```lm2
   image\gpu\sdl\glMatrixMult3x3fNV(input_matrixMode input_m)
@@ -909,9 +909,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b30e3b9b759da3e).
 
-- [`image\gpu\glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23223)
+- [`image\gpu\glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26948)
 
-  **Форма вызова [`glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L23223):**
+  **Форма вызова [`glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L26948):**
 
   ```lm2
   image\gpu\sdl\glMatrixMultTranspose3x3fNV(input_matrixMode input_m)
@@ -923,9 +923,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f934e64ea2295729).
 
-- [`image\gpu\glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L23007)
+- [`image\gpu\glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L26706)
 
-  **Форма вызова [`glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L23007):**
+  **Форма вызова [`glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L26706):**
 
   ```lm2
   image\gpu\sdl\glMatrixMultTransposedEXT(input_mode input_m)
@@ -937,9 +937,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b1743660f19348c8).
 
-- [`image\gpu\glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L23246)
+- [`image\gpu\glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L26971)
 
-  **Форма вызова [`glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L23246):**
+  **Форма вызова [`glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L26971):**
 
   ```lm2
   image\gpu\sdl\glMatrixMultTransposefEXT(input_mode input_m)
@@ -951,9 +951,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1af185071ad5ac20).
 
-- [`image\gpu\glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L23013)
+- [`image\gpu\glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L26712)
 
-  **Форма вызова [`glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L23013):**
+  **Форма вызова [`glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L26712):**
 
   ```lm2
   image\gpu\sdl\glMatrixMultdEXT(input_mode input_m)
@@ -965,9 +965,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_173af8ad726e9e85).
 
-- [`image\gpu\glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L23252)
+- [`image\gpu\glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L26977)
 
-  **Форма вызова [`glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L23252):**
+  **Форма вызова [`glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L26977):**
 
   ```lm2
   image\gpu\sdl\glMatrixMultfEXT(input_mode input_m)
@@ -979,9 +979,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5049ff2d685e65cc).
 
-- [`image\gpu\glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L11803)
+- [`image\gpu\glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L13676)
 
-  **Форма вызова [`glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L11803):**
+  **Форма вызова [`glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L13676):**
 
   ```lm2
   image\gpu\sdl\glMatrixOrthoEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
@@ -993,9 +993,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7586cd2476c0ba02).
 
-- [`image\gpu\glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L3470)
+- [`image\gpu\glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L4972)
 
-  **Форма вызова [`glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L3470):**
+  **Форма вызова [`glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L4972):**
 
   ```lm2
   image\gpu\sdl\glMatrixPopEXT(input_mode)
@@ -1007,9 +1007,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_654c1277979658b4).
 
-- [`image\gpu\glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L3475)
+- [`image\gpu\glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L4977)
 
-  **Форма вызова [`glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L3475):**
+  **Форма вызова [`glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L4977):**
 
   ```lm2
   image\gpu\sdl\glMatrixPushEXT(input_mode)
@@ -1021,9 +1021,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef3b38e471f53ed4).
 
-- [`image\gpu\glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L11727)
+- [`image\gpu\glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L13588)
 
-  **Форма вызова [`glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L11727):**
+  **Форма вызова [`glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L13588):**
 
   ```lm2
   image\gpu\sdl\glMatrixRotatedEXT(input_mode input_angle input_x input_y input_z)
@@ -1035,9 +1035,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_450a6c12ccdac47f).
 
-- [`image\gpu\glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L16717)
+- [`image\gpu\glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L19311)
 
-  **Форма вызова [`glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L16717):**
+  **Форма вызова [`glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L19311):**
 
   ```lm2
   image\gpu\sdl\glMatrixRotatefEXT(input_mode input_angle input_x input_y input_z)
@@ -1049,9 +1049,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fa144613950d2b74).
 
-- [`image\gpu\glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L11648)
+- [`image\gpu\glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L13499)
 
-  **Форма вызова [`glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L11648):**
+  **Форма вызова [`glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L13499):**
 
   ```lm2
   image\gpu\sdl\glMatrixScaledEXT(input_mode input_x input_y input_z)
@@ -1063,9 +1063,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c905a455e4054eb).
 
-- [`image\gpu\glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L16638)
+- [`image\gpu\glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L19222)
 
-  **Форма вызова [`glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L16638):**
+  **Форма вызова [`glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L19222):**
 
   ```lm2
   image\gpu\sdl\glMatrixScalefEXT(input_mode input_x input_y input_z)
@@ -1077,9 +1077,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c2b40cd1ad74f76b).
 
-- [`image\gpu\glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L11656)
+- [`image\gpu\glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L13507)
 
-  **Форма вызова [`glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L11656):**
+  **Форма вызова [`glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L13507):**
 
   ```lm2
   image\gpu\sdl\glMatrixTranslatedEXT(input_mode input_x input_y input_z)
@@ -1091,9 +1091,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40518710624739d2).
 
-- [`image\gpu\glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L16646)
+- [`image\gpu\glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L19230)
 
-  **Форма вызова [`glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L16646):**
+  **Форма вызова [`glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L19230):**
 
   ```lm2
   image\gpu\sdl\glMatrixTranslatefEXT(input_mode input_x input_y input_z)
@@ -1105,9 +1105,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7099ebf98e674113).
 
-- [`image\gpu\glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8149)
+- [`image\gpu\glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L49524)
 
-  **Форма вызова [`glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8149):**
+  **Форма вызова [`glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L49524):**
 
   ```lm2
   image\gpu\sdl\glMultMatrixd(input_m)
@@ -1119,9 +1119,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab110b82618623d8).
 
-- [`image\gpu\glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8521)
+- [`image\gpu\glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L49907)
 
-  **Форма вызова [`glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8521):**
+  **Форма вызова [`glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L49907):**
 
   ```lm2
   image\gpu\sdl\glMultMatrixf(input_m)
@@ -1133,9 +1133,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b220b16a5021bee4).
 
-- [`image\gpu\glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8414)
+- [`image\gpu\glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49810)
 
-  **Форма вызова [`glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8414):**
+  **Форма вызова [`glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49810):**
 
   ```lm2
   image\gpu\sdl\glMultMatrixxOES(input_m)
@@ -1147,9 +1147,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51bf0aecbb7b77fb).
 
-- [`image\gpu\glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8088)
+- [`image\gpu\glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10568)
 
-  **Форма вызова [`glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L8088):**
+  **Форма вызова [`glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10568):**
 
   ```lm2
   image\gpu\sdl\glMultTransposeMatrixd(input_m)
@@ -1161,9 +1161,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8c59bf0e175e4e42).
 
-- [`image\gpu\glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L8135)
+- [`image\gpu\glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L49508)
 
-  **Форма вызова [`glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L8135):**
+  **Форма вызова [`glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L49508):**
 
   ```lm2
   image\gpu\sdl\glMultTransposeMatrixdARB(input_m)
@@ -1175,9 +1175,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40bc02e251781a05).
 
-- [`image\gpu\glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8445)
+- [`image\gpu\glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10625)
 
-  **Форма вызова [`glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L8445):**
+  **Форма вызова [`glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10625):**
 
   ```lm2
   image\gpu\sdl\glMultTransposeMatrixf(input_m)
@@ -1189,9 +1189,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_21797f4b6f035bc8).
 
-- [`image\gpu\glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L8507)
+- [`image\gpu\glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L49891)
 
-  **Форма вызова [`glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L8507):**
+  **Форма вызова [`glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L49891):**
 
   ```lm2
   image\gpu\sdl\glMultTransposeMatrixfARB(input_m)
@@ -1203,9 +1203,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9dcca8edbc01055a).
 
-- [`image\gpu\glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8419)
+- [`image\gpu\glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49815)
 
-  **Форма вызова [`glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L8419):**
+  **Форма вызова [`glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L49815):**
 
   ```lm2
   image\gpu\sdl\glMultTransposeMatrixxOES(input_m)
@@ -1217,9 +1217,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cbf5c53d0e13982a).
 
-- [`image\gpu\glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L44372)
+- [`image\gpu\glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L48818)
 
-  **Форма вызова [`glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L44372):**
+  **Форма вызова [`glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L48818):**
 
   ```lm2
   image\gpu\sdl\glPopMatrix()
@@ -1231,9 +1231,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f2adb746e2a86885).
 
-- [`image\gpu\glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L44382)
+- [`image\gpu\glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L48828)
 
-  **Форма вызова [`glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L44382):**
+  **Форма вызова [`glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L48828):**
 
   ```lm2
   image\gpu\sdl\glPushMatrix()
@@ -1245,9 +1245,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c56b506bf5f4d16e).
 
-- [`image\gpu\glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L21212)
+- [`image\gpu\glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L24381)
 
-  **Форма вызова [`glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L21212):**
+  **Форма вызова [`glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L24381):**
 
   ```lm2
   image\gpu\sdl\glTrackMatrixNV(input_target input_address input_matrix input_transform)
@@ -1259,9 +1259,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f40730b0ef504cb).
 
-- [`image\gpu\sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L54692)
+- [`image\gpu\sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L59537)
 
-  **Форма вызова [`sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L54692):**
+  **Форма вызова [`sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L59537):**
 
   ```lm2
   image\gpu\sokol\sgl_load_identity()
@@ -1273,9 +1273,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e6ea5810975c532d).
 
-- [`image\gpu\sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L50840)
+- [`image\gpu\sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L56716)
 
-  **Форма вызова [`sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L50840):**
+  **Форма вызова [`sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L56716):**
 
   ```lm2
   image\gpu\sokol\sgl_load_matrix(input_m)
@@ -1287,9 +1287,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_114204db07b44085).
 
-- [`image\gpu\sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L50845)
+- [`image\gpu\sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L56721)
 
-  **Форма вызова [`sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L50845):**
+  **Форма вызова [`sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L56721):**
 
   ```lm2
   image\gpu\sokol\sgl_load_transpose_matrix(input_m)
@@ -1301,11 +1301,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_52ab74fe47b08481).
 
-- [`image\gpu\sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L54698)
+- [`image\gpu\sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L59543)
 
   function матричного stack
 
-  **Форма вызова [`sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L54698):**
+  **Форма вызова [`sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L59543):**
 
   ```lm2
   image\gpu\sokol\sgl_matrix_mode_modelview()
@@ -1317,9 +1317,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f2c03cdfe2596e14).
 
-- [`image\gpu\sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L54703)
+- [`image\gpu\sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L59548)
 
-  **Форма вызова [`sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L54703):**
+  **Форма вызова [`sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L59548):**
 
   ```lm2
   image\gpu\sokol\sgl_matrix_mode_projection()
@@ -1331,9 +1331,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_80f250092446b22c).
 
-- [`image\gpu\sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L50850)
+- [`image\gpu\sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L56726)
 
-  **Форма вызова [`sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L50850):**
+  **Форма вызова [`sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L56726):**
 
   ```lm2
   image\gpu\sokol\sgl_mult_matrix(input_m)
@@ -1345,9 +1345,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1390ad21c9340cb8).
 
-- [`image\gpu\sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L50855)
+- [`image\gpu\sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L56731)
 
-  **Форма вызова [`sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L50855):**
+  **Форма вызова [`sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L56731):**
 
   ```lm2
   image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
@@ -1359,9 +1359,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e4783de7923e0a49).
 
-- [`image\gpu\sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L54713)
+- [`image\gpu\sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L59558)
 
-  **Форма вызова [`sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L54713):**
+  **Форма вызова [`sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L59558):**
 
   ```lm2
   image\gpu\sokol\sgl_pop_matrix()
@@ -1373,9 +1373,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_ab7cd9c4a2056b1a).
 
-- [`image\gpu\sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L54723)
+- [`image\gpu\sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L59568)
 
-  **Форма вызова [`sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L54723):**
+  **Форма вызова [`sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L59568):**
 
   ```lm2
   image\gpu\sokol\sgl_push_matrix()
@@ -1387,9 +1387,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_5107f3af15bbc6e2).
 
-- [`image\gpu\glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L41599)
+- [`image\gpu\glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L45827)
 
-  **Форма вызова [`glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L41599):**
+  **Форма вызова [`glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L45827):**
 
   ```lm2
   image\gpu\sdl\glQueryMatrixxOES(input_mantissa input_exponent)
@@ -1413,9 +1413,9 @@ Scissor:
 | `fov_y`, `aspect` | Вертикальный угол обзора и отношение ширины viewport к высоте. В sgl_perspective угол задаётся в радианах. |
 | `angle`, `angle_rad`, `x`, `y`, `z` | Угол и ось поворота либо компоненты переноса/масштаба. angle_rad — радианы; glRotate принимает градусы. |
 
-- [`image\gpu\glFrustum`](../../docs/core_catalog/bindings/image.lm2#L2886)
+- [`image\gpu\glFrustum`](../../docs/core_catalog/bindings/image.lm2#L4296)
 
-  **Форма вызова [`glFrustum`](../../docs/core_catalog/bindings/image.lm2#L2886):**
+  **Форма вызова [`glFrustum`](../../docs/core_catalog/bindings/image.lm2#L4296):**
 
   ```lm2
   image\gpu\sdl\glFrustum(input_left input_right input_bottom input_top input_near_val input_far_val)
@@ -1427,9 +1427,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9347509ba1b2c7f0).
 
-- [`image\gpu\glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L4552)
+- [`image\gpu\glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L6162)
 
-  **Форма вызова [`glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L4552):**
+  **Форма вызова [`glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L6162):**
 
   ```lm2
   image\gpu\sdl\glFrustumfOES(input_l input_r input_b input_t input_n input_f)
@@ -1441,9 +1441,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9556ab7f07f056f5).
 
-- [`image\gpu\glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L4117)
+- [`image\gpu\glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L5698)
 
-  **Форма вызова [`glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L4117):**
+  **Форма вызова [`glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L5698):**
 
   ```lm2
   image\gpu\sdl\glFrustumxOES(input_l input_r input_b input_t input_n input_f)
@@ -1455,9 +1455,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_be6fa2e16c517a55).
 
-- [`image\gpu\glOrtho`](../../docs/core_catalog/bindings/image.lm2#L2896)
+- [`image\gpu\glOrtho`](../../docs/core_catalog/bindings/image.lm2#L4308)
 
-  **Форма вызова [`glOrtho`](../../docs/core_catalog/bindings/image.lm2#L2896):**
+  **Форма вызова [`glOrtho`](../../docs/core_catalog/bindings/image.lm2#L4308):**
 
   ```lm2
   image\gpu\sdl\glOrtho(input_left input_right input_bottom input_top input_near_val input_far_val)
@@ -1469,9 +1469,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7ae7f750ef3665c).
 
-- [`image\gpu\glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L4562)
+- [`image\gpu\glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L6172)
 
-  **Форма вызова [`glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L4562):**
+  **Форма вызова [`glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L6172):**
 
   ```lm2
   image\gpu\sdl\glOrthofOES(input_l input_r input_b input_t input_n input_f)
@@ -1483,9 +1483,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_582d2da20de94d6d).
 
-- [`image\gpu\glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L4127)
+- [`image\gpu\glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L5708)
 
-  **Форма вызова [`glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L4127):**
+  **Форма вызова [`glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L5708):**
 
   ```lm2
   image\gpu\sdl\glOrthoxOES(input_l input_r input_b input_t input_n input_f)
@@ -1497,9 +1497,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4fcbad0b99a280a6).
 
-- [`image\gpu\glRotated`](../../docs/core_catalog/bindings/image.lm2#L2813)
+- [`image\gpu\glRotated`](../../docs/core_catalog/bindings/image.lm2#L4220)
 
-  **Форма вызова [`glRotated`](../../docs/core_catalog/bindings/image.lm2#L2813):**
+  **Форма вызова [`glRotated`](../../docs/core_catalog/bindings/image.lm2#L4220):**
 
   ```lm2
   image\gpu\sdl\glRotated(input_angle input_x input_y input_z)
@@ -1511,9 +1511,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_037d79f0f329f1e3).
 
-- [`image\gpu\glRotatef`](../../docs/core_catalog/bindings/image.lm2#L4415)
+- [`image\gpu\glRotatef`](../../docs/core_catalog/bindings/image.lm2#L6018)
 
-  **Форма вызова [`glRotatef`](../../docs/core_catalog/bindings/image.lm2#L4415):**
+  **Форма вызова [`glRotatef`](../../docs/core_catalog/bindings/image.lm2#L6018):**
 
   ```lm2
   image\gpu\sdl\glRotatef(input_angle input_x input_y input_z)
@@ -1525,9 +1525,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_66b57e5494625f3a).
 
-- [`image\gpu\glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L4069)
+- [`image\gpu\glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L5650)
 
-  **Форма вызова [`glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L4069):**
+  **Форма вызова [`glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L5650):**
 
   ```lm2
   image\gpu\sdl\glRotatexOES(input_angle input_x input_y input_z)
@@ -1539,9 +1539,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41abffb3c5d96898).
 
-- [`image\gpu\glScaled`](../../docs/core_catalog/bindings/image.lm2#L3140)
+- [`image\gpu\glScaled`](../../docs/core_catalog/bindings/image.lm2#L4571)
 
-  **Форма вызова [`glScaled`](../../docs/core_catalog/bindings/image.lm2#L3140):**
+  **Форма вызова [`glScaled`](../../docs/core_catalog/bindings/image.lm2#L4571):**
 
   ```lm2
   image\gpu\sdl\glScaled(input_x input_y input_z)
@@ -1553,9 +1553,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91dcff622fea147c).
 
-- [`image\gpu\glScalef`](../../docs/core_catalog/bindings/image.lm2#L5189)
+- [`image\gpu\glScalef`](../../docs/core_catalog/bindings/image.lm2#L6847)
 
-  **Форма вызова [`glScalef`](../../docs/core_catalog/bindings/image.lm2#L5189):**
+  **Форма вызова [`glScalef`](../../docs/core_catalog/bindings/image.lm2#L6847):**
 
   ```lm2
   image\gpu\sdl\glScalef(input_x input_y input_z)
@@ -1567,9 +1567,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d539f82c917a6273).
 
-- [`image\gpu\glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L4370)
+- [`image\gpu\glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L5963)
 
-  **Форма вызова [`glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L4370):**
+  **Форма вызова [`glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L5963):**
 
   ```lm2
   image\gpu\sdl\glScalexOES(input_x input_y input_z)
@@ -1581,9 +1581,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0bb30aaf0543ef61).
 
-- [`image\gpu\glTranslated`](../../docs/core_catalog/bindings/image.lm2#L3147)
+- [`image\gpu\glTranslated`](../../docs/core_catalog/bindings/image.lm2#L4578)
 
-  **Форма вызова [`glTranslated`](../../docs/core_catalog/bindings/image.lm2#L3147):**
+  **Форма вызова [`glTranslated`](../../docs/core_catalog/bindings/image.lm2#L4578):**
 
   ```lm2
   image\gpu\sdl\glTranslated(input_x input_y input_z)
@@ -1595,9 +1595,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed20c1ae7c563253).
 
-- [`image\gpu\glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L5196)
+- [`image\gpu\glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L6854)
 
-  **Форма вызова [`glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L5196):**
+  **Форма вызова [`glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L6854):**
 
   ```lm2
   image\gpu\sdl\glTranslatef(input_x input_y input_z)
@@ -1609,9 +1609,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_37e42a9992b101c3).
 
-- [`image\gpu\glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L4377)
+- [`image\gpu\glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L5970)
 
-  **Форма вызова [`glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L4377):**
+  **Форма вызова [`glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L5970):**
 
   ```lm2
   image\gpu\sdl\glTranslatexOES(input_x input_y input_z)
@@ -1623,9 +1623,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57b028184627d62e).
 
-- [`image\gpu\sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L52456)
+- [`image\gpu\sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L57267)
 
-  **Форма вызова [`sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L52456):**
+  **Форма вызова [`sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L57267):**
 
   ```lm2
   image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
@@ -1637,9 +1637,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6e054836e5104b3c).
 
-- [`image\gpu\sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L52466)
+- [`image\gpu\sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L57277)
 
-  **Форма вызова [`sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L52466):**
+  **Форма вызова [`sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L57277):**
 
   ```lm2
   image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
@@ -1651,9 +1651,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_051856950e7a1a62).
 
-- [`image\gpu\sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L52365)
+- [`image\gpu\sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L57176)
 
-  **Форма вызова [`sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L52365):**
+  **Форма вызова [`sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L57176):**
 
   ```lm2
   image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
@@ -1665,9 +1665,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b373d66068341da0).
 
-- [`image\gpu\sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L52709)
+- [`image\gpu\sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L57520)
 
-  **Форма вызова [`sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L52709):**
+  **Форма вызова [`sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L57520):**
 
   ```lm2
   image\gpu\sokol\sgl_scale(input_x input_y input_z)
@@ -1679,9 +1679,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f57fcb274e8f8044).
 
-- [`image\gpu\sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L52716)
+- [`image\gpu\sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L57527)
 
-  **Форма вызова [`sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L52716):**
+  **Форма вызова [`sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L57527):**
 
   ```lm2
   image\gpu\sokol\sgl_translate(input_x input_y input_z)
@@ -1693,9 +1693,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_76b55558e06d95e2).
 
-- [`image\gpu\sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L52438)
+- [`image\gpu\sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L57249)
 
-  **Форма вызова [`sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L52438):**
+  **Форма вызова [`sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L57249):**
 
   ```lm2
   image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
@@ -1716,9 +1716,9 @@ Scissor:
 | --- | --- |
 | `x`, `y`, `z`, `w`, `v`, `coords` | Растровая позиция отдельными компонентами или массивом. RasterPos преобразует координаты текущими матрицами; WindowPos задаёт оконные координаты непосредственно. |
 
-- [`image\gpu\glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L3087)
+- [`image\gpu\glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L4516)
 
-  **Форма вызова [`glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L3087):**
+  **Форма вызова [`glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L4516):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2d(input_x input_y)
@@ -1730,9 +1730,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57135c5021e73743).
 
-- [`image\gpu\glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L8257)
+- [`image\gpu\glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L49644)
 
-  **Форма вызова [`glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L8257):**
+  **Форма вызова [`glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L49644):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2dv(input_v)
@@ -1744,9 +1744,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db2d3fecf672ce7c).
 
-- [`image\gpu\glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L5136)
+- [`image\gpu\glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L6792)
 
-  **Форма вызова [`glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L5136):**
+  **Форма вызова [`glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L6792):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2f(input_x input_y)
@@ -1758,9 +1758,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0068f932eb6330e8).
 
-- [`image\gpu\glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L8706)
+- [`image\gpu\glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L50104)
 
-  **Форма вызова [`glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L8706):**
+  **Форма вызова [`glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L50104):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2fv(input_v)
@@ -1772,9 +1772,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c7854fc84cfef5b).
 
-- [`image\gpu\glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L5835)
+- [`image\gpu\glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L7564)
 
-  **Форма вызова [`glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L5835):**
+  **Форма вызова [`glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L7564):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2i(input_x input_y)
@@ -1786,9 +1786,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90ba56476e154b1e).
 
-- [`image\gpu\glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L8942)
+- [`image\gpu\glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L50360)
 
-  **Форма вызова [`glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L8942):**
+  **Форма вызова [`glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L50360):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2iv(input_v)
@@ -1800,9 +1800,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_66d5ad4f62d128c5).
 
-- [`image\gpu\glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L6144)
+- [`image\gpu\glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L7928)
 
-  **Форма вызова [`glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L6144):**
+  **Форма вызова [`glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L7928):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2s(input_x input_y)
@@ -1814,9 +1814,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_929eb8fc947c617a).
 
-- [`image\gpu\glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L9091)
+- [`image\gpu\glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L50529)
 
-  **Форма вызова [`glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L9091):**
+  **Форма вызова [`glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L50529):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2sv(input_v)
@@ -1828,9 +1828,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7142213d24d27030).
 
-- [`image\gpu\glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L4344)
+- [`image\gpu\glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L5937)
 
-  **Форма вызова [`glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L4344):**
+  **Форма вызова [`glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L5937):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2xOES(input_x input_y)
@@ -1842,9 +1842,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0efa136192d18fa1).
 
-- [`image\gpu\glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8350)
+- [`image\gpu\glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49746)
 
-  **Форма вызова [`glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L8350):**
+  **Форма вызова [`glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L49746):**
 
   ```lm2
   image\gpu\sdl\glRasterPos2xvOES(input_coords)
@@ -1856,9 +1856,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d40fa24979b19c88).
 
-- [`image\gpu\glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L3133)
+- [`image\gpu\glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L4564)
 
-  **Форма вызова [`glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L3133):**
+  **Форма вызова [`glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L4564):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3d(input_x input_y input_z)
@@ -1870,9 +1870,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f7f8cab4b09448bf).
 
-- [`image\gpu\glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L8262)
+- [`image\gpu\glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L49650)
 
-  **Форма вызова [`glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L8262):**
+  **Форма вызова [`glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L49650):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3dv(input_v)
@@ -1884,9 +1884,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_601984ca69d1b677).
 
-- [`image\gpu\glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L5182)
+- [`image\gpu\glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L6840)
 
-  **Форма вызова [`glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L5182):**
+  **Форма вызова [`glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L6840):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3f(input_x input_y input_z)
@@ -1898,9 +1898,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fef497fc9e2f6483).
 
-- [`image\gpu\glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L8711)
+- [`image\gpu\glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L50110)
 
-  **Форма вызова [`glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L8711):**
+  **Форма вызова [`glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L50110):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3fv(input_v)
@@ -1912,9 +1912,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b26866dc3eb243ef).
 
-- [`image\gpu\glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L5881)
+- [`image\gpu\glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L7612)
 
-  **Форма вызова [`glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L5881):**
+  **Форма вызова [`glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L7612):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3i(input_x input_y input_z)
@@ -1926,9 +1926,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_11b741d489d00fe3).
 
-- [`image\gpu\glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L8947)
+- [`image\gpu\glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L50366)
 
-  **Форма вызова [`glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L8947):**
+  **Форма вызова [`glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L50366):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3iv(input_v)
@@ -1940,9 +1940,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df92b39f5106b15a).
 
-- [`image\gpu\glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L6190)
+- [`image\gpu\glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L7976)
 
-  **Форма вызова [`glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L6190):**
+  **Форма вызова [`glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L7976):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3s(input_x input_y input_z)
@@ -1954,9 +1954,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55811f7fde16d376).
 
-- [`image\gpu\glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L9096)
+- [`image\gpu\glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L50535)
 
-  **Форма вызова [`glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L9096):**
+  **Форма вызова [`glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L50535):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3sv(input_v)
@@ -1968,9 +1968,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2ee09ce7e3ce85d5).
 
-- [`image\gpu\glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L4363)
+- [`image\gpu\glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L5956)
 
-  **Форма вызова [`glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L4363):**
+  **Форма вызова [`glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L5956):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3xOES(input_x input_y input_z)
@@ -1982,9 +1982,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5517e3b722dd1ee1).
 
-- [`image\gpu\glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8355)
+- [`image\gpu\glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49751)
 
-  **Форма вызова [`glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L8355):**
+  **Форма вызова [`glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L49751):**
 
   ```lm2
   image\gpu\sdl\glRasterPos3xvOES(input_coords)
@@ -1996,9 +1996,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5b602ff09e0ab2b).
 
-- [`image\gpu\glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L3184)
+- [`image\gpu\glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L4618)
 
-  **Форма вызова [`glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L3184):**
+  **Форма вызова [`glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L4618):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4d(input_x input_y input_z input_w)
@@ -2010,9 +2010,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a4ea488cfc1bc8d9).
 
-- [`image\gpu\glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L8267)
+- [`image\gpu\glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L49656)
 
-  **Форма вызова [`glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L8267):**
+  **Форма вызова [`glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L49656):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4dv(input_v)
@@ -2024,9 +2024,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_68ac8419540a2598).
 
-- [`image\gpu\glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L5233)
+- [`image\gpu\glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L6894)
 
-  **Форма вызова [`glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L5233):**
+  **Форма вызова [`glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L6894):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4f(input_x input_y input_z input_w)
@@ -2038,9 +2038,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_776996f869b3aa00).
 
-- [`image\gpu\glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L8716)
+- [`image\gpu\glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L50116)
 
-  **Форма вызова [`glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L8716):**
+  **Форма вызова [`glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L50116):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4fv(input_v)
@@ -2052,9 +2052,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d48c6d4b36423661).
 
-- [`image\gpu\glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L5918)
+- [`image\gpu\glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L7652)
 
-  **Форма вызова [`glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L5918):**
+  **Форма вызова [`glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L7652):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4i(input_x input_y input_z input_w)
@@ -2066,9 +2066,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b71febdf54a592f5).
 
-- [`image\gpu\glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L8952)
+- [`image\gpu\glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L50372)
 
-  **Форма вызова [`glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L8952):**
+  **Форма вызова [`glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L50372):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4iv(input_v)
@@ -2080,9 +2080,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_134675e96679f259).
 
-- [`image\gpu\glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L6227)
+- [`image\gpu\glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L8016)
 
-  **Форма вызова [`glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L6227):**
+  **Форма вызова [`glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L8016):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4s(input_x input_y input_z input_w)
@@ -2094,9 +2094,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4244e1895fde2cad).
 
-- [`image\gpu\glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L9101)
+- [`image\gpu\glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L50541)
 
-  **Форма вызова [`glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L9101):**
+  **Форма вызова [`glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L50541):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4sv(input_v)
@@ -2108,9 +2108,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2eab46f86171edf0).
 
-- [`image\gpu\glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L4399)
+- [`image\gpu\glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L5992)
 
-  **Форма вызова [`glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L4399):**
+  **Форма вызова [`glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L5992):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4xOES(input_x input_y input_z input_w)
@@ -2122,9 +2122,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5cc8b78847603067).
 
-- [`image\gpu\glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8360)
+- [`image\gpu\glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49756)
 
-  **Форма вызова [`glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L8360):**
+  **Форма вызова [`glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L49756):**
 
   ```lm2
   image\gpu\sdl\glRasterPos4xvOES(input_coords)
@@ -2147,9 +2147,9 @@ Scissor:
 | `deg`, `rad` | Угол для перевода градусов в радианы или обратно. |
 | `width`, `height`, `desc` | Размеры исходной области и настройки вписывания в цель рисования. |
 
-- [`image\gpu\sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L52475)
+- [`image\gpu\sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L57286)
 
-  **Форма вызова [`sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L52475):**
+  **Форма вызова [`sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L57286):**
 
   ```lm2
   image\gpu\sokol\sgl_deg(input_rad)
@@ -2161,9 +2161,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1b1e43f67d853d6d).
 
-- [`image\gpu\sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L52424)
+- [`image\gpu\sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L57235)
 
-  **Форма вызова [`sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L52424):**
+  **Форма вызова [`sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L57235):**
 
   ```lm2
   image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
@@ -2175,9 +2175,9 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_60f40314cb1fe33a).
 
-- [`image\gpu\sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L52374)
+- [`image\gpu\sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L57185)
 
-  **Форма вызова [`sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L52374):**
+  **Форма вызова [`sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L57185):**
 
   ```lm2
   image\gpu\sokol\sgl_rad(input_deg)
@@ -2189,11 +2189,11 @@ Scissor:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4faca2e3f5517be9).
 
-- [`image\gpu\slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L53785)
+- [`image\gpu\slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L58156)
 
   вычислить viewport для содержимого с фиксированным соотношением сторон 'letterboxing' во фреймбуфере с переменным соотношением сторон
 
-  **Форма вызова [`slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L53785):**
+  **Форма вызова [`slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L58156):**
 
   ```lm2
   image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)

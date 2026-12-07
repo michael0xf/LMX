@@ -12,8 +12,8 @@ Initialize the cryptographic library and its randomness sources, then query vers
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
 
 <a id="purpose-configuration"></a>
@@ -25,13 +25,13 @@ Completion operations close an exchange or release resources owned by an object.
 
 `f` is the APR crypto context to clean up; `driver` is the crypto driver to shut down.
 
-- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L350)
+- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L467)
 
   Clean encryption / decryption context.
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L350):**
+  **Call shape [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L467):**
 
   ```lm2
   crypto\apr_util\crypto_cleanup(input_f)
@@ -43,13 +43,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d6bb21ee3e862880).
 
-- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L17)
+- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L491)
 
   Shutdown the crypto library.
 
   **Result:** Returns APR_ENOTIMPL if not supported.
 
-  **Call shape [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L17):**
+  **Call shape [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L491):**
 
   ```lm2
   crypto\apr_util\crypto_shutdown(input_driver)
@@ -74,11 +74,11 @@ The following methods operate on the selected family’s state and data.
 | `s`, `n`, `fmt`, `arg`, `varargs` | Output string, byte capacity, format and substituted values. |
 | `location`, `methods`, `ctx` | Secure-key location and driver method table; `ctx` is platform state to tear down. |
 
-- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L168)
+- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L190)
 
   Zero out the buffer provided when the pool is cleaned up.
 
-  **Call shape [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L168):**
+  **Call shape [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L190):**
 
   ```lm2
   crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
@@ -90,13 +90,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_db9a131f5676ec67).
 
-- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L63)
+- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L383)
 
   Get the result of the last operation on a context. If the result is NULL, the operation was successful.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L63):**
+  **Call shape [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L383):**
 
   ```lm2
   crypto\apr_util\crypto_error(input_result input_f)
@@ -108,7 +108,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bc1bd54834744ca8).
 
-- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L297)
+- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L319)
 
   Create a context for supporting encryption. Keys, certificates, algorithms and other parameters will be set per context. More than one context can be created at one time. A cleanup will be automatically registered with the given pool to guarantee a graceful shutdown. NSS: currently no params are supported. OpenSSL: the params can have "engine" as a key, followed by an equal sign and a value.
 
@@ -116,7 +116,7 @@ The following methods operate on the selected family’s state and data.
   engine specified does not exist. APR_EINITENGINE if the engine cannot be
   initialised.
 
-  **Call shape [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L297):**
+  **Call shape [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L319):**
 
   ```lm2
   crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
@@ -128,11 +128,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b7d698f2f353e928).
 
-- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13829)
+- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13155)
 
   Combines a high-level and low-level error code together.
 
-  **Call shape [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13829):**
+  **Call shape [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13155):**
 
   ```lm2
   crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
@@ -144,14 +144,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6dd8a6254ce9d6bd).
 
-- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10083)
+- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11477)
 
   Translate the high-level part of an Mbed TLS error code into a string representation.
 
   **Result:** The string representation of the error code, or `NULL` if the error
   code is unknown.
 
-  **Call shape [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10083):**
+  **Call shape [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11477):**
 
   ```lm2
   crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
@@ -163,14 +163,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dbe9e1602f60d8f6).
 
-- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10090)
+- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11484)
 
   Translate the low-level part of an Mbed TLS error code into a string representation.
 
   **Result:** The string representation of the error code, or `NULL` if the error
   code is unknown.
 
-  **Call shape [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10090):**
+  **Call shape [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11484):**
 
   ```lm2
   crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
@@ -182,13 +182,13 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_55436e5495f22bfd).
 
-- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20674)
+- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L23213)
 
   Get time in milliseconds.
 
   **Result:** Monotonically-increasing current time in milliseconds.
 
-  **Call shape [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20674):**
+  **Call shape [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L23213):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ms_time()
@@ -200,14 +200,14 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e70ef07f124a0ce).
 
-- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L11503)
+- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L15484)
 
   Platform-specific implementation of gmtime_r()
 
   **Result:** Pointer to an object of type struct tm on success, otherwise
   NULL
 
-  **Call shape [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L11503):**
+  **Call shape [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L15484):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
@@ -219,11 +219,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b2f5763e8b73b7a).
 
-- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L12158)
+- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L22982)
 
   Internal standard platform definitions
 
-  **Call shape [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L12158):**
+  **Call shape [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L22982):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
@@ -235,9 +235,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d367c1386a4f995b).
 
-- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
+- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L22988)
 
-  **Call shape [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164):**
+  **Call shape [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L22988):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
@@ -249,11 +249,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b933ec2da146217).
 
-- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L21551)
+- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L25096)
 
   This function performs any platform teardown operations.
 
-  **Call shape [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L21551):**
+  **Call shape [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L25096):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
@@ -275,11 +275,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a95517ada293c9ca).
 
-- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L20494)
+- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L14352)
 
   For Older Windows (inc. MSYS2), we provide our own fixed implementation
 
-  **Call shape [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L20494):**
+  **Call shape [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L14352):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
@@ -291,11 +291,11 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fb241eb1ecd9a86c).
 
-- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13844)
+- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13170)
 
   Translate an Mbed TLS error code into a string representation. The result is truncated if necessary and always includes a terminating null byte.
 
-  **Call shape [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13844):**
+  **Call shape [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13170):**
 
   ```lm2
   crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
@@ -307,7 +307,7 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5d04f376721826ff).
 
-- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L13798)
+- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L14190)
 
   Register an external cryptoprocessor (secure element) driver.
 
@@ -329,7 +329,7 @@ The following methods operate on the selected family’s state and data.
   #PSA_ERROR_STORAGE_FAILURE
   #PSA_ERROR_DATA_CORRUPT
 
-  **Call shape [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L13798):**
+  **Call shape [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L14190):**
 
   ```lm2
   crypto\mbedtls\psa_register_se_driver(input_location input_methods)
@@ -341,9 +341,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_196ab36abff0c89d).
 
-- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853)
+- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8792)
 
-  **Call shape [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853):**
+  **Call shape [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8792):**
 
   ```lm2
   crypto\libsodium\misuse()
@@ -367,13 +367,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `runtime_has_*`, `version_get_number` and `interruptible_get_max_ops` take no arguments and return the corresponding environment property.
 
-- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L28)
+- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L502)
 
   Return the name of the driver.
 
   **Result:** The name of the driver.
 
-  **Call shape [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L28):**
+  **Call shape [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L502):**
 
   ```lm2
   crypto\apr_util\crypto_driver_name(input_driver)
@@ -385,7 +385,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a58740df68124be2).
 
-- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L49)
+- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L369)
 
   Get the driver struct for a name
 
@@ -394,7 +394,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   APR_EDSOOPEN if DSO driver file can't be opened
   APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-  **Call shape [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L49):**
+  **Call shape [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L369):**
 
   ```lm2
   crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
@@ -406,7 +406,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4f6df5af38a9d3e8).
 
-- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L20856)
+- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L23753)
 
   Get the status of delays (Memory helper: number of delays passed.)
 
@@ -415,7 +415,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   1 if only the intermediate delay is passed,
   2 if the final delay is passed.
 
-  **Call shape [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L20856):**
+  **Call shape [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L23753):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_delay(input_data)
@@ -427,13 +427,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_924d8cd39fcbc1f8).
 
-- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L9604)
+- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L24227)
 
   Get the final timing delay
 
   **Result:** Final timing delay in milliseconds.
 
-  **Call shape [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L9604):**
+  **Call shape [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L24227):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
@@ -445,14 +445,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad1a3cd7971e56f9).
 
-- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L12133)
+- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L22969)
 
   Internal use
 
   **Result:** Elapsed time since the previous reset in ms. When
   restarting, this is always 0.
 
-  **Call shape [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L12133):**
+  **Call shape [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L22969):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
@@ -464,7 +464,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6e12ae3b14864aeb).
 
-- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9096)
+- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
 
   Check if support for a feature was compiled into this Mbed TLS binary. This allows you to see at runtime if the library was for instance compiled with or without Multi-threading support.
 
@@ -473,7 +473,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   -2 if support for feature checking as a whole was not
   compiled in.
 
-  **Call shape [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9096):**
+  **Call shape [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L10907):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_check_feature(input_feature)
@@ -485,7 +485,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_13985606d745bab4).
 
-- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20809)
+- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L23363)
 
   Get the version number.
 
@@ -500,7 +500,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Source-grounded example from the component help. Expected result: 50726656. Execution: NOT_RUN.
 
-  **Call shape [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20809):**
+  **Call shape [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L23363):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_number()
@@ -512,11 +512,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b30b8cb798a1ae9c).
 
-- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21885)
+- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L23771)
 
   Get the version string ("x.y.z").
 
-  **Call shape [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21885):**
+  **Call shape [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L23771):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_string(input_string)
@@ -528,11 +528,11 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ad1d7639d668cf5d).
 
-- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
+- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L23778)
 
   Get the full version string ("Mbed TLS x.y.z").
 
-  **Call shape [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
+  **Call shape [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L23778):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_string_full(input_string)
@@ -544,7 +544,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e39261eb26b6e862).
 
-- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20781)
+- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L23375)
 
   Get the maximum number of ops allowed to be executed by an interruptible function in a single call. This will return the last value set by psa_interruptible_set_max_ops() or #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED if that function has never been called.
 
@@ -552,7 +552,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   executed by an interruptible function in a
   single call.
 
-  **Call shape [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20781):**
+  **Call shape [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L23375):**
 
   ```lm2
   crypto\mbedtls\psa_interruptible_get_max_ops()
@@ -564,9 +564,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2806cd90cb49d90f).
 
-- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002)
+- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6941)
 
-  **Call shape [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002):**
+  **Call shape [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6941):**
 
   ```lm2
   crypto\libsodium\runtime_has_armcrypto()
@@ -578,9 +578,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b86173be463e3863).
 
-- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007)
+- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6946)
 
-  **Call shape [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007):**
+  **Call shape [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6946):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx()
@@ -592,9 +592,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0acb62567b9b5e24).
 
-- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012)
+- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6951)
 
-  **Call shape [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012):**
+  **Call shape [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6951):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx2()
@@ -606,9 +606,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_3319ddff1a1b6cd7).
 
-- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017)
+- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6956)
 
-  **Call shape [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017):**
+  **Call shape [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6956):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx512f()
@@ -620,9 +620,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_23f4c5c1d34583dc).
 
-- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022)
+- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6961)
 
-  **Call shape [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022):**
+  **Call shape [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6961):**
 
   ```lm2
   crypto\libsodium\runtime_has_neon()
@@ -634,9 +634,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2d11267ce918bf82).
 
-- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027)
+- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6966)
 
-  **Call shape [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027):**
+  **Call shape [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6966):**
 
   ```lm2
   crypto\libsodium\runtime_has_pclmul()
@@ -648,9 +648,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4270b6461070611c).
 
-- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032)
+- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6971)
 
-  **Call shape [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032):**
+  **Call shape [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6971):**
 
   ```lm2
   crypto\libsodium\runtime_has_rdrand()
@@ -662,9 +662,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2df2816a3a1b38a0).
 
-- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037)
+- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6976)
 
-  **Call shape [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037):**
+  **Call shape [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6976):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse2()
@@ -676,9 +676,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_8a1c33c4928cdcb4).
 
-- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042)
+- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6981)
 
-  **Call shape [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042):**
+  **Call shape [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6981):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse3()
@@ -690,9 +690,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ad4b527602306498).
 
-- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047)
+- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6986)
 
-  **Call shape [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047):**
+  **Call shape [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6986):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse41()
@@ -704,9 +704,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4dbae95d4824451f).
 
-- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052)
+- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6991)
 
-  **Call shape [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052):**
+  **Call shape [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6991):**
 
   ```lm2
   crypto\libsodium\runtime_has_ssse3()
@@ -726,7 +726,7 @@ Read the pinned encoded Mbed TLS version.
 ```lm2
 Examples:
     usage:
-        return: unsigned
+        return: uint
         run:
             return: crypto\mbedtls_version_get_number()
 ```
@@ -739,7 +739,7 @@ C99Help_base_mbedtls\Examples\usage\run()
 
 The check expects the native result: `50726656`.
 
-[LMX example](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L44) · [LMX test](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L56)
+[LMX example](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
 
 Test execution status: `NOT_RUN`.
 
@@ -749,13 +749,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `pool` owns APR crypto initialization state. Psa_crypto_init and sodium_init take no arguments.
 
-- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L362)
+- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L479)
 
   Perform once-only initialisation. Call once only.
 
   **Result:** APR_NOTIMPL in case of no crypto support.
 
-  **Call shape [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L362):**
+  **Call shape [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L479):**
 
   ```lm2
   crypto\apr_util\crypto_init(input_pool)
@@ -767,7 +767,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9fc638f157ca79a3).
 
-- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
+- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L23299)
 
   Library initialization.
 
@@ -802,7 +802,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0. Execution: NOT_RUN.
 
-  **Call shape [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20760):**
+  **Call shape [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L23299):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_init()
@@ -814,9 +814,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7fe679f8d7ddb9d9).
 
-- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L6226)
+- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L7122)
 
-  **Call shape [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L6226):**
+  **Call shape [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L7122):**
 
   ```lm2
   crypto\libsodium\init()
@@ -841,11 +841,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `threshold`, `max_ops` | Diagnostic threshold; `max_ops` limits work between resumptions of an interruptible PSA operation. |
 | `ctx`, `handler` | Platform state to initialize and sodium callback for critical API misuse. |
 
-- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10101)
+- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L11495)
 
   Set the threshold error level to handle globally all debug output. Debug messages that have a level over the threshold value are discarded. (Default value: 0 = No debug )
 
-  **Call shape [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10101):**
+  **Call shape [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L11495):**
 
   ```lm2
   crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
@@ -857,13 +857,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3fde5b7a89e82022).
 
-- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L9840)
+- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L12511)
 
   This function dynamically configures the exit function that is called when the mbedtls_exit() function is invoked by the library.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L9840):**
+  **Call shape [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L12511):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
@@ -875,13 +875,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e5afdb261fc146b).
 
-- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9003)
+- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
 
   This function dynamically configures the fprintf function that is called when the mbedtls_fprintf() function is invoked by the library.
 
   **Result:** `0.`
 
-  **Call shape [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9003):**
+  **Call shape [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12534):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
@@ -893,13 +893,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5e4a53a88ba89427).
 
-- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L9058)
+- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L13439)
 
   This function allows configuring custom seed file writing and reading functions.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L9058):**
+  **Call shape [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L13439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
@@ -911,13 +911,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_859d35ed1eed726b).
 
-- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L9042)
+- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L12577)
 
   This function dynamically configures the snprintf function that is called when the mbedtls_snprintf() function is invoked by the library.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L9042):**
+  **Call shape [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L12577):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
@@ -929,13 +929,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_75eb93e0d3ae6e79).
 
-- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L9827)
+- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L12599)
 
   Dynamically configure the function that is called when the mbedtls_setbuf() function is called by the library.
 
   **Result:** `0`
 
-  **Call shape [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L9827):**
+  **Call shape [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L12599):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
@@ -947,13 +947,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2c925460bbab5ae3).
 
-- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9016)
+- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12622)
 
   This function allows configuring a custom snprintf function pointer.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9016):**
+  **Call shape [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12622):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
@@ -965,13 +965,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4699a9ae92cc9962).
 
-- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L9070)
+- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L12644)
 
   Set your own time function pointer
 
   **Result:** 0
 
-  **Call shape [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L9070):**
+  **Call shape [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L12644):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
@@ -983,13 +983,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2cb42b4617126a04).
 
-- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9029)
+- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12667)
 
   Set your own snprintf function pointer
 
   **Result:** `0`
 
-  **Call shape [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9029):**
+  **Call shape [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12667):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
@@ -1001,13 +1001,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1dc5969637af2b5b).
 
-- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21542)
+- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L25087)
 
   This function performs any platform-specific initialization operations.
 
   **Result:** `0` on success.
 
-  **Call shape [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21542):**
+  **Call shape [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L25087):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_setup(input_ctx)
@@ -1019,11 +1019,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8271615f3b979f53).
 
-- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L12822)
+- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L14062)
 
   Set your alternate threading implementation function pointers and initialize global mutexes. If used, this function must be called once in the main thread before any other Mbed TLS function is called, and mbedtls_threading_free_alt() must be called once in the main thread after all other Mbed TLS functions.
 
-  **Call shape [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L12822):**
+  **Call shape [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L14062):**
 
   ```lm2
   crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
@@ -1035,11 +1035,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f91e297c0d45dc6).
 
-- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L13963)
+- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L14335)
 
   Set a pair of delays to watch (See `mbedtls_timing_get_delay`().)
 
-  **Call shape [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L13963):**
+  **Call shape [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L14335):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
@@ -1051,11 +1051,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3ea520e1c65e48fa).
 
-- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
+- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25570)
 
   Set the maximum number of ops allowed to be executed by an interruptible function in a single call.
 
-  **Call shape [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L10071):**
+  **Call shape [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25570):**
 
   ```lm2
   crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
@@ -1067,11 +1067,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_923d8f7dba1abf88).
 
-- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L2183)
+- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L9066)
 
   LCOV_EXCL_STOP
 
-  **Call shape [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L2183):**
+  **Call shape [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L9066):**
 
   ```lm2
   crypto\libsodium\set_misuse_handler(input_handler)

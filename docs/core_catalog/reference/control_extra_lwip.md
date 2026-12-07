@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/control_extra_lwip.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net](../bindings/net.lm2#L15240).
+Адаптеры: [net](../bindings/net.lm2#L18800).
 
 Версия: `2.2.2 development snapshot (header 2.2.2, exact commit below)`.
 Записей: **1256**; кандидатов вызова: **505**; scalar prototypes: **24**.

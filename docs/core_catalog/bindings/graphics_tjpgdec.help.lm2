@@ -4,6 +4,7 @@ C99Help_graphics_tjpgdec:
     []char: component "graphics:tjpgdec"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_tjpgdec.lmx"
     []char: methodGuide "help/graphics_tjpgdec.md#method-capi_2d369764c2d816c7"
     Brief:
@@ -13,8 +14,8 @@ C99Help_graphics_tjpgdec:
         []char: nativeSymbol "jd_prepare"
         []char: cDeclaration "JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )"
         []char: nativeResult "JRESULT"
-        []char: resultModel "c.JRESULT"
-        []char: adapterResult "c.JRESULT"
+        []char: resultModel "JRESULT"
+        []char: adapterResult "JRESULT"
         []char: version "R0.03 + official patch1 (2023-05-17; build view)"
         []char: license "ChaN permissive notice"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -54,12 +55,12 @@ C99Help_graphics_tjpgdec:
     ---
     Examples:
         usage:
-            @c.JDEC: jd
-            c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf: infunc
+            @image\tjpgdec\JDEC: jd
+            image\tjpgdec\jd_prepare_infunc_callback: infunc
             @: pool
             size_t: sz_pool
             @: dev
-            return: c.JRESULT
+            return: image\tjpgdec\JRESULT
             run:
                 return: image\jd_prepare(jd infunc pool sz_pool dev)
     ---
@@ -71,19 +72,19 @@ C99Help_graphics_tjpgdec:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "A 16-byte zero stream reaches EOF before an SOI marker and returns JDR_INP."
         behavior:
-            @c.JDEC: jd
-            c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf: infunc
+            @image\tjpgdec\JDEC: jd
+            image\tjpgdec\jd_prepare_infunc_callback: infunc
             @: pool
             size_t: sz_pool
             @: dev
             return: int
             check:
-                @c.JDEC: input00_00 jd
-                c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf: input00_01 infunc
+                @image\tjpgdec\JDEC: input00_00 jd
+                image\tjpgdec\jd_prepare_infunc_callback: input00_01 infunc
                 @: input00_02 pool
                 size_t: input00_03 sz_pool
                 @: input00_04 dev
-                c.JRESULT: actual00 C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
+                image\tjpgdec\JRESULT: actual00 C99Help_graphics_tjpgdec\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (2)
                     return: 0
                 return: 1

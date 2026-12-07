@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/archives_zstd.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L11280).
+Адаптеры: [archive](../bindings/archive.lm2#L13589).
 
 Версия: `v1.6.0`.
 Записей: **197**; кандидатов вызова: **186**; scalar prototypes: **18**.

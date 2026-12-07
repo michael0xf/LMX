@@ -13,17 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_aead_ctx` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a` | — |
+| `ctx` | `@crypto_aead_ctx` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
+| `nonce` | `const_uint8_t_array_8_parameter` | — |
 
 ```c
 void crypto_aead_init_djb ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L23785):**
+**Форма вызова [`crypto_aead_init_djb`](../crypto.lm2#L27227):**
 
 ```lm2
 crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
@@ -43,17 +43,17 @@ crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_aead_ctx` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd` | — |
+| `ctx` | `@crypto_aead_ctx` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
+| `nonce` | `const_uint8_t_array_12_parameter` | — |
 
 ```c
 void crypto_aead_init_ietf ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L23798):**
+**Форма вызова [`crypto_aead_init_ietf`](../crypto.lm2#L27240):**
 
 ```lm2
 crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
@@ -73,17 +73,17 @@ crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_aead_ctx` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
+| `ctx` | `@crypto_aead_ctx` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
+| `nonce` | `const_uint8_t_array_24_parameter` | — |
 
 ```c
 void crypto_aead_init_x ( crypto_aead_ctx * ctx , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L23811):**
+**Форма вызова [`crypto_aead_init_x`](../crypto.lm2#L27214):**
 
 ```lm2
 crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
@@ -103,22 +103,22 @@ crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `@c.uint8_t` | — |
-| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
-| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `cipher_text` | `@uint8_t` | — |
+| `mac` | `uint8_t_array_16_parameter` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
+| `nonce` | `const_uint8_t_array_24_parameter` | — |
+| `ad` | `const_uint8_t_ptr` | — |
 | `ad_size` | `size_t` | — |
-| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `plain_text` | `const_uint8_t_ptr` | — |
 | `text_size` | `size_t` | — |
 
 ```c
 void crypto_aead_lock ( uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_lock`](../crypto.lm2#L24127):**
+**Форма вызова [`crypto_aead_lock`](../crypto.lm2#L27650):**
 
 ```lm2
 crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
@@ -138,21 +138,23 @@ crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_aead_ctx` | — |
-| `plain_text` | `@c.uint8_t` | — |
-| `mac` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
-| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_aead_ctx` | — |
+| `plain_text` | `@uint8_t` | — |
+| `mac` | `const_uint8_t_array_16_parameter` | — |
+| `ad` | `const_uint8_t_ptr` | — |
 | `ad_size` | `size_t` | — |
-| `cipher_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `cipher_text` | `const_uint8_t_ptr` | — |
 | `text_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_aead_read ( crypto_aead_ctx * ctx , uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_read`](../crypto.lm2#L23833):**
+**Форма вызова [`crypto_aead_read`](../crypto.lm2#L27262):**
 
 ```lm2
 crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
@@ -172,22 +174,24 @@ crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plain_text` | `@c.uint8_t` | — |
-| `mac` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | — |
-| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `plain_text` | `@uint8_t` | — |
+| `mac` | `const_uint8_t_array_16_parameter` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
+| `nonce` | `const_uint8_t_array_24_parameter` | — |
+| `ad` | `const_uint8_t_ptr` | — |
 | `ad_size` | `size_t` | — |
-| `cipher_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `cipher_text` | `const_uint8_t_ptr` | — |
 | `text_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_aead_unlock ( uint8_t * plain_text , const uint8_t mac [ 16 ] , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , const uint8_t * ad , size_t ad_size , const uint8_t * cipher_text , size_t text_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L24023):**
+**Форма вызова [`crypto_aead_unlock`](../crypto.lm2#L27452):**
 
 ```lm2
 crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
@@ -207,21 +211,21 @@ crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_aead_ctx` | — |
-| `cipher_text` | `@c.uint8_t` | — |
-| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
-| `ad` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_aead_ctx` | — |
+| `cipher_text` | `@uint8_t` | — |
+| `mac` | `uint8_t_array_16_parameter` | — |
+| `ad` | `const_uint8_t_ptr` | — |
 | `ad_size` | `size_t` | — |
-| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `plain_text` | `const_uint8_t_ptr` | — |
 | `text_size` | `size_t` | — |
 
 ```c
 void crypto_aead_write ( crypto_aead_ctx * ctx , uint8_t * cipher_text , uint8_t mac [ 16 ] , const uint8_t * ad , size_t ad_size , const uint8_t * plain_text , size_t text_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_write`](../crypto.lm2#L23854):**
+**Форма вызова [`crypto_aead_write`](../crypto.lm2#L27283):**
 
 ```lm2
 crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
@@ -241,20 +245,20 @@ crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@c.uint8_t` | — |
-| `hash_size` | `c.uint32_t` | — |
+| `hash` | `@uint8_t` | — |
+| `hash_size` | `uint32_t` | — |
 | `work_area` | `@` | — |
-| `config` | `c.crypto_argon2_config` | — |
-| `inputs` | `c.crypto_argon2_inputs` | — |
-| `extras` | `c.crypto_argon2_extras` | — |
+| `config` | `crypto_argon2_config` | — |
+| `inputs` | `crypto_argon2_inputs` | — |
+| `extras` | `crypto_argon2_extras` | — |
 
 ```c
 void crypto_argon2 ( uint8_t * hash , uint32_t hash_size , void * work_area , crypto_argon2_config config , crypto_argon2_inputs inputs , crypto_argon2_extras extras )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_argon2`](../crypto.lm2#L24146):**
+**Форма вызова [`crypto_argon2`](../crypto.lm2#L27627):**
 
 ```lm2
 crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
@@ -274,18 +278,18 @@ crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@c.uint8_t` | — |
+| `hash` | `@uint8_t` | — |
 | `hash_size` | `size_t` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b ( uint8_t * hash , size_t hash_size , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b`](../crypto.lm2#L24184):**
+**Форма вызова [`crypto_blake2b`](../crypto.lm2#L27548):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
@@ -305,16 +309,16 @@ crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_blake2b_ctx` | — |
-| `hash` | `@c.uint8_t` | — |
+| `ctx` | `@crypto_blake2b_ctx` | — |
+| `hash` | `@uint8_t` | — |
 
 ```c
 void crypto_blake2b_final ( crypto_blake2b_ctx * ctx , uint8_t * hash )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L23878):**
+**Форма вызова [`crypto_blake2b_final`](../crypto.lm2#L27307):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
@@ -334,16 +338,16 @@ crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `ctx` | `@crypto_blake2b_ctx` | — |
 | `hash_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_init ( crypto_blake2b_ctx * ctx , size_t hash_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L23889):**
+**Форма вызова [`crypto_blake2b_init`](../crypto.lm2#L27318):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
@@ -363,20 +367,20 @@ crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `@c.uint8_t` | — |
+| `hash` | `@uint8_t` | — |
 | `hash_size` | `size_t` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key` | `const_uint8_t_ptr` | — |
 | `key_size` | `size_t` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_keyed ( uint8_t * hash , size_t hash_size , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L24203):**
+**Форма вызова [`crypto_blake2b_keyed`](../crypto.lm2#L27590):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
@@ -396,18 +400,18 @@ crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_blake2b_ctx` | — |
+| `ctx` | `@crypto_blake2b_ctx` | — |
 | `hash_size` | `size_t` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `key` | `const_uint8_t_ptr` | — |
 | `key_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_keyed_init ( crypto_blake2b_ctx * ctx , size_t hash_size , const uint8_t * key , size_t key_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L23904):**
+**Форма вызова [`crypto_blake2b_keyed_init`](../crypto.lm2#L27333):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
@@ -427,17 +431,17 @@ crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_blake2b_ctx` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_blake2b_ctx` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_blake2b_update ( crypto_blake2b_ctx * ctx , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L23867):**
+**Форма вызова [`crypto_blake2b_update`](../crypto.lm2#L27296):**
 
 ```lm2
 crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
@@ -457,12 +461,14 @@ crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_si
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `const_uint8_t_ptr` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_8_85fb635f4a` | Читаемый 8-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `c.uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `const_uint8_t_array_32_parameter` | Читаемый secret key 32-byte. |
+| `nonce` | `const_uint8_t_array_8_parameter` | Читаемый 8-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] , uint64_t ctr )
@@ -474,7 +480,7 @@ ChaCha20 преобразует текст XOR с помощью stream, пол�
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L24050):**
+**Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L27506):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -492,9 +498,9 @@ crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | Доступный для записи 32-байтовый адрес назначения. |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый 32-байтовый ключ. |
-| `in` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | Читаемый входной byte 16, используемый в исходном состоянии ChaCha20. |
+| `out` | `uint8_t_array_32_parameter` | Доступный для записи 32-байтовый адрес назначения. |
+| `key` | `const_uint8_t_array_32_parameter` | Читаемый 32-байтовый ключ. |
+| `in` | `const_uint8_t_array_16_parameter` | Читаемый входной byte 16, используемый в исходном состоянии ChaCha20. |
 
 ```c
 void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const uint8_t in [ 16 ] )
@@ -506,7 +512,7 @@ HChaCha20 получает выходной byte 32 из байтового кл
 
 Это специализированная конструкция, а не хеш общего назначения. См. [официальный раздел использования HChaCha20](https://monocypher.org/manual/chacha20), чтобы узнать об использовании по назначению.
 
-**Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L23674):**
+**Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L27806):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
@@ -524,12 +530,14 @@ crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `const_uint8_t_ptr` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_12_f2c9323bcd` | Читаемый 12-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `c.uint32_t` | Начальный index блока 64, представленный uint32_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `const_uint8_t_array_32_parameter` | Читаемый secret key 32-byte. |
+| `nonce` | `const_uint8_t_array_12_parameter` | Читаемый 12-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `uint32_t` | Начальный index блока 64, представленный uint32_t. Убедитесь, что выбранный диапазон не переносится. |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] , uint32_t ctr )
@@ -541,7 +549,7 @@ ChaCha20 преобразует текст XOR с помощью stream, пол�
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L24077):**
+**Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L27479):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -559,12 +567,14 @@ crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cipher_text` | `@c.uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
-| `plain_text` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
+| `cipher_text` | `@uint8_t` | Доступное для записи место назначения для text_size byte. Это может быть plain_text; в противном случае их регионы не должны пересекаться. |
+| `plain_text` | `const_uint8_t_ptr` | Читаемый ввод byte text_size или собственный нуль для нулевого ввода. |
 | `text_size` | `size_t` | Количество byte read-write. Последний частичный блок byte 64 занимает целое значение счетчика. |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | Читаемый secret key 32-byte. |
-| `nonce` | `c.lmx_systems_monocypher_readonly_uint8_t_24_45560701dd` | Читаемый 24-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
-| `ctr` | `c.uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+| `key` | `const_uint8_t_array_32_parameter` | Читаемый secret key 32-byte. |
+| `nonce` | `const_uint8_t_array_24_parameter` | Читаемый 24-byte nonce; сохраняйте уникальность позиции stream ключей/нонсов для разных сообщений. |
+| `ctr` | `uint64_t` | Начальный index блока 64, представленный uint64_t. Убедитесь, что выбранный диапазон не переносится. |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , uint64_t ctr )
@@ -576,7 +586,7 @@ XChaCha20 преобразует текст XOR с помощью stream, пол
 
 Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
-**Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L24104):**
+**Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L27533):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
@@ -594,18 +604,20 @@ crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_tex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | — |
+| `public_key` | `const_uint8_t_array_32_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_ed25519_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L23457):**
+**Форма вызова [`crypto_ed25519_check`](../crypto.lm2#L27182):**
 
 ```lm2
 crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
@@ -625,17 +637,17 @@ crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_me
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | — |
+| `public_key` | `uint8_t_array_32_parameter` | — |
+| `seed` | `uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_ed25519_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L23737):**
+**Форма вызова [`crypto_ed25519_key_pair`](../crypto.lm2#L27911):**
 
 ```lm2
 crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
@@ -655,17 +667,19 @@ crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `message_hash` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | — |
+| `public_key` | `const_uint8_t_array_32_parameter` | — |
+| `message_hash` | `const_uint8_t_array_64_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_ed25519_ph_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t message_hash [ 64 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L23479):**
+**Форма вызова [`crypto_ed25519_ph_check`](../crypto.lm2#L27152):**
 
 ```lm2
 crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
@@ -685,9 +699,9 @@ crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `message_hash` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `signature` | `uint8_t_array_64_parameter` | — |
+| `secret_key` | `const_uint8_t_array_64_parameter` | — |
+| `message_hash` | `const_uint8_t_array_64_parameter` | — |
 
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
@@ -695,9 +709,9 @@ void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_ke
 
 Варианты предварительного хеширования
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L23701):**
+**Форма вызова [`crypto_ed25519_ph_sign`](../crypto.lm2#L27868):**
 
 ```lm2
 crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
@@ -715,18 +729,18 @@ crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `signature` | `uint8_t_array_64_parameter` | — |
+| `secret_key` | `const_uint8_t_array_64_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_ed25519_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L23716):**
+**Форма вызова [`crypto_ed25519_sign`](../crypto.lm2#L27846):**
 
 ```lm2
 crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
@@ -746,18 +760,20 @@ crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_mes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | — |
+| `public_key` | `const_uint8_t_array_32_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_eddsa_check ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L23465):**
+**Форма вызова [`crypto_eddsa_check`](../crypto.lm2#L27190):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
@@ -777,17 +793,19 @@ crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `h_ram` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `signature` | `const_uint8_t_array_64_parameter` | — |
+| `public_key` | `const_uint8_t_array_32_parameter` | — |
+| `h_ram` | `const_uint8_t_array_32_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_eddsa_check_equation ( const uint8_t signature [ 64 ] , const uint8_t public_key [ 32 ] , const uint8_t h_ram [ 32 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L23493):**
+**Форма вызова [`crypto_eddsa_check_equation`](../crypto.lm2#L27166):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
@@ -807,17 +825,17 @@ crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `secret_key` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `secret_key` | `uint8_t_array_64_parameter` | — |
+| `public_key` | `uint8_t_array_32_parameter` | — |
+| `seed` | `uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_eddsa_key_pair ( uint8_t secret_key [ 64 ] , uint8_t public_key [ 32 ] , uint8_t seed [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L23744):**
+**Форма вызова [`crypto_eddsa_key_pair`](../crypto.lm2#L27918):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
@@ -837,18 +855,18 @@ crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `c` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `r` | `uint8_t_array_32_parameter` | — |
+| `a` | `const_uint8_t_array_32_parameter` | — |
+| `b` | `const_uint8_t_array_32_parameter` | — |
+| `c` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_eddsa_mul_add ( uint8_t r [ 32 ] , const uint8_t a [ 32 ] , const uint8_t b [ 32 ] , const uint8_t c [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L23658):**
+**Форма вызова [`crypto_eddsa_mul_add`](../crypto.lm2#L27790):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
@@ -868,16 +886,16 @@ crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reduced` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `expanded` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `reduced` | `uint8_t_array_32_parameter` | — |
+| `expanded` | `const_uint8_t_array_64_parameter` | — |
 
 ```c
 void crypto_eddsa_reduce ( uint8_t reduced [ 32 ] , const uint8_t expanded [ 64 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L23616):**
+**Форма вызова [`crypto_eddsa_reduce`](../crypto.lm2#L27831):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
@@ -897,16 +915,16 @@ crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `point` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `scalar` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `point` | `uint8_t_array_32_parameter` | — |
+| `scalar` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_eddsa_scalarbase ( uint8_t point [ 32 ] , const uint8_t scalar [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L23583):**
+**Форма вызова [`crypto_eddsa_scalarbase`](../crypto.lm2#L27726):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
@@ -926,18 +944,18 @@ crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `signature` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `signature` | `uint8_t_array_64_parameter` | — |
+| `secret_key` | `const_uint8_t_array_64_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_eddsa_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L23724):**
+**Форма вызова [`crypto_eddsa_sign`](../crypto.lm2#L27854):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
@@ -957,8 +975,8 @@ crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_messa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x25519` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `eddsa` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `x25519` | `uint8_t_array_32_parameter` | — |
+| `eddsa` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
@@ -966,9 +984,9 @@ void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ]
 
 Конвертация в X25519
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L23605):**
+**Форма вызова [`crypto_eddsa_to_x25519`](../crypto.lm2#L27748):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
@@ -986,8 +1004,8 @@ crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `in` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `out` | `uint8_t_array_32_parameter` | — |
+| `in` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
@@ -995,9 +1013,9 @@ void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 
 Строительные блоки EdDSA
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L23556):**
+**Форма вызова [`crypto_eddsa_trim_scalar`](../crypto.lm2#L27699):**
 
 ```lm2
 crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
@@ -1015,9 +1033,9 @@ crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `secret_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `seed` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
+| `hidden` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `uint8_t_array_32_parameter` | — |
+| `seed` | `uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
@@ -1025,9 +1043,9 @@ void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32
 
 Простое в использовании создание key pair
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L23441):**
+**Форма вызова [`crypto_elligator_key_pair`](../crypto.lm2#L27942):**
 
 ```lm2
 crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_seed)
@@ -1045,16 +1063,16 @@ crypto\monocypher\crypto_elligator_key_pair(input_hidden input_secret_key input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `hidden` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `curve` | `uint8_t_array_32_parameter` | — |
+| `hidden` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_elligator_map ( uint8_t curve [ 32 ] , const uint8_t hidden [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_elligator_map`](../crypto.lm2#L23534):**
+**Форма вызова [`crypto_elligator_map`](../crypto.lm2#L27677):**
 
 ```lm2
 crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
@@ -1074,17 +1092,19 @@ crypto\monocypher\crypto_elligator_map(input_curve input_hidden)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hidden` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `curve` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `tweak` | `c.uint8_t` | — |
+| `hidden` | `uint8_t_array_32_parameter` | — |
+| `curve` | `const_uint8_t_array_32_parameter` | — |
+| `tweak` | `uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_elligator_rev ( uint8_t hidden [ 32 ] , const uint8_t curve [ 32 ] , uint8_t tweak )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L23523):**
+**Форма вызова [`crypto_elligator_rev`](../crypto.lm2#L27820):**
 
 ```lm2
 crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
@@ -1104,10 +1124,10 @@ crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `mac` | `uint8_t_array_16_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
@@ -1121,9 +1141,9 @@ void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t mes
 
 Прямой интерфейс
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305`](../crypto.lm2#L23509):**
+**Форма вызова [`crypto_poly1305`](../crypto.lm2#L27666):**
 
 ```lm2
 crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
@@ -1141,16 +1161,16 @@ crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_poly1305_ctx` | — |
-| `mac` | `c.lmx_systems_monocypher_uint8_t_16_e5f23355cb` | — |
+| `ctx` | `@crypto_poly1305_ctx` | — |
+| `mac` | `uint8_t_array_16_parameter` | — |
 
 ```c
 void crypto_poly1305_final ( crypto_poly1305_ctx * ctx , uint8_t mac [ 16 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L23939):**
+**Форма вызова [`crypto_poly1305_final`](../crypto.lm2#L27368):**
 
 ```lm2
 crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
@@ -1170,16 +1190,16 @@ crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_poly1305_ctx` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `ctx` | `@crypto_poly1305_ctx` | — |
+| `key` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_poly1305_init ( crypto_poly1305_ctx * ctx , const uint8_t key [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L23928):**
+**Форма вызова [`crypto_poly1305_init`](../crypto.lm2#L27344):**
 
 ```lm2
 crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
@@ -1199,17 +1219,17 @@ crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_poly1305_ctx` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_poly1305_ctx` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_poly1305_update ( crypto_poly1305_ctx * ctx , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L23917):**
+**Форма вызова [`crypto_poly1305_update`](../crypto.lm2#L27357):**
 
 ```lm2
 crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
@@ -1229,17 +1249,17 @@ crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hash` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `hash` | `uint8_t_array_64_parameter` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512 ( uint8_t hash [ 64 ] , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512`](../crypto.lm2#L23687):**
+**Форма вызова [`crypto_sha512`](../crypto.lm2#L27881):**
 
 ```lm2
 crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
@@ -1259,16 +1279,16 @@ crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_ctx` | — |
-| `hash` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `ctx` | `@crypto_sha512_ctx` | — |
+| `hash` | `uint8_t_array_64_parameter` | — |
 
 ```c
 void crypto_sha512_final ( crypto_sha512_ctx * ctx , uint8_t hash [ 64 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_final`](../crypto.lm2#L23963):**
+**Форма вызова [`crypto_sha512_final`](../crypto.lm2#L27392):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
@@ -1288,22 +1308,22 @@ crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `@c.uint8_t` | — |
+| `okm` | `@uint8_t` | — |
 | `okm_size` | `size_t` | — |
-| `ikm` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ikm` | `const_uint8_t_ptr` | — |
 | `ikm_size` | `size_t` | — |
-| `salt` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `salt` | `const_uint8_t_ptr` | — |
 | `salt_size` | `size_t` | — |
-| `info` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `info` | `const_uint8_t_ptr` | — |
 | `info_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hkdf ( uint8_t * okm , size_t okm_size , const uint8_t * ikm , size_t ikm_size , const uint8_t * salt , size_t salt_size , const uint8_t * info , size_t info_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L24169):**
+**Форма вызова [`crypto_sha512_hkdf`](../crypto.lm2#L27571):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
@@ -1323,20 +1343,20 @@ crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ik
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `okm` | `@c.uint8_t` | — |
+| `okm` | `@uint8_t` | — |
 | `okm_size` | `size_t` | — |
-| `prk` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `prk` | `const_uint8_t_ptr` | — |
 | `prk_size` | `size_t` | — |
-| `info` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `info` | `const_uint8_t_ptr` | — |
 | `info_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hkdf_expand ( uint8_t * okm , size_t okm_size , const uint8_t * prk , size_t prk_size , const uint8_t * info , size_t info_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L24221):**
+**Форма вызова [`crypto_sha512_hkdf_expand`](../crypto.lm2#L27608):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
@@ -1356,19 +1376,19 @@ crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hmac` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `hmac` | `uint8_t_array_64_parameter` | — |
+| `key` | `const_uint8_t_ptr` | — |
 | `key_size` | `size_t` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac ( uint8_t hmac [ 64 ] , const uint8_t * key , size_t key_size , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L23761):**
+**Форма вызова [`crypto_sha512_hmac`](../crypto.lm2#L27898):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
@@ -1388,16 +1408,16 @@ crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
-| `hmac` | `c.lmx_systems_monocypher_uint8_t_64_58a7865505` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | — |
+| `hmac` | `uint8_t_array_64_parameter` | — |
 
 ```c
 void crypto_sha512_hmac_final ( crypto_sha512_hmac_ctx * ctx , uint8_t hmac [ 64 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L23999):**
+**Форма вызова [`crypto_sha512_hmac_final`](../crypto.lm2#L27428):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
@@ -1417,17 +1437,17 @@ crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
-| `key` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | — |
+| `key` | `const_uint8_t_ptr` | — |
 | `key_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac_init ( crypto_sha512_hmac_ctx * ctx , const uint8_t * key , size_t key_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L23976):**
+**Форма вызова [`crypto_sha512_hmac_init`](../crypto.lm2#L27405):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
@@ -1447,17 +1467,17 @@ crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_hmac_ctx` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_sha512_hmac_ctx` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_hmac_update ( crypto_sha512_hmac_ctx * ctx , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L23988):**
+**Форма вызова [`crypto_sha512_hmac_update`](../crypto.lm2#L27417):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
@@ -1477,7 +1497,7 @@ crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_messag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_ctx` | — |
+| `ctx` | `@crypto_sha512_ctx` | — |
 
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
@@ -1485,9 +1505,9 @@ void crypto_sha512_init ( crypto_sha512_ctx * ctx )
 
 SHA 512 -------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_init`](../crypto.lm2#L24231):**
+**Форма вызова [`crypto_sha512_init`](../crypto.lm2#L27928):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_init(input_ctx)
@@ -1505,17 +1525,17 @@ crypto\monocypher\crypto_sha512_init(input_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx` | `@c.crypto_sha512_ctx` | — |
-| `message` | `c.lmx_systems_monocypher_readonly_uint8_t_d5274311ef` | — |
+| `ctx` | `@crypto_sha512_ctx` | — |
+| `message` | `const_uint8_t_ptr` | — |
 | `message_size` | `size_t` | — |
 
 ```c
 void crypto_sha512_update ( crypto_sha512_ctx * ctx , const uint8_t * message , size_t message_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_sha512_update`](../crypto.lm2#L23952):**
+**Форма вызова [`crypto_sha512_update`](../crypto.lm2#L27381):**
 
 ```lm2
 crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
@@ -1535,16 +1555,18 @@ crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
-| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_16_cf3a646962` | — |
+| `a` | `const_uint8_t_array_16_parameter` | — |
+| `b` | `const_uint8_t_array_16_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_verify16 ( const uint8_t a [ 16 ] , const uint8_t b [ 16 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify16`](../crypto.lm2#L23403):**
+**Форма вызова [`crypto_verify16`](../crypto.lm2#L27034):**
 
 ```lm2
 crypto\monocypher\crypto_verify16(input_a input_b)
@@ -1564,16 +1586,18 @@ crypto\monocypher\crypto_verify16(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `a` | `const_uint8_t_array_32_parameter` | — |
+| `b` | `const_uint8_t_array_32_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_verify32 ( const uint8_t a [ 32 ] , const uint8_t b [ 32 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify32`](../crypto.lm2#L23415):**
+**Форма вызова [`crypto_verify32`](../crypto.lm2#L27046):**
 
 ```lm2
 crypto\monocypher\crypto_verify32(input_a input_b)
@@ -1593,16 +1617,18 @@ crypto\monocypher\crypto_verify32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
-| `b` | `c.lmx_systems_monocypher_readonly_uint8_t_64_07f61291ea` | — |
+| `a` | `const_uint8_t_array_64_parameter` | — |
+| `b` | `const_uint8_t_array_64_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int crypto_verify64 ( const uint8_t a [ 64 ] , const uint8_t b [ 64 ] )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify64`](../crypto.lm2#L23427):**
+**Форма вызова [`crypto_verify64`](../crypto.lm2#L27058):**
 
 ```lm2
 crypto\monocypher\crypto_verify64(input_a input_b)
@@ -1629,9 +1655,9 @@ crypto\monocypher\crypto_verify64(input_a input_b)
 void crypto_wipe ( void * secret , size_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_wipe`](../crypto.lm2#L23772):**
+**Форма вызова [`crypto_wipe`](../crypto.lm2#L27201):**
 
 ```lm2
 crypto\monocypher\crypto_wipe(input_secret input_size)
@@ -1651,17 +1677,17 @@ crypto\monocypher\crypto_wipe(input_secret input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `raw_shared_secret` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `your_secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `their_public_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `raw_shared_secret` | `uint8_t_array_32_parameter` | — |
+| `your_secret_key` | `const_uint8_t_array_32_parameter` | — |
+| `their_public_key` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519 ( uint8_t raw_shared_secret [ 32 ] , const uint8_t your_secret_key [ 32 ] , const uint8_t their_public_key [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519`](../crypto.lm2#L23643):**
+**Форма вызова [`crypto_x25519`](../crypto.lm2#L27775):**
 
 ```lm2
 crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key input_their_public_key)
@@ -1681,16 +1707,16 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `sk` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `pk` | `uint8_t_array_32_parameter` | — |
+| `sk` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519_dirty_fast ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L23566):**
+**Форма вызова [`crypto_x25519_dirty_fast`](../crypto.lm2#L27709):**
 
 ```lm2
 crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
@@ -1710,8 +1736,8 @@ crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `sk` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `pk` | `uint8_t_array_32_parameter` | — |
+| `sk` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
@@ -1719,9 +1745,9 @@ void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 
 "Dirty" версии x25519_public_key(). Используйте с crypto_elligator_rev(). Утечка bit 3 private key.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L23573):**
+**Форма вызова [`crypto_x25519_dirty_small`](../crypto.lm2#L27716):**
 
 ```lm2
 crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
@@ -1739,9 +1765,9 @@ crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blind_salt` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `private_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
-| `curve_point` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `blind_salt` | `uint8_t_array_32_parameter` | — |
+| `private_key` | `const_uint8_t_array_32_parameter` | — |
+| `curve_point` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
@@ -1749,9 +1775,9 @@ void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_k
 
 скаляр "division" Используется для OPRF. Имейте в виду, что экспоненциальное ослепление менее безопасно, чем key exchange Диффи-Хеллмана.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L23631):**
+**Форма вызова [`crypto_x25519_inverse`](../crypto.lm2#L27763):**
 
 ```lm2
 crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input_curve_point)
@@ -1769,8 +1795,8 @@ crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `public_key` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `secret_key` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `public_key` | `uint8_t_array_32_parameter` | — |
+| `secret_key` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
@@ -1781,9 +1807,9 @@ key exchange (X-25519) ----------------------
 Общие секреты не совсем случайны.
 Хэшируйте их, чтобы получить фактический общий ключ.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L23594):**
+**Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L27737):**
 
 ```lm2
 crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
@@ -1801,8 +1827,8 @@ crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `eddsa` | `c.lmx_systems_monocypher_uint8_t_32_8664c8247f` | — |
-| `x25519` | `c.lmx_systems_monocypher_readonly_uint8_t_32_d8f8f1491e` | — |
+| `eddsa` | `uint8_t_array_32_parameter` | — |
+| `x25519` | `const_uint8_t_array_32_parameter` | — |
 
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )
@@ -1810,9 +1836,9 @@ void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ]
 
 Преобразование в EdDSA
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L23545):**
+**Форма вызова [`crypto_x25519_to_eddsa`](../crypto.lm2#L27688):**
 
 ```lm2
 crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)

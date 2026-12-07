@@ -3,29 +3,29 @@
 
 C99Signatures_extras_quirc:
     Facades:
-        quirc_begin :: image\code\quirc\mixed_c_lmx_extras_quirc_struct_quirc_4700b9a224_ref_int_ref_int\qwh_to_ref_c_uint8_t
-        quirc_count :: image\code\quirc\c_lmx_extras_quirc_readonly_struct_quirc_155019fb75\q_to_int
-        quirc_decode :: image\code\quirc\mixed_c_lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62_c_lmx_a60cbad90b97\code_data_to_c_quirc_decode_error_t
-        quirc_destroy :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_4700b9a224\q_to_void
-        quirc_end :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_4700b9a224\q_to_void
-        quirc_extract :: image\code\quirc\mixed_c_lmx_extras_quirc_readonly_struct_quirc_155019fb75_int_c_lmx_56d0579a047e\q_index_code_to_void
-        quirc_flip :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_code_ef84a9df83\code_to_void
-        quirc_new :: image\code\quirc\none\empty_to_c_lmx_extras_quirc_struct_quirc_0e198730ec
-        quirc_resize :: image\code\quirc\mixed_c_lmx_extras_quirc_struct_quirc_4700b9a224_int_int\qwh_to_int
-        quirc_strerror :: image\code\quirc\c_quirc_decode_error_t\err_to_c_lmx_extras_quirc_readonly_char_4ab1ac7b53
-        quirc_version :: image\code\quirc\none\empty_to_c_lmx_extras_quirc_readonly_char_4ab1ac7b53
+        quirc_begin :: image\code\quirc\mixed_ref_struct_quirc_ref_int_ref_int\qwh_to_ref_uint8_t
+        quirc_count :: image\code\quirc\ref_const_struct_quirc\q_to_int
+        quirc_decode :: image\code\quirc\mixed_ref_const_struct_quirc_code_ref_struct_quirc_data\code_data_to_quirc_decode_error_t
+        quirc_destroy :: image\code\quirc\ref_struct_quirc\q_to_void
+        quirc_end :: image\code\quirc\ref_struct_quirc\q_to_void
+        quirc_extract :: image\code\quirc\mixed_ref_const_struct_quirc_int_ref_struct_quirc_code\q_index_code_to_void
+        quirc_flip :: image\code\quirc\ref_struct_quirc_code\code_to_void
+        quirc_new :: image\code\quirc\none\empty_to_ref_struct_quirc
+        quirc_resize :: image\code\quirc\mixed_ref_struct_quirc_int_int\qwh_to_int
+        quirc_strerror :: image\code\quirc\quirc_decode_error_t_arguments\err_to_const_char_ptr
+        quirc_version :: image\code\quirc\none\empty_to_const_char_ptr
     Native:
-        quirc_begin :: image\code\quirc\mixed_c_lmx_extras_quirc_struct_quirc_4700b9a224_ref_int_ref_int\qwh_to_ref_c_uint8_t
-        quirc_count :: image\code\quirc\c_lmx_extras_quirc_readonly_struct_quirc_155019fb75\q_to_int
-        quirc_decode :: image\code\quirc\mixed_c_lmx_extras_quirc_readonly_struct_quirc_code_1a3baf9a62_c_lmx_a60cbad90b97\code_data_to_c_quirc_decode_error_t
-        quirc_destroy :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_4700b9a224\q_to_void
-        quirc_end :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_4700b9a224\q_to_void
-        quirc_extract :: image\code\quirc\mixed_c_lmx_extras_quirc_readonly_struct_quirc_155019fb75_int_c_lmx_56d0579a047e\q_index_code_to_void
-        quirc_flip :: image\code\quirc\c_lmx_extras_quirc_struct_quirc_code_ef84a9df83\code_to_void
-        quirc_new :: image\code\quirc\none\empty_to_c_lmx_extras_quirc_struct_quirc_0e198730ec
-        quirc_resize :: image\code\quirc\mixed_c_lmx_extras_quirc_struct_quirc_4700b9a224_int_int\qwh_to_int
-        quirc_strerror :: image\code\quirc\c_quirc_decode_error_t\err_to_c_lmx_extras_quirc_readonly_char_4ab1ac7b53
-        quirc_version :: image\code\quirc\none\empty_to_c_lmx_extras_quirc_readonly_char_4ab1ac7b53
+        quirc_begin :: image\code\quirc\mixed_ref_struct_quirc_ref_int_ref_int\qwh_to_ref_uint8_t
+        quirc_count :: image\code\quirc\ref_const_struct_quirc\q_to_int
+        quirc_decode :: image\code\quirc\mixed_ref_const_struct_quirc_code_ref_struct_quirc_data\code_data_to_quirc_decode_error_t
+        quirc_destroy :: image\code\quirc\ref_struct_quirc\q_to_void
+        quirc_end :: image\code\quirc\ref_struct_quirc\q_to_void
+        quirc_extract :: image\code\quirc\mixed_ref_const_struct_quirc_int_ref_struct_quirc_code\q_index_code_to_void
+        quirc_flip :: image\code\quirc\ref_struct_quirc_code\code_to_void
+        quirc_new :: image\code\quirc\none\empty_to_ref_struct_quirc
+        quirc_resize :: image\code\quirc\mixed_ref_struct_quirc_int_int\qwh_to_int
+        quirc_strerror :: image\code\quirc\quirc_decode_error_t_arguments\err_to_const_char_ptr
+        quirc_version :: image\code\quirc\none\empty_to_const_char_ptr
 
 C99SignatureIndex_extras_quirc:
     []char: format "lmx.named-c-contracts.v1"

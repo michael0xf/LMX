@@ -21,19 +21,19 @@ C99SignatureData_graphics_gifdec:
 
 C99Signatures_graphics_gifdec:
     Facades:
-        gd_close_gif :: image\gifdec\ref_c_gd_GIF\gif_to_void
-        gd_get_frame :: image\gifdec\ref_c_gd_GIF\gif_to_int
-        gd_is_bgcolor :: image\gifdec\mixed_ref_c_gd_GIF_c_lmx_graphics_gifdec_uint8_t_3_e57197659a\gif_color_to_int
-        gd_open_gif :: image\gifdec\c_lmx_graphics_gifdec_readonly_char_f527171bd6\fname_to_ref_c_gd_GIF
-        gd_render_frame :: image\gifdec\mixed_ref_c_gd_GIF_ref_c_uint8_t\gif_buffer_to_void
-        gd_rewind :: image\gifdec\ref_c_gd_GIF\gif_to_void
+        gd_close_gif :: image\gifdec\ref_gd_GIF\gif_to_void
+        gd_get_frame :: image\gifdec\ref_gd_GIF\gif_to_int
+        gd_is_bgcolor :: image\gifdec\mixed_ref_gd_GIF_uint8_t_array_3_parameter\gif_color_to_int
+        gd_open_gif :: image\gifdec\const_char_ptr\fname_to_ref_gd_GIF
+        gd_render_frame :: image\gifdec\mixed_ref_gd_GIF_ref_uint8_t\gif_buffer_to_void
+        gd_rewind :: image\gifdec\ref_gd_GIF\gif_to_void
     Native:
-        gd_close_gif :: image\gifdec\ref_c_gd_GIF\gif_to_void
-        gd_get_frame :: image\gifdec\ref_c_gd_GIF\gif_to_int
-        gd_is_bgcolor :: image\gifdec\mixed_ref_c_gd_GIF_c_lmx_graphics_gifdec_uint8_t_3_e57197659a\gif_color_to_int
-        gd_open_gif :: image\gifdec\c_lmx_graphics_gifdec_readonly_char_f527171bd6\fname_to_ref_c_gd_GIF
-        gd_render_frame :: image\gifdec\mixed_ref_c_gd_GIF_ref_c_uint8_t\gif_buffer_to_void
-        gd_rewind :: image\gifdec\ref_c_gd_GIF\gif_to_void
+        gd_close_gif :: image\gifdec\ref_gd_GIF\gif_to_void
+        gd_get_frame :: image\gifdec\ref_gd_GIF\gif_to_int
+        gd_is_bgcolor :: image\gifdec\mixed_ref_gd_GIF_uint8_t_array_3_parameter\gif_color_to_int
+        gd_open_gif :: image\gifdec\const_char_ptr\fname_to_ref_gd_GIF
+        gd_render_frame :: image\gifdec\mixed_ref_gd_GIF_ref_uint8_t\gif_buffer_to_void
+        gd_rewind :: image\gifdec\ref_gd_GIF\gif_to_void
     Callbacks:
         application :: C99SignatureData_graphics_gifdec\d_12a619feb5192f70ffae
         comment :: C99SignatureData_graphics_gifdec\d_43ee8bb717645233a5f9

@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | #nestegg context to be freed.  @see nestegg_init |
+| `context` | `@nestegg` | #nestegg context to be freed.  @see nestegg_init |
 
 ```c
 void nestegg_destroy ( nestegg * context )
@@ -23,7 +23,7 @@ Destroy a nestegg context and free associated memory.
 
 **Native result:** `void`.
 
-**Call shape [`nestegg_destroy`](../video.lm2#L2627):**
+**Call shape [`nestegg_destroy`](../video.lm2#L3047):**
 
 ```lm2
 video\nestegg\nestegg_destroy(input_context)
@@ -41,8 +41,10 @@ Source: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `duration` | `@c.uint64_t` | Storage for the queried duration. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `duration` | `@uint64_t` | Storage for the queried duration. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_duration ( nestegg * context , uint64_t * duration )
@@ -53,7 +55,7 @@ Query the duration of the media stream in nanoseconds.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_duration`](../video.lm2#L2343):**
+**Call shape [`nestegg_duration`](../video.lm2#L2704):**
 
 ```lm2
 video\nestegg\nestegg_duration(input_context input_duration)
@@ -71,7 +73,7 @@ Source: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | #nestegg_packet to be freed. @see nestegg_read_packet |
+| `packet` | `@nestegg_packet` | #nestegg_packet to be freed. @see nestegg_read_packet |
 
 ```c
 void nestegg_free_packet ( nestegg_packet * packet )
@@ -81,7 +83,7 @@ Destroy a nestegg_packet and free associated memory.
 
 **Native result:** `void`.
 
-**Call shape [`nestegg_free_packet`](../video.lm2#L2660):**
+**Call shape [`nestegg_free_packet`](../video.lm2#L3080):**
 
 ```lm2
 video\nestegg\nestegg_free_packet(input_packet)
@@ -99,12 +101,14 @@ Source: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `cluster_num` | `unsigned` | Zero-based cluster number; order they appear in cues. |
-| `max_offset` | `c.int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
-| `start_pos` | `@c.int64_t` | Starting offset of the cluster. -1 means non-existant. |
-| `end_pos` | `@c.int64_t` | Starting offset of the cluster. -1 means non-existant or final cluster. |
-| `tstamp` | `@c.uint64_t` | Starting timestamp of the cluster. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `cluster_num` | `uint` | Zero-based cluster number; order they appear in cues. |
+| `max_offset` | `int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
+| `start_pos` | `@int64_t` | Starting offset of the cluster. -1 means non-existant. |
+| `end_pos` | `@int64_t` | Starting offset of the cluster. -1 means non-existant or final cluster. |
+| `tstamp` | `@uint64_t` | Starting timestamp of the cluster. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
@@ -115,7 +119,7 @@ Query the start and end offset for a particular cluster.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_get_cue_point`](../video.lm2#L2442):**
+**Call shape [`nestegg_get_cue_point`](../video.lm2#L2821):**
 
 ```lm2
 video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -133,7 +137,9 @@ Source: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_has_cues ( nestegg * context )
@@ -144,7 +150,7 @@ Query the presence of cues.
 **Result:** 0 The media has no cues.
 1 The media has cues.
 
-**Call shape [`nestegg_has_cues`](../video.lm2#L2611):**
+**Call shape [`nestegg_has_cues`](../video.lm2#L3031):**
 
 ```lm2
 video\nestegg\nestegg_has_cues(input_context)
@@ -162,10 +168,12 @@ Source: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@@c.nestegg` | Storage for the new nestegg context.  @see nestegg_destroy |
-| `io` | `c.nestegg_io` | User supplied IO context. |
-| `callback` | `c.nestegg_log` | Optional logging callback function pointer.  May be NULL. |
-| `max_offset` | `c.int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
+| `context` | `@@nestegg` | Storage for the new nestegg context.  @see nestegg_destroy |
+| `io` | `nestegg_io` | User supplied IO context. |
+| `callback` | `nestegg_log` | Optional logging callback function pointer.  May be NULL. |
+| `max_offset` | `int64_t` | Optional maximum offset to be read. Set -1 to ignore. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
@@ -176,7 +184,7 @@ Initialize a nestegg context. During initialization the parser will read forward
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_init`](../video.lm2#L2599):**
+**Call shape [`nestegg_init`](../video.lm2#L2959):**
 
 ```lm2
 video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -194,8 +202,10 @@ Source: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `offset` | `c.uint64_t` | Absolute offset in bytes. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `offset` | `uint64_t` | Absolute offset in bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_offset_seek ( nestegg * context , uint64_t offset )
@@ -206,7 +216,7 @@ Seek to `offset.` Stream will seek directly to offset. Must be used to seek to t
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_offset_seek`](../video.lm2#L2160):**
+**Call shape [`nestegg_offset_seek`](../video.lm2#L2780):**
 
 ```lm2
 video\nestegg\nestegg_offset_seek(input_context input_offset)
@@ -224,10 +234,12 @@ Source: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `id` | `unsigned` | Codec specific identifer. For VP8, use 1 to get a VP8 encoded frame containing an alpha channel in its Y plane. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `id` | `uint` | Codec specific identifer. For VP8, use 1 to get a VP8 encoded frame containing an alpha channel in its Y plane. |
+| `data` | `@@uchar` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
 | `length` | `@size_t` | Storage for the queried data size. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
@@ -238,7 +250,7 @@ Get a pointer to additional data with identifier `id` of additional packet data.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_additional_data`](../video.lm2#L2311):**
+**Call shape [`nestegg_packet_additional_data`](../video.lm2#L2642):**
 
 ```lm2
 video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -256,8 +268,10 @@ Source: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried chunk count. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `count` | `@uint` | Storage for the queried chunk count. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
@@ -268,7 +282,7 @@ Query the number of data chunks contained in `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_count`](../video.lm2#L2208):**
+**Call shape [`nestegg_packet_count`](../video.lm2#L2581):**
 
 ```lm2
 video\nestegg\nestegg_packet_count(input_packet input_count)
@@ -286,10 +300,12 @@ Source: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `item` | `unsigned` | Zero based chunk item number. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `item` | `uint` | Zero based chunk item number. |
+| `data` | `@@uchar` | Storage for the queried data pointer. The data is owned by the #nestegg_packet packet. |
 | `length` | `@size_t` | Storage for the queried data size. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
@@ -300,7 +316,7 @@ Get a pointer to chunk number `item` of packet data.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_data`](../video.lm2#L2329):**
+**Call shape [`nestegg_packet_data`](../video.lm2#L2660):**
 
 ```lm2
 video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -318,8 +334,10 @@ Source: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `discard_padding` | `@c.int64_t` | pointer to store discard padding in. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `discard_padding` | `@int64_t` | pointer to store discard padding in. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
@@ -330,7 +348,7 @@ Returns discard_padding for given packet
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2235):**
+**Call shape [`nestegg_packet_discard_padding`](../video.lm2#L2539):**
 
 ```lm2
 video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -348,8 +366,10 @@ Source: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `duration` | `@c.uint64_t` | Storage for the queried duration in nanoseconds. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `duration` | `@uint64_t` | Storage for the queried duration in nanoseconds. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
@@ -360,7 +380,7 @@ Query the duration in nanoseconds of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_duration`](../video.lm2#L2277):**
+**Call shape [`nestegg_packet_duration`](../video.lm2#L2608):**
 
 ```lm2
 video\nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -378,7 +398,9 @@ Source: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_encryption ( nestegg_packet * packet )
@@ -396,7 +418,7 @@ encryption infomation read from packet.
 encryption and parition information read from packet.
 -1 Error.
 
-**Call shape [`nestegg_packet_encryption`](../video.lm2#L2643):**
+**Call shape [`nestegg_packet_encryption`](../video.lm2#L3063):**
 
 ```lm2
 video\nestegg\nestegg_packet_encryption(input_packet)
@@ -414,8 +436,10 @@ Source: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `end_offset` | `@c.int64_t` | Storage for the queried offset. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `end_offset` | `@int64_t` | Storage for the queried offset. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
@@ -426,7 +450,7 @@ Query the logical stream position after a packet has been fully read. For Simple
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_end_offset`](../video.lm2#L2250):**
+**Call shape [`nestegg_packet_end_offset`](../video.lm2#L2554):**
 
 ```lm2
 video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -444,7 +468,9 @@ Source: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_has_keyframe ( nestegg_packet * packet )
@@ -457,7 +483,7 @@ Query the keyframe status for a given packet.
 #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Unknown packet keyframe content.
 -1 Error.
 
-**Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L2651):**
+**Call shape [`nestegg_packet_has_keyframe`](../video.lm2#L3071):**
 
 ```lm2
 video\nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -475,9 +501,11 @@ Source: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `iv` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | Storage for queried iv. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `iv` | `const_uchar_ptr_ptr` | Storage for queried iv. |
 | `length` | `@size_t` | Length of returned iv, may be 0. The data is owned by the #nestegg_packet packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
@@ -488,7 +516,7 @@ Query the IV for an encrypted packet. Expects a packet from an encrypted track, 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_iv`](../video.lm2#L2194):**
+**Call shape [`nestegg_packet_iv`](../video.lm2#L2508):**
 
 ```lm2
 video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -506,9 +534,11 @@ Source: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `partition_offsets` | `c.lmx_media_nestegg_uint32_t_const_c9f8aa697f` | Storage for queried offsets. |
-| `num_offsets` | `@c.uint8_t` | Length of returned offsets, may be 0. The data is owned by the #nestegg_packet packet. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `partition_offsets` | `const_uint32_t_ptr_ptr` | Storage for queried offsets. |
+| `num_offsets` | `@uint8_t` | Length of returned offsets, may be 0. The data is owned by the #nestegg_packet packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
@@ -519,7 +549,7 @@ Query the packet for offsets.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_offsets`](../video.lm2#L2177):**
+**Call shape [`nestegg_packet_offsets`](../video.lm2#L2525):**
 
 ```lm2
 video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -537,8 +567,10 @@ Source: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `reference_block` | `@c.int64_t` | pointer to store reference block in. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `reference_block` | `@int64_t` | pointer to store reference block in. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
@@ -549,7 +581,7 @@ Returns reference_block given packet
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_reference_block`](../video.lm2#L2263):**
+**Call shape [`nestegg_packet_reference_block`](../video.lm2#L2567):**
 
 ```lm2
 video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -567,8 +599,10 @@ Source: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `track` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried zero based track index. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `track` | `@uint` | Storage for the queried zero based track index. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
@@ -579,7 +613,7 @@ Query the track number of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_track`](../video.lm2#L2221):**
+**Call shape [`nestegg_packet_track`](../video.lm2#L2594):**
 
 ```lm2
 video\nestegg\nestegg_packet_track(input_packet input_track)
@@ -597,8 +631,10 @@ Source: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | Packet initialized by #nestegg_read_packet. |
-| `tstamp` | `@c.uint64_t` | Storage for the queried timestamp in nanoseconds. |
+| `packet` | `@nestegg_packet` | Packet initialized by #nestegg_read_packet. |
+| `tstamp` | `@uint64_t` | Storage for the queried timestamp in nanoseconds. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
@@ -609,7 +645,7 @@ Query the timestamp in nanoseconds of `packet.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_packet_tstamp`](../video.lm2#L2290):**
+**Call shape [`nestegg_packet_tstamp`](../video.lm2#L2621):**
 
 ```lm2
 video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -627,9 +663,11 @@ Source: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `packet` | `@@c.nestegg_packet` | Storage for the returned nestegg_packet. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `packet` | `@@nestegg_packet` | Storage for the returned nestegg_packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
@@ -640,7 +678,7 @@ Read the last packet for a track without affecting current parser state.
 **Result:** 0       Success.
 -1      Error.
 
-**Call shape [`nestegg_read_last_packet`](../video.lm2#L2560):**
+**Call shape [`nestegg_read_last_packet`](../video.lm2#L2869):**
 
 ```lm2
 video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -658,8 +696,10 @@ Source: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Context returned by #nestegg_init. |
-| `packet` | `@@c.nestegg_packet` | Storage for the returned nestegg_packet. |
+| `context` | `@nestegg` | Context returned by #nestegg_init. |
+| `packet` | `@@nestegg_packet` | Storage for the returned nestegg_packet. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
@@ -671,7 +711,7 @@ Read a packet of media data. A packet consists of one or more chunks of data ass
 0 End of stream.
 -1 Error.
 
-**Call shape [`nestegg_read_packet`](../video.lm2#L2386):**
+**Call shape [`nestegg_read_packet`](../video.lm2#L2676):**
 
 ```lm2
 video\nestegg\nestegg_read_packet(input_context input_packet)
@@ -689,7 +729,9 @@ Source: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_read_reset ( nestegg * context )
@@ -700,7 +742,7 @@ Reset parser state to the last valid state before nestegg_read_packet failed.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_read_reset`](../video.lm2#L2618):**
+**Call shape [`nestegg_read_reset`](../video.lm2#L3038):**
 
 ```lm2
 video\nestegg\nestegg_read_reset(input_context)
@@ -718,8 +760,10 @@ Source: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `frames_out` | `@c.uint64_t` | Storage for the returned total frames count. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `frames_out` | `@uint64_t` | Storage for the returned total frames count. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
@@ -730,7 +774,7 @@ Read total frame count for a track without affecting current parser state.\ This
 **Result:** 0         Success.
 -1        Error.
 
-**Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2357):**
+**Call shape [`nestegg_read_total_frames_count`](../video.lm2#L2718):**
 
 ```lm2
 video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -748,8 +792,10 @@ Source: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | A buffer containing the beginning of a media file. |
+| `buffer` | `const_uchar_ptr` | A buffer containing the beginning of a media file. |
 | `length` | `size_t` | The size of the buffer. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
@@ -760,7 +806,7 @@ Try to determine if the buffer looks like the beginning of a Mkv file.
 **Result:** 0 The file is not a Mkv file.
 1 The file is a Mkv Mkv.
 
-**Call shape [`nestegg_sniff_mkv`](../video.lm2#L2123):**
+**Call shape [`nestegg_sniff_mkv`](../video.lm2#L2483):**
 
 ```lm2
 video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -778,8 +824,10 @@ Source: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | A buffer containing the beginning of a media file. |
+| `buffer` | `const_uchar_ptr` | A buffer containing the beginning of a media file. |
 | `length` | `size_t` | The size of the buffer. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
@@ -790,7 +838,7 @@ Try to determine if the buffer looks like the beginning of a WebM file.
 **Result:** 0 The file is not a WebM file.
 1 The file is a WebM file.
 
-**Call shape [`nestegg_sniff_webm`](../video.lm2#L2131):**
+**Call shape [`nestegg_sniff_webm`](../video.lm2#L2491):**
 
 ```lm2
 video\nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -808,9 +856,11 @@ Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `params` | `@c.nestegg_audio_params` | Storage for the queried audio parameters. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `params` | `@nestegg_audio_params` | Storage for the queried audio parameters. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
@@ -821,7 +871,7 @@ Query the audio parameters specified by `track.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_audio_params`](../video.lm2#L2511):**
+**Call shape [`nestegg_track_audio_params`](../video.lm2#L2837):**
 
 ```lm2
 video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -839,11 +889,13 @@ Source: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `item` | `unsigned` | Zero based chunk item number. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | Storage for the queried data pointer. The data is owned by the #nestegg context. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `item` | `uint` | Zero based chunk item number. |
+| `data` | `@@uchar` | Storage for the queried data pointer. The data is owned by the #nestegg context. |
 | `length` | `@size_t` | Storage for the queried data size. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
@@ -854,7 +906,7 @@ Get a pointer to chunk number `item` of codec initialization data for track.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_data`](../video.lm2#L2580):**
+**Call shape [`nestegg_track_codec_data`](../video.lm2#L2940):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -872,9 +924,11 @@ Source: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried chunk count. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `count` | `@uint` | Storage for the queried chunk count. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
@@ -885,7 +939,7 @@ Query the number of codec initialization chunks for `track.` Each chunk of data 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2478):**
+**Call shape [`nestegg_track_codec_data_count`](../video.lm2#L2886):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -903,8 +957,10 @@ Source: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_codec_id ( nestegg * context , unsigned int track )
@@ -920,7 +976,7 @@ Query the codec ID specified by `track.`
 #NESTEGG_CODEC_UNKNOWN Track codec is unknown.
 -1 Error.
 
-**Call shape [`nestegg_track_codec_id`](../video.lm2#L2402):**
+**Call shape [`nestegg_track_codec_id`](../video.lm2#L2747):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_id(input_context input_track)
@@ -938,10 +994,12 @@ Source: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `content_enc_key_id` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | Storage for queried id. The content encryption key used. Owned by nestegg and will be freed separately. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `content_enc_key_id` | `const_uchar_ptr_ptr` | Storage for queried id. The content encryption key used. Owned by nestegg and will be freed separately. |
 | `content_enc_key_id_length` | `@size_t` | Length of the queried ContentEncKeyId in bytes. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
@@ -952,7 +1010,7 @@ Query the ContentEncKeyId for `track.` Will return an error if the track in not 
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2461):**
+**Call shape [`nestegg_track_content_enc_key_id`](../video.lm2#L2799):**
 
 ```lm2
 video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -970,8 +1028,10 @@ Source: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `tracks` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Storage for the queried track count. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `tracks` | `@uint` | Storage for the queried track count. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_count ( nestegg * context , unsigned int * tracks )
@@ -982,7 +1042,7 @@ Query the number of tracks in the media stream.
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_count`](../video.lm2#L2145):**
+**Call shape [`nestegg_track_count`](../video.lm2#L2690):**
 
 ```lm2
 video\nestegg\nestegg_track_count(input_context input_tracks)
@@ -1000,9 +1060,11 @@ Source: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `duration` | `@c.uint64_t` | Storage for the default duration in nanoseconds. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `duration` | `@uint64_t` | Storage for the default duration in nanoseconds. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
@@ -1013,7 +1075,7 @@ Query the default frame duration for `track.` For a video track, this is typical
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_default_duration`](../video.lm2#L2544):**
+**Call shape [`nestegg_track_default_duration`](../video.lm2#L2903):**
 
 ```lm2
 video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -1031,8 +1093,10 @@ Source: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_encoding ( nestegg * context , unsigned int track )
@@ -1044,7 +1108,7 @@ Query the encoding status for `track.` If a track has multiple encodings the fir
 #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
 -1 Error.
 
-**Call shape [`nestegg_track_encoding`](../video.lm2#L2411):**
+**Call shape [`nestegg_track_encoding`](../video.lm2#L2756):**
 
 ```lm2
 video\nestegg\nestegg_track_encoding(input_context input_track)
@@ -1062,9 +1126,11 @@ Source: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `tstamp` | `c.uint64_t` | Absolute timestamp in nanoseconds. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `tstamp` | `uint64_t` | Absolute timestamp in nanoseconds. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
@@ -1075,7 +1141,7 @@ Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point i
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_seek`](../video.lm2#L2495):**
+**Call shape [`nestegg_track_seek`](../video.lm2#L2920):**
 
 ```lm2
 video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -1093,8 +1159,10 @@ Source: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_type ( nestegg * context , unsigned int track )
@@ -1107,7 +1175,7 @@ Query the type specified by `track.`
 #NESTEGG_TRACK_UNKNOWN Track type is unknown.
 -1 Error.
 
-**Call shape [`nestegg_track_type`](../video.lm2#L2420):**
+**Call shape [`nestegg_track_type`](../video.lm2#L2765):**
 
 ```lm2
 video\nestegg\nestegg_track_type(input_context input_track)
@@ -1125,9 +1193,11 @@ Source: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `track` | `unsigned` | Zero based track number. |
-| `params` | `@c.nestegg_video_params` | Storage for the queried video parameters. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `track` | `uint` | Zero based track number. |
+| `params` | `@nestegg_video_params` | Storage for the queried video parameters. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
@@ -1138,7 +1208,7 @@ Query the video parameters specified by `track.`
 **Result:** 0 Success.
 -1 Error.
 
-**Call shape [`nestegg_track_video_params`](../video.lm2#L2527):**
+**Call shape [`nestegg_track_video_params`](../video.lm2#L2853):**
 
 ```lm2
 video\nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -1156,8 +1226,10 @@ Source: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.nestegg` | Stream context initialized by #nestegg_init. |
-| `scale` | `@c.uint64_t` | Storage for the queried scale factor. |
+| `context` | `@nestegg` | Stream context initialized by #nestegg_init. |
+| `scale` | `@uint64_t` | Storage for the queried scale factor. |
+
+**LMX result type:** `int`.
 
 ```c
 int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
@@ -1171,7 +1243,7 @@ Query the tstamp scale of the media stream in nanoseconds.
 note: Timestamps presented by nestegg have been scaled by this value
 before presentation to the caller.
 
-**Call shape [`nestegg_tstamp_scale`](../video.lm2#L2370):**
+**Call shape [`nestegg_tstamp_scale`](../video.lm2#L2731):**
 
 ```lm2
 video\nestegg\nestegg_tstamp_scale(input_context input_scale)

@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59497) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L66697) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -30,7 +30,7 @@ HDF5 хранит изображение как dataset с соглашения�
 | `buffer` | Пиксели: вход для создания изображения, выход для чтения. |
 | `width`, `height`, `planes`, `interlace`, `npals` | Размеры, число цветовых плоскостей, порядок размещения компонентов и количество связанных палитр. При запросе сведений эти параметры заполняются методом. |
 
-- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L59690)
+- [`image\hdf5\H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943)
 
   --------------------------------------------------------- H5IMget_image_info() получает информацию об изображении с именем `dset_name`, прикрепленном к файлу или группе, указанной идентификатором `loc_id.`.
 
@@ -43,7 +43,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L59690):**
+  **Форма вызова [`H5IMget_image_info`](../../docs/core_catalog/bindings/image.lm2#L66943):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
@@ -55,7 +55,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6f8c147afed5cdb).
 
-- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L59512)
+- [`image\hdf5\H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762)
 
   ------------------------------------------------------------------------- H5IMis_image() запрашивает, является ли dataset с именем `dset_name`, прикрепленный к файлу или группе, указанной идентификатором loc_id, изображением, основанным на спецификации изображения и палитры HDF5.
 
@@ -68,7 +68,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L59512):**
+  **Форма вызова [`H5IMis_image`](../../docs/core_catalog/bindings/image.lm2#L66762):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
@@ -80,7 +80,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93f9ecfbec992cf9).
 
-- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L59664)
+- [`image\hdf5\H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832)
 
   ------------------------------------------------------------------------- H5IMmake_image_24bit() создает и записывает dataset с именем dset_name, прикрепленный к файлу или группе, указанной идентификатором `loc_id.`. Эта function определяет изображение истинного цвета, соответствующее спецификации изображения и палитры HDF5. function предполагает, что данные изображения имеют type #H5T_NATIVE_UCHAR.
 
@@ -95,7 +95,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L59664):**
+  **Форма вызова [`H5IMmake_image_24bit`](../../docs/core_catalog/bindings/image.lm2#L66832):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
@@ -107,7 +107,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ade78b2fc615dd0).
 
-- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L59637)
+- [`image\hdf5\H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855)
 
   ------------------------------------------------------------------------- H5IMmake_image_8bit() создает и записывает dataset с именем dset_name, прикрепленный к файлу или группе, указанным идентификатором `loc_id.`. Атрибуты, соответствующие спецификации изображения и палитры HDF5 для индексированного изображения, прикрепляются к dataset, таким образом идентифицируя его как изображение. Данные изображения имеют type #H5T_NATIVE_UCHAR. Индексированное изображение — это изображение, в котором каждое storage информации о пикселях является index табличной палитры.
 
@@ -120,7 +120,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L59637):**
+  **Форма вызова [`H5IMmake_image_8bit`](../../docs/core_catalog/bindings/image.lm2#L66855):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
@@ -132,7 +132,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e7e8d2ae6af030b7).
 
-- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L59614)
+- [`image\hdf5\H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979)
 
   ------------------------------------------------------------------------- H5IMread_image() считывает dataset с именем `dset_name`, прикрепленный к файлу или группе, указанной идентификатором `loc_id.`.
 
@@ -145,7 +145,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L59614):**
+  **Форма вызова [`H5IMread_image`](../../docs/core_catalog/bindings/image.lm2#L66979):**
 
   ```lm2
   image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
@@ -178,7 +178,7 @@ IndexedImage:
 | `pal_data`, `pal_dims` | Массив цветов и размерности палитры: число записей и компонентов цвета. |
 | `pal_number`, `npals` | Индекс связанной палитры и выходное количество палитр. |
 
-- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L59729)
+- [`image\hdf5\H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961)
 
   -------------------------------------------------------------------------- H5IMget_npalettes() получает количество палитр, связанных с изображением, указанным `image_name.`.
 
@@ -190,7 +190,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L59729):**
+  **Форма вызова [`H5IMget_npalettes`](../../docs/core_catalog/bindings/image.lm2#L66961):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
@@ -202,7 +202,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_82be4e1d59d7de7a).
 
-- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L59575)
+- [`image\hdf5\H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896)
 
   -------------------------------------------------------------------------- H5IMget_palette() получает dataset палитры, идентифицированный `pal_number` (index, начинающийся с нуля), связанный с изображением, указанным `image_name.`
 
@@ -215,7 +215,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L59575):**
+  **Форма вызова [`H5IMget_palette`](../../docs/core_catalog/bindings/image.lm2#L66896):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
@@ -227,7 +227,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33ab86ca06620dbb).
 
-- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L59711)
+- [`image\hdf5\H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876)
 
   -------------------------------------------------------------------------- H5IMget_palette_info() получает размеры dataset палитры, идентифицированного `pal_number` (index, начинающийся с нуля), связанного с изображением, указанным `image_name.`
 
@@ -240,7 +240,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L59711):**
+  **Форма вызова [`H5IMget_palette_info`](../../docs/core_catalog/bindings/image.lm2#L66876):**
 
   ```lm2
   image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
@@ -252,7 +252,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_60999b6b8980e7b8).
 
-- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L59523)
+- [`image\hdf5\H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773)
 
   ------------------------------------------------------------------------- H5IMis_palette() запрашивает, является ли dataset с именем `dset_name`, прикрепленный к файлу или группе, указанным идентификатором `loc_id`, палитрой, основанной на спецификации изображения и палитры HDF5.
 
@@ -265,7 +265,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L59523):**
+  **Форма вызова [`H5IMis_palette`](../../docs/core_catalog/bindings/image.lm2#L66773):**
 
   ```lm2
   image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
@@ -277,7 +277,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a10d797a735c6e4).
 
-- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59544)
+- [`image\hdf5\H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794)
 
   ---------------------------------------------------------- H5IMlink_palette() присоединяет палитру с именем `pal_name` к изображению, указанному `image_name.`. dataset изображения может уже иметь или не иметь прикрепленную палитру. Если да, то array ссылок на палитру расширяется и содержит ссылку на новую палитру.
 
@@ -292,7 +292,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59544):**
+  **Форма вызова [`H5IMlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66794):**
 
   ```lm2
   image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
@@ -304,7 +304,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2e0dcca600760f4b).
 
-- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L59596)
+- [`image\hdf5\H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917)
 
   ------------------------------------------------------------------------- H5IMmake_palette() создает и записывает dataset с именем `pal_name.` Атрибуты, соответствующие спецификации изображения и палитры HDF5, прикрепляются к dataset, таким образом идентифицируя его как палитру. Данные палитры имеют type #H5T_NATIVE_UCHAR.
 
@@ -317,7 +317,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L59596):**
+  **Форма вызова [`H5IMmake_palette`](../../docs/core_catalog/bindings/image.lm2#L66917):**
 
   ```lm2
   image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
@@ -329,7 +329,7 @@ IndexedImage:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e808d7952fd6799).
 
-- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59555)
+- [`image\hdf5\H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805)
 
   -------------------------------------------------------------------------- H5IMunlink_palette() отделяет палитру от изображения, указанного `image_name.`
 
@@ -342,7 +342,7 @@ IndexedImage:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L59555):**
+  **Форма вызова [`H5IMunlink_palette`](../../docs/core_catalog/bindings/image.lm2#L66805):**
 
   ```lm2
   image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)

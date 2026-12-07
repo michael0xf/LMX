@@ -4,6 +4,7 @@ C99Help_base_sparse_grid_hw:
     []char: component "base:sparse_grid_hw"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_sparse_grid_hw.lmx"
     []char: methodGuide "help/base_sparse_grid_hw.md#method-capi_3f328afa80aba66f"
     Brief:

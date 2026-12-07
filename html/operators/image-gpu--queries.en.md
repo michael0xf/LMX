@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-queries"></a>
 ## State and result queries
@@ -30,9 +30,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `id` | Query whose result allows or suppresses subsequent draw commands. |
 | `mode` | Result-wait and interpretation mode. End closes the conditional region without arguments. |
 
-- [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806)
+- [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L32479)
 
-  **Call shape [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806):**
+  **Call shape [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L32479):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRender(input_id input_mode)
@@ -44,9 +44,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a352f64d285bbe22).
 
-- [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812)
+- [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L32485)
 
-  **Call shape [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812):**
+  **Call shape [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L32485):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
@@ -58,9 +58,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_584a734106b0236a).
 
-- [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693)
+- [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8652)
 
-  **Call shape [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693):**
+  **Call shape [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8652):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRenderNVX(input_id)
@@ -72,9 +72,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_de699f34eff81c9e).
 
-- [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163)
+- [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L48609)
 
-  **Call shape [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163):**
+  **Call shape [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L48609):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRender()
@@ -86,9 +86,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1477ea1b673c83ca).
 
-- [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168)
+- [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L48614)
 
-  **Call shape [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168):**
+  **Call shape [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L48614):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNV()
@@ -100,9 +100,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1425cebcc27d767).
 
-- [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173)
+- [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L48619)
 
-  **Call shape [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173):**
+  **Call shape [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L48619):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNVX()
@@ -123,9 +123,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | --- | --- |
 | `id`, `target` | Query and timestamp kind. Extension BeginFrame/EndFrame marks a frame without arguments. |
 
-- [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228)
+- [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L48674)
 
-  **Call shape [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228):**
+  **Call shape [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L48674):**
 
   ```lm2
   image\gpu\sdl\glFrameTerminatorGREMEDY()
@@ -137,9 +137,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_12bcdae4a7f90c5d).
 
-- [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823)
+- [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L32496)
 
-  **Call shape [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823):**
+  **Call shape [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L32496):**
 
   ```lm2
   image\gpu\sdl\glQueryCounter(input_id input_target)
@@ -151,9 +151,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09f62fe48ed27379).
 
-- [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834)
+- [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L32507)
 
-  **Call shape [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834):**
+  **Call shape [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L32507):**
 
   ```lm2
   image\gpu\sdl\glQueryCounterEXT(input_id input_target)
@@ -179,9 +179,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `counterString`, `groupString`, `queryName`, `queryNameLength`, `length`, `nextQueryId` | Counter/group/query names and string capacity/length; nextQueryId returns the next query during enumeration. |
 | `pname`, `marker`, `marker_p` | Counter property or event marker inserted into the measurement stream. |
 
-- [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009)
+- [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8975)
 
-  **Call shape [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009):**
+  **Call shape [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8975):**
 
   ```lm2
   image\gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
@@ -193,9 +193,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_958f3447fbe8f0fc).
 
-- [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241)
+- [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9209)
 
-  **Call shape [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241):**
+  **Call shape [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9209):**
 
   ```lm2
   image\gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
@@ -207,9 +207,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4d1b1571e25271c).
 
-- [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074)
+- [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L44474)
 
-  **Call shape [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074):**
+  **Call shape [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L44474):**
 
   ```lm2
   image\gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
@@ -221,9 +221,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3a90baf0ea30f21).
 
-- [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860)
+- [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30853)
 
-  **Call shape [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860):**
+  **Call shape [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30853):**
 
   ```lm2
   image\gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
@@ -235,9 +235,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0d63e3433312ba).
 
-- [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246)
+- [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9214)
 
-  **Call shape [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246):**
+  **Call shape [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9214):**
 
   ```lm2
   image\gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
@@ -249,9 +249,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30fe5e0352fcdce6).
 
-- [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014)
+- [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8980)
 
-  **Call shape [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014):**
+  **Call shape [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8980):**
 
   ```lm2
   image\gpu\sdl\glEndPerfMonitorAMD(input_monitor)
@@ -263,9 +263,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_95c7859952e91c3b).
 
-- [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251)
+- [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9219)
 
-  **Call shape [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251):**
+  **Call shape [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9219):**
 
   ```lm2
   image\gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
@@ -277,9 +277,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7a97a15fe50c956).
 
-- [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866)
+- [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30859)
 
-  **Call shape [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866):**
+  **Call shape [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30859):**
 
   ```lm2
   image\gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
@@ -291,9 +291,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0c15ff4a8da7b3b).
 
-- [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492)
+- [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L48949)
 
-  **Call shape [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492):**
+  **Call shape [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L48949):**
 
   ```lm2
   image\gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
@@ -305,9 +305,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_935e63e3cc349c40).
 
-- [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117)
+- [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48563)
 
-  **Call shape [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117):**
+  **Call shape [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48563):**
 
   ```lm2
   image\gpu\sdl\glGetInstrumentsSGIX()
@@ -319,9 +319,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aefae7333b8ebd90).
 
-- [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063)
+- [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44463)
 
-  **Call shape [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063):**
+  **Call shape [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44463):**
 
   ```lm2
   image\gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
@@ -333,9 +333,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef73f6a6693ea3bb).
 
-- [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836)
+- [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L34617)
 
-  **Call shape [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836):**
+  **Call shape [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L34617):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
@@ -347,9 +347,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32a96cbc8481d654).
 
-- [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687)
+- [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L42942)
 
-  **Call shape [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687):**
+  **Call shape [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L42942):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
@@ -361,9 +361,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f9f968f3d1ffca3).
 
-- [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447)
+- [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L43684)
 
-  **Call shape [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447):**
+  **Call shape [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L43684):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
@@ -375,9 +375,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bed1275f51ad0b59).
 
-- [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039)
+- [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L44439)
 
-  **Call shape [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039):**
+  **Call shape [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L44439):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
@@ -389,9 +389,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f90c6da301f84e7).
 
-- [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898)
+- [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41522)
 
-  **Call shape [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898):**
+  **Call shape [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41522):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
@@ -403,9 +403,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_986d8047a39f9d40).
 
-- [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613)
+- [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L45841)
 
-  **Call shape [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613):**
+  **Call shape [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L45841):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
@@ -417,9 +417,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c392084e0f059912).
 
-- [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429)
+- [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L43822)
 
-  **Call shape [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429):**
+  **Call shape [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L43822):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
@@ -431,9 +431,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6cb090e359336bd1).
 
-- [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587)
+- [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L45815)
 
-  **Call shape [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587):**
+  **Call shape [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L45815):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
@@ -445,9 +445,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c44d64e9b80c53d).
 
-- [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013)
+- [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44296)
 
-  **Call shape [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013):**
+  **Call shape [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44296):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
@@ -459,9 +459,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7b8480f8ea87fd22).
 
-- [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648)
+- [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L30641)
 
-  **Call shape [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648):**
+  **Call shape [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L30641):**
 
   ```lm2
   image\gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
@@ -473,9 +473,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_283de22d6ecfa44f).
 
-- [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458)
+- [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48915)
 
-  **Call shape [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458):**
+  **Call shape [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48915):**
 
   ```lm2
   image\gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
@@ -487,9 +487,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff8a0b11f0b57220).
 
-- [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639)
+- [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7354)
 
-  **Call shape [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639):**
+  **Call shape [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7354):**
 
   ```lm2
   image\gpu\sdl\glReadInstrumentsSGIX(input_marker)
@@ -501,9 +501,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ba09f717640c72a).
 
-- [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434)
+- [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L32088)
 
-  **Call shape [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434):**
+  **Call shape [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L32088):**
 
   ```lm2
   image\gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
@@ -515,9 +515,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e5fcf5080dfdc21).
 
-- [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298)
+- [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48744)
 
-  **Call shape [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298):**
+  **Call shape [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48744):**
 
   ```lm2
   image\gpu\sdl\glStartInstrumentsSGIX()
@@ -529,9 +529,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7ed05ac4bc0ddbf9).
 
-- [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644)
+- [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7359)
 
-  **Call shape [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644):**
+  **Call shape [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7359):**
 
   ```lm2
   image\gpu\sdl\glStopInstrumentsSGIX(input_marker)
@@ -553,9 +553,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `target` | Measurement kind assigned to a created query. |
 | `n`, `ids`, `id`, `tagIds` | Query/tag count and ID array. Creation fills the array; deletion reads it. |
 
-- [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554)
+- [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L23459)
 
-  **Call shape [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554):**
+  **Call shape [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L23459):**
 
   ```lm2
   image\gpu\sdl\glCreateQueries(input_target input_n input_ids)
@@ -567,9 +567,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a676b15b6ec0b4c).
 
-- [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159)
+- [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L31235)
 
-  **Call shape [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159):**
+  **Call shape [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L31235):**
 
   ```lm2
   image\gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
@@ -581,9 +581,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf59d4ee6a641a2d).
 
-- [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165)
+- [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L31241)
 
-  **Call shape [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165):**
+  **Call shape [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L31241):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueries(input_n input_ids)
@@ -595,9 +595,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d23ebc0c56e703b).
 
-- [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171)
+- [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L31247)
 
-  **Call shape [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171):**
+  **Call shape [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L31247):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueriesARB(input_n input_ids)
@@ -609,9 +609,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67a646feb2528985).
 
-- [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194)
+- [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L31270)
 
-  **Call shape [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194):**
+  **Call shape [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L31270):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
@@ -623,9 +623,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ffcff5d31d5ba69).
 
-- [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025)
+- [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L31098)
 
-  **Call shape [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025):**
+  **Call shape [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L31098):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
@@ -637,9 +637,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d4f8edf4f880db8e).
 
-- [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792)
+- [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L30785)
 
-  **Call shape [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792):**
+  **Call shape [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L30785):**
 
   ```lm2
   image\gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
@@ -651,9 +651,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a8d09652805b820).
 
-- [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798)
+- [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L30791)
 
-  **Call shape [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798):**
+  **Call shape [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L30791):**
 
   ```lm2
   image\gpu\sdl\glGenQueries(input_n input_ids)
@@ -665,9 +665,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d43725530f00454).
 
-- [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804)
+- [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L30797)
 
-  **Call shape [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804):**
+  **Call shape [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L30797):**
 
   ```lm2
   image\gpu\sdl\glGenQueriesARB(input_n input_ids)
@@ -679,9 +679,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6e8caf375e8163).
 
-- [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827)
+- [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L30820)
 
-  **Call shape [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827):**
+  **Call shape [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L30820):**
 
   ```lm2
   image\gpu\sdl\glGenQueriesEXT(input_n input_ids)
@@ -693,9 +693,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6afe8164aed4bc6).
 
-- [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637)
+- [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30630)
 
-  **Call shape [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637):**
+  **Call shape [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30630):**
 
   ```lm2
   image\gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
@@ -707,9 +707,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c970dc5ba08b6a0).
 
-- [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659)
+- [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8618)
 
-  **Call shape [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659):**
+  **Call shape [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8618):**
 
   ```lm2
   image\gpu\sdl\glIsOcclusionQueryNV(input_id)
@@ -721,9 +721,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a56e5728184fdf27).
 
-- [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669)
+- [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8628)
 
-  **Call shape [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669):**
+  **Call shape [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8628):**
 
   ```lm2
   image\gpu\sdl\glIsQuery(input_id)
@@ -735,9 +735,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ef89ccb8e442f1e3).
 
-- [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674)
+- [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8633)
 
-  **Call shape [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674):**
+  **Call shape [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8633):**
 
   ```lm2
   image\gpu\sdl\glIsQueryARB(input_id)
@@ -749,9 +749,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee39751ed2cc461a).
 
-- [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737)
+- [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8696)
 
-  **Call shape [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737):**
+  **Call shape [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8696):**
 
   ```lm2
   image\gpu\sdl\glIsQueryEXT(input_id)
@@ -772,9 +772,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | --- | --- |
 | `target`, `id`, `index` | Measurement kind, result query and stream index for indexed measurements. End closes the active measurement of that kind. |
 
-- [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698)
+- [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8657)
 
-  **Call shape [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698):**
+  **Call shape [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8657):**
 
   ```lm2
   image\gpu\sdl\glBeginOcclusionQueryNV(input_id)
@@ -786,9 +786,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69b239b27bdfd442).
 
-- [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825)
+- [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L23986)
 
-  **Call shape [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825):**
+  **Call shape [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L23986):**
 
   ```lm2
   image\gpu\sdl\glBeginQuery(input_target input_id)
@@ -800,9 +800,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2946a3754956e79d).
 
-- [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831)
+- [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L23993)
 
-  **Call shape [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831):**
+  **Call shape [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L23993):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryARB(input_target input_id)
@@ -814,9 +814,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb0d13e81ddd6472).
 
-- [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860)
+- [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L24023)
 
-  **Call shape [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860):**
+  **Call shape [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L24023):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryEXT(input_target input_id)
@@ -828,9 +828,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80130c6187c27098).
 
-- [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839)
+- [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L25023)
 
-  **Call shape [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839):**
+  **Call shape [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L25023):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
@@ -842,9 +842,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87aa265c2f3caee2).
 
-- [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183)
+- [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L48629)
 
-  **Call shape [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183):**
+  **Call shape [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L48629):**
 
   ```lm2
   image\gpu\sdl\glEndOcclusionQueryNV()
@@ -856,9 +856,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f896a7798143cc90).
 
-- [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887)
+- [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L5443)
 
-  **Call shape [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887):**
+  **Call shape [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L5443):**
 
   ```lm2
   image\gpu\sdl\glEndQuery(input_target)
@@ -870,9 +870,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_148a8f6561adc276).
 
-- [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892)
+- [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L5449)
 
-  **Call shape [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892):**
+  **Call shape [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L5449):**
 
   ```lm2
   image\gpu\sdl\glEndQueryARB(input_target)
@@ -884,9 +884,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_180c13a707fb34e2).
 
-- [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959)
+- [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L5521)
 
-  **Call shape [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959):**
+  **Call shape [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L5521):**
 
   ```lm2
   image\gpu\sdl\glEndQueryEXT(input_target)
@@ -898,9 +898,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe32c7852bb3c8ff).
 
-- [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912)
+- [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L24075)
 
-  **Call shape [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912):**
+  **Call shape [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L24075):**
 
   ```lm2
   image\gpu\sdl\glEndQueryIndexed(input_target input_index)
@@ -923,9 +923,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `pname`, `params` | Result or availability selector and output value storage. |
 | `buffer`, `offset` | GPU result buffer and byte offset. |
 
-- [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315)
+- [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L35850)
 
-  **Call shape [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315):**
+  **Call shape [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L35850):**
 
   ```lm2
   image\gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
@@ -937,9 +937,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cefe715b89b5cd4).
 
-- [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763)
+- [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L36378)
 
-  **Call shape [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763):**
+  **Call shape [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L36378):**
 
   ```lm2
   image\gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
@@ -951,9 +951,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e386a51547322f9f).
 
-- [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532)
+- [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L42844)
 
-  **Call shape [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532):**
+  **Call shape [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L42844):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
@@ -965,9 +965,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_958024e94eae7738).
 
-- [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540)
+- [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L42854)
 
-  **Call shape [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540):**
+  **Call shape [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L42854):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
@@ -979,9 +979,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0227ae0d0dbeffc4).
 
-- [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548)
+- [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L42864)
 
-  **Call shape [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548):**
+  **Call shape [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L42864):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
@@ -993,9 +993,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_316c58cf0e239bc1).
 
-- [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556)
+- [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L42874)
 
-  **Call shape [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556):**
+  **Call shape [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L42874):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
@@ -1007,9 +1007,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3a59074fd1577cb8).
 
-- [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370)
+- [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L24542)
 
-  **Call shape [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370):**
+  **Call shape [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L24542):**
 
   ```lm2
   image\gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
@@ -1021,9 +1021,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00de9c0818a2502e).
 
-- [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701)
+- [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L36312)
 
-  **Call shape [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701):**
+  **Call shape [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L36312):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
@@ -1035,9 +1035,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4e54387b6650cd83).
 
-- [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708)
+- [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36323)
 
-  **Call shape [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708):**
+  **Call shape [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36323):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
@@ -1049,9 +1049,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b735fd3d612b107a).
 
-- [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329)
+- [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L35868)
 
-  **Call shape [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329):**
+  **Call shape [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L35868):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
@@ -1063,9 +1063,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06c78cf87f6cdc85).
 
-- [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336)
+- [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L35879)
 
-  **Call shape [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336):**
+  **Call shape [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L35879):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
@@ -1077,9 +1077,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_20985d72d4953a6f).
 
-- [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356)
+- [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L35903)
 
-  **Call shape [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356):**
+  **Call shape [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L35903):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
@@ -1091,9 +1091,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5dd087352404930).
 
-- [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883)
+- [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L36535)
 
-  **Call shape [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883):**
+  **Call shape [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L36535):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
@@ -1105,9 +1105,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dd631c85eb5925f1).
 
-- [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890)
+- [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36546)
 
-  **Call shape [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890):**
+  **Call shape [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36546):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
@@ -1119,9 +1119,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b71f670cf8a62d85).
 
-- [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770)
+- [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L36389)
 
-  **Call shape [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770):**
+  **Call shape [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L36389):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
@@ -1133,9 +1133,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_229ebe16c1d64647).
 
-- [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777)
+- [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L36400)
 
-  **Call shape [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777):**
+  **Call shape [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L36400):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
@@ -1147,9 +1147,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38a77883db918d75).
 
-- [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790)
+- [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36413)
 
-  **Call shape [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790):**
+  **Call shape [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36413):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
@@ -1161,9 +1161,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_695e4a2a7608c60c).
 
-- [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022)
+- [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L17870)
 
-  **Call shape [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022):**
+  **Call shape [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L17870):**
 
   ```lm2
   image\gpu\sdl\glGetQueryiv(input_target input_pname input_params)
@@ -1175,9 +1175,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_632c1c680bb0f1b4).
 
-- [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029)
+- [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L17880)
 
-  **Call shape [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029):**
+  **Call shape [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L17880):**
 
   ```lm2
   image\gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
@@ -1189,9 +1189,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cca864317faa61).
 
-- [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118)
+- [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L18019)
 
-  **Call shape [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118):**
+  **Call shape [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L18019):**
 
   ```lm2
   image\gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
@@ -1203,9 +1203,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a032f9c1334c955a).
 
-- [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819)
+- [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L43080)
 
-  **Call shape [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819):**
+  **Call shape [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L43080):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
@@ -1217,9 +1217,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aee12e54ff13439).
 
-- [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735)
+- [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L42990)
 
-  **Call shape [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735):**
+  **Call shape [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L42990):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
@@ -1231,9 +1231,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_738df7317f13c77a).
 
-- [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866)
+- [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L43133)
 
-  **Call shape [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866):**
+  **Call shape [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L43133):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
@@ -1245,9 +1245,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5d47fcb58c0e9b3).
 
-- [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850)
+- [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L43117)
 
-  **Call shape [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850):**
+  **Call shape [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L43117):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
@@ -1270,11 +1270,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `desc` | Description whose default values are calculated. |
 | `fmt`, `width`, `height`, `row_align_bytes` | Pixel format, image dimensions and row-byte alignment for pitch calculation. |
 
-- [`image\gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317)
+- [`image\gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L60126)
 
   query current command buffer properties
 
-  **Call shape [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317):**
+  **Call shape [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L60126):**
 
   ```lm2
   image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
@@ -1286,11 +1286,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_838140879eaa6e1a).
 
-- [`image\gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327)
+- [`image\gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L60136)
 
   query command buffer resource state (valid, failed, invalid)
 
-  **Call shape [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327):**
+  **Call shape [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L60136):**
 
   ```lm2
   image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
@@ -1302,11 +1302,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7ecd18d74d578286).
 
-- [`image\gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378)
+- [`image\gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60247)
 
   query the framebuffer desc, with default values patched in
 
-  **Call shape [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378):**
+  **Call shape [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60247):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
@@ -1318,11 +1318,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_46973499858fb29b).
 
-- [`image\gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388)
+- [`image\gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L60257)
 
   query current framebuffer properties
 
-  **Call shape [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388):**
+  **Call shape [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L60257):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
@@ -1334,11 +1334,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a342b8e63fa0d465).
 
-- [`image\gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398)
+- [`image\gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L60267)
 
   query framebuffer resource state (valid or failed)
 
-  **Call shape [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398):**
+  **Call shape [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L60267):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
@@ -1350,11 +1350,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_037e1ee040cc35cc).
 
-- [`image\gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496)
+- [`image\gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60445)
 
   D3D11: get internal buffer resource objects
 
-  **Call shape [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496):**
+  **Call shape [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60445):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
@@ -1366,11 +1366,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_50a0653fa3bea8e9).
 
-- [`image\gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600)
+- [`image\gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60778)
 
   D3D11: get internal image resource objects
 
-  **Call shape [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600):**
+  **Call shape [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60778):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_image_info(input_img)
@@ -1382,11 +1382,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ca06fc0762145145).
 
-- [`image\gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752)
+- [`image\gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61021)
 
   D3D11: get internal pipeline resource objects
 
-  **Call shape [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752):**
+  **Call shape [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61021):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
@@ -1398,11 +1398,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fc6dbc9febb90a87).
 
-- [`image\gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848)
+- [`image\gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61177)
 
   D3D11: get internal sampler resource objects
 
-  **Call shape [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848):**
+  **Call shape [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61177):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
@@ -1414,11 +1414,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_afee6860332f9683).
 
-- [`image\gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939)
+- [`image\gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61298)
 
   D3D11: get internal shader resource objects
 
-  **Call shape [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939):**
+  **Call shape [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61298):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
@@ -1430,11 +1430,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fc09662a54efe2c2).
 
-- [`image\gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039)
+- [`image\gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61478)
 
   D3D11: get internal view resource objects
 
-  **Call shape [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039):**
+  **Call shape [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61478):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_view_info(input_view)
@@ -1446,11 +1446,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_917a2c5203f338a0).
 
-- [`image\gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506)
+- [`image\gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60455)
 
   GL: get internal buffer resource objects
 
-  **Call shape [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506):**
+  **Call shape [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60455):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
@@ -1462,11 +1462,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_40c4068eba976987).
 
-- [`image\gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610)
+- [`image\gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60788)
 
   GL: get internal image resource objects
 
-  **Call shape [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610):**
+  **Call shape [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60788):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_image_info(input_img)
@@ -1478,11 +1478,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7638835bd159df24).
 
-- [`image\gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858)
+- [`image\gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61187)
 
   GL: get internal sampler resource objects
 
-  **Call shape [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858):**
+  **Call shape [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61187):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
@@ -1494,11 +1494,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7f8b0113b465c04b).
 
-- [`image\gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949)
+- [`image\gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61308)
 
   GL: get internal shader resource objects
 
-  **Call shape [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949):**
+  **Call shape [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61308):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_shader_info(input_shd)
@@ -1510,11 +1510,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3788fdb4396a0267).
 
-- [`image\gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049)
+- [`image\gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61488)
 
   GL: get internal view resource objects
 
-  **Call shape [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049):**
+  **Call shape [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61488):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_view_info(input_view)
@@ -1526,11 +1526,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e8b895ded74f4817).
 
-- [`image\gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516)
+- [`image\gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60465)
 
   Metal: get internal __bridge-casted buffer resource objects
 
-  **Call shape [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516):**
+  **Call shape [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60465):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
@@ -1542,11 +1542,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_922b23adc829ee28).
 
-- [`image\gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656)
+- [`image\gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60834)
 
   Metal: get internal __bridge-casted image resource objects
 
-  **Call shape [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656):**
+  **Call shape [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60834):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_image_info(input_img)
@@ -1558,11 +1558,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_62c87473198c2377).
 
-- [`image\gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762)
+- [`image\gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61031)
 
   Metal: get internal __bridge-casted pipeline resource objects
 
-  **Call shape [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762):**
+  **Call shape [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61031):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
@@ -1574,11 +1574,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e28a815c982cbce9).
 
-- [`image\gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868)
+- [`image\gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61197)
 
   Metal: get internal __bridge-casted sampler resource objects
 
-  **Call shape [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868):**
+  **Call shape [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61197):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
@@ -1590,11 +1590,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_162617a4eb23ea01).
 
-- [`image\gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959)
+- [`image\gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61318)
 
   Metal: get internal __bridge-casted shader resource objects
 
-  **Call shape [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959):**
+  **Call shape [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61318):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
@@ -1606,9 +1606,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e6cf78e8b5912925).
 
-- [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241)
+- [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L59199)
 
-  **Call shape [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241):**
+  **Call shape [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L59199):**
 
   ```lm2
   image\gpu\sokol\sg_query_backend()
@@ -1620,11 +1620,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_96ebffc685c00a9b).
 
-- [`image\gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009)
+- [`image\gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L59748)
 
   get resource creation desc struct with their default values replaced
 
-  **Call shape [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009):**
+  **Call shape [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L59748):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_defaults(input_desc)
@@ -1636,11 +1636,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6e6b2b4dbcd182d7).
 
-- [`image\gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467)
+- [`image\gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60416)
 
   get desc structs matching a specific resource (NOTE that not all creation attributes may be provided)
 
-  **Call shape [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467):**
+  **Call shape [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60416):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_desc(input_buf)
@@ -1652,11 +1652,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fa304bbf38b053dd).
 
-- [`image\gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477)
+- [`image\gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60426)
 
   get runtime information about a resource
 
-  **Call shape [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477):**
+  **Call shape [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60426):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_info(input_buf)
@@ -1668,11 +1668,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_61da51dc43fb38d9).
 
-- [`image\gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546)
+- [`image\gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L60495)
 
   assorted query functions
 
-  **Call shape [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546):**
+  **Call shape [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L60495):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_size(input_buf)
@@ -1684,11 +1684,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5c8f02a8b41b6479).
 
-- [`image\gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526)
+- [`image\gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L60475)
 
   get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
-  **Call shape [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526):**
+  **Call shape [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L60475):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_state(input_buf)
@@ -1700,9 +1700,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4a9c4aa72e703ed4).
 
-- [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486)
+- [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L60435)
 
-  **Call shape [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486):**
+  **Call shape [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L60435):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_usage(input_buf)
@@ -1714,11 +1714,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3fd68c8d618a2f18).
 
-- [`image\gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259)
+- [`image\gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59217)
 
   getting information
 
-  **Call shape [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259):**
+  **Call shape [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59217):**
 
   ```lm2
   image\gpu\sokol\sg_query_desc()
@@ -1730,9 +1730,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9613dda770f3bdd6).
 
-- [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275)
+- [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L59233)
 
-  **Call shape [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275):**
+  **Call shape [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L59233):**
 
   ```lm2
   image\gpu\sokol\sg_query_features()
@@ -1744,9 +1744,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_913e3fbfef94c03a).
 
-- [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065)
+- [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L59804)
 
-  **Call shape [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065):**
+  **Call shape [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L59804):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_defaults(input_desc)
@@ -1758,9 +1758,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b951bb50119e04fe).
 
-- [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619)
+- [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L60797)
 
-  **Call shape [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619):**
+  **Call shape [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L60797):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_desc(input_img)
@@ -1772,9 +1772,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_e4947bc504af194f).
 
-- [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693)
+- [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L60748)
 
-  **Call shape [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693):**
+  **Call shape [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L60748):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_height(input_img)
@@ -1786,9 +1786,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_564f665e6e2ecc4a).
 
-- [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628)
+- [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60806)
 
-  **Call shape [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628):**
+  **Call shape [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60806):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_info(input_img)
@@ -1800,9 +1800,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_21c6f9d19c389527).
 
-- [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698)
+- [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L60753)
 
-  **Call shape [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698):**
+  **Call shape [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L60753):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
@@ -1814,9 +1814,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d1cebd2b262780ed).
 
-- [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703)
+- [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L60758)
 
-  **Call shape [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703):**
+  **Call shape [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L60758):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_num_slices(input_img)
@@ -1828,9 +1828,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_933752c1400a4b03).
 
-- [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665)
+- [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L60843)
 
-  **Call shape [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665):**
+  **Call shape [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L60843):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_pixelformat(input_img)
@@ -1842,9 +1842,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_76696e2c84d4b194).
 
-- [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708)
+- [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L60763)
 
-  **Call shape [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708):**
+  **Call shape [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L60763):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_sample_count(input_img)
@@ -1856,9 +1856,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_786b8c8ae07c9c6c).
 
-- [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674)
+- [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L60852)
 
-  **Call shape [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674):**
+  **Call shape [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L60852):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_state(input_img)
@@ -1870,9 +1870,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_065896f5dcd47084).
 
-- [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637)
+- [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L60815)
 
-  **Call shape [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637):**
+  **Call shape [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L60815):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_type(input_img)
@@ -1884,9 +1884,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9d6bc21efdc59f13).
 
-- [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646)
+- [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L60824)
 
-  **Call shape [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646):**
+  **Call shape [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L60824):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_usage(input_img)
@@ -1898,9 +1898,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0bed83970093b06).
 
-- [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713)
+- [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L60768)
 
-  **Call shape [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713):**
+  **Call shape [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L60768):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_width(input_img)
@@ -1912,9 +1912,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_31409ce0de6bd272).
 
-- [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291)
+- [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L59249)
 
-  **Call shape [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291):**
+  **Call shape [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L59249):**
 
   ```lm2
   image\gpu\sokol\sg_query_limits()
@@ -1926,9 +1926,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9bc61ae1ed089dff).
 
-- [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299)
+- [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L59257)
 
-  **Call shape [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299):**
+  **Call shape [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L59257):**
 
   ```lm2
   image\gpu\sokol\sg_query_pass_state()
@@ -1940,9 +1940,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_061c11473983e06d).
 
-- [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094)
+- [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L59833)
 
-  **Call shape [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094):**
+  **Call shape [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L59833):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
@@ -1954,9 +1954,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f2371f69f8d7835c).
 
-- [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771)
+- [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L61040)
 
-  **Call shape [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771):**
+  **Call shape [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L61040):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_desc(input_pip)
@@ -1968,9 +1968,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d8f6a556e966b528).
 
-- [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780)
+- [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61049)
 
-  **Call shape [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780):**
+  **Call shape [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61049):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_info(input_pip)
@@ -1982,9 +1982,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_900be839f7954ef4).
 
-- [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789)
+- [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L61058)
 
-  **Call shape [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789):**
+  **Call shape [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L61058):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_state(input_pip)
@@ -1996,9 +1996,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_eeb94ad81af68dff).
 
-- [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837)
+- [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L61136)
 
-  **Call shape [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837):**
+  **Call shape [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L61136):**
 
   ```lm2
   image\gpu\sokol\sg_query_pixelformat(input_fmt)
@@ -2010,9 +2010,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fcd263ed2a9fb8d1).
 
-- [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327)
+- [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L58567)
 
-  **Call shape [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327):**
+  **Call shape [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L58567):**
 
   ```lm2
   image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
@@ -2024,9 +2024,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7c32289d09b49221).
 
-- [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123)
+- [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L59862)
 
-  **Call shape [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123):**
+  **Call shape [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L59862):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_defaults(input_desc)
@@ -2038,9 +2038,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c997d99414742128).
 
-- [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886)
+- [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L61215)
 
-  **Call shape [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886):**
+  **Call shape [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L61215):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_desc(input_smp)
@@ -2052,9 +2052,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2abd81d11c132762).
 
-- [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895)
+- [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61224)
 
-  **Call shape [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895):**
+  **Call shape [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61224):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_info(input_smp)
@@ -2066,9 +2066,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f2ef24c365f1d6a2).
 
-- [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877)
+- [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L61206)
 
-  **Call shape [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877):**
+  **Call shape [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L61206):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_state(input_smp)
@@ -2080,9 +2080,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_80338e7d46326010).
 
-- [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142)
+- [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L59881)
 
-  **Call shape [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142):**
+  **Call shape [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L59881):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_defaults(input_desc)
@@ -2094,9 +2094,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_76f367949bbaf742).
 
-- [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977)
+- [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L61336)
 
-  **Call shape [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977):**
+  **Call shape [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L61336):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_desc(input_shd)
@@ -2108,9 +2108,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d0fff3c59ed04ae2).
 
-- [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986)
+- [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61345)
 
-  **Call shape [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986):**
+  **Call shape [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61345):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_info(input_shd)
@@ -2122,9 +2122,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3a41ca370044b6e0).
 
-- [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968)
+- [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L61327)
 
-  **Call shape [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968):**
+  **Call shape [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L61327):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_state(input_shd)
@@ -2136,9 +2136,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d7f5a8a008c9a185).
 
-- [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331)
+- [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L59289)
 
-  **Call shape [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331):**
+  **Call shape [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L59289):**
 
   ```lm2
   image\gpu\sokol\sg_query_stats()
@@ -2150,9 +2150,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_eb5a4dfea3f81055).
 
-- [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343)
+- [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L58583)
 
-  **Call shape [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343):**
+  **Call shape [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L58583):**
 
   ```lm2
   image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
@@ -2164,9 +2164,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bcce3b9a755db941).
 
-- [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029)
+- [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L61468)
 
-  **Call shape [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029):**
+  **Call shape [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L61468):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_buffer(input_view)
@@ -2178,9 +2178,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2821b2e6acdc58e6).
 
-- [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171)
+- [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L59910)
 
-  **Call shape [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171):**
+  **Call shape [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L59910):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_defaults(input_desc)
@@ -2192,9 +2192,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8104266ae14e5ce7).
 
-- [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076)
+- [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L61515)
 
-  **Call shape [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076):**
+  **Call shape [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L61515):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_desc(input_view)
@@ -2206,9 +2206,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_354565194343c7fb).
 
-- [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058)
+- [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L61497)
 
-  **Call shape [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058):**
+  **Call shape [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L61497):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_image(input_view)
@@ -2220,9 +2220,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f4f3db78824f8e54).
 
-- [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085)
+- [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61524)
 
-  **Call shape [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085):**
+  **Call shape [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61524):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_info(input_view)
@@ -2234,9 +2234,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b2bb3e0e7a6c446c).
 
-- [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067)
+- [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L61506)
 
-  **Call shape [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067):**
+  **Call shape [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L61506):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_state(input_view)
@@ -2248,9 +2248,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8b18b6daf69b9996).
 
-- [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094)
+- [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L61533)
 
-  **Call shape [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094):**
+  **Call shape [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L61533):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_type(input_view)
@@ -2262,11 +2262,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6a915d035def106d).
 
-- [`image\gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536)
+- [`image\gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60485)
 
   WebGPU: get internal buffer resource objects
 
-  **Call shape [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536):**
+  **Call shape [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60485):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
@@ -2278,11 +2278,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_18305fb882b7ad49).
 
-- [`image\gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684)
+- [`image\gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60862)
 
   WebGPU: get internal image resource objects
 
-  **Call shape [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684):**
+  **Call shape [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60862):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_image_info(input_img)
@@ -2294,11 +2294,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4b55d9ca865250f0).
 
-- [`image\gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799)
+- [`image\gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61068)
 
   WebGPU: get internal pipeline resource objects
 
-  **Call shape [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799):**
+  **Call shape [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61068):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
@@ -2310,11 +2310,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0878d80c07b28f0).
 
-- [`image\gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905)
+- [`image\gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61234)
 
   WebGPU: get internal sampler resource objects
 
-  **Call shape [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905):**
+  **Call shape [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61234):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
@@ -2326,11 +2326,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_3943318bf9880b17).
 
-- [`image\gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996)
+- [`image\gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61355)
 
   WebGPU: get internal shader resource objects
 
-  **Call shape [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996):**
+  **Call shape [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61355):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
@@ -2342,11 +2342,11 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_40f5fd03c87f1157).
 
-- [`image\gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104)
+- [`image\gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61543)
 
   WebGPU: get internal view resource objects
 
-  **Call shape [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104):**
+  **Call shape [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61543):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_view_info(input_view)
@@ -2369,9 +2369,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 | `param`, `buffer`, `count` | Output value/array and array capacity. |
 | `name`, `tagId`, `tagString` | Measurement tag ID/name and text description. |
 
-- [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276)
+- [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L24445)
 
-  **Call shape [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276):**
+  **Call shape [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L24445):**
 
   ```lm2
   image\gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
@@ -2383,9 +2383,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3f0f3c00411d6d55).
 
-- [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761)
+- [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L21725)
 
-  **Call shape [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761):**
+  **Call shape [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L21725):**
 
   ```lm2
   image\gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
@@ -2397,9 +2397,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9a6317bd97ea766e).
 
-- [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
+- [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30034)
 
-  **Call shape [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442):**
+  **Call shape [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30034):**
 
   ```lm2
   image\gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
@@ -2411,9 +2411,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_62959aeffa71e016).
 
-- [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780)
+- [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23938)
 
-  **Call shape [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780):**
+  **Call shape [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23938):**
 
   ```lm2
   image\gpu\sdl\glTestObjectAPPLE(input_object input_name)
@@ -2432,9 +2432,9 @@ For example, a visibility query can measure a simple bounding volume first. A re
 
 No arguments: these methods enable, disable or query frame-statistics collection in the current Sokol context.
 
-- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597)
+- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L59442)
 
-  **Call shape [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597):**
+  **Call shape [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L59442):**
 
   ```lm2
   image\gpu\sokol\sg_disable_stats()
@@ -2446,11 +2446,11 @@ No arguments: these methods enable, disable or query frame-statistics collection
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4ae8db1f0b6a6dd8).
 
-- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603)
+- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L59448)
 
   frame and total stats
 
-  **Call shape [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603):**
+  **Call shape [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L59448):**
 
   ```lm2
   image\gpu\sokol\sg_enable_stats()
@@ -2462,9 +2462,9 @@ No arguments: these methods enable, disable or query frame-statistics collection
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0f85543de587714e).
 
-- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972)
+- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L59059)
 
-  **Call shape [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972):**
+  **Call shape [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L59059):**
 
   ```lm2
   image\gpu\sokol\sg_stats_enabled()

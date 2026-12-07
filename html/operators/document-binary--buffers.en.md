@@ -10,8 +10,8 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2466) | MessagePack readers, writers, tags and trees. |
-| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7817) | CBOR encoding and decoding with semantic tags. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2566) | MessagePack readers, writers, tags and trees. |
+| QCBOR | [Help](../../docs/core_catalog/bindings/storage_extra_qcbor.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L8297) | CBOR encoding and decoding with semantic tags. |
 
 <a id="purpose-buffers"></a>
 ## Byte buffers
@@ -27,11 +27,11 @@ A buffer is described by an address and length; a slice changes the available ra
 | `uOffset`, `uAmount` | A byte offset, slice length or new buffer length. Realloc variants take the old allocation, used length and required capacity. |
 | `BytesToSearch`, `BytesToFind`, `szString`, `value`, `d`, `f`, `u32`, `u64` | A searched/search range, string or scalar to convert between a number and its bit representation. |
 
-- [`document\binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7949)
+- [`document\binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8609)
 
   Deprecated function; use UsefulBuf_Unconst() instead
 
-  **Call shape [`UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7949):**
+  **Call shape [`UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8609):**
 
   ```lm2
   document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
@@ -43,7 +43,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_dfdf32dc9e30824c).
 
-- [`document\binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8023)
+- [`document\binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8657)
 
   Copy a `double` to a `uint64_t.`
 
@@ -53,7 +53,7 @@ A buffer is described by an address and length; a slice changes the available ra
   such. The optimizer usually reduces this to a simple assignment.  This
   is a crusty corner of C.
 
-  **Call shape [`UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8023):**
+  **Call shape [`UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8657):**
 
   ```lm2
   document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
@@ -65,7 +65,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4b715c57f13a7bf5).
 
-- [`document\binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8036)
+- [`document\binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8670)
 
   Copy a `float` to a `uint32_t.`
 
@@ -75,7 +75,7 @@ A buffer is described by an address and length; a slice changes the available ra
   such. The optimizer usually reduces this to a simple assignment.  This
   is a crusty corner of C.
 
-  **Call shape [`UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8036):**
+  **Call shape [`UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8670):**
 
   ```lm2
   document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
@@ -87,7 +87,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_e16f6e2fe5fb164a).
 
-- [`document\binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L7997)
+- [`document\binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14266)
 
   Copy a `uint32_t` to a `float.`
 
@@ -97,7 +97,7 @@ A buffer is described by an address and length; a slice changes the available ra
   such. The optimizer usually reduces this to a simple assignment.  This
   is a crusty corner of C.
 
-  **Call shape [`UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L7997):**
+  **Call shape [`UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14266):**
 
   ```lm2
   document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
@@ -109,7 +109,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_ea9a170f317f4156).
 
-- [`document\binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L8010)
+- [`document\binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14279)
 
   Copy a `uint64_t` to a `double.`
 
@@ -119,7 +119,7 @@ A buffer is described by an address and length; a slice changes the available ra
   such. The optimizer usually reduces this to a simple assignment.  This
   is a crusty corner of C.
 
-  **Call shape [`UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L8010):**
+  **Call shape [`UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14279):**
 
   ```lm2
   document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
@@ -131,7 +131,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bd6d3460d6c03efb).
 
-- [`document\binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L7939)
+- [`document\binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8599)
 
   Compare one `UsefulBufC` to another.
 
@@ -149,7 +149,7 @@ A buffer is described by an address and length; a slice changes the available ra
   or 0. (This doesn't return the difference between the first
   non-matching byte like `memcmp`() ).
 
-  **Call shape [`UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L7939):**
+  **Call shape [`UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8599):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
@@ -161,13 +161,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c2ae643063f79042).
 
-- [`document\binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L7972)
+- [`document\binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8632)
 
   Convert a non-const `UsefulBuf` to a const `UsefulBufC`.
 
   **Result:** A `UsefulBufC` struct.
 
-  **Call shape [`UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L7972):**
+  **Call shape [`UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8632):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Const(input_UB)
@@ -179,7 +179,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_9bccb28bb47a3268).
 
-- [`document\binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8103)
+- [`document\binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8737)
 
   Copy one `UsefulBuf` into another.
 
@@ -194,7 +194,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   The results are undefined if `Dest` and `Src` overlap.
 
-  **Call shape [`UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8103):**
+  **Call shape [`UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8737):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
@@ -206,7 +206,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_c8e093749f219639).
 
-- [`document\binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8176)
+- [`document\binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8775)
 
   Copy one `UsefulBuf` into another at an offset.
 
@@ -224,7 +224,7 @@ A buffer is described by an address and length; a slice changes the available ra
   uOffset. The `UsefulBufC` returned starts at the beginning of @c
   Dest and goes to `Src.len` @c + `uOffset.`
 
-  **Call shape [`UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8176):**
+  **Call shape [`UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8775):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
@@ -236,7 +236,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_3352a2a4d7e95321).
 
-- [`document\binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8121)
+- [`document\binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8755)
 
   Copy a pointer into a `UsefulBuf`.
 
@@ -249,7 +249,7 @@ A buffer is described by an address and length; a slice changes the available ra
   Note that like `memcpy`(), the pointers are not checked and this
   will crash, rather than return 1 if they are `NULL` or invalid.
 
-  **Call shape [`UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8121):**
+  **Call shape [`UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8755):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
@@ -261,13 +261,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1f9d7b8469ffcbd8).
 
-- [`document\binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L7896)
+- [`document\binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8457)
 
   Find one `UsefulBufC` in another.
 
   **Result:** Position of found bytes or `SIZE_MAX` if not found.
 
-  **Call shape [`UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L7896):**
+  **Call shape [`UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8457):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
@@ -279,13 +279,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_23e430ef57d7f276).
 
-- [`document\binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L7984)
+- [`document\binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8644)
 
   Convert a NULL-terminated string to a `UsefulBufC`.
 
   **Result:** A `UsefulBufC` struct.
 
-  **Call shape [`UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L7984):**
+  **Call shape [`UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8644):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
@@ -297,13 +297,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_b643648dbec04c9d).
 
-- [`document\binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8064)
+- [`document\binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8698)
 
   Returns a truncation of a `UsefulBufC`.
 
   **Result:** A `UsefulBufC` that is the head of UB.
 
-  **Call shape [`UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8064):**
+  **Call shape [`UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8698):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
@@ -315,13 +315,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_92847b32252a79db).
 
-- [`document\binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8087)
+- [`document\binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8721)
 
   Convert an offset to a pointer with bounds checking.
 
   **Result:** `NULL` if `uOffset` is out of range, a pointer into the buffer if not.
 
-  **Call shape [`UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8087):**
+  **Call shape [`UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8721):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
@@ -333,13 +333,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_76db48a509829d46).
 
-- [`document\binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8050)
+- [`document\binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8684)
 
   Convert a pointer to an offset with bounds checking.
 
   **Result:** SIZE_MAX if `p` is out of range, the byte offset if not.
 
-  **Call shape [`UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8050):**
+  **Call shape [`UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8684):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
@@ -351,11 +351,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_725fdb1a84fd8a09).
 
-- [`document\binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8135)
+- [`document\binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8789)
 
   Set all bytes in a `UsefulBuf` to a value, for example to 0.
 
-  **Call shape [`UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8135):**
+  **Call shape [`UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8789):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
@@ -367,7 +367,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_4e760c14a9b7c179).
 
-- [`document\binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8074)
+- [`document\binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8708)
 
   Returns bytes from the end of a `UsefulBufC`.
 
@@ -378,7 +378,7 @@ A buffer is described by an address and length; a slice changes the available ra
   be a `UsefulBufC` with a `NULL` `ptr` and `len` with the length
   of the tail.
 
-  **Call shape [`UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8074):**
+  **Call shape [`UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8708):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
@@ -390,7 +390,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_bd2e1d39eaa3fdf9).
 
-- [`document\binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7960)
+- [`document\binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8620)
 
   Convert a const `UsefulBufC` to a non-const `UsefulBuf`.
 
@@ -406,7 +406,7 @@ A buffer is described by an address and length; a slice changes the available ra
   If the -Wcast-qual warning is enabled, this function can be used to
   avoid that warning.
 
-  **Call shape [`UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L7960):**
+  **Call shape [`UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8620):**
 
   ```lm2
   document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
@@ -418,7 +418,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_69cbcf69bbae1829).
 
-- [`document\binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L12763)
+- [`document\binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13363)
 
   Copies the valid data into a supplied buffer
 
@@ -429,7 +429,7 @@ A buffer is described by an address and length; a slice changes the available ra
   This is the same as UsefulOutBuf_OutUBuf() except it copies the
   data to `Dest.`
 
-  **Call shape [`UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L12763):**
+  **Call shape [`UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13363):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
@@ -451,13 +451,13 @@ A buffer is described by an address and length; a slice changes the available ra
 | `s1`, `s2` | A searched/search range, string or scalar to convert between a number and its bit representation. |
 | `track`, `n`, `type`, `read`, `count`, `cancel` | Track records unfinished MessagePack containers; type/count describes expected content, and cancel selects cancellation on completion. |
 
-- [`document\binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L12676)
+- [`document\binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13276)
 
   Check if there are unconsumed bytes.
 
   **Result:** 1 if `uLen` bytes are available after the cursor, and 0 if not.
 
-  **Call shape [`UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L12676):**
+  **Call shape [`UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13276):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
@@ -469,7 +469,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_8aa3c2ed845bd439).
 
-- [`document\binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L13505)
+- [`document\binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14087)
 
   Returns the number of bytes from the cursor to the end of the buffer, the unconsumed bytes.
 
@@ -477,7 +477,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   Returns 0 if the cursor is invalid or corruption of the
 
-  **Call shape [`UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L13505):**
+  **Call shape [`UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14087):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
@@ -489,11 +489,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_1ff3f3cbafe681ee).
 
-- [`document\binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12648)
+- [`document\binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13248)
 
   Initialize the `UsefulInputBuf` structure before use.
 
-  **Call shape [`UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12648):**
+  **Call shape [`UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13248):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
@@ -505,13 +505,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_090b7ece90da8e86).
 
-- [`document\binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L12735)
+- [`document\binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13335)
 
   Convert an offset to a pointer with bounds checking.
 
   **Result:** `NULL` if `uOffset` is out of range, a pointer into the buffer if not.
 
-  **Call shape [`UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L12735):**
+  **Call shape [`UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13335):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
@@ -523,13 +523,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_295e955ec2ea11c5).
 
-- [`document\binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L12662)
+- [`document\binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13262)
 
   Convert a pointer to an offset with bounds checking.
 
   **Result:** SIZE_MAX if `p` is out of range, the byte offset if not.
 
-  **Call shape [`UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L12662):**
+  **Call shape [`UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13262):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
@@ -541,11 +541,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_f66f3cde0c13c06d).
 
-- [`document\binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L12748)
+- [`document\binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13348)
 
   Sets the current position in input buffer.
 
-  **Call shape [`UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L12748):**
+  **Call shape [`UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13348):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
@@ -557,11 +557,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7c0917e9544d7865).
 
-- [`document\binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L12692)
+- [`document\binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13292)
 
   Alters the input buffer length (use with caution).
 
-  **Call shape [`UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L12692):**
+  **Call shape [`UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13292):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
@@ -573,7 +573,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_95c7ba6872b8f74d).
 
-- [`document\binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L13520)
+- [`document\binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14102)
 
   Returns current position in input buffer.
 
@@ -581,7 +581,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   The position that the next bytes will be returned from.
 
-  **Call shape [`UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L13520):**
+  **Call shape [`UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14102):**
 
   ```lm2
   document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
@@ -593,11 +593,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_417b88f3c419c22d).
 
-- [`document\binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12777)
+- [`document\binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13377)
 
   Initialize and supply the actual output buffer.
 
-  **Call shape [`UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L12777):**
+  **Call shape [`UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13377):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
@@ -609,13 +609,13 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_06369861423ea7f4).
 
-- [`document\binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L13557)
+- [`document\binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14191)
 
   Returns the resulting valid data in a UsefulOutBuf
 
   **Result:** The valid data in `UsefulOutBuf` or
 
-  **Call shape [`UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L13557):**
+  **Call shape [`UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14191):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
@@ -627,11 +627,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_810db30a2202313c).
 
-- [`document\binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L13619)
+- [`document\binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14253)
 
   Reset a `UsefulOutBuf` for re use.
 
-  **Call shape [`UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L13619):**
+  **Call shape [`UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14253):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
@@ -643,7 +643,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_cd1f87281ac2aeb8).
 
-- [`document\binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13546)
+- [`document\binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14180)
 
   Retrieve the storage buffer passed in to UsefulOutBuf_Init().
 
@@ -653,7 +653,7 @@ A buffer is described by an address and length; a slice changes the available ra
   or the error state. It just returns the exact `UsefulOutBuf` given
   to UsefulOutBuf_Init().
 
-  **Call shape [`UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L13546):**
+  **Call shape [`UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14180):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
@@ -665,7 +665,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_7a331a9f0c70b06c).
 
-- [`document\binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L13608)
+- [`document\binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14242)
 
   Returns number of bytes unused used in the output buffer.
 
@@ -675,7 +675,7 @@ A buffer is described by an address and length; a slice changes the available ra
   UsefulOutBuf_InsertUsefulBuf() it is usually not necessary to use
   this.
 
-  **Call shape [`UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L13608):**
+  **Call shape [`UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14242):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
@@ -687,11 +687,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_6c47d7af4008f724).
 
-- [`document\binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L12847)
+- [`document\binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13447)
 
   Return a substring of the output data.
 
-  **Call shape [`UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L12847):**
+  **Call shape [`UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13447):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
@@ -703,7 +703,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_51f10a6b22e2793d).
 
-- [`document\binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13083)
+- [`document\binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13565)
 
   Returns 1 if some number of bytes will fit in the `UsefulOutBuf`.
 
@@ -713,7 +713,7 @@ A buffer is described by an address and length; a slice changes the available ra
   UsefulOutBuf_InsertUsefulBuf() it is usually not necessary to use
   this.
 
-  **Call shape [`UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13083):**
+  **Call shape [`UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13565):**
 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
@@ -725,11 +725,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_qcbor.md#method-capi_03a3139762255a69).
 
-- [`document\binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3284)
+- [`document\binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L2876)
 
   If we don't have these stdlib functions, we need to define them ourselves. Either way we give them a lowercase name to make the code a bit nicer.
 
-  **Call shape [`mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3284):**
+  **Call shape [`mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L2876):**
 
   ```lm2
   document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
@@ -741,9 +741,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7f3c487420302135).
 
-- [`document\binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L3298)
+- [`document\binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5524)
 
-  **Call shape [`mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L3298):**
+  **Call shape [`mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5524):**
 
   ```lm2
   document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
@@ -755,9 +755,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c28efe8fadb386c2).
 
-- [`document\binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3703)
+- [`document\binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3321)
 
-  **Call shape [`mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3703):**
+  **Call shape [`mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3321):**
 
   ```lm2
   document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
@@ -769,9 +769,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2fcbb0bef9570f2f).
 
-- [`document\binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3717)
+- [`document\binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3335)
 
-  **Call shape [`mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3717):**
+  **Call shape [`mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3335):**
 
   ```lm2
   document\binary\mpack\mpack_memset(input_s input_c input_n)
@@ -783,9 +783,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_be280d428c24c804).
 
-- [`document\binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3731)
+- [`document\binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3349)
 
-  **Call shape [`mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3731):**
+  **Call shape [`mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3349):**
 
   ```lm2
   document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
@@ -797,9 +797,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_64891af5a8ecc44f).
 
-- [`document\binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2643)
+- [`document\binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2692)
 
-  **Call shape [`mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2643):**
+  **Call shape [`mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2692):**
 
   ```lm2
   document\binary\mpack\mpack_strlen(input_s)
@@ -811,9 +811,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7c2f294203b31359).
 
-- [`document\binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4968)
+- [`document\binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4720)
 
-  **Call shape [`mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4968):**
+  **Call shape [`mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4720):**
 
   ```lm2
   document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
@@ -825,9 +825,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d0cb2a3da6325197).
 
-- [`document\binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6364)
+- [`document\binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6626)
 
-  **Call shape [`mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6364):**
+  **Call shape [`mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6626):**
 
   ```lm2
   document\binary\mpack\mpack_track_check_empty(input_track)
@@ -839,9 +839,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ef1a84815bd8789d).
 
-- [`document\binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4937)
+- [`document\binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4689)
 
-  **Call shape [`mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4937):**
+  **Call shape [`mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4689):**
 
   ```lm2
   document\binary\mpack\mpack_track_destroy(input_track input_cancel)
@@ -853,9 +853,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b59c1ad5c7ee956e).
 
-- [`document\binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4948)
+- [`document\binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4700)
 
-  **Call shape [`mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4948):**
+  **Call shape [`mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4700):**
 
   ```lm2
   document\binary\mpack\mpack_track_element(input_track input_read)
@@ -867,9 +867,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6cbd3aa6c8fd97ca).
 
-- [`document\binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6369)
+- [`document\binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6631)
 
-  **Call shape [`mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6369):**
+  **Call shape [`mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6631):**
 
   ```lm2
   document\binary\mpack\mpack_track_grow(input_track)
@@ -881,11 +881,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_366c92f569ac4c7e).
 
-- [`document\binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6376)
+- [`document\binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6638)
 
   seems like a reasonable number. we grow by doubling, and it only needs to be as long as the maximum depth of the message.
 
-  **Call shape [`mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6376):**
+  **Call shape [`mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6638):**
 
   ```lm2
   document\binary\mpack\mpack_track_init(input_track)
@@ -897,9 +897,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_08a69a416692ac63).
 
-- [`document\binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4987)
+- [`document\binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4650)
 
-  **Call shape [`mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4987):**
+  **Call shape [`mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4650):**
 
   ```lm2
   document\binary\mpack\mpack_track_pop(input_track input_type)
@@ -911,9 +911,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_459b045256e82eab).
 
-- [`document\binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4993)
+- [`document\binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4656)
 
-  **Call shape [`mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4993):**
+  **Call shape [`mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4656):**
 
   ```lm2
   document\binary\mpack\mpack_track_pop_builder(input_track input_type)
@@ -925,9 +925,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6bccdaa52911a72f).
 
-- [`document\binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L5014)
+- [`document\binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4677)
 
-  **Call shape [`mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L5014):**
+  **Call shape [`mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4677):**
 
   ```lm2
   document\binary\mpack\mpack_track_push(input_track input_type input_count)
@@ -939,11 +939,11 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ad49a0c43b82f4).
 
-- [`document\binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5000)
+- [`document\binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4663)
 
   TODO dedupe this
 
-  **Call shape [`mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5000):**
+  **Call shape [`mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4663):**
 
   ```lm2
   document\binary\mpack\mpack_track_push_builder(input_track input_type)
@@ -955,9 +955,9 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d5d14000b42250bf).
 
-- [`document\binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4975)
+- [`document\binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4727)
 
-  **Call shape [`mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4975):**
+  **Call shape [`mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4727):**
 
   ```lm2
   document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)

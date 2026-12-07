@@ -12,11 +12,11 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L217) | genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации. |
-| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L389) | Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов. |
+| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L267) | genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации. |
+| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L469) | Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов. |
 | Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L10) | Построение и обучение полносвязных нейронных сетей. |
-| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L6938) | Обучение сети с одним скрытым слоем. |
-| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L3705) | Компактное исполнение нейронных сетей для встраиваемых систем. |
+| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L7679) | Обучение сети с одним скрытым слоем. |
+| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L3985) | Компактное исполнение нейронных сетей для встраиваемых систем. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -27,17 +27,17 @@
 
 ```lm2
 GenannLinearExample:
-    c.lmx_genann_genann_readonly_genann_5be5289624: ann
+    @ml\genann\const_genann: ann
     double: a
     return: double
     run:
-        @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann_act_linear
+        @C99Signatures_genann_genann\Facades\genann_act_linear: linear ml\genann\genann_act_linear
         return: linear(ann := ann, a := a)
 ```
 
-Подключаются `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` и выбранные нативные объявления Genann. Внешний вызывающий передаёт `ann` и `a` в DATA примера; пример передаёт их в отдельный DATA адаптера. Статус исполнения: `NOT_RUN`.
+Подключаются `bindings/ml.lm2`, `signatures/components/genann_genann.lmx` и выбранные нативные объявления Genann. Локальное описание `ml\genann\const_genann` сохраняет C-тип `const genann`; знак `@` добавляет уровень указателя, требуемый для `ann`. Внешний вызывающий передаёт `ann` и `a` в DATA примера; пример передаёт их в отдельный DATA адаптера. Статус исполнения: `NOT_RUN`.
 
-[Исходник примера](../../docs/core_catalog/signatures/examples/usage.lm2#L26).
+[Исходник примера](../../docs/core_catalog/signatures/examples/usage.lm2#L24).
 
 ## Связанные группы
 
@@ -71,11 +71,11 @@ GenannLinearExample:
 | `num_dim`, `n_d`, `dim`, `shape`, `dec_bit`, `bitwidth` | Число осей, размеры, число дробных битов и разрядность элементов создаваемого тензора. |
 | `src`, `des`, `offset`, `flag`, `x` | Источник/назначение копирования, смещение и флаги; при привязке входов сети `x` содержит адреса данных. |
 
-- [`ml\chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L5276)
+- [`ml\chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L4555)
 
   (устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова [`chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L5276):**
+  **Форма вызова [`chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L4555):**
 
   ```lm2
   ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
@@ -87,11 +87,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_53abb74e81bf1a55).
 
-- [`ml\genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L226)
+- [`ml\genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L442)
 
   Возвращает новую копию an.
 
-  **Форма вызова [`genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L226):**
+  **Форма вызова [`genann_copy`](../../docs/core_catalog/bindings/ml.lm2#L442):**
 
   ```lm2
   ml\genann\genann_copy(input_ann)
@@ -103,11 +103,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2abeb2ab6b304ac7).
 
-- [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L252)
+- [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312)
 
   Создает и возвращает новую запись.
 
-  **Форма вызова [`genann_init`](../../docs/core_catalog/bindings/ml.lm2#L252):**
+  **Форма вызова [`genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312):**
 
   ```lm2
   ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
@@ -119,11 +119,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_43af6dcbdac5233e).
 
-- [`ml\hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L5284)
+- [`ml\hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4563)
 
   устарел.
 
-  **Форма вызова [`hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L5284):**
+  **Форма вызова [`hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L4563):**
 
   ```lm2
   ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
@@ -135,9 +135,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2509e8fcef52db6d).
 
-- [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204)
+- [`ml\kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1389)
 
-  **Форма вызова [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1204):**
+  **Форма вызова [`kann_clone`](../../docs/core_catalog/bindings/ml.lm2#L1389):**
 
   ```lm2
   ml\kann\kann_clone(input_a input_batch_size)
@@ -149,11 +149,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8fb2804d47c5dcac).
 
-- [`ml\kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1244)
+- [`ml\kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1429)
 
   Скопируйте внутренние значения обратно в узел
 
-  **Форма вызова [`kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1244):**
+  **Форма вызова [`kann_copy_mt`](../../docs/core_catalog/bindings/ml.lm2#L1429):**
 
   ```lm2
   ml\kann\kann_copy_mt(input_a input_mbs input_i)
@@ -165,13 +165,13 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_82c432d9de452161).
 
-- [`ml\kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1123)
+- [`ml\kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1530)
 
   Привязка array float к узлам подачи
 
   **Результат:** количество совпадающих узлов подачи
 
-  **Форма вызова [`kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1123):**
+  **Форма вызова [`kann_feed_bind`](../../docs/core_catalog/bindings/ml.lm2#L1530):**
 
   ```lm2
   ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
@@ -195,9 +195,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bc4f64cd69969f61).
 
-- [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475)
+- [`ml\kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L565)
 
-  **Форма вызова [`kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L475):**
+  **Форма вызова [`kann_new_bias`](../../docs/core_catalog/bindings/ml.lm2#L565):**
 
   ```lm2
   ml\kann\kann_new_bias(input_n)
@@ -227,9 +227,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bd684aa8ac206336).
 
-- [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535)
+- [`ml\kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1542)
 
-  **Форма вызова [`kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L535):**
+  **Форма вызова [`kann_new_scalar`](../../docs/core_catalog/bindings/ml.lm2#L1542):**
 
   ```lm2
   ml\kann\kann_new_scalar(input_flag input_x)
@@ -241,9 +241,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_2d3c75130d9276bc).
 
-- [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466)
+- [`ml\kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L556)
 
-  **Форма вызова [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L466):**
+  **Форма вызова [`kann_new_weight`](../../docs/core_catalog/bindings/ml.lm2#L556):**
 
   ```lm2
   ml\kann\kann_new_weight(input_n_row input_n_col)
@@ -255,11 +255,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_14cc94c50803edbc).
 
-- [`ml\new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L5312)
+- [`ml\new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4591)
 
   инициализировать/создать новый тензор
 
-  **Форма вызова [`new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L5312):**
+  **Форма вызова [`new_tensor`](../../docs/core_catalog/bindings/ml.lm2#L4591):**
 
   ```lm2
   ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
@@ -271,11 +271,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a64702b7b31e4b9e).
 
-- [`ml\nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6569)
+- [`ml\nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L7299)
 
   memory (malloc + memeset 0)
 
-  **Форма вызова [`nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L6569):**
+  **Форма вызова [`nnom_mem`](../../docs/core_catalog/bindings/ml.lm2#L7299):**
 
   ```lm2
   ml\nnom\nnom_mem(input_size)
@@ -287,11 +287,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3074294852097c20).
 
-- [`ml\nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5993)
+- [`ml\nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L6466)
 
   узнать, сколько memory занято
 
-  **Форма вызова [`nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L5993):**
+  **Форма вызова [`nnom_mem_stat`](../../docs/core_catalog/bindings/ml.lm2#L6466):**
 
   ```lm2
   ml\nnom\nnom_mem_stat()
@@ -303,11 +303,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efba9a4bb5a511cf).
 
-- [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6481)
+- [`ml\tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L7211)
 
   изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова [`tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L6481):**
+  **Форма вызова [`tensor_chw2hwc_q7`](../../docs/core_catalog/bindings/ml.lm2#L7211):**
 
   ```lm2
   ml\nnom\tensor_chw2hwc_q7(input_des input_src)
@@ -319,11 +319,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab0516d24f265c71).
 
-- [`ml\tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6470)
+- [`ml\tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L7200)
 
   перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
-  **Форма вызова [`tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L6470):**
+  **Форма вызова [`tensor_cpy_attr`](../../docs/core_catalog/bindings/ml.lm2#L7200):**
 
   ```lm2
   ml\nnom\tensor_cpy_attr(input_des input_src)
@@ -335,9 +335,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0639746a6f726cf).
 
-- [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497)
+- [`ml\tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L7227)
 
-  **Форма вызова [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L6497):**
+  **Форма вызова [`tensor_get_num_channel`](../../docs/core_catalog/bindings/ml.lm2#L7227):**
 
   ```lm2
   ml\nnom\tensor_get_num_channel(input_t)
@@ -349,11 +349,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fb33e38e53a95107).
 
-- [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6488)
+- [`ml\tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L7218)
 
   поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
 
-  **Форма вызова [`tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L6488):**
+  **Форма вызова [`tensor_hwc2chw_q7`](../../docs/core_catalog/bindings/ml.lm2#L7218):**
 
   ```lm2
   ml\nnom\tensor_hwc2chw_q7(input_des input_src)
@@ -365,11 +365,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3c3cc09a99052b75).
 
-- [`ml\tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5572)
+- [`ml\tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5761)
 
   установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
-  **Форма вызова [`tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5572):**
+  **Форма вызова [`tensor_set_attr`](../../docs/core_catalog/bindings/ml.lm2#L5761):**
 
   ```lm2
   ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -381,11 +381,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4038f098f9a3f9d1).
 
-- [`ml\tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5551)
+- [`ml\tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5740)
 
   установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
-  **Форма вызова [`tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5551):**
+  **Форма вызова [`tensor_set_attr_v`](../../docs/core_catalog/bindings/ml.lm2#L5740):**
 
   ```lm2
   ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
@@ -397,11 +397,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_de13283095be87dd).
 
-- [`ml\tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6503)
+- [`ml\tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L7233)
 
   размер тензора
 
-  **Форма вызова [`tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L6503):**
+  **Форма вызова [`tensor_size`](../../docs/core_catalog/bindings/ml.lm2#L7233):**
 
   ```lm2
   ml\nnom\tensor_size(input_t)
@@ -413,9 +413,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5cf3220627d37216).
 
-- [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508)
+- [`ml\tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L7238)
 
-  **Форма вызова [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L6508):**
+  **Форма вызова [`tensor_size_byte`](../../docs/core_catalog/bindings/ml.lm2#L7238):**
 
   ```lm2
   ml\nnom\tensor_size_byte(input_t)
@@ -435,9 +435,9 @@ GenannLinearExample:
 | `t`, `ann`, `a`, `d`, `cell` | Тензор, сеть, набор данных или RNN-cell, ресурсы которых освобождаются. |
 | `p`, `size` | Освобождаемый блок либо требуемый размер нового блока в байтах. |
 
-- [`ml\delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516)
+- [`ml\delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L7246)
 
-  **Форма вызова [`delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L6516):**
+  **Форма вызова [`delete_tensor`](../../docs/core_catalog/bindings/ml.lm2#L7246):**
 
   ```lm2
   ml\nnom\delete_tensor(input_t)
@@ -449,11 +449,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f90f53dae7d87561).
 
-- [`ml\genann_free`](../../docs/core_catalog/bindings/ml.lm2#L356)
+- [`ml\genann_free`](../../docs/core_catalog/bindings/ml.lm2#L425)
 
   Освобождает memory, используемую ann.
 
-  **Форма вызова [`genann_free`](../../docs/core_catalog/bindings/ml.lm2#L356):**
+  **Форма вызова [`genann_free`](../../docs/core_catalog/bindings/ml.lm2#L425):**
 
   ```lm2
   ml\genann\genann_free(input_ann)
@@ -465,9 +465,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_beec36282fb8680b).
 
-- [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636)
+- [`ml\kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1786)
 
-  **Форма вызова [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1636):**
+  **Форма вызова [`kann_data_free`](../../docs/core_catalog/bindings/ml.lm2#L1786):**
 
   ```lm2
   ml\kann\kann_data_free(input_d)
@@ -479,11 +479,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_95ad82ede1496f22).
 
-- [`ml\kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1655)
+- [`ml\kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1805)
 
   удалить сеть, созданную kann_new() или kann_layer_final()
 
-  **Форма вызова [`kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1655):**
+  **Форма вызова [`kann_delete`](../../docs/core_catalog/bindings/ml.lm2#L1805):**
 
   ```lm2
   ml\kann\kann_delete(input_a)
@@ -495,11 +495,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b2e99f701e84da9).
 
-- [`ml\kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1661)
+- [`ml\kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1811)
 
   удалить сеть, созданную kann_unroll()
 
-  **Форма вызова [`kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1661):**
+  **Форма вызова [`kann_delete_unrolled`](../../docs/core_catalog/bindings/ml.lm2#L1811):**
 
   ```lm2
   ml\kann\kann_delete_unrolled(input_a)
@@ -511,9 +511,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_60df097b606fae6b).
 
-- [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002)
+- [`ml\nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6495)
 
-  **Форма вызова [`nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6002):**
+  **Форма вызова [`nnom_free`](../../docs/core_catalog/bindings/ml.lm2#L6495):**
 
   ```lm2
   ml\nnom\nnom_free(input_p)
@@ -525,9 +525,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0f1704c0b0e1a48c).
 
-- [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563)
+- [`ml\nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L7293)
 
-  **Форма вызова [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L6563):**
+  **Форма вызова [`nnom_malloc`](../../docs/core_catalog/bindings/ml.lm2#L7293):**
 
   ```lm2
   ml\nnom\nnom_malloc(input_size)
@@ -539,9 +539,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf61a397c316f11c).
 
-- [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449)
+- [`ml\simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7179)
 
-  **Форма вызова [`simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6449):**
+  **Форма вызова [`simple_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7179):**
 
   ```lm2
   ml\nnom\simple_cell_free(input_cell)
@@ -553,9 +553,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b71ac992b3b2e8f9).
 
-- [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945)
+- [`ml\xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7696)
 
-  **Форма вызова [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L6945):**
+  **Форма вызова [`xtfree`](../../docs/core_catalog/bindings/ml.lm2#L7696):**
 
   ```lm2
   ml\tinn\xtfree(input_arg1)
@@ -575,11 +575,11 @@ GenannLinearExample:
 | `ann` | Сеть для сохранения; загрузка возвращает созданную сеть. |
 | `fn`, `path`, `fp`, `in`, `out` | Имя файла или открытый поток для чтения/записи модели и данных. |
 
-- [`ml\genann_read`](../../docs/core_catalog/bindings/ml.lm2#L346)
+- [`ml\genann_read`](../../docs/core_catalog/bindings/ml.lm2#L406)
 
   Создает ANN из файла, сохраненного с помощью genann_write.
 
-  **Форма вызова [`genann_read`](../../docs/core_catalog/bindings/ml.lm2#L346):**
+  **Форма вызова [`genann_read`](../../docs/core_catalog/bindings/ml.lm2#L406):**
 
   ```lm2
   ml\genann\genann_read(input_in)
@@ -591,11 +591,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_1065de2c0e707572).
 
-- [`ml\genann_write`](../../docs/core_catalog/bindings/ml.lm2#L293)
+- [`ml\genann_write`](../../docs/core_catalog/bindings/ml.lm2#L395)
 
   Спасает Анну.
 
-  **Форма вызова [`genann_write`](../../docs/core_catalog/bindings/ml.lm2#L293):**
+  **Форма вызова [`genann_write`](../../docs/core_catalog/bindings/ml.lm2#L395):**
 
   ```lm2
   ml\genann\genann_write(input_ann input_out)
@@ -607,9 +607,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_00abdf2bd40c96b0).
 
-- [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397)
+- [`ml\kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L477)
 
-  **Форма вызова [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L397):**
+  **Форма вызова [`kann_data_read`](../../docs/core_catalog/bindings/ml.lm2#L477):**
 
   ```lm2
   ml\kann\kann_data_read(input_fn)
@@ -621,9 +621,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_415712e1bf7c85a7).
 
-- [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406)
+- [`ml\kann_load`](../../docs/core_catalog/bindings/ml.lm2#L486)
 
-  **Форма вызова [`kann_load`](../../docs/core_catalog/bindings/ml.lm2#L406):**
+  **Форма вызова [`kann_load`](../../docs/core_catalog/bindings/ml.lm2#L486):**
 
   ```lm2
   ml\kann\kann_load(input_fn)
@@ -635,9 +635,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5d66343a2574c3a1).
 
-- [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454)
+- [`ml\kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1594)
 
-  **Форма вызова [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1454):**
+  **Форма вызова [`kann_load_fp`](../../docs/core_catalog/bindings/ml.lm2#L1594):**
 
   ```lm2
   ml\kann\kann_load_fp(input_fp)
@@ -649,9 +649,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_faf96c02ae22a93f).
 
-- [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486)
+- [`ml\kann_save`](../../docs/core_catalog/bindings/ml.lm2#L626)
 
-  **Форма вызова [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L486):**
+  **Форма вызова [`kann_save`](../../docs/core_catalog/bindings/ml.lm2#L626):**
 
   ```lm2
   ml\kann\kann_save(input_fn input_ann)
@@ -663,11 +663,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a1e473139a105e9e).
 
-- [`ml\kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L843)
+- [`ml\kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L935)
 
   модель ввода-вывода
 
-  **Форма вызова [`kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L843):**
+  **Форма вызова [`kann_save_fp`](../../docs/core_catalog/bindings/ml.lm2#L935):**
 
   ```lm2
   ml\kann\kann_save_fp(input_fp input_ann)
@@ -679,9 +679,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e91d8b60c0874fc6).
 
-- [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955)
+- [`ml\xtload`](../../docs/core_catalog/bindings/ml.lm2#L7706)
 
-  **Форма вызова [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L6955):**
+  **Форма вызова [`xtload`](../../docs/core_catalog/bindings/ml.lm2#L7706):**
 
   ```lm2
   ml\tinn\xtload(input_path)
@@ -693,9 +693,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_eca9a9b4dece9642).
 
-- [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980)
+- [`ml\xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7731)
 
-  **Форма вызова [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L6980):**
+  **Форма вызова [`xtsave`](../../docs/core_catalog/bindings/ml.lm2#L7731):**
 
   ```lm2
   ml\tinn\xtsave(input_arg1 input_path)
@@ -723,11 +723,11 @@ GenannLinearExample:
 | `padding_top`, `padding_bottom`, `padding_left`, `padding_right`, `pad` | Число элементов на каждой границе при дополнении или обрезке изображения. |
 | `layer`, `config`, `axis` | Слой, его конфигурация и выбранная ось при преобразовании формы. |
 
-- [`ml\Concat`](../../docs/core_catalog/bindings/ml.lm2#L3773)
+- [`ml\Concat`](../../docs/core_catalog/bindings/ml.lm2#L4368)
 
   Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
-  **Форма вызова [`Concat`](../../docs/core_catalog/bindings/ml.lm2#L3773):**
+  **Форма вызова [`Concat`](../../docs/core_catalog/bindings/ml.lm2#L4368):**
 
   ```lm2
   ml\nnom\Concat(input_axis)
@@ -739,11 +739,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd38bc96115c1273).
 
-- [`ml\Cropping`](../../docs/core_catalog/bindings/ml.lm2#L4043)
+- [`ml\Cropping`](../../docs/core_catalog/bindings/ml.lm2#L6283)
 
   Слой обрезки
 
-  **Форма вызова [`Cropping`](../../docs/core_catalog/bindings/ml.lm2#L4043):**
+  **Форма вызова [`Cropping`](../../docs/core_catalog/bindings/ml.lm2#L6283):**
 
   ```lm2
   ml\nnom\Cropping(input_pad)
@@ -755,9 +755,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_774afaf17e7441c2).
 
-- [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959)
+- [`ml\Flatten`](../../docs/core_catalog/bindings/ml.lm2#L6432)
 
-  **Форма вызова [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L5959):**
+  **Форма вызова [`Flatten`](../../docs/core_catalog/bindings/ml.lm2#L6432):**
 
   ```lm2
   ml\nnom\Flatten()
@@ -769,11 +769,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_51337c7719d132d8).
 
-- [`ml\ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L4049)
+- [`ml\ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L6289)
 
   Нулевой слой заполнения
 
-  **Форма вызова [`ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L4049):**
+  **Форма вызова [`ZeroPadding`](../../docs/core_catalog/bindings/ml.lm2#L6289):**
 
   ```lm2
   ml\nnom\ZeroPadding(input_pad)
@@ -785,11 +785,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40274caf359f8e2e).
 
-- [`ml\concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6105)
+- [`ml\concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6835)
 
   method
 
-  **Форма вызова [`concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6105):**
+  **Форма вызова [`concat_build`](../../docs/core_catalog/bindings/ml.lm2#L6835):**
 
   ```lm2
   ml\nnom\concat_build(input_layer)
@@ -801,9 +801,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4e8eafbeb45ef2ef).
 
-- [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110)
+- [`ml\concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6840)
 
-  **Форма вызова [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6110):**
+  **Форма вызова [`concat_run`](../../docs/core_catalog/bindings/ml.lm2#L6840):**
 
   ```lm2
   ml\nnom\concat_run(input_layer)
@@ -815,11 +815,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3577cf86ce9b28dc).
 
-- [`ml\concat_s`](../../docs/core_catalog/bindings/ml.lm2#L3784)
+- [`ml\concat_s`](../../docs/core_catalog/bindings/ml.lm2#L6506)
 
   API
 
-  **Форма вызова [`concat_s`](../../docs/core_catalog/bindings/ml.lm2#L3784):**
+  **Форма вызова [`concat_s`](../../docs/core_catalog/bindings/ml.lm2#L6506):**
 
   ```lm2
   ml\nnom\concat_s(input_config)
@@ -831,11 +831,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ad8643fc0145c62b).
 
-- [`ml\cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6143)
+- [`ml\cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6873)
 
   method
 
-  **Форма вызова [`cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6143):**
+  **Форма вызова [`cropping_build`](../../docs/core_catalog/bindings/ml.lm2#L6873):**
 
   ```lm2
   ml\nnom\cropping_build(input_layer)
@@ -847,9 +847,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_15131f2ec5ae3064).
 
-- [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148)
+- [`ml\cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6878)
 
-  **Форма вызова [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6148):**
+  **Форма вызова [`cropping_run`](../../docs/core_catalog/bindings/ml.lm2#L6878):**
 
   ```lm2
   ml\nnom\cropping_run(input_layer)
@@ -861,11 +861,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b65e910468dec551).
 
-- [`ml\cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L3818)
+- [`ml\cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L6540)
 
   API
 
-  **Форма вызова [`cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L3818):**
+  **Форма вызова [`cropping_s`](../../docs/core_catalog/bindings/ml.lm2#L6540):**
 
   ```lm2
   ml\nnom\cropping_s(input_config)
@@ -877,11 +877,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab820ce61400cb08).
 
-- [`ml\flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6193)
+- [`ml\flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6923)
 
   method
 
-  **Форма вызова [`flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6193):**
+  **Форма вызова [`flatten_build`](../../docs/core_catalog/bindings/ml.lm2#L6923):**
 
   ```lm2
   ml\nnom\flatten_build(input_layer)
@@ -893,9 +893,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec8152a0fb950fe3).
 
-- [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198)
+- [`ml\flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6928)
 
-  **Форма вызова [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6198):**
+  **Форма вызова [`flatten_run`](../../docs/core_catalog/bindings/ml.lm2#L6928):**
 
   ```lm2
   ml\nnom\flatten_run(input_layer)
@@ -907,11 +907,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_18270a31582363bd).
 
-- [`ml\flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L3840)
+- [`ml\flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L6562)
 
   API
 
-  **Форма вызова [`flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L3840):**
+  **Форма вызова [`flatten_s`](../../docs/core_catalog/bindings/ml.lm2#L6562):**
 
   ```lm2
   ml\nnom\flatten_s(input_config)
@@ -923,9 +923,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8fd626948dd258df).
 
-- [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283)
+- [`ml\local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4833)
 
-  **Форма вызова [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4283):**
+  **Форма вызова [`local_cropping_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4833):**
 
   ```lm2
   ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -937,9 +937,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5567691e640b7c7b).
 
-- [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050)
+- [`ml\local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5330)
 
-  **Форма вызова [`local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5050):**
+  **Форма вызова [`local_cropping_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5330):**
 
   ```lm2
   ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -951,9 +951,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_662a5b23e56c19ef).
 
-- [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298)
+- [`ml\local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4848)
 
-  **Форма вызова [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4298):**
+  **Форма вызова [`local_cropping_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4848):**
 
   ```lm2
   ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -965,9 +965,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_766c3d1b6c398061).
 
-- [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065)
+- [`ml\local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5345)
 
-  **Форма вызова [`local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5065):**
+  **Форма вызова [`local_cropping_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5345):**
 
   ```lm2
   ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -979,9 +979,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a69114c43f0fb0a3).
 
-- [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313)
+- [`ml\local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4863)
 
-  **Форма вызова [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4313):**
+  **Форма вызова [`local_zero_padding_CHW_q15`](../../docs/core_catalog/bindings/ml.lm2#L4863):**
 
   ```lm2
   ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -993,9 +993,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e5f9854b4ca84c6a).
 
-- [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080)
+- [`ml\local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5360)
 
-  **Форма вызова [`local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5080):**
+  **Форма вызова [`local_zero_padding_CHW_q7`](../../docs/core_catalog/bindings/ml.lm2#L5360):**
 
   ```lm2
   ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -1007,9 +1007,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4c50973bce36f336).
 
-- [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328)
+- [`ml\local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4878)
 
-  **Форма вызова [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4328):**
+  **Форма вызова [`local_zero_padding_HWC_q15`](../../docs/core_catalog/bindings/ml.lm2#L4878):**
 
   ```lm2
   ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -1021,9 +1021,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_443afb356b10bdfc).
 
-- [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095)
+- [`ml\local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5375)
 
-  **Форма вызова [`local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5095):**
+  **Форма вызова [`local_zero_padding_HWC_q7`](../../docs/core_catalog/bindings/ml.lm2#L5375):**
 
   ```lm2
   ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
@@ -1035,9 +1035,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_630f6b16dab37e85).
 
-- [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242)
+- [`ml\reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6972)
 
-  **Форма вызова [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6242):**
+  **Форма вызова [`reshape_build`](../../docs/core_catalog/bindings/ml.lm2#L6972):**
 
   ```lm2
   ml\nnom\reshape_build(input_layer)
@@ -1057,11 +1057,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c71e432e90c94d8a).
 
-- [`ml\reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6248)
+- [`ml\reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6978)
 
   method
 
-  **Форма вызова [`reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6248):**
+  **Форма вызова [`reshape_run`](../../docs/core_catalog/bindings/ml.lm2#L6978):**
 
   ```lm2
   ml\nnom\reshape_run(input_layer)
@@ -1073,11 +1073,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ee4259afcffc6d5c).
 
-- [`ml\reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L3966)
+- [`ml\reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6688)
 
   API
 
-  **Форма вызова [`reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L3966):**
+  **Форма вызова [`reshape_s`](../../docs/core_catalog/bindings/ml.lm2#L6688):**
 
   ```lm2
   ml\nnom\reshape_s(input_config)
@@ -1089,11 +1089,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_be97084b8b6e6f7e).
 
-- [`ml\zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6309)
+- [`ml\zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L7039)
 
   method
 
-  **Форма вызова [`zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L6309):**
+  **Форма вызова [`zero_padding_build`](../../docs/core_catalog/bindings/ml.lm2#L7039):**
 
   ```lm2
   ml\nnom\zero_padding_build(input_layer)
@@ -1105,9 +1105,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d461d5fe332ab85e).
 
-- [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314)
+- [`ml\zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L7044)
 
-  **Форма вызова [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L6314):**
+  **Форма вызова [`zero_padding_run`](../../docs/core_catalog/bindings/ml.lm2#L7044):**
 
   ```lm2
   ml\nnom\zero_padding_run(input_layer)
@@ -1119,11 +1119,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aef3c1c3d0d1164b).
 
-- [`ml\zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L4010)
+- [`ml\zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6732)
 
   API
 
-  **Форма вызова [`zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L4010):**
+  **Форма вызова [`zeropadding_s`](../../docs/core_catalog/bindings/ml.lm2#L6732):**
 
   ```lm2
   ml\nnom\zeropadding_s(input_config)
@@ -1145,9 +1145,9 @@ GenannLinearExample:
 | `dim_kernel_x`, `dim_kernel_y` | Коэффициенты повторения по ширине и высоте при upsampling. |
 | `bufferA` | Рабочая память low-level операции; размер соответствует выбранной форме q7/q15 и форме изображения. |
 
-- [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240)
+- [`ml\local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4737)
 
-  **Форма вызова [`local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4240):**
+  **Форма вызова [`local_up_sampling_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4737):**
 
   ```lm2
   ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -1159,9 +1159,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5175b80c9264e0ba).
 
-- [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254)
+- [`ml\local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4751)
 
-  **Форма вызова [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4254):**
+  **Форма вызова [`local_up_sampling_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4751):**
 
   ```lm2
   ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -1173,9 +1173,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf06dbd33f931166).
 
-- [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160)
+- [`ml\local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5286)
 
-  **Форма вызова [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5160):**
+  **Форма вызова [`local_up_sampling_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5286):**
 
   ```lm2
   ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -1187,11 +1187,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b8aac59256ded00d).
 
-- [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5175)
+- [`ml\local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5301)
 
   настроенное объединение образцов
 
-  **Форма вызова [`local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5175):**
+  **Форма вызова [`local_up_sampling_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5301):**
 
   ```lm2
   ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -1216,9 +1216,9 @@ GenannLinearExample:
 | `out_shift`, `oshift` | Правый сдвиг результата для выбранного fixed-point масштаба. |
 | `layer`, `config` | Слой и его конфигурация в высокоуровневых формах. |
 
-- [`ml\Add`](../../docs/core_catalog/bindings/ml.lm2#L3713)
+- [`ml\Add`](../../docs/core_catalog/bindings/ml.lm2#L4308)
 
-  **Форма вызова [`Add`](../../docs/core_catalog/bindings/ml.lm2#L3713):**
+  **Форма вызова [`Add`](../../docs/core_catalog/bindings/ml.lm2#L4308):**
 
   ```lm2
   ml\nnom\Add(input_oshift)
@@ -1230,9 +1230,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bd3ce125abd069a8).
 
-- [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718)
+- [`ml\Mult`](../../docs/core_catalog/bindings/ml.lm2#L4313)
 
-  **Форма вызова [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L3718):**
+  **Форма вызова [`Mult`](../../docs/core_catalog/bindings/ml.lm2#L4313):**
 
   ```lm2
   ml\nnom\Mult(input_oshift)
@@ -1244,9 +1244,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_74ff5ca3067b0c2e).
 
-- [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723)
+- [`ml\Sub`](../../docs/core_catalog/bindings/ml.lm2#L4318)
 
-  **Форма вызова [`Sub`](../../docs/core_catalog/bindings/ml.lm2#L3723):**
+  **Форма вызова [`Sub`](../../docs/core_catalog/bindings/ml.lm2#L4318):**
 
   ```lm2
   ml\nnom\Sub(input_oshift)
@@ -1258,9 +1258,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_462830a70a9a29d8).
 
-- [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089)
+- [`ml\add_run`](../../docs/core_catalog/bindings/ml.lm2#L6819)
 
-  **Форма вызова [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6089):**
+  **Форма вызова [`add_run`](../../docs/core_catalog/bindings/ml.lm2#L6819):**
 
   ```lm2
   ml\nnom\add_run(input_layer)
@@ -1272,11 +1272,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd9e5d4fa18598d3).
 
-- [`ml\add_s`](../../docs/core_catalog/bindings/ml.lm2#L3922)
+- [`ml\add_s`](../../docs/core_catalog/bindings/ml.lm2#L6644)
 
   API
 
-  **Форма вызова [`add_s`](../../docs/core_catalog/bindings/ml.lm2#L3922):**
+  **Форма вызова [`add_s`](../../docs/core_catalog/bindings/ml.lm2#L6644):**
 
   ```lm2
   ml\nnom\add_s(input_config)
@@ -1288,11 +1288,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_198fe1634901afc1).
 
-- [`ml\io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6066)
+- [`ml\io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6796)
 
   эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
-  **Форма вызова [`io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6066):**
+  **Форма вызова [`io_add_aux`](../../docs/core_catalog/bindings/ml.lm2#L6796):**
 
   ```lm2
   ml\nnom\io_add_aux(input_targeted_io)
@@ -1304,9 +1304,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bb2833491776c71f).
 
-- [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464)
+- [`ml\kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1614)
 
-  **Форма вызова [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1464):**
+  **Форма вызова [`kann_layer_layernorm`](../../docs/core_catalog/bindings/ml.lm2#L1614):**
 
   ```lm2
   ml\kann\kann_layer_layernorm(input_in)
@@ -1318,9 +1318,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_51ca3601f1e5b66a).
 
-- [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375)
+- [`ml\kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1045)
 
-  **Форма вызова [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1375):**
+  **Форма вызова [`kann_layer_layernorm2`](../../docs/core_catalog/bindings/ml.lm2#L1045):**
 
   ```lm2
   ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
@@ -1332,11 +1332,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a2070c4394c638ea).
 
-- [`ml\local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5709)
+- [`ml\local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5883)
 
   у = 1 - х
 
-  **Форма вызова [`local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5709):**
+  **Форма вызова [`local_1_minor_z_q15`](../../docs/core_catalog/bindings/ml.lm2#L5883):**
 
   ```lm2
   ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
@@ -1348,11 +1348,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e6e93ebbba0b6e9a).
 
-- [`ml\local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5727)
+- [`ml\local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5847)
 
   добавить
 
-  **Форма вызова [`local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5727):**
+  **Форма вызова [`local_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5847):**
 
   ```lm2
   ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1364,11 +1364,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_35ce1457cd6db1f8).
 
-- [`ml\local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5888)
+- [`ml\local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L6022)
 
   добавить
 
-  **Форма вызова [`local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5888):**
+  **Форма вызова [`local_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L6022):**
 
   ```lm2
   ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1380,9 +1380,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_25f0f68781d0f970).
 
-- [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683)
+- [`ml\local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L5047)
 
-  **Форма вызова [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L4683):**
+  **Форма вызова [`local_dot_q15`](../../docs/core_catalog/bindings/ml.lm2#L5047):**
 
   ```lm2
   ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -1394,9 +1394,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_133c764da66c1ea2).
 
-- [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693)
+- [`ml\local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5057)
 
-  **Форма вызова [`local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4693):**
+  **Форма вызова [`local_dot_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5057):**
 
   ```lm2
   ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -1408,9 +1408,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d189fe571d39b18f).
 
-- [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952)
+- [`ml\local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5541)
 
-  **Форма вызова [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L4952):**
+  **Форма вызова [`local_dot_q7`](../../docs/core_catalog/bindings/ml.lm2#L5541):**
 
   ```lm2
   ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -1422,11 +1422,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e465bd1f2dd310f1).
 
-- [`ml\local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L4964)
+- [`ml\local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5553)
 
   матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
-  **Форма вызова [`local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L4964):**
+  **Форма вызова [`local_dot_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5553):**
 
   ```lm2
   ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
@@ -1438,11 +1438,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0066e4d819140266).
 
-- [`ml\local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5737)
+- [`ml\local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5857)
 
   матричные операции q15
 
-  **Форма вызова [`local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5737):**
+  **Форма вызова [`local_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5857):**
 
   ```lm2
   ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1454,11 +1454,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab994b9a68ea22f5).
 
-- [`ml\local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5898)
+- [`ml\local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L6032)
 
   матричные операции
 
-  **Форма вызова [`local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5898):**
+  **Форма вызова [`local_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L6032):**
 
   ```lm2
   ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1470,11 +1470,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_12671a65615b7f43).
 
-- [`ml\local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5590)
+- [`ml\local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5779)
 
   матричная операция Q15
 
-  **Форма вызова [`local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5590):**
+  **Форма вызова [`local_multiple_add_q15`](../../docs/core_catalog/bindings/ml.lm2#L5779):**
 
   ```lm2
   ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1486,11 +1486,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c3de18ac2dffebc1).
 
-- [`ml\local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5765)
+- [`ml\local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5954)
 
   принять несколько блоков (>2) в качестве входных данных
 
-  **Форма вызова [`local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5765):**
+  **Форма вызова [`local_multiple_add_q7`](../../docs/core_catalog/bindings/ml.lm2#L5954):**
 
   ```lm2
   ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1502,9 +1502,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e400495a2f4b932d).
 
-- [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599)
+- [`ml\local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5788)
 
-  **Форма вызова [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5599):**
+  **Форма вызова [`local_multiple_mult_q15`](../../docs/core_catalog/bindings/ml.lm2#L5788):**
 
   ```lm2
   ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1516,9 +1516,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b41d6f7cb8a8d1a).
 
-- [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774)
+- [`ml\local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5963)
 
-  **Форма вызова [`local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5774):**
+  **Форма вызова [`local_multiple_mult_q7`](../../docs/core_catalog/bindings/ml.lm2#L5963):**
 
   ```lm2
   ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1530,9 +1530,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26ca8bca21f5b1b0).
 
-- [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608)
+- [`ml\local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5797)
 
-  **Форма вызова [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5608):**
+  **Форма вызова [`local_multiple_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5797):**
 
   ```lm2
   ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1544,9 +1544,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a95edd4ff8d33653).
 
-- [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783)
+- [`ml\local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5972)
 
-  **Форма вызова [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5783):**
+  **Форма вызова [`local_multiple_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5972):**
 
   ```lm2
   ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
@@ -1558,11 +1558,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5a6a737658dea3b3).
 
-- [`ml\local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5747)
+- [`ml\local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5867)
 
   суб
 
-  **Форма вызова [`local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5747):**
+  **Форма вызова [`local_sub_q15`](../../docs/core_catalog/bindings/ml.lm2#L5867):**
 
   ```lm2
   ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1574,11 +1574,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_194e08b040fb2252).
 
-- [`ml\local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5908)
+- [`ml\local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L6042)
 
   суб
 
-  **Форма вызова [`local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L5908):**
+  **Форма вызова [`local_sub_q7`](../../docs/core_catalog/bindings/ml.lm2#L6042):**
 
   ```lm2
   ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
@@ -1590,9 +1590,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8674fc489d694411).
 
-- [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232)
+- [`ml\mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6962)
 
-  **Форма вызова [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6232):**
+  **Форма вызова [`mult_run`](../../docs/core_catalog/bindings/ml.lm2#L6962):**
 
   ```lm2
   ml\nnom\mult_run(input_layer)
@@ -1604,9 +1604,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a827a95ea21df106).
 
-- [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927)
+- [`ml\mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6649)
 
-  **Форма вызова [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L3927):**
+  **Форма вызова [`mult_s`](../../docs/core_catalog/bindings/ml.lm2#L6649):**
 
   ```lm2
   ml\nnom\mult_s(input_config)
@@ -1618,11 +1618,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed91d9abe44bc978).
 
-- [`ml\prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6394)
+- [`ml\prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L7124)
 
   эта function предназначена для печати сводки
 
-  **Форма вызова [`prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L6394):**
+  **Форма вызова [`prediction_summary`](../../docs/core_catalog/bindings/ml.lm2#L7124):**
 
   ```lm2
   ml\nnom\prediction_summary(input_pre)
@@ -1634,9 +1634,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_046bd9d5bc5d9112).
 
-- [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279)
+- [`ml\sub_run`](../../docs/core_catalog/bindings/ml.lm2#L7009)
 
-  **Форма вызова [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L6279):**
+  **Форма вызова [`sub_run`](../../docs/core_catalog/bindings/ml.lm2#L7009):**
 
   ```lm2
   ml\nnom\sub_run(input_layer)
@@ -1648,9 +1648,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_554a1cd4c69ddf83).
 
-- [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932)
+- [`ml\sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6654)
 
-  **Форма вызова [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L3932):**
+  **Форма вызова [`sub_s`](../../docs/core_catalog/bindings/ml.lm2#L6654):**
 
   ```lm2
   ml\nnom\sub_s(input_config)
@@ -1679,11 +1679,11 @@ GenannLinearExample:
 | `alpha`, `negative_slope`, `max`, `threshold` | Наклон отрицательной части ReLU, верхний предел и порог. |
 | `act`, `layer`, `tensor` | Объект activation, слой или тензор, к которому её применяют. |
 
-- [`ml\Activation`](../../docs/core_catalog/bindings/ml.lm2#L6024)
+- [`ml\Activation`](../../docs/core_catalog/bindings/ml.lm2#L6754)
 
   Активация
 
-  **Форма вызова [`Activation`](../../docs/core_catalog/bindings/ml.lm2#L6024):**
+  **Форма вызова [`Activation`](../../docs/core_catalog/bindings/ml.lm2#L6754):**
 
   ```lm2
   ml\nnom\Activation(input_act)
@@ -1695,9 +1695,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_57e713cb0d2363b0).
 
-- [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063)
+- [`ml\AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4267)
 
-  **Форма вызова [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4063):**
+  **Форма вызова [`AdvReLU`](../../docs/core_catalog/bindings/ml.lm2#L4267):**
 
   ```lm2
   ml\nnom\AdvReLU(input_alpha input_max input_threshold)
@@ -1709,9 +1709,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_96aa3375eee406f5).
 
-- [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081)
+- [`ml\LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4285)
 
-  **Форма вызова [`LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4081):**
+  **Форма вызова [`LeakyReLU`](../../docs/core_catalog/bindings/ml.lm2#L4285):**
 
   ```lm2
   ml\nnom\LeakyReLU(input_alpha)
@@ -1723,9 +1723,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f0c6fb462b668c3f).
 
-- [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979)
+- [`ml\ReLU`](../../docs/core_catalog/bindings/ml.lm2#L6452)
 
-  **Форма вызова [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L5979):**
+  **Форма вызова [`ReLU`](../../docs/core_catalog/bindings/ml.lm2#L6452):**
 
   ```lm2
   ml\nnom\ReLU()
@@ -1737,9 +1737,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_81822521dc0bb300).
 
-- [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757)
+- [`ml\Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4352)
 
-  **Форма вызова [`Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3757):**
+  **Форма вызова [`Sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4352):**
 
   ```lm2
   ml\nnom\Sigmoid(input_dec_bit)
@@ -1751,9 +1751,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_631bb4434c300d55).
 
-- [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762)
+- [`ml\TanH`](../../docs/core_catalog/bindings/ml.lm2#L4357)
 
-  **Форма вызова [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L3762):**
+  **Форма вызова [`TanH`](../../docs/core_catalog/bindings/ml.lm2#L4357):**
 
   ```lm2
   ml\nnom\TanH(input_dec_bit)
@@ -1765,9 +1765,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af9166d408ecf37e).
 
-- [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094)
+- [`ml\act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4298)
 
-  **Форма вызова [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4094):**
+  **Форма вызова [`act_adv_relu`](../../docs/core_catalog/bindings/ml.lm2#L4298):**
 
   ```lm2
   ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
@@ -1779,11 +1779,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ffc3592989af783c).
 
-- [`ml\act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L5297)
+- [`ml\act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4576)
 
   утилиты
 
-  **Форма вызова [`act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L5297):**
+  **Форма вызова [`act_get_dec_bit`](../../docs/core_catalog/bindings/ml.lm2#L4576):**
 
   ```lm2
   ml\nnom\act_get_dec_bit(input_type input_dec_bit)
@@ -1795,9 +1795,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3a6ee1d1e020d8f3).
 
-- [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733)
+- [`ml\act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4328)
 
-  **Форма вызова [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3733):**
+  **Форма вызова [`act_hard_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4328):**
 
   ```lm2
   ml\nnom\act_hard_sigmoid(input_dec_bit)
@@ -1809,9 +1809,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5779c65283fd1d8d).
 
-- [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738)
+- [`ml\act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4333)
 
-  **Форма вызова [`act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3738):**
+  **Форма вызова [`act_hard_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4333):**
 
   ```lm2
   ml\nnom\act_hard_tanh(input_dec_bit)
@@ -1823,9 +1823,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e78f1ca0ec9f4899).
 
-- [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072)
+- [`ml\act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4276)
 
-  **Форма вызова [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4072):**
+  **Форма вызова [`act_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L4276):**
 
   ```lm2
   ml\nnom\act_leaky_relu(input_alpha)
@@ -1837,11 +1837,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_070df2774fa92636).
 
-- [`ml\act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5946)
+- [`ml\act_relu`](../../docs/core_catalog/bindings/ml.lm2#L6419)
 
   API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
-  **Форма вызова [`act_relu`](../../docs/core_catalog/bindings/ml.lm2#L5946):**
+  **Форма вызова [`act_relu`](../../docs/core_catalog/bindings/ml.lm2#L6419):**
 
   ```lm2
   ml\nnom\act_relu()
@@ -1853,9 +1853,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_50ec4b260ac8d5fc).
 
-- [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743)
+- [`ml\act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4338)
 
-  **Форма вызова [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L3743):**
+  **Форма вызова [`act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L4338):**
 
   ```lm2
   ml\nnom\act_sigmoid(input_dec_bit)
@@ -1867,9 +1867,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a2a55bc5bae98281).
 
-- [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748)
+- [`ml\act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4343)
 
-  **Форма вызова [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L3748):**
+  **Форма вызова [`act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L4343):**
 
   ```lm2
   ml\nnom\act_tanh(input_dec_bit)
@@ -1881,11 +1881,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_43e77e2491ef2a2c).
 
-- [`ml\act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5436)
+- [`ml\act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5625)
 
   прямой API на тензоре
 
-  **Форма вызова [`act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5436):**
+  **Форма вызова [`act_tensor_run`](../../docs/core_catalog/bindings/ml.lm2#L5625):**
 
   ```lm2
   ml\nnom\act_tensor_run(input_act input_tensor)
@@ -1897,9 +1897,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_13f3e328c1d7bf1b).
 
-- [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42)
+- [`ml\activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72)
 
-  **Форма вызова [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L42):**
+  **Форма вызова [`activation_function`](../../docs/core_catalog/bindings/ml.lm2#L72):**
 
   ```lm2
   ml\afan_neural_network\activation_function(input_x input_func)
@@ -1911,9 +1911,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4740df7b22b29d1d).
 
-- [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48)
+- [`ml\activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78)
 
-  **Форма вызова [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L48):**
+  **Форма вызова [`activation_function_derivative`](../../docs/core_catalog/bindings/ml.lm2#L78):**
 
   ```lm2
   ml\afan_neural_network\activation_function_derivative(input_x input_func)
@@ -1925,11 +1925,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_2e329ad92dbc0d2c).
 
-- [`ml\activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6084)
+- [`ml\activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6814)
 
   method
 
-  **Форма вызова [`activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6084):**
+  **Форма вызова [`activation_run`](../../docs/core_catalog/bindings/ml.lm2#L6814):**
 
   ```lm2
   ml\nnom\activation_run(input_layer)
@@ -1941,9 +1941,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_914f42324f2871c1).
 
-- [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305)
+- [`ml\genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L324)
 
-  **Форма вызова [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L305):**
+  **Форма вызова [`genann_act_linear`](../../docs/core_catalog/bindings/ml.lm2#L324):**
 
   ```lm2
   ml\genann\genann_act_linear(input_ann input_a)
@@ -1955,9 +1955,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_44616543c9845426).
 
-- [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311)
+- [`ml\genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L330)
 
-  **Форма вызова [`genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L311):**
+  **Форма вызова [`genann_act_relu`](../../docs/core_catalog/bindings/ml.lm2#L330):**
 
   ```lm2
   ml\genann\genann_act_relu(input_ann input_a)
@@ -1969,9 +1969,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2d8e8e01ac4b3902).
 
-- [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317)
+- [`ml\genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L336)
 
-  **Форма вызова [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L317):**
+  **Форма вызова [`genann_act_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L336):**
 
   ```lm2
   ml\genann\genann_act_sigmoid(input_ann input_a)
@@ -1983,9 +1983,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_4d937a0997541b3b).
 
-- [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323)
+- [`ml\genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L342)
 
-  **Форма вызова [`genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L323):**
+  **Форма вызова [`genann_act_sigmoid_cached`](../../docs/core_catalog/bindings/ml.lm2#L342):**
 
   ```lm2
   ml\genann\genann_act_sigmoid_cached(input_ann input_a)
@@ -1997,9 +1997,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_bb1da0ca84abfe93).
 
-- [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329)
+- [`ml\genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L348)
 
-  **Форма вызова [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L329):**
+  **Форма вызова [`genann_act_tanh`](../../docs/core_catalog/bindings/ml.lm2#L348):**
 
   ```lm2
   ml\genann\genann_act_tanh(input_ann input_a)
@@ -2011,9 +2011,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_6160f40b0554ee01).
 
-- [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335)
+- [`ml\genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L354)
 
-  **Форма вызова [`genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L335):**
+  **Форма вызова [`genann_act_threshold`](../../docs/core_catalog/bindings/ml.lm2#L354):**
 
   ```lm2
   ml\genann\genann_act_threshold(input_ann input_a)
@@ -2025,9 +2025,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_e22b8ec1b9ecb5b1).
 
-- [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235)
+- [`ml\genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L415)
 
-  **Форма вызова [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L235):**
+  **Форма вызова [`genann_init_sigmoid_lookup`](../../docs/core_catalog/bindings/ml.lm2#L415):**
 
   ```lm2
   ml\genann\genann_init_sigmoid_lookup(input_ann)
@@ -2039,11 +2039,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_8a2901250e3e59f5).
 
-- [`ml\local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5626)
+- [`ml\local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5815)
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-  **Форма вызова [`local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5626):**
+  **Форма вызова [`local_adv_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5815):**
 
   ```lm2
   ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
@@ -2055,11 +2055,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5662552879bc013e).
 
-- [`ml\local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5801)
+- [`ml\local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5990)
 
   альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
-  **Форма вызова [`local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5801):**
+  **Форма вызова [`local_adv_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5990):**
 
   ```lm2
   ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
@@ -2071,11 +2071,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d6b156f6fa4bf2d5).
 
-- [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5665)
+- [`ml\local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5908)
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Форма вызова [`local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5665):**
+  **Форма вызова [`local_hard_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5908):**
 
   ```lm2
   ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
@@ -2087,11 +2087,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4e2f9cb4d15b702).
 
-- [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5841)
+- [`ml\local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6068)
 
   жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
-  **Форма вызова [`local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5841):**
+  **Форма вызова [`local_hard_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6068):**
 
   ```lm2
   ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
@@ -2103,11 +2103,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dcf8fd45aefc8217).
 
-- [`ml\local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5673)
+- [`ml\local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5916)
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-  **Форма вызова [`local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5673):**
+  **Форма вызова [`local_hard_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5916):**
 
   ```lm2
   ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
@@ -2119,11 +2119,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_78619ad717deac22).
 
-- [`ml\local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5849)
+- [`ml\local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6076)
 
   жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
-  **Форма вызова [`local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5849):**
+  **Форма вызова [`local_hard_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6076):**
 
   ```lm2
   ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
@@ -2135,11 +2135,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfb7cef443388be2).
 
-- [`ml\local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5640)
+- [`ml\local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5829)
 
   альфа в format q7 с dec_bit=7
 
-  **Форма вызова [`local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5640):**
+  **Форма вызова [`local_leaky_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5829):**
 
   ```lm2
   ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
@@ -2151,11 +2151,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b2ed661f65366bdc).
 
-- [`ml\local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5815)
+- [`ml\local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6004)
 
   дырявый релу
 
-  **Форма вызова [`local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5815):**
+  **Форма вызова [`local_leaky_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6004):**
 
   ```lm2
   ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
@@ -2167,9 +2167,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc063375ee6308c8).
 
-- [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651)
+- [`ml\local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5894)
 
-  **Форма вызова [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5651):**
+  **Форма вызова [`local_relu_q15`](../../docs/core_catalog/bindings/ml.lm2#L5894):**
 
   ```lm2
   ml\nnom\local_relu_q15(input_data input_size)
@@ -2181,11 +2181,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ead1e2c9459960c).
 
-- [`ml\local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5827)
+- [`ml\local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6054)
 
   релю
 
-  **Форма вызова [`local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L5827):**
+  **Форма вызова [`local_relu_q7`](../../docs/core_catalog/bindings/ml.lm2#L6054):**
 
   ```lm2
   ml\nnom\local_relu_q7(input_data input_size)
@@ -2197,9 +2197,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b200530f3662577b).
 
-- [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686)
+- [`ml\local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5929)
 
-  **Форма вызова [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5686):**
+  **Форма вызова [`local_sigmoid_q15`](../../docs/core_catalog/bindings/ml.lm2#L5929):**
 
   ```lm2
   ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
@@ -2211,11 +2211,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65b0a0ed56fddd45).
 
-- [`ml\local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5862)
+- [`ml\local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6089)
 
   сигмовидная
 
-  **Форма вызова [`local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L5862):**
+  **Форма вызова [`local_sigmoid_q7`](../../docs/core_catalog/bindings/ml.lm2#L6089):**
 
   ```lm2
   ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
@@ -2227,9 +2227,9 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_adc607277fd0289a).
 
-- [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693)
+- [`ml\local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5936)
 
-  **Форма вызова [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5693):**
+  **Форма вызова [`local_tanh_q15`](../../docs/core_catalog/bindings/ml.lm2#L5936):**
 
   ```lm2
   ml\nnom\local_tanh_q15(input_data input_size input_int_width)
@@ -2241,11 +2241,11 @@ GenannLinearExample:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_847018e101398e20).
 
-- [`ml\local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5870)
+- [`ml\local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6097)
 
   Тань
 
-  **Форма вызова [`local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L5870):**
+  **Форма вызова [`local_tanh_q7`](../../docs/core_catalog/bindings/ml.lm2#L6097):**
 
   ```lm2
   ml\nnom\local_tanh_q7(input_data input_size input_int_width)
@@ -2267,7 +2267,7 @@ GenannLinearExample:
 ```lm2
 Examples:
     usage:
-        c.lmx_genann_genann_readonly_genann_5be5289624: ann
+        @ml\genann\const_genann: ann
         double: a
         return: double
         run:
@@ -2283,7 +2283,7 @@ Examples:
 
 Проверка ожидает нативный результат: `3.25`.
 
-[Пример LMX](../../docs/core_catalog/bindings/genann_genann.help.lm2#L54) · [Проверка LMX](../../docs/core_catalog/bindings/genann_genann.help.lm2#L68)
+[Пример LMX](../../docs/core_catalog/bindings/genann_genann.help.lm2#L55) · [Проверка LMX](../../docs/core_catalog/bindings/genann_genann.help.lm2#L69)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2295,9 +2295,9 @@ Examples:
 | `vec_in`, `dim_vec`, `p_out` | Входной вектор из `dim_vec` элементов и выход такой же длины для softmax. |
 | `layer`, `config` | Слой нормализации и его параметры. |
 
-- [`ml\Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984)
+- [`ml\Softmax`](../../docs/core_catalog/bindings/ml.lm2#L6457)
 
-  **Форма вызова [`Softmax`](../../docs/core_catalog/bindings/ml.lm2#L5984):**
+  **Форма вызова [`Softmax`](../../docs/core_catalog/bindings/ml.lm2#L6457):**
 
   ```lm2
   ml\nnom\Softmax()
@@ -2309,11 +2309,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_46c5bc5403c19c25).
 
-- [`ml\local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4397)
+- [`ml\local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L5028)
 
   Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
-  **Форма вызова [`local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L4397):**
+  **Форма вызова [`local_softmax_q15`](../../docs/core_catalog/bindings/ml.lm2#L5028):**
 
   ```lm2
   ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
@@ -2325,9 +2325,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_542cee777b1c4e32).
 
-- [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188)
+- [`ml\local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5522)
 
-  **Форма вызова [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5188):**
+  **Форма вызова [`local_softmax_q7`](../../docs/core_catalog/bindings/ml.lm2#L5522):**
 
   ```lm2
   ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
@@ -2339,9 +2339,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c02dcdd3d953a14c).
 
-- [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268)
+- [`ml\softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6998)
 
-  **Форма вызова [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6268):**
+  **Форма вызова [`softmax_build`](../../docs/core_catalog/bindings/ml.lm2#L6998):**
 
   ```lm2
   ml\nnom\softmax_build(input_layer)
@@ -2353,11 +2353,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8769ba6aa8761aae).
 
-- [`ml\softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6274)
+- [`ml\softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L7004)
 
   method
 
-  **Форма вызова [`softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L6274):**
+  **Форма вызова [`softmax_run`](../../docs/core_catalog/bindings/ml.lm2#L7004):**
 
   ```lm2
   ml\nnom\softmax_run(input_layer)
@@ -2369,11 +2369,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a726d091757f257c).
 
-- [`ml\softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L3988)
+- [`ml\softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6710)
 
   API
 
-  **Форма вызова [`softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L3988):**
+  **Форма вызова [`softmax_s`](../../docs/core_catalog/bindings/ml.lm2#L6710):**
 
   ```lm2
   ml\nnom\softmax_s(input_config)
@@ -2390,11 +2390,11 @@ Examples:
 
 **Аргументы:** `act`, `layer` — Объект activation или слой, выделенные ресурсы которого освобождаются.
 
-- [`ml\act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6033)
+- [`ml\act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6763)
 
   активация удаление
 
-  **Форма вызова [`act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6033):**
+  **Форма вызова [`act_delete`](../../docs/core_catalog/bindings/ml.lm2#L6763):**
 
   ```lm2
   ml\nnom\act_delete(input_act)
@@ -2406,11 +2406,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3df1ce437298ca0d).
 
-- [`ml\activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6078)
+- [`ml\activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6808)
 
   активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
-  **Форма вызова [`activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6078):**
+  **Форма вызова [`activation_free`](../../docs/core_catalog/bindings/ml.lm2#L6808):**
 
   ```lm2
   ml\nnom\activation_free(input_layer)
@@ -2440,9 +2440,9 @@ Examples:
 | `bias`, `bias_shift`, `out_shift` | Смещения выходных каналов, их левый сдвиг и правый сдвиг результата. |
 | `bufferA` | Рабочая память выбранного low-level алгоритма. |
 
-- [`ml\AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223)
+- [`ml\AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L4502)
 
-  **Форма вызова [`AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5223):**
+  **Форма вызова [`AvgPool`](../../docs/core_catalog/bindings/ml.lm2#L4502):**
 
   ```lm2
   ml\nnom\AvgPool(input_k input_s input_pad_type)
@@ -2454,11 +2454,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4a4d356e5c989d2).
 
-- [`ml\Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5335)
+- [`ml\Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6148)
 
   -- NN Конструкторы -- conv2d
 
-  **Форма вызова [`Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5335):**
+  **Форма вызова [`Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6148):**
 
   ```lm2
   ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -2470,11 +2470,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d1bac98886729aeb).
 
-- [`ml\Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5347)
+- [`ml\Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L6160)
 
   deconv2d
 
-  **Форма вызова [`Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L5347):**
+  **Форма вызова [`Conv2DTrans`](../../docs/core_catalog/bindings/ml.lm2#L6160):**
 
   ```lm2
   ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
@@ -2486,11 +2486,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d017fa14440f2d0e).
 
-- [`ml\DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5369)
+- [`ml\DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6182)
 
   depthwise_convolution
 
-  **Форма вызова [`DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L5369):**
+  **Форма вызова [`DW_Conv2D`](../../docs/core_catalog/bindings/ml.lm2#L6182):**
 
   ```lm2
   ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
@@ -2502,9 +2502,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_84f445aaa4dd0370).
 
-- [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964)
+- [`ml\GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L6437)
 
-  **Форма вызова [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L5964):**
+  **Форма вызова [`GlobalAvgPool`](../../docs/core_catalog/bindings/ml.lm2#L6437):**
 
   ```lm2
   ml\nnom\GlobalAvgPool()
@@ -2516,9 +2516,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_52283d103261f5b5).
 
-- [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969)
+- [`ml\GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L6442)
 
-  **Форма вызова [`GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5969):**
+  **Форма вызова [`GlobalMaxPool`](../../docs/core_catalog/bindings/ml.lm2#L6442):**
 
   ```lm2
   ml\nnom\GlobalMaxPool()
@@ -2530,9 +2530,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e7bdd389c54ea719).
 
-- [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974)
+- [`ml\GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L6447)
 
-  **Форма вызова [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L5974):**
+  **Форма вызова [`GlobalSumPool`](../../docs/core_catalog/bindings/ml.lm2#L6447):**
 
   ```lm2
   ml\nnom\GlobalSumPool()
@@ -2544,11 +2544,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f5a472fcb20d0c81).
 
-- [`ml\MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5231)
+- [`ml\MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4510)
 
   Объединение
 
-  **Форма вызова [`MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L5231):**
+  **Форма вызова [`MaxPool`](../../docs/core_catalog/bindings/ml.lm2#L4510):**
 
   ```lm2
   ml\nnom\MaxPool(input_k input_s input_pad_type)
@@ -2560,9 +2560,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e883d751f3e36176).
 
-- [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238)
+- [`ml\SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4517)
 
-  **Форма вызова [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L5238):**
+  **Форма вызова [`SumPool`](../../docs/core_catalog/bindings/ml.lm2#L4517):**
 
   ```lm2
   ml\nnom\SumPool(input_k input_s input_pad_type)
@@ -2574,9 +2574,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65ea572fc88567fb).
 
-- [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099)
+- [`ml\avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6829)
 
-  **Форма вызова [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6099):**
+  **Форма вызова [`avgpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6829):**
 
   ```lm2
   ml\nnom\avgpool_run(input_layer)
@@ -2588,11 +2588,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b4b6b3f2cea7c431).
 
-- [`ml\avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3943)
+- [`ml\avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6665)
 
   API
 
-  **Форма вызова [`avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3943):**
+  **Форма вызова [`avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6665):**
 
   ```lm2
   ml\nnom\avgpool_s(input_config)
@@ -2604,11 +2604,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a7f1d37a6e29cf51).
 
-- [`ml\conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6126)
+- [`ml\conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6856)
 
   method
 
-  **Форма вызова [`conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6126):**
+  **Форма вызова [`conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6856):**
 
   ```lm2
   ml\nnom\conv2d_run(input_layer)
@@ -2620,11 +2620,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a93424a245a88ca6).
 
-- [`ml\conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3795)
+- [`ml\conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6517)
 
   API
 
-  **Форма вызова [`conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3795):**
+  **Форма вызова [`conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6517):**
 
   ```lm2
   ml\nnom\conv2d_s(input_config)
@@ -2636,11 +2636,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0d261bbe71c3ffac).
 
-- [`ml\conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6137)
+- [`ml\conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6867)
 
   method
 
-  **Форма вызова [`conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6137):**
+  **Форма вызова [`conv2d_trans_run`](../../docs/core_catalog/bindings/ml.lm2#L6867):**
 
   ```lm2
   ml\nnom\conv2d_trans_run(input_layer)
@@ -2652,11 +2652,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5c9a262844cf3f2e).
 
-- [`ml\conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L3801)
+- [`ml\conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L6523)
 
   API
 
-  **Форма вызова [`conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L3801):**
+  **Форма вызова [`conv2d_trans_s`](../../docs/core_catalog/bindings/ml.lm2#L6523):**
 
   ```lm2
   ml\nnom\conv2d_trans_s(input_config)
@@ -2668,9 +2668,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9bd9e56452ec791a).
 
-- [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187)
+- [`ml\dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6917)
 
-  **Форма вызова [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6187):**
+  **Форма вызова [`dw_conv2d_run`](../../docs/core_catalog/bindings/ml.lm2#L6917):**
 
   ```lm2
   ml\nnom\dw_conv2d_run(input_layer)
@@ -2682,11 +2682,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_627b5df4b8d7471a).
 
-- [`ml\dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3807)
+- [`ml\dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6529)
 
   API
 
-  **Форма вызова [`dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L3807):**
+  **Форма вызова [`dw_conv2d_s`](../../docs/core_catalog/bindings/ml.lm2#L6529):**
 
   ```lm2
   ml\nnom\dw_conv2d_s(input_config)
@@ -2698,9 +2698,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_107c8e98a8918a2e).
 
-- [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850)
+- [`ml\global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6572)
 
-  **Форма вызова [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3850):**
+  **Форма вызова [`global_avgpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6572):**
 
   ```lm2
   ml\nnom\global_avgpool_s(input_config)
@@ -2712,11 +2712,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5913414ae700843a).
 
-- [`ml\global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3856)
+- [`ml\global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6578)
 
   API
 
-  **Форма вызова [`global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3856):**
+  **Форма вызова [`global_maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6578):**
 
   ```lm2
   ml\nnom\global_maxpool_s(input_config)
@@ -2728,9 +2728,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d037d947e3ca8563).
 
-- [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861)
+- [`ml\global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6583)
 
-  **Форма вызова [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3861):**
+  **Форма вызова [`global_sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6583):**
 
   ```lm2
   ml\nnom\global_sumpool_s(input_config)
@@ -2742,9 +2742,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_916786ad1381f1d6).
 
-- [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455)
+- [`ml\kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L545)
 
-  **Форма вызова [`kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L455):**
+  **Форма вызова [`kann_new_weight_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L545):**
 
   ```lm2
   ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
@@ -2756,9 +2756,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_871b7681e5076004).
 
-- [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442)
+- [`ml\kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L532)
 
-  **Форма вызова [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L442):**
+  **Форма вызова [`kann_new_weight_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L532):**
 
   ```lm2
   ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
@@ -2770,9 +2770,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cfa57dfb5e831ff7).
 
-- [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568)
+- [`ml\local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4653)
 
-  **Форма вызова [`local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4568):**
+  **Форма вызова [`local_avepool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4653):**
 
   ```lm2
   ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2784,9 +2784,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1bed58d69db1baf4).
 
-- [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587)
+- [`ml\local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4672)
 
-  **Форма вызова [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4587):**
+  **Форма вызова [`local_avepool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4672):**
 
   ```lm2
   ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2798,9 +2798,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5752fc759755568a).
 
-- [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001)
+- [`ml\local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5149)
 
-  **Форма вызова [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5001):**
+  **Форма вызова [`local_avepool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5149):**
 
   ```lm2
   ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2812,11 +2812,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f1fee081f3f8de6d).
 
-- [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5021)
+- [`ml\local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5169)
 
   Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
-  **Форма вызова [`local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5021):**
+  **Форма вызова [`local_avepool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5169):**
 
   ```lm2
   ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -2828,9 +2828,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fa7b98d5cce8863b).
 
-- [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213)
+- [`ml\local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4488)
 
-  **Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4213):**
+  **Форма вызова [`local_conv_trans_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4488):**
 
   ```lm2
   ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2842,9 +2842,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d856c336749a3fe6).
 
-- [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162)
+- [`ml\local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4437)
 
-  **Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4162):**
+  **Форма вызова [`local_conv_trans_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4437):**
 
   ```lm2
   ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2856,9 +2856,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a270b6ea6a5b79aa).
 
-- [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450)
+- [`ml\local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4931)
 
-  **Форма вызова [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4450):**
+  **Форма вызова [`local_convolve_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4931):**
 
   ```lm2
   ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2870,9 +2870,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfda8a7e6afdaeb4).
 
-- [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762)
+- [`ml\local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5428)
 
-  **Форма вызова [`local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4762):**
+  **Форма вызова [`local_convolve_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5428):**
 
   ```lm2
   ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2884,9 +2884,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efe2b540a0a51020).
 
-- [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477)
+- [`ml\local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4958)
 
-  **Форма вызова [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4477):**
+  **Форма вызова [`local_convolve_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4958):**
 
   ```lm2
   ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2898,9 +2898,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aae3cce675cf2043).
 
-- [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789)
+- [`ml\local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5455)
 
-  **Форма вызова [`local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4789):**
+  **Форма вызова [`local_convolve_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5455):**
 
   ```lm2
   ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2912,9 +2912,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a70ab1e9c57dd75).
 
-- [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504)
+- [`ml\local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4985)
 
-  **Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4504):**
+  **Форма вызова [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4985):**
 
   ```lm2
   ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2926,9 +2926,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d2897f108f255f7e).
 
-- [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816)
+- [`ml\local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5482)
 
-  **Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4816):**
+  **Форма вызова [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5482):**
 
   ```lm2
   ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2940,9 +2940,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fc4c3d2e3704bf6).
 
-- [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531)
+- [`ml\local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5012)
 
-  **Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4531):**
+  **Форма вызова [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5012):**
 
   ```lm2
   ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2954,9 +2954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_21748bc3c4387762).
 
-- [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843)
+- [`ml\local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5509)
 
-  **Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L4843):**
+  **Форма вызова [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../../docs/core_catalog/bindings/ml.lm2#L5509):**
 
   ```lm2
   ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
@@ -2968,9 +2968,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f7c0467fd2f7dc53).
 
-- [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363)
+- [`ml\local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4786)
 
-  **Форма вызова [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4363):**
+  **Форма вызова [`local_maxpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4786):**
 
   ```lm2
   ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -2982,9 +2982,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_408d82f162886641).
 
-- [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381)
+- [`ml\local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4804)
 
-  **Форма вызова [`local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4381):**
+  **Форма вызова [`local_maxpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4804):**
 
   ```lm2
   ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -2996,9 +2996,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f443cabe83bb9114).
 
-- [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878)
+- [`ml\local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5204)
 
-  **Форма вызова [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4878):**
+  **Форма вызова [`local_maxpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5204):**
 
   ```lm2
   ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -3010,11 +3010,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ffc1ce146e3a577).
 
-- [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4897)
+- [`ml\local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5223)
 
   изменено из CMSIS-NN test_ref
 
-  **Форма вызова [`local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4897):**
+  **Форма вызова [`local_maxpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5223):**
 
   ```lm2
   ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -3026,9 +3026,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4adb7d56989960f2).
 
-- [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606)
+- [`ml\local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4691)
 
-  **Форма вызова [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4606):**
+  **Форма вызова [`local_sumpool_q15_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4691):**
 
   ```lm2
   ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3040,9 +3040,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40b437190c6ce622).
 
-- [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625)
+- [`ml\local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4710)
 
-  **Форма вызова [`local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4625):**
+  **Форма вызова [`local_sumpool_q15_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4710):**
 
   ```lm2
   ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
@@ -3054,9 +3054,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a90846fde5fd2d4).
 
-- [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915)
+- [`ml\local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5241)
 
-  **Форма вызова [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L4915):**
+  **Форма вызова [`local_sumpool_q7_CHW`](../../docs/core_catalog/bindings/ml.lm2#L5241):**
 
   ```lm2
   ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -3068,9 +3068,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fc4cd25a95722229).
 
-- [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933)
+- [`ml\local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5259)
 
-  **Форма вызова [`local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L4933):**
+  **Форма вызова [`local_sumpool_q7_HWC`](../../docs/core_catalog/bindings/ml.lm2#L5259):**
 
   ```lm2
   ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
@@ -3082,9 +3082,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b060a1ac8c5c4e8b).
 
-- [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227)
+- [`ml\maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6957)
 
-  **Форма вызова [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6227):**
+  **Форма вызова [`maxpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6957):**
 
   ```lm2
   ml\nnom\maxpool_run(input_layer)
@@ -3096,11 +3096,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a5a2f23e1621dee7).
 
-- [`ml\maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3949)
+- [`ml\maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6671)
 
   API
 
-  **Форма вызова [`maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3949):**
+  **Форма вызова [`maxpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6671):**
 
   ```lm2
   ml\nnom\maxpool_s(input_config)
@@ -3112,11 +3112,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0b65c94c7823725a).
 
-- [`ml\sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6291)
+- [`ml\sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L7021)
 
   объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
-  **Форма вызова [`sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L6291):**
+  **Форма вызова [`sumpool_run`](../../docs/core_catalog/bindings/ml.lm2#L7021):**
 
   ```lm2
   ml\nnom\sumpool_run(input_layer)
@@ -3128,11 +3128,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fdc32026d48dbc88).
 
-- [`ml\sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3955)
+- [`ml\sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6677)
 
   API
 
-  **Форма вызова [`sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L3955):**
+  **Форма вызова [`sumpool_s`](../../docs/core_catalog/bindings/ml.lm2#L6677):**
 
   ```lm2
   ml\nnom\sumpool_s(input_config)
@@ -3153,9 +3153,9 @@ Examples:
 | `n_flt`, `filter_size`, `k_size`, `k_rows`, `k_cols`, `input_length` | Число фильтров, размеры ядра и длина входа. |
 | `stride`, `stride_r`, `stride_c`, `padding`, `pad`, `pad_r`, `pad_c`, `dilation` | Шаг, дополнение границ и dilation по соответствующим осям. |
 
-- [`ml\avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094)
+- [`ml\avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6824)
 
-  **Форма вызова [`avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6094):**
+  **Форма вызова [`avgpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6824):**
 
   ```lm2
   ml\nnom\avgpool_build(input_layer)
@@ -3177,9 +3177,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_700b76a322c16251).
 
-- [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115)
+- [`ml\conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6845)
 
-  **Форма вызова [`conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6115):**
+  **Форма вызова [`conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6845):**
 
   ```lm2
   ml\nnom\conv2d_build(input_layer)
@@ -3191,9 +3191,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bc35a819feb51921).
 
-- [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131)
+- [`ml\conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6861)
 
-  **Форма вызова [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6131):**
+  **Форма вызова [`conv2d_trans_build`](../../docs/core_catalog/bindings/ml.lm2#L6861):**
 
   ```lm2
   ml\nnom\conv2d_trans_build(input_layer)
@@ -3205,11 +3205,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8bd5c8a849d86c56).
 
-- [`ml\conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5388)
+- [`ml\conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6201)
 
   утилиты
 
-  **Форма вызова [`conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5388):**
+  **Форма вызова [`conv_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6201):**
 
   ```lm2
   ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -3221,11 +3221,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_032f6e5c78f77aff).
 
-- [`ml\conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5398)
+- [`ml\conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6211)
 
   утилиты
 
-  **Форма вызова [`conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L5398):**
+  **Форма вызова [`conv_trans_output_length`](../../docs/core_catalog/bindings/ml.lm2#L6211):**
 
   ```lm2
   ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
@@ -3237,11 +3237,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5effbaa04c5f3e97).
 
-- [`ml\dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6182)
+- [`ml\dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6912)
 
   method
 
-  **Форма вызова [`dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6182):**
+  **Форма вызова [`dw_conv2d_build`](../../docs/core_catalog/bindings/ml.lm2#L6912):**
 
   ```lm2
   ml\nnom\dw_conv2d_build(input_layer)
@@ -3253,11 +3253,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6b140c4bff2eac4a).
 
-- [`ml\global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6204)
+- [`ml\global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6934)
 
   method
 
-  **Форма вызова [`global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6204):**
+  **Форма вызова [`global_pool_build`](../../docs/core_catalog/bindings/ml.lm2#L6934):**
 
   ```lm2
   ml\nnom\global_pool_build(input_layer)
@@ -3269,9 +3269,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_905a1895b075a791).
 
-- [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005)
+- [`ml\kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1222)
 
-  **Форма вызова [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1005):**
+  **Форма вызова [`kann_layer_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1222):**
 
   ```lm2
   ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
@@ -3283,9 +3283,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ebe1036791aff840).
 
-- [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052)
+- [`ml\kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1269)
 
-  **Форма вызова [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1052):**
+  **Форма вызова [`kann_layer_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1269):**
 
   ```lm2
   ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
@@ -3297,11 +3297,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7d31f94c2ec246a4).
 
-- [`ml\maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6222)
+- [`ml\maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6952)
 
   method
 
-  **Форма вызова [`maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6222):**
+  **Форма вызова [`maxpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6952):**
 
   ```lm2
   ml\nnom\maxpool_build(input_layer)
@@ -3313,11 +3313,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a220b2beb5d5ba6c).
 
-- [`ml\sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6285)
+- [`ml\sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L7015)
 
   method
 
-  **Форма вызова [`sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L6285):**
+  **Форма вызова [`sumpool_build`](../../docs/core_catalog/bindings/ml.lm2#L7015):**
 
   ```lm2
   ml\nnom\sumpool_build(input_layer)
@@ -3334,9 +3334,9 @@ Examples:
 
 **Аргументы:** `layer` — Слой свёртки, рабочая память которого освобождается.
 
-- [`ml\conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120)
+- [`ml\conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6850)
 
-  **Форма вызова [`conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6120):**
+  **Форма вызова [`conv2d_free`](../../docs/core_catalog/bindings/ml.lm2#L6850):**
 
   ```lm2
   ml\nnom\conv2d_free(input_layer)
@@ -3357,11 +3357,11 @@ Examples:
 | `in`, `h0`, `n1`, `rnn_flag` | Входной узел, начальное скрытое состояние, число нейронов и режим рекуррентной обработки. |
 | `offset`, `par` | Смещение и массив параметров при построении слоя из существующих весов. |
 
-- [`ml\gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6411)
+- [`ml\gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L7141)
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова [`gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6411):**
+  **Форма вызова [`gru_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L7141):**
 
   ```lm2
   ml\nnom\gru_cell_build(input_cell)
@@ -3373,9 +3373,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cead04f548dd7a16).
 
-- [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416)
+- [`ml\gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7146)
 
-  **Форма вызова [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6416):**
+  **Форма вызова [`gru_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7146):**
 
   ```lm2
   ml\nnom\gru_cell_free(input_cell)
@@ -3387,9 +3387,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4d6be1710260f93d).
 
-- [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421)
+- [`ml\gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7151)
 
-  **Форма вызова [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6421):**
+  **Форма вызова [`gru_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7151):**
 
   ```lm2
   ml\nnom\gru_cell_run(input_cell)
@@ -3401,11 +3401,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f6c4ee06d263f9bf).
 
-- [`ml\gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3872)
+- [`ml\gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6594)
 
   грю
 
-  **Форма вызова [`gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3872):**
+  **Форма вызова [`gru_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6594):**
 
   ```lm2
   ml\nnom\gru_cell_s(input_config)
@@ -3417,9 +3417,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2b8e9b65e34516af).
 
-- [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918)
+- [`ml\kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1135)
 
-  **Форма вызова [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L918):**
+  **Форма вызова [`kann_layer_gru`](../../docs/core_catalog/bindings/ml.lm2#L1135):**
 
   ```lm2
   ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
@@ -3431,9 +3431,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ddaf17ea1b0d3ae3).
 
-- [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393)
+- [`ml\kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1063)
 
-  **Форма вызова [`kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1393):**
+  **Форма вызова [`kann_layer_gru2`](../../docs/core_catalog/bindings/ml.lm2#L1063):**
 
   ```lm2
   ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3445,9 +3445,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cd5a75817eead49e).
 
-- [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925)
+- [`ml\kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1142)
 
-  **Форма вызова [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L925):**
+  **Форма вызова [`kann_layer_lstm`](../../docs/core_catalog/bindings/ml.lm2#L1142):**
 
   ```lm2
   ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
@@ -3459,9 +3459,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_84523910109e65c8).
 
-- [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932)
+- [`ml\kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1149)
 
-  **Форма вызова [`kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L932):**
+  **Форма вызова [`kann_layer_rnn`](../../docs/core_catalog/bindings/ml.lm2#L1149):**
 
   ```lm2
   ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
@@ -3473,9 +3473,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e9efbc4031a6bc95).
 
-- [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402)
+- [`ml\kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1072)
 
-  **Форма вызова [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1402):**
+  **Форма вызова [`kann_layer_rnn2`](../../docs/core_catalog/bindings/ml.lm2#L1072):**
 
   ```lm2
   ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
@@ -3487,9 +3487,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1b39da2d0e0285b7).
 
-- [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666)
+- [`ml\kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1816)
 
-  **Форма вызова [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1666):**
+  **Форма вызова [`kann_rnn_end`](../../docs/core_catalog/bindings/ml.lm2#L1816):**
 
   ```lm2
   ml\kann\kann_rnn_end(input_a)
@@ -3501,11 +3501,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9a5589fb03d23b7d).
 
-- [`ml\kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1672)
+- [`ml\kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1822)
 
   Подготовьте RNN к непрерывной подаче.
 
-  **Форма вызова [`kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1672):**
+  **Форма вызова [`kann_rnn_start`](../../docs/core_catalog/bindings/ml.lm2#L1822):**
 
   ```lm2
   ml\kann\kann_rnn_start(input_a)
@@ -3517,9 +3517,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e9f7f09fae7151).
 
-- [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426)
+- [`ml\lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7156)
 
-  **Форма вызова [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L6426):**
+  **Форма вызова [`lstm_cell_free`](../../docs/core_catalog/bindings/ml.lm2#L7156):**
 
   ```lm2
   ml\nnom\lstm_cell_free(input_cell)
@@ -3531,11 +3531,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f44b3b92028ee8aa).
 
-- [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6432)
+- [`ml\lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L7162)
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова [`lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L6432):**
+  **Форма вызова [`lstm_cell_q7_q15_build`](../../docs/core_catalog/bindings/ml.lm2#L7162):**
 
   ```lm2
   ml\nnom\lstm_cell_q7_q15_build(input_cell)
@@ -3547,11 +3547,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bce640b5ca2ea43a).
 
-- [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6438)
+- [`ml\lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L7168)
 
   Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
-  **Форма вызова [`lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L6438):**
+  **Форма вызова [`lstm_cell_q7_q15_run`](../../docs/core_catalog/bindings/ml.lm2#L7168):**
 
   ```lm2
   ml\nnom\lstm_cell_q7_q15_run(input_cell)
@@ -3563,11 +3563,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_44b0f0afab157e7f).
 
-- [`ml\lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3911)
+- [`ml\lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6633)
 
   LSTM
 
-  **Форма вызова [`lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3911):**
+  **Форма вызова [`lstm_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6633):**
 
   ```lm2
   ml\nnom\lstm_cell_s(input_config)
@@ -3579,9 +3579,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_235e70255d7117bf).
 
-- [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253)
+- [`ml\rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6983)
 
-  **Форма вызова [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6253):**
+  **Форма вызова [`rnn_build`](../../docs/core_catalog/bindings/ml.lm2#L6983):**
 
   ```lm2
   ml\nnom\rnn_build(input_layer)
@@ -3593,9 +3593,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5fe943347f07293d).
 
-- [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258)
+- [`ml\rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6988)
 
-  **Форма вызова [`rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6258):**
+  **Форма вызова [`rnn_free`](../../docs/core_catalog/bindings/ml.lm2#L6988):**
 
   ```lm2
   ml\nnom\rnn_free(input_layer)
@@ -3607,9 +3607,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5db5e62420f1d8c5).
 
-- [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263)
+- [`ml\rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6993)
 
-  **Форма вызова [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6263):**
+  **Форма вызова [`rnn_run`](../../docs/core_catalog/bindings/ml.lm2#L6993):**
 
   ```lm2
   ml\nnom\rnn_run(input_layer)
@@ -3621,11 +3621,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9a63beb3031bf751).
 
-- [`ml\rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5530)
+- [`ml\rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5719)
 
   слой рнн
 
-  **Форма вызова [`rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5530):**
+  **Форма вызова [`rnn_s`](../../docs/core_catalog/bindings/ml.lm2#L5719):**
 
   ```lm2
   ml\nnom\rnn_s(input_cell input_config)
@@ -3652,9 +3652,9 @@ Examples:
 | `p_buf` | Предоставленная память для размещения модели/её рабочих данных. |
 | `prob` | Вероятность для dropout-слоя. |
 
-- [`ml\BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954)
+- [`ml\BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L6427)
 
-  **Форма вызова [`BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L5954):**
+  **Форма вызова [`BaseLayer`](../../docs/core_catalog/bindings/ml.lm2#L6427):**
 
   ```lm2
   ml\nnom\BaseLayer()
@@ -3666,11 +3666,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_879a6f3c3a9ac4b5).
 
-- [`ml\Dense`](../../docs/core_catalog/bindings/ml.lm2#L5923)
+- [`ml\Dense`](../../docs/core_catalog/bindings/ml.lm2#L6112)
 
   полностью связный, плотный
 
-  **Форма вызова [`Dense`](../../docs/core_catalog/bindings/ml.lm2#L5923):**
+  **Форма вызова [`Dense`](../../docs/core_catalog/bindings/ml.lm2#L6112):**
 
   ```lm2
   ml\nnom\Dense(input_output_unit input_w input_b)
@@ -3682,11 +3682,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b5a683238367e985).
 
-- [`ml\Input`](../../docs/core_catalog/bindings/ml.lm2#L5251)
+- [`ml\Input`](../../docs/core_catalog/bindings/ml.lm2#L4530)
 
   API слоев ****** (сводка по файлам каждого отдельного слоя)
 
-  **Форма вызова [`Input`](../../docs/core_catalog/bindings/ml.lm2#L5251):**
+  **Форма вызова [`Input`](../../docs/core_catalog/bindings/ml.lm2#L4530):**
 
   ```lm2
   ml\nnom\Input(input_input_shape input_p_buf)
@@ -3698,9 +3698,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b3305d4318f040dc).
 
-- [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L5262)
+- [`ml\Output`](../../docs/core_catalog/bindings/ml.lm2#L4541)
 
-  **Форма вызова [`Output`](../../docs/core_catalog/bindings/ml.lm2#L5262):**
+  **Форма вызова [`Output`](../../docs/core_catalog/bindings/ml.lm2#L4541):**
 
   ```lm2
   ml\nnom\Output(input_output_shape input_p_buf)
@@ -3712,11 +3712,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b968485d5f1165c).
 
-- [`ml\baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L3900)
+- [`ml\baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6622)
 
   API
 
-  **Форма вызова [`baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L3900):**
+  **Форма вызова [`baselayer_s`](../../docs/core_catalog/bindings/ml.lm2#L6622):**
 
   ```lm2
   ml\nnom\baselayer_s(input_config)
@@ -3728,11 +3728,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_85e99524301a214e).
 
-- [`ml\check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L4021)
+- [`ml\check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L7325)
 
   проверить версию
 
-  **Форма вызова [`check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L4021):**
+  **Форма вызова [`check_model_version`](../../docs/core_catalog/bindings/ml.lm2#L7325):**
 
   ```lm2
   ml\nnom\check_model_version(input_model_version)
@@ -3744,11 +3744,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b59815fbe3f89038).
 
-- [`ml\default_build`](../../docs/core_catalog/bindings/ml.lm2#L6154)
+- [`ml\default_build`](../../docs/core_catalog/bindings/ml.lm2#L6884)
 
   method
 
-  **Форма вызова [`default_build`](../../docs/core_catalog/bindings/ml.lm2#L6154):**
+  **Форма вызова [`default_build`](../../docs/core_catalog/bindings/ml.lm2#L6884):**
 
   ```lm2
   ml\nnom\default_build(input_layer)
@@ -3760,9 +3760,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec892534d84d7f2d).
 
-- [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165)
+- [`ml\dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6895)
 
-  **Форма вызова [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6165):**
+  **Форма вызова [`dense_build`](../../docs/core_catalog/bindings/ml.lm2#L6895):**
 
   ```lm2
   ml\nnom\dense_build(input_layer)
@@ -3774,9 +3774,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_261d3653ea76cab2).
 
-- [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176)
+- [`ml\dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6906)
 
-  **Форма вызова [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6176):**
+  **Форма вызова [`dense_run`](../../docs/core_catalog/bindings/ml.lm2#L6906):**
 
   ```lm2
   ml\nnom\dense_run(input_layer)
@@ -3788,11 +3788,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d88ace2fc91d6e4e).
 
-- [`ml\dense_s`](../../docs/core_catalog/bindings/ml.lm2#L3829)
+- [`ml\dense_s`](../../docs/core_catalog/bindings/ml.lm2#L6551)
 
   API
 
-  **Форма вызова [`dense_s`](../../docs/core_catalog/bindings/ml.lm2#L3829):**
+  **Форма вызова [`dense_s`](../../docs/core_catalog/bindings/ml.lm2#L6551):**
 
   ```lm2
   ml\nnom\dense_s(input_config)
@@ -3804,9 +3804,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_17718a848611767f).
 
-- [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101)
+- [`ml\forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L131)
 
-  **Форма вызова [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L101):**
+  **Форма вызова [`forward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L131):**
 
   ```lm2
   ml\afan_neural_network\forward_propagation(input_network input_input)
@@ -3818,11 +3818,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_ed0faad8871e1ca0).
 
-- [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6210)
+- [`ml\input_build`](../../docs/core_catalog/bindings/ml.lm2#L6940)
 
   method
 
-  **Форма вызова [`input_build`](../../docs/core_catalog/bindings/ml.lm2#L6210):**
+  **Форма вызова [`input_build`](../../docs/core_catalog/bindings/ml.lm2#L6940):**
 
   ```lm2
   ml\nnom\input_build(input_layer)
@@ -3834,11 +3834,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eada87de9c55a63c).
 
-- [`ml\input_run`](../../docs/core_catalog/bindings/ml.lm2#L6216)
+- [`ml\input_run`](../../docs/core_catalog/bindings/ml.lm2#L6946)
 
   бежать
 
-  **Форма вызова [`input_run`](../../docs/core_catalog/bindings/ml.lm2#L6216):**
+  **Форма вызова [`input_run`](../../docs/core_catalog/bindings/ml.lm2#L6946):**
 
   ```lm2
   ml\nnom\input_run(input_layer)
@@ -3850,11 +3850,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_365637df43c4e0d0).
 
-- [`ml\input_s`](../../docs/core_catalog/bindings/ml.lm2#L3883)
+- [`ml\input_s`](../../docs/core_catalog/bindings/ml.lm2#L6605)
 
   API
 
-  **Форма вызова [`input_s`](../../docs/core_catalog/bindings/ml.lm2#L3883):**
+  **Форма вызова [`input_s`](../../docs/core_catalog/bindings/ml.lm2#L6605):**
 
   ```lm2
   ml\nnom\input_s(input_config)
@@ -3866,9 +3866,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_797ff6c24f1b6fac).
 
-- [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879)
+- [`ml\kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1096)
 
-  **Форма вызова [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L879):**
+  **Форма вызова [`kann_layer_dense`](../../docs/core_catalog/bindings/ml.lm2#L1096):**
 
   ```lm2
   ml\kann\kann_layer_dense(input_in input_n1)
@@ -3880,9 +3880,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5937fef36b75437e).
 
-- [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361)
+- [`ml\kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1031)
 
-  **Форма вызова [`kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1361):**
+  **Форма вызова [`kann_layer_dense2`](../../docs/core_catalog/bindings/ml.lm2#L1031):**
 
   ```lm2
   ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
@@ -3894,9 +3894,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f1ef295ef8008cfc).
 
-- [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867)
+- [`ml\kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1084)
 
-  **Форма вызова [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L867):**
+  **Форма вызова [`kann_layer_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1084):**
 
   ```lm2
   ml\kann\kann_layer_dropout(input_t input_r)
@@ -3908,9 +3908,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9fa3884abd5fdc76).
 
-- [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345)
+- [`ml\kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1015)
 
-  **Форма вызова [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1345):**
+  **Форма вызова [`kann_layer_dropout2`](../../docs/core_catalog/bindings/ml.lm2#L1015):**
 
   ```lm2
   ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
@@ -3922,11 +3922,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d785943dd9d0e262).
 
-- [`ml\kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L427)
+- [`ml\kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L517)
 
   общие слои
 
-  **Форма вызова [`kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L427):**
+  **Форма вызова [`kann_layer_input`](../../docs/core_catalog/bindings/ml.lm2#L517):**
 
   ```lm2
   ml\kann\kann_layer_input(input_n1)
@@ -3938,11 +3938,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3b7ed1a0529eb21b).
 
-- [`ml\model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5484)
+- [`ml\model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5673)
 
   скомпилировать как функциональную модель
 
-  **Форма вызова [`model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5484):**
+  **Форма вызова [`model_compile`](../../docs/core_catalog/bindings/ml.lm2#L5673):**
 
   ```lm2
   ml\nnom\model_compile(input_m input_input input_output)
@@ -3954,9 +3954,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f9957fd5ab7ac5b).
 
-- [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361)
+- [`ml\model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L7091)
 
-  **Форма вызова [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L6361):**
+  **Форма вызова [`model_io_format`](../../docs/core_catalog/bindings/ml.lm2#L7091):**
 
   ```lm2
   ml\nnom\model_io_format(input_m)
@@ -3968,11 +3968,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4af639a35d49546d).
 
-- [`ml\model_run`](../../docs/core_catalog/bindings/ml.lm2#L6335)
+- [`ml\model_run`](../../docs/core_catalog/bindings/ml.lm2#L7065)
 
   сделать прогноз
 
-  **Форма вызова [`model_run`](../../docs/core_catalog/bindings/ml.lm2#L6335):**
+  **Форма вызова [`model_run`](../../docs/core_catalog/bindings/ml.lm2#L7065):**
 
   ```lm2
   ml\nnom\model_run(input_m)
@@ -3984,11 +3984,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bfc2dba0cdc0c6c2).
 
-- [`ml\model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5451)
+- [`ml\model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5640)
 
   callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
 
-  **Форма вызова [`model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5451):**
+  **Форма вызова [`model_set_callback`](../../docs/core_catalog/bindings/ml.lm2#L5640):**
 
   ```lm2
   ml\nnom\model_set_callback(input_m input_layer_callback)
@@ -4000,9 +4000,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfe9fa3a0141f2d4).
 
-- [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366)
+- [`ml\model_stat`](../../docs/core_catalog/bindings/ml.lm2#L7096)
 
-  **Форма вызова [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L6366):**
+  **Форма вызова [`model_stat`](../../docs/core_catalog/bindings/ml.lm2#L7096):**
 
   ```lm2
   ml\nnom\model_stat(input_m)
@@ -4014,11 +4014,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_32bbf2f276fc0b62).
 
-- [`ml\new_model`](../../docs/core_catalog/bindings/ml.lm2#L6325)
+- [`ml\new_model`](../../docs/core_catalog/bindings/ml.lm2#L7055)
 
   API модели создают или инициализируют модель
 
-  **Форма вызова [`new_model`](../../docs/core_catalog/bindings/ml.lm2#L6325):**
+  **Форма вызова [`new_model`](../../docs/core_catalog/bindings/ml.lm2#L7055):**
 
   ```lm2
   ml\nnom\new_model(input_m)
@@ -4030,11 +4030,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_498bf0d217341b38).
 
-- [`ml\nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5499)
+- [`ml\nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5688)
 
   -------------------------------
 
-  **Форма вызова [`nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5499):**
+  **Форма вызова [`nnom_predict`](../../docs/core_catalog/bindings/ml.lm2#L5688):**
 
   ```lm2
   ml\nnom\nnom_predict(input_m input_label input_prob)
@@ -4056,9 +4056,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f75e4129521a3dce).
 
-- [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237)
+- [`ml\output_run`](../../docs/core_catalog/bindings/ml.lm2#L6967)
 
-  **Форма вызова [`output_run`](../../docs/core_catalog/bindings/ml.lm2#L6237):**
+  **Форма вызова [`output_run`](../../docs/core_catalog/bindings/ml.lm2#L6967):**
 
   ```lm2
   ml\nnom\output_run(input_layer)
@@ -4070,11 +4070,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a9a3ade886a2bd94).
 
-- [`ml\output_s`](../../docs/core_catalog/bindings/ml.lm2#L3889)
+- [`ml\output_s`](../../docs/core_catalog/bindings/ml.lm2#L6611)
 
   API
 
-  **Форма вызова [`output_s`](../../docs/core_catalog/bindings/ml.lm2#L3889):**
+  **Форма вызова [`output_s`](../../docs/core_catalog/bindings/ml.lm2#L6611):**
 
   ```lm2
   ml\nnom\output_s(input_config)
@@ -4086,11 +4086,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ecbc3275ff6b24d8).
 
-- [`ml\prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5469)
+- [`ml\prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5658)
 
   создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
-  **Форма вызова [`prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5469):**
+  **Форма вызова [`prediction_create`](../../docs/core_catalog/bindings/ml.lm2#L5658):**
 
   ```lm2
   ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
@@ -4102,11 +4102,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b25a2c00478f9bf8).
 
-- [`ml\prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6382)
+- [`ml\prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L7112)
 
   отметить завершение прогноза
 
-  **Форма вызова [`prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L6382):**
+  **Форма вызова [`prediction_end`](../../docs/core_catalog/bindings/ml.lm2#L7112):**
 
   ```lm2
   ml\nnom\prediction_end(input_pre)
@@ -4118,11 +4118,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3089477e869b9d37).
 
-- [`ml\prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6388)
+- [`ml\prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L7118)
 
   распечатать матрицу
 
-  **Форма вызова [`prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L6388):**
+  **Форма вызова [`prediction_matrix`](../../docs/core_catalog/bindings/ml.lm2#L7118):**
 
   ```lm2
   ml\nnom\prediction_matrix(input_pre)
@@ -4134,11 +4134,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_184b12dbf19edc84).
 
-- [`ml\prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5517)
+- [`ml\prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5706)
 
   после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
-  **Форма вызова [`prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5517):**
+  **Форма вызова [`prediction_run`](../../docs/core_catalog/bindings/ml.lm2#L5706):**
 
   ```lm2
   ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
@@ -4150,11 +4150,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9d79686e9c412ecd).
 
-- [`ml\prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6400)
+- [`ml\prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L7130)
 
   распечатать топ-к
 
-  **Форма вызова [`prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L6400):**
+  **Форма вызова [`prediction_top_k`](../../docs/core_catalog/bindings/ml.lm2#L7130):**
 
   ```lm2
   ml\nnom\prediction_top_k(input_pre)
@@ -4166,9 +4166,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab902d08ea3043b2).
 
-- [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992)
+- [`ml\xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7743)
 
-  **Форма вызова [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L6992):**
+  **Форма вызова [`xtpredict`](../../docs/core_catalog/bindings/ml.lm2#L7743):**
 
   ```lm2
   ml\tinn\xtpredict(input_arg1 input_in)
@@ -4192,11 +4192,11 @@ Examples:
 | `top`, `bottom`, `left`, `right`, `h`, `w` | Размеры границ или пространственных осей, задаваемые конструкторами параметров. |
 | `output`, `expected_output` | Полученный и ожидаемый скалярные результаты при вычислении ошибки. |
 
-- [`ml\Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4111)
+- [`ml\Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4386)
 
   Лямбда-слои
 
-  **Форма вызова [`Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4111):**
+  **Форма вызова [`Lambda`](../../docs/core_catalog/bindings/ml.lm2#L4386):**
 
   ```lm2
   ml\nnom\Lambda(input_run input_build input_free input_parameters)
@@ -4208,9 +4208,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_777da4b86c1089c7).
 
-- [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L6584)
+- [`ml\border`](../../docs/core_catalog/bindings/ml.lm2#L7314)
 
-  **Форма вызова [`border`](../../docs/core_catalog/bindings/ml.lm2#L6584):**
+  **Форма вызова [`border`](../../docs/core_catalog/bindings/ml.lm2#L7314):**
 
   ```lm2
   ml\nnom\border(input_top input_bottom input_left input_right)
@@ -4222,7 +4222,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0a0a3d75f0798008).
 
-- [`ml\compute_error`](../../docs/core_catalog/bindings/ml.lm2#L30)
+- [`ml\compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60)
 
   **Пример LMX:**
 
@@ -4232,7 +4232,7 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`compute_error`](../../docs/core_catalog/bindings/ml.lm2#L30):**
+  **Форма вызова [`compute_error`](../../docs/core_catalog/bindings/ml.lm2#L60):**
 
   ```lm2
   ml\afan_neural_network\compute_error(input_output input_expected_output)
@@ -4244,11 +4244,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c55981e6d1e00d43).
 
-- [`ml\create_network`](../../docs/core_catalog/bindings/ml.lm2#L79)
+- [`ml\create_network`](../../docs/core_catalog/bindings/ml.lm2#L109)
 
   Создано afan на 2024/7/6.
 
-  **Форма вызова [`create_network`](../../docs/core_catalog/bindings/ml.lm2#L79):**
+  **Форма вызова [`create_network`](../../docs/core_catalog/bindings/ml.lm2#L109):**
 
   ```lm2
   ml\afan_neural_network\create_network(input_num_layers input_neurons_per_layer input_activation input_lossFunction)
@@ -4260,11 +4260,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_f72c89f5c15a80d2).
 
-- [`ml\default_run`](../../docs/core_catalog/bindings/ml.lm2#L6160)
+- [`ml\default_run`](../../docs/core_catalog/bindings/ml.lm2#L6890)
 
   просто скопируйте ввод в вывод
 
-  **Форма вызова [`default_run`](../../docs/core_catalog/bindings/ml.lm2#L6160):**
+  **Форма вызова [`default_run`](../../docs/core_catalog/bindings/ml.lm2#L6890):**
 
   ```lm2
   ml\nnom\default_run(input_layer)
@@ -4276,9 +4276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed2c8d1a532ba749).
 
-- [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528)
+- [`ml\dilation`](../../docs/core_catalog/bindings/ml.lm2#L7258)
 
-  **Форма вызова [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L6528):**
+  **Форма вызова [`dilation`](../../docs/core_catalog/bindings/ml.lm2#L7258):**
 
   ```lm2
   ml\nnom\dilation(input_h input_w)
@@ -4290,11 +4290,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a1530d01bb3eea1).
 
-- [`ml\genann_run`](../../docs/core_catalog/bindings/ml.lm2#L265)
+- [`ml\genann_run`](../../docs/core_catalog/bindings/ml.lm2#L367)
 
   Запускает алгоритм прямой связи для вычисления выходных данных ann.
 
-  **Форма вызова [`genann_run`](../../docs/core_catalog/bindings/ml.lm2#L265):**
+  **Форма вызова [`genann_run`](../../docs/core_catalog/bindings/ml.lm2#L367):**
 
   ```lm2
   ml\genann\genann_run(input_ann input_inputs)
@@ -4306,9 +4306,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_572c79736224574c).
 
-- [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114)
+- [`ml\initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L144)
 
-  **Форма вызова [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L114):**
+  **Форма вызова [`initialize_weights`](../../docs/core_catalog/bindings/ml.lm2#L144):**
 
   ```lm2
   ml\afan_neural_network\initialize_weights(input_network input_min input_max)
@@ -4320,11 +4320,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6a8dea120ad65df6).
 
-- [`ml\io_init`](../../docs/core_catalog/bindings/ml.lm2#L5411)
+- [`ml\io_init`](../../docs/core_catalog/bindings/ml.lm2#L4604)
 
   эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
-  **Форма вызова [`io_init`](../../docs/core_catalog/bindings/ml.lm2#L5411):**
+  **Форма вызова [`io_init`](../../docs/core_catalog/bindings/ml.lm2#L4604):**
 
   ```lm2
   ml\nnom\io_init(input_owner_layer input_io)
@@ -4336,9 +4336,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5b1bb39781799f1d).
 
-- [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137)
+- [`ml\kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1512)
 
-  **Форма вызова [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1137):**
+  **Форма вызова [`kann_eval`](../../docs/core_catalog/bindings/ml.lm2#L1512):**
 
   ```lm2
   ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
@@ -4350,9 +4350,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_fefcdd6be914f756).
 
-- [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646)
+- [`ml\kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1796)
 
-  **Форма вызова [`kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1646):**
+  **Форма вызова [`kann_eval_out`](../../docs/core_catalog/bindings/ml.lm2#L1796):**
 
   ```lm2
   ml\kann\kann_eval_out(input_a)
@@ -4364,9 +4364,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_56a585a92fab5895).
 
-- [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534)
+- [`ml\kernel`](../../docs/core_catalog/bindings/ml.lm2#L7264)
 
-  **Форма вызова [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L6534):**
+  **Форма вызова [`kernel`](../../docs/core_catalog/bindings/ml.lm2#L7264):**
 
   ```lm2
   ml\nnom\kernel(input_h input_w)
@@ -4378,11 +4378,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1556cf05071b30c1).
 
-- [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4651)
+- [`ml\local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L5083)
 
   оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
-  **Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L4651):**
+  **Форма вызова [`local_fully_connected_mat_q7_vec_q15`](../../docs/core_catalog/bindings/ml.lm2#L5083):**
 
   ```lm2
   ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4394,9 +4394,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8afbdfa0d3fbb5bd).
 
-- [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664)
+- [`ml\local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5096)
 
-  **Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L4664):**
+  **Форма вызова [`local_fully_connected_mat_q7_vec_q15_opt`](../../docs/core_catalog/bindings/ml.lm2#L5096):**
 
   ```lm2
   ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4408,9 +4408,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_68d40c0480e847a0).
 
-- [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120)
+- [`ml\local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5578)
 
-  **Форма вызова [`local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5120):**
+  **Форма вызова [`local_fully_connected_q7`](../../docs/core_catalog/bindings/ml.lm2#L5578):**
 
   ```lm2
   ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4422,9 +4422,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a6f974d7f1c7032).
 
-- [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133)
+- [`ml\local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591)
 
-  **Форма вызова [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5133):**
+  **Форма вызова [`local_fully_connected_q7_opt`](../../docs/core_catalog/bindings/ml.lm2#L5591):**
 
   ```lm2
   ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
@@ -4436,11 +4436,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_befe592940661307).
 
-- [`ml\sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6341)
+- [`ml\sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L7071)
 
   скомпилировать как последовательную модель
 
-  **Форма вызова [`sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L6341):**
+  **Форма вызова [`sequencial_compile`](../../docs/core_catalog/bindings/ml.lm2#L7071):**
 
   ```lm2
   ml\nnom\sequencial_compile(input_m)
@@ -4452,11 +4452,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_faa7662c5e79e3f4).
 
-- [`ml\simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6455)
+- [`ml\simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7185)
 
   def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
 
-  **Форма вызова [`simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L6455):**
+  **Форма вызова [`simple_cell_run`](../../docs/core_catalog/bindings/ml.lm2#L7185):**
 
   ```lm2
   ml\nnom\simple_cell_run(input_cell)
@@ -4468,9 +4468,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6075cbe9470eea).
 
-- [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L6540)
+- [`ml\stride`](../../docs/core_catalog/bindings/ml.lm2#L7270)
 
-  **Форма вызова [`stride`](../../docs/core_catalog/bindings/ml.lm2#L6540):**
+  **Форма вызова [`stride`](../../docs/core_catalog/bindings/ml.lm2#L7270):**
 
   ```lm2
   ml\nnom\stride(input_h input_w)
@@ -4482,11 +4482,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6eac59a1f4032499).
 
-- [`ml\upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6303)
+- [`ml\upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L7033)
 
   выборка, или так называемая развязка
 
-  **Форма вызова [`upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L6303):**
+  **Форма вызова [`upsample_run`](../../docs/core_catalog/bindings/ml.lm2#L7033):**
 
   ```lm2
   ml\nnom\upsample_run(input_layer)
@@ -4528,7 +4528,7 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 Проверка ожидает нативный результат: `2.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L62)
+[Пример LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2#L63)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4544,11 +4544,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 **Аргументы:** `m`, `layer`, `network`, `pre` — Модель, слой или связанное состояние для завершения работы и освобождения памяти.
 
-- [`ml\dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6171)
+- [`ml\dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6901)
 
   method
 
-  **Форма вызова [`dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6171):**
+  **Форма вызова [`dense_free`](../../docs/core_catalog/bindings/ml.lm2#L6901):**
 
   ```lm2
   ml\nnom\dense_free(input_layer)
@@ -4560,9 +4560,9 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_20b4e6c59593f34b).
 
-- [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L152)
+- [`ml\free_network`](../../docs/core_catalog/bindings/ml.lm2#L182)
 
-  **Форма вызова [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L152):**
+  **Форма вызова [`free_network`](../../docs/core_catalog/bindings/ml.lm2#L182):**
 
   ```lm2
   ml\afan_neural_network\free_network(input_network)
@@ -4574,11 +4574,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c8c0c1b569cb694b).
 
-- [`ml\model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6350)
+- [`ml\model_delete`](../../docs/core_catalog/bindings/ml.lm2#L7080)
 
   удалить модель.
 
-  **Форма вызова [`model_delete`](../../docs/core_catalog/bindings/ml.lm2#L6350):**
+  **Форма вызова [`model_delete`](../../docs/core_catalog/bindings/ml.lm2#L7080):**
 
   ```lm2
   ml\nnom\model_delete(input_m)
@@ -4590,11 +4590,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4189e7286b35f95d).
 
-- [`ml\model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6356)
+- [`ml\model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L7086)
 
   удалить обратный звонок.
 
-  **Форма вызова [`model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L6356):**
+  **Форма вызова [`model_delete_callback`](../../docs/core_catalog/bindings/ml.lm2#L7086):**
 
   ```lm2
   ml\nnom\model_delete_callback(input_m)
@@ -4606,11 +4606,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1c37a8f442aa98db).
 
-- [`ml\prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6376)
+- [`ml\prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L7106)
 
   освободить все ресурсы
 
-  **Форма вызова [`prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L6376):**
+  **Форма вызова [`prediction_delete`](../../docs/core_catalog/bindings/ml.lm2#L7106):**
 
   ```lm2
   ml\nnom\prediction_delete(input_pre)
@@ -4627,9 +4627,9 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
 **Аргументы:** `network`, `filename` — Сеть и имя файла; сохранение читает сеть, загрузка создаёт её из файла.
 
-- [`ml\load_network`](../../docs/core_catalog/bindings/ml.lm2#L18)
+- [`ml\load_network`](../../docs/core_catalog/bindings/ml.lm2#L48)
 
-  **Форма вызова [`load_network`](../../docs/core_catalog/bindings/ml.lm2#L18):**
+  **Форма вызова [`load_network`](../../docs/core_catalog/bindings/ml.lm2#L48):**
 
   ```lm2
   ml\afan_neural_network\load_network(input_filename)
@@ -4641,9 +4641,9 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6dd628d2b2abb103).
 
-- [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L90)
+- [`ml\save_network`](../../docs/core_catalog/bindings/ml.lm2#L120)
 
-  **Форма вызова [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L90):**
+  **Форма вызова [`save_network`](../../docs/core_catalog/bindings/ml.lm2#L120):**
 
   ```lm2
   ml\afan_neural_network\save_network(input_network input_filename)
@@ -4663,11 +4663,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 | `h`, `w`, `c` | Высота, ширина и число каналов; размер тензора равен `h × w × c`. |
 | `s` | Структура формы, для которой вычисляется число элементов. |
 
-- [`ml\shape`](../../docs/core_catalog/bindings/ml.lm2#L6554)
+- [`ml\shape`](../../docs/core_catalog/bindings/ml.lm2#L7284)
 
   недвижимость
 
-  **Форма вызова [`shape`](../../docs/core_catalog/bindings/ml.lm2#L6554):**
+  **Форма вызова [`shape`](../../docs/core_catalog/bindings/ml.lm2#L7284):**
 
   ```lm2
   ml\nnom\shape(input_h input_w input_c)
@@ -4679,11 +4679,11 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_273b1942fcbf1f15).
 
-- [`ml\shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6013)
+- [`ml\shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6743)
 
   nnom_qformat_t qformat(int8_t m, int8_t n);
 
-  **Форма вызова [`shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6013):**
+  **Форма вызова [`shape_size`](../../docs/core_catalog/bindings/ml.lm2#L6743):**
 
   ```lm2
   ml\nnom\shape_size(input_s)
@@ -4705,7 +4705,7 @@ C99Help_micro_mlp_afan_neural_network\Examples\usage\run()
 ```lm2
 Examples:
     usage:
-        @c.nnom_3d_shape_t: s
+        @ml\nnom\nnom_3d_shape_t: s
         return: size_t
         run:
             return: ml\shape_size(s)
@@ -4724,7 +4724,7 @@ Examples:
 
 Проверка ожидает нативный результат: `24`.
 
-[Пример LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/nnom_nnom.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4745,9 +4745,9 @@ Examples:
 | `min_epoch`, `max_epoch`, `max_drop_streak`, `frac_val` | Границы числа эпох, предел ухудшений для остановки и доля validation-выборки. |
 | `output`, `expected_output`, `loss_function` | Фактический/ожидаемый выход и выбранная функция ошибки. |
 
-- [`ml\backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127)
+- [`ml\backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L157)
 
-  **Форма вызова [`backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L127):**
+  **Форма вызова [`backward_propagation`](../../docs/core_catalog/bindings/ml.lm2#L157):**
 
   ```lm2
   ml\afan_neural_network\backward_propagation(input_network input_expected_output input_learning_rate)
@@ -4759,9 +4759,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_e56fc63f281e8470).
 
-- [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143)
+- [`ml\compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L173)
 
-  **Форма вызова [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L143):**
+  **Форма вызова [`compute_loss`](../../docs/core_catalog/bindings/ml.lm2#L173):**
 
   ```lm2
   ml\afan_neural_network\compute_loss(input_output input_expected_output input_length input_loss_function)
@@ -4773,9 +4773,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4c5c719b086d7fe8).
 
-- [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62)
+- [`ml\compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L92)
 
-  **Форма вызова [`compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L62):**
+  **Форма вызова [`compute_loss_derivative`](../../docs/core_catalog/bindings/ml.lm2#L92):**
 
   ```lm2
   ml\afan_neural_network\compute_loss_derivative(input_output input_expected_output input_loss_function)
@@ -4787,11 +4787,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_abaccd0c59cda47f).
 
-- [`ml\genann_train`](../../docs/core_catalog/bindings/ml.lm2#L281)
+- [`ml\genann_train`](../../docs/core_catalog/bindings/ml.lm2#L383)
 
   Выполняет одно резервное обновление.
 
-  **Форма вызова [`genann_train`](../../docs/core_catalog/bindings/ml.lm2#L281):**
+  **Форма вызова [`genann_train`](../../docs/core_catalog/bindings/ml.lm2#L383):**
 
   ```lm2
   ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
@@ -4803,9 +4803,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_eccad1895adfca02).
 
-- [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163)
+- [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348)
 
-  **Форма вызова [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1163):**
+  **Форма вызова [`kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348):**
 
   ```lm2
   ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -4817,11 +4817,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a12f82b2fd77319c).
 
-- [`ml\kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1192)
+- [`ml\kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1377)
 
   операции в сети с одним входным узлом и одним выходным узлом
 
-  **Форма вызова [`kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1192):**
+  **Форма вызова [`kann_train_fnn1b`](../../docs/core_catalog/bindings/ml.lm2#L1377):**
 
   ```lm2
   ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
@@ -4833,9 +4833,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_768441b83edb91f6).
 
-- [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008)
+- [`ml\xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7759)
 
-  **Форма вызова [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7008):**
+  **Форма вызова [`xttrain`](../../docs/core_catalog/bindings/ml.lm2#L7759):**
 
   ```lm2
   ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
@@ -4857,9 +4857,9 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.Tinn: arg1
-        c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: in
-        c.lmx_micro_mlp_tinn_readonly_float_0ec95192c8: tg
+        ml\tinn\Tinn: arg1
+        const_float_ptr: in
+        const_float_ptr: tg
         float: rate
         return: float
         run:
@@ -4888,7 +4888,7 @@ Examples:
 | --- | --- |
 | Observe the output buffer o[0] written by forward propagation. | `0.5` |
 
-[Пример LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L65) · [Проверка LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L87)
+[Пример LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L66) · [Проверка LMX](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2#L88)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -4903,11 +4903,11 @@ Examples:
 | `v` | Массив данных листового узла; размеры берутся из описанной формы. |
 | `fp` | Поток сериализации графа. |
 
-- [`ml\kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1487)
+- [`ml\kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1637)
 
   f(x) = 1 - х
 
-  **Форма вызова [`kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1487):**
+  **Форма вызова [`kad_1minus`](../../docs/core_catalog/bindings/ml.lm2#L1637):**
 
   ```lm2
   ml\kann\kad_1minus(input_x)
@@ -4919,11 +4919,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_493263fca773885a).
 
-- [`ml\kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1571)
+- [`ml\kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1721)
 
   operator, принимающие два операнда
 
-  **Форма вызова [`kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1571):**
+  **Форма вызова [`kad_add`](../../docs/core_catalog/bindings/ml.lm2#L1721):**
 
   ```lm2
   ml\kann\kad_add(input_x input_y)
@@ -4935,11 +4935,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80dab22db0aeaf31).
 
-- [`ml\kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L685)
+- [`ml\kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L776)
 
   operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
-  **Форма вызова [`kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L685):**
+  **Форма вызова [`kad_avg`](../../docs/core_catalog/bindings/ml.lm2#L776):**
 
   ```lm2
   ml\kann\kad_avg(input_n input_x)
@@ -4951,11 +4951,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6fc5b2ad9b567664).
 
-- [`ml\kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L978)
+- [`ml\kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1195)
 
   Среднее объединение 1D
 
-  **Форма вызова [`kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L978):**
+  **Форма вызова [`kad_avg1d`](../../docs/core_catalog/bindings/ml.lm2#L1195):**
 
   ```lm2
   ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
@@ -4967,11 +4967,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_0d27fe4c69897794).
 
-- [`ml\kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1578)
+- [`ml\kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1728)
 
   двоичная кросс-энтропия для (0,1)
 
-  **Форма вызова [`kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1578):**
+  **Форма вызова [`kad_ce_bin`](../../docs/core_catalog/bindings/ml.lm2#L1728):**
 
   ```lm2
   ml\kann\kad_ce_bin(input_x input_y)
@@ -4983,11 +4983,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1f4d7d8662a7a2f8).
 
-- [`ml\kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1585)
+- [`ml\kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1735)
 
   двоичная кросс-энтропия для (-1,1)
 
-  **Форма вызова [`kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1585):**
+  **Форма вызова [`kad_ce_bin_neg`](../../docs/core_catalog/bindings/ml.lm2#L1735):**
 
   ```lm2
   ml\kann\kad_ce_bin_neg(input_x input_y)
@@ -4999,11 +4999,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d1db985db8c3b958).
 
-- [`ml\kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1592)
+- [`ml\kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1742)
 
   многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
-  **Форма вызова [`kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1592):**
+  **Форма вызова [`kad_ce_multi`](../../docs/core_catalog/bindings/ml.lm2#L1742):**
 
   ```lm2
   ml\kann\kad_ce_multi(input_x input_y)
@@ -5015,9 +5015,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a3b11324a4cc9e7e).
 
-- [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477)
+- [`ml\kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1627)
 
-  **Форма вызова [`kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1477):**
+  **Форма вызова [`kad_ce_multi_weighted`](../../docs/core_catalog/bindings/ml.lm2#L1627):**
 
   ```lm2
   ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
@@ -5029,9 +5029,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9d3550c78423a741).
 
-- [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727)
+- [`ml\kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L818)
 
-  **Форма вызова [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L727):**
+  **Форма вызова [`kad_check_grad`](../../docs/core_catalog/bindings/ml.lm2#L818):**
 
   ```lm2
   ml\kann\kad_check_grad(input_n input_a input_from)
@@ -5043,9 +5043,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_aae615381212e700).
 
-- [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761)
+- [`ml\kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L852)
 
-  **Форма вызова [`kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L761):**
+  **Форма вызова [`kad_clone`](../../docs/core_catalog/bindings/ml.lm2#L852):**
 
   ```lm2
   ml\kann\kad_clone(input_n input_v input_batch_size)
@@ -5057,11 +5057,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1c6ca95c37cb29f1).
 
-- [`ml\kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1599)
+- [`ml\kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1749)
 
   f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
-  **Форма вызова [`kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1599):**
+  **Форма вызова [`kad_cmul`](../../docs/core_catalog/bindings/ml.lm2#L1749):**
 
   ```lm2
   ml\kann\kad_cmul(input_x input_y)
@@ -5083,13 +5083,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7e95130378a9b29c).
 
-- [`ml\kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L1329)
+- [`ml\kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L999)
 
   Скомпилировать/линеаризовать вычислительный граф
 
   **Результат:** список узлов размером *n_node
 
-  **Форма вызова [`kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L1329):**
+  **Форма вызова [`kad_compile_array`](../../docs/core_catalog/bindings/ml.lm2#L999):**
 
   ```lm2
   ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
@@ -5111,11 +5111,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_146cd3b48f3751fd).
 
-- [`ml\kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1084)
+- [`ml\kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1301)
 
   1D-свертка с перевернутым весом
 
-  **Форма вызова [`kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1084):**
+  **Форма вызова [`kad_conv1d`](../../docs/core_catalog/bindings/ml.lm2#L1301):**
 
   ```lm2
   ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
@@ -5127,11 +5127,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b3d5a05d701bded).
 
-- [`ml\kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1105)
+- [`ml\kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1322)
 
   2D-свертка с перевернутой весовой матрицей
 
-  **Форма вызова [`kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1105):**
+  **Форма вызова [`kad_conv2d`](../../docs/core_catalog/bindings/ml.lm2#L1322):**
 
   ```lm2
   ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -5143,11 +5143,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8a9b2a5916660091).
 
-- [`ml\kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L655)
+- [`ml\kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L746)
 
   освободить скомпилированный/линеаризованный график
 
-  **Форма вызова [`kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L655):**
+  **Форма вызова [`kad_delete`](../../docs/core_catalog/bindings/ml.lm2#L746):**
 
   ```lm2
   ml\kann\kad_delete(input_n input_a)
@@ -5159,9 +5159,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7acc2c90845727a8).
 
-- [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439)
+- [`ml\kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1570)
 
-  **Форма вызова [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1439):**
+  **Форма вызова [`kad_drand`](../../docs/core_catalog/bindings/ml.lm2#L1570):**
 
   ```lm2
   ml\kann\kad_drand(input_d)
@@ -5173,9 +5173,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_183edfa08931b8ec).
 
-- [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444)
+- [`ml\kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1575)
 
-  **Форма вызова [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1444):**
+  **Форма вызова [`kad_drand_normal`](../../docs/core_catalog/bindings/ml.lm2#L1575):**
 
   ```lm2
   ml\kann\kad_drand_normal(input_d)
@@ -5187,11 +5187,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ed8aa4bf8d2484a).
 
-- [`ml\kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1559)
+- [`ml\kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1709)
 
   отсев со скоростью r
 
-  **Форма вызова [`kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1559):**
+  **Форма вызова [`kad_dropout`](../../docs/core_catalog/bindings/ml.lm2#L1709):**
 
   ```lm2
   ml\kann\kad_dropout(input_x input_r)
@@ -5203,13 +5203,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8e7c0206ace0253f).
 
-- [`ml\kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L715)
+- [`ml\kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L806)
 
   Вычислить значение в узле
 
   **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
-  **Форма вызова [`kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L715):**
+  **Форма вызова [`kad_eval_at`](../../docs/core_catalog/bindings/ml.lm2#L806):**
 
   ```lm2
   ml\kann\kad_eval_at(input_n input_a input_from)
@@ -5221,9 +5221,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_c064cb719c5aec17).
 
-- [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661)
+- [`ml\kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L752)
 
-  **Форма вызова [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L661):**
+  **Форма вызова [`kad_eval_marked`](../../docs/core_catalog/bindings/ml.lm2#L752):**
 
   ```lm2
   ml\kann\kad_eval_marked(input_n input_a)
@@ -5235,11 +5235,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_537e70060657cbbf).
 
-- [`ml\kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1493)
+- [`ml\kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1643)
 
   е(х) = ехр(х)
 
-  **Форма вызова [`kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1493):**
+  **Форма вызова [`kad_exp`](../../docs/core_catalog/bindings/ml.lm2#L1643):**
 
   ```lm2
   ml\kann\kad_exp(input_x)
@@ -5261,11 +5261,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e4fc1ecd376b769e).
 
-- [`ml\kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L735)
+- [`ml\kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L826)
 
   Вычислить градиент
 
-  **Форма вызова [`kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L735):**
+  **Форма вызова [`kad_grad`](../../docs/core_catalog/bindings/ml.lm2#L826):**
 
   ```lm2
   ml\kann\kad_grad(input_n input_a input_from)
@@ -5277,9 +5277,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bf54fd4d9e028445).
 
-- [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416)
+- [`ml\kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604)
 
-  **Форма вызова [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L416):**
+  **Форма вызова [`kad_len`](../../docs/core_catalog/bindings/ml.lm2#L1604):**
 
   ```lm2
   ml\kann\kad_len(input_p)
@@ -5291,9 +5291,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ad113e4ebee4519).
 
-- [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855)
+- [`ml\kad_load`](../../docs/core_catalog/bindings/ml.lm2#L923)
 
-  **Форма вызова [`kad_load`](../../docs/core_catalog/bindings/ml.lm2#L855):**
+  **Форма вызова [`kad_load`](../../docs/core_catalog/bindings/ml.lm2#L923):**
 
   ```lm2
   ml\kann\kad_load(input_fp input__n_node)
@@ -5305,11 +5305,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1e57c1dc4f7e1a5d).
 
-- [`ml\kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1499)
+- [`ml\kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1649)
 
   е (х) = журнал (х)
 
-  **Форма вызова [`kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1499):**
+  **Форма вызова [`kad_log`](../../docs/core_catalog/bindings/ml.lm2#L1649):**
 
   ```lm2
   ml\kann\kad_log(input_x)
@@ -5321,11 +5321,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_72358cb238599186).
 
-- [`ml\kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L987)
+- [`ml\kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1204)
 
   Максимальный пул 1D
 
-  **Форма вызова [`kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L987):**
+  **Форма вызова [`kad_max1d`](../../docs/core_catalog/bindings/ml.lm2#L1204):**
 
   ```lm2
   ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
@@ -5337,11 +5337,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_555b84f912adce3d).
 
-- [`ml\kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1028)
+- [`ml\kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1245)
 
   2D макс пулинг
 
-  **Форма вызова [`kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1028):**
+  **Форма вызова [`kad_max2d`](../../docs/core_catalog/bindings/ml.lm2#L1245):**
 
   ```lm2
   ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
@@ -5353,11 +5353,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b7b6ab957e334eed).
 
-- [`ml\kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1613)
+- [`ml\kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1763)
 
   function потерь; выходной скаляр
 
-  **Форма вызова [`kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1613):**
+  **Форма вызова [`kad_mse`](../../docs/core_catalog/bindings/ml.lm2#L1763):**
 
   ```lm2
   ml\kann\kad_mse(input_x input_y)
@@ -5369,11 +5369,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_397d0229a9f7e297).
 
-- [`ml\kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1620)
+- [`ml\kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1770)
 
   f(x,y) = x * y (обобщенное поэлементное произведение)
 
-  **Форма вызова [`kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1620):**
+  **Форма вызова [`kad_mul`](../../docs/core_catalog/bindings/ml.lm2#L1770):**
 
   ```lm2
   ml\kann\kad_mul(input_x input_y)
@@ -5385,9 +5385,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ce1f500ab4ff820d).
 
-- [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644)
+- [`ml\kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L735)
 
-  **Форма вызова [`kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L644):**
+  **Форма вызова [`kad_n_pivots`](../../docs/core_catalog/bindings/ml.lm2#L735):**
 
   ```lm2
   ml\kann\kad_n_pivots(input_n_v input_v)
@@ -5399,9 +5399,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b3accdba75eb3d12).
 
-- [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831)
+- [`ml\kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L911)
 
-  **Форма вызова [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L831):**
+  **Форма вызова [`kad_print_graph`](../../docs/core_catalog/bindings/ml.lm2#L911):**
 
   ```lm2
   ml\kann\kad_print_graph(input_fp input_n input_v)
@@ -5413,9 +5413,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_dccb406a03bf0fe2).
 
-- [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430)
+- [`ml\kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1584)
 
-  **Форма вызова [`kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1430):**
+  **Форма вызова [`kad_rand`](../../docs/core_catalog/bindings/ml.lm2#L1584):**
 
   ```lm2
   ml\kann\kad_rand(input_d)
@@ -5427,11 +5427,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_54617fea29b749fb).
 
-- [`ml\kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1505)
+- [`ml\kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1655)
 
   f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
-  **Форма вызова [`kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1505):**
+  **Форма вызова [`kad_relu`](../../docs/core_catalog/bindings/ml.lm2#L1655):**
 
   ```lm2
   ml\kann\kad_relu(input_x)
@@ -5443,9 +5443,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e3ace1753ea180a3).
 
-- [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904)
+- [`ml\kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1121)
 
-  **Форма вызова [`kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L904):**
+  **Форма вызова [`kad_reverse`](../../docs/core_catalog/bindings/ml.lm2#L1121):**
 
   ```lm2
   ml\kann\kad_reverse(input_x input_axis)
@@ -5457,11 +5457,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_533806aa41edf27e).
 
-- [`ml\kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1412)
+- [`ml\kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1552)
 
   генератор случайных чисел
 
-  **Форма вызова [`kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1412):**
+  **Форма вызова [`kad_rng`](../../docs/core_catalog/bindings/ml.lm2#L1552):**
 
   ```lm2
   ml\kann\kad_rng()
@@ -5473,11 +5473,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ebca89b3babe0f7).
 
-- [`ml\kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1511)
+- [`ml\kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1661)
 
   f(x) = x * r, где r взято из стандартного нормального распределения
 
-  **Форма вызова [`kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1511):**
+  **Форма вызова [`kad_sample_normal`](../../docs/core_catalog/bindings/ml.lm2#L1661):**
 
   ```lm2
   ml\kann\kad_sample_normal(input_x)
@@ -5489,11 +5489,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b54805fbdc7aaa3a).
 
-- [`ml\kad_save`](../../docs/core_catalog/bindings/ml.lm2#L819)
+- [`ml\kad_save`](../../docs/core_catalog/bindings/ml.lm2#L899)
 
   графический ввод/вывод
 
-  **Форма вызова [`kad_save`](../../docs/core_catalog/bindings/ml.lm2#L819):**
+  **Форма вызова [`kad_save`](../../docs/core_catalog/bindings/ml.lm2#L899):**
 
   ```lm2
   ml\kann\kad_save(input_fp input_n_node input_node)
@@ -5505,9 +5505,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ca04975c53f90b0).
 
-- [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606)
+- [`ml\kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L677)
 
-  **Форма вызова [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L606):**
+  **Форма вызова [`kad_saxpy`](../../docs/core_catalog/bindings/ml.lm2#L677):**
 
   ```lm2
   ml\kann\kad_saxpy(input_n input_a input_x input_y)
@@ -5519,11 +5519,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f5acc2ba3448dc12).
 
-- [`ml\kad_select`](../../docs/core_catalog/bindings/ml.lm2#L775)
+- [`ml\kad_select`](../../docs/core_catalog/bindings/ml.lm2#L866)
 
   f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
-  **Форма вызова [`kad_select`](../../docs/core_catalog/bindings/ml.lm2#L775):**
+  **Форма вызова [`kad_select`](../../docs/core_catalog/bindings/ml.lm2#L866):**
 
   ```lm2
   ml\kann\kad_select(input_n input_x input_which)
@@ -5535,11 +5535,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9edc40f460c113ad).
 
-- [`ml\kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1517)
+- [`ml\kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1667)
 
   f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
-  **Форма вызова [`kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1517):**
+  **Форма вызова [`kad_sigm`](../../docs/core_catalog/bindings/ml.lm2#L1667):**
 
   ```lm2
   ml\kann\kad_sigm(input_x)
@@ -5551,11 +5551,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_eef0bca8b0e898ae).
 
-- [`ml\kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1523)
+- [`ml\kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1673)
 
   е(х) = грех(х)
 
-  **Форма вызова [`kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1523):**
+  **Форма вызова [`kad_sin`](../../docs/core_catalog/bindings/ml.lm2#L1673):**
 
   ```lm2
   ml\kann\kad_sin(input_x)
@@ -5567,11 +5567,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bd040247e2c7073a).
 
-- [`ml\kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L562)
+- [`ml\kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L716)
 
   общий размер всех констант
 
-  **Форма вызова [`kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L562):**
+  **Форма вызова [`kad_size_const`](../../docs/core_catalog/bindings/ml.lm2#L716):**
 
   ```lm2
   ml\kann\kad_size_const(input_n input_v)
@@ -5583,11 +5583,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_487e691987a71e0b).
 
-- [`ml\kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L569)
+- [`ml\kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L723)
 
   разные операции над скомпилированным графом
 
-  **Форма вызова [`kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L569):**
+  **Форма вызова [`kad_size_var`](../../docs/core_catalog/bindings/ml.lm2#L723):**
 
   ```lm2
   ml\kann\kad_size_var(input_n input_v)
@@ -5599,11 +5599,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_227a6b14a1d4413d).
 
-- [`ml\kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1535)
+- [`ml\kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1685)
 
   operator, принимающие один операнд
 
-  **Форма вызова [`kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1535):**
+  **Форма вызова [`kad_square`](../../docs/core_catalog/bindings/ml.lm2#L1685):**
 
   ```lm2
   ml\kann\kad_square(input_x)
@@ -5615,9 +5615,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9124310967e14942).
 
-- [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804)
+- [`ml\kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L946)
 
-  **Форма вызова [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L804):**
+  **Форма вызова [`kad_srand`](../../docs/core_catalog/bindings/ml.lm2#L946):**
 
   ```lm2
   ml\kann\kad_srand(input_d input_seed)
@@ -5629,11 +5629,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_851fa6042ed5b2f6).
 
-- [`ml\kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L699)
+- [`ml\kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L790)
 
   f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
-  **Форма вызова [`kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L699):**
+  **Форма вызова [`kad_stack`](../../docs/core_catalog/bindings/ml.lm2#L790):**
 
   ```lm2
   ml\kann\kad_stack(input_n input_x)
@@ -5645,11 +5645,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d2bdf71a24b82150).
 
-- [`ml\kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1541)
+- [`ml\kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1691)
 
   нормализация слоев; применяется к последнему размеру
 
-  **Форма вызова [`kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1541):**
+  **Форма вызова [`kad_stdnorm`](../../docs/core_catalog/bindings/ml.lm2#L1691):**
 
   ```lm2
   ml\kann\kad_stdnorm(input_x)
@@ -5661,11 +5661,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6b5aa5f227feafa6).
 
-- [`ml\kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1627)
+- [`ml\kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1777)
 
   f(x,y) = x - y (обобщенное поэлементное вычитание)
 
-  **Форма вызова [`kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1627):**
+  **Форма вызова [`kad_sub`](../../docs/core_catalog/bindings/ml.lm2#L1777):**
 
   ```lm2
   ml\kann\kad_sub(input_x input_y)
@@ -5677,11 +5677,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1bba56aa1b23597c).
 
-- [`ml\kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L673)
+- [`ml\kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L764)
 
   вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
-  **Форма вызова [`kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L673):**
+  **Форма вызова [`kad_switch`](../../docs/core_catalog/bindings/ml.lm2#L764):**
 
   ```lm2
   ml\kann\kad_switch(input_n input_p)
@@ -5693,9 +5693,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d11d46cdc06bf60e).
 
-- [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748)
+- [`ml\kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L839)
 
-  **Форма вызова [`kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L748):**
+  **Форма вызова [`kad_sync_dim`](../../docs/core_catalog/bindings/ml.lm2#L839):**
 
   ```lm2
   ml\kann\kad_sync_dim(input_n input_v input_batch_size)
@@ -5707,11 +5707,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bbe56b2d98652970).
 
-- [`ml\kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1547)
+- [`ml\kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1697)
 
   f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
-  **Форма вызова [`kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1547):**
+  **Форма вызова [`kad_tanh`](../../docs/core_catalog/bindings/ml.lm2#L1697):**
 
   ```lm2
   ml\kann\kad_tanh(input_x)
@@ -5723,11 +5723,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e5cb805bbdc6a6).
 
-- [`ml\kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1420)
+- [`ml\kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1560)
 
   процедуры отладки
 
-  **Форма вызова [`kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1420):**
+  **Форма вызова [`kad_trap_fe`](../../docs/core_catalog/bindings/ml.lm2#L1560):**
 
   ```lm2
   ml\kann\kad_trap_fe()
@@ -5739,13 +5739,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_19befc21ee3d9778).
 
-- [`ml\kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L793)
+- [`ml\kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L884)
 
   Разверните граф рекуррентных вычислений
 
   **Результат:** список узлов в развернутом графе
 
-  **Форма вызова [`kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L793):**
+  **Форма вызова [`kad_unroll`](../../docs/core_catalog/bindings/ml.lm2#L884):**
 
   ```lm2
   ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
@@ -5777,7 +5777,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_kann_kann_readonly_kad_node_t_34e369b675: p
+        @ml\kann\const_kad_node_t: p
         return: int
         run:
             return: ml\kad_len(p)
@@ -5791,7 +5791,7 @@ Examples:
 
 Проверка ожидает нативный результат: `6`.
 
-[Пример LMX](../../docs/core_catalog/bindings/kann_kann.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/kann_kann.help.lm2#L62)
+[Пример LMX](../../docs/core_catalog/bindings/kann_kann.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/kann_kann.help.lm2#L63)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -5814,11 +5814,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e381295b3ef30304).
 
-- [`ml\kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L621)
+- [`ml\kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L692)
 
   версия array concat
 
-  **Форма вызова [`kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L621):**
+  **Форма вызова [`kad_concat_array`](../../docs/core_catalog/bindings/ml.lm2#L692):**
 
   ```lm2
   ml\kann\kad_concat_array(input_axis input_n input_p)
@@ -5830,11 +5830,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4f0228f3ef56b3f1).
 
-- [`ml\kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1067)
+- [`ml\kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1284)
 
   изменить форму; поведение аналогично функции reshape() TensorFlow
 
-  **Форма вызова [`kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1067):**
+  **Форма вызова [`kad_reshape`](../../docs/core_catalog/bindings/ml.lm2#L1284):**
 
   ```lm2
   ml\kann\kad_reshape(input_x input_n_d input_d)
@@ -5846,11 +5846,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4073921fff24b830).
 
-- [`ml\kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L962)
+- [`ml\kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1179)
 
   специальные operator
 
-  **Форма вызова [`kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L962):**
+  **Форма вызова [`kad_slice`](../../docs/core_catalog/bindings/ml.lm2#L1179):**
 
   ```lm2
   ml\kann\kad_slice(input_x input_axis input_start input_end)
@@ -5867,11 +5867,11 @@ Examples:
 
 **Аргументы:** `x`, `y` — Два узла матриц; внутренняя размерность произведения должна совпадать, результатом становится новый узел графа.
 
-- [`ml\kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1606)
+- [`ml\kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1756)
 
   f(x,y) = x * y (общее матричное произведение)
 
-  **Форма вызова [`kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1606):**
+  **Форма вызова [`kad_matmul`](../../docs/core_catalog/bindings/ml.lm2#L1756):**
 
   ```lm2
   ml\kann\kad_matmul(input_x input_y)
@@ -5891,11 +5891,11 @@ Examples:
 | `x`, `axis` | Входной узел и ось, по которой вычисляется сумма или среднее. |
 | `n` | Для `kad_max` — число узлов в массиве `x`, среди которых выбирается максимум. |
 
-- [`ml\kad_max`](../../docs/core_catalog/bindings/ml.lm2#L692)
+- [`ml\kad_max`](../../docs/core_catalog/bindings/ml.lm2#L783)
 
   f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
-  **Форма вызова [`kad_max`](../../docs/core_catalog/bindings/ml.lm2#L692):**
+  **Форма вызова [`kad_max`](../../docs/core_catalog/bindings/ml.lm2#L783):**
 
   ```lm2
   ml\kann\kad_max(input_n input_x)
@@ -5907,11 +5907,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_817b4b6b9a439cb7).
 
-- [`ml\kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L891)
+- [`ml\kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1108)
 
   tf.reduce_mean(x, ось)
 
-  **Форма вызова [`kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L891):**
+  **Форма вызова [`kad_reduce_mean`](../../docs/core_catalog/bindings/ml.lm2#L1108):**
 
   ```lm2
   ml\kann\kad_reduce_mean(input_x input_axis)
@@ -5923,11 +5923,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b47aaf864360e49c).
 
-- [`ml\kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L898)
+- [`ml\kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1115)
 
   уменьшение размеров
 
-  **Форма вызова [`kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L898):**
+  **Форма вызова [`kad_reduce_sum`](../../docs/core_catalog/bindings/ml.lm2#L1115):**
 
   ```lm2
   ml\kann\kad_reduce_sum(input_x input_axis)
@@ -5944,11 +5944,11 @@ Examples:
 
 **Аргументы:** `x` — Входной узел softmax; нормализация идёт по последнему измерению его формы.
 
-- [`ml\kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1529)
+- [`ml\kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1679)
 
   f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
-  **Форма вызова [`kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1529):**
+  **Форма вызова [`kad_softmax`](../../docs/core_catalog/bindings/ml.lm2#L1679):**
 
   ```lm2
   ml\kann\kad_softmax(input_x)
@@ -5969,13 +5969,13 @@ Examples:
 | `x`, `y`, `n` | Массивы входов/целевых выходов из n примеров для оценки ошибки сети. |
 | `g`, `thres` | Массив из n градиентов и порог ограничения их нормы. |
 
-- [`ml\kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1231)
+- [`ml\kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1416)
 
   Рассчитайте стоимость и, при необходимости, градиенты
 
   **Результат:** стоимость
 
-  **Форма вызова [`kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1231):**
+  **Форма вызова [`kann_cost`](../../docs/core_catalog/bindings/ml.lm2#L1416):**
 
   ```lm2
   ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
@@ -5987,9 +5987,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1fe190d17f88d382).
 
-- [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273)
+- [`ml\kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1458)
 
-  **Форма вызова [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1273):**
+  **Форма вызова [`kann_cost_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1458):**
 
   ```lm2
   ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
@@ -6001,9 +6001,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bff9290feda377d8).
 
-- [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549)
+- [`ml\kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L640)
 
-  **Форма вызова [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L549):**
+  **Форма вызова [`kann_grad_clip`](../../docs/core_catalog/bindings/ml.lm2#L640):**
 
   ```lm2
   ml\kann\kann_grad_clip(input_thres input_n input_g)
@@ -6020,9 +6020,9 @@ Examples:
 
 **Аргументы:** `t`, `n_out`, `cost_type` — Входной узел выходного слоя, число выходов и вид функции ошибки.
 
-- [`ml\kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945)
+- [`ml\kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L1162)
 
-  **Форма вызова [`kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L945):**
+  **Форма вызова [`kann_layer_cost`](../../docs/core_catalog/bindings/ml.lm2#L1162):**
 
   ```lm2
   ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
@@ -6045,11 +6045,11 @@ Examples:
 | `n_threads`, `max_batch_size` | Число потоков исполнения и максимальный batch. |
 | `h0`, `h`, `decay`, `g` | Предыдущее состояние/накопитель, коэффициент затухания и градиенты в обучающих вспомогательных операциях. |
 
-- [`ml\UpSample`](../../docs/core_catalog/bindings/ml.lm2#L4032)
+- [`ml\UpSample`](../../docs/core_catalog/bindings/ml.lm2#L6242)
 
   отступы, обрезка, повышение разрешения
 
-  **Форма вызова [`UpSample`](../../docs/core_catalog/bindings/ml.lm2#L4032):**
+  **Форма вызова [`UpSample`](../../docs/core_catalog/bindings/ml.lm2#L6242):**
 
   ```lm2
   ml\nnom\UpSample(input_kernel)
@@ -6061,11 +6061,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26eaaf041b5be505).
 
-- [`ml\genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L362)
+- [`ml\genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L431)
 
   Устанавливает веса случайным образом. Вызывается init.
 
-  **Форма вызова [`genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L362):**
+  **Форма вызова [`genann_randomize`](../../docs/core_catalog/bindings/ml.lm2#L431):**
 
   ```lm2
   ml\genann\genann_randomize(input_ann)
@@ -6077,11 +6077,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2b9e20c496f495a8).
 
-- [`ml\kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L591)
+- [`ml\kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L662)
 
   Обновление RMSprop
 
-  **Форма вызова [`kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L591):**
+  **Форма вызова [`kann_RMSprop`](../../docs/core_catalog/bindings/ml.lm2#L662):**
 
   ```lm2
   ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
@@ -6093,9 +6093,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_08c8ddbefc4d01b5).
 
-- [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285)
+- [`ml\kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1470)
 
-  **Форма вызова [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1285):**
+  **Форма вызова [`kann_apply1`](../../docs/core_catalog/bindings/ml.lm2#L1470):**
 
   ```lm2
   ml\kann\kann_apply1(input_a input_x)
@@ -6107,9 +6107,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b195ba9b508e75b0).
 
-- [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301)
+- [`ml\kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1486)
 
-  **Форма вызова [`kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1301):**
+  **Форма вызова [`kann_apply1_to`](../../docs/core_catalog/bindings/ml.lm2#L1486):**
 
   ```lm2
   ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
@@ -6121,9 +6121,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e213f6a3d82e06a9).
 
-- [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523)
+- [`ml\kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L958)
 
-  **Форма вызова [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L523):**
+  **Форма вызова [`kann_class_error`](../../docs/core_catalog/bindings/ml.lm2#L958):**
 
   ```lm2
   ml\kann\kann_class_error(input_ann input_base)
@@ -6135,13 +6135,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_20ff420784bebd54).
 
-- [`ml\kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L502)
+- [`ml\kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L974)
 
   Получите размер узла подачи, предполагая размер мини-пакета 1.
 
   **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
-  **Форма вызова [`kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L502):**
+  **Форма вызова [`kann_feed_dim`](../../docs/core_catalog/bindings/ml.lm2#L974):**
 
   ```lm2
   ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
@@ -6153,13 +6153,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_52b5d97be6564da2).
 
-- [`ml\kann_find`](../../docs/core_catalog/bindings/ml.lm2#L511)
+- [`ml\kann_find`](../../docs/core_catalog/bindings/ml.lm2#L983)
 
   Найти узел
 
   **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
-  **Форма вызова [`kann_find`](../../docs/core_catalog/bindings/ml.lm2#L511):**
+  **Форма вызова [`kann_find`](../../docs/core_catalog/bindings/ml.lm2#L983):**
 
   ```lm2
   ml\kann\kann_find(input_a input_ext_flag input_ext_label)
@@ -6171,11 +6171,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_983d53368a84e5ba).
 
-- [`ml\kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1257)
+- [`ml\kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1442)
 
   Включить/отключить многопоточность (требуется pthread)
 
-  **Форма вызова [`kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1257):**
+  **Форма вызова [`kann_mt`](../../docs/core_catalog/bindings/ml.lm2#L1442):**
 
   ```lm2
   ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
@@ -6187,9 +6187,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1745e1d1b7d64741).
 
-- [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632)
+- [`ml\kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L703)
 
-  **Форма вызова [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L632):**
+  **Форма вызова [`kann_shuffle`](../../docs/core_catalog/bindings/ml.lm2#L703):**
 
   ```lm2
   ml\kann\kann_shuffle(input_n input_s)
@@ -6201,11 +6201,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3889aab2e4cf754a).
 
-- [`ml\kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1215)
+- [`ml\kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1400)
 
   Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
-  **Форма вызова [`kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1215):**
+  **Форма вызова [`kann_switch`](../../docs/core_catalog/bindings/ml.lm2#L1400):**
 
   ```lm2
   ml\kann\kann_switch(input_a input_is_train)
@@ -6229,9 +6229,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_2d2a5a75d2d58227).
 
-- [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313)
+- [`ml\kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1498)
 
-  **Форма вызова [`kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1313):**
+  **Форма вызова [`kann_unroll_array`](../../docs/core_catalog/bindings/ml.lm2#L1498):**
 
   ```lm2
   ml\kann\kann_unroll_array(input_a input_len)
@@ -6243,11 +6243,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80de6ae90386b4fc).
 
-- [`ml\local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4709)
+- [`ml\local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L5112)
 
   q15 сдвигается на q7
 
-  **Форма вызова [`local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L4709):**
+  **Форма вызова [`local_q15_to_q7`](../../docs/core_catalog/bindings/ml.lm2#L5112):**
 
   ```lm2
   ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
@@ -6259,9 +6259,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af565c87001dd118).
 
-- [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201)
+- [`ml\local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5604)
 
-  **Форма вызова [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5201):**
+  **Форма вызова [`local_q7_to_q15`](../../docs/core_catalog/bindings/ml.lm2#L5604):**
 
   ```lm2
   ml\nnom\local_q7_to_q15(input_src input_des input_size)
@@ -6273,11 +6273,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_909686fa87dd70c8).
 
-- [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5209)
+- [`ml\local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5612)
 
   Конвертировать Q7 в Q15
 
-  **Форма вызова [`local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5209):**
+  **Форма вызова [`local_q7_to_q15_no_shift`](../../docs/core_catalog/bindings/ml.lm2#L5612):**
 
   ```lm2
   ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
@@ -6289,11 +6289,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6a90022faed36907).
 
-- [`ml\nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5936)
+- [`ml\nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L6125)
 
   утилиты
 
-  **Форма вызова [`nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L5936):**
+  **Форма вызова [`nnom_alignto`](../../docs/core_catalog/bindings/ml.lm2#L6125):**
 
   ```lm2
   ml\nnom\nnom_alignto(input_value input_alignment)
@@ -6305,11 +6305,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0bda159d97e663a).
 
-- [`ml\nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6044)
+- [`ml\nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6774)
 
   вернуть длину списков крючков
 
-  **Форма вызова [`nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6044):**
+  **Форма вызова [`nnom_hook_length`](../../docs/core_catalog/bindings/ml.lm2#L6774):**
 
   ```lm2
   ml\nnom\nnom_hook_length(input_hook)
@@ -6321,11 +6321,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eccb218bda9e84a6).
 
-- [`ml\nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6055)
+- [`ml\nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6785)
 
   вернуть длину списков ввода-вывода
 
-  **Форма вызова [`nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6055):**
+  **Форма вызова [`nnom_io_length`](../../docs/core_catalog/bindings/ml.lm2#L6785):**
 
   ```lm2
   ml\nnom\nnom_io_length(input_io)
@@ -6337,11 +6337,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a49946b58b65c95).
 
-- [`ml\nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L5423)
+- [`ml\nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4616)
 
   локальные статические function, когда libc недоступна
 
-  **Форма вызова [`nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L5423):**
+  **Форма вызова [`nnom_set_static_buf`](../../docs/core_catalog/bindings/ml.lm2#L4616):**
 
   ```lm2
   ml\nnom\nnom_set_static_buf(input_buf input_size)
@@ -6353,11 +6353,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f2c772ed5a15183).
 
-- [`ml\simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6444)
+- [`ml\simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L7174)
 
   buffer состояния и форма вычислительного buffer ячейки
 
-  **Форма вызова [`simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L6444):**
+  **Форма вызова [`simple_cell_build`](../../docs/core_catalog/bindings/ml.lm2#L7174):**
 
   ```lm2
   ml\nnom\simple_cell_build(input_cell)
@@ -6369,11 +6369,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fcc9a41c9868f98).
 
-- [`ml\simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3977)
+- [`ml\simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6699)
 
   Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
 
-  **Форма вызова [`simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L3977):**
+  **Форма вызова [`simple_cell_s`](../../docs/core_catalog/bindings/ml.lm2#L6699):**
 
   ```lm2
   ml\nnom\simple_cell_s(input_config)
@@ -6385,11 +6385,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a159e879889e6ce9).
 
-- [`ml\upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6297)
+- [`ml\upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L7027)
 
   method
 
-  **Форма вызова [`upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L6297):**
+  **Форма вызова [`upsample_build`](../../docs/core_catalog/bindings/ml.lm2#L7027):**
 
   ```lm2
   ml\nnom\upsample_build(input_layer)
@@ -6401,11 +6401,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1046bf3cd132517e).
 
-- [`ml\upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L3999)
+- [`ml\upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6721)
 
   API
 
-  **Форма вызова [`upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L3999):**
+  **Форма вызова [`upsample_s`](../../docs/core_catalog/bindings/ml.lm2#L6721):**
 
   ```lm2
   ml\nnom\upsample_s(input_config)
@@ -6417,9 +6417,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c07555b84e2f3e15).
 
-- [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969)
+- [`ml\xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7720)
 
-  **Форма вызова [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L6969):**
+  **Форма вызова [`xtbuild`](../../docs/core_catalog/bindings/ml.lm2#L7720):**
 
   ```lm2
   ml\tinn\xtbuild(input_nips input_nhid input_nops)
@@ -6431,11 +6431,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_dc5efa89fe030619).
 
-- [`ml\xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7020)
+- [`ml\xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7771)
 
   Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
-  **Форма вызова [`xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7020):**
+  **Форма вызова [`xtprint`](../../docs/core_catalog/bindings/ml.lm2#L7771):**
 
   ```lm2
   ml\tinn\xtprint(input_arr input_size)

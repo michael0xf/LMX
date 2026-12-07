@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jpeg` | `c.lmx_graphics_nanojpeg_readonly_void_f2c9c02075` | — |
-| `size` | `c.lmx_graphics_nanojpeg_readonly_int_6d25af5a9d` | — |
+| `jpeg` | `const_void_ptr` | — |
+| `size` | `const_int` | — |
+
+**Тип результата LMX:** `nj_result_t`.
 
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
@@ -24,7 +26,7 @@ njDecode: декодировать изображение JPEG. Декодиру
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
-**Форма вызова [`njDecode`](../image.lm2#L64756):**
+**Форма вызова [`njDecode`](../image.lm2#L73196):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -48,9 +50,9 @@ void njDone ( void )
 
 njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`njDone`](../image.lm2#L64809):**
+**Форма вызова [`njDone`](../image.lm2#L73259):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -68,15 +70,17 @@ image\nanojpeg\njDone()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int njGetHeight ( void )
 ```
 
 njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`njGetHeight`](../image.lm2#L64779):**
+**Форма вызова [`njGetHeight`](../image.lm2#L73217):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -94,15 +98,17 @@ image\nanojpeg\njGetHeight()
 
 Без аргументов.
 
+**Тип результата LMX:** `@uchar`.
+
 ```c
 unsigned char * njGetImage ( void )
 ```
 
 njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
 
-**Native result:** `unsigned char *`.
+**Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`njGetImage`](../image.lm2#L64769):**
+**Форма вызова [`njGetImage`](../image.lm2#L73250):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -120,15 +126,17 @@ image\nanojpeg\njGetImage()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int njGetImageSize ( void )
 ```
 
 njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`njGetImageSize`](../image.lm2#L64786):**
+**Форма вызова [`njGetImageSize`](../image.lm2#L73224):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -146,15 +154,17 @@ image\nanojpeg\njGetImageSize()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int njGetWidth ( void )
 ```
 
 njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`njGetWidth`](../image.lm2#L64793):**
+**Форма вызова [`njGetWidth`](../image.lm2#L73231):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -178,9 +188,9 @@ void njInit ( void )
 
 njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`njInit`](../image.lm2#L64816):**
+**Форма вызова [`njInit`](../image.lm2#L73266):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -198,15 +208,17 @@ image\nanojpeg\njInit()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int njIsColor ( void )
 ```
 
 njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`njIsColor`](../image.lm2#L64800):**
+**Форма вызова [`njIsColor`](../image.lm2#L73238):**
 
 ```lm2
 image\nanojpeg\njIsColor()

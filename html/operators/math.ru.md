@@ -15,9 +15,9 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | Cephes | [Справка](../../docs/core_catalog/bindings/base_cephes.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L22) | Элементарные и специальные математические функции, вероятностные распределения. |
-| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37246) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
-| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1268) | Строки, память и переносимые операции стандартной библиотеки. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L35057) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| stb | [Справка](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40092) | Загрузка и обработка изображений, шрифты, геометрия и вспомогательные контейнеры. |
+| Embedded Artistry libc | [Справка](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1278) | Строки, память и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37793) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="adapter-examples"></a>
 ## Примеры адаптеров на LMX
@@ -131,13 +131,13 @@ SqrtExampleClient:
 | `x` | Число для проверки конечности, NaN или знака. В `copysign` из `x` берётся модуль. |
 | `y` | В `copysign` из `y` берётся знак результата. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L35230)
+- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L37976)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
   **Результат:** значение с плавающей запятой со знаком y и величиной x.
 
-  **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L35230):**
+  **Форма вызова [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L37976):**
 
   ```lm2
   math\sdl\copysign(input_x input_y)
@@ -149,13 +149,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed9461aaa7f3b238).
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412)
+- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158)
 
   Скопируйте знак одного значения с плавающей запятой в другое.
 
   **Результат:** значение с плавающей запятой со знаком y и величиной x.
 
-  **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412):**
+  **Форма вызова [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158):**
 
   ```lm2
   math\sdl\copysignf(input_x input_y)
@@ -167,13 +167,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1034248652ff335d).
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L35210)
+- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L37945)
 
   Возвращает значение, равное бесконечности.
 
   **Результат:** ненулевое значение, если значение равно бесконечности, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L35210):**
+  **Форма вызова [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L37945):**
 
   ```lm2
   math\sdl\isinf(input_x)
@@ -185,13 +185,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afb5d42bf1013bce).
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L35392)
+- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L38127)
 
   Возвращает значение, равное бесконечности.
 
   **Результат:** ненулевое значение, если значение равно бесконечности, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L35392):**
+  **Форма вызова [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L38127):**
 
   ```lm2
   math\sdl\isinff(input_x)
@@ -203,13 +203,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ac31f8a0580bfdb9).
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L35217)
+- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L37952)
 
   Возвращает значение, является ли значение NaN.
 
   **Результат:** ненулевое значение, если значение равно NaN, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L35217):**
+  **Форма вызова [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L37952):**
 
   ```lm2
   math\sdl\isnan(input_x)
@@ -221,13 +221,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44585ec9065a82ba).
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399)
+- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134)
 
   Возвращает значение, является ли значение NaN.
 
   **Результат:** ненулевое значение, если значение равно NaN, и 0 в противном случае.
 
-  **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399):**
+  **Форма вызова [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134):**
 
   ```lm2
   math\sdl\isnanf(input_x)
@@ -291,13 +291,13 @@ SqrtExampleClient:
 | `a`, `b` | Целочисленные делимое `a` и делитель `b`; формы `div` возвращают частное и остаток. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` и `bb` — положительные параметры beta-распределения; `xx` — точка [0, 1] для `incbet`, `yy0` — вероятность [0, 1] для обратной `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L35454)
+- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L38200)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение х.
 
-  **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L35454):**
+  **Форма вызова [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L38200):**
 
   ```lm2
   math\sdl\abs(input_x)
@@ -309,13 +309,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fb4d4a0b7cbe300).
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L35132)
+- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L37878)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение `x`.
 
-  **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L35132):**
+  **Форма вызова [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L37878):**
 
   ```lm2
   math\sdl\fabs(input_x)
@@ -327,13 +327,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6199f465e4bc162).
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314)
+- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060)
 
   Вычислите абсолютное значение `x`.
 
   **Результат:** абсолютное значение `x`.
 
-  **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314):**
+  **Форма вызова [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060):**
 
   ```lm2
   math\sdl\fabsf(input_x)
@@ -345,13 +345,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db8f72160ab1d118).
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L35238)
+- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L37984)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
   **Результат:** остаток `x / y`.
 
-  **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L35238):**
+  **Форма вызова [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L37984):**
 
   ```lm2
   math\sdl\fmod(input_x input_y)
@@ -363,13 +363,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_611bc1b2246ea11b).
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420)
+- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166)
 
   Вернуть остаток с плавающей запятой от `x / y`.
 
   **Результат:** остаток `x / y`.
 
-  **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420):**
+  **Форма вызова [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166):**
 
   ```lm2
   math\sdl\fmodf(input_x input_y)
@@ -381,13 +381,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_967f83e3c689939f).
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L35482)
+- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L38228)
 
   Разделить `x` на целую и дробную части
 
   **Результат:** дробная часть `x`.
 
-  **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L35482):**
+  **Форма вызова [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L38228):**
 
   ```lm2
   math\sdl\modf(input_x input_y)
@@ -399,13 +399,13 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e8bcaf8eb46d4bb).
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L35510)
+- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L38256)
 
   Разделить `x` на целую и дробную части
 
   **Результат:** дробная часть `x`.
 
-  **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L35510):**
+  **Форма вызова [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L38256):**
 
   ```lm2
   math\sdl\modff(input_x input_y)
@@ -459,7 +459,7 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_58112c544d8114ce).
 
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1388)
+- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327)
 
   **Пример LMX:**
 
@@ -469,7 +469,7 @@ SqrtExampleClient:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 17. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1388):**
+  **Форма вызова [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327):**
 
   ```lm2
   math\ea_libc\lmx_ea_abs(input_value)
@@ -481,9 +481,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_611d815c6d5a9e84).
 
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379)
+- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318)
 
-  **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379):**
+  **Форма вызова [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318):**
 
   ```lm2
   math\ea_libc\lmx_ea_div(input_a input_b)
@@ -495,9 +495,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7a9c6b5ec7388ce2).
 
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357)
+- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286)
 
-  **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357):**
+  **Форма вызова [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286):**
 
   ```lm2
   math\ea_libc\lmx_ea_fabs(input_value)
@@ -509,9 +509,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_81358cc9833f4734).
 
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367)
+- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
-  **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367):**
+  **Форма вызова [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296):**
 
   ```lm2
   math\ea_libc\lmx_ea_fabsf(input_value)
@@ -523,9 +523,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_deabe52783243778).
 
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287)
+- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353)
 
-  **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287):**
+  **Форма вызова [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353):**
 
   ```lm2
   math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -537,9 +537,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2948e57fe591eb2).
 
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278)
+- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344)
 
-  **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278):**
+  **Форма вызова [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344):**
 
   ```lm2
   math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -551,9 +551,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_23d06dff8a7bf394).
 
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338)
+- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374)
 
-  **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338):**
+  **Форма вызова [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374):**
 
   ```lm2
   math\ea_libc\lmx_ea_labs(input_value)
@@ -565,9 +565,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b72175bf5ca4bcf3).
 
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329)
+- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365)
 
-  **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329):**
+  **Форма вызова [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365):**
 
   ```lm2
   math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -579,9 +579,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5988ffbe970a835a).
 
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308)
+- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404)
 
-  **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308):**
+  **Форма вызова [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404):**
 
   ```lm2
   math\ea_libc\lmx_ea_llabs(input_value)
@@ -593,9 +593,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_50165eb495cd789e).
 
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299)
+- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395)
 
-  **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299):**
+  **Форма вызова [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395):**
 
   ```lm2
   math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -629,7 +629,7 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
 Проверка ожидает нативный результат: `17`.
 
-[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -638,13 +638,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
 **Аргументы:** `value`, `x` — Целочисленное слово: функция подсчитывает биты либо находит ближайшую степень двойки.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067)
+- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37824)
 
   Определите, имеет ли unsigned значение 32-bit ровно один установленный bit.
 
   **Результат:** true, если в `x` установлен ровно один bit, в противном случае — false.
 
-  **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067):**
+  **Форма вызова [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37824):**
 
   ```lm2
   math\sdl\HasExactlyOneBitSet32(input_x)
@@ -656,13 +656,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26e10e247ede6e87).
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078)
+- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813)
 
   Получите index старшего (установленного) bit в битовом номере 32.
 
   **Результат:** index старшего bit или -1, если значение равно 0.
 
-  **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078):**
+  **Форма вызова [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813):**
 
   ```lm2
   math\sdl\MostSignificantBitIndex32(input_x)
@@ -674,9 +674,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df7ad6531c06b3bc).
 
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393)
+- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
-  **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393):**
+  **Форма вызова [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332):**
 
   ```lm2
   math\ea_libc\lmx_ea_fls(input_value)
@@ -688,9 +688,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f11f474f4e7dff2e).
 
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347)
+- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383)
 
-  **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347):**
+  **Форма вызова [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383):**
 
   ```lm2
   math\ea_libc\lmx_ea_flsl(input_value)
@@ -702,9 +702,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_2d108501493de904).
 
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317)
+- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413)
 
-  **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317):**
+  **Форма вызова [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413):**
 
   ```lm2
   math\ea_libc\lmx_ea_flsll(input_value)
@@ -726,13 +726,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 | `x` | Округляемое число. |
 | `n`, `pw2` | Целый показатель степени двойки в `ldexp`: результат равен `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L35111)
+- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L37857)
 
   Вычислите потолок `x`.
 
   **Результат:** потолок `x`.
 
-  **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L35111):**
+  **Форма вызова [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L37857):**
 
   ```lm2
   math\sdl\ceil(input_x)
@@ -744,13 +744,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_917272fa6c63ad0c).
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293)
+- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039)
 
   Вычислите потолок `x`.
 
   **Результат:** потолок `x`.
 
-  **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293):**
+  **Форма вызова [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039):**
 
   ```lm2
   math\sdl\ceilf(input_x)
@@ -762,13 +762,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faf8650655693c2e).
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L35139)
+- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
   Вычислите пол `x`.
 
   **Результат:** пол `x`.
 
-  **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L35139):**
+  **Форма вызова [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L37885):**
 
   ```lm2
   math\sdl\floor(input_x)
@@ -780,13 +780,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9f89a07fda81d6d).
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L35321)
+- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L38067)
 
   Вычислите пол `x`.
 
   **Результат:** пол `x`.
 
-  **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L35321):**
+  **Форма вызова [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L38067):**
 
   ```lm2
   math\sdl\floorf(input_x)
@@ -798,13 +798,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b112b4894c72a85).
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L35199)
+- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L37963)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L35199):**
+  **Форма вызова [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L37963):**
 
   ```lm2
   math\sdl\lround(input_x)
@@ -816,13 +816,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29c63771af579090).
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381)
+- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145)
 
   Округлите `x` до ближайшего integer, которое можно представить в виде длинного числа.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381):**
+  **Форма вызова [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145):**
 
   ```lm2
   math\sdl\lroundf(input_x)
@@ -834,13 +834,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbb5349e84ecf1).
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L35160)
+- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L37906)
 
   Округлите `x` до ближайшего integer.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L35160):**
+  **Форма вызова [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L37906):**
 
   ```lm2
   math\sdl\round(input_x)
@@ -852,13 +852,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0647afa0df71da8).
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L35342)
+- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L38088)
 
   Округлите `x` до ближайшего integer.
 
   **Результат:** ближайшее integer к `x`.
 
-  **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L35342):**
+  **Форма вызова [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L38088):**
 
   ```lm2
   math\sdl\roundf(input_x)
@@ -870,13 +870,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8fcd70bc14a5757).
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468)
+- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214)
 
   Масштабируйте `x` на целую степень двойки.
 
   **Результат:** `x * 2^n`.
 
-  **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468):**
+  **Форма вызова [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214):**
 
   ```lm2
   math\sdl\scalbn(input_x input_n)
@@ -888,13 +888,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93f288959ec9b25e).
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496)
+- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242)
 
   Масштабируйте `x` на целую степень двойки.
 
   **Результат:** `x * 2^n`.
 
-  **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496):**
+  **Форма вызова [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242):**
 
   ```lm2
   math\sdl\scalbnf(input_x input_n)
@@ -906,13 +906,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d49cf4bb74b9998).
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L35188)
+- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L37934)
 
   Усеките `x` до integer.
 
   **Результат:** `x` усекается до integer.
 
-  **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L35188):**
+  **Форма вызова [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L37934):**
 
   ```lm2
   math\sdl\trunc(input_x)
@@ -924,13 +924,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eddaa15f2df2010e).
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L35370)
+- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L38116)
 
   Усеките `x` до integer.
 
   **Результат:** `x` усекается до integer.
 
-  **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L35370):**
+  **Форма вызова [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L38116):**
 
   ```lm2
   math\sdl\truncf(input_x)
@@ -970,9 +970,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4865d2fab3cdfd57).
 
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L695)
+- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L705)
 
-  **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L695):**
+  **Форма вызова [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L705):**
 
   ```lm2
   math\cephes\frexp(input_x input_pw2)
@@ -984,9 +984,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0fe0ddce9b8a55e6).
 
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L620)
+- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L630)
 
-  **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L620):**
+  **Форма вызова [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L630):**
 
   ```lm2
   math\cephes\ldexp(input_x input_pw2)
@@ -1021,13 +1021,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 | `y` | В `atan2(y, x)` — координата y; в `hypot(x, y)` — длина второго катета. |
 | `d`, `m`, `s` | Градусы, угловые минуты и секунды для перевода в радианы методом `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L35090)
+- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L37836)
 
   Вычислите арккосинус `x`.
 
   **Результат:** арккосинус `x` в радианах.
 
-  **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L35090):**
+  **Форма вызова [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L37836):**
 
   ```lm2
   math\sdl\acos(input_x)
@@ -1039,13 +1039,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee6b6391b1d342b7).
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L35272)
+- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L38018)
 
   Вычислите арккосинус `x`.
 
   **Результат:** арккосинус `x` в радианах.
 
-  **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L35272):**
+  **Форма вызова [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L38018):**
 
   ```lm2
   math\sdl\acosf(input_x)
@@ -1057,13 +1057,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17363e900b48ad1f).
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L35097)
+- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L37843)
 
   Вычислите арксинус `x`.
 
   **Результат:** арксинус `x`, в радианах.
 
-  **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L35097):**
+  **Форма вызова [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L37843):**
 
   ```lm2
   math\sdl\asin(input_x)
@@ -1075,13 +1075,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff02207003697789).
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L35279)
+- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L38025)
 
   Вычислите арксинус `x`.
 
   **Результат:** арксинус `x`, в радианах.
 
-  **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L35279):**
+  **Форма вызова [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L38025):**
 
   ```lm2
   math\sdl\asinf(input_x)
@@ -1093,13 +1093,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e628fb9435d7ed95).
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L35104)
+- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
   Вычислить арктангенс `x`.
 
   **Результат:** Арктангенс `x` в радианах или 0, если `x = 0`.
 
-  **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L35104):**
+  **Форма вызова [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L37850):**
 
   ```lm2
   math\sdl\atan(input_x)
@@ -1111,13 +1111,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8373998da5266bba).
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L35260)
+- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L38006)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
   **Результат:** арктангенс `y / x` в радианах или, если `x = 0`, либо `-Pi/2`, `0`, , либо `Pi/2`, в зависимости от значения `y`.
 
-  **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L35260):**
+  **Форма вызова [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L38006):**
 
   ```lm2
   math\sdl\atan2(input_y input_x)
@@ -1129,13 +1129,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c1b6e066586510d).
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442)
+- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188)
 
   Вычислите арктангенс `y / x`, используя знаки x и y для корректировки квадранта результата.
 
   **Результат:** арктангенс `y / x` в радианах или, если `x = 0`, либо `-Pi/2`, `0`, , либо `Pi/2`, в зависимости от значения `y`.
 
-  **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442):**
+  **Форма вызова [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188):**
 
   ```lm2
   math\sdl\atan2f(input_y input_x)
@@ -1147,13 +1147,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df00d4294977000).
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L35286)
+- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L38032)
 
   Вычислить арктангенс `x`.
 
   **Результат:** Арктангенс `x` в радианах или 0, если `x = 0`.
 
-  **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L35286):**
+  **Форма вызова [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L38032):**
 
   ```lm2
   math\sdl\atanf(input_x)
@@ -1165,13 +1165,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d7cca72ee289d82).
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L35118)
+- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L37864)
 
   Вычислите косинус `x`.
 
   **Результат:** косинус `x`.
 
-  **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L35118):**
+  **Форма вызова [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L37864):**
 
   ```lm2
   math\sdl\cos(input_x)
@@ -1183,13 +1183,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_05ceb9666eb3abe4).
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L35300)
+- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L38046)
 
   Вычислите косинус `x`.
 
   **Результат:** косинус `x`.
 
-  **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L35300):**
+  **Форма вызова [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L38046):**
 
   ```lm2
   math\sdl\cosf(input_x)
@@ -1201,13 +1201,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fe87ea73a1263b8).
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L35167)
+- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L37913)
 
   Вычислите синус `x`.
 
   **Результат:** синус `x`.
 
-  **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L35167):**
+  **Форма вызова [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L37913):**
 
   ```lm2
   math\sdl\sin(input_x)
@@ -1219,13 +1219,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b173df46fb211d1f).
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L35349)
+- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L38095)
 
   Вычислите синус `x`.
 
   **Результат:** синус `x`.
 
-  **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L35349):**
+  **Форма вызова [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L38095):**
 
   ```lm2
   math\sdl\sinf(input_x)
@@ -1237,13 +1237,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b4214873e771f1).
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L35181)
+- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L37927)
 
   Вычислите тангенс `x`.
 
   **Результат:** тангенс `x`.
 
-  **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L35181):**
+  **Форма вызова [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L37927):**
 
   ```lm2
   math\sdl\tan(input_x)
@@ -1255,13 +1255,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_256735740e1c4b47).
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L35363)
+- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L38109)
 
   Вычислите тангенс `x`.
 
   **Результат:** тангенс `x`.
 
-  **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L35363):**
+  **Форма вызова [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L38109):**
 
   ```lm2
   math\sdl\tanf(input_x)
@@ -1578,13 +1578,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 | `ret`, `err` | `ret` получает результат сложения или умножения с проверкой переполнения; `err` — оценку ошибки гипергеометрической функции. |
 | `sign`, `type` | В `expx2` отрицательный `sign` выбирает `exp(−x²)`, иначе вычисляется `exp(x²)`. `type` выбирает поправку сходимости в `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L35125)
+- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L37871)
 
   Вычислите экспоненту `x`.
 
   **Результат:** значение `e^x`.
 
-  **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L35125):**
+  **Форма вызова [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L37871):**
 
   ```lm2
   math\sdl\exp(input_x)
@@ -1596,13 +1596,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a35528d0998d0fe).
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L35307)
+- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L38053)
 
   Вычислите экспоненту `x`.
 
   **Результат:** значение `e^x`.
 
-  **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L35307):**
+  **Форма вызова [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L38053):**
 
   ```lm2
   math\sdl\expf(input_x)
@@ -1614,13 +1614,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_662b52111ee7bb69).
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L35146)
+- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L37892)
 
   Вычислите натуральный логарифм `x`.
 
   **Результат:** натуральный логарифм `x`.
 
-  **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L35146):**
+  **Форма вызова [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L37892):**
 
   ```lm2
   math\sdl\log(input_x)
@@ -1632,13 +1632,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_825ccdf3542c4810).
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L35153)
+- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L37899)
 
   Вычислите логарифм по основанию 10 от `x`.
 
   **Результат:** логарифм `x`.
 
-  **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L35153):**
+  **Форма вызова [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L37899):**
 
   ```lm2
   math\sdl\log10(input_x)
@@ -1650,13 +1650,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb6c2e16ee969c36).
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L35328)
+- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L38074)
 
   Вычислите логарифм по основанию 10 от `x`.
 
   **Результат:** логарифм `x`.
 
-  **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L35328):**
+  **Форма вызова [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L38074):**
 
   ```lm2
   math\sdl\log10f(input_x)
@@ -1668,13 +1668,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_517d3d24100297d0).
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L35335)
+- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L38081)
 
   Вычислите натуральный логарифм `x`.
 
   **Результат:** натуральный логарифм `x`.
 
-  **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L35335):**
+  **Форма вызова [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L38081):**
 
   ```lm2
   math\sdl\logf(input_x)
@@ -1686,13 +1686,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80a7b2204e2fa6c8).
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L35246)
+- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L37992)
 
   Возведите `x` в степень `y`.
 
   **Результат:** `x` возведен в степень `y`.
 
-  **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L35246):**
+  **Форма вызова [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L37992):**
 
   ```lm2
   math\sdl\pow(input_x input_y)
@@ -1704,13 +1704,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9cb8ccd0e102ae).
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L35428)
+- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L38174)
 
   Возведите `x` в степень `y`.
 
   **Результат:** `x` возведен в степень `y`.
 
-  **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L35428):**
+  **Форма вызова [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L38174):**
 
   ```lm2
   math\sdl\powf(input_x input_y)
@@ -1722,13 +1722,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb339d9740740de7).
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526)
+- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272)
 
   Добавьте два integer, проверив переполнение.
 
   **Результат:** false при переполнении, true, если результат добавляется без переполнения.
 
-  **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526):**
+  **Форма вызова [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272):**
 
   ```lm2
   math\sdl\size_add_check_overflow(input_a input_b input_ret)
@@ -1740,11 +1740,11 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e49291e35864a44).
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535)
+- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281)
 
   Это необходимо обернуть строкой, а не прямым #define, как и вызов __builtin_mul_overflow() выше.
 
-  **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535):**
+  **Форма вызова [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281):**
 
   ```lm2
   math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
@@ -1756,13 +1756,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcd709730f631ad8).
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544)
+- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290)
 
   Умножьте два integer, проверив на переполнение.
 
   **Результат:** false при переполнении, true, если результат умножается без переполнения.
 
-  **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544):**
+  **Форма вызова [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290):**
 
   ```lm2
   math\sdl\size_mul_check_overflow(input_a input_b input_ret)
@@ -1774,11 +1774,11 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b3c71e9704cbe86).
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553)
+- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299)
 
   Это необходимо обернуть строкой, а не прямым #define, поскольку __builtin_mul_overflow() является универсальным по type, но мы хотим быть последовательными в интерпретации a и b как size_t.
 
-  **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553):**
+  **Форма вызова [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299):**
 
   ```lm2
   math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
@@ -1790,7 +1790,7 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0cdbe3944ea49f52).
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174)
+- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920)
 
   Вычислить квадратный корень из `x`.
 
@@ -1804,7 +1804,7 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   Пример из справки компонента, основанный на его исходниках. Ожидаемый результат: 9.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174):**
+  **Форма вызова [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920):**
 
   ```lm2
   math\sdl\sqrt(input_x)
@@ -1816,13 +1816,13 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7cd9ed001749fd0e).
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356)
+- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102)
 
   Вычислить квадратный корень из `x`.
 
   **Результат:** Квадратный корень из `x`.
 
-  **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356):**
+  **Форма вызова [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102):**
 
   ```lm2
   math\sdl\sqrtf(input_x)
@@ -1834,9 +1834,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_187058960e793da9).
 
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L683)
+- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L693)
 
-  **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L683):**
+  **Форма вызова [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L693):**
 
   ```lm2
   math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -1968,9 +1968,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_967acf6696dc27a8).
 
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L631)
+- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L641)
 
-  **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L631):**
+  **Форма вызова [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L641):**
 
   ```lm2
   math\cephes\expx2(input_x input_sign)
@@ -1996,9 +1996,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_6bf54a6c5d8fab87).
 
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597)
+- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607)
 
-  **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597):**
+  **Форма вызова [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607):**
 
   ```lm2
   math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -2178,9 +2178,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fde57f70be327a65).
 
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L790)
+- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L800)
 
-  **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L790):**
+  **Форма вызова [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L800):**
 
   ```lm2
   math\cephes\jn(input_n input_x)
@@ -2262,9 +2262,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fe3606bfbf803200).
 
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L778)
 
-  **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L768):**
+  **Форма вызова [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L778):**
 
   ```lm2
   math\cephes\kn(input_nn input_x)
@@ -2360,9 +2360,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8e816e1b7f7cfe00).
 
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L570)
+- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L580)
 
-  **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L570):**
+  **Форма вызова [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L580):**
 
   ```lm2
   math\cephes\onef2(input_a input_b input_c input_x input_err)
@@ -2388,9 +2388,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6847b79377ea5d9).
 
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L609)
+- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L619)
 
-  **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L609):**
+  **Форма вызова [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L619):**
 
   ```lm2
   math\cephes\powi(input_x input_nn)
@@ -2430,9 +2430,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea061486af6a4996).
 
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L579)
+- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L589)
 
-  **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L579):**
+  **Форма вызова [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L589):**
 
   ```lm2
   math\cephes\threef0(input_a input_b input_c input_x input_err)
@@ -2472,9 +2472,9 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978dd0d6fe5fa5f7).
 
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L796)
+- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L806)
 
-  **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L796):**
+  **Форма вызова [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L806):**
 
   ```lm2
   math\cephes\yn(input_n input_x)
@@ -2526,7 +2526,7 @@ C99Help_platform_extra_sdl3\Examples\usage\run()
 
 Проверка ожидает нативный результат: `9.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2552,7 +2552,7 @@ C99Help_base_cephes\Examples\usage\run()
 
 Проверка ожидает нативный результат: `0.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_cephes.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_cephes.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_cephes.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_cephes.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2566,9 +2566,9 @@ C99Help_base_cephes\Examples\usage\run()
 | `z`, `a`, `b` | Комплексные числа с действительной и мнимой частями. В `cmov(a, b)` копирование идёт из `a` в `b`; `cneg(a)` меняет `a` на месте. |
 | `w`, `c` | Место для комплексного результата. Для `csub`/`cdiv` порядок в Cephes — `b−a` и `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L970)
+- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L990)
 
-  **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L970):**
+  **Форма вызова [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L990):**
 
   ```lm2
   math\cephes\cabs(input_z)
@@ -2580,9 +2580,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c97bb84f7b8a882e).
 
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L980)
+- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L1000)
 
-  **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L980):**
+  **Форма вызова [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L1000):**
 
   ```lm2
   math\cephes\cacos(input_z input_w)
@@ -2594,9 +2594,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b1dc55e36f737b4).
 
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L986)
+- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006)
 
-  **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L986):**
+  **Форма вызова [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006):**
 
   ```lm2
   math\cephes\cacosh(input_z input_w)
@@ -2608,9 +2608,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_039f19eaace562ba).
 
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L928)
+- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L948)
 
-  **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L928):**
+  **Форма вызова [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L948):**
 
   ```lm2
   math\cephes\cadd(input_a input_b input_c)
@@ -2622,9 +2622,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1891ff982e551417).
 
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L992)
+- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L1012)
 
-  **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L992):**
+  **Форма вызова [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L1012):**
 
   ```lm2
   math\cephes\casin(input_z input_w)
@@ -2636,9 +2636,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a4023a9b571e4acf).
 
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L998)
+- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L1018)
 
-  **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L998):**
+  **Форма вызова [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L1018):**
 
   ```lm2
   math\cephes\casinh(input_z input_w)
@@ -2650,9 +2650,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8db993ade65f90c8).
 
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1004)
+- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1024)
 
-  **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1004):**
+  **Форма вызова [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1024):**
 
   ```lm2
   math\cephes\catan(input_z input_w)
@@ -2664,9 +2664,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_780145de0f7f77a2).
 
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1010)
+- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1030)
 
-  **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1010):**
+  **Форма вызова [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1030):**
 
   ```lm2
   math\cephes\catanh(input_z input_w)
@@ -2678,9 +2678,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9d6ff6c332ef7299).
 
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1016)
+- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1036)
 
-  **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1016):**
+  **Форма вызова [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1036):**
 
   ```lm2
   math\cephes\ccos(input_z input_w)
@@ -2692,9 +2692,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9f23fa66d705619d).
 
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022)
+- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042)
 
-  **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022):**
+  **Форма вызова [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042):**
 
   ```lm2
   math\cephes\ccosh(input_z input_w)
@@ -2706,9 +2706,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f4edcf6aa4e1abbb).
 
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1028)
+- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1048)
 
-  **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1028):**
+  **Форма вызова [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1048):**
 
   ```lm2
   math\cephes\ccot(input_z input_w)
@@ -2720,9 +2720,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_21d837b2e725e75e).
 
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L935)
+- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L955)
 
-  **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L935):**
+  **Форма вызова [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L955):**
 
   ```lm2
   math\cephes\cdiv(input_a input_b input_c)
@@ -2734,9 +2734,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_849cbfc54ee1a1ad).
 
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1034)
+- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1054)
 
-  **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1034):**
+  **Форма вызова [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1054):**
 
   ```lm2
   math\cephes\cexp(input_z input_w)
@@ -2748,9 +2748,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_64ce623adcbb719c).
 
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1040)
+- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1060)
 
-  **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1040):**
+  **Форма вызова [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1060):**
 
   ```lm2
   math\cephes\clog(input_z input_w)
@@ -2762,9 +2762,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1bd2a7b9cb6cd14d).
 
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L907)
+- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L917)
 
-  **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L907):**
+  **Форма вызова [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L917):**
 
   ```lm2
   math\cephes\cmov(input_a input_b)
@@ -2776,9 +2776,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b0d7f99d1ecf9620).
 
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L942)
+- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L962)
 
-  **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L942):**
+  **Форма вызова [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L962):**
 
   ```lm2
   math\cephes\cmul(input_a input_b input_c)
@@ -2790,9 +2790,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4a7215282768c204).
 
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L916)
+- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L936)
 
-  **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L916):**
+  **Форма вызова [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L936):**
 
   ```lm2
   math\cephes\cneg(input_a)
@@ -2804,9 +2804,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_38193f032414c977).
 
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L961)
+- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L981)
 
-  **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L961):**
+  **Форма вызова [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L981):**
 
   ```lm2
   math\cephes\cpow(input_a input_z input_w)
@@ -2818,9 +2818,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2cdb10261f5d1854).
 
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1046)
+- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1066)
 
-  **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1046):**
+  **Форма вызова [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1066):**
 
   ```lm2
   math\cephes\csin(input_z input_w)
@@ -2832,9 +2832,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_27e9f2e9c2935760).
 
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1052)
+- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1072)
 
-  **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1052):**
+  **Форма вызова [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1072):**
 
   ```lm2
   math\cephes\csinh(input_z input_w)
@@ -2846,9 +2846,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_87b33880182eb270).
 
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058)
+- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078)
 
-  **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058):**
+  **Форма вызова [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078):**
 
   ```lm2
   math\cephes\csqrt(input_z input_w)
@@ -2860,9 +2860,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fa5883bd46bf232c).
 
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L949)
+- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L969)
 
-  **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L949):**
+  **Форма вызова [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L969):**
 
   ```lm2
   math\cephes\csub(input_a input_b input_c)
@@ -2874,9 +2874,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_476aee6ffab92ca6).
 
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1064)
+- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1084)
 
-  **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1064):**
+  **Форма вызова [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1084):**
 
   ```lm2
   math\cephes\ctan(input_z input_w)
@@ -2888,9 +2888,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a0e696bf7526bb41).
 
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070)
+- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090)
 
-  **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070):**
+  **Форма вызова [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090):**
 
   ```lm2
   math\cephes\ctanh(input_z input_w)
@@ -2913,9 +2913,9 @@ C99Help_base_cephes\Examples\usage\run()
 | `coef`, `N` | Коэффициенты Horner по убыванию степени и степень N: `polevl` читает N+1 коэффициент; `p1evl` подразумевает старший коэффициент 1. |
 | `array`, `n` | Коэффициенты ряда Chebyshev и их число. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L645)
+- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L655)
 
-  **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L645):**
+  **Форма вызова [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L655):**
 
   ```lm2
   math\cephes\chbevl(input_x input_array input_n)
@@ -2927,9 +2927,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_66074631b0733a60).
 
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L658)
+- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L668)
 
-  **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L658):**
+  **Форма вызова [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L668):**
 
   ```lm2
   math\cephes\p1evl(input_x input_coef input_N)
@@ -2941,9 +2941,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a055bd6490b30c33).
 
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L665)
+- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L675)
 
-  **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L665):**
+  **Форма вызова [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L675):**
 
   ```lm2
   math\cephes\polevl(input_x input_coef input_N)
@@ -2964,9 +2964,9 @@ C99Help_base_cephes\Examples\usage\run()
 | `x`, `y`, `y0` | Точка вычисления функции распределения либо вероятность для обратной функции. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Параметры формы, степени свободы или среднее соответствующего распределения. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
+- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L853)
 
-  **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
+  **Форма вызова [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L853):**
 
   ```lm2
   math\cephes\bdtr(input_k input_n input_p)
@@ -2978,9 +2978,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_944098d887a1b712).
 
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
+- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860)
 
-  **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
+  **Форма вызова [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860):**
 
   ```lm2
   math\cephes\bdtrc(input_k input_n input_p)
@@ -2992,9 +2992,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_cade60fb8ada0294).
 
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L884)
+- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L894)
 
-  **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L884):**
+  **Форма вызова [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L894):**
 
   ```lm2
   math\cephes\bdtri(input_k input_n input_y)
@@ -3062,9 +3062,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_604d86165337f9ca).
 
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L1080)
+- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L927)
 
-  **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L1080):**
+  **Форма вызова [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L927):**
 
   ```lm2
   math\cephes\drand(input_a)
@@ -3076,9 +3076,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_abc34594e0e81356).
 
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L810)
+- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L820)
 
-  **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L810):**
+  **Форма вызова [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L820):**
 
   ```lm2
   math\cephes\fdtr(input_ia input_ib input_x)
@@ -3090,9 +3090,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c453e31f54c0feda).
 
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817)
+- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827)
 
-  **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817):**
+  **Форма вызова [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827):**
 
   ```lm2
   math\cephes\fdtrc(input_ia input_ib input_x)
@@ -3104,9 +3104,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_996fbef5919c8956).
 
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L830)
+- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L840)
 
-  **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L830):**
+  **Форма вызова [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L840):**
 
   ```lm2
   math\cephes\fdtri(input_ia input_ib input_y)
@@ -3174,9 +3174,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_352d21b2df962a7b).
 
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857)
+- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867)
 
-  **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857):**
+  **Форма вызова [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867):**
 
   ```lm2
   math\cephes\nbdtr(input_k input_n input_p)
@@ -3188,9 +3188,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea507ad91d925964).
 
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864)
+- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874)
 
-  **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864):**
+  **Форма вызова [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874):**
 
   ```lm2
   math\cephes\nbdtrc(input_k input_n input_p)
@@ -3202,9 +3202,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7807d590b7e6205e).
 
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871)
+- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881)
 
-  **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871):**
+  **Форма вызова [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881):**
 
   ```lm2
   math\cephes\nbdtri(input_k input_n input_p)
@@ -3244,9 +3244,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f95e398fdfa64a9a).
 
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L707)
+- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L717)
 
-  **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L707):**
+  **Форма вызова [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L717):**
 
   ```lm2
   math\cephes\pdtr(input_k input_m)
@@ -3258,9 +3258,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_16fdb4ea79d2f459).
 
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723)
 
-  **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713):**
+  **Форма вызова [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723):**
 
   ```lm2
   math\cephes\pdtrc(input_k input_m)
@@ -3272,9 +3272,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_091c70c14424b659).
 
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L756)
 
-  **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L746):**
+  **Форма вызова [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L756):**
 
   ```lm2
   math\cephes\pdtri(input_k input_y)
@@ -3286,9 +3286,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a5ad1332305dd793).
 
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L767)
 
-  **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L757):**
+  **Форма вызова [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L767):**
 
   ```lm2
   math\cephes\smirnov(input_n input_e)
@@ -3300,9 +3300,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a81ee6f87fe5c0a3).
 
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789)
 
-  **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779):**
+  **Форма вызова [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789):**
 
   ```lm2
   math\cephes\smirnovi(input_n input_p)
@@ -3314,9 +3314,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_63f7fc0bed4fb38b).
 
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L745)
 
-  **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L735):**
+  **Форма вызова [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L745):**
 
   ```lm2
   math\cephes\stdtr(input_k input_t)
@@ -3328,9 +3328,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_bf6f05ddc57f5e64).
 
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L734)
 
-  **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L724):**
+  **Форма вызова [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L734):**
 
   ```lm2
   math\cephes\stdtri(input_k input_p)
@@ -3352,9 +3352,9 @@ C99Help_base_cephes\Examples\usage\run()
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Изменение частоты и амплитуды между октавами, число октав, смещение ridge и seed. |
 | `dx`, `dy`, `dz` | Места для производных шума по координатам. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286)
+- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L40132)
 
-  **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286):**
+  **Форма вызова [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L40132):**
 
   ```lm2
   math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -3366,9 +3366,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f1c35c9c4e3f33b4).
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316)
+- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162)
 
-  **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316):**
+  **Форма вызова [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162):**
 
   ```lm2
   math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
@@ -3380,9 +3380,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_43db81fc6c524cbf).
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388)
+- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212)
 
-  **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388):**
+  **Форма вызова [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212):**
 
   ```lm2
   math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
@@ -3394,9 +3394,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31e77bc04acc5963).
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360)
+- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
-  **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360):**
+  **Форма вызова [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184):**
 
   ```lm2
   math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -3408,9 +3408,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ce1760ce1111811).
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338)
+- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234)
 
-  **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338):**
+  **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234):**
 
   ```lm2
   math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -3422,9 +3422,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_83d6ee6775c718ed).
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266)
+- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112)
 
-  **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266):**
+  **Форма вызова [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112):**
 
   ```lm2
   math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
@@ -3436,9 +3436,9 @@ C99Help_base_cephes\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6193233e15f55521).
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296)
+- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142)
 
-  **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296):**
+  **Форма вызова [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142):**
 
   ```lm2
   math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -3455,9 +3455,9 @@ C99Help_base_cephes\Examples\usage\run()
 
 **Аргументы:** `name`, `code` — Имя математической функции и код ошибки для обработчика диагностики Cephes.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L896)
+- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L906)
 
-  **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L896):**
+  **Форма вызова [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L906):**
 
   ```lm2
   math\cephes\mtherr(input_name input_code)

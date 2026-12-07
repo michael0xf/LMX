@@ -4,6 +4,7 @@ C99Help_extras_tiny_regex_c:
     []char: component "extras:tiny_regex_c"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/extras_tiny_regex_c.lmx"
     []char: methodGuide "help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160"
     Brief:
@@ -48,12 +49,12 @@ C99Help_extras_tiny_regex_c:
             []char: meaning "Writable native int initialized to a sentinel before the call."
     ---
     Contracts:
-        ObserveMatchLength :: (c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input0; c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input1; @int: input2; int: nativeResult; return: int)
+        ObserveMatchLength :: (const_char_ptr: input0; const_char_ptr: input1; @int: input2; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: pattern
-            c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: text
+            const_char_ptr: pattern
+            const_char_ptr: text
             @int: matchlength
             return: int
             run:
@@ -72,16 +73,16 @@ C99Help_extras_tiny_regex_c:
             []char: resultType "int"
             []char: expected "3"
         behavior:
-            c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: pattern
-            c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: text
+            const_char_ptr: pattern
+            const_char_ptr: text
             @int: matchlength
             @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: observeMatchLength
             return: int
             check:
                 throws: copy(@observeMatchLength\throws)
                 @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: savedMatchLength observeMatchLength
-                c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input00_00 pattern
-                c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601: input00_01 text
+                const_char_ptr: input00_00 pattern
+                const_char_ptr: input00_01 text
                 @int: input00_02 matchlength
                 int: actual00 C99Help_extras_tiny_regex_c\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)

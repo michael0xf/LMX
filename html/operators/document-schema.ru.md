@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L92990) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L103196) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -30,11 +30,11 @@
 | `URL`, `buffer`, `size` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `err`, `warn`, `serror` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93981)
+- [`document\schema\xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104205)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
-  **Форма вызова [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93981):**
+  **Форма вызова [`xmlRelaxNGFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104205):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
@@ -46,13 +46,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_edd43ea7ef1285a4).
 
-- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93241)
+- [`document\schema\xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103347)
 
   Получите информацию callback, используемую для обработки ошибок в context проверки.
 
   **Результат:** -1 в случае сбоя, 0 в противном случае.
 
-  **Форма вызова [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93241):**
+  **Форма вызова [`xmlRelaxNGGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103347):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -64,13 +64,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8db008324cb2a3c0).
 
-- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93914)
+- [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104138)
 
   Создайте context анализатора XML RelaxNGs для этого документа. Примечание. Поскольку процесс компиляции схемы RelaxNG изменяет документ, parameter `doc` дублируется внутри.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93914):**
+  **Форма вызова [`xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104138):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
@@ -82,13 +82,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0551e56f3ba54824).
 
-- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93106)
+- [`document\schema\xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103272)
 
   Создайте context анализа XML RelaxNGs для того buffer memory, который, как ожидается, будет содержать файл XML RelaxNGs.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93106):**
+  **Форма вызова [`xmlRelaxNGNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103272):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
@@ -100,13 +100,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6645ef65b26f497).
 
-- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93000)
+- [`document\schema\xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103216)
 
   Интерфейсы для парсинга.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93000):**
+  **Форма вызова [`xmlRelaxNGNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103216):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
@@ -118,13 +118,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21c9de437ebed88d).
 
-- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L93972)
+- [`document\schema\xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L104196)
 
   проанализировать ресурс определения схемы и построить внутреннюю structure схемы XML, которую можно использовать для проверки instance.
 
   **Результат:** внутренняя structure XML RelaxNG, построенная из ресурса или NULL в случае ошибки
 
-  **Форма вызова [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L93972):**
+  **Форма вызова [`xmlRelaxNGParse`](../../docs/core_catalog/bindings/document.lm2#L104196):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGParse(input_ctxt)
@@ -136,11 +136,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_47138d3e34286d41).
 
-- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93195)
+- [`document\schema\xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103363)
 
   Установите callback, используемые для обработки ошибок для context проверки.
 
-  **Форма вызова [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93195):**
+  **Форма вызова [`xmlRelaxNGSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103363):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -152,11 +152,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4299551a5cb74018).
 
-- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93223)
+- [`document\schema\xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103391)
 
   Установите callback, используемые для обработки ошибок для context синтаксического анализа.
 
-  **Форма вызова [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93223):**
+  **Форма вызова [`xmlRelaxNGSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103391):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -168,11 +168,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0593ebda47c1f648).
 
-- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94061)
+- [`document\schema\xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104285)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
-  **Форма вызова [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94061):**
+  **Форма вызова [`xmlSchemaFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104285):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
@@ -184,13 +184,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52b9a0ead090de78).
 
-- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93490)
+- [`document\schema\xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103596)
 
   Получите информацию callback, используемую для обработки ошибок в context синтаксического анализатора.
 
   **Результат:** -1 в случае сбоя, 0 в противном случае.
 
-  **Форма вызова [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93490):**
+  **Форма вызова [`xmlSchemaGetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103596):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -202,13 +202,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ea587561a2aedd12).
 
-- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93926)
+- [`document\schema\xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104150)
 
   Создайте context анализа схем XML для этого документа. NB. Документ может быть изменен в процессе анализа.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93926):**
+  **Форма вызова [`xmlSchemaNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104150):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
@@ -220,13 +220,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_582cd48b867da6e4).
 
-- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93119)
+- [`document\schema\xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103285)
 
   Создайте context анализа схем XML для того buffer memory, который, как ожидается, будет содержать файл схем XML.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93119):**
+  **Форма вызова [`xmlSchemaNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103285):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
@@ -238,13 +238,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ac08c67f344d354b).
 
-- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93011)
+- [`document\schema\xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103227)
 
   Интерфейсы для парсинга.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93011):**
+  **Форма вызова [`xmlSchemaNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103227):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
@@ -256,13 +256,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_842bab1cdfd8ee65).
 
-- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L94052)
+- [`document\schema\xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L104276)
 
   проанализировать ресурс определения схемы и построить внутреннюю structure схемы XML, которую можно использовать для проверки instance.
 
   **Результат:** внутренняя structure схемы XML, построенная из ресурса или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L94052):**
+  **Форма вызова [`xmlSchemaParse`](../../docs/core_catalog/bindings/document.lm2#L104276):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaParse(input_ctxt)
@@ -274,11 +274,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d5b2f33b6dda9c70).
 
-- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93458)
+- [`document\schema\xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103626)
 
   Установите callback, используемые для обработки ошибок для context проверки.
 
-  **Форма вызова [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L93458):**
+  **Форма вызова [`xmlSchemaSetParserErrors`](../../docs/core_catalog/bindings/document.lm2#L103626):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
@@ -290,11 +290,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_57ff95941479e884).
 
-- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93472)
+- [`document\schema\xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103640)
 
   Установите callback структурированной ошибки
 
-  **Форма вызова [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93472):**
+  **Форма вызова [`xmlSchemaSetParserStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103640):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
@@ -306,13 +306,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36350cdd71c80319).
 
-- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94217)
+- [`document\schema\xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104441)
 
   разрешить доступ к context синтаксического анализатора context проверки схемы
 
   **Результат:** context синтаксического анализатора context проверки схемы или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94217):**
+  **Форма вызова [`xmlSchemaValidCtxtGetParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104441):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
@@ -324,11 +324,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f5e012e8fa0c6a46).
 
-- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94270)
+- [`document\schema\xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104494)
 
   Освободите ресурсы, связанные с context синтаксического анализатора схемы.
 
-  **Форма вызова [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L94270):**
+  **Форма вызова [`xmlSchematronFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104494):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
@@ -340,13 +340,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_45b81e7f32ba115a).
 
-- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93938)
+- [`document\schema\xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104162)
 
   Создайте context анализа XML Schematrons для этого документа. NB. Документ может быть изменен в процессе анализа.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93938):**
+  **Форма вызова [`xmlSchematronNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104162):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
@@ -358,13 +358,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a529afd5db21dcb3).
 
-- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93132)
+- [`document\schema\xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103298)
 
   Создайте context анализа XML Schematrons для того buffer memory, который, как ожидается, будет содержать файл XML Schematrons.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93132):**
+  **Форма вызова [`xmlSchematronNewMemParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103298):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
@@ -376,13 +376,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_caba5ddd743b6554).
 
-- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93022)
+- [`document\schema\xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103238)
 
   Интерфейсы для парсинга.
 
   **Результат:** context parser или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L93022):**
+  **Форма вызова [`xmlSchematronNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L103238):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
@@ -394,13 +394,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bdcd0b0e36cea262).
 
-- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L94261)
+- [`document\schema\xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L104485)
 
   ** XMLPUBFUN void xmlSchematronSetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc ошибка, xmlSchematronValidityWarningFunc предупреждение, void *ctx); XMLPUBFUN int xmlSchematronGetParserErrors(xmlSchematronParserCtxt *ctxt, xmlSchematronValidityErrorFunc * ошибка, xmlSchematronValidityWarningFunc * предупреждение, void **ctx); XMLPUBFUN int xmlSchematronIsValid (xmlSchematronValidCtxt *ctxt); ***
 
   **Результат:** внутренняя structure схемы XML, построенная из ресурса, или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L94261):**
+  **Форма вызова [`xmlSchematronParse`](../../docs/core_catalog/bindings/document.lm2#L104485):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronParse(input_ctxt)
@@ -424,11 +424,11 @@
 | `facet`, `value`, `val`, `type`, `options`, `valType`, `ws`, `typeDecl` | Проверяемое значение и schema-тип/ограничение. WS задаёт обработку пробелов, а actualLen/expectedLen относятся к проверке длины. |
 | `elem`, `instance`, `filename`, `length`, `input`, `data`, `len`, `enc` | Экземпляр XML или его потоковое представление, проверяемое по схеме. Длина ограничивает предоставленный текст, SAX/user_data обслуживают потоковую проверку. |
 
-- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93991)
+- [`document\schema\xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104215)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
-  **Форма вызова [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93991):**
+  **Форма вызова [`xmlRelaxNGFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104215):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
@@ -440,13 +440,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_99a2cb5b5c539810).
 
-- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93347)
+- [`document\schema\xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103467)
 
   Получите информацию об ошибках и предупреждениях callback
 
   **Результат:** -1 в случае ошибки и 0 в противном случае.
 
-  **Форма вызова [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93347):**
+  **Форма вызова [`xmlRelaxNGGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103467):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -458,13 +458,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7207404a2bf91253).
 
-- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93950)
+- [`document\schema\xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104174)
 
   Создайте context проверки XML RelaxNGs на основе заданной схемы.
 
   **Результат:** context проверки или NULL в случае ошибки
 
-  **Форма вызова [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93950):**
+  **Форма вызова [`xmlRelaxNGNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104174):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
@@ -476,11 +476,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6b96e8ca3e8a6b4c).
 
-- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93271)
+- [`document\schema\xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103483)
 
   Интерфейсы для проверки
 
-  **Форма вызова [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93271):**
+  **Форма вызова [`xmlRelaxNGSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103483):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -492,11 +492,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_95dcad58cd11cdff).
 
-- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93285)
+- [`document\schema\xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103497)
 
   Установите callback структурированной ошибки
 
-  **Форма вызова [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93285):**
+  **Форма вызова [`xmlRelaxNGSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103497):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -508,11 +508,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12b35e516be1e3bc).
 
-- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L93997)
+- [`document\schema\xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L104221)
 
   Очистить ошибки в context, что позволит восстановиться после ошибок во время проверки потоковой передачи и продолжить ее.
 
-  **Форма вызова [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L93997):**
+  **Форма вызова [`xmlRelaxNGValidCtxtClearErrors`](../../docs/core_catalog/bindings/document.lm2#L104221):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
@@ -524,13 +524,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e3edaf5347e60a1c).
 
-- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93300)
+- [`document\schema\xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103420)
 
   Проверьте дерево документов в memory.
 
   **Результат:** 0, если документ действителен, в противном случае положительный error code и -1 в случае внутренней ошибки или API.
 
-  **Форма вызова [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93300):**
+  **Форма вызова [`xmlRelaxNGValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103420):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
@@ -542,9 +542,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c1598d3ec537bb3).
 
-- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L93314)
+- [`document\schema\xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L103434)
 
-  **Форма вызова [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L93314):**
+  **Форма вызова [`xmlRelaxNGValidateFullElement`](../../docs/core_catalog/bindings/document.lm2#L103434):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
@@ -556,9 +556,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77f8c2fa70793cc7).
 
-- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L93321)
+- [`document\schema\xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L103441)
 
-  **Форма вызова [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L93321):**
+  **Форма вызова [`xmlRelaxNGValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L103441):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
@@ -570,9 +570,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76a54eab0badb0a7).
 
-- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L93255)
+- [`document\schema\xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L103405)
 
-  **Форма вызова [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L93255):**
+  **Форма вызова [`xmlRelaxNGValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L103405):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
@@ -584,11 +584,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d525d6f1aa3a0b53).
 
-- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L93329)
+- [`document\schema\xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L103449)
 
   Интерфейсы для прогрессивной проверки, когда это возможно
 
-  **Форма вызова [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L93329):**
+  **Форма вызова [`xmlRelaxNGValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L103449):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
@@ -600,9 +600,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b528cd322c4a4e45).
 
-- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L93428)
+- [`document\schema\xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L103531)
 
-  **Форма вызова [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L93428):**
+  **Форма вызова [`xmlSchemaCheckFacet`](../../docs/core_catalog/bindings/document.lm2#L103531):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
@@ -614,11 +614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1bded102475c3ca5).
 
-- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L94039)
+- [`document\schema\xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L104263)
 
   Освободите structure фасета схемы.
 
-  **Форма вызова [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L94039):**
+  **Форма вызова [`xmlSchemaFreeFacet`](../../docs/core_catalog/bindings/document.lm2#L104263):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeFacet(input_facet)
@@ -630,11 +630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9349ed60fa48d5d3).
 
-- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94226)
+- [`document\schema\xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104450)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
-  **Форма вызова [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94226):**
+  **Форма вызова [`xmlSchemaFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104450):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
@@ -646,13 +646,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7a144a26eb6b3e99).
 
-- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L94030)
+- [`document\schema\xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L104254)
 
   Извлечь значение фасета
 
   **Результат:** значение как длинный
 
-  **Форма вызова [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L94030):**
+  **Форма вызова [`xmlSchemaGetFacetValueAsULong`](../../docs/core_catalog/bindings/document.lm2#L104254):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
@@ -664,13 +664,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0f6175201f62d378).
 
-- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93796)
+- [`document\schema\xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103917)
 
   Получите информацию об ошибках и предупреждениях callback
 
   **Результат:** -1 в случае ошибки и 0 в противном случае.
 
-  **Форма вызова [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93796):**
+  **Форма вызова [`xmlSchemaGetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103917):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -682,13 +682,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dc4f26d91f52dad5).
 
-- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93552)
+- [`document\schema\xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103655)
 
   Оценивает, можно ли использовать конкретный аспект в сочетании с type.
 
   **Результат:** 1, если фасет можно использовать с данным встроенным type, 0 в противном случае и -1, если type не является встроенным.
 
-  **Форма вызова [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93552):**
+  **Форма вызова [`xmlSchemaIsBuiltInTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103655):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
@@ -700,13 +700,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c06183342f2ea1ea).
 
-- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L94199)
+- [`document\schema\xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L104423)
 
   Проверьте, не была ли обнаружена какая-либо ошибка во время проверки.
 
   **Результат:** 1, если он действителен на данный момент, 0, если были обнаружены ошибки, и -1, если произошла внутренняя ошибка.
 
-  **Форма вызова [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L94199):**
+  **Форма вызова [`xmlSchemaIsValid`](../../docs/core_catalog/bindings/document.lm2#L104423):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaIsValid(input_ctxt)
@@ -718,13 +718,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9df9a38cb4896068).
 
-- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L93901)
+- [`document\schema\xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L104067)
 
   Выделите новую structure Facet.
 
   **Результат:** вновь выделенная structure или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L93901):**
+  **Форма вызова [`xmlSchemaNewFacet`](../../docs/core_catalog/bindings/document.lm2#L104067):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewFacet()
@@ -736,13 +736,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1ba562805f775f93).
 
-- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94009)
+- [`document\schema\xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104233)
 
   Создайте context проверки схем XML на основе заданной схемы.
 
   **Результат:** context проверки или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94009):**
+  **Форма вызова [`xmlSchemaNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104233):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
@@ -754,11 +754,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d995251ffeb6ac2a).
 
-- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93682)
+- [`document\schema\xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103933)
 
   Интерфейсы для проверки
 
-  **Форма вызова [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L93682):**
+  **Форма вызова [`xmlSchemaSetValidErrors`](../../docs/core_catalog/bindings/document.lm2#L103933):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
@@ -770,13 +770,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6b3ec15c0619af36).
 
-- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L93726)
+- [`document\schema\xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L103830)
 
   Устанавливает параметры, которые будут использоваться во время проверки.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки API.
 
-  **Форма вызова [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L93726):**
+  **Форма вызова [`xmlSchemaSetValidOptions`](../../docs/core_catalog/bindings/document.lm2#L103830):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
@@ -788,11 +788,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de835c04075256ec).
 
-- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93712)
+- [`document\schema\xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103963)
 
   Установите callback структурированной ошибки
 
-  **Форма вызова [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93712):**
+  **Форма вызова [`xmlSchemaSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103963):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -804,13 +804,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_af2705333e6995f5).
 
-- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L94206)
+- [`document\schema\xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L104430)
 
   Получите параметры context проверки.
 
   **Результат:** комбинацию опций или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L94206):**
+  **Форма вызова [`xmlSchemaValidCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L104430):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
@@ -822,13 +822,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c52ac8aae74b80c).
 
-- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93741)
+- [`document\schema\xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103862)
 
   Проверьте дерево документов в memory.
 
   **Результат:** 0, если схема документа действительна, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93741):**
+  **Форма вызова [`xmlSchemaValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103862):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
@@ -840,13 +840,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_28b159207855ac3e).
 
-- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L93592)
+- [`document\schema\xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L103721)
 
   Проверка значения по условию фасета
 
   **Результат:** 0, если элемент является допустимой схемой, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L93592):**
+  **Форма вызова [`xmlSchemaValidateFacet`](../../docs/core_catalog/bindings/document.lm2#L103721):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
@@ -858,13 +858,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3860ec41826034c9).
 
-- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93412)
+- [`document\schema\xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103578)
 
   Проверьте значение по условию фасета. При этом учитывается нормализация значений в соответствии с указанными type пробелов. Обратите внимание, что `value` должно быть *нормализованным* значением, если фасет имеет type "pattern".
 
   **Результат:** 0, если элемент является допустимой схемой, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93412):**
+  **Форма вызова [`xmlSchemaValidateFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103578):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
@@ -876,9 +876,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d717e92a1f8cc85).
 
-- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L93654)
+- [`document\schema\xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L103816)
 
-  **Форма вызова [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L93654):**
+  **Форма вызова [`xmlSchemaValidateFile`](../../docs/core_catalog/bindings/document.lm2#L103816):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
@@ -890,13 +890,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4355913e7b61446).
 
-- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L93573)
+- [`document\schema\xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L103742)
 
   Проверьте значение по фасету "length", "minLength"  и "maxLength"; устанавливает `length` в вычисленную длину `value`.
 
   **Результат:** 0, если значение допустимо, в противном случае положительный error code и -1 в случае внутренней ошибки или API.
 
-  **Форма вызова [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L93573):**
+  **Форма вызова [`xmlSchemaValidateLengthFacet`](../../docs/core_catalog/bindings/document.lm2#L103742):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
@@ -908,13 +908,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ced6a2a9ab31e0d2).
 
-- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93388)
+- [`document\schema\xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103554)
 
   Проверьте значение по фасету "length", "minLength"  и "maxLength"; устанавливает `length` в вычисленную длину `value`.
 
   **Результат:** 0, если значение допустимо, в противном случае положительный error code и -1 в случае внутренней ошибки или API.
 
-  **Форма вызова [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93388):**
+  **Форма вызова [`xmlSchemaValidateLengthFacetWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103554):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
@@ -926,13 +926,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12c65157a23a485c).
 
-- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93365)
+- [`document\schema\xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103515)
 
   Проверяет значение простого type списка по фасету.
 
   **Результат:** 0, если значение допустимо, в противном случае положительный номер error code и -1 в случае внутренней ошибки.
 
-  **Форма вызова [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L93365):**
+  **Форма вызова [`xmlSchemaValidateListSimpleTypeFacet`](../../docs/core_catalog/bindings/document.lm2#L103515):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
@@ -944,13 +944,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bf7d71cc925f12ab).
 
-- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L93756)
+- [`document\schema\xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L103877)
 
   Подтвердите ветку дерева, начиная с заданного `elem`.
 
   **Результат:** 0, если элемент и его поддерево действительны, в противном случае положительный error code и -1 в случае внутренней ошибки или API.
 
-  **Форма вызова [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L93756):**
+  **Форма вызова [`xmlSchemaValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L103877):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
@@ -962,13 +962,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e6f559d01b14ac5).
 
-- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93537)
+- [`document\schema\xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L103672)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93537):**
+  **Форма вызова [`xmlSchemaValidatePredefinedType`](../../docs/core_catalog/bindings/document.lm2#L103672):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
@@ -980,11 +980,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7311ec70747b5ae2).
 
-- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L93666)
+- [`document\schema\xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L103802)
 
   Обходной путь для предоставления информации об ошибках файлов, если это не предусмотрено текущими API.
 
-  **Форма вызова [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L93666):**
+  **Форма вызова [`xmlSchemaValidateSetFilename`](../../docs/core_catalog/bindings/document.lm2#L103802):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
@@ -996,11 +996,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dc53c147eaa46319).
 
-- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L93698)
+- [`document\schema\xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L103949)
 
   Позволяет установить function локатора для context проверки, которая будет использоваться для предоставления информации о файле и строке, поскольку они не предоставляются как часть потока проверки SAX. Установка `f` в NULL отключает локатор.
 
-  **Форма вызова [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L93698):**
+  **Форма вызова [`xmlSchemaValidateSetLocator`](../../docs/core_catalog/bindings/document.lm2#L103949):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
@@ -1012,13 +1012,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9bba5825f91c8ade).
 
-- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L93778)
+- [`document\schema\xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L103899)
 
   Проверьте входные данные на основе потока событий SAX от анализатора и перенаправьте события в обработчик `sax` с предоставленным `user_data`. Обработчик, предоставленный пользователем `sax`, должен быть SAX2.
 
   **Результат:** 0, если схема документа действительна, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L93778):**
+  **Форма вызова [`xmlSchemaValidateStream`](../../docs/core_catalog/bindings/document.lm2#L103899):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
@@ -1030,11 +1030,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db71200f2c0e200e).
 
-- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94280)
+- [`document\schema\xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104504)
 
   Освободите ресурсы, связанные с context проверки схемы.
 
-  **Форма вызова [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L94280):**
+  **Форма вызова [`xmlSchematronFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104504):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
@@ -1046,13 +1046,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de287772d7e0b4df).
 
-- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93858)
+- [`document\schema\xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104008)
 
   *** XMLPUBFUN void xmlSchematronSetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc ошибка, xmlSchematronValidityWarningFunc предупреждение, void *ctx); XMLPUBFUN int xmlSchematronGetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc *err, xmlSchematronValidityWarningFunc *предупреждать, void **ctx); варианты XMLPUBFUN int xmlSchematronSetValidOptions(xmlSchematronValidCtxt *ctxt, int); XMLPUBFUN int xmlSchematronValidCtxtGetOptions(xmlSchematronValidCtxt *ctxt); XMLPUBFUN int xmlSchematronValidateOneElement (xmlSchematronValidCtxt *ctxt, xmlNode *elem); *****
 
   **Результат:** context проверки или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L93858):**
+  **Форма вызова [`xmlSchematronNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L104008):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
@@ -1064,11 +1064,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5fc4cc2800fbb63c).
 
-- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93827)
+- [`document\schema\xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103991)
 
   Интерфейсы для проверки
 
-  **Форма вызова [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L93827):**
+  **Форма вызова [`xmlSchematronSetValidStructuredErrors`](../../docs/core_catalog/bindings/document.lm2#L103991):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
@@ -1080,13 +1080,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_01ec6a7ac55c6010).
 
-- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93841)
+- [`document\schema\xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103977)
 
   Проверка instance дерева на соответствие схематрону
 
   **Результат:** 0 в случае успеха, -1 в случае внутренней ошибки и счетчик ошибок в противном случае.
 
-  **Форма вызова [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L93841):**
+  **Форма вызова [`xmlSchematronValidateDoc`](../../docs/core_catalog/bindings/document.lm2#L103977):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
@@ -1108,11 +1108,11 @@
 | `node`, `cur` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `val`, `type`, `value`, `x`, `y`, `name`, `ns`, `retValue` | Schema-значения и их правила пробелов либо имя типа с namespace. RetValue получает результат сравнения/преобразования. |
 
-- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93868)
+- [`document\schema\xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104034)
 
   Очистите библиотеку type схем по умолчанию, связанную с RelaxNG.
 
-  **Форма вызова [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93868):**
+  **Форма вызова [`xmlRelaxNGCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104034):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGCleanupTypes()
@@ -1124,13 +1124,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e750a8b94b8658b0).
 
-- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93884)
+- [`document\schema\xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104050)
 
   Инициализируйте библиотеки type по умолчанию.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
-  **Форма вызова [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93884):**
+  **Форма вызова [`xmlRelaxNGInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104050):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGInitTypes()
@@ -1142,11 +1142,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c266593ee88a69c7).
 
-- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93874)
+- [`document\schema\xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104040)
 
   Очистите библиотеку type схем XML по умолчанию.
 
-  **Форма вызова [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L93874):**
+  **Форма вызова [`xmlSchemaCleanupTypes`](../../docs/core_catalog/bindings/document.lm2#L104040):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCleanupTypes()
@@ -1158,13 +1158,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a203e8a1fb13b25).
 
-- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L93073)
+- [`document\schema\xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L104118)
 
   Удаляет и нормализует пробелы в string
 
   **Результат:** новую string или NULL, если никаких изменений не требуется.
 
-  **Форма вызова [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L93073):**
+  **Форма вызова [`xmlSchemaCollapseString`](../../docs/core_catalog/bindings/document.lm2#L104118):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCollapseString(input_value)
@@ -1176,13 +1176,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_94172934eebdea9a).
 
-- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L94187)
+- [`document\schema\xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L104411)
 
   Сравните значения 2
 
   **Результат:** -1, если x < y, 0, если x == y, 1, если x > y, 2, если x <> y, и -2 в случае ошибки.
 
-  **Форма вызова [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L94187):**
+  **Форма вызова [`xmlSchemaCompareValues`](../../docs/core_catalog/bindings/document.lm2#L104411):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCompareValues(input_x input_y)
@@ -1194,13 +1194,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5e219db7e407ef5e).
 
-- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93640)
+- [`document\schema\xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103790)
 
   Сравните значения 2
 
   **Результат:** -1, если x < y, 0, если x == y, 1, если x > y, 2, если x <> y, и -2 в случае ошибки.
 
-  **Форма вызова [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93640):**
+  **Форма вызова [`xmlSchemaCompareValuesWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103790):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
@@ -1212,13 +1212,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d673e545b104bd0e).
 
-- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L94132)
+- [`document\schema\xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L104356)
 
   Копирует предварительно вычисленное значение. Это дублирует любую string внутри.
 
   **Результат:** копия или NULL, если копия для datatype не реализована.
 
-  **Форма вызова [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L94132):**
+  **Форма вызова [`xmlSchemaCopyValue`](../../docs/core_catalog/bindings/document.lm2#L104356):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaCopyValue(input_val)
@@ -1230,11 +1230,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1c53c7b44a373b1).
 
-- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L94096)
+- [`document\schema\xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L104320)
 
   Освободите structure type схемы.
 
-  **Форма вызова [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L94096):**
+  **Форма вызова [`xmlSchemaFreeType`](../../docs/core_catalog/bindings/document.lm2#L104320):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeType(input_type)
@@ -1246,11 +1246,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_43b21c758f6fd9c6).
 
-- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L94174)
+- [`document\schema\xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L104387)
 
   Очистите библиотеку type схем XML по умолчанию.
 
-  **Форма вызова [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L94174):**
+  **Форма вызова [`xmlSchemaFreeValue`](../../docs/core_catalog/bindings/document.lm2#L104387):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeValue(input_val)
@@ -1262,13 +1262,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa0dca43c14f4556).
 
-- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L94087)
+- [`document\schema\xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L104311)
 
   function поиска
 
   **Результат:** type элемента `type`, определенный встроенной иерархией datatype XML Часть схемы 2: datatype, или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L94087):**
+  **Форма вызова [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../../docs/core_catalog/bindings/document.lm2#L104311):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
@@ -1280,13 +1280,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_27bb69b2e78c545f).
 
-- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L93092)
+- [`document\schema\xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L104716)
 
   Предоставляет структуру type для встроенного type по его идентификатору type.
 
   **Результат:** type, если он найден, в противном случае NULL.
 
-  **Форма вызова [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L93092):**
+  **Форма вызова [`xmlSchemaGetBuiltInType`](../../docs/core_catalog/bindings/document.lm2#L104716):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
@@ -1298,13 +1298,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_89e01b4a04e47617).
 
-- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L93622)
+- [`document\schema\xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L103756)
 
   Получите каноническое лексическое представление значения. Вызывающий должен передать FREE возвращенный retValue.
 
   **Результат:** 0, если значение можно построить, 1, если type значения еще не поддерживается, и -1 в случае ошибок API.
 
-  **Форма вызова [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L93622):**
+  **Форма вызова [`xmlSchemaGetCanonValue`](../../docs/core_catalog/bindings/document.lm2#L103756):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
@@ -1316,13 +1316,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_802cdda1c3bd3edf).
 
-- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93608)
+- [`document\schema\xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103772)
 
   Получите каноническое представление значения. Вызывающая сторона должна освободить возвращенный `retValue`.
 
   **Результат:** 0, если значение можно построить, 1, если type значения еще не поддерживается, и -1 в случае ошибок API.
 
-  **Форма вызова [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L93608):**
+  **Форма вызова [`xmlSchemaGetCanonValueWhtsp`](../../docs/core_catalog/bindings/document.lm2#L103772):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
@@ -1334,13 +1334,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff272741ab669c63).
 
-- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93036)
+- [`document\schema\xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L104081)
 
   Найдите type в библиотеке type схем XML по умолчанию.
 
   **Результат:** type, если найден, NULL в противном случае
 
-  **Форма вызова [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L93036):**
+  **Форма вызова [`xmlSchemaGetPredefinedType`](../../docs/core_catalog/bindings/document.lm2#L104081):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
@@ -1352,13 +1352,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1cde81a926e1f17c).
 
-- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L94154)
+- [`document\schema\xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L104398)
 
   Аксессор для type значения
 
   **Результат:** xmlSchemaValType значения
 
-  **Форма вызова [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L94154):**
+  **Форма вызова [`xmlSchemaGetValType`](../../docs/core_catalog/bindings/document.lm2#L104398):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaGetValType(input_val)
@@ -1370,13 +1370,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0dc64a40ccf0a28b).
 
-- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93891)
+- [`document\schema\xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104057)
 
   Инициализируйте библиотеку type схем XML по умолчанию.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L93891):**
+  **Форма вызова [`xmlSchemaInitTypes`](../../docs/core_catalog/bindings/document.lm2#L104057):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaInitTypes()
@@ -1388,13 +1388,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_437635a7a039b9d4).
 
-- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L93049)
+- [`document\schema\xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L104094)
 
   Выделите новое значение NOTATION. Указанные значения потребляются и освобождаются вместе со структурой.
 
   **Результат:** pointer на новое значение или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L93049):**
+  **Форма вызова [`xmlSchemaNewNOTATIONValue`](../../docs/core_catalog/bindings/document.lm2#L104094):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
@@ -1406,13 +1406,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_309a8e8807960219).
 
-- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L93062)
+- [`document\schema\xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L104107)
 
   Выделите новое значение QName. Указанные значения потребляются и освобождаются вместе со структурой.
 
   **Результат:** pointer на новое значение или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L93062):**
+  **Форма вызова [`xmlSchemaNewQNameValue`](../../docs/core_catalog/bindings/document.lm2#L104107):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
@@ -1424,13 +1424,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4da6715fa6b2620e).
 
-- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L93148)
+- [`document\schema\xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L104024)
 
   Выделите новое значение простого type. type может быть XML_SCHEMAS_STRING. предупреждение: это предназначено для расширения для других строковых type. Нам это нужно и для anySimpleType. Данное значение потребляется и освобождается вместе со структурой.
 
   **Результат:** pointer на новое значение или NULL в случае ошибки
 
-  **Форма вызова [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L93148):**
+  **Форма вызова [`xmlSchemaNewStringValue`](../../docs/core_catalog/bindings/document.lm2#L104024):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
@@ -1442,13 +1442,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3b46f3027f6f5d6b).
 
-- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L93509)
+- [`document\schema\xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L103691)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L93509):**
+  **Форма вызова [`xmlSchemaValPredefTypeNode`](../../docs/core_catalog/bindings/document.lm2#L103691):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
@@ -1460,13 +1460,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d96f6490962e840d).
 
-- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L93520)
+- [`document\schema\xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L103702)
 
   Убедитесь, что значение соответствует лексическому пространству предопределенного type. если true, значение вычисляется и возвращается в формате `val`. Этот метод применяет любую нормализацию к значению.
 
   **Результат:** 0, если это подтверждается, в противном случае положительный error code и -1 в случае внутренней ошибки или ошибки API.
 
-  **Форма вызова [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L93520):**
+  **Форма вызова [`xmlSchemaValPredefTypeNodeNoNorm`](../../docs/core_catalog/bindings/document.lm2#L103702):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
@@ -1478,13 +1478,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a36051951b074956).
 
-- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L94121)
+- [`document\schema\xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L104345)
 
   Добавляет следующий одноуровневый элемент к списку вычисленных значений.
 
   **Результат:** 0 в случае успеха и -1 в случае ошибок API.
 
-  **Форма вызова [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L94121):**
+  **Форма вызова [`xmlSchemaValueAppend`](../../docs/core_catalog/bindings/document.lm2#L104345):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
@@ -1496,13 +1496,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6ec01718d2d8d342).
 
-- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L94165)
+- [`document\schema\xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L104367)
 
   Аксессор для boolean значения вычисленного значения.
 
   **Результат:** 1, если истинно, и 0, если ложно или в случае ошибки. Хм.
 
-  **Форма вызова [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L94165):**
+  **Форма вызова [`xmlSchemaValueGetAsBoolean`](../../docs/core_catalog/bindings/document.lm2#L104367):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
@@ -1514,13 +1514,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7db9c68f3ed1dd20).
 
-- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L94143)
+- [`document\schema\xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L104378)
 
   Аксессор для строкового значения вычисленного значения.
 
   **Результат:** строковое значение или NULL, если его не было, или при ошибках API.
 
-  **Форма вызова [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L94143):**
+  **Форма вызова [`xmlSchemaValueGetAsString`](../../docs/core_catalog/bindings/document.lm2#L104378):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetAsString(input_val)
@@ -1532,13 +1532,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_000b46813ed28197).
 
-- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L94108)
+- [`document\schema\xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L104332)
 
   Аксессор для следующего одноуровневого элемента списка вычисляемых значений.
 
   **Результат:** следующее значение или NULL, если его не было, или по API ошибки.
 
-  **Форма вызова [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L94108):**
+  **Форма вызова [`xmlSchemaValueGetNext`](../../docs/core_catalog/bindings/document.lm2#L104332):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaValueGetNext(input_cur)
@@ -1550,13 +1550,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9c7d1e63cbd146f).
 
-- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L93080)
+- [`document\schema\xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L104125)
 
   Заменяет 0xd, 0x9 и 0xa пробелом.
 
   **Результат:** новую string или NULL, если никаких изменений не требуется.
 
-  **Форма вызова [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L93080):**
+  **Форма вызова [`xmlSchemaWhiteSpaceReplace`](../../docs/core_catalog/bindings/document.lm2#L104125):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
@@ -1579,11 +1579,11 @@
 | `sax`, `user_data` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 | `output`, `loader`, `sax`, `user_data`, `plug`, `data`, `wildcard` | Поток диагностического вывода, загрузчик внешних ресурсов или SAX plug с пользовательским состоянием; wildcard — объект ограничения имён схемы. |
 
-- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L93160)
+- [`document\schema\xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L103310)
 
   Выгрузить structure RelaxNG обратно.
 
-  **Форма вызова [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L93160):**
+  **Форма вызова [`xmlRelaxNGDump`](../../docs/core_catalog/bindings/document.lm2#L103310):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGDump(input_output input_schema)
@@ -1595,11 +1595,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_985e1eebc65abd8e).
 
-- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L93167)
+- [`document\schema\xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L103317)
 
   Дамп преобразованного дерева RelaxNG.
 
-  **Форма вызова [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L93167):**
+  **Форма вызова [`xmlRelaxNGDumpTree`](../../docs/core_catalog/bindings/document.lm2#L103317):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
@@ -1611,11 +1611,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0103a760fd24d36a).
 
-- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L93959)
+- [`document\schema\xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L104183)
 
   Освободите structure RelaxNG.
 
-  **Форма вызова [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L93959):**
+  **Форма вызова [`xmlRelaxNGFree`](../../docs/core_catalog/bindings/document.lm2#L104183):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGFree(input_schema)
@@ -1627,11 +1627,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c54e1fb7dade3ff3).
 
-- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93209)
+- [`document\schema\xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103377)
 
   Установите callback, используемую для загрузки внешних ресурсов.
 
-  **Форма вызова [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93209):**
+  **Форма вызова [`xmlRelaxNGSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103377):**
 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
@@ -1643,11 +1643,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_141937968467cf93).
 
-- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L93179)
+- [`document\schema\xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L103329)
 
   Дамп structure схемы.
 
-  **Форма вызова [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L93179):**
+  **Форма вызова [`xmlSchemaDump`](../../docs/core_catalog/bindings/document.lm2#L103329):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaDump(input_output input_schema)
@@ -1659,11 +1659,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12d9b63627f4c62a).
 
-- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L94018)
+- [`document\schema\xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L104242)
 
   Освободите structure схемы.
 
-  **Форма вызова [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L94018):**
+  **Форма вызова [`xmlSchemaFree`](../../docs/core_catalog/bindings/document.lm2#L104242):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFree(input_schema)
@@ -1675,11 +1675,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3d03f0a384df2353).
 
-- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L94236)
+- [`document\schema\xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L104460)
 
   Освобождает structure подстановочных знаков.
 
-  **Форма вызова [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L94236):**
+  **Форма вызова [`xmlSchemaFreeWildcard`](../../docs/core_catalog/bindings/document.lm2#L104460):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
@@ -1691,13 +1691,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa1d585976e79765).
 
-- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L93813)
+- [`document\schema\xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L103847)
 
   Подключите уровень проверки на основе SAX к потоку событий синтаксического анализа SAX. Исходные данные `saxptr` и `dataptr` заменяются новыми pointer, но вызовы исходных данных сохранятся.
 
   **Результат:** pointer на structure данных, необходимую для отключения уровня проверки, или NULL в случае ошибок.
 
-  **Форма вызова [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L93813):**
+  **Форма вызова [`xmlSchemaSAXPlug`](../../docs/core_catalog/bindings/document.lm2#L103847):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
@@ -1709,13 +1709,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_faf3c475d9daec57).
 
-- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L94074)
+- [`document\schema\xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L104298)
 
   Отключите уровень проверки на основе SAX в потоке событий синтаксического анализа SAX. Исходные pointer, использованные при вызове, восстанавливаются.
 
   **Результат:** 0 в случае успеха и -1 в случае неудачи.
 
-  **Форма вызова [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L94074):**
+  **Форма вызова [`xmlSchemaSAXUnplug`](../../docs/core_catalog/bindings/document.lm2#L104298):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
@@ -1727,11 +1727,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f8220b82ed3aae4).
 
-- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93442)
+- [`document\schema\xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103610)
 
   Зарегистрируйте callback, которая будет вызываться для загрузки документов или внешних объектов.
 
-  **Форма вызова [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L93442):**
+  **Форма вызова [`xmlSchemaSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L103610):**
 
   ```lm2
   document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
@@ -1743,11 +1743,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52d231474efe2021).
 
-- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L94246)
+- [`document\schema\xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L104470)
 
   Освободите structure Schematron.
 
-  **Форма вызова [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L94246):**
+  **Форма вызова [`xmlSchematronFree`](../../docs/core_catalog/bindings/document.lm2#L104470):**
 
   ```lm2
   document\schema\libxml2\xmlSchematronFree(input_schema)

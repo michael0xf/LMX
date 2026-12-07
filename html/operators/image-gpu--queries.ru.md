@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2277) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L56595) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2707) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-queries"></a>
 ## Запросы состояния и результатов
@@ -30,9 +30,9 @@ Query хранит результат измерения GPU, например �
 | `id` | Query, результат которого разрешает или подавляет последующие команды рисования. |
 | `mode` | Режим ожидания результата и его интерпретации. End завершает условный участок без аргументов. |
 
-- [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806)
+- [`image\gpu\glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L32479)
 
-  **Форма вызова [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L28806):**
+  **Форма вызова [`glBeginConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L32479):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRender(input_id input_mode)
@@ -44,9 +44,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a352f64d285bbe22).
 
-- [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812)
+- [`image\gpu\glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L32485)
 
-  **Форма вызова [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L28812):**
+  **Форма вызова [`glBeginConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L32485):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRenderNV(input_id input_mode)
@@ -58,9 +58,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_584a734106b0236a).
 
-- [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693)
+- [`image\gpu\glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8652)
 
-  **Форма вызова [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L6693):**
+  **Форма вызова [`glBeginConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L8652):**
 
   ```lm2
   image\gpu\sdl\glBeginConditionalRenderNVX(input_id)
@@ -72,9 +72,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_de699f34eff81c9e).
 
-- [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163)
+- [`image\gpu\glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L48609)
 
-  **Форма вызова [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L44163):**
+  **Форма вызова [`glEndConditionalRender`](../../docs/core_catalog/bindings/image.lm2#L48609):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRender()
@@ -86,9 +86,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1477ea1b673c83ca).
 
-- [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168)
+- [`image\gpu\glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L48614)
 
-  **Форма вызова [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L44168):**
+  **Форма вызова [`glEndConditionalRenderNV`](../../docs/core_catalog/bindings/image.lm2#L48614):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNV()
@@ -100,9 +100,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1425cebcc27d767).
 
-- [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173)
+- [`image\gpu\glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L48619)
 
-  **Форма вызова [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L44173):**
+  **Форма вызова [`glEndConditionalRenderNVX`](../../docs/core_catalog/bindings/image.lm2#L48619):**
 
   ```lm2
   image\gpu\sdl\glEndConditionalRenderNVX()
@@ -123,9 +123,9 @@ Query хранит результат измерения GPU, например �
 | --- | --- |
 | `id`, `target` | Query и вид записываемой временной метки. BeginFrame/EndFrame расширения отмечают кадр без аргументов. |
 
-- [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228)
+- [`image\gpu\glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L48674)
 
-  **Форма вызова [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L44228):**
+  **Форма вызова [`glFrameTerminatorGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L48674):**
 
   ```lm2
   image\gpu\sdl\glFrameTerminatorGREMEDY()
@@ -137,9 +137,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12bcdae4a7f90c5d).
 
-- [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823)
+- [`image\gpu\glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L32496)
 
-  **Форма вызова [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L28823):**
+  **Форма вызова [`glQueryCounter`](../../docs/core_catalog/bindings/image.lm2#L32496):**
 
   ```lm2
   image\gpu\sdl\glQueryCounter(input_id input_target)
@@ -151,9 +151,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_09f62fe48ed27379).
 
-- [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834)
+- [`image\gpu\glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L32507)
 
-  **Форма вызова [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L28834):**
+  **Форма вызова [`glQueryCounterEXT`](../../docs/core_catalog/bindings/image.lm2#L32507):**
 
   ```lm2
   image\gpu\sdl\glQueryCounterEXT(input_id input_target)
@@ -179,9 +179,9 @@ Query хранит результат измерения GPU, например �
 | `counterString`, `groupString`, `queryName`, `queryNameLength`, `length`, `nextQueryId` | Названия счётчика/группы/query и ёмкость/длина строки; nextQueryId возвращает следующий query при перечислении. |
 | `pname`, `marker`, `marker_p` | Свойство счётчика или маркер события, записываемый в поток измерений. |
 
-- [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009)
+- [`image\gpu\glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8975)
 
-  **Форма вызова [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7009):**
+  **Форма вызова [`glBeginPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8975):**
 
   ```lm2
   image\gpu\sdl\glBeginPerfMonitorAMD(input_monitor)
@@ -193,9 +193,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_958f3447fbe8f0fc).
 
-- [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241)
+- [`image\gpu\glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9209)
 
-  **Форма вызова [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7241):**
+  **Форма вызова [`glBeginPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9209):**
 
   ```lm2
   image\gpu\sdl\glBeginPerfQueryINTEL(input_queryHandle)
@@ -207,9 +207,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a4d1b1571e25271c).
 
-- [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074)
+- [`image\gpu\glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L44474)
 
-  **Форма вызова [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L41074):**
+  **Форма вызова [`glCreatePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L44474):**
 
   ```lm2
   image\gpu\sdl\glCreatePerfQueryINTEL(input_queryId input_queryHandle)
@@ -221,9 +221,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3a90baf0ea30f21).
 
-- [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860)
+- [`image\gpu\glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30853)
 
-  **Форма вызова [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27860):**
+  **Форма вызова [`glDeletePerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30853):**
 
   ```lm2
   image\gpu\sdl\glDeletePerfMonitorsAMD(input_n input_monitors)
@@ -235,9 +235,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff0d63e3433312ba).
 
-- [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246)
+- [`image\gpu\glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9214)
 
-  **Форма вызова [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7246):**
+  **Форма вызова [`glDeletePerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9214):**
 
   ```lm2
   image\gpu\sdl\glDeletePerfQueryINTEL(input_queryHandle)
@@ -249,9 +249,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30fe5e0352fcdce6).
 
-- [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014)
+- [`image\gpu\glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8980)
 
-  **Форма вызова [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L7014):**
+  **Форма вызова [`glEndPerfMonitorAMD`](../../docs/core_catalog/bindings/image.lm2#L8980):**
 
   ```lm2
   image\gpu\sdl\glEndPerfMonitorAMD(input_monitor)
@@ -263,9 +263,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95c7859952e91c3b).
 
-- [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251)
+- [`image\gpu\glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9219)
 
-  **Форма вызова [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L7251):**
+  **Форма вызова [`glEndPerfQueryINTEL`](../../docs/core_catalog/bindings/image.lm2#L9219):**
 
   ```lm2
   image\gpu\sdl\glEndPerfQueryINTEL(input_queryHandle)
@@ -277,9 +277,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7a97a15fe50c956).
 
-- [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866)
+- [`image\gpu\glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30859)
 
-  **Форма вызова [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L27866):**
+  **Форма вызова [`glGenPerfMonitorsAMD`](../../docs/core_catalog/bindings/image.lm2#L30859):**
 
   ```lm2
   image\gpu\sdl\glGenPerfMonitorsAMD(input_n input_monitors)
@@ -291,9 +291,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0c15ff4a8da7b3b).
 
-- [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492)
+- [`image\gpu\glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L48949)
 
-  **Форма вызова [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44492):**
+  **Форма вызова [`glGetFirstPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L48949):**
 
   ```lm2
   image\gpu\sdl\glGetFirstPerfQueryIdINTEL(input_queryId)
@@ -305,9 +305,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_935e63e3cc349c40).
 
-- [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117)
+- [`image\gpu\glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48563)
 
-  **Форма вызова [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44117):**
+  **Форма вызова [`glGetInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48563):**
 
   ```lm2
   image\gpu\sdl\glGetInstrumentsSGIX()
@@ -319,9 +319,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aefae7333b8ebd90).
 
-- [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063)
+- [`image\gpu\glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44463)
 
-  **Форма вызова [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L41063):**
+  **Форма вызова [`glGetNextPerfQueryIdINTEL`](../../docs/core_catalog/bindings/image.lm2#L44463):**
 
   ```lm2
   image\gpu\sdl\glGetNextPerfQueryIdINTEL(input_queryId input_nextQueryId)
@@ -333,9 +333,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef73f6a6693ea3bb).
 
-- [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836)
+- [`image\gpu\glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L34617)
 
-  **Форма вызова [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L30836):**
+  **Форма вызова [`glGetPerfMonitorCounterDataAMD`](../../docs/core_catalog/bindings/image.lm2#L34617):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterDataAMD(input_monitor input_pname input_dataSize input_data input_bytesWritten)
@@ -347,9 +347,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32a96cbc8481d654).
 
-- [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687)
+- [`image\gpu\glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L42942)
 
-  **Форма вызова [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L38687):**
+  **Форма вызова [`glGetPerfMonitorCounterInfoAMD`](../../docs/core_catalog/bindings/image.lm2#L42942):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterInfoAMD(input_group input_counter input_pname input_data)
@@ -361,9 +361,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f9f968f3d1ffca3).
 
-- [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447)
+- [`image\gpu\glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L43684)
 
-  **Форма вызова [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L39447):**
+  **Форма вызова [`glGetPerfMonitorCounterStringAMD`](../../docs/core_catalog/bindings/image.lm2#L43684):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCounterStringAMD(input_group input_counter input_bufSize input_length input_counterString)
@@ -375,9 +375,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bed1275f51ad0b59).
 
-- [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039)
+- [`image\gpu\glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L44439)
 
-  **Форма вызова [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L41039):**
+  **Форма вызова [`glGetPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L44439):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorCountersAMD(input_group input_numCounters input_maxActiveCounters input_counterSize input_counters)
@@ -389,9 +389,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f90c6da301f84e7).
 
-- [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898)
+- [`image\gpu\glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41522)
 
-  **Форма вызова [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L37898):**
+  **Форма вызова [`glGetPerfMonitorGroupStringAMD`](../../docs/core_catalog/bindings/image.lm2#L41522):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorGroupStringAMD(input_group input_bufSize input_length input_groupString)
@@ -403,9 +403,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_986d8047a39f9d40).
 
-- [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613)
+- [`image\gpu\glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L45841)
 
-  **Форма вызова [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L41613):**
+  **Форма вызова [`glGetPerfMonitorGroupsAMD`](../../docs/core_catalog/bindings/image.lm2#L45841):**
 
   ```lm2
   image\gpu\sdl\glGetPerfMonitorGroupsAMD(input_numGroups input_groupsSize input_groups)
@@ -417,9 +417,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c392084e0f059912).
 
-- [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429)
+- [`image\gpu\glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L43822)
 
-  **Форма вызова [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L39429):**
+  **Форма вызова [`glGetPerfQueryDataINTEL`](../../docs/core_catalog/bindings/image.lm2#L43822):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryDataINTEL(input_queryHandle input_flags input_dataSize input_data input_bytesWritten)
@@ -431,9 +431,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cb090e359336bd1).
 
-- [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587)
+- [`image\gpu\glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L45815)
 
-  **Форма вызова [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L41587):**
+  **Форма вызова [`glGetPerfQueryIdByNameINTEL`](../../docs/core_catalog/bindings/image.lm2#L45815):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryIdByNameINTEL(input_queryName input_queryId)
@@ -445,9 +445,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c44d64e9b80c53d).
 
-- [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013)
+- [`image\gpu\glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44296)
 
-  **Форма вызова [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L40013):**
+  **Форма вызова [`glGetPerfQueryInfoINTEL`](../../docs/core_catalog/bindings/image.lm2#L44296):**
 
   ```lm2
   image\gpu\sdl\glGetPerfQueryInfoINTEL(input_queryId input_queryNameLength input_queryName input_dataSize input_noCounters input_noInstances input_capsMask)
@@ -459,9 +459,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7b8480f8ea87fd22).
 
-- [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648)
+- [`image\gpu\glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L30641)
 
-  **Форма вызова [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L27648):**
+  **Форма вызова [`glInstrumentsBufferSGIX`](../../docs/core_catalog/bindings/image.lm2#L30641):**
 
   ```lm2
   image\gpu\sdl\glInstrumentsBufferSGIX(input_size input_buffer)
@@ -473,9 +473,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_283de22d6ecfa44f).
 
-- [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458)
+- [`image\gpu\glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48915)
 
-  **Форма вызова [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44458):**
+  **Форма вызова [`glPollInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48915):**
 
   ```lm2
   image\gpu\sdl\glPollInstrumentsSGIX(input_marker_p)
@@ -487,9 +487,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff8a0b11f0b57220).
 
-- [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639)
+- [`image\gpu\glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7354)
 
-  **Форма вызова [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5639):**
+  **Форма вызова [`glReadInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7354):**
 
   ```lm2
   image\gpu\sdl\glReadInstrumentsSGIX(input_marker)
@@ -501,9 +501,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ba09f717640c72a).
 
-- [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434)
+- [`image\gpu\glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L32088)
 
-  **Форма вызова [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L28434):**
+  **Форма вызова [`glSelectPerfMonitorCountersAMD`](../../docs/core_catalog/bindings/image.lm2#L32088):**
 
   ```lm2
   image\gpu\sdl\glSelectPerfMonitorCountersAMD(input_monitor input_enable input_group input_numCounters input_counterList)
@@ -515,9 +515,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e5fcf5080dfdc21).
 
-- [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298)
+- [`image\gpu\glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48744)
 
-  **Форма вызова [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L44298):**
+  **Форма вызова [`glStartInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L48744):**
 
   ```lm2
   image\gpu\sdl\glStartInstrumentsSGIX()
@@ -529,9 +529,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ed05ac4bc0ddbf9).
 
-- [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644)
+- [`image\gpu\glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7359)
 
-  **Форма вызова [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L5644):**
+  **Форма вызова [`glStopInstrumentsSGIX`](../../docs/core_catalog/bindings/image.lm2#L7359):**
 
   ```lm2
   image\gpu\sdl\glStopInstrumentsSGIX(input_marker)
@@ -553,9 +553,9 @@ Query хранит результат измерения GPU, например �
 | `target` | Вид измерения, закрепляемый за создаваемым query. |
 | `n`, `ids`, `id`, `tagIds` | Количество и массив идентификаторов query/тегов. Создание заполняет массив, удаление читает его. |
 
-- [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554)
+- [`image\gpu\glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L23459)
 
-  **Форма вызова [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L20554):**
+  **Форма вызова [`glCreateQueries`](../../docs/core_catalog/bindings/image.lm2#L23459):**
 
   ```lm2
   image\gpu\sdl\glCreateQueries(input_target input_n input_ids)
@@ -567,9 +567,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5a676b15b6ec0b4c).
 
-- [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159)
+- [`image\gpu\glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L31235)
 
-  **Форма вызова [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27159):**
+  **Форма вызова [`glDeleteOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L31235):**
 
   ```lm2
   image\gpu\sdl\glDeleteOcclusionQueriesNV(input_n input_ids)
@@ -581,9 +581,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf59d4ee6a641a2d).
 
-- [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165)
+- [`image\gpu\glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L31241)
 
-  **Форма вызова [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L27165):**
+  **Форма вызова [`glDeleteQueries`](../../docs/core_catalog/bindings/image.lm2#L31241):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueries(input_n input_ids)
@@ -595,9 +595,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d23ebc0c56e703b).
 
-- [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171)
+- [`image\gpu\glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L31247)
 
-  **Форма вызова [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27171):**
+  **Форма вызова [`glDeleteQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L31247):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueriesARB(input_n input_ids)
@@ -609,9 +609,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67a646feb2528985).
 
-- [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194)
+- [`image\gpu\glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L31270)
 
-  **Форма вызова [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27194):**
+  **Форма вызова [`glDeleteQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L31270):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueriesEXT(input_n input_ids)
@@ -623,9 +623,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ffcff5d31d5ba69).
 
-- [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025)
+- [`image\gpu\glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L31098)
 
-  **Форма вызова [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27025):**
+  **Форма вызова [`glDeleteQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L31098):**
 
   ```lm2
   image\gpu\sdl\glDeleteQueryResourceTagNV(input_n input_tagIds)
@@ -637,9 +637,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d4f8edf4f880db8e).
 
-- [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792)
+- [`image\gpu\glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L30785)
 
-  **Форма вызова [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L27792):**
+  **Форма вызова [`glGenOcclusionQueriesNV`](../../docs/core_catalog/bindings/image.lm2#L30785):**
 
   ```lm2
   image\gpu\sdl\glGenOcclusionQueriesNV(input_n input_ids)
@@ -651,9 +651,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a8d09652805b820).
 
-- [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798)
+- [`image\gpu\glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L30791)
 
-  **Форма вызова [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L27798):**
+  **Форма вызова [`glGenQueries`](../../docs/core_catalog/bindings/image.lm2#L30791):**
 
   ```lm2
   image\gpu\sdl\glGenQueries(input_n input_ids)
@@ -665,9 +665,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1d43725530f00454).
 
-- [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804)
+- [`image\gpu\glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L30797)
 
-  **Форма вызова [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L27804):**
+  **Форма вызова [`glGenQueriesARB`](../../docs/core_catalog/bindings/image.lm2#L30797):**
 
   ```lm2
   image\gpu\sdl\glGenQueriesARB(input_n input_ids)
@@ -679,9 +679,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bf6e8caf375e8163).
 
-- [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827)
+- [`image\gpu\glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L30820)
 
-  **Форма вызова [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L27827):**
+  **Форма вызова [`glGenQueriesEXT`](../../docs/core_catalog/bindings/image.lm2#L30820):**
 
   ```lm2
   image\gpu\sdl\glGenQueriesEXT(input_n input_ids)
@@ -693,9 +693,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b6afe8164aed4bc6).
 
-- [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637)
+- [`image\gpu\glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30630)
 
-  **Форма вызова [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L27637):**
+  **Форма вызова [`glGenQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30630):**
 
   ```lm2
   image\gpu\sdl\glGenQueryResourceTagNV(input_n input_tagIds)
@@ -707,9 +707,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2c970dc5ba08b6a0).
 
-- [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659)
+- [`image\gpu\glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8618)
 
-  **Форма вызова [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6659):**
+  **Форма вызова [`glIsOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8618):**
 
   ```lm2
   image\gpu\sdl\glIsOcclusionQueryNV(input_id)
@@ -721,9 +721,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a56e5728184fdf27).
 
-- [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669)
+- [`image\gpu\glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8628)
 
-  **Форма вызова [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L6669):**
+  **Форма вызова [`glIsQuery`](../../docs/core_catalog/bindings/image.lm2#L8628):**
 
   ```lm2
   image\gpu\sdl\glIsQuery(input_id)
@@ -735,9 +735,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ef89ccb8e442f1e3).
 
-- [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674)
+- [`image\gpu\glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8633)
 
-  **Форма вызова [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L6674):**
+  **Форма вызова [`glIsQueryARB`](../../docs/core_catalog/bindings/image.lm2#L8633):**
 
   ```lm2
   image\gpu\sdl\glIsQueryARB(input_id)
@@ -749,9 +749,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee39751ed2cc461a).
 
-- [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737)
+- [`image\gpu\glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8696)
 
-  **Форма вызова [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L6737):**
+  **Форма вызова [`glIsQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L8696):**
 
   ```lm2
   image\gpu\sdl\glIsQueryEXT(input_id)
@@ -772,9 +772,9 @@ Query хранит результат измерения GPU, например �
 | --- | --- |
 | `target`, `id`, `index` | Вид измерения, query для его результата и индекс потока для индексируемых измерений. End закрывает активное измерение выбранного вида. |
 
-- [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698)
+- [`image\gpu\glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8657)
 
-  **Форма вызова [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L6698):**
+  **Форма вызова [`glBeginOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L8657):**
 
   ```lm2
   image\gpu\sdl\glBeginOcclusionQueryNV(input_id)
@@ -786,9 +786,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_69b239b27bdfd442).
 
-- [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825)
+- [`image\gpu\glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L23986)
 
-  **Форма вызова [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L20825):**
+  **Форма вызова [`glBeginQuery`](../../docs/core_catalog/bindings/image.lm2#L23986):**
 
   ```lm2
   image\gpu\sdl\glBeginQuery(input_target input_id)
@@ -800,9 +800,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2946a3754956e79d).
 
-- [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831)
+- [`image\gpu\glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L23993)
 
-  **Форма вызова [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L20831):**
+  **Форма вызова [`glBeginQueryARB`](../../docs/core_catalog/bindings/image.lm2#L23993):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryARB(input_target input_id)
@@ -814,9 +814,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb0d13e81ddd6472).
 
-- [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860)
+- [`image\gpu\glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L24023)
 
-  **Форма вызова [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L20860):**
+  **Форма вызова [`glBeginQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L24023):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryEXT(input_target input_id)
@@ -828,9 +828,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80130c6187c27098).
 
-- [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839)
+- [`image\gpu\glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L25023)
 
-  **Форма вызова [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L21839):**
+  **Форма вызова [`glBeginQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L25023):**
 
   ```lm2
   image\gpu\sdl\glBeginQueryIndexed(input_target input_index input_id)
@@ -842,9 +842,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_87aa265c2f3caee2).
 
-- [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183)
+- [`image\gpu\glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L48629)
 
-  **Форма вызова [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L44183):**
+  **Форма вызова [`glEndOcclusionQueryNV`](../../docs/core_catalog/bindings/image.lm2#L48629):**
 
   ```lm2
   image\gpu\sdl\glEndOcclusionQueryNV()
@@ -856,9 +856,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f896a7798143cc90).
 
-- [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887)
+- [`image\gpu\glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L5443)
 
-  **Форма вызова [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L3887):**
+  **Форма вызова [`glEndQuery`](../../docs/core_catalog/bindings/image.lm2#L5443):**
 
   ```lm2
   image\gpu\sdl\glEndQuery(input_target)
@@ -870,9 +870,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_148a8f6561adc276).
 
-- [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892)
+- [`image\gpu\glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L5449)
 
-  **Форма вызова [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L3892):**
+  **Форма вызова [`glEndQueryARB`](../../docs/core_catalog/bindings/image.lm2#L5449):**
 
   ```lm2
   image\gpu\sdl\glEndQueryARB(input_target)
@@ -884,9 +884,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_180c13a707fb34e2).
 
-- [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959)
+- [`image\gpu\glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L5521)
 
-  **Форма вызова [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L3959):**
+  **Форма вызова [`glEndQueryEXT`](../../docs/core_catalog/bindings/image.lm2#L5521):**
 
   ```lm2
   image\gpu\sdl\glEndQueryEXT(input_target)
@@ -898,9 +898,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe32c7852bb3c8ff).
 
-- [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912)
+- [`image\gpu\glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L24075)
 
-  **Форма вызова [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L20912):**
+  **Форма вызова [`glEndQueryIndexed`](../../docs/core_catalog/bindings/image.lm2#L24075):**
 
   ```lm2
   image\gpu\sdl\glEndQueryIndexed(input_target input_index)
@@ -923,9 +923,9 @@ Query хранит результат измерения GPU, например �
 | `pname`, `params` | Выбор результата либо признака готовности и выходное место для значения. |
 | `buffer`, `offset` | Буфер GPU для результата и смещение результата в байтах. |
 
-- [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315)
+- [`image\gpu\glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L35850)
 
-  **Форма вызова [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L32315):**
+  **Форма вызова [`glGetOcclusionQueryivNV`](../../docs/core_catalog/bindings/image.lm2#L35850):**
 
   ```lm2
   image\gpu\sdl\glGetOcclusionQueryivNV(input_id input_pname input_params)
@@ -937,9 +937,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2cefe715b89b5cd4).
 
-- [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763)
+- [`image\gpu\glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L36378)
 
-  **Форма вызова [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L32763):**
+  **Форма вызова [`glGetOcclusionQueryuivNV`](../../docs/core_catalog/bindings/image.lm2#L36378):**
 
   ```lm2
   image\gpu\sdl\glGetOcclusionQueryuivNV(input_id input_pname input_params)
@@ -951,9 +951,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e386a51547322f9f).
 
-- [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532)
+- [`image\gpu\glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L42844)
 
-  **Форма вызова [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L38532):**
+  **Форма вызова [`glGetQueryBufferObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L42844):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjecti64v(input_id input_buffer input_pname input_offset)
@@ -965,9 +965,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_958024e94eae7738).
 
-- [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540)
+- [`image\gpu\glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L42854)
 
-  **Форма вызова [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L38540):**
+  **Форма вызова [`glGetQueryBufferObjectiv`](../../docs/core_catalog/bindings/image.lm2#L42854):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectiv(input_id input_buffer input_pname input_offset)
@@ -979,9 +979,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0227ae0d0dbeffc4).
 
-- [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548)
+- [`image\gpu\glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L42864)
 
-  **Форма вызова [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L38548):**
+  **Форма вызова [`glGetQueryBufferObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L42864):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectui64v(input_id input_buffer input_pname input_offset)
@@ -993,9 +993,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_316c58cf0e239bc1).
 
-- [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556)
+- [`image\gpu\glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L42874)
 
-  **Форма вызова [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L38556):**
+  **Форма вызова [`glGetQueryBufferObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L42874):**
 
   ```lm2
   image\gpu\sdl\glGetQueryBufferObjectuiv(input_id input_buffer input_pname input_offset)
@@ -1007,9 +1007,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a59074fd1577cb8).
 
-- [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370)
+- [`image\gpu\glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L24542)
 
-  **Форма вызова [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L21370):**
+  **Форма вызова [`glGetQueryIndexediv`](../../docs/core_catalog/bindings/image.lm2#L24542):**
 
   ```lm2
   image\gpu\sdl\glGetQueryIndexediv(input_target input_index input_pname input_params)
@@ -1021,9 +1021,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00de9c0818a2502e).
 
-- [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701)
+- [`image\gpu\glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L36312)
 
-  **Форма вызова [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L32701):**
+  **Форма вызова [`glGetQueryObjecti64v`](../../docs/core_catalog/bindings/image.lm2#L36312):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjecti64v(input_id input_pname input_params)
@@ -1035,9 +1035,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e54387b6650cd83).
 
-- [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708)
+- [`image\gpu\glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36323)
 
-  **Форма вызова [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32708):**
+  **Форма вызова [`glGetQueryObjecti64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36323):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjecti64vEXT(input_id input_pname input_params)
@@ -1049,9 +1049,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b735fd3d612b107a).
 
-- [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329)
+- [`image\gpu\glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L35868)
 
-  **Форма вызова [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L32329):**
+  **Форма вызова [`glGetQueryObjectiv`](../../docs/core_catalog/bindings/image.lm2#L35868):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectiv(input_id input_pname input_params)
@@ -1063,9 +1063,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06c78cf87f6cdc85).
 
-- [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336)
+- [`image\gpu\glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L35879)
 
-  **Форма вызова [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L32336):**
+  **Форма вызова [`glGetQueryObjectivARB`](../../docs/core_catalog/bindings/image.lm2#L35879):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectivARB(input_id input_pname input_params)
@@ -1077,9 +1077,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_20985d72d4953a6f).
 
-- [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356)
+- [`image\gpu\glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L35903)
 
-  **Форма вызова [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L32356):**
+  **Форма вызова [`glGetQueryObjectivEXT`](../../docs/core_catalog/bindings/image.lm2#L35903):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectivEXT(input_id input_pname input_params)
@@ -1091,9 +1091,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b5dd087352404930).
 
-- [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883)
+- [`image\gpu\glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L36535)
 
-  **Форма вызова [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L32883):**
+  **Форма вызова [`glGetQueryObjectui64v`](../../docs/core_catalog/bindings/image.lm2#L36535):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectui64v(input_id input_pname input_params)
@@ -1105,9 +1105,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dd631c85eb5925f1).
 
-- [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890)
+- [`image\gpu\glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36546)
 
-  **Форма вызова [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L32890):**
+  **Форма вызова [`glGetQueryObjectui64vEXT`](../../docs/core_catalog/bindings/image.lm2#L36546):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectui64vEXT(input_id input_pname input_params)
@@ -1119,9 +1119,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b71f670cf8a62d85).
 
-- [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770)
+- [`image\gpu\glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L36389)
 
-  **Форма вызова [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L32770):**
+  **Форма вызова [`glGetQueryObjectuiv`](../../docs/core_catalog/bindings/image.lm2#L36389):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuiv(input_id input_pname input_params)
@@ -1133,9 +1133,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_229ebe16c1d64647).
 
-- [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777)
+- [`image\gpu\glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L36400)
 
-  **Форма вызова [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L32777):**
+  **Форма вызова [`glGetQueryObjectuivARB`](../../docs/core_catalog/bindings/image.lm2#L36400):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuivARB(input_id input_pname input_params)
@@ -1147,9 +1147,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38a77883db918d75).
 
-- [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790)
+- [`image\gpu\glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36413)
 
-  **Форма вызова [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L32790):**
+  **Форма вызова [`glGetQueryObjectuivEXT`](../../docs/core_catalog/bindings/image.lm2#L36413):**
 
   ```lm2
   image\gpu\sdl\glGetQueryObjectuivEXT(input_id input_pname input_params)
@@ -1161,9 +1161,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_695e4a2a7608c60c).
 
-- [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022)
+- [`image\gpu\glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L17870)
 
-  **Форма вызова [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L16022):**
+  **Форма вызова [`glGetQueryiv`](../../docs/core_catalog/bindings/image.lm2#L17870):**
 
   ```lm2
   image\gpu\sdl\glGetQueryiv(input_target input_pname input_params)
@@ -1175,9 +1175,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_632c1c680bb0f1b4).
 
-- [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029)
+- [`image\gpu\glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L17880)
 
-  **Форма вызова [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L16029):**
+  **Форма вызова [`glGetQueryivARB`](../../docs/core_catalog/bindings/image.lm2#L17880):**
 
   ```lm2
   image\gpu\sdl\glGetQueryivARB(input_target input_pname input_params)
@@ -1189,9 +1189,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1cca864317faa61).
 
-- [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118)
+- [`image\gpu\glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L18019)
 
-  **Форма вызова [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L16118):**
+  **Форма вызова [`glGetQueryivEXT`](../../docs/core_catalog/bindings/image.lm2#L18019):**
 
   ```lm2
   image\gpu\sdl\glGetQueryivEXT(input_target input_pname input_params)
@@ -1203,9 +1203,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a032f9c1334c955a).
 
-- [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819)
+- [`image\gpu\glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L43080)
 
-  **Форма вызова [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L38819):**
+  **Форма вызова [`glMulticastGetQueryObjecti64vNV`](../../docs/core_catalog/bindings/image.lm2#L43080):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjecti64vNV(input_gpu input_id input_pname input_params)
@@ -1217,9 +1217,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aee12e54ff13439).
 
-- [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735)
+- [`image\gpu\glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L42990)
 
-  **Форма вызова [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L38735):**
+  **Форма вызова [`glMulticastGetQueryObjectivNV`](../../docs/core_catalog/bindings/image.lm2#L42990):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectivNV(input_gpu input_id input_pname input_params)
@@ -1231,9 +1231,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_738df7317f13c77a).
 
-- [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866)
+- [`image\gpu\glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L43133)
 
-  **Форма вызова [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L38866):**
+  **Форма вызова [`glMulticastGetQueryObjectui64vNV`](../../docs/core_catalog/bindings/image.lm2#L43133):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectui64vNV(input_gpu input_id input_pname input_params)
@@ -1245,9 +1245,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a5d47fcb58c0e9b3).
 
-- [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850)
+- [`image\gpu\glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L43117)
 
-  **Форма вызова [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L38850):**
+  **Форма вызова [`glMulticastGetQueryObjectuivNV`](../../docs/core_catalog/bindings/image.lm2#L43117):**
 
   ```lm2
   image\gpu\sdl\glMulticastGetQueryObjectuivNV(input_gpu input_id input_pname input_params)
@@ -1270,11 +1270,11 @@ Query хранит результат измерения GPU, например �
 | `desc` | Описание, для которого вычисляются значения по умолчанию. |
 | `fmt`, `width`, `height`, `row_align_bytes` | Формат пикселей, размеры изображения и требуемое выравнивание строк в байтах при расчёте pitch. |
 
-- [`image\gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317)
+- [`image\gpu\scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L60126)
 
   запросить свойства текущего командного buffer
 
-  **Форма вызова [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L51317):**
+  **Форма вызова [`scb_query_cmdbuf_info`](../../docs/core_catalog/bindings/image.lm2#L60126):**
 
   ```lm2
   image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
@@ -1286,11 +1286,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_838140879eaa6e1a).
 
-- [`image\gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327)
+- [`image\gpu\scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L60136)
 
   состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
 
-  **Форма вызова [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L51327):**
+  **Форма вызова [`scb_query_cmdbuf_state`](../../docs/core_catalog/bindings/image.lm2#L60136):**
 
   ```lm2
   image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
@@ -1302,11 +1302,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_7ecd18d74d578286).
 
-- [`image\gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378)
+- [`image\gpu\sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60247)
 
   запросить описание framebuffer с исправленными значениями по умолчанию
 
-  **Форма вызова [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51378):**
+  **Форма вызова [`sfb_query_framebuffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60247):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
@@ -1318,11 +1318,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_46973499858fb29b).
 
-- [`image\gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388)
+- [`image\gpu\sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L60257)
 
   запросить текущие свойства фреймбуфера
 
-  **Форма вызова [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L51388):**
+  **Форма вызова [`sfb_query_framebuffer_info`](../../docs/core_catalog/bindings/image.lm2#L60257):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
@@ -1334,11 +1334,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_a342b8e63fa0d465).
 
-- [`image\gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398)
+- [`image\gpu\sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L60267)
 
   запрос состояния ресурса framebuffer (действителен или недействителен)
 
-  **Форма вызова [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L51398):**
+  **Форма вызова [`sfb_query_framebuffer_state`](../../docs/core_catalog/bindings/image.lm2#L60267):**
 
   ```lm2
   image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
@@ -1350,11 +1350,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_037e1ee040cc35cc).
 
-- [`image\gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496)
+- [`image\gpu\sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60445)
 
   D3D11: получить object ресурсов внутреннего buffer.
 
-  **Форма вызова [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51496):**
+  **Форма вызова [`sg_d3d11_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60445):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
@@ -1366,11 +1366,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_50a0653fa3bea8e9).
 
-- [`image\gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600)
+- [`image\gpu\sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60778)
 
   D3D11: получить внутренние object ресурсов изображения.
 
-  **Форма вызова [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51600):**
+  **Форма вызова [`sg_d3d11_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60778):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_image_info(input_img)
@@ -1382,11 +1382,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_ca06fc0762145145).
 
-- [`image\gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752)
+- [`image\gpu\sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61021)
 
   D3D11: получить object ресурсов внутреннего конвейера.
 
-  **Форма вызова [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51752):**
+  **Форма вызова [`sg_d3d11_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61021):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
@@ -1398,11 +1398,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fc6dbc9febb90a87).
 
-- [`image\gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848)
+- [`image\gpu\sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61177)
 
   D3D11: получить внутренние object ресурсов сэмплера.
 
-  **Форма вызова [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51848):**
+  **Форма вызова [`sg_d3d11_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61177):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
@@ -1414,11 +1414,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_afee6860332f9683).
 
-- [`image\gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939)
+- [`image\gpu\sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61298)
 
   D3D11: получить внутренние object ресурсов shader.
 
-  **Форма вызова [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51939):**
+  **Форма вызова [`sg_d3d11_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61298):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
@@ -1430,11 +1430,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fc09662a54efe2c2).
 
-- [`image\gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039)
+- [`image\gpu\sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61478)
 
   D3D11: получить object ресурсов внутреннего представления.
 
-  **Форма вызова [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52039):**
+  **Форма вызова [`sg_d3d11_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61478):**
 
   ```lm2
   image\gpu\sokol\sg_d3d11_query_view_info(input_view)
@@ -1446,11 +1446,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_917a2c5203f338a0).
 
-- [`image\gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506)
+- [`image\gpu\sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60455)
 
   GL: получить object ресурсов внутреннего buffer.
 
-  **Форма вызова [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51506):**
+  **Форма вызова [`sg_gl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60455):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
@@ -1462,11 +1462,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_40c4068eba976987).
 
-- [`image\gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610)
+- [`image\gpu\sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60788)
 
   GL: получить внутренние object ресурсов изображения.
 
-  **Форма вызова [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51610):**
+  **Форма вызова [`sg_gl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60788):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_image_info(input_img)
@@ -1478,11 +1478,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_7638835bd159df24).
 
-- [`image\gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858)
+- [`image\gpu\sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61187)
 
   GL: получить внутренние object ресурсов сэмплера.
 
-  **Форма вызова [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51858):**
+  **Форма вызова [`sg_gl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61187):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
@@ -1494,11 +1494,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_7f8b0113b465c04b).
 
-- [`image\gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949)
+- [`image\gpu\sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61308)
 
   GL: получить внутренние object ресурсов shader.
 
-  **Форма вызова [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51949):**
+  **Форма вызова [`sg_gl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61308):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_shader_info(input_shd)
@@ -1510,11 +1510,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3788fdb4396a0267).
 
-- [`image\gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049)
+- [`image\gpu\sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61488)
 
   GL: получить object ресурсов внутреннего представления.
 
-  **Форма вызова [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52049):**
+  **Форма вызова [`sg_gl_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61488):**
 
   ```lm2
   image\gpu\sokol\sg_gl_query_view_info(input_view)
@@ -1526,11 +1526,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e8b895ded74f4817).
 
-- [`image\gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516)
+- [`image\gpu\sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60465)
 
   Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
 
-  **Форма вызова [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51516):**
+  **Форма вызова [`sg_mtl_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60465):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
@@ -1542,11 +1542,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_922b23adc829ee28).
 
-- [`image\gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656)
+- [`image\gpu\sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60834)
 
   Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
 
-  **Форма вызова [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51656):**
+  **Форма вызова [`sg_mtl_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60834):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_image_info(input_img)
@@ -1558,11 +1558,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_62c87473198c2377).
 
-- [`image\gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762)
+- [`image\gpu\sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61031)
 
   Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
 
-  **Форма вызова [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51762):**
+  **Форма вызова [`sg_mtl_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61031):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
@@ -1574,11 +1574,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e28a815c982cbce9).
 
-- [`image\gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868)
+- [`image\gpu\sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61197)
 
   Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
 
-  **Форма вызова [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51868):**
+  **Форма вызова [`sg_mtl_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61197):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
@@ -1590,11 +1590,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_162617a4eb23ea01).
 
-- [`image\gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959)
+- [`image\gpu\sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61318)
 
   Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
 
-  **Форма вызова [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51959):**
+  **Форма вызова [`sg_mtl_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61318):**
 
   ```lm2
   image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
@@ -1606,9 +1606,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e6cf78e8b5912925).
 
-- [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241)
+- [`image\gpu\sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L59199)
 
-  **Форма вызова [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L54241):**
+  **Форма вызова [`sg_query_backend`](../../docs/core_catalog/bindings/image.lm2#L59199):**
 
   ```lm2
   image\gpu\sokol\sg_query_backend()
@@ -1620,11 +1620,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_96ebffc685c00a9b).
 
-- [`image\gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009)
+- [`image\gpu\sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L59748)
 
   получить структуру описания создания ресурса с заменой их значений по умолчанию
 
-  **Форма вызова [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L51009):**
+  **Форма вызова [`sg_query_buffer_defaults`](../../docs/core_catalog/bindings/image.lm2#L59748):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_defaults(input_desc)
@@ -1636,11 +1636,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6e6b2b4dbcd182d7).
 
-- [`image\gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467)
+- [`image\gpu\sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60416)
 
   получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
 
-  **Форма вызова [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L51467):**
+  **Форма вызова [`sg_query_buffer_desc`](../../docs/core_catalog/bindings/image.lm2#L60416):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_desc(input_buf)
@@ -1652,11 +1652,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fa304bbf38b053dd).
 
-- [`image\gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477)
+- [`image\gpu\sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60426)
 
   получить информацию времени выполнения о ресурсе
 
-  **Форма вызова [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51477):**
+  **Форма вызова [`sg_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60426):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_info(input_buf)
@@ -1668,11 +1668,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_61da51dc43fb38d9).
 
-- [`image\gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546)
+- [`image\gpu\sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L60495)
 
   различные function запроса
 
-  **Форма вызова [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L51546):**
+  **Форма вызова [`sg_query_buffer_size`](../../docs/core_catalog/bindings/image.lm2#L60495):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_size(input_buf)
@@ -1684,11 +1684,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_5c8f02a8b41b6479).
 
-- [`image\gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526)
+- [`image\gpu\sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L60475)
 
   получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
-  **Форма вызова [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L51526):**
+  **Форма вызова [`sg_query_buffer_state`](../../docs/core_catalog/bindings/image.lm2#L60475):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_state(input_buf)
@@ -1700,9 +1700,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4a9c4aa72e703ed4).
 
-- [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486)
+- [`image\gpu\sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L60435)
 
-  **Форма вызова [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L51486):**
+  **Форма вызова [`sg_query_buffer_usage`](../../docs/core_catalog/bindings/image.lm2#L60435):**
 
   ```lm2
   image\gpu\sokol\sg_query_buffer_usage(input_buf)
@@ -1714,11 +1714,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3fd68c8d618a2f18).
 
-- [`image\gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259)
+- [`image\gpu\sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59217)
 
   получение информации
 
-  **Форма вызова [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54259):**
+  **Форма вызова [`sg_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59217):**
 
   ```lm2
   image\gpu\sokol\sg_query_desc()
@@ -1730,9 +1730,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9613dda770f3bdd6).
 
-- [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275)
+- [`image\gpu\sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L59233)
 
-  **Форма вызова [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L54275):**
+  **Форма вызова [`sg_query_features`](../../docs/core_catalog/bindings/image.lm2#L59233):**
 
   ```lm2
   image\gpu\sokol\sg_query_features()
@@ -1744,9 +1744,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_913e3fbfef94c03a).
 
-- [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065)
+- [`image\gpu\sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L59804)
 
-  **Форма вызова [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L51065):**
+  **Форма вызова [`sg_query_image_defaults`](../../docs/core_catalog/bindings/image.lm2#L59804):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_defaults(input_desc)
@@ -1758,9 +1758,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b951bb50119e04fe).
 
-- [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619)
+- [`image\gpu\sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L60797)
 
-  **Форма вызова [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L51619):**
+  **Форма вызова [`sg_query_image_desc`](../../docs/core_catalog/bindings/image.lm2#L60797):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_desc(input_img)
@@ -1772,9 +1772,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e4947bc504af194f).
 
-- [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693)
+- [`image\gpu\sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L60748)
 
-  **Форма вызова [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L51693):**
+  **Форма вызова [`sg_query_image_height`](../../docs/core_catalog/bindings/image.lm2#L60748):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_height(input_img)
@@ -1786,9 +1786,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_564f665e6e2ecc4a).
 
-- [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628)
+- [`image\gpu\sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60806)
 
-  **Форма вызова [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51628):**
+  **Форма вызова [`sg_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60806):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_info(input_img)
@@ -1800,9 +1800,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_21c6f9d19c389527).
 
-- [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698)
+- [`image\gpu\sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L60753)
 
-  **Форма вызова [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L51698):**
+  **Форма вызова [`sg_query_image_num_mipmaps`](../../docs/core_catalog/bindings/image.lm2#L60753):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
@@ -1814,9 +1814,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_d1cebd2b262780ed).
 
-- [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703)
+- [`image\gpu\sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L60758)
 
-  **Форма вызова [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L51703):**
+  **Форма вызова [`sg_query_image_num_slices`](../../docs/core_catalog/bindings/image.lm2#L60758):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_num_slices(input_img)
@@ -1828,9 +1828,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_933752c1400a4b03).
 
-- [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665)
+- [`image\gpu\sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L60843)
 
-  **Форма вызова [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51665):**
+  **Форма вызова [`sg_query_image_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L60843):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_pixelformat(input_img)
@@ -1842,9 +1842,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_76696e2c84d4b194).
 
-- [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708)
+- [`image\gpu\sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L60763)
 
-  **Форма вызова [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L51708):**
+  **Форма вызова [`sg_query_image_sample_count`](../../docs/core_catalog/bindings/image.lm2#L60763):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_sample_count(input_img)
@@ -1856,9 +1856,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_786b8c8ae07c9c6c).
 
-- [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674)
+- [`image\gpu\sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L60852)
 
-  **Форма вызова [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L51674):**
+  **Форма вызова [`sg_query_image_state`](../../docs/core_catalog/bindings/image.lm2#L60852):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_state(input_img)
@@ -1870,9 +1870,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_065896f5dcd47084).
 
-- [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637)
+- [`image\gpu\sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L60815)
 
-  **Форма вызова [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L51637):**
+  **Форма вызова [`sg_query_image_type`](../../docs/core_catalog/bindings/image.lm2#L60815):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_type(input_img)
@@ -1884,9 +1884,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9d6bc21efdc59f13).
 
-- [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646)
+- [`image\gpu\sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L60824)
 
-  **Форма вызова [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L51646):**
+  **Форма вызова [`sg_query_image_usage`](../../docs/core_catalog/bindings/image.lm2#L60824):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_usage(input_img)
@@ -1898,9 +1898,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c0bed83970093b06).
 
-- [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713)
+- [`image\gpu\sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L60768)
 
-  **Форма вызова [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L51713):**
+  **Форма вызова [`sg_query_image_width`](../../docs/core_catalog/bindings/image.lm2#L60768):**
 
   ```lm2
   image\gpu\sokol\sg_query_image_width(input_img)
@@ -1912,9 +1912,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_31409ce0de6bd272).
 
-- [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291)
+- [`image\gpu\sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L59249)
 
-  **Форма вызова [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L54291):**
+  **Форма вызова [`sg_query_limits`](../../docs/core_catalog/bindings/image.lm2#L59249):**
 
   ```lm2
   image\gpu\sokol\sg_query_limits()
@@ -1926,9 +1926,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9bc61ae1ed089dff).
 
-- [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299)
+- [`image\gpu\sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L59257)
 
-  **Форма вызова [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L54299):**
+  **Форма вызова [`sg_query_pass_state`](../../docs/core_catalog/bindings/image.lm2#L59257):**
 
   ```lm2
   image\gpu\sokol\sg_query_pass_state()
@@ -1940,9 +1940,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_061c11473983e06d).
 
-- [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094)
+- [`image\gpu\sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L59833)
 
-  **Форма вызова [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L51094):**
+  **Форма вызова [`sg_query_pipeline_defaults`](../../docs/core_catalog/bindings/image.lm2#L59833):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
@@ -1954,9 +1954,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f2371f69f8d7835c).
 
-- [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771)
+- [`image\gpu\sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L61040)
 
-  **Форма вызова [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L51771):**
+  **Форма вызова [`sg_query_pipeline_desc`](../../docs/core_catalog/bindings/image.lm2#L61040):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_desc(input_pip)
@@ -1968,9 +1968,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_d8f6a556e966b528).
 
-- [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780)
+- [`image\gpu\sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61049)
 
-  **Форма вызова [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51780):**
+  **Форма вызова [`sg_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61049):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_info(input_pip)
@@ -1982,9 +1982,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_900be839f7954ef4).
 
-- [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789)
+- [`image\gpu\sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L61058)
 
-  **Форма вызова [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L51789):**
+  **Форма вызова [`sg_query_pipeline_state`](../../docs/core_catalog/bindings/image.lm2#L61058):**
 
   ```lm2
   image\gpu\sokol\sg_query_pipeline_state(input_pip)
@@ -1996,9 +1996,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_eeb94ad81af68dff).
 
-- [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837)
+- [`image\gpu\sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L61136)
 
-  **Форма вызова [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L51837):**
+  **Форма вызова [`sg_query_pixelformat`](../../docs/core_catalog/bindings/image.lm2#L61136):**
 
   ```lm2
   image\gpu\sokol\sg_query_pixelformat(input_fmt)
@@ -2010,9 +2010,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_fcd263ed2a9fb8d1).
 
-- [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327)
+- [`image\gpu\sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L58567)
 
-  **Форма вызова [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L53327):**
+  **Форма вызова [`sg_query_row_pitch`](../../docs/core_catalog/bindings/image.lm2#L58567):**
 
   ```lm2
   image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
@@ -2024,9 +2024,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_7c32289d09b49221).
 
-- [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123)
+- [`image\gpu\sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L59862)
 
-  **Форма вызова [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L51123):**
+  **Форма вызова [`sg_query_sampler_defaults`](../../docs/core_catalog/bindings/image.lm2#L59862):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_defaults(input_desc)
@@ -2038,9 +2038,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c997d99414742128).
 
-- [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886)
+- [`image\gpu\sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L61215)
 
-  **Форма вызова [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L51886):**
+  **Форма вызова [`sg_query_sampler_desc`](../../docs/core_catalog/bindings/image.lm2#L61215):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_desc(input_smp)
@@ -2052,9 +2052,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_2abd81d11c132762).
 
-- [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895)
+- [`image\gpu\sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61224)
 
-  **Форма вызова [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51895):**
+  **Форма вызова [`sg_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61224):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_info(input_smp)
@@ -2066,9 +2066,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f2ef24c365f1d6a2).
 
-- [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877)
+- [`image\gpu\sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L61206)
 
-  **Форма вызова [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L51877):**
+  **Форма вызова [`sg_query_sampler_state`](../../docs/core_catalog/bindings/image.lm2#L61206):**
 
   ```lm2
   image\gpu\sokol\sg_query_sampler_state(input_smp)
@@ -2080,9 +2080,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_80338e7d46326010).
 
-- [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142)
+- [`image\gpu\sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L59881)
 
-  **Форма вызова [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L51142):**
+  **Форма вызова [`sg_query_shader_defaults`](../../docs/core_catalog/bindings/image.lm2#L59881):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_defaults(input_desc)
@@ -2094,9 +2094,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_76f367949bbaf742).
 
-- [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977)
+- [`image\gpu\sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L61336)
 
-  **Форма вызова [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L51977):**
+  **Форма вызова [`sg_query_shader_desc`](../../docs/core_catalog/bindings/image.lm2#L61336):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_desc(input_shd)
@@ -2108,9 +2108,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_d0fff3c59ed04ae2).
 
-- [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986)
+- [`image\gpu\sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61345)
 
-  **Форма вызова [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51986):**
+  **Форма вызова [`sg_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61345):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_info(input_shd)
@@ -2122,9 +2122,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3a41ca370044b6e0).
 
-- [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968)
+- [`image\gpu\sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L61327)
 
-  **Форма вызова [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L51968):**
+  **Форма вызова [`sg_query_shader_state`](../../docs/core_catalog/bindings/image.lm2#L61327):**
 
   ```lm2
   image\gpu\sokol\sg_query_shader_state(input_shd)
@@ -2136,9 +2136,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_d7f5a8a008c9a185).
 
-- [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331)
+- [`image\gpu\sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L59289)
 
-  **Форма вызова [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L54331):**
+  **Форма вызова [`sg_query_stats`](../../docs/core_catalog/bindings/image.lm2#L59289):**
 
   ```lm2
   image\gpu\sokol\sg_query_stats()
@@ -2150,9 +2150,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_eb5a4dfea3f81055).
 
-- [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343)
+- [`image\gpu\sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L58583)
 
-  **Форма вызова [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L53343):**
+  **Форма вызова [`sg_query_surface_pitch`](../../docs/core_catalog/bindings/image.lm2#L58583):**
 
   ```lm2
   image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
@@ -2164,9 +2164,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_bcce3b9a755db941).
 
-- [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029)
+- [`image\gpu\sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L61468)
 
-  **Форма вызова [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L52029):**
+  **Форма вызова [`sg_query_view_buffer`](../../docs/core_catalog/bindings/image.lm2#L61468):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_buffer(input_view)
@@ -2178,9 +2178,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_2821b2e6acdc58e6).
 
-- [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171)
+- [`image\gpu\sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L59910)
 
-  **Форма вызова [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L51171):**
+  **Форма вызова [`sg_query_view_defaults`](../../docs/core_catalog/bindings/image.lm2#L59910):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_defaults(input_desc)
@@ -2192,9 +2192,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_8104266ae14e5ce7).
 
-- [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076)
+- [`image\gpu\sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L61515)
 
-  **Форма вызова [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L52076):**
+  **Форма вызова [`sg_query_view_desc`](../../docs/core_catalog/bindings/image.lm2#L61515):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_desc(input_view)
@@ -2206,9 +2206,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_354565194343c7fb).
 
-- [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058)
+- [`image\gpu\sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L61497)
 
-  **Форма вызова [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L52058):**
+  **Форма вызова [`sg_query_view_image`](../../docs/core_catalog/bindings/image.lm2#L61497):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_image(input_view)
@@ -2220,9 +2220,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_f4f3db78824f8e54).
 
-- [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085)
+- [`image\gpu\sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61524)
 
-  **Форма вызова [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52085):**
+  **Форма вызова [`sg_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61524):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_info(input_view)
@@ -2234,9 +2234,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_b2bb3e0e7a6c446c).
 
-- [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067)
+- [`image\gpu\sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L61506)
 
-  **Форма вызова [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L52067):**
+  **Форма вызова [`sg_query_view_state`](../../docs/core_catalog/bindings/image.lm2#L61506):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_state(input_view)
@@ -2248,9 +2248,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_8b18b6daf69b9996).
 
-- [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094)
+- [`image\gpu\sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L61533)
 
-  **Форма вызова [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L52094):**
+  **Форма вызова [`sg_query_view_type`](../../docs/core_catalog/bindings/image.lm2#L61533):**
 
   ```lm2
   image\gpu\sokol\sg_query_view_type(input_view)
@@ -2262,11 +2262,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_6a915d035def106d).
 
-- [`image\gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536)
+- [`image\gpu\sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60485)
 
   WebGPU: получить object ресурсов внутреннего buffer
 
-  **Форма вызова [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L51536):**
+  **Форма вызова [`sg_wgpu_query_buffer_info`](../../docs/core_catalog/bindings/image.lm2#L60485):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
@@ -2278,11 +2278,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_18305fb882b7ad49).
 
-- [`image\gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684)
+- [`image\gpu\sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60862)
 
   WebGPU: получить внутренние object ресурсов изображения
 
-  **Форма вызова [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L51684):**
+  **Форма вызова [`sg_wgpu_query_image_info`](../../docs/core_catalog/bindings/image.lm2#L60862):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_image_info(input_img)
@@ -2294,11 +2294,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4b55d9ca865250f0).
 
-- [`image\gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799)
+- [`image\gpu\sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61068)
 
   WebGPU: получение object ресурсов внутреннего конвейера
 
-  **Форма вызова [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L51799):**
+  **Форма вызова [`sg_wgpu_query_pipeline_info`](../../docs/core_catalog/bindings/image.lm2#L61068):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
@@ -2310,11 +2310,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c0878d80c07b28f0).
 
-- [`image\gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905)
+- [`image\gpu\sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61234)
 
   WebGPU: получить внутренние object ресурсов сэмплера
 
-  **Форма вызова [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L51905):**
+  **Форма вызова [`sg_wgpu_query_sampler_info`](../../docs/core_catalog/bindings/image.lm2#L61234):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
@@ -2326,11 +2326,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3943318bf9880b17).
 
-- [`image\gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996)
+- [`image\gpu\sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61355)
 
   WebGPU: получить внутренние object ресурсов shader
 
-  **Форма вызова [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L51996):**
+  **Форма вызова [`sg_wgpu_query_shader_info`](../../docs/core_catalog/bindings/image.lm2#L61355):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
@@ -2342,11 +2342,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_40f5fd03c87f1157).
 
-- [`image\gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104)
+- [`image\gpu\sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61543)
 
   WebGPU: получить object ресурсов внутреннего представления
 
-  **Форма вызова [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L52104):**
+  **Форма вызова [`sg_wgpu_query_view_info`](../../docs/core_catalog/bindings/image.lm2#L61543):**
 
   ```lm2
   image\gpu\sokol\sg_wgpu_query_view_info(input_view)
@@ -2369,9 +2369,9 @@ Query хранит результат измерения GPU, например �
 | `param`, `buffer`, `count` | Выходное значение/массив и ёмкость массива. |
 | `name`, `tagId`, `tagString` | Идентификатор/имя тега измерения и его строковое описание. |
 
-- [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276)
+- [`image\gpu\glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L24445)
 
-  **Форма вызова [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L21276):**
+  **Форма вызова [`glQueryObjectParameteruiAMD`](../../docs/core_catalog/bindings/image.lm2#L24445):**
 
   ```lm2
   image\gpu\sdl\glQueryObjectParameteruiAMD(input_target input_id input_pname input_param)
@@ -2383,9 +2383,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f0f3c00411d6d55).
 
-- [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761)
+- [`image\gpu\glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L21725)
 
-  **Форма вызова [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L18761):**
+  **Форма вызова [`glQueryResourceNV`](../../docs/core_catalog/bindings/image.lm2#L21725):**
 
   ```lm2
   image\gpu\sdl\glQueryResourceNV(input_queryType input_tagId input_count input_buffer)
@@ -2397,9 +2397,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a6317bd97ea766e).
 
-- [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442)
+- [`image\gpu\glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30034)
 
-  **Форма вызова [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L26442):**
+  **Форма вызова [`glQueryResourceTagNV`](../../docs/core_catalog/bindings/image.lm2#L30034):**
 
   ```lm2
   image\gpu\sdl\glQueryResourceTagNV(input_tagId input_tagString)
@@ -2411,9 +2411,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_62959aeffa71e016).
 
-- [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780)
+- [`image\gpu\glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23938)
 
-  **Форма вызова [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20780):**
+  **Форма вызова [`glTestObjectAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23938):**
 
   ```lm2
   image\gpu\sdl\glTestObjectAPPLE(input_object input_name)
@@ -2432,9 +2432,9 @@ Query хранит результат измерения GPU, например �
 
 Аргументов нет: методы включают, отключают или проверяют сбор статистики кадров в текущем контексте Sokol.
 
-- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597)
+- [`image\gpu\sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L59442)
 
-  **Форма вызова [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L54597):**
+  **Форма вызова [`sg_disable_stats`](../../docs/core_catalog/bindings/image.lm2#L59442):**
 
   ```lm2
   image\gpu\sokol\sg_disable_stats()
@@ -2446,11 +2446,11 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4ae8db1f0b6a6dd8).
 
-- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603)
+- [`image\gpu\sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L59448)
 
   фрейм и общая статистика
 
-  **Форма вызова [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L54603):**
+  **Форма вызова [`sg_enable_stats`](../../docs/core_catalog/bindings/image.lm2#L59448):**
 
   ```lm2
   image\gpu\sokol\sg_enable_stats()
@@ -2462,9 +2462,9 @@ Query хранит результат измерения GPU, например �
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_0f85543de587714e).
 
-- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972)
+- [`image\gpu\sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L59059)
 
-  **Форма вызова [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L53972):**
+  **Форма вызова [`sg_stats_enabled`](../../docs/core_catalog/bindings/image.lm2#L59059):**
 
   ```lm2
   image\gpu\sokol\sg_stats_enabled()

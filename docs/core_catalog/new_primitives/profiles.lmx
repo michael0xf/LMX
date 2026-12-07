@@ -1,6 +1,7 @@
 # Предлагаемые профили, а не изменение действующей спецификации или ядра.
 # Код type/uninit:type разрешается через штатный type-контракт при интеграции.
 # Все модели и настройки остаются данными единственного графа.
+# Общие имена и точные native bindings: ../types/type_table.lmx.
 NumericProfiles:
     bigint:
         []char: semanticName "bigint"
@@ -49,7 +50,7 @@ NumericProfiles:
         []char: status "BACKENDS_C99_TESTED; LMX_ADAPTERS_REQUIRE_IMPLEMENTATION"
     fixedPoint:
         []char: semanticName "fixed-point Q16.16"
-        []char: storage "existing i32 with explicit scale profile"
+        []char: storage "target int32_t with explicit scale profile"
         []char: backend "numeric_extra:libfixmath; numeric_extra:libfixmatrix"
         []char: physicalChange "none; no duplicate scalar type for each fixed-point library"
         []char: admission "rounding, saturation/overflow sentinel and dimension limits explicit"

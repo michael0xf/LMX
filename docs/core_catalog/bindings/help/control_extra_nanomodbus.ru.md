@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `callbacks` | `@c.nmbs_callbacks` | pointer на instance nmbs_callbacks |
+| `callbacks` | `@nmbs_callbacks` | pointer на instance nmbs_callbacks |
 
 ```c
 void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
@@ -21,9 +21,9 @@ void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 
 Создайте новую структуру nmbs_callbacks.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_callbacks_create`](../net.lm2#L22567):**
+**Форма вызова [`nmbs_callbacks_create`](../net.lm2#L27297):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -41,8 +41,10 @@ net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
-| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
+| `platform_conf` | `@const_nmbs_platform_conf` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
@@ -52,7 +54,7 @@ nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platf
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова [`nmbs_client_create`](../net.lm2#L22187):**
+**Форма вызова [`nmbs_client_create`](../net.lm2#L26918):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -70,9 +72,11 @@ net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | Данные |
-| `length` | `c.uint32_t` | Длина данных |
+| `data` | `const_uint8_t_ptr` | Данные |
+| `length` | `uint32_t` | Длина данных |
 | `arg` | `@` | Необязательный argument (передается при использовании в качестве function платформы) |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
@@ -80,9 +84,9 @@ uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 
 Рассчитайте Modbus CRC некоторых данных.
 
-**Native result:** `uint16_t`.
+**Нативный результат:** `uint16_t`.
 
-**Форма вызова [`nmbs_crc_calc`](../net.lm2#L22151):**
+**Форма вызова [`nmbs_crc_calc`](../net.lm2#L26819):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -100,7 +104,7 @@ net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `platform_conf` | `@c.nmbs_platform_conf` | pointer на instance nmbs_platform_conf |
+| `platform_conf` | `@nmbs_platform_conf` | pointer на instance nmbs_platform_conf |
 
 ```c
 void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
@@ -108,9 +112,9 @@ void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 
 Создайте новую структуру nmbs_platform_conf.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L22577):**
+**Форма вызова [`nmbs_platform_conf_create`](../net.lm2#L27307):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -128,10 +132,12 @@ net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество катушек |
-| `coils_out` | `c.nmbs_bitfield` | nmbs_bitfield, где будут храниться катушки |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество катушек |
+| `coils_out` | `nmbs_bitfield` | nmbs_bitfield, где будут храниться катушки |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
@@ -141,7 +147,7 @@ nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantit
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_coils`](../net.lm2#L22293):**
+**Форма вызова [`nmbs_read_coils`](../net.lm2#L27041):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -159,10 +165,12 @@ net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `object_id` | `c.uint8_t` | запрошенный идентификатор object |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `object_id` | `uint8_t` | запрошенный идентификатор object |
 | `buffer` | `@char` | char array, в котором будет храниться результирующее значение. |
-| `buffer_length` | `c.uint8_t` | длина array char |
+| `buffer_length` | `uint8_t` | длина array char |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
@@ -172,7 +180,7 @@ nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id ,
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification`](../net.lm2#L22477):**
+**Форма вызова [`nmbs_read_device_identification`](../net.lm2#L27179):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -190,11 +198,13 @@ net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
 | `vendor_name` | `@char` | array char, в котором будет храниться прочитанное значение VendorName. |
 | `product_code` | `@char` | array char, в котором будет храниться прочитанное значение ProductCode. |
 | `major_minor_revision` | `@char` | array char, в котором будет храниться прочитанное значение MajorMinorRevision. |
-| `buffers_length` | `c.uint8_t` | длина каждого array char |
+| `buffers_length` | `uint8_t` | длина каждого array char |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
@@ -204,7 +214,7 @@ nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L22534):**
+**Форма вызова [`nmbs_read_device_identification_basic`](../net.lm2#L26903):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -222,13 +232,15 @@ net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_ven
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `object_id_start` | `c.uint8_t` | Идентификатор object, с которого нужно начать чтение |
-| `ids` | `@c.uint8_t` | array, в котором будут храниться идентификаторы прочитанных object |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `object_id_start` | `uint8_t` | Идентификатор object, с которого нужно начать чтение |
+| `ids` | `@uint8_t` | array, в котором будут храниться идентификаторы прочитанных object |
 | `buffers` | `@@char` | array array char, в котором будут храниться прочитанные значения |
-| `ids_length` | `c.uint8_t` | длина array идентификаторов и array buffer |
-| `buffer_length` | `c.uint8_t` | длина каждого array char |
-| `objects_count_out` | `@c.uint8_t` | количество полученных идентификаторов object |
+| `ids_length` | `uint8_t` | длина array идентификаторов и array buffer |
+| `buffer_length` | `uint8_t` | длина каждого array char |
+| `objects_count_out` | `@uint8_t` | количество полученных идентификаторов object |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
@@ -238,7 +250,7 @@ nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t ob
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L22458):**
+**Форма вызова [`nmbs_read_device_identification_extended`](../net.lm2#L27225):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -256,12 +268,14 @@ net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
 | `vendor_url` | `@char` | array char, в котором будет храниться прочитанное значение VendorUrl. |
 | `product_name` | `@char` | array char, в котором будет храниться прочитанное значение ProductName. |
 | `model_name` | `@char` | array char, в котором будет храниться прочитанное значение ModelName. |
 | `user_application_name` | `@char` | array char, в котором будет храниться прочитанное значение UserApplicationName. |
-| `buffers_length` | `c.uint8_t` | длина каждого array char |
+| `buffers_length` | `uint8_t` | длина каждого array char |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
@@ -271,7 +285,7 @@ nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vend
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L22557):**
+**Форма вызова [`nmbs_read_device_identification_regular`](../net.lm2#L26882):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -289,10 +303,12 @@ net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_v
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество входов |
-| `inputs_out` | `c.nmbs_bitfield` | nmbs_bitfield, где будут храниться дискретные входы. |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество входов |
+| `inputs_out` | `nmbs_bitfield` | nmbs_bitfield, где будут храниться дискретные входы. |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
@@ -302,7 +318,7 @@ nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L22310):**
+**Форма вызова [`nmbs_read_discrete_inputs`](../net.lm2#L27058):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -320,11 +336,13 @@ net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_q
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `file_number` | `c.uint16_t` | номер файла (от 1 до 65535) |
-| `record_number` | `c.uint16_t` | номер record из файла (от 0000 до 9999) |
-| `registers` | `@c.uint16_t` | array регистров для чтения |
-| `count` | `c.uint16_t` | количество регистров |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `file_number` | `uint16_t` | номер файла (от 1 до 65535) |
+| `record_number` | `uint16_t` | номер record из файла (от 0000 до 9999) |
+| `registers` | `@uint16_t` | array регистров для чтения |
+| `count` | `uint16_t` | количество регистров |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
@@ -334,7 +352,7 @@ nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_file_record`](../net.lm2#L22358):**
+**Форма вызова [`nmbs_read_file_record`](../net.lm2#L27106):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -352,10 +370,12 @@ net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество регистров |
-| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество регистров |
+| `registers_out` | `@uint16_t` | array, в котором будут храниться регистры |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -365,7 +385,7 @@ nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L22328):**
+**Форма вызова [`nmbs_read_holding_registers`](../net.lm2#L27076):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -383,10 +403,12 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество регистров |
-| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество регистров |
+| `registers_out` | `@uint16_t` | array, в котором будут храниться регистры |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
@@ -396,7 +418,7 @@ nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_input_registers`](../net.lm2#L22338):**
+**Форма вызова [`nmbs_read_input_registers`](../net.lm2#L27086):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -414,13 +436,15 @@ net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_q
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `read_address` | `c.uint16_t` | начальный адрес чтения |
-| `read_quantity` | `c.uint16_t` | количество регистров для чтения |
-| `registers_out` | `@c.uint16_t` | array, в котором будут храниться регистры чтения |
-| `write_address` | `c.uint16_t` | начальный адрес записи |
-| `write_quantity` | `c.uint16_t` | количество регистров для записи |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array значений регистров для записи |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `read_address` | `uint16_t` | начальный адрес чтения |
+| `read_quantity` | `uint16_t` | количество регистров для чтения |
+| `registers_out` | `@uint16_t` | array, в котором будут храниться регистры чтения |
+| `write_address` | `uint16_t` | начальный адрес записи |
+| `write_quantity` | `uint16_t` | количество регистров для записи |
+| `registers` | `const_uint16_t_ptr` | array значений регистров для записи |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
@@ -430,7 +454,7 @@ nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , u
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_read_write_registers`](../net.lm2#L22382):**
+**Форма вызова [`nmbs_read_write_registers`](../net.lm2#L27130):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -448,9 +472,11 @@ net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `data_out` | `@c.uint8_t` | данные ответа. Вызывающая сторона должна преобразовать эти данные в byte order хоста. Может быть NULL. |
-| `data_out_len` | `c.uint8_t` | количество byte для получения |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `data_out` | `@uint8_t` | данные ответа. Вызывающая сторона должна преобразовать эти данные в byte order хоста. Может быть NULL. |
+| `data_out_len` | `uint8_t` | количество byte для получения |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
@@ -460,7 +486,7 @@ nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , 
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L22513):**
+**Форма вызова [`nmbs_receive_raw_pdu_response`](../net.lm2#L26935):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -478,10 +504,12 @@ net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `fc` | `c.uint8_t` | запрос кода function |
-| `data` | `c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44` | запросить данные. Вызывающая сторона должна преобразовать эти данные в сетевой byte order. |
-| `data_len` | `c.uint16_t` | длина parameter данных |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `fc` | `uint8_t` | запрос кода function |
+| `data` | `const_uint8_t_ptr` | запросить данные. Вызывающая сторона должна преобразовать эти данные в сетевой byte order. |
+| `data_len` | `uint16_t` | длина parameter данных |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
@@ -491,7 +519,7 @@ nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L22412):**
+**Форма вызова [`nmbs_send_raw_pdu`](../net.lm2#L27160):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -509,10 +537,12 @@ net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_dat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
-| `address_rtu` | `c.uint8_t` | RTU адрес этого сервера. Может быть 0, если транспортировка отличается от RTU. |
-| `platform_conf` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_platform_conf_e6d6eefb82` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
-| `callbacks` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_callbacks_b351c05c1f` | Структура nmbs_callbacks с callback запросов сервера. Он может быть отброшен после вызова этого method. |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t, где будет создан клиент. |
+| `address_rtu` | `uint8_t` | RTU адрес этого сервера. Может быть 0, если транспортировка отличается от RTU. |
+| `platform_conf` | `@const_nmbs_platform_conf` | Структура nmbs_platform_conf с конфигурацией платформы. Он может быть отброшен после вызова этого method. |
+| `callbacks` | `@const_nmbs_callbacks` | Структура nmbs_callbacks с callback запросов сервера. Он может быть отброшен после вызова этого method. |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
@@ -522,7 +552,7 @@ nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
-**Форма вызова [`nmbs_server_create`](../net.lm2#L22432):**
+**Форма вызова [`nmbs_server_create`](../net.lm2#L27199):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -540,7 +570,9 @@ net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_plat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
@@ -550,7 +582,7 @@ nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_server_poll`](../net.lm2#L22591):**
+**Форма вызова [`nmbs_server_poll`](../net.lm2#L27321):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -568,8 +600,8 @@ net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `timeout_ms` | `c.int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `timeout_ms` | `int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
 
 ```c
 void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -577,9 +609,9 @@ void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 Установите timeout между приемом/передачей двух последовательных byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L22163):**
+**Форма вызова [`nmbs_set_byte_timeout`](../net.lm2#L26831):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -597,7 +629,7 @@ net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
 | `arg` | `@` | argument пользовательских данных |
 
 ```c
@@ -606,9 +638,9 @@ void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 
 Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L22489):**
+**Форма вызова [`nmbs_set_callbacks_arg`](../net.lm2#L26852):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -626,8 +658,8 @@ net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint8_t` | адрес сервера |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint8_t` | адрес сервера |
 
 ```c
 void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
@@ -635,9 +667,9 @@ void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 
 Установите адрес сервера-получателя следующего запроса на транспорте RTU.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L22394):**
+**Форма вызова [`nmbs_set_destination_rtu_address`](../net.lm2#L27142):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -655,7 +687,7 @@ net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
 | `arg` | `@` | argument пользовательских данных |
 
 ```c
@@ -664,9 +696,9 @@ void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 
 Установите pointer на argument пользовательских данных, передаваемый function платформы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L22496):**
+**Форма вызова [`nmbs_set_platform_arg`](../net.lm2#L26859):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -684,8 +716,8 @@ net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `timeout_ms` | `c.int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `timeout_ms` | `int32_t` | timeout в миллисекундах. Если < 0, timeout отключен. |
 
 ```c
 void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
@@ -693,9 +725,9 @@ void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 
 Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L22172):**
+**Форма вызова [`nmbs_set_read_timeout`](../net.lm2#L26840):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -713,7 +745,9 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `error` | `c.nmbs_error` | ошибка, которую нужно преобразовать |
+| `error` | `nmbs_error` | ошибка, которую нужно преобразовать |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * nmbs_strerror ( nmbs_error error )
@@ -723,7 +757,7 @@ const char * nmbs_strerror ( nmbs_error error )
 
 **Результат:** строковое представление ошибки
 
-**Форма вызова [`nmbs_strerror`](../net.lm2#L22136):**
+**Форма вызова [`nmbs_strerror`](../net.lm2#L27267):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_strerror(input_error)
@@ -741,11 +775,13 @@ net\modbus\nanomodbus\nmbs_strerror(input_error)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `file_number` | `c.uint16_t` | номер файла (от 1 до 65535) |
-| `record_number` | `c.uint16_t` | номер record из файла (от 0000 до 9999) |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array регистров для записи |
-| `count` | `c.uint16_t` | количество регистров |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `file_number` | `uint16_t` | номер файла (от 1 до 65535) |
+| `record_number` | `uint16_t` | номер record из файла (от 0000 до 9999) |
+| `registers` | `const_uint16_t_ptr` | array регистров для записи |
+| `count` | `uint16_t` | количество регистров |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
@@ -755,7 +791,7 @@ nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_file_record`](../net.lm2#L22257):**
+**Форма вызова [`nmbs_write_file_record`](../net.lm2#L27023):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -773,10 +809,12 @@ net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество катушек |
-| `coils` | `c.lmx_control_extra_nanomodbus_readonly_nmbs_bitfield_14336852a2` | битовое поле значений катушек |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество катушек |
+| `coils` | `const_nmbs_bitfield` | битовое поле значений катушек |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
@@ -786,7 +824,7 @@ nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L22237):**
+**Форма вызова [`nmbs_write_multiple_coils`](../net.lm2#L26985):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -804,10 +842,12 @@ net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_q
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | начальный адрес |
-| `quantity` | `c.uint16_t` | количество регистров |
-| `registers` | `c.lmx_control_extra_nanomodbus_readonly_uint16_t_ccda965c70` | array значений регистров |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | начальный адрес |
+| `quantity` | `uint16_t` | количество регистров |
+| `registers` | `const_uint16_t_ptr` | array значений регистров |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
@@ -817,7 +857,7 @@ nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , ui
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L22275):**
+**Форма вызова [`nmbs_write_multiple_registers`](../net.lm2#L27003):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -835,9 +875,11 @@ net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | адрес катушки |
-| `value` | `c.bool` | значение катушки |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | адрес катушки |
+| `value` | `native_bool` | значение катушки |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
@@ -847,7 +889,7 @@ nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool valu
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_single_coil`](../net.lm2#L22203):**
+**Форма вызова [`nmbs_write_single_coil`](../net.lm2#L26951):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -865,9 +907,11 @@ net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `nmbs` | `@c.nmbs_t` | pointer на instance nmbs_t |
-| `address` | `c.uint16_t` | адрес регистрации |
-| `value` | `c.uint16_t` | регистровое значение |
+| `nmbs` | `@nmbs_t` | pointer на instance nmbs_t |
+| `address` | `uint16_t` | адрес регистрации |
+| `value` | `uint16_t` | регистровое значение |
+
+**Тип результата LMX:** `nmbs_error`.
 
 ```c
 nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
@@ -877,7 +921,7 @@ nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint1
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
-**Форма вызова [`nmbs_write_single_register`](../net.lm2#L22219):**
+**Форма вызова [`nmbs_write_single_register`](../net.lm2#L26967):**
 
 ```lm2
 net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)

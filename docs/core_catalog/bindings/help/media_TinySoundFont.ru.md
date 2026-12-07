@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tml_message` | — |
+| `f` | `@tml_message` | — |
+
+**Тип результата LMX:** `TMLDEF_void`.
 
 ```c
 TMLDEF void tml_free ( tml_message * f )
@@ -21,9 +23,9 @@ TMLDEF void tml_free ( tml_message * f )
 
 Освободите всю memory связанного списка сообщений (также можно вызвать free() вручную)
 
-**Native result:** `TMLDEF void`.
+**Нативный результат:** `TMLDEF void`.
 
-**Форма вызова [`tml_free`](../audio.lm2#L584):**
+**Форма вызова [`tml_free`](../audio.lm2#L714):**
 
 ```lm2
 audio\TinySoundFont\tml_free(input_f)
@@ -41,12 +43,14 @@ audio\TinySoundFont\tml_free(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `first_message` | `@c.tml_message` | — |
+| `first_message` | `@tml_message` | — |
 | `used_channels` | `@int` | Будет установлено количество каналов, воспроизводящих ноты. |
 | `used_programs` | `@int` | Будет установлено количество используемых различных программ. |
 | `total_notes` | `@int` | Будет установлено общее количество примечаний к сообщениям. |
-| `time_first_note` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Будет установлено время первой заметки в сообщении. |
-| `time_length` | `c.lmx_media_TinySoundFont_unsigned_int_ec4353e6cf` | Будет установлено общее время в миллисекундах. |
+| `time_first_note` | `@uint` | Будет установлено время первой заметки в сообщении. |
+| `time_length` | `@uint` | Будет установлено общее время в миллисекундах. |
+
+**Тип результата LMX:** `TMLDEF_int`.
 
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
@@ -54,9 +58,9 @@ TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , in
 
 Получите информацию об этом загруженном файле MIDI, возвращает количество нот. NULL может быть передан для любого pointer выходного значения, если он не нужен. (т. е. 1, если используется канал 15, а не другой)
 
-**Native result:** `TMLDEF int`.
+**Нативный результат:** `TMLDEF int`.
 
-**Форма вызова [`tml_get_info`](../audio.lm2#L164):**
+**Форма вызова [`tml_get_info`](../audio.lm2#L252):**
 
 ```lm2
 audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_used_programs input_total_notes input_time_first_note input_time_length)
@@ -74,7 +78,9 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `set_tempo_message` | `@c.tml_message` | — |
+| `set_tempo_message` | `@tml_message` | — |
+
+**Тип результата LMX:** `TMLDEF_int`.
 
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
@@ -82,9 +88,9 @@ TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 
 Считайте значение темпа (микросекунды на четвертную ноту) из сообщения type TML_SET_TEMPO.
 
-**Native result:** `TMLDEF int`.
+**Нативный результат:** `TMLDEF int`.
 
-**Форма вызова [`tml_get_tempo_value`](../audio.lm2#L594):**
+**Форма вызова [`tml_get_tempo_value`](../audio.lm2#L724):**
 
 ```lm2
 audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
@@ -102,7 +108,9 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f` | — |
+| `stream` | `@struct_tml_stream` | — |
+
+**Тип результата LMX:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
@@ -110,9 +118,9 @@ TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 
 Общий method загрузки Midi с использованием приведенной выше structure stream.
 
-**Native result:** `TMLDEF tml_message *`.
+**Нативный результат:** `TMLDEF tml_message *`.
 
-**Форма вызова [`tml_load`](../audio.lm2#L55):**
+**Форма вызова [`tml_load`](../audio.lm2#L683):**
 
 ```lm2
 audio\TinySoundFont\tml_load(input_stream)
@@ -130,7 +138,9 @@ audio\TinySoundFont\tml_load(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
@@ -138,9 +148,9 @@ TMLDEF tml_message * tml_load_filename ( const char * filename )
 
 Непосредственно загрузите файл MIDI по пути к файлу .mid.
 
-**Native result:** `TMLDEF tml_message *`.
+**Нативный результат:** `TMLDEF tml_message *`.
 
-**Форма вызова [`tml_load_filename`](../audio.lm2#L23):**
+**Форма вызова [`tml_load_filename`](../audio.lm2#L103):**
 
 ```lm2
 audio\TinySoundFont\tml_load_filename(input_filename)
@@ -158,8 +168,10 @@ audio\TinySoundFont\tml_load_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `int` | — |
+
+**Тип результата LMX:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
@@ -167,9 +179,9 @@ TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 
 Загрузите файл MIDI из блока memory.
 
-**Native result:** `TMLDEF tml_message *`.
+**Нативный результат:** `TMLDEF tml_message *`.
 
-**Форма вызова [`tml_load_memory`](../audio.lm2#L130):**
+**Форма вызова [`tml_load_memory`](../audio.lm2#L176):**
 
 ```lm2
 audio\TinySoundFont\tml_load_memory(input_buffer input_size)
@@ -187,15 +199,17 @@ audio\TinySoundFont\tml_load_memory(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
+| `stream` | `@struct_tsf_stream` | — |
+
+**Тип результата LMX:** `@TMLDEF_tml_message`.
 
 ```c
 TMLDEF tml_message * tml_load_tsf_stream ( struct tsf_stream * stream )
 ```
 
-**Native result:** `TMLDEF tml_message *`.
+**Нативный результат:** `TMLDEF tml_message *`.
 
-**Форма вызова [`tml_load_tsf_stream`](../audio.lm2#L65):**
+**Форма вызова [`tml_load_tsf_stream`](../audio.lm2#L693):**
 
 ```lm2
 audio\TinySoundFont\tml_load_tsf_stream(input_stream)
@@ -215,7 +229,9 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
@@ -223,9 +239,9 @@ TSFDEF int tsf_active_voice_count ( tsf * f )
 
 Возвращает количество активных голосов
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_active_voice_count`](../audio.lm2#L605):**
+**Форма вызова [`tsf_active_voice_count`](../audio.lm2#L735):**
 
 ```lm2
 audio\TinySoundFont\tsf_active_voice_count(input_f)
@@ -243,9 +259,11 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**Тип результата LMX:** `@TSFDEF_const_char`.
 
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
@@ -253,9 +271,9 @@ TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int pre
 
 Возвращает имя пресета по банку и номеру пресета.
 
-**Native result:** `TSFDEF const char *`.
+**Нативный результат:** `TSFDEF const char *`.
 
-**Форма вызова [`tsf_bank_get_presetname`](../audio.lm2#L117):**
+**Форма вызова [`tsf_bank_get_presetname`](../audio.lm2#L230):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_number)
@@ -273,18 +291,20 @@ audio\TinySoundFont\tsf_bank_get_presetname(input_f input_bank input_preset_numb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_bank_note_off ( tsf * f , int bank , int preset_number , int key )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_bank_note_off`](../audio.lm2#L490):**
+**Форма вызова [`tsf_bank_note_off`](../audio.lm2#L562):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number input_key)
@@ -304,19 +324,21 @@ audio\TinySoundFont\tsf_bank_note_off(input_f input_bank input_preset_number inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
 | `key` | `int` | — |
 | `vel` | `float` | — |
 
+**Тип результата LMX:** `TSFDEF_int`.
+
 ```c
 TSFDEF int tsf_bank_note_on ( tsf * f , int bank , int preset_number , int key , float vel )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_bank_note_on`](../audio.lm2#L538):**
+**Форма вызова [`tsf_bank_note_on`](../audio.lm2#L626):**
 
 ```lm2
 audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number input_key input_vel)
@@ -336,16 +358,18 @@ audio\TinySoundFont\tsf_bank_note_on(input_f input_bank input_preset_number inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_pan ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF float`.
+**Нативный результат:** `TSFDEF float`.
 
-**Форма вызова [`tsf_channel_get_pan`](../audio.lm2#L206):**
+**Форма вызова [`tsf_channel_get_pan`](../audio.lm2#L294):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
@@ -365,16 +389,18 @@ audio\TinySoundFont\tsf_channel_get_pan(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_pitchrange ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF float`.
+**Нативный результат:** `TSFDEF float`.
 
-**Форма вызова [`tsf_channel_get_pitchrange`](../audio.lm2#L212):**
+**Форма вызова [`tsf_channel_get_pitchrange`](../audio.lm2#L300):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
@@ -394,16 +420,18 @@ audio\TinySoundFont\tsf_channel_get_pitchrange(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_pitchwheel ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_get_pitchwheel`](../audio.lm2#L235):**
+**Форма вызова [`tsf_channel_get_pitchwheel`](../audio.lm2#L323):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
@@ -423,16 +451,18 @@ audio\TinySoundFont\tsf_channel_get_pitchwheel(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_bank ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_get_preset_bank`](../audio.lm2#L241):**
+**Форма вызова [`tsf_channel_get_preset_bank`](../audio.lm2#L329):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
@@ -452,8 +482,10 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
@@ -461,9 +493,9 @@ TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 
 Получить текущие значения, установленные на каналах
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_get_preset_index`](../audio.lm2#L248):**
+**Форма вызова [`tsf_channel_get_preset_index`](../audio.lm2#L336):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
@@ -481,16 +513,18 @@ audio\TinySoundFont\tsf_channel_get_preset_index(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_get_preset_number ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_get_preset_number`](../audio.lm2#L254):**
+**Форма вызова [`tsf_channel_get_preset_number`](../audio.lm2#L342):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
@@ -510,16 +544,18 @@ audio\TinySoundFont\tsf_channel_get_preset_number(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_tuning ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF float`.
+**Нативный результат:** `TSFDEF float`.
 
-**Форма вызова [`tsf_channel_get_tuning`](../audio.lm2#L218):**
+**Форма вызова [`tsf_channel_get_tuning`](../audio.lm2#L306):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
@@ -539,16 +575,18 @@ audio\TinySoundFont\tsf_channel_get_tuning(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_float`.
 
 ```c
 TSFDEF float tsf_channel_get_volume ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF float`.
+**Нативный результат:** `TSFDEF float`.
 
-**Форма вызова [`tsf_channel_get_volume`](../audio.lm2#L224):**
+**Форма вызова [`tsf_channel_get_volume`](../audio.lm2#L312):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
@@ -568,18 +606,20 @@ audio\TinySoundFont\tsf_channel_get_volume(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `controller` | `int` | — |
 | `control_value` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_midi_control ( tsf * f , int channel , int controller , int control_value )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_midi_control`](../audio.lm2#L520):**
+**Форма вызова [`tsf_channel_midi_control`](../audio.lm2#L592):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_controller input_control_value)
@@ -599,17 +639,19 @@ audio\TinySoundFont\tsf_channel_midi_control(input_f input_channel input_control
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `key` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_note_off ( tsf * f , int channel , int key )
 ```
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_channel_note_off`](../audio.lm2#L378):**
+**Форма вызова [`tsf_channel_note_off`](../audio.lm2#L466):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
@@ -629,16 +671,18 @@ audio\TinySoundFont\tsf_channel_note_off(input_f input_channel input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_note_off_all ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_channel_note_off_all`](../audio.lm2#L265):**
+**Форма вызова [`tsf_channel_note_off_all`](../audio.lm2#L353):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
@@ -658,10 +702,12 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | номер канала |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
@@ -669,9 +715,9 @@ TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 
 Запуск или остановка воспроизведения нот на канале (необходимо установить предустановку канала) (tsf_channel_note_on возвращает 0 в случае неудачи выделения нового голоса, в противном случае 1)
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_note_on`](../audio.lm2#L456):**
+**Форма вызова [`tsf_channel_note_on`](../audio.lm2#L528):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_vel)
@@ -689,17 +735,19 @@ audio\TinySoundFont\tsf_channel_note_on(input_f input_channel input_key input_ve
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_bank ( tsf * f , int channel , int bank )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_bank`](../audio.lm2#L352):**
+**Форма вызова [`tsf_channel_set_bank`](../audio.lm2#L440):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
@@ -719,18 +767,20 @@ audio\TinySoundFont\tsf_channel_set_bank(input_f input_channel input_bank)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_bank_preset ( tsf * f , int channel , int bank , int preset_number )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_bank_preset`](../audio.lm2#L505):**
+**Форма вызова [`tsf_channel_set_bank_preset`](../audio.lm2#L577):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank input_preset_number)
@@ -750,17 +800,19 @@ audio\TinySoundFont\tsf_channel_set_bank_preset(input_f input_channel input_bank
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pan` | `float` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pan ( tsf * f , int channel , float pan )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_pan`](../audio.lm2#L299):**
+**Форма вызова [`tsf_channel_set_pan`](../audio.lm2#L387):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
@@ -780,17 +832,19 @@ audio\TinySoundFont\tsf_channel_set_pan(input_f input_channel input_pan)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pitch_range` | `float` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pitchrange ( tsf * f , int channel , float pitch_range )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_pitchrange`](../audio.lm2#L312):**
+**Форма вызова [`tsf_channel_set_pitchrange`](../audio.lm2#L400):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch_range)
@@ -810,17 +864,19 @@ audio\TinySoundFont\tsf_channel_set_pitchrange(input_f input_channel input_pitch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `pitch_wheel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_pitchwheel ( tsf * f , int channel , int pitch_wheel )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_pitchwheel`](../audio.lm2#L391):**
+**Форма вызова [`tsf_channel_set_pitchwheel`](../audio.lm2#L479):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch_wheel)
@@ -840,9 +896,11 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | номер канала |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_index )
@@ -850,9 +908,9 @@ TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_inde
 
 function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index). Pan: значение стереопанорамирования от 0.0 (слева) до 1.0. (справа) (по умолчанию 0.5 в центре) объем: линейный масштабный коэффициент объема (по умолчанию 1.0 полный) pitch_wheel: положение колеса шага от 0 до 16383 (по умолчанию 8192) без изменения высоты тона) pitch_range: диапазон pitch wheel в полутонах (по умолчанию 2.0, всего +/- 2 полутона) tuning: настройка всех звучащих voices в полутонах (по умолчанию 0.0, стандартная настройка (A440)) flag_sustain: 0 завершает notes, удерживаемые sustain, и отключает удержание sustain; иначе включает его (tsf_set_preset_number и set_bank_preset возвращают 0, если preset не существует, иначе 1) (tsf_channel_set_... возвращают 0, если новому channel требовалось allocation и оно не удалось, иначе 1)
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_presetindex`](../audio.lm2#L408):**
+**Форма вызова [`tsf_channel_set_presetindex`](../audio.lm2#L496):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
@@ -870,18 +928,20 @@ audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_pres
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `preset_number` | `int` | — |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2` | — |
+| `CPP_DEFAULT0` | `int_flag_mididrums` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_presetnumber ( tsf * f , int channel , int preset_number , int flag_mididrums CPP_DEFAULT0 )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_presetnumber`](../audio.lm2#L438):**
+**Форма вызова [`tsf_channel_set_presetnumber`](../audio.lm2#L608):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_preset_number input_CPP_DEFAULT0)
@@ -901,17 +961,19 @@ audio\TinySoundFont\tsf_channel_set_presetnumber(input_f input_channel input_pre
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `flag_sustain` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_sustain ( tsf * f , int channel , int flag_sustain )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_sustain`](../audio.lm2#L365):**
+**Форма вызова [`tsf_channel_set_sustain`](../audio.lm2#L453):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sustain)
@@ -931,17 +993,19 @@ audio\TinySoundFont\tsf_channel_set_sustain(input_f input_channel input_flag_sus
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `tuning` | `float` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_tuning ( tsf * f , int channel , float tuning )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_tuning`](../audio.lm2#L325):**
+**Форма вызова [`tsf_channel_set_tuning`](../audio.lm2#L413):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
@@ -961,17 +1025,19 @@ audio\TinySoundFont\tsf_channel_set_tuning(input_f input_channel input_tuning)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
 | `volume` | `float` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_channel_set_volume ( tsf * f , int channel , float volume )
 ```
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_channel_set_volume`](../audio.lm2#L338):**
+**Форма вызова [`tsf_channel_set_volume`](../audio.lm2#L426):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
@@ -991,16 +1057,18 @@ audio\TinySoundFont\tsf_channel_set_volume(input_f input_channel input_volume)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `channel` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_channel_sounds_off_all ( tsf * f , int channel )
 ```
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_channel_sounds_off_all`](../audio.lm2#L271):**
+**Форма вызова [`tsf_channel_sounds_off_all`](../audio.lm2#L359):**
 
 ```lm2
 audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
@@ -1020,7 +1088,9 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_close ( tsf * f )
@@ -1028,9 +1098,9 @@ TSFDEF void tsf_close ( tsf * f )
 
 Освободите memory, связанную с этим instance tsf.
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_close`](../audio.lm2#L627):**
+**Форма вызова [`tsf_close`](../audio.lm2#L745):**
 
 ```lm2
 audio\TinySoundFont\tsf_close(input_f)
@@ -1048,7 +1118,9 @@ audio\TinySoundFont\tsf_close(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**Тип результата LMX:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
@@ -1056,9 +1128,9 @@ TSFDEF tsf * tsf_copy ( tsf * f )
 
 Скопируйте instance tsf из существующего, также используйте tsf_close, чтобы закрыть его. Все скопированные instance tsf и их исходный instance связаны между собой и используют общий звуковой шрифт. Это позволяет загрузить звуковой шрифт только один раз, но использовать его для нескольких независимых воспроизведений. (Эта function не является thread-safe без блокировки.)
 
-**Native result:** `TSFDEF tsf *`.
+**Нативный результат:** `TSFDEF tsf *`.
 
-**Форма вызова [`tsf_copy`](../audio.lm2#L617):**
+**Форма вызова [`tsf_copy`](../audio.lm2#L769):**
 
 ```lm2
 audio\TinySoundFont\tsf_copy(input_f)
@@ -1076,7 +1148,9 @@ audio\TinySoundFont\tsf_copy(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
@@ -1084,9 +1158,9 @@ TSFDEF int tsf_get_presetcount ( const tsf * f )
 
 Возвращает количество пресетов в загруженном SoundFont.
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_get_presetcount`](../audio.lm2#L44):**
+**Форма вызова [`tsf_get_presetcount`](../audio.lm2#L672):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetcount(input_f)
@@ -1104,9 +1178,11 @@ audio\TinySoundFont\tsf_get_presetcount(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `bank` | `int` | — |
 | `preset_number` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
@@ -1114,9 +1190,9 @@ TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 
 Возвращает index пресета из банка и номера пресета или -1, если он не существует в загруженном SoundFont.
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_get_presetindex`](../audio.lm2#L103):**
+**Форма вызова [`tsf_get_presetindex`](../audio.lm2#L216):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
@@ -1134,8 +1210,10 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_media_TinySoundFont_readonly_tsf_21c1b0021f` | — |
+| `f` | `@const_tsf` | — |
 | `preset_index` | `int` | — |
+
+**Тип результата LMX:** `@TSFDEF_const_char`.
 
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
@@ -1143,9 +1221,9 @@ TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 
 Возвращает имя предустановленного index >= 0 и < tsf_get_presetcount().
 
-**Native result:** `TSFDEF const char *`.
+**Нативный результат:** `TSFDEF const char *`.
 
-**Форма вызова [`tsf_get_presetname`](../audio.lm2#L88):**
+**Форма вызова [`tsf_get_presetname`](../audio.lm2#L201):**
 
 ```lm2
 audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
@@ -1163,7 +1241,9 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.lmx_media_TinySoundFont_struct_tsf_stream_618f15c657` | — |
+| `stream` | `@struct_tsf_stream` | — |
+
+**Тип результата LMX:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
@@ -1171,9 +1251,9 @@ TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 
 Общий method загрузки SoundFont с использованием приведенной выше structure stream.
 
-**Native result:** `TSFDEF tsf *`.
+**Нативный результат:** `TSFDEF tsf *`.
 
-**Форма вызова [`tsf_load`](../audio.lm2#L75):**
+**Форма вызова [`tsf_load`](../audio.lm2#L703):**
 
 ```lm2
 audio\TinySoundFont\tsf_load(input_stream)
@@ -1191,7 +1271,9 @@ audio\TinySoundFont\tsf_load(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_media_TinySoundFont_readonly_char_2f58266bc3` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
@@ -1199,9 +1281,9 @@ TSFDEF tsf * tsf_load_filename ( const char * filename )
 
 Непосредственно загрузите SoundFont из пути к файлу .sf2.
 
-**Native result:** `TSFDEF tsf *`.
+**Нативный результат:** `TSFDEF tsf *`.
 
-**Форма вызова [`tsf_load_filename`](../audio.lm2#L33):**
+**Форма вызова [`tsf_load_filename`](../audio.lm2#L113):**
 
 ```lm2
 audio\TinySoundFont\tsf_load_filename(input_filename)
@@ -1219,8 +1301,10 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_media_TinySoundFont_readonly_void_9ac8cb098f` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `int` | — |
+
+**Тип результата LMX:** `@TSFDEF_tsf`.
 
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
@@ -1228,9 +1312,9 @@ TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 
 Загрузите SoundFont из блока memory
 
-**Native result:** `TSFDEF tsf *`.
+**Нативный результат:** `TSFDEF tsf *`.
 
-**Форма вызова [`tsf_load_memory`](../audio.lm2#L142):**
+**Форма вызова [`tsf_load_memory`](../audio.lm2#L188):**
 
 ```lm2
 audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
@@ -1248,9 +1332,11 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `preset_index` | `int` | — |
 | `key` | `int` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
@@ -1258,9 +1344,9 @@ TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 
 Остановить воспроизведение ноты (bank_note_off возвращает 0, если пресет не существует, в противном случае 1)
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_note_off`](../audio.lm2#L422):**
+**Форма вызова [`tsf_note_off`](../audio.lm2#L510):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
@@ -1278,7 +1364,9 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
@@ -1286,9 +1374,9 @@ TSFDEF void tsf_note_off_all ( tsf * f )
 
 Остановить воспроизведение всех нот (завершить сустейном и отпустить)
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_note_off_all`](../audio.lm2#L633):**
+**Форма вызова [`tsf_note_off_all`](../audio.lm2#L751):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_off_all(input_f)
@@ -1306,10 +1394,12 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `preset_index` | `int` | index предустановки >= 0 и < tsf_get_presetcount() |
 | `key` | `int` | обратите внимание, что значение между 0 и 127 (60  находится в середине C) |
 | `vel` | `float` | скорость как float между 0.0 (равна отметке) и 1.0 (полная) |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
@@ -1317,9 +1407,9 @@ TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 
 Начало воспроизведения банка нот: номер банка инструментов (альтернативный номер предустановки preset_index) preset_number:  (альтернатива preset_index) (tsf_note_on  возвращает 0, если не удалось выделить новый голос, в противном случае 1) (tsf_bank_note_on  возвращает 0, если пресет не существует или выделение не удалось, в противном случае 1)
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_note_on`](../audio.lm2#L474):**
+**Форма вызова [`tsf_note_on`](../audio.lm2#L546):**
 
 ```lm2
 audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
@@ -1337,18 +1427,20 @@ audio\TinySoundFont\tsf_note_on(input_f input_preset_index input_key input_vel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `buffer` | `@float` | — |
 | `samples` | `int` | — |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_render_float ( tsf * f , float * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
 ```
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_render_float`](../audio.lm2#L573):**
+**Форма вызова [`tsf_render_float`](../audio.lm2#L642):**
 
 ```lm2
 audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1368,10 +1460,12 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
-| `buffer` | `@c.short` | целевой buffer выборок размера * output_channels * sizeof(type) |
+| `f` | `@tsf` | — |
+| `buffer` | `@short` | целевой buffer выборок размера * output_channels * sizeof(type) |
 | `samples` | `int` | количество образцов для рендеринга |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_int_flag_mixing_f8d8997570` | — |
+| `CPP_DEFAULT0` | `int_flag_mixing` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
@@ -1379,9 +1473,9 @@ TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag
 
 Рендеринг выходных выборок в buffer. Вы можете визуализировать либо как signed значения bit 16 (tsf_render_short), либо как значения bit 32 float (tsf_render_float) flag_mixing: , если 0 сначала очищает buffer, в противном случае смешивайте с существующими данными).
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_render_short`](../audio.lm2#L557):**
+**Форма вызова [`tsf_render_short`](../audio.lm2#L661):**
 
 ```lm2
 audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CPP_DEFAULT0)
@@ -1399,7 +1493,9 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_reset ( tsf * f )
@@ -1407,9 +1503,9 @@ TSFDEF void tsf_reset ( tsf * f )
 
 Немедленно остановите воспроизведение всех нот и сбросьте все parameter канала.
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_reset`](../audio.lm2#L639):**
+**Форма вызова [`tsf_reset`](../audio.lm2#L757):**
 
 ```lm2
 audio\TinySoundFont\tsf_reset(input_f)
@@ -1427,8 +1523,10 @@ audio\TinySoundFont\tsf_reset(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `max_voices` | `int` | максимальное число для предварительного выделения и установки ограничения на |
+
+**Тип результата LMX:** `TSFDEF_int`.
 
 ```c
 TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
@@ -1436,9 +1534,9 @@ TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 
 Установите максимальное количество голосов для одновременного воспроизведения. В зависимости от звукового фонда одна нота может вызвать запуск множества новых голосов, поэтому не делайте это число слишком маленьким, иначе звуки могут не воспроизводиться. (tsf_set_max_voices возвращает 0, если выделение не удалось, в противном случае 1)
 
-**Native result:** `TSFDEF int`.
+**Нативный результат:** `TSFDEF int`.
 
-**Форма вызова [`tsf_set_max_voices`](../audio.lm2#L285):**
+**Форма вызова [`tsf_set_max_voices`](../audio.lm2#L373):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
@@ -1456,10 +1554,12 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
-| `outputmode` | `c.lmx_media_TinySoundFont_enum_TSFOutputMode_cac129003d` | моно или стерео и как упорядочиваются данные стереоканала |
+| `f` | `@tsf` | — |
+| `outputmode` | `enum_TSFOutputMode` | моно или стерео и как упорядочиваются данные стереоканала |
 | `samplerate` | `int` | количество выборок в секунду (выходная частота) |
-| `CPP_DEFAULT0` | `c.lmx_media_TinySoundFont_float_global_gain_db_6f0d0ad842` | — |
+| `CPP_DEFAULT0` | `float_global_gain_db` | — |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
@@ -1481,9 +1581,9 @@ TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int sampl
 
 Настройте parameter method рендеринга голоса global_gain_db: прирост громкости в децибелах (>0 означает выше, <0 означает ниже)
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_set_output`](../audio.lm2#L181):**
+**Форма вызова [`tsf_set_output`](../audio.lm2#L269):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
@@ -1501,8 +1601,10 @@ audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.tsf` | — |
+| `f` | `@tsf` | — |
 | `global_gain` | `float` | желаемый объем, где 1.0 равен 100% |
+
+**Тип результата LMX:** `TSFDEF_void`.
 
 ```c
 TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
@@ -1510,9 +1612,9 @@ TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 
 Установите глобальный выигрыш как коэффициент объема
 
-**Native result:** `TSFDEF void`.
+**Нативный результат:** `TSFDEF void`.
 
-**Форма вызова [`tsf_set_volume`](../audio.lm2#L194):**
+**Форма вызова [`tsf_set_volume`](../audio.lm2#L282):**
 
 ```lm2
 audio\TinySoundFont\tsf_set_volume(input_f input_global_gain)

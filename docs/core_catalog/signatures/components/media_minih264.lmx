@@ -625,19 +625,19 @@ C99SignatureData_media_minih264:
 
 C99Signatures_media_minih264:
     Facades:
-        H264E_encode :: video\minih264\mixed_ref_c_H264E_persist_t_ref_c_H264E_scratch_t_c_lmx_media_minih2_5b6830ca7e51\enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int
-        H264E_init :: video\minih264\mixed_ref_c_H264E_persist_t_c_lmx_media_minih264_readonly_H264E_crea_f239241b9486\enc_param_to_int
-        H264E_set_vbv_state :: video\minih264\mixed_ref_c_H264E_persist_t_int_int\enc_vbv_size_bytes_vbv_fullness_bytes_to_void
-        H264E_sizeof :: video\minih264\mixed_c_lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8_ref_int_ref_int\param_sizeof_persist_sizeof_scratch_to_int
+        H264E_encode :: video\minih264\mixed_ref_H264E_persist_t_ref_H264E_scratch_t_ref_const_H264E_run_pa_7c7a1f85a309\enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int
+        H264E_init :: video\minih264\mixed_ref_H264E_persist_t_ref_const_H264E_create_param_t\enc_param_to_int
+        H264E_set_vbv_state :: video\minih264\mixed_ref_H264E_persist_t_int_int\enc_vbv_size_bytes_vbv_fullness_bytes_to_void
+        H264E_sizeof :: video\minih264\mixed_ref_const_H264E_create_param_t_ref_int_ref_int\param_sizeof_persist_sizeof_scratch_to_int
     Native:
         FwdTransformResidual4x42 :: C99SignatureData_media_minih264\d_604173c3c3599dc1b865
         FwdTransformResidual4x42_neon :: C99SignatureData_media_minih264\d_604173c3c3599dc1b865
-        H264E_encode :: video\minih264\mixed_ref_c_H264E_persist_t_ref_c_H264E_scratch_t_c_lmx_media_minih2_5b6830ca7e51\enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int
+        H264E_encode :: video\minih264\mixed_ref_H264E_persist_t_ref_H264E_scratch_t_ref_const_H264E_run_pa_7c7a1f85a309\enc_scratch_run_param_frame_coded_data_sizeof_coded_data_to_int
         H264E_encode_one :: C99SignatureData_media_minih264\d_3880c48c0a288b18f214
-        H264E_init :: video\minih264\mixed_ref_c_H264E_persist_t_c_lmx_media_minih264_readonly_H264E_crea_f239241b9486\enc_param_to_int
+        H264E_init :: video\minih264\mixed_ref_H264E_persist_t_ref_const_H264E_create_param_t\enc_param_to_int
         H264E_init_one :: C99SignatureData_media_minih264\d_67afd8b1aa67383cc102
-        H264E_set_vbv_state :: video\minih264\mixed_ref_c_H264E_persist_t_int_int\enc_vbv_size_bytes_vbv_fullness_bytes_to_void
-        H264E_sizeof :: video\minih264\mixed_c_lmx_media_minih264_readonly_H264E_create_param_t_b7702f6ef8_ref_int_ref_int\param_sizeof_persist_sizeof_scratch_to_int
+        H264E_set_vbv_state :: video\minih264\mixed_ref_H264E_persist_t_int_int\enc_vbv_size_bytes_vbv_fullness_bytes_to_void
+        H264E_sizeof :: video\minih264\mixed_ref_const_H264E_create_param_t_ref_int_ref_int\param_sizeof_persist_sizeof_scratch_to_int
         H264E_sizeof_one :: C99SignatureData_media_minih264\d_2c335d6d0747d8f477d0
         TransformResidual4x4 :: C99SignatureData_media_minih264\d_e74def98b6b2a3d22099
         TransformResidual4x4_neon :: C99SignatureData_media_minih264\d_055f9250684d6f753014

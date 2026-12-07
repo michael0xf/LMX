@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_sound:
     []char: component "bundles_extra:cute_sound"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_sound.lmx"
     []char: methodGuide "help/bundles_extra_cute_sound.md#method-capi_148441c4effa8003"
     Brief:
@@ -41,7 +42,7 @@ C99Help_bundles_extra_cute_sound:
     ---
     Examples:
         usage:
-            c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: audio
+            @audio\cute_sound\const_cs_audio_source_t: audio
             return: int
             run:
                 return: audio\cs_get_channel_count(audio)
@@ -54,10 +55,10 @@ C99Help_bundles_extra_cute_sound:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect the channel count of a prepared mono PCM source."
         behavior:
-            c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: audio
+            @audio\cute_sound\const_cs_audio_source_t: audio
             return: int
             check:
-                c.lmx_bundles_extra_cute_sound_readonly_cs_audio_source_t_afbe031c11: input00_00 audio
+                @audio\cute_sound\const_cs_audio_source_t: input00_00 audio
                 int: actual00 C99Help_bundles_extra_cute_sound\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

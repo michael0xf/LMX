@@ -29,11 +29,11 @@
 | `r`, `v` | Выходные массивы по три координаты: положение в km, скорость в km/s. |
 | `epoch`, `opsmode` | Эпоха и выбранный режим SGP4 при инициализации. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104)
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L124)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104):**
+  **Форма вызова [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L124):**
 
   ```lm2
   orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -45,11 +45,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e5b083b5177ef7f8).
 
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128):**
+  **Форма вызова [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148):**
 
   ```lm2
   orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -61,11 +61,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_9b9904d9db6a9cfc).
 
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142):**
+  **Форма вызова [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162):**
 
   ```lm2
   orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -77,11 +77,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_fb4d76cc4ddbd5fc).
 
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165):**
+  **Форма вызова [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185):**
 
   ```lm2
   orbit\sgp4\dspace(input_tc input_rec)
@@ -93,11 +93,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_3ed810363f5a1837).
 
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201):**
+  **Форма вызова [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221):**
 
   ```lm2
   orbit\sgp4\getgravconst(input_whichconst input_rec)
@@ -109,7 +109,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_335838512bf0a658).
 
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33)
 
   -----------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4.894961212823059. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13):**
+  **Форма вызова [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33):**
 
   ```lm2
   orbit\sgp4\gstime(input_jdut1)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545).
 
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L174)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L154):**
+  **Форма вызова [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L174):**
 
   ```lm2
   orbit\sgp4\initl(input_epoch input_rec)
@@ -149,11 +149,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_c8c3fa1d86f6a2b3).
 
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L189)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L209)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L189):**
+  **Форма вызова [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L209):**
 
   ```lm2
   orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -165,11 +165,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_66143cc0ee8ca1e7).
 
-- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L218)
+- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L238)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L218):**
+  **Форма вызова [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L238):**
 
   ```lm2
   orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -181,11 +181,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_8d2e944f9c998fbb).
 
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46)
 
   -----------------------------------------------------------------------------
 
-  **Форма вызова [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26):**
+  **Форма вызова [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46):**
 
   ```lm2
   orbit\sgp4\sgp4init(input_opsmode input_satrec)
@@ -223,7 +223,7 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
 Проверка ожидает нативный результат: `4.894961212823059 ± 0.000000000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L54)
+[Пример LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [Проверка LMX](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -237,9 +237,9 @@ C99Help_orbits_sgp4\Examples\usage\run()
 | `r`, `v` | Выходные массивы из трёх координат: km и km/s. |
 | `rec`, `str` | Состояние орбиты и текст эпохи TLE для `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260)
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L265)
 
-  **Форма вызова [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260):**
+  **Форма вызова [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L265):**
 
   ```lm2
   orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -251,9 +251,9 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_140d403250088d3c).
 
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 
-  **Форма вызова [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245):**
+  **Форма вызова [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280):**
 
   ```lm2
   orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -265,9 +265,9 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_11f80119cd8d76ac).
 
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250)
 
-  **Форма вызова [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230):**
+  **Форма вызова [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250):**
 
   ```lm2
   orbit\sgp4\parseEpoch(input_rec input_str)
@@ -279,9 +279,9 @@ C99Help_orbits_sgp4\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_0a7762e8915ff483).
 
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293)
 
-  **Форма вызова [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273):**
+  **Форма вызова [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293):**
 
   ```lm2
   orbit\sgp4\parseLines(input_tle input_line1 input_line2)

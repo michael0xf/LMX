@@ -15,11 +15,13 @@
 |---|---|---|
 | `value` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_abs ( int value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -29,7 +31,7 @@ math\ea_libc\lmx_ea_abs(-17)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 17. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`lmx_ea_abs`](../math.lm2#L1388):**
+**Форма вызова [`lmx_ea_abs`](../math.lm2#L1327):**
 
 ```lm2
 math\ea_libc\lmx_ea_abs(input_value)
@@ -49,19 +51,21 @@ math\ea_libc\lmx_ea_abs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
-| `base` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `key` | `const_void_ptr` | — |
+| `base` | `const_void_ptr` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_bsearch ( const void * key , const void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L1945):**
+**Форма вызова [`lmx_ea_bsearch`](../seq.lm2#L2306):**
 
 ```lm2
 seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
@@ -84,13 +88,15 @@ seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_com
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * lmx_ea_calloc ( size_t count , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_calloc`](../os.lm2#L3685):**
+**Форма вызова [`lmx_ea_calloc`](../os.lm2#L4664):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
@@ -113,13 +119,15 @@ os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
 | `a` | `int` | — |
 | `b` | `int` | — |
 
+**Тип результата LMX:** `div_t`.
+
 ```c
 div_t lmx_ea_div ( int a , int b )
 ```
 
-**Native result:** `div_t`.
+**Нативный результат:** `div_t`.
 
-**Форма вызова [`lmx_ea_div`](../math.lm2#L1379):**
+**Форма вызова [`lmx_ea_div`](../math.lm2#L1318):**
 
 ```lm2
 math\ea_libc\lmx_ea_div(input_a input_b)
@@ -141,13 +149,15 @@ math\ea_libc\lmx_ea_div(input_a input_b)
 |---|---|---|
 | `value` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_ea_fabs ( double value )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1357):**
+**Форма вызова [`lmx_ea_fabs`](../math.lm2#L1286):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabs(input_value)
@@ -169,13 +179,15 @@ math\ea_libc\lmx_ea_fabs(input_value)
 |---|---|---|
 | `value` | `float` | — |
 
+**Тип результата LMX:** `float`.
+
 ```c
 float lmx_ea_fabsf ( float value )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1367):**
+**Форма вызова [`lmx_ea_fabsf`](../math.lm2#L1296):**
 
 ```lm2
 math\ea_libc\lmx_ea_fabsf(input_value)
@@ -197,13 +209,15 @@ math\ea_libc\lmx_ea_fabsf(input_value)
 |---|---|---|
 | `value` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_fls ( int value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_fls`](../math.lm2#L1393):**
+**Форма вызова [`lmx_ea_fls`](../math.lm2#L1332):**
 
 ```lm2
 math\ea_libc\lmx_ea_fls(input_value)
@@ -223,15 +237,17 @@ math\ea_libc\lmx_ea_fls(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.long` | — |
+| `value` | `long` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_flsl ( long value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1347):**
+**Форма вызова [`lmx_ea_flsl`](../math.lm2#L1383):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsl(input_value)
@@ -251,15 +267,17 @@ math\ea_libc\lmx_ea_flsl(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `value` | `longlong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_flsll ( long long value )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1317):**
+**Форма вызова [`lmx_ea_flsll`](../math.lm2#L1413):**
 
 ```lm2
 math\ea_libc\lmx_ea_flsll(input_value)
@@ -282,15 +300,17 @@ math\ea_libc\lmx_ea_flsll(input_value)
 | `base` | `@` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_heapsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L1961):**
+**Форма вызова [`lmx_ea_heapsort`](../seq.lm2#L2322):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
@@ -314,15 +334,17 @@ seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 | `context` | `@` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
+| `compare` | `context_comparator` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_heapsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L1993):**
+**Форма вызова [`lmx_ea_heapsort_r`](../seq.lm2#L2354):**
 
 ```lm2
 seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
@@ -342,15 +364,17 @@ seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.intmax_t` | — |
+| `value` | `intmax_t` | — |
+
+**Тип результата LMX:** `intmax_t`.
 
 ```c
 intmax_t lmx_ea_imaxabs ( intmax_t value )
 ```
 
-**Native result:** `intmax_t`.
+**Нативный результат:** `intmax_t`.
 
-**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1287):**
+**Форма вызова [`lmx_ea_imaxabs`](../math.lm2#L1353):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -370,16 +394,18 @@ math\ea_libc\lmx_ea_imaxabs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.intmax_t` | — |
-| `b` | `c.intmax_t` | — |
+| `a` | `intmax_t` | — |
+| `b` | `intmax_t` | — |
+
+**Тип результата LMX:** `imaxdiv_t`.
 
 ```c
 imaxdiv_t lmx_ea_imaxdiv ( intmax_t a , intmax_t b )
 ```
 
-**Native result:** `imaxdiv_t`.
+**Нативный результат:** `imaxdiv_t`.
 
-**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1278):**
+**Форма вызова [`lmx_ea_imaxdiv`](../math.lm2#L1344):**
 
 ```lm2
 math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -401,13 +427,15 @@ math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isalnum ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1307):**
+**Форма вызова [`lmx_ea_isalnum`](../text.lm2#L1446):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalnum(input_ch)
@@ -429,13 +457,15 @@ text\ea_libc\lmx_ea_isalnum(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isalpha ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1312):**
+**Форма вызова [`lmx_ea_isalpha`](../text.lm2#L1451):**
 
 ```lm2
 text\ea_libc\lmx_ea_isalpha(input_ch)
@@ -457,13 +487,15 @@ text\ea_libc\lmx_ea_isalpha(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isascii ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1317):**
+**Форма вызова [`lmx_ea_isascii`](../text.lm2#L1456):**
 
 ```lm2
 text\ea_libc\lmx_ea_isascii(input_ch)
@@ -485,13 +517,15 @@ text\ea_libc\lmx_ea_isascii(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isblank ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1322):**
+**Форма вызова [`lmx_ea_isblank`](../text.lm2#L1461):**
 
 ```lm2
 text\ea_libc\lmx_ea_isblank(input_ch)
@@ -513,13 +547,15 @@ text\ea_libc\lmx_ea_isblank(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_iscntrl ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1327):**
+**Форма вызова [`lmx_ea_iscntrl`](../text.lm2#L1466):**
 
 ```lm2
 text\ea_libc\lmx_ea_iscntrl(input_ch)
@@ -541,13 +577,15 @@ text\ea_libc\lmx_ea_iscntrl(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isdigit ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1332):**
+**Форма вызова [`lmx_ea_isdigit`](../text.lm2#L1471):**
 
 ```lm2
 text\ea_libc\lmx_ea_isdigit(input_ch)
@@ -569,13 +607,15 @@ text\ea_libc\lmx_ea_isdigit(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isgraph ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1337):**
+**Форма вызова [`lmx_ea_isgraph`](../text.lm2#L1476):**
 
 ```lm2
 text\ea_libc\lmx_ea_isgraph(input_ch)
@@ -597,13 +637,15 @@ text\ea_libc\lmx_ea_isgraph(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_islower ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_islower`](../text.lm2#L1342):**
+**Форма вызова [`lmx_ea_islower`](../text.lm2#L1481):**
 
 ```lm2
 text\ea_libc\lmx_ea_islower(input_ch)
@@ -625,13 +667,15 @@ text\ea_libc\lmx_ea_islower(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isprint ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1347):**
+**Форма вызова [`lmx_ea_isprint`](../text.lm2#L1486):**
 
 ```lm2
 text\ea_libc\lmx_ea_isprint(input_ch)
@@ -653,13 +697,15 @@ text\ea_libc\lmx_ea_isprint(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_ispunct ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1352):**
+**Форма вызова [`lmx_ea_ispunct`](../text.lm2#L1491):**
 
 ```lm2
 text\ea_libc\lmx_ea_ispunct(input_ch)
@@ -681,13 +727,15 @@ text\ea_libc\lmx_ea_ispunct(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isspace ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1357):**
+**Форма вызова [`lmx_ea_isspace`](../text.lm2#L1496):**
 
 ```lm2
 text\ea_libc\lmx_ea_isspace(input_ch)
@@ -709,13 +757,15 @@ text\ea_libc\lmx_ea_isspace(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isupper ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1362):**
+**Форма вызова [`lmx_ea_isupper`](../text.lm2#L1501):**
 
 ```lm2
 text\ea_libc\lmx_ea_isupper(input_ch)
@@ -735,15 +785,17 @@ text\ea_libc\lmx_ea_isupper(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswalnum ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L8489):**
+**Форма вызова [`lmx_ea_iswalnum`](../text.lm2#L9840):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
@@ -763,15 +815,17 @@ text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswalpha ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L8494):**
+**Форма вызова [`lmx_ea_iswalpha`](../text.lm2#L9845):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
@@ -791,15 +845,17 @@ text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswblank ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L8499):**
+**Форма вызова [`lmx_ea_iswblank`](../text.lm2#L9850):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
@@ -819,15 +875,17 @@ text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswcntrl ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L8504):**
+**Форма вызова [`lmx_ea_iswcntrl`](../text.lm2#L9855):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
@@ -847,15 +905,17 @@ text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswdigit ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L8509):**
+**Форма вызова [`lmx_ea_iswdigit`](../text.lm2#L9860):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
@@ -875,15 +935,17 @@ text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswgraph ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L8514):**
+**Форма вызова [`lmx_ea_iswgraph`](../text.lm2#L9865):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
@@ -903,15 +965,17 @@ text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswlower ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L8519):**
+**Форма вызова [`lmx_ea_iswlower`](../text.lm2#L9870):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
@@ -931,15 +995,17 @@ text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswprint ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L8524):**
+**Форма вызова [`lmx_ea_iswprint`](../text.lm2#L9875):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
@@ -959,15 +1025,17 @@ text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswpunct ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L8529):**
+**Форма вызова [`lmx_ea_iswpunct`](../text.lm2#L9880):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
@@ -987,15 +1055,17 @@ text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswspace ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L8534):**
+**Форма вызова [`lmx_ea_iswspace`](../text.lm2#L9885):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
@@ -1015,15 +1085,17 @@ text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswupper ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L8539):**
+**Форма вызова [`lmx_ea_iswupper`](../text.lm2#L9890):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
@@ -1043,15 +1115,17 @@ text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_iswxdigit ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L8544):**
+**Форма вызова [`lmx_ea_iswxdigit`](../text.lm2#L9895):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
@@ -1073,13 +1147,15 @@ text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_isxdigit ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1367):**
+**Форма вызова [`lmx_ea_isxdigit`](../text.lm2#L1506):**
 
 ```lm2
 text\ea_libc\lmx_ea_isxdigit(input_ch)
@@ -1099,15 +1175,17 @@ text\ea_libc\lmx_ea_isxdigit(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.long` | — |
+| `value` | `long` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long lmx_ea_labs ( long value )
 ```
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`lmx_ea_labs`](../math.lm2#L1338):**
+**Форма вызова [`lmx_ea_labs`](../math.lm2#L1374):**
 
 ```lm2
 math\ea_libc\lmx_ea_labs(input_value)
@@ -1127,16 +1205,18 @@ math\ea_libc\lmx_ea_labs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.long` | — |
-| `b` | `c.long` | — |
+| `a` | `long` | — |
+| `b` | `long` | — |
+
+**Тип результата LMX:** `ldiv_t`.
 
 ```c
 ldiv_t lmx_ea_ldiv ( long a , long b )
 ```
 
-**Native result:** `ldiv_t`.
+**Нативный результат:** `ldiv_t`.
 
-**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1329):**
+**Форма вызова [`lmx_ea_ldiv`](../math.lm2#L1365):**
 
 ```lm2
 math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -1156,15 +1236,17 @@ math\ea_libc\lmx_ea_ldiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `value` | `longlong` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long lmx_ea_llabs ( long long value )
 ```
 
-**Native result:** `long long`.
+**Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1308):**
+**Форма вызова [`lmx_ea_llabs`](../math.lm2#L1404):**
 
 ```lm2
 math\ea_libc\lmx_ea_llabs(input_value)
@@ -1184,16 +1266,18 @@ math\ea_libc\lmx_ea_llabs(input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_long_long_83c60dc631` | — |
+| `a` | `longlong` | — |
+| `b` | `longlong` | — |
+
+**Тип результата LMX:** `lldiv_t`.
 
 ```c
 lldiv_t lmx_ea_lldiv ( long long a , long long b )
 ```
 
-**Native result:** `lldiv_t`.
+**Нативный результат:** `lldiv_t`.
 
-**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1299):**
+**Форма вызова [`lmx_ea_lldiv`](../math.lm2#L1395):**
 
 ```lm2
 math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -1213,17 +1297,19 @@ math\ea_libc\lmx_ea_lldiv(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `value` | `int` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_memchr ( const void * src , int value , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memchr`](../os.lm2#L3615):**
+**Форма вызова [`lmx_ea_memchr`](../os.lm2#L4594):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
@@ -1243,17 +1329,19 @@ os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `a` | `const_void_ptr` | — |
+| `b` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_memcmp ( const void * a , const void * b , size_t n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L3601):**
+**Форма вызова [`lmx_ea_memcmp`](../os.lm2#L4580):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
@@ -1274,16 +1362,18 @@ os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | — |
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_memcpy ( void * dst , const void * src , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L3652):**
+**Форма вызова [`lmx_ea_memcpy`](../os.lm2#L4631):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
@@ -1303,18 +1393,20 @@ os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hay` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `hay` | `const_void_ptr` | — |
 | `hay_n` | `size_t` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `needle` | `const_void_ptr` | — |
 | `needle_n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_memmem ( const void * hay , size_t hay_n , const void * needle , size_t needle_n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmem`](../os.lm2#L3638):**
+**Форма вызова [`lmx_ea_memmem`](../os.lm2#L4617):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
@@ -1335,16 +1427,18 @@ os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dst` | `@` | — |
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_memmove ( void * dst , const void * src , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memmove`](../os.lm2#L3659):**
+**Форма вызова [`lmx_ea_memmove`](../os.lm2#L4638):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
@@ -1364,17 +1458,19 @@ os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_bundles_extra_ea_libc_readonly_void_977e1835b1` | — |
+| `src` | `const_void_ptr` | — |
 | `value` | `int` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * lmx_ea_memrchr ( const void * src , int value , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L3622):**
+**Форма вызова [`lmx_ea_memrchr`](../os.lm2#L4601):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
@@ -1398,13 +1494,15 @@ os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
 | `value` | `int` | — |
 | `n` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * lmx_ea_memset ( void * dst , int value , size_t n )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`lmx_ea_memset`](../os.lm2#L3673):**
+**Форма вызова [`lmx_ea_memset`](../os.lm2#L4652):**
 
 ```lm2
 os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
@@ -1427,15 +1525,15 @@ os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
 | `base` | `@` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_readonly_void_readonly_void_bdd57819e8` | — |
+| `compare` | `comparator` | — |
 
 ```c
 void lmx_ea_qsort ( void * base , size_t count , size_t size , int ( * compare ) ( const void * , const void * ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L1975):**
+**Форма вызова [`lmx_ea_qsort`](../seq.lm2#L2336):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
@@ -1459,15 +1557,15 @@ seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 | `context` | `@` | — |
-| `compare` | `c.lmx_bundles_extra_ea_libc_int_void_readonly_void_readonly_void_23ac475e4e` | — |
+| `compare` | `context_comparator` | — |
 
 ```c
 void lmx_ea_qsort_r ( void * base , size_t count , size_t size , void * context , int ( * compare ) ( void * , const void * , const void * ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2009):**
+**Форма вызова [`lmx_ea_qsort_r`](../seq.lm2#L2370):**
 
 ```lm2
 seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
@@ -1487,13 +1585,15 @@ seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_rand ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand`](../random.lm2#L207):**
+**Форма вызова [`lmx_ea_rand`](../random.lm2#L287):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand()
@@ -1513,15 +1613,17 @@ random\ea_libc\lmx_ea_rand()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_bundles_extra_ea_libc_unsigned_int_deb30ac336` | — |
+| `state` | `@uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_rand_r ( unsigned int * state )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L198):**
+**Форма вызова [`lmx_ea_rand_r`](../random.lm2#L297):**
 
 ```lm2
 random\ea_libc\lmx_ea_rand_r(input_state)
@@ -1541,15 +1643,15 @@ random\ea_libc\lmx_ea_rand_r(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `unsigned` | — |
+| `seed` | `uint` | — |
 
 ```c
 void lmx_ea_srand ( unsigned int seed )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_ea_srand`](../random.lm2#L216):**
+**Форма вызова [`lmx_ea_srand`](../random.lm2#L306):**
 
 ```lm2
 random\ea_libc\lmx_ea_srand(input_seed)
@@ -1569,16 +1671,18 @@ random\ea_libc\lmx_ea_srand(input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strchr ( const char * s , int c )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1421):**
+**Форма вызова [`lmx_ea_strchr`](../text.lm2#L1560):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchr(input_s input_c)
@@ -1598,16 +1702,18 @@ text\ea_libc\lmx_ea_strchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strchrnul ( const char * s , int c )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1427):**
+**Форма вызова [`lmx_ea_strchrnul`](../text.lm2#L1566):**
 
 ```lm2
 text\ea_libc\lmx_ea_strchrnul(input_s input_c)
@@ -1627,16 +1733,18 @@ text\ea_libc\lmx_ea_strchrnul(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_strcmp ( const char * a , const char * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1229):**
+**Форма вызова [`lmx_ea_strcmp`](../text.lm2#L1368):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcmp(input_a input_b)
@@ -1656,16 +1764,18 @@ text\ea_libc\lmx_ea_strcmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_strcoll ( const char * a , const char * b )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1235):**
+**Форма вызова [`lmx_ea_strcoll`](../text.lm2#L1374):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcoll(input_a input_b)
@@ -1685,16 +1795,18 @@ text\ea_libc\lmx_ea_strcoll(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `reject` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `reject` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t lmx_ea_strcspn ( const char * s , const char * reject )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1279):**
+**Форма вызова [`lmx_ea_strcspn`](../text.lm2#L1418):**
 
 ```lm2
 text\ea_libc\lmx_ea_strcspn(input_s input_reject)
@@ -1714,15 +1826,17 @@ text\ea_libc\lmx_ea_strcspn(input_s input_reject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strdup ( const char * s )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1288):**
+**Форма вызова [`lmx_ea_strdup`](../text.lm2#L1427):**
 
 ```lm2
 text\ea_libc\lmx_ea_strdup(input_s)
@@ -1742,15 +1856,17 @@ text\ea_libc\lmx_ea_strdup(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t lmx_ea_strlen ( const char * s )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1297):**
+**Форма вызова [`lmx_ea_strlen`](../text.lm2#L1436):**
 
 ```lm2
 text\ea_libc\lmx_ea_strlen(input_s)
@@ -1770,17 +1886,19 @@ text\ea_libc\lmx_ea_strlen(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `b` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_strncmp ( const char * a , const char * b , size_t n )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1396):**
+**Форма вызова [`lmx_ea_strncmp`](../text.lm2#L1535):**
 
 ```lm2
 text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
@@ -1800,16 +1918,18 @@ text\ea_libc\lmx_ea_strncmp(input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strndup ( const char * s , size_t n )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1483):**
+**Форма вызова [`lmx_ea_strndup`](../text.lm2#L1622):**
 
 ```lm2
 text\ea_libc\lmx_ea_strndup(input_s input_n)
@@ -1829,16 +1949,18 @@ text\ea_libc\lmx_ea_strndup(input_s input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `max_n` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t lmx_ea_strnlen ( const char * s , size_t max_n )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1472):**
+**Форма вызова [`lmx_ea_strnlen`](../text.lm2#L1611):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
@@ -1858,17 +1980,19 @@ text\ea_libc\lmx_ea_strnlen(input_s input_max_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `needle` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strnstr ( const char * s , const char * needle , size_t n )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1409):**
+**Форма вызова [`lmx_ea_strnstr`](../text.lm2#L1548):**
 
 ```lm2
 text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
@@ -1888,16 +2012,18 @@ text\ea_libc\lmx_ea_strnstr(input_s input_needle input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `accept` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strpbrk ( const char * s , const char * accept )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1246):**
+**Форма вызова [`lmx_ea_strpbrk`](../text.lm2#L1385):**
 
 ```lm2
 text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
@@ -1917,16 +2043,18 @@ text\ea_libc\lmx_ea_strpbrk(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `c` | `int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strrchr ( const char * s , int c )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1433):**
+**Форма вызова [`lmx_ea_strrchr`](../text.lm2#L1572):**
 
 ```lm2
 text\ea_libc\lmx_ea_strrchr(input_s input_c)
@@ -1946,16 +2074,18 @@ text\ea_libc\lmx_ea_strrchr(input_s input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `accept` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `accept` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t lmx_ea_strspn ( const char * s , const char * accept )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1257):**
+**Форма вызова [`lmx_ea_strspn`](../text.lm2#L1396):**
 
 ```lm2
 text\ea_libc\lmx_ea_strspn(input_s input_accept)
@@ -1975,16 +2105,18 @@ text\ea_libc\lmx_ea_strspn(input_s input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
-| `needle` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
+| `needle` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strstr ( const char * s , const char * needle )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1268):**
+**Форма вызова [`lmx_ea_strstr`](../text.lm2#L1407):**
 
 ```lm2
 text\ea_libc\lmx_ea_strstr(input_s input_needle)
@@ -2005,15 +2137,17 @@ text\ea_libc\lmx_ea_strstr(input_s input_needle)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@char` | — |
-| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `delimiters` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strtok ( char * s , const char * delimiters )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1495):**
+**Форма вызова [`lmx_ea_strtok`](../text.lm2#L1634):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
@@ -2034,16 +2168,18 @@ text\ea_libc\lmx_ea_strtok(input_s input_delimiters)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `s` | `@char` | — |
-| `delimiters` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `delimiters` | `const_char_ptr` | — |
 | `state` | `@@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * lmx_ea_strtok_r ( char * s , const char * delimiters , char * * state )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1509):**
+**Форма вызова [`lmx_ea_strtok_r`](../text.lm2#L1648):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
@@ -2063,17 +2199,19 @@ text\ea_libc\lmx_ea_strtok_r(input_s input_delimiters input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
 | `base` | `int` | — |
+
+**Тип результата LMX:** `longlong`.
 
 ```c
 long long lmx_ea_strtoll ( const char * s , char * * end , int base )
 ```
 
-**Native result:** `long long`.
+**Нативный результат:** `long long`.
 
-**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1447):**
+**Форма вызова [`lmx_ea_strtoll`](../text.lm2#L1586):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
@@ -2093,17 +2231,19 @@ text\ea_libc\lmx_ea_strtoll(input_s input_end input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_bundles_extra_ea_libc_readonly_char_4de764520c` | — |
+| `s` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
 | `base` | `int` | — |
+
+**Тип результата LMX:** `ulonglong`.
 
 ```c
 unsigned long long lmx_ea_strtoull ( const char * s , char * * end , int base )
 ```
 
-**Native result:** `unsigned long long`.
+**Нативный результат:** `unsigned long long`.
 
-**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1460):**
+**Форма вызова [`lmx_ea_strtoull`](../text.lm2#L1599):**
 
 ```lm2
 text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
@@ -2125,13 +2265,15 @@ text\ea_libc\lmx_ea_strtoull(input_s input_end input_base)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_toascii ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1372):**
+**Форма вызова [`lmx_ea_toascii`](../text.lm2#L1511):**
 
 ```lm2
 text\ea_libc\lmx_ea_toascii(input_ch)
@@ -2153,13 +2295,15 @@ text\ea_libc\lmx_ea_toascii(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_tolower ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1377):**
+**Форма вызова [`lmx_ea_tolower`](../text.lm2#L1516):**
 
 ```lm2
 text\ea_libc\lmx_ea_tolower(input_ch)
@@ -2181,13 +2325,15 @@ text\ea_libc\lmx_ea_tolower(input_ch)
 |---|---|---|
 | `ch` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmx_ea_toupper ( int ch )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1382):**
+**Форма вызова [`lmx_ea_toupper`](../text.lm2#L1521):**
 
 ```lm2
 text\ea_libc\lmx_ea_toupper(input_ch)
@@ -2207,15 +2353,17 @@ text\ea_libc\lmx_ea_toupper(input_ch)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `lmx_ea_wint_t`.
 
 ```c
 lmx_ea_wint_t lmx_ea_towlower ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `lmx_ea_wint_t`.
+**Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towlower`](../text.lm2#L8475):**
+**Форма вызова [`lmx_ea_towlower`](../text.lm2#L9826):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
@@ -2235,15 +2383,17 @@ text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wint_t` | — |
+| `codepoint` | `lmx_ea_wint_t` | — |
+
+**Тип результата LMX:** `lmx_ea_wint_t`.
 
 ```c
 lmx_ea_wint_t lmx_ea_towupper ( lmx_ea_wint_t codepoint )
 ```
 
-**Native result:** `lmx_ea_wint_t`.
+**Нативный результат:** `lmx_ea_wint_t`.
 
-**Форма вызова [`lmx_ea_towupper`](../text.lm2#L8480):**
+**Форма вызова [`lmx_ea_towupper`](../text.lm2#L9831):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
@@ -2263,16 +2413,18 @@ text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_bundles_extra_ea_libc_readonly_lmx_ea_wchar_t_55b07ed1d9` | — |
+| `text` | `@const_lmx_ea_wchar_t` | — |
 | `count` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_wcswidth ( const lmx_ea_wchar_t * text , size_t count )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L8556):**
+**Форма вызова [`lmx_ea_wcswidth`](../text.lm2#L9907):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
@@ -2292,15 +2444,17 @@ text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `codepoint` | `c.lmx_ea_wchar_t` | — |
+| `codepoint` | `lmx_ea_wchar_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int lmx_ea_wcwidth ( lmx_ea_wchar_t codepoint )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L8465):**
+**Форма вызова [`lmx_ea_wcwidth`](../text.lm2#L9806):**
 
 ```lm2
 text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)

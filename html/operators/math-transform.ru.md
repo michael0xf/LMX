@@ -12,9 +12,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37405) | Компактное FFT со смешанными основаниями. |
-| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L38289) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
-| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37653) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
+| KISS FFT | [Справка](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40251) | Компактное FFT со смешанными основаниями. |
+| wavelib | [Справка](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L41295) | Дискретные, пакетные и непрерывные вейвлет-преобразования. |
+| PFFFT | [Справка](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L40579) | FFT одинарной и двойной точности с выровненными буферами и ограничениями размера для конкретного преобразования. |
 
 ## Содержание
 
@@ -36,11 +36,11 @@
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Спектры двух сигналов, место для спектра их свёртки и коэффициент масштаба. |
 | `mem`, `lenmem` | Готовая память плана и её размер в байтах; запрос размера позволяет подготовить её заранее. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429)
+- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41403)
 
   hsfft.c
 
-  **Форма вызова [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429):**
+  **Форма вызова [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L41403):**
 
   ```lm2
   math\transform\wavelib\fft_init(input_N input_sgn)
@@ -52,11 +52,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f17cead4809255ae).
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441)
+- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41415)
 
   реальный.с
 
-  **Форма вызова [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441):**
+  **Форма вызова [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41415):**
 
   ```lm2
   math\transform\wavelib\fft_real_init(input_N input_sgn)
@@ -68,11 +68,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f9816f5992956126).
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564)
+- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40421)
 
   передовой комплекс FFT
 
-  **Форма вызова [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564):**
+  **Форма вызова [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40421):**
 
   ```lm2
   math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
@@ -84,11 +84,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_efbe456a765fdfa1).
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572)
+- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40429)
 
   обратный комплекс FFT
 
-  **Форма вызова [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572):**
+  **Форма вызова [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40429):**
 
   ```lm2
   math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
@@ -100,11 +100,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4d486dcd91cde067).
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428)
+- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40443)
 
   kiss_fft(cfg,in_out_buf)
 
-  **Форма вызова [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428):**
+  **Форма вызова [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40443):**
 
   ```lm2
   math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
@@ -116,11 +116,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_fe71bec71a4ba0fb).
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589)
+- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392)
 
   kiss_fft_alloc
 
-  **Форма вызова [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589):**
+  **Форма вызова [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -132,11 +132,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_8318dc5908d4364d).
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620)
+- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40546)
 
   Очищает часть memory, которая управляется внутри. Вызывать не обязательно, но перед выходом вы можете очистить выходные данные compiler.
 
-  **Форма вызова [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620):**
+  **Форма вызова [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40546):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_cleanup()
@@ -148,7 +148,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_6b5e51bf4cb6ae9f).
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414)
+- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40280)
 
   Возвращает наименьшее integer k, такое, что k>=n и k имеет только множители "fast" (2,3,5)
 
@@ -160,7 +160,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 18. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414):**
+  **Форма вызова [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40280):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_next_fast_size(input_n)
@@ -172,11 +172,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4488a19c73e22051).
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444)
+- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40459)
 
   Более общая версия вышеуказанной function. Он считывает входные данные из каждой N-й выборки.
 
-  **Форма вызова [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444):**
+  **Форма вызова [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40459):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
@@ -188,11 +188,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_55a4d7c587d73fca).
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458)
+- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473)
 
   Это работает, рассматривая одно измерение за раз.
 
-  **Форма вызова [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458):**
+  **Форма вызова [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
@@ -204,9 +204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_c4861bb39d1b570d).
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533)
+- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40358)
 
-  **Форма вызова [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533):**
+  **Форма вызова [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40358):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -218,11 +218,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_e00b29335be3d451).
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487)
+- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40502)
 
   dims[0] должны быть четными
 
-  **Форма вызова [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487):**
+  **Форма вызова [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40502):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
@@ -234,9 +234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4ca8e1bfccf3006f).
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550)
+- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40375)
 
-  **Форма вызова [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550):**
+  **Форма вызова [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40375):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -248,11 +248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_853c2de1df470a8e).
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473)
+- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40488)
 
   входные временные данные имеют dims[0] X dims[1] X ... X dims[ndims-1] скалярные точки выходные данные частоты имеют dims[0] X dims[1] X ... X dims[ndims-1]/2+1 комплексные точки
 
-  **Форма вызова [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473):**
+  **Форма вызова [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40488):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
@@ -264,11 +264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_4214401cc8fa50ce).
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515)
+- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40530)
 
   нффт должно быть четным
 
-  **Форма вызова [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515):**
+  **Форма вызова [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40530):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
@@ -280,9 +280,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_a3e765d3dfc10e81).
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604)
+- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407)
 
-  **Форма вызова [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604):**
+  **Форма вызова [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -294,11 +294,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_1bd7eeaf6e1b9b01).
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501)
+- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40516)
 
   Входные данные времени имеют скалярные точки nfft. Выходные данные частоты имеют комплексные точки nfft/2+1 .
 
-  **Форма вызова [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501):**
+  **Форма вызова [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40516):**
 
   ```lm2
   math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
@@ -310,11 +310,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_kissfft.ru.md#method-capi_f184bbf783bbdf1e).
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124)
+- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40765)
 
   Выполните быструю свертку.
 
-  **Форма вызова [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124):**
+  **Форма вызова [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40765):**
 
   ```lm2
   math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -326,9 +326,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_8e7e537cd920f1cf).
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171)
+- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41167)
 
-  **Форма вызова [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171):**
+  **Форма вызова [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41167):**
 
   ```lm2
   math\transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -340,9 +340,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_afff1c9f7173eae8).
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152)
+- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L41148)
 
-  **Форма вызова [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152):**
+  **Форма вызова [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L41148):**
 
   ```lm2
   math\transform\pffft\pffastconv_free(input_arg1)
@@ -354,11 +354,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_23848ec2258efce2).
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200)
+- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L41196)
 
   обнаружить вкус compiler
 
-  **Форма вызова [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200):**
+  **Форма вызова [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L41196):**
 
   ```lm2
   math\transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -370,11 +370,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_096bbfdadcade5ba).
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033)
+- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40674)
 
   подготовьтесь к выполнению быстрой свертки 'filterLen' с входными данными 'blockLen'. Выходные данные 'blockLen' могут быть больше, чтобы обеспечить быструю свертку.
 
-  **Форма вызова [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033):**
+  **Форма вызова [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40674):**
 
   ```lm2
   math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -396,9 +396,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_9c5dbab43042a659).
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157)
+- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41153)
 
-  **Форма вызова [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157):**
+  **Форма вызова [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41153):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_free(input_arg1)
@@ -410,11 +410,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_625135b660c577ff).
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207)
+- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41203)
 
   buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-  **Форма вызова [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207):**
+  **Форма вызова [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41203):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -426,9 +426,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_3c43fd9c8cec40c2).
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189)
+- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41185)
 
-  **Форма вызова [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189):**
+  **Форма вызова [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41185):**
 
   ```lm2
   math\transform\pffft\pffft_destroy_setup(input_arg1)
@@ -440,11 +440,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_bb07286e208ce8a1).
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679)
+- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40638)
 
   простой помощник для определения степени 2 - возвращает bool
 
-  **Форма вызова [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679):**
+  **Форма вызова [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40638):**
 
   ```lm2
   math\transform\pffft\pffft_is_power_of_two(input_N)
@@ -456,11 +456,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_188a6ab40bb54de2).
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047)
+- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40688)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
 
-  **Форма вызова [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047):**
+  **Форма вызова [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40688):**
 
   ```lm2
   math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
@@ -472,11 +472,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a3e174b4f11c18dc).
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662)
+- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41133)
 
   простой помощник для получения минимально возможного размера FFT
 
-  **Форма вызова [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662):**
+  **Форма вызова [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41133):**
 
   ```lm2
   math\transform\pffft\pffft_min_fft_size(input_transform)
@@ -488,11 +488,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_9e60a93b1dd3493c).
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096)
+- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40737)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-  **Форма вызова [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096):**
+  **Форма вызова [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40737):**
 
   ```lm2
   math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
@@ -504,11 +504,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_f1cd2a169f04671b).
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080)
+- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40721)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-  **Форма вызова [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080):**
+  **Форма вызова [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40721):**
 
   ```lm2
   math\transform\pffft\pffft_new_setup(input_N input_transform)
@@ -520,11 +520,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_c3302ee56493b5a8).
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685)
+- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40644)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-  **Форма вызова [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685):**
+  **Форма вызова [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40644):**
 
   ```lm2
   math\transform\pffft\pffft_next_power_of_two(input_N)
@@ -536,11 +536,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_59749e9a3e6b7a49).
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134)
+- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L41093)
 
   идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
 
-  **Форма вызова [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134):**
+  **Форма вызова [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L41093):**
 
   ```lm2
   math\transform\pffft\pffft_simd_arch()
@@ -552,11 +552,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ac88ada43f30995a).
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143)
+- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L41102)
 
   вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
 
-  **Форма вызова [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143):**
+  **Форма вызова [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L41102):**
 
   ```lm2
   math\transform\pffft\pffft_simd_size()
@@ -568,11 +568,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_e894367463387d6e).
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877)
+- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L41072)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
-  **Форма вызова [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877):**
+  **Форма вызова [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L41072):**
 
   ```lm2
   math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -584,11 +584,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_33ae0ce19380a7d3).
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888)
+- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L41083)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
-  **Форма вызова [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888):**
+  **Форма вызова [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L41083):**
 
   ```lm2
   math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -600,11 +600,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_b49ad375cea68ddd).
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977)
+- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffft_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
-  **Форма вызова [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977):**
+  **Форма вызова [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034):**
 
   ```lm2
   math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -616,11 +616,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_7a606ef8e29c59c0).
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996)
+- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40943)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
-  **Форма вызова [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996):**
+  **Форма вызова [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40943):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -632,11 +632,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_db5b7a515f1cb600).
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944)
+- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40983)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944):**
+  **Форма вызова [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40983):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -648,11 +648,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_b4aee48f806e89dc).
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924)
+- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L41014)
 
   устаревший синоним для pffft_zconvolve_scale()
 
-  **Форма вызова [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924):**
+  **Форма вызова [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L41014):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -664,11 +664,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_0e75a16e23f8f315).
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957)
+- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40996)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957):**
+  **Форма вызова [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40996):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -680,11 +680,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_9a3fe418ccbf59b2).
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015)
+- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40962)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. . Без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер Transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
-  **Форма вызова [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015):**
+  **Форма вызова [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40962):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -696,11 +696,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_dad96c7b27d27536).
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905)
+- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L41051)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
-  **Форма вызова [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905):**
+  **Форма вызова [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L41051):**
 
   ```lm2
   math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -712,9 +712,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_83cd2482efaad04e).
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162)
+- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41158)
 
-  **Форма вызова [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162):**
+  **Форма вызова [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41158):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_free(input_arg1)
@@ -726,11 +726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_00bd0b300b25ffa7).
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214)
+- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41210)
 
   buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-  **Форма вызова [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214):**
+  **Форма вызова [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41210):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -742,9 +742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ba4a1fea26e1dd13).
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180)
+- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41176)
 
-  **Форма вызова [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180):**
+  **Форма вызова [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41176):**
 
   ```lm2
   math\transform\pffft\pffftd_destroy_setup(input_arg1)
@@ -756,11 +756,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_111168c5ab8ee2d3).
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691)
+- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40650)
 
   простой помощник для определения степени 2 - возвращает bool
 
-  **Форма вызова [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691):**
+  **Форма вызова [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40650):**
 
   ```lm2
   math\transform\pffft\pffftd_is_power_of_two(input_N)
@@ -772,11 +772,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a99734d03a6e4910).
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054)
+- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40695)
 
   простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
 
-  **Форма вызова [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054):**
+  **Форма вызова [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40695):**
 
   ```lm2
   math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
@@ -788,11 +788,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_4829caf128e34c20).
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668)
+- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41139)
 
   простой помощник для получения минимально возможного размера FFT
 
-  **Форма вызова [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668):**
+  **Форма вызова [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41139):**
 
   ```lm2
   math\transform\pffft\pffftd_min_fft_size(input_transform)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cf0de83186bac8aa).
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105)
+- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40746)
 
   определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-  **Форма вызова [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105):**
+  **Форма вызова [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40746):**
 
   ```lm2
   math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
@@ -820,11 +820,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_584b5da861efd983).
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067)
+- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40708)
 
   подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-  **Форма вызова [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067):**
+  **Форма вызова [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40708):**
 
   ```lm2
   math\transform\pffft\pffftd_new_setup(input_N input_transform)
@@ -836,11 +836,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_ea58aafe997c0eef).
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697)
+- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40656)
 
   простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-  **Форма вызова [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697):**
+  **Форма вызова [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40656):**
 
   ```lm2
   math\transform\pffft\pffftd_next_power_of_two(input_N)
@@ -872,11 +872,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_08308df63450de47).
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738)
+- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40913)
 
   Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
 
-  **Форма вызова [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738):**
+  **Форма вызова [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40913):**
 
   ```lm2
   math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -888,11 +888,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_5362253430a56a22).
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749)
+- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40924)
 
   Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
-  **Форма вызова [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749):**
+  **Форма вызова [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40924):**
 
   ```lm2
   math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -904,11 +904,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a8d6ae5f8030bab3).
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717)
+- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40875)
 
   Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffftd_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
-  **Форма вызова [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717):**
+  **Форма вызова [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40875):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -920,11 +920,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cfd896b40ad5fd76).
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768)
+- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40784)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
-  **Форма вызова [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768):**
+  **Форма вызова [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40784):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -936,11 +936,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_5da5784b4b91239c).
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826)
+- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40824)
 
   Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826):**
+  **Форма вызова [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40824):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -952,11 +952,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_d6952572548f3dd4).
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806)
+- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40855)
 
   устаревший синоним для pffftd_zconvolve_scale()
 
-  **Форма вызова [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806):**
+  **Форма вызова [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40855):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -968,11 +968,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_cf0edb3ec8e6e267).
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839)
+- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40837)
 
   Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
-  **Форма вызова [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839):**
+  **Форма вызова [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40837):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -984,11 +984,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_abc7542406b96db3).
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787)
+- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40803)
 
   Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. , без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
-  **Форма вызова [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787):**
+  **Форма вызова [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40803):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1000,11 +1000,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pffft.ru.md#method-capi_a1632329012c18dc).
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856)
+- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40892)
 
   вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
-  **Форма вызова [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856):**
+  **Форма вызова [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40892):**
 
   ```lm2
   math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
@@ -1038,7 +1038,7 @@ C99Help_base_kissfft\Examples\usage\run()
 
 Проверка ожидает нативный результат: `18`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1077,7 +1077,7 @@ Examples:
 
 Проверка ожидает нативный результат: `32`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1092,9 +1092,9 @@ Examples:
 | `ext`, `extension`, `dwtop` | Способ продолжения границ и вариант вычисления DWT. |
 | `dt`, `s0`, `dj` | Шаг исходного сигнала, начальный масштаб и шаг по масштабам CWT. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L38452)
+- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41444)
 
-  **Форма вызова [`cwt`](../../docs/core_catalog/bindings/math.lm2#L38452):**
+  **Форма вызова [`cwt`](../../docs/core_catalog/bindings/math.lm2#L41444):**
 
   ```lm2
   math\transform\wavelib\cwt(input_wt input_inp)
@@ -1106,9 +1106,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d675fb6f8a0a8996).
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296)
+- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41332)
 
-  **Форма вызова [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296):**
+  **Форма вызова [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41332):**
 
   ```lm2
   math\transform\wavelib\cwt_free(input_object)
@@ -1120,9 +1120,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_bc0457d07f3f13ac).
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526)
+- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41433)
 
-  **Форма вызова [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526):**
+  **Форма вызова [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41433):**
 
   ```lm2
   math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -1134,9 +1134,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_de5b76bbc2a5a5df).
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304)
+- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41340)
 
-  **Форма вызова [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304):**
+  **Форма вызова [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41340):**
 
   ```lm2
   math\transform\wavelib\cwt_summary(input_wt)
@@ -1148,9 +1148,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a89e9ec527fed634).
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L38781)
+- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41768)
 
-  **Форма вызова [`dwt`](../../docs/core_catalog/bindings/math.lm2#L38781):**
+  **Форма вызова [`dwt`](../../docs/core_catalog/bindings/math.lm2#L41768):**
 
   ```lm2
   math\transform\wavelib\dwt(input_wt input_inp)
@@ -1162,9 +1162,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_895eada2929b4390).
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685)
+- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672)
 
-  **Форма вызова [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685):**
+  **Форма вызова [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672):**
 
   ```lm2
   math\transform\wavelib\dwt2(input_wt input_inp)
@@ -1176,7 +1176,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_91055192f2ec3460).
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406)
+- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41380)
 
   **Пример LMX:**
 
@@ -1186,7 +1186,7 @@ Examples:
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406):**
+  **Форма вызова [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41380):**
 
   ```lm2
   math\transform\wavelib\getCWTScaleLength(input_N)
@@ -1206,9 +1206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_0c1d0e18a62c03e8).
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L38508)
+- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41500)
 
-  **Форма вызова [`icwt`](../../docs/core_catalog/bindings/math.lm2#L38508):**
+  **Форма вызова [`icwt`](../../docs/core_catalog/bindings/math.lm2#L41500):**
 
   ```lm2
   math\transform\wavelib\icwt(input_wt input_cwtop)
@@ -1220,9 +1220,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d6cd8b2ded2a6820).
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L38804)
+- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41791)
 
-  **Форма вызова [`idwt`](../../docs/core_catalog/bindings/math.lm2#L38804):**
+  **Форма вызова [`idwt`](../../docs/core_catalog/bindings/math.lm2#L41791):**
 
   ```lm2
   math\transform\wavelib\idwt(input_wt input_dwtop)
@@ -1234,9 +1234,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5279029d14eeb6b2).
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730)
+- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41717)
 
-  **Форма вызова [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730):**
+  **Форма вызова [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L41717):**
 
   ```lm2
   math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -1248,9 +1248,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f4b9fc531a026ab8).
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810)
+- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41797)
 
-  **Форма вызова [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810):**
+  **Форма вызова [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L41797):**
 
   ```lm2
   math\transform\wavelib\imodwt(input_wt input_dwtop)
@@ -1262,9 +1262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a8e56604ba74221f).
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737)
+- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41724)
 
-  **Форма вызова [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737):**
+  **Форма вызова [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41724):**
 
   ```lm2
   math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -1276,9 +1276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_eb8b5adcab67359f).
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L38787)
+- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41774)
 
-  **Форма вызова [`modwt`](../../docs/core_catalog/bindings/math.lm2#L38787):**
+  **Форма вызова [`modwt`](../../docs/core_catalog/bindings/math.lm2#L41774):**
 
   ```lm2
   math\transform\wavelib\modwt(input_wt input_inp)
@@ -1290,9 +1290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4cbfdb077a9212a6).
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691)
+- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41678)
 
-  **Форма вызова [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691):**
+  **Форма вызова [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L41678):**
 
   ```lm2
   math\transform\wavelib\modwt2(input_wt input_inp)
@@ -1312,9 +1312,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b0e045fa22c4dbad).
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497)
+- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41489)
 
-  **Форма вызова [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497):**
+  **Форма вызова [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41489):**
 
   ```lm2
   math\transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -1326,9 +1326,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_6480121d76a261bc).
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469)
+- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41461)
 
-  **Форма вызова [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469):**
+  **Форма вызова [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41461):**
 
   ```lm2
   math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -1340,9 +1340,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_2b8053aa691877ca).
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486)
+- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41478)
 
-  **Форма вызова [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486):**
+  **Форма вызова [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41478):**
 
   ```lm2
   math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -1354,9 +1354,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4fc875d5f0ca72b6).
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673)
+- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41660)
 
-  **Форма вызова [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673):**
+  **Форма вызова [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41660):**
 
   ```lm2
   math\transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -1368,9 +1368,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a96fe56d3993c3d2).
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770)
+- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41757)
 
-  **Форма вызова [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770):**
+  **Форма вызова [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41757):**
 
   ```lm2
   math\transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -1404,7 +1404,7 @@ C99Help_base_wavelib\Examples\usage\run()
 
 Проверка ожидает нативный результат: `4`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1420,9 +1420,9 @@ C99Help_base_wavelib\Examples\usage\run()
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Сигнал или матрица входных данных и коэффициенты; `rows` задаёт число строк двумерного случая. |
 | `denoised`, `thresh`, `level` | Выходной сигнал после удаления шума, способ порога и выбранный уровень. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417)
+- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41391)
 
-  **Форма вызова [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417):**
+  **Форма вызова [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L41391):**
 
   ```lm2
   math\transform\wavelib\conv_init(input_N input_L)
@@ -1458,9 +1458,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_db1209f59b05c66c).
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907)
+- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41513)
 
-  **Форма вызова [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907):**
+  **Форма вызова [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41513):**
 
   ```lm2
   math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -1472,9 +1472,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_f6555ebbfb3adab5).
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622)
+- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41609)
 
-  **Форма вызова [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622):**
+  **Форма вызова [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L41609):**
 
   ```lm2
   math\transform\wavelib\dwpt(input_wt input_inp)
@@ -1486,9 +1486,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_43f032a6b968a7fa).
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651)
+- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41638)
 
-  **Форма вызова [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651):**
+  **Форма вызова [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41638):**
 
   ```lm2
   math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -1500,9 +1500,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e570752fc1ab069e).
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634)
+- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41621)
 
-  **Форма вызова [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634):**
+  **Форма вызова [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41621):**
 
   ```lm2
   math\transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -1514,9 +1514,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4a1f3d25be4691a1).
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831)
+- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41818)
 
-  **Форма вызова [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831):**
+  **Форма вызова [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41818):**
 
   ```lm2
   math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -1528,9 +1528,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_868cb5a788edd286).
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837)
+- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41824)
 
-  **Форма вызова [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837):**
+  **Форма вызова [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41824):**
 
   ```lm2
   math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -1542,9 +1542,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4e368fa64c89e437).
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843)
+- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41830)
 
-  **Форма вызова [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843):**
+  **Форма вызова [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41830):**
 
   ```lm2
   math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -1556,9 +1556,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b2f5e120252935c9).
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717)
+- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41704)
 
-  **Форма вызова [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717):**
+  **Форма вызова [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41704):**
 
   ```lm2
   math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -1570,9 +1570,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_7decb97f79f1ddb0).
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894)
+- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41881)
 
-  **Форма вызова [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894):**
+  **Форма вызова [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41881):**
 
   ```lm2
   math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -1584,9 +1584,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_60ebd134b37cc450).
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877)
+- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41864)
 
-  **Форма вызова [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877):**
+  **Форма вызова [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41864):**
 
   ```lm2
   math\transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -1598,9 +1598,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_beeaeb65e382cfa3).
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662)
+- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41649)
 
-  **Форма вызова [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662):**
+  **Форма вызова [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L41649):**
 
   ```lm2
   math\transform\wavelib\idwpt(input_wt input_dwtop)
@@ -1612,9 +1612,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_9db07e5a0b125fec).
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L38820)
+- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41807)
 
-  **Форма вызова [`iswt`](../../docs/core_catalog/bindings/math.lm2#L38820):**
+  **Форма вызова [`iswt`](../../docs/core_catalog/bindings/math.lm2#L41807):**
 
   ```lm2
   math\transform\wavelib\iswt(input_wt input_swtop)
@@ -1626,9 +1626,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_d5e7efd9b40849da).
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749)
+- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41736)
 
-  **Форма вызова [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749):**
+  **Форма вызова [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L41736):**
 
   ```lm2
   math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -1640,11 +1640,11 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5f9fa70e79c28176).
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613)
+- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40539)
 
   освободить все кэшированные object
 
-  **Форма вызова [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613):**
+  **Форма вызова [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40539):**
 
   ```lm2
   math\transform\kissfft\kfc_cleanup()
@@ -1664,9 +1664,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_953e0b2b1aed8f89).
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611)
+- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41598)
 
-  **Форма вызова [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611):**
+  **Форма вызова [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41598):**
 
   ```lm2
   math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -1678,9 +1678,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a065b04b72bbe16a).
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598)
+- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41585)
 
-  **Форма вызова [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598):**
+  **Форма вызова [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41585):**
 
   ```lm2
   math\transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -1724,9 +1724,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4590f3bda001078f).
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760)
+- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41747)
 
-  **Форма вызова [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760):**
+  **Форма вызова [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41747):**
 
   ```lm2
   math\transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -1738,9 +1738,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e417438a54aed4ef).
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854)
+- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41841)
 
-  **Форма вызова [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854):**
+  **Форма вызова [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41841):**
 
   ```lm2
   math\transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -1760,9 +1760,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b628ba5f93808aad).
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L38793)
+- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41780)
 
-  **Форма вызова [`swt`](../../docs/core_catalog/bindings/math.lm2#L38793):**
+  **Форма вызова [`swt`](../../docs/core_catalog/bindings/math.lm2#L41780):**
 
   ```lm2
   math\transform\wavelib\swt(input_wt input_inp)
@@ -1774,9 +1774,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b772e5a05fcfeb27).
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L38697)
+- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41684)
 
-  **Форма вызова [`swt2`](../../docs/core_catalog/bindings/math.lm2#L38697):**
+  **Форма вызова [`swt2`](../../docs/core_catalog/bindings/math.lm2#L41684):**
 
   ```lm2
   math\transform\wavelib\swt2(input_wt input_inp)
@@ -1796,9 +1796,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_70adcb569b4fe9bf).
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331)
+- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41908)
 
-  **Форма вызова [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331):**
+  **Форма вызова [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L41908):**
 
   ```lm2
   math\transform\wavelib\wave_free(input_object)
@@ -1810,9 +1810,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_a03d2a1a7379fb65).
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314)
+- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L41303)
 
-  **Форма вызова [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314):**
+  **Форма вызова [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L41303):**
 
   ```lm2
   math\transform\wavelib\wave_init(input_wname)
@@ -1824,9 +1824,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_32b928228bb44578).
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323)
+- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41900)
 
-  **Форма вызова [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323):**
+  **Форма вызова [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41900):**
 
   ```lm2
   math\transform\wavelib\wave_summary(input_obj)
@@ -1838,9 +1838,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_8769c93ac9a85ba3).
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340)
+- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41927)
 
-  **Форма вызова [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340):**
+  **Форма вызова [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41927):**
 
   ```lm2
   math\transform\wavelib\wpt_free(input_object)
@@ -1852,9 +1852,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_163639cb77e47a2a).
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574)
+- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41561)
 
-  **Форма вызова [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574):**
+  **Форма вызова [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41561):**
 
   ```lm2
   math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -1866,9 +1866,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_6b5751ec676b5fc7).
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348)
+- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41935)
 
-  **Форма вызова [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348):**
+  **Форма вызова [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41935):**
 
   ```lm2
   math\transform\wavelib\wpt_summary(input_wt)
@@ -1880,9 +1880,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_acd1d5ad4a3e735e).
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357)
+- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41954)
 
-  **Форма вызова [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357):**
+  **Форма вызова [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41954):**
 
   ```lm2
   math\transform\wavelib\wt2_free(input_wt)
@@ -1894,9 +1894,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_496716d982e9e6dc).
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560)
+- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41547)
 
-  **Форма вызова [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560):**
+  **Форма вызова [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41547):**
 
   ```lm2
   math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -1908,9 +1908,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_e417b9633363c89d).
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362)
+- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41959)
 
-  **Форма вызова [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362):**
+  **Форма вызова [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41959):**
 
   ```lm2
   math\transform\wavelib\wt2_summary(input_wt)
@@ -1922,9 +1922,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_21eee4040705c64e).
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371)
+- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41978)
 
-  **Форма вызова [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371):**
+  **Форма вызова [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L41978):**
 
   ```lm2
   math\transform\wavelib\wt_free(input_object)
@@ -1936,9 +1936,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_b2b384b494bafc16).
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542)
+- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41529)
 
-  **Форма вызова [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542):**
+  **Форма вызова [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L41529):**
 
   ```lm2
   math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -1950,9 +1950,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_5376050f6d67c1a1).
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379)
+- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41986)
 
-  **Форма вызова [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379):**
+  **Форма вызова [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41986):**
 
   ```lm2
   math\transform\wavelib\wt_summary(input_wt)
@@ -1964,9 +1964,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_32fcd698d8ec8ca5).
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L38865)
+- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41852)
 
-  **Форма вызова [`wtree`](../../docs/core_catalog/bindings/math.lm2#L38865):**
+  **Форма вызова [`wtree`](../../docs/core_catalog/bindings/math.lm2#L41852):**
 
   ```lm2
   math\transform\wavelib\wtree(input_wt input_inp)
@@ -1978,9 +1978,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_1728cff4783058d9).
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388)
+- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L42005)
 
-  **Форма вызова [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388):**
+  **Форма вызова [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L42005):**
 
   ```lm2
   math\transform\wavelib\wtree_free(input_object)
@@ -1992,9 +1992,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_4c69c8588e95ea15).
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587)
+- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41574)
 
-  **Форма вызова [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587):**
+  **Форма вызова [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41574):**
 
   ```lm2
   math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -2006,9 +2006,9 @@ C99Help_base_wavelib\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_wavelib.ru.md#method-capi_3cdd0875904a0ed8).
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396)
+- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L42013)
 
-  **Форма вызова [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396):**
+  **Форма вызова [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L42013):**
 
   ```lm2
   math\transform\wavelib\wtree_summary(input_wt)

@@ -11,24 +11,24 @@ C99SignatureData_netsurf_extra_libwapcaplet:
 
 C99Signatures_netsurf_extra_libwapcaplet:
     Facades:
-        lwc_intern_string :: text\libwapcaplet\mixed_c_lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e_size_6482168a2555\s_slen_ret_to_c_lwc_error
-        lwc_intern_substring :: text\libwapcaplet\mixed_ref_c_lwc_string_size_t_size_t_ref_ref_c_lwc_string\str_ssoffset_sslen_ret_to_c_lwc_error
-        lwc_iterate_strings :: text\libwapcaplet\mixed_c_lwc_iteration_callback_fn_ref_\cb_pw_to_void
-        lwc_string_caseless_hash_value :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_c_lwc_hash\str_hash_to_c_lwc_error
-        lwc_string_caseless_isequal_f546403665630b2b :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_c_lwc_string_ref_c_bool\str1_str2_ret_to_c_lwc_error
-        lwc_string_destroy :: text\libwapcaplet\ref_c_lwc_string\str_to_void
-        lwc_string_ref_2f48884dda930af0 :: text\libwapcaplet\ref_c_lwc_string\str
-        lwc_string_tolower :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_ref_c_lwc_string\str_ret_to_c_lwc_error
+        lwc_intern_string :: text\libwapcaplet\mixed_const_char_ptr_size_t_ref_ref_lwc_string\s_slen_ret_to_lwc_error
+        lwc_intern_substring :: text\libwapcaplet\mixed_ref_lwc_string_size_t_size_t_ref_ref_lwc_string\str_ssoffset_sslen_ret_to_lwc_error
+        lwc_iterate_strings :: text\libwapcaplet\mixed_lwc_iteration_callback_fn_ref_\cb_pw_to_void
+        lwc_string_caseless_hash_value :: text\libwapcaplet\mixed_ref_lwc_string_ref_lwc_hash\str_hash_to_lwc_error
+        lwc_string_caseless_isequal_f546403665630b2b :: text\libwapcaplet\mixed_ref_lwc_string_ref_lwc_string_ref_native_bool\str1_str2_ret_to_lwc_error
+        lwc_string_destroy :: text\libwapcaplet\ref_lwc_string\str_to_void
+        lwc_string_ref_2f48884dda930af0 :: text\libwapcaplet\ref_lwc_string\str
+        lwc_string_tolower :: text\libwapcaplet\mixed_ref_lwc_string_ref_ref_lwc_string\str_ret_to_lwc_error
     Native:
         lwc__intern_caseless_string :: C99SignatureData_netsurf_extra_libwapcaplet\d_194b4fb140ec6d8c3901
-        lwc_intern_string :: text\libwapcaplet\mixed_c_lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e_size_6482168a2555\s_slen_ret_to_c_lwc_error
-        lwc_intern_substring :: text\libwapcaplet\mixed_ref_c_lwc_string_size_t_size_t_ref_ref_c_lwc_string\str_ssoffset_sslen_ret_to_c_lwc_error
-        lwc_iterate_strings :: text\libwapcaplet\mixed_c_lwc_iteration_callback_fn_ref_\cb_pw_to_void
-        lwc_string_caseless_hash_value :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_c_lwc_hash\str_hash_to_c_lwc_error
-        lwc_string_caseless_isequal_f546403665630b2b :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_c_lwc_string_ref_c_bool\str1_str2_ret_to_c_lwc_error
-        lwc_string_destroy :: text\libwapcaplet\ref_c_lwc_string\str_to_void
-        lwc_string_ref_2f48884dda930af0 :: text\libwapcaplet\ref_c_lwc_string\str
-        lwc_string_tolower :: text\libwapcaplet\mixed_ref_c_lwc_string_ref_ref_c_lwc_string\str_ret_to_c_lwc_error
+        lwc_intern_string :: text\libwapcaplet\mixed_const_char_ptr_size_t_ref_ref_lwc_string\s_slen_ret_to_lwc_error
+        lwc_intern_substring :: text\libwapcaplet\mixed_ref_lwc_string_size_t_size_t_ref_ref_lwc_string\str_ssoffset_sslen_ret_to_lwc_error
+        lwc_iterate_strings :: text\libwapcaplet\mixed_lwc_iteration_callback_fn_ref_\cb_pw_to_void
+        lwc_string_caseless_hash_value :: text\libwapcaplet\mixed_ref_lwc_string_ref_lwc_hash\str_hash_to_lwc_error
+        lwc_string_caseless_isequal_f546403665630b2b :: text\libwapcaplet\mixed_ref_lwc_string_ref_lwc_string_ref_native_bool\str1_str2_ret_to_lwc_error
+        lwc_string_destroy :: text\libwapcaplet\ref_lwc_string\str_to_void
+        lwc_string_ref_2f48884dda930af0 :: text\libwapcaplet\ref_lwc_string\str
+        lwc_string_tolower :: text\libwapcaplet\mixed_ref_lwc_string_ref_ref_lwc_string\str_ret_to_lwc_error
     Callbacks:
         lwc_iteration_callback_fn :: C99SignatureData_netsurf_extra_libwapcaplet\d_6e2159693252690ea570
 

@@ -10,7 +10,7 @@ Group: `db\document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libbson, MongoDB C Driver and utf8proc | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L769) | BSON document construction plus MongoDB client APIs. |
+| libbson, MongoDB C Driver and utf8proc | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L959) | BSON document construction plus MongoDB client APIs. |
 
 ## Operations by purpose
 
@@ -46,11 +46,11 @@ An authentication callback receives request parameters and supplies credentials.
 | `params`, `req`, `cred`, `opts`, `token`, `access_token`, `token_resource`, `metadata_path` | Credential-request settings, a token and its lifetime. Audience/resource identifies the service for which the token is requested. |
 | `callback`, `fn`, `opt_port`, `opt_extra_headers`, `userdata`, `user_data`, `opt_host`, `opt_imds_host` | A credential-acquisition callback, its user data and token-service request settings. |
 
-- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9623)
+- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12153)
 
   Destroy and zero-fill GCP service account token
 
-  **Call shape [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9623):**
+  **Call shape [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12153):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
@@ -62,14 +62,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6878b3a0c579308).
 
-- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4179)
+- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2965)
 
   Attempt to obtain a new GCP service account token from a GCP metadata server.
 
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4179):**
+  **Call shape [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2965):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
@@ -81,14 +81,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9c0d881ae2ab1bd3).
 
-- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L4197)
+- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2983)
 
   Try to parse a GCP access token from the metadata server JSON response
 
   **Result:** true If 'out' was successfully initialized to a token.
   false Otherwise
 
-  **Call shape [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L4197):**
+  **Call shape [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2983):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
@@ -100,11 +100,11 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_562d8007c6b25662).
 
-- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9613)
+- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12143)
 
   Destroy an GCP request created with gcp_request_init()
 
-  **Call shape [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9613):**
+  **Call shape [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12143):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_request_destroy(input_req)
@@ -116,14 +116,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a163e8c5103240e3).
 
-- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L4141)
+- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2945)
 
   Initialize a new GCP HTTP request
 
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L4141):**
+  **Call shape [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2945):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
@@ -135,11 +135,11 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_342e06d4c6a0c10c).
 
-- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9653)
+- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12183)
 
   Destroy and zero-fill an access token object
 
-  **Call shape [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9653):**
+  **Call shape [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12183):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
@@ -151,14 +151,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c6a0b364b1580501).
 
-- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L3202)
+- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L2198)
 
   Attempt to obtain a new OAuth2 access token from an Azure IMDS HTTP server.
 
   **Result:** true Upon success
   false Otherwise. Sets an error via `error`
 
-  **Call shape [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L3202):**
+  **Call shape [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L2198):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
@@ -170,14 +170,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d72878e02fdc0003).
 
-- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L4215)
+- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L3019)
 
   Try to parse an Azure access token from an IMDS metadata JSON response
 
   **Result:** true If 'out' was successfully initialized to a token.
   false Otherwise
 
-  **Call shape [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L4215):**
+  **Call shape [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L3019):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
@@ -189,11 +189,11 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cab7d8908fef94df).
 
-- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9663)
+- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12193)
 
   Destroy an IMDS request created with mcd_azure_imds_request_init()
 
-  **Call shape [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9663):**
+  **Call shape [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12193):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
@@ -205,14 +205,14 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_03b9da6c1ab47a33).
 
-- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L4237)
+- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L3041)
 
   Initialize a new IMDS HTTP request
 
   **Result:** true Upon success.
   false Otherwise.
 
-  **Call shape [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L4237):**
+  **Call shape [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L3041):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
@@ -224,9 +224,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b3899b83a4ceb8f5).
 
-- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018)
+- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3729)
 
-  **Call shape [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018):**
+  **Call shape [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3729):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
@@ -238,9 +238,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4ee225e7e687d999).
 
-- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060)
+- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4963)
 
-  **Call shape [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060):**
+  **Call shape [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4963):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
@@ -252,9 +252,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_56f15609536fc29e).
 
-- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346)
+- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5308)
 
-  **Call shape [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346):**
+  **Call shape [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5308):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
@@ -266,9 +266,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0a755d94546b3eb8).
 
-- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630)
+- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5849)
 
-  **Call shape [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630):**
+  **Call shape [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5849):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
@@ -276,13 +276,13 @@ An authentication callback receives request parameters and supplies credentials.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L281)
+  Source: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L281) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ea67f03b8a6142a7).
 
-- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256)
+- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L12811)
 
-  **Call shape [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256):**
+  **Call shape [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L12811):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
@@ -294,9 +294,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a356454075850683).
 
-- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232)
+- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L11425)
 
-  **Call shape [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232):**
+  **Call shape [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L11425):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
@@ -308,9 +308,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_995c1d334d8efa76).
 
-- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241)
+- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11434)
 
-  **Call shape [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241):**
+  **Call shape [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11434):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
@@ -322,9 +322,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b33d529c9fcf0ece).
 
-- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932)
+- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L9344)
 
-  **Call shape [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932):**
+  **Call shape [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L9344):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
@@ -336,9 +336,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_52ce8d64f2801344).
 
-- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020)
+- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L2236)
 
-  **Call shape [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020):**
+  **Call shape [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L2236):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
@@ -350,9 +350,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be0ea1d344df17e2).
 
-- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247)
+- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L12802)
 
-  **Call shape [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247):**
+  **Call shape [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L12802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
@@ -364,9 +364,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d3b387a39ce2d63c).
 
-- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213)
+- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L11397)
 
-  **Call shape [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213):**
+  **Call shape [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L11397):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
@@ -378,9 +378,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c7ed0bef887e47b1).
 
-- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222)
+- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11415)
 
-  **Call shape [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222):**
+  **Call shape [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11415):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
@@ -392,9 +392,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ce44baf9e59a48f9).
 
-- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204)
+- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L11388)
 
-  **Call shape [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204):**
+  **Call shape [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L11388):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
@@ -406,9 +406,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9676240889dd5962).
 
-- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195)
+- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L11406)
 
-  **Call shape [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195):**
+  **Call shape [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L11406):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
@@ -420,9 +420,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7f4e2ae11c2700bf).
 
-- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359)
+- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L7654)
 
-  **Call shape [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359):**
+  **Call shape [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L7654):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
@@ -434,9 +434,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_161ad105451cfbb1).
 
-- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265)
+- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L12820)
 
-  **Call shape [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265):**
+  **Call shape [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L12820):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
@@ -448,9 +448,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_818ec5aba9ad874a).
 
-- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251)
+- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L11444)
 
-  **Call shape [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251):**
+  **Call shape [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L11444):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
@@ -462,9 +462,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c24e56a89676c9b1).
 
-- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260)
+- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L11453)
 
-  **Call shape [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260):**
+  **Call shape [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L11453):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
@@ -476,9 +476,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d9c646b9999cdc18).
 
-- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937)
+- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1226)
 
-  **Call shape [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937):**
+  **Call shape [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1226):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
@@ -490,9 +490,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6234ebf70003043).
 
-- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249)
+- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2057)
 
-  **Call shape [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249):**
+  **Call shape [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2057):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
@@ -504,9 +504,9 @@ An authentication callback receives request parameters and supplies credentials.
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6a79dcee09dbea18).
 
-- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646)
+- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L11919)
 
-  **Call shape [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646):**
+  **Call shape [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L11919):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
@@ -514,7 +514,7 @@ An authentication callback receives request parameters and supplies credentials.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-uri.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L189)
+  Source: [mongoc-uri.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L189) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b3133f8480074e3e).
 
@@ -535,13 +535,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   **Call form `mongoc_client_find_databases`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-client.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L205)
+  Source: [mongoc-client.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L205) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e31ef7b9bb0807ff).
 
-- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768)
+- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5802)
 
-  **Call shape [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768):**
+  **Call shape [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
@@ -549,11 +549,11 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L209)
+  Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L209) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9d2f72bfe741a166).
 
-- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L6808)
+- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L5523)
 
   --------------------------------------------------------------------------
 
@@ -584,7 +584,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L6808):**
+  **Call shape [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L5523):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
@@ -600,13 +600,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   **Call form `mongoc_client_get_database_names`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-client.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L197)
+  Source: [mongoc-client.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L197) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc35e4c18bdadda5).
 
-- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782)
+- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5819)
 
-  **Call shape [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782):**
+  **Call shape [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5819):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
@@ -614,11 +614,11 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L201)
+  Source: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L201) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_191e2615c036862c).
 
-- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L9976)
+- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L12520)
 
   --------------------------------------------------------------------------
 
@@ -629,7 +629,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L9976):**
+  **Call shape [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L12520):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
@@ -641,14 +641,14 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5de5a4a5d003c75f).
 
-- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L7754)
+- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6838)
 
   mongoc_database_add_user:
 
   **Result:** None.
   Side effects: None.
 
-  **Call shape [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L7754):**
+  **Call shape [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6838):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
@@ -660,9 +660,9 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b890b27a047bc83e).
 
-- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731)
+- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7105)
 
-  **Call shape [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731):**
+  **Call shape [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7105):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
@@ -670,11 +670,11 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L97)
+  Source: [mongoc-database.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L97) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_af6c2b9fdefc5832).
 
-- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7803)
+- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7031)
 
   **Upstream usage excerpt:**
 
@@ -696,7 +696,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7803):**
+  **Call shape [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7031):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -708,7 +708,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2e8917531b6840d1).
 
-- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L10062)
+- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L12615)
 
   --------------------------------------------------------------------------
 
@@ -719,7 +719,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L10062):**
+  **Call shape [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L12615):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_copy(input_database)
@@ -731,7 +731,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_193af88b3674d7e0).
 
-- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L10082)
+- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L12637)
 
   --------------------------------------------------------------------------
 
@@ -760,7 +760,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L10082):**
+  **Call shape [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L12637):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_destroy(input_database)
@@ -772,7 +772,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2a3491a3c9cfa3ee).
 
-- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L7888)
+- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6907)
 
   --------------------------------------------------------------------------
 
@@ -780,7 +780,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Side effects:
 
-  **Call shape [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L7888):**
+  **Call shape [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6907):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
@@ -792,9 +792,9 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f0dd057c68bc239f).
 
-- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837)
+- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6946)
 
-  **Call shape [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837):**
+  **Call shape [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6946):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
@@ -802,13 +802,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L107)
+  Source: [mongoc-database.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L107) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b0b0d4851d08390e).
 
-- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071)
+- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L12625)
 
-  **Call shape [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071):**
+  **Call shape [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L12625):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_get_name(input_database)
@@ -816,13 +816,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L40)
+  Source: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L40) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_06d5ded3817bb2a9).
 
-- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813)
+- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7047)
 
-  **Call shape [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813):**
+  **Call shape [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7047):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -830,13 +830,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L69)
+  Source: [mongoc-database.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L69) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8cb4afc48659b70d).
 
-- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823)
+- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7062)
 
-  **Call shape [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823):**
+  **Call shape [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7062):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -844,13 +844,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81) · [mongoc-database.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database.c#L257)
+  Source: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d7c7368204cd5863).
 
-- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894)
+- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6915)
 
-  **Call shape [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894):**
+  **Call shape [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6915):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
@@ -858,13 +858,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L46)
+  Source: [mongoc-database.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L46) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_261b6948e8df8afe).
 
-- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650)
+- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6872)
 
-  **Call shape [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650):**
+  **Call shape [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6872):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
@@ -872,13 +872,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L43)
+  Source: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L43) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b3850f2da0a99c92).
 
-- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606)
+- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L2586)
 
-  **Call shape [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606):**
+  **Call shape [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L2586):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
@@ -886,13 +886,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L148)
+  Source: [mongoc-database.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L148) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_33c9d0179f79e9c7).
 
-- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684)
+- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6985)
 
-  **Call shape [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684):**
+  **Call shape [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6985):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
@@ -900,13 +900,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L77)
+  Source: [mongoc-database.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L77) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2f5afc8e46e6e86a).
 
-- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675)
+- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L11851)
 
-  **Call shape [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675):**
+  **Call shape [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L11851):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
@@ -914,13 +914,13 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-uri.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L120)
+  Source: [mongoc-uri.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L120) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9ba9ca2ede083cba).
 
-- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005)
+- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L8253)
 
-  **Call shape [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005):**
+  **Call shape [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L8253):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
@@ -928,7 +928,7 @@ Obtain a database object from a client by name. Use it for commands, collection 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-uri.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L123)
+  Source: [mongoc-uri.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L123) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b8292586ea5fbb18).
 
@@ -945,7 +945,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   **Call form `bcon_append`:** variadic arguments require a finite typed specialization
 
-  Source: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L197)
+  Source: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L197) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ecf1043a04a5c44).
 
@@ -953,13 +953,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   **Call form `bcon_append_ctx`:** variadic arguments require a finite typed specialization
 
-  Source: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L199)
+  Source: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L199) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9b28f4e23744b63).
 
-- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554)
+- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10053)
 
-  **Call shape [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554):**
+  **Call shape [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10053):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
@@ -971,11 +971,11 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3166ceee6269c4db).
 
-- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4101)
+- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2253)
 
   Append_ctx_va consumes the va_list until NULL is found, appending into bson as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
-  **Call shape [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4101):**
+  **Call shape [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2253):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
@@ -987,9 +987,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1275133e15cd605f).
 
-- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777)
+- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L9733)
 
-  **Call shape [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777):**
+  **Call shape [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L9733):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bool(input__t)
@@ -1001,9 +1001,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9335836ba5ef2fc1).
 
-- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573)
+- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L13111)
 
-  **Call shape [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573):**
+  **Call shape [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L13111):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
@@ -1015,9 +1015,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8b32f2574fce5fa3).
 
-- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583)
+- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10073)
 
-  **Call shape [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583):**
+  **Call shape [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10073):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
@@ -1025,13 +1025,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-bcon.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L70)
+  Source: [bson-bcon.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L70) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_83f1d34f4106adaf).
 
-- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603)
+- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10094)
 
-  **Call shape [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603):**
+  **Call shape [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10094):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
@@ -1039,13 +1039,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L53)
+  Source: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L53) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6c214e969092815).
 
-- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808)
+- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1147)
 
-  **Call shape [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808):**
+  **Call shape [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1147):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
@@ -1057,9 +1057,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9a1a45f368aa7c40).
 
-- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858)
+- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10115)
 
-  **Call shape [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858):**
+  **Call shape [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10115):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
@@ -1067,13 +1067,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-bcon.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L71)
+  Source: [bson-bcon.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L71) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8ba80de4dd270c40).
 
-- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888)
+- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10136)
 
-  **Call shape [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888):**
+  **Call shape [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10136):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
@@ -1081,13 +1081,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [bson-bcon.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L52)
+  Source: [bson-bcon.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L52) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e3b4d78aedb6967e).
 
-- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928)
+- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1217)
 
-  **Call shape [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928):**
+  **Call shape [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1217):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
@@ -1099,9 +1099,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c199d417c8c57112).
 
-- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918)
+- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1298)
 
-  **Call shape [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918):**
+  **Call shape [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1298):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
@@ -1113,9 +1113,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_979a1259bb22e72f).
 
-- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848)
+- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L10104)
 
-  **Call shape [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848):**
+  **Call shape [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L10104):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
@@ -1127,9 +1127,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bf21ba39aef3fc55).
 
-- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868)
+- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L10125)
 
-  **Call shape [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868):**
+  **Call shape [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L10125):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
@@ -1141,9 +1141,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_132ed5c6477efd15).
 
-- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878)
+- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L13121)
 
-  **Call shape [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878):**
+  **Call shape [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L13121):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
@@ -1155,9 +1155,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1ff30035e255e1e4).
 
-- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866)
+- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1888)
 
-  **Call shape [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866):**
+  **Call shape [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1888):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
@@ -1169,9 +1169,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a0afdbe2da5ba995).
 
-- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876)
+- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1898)
 
-  **Call shape [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876):**
+  **Call shape [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1898):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
@@ -1183,9 +1183,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1be354de664ff468).
 
-- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128)
+- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1918)
 
-  **Call shape [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128):**
+  **Call shape [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1918):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_double(input__t)
@@ -1197,9 +1197,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5111e71aaf0ced66).
 
-- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564)
+- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L12133)
 
-  **Call shape [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564):**
+  **Call shape [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L12133):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
@@ -1211,9 +1211,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_10873d84532d3fbf).
 
-- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818)
+- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1985)
 
-  **Call shape [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818):**
+  **Call shape [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1985):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int32(input__t)
@@ -1225,9 +1225,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c482c138c50f52e5).
 
-- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633)
+- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L12163)
 
-  **Call shape [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633):**
+  **Call shape [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L12163):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
@@ -1239,9 +1239,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9ebfa1d3d191dfed).
 
-- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828)
+- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1995)
 
-  **Call shape [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828):**
+  **Call shape [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1995):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int64(input__t)
@@ -1253,9 +1253,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c3e4f37a6b15d5b3).
 
-- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643)
+- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L12173)
 
-  **Call shape [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643):**
+  **Call shape [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L12173):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
@@ -1267,9 +1267,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1b36825a4a6e8099).
 
-- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798)
+- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1117)
 
-  **Call shape [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798):**
+  **Call shape [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1117):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
@@ -1281,9 +1281,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b0a4fb6aeee82da1).
 
-- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593)
+- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L10083)
 
-  **Call shape [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593):**
+  **Call shape [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L10083):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
@@ -1295,9 +1295,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_16849c8d49f5a064).
 
-- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991)
+- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L13221)
 
-  **Call shape [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991):**
+  **Call shape [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L13221):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
@@ -1309,9 +1309,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_638398ceee5e1d52).
 
-- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554)
+- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L13131)
 
-  **Call shape [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554):**
+  **Call shape [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L13131):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
@@ -1327,7 +1327,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   **Call form `bcon_extract`:** variadic arguments require a finite typed specialization
 
-  Source: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L215)
+  Source: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L215) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6f3c47706d0bf320).
 
@@ -1335,13 +1335,13 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   **Call form `bcon_extract_ctx`:** variadic arguments require a finite typed specialization
 
-  Source: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L209)
+  Source: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L209) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7180dff8ede5ab).
 
-- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563)
+- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10062)
 
-  **Call shape [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563):**
+  **Call shape [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10062):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
@@ -1353,11 +1353,11 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3caad6a9bd8aaaa5).
 
-- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4118)
+- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2271)
 
   extract_ctx_va consumes the va_list until NULL is found, extracting values as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
 
-  **Call shape [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4118):**
+  **Call shape [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2271):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
@@ -1373,7 +1373,7 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   **Call form `bcon_extract_va`:** variadic arguments require a finite typed specialization
 
-  Source: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L218)
+  Source: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L218) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_44605e1b2053e5b7).
 
@@ -1385,9 +1385,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5705ab69213b10d3).
 
-- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370)
+- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L7665)
 
-  **Call shape [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370):**
+  **Call shape [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L7665):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
@@ -1399,9 +1399,9 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6c250905ece8cdd4).
 
-- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275)
+- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L11468)
 
-  **Call shape [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275):**
+  **Call shape [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L11468):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_value(input_opt)
@@ -1425,11 +1425,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 | `cursor_id`, `server_id`, `cursor_ids`, `number_of_cursor_ids`, `batch_size`, `limit`, `max_await_time_ms` | Cursor/server identifiers and read limits: batch size, total limit and wait time in milliseconds. cursor_ids is accompanied by its element count. |
 | `arg1`, `arg2`, `bson`, `reply`, `opts` | In mongoc_change_stream_next, arg1 is the change stream and arg2 receives the next BSON document reference. mongoc_cursor_next names these roles cursor and bson; the reading object retains document ownership. |
 
-- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1128)
+- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10394)
 
   Get the OP_GET_MORE cursorID field.
 
-  **Call shape [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1128):**
+  **Call shape [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10394):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
@@ -1441,11 +1441,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9cbd518207d35b47).
 
-- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4452)
+- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3423)
 
   Set the OP_GET_MORE cursorID field.
 
-  **Call shape [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4452):**
+  **Call shape [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3423):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
@@ -1457,11 +1457,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a321ea5b5b5d640c).
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1178)
+- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10216)
 
   Get the OP_KILL_CURSORS cursorIDs field.
 
-  **Call shape [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1178):**
+  **Call shape [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10216):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
@@ -1473,11 +1473,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a375380e90aa0669).
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1076)
+- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10342)
 
   Get the OP_KILL_CURSORS numberOfCursorIDs field.
 
-  **Call shape [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1076):**
+  **Call shape [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10342):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
@@ -1489,11 +1489,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bdcaaefc777d41ad).
 
-- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L4491)
+- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L3115)
 
   Set the OP_KILL_CURSORS cursorIDs field.
 
-  **Call shape [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L4491):**
+  **Call shape [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L3115):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
@@ -1505,11 +1505,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e42d83d5e2d2a29f).
 
-- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1134)
+- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10400)
 
   Get the OP_REPLY cursorID field.
 
-  **Call shape [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1134):**
+  **Call shape [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10400):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
@@ -1521,11 +1521,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_73c2f14ed675c859).
 
-- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4459)
+- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3430)
 
   Set the OP_REPLY cursorID field.
 
-  **Call shape [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4459):**
+  **Call shape [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3430):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
@@ -1537,9 +1537,9 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_933a3a354ba745df).
 
-- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823)
+- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L12354)
 
-  **Call shape [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823):**
+  **Call shape [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L12354):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
@@ -1551,9 +1551,9 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a6da18ef846a197).
 
-- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815)
+- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L12346)
 
-  **Call shape [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815):**
+  **Call shape [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L12346):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
@@ -1565,9 +1565,9 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2cf8f4211888c65e).
 
-- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707)
+- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L4638)
 
-  **Call shape [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707):**
+  **Call shape [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L4638):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
@@ -1575,13 +1575,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37)
+  Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_500b74764a9d0fec).
 
-- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123)
+- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L11291)
 
-  **Call shape [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123):**
+  **Call shape [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L11291):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
@@ -1589,13 +1589,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L38)
+  Source: [mongoc-cursor.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L38) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ae917c5e04f92232).
 
-- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095)
+- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L11281)
 
-  **Call shape [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095):**
+  **Call shape [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L11281):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
@@ -1603,11 +1603,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L59)
+  Source: [mongoc-cursor.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L59) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1aff4b24371f71c2).
 
-- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L10049)
+- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L12601)
 
   **Upstream usage excerpt:**
 
@@ -1629,7 +1629,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L10049):**
+  **Call shape [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L12601):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
@@ -1641,9 +1641,9 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7dc1af70a8fa6e64).
 
-- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104)
+- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L11301)
 
-  **Call shape [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104):**
+  **Call shape [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L11301):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
@@ -1651,7 +1651,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L65)
+  Source: [mongoc-cursor.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L65) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a505cb0398891797).
 
@@ -1659,13 +1659,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   **Call form `mongoc_cursor_get_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L82)
+  Source: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L82) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c61fab15c8dff43d).
 
-- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605)
+- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6753)
 
-  **Call shape [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605):**
+  **Call shape [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6753):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
@@ -1673,13 +1673,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L56)
+  Source: [mongoc-cursor.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L56) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7c1bfcb4f2cfeeb1).
 
-- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081)
+- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L11265)
 
-  **Call shape [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081):**
+  **Call shape [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L11265):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
@@ -1687,13 +1687,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:88](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L88)
+  Source: [mongoc-cursor.h:88](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L88) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_981992d8ec1cb0f0).
 
-- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086)
+- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L11271)
 
-  **Call shape [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086):**
+  **Call shape [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L11271):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
@@ -1701,13 +1701,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L71)
+  Source: [mongoc-cursor.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L71) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ca5df3b7161f09be).
 
-- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109)
+- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11307)
 
-  **Call shape [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109):**
+  **Call shape [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11307):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
@@ -1715,13 +1715,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L94)
+  Source: [mongoc-cursor.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L94) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0be2c81fc54d5c28).
 
-- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114)
+- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L11313)
 
-  **Call shape [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114):**
+  **Call shape [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L11313):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
@@ -1729,13 +1729,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L85)
+  Source: [mongoc-cursor.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L85) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_adda518f6eff2a32).
 
-- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041)
+- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L12592)
 
-  **Call shape [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041):**
+  **Call shape [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L12592):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
@@ -1743,13 +1743,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L44)
+  Source: [mongoc-cursor.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L44) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_49392133d438422f).
 
-- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969)
+- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8557)
 
-  **Call shape [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969):**
+  **Call shape [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8557):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
@@ -1757,11 +1757,11 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L97)
+  Source: [mongoc-cursor.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L97) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9cdad3175dde782e).
 
-- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L7536)
+- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6767)
 
   **Upstream usage excerpt:**
 
@@ -1783,7 +1783,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L7536):**
+  **Call shape [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6767):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
@@ -1795,9 +1795,9 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a57a185d111ebbbc).
 
-- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547)
+- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6779)
 
-  **Call shape [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547):**
+  **Call shape [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6779):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
@@ -1805,7 +1805,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L62)
+  Source: [mongoc-cursor.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L62) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fdaebfc2ff2c9d99).
 
@@ -1813,13 +1813,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   **Call form `mongoc_cursor_set_hint`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
-  Source: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L75)
+  Source: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L75) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2b3a0ea05905e46c).
 
-- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524)
+- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6710)
 
-  **Call shape [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524):**
+  **Call shape [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6710):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
@@ -1827,13 +1827,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L68)
+  Source: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L68) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_469220f7448f310e).
 
-- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557)
+- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6790)
 
-  **Call shape [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557):**
+  **Call shape [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6790):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
@@ -1841,13 +1841,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L91)
+  Source: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L91) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_34b79c3fdea1850e).
 
-- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568)
+- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6802)
 
-  **Call shape [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568):**
+  **Call shape [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
@@ -1855,7 +1855,7 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L78)
+  Source: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L78) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4d68f693a436a0f1).
 
@@ -1871,7 +1871,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 | `opts`, `file_id`, `filename`, `filter`, `opt`, `source`, `iov`, `iovcnt` | A file identifier/name, GridFS filter or transfer source/destination. iov is an array of buffers, and iovcnt is its length. |
 | `timeout_msec`, `min_bytes`, `delta`, `whence` | Wait limit in milliseconds and minimum read size. delta and whence specify a file-position change. |
 
-- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L6707)
+- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L5579)
 
   --------------------------------------------------------------------------
 
@@ -1883,7 +1883,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L6707):**
+  **Call shape [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L5579):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
@@ -1895,9 +1895,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7222ee84bb09a0bb).
 
-- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421)
+- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L12995)
 
-  **Call shape [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421):**
+  **Call shape [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L12995):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
@@ -1909,9 +1909,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9240bcd11752087).
 
-- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041)
+- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L7355)
 
-  **Call shape [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041):**
+  **Call shape [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L7355):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
@@ -1919,13 +1919,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L80)
+  Source: [mongoc-gridfs-bucket.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L80) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_074f7f2fa914db63).
 
-- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102)
+- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12657)
 
-  **Call shape [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102):**
+  **Call shape [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12657):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
@@ -1937,9 +1937,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b1af96c26e84e076).
 
-- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108)
+- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L7388)
 
-  **Call shape [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108):**
+  **Call shape [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L7388):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
@@ -1947,13 +1947,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L74)
+  Source: [mongoc-gridfs-bucket.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L74) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4543e49d1f3b8355).
 
-- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027)
+- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L7295)
 
-  **Call shape [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027):**
+  **Call shape [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L7295):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
@@ -1961,13 +1961,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L83)
+  Source: [mongoc-gridfs-bucket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L83) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_721940f1fe5c15ad).
 
-- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666)
+- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7082)
 
-  **Call shape [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666):**
+  **Call shape [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7082):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
@@ -1975,13 +1975,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L33)
+  Source: [mongoc-gridfs-bucket.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L33) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7271c869d508151d).
 
-- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054)
+- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L7370)
 
-  **Call shape [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054):**
+  **Call shape [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L7370):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
@@ -1989,13 +1989,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L69)
+  Source: [mongoc-gridfs-bucket.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L69) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfa2f9d0eca53938).
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092)
+- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L7256)
 
-  **Call shape [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092):**
+  **Call shape [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L7256):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
@@ -2003,13 +2003,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L39)
+  Source: [mongoc-gridfs-bucket.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L39) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4469e4cb939ea5cc).
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993)
+- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7316)
 
-  **Call shape [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993):**
+  **Call shape [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7316):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
@@ -2017,13 +2017,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L46)
+  Source: [mongoc-gridfs-bucket.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L46) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d367139cff878870).
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074)
+- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7279)
 
-  **Call shape [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074):**
+  **Call shape [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7279):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
@@ -2031,13 +2031,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L53)
+  Source: [mongoc-gridfs-bucket.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L53) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8cd1d44264c05f13).
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013)
+- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7339)
 
-  **Call shape [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013):**
+  **Call shape [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7339):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
@@ -2045,15 +2045,15 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L61)
+  Source: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L61) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b321167ad91f818c).
 
-- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L8333)
+- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L7628)
 
   create an empty gridfs file
 
-  **Call shape [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L8333):**
+  **Call shape [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L7628):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
@@ -2065,11 +2065,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_91a8c83dfb280e14).
 
-- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8348)
+- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7643)
 
   create a gridfs file from a stream
 
-  **Call shape [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8348):**
+  **Call shape [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7643):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
@@ -2081,9 +2081,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_320b9d92fb824ce3).
 
-- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228)
+- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L12783)
 
-  **Call shape [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228):**
+  **Call shape [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L12783):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
@@ -2095,9 +2095,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_083960b873e908e7).
 
-- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320)
+- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L7578)
 
-  **Call shape [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320):**
+  **Call shape [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L7578):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
@@ -2105,13 +2105,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L56)
+  Source: [mongoc-gridfs.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L56) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dde95060a4c760a2).
 
-- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204)
+- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L12759)
 
-  **Call shape [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204):**
+  **Call shape [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L12759):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
@@ -2123,9 +2123,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a8890d316e962de4).
 
-- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163)
+- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L12737)
 
-  **Call shape [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163):**
+  **Call shape [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L12737):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
@@ -2137,9 +2137,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5459f896d947df57).
 
-- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140)
+- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L12704)
 
-  **Call shape [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140):**
+  **Call shape [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L12704):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
@@ -2151,9 +2151,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2a60a3189ee30421).
 
-- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177)
+- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L12685)
 
-  **Call shape [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177):**
+  **Call shape [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L12685):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
@@ -2165,9 +2165,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e3d8c5f8d24b7b58).
 
-- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182)
+- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L12690)
 
-  **Call shape [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182):**
+  **Call shape [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L12690):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
@@ -2187,9 +2187,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e9c30f564c89aaac).
 
-- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149)
+- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L12713)
 
-  **Call shape [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149):**
+  **Call shape [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L12713):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
@@ -2201,9 +2201,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f651570d237791e3).
 
-- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187)
+- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L12695)
 
-  **Call shape [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187):**
+  **Call shape [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L12695):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
@@ -2215,9 +2215,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_022a8254e0c0a000).
 
-- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168)
+- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L12742)
 
-  **Call shape [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168):**
+  **Call shape [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L12742):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
@@ -2229,9 +2229,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e4b65a8c2d722e6d).
 
-- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154)
+- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L12718)
 
-  **Call shape [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154):**
+  **Call shape [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L12718):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
@@ -2243,9 +2243,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4c77e646154dffd7).
 
-- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120)
+- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L12675)
 
-  **Call shape [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120):**
+  **Call shape [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L12675):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
@@ -2257,9 +2257,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3384d46db5ada6c9).
 
-- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112)
+- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L12667)
 
-  **Call shape [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112):**
+  **Call shape [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L12667):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
@@ -2271,11 +2271,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fd88a7b37d238cb4).
 
-- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L8248)
+- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L7535)
 
   readv against a gridfs file timeout_msec is unused
 
-  **Call shape [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L8248):**
+  **Call shape [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L7535):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
@@ -2287,9 +2287,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c00fe38b0b00cc4).
 
-- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229)
+- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L7463)
 
-  **Call shape [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229):**
+  **Call shape [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L7463):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
@@ -2297,15 +2297,15 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L95)
+  Source: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L95) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_de51d37abf98a933).
 
-- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L10131)
+- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L12728)
 
   save a gridfs file
 
-  **Call shape [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L10131):**
+  **Call shape [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L12728):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
@@ -2317,14 +2317,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd2c6530f2e16e42).
 
-- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L8139)
+- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L7443)
 
   mongoc_gridfs_file_seek:
 
   **Result:** 0 on success.
   -1 on error, and errno set to indicate the error.
 
-  **Call shape [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L8139):**
+  **Call shape [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L7443):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
@@ -2336,9 +2336,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e863845ad338e6bb).
 
-- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150)
+- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L7475)
 
-  **Call shape [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150):**
+  **Call shape [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L7475):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
@@ -2346,13 +2346,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-file.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L56)
+  Source: [mongoc-gridfs-file.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L56) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1ebaf24f54e09fd1).
 
-- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199)
+- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L7412)
 
-  **Call shape [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199):**
+  **Call shape [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L7412):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
@@ -2364,9 +2364,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_235f3847a018f1bf).
 
-- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205)
+- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L7418)
 
-  **Call shape [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205):**
+  **Call shape [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L7418):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
@@ -2378,11 +2378,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9b13a01392db0aff).
 
-- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L8171)
+- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L7499)
 
   mongoc_gridfs_file_set_id:
 
-  **Call shape [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L8171):**
+  **Call shape [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L7499):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
@@ -2394,9 +2394,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a1343593185949e7).
 
-- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211)
+- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L7424)
 
-  **Call shape [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211):**
+  **Call shape [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L7424):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
@@ -2408,9 +2408,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_90e335749ff488bb).
 
-- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156)
+- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L7482)
 
-  **Call shape [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156):**
+  **Call shape [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L7482):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
@@ -2418,13 +2418,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57)
+  Source: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c42b821de8ce9359).
 
-- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196)
+- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L12751)
 
-  **Call shape [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196):**
+  **Call shape [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L12751):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
@@ -2436,11 +2436,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7638b1a76cb86438).
 
-- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L8188)
+- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L7516)
 
   writev against a gridfs file timeout_msec is unused
 
-  **Call shape [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L8188):**
+  **Call shape [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L7516):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
@@ -2452,11 +2452,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_02abac9502156dd5).
 
-- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8276)
+- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7565)
 
   find a single gridfs file by filename
 
-  **Call shape [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8276):**
+  **Call shape [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7565):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
@@ -2468,11 +2468,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9e51e273062c524f).
 
-- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8293)
+- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7615)
 
   find a single gridfs file
 
-  **Call shape [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8293):**
+  **Call shape [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7615):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
@@ -2484,11 +2484,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_32731cef5b4629d3).
 
-- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8308)
+- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7595)
 
   find all matching gridfs files
 
-  **Call shape [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8308):**
+  **Call shape [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7595):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
@@ -2500,9 +2500,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8dcf2ee906015526).
 
-- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214)
+- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L12769)
 
-  **Call shape [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214):**
+  **Call shape [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L12769):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
@@ -2514,11 +2514,11 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f2234f87b77b429c).
 
-- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L10220)
+- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L12775)
 
   accessor functions for collections
 
-  **Call shape [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L10220):**
+  **Call shape [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L12775):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
@@ -2530,9 +2530,9 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f388a19506fedf40).
 
-- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262)
+- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7550)
 
-  **Call shape [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262):**
+  **Call shape [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7550):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
@@ -2540,7 +2540,7 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L68)
+  Source: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L68) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_380cd369d5b0f655).
 
@@ -2562,11 +2562,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 | `str`, `strlen`, `buffer`, `bufsize`, `length`, `dst`, `dstptr` | Input text with its length and storage for converted text/code points. utf8proc UTF-8 lengths count bytes; UTF-32 buffer lengths count code points. |
 | `codepoint`, `options`, `c`, `codepoint1`, `codepoint2`, `custom_func`, `custom_data`, `state` | Code points, conversion flags and boundary-detection state. custom_func receives a code point and custom_data for a custom mapping. |
 
-- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L2887)
+- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L12098)
 
   NFC normalization (`UTF8PROC_COMPOSE`).
 
-  **Call shape [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L2887):**
+  **Call shape [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L12098):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFC(input_str)
@@ -2578,11 +2578,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_329171859d0f692b).
 
-- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L2893)
+- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L12104)
 
   NFD normalization (`UTF8PROC_DECOMPOSE`).
 
-  **Call shape [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L2893):**
+  **Call shape [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L12104):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFD(input_str)
@@ -2594,11 +2594,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8fd4fdb0a0bf56e6).
 
-- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L2899)
+- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L12110)
 
   NFKC normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT`).
 
-  **Call shape [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L2899):**
+  **Call shape [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L12110):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKC(input_str)
@@ -2610,11 +2610,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_47457c8313e2a3e3).
 
-- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L2906)
+- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L12117)
 
   NFKC_Casefold normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT` and `UTF8PROC_CASEFOLD` and `UTF8PROC_IGNORE`).
 
-  **Call shape [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L2906):**
+  **Call shape [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L12117):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
@@ -2626,11 +2626,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6251c380104a17be).
 
-- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L2912)
+- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L12123)
 
   NFKD normalization (`UTF8PROC_DECOMPOSE` and `UTF8PROC_COMPAT`).
 
-  **Call shape [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L2912):**
+  **Call shape [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L12123):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKD(input_str)
@@ -2642,11 +2642,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b07ea85172dd134f).
 
-- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L3088)
+- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L13335)
 
   Return the Unicode category for the codepoint (one of the utf8proc_category_t constants.)
 
-  **Call shape [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L3088):**
+  **Call shape [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L13335):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_category(input_codepoint)
@@ -2658,11 +2658,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b319f83b739af18b).
 
-- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L3078)
+- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L13345)
 
   Return the two-letter (nul-terminated) Unicode category string for the codepoint (e.g. `"Lu"` or `"Co"`).
 
-  **Call shape [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L3078):**
+  **Call shape [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L13345):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
@@ -2674,11 +2674,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_47e9acee088f5550).
 
-- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L3057)
+- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L13307)
 
   Given a codepoint, return a character width analogous to `wcwidth(codepoint)`, except that a width of 0 is returned for non-printable codepoints instead of -1 as in `wcwidth`.
 
-  **Call shape [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L3057):**
+  **Call shape [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L13307):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
@@ -2690,11 +2690,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_24562ebef5ccc4c8).
 
-- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L3098)
+- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L13317)
 
   Given a codepoint, return whether it has East Asian width class A (Ambiguous)
 
-  **Call shape [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L3098):**
+  **Call shape [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L13317):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
@@ -2706,13 +2706,13 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5ba8a95f36fa0c7f).
 
-- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L3106)
+- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L13325)
 
   Check if a codepoint is valid (regardless of whether it has been assigned a value by the current Unicode standard).
 
   **Result:** 1 if the given `codepoint` is valid and otherwise return 0.
 
-  **Call shape [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L3106):**
+  **Call shape [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L13325):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
@@ -2724,11 +2724,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b9f1ff32f311b790).
 
-- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L3844)
+- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2881)
 
   The same as utf8proc_decompose_char(), but acts on a whole UTF-8 string and orders the decomposed sequences correctly.
 
-  **Call shape [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L3844):**
+  **Call shape [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2881):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
@@ -2740,14 +2740,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ec442a5f22dfbbe).
 
-- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L4071)
+- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L8641)
 
   Decompose a codepoint into an array of codepoints.
 
   **Result:** In case of success, the number of codepoints written is returned; in case
   of an error, a negative error code is returned (utf8proc_errmsg()).
 
-  **Call shape [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L4071):**
+  **Call shape [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L8641):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
@@ -2759,11 +2759,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a47074aea67ce536).
 
-- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L3869)
+- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2906)
 
   The same as utf8proc_decompose(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`. See also utf8proc_map_custom().
 
-  **Call shape [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L3869):**
+  **Call shape [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2906):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
@@ -2775,11 +2775,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2112c6517444a5da).
 
-- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L4085)
+- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L8655)
 
   Encodes the codepoint as an UTF-8 string in the byte array pointed to by `dst`. This array must be at least 4 bytes long.
 
-  **Call shape [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L4085):**
+  **Call shape [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L8655):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
@@ -2791,11 +2791,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5b5766b590ec912).
 
-- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L3118)
+- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L13388)
 
   Returns an informative error string for the given utf8proc error code (e.g. the error codes returned by utf8proc_map()).
 
-  **Call shape [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L3118):**
+  **Call shape [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L13388):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
@@ -2807,14 +2807,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5b0a2f11be4ecc20).
 
-- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L3068)
+- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L13356)
 
   Look up the properties for a given codepoint.
 
   **Result:** A pointer to a (constant) struct containing information about
   the codepoint.
 
-  **Call shape [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L3068):**
+  **Call shape [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L13356):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
@@ -2826,11 +2826,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_187f01fc52e41d80).
 
-- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L3046)
+- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L13296)
 
   Same as utf8proc_grapheme_break_stateful(), except without support for the Unicode 9 additions to the algorithm. Supported for legacy reasons.
 
-  **Call shape [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L3046):**
+  **Call shape [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L13296):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
@@ -2842,11 +2842,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_29ed428e05813d8c).
 
-- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L4039)
+- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L8674)
 
   Given a pair of consecutive codepoints, return whether a grapheme break is permitted between them (as defined by the extended grapheme clusters in UAX#29).
 
-  **Call shape [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L4039):**
+  **Call shape [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L8674):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
@@ -2858,11 +2858,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8773e77c0554808).
 
-- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L3002)
+- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L13252)
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to a lower-case character and `0` otherwise.
 
-  **Call shape [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L3002):**
+  **Call shape [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L13252):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_islower(input_c)
@@ -2874,11 +2874,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b1f4d3728d6f9ef8).
 
-- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L3008)
+- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L13258)
 
   Given a codepoint `c`, return `1` if the codepoint corresponds to an upper-case character and `0` otherwise.
 
-  **Call shape [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L3008):**
+  **Call shape [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L13258):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_isupper(input_c)
@@ -2890,11 +2890,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_abee0fd94a657bd3).
 
-- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L3885)
+- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2922)
 
   Reads a single codepoint from the UTF-8 sequence being pointed to by `str`. The maximum number of bytes read is `strlen`, unless `strlen` is negative (in which case up to 4 bytes are read).
 
-  **Call shape [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L3885):**
+  **Call shape [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2922):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
@@ -2906,11 +2906,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a828f1829fc736ce).
 
-- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L3903)
+- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2861)
 
   Maps the given UTF-8 string pointed to by `str` to a new UTF-8 string, allocated dynamically by `malloc` and returned via `dstptr`.
 
-  **Call shape [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L3903):**
+  **Call shape [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2861):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
@@ -2922,11 +2922,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_155562dce25c9461).
 
-- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L3926)
+- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2843)
 
   Like utf8proc_map(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`.
 
-  **Call shape [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L3926):**
+  **Call shape [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2843):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
@@ -2938,14 +2938,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_274a03dab3fd4ce4).
 
-- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L9218)
+- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L8593)
 
   Normalizes the sequence of `length` codepoints pointed to by `buffer` in-place (i.e., the result is also stored in `buffer`).
 
   **Result:** In case of success, the length (in codepoints) of the normalized UTF-32 string is
   returned; otherwise, a negative error code is returned (utf8proc_errmsg()).
 
-  **Call shape [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L9218):**
+  **Call shape [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L8593):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
@@ -2957,7 +2957,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_04e23a11d7a45f9e).
 
-- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L9234)
+- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L8609)
 
   Reencodes the sequence of `length` codepoints pointed to by `buffer` UTF-8 data in-place (i.e., the result is also stored in `buffer`). Can optionally normalize the UTF-32 sequence prior to UTF-8 conversion.
 
@@ -2965,7 +2965,7 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   UTF-8 string is returned; otherwise, a negative error code is returned
   (utf8proc_errmsg()).
 
-  **Call shape [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L9234):**
+  **Call shape [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L8609):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
@@ -2977,11 +2977,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d12adc8ee9c004cc).
 
-- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L3019)
+- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L13269)
 
   Given a codepoint `c`, return the codepoint of the corresponding lower-case character, if any; otherwise (if there is no lower-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L3019):**
+  **Call shape [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L13269):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_tolower(input_c)
@@ -2993,11 +2993,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b78ca6b49158731e).
 
-- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L3026)
+- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L13276)
 
   Given a codepoint `c`, return the codepoint of the corresponding title-case character, if any; otherwise (if there is no title-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L3026):**
+  **Call shape [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L13276):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_totitle(input_c)
@@ -3009,11 +3009,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5fcf02370ae7a758).
 
-- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L3033)
+- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L13283)
 
   Given a codepoint `c`, return the codepoint of the corresponding upper-case character, if any; otherwise (if there is no upper-case variant, or if `c` is not a valid codepoint) return `c`.
 
-  **Call shape [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L3033):**
+  **Call shape [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L13283):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_toupper(input_c)
@@ -3025,11 +3025,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4579a07f100be6cc).
 
-- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9255)
+- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9783)
 
   Returns the utf8proc supported Unicode version as a string MAJOR.MINOR.PATCH.
 
-  **Call shape [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9255):**
+  **Call shape [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9783):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_unicode_version()
@@ -3041,11 +3041,11 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_175b8d0f76fb30b3).
 
-- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9262)
+- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9790)
 
   Returns the utf8proc API version as a string MAJOR.MINOR.PATCH (http://semver.org format), possibly with a "-dev" suffix for development versions.
 
-  **Call shape [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9262):**
+  **Call shape [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9790):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_version()
@@ -3066,11 +3066,11 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 | --- | --- |
 | `opt`, `buf`, `num`, `source`, `copy`, `required_major`, `required_minor`, `required_micro` | An optional object and copied value, random-data buffer or version triple to check. usec specifies a microsecond interval. |
 
-- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L3165)
+- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1975)
 
   mongoc_check_version:
 
-  **Call shape [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L3165):**
+  **Call shape [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1975):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
@@ -3082,7 +3082,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_28011e0e1cccaf35).
 
-- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L9535)
+- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L10034)
 
   **Upstream usage excerpt:**
 
@@ -3100,7 +3100,7 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L9535):**
+  **Call shape [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L10034):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cleanup()
@@ -3122,11 +3122,11 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708b6ea3ca496f2e).
 
-- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9288)
+- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9763)
 
   mongoc_get_micro_version:
 
-  **Call shape [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9288):**
+  **Call shape [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9763):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_micro_version()
@@ -3138,11 +3138,11 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8f7acbed96bcb13).
 
-- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9294)
+- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9769)
 
   mongoc_get_minor_version:
 
-  **Call shape [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9294):**
+  **Call shape [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9769):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
@@ -3154,11 +3154,11 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2d2a1fdcf00c9800).
 
-- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9271)
+- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9754)
 
   mongoc_get_version:
 
-  **Call shape [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9271):**
+  **Call shape [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9754):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_version()
@@ -3198,9 +3198,9 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5efa5b1f4dc30017).
 
-- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658)
+- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L2642)
 
-  **Call shape [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658):**
+  **Call shape [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L2642):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
@@ -3212,9 +3212,9 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7d9424b1dbbccffc).
 
-- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274)
+- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L12829)
 
-  **Call shape [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274):**
+  **Call shape [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L12829):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_init(input_opt)
@@ -3226,9 +3226,9 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f4481a14ed02bda4).
 
-- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270)
+- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L11463)
 
-  **Call shape [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270):**
+  **Call shape [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L11463):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
@@ -3240,9 +3240,9 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c5d664604fe9cb2e).
 
-- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939)
+- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L2145)
 
-  **Call shape [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939):**
+  **Call shape [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L2145):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
@@ -3262,9 +3262,9 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cc410caa12d965e2).
 
-- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176)
+- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L2172)
 
-  **Call shape [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176):**
+  **Call shape [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L2172):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)

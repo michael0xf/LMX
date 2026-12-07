@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| tinyfiledialogs | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L11817) | Системные диалоги сообщений, выбора файла, папки и цвета. |
+| tinyfiledialogs | [Справка](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L13841) | Системные диалоги сообщений, выбора файла, папки и цвета. |
 | microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L816) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9059) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L916) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L10453) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -58,13 +58,13 @@
 
 Запросы отчёта проверок, стандартного обработчика и имени платформы вызываются без аргументов.
 
-- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637)
+- [`ui\GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11231)
 
   Получите текущий обработчик утверждений.
 
   **Результат:** SDL_AssertionHandler, который вызывается, когда срабатывает утверждение.
 
-  **Форма вызова [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9637):**
+  **Форма вызова [`SDL_GetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11231):**
 
   ```lm2
   ui\sdl\GetAssertionHandler(input_puserdata)
@@ -76,13 +76,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_73664eb88905c6fc).
 
-- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459)
+- [`ui\GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11083)
 
   Получите список всех ошибок утверждений.
 
   **Результат:** список всех неудачных утверждений или NULL, если список пуст. Эта memory не должна изменяться или освобождаться приложением. Этот pointer остается действительным до следующего вызова SDL_Quit() или SDL_ResetAssertionReport().
 
-  **Форма вызова [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9459):**
+  **Форма вызова [`SDL_GetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11083):**
 
   ```lm2
   ui\sdl\GetAssertionReport()
@@ -94,13 +94,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_544d63b3f2934987).
 
-- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423)
+- [`ui\GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11017)
 
   Получите обработчик утверждений по умолчанию.
 
   **Результат:** SDL_AssertionHandler по умолчанию, который вызывается при срабатывании утверждения.
 
-  **Форма вызова [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9423):**
+  **Форма вызова [`SDL_GetDefaultAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L11017):**
 
   ```lm2
   ui\sdl\GetDefaultAssertionHandler()
@@ -112,13 +112,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3ccf9af9e3080c93).
 
-- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470)
+- [`ui\GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L11028)
 
   Получите название платформы.
 
   **Результат:** название платформы. Если правильное имя платформы недоступно, возвращает string, начинающуюся с текста "Unknown".
 
-  **Форма вызова [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L9470):**
+  **Форма вызова [`SDL_GetPlatform`](../../docs/core_catalog/bindings/ui.lm2#L11028):**
 
   ```lm2
   ui\sdl\GetPlatform()
@@ -144,9 +144,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_e77b5d299ed23b20).
 
-- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527)
+- [`ui\mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L563)
 
-  **Форма вызова [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L527):**
+  **Форма вызова [`mu_pool_get`](../../docs/core_catalog/bindings/ui.lm2#L563):**
 
   ```lm2
   ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
@@ -178,13 +178,13 @@
 | `key`, `len`, `seed` | Murmur hash читает len байтов key; seed задаёт начальное значение хеша. |
 | `x`, `y`, `xy` | Конструкторы vec2 получают две координаты либо читают их из массива xy из двух элементов. |
 
-- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098)
+- [`ui\OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10692)
 
   Откройте URL/URI  в браузере или другом подходящем внешнем приложении.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L9098):**
+  **Форма вызова [`SDL_OpenURL`](../../docs/core_catalog/bindings/ui.lm2#L10692):**
 
   ```lm2
   ui\sdl\OpenURL(input_url)
@@ -196,13 +196,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3a20e04451eefcd).
 
-- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290)
+- [`ui\ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10869)
 
   Никогда не звоните сюда напрямую.
 
   **Результат:** утверждать состояние.
 
-  **Форма вызова [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L9290):**
+  **Форма вызова [`SDL_ReportAssertion`](../../docs/core_catalog/bindings/ui.lm2#L10869):**
 
   ```lm2
   ui\sdl\ReportAssertion(input_data input_func input_file input_line)
@@ -228,9 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9f68b93aeeb0db4e).
 
-- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511)
+- [`ui\mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L547)
 
-  **Форма вызова [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L511):**
+  **Форма вызова [`mu_pool_update`](../../docs/core_catalog/bindings/ui.lm2#L547):**
 
   ```lm2
   ui\microui\mu_pool_update(input_ctx input_items input_idx)
@@ -242,9 +242,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_0345c61b95e44f04).
 
-- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707)
+- [`ui\mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L807)
 
-  **Форма вызова [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L707):**
+  **Форма вызова [`mu_pop_id`](../../docs/core_catalog/bindings/ui.lm2#L807):**
 
   ```lm2
   ui\microui\mu_pop_id(input_ctx)
@@ -256,11 +256,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_2b3284adfe27f1ea).
 
-- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443)
+- [`ui\mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L294)
 
   ========================================================================= * список команд *=========================================================================
 
-  **Форма вызова [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L443):**
+  **Форма вызова [`mu_push_command`](../../docs/core_catalog/bindings/ui.lm2#L294):**
 
   ```lm2
   ui\microui\mu_push_command(input_ctx input_type input_size)
@@ -300,13 +300,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1b7eb576f0330764).
 
-- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488)
+- [`ui\nk__next`](../../docs/core_catalog/bindings/ui.lm2#L6341)
 
   Возвращает pointer команды рисования, указывающий на следующую команду в списке команд рисования.
 
   **Результат:** pointer команды рисования, указывающий на следующую команду в списке команд рисования
 
-  **Форма вызова [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L4488):**
+  **Форма вызова [`nk__next`](../../docs/core_catalog/bindings/ui.lm2#L6341):**
 
   ```lm2
   ui\nuklear\nk__next(input_arg1 input_arg2)
@@ -318,9 +318,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e1d2945d4acfb543).
 
-- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329)
+- [`ui\nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L8709)
 
-  **Форма вызова [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L1329):**
+  **Форма вызова [`nk_buffer_clear`](../../docs/core_catalog/bindings/ui.lm2#L8709):**
 
   ```lm2
   ui\nuklear\nk_buffer_clear(input_arg1)
@@ -328,13 +328,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4466)
+  Источник: [nuklear.h:4466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4466) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e76474596bd4cfc3).
 
-- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213)
+- [`ui\nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7748)
 
-  **Форма вызова [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7213):**
+  **Форма вызова [`nk_buffer_info`](../../docs/core_catalog/bindings/ui.lm2#L7748):**
 
   ```lm2
   ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
@@ -342,13 +342,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4462](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4462)
+  Источник: [nuklear.h:4462](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4462) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_99edc7a4026c9623).
 
-- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757)
+- [`ui\nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2956)
 
-  **Форма вызова [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2757):**
+  **Форма вызова [`nk_buffer_mark`](../../docs/core_catalog/bindings/ui.lm2#L2956):**
 
   ```lm2
   ui\nuklear\nk_buffer_mark(input_arg1 input_type)
@@ -356,13 +356,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4464)
+  Источник: [nuklear.h:4464](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4464) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_89300d788921dd2e).
 
-- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321)
+- [`ui\nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L8700)
 
-  **Форма вызова [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L1321):**
+  **Форма вызова [`nk_buffer_memory`](../../docs/core_catalog/bindings/ui.lm2#L8700):**
 
   ```lm2
   ui\nuklear\nk_buffer_memory(input_arg1)
@@ -370,13 +370,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4468](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4468)
+  Источник: [nuklear.h:4468](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4468) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_13e4844b579162fe).
 
-- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036)
+- [`ui\nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L8402)
 
-  **Форма вызова [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L1036):**
+  **Форма вызова [`nk_buffer_memory_const`](../../docs/core_catalog/bindings/ui.lm2#L8402):**
 
   ```lm2
   ui\nuklear\nk_buffer_memory_const(input_arg1)
@@ -384,13 +384,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4469](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4469)
+  Источник: [nuklear.h:4469](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4469) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_64ee602cbaa3f5d6).
 
-- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746)
+- [`ui\nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2981)
 
-  **Форма вызова [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2746):**
+  **Форма вызова [`nk_buffer_push`](../../docs/core_catalog/bindings/ui.lm2#L2981):**
 
   ```lm2
   ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
@@ -398,13 +398,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4463)
+  Источник: [nuklear.h:4463](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4463) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fea6a344238ea4a7).
 
-- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045)
+- [`ui\nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L8412)
 
-  **Форма вызова [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L1045):**
+  **Форма вызова [`nk_buffer_total`](../../docs/core_catalog/bindings/ui.lm2#L8412):**
 
   ```lm2
   ui\nuklear\nk_buffer_total(input_arg1)
@@ -412,15 +412,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4470](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4470)
+  Источник: [nuklear.h:4470](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4470) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e0d237b60e208c44).
 
-- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447)
+- [`ui\nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L8795)
 
   Сбрасывает состояние context в конце frame.
 
-  **Форма вызова [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L1447):**
+  **Форма вызова [`nk_clear`](../../docs/core_catalog/bindings/ui.lm2#L8795):**
 
   ```lm2
   ui\nuklear\nk_clear(input_arg1)
@@ -432,7 +432,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_51d1989995c3a660).
 
-- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751)
+- [`ui\nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6700)
 
   Преобразует все внутренние команды рисования в команды рисования vertex и заполняет три buffer vertex, командами рисования vertex и index vertex.
 
@@ -441,7 +441,7 @@
   parameter | Описание
   --------------------------------|----------------------------------------------------------- NK_CONVERT_SUCCESS | Сигнализирует об успешной команде рисования для преобразования vertex buffer NK_CONVERT_INVALID_PARAM | При вызове function NK_CONVERT_COMMAND_BUFFER_FULL был передан недопустимый argument | Предоставленный buffer для хранения команд рисования заполнен или не удалось выделить дополнительную memory NK_CONVERT_VERTEX_BUFFER_FULL | Предоставленный buffer для хранения vertex заполнен или не удалось выделить дополнительную memory NK_CONVERT_ELEMENT_BUFFER_FULL | Предоставленный buffer для хранения index заполнен или не удалось выделить дополнительную memory.
 
-  **Форма вызова [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L5751):**
+  **Форма вызова [`nk_convert`](../../docs/core_catalog/bindings/ui.lm2#L6700):**
 
   ```lm2
   ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
@@ -453,9 +453,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1b1696673d6f64fd).
 
-- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950)
+- [`ui\nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1676)
 
-  **Форма вызова [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1950):**
+  **Форма вызова [`nk_handle_id`](../../docs/core_catalog/bindings/ui.lm2#L1676):**
 
   ```lm2
   ui\nuklear\nk_handle_id(input_arg1)
@@ -467,9 +467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac516eef22e79533).
 
-- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065)
+- [`ui\nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8345)
 
-  **Форма вызова [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8065):**
+  **Форма вызова [`nk_handle_ptr`](../../docs/core_catalog/bindings/ui.lm2#L8345):**
 
   ```lm2
   ui\nuklear\nk_handle_ptr(input_arg1)
@@ -481,9 +481,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e63e7ddb46512735).
 
-- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716)
+- [`ui\nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1903)
 
-  **Форма вызова [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L2716):**
+  **Форма вызова [`nk_murmur_hash`](../../docs/core_catalog/bindings/ui.lm2#L1903):**
 
   ```lm2
   ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
@@ -495,7 +495,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ab616455116cd9c1).
 
-- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916)
+- [`ui\nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1651)
 
   **Фрагмент исходного примера:**
 
@@ -517,7 +517,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1916):**
+  **Форма вызова [`nk_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1651):**
 
   ```lm2
   ui\nuklear\nk_vec2(input_x input_y)
@@ -529,9 +529,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b428487a7d4e1d0f).
 
-- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017)
+- [`ui\nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1752)
 
-  **Форма вызова [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L2017):**
+  **Форма вызова [`nk_vec2i`](../../docs/core_catalog/bindings/ui.lm2#L1752):**
 
   ```lm2
   ui\nuklear\nk_vec2i(input_x input_y)
@@ -543,9 +543,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_26d1a063be19cc6d).
 
-- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980)
+- [`ui\nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1090)
 
-  **Форма вызова [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L980):**
+  **Форма вызова [`nk_vec2iv`](../../docs/core_catalog/bindings/ui.lm2#L1090):**
 
   ```lm2
   ui\nuklear\nk_vec2iv(input_xy)
@@ -557,9 +557,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fa456cd26b908126).
 
-- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925)
+- [`ui\nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1035)
 
-  **Форма вызова [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L925):**
+  **Форма вызова [`nk_vec2v`](../../docs/core_catalog/bindings/ui.lm2#L1035):**
 
   ```lm2
   ui\nuklear\nk_vec2v(input_xy)
@@ -587,11 +587,11 @@
 
 ResetAssertionReport вызывается без аргументов и очищает накопленный отчёт проверок.
 
-- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497)
+- [`ui\ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11091)
 
   Очистите список всех ошибок утверждений.
 
-  **Форма вызова [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L9497):**
+  **Форма вызова [`SDL_ResetAssertionReport`](../../docs/core_catalog/bindings/ui.lm2#L11091):**
 
   ```lm2
   ui\sdl\ResetAssertionReport()
@@ -603,9 +603,9 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_86308883e385fc95).
 
-- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687)
+- [`ui\mu_init`](../../docs/core_catalog/bindings/ui.lm2#L787)
 
-  **Форма вызова [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L687):**
+  **Форма вызова [`mu_init`](../../docs/core_catalog/bindings/ui.lm2#L787):**
 
   ```lm2
   ui\microui\mu_init(input_ctx)
@@ -617,11 +617,11 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1369b8d08ade99f6).
 
-- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537)
+- [`ui\mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573)
 
   ========================================================================= * пул *=========================================================================
 
-  **Форма вызова [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L537):**
+  **Форма вызова [`mu_pool_init`](../../docs/core_catalog/bindings/ui.lm2#L573):**
 
   ```lm2
   ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
@@ -633,9 +633,9 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_6e65f834d74a240c).
 
-- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729)
+- [`ui\nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L3010)
 
-  **Форма вызова [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L2729):**
+  **Форма вызова [`nk_buffer_init`](../../docs/core_catalog/bindings/ui.lm2#L3010):**
 
   ```lm2
   ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
@@ -643,13 +643,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4460)
+  Источник: [nuklear.h:4460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4460) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_02a7b11c0ca4fdf3).
 
-- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339)
+- [`ui\nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L8721)
 
-  **Форма вызова [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L1339):**
+  **Форма вызова [`nk_buffer_init_default`](../../docs/core_catalog/bindings/ui.lm2#L8721):**
 
   ```lm2
   ui\nuklear\nk_buffer_init_default(input_arg1)
@@ -657,13 +657,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4458](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4458)
+  Источник: [nuklear.h:4458](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4458) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5896db6b37bc2a1c).
 
-- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776)
+- [`ui\nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2995)
 
-  **Форма вызова [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2776):**
+  **Форма вызова [`nk_buffer_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L2995):**
 
   ```lm2
   ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
@@ -671,13 +671,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4461](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4461)
+  Источник: [nuklear.h:4461](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4461) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_46ccd7f699686cfc).
 
-- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763)
+- [`ui\nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2963)
 
-  **Форма вызова [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2763):**
+  **Форма вызова [`nk_buffer_reset`](../../docs/core_catalog/bindings/ui.lm2#L2963):**
 
   ```lm2
   ui\nuklear\nk_buffer_reset(input_arg1 input_type)
@@ -685,17 +685,17 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4465](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4465)
+  Источник: [nuklear.h:4465](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4465) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_73b1e58aecc9daae).
 
-- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041)
+- [`ui\nk_init`](../../docs/core_catalog/bindings/ui.lm2#L6312)
 
   # nk_init Инициализирует структуру `nk_context` с callback memory allocation, из которых nuklear может выделить memory. Используется внутри `nk_init_default` и обеспечивает интерфейс распределения кухонной мойки для nuklear. Может быть полезно для таких случаев, как мониторинг потребления memory.
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L5041):**
+  **Форма вызова [`nk_init`](../../docs/core_catalog/bindings/ui.lm2#L6312):**
 
   ```lm2
   ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
@@ -707,13 +707,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_49f6b38ad3558d85).
 
-- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693)
+- [`ui\nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6668)
 
   Инициализирует структуру `nk_context` из двух разных фиксированных или растущих buffer.
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L3693):**
+  **Форма вызова [`nk_init_custom`](../../docs/core_catalog/bindings/ui.lm2#L6668):**
 
   ```lm2
   ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
@@ -725,13 +725,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0d577a8be5aa08e0).
 
-- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917)
+- [`ui\nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6557)
 
   # nk_init_default Инициализирует структуру `nk_context` с помощью allocator стандартной библиотеки по умолчанию. Следует использовать, если вы не хотите возиться с управлением memory в nuklear.
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L4917):**
+  **Форма вызова [`nk_init_default`](../../docs/core_catalog/bindings/ui.lm2#L6557):**
 
   ```lm2
   ui\nuklear\nk_init_default(input_arg1 input_arg2)
@@ -743,13 +743,13 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_24bfb7f80e50d418).
 
-- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614)
+- [`ui\nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6293)
 
   # nk_init_fixed Инициализирует структуру `nk_context` из одного блока memory фиксированного размера. Следует использовать, если вы хотите получить полный контроль над управлением memory nuklear. Особенно рекомендуется для систем с небольшим объемом memory или систем с виртуальной memory. В последнем случае вы можете просто выделить, например, 16 МБ виртуальной memory, и фактически будет выделен только необходимый объем memory.
 
   **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
-  **Форма вызова [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6614):**
+  **Форма вызова [`nk_init_fixed`](../../docs/core_catalog/bindings/ui.lm2#L6293):**
 
   ```lm2
   ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
@@ -770,11 +770,11 @@ ResetAssertionReport вызывается без аргументов и очи�
 | `handler`, `userdata` | SDL получает новый обработчик проверок и данные, которые будет передавать ему. |
 | `arg1` (`ctx`), `handle` | Nk_set_user_data сохраняет handle в контексте Nuklear для последующих команд отрисовки. |
 
-- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111)
+- [`ui\SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10705)
 
   Установите определяемый приложением обработчик утверждений.
 
-  **Форма вызова [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L9111):**
+  **Форма вызова [`SDL_SetAssertionHandler`](../../docs/core_catalog/bindings/ui.lm2#L10705):**
 
   ```lm2
   ui\sdl\SetAssertionHandler(input_handler input_userdata)
@@ -786,11 +786,11 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea4710800147be40).
 
-- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241)
+- [`ui\nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6192)
 
   Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
 
-  **Форма вызова [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6241):**
+  **Форма вызова [`nk_set_user_data`](../../docs/core_catalog/bindings/ui.lm2#L6192):**
 
   ```lm2
   ui\nuklear\nk_set_user_data(input_arg1 input_handle)
@@ -808,9 +808,9 @@ ResetAssertionReport вызывается без аргументов и очи�
 
 Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. Соответствующая функция освобождает принадлежащую объекту память.
 
-- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334)
+- [`ui\nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L8715)
 
-  **Форма вызова [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L1334):**
+  **Форма вызова [`nk_buffer_free`](../../docs/core_catalog/bindings/ui.lm2#L8715):**
 
   ```lm2
   ui\nuklear\nk_buffer_free(input_arg1)
@@ -818,15 +818,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4467)
+  Источник: [nuklear.h:4467](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4467) · [nuklear.h:4445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_62b3da4a532fcdc9).
 
-- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478)
+- [`ui\nk_free`](../../docs/core_catalog/bindings/ui.lm2#L8831)
 
   Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
 
-  **Форма вызова [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L1478):**
+  **Форма вызова [`nk_free`](../../docs/core_catalog/bindings/ui.lm2#L8831):**
 
   ```lm2
   ui\nuklear\nk_free(input_arg1)
@@ -856,9 +856,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `out` (`view`), `row_height`, `row_count`, `arg1` (`view`) | List_view_begin заполняет описание видимой части списка: row_height — высота строки, row_count — общее число строк. List_view_end завершает работу с этим view. |
 | `state`, `cond` | State задаёт collapsed/expanded либо shown/hidden. Форма *_if применяет изменение при ненулевом cond. |
 
-- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657)
+- [`ui\mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L757)
 
-  **Форма вызова [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L657):**
+  **Форма вызова [`mu_begin`](../../docs/core_catalog/bindings/ui.lm2#L757):**
 
   ```lm2
   ui\microui\mu_begin(input_ctx)
@@ -884,9 +884,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_7f2c7a678beb9097).
 
-- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120)
+- [`ui\mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L169)
 
-  **Форма вызова [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L120):**
+  **Форма вызова [`mu_begin_window_ex`](../../docs/core_catalog/bindings/ui.lm2#L169):**
 
   ```lm2
   ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
@@ -898,9 +898,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_b96ef646545a947b).
 
-- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498)
+- [`ui\mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L534)
 
-  **Форма вызова [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L498):**
+  **Форма вызова [`mu_bring_to_front`](../../docs/core_catalog/bindings/ui.lm2#L534):**
 
   ```lm2
   ui\microui\mu_bring_to_front(input_ctx input_cnt)
@@ -912,9 +912,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_b37e0f4a1dcce090).
 
-- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662)
+- [`ui\mu_end`](../../docs/core_catalog/bindings/ui.lm2#L762)
 
-  **Форма вызова [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L662):**
+  **Форма вызова [`mu_end`](../../docs/core_catalog/bindings/ui.lm2#L762):**
 
   ```lm2
   ui\microui\mu_end(input_ctx)
@@ -926,9 +926,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_5aec43c5e9520547).
 
-- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672)
+- [`ui\mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L772)
 
-  **Форма вызова [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L672):**
+  **Форма вызова [`mu_end_popup`](../../docs/core_catalog/bindings/ui.lm2#L772):**
 
   ```lm2
   ui\microui\mu_end_popup(input_ctx)
@@ -940,9 +940,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_78bd37124d0e84ff).
 
-- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682)
+- [`ui\mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L782)
 
-  **Форма вызова [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L682):**
+  **Форма вызова [`mu_end_window`](../../docs/core_catalog/bindings/ui.lm2#L782):**
 
   ```lm2
   ui\microui\mu_end_window(input_ctx)
@@ -968,13 +968,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_bacfa7b7bef63452).
 
-- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394)
+- [`ui\nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L8780)
 
   Возвращает iterator списка команд рисования для перебора всех команд рисования, накопленных за один frame.
 
   **Результат:** pointer команды рисования, указывающий на первую команду в списке команд рисования
 
-  **Форма вызова [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L1394):**
+  **Форма вызова [`nk__begin`](../../docs/core_catalog/bindings/ui.lm2#L8780):**
 
   ```lm2
   ui\nuklear\nk__begin(input_arg1)
@@ -986,7 +986,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4751e2be561dd940).
 
-- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488)
+- [`ui\nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4929)
 
   # # nk_begin Запускает новое окно; необходимо вызывать каждый frame для каждого окна (если оно не скрыто), иначе окно будет удалено
 
@@ -1011,7 +1011,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L5488):**
+  **Форма вызова [`nk_begin`](../../docs/core_catalog/bindings/ui.lm2#L4929):**
 
   ```lm2
   ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
@@ -1023,13 +1023,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1781e192a863ac77).
 
-- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213)
+- [`ui\nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3485)
 
   # # nk_begin_titled Расширенное окно начинается с отдельного заголовка и идентификатора, что позволяет разрешить несколько окон с одинаковым заголовком, но без имени.
 
   **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
-  **Форма вызова [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L4213):**
+  **Форма вызова [`nk_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3485):**
 
   ```lm2
   ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
@@ -1041,7 +1041,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_401c05d6bc0b40fc).
 
-- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615)
+- [`ui\nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8989)
 
   # # nk_end Необходимо вызывать в конце процесса создания окна для обработки масштабирования, полос прокрутки и общей очистки. Все вызовы виджетов после этих function приведут к утверждениям или отсутствию изменений состояния.
 
@@ -1060,7 +1060,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L1615):**
+  **Форма вызова [`nk_end`](../../docs/core_catalog/bindings/ui.lm2#L8989):**
 
   ```lm2
   ui\nuklear\nk_end(input_ctx)
@@ -1072,7 +1072,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_497ecf63b66acc89).
 
-- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210)
+- [`ui\nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L4537)
 
   Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
 
@@ -1098,7 +1098,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L5210):**
+  **Форма вызова [`nk_group_begin`](../../docs/core_catalog/bindings/ui.lm2#L4537):**
 
   ```lm2
   ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
@@ -1110,13 +1110,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb04848447116e60).
 
-- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853)
+- [`ui\nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3460)
 
   Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
   **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
-  **Форма вызова [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3853):**
+  **Форма вызова [`nk_group_begin_titled`](../../docs/core_catalog/bindings/ui.lm2#L3460):**
 
   ```lm2
   ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
@@ -1128,7 +1128,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e0cdf75283f456e4).
 
-- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484)
+- [`ui\nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8838)
 
   # # nk_group_end Завершает группу виджетов ```c void nk_group_end(struct nk_context*); ```
 
@@ -1152,7 +1152,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L1484):**
+  **Форма вызова [`nk_group_end`](../../docs/core_catalog/bindings/ui.lm2#L8838):**
 
   ```lm2
   ui\nuklear\nk_group_end(input_arg1)
@@ -1164,11 +1164,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e72ff9a24cc37db1).
 
-- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498)
+- [`ui\nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8854)
 
   Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
 
-  **Форма вызова [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L1498):**
+  **Форма вызова [`nk_input_begin`](../../docs/core_catalog/bindings/ui.lm2#L8854):**
 
   ```lm2
   ui\nuklear\nk_input_begin(input_arg1)
@@ -1180,11 +1180,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ed63e76093658728).
 
-- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505)
+- [`ui\nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8861)
 
   Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
 
-  **Форма вызова [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L1505):**
+  **Форма вызова [`nk_input_end`](../../docs/core_catalog/bindings/ui.lm2#L8861):**
 
   ```lm2
   ui\nuklear\nk_input_end(input_arg1)
@@ -1196,9 +1196,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_21e730ebd98c38d0).
 
-- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753)
+- [`ui\nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6751)
 
-  **Форма вызова [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L3753):**
+  **Форма вызова [`nk_list_view_begin`](../../docs/core_catalog/bindings/ui.lm2#L6751):**
 
   ```lm2
   ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
@@ -1206,13 +1206,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3302](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3302)
+  Источник: [nuklear.h:3302](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3302) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8351092d0cc2791f).
 
-- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695)
+- [`ui\nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L9065)
 
-  **Форма вызова [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L1695):**
+  **Форма вызова [`nk_list_view_end`](../../docs/core_catalog/bindings/ui.lm2#L9065):**
 
   ```lm2
   ui\nuklear\nk_list_view_end(input_arg1)
@@ -1224,7 +1224,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1a59149d7f1a8fbd).
 
-- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531)
+- [`ui\nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L5299)
 
   **Фрагмент исходного примера:**
 
@@ -1246,7 +1246,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L3531):**
+  **Форма вызова [`nk_popup_begin`](../../docs/core_catalog/bindings/ui.lm2#L5299):**
 
   ```lm2
   ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
@@ -1258,7 +1258,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cb19a20e33be4fe6).
 
-- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568)
+- [`ui\nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8935)
 
   **Фрагмент исходного примера:**
 
@@ -1280,7 +1280,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L1568):**
+  **Форма вызова [`nk_popup_end`](../../docs/core_catalog/bindings/ui.lm2#L8935):**
 
   ```lm2
   ui\nuklear\nk_popup_end(input_arg1)
@@ -1292,9 +1292,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac5885985bc8ee3e).
 
-- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578)
+- [`ui\nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8947)
 
-  **Форма вызова [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1578):**
+  **Форма вызова [`nk_style_hide_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8947):**
 
   ```lm2
   ui\nuklear\nk_style_hide_cursor(input_arg1)
@@ -1302,13 +1302,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3937](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3937)
+  Источник: [nuklear.h:3937](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3937) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5a0c684f76a5114).
 
-- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046)
+- [`ui\nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8335)
 
-  **Форма вызова [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8046):**
+  **Форма вызова [`nk_style_item_hide`](../../docs/core_catalog/bindings/ui.lm2#L8335):**
 
   ```lm2
   ui\nuklear\nk_style_item_hide()
@@ -1320,9 +1320,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7db956857cc70ed3).
 
-- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583)
+- [`ui\nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8953)
 
-  **Форма вызова [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L1583):**
+  **Форма вызова [`nk_style_show_cursor`](../../docs/core_catalog/bindings/ui.lm2#L8953):**
 
   ```lm2
   ui\nuklear\nk_style_show_cursor(input_arg1)
@@ -1330,15 +1330,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3936](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3936)
+  Источник: [nuklear.h:3936](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3936) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2442a1e628b1408d).
 
-- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948)
+- [`ui\nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L3592)
 
   # # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
 
-  **Форма вызова [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L4948):**
+  **Форма вызова [`nk_window_collapse`](../../docs/core_catalog/bindings/ui.lm2#L3592):**
 
   ```lm2
   ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
@@ -1350,11 +1350,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_01b1405ed6a0267e).
 
-- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995)
+- [`ui\nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3609)
 
   # # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
-  **Форма вызова [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3995):**
+  **Форма вызова [`nk_window_collapse_if`](../../docs/core_catalog/bindings/ui.lm2#L3609):**
 
   ```lm2
   ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
@@ -1366,13 +1366,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b3372cc955e56e13).
 
-- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253)
+- [`ui\nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2170)
 
   # # nk_window_find Находит и возвращает окно по переданному имени
 
   **Результат:** структура `nk_window`, указывающая на идентифицированное окно, или NULL, если окно с данным именем не найдено
 
-  **Форма вызова [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2253):**
+  **Форма вызова [`nk_window_find`](../../docs/core_catalog/bindings/ui.lm2#L2170):**
 
   ```lm2
   ui\nuklear\nk_window_find(input_ctx input_name)
@@ -1384,11 +1384,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_39b2c246ebed4243).
 
-- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516)
+- [`ui\nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3624)
 
   # # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
-  **Форма вызова [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L4516):**
+  **Форма вызова [`nk_window_show`](../../docs/core_catalog/bindings/ui.lm2#L3624):**
 
   ```lm2
   ui\nuklear\nk_window_show(input_ctx input_name input_state)
@@ -1400,11 +1400,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_025f17053cb97ace).
 
-- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276)
+- [`ui\nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3641)
 
   # # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
-  **Форма вызова [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3276):**
+  **Форма вызова [`nk_window_show_if`](../../docs/core_catalog/bindings/ui.lm2#L3641):**
 
   ```lm2
   ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
@@ -1439,9 +1439,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d263b1f54cb7ebdf).
 
-- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649)
+- [`ui\mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L749)
 
-  **Форма вызова [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L649):**
+  **Форма вызова [`mu_get_current_container`](../../docs/core_catalog/bindings/ui.lm2#L749):**
 
   ```lm2
   ui\microui\mu_get_current_container(input_ctx)
@@ -1453,7 +1453,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_f3759cab1bd9548c).
 
-- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215)
+- [`ui\nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L8498)
 
   # # nk_item_is_any_active
 
@@ -1471,7 +1471,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
 
-  **Форма вызова [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L1215):**
+  **Форма вызова [`nk_item_is_any_active`](../../docs/core_catalog/bindings/ui.lm2#L8498):**
 
   ```lm2
   ui\nuklear\nk_item_is_any_active(input_ctx)
@@ -1483,7 +1483,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c39c3e6581821802).
 
-- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154)
+- [`ui\nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L8584)
 
   # # nk_window_get_content_region
 
@@ -1511,7 +1511,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L1154):**
+  **Форма вызова [`nk_window_get_content_region`](../../docs/core_catalog/bindings/ui.lm2#L8584):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region(input_ctx)
@@ -1523,7 +1523,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2ff381b020e1590f).
 
-- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167)
+- [`ui\nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L8597)
 
   # # nk_window_get_content_region_max
 
@@ -1531,7 +1531,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Структура `nk_vec2` с положением нижнего правого экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна.
 
-  **Форма вызова [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L1167):**
+  **Форма вызова [`nk_window_get_content_region_max`](../../docs/core_catalog/bindings/ui.lm2#L8597):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_max(input_ctx)
@@ -1543,13 +1543,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9cc8bcbc39b46d05).
 
-- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177)
+- [`ui\nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L8607)
 
   # # nk_window_get_content_region_min
 
   **Результат:** верхняя левая позиция видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
-  **Форма вызова [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L1177):**
+  **Форма вызова [`nk_window_get_content_region_min`](../../docs/core_catalog/bindings/ui.lm2#L8607):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_min(input_ctx)
@@ -1561,7 +1561,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f57870da2e627d6c).
 
-- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250)
+- [`ui\nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L8476)
 
   # # nk_window_get_height
 
@@ -1569,7 +1569,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   текущая высота окна
 
-  **Форма вызова [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L1250):**
+  **Форма вызова [`nk_window_get_height`](../../docs/core_catalog/bindings/ui.lm2#L8476):**
 
   ```lm2
   ui\nuklear\nk_window_get_height(input_ctx)
@@ -1581,7 +1581,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bdfa85cb93b0793e).
 
-- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257)
+- [`ui\nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L8483)
 
   nk_window_get_width
 
@@ -1589,7 +1589,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   текущая ширина окна
 
-  **Форма вызова [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L1257):**
+  **Форма вызова [`nk_window_get_width`](../../docs/core_catalog/bindings/ui.lm2#L8483):**
 
   ```lm2
   ui\nuklear\nk_window_get_width(input_ctx)
@@ -1601,13 +1601,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7bec1053f7d2c881).
 
-- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223)
+- [`ui\nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L8506)
 
   # # nk_window_has_focus
 
   **Результат:** если обрабатываемое в данный момент окно активно, `false(0)`, если текущее окно не активно, или `true(1)`, если оно активно
 
-  **Форма вызова [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L1223):**
+  **Форма вызова [`nk_window_has_focus`](../../docs/core_catalog/bindings/ui.lm2#L8506):**
 
   ```lm2
   ui\nuklear\nk_window_has_focus(input_ctx)
@@ -1619,13 +1619,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_22bbcc1e9c6fa228).
 
-- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267)
+- [`ui\nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2123)
 
   # # nk_window_is_active По какой-то причине то же, что и nk_window_has_focus ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
   **Результат:** `true(1)`, если текущее окно активно, или `false(0)` окно не найдено или не активно.
 
-  **Форма вызова [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2267):**
+  **Форма вызова [`nk_window_is_active`](../../docs/core_catalog/bindings/ui.lm2#L2123):**
 
   ```lm2
   ui\nuklear\nk_window_is_active(input_ctx input_name)
@@ -1637,7 +1637,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_14f0c6c51a7d24c8).
 
-- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232)
+- [`ui\nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8515)
 
   # # nk_window_is_any_hovered
 
@@ -1652,7 +1652,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
 
-  **Форма вызова [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1232):**
+  **Форма вызова [`nk_window_is_any_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8515):**
 
   ```lm2
   ui\nuklear\nk_window_is_any_hovered(input_ctx)
@@ -1664,7 +1664,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c15626a7b4bdf484).
 
-- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289)
+- [`ui\nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2145)
 
   # # nk_window_is_collapsed
 
@@ -1679,7 +1679,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
 
-  **Форма вызова [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2289):**
+  **Форма вызова [`nk_window_is_collapsed`](../../docs/core_catalog/bindings/ui.lm2#L2145):**
 
   ```lm2
   ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
@@ -1691,7 +1691,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_46cda6dda97548c5).
 
-- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300)
+- [`ui\nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2156)
 
   # # nk_window_is_hidden
 
@@ -1706,7 +1706,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
 
-  **Форма вызова [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2300):**
+  **Форма вызова [`nk_window_is_hidden`](../../docs/core_catalog/bindings/ui.lm2#L2156):**
 
   ```lm2
   ui\nuklear\nk_window_is_hidden(input_ctx input_name)
@@ -1718,13 +1718,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5c0017a31a4ea13).
 
-- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239)
+- [`ui\nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8522)
 
   # # nk_window_is_hovered Возврат, если текущее окно наведено
 
   **Результат:** `true(1)`, если текущее окно наведено, или `false(0)` в противном случае.
 
-  **Форма вызова [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L1239):**
+  **Форма вызова [`nk_window_is_hovered`](../../docs/core_catalog/bindings/ui.lm2#L8522):**
 
   ```lm2
   ui\nuklear\nk_window_is_hovered(input_ctx)
@@ -1745,9 +1745,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `ctx` | Контекст, в котором меняется фокус. |
 | `id`, `name` | Mu_set_focus выбирает элемент по id; nk_window_set_focus — окно по name. |
 
-- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256)
+- [`ui\mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L383)
 
-  **Форма вызова [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L256):**
+  **Форма вызова [`mu_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L383):**
 
   ```lm2
   ui\microui\mu_set_focus(input_ctx input_id)
@@ -1759,11 +1759,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_df77cc2472027e23).
 
-- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996)
+- [`ui\nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L3440)
 
   # # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
 
-  **Форма вызова [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L5996):**
+  **Форма вызова [`nk_window_set_focus`](../../docs/core_catalog/bindings/ui.lm2#L3440):**
 
   ```lm2
   ui\nuklear\nk_window_set_focus(input_ctx input_name)
@@ -1784,7 +1784,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`ctx`), `ctx` | Контекст текущего всплывающего окна либо содержащий именованные окна. |
 | `name` | Имя окна для закрытия или проверки is_closed. |
 
-- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563)
+- [`ui\nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8929)
 
   **Фрагмент исходного примера:**
 
@@ -1806,7 +1806,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L1563):**
+  **Форма вызова [`nk_popup_close`](../../docs/core_catalog/bindings/ui.lm2#L8929):**
 
   ```lm2
   ui\nuklear\nk_popup_close(input_arg1)
@@ -1818,11 +1818,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f25c3740b48aa74f).
 
-- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988)
+- [`ui\nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L3432)
 
   # # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
 
-  **Форма вызова [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L5988):**
+  **Форма вызова [`nk_window_close`](../../docs/core_catalog/bindings/ui.lm2#L3432):**
 
   ```lm2
   ui\nuklear\nk_window_close(input_ctx input_name)
@@ -1834,7 +1834,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_81682c171170f2e5).
 
-- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278)
+- [`ui\nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2134)
 
   # # nk_window_is_closed
 
@@ -1865,7 +1865,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2278):**
+  **Форма вызова [`nk_window_is_closed`](../../docs/core_catalog/bindings/ui.lm2#L2134):**
 
   ```lm2
   ui\nuklear\nk_window_is_closed(input_ctx input_name)
@@ -1894,9 +1894,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg2` (`c`), `arg2` (`unicode`) | Ввод одного символа: c — char, unicode — кодовая точка nk_rune. |
 | `rect`, `arg1` (`i`), `arg2` (`id`), `arg3` (`rect`) | Проверки получают сохранённый ввод i, кнопку id и прямоугольник rect. Mu_mouse_over проверяет свой rect в контексте ctx. |
 
-- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381)
+- [`ui\mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L247)
 
-  **Форма вызова [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L381):**
+  **Форма вызова [`mu_input_keydown`](../../docs/core_catalog/bindings/ui.lm2#L247):**
 
   ```lm2
   ui\microui\mu_input_keydown(input_ctx input_key)
@@ -1908,9 +1908,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_eedd50edf66365f2).
 
-- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387)
+- [`ui\mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L253)
 
-  **Форма вызова [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L387):**
+  **Форма вызова [`mu_input_keyup`](../../docs/core_catalog/bindings/ui.lm2#L253):**
 
   ```lm2
   ui\microui\mu_input_keyup(input_ctx input_key)
@@ -1922,9 +1922,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_042c8cf174be87d0).
 
-- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479)
+- [`ui\mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L330)
 
-  **Форма вызова [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L479):**
+  **Форма вызова [`mu_input_mousedown`](../../docs/core_catalog/bindings/ui.lm2#L330):**
 
   ```lm2
   ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
@@ -1936,11 +1936,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_8613e02d94caf006).
 
-- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457)
+- [`ui\mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L308)
 
   ========================================================================= * обработчики ввода *=========================================================================
 
-  **Форма вызова [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L457):**
+  **Форма вызова [`mu_input_mousemove`](../../docs/core_catalog/bindings/ui.lm2#L308):**
 
   ```lm2
   ui\microui\mu_input_mousemove(input_ctx input_x input_y)
@@ -1952,9 +1952,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_1d0c0b2ac3a89ace).
 
-- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487)
+- [`ui\mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L338)
 
-  **Форма вызова [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L487):**
+  **Форма вызова [`mu_input_mouseup`](../../docs/core_catalog/bindings/ui.lm2#L338):**
 
   ```lm2
   ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
@@ -1966,9 +1966,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_82c3ed0e056e3cf9).
 
-- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311)
+- [`ui\mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L438)
 
-  **Форма вызова [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L311):**
+  **Форма вызова [`mu_mouse_over`](../../docs/core_catalog/bindings/ui.lm2#L438):**
 
   ```lm2
   ui\microui\mu_mouse_over(input_ctx input_rect)
@@ -1980,11 +1980,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_c0803dc311e54d6c).
 
-- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307)
+- [`ui\nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L3389)
 
   Копирует один символ ASCII во внутренний текстовый buffer.
 
-  **Форма вызова [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L6307):**
+  **Форма вызова [`nk_input_char`](../../docs/core_catalog/bindings/ui.lm2#L3389):**
 
   ```lm2
   ui\nuklear\nk_input_char(input_arg1 input_arg2)
@@ -1996,11 +1996,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_97c6f2dfbb6c9b56).
 
-- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009)
+- [`ui\nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L5225)
 
   Отражает состояние определенного ключа в Nuklear
 
-  **Форма вызова [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L4009):**
+  **Форма вызова [`nk_input_key`](../../docs/core_catalog/bindings/ui.lm2#L5225):**
 
   ```lm2
   ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
@@ -2012,11 +2012,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9aa49e8dcd45ec22).
 
-- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535)
+- [`ui\nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5951)
 
   Отражает текущую позицию мыши в Nuklear
 
-  **Форма вызова [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L6535):**
+  **Форма вызова [`nk_input_motion`](../../docs/core_catalog/bindings/ui.lm2#L5951):**
 
   ```lm2
   ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
@@ -2028,7 +2028,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4c23222a9cbe76be).
 
-- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584)
+- [`ui\nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2510)
 
   **Фрагмент исходного примера:**
 
@@ -2050,7 +2050,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2584):**
+  **Форма вызова [`nk_input_mouse_clicked`](../../docs/core_catalog/bindings/ui.lm2#L2510):**
 
   ```lm2
   ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
@@ -2062,11 +2062,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c75069b08a92e28c).
 
-- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253)
+- [`ui\nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6205)
 
   Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
-  **Форма вызова [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6253):**
+  **Форма вызова [`nk_input_unicode`](../../docs/core_catalog/bindings/ui.lm2#L6205):**
 
   ```lm2
   ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
@@ -2087,9 +2087,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `arg1` (`i`) | Сохранённое состояние ввода Nuklear, которое читают проверки. |
 | `arg2` (`id`), `arg2` (`key`) | Id выбирает кнопку мыши, key — клавишу. Pressed/released проверяет переход состояния, down — текущее нажатие. |
 
-- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476)
+- [`ui\nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2450)
 
-  **Форма вызова [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2476):**
+  **Форма вызова [`nk_input_has_mouse_click`](../../docs/core_catalog/bindings/ui.lm2#L2450):**
 
   ```lm2
   ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
@@ -2097,13 +2097,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4960](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4960)
+  Источник: [nuklear.h:4960](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4960) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f583d75d667aab78).
 
-- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506)
+- [`ui\nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2556)
 
-  **Форма вызова [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2506):**
+  **Форма вызова [`nk_input_is_key_down`](../../docs/core_catalog/bindings/ui.lm2#L2556):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
@@ -2111,13 +2111,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4980](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4980)
+  Источник: [nuklear.h:4980](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4980) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4e8dd2f6a89c5a4a).
 
-- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512)
+- [`ui\nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2563)
 
-  **Форма вызова [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2512):**
+  **Форма вызова [`nk_input_is_key_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2563):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
@@ -2125,13 +2125,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4978](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4978)
+  Источник: [nuklear.h:4978](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4978) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9e704cbe91da003f).
 
-- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518)
+- [`ui\nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2570)
 
-  **Форма вызова [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2518):**
+  **Форма вызова [`nk_input_is_key_released`](../../docs/core_catalog/bindings/ui.lm2#L2570):**
 
   ```lm2
   ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
@@ -2139,11 +2139,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4979](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4979)
+  Источник: [nuklear.h:4979](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4979) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9d2de3c33ee982fd).
 
-- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482)
+- [`ui\nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2457)
 
   **Фрагмент исходного примера:**
 
@@ -2165,7 +2165,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2482):**
+  **Форма вызова [`nk_input_is_mouse_down`](../../docs/core_catalog/bindings/ui.lm2#L2457):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
@@ -2177,9 +2177,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_74362c17943e7200).
 
-- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277)
+- [`ui\nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L8652)
 
-  **Форма вызова [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L1277):**
+  **Форма вызова [`nk_input_is_mouse_moved`](../../docs/core_catalog/bindings/ui.lm2#L8652):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_moved(input_arg1)
@@ -2187,11 +2187,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4973](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4973)
+  Источник: [nuklear.h:4973](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4973) · [nuklear.h:4955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L4955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_528c2ca2d5124a46).
 
-- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488)
+- [`ui\nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2464)
 
   **Фрагмент исходного примера:**
 
@@ -2213,7 +2213,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2488):**
+  **Форма вызова [`nk_input_is_mouse_pressed`](../../docs/core_catalog/bindings/ui.lm2#L2464):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
@@ -2225,7 +2225,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_68c2fd4c63cab2fa).
 
-- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494)
+- [`ui\nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2471)
 
   **Фрагмент исходного примера:**
 
@@ -2247,7 +2247,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2494):**
+  **Форма вызова [`nk_input_is_mouse_released`](../../docs/core_catalog/bindings/ui.lm2#L2471):**
 
   ```lm2
   ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
@@ -2278,11 +2278,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 | `aDefaultHexRGB`, `aDefaultRGB`, `aoResultRGB` | Начальный цвет задаётся строкой #RRGGBB либо тремя RGB-байтами; aoResultRGB принимает три байта выбранного цвета. |
 | `aMbcsString`, `aUtf16string`, `aUtf8string` | Входная строка для преобразования кодировки, указанной именем функции. Функция возвращает преобразованную строку. |
 
-- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224)
+- [`ui\ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10818)
 
   Создайте и запустите диалог файла с указанными свойствами.
 
-  **Форма вызова [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L9224):**
+  **Форма вызова [`SDL_ShowFileDialogWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L10818):**
 
   ```lm2
   ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
@@ -2294,13 +2294,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8badd6c6b18d578).
 
-- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257)
+- [`ui\ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11006)
 
   Создайте модальное окно сообщения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9257):**
+  **Форма вызова [`SDL_ShowMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L11006):**
 
   ```lm2
   ui\sdl\ShowMessageBox(input_messageboxdata input_buttonid)
@@ -2312,11 +2312,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_02c36f684424171f).
 
-- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207)
+- [`ui\ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10801)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать файл в своей файловой системе.
 
-  **Форма вызова [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9207):**
+  **Форма вызова [`SDL_ShowOpenFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10801):**
 
   ```lm2
   ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
@@ -2328,11 +2328,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2287105fb45b2c39).
 
-- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153)
+- [`ui\ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10747)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать папку в своей файловой системе.
 
-  **Форма вызова [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L9153):**
+  **Форма вызова [`SDL_ShowOpenFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L10747):**
 
   ```lm2
   ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
@@ -2344,11 +2344,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d1bdfdf185259ed).
 
-- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178)
+- [`ui\ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10772)
 
   Отображает диалоговое окно, позволяющее пользователю выбрать новый или существующий файл в своей файловой системе.
 
-  **Форма вызова [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
+  **Форма вызова [`SDL_ShowSaveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L10772):**
 
   ```lm2
   ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
@@ -2360,13 +2360,13 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d899c41dee1cde08).
 
-- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242)
+- [`ui\ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10836)
 
   Отображение простого модального окна сообщения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L9242):**
+  **Форма вызова [`SDL_ShowSimpleMessageBox`](../../docs/core_catalog/bindings/ui.lm2#L10836):**
 
   ```lm2
   ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
@@ -2378,7 +2378,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faab0f52fdcc3ee2).
 
-- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145)
+- [`ui\tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L14210)
 
   если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
 
@@ -2402,7 +2402,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L12145):**
+  **Форма вызова [`tinyfd_beep`](../../docs/core_catalog/bindings/ui.lm2#L14210):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_beep()
@@ -2414,7 +2414,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_b0dfe54c34813926).
 
-- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044)
+- [`ui\tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L14044)
 
   возвращает NULL при отмене
 
@@ -2438,7 +2438,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L12044):**
+  **Форма вызова [`tinyfd_colorChooser`](../../docs/core_catalog/bindings/ui.lm2#L14044):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -2450,7 +2450,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e09d422fd0a1f36f).
 
-- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133)
+- [`ui\tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L14128)
 
   только для Windows — версия utf-16
 
@@ -2474,7 +2474,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L12133):**
+  **Форма вызова [`tinyfd_colorChooserW`](../../docs/core_catalog/bindings/ui.lm2#L14128):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
@@ -2486,7 +2486,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_21a08e64e3f97f8b).
 
-- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880)
+- [`ui\tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13909)
 
   0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
 
@@ -2510,7 +2510,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L11880):**
+  **Форма вызова [`tinyfd_inputBox`](../../docs/core_catalog/bindings/ui.lm2#L13909):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
@@ -2522,7 +2522,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_bcc1bd1be52c7ed5).
 
-- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940)
+- [`ui\tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13973)
 
   только для Windows — версия utf-16
 
@@ -2546,7 +2546,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L11940):**
+  **Форма вызова [`tinyfd_inputBoxW`](../../docs/core_catalog/bindings/ui.lm2#L13973):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
@@ -2558,9 +2558,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_4353dd9aa618a7a4).
 
-- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845)
+- [`ui\tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13880)
 
-  **Форма вызова [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L11845):**
+  **Форма вызова [`tinyfd_mbcsTo16`](../../docs/core_catalog/bindings/ui.lm2#L13880):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
@@ -2572,9 +2572,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_20fbeff760ac15fe).
 
-- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854)
+- [`ui\tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13871)
 
-  **Форма вызова [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L11854):**
+  **Форма вызова [`tinyfd_mbcsTo8`](../../docs/core_catalog/bindings/ui.lm2#L13871):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
@@ -2586,7 +2586,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_2c675eb71d39ace1).
 
-- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006)
+- [`ui\tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L14023)
 
   return имеет значение только для tinyfd_query
 
@@ -2610,7 +2610,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L12006):**
+  **Форма вызова [`tinyfd_messageBox`](../../docs/core_catalog/bindings/ui.lm2#L14023):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -2622,7 +2622,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_02ea26d88014973f).
 
-- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076)
+- [`ui\tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L14149)
 
   только для Windows — версия utf-16
 
@@ -2646,7 +2646,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L12076):**
+  **Форма вызова [`tinyfd_messageBoxW`](../../docs/core_catalog/bindings/ui.lm2#L14149):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
@@ -2658,7 +2658,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_f5ec86f33f5034dc).
 
-- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894)
+- [`ui\tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13924)
 
   "info" "warning" "error"
 
@@ -2682,7 +2682,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L11894):**
+  **Форма вызова [`tinyfd_notifyPopup`](../../docs/core_catalog/bindings/ui.lm2#L13924):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
@@ -2694,7 +2694,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e012504a5eed87b3).
 
-- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954)
+- [`ui\tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13988)
 
   только для Windows — версия utf-16
 
@@ -2718,7 +2718,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L11954):**
+  **Форма вызова [`tinyfd_notifyPopupW`](../../docs/core_catalog/bindings/ui.lm2#L13988):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
@@ -2730,7 +2730,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_d760b37f9c1e3d0a).
 
-- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027)
+- [`ui\tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14093)
 
   возвращает NULL при отмене
 
@@ -2754,7 +2754,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L12027):**
+  **Форма вызова [`tinyfd_openFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14093):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -2766,7 +2766,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_41c6386fe1198ce8).
 
-- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116)
+- [`ui\tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14175)
 
   только для Windows — версия utf-16
 
@@ -2790,7 +2790,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12116):**
+  **Форма вызова [`tinyfd_openFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14175):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
@@ -2802,7 +2802,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_333133fe17df35b0).
 
-- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987)
+- [`ui\tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14067)
 
   возвращает NULL при отмене
 
@@ -2826,7 +2826,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L11987):**
+  **Форма вызова [`tinyfd_saveFileDialog`](../../docs/core_catalog/bindings/ui.lm2#L14067):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -2838,7 +2838,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_e20e409a0e200ba2).
 
-- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095)
+- [`ui\tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14198)
 
   только для Windows — версия utf-16
 
@@ -2862,7 +2862,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L12095):**
+  **Форма вызова [`tinyfd_saveFileDialogW`](../../docs/core_catalog/bindings/ui.lm2#L14198):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
@@ -2874,7 +2874,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_29af67c2bc7f1e25).
 
-- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866)
+- [`ui\tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13893)
 
   возвращает NULL при отмене
 
@@ -2898,7 +2898,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L11866):**
+  **Форма вызова [`tinyfd_selectFolderDialog`](../../docs/core_catalog/bindings/ui.lm2#L13893):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
@@ -2910,7 +2910,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_b64f9f1d81d3e561).
 
-- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926)
+- [`ui\tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13957)
 
   только для Windows — версия utf-16
 
@@ -2934,7 +2934,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Win32.
 
-  **Форма вызова [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L11926):**
+  **Форма вызова [`tinyfd_selectFolderDialogW`](../../docs/core_catalog/bindings/ui.lm2#L13957):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
@@ -2946,9 +2946,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_36a58701e7a7ff56).
 
-- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963)
+- [`ui\tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13997)
 
-  **Форма вызова [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L11963):**
+  **Форма вызова [`tinyfd_utf16to8`](../../docs/core_catalog/bindings/ui.lm2#L13997):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
@@ -2960,9 +2960,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_9747372ede1a9e45).
 
-- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968)
+- [`ui\tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L14002)
 
-  **Форма вызова [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11968):**
+  **Форма вызова [`tinyfd_utf16toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L14002):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
@@ -2974,7 +2974,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_fc4e34a691923208).
 
-- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903)
+- [`ui\tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13943)
 
   **Фрагмент исходного примера:**
 
@@ -2996,7 +2996,7 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Zlib. Пример не запускался (NOT_RUN). Условия запуска: Системные диалоги Windows либо внешние программы диалогов POSIX с резервным выводом в консоль.
 
-  **Форма вызова [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L11903):**
+  **Форма вызова [`tinyfd_utf8to16`](../../docs/core_catalog/bindings/ui.lm2#L13943):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
@@ -3008,11 +3008,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_a20e1a759424b96a).
 
-- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913)
+- [`ui\tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13934)
 
   Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
-  **Форма вызова [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L11913):**
+  **Форма вызова [`tinyfd_utf8toMbcs`](../../docs/core_catalog/bindings/ui.lm2#L13934):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
@@ -3030,11 +3030,11 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
 ACharVariableName или aIntVariableName — имя глобального строкового или целочисленного параметра tinyfiledialogs, значение которого запрашивается.
 
-- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826)
+- [`ui\tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13851)
 
   ********** Функции 3 для C# (вам это не нужно в C или C++):
 
-  **Форма вызова [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L11826):**
+  **Форма вызова [`tinyfd_getGlobalChar`](../../docs/core_catalog/bindings/ui.lm2#L13851):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
@@ -3046,11 +3046,11 @@ ACharVariableName или aIntVariableName — имя глобального ст
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_tinyfiledialogs.ru.md#method-capi_2f500e747cc363d4).
 
-- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836)
+- [`ui\tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13862)
 
   возвращает -1 при ошибке
 
-  **Форма вызова [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L11836):**
+  **Форма вызова [`tinyfd_getGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L13862):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
@@ -3072,7 +3072,7 @@ ACharVariableName или aIntVariableName — имя глобального ст
 ```lm2
 Examples:
     usage:
-        c.lmx_extras_tinyfiledialogs_char_const_6c240ac963: aIntVariableName
+        const_char_ptr: aIntVariableName
         return: int
         run:
             return: ui\tinyfd_getGlobalInt(aIntVariableName)
@@ -3086,7 +3086,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/extras_tinyfiledialogs.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -3096,11 +3096,11 @@ Examples:
 
 AIntVariableName — имя глобального целочисленного параметра tinyfiledialogs; aValue — новое значение.
 
-- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057)
+- [`ui\tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L14107)
 
   возвращает -1 при ошибке
 
-  **Форма вызова [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L12057):**
+  **Форма вызова [`tinyfd_setGlobalInt`](../../docs/core_catalog/bindings/ui.lm2#L14107):**
 
   ```lm2
   ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
@@ -3124,13 +3124,13 @@ AIntVariableName — имя глобального целочисленного 
 | `num_mime_types`, `mime_types` | При SetClipboardData это входной список форматов и число элементов. В GetClipboardMimeTypes num_mime_types — выходная длина возвращённого списка. |
 | `text` | Входной текст, помещаемый в буфер обмена или primary selection. |
 
-- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433)
+- [`ui\ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11038)
 
   Очистите данные буфера обмена.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9433):**
+  **Форма вызова [`SDL_ClearClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L11038):**
 
   ```lm2
   ui\sdl\ClearClipboardData()
@@ -3142,13 +3142,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9fea59071df487bc).
 
-- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272)
+- [`ui\GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10851)
 
   Получите данные из буфера обмена для данного type mime.
 
   **Результат:** извлеченный buffer данных или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9272):**
+  **Форма вызова [`SDL_GetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10851):**
 
   ```lm2
   ui\sdl\GetClipboardData(input_mime_type input_size)
@@ -3160,13 +3160,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d4626bc4f00b44b4).
 
-- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650)
+- [`ui\GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L11244)
 
   Получите список type mime, доступных в буфере обмена.
 
   **Результат:** array string с нулевым завершением type mime или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L9650):**
+  **Форма вызова [`SDL_GetClipboardMimeTypes`](../../docs/core_catalog/bindings/ui.lm2#L11244):**
 
   ```lm2
   ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
@@ -3178,13 +3178,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0661b3006e44e296).
 
-- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481)
+- [`ui\GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11063)
 
   Получите текст UTF-8  из буфера обмена.
 
   **Результат:** текст буфера обмена в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9481):**
+  **Форма вызова [`SDL_GetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11063):**
 
   ```lm2
   ui\sdl\GetClipboardText()
@@ -3196,13 +3196,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a9544d9e73ce07f5).
 
-- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489)
+- [`ui\GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11071)
 
   Получите UTF-8 text из основного выбора.
 
   **Результат:** основной текст выбора в случае успеха или пустая string в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9489):**
+  **Форма вызова [`SDL_GetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11071):**
 
   ```lm2
   ui\sdl\GetPrimarySelectionText()
@@ -3214,13 +3214,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ab9496296345ea8).
 
-- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069)
+- [`ui\HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10663)
 
   Запросить, есть ли в буфере обмена данные для указанного type mime.
 
   **Результат:** true, если в буфере обмена существуют данные для указанного type mime, и false, если нет.
 
-  **Форма вызова [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9069):**
+  **Форма вызова [`SDL_HasClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10663):**
 
   ```lm2
   ui\sdl\HasClipboardData(input_mime_type)
@@ -3232,13 +3232,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e638e5dbaeef4456).
 
-- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440)
+- [`ui\HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11045)
 
   Запросить, существует ли буфер обмена и содержит ли он непустую текстовую string.
 
   **Результат:** true, если в буфере обмена есть текст, или false, если его нет.
 
-  **Форма вызова [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9440):**
+  **Форма вызова [`SDL_HasClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L11045):**
 
   ```lm2
   ui\sdl\HasClipboardText()
@@ -3250,13 +3250,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8c0e017ed255deb).
 
-- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447)
+- [`ui\HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11052)
 
   Запросить, существует ли основной выбор и содержит ли он непустую текстовую string.
 
   **Результат:** true, если основной выбор содержит текст, или false, если его нет.
 
-  **Форма вызова [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9447):**
+  **Форма вызова [`SDL_HasPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L11052):**
 
   ```lm2
   ui\sdl\HasPrimarySelectionText()
@@ -3268,13 +3268,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b3ee6e4002f4dbd).
 
-- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131)
+- [`ui\SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10725)
 
   Предоставьте данные буфера обмена OS.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L9131):**
+  **Форма вызова [`SDL_SetClipboardData`](../../docs/core_catalog/bindings/ui.lm2#L10725):**
 
   ```lm2
   ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
@@ -3286,13 +3286,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9ada8f6ba9992000).
 
-- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080)
+- [`ui\SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10674)
 
   Поместите UTF-8 text в буфер обмена.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L9080):**
+  **Форма вызова [`SDL_SetClipboardText`](../../docs/core_catalog/bindings/ui.lm2#L10674):**
 
   ```lm2
   ui\sdl\SetClipboardText(input_text)
@@ -3304,13 +3304,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970dffee0f3123f1).
 
-- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087)
+- [`ui\SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10681)
 
   Поместите UTF-8 text в основной выбор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L9087):**
+  **Форма вызова [`SDL_SetPrimarySelectionText`](../../docs/core_catalog/bindings/ui.lm2#L10681):**
 
   ```lm2
   ui\sdl\SetPrimarySelectionText(input_text)
@@ -3336,11 +3336,11 @@ AIntVariableName — имя глобального целочисленного 
 | `entry` | Пункт системного tray menu для вызова действия или удаления. |
 | `menu`, `pos`, `label`, `flags` | Menu — назначение нового пункта; pos — индекс вставки, -1 добавляет в конец. Label — UTF-8 подпись либо NULL для разделителя; flags задаёт вид и состояние пункта. |
 
-- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595)
+- [`ui\ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11189)
 
   Имитировать щелчок по входу в лоток.
 
-  **Форма вызова [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9595):**
+  **Форма вызова [`SDL_ClickTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11189):**
 
   ```lm2
   ui\sdl\ClickTrayEntry(input_entry)
@@ -3352,13 +3352,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_230a5b09d3b76da9).
 
-- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373)
+- [`ui\InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10952)
 
   Вставьте запись лотка в заданное положение.
 
   **Результат:** вновь созданная запись или NULL, если pos выходит за пределы.
 
-  **Форма вызова [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L9373):**
+  **Форма вызова [`SDL_InsertTrayEntryAt`](../../docs/core_catalog/bindings/ui.lm2#L10952):**
 
   ```lm2
   ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
@@ -3370,11 +3370,11 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_308f7972024f983d).
 
-- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601)
+- [`ui\RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11195)
 
   Удаляет запись в лотке.
 
-  **Форма вызова [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L9601):**
+  **Форма вызова [`SDL_RemoveTrayEntry`](../../docs/core_catalog/bindings/ui.lm2#L11195):**
 
   ```lm2
   ui\sdl\RemoveTrayEntry(input_entry)
@@ -3386,11 +3386,11 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fa29e6af81bb8d3c).
 
-- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503)
+- [`ui\UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L11097)
 
   Обновите лотки.
 
-  **Форма вызова [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L9503):**
+  **Форма вызова [`SDL_UpdateTrays`](../../docs/core_catalog/bindings/ui.lm2#L11097):**
 
   ```lm2
   ui\sdl\UpdateTrays()
@@ -3411,13 +3411,13 @@ AIntVariableName — имя глобального целочисленного 
 | `icon`, `tooltip` | Изображение и подсказка нового значка в системном tray. |
 | `tray`, `entry` | Tray владеет корневым menu, entry — создаваемым submenu. |
 
-- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305)
+- [`ui\CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10884)
 
   Создайте значок для размещения на панели задач операционной системы или аналогичный.
 
   **Результат:** Недавно созданный значок на панели задач.
 
-  **Форма вызова [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L9305):**
+  **Форма вызова [`SDL_CreateTray`](../../docs/core_catalog/bindings/ui.lm2#L10884):**
 
   ```lm2
   ui\sdl\CreateTray(input_icon input_tooltip)
@@ -3429,13 +3429,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a15d25fef74406e3).
 
-- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515)
+- [`ui\CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11109)
 
   Создайте меню для системного трея.
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9515):**
+  **Форма вызова [`SDL_CreateTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11109):**
 
   ```lm2
   ui\sdl\CreateTrayMenu(input_tray)
@@ -3447,13 +3447,13 @@ AIntVariableName — имя глобального целочисленного 
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_edf31518af32e891).
 
-- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572)
+- [`ui\CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11166)
 
   Создайте подменю для записи на панели задач.
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9572):**
+  **Форма вызова [`SDL_CreateTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11166):**
 
   ```lm2
   ui\sdl\CreateTraySubmenu(input_entry)
@@ -3471,11 +3471,11 @@ AIntVariableName — имя глобального целочисленного 
 
 Tray — значок системного tray; DestroyTray освобождает его вместе с принадлежащими ему menu и пунктами.
 
-- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531)
+- [`ui\DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L11125)
 
   Уничтожает object лотка.
 
-  **Форма вызова [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L9531):**
+  **Форма вызова [`SDL_DestroyTray`](../../docs/core_catalog/bindings/ui.lm2#L11125):**
 
   ```lm2
   ui\sdl\DestroyTray(input_tray)
@@ -3496,13 +3496,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `menu`, `entry`, `tray` | Объект, чьи подпись, состояние, родитель или вложенное menu запрашиваются. |
 | `count` | Выходное число пунктов в массиве, возвращаемом GetTrayEntries. |
 
-- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388)
+- [`ui\GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10967)
 
   Возвращает список записей в меню по порядку.
 
   **Результат:** список записей в данном меню, завершающийся NULL. pointer становится недействительным при вызове любой function, которая вставляет или удаляет записи в меню.
 
-  **Форма вызова [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L9388):**
+  **Форма вызова [`SDL_GetTrayEntries`](../../docs/core_catalog/bindings/ui.lm2#L10967):**
 
   ```lm2
   ui\sdl\GetTrayEntries(input_menu input_count)
@@ -3514,13 +3514,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_52d5000c1990d9ef).
 
-- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543)
+- [`ui\GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11148)
 
   Проверяет, проверена ли запись.
 
   **Результат:** true, если запись проверена; ложь в противном случае.
 
-  **Форма вызова [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9543):**
+  **Форма вызова [`SDL_GetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L11148):**
 
   ```lm2
   ui\sdl\GetTrayEntryChecked(input_entry)
@@ -3532,13 +3532,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0a2d477ff57362d6).
 
-- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550)
+- [`ui\GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11155)
 
   Проверяет, включена ли запись.
 
   **Результат:** true, если запись включена; ложь в противном случае.
 
-  **Форма вызова [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9550):**
+  **Форма вызова [`SDL_GetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L11155):**
 
   ```lm2
   ui\sdl\GetTrayEntryEnabled(input_entry)
@@ -3550,13 +3550,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_40961cf49c36b7c3).
 
-- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561)
+- [`ui\GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11137)
 
   Получает метку записи.
 
   **Результат:** метка записи в UTF-8 encoding.
 
-  **Форма вызова [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9561):**
+  **Форма вызова [`SDL_GetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L11137):**
 
   ```lm2
   ui\sdl\GetTrayEntryLabel(input_entry)
@@ -3568,13 +3568,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1dca80692455025f).
 
-- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579)
+- [`ui\GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L11173)
 
   Получает меню, содержащее определенную запись в трее.
 
   **Результат:** родительское меню.
 
-  **Форма вызова [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L9579):**
+  **Форма вызова [`SDL_GetTrayEntryParent`](../../docs/core_catalog/bindings/ui.lm2#L11173):**
 
   ```lm2
   ui\sdl\GetTrayEntryParent(input_entry)
@@ -3586,13 +3586,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17ab70f30e0d21c8).
 
-- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522)
+- [`ui\GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11116)
 
   Получает ранее созданное меню панели задач.
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L9522):**
+  **Форма вызова [`SDL_GetTrayMenu`](../../docs/core_catalog/bindings/ui.lm2#L11116):**
 
   ```lm2
   ui\sdl\GetTrayMenu(input_tray)
@@ -3604,13 +3604,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb0e8ad859b8d7cb).
 
-- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624)
+- [`ui\GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L11218)
 
   Получает запись, для которой меню является подменю, если текущее меню является подменю.
 
   **Результат:** родительская запись или NULL, если это меню не является подменю.
 
-  **Форма вызова [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L9624):**
+  **Форма вызова [`SDL_GetTrayMenuParentEntry`](../../docs/core_catalog/bindings/ui.lm2#L11218):**
 
   ```lm2
   ui\sdl\GetTrayMenuParentEntry(input_menu)
@@ -3622,13 +3622,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ec22f6f28c236c1).
 
-- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613)
+- [`ui\GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L11207)
 
   Получает область, для которой это меню является меню первого уровня, если текущее меню не является подменю.
 
   **Результат:** родительский лоток или NULL, если это меню является подменю.
 
-  **Форма вызова [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L9613):**
+  **Форма вызова [`SDL_GetTrayMenuParentTray`](../../docs/core_catalog/bindings/ui.lm2#L11207):**
 
   ```lm2
   ui\sdl\GetTrayMenuParentTray(input_menu)
@@ -3640,13 +3640,13 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b669bef41cb8cf07).
 
-- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586)
+- [`ui\GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11180)
 
   Получает ранее созданное подменю записи лотка.
 
   **Результат:** вновь созданное меню.
 
-  **Форма вызова [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L9586):**
+  **Форма вызова [`SDL_GetTraySubmenu`](../../docs/core_catalog/bindings/ui.lm2#L11180):**
 
   ```lm2
   ui\sdl\GetTraySubmenu(input_entry)
@@ -3668,11 +3668,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 | `callback`, `userdata` | Обработчик выбора пункта и данные для его вызова. |
 | `tray`, `icon`, `tooltip` | Tray — изменяемый значок; icon заменяет изображение, tooltip — текст подсказки. |
 
-- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319)
+- [`ui\SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10898)
 
   Устанавливает callback, который будет вызываться при выборе записи.
 
-  **Форма вызова [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L9319):**
+  **Форма вызова [`SDL_SetTrayEntryCallback`](../../docs/core_catalog/bindings/ui.lm2#L10898):**
 
   ```lm2
   ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
@@ -3684,11 +3684,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d14e02d37a6d4bb7).
 
-- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331)
+- [`ui\SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10922)
 
   Устанавливает, проверяется ли запись.
 
-  **Форма вызова [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L9331):**
+  **Форма вызова [`SDL_SetTrayEntryChecked`](../../docs/core_catalog/bindings/ui.lm2#L10922):**
 
   ```lm2
   ui\sdl\SetTrayEntryChecked(input_entry input_checked)
@@ -3700,11 +3700,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_389d3166311dabee).
 
-- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342)
+- [`ui\SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10933)
 
   Устанавливает, включена ли запись.
 
-  **Форма вызова [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L9342):**
+  **Форма вызова [`SDL_SetTrayEntryEnabled`](../../docs/core_catalog/bindings/ui.lm2#L10933):**
 
   ```lm2
   ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
@@ -3716,11 +3716,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f4937470efccb31).
 
-- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354)
+- [`ui\SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10910)
 
   Устанавливает метку записи.
 
-  **Форма вызова [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L9354):**
+  **Форма вызова [`SDL_SetTrayEntryLabel`](../../docs/core_catalog/bindings/ui.lm2#L10910):**
 
   ```lm2
   ui\sdl\SetTrayEntryLabel(input_entry input_label)
@@ -3732,11 +3732,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee54994fe95c8c01).
 
-- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412)
+- [`ui\SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10991)
 
   Обновляет значок значка на панели задач.
 
-  **Форма вызова [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L9412):**
+  **Форма вызова [`SDL_SetTrayIcon`](../../docs/core_catalog/bindings/ui.lm2#L10991):**
 
   ```lm2
   ui\sdl\SetTrayIcon(input_tray input_icon)
@@ -3748,11 +3748,11 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_18d42047e0c17b7c).
 
-- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400)
+- [`ui\SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10979)
 
   Обновляет подсказку значка на панели задач.
 
-  **Форма вызова [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L9400):**
+  **Форма вызова [`SDL_SetTrayTooltip`](../../docs/core_catalog/bindings/ui.lm2#L10979):**
 
   ```lm2
   ui\sdl\SetTrayTooltip(input_tray input_tooltip)

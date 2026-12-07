@@ -13,11 +13,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | decoder state, initialized with mp3dec_init |
-| `mp3` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | buffer of compressed MPEG data |
+| `dec` | `@mp3dec_t` | decoder state, initialized with mp3dec_init |
+| `mp3` | `const_uint8_t_ptr` | buffer of compressed MPEG data |
 | `mp3_bytes` | `int` | number of bytes available in mp3 |
-| `pcm` | `@c.mp3d_sample_t` | output buffer for PCM samples, or NULL to only inspect the header |
-| `info` | `@c.mp3dec_frame_info_t` | receives frame metadata; info->frame_bytes is always set to the number of consumed (or skippable) bytes, even when 0 is returned |
+| `pcm` | `@mp3d_sample_t` | output buffer for PCM samples, or NULL to only inspect the header |
+| `info` | `@mp3dec_frame_info_t` | receives frame metadata; info->frame_bytes is always set to the number of consumed (or skippable) bytes, even when 0 is returned |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
@@ -27,7 +29,7 @@ Decodes one MPEG frame, first locating the next frame and skipping any leading g
 
 **Result:** number of PCM samples per channel, or 0 on error/EOF
 
-**Call shape [`mp3dec_decode_frame`](../audio.lm2#L50149):**
+**Call shape [`mp3dec_decode_frame`](../audio.lm2#L56671):**
 
 ```lm2
 audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -45,7 +47,9 @@ Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a9944
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_detect ( const char * file_name )
@@ -55,7 +59,7 @@ stdio versions of file detect, load, iterate and stream
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_detect`](../audio.lm2#L49875):**
+**Call shape [`mp3dec_detect`](../audio.lm2#L56418):**
 
 ```lm2
 audio\minimp3\mp3dec_detect(input_file_name)
@@ -73,8 +77,10 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
@@ -84,7 +90,7 @@ detect mp3/mpa format
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_detect_buf`](../audio.lm2#L49925):**
+**Call shape [`mp3dec_detect_buf`](../audio.lm2#L56468):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
@@ -102,9 +108,11 @@ Source: [minimp3_ex.h:111](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
@@ -112,7 +120,7 @@ int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_detect_cb`](../audio.lm2#L50071):**
+**Call shape [`mp3dec_detect_cb`](../audio.lm2#L56614):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
@@ -132,7 +140,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_detect_w ( const wchar_t * file_name )
@@ -140,7 +150,7 @@ int mp3dec_detect_w ( const wchar_t * file_name )
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_detect_w`](../audio.lm2#L49885):**
+**Call shape [`mp3dec_detect_w`](../audio.lm2#L56428):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_w(input_file_name)
@@ -160,7 +170,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
 
 ```c
 void mp3dec_ex_close ( mp3dec_ex_t * dec )
@@ -168,7 +178,7 @@ void mp3dec_ex_close ( mp3dec_ex_t * dec )
 
 **Native result:** `void`.
 
-**Call shape [`mp3dec_ex_close`](../audio.lm2#L50198):**
+**Call shape [`mp3dec_ex_close`](../audio.lm2#L56801):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_close(input_dec)
@@ -188,9 +198,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `file_name` | `const_char_ptr` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
@@ -198,7 +210,7 @@ int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_ex_open`](../audio.lm2#L49970):**
+**Call shape [`mp3dec_ex_open`](../audio.lm2#L56513):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
@@ -218,10 +230,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
@@ -231,7 +245,7 @@ streaming decoder with seeking capability
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_ex_open_buf`](../audio.lm2#L49987):**
+**Call shape [`mp3dec_ex_open_buf`](../audio.lm2#L56530):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
@@ -249,9 +263,11 @@ Source: [minimp3_ex.h:120](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `io` | `@c.mp3dec_io_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `io` | `@mp3dec_io_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
@@ -259,7 +275,7 @@ int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_ex_open_cb`](../audio.lm2#L50041):**
+**Call shape [`mp3dec_ex_open_cb`](../audio.lm2#L56572):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
@@ -279,9 +295,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags )
@@ -289,7 +307,7 @@ int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_ex_open_w`](../audio.lm2#L50001):**
+**Call shape [`mp3dec_ex_open_w`](../audio.lm2#L56544):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
@@ -309,9 +327,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `@c.mp3d_sample_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `@mp3d_sample_t` | — |
 | `samples` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples )
@@ -319,7 +339,7 @@ size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples
 
 **Native result:** `size_t`.
 
-**Call shape [`mp3dec_ex_read`](../audio.lm2#L50027):**
+**Call shape [`mp3dec_ex_read`](../audio.lm2#L56558):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
@@ -339,10 +359,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `@@c.mp3d_sample_t` | — |
-| `frame_info` | `@c.mp3dec_frame_info_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `@@mp3d_sample_t` | — |
+| `frame_info` | `@mp3dec_frame_info_t` | — |
 | `max_samples` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec_frame_info_t * frame_info , size_t max_samples )
@@ -350,7 +372,7 @@ size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec
 
 **Native result:** `size_t`.
 
-**Call shape [`mp3dec_ex_read_frame`](../audio.lm2#L50057):**
+**Call shape [`mp3dec_ex_read_frame`](../audio.lm2#L56588):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
@@ -370,8 +392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `position` | `c.uint64_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `position` | `uint64_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
@@ -379,7 +403,7 @@ int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_ex_seek`](../audio.lm2#L50013):**
+**Call shape [`mp3dec_ex_seek`](../audio.lm2#L56600):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_seek(input_dec input_position)
@@ -399,8 +423,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `c.lmx_media_minimp3_readonly_float_437e0ff7a9` | — |
-| `out` | `@c.int16_t` | — |
+| `in` | `const_float_ptr` | — |
+| `out` | `@int16_t` | — |
 | `num_samples` | `int` | — |
 
 ```c
@@ -409,7 +433,7 @@ void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 
 **Native result:** `void`.
 
-**Call shape [`mp3dec_f32_to_s16`](../audio.lm2#L49912):**
+**Call shape [`mp3dec_f32_to_s16`](../audio.lm2#L56455):**
 
 ```lm2
 audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -429,7 +453,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
+| `dec` | `@mp3dec_t` | — |
 
 ```c
 void mp3dec_init ( mp3dec_t * dec )
@@ -437,7 +461,7 @@ void mp3dec_init ( mp3dec_t * dec )
 
 **Native result:** `void`.
 
-**Call shape [`mp3dec_init`](../audio.lm2#L50207):**
+**Call shape [`mp3dec_init`](../audio.lm2#L56810):**
 
 ```lm2
 audio\minimp3\mp3dec_init(input_dec)
@@ -457,9 +481,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `file_name` | `const_char_ptr` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -467,7 +493,7 @@ int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * 
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_iterate`](../audio.lm2#L49899):**
+**Call shape [`mp3dec_iterate`](../audio.lm2#L56442):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
@@ -487,10 +513,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -500,7 +528,7 @@ iterate through frames
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_iterate_buf`](../audio.lm2#L49942):**
+**Call shape [`mp3dec_iterate_buf`](../audio.lm2#L56485):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
@@ -518,11 +546,13 @@ Source: [minimp3_ex.h:117](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -530,7 +560,7 @@ int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_iterate_cb`](../audio.lm2#L50089):**
+**Call shape [`mp3dec_iterate_cb`](../audio.lm2#L56632):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
@@ -550,9 +580,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , void * user_data )
@@ -560,7 +592,7 @@ int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , vo
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_iterate_w`](../audio.lm2#L49956):**
+**Call shape [`mp3dec_iterate_w`](../audio.lm2#L56499):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
@@ -580,11 +612,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `dec` | `@mp3dec_t` | — |
+| `file_name` | `const_char_ptr` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -592,7 +626,7 @@ int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t *
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_load`](../audio.lm2#L50107):**
+**Call shape [`mp3dec_load`](../audio.lm2#L56650):**
 
 ```lm2
 audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
@@ -612,12 +646,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `dec` | `@mp3dec_t` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -627,7 +663,7 @@ decode whole buffer block
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_load_buf`](../audio.lm2#L50128):**
+**Call shape [`mp3dec_load_buf`](../audio.lm2#L56692):**
 
 ```lm2
 audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -645,13 +681,15 @@ Source: [minimp3_ex.h:114](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `dec` | `@mp3dec_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -659,7 +697,7 @@ int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_load_cb`](../audio.lm2#L50189):**
+**Call shape [`mp3dec_load_cb`](../audio.lm2#L56732):**
 
 ```lm2
 audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -679,11 +717,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `dec` | `@mp3dec_t` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -691,7 +731,7 @@ int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_inf
 
 **Native result:** `int`.
 
-**Call shape [`mp3dec_load_w`](../audio.lm2#L50167):**
+**Call shape [`mp3dec_load_w`](../audio.lm2#L56710):**
 
 ```lm2
 audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)

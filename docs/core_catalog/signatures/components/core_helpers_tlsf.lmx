@@ -10,47 +10,47 @@ C99SignatureData_core_helpers_tlsf:
 
 C99Signatures_core_helpers_tlsf:
     Facades:
-        tlsf_add_pool :: os\memory\tlsf\mixed_c_tlsf_t_ref__size_t\tlsf_mem_bytes_to_c_pool_t
+        tlsf_add_pool :: os\memory\tlsf\mixed_tlsf_t_ref__size_t\tlsf_mem_bytes_to_pool_t
         tlsf_align_size :: os\memory\tlsf\none\empty_to_size_t
         tlsf_alloc_overhead :: os\memory\tlsf\none\empty_to_size_t
         tlsf_block_size :: os\memory\tlsf\ref_\ptr_to_size_t
         tlsf_block_size_max :: os\memory\tlsf\none\empty_to_size_t
         tlsf_block_size_min :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_check :: os\memory\tlsf\c_tlsf_t\tlsf_to_int
-        tlsf_check_pool :: os\memory\tlsf\c_pool_t\pool_to_int
-        tlsf_create :: os\memory\tlsf\ref_\mem_to_c_tlsf_t
-        tlsf_create_with_pool :: os\memory\tlsf\mixed_ref__size_t\mem_bytes_to_c_tlsf_t
-        tlsf_destroy :: os\memory\tlsf\c_tlsf_t\tlsf_to_void
-        tlsf_free :: os\memory\tlsf\mixed_c_tlsf_t_ref_\tlsf_ptr_to_void
-        tlsf_get_pool :: os\memory\tlsf\c_tlsf_t\tlsf_to_c_pool_t
-        tlsf_malloc :: os\memory\tlsf\mixed_c_tlsf_t_size_t\tlsf_bytes_to_ref_
-        tlsf_memalign :: os\memory\tlsf\mixed_c_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
+        tlsf_check :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_int
+        tlsf_check_pool :: os\memory\tlsf\pool_t_arguments\pool_to_int
+        tlsf_create :: os\memory\tlsf\ref_\mem_to_tlsf_t
+        tlsf_create_with_pool :: os\memory\tlsf\mixed_ref__size_t\mem_bytes_to_tlsf_t
+        tlsf_destroy :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_void
+        tlsf_free :: os\memory\tlsf\mixed_tlsf_t_ref_\tlsf_ptr_to_void
+        tlsf_get_pool :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_pool_t
+        tlsf_malloc :: os\memory\tlsf\mixed_tlsf_t_size_t\tlsf_bytes_to_ref_
+        tlsf_memalign :: os\memory\tlsf\mixed_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
         tlsf_pool_overhead :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_realloc :: os\memory\tlsf\mixed_c_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
-        tlsf_remove_pool :: os\memory\tlsf\mixed_c_tlsf_t_c_pool_t\tlsf_pool_to_void
+        tlsf_realloc :: os\memory\tlsf\mixed_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
+        tlsf_remove_pool :: os\memory\tlsf\mixed_tlsf_t_pool_t\tlsf_pool_to_void
         tlsf_size :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_walk_pool :: os\memory\tlsf\mixed_c_pool_t_c_tlsf_walker_ref_\pool_walker_user_to_void
+        tlsf_walk_pool :: os\memory\tlsf\mixed_pool_t_tlsf_walker_ref_\pool_walker_user_to_void
     Native:
-        tlsf_add_pool :: os\memory\tlsf\mixed_c_tlsf_t_ref__size_t\tlsf_mem_bytes_to_c_pool_t
+        tlsf_add_pool :: os\memory\tlsf\mixed_tlsf_t_ref__size_t\tlsf_mem_bytes_to_pool_t
         tlsf_align_size :: os\memory\tlsf\none\empty_to_size_t
         tlsf_alloc_overhead :: os\memory\tlsf\none\empty_to_size_t
         tlsf_block_size :: os\memory\tlsf\ref_\ptr_to_size_t
         tlsf_block_size_max :: os\memory\tlsf\none\empty_to_size_t
         tlsf_block_size_min :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_check :: os\memory\tlsf\c_tlsf_t\tlsf_to_int
-        tlsf_check_pool :: os\memory\tlsf\c_pool_t\pool_to_int
-        tlsf_create :: os\memory\tlsf\ref_\mem_to_c_tlsf_t
-        tlsf_create_with_pool :: os\memory\tlsf\mixed_ref__size_t\mem_bytes_to_c_tlsf_t
-        tlsf_destroy :: os\memory\tlsf\c_tlsf_t\tlsf_to_void
-        tlsf_free :: os\memory\tlsf\mixed_c_tlsf_t_ref_\tlsf_ptr_to_void
-        tlsf_get_pool :: os\memory\tlsf\c_tlsf_t\tlsf_to_c_pool_t
-        tlsf_malloc :: os\memory\tlsf\mixed_c_tlsf_t_size_t\tlsf_bytes_to_ref_
-        tlsf_memalign :: os\memory\tlsf\mixed_c_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
+        tlsf_check :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_int
+        tlsf_check_pool :: os\memory\tlsf\pool_t_arguments\pool_to_int
+        tlsf_create :: os\memory\tlsf\ref_\mem_to_tlsf_t
+        tlsf_create_with_pool :: os\memory\tlsf\mixed_ref__size_t\mem_bytes_to_tlsf_t
+        tlsf_destroy :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_void
+        tlsf_free :: os\memory\tlsf\mixed_tlsf_t_ref_\tlsf_ptr_to_void
+        tlsf_get_pool :: os\memory\tlsf\tlsf_t_arguments\tlsf_to_pool_t
+        tlsf_malloc :: os\memory\tlsf\mixed_tlsf_t_size_t\tlsf_bytes_to_ref_
+        tlsf_memalign :: os\memory\tlsf\mixed_tlsf_t_size_t_size_t\tlsf_align_bytes_to_ref_
         tlsf_pool_overhead :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_realloc :: os\memory\tlsf\mixed_c_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
-        tlsf_remove_pool :: os\memory\tlsf\mixed_c_tlsf_t_c_pool_t\tlsf_pool_to_void
+        tlsf_realloc :: os\memory\tlsf\mixed_tlsf_t_ref__size_t\tlsf_ptr_size_to_ref_
+        tlsf_remove_pool :: os\memory\tlsf\mixed_tlsf_t_pool_t\tlsf_pool_to_void
         tlsf_size :: os\memory\tlsf\none\empty_to_size_t
-        tlsf_walk_pool :: os\memory\tlsf\mixed_c_pool_t_c_tlsf_walker_ref_\pool_walker_user_to_void
+        tlsf_walk_pool :: os\memory\tlsf\mixed_pool_t_tlsf_walker_ref_\pool_walker_user_to_void
     Callbacks:
         tlsf_walker :: C99SignatureData_core_helpers_tlsf\d_a5712d46ee52a9de9099
 

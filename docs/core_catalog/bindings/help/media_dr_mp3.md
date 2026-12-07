@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `seekPointCount` | `c.drmp3_uint32` | — |
-| `pSeekPoints` | `@c.drmp3_seek_point` | — |
+| `pMP3` | `@drmp3` | — |
+| `seekPointCount` | `drmp3_uint32` | — |
+| `pSeekPoints` | `@drmp3_seek_point` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
@@ -30,7 +32,7 @@ Use drmp3_calculate_seek_points() to calculate the seek points.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_bind_seek_table`](../audio.lm2#L1995):**
+**Call shape [`drmp3_bind_seek_table`](../audio.lm2#L2658):**
 
 ```lm2
 audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
@@ -48,9 +50,11 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pSeekPointCount` | `@c.drmp3_uint32` | — |
-| `pSeekPoints` | `@c.drmp3_seek_point` | — |
+| `pMP3` | `@drmp3` | — |
+| `pSeekPointCount` | `@drmp3_uint32` | — |
+| `pSeekPoints` | `@drmp3_seek_point` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
@@ -66,7 +70,7 @@ Note that seektable seeking is not quite sample exact when the MP3 stream contai
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2155):**
+**Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2716):**
 
 ```lm2
 audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
@@ -85,7 +89,7 @@ Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -95,7 +99,7 @@ Frees any memory that was allocated by a public drmp3 API.
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_free`](../audio.lm2#L1957):**
+**Call shape [`drmp3_free`](../audio.lm2#L2518):**
 
 ```lm2
 audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
@@ -113,9 +117,11 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pMP3FrameCount` | `@c.drmp3_uint64` | — |
-| `pPCMFrameCount` | `@c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `pMP3FrameCount` | `@drmp3_uint64` | — |
+| `pPCMFrameCount` | `@drmp3_uint64` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
@@ -127,7 +133,7 @@ This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_fram
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2171):**
+**Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2732):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
@@ -145,7 +151,9 @@ Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
+
+**LMX result type:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
@@ -155,7 +163,7 @@ Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for 
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2224):**
+**Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2785):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
@@ -173,7 +181,9 @@ Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
+
+**LMX result type:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
@@ -183,7 +193,7 @@ Calculates the total number of PCM frames in the MP3 stream. Cannot be used for 
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2232):**
+**Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2793):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
@@ -201,13 +211,15 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -228,7 +240,7 @@ See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init`](../audio.lm2#L1980):**
+**Call shape [`drmp3_init`](../audio.lm2#L2643):**
 
 ```lm2
 audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -246,9 +258,11 @@ Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_char_ptr` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -256,7 +270,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath ,
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file`](../audio.lm2#L2071):**
+**Call shape [`drmp3_init_file`](../audio.lm2#L2551):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -276,9 +290,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_wchar_t_ptr` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -286,7 +302,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFileP
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_w`](../audio.lm2#L2140):**
+**Call shape [`drmp3_init_file_w`](../audio.lm2#L2620):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -306,11 +322,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_char_ptr` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -324,7 +342,7 @@ any given time.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2057):**
+**Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2537):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -342,11 +360,13 @@ Source: [dr_mp3.h:473](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_wchar_t_ptr` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wchar_t * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -354,7 +374,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wc
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2126):**
+**Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2606):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -374,10 +394,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pMP3` | `@drmp3` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , size_t dataSize , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -385,7 +407,7 @@ DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , s
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_memory`](../audio.lm2#L2108):**
+**Call shape [`drmp3_init_memory`](../audio.lm2#L2588):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
@@ -405,12 +427,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pMP3` | `@drmp3` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -425,7 +449,7 @@ The buffer should contain the contents of the entire MP3 file.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2092):**
+**Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2572):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -444,7 +468,9 @@ Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sz` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@`.
 
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -454,7 +480,7 @@ Allocates a block of memory on the heap.
 
 **Native result:** `void *`.
 
-**Call shape [`drmp3_malloc`](../audio.lm2#L2203):**
+**Call shape [`drmp3_malloc`](../audio.lm2#L2764):**
 
 ```lm2
 audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
@@ -472,13 +498,15 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -492,7 +520,7 @@ Free the returned pointer with drmp3_free().
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L1865):**
+**Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2506):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -510,13 +538,15 @@ Source: [dr_mp3.h:555](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -524,7 +554,7 @@ DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onR
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L1843):**
+**Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L2484):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -544,10 +574,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `filePath` | `const_char_ptr` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -555,7 +587,7 @@ DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePat
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1896):**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2413):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -575,10 +607,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `filePath` | `const_char_ptr` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -586,7 +620,7 @@ DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * f
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1881):**
+**Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2398):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -606,11 +640,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -618,7 +654,7 @@ DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData
 
 **Native result:** `float *`.
 
-**Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1945):**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2462):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -638,11 +674,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**LMX result type:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -650,7 +688,7 @@ DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void *
 
 **Native result:** `drmp3_int16 *`.
 
-**Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1928):**
+**Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2445):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -670,9 +708,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `framesToRead` | `c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**LMX result type:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
@@ -684,7 +724,7 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2038):**
+**Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2701):**
 
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
@@ -702,9 +742,11 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `framesToRead` | `c.drmp3_uint64` | — |
-| `pBufferOut` | `@c.drmp3_int16` | — |
+| `pMP3` | `@drmp3` | — |
+| `framesToRead` | `drmp3_uint64` | — |
+| `pBufferOut` | `@drmp3_int16` | — |
+
+**LMX result type:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
@@ -716,7 +758,7 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 
 **Native result:** `drmp3_uint64`.
 
-**Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2023):**
+**Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2686):**
 
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
@@ -734,8 +776,10 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `frameIndex` | `c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `frameIndex` | `drmp3_uint64` | — |
+
+**LMX result type:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
@@ -747,7 +791,7 @@ Note that this is _not_ an MP3 frame, but rather a PCM frame.
 
 **Native result:** `drmp3_bool32`.
 
-**Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2008):**
+**Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2671):**
 
 ```lm2
 audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
@@ -765,7 +809,7 @@ Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -775,7 +819,7 @@ Uninitializes an MP3 decoder.
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_uninit`](../audio.lm2#L2241):**
+**Call shape [`drmp3_uninit`](../audio.lm2#L2802):**
 
 ```lm2
 audio\dr_mp3\drmp3_uninit(input_pMP3)
@@ -793,9 +837,9 @@ Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `@c.drmp3_uint32` | — |
-| `pMinor` | `@c.drmp3_uint32` | — |
-| `pRevision` | `@c.drmp3_uint32` | — |
+| `pMajor` | `@drmp3_uint32` | — |
+| `pMinor` | `@drmp3_uint32` | — |
+| `pRevision` | `@drmp3_uint32` | — |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -805,7 +849,7 @@ End Inline
 
 **Native result:** `void`.
 
-**Call shape [`drmp3_version`](../audio.lm2#L2255):**
+**Call shape [`drmp3_version`](../audio.lm2#L2816):**
 
 ```lm2
 audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
@@ -823,13 +867,15 @@ Source: [dr_mp3.h:238](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 DRMP3_API const char * drmp3_version_string ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`drmp3_version_string`](../audio.lm2#L2212):**
+**Call shape [`drmp3_version_string`](../audio.lm2#L2773):**
 
 ```lm2
 audio\dr_mp3\drmp3_version_string()
@@ -849,11 +895,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.drmp3dec` | — |
-| `mp3` | `c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593` | — |
+| `dec` | `@drmp3dec` | — |
+| `mp3` | `@const_drmp3_uint8` | — |
 | `mp3_bytes` | `int` | — |
 | `pcm` | `@` | — |
-| `info` | `@c.drmp3dec_frame_info` | — |
+| `info` | `@drmp3dec_frame_info` | — |
+
+**LMX result type:** `int`.
 
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
@@ -863,7 +911,7 @@ Reads a frame from a low level decoder.
 
 **Native result:** `int`.
 
-**Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2190):**
+**Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2751):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -881,8 +929,8 @@ Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `c.lmx_media_dr_mp3_readonly_float_c182ccf8ae` | — |
-| `out` | `@c.drmp3_int16` | — |
+| `in` | `const_float_ptr` | — |
+| `out` | `@drmp3_int16` | — |
 | `num_samples` | `size_t` | — |
 
 ```c
@@ -893,7 +941,7 @@ Helper for converting between f32 and s16.
 
 **Native result:** `void`.
 
-**Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L1910):**
+**Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L2427):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -911,7 +959,7 @@ Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dec` | `@c.drmp3dec` | — |
+| `dec` | `@drmp3dec` | — |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
@@ -921,7 +969,7 @@ Initializes a low level decoder.
 
 **Native result:** `void`.
 
-**Call shape [`drmp3dec_init`](../audio.lm2#L2265):**
+**Call shape [`drmp3dec_init`](../audio.lm2#L2826):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_init(input_dec)

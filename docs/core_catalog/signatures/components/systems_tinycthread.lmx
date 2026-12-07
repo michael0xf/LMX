@@ -14,56 +14,56 @@ C99SignatureData_systems_tinycthread:
 
 C99Signatures_systems_tinycthread:
     Facades:
-        cnd_broadcast :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_destroy :: os\thread\tinycthread\ref_c_cnd_t\cond_to_void
-        cnd_init :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_signal :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_timedwait :: os\thread\tinycthread\mixed_ref_c_cnd_t_ref_c_mtx_t_c_lmx_systems_tinycthread_readonly_str_431e94deef5b\cond_mtx_ts_to_int
-        cnd_wait :: os\thread\tinycthread\mixed_ref_c_cnd_t_ref_c_mtx_t\cond_mtx_to_int
-        mtx_destroy :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_void
-        mtx_init :: os\thread\tinycthread\mixed_ref_c_mtx_t_int\mtx_type_to_int
-        mtx_lock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        mtx_timedlock :: os\thread\tinycthread\mixed_ref_c_mtx_t_c_lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5\mtx_ts_to_int
-        mtx_trylock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        mtx_unlock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        thrd_create :: os\thread\tinycthread\mixed_ref_c_thrd_t_c_thrd_start_t_ref_\thr_func_arg_to_int
-        thrd_current :: os\thread\tinycthread\none\empty_to_c_thrd_t
-        thrd_detach :: os\thread\tinycthread\c_thrd_t\thr_to_int
-        thrd_equal :: os\thread\tinycthread\c_thrd_t\thr0_thr1_to_int
+        cnd_broadcast :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_destroy :: os\thread\tinycthread\ref_cnd_t\cond_to_void
+        cnd_init :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_signal :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_timedwait :: os\thread\tinycthread\mixed_ref_cnd_t_ref_mtx_t_ref_const_struct_timespec\cond_mtx_ts_to_int
+        cnd_wait :: os\thread\tinycthread\mixed_ref_cnd_t_ref_mtx_t\cond_mtx_to_int
+        mtx_destroy :: os\thread\tinycthread\ref_mtx_t\mtx_to_void
+        mtx_init :: os\thread\tinycthread\mixed_ref_mtx_t_int\mtx_type_to_int
+        mtx_lock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        mtx_timedlock :: os\thread\tinycthread\mixed_ref_mtx_t_ref_const_struct_timespec\mtx_ts_to_int
+        mtx_trylock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        mtx_unlock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        thrd_create :: os\thread\tinycthread\mixed_ref_thrd_t_thrd_start_t_ref_\thr_func_arg_to_int
+        thrd_current :: os\thread\tinycthread\none\empty_to_thrd_t
+        thrd_detach :: os\thread\tinycthread\thrd_t_arguments\thr_to_int
+        thrd_equal :: os\thread\tinycthread\thrd_t_arguments\thr0_thr1_to_int
         thrd_exit :: os\thread\tinycthread\int\res_to_void
-        thrd_join :: os\thread\tinycthread\mixed_c_thrd_t_ref_int\thr_res_to_int
-        thrd_sleep :: os\thread\tinycthread\mixed_c_lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5_311ca7b408bf\time_point_remaining_to_int
+        thrd_join :: os\thread\tinycthread\mixed_thrd_t_ref_int\thr_res_to_int
+        thrd_sleep :: os\thread\tinycthread\mixed_ref_const_struct_timespec_ref_timespec\time_point_remaining_to_int
         thrd_yield :: os\thread\tinycthread\none\empty_to_void
-        tss_create :: os\thread\tinycthread\mixed_ref_c_tss_t_c_tss_dtor_t\key_dtor_to_int
-        tss_delete :: os\thread\tinycthread\c_tss_t\key_to_void
-        tss_get :: os\thread\tinycthread\c_tss_t\key_to_ref_
-        tss_set :: os\thread\tinycthread\mixed_c_tss_t_ref_\key_val_to_int
+        tss_create :: os\thread\tinycthread\mixed_ref_tss_t_tss_dtor_t\key_dtor_to_int
+        tss_delete :: os\thread\tinycthread\tss_t_arguments\key_to_void
+        tss_get :: os\thread\tinycthread\tss_t_arguments\key_to_ref_
+        tss_set :: os\thread\tinycthread\mixed_tss_t_ref_\key_val_to_int
     Native:
         _tthread_clock_gettime :: C99SignatureData_systems_tinycthread\d_01325c911800b706aa1e
-        cnd_broadcast :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_destroy :: os\thread\tinycthread\ref_c_cnd_t\cond_to_void
-        cnd_init :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_signal :: os\thread\tinycthread\ref_c_cnd_t\cond_to_int
-        cnd_timedwait :: os\thread\tinycthread\mixed_ref_c_cnd_t_ref_c_mtx_t_c_lmx_systems_tinycthread_readonly_str_431e94deef5b\cond_mtx_ts_to_int
-        cnd_wait :: os\thread\tinycthread\mixed_ref_c_cnd_t_ref_c_mtx_t\cond_mtx_to_int
-        mtx_destroy :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_void
-        mtx_init :: os\thread\tinycthread\mixed_ref_c_mtx_t_int\mtx_type_to_int
-        mtx_lock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        mtx_timedlock :: os\thread\tinycthread\mixed_ref_c_mtx_t_c_lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5\mtx_ts_to_int
-        mtx_trylock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        mtx_unlock :: os\thread\tinycthread\ref_c_mtx_t\mtx_to_int
-        thrd_create :: os\thread\tinycthread\mixed_ref_c_thrd_t_c_thrd_start_t_ref_\thr_func_arg_to_int
-        thrd_current :: os\thread\tinycthread\none\empty_to_c_thrd_t
-        thrd_detach :: os\thread\tinycthread\c_thrd_t\thr_to_int
-        thrd_equal :: os\thread\tinycthread\c_thrd_t\thr0_thr1_to_int
+        cnd_broadcast :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_destroy :: os\thread\tinycthread\ref_cnd_t\cond_to_void
+        cnd_init :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_signal :: os\thread\tinycthread\ref_cnd_t\cond_to_int
+        cnd_timedwait :: os\thread\tinycthread\mixed_ref_cnd_t_ref_mtx_t_ref_const_struct_timespec\cond_mtx_ts_to_int
+        cnd_wait :: os\thread\tinycthread\mixed_ref_cnd_t_ref_mtx_t\cond_mtx_to_int
+        mtx_destroy :: os\thread\tinycthread\ref_mtx_t\mtx_to_void
+        mtx_init :: os\thread\tinycthread\mixed_ref_mtx_t_int\mtx_type_to_int
+        mtx_lock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        mtx_timedlock :: os\thread\tinycthread\mixed_ref_mtx_t_ref_const_struct_timespec\mtx_ts_to_int
+        mtx_trylock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        mtx_unlock :: os\thread\tinycthread\ref_mtx_t\mtx_to_int
+        thrd_create :: os\thread\tinycthread\mixed_ref_thrd_t_thrd_start_t_ref_\thr_func_arg_to_int
+        thrd_current :: os\thread\tinycthread\none\empty_to_thrd_t
+        thrd_detach :: os\thread\tinycthread\thrd_t_arguments\thr_to_int
+        thrd_equal :: os\thread\tinycthread\thrd_t_arguments\thr0_thr1_to_int
         thrd_exit :: os\thread\tinycthread\int\res_to_void
-        thrd_join :: os\thread\tinycthread\mixed_c_thrd_t_ref_int\thr_res_to_int
-        thrd_sleep :: os\thread\tinycthread\mixed_c_lmx_systems_tinycthread_readonly_struct_timespec_2867bf18b5_311ca7b408bf\time_point_remaining_to_int
+        thrd_join :: os\thread\tinycthread\mixed_thrd_t_ref_int\thr_res_to_int
+        thrd_sleep :: os\thread\tinycthread\mixed_ref_const_struct_timespec_ref_timespec\time_point_remaining_to_int
         thrd_yield :: os\thread\tinycthread\none\empty_to_void
-        tss_create :: os\thread\tinycthread\mixed_ref_c_tss_t_c_tss_dtor_t\key_dtor_to_int
-        tss_delete :: os\thread\tinycthread\c_tss_t\key_to_void
-        tss_get :: os\thread\tinycthread\c_tss_t\key_to_ref_
-        tss_set :: os\thread\tinycthread\mixed_c_tss_t_ref_\key_val_to_int
+        tss_create :: os\thread\tinycthread\mixed_ref_tss_t_tss_dtor_t\key_dtor_to_int
+        tss_delete :: os\thread\tinycthread\tss_t_arguments\key_to_void
+        tss_get :: os\thread\tinycthread\tss_t_arguments\key_to_ref_
+        tss_set :: os\thread\tinycthread\mixed_tss_t_ref_\key_val_to_int
     Callbacks:
         thrd_start_t :: C99SignatureData_systems_tinycthread\d_98f052589cc546e37fba
         tss_dtor_t :: C99SignatureData_systems_tinycthread\d_45e465c3a0e3391a003c

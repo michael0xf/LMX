@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
@@ -21,7 +21,7 @@ XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Call shape [`XML_DefaultCurrent`](../document.lm2#L60946):**
+**Call shape [`XML_DefaultCurrent`](../document.lm2#L67027):**
 
 ```lm2
 document\markup\expat\XML_DefaultCurrent(input_parser)
@@ -41,7 +41,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `code` | `c.lmx_xlsxio_expat_enum_XML_Error_b595c1ccc6` | — |
+| `code` | `enum_XML_Error` | — |
+
+**LMX result type:** `@const_XML_LChar`.
 
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ErrorString ( enum XML_Error code )
@@ -69,7 +71,7 @@ return 0;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_ErrorString`](../document.lm2#L60966):**
+**Call shape [`XML_ErrorString`](../document.lm2#L67197):**
 
 ```lm2
 document\markup\expat\XML_ErrorString(input_code)
@@ -89,13 +91,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@const_XML_LChar`.
+
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 ```
 
 **Native result:** `const XML_LChar *`.
 
-**Call shape [`XML_ExpatVersion`](../document.lm2#L61716):**
+**Call shape [`XML_ExpatVersion`](../document.lm2#L67977):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersion()
@@ -115,13 +119,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `XML_Expat_Version`.
+
 ```c
 XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 ```
 
 **Native result:** `XML_Expat_Version`.
 
-**Call shape [`XML_ExpatVersionInfo`](../document.lm2#L61700):**
+**Call shape [`XML_ExpatVersionInfo`](../document.lm2#L67961):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersionInfo()
@@ -141,9 +147,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `context` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `context` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**LMX result type:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , const XML_Char * context , const XML_Char * encoding )
@@ -151,7 +159,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , 
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ExternalEntityParserCreate`](../document.lm2#L61456):**
+**Call shape [`XML_ExternalEntityParserCreate`](../document.lm2#L67868):**
 
 ```lm2
 document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -171,8 +179,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `model` | `@c.XML_Content` | — |
+| `parser` | `XML_Parser` | — |
+| `model` | `@XML_Content` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )
@@ -200,7 +208,7 @@ main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_FreeContentModel`](../document.lm2#L61614):**
+**Call shape [`XML_FreeContentModel`](../document.lm2#L67809):**
 
 ```lm2
 document\markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -220,7 +228,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `@const_XML_Char`.
 
 ```c
 XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
@@ -228,7 +238,7 @@ XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 
 **Native result:** `const XML_Char *`.
 
-**Call shape [`XML_GetBase`](../document.lm2#L60905):**
+**Call shape [`XML_GetBase`](../document.lm2#L67000):**
 
 ```lm2
 document\markup\expat\XML_GetBase(input_parser)
@@ -248,8 +258,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer ( XML_Parser parser , int len )
@@ -277,7 +289,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_GetBuffer`](../document.lm2#L61558):**
+**Call shape [`XML_GetBuffer`](../document.lm2#L67753):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer(input_parser input_len)
@@ -297,8 +309,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
@@ -306,7 +320,7 @@ XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 
 **Native result:** `void *`.
 
-**Call shape [`XML_GetBuffer64`](../document.lm2#L61651):**
+**Call shape [`XML_GetBuffer64`](../document.lm2#L67894):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -326,7 +340,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
@@ -348,7 +362,9 @@ Source: [xmlparse.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
@@ -356,7 +372,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`XML_GetCurrentByteCount64`](../document.lm2#L60914):**
+**Call shape [`XML_GetCurrentByteCount64`](../document.lm2#L67009):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -376,7 +392,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
@@ -398,7 +414,9 @@ Source: [xmlparse.c:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
@@ -406,7 +424,7 @@ XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 
 **Native result:** `int64_t`.
 
-**Call shape [`XML_GetCurrentByteIndex64`](../document.lm2#L60878):**
+**Call shape [`XML_GetCurrentByteIndex64`](../document.lm2#L66991):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -426,7 +444,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
@@ -448,7 +466,9 @@ Source: [xmlparse.c:3066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
@@ -456,7 +476,7 @@ XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`XML_GetCurrentColumnNumber64`](../document.lm2#L60919):**
+**Call shape [`XML_GetCurrentColumnNumber64`](../document.lm2#L67014):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -476,7 +496,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
@@ -498,7 +518,9 @@ Source: [xmlparse.c:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )
@@ -526,7 +548,7 @@ XML_ParserFree(parser);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_GetCurrentLineNumber64`](../document.lm2#L60924):**
+**Call shape [`XML_GetCurrentLineNumber64`](../document.lm2#L67019):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -546,7 +568,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `enum_XML_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_GetErrorCode ( XML_Parser parser )
@@ -574,7 +598,7 @@ return 0;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_GetErrorCode`](../document.lm2#L60887):**
+**Call shape [`XML_GetErrorCode`](../document.lm2#L66959):**
 
 ```lm2
 document\markup\expat\XML_GetErrorCode(input_parser)
@@ -594,13 +618,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@const_XML_Feature`.
+
 ```c
 XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 ```
 
 **Native result:** `const XML_Feature *`.
 
-**Call shape [`XML_GetFeatureList`](../document.lm2#L61708):**
+**Call shape [`XML_GetFeatureList`](../document.lm2#L67969):**
 
 ```lm2
 document\markup\expat\XML_GetFeatureList()
@@ -620,7 +646,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
@@ -628,7 +656,7 @@ XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Call shape [`XML_GetIdAttributeIndex`](../document.lm2#L60933):**
+**Call shape [`XML_GetIdAttributeIndex`](../document.lm2#L66977):**
 
 ```lm2
 document\markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -648,7 +676,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `offset` | `@int` | — |
 | `size` | `@int` | — |
 
@@ -672,9 +700,11 @@ Source: [xmlparse.c:2998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `offset` | `@c.int64_t` | — |
-| `size` | `@c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `offset` | `@int64_t` | — |
+| `size` | `@uint64_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t * offset , uint64_t * size )
@@ -682,7 +712,7 @@ XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t
 
 **Native result:** `const char *`.
 
-**Call shape [`XML_GetInputContext64`](../document.lm2#L61639):**
+**Call shape [`XML_GetInputContext64`](../document.lm2#L67882):**
 
 ```lm2
 document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -702,8 +732,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `status` | `@c.XML_ParsingStatus` | — |
+| `parser` | `XML_Parser` | — |
+| `status` | `@XML_ParsingStatus` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )
@@ -711,7 +741,7 @@ XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatu
 
 **Native result:** `void`.
 
-**Call shape [`XML_GetParsingStatus`](../document.lm2#L61625):**
+**Call shape [`XML_GetParsingStatus`](../document.lm2#L67820):**
 
 ```lm2
 document\markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -731,9 +761,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `@c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `@XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool * value )
@@ -741,7 +773,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyBool`](../document.lm2#L61380):**
+**Call shape [`XML_GetPropertyBool`](../document.lm2#L67671):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -761,9 +793,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
 | `value` | `@double` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double * value )
@@ -771,7 +805,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyDouble`](../document.lm2#L61408):**
+**Call shape [`XML_GetPropertyDouble`](../document.lm2#L67685):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -791,9 +825,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `@c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `@uint64_t` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t * value )
@@ -801,7 +837,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_GetPropertyUInt64`](../document.lm2#L61394):**
+**Call shape [`XML_GetPropertyUInt64`](../document.lm2#L67699):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -821,7 +857,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
@@ -829,7 +867,7 @@ XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 
 **Native result:** `int`.
 
-**Call shape [`XML_GetSpecifiedAttributeCount`](../document.lm2#L60938):**
+**Call shape [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66982):**
 
 ```lm2
 document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -849,7 +887,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `ptr` | `@` | — |
 
 ```c
@@ -858,7 +896,7 @@ XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`XML_MemFree`](../document.lm2#L61593):**
+**Call shape [`XML_MemFree`](../document.lm2#L67788):**
 
 ```lm2
 document\markup\expat\XML_MemFree(input_parser input_ptr)
@@ -878,7 +916,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `size` | `size_t` | — |
 
 ```c
@@ -901,7 +939,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
@@ -925,10 +963,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `parser` | `XML_Parser` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s , int len , int isFinal )
@@ -936,7 +976,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s ,
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_Parse`](../document.lm2#L61472):**
+**Call shape [`XML_Parse`](../document.lm2#L67589):**
 
 ```lm2
 document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -956,10 +996,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `parser` | `XML_Parser` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `isFinal` | `c.XML_Bool` | — |
+| `isFinal` | `XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s , size_t len , XML_Bool isFinal )
@@ -967,7 +1009,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_Parse64`](../document.lm2#L61488):**
+**Call shape [`XML_Parse64`](../document.lm2#L67605):**
 
 ```lm2
 document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -987,9 +1029,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , int isFinal )
@@ -997,7 +1041,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , 
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_ParseBuffer`](../document.lm2#L61572):**
+**Call shape [`XML_ParseBuffer`](../document.lm2#L67767):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -1017,9 +1061,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `size_t` | — |
-| `isFinal` | `c.XML_Bool` | — |
+| `isFinal` | `XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t len , XML_Bool isFinal )
@@ -1047,7 +1093,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_ParseBuffer64`](../document.lm2#L61665):**
+**Call shape [`XML_ParseBuffer64`](../document.lm2#L67908):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -1067,7 +1113,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**LMX result type:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate ( const XML_Char * encoding )
@@ -1095,7 +1143,7 @@ main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_ParserCreate`](../document.lm2#L60976):**
+**Call shape [`XML_ParserCreate`](../document.lm2#L67987):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate(input_encoding)
@@ -1115,8 +1163,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `namespaceSeparator` | `c.XML_Char` | — |
+| `encoding` | `@const_XML_Char` | — |
+| `namespaceSeparator` | `XML_Char` | — |
+
+**LMX result type:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_Char namespaceSeparator )
@@ -1124,7 +1174,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ParserCreateNS`](../document.lm2#L61677):**
+**Call shape [`XML_ParserCreateNS`](../document.lm2#L67938):**
 
 ```lm2
 document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -1144,9 +1194,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `memsuite` | `c.lmx_xlsxio_expat_readonly_XML_Memory_Handling_Suite_a716f4b7ca` | — |
-| `namespaceSeparator` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `encoding` | `@const_XML_Char` | — |
+| `memsuite` | `@const_XML_Memory_Handling_Suite` | — |
+| `namespaceSeparator` | `@const_XML_Char` | — |
+
+**LMX result type:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , const XML_Memory_Handling_Suite * memsuite , const XML_Char * namespaceSeparator )
@@ -1154,7 +1206,7 @@ XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , con
 
 **Native result:** `XML_Parser`.
 
-**Call shape [`XML_ParserCreate_MM`](../document.lm2#L61691):**
+**Call shape [`XML_ParserCreate_MM`](../document.lm2#L67952):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -1174,7 +1226,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_ParserFree ( XML_Parser parser )
@@ -1202,7 +1254,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_ParserFree`](../document.lm2#L60951):**
+**Call shape [`XML_ParserFree`](../document.lm2#L67032):**
 
 ```lm2
 document\markup\expat\XML_ParserFree(input_parser)
@@ -1222,8 +1274,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * encoding )
@@ -1231,7 +1285,7 @@ XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * 
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_ParserReset`](../document.lm2#L61431):**
+**Call shape [`XML_ParserReset`](../document.lm2#L67843):**
 
 ```lm2
 document\markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -1251,7 +1305,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
@@ -1259,7 +1315,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_ResumeParser`](../document.lm2#L60896):**
+**Call shape [`XML_ResumeParser`](../document.lm2#L66968):**
 
 ```lm2
 document\markup\expat\XML_ResumeParser(input_parser)
@@ -1279,8 +1335,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
+| `parser` | `XML_Parser` | — |
+| `activationThresholdBytes` | `ulonglong` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
@@ -1288,7 +1346,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser par
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L61512):**
+**Call shape [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67920):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1308,8 +1366,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `maximumAmplificationFactor` | `float` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
@@ -1317,7 +1377,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser pa
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L61530):**
+**Call shape [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67725):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1337,8 +1397,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `attdecl` | `c.XML_AttlistDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `attdecl` | `XML_AttlistDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )
@@ -1346,7 +1406,7 @@ XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_Attlist
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetAttlistDeclHandler`](../document.lm2#L60987):**
+**Call shape [`XML_SetAttlistDeclHandler`](../document.lm2#L67248):**
 
 ```lm2
 document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -1366,8 +1426,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `base` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `base` | `@const_XML_Char` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char * base )
@@ -1375,7 +1437,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_SetBase`](../document.lm2#L61420):**
+**Call shape [`XML_SetBase`](../document.lm2#L67832):**
 
 ```lm2
 document\markup\expat\XML_SetBase(input_parser input_base)
@@ -1395,8 +1457,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
+| `parser` | `XML_Parser` | — |
+| `activationThresholdBytes` | `ulonglong` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
@@ -1404,7 +1468,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L61518):**
+**Call shape [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67926):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1424,8 +1488,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `maximumAmplificationFactor` | `float` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
@@ -1433,7 +1499,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplificatio
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L61536):**
+**Call shape [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67731):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1453,9 +1519,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartCdataSectionHandler` | — |
-| `end` | `c.XML_EndCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartCdataSectionHandler` | — |
+| `end` | `XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )
@@ -1463,7 +1529,7 @@ XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartC
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCdataSectionHandler`](../document.lm2#L61205):**
+**Call shape [`XML_SetCdataSectionHandler`](../document.lm2#L67466):**
 
 ```lm2
 document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -1483,8 +1549,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_CharacterDataHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_CharacterDataHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )
@@ -1492,7 +1558,7 @@ XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_Chara
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCharacterDataHandler`](../document.lm2#L61032):**
+**Call shape [`XML_SetCharacterDataHandler`](../document.lm2#L67293):**
 
 ```lm2
 document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -1512,8 +1578,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_CommentHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_CommentHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )
@@ -1521,7 +1587,7 @@ XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetCommentHandler`](../document.lm2#L61043):**
+**Call shape [`XML_SetCommentHandler`](../document.lm2#L67304):**
 
 ```lm2
 document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -1541,8 +1607,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_DefaultHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1550,7 +1616,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDefaultHandler`](../document.lm2#L61054):**
+**Call shape [`XML_SetDefaultHandler`](../document.lm2#L67315):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -1570,8 +1636,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_DefaultHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )
@@ -1579,7 +1645,7 @@ XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_Defau
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDefaultHandlerExpand`](../document.lm2#L61060):**
+**Call shape [`XML_SetDefaultHandlerExpand`](../document.lm2#L67321):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -1599,9 +1665,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartDoctypeDeclHandler` | — |
-| `end` | `c.XML_EndDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )
@@ -1609,7 +1675,7 @@ XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDo
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetDoctypeDeclHandler`](../document.lm2#L61229):**
+**Call shape [`XML_SetDoctypeDeclHandler`](../document.lm2#L67490):**
 
 ```lm2
 document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -1629,8 +1695,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `eldecl` | `c.XML_ElementDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `eldecl` | `XML_ElementDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )
@@ -1658,7 +1724,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_SetElementDeclHandler`](../document.lm2#L61071):**
+**Call shape [`XML_SetElementDeclHandler`](../document.lm2#L67332):**
 
 ```lm2
 document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -1678,9 +1744,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartElementHandler` | — |
-| `end` | `c.XML_EndElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartElementHandler` | — |
+| `end` | `XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )
@@ -1708,7 +1774,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_SetElementHandler`](../document.lm2#L61253):**
+**Call shape [`XML_SetElementHandler`](../document.lm2#L67514):**
 
 ```lm2
 document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -1728,8 +1794,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_Char * encoding )
@@ -1737,7 +1805,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_
 
 **Native result:** `enum XML_Status`.
 
-**Call shape [`XML_SetEncoding`](../document.lm2#L61442):**
+**Call shape [`XML_SetEncoding`](../document.lm2#L67854):**
 
 ```lm2
 document\markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -1757,8 +1825,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )
@@ -1766,7 +1834,7 @@ XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_End
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndCdataSectionHandler`](../document.lm2#L61082):**
+**Call shape [`XML_SetEndCdataSectionHandler`](../document.lm2#L67343):**
 
 ```lm2
 document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -1786,8 +1854,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )
@@ -1795,7 +1863,7 @@ XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndD
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L61093):**
+**Call shape [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L67354):**
 
 ```lm2
 document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -1815,8 +1883,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_EndElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )
@@ -1824,7 +1892,7 @@ XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndEleme
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndElementHandler`](../document.lm2#L61104):**
+**Call shape [`XML_SetEndElementHandler`](../document.lm2#L67365):**
 
 ```lm2
 document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -1844,8 +1912,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )
@@ -1853,7 +1921,7 @@ XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_En
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L61115):**
+**Call shape [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L67376):**
 
 ```lm2
 document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -1873,8 +1941,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_EntityDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_EntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )
@@ -1882,7 +1950,7 @@ XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDe
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetEntityDeclHandler`](../document.lm2#L61126):**
+**Call shape [`XML_SetEntityDeclHandler`](../document.lm2#L67387):**
 
 ```lm2
 document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -1902,8 +1970,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_ExternalEntityRefHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_ExternalEntityRefHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )
@@ -1911,7 +1979,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_E
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetExternalEntityRefHandler`](../document.lm2#L61137):**
+**Call shape [`XML_SetExternalEntityRefHandler`](../document.lm2#L67398):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -1931,7 +1999,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -1940,7 +2008,7 @@ XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , vo
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L61583):**
+**Call shape [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67778):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -1960,8 +2028,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `hash_salt` | `c.lmx_xlsxio_expat_unsigned_long_4416a2cdef` | — |
+| `parser` | `XML_Parser` | — |
+| `hash_salt` | `ulong` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
@@ -1983,8 +2051,10 @@ Source: [xmlparse.c:2309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `entropy` | `c.lmx_xlsxio_expat_readonly_uint8_t_16_55a86d3732` | — |
+| `parser` | `XML_Parser` | — |
+| `entropy` | `const_uint8_t_array_16_parameter` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint8_t entropy [ 16 ] )
@@ -1992,7 +2062,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetHashSalt16Bytes`](../document.lm2#L61500):**
+**Call shape [`XML_SetHashSalt16Bytes`](../document.lm2#L67617):**
 
 ```lm2
 document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -2012,9 +2082,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartNamespaceDeclHandler` | — |
-| `end` | `c.XML_EndNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )
@@ -2022,7 +2092,7 @@ XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_Start
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNamespaceDeclHandler`](../document.lm2#L61277):**
+**Call shape [`XML_SetNamespaceDeclHandler`](../document.lm2#L67538):**
 
 ```lm2
 document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -2042,8 +2112,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_NotStandaloneHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_NotStandaloneHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )
@@ -2051,7 +2121,7 @@ XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotSt
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNotStandaloneHandler`](../document.lm2#L61148):**
+**Call shape [`XML_SetNotStandaloneHandler`](../document.lm2#L67409):**
 
 ```lm2
 document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -2071,8 +2141,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_NotationDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_NotationDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )
@@ -2080,7 +2150,7 @@ XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_Notati
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetNotationDeclHandler`](../document.lm2#L61159):**
+**Call shape [`XML_SetNotationDeclHandler`](../document.lm2#L67420):**
 
 ```lm2
 document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -2100,8 +2170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `parsing` | `c.lmx_xlsxio_expat_enum_XML_ParamEntityParsing_186bd9cafd` | — |
+| `parser` | `XML_Parser` | — |
+| `parsing` | `enum_XML_ParamEntityParsing` | — |
+
+**LMX result type:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_ParamEntityParsing parsing )
@@ -2109,7 +2181,7 @@ XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_Par
 
 **Native result:** `int`.
 
-**Call shape [`XML_SetParamEntityParsing`](../document.lm2#L61324):**
+**Call shape [`XML_SetParamEntityParsing`](../document.lm2#L67629):**
 
 ```lm2
 document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -2129,8 +2201,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_ProcessingInstructionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_ProcessingInstructionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )
@@ -2138,7 +2210,7 @@ XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , X
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetProcessingInstructionHandler`](../document.lm2#L61170):**
+**Call shape [`XML_SetProcessingInstructionHandler`](../document.lm2#L67431):**
 
 ```lm2
 document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -2158,9 +2230,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool value )
@@ -2168,7 +2242,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , en
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyBool`](../document.lm2#L61338):**
+**Call shape [`XML_SetPropertyBool`](../document.lm2#L67643):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -2188,9 +2262,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
 | `value` | `double` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double value )
@@ -2198,7 +2274,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyDouble`](../document.lm2#L61366):**
+**Call shape [`XML_SetPropertyDouble`](../document.lm2#L67657):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -2218,9 +2294,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `uint64_t` | — |
+
+**LMX result type:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t value )
@@ -2228,7 +2306,7 @@ XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , 
 
 **Native result:** `enum XML_Prop_Error`.
 
-**Call shape [`XML_SetPropertyUInt64`](../document.lm2#L61352):**
+**Call shape [`XML_SetPropertyUInt64`](../document.lm2#L67713):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -2248,8 +2326,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `enabled` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `enabled` | `XML_Bool` | — |
+
+**LMX result type:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML_Bool enabled )
@@ -2257,7 +2337,7 @@ XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML
 
 **Native result:** `XML_Bool`.
 
-**Call shape [`XML_SetReparseDeferralEnabled`](../document.lm2#L60999):**
+**Call shape [`XML_SetReparseDeferralEnabled`](../document.lm2#L67260):**
 
 ```lm2
 document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -2277,7 +2357,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `do_nst` | `int` | — |
 
 ```c
@@ -2286,7 +2366,7 @@ XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetReturnNSTriplet`](../document.lm2#L61547):**
+**Call shape [`XML_SetReturnNSTriplet`](../document.lm2#L67742):**
 
 ```lm2
 document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -2306,8 +2386,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_SkippedEntityHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_SkippedEntityHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )
@@ -2315,7 +2395,7 @@ XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_Skipp
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetSkippedEntityHandler`](../document.lm2#L61181):**
+**Call shape [`XML_SetSkippedEntityHandler`](../document.lm2#L67442):**
 
 ```lm2
 document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -2335,8 +2415,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )
@@ -2344,7 +2424,7 @@ XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_S
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartCdataSectionHandler`](../document.lm2#L61192):**
+**Call shape [`XML_SetStartCdataSectionHandler`](../document.lm2#L67453):**
 
 ```lm2
 document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -2364,8 +2444,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )
@@ -2373,7 +2453,7 @@ XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_St
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L61216):**
+**Call shape [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L67477):**
 
 ```lm2
 document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -2393,8 +2473,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_StartElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_StartElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )
@@ -2402,7 +2482,7 @@ XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartE
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartElementHandler`](../document.lm2#L61240):**
+**Call shape [`XML_SetStartElementHandler`](../document.lm2#L67501):**
 
 ```lm2
 document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -2422,8 +2502,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )
@@ -2431,7 +2511,7 @@ XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L61264):**
+**Call shape [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L67525):**
 
 ```lm2
 document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -2451,8 +2531,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_UnknownEncodingHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_UnknownEncodingHandler` | — |
 | `encodingHandlerData` | `@` | — |
 
 ```c
@@ -2461,7 +2541,7 @@ XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_Unk
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetUnknownEncodingHandler`](../document.lm2#L61290):**
+**Call shape [`XML_SetUnknownEncodingHandler`](../document.lm2#L67551):**
 
 ```lm2
 document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -2481,8 +2561,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_UnparsedEntityDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_UnparsedEntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )
@@ -2490,7 +2570,7 @@ XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L61301):**
+**Call shape [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L67562):**
 
 ```lm2
 document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -2510,7 +2590,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `userData` | `@` | — |
 
 ```c
@@ -2539,7 +2619,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_SetUserData`](../document.lm2#L61603):**
+**Call shape [`XML_SetUserData`](../document.lm2#L67798):**
 
 ```lm2
 document\markup\expat\XML_SetUserData(input_parser input_userData)
@@ -2559,8 +2639,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `xmldecl` | `c.XML_XmlDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `xmldecl` | `XML_XmlDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )
@@ -2568,7 +2648,7 @@ XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHand
 
 **Native result:** `void`.
 
-**Call shape [`XML_SetXmlDeclHandler`](../document.lm2#L61312):**
+**Call shape [`XML_SetXmlDeclHandler`](../document.lm2#L67573):**
 
 ```lm2
 document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -2588,8 +2668,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `resumable` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `resumable` | `XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_StopParser ( XML_Parser parser , XML_Bool resumable )
@@ -2617,7 +2699,7 @@ main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT (library); upstream-declared KDE BSD buildsystem license for CMake files. Execution: NOT_RUN. Source prerequisites: XML в stdin.
 
-**Call shape [`XML_StopParser`](../document.lm2#L61010):**
+**Call shape [`XML_StopParser`](../document.lm2#L67271):**
 
 ```lm2
 document\markup\expat\XML_StopParser(input_parser input_resumable)
@@ -2637,8 +2719,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `useDTD` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `useDTD` | `XML_Bool` | — |
+
+**LMX result type:** `enum_XML_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool useDTD )
@@ -2646,7 +2730,7 @@ XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool 
 
 **Native result:** `enum XML_Error`.
 
-**Call shape [`XML_UseForeignDTD`](../document.lm2#L61021):**
+**Call shape [`XML_UseForeignDTD`](../document.lm2#L67282):**
 
 ```lm2
 document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -2666,7 +2750,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
@@ -2674,7 +2758,7 @@ XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 
 **Native result:** `void`.
 
-**Call shape [`XML_UseParserAsHandlerArg`](../document.lm2#L60956):**
+**Call shape [`XML_UseParserAsHandlerArg`](../document.lm2#L67037):**
 
 ```lm2
 document\markup\expat\XML_UseParserAsHandlerArg(input_parser)

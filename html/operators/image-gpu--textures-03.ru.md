@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L50695) | Окно приложения, ввод, графика и загрузка ресурсов. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2277) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Sokol | [Справка](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L56595) | Окно приложения, ввод, графика и загрузка ресурсов. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2707) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-textures"></a>
 ## Текстуры, изображения и sampler
@@ -32,9 +32,9 @@
 | `desc`, `flags` | Описание текстуры/sampler, назначение хранения и разрешённый доступ. |
 | `memory`, `offset` | Объект внешней памяти со смещением в байтах либо существующее нативное изображение/поверхность. |
 
-- [`image\gpu\glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L36766)
+- [`image\gpu\glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L41041)
 
-  **Форма вызова [`glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L36766):**
+  **Форма вызова [`glTextureStorage1D`](../../docs/core_catalog/bindings/image.lm2#L41041):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage1D(input_texture input_levels input_internalformat input_width)
@@ -46,9 +46,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a49067dc1ad50c47).
 
-- [`image\gpu\glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30576)
+- [`image\gpu\glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34357)
 
-  **Форма вызова [`glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30576):**
+  **Форма вызова [`glTextureStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34357):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage1DEXT(input_texture input_target input_levels input_internalformat input_width)
@@ -60,9 +60,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4ddb41512068800).
 
-- [`image\gpu\glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L36810)
+- [`image\gpu\glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L41087)
 
-  **Форма вызова [`glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L36810):**
+  **Форма вызова [`glTextureStorage2D`](../../docs/core_catalog/bindings/image.lm2#L41087):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage2D(input_texture input_levels input_internalformat input_width input_height)
@@ -74,9 +74,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fa120261c568fdc).
 
-- [`image\gpu\glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30596)
+- [`image\gpu\glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34377)
 
-  **Форма вызова [`glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30596):**
+  **Форма вызова [`glTextureStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34377):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage2DEXT(input_texture input_target input_levels input_internalformat input_width input_height)
@@ -88,9 +88,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee300f0c4d16cb2f).
 
-- [`image\gpu\glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L36830)
+- [`image\gpu\glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L41110)
 
-  **Форма вызова [`glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L36830):**
+  **Форма вызова [`glTextureStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L41110):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage2DMultisample(input_texture input_samples input_internalformat input_width input_height input_fixedsamplelocations)
@@ -102,9 +102,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e8f0931bd0eb2f01).
 
-- [`image\gpu\glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L30618)
+- [`image\gpu\glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L34399)
 
-  **Форма вызова [`glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L30618):**
+  **Форма вызова [`glTextureStorage2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L34399):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage2DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
@@ -116,9 +116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b65c34763b513b2).
 
-- [`image\gpu\glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L36874)
+- [`image\gpu\glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L41155)
 
-  **Форма вызова [`glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L36874):**
+  **Форма вызова [`glTextureStorage3D`](../../docs/core_catalog/bindings/image.lm2#L41155):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage3D(input_texture input_levels input_internalformat input_width input_height input_depth)
@@ -130,9 +130,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14cb2c6906b66861).
 
-- [`image\gpu\glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30640)
+- [`image\gpu\glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L34421)
 
-  **Форма вызова [`glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30640):**
+  **Форма вызова [`glTextureStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L34421):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage3DEXT(input_texture input_target input_levels input_internalformat input_width input_height input_depth)
@@ -144,9 +144,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_244b78ac088e02ab).
 
-- [`image\gpu\glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L36922)
+- [`image\gpu\glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L41180)
 
-  **Форма вызова [`glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L36922):**
+  **Форма вызова [`glTextureStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L41180):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage3DMultisample(input_texture input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
@@ -158,9 +158,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bc8e671850650568).
 
-- [`image\gpu\glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L30664)
+- [`image\gpu\glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L34445)
 
-  **Форма вызова [`glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L30664):**
+  **Форма вызова [`glTextureStorage3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L34445):**
 
   ```lm2
   image\gpu\sdl\glTextureStorage3DMultisampleEXT(input_texture input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
@@ -172,9 +172,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e15853b3fc7097c).
 
-- [`image\gpu\glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L36988)
+- [`image\gpu\glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L41272)
 
-  **Форма вызова [`glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L36988):**
+  **Форма вызова [`glTextureStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L41272):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageMem1DEXT(input_texture input_levels input_internalFormat input_width input_memory input_offset)
@@ -186,9 +186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce3099a4527088ce).
 
-- [`image\gpu\glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L36968)
+- [`image\gpu\glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L41252)
 
-  **Форма вызова [`glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L36968):**
+  **Форма вызова [`glTextureStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L41252):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageMem2DEXT(input_texture input_levels input_internalFormat input_width input_height input_memory input_offset)
@@ -200,9 +200,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28ff63d491eb7562).
 
-- [`image\gpu\glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L36854)
+- [`image\gpu\glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L41134)
 
-  **Форма вызова [`glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L36854):**
+  **Форма вызова [`glTextureStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L41134):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageMem2DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
@@ -214,9 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d62abb6dfa20ba7d).
 
-- [`image\gpu\glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L36946)
+- [`image\gpu\glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L41230)
 
-  **Форма вызова [`glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L36946):**
+  **Форма вызова [`glTextureStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L41230):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageMem3DEXT(input_texture input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
@@ -228,9 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6382b4dd43a5736).
 
-- [`image\gpu\glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L36900)
+- [`image\gpu\glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L41206)
 
-  **Форма вызова [`glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L36900):**
+  **Форма вызова [`glTextureStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L41206):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageMem3DMultisampleEXT(input_texture input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
@@ -242,9 +242,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3abe885e6df743a9).
 
-- [`image\gpu\glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L29277)
+- [`image\gpu\glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L33036)
 
-  **Форма вызова [`glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L29277):**
+  **Форма вызова [`glTextureStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L33036):**
 
   ```lm2
   image\gpu\sdl\glTextureStorageSparseAMD(input_texture input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
@@ -256,9 +256,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_50bc7dd6092abd58).
 
-- [`image\gpu\sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L54283)
+- [`image\gpu\sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L59241)
 
-  **Форма вызова [`sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L54283):**
+  **Форма вызова [`sg_alloc_image`](../../docs/core_catalog/bindings/image.lm2#L59241):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_image()
@@ -270,9 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_8c88be59670521a9).
 
-- [`image\gpu\sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L54315)
+- [`image\gpu\sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L59273)
 
-  **Форма вызова [`sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L54315):**
+  **Форма вызова [`sg_alloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L59273):**
 
   ```lm2
   image\gpu\sokol\sg_alloc_sampler()
@@ -284,9 +284,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_7a597791f21655cb).
 
-- [`image\gpu\sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L51721)
+- [`image\gpu\sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L60870)
 
-  **Форма вызова [`sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L51721):**
+  **Форма вызова [`sg_dealloc_image`](../../docs/core_catalog/bindings/image.lm2#L60870):**
 
   ```lm2
   image\gpu\sokol\sg_dealloc_image(input_img)
@@ -298,9 +298,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e64146c6302a9b9b).
 
-- [`image\gpu\sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L51913)
+- [`image\gpu\sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L61242)
 
-  **Форма вызова [`sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L51913):**
+  **Форма вызова [`sg_dealloc_sampler`](../../docs/core_catalog/bindings/image.lm2#L61242):**
 
   ```lm2
   image\gpu\sokol\sg_dealloc_sampler(input_smp)
@@ -312,9 +312,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3c36098b6bbc2f48).
 
-- [`image\gpu\sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L51726)
+- [`image\gpu\sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L60875)
 
-  **Форма вызова [`sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L51726):**
+  **Форма вызова [`sg_destroy_image`](../../docs/core_catalog/bindings/image.lm2#L60875):**
 
   ```lm2
   image\gpu\sokol\sg_destroy_image(input_img)
@@ -326,9 +326,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_798d598ceb158854).
 
-- [`image\gpu\sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L51918)
+- [`image\gpu\sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L61247)
 
-  **Форма вызова [`sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L51918):**
+  **Форма вызова [`sg_destroy_sampler`](../../docs/core_catalog/bindings/image.lm2#L61247):**
 
   ```lm2
   image\gpu\sokol\sg_destroy_sampler(input_smp)
@@ -340,9 +340,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_e462f309b0f61cec).
 
-- [`image\gpu\sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L51731)
+- [`image\gpu\sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L60880)
 
-  **Форма вызова [`sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L51731):**
+  **Форма вызова [`sg_fail_image`](../../docs/core_catalog/bindings/image.lm2#L60880):**
 
   ```lm2
   image\gpu\sokol\sg_fail_image(input_img)
@@ -354,9 +354,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1b26ca9499806324).
 
-- [`image\gpu\sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L51923)
+- [`image\gpu\sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L61252)
 
-  **Форма вызова [`sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L51923):**
+  **Форма вызова [`sg_fail_sampler`](../../docs/core_catalog/bindings/image.lm2#L61252):**
 
   ```lm2
   image\gpu\sokol\sg_fail_sampler(input_smp)
@@ -368,9 +368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c8deac8957defbb8).
 
-- [`image\gpu\sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L53302)
+- [`image\gpu\sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L58542)
 
-  **Форма вызова [`sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L53302):**
+  **Форма вызова [`sg_init_image`](../../docs/core_catalog/bindings/image.lm2#L58542):**
 
   ```lm2
   image\gpu\sokol\sg_init_image(input_img input_desc)
@@ -382,9 +382,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_bf8bf5c38ced686b).
 
-- [`image\gpu\sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L53354)
+- [`image\gpu\sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L58594)
 
-  **Форма вызова [`sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L53354):**
+  **Форма вызова [`sg_init_sampler`](../../docs/core_catalog/bindings/image.lm2#L58594):**
 
   ```lm2
   image\gpu\sokol\sg_init_sampler(input_smg input_desc)
@@ -396,9 +396,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_acf346912ad5c88d).
 
-- [`image\gpu\sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L51056)
+- [`image\gpu\sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L59795)
 
-  **Форма вызова [`sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L51056):**
+  **Форма вызова [`sg_make_image`](../../docs/core_catalog/bindings/image.lm2#L59795):**
 
   ```lm2
   image\gpu\sokol\sg_make_image(input_desc)
@@ -410,9 +410,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_cce7d56c35ad349b).
 
-- [`image\gpu\sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L51114)
+- [`image\gpu\sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L59853)
 
-  **Форма вызова [`sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L51114):**
+  **Форма вызова [`sg_make_sampler`](../../docs/core_catalog/bindings/image.lm2#L59853):**
 
   ```lm2
   image\gpu\sokol\sg_make_sampler(input_desc)
@@ -424,9 +424,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_cbc97fa46b0773bf).
 
-- [`image\gpu\sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L51741)
+- [`image\gpu\sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L60890)
 
-  **Форма вызова [`sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L51741):**
+  **Форма вызова [`sg_uninit_image`](../../docs/core_catalog/bindings/image.lm2#L60890):**
 
   ```lm2
   image\gpu\sokol\sg_uninit_image(input_img)
@@ -438,9 +438,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_55480fb33cc4b4a7).
 
-- [`image\gpu\sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L51928)
+- [`image\gpu\sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L61257)
 
-  **Форма вызова [`sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L51928):**
+  **Форма вызова [`sg_uninit_sampler`](../../docs/core_catalog/bindings/image.lm2#L61257):**
 
   ```lm2
   image\gpu\sokol\sg_uninit_sampler(input_smp)
@@ -466,9 +466,9 @@
 | `pixels` | Пиксельная память: вход для Upload/Image/SubImage, выход для Get/Read. При подключённом pixel-buffer объекте адрес может задавать смещение в этом буфере. |
 | `level` | Mip-уровень, слой или грань кубической текстуры; sourceBaseLevel/sourceLevelCount задают диапазон уровней. |
 
-- [`image\gpu\glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34871)
+- [`image\gpu\glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L39035)
 
-  **Форма вызова [`glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L34871):**
+  **Форма вызова [`glTextureSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L39035):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage1D(input_texture input_level input_xoffset input_width input_format input_type input_pixels)
@@ -480,9 +480,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_238befc4d7da98df).
 
-- [`image\gpu\glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30346)
+- [`image\gpu\glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34125)
 
-  **Форма вызова [`glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L30346):**
+  **Форма вызова [`glTextureSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L34125):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage1DEXT(input_texture input_target input_level input_xoffset input_width input_format input_type input_pixels)
@@ -494,9 +494,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bc5e2d2997732484).
 
-- [`image\gpu\glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34849)
+- [`image\gpu\glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L38977)
 
-  **Форма вызова [`glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L34849):**
+  **Форма вызова [`glTextureSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L38977):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage2D(input_texture input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
@@ -508,9 +508,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a2bec1fa1a94467e).
 
-- [`image\gpu\glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30322)
+- [`image\gpu\glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34073)
 
-  **Форма вызова [`glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L30322):**
+  **Форма вызова [`glTextureSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L34073):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage2DEXT(input_texture input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
@@ -522,9 +522,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4531bd815a6bc28).
 
-- [`image\gpu\glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34628)
+- [`image\gpu\glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38836)
 
-  **Форма вызова [`glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L34628):**
+  **Форма вызова [`glTextureSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L38836):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage3D(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -536,9 +536,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf682fa7f4514273).
 
-- [`image\gpu\glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30103)
+- [`image\gpu\glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33914)
 
-  **Форма вызова [`glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L30103):**
+  **Форма вызова [`glTextureSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L33914):**
 
   ```lm2
   image\gpu\sdl\glTextureSubImage3DEXT(input_texture input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
@@ -550,9 +550,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad69710383329f3a).
 
-- [`image\gpu\sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L51027)
+- [`image\gpu\sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L59766)
 
-  **Форма вызова [`sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L51027):**
+  **Форма вызова [`sg_copy_buffer_to_image`](../../docs/core_catalog/bindings/image.lm2#L59766):**
 
   ```lm2
   image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
@@ -564,9 +564,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_c78ffec26a83a3f8).
 
-- [`image\gpu\sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L51036)
+- [`image\gpu\sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L59775)
 
-  **Форма вызова [`sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L51036):**
+  **Форма вызова [`sg_copy_image_to_image`](../../docs/core_catalog/bindings/image.lm2#L59775):**
 
   ```lm2
   image\gpu\sokol\sg_copy_image_to_image(input_desc)
@@ -578,9 +578,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_9ae0a1c3111dc8ee).
 
-- [`image\gpu\sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L51736)
+- [`image\gpu\sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L60885)
 
-  **Форма вызова [`sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L51736):**
+  **Форма вызова [`sg_seal_image`](../../docs/core_catalog/bindings/image.lm2#L60885):**
 
   ```lm2
   image\gpu\sokol\sg_seal_image(input_img)
@@ -592,9 +592,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_1f2fd7aa907fe1c5).
 
-- [`image\gpu\sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L51195)
+- [`image\gpu\sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L59934)
 
-  **Форма вызова [`sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L51195):**
+  **Форма вызова [`sg_write_image_transient`](../../docs/core_catalog/bindings/image.lm2#L59934):**
 
   ```lm2
   image\gpu\sokol\sg_write_image_transient(input_desc)
@@ -606,9 +606,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_3697aeb466c2e525).
 
-- [`image\gpu\sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L51200)
+- [`image\gpu\sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L59939)
 
-  **Форма вызова [`sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L51200):**
+  **Форма вызова [`sg_write_image_unsealed`](../../docs/core_catalog/bindings/image.lm2#L59939):**
 
   ```lm2
   image\gpu\sokol\sg_write_image_unsealed(input_desc)
@@ -630,9 +630,9 @@
 | `texture`, `target` | Текстура, sampler или их массив; unit/texunit выбирает текстурный слот, first — первый слот при подключении нескольких объектов. |
 | `pname`, `param`, `params` | pname/attribute выбирает свойство. В Set/Parameter передаётся новое значение; Get/Query записывает результат в выходной параметр. |
 
-- [`image\gpu\glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L29433)
+- [`image\gpu\glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33338)
 
-  **Форма вызова [`glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L29433):**
+  **Форма вызова [`glTextureParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L33338):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterIivEXT(input_texture input_target input_pname input_params)
@@ -644,9 +644,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_73f632c85379eb00).
 
-- [`image\gpu\glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L31844)
+- [`image\gpu\glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36954)
 
-  **Форма вызова [`glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L31844):**
+  **Форма вызова [`glTextureParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L36954):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterIuiv(input_texture input_pname input_params)
@@ -658,9 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ddb8099dd7330a88).
 
-- [`image\gpu\glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L29457)
+- [`image\gpu\glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33362)
 
-  **Форма вызова [`glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L29457):**
+  **Форма вызова [`glTextureParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L33362):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterIuivEXT(input_texture input_target input_pname input_params)
@@ -672,9 +672,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a5e192bc1902db8).
 
-- [`image\gpu\glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L29650)
+- [`image\gpu\glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L33422)
 
-  **Форма вызова [`glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L29650):**
+  **Форма вызова [`glTextureParameterf`](../../docs/core_catalog/bindings/image.lm2#L33422):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterf(input_texture input_pname input_param)
@@ -686,9 +686,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_98060faf93e8e81c).
 
-- [`image\gpu\glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L29237)
+- [`image\gpu\glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L32996)
 
-  **Форма вызова [`glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L29237):**
+  **Форма вызова [`glTextureParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L32996):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterfEXT(input_texture input_target input_pname input_param)
@@ -700,9 +700,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_254d160454d5ae87).
 
-- [`image\gpu\glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L31664)
+- [`image\gpu\glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L36745)
 
-  **Форма вызова [`glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L31664):**
+  **Форма вызова [`glTextureParameterfv`](../../docs/core_catalog/bindings/image.lm2#L36745):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterfv(input_texture input_pname input_param)
@@ -714,9 +714,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8a046e2eb8223061).
 
-- [`image\gpu\glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29417)
+- [`image\gpu\glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33322)
 
-  **Форма вызова [`glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L29417):**
+  **Форма вызова [`glTextureParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L33322):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterfvEXT(input_texture input_target input_pname input_params)
@@ -728,9 +728,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a83c529014e2891a).
 
-- [`image\gpu\glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L29776)
+- [`image\gpu\glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L33555)
 
-  **Форма вызова [`glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L29776):**
+  **Форма вызова [`glTextureParameteri`](../../docs/core_catalog/bindings/image.lm2#L33555):**
 
   ```lm2
   image\gpu\sdl\glTextureParameteri(input_texture input_pname input_param)
@@ -742,9 +742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c18d3d6875742974).
 
-- [`image\gpu\glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L29253)
+- [`image\gpu\glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L33012)
 
-  **Форма вызова [`glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L29253):**
+  **Форма вызова [`glTextureParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L33012):**
 
   ```lm2
   image\gpu\sdl\glTextureParameteriEXT(input_texture input_target input_pname input_param)
@@ -756,9 +756,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f0ef095d9325bab).
 
-- [`image\gpu\glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31770)
+- [`image\gpu\glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36872)
 
-  **Форма вызова [`glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31770):**
+  **Форма вызова [`glTextureParameteriv`](../../docs/core_catalog/bindings/image.lm2#L36872):**
 
   ```lm2
   image\gpu\sdl\glTextureParameteriv(input_texture input_pname input_param)
@@ -770,9 +770,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2db7bd4fd8ec7049).
 
-- [`image\gpu\glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29441)
+- [`image\gpu\glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33346)
 
-  **Форма вызова [`glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L29441):**
+  **Форма вызова [`glTextureParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33346):**
 
   ```lm2
   image\gpu\sdl\glTextureParameterivEXT(input_texture input_target input_pname input_params)
@@ -794,9 +794,9 @@
 | `smp` | Текстура, sampler или их массив; unit/texunit выбирает текстурный слот, first — первый слот при подключении нескольких объектов. |
 | `tex_view` | Представление текстуры, подключаемое к текущему слоту Sokol. |
 
-- [`image\gpu\sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L54665)
+- [`image\gpu\sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L59510)
 
-  **Форма вызова [`sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L54665):**
+  **Форма вызова [`sgl_disable_texture`](../../docs/core_catalog/bindings/image.lm2#L59510):**
 
   ```lm2
   image\gpu\sokol\sgl_disable_texture()
@@ -808,9 +808,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_79db40655edb8ff9).
 
-- [`image\gpu\sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L54676)
+- [`image\gpu\sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L59521)
 
-  **Форма вызова [`sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L54676):**
+  **Форма вызова [`sgl_enable_texture`](../../docs/core_catalog/bindings/image.lm2#L59521):**
 
   ```lm2
   image\gpu\sokol\sgl_enable_texture()
@@ -822,9 +822,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_sokol.ru.md#method-capi_4c60d2dc2d5237eb).
 
-- [`image\gpu\sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L53387)
+- [`image\gpu\sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L58627)
 
-  **Форма вызова [`sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L53387):**
+  **Форма вызова [`sgl_texture`](../../docs/core_catalog/bindings/image.lm2#L58627):**
 
   ```lm2
   image\gpu\sokol\sgl_texture(input_tex_view input_smp)
@@ -846,9 +846,9 @@
 | `texunit` | Текстурный слот или объект, для которого задаются/читаются координаты. |
 | `buffer`, `offset`, `stride`, `size`, `type`, `vaobj` | Массив координат либо буфер со смещением; size задаёт число компонентов, type — их тип, stride — шаг записи в байтах. vaobj выбирает vertex array. |
 
-- [`image\gpu\glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L38516)
+- [`image\gpu\glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L42826)
 
-  **Форма вызова [`glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L38516):**
+  **Форма вызова [`glVertexArrayMultiTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L42826):**
 
   ```lm2
   image\gpu\sdl\glVertexArrayMultiTexCoordOffsetEXT(input_vaobj input_buffer input_texunit input_size input_type input_stride input_offset)
@@ -860,9 +860,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb5a66b9ca7cf6d7).
 
-- [`image\gpu\glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L39109)
+- [`image\gpu\glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L43444)
 
-  **Форма вызова [`glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L39109):**
+  **Форма вызова [`glVertexArrayTexCoordOffsetEXT`](../../docs/core_catalog/bindings/image.lm2#L43444):**
 
   ```lm2
   image\gpu\sdl\glVertexArrayTexCoordOffsetEXT(input_vaobj input_buffer input_size input_type input_stride input_offset)
@@ -883,9 +883,9 @@
 | --- | --- |
 | `texture`, `level` | Текстура, mip-уровень и изменяемая область; surface получает поверхность для записи пикселей. |
 
-- [`image\gpu\glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L33518)
+- [`image\gpu\glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L37551)
 
-  **Форма вызова [`glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L33518):**
+  **Форма вызова [`glUnmapTexture2DINTEL`](../../docs/core_catalog/bindings/image.lm2#L37551):**
 
   ```lm2
   image\gpu\sdl\glUnmapTexture2DINTEL(input_texture input_level)
@@ -909,9 +909,9 @@
 | `length`, `pointer` | Буфер/объект памяти, смещение и длина диапазона в байтах; pointer — адрес внешней памяти. |
 | `origtexture`, `minlevel`, `numlevels`, `minlayer`, `numlayers` | Исходная текстура и диапазоны mip-уровней/слоёв, доступные через новое представление. |
 
-- [`image\gpu\glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20451)
+- [`image\gpu\glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23356)
 
-  **Форма вызова [`glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20451):**
+  **Форма вызова [`glTextureRangeAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23356):**
 
   ```lm2
   image\gpu\sdl\glTextureRangeAPPLE(input_target input_length input_pointer)
@@ -923,9 +923,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b58885d84629ca16).
 
-- [`image\gpu\glTextureView`](../../docs/core_catalog/bindings/image.lm2#L31021)
+- [`image\gpu\glTextureView`](../../docs/core_catalog/bindings/image.lm2#L34767)
 
-  **Форма вызова [`glTextureView`](../../docs/core_catalog/bindings/image.lm2#L31021):**
+  **Форма вызова [`glTextureView`](../../docs/core_catalog/bindings/image.lm2#L34767):**
 
   ```lm2
   image\gpu\sdl\glTextureView(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
@@ -937,9 +937,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ec77b60f321b6cf1).
 
-- [`image\gpu\glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L30986)
+- [`image\gpu\glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L34790)
 
-  **Форма вызова [`glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L30986):**
+  **Форма вызова [`glTextureViewEXT`](../../docs/core_catalog/bindings/image.lm2#L34790):**
 
   ```lm2
   image\gpu\sdl\glTextureViewEXT(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
@@ -951,9 +951,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7adbfe4a5358e152).
 
-- [`image\gpu\glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L30998)
+- [`image\gpu\glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L34802)
 
-  **Форма вызова [`glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L30998):**
+  **Форма вызова [`glTextureViewOES`](../../docs/core_catalog/bindings/image.lm2#L34802):**
 
   ```lm2
   image\gpu\sdl\glTextureViewOES(input_texture input_target input_origtexture input_internalformat input_minlevel input_numlevels input_minlayer input_numlayers)
@@ -972,9 +972,9 @@
 
 Аргументов нет: метод выбирает стек матрицы текстуры для следующих матричных операций.
 
-- [`image\gpu\sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L54708)
+- [`image\gpu\sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L59553)
 
-  **Форма вызова [`sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L54708):**
+  **Форма вызова [`sgl_matrix_mode_texture`](../../docs/core_catalog/bindings/image.lm2#L59553):**
 
   ```lm2
   image\gpu\sokol\sgl_matrix_mode_texture()

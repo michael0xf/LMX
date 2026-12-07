@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `size` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `size` | `sljit_s32` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * compiler , sljit_s32 size )
@@ -22,9 +24,9 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * com
 
 Выделите небольшой объем memory. Размер должен быть <= 64 byte для битовой архитектуры 32 и <= 128 byte для битовой архитектуры 64. Область memory принадлежит compiler и освобождается sljit_free_compiler. Возвращаемый pointer выравнивается по sizeof(sljit_sw). Отлично подходит для выделения небольших блоков во время компиляции и не нужно беспокоиться об их освобождении. Размера достаточно, чтобы вместить не более pointer 16. Если размер находится за пределами диапазона, function вернет значение NULL. Однако это return value не указывает на то, что memory больше нет (не устанавливает текущий error code compiler в состояние нехватки memory).
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова [`sljit_alloc_memory`](../code.lm2#L931):**
+**Форма вызова [`sljit_alloc_memory`](../code.lm2#L895):**
 
 ```lm2
 code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
@@ -42,9 +44,11 @@ code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `start_size` | `c.sljit_uw` | — |
-| `max_size` | `c.sljit_uw` | — |
+| `start_size` | `sljit_uw` | — |
+| `max_size` | `sljit_uw` | — |
 | `allocator_data` | `@` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_stack_ptr_SLJIT_FUNC`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( sljit_uw start_size , sljit_uw max_size , void * allocator_data )
@@ -52,9 +56,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( 
 
 Выделяет новый stack. Возвращает NULL в случае неудачи. Примечание: см. sljit_create_compiler для объяснения allocator_data.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
 
-**Форма вызова [`sljit_allocate_stack`](../code.lm2#L1964):**
+**Форма вызова [`sljit_allocate_stack`](../code.lm2#L1843):**
 
 ```lm2
 code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
@@ -72,7 +76,9 @@ code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_alloca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.sljit_s32` | — |
+| `type` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
@@ -84,9 +90,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
 
 В противном случае он возвращает ноль.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_cmp_info`](../code.lm2#L889):**
+**Форма вызова [`sljit_cmp_info`](../code.lm2#L2237):**
 
 ```lm2
 code\jit\sljit\sljit_cmp_info(input_type)
@@ -104,7 +110,9 @@ code\jit\sljit\sljit_cmp_info(input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_compiler * compiler )
@@ -112,9 +120,9 @@ static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_comp
 
 Возвращает данные allocator, переданные в sljit_create_compiler.
 
-**Native result:** `SLJIT_INLINE void *`.
+**Нативный результат:** `SLJIT_INLINE void *`.
 
-**Форма вызова [`sljit_compiler_get_allocator_data`](../code.lm2#L734):**
+**Форма вызова [`sljit_compiler_get_allocator_data`](../code.lm2#L1976):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
@@ -132,15 +140,17 @@ code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler * compiler )
 ```
 
-**Native result:** `SLJIT_INLINE void *`.
+**Нативный результат:** `SLJIT_INLINE void *`.
 
-**Форма вызова [`sljit_compiler_get_user_data`](../code.lm2#L739):**
+**Форма вызова [`sljit_compiler_get_user_data`](../code.lm2#L1981):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
@@ -160,7 +170,7 @@ code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
 | `user_data` | `@` | — |
 
 ```c
@@ -169,9 +179,9 @@ static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * 
 
 Устанавливает/получает пользовательские данные для compiler.
 
-**Native result:** `SLJIT_INLINE void`.
+**Нативный результат:** `SLJIT_INLINE void`.
 
-**Форма вызова [`sljit_compiler_set_user_data`](../code.lm2#L1802):**
+**Форма вызова [`sljit_compiler_set_user_data`](../code.lm2#L824):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
@@ -189,8 +199,10 @@ code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `verbose` | `@c.FILE` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `verbose` | `@FILE` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * compiler , FILE * verbose )
@@ -198,9 +210,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * c
 
 Передача NULL отключает подробную информацию.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_compiler_verbose`](../code.lm2#L1831):**
+**Форма вызова [`sljit_compiler_verbose`](../code.lm2#L837):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
@@ -220,6 +232,8 @@ code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 |---|---|---|
 | `allocator_data` | `@` | — |
 
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler`.
+
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * allocator_data )
 ```
@@ -228,9 +242,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * 
 
 Возвращает NULL в случае неудачи.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Форма вызова [`sljit_create_compiler`](../code.lm2#L2035):**
+**Форма вызова [`sljit_create_compiler`](../code.lm2#L1922):**
 
 ```lm2
 code\jit\sljit\sljit_create_compiler(input_allocator_data)
@@ -248,10 +262,12 @@ code\jit\sljit\sljit_create_compiler(input_allocator_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.sljit_uw` | — |
-| `size` | `c.sljit_uw` | — |
-| `options` | `c.sljit_s32` | — |
+| `buffer` | `@sljit_uw` | — |
+| `size` | `sljit_uw` | — |
+| `options` | `sljit_s32` | — |
 | `allocator_data` | `@` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_compiler`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sljit_uw * buffer , sljit_uw size , sljit_s32 options , void * allocator_data )
@@ -269,9 +285,9 @@ allocator_data . укажите данные, специфичные для allo
 Даже sljit_serialize_compiler() можно вызвать снова.
 — Если отладка включена, buffer без отладочной информации не могут быть десериализованы.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Форма вызова [`sljit_deserialize_compiler`](../code.lm2#L1982):**
+**Форма вызова [`sljit_deserialize_compiler`](../code.lm2#L812):**
 
 ```lm2
 code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
@@ -289,9 +305,11 @@ code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `alignment` | `c.sljit_s32` | — |
-| `buffers` | `c.lmx_base_sljit_struct_sljit_read_only_buffer_f59aae9795` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `alignment` | `sljit_s32` | — |
+| `buffers` | `@struct_sljit_read_only_buffer` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct sljit_compiler * compiler , sljit_s32 alignment , struct sljit_read_only_buffer * buffers )
@@ -309,9 +327,9 @@ sljit_read_only_buffer_end_writing() .
 
 Примечание: пул констант (если имеется) может храниться перед меткой.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Форма вызова [`sljit_emit_aligned_label`](../code.lm2#L1263):**
+**Форма вызова [`sljit_emit_aligned_label`](../code.lm2#L959):**
 
 ```lm2
 code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
@@ -329,10 +347,12 @@ code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst_reg` | `c.sljit_s32` | — |
-| `mem_reg` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst_reg` | `sljit_s32` | — |
+| `mem_reg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 mem_reg )
@@ -351,9 +371,9 @@ dst_reg  — это регистр, куда будут загружаться �
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_atomic_load`](../code.lm2#L1167):**
+**Форма вызова [`sljit_emit_atomic_load`](../code.lm2#L1025):**
 
 ```lm2
 code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
@@ -371,11 +391,13 @@ code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `src_reg` | `c.sljit_s32` | — |
-| `mem_reg` | `c.sljit_s32` | — |
-| `temp_reg` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `src_reg` | `sljit_s32` | — |
+| `mem_reg` | `sljit_s32` | — |
+| `temp_reg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src_reg , sljit_s32 mem_reg , sljit_s32 temp_reg )
@@ -390,9 +412,9 @@ temp_reg  — это рабочий регистр, который должен 
 
 flag: ATOMIC_STORED, если установлен flag ATOMIC_STORED, это означает, что memory обновляется новым значением. В противном случае memory не изменяется.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_atomic_store`](../code.lm2#L1715):**
+**Форма вызова [`sljit_emit_atomic_store`](../code.lm2#L1130):**
 
 ```lm2
 code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
@@ -410,9 +432,11 @@ code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `arg_types` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `arg_types` | `sljit_s32` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types )
@@ -422,9 +446,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_comp
 
 flag: уничтожить все flag.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_call`](../code.lm2#L1466):**
+**Форма вызова [`sljit_emit_call`](../code.lm2#L1005):**
 
 ```lm2
 code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
@@ -442,12 +466,14 @@ code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -457,9 +483,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compi
 
 flag: может уничтожать flag.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_cmp`](../code.lm2#L1406):**
+**Форма вызова [`sljit_emit_cmp`](../code.lm2#L1590):**
 
 ```lm2
 code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -477,11 +503,13 @@ code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `init_value` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `init_value` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_const`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_sw init_value )
@@ -496,9 +524,9 @@ SLJIT_MOV_U8, SLJIT_MOV32_U8
 
 Flags: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
 
-**Форма вызова [`sljit_emit_const`](../code.lm2#L1006):**
+**Форма вызова [`sljit_emit_const`](../code.lm2#L1717):**
 
 ```lm2
 code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
@@ -516,12 +544,14 @@ code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `options` | `c.sljit_s32` | — |
-| `arg_types` | `c.sljit_s32` | — |
-| `scratches` | `c.sljit_s32` | — |
-| `saveds` | `c.sljit_s32` | — |
-| `local_size` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `options` | `sljit_s32` | — |
+| `arg_types` | `sljit_s32` | — |
+| `scratches` | `sljit_s32` | — |
+| `saveds` | `sljit_s32` | — |
+| `local_size` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -529,9 +559,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * co
 
 local_size должен быть >= 0 и <= SLJIT_MAX_LOCAL_SIZE.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_enter`](../code.lm2#L1204):**
+**Форма вызова [`sljit_emit_enter`](../code.lm2#L1169):**
 
 ```lm2
 code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -549,12 +579,14 @@ code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -565,9 +597,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_comp
 flag: уничтожить flag.
 Примечание. Если какой-либо операнд имеет значение NaN, поведение зависит от type сравнения.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_fcmp`](../code.lm2#L1420):**
+**Форма вызова [`sljit_emit_fcmp`](../code.lm2#L1604):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -585,10 +617,12 @@ code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `freg` | `c.sljit_s32` | — |
-| `reg` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `freg` | `sljit_s32` | — |
+| `reg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 freg , sljit_s32 reg )
@@ -598,9 +632,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * co
 
 op должен быть между SLJIT_COPY_TO_F64 и SLJIT_COPY32_FROM_F32 freg должен быть регистром с плавающей запятой reg должен быть регистром или парой регистров
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fcopy`](../code.lm2#L1183):**
+**Форма вызова [`sljit_emit_fcopy`](../code.lm2#L1041):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
@@ -618,11 +652,13 @@ code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `freg` | `c.sljit_s32` | — |
-| `mem` | `c.sljit_s32` | — |
-| `memw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `freg` | `sljit_s32` | — |
+| `mem` | `sljit_s32` | — |
+| `memw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -637,9 +673,9 @@ freg — это исходный или целевой регистр опера
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fmem`](../code.lm2#L1590):**
+**Форма вызова [`sljit_emit_fmem`](../code.lm2#L1265):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
@@ -657,11 +693,13 @@ code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `freg` | `c.sljit_s32` | — |
-| `mem` | `c.sljit_s32` | — |
-| `memw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `freg` | `sljit_s32` | — |
+| `mem` | `sljit_s32` | — |
+| `memw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
@@ -673,9 +711,9 @@ type должен быть SLJIT_MOV_F64 или SLJIT_MOV_F32 и может ко
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fmem_update`](../code.lm2#L1600):**
+**Форма вызова [`sljit_emit_fmem_update`](../code.lm2#L1275):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
@@ -693,12 +731,14 @@ code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -706,9 +746,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * com
 
 flag: - (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fop1`](../code.lm2#L1350):**
+**Форма вызова [`sljit_emit_fop1`](../code.lm2#L1534):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -726,14 +766,16 @@ code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -741,9 +783,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * com
 
 flag: - (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fop2`](../code.lm2#L1536):**
+**Форма вызова [`sljit_emit_fop2`](../code.lm2#L1656):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -761,13 +803,15 @@ code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst_freg` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst_freg` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -775,9 +819,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * co
 
 Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fop2r`](../code.lm2#L1048):**
+**Форма вызова [`sljit_emit_fop2r`](../code.lm2#L1064):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
@@ -795,12 +839,14 @@ code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `dst_freg` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2_freg` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `dst_freg` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2_freg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_freg )
@@ -814,9 +860,9 @@ type должен быть между SLJIT_EQUAL и SLJIT_ORDERED_LESS_EQUAL. t
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fselect`](../code.lm2#L1286):**
+**Форма вызова [`sljit_emit_fselect`](../code.lm2#L1393):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
@@ -834,9 +880,11 @@ code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `freg` | `c.sljit_s32` | — |
-| `value` | `c.sljit_f32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `freg` | `sljit_s32` | — |
+| `value` | `sljit_f32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f32 value )
@@ -844,9 +892,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * c
 
 Устанавливает в регистр с плавающей запятой немедленное значение.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fset32`](../code.lm2#L1435):**
+**Форма вызова [`sljit_emit_fset32`](../code.lm2#L974):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
@@ -864,17 +912,19 @@ code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `freg` | `c.sljit_s32` | — |
-| `value` | `c.sljit_f64` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `freg` | `sljit_s32` | — |
+| `value` | `sljit_f64` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f64 value )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_fset64`](../code.lm2#L1449):**
+**Форма вызова [`sljit_emit_fset64`](../code.lm2#L988):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
@@ -894,11 +944,13 @@ code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `arg_types` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `arg_types` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types , sljit_s32 src , sljit_sw srcw )
@@ -908,9 +960,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * co
 
 flag: уничтожить все flag.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_icall`](../code.lm2#L1572):**
+**Форма вызова [`sljit_emit_icall`](../code.lm2#L1247):**
 
 ```lm2
 code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
@@ -928,10 +980,12 @@ code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src , sljit_sw srcw )
@@ -941,9 +995,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * co
 
 flag: не изменяет flag.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_ijump`](../code.lm2#L1147):**
+**Форма вызова [`sljit_emit_ijump`](../code.lm2#L1492):**
 
 ```lm2
 code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
@@ -961,8 +1015,10 @@ code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_compiler * compiler , sljit_s32 type )
@@ -972,9 +1028,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_comp
 
 flag: не изменяет flag.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_jump`](../code.lm2#L944):**
+**Форма вызова [`sljit_emit_jump`](../code.lm2#L908):**
 
 ```lm2
 code\jit\sljit\sljit_emit_jump(input_compiler input_type)
@@ -992,7 +1048,9 @@ code\jit\sljit\sljit_emit_jump(input_compiler input_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_compiler * compiler )
@@ -1000,9 +1058,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_co
 
 Создает метку, которая может быть целью инструкций перехода / mov_addr.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Форма вызова [`sljit_emit_label`](../code.lm2#L640):**
+**Форма вызова [`sljit_emit_label`](../code.lm2#L1991):**
 
 ```lm2
 code\jit\sljit\sljit_emit_label(input_compiler)
@@ -1020,11 +1078,13 @@ code\jit\sljit\sljit_emit_label(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `reg` | `c.sljit_s32` | — |
-| `mem` | `c.sljit_s32` | — |
-| `memw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `reg` | `sljit_s32` | — |
+| `mem` | `sljit_s32` | — |
+| `memw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1046,9 +1106,9 @@ type должен находиться между SLJIT_MOV и SLJIT_MOV_P и м
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_mem`](../code.lm2#L1618):**
+**Форма вызова [`sljit_emit_mem`](../code.lm2#L1293):**
 
 ```lm2
 code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
@@ -1066,11 +1126,13 @@ code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `reg` | `c.sljit_s32` | — |
-| `mem` | `c.sljit_s32` | — |
-| `memw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `reg` | `sljit_s32` | — |
+| `mem` | `sljit_s32` | — |
+| `memw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
@@ -1082,9 +1144,9 @@ type должен находиться между SLJIT_MOV и SLJIT_MOV_P и м
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_mem_update`](../code.lm2#L1630):**
+**Форма вызова [`sljit_emit_mem_update`](../code.lm2#L1305):**
 
 ```lm2
 code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
@@ -1102,8 +1164,10 @@ code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * compiler , sljit_s32 op )
@@ -1111,9 +1175,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * comp
 
 flag: - (может уничтожить flag) Пропускать stack frame перед возвратом, если включена технология Intel Control-flow Enforcement (CET). Для других архитектур инструкции не выдаются.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op0`](../code.lm2#L916):**
+**Форма вызова [`sljit_emit_op0`](../code.lm2#L880):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op0(input_compiler input_op)
@@ -1131,12 +1195,14 @@ code\jit\sljit\sljit_emit_op0(input_compiler input_op)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
@@ -1146,9 +1212,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * comp
 
 LEVAL будет определен позже с другими parameter по мере необходимости.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op1`](../code.lm2#L1363):**
+**Форма вызова [`sljit_emit_op1`](../code.lm2#L1547):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -1166,14 +1232,16 @@ code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1181,9 +1249,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * comp
 
 flag: - (может уничтожить flag) Пусть bit_length будет длиной операции поворота: 32 или 64. Второй операнд всегда маскируется (bit_length - 1).
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op2`](../code.lm2#L1550):**
+**Форма вызова [`sljit_emit_op2`](../code.lm2#L1670):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1201,15 +1269,17 @@ code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
-| `shift_arg` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+| `shift_arg` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w , sljit_sw shift_arg )
@@ -1221,9 +1291,9 @@ op должен быть SLJIT_ADD | SLJIT_SHL_IMM, , где непосредс�
 
 flag: - (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op2_shift`](../code.lm2#L1245):**
+**Форма вызова [`sljit_emit_op2_shift`](../code.lm2#L1631):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
@@ -1241,14 +1311,16 @@ code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1261,9 +1333,9 @@ op должна быть операцией sljit_emit_op2, где может б
 Примечание. SLJIT_JUMP_IF_NON_ZERO является операцией по умолчанию, если не указан ни SLJIT_JUMP_IF_ZERO, ни SLJIT_JUMP_IF_NON_ZERO.
 flag: устанавливает flag переменной в зависимости от argument операции, нулевой flag не определен.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_op2cmpz`](../code.lm2#L1512):**
+**Форма вызова [`sljit_emit_op2cmpz`](../code.lm2#L1697):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1281,13 +1353,15 @@ code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst_reg` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst_reg` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1295,9 +1369,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * com
 
 Аналогично sljit_emit_fop2, за исключением того, что местом назначения всегда является регистр.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op2r`](../code.lm2#L1070):**
+**Форма вызова [`sljit_emit_op2r`](../code.lm2#L1086):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
@@ -1315,12 +1389,14 @@ code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
@@ -1328,9 +1404,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * com
 
 function sljit_emit_op2u аналогична sljit_emit_op2, за исключением того, что результат отбрасывается.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op2u`](../code.lm2#L1383):**
+**Форма вызова [`sljit_emit_op2u`](../code.lm2#L1567):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
@@ -1348,10 +1424,12 @@ code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_jump`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1359,9 +1437,9 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_c
 
 Сохраните значение метки (см.: sljit_set_label / sljit_set_target) Flags: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Форма вызова [`sljit_emit_op_addr`](../code.lm2#L1104):**
+**Форма вызова [`sljit_emit_op_addr`](../code.lm2#L1449):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
@@ -1379,9 +1457,11 @@ code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
 | `instruction` | `@` | — |
-| `size` | `c.sljit_u32` | — |
+| `size` | `sljit_u32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler * compiler , void * instruction , sljit_u32 size )
@@ -1395,9 +1475,9 @@ Thumb2: если размер == 2, argument инструкции должен �
 s390x: размер может быть 2, 4,  или 6, argument инструкции может быть выровнен по byte.
 В противном случае: размер должен быть 4, а argument инструкции должен быть выровнен по byte 4.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op_custom`](../code.lm2#L1818):**
+**Форма вызова [`sljit_emit_op_custom`](../code.lm2#L853):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
@@ -1415,10 +1495,12 @@ code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
@@ -1426,9 +1508,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * c
 
 Копирует обратный адрес в dst. Адрес возврата — это адрес, по которому выполнение продолжается после возврата вызванной function (см.: sljit_emit_return / sljit_emit_return_void). Flags: — (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op_dst`](../code.lm2#L1088):**
+**Форма вызова [`sljit_emit_op_dst`](../code.lm2#L1433):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
@@ -1446,11 +1528,13 @@ code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `type` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `type` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 type )
@@ -1463,9 +1547,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler *
 flag: - (не изменяет flag) Если op равен SLJIT_AND, SLJIT_AND32, SLJIT_OR, SLJIT_OR32, SLJIT_XOR,  или SLJIT_XOR32. Выполняет двоичную операцию, используя dst в качестве первого argument и значение, представленное type, в качестве второго argument. Результат записывается в dst.
 flag: Z (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op_flags`](../code.lm2#L1329):**
+**Форма вызова [`sljit_emit_op_flags`](../code.lm2#L1513):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
@@ -1483,10 +1567,12 @@ code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
@@ -1494,9 +1580,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * c
 
 Предварительная выборка значения, которое используется только один раз (и может быть впоследствии удалено). Примечание: то же, что и SLJIT_PREFETCH_L1, если целевой CPU не поддерживает эту форму инструкции. Примечание: эта инструкция никогда не дает сбоя, даже если адрес memory недействителен. flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_op_src`](../code.lm2#L1122):**
+**Форма вызова [`sljit_emit_op_src`](../code.lm2#L1467):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
@@ -1514,18 +1600,20 @@ code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_return`](../code.lm2#L1130):**
+**Форма вызова [`sljit_emit_return`](../code.lm2#L1475):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
@@ -1545,9 +1633,11 @@ code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler * compiler , sljit_s32 src , sljit_sw srcw )
@@ -1555,9 +1645,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler 
 
 Восстанавливает сохраненные регистры и освобождает область stack, затем выполнение продолжается с адреса, указанного исходным операндом. Эта операция аналогична sljit_emit_return, но игнорирует обратный адрес. Код, в котором продолжается выполнение, должен использовать тот же context, что и вызывающая function (см. sljit_set_context). Значение слова (pointer) можно передать в регистр SLJIT_RETURN_REG. Эту function можно использовать для перехода к обработчикам исключений.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_return_to`](../code.lm2#L1484):**
+**Форма вызова [`sljit_emit_return_to`](../code.lm2#L1735):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
@@ -1575,7 +1665,9 @@ code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compiler * compiler )
@@ -1583,9 +1675,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compile
 
 Вернитесь к вызывающей function. function sljit_emit_return_void не возвращает никакого значения. function sljit_emit_return возвращает одно значение, загруженное из исходного операнда. Операция загрузки может быть между SLJIT_MOV и SLJIT_MOV_P (см. sljit_emit_op1) и SLJIT_MOV_F32/SLJIT_MOV_F64 ( (см. sljit_emit_fop1) в зависимости от return value, указанного sljit_emit_enter/sljit_set_context..
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_return_void`](../code.lm2#L630):**
+**Форма вызова [`sljit_emit_return_void`](../code.lm2#L1948):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return_void(input_compiler)
@@ -1603,12 +1695,14 @@ code\jit\sljit\sljit_emit_return_void(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `dst_reg` | `c.sljit_s32` | — |
-| `src1` | `c.sljit_s32` | — |
-| `src1w` | `c.sljit_sw` | — |
-| `src2_reg` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `dst_reg` | `sljit_s32` | — |
+| `src1` | `sljit_s32` | — |
+| `src1w` | `sljit_sw` | — |
+| `src2_reg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_reg )
@@ -1629,9 +1723,9 @@ type должен находиться между SLJIT_EQUAL и SLJIT_ORDERED_L
 flag:
 Если SLJIT_COMPARE_SELECT не указан: - (не изменяет flag) Если указан SLJIT_COMPARE_SELECT: - (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_select`](../code.lm2#L1308):**
+**Форма вызова [`sljit_emit_select`](../code.lm2#L1415):**
 
 ```lm2
 code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
@@ -1649,13 +1743,15 @@ code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `op` | `c.sljit_s32` | — |
-| `dst_reg` | `c.sljit_s32` | — |
-| `src1_reg` | `c.sljit_s32` | — |
-| `src2_reg` | `c.sljit_s32` | — |
-| `src3` | `c.sljit_s32` | — |
-| `src3w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `op` | `sljit_s32` | — |
+| `dst_reg` | `sljit_s32` | — |
+| `src1_reg` | `sljit_s32` | — |
+| `src2_reg` | `sljit_s32` | — |
+| `src3` | `sljit_s32` | — |
+| `src3w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1_reg , sljit_s32 src2_reg , sljit_s32 src3 , sljit_sw src3w )
@@ -1663,9 +1759,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler
 
 Операнд src3 содержит ненулевое значение. Улучшает сгенерированный код на определенных архитектурах, что обеспечивает небольшое повышение производительности.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_shift_into`](../code.lm2#L1757):**
+**Форма вызова [`sljit_emit_shift_into`](../code.lm2#L1110):**
 
 ```lm2
 code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
@@ -1683,11 +1779,13 @@ code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -1702,9 +1800,9 @@ type должен быть комбинацией опций SLJIT_SIMD_* и SLJ
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_extend`](../code.lm2#L1667):**
+**Форма вызова [`sljit_emit_simd_extend`](../code.lm2#L1342):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
@@ -1722,12 +1820,14 @@ code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `lane_index` | `c.sljit_s32` | — |
-| `srcdst` | `c.sljit_s32` | — |
-| `srcdstw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `lane_index` | `sljit_s32` | — |
+| `srcdst` | `sljit_s32` | — |
+| `srcdstw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 lane_index , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1745,9 +1845,9 @@ SLJIT_32 — когда SLJIT_SIMD_FLOAT не установлен SLJIT_SIMD_LA
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_lane_mov`](../code.lm2#L986):**
+**Форма вызова [`sljit_emit_simd_lane_mov`](../code.lm2#L1225):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
@@ -1765,11 +1865,13 @@ code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `src_lane_index` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `src_lane_index` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_s32 src_lane_index )
@@ -1784,9 +1886,9 @@ vreg — векторный регистр назначения операции
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_lane_replicate`](../code.lm2#L1733):**
+**Форма вызова [`sljit_emit_simd_lane_replicate`](../code.lm2#L1148):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
@@ -1804,11 +1906,13 @@ code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `srcdst` | `c.sljit_s32` | — |
-| `srcdstw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `srcdst` | `sljit_s32` | — |
+| `srcdstw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 srcdst , sljit_sw srcdstw )
@@ -1825,9 +1929,9 @@ alignment и размер элемента должны быть меньше и
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_mov`](../code.lm2#L1695):**
+**Форма вызова [`sljit_emit_simd_mov`](../code.lm2#L1370):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
@@ -1845,12 +1949,14 @@ code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_sr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `dst_vreg` | `c.sljit_s32` | — |
-| `src1_vreg` | `c.sljit_s32` | — |
-| `src2` | `c.sljit_s32` | — |
-| `src2w` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `dst_vreg` | `sljit_s32` | — |
+| `src1_vreg` | `sljit_s32` | — |
+| `src2` | `sljit_s32` | — |
+| `src2w` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_vreg , sljit_s32 src1_vreg , sljit_s32 src2 , sljit_sw src2w )
@@ -1866,9 +1972,9 @@ dst_vreg  — регистр назначения операции. src1_vreg �
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_op2`](../code.lm2#L965):**
+**Форма вызова [`sljit_emit_simd_op2`](../code.lm2#L1204):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
@@ -1886,11 +1992,13 @@ code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `src` | `c.sljit_s32` | — |
-| `srcw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `src` | `sljit_s32` | — |
+| `srcw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
@@ -1909,9 +2017,9 @@ src — значение для многократного повторения.
 
 flag: - (не изменяются).
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_replicate`](../code.lm2#L1677):**
+**Форма вызова [`sljit_emit_simd_replicate`](../code.lm2#L1352):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
@@ -1929,11 +2037,13 @@ code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `type` | `c.sljit_s32` | — |
-| `vreg` | `c.sljit_s32` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `type` | `sljit_s32` | — |
+| `vreg` | `sljit_s32` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 dst , sljit_sw dstw )
@@ -1947,9 +2057,9 @@ type должен представлять собой комбинацию оп�
 
 flag: - (не изменяет flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_emit_simd_sign`](../code.lm2#L1648):**
+**Форма вызова [`sljit_emit_simd_sign`](../code.lm2#L1323):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
@@ -1970,15 +2080,17 @@ code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_d
 | `code` | `@` | — |
 | `exec_allocator_data` | `@` | — |
 
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
+
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_allocator_data )
 ```
 
 Бесплатный исполняемый код.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_free_code`](../code.lm2#L2047):**
+**Форма вызова [`sljit_free_code`](../code.lm2#L1934):**
 
 ```lm2
 code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
@@ -1996,7 +2108,9 @@ code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * compiler )
@@ -2004,9 +2118,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * comp
 
 Освобождает все, кроме скомпилированного машинного кода.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_free_compiler`](../code.lm2#L650):**
+**Форма вызова [`sljit_free_compiler`](../code.lm2#L1958):**
 
 ```lm2
 code\jit\sljit\sljit_free_compiler(input_compiler)
@@ -2024,16 +2138,18 @@ code\jit\sljit\sljit_free_compiler(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
+| `stack` | `@struct_sljit_stack` | — |
 | `allocator_data` | `@` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void_SLJIT_FUNC`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack * stack , void * allocator_data )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC`.
 
-**Форма вызова [`sljit_free_stack`](../code.lm2#L1869):**
+**Форма вызова [`sljit_free_stack`](../code.lm2#L1792):**
 
 ```lm2
 code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
@@ -2053,15 +2169,17 @@ code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 
 Без аргументов.
 
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
+
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )
 ```
 
 Свободная неиспользуемая исполняемая memory. allocator сохраняет некоторую свободную memory, чтобы уменьшить количество выделений memory для исполняемых файлов OS. Это повышает производительность, поскольку такие вызовы являются дорогостоящими. Однако иногда желательно освободить все неиспользуемые области memory, например. до завершения работы приложения.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_free_unused_memory_exec`](../code.lm2#L2022):**
+**Форма вызова [`sljit_free_unused_memory_exec`](../code.lm2#L1899):**
 
 ```lm2
 code\jit\sljit\sljit_free_unused_memory_exec()
@@ -2079,9 +2197,11 @@ code\jit\sljit\sljit_free_unused_memory_exec()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `options` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `options` | `sljit_s32` | — |
 | `exec_allocator_data` | `@` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * compiler , sljit_s32 options , void * exec_allocator_data )
@@ -2091,9 +2211,9 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * co
 
 опции — это комбинация bit SLJIT_GENERATE_CODE_*. exec_allocator_data передается function SLJIT_MALLOC_EXEC и SLJIT_MALLOC_FREE.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова [`sljit_generate_code`](../code.lm2#L1773):**
+**Форма вызова [`sljit_generate_code`](../code.lm2#L924):**
 
 ```lm2
 code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
@@ -2111,7 +2231,9 @@ code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_alloc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `sljit_s32`.
 
 ```c
 static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )
@@ -2119,9 +2241,9 @@ static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler *
 
 Возвращает текущий error code. Если возникает ошибка, будущие вызовы, использующие тот же argument compiler, возвращаются раньше с тем же error code. Таким образом, нет необходимости проверять ошибку после каждого вызова, достаточно сделать это после компиляции кода. Удаление этих проверок повышает производительность процесса компиляции.
 
-**Native result:** `SLJIT_INLINE sljit_s32`.
+**Нативный результат:** `SLJIT_INLINE sljit_s32`.
 
-**Форма вызова [`sljit_get_compiler_error`](../code.lm2#L700):**
+**Форма вызова [`sljit_get_compiler_error`](../code.lm2#L2033):**
 
 ```lm2
 code\jit\sljit\sljit_get_compiler_error(input_compiler)
@@ -2139,15 +2261,17 @@ code\jit\sljit\sljit_get_compiler_error(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
+| `const_` | `@struct_sljit_const` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ )
 ```
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_get_const_addr`](../code.lm2#L758):**
+**Форма вызова [`sljit_get_const_addr`](../code.lm2#L2076):**
 
 ```lm2
 code\jit\sljit\sljit_get_const_addr(input_const_)
@@ -2167,7 +2291,9 @@ code\jit\sljit\sljit_get_const_addr(input_const_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `sljit_sw`.
 
 ```c
 static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler * compiler )
@@ -2177,9 +2303,9 @@ static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler
 
 Перед успешной генерацией кода эта function возвращает 0.
 
-**Native result:** `SLJIT_INLINE sljit_sw`.
+**Нативный результат:** `SLJIT_INLINE sljit_sw`.
 
-**Форма вызова [`sljit_get_executable_offset`](../code.lm2#L713):**
+**Форма вызова [`sljit_get_executable_offset`](../code.lm2#L2046):**
 
 ```lm2
 code\jit\sljit\sljit_get_executable_offset(input_compiler)
@@ -2197,15 +2323,17 @@ code\jit\sljit\sljit_get_executable_offset(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@struct_sljit_const`.
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_compiler * compiler )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_const *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_const *`.
 
-**Форма вызова [`sljit_get_first_const`](../code.lm2#L667):**
+**Форма вызова [`sljit_get_first_const`](../code.lm2#L2000):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_const(input_compiler)
@@ -2225,15 +2353,17 @@ code\jit\sljit\sljit_get_first_const(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@struct_sljit_jump`.
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_compiler * compiler )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Форма вызова [`sljit_get_first_jump`](../code.lm2#L676):**
+**Форма вызова [`sljit_get_first_jump`](../code.lm2#L2009):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_jump(input_compiler)
@@ -2253,7 +2383,9 @@ code\jit\sljit\sljit_get_first_jump(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `@struct_sljit_label`.
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_compiler * compiler )
@@ -2261,9 +2393,9 @@ static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_co
 
 function перечисления меток/переходов/констант. Элементы в каждой группе нумеруются в порядке создания. Сериализация/десериализация сохраняет этот порядок для каждой группы. Например, пятая метка после десериализации относится к тому же местоположению машинного кода, что и пятая метка до сериализации.
 
-**Native result:** `SLJIT_INLINE struct sljit_label *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова [`sljit_get_first_label`](../code.lm2#L688):**
+**Форма вызова [`sljit_get_first_label`](../code.lm2#L2021):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_label(input_compiler)
@@ -2281,7 +2413,9 @@ code\jit\sljit\sljit_get_first_label(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compiler * compiler )
@@ -2291,9 +2425,9 @@ static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compil
 
 Перед успешной генерацией кода эта function возвращает 0.
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_get_generated_code_size`](../code.lm2#L724):**
+**Форма вызова [`sljit_get_generated_code_size`](../code.lm2#L2057):**
 
 ```lm2
 code\jit\sljit\sljit_get_generated_code_size(input_compiler)
@@ -2311,7 +2445,9 @@ code\jit\sljit\sljit_get_generated_code_size(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
@@ -2319,9 +2455,9 @@ static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
 
 Возвращает address инструкций перехода и константы после вызова sljit_generate_code и до освобождения compiler с помощью sljit_free_compiler. Рекомендуется сохранить эти address в другом месте до вызова sljit_free_compiler.
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_get_jump_addr`](../code.lm2#L811):**
+**Форма вызова [`sljit_get_jump_addr`](../code.lm2#L2129):**
 
 ```lm2
 code\jit\sljit\sljit_get_jump_addr(input_jump)
@@ -2339,15 +2475,17 @@ code\jit\sljit\sljit_get_jump_addr(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
+| `label` | `@struct_sljit_label` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * label )
 ```
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_get_label_abs_addr`](../code.lm2#L847):**
+**Форма вызова [`sljit_get_label_abs_addr`](../code.lm2#L2165):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_abs_addr(input_label)
@@ -2367,7 +2505,9 @@ code\jit\sljit\sljit_get_label_abs_addr(input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
+| `label` | `@struct_sljit_label` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
@@ -2377,9 +2517,9 @@ static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
 
 Адрес, возвращаемый sljit_get_label_addr, подходит для цели перехода/вызова, а адрес, возвращаемый sljit_get_label_abs_addr, подходит для чтения memory.
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_get_label_addr`](../code.lm2#L854):**
+**Форма вызова [`sljit_get_label_addr`](../code.lm2#L2172):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_addr(input_label)
@@ -2397,7 +2537,9 @@ code\jit\sljit\sljit_get_label_addr(input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
+| `label` | `@struct_sljit_label` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_uw`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * label )
@@ -2407,9 +2549,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * l
 
 Рекомендуется использовать эту function для получения index создания метки, поскольку sljit_emit_label() может вернуть последнюю метку, если с момента последнего вызова sljit_emit_label() код не был сгенерирован.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
 
-**Форма вызова [`sljit_get_label_index`](../code.lm2#L829):**
+**Форма вызова [`sljit_get_label_index`](../code.lm2#L2156):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_index(input_label)
@@ -2427,10 +2569,12 @@ code\jit\sljit\sljit_get_label_index(input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `dst` | `c.sljit_s32` | — |
-| `dstw` | `c.sljit_sw` | — |
-| `offset` | `c.sljit_sw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `dst` | `sljit_s32` | — |
+| `dstw` | `sljit_sw` | — |
+| `offset` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler * compiler , sljit_s32 dst , sljit_sw dstw , sljit_sw offset )
@@ -2442,9 +2586,9 @@ sljit_get_local_base(compiler, SLJIT_R1, 0, 0x40 - 0x120); sljit_emit_op1(compil
 
 flag: - (может уничтожить flag)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_get_local_base`](../code.lm2#L1025):**
+**Форма вызова [`sljit_get_local_base`](../code.lm2#L1754):**
 
 ```lm2
 code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
@@ -2462,15 +2606,17 @@ code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_of
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `const_` | `c.lmx_base_sljit_struct_sljit_const_04ca580cf1` | — |
+| `const_` | `@struct_sljit_const` | — |
+
+**Тип результата LMX:** `@struct_sljit_const`.
 
 ```c
 static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_const * const_ )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_const *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_const *`.
 
-**Форма вызова [`sljit_get_next_const`](../code.lm2#L749):**
+**Форма вызова [`sljit_get_next_const`](../code.lm2#L2067):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_const(input_const_)
@@ -2490,15 +2636,17 @@ code\jit\sljit\sljit_get_next_const(input_const_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `@struct_sljit_jump`.
 
 ```c
 static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump * jump )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_jump *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Форма вызова [`sljit_get_next_jump`](../code.lm2#L790):**
+**Форма вызова [`sljit_get_next_jump`](../code.lm2#L2086):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_jump(input_jump)
@@ -2518,15 +2666,17 @@ code\jit\sljit\sljit_get_next_jump(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
+| `label` | `@struct_sljit_label` | — |
+
+**Тип результата LMX:** `@struct_sljit_label`.
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_label * label )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_label *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова [`sljit_get_next_label`](../code.lm2#L838):**
+**Форма вызова [`sljit_get_next_label`](../code.lm2#L2144):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_label(input_label)
@@ -2546,15 +2696,17 @@ code\jit\sljit\sljit_get_next_label(input_label)
 
 Без аргументов.
 
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_const_char`.
+
 ```c
 SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )
 ```
 
 Получите удобочитаемое имя платформы. Может быть полезно на таких платформах, как ARM, где function ARM и Thumb2 могут быть смешаны, и полезно знать type генератора кода.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
 
-**Форма вызова [`sljit_get_platform_name`](../code.lm2#L2011):**
+**Форма вызова [`sljit_get_platform_name`](../code.lm2#L1909):**
 
 ```lm2
 code\jit\sljit\sljit_get_platform_name()
@@ -2572,8 +2724,10 @@ code\jit\sljit\sljit_get_platform_name()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `type` | `c.sljit_s32` | — |
-| `reg` | `c.sljit_s32` | — |
+| `type` | `sljit_s32` | — |
+| `reg` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , sljit_s32 reg )
@@ -2592,9 +2746,9 @@ reg, это должен быть регистр SLJIT_FR(i) или SLJIT_FS(i).
 
 Примечание. Он возвращает -1 для неизвестных регистров, таких как виртуальные регистры на x86-32 или неподдерживаемые регистры SIMD.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_get_register_index`](../code.lm2#L877):**
+**Форма вызова [`sljit_get_register_index`](../code.lm2#L2225):**
 
 ```lm2
 code\jit\sljit\sljit_get_register_index(input_type input_reg)
@@ -2612,15 +2766,17 @@ code\jit\sljit\sljit_get_register_index(input_type input_reg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `feature_type` | `c.sljit_s32` | — |
+| `feature_type` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_type )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_has_cpu_feature`](../code.lm2#L864):**
+**Форма вызова [`sljit_has_cpu_feature`](../code.lm2#L2212):**
 
 ```lm2
 code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
@@ -2640,15 +2796,17 @@ code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `@struct_sljit_label`.
 
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jump * jump )
 ```
 
-**Native result:** `SLJIT_INLINE struct sljit_label *`.
+**Нативный результат:** `SLJIT_INLINE struct sljit_label *`.
 
-**Форма вызова [`sljit_jump_get_label`](../code.lm2#L799):**
+**Форма вызова [`sljit_jump_get_label`](../code.lm2#L2117):**
 
 ```lm2
 code\jit\sljit\sljit_jump_get_label(input_jump)
@@ -2668,15 +2826,17 @@ code\jit\sljit\sljit_jump_get_label(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `sljit_uw`.
 
 ```c
 static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
 ```
 
-**Native result:** `SLJIT_INLINE sljit_uw`.
+**Нативный результат:** `SLJIT_INLINE sljit_uw`.
 
-**Форма вызова [`sljit_jump_get_target`](../code.lm2#L816):**
+**Форма вызова [`sljit_jump_get_target`](../code.lm2#L2134):**
 
 ```lm2
 code\jit\sljit\sljit_jump_get_target(input_jump)
@@ -2696,7 +2856,9 @@ code\jit\sljit\sljit_jump_get_target(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * jump )
@@ -2704,9 +2866,9 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * ju
 
 function sljit_jump_has_label() и sljit_jump_has_target() возвращают ненулевое значение, если для перехода установлена метка или цель соответственно. Оба могут вернуться с нулевым значением. Две другие function возвращают значение, присвоенное переходу.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_jump_has_label`](../code.lm2#L771):**
+**Форма вызова [`sljit_jump_has_label`](../code.lm2#L2098):**
 
 ```lm2
 code\jit\sljit\sljit_jump_has_label(input_jump)
@@ -2724,15 +2886,17 @@ code\jit\sljit\sljit_jump_has_label(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * jump )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_jump_has_target`](../code.lm2#L776):**
+**Форма вызова [`sljit_jump_has_target`](../code.lm2#L2103):**
 
 ```lm2
 code\jit\sljit\sljit_jump_has_target(input_jump)
@@ -2752,15 +2916,17 @@ code\jit\sljit\sljit_jump_has_target(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
+| `jump` | `@struct_sljit_jump` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * jump )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_jump_is_mov_addr`](../code.lm2#L781):**
+**Форма вызова [`sljit_jump_is_mov_addr`](../code.lm2#L2108):**
 
 ```lm2
 code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
@@ -2780,17 +2946,19 @@ code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.sljit_uw` | — |
-| `size` | `c.sljit_uw` | — |
-| `executable_offset` | `c.sljit_sw` | — |
+| `addr` | `sljit_uw` | — |
+| `size` | `sljit_uw` | — |
+| `executable_offset` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
 ```
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_read_only_buffer_end_writing`](../code.lm2#L1948):**
+**Форма вызова [`sljit_read_only_buffer_end_writing`](../code.lm2#L1872):**
 
 ```lm2
 code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
@@ -2810,9 +2978,11 @@ code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_ex
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.sljit_uw` | — |
-| `size` | `c.sljit_uw` | — |
-| `executable_offset` | `c.sljit_sw` | — |
+| `addr` | `sljit_uw` | — |
+| `size` | `sljit_uw` | — |
+| `executable_offset` | `sljit_sw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
@@ -2820,9 +2990,9 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw 
 
 Одновременно доступен для записи только один buffer, поэтому sljit_read_only_buffer_end_writing() необходимо вызвать перед повторным вызовом sljit_read_only_buffer_start_writing().
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Форма вызова [`sljit_read_only_buffer_start_writing`](../code.lm2#L1935):**
+**Форма вызова [`sljit_read_only_buffer_start_writing`](../code.lm2#L1887):**
 
 ```lm2
 code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
@@ -2840,9 +3010,11 @@ code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `options` | `c.sljit_s32` | — |
-| `size` | `@c.sljit_uw` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `options` | `sljit_s32` | — |
+| `size` | `@sljit_uw` | — |
+
+**Тип результата LMX:** `@SLJIT_API_FUNC_ATTRIBUTE_sljit_uw`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_compiler * compiler , sljit_s32 options , sljit_uw * size )
@@ -2860,9 +3032,9 @@ SLJIT_FREE(returned_buffer, sljit_get_allocator_data(compiler))
 - memory, выделенная sljit_alloc_memory(), не сериализуется.
 - type возвращаемого buffer — sljit_uw*, чтобы подчеркнуть, что buffer выровнен по словам. Однако выходной argument 'size' содержит размер в byte, поэтому это значение всегда делится на sizeof(sljit_uw).
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
 
-**Форма вызова [`sljit_serialize_compiler`](../code.lm2#L1790):**
+**Форма вызова [`sljit_serialize_compiler`](../code.lm2#L941):**
 
 ```lm2
 code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
@@ -2880,7 +3052,9 @@ code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_compiler * compiler )
@@ -2888,9 +3062,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_com
 
 Устанавливает error code compiler SLJIT_ERR_ALLOC_FAILED, за исключением случаев, когда ошибка была обнаружена ранее. После установки error code compiler ведет себя так, как если бы ошибка выделения произошла во время вызова function SLJIT. Это может значительно упростить проверку ошибок, поскольку достаточно проверить состояние compiler после компиляции кода.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_compiler_memory_error`](../code.lm2#L658):**
+**Форма вызова [`sljit_set_compiler_memory_error`](../code.lm2#L1966):**
 
 ```lm2
 code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
@@ -2908,10 +3082,12 @@ code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.sljit_uw` | — |
-| `op` | `c.sljit_s32` | — |
-| `new_constant` | `c.sljit_sw` | — |
-| `executable_offset` | `c.sljit_sw` | — |
+| `addr` | `sljit_uw` | — |
+| `op` | `sljit_s32` | — |
+| `new_constant` | `sljit_sw` | — |
+| `executable_offset` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , sljit_sw new_constant , sljit_sw executable_offset )
@@ -2919,9 +3095,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , s
 
 Для кода операции должно быть установлено то же значение, которое было передано в sljit_emit_const.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_const`](../code.lm2#L1904):**
+**Форма вызова [`sljit_set_const`](../code.lm2#L1827):**
 
 ```lm2
 code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
@@ -2939,12 +3115,14 @@ code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_exec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `options` | `c.sljit_s32` | — |
-| `arg_types` | `c.sljit_s32` | — |
-| `scratches` | `c.sljit_s32` | — |
-| `saveds` | `c.sljit_s32` | — |
-| `local_size` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `options` | `sljit_s32` | — |
+| `arg_types` | `sljit_s32` | — |
+| `scratches` | `sljit_s32` | — |
+| `saveds` | `sljit_s32` | — |
+| `local_size` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
@@ -2956,9 +3134,9 @@ sljit_set_context и sljit_emit_enter имеют одинаковые argument, 
 
 Примечание. Каждый вызов sljit_emit_enter и sljit_set_context перезаписывает предыдущий context.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Форма вызова [`sljit_set_context`](../code.lm2#L1218):**
+**Форма вызова [`sljit_set_context`](../code.lm2#L1183):**
 
 ```lm2
 code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -2976,8 +3154,10 @@ code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `compiler` | `c.lmx_base_sljit_struct_sljit_compiler_781c7a28b8` | — |
-| `current_flags` | `c.sljit_s32` | — |
+| `compiler` | `@struct_sljit_compiler` | — |
+| `current_flags` | `sljit_s32` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * compiler , sljit_s32 current_flags )
@@ -2987,9 +3167,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * 
 
 current_flags должен быть допустимой комбинацией констант SLJIT_SET_* и SLJIT_CURRENT_FLAGS_*.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_current_flags`](../code.lm2#L903):**
+**Форма вызова [`sljit_set_current_flags`](../code.lm2#L867):**
 
 ```lm2
 code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
@@ -3008,9 +3188,11 @@ code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `func_ptr` | `@@` | — |
-| `context` | `c.lmx_base_sljit_struct_sljit_function_context_b731d47ab0` | — |
-| `addr` | `c.sljit_uw` | — |
-| `func` | `c.lmx_base_sljit_void_void_30956c1c07` | — |
+| `context` | `@struct_sljit_function_context` | — |
+| `addr` | `sljit_uw` | — |
+| `func` | `sljit_set_function_context_func_callback` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , struct sljit_function_context * context , sljit_uw addr , void ( * func ) ( void ) )
@@ -3020,9 +3202,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , s
 
 сдвиг > 0
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_function_context`](../code.lm2#L2000):**
+**Форма вызова [`sljit_set_function_context`](../code.lm2#L794):**
 
 ```lm2
 code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
@@ -3040,9 +3222,11 @@ code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_add
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.sljit_uw` | — |
-| `new_target` | `c.sljit_uw` | — |
-| `executable_offset` | `c.sljit_sw` | — |
+| `addr` | `sljit_uw` | — |
+| `new_target` | `sljit_uw` | — |
+| `executable_offset` | `sljit_sw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new_target , sljit_sw executable_offset )
@@ -3050,9 +3234,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new
 
 Для выполнения динамических модификаций кода требуются только адрес и исполняемое offset. См. function sljit_get_executable_offset.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_jump_addr`](../code.lm2#L1920):**
+**Форма вызова [`sljit_set_jump_addr`](../code.lm2#L1859):**
 
 ```lm2
 code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
@@ -3070,8 +3254,10 @@ code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
-| `label` | `c.lmx_base_sljit_struct_sljit_label_7a3d0ba353` | — |
+| `jump` | `@struct_sljit_jump` | — |
+| `label` | `@struct_sljit_label` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struct sljit_label * label )
@@ -3079,9 +3265,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struc
 
 Установите пункт назначения перехода на эту метку.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_label`](../code.lm2#L1844):**
+**Форма вызова [`sljit_set_label`](../code.lm2#L1767):**
 
 ```lm2
 code\jit\sljit\sljit_set_label(input_jump input_label)
@@ -3099,8 +3285,10 @@ code\jit\sljit\sljit_set_label(input_jump input_label)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jump` | `c.lmx_base_sljit_struct_sljit_jump_5c10bdbbcc` | — |
-| `target` | `c.sljit_uw` | — |
+| `jump` | `@struct_sljit_jump` | — |
+| `target` | `sljit_uw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_void`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , sljit_uw target )
@@ -3108,9 +3296,9 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , slji
 
 Установите адрес назначения перехода на эту метку.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Форма вызова [`sljit_set_target`](../code.lm2#L1857):**
+**Форма вызова [`sljit_set_target`](../code.lm2#L1780):**
 
 ```lm2
 code\jit\sljit\sljit_set_target(input_jump input_target)
@@ -3128,9 +3316,11 @@ code\jit\sljit\sljit_set_target(input_jump input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stack` | `c.lmx_base_sljit_struct_sljit_stack_3d5ac2aa22` | — |
-| `new_start` | `@c.sljit_u8` | — |
-| `extra_allocation` | `c.sljit_uw` | — |
+| `stack` | `@struct_sljit_stack` | — |
+| `new_start` | `@sljit_u8` | — |
+| `extra_allocation` | `sljit_uw` | — |
+
+**Тип результата LMX:** `SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC`.
 
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit_stack * stack , sljit_u8 * new_start , sljit_uw extra_allocation )
@@ -3150,9 +3340,9 @@ start_location: max(alignDown(alignUp(new_start) - extra_allocation), min_start)
 
 Примечание: min_start <= start_location <= new_start)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
+**Нативный результат:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
 
-**Форма вызова [`sljit_stack_resize`](../code.lm2#L1887):**
+**Форма вызова [`sljit_stack_resize`](../code.lm2#L1810):**
 
 ```lm2
 code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)

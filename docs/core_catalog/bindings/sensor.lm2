@@ -3,9 +3,39 @@ include: "lmx_native/platform_extra_sdl3.h"
 
 sensor:
     fusion:
-        c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583:
+        FusionAhrsFlags:
+            []char: lmxType "FusionAhrsFlags"
+            []char: cType "FusionAhrsFlags"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrsInternalStates:
+            []char: lmxType "FusionAhrsInternalStates"
+            []char: cType "FusionAhrsInternalStates"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrs_ptr_const:
+            []char: lmxType "FusionAhrs_ptr_const"
+            []char: cType "FusionAhrs * const"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionAhrs_ptr_const_arguments:
             ahrs_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
+                FusionAhrs_ptr_const: ahrs
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 # Initialises the AHRS structure.
@@ -26,9 +56,19 @@ sensor:
                 FusionAhrsSkipStartup:
                     c.FusionAhrsSkipStartup(ahrs)
         ---
-        c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d:
+        FusionBias_ptr_const:
+            []char: lmxType "FusionBias_ptr_const"
+            []char: cType "FusionBias * const"
+            []char: cRole "any"
+            []char: header "FusionBias.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionBias_ptr_const_arguments:
             bias_to_void:
-                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
+                FusionBias_ptr_const: bias
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 # Initialises the bias structure.
@@ -36,10 +76,70 @@ sensor:
                 FusionBiasInitialise:
                     c.FusionBiasInitialise(bias)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089:
-            ahrs_to_c_FusionAhrsFlags:
-                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
-                return: c.FusionAhrsFlags
+        FusionEuler:
+            []char: lmxType "FusionEuler"
+            []char: cType "FusionEuler"
+            []char: cRole "any"
+            []char: header "FusionMath.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionMatrix:
+            []char: lmxType "FusionMatrix"
+            []char: cType "FusionMatrix"
+            []char: cRole "any"
+            []char: header "FusionMath.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionQuaternion:
+            []char: lmxType "FusionQuaternion"
+            []char: cType "FusionQuaternion"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h|FusionMath.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        FusionVector:
+            []char: lmxType "FusionVector"
+            []char: cType "FusionVector"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h|FusionBias.h|FusionMath.h|FusionModel.h|FusionRemap.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionAhrsSettings_ptr_const:
+            []char: lmxType "const_FusionAhrsSettings_ptr_const"
+            []char: cType "const FusionAhrsSettings * const"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionAhrs_ptr_const:
+            []char: lmxType "const_FusionAhrs_ptr_const"
+            []char: cType "const FusionAhrs * const"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionAhrs_ptr_const_arguments:
+            ahrs_to_FusionAhrsFlags:
+                const_FusionAhrs_ptr_const: ahrs
+                return: FusionAhrsFlags
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
                 # Returns the flags.
@@ -48,9 +148,9 @@ sensor:
                 FusionAhrsGetFlags:
                     return: c.FusionAhrsGetFlags(ahrs)
             ---
-            ahrs_to_c_FusionAhrsInternalStates:
-                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
-                return: c.FusionAhrsInternalStates
+            ahrs_to_FusionAhrsInternalStates:
+                const_FusionAhrs_ptr_const: ahrs
+                return: FusionAhrsInternalStates
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
                 # Returns the internal states.
@@ -59,9 +159,9 @@ sensor:
                 FusionAhrsGetInternalStates:
                     return: c.FusionAhrsGetInternalStates(ahrs)
             ---
-            ahrs_to_c_FusionQuaternion:
-                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
-                return: c.FusionQuaternion
+            ahrs_to_FusionQuaternion:
+                const_FusionAhrs_ptr_const: ahrs
+                return: FusionQuaternion
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
                 # Returns the quaternion.
@@ -70,9 +170,9 @@ sensor:
                 FusionAhrsGetQuaternion:
                     return: c.FusionAhrsGetQuaternion(ahrs)
             ---
-            ahrs_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089: ahrs
-                return: c.FusionVector
+            ahrs_to_FusionVector:
+                const_FusionAhrs_ptr_const: ahrs
+                return: FusionVector
                 # Arguments:
                 #   ahrs (const FusionAhrs * const): AHRS structure.
                 # Returns the earth acceleration.
@@ -95,10 +195,30 @@ sensor:
                 FusionAhrsGetLinearAcceleration:
                     return: c.FusionAhrsGetLinearAcceleration(ahrs)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931:
-            bias_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931: bias
-                return: c.FusionVector
+        const_FusionBiasSettings_ptr_const:
+            []char: lmxType "const_FusionBiasSettings_ptr_const"
+            []char: cType "const FusionBiasSettings * const"
+            []char: cRole "any"
+            []char: header "FusionBias.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionBias_ptr_const:
+            []char: lmxType "const_FusionBias_ptr_const"
+            []char: cType "const FusionBias * const"
+            []char: cRole "any"
+            []char: header "FusionBias.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionBias_ptr_const_arguments:
+            bias_to_FusionVector:
+                const_FusionBias_ptr_const: bias
+                return: FusionVector
                 # Arguments:
                 #   bias (const FusionBias * const): Bias structure.
                 # Returns the gyroscope offset.
@@ -107,10 +227,20 @@ sensor:
                 FusionBiasGetOffset:
                     return: c.FusionBiasGetOffset(bias)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a:
-            convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128:
-                c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a: convention
-                return: c.lmx_control_extra_fusion_readonly_char_4e86193128
+        const_FusionConvention:
+            []char: lmxType "const_FusionConvention"
+            []char: cType "const FusionConvention"
+            []char: cRole "any"
+            []char: header "FusionCompass.h|FusionConvention.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionConvention.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionConvention_arguments:
+            convention_to_const_char_ptr:
+                const_FusionConvention: convention
+                return: const_char_ptr
                 # Arguments:
                 #   convention (const FusionConvention): Earth axes convention.
                 # Returns a string representation of the earth axes convention.
@@ -119,11 +249,31 @@ sensor:
                 FusionConventionToString:
                     return: c.FusionConventionToString(convention)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882:
-            ab_to_c_FusionQuaternion:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: a
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: b
-                return: c.FusionQuaternion
+        const_FusionMatrix:
+            []char: lmxType "const_FusionMatrix"
+            []char: cType "const FusionMatrix"
+            []char: cRole "any"
+            []char: header "FusionMath.h|FusionModel.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionQuaternion:
+            []char: lmxType "const_FusionQuaternion"
+            []char: cType "const FusionQuaternion"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h|FusionMath.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionQuaternion_arguments:
+            ab_to_FusionQuaternion:
+                const_FusionQuaternion: a
+                const_FusionQuaternion: b
+                return: FusionQuaternion
                 # Arguments:
                 #   a (const FusionQuaternion): Quaternion a.
                 #   b (const FusionQuaternion): Quaternion b.
@@ -149,9 +299,9 @@ sensor:
                 FusionQuaternionProduct:
                     return: c.FusionQuaternionProduct(a b)
             ---
-            q_to_c_FusionEuler:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
-                return: c.FusionEuler
+            q_to_FusionEuler:
+                const_FusionQuaternion: q
+                return: FusionEuler
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
                 # Converts a quaternion to Euler angles.
@@ -160,9 +310,9 @@ sensor:
                 FusionQuaternionToEuler:
                     return: c.FusionQuaternionToEuler(q)
             ---
-            q_to_c_FusionMatrix:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
-                return: c.FusionMatrix
+            q_to_FusionMatrix:
+                const_FusionQuaternion: q
+                return: FusionMatrix
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
                 # Converts a quaternion to a rotation matrix.
@@ -171,9 +321,9 @@ sensor:
                 FusionQuaternionToMatrix:
                     return: c.FusionQuaternionToMatrix(q)
             ---
-            q_to_c_FusionQuaternion:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
-                return: c.FusionQuaternion
+            q_to_FusionQuaternion:
+                const_FusionQuaternion: q
+                return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
                 # Returns the normalised quaternion.
@@ -183,7 +333,7 @@ sensor:
                     return: c.FusionQuaternionNormalise(q)
             ---
             q_to_float:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
+                const_FusionQuaternion: q
                 return: float
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
@@ -207,10 +357,20 @@ sensor:
                 FusionQuaternionSum:
                     return: c.FusionQuaternionSum(q)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98:
-            alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128:
-                c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98: alignment
-                return: c.lmx_control_extra_fusion_readonly_char_4e86193128
+        const_FusionRemapAlignment:
+            []char: lmxType "const_FusionRemapAlignment"
+            []char: cType "const FusionRemapAlignment"
+            []char: cRole "any"
+            []char: header "FusionRemap.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionRemapAlignment_arguments:
+            alignment_to_const_char_ptr:
+                const_FusionRemapAlignment: alignment
+                return: const_char_ptr
                 # Arguments:
                 #   alignment (const FusionRemapAlignment): Alignment.
                 # Returns a string representation of the alignment.
@@ -219,11 +379,21 @@ sensor:
                 FusionRemapAlignmentToString:
                     return: c.FusionRemapAlignmentToString(alignment)
         ---
-        c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5:
-            ab_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
-                return: c.FusionVector
+        const_FusionVector:
+            []char: lmxType "const_FusionVector"
+            []char: cType "const FusionVector"
+            []char: cRole "any"
+            []char: header "FusionAhrs.h|FusionBias.h|FusionCompass.h|FusionMath.h|FusionModel.h|FusionRemap.h"
+            []char: binding "native_alias"
+            []char: component "control_extra:fusion"
+            []char: target "LMX::fusion"
+            []char: source "third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionAhrs.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionBias.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionCompass.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionMath.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionModel.h|third_party/lmx_c99_compact/vendor/fusion/Fusion/FusionRemap.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        const_FusionVector_arguments:
+            ab_to_FusionVector:
+                const_FusionVector: a
+                const_FusionVector: b
+                return: FusionVector
                 # Arguments:
                 #   a (const FusionVector): Vector a.
                 #   b (const FusionVector): Vector b.
@@ -257,22 +427,9 @@ sensor:
                 FusionVectorSubtract:
                     return: c.FusionVectorSubtract(a b)
             ---
-            ab_to_c_bool:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
-                return: c.bool
-                # Arguments:
-                #   a (const FusionVector): Vector a.
-                #   b (const FusionVector): Vector b.
-                # Returns true if the vectors are equal.
-                # Result: True if the vectors are equal.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_44f740c921eef6bc
-                FusionVectorEqual:
-                    return: c.FusionVectorEqual(a b)
-            ---
             ab_to_float:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: a
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: b
+                const_FusionVector: a
+                const_FusionVector: b
                 return: float
                 # Arguments:
                 #   a (const FusionVector): Vector a.
@@ -283,9 +440,22 @@ sensor:
                 FusionVectorDot:
                     return: c.FusionVectorDot(a b)
             ---
-            v_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
-                return: c.FusionVector
+            ab_to_native_bool:
+                const_FusionVector: a
+                const_FusionVector: b
+                return: native_bool
+                # Arguments:
+                #   a (const FusionVector): Vector a.
+                #   b (const FusionVector): Vector b.
+                # Returns true if the vectors are equal.
+                # Result: True if the vectors are equal.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_44f740c921eef6bc
+                FusionVectorEqual:
+                    return: c.FusionVectorEqual(a b)
+            ---
+            v_to_FusionVector:
+                const_FusionVector: v
+                return: FusionVector
                 # Arguments:
                 #   v (const FusionVector): Vector.
                 # Returns the normalised vector.
@@ -294,19 +464,8 @@ sensor:
                 FusionVectorNormalise:
                     return: c.FusionVectorNormalise(v)
             ---
-            v_to_c_bool:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
-                return: c.bool
-                # Arguments:
-                #   v (const FusionVector): Vector.
-                # Returns true if the vector is zero.
-                # Result: True if the vector is zero.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_dae2363464d74ddf
-                FusionVectorIsZero:
-                    return: c.FusionVectorIsZero(v)
-            ---
             v_to_float:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
+                const_FusionVector: v
                 return: float
                 # Arguments:
                 #   v (const FusionVector): Vector.
@@ -329,10 +488,21 @@ sensor:
                 # Usage and sources: help/control_extra_fusion.md#method-capi_c46b4c0d52f40eed
                 FusionVectorSum:
                     return: c.FusionVectorSum(v)
+            ---
+            v_to_native_bool:
+                const_FusionVector: v
+                return: native_bool
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                # Returns true if the vector is zero.
+                # Result: True if the vector is zero.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_dae2363464d74ddf
+                FusionVectorIsZero:
+                    return: c.FusionVectorIsZero(v)
         ---
-        c_lmx_control_extra_fusion_readonly_float_b970c677c6:
+        const_float:
             degrees_to_float:
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: degrees
+                const_float: degrees
                 return: float
                 # Arguments:
                 #   degrees (const float): Degrees.
@@ -343,7 +513,7 @@ sensor:
                     return: c.FusionDegreesToRadians(degrees)
             ---
             radians_to_float:
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: radians
+                const_float: radians
                 return: float
                 # Arguments:
                 #   radians (const float): Radians.
@@ -354,7 +524,7 @@ sensor:
                     return: c.FusionRadiansToDegrees(radians)
             ---
             value_to_float:
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: value
+                const_float: value
                 return: float
                 # Arguments:
                 #   value (const float): Value.
@@ -365,7 +535,7 @@ sensor:
                     return: c.FusionArcSin(value)
             ---
             x_to_float:
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: x
+                const_float: x
                 return: float
                 # Arguments:
                 #   x (const float): Operand.
@@ -376,10 +546,10 @@ sensor:
                 FusionFastInverseSqrt:
                     return: c.FusionFastInverseSqrt(x)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd:
+        mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const:
             ahrs_settings_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_FusionAhrsSettings_const_71a079b46e: settings
+                FusionAhrs_ptr_const: ahrs
+                const_FusionAhrsSettings_ptr_const: settings
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   settings (const FusionAhrsSettings * const): Settings.
@@ -388,12 +558,38 @@ sensor:
                 FusionAhrsSetSettings:
                     c.FusionAhrsSetSettings(ahrs settings)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2:
+        mixed_FusionAhrs_ptr_const_const_FusionQuaternion:
+            ahrs_quaternion_to_void:
+                FusionAhrs_ptr_const: ahrs
+                const_FusionQuaternion: quaternion
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   quaternion (const FusionQuaternion): Quaternion.
+                # Sets the quaternion.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_9fa27daae68e38bf
+                FusionAhrsSetQuaternion:
+                    c.FusionAhrsSetQuaternion(ahrs quaternion)
+        ---
+        mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector:
+            ahrs_gyroscope_accelerometer_to_void:
+                FusionAhrs_ptr_const: ahrs
+                const_FusionVector: gyroscope
+                const_FusionVector: accelerometer
+                # Arguments:
+                #   ahrs (FusionAhrs * const): AHRS structure.
+                #   gyroscope (const FusionVector): Gyroscope in degrees per second.
+                #   accelerometer (const FusionVector): Accelerometer in g.
+                # Updates the AHRS algorithm using the gyroscope and accelerometer.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_54055d5cdb39db85
+                FusionAhrsUpdateNoMagnetometer:
+                    c.FusionAhrsUpdateNoMagnetometer(ahrs gyroscope accelerometer)
+        ---
+        mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector:
             ahrs_gyroscope_accelerometer_magnetometer_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: magnetometer
+                FusionAhrs_ptr_const: ahrs
+                const_FusionVector: gyroscope
+                const_FusionVector: accelerometer
+                const_FusionVector: magnetometer
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   gyroscope (const FusionVector): Gyroscope in degrees per second.
@@ -404,12 +600,12 @@ sensor:
                 FusionAhrsUpdate:
                     c.FusionAhrsUpdate(ahrs gyroscope accelerometer magnetometer)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831:
+        mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float:
             ahrs_gyroscope_accelerometer_heading_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: heading
+                FusionAhrs_ptr_const: ahrs
+                const_FusionVector: gyroscope
+                const_FusionVector: accelerometer
+                const_float: heading
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   gyroscope (const FusionVector): Gyroscope in degrees per second.
@@ -420,24 +616,10 @@ sensor:
                 FusionAhrsUpdateExternalHeading:
                     c.FusionAhrsUpdateExternalHeading(ahrs gyroscope accelerometer heading)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9:
-            ahrs_gyroscope_accelerometer_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: gyroscope
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
-                # Arguments:
-                #   ahrs (FusionAhrs * const): AHRS structure.
-                #   gyroscope (const FusionVector): Gyroscope in degrees per second.
-                #   accelerometer (const FusionVector): Accelerometer in g.
-                # Updates the AHRS algorithm using the gyroscope and accelerometer.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_54055d5cdb39db85
-                FusionAhrsUpdateNoMagnetometer:
-                    c.FusionAhrsUpdateNoMagnetometer(ahrs gyroscope accelerometer)
-        ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919:
+        mixed_FusionAhrs_ptr_const_const_float:
             ahrs_heading_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: heading
+                FusionAhrs_ptr_const: ahrs
+                const_float: heading
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   heading (const float): Heading in degrees.
@@ -447,8 +629,8 @@ sensor:
                     c.FusionAhrsSetHeading(ahrs heading)
             ---
             ahrs_samplePeriod_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: samplePeriod
+                FusionAhrs_ptr_const: ahrs
+                const_float: samplePeriod
                 # Arguments:
                 #   ahrs (FusionAhrs * const): AHRS structure.
                 #   samplePeriod (const float): Sample period in seconds.
@@ -458,23 +640,11 @@ sensor:
                 FusionAhrsSetSamplePeriod:
                     c.FusionAhrsSetSamplePeriod(ahrs samplePeriod)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f:
-            ahrs_quaternion_to_void:
-                c.lmx_control_extra_fusion_FusionAhrs_const_54b6221583: ahrs
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: quaternion
-                # Arguments:
-                #   ahrs (FusionAhrs * const): AHRS structure.
-                #   quaternion (const FusionQuaternion): Quaternion.
-                # Sets the quaternion.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_9fa27daae68e38bf
-                FusionAhrsSetQuaternion:
-                    c.FusionAhrsSetQuaternion(ahrs quaternion)
-        ---
-        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector:
-            bias_gyroscope_to_c_FusionVector:
-                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
-                c.FusionVector: gyroscope
-                return: c.FusionVector
+        mixed_FusionBias_ptr_const_FusionVector:
+            bias_gyroscope_to_FusionVector:
+                FusionBias_ptr_const: bias
+                FusionVector: gyroscope
+                return: FusionVector
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 #   gyroscope (FusionVector): Gyroscope in degrees per second.
@@ -485,22 +655,10 @@ sensor:
                 FusionBiasUpdate:
                     return: c.FusionBiasUpdate(bias gyroscope)
         ---
-        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482:
-            bias_offset_to_void:
-                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: offset
-                # Arguments:
-                #   bias (FusionBias * const): Bias structure.
-                #   offset (const FusionVector): Gyroscope offset in degrees per second.
-                # Sets the gyroscope offset.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_9162f777b693ce80
-                FusionBiasSetOffset:
-                    c.FusionBiasSetOffset(bias offset)
-        ---
-        mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1:
+        mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const:
             bias_settings_to_void:
-                c.lmx_control_extra_fusion_FusionBias_const_e1b145b95d: bias
-                c.lmx_control_extra_fusion_readonly_FusionBiasSettings_const_959e74f37f: settings
+                FusionBias_ptr_const: bias
+                const_FusionBiasSettings_ptr_const: settings
                 # Arguments:
                 #   bias (FusionBias * const): Bias structure.
                 #   settings (const FusionBiasSettings * const): Settings.
@@ -509,11 +667,23 @@ sensor:
                 FusionBiasSetSettings:
                     c.FusionBiasSetSettings(bias settings)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8:
-            mv_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: m
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
-                return: c.FusionVector
+        mixed_FusionBias_ptr_const_const_FusionVector:
+            bias_offset_to_void:
+                FusionBias_ptr_const: bias
+                const_FusionVector: offset
+                # Arguments:
+                #   bias (FusionBias * const): Bias structure.
+                #   offset (const FusionVector): Gyroscope offset in degrees per second.
+                # Sets the gyroscope offset.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_9162f777b693ce80
+                FusionBiasSetOffset:
+                    c.FusionBiasSetOffset(bias offset)
+        ---
+        mixed_const_FusionMatrix_const_FusionVector:
+            mv_to_FusionVector:
+                const_FusionMatrix: m
+                const_FusionVector: v
+                return: FusionVector
                 # Arguments:
                 #   m (const FusionMatrix): Matrix.
                 #   v (const FusionVector): Vector.
@@ -523,11 +693,11 @@ sensor:
                 FusionMatrixMultiply:
                     return: c.FusionMatrixMultiply(m v)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1:
-            ms_to_c_FusionMatrix:
-                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: m
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
-                return: c.FusionMatrix
+        mixed_const_FusionMatrix_const_float:
+            ms_to_FusionMatrix:
+                const_FusionMatrix: m
+                const_float: s
+                return: FusionMatrix
                 # Arguments:
                 #   m (const FusionMatrix): Matrix.
                 #   s (const float): Scalar.
@@ -537,11 +707,11 @@ sensor:
                 FusionMatrixScale:
                     return: c.FusionMatrixScale(m s)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057:
-            qv_to_c_FusionQuaternion:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
-                return: c.FusionQuaternion
+        mixed_const_FusionQuaternion_const_FusionVector:
+            qv_to_FusionQuaternion:
+                const_FusionQuaternion: q
+                const_FusionVector: v
+                return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
                 #   v (const FusionVector): Vector.
@@ -551,11 +721,11 @@ sensor:
                 FusionQuaternionVectorProduct:
                     return: c.FusionQuaternionVectorProduct(q v)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6:
-            qs_to_c_FusionQuaternion:
-                c.lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882: q
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
-                return: c.FusionQuaternion
+        mixed_const_FusionQuaternion_const_float:
+            qs_to_FusionQuaternion:
+                const_FusionQuaternion: q
+                const_float: s
+                return: FusionQuaternion
                 # Arguments:
                 #   q (const FusionQuaternion): Quaternion.
                 #   s (const float): Scalar.
@@ -565,12 +735,12 @@ sensor:
                 FusionQuaternionScale:
                     return: c.FusionQuaternionScale(q s)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc:
-            uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: uncalibrated
-                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: softIronMatrix
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: hardIronOffset
-                return: c.FusionVector
+        mixed_const_FusionVector_const_FusionMatrix_const_FusionVector:
+            uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector:
+                const_FusionVector: uncalibrated
+                const_FusionMatrix: softIronMatrix
+                const_FusionVector: hardIronOffset
+                return: FusionVector
                 # Arguments:
                 #   uncalibrated (const FusionVector): Uncalibrated magnetometer.
                 #   softIronMatrix (const FusionMatrix): Soft-iron matrix.
@@ -581,13 +751,13 @@ sensor:
                 FusionModelMagnetic:
                     return: c.FusionModelMagnetic(uncalibrated softIronMatrix hardIronOffset)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d:
-            uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: uncalibrated
-                c.lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a: misalignment
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: sensitivity
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: offset
-                return: c.FusionVector
+        mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector:
+            uncalibrated_misalignment_sensitivity_offset_to_FusionVector:
+                const_FusionVector: uncalibrated
+                const_FusionMatrix: misalignment
+                const_FusionVector: sensitivity
+                const_FusionVector: offset
+                return: FusionVector
                 # Arguments:
                 #   uncalibrated (const FusionVector): Uncalibrated gyroscope or accelerometer.
                 #   misalignment (const FusionMatrix): Misalignment matrix.
@@ -599,11 +769,11 @@ sensor:
                 FusionModelInertial:
                     return: c.FusionModelInertial(uncalibrated misalignment sensitivity offset)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110:
-            sensor_alignment_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: sensor
-                c.lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98: alignment
-                return: c.FusionVector
+        mixed_const_FusionVector_const_FusionRemapAlignment:
+            sensor_alignment_to_FusionVector:
+                const_FusionVector: sensor
+                const_FusionRemapAlignment: alignment
+                return: FusionVector
                 # Arguments:
                 #   sensor (const FusionVector): Sensor.
                 #   alignment (const FusionRemapAlignment): Alignment.
@@ -613,25 +783,11 @@ sensor:
                 FusionRemap:
                     return: c.FusionRemap(sensor alignment)
         ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05:
-            vs_to_c_FusionVector:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: v
-                c.lmx_control_extra_fusion_readonly_float_b970c677c6: s
-                return: c.FusionVector
-                # Arguments:
-                #   v (const FusionVector): Vector.
-                #   s (const float): Scalar.
-                # Returns a scaled vector.
-                # Result: Scaled vector.
-                # Usage and sources: help/control_extra_fusion.md#method-capi_be8af8241c0f719e
-                FusionVectorScale:
-                    return: c.FusionVectorScale(v s)
-        ---
-        mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355:
+        mixed_const_FusionVector_const_FusionVector_const_FusionConvention:
             accelerometer_magnetometer_convention_to_float:
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: accelerometer
-                c.lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5: magnetometer
-                c.lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a: convention
+                const_FusionVector: accelerometer
+                const_FusionVector: magnetometer
+                const_FusionConvention: convention
                 return: float
                 # Arguments:
                 #   accelerometer (const FusionVector): Accelerometer in any calibrated units.
@@ -643,110 +799,154 @@ sensor:
                 FusionCompass:
                     return: c.FusionCompass(accelerometer magnetometer convention)
         ---
-        fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void
-        fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void :: sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void
-        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion
-        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates
-        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags
-        fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector
-        fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector
-        fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128
-        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion
-        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion
-        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler
-        fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix
-        fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29 :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool
-        fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float
-        fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float :: sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector
-        fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33 :: sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetEarthAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetEarthAcceleration
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f: FusionAhrsGetFlags sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags\FusionAhrsGetFlags
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetGravity sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetGravity
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d: FusionAhrsGetInternalStates sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates\FusionAhrsGetInternalStates
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetLinearAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetLinearAcceleration
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d: FusionAhrsGetQuaternion sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion\FusionAhrsGetQuaternion
-        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsInitialise
-        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsRestart sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsRestart
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a: FusionAhrsSetHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void\FusionAhrsSetHeading
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594: FusionAhrsSetQuaternion sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c: FusionAhrsSetSamplePeriod sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788: FusionAhrsSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void\FusionAhrsSetSettings
-        @fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsSkipStartup
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26: FusionAhrsUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
-        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float: FusionArcSin sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float\FusionArcSin
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234: FusionBiasGetOffset sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector\FusionBiasGetOffset
-        @fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void: FusionBiasInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void\FusionBiasInitialise
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d: FusionBiasSetOffset sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void\FusionBiasSetOffset
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65: FusionBiasSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void\FusionBiasSetSettings
-        @fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f: FusionBiasUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector\FusionBiasUpdate
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33: FusionCompass sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float\FusionCompass
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a: FusionConventionToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionConventionToString
-        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float: FusionDegreesToRadians sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float\FusionDegreesToRadians
-        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float: FusionFastInverseSqrt sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float\FusionFastInverseSqrt
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8: FusionMatrixMultiply sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector\FusionMatrixMultiply
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf: FusionMatrixScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix\FusionMatrixScale
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6: FusionModelInertial sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector\FusionModelInertial
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a: FusionModelMagnetic sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector\FusionModelMagnetic
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionAdd
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionHadamard
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNorm
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNormSquared
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c: FusionQuaternionNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion\FusionQuaternionNormalise
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionProduct sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionProduct
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067: FusionQuaternionScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion\FusionQuaternionScale
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionSum
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302: FusionQuaternionToEuler sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler\FusionQuaternionToEuler
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5: FusionQuaternionToMatrix sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix\FusionQuaternionToMatrix
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e: FusionQuaternionVectorProduct sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion\FusionQuaternionVectorProduct
-        @fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float: FusionRadiansToDegrees sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float\FusionRadiansToDegrees
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4: FusionRemap sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector\FusionRemap
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29: FusionRemapAlignmentToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionRemapAlignmentToString
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorAdd
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorCross sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorCross
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float: FusionVectorDot sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float\FusionVectorDot
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool: FusionVectorEqual sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool\FusionVectorEqual
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorHadamard
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool: FusionVectorIsZero sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool\FusionVectorIsZero
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNorm
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNormSquared
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector: FusionVectorNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector\FusionVectorNormalise
-        @fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34: FusionVectorScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector\FusionVectorScale
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorSubtract sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorSubtract
-        @fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorSum
+        mixed_const_FusionVector_const_float:
+            vs_to_FusionVector:
+                const_FusionVector: v
+                const_float: s
+                return: FusionVector
+                # Arguments:
+                #   v (const FusionVector): Vector.
+                #   s (const float): Scalar.
+                # Returns a scaled vector.
+                # Result: Scaled vector.
+                # Usage and sources: help/control_extra_fusion.md#method-capi_be8af8241c0f719e
+                FusionVectorScale:
+                    return: c.FusionVectorScale(v s)
+        ---
+        fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void :: sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void
+        fusion_FusionBias_ptr_const_arguments_bias_to_void :: sensor\fusion\FusionBias_ptr_const_arguments\bias_to_void
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags :: sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates :: sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion :: sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion
+        fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector :: sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector
+        fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector :: sensor\fusion\const_FusionBias_ptr_const_arguments\bias_to_FusionVector
+        fusion_const_FusionConvention_arguments_convention_to_const_char_ptr :: sensor\fusion\const_FusionConvention_arguments\convention_to_const_char_ptr
+        fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion :: sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion
+        fusion_const_FusionQuaternion_arguments_q_to_FusionEuler :: sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionEuler
+        fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix :: sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionMatrix
+        fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion :: sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionQuaternion
+        fusion_const_FusionQuaternion_arguments_q_to_float :: sensor\fusion\const_FusionQuaternion_arguments\q_to_float
+        fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr :: sensor\fusion\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr
+        fusion_const_FusionVector_arguments_ab_to_FusionVector :: sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector
+        fusion_const_FusionVector_arguments_ab_to_float :: sensor\fusion\const_FusionVector_arguments\ab_to_float
+        fusion_const_FusionVector_arguments_ab_to_native_bool :: sensor\fusion\const_FusionVector_arguments\ab_to_native_bool
+        fusion_const_FusionVector_arguments_v_to_FusionVector :: sensor\fusion\const_FusionVector_arguments\v_to_FusionVector
+        fusion_const_FusionVector_arguments_v_to_float :: sensor\fusion\const_FusionVector_arguments\v_to_float
+        fusion_const_FusionVector_arguments_v_to_native_bool :: sensor\fusion\const_FusionVector_arguments\v_to_native_bool
+        fusion_const_float_degrees_to_float :: sensor\fusion\const_float\degrees_to_float
+        fusion_const_float_radians_to_float :: sensor\fusion\const_float\radians_to_float
+        fusion_const_float_value_to_float :: sensor\fusion\const_float\value_to_float
+        fusion_const_float_x_to_float :: sensor\fusion\const_float\x_to_float
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5 :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9 :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745 :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3 :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void
+        fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void :: sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void
+        fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector :: sensor\fusion\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector
+        fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae :: sensor\fusion\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void
+        fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void :: sensor\fusion\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void
+        fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector :: sensor\fusion\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector
+        fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix :: sensor\fusion\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix
+        fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion :: sensor\fusion\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion
+        fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion :: sensor\fusion\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion
+        fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef :: sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172 :: sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391 :: sensor\fusion\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector
+        fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4 :: sensor\fusion\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float
+        fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector :: sensor\fusion\mixed_const_FusionVector_const_float\vs_to_FusionVector
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetEarthAcceleration sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetEarthAcceleration
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags: FusionAhrsGetFlags sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags\FusionAhrsGetFlags
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetGravity sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetGravity
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates: FusionAhrsGetInternalStates sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates\FusionAhrsGetInternalStates
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetLinearAcceleration sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetLinearAcceleration
+        @fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion: FusionAhrsGetQuaternion sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion\FusionAhrsGetQuaternion
+        @fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsInitialise sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsInitialise
+        @fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsRestart sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsRestart
+        @fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void: FusionAhrsSetHeading sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void\FusionAhrsSetHeading
+        @fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void: FusionAhrsSetQuaternion sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
+        @fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void: FusionAhrsSetSamplePeriod sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
+        @fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5: FusionAhrsSetSettings sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void\FusionAhrsSetSettings
+        @fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsSkipStartup
+        @fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745: FusionAhrsUpdate sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
+        @fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
+        @fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
+        @fusion_const_float_value_to_float: FusionArcSin sensor\fusion\const_float\value_to_float\FusionArcSin
+        @fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector: FusionBiasGetOffset sensor\fusion\const_FusionBias_ptr_const_arguments\bias_to_FusionVector\FusionBiasGetOffset
+        @fusion_FusionBias_ptr_const_arguments_bias_to_void: FusionBiasInitialise sensor\fusion\FusionBias_ptr_const_arguments\bias_to_void\FusionBiasInitialise
+        @fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void: FusionBiasSetOffset sensor\fusion\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void\FusionBiasSetOffset
+        @fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae: FusionBiasSetSettings sensor\fusion\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void\FusionBiasSetSettings
+        @fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector: FusionBiasUpdate sensor\fusion\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector\FusionBiasUpdate
+        @fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4: FusionCompass sensor\fusion\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float\FusionCompass
+        @fusion_const_FusionConvention_arguments_convention_to_const_char_ptr: FusionConventionToString sensor\fusion\const_FusionConvention_arguments\convention_to_const_char_ptr\FusionConventionToString
+        @fusion_const_float_degrees_to_float: FusionDegreesToRadians sensor\fusion\const_float\degrees_to_float\FusionDegreesToRadians
+        @fusion_const_float_x_to_float: FusionFastInverseSqrt sensor\fusion\const_float\x_to_float\FusionFastInverseSqrt
+        @fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector: FusionMatrixMultiply sensor\fusion\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector\FusionMatrixMultiply
+        @fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix: FusionMatrixScale sensor\fusion\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix\FusionMatrixScale
+        @fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172: FusionModelInertial sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector\FusionModelInertial
+        @fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef: FusionModelMagnetic sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector\FusionModelMagnetic
+        @fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionAdd sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionAdd
+        @fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionHadamard sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionHadamard
+        @fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionNorm sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNorm
+        @fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionNormSquared sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNormSquared
+        @fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion: FusionQuaternionNormalise sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionQuaternion\FusionQuaternionNormalise
+        @fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionProduct sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionProduct
+        @fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion: FusionQuaternionScale sensor\fusion\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion\FusionQuaternionScale
+        @fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionSum sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionSum
+        @fusion_const_FusionQuaternion_arguments_q_to_FusionEuler: FusionQuaternionToEuler sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionEuler\FusionQuaternionToEuler
+        @fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix: FusionQuaternionToMatrix sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionMatrix\FusionQuaternionToMatrix
+        @fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion: FusionQuaternionVectorProduct sensor\fusion\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion\FusionQuaternionVectorProduct
+        @fusion_const_float_radians_to_float: FusionRadiansToDegrees sensor\fusion\const_float\radians_to_float\FusionRadiansToDegrees
+        @fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391: FusionRemap sensor\fusion\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector\FusionRemap
+        @fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr: FusionRemapAlignmentToString sensor\fusion\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr\FusionRemapAlignmentToString
+        @fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorAdd sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorAdd
+        @fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorCross sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorCross
+        @fusion_const_FusionVector_arguments_ab_to_float: FusionVectorDot sensor\fusion\const_FusionVector_arguments\ab_to_float\FusionVectorDot
+        @fusion_const_FusionVector_arguments_ab_to_native_bool: FusionVectorEqual sensor\fusion\const_FusionVector_arguments\ab_to_native_bool\FusionVectorEqual
+        @fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorHadamard sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorHadamard
+        @fusion_const_FusionVector_arguments_v_to_native_bool: FusionVectorIsZero sensor\fusion\const_FusionVector_arguments\v_to_native_bool\FusionVectorIsZero
+        @fusion_const_FusionVector_arguments_v_to_float: FusionVectorNorm sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorNorm
+        @fusion_const_FusionVector_arguments_v_to_float: FusionVectorNormSquared sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorNormSquared
+        @fusion_const_FusionVector_arguments_v_to_FusionVector: FusionVectorNormalise sensor\fusion\const_FusionVector_arguments\v_to_FusionVector\FusionVectorNormalise
+        @fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector: FusionVectorScale sensor\fusion\mixed_const_FusionVector_const_float\vs_to_FusionVector\FusionVectorScale
+        @fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorSubtract sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorSubtract
+        @fusion_const_FusionVector_arguments_v_to_float: FusionVectorSum sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorSum
     sdl:
-        c_SDL_SensorID:
-            instance_id_to_c_SDL_SensorType:
-                c.SDL_SensorID: instance_id
-                return: c.SDL_SensorType
+        SDL_PropertiesID:
+            []char: lmxType "SDL_PropertiesID"
+            []char: cType "SDL_PropertiesID"
+            []char: cRole "any"
+            []char: header "SDL3/SDL_sensor.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:sdl3"
+            []char: target "LMX::sdl3|SDL3::SDL3-static"
+            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_Sensor:
+            []char: lmxType "SDL_Sensor"
+            []char: cType "SDL_Sensor"
+            []char: cRole "any"
+            []char: header "SDL3/SDL_sensor.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:sdl3"
+            []char: target "LMX::sdl3|SDL3::SDL3-static"
+            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_SensorID:
+            []char: lmxType "SDL_SensorID"
+            []char: cType "SDL_SensorID"
+            []char: cRole "any"
+            []char: header "SDL3/SDL_sensor.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:sdl3"
+            []char: target "LMX::sdl3|SDL3::SDL3-static"
+            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_SensorID_arguments:
+            instance_id_to_SDL_SensorType:
+                SDL_SensorID: instance_id
+                return: SDL_SensorType
                 # Arguments:
                 #   instance_id (SDL_SensorID): the sensor instance ID.
                 # Get the type of a sensor.
@@ -755,9 +955,9 @@ sensor:
                 GetSensorTypeForID:
                     return: c.SDL_GetSensorTypeForID(instance_id)
             ---
-            instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
-                c.SDL_SensorID: instance_id
-                return: c.lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+            instance_id_to_const_char_ptr:
+                SDL_SensorID: instance_id
+                return: const_char_ptr
                 # Arguments:
                 #   instance_id (SDL_SensorID): the sensor instance ID.
                 # Get the implementation dependent name of a sensor.
@@ -767,7 +967,7 @@ sensor:
                     return: c.SDL_GetSensorNameForID(instance_id)
             ---
             instance_id_to_int:
-                c.SDL_SensorID: instance_id
+                SDL_SensorID: instance_id
                 return: int
                 # Arguments:
                 #   instance_id (SDL_SensorID): the sensor instance ID.
@@ -777,9 +977,9 @@ sensor:
                 GetSensorNonPortableTypeForID:
                     return: c.SDL_GetSensorNonPortableTypeForID(instance_id)
             ---
-            instance_id_to_ref_c_SDL_Sensor:
-                c.SDL_SensorID: instance_id
-                return: @c.SDL_Sensor
+            instance_id_to_ref_SDL_Sensor:
+                SDL_SensorID: instance_id
+                return: @SDL_Sensor
                 # Arguments:
                 #   instance_id (SDL_SensorID): the sensor instance ID.
                 # Return the SDL_Sensor associated with an instance ID.
@@ -795,12 +995,22 @@ sensor:
                 OpenSensor:
                     return: c.SDL_OpenSensor(instance_id)
         ---
-        mixed_ref_c_SDL_Sensor_ref_float_int:
-            sensor_data_num_values_to_c_bool:
-                @c.SDL_Sensor: sensor
+        SDL_SensorType:
+            []char: lmxType "SDL_SensorType"
+            []char: cType "SDL_SensorType"
+            []char: cRole "any"
+            []char: header "SDL3/SDL_sensor.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:sdl3"
+            []char: target "LMX::sdl3|SDL3::SDL3-static"
+            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        mixed_ref_SDL_Sensor_ref_float_int:
+            sensor_data_num_values_to_native_bool:
+                @SDL_Sensor: sensor
                 @float: data
                 int: num_values
-                return: c.bool
+                return: native_bool
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object to query.
                 #   data (float *): a pointer filled with the current sensor state.
@@ -820,10 +1030,10 @@ sensor:
                 UpdateSensors:
                     c.SDL_UpdateSensors()
         ---
-        ref_c_SDL_Sensor:
-            sensor_to_c_SDL_PropertiesID:
-                @c.SDL_Sensor: sensor
-                return: c.SDL_PropertiesID
+        ref_SDL_Sensor:
+            sensor_to_SDL_PropertiesID:
+                @SDL_Sensor: sensor
+                return: SDL_PropertiesID
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object.
                 # Get the properties associated with a sensor.
@@ -832,9 +1042,9 @@ sensor:
                 GetSensorProperties:
                     return: c.SDL_GetSensorProperties(sensor)
             ---
-            sensor_to_c_SDL_SensorID:
-                @c.SDL_Sensor: sensor
-                return: c.SDL_SensorID
+            sensor_to_SDL_SensorID:
+                @SDL_Sensor: sensor
+                return: SDL_SensorID
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
                 # Get the instance ID of a sensor.
@@ -843,9 +1053,9 @@ sensor:
                 GetSensorID:
                     return: c.SDL_GetSensorID(sensor)
             ---
-            sensor_to_c_SDL_SensorType:
-                @c.SDL_Sensor: sensor
-                return: c.SDL_SensorType
+            sensor_to_SDL_SensorType:
+                @SDL_Sensor: sensor
+                return: SDL_SensorType
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
                 # Get the type of a sensor.
@@ -854,9 +1064,9 @@ sensor:
                 GetSensorType:
                     return: c.SDL_GetSensorType(sensor)
             ---
-            sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b:
-                @c.SDL_Sensor: sensor
-                return: c.lmx_platform_extra_sdl3_readonly_char_6221b96c7b
+            sensor_to_const_char_ptr:
+                @SDL_Sensor: sensor
+                return: const_char_ptr
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object.
                 # Get the implementation dependent name of a sensor.
@@ -866,7 +1076,7 @@ sensor:
                     return: c.SDL_GetSensorName(sensor)
             ---
             sensor_to_int:
-                @c.SDL_Sensor: sensor
+                @SDL_Sensor: sensor
                 return: int
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object to inspect.
@@ -877,7 +1087,7 @@ sensor:
                     return: c.SDL_GetSensorNonPortableType(sensor)
             ---
             sensor_to_void:
-                @c.SDL_Sensor: sensor
+                @SDL_Sensor: sensor
                 # Arguments:
                 #   sensor (SDL_Sensor *): the SDL_Sensor object to close.
                 # Close a sensor previously opened with SDL_OpenSensor().
@@ -886,9 +1096,9 @@ sensor:
                     c.SDL_CloseSensor(sensor)
         ---
         ref_int:
-            count_to_ref_c_SDL_SensorID:
+            count_to_ref_SDL_SensorID:
                 @int: count
-                return: @c.SDL_SensorID
+                return: @SDL_SensorID
                 # Arguments:
                 #   count (int *): a pointer filled in with the number of sensors returned, may be NULL.
                 # Get a list of currently connected sensors.
@@ -898,100 +1108,100 @@ sensor:
                 GetSensors:
                     return: c.SDL_GetSensors(count)
         ---
-        SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType :: sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType
-        SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b :: sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b
-        SDL_c_SDL_SensorID_instance_id_to_int :: sensor\sdl\c_SDL_SensorID\instance_id_to_int
-        SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor :: sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor
-        SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool :: sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool
+        SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType :: sensor\sdl\SDL_SensorID_arguments\instance_id_to_SDL_SensorType
+        SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr :: sensor\sdl\SDL_SensorID_arguments\instance_id_to_const_char_ptr
+        SDL_SDL_SensorID_arguments_instance_id_to_int :: sensor\sdl\SDL_SensorID_arguments\instance_id_to_int
+        SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor :: sensor\sdl\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor
+        SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool :: sensor\sdl\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool
         SDL_none_empty_to_void :: sensor\sdl\none\empty_to_void
-        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID
-        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID
-        SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType
-        SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b
-        SDL_ref_c_SDL_Sensor_sensor_to_int :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_int
-        SDL_ref_c_SDL_Sensor_sensor_to_void :: sensor\sdl\ref_c_SDL_Sensor\sensor_to_void
-        SDL_ref_int_count_to_ref_c_SDL_SensorID :: sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID
-        @SDL_ref_c_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_c_SDL_Sensor\sensor_to_void\CloseSensor
-        @SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool: GetSensorData sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool\GetSensorData
-        @SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: GetSensorFromID sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\GetSensorFromID
-        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID: GetSensorID sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID\GetSensorID
-        @SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorName sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorName
-        @SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorNameForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorNameForID
-        @SDL_ref_c_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_c_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
-        @SDL_c_SDL_SensorID_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_int\GetSensorNonPortableTypeForID
-        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID\GetSensorProperties
-        @SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType: GetSensorType sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType\GetSensorType
-        @SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType: GetSensorTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType\GetSensorTypeForID
-        @SDL_ref_int_count_to_ref_c_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID\GetSensors
-        @SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: OpenSensor sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\OpenSensor
+        SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID :: sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_PropertiesID
+        SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID :: sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorID
+        SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType :: sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorType
+        SDL_ref_SDL_Sensor_sensor_to_const_char_ptr :: sensor\sdl\ref_SDL_Sensor\sensor_to_const_char_ptr
+        SDL_ref_SDL_Sensor_sensor_to_int :: sensor\sdl\ref_SDL_Sensor\sensor_to_int
+        SDL_ref_SDL_Sensor_sensor_to_void :: sensor\sdl\ref_SDL_Sensor\sensor_to_void
+        SDL_ref_int_count_to_ref_SDL_SensorID :: sensor\sdl\ref_int\count_to_ref_SDL_SensorID
+        @SDL_ref_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_SDL_Sensor\sensor_to_void\CloseSensor
+        @SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool: GetSensorData sensor\sdl\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool\GetSensorData
+        @SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor: GetSensorFromID sensor\sdl\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\GetSensorFromID
+        @SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID: GetSensorID sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorID\GetSensorID
+        @SDL_ref_SDL_Sensor_sensor_to_const_char_ptr: GetSensorName sensor\sdl\ref_SDL_Sensor\sensor_to_const_char_ptr\GetSensorName
+        @SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr: GetSensorNameForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_const_char_ptr\GetSensorNameForID
+        @SDL_ref_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
+        @SDL_SDL_SensorID_arguments_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_int\GetSensorNonPortableTypeForID
+        @SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_PropertiesID\GetSensorProperties
+        @SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType: GetSensorType sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorType\GetSensorType
+        @SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType: GetSensorTypeForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_SDL_SensorType\GetSensorTypeForID
+        @SDL_ref_int_count_to_ref_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_SDL_SensorID\GetSensors
+        @SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor: OpenSensor sensor\sdl\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\OpenSensor
         @SDL_none_empty_to_void: UpdateSensors sensor\sdl\none\empty_to_void\UpdateSensors
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_c_SDL_Sensor\sensor_to_void\CloseSensor
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetEarthAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetEarthAcceleration
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_c652fa2f280f: FusionAhrsGetFlags sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsFlags\FusionAhrsGetFlags
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetGravity sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetGravity
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_b218a1d5a80d: FusionAhrsGetInternalStates sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionAhrsInternalStates\FusionAhrsGetInternalStates
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_ec68b0523d13: FusionAhrsGetLinearAcceleration sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionVector\FusionAhrsGetLinearAcceleration
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee850_271b59efa65d: FusionAhrsGetQuaternion sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionAhrs_const_965ee85089\ahrs_to_c_FusionQuaternion\FusionAhrsGetQuaternion
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsInitialise
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsRestart sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsRestart
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_fc3e3380958a: FusionAhrsSetHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_heading_to_void\FusionAhrsSetHeading
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_4e0f1b97f594: FusionAhrsSetQuaternion sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_e0405f1c5f4f\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_78ce5382729c: FusionAhrsSetSamplePeriod sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_931870c0d919\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a64705bd788: FusionAhrsSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_0198d92243cd\ahrs_settings_to_void\FusionAhrsSetSettings
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583\ahrs_to_void\FusionAhrsSkipStartup
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_28b539f09b26: FusionAhrsUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_069e8099acc2\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_0a97f8d4738c: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_31000d37a831\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_ddbe605941f9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionAhrs_const_54b6221583_c_lmx_c_39a5457b0eb9\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_value_to_float: FusionArcSin sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\value_to_float\FusionArcSin
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionBias_const_16c31299_b607021ca234: FusionBiasGetOffset sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionBias_const_16c3129931\bias_to_c_FusionVector\FusionBiasGetOffset
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_bias_to_void: FusionBiasInitialise sensor\fusion\c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d\bias_to_void\FusionBiasInitialise
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_4df073a4fd9d: FusionBiasSetOffset sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_9a99f4f73482\bias_offset_to_void\FusionBiasSetOffset
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_ce14ce885f65: FusionBiasSetSettings sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_lmx_c_d36a555c0db1\bias_settings_to_void\FusionBiasSetSettings
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_16047e1df92f: FusionBiasUpdate sensor\fusion\mixed_c_lmx_control_extra_fusion_FusionBias_const_e1b145b95d_c_FusionVector\bias_gyroscope_to_c_FusionVector\FusionBiasUpdate
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ebd5bab38b33: FusionCompass sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_eb66874b6355\accelerometer_magnetometer_convention_to_float\FusionCompass
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d_0052d0b95d3a: FusionConventionToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionConvention_8cea8f7d8a\convention_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionConventionToString
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_degrees_to_float: FusionDegreesToRadians sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\degrees_to_float\FusionDegreesToRadians
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_x_to_float: FusionFastInverseSqrt sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\x_to_float\FusionFastInverseSqrt
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_1150ff3374c8: FusionMatrixMultiply sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_2859492b0bd8\mv_to_c_FusionVector\FusionMatrixMultiply
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c3_dc944c7a8ccf: FusionMatrixScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionMatrix_ad41c37e6a_c_a6010cd43db1\ms_to_c_FusionMatrix\FusionMatrixScale
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_a8f39691f6f6: FusionModelInertial sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_aab83fb5115d\uncalibrated_misalignment_sensitivity_offset_to_c_FusionVector\FusionModelInertial
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_76891e398d3a: FusionModelMagnetic sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_74a307b97dbc\uncalibrated_softIronMatrix_hardIronOffset_to_c_FusionVector\FusionModelMagnetic
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionAdd
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionHadamard
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNorm
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionNormSquared
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_4c2c230d6c9c: FusionQuaternionNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionQuaternion\FusionQuaternionNormalise
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_57999972db7d: FusionQuaternionProduct sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\ab_to_c_FusionQuaternion\FusionQuaternionProduct
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_9ce2642d8067: FusionQuaternionScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_911819c238e6\qs_to_c_FusionQuaternion\FusionQuaternionScale
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882_q_to_float: FusionQuaternionSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_float\FusionQuaternionSum
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_a772b4cd8302: FusionQuaternionToEuler sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionEuler\FusionQuaternionToEuler
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec8_ff323140beb5: FusionQuaternionToMatrix sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec882\q_to_c_FusionMatrix\FusionQuaternionToMatrix
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b_0dfdf41e885e: FusionQuaternionVectorProduct sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionQuaternion_7b04eec88_259e06f8e057\qv_to_c_FusionQuaternion\FusionQuaternionVectorProduct
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_float_b970c677c6_radians_to_float: FusionRadiansToDegrees sensor\fusion\c_lmx_control_extra_fusion_readonly_float_b970c677c6\radians_to_float\FusionRadiansToDegrees
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_ac991cab5fc4: FusionRemap sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c840fcbf6110\sensor_alignment_to_c_FusionVector\FusionRemap
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f_5d26b0e1ff29: FusionRemapAlignmentToString sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionRemapAlignment_2e8f06ea98\alignment_to_c_lmx_control_extra_fusion_readonly_char_4e86193128\FusionRemapAlignmentToString
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorAdd sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorAdd
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorCross sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorCross
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_float: FusionVectorDot sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_float\FusionVectorDot
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_bool: FusionVectorEqual sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_bool\FusionVectorEqual
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorHadamard sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorHadamard
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_bool: FusionVectorIsZero sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_bool\FusionVectorIsZero
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNorm sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNorm
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorNormSquared sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorNormSquared
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_c_FusionVector: FusionVectorNormalise sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_c_FusionVector\FusionVectorNormalise
-    @sensor\fusion\fusion_mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb_1127c7b09c34: FusionVectorScale sensor\fusion\mixed_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_c_c9a29bea8d05\vs_to_c_FusionVector\FusionVectorScale
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_ab_to_c_FusionVector: FusionVectorSubtract sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\ab_to_c_FusionVector\FusionVectorSubtract
-    @sensor\fusion\fusion_c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5_v_to_float: FusionVectorSum sensor\fusion\c_lmx_control_extra_fusion_readonly_FusionVector_eb8ddb6cc5\v_to_float\FusionVectorSum
-    @sensor\sdl\SDL_mixed_ref_c_SDL_Sensor_ref_float_int_sensor_data_num_values_to_c_bool: GetSensorData sensor\sdl\mixed_ref_c_SDL_Sensor_ref_float_int\sensor_data_num_values_to_c_bool\GetSensorData
-    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: GetSensorFromID sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\GetSensorFromID
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorID: GetSensorID sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorID\GetSensorID
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorName sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorName
-    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b: GetSensorNameForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_lmx_platform_extra_sdl3_readonly_char_6221b96c7b\GetSensorNameForID
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_c_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
-    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_int\GetSensorNonPortableTypeForID
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_PropertiesID\GetSensorProperties
-    @sensor\sdl\SDL_ref_c_SDL_Sensor_sensor_to_c_SDL_SensorType: GetSensorType sensor\sdl\ref_c_SDL_Sensor\sensor_to_c_SDL_SensorType\GetSensorType
-    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_c_SDL_SensorType: GetSensorTypeForID sensor\sdl\c_SDL_SensorID\instance_id_to_c_SDL_SensorType\GetSensorTypeForID
-    @sensor\sdl\SDL_ref_int_count_to_ref_c_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_c_SDL_SensorID\GetSensors
-    @sensor\sdl\SDL_c_SDL_SensorID_instance_id_to_ref_c_SDL_Sensor: OpenSensor sensor\sdl\c_SDL_SensorID\instance_id_to_ref_c_SDL_Sensor\OpenSensor
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_void: CloseSensor sensor\sdl\ref_SDL_Sensor\sensor_to_void\CloseSensor
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetEarthAcceleration sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetEarthAcceleration
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsFlags: FusionAhrsGetFlags sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsFlags\FusionAhrsGetFlags
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetGravity sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetGravity
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionAhrsInternalStates: FusionAhrsGetInternalStates sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionAhrsInternalStates\FusionAhrsGetInternalStates
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionVector: FusionAhrsGetLinearAcceleration sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionVector\FusionAhrsGetLinearAcceleration
+    @sensor\fusion\fusion_const_FusionAhrs_ptr_const_arguments_ahrs_to_FusionQuaternion: FusionAhrsGetQuaternion sensor\fusion\const_FusionAhrs_ptr_const_arguments\ahrs_to_FusionQuaternion\FusionAhrsGetQuaternion
+    @sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsInitialise sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsInitialise
+    @sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsRestart sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsRestart
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_heading_to_void: FusionAhrsSetHeading sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_heading_to_void\FusionAhrsSetHeading
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionQuaternion_ahrs_quaternion_to_void: FusionAhrsSetQuaternion sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionQuaternion\ahrs_quaternion_to_void\FusionAhrsSetQuaternion
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_float_ahrs_samplePeriod_to_void: FusionAhrsSetSamplePeriod sensor\fusion\mixed_FusionAhrs_ptr_const_const_float\ahrs_samplePeriod_to_void\FusionAhrsSetSamplePeriod
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const_b7d6b136dbb5: FusionAhrsSetSettings sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionAhrsSettings_ptr_const\ahrs_settings_to_void\FusionAhrsSetSettings
+    @sensor\fusion\fusion_FusionAhrs_ptr_const_arguments_ahrs_to_void: FusionAhrsSkipStartup sensor\fusion\FusionAhrs_ptr_const_arguments\ahrs_to_void\FusionAhrsSkipStartup
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_e977367f9745: FusionAhrsUpdate sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_magnetometer_to_void\FusionAhrsUpdate
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_ec3176d961a3: FusionAhrsUpdateExternalHeading sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector_const_float\ahrs_gyroscope_accelerometer_heading_to_void\FusionAhrsUpdateExternalHeading
+    @sensor\fusion\fusion_mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVec_3178d7556af9: FusionAhrsUpdateNoMagnetometer sensor\fusion\mixed_FusionAhrs_ptr_const_const_FusionVector_const_FusionVector\ahrs_gyroscope_accelerometer_to_void\FusionAhrsUpdateNoMagnetometer
+    @sensor\fusion\fusion_const_float_value_to_float: FusionArcSin sensor\fusion\const_float\value_to_float\FusionArcSin
+    @sensor\fusion\fusion_const_FusionBias_ptr_const_arguments_bias_to_FusionVector: FusionBiasGetOffset sensor\fusion\const_FusionBias_ptr_const_arguments\bias_to_FusionVector\FusionBiasGetOffset
+    @sensor\fusion\fusion_FusionBias_ptr_const_arguments_bias_to_void: FusionBiasInitialise sensor\fusion\FusionBias_ptr_const_arguments\bias_to_void\FusionBiasInitialise
+    @sensor\fusion\fusion_mixed_FusionBias_ptr_const_const_FusionVector_bias_offset_to_void: FusionBiasSetOffset sensor\fusion\mixed_FusionBias_ptr_const_const_FusionVector\bias_offset_to_void\FusionBiasSetOffset
+    @sensor\fusion\fusion_mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const_3493d79c60ae: FusionBiasSetSettings sensor\fusion\mixed_FusionBias_ptr_const_const_FusionBiasSettings_ptr_const\bias_settings_to_void\FusionBiasSetSettings
+    @sensor\fusion\fusion_mixed_FusionBias_ptr_const_FusionVector_bias_gyroscope_to_FusionVector: FusionBiasUpdate sensor\fusion\mixed_FusionBias_ptr_const_FusionVector\bias_gyroscope_to_FusionVector\FusionBiasUpdate
+    @sensor\fusion\fusion_mixed_const_FusionVector_const_FusionVector_const_FusionConve_8d1a3d97b5e4: FusionCompass sensor\fusion\mixed_const_FusionVector_const_FusionVector_const_FusionConvention\accelerometer_magnetometer_convention_to_float\FusionCompass
+    @sensor\fusion\fusion_const_FusionConvention_arguments_convention_to_const_char_ptr: FusionConventionToString sensor\fusion\const_FusionConvention_arguments\convention_to_const_char_ptr\FusionConventionToString
+    @sensor\fusion\fusion_const_float_degrees_to_float: FusionDegreesToRadians sensor\fusion\const_float\degrees_to_float\FusionDegreesToRadians
+    @sensor\fusion\fusion_const_float_x_to_float: FusionFastInverseSqrt sensor\fusion\const_float\x_to_float\FusionFastInverseSqrt
+    @sensor\fusion\fusion_mixed_const_FusionMatrix_const_FusionVector_mv_to_FusionVector: FusionMatrixMultiply sensor\fusion\mixed_const_FusionMatrix_const_FusionVector\mv_to_FusionVector\FusionMatrixMultiply
+    @sensor\fusion\fusion_mixed_const_FusionMatrix_const_float_ms_to_FusionMatrix: FusionMatrixScale sensor\fusion\mixed_const_FusionMatrix_const_float\ms_to_FusionMatrix\FusionMatrixScale
+    @sensor\fusion\fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_1d42c3d72172: FusionModelInertial sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector_const_FusionVector\uncalibrated_misalignment_sensitivity_offset_to_FusionVector\FusionModelInertial
+    @sensor\fusion\fusion_mixed_const_FusionVector_const_FusionMatrix_const_FusionVecto_0d5edead99ef: FusionModelMagnetic sensor\fusion\mixed_const_FusionVector_const_FusionMatrix_const_FusionVector\uncalibrated_softIronMatrix_hardIronOffset_to_FusionVector\FusionModelMagnetic
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionAdd sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionAdd
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionHadamard sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionHadamard
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionNorm sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNorm
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionNormSquared sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionNormSquared
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionQuaternion: FusionQuaternionNormalise sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionQuaternion\FusionQuaternionNormalise
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_ab_to_FusionQuaternion: FusionQuaternionProduct sensor\fusion\const_FusionQuaternion_arguments\ab_to_FusionQuaternion\FusionQuaternionProduct
+    @sensor\fusion\fusion_mixed_const_FusionQuaternion_const_float_qs_to_FusionQuaternion: FusionQuaternionScale sensor\fusion\mixed_const_FusionQuaternion_const_float\qs_to_FusionQuaternion\FusionQuaternionScale
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_float: FusionQuaternionSum sensor\fusion\const_FusionQuaternion_arguments\q_to_float\FusionQuaternionSum
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionEuler: FusionQuaternionToEuler sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionEuler\FusionQuaternionToEuler
+    @sensor\fusion\fusion_const_FusionQuaternion_arguments_q_to_FusionMatrix: FusionQuaternionToMatrix sensor\fusion\const_FusionQuaternion_arguments\q_to_FusionMatrix\FusionQuaternionToMatrix
+    @sensor\fusion\fusion_mixed_const_FusionQuaternion_const_FusionVector_qv_to_FusionQuaternion: FusionQuaternionVectorProduct sensor\fusion\mixed_const_FusionQuaternion_const_FusionVector\qv_to_FusionQuaternion\FusionQuaternionVectorProduct
+    @sensor\fusion\fusion_const_float_radians_to_float: FusionRadiansToDegrees sensor\fusion\const_float\radians_to_float\FusionRadiansToDegrees
+    @sensor\fusion\fusion_mixed_const_FusionVector_const_FusionRemapAlignment_sensor_al_cfe273b09391: FusionRemap sensor\fusion\mixed_const_FusionVector_const_FusionRemapAlignment\sensor_alignment_to_FusionVector\FusionRemap
+    @sensor\fusion\fusion_const_FusionRemapAlignment_arguments_alignment_to_const_char_ptr: FusionRemapAlignmentToString sensor\fusion\const_FusionRemapAlignment_arguments\alignment_to_const_char_ptr\FusionRemapAlignmentToString
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorAdd sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorAdd
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorCross sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorCross
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_float: FusionVectorDot sensor\fusion\const_FusionVector_arguments\ab_to_float\FusionVectorDot
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_native_bool: FusionVectorEqual sensor\fusion\const_FusionVector_arguments\ab_to_native_bool\FusionVectorEqual
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorHadamard sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorHadamard
+    @sensor\fusion\fusion_const_FusionVector_arguments_v_to_native_bool: FusionVectorIsZero sensor\fusion\const_FusionVector_arguments\v_to_native_bool\FusionVectorIsZero
+    @sensor\fusion\fusion_const_FusionVector_arguments_v_to_float: FusionVectorNorm sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorNorm
+    @sensor\fusion\fusion_const_FusionVector_arguments_v_to_float: FusionVectorNormSquared sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorNormSquared
+    @sensor\fusion\fusion_const_FusionVector_arguments_v_to_FusionVector: FusionVectorNormalise sensor\fusion\const_FusionVector_arguments\v_to_FusionVector\FusionVectorNormalise
+    @sensor\fusion\fusion_mixed_const_FusionVector_const_float_vs_to_FusionVector: FusionVectorScale sensor\fusion\mixed_const_FusionVector_const_float\vs_to_FusionVector\FusionVectorScale
+    @sensor\fusion\fusion_const_FusionVector_arguments_ab_to_FusionVector: FusionVectorSubtract sensor\fusion\const_FusionVector_arguments\ab_to_FusionVector\FusionVectorSubtract
+    @sensor\fusion\fusion_const_FusionVector_arguments_v_to_float: FusionVectorSum sensor\fusion\const_FusionVector_arguments\v_to_float\FusionVectorSum
+    @sensor\sdl\SDL_mixed_ref_SDL_Sensor_ref_float_int_sensor_data_num_values_to_native_bool: GetSensorData sensor\sdl\mixed_ref_SDL_Sensor_ref_float_int\sensor_data_num_values_to_native_bool\GetSensorData
+    @sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor: GetSensorFromID sensor\sdl\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\GetSensorFromID
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_SensorID: GetSensorID sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorID\GetSensorID
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_const_char_ptr: GetSensorName sensor\sdl\ref_SDL_Sensor\sensor_to_const_char_ptr\GetSensorName
+    @sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_const_char_ptr: GetSensorNameForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_const_char_ptr\GetSensorNameForID
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_int: GetSensorNonPortableType sensor\sdl\ref_SDL_Sensor\sensor_to_int\GetSensorNonPortableType
+    @sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_int: GetSensorNonPortableTypeForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_int\GetSensorNonPortableTypeForID
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_PropertiesID: GetSensorProperties sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_PropertiesID\GetSensorProperties
+    @sensor\sdl\SDL_ref_SDL_Sensor_sensor_to_SDL_SensorType: GetSensorType sensor\sdl\ref_SDL_Sensor\sensor_to_SDL_SensorType\GetSensorType
+    @sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_SDL_SensorType: GetSensorTypeForID sensor\sdl\SDL_SensorID_arguments\instance_id_to_SDL_SensorType\GetSensorTypeForID
+    @sensor\sdl\SDL_ref_int_count_to_ref_SDL_SensorID: GetSensors sensor\sdl\ref_int\count_to_ref_SDL_SensorID\GetSensors
+    @sensor\sdl\SDL_SDL_SensorID_arguments_instance_id_to_ref_SDL_Sensor: OpenSensor sensor\sdl\SDL_SensorID_arguments\instance_id_to_ref_SDL_Sensor\OpenSensor
     @sensor\sdl\SDL_none_empty_to_void: UpdateSensors sensor\sdl\none\empty_to_void\UpdateSensors

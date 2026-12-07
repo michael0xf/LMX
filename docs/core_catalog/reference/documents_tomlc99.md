@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_tomlc99.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L22000).
+Адаптеры: [document\config](../bindings/document.lm2#L23642).
 
 Версия: `62ce93ceb713`.
 Записей: **38**; кандидатов вызова: **38**; scalar prototypes: **0**.

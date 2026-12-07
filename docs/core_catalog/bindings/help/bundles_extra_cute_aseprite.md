@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aseprite` | `@c.ase_t` | — |
+| `aseprite` | `@ase_t` | — |
 
 ```c
 void cute_aseprite_free ( ase_t * aseprite )
@@ -21,7 +21,7 @@ void cute_aseprite_free ( ase_t * aseprite )
 
 **Native result:** `void`.
 
-**Call shape [`cute_aseprite_free`](../image.lm2#L67713):**
+**Call shape [`cute_aseprite_free`](../image.lm2#L76743):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
@@ -41,8 +41,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_aseprite_readonly_char_c40be75f2c` | — |
+| `path` | `const_char_ptr` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@ase_t`.
 
 ```c
 ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
@@ -50,7 +52,7 @@ ase_t * cute_aseprite_load_from_file ( const char * path , void * mem_ctx )
 
 **Native result:** `ase_t *`.
 
-**Call shape [`cute_aseprite_load_from_file`](../image.lm2#L67690):**
+**Call shape [`cute_aseprite_load_from_file`](../image.lm2#L76720):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
@@ -70,9 +72,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_aseprite_readonly_void_dcf2a6eae8` | — |
+| `memory` | `const_void_ptr` | — |
 | `size` | `int` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@ase_t`.
 
 ```c
 ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void * mem_ctx )
@@ -80,7 +84,7 @@ ase_t * cute_aseprite_load_from_memory ( const void * memory , int size , void *
 
 **Native result:** `ase_t *`.
 
-**Call shape [`cute_aseprite_load_from_memory`](../image.lm2#L67704):**
+**Call shape [`cute_aseprite_load_from_memory`](../image.lm2#L76734):**
 
 ```lm2
 image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)

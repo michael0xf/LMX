@@ -15,11 +15,11 @@ C99SignatureData_graphics_tjpgdec:
 
 C99Signatures_graphics_tjpgdec:
     Facades:
-        jd_decomp :: image\tjpgdec\mixed_ref_c_JDEC_c_lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8_c_uint8_t\jd_outfunc_scale_to_c_JRESULT
-        jd_prepare :: image\tjpgdec\mixed_ref_c_JDEC_c_lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_c_5d776d202438\jd_infunc_pool_sz_pool_dev_to_c_JRESULT
+        jd_decomp :: image\tjpgdec\mixed_ref_JDEC_jd_decomp_outfunc_callback_uint8_t\jd_outfunc_scale_to_JRESULT
+        jd_prepare :: image\tjpgdec\mixed_ref_JDEC_jd_prepare_infunc_callback_ref__size_t_ref_\jd_infunc_pool_sz_pool_dev_to_JRESULT
     Native:
-        jd_decomp :: image\tjpgdec\mixed_ref_c_JDEC_c_lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8_c_uint8_t\jd_outfunc_scale_to_c_JRESULT
-        jd_prepare :: image\tjpgdec\mixed_ref_c_JDEC_c_lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_c_5d776d202438\jd_infunc_pool_sz_pool_dev_to_c_JRESULT
+        jd_decomp :: image\tjpgdec\mixed_ref_JDEC_jd_decomp_outfunc_callback_uint8_t\jd_outfunc_scale_to_JRESULT
+        jd_prepare :: image\tjpgdec\mixed_ref_JDEC_jd_prepare_infunc_callback_ref__size_t_ref_\jd_infunc_pool_sz_pool_dev_to_JRESULT
     Callbacks:
         infunc :: C99SignatureData_graphics_tjpgdec\d_b1ce0ba0375bb4ab17cf
         jd_decomp__arg_outfunc :: C99SignatureData_graphics_tjpgdec\d_ca9f8a008723c9b588f2

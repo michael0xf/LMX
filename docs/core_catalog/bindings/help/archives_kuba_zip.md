@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_close ( struct zip_t * zip )
@@ -43,7 +43,7 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_close`](../archive.lm2#L309):**
+**Call shape [`zip_close`](../archive.lm2#L830):**
 
 ```lm2
 archive\kuba_zip\zip_close(input_zip)
@@ -61,9 +61,11 @@ Source: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file. |
-| `filenames` | `c.lmx_archives_kuba_zip_readonly_char_59dff5457b` | input files. |
+| `zipname` | `const_char_ptr` | zip archive file. |
+| `filenames` | `const_char_ptr_array_parameter` | input files. |
 | `len` | `size_t` | : number of input files. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames [ ] , size_t len )
@@ -73,7 +75,7 @@ Creates a new archive and puts files into a single zip archive.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_create`](../archive.lm2#L349):**
+**Call shape [`zip_create`](../archive.lm2#L295):**
 
 ```lm2
 archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -91,7 +93,7 @@ Source: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
@@ -101,7 +103,7 @@ Closes the zip archive, releases resources - always finalize. This function is a
 
 **Native result:** `void`.
 
-**Call shape [`zip_cstream_close`](../archive.lm2#L315):**
+**Call shape [`zip_cstream_close`](../archive.lm2#L836):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_close(input_zip)
@@ -119,9 +121,11 @@ Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.FILE` | C FILE stream. |
+| `stream` | `@FILE` | C FILE stream. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. This mode should be equivalent to the mode provided when opening the file. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , char mode )
@@ -131,7 +135,7 @@ Opens zip archive from existing FILE stream with compression level using the giv
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_cstream_open`](../archive.lm2#L742):**
+**Call shape [`zip_cstream_open`](../archive.lm2#L490):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -149,10 +153,12 @@ Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.FILE` | C FILE stream. |
+| `stream` | `@FILE` | C FILE stream. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
 | `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int level , char mode , int * errnum )
@@ -162,7 +168,7 @@ Opens zip archive from existing FILE stream with compression level using the giv
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_cstream_openwitherror`](../archive.lm2#L762):**
+**Call shape [`zip_cstream_openwitherror`](../archive.lm2#L510):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -180,9 +186,11 @@ Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `entries` | `c.lmx_archives_kuba_zip_char_const_cff3b202eb` | array of zip archive entries to be deleted. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `entries` | `char_ptr_const_array_parameter` | array of zip archive entries to be deleted. |
 | `len` | `size_t` | the number of entries to be deleted. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const entries [ ] , size_t len )
@@ -192,7 +200,7 @@ Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape [`zip_entries_delete`](../archive.lm2#L541):**
+**Call shape [`zip_entries_delete`](../archive.lm2#L526):**
 
 ```lm2
 archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -210,9 +218,11 @@ Source: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `entries` | `c.lmx_archives_kuba_zip_size_t_2eed2dac93` | array of zip archive entries indices to be deleted. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `entries` | `size_t_array_parameter` | array of zip archive entries indices to be deleted. |
 | `len` | `size_t` | the number of entries to be deleted. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_t entries [ ] , size_t len )
@@ -222,7 +232,7 @@ Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape [`zip_entries_deletebyindex`](../archive.lm2#L633):**
+**Call shape [`zip_entries_deletebyindex`](../archive.lm2#L672):**
 
 ```lm2
 archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -240,7 +250,9 @@ Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_total ( struct zip_t * zip )
@@ -271,7 +283,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entries_total`](../archive.lm2#L250):**
+**Call shape [`zip_entries_total`](../archive.lm2#L763):**
 
 ```lm2
 archive\kuba_zip\zip_entries_total(input_zip)
@@ -289,7 +301,9 @@ Source: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
@@ -319,7 +333,7 @@ Closes a zip entry, flushes buffer and releases resources.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_close`](../archive.lm2#L268):**
+**Call shape [`zip_entry_close`](../archive.lm2#L731):**
 
 ```lm2
 archive\kuba_zip\zip_entry_close(input_zip)
@@ -337,7 +351,9 @@ Source: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_comp_size ( struct zip_t * zip )
@@ -367,7 +383,7 @@ printf(" %11s", sbuf);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_comp_size`](../archive.lm2#L210):**
+**Call shape [`zip_entry_comp_size`](../archive.lm2#L792):**
 
 ```lm2
 archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -385,7 +401,9 @@ Source: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `uint`.
 
 ```c
 extern ZIP_EXPORT unsigned int zip_entry_crc32 ( struct zip_t * zip )
@@ -415,7 +433,7 @@ printf(" %08x", crc);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_crc32`](../archive.lm2#L300):**
+**Call shape [`zip_entry_crc32`](../archive.lm2#L781):**
 
 ```lm2
 archive\kuba_zip\zip_entry_crc32(input_zip)
@@ -433,7 +451,9 @@ Source: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
@@ -443,7 +463,7 @@ Returns byte offset of the current zip entry in the archive's central directory.
 
 **Result:** the offset in bytes.
 
-**Call shape [`zip_entry_dir_offset`](../archive.lm2#L217):**
+**Call shape [`zip_entry_dir_offset`](../archive.lm2#L799):**
 
 ```lm2
 archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -461,9 +481,11 @@ Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `on_extract` | `c.lmx_archives_kuba_zip_size_t_void_arg_uint64_t_offset_readonly_void_da_9b842f1337` | callback function. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `on_extract` | `zip_entry_extract_on_extract_callback` | callback function. |
 | `arg` | `@` | opaque pointer (optional argument, which you can pass to the on_extract callback) |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_extract ) ( void * arg , uint64_t offset , const void * data , size_t size ) , void * arg )
@@ -473,7 +495,7 @@ Extracts the current zip entry using a callback function (on_extract).
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_extract`](../archive.lm2#L601):**
+**Call shape [`zip_entry_extract`](../archive.lm2#L708):**
 
 ```lm2
 archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -491,8 +513,10 @@ Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output file. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `filename` | `const_char_ptr` | output file. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_fread ( struct zip_t * zip , const char * filename )
@@ -522,7 +546,7 @@ unsigned long long sz = zip_entry_size(zip);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_fread`](../archive.lm2#L576):**
+**Call shape [`zip_entry_fread`](../archive.lm2#L561):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -540,8 +564,10 @@ Source: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `filename` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | input file. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `filename` | `const_char_ptr` | input file. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_fwrite ( struct zip_t * zip , const char * filename )
@@ -571,7 +597,7 @@ zip_entry_close(zip);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_fwrite`](../archive.lm2#L584):**
+**Call shape [`zip_entry_fwrite`](../archive.lm2#L569):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -589,7 +615,9 @@ Source: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zip )
@@ -599,7 +627,7 @@ Returns the current zip entry's local header file offset in bytes.
 
 **Result:** the entry's local header file offset in bytes.
 
-**Call shape [`zip_entry_header_offset`](../archive.lm2#L224):**
+**Call shape [`zip_entry_header_offset`](../archive.lm2#L806):**
 
 ```lm2
 archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -617,7 +645,9 @@ Source: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
@@ -627,7 +657,7 @@ Returns an index of the current zip entry.
 
 **Result:** the index on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_index`](../archive.lm2#L257):**
+**Call shape [`zip_entry_index`](../archive.lm2#L770):**
 
 ```lm2
 archive\kuba_zip\zip_entry_index(input_zip)
@@ -645,7 +675,9 @@ Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_isdir ( struct zip_t * zip )
@@ -676,7 +708,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_isdir`](../archive.lm2#L275):**
+**Call shape [`zip_entry_isdir`](../archive.lm2#L738):**
 
 ```lm2
 archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -694,7 +726,9 @@ Source: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
@@ -705,7 +739,7 @@ Determines if the current zip entry is a symlink.
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape [`zip_entry_issymlink`](../archive.lm2#L282):**
+**Call shape [`zip_entry_issymlink`](../archive.lm2#L745):**
 
 ```lm2
 archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -723,7 +757,9 @@ Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | : zip archive handler. |
+| `zip` | `@struct_zip_t` | : zip archive handler. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )
@@ -760,7 +796,7 @@ for (i = 0; i < total; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_name`](../archive.lm2#L199):**
+**Call shape [`zip_entry_name`](../archive.lm2#L720):**
 
 ```lm2
 archive\kuba_zip\zip_entry_name(input_zip)
@@ -778,9 +814,11 @@ Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 | `buf` | `@` | preallocated output buffer. |
 | `bufsize` | `size_t` | output buffer size (in bytes). |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * buf , size_t bufsize )
@@ -797,7 +835,7 @@ zip_entry_size function (returns uncompressed size for the current
 entry) can be handy to estimate how big buffer is needed.
 For large entries, please take a look at zip_entry_extract function.
 
-**Call shape [`zip_entry_noallocread`](../archive.lm2#L650):**
+**Call shape [`zip_entry_noallocread`](../archive.lm2#L602):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -815,10 +853,12 @@ Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 | `offset` | `size_t` | the offset of the entry (in bytes). |
 | `size` | `size_t` | requested number of bytes (in bytes). |
 | `buf` | `@` | preallocated output buffer. |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip , size_t offset , size_t size , void * buf )
@@ -833,7 +873,7 @@ large).
 note: the iterator api uses an allocation to create its state
 note: each call will iterate from the start of the entry
 
-**Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L723):**
+**Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L691):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -851,8 +891,10 @@ Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | an entry name in local dictionary. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `entryname` | `const_char_ptr` | an entry name in local dictionary. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_open ( struct zip_t * zip , const char * entryname )
@@ -886,7 +928,7 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_open`](../archive.lm2#L555):**
+**Call shape [`zip_entry_open`](../archive.lm2#L540):**
 
 ```lm2
 archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -904,8 +946,10 @@ Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 | `index` | `size_t` | index in local dictionary. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_openbyindex ( struct zip_t * zip , size_t index )
@@ -938,7 +982,7 @@ for (i = 0; i < total; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_openbyindex`](../archive.lm2#L704):**
+**Call shape [`zip_entry_openbyindex`](../archive.lm2#L656):**
 
 ```lm2
 archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -956,8 +1000,10 @@ Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `entryname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | an entry name in local dictionary (case sensitive). |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `entryname` | `const_char_ptr` | an entry name in local dictionary (case sensitive). |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const char * entryname )
@@ -971,7 +1017,7 @@ in global dictionary (case sensitive).
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L563):**
+**Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L548):**
 
 ```lm2
 archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -989,9 +1035,11 @@ Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 | `buf` | `@@` | output buffer. |
 | `bufsize` | `@size_t` | output buffer size (in bytes). |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_read ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1027,7 +1075,7 @@ if (password) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_read`](../archive.lm2#L681):**
+**Call shape [`zip_entry_read`](../archive.lm2#L619):**
 
 ```lm2
 archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1045,7 +1093,9 @@ Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )
@@ -1075,7 +1125,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_entry_size`](../archive.lm2#L232):**
+**Call shape [`zip_entry_size`](../archive.lm2#L814):**
 
 ```lm2
 archive\kuba_zip\zip_entry_size(input_zip)
@@ -1093,7 +1143,9 @@ Source: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `ulonglong`.
 
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip )
@@ -1103,7 +1155,7 @@ Returns the uncompressed size of the current zip entry.
 
 **Result:** the uncompressed size in bytes.
 
-**Call shape [`zip_entry_uncomp_size`](../archive.lm2#L239):**
+**Call shape [`zip_entry_uncomp_size`](../archive.lm2#L821):**
 
 ```lm2
 archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1121,9 +1173,11 @@ Source: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `buf` | `c.lmx_archives_kuba_zip_readonly_void_8e87888ee3` | input buffer. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `buf` | `const_void_ptr` | input buffer. |
 | `bufsize` | `size_t` | input buffer size (in bytes). |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , size_t bufsize )
@@ -1133,7 +1187,7 @@ Compresses an input buffer for the current zip entry.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_write`](../archive.lm2#L617):**
+**Call shape [`zip_entry_write`](../archive.lm2#L585):**
 
 ```lm2
 archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1151,10 +1205,12 @@ Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file. |
-| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output directory. |
-| `on_extract_entry` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | on extract callback. |
+| `zipname` | `const_char_ptr` | zip archive file. |
+| `dir` | `const_char_ptr` | output directory. |
+| `on_extract_entry` | `zip_extract_on_extract_entry_callback` | on extract callback. |
 | `arg` | `@` | opaque pointer. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , int ( * on_extract_entry ) ( const char * filename , void * arg ) , void * arg )
@@ -1170,7 +1226,7 @@ data to the on_extract_entry callback.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_extract`](../archive.lm2#L367):**
+**Call shape [`zip_extract`](../archive.lm2#L313):**
 
 ```lm2
 archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -1188,7 +1244,9 @@ Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
@@ -1199,7 +1257,7 @@ Determines if the archive has a zip64 end of central directory headers.
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape [`zip_is64`](../archive.lm2#L289):**
+**Call shape [`zip_is64`](../archive.lm2#L752):**
 
 ```lm2
 archive\kuba_zip\zip_is64(input_zip)
@@ -1217,8 +1275,10 @@ Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
-| `offset` | `@c.uint64_t` | zip header offset. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
+| `offset` | `@uint64_t` | zip header offset. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
@@ -1228,7 +1288,7 @@ Returns the offset in the stream where the zip header is located.
 
 **Result:** the return code - 0 if successful, negative number (< 0) on error.
 
-**Call shape [`zip_offset`](../archive.lm2#L664):**
+**Call shape [`zip_offset`](../archive.lm2#L642):**
 
 ```lm2
 archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1246,9 +1306,11 @@ Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
+| `zipname` | `const_char_ptr` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open ( const char * zipname , int level , char mode )
@@ -1278,7 +1340,7 @@ printf("Archive:  %s\n", archive);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_open`](../archive.lm2#L384):**
+**Call shape [`zip_open`](../archive.lm2#L330):**
 
 ```lm2
 archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -1296,10 +1358,12 @@ Source: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
+| `zipname` | `const_char_ptr` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'a'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
+| `password` | `const_char_ptr` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password ( const char * zipname , int level , char mode , const char * password )
@@ -1329,7 +1393,7 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_open_with_password`](../archive.lm2#L424):**
+**Call shape [`zip_open_with_password`](../archive.lm2#L349):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -1347,11 +1411,13 @@ Source: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
+| `zipname` | `const_char_ptr` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'a'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
+| `password` | `const_char_ptr` | the password for encryption (write) or decryption (read). Pass NULL for no encryption. |
 | `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password_and_error ( const char * zipname , int level , char mode , const char * password , int * errnum )
@@ -1381,7 +1447,7 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_open_with_password_and_error`](../archive.lm2#L405):**
+**Call shape [`zip_open_with_password_and_error`](../archive.lm2#L370):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -1399,10 +1465,12 @@ Source: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zipname` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive file name. |
+| `zipname` | `const_char_ptr` | zip archive file name. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'a': appends to an existing archive. |
 | `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_openwitherror ( const char * zipname , int level , char mode , int * errnum )
@@ -1432,7 +1500,7 @@ if (!zip) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_openwitherror`](../archive.lm2#L443):**
+**Call shape [`zip_openwitherror`](../archive.lm2#L389):**
 
 ```lm2
 archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -1450,7 +1518,7 @@ Source: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 
 ```c
 extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
@@ -1460,7 +1528,7 @@ Close zip archive releases resources.
 
 **Native result:** `void`.
 
-**Call shape [`zip_stream_close`](../archive.lm2#L321):**
+**Call shape [`zip_stream_close`](../archive.lm2#L842):**
 
 ```lm2
 archive\kuba_zip\zip_stream_close(input_zip)
@@ -1478,9 +1546,11 @@ Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `zip` | `c.lmx_archives_kuba_zip_struct_zip_t_f6244a5338` | zip archive handler. |
+| `zip` | `@struct_zip_t` | zip archive handler. |
 | `buf` | `@@` | output buffer. User should free buf. |
 | `bufsize` | `@size_t` | output buffer size (in bytes). |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , size_t * bufsize )
@@ -1490,7 +1560,7 @@ Copy zip archive stream output buffer.
 
 **Result:** copy size
 
-**Call shape [`zip_stream_copy`](../archive.lm2#L690):**
+**Call shape [`zip_stream_copy`](../archive.lm2#L628):**
 
 ```lm2
 archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -1508,11 +1578,13 @@ Source: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
+| `stream` | `const_char_ptr` | zip archive stream. |
 | `size` | `size_t` | stream size. |
-| `dir` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | output directory. |
-| `on_extract` | `c.lmx_archives_kuba_zip_int_readonly_char_filename_void_arg_937e04780c` | on extract callback. |
+| `dir` | `const_char_ptr` | output directory. |
+| `on_extract` | `zip_stream_extract_on_extract_callback` | on extract callback. |
 | `arg` | `@` | opaque pointer. |
+
+**LMX result type:** `int`.
 
 ```c
 extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , const char * dir , int ( * on_extract ) ( const char * filename , void * arg ) , void * arg )
@@ -1528,7 +1600,7 @@ data to the on_extract callback.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_stream_extract`](../archive.lm2#L463):**
+**Call shape [`zip_stream_extract`](../archive.lm2#L409):**
 
 ```lm2
 archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -1546,10 +1618,12 @@ Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
+| `stream` | `const_char_ptr` | zip archive stream. |
 | `size` | `size_t` | stream size. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'd': deletes entries from an existing archive. The caller retains ownership of the stream buffer. Use zip_stream_copy() to obtain the modified archive. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t size , int level , char mode )
@@ -1559,7 +1633,7 @@ Opens zip archive stream into memory.
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_open`](../archive.lm2#L503):**
+**Call shape [`zip_stream_open`](../archive.lm2#L429):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -1577,11 +1651,13 @@ Source: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
+| `stream` | `const_char_ptr` | zip archive stream. |
 | `size` | `size_t` | stream size. |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode ('r', 'w', 'd'). |
-| `password` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | the password for encryption/decryption. Pass NULL for none. |
+| `password` | `const_char_ptr` | the password for encryption/decryption. Pass NULL for none. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * stream , size_t size , int level , char mode , const char * password )
@@ -1591,7 +1667,7 @@ Opens zip archive stream into memory with a password.
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_open_with_password`](../archive.lm2#L483):**
+**Call shape [`zip_stream_open_with_password`](../archive.lm2#L449):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -1609,11 +1685,13 @@ Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `c.lmx_archives_kuba_zip_readonly_char_7d2a35575a` | zip archive stream. |
+| `stream` | `const_char_ptr` | zip archive stream. |
 | `size` | `size_t` | stream size.* |
 | `level` | `int` | compression level (0-9 are the standard zlib-style levels). |
 | `mode` | `char` | file access mode. - 'r': opens a file for reading/extracting (the file must exists). - 'w': creates an empty file for writing. - 'd': deletes entries from an existing archive. The caller retains ownership of the stream buffer. Use zip_stream_copy() to obtain the modified archive. |
 | `errnum` | `@int` | 0 on success, negative number (< 0) on error. |
+
+**LMX result type:** `@struct_zip_t`.
 
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream , size_t size , int level , char mode , int * errnum )
@@ -1623,7 +1701,7 @@ Opens zip archive stream into memory. The function additionally returns @param e
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_openwitherror`](../archive.lm2#L525):**
+**Call shape [`zip_stream_openwitherror`](../archive.lm2#L471):**
 
 ```lm2
 archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -1642,6 +1720,8 @@ Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 | Name | LMX type | Meaning |
 |---|---|---|
 | `errnum` | `int` | error number |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 extern ZIP_EXPORT const char * zip_strerror ( int errnum )
@@ -1672,7 +1752,7 @@ for (i = file_start; i < argc; i++) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT; bundled miniz retains MIT and Unlicense notices. Execution: NOT_RUN. Source prerequisites: Имена файлов/архива и режим CLI задаются аргументами.
 
-**Call shape [`zip_strerror`](../archive.lm2#L333):**
+**Call shape [`zip_strerror`](../archive.lm2#L279):**
 
 ```lm2
 archive\kuba_zip\zip_strerror(input_errnum)

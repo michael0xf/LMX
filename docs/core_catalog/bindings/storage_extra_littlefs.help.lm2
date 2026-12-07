@@ -4,6 +4,7 @@ C99Help_storage_extra_littlefs:
     []char: component "storage_extra:littlefs"
     []char: revision "2026-12-06"
     []char: adapterFile "fs.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_littlefs.lmx"
     []char: methodGuide "help/storage_extra_littlefs.md#method-capi_f288d7d026fe4d39"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_littlefs:
         []char: nativeSymbol "lfs_crc"
         []char: cDeclaration "uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "2.11 (LFS_VERSION 0x0002000b; disk 2.1)"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -50,10 +51,10 @@ C99Help_storage_extra_littlefs:
     ---
     Examples:
         usage:
-            c.uint32_t: crc
-            c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+            uint32_t: crc
+            const_void_ptr: buffer
             size_t: size
-            return: c.uint32_t
+            return: uint32_t
             run:
                 return: fs\lfs_crc(crc buffer size)
     ---
@@ -65,15 +66,15 @@ C99Help_storage_extra_littlefs:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Update a CRC initialized to 0xffffffff with ASCII 123456789; retain the uncomplemented accumulator."
         behavior:
-            c.uint32_t: crc
-            c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+            uint32_t: crc
+            const_void_ptr: buffer
             size_t: size
             return: int
             check:
-                c.uint32_t: input00_00 crc
-                c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: input00_01 buffer
+                uint32_t: input00_00 crc
+                const_void_ptr: input00_01 buffer
                 size_t: input00_02 size
-                c.uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(input00_00 input00_01 input00_02)
+                uint32_t: actual00 C99Help_storage_extra_littlefs\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (873187033)
                     return: 0
                 return: 1

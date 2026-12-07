@@ -13,15 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `c.mp_int` | — |
+| `Z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 static inline mp_size MP_ALLOC ( mp_int Z )
 ```
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`MP_ALLOC`](../number.lm2#L30):**
+**Форма вызова [`MP_ALLOC`](../number.lm2#L776):**
 
 ```lm2
 number\bigint\imath\MP_ALLOC(input_Z)
@@ -41,7 +43,9 @@ number\bigint\imath\MP_ALLOC(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `c.mp_rat` | — |
+| `Q` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_int`.
 
 ```c
 static inline mp_int MP_DENOM_P ( mp_rat Q )
@@ -49,9 +53,9 @@ static inline mp_int MP_DENOM_P ( mp_rat Q )
 
 Вернуть pointer на знаменатель.
 
-**Native result:** `mp_int`.
+**Нативный результат:** `mp_int`.
 
-**Форма вызова [`MP_DENOM_P`](../number.lm2#L390):**
+**Форма вызова [`MP_DENOM_P`](../number.lm2#L1146):**
 
 ```lm2
 number\bigint\imath\MP_DENOM_P(input_Q)
@@ -69,15 +73,17 @@ number\bigint\imath\MP_DENOM_P(input_Q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `c.mp_int` | — |
+| `Z` | `mp_int` | — |
+
+**Тип результата LMX:** `@mp_digit`.
 
 ```c
 static inline mp_digit * MP_DIGITS ( mp_int Z )
 ```
 
-**Native result:** `mp_digit *`.
+**Нативный результат:** `mp_digit *`.
 
-**Форма вызова [`MP_DIGITS`](../number.lm2#L44):**
+**Форма вызова [`MP_DIGITS`](../number.lm2#L790):**
 
 ```lm2
 number\bigint\imath\MP_DIGITS(input_Z)
@@ -97,7 +103,9 @@ number\bigint\imath\MP_DIGITS(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Q` | `c.mp_rat` | — |
+| `Q` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_int`.
 
 ```c
 static inline mp_int MP_NUMER_P ( mp_rat Q )
@@ -105,9 +113,9 @@ static inline mp_int MP_NUMER_P ( mp_rat Q )
 
 Вернуть pointer на числитель.
 
-**Native result:** `mp_int`.
+**Нативный результат:** `mp_int`.
 
-**Форма вызова [`MP_NUMER_P`](../number.lm2#L396):**
+**Форма вызова [`MP_NUMER_P`](../number.lm2#L1152):**
 
 ```lm2
 number\bigint\imath\MP_NUMER_P(input_Q)
@@ -125,15 +133,17 @@ number\bigint\imath\MP_NUMER_P(input_Q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `c.mp_int` | — |
+| `Z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_sign`.
 
 ```c
 static inline mp_sign MP_SIGN ( mp_int Z )
 ```
 
-**Native result:** `mp_sign`.
+**Нативный результат:** `mp_sign`.
 
-**Форма вызова [`MP_SIGN`](../number.lm2#L21):**
+**Форма вызова [`MP_SIGN`](../number.lm2#L767):**
 
 ```lm2
 number\bigint\imath\MP_SIGN(input_Z)
@@ -153,15 +163,17 @@ number\bigint\imath\MP_SIGN(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Z` | `c.mp_int` | — |
+| `Z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 static inline mp_size MP_USED ( mp_int Z )
 ```
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`MP_USED`](../number.lm2#L35):**
+**Форма вызова [`MP_USED`](../number.lm2#L781):**
 
 ```lm2
 number\bigint\imath\MP_USED(input_Z)
@@ -181,7 +193,9 @@ number\bigint\imath\MP_USED(input_Z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `res` | `c.mp_result` | — |
+| `res` | `mp_result` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mp_error_string ( mp_result res )
@@ -189,9 +203,9 @@ const char * mp_error_string ( mp_result res )
 
 Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mp_error_string`](../number.lm2#L597):**
+**Форма вызова [`mp_error_string`](../number.lm2#L1363):**
 
 ```lm2
 number\bigint\imath\mp_error_string(input_res)
@@ -209,8 +223,10 @@ number\bigint\imath\mp_error_string(input_res)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_abs ( mp_int a , mp_int c )
@@ -218,9 +234,9 @@ mp_result mp_int_abs ( mp_int a , mp_int c )
 
 Устанавливает `c` в абсолютное значение `a`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_abs`](../number.lm2#L202):**
+**Форма вызова [`mp_int_abs`](../number.lm2#L948):**
 
 ```lm2
 number\bigint\imath\mp_int_abs(input_a input_c)
@@ -238,9 +254,11 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
@@ -248,9 +266,9 @@ mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
 
 Устанавливает `c` в сумму `a` и `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_add`](../number.lm2#L97):**
+**Форма вызова [`mp_int_add`](../number.lm2#L843):**
 
 ```lm2
 number\bigint\imath\mp_int_add(input_a input_b input_c)
@@ -268,9 +286,11 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
@@ -278,9 +298,9 @@ mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
 
 Устанавливает `c` в сумму `a` и `value`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_add_value`](../number.lm2#L822):**
+**Форма вызова [`mp_int_add_value`](../number.lm2#L165):**
 
 ```lm2
 number\bigint\imath\mp_int_add_value(input_a input_value input_c)
@@ -298,15 +318,17 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `mp_int`.
+
 ```c
 mp_int mp_int_alloc ( void )
 ```
 
 Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-**Native result:** `mp_int`.
+**Нативный результат:** `mp_int`.
 
-**Форма вызова [`mp_int_alloc`](../number.lm2#L1353):**
+**Форма вызова [`mp_int_alloc`](../number.lm2#L1443):**
 
 ```lm2
 number\bigint\imath\mp_int_alloc()
@@ -324,7 +346,9 @@ number\bigint\imath\mp_int_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_int_binary_len ( mp_int z )
@@ -332,9 +356,9 @@ mp_size mp_int_binary_len ( mp_int z )
 
 Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_int_binary_len`](../number.lm2#L329):**
+**Форма вызова [`mp_int_binary_len`](../number.lm2#L1075):**
 
 ```lm2
 number\bigint\imath\mp_int_binary_len(input_z)
@@ -352,7 +376,7 @@ number\bigint\imath\mp_int_binary_len(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
 
 ```c
 void mp_int_clear ( mp_int z )
@@ -360,9 +384,9 @@ void mp_int_clear ( mp_int z )
 
 Освобождает storage, используемое `z`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_clear`](../number.lm2#L366):**
+**Форма вызова [`mp_int_clear`](../number.lm2#L1112):**
 
 ```lm2
 number\bigint\imath\mp_int_clear(input_z)
@@ -380,8 +404,10 @@ number\bigint\imath\mp_int_clear(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_compare ( mp_int a , mp_int b )
@@ -389,9 +415,9 @@ int mp_int_compare ( mp_int a , mp_int b )
 
 Возвращает компаратор `a` и `b`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_compare`](../number.lm2#L75):**
+**Форма вызова [`mp_int_compare`](../number.lm2#L821):**
 
 ```lm2
 number\bigint\imath\mp_int_compare(input_a input_b)
@@ -409,8 +435,10 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_compare_unsigned ( mp_int a , mp_int b )
@@ -418,9 +446,9 @@ int mp_int_compare_unsigned ( mp_int a , mp_int b )
 
 Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_compare_unsigned`](../number.lm2#L83):**
+**Форма вызова [`mp_int_compare_unsigned`](../number.lm2#L829):**
 
 ```lm2
 number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
@@ -438,8 +466,10 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `uv` | `c.mp_usmall` | — |
+| `z` | `mp_int` | — |
+| `uv` | `mp_usmall` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
@@ -447,9 +477,9 @@ int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
 
 Возвращает компаратор `z` и unsigned значения `uv`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_compare_uvalue`](../number.lm2#L943):**
+**Форма вызова [`mp_int_compare_uvalue`](../number.lm2#L286):**
 
 ```lm2
 number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
@@ -467,8 +497,10 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `v` | `c.mp_small` | — |
+| `z` | `mp_int` | — |
+| `v` | `mp_small` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_compare_value ( mp_int z , mp_small v )
@@ -476,9 +508,9 @@ int mp_int_compare_value ( mp_int z , mp_small v )
 
 Возвращает компаратор `z` и значения со знаком `v`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_compare_value`](../number.lm2#L793):**
+**Форма вызова [`mp_int_compare_value`](../number.lm2#L136):**
 
 ```lm2
 number\bigint\imath\mp_int_compare_value(input_z input_v)
@@ -496,7 +528,9 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_compare_zero ( mp_int z )
@@ -504,9 +538,9 @@ int mp_int_compare_zero ( mp_int z )
 
 Возвращает компаратор `z` и нуля.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_compare_zero`](../number.lm2#L351):**
+**Форма вызова [`mp_int_compare_zero`](../number.lm2#L1049):**
 
 ```lm2
 number\bigint\imath\mp_int_compare_zero(input_z)
@@ -524,8 +558,10 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_copy ( mp_int a , mp_int c )
@@ -533,9 +569,9 @@ mp_result mp_int_copy ( mp_int a , mp_int c )
 
 Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_copy`](../number.lm2#L210):**
+**Форма вызова [`mp_int_copy`](../number.lm2#L956):**
 
 ```lm2
 number\bigint\imath\mp_int_copy(input_a input_c)
@@ -553,7 +589,9 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_int_count_bits ( mp_int z )
@@ -561,9 +599,9 @@ mp_size mp_int_count_bits ( mp_int z )
 
 Возвращает количество значащих bit в `z`.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_int_count_bits`](../number.lm2#L335):**
+**Форма вызова [`mp_int_count_bits`](../number.lm2#L1081):**
 
 ```lm2
 number\bigint\imath\mp_int_count_bits(input_z)
@@ -581,7 +619,7 @@ number\bigint\imath\mp_int_count_bits(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndigits` | `c.mp_size` | — |
+| `ndigits` | `mp_size` | — |
 
 ```c
 void mp_int_default_precision ( mp_size ndigits )
@@ -589,9 +627,9 @@ void mp_int_default_precision ( mp_size ndigits )
 
 Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_default_precision`](../number.lm2#L609):**
+**Форма вызова [`mp_int_default_precision`](../number.lm2#L1405):**
 
 ```lm2
 number\bigint\imath\mp_int_default_precision(input_ndigits)
@@ -609,10 +647,12 @@ number\bigint\imath\mp_int_default_precision(input_ndigits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `q` | `c.mp_int` | — |
-| `r` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `q` | `mp_int` | — |
+| `r` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
@@ -622,9 +662,9 @@ mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 
 Любой из `q` или `r` может быть NULL, но не оба, и `q` и `r` не могут указывать на одно и то же значение.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_div`](../number.lm2#L190):**
+**Форма вызова [`mp_int_div`](../number.lm2#L936):**
 
 ```lm2
 number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
@@ -642,10 +682,12 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `p2` | `c.mp_small` | — |
-| `q` | `c.mp_int` | — |
-| `r` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `p2` | `mp_small` | — |
+| `q` | `mp_int` | — |
+| `r` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
@@ -653,9 +695,9 @@ mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
 
 Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_div_pow2`](../number.lm2#L880):**
+**Форма вызова [`mp_int_div_pow2`](../number.lm2#L223):**
 
 ```lm2
 number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
@@ -673,10 +715,12 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `q` | `c.mp_int` | — |
-| `r` | `@c.mp_small` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `q` | `mp_int` | — |
+| `r` | `@mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )
@@ -684,9 +728,9 @@ mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r
 
 Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_div_value`](../number.lm2#L915):**
+**Форма вызова [`mp_int_div_value`](../number.lm2#L258):**
 
 ```lm2
 number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
@@ -704,8 +748,10 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `v` | `c.mp_small` | — |
+| `a` | `mp_int` | — |
+| `v` | `mp_small` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mp_int_divisible_value ( mp_int a , mp_small v )
@@ -713,9 +759,9 @@ bool mp_int_divisible_value ( mp_int a , mp_small v )
 
 Сообщает, делится ли `a` на `v`.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mp_int_divisible_value`](../number.lm2#L762):**
+**Форма вызова [`mp_int_divisible_value`](../number.lm2#L105):**
 
 ```lm2
 number\bigint\imath\mp_int_divisible_value(input_a input_v)
@@ -733,11 +779,13 @@ number\bigint\imath\mp_int_divisible_value(input_a input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
-| `x` | `c.mp_int` | — |
-| `y` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+| `x` | `mp_int` | — |
+| `y` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
@@ -749,9 +797,9 @@ mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 
 Это снова двоичный алгоритм GCD, но на этот раз мы отслеживаем элементарные матричные операции по ходу дела, поэтому мы можем получить значения x и y, удовлетворяющие c = ax + by.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_egcd`](../number.lm2#L156):**
+**Форма вызова [`mp_int_egcd`](../number.lm2#L902):**
 
 ```lm2
 number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
@@ -769,9 +817,11 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
@@ -779,9 +829,9 @@ mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
 
 Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_expt`](../number.lm2#L852):**
+**Форма вызова [`mp_int_expt`](../number.lm2#L195):**
 
 ```lm2
 number\bigint\imath\mp_int_expt(input_a input_b input_c)
@@ -799,9 +849,11 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
@@ -809,9 +861,9 @@ mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
 
 Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_expt_full`](../number.lm2#L105):**
+**Форма вызова [`mp_int_expt_full`](../number.lm2#L851):**
 
 ```lm2
 number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
@@ -829,9 +881,11 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_small` | — |
-| `b` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_small` | — |
+| `b` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
@@ -839,9 +893,9 @@ mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
 
 Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_expt_value`](../number.lm2#L1342):**
+**Форма вызова [`mp_int_expt_value`](../number.lm2#L737):**
 
 ```lm2
 number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
@@ -859,10 +913,12 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
@@ -870,9 +926,9 @@ mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
 
 Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_exptmod`](../number.lm2#L173):**
+**Форма вызова [`mp_int_exptmod`](../number.lm2#L919):**
 
 ```lm2
 number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
@@ -890,10 +946,12 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.mp_small` | — |
-| `b` | `c.mp_int` | — |
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `value` | `mp_small` | — |
+| `b` | `mp_int` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )
@@ -901,9 +959,9 @@ mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int 
 
 Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_exptmod_bvalue`](../number.lm2#L1327):**
+**Форма вызова [`mp_int_exptmod_bvalue`](../number.lm2#L722):**
 
 ```lm2
 number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
@@ -921,10 +979,12 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )
@@ -932,9 +992,9 @@ mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int 
 
 Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_exptmod_evalue`](../number.lm2#L897):**
+**Форма вызова [`mp_int_exptmod_evalue`](../number.lm2#L240):**
 
 ```lm2
 number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
@@ -952,11 +1012,13 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `m` | `c.mp_int` | — |
-| `mu` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `m` | `mp_int` | — |
+| `mu` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )
@@ -966,9 +1028,9 @@ mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp
 
 Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_exptmod_known`](../number.lm2#L63):**
+**Форма вызова [`mp_int_exptmod_known`](../number.lm2#L809):**
 
 ```lm2
 number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
@@ -986,7 +1048,7 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
 
 ```c
 void mp_int_free ( mp_int z )
@@ -994,9 +1056,9 @@ void mp_int_free ( mp_int z )
 
 Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_free`](../number.lm2#L373):**
+**Форма вызова [`mp_int_free`](../number.lm2#L1119):**
 
 ```lm2
 number\bigint\imath\mp_int_free(input_z)
@@ -1014,9 +1076,11 @@ number\bigint\imath\mp_int_free(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
@@ -1028,9 +1092,9 @@ mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 
 Бинарный алгоритм GCD Йозефа Штейна, 1961
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_gcd`](../number.lm2#L113):**
+**Форма вызова [`mp_int_gcd`](../number.lm2#L859):**
 
 ```lm2
 number\bigint\imath\mp_int_gcd(input_a input_b input_c)
@@ -1048,7 +1112,9 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_init ( mp_int z )
@@ -1056,9 +1122,9 @@ mp_result mp_int_init ( mp_int z )
 
 Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_init`](../number.lm2#L319):**
+**Форма вызова [`mp_int_init`](../number.lm2#L1065):**
 
 ```lm2
 number\bigint\imath\mp_int_init(input_z)
@@ -1076,8 +1142,10 @@ number\bigint\imath\mp_int_init(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `old` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+| `old` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_init_copy ( mp_int z , mp_int old )
@@ -1085,9 +1153,9 @@ mp_result mp_int_init_copy ( mp_int z , mp_int old )
 
 Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_init_copy`](../number.lm2#L293):**
+**Форма вызова [`mp_int_init_copy`](../number.lm2#L1039):**
 
 ```lm2
 number\bigint\imath\mp_int_init_copy(input_z input_old)
@@ -1105,8 +1173,10 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `prec` | `c.mp_size` | — |
+| `z` | `mp_int` | — |
+| `prec` | `mp_size` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_init_size ( mp_int z , mp_size prec )
@@ -1114,9 +1184,9 @@ mp_result mp_int_init_size ( mp_int z , mp_size prec )
 
 Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_init_size`](../number.lm2#L682):**
+**Форма вызова [`mp_int_init_size`](../number.lm2#L25):**
 
 ```lm2
 number\bigint\imath\mp_int_init_size(input_z input_prec)
@@ -1134,8 +1204,10 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `uvalue` | `c.mp_usmall` | — |
+| `z` | `mp_int` | — |
+| `uvalue` | `mp_usmall` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1143,9 +1215,9 @@ mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
 
 Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_init_uvalue`](../number.lm2#L955):**
+**Форма вызова [`mp_int_init_uvalue`](../number.lm2#L298):**
 
 ```lm2
 number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
@@ -1163,8 +1235,10 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
+| `z` | `mp_int` | — |
+| `value` | `mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_init_value ( mp_int z , mp_small value )
@@ -1172,9 +1246,9 @@ mp_result mp_int_init_value ( mp_int z , mp_small value )
 
 Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_init_value`](../number.lm2#L774):**
+**Форма вызова [`mp_int_init_value`](../number.lm2#L117):**
 
 ```lm2
 number\bigint\imath\mp_int_init_value(input_z input_value)
@@ -1192,9 +1266,11 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
@@ -1204,9 +1280,9 @@ mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 
 Он возвращает `MP_UNDEF`, если инверсия не существует, или `MP_RANGE`, если `a == 0` or `m <= 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_invmod`](../number.lm2#L258):**
+**Форма вызова [`mp_int_invmod`](../number.lm2#L1004):**
 
 ```lm2
 number\bigint\imath\mp_int_invmod(input_a input_m input_c)
@@ -1224,7 +1300,9 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static inline bool mp_int_is_even ( mp_int z )
@@ -1232,9 +1310,9 @@ static inline bool mp_int_is_even ( mp_int z )
 
 Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mp_int_is_even`](../number.lm2#L303):**
+**Форма вызова [`mp_int_is_even`](../number.lm2#L1097):**
 
 ```lm2
 number\bigint\imath\mp_int_is_even(input_z)
@@ -1252,7 +1330,9 @@ number\bigint\imath\mp_int_is_even(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static inline bool mp_int_is_odd ( mp_int z )
@@ -1260,9 +1340,9 @@ static inline bool mp_int_is_odd ( mp_int z )
 
 Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mp_int_is_odd`](../number.lm2#L309):**
+**Форма вызова [`mp_int_is_odd`](../number.lm2#L1103):**
 
 ```lm2
 number\bigint\imath\mp_int_is_odd(input_z)
@@ -1280,7 +1360,9 @@ number\bigint\imath\mp_int_is_odd(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_int_is_pow2 ( mp_int z )
@@ -1288,9 +1370,9 @@ int mp_int_is_pow2 ( mp_int z )
 
 Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_int_is_pow2`](../number.lm2#L357):**
+**Форма вызова [`mp_int_is_pow2`](../number.lm2#L1055):**
 
 ```lm2
 number\bigint\imath\mp_int_is_pow2(input_z)
@@ -1308,9 +1390,11 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
@@ -1320,9 +1404,9 @@ mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 
 Он возвращает `MP_UNDEF`, если LCM не определен, например, если `a` и `b` оба равны нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_lcm`](../number.lm2#L121):**
+**Форма вызова [`mp_int_lcm`](../number.lm2#L867):**
 
 ```lm2
 number\bigint\imath\mp_int_lcm(input_a input_b input_c)
@@ -1340,9 +1424,11 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
@@ -1350,9 +1436,9 @@ mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
 
 Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_mod`](../number.lm2#L267):**
+**Форма вызова [`mp_int_mod`](../number.lm2#L1013):**
 
 ```lm2
 number\bigint\imath\mp_int_mod(input_a input_m input_c)
@@ -1370,9 +1456,11 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `r` | `@c.mp_small` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `r` | `@mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )
@@ -1380,9 +1468,9 @@ static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small 
 
 Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_mod_value`](../number.lm2#L930):**
+**Форма вызова [`mp_int_mod_value`](../number.lm2#L273):**
 
 ```lm2
 number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
@@ -1400,9 +1488,11 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
@@ -1410,9 +1500,9 @@ mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
 
 Устанавливает `c` в продукт `a` и `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_mul`](../number.lm2#L129):**
+**Форма вызова [`mp_int_mul`](../number.lm2#L875):**
 
 ```lm2
 number\bigint\imath\mp_int_mul(input_a input_b input_c)
@@ -1430,9 +1520,11 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `p2` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `p2` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
@@ -1440,9 +1532,9 @@ mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
 
 Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_mul_pow2`](../number.lm2#L808):**
+**Форма вызова [`mp_int_mul_pow2`](../number.lm2#L151):**
 
 ```lm2
 number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
@@ -1460,9 +1552,11 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
@@ -1470,9 +1564,9 @@ mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
 
 Устанавливает `c` в продукт `a` и `value`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_mul_value`](../number.lm2#L830):**
+**Форма вызова [`mp_int_mul_value`](../number.lm2#L173):**
 
 ```lm2
 number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
@@ -1490,7 +1584,7 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ndigits` | `c.mp_size` | — |
+| `ndigits` | `mp_size` | — |
 
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
@@ -1498,9 +1592,9 @@ void mp_int_multiply_threshold ( mp_size ndigits )
 
 Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_multiply_threshold`](../number.lm2#L616):**
+**Форма вызова [`mp_int_multiply_threshold`](../number.lm2#L1412):**
 
 ```lm2
 number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
@@ -1518,8 +1612,10 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_neg ( mp_int a , mp_int c )
@@ -1527,9 +1623,9 @@ mp_result mp_int_neg ( mp_int a , mp_int c )
 
 Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_neg`](../number.lm2#L217):**
+**Форма вызова [`mp_int_neg`](../number.lm2#L963):**
 
 ```lm2
 number\bigint\imath\mp_int_neg(input_a input_c)
@@ -1547,9 +1643,11 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `z` | `mp_int` | — |
+| `buf` | `@uchar` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
@@ -1557,9 +1655,9 @@ mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
 
 Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_read_binary`](../number.lm2#L632):**
+**Форма вызова [`mp_int_read_binary`](../number.lm2#L349):**
 
 ```lm2
 number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
@@ -1577,10 +1675,12 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `z` | `mp_int` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )
@@ -1594,9 +1694,9 @@ mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , ch
 
 Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_read_cstring`](../number.lm2#L731):**
+**Форма вызова [`mp_int_read_cstring`](../number.lm2#L74):**
 
 ```lm2
 number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
@@ -1614,9 +1714,11 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `z` | `mp_int` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
@@ -1632,9 +1734,9 @@ mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 
 Считать string с нулевым завершением в z
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_read_string`](../number.lm2#L712):**
+**Форма вызова [`mp_int_read_string`](../number.lm2#L55):**
 
 ```lm2
 number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
@@ -1652,9 +1754,11 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `z` | `mp_int` | — |
+| `buf` | `@uchar` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
@@ -1662,9 +1766,9 @@ mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
 
 Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_read_unsigned`](../number.lm2#L641):**
+**Форма вызова [`mp_int_read_unsigned`](../number.lm2#L358):**
 
 ```lm2
 number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
@@ -1682,8 +1786,10 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `m` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_redux_const ( mp_int m , mp_int c )
@@ -1691,9 +1797,9 @@ mp_result mp_int_redux_const ( mp_int m , mp_int c )
 
 Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_redux_const`](../number.lm2#L280):**
+**Форма вызова [`mp_int_redux_const`](../number.lm2#L1026):**
 
 ```lm2
 number\bigint\imath\mp_int_redux_const(input_m input_c)
@@ -1711,9 +1817,11 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
@@ -1723,9 +1831,9 @@ mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 
 Реализация method поиска корня Ньютона, основанная на патче, предоставленном Хэлом Финкелем <half@halssoftware.com>, модифицированном М. Дж. Фромбергером.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_root`](../number.lm2#L861):**
+**Форма вызова [`mp_int_root`](../number.lm2#L204):**
 
 ```lm2
 number\bigint\imath\mp_int_root(input_a input_b input_c)
@@ -1743,8 +1851,10 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `uvalue` | `c.mp_usmall` | — |
+| `z` | `mp_int` | — |
+| `uvalue` | `mp_usmall` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
@@ -1752,9 +1862,9 @@ mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
 
 Устанавливает `z` в значение указанного unsigned `value`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_set_uvalue`](../number.lm2#L962):**
+**Форма вызова [`mp_int_set_uvalue`](../number.lm2#L305):**
 
 ```lm2
 number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
@@ -1772,8 +1882,10 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
+| `z` | `mp_int` | — |
+| `value` | `mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_set_value ( mp_int z , mp_small value )
@@ -1781,9 +1893,9 @@ mp_result mp_int_set_value ( mp_int z , mp_small value )
 
 Устанавливает `z` в значение указанного `value` со знаком.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_set_value`](../number.lm2#L781):**
+**Форма вызова [`mp_int_set_value`](../number.lm2#L124):**
 
 ```lm2
 number\bigint\imath\mp_int_set_value(input_z input_value)
@@ -1801,8 +1913,10 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_sqr ( mp_int a , mp_int c )
@@ -1810,9 +1924,9 @@ mp_result mp_int_sqr ( mp_int a , mp_int c )
 
 Устанавливает `c` в квадрат `a`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_sqr`](../number.lm2#L224):**
+**Форма вызова [`mp_int_sqr`](../number.lm2#L970):**
 
 ```lm2
 number\bigint\imath\mp_int_sqr(input_a input_c)
@@ -1830,8 +1944,10 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
@@ -1839,9 +1955,9 @@ static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
 
 Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_sqrt`](../number.lm2#L232):**
+**Форма вызова [`mp_int_sqrt`](../number.lm2#L978):**
 
 ```lm2
 number\bigint\imath\mp_int_sqrt(input_a input_c)
@@ -1859,8 +1975,10 @@ number\bigint\imath\mp_int_sqrt(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `radix` | `c.mp_size` | — |
+| `z` | `mp_int` | — |
+| `radix` | `mp_size` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_int_string_len ( mp_int z , mp_size radix )
@@ -1868,9 +1986,9 @@ mp_size mp_int_string_len ( mp_int z , mp_size radix )
 
 Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_int_string_len`](../number.lm2#L695):**
+**Форма вызова [`mp_int_string_len`](../number.lm2#L38):**
 
 ```lm2
 number\bigint\imath\mp_int_string_len(input_z input_radix)
@@ -1888,9 +2006,11 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
@@ -1898,9 +2018,9 @@ mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
 
 Устанавливает `c` на разницу `a` минус `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_sub`](../number.lm2#L137):**
+**Форма вызова [`mp_int_sub`](../number.lm2#L883):**
 
 ```lm2
 number\bigint\imath\mp_int_sub(input_a input_b input_c)
@@ -1918,9 +2038,11 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `value` | `c.mp_small` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `value` | `mp_small` | — |
+| `c` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
@@ -1928,9 +2050,9 @@ mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
 
 Устанавливает `c` на разницу `a` минус `value`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_sub_value`](../number.lm2#L838):**
+**Форма вызова [`mp_int_sub_value`](../number.lm2#L181):**
 
 ```lm2
 number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
@@ -1948,8 +2070,8 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_int` | — |
-| `c` | `c.mp_int` | — |
+| `a` | `mp_int` | — |
+| `c` | `mp_int` | — |
 
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
@@ -1957,9 +2079,9 @@ void mp_int_swap ( mp_int a , mp_int c )
 
 Меняет местами значения и storage между `a` и `c`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_swap`](../number.lm2#L243):**
+**Форма вызова [`mp_int_swap`](../number.lm2#L989):**
 
 ```lm2
 number\bigint\imath\mp_int_swap(input_a input_c)
@@ -1977,9 +2099,11 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `z` | `mp_int` | — |
+| `buf` | `@uchar` | — |
 | `limit` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
@@ -1991,9 +2115,9 @@ mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 
 В результате неотрицательные значения будут дополнены начальным нулевым byte, если установлен старший byte базовой величины 256.  Этот дополнительный byte учитывается function `mp_int_binary_len()`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_to_binary`](../number.lm2#L657):**
+**Форма вызова [`mp_int_to_binary`](../number.lm2#L374):**
 
 ```lm2
 number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
@@ -2011,8 +2135,10 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `out` | `@c.mp_small` | — |
+| `z` | `mp_int` | — |
+| `out` | `@mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_to_int ( mp_int z , mp_small * out )
@@ -2020,9 +2146,9 @@ mp_result mp_int_to_int ( mp_int z , mp_small * out )
 
 Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_to_int`](../number.lm2#L976):**
+**Форма вызова [`mp_int_to_int`](../number.lm2#L319):**
 
 ```lm2
 number\bigint\imath\mp_int_to_int(input_z input_out)
@@ -2040,10 +2166,12 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `radix` | `c.mp_size` | — |
+| `z` | `mp_int` | — |
+| `radix` | `mp_size` | — |
 | `str` | `@char` | — |
 | `limit` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
@@ -2054,9 +2182,9 @@ mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 Возвращает `MP_TRUNC`, если `limit` слишком мал для записи всего `z`.
 Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_to_string`](../number.lm2#L749):**
+**Форма вызова [`mp_int_to_string`](../number.lm2#L92):**
 
 ```lm2
 number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
@@ -2074,8 +2202,10 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `out` | `@c.mp_usmall` | — |
+| `z` | `mp_int` | — |
+| `out` | `@mp_usmall` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
@@ -2083,9 +2213,9 @@ mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
 
 Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_to_uint`](../number.lm2#L990):**
+**Форма вызова [`mp_int_to_uint`](../number.lm2#L333):**
 
 ```lm2
 number\bigint\imath\mp_int_to_uint(input_z input_out)
@@ -2103,9 +2233,11 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
-| `buf` | `c.lmx_numeric_extra_imath_unsigned_char_c598d2084f` | — |
+| `z` | `mp_int` | — |
+| `buf` | `@uchar` | — |
 | `limit` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
@@ -2115,9 +2247,9 @@ mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 
 Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_int_to_unsigned`](../number.lm2#L668):**
+**Форма вызова [`mp_int_to_unsigned`](../number.lm2#L385):**
 
 ```lm2
 number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
@@ -2135,7 +2267,9 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_int_unsigned_len ( mp_int z )
@@ -2143,9 +2277,9 @@ mp_size mp_int_unsigned_len ( mp_int z )
 
 Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_int_unsigned_len`](../number.lm2#L341):**
+**Форма вызова [`mp_int_unsigned_len`](../number.lm2#L1087):**
 
 ```lm2
 number\bigint\imath\mp_int_unsigned_len(input_z)
@@ -2163,7 +2297,7 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.mp_int` | — |
+| `z` | `mp_int` | — |
 
 ```c
 void mp_int_zero ( mp_int z )
@@ -2171,9 +2305,9 @@ void mp_int_zero ( mp_int z )
 
 Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_int_zero`](../number.lm2#L379):**
+**Форма вызова [`mp_int_zero`](../number.lm2#L1125):**
 
 ```lm2
 number\bigint\imath\mp_int_zero(input_z)
@@ -2191,8 +2325,10 @@ number\bigint\imath\mp_int_zero(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_abs ( mp_rat a , mp_rat c )
@@ -2200,9 +2336,9 @@ mp_result mp_rat_abs ( mp_rat a , mp_rat c )
 
 Устанавливает `c` в абсолютное значение `a`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_abs`](../number.lm2#L466):**
+**Форма вызова [`mp_rat_abs`](../number.lm2#L1222):**
 
 ```lm2
 number\bigint\imath\mp_rat_abs(input_a input_c)
@@ -2220,9 +2356,11 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
@@ -2230,9 +2368,9 @@ mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
 
 Устанавливает `c` в сумму `a` и `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_add`](../number.lm2#L430):**
+**Форма вызова [`mp_rat_add`](../number.lm2#L1186):**
 
 ```lm2
 number\bigint\imath\mp_rat_add(input_a input_b input_c)
@@ -2250,9 +2388,11 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2260,9 +2400,9 @@ mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
 
 Устанавливает `c` в сумму `a` и integer `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_add_int`](../number.lm2#L1041):**
+**Форма вызова [`mp_rat_add_int`](../number.lm2#L436):**
 
 ```lm2
 number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
@@ -2280,15 +2420,17 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `mp_rat`.
+
 ```c
 mp_rat mp_rat_alloc ( void )
 ```
 
 Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
-**Native result:** `mp_rat`.
+**Нативный результат:** `mp_rat`.
 
-**Форма вызова [`mp_rat_alloc`](../number.lm2#L1363):**
+**Форма вызова [`mp_rat_alloc`](../number.lm2#L1453):**
 
 ```lm2
 number\bigint\imath\mp_rat_alloc()
@@ -2306,7 +2448,7 @@ number\bigint\imath\mp_rat_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
 
 ```c
 void mp_rat_clear ( mp_rat r )
@@ -2314,9 +2456,9 @@ void mp_rat_clear ( mp_rat r )
 
 Освобождает storage, используемое `r`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_rat_clear`](../number.lm2#L572):**
+**Форма вызова [`mp_rat_clear`](../number.lm2#L1328):**
 
 ```lm2
 number\bigint\imath\mp_rat_clear(input_r)
@@ -2334,8 +2476,10 @@ number\bigint\imath\mp_rat_clear(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_rat_compare ( mp_rat a , mp_rat b )
@@ -2343,9 +2487,9 @@ int mp_rat_compare ( mp_rat a , mp_rat b )
 
 Возвращает компаратор `a` и `b`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_rat_compare`](../number.lm2#L408):**
+**Форма вызова [`mp_rat_compare`](../number.lm2#L1164):**
 
 ```lm2
 number\bigint\imath\mp_rat_compare(input_a input_b)
@@ -2363,8 +2507,10 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
@@ -2372,9 +2518,9 @@ int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
 
 Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_rat_compare_unsigned`](../number.lm2#L416):**
+**Форма вызова [`mp_rat_compare_unsigned`](../number.lm2#L1172):**
 
 ```lm2
 number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
@@ -2392,9 +2538,11 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `n` | `c.mp_small` | — |
-| `d` | `c.mp_small` | — |
+| `r` | `mp_rat` | — |
+| `n` | `mp_small` | — |
+| `d` | `mp_small` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
@@ -2402,9 +2550,9 @@ int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
 
 Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_rat_compare_value`](../number.lm2#L1277):**
+**Форма вызова [`mp_rat_compare_value`](../number.lm2#L672):**
 
 ```lm2
 number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
@@ -2422,7 +2570,9 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_rat_compare_zero ( mp_rat r )
@@ -2430,9 +2580,9 @@ int mp_rat_compare_zero ( mp_rat r )
 
 Возвращает компаратор `r` и нуля.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_rat_compare_zero`](../number.lm2#L563):**
+**Форма вызова [`mp_rat_compare_zero`](../number.lm2#L1267):**
 
 ```lm2
 number\bigint\imath\mp_rat_compare_zero(input_r)
@@ -2450,8 +2600,10 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_copy ( mp_rat a , mp_rat c )
@@ -2459,9 +2611,9 @@ mp_result mp_rat_copy ( mp_rat a , mp_rat c )
 
 Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_copy`](../number.lm2#L474):**
+**Форма вызова [`mp_rat_copy`](../number.lm2#L1230):**
 
 ```lm2
 number\bigint\imath\mp_rat_copy(input_a input_c)
@@ -2479,9 +2631,11 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `prec` | `c.mp_size` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `prec` | `mp_size` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
@@ -2489,9 +2643,9 @@ mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
 
 Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_rat_decimal_len`](../number.lm2#L1190):**
+**Форма вызова [`mp_rat_decimal_len`](../number.lm2#L585):**
 
 ```lm2
 number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
@@ -2509,9 +2663,11 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `ipart` | `c.mp_int` | — |
-| `fpart` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+| `ipart` | `mp_int` | — |
+| `fpart` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
@@ -2523,9 +2679,9 @@ mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 Если `ipart` равен NULL, целая часть отбрасывается.
 Если `fpart` равен NULL, дробная часть отбрасывается.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_decompose`](../number.lm2#L1080):**
+**Форма вызова [`mp_rat_decompose`](../number.lm2#L475):**
 
 ```lm2
 number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
@@ -2543,8 +2699,10 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `z` | `c.mp_int` | — |
+| `r` | `mp_rat` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_denom ( mp_rat r , mp_int z )
@@ -2552,9 +2710,9 @@ mp_result mp_rat_denom ( mp_rat r , mp_int z )
 
 Устанавливает `z` в копию знаменателя `r`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_denom`](../number.lm2#L1003):**
+**Форма вызова [`mp_rat_denom`](../number.lm2#L398):**
 
 ```lm2
 number\bigint\imath\mp_rat_denom(input_r input_z)
@@ -2572,7 +2730,9 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_int`.
 
 ```c
 mp_int mp_rat_denom_ref ( mp_rat r )
@@ -2580,9 +2740,9 @@ mp_int mp_rat_denom_ref ( mp_rat r )
 
 Возвращает pointer на знаменатель `r`.
 
-**Native result:** `mp_int`.
+**Нативный результат:** `mp_int`.
 
-**Форма вызова [`mp_rat_denom_ref`](../number.lm2#L521):**
+**Форма вызова [`mp_rat_denom_ref`](../number.lm2#L1277):**
 
 ```lm2
 number\bigint\imath\mp_rat_denom_ref(input_r)
@@ -2600,9 +2760,11 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
@@ -2610,9 +2772,9 @@ mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
 
 Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_div`](../number.lm2#L438):**
+**Форма вызова [`mp_rat_div`](../number.lm2#L1194):**
 
 ```lm2
 number\bigint\imath\mp_rat_div(input_a input_b input_c)
@@ -2630,9 +2792,11 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2640,9 +2804,9 @@ mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
 
 Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_div_int`](../number.lm2#L1049):**
+**Форма вызова [`mp_rat_div_int`](../number.lm2#L444):**
 
 ```lm2
 number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
@@ -2660,9 +2824,11 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_small` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_small` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
@@ -2670,9 +2836,9 @@ mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
 
 Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_expt`](../number.lm2#L1247):**
+**Форма вызова [`mp_rat_expt`](../number.lm2#L642):**
 
 ```lm2
 number\bigint\imath\mp_rat_expt(input_a input_b input_c)
@@ -2690,7 +2856,7 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
 
 ```c
 void mp_rat_free ( mp_rat r )
@@ -2698,9 +2864,9 @@ void mp_rat_free ( mp_rat r )
 
 Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_rat_free`](../number.lm2#L579):**
+**Форма вызова [`mp_rat_free`](../number.lm2#L1335):**
 
 ```lm2
 number\bigint\imath\mp_rat_free(input_r)
@@ -2718,7 +2884,9 @@ number\bigint\imath\mp_rat_free(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_init ( mp_rat r )
@@ -2726,9 +2894,9 @@ mp_result mp_rat_init ( mp_rat r )
 
 Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_init`](../number.lm2#L537):**
+**Форма вызова [`mp_rat_init`](../number.lm2#L1293):**
 
 ```lm2
 number\bigint\imath\mp_rat_init(input_r)
@@ -2746,8 +2914,10 @@ number\bigint\imath\mp_rat_init(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `old` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+| `old` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
@@ -2755,9 +2925,9 @@ mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
 
 Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_init_copy`](../number.lm2#L501):**
+**Форма вызова [`mp_rat_init_copy`](../number.lm2#L1257):**
 
 ```lm2
 number\bigint\imath\mp_rat_init_copy(input_r input_old)
@@ -2775,9 +2945,11 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `n_prec` | `c.mp_size` | — |
-| `d_prec` | `c.mp_size` | — |
+| `r` | `mp_rat` | — |
+| `n_prec` | `mp_size` | — |
+| `d_prec` | `mp_size` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
@@ -2787,9 +2959,9 @@ mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
 
 Если любая точность равна нулю, используется точность по умолчанию, округленная до ближайшего размера слова.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_init_size`](../number.lm2#L1175):**
+**Форма вызова [`mp_rat_init_size`](../number.lm2#L570):**
 
 ```lm2
 number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
@@ -2807,7 +2979,9 @@ number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool mp_rat_is_integer ( mp_rat r )
@@ -2815,9 +2989,9 @@ bool mp_rat_is_integer ( mp_rat r )
 
 Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`mp_rat_is_integer`](../number.lm2#L511):**
+**Форма вызова [`mp_rat_is_integer`](../number.lm2#L1319):**
 
 ```lm2
 number\bigint\imath\mp_rat_is_integer(input_r)
@@ -2835,9 +3009,11 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
@@ -2845,9 +3021,9 @@ mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
 
 Устанавливает `c` в продукт `a` и `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_mul`](../number.lm2#L446):**
+**Форма вызова [`mp_rat_mul`](../number.lm2#L1202):**
 
 ```lm2
 number\bigint\imath\mp_rat_mul(input_a input_b input_c)
@@ -2865,9 +3041,11 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
@@ -2875,9 +3053,9 @@ mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
 
 Устанавливает `c` в произведение `a` и integer `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_mul_int`](../number.lm2#L1057):**
+**Форма вызова [`mp_rat_mul_int`](../number.lm2#L452):**
 
 ```lm2
 number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
@@ -2895,8 +3073,10 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_neg ( mp_rat a , mp_rat c )
@@ -2904,9 +3084,9 @@ mp_result mp_rat_neg ( mp_rat a , mp_rat c )
 
 Устанавливает `c` в абсолютное значение `a`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_neg`](../number.lm2#L481):**
+**Форма вызова [`mp_rat_neg`](../number.lm2#L1237):**
 
 ```lm2
 number\bigint\imath\mp_rat_neg(input_a input_c)
@@ -2924,8 +3104,10 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `z` | `c.mp_int` | — |
+| `r` | `mp_rat` | — |
+| `z` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_numer ( mp_rat r , mp_int z )
@@ -2933,9 +3115,9 @@ mp_result mp_rat_numer ( mp_rat r , mp_int z )
 
 Устанавливает `z` в копию числителя `r`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_numer`](../number.lm2#L1010):**
+**Форма вызова [`mp_rat_numer`](../number.lm2#L405):**
 
 ```lm2
 number\bigint\imath\mp_rat_numer(input_r input_z)
@@ -2953,7 +3135,9 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_int`.
 
 ```c
 mp_int mp_rat_numer_ref ( mp_rat r )
@@ -2961,9 +3145,9 @@ mp_int mp_rat_numer_ref ( mp_rat r )
 
 Возвращает pointer на числитель `r`.
 
-**Native result:** `mp_int`.
+**Нативный результат:** `mp_int`.
 
-**Форма вызова [`mp_rat_numer_ref`](../number.lm2#L527):**
+**Форма вызова [`mp_rat_numer_ref`](../number.lm2#L1283):**
 
 ```lm2
 number\bigint\imath\mp_rat_numer_ref(input_r)
@@ -2981,10 +3165,12 @@ number\bigint\imath\mp_rat_numer_ref(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -2992,9 +3178,9 @@ mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , c
 
 Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_read_cdecimal`](../number.lm2#L1138):**
+**Форма вызова [`mp_rat_read_cdecimal`](../number.lm2#L533):**
 
 ```lm2
 number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
@@ -3012,10 +3198,12 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3023,9 +3211,9 @@ mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , ch
 
 Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_read_cstring`](../number.lm2#L1149):**
+**Форма вызова [`mp_rat_read_cstring`](../number.lm2#L544):**
 
 ```lm2
 number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
@@ -3043,9 +3231,11 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
@@ -3053,9 +3243,9 @@ mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
 
 Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_read_decimal`](../number.lm2#L1110):**
+**Форма вызова [`mp_rat_read_decimal`](../number.lm2#L505):**
 
 ```lm2
 number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
@@ -3073,9 +3263,11 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
@@ -3083,9 +3275,9 @@ mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
 
 Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_read_string`](../number.lm2#L1119):**
+**Форма вызова [`mp_rat_read_string`](../number.lm2#L514):**
 
 ```lm2
 number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
@@ -3103,10 +3295,12 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `str` | `c.lmx_numeric_extra_imath_readonly_char_225a527734` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `str` | `const_char_ptr` | — |
 | `end` | `@@char` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )
@@ -3122,9 +3316,9 @@ n : integer format, например. "123" n/d : format соотношения,
 
 Эта function принимает либо обозначение a/b, либо десятичное обозначение.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_read_ustring`](../number.lm2#L1159):**
+**Форма вызова [`mp_rat_read_ustring`](../number.lm2#L554):**
 
 ```lm2
 number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
@@ -3142,8 +3336,10 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_recip ( mp_rat a , mp_rat c )
@@ -3151,9 +3347,9 @@ mp_result mp_rat_recip ( mp_rat a , mp_rat c )
 
 Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_recip`](../number.lm2#L488):**
+**Форма вызова [`mp_rat_recip`](../number.lm2#L1244):**
 
 ```lm2
 number\bigint\imath\mp_rat_recip(input_a input_c)
@@ -3171,7 +3367,9 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_reduce ( mp_rat r )
@@ -3181,9 +3379,9 @@ mp_result mp_rat_reduce ( mp_rat r )
 
 Ноль представлен как 0/1, one как 1/1, , а знаки корректируются таким образом, чтобы знак значения переносился в числитель.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_reduce`](../number.lm2#L543):**
+**Форма вызова [`mp_rat_reduce`](../number.lm2#L1299):**
 
 ```lm2
 number\bigint\imath\mp_rat_reduce(input_r)
@@ -3201,9 +3399,11 @@ number\bigint\imath\mp_rat_reduce(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `numer` | `c.mp_int` | — |
-| `denom` | `c.mp_int` | — |
+| `r` | `mp_rat` | — |
+| `numer` | `mp_int` | — |
+| `denom` | `mp_int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
@@ -3215,9 +3415,9 @@ mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 Если `numer` равно NULL, значение `r` установлено на 1 / `denom`.
 . Если `denom` равно NULL, значение `r` установлено на `numer` / 1..
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_set`](../number.lm2#L1026):**
+**Форма вызова [`mp_rat_set`](../number.lm2#L421):**
 
 ```lm2
 number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
@@ -3235,9 +3435,11 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `numer` | `c.mp_usmall` | — |
-| `denom` | `c.mp_usmall` | — |
+| `r` | `mp_rat` | — |
+| `numer` | `mp_usmall` | — |
+| `denom` | `mp_usmall` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
@@ -3245,9 +3447,9 @@ mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
 
 Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_set_uvalue`](../number.lm2#L1293):**
+**Форма вызова [`mp_rat_set_uvalue`](../number.lm2#L688):**
 
 ```lm2
 number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
@@ -3265,9 +3467,11 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `numer` | `c.mp_small` | — |
-| `denom` | `c.mp_small` | — |
+| `r` | `mp_rat` | — |
+| `numer` | `mp_small` | — |
+| `denom` | `mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
@@ -3275,9 +3479,9 @@ mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
 
 Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_set_value`](../number.lm2#L1263):**
+**Форма вызова [`mp_rat_set_value`](../number.lm2#L658):**
 
 ```lm2
 number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
@@ -3295,7 +3499,9 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_sign`.
 
 ```c
 mp_sign mp_rat_sign ( mp_rat r )
@@ -3303,9 +3509,9 @@ mp_sign mp_rat_sign ( mp_rat r )
 
 Сообщает знак `r`.
 
-**Native result:** `mp_sign`.
+**Нативный результат:** `mp_sign`.
 
-**Форма вызова [`mp_rat_sign`](../number.lm2#L553):**
+**Форма вызова [`mp_rat_sign`](../number.lm2#L1309):**
 
 ```lm2
 number\bigint\imath\mp_rat_sign(input_r)
@@ -3323,8 +3529,10 @@ number\bigint\imath\mp_rat_sign(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+
+**Тип результата LMX:** `mp_size`.
 
 ```c
 mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
@@ -3332,9 +3540,9 @@ mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
 
 Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_size`.
+**Нативный результат:** `mp_size`.
 
-**Форма вызова [`mp_rat_string_len`](../number.lm2#L1094):**
+**Форма вызова [`mp_rat_string_len`](../number.lm2#L489):**
 
 ```lm2
 number\bigint\imath\mp_rat_string_len(input_r input_radix)
@@ -3352,9 +3560,11 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_rat` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_rat` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
@@ -3362,9 +3572,9 @@ mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
 
 Устанавливает `c` на разницу `a` минус `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_sub`](../number.lm2#L454):**
+**Форма вызова [`mp_rat_sub`](../number.lm2#L1210):**
 
 ```lm2
 number\bigint\imath\mp_rat_sub(input_a input_b input_c)
@@ -3382,9 +3592,11 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.mp_rat` | — |
-| `b` | `c.mp_int` | — |
-| `c` | `c.mp_rat` | — |
+| `a` | `mp_rat` | — |
+| `b` | `mp_int` | — |
+| `c` | `mp_rat` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
@@ -3392,9 +3604,9 @@ mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
 
 Устанавливает `c` на разницу `a` минус integer `b`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_sub_int`](../number.lm2#L1065):**
+**Форма вызова [`mp_rat_sub_int`](../number.lm2#L460):**
 
 ```lm2
 number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
@@ -3412,12 +3624,14 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
-| `prec` | `c.mp_size` | — |
-| `round` | `c.mp_round_mode` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
+| `prec` | `mp_size` | — |
+| `round` | `mp_round_mode` | — |
 | `str` | `@char` | — |
 | `limit` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )
@@ -3442,9 +3656,9 @@ MP_ROUND_HALF_UP
  Округляет значение до ближайшей цифры, округляя половину вверх.
 Пример: 12.005 в 2dp становится 12.01, а 12.004 в 2dp становится 12.00.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_to_decimal`](../number.lm2#L1213):**
+**Форма вызова [`mp_rat_to_decimal`](../number.lm2#L608):**
 
 ```lm2
 number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
@@ -3462,9 +3676,11 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `num` | `@c.mp_small` | — |
-| `den` | `@c.mp_small` | — |
+| `r` | `mp_rat` | — |
+| `num` | `@mp_small` | — |
+| `den` | `@mp_small` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
@@ -3472,9 +3688,9 @@ mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
 
 Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_to_ints`](../number.lm2#L1309):**
+**Форма вызова [`mp_rat_to_ints`](../number.lm2#L704):**
 
 ```lm2
 number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
@@ -3492,10 +3708,12 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
-| `radix` | `c.mp_size` | — |
+| `r` | `mp_rat` | — |
+| `radix` | `mp_size` | — |
 | `str` | `@char` | — |
 | `limit` | `int` | — |
+
+**Тип результата LMX:** `mp_result`.
 
 ```c
 mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
@@ -3503,9 +3721,9 @@ mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
 
 Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_result`.
+**Нативный результат:** `mp_result`.
 
-**Форма вызова [`mp_rat_to_string`](../number.lm2#L1232):**
+**Форма вызова [`mp_rat_to_string`](../number.lm2#L627):**
 
 ```lm2
 number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
@@ -3523,7 +3741,7 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.mp_rat` | — |
+| `r` | `mp_rat` | — |
 
 ```c
 void mp_rat_zero ( mp_rat r )
@@ -3531,9 +3749,9 @@ void mp_rat_zero ( mp_rat r )
 
 Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_rat_zero`](../number.lm2#L585):**
+**Форма вызова [`mp_rat_zero`](../number.lm2#L1341):**
 
 ```lm2
 number\bigint\imath\mp_rat_zero(input_r)

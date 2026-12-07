@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_EndCheck ( QCBORDecodeContext * pCtx )
@@ -27,7 +29,7 @@ QCBORError QCBORDecode_EndCheck ( QCBORDecodeContext * pCtx )
 
 Это возвращает то же самое, что и QCBORDecode_GetError(), за исключением того, что @ref QCBOR_ERR_NO_MORE_ITEMS возвращается, если курсор отслеживания находится в конце входных byte CBOR (а не в конце введенного array или карты).
 
-**Форма вызова [`QCBORDecode_EndCheck`](../document.lm2#L13097):**
+**Форма вызова [`QCBORDecode_EndCheck`](../document.lm2#L13731):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
@@ -45,8 +47,8 @@ document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItem` | `@c.QCBORItem` | [out] Необязательно возвращаемый объект QCBORItem, содержащий метку и теги для array. Может быть `NULL` (обычно так и есть).  Это вводит array для декодирования в ограниченном режиме. Элементы array декодируются в том же порядке, что и в не ограниченном режиме, но декодирование не будет продолжаться за пределами конца array.  Типичный способ перебора элементов array — вызывать QCBORDecode_VGetNext() до тех пор, пока QCBORDecode_GetError() не вернет результат. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItem` | `@QCBORItem` | [out] Необязательно возвращаемый объект QCBORItem, содержащий метку и теги для array. Может быть `NULL` (обычно так и есть).  Это вводит array для декодирования в ограниченном режиме. Элементы array декодируются в том же порядке, что и в не ограниченном режиме, но декодирование не будет продолжаться за пределами конца array.  Типичный способ перебора элементов array — вызывать QCBORDecode_VGetNext() до тех пор, пока QCBORDecode_GetError() не вернет результат. |
 
 ```c
 static void QCBORDecode_EnterArray ( QCBORDecodeContext * pCtx , QCBORItem * pItem )
@@ -79,9 +81,9 @@ QCBORDecode_Rewind() можно вызвать для перезапуска д�
 См. также QCBORDecode_ExitArray(), QCBORDecode_EnterMap(),
 QCBORDecode_EnterBstrWrapped()  и QCBORDecode_GetArray().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterArray`](../document.lm2#L10100):**
+**Форма вызова [`QCBORDecode_EnterArray`](../document.lm2#L10178):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
@@ -99,8 +101,8 @@ document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBORDecodeContext` | — |
-| `uLabel` | `c.int64_t` | — |
+| `pMe` | `@QCBORDecodeContext` | — |
+| `uLabel` | `int64_t` | — |
 
 ```c
 void QCBORDecode_EnterArrayFromMapN ( QCBORDecodeContext * pMe , int64_t uLabel )
@@ -108,9 +110,9 @@ void QCBORDecode_EnterArrayFromMapN ( QCBORDecodeContext * pMe , int64_t uLabel 
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterArrayFromMapN`](../document.lm2#L8459):**
+**Форма вызова [`QCBORDecode_EnterArrayFromMapN`](../document.lm2#L9595):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
@@ -128,8 +130,8 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pMe` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 void QCBORDecode_EnterArrayFromMapSZ ( QCBORDecodeContext * pMe , const char * szLabel )
@@ -137,9 +139,9 @@ void QCBORDecode_EnterArrayFromMapSZ ( QCBORDecodeContext * pMe , const char * s
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterArrayFromMapSZ`](../document.lm2#L9551):**
+**Форма вызова [`QCBORDecode_EnterArrayFromMapSZ`](../document.lm2#L9059):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
@@ -157,9 +159,9 @@ document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pBstr` | `@c.UsefulBufC` | [out] pointer и длина байтовой string CBOR (optional).  Это предназначено для использования с некоторыми CBOR, которые были заключены в байтовую string. Это может произойти несколькими способами.  Сначала это тег 24 и тег 63. Тег 24 оборачивает один элемент данных CBOR, а 63 — последовательность CBOR.  Эта реализация не делает различия между ними (это будет больше кода и не кажется важным).  Обсуждение `Tag`-Usage относительно требований к тегу применимо здесь так же, как и к любому другому тегу.  В других случаях CBOR заключен в string byte, но другими способами идентифицируется как CBOR. Содержимое payload COSE является одним из примеров этого. Их можно идентифицировать по type контента COSE или косвенно идентифицировать как CBOR по протоколу, использующему COSE. например, если большой двоичный объект CBOR идентифицирован как CWT, то payload COSE будет CBOR.  Чтобы войти в CBOR этого type, используйте `QCBOR_TAG_REQUIREMENT_NOT_A_TAG` в качестве argument \c uTagRequirement.  Обратите внимание, что байтовая string, завернутая в CBOR, также может быть декодирована путем получения байтовой string с помощью QCBORDecode_GetItem() или QCBORDecode_GetByteString() и передачи ее в другой instance QCBORDecode. Преимущество выполнения этого с помощью этой function заключается в использовании меньшего количества memory, поскольку нет необходимости в другом instance QCBORDecode.  Когда обернутый CBOR вводится с помощью этой function, обход предварительного заказа и тому подобное ограничивается обернутым CBOR. QCBORDecode_ExitBstrWrapped()  и должен быть вызван для возобновления обработки CBOR вне обернутого CBOR.  Это не работает со string неопределенной длины. Будет установлена ​​ошибка `QCBOR_ERR_CANNOT_ENTER_ALLOCATED_STRING`.  Если `pBstr` не `NULL`, будет возвращен pointer и длина завернутого CBOR. Обычно это не требуется, но иногда полезно, особенно в случае проверки подписанных данных, таких как payload COSE. Обычно хешируются либо защищаются MAC именно данные, на которые указывают эти pointer и length.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. также QCBORDecode_ExitBstrWrapped(), QCBORDecode_EnterMap()  и QCBORDecode_EnterArray(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pBstr` | `@UsefulBufC` | [out] pointer и длина байтовой string CBOR (optional).  Это предназначено для использования с некоторыми CBOR, которые были заключены в байтовую string. Это может произойти несколькими способами.  Сначала это тег 24 и тег 63. Тег 24 оборачивает один элемент данных CBOR, а 63 — последовательность CBOR.  Эта реализация не делает различия между ними (это будет больше кода и не кажется важным).  Обсуждение `Tag`-Usage относительно требований к тегу применимо здесь так же, как и к любому другому тегу.  В других случаях CBOR заключен в string byte, но другими способами идентифицируется как CBOR. Содержимое payload COSE является одним из примеров этого. Их можно идентифицировать по type контента COSE или косвенно идентифицировать как CBOR по протоколу, использующему COSE. например, если большой двоичный объект CBOR идентифицирован как CWT, то payload COSE будет CBOR.  Чтобы войти в CBOR этого type, используйте `QCBOR_TAG_REQUIREMENT_NOT_A_TAG` в качестве argument \c uTagRequirement.  Обратите внимание, что байтовая string, завернутая в CBOR, также может быть декодирована путем получения байтовой string с помощью QCBORDecode_GetItem() или QCBORDecode_GetByteString() и передачи ее в другой instance QCBORDecode. Преимущество выполнения этого с помощью этой function заключается в использовании меньшего количества memory, поскольку нет необходимости в другом instance QCBORDecode.  Когда обернутый CBOR вводится с помощью этой function, обход предварительного заказа и тому подобное ограничивается обернутым CBOR. QCBORDecode_ExitBstrWrapped()  и должен быть вызван для возобновления обработки CBOR вне обернутого CBOR.  Это не работает со string неопределенной длины. Будет установлена ​​ошибка `QCBOR_ERR_CANNOT_ENTER_ALLOCATED_STRING`.  Если `pBstr` не `NULL`, будет возвращен pointer и длина завернутого CBOR. Обычно это не требуется, но иногда полезно, особенно в случае проверки подписанных данных, таких как payload COSE. Обычно хешируются либо защищаются MAC именно данные, на которые указывают эти pointer и length.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. также QCBORDecode_ExitBstrWrapped(), QCBORDecode_EnterMap()  и QCBORDecode_EnterArray(). |
 
 ```c
 void QCBORDecode_EnterBstrWrapped ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pBstr )
@@ -167,9 +169,9 @@ void QCBORDecode_EnterBstrWrapped ( QCBORDecodeContext * pCtx , uint8_t uTagRequ
 
 Декодируйте некоторую байтовую string CBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterBstrWrapped`](../document.lm2#L9828):**
+**Форма вызова [`QCBORDecode_EnterBstrWrapped`](../document.lm2#L10735):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
@@ -187,18 +189,18 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pBstr` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pBstr` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_EnterBstrWrappedFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pBstr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterBstrWrappedFromMapN`](../document.lm2#L8693):**
+**Форма вызова [`QCBORDecode_EnterBstrWrappedFromMapN`](../document.lm2#L9943):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
@@ -218,18 +220,18 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pBstr` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pBstr` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_EnterBstrWrappedFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pBstr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../document.lm2#L9220):**
+**Форма вызова [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../document.lm2#L9399):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
@@ -249,8 +251,8 @@ document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItem` | `@c.QCBORItem` | [out] Необязательно возвращаемый объект QCBORItem, содержащий метку и теги для карты. Может быть `NULL` (обычно так и есть).  Следующим элементом во входных данных CBOR должна быть карта, иначе возникнет ошибка.  Это переводит декодер в ограниченный режим, который сужает декодирование до введенной карты и позволяет получать элементы по меткам.  Все элементы на карте должны иметь правильный формат, чтобы можно было выполнять поиск по меткам, поскольку для каждого поиска выполняется полный обход. В противном случае поиск вернет ошибку для элемента, который имеет неправильный формат. Это будет первый элемент неправильного формата, который может не быть элементом с меткой, являющейся целью поиска.  Вложенные карты можно декодировать таким образом, вводя каждую карту по очереди.  Вызовите QCBORDecode_ExitMap(), чтобы выйти из текущего уровня декодирования карты. Когда все слои декодирования карты выходят, ограниченный режим полностью выходит из режима.  В ограниченном режиме QCBORDecode_GetNext() работает на карте как обычно, и курсор обхода сохраняется. Он начинается с первого пункта на только что введенной карте. Попытки вывести элементы за пределы карты приведут к ошибке `QCBOR_ERR_NO_MORE_ITEMS`, а не к следующему элементу после карты, как это было бы, когда не в ограниченном режиме.  Можно совмещать использование курсора обхода с выборкой элементов на карте по метке, но с оговоркой, что выборка неагрегированных элементов по метке ведет себя иначе, чем ввод подчиненных совокупных элементов по метке.  См. обсуждение в `SpiffyDecode`.  При выходе курсор обхода остается на элементе данных, следующем за последней записью на карте, или в конце ввода CBOR, если после карты ничего нет.  Вход и выход из карты — это способ пропустить всю карту и ее содержимое. После QCBORDecode_ExitMap() курсор обхода будет находиться на первом элементе после карты.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. также QCBORDecode_EnterArray() и QCBORDecode_EnterBstrWrapped().  Вход и выход из любого вложенного комбинация карт, array и упакованного в bstr CBOR поддерживается до максимума `QCBOR_MAX_ARRAY_NESTING`.  См. также QCBORDecode_GetMap(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItem` | `@QCBORItem` | [out] Необязательно возвращаемый объект QCBORItem, содержащий метку и теги для карты. Может быть `NULL` (обычно так и есть).  Следующим элементом во входных данных CBOR должна быть карта, иначе возникнет ошибка.  Это переводит декодер в ограниченный режим, который сужает декодирование до введенной карты и позволяет получать элементы по меткам.  Все элементы на карте должны иметь правильный формат, чтобы можно было выполнять поиск по меткам, поскольку для каждого поиска выполняется полный обход. В противном случае поиск вернет ошибку для элемента, который имеет неправильный формат. Это будет первый элемент неправильного формата, который может не быть элементом с меткой, являющейся целью поиска.  Вложенные карты можно декодировать таким образом, вводя каждую карту по очереди.  Вызовите QCBORDecode_ExitMap(), чтобы выйти из текущего уровня декодирования карты. Когда все слои декодирования карты выходят, ограниченный режим полностью выходит из режима.  В ограниченном режиме QCBORDecode_GetNext() работает на карте как обычно, и курсор обхода сохраняется. Он начинается с первого пункта на только что введенной карте. Попытки вывести элементы за пределы карты приведут к ошибке `QCBOR_ERR_NO_MORE_ITEMS`, а не к следующему элементу после карты, как это было бы, когда не в ограниченном режиме.  Можно совмещать использование курсора обхода с выборкой элементов на карте по метке, но с оговоркой, что выборка неагрегированных элементов по метке ведет себя иначе, чем ввод подчиненных совокупных элементов по метке.  См. обсуждение в `SpiffyDecode`.  При выходе курсор обхода остается на элементе данных, следующем за последней записью на карте, или в конце ввода CBOR, если после карты ничего нет.  Вход и выход из карты — это способ пропустить всю карту и ее содержимое. После QCBORDecode_ExitMap() курсор обхода будет находиться на первом элементе после карты.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. также QCBORDecode_EnterArray() и QCBORDecode_EnterBstrWrapped().  Вход и выход из любого вложенного комбинация карт, array и упакованного в bstr CBOR поддерживается до максимума `QCBOR_MAX_ARRAY_NESTING`.  См. также QCBORDecode_GetMap(). |
 
 ```c
 static void QCBORDecode_EnterMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem )
@@ -258,9 +260,9 @@ static void QCBORDecode_EnterMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem
 
 Введите карту для расшифровки и поиска.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterMap`](../document.lm2#L10126):**
+**Форма вызова [`QCBORDecode_EnterMap`](../document.lm2#L10204):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
@@ -278,8 +280,8 @@ document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 void QCBORDecode_EnterMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
@@ -287,9 +289,9 @@ void QCBORDecode_EnterMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterMapFromMapN`](../document.lm2#L8436):**
+**Форма вызова [`QCBORDecode_EnterMapFromMapN`](../document.lm2#L9572):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
@@ -307,8 +309,8 @@ document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 void QCBORDecode_EnterMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
@@ -316,9 +318,9 @@ void QCBORDecode_EnterMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * sz
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_EnterMapFromMapSZ`](../document.lm2#L9528):**
+**Форма вызова [`QCBORDecode_EnterMapFromMapSZ`](../document.lm2#L9036):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
@@ -336,7 +338,7 @@ document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Для успеха должен быть введен array.  Для успеха не обязательно, чтобы элементы введенного array были использованы.  Это устанавливает курсор обхода на элемент после выхода из array.  Это приведет к ошибке, если какой-либо элемент array сформирован неправильно (поскольку все элементы array необходимо декодировать, чтобы найти его конец) или в array недостаточно элементов. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Для успеха должен быть введен array.  Для успеха не обязательно, чтобы элементы введенного array были использованы.  Это устанавливает курсор обхода на элемент после выхода из array.  Это приведет к ошибке, если какой-либо элемент array сформирован неправильно (поскольку все элементы array необходимо декодировать, чтобы найти его конец) или в array недостаточно элементов. |
 
 ```c
 static void QCBORDecode_ExitArray ( QCBORDecodeContext * pCtx )
@@ -344,9 +346,9 @@ static void QCBORDecode_ExitArray ( QCBORDecodeContext * pCtx )
 
 Выйти из array, который был введен.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_ExitArray`](../document.lm2#L13170):**
+**Форма вызова [`QCBORDecode_ExitArray`](../document.lm2#L13804):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
@@ -364,7 +366,7 @@ document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Для успеха необходимо ввести завернутый в Bstr CBOR.  Чтобы это удалось, элементы в обернутом CBOR, которые были введены, не обязательно были израсходованы.  При этом курсор обхода устанавливается на элемент после байтовой string, из которой был выполнен выход. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Для успеха необходимо ввести завернутый в Bstr CBOR.  Чтобы это удалось, элементы в обернутом CBOR, которые были введены, не обязательно были израсходованы.  При этом курсор обхода устанавливается на элемент после байтовой string, из которой был выполнен выход. |
 
 ```c
 void QCBORDecode_ExitBstrWrapped ( QCBORDecodeContext * pCtx )
@@ -374,9 +376,9 @@ void QCBORDecode_ExitBstrWrapped ( QCBORDecodeContext * pCtx )
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_ExitBstrWrapped`](../document.lm2#L13178):**
+**Форма вызова [`QCBORDecode_ExitBstrWrapped`](../document.lm2#L13812):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
@@ -394,7 +396,7 @@ document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Для этого необходимо ввести карту.  Для успеха не обязательно, чтобы элементы на карте были израсходованы.  При этом курсор обхода устанавливается на элемент после выхода из карты.  Это приведет к ошибке, если какой-либо элемент на карте сформирован неправильно (поскольку все элементы на карте должны быть декодированы, чтобы найти его конец) или на карте недостаточно элементов. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Для этого необходимо ввести карту.  Для успеха не обязательно, чтобы элементы на карте были израсходованы.  При этом курсор обхода устанавливается на элемент после выхода из карты.  Это приведет к ошибке, если какой-либо элемент на карте сформирован неправильно (поскольку все элементы на карте должны быть декодированы, чтобы найти его конец) или на карте недостаточно элементов. |
 
 ```c
 static void QCBORDecode_ExitMap ( QCBORDecodeContext * pCtx )
@@ -402,9 +404,9 @@ static void QCBORDecode_ExitMap ( QCBORDecodeContext * pCtx )
 
 Выйдите из введенной карты.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_ExitMap`](../document.lm2#L13188):**
+**Форма вызова [`QCBORDecode_ExitMap`](../document.lm2#L13822):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
@@ -422,7 +424,9 @@ document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context для проверки. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context для проверки. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_Finish ( QCBORDecodeContext * pCtx )
@@ -449,7 +453,7 @@ QCBORDecode_Finish() по-прежнему следует вызывать пр�
 
 Это возвращает внутреннюю отслеживаемую ошибку, если декодер находится в состоянии ошибки, ту же самую, которую возвращает QCBORDecode_GetError().  Это выполняет окончательные проверки в конце декодирования и может также вернуть
 
-**Форма вызова [`QCBORDecode_Finish`](../document.lm2#L13108):**
+**Форма вызова [`QCBORDecode_Finish`](../document.lm2#L13742):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
@@ -467,7 +471,9 @@ document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 static QCBORError QCBORDecode_GetAndResetError ( QCBORDecodeContext * pCtx )
@@ -479,7 +485,7 @@ static QCBORError QCBORDecode_GetAndResetError ( QCBORDecodeContext * pCtx )
 
 Это возвращает то же, что и QCBORDecode_GetError(), а также сбрасывает состояние ошибки на `QCBOR_SUCCESS`.
 
-**Форма вызова [`QCBORDecode_GetAndResetError`](../document.lm2#L13116):**
+**Форма вызова [`QCBORDecode_GetAndResetError`](../document.lm2#L13750):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
@@ -497,9 +503,9 @@ document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItem` | `@c.QCBORItem` | [out] Место возврата товара. |
-| `pEncodedCBOR` | `@c.UsefulBufC` | [out] Место для возврата pointer и длины array.  Следующий элемент для декодирования должен быть array.  Будут возвращены закодированные byte array. Они могут быть декодированы другим instance декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItem` | `@QCBORItem` | [out] Место возврата товара. |
+| `pEncodedCBOR` | `@UsefulBufC` | [out] Место для возврата pointer и длины array.  Следующий элемент для декодирования должен быть array.  Будут возвращены закодированные byte array. Они могут быть декодированы другим instance декодера. |
 
 ```c
 static void QCBORDecode_GetArray ( QCBORDecodeContext * pCtx , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -526,9 +532,9 @@ QCBORDecode_GetArrayFromMapN() и QCBORDecode_GetArrayFromMapSZ() не влия�
 
 См. также QCBORDecode_EnterArray().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetArray`](../document.lm2#L10200):**
+**Форма вызова [`QCBORDecode_GetArray`](../document.lm2#L10262):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
@@ -546,18 +552,18 @@ document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncoded
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
-| `pEncodedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pItem` | `@QCBORItem` | — |
+| `pEncodedCBOR` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetArrayFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetArrayFromMapN`](../document.lm2#L8862):**
+**Форма вызова [`QCBORDecode_GetArrayFromMapN`](../document.lm2#L9626):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
@@ -577,18 +583,18 @@ document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pItem` | `@c.QCBORItem` | — |
-| `pEncodedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pItem` | `@QCBORItem` | — |
+| `pEncodedCBOR` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetArrayFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetArrayFromMapSZ`](../document.lm2#L9427):**
+**Форма вызова [`QCBORDecode_GetArrayFromMapSZ`](../document.lm2#L9090):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
@@ -608,9 +614,9 @@ document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pB64Text` | `@c.UsefulBufC` | [out] Декодированный текст в формате base64.  Это декодирует стандартный тег CBOR base64, integer номер тега 34 или закодированный CBOR, который не является тегом, то есть byte в кодировке base64, закодированные в текстовой string.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Обратите внимание, что это фактически не удаляет кодировку base64.  См. также `CBOR_TAG_B64`, QCBOREncode_AddB64Text(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pB64Text` | `@UsefulBufC` | [out] Декодированный текст в формате base64.  Это декодирует стандартный тег CBOR base64, integer номер тега 34 или закодированный CBOR, который не является тегом, то есть byte в кодировке base64, закодированные в текстовой string.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Обратите внимание, что это фактически не удаляет кодировку base64.  См. также `CBOR_TAG_B64`, QCBOREncode_AddB64Text(). |
 
 ```c
 static void QCBORDecode_GetB64 ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -620,9 +626,9 @@ static void QCBORDecode_GetB64 ( QCBORDecodeContext * pCtx , uint8_t uTagRequire
 
 QCBOR_TYPE_BASE64.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64`](../document.lm2#L9785):**
+**Форма вызова [`QCBORDecode_GetB64`](../document.lm2#L10692):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
@@ -640,18 +646,18 @@ document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pB64Text` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pB64Text` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetB64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64InMapN`](../document.lm2#L8671):**
+**Форма вызова [`QCBORDecode_GetB64InMapN`](../document.lm2#L9921):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
@@ -671,18 +677,18 @@ document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pB64Text` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pB64Text` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetB64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64InMapSZ`](../document.lm2#L9198):**
+**Форма вызова [`QCBORDecode_GetB64InMapSZ`](../document.lm2#L9377):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
@@ -702,9 +708,9 @@ document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pB64Text` | `@c.UsefulBufC` | [out] Декодированный текст в формате base64.  Это декодирует стандартный тег CBOR base64url, integer номер тега 33 или закодированный CBOR, который не является тегом, то есть byte в кодировке base64url, закодированные в текстовой string.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Обратите внимание, что это фактически не удаляет кодировку base64url.  См. также `CBOR_TAG_B64URL`, QCBOREncode_AddTB64URLText(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pB64Text` | `@UsefulBufC` | [out] Декодированный текст в формате base64.  Это декодирует стандартный тег CBOR base64url, integer номер тега 33 или закодированный CBOR, который не является тегом, то есть byte в кодировке base64url, закодированные в текстовой string.  См. `Decode`-Errors-Overview "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Обратите внимание, что это фактически не удаляет кодировку base64url.  См. также `CBOR_TAG_B64URL`, QCBOREncode_AddTB64URLText(). |
 
 ```c
 static void QCBORDecode_GetB64URL ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pB64Text )
@@ -714,9 +720,9 @@ static void QCBORDecode_GetB64URL ( QCBORDecodeContext * pCtx , uint8_t uTagRequ
 
 QCBOR_TYPE_BASE64URL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64URL`](../document.lm2#L9797):**
+**Форма вызова [`QCBORDecode_GetB64URL`](../document.lm2#L10704):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
@@ -734,18 +740,18 @@ document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pB64Text` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pB64Text` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetB64URLInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64URLInMapN`](../document.lm2#L8679):**
+**Форма вызова [`QCBORDecode_GetB64URLInMapN`](../document.lm2#L9929):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
@@ -765,18 +771,18 @@ document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pB64Text` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pB64Text` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetB64URLInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetB64URLInMapSZ`](../document.lm2#L9206):**
+**Форма вызова [`QCBORDecode_GetB64URLInMapSZ`](../document.lm2#L9385):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
@@ -796,10 +802,10 @@ document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pnMantissa` | `@c.int64_t` | [out] Мантисса. |
-| `pnExponent` | `@c.int64_t` | [out] Базовый показатель степени 2.  При этом декодируется стандартный большой CBOR float, integer номер тега 5 или закодированный CBOR, который не является тегом, но заимствует format содержимого.  Это то же самое, что и QCBORDecode_GetDecimalFraction(), с той важной разницей, что значение вычисляется по следующей формуле:  мантисса * ( 2 ** показатель степени )  Если мантисса представляет собой тег, представляющий собой положительное или отрицательное большое число, будет предпринята попытка вписать ее в int64_t, которым является `pnMantissa`, и установить ошибку переполнения, если она не подходит.  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут конвертировать большие числа с плавающей запятой.  См. также `CBOR_TAG_BIGFLOAT`, QCBOREncode_AddTBigFloat(), @ref QCBOR_TYPE_BIGFLOAT и QCBORDecode_GetBigFloatBig(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pnMantissa` | `@int64_t` | [out] Мантисса. |
+| `pnExponent` | `@int64_t` | [out] Базовый показатель степени 2.  При этом декодируется стандартный большой CBOR float, integer номер тега 5 или закодированный CBOR, который не является тегом, но заимствует format содержимого.  Это то же самое, что и QCBORDecode_GetDecimalFraction(), с той важной разницей, что значение вычисляется по следующей формуле:  мантисса * ( 2 ** показатель степени )  Если мантисса представляет собой тег, представляющий собой положительное или отрицательное большое число, будет предпринята попытка вписать ее в int64_t, которым является `pnMantissa`, и установить ошибку переполнения, если она не подходит.  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут конвертировать большие числа с плавающей запятой.  См. также `CBOR_TAG_BIGFLOAT`, QCBOREncode_AddTBigFloat(), @ref QCBOR_TYPE_BIGFLOAT и QCBORDecode_GetBigFloatBig(). |
 
 ```c
 void QCBORDecode_GetBigFloat ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -807,9 +813,9 @@ void QCBORDecode_GetBigFloat ( QCBORDecodeContext * pCtx , uint8_t uTagRequireme
 
 Раскодируйте следующий элемент как большой float.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloat`](../document.lm2#L10003):**
+**Форма вызова [`QCBORDecode_GetBigFloat`](../document.lm2#L10910):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -827,12 +833,12 @@ document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `MantissaBuffer` | `c.UsefulBuf` | [in] buffer, в который помещается мантисса. |
-| `pMantissa` | `@c.UsefulBufC` | [out] Большое число мантисса. |
-| `pbMantissaIsNegative` | `@c.bool` | [out] — это `true`, если `pMantissa` отрицательный. |
-| `pnExponent` | `@c.int64_t` | [out] Базовый показатель степени 2.  Это то же самое, что и QCBORDecode_GetDecimalFractionBig(), с той важной разницей, что значение вычисляется по следующей формуле:  мантисса * ( 2 ** показатель степени )  Здесь та же проблема с отрицательными мантиссами, что и у QCBORDecode_GetDecimalFractionBig().  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут конвертировать большие числа с плавающей запятой.  См. также `CBOR_TAG_BIGFLOAT`, QCBOREncode_AddTBigFloat(),. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `MantissaBuffer` | `UsefulBuf` | [in] buffer, в который помещается мантисса. |
+| `pMantissa` | `@UsefulBufC` | [out] Большое число мантисса. |
+| `pbMantissaIsNegative` | `@native_bool` | [out] — это `true`, если `pMantissa` отрицательный. |
+| `pnExponent` | `@int64_t` | [out] Базовый показатель степени 2.  Это то же самое, что и QCBORDecode_GetDecimalFractionBig(), с той важной разницей, что значение вычисляется по следующей формуле:  мантисса * ( 2 ** показатель степени )  Здесь та же проблема с отрицательными мантиссами, что и у QCBORDecode_GetDecimalFractionBig().  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут конвертировать большие числа с плавающей запятой.  См. также `CBOR_TAG_BIGFLOAT`, QCBOREncode_AddTBigFloat(),. |
 
 ```c
 void QCBORDecode_GetBigFloatBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
@@ -842,9 +848,9 @@ void QCBORDecode_GetBigFloatBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequir
 
 QCBOR_TYPE_BIGFLOAT и QCBORDecode_GetBigFloat().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloatBig`](../document.lm2#L9713):**
+**Форма вызова [`QCBORDecode_GetBigFloatBig`](../document.lm2#L10620):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -862,21 +868,21 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MantissaBuffer` | `c.UsefulBuf` | — |
-| `pMantissa` | `@c.UsefulBufC` | — |
-| `pbMantissaIsNegative` | `@c.bool` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MantissaBuffer` | `UsefulBuf` | — |
+| `pMantissa` | `@UsefulBufC` | — |
+| `pbMantissaIsNegative` | `@native_bool` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetBigFloatBigInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloatBigInMapN`](../document.lm2#L8620):**
+**Форма вызова [`QCBORDecode_GetBigFloatBigInMapN`](../document.lm2#L9870):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -896,21 +902,21 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MantissaBuffer` | `c.UsefulBuf` | — |
-| `pMantissa` | `@c.UsefulBufC` | — |
-| `pbMantissaIsNegative` | `@c.bool` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MantissaBuffer` | `UsefulBuf` | — |
+| `pMantissa` | `@UsefulBufC` | — |
+| `pbMantissaIsNegative` | `@native_bool` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetBigFloatBigInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloatBigInMapSZ`](../document.lm2#L9456):**
+**Форма вызова [`QCBORDecode_GetBigFloatBigInMapSZ`](../document.lm2#L9335):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -930,19 +936,19 @@ document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnMantissa` | `@c.int64_t` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnMantissa` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetBigFloatInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloatInMapN`](../document.lm2#L8838):**
+**Форма вызова [`QCBORDecode_GetBigFloatInMapN`](../document.lm2#L10088):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -962,19 +968,19 @@ document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnMantissa` | `@c.int64_t` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnMantissa` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetBigFloatInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBigFloatInMapSZ`](../document.lm2#L9396):**
+**Форма вызова [`QCBORDecode_GetBigFloatInMapSZ`](../document.lm2#L9544):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -994,10 +1000,10 @@ document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pValue` | `@c.UsefulBufC` | [out] Возвращаемое большое число. |
-| `pbIsNegative` | `@c.bool` | [out] — это `true`, если большое число отрицательное. Это действительно только в том случае, если `uTagRequirement` |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pValue` | `@UsefulBufC` | [out] Возвращаемое большое число. |
+| `pbIsNegative` | `@native_bool` | [out] — это `true`, если большое число отрицательное. Это действительно только в том случае, если `uTagRequirement` |
 
 ```c
 void QCBORDecode_GetBignum ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
@@ -1028,9 +1034,9 @@ QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), кот�
 QCBOREncode_AddTPositiveBignum(), QCBOREncode_AddTNegativeBignum(),
 QCBOR_TYPE_POSBIGNUM  и `QCBOR_TYPE_NEGBIGNUM`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBignum`](../document.lm2#L9939):**
+**Форма вызова [`QCBORDecode_GetBignum`](../document.lm2#L10846):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
@@ -1048,19 +1054,19 @@ document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pValue` | `@c.UsefulBufC` | — |
-| `pbIsNegative` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pValue` | `@UsefulBufC` | — |
+| `pbIsNegative` | `@native_bool` | — |
 
 ```c
 void QCBORDecode_GetBignumInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBignumInMapN`](../document.lm2#L8790):**
+**Форма вызова [`QCBORDecode_GetBignumInMapN`](../document.lm2#L10040):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
@@ -1080,19 +1086,19 @@ document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pValue` | `@c.UsefulBufC` | — |
-| `pbIsNegative` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pValue` | `@UsefulBufC` | — |
+| `pbIsNegative` | `@native_bool` | — |
 
 ```c
 void QCBORDecode_GetBignumInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBignumInMapSZ`](../document.lm2#L9142):**
+**Форма вызова [`QCBORDecode_GetBignumInMapSZ`](../document.lm2#L9496):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
@@ -1112,9 +1118,9 @@ document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pUUID` | `@c.UsefulBufC` | [out] Раскодированный UUID  При этом декодируется стандартный тег CBOR UUID tag, integer номер тега 37 или закодированный CBOR, который не является тегом, то есть UUID, закодированный в байтовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_BIN_UUID`, QCBOREncode_AddTBinaryUUID() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pUUID` | `@UsefulBufC` | [out] Раскодированный UUID  При этом декодируется стандартный тег CBOR UUID tag, integer номер тега 37 или закодированный CBOR, который не является тегом, то есть UUID, закодированный в байтовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_BIN_UUID`, QCBOREncode_AddTBinaryUUID() and. |
 
 ```c
 static void QCBORDecode_GetBinaryUUID ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pUUID )
@@ -1124,9 +1130,9 @@ static void QCBORDecode_GetBinaryUUID ( QCBORDecodeContext * pCtx , uint8_t uTag
 
 QCBOR_TYPE_UUID.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBinaryUUID`](../document.lm2#L9903):**
+**Форма вызова [`QCBORDecode_GetBinaryUUID`](../document.lm2#L10810):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
@@ -1144,18 +1150,18 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pUUID` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pUUID` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetBinaryUUIDInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pUUID )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBinaryUUIDInMapN`](../document.lm2#L8757):**
+**Форма вызова [`QCBORDecode_GetBinaryUUIDInMapN`](../document.lm2#L10007):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
@@ -1175,18 +1181,18 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pUUID` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pUUID` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetBinaryUUIDInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pUUID )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBinaryUUIDInMapSZ`](../document.lm2#L9284):**
+**Форма вызова [`QCBORDecode_GetBinaryUUIDInMapSZ`](../document.lm2#L9463):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
@@ -1206,8 +1212,8 @@ document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pbBool` | `@c.bool` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен быть либо простым значением CBOR (type CBOR 7) `true` , либо `false.`).  См. `Decode`-Ошибки-Обзор "Decode Errors Overview". Если элемент CBOR для декодирования не имеет значения true или false, устанавливается ошибка @ref QCBOR_ERR_UNEXPECTED_TYPE. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pbBool` | `@native_bool` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен быть либо простым значением CBOR (type CBOR 7) `true` , либо `false.`).  См. `Decode`-Ошибки-Обзор "Decode Errors Overview". Если элемент CBOR для декодирования не имеет значения true или false, устанавливается ошибка @ref QCBOR_ERR_UNEXPECTED_TYPE. |
 
 ```c
 void QCBORDecode_GetBool ( QCBORDecodeContext * pCtx , bool * pbBool )
@@ -1217,9 +1223,9 @@ void QCBORDecode_GetBool ( QCBORDecodeContext * pCtx , bool * pbBool )
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBool`](../document.lm2#L10250):**
+**Форма вызова [`QCBORDecode_GetBool`](../document.lm2#L10409):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
@@ -1237,17 +1243,17 @@ document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pbBool` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pbBool` | `@native_bool` | — |
 
 ```c
 void QCBORDecode_GetBoolInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , bool * pbBool )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBoolInMapN`](../document.lm2#L8908):**
+**Форма вызова [`QCBORDecode_GetBoolInMapN`](../document.lm2#L9698):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
@@ -1267,9 +1273,9 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pbBool` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pbBool` | `@native_bool` | — |
 
 ```c
 void QCBORDecode_GetBoolInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , bool * pbBool )
@@ -1277,9 +1283,9 @@ void QCBORDecode_GetBoolInMapSZ ( QCBORDecodeContext * pCtx , const char * szLab
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetBoolInMapSZ`](../document.lm2#L9298):**
+**Форма вызова [`QCBORDecode_GetBoolInMapSZ`](../document.lm2#L9163):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
@@ -1297,8 +1303,8 @@ document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pBytes` | `@c.UsefulBufC` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен представлять собой string byte CBOR type 2.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  Если декодируемый элемент CBOR не является байтовой string, |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pBytes` | `@UsefulBufC` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен представлять собой string byte CBOR type 2.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  Если декодируемый элемент CBOR не является байтовой string, |
 
 ```c
 static void QCBORDecode_GetByteString ( QCBORDecodeContext * pCtx , UsefulBufC * pBytes )
@@ -1308,9 +1314,9 @@ static void QCBORDecode_GetByteString ( QCBORDecodeContext * pCtx , UsefulBufC *
 
 Установлена ошибка QCBOR_ERR_UNEXPECTED_TYPE.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetByteString`](../document.lm2#L10223):**
+**Форма вызова [`QCBORDecode_GetByteString`](../document.lm2#L10301):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
@@ -1328,17 +1334,17 @@ document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pBytes` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pBytes` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetByteStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , UsefulBufC * pBytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetByteStringInMapN`](../document.lm2#L8883):**
+**Форма вызова [`QCBORDecode_GetByteStringInMapN`](../document.lm2#L9647):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
@@ -1358,17 +1364,17 @@ document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pBytes` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pBytes` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetByteStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , UsefulBufC * pBytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetByteStringInMapSZ`](../document.lm2#L9171):**
+**Форма вызова [`QCBORDecode_GetByteStringInMapSZ`](../document.lm2#L9111):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
@@ -1388,9 +1394,9 @@ document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pDateString` | `@c.UsefulBufC` | [out] Декодированная дата.  При этом декодируется стандартный строковый тег даты/времени CBOR, integer номер тега 0 или закодированный CBOR, который не является тегом, но заимствует format содержимого string даты.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DATE_STRING`, QCBOREncode_AddDateString() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pDateString` | `@UsefulBufC` | [out] Декодированная дата.  При этом декодируется стандартный строковый тег даты/времени CBOR, integer номер тега 0 или закодированный CBOR, который не является тегом, но заимствует format содержимого string даты.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DATE_STRING`, QCBOREncode_AddDateString() and. |
 
 ```c
 static void QCBORDecode_GetDateString ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1400,9 +1406,9 @@ static void QCBORDecode_GetDateString ( QCBORDecodeContext * pCtx , uint8_t uTag
 
 QCBOR_TYPE_DATE_STRING.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDateString`](../document.lm2#L9844):**
+**Форма вызова [`QCBORDecode_GetDateString`](../document.lm2#L10751):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
@@ -1420,18 +1426,18 @@ document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pDateString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pDateString` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetDateStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDateStringInMapN`](../document.lm2#L8707):**
+**Форма вызова [`QCBORDecode_GetDateStringInMapN`](../document.lm2#L9957):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
@@ -1451,18 +1457,18 @@ document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pDateString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pDateString` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetDateStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDateStringInMapSZ`](../document.lm2#L9234):**
+**Форма вызова [`QCBORDecode_GetDateStringInMapSZ`](../document.lm2#L9413):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
@@ -1482,9 +1488,9 @@ document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pDateString` | `@c.UsefulBufC` | [out] Декодированная дата.  При этом декодируется строковый тег CBOR, содержащий только дату, integer номер тега 1004 или закодированный CBOR, который не является тегом, но заимствует format строкового содержимого только с датой. Пример format: "1985-04-12".  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DAYS_STRING`, QCBOREncode_AddDaysString() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pDateString` | `@UsefulBufC` | [out] Декодированная дата.  При этом декодируется строковый тег CBOR, содержащий только дату, integer номер тега 1004 или закодированный CBOR, который не является тегом, но заимствует format строкового содержимого только с датой. Пример format: "1985-04-12".  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DAYS_STRING`, QCBOREncode_AddDaysString() and. |
 
 ```c
 static void QCBORDecode_GetDaysString ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pDateString )
@@ -1494,9 +1500,9 @@ static void QCBORDecode_GetDaysString ( QCBORDecodeContext * pCtx , uint8_t uTag
 
 QCBOR_TYPE_DAYS_STRING.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDaysString`](../document.lm2#L9855):**
+**Форма вызова [`QCBORDecode_GetDaysString`](../document.lm2#L10762):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
@@ -1514,18 +1520,18 @@ document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pDateString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pDateString` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetDaysStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDaysStringInMapN`](../document.lm2#L8715):**
+**Форма вызова [`QCBORDecode_GetDaysStringInMapN`](../document.lm2#L9965):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
@@ -1545,18 +1551,18 @@ document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pDateString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pDateString` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetDaysStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDaysStringInMapSZ`](../document.lm2#L9242):**
+**Форма вызова [`QCBORDecode_GetDaysStringInMapSZ`](../document.lm2#L9421):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
@@ -1576,10 +1582,10 @@ document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pnMantissa` | `@c.int64_t` | [out] Мантисса. |
-| `pnExponent` | `@c.int64_t` | [out] Базовый показатель степени 10.  При этом декодируется стандартная десятичная дробь CBOR, integer номер тега 4 или закодированный CBOR, который не является тегом, но заимствует format содержимого.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  Значение этого рассчитывается по формуле:  мантисса * ( 10 ** показатель степени )  В закодированном CBOR мантисса может иметь type CBOR 0 (положительное integer), type 1 (отрицательное integer), type 2 тег 2 (положительное большое число) или type 2 тег. 3 (большое отрицательное число). Эта реализация попытается преобразовать мантиссу для всех них в @c int64_t. Если значение не подходит, будет установлено `QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW` или `QCBOR_ERR_BAD_EXP_AND_MANTISSA`.  Эта реализация ограничивает показатель степени между `INT64_MIN` и |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pnMantissa` | `@int64_t` | [out] Мантисса. |
+| `pnExponent` | `@int64_t` | [out] Базовый показатель степени 10.  При этом декодируется стандартная десятичная дробь CBOR, integer номер тега 4 или закодированный CBOR, который не является тегом, но заимствует format содержимого.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  Значение этого рассчитывается по формуле:  мантисса * ( 10 ** показатель степени )  В закодированном CBOR мантисса может иметь type CBOR 0 (положительное integer), type 1 (отрицательное integer), type 2 тег 2 (положительное большое число) или type 2 тег. 3 (большое отрицательное число). Эта реализация попытается преобразовать мантиссу для всех них в @c int64_t. Если значение не подходит, будет установлено `QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW` или `QCBOR_ERR_BAD_EXP_AND_MANTISSA`.  Эта реализация ограничивает показатель степени между `INT64_MIN` и |
 
 ```c
 void QCBORDecode_GetDecimalFraction ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
@@ -1602,9 +1608,9 @@ QCBOREncode_AddTDecimalFraction(), `QCBOR_TYPE_DECIMAL_FRACTION`
 
 Если установлен QCBOR_DISABLE_TAGS, единственным вводом, который будет декодирован, является array из двух целых чисел. Будет установлена ​​ошибка, если array предшествует номер тега или если мантисса является большим числом.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFraction`](../document.lm2#L10019):**
+**Форма вызова [`QCBORDecode_GetDecimalFraction`](../document.lm2#L10926):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -1622,12 +1628,12 @@ document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `MantissaBuffer` | `c.UsefulBuf` | [in] buffer, в который помещается мантисса. |
-| `pMantissa` | `@c.UsefulBufC` | [out] Большое число мантисса. |
-| `pbMantissaIsNegative` | `@c.bool` | [out] — это `true`, если `pMantissa` отрицательный. |
-| `pnExponent` | `@c.int64_t` | [out] Базовый показатель степени 10.  Это то же самое, что и QCBORDecode_GetDecimalFraction(), за исключением того, что мантисса возвращается в виде большого числа.  В закодированном CBOR мантисса может быть type 0 (положительное integer), type 1 (отрицательное integer), тега type 2 2 (большое положительное число) или тега type 2 3. (отрицательное большое число). Эта реализация преобразует все это в большое число. Ограничением этого преобразования является размер `MantissaBuffer.`.  Возвращенная мантисса не имеет offset, равного единице, если она отрицательная. Чтобы получить истинное значение, необходимо добавить его к `*pMantissa` (что требует некоторых арифметических действий с большими числами и может увеличить его длину на единицу).  Для QCBOR до версии 1.5 в этой function была ошибка, из-за которой к отрицательной мантиссе иногда применялось offset на единицу, что делало эту function несколько бесполезной для отрицательных мантисс. В частности, если декодируемый CBOR было integer type 1, было применено offset, а когда это был тег 3, offset не применялось. Возможно, тег 3 может содержать значение в диапазоне integer type 1. `QCBORExpAndMantissa` верен и может использоваться вместо этого.  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут преобразовывать десятичные дроби.  См. также `CBOR_TAG_DECIMAL_FRACTION`, QCBOREncode_AddTDecimalFraction(), `QCBOR_TYPE_DECIMAL_FRACTION`  и QCBORDecode_GetDecimalFraction(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `MantissaBuffer` | `UsefulBuf` | [in] buffer, в который помещается мантисса. |
+| `pMantissa` | `@UsefulBufC` | [out] Большое число мантисса. |
+| `pbMantissaIsNegative` | `@native_bool` | [out] — это `true`, если `pMantissa` отрицательный. |
+| `pnExponent` | `@int64_t` | [out] Базовый показатель степени 10.  Это то же самое, что и QCBORDecode_GetDecimalFraction(), за исключением того, что мантисса возвращается в виде большого числа.  В закодированном CBOR мантисса может быть type 0 (положительное integer), type 1 (отрицательное integer), тега type 2 2 (большое положительное число) или тега type 2 3. (отрицательное большое число). Эта реализация преобразует все это в большое число. Ограничением этого преобразования является размер `MantissaBuffer.`.  Возвращенная мантисса не имеет offset, равного единице, если она отрицательная. Чтобы получить истинное значение, необходимо добавить его к `*pMantissa` (что требует некоторых арифметических действий с большими числами и может увеличить его длину на единицу).  Для QCBOR до версии 1.5 в этой function была ошибка, из-за которой к отрицательной мантиссе иногда применялось offset на единицу, что делало эту function несколько бесполезной для отрицательных мантисс. В частности, если декодируемый CBOR было integer type 1, было применено offset, а когда это был тег 3, offset не применялось. Возможно, тег 3 может содержать значение в диапазоне integer type 1. `QCBORExpAndMantissa` верен и может использоваться вместо этого.  См. также QCBORDecode_GetInt64ConvertAll(), QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут преобразовывать десятичные дроби.  См. также `CBOR_TAG_DECIMAL_FRACTION`, QCBOREncode_AddTDecimalFraction(), `QCBOR_TYPE_DECIMAL_FRACTION`  и QCBORDecode_GetDecimalFraction(). |
 
 ```c
 void QCBORDecode_GetDecimalFractionBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
@@ -1635,9 +1641,9 @@ void QCBORDecode_GetDecimalFractionBig ( QCBORDecodeContext * pCtx , uint8_t uTa
 
 Декодируйте следующий элемент как десятичную дробь с большой мантиссой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFractionBig`](../document.lm2#L9737):**
+**Форма вызова [`QCBORDecode_GetDecimalFractionBig`](../document.lm2#L10644):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -1655,21 +1661,21 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagReq
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MantissaBuffer` | `c.UsefulBuf` | — |
-| `pbMantissaIsNegative` | `@c.UsefulBufC` | — |
-| `pbIsNegative` | `@c.bool` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MantissaBuffer` | `UsefulBuf` | — |
+| `pbMantissaIsNegative` | `@UsefulBufC` | — |
+| `pbIsNegative` | `@native_bool` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetDecimalFractionBigInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pbMantissaIsNegative , bool * pbIsNegative , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFractionBigInMapN`](../document.lm2#L8640):**
+**Форма вызова [`QCBORDecode_GetDecimalFractionBigInMapN`](../document.lm2#L9890):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
@@ -1689,21 +1695,21 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MantissaBuffer` | `c.UsefulBuf` | — |
-| `pMantissa` | `@c.UsefulBufC` | — |
-| `pbMantissaIsNegative` | `@c.bool` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MantissaBuffer` | `UsefulBuf` | — |
+| `pMantissa` | `@UsefulBufC` | — |
+| `pbMantissaIsNegative` | `@native_bool` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetDecimalFractionBigInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../document.lm2#L9467):**
+**Форма вызова [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../document.lm2#L9346):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
@@ -1723,19 +1729,19 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnMantissa` | `@c.int64_t` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnMantissa` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetDecimalFractionInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFractionInMapN`](../document.lm2#L8847):**
+**Форма вызова [`QCBORDecode_GetDecimalFractionInMapN`](../document.lm2#L10097):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -1755,19 +1761,19 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnMantissa` | `@c.int64_t` | — |
-| `pnExponent` | `@c.int64_t` | — |
+| `pMe` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnMantissa` | `@int64_t` | — |
+| `pnExponent` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetDecimalFractionInMapSZ ( QCBORDecodeContext * pMe , const char * szLabel , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDecimalFractionInMapSZ`](../document.lm2#L9412):**
+**Форма вызова [`QCBORDecode_GetDecimalFractionInMapSZ`](../document.lm2#L9560):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
@@ -1787,7 +1793,7 @@ document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
 | `pValue` | `@double` | [out] Возвращаемое значение с плавающей запятой.  Элемент данных CBOR для декодирования должен быть значением с плавающей запятой половинной точности, single precision или точности double. Если нет |
 
 ```c
@@ -1804,9 +1810,9 @@ QCBOR_ERR_UNEXPECTED_TYPE установлен.
 
 См. также QCBORDecode_GetDoubleConvert() и QCBORDecode_GetDoubleConvertAll().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDouble`](../document.lm2#L10305):**
+**Форма вызова [`QCBORDecode_GetDouble`](../document.lm2#L10381):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
@@ -1824,8 +1830,8 @@ document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
 | `pdValue` | `@double` | [out] Возвращаемое значение с плавающей запятой.  Это позволит декодировать integer CBOR и числа с плавающей запятой, возвращая их как число double с плавающей запятой. Эта function поддерживает |
 
 ```c
@@ -1846,9 +1852,9 @@ static void QCBORDecode_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t 
 
 См. также QCBORDecode_GetDouble() и QCBORDecode_GetDoubleConvertAll().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvert`](../document.lm2#L9651):**
+**Форма вызова [`QCBORDecode_GetDoubleConvert`](../document.lm2#L10473):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
@@ -1866,8 +1872,8 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertType
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
 | `pdValue` | `@double` | [out] Возвращаемое значение с плавающей запятой.  Это то же самое, что и QCBORDecode_GetDoubleConvert(), но поддерживает гораздо больше преобразований за счет привязки большего количества объектного кода. Поддерживаемые type преобразования: `QCBOR_CONVERT_TYPE_XINT64`, |
 
 ```c
@@ -1885,9 +1891,9 @@ QCBOR_CONVERT_TYPE_DECIMAL_FRACTION  и QCBOR_CONVERT_TYPE_BIGFLOAT.
 
 См. также QCBORDecode_GetDoubleConvert() и QCBORDecode_GetDoubleConvert().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvertAll`](../document.lm2#L9661):**
+**Форма вызова [`QCBORDecode_GetDoubleConvertAll`](../document.lm2#L10483):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
@@ -1905,18 +1911,18 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 void QCBORDecode_GetDoubleConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvertAllInMapN`](../document.lm2#L8573):**
+**Форма вызова [`QCBORDecode_GetDoubleConvertAllInMapN`](../document.lm2#L9740):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
@@ -1936,18 +1942,18 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 void QCBORDecode_GetDoubleConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../document.lm2#L9101):**
+**Форма вызова [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../document.lm2#L9205):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
@@ -1967,18 +1973,18 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 static void QCBORDecode_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvertInMapN`](../document.lm2#L8581):**
+**Форма вызова [`QCBORDecode_GetDoubleConvertInMapN`](../document.lm2#L9748):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
@@ -1998,18 +2004,18 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 static void QCBORDecode_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleConvertInMapSZ`](../document.lm2#L9109):**
+**Форма вызова [`QCBORDecode_GetDoubleConvertInMapSZ`](../document.lm2#L9213):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
@@ -2029,17 +2035,17 @@ document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 static void QCBORDecode_GetDoubleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleInMapN`](../document.lm2#L8961):**
+**Форма вызова [`QCBORDecode_GetDoubleInMapN`](../document.lm2#L9672):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
@@ -2059,17 +2065,17 @@ document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `pdValue` | `@double` | — |
 
 ```c
 static void QCBORDecode_GetDoubleInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , double * pdValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetDoubleInMapSZ`](../document.lm2#L9480):**
+**Форма вызова [`QCBORDecode_GetDoubleInMapSZ`](../document.lm2#L9136):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
@@ -2089,9 +2095,9 @@ document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pnTime` | `@c.int64_t` | [out] Раскодированная дата эпохи.  Это декодирует стандартный тег даты/времени эпохи CBOR, integer номер тега 1. Это также будет декодировать любое integer или число с плавающей запятой как дату эпохи (тег 1 дата эпохи — это просто integer или число с плавающей запятой).  Это установит `QCBOR_ERR_DATE_OVERFLOW`, если входное integer не помещается в `int64_t.`. Обратите внимание, что `int64_t` может представлять диапазон более 500 миллиардов лет с разрешением в одну секунду.  Даты с плавающей запятой всегда возвращаются в виде `int64_t.`. Дробная часть отбрасывается.  Если входные данные представляют собой дату с плавающей запятой, а библиотека QCBOR скомпилирована с отключенными некоторыми или всеми function плавающей запятой, будут установлены следующие ошибки.  Если ввод имеет половинную точность и половинная точность отключена, устанавливается `QCBOR_ERR_HALF_PRECISION_DISABLED`. Этой function требуется аппаратная поддержка плавающей запятой для преобразования значения с плавающей запятой в integer, поэтому, если плавающая запятая HW отключена, устанавливается `QCBOR_ERR_HW_FLOAT_DISABLED`. Если все операции с плавающей запятой отключены, устанавливается `QCBOR_ERR_ALL_FLOAT_DISABLED`.  Предыдущая версия этой function возвращала |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pnTime` | `@int64_t` | [out] Раскодированная дата эпохи.  Это декодирует стандартный тег даты/времени эпохи CBOR, integer номер тега 1. Это также будет декодировать любое integer или число с плавающей запятой как дату эпохи (тег 1 дата эпохи — это просто integer или число с плавающей запятой).  Это установит `QCBOR_ERR_DATE_OVERFLOW`, если входное integer не помещается в `int64_t.`. Обратите внимание, что `int64_t` может представлять диапазон более 500 миллиардов лет с разрешением в одну секунду.  Даты с плавающей запятой всегда возвращаются в виде `int64_t.`. Дробная часть отбрасывается.  Если входные данные представляют собой дату с плавающей запятой, а библиотека QCBOR скомпилирована с отключенными некоторыми или всеми function плавающей запятой, будут установлены следующие ошибки.  Если ввод имеет половинную точность и половинная точность отключена, устанавливается `QCBOR_ERR_HALF_PRECISION_DISABLED`. Этой function требуется аппаратная поддержка плавающей запятой для преобразования значения с плавающей запятой в integer, поэтому, если плавающая запятая HW отключена, устанавливается `QCBOR_ERR_HW_FLOAT_DISABLED`. Если все операции с плавающей запятой отключены, устанавливается `QCBOR_ERR_ALL_FLOAT_DISABLED`.  Предыдущая версия этой function возвращала |
 
 ```c
 void QCBORDecode_GetEpochDate ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnTime )
@@ -2111,9 +2117,9 @@ QCBOR_ERR_FLOAT_DATE_DISABLED в некоторых, но не во всех с�
 
 Открытая function, см. заголовок файла qcbor/qcbor_spiffy_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDate`](../document.lm2#L9980):**
+**Форма вызова [`QCBORDecode_GetEpochDate`](../document.lm2#L10887):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
@@ -2131,10 +2137,10 @@ document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnTime` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnTime` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetEpochDateInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnTime )
@@ -2142,9 +2148,9 @@ void QCBORDecode_GetEpochDateInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel
 
 Открытая function, см. заголовок файла qcbor/qcbor_spiffy_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDateInMapN`](../document.lm2#L8821):**
+**Форма вызова [`QCBORDecode_GetEpochDateInMapN`](../document.lm2#L10071):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
@@ -2162,10 +2168,10 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnTime` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnTime` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetEpochDateInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnTime )
@@ -2173,9 +2179,9 @@ void QCBORDecode_GetEpochDateInMapSZ ( QCBORDecodeContext * pCtx , const char * 
 
 Открытая function, см. заголовок файла qcbor/qcbor_spiffy_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDateInMapSZ`](../document.lm2#L9361):**
+**Форма вызова [`QCBORDecode_GetEpochDateInMapSZ`](../document.lm2#L9527):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
@@ -2193,9 +2199,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pnDays` | `@c.int64_t` | [out] Раскодированная дата эпохи.  При этом декодируется тег даты эпохи CBOR, integer номер тега 100 или закодированный CBOR, который не является тегом, но заимствует format содержимого. Дата — это количество дней (а не количество секунд) до или после января 1, 1970.  . См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DAYS_EPOCH`, QCBOREncode_AddTDaysEpoch() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pnDays` | `@int64_t` | [out] Раскодированная дата эпохи.  При этом декодируется тег даты эпохи CBOR, integer номер тега 100 или закодированный CBOR, который не является тегом, но заимствует format содержимого. Дата — это количество дней (а не количество секунд) до или после января 1, 1970.  . См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_DAYS_EPOCH`, QCBOREncode_AddTDaysEpoch() and. |
 
 ```c
 void QCBORDecode_GetEpochDays ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnDays )
@@ -2207,9 +2213,9 @@ QCBOR_TYPE_DAYS_EPOCH.
 
 Открытая function, см. заголовок qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDays`](../document.lm2#L9957):**
+**Форма вызова [`QCBORDecode_GetEpochDays`](../document.lm2#L10864):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
@@ -2227,10 +2233,10 @@ document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnDays` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnDays` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetEpochDaysInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnDays )
@@ -2238,9 +2244,9 @@ void QCBORDecode_GetEpochDaysInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel
 
 Открытая function, см. заголовок qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDaysInMapN`](../document.lm2#L8806):**
+**Форма вызова [`QCBORDecode_GetEpochDaysInMapN`](../document.lm2#L10056):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
@@ -2258,10 +2264,10 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pnDays` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pnDays` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetEpochDaysInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnDays )
@@ -2269,9 +2275,9 @@ void QCBORDecode_GetEpochDaysInMapSZ ( QCBORDecodeContext * pCtx , const char * 
 
 Открытая function, см. заголовок qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetEpochDaysInMapSZ`](../document.lm2#L9346):**
+**Форма вызова [`QCBORDecode_GetEpochDaysInMapSZ`](../document.lm2#L9512):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
@@ -2289,7 +2295,9 @@ document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 static QCBORError QCBORDecode_GetError ( QCBORDecodeContext * pCtx )
@@ -2309,7 +2317,7 @@ static QCBORError QCBORDecode_GetError ( QCBORDecodeContext * pCtx )
 
 Некоторые ошибки, такие как переполнение integer преобразования, format string даты, могут не влиять на поток протокола. Декодер протокола, возможно, захочет продолжить работу, даже если они возникнут. В этом случае QCBORDecode_GetAndResetError() может быть вызван после получения этих элементов данных.
 
-**Форма вызова [`QCBORDecode_GetError`](../document.lm2#L13131):**
+**Форма вызова [`QCBORDecode_GetError`](../document.lm2#L13765):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
@@ -2327,8 +2335,8 @@ document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pnValue` | `@c.int64_t` | [out] Возвращаемое integer со знаком 64.  Элемент данных CBOR для декодирования должен быть положительным или отрицательным integer (основной type CBOR 0 или 1). В противном случае устанавливается `QCBOR_ERR_UNEXPECTED_TYPE`.  Если integer CBOR слишком велико или слишком мало для размещения в int64_t, появится ошибка `QCBOR_ERR_INT_OVERFLOW` или |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pnValue` | `@int64_t` | [out] Возвращаемое integer со знаком 64.  Элемент данных CBOR для декодирования должен быть положительным или отрицательным integer (основной type CBOR 0 или 1). В противном случае устанавливается `QCBOR_ERR_UNEXPECTED_TYPE`.  Если integer CBOR слишком велико или слишком мало для размещения в int64_t, появится ошибка `QCBOR_ERR_INT_OVERFLOW` или |
 
 ```c
 static void QCBORDecode_GetInt64 ( QCBORDecodeContext * pCtx , int64_t * pnValue )
@@ -2343,9 +2351,9 @@ QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW установлен.  Обратите в�
 См. также QCBORDecode_GetUInt64(), QCBORDecode_GetInt64Convert(),
 QCBORDecode_GetInt64ConvertAll()  и QCBORDecode_GetDoubleConvert().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64`](../document.lm2#L10264):**
+**Форма вызова [`QCBORDecode_GetInt64`](../document.lm2#L10395):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
@@ -2363,9 +2371,9 @@ document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
-| `pnValue` | `@c.int64_t` | [out] Возвращаемое integer со знаком 64. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
+| `pnValue` | `@int64_t` | [out] Возвращаемое integer со знаком 64. |
 
 ```c
 static void QCBORDecode_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2388,9 +2396,9 @@ QCBOR_ERR_UNEXPECTED_TYPE , это установлено.
 
 См. также QCBORDecode_GetInt64ConvertAll(), который выполнит те же преобразования, что и этот, и многое другое за счет добавления большего количества объектного кода в ваш исполняемый файл.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64Convert`](../document.lm2#L9565):**
+**Форма вызова [`QCBORDecode_GetInt64Convert`](../document.lm2#L10513):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
@@ -2408,9 +2416,9 @@ document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
-| `pnValue` | `@c.int64_t` | [out] Возвращаемое integer со знаком 64.  Это то же самое, что QCBORDecode_GetInt64Convert(), но дополнительно поддерживает преобразование из положительных и отрицательных больших чисел, десятичных дробей и больших чисел с плавающей запятой, включая десятичные дроби и большие числа с плавающей запятой, которые используют большие числа. Поддерживаемые type преобразования: |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
+| `pnValue` | `@int64_t` | [out] Возвращаемое integer со знаком 64.  Это то же самое, что QCBORDecode_GetInt64Convert(), но дополнительно поддерживает преобразование из положительных и отрицательных больших чисел, десятичных дробей и больших чисел с плавающей запятой, включая десятичные дроби и большие числа с плавающей запятой, которые используют большие числа. Поддерживаемые type преобразования: |
 
 ```c
 void QCBORDecode_GetInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue )
@@ -2432,9 +2440,9 @@ QCBOR_CONVERT_TYPE_DECIMAL_FRACTION  и QCBOR_CONVERT_TYPE_BIGFLOAT.
 
 Это использует теги CBOR для идентификации больших чисел, десятичных дробей и больших чисел с плавающей запятой. Он не будет пытаться декодировать CBOR, не являющийся тегом, который может быть одним из них.  (Если установлен QCBOR_DISABLE_TAGS, это фактически то же самое, что и QCBORDecode_GetInt64Convert(), поскольку все дополнительные type чисел, которые этот декодирует, являются тегами).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64ConvertAll`](../document.lm2#L9576):**
+**Форма вызова [`QCBORDecode_GetInt64ConvertAll`](../document.lm2#L10524):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
@@ -2452,18 +2460,18 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTy
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64ConvertAllInMapN`](../document.lm2#L8490):**
+**Форма вызова [`QCBORDecode_GetInt64ConvertAllInMapN`](../document.lm2#L9781):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
@@ -2483,18 +2491,18 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 void QCBORDecode_GetInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../document.lm2#L9030):**
+**Форма вызова [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../document.lm2#L9246):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
@@ -2514,18 +2522,18 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 static void QCBORDecode_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64ConvertInMapN`](../document.lm2#L8498):**
+**Форма вызова [`QCBORDecode_GetInt64ConvertInMapN`](../document.lm2#L9789):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
@@ -2545,18 +2553,18 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 static void QCBORDecode_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64ConvertInMapSZ`](../document.lm2#L9038):**
+**Форма вызова [`QCBORDecode_GetInt64ConvertInMapSZ`](../document.lm2#L9254):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
@@ -2576,17 +2584,17 @@ document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 static void QCBORDecode_GetInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64InMapN`](../document.lm2#L8921):**
+**Форма вызова [`QCBORDecode_GetInt64InMapN`](../document.lm2#L9685):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
@@ -2606,17 +2614,17 @@ document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pnValue` | `@c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pnValue` | `@int64_t` | — |
 
 ```c
 static void QCBORDecode_GetInt64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , int64_t * pnValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetInt64InMapSZ`](../document.lm2#L9086):**
+**Форма вызова [`QCBORDecode_GetInt64InMapSZ`](../document.lm2#L9149):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
@@ -2636,10 +2644,10 @@ document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `nLabel` | `c.int64_t` | [in] integer метка. |
-| `uQcborType` | `c.uint8_t` | [in] type QCBOR. Один из `QCBOR_TYPE_XXX.` |
-| `pItem` | `@c.QCBORItem` | [out] Возвращенный товар.  Чтобы использовать эту возможность, необходимо ввести карту. Если нет |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `nLabel` | `int64_t` | [in] integer метка. |
+| `uQcborType` | `uint8_t` | [in] type QCBOR. Один из `QCBOR_TYPE_XXX.` |
+| `pItem` | `@QCBORItem` | [out] Возвращенный товар.  Чтобы использовать эту возможность, необходимо ввести карту. Если нет |
 
 ```c
 void QCBORDecode_GetItemInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uQcborType , QCBORItem * pItem )
@@ -2666,9 +2674,9 @@ QCBOR_TYPE_ANY можно указать для поиска label без про
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetItemInMapN`](../document.lm2#L8656):**
+**Форма вызова [`QCBORDecode_GetItemInMapN`](../document.lm2#L9906):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
@@ -2686,10 +2694,10 @@ document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uQcborType` | `c.uint8_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uQcborType` | `uint8_t` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_GetItemInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uQcborType , QCBORItem * pItem )
@@ -2697,9 +2705,9 @@ void QCBORDecode_GetItemInMapSZ ( QCBORDecodeContext * pCtx , const char * szLab
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetItemInMapSZ`](../document.lm2#L9158):**
+**Форма вызова [`QCBORDecode_GetItemInMapSZ`](../document.lm2#L9362):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
@@ -2717,8 +2725,8 @@ document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItemList` | `@c.QCBORItem` | [in,out] При вводе элементы для поиска. На выходе возвращаемые элементы. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItemList` | `@QCBORItem` | [in,out] При вводе элементы для поиска. На выходе возвращаемые элементы. |
 
 ```c
 void QCBORDecode_GetItemsInMap ( QCBORDecodeContext * pCtx , QCBORItem * pItemList )
@@ -2762,11 +2770,11 @@ pItemList — это array, содержащий до `QCBOR_DECODE_MAX_GET_ITEM
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 sa: QCBORDecode_GetItemInMapN(), QCBORDecode_GetItemInMapSZ()  и QCBORDecode_GetItemsInMapWithCallback().
 
-**Форма вызова [`QCBORDecode_GetItemsInMap`](../document.lm2#L10085):**
+**Форма вызова [`QCBORDecode_GetItemsInMap`](../document.lm2#L10163):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
@@ -2784,10 +2792,10 @@ document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItemList` | `@c.QCBORItem` | [in,out] При вводе элементы для поиска. На выходе возвращаются *d элементы. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItemList` | `@QCBORItem` | [in,out] При вводе элементы для поиска. На выходе возвращаются *d элементы. |
 | `pCallbackCtx` | `@` | [in,out] pointer на контекстную structure для |
-| `pfCB` | `c.QCBORItemCallback` | [in] pointer на function type |
+| `pfCB` | `QCBORItemCallback` | [in] pointer на function type |
 
 ```c
 void QCBORDecode_GetItemsInMapWithCallback ( QCBORDecodeContext * pCtx , QCBORItem * pItemList , void * pCallbackCtx , QCBORItemCallback pfCB )
@@ -2805,9 +2813,9 @@ QCBORItemCallback QCBORItemCallback, который вызывается для 
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetItemsInMapWithCallback`](../document.lm2#L10142):**
+**Форма вызова [`QCBORDecode_GetItemsInMapWithCallback`](../document.lm2#L10287):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
@@ -2825,10 +2833,10 @@ document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pIt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pMessage` | `@c.UsefulBufC` | [out] Декодированное регулярное выражение. |
-| `pbIsTag257` | `@c.bool` | [out] `true` если тег был 257. Может быть `NULL.`  При этом декодируются стандартные теги CBOR MIME  и двоичные теги MIME, integer номера тегов 36 или 257 или закодированный CBOR, который не является тегом, то есть сообщение MIME, закодированное в текстовой или двоичной string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Само сообщение MIME не анализируется.  Это декодирует оба тега 36 и 257. Если это тег 257, pbIsTag257 is |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pMessage` | `@UsefulBufC` | [out] Декодированное регулярное выражение. |
+| `pbIsTag257` | `@native_bool` | [out] `true` если тег был 257. Может быть `NULL.`  При этом декодируются стандартные теги CBOR MIME  и двоичные теги MIME, integer номера тегов 36 или 257 или закодированный CBOR, который не является тегом, то есть сообщение MIME, закодированное в текстовой или двоичной string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  Само сообщение MIME не анализируется.  Это декодирует оба тега 36 и 257. Если это тег 257, pbIsTag257 is |
 
 ```c
 static void QCBORDecode_GetMIMEMessage ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
@@ -2844,9 +2852,9 @@ QCBOREncode_AddTMIMEData(), `QCBOR_TYPE_MIME`  и QCBOR_TYPE_BINARY_MIME.
 
 Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMIMEMessage`](../document.lm2#L9923):**
+**Форма вызова [`QCBORDecode_GetMIMEMessage`](../document.lm2#L10830):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -2864,19 +2872,19 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pMessage` | `@c.UsefulBufC` | — |
-| `pbIsTag257` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pMessage` | `@UsefulBufC` | — |
+| `pbIsTag257` | `@native_bool` | — |
 
 ```c
 static void QCBORDecode_GetMIMEMessageInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMIMEMessageInMapN`](../document.lm2#L8774):**
+**Форма вызова [`QCBORDecode_GetMIMEMessageInMapN`](../document.lm2#L10024):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -2896,19 +2904,19 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pMessage` | `@c.UsefulBufC` | — |
-| `pbIsTag257` | `@c.bool` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pMessage` | `@UsefulBufC` | — |
+| `pbIsTag257` | `@native_bool` | — |
 
 ```c
 static void QCBORDecode_GetMIMEMessageInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMIMEMessageInMapSZ`](../document.lm2#L9126):**
+**Форма вызова [`QCBORDecode_GetMIMEMessageInMapSZ`](../document.lm2#L9480):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
@@ -2928,9 +2936,9 @@ document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pItem` | `@c.QCBORItem` | [out] Место возврата товара. |
-| `pEncodedCBOR` | `@c.UsefulBufC` | [out] Место для возврата pointer и длины карты.  Следующим предметом для декодирования должна быть карта.  Будут возвращены закодированные byte карты. Они могут быть декодированы другим instance декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pItem` | `@QCBORItem` | [out] Место возврата товара. |
+| `pEncodedCBOR` | `@UsefulBufC` | [out] Место для возврата pointer и длины карты.  Следующим предметом для декодирования должна быть карта.  Будут возвращены закодированные byte карты. Они могут быть декодированы другим instance декодера. |
 
 ```c
 static void QCBORDecode_GetMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -2957,9 +2965,9 @@ QCBORDecode_GetMapFromMapN() и QCBORDecode_GetMapFromMapSZ() не влияют 
 
 См. также QCBORDecode_EnterMap().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMap`](../document.lm2#L10209):**
+**Форма вызова [`QCBORDecode_GetMap`](../document.lm2#L10271):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
@@ -2977,18 +2985,18 @@ document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCB
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
-| `pEncodedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pItem` | `@QCBORItem` | — |
+| `pEncodedCBOR` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMapFromMapN`](../document.lm2#L8870):**
+**Форма вызова [`QCBORDecode_GetMapFromMapN`](../document.lm2#L9634):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
@@ -3008,18 +3016,18 @@ document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pItem` | `@c.QCBORItem` | — |
-| `pEncodedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pItem` | `@QCBORItem` | — |
+| `pEncodedCBOR` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetMapFromMapSZ`](../document.lm2#L9435):**
+**Форма вызова [`QCBORDecode_GetMapFromMapSZ`](../document.lm2#L9098):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
@@ -3039,8 +3047,10 @@ document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Декодированный элемент CBOR. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Декодированный элемент CBOR. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_GetNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
@@ -3054,7 +3064,7 @@ QCBORError QCBORDecode_GetNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecode
 
 Это то же самое, что и QCBORDecode_VGetNext(), за исключением того, что он не устанавливает внутреннюю ошибку декодирования и пытается выполнить декодирование, даже если декодер находится в состоянии ошибки.
 
-**Форма вызова [`QCBORDecode_GetNext`](../document.lm2#L10035):**
+**Форма вызова [`QCBORDecode_GetNext`](../document.lm2#L10113):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
@@ -3072,9 +3082,11 @@ document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Содержит только что декодированный элемент CBOR. |
-| `pTagList` | `@c.QCBORTagListOut` | [in,out] Входной array для размещения тегов; при выводе тегов этого элемента. См. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Содержит только что декодированный элемент CBOR. |
+| `pTagList` | `@QCBORTagListOut` | [in,out] Входной array для размещения тегов; при выводе тегов этого элемента. См. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_GetNextWithTags ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem , QCBORTagListOut * pTagList )
@@ -3100,7 +3112,7 @@ QCBOR_ERR_TOO_MANY_TAGS  . Размер `pTagList` слишком мал.
 
 CBOR : у него нет верхней границы или ограничения на количество тегов, которые могут быть связаны с элементом данных, но на практике количество тегов в элементе обычно будет небольшим. Это вернет @ref QCBOR_ERR_TOO_MANY_TAGS, если array в `pTagList` слишком мал, чтобы вместить все теги элемента.
 
-**Форма вызова [`QCBORDecode_GetNextWithTags`](../document.lm2#L10184):**
+**Форма вызова [`QCBORDecode_GetNextWithTags`](../document.lm2#L10246):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
@@ -3118,9 +3130,11 @@ document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pItem` | `c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546` | [in] Элемент CBOR, для которого требуется получить тег. |
-| `uIndex` | `c.uint32_t` | [in] index тега, который требуется получить. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pItem` | `@const_QCBORItem` | [in] Элемент CBOR, для которого требуется получить тег. |
+| `uIndex` | `uint32_t` | [in] index тега, который требуется получить. |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t QCBORDecode_GetNthTag ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint32_t uIndex )
@@ -3146,7 +3160,7 @@ QCBOR_MAX_TAGS_PER_ITEM при вложении и возвращает @ref QCB
 
 Глубокая вложенность тегов встречается редко, поэтому эта реализация накладывает ограничение на
 
-**Форма вызова [`QCBORDecode_GetNthTag`](../document.lm2#L8980):**
+**Форма вызова [`QCBORDecode_GetNthTag`](../document.lm2#L10333):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
@@ -3164,8 +3178,10 @@ document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `c.lmx_storage_extra_qcbor_readonly_QCBORDecodeContext_2f41d0882a` | [in] context декодера. |
-| `uIndex` | `c.uint32_t` | [in] index тега, который требуется получить. |
+| `pCtx` | `@const_QCBORDecodeContext` | [in] context декодера. |
+| `uIndex` | `uint32_t` | [in] index тега, который требуется получить. |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t QCBORDecode_GetNthTagOfLast ( const QCBORDecodeContext * pCtx , uint32_t uIndex )
@@ -3186,7 +3202,7 @@ QCBORItem, поэтому в этом нет необходимости.
 Это не работает для QCBORDecode_GetNext(),
 QCBORDecode_PeekNext(), QCBORDecode_VPeekNext()  или QCBORDecode_VGetNextConsume(), но все они возвращают
 
-**Форма вызова [`QCBORDecode_GetNthTagOfLast`](../document.lm2#L8281):**
+**Форма вызова [`QCBORDecode_GetNthTagOfLast`](../document.lm2#L13700):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
@@ -3204,7 +3220,7 @@ document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Элемент CBOR для декодирования должен быть простым значением CBOR (type CBOR 7). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Элемент CBOR для декодирования должен быть простым значением CBOR (type CBOR 7). |
 
 ```c
 static void QCBORDecode_GetNull ( QCBORDecodeContext * pCtx )
@@ -3214,9 +3230,9 @@ static void QCBORDecode_GetNull ( QCBORDecodeContext * pCtx )
 
 ноль. Причина вызова — проверить, возвращается ли ошибка или нет, указывая, является ли элемент нулевым CBOR. Если это не так, то выставляется ошибка `QCBOR_ERR_UNEXPECTED_TYPE`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetNull`](../document.lm2#L13195):**
+**Форма вызова [`QCBORDecode_GetNull`](../document.lm2#L13829):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
@@ -3234,16 +3250,16 @@ document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBORDecode_GetNullInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetNullInMapN`](../document.lm2#L8442):**
+**Форма вызова [`QCBORDecode_GetNullInMapN`](../document.lm2#L9578):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
@@ -3263,16 +3279,16 @@ document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBORDecode_GetNullInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetNullInMapSZ`](../document.lm2#L9534):**
+**Форма вызова [`QCBORDecode_GetNullInMapSZ`](../document.lm2#L9042):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
@@ -3292,9 +3308,9 @@ document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pRegex` | `@c.UsefulBufC` | [out] Декодированное регулярное выражение.  Это декодирует стандартный тег регулярного выражения CBOR, integer номер тега 35 или закодированный CBOR, который не является тегом, то есть регулярное выражение, совместимое с PERL, закодированное в текстовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_REGEX`, QCBOREncode_AddTRegex() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pRegex` | `@UsefulBufC` | [out] Декодированное регулярное выражение.  Это декодирует стандартный тег регулярного выражения CBOR, integer номер тега 35 или закодированный CBOR, который не является тегом, то есть регулярное выражение, совместимое с PERL, закодированное в текстовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_REGEX`, QCBOREncode_AddTRegex() and. |
 
 ```c
 static void QCBORDecode_GetRegex ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pRegex )
@@ -3304,9 +3320,9 @@ static void QCBORDecode_GetRegex ( QCBORDecodeContext * pCtx , uint8_t uTagRequi
 
 QCBOR_TYPE_REGEX.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetRegex`](../document.lm2#L9871):**
+**Форма вызова [`QCBORDecode_GetRegex`](../document.lm2#L10778):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
@@ -3324,18 +3340,18 @@ document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pRegex` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pRegex` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetRegexInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pRegex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetRegexInMapN`](../document.lm2#L8729):**
+**Форма вызова [`QCBORDecode_GetRegexInMapN`](../document.lm2#L9979):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
@@ -3355,18 +3371,18 @@ document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pRegex` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pRegex` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetRegexInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pRegex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetRegexInMapSZ`](../document.lm2#L9256):**
+**Форма вызова [`QCBORDecode_GetRegexInMapSZ`](../document.lm2#L9435):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
@@ -3386,8 +3402,8 @@ document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `puSimpleValue` | `@c.uint8_t` | [out] Возвращается простое значение.  Целью этого является получение простого значения CBOR, отличного от boolean, NULL или "undefined", но это работает со всеми простыми значениями. См. QCBOREncode_AddSimple() для получения более подробной информации о простых значениях в целом.  См. QCBORDecode_GetBool(), QCBORDecode_GetNull(), QCBORDecode_GetUndefined()  для получения информации о предпочтительном способе получения этих простых значений. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `puSimpleValue` | `@uint8_t` | [out] Возвращается простое значение.  Целью этого является получение простого значения CBOR, отличного от boolean, NULL или "undefined", но это работает со всеми простыми значениями. См. QCBOREncode_AddSimple() для получения более подробной информации о простых значениях в целом.  См. QCBORDecode_GetBool(), QCBORDecode_GetNull(), QCBORDecode_GetUndefined()  для получения информации о предпочтительном способе получения этих простых значений. |
 
 ```c
 void QCBORDecode_GetSimple ( QCBORDecodeContext * pCtx , uint8_t * puSimpleValue )
@@ -3397,9 +3413,9 @@ void QCBORDecode_GetSimple ( QCBORDecodeContext * pCtx , uint8_t * puSimpleValue
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetSimple`](../document.lm2#L10292):**
+**Форма вызова [`QCBORDecode_GetSimple`](../document.lm2#L10458):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
@@ -3417,9 +3433,9 @@ document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `puSimpleValue` | `@c.uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `puSimpleValue` | `@uint8_t` | — |
 
 ```c
 void QCBORDecode_GetSimpleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t * puSimpleValue )
@@ -3427,9 +3443,9 @@ void QCBORDecode_GetSimpleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , 
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetSimpleInMapN`](../document.lm2#L8948):**
+**Форма вызова [`QCBORDecode_GetSimpleInMapN`](../document.lm2#L9725):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
@@ -3447,9 +3463,9 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `puSimpleValue` | `@c.uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `puSimpleValue` | `@uint8_t` | — |
 
 ```c
 void QCBORDecode_GetSimpleInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t * puSimpleValue )
@@ -3457,9 +3473,9 @@ void QCBORDecode_GetSimpleInMapSZ ( QCBORDecodeContext * pCtx , const char * szL
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetSimpleInMapSZ`](../document.lm2#L9330):**
+**Форма вызова [`QCBORDecode_GetSimpleInMapSZ`](../document.lm2#L9190):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
@@ -3477,8 +3493,8 @@ document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pText` | `@c.UsefulBufC` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен представлять собой текстовую string CBOR type 3.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview". Если декодируемый элемент CBOR не является текстовой string, |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pText` | `@UsefulBufC` | [out] Декодированная string byte.  Элемент CBOR для декодирования должен представлять собой текстовую string CBOR type 3.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview". Если декодируемый элемент CBOR не является текстовой string, |
 
 ```c
 static void QCBORDecode_GetTextString ( QCBORDecodeContext * pCtx , UsefulBufC * pText )
@@ -3490,9 +3506,9 @@ static void QCBORDecode_GetTextString ( QCBORDecodeContext * pCtx , UsefulBufC *
 
 Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetTextString`](../document.lm2#L10236):**
+**Форма вызова [`QCBORDecode_GetTextString`](../document.lm2#L10314):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
@@ -3510,17 +3526,17 @@ document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pText` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pText` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetTextStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , UsefulBufC * pText )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetTextStringInMapN`](../document.lm2#L8895):**
+**Форма вызова [`QCBORDecode_GetTextStringInMapN`](../document.lm2#L9659):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
@@ -3540,17 +3556,17 @@ document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pText` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pText` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetTextStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , UsefulBufC * pText )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetTextStringInMapSZ`](../document.lm2#L9183):**
+**Форма вызова [`QCBORDecode_GetTextStringInMapSZ`](../document.lm2#L9123):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
@@ -3570,8 +3586,8 @@ document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `puValue` | `@c.uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что QCBORDecode_GetInt64(), но возвращает integer без знака и, следовательно, может декодировать только положительные integer CBOR. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `puValue` | `@uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что QCBORDecode_GetInt64(), но возвращает integer без знака и, следовательно, может декодировать только положительные integer CBOR. |
 
 ```c
 static void QCBORDecode_GetUInt64 ( QCBORDecodeContext * pCtx , uint64_t * puValue )
@@ -3585,9 +3601,9 @@ QCBOR_ERR_NUMBER_SIGN_CONVERSION устанавливается, если вхо
 
 См. также QCBORDecode_GetUInt64Convert() и QCBORDecode_GetUInt64ConvertAll().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64`](../document.lm2#L10277):**
+**Форма вызова [`QCBORDecode_GetUInt64`](../document.lm2#L10443):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
@@ -3605,9 +3621,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
-| `puValue` | `@c.uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что и QCBORDecode_GetInt64Convert(), но возвращает integer без знака и, таким образом, устанавливает `QCBOR_ERR_NUMBER_SIGN_CONVERSION`, если декодируемое значение отрицательно.  Если использование HW с плавающей запятой отключено, будет установлено |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
+| `puValue` | `@uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что и QCBORDecode_GetInt64Convert(), но возвращает integer без знака и, таким образом, устанавливает `QCBOR_ERR_NUMBER_SIGN_CONVERSION`, если декодируемое значение отрицательно.  Если использование HW с плавающей запятой отключено, будет установлено |
 
 ```c
 static void QCBORDecode_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue )
@@ -3621,9 +3637,9 @@ QCBOR_ERR_HW_FLOAT_DISABLED, если встречается число single p
 
 См. также QCBORDecode_GetUInt64Convert() и QCBORDecode_GetUInt64ConvertAll().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64Convert`](../document.lm2#L9609):**
+**Форма вызова [`QCBORDecode_GetUInt64Convert`](../document.lm2#L10557):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
@@ -3641,9 +3657,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertType
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Параметры integer преобразования. |
-| `puValue` | `@c.uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что и QCBORDecode_GetInt64ConvertAll(), но возвращает integer без знака и, таким образом, устанавливает `QCBOR_ERR_NUMBER_SIGN_CONVERSION`, если декодируемое значение отрицательно.  См. также QCBORDecode_GetUInt64() и QCBORDecode_GetUInt64Convert(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Параметры integer преобразования. |
+| `puValue` | `@uint64_t` | [out] Возвращенное 64-битное integer без знака.  Это то же самое, что и QCBORDecode_GetInt64ConvertAll(), но возвращает integer без знака и, таким образом, устанавливает `QCBOR_ERR_NUMBER_SIGN_CONVERSION`, если декодируемое значение отрицательно.  См. также QCBORDecode_GetUInt64() и QCBORDecode_GetUInt64Convert(). |
 
 ```c
 void QCBORDecode_GetUInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue )
@@ -3651,9 +3667,9 @@ void QCBORDecode_GetUInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uCon
 
 Декодировать следующий элемент в unsigned 64-битное integer с преобразованиями.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64ConvertAll`](../document.lm2#L9620):**
+**Форма вызова [`QCBORDecode_GetUInt64ConvertAll`](../document.lm2#L10568):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
@@ -3671,18 +3687,18 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 void QCBORDecode_GetUInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64ConvertAllInMapN`](../document.lm2#L8532):**
+**Форма вызова [`QCBORDecode_GetUInt64ConvertAllInMapN`](../document.lm2#L9823):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
@@ -3702,18 +3718,18 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 void QCBORDecode_GetUInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../document.lm2#L9495):**
+**Форма вызова [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../document.lm2#L9288):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
@@ -3733,18 +3749,18 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 static void QCBORDecode_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64ConvertInMapN`](../document.lm2#L8540):**
+**Форма вызова [`QCBORDecode_GetUInt64ConvertInMapN`](../document.lm2#L9831):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
@@ -3764,18 +3780,18 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 static void QCBORDecode_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64ConvertInMapSZ`](../document.lm2#L9503):**
+**Форма вызова [`QCBORDecode_GetUInt64ConvertInMapSZ`](../document.lm2#L9296):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
@@ -3795,17 +3811,17 @@ document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 static void QCBORDecode_GetUInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64InMapN`](../document.lm2#L8934):**
+**Форма вызова [`QCBORDecode_GetUInt64InMapN`](../document.lm2#L9711):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
@@ -3825,17 +3841,17 @@ document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `puValue` | `@c.uint64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `puValue` | `@uint64_t` | — |
 
 ```c
 static void QCBORDecode_GetUInt64InMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint64_t * puValue )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUInt64InMapSZ`](../document.lm2#L9516):**
+**Форма вызова [`QCBORDecode_GetUInt64InMapSZ`](../document.lm2#L9176):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
@@ -3855,9 +3871,9 @@ document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
-| `pURI` | `@c.UsefulBufC` | [out] Раскодированный URI.  Это декодирует стандартный тег CBOR URI tag, integer номер тега 32 или закодированный CBOR, который не является тегом, то есть URI, закодированный в текстовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_URI`, QCBOREncode_AddTURI() and. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Один из `QCBOR_TAG_REQUIREMENT_XXX.` |
+| `pURI` | `@UsefulBufC` | [out] Раскодированный URI.  Это декодирует стандартный тег CBOR URI tag, integer номер тега 32 или закодированный CBOR, который не является тегом, то есть URI, закодированный в текстовой string.  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".  См. `Tag`-Usage для обсуждения требований к тегам.  См. также `CBOR_TAG_URI`, QCBOREncode_AddTURI() and. |
 
 ```c
 static void QCBORDecode_GetURI ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pURI )
@@ -3867,9 +3883,9 @@ static void QCBORDecode_GetURI ( QCBORDecodeContext * pCtx , uint8_t uTagRequire
 
 QCBOR_TYPE_URI.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetURI`](../document.lm2#L9887):**
+**Форма вызова [`QCBORDecode_GetURI`](../document.lm2#L10794):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
@@ -3887,18 +3903,18 @@ document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pURI` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pURI` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetURIInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC * pURI )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetURIInMapN`](../document.lm2#L8743):**
+**Форма вызова [`QCBORDecode_GetURIInMapN`](../document.lm2#L9993):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
@@ -3918,18 +3934,18 @@ document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pURI` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pURI` | `@UsefulBufC` | — |
 
 ```c
 static void QCBORDecode_GetURIInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC * pURI )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetURIInMapSZ`](../document.lm2#L9270):**
+**Форма вызова [`QCBORDecode_GetURIInMapSZ`](../document.lm2#L9449):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
@@ -3949,7 +3965,7 @@ document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Элемент CBOR для декодирования должен быть простым значением CBOR (type CBOR 7). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Элемент CBOR для декодирования должен быть простым значением CBOR (type CBOR 7). |
 
 ```c
 static void QCBORDecode_GetUndefined ( QCBORDecodeContext * pCtx )
@@ -3959,9 +3975,9 @@ static void QCBORDecode_GetUndefined ( QCBORDecodeContext * pCtx )
 
 неопределенный. Причиной этого вызова является проверка того, возвращается ли ошибка или нет, указывающая, является ли элемент неопределенным элементом CBOR. Если это не так, то выставляется ошибка `QCBOR_ERR_UNEXPECTED_TYPE`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUndefined`](../document.lm2#L13202):**
+**Форма вызова [`QCBORDecode_GetUndefined`](../document.lm2#L13836):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
@@ -3979,16 +3995,16 @@ document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBORDecode_GetUndefinedInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUndefinedInMapN`](../document.lm2#L8448):**
+**Форма вызова [`QCBORDecode_GetUndefinedInMapN`](../document.lm2#L9584):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
@@ -4008,16 +4024,16 @@ document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBORDecode_GetUndefinedInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_GetUndefinedInMapSZ`](../document.lm2#L9540):**
+**Форма вызова [`QCBORDecode_GetUndefinedInMapSZ`](../document.lm2#L9048):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
@@ -4037,9 +4053,9 @@ document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context для инициализации. |
-| `EncodedCBOR` | `c.UsefulBufC` | [in] buffer с byte, закодированными CBOR, которые необходимо декодировать. |
-| `nMode` | `c.QCBORDecodeMode` | [in] См. ниже и `QCBORDecodeMode`.  Инициализировать context для предварительного обхода закодированного дерева CBOR.  Большую часть декодирования CBOR можно завершить, вызвав эту function для запуска и QCBORDecode_GetNext() в цикле.  Если необходимо декодировать строки неопределенной длины, необходимо вызвать QCBORDecode_SetMemPool() или QCBORDecode_SetUpAllocator() для настройки allocator строк.  Поддерживаются три режима декодирования.  В обычном режиме @ref QCBOR_DECODE_MODE_NORMAL карты декодируются, а в качестве меток карты принимаются строки и integer. Если метка отличается от этих, QCBORDecode_GetNext() возвращает ошибку `QCBOR_ERR_MAP_LABEL_TYPE`.  В режиме только строк, `QCBOR_DECODE_MODE_MAP_STRINGS_ONLY`, для надписей карты принимаются только текстовые строки.  Это соответствует CBOR, который преобразуется в JSON. Ошибка `QCBOR_ERR_MAP_LABEL_TYPE` возвращается function QCBORDecode_GetNext(), если встречается что-либо, кроме метки текстовой строки.  В `QCBOR_DECODE_MODE_MAP_AS_ARRAY` карты рассматриваются как специальные array.  Они будут возвращены со специальными `uDataType` @ref QCBOR_TYPE_MAP_AS_ARRAY и `uCount`, количество элементов будет равно double, как и для обычной карты, поскольку метки также учитываются. Этот режим полезен для декодирования CBOR, метки которого не являются integer или текстовыми строками, но вызывающая сторона должна управлять большей частью декодирования карты. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context для инициализации. |
+| `EncodedCBOR` | `UsefulBufC` | [in] buffer с byte, закодированными CBOR, которые необходимо декодировать. |
+| `nMode` | `QCBORDecodeMode` | [in] См. ниже и `QCBORDecodeMode`.  Инициализировать context для предварительного обхода закодированного дерева CBOR.  Большую часть декодирования CBOR можно завершить, вызвав эту function для запуска и QCBORDecode_GetNext() в цикле.  Если необходимо декодировать строки неопределенной длины, необходимо вызвать QCBORDecode_SetMemPool() или QCBORDecode_SetUpAllocator() для настройки allocator строк.  Поддерживаются три режима декодирования.  В обычном режиме @ref QCBOR_DECODE_MODE_NORMAL карты декодируются, а в качестве меток карты принимаются строки и integer. Если метка отличается от этих, QCBORDecode_GetNext() возвращает ошибку `QCBOR_ERR_MAP_LABEL_TYPE`.  В режиме только строк, `QCBOR_DECODE_MODE_MAP_STRINGS_ONLY`, для надписей карты принимаются только текстовые строки.  Это соответствует CBOR, который преобразуется в JSON. Ошибка `QCBOR_ERR_MAP_LABEL_TYPE` возвращается function QCBORDecode_GetNext(), если встречается что-либо, кроме метки текстовой строки.  В `QCBOR_DECODE_MODE_MAP_AS_ARRAY` карты рассматриваются как специальные array.  Они будут возвращены со специальными `uDataType` @ref QCBOR_TYPE_MAP_AS_ARRAY и `uCount`, количество элементов будет равно double, как и для обычной карты, поскольку метки также учитываются. Этот режим полезен для декодирования CBOR, метки которого не являются integer или текстовыми строками, но вызывающая сторона должна управлять большей частью декодирования карты. |
 
 ```c
 void QCBORDecode_Init ( QCBORDecodeContext * pCtx , UsefulBufC EncodedCBOR , QCBORDecodeMode nMode )
@@ -4049,9 +4065,9 @@ void QCBORDecode_Init ( QCBORDecodeContext * pCtx , UsefulBufC EncodedCBOR , QCB
 
 Открытая function, см. заголовочный файл.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Init`](../document.lm2#L8392):**
+**Форма вызова [`QCBORDecode_Init`](../document.lm2#L8992):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
@@ -4069,7 +4085,9 @@ document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uErr` | `c.QCBORError` | [in] error code QCBOR. |
+| `uErr` | `QCBORError` | [in] error code QCBOR. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static bool QCBORDecode_IsNotWellFormedError ( QCBORError uErr )
@@ -4079,7 +4097,7 @@ static bool QCBORDecode_IsNotWellFormedError ( QCBORError uErr )
 
 **Результат:** `true`, если error code указывает на неправильный формат CBOR.
 
-**Форма вызова [`QCBORDecode_IsNotWellFormedError`](../document.lm2#L7827):**
+**Форма вызова [`QCBORDecode_IsNotWellFormedError`](../document.lm2#L8360):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
@@ -4097,9 +4115,11 @@ document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pItem` | `c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546` | [in] Элемент CBOR для проверки. |
-| `uTag` | `c.uint64_t` | [in] Тег для проверки, один из `CBOR_TAG_XXX`, например `CBOR_TAG_DATE_STRING`. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pItem` | `@const_QCBORItem` | [in] Элемент CBOR для проверки. |
+| `uTag` | `uint64_t` | [in] Тег для проверки, один из `CBOR_TAG_XXX`, например `CBOR_TAG_DATE_STRING`. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool QCBORDecode_IsTagged ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint64_t uTag )
@@ -4117,7 +4137,7 @@ bool QCBORDecode_IsTagged ( QCBORDecodeContext * pCtx , const QCBORItem * pItem 
 
 Также см. QCBORDecode_SetCallerConfiguredTagList(), чтобы узнать о способах добавления новых тегов во внутренний список, чтобы их можно было проверить с помощью этой function.
 
-**Форма вызова [`QCBORDecode_IsTagged`](../document.lm2#L9002):**
+**Форма вызова [`QCBORDecode_IsTagged`](../document.lm2#L10355):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
@@ -4135,7 +4155,9 @@ document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uErr` | `c.QCBORError` | [in] error code QCBOR. |
+| `uErr` | `QCBORError` | [in] error code QCBOR. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static bool QCBORDecode_IsUnrecoverableError ( QCBORError uErr )
@@ -4152,7 +4174,7 @@ QCBORError.
 
 Неустранимые ошибки – это совокупность ошибок в
 
-**Форма вызова [`QCBORDecode_IsUnrecoverableError`](../document.lm2#L7840):**
+**Форма вызова [`QCBORDecode_IsUnrecoverableError`](../document.lm2#L8373):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
@@ -4170,8 +4192,10 @@ document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context для проверки. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context для проверки. |
 | `puConsumed` | `@size_t` | [out] Количество byte, израсходованных на данный момент. Может быть `NULL.` |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_PartialFinish ( QCBORDecodeContext * pCtx , size_t * puConsumed )
@@ -4191,7 +4215,7 @@ QCBORError QCBORDecode_PartialFinish ( QCBORDecodeContext * pCtx , size_t * puCo
 
 Другой способ возобновить декодирование — вызвать QCBORDecode_Init() с недекодированными byte, но это работает только с последовательностями CBOR, когда декодирование остановлено без открытых array, карт или string byte.
 
-**Форма вызова [`QCBORDecode_PartialFinish`](../document.lm2#L10326):**
+**Форма вызова [`QCBORDecode_PartialFinish`](../document.lm2#L10430):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
@@ -4209,8 +4233,10 @@ document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Декодированный элемент CBOR.  Это то же самое, что и QCBORDecode_VPeekNext(), за исключением того, что он не устанавливает внутреннюю ошибку декодирования и пытается выполнить декодирование, даже если декодер находится в состоянии ошибки. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Декодированный элемент CBOR.  Это то же самое, что и QCBORDecode_VPeekNext(), за исключением того, что он не устанавливает внутреннюю ошибку декодирования и пытается выполнить декодирование, даже если декодер находится в состоянии ошибки. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_PeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
@@ -4220,9 +4246,9 @@ QCBORError QCBORDecode_PeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecod
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `QCBORError`.
+**Нативный результат:** `QCBORError`.
 
-**Форма вызова [`QCBORDecode_PeekNext`](../document.lm2#L10043):**
+**Форма вызова [`QCBORDecode_PeekNext`](../document.lm2#L10121):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
@@ -4240,9 +4266,9 @@ document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `uType` | `c.uint8_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `uType` | `uint8_t` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_EnterBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem )
@@ -4250,9 +4276,9 @@ void QCBORDecode_Private_EnterBoundedMapOrArray ( QCBORDecodeContext * pCtx , ui
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_EnterBoundedMapOrArray`](../document.lm2#L9751):**
+**Форма вызова [`QCBORDecode_Private_EnterBoundedMapOrArray`](../document.lm2#L10658):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
@@ -4270,8 +4296,8 @@ document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `uType` | `c.uint8_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `uType` | `uint8_t` | — |
 
 ```c
 void QCBORDecode_Private_ExitBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType )
@@ -4279,9 +4305,9 @@ void QCBORDecode_Private_ExitBoundedMapOrArray ( QCBORDecodeContext * pCtx , uin
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_ExitBoundedMapOrArray`](../document.lm2#L9689):**
+**Форма вызова [`QCBORDecode_Private_ExitBoundedMapOrArray`](../document.lm2#L10596):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
@@ -4299,10 +4325,10 @@ document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `uType` | `c.uint8_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
-| `pEncodedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `uType` | `uint8_t` | — |
+| `pItem` | `@QCBORItem` | — |
+| `pEncodedCBOR` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_Private_GetArrayOrMap ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -4310,9 +4336,9 @@ void QCBORDecode_Private_GetArrayOrMap ( QCBORDecodeContext * pCtx , uint8_t uTy
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetArrayOrMap`](../document.lm2#L9767):**
+**Форма вызова [`QCBORDecode_Private_GetArrayOrMap`](../document.lm2#L10674):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
@@ -4330,10 +4356,10 @@ document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pValue` | `@double` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , double * pValue , QCBORItem * pItem )
@@ -4341,9 +4367,9 @@ void QCBORDecode_Private_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetDoubleConvert`](../document.lm2#L9677):**
+**Форма вызова [`QCBORDecode_Private_GetDoubleConvert`](../document.lm2#L10499):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
@@ -4361,11 +4387,11 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uCon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
@@ -4373,9 +4399,9 @@ void QCBORDecode_Private_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , in
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetDoubleConvertInMapN`](../document.lm2#L8599):**
+**Форма вызова [`QCBORDecode_Private_GetDoubleConvertInMapN`](../document.lm2#L9766):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
@@ -4393,11 +4419,11 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
 | `pdValue` | `@double` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
@@ -4405,9 +4431,9 @@ void QCBORDecode_Private_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , c
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../document.lm2#L9316):**
+**Форма вызова [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../document.lm2#L9231):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
@@ -4425,10 +4451,10 @@ document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `uConvertTypes` | `c.uint32_t` | [in] Список битовых масок параметров преобразования. |
-| `pnValue` | `@c.int64_t` | [out] Результат преобразования. |
-| `pItem` | `@c.QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64Convert(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `uConvertTypes` | `uint32_t` | [in] Список битовых масок параметров преобразования. |
+| `pnValue` | `@int64_t` | [out] Результат преобразования. |
+| `pItem` | `@QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64Convert(). |
 
 ```c
 void QCBORDecode_Private_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
@@ -4438,9 +4464,9 @@ void QCBORDecode_Private_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t 
 
 Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetInt64Convert`](../document.lm2#L9592):**
+**Форма вызова [`QCBORDecode_Private_GetInt64Convert`](../document.lm2#L10540):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
@@ -4458,11 +4484,11 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConv
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `nLabel` | `c.int64_t` | [in] Метка, которую нужно найти на карте. |
-| `uConvertTypes` | `c.uint32_t` | [in] Список битовых масок параметров преобразования. |
-| `pnValue` | `@c.int64_t` | [out] Результат преобразования. |
-| `pItem` | `@c.QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64ConvertInMapN(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `nLabel` | `int64_t` | [in] Метка, которую нужно найти на карте. |
+| `uConvertTypes` | `uint32_t` | [in] Список битовых масок параметров преобразования. |
+| `pnValue` | `@int64_t` | [out] Результат преобразования. |
+| `pItem` | `@QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64ConvertInMapN(). |
 
 ```c
 void QCBORDecode_Private_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
@@ -4472,9 +4498,9 @@ void QCBORDecode_Private_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int
 
 Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetInt64ConvertInMapN`](../document.lm2#L8517):**
+**Форма вызова [`QCBORDecode_Private_GetInt64ConvertInMapN`](../document.lm2#L9808):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
@@ -4492,11 +4518,11 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] Метка, которую нужно найти на карте. |
-| `uConvertTypes` | `c.uint32_t` | [in] Список битовых масок параметров преобразования. |
-| `pnValue` | `@c.int64_t` | [out] Результат преобразования. |
-| `pItem` | `@c.QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64ConvertInMapSZ(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `szLabel` | `const_char_ptr` | [in] Метка, которую нужно найти на карте. |
+| `uConvertTypes` | `uint32_t` | [in] Список битовых масок параметров преобразования. |
+| `pnValue` | `@int64_t` | [out] Результат преобразования. |
+| `pItem` | `@QCBORItem` | [in,out] Временное место для хранения предмета, возвращенного предмета.  См. QCBORDecode_GetInt64ConvertInMapSZ(). |
 
 ```c
 void QCBORDecode_Private_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
@@ -4506,9 +4532,9 @@ void QCBORDecode_Private_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , co
 
 Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../document.lm2#L9073):**
+**Форма вызова [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../document.lm2#L9273):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
@@ -4526,10 +4552,12 @@ document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uTagRequirement` | `c.uint8_t` | — |
-| `pItem` | `c.lmx_storage_extra_qcbor_readonly_QCBORItem_ce5ac15546` | — |
-| `pMessage` | `@c.UsefulBufC` | — |
-| `pbIsTag257` | `@c.bool` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `pItem` | `@const_QCBORItem` | — |
+| `pMessage` | `@UsefulBufC` | — |
+| `pbIsTag257` | `@native_bool` | — |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_Private_GetMIME ( uint8_t uTagRequirement , const QCBORItem * pItem , UsefulBufC * pMessage , bool * pbIsTag257 )
@@ -4537,9 +4565,9 @@ QCBORError QCBORDecode_Private_GetMIME ( uint8_t uTagRequirement , const QCBORIt
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `QCBORError`.
+**Нативный результат:** `QCBORError`.
 
-**Форма вызова [`QCBORDecode_Private_GetMIME`](../document.lm2#L8312):**
+**Форма вызова [`QCBORDecode_Private_GetMIME`](../document.lm2#L13717):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
@@ -4557,9 +4585,9 @@ document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `TagSpec` | `c.QCBOR_Private_TagSpec` | — |
-| `pBstr` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `pBstr` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_Private_GetTaggedString ( QCBORDecodeContext * pCtx , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pBstr )
@@ -4567,9 +4595,9 @@ void QCBORDecode_Private_GetTaggedString ( QCBORDecodeContext * pCtx , QCBOR_Pri
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetTaggedString`](../document.lm2#L8366):**
+**Форма вызова [`QCBORDecode_Private_GetTaggedString`](../document.lm2#L8966):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
@@ -4587,10 +4615,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `TagSpec` | `c.QCBOR_Private_TagSpec` | — |
-| `pString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `pString` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
@@ -4598,9 +4626,9 @@ void QCBORDecode_Private_GetTaggedStringInMapN ( QCBORDecodeContext * pCtx , int
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetTaggedStringInMapN`](../document.lm2#L8475):**
+**Форма вызова [`QCBORDecode_Private_GetTaggedStringInMapN`](../document.lm2#L9611):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
@@ -4618,10 +4646,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `TagSpec` | `c.QCBOR_Private_TagSpec` | — |
-| `pString` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `TagSpec` | `QCBOR_Private_TagSpec` | — |
+| `pString` | `@UsefulBufC` | — |
 
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
@@ -4629,9 +4657,9 @@ void QCBORDecode_Private_GetTaggedStringInMapSZ ( QCBORDecodeContext * pCtx , co
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../document.lm2#L9054):**
+**Форма вызова [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../document.lm2#L9075):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
@@ -4649,10 +4677,10 @@ document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4660,9 +4688,9 @@ void QCBORDecode_Private_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetUInt64Convert`](../document.lm2#L9636):**
+**Форма вызова [`QCBORDecode_Private_GetUInt64Convert`](../document.lm2#L10584):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
@@ -4680,11 +4708,11 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uCon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4692,9 +4720,9 @@ void QCBORDecode_Private_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , in
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../document.lm2#L8558):**
+**Форма вызова [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../document.lm2#L9849):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
@@ -4712,11 +4740,11 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uConvertTypes` | `c.uint32_t` | — |
-| `puValue` | `@c.uint64_t` | — |
-| `pItem` | `@c.QCBORItem` | — |
+| `pCtx` | `@QCBORDecodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uConvertTypes` | `uint32_t` | — |
+| `puValue` | `@uint64_t` | — |
+| `pItem` | `@QCBORItem` | — |
 
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
@@ -4724,9 +4752,9 @@ void QCBORDecode_Private_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , c
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_decode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../document.lm2#L9379):**
+**Форма вызова [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../document.lm2#L9314):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
@@ -4744,10 +4772,10 @@ document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pTarget` | `@c.QCBORItem` | [in] Метка и type извлекаемого array или карты. |
-| `pItem` | `@c.QCBORItem` | [out] Элемент array/карты. |
-| `pEncodedCBOR` | `@c.UsefulBufC` | [out] pointer и длина закодированной карты или array.  Когда это будет завершено, курсор перемещения не изменится. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pTarget` | `@QCBORItem` | [in] Метка и type извлекаемого array или карты. |
+| `pItem` | `@QCBORItem` | [out] Элемент array/карты. |
+| `pEncodedCBOR` | `@UsefulBufC` | [out] pointer и длина закодированной карты или array.  Когда это будет завершено, курсор перемещения не изменится. |
 
 ```c
 void QCBORDecode_Private_SearchAndGetArrayOrMap ( QCBORDecodeContext * pCtx , QCBORItem * pTarget , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
@@ -4757,9 +4785,9 @@ void QCBORDecode_Private_SearchAndGetArrayOrMap ( QCBORDecodeContext * pCtx , QC
 
 Получастный. Получите pointer, длину и количество элементов array или карты.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../document.lm2#L10159):**
+**Форма вызова [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../document.lm2#L10221):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
@@ -4777,7 +4805,9 @@ document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static UsefulBufC QCBORDecode_RetrieveUndecodedInput ( QCBORDecodeContext * pCtx )
@@ -4789,7 +4819,7 @@ static UsefulBufC QCBORDecode_RetrieveUndecodedInput ( QCBORDecodeContext * pCtx
 
 Простой удобный method, если будет полезно вернуть исходный ввод.
 
-**Форма вызова [`QCBORDecode_RetrieveUndecodedInput`](../document.lm2#L13143):**
+**Форма вызова [`QCBORDecode_RetrieveUndecodedInput`](../document.lm2#L13777):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
@@ -4807,7 +4837,7 @@ document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования.  Если был введен array, карта или string byte-оберток, это устанавливает курсор обхода в его начало. Если было введено несколько array, карт или string byte, курсор обхода устанавливается в начало того, который был введен последним.  Если карта или array не были введены, курсор перемещения сбрасывается в начало ввода CBOR.  Это также сбрасывает состояние ошибки. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования.  Если был введен array, карта или string byte-оберток, это устанавливает курсор обхода в его начало. Если было введено несколько array, карт или string byte, курсор обхода устанавливается в начало того, который был введен последним.  Если карта или array не были введены, курсор перемещения сбрасывается в начало ввода CBOR.  Это также сбрасывает состояние ошибки. |
 
 ```c
 void QCBORDecode_Rewind ( QCBORDecodeContext * pCtx )
@@ -4817,9 +4847,9 @@ void QCBORDecode_Rewind ( QCBORDecodeContext * pCtx )
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_Rewind`](../document.lm2#L13212):**
+**Форма вызова [`QCBORDecode_Rewind`](../document.lm2#L13846):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
@@ -4837,8 +4867,8 @@ document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `pTagList` | `c.lmx_storage_extra_qcbor_readonly_QCBORTagListIn_031c26a348` | [out] structure, содержащая список тегов для настройки.  Обработка тегов была пересмотрена, и в ее использовании больше нет необходимости.  См. QCBORDecode_GetNthTag(). |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `pTagList` | `@const_QCBORTagListIn` | [out] structure, содержащая список тегов для настройки.  Обработка тегов была пересмотрена, и в ее использовании больше нет необходимости.  См. QCBORDecode_GetNthTag(). |
 
 ```c
 void QCBORDecode_SetCallerConfiguredTagList ( QCBORDecodeContext * pCtx , const QCBORTagListIn * pTagList )
@@ -4848,9 +4878,9 @@ void QCBORDecode_SetCallerConfiguredTagList ( QCBORDecodeContext * pCtx , const 
 
 Устаревшая общедоступная function, см. заголовочный файл.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_SetCallerConfiguredTagList`](../document.lm2#L9015):**
+**Форма вызова [`QCBORDecode_SetCallerConfiguredTagList`](../document.lm2#L10368):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
@@ -4868,8 +4898,8 @@ document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `uError` | `c.QCBORError` | [in] error code, который необходимо установить.  После установки ни один из method QCBORDecode не будет ничего делать, и установленный error code останется до тех пор, пока не будет очищен с помощью QCBORDecode_GetAndResetError().  Определенная пользователем ошибка может быть установлена ​​глубоко на некоторых уровнях декодирования, чтобы препятствовать дальнейшему декодированию и распространяться вверх.  Если установлено условие ошибки, QCBORDecode_VGetNext() всегда будет возвращать элемент с данными и type метки как `QCBOR_TYPE_NONE`.  Основная цель этого — установить пользовательский error code в диапазоне `QCBOR_ERR_FIRST_USER_DEFINED` для |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `uError` | `QCBORError` | [in] error code, который необходимо установить.  После установки ни один из method QCBORDecode не будет ничего делать, и установленный error code останется до тех пор, пока не будет очищен с помощью QCBORDecode_GetAndResetError().  Определенная пользователем ошибка может быть установлена ​​глубоко на некоторых уровнях декодирования, чтобы препятствовать дальнейшему декодированию и распространяться вверх.  Если установлено условие ошибки, QCBORDecode_VGetNext() всегда будет возвращать элемент с данными и type метки как `QCBOR_TYPE_NONE`.  Основная цель этого — установить пользовательский error code в диапазоне `QCBOR_ERR_FIRST_USER_DEFINED` для |
 
 ```c
 static void QCBORDecode_SetError ( QCBORDecodeContext * pCtx , QCBORError uError )
@@ -4879,9 +4909,9 @@ static void QCBORDecode_SetError ( QCBORDecodeContext * pCtx , QCBORError uError
 
 QCBOR_ERR_LAST_USER_DEFINED, но OK также устанавливает error code, определенные QCBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_SetError`](../document.lm2#L8329):**
+**Форма вызова [`QCBORDecode_SetError`](../document.lm2#L8929):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
@@ -4899,9 +4929,11 @@ document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодирования. |
-| `MemPool` | `c.UsefulBuf` | [in] pointer и длина пула memory. |
-| `bAllStrings` | `c.bool` | [in] Если true, все string, даже определенной длины, будут выделены с помощью allocator string. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодирования. |
+| `MemPool` | `UsefulBuf` | [in] pointer и длина пула memory. |
+| `bAllStrings` | `native_bool` | [in] Если true, все string, даже определенной длины, будут выделены с помощью allocator string. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBORDecode_SetMemPool ( QCBORDecodeContext * pCtx , UsefulBuf MemPool , bool bAllStrings )
@@ -4928,7 +4960,7 @@ pointer на string в `QCBORItem` будут указывать на устан
 
 См. также QCBORDecode_SetUpAllocator(), чтобы настроить собственный allocator, если этого недостаточно.
 
-**Форма вызова [`QCBORDecode_SetMemPool`](../document.lm2#L8424):**
+**Форма вызова [`QCBORDecode_SetMemPool`](../document.lm2#L9024):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
@@ -4946,10 +4978,10 @@ document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAll
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера, для которого необходимо настроить allocator. |
-| `pfAllocateFunction` | `c.QCBORStringAllocate` | [in] pointer на function, которая будет вызываться QCBOR для выделения и освобождения. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера, для которого необходимо настроить allocator. |
+| `pfAllocateFunction` | `QCBORStringAllocate` | [in] pointer на function, которая будет вызываться QCBOR для выделения и освобождения. |
 | `pAllocateContext` | `@` | [in] context передан @c pfAllocateFunction. |
-| `bAllStrings` | `c.bool` | [in] Если true, все string, даже определенной длины, будут выделены с помощью allocator string.  string неопределенной длины (текст и byte) не могут быть декодированы, если не настроен allocator string. QCBORDecode_SetUpAllocator() позволяет вызывающей стороне настроить реализацию внешнего allocator string, если внутренний allocator string не подходит. См. QCBORDecode_SetMemPool() для настройки внутреннего allocator.  Настроенный здесь allocator string является настраиваемым, разработанным и реализованным вызывающей стороной.  См. `QCBORStringAllocate` для требований к реализации allocator string.  Внешний allocator string на основе malloc можно получить, вызвав |
+| `bAllStrings` | `native_bool` | [in] Если true, все string, даже определенной длины, будут выделены с помощью allocator string.  string неопределенной длины (текст и byte) не могут быть декодированы, если не настроен allocator string. QCBORDecode_SetUpAllocator() позволяет вызывающей стороне настроить реализацию внешнего allocator string, если внутренний allocator string не подходит. См. QCBORDecode_SetMemPool() для настройки внутреннего allocator.  Настроенный здесь allocator string является настраиваемым, разработанным и реализованным вызывающей стороной.  См. `QCBORStringAllocate` для требований к реализации allocator string.  Внешний allocator string на основе malloc можно получить, вызвав |
 
 ```c
 void QCBORDecode_SetUpAllocator ( QCBORDecodeContext * pCtx , QCBORStringAllocate pfAllocateFunction , void * pAllocateContext , bool bAllStrings )
@@ -4961,9 +4993,9 @@ QCBORDecode_MakeMallocStringAllocator(). Он вернет function и pointer, 
 
 Открытая function, см. заголовочный файл.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_SetUpAllocator`](../document.lm2#L8352):**
+**Форма вызова [`QCBORDecode_SetUpAllocator`](../document.lm2#L8952):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
@@ -4981,7 +5013,9 @@ document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static uint32_t QCBORDecode_Tell ( QCBORDecodeContext * pCtx )
@@ -5009,7 +5043,7 @@ UINT32_MAX возвращается.
 
 Если декодер находится в состоянии ошибки предыдущего декодирования,
 
-**Форма вызова [`QCBORDecode_Tell`](../document.lm2#L13157):**
+**Форма вызова [`QCBORDecode_Tell`](../document.lm2#L13791):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
@@ -5027,8 +5061,8 @@ document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Декодированный элемент CBOR. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Декодированный элемент CBOR. |
 
 ```c
 void QCBORDecode_VGetNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
@@ -5123,7 +5157,7 @@ uLabelType будет установлен на `QCBOR_TYPE_NONE`. Если не
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Пример из документации:**
 
@@ -5148,7 +5182,7 @@ integer                     0
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`QCBORDecode_VGetNext`](../document.lm2#L10054):**
+**Форма вызова [`QCBORDecode_VGetNext`](../document.lm2#L10132):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
@@ -5166,8 +5200,8 @@ document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Декодированный элемент CBOR. |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Декодированный элемент CBOR. |
 
 ```c
 void QCBORDecode_VGetNextConsume ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
@@ -5185,9 +5219,9 @@ void QCBORDecode_VGetNextConsume ( QCBORDecodeContext * pCtx , QCBORItem * pDeco
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_VGetNextConsume`](../document.lm2#L10061):**
+**Форма вызова [`QCBORDecode_VGetNextConsume`](../document.lm2#L10139):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
@@ -5205,8 +5239,8 @@ document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBORDecodeContext` | [in] context декодера. |
-| `pDecodedItem` | `@c.QCBORItem` | [out] Декодированный элемент CBOR.  Это то же самое, что QCBORDecode_VGetNext(), но не использует элемент данных. Это смотрит только вперед на один элемент. Повторный вызов будет просто возвращать один и тот же элемент снова и снова.  При этом используется около 200 byte stack, гораздо больше, чем что-либо еще здесь, в qcbor_decode.h, поскольку при этом временно сохраняется копия большей части context декодирования.  Это полезно для того, чтобы заглянуть вперед и определить type элемента данных, чтобы узнать, какую изящную function декодирования для конкретного type следует вызвать или протоколы декодирования, где type более поздних элементов данных зависят от type более ранних.  Ошибка должна быть получена с помощью QCBORDecode_GetError() и проверена на успешность просмотра, прежде чем обращаться к содержимому |
+| `pCtx` | `@QCBORDecodeContext` | [in] context декодера. |
+| `pDecodedItem` | `@QCBORItem` | [out] Декодированный элемент CBOR.  Это то же самое, что QCBORDecode_VGetNext(), но не использует элемент данных. Это смотрит только вперед на один элемент. Повторный вызов будет просто возвращать один и тот же элемент снова и снова.  При этом используется около 200 byte stack, гораздо больше, чем что-либо еще здесь, в qcbor_decode.h, поскольку при этом временно сохраняется копия большей части context декодирования.  Это полезно для того, чтобы заглянуть вперед и определить type элемента данных, чтобы узнать, какую изящную function декодирования для конкретного type следует вызвать или протоколы декодирования, где type более поздних элементов данных зависят от type более ранних.  Ошибка должна быть получена с помощью QCBORDecode_GetError() и проверена на успешность просмотра, прежде чем обращаться к содержимому |
 
 ```c
 void QCBORDecode_VPeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
@@ -5218,9 +5252,9 @@ pDecodedItem.
 
 Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBORDecode_VPeekNext`](../document.lm2#L10074):**
+**Форма вызова [`QCBORDecode_VPeekNext`](../document.lm2#L10152):**
 
 ```lm2
 document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
@@ -5238,8 +5272,8 @@ document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64Text ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
@@ -5247,9 +5281,9 @@ static void QCBOREncode_AddB64Text ( QCBOREncodeContext * pCtx , UsefulBufC B64T
 
 Вместо этого используйте QCBOREncode_AddTB64Text().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64Text`](../document.lm2#L10368):**
+**Форма вызова [`QCBOREncode_AddB64Text`](../document.lm2#L10968):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
@@ -5267,9 +5301,9 @@ document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64TextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
@@ -5277,9 +5311,9 @@ static void QCBOREncode_AddB64TextToMap ( QCBOREncodeContext * pCtx , const char
 
 Вместо этого используйте QCBOREncode_AddTB64TextToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64TextToMap`](../document.lm2#L11286):**
+**Форма вызова [`QCBOREncode_AddB64TextToMap`](../document.lm2#L11263):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
@@ -5297,9 +5331,9 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
@@ -5307,9 +5341,9 @@ static void QCBOREncode_AddB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t n
 
 Вместо этого используйте QCBOREncode_AddTB64TextToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64TextToMapN`](../document.lm2#L10669):**
+**Форма вызова [`QCBOREncode_AddB64TextToMapN`](../document.lm2#L12172):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
@@ -5327,8 +5361,8 @@ document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64URLText ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
@@ -5336,9 +5370,9 @@ static void QCBOREncode_AddB64URLText ( QCBOREncodeContext * pCtx , UsefulBufC B
 
 Вместо этого используйте QCBOREncode_AddTB64URLText().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64URLText`](../document.lm2#L10375):**
+**Форма вызова [`QCBOREncode_AddB64URLText`](../document.lm2#L10975):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
@@ -5356,9 +5390,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64URLTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
@@ -5366,9 +5400,9 @@ static void QCBOREncode_AddB64URLTextToMap ( QCBOREncodeContext * pCtx , const c
 
 Вместо этого используйте QCBOREncode_AddTB64URLTextToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../document.lm2#L11294):**
+**Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../document.lm2#L11271):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
@@ -5386,9 +5420,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
@@ -5396,9 +5430,9 @@ static void QCBOREncode_AddB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_
 
 Вместо этого используйте QCBOREncode_AddTB64URLTextToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../document.lm2#L10677):**
+**Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../document.lm2#L12180):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
@@ -5416,9 +5450,9 @@ document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloat ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5426,9 +5460,9 @@ static void QCBOREncode_AddBigFloat ( QCBOREncodeContext * pCtx , int64_t nManti
 
 Вместо этого используйте QCBOREncode_AddTBigFloat().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloat`](../document.lm2#L10888):**
+**Форма вызова [`QCBOREncode_AddBigFloat`](../document.lm2#L12449):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
@@ -5446,10 +5480,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5457,9 +5491,9 @@ static void QCBOREncode_AddBigFloatBigNum ( QCBOREncodeContext * pCtx , UsefulBu
 
 Вместо этого используйте QCBOREncode_AddTBigFloatBigNum().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../document.lm2#L10531):**
+**Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../document.lm2#L11131):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -5477,11 +5511,11 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5489,9 +5523,9 @@ static void QCBOREncode_AddBigFloatBigNumToMap ( QCBOREncodeContext * pCtx , con
 
 Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../document.lm2#L11527):**
+**Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../document.lm2#L11441):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -5509,11 +5543,11 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -5521,9 +5555,9 @@ static void QCBOREncode_AddBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , in
 
 Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../document.lm2#L10823):**
+**Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../document.lm2#L12326):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -5541,10 +5575,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloatToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5552,9 +5586,9 @@ static void QCBOREncode_AddBigFloatToMap ( QCBOREncodeContext * pCtx , const cha
 
 Вместо этого используйте QCBOREncode_AddTBigFloatToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloatToMap`](../document.lm2#L11579):**
+**Форма вызова [`QCBOREncode_AddBigFloatToMap`](../document.lm2#L11633):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
@@ -5572,10 +5606,10 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase2Exponent )
@@ -5583,9 +5617,9 @@ static void QCBOREncode_AddBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t 
 
 Вместо этого используйте QCBOREncode_AddTBigFloatToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../document.lm2#L10919):**
+**Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../document.lm2#L12480):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
@@ -5603,8 +5637,8 @@ document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBinaryUUID ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
@@ -5612,9 +5646,9 @@ static void QCBOREncode_AddBinaryUUID ( QCBOREncodeContext * pCtx , UsefulBufC B
 
 Вместо этого используйте QCBOREncode_AddTBinaryUUID().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBinaryUUID`](../document.lm2#L10404):**
+**Форма вызова [`QCBOREncode_AddBinaryUUID`](../document.lm2#L11004):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
@@ -5632,9 +5666,9 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBinaryUUIDToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -5642,9 +5676,9 @@ static void QCBOREncode_AddBinaryUUIDToMap ( QCBOREncodeContext * pCtx , const c
 
 Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../document.lm2#L11328):**
+**Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../document.lm2#L11305):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
@@ -5662,9 +5696,9 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
@@ -5672,9 +5706,9 @@ static void QCBOREncode_AddBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_
 
 Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../document.lm2#L10711):**
+**Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../document.lm2#L12214):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
@@ -5692,8 +5726,8 @@ document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить boolean значение. |
-| `b` | `c.bool` | [in] true или false из @c <stdbool.h>.  Добавляет boolean значение как основной type CBOR 7.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить boolean значение. |
+| `b` | `native_bool` | [in] true или false из @c <stdbool.h>.  Добавляет boolean значение как основной type CBOR 7.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static void QCBOREncode_AddBool ( QCBOREncodeContext * pCtx , bool b )
@@ -5701,9 +5735,9 @@ static void QCBOREncode_AddBool ( QCBOREncodeContext * pCtx , bool b )
 
 Добавьте стандартное boolean значение.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBool`](../document.lm2#L10544):**
+**Форма вызова [`QCBOREncode_AddBool`](../document.lm2#L12755):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
@@ -5721,9 +5755,9 @@ document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `b` | `c.bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `b` | `native_bool` | — |
 
 ```c
 static void QCBOREncode_AddBoolToMap ( QCBOREncodeContext * pCtx , const char * szLabel , bool b )
@@ -5731,9 +5765,9 @@ static void QCBOREncode_AddBoolToMap ( QCBOREncodeContext * pCtx , const char * 
 
 Вместо этого используйте QCBOREncode_AddBoolToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBoolToMap`](../document.lm2#L11940):**
+**Форма вызова [`QCBOREncode_AddBoolToMap`](../document.lm2#L11647):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
@@ -5751,17 +5785,17 @@ document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `b` | `c.bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `b` | `native_bool` | — |
 
 ```c
 static void QCBOREncode_AddBoolToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , bool b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBoolToMapN`](../document.lm2#L10836):**
+**Форма вызова [`QCBOREncode_AddBoolToMapN`](../document.lm2#L12493):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
@@ -5781,17 +5815,17 @@ document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `b` | `c.bool` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `b` | `native_bool` | — |
 
 ```c
 static void QCBOREncode_AddBoolToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , bool b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../document.lm2#L11947):**
+**Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../document.lm2#L11654):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
@@ -5811,8 +5845,8 @@ document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
-| `Bytes` | `c.UsefulBufC` | [in] pointer и длина входных данных.  Просто добавляет byte к закодированному выводу как основной type CBOR 2.  При вызове с `Bytes.len`, равным 0, будет добавлена ​​пустая string. Когда `Bytes.len` — 0, `Bytes.ptr` , может быть `NULL.`  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
+| `Bytes` | `UsefulBufC` | [in] pointer и длина входных данных.  Просто добавляет byte к закодированному выводу как основной type CBOR 2.  При вызове с `Bytes.len`, равным 0, будет добавлена ​​пустая string. Когда `Bytes.len` — 0, `Bytes.ptr` , может быть `NULL.`  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static void QCBOREncode_AddBytes ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
@@ -5820,9 +5854,9 @@ static void QCBOREncode_AddBytes ( QCBOREncodeContext * pCtx , UsefulBufC Bytes 
 
 Добавьте string byte в закодированный вывод.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytes`](../document.lm2#L10413):**
+**Форма вызова [`QCBOREncode_AddBytes`](../document.lm2#L11013):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
@@ -5840,8 +5874,8 @@ document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context для инициализации. |
-| `Bytes` | `c.UsefulBufC` | [in] pointer и длина входных данных.  Это будет удалено в QCBOR 2.0. . Это никогда не было публичной function.  Это то же самое, что и QCBOREncode_AddBytes(), за исключением того, что добавляется только кодировка CBOR для type и длины. На самом деле он не добавляет byte. На самом деле вы не можете создать правильный CBOR с помощью этого и остальной части этого API. Он используется только в особом случае, когда действительный CBOR создается вручную путем ввода этого type и длины, а затем добавления фактических byte. В частности, когда необходим только хэш закодированного CBOR, где type и заголовок хэшируются отдельно, а затем хэшируются byte. Это позволяет реализовать COSE Sign1 только с одной копией payload в output buffer, а не с двумя, что примерно вдвое сокращает использование memory.  Это используется только в этом странном случае, но это поддерживаемая протестированная function для QCBOR 1.0.  . См. также QCBOREncode_EncodeHead(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context для инициализации. |
+| `Bytes` | `UsefulBufC` | [in] pointer и длина входных данных.  Это будет удалено в QCBOR 2.0. . Это никогда не было публичной function.  Это то же самое, что и QCBOREncode_AddBytes(), за исключением того, что добавляется только кодировка CBOR для type и длины. На самом деле он не добавляет byte. На самом деле вы не можете создать правильный CBOR с помощью этого и остальной части этого API. Он используется только в особом случае, когда действительный CBOR создается вручную путем ввода этого type и длины, а затем добавления фактических byte. В частности, когда необходим только хэш закодированного CBOR, где type и заголовок хэшируются отдельно, а затем хэшируются byte. Это позволяет реализовать COSE Sign1 только с одной копией payload в output buffer, а не с двумя, что примерно вдвое сокращает использование memory.  Это используется только в этом странном случае, но это поддерживаемая протестированная function для QCBOR 1.0.  . См. также QCBOREncode_EncodeHead(). |
 
 ```c
 static void QCBOREncode_AddBytesLenOnly ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
@@ -5849,9 +5883,9 @@ static void QCBOREncode_AddBytesLenOnly ( QCBOREncodeContext * pCtx , UsefulBufC
 
 Полуприватный method, позволяющий добавить только type и длину байтовой string.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesLenOnly`](../document.lm2#L10428):**
+**Форма вызова [`QCBOREncode_AddBytesLenOnly`](../document.lm2#L11028):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
@@ -5869,17 +5903,17 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBytesLenOnlyToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../document.lm2#L11335):**
+**Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../document.lm2#L11312):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
@@ -5899,17 +5933,17 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBytesLenOnlyToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../document.lm2#L10718):**
+**Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../document.lm2#L12221):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
@@ -5929,9 +5963,9 @@ document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBytesToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
@@ -5939,9 +5973,9 @@ static void QCBOREncode_AddBytesToMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddBytesToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesToMap`](../document.lm2#L11343):**
+**Форма вызова [`QCBOREncode_AddBytesToMap`](../document.lm2#L11320):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
@@ -5959,17 +5993,17 @@ document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_B
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBytesToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesToMapN`](../document.lm2#L10725):**
+**Форма вызова [`QCBOREncode_AddBytesToMapN`](../document.lm2#L12228):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
@@ -5989,17 +6023,17 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_B
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddBytesToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../document.lm2#L11350):**
+**Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../document.lm2#L11327):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
@@ -6019,8 +6053,8 @@ document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nDate` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nDate` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDateEpoch ( QCBOREncodeContext * pCtx , int64_t nDate )
@@ -6028,9 +6062,9 @@ static void QCBOREncode_AddDateEpoch ( QCBOREncodeContext * pCtx , int64_t nDate
 
 Вместо этого используйте QCBOREncode_AddTDateEpoch().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateEpoch`](../document.lm2#L10582):**
+**Форма вызова [`QCBOREncode_AddDateEpoch`](../document.lm2#L12085):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
@@ -6048,9 +6082,9 @@ document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `nDate` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `nDate` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDateEpochToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nDate )
@@ -6058,9 +6092,9 @@ static void QCBOREncode_AddDateEpochToMap ( QCBOREncodeContext * pCtx , const ch
 
 Вместо этого используйте QCBOREncode_AddTDateEpochToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateEpochToMap`](../document.lm2#L11593):**
+**Форма вызова [`QCBOREncode_AddDateEpochToMap`](../document.lm2#L11582):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
@@ -6078,9 +6112,9 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `nDate` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `nDate` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nDate )
@@ -6088,9 +6122,9 @@ static void QCBOREncode_AddDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t
 
 Вместо этого используйте QCBOREncode_AddTDateEpochToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../document.lm2#L10850):**
+**Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../document.lm2#L12411):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
@@ -6108,8 +6142,8 @@ document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddDateString ( QCBOREncodeContext * pCtx , const char * szDate )
@@ -6117,9 +6151,9 @@ static void QCBOREncode_AddDateString ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddTDateString().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateString`](../document.lm2#L11820):**
+**Форма вызова [`QCBOREncode_AddDateString`](../document.lm2#L11143):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
@@ -6137,9 +6171,9 @@ document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddDateStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szDate )
@@ -6147,9 +6181,9 @@ static void QCBOREncode_AddDateStringToMap ( QCBOREncodeContext * pCtx , const c
 
 Вместо этого используйте QCBOREncode_AddTDateStringToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateStringToMap`](../document.lm2#L11751):**
+**Форма вызова [`QCBOREncode_AddDateStringToMap`](../document.lm2#L11455):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
@@ -6167,9 +6201,9 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddDateStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , const char * szDate )
@@ -6177,9 +6211,9 @@ static void QCBOREncode_AddDateStringToMapN ( QCBOREncodeContext * pCtx , int64_
 
 Вместо этого используйте QCBOREncode_AddTDateStringToMapN.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDateStringToMapN`](../document.lm2#L10933):**
+**Форма вызова [`QCBOREncode_AddDateStringToMapN`](../document.lm2#L12340):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
@@ -6197,9 +6231,9 @@ document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFraction ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6207,9 +6241,9 @@ static void QCBOREncode_AddDecimalFraction ( QCBOREncodeContext * pCtx , int64_t
 
 Вместо этого используйте QCBOREncode_AddTDecimalFraction().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFraction`](../document.lm2#L10875):**
+**Форма вызова [`QCBOREncode_AddDecimalFraction`](../document.lm2#L12436):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
@@ -6227,10 +6261,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6238,9 +6272,9 @@ static void QCBOREncode_AddDecimalFractionBigNum ( QCBOREncodeContext * pCtx , U
 
 Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNum().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../document.lm2#L10516):**
+**Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../document.lm2#L11116):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -6258,11 +6292,11 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mant
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6270,9 +6304,9 @@ static void QCBOREncode_AddDecimalFractionBigNumToMapN ( QCBOREncodeContext * pC
 
 Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../document.lm2#L10806):**
+**Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../document.lm2#L12309):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -6290,11 +6324,11 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -6302,9 +6336,9 @@ static void QCBOREncode_AddDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * p
 
 Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../document.lm2#L11510):**
+**Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../document.lm2#L11424):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -6322,10 +6356,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFractionToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6333,9 +6367,9 @@ static void QCBOREncode_AddDecimalFractionToMap ( QCBOREncodeContext * pCtx , co
 
 Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../document.lm2#L11564):**
+**Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../document.lm2#L11618):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
@@ -6353,10 +6387,10 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddDecimalFractionToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase10Exponent )
@@ -6364,9 +6398,9 @@ static void QCBOREncode_AddDecimalFractionToMapN ( QCBOREncodeContext * pCtx , i
 
 Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../document.lm2#L10904):**
+**Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../document.lm2#L12465):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
@@ -6384,7 +6418,7 @@ document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
 | `dNum` | `double` | [in] Добавляемый номер точности double.  При этом кодируется и выводится число с плавающей запятой с точностью double. Используется основной type CBOR 7.  Это реализует предпочтительную сериализацию, выборочно кодируя число с плавающей запятой с точностью double как с точностью double, single precision или половинной точностью. Бесконечность, NaN и ноль всегда кодируются с половинной точностью. Если при преобразовании в половинную точность точность не будет потеряна, то она будет преобразована и закодирована. Если нет и при преобразовании в single precision точность не будет потеряна, то она будет преобразована и закодирована. Если нет, то преобразование не выполняется и кодируется с точностью double.  Числа с плавающей запятой половинной точности занимают два byte, что вдвое меньше, чем у single precision, и четверть точности double. Таким образом, предпочтительная сериализация может уменьшить размер сообщения до четверти исходного, если большинство значений равны нулю, бесконечности или NaN.  При декодировании QCBOR возвращает эти значения с точностью double, даже если они были закодированы с одинарной или половинной точностью.  При компиляции QCBOR можно отключить предпочтительную сериализацию. В этом случае это работает так же, как QCBOREncode_AddDoubleNoPreferred().  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddDoubleNoPreferred(), QCBOREncode_AddFloat()  и QCBOREncode_AddFloatNoPreferred() и `Floating`-Point. |
 
 ```c
@@ -6393,9 +6427,9 @@ static void QCBOREncode_AddDouble ( QCBOREncodeContext * pCtx , double dNum )
 
 Добавьте число с плавающей запятой точностью double к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDouble`](../document.lm2#L12512):**
+**Форма вызова [`QCBOREncode_AddDouble`](../document.lm2#L12040):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
@@ -6413,7 +6447,7 @@ document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
 | `dNum` | `double` | [in] Добавляемый номер точности double.  При этом число всегда выводится с точностью 64-bit double. Предпочтительная сериализация не используется.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddDouble(), QCBOREncode_AddFloat(),  и QCBOREncode_AddFloatNoPreferred() и `Floating`-Point. |
 
 ```c
@@ -6422,9 +6456,9 @@ static void QCBOREncode_AddDoubleNoPreferred ( QCBOREncodeContext * pCtx , doubl
 
 Добавьте число с плавающей запятой точностью double без предпочтительной кодировки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../document.lm2#L12521):**
+**Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../document.lm2#L12049):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
@@ -6442,8 +6476,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `dNum` | `double` | — |
 
 ```c
@@ -6452,9 +6486,9 @@ static void QCBOREncode_AddDoubleNoPreferredToMap ( QCBOREncodeContext * pCtx , 
 
 Вместо этого используйте QCBOREncode_AddDoubleNoPreferredToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../document.lm2#L11961):**
+**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../document.lm2#L11510):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
@@ -6472,17 +6506,17 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 | `dNum` | `double` | — |
 
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , double dNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../document.lm2#L11194):**
+**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../document.lm2#L12365):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
@@ -6502,17 +6536,17 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `dNum` | `double` | — |
 
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../document.lm2#L11968):**
+**Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../document.lm2#L11517):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
@@ -6532,8 +6566,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `dNum` | `double` | — |
 
 ```c
@@ -6542,9 +6576,9 @@ static void QCBOREncode_AddDoubleToMap ( QCBOREncodeContext * pCtx , const char 
 
 Вместо этого используйте QCBOREncode_AddDoubleToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleToMap`](../document.lm2#L11976):**
+**Форма вызова [`QCBOREncode_AddDoubleToMap`](../document.lm2#L11525):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
@@ -6562,17 +6596,17 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 | `dNum` | `double` | — |
 
 ```c
 static void QCBOREncode_AddDoubleToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , double dNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleToMapN`](../document.lm2#L11201):**
+**Форма вызова [`QCBOREncode_AddDoubleToMapN`](../document.lm2#L12372):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
@@ -6592,17 +6626,17 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `dNum` | `double` | — |
 
 ```c
 static void QCBOREncode_AddDoubleToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../document.lm2#L11983):**
+**Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../document.lm2#L11532):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
@@ -6622,8 +6656,8 @@ document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить уже закодированный CBOR. |
-| `Encoded` | `c.UsefulBufC` | [in] Уже закодированный CBOR для добавления в context.  Добавляемый закодированный CBOR должен полностью соответствовать CBOR. Он должен быть полным, без каких-либо неполных array или карт. это OK для необработанного CBOR, добавленного сюда, чтобы иметь неопределенную длину.  Добавленный здесь необработанный CBOR в любом случае не проверяется. Если он не соответствует требованиям или имеет открытые array или что-то в этом роде, окончательный код CBOR, вероятно, будет неправильным или не таким, как предполагалось.  Если добавляемый сюда закодированный CBOR содержит несколько элементов, их необходимо заключить в карту или array. На верхнем уровне необработанный CBOR должен быть одним элементом данных. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить уже закодированный CBOR. |
+| `Encoded` | `UsefulBufC` | [in] Уже закодированный CBOR для добавления в context.  Добавляемый закодированный CBOR должен полностью соответствовать CBOR. Он должен быть полным, без каких-либо неполных array или карт. это OK для необработанного CBOR, добавленного сюда, чтобы иметь неопределенную длину.  Добавленный здесь необработанный CBOR в любом случае не проверяется. Если он не соответствует требованиям или имеет открытые array или что-то в этом роде, окончательный код CBOR, вероятно, будет неправильным или не таким, как предполагалось.  Если добавляемый сюда закодированный CBOR содержит несколько элементов, их необходимо заключить в карту или array. На верхнем уровне необработанный CBOR должен быть одним элементом данных. |
 
 ```c
 void QCBOREncode_AddEncoded ( QCBOREncodeContext * pCtx , UsefulBufC Encoded )
@@ -6631,9 +6665,9 @@ void QCBOREncode_AddEncoded ( QCBOREncodeContext * pCtx , UsefulBufC Encoded )
 
 Добавьте несколько уже закодированных byte CBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddEncoded`](../document.lm2#L10444):**
+**Форма вызова [`QCBOREncode_AddEncoded`](../document.lm2#L11044):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
@@ -6651,9 +6685,9 @@ document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Encoded` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Encoded` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddEncodedToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Encoded )
@@ -6661,9 +6695,9 @@ static void QCBOREncode_AddEncodedToMap ( QCBOREncodeContext * pCtx , const char
 
 Вместо этого используйте QCBOREncode_AddEncodedToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddEncodedToMap`](../document.lm2#L11363):**
+**Форма вызова [`QCBOREncode_AddEncodedToMap`](../document.lm2#L11340):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
@@ -6681,17 +6715,17 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Encoded` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Encoded` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddEncodedToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Encoded )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddEncodedToMapN`](../document.lm2#L10737):**
+**Форма вызова [`QCBOREncode_AddEncodedToMapN`](../document.lm2#L12240):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
@@ -6711,17 +6745,17 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Encoded` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Encoded` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddEncodedToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Encoded )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../document.lm2#L11370):**
+**Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../document.lm2#L11347):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
@@ -6741,7 +6775,7 @@ document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить сингл. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить сингл. |
 | `fNum` | `float` | [in] Добавляемое число single precision.  Это идентично QCBOREncode_AddDouble(), за исключением того, что входные данные имеют single precision. Предпочтительный результат сериализации будет иметь одинарную или половинную точность.  См. также QCBOREncode_AddDouble(), QCBOREncode_AddDoubleNoPreferred(),  и QCBOREncode_AddFloatNoPreferred() и `Floating`-Point. |
 
 ```c
@@ -6750,9 +6784,9 @@ static void QCBOREncode_AddFloat ( QCBOREncodeContext * pCtx , float fNum )
 
 Добавьте число single precision с плавающей запятой к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloat`](../document.lm2#L12536):**
+**Форма вызова [`QCBOREncode_AddFloat`](../document.lm2#L12064):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
@@ -6770,7 +6804,7 @@ document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить double. |
 | `fNum` | `float` | [in] Добавляемое число single precision.  Это всегда выводит число как 32-bit single precision. Предпочтительная сериализация не используется.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddDouble(), QCBOREncode_AddFloat(),  и QCBOREncode_AddDoubleNoPreferred() и `Floating`-Point. |
 
 ```c
@@ -6779,9 +6813,9 @@ static void QCBOREncode_AddFloatNoPreferred ( QCBOREncodeContext * pCtx , float 
 
 Добавьте число с плавающей запятой single precision без предпочтительной кодировки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../document.lm2#L12545):**
+**Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../document.lm2#L12073):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
@@ -6799,8 +6833,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `fNum` | `float` | — |
 
 ```c
@@ -6809,9 +6843,9 @@ static void QCBOREncode_AddFloatNoPreferredToMap ( QCBOREncodeContext * pCtx , c
 
 Вместо этого используйте QCBOREncode_AddFloatNoPreferredToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../document.lm2#L11997):**
+**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../document.lm2#L11546):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
@@ -6829,17 +6863,17 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 | `fNum` | `float` | — |
 
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , float fNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../document.lm2#L11226):**
+**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../document.lm2#L12397):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
@@ -6859,17 +6893,17 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `fNum` | `float` | — |
 
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../document.lm2#L12004):**
+**Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../document.lm2#L11553):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
@@ -6889,8 +6923,8 @@ document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `fNum` | `float` | — |
 
 ```c
@@ -6899,9 +6933,9 @@ static void QCBOREncode_AddFloatToMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddFloatToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatToMap`](../document.lm2#L12012):**
+**Форма вызова [`QCBOREncode_AddFloatToMap`](../document.lm2#L11561):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
@@ -6919,17 +6953,17 @@ document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 | `dNum` | `float` | — |
 
 ```c
 static void QCBOREncode_AddFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , float dNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatToMapN`](../document.lm2#L11214):**
+**Форма вызова [`QCBOREncode_AddFloatToMapN`](../document.lm2#L12385):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
@@ -6949,17 +6983,17 @@ document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 | `fNum` | `float` | — |
 
 ```c
 static void QCBOREncode_AddFloatToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../document.lm2#L12019):**
+**Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../document.lm2#L11568):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
@@ -6979,8 +7013,8 @@ document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить integer. |
-| `nNum` | `c.int64_t` | [in] integer, которое нужно добавить.  integer будет закодировано и добавлено к выводу CBOR.  Эта function определяет размер и знак и кодирует правильный минимальный CBOR. В частности, он выберет основной type CBOR 0 или 1 на основе знака и закодирует byte 1, 2, 4  или 8 в зависимости от значения integer. Значения меньше 24 эффективно кодируются в один byte, поскольку они закодированы с помощью основного type CBOR.  Это изящная и эффективная особенность CBOR, которой можно воспользоваться при разработке протоколов на основе CBOR. Если integer, такие как теги, могут храниться между -23 и 23, они будут закодированы в один byte, включая основной type.  Если вы передадите меньшее integer, например `int16_t`, или небольшое значение, например 100, кодировка CBOR все равно будет самой компактной, которая может представлять значение.  Например, CBOR всегда кодирует значение 0 как один byte, 0x00. Представление 0x00 также включает идентификацию type как integer, поскольку основным type integer является 0. См. [RFC 8949 Приложение A] (https://www.rfc-editor.org/rfc/rfc8949.html#section-appendix.a) для получения дополнительных примеров кодировки CBOR. Эта компактная кодировка является предпочтительной сериализацией CBOR согласно [RFC 8949 section 4.1] (https://www.rfc-editor.org/rfc/rfc8949.html#section-4.1)  . Нет function для добавления `int16_t` или `int32_t`, потому что они не нужны, поскольку при этом всегда кодируется наименьшее количество byte в зависимости от значения.  Если context кодирования находится в состоянии ошибки, это ничего не даст. Если при добавлении этого integer возникает ошибка, будет установлен внутренний flag ошибки, и ошибка будет возвращена при вызове QCBOREncode_Finish().  См. также QCBOREncode_AddUInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить integer. |
+| `nNum` | `int64_t` | [in] integer, которое нужно добавить.  integer будет закодировано и добавлено к выводу CBOR.  Эта function определяет размер и знак и кодирует правильный минимальный CBOR. В частности, он выберет основной type CBOR 0 или 1 на основе знака и закодирует byte 1, 2, 4  или 8 в зависимости от значения integer. Значения меньше 24 эффективно кодируются в один byte, поскольку они закодированы с помощью основного type CBOR.  Это изящная и эффективная особенность CBOR, которой можно воспользоваться при разработке протоколов на основе CBOR. Если integer, такие как теги, могут храниться между -23 и 23, они будут закодированы в один byte, включая основной type.  Если вы передадите меньшее integer, например `int16_t`, или небольшое значение, например 100, кодировка CBOR все равно будет самой компактной, которая может представлять значение.  Например, CBOR всегда кодирует значение 0 как один byte, 0x00. Представление 0x00 также включает идентификацию type как integer, поскольку основным type integer является 0. См. [RFC 8949 Приложение A] (https://www.rfc-editor.org/rfc/rfc8949.html#section-appendix.a) для получения дополнительных примеров кодировки CBOR. Эта компактная кодировка является предпочтительной сериализацией CBOR согласно [RFC 8949 section 4.1] (https://www.rfc-editor.org/rfc/rfc8949.html#section-4.1)  . Нет function для добавления `int16_t` или `int32_t`, потому что они не нужны, поскольку при этом всегда кодируется наименьшее количество byte в зависимости от значения.  Если context кодирования находится в состоянии ошибки, это ничего не даст. Если при добавлении этого integer возникает ошибка, будет установлен внутренний flag ошибки, и ошибка будет возвращена при вызове QCBOREncode_Finish().  См. также QCBOREncode_AddUInt64(). |
 
 ```c
 void QCBOREncode_AddInt64 ( QCBOREncodeContext * pCtx , int64_t nNum )
@@ -6988,9 +7022,9 @@ void QCBOREncode_AddInt64 ( QCBOREncodeContext * pCtx , int64_t nNum )
 
 Добавьте битовое integer 64 со знаком в закодированный вывод.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddInt64`](../document.lm2#L10655):**
+**Форма вызова [`QCBOREncode_AddInt64`](../document.lm2#L12158):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
@@ -7008,9 +7042,9 @@ document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `nNum` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `nNum` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nNum )
@@ -7018,9 +7052,9 @@ static void QCBOREncode_AddInt64ToMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddInt64ToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddInt64ToMap`](../document.lm2#L11606):**
+**Форма вызова [`QCBOREncode_AddInt64ToMap`](../document.lm2#L11595):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
@@ -7038,17 +7072,17 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `nNum` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `nNum` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddInt64ToMapN`](../document.lm2#L10862):**
+**Форма вызова [`QCBOREncode_AddInt64ToMapN`](../document.lm2#L12423):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
@@ -7068,17 +7102,17 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `nNum` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `nNum` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddInt64ToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../document.lm2#L11613):**
+**Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../document.lm2#L11602):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
@@ -7098,8 +7132,8 @@ document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `MIMEData` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `MIMEData` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddMIMEData ( QCBOREncodeContext * pCtx , UsefulBufC MIMEData )
@@ -7107,9 +7141,9 @@ static void QCBOREncode_AddMIMEData ( QCBOREncodeContext * pCtx , UsefulBufC MIM
 
 Вместо этого используйте QCBOREncode_AddTMIMEData().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddMIMEData`](../document.lm2#L10455):**
+**Форма вызова [`QCBOREncode_AddMIMEData`](../document.lm2#L11055):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
@@ -7127,9 +7161,9 @@ document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `MIMEData` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `MIMEData` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddMIMEDataToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC MIMEData )
@@ -7137,9 +7171,9 @@ static void QCBOREncode_AddMIMEDataToMap ( QCBOREncodeContext * pCtx , const cha
 
 Вместо этого используйте QCBOREncode_AddTMIMEDataToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../document.lm2#L11383):**
+**Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../document.lm2#L11360):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
@@ -7157,9 +7191,9 @@ document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `MIMEData` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `MIMEData` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC MIMEData )
@@ -7167,9 +7201,9 @@ static void QCBOREncode_AddMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t 
 
 Вместо этого используйте QCBOREncode_AddTMIMEDataToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../document.lm2#L10750):**
+**Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../document.lm2#L12253):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
@@ -7187,7 +7221,7 @@ document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить NULL.  Добавляет значение NULL как основной type CBOR 7.  Этот NULL не имеет какого-либо специального значения в CBOR, например, завершающего значения для string или пустого значения.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить NULL.  Добавляет значение NULL как основной type CBOR 7.  Этот NULL не имеет какого-либо специального значения в CBOR, например, завершающего значения для string или пустого значения.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static void QCBOREncode_AddNULL ( QCBOREncodeContext * pCtx )
@@ -7195,9 +7229,9 @@ static void QCBOREncode_AddNULL ( QCBOREncodeContext * pCtx )
 
 Добавьте NULL к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNULL`](../document.lm2#L13283):**
+**Форма вызова [`QCBOREncode_AddNULL`](../document.lm2#L13917):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
@@ -7215,8 +7249,8 @@ document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddNULLToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -7224,9 +7258,9 @@ static void QCBOREncode_AddNULLToMap ( QCBOREncodeContext * pCtx , const char * 
 
 Вместо этого используйте QCBOREncode_AddNULLToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNULLToMap`](../document.lm2#L11831):**
+**Форма вызова [`QCBOREncode_AddNULLToMap`](../document.lm2#L11154):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
@@ -7244,16 +7278,16 @@ document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddNULLToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNULLToMapN`](../document.lm2#L10592):**
+**Форма вызова [`QCBOREncode_AddNULLToMapN`](../document.lm2#L12095):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
@@ -7273,16 +7307,16 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddNULLToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../document.lm2#L11837):**
+**Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../document.lm2#L11160):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
@@ -7302,8 +7336,8 @@ document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddNegativeBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
@@ -7311,9 +7345,9 @@ static void QCBOREncode_AddNegativeBignum ( QCBOREncodeContext * pCtx , UsefulBu
 
 Вместо этого используйте QCBOREncode_AddTNegativeBignum().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNegativeBignum`](../document.lm2#L10386):**
+**Форма вызова [`QCBOREncode_AddNegativeBignum`](../document.lm2#L10986):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
@@ -7331,9 +7365,9 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddNegativeBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
@@ -7341,9 +7375,9 @@ static void QCBOREncode_AddNegativeBignumToMap ( QCBOREncodeContext * pCtx , con
 
 Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../document.lm2#L11307):**
+**Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../document.lm2#L11284):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
@@ -7361,9 +7395,9 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddNegativeBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
@@ -7371,9 +7405,9 @@ static void QCBOREncode_AddNegativeBignumToMapN ( QCBOREncodeContext * pCtx , in
 
 Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../document.lm2#L10690):**
+**Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../document.lm2#L12193):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
@@ -7391,8 +7425,8 @@ document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddPositiveBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
@@ -7400,9 +7434,9 @@ static void QCBOREncode_AddPositiveBignum ( QCBOREncodeContext * pCtx , UsefulBu
 
 Вместо этого используйте QCBOREncode_AddTPositiveBignum().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddPositiveBignum`](../document.lm2#L10393):**
+**Форма вызова [`QCBOREncode_AddPositiveBignum`](../document.lm2#L10993):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
@@ -7420,9 +7454,9 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddPositiveBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
@@ -7430,9 +7464,9 @@ static void QCBOREncode_AddPositiveBignumToMap ( QCBOREncodeContext * pCtx , con
 
 QCBOREncode_AddTPositiveBignumToMapSZ() вместо этого
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../document.lm2#L11315):**
+**Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../document.lm2#L11292):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
@@ -7450,9 +7484,9 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddPositiveBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
@@ -7460,9 +7494,9 @@ static void QCBOREncode_AddPositiveBignumToMapN ( QCBOREncodeContext * pCtx , in
 
 Вместо этого используйте QCBOREncode_AddTPositiveBignumToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../document.lm2#L10698):**
+**Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../document.lm2#L12201):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
@@ -7480,8 +7514,8 @@ document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `Regex` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `Regex` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddRegex ( QCBOREncodeContext * pCtx , UsefulBufC Regex )
@@ -7489,9 +7523,9 @@ static void QCBOREncode_AddRegex ( QCBOREncodeContext * pCtx , UsefulBufC Regex 
 
 Вместо этого используйте QCBOREncode_AddTRegex().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddRegex`](../document.lm2#L10466):**
+**Форма вызова [`QCBOREncode_AddRegex`](../document.lm2#L11066):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
@@ -7509,9 +7543,9 @@ document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Regex` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Regex` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddRegexToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Regex )
@@ -7519,9 +7553,9 @@ static void QCBOREncode_AddRegexToMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddTRegexToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddRegexToMap`](../document.lm2#L11396):**
+**Форма вызова [`QCBOREncode_AddRegexToMap`](../document.lm2#L11373):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
@@ -7539,9 +7573,9 @@ document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_R
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Regex` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Regex` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Regex )
@@ -7549,9 +7583,9 @@ static void QCBOREncode_AddRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 
 Вместо этого используйте QCBOREncode_AddTRegexToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddRegexToMapN`](../document.lm2#L10763):**
+**Форма вызова [`QCBOREncode_AddRegexToMapN`](../document.lm2#L12266):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
@@ -7569,8 +7603,8 @@ document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_R
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в который нужно добавить текст. |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] Добавляемый текст с нулем в конце.  Это работает так же, как QCBOREncode_AddText(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в который нужно добавить текст. |
+| `szString` | `const_char_ptr` | [in] Добавляемый текст с нулем в конце.  Это работает так же, как QCBOREncode_AddText(). |
 
 ```c
 static void QCBOREncode_AddSZString ( QCBOREncodeContext * pCtx , const char * szString )
@@ -7578,9 +7612,9 @@ static void QCBOREncode_AddSZString ( QCBOREncodeContext * pCtx , const char * s
 
 Добавьте текстовую string UTF-8  к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSZString`](../document.lm2#L11926):**
+**Форма вызова [`QCBOREncode_AddSZString`](../document.lm2#L11249):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
@@ -7598,9 +7632,9 @@ document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `szString` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddSZStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szString )
@@ -7608,9 +7642,9 @@ static void QCBOREncode_AddSZStringToMap ( QCBOREncodeContext * pCtx , const cha
 
 Вместо этого используйте QCBOREncode_AddSZStringToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSZStringToMap`](../document.lm2#L11764):**
+**Форма вызова [`QCBOREncode_AddSZStringToMap`](../document.lm2#L11468):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
@@ -7628,17 +7662,17 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `szString` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddSZStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , const char * szString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSZStringToMapN`](../document.lm2#L10945):**
+**Форма вызова [`QCBOREncode_AddSZStringToMapN`](../document.lm2#L12352):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
@@ -7658,17 +7692,17 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `szString` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddSZStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szString )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../document.lm2#L11771):**
+**Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../document.lm2#L11475):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
@@ -7688,8 +7722,8 @@ document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `uNum` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | [in] Простое значение.  QCBOREncode_AddBool(), QCBOREncode_AddUndef()  и QCBOREncode_AddNull() предпочтительнее для простых значений, определенных в RFC 8949, , но это можно использовать и для них.  Основная цель этого — добавить простые значения помимо тех, которые определены в RFC 8949. . Обратите внимание, что простые значения должны быть зарегистрированы в IANA. Те, которые находятся в диапазоне от 0 до 19, должны быть стандартизированы.  Те, которые находятся в диапазоне от 32 до 255, не требуют стандарта, но должны быть публично указаны. Для частного использования не существует диапазона значений. См. https://www.iana.org/assignments/cbor-simple-values/cbor-simple-values.xhtml. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `uNum` | `const_uint8_t` | [in] Простое значение.  QCBOREncode_AddBool(), QCBOREncode_AddUndef()  и QCBOREncode_AddNull() предпочтительнее для простых значений, определенных в RFC 8949, , но это можно использовать и для них.  Основная цель этого — добавить простые значения помимо тех, которые определены в RFC 8949. . Обратите внимание, что простые значения должны быть зарегистрированы в IANA. Те, которые находятся в диапазоне от 0 до 19, должны быть стандартизированы.  Те, которые находятся в диапазоне от 32 до 255, не требуют стандарта, но должны быть публично указаны. Для частного использования не существует диапазона значений. См. https://www.iana.org/assignments/cbor-simple-values/cbor-simple-values.xhtml. |
 
 ```c
 static void QCBOREncode_AddSimple ( QCBOREncodeContext * pCtx , const uint8_t uNum )
@@ -7697,9 +7731,9 @@ static void QCBOREncode_AddSimple ( QCBOREncodeContext * pCtx , const uint8_t uN
 
 Добавьте простое значение.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSimple`](../document.lm2#L12123):**
+**Форма вызова [`QCBOREncode_AddSimple`](../document.lm2#L11981):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
@@ -7717,9 +7751,9 @@ document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uSimple` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uSimple` | `const_uint8_t` | — |
 
 ```c
 static void QCBOREncode_AddSimpleToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const uint8_t uSimple )
@@ -7727,9 +7761,9 @@ static void QCBOREncode_AddSimpleToMap ( QCBOREncodeContext * pCtx , const char 
 
 Вместо этого используйте QCBOREncode_AddSimpleToMapSZ.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSimpleToMap`](../document.lm2#L11541):**
+**Форма вызова [`QCBOREncode_AddSimpleToMap`](../document.lm2#L11489):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
@@ -7747,17 +7781,17 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.lmx_storage_extra_qcbor_readonly_int64_t_1c2b30452b` | — |
-| `uSimple` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `const_int64_t` | — |
+| `uSimple` | `const_uint8_t` | — |
 
 ```c
 static void QCBOREncode_AddSimpleToMapN ( QCBOREncodeContext * pCtx , const int64_t nLabel , const uint8_t uSimple )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSimpleToMapN`](../document.lm2#L12058):**
+**Форма вызова [`QCBOREncode_AddSimpleToMapN`](../document.lm2#L11950):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
@@ -7777,17 +7811,17 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uSimple` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uSimple` | `const_uint8_t` | — |
 
 ```c
 static void QCBOREncode_AddSimpleToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , const uint8_t uSimple )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../document.lm2#L11548):**
+**Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../document.lm2#L11496):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
@@ -7807,9 +7841,9 @@ document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в который нужно добавить базовый текст 64. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `B64Text` | `c.UsefulBufC` | [in] pointer и длина текста, закодированного в базе 64.  Текстовое содержимое представляет собой данные в кодировке Base64 согласно [RFC 4648] (https://www.rfc-editor.org/rfc/rfc4648.html).  . Оно выводится как основной type CBOR 3, текстовая string с тегом @ref CBOR_TAG_B64, указывающим, что текстовая string имеет кодировку Base64. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в который нужно добавить базовый текст 64. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `B64Text` | `UsefulBufC` | [in] pointer и длина текста, закодированного в базе 64.  Текстовое содержимое представляет собой данные в кодировке Base64 согласно [RFC 4648] (https://www.rfc-editor.org/rfc/rfc4648.html).  . Оно выводится как основной type CBOR 3, текстовая string с тегом @ref CBOR_TAG_B64, указывающим, что текстовая string имеет кодировку Base64. |
 
 ```c
 static void QCBOREncode_AddTB64Text ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -7819,9 +7853,9 @@ static void QCBOREncode_AddTB64Text ( QCBOREncodeContext * pCtx , uint8_t uTagRe
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64Text`](../document.lm2#L12236):**
+**Форма вызова [`QCBOREncode_AddTB64Text`](../document.lm2#L12985):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
@@ -7839,18 +7873,18 @@ document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../document.lm2#L10973):**
+**Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../document.lm2#L12534):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
@@ -7870,18 +7904,18 @@ document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTB64TextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../document.lm2#L11651):**
+**Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../document.lm2#L11703):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
@@ -7901,9 +7935,9 @@ document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить base64url. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `B64Text` | `c.UsefulBufC` | [in] pointer и длина текста в кодировке base64url.  Текстовое содержимое представляет собой текст в кодировке base64URL согласно [RFC 4648] (https://www.rfc-editor.org/rfc/rfc4648.html).  . Он выводится как основной type CBOR 3, текстовая string с тегом. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить base64url. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `B64Text` | `UsefulBufC` | [in] pointer и длина текста в кодировке base64url.  Текстовое содержимое представляет собой текст в кодировке base64URL согласно [RFC 4648] (https://www.rfc-editor.org/rfc/rfc4648.html).  . Он выводится как основной type CBOR 3, текстовая string с тегом. |
 
 ```c
 static void QCBOREncode_AddTB64URLText ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC B64Text )
@@ -7914,9 +7948,9 @@ static void QCBOREncode_AddTB64URLText ( QCBOREncodeContext * pCtx , uint8_t uTa
 QCBOR_ENCODE_AS_BORROWED.
 CBOR_TAG_B64URL  указывает, что текстовая string имеет кодировку Base64url.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64URLText`](../document.lm2#L12246):**
+**Форма вызова [`QCBOREncode_AddTB64URLText`](../document.lm2#L12995):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
@@ -7934,18 +7968,18 @@ document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../document.lm2#L10981):**
+**Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../document.lm2#L12542):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
@@ -7965,18 +7999,18 @@ document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `B64Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `B64Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTB64URLTextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../document.lm2#L11659):**
+**Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../document.lm2#L11711):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
@@ -7996,10 +8030,10 @@ document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить bigfloat. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `nMantissa` | `c.int64_t` | [in] Мантисса. |
-| `nBase2Exponent` | `c.int64_t` | [in] Показатель степени.  Значение `nMantissa` * 2 ^ `nBase2Exponent.`  "Bigfloats", , как их называет CBOR, похоже на числа с плавающей запятой IEEE, поскольку имеет мантиссу и показатель степени 2 по основанию, но они не поддерживаются аппаратным обеспечением и не кодируются одинаково. Они явно используют два integer, закодированных CBOR, для передачи мантиссы и показателя степени, каждое из которых может быть bit 8, 16, 32  или 64. Используя bit мантиссы и экспоненты 64, они могут выражать большую точность и больший диапазон, чем число IEEE double  с плавающей запятой. См. QCBOREncode_AddTBigFloatBigNum() для еще большей точности.  Например, 1.5 будет представлен мантиссой 3 и показателем -1.  Показатель степени и мантисса имеют диапазон от `INT64_MIN` до |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить bigfloat. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `nMantissa` | `int64_t` | [in] Мантисса. |
+| `nBase2Exponent` | `int64_t` | [in] Показатель степени.  Значение `nMantissa` * 2 ^ `nBase2Exponent.`  "Bigfloats", , как их называет CBOR, похоже на числа с плавающей запятой IEEE, поскольку имеет мантиссу и показатель степени 2 по основанию, но они не поддерживаются аппаратным обеспечением и не кодируются одинаково. Они явно используют два integer, закодированных CBOR, для передачи мантиссы и показателя степени, каждое из которых может быть bit 8, 16, 32  или 64. Используя bit мантиссы и экспоненты 64, они могут выражать большую точность и больший диапазон, чем число IEEE double  с плавающей запятой. См. QCBOREncode_AddTBigFloatBigNum() для еще большей точности.  Например, 1.5 будет представлен мантиссой 3 и показателем -1.  Показатель степени и мантисса имеют диапазон от `INT64_MIN` до |
 
 ```c
 static void QCBOREncode_AddTBigFloat ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
@@ -8017,9 +8051,9 @@ INT64_MAX  для кодирования и декодирования (CBOR п�
 
 . Декодированное представление см. в `expAndMantissa`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloat`](../document.lm2#L12453):**
+**Форма вызова [`QCBOREncode_AddTBigFloat`](../document.lm2#L13236):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -8037,11 +8071,11 @@ document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить bigfloat. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `Mantissa` | `c.UsefulBufC` | [in] Мантисса. |
-| `bIsNegative` | `c.bool` | [in] false, если мантисса положительная, и true, если отрицательная. |
-| `nBase2Exponent` | `c.int64_t` | [in] Показатель степени.  Это то же самое, что QCBOREncode_AddTBigFloat(), за исключением того, что мантисса представляет собой большое число (см. QCBOREncode_AddTPositiveBignum()), допускающее произвольную точность.  RFC 8949 Предпочтительная сериализация требует сокращения больших чисел, которые могут вписаться в integer, и кодироваться как целые, а не большие числа. Данная реализация этого не делает.  См. `expAndMantissa` для декодированного представления. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить bigfloat. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `Mantissa` | `UsefulBufC` | [in] Мантисса. |
+| `bIsNegative` | `native_bool` | [in] false, если мантисса положительная, и true, если отрицательная. |
+| `nBase2Exponent` | `int64_t` | [in] Показатель степени.  Это то же самое, что QCBOREncode_AddTBigFloat(), за исключением того, что мантисса представляет собой большое число (см. QCBOREncode_AddTPositiveBignum()), допускающее произвольную точность.  RFC 8949 Предпочтительная сериализация требует сокращения больших чисел, которые могут вписаться в integer, и кодироваться как целые, а не большие числа. Данная реализация этого не делает.  См. `expAndMantissa` для декодированного представления. |
 
 ```c
 static void QCBOREncode_AddTBigFloatBigNum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
@@ -8051,9 +8085,9 @@ static void QCBOREncode_AddTBigFloatBigNum ( QCBOREncodeContext * pCtx , uint8_t
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../document.lm2#L12370):**
+**Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../document.lm2#L13119):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -8071,20 +8105,20 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../document.lm2#L11096):**
+**Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../document.lm2#L12657):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -8104,20 +8138,20 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTBigFloatBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../document.lm2#L11808):**
+**Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../document.lm2#L11826):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
@@ -8137,19 +8171,19 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../document.lm2#L11158):**
+**Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../document.lm2#L12742):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -8169,19 +8203,19 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase2Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase2Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTBigFloatToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../document.lm2#L11272):**
+**Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../document.lm2#L11911):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
@@ -8201,9 +8235,9 @@ document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить UUID. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `Bytes` | `c.UsefulBufC` | [in] pointer и длина двоичного файла UUID.  К выходным данным добавляется двоичный файл UUID, определенный в [RFC 4122] (https://www.rfc-editor.org/rfc/rfc4122.html) .  Он выводится как основной type CBOR 2, двоичная string, с тегом @ref CBOR_TAG_BIN_UUID, указывающим, что двоичная string является UUID. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить UUID. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `Bytes` | `UsefulBufC` | [in] pointer и длина двоичного файла UUID.  К выходным данным добавляется двоичный файл UUID, определенный в [RFC 4122] (https://www.rfc-editor.org/rfc/rfc4122.html) .  Он выводится как основной type CBOR 2, двоичная string, с тегом @ref CBOR_TAG_BIN_UUID, указывающим, что двоичная string является UUID. |
 
 ```c
 static void QCBOREncode_AddTBinaryUUID ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Bytes )
@@ -8213,9 +8247,9 @@ static void QCBOREncode_AddTBinaryUUID ( QCBOREncodeContext * pCtx , uint8_t uTa
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBinaryUUID`](../document.lm2#L12282):**
+**Форма вызова [`QCBOREncode_AddTBinaryUUID`](../document.lm2#L13031):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
@@ -8233,18 +8267,18 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../document.lm2#L11017):**
+**Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../document.lm2#L12578):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
@@ -8264,18 +8298,18 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTBinaryUUIDToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Bytes )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../document.lm2#L11695):**
+**Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../document.lm2#L11747):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
@@ -8295,9 +8329,9 @@ document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `nDate` | `c.int64_t` | [in] Количество секунд с момента 1970-01-01T00:00Z во времени UTC.  Согласно RFC 8949 , это похоже на даты UNIX/Linux/POSIX. Это самый компактный способ указать дату и время в CBOR. Обратите внимание, что это всегда UTC и не включает часовой пояс.  Используйте QCBOREncode_AddDateString(), если вы хотите включить часовой пояс.  Здесь применяются предпочтительные правила integer сериализации, поэтому дата будет закодирована минимальным количеством byte. Примерно до года 2106 эти даты будут кодироваться в byte 6 — один byte для тега, один byte для type и byte 4 для integer. После этого он будет закодирован в byte 10.  Отрицательные значения поддерживаются для дат до 1970.  Если вас волнуют дополнительные секунды и такой уровень точности, убедитесь, что система, в которой вы запускаете этот код, делает это правильно. Этот код просто принимает переданное значение.  Эта реализация не может кодировать доли секунды с помощью float или double, хотя это разрешено CBOR, но вы можете закодировать их, если хотите, вызвав QCBOREncode_AddTag() и QCBOREncode_AddDouble().  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDaysEpoch(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `nDate` | `int64_t` | [in] Количество секунд с момента 1970-01-01T00:00Z во времени UTC.  Согласно RFC 8949 , это похоже на даты UNIX/Linux/POSIX. Это самый компактный способ указать дату и время в CBOR. Обратите внимание, что это всегда UTC и не включает часовой пояс.  Используйте QCBOREncode_AddDateString(), если вы хотите включить часовой пояс.  Здесь применяются предпочтительные правила integer сериализации, поэтому дата будет закодирована минимальным количеством byte. Примерно до года 2106 эти даты будут кодироваться в byte 6 — один byte для тега, один byte для type и byte 4 для integer. После этого он будет закодирован в byte 10.  Отрицательные значения поддерживаются для дат до 1970.  Если вас волнуют дополнительные секунды и такой уровень точности, убедитесь, что система, в которой вы запускаете этот код, делает это правильно. Этот код просто принимает переданное значение.  Эта реализация не может кодировать доли секунды с помощью float или double, хотя это разрешено CBOR, но вы можете закодировать их, если хотите, вызвав QCBOREncode_AddTag() и QCBOREncode_AddDouble().  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDaysEpoch(). |
 
 ```c
 static void QCBOREncode_AddTDateEpoch ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nDate )
@@ -8307,9 +8341,9 @@ static void QCBOREncode_AddTDateEpoch ( QCBOREncodeContext * pCtx , uint8_t uTag
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateEpoch`](../document.lm2#L12394):**
+**Форма вызова [`QCBOREncode_AddTDateEpoch`](../document.lm2#L13177):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
@@ -8327,18 +8361,18 @@ document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nDate` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nDate` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../document.lm2#L11111):**
+**Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../document.lm2#L12695):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
@@ -8358,18 +8392,18 @@ document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nDate` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nDate` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDateEpochToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../document.lm2#L11478):**
+**Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../document.lm2#L11864):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
@@ -8389,9 +8423,9 @@ document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] string, завершающаяся нулем, с датой для добавления.  string szDate должна иметь форму [RFC 3339] (https://www.rfc-editor.org/rfc/rfc3339.html) , определенную в разделе 3.3 в [RFC 4287] (https://www.rfc-editor.org/rfc/rfc4287.html). ). Это описано в разделе 3.4.1  в [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html#section3.1.4).  . Обратите внимание, что эта function вообще не проверяет format string даты. Если вы добавите string даты в неправильном format, сгенерированный CBOR будет неверным, и получатель может не справиться с ним.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDayString(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `szDate` | `const_char_ptr` | [in] string, завершающаяся нулем, с датой для добавления.  string szDate должна иметь форму [RFC 3339] (https://www.rfc-editor.org/rfc/rfc3339.html) , определенную в разделе 3.3 в [RFC 4287] (https://www.rfc-editor.org/rfc/rfc4287.html). ). Это описано в разделе 3.4.1  в [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html#section3.1.4).  . Обратите внимание, что эта function вообще не проверяет format string даты. Если вы добавите string даты в неправильном format, сгенерированный CBOR будет неверным, и получатель может не справиться с ним.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDayString(). |
 
 ```c
 static void QCBOREncode_AddTDateString ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , const char * szDate )
@@ -8401,9 +8435,9 @@ static void QCBOREncode_AddTDateString ( QCBOREncodeContext * pCtx , uint8_t uTa
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateString`](../document.lm2#L12473):**
+**Форма вызова [`QCBOREncode_AddTDateString`](../document.lm2#L13139):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
@@ -8421,18 +8455,18 @@ document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddTDateStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , const char * szDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../document.lm2#L11173):**
+**Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../document.lm2#L12672):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
@@ -8452,18 +8486,18 @@ document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddTDateStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , const char * szDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../document.lm2#L11628):**
+**Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../document.lm2#L11841):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
@@ -8483,9 +8517,9 @@ document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `nDays` | `c.int64_t` | [in] Количество дней до или после 1970-01-0.  Этот format даты описан в [RFC 8943] (https://www.rfc-editor.org/rfc/rfc8943.html).  . Здесь применяются предпочтительные правила сериализации целых чисел, поэтому дата будет закодирована в минимальном количестве byte. Примерно до года 2149 эти даты будут кодироваться в byte 4 — один byte для тега, один byte для type и byte 2 для integer.  См. также QCBOREncode_AddTDateEpoch(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `nDays` | `int64_t` | [in] Количество дней до или после 1970-01-0.  Этот format даты описан в [RFC 8943] (https://www.rfc-editor.org/rfc/rfc8943.html).  . Здесь применяются предпочтительные правила сериализации целых чисел, поэтому дата будет закодирована в минимальном количестве byte. Примерно до года 2149 эти даты будут кодироваться в byte 4 — один byte для тега, один byte для type и byte 2 для integer.  См. также QCBOREncode_AddTDateEpoch(). |
 
 ```c
 static void QCBOREncode_AddTDaysEpoch ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nDays )
@@ -8495,9 +8529,9 @@ static void QCBOREncode_AddTDaysEpoch ( QCBOREncodeContext * pCtx , uint8_t uTag
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysEpoch`](../document.lm2#L12411):**
+**Форма вызова [`QCBOREncode_AddTDaysEpoch`](../document.lm2#L13194):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
@@ -8515,18 +8549,18 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nDays` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nDays` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDaysEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nDays )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../document.lm2#L11125):**
+**Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../document.lm2#L12709):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
@@ -8546,18 +8580,18 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nDays` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nDays` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDaysEpochToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nDays )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../document.lm2#L11492):**
+**Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../document.lm2#L11878):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
@@ -8577,9 +8611,9 @@ document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] string, завершающаяся нулем, с датой для добавления.  Этот format даты описан в [RFC 8943] (https://www.rfc-editor.org/rfc/rfc8943.html), , но в основном он ссылается на RFC 3339.  . string szDate должна быть в format, указанном ABNF для полной даты в [RFC 3339] (https://www.rfc-editor.org/rfc/rfc3339.html). . Примерами этого являются "1985-04-12" и "1937-01-01".  Время и часовой пояс никогда не включаются.  Обратите внимание, что эта function вообще не проверяет format string даты. Если вы добавите string даты в неправильном format, сгенерированный CBOR будет неверным, и получатель может не справиться с ним.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDateString(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить дату. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `szDate` | `const_char_ptr` | [in] string, завершающаяся нулем, с датой для добавления.  Этот format даты описан в [RFC 8943] (https://www.rfc-editor.org/rfc/rfc8943.html), , но в основном он ссылается на RFC 3339.  . string szDate должна быть в format, указанном ABNF для полной даты в [RFC 3339] (https://www.rfc-editor.org/rfc/rfc3339.html). . Примерами этого являются "1985-04-12" и "1937-01-01".  Время и часовой пояс никогда не включаются.  Обратите внимание, что эта function вообще не проверяет format string даты. Если вы добавите string даты в неправильном format, сгенерированный CBOR будет неверным, и получатель может не справиться с ним.  Обработка ошибок аналогична QCBOREncode_AddInt64().  См. также QCBOREncode_AddTDateString(). |
 
 ```c
 static void QCBOREncode_AddTDaysString ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , const char * szDate )
@@ -8589,9 +8623,9 @@ static void QCBOREncode_AddTDaysString ( QCBOREncodeContext * pCtx , uint8_t uTa
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysString`](../document.lm2#L12487):**
+**Форма вызова [`QCBOREncode_AddTDaysString`](../document.lm2#L13153):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
@@ -8609,18 +8643,18 @@ document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequiremen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddTDaysStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , const char * szDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../document.lm2#L11181):**
+**Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../document.lm2#L12680):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
@@ -8640,18 +8674,18 @@ document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `szDate` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `szDate` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddTDaysStringToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , const char * szDate )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../document.lm2#L11636):**
+**Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../document.lm2#L11849):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
@@ -8671,10 +8705,10 @@ document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить десятичную дробь. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `nMantissa` | `c.int64_t` | [in] Мантисса. |
-| `nBase10Exponent` | `c.int64_t` | [in] Показатель степени.  Значение: `nMantissa` * 10 ^ `nBase10Exponent.`.  Десятичная дробь хороша для точного представления некоторых значений, которые невозможно точно представить с помощью стандарта C (IEEE 754)  числа с плавающей запятой. Числа большего и меньшего размера также могут быть представлены, чем числа с плавающей запятой, из-за большего количества bit в показателе степени.  Десятичная дробь передается в виде двух целых чисел: мантиссы и масштабного коэффициента по основанию 10.  Например, 273.15 представлен двумя integer 27315 и -2.  Показатель степени и мантисса имеют диапазон от `INT64_MIN` до |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить десятичную дробь. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `nMantissa` | `int64_t` | [in] Мантисса. |
+| `nBase10Exponent` | `int64_t` | [in] Показатель степени.  Значение: `nMantissa` * 10 ^ `nBase10Exponent.`.  Десятичная дробь хороша для точного представления некоторых значений, которые невозможно точно представить с помощью стандарта C (IEEE 754)  числа с плавающей запятой. Числа большего и меньшего размера также могут быть представлены, чем числа с плавающей запятой, из-за большего количества bit в показателе степени.  Десятичная дробь передается в виде двух целых чисел: мантиссы и масштабного коэффициента по основанию 10.  Например, 273.15 представлен двумя integer 27315 и -2.  Показатель степени и мантисса имеют диапазон от `INT64_MIN` до |
 
 ```c
 static void QCBOREncode_AddTDecimalFraction ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
@@ -8694,9 +8728,9 @@ INT64_MAX  для кодирования и декодирования (CBOR п�
 
 См. `expAndMantissa` для декодированного представления.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFraction`](../document.lm2#L12432):**
+**Форма вызова [`QCBOREncode_AddTDecimalFraction`](../document.lm2#L13215):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -8714,11 +8748,11 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить десятичную дробь. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `Mantissa` | `c.UsefulBufC` | [in] Мантисса. |
-| `bIsNegative` | `c.bool` | [in] false, если мантисса положительная, и true, если отрицательная. |
-| `nBase10Exponent` | `c.int64_t` | [in] Показатель степени.  Это то же самое, что и QCBOREncode_AddTDecimalFraction(), за исключением того, что мантисса представляет собой большое число (см. QCBOREncode_AddTPositiveBignum()), что обеспечивает сколь угодно большую точность.  RFC 8949 Предпочтительная сериализация требует сокращения больших чисел, которые могут вписаться в integer, и кодироваться как целые, а не большие числа. Данная реализация этого не делает.  См. `expAndMantissa` для декодированного представления. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить десятичную дробь. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `Mantissa` | `UsefulBufC` | [in] Мантисса. |
+| `bIsNegative` | `native_bool` | [in] false, если мантисса положительная, и true, если отрицательная. |
+| `nBase10Exponent` | `int64_t` | [in] Показатель степени.  Это то же самое, что и QCBOREncode_AddTDecimalFraction(), за исключением того, что мантисса представляет собой большое число (см. QCBOREncode_AddTPositiveBignum()), что обеспечивает сколь угодно большую точность.  RFC 8949 Предпочтительная сериализация требует сокращения больших чисел, которые могут вписаться в integer, и кодироваться как целые, а не большие числа. Данная реализация этого не делает.  См. `expAndMantissa` для декодированного представления. |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionBigNum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
@@ -8728,9 +8762,9 @@ static void QCBOREncode_AddTDecimalFractionBigNum ( QCBOREncodeContext * pCtx , 
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../document.lm2#L12350):**
+**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../document.lm2#L13099):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -8748,20 +8782,20 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../document.lm2#L11078):**
+**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../document.lm2#L12639):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -8781,20 +8815,20 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Mantissa` | `c.UsefulBufC` | — |
-| `bIsNegative` | `c.bool` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Mantissa` | `UsefulBufC` | — |
+| `bIsNegative` | `native_bool` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../document.lm2#L11790):**
+**Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../document.lm2#L11808):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
@@ -8814,19 +8848,19 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../document.lm2#L11142):**
+**Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../document.lm2#L12726):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -8846,19 +8880,19 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nBase10Exponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `nMantissa` | `int64_t` | — |
+| `nBase10Exponent` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddTDecimalFractionToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../document.lm2#L11256):**
+**Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../document.lm2#L11895):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
@@ -8878,9 +8912,9 @@ document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_sz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить данные MIME. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `MIMEData` | `c.UsefulBufC` | [in] pointer и длина данных MIME.  Текстовое содержимое имеет format MIME согласно [RFC 2045] (https://www.rfc-editor.org/rfc/rfc2045.html) , включая заголовки.  Он выводится как CBOR основного type 2, двоичная string с тегом |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить данные MIME. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `MIMEData` | `UsefulBufC` | [in] pointer и длина данных MIME.  Текстовое содержимое имеет format MIME согласно [RFC 2045] (https://www.rfc-editor.org/rfc/rfc2045.html) , включая заголовки.  Он выводится как CBOR основного type 2, двоичная string с тегом |
 
 ```c
 static void QCBOREncode_AddTMIMEData ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC MIMEData )
@@ -8897,9 +8931,9 @@ CBOR_TAG_BINARY_MIME , указывающая, что строка предст�
 
 Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTMIMEData`](../document.lm2#L12297):**
+**Форма вызова [`QCBOREncode_AddTMIMEData`](../document.lm2#L13046):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
@@ -8917,18 +8951,18 @@ document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MIMEData` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MIMEData` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC MIMEData )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../document.lm2#L11031):**
+**Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../document.lm2#L12592):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
@@ -8948,18 +8982,18 @@ document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `MIMEData` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `MIMEData` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTMIMEDataToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC MIMEData )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../document.lm2#L11709):**
+**Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../document.lm2#L11761):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
@@ -8979,9 +9013,9 @@ document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `BigNumber` | `c.UsefulBufC` | [in] pointer и длина большого числа. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `BigNumber` | `UsefulBufC` | [in] pointer и длина большого числа. |
 
 ```c
 static void QCBOREncode_AddTNegativeBignum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -8998,9 +9032,9 @@ BigNumber представляет собой integer произвольной �
 RFC 8949 Предпочтительная сериализация требует больших чисел, которые
 будет соответствовать integer и будет закодирован как integer. Это не выполняется.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTNegativeBignum`](../document.lm2#L12259):**
+**Форма вызова [`QCBOREncode_AddTNegativeBignum`](../document.lm2#L13008):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -9018,18 +9052,18 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTNegativeBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../document.lm2#L10995):**
+**Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../document.lm2#L12556):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
@@ -9049,18 +9083,18 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTNegativeBignumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../document.lm2#L11673):**
+**Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../document.lm2#L11725):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
@@ -9080,9 +9114,9 @@ document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `BigNumber` | `c.UsefulBufC` | [in] pointer и длина большого числа. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `BigNumber` | `UsefulBufC` | [in] pointer и длина большого числа. |
 
 ```c
 static void QCBOREncode_AddTPositiveBignum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC BigNumber )
@@ -9098,9 +9132,9 @@ BigNumber представляет собой integer произвольной �
 
 RFC 8949 Предпочтительная сериализация требует, чтобы большие числа, которые помещаются в integer, были закодированы как integer. Это не выполняется.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTPositiveBignum`](../document.lm2#L12267):**
+**Форма вызова [`QCBOREncode_AddTPositiveBignum`](../document.lm2#L13016):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
@@ -9118,18 +9152,18 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequir
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTPositiveBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../document.lm2#L11003):**
+**Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../document.lm2#L12564):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
@@ -9149,18 +9183,18 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLab
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `BigNumber` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `BigNumber` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTPositiveBignumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../document.lm2#L11681):**
+**Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../document.lm2#L11733):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
@@ -9180,9 +9214,9 @@ document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить регулярное выражение. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `Regex` | `c.UsefulBufC` | [in] pointer и длина регулярного выражения.  Текстовое содержимое представляет собой регулярные выражения, совместимые с Perl (PCRE)/синтаксис JavaScript [ECMA262].  Он выводится как основной type CBOR 3, текстовая string, с тегом @ref CBOR_TAG_REGEX, указывающим, что текстовая string является регулярным выражением. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить регулярное выражение. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `Regex` | `UsefulBufC` | [in] pointer и длина регулярного выражения.  Текстовое содержимое представляет собой регулярные выражения, совместимые с Perl (PCRE)/синтаксис JavaScript [ECMA262].  Он выводится как основной type CBOR 3, текстовая string, с тегом @ref CBOR_TAG_REGEX, указывающим, что текстовая string является регулярным выражением. |
 
 ```c
 static void QCBOREncode_AddTRegex ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Regex )
@@ -9192,9 +9226,9 @@ static void QCBOREncode_AddTRegex ( QCBOREncodeContext * pCtx , uint8_t uTagRequ
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTRegex`](../document.lm2#L12312):**
+**Форма вызова [`QCBOREncode_AddTRegex`](../document.lm2#L13061):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
@@ -9212,18 +9246,18 @@ document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Regex` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Regex` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC Regex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTRegexToMapN`](../document.lm2#L11045):**
+**Форма вызова [`QCBOREncode_AddTRegexToMapN`](../document.lm2#L12606):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
@@ -9243,18 +9277,18 @@ document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `Regex` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `Regex` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTRegexToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC Regex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../document.lm2#L11723):**
+**Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../document.lm2#L11775):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
@@ -9274,9 +9308,9 @@ document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить URI. |
-| `uTagRequirement` | `c.uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
-| `URI` | `c.UsefulBufC` | [in] pointer и длина URI.  format URI должен соответствовать [RFC 3986] (https://www.rfc-editor.org/rfc/rfc3986.html).  . Он выводится как основной type CBOR 3, текстовая string с тегом @ref CBOR_TAG_URI, указывающим, что текстовая string является URI.  URI в string NULL, завершающейся `szURI`, можно легко добавить с помощью этого кода:  QCBOREncode_AddTURI(pCtx, QCBOR_ENCODE_AS_TAG, UsefulBuf_FromSZ(szURI)); |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить URI. |
+| `uTagRequirement` | `uint8_t` | [in] Либо `QCBOR_ENCODE_AS_TAG`, либо |
+| `URI` | `UsefulBufC` | [in] pointer и длина URI.  format URI должен соответствовать [RFC 3986] (https://www.rfc-editor.org/rfc/rfc3986.html).  . Он выводится как основной type CBOR 3, текстовая string с тегом @ref CBOR_TAG_URI, указывающим, что текстовая string является URI.  URI в string NULL, завершающейся `szURI`, можно легко добавить с помощью этого кода:  QCBOREncode_AddTURI(pCtx, QCBOR_ENCODE_AS_TAG, UsefulBuf_FromSZ(szURI)); |
 
 ```c
 static void QCBOREncode_AddTURI ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC URI )
@@ -9286,9 +9320,9 @@ static void QCBOREncode_AddTURI ( QCBOREncodeContext * pCtx , uint8_t uTagRequir
 
 QCBOR_ENCODE_AS_BORROWED.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTURI`](../document.lm2#L12328):**
+**Форма вызова [`QCBOREncode_AddTURI`](../document.lm2#L13077):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
@@ -9306,18 +9340,18 @@ document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `URI` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `URI` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , UsefulBufC URI )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTURIToMapN`](../document.lm2#L11059):**
+**Форма вызова [`QCBOREncode_AddTURIToMapN`](../document.lm2#L12620):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
@@ -9337,18 +9371,18 @@ document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uTagRequirement` | `c.uint8_t` | — |
-| `URI` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uTagRequirement` | `uint8_t` | — |
+| `URI` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTURIToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , UsefulBufC URI )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../document.lm2#L11737):**
+**Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../document.lm2#L11789):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
@@ -9368,8 +9402,8 @@ document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить тег. |
-| `uTag` | `c.uint64_t` | [in] Добавляемый тег.  В результате выводится элемент основного type CBOR 6, который помечает следующий элемент данных, который обычно выводится, чтобы указать, что это какой-то новый datatype.  Для многих распространенных стандартных тегов предусмотрена function кодирования данных с их помощью, но в этом нет необходимости. Например, QCBOREncode_AddTDateEpoch() уже существует для вывода целых чисел, представляющих даты с правильным тегом.  Тег применяется к следующему элементу данных, добавляемому в закодированный вывод. Элемент данных, который должен быть помечен, может относиться к любому основному type CBOR. К элементу данных можно добавить любое количество тегов, вызвав это несколько раз перед добавлением элемента данных.  См. `Tags`-Обзор для обсуждения создания новых нестандартных тегов. См. QCBORDecode_GetNext() для обсуждения декодирования пользовательских тегов. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, к которому нужно добавить тег. |
+| `uTag` | `uint64_t` | [in] Добавляемый тег.  В результате выводится элемент основного type CBOR 6, который помечает следующий элемент данных, который обычно выводится, чтобы указать, что это какой-то новый datatype.  Для многих распространенных стандартных тегов предусмотрена function кодирования данных с их помощью, но в этом нет необходимости. Например, QCBOREncode_AddTDateEpoch() уже существует для вывода целых чисел, представляющих даты с правильным тегом.  Тег применяется к следующему элементу данных, добавляемому в закодированный вывод. Элемент данных, который должен быть помечен, может относиться к любому основному type CBOR. К элементу данных можно добавить любое количество тегов, вызвав это несколько раз перед добавлением элемента данных.  См. `Tags`-Обзор для обсуждения создания новых нестандартных тегов. См. QCBORDecode_GetNext() для обсуждения декодирования пользовательских тегов. |
 
 ```c
 static void QCBOREncode_AddTag ( QCBOREncodeContext * pCtx , uint64_t uTag )
@@ -9377,9 +9411,9 @@ static void QCBOREncode_AddTag ( QCBOREncodeContext * pCtx , uint64_t uTag )
 
 Добавьте номер тега.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTag`](../document.lm2#L12154):**
+**Форма вызова [`QCBOREncode_AddTag`](../document.lm2#L12903):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
@@ -9397,8 +9431,8 @@ document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в который нужно добавить текст. |
-| `Text` | `c.UsefulBufC` | [in] pointer и длина добавляемого текста.  Передаваемый текст должен быть не закодирован UTF-8  в соответствии с [RFC 3629] (https://www.rfc-editor.org/rfc/rfc3629.html). . Завершение NULL отсутствует. Текст добавляется как основной type CBOR 3.  При вызове с `nBytesLen`, равным 0, будет добавлена ​​пустая строка. Когда `nBytesLen` — 0, `pBytes` , может быть `NULL.`  Обратите внимание, что ограничение длины buffer до `uint32_t` является полностью преднамеренным, поскольку этот кодер не способен кодировать большую длину. Ограничение на 4 ГБ для текстовой строки не должно быть проблемой.  Текстовые строки в интернет-протоколах (в проводной сети) разделяются либо CRLF, либо просто LF. Официально во многих протоколах указан CRLF, но реализации часто работают с любым из них. type CBOR Текст 3 может быть любым окончанием строки или даже смесью того и другого.  Операционные системы обычно имеют соглашение о конце строки. Windows использует CRLF. Linux и MacOS используют LF. Некоторые приложения на данном OS могут работать с любым из них, а некоторые — нет.  Большинство случаев использования и протоколов CBOR, использующих текст type 3, будут работать с любым окончанием строки. Однако некоторые варианты использования или протоколы могут не работать ни с тем, ни с другим, и в этом случае необходима трансляция в локальное соглашение о конце строки и/или из него, обычно это OS.  QCBOR не выполняет перевод конца строки для текста type 3 при кодировании и декодировании.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в который нужно добавить текст. |
+| `Text` | `UsefulBufC` | [in] pointer и длина добавляемого текста.  Передаваемый текст должен быть не закодирован UTF-8  в соответствии с [RFC 3629] (https://www.rfc-editor.org/rfc/rfc3629.html). . Завершение NULL отсутствует. Текст добавляется как основной type CBOR 3.  При вызове с `nBytesLen`, равным 0, будет добавлена ​​пустая строка. Когда `nBytesLen` — 0, `pBytes` , может быть `NULL.`  Обратите внимание, что ограничение длины buffer до `uint32_t` является полностью преднамеренным, поскольку этот кодер не способен кодировать большую длину. Ограничение на 4 ГБ для текстовой строки не должно быть проблемой.  Текстовые строки в интернет-протоколах (в проводной сети) разделяются либо CRLF, либо просто LF. Официально во многих протоколах указан CRLF, но реализации часто работают с любым из них. type CBOR Текст 3 может быть любым окончанием строки или даже смесью того и другого.  Операционные системы обычно имеют соглашение о конце строки. Windows использует CRLF. Linux и MacOS используют LF. Некоторые приложения на данном OS могут работать с любым из них, а некоторые — нет.  Большинство случаев использования и протоколов CBOR, использующих текст type 3, будут работать с любым окончанием строки. Однако некоторые варианты использования или протоколы могут не работать ни с тем, ни с другим, и в этом случае необходима трансляция в локальное соглашение о конце строки и/или из него, обычно это OS.  QCBOR не выполняет перевод конца строки для текста type 3 при кодировании и декодировании.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static void QCBOREncode_AddText ( QCBOREncodeContext * pCtx , UsefulBufC Text )
@@ -9406,9 +9440,9 @@ static void QCBOREncode_AddText ( QCBOREncodeContext * pCtx , UsefulBufC Text )
 
 Добавьте текстовую string UTF-8  к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddText`](../document.lm2#L10489):**
+**Форма вызова [`QCBOREncode_AddText`](../document.lm2#L11089):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
@@ -9426,9 +9460,9 @@ document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Text )
@@ -9436,9 +9470,9 @@ static void QCBOREncode_AddTextToMap ( QCBOREncodeContext * pCtx , const char * 
 
 Вместо этого используйте QCBOREncode_AddTextToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTextToMap`](../document.lm2#L11409):**
+**Форма вызова [`QCBOREncode_AddTextToMap`](../document.lm2#L11386):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
@@ -9456,17 +9490,17 @@ document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Te
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTextToMapN`](../document.lm2#L10775):**
+**Форма вызова [`QCBOREncode_AddTextToMapN`](../document.lm2#L12278):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
@@ -9486,17 +9520,17 @@ document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Te
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `Text` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `Text` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddTextToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Text )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddTextToMapSZ`](../document.lm2#L11416):**
+**Форма вызова [`QCBOREncode_AddTextToMapSZ`](../document.lm2#L11393):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
@@ -9516,8 +9550,8 @@ document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить integer. |
-| `uNum` | `c.uint64_t` | [in] integer, которое нужно добавить.  integer будет закодировано и добавлено к выводу CBOR.  Единственная причина использовать эту function — это для целых чисел, больших, чем |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, к которому нужно добавить integer. |
+| `uNum` | `uint64_t` | [in] integer, которое нужно добавить.  integer будет закодировано и добавлено к выводу CBOR.  Единственная причина использовать эту function — это для целых чисел, больших, чем |
 
 ```c
 static void QCBOREncode_AddUInt64 ( QCBOREncodeContext * pCtx , uint64_t uNum )
@@ -9529,9 +9563,9 @@ INT64_MAX и меньше, чем `UINT64_MAX.`. В противном случ�
 
 Обработка ошибок такая же, как и для QCBOREncode_AddInt64().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUInt64`](../document.lm2#L12136):**
+**Форма вызова [`QCBOREncode_AddUInt64`](../document.lm2#L12885):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
@@ -9549,9 +9583,9 @@ document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uNum` | `c.uint64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uNum` | `uint64_t` | — |
 
 ```c
 static void QCBOREncode_AddUInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , uint64_t uNum )
@@ -9559,9 +9593,9 @@ static void QCBOREncode_AddUInt64ToMap ( QCBOREncodeContext * pCtx , const char 
 
 Вместо этого используйте QCBOREncode_AddUInt64ToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUInt64ToMap`](../document.lm2#L11443):**
+**Форма вызова [`QCBOREncode_AddUInt64ToMap`](../document.lm2#L11681):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
@@ -9579,17 +9613,17 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `uNum` | `c.uint64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `uNum` | `uint64_t` | — |
 
 ```c
 static void QCBOREncode_AddUInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , uint64_t uNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../document.lm2#L10958):**
+**Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../document.lm2#L12519):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
@@ -9609,17 +9643,17 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `uNum` | `c.uint64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `uNum` | `uint64_t` | — |
 
 ```c
 static void QCBOREncode_AddUInt64ToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , uint64_t uNum )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../document.lm2#L11450):**
+**Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../document.lm2#L11688):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
@@ -9639,8 +9673,8 @@ document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `URI` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `URI` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddURI ( QCBOREncodeContext * pCtx , UsefulBufC URI )
@@ -9648,9 +9682,9 @@ static void QCBOREncode_AddURI ( QCBOREncodeContext * pCtx , UsefulBufC URI )
 
 Вместо этого используйте QCBOREncode_AddTURI().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddURI`](../document.lm2#L10500):**
+**Форма вызова [`QCBOREncode_AddURI`](../document.lm2#L11100):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
@@ -9668,9 +9702,9 @@ document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `URI` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `URI` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddURIToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC URI )
@@ -9678,9 +9712,9 @@ static void QCBOREncode_AddURIToMap ( QCBOREncodeContext * pCtx , const char * s
 
 Вместо этого используйте QCBOREncode_AddTURIToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddURIToMap`](../document.lm2#L11429):**
+**Форма вызова [`QCBOREncode_AddURIToMap`](../document.lm2#L11406):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
@@ -9698,9 +9732,9 @@ document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `URI` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `URI` | `UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_AddURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC URI )
@@ -9708,9 +9742,9 @@ static void QCBOREncode_AddURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabe
 
 Вместо этого используйте QCBOREncode_AddTURIToMapN().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddURIToMapN`](../document.lm2#L10788):**
+**Форма вызова [`QCBOREncode_AddURIToMapN`](../document.lm2#L12291):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
@@ -9728,7 +9762,7 @@ document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который нужно добавить "undef".  Добавляет значение undef как основной type CBOR 7.  Обратите внимание, что это значение не будет преобразовано в JSON.  "undef" . Оно не имеет какого-либо специального значения в CBOR, например, завершающего значения для string или пустого значения.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который нужно добавить "undef".  Добавляет значение undef как основной type CBOR 7.  Обратите внимание, что это значение не будет преобразовано в JSON.  "undef" . Оно не имеет какого-либо специального значения в CBOR, например, завершающего значения для string или пустого значения.  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static void QCBOREncode_AddUndef ( QCBOREncodeContext * pCtx )
@@ -9736,9 +9770,9 @@ static void QCBOREncode_AddUndef ( QCBOREncodeContext * pCtx )
 
 Добавьте "undef" к закодированному выводу.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUndef`](../document.lm2#L13292):**
+**Форма вызова [`QCBOREncode_AddUndef`](../document.lm2#L13926):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
@@ -9756,8 +9790,8 @@ document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddUndefToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9765,9 +9799,9 @@ static void QCBOREncode_AddUndefToMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_AddUndefToMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUndefToMap`](../document.lm2#L11844):**
+**Форма вызова [`QCBOREncode_AddUndefToMap`](../document.lm2#L11167):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
@@ -9785,16 +9819,16 @@ document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_AddUndefToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUndefToMapN`](../document.lm2#L10598):**
+**Форма вызова [`QCBOREncode_AddUndefToMapN`](../document.lm2#L12101):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
@@ -9814,16 +9848,16 @@ document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_AddUndefToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../document.lm2#L11850):**
+**Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../document.lm2#L11173):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
@@ -9843,7 +9877,7 @@ document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования для открытия упакованного в bstr CBOR.  Все добавленные закодированные элементы между этим вызовом и вызовом QCBOREncode_CloseBstrWrap2() будут заключены в bstr. Они появятся в конечном выводе в виде байтовой string.  Эта string byte будет содержать закодированный CBOR. Это увеличивает уровень вложенности на единицу.  Типичный вариант использования — закодированный CBOR, который должен быть криптографически хеширован как часть [RFC 9052, COSE] (https://www.rfc-editor.org/rfc/rfc9052.html) implementation. string byte-оберток принимается в качестве входных данных хеш-function (именно поэтому она возвращается QCBOREncode_CloseBstrWrap2()).  Также легко восстановиться при декодировании стандартными декодерами CBOR.  Использование QCBOREncode_BstrWrap() и QCBOREncode_CloseBstrWrap2() позволяет избежать необходимости сначала кодировать элементы в одном buffer (например, payload COSE), а затем добавлять этот buffer как bstr к другой кодировке (например, byte, подлежащим подписанию COSE, `Sig_structure`), что потенциально сокращает memory вдвое. необходимо.  CBOR по своей природе должен быть декодирован поэлементно, по порядку с самого начала.  Заключив некоторый CBOR в байтовую string, декодирование этого завернутого CBOR можно пропустить. Это еще один вариант использования переноса, возможно, потому, что CBOR большой и глубоко вложенный. Возможно, API для обработки одного определенного сообщения CBOR, которое встраивается в другое, принимают входные данные только в виде байтовой string. Возможно, желание состоит в том, чтобы иметь возможность декодировать выходной слой даже в завернутом виде с ошибками. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования для открытия упакованного в bstr CBOR.  Все добавленные закодированные элементы между этим вызовом и вызовом QCBOREncode_CloseBstrWrap2() будут заключены в bstr. Они появятся в конечном выводе в виде байтовой string.  Эта string byte будет содержать закодированный CBOR. Это увеличивает уровень вложенности на единицу.  Типичный вариант использования — закодированный CBOR, который должен быть криптографически хеширован как часть [RFC 9052, COSE] (https://www.rfc-editor.org/rfc/rfc9052.html) implementation. string byte-оберток принимается в качестве входных данных хеш-function (именно поэтому она возвращается QCBOREncode_CloseBstrWrap2()).  Также легко восстановиться при декодировании стандартными декодерами CBOR.  Использование QCBOREncode_BstrWrap() и QCBOREncode_CloseBstrWrap2() позволяет избежать необходимости сначала кодировать элементы в одном buffer (например, payload COSE), а затем добавлять этот buffer как bstr к другой кодировке (например, byte, подлежащим подписанию COSE, `Sig_structure`), что потенциально сокращает memory вдвое. необходимо.  CBOR по своей природе должен быть декодирован поэлементно, по порядку с самого начала.  Заключив некоторый CBOR в байтовую string, декодирование этого завернутого CBOR можно пропустить. Это еще один вариант использования переноса, возможно, потому, что CBOR большой и глубоко вложенный. Возможно, API для обработки одного определенного сообщения CBOR, которое встраивается в другое, принимают входные данные только в виде байтовой string. Возможно, желание состоит в том, чтобы иметь возможность декодировать выходной слой даже в завернутом виде с ошибками. |
 
 ```c
 static void QCBOREncode_BstrWrap ( QCBOREncodeContext * pCtx )
@@ -9851,9 +9885,9 @@ static void QCBOREncode_BstrWrap ( QCBOREncodeContext * pCtx )
 
 Укажите начало закодированного CBOR, которое нужно обернуть в bstr.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_BstrWrap`](../document.lm2#L13311):**
+**Форма вызова [`QCBOREncode_BstrWrap`](../document.lm2#L13945):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
@@ -9871,8 +9905,8 @@ document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_BstrWrapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -9880,9 +9914,9 @@ static void QCBOREncode_BstrWrapInMap ( QCBOREncodeContext * pCtx , const char *
 
 Вместо этого используйте QCBOREncode_BstrWrapInMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_BstrWrapInMap`](../document.lm2#L11857):**
+**Форма вызова [`QCBOREncode_BstrWrapInMap`](../document.lm2#L11180):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
@@ -9900,16 +9934,16 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_BstrWrapInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_BstrWrapInMapN`](../document.lm2#L10604):**
+**Форма вызова [`QCBOREncode_BstrWrapInMapN`](../document.lm2#L12107):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
@@ -9929,16 +9963,16 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_BstrWrapInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../document.lm2#L11863):**
+**Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../document.lm2#L11186):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
@@ -9958,7 +9992,7 @@ document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования.  Это отменяет QCBOREncode_BstrWrap(), делая кодировку так, как если бы она никогда не вызывалась.  предупреждение: это не работает на QCBOREncode_BstrWrapInMapSZ() или QCBOREncode_BstrWrapInMapN() и не обнаруживается ошибка при попытке их использования.  Это работает только в том случае, если в обернутую байтовую string ничего не было добавлено.  Если что-то было добавлено, это устанавливает ошибку |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования.  Это отменяет QCBOREncode_BstrWrap(), делая кодировку так, как если бы она никогда не вызывалась.  предупреждение: это не работает на QCBOREncode_BstrWrapInMapSZ() или QCBOREncode_BstrWrapInMapN() и не обнаруживается ошибка при попытке их использования.  Это работает только в том случае, если в обернутую байтовую string ничего не было добавлено.  Если что-то было добавлено, это устанавливает ошибку |
 
 ```c
 void QCBOREncode_CancelBstrWrap ( QCBOREncodeContext * pCtx )
@@ -9970,9 +10004,9 @@ QCBOR_ERR_CANNOT_CANCEL.
 
 Открытая function для отмены переноса bstr. См. qcbor/qcbor_encode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CancelBstrWrap`](../document.lm2#L13320):**
+**Форма вызова [`QCBOREncode_CancelBstrWrap`](../document.lm2#L13954):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
@@ -9990,7 +10024,7 @@ document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в котором закрывается array.  Закрывает array, открытый QCBOREncode_OpenArray(). Это снижает уровень вложенности на единицу. Все array (и карты) должны быть закрыты перед вызовом QCBOREncode_Finish().  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_OpenArray(), то |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в котором закрывается array.  Закрывает array, открытый QCBOREncode_OpenArray(). Это снижает уровень вложенности на единицу. Все array (и карты) должны быть закрыты перед вызовом QCBOREncode_Finish().  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_OpenArray(), то |
 
 ```c
 static void QCBOREncode_CloseArray ( QCBOREncodeContext * pCtx )
@@ -10002,9 +10036,9 @@ QCBOR_ERR_TOO_MANY_CLOSES будет возвращен при вызове QCBO
 
 Если это вызывается и это не открытый в данный момент array, QCBOR_ERR_CLOSE_MISMATCH будет возвращен при вызове QCBOREncode_Finish().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseArray`](../document.lm2#L13330):**
+**Форма вызова [`QCBOREncode_CloseArray`](../document.lm2#L13964):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
@@ -10022,7 +10056,7 @@ document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в котором закрывается array.  Это то же самое, что и QCBOREncode_CloseArray(), но закрываемый открытый array должен иметь неопределенную длину. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в котором закрывается array.  Это то же самое, что и QCBOREncode_CloseArray(), но закрываемый открытый array должен иметь неопределенную длину. |
 
 ```c
 static void QCBOREncode_CloseArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
@@ -10030,9 +10064,9 @@ static void QCBOREncode_CloseArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 
 Закройте открытый array неопределенной длины.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../document.lm2#L13337):**
+**Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../document.lm2#L13971):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
@@ -10050,16 +10084,16 @@ document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `pWrappedCBOR` | `@c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `pWrappedCBOR` | `@UsefulBufC` | — |
 
 ```c
 static void QCBOREncode_CloseBstrWrap ( QCBOREncodeContext * pCtx , UsefulBufC * pWrappedCBOR )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseBstrWrap`](../document.lm2#L12606):**
+**Форма вызова [`QCBOREncode_CloseBstrWrap`](../document.lm2#L12842):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
@@ -10079,9 +10113,9 @@ document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования для закрытия переноса bstr. |
-| `bIncludeCBORHead` | `c.bool` | [in] Включает закодированный заголовок CBOR bstr, а также byte в `pWrappedCBOR.`. |
-| `pWrappedCBOR` | `@c.UsefulBufC` | [out] `UsefulBufC`, содержащий упакованные byte.  Закрывает обертку bstr, открытую QCBOREncode_BstrWrap(). Это снижает уровень вложенности на единицу.  pointer и длина вложенного закодированного CBOR возвращается в @c. *pWrappedCBOR, если это не `NULL.`. Основная цель этого заключается в том, чтобы эти данные можно было хешировать (например, если SHA-256)  является частью [RFC 9052, COSE] (https://www.rfc-editor.org/rfc/rfc9052.html) implementation. **warning**), этот pointer и длину следует использовать сразу перед любыми другими вызовами `QCBOREncode_CloseXxx`() как они будут перемещать данные, и pointer и длина больше не будут соответствовать правильно закодированному CBOR.  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_BstrWrap(), то `QCBOR_ERR_TOO_MANY_CLOSES` будет возвращен при вызове QCBOREncode_Finish().  Если это вызывается и это не открытая в данный момент обертка bstr, `QCBOR_ERR_CLOSE_MISMATCH` будет возвращен, когда Вызывается QCBOREncode_Finish().  QCBOREncode_CloseBstrWrap() — устаревшая версия этой function, эквивалентная вызову с помощью `bIncludeCBORHead` `true.`. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования для закрытия переноса bstr. |
+| `bIncludeCBORHead` | `native_bool` | [in] Включает закодированный заголовок CBOR bstr, а также byte в `pWrappedCBOR.`. |
+| `pWrappedCBOR` | `@UsefulBufC` | [out] `UsefulBufC`, содержащий упакованные byte.  Закрывает обертку bstr, открытую QCBOREncode_BstrWrap(). Это снижает уровень вложенности на единицу.  pointer и длина вложенного закодированного CBOR возвращается в @c. *pWrappedCBOR, если это не `NULL.`. Основная цель этого заключается в том, чтобы эти данные можно было хешировать (например, если SHA-256)  является частью [RFC 9052, COSE] (https://www.rfc-editor.org/rfc/rfc9052.html) implementation. **warning**), этот pointer и длину следует использовать сразу перед любыми другими вызовами `QCBOREncode_CloseXxx`() как они будут перемещать данные, и pointer и длина больше не будут соответствовать правильно закодированному CBOR.  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_BstrWrap(), то `QCBOR_ERR_TOO_MANY_CLOSES` будет возвращен при вызове QCBOREncode_Finish().  Если это вызывается и это не открытая в данный момент обертка bstr, `QCBOR_ERR_CLOSE_MISMATCH` будет возвращен, когда Вызывается QCBOREncode_Finish().  QCBOREncode_CloseBstrWrap() — устаревшая версия этой function, эквивалентная вызову с помощью `bIncludeCBORHead` `true.`. |
 
 ```c
 void QCBOREncode_CloseBstrWrap2 ( QCBOREncodeContext * pCtx , bool bIncludeCBORHead , UsefulBufC * pWrappedCBOR )
@@ -10089,9 +10123,9 @@ void QCBOREncode_CloseBstrWrap2 ( QCBOREncodeContext * pCtx , bool bIncludeCBORH
 
 Закройте обертку bstr.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseBstrWrap2`](../document.lm2#L10570):**
+**Форма вызова [`QCBOREncode_CloseBstrWrap2`](../document.lm2#L12781):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
@@ -10109,7 +10143,7 @@ document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
 | `uAmount` | `size_t` | [out] Количество записанных byte, длина string byte.  Это закрывает вызов QCBOREncode_OpenBytes().  При этом заголовок CBOR вставляется в начало значения байтовой string, чтобы сделать ее правильно сформированной байтовой string.  Если вызова QCBOREncode_OpenBytes() не было, то устанавливается @ref QCBOR_ERR_TOO_MANY_CLOSES. |
 
 ```c
@@ -10118,9 +10152,9 @@ void QCBOREncode_CloseBytes ( QCBOREncodeContext * pCtx , size_t uAmount )
 
 Закройте string byte, записанную непосредственно в закодированный вывод.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseBytes`](../document.lm2#L12636):**
+**Форма вызова [`QCBOREncode_CloseBytes`](../document.lm2#L12872):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
@@ -10138,7 +10172,7 @@ document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором закрывается карта.  Это закроет карту, открытую QCBOREncode_OpenMap(). Это снижает уровень вложенности на единицу.  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_OpenMap(), то |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором закрывается карта.  Это закроет карту, открытую QCBOREncode_OpenMap(). Это снижает уровень вложенности на единицу.  Когда в результате этого вызова возникает ошибка, кодер записывает ошибку и переходит в состояние ошибки. Ошибка будет возвращена при вызове QCBOREncode_Finish().  Если это было вызвано больше раз, чем QCBOREncode_OpenMap(), то |
 
 ```c
 static void QCBOREncode_CloseMap ( QCBOREncodeContext * pCtx )
@@ -10150,9 +10184,9 @@ QCBOR_ERR_TOO_MANY_CLOSES будет возвращен при вызове QCBO
 
 Если это вызывается и это не открытая в данный момент карта, QCBOR_ERR_CLOSE_MISMATCH будет возвращен при вызове QCBOREncode_Finish().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseMap`](../document.lm2#L13346):**
+**Форма вызова [`QCBOREncode_CloseMap`](../document.lm2#L13980):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
@@ -10170,7 +10204,7 @@ document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором закрывается карта.  Это то же самое, что и QCBOREncode_CloseMap(), но закрывающаяся открытая карта должна иметь неопределенную длину. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором закрывается карта.  Это то же самое, что и QCBOREncode_CloseMap(), но закрывающаяся открытая карта должна иметь неопределенную длину. |
 
 ```c
 static void QCBOREncode_CloseMapIndefiniteLength ( QCBOREncodeContext * pCtx )
@@ -10178,9 +10212,9 @@ static void QCBOREncode_CloseMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 
 Закройте открытую карту неопределенной длины.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../document.lm2#L13353):**
+**Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../document.lm2#L13987):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
@@ -10198,10 +10232,12 @@ document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Buffer` | `c.UsefulBuf` | buffer для вывода закодированной головы; должно быть |
-| `uMajorType` | `c.uint8_t` | Один из CBOR_MAJOR_TYPE_XX. |
-| `uMinLen` | `c.uint8_t` | Минимальное количество byte для кодирования uNumber. Почти всегда это 0, чтобы использовать предпочтительную сериализацию. Если это 4, то даже значения 0xffff и меньше будут закодированы в byte 4. Это используется в первую очередь при кодировании float или double, помещенных в uNumber, поскольку для них должны быть закодированы ведущие нулевые byte. Он должен быть 8 или меньше. |
-| `uNumber` | `c.uint64_t` | Числовой argument в заголовке CBOR. |
+| `Buffer` | `UsefulBuf` | buffer для вывода закодированной головы; должно быть |
+| `uMajorType` | `uint8_t` | Один из CBOR_MAJOR_TYPE_XX. |
+| `uMinLen` | `uint8_t` | Минимальное количество byte для кодирования uNumber. Почти всегда это 0, чтобы использовать предпочтительную сериализацию. Если это 4, то даже значения 0xffff и меньше будут закодированы в byte 4. Это используется в первую очередь при кодировании float или double, помещенных в uNumber, поскольку для них должны быть закодированы ведущие нулевые byte. Он должен быть 8 или меньше. |
+| `uNumber` | `uint64_t` | Числовой argument в заголовке CBOR. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC QCBOREncode_EncodeHead ( UsefulBuf Buffer , uint8_t uMajorType , uint8_t uMinLen , uint64_t uNumber )
@@ -10224,7 +10260,7 @@ NULLUsefulBufC, если output buffer слишком мал или `uMinLen` б
 
 **Результат:** pointer и длина закодированной головки или
 
-**Форма вызова [`QCBOREncode_EncodeHead`](../document.lm2#L8156):**
+**Форма вызова [`QCBOREncode_EncodeHead`](../document.lm2#L8810):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
@@ -10242,8 +10278,10 @@ document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context для завершения кодирования. |
-| `pEncodedCBOR` | `@c.UsefulBufC` | [out] structure, в которой возвращается pointer и длина закодированного CBOR. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context для завершения кодирования. |
+| `pEncodedCBOR` | `@UsefulBufC` | [out] structure, в которой возвращается pointer и длина закодированного CBOR. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBOREncode_Finish ( QCBOREncodeContext * pCtx , UsefulBufC * pEncodedCBOR )
@@ -10291,7 +10329,7 @@ QCBOR_ERR_ARRAY_TOO_LONG Предел реализации
 
 Третий type связан с ограничениями в этой реализации.
 
-**Форма вызова [`QCBOREncode_Finish`](../document.lm2#L12596):**
+**Форма вызова [`QCBOREncode_Finish`](../document.lm2#L12832):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
@@ -10309,8 +10347,10 @@ document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context для завершения кодирования. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context для завершения кодирования. |
 | `uEncodedLen` | `@size_t` | [out] Длина закодированного или потенциально закодированного CBOR в byte. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 QCBORError QCBOREncode_FinishGetSize ( QCBOREncodeContext * pCtx , size_t * uEncodedLen )
@@ -10324,7 +10364,7 @@ QCBORError QCBOREncode_FinishGetSize ( QCBOREncodeContext * pCtx , size_t * uEnc
 
 Эта function аналогична QCBOREncode_Finish(), но возвращает только размер закодированного вывода.
 
-**Форма вызова [`QCBOREncode_FinishGetSize`](../document.lm2#L12621):**
+**Форма вызова [`QCBOREncode_FinishGetSize`](../document.lm2#L12857):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
@@ -10342,7 +10382,9 @@ document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+
+**Тип результата LMX:** `QCBORError`.
 
 ```c
 static QCBORError QCBOREncode_GetErrorState ( QCBOREncodeContext * pCtx )
@@ -10354,7 +10396,7 @@ static QCBORError QCBOREncode_GetErrorState ( QCBOREncodeContext * pCtx )
 
 Обычно ошибки кодирования необходимо обрабатывать только в конце кодирования, когда вызывается QCBOREncode_Finish(). Это можно вызвать, чтобы получить результат ошибки до завершения, если возникнет необходимость остановить кодирование перед вызовом QCBOREncode_Finish().
 
-**Форма вызова [`QCBOREncode_GetErrorState`](../document.lm2#L13226):**
+**Форма вызова [`QCBOREncode_GetErrorState`](../document.lm2#L13860):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
@@ -10372,8 +10414,8 @@ document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in,out] context кодировщика для инициализации. |
-| `Storage` | `c.UsefulBuf` | [in] buffer, в который будет записан закодированный результат.  Вызовите это один раз в начале кодировки некоторого CBOR. Затем вызовите множество function, таких как QCBOREncode_AddInt64() и QCBOREncode_AddText(), чтобы добавить различные элементы данных. Наконец, вызовите QCBOREncode_Finish(), чтобы получить pointer и длину закодированного результата.  Основная цель этой function — предоставить pointer и длину output buffer, в который будет записан закодированный CBOR. Это делается с помощью structure `UsefulBuf`, которая представляет собой просто pointer и длину (это эквивалентно двум parameter: pointer и длина, но немного красивее).  output buffer может быть выделен любым способом (malloc, stack, статический). Это всего лишь некоторая memory, в которую записывает QCBOR. Длина должна быть длиной выделенного buffer. QCBOR никогда не будет записывать больше этой длины, но может записывать до этой длины. Если buffer слишком мал, кодирование перейдет в состояние ошибки и дальше ничего не запишет.  При размещении в stack можно использовать удобный макрос UsefulBuf_MAKE_STACK_UB(), но его использование не является обязательным.  Поскольку перераспределение или что-то в этом роде отсутствует, output buffer должен иметь правильный размер при передаче сюда. Это OK, но если он слишком велик, это расточительно. Один из способов выбрать размер — определить максимальный размер, который когда-либо понадобится, и жестко запрограммировать buffer этого размера.  Другой способ сделать это — попросить QCBOR вычислить это за вас. Для этого передайте `SizeCalculateUsefulBuf` вместо `Storage.`. Затем вызовите все function, чтобы добавить CBOR точно так же, как при реальном кодировании. Наконец, вызовите QCBOREncode_FinishGetSize().  Как только длина будет получена, выделите buffer этого размера и снова вызовите QCBOREncode_Init() с реальным buffer. Снова вызовите все function добавления и, наконец, QCBOREncode_Finish(), чтобы получить окончательный результат. При этом используется вдвое больше времени CPU, но обычно это не является проблемой.  См. QCBOREncode_Finish(), чтобы узнать, как возвращается pointer и длина закодированного CBOR.  Для практических целей QCBOR не может выводить закодированный CBOR размером больше, чем |
+| `pCtx` | `@QCBOREncodeContext` | [in,out] context кодировщика для инициализации. |
+| `Storage` | `UsefulBuf` | [in] buffer, в который будет записан закодированный результат.  Вызовите это один раз в начале кодировки некоторого CBOR. Затем вызовите множество function, таких как QCBOREncode_AddInt64() и QCBOREncode_AddText(), чтобы добавить различные элементы данных. Наконец, вызовите QCBOREncode_Finish(), чтобы получить pointer и длину закодированного результата.  Основная цель этой function — предоставить pointer и длину output buffer, в который будет записан закодированный CBOR. Это делается с помощью structure `UsefulBuf`, которая представляет собой просто pointer и длину (это эквивалентно двум parameter: pointer и длина, но немного красивее).  output buffer может быть выделен любым способом (malloc, stack, статический). Это всего лишь некоторая memory, в которую записывает QCBOR. Длина должна быть длиной выделенного buffer. QCBOR никогда не будет записывать больше этой длины, но может записывать до этой длины. Если buffer слишком мал, кодирование перейдет в состояние ошибки и дальше ничего не запишет.  При размещении в stack можно использовать удобный макрос UsefulBuf_MAKE_STACK_UB(), но его использование не является обязательным.  Поскольку перераспределение или что-то в этом роде отсутствует, output buffer должен иметь правильный размер при передаче сюда. Это OK, но если он слишком велик, это расточительно. Один из способов выбрать размер — определить максимальный размер, который когда-либо понадобится, и жестко запрограммировать buffer этого размера.  Другой способ сделать это — попросить QCBOR вычислить это за вас. Для этого передайте `SizeCalculateUsefulBuf` вместо `Storage.`. Затем вызовите все function, чтобы добавить CBOR точно так же, как при реальном кодировании. Наконец, вызовите QCBOREncode_FinishGetSize().  Как только длина будет получена, выделите buffer этого размера и снова вызовите QCBOREncode_Init() с реальным buffer. Снова вызовите все function добавления и, наконец, QCBOREncode_Finish(), чтобы получить окончательный результат. При этом используется вдвое больше времени CPU, но обычно это не является проблемой.  См. QCBOREncode_Finish(), чтобы узнать, как возвращается pointer и длина закодированного CBOR.  Для практических целей QCBOR не может выводить закодированный CBOR размером больше, чем |
 
 ```c
 void QCBOREncode_Init ( QCBOREncodeContext * pCtx , UsefulBuf Storage )
@@ -10387,9 +10429,9 @@ UINT32_MAX (4 ГБ) даже на 64-битных CPUs, поскольку вн�
 
 Открытая function для инициализации. См. qcbor/qcbor_encode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Init`](../document.lm2#L10356):**
+**Форма вызова [`QCBOREncode_Init`](../document.lm2#L10956):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
@@ -10407,7 +10449,9 @@ document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int QCBOREncode_IsBufferNULL ( QCBOREncodeContext * pCtx )
@@ -10419,7 +10463,7 @@ static int QCBOREncode_IsBufferNULL ( QCBOREncodeContext * pCtx )
 
 Как описано в QCBOREncode_Init(), `Storage.ptr` , для расчета выходного размера можно указать `NULL`. Это возвращает 1, если это правда, и 0, если нет.
 
-**Форма вызова [`QCBOREncode_IsBufferNULL`](../document.lm2#L13250):**
+**Форма вызова [`QCBOREncode_IsBufferNULL`](../document.lm2#L13884):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
@@ -10437,7 +10481,7 @@ document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором нужно открыть array.  array представляют собой базовый type агрегата или structure CBOR. Вызовите эту function, чтобы запустить или открыть array. Затем позвоните в различные |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором нужно открыть array.  array представляют собой базовый type агрегата или structure CBOR. Вызовите эту function, чтобы запустить или открыть array. Затем позвоните в различные |
 
 ```c
 static void QCBOREncode_OpenArray ( QCBOREncodeContext * pCtx )
@@ -10456,9 +10500,9 @@ QCBOREncode_AddXxx() — для добавления элементов в array
 
 Сам array можно пометить, вызвав QCBOREncode_AddTag() перед этим вызовом.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArray`](../document.lm2#L13360):**
+**Форма вызова [`QCBOREncode_OpenArray`](../document.lm2#L13994):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
@@ -10476,8 +10520,8 @@ document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenArrayInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10485,9 +10529,9 @@ static void QCBOREncode_OpenArrayInMap ( QCBOREncodeContext * pCtx , const char 
 
 Вместо этого используйте QCBOREncode_OpenArrayInMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayInMap`](../document.lm2#L11870):**
+**Форма вызова [`QCBOREncode_OpenArrayInMap`](../document.lm2#L11193):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
@@ -10505,16 +10549,16 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_OpenArrayInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayInMapN`](../document.lm2#L10610):**
+**Форма вызова [`QCBOREncode_OpenArrayInMapN`](../document.lm2#L12113):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
@@ -10534,16 +10578,16 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenArrayInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../document.lm2#L11876):**
+**Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../document.lm2#L11199):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
@@ -10563,7 +10607,7 @@ document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором нужно открыть array.  Это то же самое, что и QCBOREncode_OpenArray(), за исключением того, что array имеет неопределенную длину.  Это необходимо закрыть с помощью QCBOREncode_CloseArrayIndefiniteLength(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором нужно открыть array.  Это то же самое, что и QCBOREncode_OpenArray(), за исключением того, что array имеет неопределенную длину.  Это необходимо закрыть с помощью QCBOREncode_CloseArrayIndefiniteLength(). |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
@@ -10571,9 +10615,9 @@ static void QCBOREncode_OpenArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 
 Указывает, что следующие добавленные элементы находятся в array неопределенной длины.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../document.lm2#L13368):**
+**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../document.lm2#L14002):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
@@ -10591,8 +10635,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10600,9 +10644,9 @@ static void QCBOREncode_OpenArrayIndefiniteLengthInMap ( QCBOREncodeContext * pC
 
 Вместо этого используйте QCBOREncode_OpenArrayIndefiniteLengthInMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../document.lm2#L11883):**
+**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../document.lm2#L11206):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
@@ -10620,16 +10664,16 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../document.lm2#L10616):**
+**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../document.lm2#L12119):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
@@ -10649,16 +10693,16 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../document.lm2#L11889):**
+**Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../document.lm2#L11212):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
@@ -10678,8 +10722,8 @@ document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
-| `pPlace` | `@c.UsefulBuf` | [out] pointer и длина места для записи значения байтовой string.  QCBOREncode_AddBytes() — это обычный способ кодирования байтовой string. Это для особых случаев и для обхода некоторых мер безопасности pointer.  Целью этого является вывод byte, составляющих значение байтовой string, непосредственно в output buffer QCBOR, поэтому вам не нужно иметь их копию в memory. Это особенно полезно, если string byte велика, например, зашифрованная payload сообщения COSE_Encrypt. Алгоритм шифрования payload может выводить данные непосредственно в закодированный buffer CBOR, возможно, сделав его output buffer для какой-либо function (например, симметричное шифрование) или путем многократной записи.  pointer в `pPlace` — это место, с которого следует начать запись. Запись — это просто копирование byte в место, указанное pointer в `pPlace.`. Запись сверх длины в `pPlace` приведет к записи конца output buffer.  Если в output buffer нет места, будет возвращен `NULLUsefulBuf`, и нет необходимости вызывать QCBOREncode_CloseBytes().  string byte необходимо закрыть вызовом QCBOREncode_CloseBytes().  Внимание: это обходит некоторые обычные проверки, предусмотренные QCBOR, против записи конца закодированного output buffer. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования, в который добавляются byte. |
+| `pPlace` | `@UsefulBuf` | [out] pointer и длина места для записи значения байтовой string.  QCBOREncode_AddBytes() — это обычный способ кодирования байтовой string. Это для особых случаев и для обхода некоторых мер безопасности pointer.  Целью этого является вывод byte, составляющих значение байтовой string, непосредственно в output buffer QCBOR, поэтому вам не нужно иметь их копию в memory. Это особенно полезно, если string byte велика, например, зашифрованная payload сообщения COSE_Encrypt. Алгоритм шифрования payload может выводить данные непосредственно в закодированный buffer CBOR, возможно, сделав его output buffer для какой-либо function (например, симметричное шифрование) или путем многократной записи.  pointer в `pPlace` — это место, с которого следует начать запись. Запись — это просто копирование byte в место, указанное pointer в `pPlace.`. Запись сверх длины в `pPlace` приведет к записи конца output buffer.  Если в output buffer нет места, будет возвращен `NULLUsefulBuf`, и нет необходимости вызывать QCBOREncode_CloseBytes().  string byte необходимо закрыть вызовом QCBOREncode_CloseBytes().  Внимание: это обходит некоторые обычные проверки, предусмотренные QCBOR, против записи конца закодированного output buffer. |
 
 ```c
 void QCBOREncode_OpenBytes ( QCBOREncodeContext * pCtx , UsefulBuf * pPlace )
@@ -10689,9 +10733,9 @@ void QCBOREncode_OpenBytes ( QCBOREncodeContext * pCtx , UsefulBuf * pPlace )
 
 Открытая function для открытия байтовой string. См. qcbor/qcbor_encode.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenBytes`](../document.lm2#L12568):**
+**Форма вызова [`QCBOREncode_OpenBytes`](../document.lm2#L12804):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
@@ -10709,17 +10753,17 @@ document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
-| `pPlace` | `@c.UsefulBuf` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
+| `pPlace` | `@UsefulBuf` | — |
 
 ```c
 static void QCBOREncode_OpenBytesInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBuf * pPlace )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenBytesInMapN`](../document.lm2#L11239):**
+**Форма вызова [`QCBOREncode_OpenBytesInMapN`](../document.lm2#L12506):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
@@ -10739,17 +10783,17 @@ document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
-| `pPlace` | `@c.UsefulBuf` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
+| `pPlace` | `@UsefulBuf` | — |
 
 ```c
 static void QCBOREncode_OpenBytesInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBuf * pPlace )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../document.lm2#L11463):**
+**Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../document.lm2#L11667):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
@@ -10769,7 +10813,7 @@ document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором открывается карта.  См. QCBOREncode_OpenArray() для получения дополнительной информации, в частности, обработки ошибок.  Карты CBOR представляют собой агрегатный type, в котором каждый элемент карты состоит из метки и значения. Они похожи на object JSON.  Значением может быть любой type CBOR, включая другую карту.  Метка также может быть любого type CBOR, но на практике это обычно integer, поскольку это обеспечивает наиболее компактный вывод. Они также могут быть текстовыми string, которые обеспечивают читаемость и перевод в JSON.  Каждый вызов `QCBOREncode_AddXxx`() имеет одну версию, которая заканчивается на |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором открывается карта.  См. QCBOREncode_OpenArray() для получения дополнительной информации, в частности, обработки ошибок.  Карты CBOR представляют собой агрегатный type, в котором каждый элемент карты состоит из метки и значения. Они похожи на object JSON.  Значением может быть любой type CBOR, включая другую карту.  Метка также может быть любого type CBOR, но на практике это обычно integer, поскольку это обеспечивает наиболее компактный вывод. Они также могут быть текстовыми string, которые обеспечивают читаемость и перевод в JSON.  Каждый вызов `QCBOREncode_AddXxx`() имеет одну версию, которая заканчивается на |
 
 ```c
 static void QCBOREncode_OpenMap ( QCBOREncodeContext * pCtx )
@@ -10786,9 +10830,9 @@ RFC 8949  использует термин "key" вместо "label".
 См. [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html)
 ] для получения дополнительной информации о создании карт.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMap`](../document.lm2#L13379):**
+**Форма вызова [`QCBOREncode_OpenMap`](../document.lm2#L14013):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
@@ -10806,8 +10850,8 @@ document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenMapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10815,9 +10859,9 @@ static void QCBOREncode_OpenMapInMap ( QCBOREncodeContext * pCtx , const char * 
 
 Вместо этого используйте QCBOREncode_OpenMapInMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapInMap`](../document.lm2#L11896):**
+**Форма вызова [`QCBOREncode_OpenMapInMap`](../document.lm2#L11219):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
@@ -10835,16 +10879,16 @@ document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_OpenMapInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapInMapN`](../document.lm2#L10622):**
+**Форма вызова [`QCBOREncode_OpenMapInMapN`](../document.lm2#L12125):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
@@ -10864,16 +10908,16 @@ document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenMapInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../document.lm2#L11902):**
+**Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../document.lm2#L11225):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
@@ -10893,7 +10937,7 @@ document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодировки, в котором открывается карта.  Это то же самое, что и QCBOREncode_OpenMap(), за исключением того, что array имеет неопределенную длину.  Это необходимо закрыть с помощью QCBOREncode_CloseMapIndefiniteLength(). |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодировки, в котором открывается карта.  Это то же самое, что и QCBOREncode_OpenMap(), за исключением того, что array имеет неопределенную длину.  Это необходимо закрыть с помощью QCBOREncode_CloseMapIndefiniteLength(). |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLength ( QCBOREncodeContext * pCtx )
@@ -10901,9 +10945,9 @@ static void QCBOREncode_OpenMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 
 Указывает, что следующие добавленные элементы находятся на карте неопределенной длины.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../document.lm2#L13387):**
+**Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../document.lm2#L14021):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
@@ -10921,8 +10965,8 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
@@ -10930,9 +10974,9 @@ static void QCBOREncode_OpenMapIndefiniteLengthInMap ( QCBOREncodeContext * pCtx
 
 Вместо этого используйте QCBOREncode_OpenMapIndefiniteLengthInMapSZ().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../document.lm2#L11909):**
+**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../document.lm2#L11232):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
@@ -10950,16 +10994,16 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `nLabel` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `nLabel` | `int64_t` | — |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMapN ( QCBOREncodeContext * pCtx , int64_t nLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../document.lm2#L10628):**
+**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../document.lm2#L12131):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
@@ -10979,16 +11023,16 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `szLabel` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `szLabel` | `const_char_ptr` | — |
 
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../document.lm2#L11915):**
+**Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../document.lm2#L11238):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
@@ -11008,9 +11052,9 @@ document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uMajorType` | `c.uint8_t` | — |
-| `Bytes` | `c.UsefulBufC` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uMajorType` | `uint8_t` | — |
+| `Bytes` | `UsefulBufC` | — |
 
 ```c
 void QCBOREncode_Private_AddBuffer ( QCBOREncodeContext * pCtx , uint8_t uMajorType , UsefulBufC Bytes )
@@ -11018,9 +11062,9 @@ void QCBOREncode_Private_AddBuffer ( QCBOREncodeContext * pCtx , uint8_t uMajorT
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AddBuffer`](../document.lm2#L12221):**
+**Форма вызова [`QCBOREncode_Private_AddBuffer`](../document.lm2#L12970):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
@@ -11038,12 +11082,12 @@ document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uTag` | `c.uint64_t` | — |
-| `BigNumMantissa` | `c.UsefulBufC` | — |
-| `bBigNumIsNegative` | `c.bool` | — |
-| `nMantissa` | `c.int64_t` | — |
-| `nExponent` | `c.int64_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uTag` | `uint64_t` | — |
+| `BigNumMantissa` | `UsefulBufC` | — |
+| `bBigNumIsNegative` | `native_bool` | — |
+| `nMantissa` | `int64_t` | — |
+| `nExponent` | `int64_t` | — |
 
 ```c
 void QCBOREncode_Private_AddExpMantissa ( QCBOREncodeContext * pCtx , uint64_t uTag , UsefulBufC BigNumMantissa , bool bBigNumIsNegative , int64_t nMantissa , int64_t nExponent )
@@ -11051,9 +11095,9 @@ void QCBOREncode_Private_AddExpMantissa ( QCBOREncodeContext * pCtx , uint64_t u
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../document.lm2#L12174):**
+**Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../document.lm2#L12923):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
@@ -11071,8 +11115,8 @@ document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `dNum` | `c.lmx_storage_extra_qcbor_readonly_double_e4cfe822c1` | [in] Добавляемый double.  Это преобразует double в float или половинную точность, если это можно сделать без потери точности. См. QCBOREncode_AddDouble(). |
+| `pMe` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `dNum` | `const_double` | [in] Добавляемый double.  Это преобразует double в float или половинную точность, если это можно сделать без потери точности. См. QCBOREncode_AddDouble(). |
 
 ```c
 void QCBOREncode_Private_AddPreferredDouble ( QCBOREncodeContext * pMe , const double dNum )
@@ -11082,9 +11126,9 @@ void QCBOREncode_Private_AddPreferredDouble ( QCBOREncodeContext * pMe , const d
 
 Полуприватный method добавления double с использованием предпочтительной кодировки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../document.lm2#L12032):**
+**Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../document.lm2#L11924):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
@@ -11102,8 +11146,8 @@ document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `fNum` | `c.lmx_storage_extra_qcbor_readonly_float_2fa04894c8` | [in] Добавляемый float.  Это преобразует float в половинную точность, если это можно сделать без потери точности. См. QCBOREncode_AddFloat(). |
+| `pMe` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `fNum` | `const_float` | [in] Добавляемый float.  Это преобразует float в половинную точность, если это можно сделать без потери точности. См. QCBOREncode_AddFloat(). |
 
 ```c
 void QCBOREncode_Private_AddPreferredFloat ( QCBOREncodeContext * pMe , const float fNum )
@@ -11113,9 +11157,9 @@ void QCBOREncode_Private_AddPreferredFloat ( QCBOREncodeContext * pMe , const fl
 
 Полуприватный method добавления float с использованием предпочтительной кодировки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../document.lm2#L12045):**
+**Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../document.lm2#L11937):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
@@ -11133,9 +11177,9 @@ document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `uMinLen` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | [in] Минимальный размер кодировки для uNum. Обычно 0. |
-| `uArgument` | `c.lmx_storage_extra_qcbor_readonly_uint64_t_c2ba856245` | [in] Добавляемое значение.  Это используется для добавления простых type, таких как true и false, а также значений точек float, оба из которых относятся к type 7.  Вместо этого вызовите QCBOREncode_AddBool(), QCBOREncode_AddNULL(), QCBOREncode_AddUndef() QCBOREncode_AddDouble() .  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
+| `pMe` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `uMinLen` | `const_uint8_t` | [in] Минимальный размер кодировки для uNum. Обычно 0. |
+| `uArgument` | `const_uint64_t` | [in] Добавляемое значение.  Это используется для добавления простых type, таких как true и false, а также значений точек float, оба из которых относятся к type 7.  Вместо этого вызовите QCBOREncode_AddBool(), QCBOREncode_AddNULL(), QCBOREncode_AddUndef() QCBOREncode_AddDouble() .  Обработка ошибок аналогична QCBOREncode_AddInt64(). |
 
 ```c
 static inline void QCBOREncode_Private_AddType7 ( QCBOREncodeContext * pMe , const uint8_t uMinLen , const uint64_t uArgument )
@@ -11143,9 +11187,9 @@ static inline void QCBOREncode_Private_AddType7 ( QCBOREncodeContext * pMe , con
 
 Полуприватный method для добавления простых элементов и чисел с плавающей запятой.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AddType7`](../document.lm2#L12106):**
+**Форма вызова [`QCBOREncode_Private_AddType7`](../document.lm2#L11998):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
@@ -11163,10 +11207,10 @@ document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMe` | `@c.QCBOREncodeContext` | context кодировщика. |
-| `uMajorType` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | Основной type для вставки. |
-| `uArgument` | `c.lmx_storage_extra_qcbor_readonly_uint64_t_c2ba856245` | argument (integer значение или длина). |
-| `uMinLen` | `c.lmx_storage_extra_qcbor_readonly_uint8_t_e68365d066` | Минимальное количество byte для кодирования argument CBOR.  Это форматирует CBOR "head"  и добавляет его к выводу.  В большинстве случаев это также увеличивает счетчик элементов array/карты. |
+| `pMe` | `@QCBOREncodeContext` | context кодировщика. |
+| `uMajorType` | `const_uint8_t` | Основной type для вставки. |
+| `uArgument` | `const_uint64_t` | argument (integer значение или длина). |
+| `uMinLen` | `const_uint8_t` | Минимальное количество byte для кодирования argument CBOR.  Это форматирует CBOR "head"  и добавляет его к выводу.  В большинстве случаев это также увеличивает счетчик элементов array/карты. |
 
 ```c
 void QCBOREncode_Private_AppendCBORHead ( QCBOREncodeContext * pMe , const uint8_t uMajorType , const uint64_t uArgument , const uint8_t uMinLen )
@@ -11176,9 +11220,9 @@ void QCBOREncode_Private_AppendCBORHead ( QCBOREncodeContext * pMe , const uint8
 
 Добавьте заголовок CBOR, основной type и argument.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../document.lm2#L12089):**
+**Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../document.lm2#L12015):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
@@ -11196,8 +11240,8 @@ document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uMajorType` | `c.uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uMajorType` | `uint8_t` | — |
 
 ```c
 void QCBOREncode_Private_CloseMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -11205,9 +11249,9 @@ void QCBOREncode_Private_CloseMapOrArray ( QCBOREncodeContext * pCtx , uint8_t u
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../document.lm2#L12186):**
+**Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../document.lm2#L12935):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
@@ -11225,8 +11269,8 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uMajorType` | `c.uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uMajorType` | `uint8_t` | — |
 
 ```c
 void QCBOREncode_Private_CloseMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -11234,9 +11278,9 @@ void QCBOREncode_Private_CloseMapOrArrayIndefiniteLength ( QCBOREncodeContext * 
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../document.lm2#L12193):**
+**Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../document.lm2#L12942):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -11254,8 +11298,8 @@ document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uMajorType` | `c.uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uMajorType` | `uint8_t` | — |
 
 ```c
 void QCBOREncode_Private_OpenMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -11263,9 +11307,9 @@ void QCBOREncode_Private_OpenMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uM
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../document.lm2#L12200):**
+**Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../document.lm2#L12949):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
@@ -11283,8 +11327,8 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajor
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | — |
-| `uMajorType` | `c.uint8_t` | — |
+| `pCtx` | `@QCBOREncodeContext` | — |
+| `uMajorType` | `uint8_t` | — |
 
 ```c
 void QCBOREncode_Private_OpenMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
@@ -11292,9 +11336,9 @@ void QCBOREncode_Private_OpenMapOrArrayIndefiniteLength ( QCBOREncodeContext * p
 
 Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../document.lm2#L12207):**
+**Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../document.lm2#L12956):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
@@ -11312,7 +11356,9 @@ document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+
+**Тип результата LMX:** `UsefulBuf`.
 
 ```c
 static UsefulBuf QCBOREncode_RetrieveOutputStorage ( QCBOREncodeContext * pCtx )
@@ -11324,7 +11370,7 @@ static UsefulBuf QCBOREncode_RetrieveOutputStorage ( QCBOREncodeContext * pCtx )
 
 Это не дает никакой информации о том, сколько было закодировано или о состоянии ошибки. Он просто возвращает точный `UsefulOutBuf`, указанный в QCBOREncode_Init().
 
-**Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../document.lm2#L13238):**
+**Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../document.lm2#L13872):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
@@ -11342,8 +11388,10 @@ document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
-| `uStart` | `c.lmx_storage_extra_qcbor_readonly_size_t_814d1640ba` | [in] Начальное offset подстроки. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+| `uStart` | `const_size_t` | [in] Начальное offset подстроки. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC QCBOREncode_SubString ( QCBOREncodeContext * pCtx , const size_t uStart )
@@ -11366,7 +11414,7 @@ uStart получается путем вызова QCBOREncode_Tell() пере�
 
 **Результат:** pointer и длина подстроки.
 
-**Форма вызова [`QCBOREncode_SubString`](../document.lm2#L12072):**
+**Форма вызова [`QCBOREncode_SubString`](../document.lm2#L11964):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
@@ -11384,7 +11432,9 @@ document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pCtx` | `@c.QCBOREncodeContext` | [in] context кодирования. |
+| `pCtx` | `@QCBOREncodeContext` | [in] context кодирования. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t QCBOREncode_Tell ( QCBOREncodeContext * pCtx )
@@ -11405,7 +11455,7 @@ offset начала и второе для offset конца. Эти offset мо
 предупреждение: все array и карты определенной длины, открытые до первого вызова QCBOREncode_Tell(), не должны закрываться до тех пор, пока подстрока не будет получена и обработана. Аналогично, каждый array или карта определенной длины, открытый после первого вызова QCBOREncode_Tell(), должен быть закрыт до того, как будет получена подстрока.
 и обработано.  То же самое относится и к открытым байтовым string. Эти ошибки не обнаруживаются. Это происходит потому, что QCBOR возвращается и вставляет длины array и карт определенной длины, когда они закрыты. Эта вставка сделает offset неправильными.
 
-**Форма вызова [`QCBOREncode_Tell`](../document.lm2#L13272):**
+**Форма вызова [`QCBOREncode_Tell`](../document.lm2#L13906):**
 
 ```lm2
 document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
@@ -11423,16 +11473,18 @@ document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.int16_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@int16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToInt16 ( int64_t src , int16_t * dest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToInt16`](../document.lm2#L8188):**
+**Форма вызова [`QCBOR_Int64ToInt16`](../document.lm2#L8836):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
@@ -11452,8 +11504,10 @@ document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | [in] Ан `int64_t.` |
-| `dest` | `@c.int32_t` | [out] integer меньшего размера для преобразования. |
+| `src` | `int64_t` | [in] Ан `int64_t.` |
+| `dest` | `@int32_t` | [out] integer меньшего размера для преобразования. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToInt32 ( int64_t src , int32_t * dest )
@@ -11477,7 +11531,7 @@ CBOR , который сам по себе не определяет разме�
 
 При декодировании integer декодер CBOR вернет значение как int64_t, если только integer не находится в диапазоне `INT64_MAX` и
 
-**Форма вызова [`QCBOR_Int64ToInt32`](../document.lm2#L8203):**
+**Форма вызова [`QCBOR_Int64ToInt32`](../document.lm2#L8851):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
@@ -11495,16 +11549,18 @@ document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.int8_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@int8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToInt8 ( int64_t src , int8_t * dest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToInt8`](../document.lm2#L8215):**
+**Форма вызова [`QCBOR_Int64ToInt8`](../document.lm2#L8863):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
@@ -11524,8 +11580,10 @@ document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.uint16_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@uint16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToUInt16 ( int64_t src , uint16_t * dest )
@@ -11533,9 +11591,9 @@ static inline int QCBOR_Int64ToUInt16 ( int64_t src , uint16_t * dest )
 
 https://github.com/laurencelundblade/QCBOR/pull/243 Для обратной совместимости
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToUInt16`](../document.lm2#L8228):**
+**Форма вызова [`QCBOR_Int64ToUInt16`](../document.lm2#L8876):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
@@ -11553,16 +11611,18 @@ document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.uint32_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@uint32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToUInt32 ( int64_t src , uint32_t * dest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToUInt32`](../document.lm2#L8240):**
+**Форма вызова [`QCBOR_Int64ToUInt32`](../document.lm2#L8888):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
@@ -11582,16 +11642,18 @@ document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.uint64_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToUInt64 ( int64_t src , uint64_t * dest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToUInt64`](../document.lm2#L8252):**
+**Форма вызова [`QCBOR_Int64ToUInt64`](../document.lm2#L8900):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
@@ -11611,16 +11673,18 @@ document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.int64_t` | — |
-| `dest` | `@c.uint8_t` | — |
+| `src` | `int64_t` | — |
+| `dest` | `@uint8_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int QCBOR_Int64ToUInt8 ( int64_t src , uint8_t * dest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`QCBOR_Int64ToUInt8`](../document.lm2#L8264):**
+**Форма вызова [`QCBOR_Int64ToUInt8`](../document.lm2#L8912):**
 
 ```lm2
 document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
@@ -11640,7 +11704,9 @@ document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UBC` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | — |
+| `UBC` | `const_UsefulBufC` | — |
+
+**Тип результата LMX:** `UsefulBuf`.
 
 ```c
 static inline UsefulBuf UsefulBufC_Unconst ( const UsefulBufC UBC )
@@ -11648,9 +11714,9 @@ static inline UsefulBuf UsefulBufC_Unconst ( const UsefulBufC UBC )
 
 Устаревшая function; вместо этого используйте UsefulBuf_Unconst()
 
-**Native result:** `UsefulBuf`.
+**Нативный результат:** `UsefulBuf`.
 
-**Форма вызова [`UsefulBufC_Unconst`](../document.lm2#L7949):**
+**Форма вызова [`UsefulBufC_Unconst`](../document.lm2#L8609):**
 
 ```lm2
 document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
@@ -11670,6 +11736,8 @@ document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
 |---|---|---|
 | `d` | `double` | [in] Двойное значение для копирования. |
 
+**Тип результата LMX:** `uint64_t`.
+
 ```c
 static inline uint64_t UsefulBufUtil_CopyDoubleToUint64 ( double d )
 ```
@@ -11680,7 +11748,7 @@ static inline uint64_t UsefulBufUtil_CopyDoubleToUint64 ( double d )
 
 Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-**Форма вызова [`UsefulBufUtil_CopyDoubleToUint64`](../document.lm2#L8023):**
+**Форма вызова [`UsefulBufUtil_CopyDoubleToUint64`](../document.lm2#L8657):**
 
 ```lm2
 document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
@@ -11700,6 +11768,8 @@ document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
 |---|---|---|
 | `f` | `float` | [in] Плавающее значение для копирования. |
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 static inline uint32_t UsefulBufUtil_CopyFloatToUint32 ( float f )
 ```
@@ -11710,7 +11780,7 @@ static inline uint32_t UsefulBufUtil_CopyFloatToUint32 ( float f )
 
 Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-**Форма вызова [`UsefulBufUtil_CopyFloatToUint32`](../document.lm2#L8036):**
+**Форма вызова [`UsefulBufUtil_CopyFloatToUint32`](../document.lm2#L8670):**
 
 ```lm2
 document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
@@ -11728,7 +11798,9 @@ document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u32` | `c.uint32_t` | [in] integer значение для копирования. |
+| `u32` | `uint32_t` | [in] integer значение для копирования. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float UsefulBufUtil_CopyUint32ToFloat ( uint32_t u32 )
@@ -11740,7 +11812,7 @@ static inline float UsefulBufUtil_CopyUint32ToFloat ( uint32_t u32 )
 
 Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-**Форма вызова [`UsefulBufUtil_CopyUint32ToFloat`](../document.lm2#L7997):**
+**Форма вызова [`UsefulBufUtil_CopyUint32ToFloat`](../document.lm2#L14266):**
 
 ```lm2
 document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
@@ -11758,7 +11830,9 @@ document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `u64` | `c.uint64_t` | [in] integer значение для копирования. |
+| `u64` | `uint64_t` | [in] integer значение для копирования. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double UsefulBufUtil_CopyUint64ToDouble ( uint64_t u64 )
@@ -11770,7 +11844,7 @@ static inline double UsefulBufUtil_CopyUint64ToDouble ( uint64_t u64 )
 
 Удобная function, позволяющая избежать каламбура type, предупреждений compiler и тому подобного. Оптимизатор обычно сводит это к простому присваиванию.  Это твердый угол C.
 
-**Форма вызова [`UsefulBufUtil_CopyUint64ToDouble`](../document.lm2#L8010):**
+**Форма вызова [`UsefulBufUtil_CopyUint64ToDouble`](../document.lm2#L14279):**
 
 ```lm2
 document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
@@ -11788,8 +11862,10 @@ document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB1` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [in] Первый buffer для сравнения. |
-| `UB2` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [in] Второй buffer для сравнения. |
+| `UB1` | `const_UsefulBufC` | [in] Первый buffer для сравнения. |
+| `UB2` | `const_UsefulBufC` | [in] Второй buffer для сравнения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int UsefulBuf_Compare ( const UsefulBufC UB1 , const UsefulBufC UB2 )
@@ -11809,7 +11885,7 @@ int UsefulBuf_Compare ( const UsefulBufC UB1 , const UsefulBufC UB2 )
 
 Значение имеет только то, что результат будет положительным, отрицательным или 0. (Это не возвращает разницу между первым несовпадающим byte, например `memcmp`() ).
 
-**Форма вызова [`UsefulBuf_Compare`](../document.lm2#L7939):**
+**Форма вызова [`UsefulBuf_Compare`](../document.lm2#L8599):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
@@ -11827,7 +11903,9 @@ document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.lmx_storage_extra_qcbor_readonly_UsefulBuf_450dec49cc` | [in] `UsefulBuf` для преобразования. |
+| `UB` | `const_UsefulBuf` | [in] `UsefulBuf` для преобразования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_Const ( const UsefulBuf UB )
@@ -11837,7 +11915,7 @@ static inline UsefulBufC UsefulBuf_Const ( const UsefulBuf UB )
 
 **Результат:** Структура `UsefulBufC`.
 
-**Форма вызова [`UsefulBuf_Const`](../document.lm2#L7972):**
+**Форма вызова [`UsefulBuf_Const`](../document.lm2#L8632):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Const(input_UB)
@@ -11855,8 +11933,10 @@ document\binary\qcbor\UsefulBuf_Const(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Dest` | `c.UsefulBuf` | [in] buffer назначения, в который выполняется копирование. |
-| `Src` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [out] Источник для копирования. |
+| `Dest` | `UsefulBuf` | [in] buffer назначения, в который выполняется копирование. |
+| `Src` | `const_UsefulBufC` | [out] Источник для копирования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_Copy ( UsefulBuf Dest , const UsefulBufC Src )
@@ -11872,7 +11952,7 @@ static inline UsefulBufC UsefulBuf_Copy ( UsefulBuf Dest , const UsefulBufC Src 
 
 Результаты не определены, если `Dest` и `Src` перекрываются.
 
-**Форма вызова [`UsefulBuf_Copy`](../document.lm2#L8103):**
+**Форма вызова [`UsefulBuf_Copy`](../document.lm2#L8737):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
@@ -11890,9 +11970,11 @@ document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Dest` | `c.UsefulBuf` | [in] buffer назначения для копирования. |
+| `Dest` | `UsefulBuf` | [in] buffer назначения для копирования. |
 | `uOffset` | `size_t` | [in] Байтовое offset в `Dest`, по которому выполняется копирование. |
-| `Src` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [in] byte для копирования. |
+| `Src` | `const_UsefulBufC` | [in] byte для копирования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC UsefulBuf_CopyOffset ( UsefulBuf Dest , size_t uOffset , const UsefulBufC Src )
@@ -11912,7 +11994,7 @@ UsefulBufC UsefulBuf_CopyOffset ( UsefulBuf Dest , size_t uOffset , const Useful
 
 Предполагается, что в `Dest` есть действительные данные до @c uOffset. Возвращенный `UsefulBufC` начинается с начала @c Dest и переходит к `Src.len` @c + `uOffset.`.
 
-**Форма вызова [`UsefulBuf_CopyOffset`](../document.lm2#L8176):**
+**Форма вызова [`UsefulBuf_CopyOffset`](../document.lm2#L8775):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
@@ -11930,9 +12012,11 @@ document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `Dest` | `c.UsefulBuf` | [in,out] buffer назначения, в который выполняется копирование. |
-| `ptr` | `c.lmx_storage_extra_qcbor_readonly_void_285c8cd056` | [in] Источник для копирования. |
+| `Dest` | `UsefulBuf` | [in,out] buffer назначения, в который выполняется копирование. |
+| `ptr` | `const_void_ptr` | [in] Источник для копирования. |
 | `uLen` | `size_t` | [in] Длина источника; сумма для копирования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_CopyPtr ( UsefulBuf Dest , const void * ptr , size_t uLen )
@@ -11946,7 +12030,7 @@ static inline UsefulBufC UsefulBuf_CopyPtr ( UsefulBuf Dest , const void * ptr ,
 
 Обратите внимание, что, как и в случае с `memcpy`(), pointer не проверяются, и это приведет к сбою, а не возврату 1, если они `NULL` или недействительны.
 
-**Форма вызова [`UsefulBuf_CopyPtr`](../document.lm2#L8121):**
+**Форма вызова [`UsefulBuf_CopyPtr`](../document.lm2#L8755):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
@@ -11964,8 +12048,10 @@ document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `BytesToSearch` | `c.UsefulBufC` | [in] buffer для поиска. |
-| `BytesToFind` | `c.UsefulBufC` | [in] buffer с byte, которые необходимо найти. |
+| `BytesToSearch` | `UsefulBufC` | [in] buffer для поиска. |
+| `BytesToFind` | `UsefulBufC` | [in] buffer с byte, которые необходимо найти. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t UsefulBuf_FindBytes ( UsefulBufC BytesToSearch , UsefulBufC BytesToFind )
@@ -11977,7 +12063,7 @@ size_t UsefulBuf_FindBytes ( UsefulBufC BytesToSearch , UsefulBufC BytesToFind )
 
 **Результат:** Позиция найденных byte или `SIZE_MAX`, если не найден.
 
-**Форма вызова [`UsefulBuf_FindBytes`](../document.lm2#L7896):**
+**Форма вызова [`UsefulBuf_FindBytes`](../document.lm2#L8457):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
@@ -11995,7 +12081,9 @@ document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] string для преобразования. |
+| `szString` | `const_char_ptr` | [in] string для преобразования. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_FromSZ ( const char * szString )
@@ -12009,7 +12097,7 @@ UsefulBufC.ptr указывает на string, поэтому необходим
 
 **Результат:** Структура `UsefulBufC`.
 
-**Форма вызова [`UsefulBuf_FromSZ`](../document.lm2#L7984):**
+**Форма вызова [`UsefulBuf_FromSZ`](../document.lm2#L8644):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
@@ -12027,8 +12115,10 @@ document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] buffer, из которого нужно получить голову. |
+| `UB` | `UsefulBufC` | [in] buffer, из которого нужно получить голову. |
 | `uAmount` | `size_t` | [in] Количество byte в заголовке. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_Head ( UsefulBufC UB , size_t uAmount )
@@ -12038,7 +12128,7 @@ static inline UsefulBufC UsefulBuf_Head ( UsefulBufC UB , size_t uAmount )
 
 **Результат:** `UsefulBufC`, который является главой UB.
 
-**Форма вызова [`UsefulBuf_Head`](../document.lm2#L8064):**
+**Форма вызова [`UsefulBuf_Head`](../document.lm2#L8698):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
@@ -12056,7 +12146,9 @@ document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBuf` | [in] `UsefulBuf` для проверки. |
+| `UB` | `UsefulBuf` | [in] `UsefulBuf` для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsEmpty ( UsefulBuf UB )
@@ -12072,7 +12164,7 @@ static inline int UsefulBuf_IsEmpty ( UsefulBuf UB )
 
 Во многих случаях не требуется четко отличать `NULL` @ref UsefulBuf от пустого, и они могут иметь `ptr` `NULL`  и
 
-**Форма вызова [`UsefulBuf_IsEmpty`](../document.lm2#L7868):**
+**Форма вызова [`UsefulBuf_IsEmpty`](../document.lm2#L8497):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
@@ -12090,7 +12182,9 @@ document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] `UsefulBufC` для проверки. |
+| `UB` | `UsefulBufC` | [in] `UsefulBufC` для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsEmptyC ( UsefulBufC UB )
@@ -12100,7 +12194,7 @@ static inline int UsefulBuf_IsEmptyC ( UsefulBufC UB )
 
 **Результат:** 1, если он пуст, 0, если нет.
 
-**Форма вызова [`UsefulBuf_IsEmptyC`](../document.lm2#L7907):**
+**Форма вызова [`UsefulBuf_IsEmptyC`](../document.lm2#L8468):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
@@ -12118,7 +12212,9 @@ document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBuf` | [in] UsefulBuf для проверки. |
+| `UB` | `UsefulBuf` | [in] UsefulBuf для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsNULL ( UsefulBuf UB )
@@ -12128,7 +12224,7 @@ static inline int UsefulBuf_IsNULL ( UsefulBuf UB )
 
 **Результат:** 1, если это `NULLUsefulBuf`, 0 , если нет.
 
-**Форма вызова [`UsefulBuf_IsNULL`](../document.lm2#L7875):**
+**Форма вызова [`UsefulBuf_IsNULL`](../document.lm2#L8504):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
@@ -12146,7 +12242,9 @@ document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] `UsefulBufC` для проверки. |
+| `UB` | `UsefulBufC` | [in] `UsefulBufC` для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsNULLC ( UsefulBufC UB )
@@ -12156,7 +12254,7 @@ static inline int UsefulBuf_IsNULLC ( UsefulBufC UB )
 
 **Результат:** 1, если это `NULLUsefulBufC`, 0 , если нет.
 
-**Форма вызова [`UsefulBuf_IsNULLC`](../document.lm2#L7914):**
+**Форма вызова [`UsefulBuf_IsNULLC`](../document.lm2#L8475):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
@@ -12174,7 +12272,9 @@ document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBuf` | [in] `UsefulBuf` для проверки. |
+| `UB` | `UsefulBuf` | [in] `UsefulBuf` для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsNULLOrEmpty ( UsefulBuf UB )
@@ -12184,7 +12284,7 @@ static inline int UsefulBuf_IsNULLOrEmpty ( UsefulBuf UB )
 
 **Результат:** 1, если он `NULLUsefulBuf` или пустой, 0, если нет.
 
-**Форма вызова [`UsefulBuf_IsNULLOrEmpty`](../document.lm2#L7882):**
+**Форма вызова [`UsefulBuf_IsNULLOrEmpty`](../document.lm2#L8511):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
@@ -12202,7 +12302,9 @@ document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] `UsefulBufC` для проверки. |
+| `UB` | `UsefulBufC` | [in] `UsefulBufC` для проверки. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulBuf_IsNULLOrEmptyC ( UsefulBufC UB )
@@ -12212,7 +12314,7 @@ static inline int UsefulBuf_IsNULLOrEmptyC ( UsefulBufC UB )
 
 **Результат:** 1, если он `NULLUsefulBufC` или пустой, 0, если нет.
 
-**Форма вызова [`UsefulBuf_IsNULLOrEmptyC`](../document.lm2#L7921):**
+**Форма вызова [`UsefulBuf_IsNULLOrEmptyC`](../document.lm2#L8482):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
@@ -12230,8 +12332,10 @@ document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [in] buffer назначения для сравнения byte. |
-| `uValue` | `c.uint8_t` | [in] Значение byte для сравнения. |
+| `UB` | `const_UsefulBufC` | [in] buffer назначения для сравнения byte. |
+| `uValue` | `uint8_t` | [in] Значение byte для сравнения. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t UsefulBuf_IsValue ( const UsefulBufC UB , uint8_t uValue )
@@ -12251,7 +12355,7 @@ UsefulBuf_IsValue(...) == SIZE_MAX
 
 **Результат:** offset первого byte, отличное от `uValue` или
 
-**Форма вызова [`UsefulBuf_IsValue`](../document.lm2#L8295):**
+**Форма вызова [`UsefulBuf_IsValue`](../document.lm2#L8824):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
@@ -12269,8 +12373,10 @@ document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] UsefulBuf. |
+| `UB` | `UsefulBufC` | [in] UsefulBuf. |
 | `uOffset` | `size_t` | [in] offset в `pUInBuf.` |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 static inline const void * UsefulBuf_OffsetToPointer ( UsefulBufC UB , size_t uOffset )
@@ -12280,7 +12386,7 @@ static inline const void * UsefulBuf_OffsetToPointer ( UsefulBufC UB , size_t uO
 
 **Результат:** `NULL`, если `uOffset` выходит за пределы диапазона, в противном случае pointer на buffer.
 
-**Форма вызова [`UsefulBuf_OffsetToPointer`](../document.lm2#L8087):**
+**Форма вызова [`UsefulBuf_OffsetToPointer`](../document.lm2#L8721):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
@@ -12298,8 +12404,10 @@ document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] UsefulBuf. |
-| `p` | `c.lmx_storage_extra_qcbor_readonly_void_285c8cd056` | [in] pointer для преобразования в offset. |
+| `UB` | `UsefulBufC` | [in] UsefulBuf. |
+| `p` | `const_void_ptr` | [in] pointer для преобразования в offset. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t UsefulBuf_PointerToOffset ( UsefulBufC UB , const void * p )
@@ -12309,7 +12417,7 @@ static inline size_t UsefulBuf_PointerToOffset ( UsefulBufC UB , const void * p 
 
 **Результат:** SIZE_MAX, если `p` выходит за пределы диапазона, в противном случае offset byte.
 
-**Форма вызова [`UsefulBuf_PointerToOffset`](../document.lm2#L8050):**
+**Форма вызова [`UsefulBuf_PointerToOffset`](../document.lm2#L8684):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
@@ -12327,8 +12435,10 @@ document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.UsefulBuf` | [in] buffer назначения, в который выполняется копирование. |
-| `value` | `c.uint8_t` | [in] Значение для установки byte.  Обратите внимание, что, как и в случае с `memset`(), pointer в `pDest` не проверяется, и это приведет к сбою, если `NULL` или недействителен. |
+| `pDest` | `UsefulBuf` | [in] buffer назначения, в который выполняется копирование. |
+| `value` | `uint8_t` | [in] Значение для установки byte.  Обратите внимание, что, как и в случае с `memset`(), pointer в `pDest` не проверяется, и это приведет к сбою, если `NULL` или недействителен. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_Set ( UsefulBuf pDest , uint8_t value )
@@ -12336,9 +12446,9 @@ static inline UsefulBufC UsefulBuf_Set ( UsefulBuf pDest , uint8_t value )
 
 Установите для всех byte в `UsefulBuf` значение, например 0.
 
-**Native result:** `UsefulBufC`.
+**Нативный результат:** `UsefulBufC`.
 
-**Форма вызова [`UsefulBuf_Set`](../document.lm2#L8135):**
+**Форма вызова [`UsefulBuf_Set`](../document.lm2#L8789):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
@@ -12356,8 +12466,10 @@ document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UB` | `c.UsefulBufC` | [in] buffer, из которого нужно получить хвост. |
+| `UB` | `UsefulBufC` | [in] buffer, из которого нужно получить хвост. |
 | `uAmount` | `size_t` | [in] offset от начала, где должен начинаться хвост. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulBuf_Tail ( UsefulBufC UB , size_t uAmount )
@@ -12369,7 +12481,7 @@ static inline UsefulBufC UsefulBuf_Tail ( UsefulBufC UB , size_t uAmount )
 
 Если `UB.ptr` — это `NULL`, но `UB.len` не равен нулю, то результатом будет `UsefulBufC` с `NULL` `ptr`  и `len` с длиной хвоста.
 
-**Форма вызова [`UsefulBuf_Tail`](../document.lm2#L8074):**
+**Форма вызова [`UsefulBuf_Tail`](../document.lm2#L8708):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
@@ -12387,7 +12499,9 @@ document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `UBC` | `c.lmx_storage_extra_qcbor_readonly_UsefulBufC_8fb6799421` | [in] `UsefulBuf` для преобразования. |
+| `UBC` | `const_UsefulBufC` | [in] `UsefulBuf` для преобразования. |
+
+**Тип результата LMX:** `UsefulBuf`.
 
 ```c
 static inline UsefulBuf UsefulBuf_Unconst ( const UsefulBufC UBC )
@@ -12401,7 +12515,7 @@ static inline UsefulBuf UsefulBuf_Unconst ( const UsefulBufC UBC )
 
 Если предупреждение -Wcast-qual включено, эту function можно использовать, чтобы избежать этого предупреждения.
 
-**Форма вызова [`UsefulBuf_Unconst`](../document.lm2#L7960):**
+**Форма вызова [`UsefulBuf_Unconst`](../document.lm2#L8620):**
 
 ```lm2
 document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
@@ -12419,8 +12533,10 @@ document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uLen` | `size_t` | [in] Количество byte, для которых необходимо проверить доступность. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int UsefulInputBuf_BytesAvailable ( UsefulInputBuf * pUInBuf , size_t uLen )
@@ -12430,7 +12546,7 @@ static int UsefulInputBuf_BytesAvailable ( UsefulInputBuf * pUInBuf , size_t uLe
 
 **Результат:** 1, если после курсора доступны byte `uLen`, и 0, если нет.
 
-**Форма вызова [`UsefulInputBuf_BytesAvailable`](../document.lm2#L12676):**
+**Форма вызова [`UsefulInputBuf_BytesAvailable`](../document.lm2#L13276):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
@@ -12448,7 +12564,9 @@ document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t UsefulInputBuf_BytesUnconsumed ( UsefulInputBuf * pUInBuf )
@@ -12462,7 +12580,7 @@ static size_t UsefulInputBuf_BytesUnconsumed ( UsefulInputBuf * pUInBuf )
 
 Возвращает 0, если курсор недействителен или поврежден
 
-**Форма вызова [`UsefulInputBuf_BytesUnconsumed`](../document.lm2#L13505):**
+**Форма вызова [`UsefulInputBuf_BytesUnconsumed`](../document.lm2#L14087):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
@@ -12480,7 +12598,9 @@ document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t UsefulInputBuf_GetBufferLength ( UsefulInputBuf * pUInBuf )
@@ -12492,7 +12612,7 @@ static inline size_t UsefulInputBuf_GetBufferLength ( UsefulInputBuf * pUInBuf )
 
 Возвращает длину input buffer, установленную с помощью UsefulInputBuf_Init() или UsefulInputBuf_SetBufferLength().
 
-**Форма вызова [`UsefulInputBuf_GetBufferLength`](../document.lm2#L13513):**
+**Форма вызова [`UsefulInputBuf_GetBufferLength`](../document.lm2#L14095):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
@@ -12510,7 +12630,9 @@ document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `uint8_t`.
 
 ```c
 static inline uint8_t UsefulInputBuf_GetByte ( UsefulInputBuf * pUInBuf )
@@ -12524,7 +12646,7 @@ static inline uint8_t UsefulInputBuf_GetByte ( UsefulInputBuf * pUInBuf )
 
 Если в buffer нет byte 1, для byte будет возвращен 0 и будет введено состояние ошибки. Чтобы узнать, было ли возвращенное значение 0 ошибочным или реальным значением, необходимо проверить состояние ошибки.  Если возможно, отложите это до тех пор, пока все значения не будут получены, чтобы код был меньше и проще, но если это невозможно, можно вызвать UsefulInputBuf_GetError(). Кроме того, в состоянии ошибки UsefulInputBuf_GetBytes() возвращает `NULL` *или `ptr` из UsefulInputBuf_GetUsefulBuf() равен `NULL.`.
 
-**Форма вызова [`UsefulInputBuf_GetByte`](../document.lm2#L13452):**
+**Форма вызова [`UsefulInputBuf_GetByte`](../document.lm2#L14154):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
@@ -12542,8 +12664,10 @@ document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uNum` | `size_t` | [in] Количество byte, которое нужно получить. |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 const void * UsefulInputBuf_GetBytes ( UsefulInputBuf * pUInBuf , size_t uNum )
@@ -12565,7 +12689,7 @@ const void * UsefulInputBuf_GetBytes ( UsefulInputBuf * pUInBuf , size_t uNum )
 
 Это переместит курсор позиции на `uNum` byte.
 
-**Форма вызова [`UsefulInputBuf_GetBytes`](../document.lm2#L12722):**
+**Форма вызова [`UsefulInputBuf_GetBytes`](../document.lm2#L13322):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
@@ -12583,7 +12707,9 @@ document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static double UsefulInputBuf_GetDouble ( UsefulInputBuf * pUInBuf )
@@ -12597,7 +12723,7 @@ static double UsefulInputBuf_GetDouble ( UsefulInputBuf * pUInBuf )
 
 Входные byte интерпретируются в сетевом порядке (с обратным порядком byte).
 
-**Форма вызова [`UsefulInputBuf_GetDouble`](../document.lm2#L13464):**
+**Форма вызова [`UsefulInputBuf_GetDouble`](../document.lm2#L14046):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
@@ -12615,7 +12741,9 @@ document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int UsefulInputBuf_GetError ( UsefulInputBuf * pUInBuf )
@@ -12640,7 +12768,7 @@ NULL, если было введено состояние ошибки. (Ост�
 
 В некоторых случаях UsefulInputBuf_GetUsefulBuf() или UsefulInputBuf_GetBytes() могут заменить это, поскольку они возвращают
 
-**Форма вызова [`UsefulInputBuf_GetError`](../document.lm2#L13494):**
+**Форма вызова [`UsefulInputBuf_GetError`](../document.lm2#L14076):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
@@ -12658,7 +12786,9 @@ document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static float UsefulInputBuf_GetFloat ( UsefulInputBuf * pUInBuf )
@@ -12672,7 +12802,7 @@ static float UsefulInputBuf_GetFloat ( UsefulInputBuf * pUInBuf )
 
 Входные byte интерпретируются в сетевом порядке (с обратным порядком byte).
 
-**Форма вызова [`UsefulInputBuf_GetFloat`](../document.lm2#L13476):**
+**Форма вызова [`UsefulInputBuf_GetFloat`](../document.lm2#L14058):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
@@ -12690,7 +12820,9 @@ document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `uint16_t`.
 
 ```c
 static inline uint16_t UsefulInputBuf_GetUint16 ( UsefulInputBuf * pUInBuf )
@@ -12704,7 +12836,7 @@ static inline uint16_t UsefulInputBuf_GetUint16 ( UsefulInputBuf * pUInBuf )
 
 Входные byte интерпретируются в сетевом порядке (с обратным порядком byte).
 
-**Форма вызова [`UsefulInputBuf_GetUint16`](../document.lm2#L13412):**
+**Форма вызова [`UsefulInputBuf_GetUint16`](../document.lm2#L14114):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
@@ -12722,7 +12854,9 @@ document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static uint32_t UsefulInputBuf_GetUint32 ( UsefulInputBuf * pUInBuf )
@@ -12736,7 +12870,7 @@ static uint32_t UsefulInputBuf_GetUint32 ( UsefulInputBuf * pUInBuf )
 
 Входные byte интерпретируются в сетевом порядке (с обратным порядком byte).
 
-**Форма вызова [`UsefulInputBuf_GetUint32`](../document.lm2#L13424):**
+**Форма вызова [`UsefulInputBuf_GetUint32`](../document.lm2#L14126):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
@@ -12754,7 +12888,9 @@ document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 static uint64_t UsefulInputBuf_GetUint64 ( UsefulInputBuf * pUInBuf )
@@ -12768,7 +12904,7 @@ static uint64_t UsefulInputBuf_GetUint64 ( UsefulInputBuf * pUInBuf )
 
 Входные byte интерпретируются в сетевом порядке (с обратным порядком byte).
 
-**Форма вызова [`UsefulInputBuf_GetUint64`](../document.lm2#L13436):**
+**Форма вызова [`UsefulInputBuf_GetUint64`](../document.lm2#L14138):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
@@ -12786,8 +12922,10 @@ document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uNum` | `size_t` | [in] Количество byte, которое нужно получить. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static inline UsefulBufC UsefulInputBuf_GetUsefulBuf ( UsefulInputBuf * pUInBuf , size_t uNum )
@@ -12803,7 +12941,7 @@ uNum byte.
 
 При этом используются byte `uNum` из input buffer и возвращается pointer и длина для них в виде `UsefulBufC`. Возвращаемая длина всегда будет равна `uNum.`. Курсор положения перемещается вперед на
 
-**Форма вызова [`UsefulInputBuf_GetUsefulBuf`](../document.lm2#L12707):**
+**Форма вызова [`UsefulInputBuf_GetUsefulBuf`](../document.lm2#L13307):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
@@ -12821,8 +12959,8 @@ document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
-| `UB` | `c.UsefulBufC` | [in] Данные для анализа. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `UB` | `UsefulBufC` | [in] Данные для анализа. |
 
 ```c
 static inline void UsefulInputBuf_Init ( UsefulInputBuf * pUInBuf , UsefulBufC UB )
@@ -12830,9 +12968,9 @@ static inline void UsefulInputBuf_Init ( UsefulInputBuf * pUInBuf , UsefulBufC U
 
 Перед использованием инициализируйте structure `UsefulInputBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulInputBuf_Init`](../document.lm2#L12648):**
+**Форма вызова [`UsefulInputBuf_Init`](../document.lm2#L13248):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
@@ -12850,8 +12988,10 @@ document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uOffset` | `size_t` | [in] offset в `pUInBuf.` |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 static const void * UsefulInputBuf_OffsetToPointer ( UsefulInputBuf * pUInBuf , size_t uOffset )
@@ -12861,7 +13001,7 @@ static const void * UsefulInputBuf_OffsetToPointer ( UsefulInputBuf * pUInBuf , 
 
 **Результат:** `NULL`, если `uOffset` выходит за пределы диапазона, в противном случае pointer на buffer.
 
-**Форма вызова [`UsefulInputBuf_OffsetToPointer`](../document.lm2#L12735):**
+**Форма вызова [`UsefulInputBuf_OffsetToPointer`](../document.lm2#L13335):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
@@ -12879,8 +13019,10 @@ document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
-| `p` | `c.lmx_storage_extra_qcbor_readonly_void_285c8cd056` | [in] pointer для преобразования в offset. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `p` | `const_void_ptr` | [in] pointer для преобразования в offset. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t UsefulInputBuf_PointerToOffset ( UsefulInputBuf * pUInBuf , const void * p )
@@ -12890,7 +13032,7 @@ static size_t UsefulInputBuf_PointerToOffset ( UsefulInputBuf * pUInBuf , const 
 
 **Результат:** SIZE_MAX, если `p` выходит за пределы диапазона, в противном случае offset byte.
 
-**Форма вызова [`UsefulInputBuf_PointerToOffset`](../document.lm2#L12662):**
+**Форма вызова [`UsefulInputBuf_PointerToOffset`](../document.lm2#L13262):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
@@ -12908,7 +13050,9 @@ document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 static UsefulBufC UsefulInputBuf_RetrieveUndecodedInput ( UsefulInputBuf * pUInBuf )
@@ -12920,7 +13064,7 @@ static UsefulBufC UsefulInputBuf_RetrieveUndecodedInput ( UsefulInputBuf * pUInB
 
 Простой удобный method, если будет полезно вернуть исходный ввод.
 
-**Форма вызова [`UsefulInputBuf_RetrieveUndecodedInput`](../document.lm2#L13400):**
+**Форма вызова [`UsefulInputBuf_RetrieveUndecodedInput`](../document.lm2#L14034):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
@@ -12938,7 +13082,7 @@ document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uPos` | `size_t` | [in] Позиция для установки.  Если позиция выходит за пределы input buffer, происходит вход в состояние ошибки.  Поиск допустимой позиции в buffer не приведет к сбросу состояния ошибки. Только повторная инициализация позволит это сделать. |
 
 ```c
@@ -12947,9 +13091,9 @@ static void UsefulInputBuf_Seek ( UsefulInputBuf * pUInBuf , size_t uPos )
 
 Устанавливает текущую позицию во input buffer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulInputBuf_Seek`](../document.lm2#L12748):**
+**Форма вызова [`UsefulInputBuf_Seek`](../document.lm2#L13348):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
@@ -12967,7 +13111,7 @@ document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
 | `uNewLen` | `size_t` | [in] Новая длина input buffer.  Это изменяет внутреннюю запомненную длину input buffer, установленную при вызове UsefulInputBuf_Init().  Новая длина, указанная здесь, всегда должна быть равна или меньше длины, указанной при вызове UsefulInputBuf_Init(). Увеличение размера позволяет `UsefulInputBuf` использовать input buffer.  Типичное использование — установить длину короче, чем при инициализации, чтобы ограничить синтаксический анализ. Если до этого была вызвана UsefulInputBuf_GetBufferLength(), то исходную длину можно восстановить другим вызовом this.  Это следует использовать с осторожностью. Это единственный |
 
 ```c
@@ -12978,9 +13122,9 @@ static void UsefulInputBuf_SetBufferLength ( UsefulInputBuf * pUInBuf , size_t u
 
 UsefulInputBuf method, который может нарушить безопасность анализа input buffer.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulInputBuf_SetBufferLength`](../document.lm2#L12692):**
+**Форма вызова [`UsefulInputBuf_SetBufferLength`](../document.lm2#L13292):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
@@ -12998,7 +13142,9 @@ document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUInBuf` | `@c.UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+| `pUInBuf` | `@UsefulInputBuf` | [in] pointer на `UsefulInputBuf`. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static size_t UsefulInputBuf_Tell ( UsefulInputBuf * pUInBuf )
@@ -13010,7 +13156,7 @@ static size_t UsefulInputBuf_Tell ( UsefulInputBuf * pUInBuf )
 
 Позиция, из которой будут возвращены следующие byte.
 
-**Форма вызова [`UsefulInputBuf_Tell`](../document.lm2#L13520):**
+**Форма вызова [`UsefulInputBuf_Tell`](../document.lm2#L14102):**
 
 ```lm2
 document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
@@ -13028,7 +13174,7 @@ document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
 | `uAmount` | `size_t` | [in] Сумма аванса.  Это перемещает позицию в output buffer на `uAmount.`. Предполагается, что вызывающая сторона записала `uAmount` в pointer, полученный с помощью UsefulOutBuf_GetOutPlace().  Внимание: это обходит безопасность buffer, обеспечиваемую UsefulOutBuf! |
 
 ```c
@@ -13039,9 +13185,9 @@ void UsefulOutBuf_Advance ( UsefulOutBuf * pUOutBuf , size_t uAmount )
 
 Открытая function для увеличения длины данных. См. qcbor/UsefulBuf.h.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_Advance`](../document.lm2#L13069):**
+**Форма вызова [`UsefulOutBuf_Advance`](../document.lm2#L13551):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
@@ -13059,8 +13205,8 @@ document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `byte` | `c.uint8_t` | [in] byte для добавления.  Подробности смотрите в UsefulOutBuf_InsertByte(). То же самое происходит с точкой вставки в конце допустимых данных. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `byte` | `uint8_t` | [in] byte для добавления.  Подробности смотрите в UsefulOutBuf_InsertByte(). То же самое происходит с точкой вставки в конце допустимых данных. |
 
 ```c
 static inline void UsefulOutBuf_AppendByte ( UsefulOutBuf * pUOutBuf , uint8_t byte )
@@ -13068,9 +13214,9 @@ static inline void UsefulOutBuf_AppendByte ( UsefulOutBuf * pUOutBuf , uint8_t b
 
 Добавить byte к `UsefulOutBuf`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendByte`](../document.lm2#L12982):**
+**Форма вызова [`UsefulOutBuf_AppendByte`](../document.lm2#L13668):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
@@ -13088,8 +13234,8 @@ document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `pBytes` | `c.lmx_storage_extra_qcbor_readonly_void_285c8cd056` | [in] pointer на добавляемые byte. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pBytes` | `const_void_ptr` | [in] pointer на добавляемые byte. |
 | `uLen` | `size_t` | [in] Длина добавляемого `pBytes`.  Подробности смотрите в UsefulOutBuf_InsertData(). То же самое происходит с точкой вставки в конце допустимых данных. |
 
 ```c
@@ -13098,9 +13244,9 @@ static inline void UsefulOutBuf_AppendData ( UsefulOutBuf * pUOutBuf , const voi
 
 Добавьте byte в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendData`](../document.lm2#L12879):**
+**Форма вызова [`UsefulOutBuf_AppendData`](../document.lm2#L13462):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
@@ -13118,7 +13264,7 @@ document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
 | `d` | `double` | [in] `double` добавить.  Подробности смотрите в UsefulOutBuf_InsertDouble(). То же самое происходит с точкой вставки в конце допустимых данных.  double будет добавлен в сетевом byte order (с обратным byte order). |
 
 ```c
@@ -13127,9 +13273,9 @@ static inline void UsefulOutBuf_AppendDouble ( UsefulOutBuf * pUOutBuf , double 
 
 Добавьте `double` к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendDouble`](../document.lm2#L13010):**
+**Форма вызова [`UsefulOutBuf_AppendDouble`](../document.lm2#L13492):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
@@ -13147,7 +13293,7 @@ document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
 | `f` | `float` | [in] `float` добавить.  Подробности смотрите в UsefulOutBuf_InsertFloat(). То же самое происходит с точкой вставки в конце допустимых данных.  float будет добавлен в сетевом byte order (с обратным byte order). |
 
 ```c
@@ -13156,9 +13302,9 @@ static inline void UsefulOutBuf_AppendFloat ( UsefulOutBuf * pUOutBuf , float f 
 
 Добавьте `float` к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendFloat`](../document.lm2#L13039):**
+**Форма вызова [`UsefulOutBuf_AppendFloat`](../document.lm2#L13521):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
@@ -13176,8 +13322,8 @@ document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] NULL- завершающая string для добавления. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `szString` | `const_char_ptr` | [in] NULL- завершающая string для добавления. |
 
 ```c
 static inline void UsefulOutBuf_AppendString ( UsefulOutBuf * pUOutBuf , const char * szString )
@@ -13185,9 +13331,9 @@ static inline void UsefulOutBuf_AppendString ( UsefulOutBuf * pUOutBuf , const c
 
 Добавьте string, завершающуюся NULL, к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendString`](../document.lm2#L12816):**
+**Форма вызова [`UsefulOutBuf_AppendString`](../document.lm2#L13416):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
@@ -13205,8 +13351,8 @@ document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger16` | `c.uint16_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint16(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger16` | `uint16_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint16(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
 
 ```c
 static inline void UsefulOutBuf_AppendUint16 ( UsefulOutBuf * pUOutBuf , uint16_t uInteger16 )
@@ -13214,9 +13360,9 @@ static inline void UsefulOutBuf_AppendUint16 ( UsefulOutBuf * pUOutBuf , uint16_
 
 Добавьте integer к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendUint16`](../document.lm2#L12893):**
+**Форма вызова [`UsefulOutBuf_AppendUint16`](../document.lm2#L13579):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
@@ -13234,8 +13380,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger32` | `c.uint32_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint32(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger32` | `uint32_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint32(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
 
 ```c
 static inline void UsefulOutBuf_AppendUint32 ( UsefulOutBuf * pUOutBuf , uint32_t uInteger32 )
@@ -13243,9 +13389,9 @@ static inline void UsefulOutBuf_AppendUint32 ( UsefulOutBuf * pUOutBuf , uint32_
 
 Добавьте integer к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendUint32`](../document.lm2#L12923):**
+**Форма вызова [`UsefulOutBuf_AppendUint32`](../document.lm2#L13609):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
@@ -13263,8 +13409,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger64` | `c.uint64_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint64(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger64` | `uint64_t` | [in] integer для добавления.  Подробности смотрите в UsefulOutBuf_InsertUint64(). То же самое происходит с точкой вставки в конце допустимых данных.  integer будет добавлено в сетевом byte order (с обратным byte order). |
 
 ```c
 static inline void UsefulOutBuf_AppendUint64 ( UsefulOutBuf * pUOutBuf , uint64_t uInteger64 )
@@ -13272,9 +13418,9 @@ static inline void UsefulOutBuf_AppendUint64 ( UsefulOutBuf * pUOutBuf , uint64_
 
 Добавьте integer к `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendUint64`](../document.lm2#L12953):**
+**Форма вызова [`UsefulOutBuf_AppendUint64`](../document.lm2#L13639):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
@@ -13292,8 +13438,8 @@ document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `NewData` | `c.UsefulBufC` | [in] `UsefulBuf` с добавляемыми byte.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). То же самое происходит с точкой вставки в конце допустимых данных. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `NewData` | `UsefulBufC` | [in] `UsefulBuf` с добавляемыми byte.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). То же самое происходит с точкой вставки в конце допустимых данных. |
 
 ```c
 static inline void UsefulOutBuf_AppendUsefulBuf ( UsefulOutBuf * pUOutBuf , UsefulBufC NewData )
@@ -13301,9 +13447,9 @@ static inline void UsefulOutBuf_AppendUsefulBuf ( UsefulOutBuf * pUOutBuf , Usef
 
 Добавьте `UsefulBuf` в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../document.lm2#L12790):**
+**Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../document.lm2#L13390):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
@@ -13321,7 +13467,9 @@ document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulOutBuf_AtStart ( UsefulOutBuf * pUOutBuf )
@@ -13331,7 +13479,7 @@ static inline int UsefulOutBuf_AtStart ( UsefulOutBuf * pUOutBuf )
 
 **Результат:** 1, если выходное положение находится в начале, 0, если нет.
 
-**Форма вызова [`UsefulOutBuf_AtStart`](../document.lm2#L13568):**
+**Форма вызова [`UsefulOutBuf_AtStart`](../document.lm2#L14202):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
@@ -13349,8 +13497,10 @@ document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `Dest` | `c.UsefulBuf` | [out] buffer назначения, в который выполняется копирование. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `Dest` | `UsefulBuf` | [out] buffer назначения, в который выполняется копирование. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC UsefulOutBuf_CopyOut ( UsefulOutBuf * pUOutBuf , UsefulBuf Dest )
@@ -13366,7 +13516,7 @@ UsefulBufC UsefulOutBuf_CopyOut ( UsefulOutBuf * pUOutBuf , UsefulBuf Dest )
 
 Это то же самое, что и UsefulOutBuf_OutUBuf(), за исключением того, что данные копируются в `Dest.`.
 
-**Форма вызова [`UsefulOutBuf_CopyOut`](../document.lm2#L12763):**
+**Форма вызова [`UsefulOutBuf_CopyOut`](../document.lm2#L13363):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
@@ -13384,7 +13534,9 @@ document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t UsefulOutBuf_GetEndPosition ( UsefulOutBuf * pUOutBuf )
@@ -13398,7 +13550,7 @@ static inline size_t UsefulOutBuf_GetEndPosition ( UsefulOutBuf * pUOutBuf )
 
 Как правило, в большинстве случаев использования @ref UsefulOutBuf нет необходимости вызывать этот метод.
 
-**Форма вызова [`UsefulOutBuf_GetEndPosition`](../document.lm2#L13600):**
+**Форма вызова [`UsefulOutBuf_GetEndPosition`](../document.lm2#L14234):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
@@ -13416,7 +13568,9 @@ document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulOutBuf_GetError ( UsefulOutBuf * pUOutBuf )
@@ -13434,7 +13588,7 @@ static inline int UsefulOutBuf_GetError ( UsefulOutBuf * pUOutBuf )
 - текущая позиция находится за пределами buffer (вероятно, повреждена или не инициализирована)
 - обнаружить повреждение/неинициализацию по неверному магическому номеру
 
-**Форма вызова [`UsefulOutBuf_GetError`](../document.lm2#L13579):**
+**Форма вызова [`UsefulOutBuf_GetError`](../document.lm2#L14213):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
@@ -13452,7 +13606,9 @@ document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `UsefulBuf`.
 
 ```c
 static inline UsefulBuf UsefulOutBuf_GetOutPlace ( UsefulOutBuf * pUOutBuf )
@@ -13470,7 +13626,7 @@ static inline UsefulBuf UsefulOutBuf_GetOutPlace ( UsefulOutBuf * pUOutBuf )
 
 Внимание: это обходит безопасность buffer, обеспечиваемую UsefulOutBuf!
 
-**Форма вызова [`UsefulOutBuf_GetOutPlace`](../document.lm2#L13538):**
+**Форма вызова [`UsefulOutBuf_GetOutPlace`](../document.lm2#L14172):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
@@ -13488,8 +13644,8 @@ document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [out] `UsefulOutBuf` для инициализации. |
-| `Storage` | `c.UsefulBuf` | [in] buffer для вывода.  Это инициализирует `UsefulOutBuf` с storage, устанавливает текущую позицию в начало buffer и очищает состояние ошибки.  См. `SizeCalculateUsefulBuf` для получения инструкций о том, как инициализировать `UsefulOutBuf` для расчета размера, который будет выводиться без фактического вывода.  Это необходимо вызвать до использования `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [out] `UsefulOutBuf` для инициализации. |
+| `Storage` | `UsefulBuf` | [in] buffer для вывода.  Это инициализирует `UsefulOutBuf` с storage, устанавливает текущую позицию в начало buffer и очищает состояние ошибки.  См. `SizeCalculateUsefulBuf` для получения инструкций о том, как инициализировать `UsefulOutBuf` для расчета размера, который будет выводиться без фактического вывода.  Это необходимо вызвать до использования `UsefulOutBuf`. |
 
 ```c
 void UsefulOutBuf_Init ( UsefulOutBuf * pUOutBuf , UsefulBuf Storage )
@@ -13501,9 +13657,9 @@ void UsefulOutBuf_Init ( UsefulOutBuf * pUOutBuf , UsefulBuf Storage )
 
 Рецензенты кода: этот FUNCTION делает POINTER MATH
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_Init`](../document.lm2#L12777):**
+**Форма вызова [`UsefulOutBuf_Init`](../document.lm2#L13377):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
@@ -13521,8 +13677,8 @@ document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на UsefulOutBuf. |
-| `byte` | `c.uint8_t` | [in] byte для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на UsefulOutBuf. |
+| `byte` | `uint8_t` | [in] byte для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что необходимо вставить один byte. |
 
 ```c
@@ -13531,9 +13687,9 @@ static inline void UsefulOutBuf_InsertByte ( UsefulOutBuf * pUOutBuf , uint8_t b
 
 Вставьте byte в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertByte`](../document.lm2#L12997):**
+**Форма вызова [`UsefulOutBuf_InsertByte`](../document.lm2#L13683):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
@@ -13551,8 +13707,8 @@ document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uP
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `pBytes` | `c.lmx_storage_extra_qcbor_readonly_void_285c8cd056` | [in] pointer на byte для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pBytes` | `const_void_ptr` | [in] pointer на byte для вставки. |
 | `uLen` | `size_t` | [in] Длина вставляемых byte |
 | `uPos` | `size_t` | [in] index в output buffer, в который нужно вставить  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что передается pointer и длина, а не |
 
@@ -13564,9 +13720,9 @@ static inline void UsefulOutBuf_InsertData ( UsefulOutBuf * pUOutBuf , const voi
 
 UsefulBufC.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertData`](../document.lm2#L12864):**
+**Форма вызова [`UsefulOutBuf_InsertData`](../document.lm2#L13479):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
@@ -13584,7 +13740,7 @@ document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
 | `d` | `double` | [in] `double`  , чтобы вставить. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той лишь разницей, что необходимо вставить `double`.  `double` будет вставлен в сетевом byte order (с обратным byte order). |
 
@@ -13594,9 +13750,9 @@ static inline void UsefulOutBuf_InsertDouble ( UsefulOutBuf * pUOutBuf , double 
 
 Вставьте `double` в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertDouble`](../document.lm2#L13026):**
+**Форма вызова [`UsefulOutBuf_InsertDouble`](../document.lm2#L13508):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
@@ -13614,7 +13770,7 @@ document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
 | `f` | `float` | [in] `float` , чтобы вставить. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что необходимо вставить `float`.  `float` будет вставлен в сетевом byte order (с обратным byte order). |
 
@@ -13624,9 +13780,9 @@ static inline void UsefulOutBuf_InsertFloat ( UsefulOutBuf * pUOutBuf , float f 
 
 Вставьте `float` в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertFloat`](../document.lm2#L13055):**
+**Форма вызова [`UsefulOutBuf_InsertFloat`](../document.lm2#L13537):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
@@ -13644,8 +13800,8 @@ document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `szString` | `c.lmx_storage_extra_qcbor_readonly_char_1db66f29f6` | [in] NULL- Завершающая string для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `szString` | `const_char_ptr` | [in] NULL- Завершающая string для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить. |
 
 ```c
@@ -13654,9 +13810,9 @@ static inline void UsefulOutBuf_InsertString ( UsefulOutBuf * pUOutBuf , const c
 
 Вставьте string, завершающуюся NULL, в UsefulOutBuf.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertString`](../document.lm2#L12830):**
+**Форма вызова [`UsefulOutBuf_InsertString`](../document.lm2#L13430):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
@@ -13674,8 +13830,8 @@ document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger16` | `c.uint16_t` | [in] integer для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger16` | `uint16_t` | [in] integer для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что необходимо вставить двухбайтовое integer.  integer будет вставлено в сетевом byte order (с обратным byte order). |
 
 ```c
@@ -13684,9 +13840,9 @@ static inline void UsefulOutBuf_InsertUint16 ( UsefulOutBuf * pUOutBuf , uint16_
 
 Вставьте битовое integer 16 в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertUint16`](../document.lm2#L12909):**
+**Форма вызова [`UsefulOutBuf_InsertUint16`](../document.lm2#L13595):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
@@ -13704,8 +13860,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger32` | `c.uint32_t` | [in] integer для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger32` | `uint32_t` | [in] integer для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что необходимо вставить четырехбайтовое integer.  integer будет вставлено в сетевом byte order (с обратным byte order). |
 
 ```c
@@ -13714,9 +13870,9 @@ static inline void UsefulOutBuf_InsertUint32 ( UsefulOutBuf * pUOutBuf , uint32_
 
 Вставьте битовое integer 32 в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertUint32`](../document.lm2#L12939):**
+**Форма вызова [`UsefulOutBuf_InsertUint32`](../document.lm2#L13625):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
@@ -13734,8 +13890,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uInteger64` | `c.uint64_t` | [in] integer для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uInteger64` | `uint64_t` | [in] integer для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить.  Подробности смотрите в UsefulOutBuf_InsertUsefulBuf(). Это то же самое, с той разницей, что необходимо вставить восьмибайтовое integer.  integer будет вставлено в сетевом byte order (с обратным byte order). |
 
 ```c
@@ -13744,9 +13900,9 @@ static inline void UsefulOutBuf_InsertUint64 ( UsefulOutBuf * pUOutBuf , uint64_
 
 Вставьте битовое integer 64 в `UsefulOutBuf`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertUint64`](../document.lm2#L12969):**
+**Форма вызова [`UsefulOutBuf_InsertUint64`](../document.lm2#L13655):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
@@ -13764,8 +13920,8 @@ document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `NewData` | `c.UsefulBufC` | [in] byte для вставки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `NewData` | `UsefulBufC` | [in] byte для вставки. |
 | `uPos` | `size_t` | [in] index в output buffer, в который необходимо вставить. |
 
 ```c
@@ -13821,9 +13977,9 @@ uInsertionPos.
 
 4. Поместите новые данные в позицию вставки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../document.lm2#L12804):**
+**Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../document.lm2#L13404):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
@@ -13841,7 +13997,9 @@ document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf` |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf` |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulOutBuf_IsBufferNULL ( UsefulOutBuf * pUOutBuf )
@@ -13853,7 +14011,7 @@ static inline int UsefulOutBuf_IsBufferNULL ( UsefulOutBuf * pUOutBuf )
 
 Передача output buffer `NULL` функции UsefulOutBuf_Init() используется при простом вычислении длины закодированных данных.
 
-**Форма вызова [`UsefulOutBuf_IsBufferNULL`](../document.lm2#L13587):**
+**Форма вызова [`UsefulOutBuf_IsBufferNULL`](../document.lm2#L14221):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
@@ -13871,7 +14029,9 @@ document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC UsefulOutBuf_OutUBuf ( UsefulOutBuf * pUOutBuf )
@@ -13889,7 +14049,7 @@ storage возвращаемых данных является parameter `Storag
 
 **Результат:** Действительные данные в `UsefulOutBuf` или
 
-**Форма вызова [`UsefulOutBuf_OutUBuf`](../document.lm2#L13557):**
+**Форма вызова [`UsefulOutBuf_OutUBuf`](../document.lm2#L14191):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
@@ -13907,7 +14067,7 @@ document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`  Это устанавливает нулевой объем данных в output buffer и очищает состояние ошибки.  output buffer остается того же размера и размера, что и при вызове UsefulOutBuf_Init().  Это не обнуляет данные, а просто сбрасывает до 0 byte действительных данных. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`  Это устанавливает нулевой объем данных в output buffer и очищает состояние ошибки.  output buffer остается того же размера и размера, что и при вызове UsefulOutBuf_Init().  Это не обнуляет данные, а просто сбрасывает до 0 byte действительных данных. |
 
 ```c
 static inline void UsefulOutBuf_Reset ( UsefulOutBuf * pUOutBuf )
@@ -13915,9 +14075,9 @@ static inline void UsefulOutBuf_Reset ( UsefulOutBuf * pUOutBuf )
 
 Сбросьте `UsefulOutBuf` для повторного использования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`UsefulOutBuf_Reset`](../document.lm2#L13619):**
+**Форма вызова [`UsefulOutBuf_Reset`](../document.lm2#L14253):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
@@ -13935,7 +14095,9 @@ document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] context кодирования. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] context кодирования. |
+
+**Тип результата LMX:** `UsefulBuf`.
 
 ```c
 static UsefulBuf UsefulOutBuf_RetrieveOutputStorage ( UsefulOutBuf * pUOutBuf )
@@ -13947,7 +14109,7 @@ static UsefulBuf UsefulOutBuf_RetrieveOutputStorage ( UsefulOutBuf * pUOutBuf )
 
 Это не дает никакой информации о том, сколько было закодировано или о состоянии ошибки. Он просто возвращает точный `UsefulOutBuf`, указанный в UsefulOutBuf_Init().
 
-**Форма вызова [`UsefulOutBuf_RetrieveOutputStorage`](../document.lm2#L13546):**
+**Форма вызова [`UsefulOutBuf_RetrieveOutputStorage`](../document.lm2#L14180):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
@@ -13965,7 +14127,9 @@ document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 static inline size_t UsefulOutBuf_RoomLeft ( UsefulOutBuf * pUOutBuf )
@@ -13977,7 +14141,7 @@ static inline size_t UsefulOutBuf_RoomLeft ( UsefulOutBuf * pUOutBuf )
 
 Из-за стратегии обработки ошибок и проверок в UsefulOutBuf_InsertUsefulBuf() обычно в этом нет необходимости.
 
-**Форма вызова [`UsefulOutBuf_RoomLeft`](../document.lm2#L13608):**
+**Форма вызова [`UsefulOutBuf_RoomLeft`](../document.lm2#L14242):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
@@ -13995,9 +14159,11 @@ document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
-| `uStart` | `c.lmx_storage_extra_qcbor_readonly_size_t_814d1640ba` | [in] offset начала подстроки. |
-| `uLen` | `c.lmx_storage_extra_qcbor_readonly_size_t_814d1640ba` | [in] Длина подстроки.  Это то же самое, что UsefulOutBuf_OutUBuf(), но возвращает подстроку. `NULLUsefulBufC` возвращается, если запрошенная подстрока выходит за пределы выходных byte или находится в состоянии ошибки. |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf`. |
+| `uStart` | `const_size_t` | [in] offset начала подстроки. |
+| `uLen` | `const_size_t` | [in] Длина подстроки.  Это то же самое, что UsefulOutBuf_OutUBuf(), но возвращает подстроку. `NULLUsefulBufC` возвращается, если запрошенная подстрока выходит за пределы выходных byte или находится в состоянии ошибки. |
+
+**Тип результата LMX:** `UsefulBufC`.
 
 ```c
 UsefulBufC UsefulOutBuf_SubString ( UsefulOutBuf * pUOutBuf , const size_t uStart , const size_t uLen )
@@ -14009,9 +14175,9 @@ UsefulBufC UsefulOutBuf_SubString ( UsefulOutBuf * pUOutBuf , const size_t uStar
 
 Рецензенты кода: этот FUNCTION делает POINTER MATH
 
-**Native result:** `UsefulBufC`.
+**Нативный результат:** `UsefulBufC`.
 
-**Форма вызова [`UsefulOutBuf_SubString`](../document.lm2#L12847):**
+**Форма вызова [`UsefulOutBuf_SubString`](../document.lm2#L13447):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
@@ -14029,8 +14195,10 @@ document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pUOutBuf` | `@c.UsefulOutBuf` | [in] pointer на `UsefulOutBuf` |
+| `pUOutBuf` | `@UsefulOutBuf` | [in] pointer на `UsefulOutBuf` |
 | `uLen` | `size_t` | [in] Количество byte, которые необходимо проверить. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int UsefulOutBuf_WillItFit ( UsefulOutBuf * pUOutBuf , size_t uLen )
@@ -14042,7 +14210,7 @@ static inline int UsefulOutBuf_WillItFit ( UsefulOutBuf * pUOutBuf , size_t uLen
 
 Из-за стратегии обработки ошибок и проверок в UsefulOutBuf_InsertUsefulBuf() обычно в этом нет необходимости.
 
-**Форма вызова [`UsefulOutBuf_WillItFit`](../document.lm2#L13083):**
+**Форма вызова [`UsefulOutBuf_WillItFit`](../document.lm2#L13565):**
 
 ```lm2
 document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
@@ -14060,7 +14228,9 @@ document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `uErr` | `c.QCBORError` | [in] error code. |
+| `uErr` | `QCBORError` | [in] error code. |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * qcbor_err_to_str ( QCBORError uErr )
@@ -14072,7 +14242,7 @@ const char * qcbor_err_to_str ( QCBORError uErr )
 
 Это не является thread-safe, поскольку для форматирования используется статический buffer, но это всего лишь диагностика, а единственным последствием является неправильное описание.
 
-**Форма вызова [`qcbor_err_to_str`](../document.lm2#L7853):**
+**Форма вызова [`qcbor_err_to_str`](../document.lm2#L8349):**
 
 ```lm2
 document\binary\qcbor\qcbor_err_to_str(input_uErr)

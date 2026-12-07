@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libbson, MongoDB C Driver и utf8proc | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L769) | Построение BSON-документов и клиентский API MongoDB. |
+| libbson, MongoDB C Driver и utf8proc | [Справка](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L959) | Построение BSON-документов и клиентский API MongoDB. |
 
 ## Операции по назначению
 
@@ -46,11 +46,11 @@
 | `params`, `req`, `cred`, `opts`, `token`, `access_token`, `token_resource`, `metadata_path` | Параметры запроса удостоверений, токен и его срок действия. Audience/resource выбирает сервис, для которого запрашивается токен. |
 | `callback`, `fn`, `opt_port`, `opt_extra_headers`, `userdata`, `user_data`, `opt_host`, `opt_imds_host` | Обработчик получения удостоверений, его пользовательские данные и параметры обращения к сервису токенов. |
 
-- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9623)
+- [`db\document\gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12153)
 
   Уничтожить и обнулить token сервисной учетной записи GCP.
 
-  **Форма вызова [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9623):**
+  **Форма вызова [`gcp_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12153):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
@@ -62,13 +62,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a6878b3a0c579308).
 
-- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4179)
+- [`db\document\gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2965)
 
   Попытайтесь получить новый token сервисной учетной записи GCP с сервера метаданных GCP.
 
   **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
 
-  **Форма вызова [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L4179):**
+  **Форма вызова [`gcp_access_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2965):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
@@ -80,14 +80,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9c0d881ae2ab1bd3).
 
-- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L4197)
+- [`db\document\gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2983)
 
   Попробуйте проанализировать token доступа GCP из ответа сервера метаданных JSON.
 
   **Результат:** true, если 'out' был успешно инициализирован token.
   ложь в противном случае
 
-  **Форма вызова [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L4197):**
+  **Форма вызова [`gcp_access_token_try_parse_from_json`](../../docs/core_catalog/bindings/db.lm2#L2983):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
@@ -99,11 +99,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_562d8007c6b25662).
 
-- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9613)
+- [`db\document\gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12143)
 
   Уничтожить запрос GCP, созданный с помощью gcp_request_init().
 
-  **Форма вызова [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9613):**
+  **Форма вызова [`gcp_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12143):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_request_destroy(input_req)
@@ -115,13 +115,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a163e8c5103240e3).
 
-- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L4141)
+- [`db\document\gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2945)
 
   Инициализируйте новый запрос GCP HTTP .
 
   **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
 
-  **Форма вызова [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L4141):**
+  **Форма вызова [`gcp_request_init`](../../docs/core_catalog/bindings/db.lm2#L2945):**
 
   ```lm2
   db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_342e06d4c6a0c10c).
 
-- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9653)
+- [`db\document\mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12183)
 
   Уничтожить и обнулить object token доступа
 
-  **Форма вызова [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L9653):**
+  **Форма вызова [`mcd_azure_access_token_destroy`](../../docs/core_catalog/bindings/db.lm2#L12183):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
@@ -149,13 +149,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c6a0b364b1580501).
 
-- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L3202)
+- [`db\document\mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L2198)
 
   Попытайтесь получить новый token доступа OAuth2 с сервера Azure IMDS HTTP .
 
   **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
 
-  **Форма вызова [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L3202):**
+  **Форма вызова [`mcd_azure_access_token_from_imds`](../../docs/core_catalog/bindings/db.lm2#L2198):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
@@ -167,14 +167,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d72878e02fdc0003).
 
-- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L4215)
+- [`db\document\mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L3019)
 
   Попробуйте проанализировать token доступа Azure из ответа метаданных IMDS JSON.
 
   **Результат:** true, если 'out' был успешно инициализирован token.
   ложь в противном случае
 
-  **Форма вызова [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L4215):**
+  **Форма вызова [`mcd_azure_access_token_try_init_from_json_str`](../../docs/core_catalog/bindings/db.lm2#L3019):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
@@ -186,11 +186,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cab7d8908fef94df).
 
-- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9663)
+- [`db\document\mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12193)
 
   Уничтожить запрос IMDS, созданный с помощью mcd_azure_imds_request_init().
 
-  **Форма вызова [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L9663):**
+  **Форма вызова [`mcd_azure_imds_request_destroy`](../../docs/core_catalog/bindings/db.lm2#L12193):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
@@ -202,14 +202,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_03b9da6c1ab47a33).
 
-- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L4237)
+- [`db\document\mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L3041)
 
   Инициализируйте новый запрос IMDS HTTP .
 
   **Результат:** true При успехе.
   ложь В противном случае.
 
-  **Форма вызова [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L4237):**
+  **Форма вызова [`mcd_azure_imds_request_init`](../../docs/core_catalog/bindings/db.lm2#L3041):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
@@ -221,9 +221,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b3899b83a4ceb8f5).
 
-- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018)
+- [`db\document\mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3729)
 
-  **Форма вызова [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L5018):**
+  **Форма вызова [`mongoc_auto_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L3729):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_auto_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
@@ -235,9 +235,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4ee225e7e687d999).
 
-- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060)
+- [`db\document\mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4963)
 
-  **Форма вызова [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L6060):**
+  **Форма вызова [`mongoc_client_encryption_opts_set_kms_credential_provider_callback`](../../docs/core_catalog/bindings/db.lm2#L4963):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_encryption_opts_set_kms_credential_provider_callback(input_opts input_fn input_userdata)
@@ -249,9 +249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_56f15609536fc29e).
 
-- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346)
+- [`db\document\mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5308)
 
-  **Форма вызова [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6346):**
+  **Форма вызова [`mongoc_client_pool_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5308):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_pool_set_oidc_callback(input_pool input_callback)
@@ -263,9 +263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0a755d94546b3eb8).
 
-- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630)
+- [`db\document\mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5849)
 
-  **Форма вызова [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L6630):**
+  **Форма вызова [`mongoc_client_set_oidc_callback`](../../docs/core_catalog/bindings/db.lm2#L5849):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_callback)
@@ -273,13 +273,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L281)
+  Источник: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L281) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ea67f03b8a6142a7).
 
-- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256)
+- [`db\document\mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L12811)
 
-  **Форма вызова [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L10256):**
+  **Форма вызова [`mongoc_oidc_callback_destroy`](../../docs/core_catalog/bindings/db.lm2#L12811):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_destroy(input_callback)
@@ -291,9 +291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a356454075850683).
 
-- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232)
+- [`db\document\mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L11425)
 
-  **Форма вызова [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L2232):**
+  **Форма вызова [`mongoc_oidc_callback_get_fn`](../../docs/core_catalog/bindings/db.lm2#L11425):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_get_fn(input_callback)
@@ -305,9 +305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_995c1d334d8efa76).
 
-- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241)
+- [`db\document\mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11434)
 
-  **Форма вызова [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2241):**
+  **Форма вызова [`mongoc_oidc_callback_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11434):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_get_user_data(input_callback)
@@ -319,9 +319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b33d529c9fcf0ece).
 
-- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932)
+- [`db\document\mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L9344)
 
-  **Форма вызова [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L2932):**
+  **Форма вызова [`mongoc_oidc_callback_new`](../../docs/core_catalog/bindings/db.lm2#L9344):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_new(input_fn)
@@ -333,9 +333,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_52ce8d64f2801344).
 
-- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020)
+- [`db\document\mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L2236)
 
-  **Форма вызова [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L4020):**
+  **Форма вызова [`mongoc_oidc_callback_new_with_user_data`](../../docs/core_catalog/bindings/db.lm2#L2236):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_new_with_user_data(input_fn input_user_data)
@@ -347,9 +347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_be0ea1d344df17e2).
 
-- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247)
+- [`db\document\mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L12802)
 
-  **Форма вызова [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L10247):**
+  **Форма вызова [`mongoc_oidc_callback_params_cancel_with_timeout`](../../docs/core_catalog/bindings/db.lm2#L12802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_cancel_with_timeout(input_params)
@@ -361,9 +361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d3b387a39ce2d63c).
 
-- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213)
+- [`db\document\mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L11397)
 
-  **Форма вызова [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L2213):**
+  **Форма вызова [`mongoc_oidc_callback_params_get_timeout`](../../docs/core_catalog/bindings/db.lm2#L11397):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_timeout(input_params)
@@ -375,9 +375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c7ed0bef887e47b1).
 
-- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222)
+- [`db\document\mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11415)
 
-  **Форма вызова [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L2222):**
+  **Форма вызова [`mongoc_oidc_callback_params_get_user_data`](../../docs/core_catalog/bindings/db.lm2#L11415):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_user_data(input_params)
@@ -389,9 +389,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ce44baf9e59a48f9).
 
-- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204)
+- [`db\document\mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L11388)
 
-  **Форма вызова [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L2204):**
+  **Форма вызова [`mongoc_oidc_callback_params_get_username`](../../docs/core_catalog/bindings/db.lm2#L11388):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_username(input_params)
@@ -403,9 +403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9676240889dd5962).
 
-- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195)
+- [`db\document\mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L11406)
 
-  **Форма вызова [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L2195):**
+  **Форма вызова [`mongoc_oidc_callback_params_get_version`](../../docs/core_catalog/bindings/db.lm2#L11406):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_params_get_version(input_params)
@@ -417,9 +417,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7f4e2ae11c2700bf).
 
-- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359)
+- [`db\document\mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L7654)
 
-  **Форма вызова [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L8359):**
+  **Форма вызова [`mongoc_oidc_callback_set_user_data`](../../docs/core_catalog/bindings/db.lm2#L7654):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_callback_set_user_data(input_callback input_user_data)
@@ -431,9 +431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_161ad105451cfbb1).
 
-- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265)
+- [`db\document\mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L12820)
 
-  **Форма вызова [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L10265):**
+  **Форма вызова [`mongoc_oidc_credential_destroy`](../../docs/core_catalog/bindings/db.lm2#L12820):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_destroy(input_cred)
@@ -445,9 +445,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_818ec5aba9ad874a).
 
-- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251)
+- [`db\document\mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L11444)
 
-  **Форма вызова [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L2251):**
+  **Форма вызова [`mongoc_oidc_credential_get_access_token`](../../docs/core_catalog/bindings/db.lm2#L11444):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_get_access_token(input_cred)
@@ -459,9 +459,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c24e56a89676c9b1).
 
-- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260)
+- [`db\document\mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L11453)
 
-  **Форма вызова [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2260):**
+  **Форма вызова [`mongoc_oidc_credential_get_expires_in`](../../docs/core_catalog/bindings/db.lm2#L11453):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_get_expires_in(input_cred)
@@ -473,9 +473,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d9c646b9999cdc18).
 
-- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937)
+- [`db\document\mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1226)
 
-  **Форма вызова [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L937):**
+  **Форма вызова [`mongoc_oidc_credential_new`](../../docs/core_catalog/bindings/db.lm2#L1226):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_new(input_access_token)
@@ -487,9 +487,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a6234ebf70003043).
 
-- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249)
+- [`db\document\mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2057)
 
-  **Форма вызова [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L3249):**
+  **Форма вызова [`mongoc_oidc_credential_new_with_expires_in`](../../docs/core_catalog/bindings/db.lm2#L2057):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_oidc_credential_new_with_expires_in(input_access_token input_expires_in)
@@ -501,9 +501,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6a79dcee09dbea18).
 
-- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646)
+- [`db\document\mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L11919)
 
-  **Форма вызова [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L2646):**
+  **Форма вызова [`mongoc_uri_get_credentials`](../../docs/core_catalog/bindings/db.lm2#L11919):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_credentials(input_uri)
@@ -511,7 +511,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L189)
+  Источник: [mongoc-uri.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L189) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b3133f8480074e3e).
 
@@ -532,13 +532,13 @@
 
   **Форма вызова `mongoc_client_find_databases`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
-  Источник: [mongoc-client.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L205)
+  Источник: [mongoc-client.h:205](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L205) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e31ef7b9bb0807ff).
 
-- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768)
+- [`db\document\mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5802)
 
-  **Форма вызова [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6768):**
+  **Форма вызова [`mongoc_client_find_databases_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client input_opts)
@@ -546,11 +546,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L209)
+  Источник: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L209) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9d2f72bfe741a166).
 
-- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L6808)
+- [`db\document\mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L5523)
 
   --------------------------------------------------------------------------
 
@@ -581,7 +581,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L6808):**
+  **Форма вызова [`mongoc_client_get_database`](../../docs/core_catalog/bindings/db.lm2#L5523):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
@@ -597,13 +597,13 @@
 
   **Форма вызова `mongoc_client_get_database_names`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
-  Источник: [mongoc-client.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L197)
+  Источник: [mongoc-client.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L197) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cc35e4c18bdadda5).
 
-- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782)
+- [`db\document\mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5819)
 
-  **Форма вызова [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6782):**
+  **Форма вызова [`mongoc_client_get_database_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5819):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_client input_opts input_error)
@@ -611,11 +611,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L201)
+  Источник: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L201) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_191e2615c036862c).
 
-- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L9976)
+- [`db\document\mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L12520)
 
   --------------------------------------------------------------------------
 
@@ -626,7 +626,7 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L9976):**
+  **Форма вызова [`mongoc_client_get_default_database`](../../docs/core_catalog/bindings/db.lm2#L12520):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
@@ -638,14 +638,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5de5a4a5d003c75f).
 
-- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L7754)
+- [`db\document\mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6838)
 
   mongoc_database_add_user:
 
   **Результат:** Нет.
   Побочные эффекты: Нет.
 
-  **Форма вызова [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L7754):**
+  **Форма вызова [`mongoc_database_add_user`](../../docs/core_catalog/bindings/db.lm2#L6838):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_add_user(input_database input_username input_password input_roles input_custom_data input_error)
@@ -657,9 +657,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b890b27a047bc83e).
 
-- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731)
+- [`db\document\mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7105)
 
-  **Форма вызова [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7731):**
+  **Форма вызова [`mongoc_database_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7105):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_simple(input_database input_command input_read_prefs input_reply input_error)
@@ -667,11 +667,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L97)
+  Источник: [mongoc-database.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L97) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_af6c2b9fdefc5832).
 
-- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7803)
+- [`db\document\mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7031)
 
   **Фрагмент исходного примера:**
 
@@ -693,7 +693,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7803):**
+  **Форма вызова [`mongoc_database_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7031):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -705,7 +705,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2e8917531b6840d1).
 
-- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L10062)
+- [`db\document\mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L12615)
 
   --------------------------------------------------------------------------
 
@@ -716,7 +716,7 @@
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L10062):**
+  **Форма вызова [`mongoc_database_copy`](../../docs/core_catalog/bindings/db.lm2#L12615):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_copy(input_database)
@@ -728,7 +728,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_193af88b3674d7e0).
 
-- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L10082)
+- [`db\document\mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L12637)
 
   --------------------------------------------------------------------------
 
@@ -757,7 +757,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L10082):**
+  **Форма вызова [`mongoc_database_destroy`](../../docs/core_catalog/bindings/db.lm2#L12637):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_destroy(input_database)
@@ -769,7 +769,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2a3491a3c9cfa3ee).
 
-- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L7888)
+- [`db\document\mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6907)
 
   --------------------------------------------------------------------------
 
@@ -777,7 +777,7 @@
 
   Побочные эффекты:
 
-  **Форма вызова [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L7888):**
+  **Форма вызова [`mongoc_database_drop`](../../docs/core_catalog/bindings/db.lm2#L6907):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_drop(input_database input_error)
@@ -789,9 +789,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f0dd057c68bc239f).
 
-- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837)
+- [`db\document\mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6946)
 
-  **Форма вызова [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7837):**
+  **Форма вызова [`mongoc_database_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6946):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_drop_with_opts(input_database input_opts input_error)
@@ -799,13 +799,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L107)
+  Источник: [mongoc-database.h:107](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L107) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b0b0d4851d08390e).
 
-- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071)
+- [`db\document\mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L12625)
 
-  **Форма вызова [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L10071):**
+  **Форма вызова [`mongoc_database_get_name`](../../docs/core_catalog/bindings/db.lm2#L12625):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_get_name(input_database)
@@ -813,13 +813,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L40)
+  Источник: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L40) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_06d5ded3817bb2a9).
 
-- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813)
+- [`db\document\mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7047)
 
-  **Форма вызова [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7813):**
+  **Форма вызова [`mongoc_database_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7047):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_read_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -827,13 +827,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L69)
+  Источник: [mongoc-database.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L69) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8cb4afc48659b70d).
 
-- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823)
+- [`db\document\mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7062)
 
-  **Форма вызова [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7823):**
+  **Форма вызова [`mongoc_database_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7062):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_read_write_command_with_opts(input_database input_command input_read_prefs input_opts input_reply input_error)
@@ -841,13 +841,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81) · [mongoc-database.c:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database.c#L257)
+  Источник: [mongoc-database.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L81) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d7c7368204cd5863).
 
-- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894)
+- [`db\document\mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6915)
 
-  **Форма вызова [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L7894):**
+  **Форма вызова [`mongoc_database_remove_all_users`](../../docs/core_catalog/bindings/db.lm2#L6915):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_remove_all_users(input_database input_error)
@@ -855,13 +855,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L46)
+  Источник: [mongoc-database.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L46) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_261b6948e8df8afe).
 
-- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650)
+- [`db\document\mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6872)
 
-  **Форма вызова [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L7650):**
+  **Форма вызова [`mongoc_database_remove_user`](../../docs/core_catalog/bindings/db.lm2#L6872):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_username input_error)
@@ -869,13 +869,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L43)
+  Источник: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L43) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b3850f2da0a99c92).
 
-- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606)
+- [`db\document\mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L2586)
 
-  **Форма вызова [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L3606):**
+  **Форма вызова [`mongoc_database_watch`](../../docs/core_catalog/bindings/db.lm2#L2586):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_watch(input_db input_pipeline input_opts)
@@ -883,13 +883,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L148)
+  Источник: [mongoc-database.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L148) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_33c9d0179f79e9c7).
 
-- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684)
+- [`db\document\mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6985)
 
-  **Форма вызова [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7684):**
+  **Форма вызова [`mongoc_database_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6985):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_write_command_with_opts(input_database input_command input_opts input_reply input_error)
@@ -897,13 +897,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-database.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L77)
+  Источник: [mongoc-database.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L77) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2f5afc8e46e6e86a).
 
-- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675)
+- [`db\document\mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L11851)
 
-  **Форма вызова [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L2675):**
+  **Форма вызова [`mongoc_uri_get_database`](../../docs/core_catalog/bindings/db.lm2#L11851):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_database(input_uri)
@@ -911,13 +911,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L120)
+  Источник: [mongoc-uri.h:120](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L120) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9ba9ca2ede083cba).
 
-- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005)
+- [`db\document\mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L8253)
 
-  **Форма вызова [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L9005):**
+  **Форма вызова [`mongoc_uri_set_database`](../../docs/core_catalog/bindings/db.lm2#L8253):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_database(input_uri input_database)
@@ -925,7 +925,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-uri.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L123)
+  Источник: [mongoc-uri.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L123) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b8292586ea5fbb18).
 
@@ -942,7 +942,7 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `bcon_append`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L197)
+  Источник: [bson-bcon.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L197) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7ecf1043a04a5c44).
 
@@ -950,13 +950,13 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `bcon_append_ctx`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L199)
+  Источник: [bson-bcon.h:199](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L199) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e9b28f4e23744b63).
 
-- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554)
+- [`db\document\bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10053)
 
-  **Форма вызова [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9554):**
+  **Форма вызова [`bcon_append_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10053):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
@@ -968,11 +968,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3166ceee6269c4db).
 
-- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4101)
+- [`db\document\bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2253)
 
   Append_ctx_va использует va_list до тех пор, пока не будет найден NULL, добавляя его в bson по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
 
-  **Форма вызова [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4101):**
+  **Форма вызова [`bcon_append_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2253):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
@@ -984,9 +984,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1275133e15cd605f).
 
-- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777)
+- [`db\document\bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L9733)
 
-  **Форма вызова [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L777):**
+  **Форма вызова [`bcon_ensure_bool`](../../docs/core_catalog/bindings/db.lm2#L9733):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bool(input__t)
@@ -998,9 +998,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9335836ba5ef2fc1).
 
-- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573)
+- [`db\document\bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L13111)
 
-  **Форма вызова [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L9573):**
+  **Форма вызова [`bcon_ensure_bool_ptr`](../../docs/core_catalog/bindings/db.lm2#L13111):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bool_ptr(input__t)
@@ -1012,9 +1012,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8b32f2574fce5fa3).
 
-- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583)
+- [`db\document\bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10073)
 
-  **Форма вызова [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L9583):**
+  **Форма вызова [`bcon_ensure_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10073):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_iter_ptr(input__t)
@@ -1022,13 +1022,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-bcon.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L70)
+  Источник: [bson-bcon.h:70](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L70) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_83f1d34f4106adaf).
 
-- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603)
+- [`db\document\bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10094)
 
-  **Форма вызова [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L9603):**
+  **Форма вызова [`bcon_ensure_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10094):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_ptr(input__t)
@@ -1036,13 +1036,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L53)
+  Источник: [bson-bcon.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L53) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f6c214e969092815).
 
-- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808)
+- [`db\document\bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1147)
 
-  **Форма вызова [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L808):**
+  **Форма вызова [`bcon_ensure_bson_type`](../../docs/core_catalog/bindings/db.lm2#L1147):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_bson_type(input__t)
@@ -1054,9 +1054,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9a1a45f368aa7c40).
 
-- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858)
+- [`db\document\bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10115)
 
-  **Форма вызова [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L858):**
+  **Форма вызова [`bcon_ensure_const_bson_iter_ptr`](../../docs/core_catalog/bindings/db.lm2#L10115):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_bson_iter_ptr(input__t)
@@ -1064,13 +1064,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-bcon.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L71)
+  Источник: [bson-bcon.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L71) · [bson-types.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson-types.h#L322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8ba80de4dd270c40).
 
-- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888)
+- [`db\document\bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10136)
 
-  **Форма вызова [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L888):**
+  **Форма вызова [`bcon_ensure_const_bson_ptr`](../../docs/core_catalog/bindings/db.lm2#L10136):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_bson_ptr(input__t)
@@ -1078,13 +1078,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [bson-bcon.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L52)
+  Источник: [bson-bcon.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L52) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e3b4d78aedb6967e).
 
-- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928)
+- [`db\document\bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1217)
 
-  **Форма вызова [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L928):**
+  **Форма вызова [`bcon_ensure_const_char_ptr`](../../docs/core_catalog/bindings/db.lm2#L1217):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr(input__t)
@@ -1096,9 +1096,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c199d417c8c57112).
 
-- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918)
+- [`db\document\bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1298)
 
-  **Форма вызова [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L918):**
+  **Форма вызова [`bcon_ensure_const_char_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1298):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_char_ptr_ptr(input__t)
@@ -1110,9 +1110,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_979a1259bb22e72f).
 
-- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848)
+- [`db\document\bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L10104)
 
-  **Форма вызова [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L848):**
+  **Форма вызова [`bcon_ensure_const_decimal128_ptr`](../../docs/core_catalog/bindings/db.lm2#L10104):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_decimal128_ptr(input__t)
@@ -1124,9 +1124,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bf21ba39aef3fc55).
 
-- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868)
+- [`db\document\bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L10125)
 
-  **Форма вызова [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L868):**
+  **Форма вызова [`bcon_ensure_const_oid_ptr`](../../docs/core_catalog/bindings/db.lm2#L10125):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr(input__t)
@@ -1138,9 +1138,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_132ed5c6477efd15).
 
-- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878)
+- [`db\document\bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L13121)
 
-  **Форма вызова [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L878):**
+  **Форма вызова [`bcon_ensure_const_oid_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L13121):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_oid_ptr_ptr(input__t)
@@ -1152,9 +1152,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1ff30035e255e1e4).
 
-- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866)
+- [`db\document\bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1888)
 
-  **Форма вызова [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L2866):**
+  **Форма вызова [`bcon_ensure_const_uint8_ptr`](../../docs/core_catalog/bindings/db.lm2#L1888):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr(input__t)
@@ -1166,9 +1166,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a0afdbe2da5ba995).
 
-- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876)
+- [`db\document\bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1898)
 
-  **Форма вызова [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L2876):**
+  **Форма вызова [`bcon_ensure_const_uint8_ptr_ptr`](../../docs/core_catalog/bindings/db.lm2#L1898):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_const_uint8_ptr_ptr(input__t)
@@ -1180,9 +1180,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1be354de664ff468).
 
-- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128)
+- [`db\document\bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1918)
 
-  **Форма вызова [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L3128):**
+  **Форма вызова [`bcon_ensure_double`](../../docs/core_catalog/bindings/db.lm2#L1918):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_double(input__t)
@@ -1194,9 +1194,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5111e71aaf0ced66).
 
-- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564)
+- [`db\document\bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L12133)
 
-  **Форма вызова [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L10564):**
+  **Форма вызова [`bcon_ensure_double_ptr`](../../docs/core_catalog/bindings/db.lm2#L12133):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_double_ptr(input__t)
@@ -1208,9 +1208,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_10873d84532d3fbf).
 
-- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818)
+- [`db\document\bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1985)
 
-  **Форма вызова [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L818):**
+  **Форма вызова [`bcon_ensure_int32`](../../docs/core_catalog/bindings/db.lm2#L1985):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int32(input__t)
@@ -1222,9 +1222,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c482c138c50f52e5).
 
-- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633)
+- [`db\document\bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L12163)
 
-  **Форма вызова [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L9633):**
+  **Форма вызова [`bcon_ensure_int32_ptr`](../../docs/core_catalog/bindings/db.lm2#L12163):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int32_ptr(input__t)
@@ -1236,9 +1236,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9ebfa1d3d191dfed).
 
-- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828)
+- [`db\document\bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1995)
 
-  **Форма вызова [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L828):**
+  **Форма вызова [`bcon_ensure_int64`](../../docs/core_catalog/bindings/db.lm2#L1995):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int64(input__t)
@@ -1250,9 +1250,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c3e4f37a6b15d5b3).
 
-- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643)
+- [`db\document\bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L12173)
 
-  **Форма вызова [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L9643):**
+  **Форма вызова [`bcon_ensure_int64_ptr`](../../docs/core_catalog/bindings/db.lm2#L12173):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_int64_ptr(input__t)
@@ -1264,9 +1264,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1b36825a4a6e8099).
 
-- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798)
+- [`db\document\bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1117)
 
-  **Форма вызова [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L798):**
+  **Форма вызова [`bcon_ensure_subtype`](../../docs/core_catalog/bindings/db.lm2#L1117):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_subtype(input__t)
@@ -1278,9 +1278,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b0a4fb6aeee82da1).
 
-- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593)
+- [`db\document\bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L10083)
 
-  **Форма вызова [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L9593):**
+  **Форма вызова [`bcon_ensure_subtype_ptr`](../../docs/core_catalog/bindings/db.lm2#L10083):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_subtype_ptr(input__t)
@@ -1292,9 +1292,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_16849c8d49f5a064).
 
-- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991)
+- [`db\document\bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L13221)
 
-  **Форма вызова [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L2991):**
+  **Форма вызова [`bcon_ensure_uint32`](../../docs/core_catalog/bindings/db.lm2#L13221):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_uint32(input__t)
@@ -1306,9 +1306,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_638398ceee5e1d52).
 
-- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554)
+- [`db\document\bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L13131)
 
-  **Форма вызова [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L10554):**
+  **Форма вызова [`bcon_ensure_uint32_ptr`](../../docs/core_catalog/bindings/db.lm2#L13131):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_ensure_uint32_ptr(input__t)
@@ -1324,7 +1324,7 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `bcon_extract`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L215)
+  Источник: [bson-bcon.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L215) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6f3c47706d0bf320).
 
@@ -1332,13 +1332,13 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `bcon_extract_ctx`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L209)
+  Источник: [bson-bcon.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L209) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ac7180dff8ede5ab).
 
-- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563)
+- [`db\document\bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10062)
 
-  **Форма вызова [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L9563):**
+  **Форма вызова [`bcon_extract_ctx_init`](../../docs/core_catalog/bindings/db.lm2#L10062):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
@@ -1350,11 +1350,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3caad6a9bd8aaaa5).
 
-- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4118)
+- [`db\document\bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2271)
 
   extract_ctx_va использует va_list до тех пор, пока не будет найден NULL, извлекая значения по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
 
-  **Форма вызова [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L4118):**
+  **Форма вызова [`bcon_extract_ctx_va`](../../docs/core_catalog/bindings/db.lm2#L2271):**
 
   ```lm2
   db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
@@ -1370,7 +1370,7 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `bcon_extract_va`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
-  Источник: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L218)
+  Источник: [bson-bcon.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L218) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_44605e1b2053e5b7).
 
@@ -1382,9 +1382,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5705ab69213b10d3).
 
-- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370)
+- [`db\document\mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L7665)
 
-  **Форма вызова [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L8370):**
+  **Форма вызова [`mongoc_optional_set_value`](../../docs/core_catalog/bindings/db.lm2#L7665):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_set_value(input_opt input_val)
@@ -1396,9 +1396,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6c250905ece8cdd4).
 
-- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275)
+- [`db\document\mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L11468)
 
-  **Форма вызова [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L2275):**
+  **Форма вызова [`mongoc_optional_value`](../../docs/core_catalog/bindings/db.lm2#L11468):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_value(input_opt)
@@ -1422,11 +1422,11 @@ BCON строит BSON из последовательности описани�
 | `cursor_id`, `server_id`, `cursor_ids`, `number_of_cursor_ids`, `batch_size`, `limit`, `max_await_time_ms` | Идентификаторы курсора/сервера и пределы чтения: размер порции, общий limit и время ожидания в миллисекундах. Массив cursor_ids сопровождается числом элементов. |
 | `arg1`, `arg2`, `bson`, `reply`, `opts` | В mongoc_change_stream_next arg1 — change stream, arg2 — место для ссылки на следующий BSON-документ. В mongoc_cursor_next эти же роли называются cursor и bson; документ остаётся во владении читающего объекта. |
 
-- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1128)
+- [`db\document\mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10394)
 
   Получите field OP_GET_MORE cursorID .
 
-  **Форма вызова [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1128):**
+  **Форма вызова [`mcd_rpc_op_get_more_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10394):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
@@ -1438,11 +1438,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9cbd518207d35b47).
 
-- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4452)
+- [`db\document\mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3423)
 
   Установите field OP_GET_MORE cursorID .
 
-  **Форма вызова [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4452):**
+  **Форма вызова [`mcd_rpc_op_get_more_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3423):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
@@ -1454,11 +1454,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a321ea5b5b5d640c).
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1178)
+- [`db\document\mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10216)
 
   Получите field OP_KILL_CURSORS cursorIDs .
 
-  **Форма вызова [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1178):**
+  **Форма вызова [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10216):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
@@ -1470,11 +1470,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a375380e90aa0669).
 
-- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1076)
+- [`db\document\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10342)
 
   Получите field OP_KILL_CURSORS numberOfCursorIDs .
 
-  **Форма вызова [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L1076):**
+  **Форма вызова [`mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L10342):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_number_of_cursor_ids(input_rpc)
@@ -1486,11 +1486,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bdcaaefc777d41ad).
 
-- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L4491)
+- [`db\document\mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L3115)
 
   Установите field OP_KILL_CURSORS cursorIDs .
 
-  **Форма вызова [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L4491):**
+  **Форма вызова [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../../docs/core_catalog/bindings/db.lm2#L3115):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
@@ -1502,11 +1502,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e42d83d5e2d2a29f).
 
-- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1134)
+- [`db\document\mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10400)
 
   Получите field OP_REPLY cursorID .
 
-  **Форма вызова [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L1134):**
+  **Форма вызова [`mcd_rpc_op_reply_get_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L10400):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
@@ -1518,11 +1518,11 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_73c2f14ed675c859).
 
-- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4459)
+- [`db\document\mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3430)
 
   Установите field OP_REPLY cursorID .
 
-  **Форма вызова [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L4459):**
+  **Форма вызова [`mcd_rpc_op_reply_set_cursor_id`](../../docs/core_catalog/bindings/db.lm2#L3430):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
@@ -1534,9 +1534,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_933a3a354ba745df).
 
-- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823)
+- [`db\document\mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L12354)
 
-  **Форма вызова [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L9823):**
+  **Форма вызова [`mongoc_change_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L12354):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_destroy(input_arg1)
@@ -1548,9 +1548,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1a6da18ef846a197).
 
-- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815)
+- [`db\document\mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L12346)
 
-  **Форма вызова [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L9815):**
+  **Форма вызова [`mongoc_change_stream_get_resume_token`](../../docs/core_catalog/bindings/db.lm2#L12346):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_get_resume_token(input_arg1)
@@ -1562,9 +1562,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2cf8f4211888c65e).
 
-- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707)
+- [`db\document\mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L4638)
 
-  **Форма вызова [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L5707):**
+  **Форма вызова [`mongoc_change_stream_next`](../../docs/core_catalog/bindings/db.lm2#L4638):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
@@ -1572,13 +1572,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37)
+  Источник: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-change-stream.h#L37) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_500b74764a9d0fec).
 
-- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123)
+- [`db\document\mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L11291)
 
-  **Форма вызова [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L2123):**
+  **Форма вызова [`mongoc_cursor_clone`](../../docs/core_catalog/bindings/db.lm2#L11291):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_clone(input_cursor)
@@ -1586,13 +1586,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L38)
+  Источник: [mongoc-cursor.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L38) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ae917c5e04f92232).
 
-- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095)
+- [`db\document\mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L11281)
 
-  **Форма вызова [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L2095):**
+  **Форма вызова [`mongoc_cursor_current`](../../docs/core_catalog/bindings/db.lm2#L11281):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_current(input_cursor)
@@ -1600,11 +1600,11 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L59)
+  Источник: [mongoc-cursor.h:59](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L59) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1aff4b24371f71c2).
 
-- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L10049)
+- [`db\document\mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L12601)
 
   **Фрагмент исходного примера:**
 
@@ -1626,7 +1626,7 @@ BCON строит BSON из последовательности описани�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L10049):**
+  **Форма вызова [`mongoc_cursor_destroy`](../../docs/core_catalog/bindings/db.lm2#L12601):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_destroy(input_cursor)
@@ -1638,9 +1638,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7dc1af70a8fa6e64).
 
-- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104)
+- [`db\document\mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L11301)
 
-  **Форма вызова [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L2104):**
+  **Форма вызова [`mongoc_cursor_get_batch_size`](../../docs/core_catalog/bindings/db.lm2#L11301):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_batch_size(input_cursor)
@@ -1648,7 +1648,7 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L65)
+  Источник: [mongoc-cursor.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L65) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a505cb0398891797).
 
@@ -1656,13 +1656,13 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `mongoc_cursor_get_hint`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
-  Источник: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L82)
+  Источник: [mongoc-cursor.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L82) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c61fab15c8dff43d).
 
-- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605)
+- [`db\document\mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6753)
 
-  **Форма вызова [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L7605):**
+  **Форма вызова [`mongoc_cursor_get_host`](../../docs/core_catalog/bindings/db.lm2#L6753):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_host(input_cursor input_host)
@@ -1670,13 +1670,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L56)
+  Источник: [mongoc-cursor.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L56) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7c1bfcb4f2cfeeb1).
 
-- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081)
+- [`db\document\mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L11265)
 
-  **Форма вызова [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L2081):**
+  **Форма вызова [`mongoc_cursor_get_id`](../../docs/core_catalog/bindings/db.lm2#L11265):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_id(input_cursor)
@@ -1684,13 +1684,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:88](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L88)
+  Источник: [mongoc-cursor.h:88](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L88) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_981992d8ec1cb0f0).
 
-- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086)
+- [`db\document\mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L11271)
 
-  **Форма вызова [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L2086):**
+  **Форма вызова [`mongoc_cursor_get_limit`](../../docs/core_catalog/bindings/db.lm2#L11271):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_limit(input_cursor)
@@ -1698,13 +1698,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L71)
+  Источник: [mongoc-cursor.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L71) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_ca5df3b7161f09be).
 
-- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109)
+- [`db\document\mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11307)
 
-  **Форма вызова [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L2109):**
+  **Форма вызова [`mongoc_cursor_get_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L11307):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_max_await_time_ms(input_cursor)
@@ -1712,13 +1712,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L94)
+  Источник: [mongoc-cursor.h:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L94) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_0be2c81fc54d5c28).
 
-- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114)
+- [`db\document\mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L11313)
 
-  **Форма вызова [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L2114):**
+  **Форма вызова [`mongoc_cursor_get_server_id`](../../docs/core_catalog/bindings/db.lm2#L11313):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_get_server_id(input_cursor)
@@ -1726,13 +1726,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L85)
+  Источник: [mongoc-cursor.h:85](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L85) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_adda518f6eff2a32).
 
-- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041)
+- [`db\document\mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L12592)
 
-  **Форма вызова [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L10041):**
+  **Форма вызова [`mongoc_cursor_more`](../../docs/core_catalog/bindings/db.lm2#L12592):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_more(input_cursor)
@@ -1740,13 +1740,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L44)
+  Источник: [mongoc-cursor.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L44) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_49392133d438422f).
 
-- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969)
+- [`db\document\mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8557)
 
-  **Форма вызова [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L3969):**
+  **Форма вызова [`mongoc_cursor_new_from_command_reply_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8557):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_new_from_command_reply_with_opts(input_client input_reply input_opts)
@@ -1754,11 +1754,11 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L97)
+  Источник: [mongoc-cursor.h:97](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L97) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9cdad3175dde782e).
 
-- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L7536)
+- [`db\document\mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6767)
 
   **Фрагмент исходного примера:**
 
@@ -1780,7 +1780,7 @@ BCON строит BSON из последовательности описани�
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L7536):**
+  **Форма вызова [`mongoc_cursor_next`](../../docs/core_catalog/bindings/db.lm2#L6767):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_next(input_cursor input_bson)
@@ -1792,9 +1792,9 @@ BCON строит BSON из последовательности описани�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a57a185d111ebbbc).
 
-- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547)
+- [`db\document\mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6779)
 
-  **Форма вызова [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L7547):**
+  **Форма вызова [`mongoc_cursor_set_batch_size`](../../docs/core_catalog/bindings/db.lm2#L6779):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_batch_size(input_cursor input_batch_size)
@@ -1802,7 +1802,7 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L62)
+  Источник: [mongoc-cursor.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L62) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fdaebfc2ff2c9d99).
 
@@ -1810,13 +1810,13 @@ BCON строит BSON из последовательности описани�
 
   **Форма вызова `mongoc_cursor_set_hint`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
-  Источник: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L75)
+  Источник: [mongoc-cursor.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L75) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2b3a0ea05905e46c).
 
-- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524)
+- [`db\document\mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6710)
 
-  **Форма вызова [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L7524):**
+  **Форма вызова [`mongoc_cursor_set_limit`](../../docs/core_catalog/bindings/db.lm2#L6710):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_limit(input_cursor input_limit)
@@ -1824,13 +1824,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L68)
+  Источник: [mongoc-cursor.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L68) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_469220f7448f310e).
 
-- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557)
+- [`db\document\mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6790)
 
-  **Форма вызова [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L7557):**
+  **Форма вызова [`mongoc_cursor_set_max_await_time_ms`](../../docs/core_catalog/bindings/db.lm2#L6790):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_max_await_time_ms(input_cursor input_max_await_time_ms)
@@ -1838,13 +1838,13 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L91)
+  Источник: [mongoc-cursor.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L91) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_34b79c3fdea1850e).
 
-- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568)
+- [`db\document\mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6802)
 
-  **Форма вызова [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L7568):**
+  **Форма вызова [`mongoc_cursor_set_server_id`](../../docs/core_catalog/bindings/db.lm2#L6802):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server_id)
@@ -1852,7 +1852,7 @@ BCON строит BSON из последовательности описани�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L78)
+  Источник: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-cursor.h#L78) · [mongoc-cursor-private.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-cursor-private.h#L116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4d68f693a436a0f1).
 
@@ -1868,7 +1868,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 | `opts`, `file_id`, `filename`, `filter`, `opt`, `source`, `iov`, `iovcnt` | Идентификатор и имя файла, фильтр GridFS либо источник/назначение передачи. iov содержит массив буферов, iovcnt задаёт его длину. |
 | `timeout_msec`, `min_bytes`, `delta`, `whence` | Предел ожидания в миллисекундах и минимальный объём чтения. delta вместе с whence задаёт перемещение позиции файла. |
 
-- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L6707)
+- [`db\document\mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L5579)
 
   --------------------------------------------------------------------------
 
@@ -1879,7 +1879,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   --------------------------------------------------------------------------
 
-  **Форма вызова [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L6707):**
+  **Форма вызова [`mongoc_client_get_gridfs`](../../docs/core_catalog/bindings/db.lm2#L5579):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
@@ -1891,9 +1891,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7222ee84bb09a0bb).
 
-- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421)
+- [`db\document\mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L12995)
 
-  **Форма вызова [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L10421):**
+  **Форма вызова [`mongoc_gridfs_bucket_abort_upload`](../../docs/core_catalog/bindings/db.lm2#L12995):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_abort_upload(input_stream)
@@ -1905,9 +1905,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f9240bcd11752087).
 
-- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041)
+- [`db\document\mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L7355)
 
-  **Форма вызова [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L8041):**
+  **Форма вызова [`mongoc_gridfs_bucket_delete_by_id`](../../docs/core_catalog/bindings/db.lm2#L7355):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_delete_by_id(input_bucket input_file_id input_error)
@@ -1915,13 +1915,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L80)
+  Источник: [mongoc-gridfs-bucket.h:80](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L80) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_074f7f2fa914db63).
 
-- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102)
+- [`db\document\mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12657)
 
-  **Форма вызова [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L10102):**
+  **Форма вызова [`mongoc_gridfs_bucket_destroy`](../../docs/core_catalog/bindings/db.lm2#L12657):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_destroy(input_bucket)
@@ -1933,9 +1933,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b1af96c26e84e076).
 
-- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108)
+- [`db\document\mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L7388)
 
-  **Форма вызова [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L8108):**
+  **Форма вызова [`mongoc_gridfs_bucket_download_to_stream`](../../docs/core_catalog/bindings/db.lm2#L7388):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_download_to_stream(input_bucket input_file_id input_destination input_error)
@@ -1943,13 +1943,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L74)
+  Источник: [mongoc-gridfs-bucket.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L74) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4543e49d1f3b8355).
 
-- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027)
+- [`db\document\mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L7295)
 
-  **Форма вызова [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L8027):**
+  **Форма вызова [`mongoc_gridfs_bucket_find`](../../docs/core_catalog/bindings/db.lm2#L7295):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_find(input_bucket input_filter input_opts)
@@ -1957,13 +1957,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L83)
+  Источник: [mongoc-gridfs-bucket.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L83) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_721940f1fe5c15ad).
 
-- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666)
+- [`db\document\mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7082)
 
-  **Форма вызова [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7666):**
+  **Форма вызова [`mongoc_gridfs_bucket_new`](../../docs/core_catalog/bindings/db.lm2#L7082):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_new(input_db input_opts input_read_prefs input_error)
@@ -1971,13 +1971,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L33)
+  Источник: [mongoc-gridfs-bucket.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L33) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7271c869d508151d).
 
-- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054)
+- [`db\document\mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L7370)
 
-  **Форма вызова [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L8054):**
+  **Форма вызова [`mongoc_gridfs_bucket_open_download_stream`](../../docs/core_catalog/bindings/db.lm2#L7370):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_download_stream(input_bucket input_file_id input_error)
@@ -1985,13 +1985,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L69)
+  Источник: [mongoc-gridfs-bucket.h:69](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L69) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cfa2f9d0eca53938).
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092)
+- [`db\document\mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L7256)
 
-  **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L8092):**
+  **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream`](../../docs/core_catalog/bindings/db.lm2#L7256):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream(input_bucket input_filename input_opts input_file_id input_error)
@@ -1999,13 +1999,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L39)
+  Источник: [mongoc-gridfs-bucket.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L39) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4469e4cb939ea5cc).
 
-- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993)
+- [`db\document\mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7316)
 
-  **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7993):**
+  **Форма вызова [`mongoc_gridfs_bucket_open_upload_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7316):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_open_upload_stream_with_id(input_bucket input_file_id input_filename input_opts input_error)
@@ -2013,13 +2013,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L46)
+  Источник: [mongoc-gridfs-bucket.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L46) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d367139cff878870).
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074)
+- [`db\document\mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7279)
 
-  **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8074):**
+  **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7279):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream(input_bucket input_filename input_source input_opts input_file_id input_error)
@@ -2027,13 +2027,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L53)
+  Источник: [mongoc-gridfs-bucket.h:53](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L53) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8cd1d44264c05f13).
 
-- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013)
+- [`db\document\mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7339)
 
-  **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L8013):**
+  **Форма вызова [`mongoc_gridfs_bucket_upload_from_stream_with_id`](../../docs/core_catalog/bindings/db.lm2#L7339):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input_bucket input_file_id input_filename input_source input_opts input_error)
@@ -2041,15 +2041,15 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L61)
+  Источник: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-bucket.h#L61) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b321167ad91f818c).
 
-- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L8333)
+- [`db\document\mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L7628)
 
   создать пустой файл Gridfs
 
-  **Форма вызова [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L8333):**
+  **Форма вызова [`mongoc_gridfs_create_file`](../../docs/core_catalog/bindings/db.lm2#L7628):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
@@ -2061,11 +2061,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_91a8c83dfb280e14).
 
-- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8348)
+- [`db\document\mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7643)
 
   создать файл Gridfs из stream
 
-  **Форма вызова [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L8348):**
+  **Форма вызова [`mongoc_gridfs_create_file_from_stream`](../../docs/core_catalog/bindings/db.lm2#L7643):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
@@ -2077,9 +2077,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_320b9d92fb824ce3).
 
-- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228)
+- [`db\document\mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L12783)
 
-  **Форма вызова [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L10228):**
+  **Форма вызова [`mongoc_gridfs_destroy`](../../docs/core_catalog/bindings/db.lm2#L12783):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_destroy(input_gridfs)
@@ -2091,9 +2091,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_083960b873e908e7).
 
-- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320)
+- [`db\document\mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L7578)
 
-  **Форма вызова [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L8320):**
+  **Форма вызова [`mongoc_gridfs_drop`](../../docs/core_catalog/bindings/db.lm2#L7578):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_drop(input_gridfs input_error)
@@ -2101,13 +2101,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L56)
+  Источник: [mongoc-gridfs.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L56) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_dde95060a4c760a2).
 
-- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204)
+- [`db\document\mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L12759)
 
-  **Форма вызова [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L10204):**
+  **Форма вызова [`mongoc_gridfs_file_destroy`](../../docs/core_catalog/bindings/db.lm2#L12759):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_destroy(input_file)
@@ -2119,9 +2119,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a8890d316e962de4).
 
-- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163)
+- [`db\document\mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L12737)
 
-  **Форма вызова [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L10163):**
+  **Форма вызова [`mongoc_gridfs_file_get_aliases`](../../docs/core_catalog/bindings/db.lm2#L12737):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_aliases(input_file)
@@ -2133,9 +2133,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5459f896d947df57).
 
-- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140)
+- [`db\document\mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L12704)
 
-  **Форма вызова [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L10140):**
+  **Форма вызова [`mongoc_gridfs_file_get_chunk_size`](../../docs/core_catalog/bindings/db.lm2#L12704):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_chunk_size(input_file)
@@ -2147,9 +2147,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2a60a3189ee30421).
 
-- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177)
+- [`db\document\mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L12685)
 
-  **Форма вызова [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L10177):**
+  **Форма вызова [`mongoc_gridfs_file_get_content_type`](../../docs/core_catalog/bindings/db.lm2#L12685):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_content_type(input_file)
@@ -2161,9 +2161,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e3d8c5f8d24b7b58).
 
-- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182)
+- [`db\document\mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L12690)
 
-  **Форма вызова [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L10182):**
+  **Форма вызова [`mongoc_gridfs_file_get_filename`](../../docs/core_catalog/bindings/db.lm2#L12690):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_filename(input_file)
@@ -2183,9 +2183,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e9c30f564c89aaac).
 
-- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149)
+- [`db\document\mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L12713)
 
-  **Форма вызова [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L10149):**
+  **Форма вызова [`mongoc_gridfs_file_get_length`](../../docs/core_catalog/bindings/db.lm2#L12713):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_length(input_file)
@@ -2197,9 +2197,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f651570d237791e3).
 
-- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187)
+- [`db\document\mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L12695)
 
-  **Форма вызова [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L10187):**
+  **Форма вызова [`mongoc_gridfs_file_get_md5`](../../docs/core_catalog/bindings/db.lm2#L12695):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_md5(input_file)
@@ -2211,9 +2211,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_022a8254e0c0a000).
 
-- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168)
+- [`db\document\mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L12742)
 
-  **Форма вызова [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L10168):**
+  **Форма вызова [`mongoc_gridfs_file_get_metadata`](../../docs/core_catalog/bindings/db.lm2#L12742):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_metadata(input_file)
@@ -2225,9 +2225,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e4b65a8c2d722e6d).
 
-- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154)
+- [`db\document\mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L12718)
 
-  **Форма вызова [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L10154):**
+  **Форма вызова [`mongoc_gridfs_file_get_upload_date`](../../docs/core_catalog/bindings/db.lm2#L12718):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_get_upload_date(input_file)
@@ -2239,9 +2239,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4c77e646154dffd7).
 
-- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120)
+- [`db\document\mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L12675)
 
-  **Форма вызова [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L10120):**
+  **Форма вызова [`mongoc_gridfs_file_list_destroy`](../../docs/core_catalog/bindings/db.lm2#L12675):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_list_destroy(input_list)
@@ -2253,9 +2253,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3384d46db5ada6c9).
 
-- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112)
+- [`db\document\mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L12667)
 
-  **Форма вызова [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L10112):**
+  **Форма вызова [`mongoc_gridfs_file_list_next`](../../docs/core_catalog/bindings/db.lm2#L12667):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
@@ -2267,11 +2267,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_fd88a7b37d238cb4).
 
-- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L8248)
+- [`db\document\mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L7535)
 
   readv для файла Gridfs timeout_msec не используется
 
-  **Форма вызова [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L8248):**
+  **Форма вызова [`mongoc_gridfs_file_readv`](../../docs/core_catalog/bindings/db.lm2#L7535):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_readv(input_file input_iov input_iovcnt input_min_bytes input_timeout_msec)
@@ -2283,9 +2283,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5c00fe38b0b00cc4).
 
-- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229)
+- [`db\document\mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L7463)
 
-  **Форма вызова [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L8229):**
+  **Форма вызова [`mongoc_gridfs_file_remove`](../../docs/core_catalog/bindings/db.lm2#L7463):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
@@ -2293,15 +2293,15 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L95)
+  Источник: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L95) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_de51d37abf98a933).
 
-- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L10131)
+- [`db\document\mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L12728)
 
   сохранить файл Gridfs
 
-  **Форма вызова [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L10131):**
+  **Форма вызова [`mongoc_gridfs_file_save`](../../docs/core_catalog/bindings/db.lm2#L12728):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_save(input_file)
@@ -2313,14 +2313,14 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_bd2c6530f2e16e42).
 
-- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L8139)
+- [`db\document\mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L7443)
 
   mongoc_gridfs_file_seek:
 
   **Результат:** 0 об успехе.
   -1 при ошибке и errno, указывающий на ошибку.
 
-  **Форма вызова [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L8139):**
+  **Форма вызова [`mongoc_gridfs_file_seek`](../../docs/core_catalog/bindings/db.lm2#L7443):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
@@ -2332,9 +2332,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_e863845ad338e6bb).
 
-- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150)
+- [`db\document\mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L7475)
 
-  **Форма вызова [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L8150):**
+  **Форма вызова [`mongoc_gridfs_file_set_aliases`](../../docs/core_catalog/bindings/db.lm2#L7475):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_aliases(input_file input_bson)
@@ -2342,13 +2342,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-file.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L56)
+  Источник: [mongoc-gridfs-file.h:56](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L56) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_1ebaf24f54e09fd1).
 
-- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199)
+- [`db\document\mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L7412)
 
-  **Форма вызова [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L8199):**
+  **Форма вызова [`mongoc_gridfs_file_set_content_type`](../../docs/core_catalog/bindings/db.lm2#L7412):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_content_type(input_file input_str)
@@ -2360,9 +2360,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_235f3847a018f1bf).
 
-- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205)
+- [`db\document\mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L7418)
 
-  **Форма вызова [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L8205):**
+  **Форма вызова [`mongoc_gridfs_file_set_filename`](../../docs/core_catalog/bindings/db.lm2#L7418):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
@@ -2374,11 +2374,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9b13a01392db0aff).
 
-- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L8171)
+- [`db\document\mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L7499)
 
   mongoc_gridfs_file_set_id:
 
-  **Форма вызова [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L8171):**
+  **Форма вызова [`mongoc_gridfs_file_set_id`](../../docs/core_catalog/bindings/db.lm2#L7499):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
@@ -2390,9 +2390,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a1343593185949e7).
 
-- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211)
+- [`db\document\mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L7424)
 
-  **Форма вызова [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L8211):**
+  **Форма вызова [`mongoc_gridfs_file_set_md5`](../../docs/core_catalog/bindings/db.lm2#L7424):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_md5(input_file input_str)
@@ -2404,9 +2404,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_90e335749ff488bb).
 
-- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156)
+- [`db\document\mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L7482)
 
-  **Форма вызова [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L8156):**
+  **Форма вызова [`mongoc_gridfs_file_set_metadata`](../../docs/core_catalog/bindings/db.lm2#L7482):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_metadata(input_file input_bson)
@@ -2414,13 +2414,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57)
+  Источник: [mongoc-gridfs-file.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L57) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c42b821de8ce9359).
 
-- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196)
+- [`db\document\mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L12751)
 
-  **Форма вызова [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L10196):**
+  **Форма вызова [`mongoc_gridfs_file_tell`](../../docs/core_catalog/bindings/db.lm2#L12751):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
@@ -2432,11 +2432,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7638b1a76cb86438).
 
-- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L8188)
+- [`db\document\mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L7516)
 
   запись в файл Gridfs timeout_msec не используется
 
-  **Форма вызова [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L8188):**
+  **Форма вызова [`mongoc_gridfs_file_writev`](../../docs/core_catalog/bindings/db.lm2#L7516):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_iovcnt input_timeout_msec)
@@ -2448,11 +2448,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_02abac9502156dd5).
 
-- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8276)
+- [`db\document\mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7565)
 
   найти один файл Gridfs по имени файла
 
-  **Форма вызова [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8276):**
+  **Форма вызова [`mongoc_gridfs_find_one_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7565):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input_filename input_error)
@@ -2464,11 +2464,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_9e51e273062c524f).
 
-- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8293)
+- [`db\document\mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7615)
 
   найти один файл Gridfs
 
-  **Форма вызова [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8293):**
+  **Форма вызова [`mongoc_gridfs_find_one_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7615):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_filter input_opts input_error)
@@ -2480,11 +2480,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_32731cef5b4629d3).
 
-- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8308)
+- [`db\document\mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7595)
 
   найти все соответствующие файлы Gridfs
 
-  **Форма вызова [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L8308):**
+  **Форма вызова [`mongoc_gridfs_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7595):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_find_with_opts(input_gridfs input_filter input_opts)
@@ -2496,9 +2496,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8dcf2ee906015526).
 
-- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214)
+- [`db\document\mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L12769)
 
-  **Форма вызова [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L10214):**
+  **Форма вызова [`mongoc_gridfs_get_chunks`](../../docs/core_catalog/bindings/db.lm2#L12769):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
@@ -2510,11 +2510,11 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f2234f87b77b429c).
 
-- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L10220)
+- [`db\document\mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L12775)
 
   function доступа для коллекций
 
-  **Форма вызова [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L10220):**
+  **Форма вызова [`mongoc_gridfs_get_files`](../../docs/core_catalog/bindings/db.lm2#L12775):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_get_files(input_gridfs)
@@ -2526,9 +2526,9 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f388a19506fedf40).
 
-- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262)
+- [`db\document\mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7550)
 
-  **Форма вызова [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L8262):**
+  **Форма вызова [`mongoc_gridfs_remove_by_filename`](../../docs/core_catalog/bindings/db.lm2#L7550):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_filename input_error)
@@ -2536,7 +2536,7 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L68)
+  Источник: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs.h#L68) · [error.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/error.h#L29)
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_380cd369d5b0f655).
 
@@ -2558,11 +2558,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 | `str`, `strlen`, `buffer`, `bufsize`, `length`, `dst`, `dstptr` | Входной текст с длиной и место для преобразованного текста/кодовых точек. В utf8proc длины UTF-8 измеряются в байтах, буфер UTF-32 — числом кодовых точек. |
 | `codepoint`, `options`, `c`, `codepoint1`, `codepoint2`, `custom_func`, `custom_data`, `state` | Кодовые точки, флаги преобразования и состояние поиска границ. custom_func получает кодовую точку и custom_data для пользовательского преобразования. |
 
-- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L2887)
+- [`db\document\utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L12098)
 
   Нормализация NFC (`UTF8PROC_COMPOSE`).
 
-  **Форма вызова [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L2887):**
+  **Форма вызова [`utf8proc_NFC`](../../docs/core_catalog/bindings/db.lm2#L12098):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFC(input_str)
@@ -2574,11 +2574,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_329171859d0f692b).
 
-- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L2893)
+- [`db\document\utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L12104)
 
   Нормализация NFD (`UTF8PROC_DECOMPOSE`).
 
-  **Форма вызова [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L2893):**
+  **Форма вызова [`utf8proc_NFD`](../../docs/core_catalog/bindings/db.lm2#L12104):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFD(input_str)
@@ -2590,11 +2590,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_8fd4fdb0a0bf56e6).
 
-- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L2899)
+- [`db\document\utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L12110)
 
   Нормализация NFKC (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT`).
 
-  **Форма вызова [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L2899):**
+  **Форма вызова [`utf8proc_NFKC`](../../docs/core_catalog/bindings/db.lm2#L12110):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKC(input_str)
@@ -2606,11 +2606,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_47457c8313e2a3e3).
 
-- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L2906)
+- [`db\document\utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L12117)
 
   Нормализация NFKC_Casefold (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT` и `UTF8PROC_CASEFOLD` и `UTF8PROC_IGNORE`).
 
-  **Форма вызова [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L2906):**
+  **Форма вызова [`utf8proc_NFKC_Casefold`](../../docs/core_catalog/bindings/db.lm2#L12117):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
@@ -2622,11 +2622,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_6251c380104a17be).
 
-- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L2912)
+- [`db\document\utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L12123)
 
   Нормализация NFKD (`UTF8PROC_DECOMPOSE` и `UTF8PROC_COMPAT`).
 
-  **Форма вызова [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L2912):**
+  **Форма вызова [`utf8proc_NFKD`](../../docs/core_catalog/bindings/db.lm2#L12123):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_NFKD(input_str)
@@ -2638,11 +2638,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b07ea85172dd134f).
 
-- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L3088)
+- [`db\document\utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L13335)
 
   Возвращает категорию Юникода для кодовой точки (одну из констант utf8proc_category_t).
 
-  **Форма вызова [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L3088):**
+  **Форма вызова [`utf8proc_category`](../../docs/core_catalog/bindings/db.lm2#L13335):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_category(input_codepoint)
@@ -2654,11 +2654,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b319f83b739af18b).
 
-- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L3078)
+- [`db\document\utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L13345)
 
   Возвращает двухбуквенную (оканчивающуюся нулем) string категории Юникода для кодовой точки (например, `"Lu"` или `"Co"`).
 
-  **Форма вызова [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L3078):**
+  **Форма вызова [`utf8proc_category_string`](../../docs/core_catalog/bindings/db.lm2#L13345):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
@@ -2670,11 +2670,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_47e9acee088f5550).
 
-- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L3057)
+- [`db\document\utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L13307)
 
   Учитывая кодовую точку, верните ширину символа, аналогичную `wcwidth(codepoint)`, за исключением того, что для непечатаемых кодовых точек возвращается ширина 0 вместо -1, как в `wcwidth`.
 
-  **Форма вызова [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L3057):**
+  **Форма вызова [`utf8proc_charwidth`](../../docs/core_catalog/bindings/db.lm2#L13307):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
@@ -2686,11 +2686,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_24562ebef5ccc4c8).
 
-- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L3098)
+- [`db\document\utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L13317)
 
   Учитывая кодовую точку, выведите информацию о том, имеет ли она class ширины A в Восточной Азии (неоднозначно).
 
-  **Форма вызова [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L3098):**
+  **Форма вызова [`utf8proc_charwidth_ambiguous`](../../docs/core_catalog/bindings/db.lm2#L13317):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_charwidth_ambiguous(input_codepoint)
@@ -2702,13 +2702,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5ba8a95f36fa0c7f).
 
-- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L3106)
+- [`db\document\utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L13325)
 
   Проверьте, действителен ли код (независимо от того, присвоено ли ему значение текущим стандартом Unicode).
 
   **Результат:** 1, если заданный `codepoint` действителен, в противном случае верните 0.
 
-  **Форма вызова [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L3106):**
+  **Форма вызова [`utf8proc_codepoint_valid`](../../docs/core_catalog/bindings/db.lm2#L13325):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
@@ -2720,11 +2720,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b9f1ff32f311b790).
 
-- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L3844)
+- [`db\document\utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2881)
 
   То же, что utf8proc_decompose_char(), но действует на всю string UTF-8  и правильно упорядочивает разложенные последовательности.
 
-  **Форма вызова [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L3844):**
+  **Форма вызова [`utf8proc_decompose`](../../docs/core_catalog/bindings/db.lm2#L2881):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
@@ -2736,13 +2736,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_3ec442a5f22dfbbe).
 
-- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L4071)
+- [`db\document\utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L8641)
 
   Разложить кодовую точку на array кодовых точек.
 
   **Результат:** В случае успеха возвращается количество записанных кодовых точек; в случае ошибки возвращается отрицательный error code (utf8proc_errmsg()).
 
-  **Форма вызова [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L4071):**
+  **Форма вызова [`utf8proc_decompose_char`](../../docs/core_catalog/bindings/db.lm2#L8641):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
@@ -2754,11 +2754,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a47074aea67ce536).
 
-- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L3869)
+- [`db\document\utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2906)
 
   То же, что и utf8proc_decompose(), но также использует function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`. См. также utf8proc_map_custom().
 
-  **Форма вызова [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L3869):**
+  **Форма вызова [`utf8proc_decompose_custom`](../../docs/core_catalog/bindings/db.lm2#L2906):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen input_buffer input_bufsize input_options input_custom_func input_custom_data)
@@ -2770,11 +2770,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2112c6517444a5da).
 
-- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L4085)
+- [`db\document\utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L8655)
 
   Кодирует кодовую точку как string UTF-8  в array byte, на который указывает `dst`. Длина этого array должна быть не менее 4 byte.
 
-  **Форма вызова [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L4085):**
+  **Форма вызова [`utf8proc_encode_char`](../../docs/core_catalog/bindings/db.lm2#L8655):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
@@ -2786,11 +2786,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a5b5766b590ec912).
 
-- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L3118)
+- [`db\document\utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L13388)
 
   Возвращает информативную string ошибки для данного error code utf8proc (например, error code, возвращаемые utf8proc_map()).
 
-  **Форма вызова [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L3118):**
+  **Форма вызова [`utf8proc_errmsg`](../../docs/core_catalog/bindings/db.lm2#L13388):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
@@ -2802,13 +2802,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5b0a2f11be4ecc20).
 
-- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L3068)
+- [`db\document\utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L13356)
 
   Найдите свойства для данного кода.
 
   **Результат:** pointer на (постоянную) структуру, содержащую информацию о кодовой точке.
 
-  **Форма вызова [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L3068):**
+  **Форма вызова [`utf8proc_get_property`](../../docs/core_catalog/bindings/db.lm2#L13356):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
@@ -2820,11 +2820,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_187f01fc52e41d80).
 
-- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L3046)
+- [`db\document\utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L13296)
 
   То же, что utf8proc_grapheme_break_stateful(), за исключением того, что без поддержки дополнений Unicode 9 к алгоритму. Поддерживается по причинам наследия.
 
-  **Форма вызова [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L3046):**
+  **Форма вызова [`utf8proc_grapheme_break`](../../docs/core_catalog/bindings/db.lm2#L13296):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepoint2)
@@ -2836,11 +2836,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_29ed428e05813d8c).
 
-- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L4039)
+- [`db\document\utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L8674)
 
   Учитывая пару последовательных кодовых точек, сообщите, разрешен ли между ними разрыв графемы (как определено расширенными кластерами графем в UAX#29).
 
-  **Форма вызова [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L4039):**
+  **Форма вызова [`utf8proc_grapheme_break_stateful`](../../docs/core_catalog/bindings/db.lm2#L8674):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
@@ -2852,11 +2852,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d8773e77c0554808).
 
-- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L3002)
+- [`db\document\utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L13252)
 
   Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу нижнего регистра, и `0` в противном случае.
 
-  **Форма вызова [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L3002):**
+  **Форма вызова [`utf8proc_islower`](../../docs/core_catalog/bindings/db.lm2#L13252):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_islower(input_c)
@@ -2868,11 +2868,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b1f4d3728d6f9ef8).
 
-- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L3008)
+- [`db\document\utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L13258)
 
   Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу верхнего регистра, и `0` в противном случае.
 
-  **Форма вызова [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L3008):**
+  **Форма вызова [`utf8proc_isupper`](../../docs/core_catalog/bindings/db.lm2#L13258):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_isupper(input_c)
@@ -2884,11 +2884,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_abee0fd94a657bd3).
 
-- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L3885)
+- [`db\document\utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2922)
 
   Считывает один код из последовательности UTF-8 , на которую указывает `str`. Максимальное количество читаемых byte равно `strlen`, если `strlen` не является отрицательным (в этом случае считывается до 4 byte).
 
-  **Форма вызова [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L3885):**
+  **Форма вызова [`utf8proc_iterate`](../../docs/core_catalog/bindings/db.lm2#L2922):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
@@ -2900,11 +2900,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_a828f1829fc736ce).
 
-- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L3903)
+- [`db\document\utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2861)
 
   Сопоставляет заданную string UTF-8 , на которую указывает `str`, с новой string UTF-8 , динамически выделяемой `malloc` и возвращаемой через `dstptr`.
 
-  **Форма вызова [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L3903):**
+  **Форма вызова [`utf8proc_map`](../../docs/core_catalog/bindings/db.lm2#L2861):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
@@ -2916,11 +2916,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_155562dce25c9461).
 
-- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L3926)
+- [`db\document\utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2843)
 
   Подобно utf8proc_map(), но также принимает function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`.
 
-  **Форма вызова [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L3926):**
+  **Форма вызова [`utf8proc_map_custom`](../../docs/core_catalog/bindings/db.lm2#L2843):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstptr input_options input_custom_func input_custom_data)
@@ -2932,13 +2932,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_274a03dab3fd4ce4).
 
-- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L9218)
+- [`db\document\utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L8593)
 
   Нормализует последовательность кодовых точек `length`, на которые указывает `buffer`, на месте (т. е. результат также сохраняется в `buffer`).
 
   **Результат:** В случае успеха возвращается длина (в кодовых точках) нормализованной string UTF-32 ; в противном случае возвращается отрицательный error code (utf8proc_errmsg()).
 
-  **Форма вызова [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L9218):**
+  **Форма вызова [`utf8proc_normalize_utf32`](../../docs/core_catalog/bindings/db.lm2#L8593):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
@@ -2950,13 +2950,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_04e23a11d7a45f9e).
 
-- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L9234)
+- [`db\document\utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L8609)
 
   Перекодирует последовательность кодовых точек `length`, на которые указывают данные `buffer` UTF-8 , на месте (т. е. результат также сохраняется в `buffer`). При необходимости можно нормализовать последовательность UTF-32  перед преобразованием UTF-8 .
 
   **Результат:** В случае успеха возвращается длина (в byte) результирующей string UTF-8 , завершающейся нулем; в противном случае возвращается отрицательный error code (utf8proc_errmsg()).
 
-  **Форма вызова [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L9234):**
+  **Форма вызова [`utf8proc_reencode`](../../docs/core_catalog/bindings/db.lm2#L8609):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
@@ -2968,11 +2968,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d12adc8ee9c004cc).
 
-- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L3019)
+- [`db\document\utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L13269)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа нижнего регистра, если таковой имеется; в противном случае (если вариант в нижнем регистре отсутствует или `c` не является допустимым кодом) верните `c`.
 
-  **Форма вызова [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L3019):**
+  **Форма вызова [`utf8proc_tolower`](../../docs/core_catalog/bindings/db.lm2#L13269):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_tolower(input_c)
@@ -2984,11 +2984,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_b78ca6b49158731e).
 
-- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L3026)
+- [`db\document\utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L13276)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа регистра заголовка, если таковой имеется; в противном случае (если вариант регистра заголовка отсутствует или если `c` не является допустимым кодом) верните `c`.
 
-  **Форма вызова [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L3026):**
+  **Форма вызова [`utf8proc_totitle`](../../docs/core_catalog/bindings/db.lm2#L13276):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_totitle(input_c)
@@ -3000,11 +3000,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5fcf02370ae7a758).
 
-- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L3033)
+- [`db\document\utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L13283)
 
   Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа верхнего регистра, если таковой имеется; в противном случае (если нет варианта в верхнем регистре или если `c` не является допустимым кодом) верните `c`.
 
-  **Форма вызова [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L3033):**
+  **Форма вызова [`utf8proc_toupper`](../../docs/core_catalog/bindings/db.lm2#L13283):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_toupper(input_c)
@@ -3016,11 +3016,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_4579a07f100be6cc).
 
-- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9255)
+- [`db\document\utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9783)
 
   Возвращает поддерживаемую utf8proc версию Юникода в виде string MAJOR.MINOR.PATCH..
 
-  **Форма вызова [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9255):**
+  **Форма вызова [`utf8proc_unicode_version`](../../docs/core_catalog/bindings/db.lm2#L9783):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_unicode_version()
@@ -3032,11 +3032,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_175b8d0f76fb30b3).
 
-- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9262)
+- [`db\document\utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9790)
 
   Возвращает версию utf8proc API в виде string format MAJOR.MINOR.PATCH (http://semver.org ), возможно, с суффиксом "-dev" для версий разработки.
 
-  **Форма вызова [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9262):**
+  **Форма вызова [`utf8proc_version`](../../docs/core_catalog/bindings/db.lm2#L9790):**
 
   ```lm2
   db\document\mongo_c_driver\utf8proc_version()
@@ -3057,11 +3057,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 | --- | --- |
 | `opt`, `buf`, `num`, `source`, `copy`, `required_major`, `required_minor`, `required_micro` | Optional-объект и копируемое значение, буфер случайных данных либо проверяемая тройка версии. usec задаёт интервал в микросекундах. |
 
-- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L3165)
+- [`db\document\mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1975)
 
   mongoc_check_version:
 
-  **Форма вызова [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L3165):**
+  **Форма вызова [`mongoc_check_version`](../../docs/core_catalog/bindings/db.lm2#L1975):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
@@ -3073,7 +3073,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_28011e0e1cccaf35).
 
-- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L9535)
+- [`db\document\mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L10034)
 
   **Фрагмент исходного примера:**
 
@@ -3091,7 +3091,7 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0 и включённые уведомления о сторонних компонентах. Пример не запускался (NOT_RUN). Условия запуска: Локальный или тестовый MongoDB без обязательных TLS и SCRAM; URI/host/port задаются через argv.
 
-  **Форма вызова [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L9535):**
+  **Форма вызова [`mongoc_cleanup`](../../docs/core_catalog/bindings/db.lm2#L10034):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_cleanup()
@@ -3113,11 +3113,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_708b6ea3ca496f2e).
 
-- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9288)
+- [`db\document\mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9763)
 
   mongoc_get_micro_version:
 
-  **Форма вызова [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9288):**
+  **Форма вызова [`mongoc_get_micro_version`](../../docs/core_catalog/bindings/db.lm2#L9763):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_micro_version()
@@ -3129,11 +3129,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_d8f7acbed96bcb13).
 
-- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9294)
+- [`db\document\mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9769)
 
   mongoc_get_minor_version:
 
-  **Форма вызова [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9294):**
+  **Форма вызова [`mongoc_get_minor_version`](../../docs/core_catalog/bindings/db.lm2#L9769):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
@@ -3145,11 +3145,11 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_2d2a1fdcf00c9800).
 
-- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9271)
+- [`db\document\mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9754)
 
   mongoc_get_version:
 
-  **Форма вызова [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9271):**
+  **Форма вызова [`mongoc_get_version`](../../docs/core_catalog/bindings/db.lm2#L9754):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_get_version()
@@ -3189,9 +3189,9 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_5efa5b1f4dc30017).
 
-- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658)
+- [`db\document\mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L2642)
 
-  **Форма вызова [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L3658):**
+  **Форма вызова [`mongoc_optional_copy`](../../docs/core_catalog/bindings/db.lm2#L2642):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_copy(input_source input_copy)
@@ -3203,9 +3203,9 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_7d9424b1dbbccffc).
 
-- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274)
+- [`db\document\mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L12829)
 
-  **Форма вызова [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L10274):**
+  **Форма вызова [`mongoc_optional_init`](../../docs/core_catalog/bindings/db.lm2#L12829):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_init(input_opt)
@@ -3217,9 +3217,9 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_f4481a14ed02bda4).
 
-- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270)
+- [`db\document\mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L11463)
 
-  **Форма вызова [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L2270):**
+  **Форма вызова [`mongoc_optional_is_set`](../../docs/core_catalog/bindings/db.lm2#L11463):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_optional_is_set(input_opt)
@@ -3231,9 +3231,9 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_c5d664604fe9cb2e).
 
-- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939)
+- [`db\document\mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L2145)
 
-  **Форма вызова [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L3939):**
+  **Форма вызова [`mongoc_rand_add`](../../docs/core_catalog/bindings/db.lm2#L2145):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_rand_add(input_buf input_num input_entropy)
@@ -3253,9 +3253,9 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   [Полная справка](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.ru.md#method-capi_cc410caa12d965e2).
 
-- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176)
+- [`db\document\mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L2172)
 
-  **Форма вызова [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L3176):**
+  **Форма вызова [`mongoc_usleep_default_impl`](../../docs/core_catalog/bindings/db.lm2#L2172):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data)

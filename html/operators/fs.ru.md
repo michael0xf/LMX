@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1674) | Память, строки, контейнеры, файлы и системные службы. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2044) | Память, строки, контейнеры, файлы и системные службы. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L9) | Переносимый доступ к файлам и каталогам, буферизация, блокировки и метаданные. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2685) | Каталоги платформы и доступ к файлам через интерфейс storage. |
-| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1083) | Реализация FAT поверх интерфейса блочного устройства приложения. |
-| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2038) | Компактная файловая система, устойчивая к потере питания. |
-| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3122) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3305) | Каталоги платформы и доступ к файлам через интерфейс storage. |
+| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1243) | Реализация FAT поверх интерфейса блочного устройства приложения. |
+| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2538) | Компактная файловая система, устойчивая к потере питания. |
+| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3822) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
 
 ## Содержание
 
@@ -39,13 +39,13 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pdrv`, `config`, `buff`, `sector`, `count`, `work`, `cfg`, `block_count` | Конфигурация устройства и рабочие буферы файловой системы. Sector/count задают участок физического носителя; cache и таблица дескрипторов имеют отдельные размеры. |
 
-- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3048)
+- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3748)
 
   Запрашивает оставшееся пространство в контейнере хранения.
 
   **Результат:** объем оставшегося пространства в byte.
 
-  **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3048):**
+  **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3748):**
 
   ```lm2
   fs\sdl\GetStorageSpaceRemaining(input_storage)
@@ -57,11 +57,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9830a7767881e7f).
 
-- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L3625)
+- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4325)
 
   Запускает проверку целостности данной файловой системы.
 
-  **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L3625):**
+  **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4325):**
 
   ```lm2
   fs\spiffs\SPIFFS_check(input_fs)
@@ -73,11 +73,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_031d6b881f475947).
 
-- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L3637)
+- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4337)
 
   Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
 
-  **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L3637):**
+  **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4337):**
 
   ```lm2
   fs\spiffs\SPIFFS_format(input_fs)
@@ -89,11 +89,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_dca7746b18558b3d).
 
-- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L3568)
+- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4314)
 
   Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
 
-  **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L3568):**
+  **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4314):**
 
   ```lm2
   fs\spiffs\SPIFFS_gc(input_fs input_size)
@@ -105,11 +105,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_0174057ca7a93fa8).
 
-- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L3499)
+- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4245)
 
   Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
 
-  **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
+  **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4245):**
 
   ```lm2
   fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -121,11 +121,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5c1f460d045df2e3).
 
-- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3596)
+- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3970)
 
   Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
-  **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3596):**
+  **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3970):**
 
   ```lm2
   fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -137,11 +137,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_ba9e4ef8efb9bb83).
 
-- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L3653)
+- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4353)
 
   Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
-  **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L3653):**
+  **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4353):**
 
   ```lm2
   fs\spiffs\SPIFFS_mounted(input_fs)
@@ -153,11 +153,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9f858b4a3277e95d).
 
-- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L3691)
+- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4391)
 
   Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
 
-  **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L3691):**
+  **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4391):**
 
   ```lm2
   fs\spiffs\SPIFFS_probe_fs(input_config)
@@ -169,11 +169,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d2d4d784d9a22385).
 
-- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3668)
+- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4368)
 
   Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
-  **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3668):**
+  **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4368):**
 
   ```lm2
   fs\spiffs\SPIFFS_unmount(input_fs)
@@ -185,11 +185,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_bc3e2686f725ce0d).
 
-- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L3643)
+- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4343)
 
   Распечатывает визуализацию файловой системы.
 
-  **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L3643):**
+  **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4343):**
 
   ```lm2
   fs\spiffs\SPIFFS_vis(input_fs)
@@ -243,11 +243,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_7de8397035465e24).
 
-- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1311)
+- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1787)
 
   Получить количество свободных кластеров на диске
 
-  **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1311):**
+  **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1787):**
 
   ```lm2
   fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
@@ -259,11 +259,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_161f538904957afb).
 
-- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1352)
+- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1828)
 
   Получить метку тома
 
-  **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1352):**
+  **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1828):**
 
   ```lm2
   fs\fatfs\f_getlabel(input_path input_label input_vsn)
@@ -275,11 +275,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_eeab82ac7969cd42).
 
-- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1283)
+- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1858)
 
   Создайте том FAT.
 
-  **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1283):**
+  **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1858):**
 
   ```lm2
   fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
@@ -291,11 +291,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_3ba4962843481532).
 
-- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1417)
+- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1635)
 
   Подключить/отключить логический диск
 
-  **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1417):**
+  **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1635):**
 
   ```lm2
   fs\fatfs\f_mount(input_fs input_path input_opt)
@@ -307,11 +307,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_3d0c9226b48a115f).
 
-- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1125)
+- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1923)
 
   Установить метку тома
 
-  **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1125):**
+  **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1923):**
 
   ```lm2
   fs\fatfs\f_setlabel(input_label)
@@ -323,11 +323,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_f44ffb14ab3399f1).
 
-- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2301)
+- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2792)
 
   Отформатируйте блочное устройство с помощью Littlefs.
 
-  **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2301):**
+  **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2792):**
 
   ```lm2
   fs\littlefs\lfs_format(input_lfs input_config)
@@ -339,11 +339,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d121f19bace7d4eb).
 
-- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2577)
+- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L3073)
 
   Попробуйте любую работу по уборке
 
-  **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
+  **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L3073):**
 
   ```lm2
   fs\littlefs\lfs_fs_gc(input_lfs)
@@ -355,11 +355,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_44fe64437205c7fa).
 
-- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2158)
+- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2767)
 
   Увеличивает файловую систему до нового размера, обновляя суперблок новым количеством блоков.
 
-  **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2158):**
+  **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2767):**
 
   ```lm2
   fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
@@ -371,11 +371,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_a00f8b023b4041c8).
 
-- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2583)
+- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L3079)
 
   Попытайтесь сделать файловую систему согласованной и готовой к записи.
 
-  **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2583):**
+  **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L3079):**
 
   ```lm2
   fs\littlefs\lfs_fs_mkconsistent(input_lfs)
@@ -387,11 +387,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_a1e4e1d35ef5a281).
 
-- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2173)
+- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2754)
 
   Пройти через все блоки, используемые файловой системой.
 
-  **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2173):**
+  **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2754):**
 
   ```lm2
   fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
@@ -403,11 +403,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d281d61542ee7c6e).
 
-- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2289)
+- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2780)
 
   Попытки перенести предыдущую версию Littlefs
 
-  **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2289):**
+  **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2780):**
 
   ```lm2
   fs\littlefs\lfs_migrate(input_lfs input_cfg)
@@ -419,11 +419,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_be348c9b5fab59dc).
 
-- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2308)
+- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2799)
 
   Крепится немного
 
-  **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2308):**
+  **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2799):**
 
   ```lm2
   fs\littlefs\lfs_mount(input_lfs input_config)
@@ -435,11 +435,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_aced235de146b953).
 
-- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2589)
+- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3085)
 
   Размонтирует немногоfs
 
-  **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2589):**
+  **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3085):**
 
   ```lm2
   fs\littlefs\lfs_unmount(input_lfs)
@@ -462,13 +462,13 @@
 | `path`, `newpath`, `oldpath`, `filepath` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `p`, `flags`, `liststr`, `pathelts`, `rootpath`, `addpath`, `org`, `app` | Части пути, корень и добавляемый участок либо организация/приложение для системного каталога. Flags/style задают правила нормализации и синтаксис пути. |
 
-- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3025)
+- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3725)
 
   Получите каталог, из которого было запущено приложение.
 
   **Результат:** абсолютный путь в UTF-8 encoding к каталогу данных приложения. NULL будет возвращен в случае ошибки или, если платформа не реализует эту функцию, вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3025):**
+  **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3725):**
 
   ```lm2
   fs\sdl\GetBasePath()
@@ -480,13 +480,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97652b340912f89b).
 
-- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2856)
+- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3541)
 
   Получить информацию о пути к файловой системе.
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2856):**
+  **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
 
   ```lm2
   fs\sdl\GetPathInfo(input_path input_info)
@@ -498,13 +498,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b36a89da1a90c489).
 
-- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L2731)
+- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3431)
 
   Получите путь для пользователя и приложения, по которому можно записывать файлы.
 
   **Результат:** string UTF-8  каталога пользователя в нотации, зависящей от платформы. NULL, если возникла проблема (не удалось создать каталог и т. д.). Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L2731):**
+  **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3431):**
 
   ```lm2
   fs\sdl\GetPrefPath(input_org input_app)
@@ -516,13 +516,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2af244a456a90e8d).
 
-- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2896)
+- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3664)
 
   Получите информацию о пути к файловой системе в контейнере хранения.
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L2896):**
+  **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3664):**
 
   ```lm2
   fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
@@ -534,13 +534,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_781a7a4ec93efa1f).
 
-- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L2749)
+- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3449)
 
   Удалить файл или пустой каталог.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L2749):**
+  **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3449):**
 
   ```lm2
   fs\sdl\RemovePath(input_path)
@@ -552,13 +552,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7b76c5154df8fd7).
 
-- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2979)
+- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3563)
 
   Удалите файл или пустой каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2979):**
+  **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3563):**
 
   ```lm2
   fs\sdl\RemoveStoragePath(input_storage input_path)
@@ -570,13 +570,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f839314b14c1b49).
 
-- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L2717)
+- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3417)
 
   Переименуйте файл или каталог.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
+  **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3417):**
 
   ```lm2
   fs\sdl\RenamePath(input_oldpath input_newpath)
@@ -588,13 +588,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_303d15e92f2a2e0d).
 
-- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2957)
+- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3606)
 
   Переименуйте файл или каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L2957):**
+  **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3606):**
 
   ```lm2
   fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
@@ -606,11 +606,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d60c14348e5b3d3).
 
-- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L584)
+- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L744)
 
   Определите кодировку, используемую внутри function FilePath. Используйте apr_os_locale_encoding() и/или apr_os_default_encoding(), чтобы получить имя кодировки пути, если оно не UTF-8..
 
-  **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L584):**
+  **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L744):**
 
   ```lm2
   fs\apr\filepath_encoding(input_style input_p)
@@ -622,11 +622,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b1a5a55affbcff30).
 
-- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L833)
+- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L993)
 
   Вернуть путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L833):**
+  **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L993):**
 
   ```lm2
   fs\apr\filepath_get(input_path input_flags input_p)
@@ -638,11 +638,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f433b74409a52857).
 
-- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L871)
+- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1031)
 
   Объединить список компонентов пути поиска в один путь поиска. string emtpy в исходном array игнорируются. разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L871):**
+  **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1031):**
 
   ```lm2
   fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
@@ -654,11 +654,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ffb64ba2016ab025).
 
-- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L615)
+- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L775)
 
   Разделение пути поиска на отдельные компоненты. Пустые компоненты пути не становятся частью `pathelts.`. Разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L615):**
+  **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L775):**
 
   ```lm2
   fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
@@ -670,11 +670,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9095b6d45911e65b).
 
-- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L855)
+- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L1015)
 
   Объедините дополнительный путь к файлу с ранее обработанным корневым путем, если задан flag APR_FILEPATH_TRUENAME, а путь добавления содержит подстановочные знаки ('*', '?') на платформах, которые не поддерживают такие символы в именах файлов, пути будут объединены, но код результата будет APR_EPATHWILD, и все последующие сегменты не будут отражать истинные имена файлов, включая подстановочные знаки и последующие сегменты.
 
-  **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L855):**
+  **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L1015):**
 
   ```lm2
   fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
@@ -686,11 +686,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d5706720145d03e1).
 
-- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L41)
+- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354)
 
   Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo". Это гораздо сложнее на других платформах, которые канонизируют корневую форму до согласованного format с учетом flag APR_FILEPATH_TRUENAME, а также проверяют достоверность этого корня (например, что диск d:/ или сетевой ресурс //machine/foovol/). function возвращает APR_ERELATIVE, если путь к файлу не является корневым (ошибка), APR_EINCOMPLETE, если корневой путь неоднозначен (но потенциально законен, например, "/" в Windows является неполным, поскольку не указана буква диска), или APR_EBADPATH, если корень просто недействителен. APR_SUCCESS возвращается, если путь к файлу является абсолютным.
 
-  **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L41):**
+  **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354):**
 
   ```lm2
   fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
@@ -702,11 +702,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe4c4aa63578b8c6).
 
-- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L226)
+- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L406)
 
   Установите путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L226):**
+  **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L406):**
 
   ```lm2
   fs\apr\filepath_set(input_path input_p)
@@ -729,13 +729,13 @@
 | `path`, `dirname` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pattern`, `callback`, `userdata`, `fno`, `count`, `perm`, `e`, `info` | Шаблон отбора, callback обхода и сведения о записи. Wanted выбирает поля метаданных; off задаёт позицию обхода, perm/mode — права создаваемого каталога. |
 
-- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2742)
+- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3442)
 
   Создайте каталог и все отсутствующие родительские каталоги.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2742):**
+  **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3442):**
 
   ```lm2
   fs\sdl\CreateDirectory(input_path)
@@ -747,13 +747,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d6836e2b5b1f093f).
 
-- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2971)
+- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3555)
 
   Создайте каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
+  **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3555):**
 
   ```lm2
   fs\sdl\CreateStorageDirectory(input_storage input_path)
@@ -765,13 +765,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_211db76e32ca46d5).
 
-- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2791)
+- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3476)
 
   Перечислите каталог с помощью callback.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2791):**
+  **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3476):**
 
   ```lm2
   fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
@@ -783,13 +783,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_305bc1c363fa4943).
 
-- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2914)
+- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3581)
 
   Перечислите каталог в контейнере хранения с помощью callback.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2914):**
+  **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3581):**
 
   ```lm2
   fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
@@ -801,13 +801,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_831715042406bdf8).
 
-- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3036)
+- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3736)
 
   Получите то, что система считает "current working directory.".
 
   **Результат:** string UTF-8  текущего рабочего каталога в нотации, зависящей от платформы. NULL, если есть проблемы. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3036):**
+  **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3736):**
 
   ```lm2
   fs\sdl\GetCurrentDirectory()
@@ -819,13 +819,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c6d6b69233691886).
 
-- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2824)
+- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3509)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2824):**
+  **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3509):**
 
   ```lm2
   fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
@@ -837,13 +837,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a7cbea0d7456677).
 
-- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2878)
+- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3628)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Вызывающая сторона должна передать возвращенный pointer на SDL_free, когда закончит с ним. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L2878):**
+  **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3628):**
 
   ```lm2
   fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
@@ -855,11 +855,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ea66b209feff787).
 
-- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3263)
+- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3991)
 
   Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
-  **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3263):**
+  **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3991):**
 
   ```lm2
   fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -871,11 +871,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_e73c615f884b2035).
 
-- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L882)
+- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1042)
 
   закрыть указанный каталог.
 
-  **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L882):**
+  **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1042):**
 
   ```lm2
   fs\apr\dir_close(input_thedir)
@@ -887,11 +887,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_520432253d0f410c).
 
-- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L116)
+- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L262)
 
   Создайте новый каталог в файловой системе.
 
-  **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L116):**
+  **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L262):**
 
   ```lm2
   fs\apr\dir_make(input_path input_perm input_pool)
@@ -903,11 +903,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d0740ae945ca9a98).
 
-- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L125)
+- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L271)
 
   Создает новый каталог в файловой системе, но ведет себя как «mkdir -p». Создает промежуточные каталоги по мере необходимости. Об ошибке не будет сообщено, если PATH уже существует.
 
-  **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L125):**
+  **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L271):**
 
   ```lm2
   fs\apr\dir_make_recursive(input_path input_perm input_pool)
@@ -919,11 +919,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9f33f97e584c1b1a).
 
-- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L630)
+- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L790)
 
   Откройте указанный каталог.
 
-  **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L630):**
+  **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L790):**
 
   ```lm2
   fs\apr\dir_open(input_new_dir input_dirname input_pool)
@@ -935,11 +935,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_58d3f8992031c0ae).
 
-- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L508)
+- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L668)
 
   Прочитайте следующую запись из указанного каталога. Никакой порядок прочитанных записей не гарантируется.
 
-  **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L508):**
+  **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L668):**
 
   ```lm2
   fs\apr\dir_read(input_finfo input_wanted input_thedir)
@@ -951,11 +951,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4ed769e871310094).
 
-- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L239)
+- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L419)
 
   Удалить каталог из файловой системы. Удаление используемого каталога (например, текущего рабочего каталога, или во время apr_dir_read, или с открытым файлом) не является переносимым.
 
-  **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L239):**
+  **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L419):**
 
   ```lm2
   fs\apr\dir_remove(input_path input_pool)
@@ -967,11 +967,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_be557cc404fa2da8).
 
-- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L888)
+- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1048)
 
   Перемотка каталога к первой записи.
 
-  **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L888):**
+  **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1048):**
 
   ```lm2
   fs\apr\dir_rewind(input_thedir)
@@ -983,11 +983,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8e52ae2a98e41d7b).
 
-- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L67)
+- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L380)
 
   Найдите существующий каталог, подходящий в качестве места временного хранения.
 
-  **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L67):**
+  **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L380):**
 
   ```lm2
   fs\apr\temp_dir_get(input_temp_dir input_p)
@@ -999,11 +999,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2fc657f8e04622e5).
 
-- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1147)
+- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1945)
 
   Изменить текущий каталог
 
-  **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1147):**
+  **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1945):**
 
   ```lm2
   fs\fatfs\f_chdir(input_path)
@@ -1015,11 +1015,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_f577d9c0633b09c8).
 
-- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1153)
+- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1951)
 
   Изменить текущий диск
 
-  **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1153):**
+  **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1951):**
 
   ```lm2
   fs\fatfs\f_chdrive(input_path)
@@ -1031,11 +1031,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_bd2f150a1217df5d).
 
-- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1402)
+- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1607)
 
   Найти первый файл
 
-  **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1402):**
+  **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1607):**
 
   ```lm2
   fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
@@ -1047,11 +1047,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_8ec1ca3dd8b399b6).
 
-- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1378)
+- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1583)
 
   Найти следующий файл
 
-  **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1378):**
+  **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1583):**
 
   ```lm2
   fs\fatfs\f_findnext(input_dp input_fno)
@@ -1063,11 +1063,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_b63876a51434d249).
 
-- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1159)
+- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1957)
 
   Создать подкаталог
 
-  **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1159):**
+  **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1957):**
 
   ```lm2
   fs\fatfs\f_mkdir(input_path)
@@ -1079,11 +1079,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_749028598b9b9a9c).
 
-- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2346)
+- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2812)
 
   Закрыть каталог
 
-  **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2346):**
+  **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2812):**
 
   ```lm2
   fs\littlefs\lfs_dir_close(input_lfs input_dir)
@@ -1095,11 +1095,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_888448bad9b79919).
 
-- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2383)
+- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2846)
 
   Открыть каталог
 
-  **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2383):**
+  **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2846):**
 
   ```lm2
   fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
@@ -1111,11 +1111,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d228af52ecc9100b).
 
-- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2398)
+- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2876)
 
   Прочитать запись в каталоге
 
-  **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2398):**
+  **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2876):**
 
   ```lm2
   fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
@@ -1127,11 +1127,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_45e9f601871c8e69).
 
-- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2353)
+- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2819)
 
   Измените положение каталога на начало каталога
 
-  **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2353):**
+  **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2819):**
 
   ```lm2
   fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
@@ -1143,11 +1143,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6ee038a45fe40691).
 
-- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2368)
+- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2861)
 
   Изменить положение каталога
 
-  **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2368):**
+  **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2861):**
 
   ```lm2
   fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
@@ -1159,11 +1159,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_83d833cf91e17ead).
 
-- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2334)
+- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2831)
 
   Вернуть позицию каталога
 
-  **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2334):**
+  **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2831):**
 
   ```lm2
   fs\littlefs\lfs_dir_tell(input_lfs input_dir)
@@ -1175,11 +1175,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_da313469df66e007).
 
-- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2186)
+- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2649)
 
   Создать каталог
 
-  **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
+  **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2649):**
 
   ```lm2
   fs\littlefs\lfs_mkdir(input_lfs input_path)
@@ -1204,11 +1204,11 @@
 | `filename` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pool`, `in`, `out`, `flags`, `blocking`, `std`, `pool_in`, `pool_out` | Концы pipe, режим ожидания и выбранный стандартный поток. Пулы памяти задают время жизни дескрипторов APR. |
 
-- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L102)
+- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L248)
 
   Создайте именованный канал.
 
-  **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L102):**
+  **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L248):**
 
   ```lm2
   fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
@@ -1220,11 +1220,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62db23e9835d74ca).
 
-- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L646)
+- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L806)
 
   открыть стандартную ошибку в виде pointer файла APR с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L646):**
+  **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L806):**
 
   ```lm2
   fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
@@ -1236,11 +1236,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_60246772f8fee89f).
 
-- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L655)
+- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L815)
 
   откройте стандартный ввод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L655):**
+  **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L815):**
 
   ```lm2
   fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
@@ -1252,11 +1252,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e9c73078a15e3a1).
 
-- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L664)
+- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L824)
 
   откройте стандартный вывод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L664):**
+  **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L824):**
 
   ```lm2
   fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
@@ -1268,11 +1268,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4690aacf9a0e88a0).
 
-- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L726)
+- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L886)
 
   Открыть стандартную ошибку как pointer файла apr. Единственная причина существования function apr_file_open_std* заключается в том, что в Windows не всегда есть stderr/out/in. Обычно это проблема новых версий Windows и служб.
 
-  **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L726):**
+  **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L886):**
 
   ```lm2
   fs\apr\file_open_stderr(input_thefile input_pool)
@@ -1284,11 +1284,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_31b5660a33f5ad6b).
 
-- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L733)
+- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L893)
 
   откройте стандартный ввод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L733):**
+  **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L893):**
 
   ```lm2
   fs\apr\file_open_stdin(input_thefile input_pool)
@@ -1300,11 +1300,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9ad779bc6b9d0370).
 
-- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L740)
+- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L900)
 
   откройте стандартный вывод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L740):**
+  **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L900):**
 
   ```lm2
   fs\apr\file_open_stdout(input_thefile input_pool)
@@ -1316,11 +1316,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fb0dab6eaaeb4e6c).
 
-- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L818)
+- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L978)
 
   Создайте анонимный канал. По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
-  **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L818):**
+  **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L978):**
 
   ```lm2
   fs\apr\file_pipe_create(input_in input_out input_pool)
@@ -1332,11 +1332,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7a96ecbcbc374075).
 
-- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L800)
+- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
 
-  **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L800):**
+  **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938):**
 
   ```lm2
   fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
@@ -1348,11 +1348,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cc8a7d22733b4991).
 
-- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L780)
+- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
 
-  **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L780):**
+  **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960):**
 
   ```lm2
   fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
@@ -1364,9 +1364,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0901a5455c854fd6).
 
-- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682)
+- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2182)
 
-  **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L1682):**
+  **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2182):**
 
   ```lm2
   fs\gb\file_get_standard(input_std)
@@ -1386,13 +1386,13 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `props`, `iface`, `userdata`, `override`, `org`, `app`, `folder` | Параметры SDL storage, реализация интерфейса и её userdata. Org/app выбирают пользовательский каталог, folder — один из системных каталогов. |
 
-- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3061)
+- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3761)
 
   Закрывает и освобождает контейнер для хранения.
 
   **Результат:** true, если контейнер был освобожден без ошибок, в противном случае — false; вызовите SDL_GetError() для получения дополнительной информации. Даже если function вернет ошибку, данные контейнера будут освобождены; ошибка носит исключительно информационный характер.
 
-  **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3061):**
+  **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3761):**
 
   ```lm2
   fs\sdl\CloseStorage(input_storage)
@@ -1404,13 +1404,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f851946feb817339).
 
-- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L2695)
+- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
 
   Находит наиболее подходящую папку пользователя для конкретной цели.
 
   **Результат:** либо string C с нулевым завершением, содержащая полный путь к папке, либо NULL, если произошла ошибка.
 
-  **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L2695):**
+  **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335):**
 
   ```lm2
   fs\sdl\GetUserFolder(input_folder)
@@ -1422,13 +1422,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ccbd93bc0c53f339).
 
-- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L2760)
+- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3460)
 
   Открывает контейнер для хранения локальной файловой системы.
 
   **Результат:** контейнер хранения файловой системы в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L2760):**
+  **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3460):**
 
   ```lm2
   fs\sdl\OpenFileStorage(input_path)
@@ -1440,13 +1440,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56af0fa2cf883a5a).
 
-- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L2775)
+- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3713)
 
   Открывает контейнер, используя интерфейс storage, предоставленный клиентом.
 
   **Результат:** контейнер хранения в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L2775):**
+  **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3713):**
 
   ```lm2
   fs\sdl\OpenStorage(input_iface input_userdata)
@@ -1458,13 +1458,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da91d02b23e15b1f).
 
-- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L2805)
+- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3490)
 
   Открывает контейнер файловой системы приложения, доступный read-only.
 
   **Результат:** контейнер для хранения титров в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L2805):**
+  **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3490):**
 
   ```lm2
   fs\sdl\OpenTitleStorage(input_override input_props)
@@ -1476,13 +1476,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_141aba106bb0a091).
 
-- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L2840)
+- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3525)
 
   Открывает контейнер для уникальной файловой системы пользователя для чтения/записи.
 
   **Результат:** контейнер пользовательского storage в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L2840):**
+  **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3525):**
 
   ```lm2
   fs\sdl\OpenUserStorage(input_org input_app input_props)
@@ -1502,11 +1502,11 @@
 | `path`, `filename`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `mode`, `flags`, `new_file`, `old_file`, `flag`, `perm`, `newf`, `templ` | Режим открытия/права, исходный и новый дескриптор при dup, шаблон временного имени и конфигурация файлового буфера. |
 
-- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3276)
+- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L4022)
 
   Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
-  **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3276):**
+  **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L4022):**
 
   ```lm2
   fs\spiffs\SPIFFS_close(input_fs input_fh)
@@ -1518,11 +1518,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_173f1b6ea97c8787).
 
-- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L3679)
+- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4379)
 
   Закрывает stream каталога
 
-  **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L3679):**
+  **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4379):**
 
   ```lm2
   fs\spiffs\SPIFFS_closedir(input_d)
@@ -1534,11 +1534,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d1d0605692f34462).
 
-- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3162)
+- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3942)
 
   Создает новый файл.
 
-  **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3162):**
+  **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3942):**
 
   ```lm2
   fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -1550,11 +1550,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_3b805087fd28709b).
 
-- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3227)
+- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3927)
 
   Открывает/создает файл.
 
-  **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3227):**
+  **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3927):**
 
   ```lm2
   fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -1566,11 +1566,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_7828c9983e54fee1).
 
-- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L3484)
+- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4230)
 
   Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
-  **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L3484):**
+  **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4230):**
 
   ```lm2
   fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -1582,11 +1582,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_6b5a3d4c7e487728).
 
-- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3179)
+- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3894)
 
   Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
-  **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3179):**
+  **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3894):**
 
   ```lm2
   fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -1598,11 +1598,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9455808d5c3552c4).
 
-- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L910)
+- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1070)
 
   Закройте указанный файл.
 
-  **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L910):**
+  **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1070):**
 
   ```lm2
   fs\apr\file_close(input_file)
@@ -1614,11 +1614,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4fc11637ae78cc36).
 
-- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L701)
+- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L861)
 
   Дублируйте указанный file descriptor. *new_file должен указывать на действительный apr_file_t или указывать на NULL.
 
-  **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L701):**
+  **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L861):**
 
   ```lm2
   fs\apr\file_dup(input_new_file input_old_file input_p)
@@ -1630,11 +1630,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c0b7800318bdd098).
 
-- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L463)
+- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L593)
 
   Дублируйте указанный file descriptor и закройте исходный new_file, который должен указывать на действительный apr_file_t. Это не может быть NULL.
 
-  **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L463):**
+  **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L593):**
 
   ```lm2
   fs\apr\file_dup2(input_new_file input_old_file input_p)
@@ -1646,11 +1646,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec633c45883679ca).
 
-- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L758)
+- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L918)
 
   Открыть временный файл
 
-  **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L758):**
+  **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L918):**
 
   ```lm2
   fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
@@ -1662,11 +1662,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d52131b97f4ac852).
 
-- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L686)
+- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
   Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные. По умолчанию — без буферизации #APR_FOPEN_EXCL возвращает ошибку, если #APR_FOPEN_CREATE и файл существует #APR_FOPEN_DELONCLOSE удалить файл после закрытия #APR_FOPEN_XTHREAD Платформо-зависимый тег для открытия файла для использования в нескольких thread #APR_FOPEN_SHARELOCK Платформо-зависимая поддержка для блокировки чтения/записи более высокого уровня для поддержки записи между процессом/машинами #APR_FOPEN_NOCLEANUP Не регистрировать очистку с пулом, переданным в argument `pool` (см. ниже). #APR_FOPEN_SENDFILE_ENABLED Открыть с соответствующей семантикой платформы для операции отправки файла. Только рекомендация, apr_socket_sendfile не проверяет этот flag #APR_FOPEN_LARGEFILE flag зависимости от платформы для включения поддержки больших файлов, см. предупреждение ниже #APR_FOPEN_SPARSE flag зависимости от платформы для включения поддержки разреженных файлов, см. предупреждение ниже #APR_FOPEN_NONBLOCK flag зависимости от платформы для включения неблокирующего файла io Если параметр #APR_FPROT_OS_DEFAULT и файл создается, соответствующий будут использоваться разрешения по умолчанию. По умолчанию возвращаемый file descriptor не будет наследоваться дочерними процессами, созданными apr_proc_create(). Это можно изменить с помощью apr_file_inherit_set().
 
-  **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L686):**
+  **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L846):**
 
   ```lm2
   fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
@@ -1678,11 +1678,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d1827ef6050e00ff).
 
-- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1581)
+- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1900)
 
   Закрыть открытый файловый object
 
-  **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1581):**
+  **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1900):**
 
   ```lm2
   fs\fatfs\f_close(input_fp)
@@ -1694,11 +1694,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_40d9de916f340e83).
 
-- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1570)
+- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1889)
 
   Закрыть открытый каталог
 
-  **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1570):**
+  **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1889):**
 
   ```lm2
   fs\fatfs\f_closedir(input_dp)
@@ -1710,11 +1710,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_1ba4f53c16859693).
 
-- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1477)
+- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1729)
 
   Открыть или создать файл
 
-  **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1477):**
+  **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1729):**
 
   ```lm2
   fs\fatfs\f_open(input_fp input_path input_mode)
@@ -1726,11 +1726,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_9e5d0e73fde725df).
 
-- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1365)
+- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1620)
 
   Открыть каталог
 
-  **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1365):**
+  **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1620):**
 
   ```lm2
   fs\fatfs\f_opendir(input_dp input_path)
@@ -1742,9 +1742,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_8f202c6ecdab47c7).
 
-- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947)
+- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2456)
 
-  **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1947):**
+  **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2456):**
 
   ```lm2
   fs\gb\file_close(input_file)
@@ -1756,9 +1756,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8d2ef6134158117).
 
-- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826)
+- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2262)
 
-  **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L1826):**
+  **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2262):**
 
   ```lm2
   fs\gb\file_create(input_file input_filename)
@@ -1770,9 +1770,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_03e369028914cfcf).
 
-- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832)
+- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2268)
 
-  **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L1832):**
+  **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2268):**
 
   ```lm2
   fs\gb\file_open(input_file input_filename)
@@ -1784,9 +1784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_02cce8b6e229675f).
 
-- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780)
+- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2346)
 
-  **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L1780):**
+  **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2346):**
 
   ```lm2
   fs\gb\file_open_mode(input_file input_mode input_filename)
@@ -1798,11 +1798,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b59661983b80b74f).
 
-- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2430)
+- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2889)
 
   Закрыть файл
 
-  **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2430):**
+  **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2889):**
 
   ```lm2
   fs\littlefs\lfs_file_close(input_lfs input_file)
@@ -1814,11 +1814,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fac298f7bfa02e40).
 
-- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2510)
+- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2939)
 
   Открыть файл
 
-  **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2510):**
+  **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2939):**
 
   ```lm2
   fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
@@ -1830,11 +1830,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_690940a9fd865800).
 
-- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2529)
+- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2958)
 
   Открыть файл с дополнительной конфигурацией
 
-  **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2529):**
+  **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2958):**
 
   ```lm2
   fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
@@ -1854,11 +1854,11 @@
 | `fname`, `filename`, `from_path`, `to_path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `data`, `key`, `perms`, `buffer`, `bufsize`, `cleanup`, `attributes`, `attr_mask` | Буферизация и пользовательские данные файла, callback очистки/события, права и маска изменяемых атрибутов. Offset/bytes задают перемещение позиции. |
 
-- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L3396)
+- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4076)
 
   Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
 
-  **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L3396):**
+  **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4076):**
 
   ```lm2
   fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -1870,11 +1870,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_f1174040a3d05cbb).
 
-- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L189)
+- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L307)
 
   Добавить указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости. Обратите внимание, что расширенные разрешения файловой системы, такие как списки ACL, не дублируются этим API. Целевые разрешения (включая дублирование разрешений исходного файла) назначаются только в том случае, если целевой файл еще не существует.
 
-  **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L189):**
+  **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L307):**
 
   ```lm2
   fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
@@ -1886,11 +1886,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_81ded4b79e7ab9c0).
 
-- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L87)
+- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L220)
 
   Установить атрибуты указанного файла. #APR_FILE_ATTR_READONLY — сделать файл доступным только для чтения. #APR_FILE_ATTR_EXECUTABLE — сделать файл исполняемым. #APR_FILE_ATTR_HIDDEN — сделать файл скрытым. Эту function следует использовать вместо явного манипулирования разрешениями файла, поскольку операции по предоставлению этих атрибутов зависят от платформы и могут включать в себя нечто большее, чем просто установку bit разрешений.
 
-  **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L87):**
+  **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L220):**
 
   ```lm2
   fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
@@ -1902,11 +1902,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b082afbc4ce7eb92).
 
-- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L493)
+- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L623)
 
   Дать указанному file handle apr новый buffer. Можно добавить buffer к ранее небуферизованным file handle, flag #APR_FOPEN_BUFFERED будет добавлен к flag file handle. Аналогично, с argument buffer=NULL и bufsize=0 можно сделать ранее буферизованный file handle небуферизованным.
 
-  **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L493):**
+  **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L623):**
 
   ```lm2
   fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
@@ -1918,11 +1918,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac9e30e222cf1ef1).
 
-- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L599)
+- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L759)
 
   Возвращает данные, связанные с текущим файлом.
 
-  **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L599):**
+  **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L759):**
 
   ```lm2
   fs\apr\file_data_get(input_data input_key input_file)
@@ -1934,11 +1934,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9492d6c0968a0290).
 
-- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L429)
+- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L559)
 
   Установите данные, связанные с текущим файлом.
 
-  **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L429):**
+  **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L559):**
 
   ```lm2
   fs\apr\file_data_set(input_file input_data input_key input_cleanup)
@@ -1950,13 +1950,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1b34cac6d3ac8dda).
 
-- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L900)
+- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1060)
 
   Получите flag, которые были переданы в apr_file_open() при открытии файла.
 
   **Результат:** apr_int32_t flag
 
-  **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L900):**
+  **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1060):**
 
   ```lm2
   fs\apr\file_flags_get(input_f)
@@ -1968,11 +1968,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1046752e221e8a0b).
 
-- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L54)
+- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L367)
 
   вернуть имя текущего файла.
 
-  **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L54):**
+  **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L367):**
 
   ```lm2
   fs\apr\file_name_get(input_new_path input_thefile)
@@ -1984,11 +1984,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5bd3395cb8ed3871).
 
-- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L138)
+- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L233)
 
   установить bit разрешения указанного файла.
 
-  **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L138):**
+  **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L233):**
 
   ```lm2
   fs\apr\file_perms_set(input_fname input_perms)
@@ -2000,11 +2000,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_57f929965ebd4766).
 
-- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L711)
+- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L871)
 
   Переместить указанный file descriptor в новый пул. В отличие от apr_file_dup2(), эта function не выполняет операцию OS dup() над базовым descriptor; он просто перемещает оболочку descriptor apr_file_t в новый пул. Новый пул не обязательно должен быть предком пула old_file. После вызова этой function old_file использовать нельзя.
 
-  **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L711):**
+  **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L871):**
 
   ```lm2
   fs\apr\file_setaside(input_new_file input_old_file input_p)
@@ -2016,11 +2016,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_27b8c0e3e4ff41ed).
 
-- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L293)
+- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L453)
 
   Усечь длину файла до указанного offset. offset файла для чтения/записи изменяется на offset.
 
-  **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L293):**
+  **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L453):**
 
   ```lm2
   fs\apr\file_trunc(input_fp input_offset)
@@ -2032,11 +2032,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c74c947e0c5d767e).
 
-- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1212)
+- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1531)
 
   Разделите физический диск на несколько разделов
 
-  **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1212):**
+  **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1531):**
 
   ```lm2
   fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
@@ -2048,11 +2048,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_ac57f737ccf36558).
 
-- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1114)
+- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1424)
 
   Установить текущую кодовую страницу
 
-  **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1114):**
+  **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1424):**
 
   ```lm2
   fs\fatfs\f_setcp(input_cp)
@@ -2064,9 +2064,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_162b2d1a5b8bec64).
 
-- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984)
+- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2484)
 
-  **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L1984):**
+  **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2484):**
 
   ```lm2
   fs\gb\file_free_contents(input_fc)
@@ -2078,9 +2078,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_761b154322dc8fd6).
 
-- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938)
+- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2438)
 
-  **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L1938):**
+  **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2438):**
 
   ```lm2
   fs\gb\file_has_changed(input_file)
@@ -2092,9 +2092,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dee8d3e8285f6394).
 
-- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694)
+- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2064)
 
-  **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L1694):**
+  **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2064):**
 
   ```lm2
   fs\gb\file_move(input_existing_filename input_new_filename)
@@ -2106,9 +2106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_474004d76d4a09e4).
 
-- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975)
+- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2447)
 
-  **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L1975):**
+  **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2447):**
 
   ```lm2
   fs\gb\file_name(input_file)
@@ -2120,9 +2120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ec3d9848c7b259b0).
 
-- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766)
+- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2332)
 
-  **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L1766):**
+  **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2332):**
 
   ```lm2
   fs\gb\file_new(input_file input_fd input_ops input_filename)
@@ -2134,9 +2134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c4b9bf1c4e91af21).
 
-- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792)
+- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2358)
 
-  **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L1792):**
+  **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2358):**
 
   ```lm2
   fs\gb\file_skip(input_file input_bytes)
@@ -2160,13 +2160,13 @@
 | `buffer`, `size`, `len`, `buf`, `buff`, `nbytes`, `bytes_read`, `destination` | Буфер назначения и запрошенное число байтов. Bytes_read/br или счётчик API принимает фактически прочитанный объём, который может быть меньше запроса. |
 | `offset`, `whence`, `ch`, `offs`, `off`, `ofs`, `fptr`, `where` | Смещение и основание seek, либо место для одного символа. Zero_terminate выбирает добавление NUL в соответствующем варианте чтения строки. |
 
-- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2997)
+- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3698)
 
   Синхронно прочитать файл из контейнера хранения в buffer, предоставленный клиентом.
 
   **Результат:** true, если файл был прочитан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2997):**
+  **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3698):**
 
   ```lm2
   fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
@@ -2178,13 +2178,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aa12b3b3e250ad1a).
 
-- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3068)
+- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3768)
 
   Проверяет, готов ли контейнер для хранения к использованию.
 
   **Результат:** true, если контейнер готов, и false в противном случае.
 
-  **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3068):**
+  **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3768):**
 
   ```lm2
   fs\sdl\StorageReady(input_storage)
@@ -2196,11 +2196,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6408e5f648424621).
 
-- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3283)
+- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L4029)
 
   Проверьте, достиг ли EOF.
 
-  **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3283):**
+  **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L4029):**
 
   ```lm2
   fs\spiffs\SPIFFS_eof(input_fs input_fh)
@@ -2212,11 +2212,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cb9acf17835425ae).
 
-- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L3349)
+- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4179)
 
   Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
-  **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L3349):**
+  **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4179):**
 
   ```lm2
   fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -2228,13 +2228,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5cc8653fdc3557d3).
 
-- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L3414)
+- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4109)
 
   Читает из заданного дескриптора файла.
 
   **Результат:** количество прочитанных byte или -1 в случае ошибки
 
-  **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
+  **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4109):**
 
   ```lm2
   fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -2246,13 +2246,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5066c634cb8c45e1).
 
-- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3134)
+- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3834)
 
   Считывает каталог в заданную структуру spifs_dirent.
 
   **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
-  **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3134):**
+  **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3834):**
 
   ```lm2
   fs\spiffs\SPIFFS_readdir(input_d input_e)
@@ -2264,11 +2264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_b4ad350957b1335f).
 
-- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3314)
+- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L4060)
 
   Получить позицию в файле.
 
-  **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3314):**
+  **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L4060):**
 
   ```lm2
   fs\spiffs\SPIFFS_tell(input_fs input_fh)
@@ -2280,11 +2280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_fd1061728c57b3a0).
 
-- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L920)
+- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1080)
 
   Мы находимся в конце файла. Возвращает #APR_EOF, если мы находимся в конце файла, в противном случае — #APR_SUCCESS.
 
-  **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L920):**
+  **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1080):**
 
   ```lm2
   fs\apr\file_eof(input_fptr)
@@ -2296,11 +2296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac8f030924868b5c).
 
-- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L570)
+- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L730)
 
   Прочитать символ из указанного файла.
 
-  **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L570):**
+  **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L730):**
 
   ```lm2
   fs\apr\file_getc(input_ch input_thefile)
@@ -2312,11 +2312,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_19695abc2f106907).
 
-- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L557)
+- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L717)
 
   Прочитать строку из указанного файла. buffer будет завершен NUL, если в нем сохранены какие-либо символы. Новая строка в конце строки не будет удалена.
 
-  **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L557):**
+  **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L717):**
 
   ```lm2
   fs\apr\file_gets(input_str input_len input_thefile)
@@ -2328,11 +2328,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d47bd9b96bb6d82a).
 
-- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L447)
+- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L577)
 
   Считать данные из указанного файла. apr_file_read() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, считываются все доступные данные. Третий argument изменен, чтобы отразить количество прочитанных byte. Если char был возвращен в stream через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L447):**
+  **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L577):**
 
   ```lm2
   fs\apr\file_read(input_thefile input_buf input_nbytes)
@@ -2344,11 +2344,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7316e6875aa50689).
 
-- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L412)
+- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L542)
 
   Считайте данные из указанного файла, гарантируя, что buffer заполнен перед возвратом. apr_file_read_full() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, процесс/поток будет заблокирован до тех пор, пока они не станут доступны или не будет достигнут EOF. Если char был возвращен в поток через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L412):**
+  **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L542):**
 
   ```lm2
   fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
@@ -2360,11 +2360,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_df6e4d6aaea5281c).
 
-- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L310)
+- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L470)
 
   Переместить offset файла чтения/записи на указанный byte внутри файла. #APR_SET — установить offset на offset #APR_CUR — добавить offset к текущей позиции #APR_END — добавить offset к текущему размеру файла Третий argument изменяется и становится offset, на которое фактически переместился pointer.
 
-  **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L310):**
+  **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L470):**
 
   ```lm2
   fs\apr\file_seek(input_thefile input_where input_offset)
@@ -2376,11 +2376,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12cbfb044421a2ec).
 
-- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L266)
+- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L200)
 
   Поместите символ обратно в указанный stream.
 
-  **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L266):**
+  **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L200):**
 
   ```lm2
   fs\apr\file_ungetc(input_ch input_thefile)
@@ -2392,11 +2392,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_077f3893eb90d63e).
 
-- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1524)
+- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1742)
 
   Получить текущий каталог
 
-  **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1524):**
+  **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1742):**
 
   ```lm2
   fs\fatfs\f_getcwd(input_buff input_len)
@@ -2408,11 +2408,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_7191cb83e00d0cab).
 
-- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1539)
+- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1757)
 
   Получить string из файла
 
-  **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1539):**
+  **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1757):**
 
   ```lm2
   fs\fatfs\f_gets(input_buff input_len input_fp)
@@ -2424,11 +2424,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_0f9485a2f0b0de64).
 
-- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1430)
+- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1648)
 
   Переместить pointer файла файлового object
 
-  **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1430):**
+  **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1648):**
 
   ```lm2
   fs\fatfs\f_lseek(input_fp input_ofs)
@@ -2440,11 +2440,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_52fdb19ad85e85a2).
 
-- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1511)
+- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1714)
 
   Чтение данных из файла
 
-  **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1511):**
+  **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1714):**
 
   ```lm2
   fs\fatfs\f_read(input_fp input_buff input_btr input_br)
@@ -2456,11 +2456,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_59fbb6e1ff4223b9).
 
-- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1385)
+- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1590)
 
   Чтение элемента каталога
 
-  **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1385):**
+  **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1590):**
 
   ```lm2
   fs\fatfs\f_readdir(input_dp input_fno)
@@ -2472,9 +2472,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_4d5f0efef7654c48).
 
-- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894)
+- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2394)
 
-  **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L1894):**
+  **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2394):**
 
   ```lm2
   fs\gb\file_read(input_file input_buffer input_size)
@@ -2486,9 +2486,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_144a5a6b55ac0d77).
 
-- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910)
+- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2410)
 
-  **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L1910):**
+  **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2410):**
 
   ```lm2
   fs\gb\file_read_at(input_file input_buffer input_size input_offset)
@@ -2500,9 +2500,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6df142cd4568c230).
 
-- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928)
+- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2428)
 
-  **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1928):**
+  **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2428):**
 
   ```lm2
   fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
@@ -2514,9 +2514,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4266d094b7a15631).
 
-- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736)
+- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2250)
 
-  **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L1736):**
+  **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2250):**
 
   ```lm2
   fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
@@ -2528,9 +2528,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_116d1014a0058092).
 
-- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803)
+- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2369)
 
-  **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L1803):**
+  **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2369):**
 
   ```lm2
   fs\gb\file_seek(input_file input_offset)
@@ -2542,9 +2542,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_50077bcd4d58b0e3).
 
-- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956)
+- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2465)
 
-  **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L1956):**
+  **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2465):**
 
   ```lm2
   fs\gb\file_seek_to_end(input_file)
@@ -2556,9 +2556,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0aaf7e7296ef4ae3).
 
-- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966)
+- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2475)
 
-  **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L1966):**
+  **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2475):**
 
   ```lm2
   fs\gb\file_tell(input_file)
@@ -2570,11 +2570,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_bc5e55abee7354fd).
 
-- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2546)
+- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L3024)
 
   Чтение данных из файла
 
-  **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2546):**
+  **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L3024):**
 
   ```lm2
   fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
@@ -2586,11 +2586,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_10fd33f8982a93bb).
 
-- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2437)
+- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2896)
 
   Измените положение файла на начало файла
 
-  **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2437):**
+  **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2896):**
 
   ```lm2
   fs\littlefs\lfs_file_rewind(input_lfs input_file)
@@ -2602,11 +2602,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_1ce652a11d5ec996).
 
-- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2476)
+- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L3007)
 
   Изменить положение файла
 
-  **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2476):**
+  **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L3007):**
 
   ```lm2
   fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
@@ -2618,11 +2618,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fd0262a1d612a677).
 
-- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2418)
+- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2922)
 
   Вернуть позицию файла
 
-  **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2418):**
+  **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2922):**
 
   ```lm2
   fs\littlefs\lfs_file_tell(input_lfs input_file)
@@ -2644,11 +2644,11 @@
 ```lm2
 Examples:
     usage:
-        @c.spiffs: fs
-        c.spiffs_file: fh
+        @fs\spiffs\spiffs: fs
+        fs\spiffs\spiffs_file: fh
         @: buf
-        c.s32_t: len
-        return: c.s32_t
+        fs\spiffs\s32_t: len
+        return: fs\spiffs\s32_t
         run:
             return: fs\SPIFFS_read(fs fh buf len)
 ```
@@ -2676,7 +2676,7 @@ Examples:
 | --- | --- |
 | The three file bytes; no terminator is added. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L66) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L88)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L89)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2690,11 +2690,11 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.FIL: fp
+        @fs\fatfs\FIL: fp
         @: buff
-        c.UINT: btr
-        @c.UINT: br
-        return: c.FRESULT
+        fs\fatfs\UINT: btr
+        @fs\fatfs\UINT: br
+        return: fs\fatfs\FRESULT
         run:
             return: fs\f_read(fp buff btr br)
 ```
@@ -2723,7 +2723,7 @@ Examples:
 | EOF truncates the requested count to the three bytes actually available. | `3` |
 | The file's exact bytes; the API does not append a string terminator. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[76, 77, 88]` |
 
-[Пример LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L95)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L68) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L96)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2739,13 +2739,13 @@ Examples:
 | `size`, `buffer`, `nbytes`, `buf`, `bytes_written`, `vec`, `nvec`, `source` | Исходные байты и их число; bytes_written/bf принимает реально записанный объём. Vec/nvec задаёт массив буферов для writev. |
 | `str`, `offset`, `varargs`, `fsz`, `new_size`, `format`, `ch` | Позиция записи или новый размер файла; format/varargs и str/ch задают форматируемый текст, строку или символ. |
 
-- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L2709)
+- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3409)
 
   Скопируйте файл.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L2709):**
+  **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3409):**
 
   ```lm2
   fs\sdl\CopyFile(input_oldpath input_newpath)
@@ -2757,13 +2757,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_488ec7a9ef294808).
 
-- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2948)
+- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3597)
 
   Скопируйте файл в записываемый контейнер для хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
+  **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3597):**
 
   ```lm2
   fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
@@ -2775,13 +2775,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_591e50dac0874ec8).
 
-- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2932)
+- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3646)
 
   Синхронно записать файл из memory клиента в контейнер хранения.
 
   **Результат:** true, если файл был записан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L2932):**
+  **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3646):**
 
   ```lm2
   fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
@@ -2793,11 +2793,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95b9256cd3268895).
 
-- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3290)
+- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L4036)
 
   Сбрасывает все ожидающие операции записи из cache для данного файла.
 
-  **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3290):**
+  **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L4036):**
 
   ```lm2
   fs\spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -2809,11 +2809,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbcbaa717885764c).
 
-- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3297)
+- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L4043)
 
   Удаляет файл по дескриптору файла
 
-  **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3297):**
+  **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L4043):**
 
   ```lm2
   fs\spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -2825,13 +2825,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_b0f084af325fcfbc).
 
-- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L3365)
+- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4195)
 
   Усекает файл до заданного размера
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L3365):**
+  **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4195):**
 
   ```lm2
   fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -2843,11 +2843,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_00062190d14f2844).
 
-- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3147)
+- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3847)
 
   Удаляет файл по пути
 
-  **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3147):**
+  **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3847):**
 
   ```lm2
   fs\spiffs\SPIFFS_remove(input_fs input_path)
@@ -2859,11 +2859,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d73c4f68368b6d7d).
 
-- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3242)
+- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3862)
 
   Переименовывает файл
 
-  **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3242):**
+  **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3862):**
 
   ```lm2
   fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -2875,13 +2875,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_4fdf5f03beb3949b).
 
-- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L3424)
+- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4119)
 
   Записывает в заданный дескриптор файла.
 
   **Результат:** количество записанных byte или -1 в случае ошибки
 
-  **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L3424):**
+  **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4119):**
 
   ```lm2
   fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
@@ -2893,11 +2893,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9d3ee9e9dc17d877).
 
-- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L200)
+- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L318)
 
   Скопируйте указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости.
 
-  **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L200):**
+  **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L318):**
 
   ```lm2
   fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
@@ -2909,11 +2909,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_622f6a0911a2975c).
 
-- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L940)
+- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1100)
 
   Перенесите все измененные данные файла на диск.
 
-  **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L940):**
+  **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1100):**
 
   ```lm2
   fs\apr\file_datasync(input_thefile)
@@ -2925,11 +2925,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a844364560d5893).
 
-- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L946)
+- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1106)
 
   Очистите buffer файла.
 
-  **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L946):**
+  **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1106):**
 
   ```lm2
   fs\apr\file_flush(input_thefile)
@@ -2941,11 +2941,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_16b398c43792622f).
 
-- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L20)
+- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
 
   Создайте жесткую ссылку на указанный файл. Оба файла должны находиться на одном устройстве.
 
-  **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L20):**
+  **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L170):**
 
   ```lm2
   fs\apr\file_link(input_from_path input_to_path)
@@ -2969,11 +2969,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6556b8497bfb4ee7).
 
-- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L259)
+- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L193)
 
   Записать символ в указанный файл.
 
-  **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L259):**
+  **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L193):**
 
   ```lm2
   fs\apr\file_putc(input_ch input_thefile)
@@ -2985,11 +2985,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dabc8e32d904d8aa).
 
-- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L213)
+- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L393)
 
   Запишите string в указанный файл.
 
-  **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L213):**
+  **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L393):**
 
   ```lm2
   fs\apr\file_puts(input_str input_thefile)
@@ -3001,11 +3001,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8b179abc63941d00).
 
-- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L246)
+- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L426)
 
   Удалить указанный файл. Если файл открыт, он не будет удален, пока не будут закрыты все instance.
 
-  **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L246):**
+  **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L426):**
 
   ```lm2
   fs\apr\file_remove(input_path input_pool)
@@ -3017,11 +3017,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70800fd3450d4b86).
 
-- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L168)
+- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L333)
 
   Переименуйте указанный файл.
 
-  **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L168):**
+  **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L333):**
 
   ```lm2
   fs\apr\file_rename(input_from_path input_to_path input_pool)
@@ -3033,11 +3033,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_03437c3735bb5f9b).
 
-- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L952)
+- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1112)
 
   Перенесите все измененные данные и метаданные файла на диск.
 
-  **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L952):**
+  **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1112):**
 
   ```lm2
   fs\apr\file_sync(input_thefile)
@@ -3049,11 +3049,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2eba101bfc2753c6).
 
-- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L377)
+- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L507)
 
   Записать данные в указанный файл. apr_file_write() будет записывать указанное количество byte, но не больше. Если OS не может записать столько byte, он запишет столько, сколько сможет. Третий argument изменен, чтобы отразить * количество записанных byte.
 
-  **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L377):**
+  **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L507):**
 
   ```lm2
   fs\apr\file_write(input_thefile input_buf input_nbytes)
@@ -3065,11 +3065,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb33ed27d5708a6e).
 
-- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L360)
+- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L490)
 
   Запишите данные в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_write_full() будет записывать указанное количество byte, но не больше. Если OS не может записать такое количество byte, процесс/thread будет заблокирован до тех пор, пока они не смогут быть записаны. Исключительная ошибка, такая как "out of space" или "pipe closed", завершится ошибкой.
 
-  **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L360):**
+  **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L490):**
 
   ```lm2
   fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
@@ -3081,11 +3081,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_defbdecafd6ab312).
 
-- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L329)
+- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L642)
 
   Записать данные из array iovec в указанный файл. Возможна запись как byte, так и возврат ошибки. #APR_EINTR никогда не возвращается.
 
-  **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L329):**
+  **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L642):**
 
   ```lm2
   fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
@@ -3097,11 +3097,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3886f11bc50ef52a).
 
-- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L340)
+- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L653)
 
   Запишите данные из array iovec в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_writev_full() доступен, даже если базовая операционная система не поддерживает writev().
 
-  **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L340):**
+  **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L653):**
 
   ```lm2
   fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
@@ -3113,11 +3113,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_263aea955ed78401).
 
-- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1445)
+- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1663)
 
   Выделить файлу непрерывный блок
 
-  **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1445):**
+  **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1663):**
 
   ```lm2
   fs\fatfs\f_expand(input_fp input_fsz input_opt)
@@ -3129,11 +3129,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_d54c3636327add94).
 
-- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1462)
+- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1697)
 
   Пересылать данные в stream
 
-  **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1462):**
+  **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1697):**
 
   ```lm2
   fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
@@ -3155,11 +3155,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_2dd15c3e258451ba).
 
-- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1238)
+- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1557)
 
   Поместить символ в файл
 
-  **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1238):**
+  **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1557):**
 
   ```lm2
   fs\fatfs\f_putc(input_c input_fp)
@@ -3171,11 +3171,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_0a164f301bf89b8c).
 
-- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1324)
+- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1800)
 
   Поместите string в файл
 
-  **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1324):**
+  **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1800):**
 
   ```lm2
   fs\fatfs\f_puts(input_str input_cp)
@@ -3187,11 +3187,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_d1566d0689001688).
 
-- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1137)
+- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1935)
 
   Переименовать/переместить файл или каталог
 
-  **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1137):**
+  **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1935):**
 
   ```lm2
   fs\fatfs\f_rename(input_path_old input_path_new)
@@ -3203,11 +3203,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_88250c5e2d917287).
 
-- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1587)
+- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1906)
 
   Очистить кэшированные данные записывающего файла
 
-  **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1587):**
+  **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1906):**
 
   ```lm2
   fs\fatfs\f_sync(input_fp)
@@ -3219,11 +3219,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_70c715ab40f8b4d8).
 
-- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1593)
+- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1912)
 
   Обрезать файл
 
-  **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1593):**
+  **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1912):**
 
   ```lm2
   fs\fatfs\f_truncate(input_fp)
@@ -3235,11 +3235,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_414c58f1bb7b512d).
 
-- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1165)
+- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1963)
 
   Удалить существующий файл или каталог
 
-  **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1165):**
+  **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1963):**
 
   ```lm2
   fs\fatfs\f_unlink(input_path)
@@ -3251,11 +3251,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_cb32b6184aa1540f).
 
-- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1494)
+- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1680)
 
   Записать данные в файл
 
-  **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1494):**
+  **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1680):**
 
   ```lm2
   fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
@@ -3267,9 +3267,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_39ebf2fc77beda30).
 
-- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750)
+- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236)
 
-  **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L1750):**
+  **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2236):**
 
   ```lm2
   fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
@@ -3281,9 +3281,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1559058ac8a22cb6).
 
-- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703)
+- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2073)
 
-  **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L1703):**
+  **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2073):**
 
   ```lm2
   fs\gb\file_remove(input_filename)
@@ -3295,9 +3295,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a60b72607ee02635).
 
-- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814)
+- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2380)
 
-  **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1814):**
+  **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2380):**
 
   ```lm2
   fs\gb\file_truncate(input_file input_size)
@@ -3309,9 +3309,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7fa0e0d40894c993).
 
-- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864)
+- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2282)
 
-  **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L1864):**
+  **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2282):**
 
   ```lm2
   fs\gb\file_write(input_file input_buffer input_size)
@@ -3323,9 +3323,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e49789aceb5d7098).
 
-- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880)
+- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2298)
 
-  **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L1880):**
+  **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2298):**
 
   ```lm2
   fs\gb\file_write_at(input_file input_buffer input_size input_offset)
@@ -3337,9 +3337,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_96319c4b6766be36).
 
-- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850)
+- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2316)
 
-  **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L1850):**
+  **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2316):**
 
   ```lm2
   fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
@@ -3351,11 +3351,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_24ae88842ef7d9bb).
 
-- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2444)
+- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2903)
 
   Синхронизировать файл в storage
 
-  **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2444):**
+  **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2903):**
 
   ```lm2
   fs\littlefs\lfs_file_sync(input_lfs input_file)
@@ -3367,11 +3367,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fbd86351756b9f08).
 
-- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2459)
+- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2990)
 
   Усекает размер файла до указанного размера
 
-  **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2459):**
+  **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2990):**
 
   ```lm2
   fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
@@ -3383,11 +3383,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_aaa6f67f738228e6).
 
-- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2493)
+- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2975)
 
   Записать данные в файл
 
-  **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2493):**
+  **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2975):**
 
   ```lm2
   fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
@@ -3399,11 +3399,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9de086690de004a7).
 
-- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2193)
+- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2656)
 
   Удаляет файл или каталог
 
-  **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2193):**
+  **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2656):**
 
   ```lm2
   fs\littlefs\lfs_remove(input_lfs input_path)
@@ -3415,11 +3415,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_7e16810b5cc7fb9c).
 
-- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2208)
+- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2701)
 
   Удаляет пользовательский атрибут
 
-  **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
+  **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2701):**
 
   ```lm2
   fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
@@ -3431,11 +3431,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_605604dc0f4d5f20).
 
-- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2223)
+- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2671)
 
   Переименуйте или переместите файл или каталог
 
-  **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2223):**
+  **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2671):**
 
   ```lm2
   fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
@@ -3458,13 +3458,13 @@ Examples:
 | `path`, `filepath`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `finfo`, `fno`, `meta`, `wanted`, `timeout`, `buffer`, `size`, `info` | Метаданные/атрибуты файла и маска запрашиваемых полей; mtime задаёт время изменения, total/used получают ёмкость и занятый объём хранилища. |
 
-- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3013)
+- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3680)
 
   Запрос размера файла в контейнере хранения.
 
   **Результат:** true, если файл может быть запрошен, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3013):**
+  **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3680):**
 
   ```lm2
   fs\sdl\GetStorageFileSize(input_storage input_path input_length)
@@ -3476,11 +3476,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12abf134a1feb7ab).
 
-- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L3464)
+- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4159)
 
   Получает статус файла по дескриптору файла
 
-  **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L3464):**
+  **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4159):**
 
   ```lm2
   fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -3492,11 +3492,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5234e69ce0b9efd2).
 
-- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L3329)
+- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4091)
 
   Обновляет метаданные файла
 
-  **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L3329):**
+  **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4091):**
 
   ```lm2
   fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -3508,11 +3508,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_460b0907e5239997).
 
-- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3614)
+- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L4009)
 
   Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
-  **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
+  **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L4009):**
 
   ```lm2
   fs\spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -3524,11 +3524,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_2736da3112d6b159).
 
-- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3194)
+- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3909)
 
   Получает статус файла по пути
 
-  **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3194):**
+  **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3909):**
 
   ```lm2
   fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -3540,11 +3540,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_3e398e7ee15d5ca2).
 
-- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3209)
+- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3877)
 
   Обновляет метаданные файла
 
-  **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3209):**
+  **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3877):**
 
   ```lm2
   fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -3556,11 +3556,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_ecabda1cb65f9601).
 
-- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L930)
+- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1090)
 
   Получить размер любого buffer для указанного file handle apr.
 
-  **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L930):**
+  **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1090):**
 
   ```lm2
   fs\apr\file_buffer_size_get(input_thefile)
@@ -3572,11 +3572,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2e8365ad0dce8f9f).
 
-- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L523)
+- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L683)
 
   получить статистику указанного файла.
 
-  **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L523):**
+  **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L683):**
 
   ```lm2
   fs\apr\file_info_get(input_finfo input_wanted input_thefile)
@@ -3588,11 +3588,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_52bf3629dbf4a40b).
 
-- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L392)
+- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L522)
 
   Установить lock указанного открытого файла. lock может быть рекомендательной или принудительной, по усмотрению платформы. lock применяется к файлу в целом, а не к определенному диапазону. lock устанавливаются для каждого thread/процесса; вторая lock того же thread не будет блокироваться.
 
-  **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L392):**
+  **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L522):**
 
   ```lm2
   fs\apr\file_lock(input_thefile input_type)
@@ -3604,11 +3604,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a143e04bc1047cbc).
 
-- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L153)
+- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L286)
 
   Установите время указанного файла.
 
-  **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L153):**
+  **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L286):**
 
   ```lm2
   fs\apr\file_mtime_set(input_fname input_mtime input_pool)
@@ -3620,11 +3620,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bdefca3781d3a09d).
 
-- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L476)
+- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L606)
 
   Получите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L476):**
+  **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L606):**
 
   ```lm2
   fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
@@ -3636,11 +3636,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12df88ef2f19ba88).
 
-- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L280)
+- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L440)
 
   Установите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L280):**
+  **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L440):**
 
   ```lm2
   fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
@@ -3652,11 +3652,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dab7da466f853bde).
 
-- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L958)
+- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1118)
 
   Удалите все недействующие lock файла.
 
-  **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L958):**
+  **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1118):**
 
   ```lm2
   fs\apr\file_unlock(input_thefile)
@@ -3668,11 +3668,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb8e3cd0d573fbdb).
 
-- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L541)
+- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L701)
 
   получить статистику указанного файла. Файл указывается по имени вместо использования предварительно открытого файла.
 
-  **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L541):**
+  **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L701):**
 
   ```lm2
   fs\apr\stat(input_finfo input_fname input_wanted input_pool)
@@ -3684,11 +3684,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87070d34a5343c60).
 
-- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1266)
+- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1772)
 
   Изменить атрибут файла/каталога
 
-  **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1266):**
+  **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1772):**
 
   ```lm2
   fs\fatfs\f_chmod(input_path input_attr input_mask)
@@ -3700,11 +3700,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_cede3b1efc930057).
 
-- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1337)
+- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1813)
 
   Получить статус файла
 
-  **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1337):**
+  **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1813):**
 
   ```lm2
   fs\fatfs\f_stat(input_path input_fno)
@@ -3716,11 +3716,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_04909a77c6946780).
 
-- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1296)
+- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1841)
 
   Изменить timestamp файла/каталога
 
-  **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1296):**
+  **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1841):**
 
   ```lm2
   fs\fatfs\f_utime(input_path input_fno)
@@ -3732,11 +3732,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_423a51211db1ed86).
 
-- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L1713)
+- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2083)
 
   Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
-  **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L1713):**
+  **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2083):**
 
   ```lm2
   fs\gb\file_exists(input_filepath)
@@ -3748,9 +3748,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3a32827dc94ed59b).
 
-- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722)
+- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2092)
 
-  **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L1722):**
+  **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2092):**
 
   ```lm2
   fs\gb\file_last_write_time(input_filepath)
@@ -3762,9 +3762,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b14ce91ae27718ea).
 
-- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961)
+- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2470)
 
-  **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L1961):**
+  **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2470):**
 
   ```lm2
   fs\gb\file_size(input_file)
@@ -3776,11 +3776,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a7fae2b54f384058).
 
-- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1549)
+- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1868)
 
   function RTC (предоставляется пользователем)
 
-  **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1549):**
+  **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1868):**
 
   ```lm2
   fs\fatfs\get_fattime()
@@ -3792,11 +3792,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_6ece739b2b358b5c).
 
-- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2411)
+- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2915)
 
   Вернуть размер файла
 
-  **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2411):**
+  **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2915):**
 
   ```lm2
   fs\littlefs\lfs_file_size(input_lfs input_file)
@@ -3808,11 +3808,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_184f71b945ba3346).
 
-- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2567)
+- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L3095)
 
   Находит текущий размер файловой системы
 
-  **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2567):**
+  **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L3095):**
 
   ```lm2
   fs\littlefs\lfs_fs_size(input_lfs)
@@ -3824,11 +3824,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2b2c64b0a60be730).
 
-- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2321)
+- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3037)
 
   Операции файловой системы на уровне файловой системы
 
-  **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2321):**
+  **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3037):**
 
   ```lm2
   fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
@@ -3840,11 +3840,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d3841decb195e8a7).
 
-- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2257)
+- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2739)
 
   Получить пользовательский атрибут
 
-  **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2257):**
+  **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2739):**
 
   ```lm2
   fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
@@ -3856,11 +3856,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_980354c31342d150).
 
-- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2276)
+- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2720)
 
   Установить пользовательские атрибуты
 
-  **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2276):**
+  **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2720):**
 
   ```lm2
   fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
@@ -3872,11 +3872,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9c2b2494b2cf7a90).
 
-- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2238)
+- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2686)
 
   Найти информацию о файле или каталоге
 
-  **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
+  **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2686):**
 
   ```lm2
   fs\littlefs\lfs_stat(input_lfs input_path input_info)
@@ -3898,11 +3898,11 @@ Examples:
 | `fs`, `fh` | Файловая система, storage или открытый файл/каталог. Дескриптор продолжают использовать с тем API, которое его открыло. |
 | `a`, `b`, `cp`, `uni`, `alignment`, `size`, `oem`, `num_pages` | Размеры/выравнивание служебных областей, карта страниц и диапазон байтов либо преобразуемый символ кодовой страницы. CRC получает байты и предыдущее состояние суммы. |
 
-- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L3553)
+- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4299)
 
   Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
-  **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L3553):**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4299):**
 
   ```lm2
   fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -3914,11 +3914,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_987d276ada44983a).
 
-- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L3541)
+- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4287)
 
   Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
-  **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4287):**
 
   ```lm2
   fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -3930,13 +3930,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbd45b4bc8c53f12).
 
-- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L3514)
+- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4260)
 
   Служебная function для получения количества записей spiffs_page_ix, которые должен содержать buffer карты, чтобы сопоставить заданный объем данных файла в byte. См. function SPIFFS_ix_map и SPIFFS_ix_map_entries_to_bytes.
 
   **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
-  **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L3514):**
+  **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4260):**
 
   ```lm2
   fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -3948,11 +3948,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_faad740fc7c28d8f).
 
-- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L3662)
+- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4362)
 
   Удаляет последнюю ошибку.
 
-  **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L3662):**
+  **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4362):**
 
   ```lm2
   fs\spiffs\SPIFFS_clearerr(input_fs)
@@ -3964,11 +3964,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbb5602700c22c54).
 
-- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L3631)
+- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4331)
 
   Возвращает последнюю ошибку последней операции с файлом.
 
-  **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L3631):**
+  **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4331):**
 
   ```lm2
   fs\spiffs\SPIFFS_errno(input_fs)
@@ -3980,11 +3980,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_064dc8b54420982e).
 
-- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L3449)
+- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144)
 
   Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array. Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла. Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных. Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
 
-  **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L3449):**
+  **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -3996,13 +3996,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_e299f66c1cbf6e30).
 
-- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L3529)
+- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4275)
 
   Служебная function для количества byte данных файла, которые могут быть сопоставлены при сопоставлении файла с buffer, имеющим заданное количество записей spiffs_page_ix. См. function SPIFFS_ix_map и SPIFFS_bytes_to_ix_map_entries.
 
   **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
-  **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L3529):**
+  **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4275):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -4014,11 +4014,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_fd36db41e0b707f7).
 
-- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L3380)
+- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4210)
 
   Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
-  **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
+  **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4210):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -4030,11 +4030,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9164d3b0c2a61b3a).
 
-- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3307)
+- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L4053)
 
   Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
-  **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3307):**
+  **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L4053):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -4046,11 +4046,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_0a84ba82c555a96d).
 
-- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1103)
+- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1393)
 
   Выделить блок memory
 
-  **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1103):**
+  **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1393):**
 
   ```lm2
   fs\fatfs\ff_memalloc(input_msize)
@@ -4062,11 +4062,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_16f5f86e9828ccbc).
 
-- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1559)
+- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1878)
 
   Свободный блок memory
 
-  **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1559):**
+  **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1878):**
 
   ```lm2
   fs\fatfs\ff_memfree(input_mblock)
@@ -4078,11 +4078,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_db041e9eb754e70b).
 
-- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1176)
+- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1495)
 
   Создать object синхронизации
 
-  **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1176):**
+  **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1495):**
 
   ```lm2
   fs\fatfs\ff_mutex_create(input_vol)
@@ -4094,11 +4094,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_70763e2c8a569165).
 
-- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1191)
+- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1510)
 
   Удаление object синхронизации
 
-  **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1191):**
+  **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1510):**
 
   ```lm2
   fs\fatfs\ff_mutex_delete(input_vol)
@@ -4110,11 +4110,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_20112cada1e07768).
 
-- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1197)
+- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1516)
 
   Разблокировать object синхронизации
 
-  **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1197):**
+  **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1516):**
 
   ```lm2
   fs\fatfs\ff_mutex_give(input_vol)
@@ -4126,11 +4126,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_c9bc79d5ae9498a9).
 
-- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1182)
+- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1501)
 
   Заблокировать object синхронизации
 
-  **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1182):**
+  **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1501):**
 
   ```lm2
   fs\fatfs\ff_mutex_take(input_vol)
@@ -4142,11 +4142,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_399423854342c596).
 
-- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1251)
+- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1570)
 
   function поддержки LFN (определены в ffunicode.c)
 
-  **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1251):**
+  **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1570):**
 
   ```lm2
   fs\fatfs\ff_oem2uni(input_oem input_cp)
@@ -4158,11 +4158,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_a0eb8380a2094c06).
 
-- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1225)
+- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1544)
 
   Преобразование кода Unicode в OEM
 
-  **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1225):**
+  **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1544):**
 
   ```lm2
   fs\fatfs\ff_uni2oem(input_uni input_cp)
@@ -4174,11 +4174,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_97db878b74e3c424).
 
-- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1092)
+- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1302)
 
   Преобразование верхнего регистра Юникода
 
-  **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1092):**
+  **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1302):**
 
   ```lm2
   fs\fatfs\ff_wtoupper(input_uni)
@@ -4190,11 +4190,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_234f37c346faef77).
 
-- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L2093)
+- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3183)
 
   Выровнять по ближайшему размеру, кратному размеру
 
-  **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L2093):**
+  **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3183):**
 
   ```lm2
   fs\littlefs\lfs_aligndown(input_a input_alignment)
@@ -4206,9 +4206,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_c67498f5d593b974).
 
-- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099)
+- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3189)
 
-  **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L2099):**
+  **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3189):**
 
   ```lm2
   fs\littlefs\lfs_alignup(input_a input_alignment)
@@ -4220,11 +4220,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_736ce293ff8efd3e).
 
-- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2145)
+- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L3052)
 
   Программная реализация CRC с небольшой справочной таблицей
 
-  **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2145):**
+  **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L3052):**
 
   ```lm2
   fs\littlefs\lfs_crc(input_crc input_buffer input_size)
@@ -4236,11 +4236,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_f288d7d026fe4d39).
 
-- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2047)
+- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L3137)
 
   Подсчитайте количество конечных двоичных нулей в lfs_ctz(0) , может быть неопределенным.
 
-  **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2047):**
+  **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L3137):**
 
   ```lm2
   fs\littlefs\lfs_ctz(input_a)
@@ -4252,11 +4252,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2d0092af553b87ec).
 
-- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2556)
+- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L3062)
 
   Освободить memory, используется только в том случае, если buffer не предоставлены Littlefs.
 
-  **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2556):**
+  **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L3062):**
 
   ```lm2
   fs\littlefs\lfs_free(input_p)
@@ -4268,11 +4268,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9cca701c6004bf99).
 
-- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2053)
+- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L3143)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2053):**
+  **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L3143):**
 
   ```lm2
   fs\littlefs\lfs_frombe32(input_a)
@@ -4284,11 +4284,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_bd152e8b78fa2fcd).
 
-- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2059)
+- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L3149)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2059):**
+  **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L3149):**
 
   ```lm2
   fs\littlefs\lfs_fromle32(input_a)
@@ -4300,11 +4300,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_58291d026c5bef02).
 
-- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2600)
+- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L3106)
 
   Выделить memory, используется только в том случае, если для Littlefs не предоставлены buffer.
 
-  **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2600):**
+  **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L3106):**
 
   ```lm2
   fs\littlefs\lfs_malloc(input_size)
@@ -4316,11 +4316,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_e625f27624dd60c8).
 
-- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L2112)
+- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3202)
 
   Встроенные function могут быть заменены более эффективными реализациями, специфичными для конкретной цепочки инструментов. LFS_NO_INTRINSICS возвращается к более дорогой базовой реализации C для целей отладки.
 
-  **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L2112):**
+  **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3202):**
 
   ```lm2
   fs\littlefs\lfs_max(input_a input_b)
@@ -4332,9 +4332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_685b4aac2078dfa0).
 
-- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118)
+- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3208)
 
-  **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L2118):**
+  **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3208):**
 
   ```lm2
   fs\littlefs\lfs_min(input_a input_b)
@@ -4346,11 +4346,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2f4bbe1e1dcf2f49).
 
-- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2065)
+- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L3155)
 
   Найдите наименьшую степень 2, большую или равную
 
-  **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2065):**
+  **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L3155):**
 
   ```lm2
   fs\littlefs\lfs_npw2(input_a)
@@ -4362,11 +4362,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_3476f2a76bf94a23).
 
-- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2071)
+- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L3161)
 
   Посчитайте количество двоичных единиц в
 
-  **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2071):**
+  **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L3161):**
 
   ```lm2
   fs\littlefs\lfs_popc(input_a)
@@ -4378,11 +4378,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_809c15c037b7bbfc).
 
-- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L2130)
+- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3220)
 
   Найдите сравнение последовательностей a и b, это расстояние между a и b, игнорируя переполнение.
 
-  **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L2130):**
+  **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3220):**
 
   ```lm2
   fs\littlefs\lfs_scmp(input_a input_b)
@@ -4394,9 +4394,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6e6913024e7ed885).
 
-- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076)
+- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L3166)
 
-  **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2076):**
+  **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L3166):**
 
   ```lm2
   fs\littlefs\lfs_tobe32(input_a)
@@ -4408,9 +4408,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_c2e9f788e7390168).
 
-- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081)
+- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L3171)
 
-  **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2081):**
+  **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L3171):**
 
   ```lm2
   fs\littlefs\lfs_tole32(input_a)
@@ -4432,10 +4432,10 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.uint32_t: crc
-        c.lmx_storage_extra_littlefs_readonly_void_e7650b1416: buffer
+        uint32_t: crc
+        const_void_ptr: buffer
         size_t: size
-        return: c.uint32_t
+        return: uint32_t
         run:
             return: fs\lfs_crc(crc buffer size)
 ```
@@ -4455,6 +4455,6 @@ Examples:
 
 Проверка ожидает нативный результат: `873187033`.
 
-[Пример LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L72)
+[Пример LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L58) · [Проверка LMX](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L73)
 
 Статус исполнения проверок: `NOT_RUN`.

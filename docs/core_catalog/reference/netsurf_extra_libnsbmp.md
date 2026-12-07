@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libnsbmp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L59821).
+Адаптеры: [image](../bindings/image.lm2#L67081).
 
 Версия: `0.1.7`.
 Записей: **13**; кандидатов вызова: **9**; scalar prototypes: **0**.

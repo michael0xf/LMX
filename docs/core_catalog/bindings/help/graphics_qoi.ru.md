@@ -13,10 +13,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
-| `desc` | `@c.qoi_desc` | — |
+| `desc` | `@qoi_desc` | — |
 | `channels` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )
@@ -28,9 +30,9 @@ function либо возвращает NULL в случае сбоя (невер
 
 После использования возвращаемые данные пикселей должны иметь вид free()d.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`qoi_decode`](../image.lm2#L65408):**
+**Форма вызова [`qoi_decode`](../image.lm2#L73883):**
 
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
@@ -48,9 +50,11 @@ image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
-| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
+| `data` | `const_void_ptr` | — |
+| `desc` | `@const_qoi_desc` | — |
 | `out_len` | `@int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
@@ -62,9 +66,9 @@ function либо возвращает NULL в случае сбоя (невер
 
 После использования возвращаемые данные qoi должны иметь вид free()d.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`qoi_encode`](../image.lm2#L65391):**
+**Форма вызова [`qoi_encode`](../image.lm2#L73898):**
 
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
@@ -82,9 +86,11 @@ image\qoi\qoi_encode(input_data input_desc input_out_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
-| `desc` | `@c.qoi_desc` | — |
+| `filename` | `const_char_ptr` | — |
+| `desc` | `@qoi_desc` | — |
 | `channels` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * qoi_read ( const char * filename , qoi_desc * desc , int channels )
@@ -96,7 +102,7 @@ function либо возвращает NULL в случае сбоя (невер
 
 После использования возвращаемые данные пикселей должны иметь вид free()d.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Фрагмент исходного примера:**
 
@@ -118,7 +124,7 @@ if (pixels == NULL) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
-**Форма вызова [`qoi_read`](../image.lm2#L65376):**
+**Форма вызова [`qoi_read`](../image.lm2#L73866):**
 
 ```lm2
 image\qoi\qoi_read(input_filename input_desc input_channels)
@@ -136,9 +142,11 @@ image\qoi\qoi_read(input_filename input_desc input_channels)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_graphics_qoi_readonly_char_cb6b0f6e1b` | — |
-| `data` | `c.lmx_graphics_qoi_readonly_void_6c3fac0109` | — |
-| `desc` | `c.lmx_graphics_qoi_readonly_qoi_desc_32e89d4622` | — |
+| `filename` | `const_char_ptr` | — |
+| `data` | `const_void_ptr` | — |
+| `desc` | `@const_qoi_desc` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )
@@ -148,7 +156,7 @@ int qoi_write ( const char * filename , const void * data , const qoi_desc * des
 
 function возвращает 0 в случае сбоя (неверные parameter, сбой fopen или malloc) или количество byte, записанных в случае успеха.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -170,7 +178,7 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Входной PNG/QOI и имя выходного файла с расширением .png либо .qoi.
 
-**Форма вызова [`qoi_write`](../image.lm2#L65360):**
+**Форма вызова [`qoi_write`](../image.lm2#L73850):**
 
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)

@@ -10,7 +10,7 @@ Group: `document\dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L24451) | Build and inspect DOM objects with reference-counted strings and nodes. |
+| LibDOM | [Help](../../docs/core_catalog/bindings/netsurf_extra_libdom.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L26473) | Build and inspect DOM objects with reference-counted strings and nodes. |
 
 <a id="purpose-tables"></a>
 ## Tables
@@ -25,9 +25,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `index`, `caption`, `t_head`, `t_foot`, `rows`, `row_out`, `new_row`, `t_bodies` | The position of an inserted/deleted row or cell and the resulting node/collection. Caption, t_head and t_foot identify their table sections. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `bg_color`, `border`, `cell_padding` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710)
+- [`document\dom\dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32879)
 
-  **Call shape [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31710):**
+  **Call shape [`dom_html_table_caption_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32879):**
 
   ```lm2
   document\dom\libdom\dom_html_table_caption_element_get_align(input_element input_align)
@@ -39,9 +39,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_92c26a22fb15da4d).
 
-- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698)
+- [`document\dom\dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32867)
 
-  **Call shape [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31698):**
+  **Call shape [`dom_html_table_caption_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32867):**
 
   ```lm2
   document\dom\libdom\dom_html_table_caption_element_set_align(input_element input_align)
@@ -53,13 +53,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_37ceaa49e088f954).
 
-- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397)
+- [`document\dom\dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L33566)
 
   Get or Create the table caption
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L32397):**
+  **Call shape [`dom_html_table_element_create_caption`](../../docs/core_catalog/bindings/document.lm2#L33566):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_caption(input_element input_caption)
@@ -71,13 +71,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_187f090cba1fc744).
 
-- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410)
+- [`document\dom\dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33579)
 
   Get or Create the table Foot
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32410):**
+  **Call shape [`dom_html_table_element_create_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33579):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_foot)
@@ -89,13 +89,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cb193551fd4a003f).
 
-- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423)
+- [`document\dom\dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L33592)
 
   Get or Create the table Head
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L32423):**
+  **Call shape [`dom_html_table_element_create_t_head`](../../docs/core_catalog/bindings/document.lm2#L33592):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_head)
@@ -107,13 +107,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0f8b6e8b5e9792ac).
 
-- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646)
+- [`document\dom\dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L36601)
 
   Delete the table caption, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L33646):**
+  **Call shape [`dom_html_table_element_delete_caption`](../../docs/core_catalog/bindings/document.lm2#L36601):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_caption(input_element)
@@ -125,13 +125,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bc91010144783839).
 
-- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202)
+- [`document\dom\dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33371)
 
   Delete the table Head, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32202):**
+  **Call shape [`dom_html_table_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33371):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
@@ -143,13 +143,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_087ff465031dc21e).
 
-- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653)
+- [`document\dom\dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L36608)
 
   Delete the table Foot, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33653):**
+  **Call shape [`dom_html_table_element_delete_t_foot`](../../docs/core_catalog/bindings/document.lm2#L36608):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
@@ -161,13 +161,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_980c7403605c795e).
 
-- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660)
+- [`document\dom\dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L36615)
 
   Delete the table Head, if one exists
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L33660):**
+  **Call shape [`dom_html_table_element_delete_t_head`](../../docs/core_catalog/bindings/document.lm2#L36615):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
@@ -179,9 +179,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4e0dc51d82d56e0c).
 
-- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473)
+- [`document\dom\dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33642)
 
-  **Call shape [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32473):**
+  **Call shape [`dom_html_table_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33642):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
@@ -193,9 +193,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b473a89a2c0656dc).
 
-- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484)
+- [`document\dom\dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33653)
 
-  **Call shape [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32484):**
+  **Call shape [`dom_html_table_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33653):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_color)
@@ -207,9 +207,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_fa1a17cafd19030d).
 
-- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495)
+- [`document\dom\dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L33664)
 
-  **Call shape [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L32495):**
+  **Call shape [`dom_html_table_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L33664):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
@@ -221,11 +221,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_90388615679fec09).
 
-- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436)
+- [`document\dom\dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L33605)
 
   Get the caption Attribute
 
-  **Call shape [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L32436):**
+  **Call shape [`dom_html_table_element_get_caption`](../../docs/core_catalog/bindings/document.lm2#L33605):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_caption(input_element input_caption)
@@ -237,9 +237,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8d1da6617797d345).
 
-- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506)
+- [`document\dom\dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33675)
 
-  **Call shape [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32506):**
+  **Call shape [`dom_html_table_element_get_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33675):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_cell_padding)
@@ -251,9 +251,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9fd8d3487d0075ad).
 
-- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517)
+- [`document\dom\dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33686)
 
-  **Call shape [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32517):**
+  **Call shape [`dom_html_table_element_get_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33686):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_cell_spacing)
@@ -265,9 +265,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e271bbf4f3079bac).
 
-- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528)
+- [`document\dom\dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L33697)
 
-  **Call shape [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L32528):**
+  **Call shape [`dom_html_table_element_get_frame`](../../docs/core_catalog/bindings/document.lm2#L33697):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
@@ -279,13 +279,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0bd4003bc448b5b9).
 
-- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370)
+- [`document\dom\dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33539)
 
   Get the rows collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32370):**
+  **Call shape [`dom_html_table_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L33539):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_rows(input_element input_rows)
@@ -297,9 +297,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35a323ac58e0482d).
 
-- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539)
+- [`document\dom\dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L33708)
 
-  **Call shape [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L32539):**
+  **Call shape [`dom_html_table_element_get_rules`](../../docs/core_catalog/bindings/document.lm2#L33708):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
@@ -311,9 +311,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_db010afe0722d046).
 
-- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550)
+- [`document\dom\dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L33719)
 
-  **Call shape [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L32550):**
+  **Call shape [`dom_html_table_element_get_summary`](../../docs/core_catalog/bindings/document.lm2#L33719):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary)
@@ -325,13 +325,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8a2c8a5712c40c54).
 
-- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383)
+- [`document\dom\dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L33552)
 
   Get the tBodies collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L32383):**
+  **Call shape [`dom_html_table_element_get_t_bodies`](../../docs/core_catalog/bindings/document.lm2#L33552):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bodies)
@@ -343,11 +343,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7a372078298c5183).
 
-- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449)
+- [`document\dom\dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33618)
 
   Get the t_foot Attribute
 
-  **Call shape [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32449):**
+  **Call shape [`dom_html_table_element_get_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33618):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot)
@@ -359,11 +359,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3c9bc747b814e911).
 
-- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461)
+- [`document\dom\dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L33630)
 
   Get the t_head Attribute
 
-  **Call shape [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L32461):**
+  **Call shape [`dom_html_table_element_get_t_head`](../../docs/core_catalog/bindings/document.lm2#L33630):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head)
@@ -375,9 +375,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ffcb674566d17226).
 
-- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561)
+- [`document\dom\dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33730)
 
-  **Call shape [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32561):**
+  **Call shape [`dom_html_table_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33730):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
@@ -389,13 +389,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_1f627f46348f578d).
 
-- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218)
+- [`document\dom\dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33387)
 
   Insert a new Row into the table
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32218):**
+  **Call shape [`dom_html_table_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33387):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_insert_row(input_element input_index input_row_out)
@@ -407,9 +407,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_ff26a79e893e6a8b).
 
-- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268)
+- [`document\dom\dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33437)
 
-  **Call shape [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32268):**
+  **Call shape [`dom_html_table_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33437):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
@@ -421,9 +421,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_9a401d3645173c02).
 
-- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279)
+- [`document\dom\dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33448)
 
-  **Call shape [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32279):**
+  **Call shape [`dom_html_table_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33448):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_color)
@@ -435,9 +435,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f174fe0a00aa70e8).
 
-- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290)
+- [`document\dom\dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L33459)
 
-  **Call shape [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L32290):**
+  **Call shape [`dom_html_table_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L33459):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
@@ -449,11 +449,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_aa170241b3748787).
 
-- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231)
+- [`document\dom\dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L33400)
 
   Set the caption Attribute
 
-  **Call shape [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L32231):**
+  **Call shape [`dom_html_table_element_set_caption`](../../docs/core_catalog/bindings/document.lm2#L33400):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_caption(input_element input_caption)
@@ -465,9 +465,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_3e7f265a2a9f1dc4).
 
-- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301)
+- [`document\dom\dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33470)
 
-  **Call shape [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L32301):**
+  **Call shape [`dom_html_table_element_set_cell_padding`](../../docs/core_catalog/bindings/document.lm2#L33470):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_cell_padding)
@@ -479,9 +479,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e081becaa0e2ce3b).
 
-- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312)
+- [`document\dom\dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33481)
 
-  **Call shape [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L32312):**
+  **Call shape [`dom_html_table_element_set_cell_spacing`](../../docs/core_catalog/bindings/document.lm2#L33481):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_cell_spacing)
@@ -493,9 +493,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e7c9642e4723831b).
 
-- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323)
+- [`document\dom\dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L33492)
 
-  **Call shape [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L32323):**
+  **Call shape [`dom_html_table_element_set_frame`](../../docs/core_catalog/bindings/document.lm2#L33492):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
@@ -507,9 +507,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34592fcfe5e17ddf).
 
-- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334)
+- [`document\dom\dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L33503)
 
-  **Call shape [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L32334):**
+  **Call shape [`dom_html_table_element_set_rules`](../../docs/core_catalog/bindings/document.lm2#L33503):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
@@ -521,9 +521,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cb8e3b130c8d8b36).
 
-- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345)
+- [`document\dom\dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L33514)
 
-  **Call shape [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L32345):**
+  **Call shape [`dom_html_table_element_set_summary`](../../docs/core_catalog/bindings/document.lm2#L33514):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary)
@@ -535,11 +535,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8eda634145b9bc91).
 
-- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244)
+- [`document\dom\dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33413)
 
   Set the t_foot Attribute
 
-  **Call shape [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L32244):**
+  **Call shape [`dom_html_table_element_set_t_foot`](../../docs/core_catalog/bindings/document.lm2#L33413):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot)
@@ -551,11 +551,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5d850e5c0c7eb62e).
 
-- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256)
+- [`document\dom\dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L33425)
 
   Set the t_head Attribute
 
-  **Call shape [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L32256):**
+  **Call shape [`dom_html_table_element_set_t_head`](../../docs/core_catalog/bindings/document.lm2#L33425):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head)
@@ -567,9 +567,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_0e37df86724cf993).
 
-- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356)
+- [`document\dom\dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33525)
 
-  **Call shape [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32356):**
+  **Call shape [`dom_html_table_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33525):**
 
   ```lm2
   document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
@@ -581,13 +581,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_b730a65f92bf55cb).
 
-- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758)
+- [`document\dom\dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33927)
 
   Delete Row at given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L32758):**
+  **Call shape [`dom_html_table_section_element_delete_row`](../../docs/core_catalog/bindings/document.lm2#L33927):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_delete_row(input_element input_index)
@@ -599,9 +599,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4e3d4fee4b93ab51).
 
-- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845)
+- [`document\dom\dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L34014)
 
-  **Call shape [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32845):**
+  **Call shape [`dom_html_table_section_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L34014):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_align(input_table_section input_align)
@@ -613,9 +613,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_20d7c17124f43f22).
 
-- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867)
+- [`document\dom\dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L34036)
 
-  **Call shape [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32867):**
+  **Call shape [`dom_html_table_section_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L34036):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section input_ch)
@@ -627,9 +627,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_986b151785d76786).
 
-- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856)
+- [`document\dom\dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L34025)
 
-  **Call shape [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32856):**
+  **Call shape [`dom_html_table_section_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L34025):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_section input_ch_off)
@@ -641,13 +641,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_43d5d72ddba8fd81).
 
-- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833)
+- [`document\dom\dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34002)
 
   Get the rows collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L32833):**
+  **Call shape [`dom_html_table_section_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L34002):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section input_rows)
@@ -659,9 +659,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_93dd0a21d9ba0bc3).
 
-- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878)
+- [`document\dom\dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L34047)
 
-  **Call shape [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32878):**
+  **Call shape [`dom_html_table_section_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L34047):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_section input_v_align)
@@ -673,13 +673,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8062387995cf464d).
 
-- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774)
+- [`document\dom\dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33943)
 
   Insert Row before the given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L32774):**
+  **Call shape [`dom_html_table_section_element_insert_row`](../../docs/core_catalog/bindings/document.lm2#L33943):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_insert_row(input_element input_index input_new_row)
@@ -691,9 +691,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e43615b82e8308ca).
 
-- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786)
+- [`document\dom\dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33955)
 
-  **Call shape [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32786):**
+  **Call shape [`dom_html_table_section_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33955):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_align(input_table_section input_align)
@@ -705,9 +705,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfed6a2cdfc1bd76).
 
-- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808)
+- [`document\dom\dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33977)
 
-  **Call shape [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32808):**
+  **Call shape [`dom_html_table_section_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33977):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section input_ch)
@@ -719,9 +719,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_73da1feecc841468).
 
-- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797)
+- [`document\dom\dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33966)
 
-  **Call shape [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32797):**
+  **Call shape [`dom_html_table_section_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33966):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_section input_ch_off)
@@ -733,9 +733,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_97d0256dbb2d8e24).
 
-- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819)
+- [`document\dom\dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33988)
 
-  **Call shape [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32819):**
+  **Call shape [`dom_html_table_section_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33988):**
 
   ```lm2
   document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_section input_v_align)
@@ -755,13 +755,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `index`, `cells`, `cell` | The position of an inserted/deleted row or cell and the resulting node/collection. Caption, t_head and t_foot identify their table sections. |
 | `align`, `v_align`, `ch`, `ch_off`, `bg_color` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575)
+- [`document\dom\dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L33744)
 
   Delete Cell at given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L32575):**
+  **Call shape [`dom_html_table_row_element_delete_cell`](../../docs/core_catalog/bindings/document.lm2#L33744):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_index)
@@ -773,9 +773,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_efa90f303973d442).
 
-- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700)
+- [`document\dom\dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33869)
 
-  **Call shape [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32700):**
+  **Call shape [`dom_html_table_row_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33869):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align)
@@ -787,9 +787,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2703fab552c3eea1).
 
-- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711)
+- [`document\dom\dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33880)
 
-  **Call shape [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32711):**
+  **Call shape [`dom_html_table_row_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33880):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg_color)
@@ -801,13 +801,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7c424fe25c67c51b).
 
-- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688)
+- [`document\dom\dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L33857)
 
   Get the Cells collection
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L32688):**
+  **Call shape [`dom_html_table_row_element_get_cells`](../../docs/core_catalog/bindings/document.lm2#L33857):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_cells(input_element input_cells)
@@ -819,9 +819,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_163e0611e5cfed46).
 
-- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733)
+- [`document\dom\dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33902)
 
-  **Call shape [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32733):**
+  **Call shape [`dom_html_table_row_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33902):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
@@ -833,9 +833,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_973a6ba63d42786e).
 
-- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722)
+- [`document\dom\dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33891)
 
-  **Call shape [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32722):**
+  **Call shape [`dom_html_table_row_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33891):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_off)
@@ -847,13 +847,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6d69ec8086a80cf5).
 
-- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661)
+- [`document\dom\dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L33830)
 
   Get the index of the Row in logical order
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L32661):**
+  **Call shape [`dom_html_table_row_element_get_row_index`](../../docs/core_catalog/bindings/document.lm2#L33830):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_index)
@@ -865,13 +865,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_50a83641e22ef8f6).
 
-- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674)
+- [`document\dom\dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L33843)
 
   Get the index of a row within its Section
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L32674):**
+  **Call shape [`dom_html_table_row_element_get_section_row_index`](../../docs/core_catalog/bindings/document.lm2#L33843):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table_row input_section_row_index)
@@ -883,9 +883,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_30c67cd5cb2e7ed8).
 
-- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744)
+- [`document\dom\dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33913)
 
-  **Call shape [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32744):**
+  **Call shape [`dom_html_table_row_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33913):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_align)
@@ -897,13 +897,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_5c15b3d51787e78c).
 
-- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591)
+- [`document\dom\dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L33760)
 
   Insert Cell before the given Index
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L32591):**
+  **Call shape [`dom_html_table_row_element_insert_cell`](../../docs/core_catalog/bindings/document.lm2#L33760):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_index input_cell)
@@ -915,9 +915,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cddb5d3527342110).
 
-- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603)
+- [`document\dom\dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33772)
 
-  **Call shape [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32603):**
+  **Call shape [`dom_html_table_row_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33772):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align)
@@ -929,9 +929,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_39e3b69f1ab564c9).
 
-- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614)
+- [`document\dom\dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33783)
 
-  **Call shape [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32614):**
+  **Call shape [`dom_html_table_row_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33783):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg_color)
@@ -943,9 +943,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_23a87d7bcefc3f20).
 
-- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636)
+- [`document\dom\dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33805)
 
-  **Call shape [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32636):**
+  **Call shape [`dom_html_table_row_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33805):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
@@ -957,9 +957,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_6089a2411282165e).
 
-- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625)
+- [`document\dom\dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33794)
 
-  **Call shape [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32625):**
+  **Call shape [`dom_html_table_row_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33794):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_off)
@@ -971,9 +971,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cde6fcf4f5237469).
 
-- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647)
+- [`document\dom\dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33816)
 
-  **Call shape [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32647):**
+  **Call shape [`dom_html_table_row_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33816):**
 
   ```lm2
   document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_align)
@@ -992,9 +992,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `table_cell`, `ele` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `height`, `col_span`, `row_span` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940)
+- [`document\dom\dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L33109)
 
-  **Call shape [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L31940):**
+  **Call shape [`dom_html_table_cell_element_get_abbr`](../../docs/core_catalog/bindings/document.lm2#L33109):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_abbr)
@@ -1006,9 +1006,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_a7d350bfe7d4102a).
 
-- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951)
+- [`document\dom\dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33120)
 
-  **Call shape [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L31951):**
+  **Call shape [`dom_html_table_cell_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33120):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input_align)
@@ -1020,9 +1020,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_f4cdfb9873347d45).
 
-- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962)
+- [`document\dom\dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L33131)
 
-  **Call shape [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L31962):**
+  **Call shape [`dom_html_table_cell_element_get_axis`](../../docs/core_catalog/bindings/document.lm2#L33131):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_axis)
@@ -1034,9 +1034,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfe2b16d7c54f89e).
 
-- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973)
+- [`document\dom\dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33142)
 
-  **Call shape [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31973):**
+  **Call shape [`dom_html_table_cell_element_get_bg_color`](../../docs/core_catalog/bindings/document.lm2#L33142):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell input_bg_color)
@@ -1048,13 +1048,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_17590f593e60a8ce).
 
-- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779)
+- [`document\dom\dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32934)
 
   Get the cell_index property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L31779):**
+  **Call shape [`dom_html_table_cell_element_get_cell_index`](../../docs/core_catalog/bindings/document.lm2#L32934):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell input_cell_index)
@@ -1066,9 +1066,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_36bb363bc8925b74).
 
-- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995)
+- [`document\dom\dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33164)
 
-  **Call shape [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L31995):**
+  **Call shape [`dom_html_table_cell_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33164):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch)
@@ -1080,9 +1080,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7f868f00aa2d40fb).
 
-- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984)
+- [`document\dom\dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33153)
 
-  **Call shape [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31984):**
+  **Call shape [`dom_html_table_cell_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33153):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell input_ch_off)
@@ -1094,13 +1094,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_bfce7067d6a52461).
 
-- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915)
+- [`document\dom\dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L33070)
 
   Get the col_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L31915):**
+  **Call shape [`dom_html_table_cell_element_get_col_span`](../../docs/core_catalog/bindings/document.lm2#L33070):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell input_col_span)
@@ -1112,9 +1112,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_123dd34c02f75b50).
 
-- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006)
+- [`document\dom\dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L33175)
 
-  **Call shape [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L32006):**
+  **Call shape [`dom_html_table_cell_element_get_headers`](../../docs/core_catalog/bindings/document.lm2#L33175):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell input_headers)
@@ -1126,9 +1126,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cde79d56d0761f98).
 
-- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017)
+- [`document\dom\dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L33186)
 
-  **Call shape [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L32017):**
+  **Call shape [`dom_html_table_cell_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L33186):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell input_height)
@@ -1140,13 +1140,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_54a6e7774694bb5b).
 
-- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765)
+- [`document\dom\dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L33097)
 
   Get the no_wrap property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31765):**
+  **Call shape [`dom_html_table_cell_element_get_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L33097):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_wrap)
@@ -1158,13 +1158,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8f0d2eda9a8362ba).
 
-- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928)
+- [`document\dom\dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L33083)
 
   Get the row_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L31928):**
+  **Call shape [`dom_html_table_cell_element_get_row_span`](../../docs/core_catalog/bindings/document.lm2#L33083):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell input_row_span)
@@ -1176,9 +1176,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b2ddcda1f3bd3ea).
 
-- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028)
+- [`document\dom\dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L33197)
 
-  **Call shape [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L32028):**
+  **Call shape [`dom_html_table_cell_element_get_scope`](../../docs/core_catalog/bindings/document.lm2#L33197):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input_scope)
@@ -1190,9 +1190,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_81c0fa5bb5b7616e).
 
-- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039)
+- [`document\dom\dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33208)
 
-  **Call shape [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32039):**
+  **Call shape [`dom_html_table_cell_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33208):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell input_v_align)
@@ -1204,9 +1204,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_951da6b1e9efd2ef).
 
-- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050)
+- [`document\dom\dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33219)
 
-  **Call shape [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32050):**
+  **Call shape [`dom_html_table_cell_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33219):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_get_width(input_table_cell input_width)
@@ -1218,9 +1218,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_86a09224c66186af).
 
-- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791)
+- [`document\dom\dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32946)
 
-  **Call shape [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L31791):**
+  **Call shape [`dom_html_table_cell_element_set_abbr`](../../docs/core_catalog/bindings/document.lm2#L32946):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_abbr)
@@ -1232,9 +1232,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_16251a62351470e8).
 
-- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802)
+- [`document\dom\dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32957)
 
-  **Call shape [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L31802):**
+  **Call shape [`dom_html_table_cell_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32957):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input_align)
@@ -1246,9 +1246,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_761932a50f00ae73).
 
-- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813)
+- [`document\dom\dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32968)
 
-  **Call shape [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L31813):**
+  **Call shape [`dom_html_table_cell_element_set_axis`](../../docs/core_catalog/bindings/document.lm2#L32968):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_axis)
@@ -1260,9 +1260,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4b363352cd55f243).
 
-- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824)
+- [`document\dom\dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32979)
 
-  **Call shape [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L31824):**
+  **Call shape [`dom_html_table_cell_element_set_bg_color`](../../docs/core_catalog/bindings/document.lm2#L32979):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell input_bg_color)
@@ -1274,9 +1274,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cd55cbd896cf7ec8).
 
-- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846)
+- [`document\dom\dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33001)
 
-  **Call shape [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L31846):**
+  **Call shape [`dom_html_table_cell_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33001):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch)
@@ -1288,9 +1288,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c10295c2f1675b29).
 
-- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835)
+- [`document\dom\dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32990)
 
-  **Call shape [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L31835):**
+  **Call shape [`dom_html_table_cell_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32990):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell input_ch_off)
@@ -1302,13 +1302,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_13906546941367b8).
 
-- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738)
+- [`document\dom\dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32893)
 
   Set the col_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L31738):**
+  **Call shape [`dom_html_table_cell_element_set_col_span`](../../docs/core_catalog/bindings/document.lm2#L32893):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell input_col_span)
@@ -1320,9 +1320,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_159b4f81ac0ba10a).
 
-- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857)
+- [`document\dom\dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L33012)
 
-  **Call shape [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L31857):**
+  **Call shape [`dom_html_table_cell_element_set_headers`](../../docs/core_catalog/bindings/document.lm2#L33012):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell input_headers)
@@ -1334,9 +1334,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_370080f7cec285e7).
 
-- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868)
+- [`document\dom\dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L33023)
 
-  **Call shape [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L31868):**
+  **Call shape [`dom_html_table_cell_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L33023):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell input_height)
@@ -1348,13 +1348,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_e85be3f2f20ce6e9).
 
-- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724)
+- [`document\dom\dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32920)
 
   Set the no_wrap property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L31724):**
+  **Call shape [`dom_html_table_cell_element_set_no_wrap`](../../docs/core_catalog/bindings/document.lm2#L32920):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_wrap)
@@ -1366,13 +1366,13 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf6e827514eb137c).
 
-- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751)
+- [`document\dom\dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32906)
 
   Set the row_span property
 
   **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
-  **Call shape [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L31751):**
+  **Call shape [`dom_html_table_cell_element_set_row_span`](../../docs/core_catalog/bindings/document.lm2#L32906):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell input_row_span)
@@ -1384,9 +1384,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_be8b498e7419e589).
 
-- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879)
+- [`document\dom\dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L33034)
 
-  **Call shape [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L31879):**
+  **Call shape [`dom_html_table_cell_element_set_scope`](../../docs/core_catalog/bindings/document.lm2#L33034):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input_scope)
@@ -1398,9 +1398,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_df498e9ac430510c).
 
-- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890)
+- [`document\dom\dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33045)
 
-  **Call shape [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L31890):**
+  **Call shape [`dom_html_table_cell_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33045):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell input_v_align)
@@ -1412,9 +1412,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_8297dd3719a733f4).
 
-- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901)
+- [`document\dom\dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33056)
 
-  **Call shape [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L31901):**
+  **Call shape [`dom_html_table_cell_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33056):**
 
   ```lm2
   document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input_width)
@@ -1433,9 +1433,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 | `table_col` | The DOM document, node or specialized element whose content/property is processed. Its type determines the available operations. |
 | `align`, `v_align`, `ch`, `ch_off`, `width`, `span` | Alignment, dimensions, spans and cell/column presentation. Get/set pairs return or assign the corresponding DOM property. |
 
-- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144)
+- [`document\dom\dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33300)
 
-  **Call shape [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L32144):**
+  **Call shape [`dom_html_table_col_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L33300):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_align)
@@ -1447,9 +1447,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_cf086ae0d6395a37).
 
-- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166)
+- [`document\dom\dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33322)
 
-  **Call shape [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L32166):**
+  **Call shape [`dom_html_table_col_element_get_ch`](../../docs/core_catalog/bindings/document.lm2#L33322):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
@@ -1461,9 +1461,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_c188e2f953473ffa).
 
-- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155)
+- [`document\dom\dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33311)
 
-  **Call shape [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32155):**
+  **Call shape [`dom_html_table_col_element_get_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33311):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_ch_off)
@@ -1475,11 +1475,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_d1a97c9144dca986).
 
-- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132)
+- [`document\dom\dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L33288)
 
   Get the width Property
 
-  **Call shape [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L32132):**
+  **Call shape [`dom_html_table_col_element_get_span`](../../docs/core_catalog/bindings/document.lm2#L33288):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_span)
@@ -1491,9 +1491,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_4be38122f1e9ea17).
 
-- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177)
+- [`document\dom\dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33333)
 
-  **Call shape [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L32177):**
+  **Call shape [`dom_html_table_col_element_get_v_align`](../../docs/core_catalog/bindings/document.lm2#L33333):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input_v_align)
@@ -1505,9 +1505,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_34a9e439966816da).
 
-- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188)
+- [`document\dom\dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33344)
 
-  **Call shape [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L32188):**
+  **Call shape [`dom_html_table_col_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L33344):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_get_width(input_table_col input_width)
@@ -1519,9 +1519,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_08845ddee151fd97).
 
-- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075)
+- [`document\dom\dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33231)
 
-  **Call shape [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L32075):**
+  **Call shape [`dom_html_table_col_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L33231):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_align)
@@ -1533,9 +1533,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_24f7aa8afa3d9984).
 
-- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097)
+- [`document\dom\dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33253)
 
-  **Call shape [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L32097):**
+  **Call shape [`dom_html_table_col_element_set_ch`](../../docs/core_catalog/bindings/document.lm2#L33253):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
@@ -1547,9 +1547,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7138dffad50a6383).
 
-- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086)
+- [`document\dom\dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33242)
 
-  **Call shape [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L32086):**
+  **Call shape [`dom_html_table_col_element_set_ch_off`](../../docs/core_catalog/bindings/document.lm2#L33242):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_ch_off)
@@ -1561,11 +1561,11 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_2b1e2d6f4ee2d606).
 
-- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063)
+- [`document\dom\dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L33357)
 
   Set the width Property
 
-  **Call shape [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L32063):**
+  **Call shape [`dom_html_table_col_element_set_span`](../../docs/core_catalog/bindings/document.lm2#L33357):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_span)
@@ -1577,9 +1577,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_35be6466d55cf723).
 
-- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108)
+- [`document\dom\dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33264)
 
-  **Call shape [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L32108):**
+  **Call shape [`dom_html_table_col_element_set_v_align`](../../docs/core_catalog/bindings/document.lm2#L33264):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input_v_align)
@@ -1591,9 +1591,9 @@ A DOM table contains sections, rows and cells. Insertion changes its structure; 
 
   [Full method reference](../../docs/core_catalog/bindings/help/netsurf_extra_libdom.md#method-capi_7ae555027d82ab74).
 
-- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119)
+- [`document\dom\dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33275)
 
-  **Call shape [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L32119):**
+  **Call shape [`dom_html_table_col_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L33275):**
 
   ```lm2
   document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_width)

@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L96317) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L107393) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 <a id="purpose-write"></a>
 ## Потоковая запись и сериализация
@@ -24,11 +24,11 @@ Writer последовательно открывает и закрывает �
 | `writer`, `doc`, `ctxt`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Имя/namespace элемента или атрибута, текст и его длина; format получает значения форматирования. Indent/quotechar/standalone задают форму XML-вывода. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034)
+- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394)
 
   Освободить все ресурсы, связанные с автором
 
-  **Форма вызова [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034):**
+  **Форма вызова [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394):**
 
   ```lm2
   document\xml\libxml2\xmlFreeTextWriter(input_writer)
@@ -40,13 +40,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f964c6f06adf350).
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760)
+- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120)
 
   Конструкторы и деструктор
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760):**
+  **Форма вызова [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriter(input_out)
@@ -58,13 +58,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a366f744942abbe8).
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217)
+- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве вывода.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217):**
+  **Форма вызова [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
@@ -76,13 +76,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_322d9762552e0acb).
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053)
+- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628)
 
   Создайте новую structure xmlTextWriter с `uri` в качестве вывода.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053):**
+  **Форма вызова [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
@@ -94,9 +94,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f300d6ea54c56519).
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512)
+- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940)
 
-  **Форма вызова [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512):**
+  **Форма вызова [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
@@ -108,9 +108,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f440a3c1dcc377db).
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545)
+- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769)
 
-  **Форма вызова [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545):**
+  **Форма вызова [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
@@ -122,13 +122,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e86eef5c6dd226d).
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672)
+- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173)
 
   Создайте новую structure xmlTextWriter с `doc` в качестве выходных данных, начиная с `node`.
 
   **Результат:** новый xmlTextWriter или NULL в случае ошибки
 
-  **Форма вызова [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672):**
+  **Форма вызова [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
@@ -140,13 +140,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12b9cc3105653c08).
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927)
+- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287)
 
   Очищает и закрывает output buffer.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927):**
+  **Форма вызова [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterClose(input_writer)
@@ -158,13 +158,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bf1b107c2a55d00c).
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934)
+- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294)
 
   Завершите текущий элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934):**
+  **Форма вызова [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
@@ -176,13 +176,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7b219363f4f15c0).
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941)
+- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301)
 
   Завершите раздел xml CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941):**
+  **Форма вызова [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
@@ -194,13 +194,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efff81943ea33e80).
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948)
+- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308)
 
   Завершить текущий комментарий XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948):**
+  **Форма вызова [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndComment(input_writer)
@@ -212,13 +212,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d72d942b01a0c37).
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983)
+- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343)
 
   Завершить XML-документ. Все открытые элементы закрываются, а содержимое сбрасывается на выход.
 
   **Результат:** записанные byte или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983):**
+  **Форма вызова [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
@@ -230,13 +230,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c2aa374913e5915f).
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990)
+- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350)
 
   Завершите текущий элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990):**
+  **Форма вызова [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndElement(input_writer)
@@ -248,13 +248,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dbcd6bd04f5d285b).
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997)
+- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357)
 
   Завершите текущий XML PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997):**
+  **Форма вызова [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndPI(input_writer)
@@ -266,13 +266,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1c1cfc730847821d).
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004)
+- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364)
 
   разное
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004):**
+  **Форма вызова [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFlush(input_writer)
@@ -284,13 +284,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4dd08a59b906a586).
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011)
+- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371)
 
   Завершите текущий элемент XML. Записывает закрывающий тег, даже если элемент пуст.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011):**
+  **Форма вызова [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
@@ -302,13 +302,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cf5620fb7538f0fd).
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621)
+- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701)
 
   Отступ
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621):**
+  **Форма вызова [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
@@ -320,13 +320,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dba8415bb8a9a184).
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580)
+- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889)
 
   Установить отступ string.
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580):**
+  **Форма вызова [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
@@ -338,13 +338,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7400c859c4f0b15).
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607)
+- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232)
 
   Установите символ, используемый для цитирования атрибутов.
 
   **Результат:** -1 при ошибке или 0 в противном случае.
 
-  **Форма вызова [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607):**
+  **Форма вызова [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
@@ -356,13 +356,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c76b122887941fe7).
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543)
+- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852)
 
   Атрибуты
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543):**
+  **Форма вызова [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
@@ -374,13 +374,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c4c1b9751481adc7).
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130)
+- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191)
 
   Запустите атрибут xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130):**
+  **Форма вызова [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
@@ -392,13 +392,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_51d6c54f1f9dc74c).
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018)
+- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378)
 
   CDATA
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018):**
+  **Форма вызова [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
@@ -410,13 +410,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_445775d7c72902ae).
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025)
+- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385)
 
   Комментарии
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025):**
+  **Форма вызова [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartComment(input_writer)
@@ -428,13 +428,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_42df5c5263484510).
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492)
+- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614)
 
   Документ
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492):**
+  **Форма вызова [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
@@ -446,13 +446,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f1ad92701837bd4).
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567)
+- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876)
 
   Элементы
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567):**
+  **Форма вызова [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
@@ -464,13 +464,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d70c0ea22e04b775).
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140)
+- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201)
 
   Запустите элемент xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140):**
+  **Форма вызова [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
@@ -482,13 +482,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8ec99a7302cd4bec).
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593)
+- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902)
 
   PI's
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593):**
+  **Форма вызова [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
@@ -500,13 +500,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_70f43218b35103d1).
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223)
+- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999)
 
   Напишите атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223):**
+  **Форма вызова [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
@@ -518,13 +518,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12394be7de5ff0c8).
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196)
+- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135)
 
   Напишите атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196):**
+  **Форма вызова [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -536,7 +536,7 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd79abee99e49b98).
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399)
+- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634)
 
   Напишите XML-текст в кодировке base64.
 
@@ -544,7 +544,7 @@ Writer последовательно открывает и закрывает �
 
   Примечание. Никакая проверка безопасности длины данных не производится. Эта проверка должна происходить вне этого вызова: вызывающая сторона должна лучше знать фактические данные и то, достигли ли они конца buffer или нет.
 
-  **Форма вызова [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399):**
+  **Форма вызова [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
@@ -556,13 +556,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0409ee84414de91d).
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409)
+- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644)
 
   Напишите XML-текст в кодировке BinHex.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409):**
+  **Форма вызова [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
@@ -574,13 +574,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_60469bf6ec859a17).
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506)
+- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815)
 
   Напишите XML CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506):**
+  **Форма вызова [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
@@ -592,13 +592,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08e95ffd135b1431).
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514)
+- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823)
 
   Напишите комментарий в формате XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514):**
+  **Форма вызова [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
@@ -610,13 +610,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f4f947d61970eda).
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250)
+- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026)
 
   Напишите элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250):**
+  **Форма вызова [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
@@ -628,13 +628,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a47cbc874f0db43).
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207)
+- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146)
 
   Напишите элемент xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207):**
+  **Форма вызова [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -728,13 +728,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d658fc9a698e6d2c).
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265)
+- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041)
 
   Напишите XML PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265):**
+  **Форма вызова [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
@@ -746,13 +746,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed5c3f84f146df1e).
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522)
+- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831)
 
   Напишите необработанный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522):**
+  **Форма вызова [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
@@ -764,13 +764,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001db19dfc4ffded).
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324)
+- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983)
 
   Напишите XML-текст. TODO: а как насчет сущностей и специальных символов??
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324):**
+  **Форма вызова [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
@@ -782,13 +782,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_384f8b7fd1dd37dc).
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530)
+- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839)
 
   Напишите XML-текст.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530):**
+  **Форма вызова [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
@@ -800,13 +800,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb5942106a8fce7c).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427)
+- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920)
 
   Напишите форматированный атрибут xml.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427):**
+  **Форма вызова [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
@@ -818,13 +818,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0612086db41bb0d).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367)
+- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084)
 
   Напишите отформатированный атрибут xml с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367):**
+  **Форма вызова [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -836,13 +836,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_21c51a6288be8c15).
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281)
+- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660)
 
   Напишите XML-файл в формате CDATA.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281):**
+  **Форма вызова [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
@@ -854,13 +854,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34ad78704ab11f1b).
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290)
+- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669)
 
   Напишите комментарий в формате XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290):**
+  **Форма вызова [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
@@ -872,13 +872,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_154ae328099b0bc9).
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457)
+- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950)
 
   Напишите отформатированный элемент XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457):**
+  **Форма вызова [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
@@ -890,13 +890,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1716460a78ed5bd).
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379)
+- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096)
 
   Напишите отформатированный элемент XML с поддержкой namespace.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379):**
+  **Форма вызова [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -908,13 +908,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_85f6b6be13e9579e).
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474)
+- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967)
 
   Напишите XML-файл в формате PI.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474):**
+  **Форма вызова [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
@@ -926,13 +926,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a417bac402a16d81).
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299)
+- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678)
 
   Напишите форматированный необработанный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299):**
+  **Форма вызова [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
@@ -944,13 +944,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4b35e4024f4f4262).
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308)
+- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687)
 
   Напишите форматированный текст XML.
 
   **Результат:** записанные byte (может быть 0 из-за буферизации) или -1 в случае ошибки
 
-  **Форма вызова [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308):**
+  **Форма вызова [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
@@ -969,13 +969,13 @@ Writer последовательно открывает и закрывает �
 | `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Режим канонизации, список включаемых namespace-префиксов и признак комментариев. Nodes/callback выбирают видимые узлы; buf/doc_txt_ptr получает результат. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609)
+- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131)
 
   Сбрасывает канонизированное изображение данного документа XML в memory. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** количество byte, записанных в случае успеха, или отрицательное значение в случае неудачи.
 
-  **Форма вызова [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609):**
+  **Форма вызова [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
@@ -987,13 +987,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b99d2abfcb89f538).
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557)
+- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105)
 
   Сбрасывает канонизированное изображение данного документа XML в файл. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** количество byte записанного успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557):**
+  **Форма вызова [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
@@ -1005,13 +1005,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ef50975a63be125a).
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583)
+- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** неотрицательное значение в случае успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583):**
+  **Форма вызова [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1023,13 +1023,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dea37c9eaf9b2cb1).
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341)
+- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414)
 
   Сбрасывает канонизированное изображение данного документа XML в предоставленный buffer. Подробности см. в "Canonical XML" (http://www.w3.org/TR/xml-c14n)  или "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n).
 
   **Результат:** неотрицательное значение в случае успеха или отрицательное значение в случае неудачи
 
-  **Форма вызова [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341):**
+  **Форма вызова [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414):**
 
   ```lm2
   document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1048,13 +1048,13 @@ Writer последовательно открывает и закрывает �
 | `cur`, `ctxt`, `doc`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Назначение сериализации: файл, поток или получаемый буфер с длиной. Encoding/format/options задают запись, depth — начальный уровень вывода узла. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362)
+- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873)
 
   Сериализуйте узел XML в узел xmlBuf.
 
   **Результат:** количество byte, записанных в buffer, в случае ошибки возвращается 0 или `buf` сохраняет ошибку
 
-  **Форма вызова [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362):**
+  **Форма вызова [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873):**
 
   ```lm2
   document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1066,13 +1066,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a4ac688324c4399).
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912)
+- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184)
 
   Дамп buffer в `FILE`.
 
   **Результат:** количество записанных byte
 
-  **Форма вызова [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912):**
+  **Форма вызова [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184):**
 
   ```lm2
   document\xml\libxml2\xmlBufferDump(input_file input_buf)
@@ -1084,11 +1084,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_569cdf7d61562147).
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890)
+- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162)
 
   Выводит отладочную информацию для атрибута.
 
-  **Форма вызова [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890):**
+  **Форма вызова [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
@@ -1100,11 +1100,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62fe382e38060088).
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898)
+- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170)
 
   Выводит отладочную информацию для списка атрибутов.
 
-  **Форма вызова [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898):**
+  **Форма вызова [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
@@ -1116,11 +1116,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1281cf3974d1b511).
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965)
+- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237)
 
   Сбрасывает отладочную информацию для документа, она рекурсивная.
 
-  **Форма вызова [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965):**
+  **Форма вызова [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
@@ -1132,11 +1132,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5804733e2d982c49).
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972)
+- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244)
 
   Сбрасывает отладочную информацию, касающуюся документа, не рекурсивно.
 
-  **Форма вызова [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972):**
+  **Форма вызова [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
@@ -1148,11 +1148,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8499191bfa6a5041).
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035)
+- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307)
 
   Сбрасывает отладочную информацию для узла элемента, это рекурсивно.
 
-  **Форма вызова [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035):**
+  **Форма вызова [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
@@ -1164,11 +1164,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ca8cca5ccff6143).
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043)
+- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315)
 
   Сбрасывает отладочную информацию для списка узлов элемента, это рекурсивно
 
-  **Форма вызова [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043):**
+  **Форма вызова [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
@@ -1180,11 +1180,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10fd7f3a7f3b55bb).
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051)
+- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323)
 
   Сбрасывает отладочную информацию для узла элемента, она не является рекурсивной.
 
-  **Форма вызова [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051):**
+  **Форма вызова [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
@@ -1196,11 +1196,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d326aa55083b7c46).
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838)
+- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148)
 
   Стандартные процедуры дампа.
 
-  **Форма вызова [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838):**
+  **Форма вызова [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpString(input_output input_str)
@@ -1212,13 +1212,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9278adc48fe1e69e).
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940)
+- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212)
 
   Сериализуйте документ XML в `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940):**
+  **Форма вызова [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212):**
 
   ```lm2
   document\xml\libxml2\xmlDocDump(input_f input_cur)
@@ -1230,11 +1230,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10457cc8f1ff0594).
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903)
+- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970)
 
   Экономия.
 
-  **Форма вызова [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903):**
+  **Форма вызова [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
@@ -1246,11 +1246,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_55568629a1123f38).
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871)
+- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954)
 
   Сериализуйте документ XML в memory.
 
-  **Форма вызова [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871):**
+  **Форма вызова [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
@@ -1262,11 +1262,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b92e08624b4ddde3).
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853)
+- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920)
 
   То же, что #xmlDocDumpFormatMemoryEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
-  **Форма вызова [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853):**
+  **Форма вызова [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
@@ -1278,11 +1278,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_222a2d00e72756f3).
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887)
+- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936)
 
   То же, что #xmlDocDumpFormatMemoryEnc с `format`, установленным на 0.
 
-  **Форма вызова [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887):**
+  **Форма вызова [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
@@ -1294,13 +1294,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5c48b4fa67bf984).
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995)
+- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267)
 
   Сериализуйте документ XML в `FILE`.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995):**
+  **Форма вызова [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267):**
 
   ```lm2
   document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
@@ -1312,11 +1312,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa5faef366f0e075).
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009)
+- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281)
 
   Сериализуйте узел XML в узел `FILE`.
 
-  **Форма вызова [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009):**
+  **Форма вызова [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281):**
 
   ```lm2
   document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
@@ -1328,9 +1328,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a9268995096e8c44).
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350)
+- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035)
 
-  **Форма вызова [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350):**
+  **Форма вызова [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
@@ -1342,13 +1342,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d20656f54fc31940).
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587)
+- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087)
 
   Сериализуйте узел XML в узел xmlBuffer.
 
   **Результат:** количество byte записанных в buffer или -1 в случае ошибки
 
-  **Форма вызова [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587):**
+  **Форма вызова [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1360,11 +1360,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1031107e374fdf2).
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130)
+- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641)
 
   Сериализуйте узел XML в output buffer.
 
-  **Форма вызова [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130):**
+  **Форма вызова [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
@@ -1376,13 +1376,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e0753e9d235098bf).
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477)
+- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477):**
+  **Форма вызова [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825):**
 
   ```lm2
   document\xml\libxml2\xmlSaveClose(input_ctxt)
@@ -1394,13 +1394,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c841f1c4e5deccbd).
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552)
+- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043)
 
   Сериализовать документ.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552):**
+  **Форма вызова [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043):**
 
   ```lm2
   document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
@@ -1412,13 +1412,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0860dfe99e9ce1f8).
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229)
+- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811)
 
   То же, что #xmlSaveFormatFileEnc, где для `encoding` установлено значение NULL, а для `format` установлено значение 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229):**
+  **Форма вызова [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFile(input_filename input_cur)
@@ -1430,13 +1430,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e417947c678b84e7).
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261)
+- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827)
 
   То же, что #xmlSaveFormatFileEnc с `format`, установленным на 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261):**
+  **Форма вызова [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
@@ -1448,13 +1448,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1f7221852e4dbe1f).
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110)
+- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603)
 
   То же, что #xmlSaveFormatFileTo с `format`, установленным на 0.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110):**
+  **Форма вызова [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
@@ -1466,13 +1466,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b8fcfc7bcf1b268e).
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465)
+- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844)
 
   Закройте context сохранения документа, т. е. убедитесь, что весь буферизованный ввод обработан, и освободите структуру context.
 
   **Результат:** код xmlParserErrors.
 
-  **Форма вызова [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465):**
+  **Форма вызова [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFinish(input_ctxt)
@@ -1484,13 +1484,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9cbd0f4e2ef75c21).
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484)
+- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832)
 
   Очистите context сохранения документа, т. е. убедитесь, что весь буферизованный ввод был обработан.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484):**
+  **Форма вызова [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFlush(input_ctxt)
@@ -1502,13 +1502,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2b2ad0aba5e8f3dd).
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245)
+- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862)
 
   То же, что #xmlSaveFormatFileEnc с `encoding`, установленным на NULL.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245):**
+  **Форма вызова [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
@@ -1520,13 +1520,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bed783019d5354bf).
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215)
+- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846)
 
   Сериализуйте документ XML в файл, используя заданную кодировку. Если `filename` равен `"-"`, используется стандартный вывод. Это потенциально небезопасно и может быть изменено в будущей версии.
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215):**
+  **Форма вызова [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
@@ -1538,13 +1538,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a8d941351233f38e).
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094)
+- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621)
 
   Сериализуйте документ XML в output buffer.
 
   **Результат:** количество записанных byte или -1 в случае сбоя.
 
-  **Форма вызова [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094):**
+  **Форма вызова [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
@@ -1556,9 +1556,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1e1acc8ab5f5dda).
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530)
+- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069)
 
-  **Форма вызова [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530):**
+  **Форма вызова [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
@@ -1570,13 +1570,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_415120cae7ab856c).
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538)
+- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077)
 
   Установите пользовательскую function экранирования, которая будет использоваться для текста в содержимом элемента.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538):**
+  **Форма вызова [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
@@ -1588,13 +1588,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_93d699c67bc6b0e0).
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518)
+- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029)
 
   Устанавливает string отступа.
 
   **Результат:** 0 в случае успеха, -1, если string NULL пуста или слишком длинна.
 
-  **Форма вызова [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518):**
+  **Форма вызова [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
@@ -1606,13 +1606,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_180810aff79fbe27).
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417)
+- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928)
 
   Создайте документ, сохраняющий context, сериализуемый в buffer с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417):**
+  **Форма вызова [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
@@ -1624,13 +1624,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b07baa831618539).
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270)
+- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055)
 
   Создайте документ, сохраняя context, сериализуя его в file descriptor с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270):**
+  **Форма вызова [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
@@ -1642,13 +1642,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52656886fb11136a).
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797)
+- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401)
 
   Создайте документ, сохраняющий context, сериализующий имя файла с указанной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797):**
+  **Форма вызова [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
@@ -1660,13 +1660,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a38d72ab1a75df72).
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200)
+- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919)
 
   Создайте документ, сохраняющий context, сериализуемый в file descriptor с заданной кодировкой и параметрами.
 
   **Результат:** новый context сериализации или NULL в случае ошибки.
 
-  **Форма вызова [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200):**
+  **Форма вызова [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
@@ -1678,13 +1678,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37b5b089d6a2777c).
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566)
+- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057)
 
   Сериализация поддерева начинается.
 
   **Результат:** 0 в случае успеха или -1 в случае ошибки.
 
-  **Форма вызова [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566):**
+  **Форма вызова [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057):**
 
   ```lm2
   document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
@@ -1696,13 +1696,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_261239023c73e34b).
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046)
+- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406)
 
   Сохраните URI как экранированную string.
 
   **Результат:** новая string (которая будет освобождена вызывающим абонентом)
 
-  **Форма вызова [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046):**
+  **Форма вызова [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406):**
 
   ```lm2
   document\xml\libxml2\xmlSaveUri(input_uri)
@@ -1721,13 +1721,13 @@ Writer последовательно открывает и закрывает �
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | Выходной XML-буфер, преобразователь кодировки и текст; escaping/func выбирает обработку специальных символов, compression — уровень сжатия файлового вывода. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043)
+- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403)
 
   Создайте буферизованный вывод синтаксического анализатора
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043):**
+  **Форма вызова [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403):**
 
   ```lm2
   document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
@@ -1739,11 +1739,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_73b04a39def6ae26).
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595)
+- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250)
 
   Интерфейсы вывода
 
-  **Форма вызова [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595):**
+  **Форма вызова [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
@@ -1755,13 +1755,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f4e97c1d4329d480).
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742)
+- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091)
 
   очищает и закрывает выходной канал ввода-вывода и освобождает все связанные ресурсы
 
   **Результат:** количество записанных byte или отрицательный код xmlParserErrors в случае ошибки.
 
-  **Форма вызова [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742):**
+  **Форма вызова [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferClose(input_out)
@@ -1773,13 +1773,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db934eeb98f96844).
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552)
+- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052)
 
   Создайте буферизованный вывод для постепенного сохранения в xmlBuffer.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552):**
+  **Форма вызова [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
@@ -1791,13 +1791,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f75335fb3259095).
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298)
+- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069)
 
   Создайте буферизованный вывод для постепенного сохранения в file descriptor.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298):**
+  **Форма вызова [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
@@ -1809,13 +1809,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fded63219b9b0f2c).
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926)
+- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198)
 
   Создайте буферизованный вывод для постепенного сохранения в буферизованный ввод-вывод C `FILE *`.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926):**
+  **Форма вызова [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
@@ -1827,9 +1827,9 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d854bcf78f18bcfe).
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182)
+- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797)
 
-  **Форма вызова [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182):**
+  **Форма вызова [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
@@ -1841,13 +1841,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34743bbdecfaf56c).
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393)
+- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373)
 
   Регистрирует callback для обработки выходного файла URI.
 
   **Результат:** старое значение function регистрации
 
-  **Форма вызова [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393):**
+  **Форма вызова [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
@@ -1859,13 +1859,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ea57ec8c5cc7171).
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218)
+- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937)
 
   Создайте буферизованный вывод для постепенного сохранения в обработчике ввода-вывода.
 
   **Результат:** новый вывод parser или NULL
 
-  **Форма вызова [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218):**
+  **Форма вызова [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
@@ -1877,13 +1877,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3ca4fc0a24c76870).
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749)
+- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098)
 
   очищает выходной канал ввода-вывода
 
   **Результат:** количество записанных byte или -1 в случае ошибки.
 
-  **Форма вызова [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749):**
+  **Форма вызова [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferFlush(input_out)
@@ -1895,13 +1895,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13b82fdb17174b15).
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731)
+- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109)
 
   Пара API для получения результатов, не копаясь в buffer
 
   **Результат:** pointer на данные или NULL в случае ошибки
 
-  **Форма вызова [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731):**
+  **Форма вызова [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetContent(input_out)
@@ -1913,13 +1913,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_36fa4478a7f839b4).
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771)
+- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131)
 
   Возвращает длину данных, которые в данный момент хранятся в output buffer.
 
   **Результат:** 0 в случае ошибки или отсутствия данных, в противном случае — размер.
 
-  **Форма вызова [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771):**
+  **Форма вызова [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetSize(input_out)
@@ -1931,13 +1931,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b0acfb2bbc0c99d1).
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076)
+- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569)
 
   Запись содержимого array в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076):**
+  **Форма вызова [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
@@ -1949,13 +1949,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f6d0793594d4e3a).
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044)
+- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура экранирует символы, а затем обрабатывает транскодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044):**
+  **Форма вызова [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
@@ -1967,13 +1967,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4fc24572133ff98).
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059)
+- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552)
 
   Запись содержимого string в выходной buffer ввода-вывода. Эта процедура обрабатывает перекодирование I18N из внутреннего UTF-8 . buffer работает без потерь, т. е. будет сохраняться в случае частичной или отложенной записи.
 
   **Результат:** количество записываемых сразу символов или -1 в случае ошибки.
 
-  **Форма вызова [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059):**
+  **Форма вызова [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
@@ -1985,13 +1985,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8817d99457424eef).
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494)
+- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109)
 
   Удалите верхние выходные callback из выходного stack. Это включает в себя скомпилированный ввод-вывод.
 
   **Результат:** номер зарегистрированного выходного callback или -1 в случае ошибки.
 
-  **Форма вызова [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494):**
+  **Форма вызова [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109):**
 
   ```lm2
   document\xml\libxml2\xmlPopOutputCallbacks()
@@ -2003,11 +2003,11 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_597b58c48751e0e5).
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631)
+- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
-  **Форма вызова [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631):**
+  **Форма вызова [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
@@ -2019,13 +2019,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c6005aa2e9838ad).
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180)
+- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки вывода.
 
   **Результат:** зарегистрированный номер обработчика или -1 в случае ошибки
 
-  **Форма вызова [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180):**
+  **Форма вызова [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
@@ -2037,13 +2037,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d4f6ddc2648ac69f).
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549)
+- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549):**
+  **Форма вызова [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
@@ -2055,13 +2055,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0364f717beb39877).
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404)
+- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404):**
+  **Форма вызова [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
@@ -2073,13 +2073,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c482a96539f60f02).
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582)
+- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582):**
+  **Форма вызова [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
@@ -2091,13 +2091,13 @@ Writer последовательно открывает и закрывает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_618b0caaca492424).
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583)
+- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059)
 
   Установите значение по умолчанию для каждого thread.
 
   **Результат:** старое значение
 
-  **Форма вызова [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583):**
+  **Форма вызова [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefTreeIndentString(input_v)

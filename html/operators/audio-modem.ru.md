@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L50257) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
+| Quiet | [Справка](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L56860) | Кодирование кадров данных в звуковые отсчёты и обратное декодирование по настраиваемым профилям модема. |
 
 ## Содержание
 
@@ -34,9 +34,9 @@
 | `sample_rate` | Частота аудиосигнала в Hz. |
 | `sec`, `nano` | Timeout ожидания: секунды и наносекунды. |
 
-- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984)
+- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L57691)
 
-  **Форма вызова [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L50984):**
+  **Форма вызова [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L57691):**
 
   ```lm2
   audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
@@ -48,9 +48,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9a2d321a9ed965e3).
 
-- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340)
+- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57812)
 
-  **Форма вызова [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50340):**
+  **Форма вызова [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57812):**
 
   ```lm2
   audio\modem\quiet\demodulator_create(input_opt)
@@ -62,9 +62,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd889c1c40dec4e1).
 
-- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003)
+- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57876)
 
-  **Форма вызова [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51003):**
+  **Форма вызова [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57876):**
 
   ```lm2
   audio\modem\quiet\demodulator_destroy(input_d)
@@ -76,9 +76,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c31c1e8402d1976).
 
-- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631)
+- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57354)
 
-  **Форма вызова [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50631):**
+  **Форма вызова [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57354):**
 
   ```lm2
   audio\modem\quiet\demodulator_flush(input_d input_symbols)
@@ -90,9 +90,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3c19bf963eba24b6).
 
-- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330)
+- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57802)
 
-  **Форма вызова [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50330):**
+  **Форма вызова [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57802):**
 
   ```lm2
   audio\modem\quiet\demodulator_flush_symbol_len(input_d)
@@ -104,9 +104,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_dacde40c894fc75f).
 
-- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647)
+- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L57342)
 
-  **Форма вызова [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L50647):**
+  **Форма вызова [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L57342):**
 
   ```lm2
   audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
@@ -118,9 +118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9eef1bfd920a1ec3).
 
-- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659)
+- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L57366)
 
-  **Форма вызова [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L50659):**
+  **Форма вызова [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L57366):**
 
   ```lm2
   audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
@@ -132,9 +132,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_315b95c4a19a7db9).
 
-- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013)
+- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L57886)
 
-  **Форма вызова [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L51013):**
+  **Форма вызова [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L57886):**
 
   ```lm2
   audio\modem\quiet\encoder_is_assembled(input_e)
@@ -146,9 +146,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c67cceae77bb1d7a).
 
-- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455)
+- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57237)
 
-  **Форма вызова [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50455):**
+  **Форма вызова [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57237):**
 
   ```lm2
   audio\modem\quiet\encoder_modem_create(input_opt input_e)
@@ -160,9 +160,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4e27ed8befbe9208).
 
-- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461)
+- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57243)
 
-  **Форма вызова [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50461):**
+  **Форма вызова [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57243):**
 
   ```lm2
   audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
@@ -174,9 +174,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d1ba5239c587908a).
 
-- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350)
+- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57822)
 
-  **Форма вызова [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L50350):**
+  **Форма вызова [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L57822):**
 
   ```lm2
   audio\modem\quiet\modulator_create(input_opt)
@@ -188,9 +188,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7048fe1bb98890e1).
 
-- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031)
+- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57904)
 
-  **Форма вызова [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51031):**
+  **Форма вызова [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57904):**
 
   ```lm2
   audio\modem\quiet\modulator_destroy(input_m)
@@ -202,11 +202,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_1ff71332100634c9).
 
-- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677)
+- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L57384)
 
   modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
 
-  **Форма вызова [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L50677):**
+  **Форма вызова [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L57384):**
 
   ```lm2
   audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
@@ -218,9 +218,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_45da342ff200580f).
 
-- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689)
+- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57396)
 
-  **Форма вызова [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L50689):**
+  **Форма вызова [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L57396):**
 
   ```lm2
   audio\modem\quiet\modulator_flush(input_m input_samples)
@@ -232,9 +232,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_18ca618c9d3453c1).
 
-- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023)
+- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57896)
 
-  **Форма вызова [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L51023):**
+  **Форма вызова [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57896):**
 
   ```lm2
   audio\modem\quiet\modulator_flush_sample_len(input_m)
@@ -246,9 +246,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9c69919fed5f4ddd).
 
-- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036)
+- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L57909)
 
-  **Форма вызова [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L51036):**
+  **Форма вызова [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L57909):**
 
   ```lm2
   audio\modem\quiet\modulator_reset(input_m)
@@ -260,9 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0785965b2c132645).
 
-- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484)
+- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57266)
 
-  **Форма вызова [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50484):**
+  **Форма вызова [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57266):**
 
   ```lm2
   audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
@@ -274,9 +274,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c31771ff710cb99b).
 
-- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473)
+- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57255)
 
-  **Форма вызова [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L50473):**
+  **Форма вызова [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L57255):**
 
   ```lm2
   audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
@@ -288,13 +288,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_22afed423bac5b92).
 
-- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885)
+- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57574)
 
   Зафиксируйте длину рамы до максимально возможной длины образца.
 
   **Результат:** новая длина frame
 
-  **Форма вызова [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50885):**
+  **Форма вызова [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57574):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
@@ -306,11 +306,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bf1513a5b19bd7f6).
 
-- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133)
+- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L58006)
 
   Закрыть кодер
 
-  **Форма вызова [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51133):**
+  **Форма вызова [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L58006):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_close(input_e)
@@ -322,13 +322,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_04c6aa9866c0aebf).
 
-- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516)
+- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57298)
 
   Создать кодировщик
 
   **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
-  **Форма вызова [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50516):**
+  **Форма вызова [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57298):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
@@ -340,11 +340,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0cf4aaedea334428).
 
-- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141)
+- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58014)
 
   Уничтожить кодировщик
 
-  **Форма вызова [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51141):**
+  **Форма вызова [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58014):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_destroy(input_e)
@@ -356,7 +356,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fd0caecb7e4273ca).
 
-- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853)
+- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L57542)
 
   Выдача образцов foo bar baz qux quuux
 
@@ -364,7 +364,7 @@
 
   Если quiet_encoder_emit возвращает отрицательную длину, будет установлена ​​тихая ошибка. Чаще всего это происходит, когда queue передачи пуста и нет frame, готовых к отправке, но queue все еще открыта. Если и только если queue *закрыта* и полностью прочитана, quiet_encoder_emit вернет 0 для сигнала EOF.
 
-  **Форма вызова [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L50853):**
+  **Форма вызова [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L57542):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
@@ -376,13 +376,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9cccdb2085f8c4f3).
 
-- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385)
+- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57857)
 
   Получить длину frame кодера
 
   **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L50385):**
+  **Форма вызова [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L57857):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
@@ -394,13 +394,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c3ffab0581b752ae).
 
-- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602)
+- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57192)
 
   Получить профиль кодировщика из файла
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50602):**
+  **Форма вызова [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57192):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
@@ -412,13 +412,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_96c829dc57bc8c24).
 
-- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290)
+- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56893)
 
   Получить профиль кодировщика по имени файла
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50290):**
+  **Форма вызова [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56893):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
@@ -430,13 +430,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b5d017764978fc6).
 
-- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320)
+- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56923)
 
   Получить профиль кодировщика из string
 
   **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50320):**
+  **Форма вызова [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56923):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
@@ -448,9 +448,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_024e421095b591bb).
 
-- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865)
+- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57554)
 
-  **Форма вызова [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L50865):**
+  **Форма вызова [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L57554):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
@@ -462,13 +462,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0e21f3df7db26238).
 
-- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804)
+- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L57511)
 
   Отправить один frame
 
   **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
-  **Форма вызова [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L50804):**
+  **Форма вызова [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L57511):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
@@ -480,11 +480,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f89c64e4ade5c11f).
 
-- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822)
+- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57592)
 
   Установить режим блокировки quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50822):**
+  **Форма вызова [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57592):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
@@ -516,11 +516,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f012e4e3e11e5ee1).
 
-- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149)
+- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58022)
 
   Установить неблокирующий режим quiet_encoder_send
 
-  **Форма вызова [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51149):**
+  **Форма вызова [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58022):**
 
   ```lm2
   audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
@@ -532,11 +532,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8810d6f56293753f).
 
-- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929)
+- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57675)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50929):**
+  **Форма вызова [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57675):**
 
   ```lm2
   audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
@@ -548,11 +548,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bbfd7803707643d4).
 
-- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207)
+- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58080)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51207):**
+  **Форма вызова [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58080):**
 
   ```lm2
   audio\modem\quiet\ring_set_writer_nonblocking(input_r)
@@ -564,11 +564,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_9723e856999ee46c).
 
-- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900)
+- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L57607)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L50900):**
+  **Форма вызова [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L57607):**
 
   ```lm2
   audio\modem\quiet\ring_write(input_r input_buf input_len)
@@ -580,9 +580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ce916305adad7817).
 
-- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907)
+- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L57614)
 
-  **Форма вызова [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L50907):**
+  **Форма вызова [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L57614):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
@@ -594,9 +594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4d3da08581ea7e5a).
 
-- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169)
+- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L58042)
 
-  **Форма вызова [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L51169):**
+  **Форма вызова [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial_commit(input_r)
@@ -608,11 +608,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_399beb87027a9a63).
 
-- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957)
+- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L57642)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L50957):**
+  **Форма вызова [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L57642):**
 
   ```lm2
   audio\modem\quiet\ring_write_partial_init(input_r input_len)
@@ -624,11 +624,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3389c9d9dc929d62).
 
-- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215)
+- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L58088)
 
   function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
 
-  **Форма вызова [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L51215):**
+  **Форма вызова [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L58088):**
 
   ```lm2
   audio\modem\quiet\ring_writer_lock(input_r)
@@ -640,9 +640,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ac1e1fa6bd4b09d2).
 
-- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220)
+- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58093)
 
-  **Форма вызова [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51220):**
+  **Форма вызова [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58093):**
 
   ```lm2
   audio\modem\quiet\ring_writer_unlock(input_r)
@@ -664,7 +664,7 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_acoustic_quiet_readonly_quiet_encoder_faa4b1bb8a: e
+        @audio\modem\quiet\const_quiet_encoder: e
         return: size_t
         run:
             return: audio\modem\quiet_encoder_get_frame_len(e)
@@ -682,7 +682,7 @@ Examples:
 
 Проверка ожидает нативный результат: `64`.
 
-[Пример LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/acoustic_quiet.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -699,9 +699,9 @@ Examples:
 | `header`, `header_valid`, `payload_valid`, `stats` | Заголовок, признаки успешной проверки и статистика принятого кадра. |
 | `sec`, `nano` | Timeout ожидания в секундах и наносекундах. |
 
-- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994)
+- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L57867)
 
-  **Форма вызова [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L50994):**
+  **Форма вызова [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L57867):**
 
   ```lm2
   audio\modem\quiet\decoder_max_len(input_d)
@@ -713,9 +713,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ad517e877569b058).
 
-- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438)
+- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57220)
 
-  **Форма вызова [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L50438):**
+  **Форма вызова [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L57220):**
 
   ```lm2
   audio\modem\quiet\decoder_modem_create(input_opt input_d)
@@ -727,9 +727,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_52fa8c626a83b4a8).
 
-- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444)
+- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57226)
 
-  **Форма вызова [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L50444):**
+  **Форма вызова [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L57226):**
 
   ```lm2
   audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
@@ -741,9 +741,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_b20186b8f100856a).
 
-- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566)
+- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L57713)
 
-  **Форма вызова [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L50566):**
+  **Форма вызова [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L57713):**
 
   ```lm2
   audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
@@ -755,13 +755,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8389ebb082ab214c).
 
-- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373)
+- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L57845)
 
   Возвращает количество неудачных frame
 
   **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
-  **Форма вызова [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L50373):**
+  **Форма вызова [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L57845):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
@@ -773,11 +773,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_bdecd1db82e8fb92).
 
-- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075)
+- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L57948)
 
   Закрыть декодер
 
-  **Форма вызова [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L51075):**
+  **Форма вызова [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L57948):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_close(input_d)
@@ -789,13 +789,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fe5577b0148ecc62).
 
-- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709)
+- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L57416)
 
   Подача полученных образцов звука в декодер
 
   **Результат:** количество использованных выборок или 0, если декодер закрыт
 
-  **Форма вызова [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L50709):**
+  **Форма вызова [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L57416):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
@@ -807,13 +807,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c6f5cf553f50c19e).
 
-- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779)
+- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L57435)
 
   Получить статистику с последнего звонка на номер quiet_decoder_consume.
 
   **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
-  **Форма вызова [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L50779):**
+  **Форма вызова [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L57435):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
@@ -825,13 +825,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_db2a165a7edcd4a0).
 
-- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500)
+- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57282)
 
   Создать декодер
 
   **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
-  **Форма вызова [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L50500):**
+  **Форма вызова [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L57282):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
@@ -843,11 +843,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_ba4d7f20467a9a84).
 
-- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083)
+- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57956)
 
   Уничтожить декодер
 
-  **Форма вызова [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51083):**
+  **Форма вызова [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L57956):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_destroy(input_d)
@@ -859,11 +859,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f1c752e91ae89f36).
 
-- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090)
+- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57963)
 
   Отключить сбор статистики
 
-  **Форма вызова [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51090):**
+  **Форма вызова [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57963):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_disable_stats(input_d)
@@ -875,11 +875,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c980e43f2e54ca8b).
 
-- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099)
+- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57972)
 
   Включить сбор статистики
 
-  **Форма вызова [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L51099):**
+  **Форма вызова [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_enable_stats(input_d)
@@ -891,11 +891,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6fab40cb7b8d23ca).
 
-- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108)
+- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L57981)
 
   Сбросить существующее состояние через декодер
 
-  **Форма вызова [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L51108):**
+  **Форма вызова [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L57981):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_flush(input_d)
@@ -907,13 +907,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc7c34e4bb9b11a3).
 
-- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053)
+- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L57926)
 
   Проверьте, вероятно ли получен frame
 
   **Результат:** true, если frame, вероятно, получен
 
-  **Форма вызова [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L51053):**
+  **Форма вызова [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L57926):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
@@ -925,13 +925,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e38f27c7853fe360).
 
-- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587)
+- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57177)
 
   Получить профиль декодера из файла
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L50587):**
+  **Форма вызова [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L57177):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
@@ -943,13 +943,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_116906d8215329f8).
 
-- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273)
+- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56876)
 
   Получить профиль декодера по имени файла
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L50273):**
+  **Форма вызова [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L56876):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
@@ -961,13 +961,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_fce922f326d371fb).
 
-- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305)
+- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56908)
 
   Получить профиль декодера из string
 
   **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
-  **Форма вызова [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L50305):**
+  **Форма вызова [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L56908):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
@@ -979,13 +979,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cb9d5f4e8999fd09).
 
-- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760)
+- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L57461)
 
   Попробуйте получить один frame
 
   **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
-  **Форма вызова [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L50760):**
+  **Форма вызова [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
@@ -997,9 +997,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_25304eb5bd013e0e).
 
-- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062)
+- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L57935)
 
-  **Форма вызова [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L51062):**
+  **Форма вызова [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L57935):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_recv_stats(input_d)
@@ -1011,11 +1011,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_209876bbc360b3d2).
 
-- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727)
+- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57479)
 
   Установить режим блокировки quiet_decoder_recv
 
-  **Форма вызова [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50727):**
+  **Форма вызова [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57479):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
@@ -1027,11 +1027,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_a069770c8eb9942b).
 
-- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116)
+- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57989)
 
   Установить неблокирующий режим quiet_decoder_recv
 
-  **Форма вызова [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51116):**
+  **Форма вызова [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57989):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
@@ -1043,9 +1043,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_cc0dd1c4e0d9d505).
 
-- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734)
+- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57486)
 
-  **Форма вызова [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50734):**
+  **Форма вызова [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57486):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
@@ -1057,9 +1057,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_0ba3cb5deca45c8a).
 
-- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121)
+- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57994)
 
-  **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51121):**
+  **Форма вызова [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
 
   ```lm2
   audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
@@ -1071,11 +1071,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c7b5de3b0577df43).
 
-- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968)
+- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L57653)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L50968):**
+  **Форма вызова [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L57653):**
 
   ```lm2
   audio\modem\quiet\ring_advance_reader(input_r input_len)
@@ -1087,11 +1087,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_6a1831984dcd9879).
 
-- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944)
+- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L57629)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L50944):**
+  **Форма вызова [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L57629):**
 
   ```lm2
   audio\modem\quiet\ring_read(input_r input_dst input_len)
@@ -1103,11 +1103,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_5ad96b39223401c1).
 
-- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190)
+- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L58063)
 
   здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
 
-  **Форма вызова [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L51190):**
+  **Форма вызова [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L58063):**
 
   ```lm2
   audio\modem\quiet\ring_reader_lock(input_r)
@@ -1119,9 +1119,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8ba6a8b3130faf4f).
 
-- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195)
+- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58068)
 
-  **Форма вызова [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L51195):**
+  **Форма вызова [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
 
   ```lm2
   audio\modem\quiet\ring_reader_unlock(input_r)
@@ -1133,11 +1133,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_e2d472afd3dc9949).
 
-- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921)
+- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57667)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L50921):**
+  **Форма вызова [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L57667):**
 
   ```lm2
   audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
@@ -1149,11 +1149,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_c834c70651edaae6).
 
-- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201)
+- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58074)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L51201):**
+  **Форма вызова [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L58074):**
 
   ```lm2
   audio\modem\quiet\ring_set_reader_nonblocking(input_r)
@@ -1180,9 +1180,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f56657d99d0acccc).
 
-- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394)
+- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L57782)
 
-  **Форма вызова [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L50394):**
+  **Форма вызова [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L57782):**
 
   ```lm2
   audio\modem\quiet\quiet_set_last_error(input_err)
@@ -1203,9 +1203,9 @@ Examples:
 | `src`, `dst`, `length` | Исходный/целевой буферы и длина копирования в байтах. |
 | `f`, `fname`, `input`, `numkeys`, `opt` | Источник профилей, число найденных ключей и настройки модема. |
 
-- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360)
+- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L57832)
 
-  **Форма вызова [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L50360):**
+  **Форма вызова [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L57832):**
 
   ```lm2
   audio\modem\quiet\ofdm_subcarriers_create(input_opt)
@@ -1217,14 +1217,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_f4085ccd11cfc023).
 
-- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619)
+- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L57209)
 
   Получить список ключей профиля из файла
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L50619):**
+  **Форма вызова [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L57209):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
@@ -1236,14 +1236,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_46a44a880fe38e18).
 
-- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411)
+- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L57140)
 
   Получить список ключей профиля из имени файла
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L50411):**
+  **Форма вызова [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L57140):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
@@ -1255,14 +1255,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_8a4f9dcad6189c63).
 
-- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427)
+- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L57156)
 
   Получить список ключей профиля из string
 
   **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
   должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
 
-  **Форма вызова [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L50427):**
+  **Форма вызова [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L57156):**
 
   ```lm2
   audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
@@ -1274,9 +1274,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_69f4f83cb92fc607).
 
-- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544)
+- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L57326)
 
-  **Форма вызова [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L50544):**
+  **Форма вызова [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L57326):**
 
   ```lm2
   audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
@@ -1288,9 +1288,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_3fc302e92b57ec10).
 
-- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530)
+- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L57312)
 
-  **Форма вызова [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L50530):**
+  **Форма вызова [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L57312):**
 
   ```lm2
   audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
@@ -1302,11 +1302,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_d19f3a99be573f06).
 
-- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178)
+- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L58051)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L51178):**
+  **Форма вызова [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L58051):**
 
   ```lm2
   audio\modem\quiet\ring_close(input_r)
@@ -1318,9 +1318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_82672a658ef653fe).
 
-- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230)
+- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L58123)
 
-  **Форма вызова [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L51230):**
+  **Форма вызова [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L58123):**
 
   ```lm2
   audio\modem\quiet\ring_create(input_length)
@@ -1332,11 +1332,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_4b09f9d6e2f37df2).
 
-- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184)
+- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58057)
 
   pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
 
-  **Форма вызова [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L51184):**
+  **Форма вызова [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L58057):**
 
   ```lm2
   audio\modem\quiet\ring_destroy(input_r)
@@ -1348,11 +1348,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_quiet.ru.md#method-capi_7b4316fe0baabaf9).
 
-- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160)
+- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L58033)
 
   необходимо вызывать с удержанием lock
 
-  **Форма вызова [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L51160):**
+  **Форма вызова [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L58033):**
 
   ```lm2
   audio\modem\quiet\ring_is_closed(input_r)

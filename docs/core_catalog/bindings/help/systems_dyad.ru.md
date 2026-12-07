@@ -13,16 +13,16 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
-| `callback` | `c.dyad_Callback` | — |
+| `callback` | `dyad_Callback` | — |
 | `udata` | `@` | — |
 
 ```c
 void dyad_addListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -44,7 +44,7 @@ static void onError(dyad_Event *e) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_addListener`](../net.lm2#L6269):**
+**Форма вызова [`dyad_addListener`](../net.lm2#L8049):**
 
 ```lm2
 net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -64,15 +64,17 @@ net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.dyad_PanicCallback` | — |
+| `func` | `dyad_PanicCallback` | — |
+
+**Тип результата LMX:** `dyad_PanicCallback`.
 
 ```c
 dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 ```
 
-**Native result:** `dyad_PanicCallback`.
+**Нативный результат:** `dyad_PanicCallback`.
 
-**Форма вызова [`dyad_atPanic`](../net.lm2#L6141):**
+**Форма вызова [`dyad_atPanic`](../net.lm2#L7915):**
 
 ```lm2
 net\dyad\dyad_atPanic(input_func)
@@ -92,15 +94,15 @@ net\dyad\dyad_atPanic(input_func)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 
 ```c
 void dyad_close ( dyad_Stream * stream )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_close`](../net.lm2#L6378):**
+**Форма вызова [`dyad_close`](../net.lm2#L8158):**
 
 ```lm2
 net\dyad\dyad_close(input_stream)
@@ -120,17 +122,19 @@ net\dyad\dyad_close(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dyad_connect`](../net.lm2#L6182):**
+**Форма вызова [`dyad_connect`](../net.lm2#L7949):**
 
 ```lm2
 net\dyad\dyad_connect(input_stream input_host input_port)
@@ -150,13 +154,13 @@ net\dyad\dyad_connect(input_stream input_host input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 
 ```c
 void dyad_end ( dyad_Stream * stream )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -178,7 +182,7 @@ static void onAccept(dyad_Event *e) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Форма вызова [`dyad_end`](../net.lm2#L6383):**
+**Форма вызова [`dyad_end`](../net.lm2#L8163):**
 
 ```lm2
 net\dyad\dyad_end(input_stream)
@@ -198,13 +202,15 @@ net\dyad\dyad_end(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * dyad_getAddress ( dyad_Stream * stream )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -226,7 +232,7 @@ static void onLine(dyad_Event *e) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Форма вызова [`dyad_getAddress`](../net.lm2#L6346):**
+**Форма вызова [`dyad_getAddress`](../net.lm2#L8117):**
 
 ```lm2
 net\dyad\dyad_getAddress(input_stream)
@@ -246,15 +252,17 @@ net\dyad\dyad_getAddress(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_getBytesReceived ( dyad_Stream * stream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getBytesReceived`](../net.lm2#L6355):**
+**Форма вызова [`dyad_getBytesReceived`](../net.lm2#L8135):**
 
 ```lm2
 net\dyad\dyad_getBytesReceived(input_stream)
@@ -274,15 +282,17 @@ net\dyad\dyad_getBytesReceived(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_getBytesSent ( dyad_Stream * stream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getBytesSent`](../net.lm2#L6360):**
+**Форма вызова [`dyad_getBytesSent`](../net.lm2#L8140):**
 
 ```lm2
 net\dyad\dyad_getBytesSent(input_stream)
@@ -302,13 +312,15 @@ net\dyad\dyad_getBytesSent(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_getPort ( dyad_Stream * stream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -330,7 +342,7 @@ static void onError(dyad_Event *e) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Форма вызова [`dyad_getPort`](../net.lm2#L6365):**
+**Форма вызова [`dyad_getPort`](../net.lm2#L8145):**
 
 ```lm2
 net\dyad\dyad_getPort(input_stream)
@@ -350,15 +362,17 @@ net\dyad\dyad_getPort(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `dyad_Socket`.
 
 ```c
 dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 ```
 
-**Native result:** `dyad_Socket`.
+**Нативный результат:** `dyad_Socket`.
 
-**Форма вызова [`dyad_getSocket`](../net.lm2#L6337):**
+**Форма вызова [`dyad_getSocket`](../net.lm2#L8126):**
 
 ```lm2
 net\dyad\dyad_getSocket(input_stream)
@@ -378,15 +392,17 @@ net\dyad\dyad_getSocket(input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_getState ( dyad_Stream * stream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dyad_getState`](../net.lm2#L6370):**
+**Форма вызова [`dyad_getState`](../net.lm2#L8150):**
 
 ```lm2
 net\dyad\dyad_getState(input_stream)
@@ -406,11 +422,13 @@ net\dyad\dyad_getState(input_stream)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int dyad_getStreamCount ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -430,7 +448,7 @@ int dyad_getStreamCount ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_getStreamCount`](../net.lm2#L6302):**
+**Форма вызова [`dyad_getStreamCount`](../net.lm2#L8082):**
 
 ```lm2
 net\dyad\dyad_getStreamCount()
@@ -450,13 +468,15 @@ net\dyad\dyad_getStreamCount()
 
 Без аргументов.
 
+**Тип результата LMX:** `double`.
+
 ```c
 double dyad_getTime ( void )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`dyad_getTime`](../net.lm2#L6294):**
+**Форма вызова [`dyad_getTime`](../net.lm2#L8074):**
 
 ```lm2
 net\dyad\dyad_getTime()
@@ -476,13 +496,15 @@ net\dyad\dyad_getTime()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * dyad_getVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`dyad_getVersion`](../net.lm2#L6286):**
+**Форма вызова [`dyad_getVersion`](../net.lm2#L8066):**
 
 ```lm2
 net\dyad\dyad_getVersion()
@@ -506,7 +528,7 @@ net\dyad\dyad_getVersion()
 void dyad_init ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -528,7 +550,7 @@ int main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_init`](../net.lm2#L6317):**
+**Форма вызова [`dyad_init`](../net.lm2#L8097):**
 
 ```lm2
 net\dyad\dyad_init()
@@ -548,14 +570,16 @@ net\dyad\dyad_init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `port` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_listen ( dyad_Stream * stream , int port )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -577,7 +601,7 @@ int dyad_listen ( dyad_Stream * stream , int port )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_listen`](../net.lm2#L6254):**
+**Форма вызова [`dyad_listen`](../net.lm2#L8034):**
 
 ```lm2
 net\dyad\dyad_listen(input_stream input_port)
@@ -597,18 +621,20 @@ net\dyad\dyad_listen(input_stream input_port)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
 | `backlog` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int backlog )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`dyad_listenEx`](../net.lm2#L6198):**
+**Форма вызова [`dyad_listenEx`](../net.lm2#L7965):**
 
 ```lm2
 net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -628,11 +654,13 @@ net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
 
 Без аргументов.
 
+**Тип результата LMX:** `@dyad_Stream`.
+
 ```c
 dyad_Stream * dyad_newStream ( void )
 ```
 
-**Native result:** `dyad_Stream *`.
+**Нативный результат:** `dyad_Stream *`.
 
 **Фрагмент исходного примера:**
 
@@ -654,7 +682,7 @@ int main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_newStream`](../net.lm2#L6310):**
+**Форма вызова [`dyad_newStream`](../net.lm2#L8090):**
 
 ```lm2
 net\dyad\dyad_newStream()
@@ -674,16 +702,16 @@ net\dyad\dyad_newStream()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
 
 ```c
 void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_removeAllListeners`](../net.lm2#L6233):**
+**Форма вызова [`dyad_removeAllListeners`](../net.lm2#L8013):**
 
 ```lm2
 net\dyad\dyad_removeAllListeners(input_stream input_event)
@@ -703,18 +731,18 @@ net\dyad\dyad_removeAllListeners(input_stream input_event)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
-| `callback` | `c.dyad_Callback` | — |
+| `callback` | `dyad_Callback` | — |
 | `udata` | `@` | — |
 
 ```c
 void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback callback , void * udata )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_removeListener`](../net.lm2#L6277):**
+**Форма вызова [`dyad_removeListener`](../net.lm2#L8057):**
 
 ```lm2
 net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -734,16 +762,16 @@ net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `opt` | `int` | — |
 
 ```c
 void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setNoDelay`](../net.lm2#L6243):**
+**Форма вызова [`dyad_setNoDelay`](../net.lm2#L8023):**
 
 ```lm2
 net\dyad\dyad_setNoDelay(input_stream input_opt)
@@ -769,9 +797,9 @@ net\dyad\dyad_setNoDelay(input_stream input_opt)
 void dyad_setTickInterval ( double seconds )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setTickInterval`](../net.lm2#L6150):**
+**Форма вызова [`dyad_setTickInterval`](../net.lm2#L7880):**
 
 ```lm2
 net\dyad\dyad_setTickInterval(input_seconds)
@@ -791,16 +819,16 @@ net\dyad\dyad_setTickInterval(input_seconds)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `seconds` | `double` | — |
 
 ```c
 void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setTimeout`](../net.lm2#L6222):**
+**Форма вызова [`dyad_setTimeout`](../net.lm2#L8002):**
 
 ```lm2
 net\dyad\dyad_setTimeout(input_stream input_seconds)
@@ -826,9 +854,9 @@ net\dyad\dyad_setTimeout(input_stream input_seconds)
 void dyad_setUpdateTimeout ( double seconds )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_setUpdateTimeout`](../net.lm2#L6155):**
+**Форма вызова [`dyad_setUpdateTimeout`](../net.lm2#L7885):**
 
 ```lm2
 net\dyad\dyad_setUpdateTimeout(input_seconds)
@@ -852,9 +880,9 @@ net\dyad\dyad_setUpdateTimeout(input_seconds)
 void dyad_shutdown ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_shutdown`](../net.lm2#L6322):**
+**Форма вызова [`dyad_shutdown`](../net.lm2#L8102):**
 
 ```lm2
 net\dyad\dyad_shutdown()
@@ -878,7 +906,7 @@ net\dyad\dyad_shutdown()
 void dyad_update ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -897,7 +925,7 @@ void dyad_update ( void )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_update`](../net.lm2#L6327):**
+**Форма вызова [`dyad_update`](../net.lm2#L8107):**
 
 ```lm2
 net\dyad\dyad_update()
@@ -917,17 +945,17 @@ net\dyad\dyad_update()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
-| `args` | `c.va_list` | — |
+| `stream` | `@dyad_Stream` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dyad_vwritef`](../net.lm2#L6168):**
+**Форма вызова [`dyad_vwritef`](../net.lm2#L7978):**
 
 ```lm2
 net\dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -947,15 +975,15 @@ net\dyad\dyad_vwritef(input_stream input_fmt input_args)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `data` | `c.lmx_systems_dyad_readonly_void_eb8a416c28` | — |
+| `stream` | `@dyad_Stream` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
 
 ```c
 void dyad_write ( dyad_Stream * stream , const void * data , int size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -977,7 +1005,7 @@ static void onAccept(dyad_Event *e) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Форма вызова [`dyad_write`](../net.lm2#L6211):**
+**Форма вызова [`dyad_write`](../net.lm2#L7991):**
 
 ```lm2
 net\dyad\dyad_write(input_stream input_data input_size)
@@ -997,8 +1025,8 @@ net\dyad\dyad_write(input_stream input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -1007,7 +1035,7 @@ net\dyad\dyad_write(input_stream input_data input_size)
 void dyad_writef ( dyad_Stream * stream , const char * fmt , ... )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `dyad_writef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 

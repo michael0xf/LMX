@@ -10,8 +10,8 @@ Group: `db\redis`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| hiredis | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L14005) | Redis/RESP formatting, incremental parsing and connection helpers. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L13635) | Additional APR services: encoding, containers, XML and data access. |
+| hiredis | [Help](../../docs/core_catalog/bindings/databases_hiredis.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L17109) | Redis/RESP formatting, incremental parsing and connection helpers. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L16609) | Additional APR services: encoding, containers, XML and data access. |
 
 ## Contents
 
@@ -36,7 +36,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `tv`, `timeout`, `usec`, `options`, `revents` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `privdata`, `fn`, `userdata` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db\redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624)
+- [`db\redis\redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17889)
 
   **Upstream usage excerpt:**
 
@@ -58,7 +58,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L14624):**
+  **Call shape [`redisAsyncConnect`](../../docs/core_catalog/bindings/db.lm2#L17889):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -70,9 +70,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0c4e7861afb94ae4).
 
-- [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657)
+- [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922)
 
-  **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L14657):**
+  **Call shape [`redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17922):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -84,9 +84,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_83edad76e9bec3a1).
 
-- [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664)
+- [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929)
 
-  **Call shape [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14664):**
+  **Call shape [`redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17929):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -98,9 +98,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_09de4a221fa36d19).
 
-- [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083)
+- [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267)
 
-  **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14083):**
+  **Call shape [`redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17267):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -112,11 +112,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ecfffa584a16868).
 
-- [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117)
+- [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054)
 
   Functions that proxy to hiredis
 
-  **Call shape [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14117):**
+  **Call shape [`redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20054):**
 
   ```lm2
   db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -128,7 +128,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6ec48896532c5ceb).
 
-- [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612)
+- [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148)
 
   Tries to do a clean disconnect from Redis, meaning it stops new commands from being issued, but tries to flush the output buffer and execute callbacks for all remaining replies. When this function is called from a callback, there might be more replies and we can safely defer disconnecting to redisProcessCallbacks(). Otherwise, we can only disconnect immediately when there are no pending callbacks.
 
@@ -152,7 +152,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L16612):**
+  **Call shape [`redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L20148):**
 
   ```lm2
   db\redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -164,9 +164,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_58e2fd3c29629174).
 
-- [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631)
+- [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167)
 
-  **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L16631):**
+  **Call shape [`redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L20167):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -178,7 +178,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4c8f658626d0a607).
 
-- [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425)
+- [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487)
 
   **Upstream usage excerpt:**
 
@@ -200,7 +200,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15425):**
+  **Call shape [`redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18487):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -212,9 +212,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ef18b315062a682b).
 
-- [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437)
+- [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499)
 
-  **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L15437):**
+  **Call shape [`redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L18499):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -226,7 +226,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dd0ed4396cfc86f6).
 
-- [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449)
+- [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511)
 
   **Upstream usage excerpt:**
 
@@ -248,7 +248,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L15449):**
+  **Call shape [`redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L18511):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -260,9 +260,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_06aaf1ab1be2401e).
 
-- [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305)
+- [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559)
 
-  **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15305):**
+  **Call shape [`redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18559):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -274,7 +274,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2e09b5ef036246fd).
 
-- [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612)
+- [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877)
 
   **Upstream usage excerpt:**
 
@@ -296,7 +296,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-  **Call shape [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14612):**
+  **Call shape [`redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17877):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -308,7 +308,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b8a2746a2ea4b2f).
 
-- [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698)
+- [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983)
 
   **Upstream usage excerpt:**
 
@@ -330,7 +330,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-  **Call shape [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L14698):**
+  **Call shape [`redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17983):**
 
   ```lm2
   db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -342,9 +342,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_13bae3d6d987b06a).
 
-- [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736)
+- [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834)
 
-  **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15736):**
+  **Call shape [`redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18834):**
 
   ```lm2
   db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -356,9 +356,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b9af3248c2275f09).
 
-- [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569)
+- [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667)
 
-  **Call shape [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15569):**
+  **Call shape [`redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18667):**
 
   ```lm2
   db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -370,9 +370,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_08d3713f7c867bd6).
 
-- [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035)
+- [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185)
 
-  **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15035):**
+  **Call shape [`redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18185):**
 
   ```lm2
   db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
@@ -384,9 +384,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_54cea881b9a358c0).
 
-- [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486)
+- [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096)
 
-  **Call shape [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L14486):**
+  **Call shape [`redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L18096):**
 
   ```lm2
   db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
@@ -398,9 +398,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b3e309904b2c4613).
 
-- [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041)
+- [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
-  **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15041):**
+  **Call shape [`redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18191):**
 
   ```lm2
   db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
@@ -412,9 +412,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11c24d239d2f500f).
 
-- [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047)
+- [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197)
 
-  **Call shape [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15047):**
+  **Call shape [`redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18197):**
 
   ```lm2
   db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
@@ -426,9 +426,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_078c112a5b96652b).
 
-- [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576)
+- [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112)
 
-  **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L16576):**
+  **Call shape [`redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L20112):**
 
   ```lm2
   db\redis\hiredis\redisLibhvTimeout(input_timer)
@@ -440,9 +440,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f74289522acbe4c3).
 
-- [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069)
+- [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219)
 
-  **Call shape [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15069):**
+  **Call shape [`redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18219):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
@@ -454,9 +454,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ed609415ae2b81f).
 
-- [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797)
+- [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960)
 
-  **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L15797):**
+  **Call shape [`redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18960):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
@@ -468,9 +468,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02bca6d5c05d6513).
 
-- [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053)
+- [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
-  **Call shape [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15053):**
+  **Call shape [`redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203):**
 
   ```lm2
   db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
@@ -482,9 +482,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2525806e8b941f68).
 
-- [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885)
+- [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046)
 
-  **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L15885):**
+  **Call shape [`redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19046):**
 
   ```lm2
   db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
@@ -496,9 +496,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51f37cf36ff3fa1f).
 
-- [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059)
+- [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209)
 
-  **Call shape [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15059):**
+  **Call shape [`redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18209):**
 
   ```lm2
   db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
@@ -510,9 +510,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a9e5f631d07221ae).
 
-- [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137)
+- [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133)
 
-  **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L15137):**
+  **Call shape [`redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L18133):**
 
   ```lm2
   db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
@@ -524,11 +524,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5e9bf1dc624607b2).
 
-- [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743)
+- [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841)
 
   Set the socket option TCP_USER_TIMEOUT.
 
-  **Call shape [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L15743):**
+  **Call shape [`redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18841):**
 
   ```lm2
   db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -540,11 +540,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fab36c0cf739fdb4).
 
-- [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576)
+- [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674)
 
   Set read/write timeout on a blocking socket.
 
-  **Call shape [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L15576):**
+  **Call shape [`redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18674):**
 
   ```lm2
   db\redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -564,9 +564,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `ip`, `port`, `source_addr`, `path`, `fd` | A server/local address or Unix-socket path. fd/sockfd supplies an open socket; addrlen specifies the address-structure size. |
 | `options` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 
-- [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690)
+- [`db\redis\redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18749)
 
-  **Call shape [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L15690):**
+  **Call shape [`redisCheckConnectDone`](../../docs/core_catalog/bindings/db.lm2#L18749):**
 
   ```lm2
   db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -578,11 +578,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f8b85a8c33b2c87).
 
-- [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637)
+- [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902)
 
   Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
 
-  **Call shape [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L14637):**
+  **Call shape [`redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17902):**
 
   ```lm2
   db\redis\hiredis\redisConnect(input_ip input_port)
@@ -594,9 +594,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f369f836396b201).
 
-- [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677)
+- [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942)
 
-  **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14677):**
+  **Call shape [`redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17942):**
 
   ```lm2
   db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -608,9 +608,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8056b9b91dddc767).
 
-- [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684)
+- [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949)
 
-  **Call shape [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L14684):**
+  **Call shape [`redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17949):**
 
   ```lm2
   db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -622,9 +622,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_99d77ffa2485b14b).
 
-- [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201)
+- [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600)
 
-  **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L14201):**
+  **Call shape [`redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L19600):**
 
   ```lm2
   db\redis\hiredis\redisConnectFd(input_fd)
@@ -636,9 +636,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_94582831454d18d9).
 
-- [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643)
+- [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908)
 
-  **Call shape [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14643):**
+  **Call shape [`redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17908):**
 
   ```lm2
   db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -650,9 +650,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2df90ea392573b13).
 
-- [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092)
+- [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276)
 
-  **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L14092):**
+  **Call shape [`redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17276):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnix(input_path)
@@ -664,9 +664,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7eb0d7c9a7b51076).
 
-- [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097)
+- [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281)
 
-  **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L14097):**
+  **Call shape [`redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17281):**
 
   ```lm2
   db\redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -678,7 +678,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9e08f133778f5b47).
 
-- [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126)
+- [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063)
 
   **Upstream usage excerpt:**
 
@@ -700,7 +700,7 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis 6+ с RESP3, без обязательного TLS/auth; тестовые key:* будут изменены.
 
-  **Call shape [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L14126):**
+  **Call shape [`redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L20063):**
 
   ```lm2
   db\redis\hiredis\redisConnectWithOptions(input_options)
@@ -712,11 +712,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_56cc03626d7bd5c0).
 
-- [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589)
+- [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822)
 
   Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
-  **Call shape [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L15589):**
+  **Call shape [`redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18822):**
 
   ```lm2
   db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -728,11 +728,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_881242c51dc4465a).
 
-- [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664)
+- [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787)
 
   Initiate SSL on an existing redisContext.
 
-  **Call shape [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L15664):**
+  **Call shape [`redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18787):**
 
   ```lm2
   db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -744,11 +744,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bbf6dab8cef20c5c).
 
-- [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693)
+- [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211)
 
   Reconnect the given context using the saved information.
 
-  **Call shape [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L16693):**
+  **Call shape [`redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L20211):**
 
   ```lm2
   db\redis\hiredis\redisReconnect(input_c)
@@ -769,9 +769,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 | `timeout`, `options` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `error`, `cacert_filename`, `capath`, `cert_filename`, `private_key_filename`, `server_name` | Trusted-certificate files, client certificate/key and the server name to verify; error receives TLS-configuration diagnostics. |
 
-- [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543)
+- [`db\redis\redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L18593)
 
-  **Call shape [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L15543):**
+  **Call shape [`redisContextConnectBindTcp`](../../docs/core_catalog/bindings/db.lm2#L18593):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -783,9 +783,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3ce92b3f6ff183).
 
-- [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525)
+- [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575)
 
-  **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L15525):**
+  **Call shape [`redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L18575):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -797,9 +797,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_755dc136337c847d).
 
-- [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557)
+- [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
-  **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L15557):**
+  **Call shape [`redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L18607):**
 
   ```lm2
   db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -811,11 +811,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c80eaa03ef3b2bda).
 
-- [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570)
+- [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772)
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections.
 
-  **Call shape [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L14570):**
+  **Call shape [`redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17772):**
 
   ```lm2
   db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -827,11 +827,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_128bca8e69906960).
 
-- [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783)
+- [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881)
 
   Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
 
-  **Call shape [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L15783):**
+  **Call shape [`redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18881):**
 
   ```lm2
   db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -843,11 +843,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45a93c32c3d73347).
 
-- [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759)
+- [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295)
 
   Free a previously created OpenSSL context.
 
-  **Call shape [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L16759):**
+  **Call shape [`redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L20295):**
 
   ```lm2
   db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -859,11 +859,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fbc98851836ec6dd).
 
-- [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172)
+- [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479)
 
   Helper function to initialize the OpenSSL library.
 
-  **Call shape [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L16172):**
+  **Call shape [`redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L19479):**
 
   ```lm2
   db\redis\hiredis\redisInitOpenSSL()
@@ -875,11 +875,11 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5b6ff81e5e32a64c).
 
-- [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212)
+- [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681)
 
   Return the error message corresponding with the specified error code.
 
-  **Call shape [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L14212):**
+  **Call shape [`redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L19681):**
 
   ```lm2
   db\redis\hiredis\redisSSLContextGetError(input_error)
@@ -891,9 +891,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_568167b3f322b8d6).
 
-- [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327)
+- [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730)
 
-  **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L14327):**
+  **Call shape [`win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17730):**
 
   ```lm2
   db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -905,9 +905,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d8ac9ee770ed0bec).
 
-- [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334)
+- [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737)
 
-  **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L14334):**
+  **Call shape [`win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17737):**
 
   ```lm2
   db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -939,9 +939,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a).
 
-- [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623)
+- [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708)
 
-  **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15623):**
+  **Call shape [`redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18708):**
 
   ```lm2
   db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -953,11 +953,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_61a4b4b1d14d8b7a).
 
-- [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509)
+- [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
   Write a formatted command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15509):**
+  **Call shape [`redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18623):**
 
   ```lm2
   db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -997,9 +997,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18).
 
-- [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413)
+- [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475)
 
-  **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15413):**
+  **Call shape [`redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18475):**
 
   ```lm2
   db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1011,9 +1011,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a431c12dac94a1fb).
 
-- [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373)
+- [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435)
 
-  **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L15373):**
+  **Call shape [`redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L18435):**
 
   ```lm2
   db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -1053,7 +1053,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2).
 
-- [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638)
+- [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723)
 
   **Upstream usage excerpt:**
 
@@ -1075,7 +1075,7 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-  **Call shape [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15638):**
+  **Call shape [`redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18723):**
 
   ```lm2
   db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1095,11 +1095,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432).
 
-- [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935)
+- [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
   Format a command according to the Redis protocol. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15935):**
+  **Call shape [`redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18915):**
 
   ```lm2
   db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1111,11 +1111,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b605fa0d5546549d).
 
-- [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844)
+- [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991)
 
   Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
-  **Call shape [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L15844):**
+  **Call shape [`redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18991):**
 
   ```lm2
   db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -1127,9 +1127,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4a84191e1a0e863d).
 
-- [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782)
+- [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043)
 
-  **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L16782):**
+  **Call shape [`redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L20043):**
 
   ```lm2
   db\redis\hiredis\redisFreeCommand(input_cmd)
@@ -1141,9 +1141,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2f2e9b9f58f0ccdd).
 
-- [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221)
+- [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357)
 
-  **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L14221):**
+  **Call shape [`redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L20357):**
 
   ```lm2
   db\redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -1155,11 +1155,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4b805eb7ae50ca2a).
 
-- [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476)
+- [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638)
 
   Write a command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
-  **Call shape [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L15476):**
+  **Call shape [`redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18638):**
 
   ```lm2
   db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -1171,11 +1171,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dbfbe2817adb86ab).
 
-- [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393)
+- [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455)
 
   Command functions for an async context. Write the command to the output buffer and register the provided callback.
 
-  **Call shape [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L15393):**
+  **Call shape [`redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L18455):**
 
   ```lm2
   db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -1187,11 +1187,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22af62533c2900ae).
 
-- [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493)
+- [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655)
 
   Issue a command to Redis. In a blocking context, it is identical to calling redisAppendCommand, followed by redisGetReply. The function will return NULL if there was an error in performing the request, otherwise it will return the reply. In a non-blocking context, it is identical to calling only redisAppendCommand and will always return NULL.
 
-  **Call shape [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L15493):**
+  **Call shape [`redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18655):**
 
   ```lm2
   db\redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -1203,11 +1203,11 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7574b3cb7b6069d2).
 
-- [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916)
+- [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896)
 
   Functions to format a command according to the protocol.
 
-  **Call shape [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L15916):**
+  **Call shape [`redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18896):**
 
   ```lm2
   db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -1229,11 +1229,11 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.sds: target
+        @db\redis\hiredis\sds: target
         int: argc
-        c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
-        c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
-        return: c.lmx_databases_hiredis_long_long_ab8c7467e7
+        const_char_ptr_ptr: argv
+        const_size_t_ptr: argvlen
+        return: longlong
         run:
             return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
 ```
@@ -1259,7 +1259,7 @@ The check observes the result and output data:
 | --- | --- |
 | Read the bytes produced in target. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[42, 49, 13, 10, 36, 52, 13, 10, 80, 73, 78, 71, 13, 10]` |
 
-[LMX example](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L64) · [LMX test](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L86)
+[LMX example](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L65) · [LMX test](../../docs/core_catalog/bindings/databases_hiredis.help.lm2#L87)
 
 Test execution status: `NOT_RUN`.
 
@@ -1274,9 +1274,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | --- | --- |
 | `len`, `input`, `base`, `out`, `outcome`, `s`, `start`, `end` | The text range to parse, numeric base and result storage. out/outcome report the value and conversion progress; start/end bound the range. |
 
-- [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122)
+- [`db\redis\ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L19397)
 
-  **Call shape [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L16122):**
+  **Call shape [`ffc_parse_double`](../../docs/core_catalog/bindings/db.lm2#L19397):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
@@ -1288,11 +1288,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_40b401407505a808).
 
-- [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093)
+- [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L16093):**
+  **Call shape [`ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L19413):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
@@ -1304,9 +1304,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1d9bc786dd3ccf3f).
 
-- [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136)
+- [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442)
 
-  **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L16136):**
+  **Call shape [`ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L19442):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
@@ -1318,11 +1318,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1f91e9b907ca0bc7).
 
-- [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108)
+- [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428)
 
   A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L16108):**
+  **Call shape [`ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L19428):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
@@ -1334,9 +1334,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51d67e7a15bf968f).
 
-- [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029)
+- [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335)
 
-  **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L16029):**
+  **Call shape [`ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L19335):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
@@ -1348,9 +1348,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c414a583cbf0fbd3).
 
-- [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966)
+- [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272)
 
-  **Call shape [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L15966):**
+  **Call shape [`ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L19272):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
@@ -1362,9 +1362,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_486ca6eb613bbb8b).
 
-- [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045)
+- [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351)
 
-  **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L16045):**
+  **Call shape [`ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L19351):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
@@ -1376,11 +1376,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44a0be4da138442c).
 
-- [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983)
+- [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289)
 
   A simplified API; the result will be 0 on error, not uninitialized. If outcome is null, it will not be written to
 
-  **Call shape [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L15983):**
+  **Call shape [`ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L19289):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
@@ -1392,9 +1392,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_155d64650e0de4f0).
 
-- [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584)
+- [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835)
 
-  **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L14584):**
+  **Call shape [`ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17835):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -1406,11 +1406,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2ad69eaf16e0f6e6).
 
-- [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146)
+- [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470)
 
   section: parse
 
-  **Call shape [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L16146):**
+  **Call shape [`ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L19470):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_options_default()
@@ -1422,9 +1422,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47c6178c8c2bca40).
 
-- [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061)
+- [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367)
 
-  **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L16061):**
+  **Call shape [`ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L19367):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
@@ -1436,9 +1436,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d416b928c9cdea1d).
 
-- [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998)
+- [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304)
 
-  **Call shape [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L15998):**
+  **Call shape [`ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L19304):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
@@ -1450,9 +1450,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_184dd47bcb413711).
 
-- [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077)
+- [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383)
 
-  **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L16077):**
+  **Call shape [`ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L19383):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
@@ -1464,9 +1464,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_014edf9043f2ce65).
 
-- [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013)
+- [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319)
 
-  **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L16013):**
+  **Call shape [`ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L19319):**
 
   ```lm2
   db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
@@ -1485,9 +1485,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | `r` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `buf`, `len`, `reply`, `fn` | An input-byte chunk with its length; reply receives the assembled response. fn supplies reply-object factories, while bufcap bounds a provided buffer. |
 
-- [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186)
+- [`db\redis\redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L19493)
 
-  **Call shape [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L16186):**
+  **Call shape [`redisReaderCreate`](../../docs/core_catalog/bindings/db.lm2#L19493):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreate()
@@ -1499,11 +1499,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_24f2ad1183e3ec27).
 
-- [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749)
+- [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285)
 
   Public API for the protocol parser.
 
-  **Call shape [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L16749):**
+  **Call shape [`redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L20285):**
 
   ```lm2
   db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -1515,9 +1515,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b43120338b695dd9).
 
-- [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757)
+- [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855)
 
-  **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L15757):**
+  **Call shape [`redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18855):**
 
   ```lm2
   db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -1529,9 +1529,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c5165d3c00919540).
 
-- [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738)
+- [`db\redis\redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274)
 
-  **Call shape [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L16738):**
+  **Call shape [`redisReaderFree`](../../docs/core_catalog/bindings/db.lm2#L20274):**
 
   ```lm2
   db\redis\hiredis\redisReaderFree(input_r)
@@ -1543,9 +1543,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4d82c0eef00b0154).
 
-- [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769)
+- [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
-  **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L15769):**
+  **Call shape [`redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18867):**
 
   ```lm2
   db\redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -1565,7 +1565,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 | `privdata`, `data`, `userdata`, `arg`, `watcher`, `el` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 | `reply`, `buf`, `bufcap` | An input-byte chunk with its length; reply receives the assembled response. fn supplies reply-object factories, while bufcap bounds a provided buffer. |
 
-- [`db\redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471)
+- [`db\redis\freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19968)
 
   Function to free the reply objects hiredis returns by default.
 
@@ -1589,7 +1589,7 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-  **Call shape [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L16471):**
+  **Call shape [`freeReplyObject`](../../docs/core_catalog/bindings/db.lm2#L19968):**
 
   ```lm2
   db\redis\hiredis\freeReplyObject(input_reply)
@@ -1601,9 +1601,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_622ed1acc07f52ac).
 
-- [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244)
+- [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741)
 
-  **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L16244):**
+  **Call shape [`redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L19741):**
 
   ```lm2
   db\redis\hiredis\redisAeAddRead(input_privdata)
@@ -1615,9 +1615,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7662d148aeb4ac9f).
 
-- [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259)
+- [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756)
 
-  **Call shape [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L16259):**
+  **Call shape [`redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L19756):**
 
   ```lm2
   db\redis\hiredis\redisAeDelRead(input_privdata)
@@ -1629,9 +1629,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ab61925b09a6219d).
 
-- [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152)
+- [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234)
 
-  **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15152):**
+  **Call shape [`redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18234):**
 
   ```lm2
   db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
@@ -1643,11 +1643,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7475fa512fa446ec).
 
-- [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626)
+- [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162)
 
   Handle read/write events
 
-  **Call shape [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L16626):**
+  **Call shape [`redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L20162):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -1659,9 +1659,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3ec6cf1138b5bda5).
 
-- [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641)
+- [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177)
 
-  **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L16641):**
+  **Call shape [`redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L20177):**
 
   ```lm2
   db\redis\hiredis\redisAsyncRead(input_ac)
@@ -1673,11 +1673,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e069a9fa84543ce1).
 
-- [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676)
+- [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194)
 
   Use this function to handle a read event on the descriptor. It will try and read some bytes from the socket and feed them to the reply parser.
 
-  **Call shape [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L16676):**
+  **Call shape [`redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L20194):**
 
   ```lm2
   db\redis\hiredis\redisBufferRead(input_c)
@@ -1689,11 +1689,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0105c75108213bcd).
 
-- [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717)
+- [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802)
 
   In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
 
-  **Call shape [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L15717):**
+  **Call shape [`redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18802):**
 
   ```lm2
   db\redis\hiredis\redisGetReply(input_c input_reply)
@@ -1705,11 +1705,11 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f7ac7d2f306ce3e6).
 
-- [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724)
+- [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
   Get a reply from our reader or set an error in the context.
 
-  **Call shape [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L15724):**
+  **Call shape [`redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18809):**
 
   ```lm2
   db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -1721,9 +1721,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa0c23fefdb1d5e7).
 
-- [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269)
+- [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766)
 
-  **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L16269):**
+  **Call shape [`redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L19766):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAddRead(input_privdata)
@@ -1735,9 +1735,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6d2b8c8fc8f22c10).
 
-- [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284)
+- [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781)
 
-  **Call shape [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L16284):**
+  **Call shape [`redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L19781):**
 
   ```lm2
   db\redis\hiredis\redisIvykisDelRead(input_privdata)
@@ -1749,9 +1749,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f15ba7c54ba3f3dd).
 
-- [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203)
+- [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700)
 
-  **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L16203):**
+  **Call shape [`redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L19700):**
 
   ```lm2
   db\redis\hiredis\redisIvykisReadEvent(input_arg)
@@ -1763,9 +1763,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dc3a8b21b9b1293c).
 
-- [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294)
+- [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791)
 
-  **Call shape [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L16294):**
+  **Call shape [`redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L19791):**
 
   ```lm2
   db\redis\hiredis\redisLibevAddRead(input_privdata)
@@ -1777,9 +1777,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02a4049c28ffb981).
 
-- [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309)
+- [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806)
 
-  **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L16309):**
+  **Call shape [`redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19806):**
 
   ```lm2
   db\redis\hiredis\redisLibevDelRead(input_privdata)
@@ -1791,9 +1791,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc3a4bc04700f739).
 
-- [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469)
+- [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079)
 
-  **Call shape [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L14469):**
+  **Call shape [`redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18079):**
 
   ```lm2
   db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
@@ -1805,9 +1805,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8556d3d5c1bc4691).
 
-- [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324)
+- [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821)
 
-  **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16324):**
+  **Call shape [`redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19821):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAddRead(input_privdata)
@@ -1819,9 +1819,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5c09ff19cea7bfc0).
 
-- [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339)
+- [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836)
 
-  **Call shape [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16339):**
+  **Call shape [`redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19836):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDelRead(input_privdata)
@@ -1833,9 +1833,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bfd091d35727bf0c).
 
-- [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349)
+- [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846)
 
-  **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16349):**
+  **Call shape [`redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19846):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAddRead(input_privdata)
@@ -1847,9 +1847,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0fa11ede812434e4).
 
-- [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364)
+- [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861)
 
-  **Call shape [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16364):**
+  **Call shape [`redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19861):**
 
   ```lm2
   db\redis\hiredis\redisLibhvDelRead(input_privdata)
@@ -1861,9 +1861,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7422f34038b6941d).
 
-- [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479)
+- [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976)
 
-  **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L16479):**
+  **Call shape [`redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19976):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
@@ -1875,9 +1875,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_39983d8dd78b434c).
 
-- [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494)
+- [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991)
 
-  **Call shape [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L16494):**
+  **Call shape [`redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19991):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
@@ -1889,9 +1889,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc13878078c43c12).
 
-- [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374)
+- [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871)
 
-  **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L16374):**
+  **Call shape [`redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19871):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAddRead(input_privdata)
@@ -1903,9 +1903,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11147d9c163b7a08).
 
-- [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389)
+- [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886)
 
-  **Call shape [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L16389):**
+  **Call shape [`redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19886):**
 
   ```lm2
   db\redis\hiredis\redisLibuvDelRead(input_privdata)
@@ -1917,9 +1917,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_19d5e8b55e0611ec).
 
-- [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399)
+- [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896)
 
-  **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L16399):**
+  **Call shape [`redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19896):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAddRead(input_privdata)
@@ -1931,9 +1931,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93e33681b3af9750).
 
-- [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414)
+- [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911)
 
-  **Call shape [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L16414):**
+  **Call shape [`redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19911):**
 
   ```lm2
   db\redis\hiredis\redisMacOSDelRead(input_privdata)
@@ -1945,9 +1945,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c0622d992e302e6d).
 
-- [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424)
+- [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921)
 
-  **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L16424):**
+  **Call shape [`redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19921):**
 
   ```lm2
   db\redis\hiredis\redisModuleAddRead(input_privdata)
@@ -1959,9 +1959,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ad03d3962b1d439).
 
-- [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439)
+- [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936)
 
-  **Call shape [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L16439):**
+  **Call shape [`redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19936):**
 
   ```lm2
   db\redis\hiredis\redisModuleDelRead(input_privdata)
@@ -1973,9 +1973,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058c456774b376fc).
 
-- [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007)
+- [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061)
 
-  **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L15007):**
+  **Call shape [`redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18061):**
 
   ```lm2
   db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
@@ -1987,9 +1987,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a2392adc836261a).
 
-- [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678)
+- [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737)
 
-  **Call shape [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L15678):**
+  **Call shape [`redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18737):**
 
   ```lm2
   db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -2001,9 +2001,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_596f8725306fd670).
 
-- [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216)
+- [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713)
 
-  **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L16216):**
+  **Call shape [`redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L19713):**
 
   ```lm2
   db\redis\hiredis\redisPollAddRead(input_data)
@@ -2015,9 +2015,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_43dd209abb78b890).
 
-- [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231)
+- [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728)
 
-  **Call shape [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L16231):**
+  **Call shape [`redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L19728):**
 
   ```lm2
   db\redis\hiredis\redisPollDelRead(input_data)
@@ -2029,9 +2029,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9a7aa526e2cc8594).
 
-- [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022)
+- [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525)
 
-  **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L14022):**
+  **Call shape [`redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L17525):**
 
   ```lm2
   db\redis\hiredis\redis_source_add_read(input_data)
@@ -2043,9 +2043,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e21ced71d3f77542).
 
-- [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037)
+- [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540)
 
-  **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L14037):**
+  **Call shape [`redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L17540):**
 
   ```lm2
   db\redis\hiredis\redis_source_del_read(input_data)
@@ -2068,9 +2068,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 | `timeout`, `tv`, `events`, `revents` | Connection/wait settings. tv/timeout uses the time representation defined by the API, interval_ms uses milliseconds and usec uses microseconds; event masks select reads/writes. |
 | `privdata`, `data`, `userdata`, `fn`, `arg`, `watcher`, `el`, `base` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768)
+- [`db\redis\on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L20323)
 
-  **Call shape [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L16768):**
+  **Call shape [`on_handle_close`](../../docs/core_catalog/bindings/db.lm2#L20323):**
 
   ```lm2
   db\redis\hiredis\on_handle_close(input_handle)
@@ -2082,9 +2082,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7fd1700a46455e14).
 
-- [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160)
+- [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242)
 
-  **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15160):**
+  **Call shape [`redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18242):**
 
   ```lm2
   db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
@@ -2096,11 +2096,11 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5638c67dfc8c135e).
 
-- [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620)
+- [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156)
 
   Free the async context. When this function is called from a callback, control needs to be returned to redisProcessCallbacks() before actual free'ing. To do so, a flag is set on the context which is picked up by redisProcessCallbacks(). Otherwise, the context is immediately free'd.
 
-  **Call shape [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L16620):**
+  **Call shape [`redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L20156):**
 
   ```lm2
   db\redis\hiredis\redisAsyncFree(input_ac)
@@ -2112,9 +2112,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_90ab66d82a8938c0).
 
-- [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636)
+- [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172)
 
-  **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L16636):**
+  **Call shape [`redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L20172):**
 
   ```lm2
   db\redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -2126,9 +2126,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d0b3b4254736f724).
 
-- [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355)
+- [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417)
 
-  **Call shape [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15355):**
+  **Call shape [`redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18417):**
 
   ```lm2
   db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2140,9 +2140,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a64d0373cb5c13d2).
 
-- [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646)
+- [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182)
 
-  **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L16646):**
+  **Call shape [`redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L20182):**
 
   ```lm2
   db\redis\hiredis\redisAsyncWrite(input_ac)
@@ -2154,9 +2154,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a69c5aa3d3c638dc).
 
-- [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208)
+- [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705)
 
-  **Call shape [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L16208):**
+  **Call shape [`redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L19705):**
 
   ```lm2
   db\redis\hiredis\redisIvykisWriteEvent(input_arg)
@@ -2168,9 +2168,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_930d0977ca12c002).
 
-- [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475)
+- [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085)
 
-  **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L14475):**
+  **Call shape [`redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18085):**
 
   ```lm2
   db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
@@ -2182,9 +2182,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cd6cf4616ddb9db4).
 
-- [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329)
+- [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826)
 
-  **Call shape [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16329):**
+  **Call shape [`redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19826):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAddWrite(input_privdata)
@@ -2196,9 +2196,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_af62d21f7f06c418).
 
-- [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281)
+- [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523)
 
-  **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15281):**
+  **Call shape [`redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18523):**
 
   ```lm2
   db\redis\hiredis\redisLibeventAttach(input_ac input_base)
@@ -2210,9 +2210,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c6e4e6e5477893e9).
 
-- [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334)
+- [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831)
 
-  **Call shape [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16334):**
+  **Call shape [`redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19831):**
 
   ```lm2
   db\redis\hiredis\redisLibeventCleanup(input_privdata)
@@ -2224,9 +2224,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c42ca7051f0207bf).
 
-- [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344)
+- [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841)
 
-  **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16344):**
+  **Call shape [`redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19841):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDelWrite(input_privdata)
@@ -2238,9 +2238,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_acc6f5d049aaac6a).
 
-- [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720)
+- [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256)
 
-  **Call shape [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16720):**
+  **Call shape [`redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20256):**
 
   ```lm2
   db\redis\hiredis\redisLibeventDestroy(input_e)
@@ -2252,9 +2252,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7ee98ea449cf96e8).
 
-- [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441)
+- [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036)
 
-  **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L14441):**
+  **Call shape [`redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18036):**
 
   ```lm2
   db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
@@ -2266,9 +2266,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6831c51d87ce20ec).
 
-- [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082)
+- [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146)
 
-  **Call shape [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L15082):**
+  **Call shape [`redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L18146):**
 
   ```lm2
   db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
@@ -2280,9 +2280,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f5c3504e33072eee).
 
-- [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556)
+- [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092)
 
-  **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L16556):**
+  **Call shape [`redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L20092):**
 
   ```lm2
   db\redis\hiredis\redisLibhvHandleEvents(input_io)
@@ -2294,9 +2294,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a68bcc66ed08af3e).
 
-- [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484)
+- [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981)
 
-  **Call shape [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16484):**
+  **Call shape [`redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19981):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
@@ -2308,9 +2308,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_757142c2eface892).
 
-- [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293)
+- [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535)
 
-  **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L15293):**
+  **Call shape [`redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L18535):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
@@ -2322,9 +2322,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0213ccb5fa33199a).
 
-- [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489)
+- [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986)
 
-  **Call shape [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L16489):**
+  **Call shape [`redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19986):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
@@ -2336,9 +2336,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7ce0a505eccb1aa).
 
-- [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499)
+- [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996)
 
-  **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16499):**
+  **Call shape [`redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19996):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
@@ -2350,9 +2350,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bf028fa7dbefae66).
 
-- [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729)
+- [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265)
 
-  **Call shape [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L16729):**
+  **Call shape [`redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L20265):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventDestroy(input_e)
@@ -2364,9 +2364,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3eee01950962774b).
 
-- [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813)
+- [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946)
 
-  **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L15813):**
+  **Call shape [`redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18946):**
 
   ```lm2
   db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
@@ -2378,9 +2378,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47223b057b754518).
 
-- [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874)
+- [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035)
 
-  **Call shape [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L15874):**
+  **Call shape [`redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L19035):**
 
   ```lm2
   db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
@@ -2392,9 +2392,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_afd9b90c2c11f934).
 
-- [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458)
+- [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636)
 
-  **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L14458):**
+  **Call shape [`redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L17636):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
@@ -2406,9 +2406,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ba029d60e4b996f1).
 
-- [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014)
+- [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068)
 
-  **Call shape [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L15014):**
+  **Call shape [`redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18068):**
 
   ```lm2
   db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
@@ -2420,9 +2420,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1bceb9a0ad00e5ed).
 
-- [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221)
+- [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718)
 
-  **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16221):**
+  **Call shape [`redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19718):**
 
   ```lm2
   db\redis\hiredis\redisPollAddWrite(input_data)
@@ -2434,7 +2434,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8ee4f1a9f53c0f8).
 
-- [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591)
+- [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127)
 
   **Upstream usage excerpt:**
 
@@ -2456,7 +2456,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L16591):**
+  **Call shape [`redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L20127):**
 
   ```lm2
   db\redis\hiredis\redisPollAttach(input_ac)
@@ -2468,9 +2468,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_da040babca26d447).
 
-- [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226)
+- [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723)
 
-  **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L16226):**
+  **Call shape [`redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L19723):**
 
   ```lm2
   db\redis\hiredis\redisPollCleanup(input_data)
@@ -2482,9 +2482,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e473b63e32f63b44).
 
-- [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236)
+- [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733)
 
-  **Call shape [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16236):**
+  **Call shape [`redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19733):**
 
   ```lm2
   db\redis\hiredis\redisPollDelWrite(input_data)
@@ -2496,9 +2496,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4470f35adac0394).
 
-- [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163)
+- [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461)
 
-  **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L16163):**
+  **Call shape [`redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L19461):**
 
   ```lm2
   db\redis\hiredis\redisPollGetNow()
@@ -2510,9 +2510,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_747b5fe698787578).
 
-- [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025)
+- [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175)
 
-  **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L15025):**
+  **Call shape [`redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L18175):**
 
   ```lm2
   db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
@@ -2524,7 +2524,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2bfe5df84cc577d6).
 
-- [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319)
+- [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381)
 
   Poll for io, handling any pending callbacks. The timeout argument can be positive to wait for a maximum given time for IO, zero to poll, or negative to wait forever
 
@@ -2544,7 +2544,7 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-  **Call shape [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L15319):**
+  **Call shape [`redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L18381):**
 
   ```lm2
   db\redis\hiredis\redisPollTick(input_ac input_timeout)
@@ -2556,9 +2556,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84c7c7d74a5b2376).
 
-- [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191)
+- [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314)
 
-  **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L14191):**
+  **Call shape [`redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L20314):**
 
   ```lm2
   db\redis\hiredis\redisPollTimevalToDouble(input_tv)
@@ -2570,11 +2570,11 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8e22746b40b4a3f1).
 
-- [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651)
+- [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774)
 
   Set a user provided RESP3 PUSH handler and return any old one set.
 
-  **Call shape [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L15651):**
+  **Call shape [`redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18774):**
 
   ```lm2
   db\redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -2586,9 +2586,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_689f3fd55904c3b9).
 
-- [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772)
+- [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022)
 
-  **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L14772):**
+  **Call shape [`win32_poll`](../../docs/core_catalog/bindings/db.lm2#L19022):**
 
   ```lm2
   db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -2613,11 +2613,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `argc`, `argv`, `sep`, `seplen`, `count`, `tokens`, `start`, `end` | Join arguments and a separator with its length; split returns tokens/count. start/end select a range, and from/to specify a character replacement map. |
 | `fmt`, `varargs`, `ap`, `value` | A format and values for appending formatted text, or a number to convert to SDS. |
 
-- [`db\redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243)
+- [`db\redis\sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L20379)
 
   Return the pointer of the actual SDS allocation (normally SDS strings are referenced by the start of the string buffer).
 
-  **Call shape [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L14243):**
+  **Call shape [`sdsAllocPtr`](../../docs/core_catalog/bindings/db.lm2#L20379):**
 
   ```lm2
   db\redis\hiredis\sdsAllocPtr(input_s)
@@ -2629,11 +2629,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ea7d1363dddcc81).
 
-- [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254)
+- [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390)
 
   Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
 
-  **Call shape [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L14254):**
+  **Call shape [`sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L20390):**
 
   ```lm2
   db\redis\hiredis\sdsAllocSize(input_s)
@@ -2645,11 +2645,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c372b436a49df255).
 
-- [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930)
+- [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186)
 
   Increment the sds length and decrements the left free space at the end of the string according to 'incr'. Also set the null term in the new end of the string.
 
-  **Call shape [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L14930):**
+  **Call shape [`sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L19186):**
 
   ```lm2
   db\redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -2661,11 +2661,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d65909a53c2109f9).
 
-- [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943)
+- [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217)
 
   Low level functions exposed to the user API
 
-  **Call shape [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L14943):**
+  **Call shape [`sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L19217):**
 
   ```lm2
   db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -2677,11 +2677,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_625857ea8da979dd).
 
-- [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232)
+- [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368)
 
   Reallocate the sds string so that it has no free space at the end. The contained string remains not altered, but next concatenation operations will require a reallocation.
 
-  **Call shape [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L14232):**
+  **Call shape [`sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L20368):**
 
   ```lm2
   db\redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -2693,9 +2693,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e8553d2517efa63).
 
-- [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994)
+- [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048)
 
-  **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L14994):**
+  **Call shape [`sdsTest`](../../docs/core_catalog/bindings/db.lm2#L18048):**
 
   ```lm2
   db\redis\hiredis\sdsTest(input_argc input_argv)
@@ -2707,9 +2707,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3140008981a5ca51).
 
-- [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462)
+- [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959)
 
-  **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L16462):**
+  **Call shape [`sds_free`](../../docs/core_catalog/bindings/db.lm2#L19959):**
 
   ```lm2
   db\redis\hiredis\sds_free(input_ptr)
@@ -2721,11 +2721,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cff81671f128a4bf).
 
-- [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811)
+- [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455)
 
   Export the allocator used by SDS to the program using SDS. Sometimes the program SDS is linked to, may use a different set of allocators, but may want to allocate or free things that SDS will respectively free or allocate.
 
-  **Call shape [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L16811):**
+  **Call shape [`sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L20455):**
 
   ```lm2
   db\redis\hiredis\sds_malloc(input_size)
@@ -2737,9 +2737,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1195bd3f70855df0).
 
-- [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100)
+- [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164)
 
-  **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L15100):**
+  **Call shape [`sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L18164):**
 
   ```lm2
   db\redis\hiredis\sds_realloc(input_ptr input_size)
@@ -2751,11 +2751,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d5f2eea9b536de88).
 
-- [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162)
+- [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346)
 
   sdsalloc() = sdsavail() + sdslen()
 
-  **Call shape [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L14162):**
+  **Call shape [`sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L17346):**
 
   ```lm2
   db\redis\hiredis\sdsalloc(input_s)
@@ -2767,9 +2767,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a07f1f7b78e3037c).
 
-- [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167)
+- [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351)
 
-  **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L14167):**
+  **Call shape [`sdsavail`](../../docs/core_catalog/bindings/db.lm2#L17351):**
 
   ```lm2
   db\redis\hiredis\sdsavail(input_s)
@@ -2781,11 +2781,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6f092252bab7e64b).
 
-- [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798)
+- [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072)
 
   Append the specified null termianted C string to the sds string 's'.
 
-  **Call shape [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L14798):**
+  **Call shape [`sdscat`](../../docs/core_catalog/bindings/db.lm2#L19072):**
 
   ```lm2
   db\redis\hiredis\sdscat(input_s input_t)
@@ -2805,11 +2805,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90).
 
-- [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899)
+- [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
   Append the specified binary-safe string pointed by 't' of 'len' bytes to the end of the specified sds string 's'.
 
-  **Call shape [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L14899):**
+  **Call shape [`sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L19173):**
 
   ```lm2
   db\redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -2829,11 +2829,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab).
 
-- [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855)
+- [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114)
 
   Append to the sds string "s" an escaped string representation where all the non-printable characters (tested with isprint()) are turned into escapes in the form "\n\r\a...." or "\x<hex-number>".
 
-  **Call shape [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L14855):**
+  **Call shape [`sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L19114):**
 
   ```lm2
   db\redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -2845,11 +2845,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_15a8ebc275173bed).
 
-- [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883)
+- [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157)
 
   Append the specified sds 't' to the existing sds 's'.
 
-  **Call shape [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L14883):**
+  **Call shape [`sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L19157):**
 
   ```lm2
   db\redis\hiredis\sdscatsds(input_s input_t)
@@ -2861,11 +2861,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1219456f18aa2970).
 
-- [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839)
+- [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144)
 
   Like sdscatprintf() but gets va_list instead of being variadic.
 
-  **Call shape [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L14839):**
+  **Call shape [`sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L19144):**
 
   ```lm2
   db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -2877,11 +2877,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_36effcd5d7e6769b).
 
-- [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265)
+- [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401)
 
   Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
 
-  **Call shape [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L14265):**
+  **Call shape [`sdsclear`](../../docs/core_catalog/bindings/db.lm2#L20401):**
 
   ```lm2
   db\redis\hiredis\sdsclear(input_s)
@@ -2893,7 +2893,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_904e39db26b10c4f).
 
-- [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142)
+- [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326)
 
   Compare two sds strings s1 and s2 with memcmp().
 
@@ -2905,7 +2905,7 @@ SDS strings track length and capacity separately from content. They can grow or 
   additional characters, the longer string is considered to be greater than
   the smaller one.
 
-  **Call shape [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L14142):**
+  **Call shape [`sdscmp`](../../docs/core_catalog/bindings/db.lm2#L17326):**
 
   ```lm2
   db\redis\hiredis\sdscmp(input_s1 input_s2)
@@ -2917,11 +2917,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eb5f7451e448fa2e).
 
-- [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806)
+- [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080)
 
   Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
 
-  **Call shape [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L14806):**
+  **Call shape [`sdscpy`](../../docs/core_catalog/bindings/db.lm2#L19080):**
 
   ```lm2
   db\redis\hiredis\sdscpy(input_s input_t)
@@ -2933,11 +2933,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4ce178c3dd22948).
 
-- [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870)
+- [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129)
 
   Destructively modify the sds string 's' to hold the specified binary safe string pointed by 't' of length 'len' bytes.
 
-  **Call shape [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L14870):**
+  **Call shape [`sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L19129):**
 
   ```lm2
   db\redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -2949,11 +2949,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_208fff52ff97d2c0).
 
-- [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152)
+- [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336)
 
   Duplicate an sds string.
 
-  **Call shape [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L14152):**
+  **Call shape [`sdsdup`](../../docs/core_catalog/bindings/db.lm2#L17336):**
 
   ```lm2
   db\redis\hiredis\sdsdup(input_s)
@@ -2965,11 +2965,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2573fd0ba47db05c).
 
-- [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155)
+- [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502)
 
   Create an empty (zero length) sds string. Even in this case the string always has an implicit null term.
 
-  **Call shape [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L16155):**
+  **Call shape [`sdsempty`](../../docs/core_catalog/bindings/db.lm2#L19502):**
 
   ```lm2
   db\redis\hiredis\sdsempty()
@@ -2981,11 +2981,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_71b9a254666d4ec2).
 
-- [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271)
+- [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407)
 
   Free an sds string. No operation is performed if 's' is NULL.
 
-  **Call shape [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L14271):**
+  **Call shape [`sdsfree`](../../docs/core_catalog/bindings/db.lm2#L20407):**
 
   ```lm2
   db\redis\hiredis\sdsfree(input_s)
@@ -2997,11 +2997,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_571e7a3d75625160).
 
-- [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825)
+- [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972)
 
   Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
-  **Call shape [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L15825):**
+  **Call shape [`sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18972):**
 
   ```lm2
   db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -3013,11 +3013,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6070977ddb5dcee7).
 
-- [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063)
+- [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619)
 
   Create an sds string from a long long value. It is much faster than:
 
-  **Call shape [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L14063):**
+  **Call shape [`sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L17619):**
 
   ```lm2
   db\redis\hiredis\sdsfromlonglong(input_value)
@@ -3029,11 +3029,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7bc95fdc5e030697).
 
-- [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966)
+- [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240)
 
   Grow the sds to have the specified length. Bytes that were not part of the original length of the sds will be set to zero.
 
-  **Call shape [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L14966):**
+  **Call shape [`sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L19240):**
 
   ```lm2
   db\redis\hiredis\sdsgrowzero(input_s input_len)
@@ -3045,9 +3045,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e28f98ce51d45b5a).
 
-- [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953)
+- [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227)
 
-  **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L14953):**
+  **Call shape [`sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L19227):**
 
   ```lm2
   db\redis\hiredis\sdsinclen(input_s input_inc)
@@ -3059,11 +3059,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ac4646f1a3f022cb).
 
-- [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950)
+- [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
   Join an array of C strings using the specified separator (also a C string). Returns the result as an sds string.
 
-  **Call shape [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L15950):**
+  **Call shape [`sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18930):**
 
   ```lm2
   db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -3075,11 +3075,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_62cc635fee6ac47e).
 
-- [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861)
+- [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
   Like sdsjoin, but joins an array of SDS strings.
 
-  **Call shape [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L15861):**
+  **Call shape [`sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L19008):**
 
   ```lm2
   db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -3091,9 +3091,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1aeb3ac667375cb6).
 
-- [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172)
+- [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356)
 
-  **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L14172):**
+  **Call shape [`sdslen`](../../docs/core_catalog/bindings/db.lm2#L17356):**
 
   ```lm2
   db\redis\hiredis\sdslen(input_s)
@@ -3105,11 +3105,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7c33f7f035161c35).
 
-- [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824)
+- [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
   Modify the string substituting all the occurrences of the set of characters specified in the 'from' string to the corresponding character in the 'to' array.
 
-  **Call shape [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L14824):**
+  **Call shape [`sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L19098):**
 
   ```lm2
   db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -3121,11 +3121,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cb6a6d6763f47f98).
 
-- [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074)
+- [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258)
 
   Create a new sds string starting from a null terminated C string.
 
-  **Call shape [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L14074):**
+  **Call shape [`sdsnew`](../../docs/core_catalog/bindings/db.lm2#L17258):**
 
   ```lm2
   db\redis\hiredis\sdsnew(input_init)
@@ -3137,11 +3137,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de12b44eb4bf15d6).
 
-- [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758)
+- [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023)
 
   Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
 
-  **Call shape [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L14758):**
+  **Call shape [`sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L18023):**
 
   ```lm2
   db\redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -3153,7 +3153,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de7fa1cce642e54b).
 
-- [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917)
+- [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
   Turn the string into a smaller (or equal) string containing only the substring specified by the 'start' and 'end' indexes.
 
@@ -3165,7 +3165,7 @@ SDS strings track length and capacity separately from content. They can grow or 
   s = sdsnew("Hello World");
   sdsrange(s,1,-1); => "ello World"
 
-  **Call shape [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L14917):**
+  **Call shape [`sdsrange`](../../docs/core_catalog/bindings/db.lm2#L19204):**
 
   ```lm2
   db\redis\hiredis\sdsrange(input_s input_start input_end)
@@ -3177,9 +3177,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_89268329fd5df91a).
 
-- [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976)
+- [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250)
 
-  **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L14976):**
+  **Call shape [`sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L19250):**
 
   ```lm2
   db\redis\hiredis\sdssetalloc(input_s input_newlen)
@@ -3191,9 +3191,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8a0ebd788edd852).
 
-- [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982)
+- [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256)
 
-  **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L14982):**
+  **Call shape [`sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L19256):**
 
   ```lm2
   db\redis\hiredis\sdssetlen(input_s input_newlen)
@@ -3205,11 +3205,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ef63e9b3ad0032a).
 
-- [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731)
+- [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996)
 
   Split a line into arguments, where every argument can be in the following programming-language REPL-alike form:
 
-  **Call shape [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L14731):**
+  **Call shape [`sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17996):**
 
   ```lm2
   db\redis\hiredis\sdssplitargs(input_line input_argc)
@@ -3221,11 +3221,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ecdf24d0dd115d4).
 
-- [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718)
+- [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969)
 
   Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
 
-  **Call shape [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L14718):**
+  **Call shape [`sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17969):**
 
   ```lm2
   db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -3237,11 +3237,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b17891cf6ecd908).
 
-- [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277)
+- [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413)
 
   Apply tolower() to every character of the sds string 's'.
 
-  **Call shape [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L14277):**
+  **Call shape [`sdstolower`](../../docs/core_catalog/bindings/db.lm2#L20413):**
 
   ```lm2
   db\redis\hiredis\sdstolower(input_s)
@@ -3253,11 +3253,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dcd2fb8040cfc31d).
 
-- [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283)
+- [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419)
 
   Apply toupper() to every character of the sds string 's'.
 
-  **Call shape [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L14283):**
+  **Call shape [`sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L20419):**
 
   ```lm2
   db\redis\hiredis\sdstoupper(input_s)
@@ -3269,11 +3269,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c891d56da70276e).
 
-- [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786)
+- [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060)
 
   Remove the part of the string from left and from right composed just of contiguous characters found in 'cset', that is a null terminted C string.
 
-  **Call shape [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L14786):**
+  **Call shape [`sdstrim`](../../docs/core_catalog/bindings/db.lm2#L19060):**
 
   ```lm2
   db\redis\hiredis\sdstrim(input_s input_cset)
@@ -3285,11 +3285,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b44087a60a6b5ad).
 
-- [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290)
+- [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426)
 
   Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
 
-  **Call shape [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L14290):**
+  **Call shape [`sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L20426):**
 
   ```lm2
   db\redis\hiredis\sdsupdatelen(input_s)
@@ -3308,9 +3308,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `c` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `size`, `ptr`, `nmemb`, `str`, `ha`, `res` | Memory to free/resize, allocation size or element count. ha provides a compatible set of hiredis allocators. |
 
-- [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527)
+- [`db\redis\freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L20034)
 
-  **Call shape [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L16527):**
+  **Call shape [`freeRedisRunLoop`](../../docs/core_catalog/bindings/db.lm2#L20034):**
 
   ```lm2
   db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
@@ -3322,9 +3322,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_488d49dfcff1691e).
 
-- [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794)
+- [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438)
 
-  **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L16794):**
+  **Call shape [`hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L20438):**
 
   ```lm2
   db\redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -3336,9 +3336,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bdfd54abc10f2e40).
 
-- [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457)
+- [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954)
 
-  **Call shape [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L16457):**
+  **Call shape [`hi_free`](../../docs/core_catalog/bindings/db.lm2#L19954):**
 
   ```lm2
   db\redis\hiredis\hi_free(input_ptr)
@@ -3350,9 +3350,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7b9f5be111eda8f).
 
-- [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803)
+- [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447)
 
-  **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L16803):**
+  **Call shape [`hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L20447):**
 
   ```lm2
   db\redis\hiredis\hi_malloc(input_size)
@@ -3364,9 +3364,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_db3d2228f8aae427).
 
-- [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094)
+- [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158)
 
-  **Call shape [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L15094):**
+  **Call shape [`hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L18158):**
 
   ```lm2
   db\redis\hiredis\hi_realloc(input_ptr input_size)
@@ -3378,9 +3378,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ee611f80c09ef31).
 
-- [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106)
+- [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290)
 
-  **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L14106):**
+  **Call shape [`hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L17290):**
 
   ```lm2
   db\redis\hiredis\hi_strdup(input_str)
@@ -3392,11 +3392,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_561f2934b320712c).
 
-- [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194)
+- [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510)
 
   Reset allocators to use libc defaults
 
-  **Call shape [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16194):**
+  **Call shape [`hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19510):**
 
   ```lm2
   db\redis\hiredis\hiredisResetAllocators()
@@ -3408,11 +3408,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f2e7f93f9abcdca).
 
-- [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567)
+- [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103)
 
   Override hiredis' allocators with ones supplied by the user
 
-  **Call shape [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L16567):**
+  **Call shape [`hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L20103):**
 
   ```lm2
   db\redis\hiredis\hiredisSetAllocators(input_ha)
@@ -3424,7 +3424,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1deb0c51eaec7ca4).
 
-- [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706)
+- [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242)
 
   **Upstream usage excerpt:**
 
@@ -3446,7 +3446,7 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-  **Call shape [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L16706):**
+  **Call shape [`redisFree`](../../docs/core_catalog/bindings/db.lm2#L20242):**
 
   ```lm2
   db\redis\hiredis\redisFree(input_c)
@@ -3458,9 +3458,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_14aab942ef923835).
 
-- [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656)
+- [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234)
 
-  **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L16656):**
+  **Call shape [`redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L20234):**
 
   ```lm2
   db\redis\hiredis\redisFreeKeepFd(input_c)
@@ -3472,9 +3472,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a5f503659de112ca).
 
-- [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181)
+- [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304)
 
-  **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14181):**
+  **Call shape [`win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L20304):**
 
   ```lm2
   db\redis\hiredis\win32_freeaddrinfo(input_res)
@@ -3493,11 +3493,11 @@ SDS strings track length and capacity separately from content. They can grow or 
 | `c` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `done` | Receives the completion flag from redisBufferWrite, indicating whether the output buffer has been fully sent. |
 
-- [`db\redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702)
+- [`db\redis\redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18761)
 
   Write the output buffer to the socket.
 
-  **Call shape [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L15702):**
+  **Call shape [`redisBufferWrite`](../../docs/core_catalog/bindings/db.lm2#L18761):**
 
   ```lm2
   db\redis\hiredis\redisBufferWrite(input_c input_done)
@@ -3524,11 +3524,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | `key`, `data`, `data_len`, `data_size`, `inc`, `new_value`, `values`, `stats` | Key, data and its length; inc adjusts a numeric counter, and new_value receives the updated value. values/stats receives reply collections or statistics. |
 | `baton`, `p`, `data_pool`, `temp_pool`, `min`, `smax`, `max`, `ttl` | Memory pools and user state; min/smax/max and ttl bound the connection pool, while rwto sets the read/write timeout. |
 
-- [`db\redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951)
+- [`db\redis\redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L17055)
 
   Adds a server to a client object Adding servers is not thread safe, and should be done once at startup.
 
-  **Call shape [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L13951):**
+  **Call shape [`apr_redis_add_server`](../../docs/core_catalog/bindings/db.lm2#L17055):**
 
   ```lm2
   db\redis\apr_util\redis_add_server(input_rc input_server)
@@ -3540,11 +3540,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02111ffbc879e844).
 
-- [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688)
+- [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792)
 
   Creates a new redisd client object
 
-  **Call shape [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L13688):**
+  **Call shape [`apr_redis_create`](../../docs/core_catalog/bindings/db.lm2#L16792):**
 
   ```lm2
   db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
@@ -3556,11 +3556,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0e1566f5fa06fc1).
 
-- [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819)
+- [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888)
 
   Decrements a value
 
-  **Call shape [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L13819):**
+  **Call shape [`apr_redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16888):**
 
   ```lm2
   db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
@@ -3572,11 +3572,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eaa565f194e81e59).
 
-- [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860)
+- [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928)
 
   Deletes a key from a server
 
-  **Call shape [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L13860):**
+  **Call shape [`apr_redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16928):**
 
   ```lm2
   db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
@@ -3588,11 +3588,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58d75b1a88e7f02f).
 
-- [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932)
+- [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036)
 
   Disable a Server
 
-  **Call shape [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L13932):**
+  **Call shape [`apr_redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L17036):**
 
   ```lm2
   db\redis\apr_util\redis_disable_server(input_rc input_rs)
@@ -3604,11 +3604,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a3d190135de4c7e).
 
-- [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939)
+- [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043)
 
   Enables a Server for use again
 
-  **Call shape [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L13939):**
+  **Call shape [`apr_redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L17043):**
 
   ```lm2
   db\redis\apr_util\redis_enable_server(input_rc input_rs)
@@ -3620,13 +3620,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_adb2913a005881ce).
 
-- [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783)
+- [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913)
 
   Finds a Server object based on a hostname/port pair
 
   **Result:** Server with matching Hostname and Port, or NULL if none was found.
 
-  **Call shape [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L13783):**
+  **Call shape [`apr_redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16913):**
 
   ```lm2
   db\redis\apr_util\redis_find_server(input_rc input_host input_port)
@@ -3638,13 +3638,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6c9ccb4c518c0e89).
 
-- [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767)
+- [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871)
 
   Picks a server based on a hash
 
   **Result:** server that controls specified hash
 
-  **Call shape [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L13767):**
+  **Call shape [`apr_redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16871):**
 
   ```lm2
   db\redis\apr_util\redis_find_server_hash(input_rc input_hash)
@@ -3656,11 +3656,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0ea96f1bf90f2e84).
 
-- [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671)
+- [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775)
 
   server selection compatible with the standard Perl Client.
 
-  **Call shape [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13671):**
+  **Call shape [`apr_redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16775):**
 
   ```lm2
   db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash)
@@ -3672,11 +3672,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a13472fb8435ba91).
 
-- [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902)
+- [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006)
 
   Gets a value from the server, allocating the value out of p
 
-  **Call shape [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L13902):**
+  **Call shape [`apr_redis_getp`](../../docs/core_catalog/bindings/db.lm2#L17006):**
 
   ```lm2
   db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len input_flags)
@@ -3688,13 +3688,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f21095fc223f0872).
 
-- [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845)
+- [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945)
 
   Creates a crc32 hash used to split keys between servers The crc32 hash is not compatible with old redisd clients.
 
   **Result:** crc32 hash of data
 
-  **Call shape [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L13845):**
+  **Call shape [`apr_redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16945):**
 
   ```lm2
   db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
@@ -3706,11 +3706,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b24fb25c54aac5c7).
 
-- [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648)
+- [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752)
 
   Pure CRC32 Hash. Used by some clients.
 
-  **Call shape [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L13648):**
+  **Call shape [`apr_redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16752):**
 
   ```lm2
   db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
@@ -3722,11 +3722,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4505ddcc0ec4daa8).
 
-- [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656)
+- [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760)
 
   hash compatible with the standard Perl Client.
 
-  **Call shape [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L13656):**
+  **Call shape [`apr_redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16760):**
 
   ```lm2
   db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
@@ -3738,11 +3738,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_960531d96badc468).
 
-- [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828)
+- [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
   Increments a value
 
-  **Call shape [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L13828):**
+  **Call shape [`apr_redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16897):**
 
   ```lm2
   db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
@@ -3754,11 +3754,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ef8ec22de442f1ba).
 
-- [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745)
+- [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
   Query a server's INFO
 
-  **Call shape [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L13745):**
+  **Call shape [`apr_redis_info`](../../docs/core_catalog/bindings/db.lm2#L16849):**
 
   ```lm2
   db\redis\apr_util\redis_info(input_rs input_p input_baton)
@@ -3770,11 +3770,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_38172d803dec10d1).
 
-- [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919)
+- [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023)
 
   Gets multiple values from the server, allocating the values out of p
 
-  **Call shape [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L13919):**
+  **Call shape [`apr_redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L17023):**
 
   ```lm2
   db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_values)
@@ -3786,11 +3786,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b6263fa623c9a745).
 
-- [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962)
+- [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066)
 
   Pings the server
 
-  **Call shape [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L13962):**
+  **Call shape [`apr_redis_ping`](../../docs/core_catalog/bindings/db.lm2#L17066):**
 
   ```lm2
   db\redis\apr_util\redis_ping(input_rs)
@@ -3802,11 +3802,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_11ab2d4c063bdbd4).
 
-- [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715)
+- [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819)
 
   Creates a new Server Object min, smax, and max are only used when APR_HAS_THREADS
 
-  **Call shape [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L13715):**
+  **Call shape [`apr_redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16819):**
 
   ```lm2
   db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
@@ -3818,11 +3818,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_412f78c8ad3acb3e).
 
-- [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802)
+- [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964)
 
   Sets a value by key on the server
 
-  **Call shape [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L13802):**
+  **Call shape [`apr_redis_set`](../../docs/core_catalog/bindings/db.lm2#L16964):**
 
   ```lm2
   db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input_flags)
@@ -3834,11 +3834,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_80c8ecce28d0e018).
 
-- [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881)
+- [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985)
 
   Sets a value by key on the server
 
-  **Call shape [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L13881):**
+  **Call shape [`apr_redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16985):**
 
   ```lm2
   db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size input_timeout input_flags)
@@ -3850,11 +3850,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a2ec092cfb05510).
 
-- [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730)
+- [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834)
 
   Query a server for statistics
 
-  **Call shape [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L13730):**
+  **Call shape [`apr_redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16834):**
 
   ```lm2
   db\redis\apr_util\redis_stats(input_rs input_p input_stats)
@@ -3866,11 +3866,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_583fa44a8e49f382).
 
-- [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753)
+- [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857)
 
   Query a server's version
 
-  **Call shape [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L13753):**
+  **Call shape [`apr_redis_version`](../../docs/core_catalog/bindings/db.lm2#L16857):**
 
   ```lm2
   db\redis\apr_util\redis_version(input_rs input_p input_baton)
@@ -3888,11 +3888,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | --- | --- |
 | `start`, `end`, `out`, `options` | Start/end bounds the character range to parse; out receives the resulting float/double. Options controls numeric syntax recognition. |
 
-- [`db\redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549)
+- [`db\redis\ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17805)
 
   When included from a FFC_IMPL translation unit, the critical-path API functions are declared always_inline so GCC inlines them at call sites in the same TU. In non-FFC_IMPL TUs the declarations are plain extern.
 
-  **Call shape [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L14549):**
+  **Call shape [`ffc_from_chars_double`](../../docs/core_catalog/bindings/db.lm2#L17805):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
@@ -3904,9 +3904,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c20f64d947d812e6).
 
-- [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519)
+- [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821)
 
-  **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L14519):**
+  **Call shape [`ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17821):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
@@ -3918,9 +3918,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9f6bb8556ee14c00).
 
-- [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533)
+- [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849)
 
-  **Call shape [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L14533):**
+  **Call shape [`ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17849):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -3932,9 +3932,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84adb41ef766db8e).
 
-- [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600)
+- [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865)
 
-  **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L14600):**
+  **Call shape [`ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17865):**
 
   ```lm2
   db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
@@ -3953,9 +3953,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 | `ac` | The selected API object: synchronous/asynchronous client, RESP reader, APR Redis client/server or iterator. It retains state between calls. |
 | `privdata`, `loop` | A callback, its user data and the event loop. The asynchronous client invokes the handler after an event or reply. |
 
-- [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249)
+- [`db\redis\redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19746)
 
-  **Call shape [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16249):**
+  **Call shape [`redisAeAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19746):**
 
   ```lm2
   db\redis\hiredis\redisAeAddWrite(input_privdata)
@@ -3967,9 +3967,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a729ce022c8e7f65).
 
-- [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172)
+- [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254)
 
-  **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L15172):**
+  **Call shape [`redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L18254):**
 
   ```lm2
   db\redis\hiredis\redisAeAttach(input_loop input_ac)
@@ -3981,9 +3981,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_52bd84af92e0f68e).
 
-- [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254)
+- [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751)
 
-  **Call shape [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L16254):**
+  **Call shape [`redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L19751):**
 
   ```lm2
   db\redis\hiredis\redisAeCleanup(input_privdata)
@@ -3995,9 +3995,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_061c000d7963d72d).
 
-- [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264)
+- [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761)
 
-  **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16264):**
+  **Call shape [`redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19761):**
 
   ```lm2
   db\redis\hiredis\redisAeDelWrite(input_privdata)
@@ -4009,9 +4009,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bae0f1fffd9ea52f).
 
-- [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274)
+- [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771)
 
-  **Call shape [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16274):**
+  **Call shape [`redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19771):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAddWrite(input_privdata)
@@ -4023,9 +4023,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5344a5e34dddbe7a).
 
-- [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586)
+- [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122)
 
-  **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L16586):**
+  **Call shape [`redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L20122):**
 
   ```lm2
   db\redis\hiredis\redisIvykisAttach(input_ac)
@@ -4037,9 +4037,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_803804b828958406).
 
-- [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279)
+- [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776)
 
-  **Call shape [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L16279):**
+  **Call shape [`redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L19776):**
 
   ```lm2
   db\redis\hiredis\redisIvykisCleanup(input_privdata)
@@ -4051,9 +4051,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ad04ea2705820db9).
 
-- [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289)
+- [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786)
 
-  **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16289):**
+  **Call shape [`redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19786):**
 
   ```lm2
   db\redis\hiredis\redisIvykisDelWrite(input_privdata)
@@ -4065,9 +4065,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a420727fbda1435).
 
-- [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299)
+- [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796)
 
-  **Call shape [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16299):**
+  **Call shape [`redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19796):**
 
   ```lm2
   db\redis\hiredis\redisLibevAddWrite(input_privdata)
@@ -4079,9 +4079,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f5f29223203528c).
 
-- [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052)
+- [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006)
 
-  **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L14052):**
+  **Call shape [`redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L20006):**
 
   ```lm2
   db\redis\hiredis\redisLibevAttach(input_ac)
@@ -4093,9 +4093,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d697c81ed25abb1d).
 
-- [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304)
+- [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801)
 
-  **Call shape [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L16304):**
+  **Call shape [`redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L19801):**
 
   ```lm2
   db\redis\hiredis\redisLibevCleanup(input_privdata)
@@ -4107,9 +4107,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9d87d56092f09fcd).
 
-- [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314)
+- [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811)
 
-  **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16314):**
+  **Call shape [`redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19811):**
 
   ```lm2
   db\redis\hiredis\redisLibevDelWrite(input_privdata)
@@ -4121,9 +4121,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa768db5a9553699).
 
-- [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319)
+- [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816)
 
-  **Call shape [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16319):**
+  **Call shape [`redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19816):**
 
   ```lm2
   db\redis\hiredis\redisLibevStopTimer(input_privdata)
@@ -4135,9 +4135,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7e12583337ca943).
 
-- [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354)
+- [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851)
 
-  **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16354):**
+  **Call shape [`redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19851):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAddWrite(input_privdata)
@@ -4149,9 +4149,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6964d195f2d3ff73).
 
-- [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343)
+- [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405)
 
-  **Call shape [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L15343):**
+  **Call shape [`redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L18405):**
 
   ```lm2
   db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
@@ -4163,9 +4163,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512c7fb10db7b3e9).
 
-- [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359)
+- [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856)
 
-  **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16359):**
+  **Call shape [`redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19856):**
 
   ```lm2
   db\redis\hiredis\redisLibhvCleanup(input_privdata)
@@ -4177,9 +4177,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_182d170259738625).
 
-- [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369)
+- [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866)
 
-  **Call shape [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16369):**
+  **Call shape [`redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19866):**
 
   ```lm2
   db\redis\hiredis\redisLibhvDelWrite(input_privdata)
@@ -4191,9 +4191,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a83fa4edba7662e2).
 
-- [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379)
+- [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876)
 
-  **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16379):**
+  **Call shape [`redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19876):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAddWrite(input_privdata)
@@ -4205,9 +4205,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ee686d3535eca00).
 
-- [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461)
+- [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547)
 
-  **Call shape [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L15461):**
+  **Call shape [`redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L18547):**
 
   ```lm2
   db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
@@ -4219,9 +4219,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0903a6bfd11a53df).
 
-- [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384)
+- [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881)
 
-  **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L16384):**
+  **Call shape [`redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19881):**
 
   ```lm2
   db\redis\hiredis\redisLibuvCleanup(input_privdata)
@@ -4233,9 +4233,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_876b7bc4111d9397).
 
-- [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394)
+- [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891)
 
-  **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16394):**
+  **Call shape [`redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19891):**
 
   ```lm2
   db\redis\hiredis\redisLibuvDelWrite(input_privdata)
@@ -4265,9 +4265,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff).
 
-- [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901)
+- [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270)
 
-  **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L15901):**
+  **Call shape [`c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L18270):**
 
   ```lm2
   db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
@@ -4279,11 +4279,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45d67b73f59a1b65).
 
-- [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248)
+- [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333)
 
   Add an element to the target hash table
 
-  **Call shape [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L15248):**
+  **Call shape [`dictAdd`](../../docs/core_catalog/bindings/db.lm2#L18333):**
 
   ```lm2
   db\redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -4295,11 +4295,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c985de3d60a1217).
 
-- [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196)
+- [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294)
 
   Create a new hash table
 
-  **Call shape [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L15196):**
+  **Call shape [`dictCreate`](../../docs/core_catalog/bindings/db.lm2#L18294):**
 
   ```lm2
   db\redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -4311,11 +4311,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b88b58751d0c0b8d).
 
-- [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209)
+- [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307)
 
   Search and remove an element
 
-  **Call shape [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L15209):**
+  **Call shape [`dictDelete`](../../docs/core_catalog/bindings/db.lm2#L18307):**
 
   ```lm2
   db\redis\hiredis\dictDelete(input_ht input_key)
@@ -4327,11 +4327,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84f36d21d82a24e4).
 
-- [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233)
+- [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355)
 
   Expand or create the hashtable
 
-  **Call shape [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L15233):**
+  **Call shape [`dictExpand`](../../docs/core_catalog/bindings/db.lm2#L18355):**
 
   ```lm2
   db\redis\hiredis\dictExpand(input_ht input_size)
@@ -4343,9 +4343,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eab6179b517c14eb).
 
-- [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220)
+- [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318)
 
-  **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L15220):**
+  **Call shape [`dictFind`](../../docs/core_catalog/bindings/db.lm2#L18318):**
 
   ```lm2
   db\redis\hiredis\dictFind(input_ht input_key)
@@ -4357,11 +4357,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44143ce98ef4e967).
 
-- [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744)
+- [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009)
 
   API
 
-  **Call shape [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L14744):**
+  **Call shape [`dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L18009):**
 
   ```lm2
   db\redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -4373,9 +4373,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b61fc4bffd70b419).
 
-- [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183)
+- [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281)
 
-  **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L15183):**
+  **Call shape [`dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L18281):**
 
   ```lm2
   db\redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -4387,9 +4387,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8674c7657b82480d).
 
-- [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547)
+- [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083)
 
-  **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L16547):**
+  **Call shape [`dictNext`](../../docs/core_catalog/bindings/db.lm2#L20083):**
 
   ```lm2
   db\redis\hiredis\dictNext(input_iter)
@@ -4401,11 +4401,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1222f651ba47fe69).
 
-- [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537)
+- [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073)
 
   Clear & Release the hash table
 
-  **Call shape [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L16537):**
+  **Call shape [`dictRelease`](../../docs/core_catalog/bindings/db.lm2#L20073):**
 
   ```lm2
   db\redis\hiredis\dictRelease(input_ht)
@@ -4417,11 +4417,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eec8535436eb8863).
 
-- [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257)
+- [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
   Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
 
-  **Call shape [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L15257):**
+  **Call shape [`dictReplace`](../../docs/core_catalog/bindings/db.lm2#L18342):**
 
   ```lm2
   db\redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -4433,9 +4433,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0afef6809a7fa0e).
 
-- [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773)
+- [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328)
 
-  **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L16773):**
+  **Call shape [`on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L20328):**
 
   ```lm2
   db\redis\hiredis\on_timer_close(input_handle)
@@ -4447,9 +4447,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0726c60d4af8a88).
 
-- [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681)
+- [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199)
 
-  **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L16681):**
+  **Call shape [`redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L20199):**
 
   ```lm2
   db\redis\hiredis\redisCheckSocketError(input_c)
@@ -4461,11 +4461,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_559ad4b4f88b4b10).
 
-- [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687)
+- [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205)
 
   Enable connection KeepAlive.
 
-  **Call shape [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L16687):**
+  **Call shape [`redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L20205):**
 
   ```lm2
   db\redis\hiredis\redisEnableKeepAlive(input_c)
@@ -4477,9 +4477,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_955be16b68d646f4).
 
-- [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601)
+- [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
-  **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L15601):**
+  **Call shape [`redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18686):**
 
   ```lm2
   db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -4491,9 +4491,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7f76854790dd2ded).
 
-- [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607)
+- [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692)
 
-  **Call shape [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L15607):**
+  **Call shape [`redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18692):**
 
   ```lm2
   db\redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -4505,9 +4505,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a890f2e8ae171a5).
 
-- [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404)
+- [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901)
 
-  **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16404):**
+  **Call shape [`redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19901):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAddWrite(input_privdata)
@@ -4519,9 +4519,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2695bb2b37d2fcd6).
 
-- [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269)
+- [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367)
 
-  **Call shape [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L15269):**
+  **Call shape [`redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L18367):**
 
   ```lm2
   db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
@@ -4533,9 +4533,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_16f3d21c09ed15a4).
 
-- [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409)
+- [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906)
 
-  **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L16409):**
+  **Call shape [`redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19906):**
 
   ```lm2
   db\redis\hiredis\redisMacOSCleanup(input_privdata)
@@ -4547,9 +4547,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a6f21834bd8d1de).
 
-- [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419)
+- [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916)
 
-  **Call shape [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16419):**
+  **Call shape [`redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19916):**
 
   ```lm2
   db\redis\hiredis\redisMacOSDelWrite(input_privdata)
@@ -4561,9 +4561,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cf81fd622f32f667).
 
-- [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429)
+- [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926)
 
-  **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L16429):**
+  **Call shape [`redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19926):**
 
   ```lm2
   db\redis\hiredis\redisModuleAddWrite(input_privdata)
@@ -4575,9 +4575,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9eb677e93dfe3e5e).
 
-- [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331)
+- [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393)
 
-  **Call shape [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L15331):**
+  **Call shape [`redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L18393):**
 
   ```lm2
   db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
@@ -4589,9 +4589,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0f05508d838d2e2).
 
-- [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434)
+- [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931)
 
-  **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L16434):**
+  **Call shape [`redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19931):**
 
   ```lm2
   db\redis\hiredis\redisModuleCleanup(input_privdata)
@@ -4603,11 +4603,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_57cf7dc4da8adab9).
 
-- [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178)
+- [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485)
 
   Check if Redis version is compatible with the adapter.
 
-  **Call shape [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L16178):**
+  **Call shape [`redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L19485):**
 
   ```lm2
   db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -4619,9 +4619,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512bbb171abeae85).
 
-- [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444)
+- [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941)
 
-  **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L16444):**
+  **Call shape [`redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19941):**
 
   ```lm2
   db\redis\hiredis\redisModuleDelWrite(input_privdata)
@@ -4633,9 +4633,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e1f7947ecaa73fd3).
 
-- [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449)
+- [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946)
 
-  **Call shape [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L16449):**
+  **Call shape [`redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19946):**
 
   ```lm2
   db\redis\hiredis\redisModuleStopTimer(input_privdata)
@@ -4647,9 +4647,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b45cf12e162eb917).
 
-- [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711)
+- [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247)
 
-  **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L16711):**
+  **Call shape [`redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L20247):**
 
   ```lm2
   db\redis\hiredis\redisNetClose(input_c)
@@ -4661,9 +4661,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c8c1f4162486ba59).
 
-- [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665)
+- [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225)
 
-  **Call shape [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L16665):**
+  **Call shape [`redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L20225):**
 
   ```lm2
   db\redis\hiredis\redisNetWrite(input_c)
@@ -4675,9 +4675,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34fec9fb989d494c).
 
-- [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698)
+- [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216)
 
-  **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L16698):**
+  **Call shape [`redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L20216):**
 
   ```lm2
   db\redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -4689,9 +4689,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45f0944409996f9b).
 
-- [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027)
+- [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530)
 
-  **Call shape [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L14027):**
+  **Call shape [`redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L17530):**
 
   ```lm2
   db\redis\hiredis\redis_source_add_write(input_data)
@@ -4703,9 +4703,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4add2314b4811bfb).
 
-- [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509)
+- [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016)
 
-  **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L16509):**
+  **Call shape [`redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L20016):**
 
   ```lm2
   db\redis\hiredis\redis_source_check(input_source)
@@ -4717,9 +4717,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d79dc39de175364d).
 
-- [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032)
+- [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535)
 
-  **Call shape [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L14032):**
+  **Call shape [`redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L17535):**
 
   ```lm2
   db\redis\hiredis\redis_source_cleanup(input_data)
@@ -4731,9 +4731,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34b877c2c0ab18a9).
 
-- [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042)
+- [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545)
 
-  **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L14042):**
+  **Call shape [`redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L17545):**
 
   ```lm2
   db\redis\hiredis\redis_source_del_write(input_data)
@@ -4745,9 +4745,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c447784ef3bbdf40).
 
-- [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114)
+- [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110)
 
-  **Call shape [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L15114):**
+  **Call shape [`redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L18110):**
 
   ```lm2
   db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
@@ -4759,9 +4759,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d6ba2717bf01f030).
 
-- [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517)
+- [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024)
 
-  **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L16517):**
+  **Call shape [`redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L20024):**
 
   ```lm2
   db\redis\hiredis\redis_source_finalize(input_source)
@@ -4773,9 +4773,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058192825da3ede6).
 
-- [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600)
+- [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136)
 
-  **Call shape [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L16600):**
+  **Call shape [`redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L20136):**
 
   ```lm2
   db\redis\hiredis\redis_source_new(input_ac)
@@ -4787,9 +4787,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ff9f3f142ed2ba79).
 
-- [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126)
+- [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122)
 
-  **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L15126):**
+  **Call shape [`redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L18122):**
 
   ```lm2
   db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
@@ -4801,9 +4801,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93d55d746da9d125).
 
-- [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013)
+- [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237)
 
-  **Call shape [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L14013):**
+  **Call shape [`win32_close`](../../docs/core_catalog/bindings/db.lm2#L17237):**
 
   ```lm2
   db\redis\hiredis\win32_close(input_fd)
@@ -4815,9 +4815,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7762eb72fa5f09e).
 
-- [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313)
+- [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608)
 
-  **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L14313):**
+  **Call shape [`win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L17608):**
 
   ```lm2
   db\redis\hiredis\win32_gai_strerror(input_errcode)
@@ -4829,11 +4829,11 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a67ff95e916f58c).
 
-- [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503)
+- [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789)
 
   Emulate the parts of the BSD socket API that we need (override the winsock signatures).
 
-  **Call shape [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L14503):**
+  **Call shape [`win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17789):**
 
   ```lm2
   db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -4845,9 +4845,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5101ecdadc8fa69f).
 
-- [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412)
+- [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700)
 
-  **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L14412):**
+  **Call shape [`win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17700):**
 
   ```lm2
   db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -4859,9 +4859,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b181a98bef1d52c).
 
-- [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364)
+- [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751)
 
-  **Call shape [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L14364):**
+  **Call shape [`win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17751):**
 
   ```lm2
   db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -4873,9 +4873,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c7627eb20901d8dc).
 
-- [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428)
+- [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716)
 
-  **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L14428):**
+  **Call shape [`win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17716):**
 
   ```lm2
   db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -4887,9 +4887,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fec60fdb93692e5e).
 
-- [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376)
+- [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664)
 
-  **Call shape [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L14376):**
+  **Call shape [`win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17664):**
 
   ```lm2
   db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -4901,9 +4901,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6cafc390fc89a60a).
 
-- [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350)
+- [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652)
 
-  **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L14350):**
+  **Call shape [`win32_send`](../../docs/core_catalog/bindings/db.lm2#L17652):**
 
   ```lm2
   db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -4915,9 +4915,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3494eb43032b7283).
 
-- [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394)
+- [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682)
 
-  **Call shape [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L14394):**
+  **Call shape [`win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17682):**
 
   ```lm2
   db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -4929,9 +4929,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_397aa8afc2818807).
 
-- [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304)
+- [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599)
 
-  **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L14304):**
+  **Call shape [`win32_socket`](../../docs/core_catalog/bindings/db.lm2#L17599):**
 
   ```lm2
   db\redis\hiredis\win32_socket(input_domain input_type input_protocol)

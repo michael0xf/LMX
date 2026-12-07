@@ -13,12 +13,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_path_image` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `out_path_atlas_txt` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `atlas` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
-| `imgs` | `c.lmx_bundles_extra_cute_png_readonly_cp_atlas_image_t_8eb6a894fe` | — |
+| `out_path_image` | `const_char_ptr` | — |
+| `out_path_atlas_txt` | `const_char_ptr` | — |
+| `atlas` | `@const_cp_image_t` | — |
+| `imgs` | `@const_cp_atlas_image_t` | — |
 | `img_count` | `int` | — |
-| `names` | `c.lmx_bundles_extra_cute_png_readonly_char_2693f862b6` | — |
+| `names` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
@@ -28,7 +30,7 @@ A decent "default" function, ready to use out-of-the-box. Saves out an easy to p
 
 **Native result:** `int`.
 
-**Call shape [`cp_default_save_atlas`](../image.lm2#L2056):**
+**Call shape [`cp_default_save_atlas`](../image.lm2#L2453):**
 
 ```lm2
 image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_txt input_atlas input_imgs input_img_count input_names)
@@ -46,7 +48,9 @@ Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | — |
+
+**LMX result type:** `cp_image_t`.
 
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
@@ -56,7 +60,7 @@ converts paletted image into a standard RGBA image call free on cp_image_t::pix 
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_depallete_indexed_image`](../image.lm2#L2166):**
+**Call shape [`cp_depallete_indexed_image`](../image.lm2#L2586):**
 
 ```lm2
 image\cute_png\cp_depallete_indexed_image(input_img)
@@ -74,7 +78,7 @@ Source: [cute_png.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_flip_image_horizontal ( cp_image_t * img )
@@ -82,7 +86,7 @@ void cp_flip_image_horizontal ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_flip_image_horizontal`](../image.lm2#L2143):**
+**Call shape [`cp_flip_image_horizontal`](../image.lm2#L2563):**
 
 ```lm2
 image\cute_png\cp_flip_image_horizontal(input_img)
@@ -102,7 +106,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.cp_indexed_image_t` | — |
+| `img` | `@cp_indexed_image_t` | — |
 
 ```c
 void cp_free_indexed_png ( cp_indexed_image_t * img )
@@ -110,7 +114,7 @@ void cp_free_indexed_png ( cp_indexed_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_free_indexed_png`](../image.lm2#L2174):**
+**Call shape [`cp_free_indexed_png`](../image.lm2#L2594):**
 
 ```lm2
 image\cute_png\cp_free_indexed_png(input_img)
@@ -130,7 +134,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_free_png ( cp_image_t * img )
@@ -138,7 +142,7 @@ void cp_free_png ( cp_image_t * img )
 
 **Native result:** `void`.
 
-**Call shape [`cp_free_png`](../image.lm2#L2148):**
+**Call shape [`cp_free_png`](../image.lm2#L2568):**
 
 ```lm2
 image\cute_png\cp_free_png(input_img)
@@ -163,6 +167,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `out` | `@` | — |
 | `out_bytes` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 ```
@@ -171,7 +177,7 @@ return 1 for success, 0 for failures
 
 **Native result:** `int`.
 
-**Call shape [`cp_inflate`](../image.lm2#L2134):**
+**Call shape [`cp_inflate`](../image.lm2#L2543):**
 
 ```lm2
 image\cute_png\cp_inflate(input_in input_in_bytes input_out input_out_bytes)
@@ -192,13 +198,15 @@ Source: [cute_png.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | `w` | `int` | — |
 | `h` | `int` | — |
 
+**LMX result type:** `cp_image_t`.
+
 ```c
 cp_image_t cp_load_blank ( int w , int h )
 ```
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_blank`](../image.lm2#L2022):**
+**Call shape [`cp_load_blank`](../image.lm2#L2431):**
 
 ```lm2
 image\cute_png\cp_load_blank(input_w input_h)
@@ -218,7 +226,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**LMX result type:** `cp_indexed_image_t`.
 
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
@@ -228,7 +238,7 @@ loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape [`cp_load_indexed_png`](../image.lm2#L1999):**
+**Call shape [`cp_load_indexed_png`](../image.lm2#L2359):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png(input_file_name)
@@ -246,8 +256,10 @@ Source: [cute_png.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
+
+**LMX result type:** `cp_indexed_image_t`.
 
 ```c
 cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_length )
@@ -255,7 +267,7 @@ cp_indexed_image_t cp_load_indexed_png_mem ( const void * png_data , int png_len
 
 **Native result:** `cp_indexed_image_t`.
 
-**Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2079):**
+**Call shape [`cp_load_indexed_png_mem`](../image.lm2#L2488):**
 
 ```lm2
 image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
@@ -275,7 +287,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**LMX result type:** `cp_image_t`.
 
 ```c
 cp_image_t cp_load_png ( const char * file_name )
@@ -285,7 +299,7 @@ these two functions return cp_image_t::pix as 0 in event of errors call free on 
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_png`](../image.lm2#L1987):**
+**Call shape [`cp_load_png`](../image.lm2#L2347):**
 
 ```lm2
 image\cute_png\cp_load_png(input_file_name)
@@ -303,8 +317,10 @@ Source: [cute_png.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
+
+**LMX result type:** `cp_image_t`.
 
 ```c
 cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
@@ -312,7 +328,7 @@ cp_image_t cp_load_png_mem ( const void * png_data , int png_length )
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_load_png_mem`](../image.lm2#L2068):**
+**Call shape [`cp_load_png_mem`](../image.lm2#L2477):**
 
 ```lm2
 image\cute_png\cp_load_png_mem(input_png_data input_png_length)
@@ -332,7 +348,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `png_data` | `c.lmx_bundles_extra_cute_png_readonly_void_d14e4fac31` | — |
+| `png_data` | `const_void_ptr` | — |
 | `png_length` | `int` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
@@ -345,7 +361,7 @@ Reads the w/h of the png without doing any other decompression or parsing.
 
 **Native result:** `void`.
 
-**Call shape [`cp_load_png_wh`](../image.lm2#L2095):**
+**Call shape [`cp_load_png_wh`](../image.lm2#L2504):**
 
 ```lm2
 image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
@@ -365,9 +381,11 @@ Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 |---|---|---|
 | `atlasWidth` | `int` | — |
 | `atlasHeight` | `int` | — |
-| `pngs` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `pngs` | `@const_cp_image_t` | — |
 | `png_count` | `int` | — |
-| `imgs_out` | `@c.cp_atlas_image_t` | — |
+| `imgs_out` | `@cp_atlas_image_t` | — |
+
+**LMX result type:** `cp_image_t`.
 
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
@@ -377,7 +395,7 @@ Constructs an atlas image in-memory. The atlas pixels are stored in the returned
 
 **Native result:** `cp_image_t`.
 
-**Call shape [`cp_make_atlas`](../image.lm2#L2117):**
+**Call shape [`cp_make_atlas`](../image.lm2#L2526):**
 
 ```lm2
 image\cute_png\cp_make_atlas(input_atlasWidth input_atlasHeight input_pngs input_png_count input_imgs_out)
@@ -395,7 +413,7 @@ Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `@c.cp_image_t` | — |
+| `img` | `@cp_image_t` | — |
 
 ```c
 void cp_premultiply ( cp_image_t * img )
@@ -405,7 +423,7 @@ Pre-process the pixels to transform the image data to a premultiplied alpha form
 
 **Native result:** `void`.
 
-**Call shape [`cp_premultiply`](../image.lm2#L2155):**
+**Call shape [`cp_premultiply`](../image.lm2#L2575):**
 
 ```lm2
 image\cute_png\cp_premultiply(input_img)
@@ -423,8 +441,10 @@ Source: [cute_png.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file_name` | `c.lmx_bundles_extra_cute_png_readonly_char_2ed46b7225` | — |
-| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `file_name` | `const_char_ptr` | — |
+| `img` | `@const_cp_image_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cp_save_png ( const char * file_name , const cp_image_t * img )
@@ -432,7 +452,7 @@ int cp_save_png ( const char * file_name , const cp_image_t * img )
 
 **Native result:** `int`.
 
-**Call shape [`cp_save_png`](../image.lm2#L2034):**
+**Call shape [`cp_save_png`](../image.lm2#L2465):**
 
 ```lm2
 image\cute_png\cp_save_png(input_file_name input_img)
@@ -452,7 +472,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `img` | `c.lmx_bundles_extra_cute_png_readonly_cp_image_t_37037462b3` | — |
+| `img` | `@const_cp_image_t` | — |
+
+**LMX result type:** `cp_saved_png_t`.
 
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
@@ -462,7 +484,7 @@ Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
 **Native result:** `cp_saved_png_t`.
 
-**Call shape [`cp_save_png_to_memory`](../image.lm2#L2010):**
+**Call shape [`cp_save_png_to_memory`](../image.lm2#L2554):**
 
 ```lm2
 image\cute_png\cp_save_png_to_memory(input_img)

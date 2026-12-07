@@ -4,6 +4,7 @@ C99Help_base_mpdecimal:
     []char: component "base:mpdecimal"
     []char: revision "2026-12-06"
     []char: adapterFile "number.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_mpdecimal.lmx"
     []char: methodGuide "help/base_mpdecimal.md#method-capi_f065b1982630f0cd"
     Brief:
@@ -13,8 +14,8 @@ C99Help_base_mpdecimal:
         []char: nativeSymbol "mpd_radix"
         []char: cDeclaration "long mpd_radix ( void )"
         []char: nativeResult "long"
-        []char: resultModel "c.long"
-        []char: adapterResult "c.long"
+        []char: resultModel "long"
+        []char: adapterResult "long"
         []char: version "4.0.1"
         []char: license "BSD-2-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -40,7 +41,7 @@ C99Help_base_mpdecimal:
     ---
     Examples:
         usage:
-            return: c.long
+            return: long
             run:
                 return: number\decimal\radix()
     ---
@@ -54,7 +55,7 @@ C99Help_base_mpdecimal:
         behavior:
             return: int
             check:
-                c.long: actual00 C99Help_base_mpdecimal\Examples\usage\run()
+                long: actual00 C99Help_base_mpdecimal\Examples\usage\run()
                 if: actual00 != (10)
                     return: 0
                 return: 1

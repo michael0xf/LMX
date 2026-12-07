@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `seekPointCount` | `c.drmp3_uint32` | — |
-| `pSeekPoints` | `@c.drmp3_seek_point` | — |
+| `pMP3` | `@drmp3` | — |
+| `seekPointCount` | `drmp3_uint32` | — |
+| `pSeekPoints` | `@drmp3_seek_point` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
@@ -27,9 +29,9 @@ DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekP
 
 Используйте drmp3_calculate_seek_points() для расчета точек поиска.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_bind_seek_table`](../audio.lm2#L1995):**
+**Форма вызова [`drmp3_bind_seek_table`](../audio.lm2#L2658):**
 
 ```lm2
 audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
@@ -47,9 +49,11 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pSeekPointCount` | `@c.drmp3_uint32` | — |
-| `pSeekPoints` | `@c.drmp3_seek_point` | — |
+| `pMP3` | `@drmp3` | — |
+| `pSeekPointCount` | `@drmp3_uint32` | — |
+| `pSeekPoints` | `@drmp3_seek_point` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
@@ -62,9 +66,9 @@ pSeekpoint count — это pointer на uint32, содержащий колич
 
 Обратите внимание, что поиск по таблице поиска не совсем точен, когда stream MP3 содержит противоречивые частоты дискретизации.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_calculate_seek_points`](../audio.lm2#L2155):**
+**Форма вызова [`drmp3_calculate_seek_points`](../audio.lm2#L2716):**
 
 ```lm2
 audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
@@ -83,7 +87,7 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
 
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -91,9 +95,9 @@ DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAlloc
 
 Освобождает всю memory, выделенную общедоступным drmp3 API.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drmp3_free`](../audio.lm2#L1957):**
+**Форма вызова [`drmp3_free`](../audio.lm2#L2518):**
 
 ```lm2
 audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
@@ -111,9 +115,11 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pMP3FrameCount` | `@c.drmp3_uint64` | — |
-| `pPCMFrameCount` | `@c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `pMP3FrameCount` | `@drmp3_uint64` | — |
+| `pPCMFrameCount` | `@drmp3_uint64` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
@@ -123,9 +129,9 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_
 
 Это эквивалентно вызову drmp3_get_mp3_frame_count() и drmp3_get_pcm_frame_count(), но более эффективно.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2171):**
+**Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2732):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
@@ -143,7 +149,9 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
+
+**Тип результата LMX:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
@@ -151,9 +159,9 @@ DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 
 Вычисляет общее количество frame MP3 в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. В случае ошибки возвращает 0.
 
-**Native result:** `drmp3_uint64`.
+**Нативный результат:** `drmp3_uint64`.
 
-**Форма вызова [`drmp3_get_mp3_frame_count`](../audio.lm2#L2224):**
+**Форма вызова [`drmp3_get_mp3_frame_count`](../audio.lm2#L2785):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
@@ -171,7 +179,9 @@ audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
+
+**Тип результата LMX:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
@@ -179,9 +189,9 @@ DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 
 Вычисляет общее количество frame PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Следует считать подсказкой. Ненадежно для некорректных stream. Работает в линейном времени. В случае ошибки возвращает 0.
 
-**Native result:** `drmp3_uint64`.
+**Нативный результат:** `drmp3_uint64`.
 
-**Форма вызова [`drmp3_get_pcm_frame_count`](../audio.lm2#L2232):**
+**Форма вызова [`drmp3_get_pcm_frame_count`](../audio.lm2#L2793):**
 
 ```lm2
 audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
@@ -199,13 +209,15 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -224,9 +236,9 @@ pUserData [in, необязательно] pointer на данные, опред
 
 См. также: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init`](../audio.lm2#L1980):**
+**Форма вызова [`drmp3_init`](../audio.lm2#L2643):**
 
 ```lm2
 audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -244,17 +256,19 @@ audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_char_ptr` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_file`](../audio.lm2#L2071):**
+**Форма вызова [`drmp3_init_file`](../audio.lm2#L2551):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -274,17 +288,19 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_wchar_t_ptr` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFilePath , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_file_w`](../audio.lm2#L2140):**
+**Форма вызова [`drmp3_init_file_w`](../audio.lm2#L2620):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -304,11 +320,13 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_char_ptr` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -318,9 +336,9 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char
 
 Он удерживает внутренний object FILE до вызова drmp3_uninit(). Имейте это в виду, если вы кэшируете object drmp3, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_file_with_metadata`](../audio.lm2#L2057):**
+**Форма вызова [`drmp3_init_file_with_metadata`](../audio.lm2#L2537):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -338,19 +356,21 @@ audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pFilePath` | `c.lmx_media_dr_mp3_readonly_wchar_t_b82e26ae56` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `pMP3` | `@drmp3` | — |
+| `pFilePath` | `const_wchar_t_ptr` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wchar_t * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2126):**
+**Форма вызова [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2606):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -370,18 +390,20 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pMP3` | `@drmp3` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , size_t dataSize , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_memory`](../audio.lm2#L2108):**
+**Форма вызова [`drmp3_init_memory`](../audio.lm2#L2588):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
@@ -401,12 +423,14 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pMP3` | `@drmp3` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `onMeta` | `c.drmp3_meta_proc` | — |
+| `onMeta` | `drmp3_meta_proc` | — |
 | `pUserDataMeta` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -418,9 +442,9 @@ DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const vo
 
 buffer должен содержать содержимое всего файла MP3.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_init_memory_with_metadata`](../audio.lm2#L2092):**
+**Форма вызова [`drmp3_init_memory_with_metadata`](../audio.lm2#L2572):**
 
 ```lm2
 audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -439,7 +463,9 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sz` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -447,9 +473,9 @@ DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * p
 
 Выделяет блок memory в heap.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`drmp3_malloc`](../audio.lm2#L2203):**
+**Форма вызова [`drmp3_malloc`](../audio.lm2#L2764):**
 
 ```lm2
 audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
@@ -467,13 +493,15 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
@@ -485,9 +513,9 @@ DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , 
 
 Освободите возвращенный pointer с помощью drmp3_free().
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L1865):**
+**Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2506):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -505,21 +533,23 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `onRead` | `c.drmp3_read_proc` | — |
-| `onSeek` | `c.drmp3_seek_proc` | — |
-| `onTell` | `c.drmp3_tell_proc` | — |
+| `onRead` | `drmp3_read_proc` | — |
+| `onSeek` | `drmp3_seek_proc` | — |
+| `onTell` | `drmp3_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_int16 *`.
+**Нативный результат:** `drmp3_int16 *`.
 
-**Форма вызова [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L1843):**
+**Форма вызова [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L2484):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -539,18 +569,20 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `filePath` | `const_char_ptr` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L1896):**
+**Форма вызова [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2413):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -570,18 +602,20 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filePath` | `c.lmx_media_dr_mp3_readonly_char_574b81bdba` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `filePath` | `const_char_ptr` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * filePath , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_int16 *`.
+**Нативный результат:** `drmp3_int16 *`.
 
-**Форма вызова [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L1881):**
+**Форма вызова [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2398):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -601,19 +635,21 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@float`.
 
 ```c
 DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `float *`.
+**Нативный результат:** `float *`.
 
-**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L1945):**
+**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2462):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -633,19 +669,21 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pData` | `c.lmx_media_dr_mp3_readonly_void_33dfc0de3f` | — |
+| `pData` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pConfig` | `@c.drmp3_config` | — |
-| `pTotalFrameCount` | `@c.drmp3_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_mp3_readonly_drmp3_allocation_callbacks_264466e0a2` | — |
+| `pConfig` | `@drmp3_config` | — |
+| `pTotalFrameCount` | `@drmp3_uint64` | — |
+| `pAllocationCallbacks` | `@const_drmp3_allocation_callbacks` | — |
+
+**Тип результата LMX:** `@drmp3_int16`.
 
 ```c
 DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void * pData , size_t dataSize , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-**Native result:** `drmp3_int16 *`.
+**Нативный результат:** `drmp3_int16 *`.
 
-**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L1928):**
+**Форма вызова [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2445):**
 
 ```lm2
 audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -665,9 +703,11 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `framesToRead` | `c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `framesToRead` | `drmp3_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**Тип результата LMX:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
@@ -677,9 +717,9 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 f
 
 Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
 
-**Native result:** `drmp3_uint64`.
+**Нативный результат:** `drmp3_uint64`.
 
-**Форма вызова [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2038):**
+**Форма вызова [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2701):**
 
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
@@ -697,9 +737,11 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `framesToRead` | `c.drmp3_uint64` | — |
-| `pBufferOut` | `@c.drmp3_int16` | — |
+| `pMP3` | `@drmp3` | — |
+| `framesToRead` | `drmp3_uint64` | — |
+| `pBufferOut` | `@drmp3_int16` | — |
+
+**Тип результата LMX:** `drmp3_uint64`.
 
 ```c
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
@@ -709,9 +751,9 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 f
 
 Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
 
-**Native result:** `drmp3_uint64`.
+**Нативный результат:** `drmp3_uint64`.
 
-**Форма вызова [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2023):**
+**Форма вызова [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2686):**
 
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
@@ -729,8 +771,10 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
-| `frameIndex` | `c.drmp3_uint64` | — |
+| `pMP3` | `@drmp3` | — |
+| `frameIndex` | `drmp3_uint64` | — |
+
+**Тип результата LMX:** `drmp3_bool32`.
 
 ```c
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
@@ -740,9 +784,9 @@ DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 fra
 
 Обратите внимание, что это _not_ frame MP3, а скорее frame PCM.
 
-**Native result:** `drmp3_bool32`.
+**Нативный результат:** `drmp3_bool32`.
 
-**Форма вызова [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2008):**
+**Форма вызова [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2671):**
 
 ```lm2
 audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
@@ -760,7 +804,7 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMP3` | `@c.drmp3` | — |
+| `pMP3` | `@drmp3` | — |
 
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
@@ -768,9 +812,9 @@ DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 
 Деинициализирует декодер MP3.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drmp3_uninit`](../audio.lm2#L2241):**
+**Форма вызова [`drmp3_uninit`](../audio.lm2#L2802):**
 
 ```lm2
 audio\dr_mp3\drmp3_uninit(input_pMP3)
@@ -788,9 +832,9 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMajor` | `@c.drmp3_uint32` | — |
-| `pMinor` | `@c.drmp3_uint32` | — |
-| `pRevision` | `@c.drmp3_uint32` | — |
+| `pMajor` | `@drmp3_uint32` | — |
+| `pMinor` | `@drmp3_uint32` | — |
+| `pRevision` | `@drmp3_uint32` | — |
 
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
@@ -798,9 +842,9 @@ DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , d
 
 Конец встроенного
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drmp3_version`](../audio.lm2#L2255):**
+**Форма вызова [`drmp3_version`](../audio.lm2#L2816):**
 
 ```lm2
 audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
@@ -818,13 +862,15 @@ audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 DRMP3_API const char * drmp3_version_string ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`drmp3_version_string`](../audio.lm2#L2212):**
+**Форма вызова [`drmp3_version_string`](../audio.lm2#L2773):**
 
 ```lm2
 audio\dr_mp3\drmp3_version_string()
@@ -844,11 +890,13 @@ audio\dr_mp3\drmp3_version_string()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.drmp3dec` | — |
-| `mp3` | `c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593` | — |
+| `dec` | `@drmp3dec` | — |
+| `mp3` | `@const_drmp3_uint8` | — |
 | `mp3_bytes` | `int` | — |
 | `pcm` | `@` | — |
-| `info` | `@c.drmp3dec_frame_info` | — |
+| `info` | `@drmp3dec_frame_info` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
@@ -856,9 +904,9 @@ DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 ,
 
 Считывает frame из декодера низкого уровня.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`drmp3dec_decode_frame`](../audio.lm2#L2190):**
+**Форма вызова [`drmp3dec_decode_frame`](../audio.lm2#L2751):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -876,8 +924,8 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_media_dr_mp3_readonly_float_c182ccf8ae` | — |
-| `out` | `@c.drmp3_int16` | — |
+| `in` | `const_float_ptr` | — |
+| `out` | `@drmp3_int16` | — |
 | `num_samples` | `size_t` | — |
 
 ```c
@@ -886,9 +934,9 @@ DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size
 
 Помощник для конвертации между f32 и s16.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drmp3dec_f32_to_s16`](../audio.lm2#L1910):**
+**Форма вызова [`drmp3dec_f32_to_s16`](../audio.lm2#L2427):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -906,7 +954,7 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.drmp3dec` | — |
+| `dec` | `@drmp3dec` | — |
 
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
@@ -914,9 +962,9 @@ DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 
 Инициализирует декодер низкого уровня.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`drmp3dec_init`](../audio.lm2#L2265):**
+**Форма вызова [`drmp3dec_init`](../audio.lm2#L2826):**
 
 ```lm2
 audio\dr_mp3\drmp3dec_init(input_dec)

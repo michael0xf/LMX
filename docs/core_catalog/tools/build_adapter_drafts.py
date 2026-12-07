@@ -31,6 +31,8 @@ INPUT_PATHS = (Path(__file__).resolve(), Path(catalog.__file__).resolve(),
                Path(census.__file__).resolve(), TYPES_DIR / "c_abi_types.py",
                Path(__file__).resolve().with_name("signature_callbacks.py"),
                Path(native_bindings.__file__).resolve(),
+               Path(native_bindings.type_table.__file__).resolve(),
+               native_bindings.type_table.TABLE_PATH,
                Path(native_type_resolution.__file__).resolve(),
                Path(__file__).resolve().with_name("method_help.py"),
                Path(__file__).resolve().with_name("argument_help.py"),
@@ -757,6 +759,12 @@ def native_grouped_route(entry, placement, native):
     fields = [(p["type"], p["name"]) for p in native["data"]]
     types = [typ for typ, _ in fields]
     category = word(types[0]) if types and len(set(types)) == 1 else "mixed_" + "_".join(map(word, types)) if types else "none"
+    local_types = {row["name"] for row in native.get("native_types", {}).get("declarations", ())}
+    if category in local_types:
+        # A TYPE description is a sibling of adapters, not their ancestor DATA.
+        category += "_arguments"
+        if category in local_types:
+            raise ValueError("Native argument group shadows a type declaration: " + category)
     names = [name for _, name in fields]
     group = "".join(names) if names and all(len(name) == 1 for name in names) else "_".join(names) or "empty"
     if not types or native["return"] != types[0]:
@@ -818,6 +826,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 "native_implementation": native["native_implementation"],
                 "native_build_requirements": native["native_build_requirements"],
                 "native_aliases": native["aliases"], "native_facts": "bindings/native/" + component.ci + ".lmx",
+                "native_types": native["native_types"],
                 "type_resolution": native["type_resolution"],
                 "requirements": native["requirements"], "mode": native["mode"],
                 "data": [{"name": f["name"], "type": f["type"]} for f in native["data"]],
@@ -874,6 +883,14 @@ def grouped_sources(root, components, plans_by_component, project=None):
             headers[package.split("\\")[0]].add("lmx_native/" + component.ci + ".h")
             old_routes.update({path: body_path for path in previous_paths})
 
+    type_definitions = native_bindings.library_type_definitions([*index.values(), *unavailable.values()])
+    for library_path, definitions in sorted(type_definitions.items()):
+        for name, declaration in sorted(definitions.items()):
+            target = at(library_path + "\\" + name)
+            if target["data"] is not None or target["code"] is not None or target["children"]:
+                raise ValueError("Native type declaration shadows DATA/CODE: " + library_path + "\\" + name)
+            target["data"] = native_bindings.type_declaration_fields(declaration)
+
     for library_path, methods in sorted(aliases.items()):
         target = at(library_path)
         signatures = {}
@@ -893,7 +910,8 @@ def grouped_sources(root, components, plans_by_component, project=None):
     if not policy_path.exists():
         policy_path = root / "default_bindings.lmx"
     choices, priorities = read_binding_policy(policy_path.read_text() if policy_path.exists() else "")
-    package_aliases, policy_rows = public_aliases(index, unavailable, choices, priorities)
+    occupied = native_graph_paths(index) | {path + "\\" + name for path, definitions in type_definitions.items() for name in definitions}
+    package_aliases, policy_rows = public_aliases(index, unavailable, choices, priorities, occupied)
     for path, alias in package_aliases.items():
         at(path.rsplit("\\", 1)[0])["after"].append(alias_source_line(path, alias))
     old_routes, legacy_paths = binding_routes(index, unavailable)

@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 ## Operations by purpose
 
@@ -45,13 +45,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 | `name`, `path`, `full_name`, `grp_name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dirs`, `pathlen`, `sep`, `lenp`, `numgrps`, `ncids`, `new_ncid`, `grpid` | Storage for group IDs/counts or full-name length; path/dirs helpers split path components using the specified separator. |
 
-- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889)
+- [`document\netcdf\NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71486)
 
   Not allowed for classic model.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L64889):**
+  **Call shape [`NC_NOTNC4_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71486):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
@@ -63,13 +63,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44b1de52e0b98cd2).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898)
+- [`document\netcdf\NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71495)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64898):**
+  **Call shape [`NC_NOTNC4_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71495):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
@@ -81,13 +81,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_05d74f994fee11ac).
 
-- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692)
+- [`document\netcdf\NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77721)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70692):**
+  **Call shape [`NC_NOTNC4_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77721):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
@@ -99,13 +99,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_aedc5d43267e906f).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651)
+- [`document\netcdf\NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77680)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70651):**
+  **Call shape [`NC_NOTNC4_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77680):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
@@ -117,13 +117,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f280f2b70f77a9d).
 
-- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075)
+- [`document\netcdf\NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78104)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71075):**
+  **Call shape [`NC_NOTNC4_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78104):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
@@ -135,13 +135,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f45c5427ba04ff01).
 
-- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817)
+- [`document\netcdf\NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77846)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70817):**
+  **Call shape [`NC_NOTNC4_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77846):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
@@ -153,13 +153,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7810f125bc9826db).
 
-- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660)
+- [`document\netcdf\NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71289)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64660):**
+  **Call shape [`NC_NOTNC4_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71289):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
@@ -171,7 +171,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_480f0ae1e09540e4).
 
-- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004)
+- [`document\netcdf\nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71601)
 
   Create a group. its ncid is returned in the new_ncid pointer.
 
@@ -202,7 +202,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L65004):**
+  **Call shape [`nc_def_grp`](../../docs/core_catalog/bindings/document.lm2#L71601):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
@@ -224,7 +224,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a4e5a4e9ba3f22d).
 
-- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923)
+- [`document\netcdf\nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71520)
 
   Given a full name and ncid, find group ncid.
 
@@ -234,7 +234,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOMEM Out of memory.
   ::NC_EINVAL Name is required.
 
-  **Call shape [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L64923):**
+  **Call shape [`nc_inq_grp_full_ncid`](../../docs/core_catalog/bindings/document.lm2#L71520):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
@@ -246,7 +246,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_27ff7e229bf19c25).
 
-- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939)
+- [`document\netcdf\nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L71536)
 
   Given a name and parent ncid, find group ncid.
 
@@ -255,7 +255,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L64939):**
+  **Call shape [`nc_inq_grp_ncid`](../../docs/core_catalog/bindings/document.lm2#L71536):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
@@ -267,7 +267,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_44e1c8ab7609fc43).
 
-- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773)
+- [`document\netcdf\nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77802)
 
   Given an ncid, find the ncid of its parent group.
 
@@ -275,7 +275,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOGRP No parent group (i.e. the root group was given).
 
-  **Call shape [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L70773):**
+  **Call shape [`nc_inq_grp_parent`](../../docs/core_catalog/bindings/document.lm2#L77802):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
@@ -287,14 +287,14 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d9ad510360e74f23).
 
-- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664)
+- [`document\netcdf\nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77693)
 
   Given locid, find name of group. (Root group is named "/".)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L70664):**
+  **Call shape [`nc_inq_grpname`](../../docs/core_catalog/bindings/document.lm2#L77693):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
@@ -306,7 +306,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ef1978ed25729772).
 
-- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090)
+- [`document\netcdf\nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78119)
 
   Given ncid, find full name and len of full name. (Root group is named "/", with length 1.)
 
@@ -314,7 +314,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L71090):**
+  **Call shape [`nc_inq_grpname_full`](../../docs/core_catalog/bindings/document.lm2#L78119):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
@@ -326,7 +326,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1d5cb444dbbd452).
 
-- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059)
+- [`document\netcdf\nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L78088)
 
   Given ncid, find len of full name.
 
@@ -334,7 +334,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADID Bad ncid.
   ::NC_ENOMEM Out of memory.
 
-  **Call shape [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L71059):**
+  **Call shape [`nc_inq_grpname_len`](../../docs/core_catalog/bindings/document.lm2#L78088):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
@@ -346,14 +346,14 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5907fcd5bdcf6aaa).
 
-- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881)
+- [`document\netcdf\nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77910)
 
   Given a location id, return the number of groups it contains, and an array of their locids.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L70881):**
+  **Call shape [`nc_inq_grps`](../../docs/core_catalog/bindings/document.lm2#L77910):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
@@ -365,7 +365,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d5e7218152d80b23).
 
-- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105)
+- [`document\netcdf\nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L78134)
 
   Learn the path used to open/create the file.
 
@@ -373,7 +373,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L71105):**
+  **Call shape [`nc_inq_path`](../../docs/core_catalog/bindings/document.lm2#L78134):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
@@ -385,13 +385,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_29f5874b337031ef).
 
-- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583)
+- [`document\netcdf\nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L78713)
 
   Return the current sequence of directories in the internal global plugin path list. Since this function does not modify the plugin path, it can be called at any time.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L71583):**
+  **Call shape [`nc_plugin_path_get`](../../docs/core_catalog/bindings/document.lm2#L78713):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
@@ -403,13 +403,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_32e8f265188f9575).
 
-- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688)
+- [`document\netcdf\nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L78818)
 
   Return the length of the current sequence of directories in the internal global plugin path list.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L71688):**
+  **Call shape [`nc_plugin_path_ndirs`](../../docs/core_catalog/bindings/document.lm2#L78818):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
@@ -421,13 +421,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ddc57a2346b53e77).
 
-- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590)
+- [`document\netcdf\nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L78720)
 
   Empty the current internal path sequence and replace with the sequence of directories argument.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L71590):**
+  **Call shape [`nc_plugin_path_set`](../../docs/core_catalog/bindings/document.lm2#L78720):**
 
   ```lm2
   document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
@@ -439,7 +439,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1de7e09f1ec9d46a).
 
-- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674)
+- [`document\netcdf\nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71303)
 
   Rename a group
 
@@ -450,7 +450,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   ::NC_EBADNAME Bad name.
   ::NC_ENAMEINUSE Name already in use.
 
-  **Call shape [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L64674):**
+  **Call shape [`nc_rename_grp`](../../docs/core_catalog/bindings/document.lm2#L71303):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
@@ -462,7 +462,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc3a4c535165e382).
 
-- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622)
+- [`document\netcdf\ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L78484)
 
   Modify a plugin path set to append a new directory to the end.
 
@@ -471,7 +471,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L64622):**
+  **Call shape [`ncaux_plugin_path_append`](../../docs/core_catalog/bindings/document.lm2#L78484):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
@@ -483,7 +483,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_201c4d43a5a744e1).
 
-- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597)
+- [`document\netcdf\ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L78843)
 
   Clear the contents of a NCPluginList object.
 
@@ -492,7 +492,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L63597):**
+  **Call shape [`ncaux_plugin_path_clear`](../../docs/core_catalog/bindings/document.lm2#L78843):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
@@ -504,7 +504,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e515e7ece6d394b3).
 
-- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070)
+- [`document\netcdf\ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70737)
 
   Parse a nul-terminated string into a sequence of path directories.
 
@@ -512,7 +512,7 @@ A group associates names with variables, dimensions and child groups. Use identi
   See also the comments for ncaux_plugin_path_parsen
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L64070):**
+  **Call shape [`ncaux_plugin_path_parse`](../../docs/core_catalog/bindings/document.lm2#L70737):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
@@ -524,7 +524,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_beffc9ebcf54b58a).
 
-- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458)
+- [`document\netcdf\ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L78529)
 
   Parse a counted string into a sequence of path directories.
 
@@ -537,7 +537,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L71458):**
+  **Call shape [`ncaux_plugin_path_parsen`](../../docs/core_catalog/bindings/document.lm2#L78529):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
@@ -549,7 +549,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_437aad0891875a8a).
 
-- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632)
+- [`document\netcdf\ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L78494)
 
   Modify a plugin path set to prepend a new directory to the front.
 
@@ -565,7 +565,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L64632):**
+  **Call shape [`ncaux_plugin_path_prepend`](../../docs/core_catalog/bindings/document.lm2#L78494):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
@@ -577,7 +577,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f5c4a664aa2cc0b).
 
-- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606)
+- [`document\netcdf\ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L78852)
 
   Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. WARNING: do not call with a static or stack allocated object.
 
@@ -586,7 +586,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L63606):**
+  **Call shape [`ncaux_plugin_path_reclaim`](../../docs/core_catalog/bindings/document.lm2#L78852):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
@@ -598,13 +598,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c967ac9f980ee3d7).
 
-- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678)
+- [`document\netcdf\ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L77707)
 
   Return the current sequence of directories in the internal global plugin path list encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L70678):**
+  **Call shape [`ncaux_plugin_path_stringget`](../../docs/core_catalog/bindings/document.lm2#L77707):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
@@ -616,7 +616,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a77d01cf8e3b8ba1).
 
-- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536)
+- [`document\netcdf\ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L78666)
 
   Return the length (as in strlen) of the current plugin path directories encoded as a string.
 
@@ -624,7 +624,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   length of the string encoded plugin path or -1 if failed.
 
-  **Call shape [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L71536):**
+  **Call shape [`ncaux_plugin_path_stringlen`](../../docs/core_catalog/bindings/document.lm2#L78666):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -636,13 +636,13 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0a93cb48c4b246cc).
 
-- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707)
+- [`document\netcdf\ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L71336)
 
   Set the current sequence of directories in the internal global plugin path list to the sequence of directories encoded as a string path using ';' as a path separator.
 
   **Result:** NC_NOERR | NC_EXXX
 
-  **Call shape [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L64707):**
+  **Call shape [`ncaux_plugin_path_stringset`](../../docs/core_catalog/bindings/document.lm2#L71336):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
@@ -654,7 +654,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ee186aa57537b40).
 
-- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607)
+- [`document\netcdf\ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L78453)
 
   Concatenate a vector of directories with the separator between. This is more-or-less the inverse of the ncaux_plugin_path_parse function
 
@@ -668,7 +668,7 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   Author: Dennis Heimbigner
 
-  **Call shape [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L64607):**
+  **Call shape [`ncaux_plugin_path_tostring`](../../docs/core_catalog/bindings/document.lm2#L78453):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
@@ -680,9 +680,9 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f3f41bd215d6c6b1).
 
-- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529)
+- [`document\netcdf\ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L96424)
 
-  **Call shape [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L86529):**
+  **Call shape [`ncmpi_inq_path`](../../docs/core_catalog/bindings/document.lm2#L96424):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
@@ -694,11 +694,11 @@ A group associates names with variables, dimensions and child groups. Use identi
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_38c63cb5ea014fc3).
 
-- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554)
+- [`document\netcdf\ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71773)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L66554):**
+  **Call shape [`ncvarrename`](../../docs/core_catalog/bindings/document.lm2#L71773):**
 
   ```lm2
   document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
@@ -721,13 +721,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 | `name` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `dimid`, `lenp`, `idp`, `len`, `dimidsp`, `unlimdimidp`, `dimids`, `ndims` | A dimension and its length; a variable receives ndims entries in dimids. Include_parents includes parent-group dimensions in a query. |
 
-- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936)
+- [`document\netcdf\NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77965)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70936):**
+  **Call shape [`NC_NOTNC4_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77965):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -739,13 +739,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af37fe006abf7a3c).
 
-- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022)
+- [`document\netcdf\NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71651)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65022):**
+  **Call shape [`NC_RO_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71651):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
@@ -757,13 +757,13 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9447a924fe72ca1d).
 
-- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463)
+- [`document\netcdf\NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71682)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66463):**
+  **Call shape [`NC_RO_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71682):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
@@ -775,11 +775,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_507b30d7d43f08ce).
 
-- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249)
+- [`document\netcdf\cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L95906)
 
   Returns the metadata of a given dimension, specified by its ID, 'dimid', including its name and size. Note users should not alter the contents of character string pointed by 'name'.
 
-  **Call shape [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L86249):**
+  **Call shape [`cdl_hdr_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L95906):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_size)
@@ -791,7 +791,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d217e7ccc79f85f5).
 
-- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037)
+- [`document\netcdf\nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71666)
 
   Begin _dim
 
@@ -826,7 +826,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L65037):**
+  **Call shape [`nc_def_dim`](../../docs/core_catalog/bindings/document.lm2#L71666):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
@@ -838,7 +838,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8e5e7d16ab9e1475).
 
-- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985)
+- [`document\netcdf\nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L76040)
 
   Find the name and length of a dimension.
 
@@ -871,7 +871,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L69985):**
+  **Call shape [`nc_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L76040):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -883,7 +883,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1ff737fffd18c663).
 
-- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971)
+- [`document\netcdf\nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L71568)
 
   Find the ID of a dimension from the name.
 
@@ -891,7 +891,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Not a valid ID.
   ::NC_EBADDIM Invalid dimension ID.
 
-  **Call shape [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L64971):**
+  **Call shape [`nc_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L71568):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
@@ -903,14 +903,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f95cea5fd37bbe92).
 
-- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953)
+- [`document\netcdf\nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77982)
 
   Find all dimids for a location. This finds all dimensions in a group, or any of its parents.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L70953):**
+  **Call shape [`nc_inq_dimids`](../../docs/core_catalog/bindings/document.lm2#L77982):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
@@ -922,7 +922,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_acfc975fd2a3b7f1).
 
-- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353)
+- [`document\netcdf\nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L76489)
 
   Find the length of a dimension.
 
@@ -955,7 +955,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L70353):**
+  **Call shape [`nc_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L76489):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -967,7 +967,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_23dfbdd1c1a18237).
 
-- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879)
+- [`document\netcdf\nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L75933)
 
   Find out the name of a dimension.
 
@@ -1000,7 +1000,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L69879):**
+  **Call shape [`nc_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L75933):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
@@ -1012,14 +1012,14 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b5ac0c795e290872).
 
-- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801)
+- [`document\netcdf\nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L77830)
 
   Find the ID of the unlimited dimension.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L70801):**
+  **Call shape [`nc_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L77830):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1031,7 +1031,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5a931a36b0346fd9).
 
-- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903)
+- [`document\netcdf\nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L77932)
 
   The next function is for NetCDF-4 only
 
@@ -1070,7 +1070,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L70903):**
+  **Call shape [`nc_inq_unlimdims`](../../docs/core_catalog/bindings/document.lm2#L77932):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
@@ -1082,7 +1082,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_10452ccd88de5671).
 
-- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058)
+- [`document\netcdf\nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L76115)
 
   Learn the dimension IDs associated with a variable.
 
@@ -1090,7 +1090,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ::NC_EBADID Bad ncid.
   ::NC_ENOTVAR Invalid variable ID.
 
-  **Call shape [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L70058):**
+  **Call shape [`nc_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L76115):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1102,7 +1102,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d7116352207c3952).
 
-- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476)
+- [`document\netcdf\nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71695)
 
   Rename a dimension.
 
@@ -1137,7 +1137,7 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L66476):**
+  **Call shape [`nc_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L71695):**
 
   ```lm2
   document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
@@ -1149,11 +1149,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_340875e933582206).
 
-- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824)
+- [`document\netcdf\ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L71368)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L64824):**
+  **Call shape [`ncdimdef`](../../docs/core_catalog/bindings/document.lm2#L71368):**
 
   ```lm2
   document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
@@ -1165,11 +1165,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76001eb823c0d983).
 
-- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686)
+- [`document\netcdf\ncdimid`](../../docs/core_catalog/bindings/document.lm2#L71315)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L64686):**
+  **Call shape [`ncdimid`](../../docs/core_catalog/bindings/document.lm2#L71315):**
 
   ```lm2
   document\netcdf\netcdf\ncdimid(input_ncid input_name)
@@ -1181,11 +1181,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_da7b0194b430fe69).
 
-- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925)
+- [`document\netcdf\ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L75980)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L69925):**
+  **Call shape [`ncdiminq`](../../docs/core_catalog/bindings/document.lm2#L75980):**
 
   ```lm2
   document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
@@ -1197,11 +1197,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db0ec307a8912372).
 
-- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484)
+- [`document\netcdf\ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71703)
 
   **Result:** dimid or -1 for failure.
 
-  **Call shape [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L66484):**
+  **Call shape [`ncdimrename`](../../docs/core_catalog/bindings/document.lm2#L71703):**
 
   ```lm2
   document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
@@ -1213,11 +1213,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f899902f4a83870e).
 
-- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840)
+- [`document\netcdf\ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L80083)
 
   Begin Define Mode Functions
 
-  **Call shape [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L72840):**
+  **Call shape [`ncmpi_def_dim`](../../docs/core_catalog/bindings/document.lm2#L80083):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_def_dim(input_ncid input_name input_len input_idp)
@@ -1229,9 +1229,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9c4267a96b0062c6).
 
-- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024)
+- [`document\netcdf\ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L83475)
 
-  **Call shape [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L82024):**
+  **Call shape [`ncmpi_inq_dim`](../../docs/core_catalog/bindings/document.lm2#L83475):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -1243,9 +1243,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bac128a63afcf374).
 
-- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854)
+- [`document\netcdf\ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L80118)
 
-  **Call shape [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L72854):**
+  **Call shape [`ncmpi_inq_dimid`](../../docs/core_catalog/bindings/document.lm2#L80118):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
@@ -1257,11 +1257,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d2045b7890a80e19).
 
-- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860)
+- [`document\netcdf\ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L83345)
 
   This is an independent subroutine.
 
-  **Call shape [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L81860):**
+  **Call shape [`ncmpi_inq_dimlen`](../../docs/core_catalog/bindings/document.lm2#L83345):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -1273,9 +1273,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d735dc383d14dcd4).
 
-- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975)
+- [`document\netcdf\ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L83426)
 
-  **Call shape [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L81975):**
+  **Call shape [`ncmpi_inq_dimname`](../../docs/core_catalog/bindings/document.lm2#L83426):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_dimname(input_ncid input_dimid input_name)
@@ -1287,11 +1287,11 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a9c22d12ff2728bb).
 
-- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515)
+- [`document\netcdf\ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L96409)
 
   ----< ncmpi_inq_unlimdim() >-----------------------------------------------
 
-  **Call shape [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L86515):**
+  **Call shape [`ncmpi_inq_unlimdim`](../../docs/core_catalog/bindings/document.lm2#L96409):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -1303,9 +1303,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea91c410cd862f36).
 
-- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177)
+- [`document\netcdf\ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L90551)
 
-  **Call shape [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L82177):**
+  **Call shape [`ncmpi_inq_vardimid`](../../docs/core_catalog/bindings/document.lm2#L90551):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -1317,9 +1317,9 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed6b17b4bb4922af).
 
-- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227)
+- [`document\netcdf\ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L80233)
 
-  **Call shape [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L79227):**
+  **Call shape [`ncmpi_rename_dim`](../../docs/core_catalog/bindings/document.lm2#L80233):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_rename_dim(input_ncid input_dimid input_name)
@@ -1343,13 +1343,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 | `size`, `sizep`, `id`, `nelems`, `nelemsp`, `preemption`, `preemptionp`, `threshold` | Chunk-cache capacity/entry count, eviction policy, alignment or a filter and parameter array. Inq retrieves current settings; set/def supplies new ones. |
 | `info`, `thresholdp`, `alignmentp`, `mode`, `ncidp`, `mem` | Current-alignment outputs, open mode and file-ID result; mem describes in-memory input, and info supplies parallel-open settings. |
 
-- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221)
+- [`document\netcdf\NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78250)
 
   No-op for filter availability check. Always returns NC_ENOFILTER.
 
   **Result:** ::NC_ENOFILTER No filter available.
 
-  **Call shape [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71221):**
+  **Call shape [`NC_NOOP_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78250):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
@@ -1361,7 +1361,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_feeadc2aedcec297).
 
-- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637)
+- [`document\netcdf\nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L77666)
 
   Close memory file and return the final memory state
 
@@ -1401,7 +1401,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L70637):**
+  **Call shape [`nc_close_memio`](../../docs/core_catalog/bindings/document.lm2#L77666):**
 
   ```lm2
   document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
@@ -1413,14 +1413,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d08bc35e06f48d4e).
 
-- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676)
+- [`document\netcdf\nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L78794)
 
   Get the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L71676):**
+  **Call shape [`nc_get_alignment`](../../docs/core_catalog/bindings/document.lm2#L78794):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
@@ -1432,13 +1432,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0588944245a3d8da).
 
-- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420)
+- [`document\netcdf\nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78469)
 
   Get the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71420):**
+  **Call shape [`nc_get_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78469):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
@@ -1450,13 +1450,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2a6fb5f72a644fa5).
 
-- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700)
+- [`document\netcdf\nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78830)
 
   Get the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71700):**
+  **Call shape [`nc_get_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78830):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
@@ -1468,14 +1468,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_509d295909f9df1d).
 
-- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786)
+- [`document\netcdf\nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L77815)
 
   Learn base PE.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70786):**
+  **Call shape [`nc_inq_base_pe`](../../docs/core_catalog/bindings/document.lm2#L77815):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
@@ -1487,7 +1487,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8827463b4d15fc24).
 
-- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230)
+- [`document\netcdf\nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78259)
 
   See if filter is available
 
@@ -1495,7 +1495,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   NC_EBADID if ncid is invalid
   NC_ENOFILTER if filter is not available.
 
-  **Call shape [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L71230):**
+  **Call shape [`nc_inq_filter_avail`](../../docs/core_catalog/bindings/document.lm2#L78259):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
@@ -1507,7 +1507,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cff2cfe399a5d19a).
 
-- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254)
+- [`document\netcdf\nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70921)
 
   Alternative to nc_open_mem with extended capabilities See docs/inmemory.md
 
@@ -1545,7 +1545,7 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L64254):**
+  **Call shape [`nc_open_memio`](../../docs/core_catalog/bindings/document.lm2#L70921):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
@@ -1557,14 +1557,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_84d78c272ed4270f).
 
-- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032)
+- [`document\netcdf\nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70720)
 
   Set the global alignment property
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L64032):**
+  **Call shape [`nc_set_alignment`](../../docs/core_catalog/bindings/document.lm2#L70720):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
@@ -1576,14 +1576,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fac1dc020b16d9c4).
 
-- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846)
+- [`document\netcdf\nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70534)
 
   Sets base processing element (ignored).
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L63846):**
+  **Call shape [`nc_set_base_pe`](../../docs/core_catalog/bindings/document.lm2#L70534):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
@@ -1595,14 +1595,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24a55a77eead9bfb).
 
-- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501)
+- [`document\netcdf\nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78589)
 
   Set the cache size, nelems, and preemption policy.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Bad preemption.
 
-  **Call shape [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L71501):**
+  **Call shape [`nc_set_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L78589):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
@@ -1614,13 +1614,13 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5e31e3fae1c95fd).
 
-- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712)
+- [`document\netcdf\nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78873)
 
   Set the global minimum HDF5 metadata block size property.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L71712):**
+  **Call shape [`nc_set_meta_block_size`](../../docs/core_catalog/bindings/document.lm2#L78873):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_meta_block_size(input_size)
@@ -1632,14 +1632,14 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d464f50b7e6f1ea).
 
-- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768)
+- [`document\netcdf\nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L70456)
 
   Show the netCDF library's in-memory metadata for a file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L63768):**
+  **Call shape [`nc_show_metadata`](../../docs/core_catalog/bindings/document.lm2#L70456):**
 
   ```lm2
   document\netcdf\netcdf\nc_show_metadata(input_ncid)
@@ -1651,9 +1651,9 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c4d7a645dd224365).
 
-- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046)
+- [`document\netcdf\ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L78075)
 
-  **Call shape [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L71046):**
+  **Call shape [`ncaux_class_alignment`](../../docs/core_catalog/bindings/document.lm2#L78075):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
@@ -1665,11 +1665,11 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_72273e0825b2e34f).
 
-- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646)
+- [`document\netcdf\ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L78508)
 
   This function implements the 8-byte conversion algorithms for HDF5 Before calling *nc_def_var_filter* (unless *NC_parsefilterspec* was used), the client must call this function with the decode argument set to 0. Inside the filter code, this function should be called with the decode argument set to 1.
 
-  **Call shape [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L64646):**
+  **Call shape [`ncaux_h5filterspec_fix8`](../../docs/core_catalog/bindings/document.lm2#L78508):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
@@ -1681,9 +1681,9 @@ Alignment, chunk caches and filters configure storage and access. File-level and
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_42104e179737e248).
 
-- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615)
+- [`document\netcdf\ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L78861)
 
-  **Call shape [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L63615):**
+  **Call shape [`ncaux_h5filterspec_free`](../../docs/core_catalog/bindings/document.lm2#L78861):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
@@ -1715,9 +1715,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f0e83a88e0a1a8b).
 
-- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248)
+- [`document\netcdf\ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L78421)
 
-  **Call shape [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L71248):**
+  **Call shape [`ncaux_add_field`](../../docs/core_catalog/bindings/document.lm2#L78421):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
@@ -1729,9 +1729,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_19e39dddf48a17da).
 
-- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605)
+- [`document\netcdf\ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L77399)
 
-  **Call shape [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L65605):**
+  **Call shape [`ncaux_dump_data`](../../docs/core_catalog/bindings/document.lm2#L77399):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
@@ -1743,11 +1743,11 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a5f90b7e05bef961).
 
-- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573)
+- [`document\netcdf\ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L71224)
 
   Wrappers to export selected functions from libnetcdf
 
-  **Call shape [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L64573):**
+  **Call shape [`ncaux_readfile`](../../docs/core_catalog/bindings/document.lm2#L71224):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
@@ -1759,9 +1759,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14f2615eb49721b1).
 
-- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587)
+- [`document\netcdf\ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L71275)
 
-  **Call shape [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L64587):**
+  **Call shape [`ncaux_writefile`](../../docs/core_catalog/bindings/document.lm2#L71275):**
 
   ```lm2
   document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
@@ -1773,9 +1773,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c76db778a1f93c33).
 
-- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608)
+- [`document\netcdf\vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L78738)
 
-  **Call shape [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L71608):**
+  **Call shape [`vlistexpand`](../../docs/core_catalog/bindings/document.lm2#L78738):**
 
   ```lm2
   document\netcdf\netcdf\vlistexpand(input_l)
@@ -1787,9 +1787,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5719671dd8dbbeed).
 
-- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600)
+- [`document\netcdf\vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L78730)
 
-  **Call shape [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L71600):**
+  **Call shape [`vlistfirst`](../../docs/core_catalog/bindings/document.lm2#L78730):**
 
   ```lm2
   document\netcdf\netcdf\vlistfirst(input_l)
@@ -1801,9 +1801,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6c2856cbdb1fcd5).
 
-- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613)
+- [`document\netcdf\vlistfree`](../../docs/core_catalog/bindings/document.lm2#L78743)
 
-  **Call shape [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L71613):**
+  **Call shape [`vlistfree`](../../docs/core_catalog/bindings/document.lm2#L78743):**
 
   ```lm2
   document\netcdf\netcdf\vlistfree(input_l)
@@ -1815,9 +1815,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4b8583f265ae9656).
 
-- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618)
+- [`document\netcdf\vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L78748)
 
-  **Call shape [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L71618):**
+  **Call shape [`vlistfreeall`](../../docs/core_catalog/bindings/document.lm2#L78748):**
 
   ```lm2
   document\netcdf\netcdf\vlistfreeall(input_l)
@@ -1829,9 +1829,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b9a04dabbb2dc566).
 
-- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283)
+- [`document\netcdf\vlistget`](../../docs/core_catalog/bindings/document.lm2#L78282)
 
-  **Call shape [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L71283):**
+  **Call shape [`vlistget`](../../docs/core_catalog/bindings/document.lm2#L78282):**
 
   ```lm2
   document\netcdf\netcdf\vlistget(input_l input_index)
@@ -1843,9 +1843,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c3dc5c0526ad8445).
 
-- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307)
+- [`document\netcdf\vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L78306)
 
-  **Call shape [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L71307):**
+  **Call shape [`vlistinsert`](../../docs/core_catalog/bindings/document.lm2#L78306):**
 
   ```lm2
   document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
@@ -1857,11 +1857,11 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea16cc0be2a84f21).
 
-- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545)
+- [`document\netcdf\vlistnew`](../../docs/core_catalog/bindings/document.lm2#L78675)
 
   Forward
 
-  **Call shape [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L71545):**
+  **Call shape [`vlistnew`](../../docs/core_catalog/bindings/document.lm2#L78675):**
 
   ```lm2
   document\netcdf\netcdf\vlistnew()
@@ -1873,9 +1873,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_24dd40c8bff6cc62).
 
-- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271)
+- [`document\netcdf\vlistpush`](../../docs/core_catalog/bindings/document.lm2#L78270)
 
-  **Call shape [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L71271):**
+  **Call shape [`vlistpush`](../../docs/core_catalog/bindings/document.lm2#L78270):**
 
   ```lm2
   document\netcdf\netcdf\vlistpush(input_l input_elem)
@@ -1887,9 +1887,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_926620eb57bfc2e1).
 
-- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294)
+- [`document\netcdf\vlistremove`](../../docs/core_catalog/bindings/document.lm2#L78293)
 
-  **Call shape [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L71294):**
+  **Call shape [`vlistremove`](../../docs/core_catalog/bindings/document.lm2#L78293):**
 
   ```lm2
   document\netcdf\netcdf\vlistremove(input_l input_pos)
@@ -1901,9 +1901,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_13977f82cee124a3).
 
-- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331)
+- [`document\netcdf\vsappend`](../../docs/core_catalog/bindings/document.lm2#L78317)
 
-  **Call shape [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L71331):**
+  **Call shape [`vsappend`](../../docs/core_catalog/bindings/document.lm2#L78317):**
 
   ```lm2
   document\netcdf\netcdf\vsappend(input_vs input_elem)
@@ -1915,9 +1915,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fd9e4e78ff86de1e).
 
-- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320)
+- [`document\netcdf\vsappendn`](../../docs/core_catalog/bindings/document.lm2#L78330)
 
-  **Call shape [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L71320):**
+  **Call shape [`vsappendn`](../../docs/core_catalog/bindings/document.lm2#L78330):**
 
   ```lm2
   document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
@@ -1929,9 +1929,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_87ea651f35fc039f).
 
-- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628)
+- [`document\netcdf\vsclone`](../../docs/core_catalog/bindings/document.lm2#L78758)
 
-  **Call shape [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L71628):**
+  **Call shape [`vsclone`](../../docs/core_catalog/bindings/document.lm2#L78758):**
 
   ```lm2
   document\netcdf\netcdf\vsclone(input_vs)
@@ -1943,9 +1943,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6270f0a19da664c1).
 
-- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645)
+- [`document\netcdf\vsexpand`](../../docs/core_catalog/bindings/document.lm2#L78775)
 
-  **Call shape [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L71645):**
+  **Call shape [`vsexpand`](../../docs/core_catalog/bindings/document.lm2#L78775):**
 
   ```lm2
   document\netcdf\netcdf\vsexpand(input_vs)
@@ -1957,9 +1957,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_882244810747fdac).
 
-- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637)
+- [`document\netcdf\vsextract`](../../docs/core_catalog/bindings/document.lm2#L78767)
 
-  **Call shape [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L71637):**
+  **Call shape [`vsextract`](../../docs/core_catalog/bindings/document.lm2#L78767):**
 
   ```lm2
   document\netcdf\netcdf\vsextract(input_vs)
@@ -1971,9 +1971,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2d8a083a160de61b).
 
-- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650)
+- [`document\netcdf\vsfree`](../../docs/core_catalog/bindings/document.lm2#L78780)
 
-  **Call shape [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L71650):**
+  **Call shape [`vsfree`](../../docs/core_catalog/bindings/document.lm2#L78780):**
 
   ```lm2
   document\netcdf\netcdf\vsfree(input_vs)
@@ -1985,9 +1985,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_180b42b8c2548ae1).
 
-- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356)
+- [`document\netcdf\vsgetp`](../../docs/core_catalog/bindings/document.lm2#L78355)
 
-  **Call shape [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L71356):**
+  **Call shape [`vsgetp`](../../docs/core_catalog/bindings/document.lm2#L78355):**
 
   ```lm2
   document\netcdf\netcdf\vsgetp(input_vs input_index)
@@ -1999,9 +1999,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_db764dd8d4e55a47).
 
-- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391)
+- [`document\netcdf\vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L78390)
 
-  **Call shape [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L71391):**
+  **Call shape [`vsinsertn`](../../docs/core_catalog/bindings/document.lm2#L78390):**
 
   ```lm2
   document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
@@ -2013,9 +2013,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0ac1f4db248178f0).
 
-- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553)
+- [`document\netcdf\vsnew`](../../docs/core_catalog/bindings/document.lm2#L78683)
 
-  **Call shape [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L71553):**
+  **Call shape [`vsnew`](../../docs/core_catalog/bindings/document.lm2#L78683):**
 
   ```lm2
   document\netcdf\netcdf\vsnew()
@@ -2027,9 +2027,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_373ec333ed3118bf).
 
-- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404)
+- [`document\netcdf\vsremoven`](../../docs/core_catalog/bindings/document.lm2#L78403)
 
-  **Call shape [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L71404):**
+  **Call shape [`vsremoven`](../../docs/core_catalog/bindings/document.lm2#L78403):**
 
   ```lm2
   document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
@@ -2041,9 +2041,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bc7e778c59af9dc7).
 
-- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366)
+- [`document\netcdf\vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L78365)
 
-  **Call shape [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L71366):**
+  **Call shape [`vssetalloc`](../../docs/core_catalog/bindings/document.lm2#L78365):**
 
   ```lm2
   document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
@@ -2055,9 +2055,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8f4e0e45c56aebfe).
 
-- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344)
+- [`document\netcdf\vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L78343)
 
-  **Call shape [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L71344):**
+  **Call shape [`vssetcontents`](../../docs/core_catalog/bindings/document.lm2#L78343):**
 
   ```lm2
   document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
@@ -2069,9 +2069,9 @@ Helper arrays, lists and field descriptions support netCDF compound data. File h
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb4d22ed06793bf1).
 
-- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376)
+- [`document\netcdf\vssetlength`](../../docs/core_catalog/bindings/document.lm2#L78375)
 
-  **Call shape [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L71376):**
+  **Call shape [`vssetlength`](../../docs/core_catalog/bindings/document.lm2#L78375):**
 
   ```lm2
   document\netcdf\netcdf\vssetlength(input_vs input_newlen)

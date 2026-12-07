@@ -4,6 +4,7 @@ C99Help_systems_jsmn:
     []char: component "systems:jsmn"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/systems_jsmn.lmx"
     []char: methodGuide "help/systems_jsmn.md#method-capi_b68087f984a35ebb"
     Brief:
@@ -56,23 +57,23 @@ C99Help_systems_jsmn:
             []char: valueNotation "3"
     ---
     Contracts:
-        ObserveTokens0Type :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens0Start :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens0End :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens1Type :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens1Start :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens1End :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens2Type :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens2Start :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
-        ObserveTokens2End :: (@c.jsmn_parser: input0; c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input1; c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input2; @c.jsmntok_t: input3; c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input4; int: nativeResult; return: int)
+        ObserveTokens0Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens0Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens0End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens1Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens1Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens1End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens2Type :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens2Start :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
+        ObserveTokens2End :: (@document\json\jsmn\jsmn_parser: input0; const_char_ptr: input1; const_size_t: input2; @document\json\jsmn\jsmntok_t: input3; const_uint: input4; int: nativeResult; return: int)
     ---
     Examples:
         usage:
-            @c.jsmn_parser: parser
-            c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: js
-            c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: len
-            @c.jsmntok_t: tokens
-            c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
+            @document\json\jsmn\jsmn_parser: parser
+            const_char_ptr: js
+            const_size_t: len
+            @document\json\jsmn\jsmntok_t: tokens
+            const_uint: num_tokens
             return: int
             run:
                 return: document\json\jsmn_parse(parser js len tokens num_tokens)
@@ -130,11 +131,11 @@ C99Help_systems_jsmn:
             []char: resultType "int"
             []char: expected "6"
         behavior:
-            @c.jsmn_parser: parser
-            c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: js
-            c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: len
-            @c.jsmntok_t: tokens
-            c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: num_tokens
+            @document\json\jsmn\jsmn_parser: parser
+            const_char_ptr: js
+            const_size_t: len
+            @document\json\jsmn\jsmntok_t: tokens
+            const_uint: num_tokens
             @C99Help_systems_jsmn\Contracts\ObserveTokens0Type: observeTokens0Type
             @C99Help_systems_jsmn\Contracts\ObserveTokens0Start: observeTokens0Start
             @C99Help_systems_jsmn\Contracts\ObserveTokens0End: observeTokens0End
@@ -156,11 +157,11 @@ C99Help_systems_jsmn:
                 @C99Help_systems_jsmn\Contracts\ObserveTokens2Type: savedTokens2Type observeTokens2Type
                 @C99Help_systems_jsmn\Contracts\ObserveTokens2Start: savedTokens2Start observeTokens2Start
                 @C99Help_systems_jsmn\Contracts\ObserveTokens2End: savedTokens2End observeTokens2End
-                @c.jsmn_parser: input00_00 parser
-                c.lmx_systems_jsmn_readonly_char_ce5e7b48c5: input00_01 js
-                c.lmx_systems_jsmn_readonly_size_t_eff0fa6a4c: input00_02 len
-                @c.jsmntok_t: input00_03 tokens
-                c.lmx_systems_jsmn_readonly_unsigned_int_9fd80b1acd: input00_04 num_tokens
+                @document\json\jsmn\jsmn_parser: input00_00 parser
+                const_char_ptr: input00_01 js
+                const_size_t: input00_02 len
+                @document\json\jsmn\jsmntok_t: input00_03 tokens
+                const_uint: input00_04 num_tokens
                 int: actual00 C99Help_systems_jsmn\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: actual00 != (3)
                     return: 0

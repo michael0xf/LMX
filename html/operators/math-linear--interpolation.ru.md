@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L7752) | Векторы, матрицы, кватернионы и преобразования для графики. |
+| cglm | [Справка](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L8980) | Векторы, матрицы, кватернионы и преобразования для графики. |
 
 <a id="purpose-interpolation"></a>
 ## Кривые и интерполяция
@@ -27,13 +27,13 @@
 | `c0`, `c1`, `t0`, `t1` | Контрольные значения Bézier либо касательные Hermite в концах кривой. |
 | `s`, `prm` | Параметр вдоль кривой; значения 0 и 1 соответствуют её концам. |
 
-- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L16243)
+- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9731)
 
   кубическая интерполяция Безье
 
   **Результат:** Б(ы)
 
-  **Форма вызова [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L16243):**
+  **Форма вызова [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L9731):**
 
   ```lm2
   math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
@@ -45,13 +45,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_29307a865beabd73).
 
-- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16205)
+- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9693)
 
   итерационный способ решения кубического уравнения
 
   **Результат:** parameter для использования в кубическом уравнении
 
-  **Форма вызова [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16205):**
+  **Форма вызова [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9693):**
 
   ```lm2
   math\linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
@@ -63,13 +63,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3c8ec3f316a0e57c).
 
-- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L16280)
+- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9768)
 
   кубическая эрмитовая интерполяция
 
   **Результат:** Ч(а)
 
-  **Форма вызова [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L16280):**
+  **Форма вызова [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L9768):**
 
   ```lm2
   math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
@@ -81,9 +81,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7cb92558ae20ff7a).
 
-- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252)
+- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740)
 
-  **Форма вызова [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252):**
+  **Форма вызова [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740):**
 
   ```lm2
   math\linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
@@ -95,9 +95,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2593c52a3e5822fa).
 
-- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214)
+- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9702)
 
-  **Форма вызова [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214):**
+  **Форма вызова [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9702):**
 
   ```lm2
   math\linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
@@ -109,9 +109,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c8f94be680f2e5cb).
 
-- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269)
+- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757)
 
-  **Форма вызова [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269):**
+  **Форма вызова [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757):**
 
   ```lm2
   math\linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
@@ -128,9 +128,9 @@
 
 **Аргументы:** `t` — Нормированный ход интерполяции от 0 до 1; функция возвращает изменённый ход с выбранным ускорением и замедлением.
 
-- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332)
+- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9831)
 
-  **Форма вызова [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332):**
+  **Форма вызова [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9831):**
 
   ```lm2
   math\linear\cglm\ease_back_in(input_t)
@@ -142,9 +142,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9e2c41fc0087091b).
 
-- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337)
+- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836)
 
-  **Форма вызова [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337):**
+  **Форма вызова [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836):**
 
   ```lm2
   math\linear\cglm\ease_back_inout(input_t)
@@ -156,9 +156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0ed9529cd1c77d82).
 
-- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342)
+- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9841)
 
-  **Форма вызова [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342):**
+  **Форма вызова [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9841):**
 
   ```lm2
   math\linear\cglm\ease_back_out(input_t)
@@ -170,9 +170,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_64d4da028fa691a7).
 
-- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347)
+- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846)
 
-  **Форма вызова [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347):**
+  **Форма вызова [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846):**
 
   ```lm2
   math\linear\cglm\ease_bounce_in(input_t)
@@ -184,9 +184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7ab87f44eb84bfa3).
 
-- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352)
+- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9851)
 
-  **Форма вызова [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352):**
+  **Форма вызова [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9851):**
 
   ```lm2
   math\linear\cglm\ease_bounce_inout(input_t)
@@ -198,9 +198,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_87356b61adac1d88).
 
-- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357)
+- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856)
 
-  **Форма вызова [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357):**
+  **Форма вызова [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856):**
 
   ```lm2
   math\linear\cglm\ease_bounce_out(input_t)
@@ -212,9 +212,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5888f5fda82b6fc9).
 
-- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362)
+- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9861)
 
-  **Форма вызова [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362):**
+  **Форма вызова [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9861):**
 
   ```lm2
   math\linear\cglm\ease_circ_in(input_t)
@@ -226,9 +226,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_340abdb79e1ad28e).
 
-- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367)
+- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866)
 
-  **Форма вызова [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367):**
+  **Форма вызова [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866):**
 
   ```lm2
   math\linear\cglm\ease_circ_inout(input_t)
@@ -240,9 +240,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_079ccb46575d1b17).
 
-- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372)
+- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9871)
 
-  **Форма вызова [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372):**
+  **Форма вызова [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9871):**
 
   ```lm2
   math\linear\cglm\ease_circ_out(input_t)
@@ -254,9 +254,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5ec57a5dcf1bfbc5).
 
-- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377)
+- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876)
 
-  **Форма вызова [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377):**
+  **Форма вызова [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876):**
 
   ```lm2
   math\linear\cglm\ease_cubic_in(input_t)
@@ -268,9 +268,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_2cafd5ed0cc06366).
 
-- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382)
+- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9881)
 
-  **Форма вызова [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382):**
+  **Форма вызова [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9881):**
 
   ```lm2
   math\linear\cglm\ease_cubic_inout(input_t)
@@ -282,9 +282,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_925b178434509890).
 
-- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387)
+- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886)
 
-  **Форма вызова [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387):**
+  **Форма вызова [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886):**
 
   ```lm2
   math\linear\cglm\ease_cubic_out(input_t)
@@ -296,9 +296,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_200ebe1df9e9bab2).
 
-- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392)
+- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9891)
 
-  **Форма вызова [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392):**
+  **Форма вызова [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9891):**
 
   ```lm2
   math\linear\cglm\ease_elast_in(input_t)
@@ -310,9 +310,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e70b55c5bdfecfd9).
 
-- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397)
+- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896)
 
-  **Форма вызова [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397):**
+  **Форма вызова [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896):**
 
   ```lm2
   math\linear\cglm\ease_elast_inout(input_t)
@@ -324,9 +324,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_306451c26a8c5b6e).
 
-- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402)
+- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9901)
 
-  **Форма вызова [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402):**
+  **Форма вызова [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9901):**
 
   ```lm2
   math\linear\cglm\ease_elast_out(input_t)
@@ -338,9 +338,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_54046c1deb313fdc).
 
-- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407)
+- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906)
 
-  **Форма вызова [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407):**
+  **Форма вызова [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906):**
 
   ```lm2
   math\linear\cglm\ease_exp_in(input_t)
@@ -352,9 +352,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4fd640ce85d3e725).
 
-- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412)
+- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9911)
 
-  **Форма вызова [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412):**
+  **Форма вызова [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9911):**
 
   ```lm2
   math\linear\cglm\ease_exp_inout(input_t)
@@ -366,9 +366,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_694fde8021ecf69d).
 
-- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417)
+- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916)
 
-  **Форма вызова [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417):**
+  **Форма вызова [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916):**
 
   ```lm2
   math\linear\cglm\ease_exp_out(input_t)
@@ -380,9 +380,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f6f678a6583d998e).
 
-- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422)
+- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9921)
 
-  **Форма вызова [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422):**
+  **Форма вызова [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9921):**
 
   ```lm2
   math\linear\cglm\ease_linear(input_t)
@@ -394,9 +394,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6219389120de322e).
 
-- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427)
+- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926)
 
-  **Форма вызова [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427):**
+  **Форма вызова [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926):**
 
   ```lm2
   math\linear\cglm\ease_quad_in(input_t)
@@ -408,9 +408,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9e8d68f8f14c671a).
 
-- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432)
+- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9931)
 
-  **Форма вызова [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432):**
+  **Форма вызова [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9931):**
 
   ```lm2
   math\linear\cglm\ease_quad_inout(input_t)
@@ -422,9 +422,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_4c8a501157d1fb0f).
 
-- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437)
+- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936)
 
-  **Форма вызова [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437):**
+  **Форма вызова [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936):**
 
   ```lm2
   math\linear\cglm\ease_quad_out(input_t)
@@ -436,9 +436,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_ed96e9c1011e8685).
 
-- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442)
+- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9941)
 
-  **Форма вызова [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442):**
+  **Форма вызова [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9941):**
 
   ```lm2
   math\linear\cglm\ease_quart_in(input_t)
@@ -450,9 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_7d65f62c22300ab5).
 
-- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447)
+- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946)
 
-  **Форма вызова [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447):**
+  **Форма вызова [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946):**
 
   ```lm2
   math\linear\cglm\ease_quart_inout(input_t)
@@ -464,9 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e487cb0bde3c873b).
 
-- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452)
+- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9951)
 
-  **Форма вызова [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452):**
+  **Форма вызова [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9951):**
 
   ```lm2
   math\linear\cglm\ease_quart_out(input_t)
@@ -478,9 +478,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_91e7df476906ec14).
 
-- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457)
+- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956)
 
-  **Форма вызова [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457):**
+  **Форма вызова [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956):**
 
   ```lm2
   math\linear\cglm\ease_quint_in(input_t)
@@ -492,9 +492,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_af6f3f42da76bc15).
 
-- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462)
+- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9961)
 
-  **Форма вызова [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462):**
+  **Форма вызова [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9961):**
 
   ```lm2
   math\linear\cglm\ease_quint_inout(input_t)
@@ -506,9 +506,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e96bd090d2c444ea).
 
-- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467)
+- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966)
 
-  **Форма вызова [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467):**
+  **Форма вызова [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966):**
 
   ```lm2
   math\linear\cglm\ease_quint_out(input_t)
@@ -520,9 +520,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_81970078eac2c152).
 
-- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472)
+- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9971)
 
-  **Форма вызова [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472):**
+  **Форма вызова [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9971):**
 
   ```lm2
   math\linear\cglm\ease_sine_in(input_t)
@@ -534,9 +534,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d58102802de3b944).
 
-- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477)
+- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976)
 
-  **Форма вызова [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477):**
+  **Форма вызова [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976):**
 
   ```lm2
   math\linear\cglm\ease_sine_inout(input_t)
@@ -548,9 +548,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dff78f579de98bf8).
 
-- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482)
+- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9981)
 
-  **Форма вызова [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482):**
+  **Форма вызова [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9981):**
 
   ```lm2
   math\linear\cglm\ease_sine_out(input_t)
@@ -562,9 +562,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_994741cc757dff8e).
 
-- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487)
+- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986)
 
-  **Форма вызова [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487):**
+  **Форма вызова [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_in(input_t)
@@ -576,9 +576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cb1e642ad4fd998b).
 
-- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492)
+- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9991)
 
-  **Форма вызова [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492):**
+  **Форма вызова [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9991):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_inout(input_t)
@@ -590,9 +590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1a4a5b878c8802db).
 
-- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497)
+- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996)
 
-  **Форма вызова [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497):**
+  **Форма вызова [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_out(input_t)
@@ -604,9 +604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_93a25bf54226322b).
 
-- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502)
+- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L10001)
 
-  **Форма вызова [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502):**
+  **Форма вызова [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L10001):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_in(input_t)
@@ -618,9 +618,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_0819e51dedbef0f5).
 
-- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507)
+- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006)
 
-  **Форма вызова [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507):**
+  **Форма вызова [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_inout(input_t)
@@ -632,9 +632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f6c891f0f0bdbc4e).
 
-- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512)
+- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L10011)
 
-  **Форма вызова [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512):**
+  **Форма вызова [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L10011):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_out(input_t)
@@ -646,9 +646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_5f71402d3b203029).
 
-- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517)
+- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016)
 
-  **Форма вызова [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517):**
+  **Форма вызова [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_in(input_t)
@@ -660,9 +660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cf932f397cf10ec5).
 
-- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522)
+- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L10021)
 
-  **Форма вызова [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522):**
+  **Форма вызова [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L10021):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_inout(input_t)
@@ -674,9 +674,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bd0db4061538426e).
 
-- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527)
+- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026)
 
-  **Форма вызова [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527):**
+  **Форма вызова [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_out(input_t)
@@ -688,9 +688,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f037b60651976f33).
 
-- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532)
+- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L10031)
 
-  **Форма вызова [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532):**
+  **Форма вызова [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L10031):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_in(input_t)
@@ -702,9 +702,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bdc0cd6fbc1fe19e).
 
-- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537)
+- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036)
 
-  **Форма вызова [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537):**
+  **Форма вызова [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_inout(input_t)
@@ -716,9 +716,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_87b2da0faa39f9bb).
 
-- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542)
+- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L10041)
 
-  **Форма вызова [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542):**
+  **Форма вызова [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L10041):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_out(input_t)
@@ -730,9 +730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6f88584acbf00fe8).
 
-- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547)
+- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046)
 
-  **Форма вызова [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547):**
+  **Форма вызова [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_in(input_t)
@@ -744,9 +744,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d7a8ee8a67255ec5).
 
-- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552)
+- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L10051)
 
-  **Форма вызова [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552):**
+  **Форма вызова [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L10051):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_inout(input_t)
@@ -758,9 +758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_93dd516f62b23c29).
 
-- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557)
+- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056)
 
-  **Форма вызова [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557):**
+  **Форма вызова [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_out(input_t)
@@ -772,9 +772,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_57e8c03f2c445542).
 
-- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562)
+- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L10061)
 
-  **Форма вызова [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562):**
+  **Форма вызова [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L10061):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_in(input_t)
@@ -786,9 +786,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_508323389f518d34).
 
-- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567)
+- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066)
 
-  **Форма вызова [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567):**
+  **Форма вызова [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_inout(input_t)
@@ -800,9 +800,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6f438f8228377a74).
 
-- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572)
+- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L10071)
 
-  **Форма вызова [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572):**
+  **Форма вызова [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L10071):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_out(input_t)
@@ -814,9 +814,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_1f46f6ec7607d258).
 
-- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577)
+- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076)
 
-  **Форма вызова [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577):**
+  **Форма вызова [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076):**
 
   ```lm2
   math\linear\cglm\glmc_ease_linear(input_t)
@@ -828,7 +828,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_818f8db0d319d7c5).
 
-- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16582)
+- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L10081)
 
   **Пример LMX:**
 
@@ -838,7 +838,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16582):**
+  **Форма вызова [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L10081):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_in(input_t)
@@ -850,9 +850,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_849d06d403a165fa).
 
-- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587)
+- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086)
 
-  **Форма вызова [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587):**
+  **Форма вызова [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_inout(input_t)
@@ -864,9 +864,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_dfbf8b6a6aea0863).
 
-- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592)
+- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L10091)
 
-  **Форма вызова [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592):**
+  **Форма вызова [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L10091):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_out(input_t)
@@ -878,9 +878,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_6e8d9bfc22649a08).
 
-- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597)
+- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096)
 
-  **Форма вызова [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597):**
+  **Форма вызова [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_in(input_t)
@@ -892,9 +892,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c339ed8a1a866186).
 
-- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602)
+- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L10101)
 
-  **Форма вызова [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602):**
+  **Форма вызова [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L10101):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_inout(input_t)
@@ -906,9 +906,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_bde3b6a92c5d65ef).
 
-- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607)
+- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106)
 
-  **Форма вызова [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607):**
+  **Форма вызова [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_out(input_t)
@@ -920,9 +920,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_c1622f648633701c).
 
-- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612)
+- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L10111)
 
-  **Форма вызова [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612):**
+  **Форма вызова [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L10111):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_in(input_t)
@@ -934,9 +934,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_f248b1495f6ba113).
 
-- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617)
+- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116)
 
-  **Форма вызова [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617):**
+  **Форма вызова [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_inout(input_t)
@@ -948,9 +948,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_d2c9a7d1df50ea02).
 
-- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622)
+- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L10121)
 
-  **Форма вызова [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622):**
+  **Форма вызова [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L10121):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_out(input_t)
@@ -962,9 +962,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_07bb368566699afc).
 
-- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627)
+- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126)
 
-  **Форма вызова [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627):**
+  **Форма вызова [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_in(input_t)
@@ -976,9 +976,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_377144a400ee514f).
 
-- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632)
+- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L10131)
 
-  **Форма вызова [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632):**
+  **Форма вызова [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L10131):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_inout(input_t)
@@ -990,9 +990,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_9cc4a623fe9f428a).
 
-- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637)
+- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
-  **Форма вызова [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637):**
+  **Форма вызова [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_out(input_t)
@@ -1032,7 +1032,7 @@ C99Help_extras_cglm\Examples\usage\run()
 
 Проверка ожидает нативный результат: `0.25`.
 
-[Пример LMX](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L57)
+[Пример LMX](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L58)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1053,11 +1053,11 @@ C99Help_extras_cglm\Examples\usage\run()
 | `edge0`, `edge1`, `x` | Границы перехода и значение для `smoothstep`. |
 | `s`, `m`, `c` | Параметр кубического полинома, матрица его базиса 4 × 4 и вектор из четырёх коэффициентов. |
 
-- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L16033)
+- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9521)
 
   линейная интерполяция между двумя числами
 
-  **Форма вызова [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L16033):**
+  **Форма вызова [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L9521):**
 
   ```lm2
   math\linear\cglm\lerp(input_from input_to input_t)
@@ -1069,11 +1069,11 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_744619505f372cd6).
 
-- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L16041)
+- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9529)
 
   фиксированная линейная интерполяция между двумя числами
 
-  **Форма вызова [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L16041):**
+  **Форма вызова [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L9529):**
 
   ```lm2
   math\linear\cglm\lerpc(input_from input_to input_t)
@@ -1085,13 +1085,13 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e4b83525dc3083b0).
 
-- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L26805)
+- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L14846)
 
   вспомогательная function для вычисления умножения S*M*C для кривых
 
   **Результат:** Б(ы)
 
-  **Форма вызова [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L26805):**
+  **Форма вызова [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L14846):**
 
   ```lm2
   math\linear\cglm\smc(input_s input_m input_c)
@@ -1103,11 +1103,11 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_cad37128030a853b).
 
-- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L16643)
+- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L10142)
 
   гладкая интерполяция Эрмита
 
-  **Форма вызова [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L16643):**
+  **Форма вызова [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L10142):**
 
   ```lm2
   math\linear\cglm\smooth(input_t)
@@ -1119,11 +1119,11 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_3e51ea6d73151c72).
 
-- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L16049)
+- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9537)
 
   плавная интерполяция между двумя числами
 
-  **Форма вызова [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L16049):**
+  **Форма вызова [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9537):**
 
   ```lm2
   math\linear\cglm\smoothinterp(input_from input_to input_t)
@@ -1135,11 +1135,11 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_fddfe96e24e427dc).
 
-- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L16057)
+- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9545)
 
   фиксированная интерполяция плавного шага между двумя числами
 
-  **Форма вызова [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L16057):**
+  **Форма вызова [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9545):**
 
   ```lm2
   math\linear\cglm\smoothinterpc(input_from input_to input_t)
@@ -1151,11 +1151,11 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_e8a3ef94627bef78).
 
-- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15927)
+- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9415)
 
   пороговая function с плавным переходом (согласно спецификации OpenCL)
 
-  **Форма вызова [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15927):**
+  **Форма вызова [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9415):**
 
   ```lm2
   math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
@@ -1167,9 +1167,9 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_316578ab151b1047).
 
-- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796)
+- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 
-  **Форма вызова [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796):**
+  **Форма вызова [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837):**
 
   ```lm2
   math\linear\cglm\glmc_smc(input_s input_m input_c)
@@ -1181,13 +1181,13 @@ C99Help_extras_cglm\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_35b0e2bfa006d019).
 
-- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L26821)
+- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L14862)
 
   вспомогательная function для вычисления умножения S*M*C для кривых
 
   **Результат:** Б(ы)
 
-  **Форма вызова [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L26821):**
+  **Форма вызова [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L14862):**
 
   ```lm2
   math\linear\cglm\glms_smc(input_s input_m input_c)

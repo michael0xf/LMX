@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCbc_Decode`](../archive.lm2#L5085):**
+**Форма вызова [`AesCbc_Decode`](../archive.lm2#L6337):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
@@ -43,17 +45,19 @@ archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCbc_Decode_HW`](../archive.lm2#L5092):**
+**Форма вызова [`AesCbc_Decode_HW`](../archive.lm2#L6344):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
@@ -73,17 +77,19 @@ archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Decode_HW_256 ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCbc_Decode_HW_256`](../archive.lm2#L5099):**
+**Форма вызова [`AesCbc_Decode_HW_256`](../archive.lm2#L6351):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
@@ -103,17 +109,19 @@ archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Encode ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCbc_Encode`](../archive.lm2#L5106):**
+**Форма вызова [`AesCbc_Encode`](../archive.lm2#L6358):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
@@ -133,17 +141,19 @@ archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCbc_Encode_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCbc_Encode_HW`](../archive.lm2#L5113):**
+**Форма вызова [`AesCbc_Encode_HW`](../archive.lm2#L6365):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
@@ -163,8 +173,8 @@ archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | Pointer с выравниванием 16-byte на sequence iv+keyMode+roundKeys: UInt32[AES_NUM_IVMRK_WORDS] |
-| `iv` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `ivAes` | `@UInt32` | Pointer с выравниванием 16-byte на sequence iv+keyMode+roundKeys: UInt32[AES_NUM_IVMRK_WORDS] |
+| `iv` | `@const_Byte` | — |
 
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
@@ -172,9 +182,9 @@ void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 
 ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`AesCbc_Init`](../archive.lm2#L5050):**
+**Форма вызова [`AesCbc_Init`](../archive.lm2#L6398):**
 
 ```lm2
 archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
@@ -192,17 +202,19 @@ archive\lzma_sdk\AesCbc_Init(input_ivAes input_iv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCtr_Code`](../archive.lm2#L5120):**
+**Форма вызова [`AesCtr_Code`](../archive.lm2#L6372):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
@@ -222,17 +234,19 @@ archive\lzma_sdk\AesCtr_Code(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code_HW ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCtr_Code_HW`](../archive.lm2#L5127):**
+**Форма вызова [`AesCtr_Code_HW`](../archive.lm2#L6379):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
@@ -252,17 +266,19 @@ archive\lzma_sdk\AesCtr_Code_HW(input_ivAes input_data input_numBlocks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ivAes` | `@c.UInt32` | — |
-| `data` | `@c.Byte` | — |
+| `ivAes` | `@UInt32` | — |
+| `data` | `@Byte` | — |
 | `numBlocks` | `size_t` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL AesCtr_Code_HW_256 ( UInt32 * ivAes , Byte * data , size_t numBlocks )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`AesCtr_Code_HW_256`](../archive.lm2#L5134):**
+**Форма вызова [`AesCtr_Code_HW_256`](../archive.lm2#L6386):**
 
 ```lm2
 archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
@@ -282,15 +298,17 @@ archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 
 Без аргументов.
 
+**Тип результата LMX:** `EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void AesGenTables ( void )
 ```
 
 Вызовите AesGenTables один раз перед другими function AES.
 
-**Native result:** `EXTERN_C_BEGIN void`.
+**Нативный результат:** `EXTERN_C_BEGIN void`.
 
-**Форма вызова [`AesGenTables`](../archive.lm2#L5264):**
+**Форма вызова [`AesGenTables`](../archive.lm2#L6744):**
 
 ```lm2
 archive\lzma_sdk\AesGenTables()
@@ -308,17 +326,19 @@ archive\lzma_sdk\AesGenTables()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aes` | `@c.UInt32` | — |
-| `key` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `keySize` | `unsigned` | — |
+| `aes` | `@UInt32` | — |
+| `key` | `@const_Byte` | — |
+| `keySize` | `uint` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL Aes_SetKey_Dec ( UInt32 * aes , const Byte * key , unsigned keySize )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`Aes_SetKey_Dec`](../archive.lm2#L5064):**
+**Форма вызова [`Aes_SetKey_Dec`](../archive.lm2#L6412):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
@@ -338,17 +358,19 @@ archive\lzma_sdk\Aes_SetKey_Dec(input_aes input_key input_keySize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `aes` | `@c.UInt32` | — |
-| `key` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `keySize` | `unsigned` | — |
+| `aes` | `@UInt32` | — |
+| `key` | `@const_Byte` | — |
+| `keySize` | `uint` | — |
+
+**Тип результата LMX:** `void_Z7_FASTCALL`.
 
 ```c
 void Z7_FASTCALL Aes_SetKey_Enc ( UInt32 * aes , const Byte * key , unsigned keySize )
 ```
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`Aes_SetKey_Enc`](../archive.lm2#L5071):**
+**Форма вызова [`Aes_SetKey_Enc`](../archive.lm2#L6419):**
 
 ```lm2
 archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
@@ -368,15 +390,15 @@ archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CAlignOffsetAlloc` | — |
+| `p` | `@CAlignOffsetAlloc` | — |
 
 ```c
 void AlignOffsetAlloc_CreateVTable ( CAlignOffsetAlloc * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L5373):**
+**Форма вызова [`AlignOffsetAlloc_CreateVTable`](../archive.lm2#L6853):**
 
 ```lm2
 archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
@@ -396,16 +418,18 @@ archive\lzma_sdk\AlignOffsetAlloc_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
 | `signaled` | `int` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes AutoResetEvent_Create ( CAutoResetEvent * p , int signaled )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`AutoResetEvent_Create`](../archive.lm2#L4015):**
+**Форма вызова [`AutoResetEvent_Create`](../archive.lm2#L5290):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
@@ -425,15 +449,17 @@ archive\lzma_sdk\AutoResetEvent_Create(input_p input_signaled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes AutoResetEvent_CreateNotSignaled ( CAutoResetEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L5383):**
+**Форма вызова [`AutoResetEvent_CreateNotSignaled`](../archive.lm2#L6863):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
@@ -453,15 +479,17 @@ archive\lzma_sdk\AutoResetEvent_CreateNotSignaled(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CAutoResetEvent` | — |
+| `p` | `@CAutoResetEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes AutoResetEvent_OptCreate_And_Reset ( CAutoResetEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L5388):**
+**Форма вызова [`AutoResetEvent_OptCreate_And_Reset`](../archive.lm2#L6868):**
 
 ```lm2
 archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
@@ -481,7 +509,9 @@ archive\lzma_sdk\AutoResetEvent_OptCreate_And_Reset(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Bcj2Dec_Decode ( CBcj2Dec * p )
@@ -490,7 +520,7 @@ SRes Bcj2Dec_Decode ( CBcj2Dec * p )
 **Результат:** SZ_OK
 SZ_ERROR_DATA : if данные в стартовых byte 5 stream BCJ2_STREAM_RC неверны.
 
-**Форма вызова [`Bcj2Dec_Decode`](../archive.lm2#L5399):**
+**Форма вызова [`Bcj2Dec_Decode`](../archive.lm2#L6879):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -508,7 +538,7 @@ archive\lzma_sdk\Bcj2Dec_Decode(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBcj2Dec` | — |
+| `p` | `@CBcj2Dec` | — |
 
 ```c
 void Bcj2Dec_Init ( CBcj2Dec * p )
@@ -518,9 +548,9 @@ void Bcj2Dec_Init ( CBcj2Dec * p )
 
 UInt32 bcj2_stats[256 + 2][2];
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Bcj2Dec_Init`](../archive.lm2#L5409):**
+**Форма вызова [`Bcj2Dec_Init`](../archive.lm2#L6889):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Init(input_p)
@@ -538,7 +568,7 @@ archive\lzma_sdk\Bcj2Dec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | — |
 
 ```c
 void Bcj2Enc_Encode ( CBcj2Enc * p )
@@ -546,9 +576,9 @@ void Bcj2Enc_Encode ( CBcj2Enc * p )
 
 при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Bcj2Enc_Encode`](../archive.lm2#L5421):**
+**Форма вызова [`Bcj2Enc_Encode`](../archive.lm2#L6901):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Encode(input_p)
@@ -566,15 +596,15 @@ archive\lzma_sdk\Bcj2Enc_Encode(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBcj2Enc` | — |
+| `p` | `@CBcj2Enc` | — |
 
 ```c
 void Bcj2Enc_Init ( CBcj2Enc * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Bcj2Enc_Init`](../archive.lm2#L5426):**
+**Форма вызова [`Bcj2Enc_Init`](../archive.lm2#L6906):**
 
 ```lm2
 archive\lzma_sdk\Bcj2Enc_Init(input_p)
@@ -596,13 +626,15 @@ archive\lzma_sdk\Bcj2Enc_Init(input_p)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * BigAlloc ( size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`BigAlloc`](../archive.lm2#L6052):**
+**Форма вызова [`BigAlloc`](../archive.lm2#L7603):**
 
 ```lm2
 archive\lzma_sdk\BigAlloc(input_size)
@@ -628,9 +660,9 @@ archive\lzma_sdk\BigAlloc(input_size)
 void BigFree ( void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`BigFree`](../archive.lm2#L5329):**
+**Форма вызова [`BigFree`](../archive.lm2#L6809):**
 
 ```lm2
 archive\lzma_sdk\BigFree(input_address)
@@ -650,16 +682,18 @@ archive\lzma_sdk\BigFree(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `distances` | `@c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `distances` | `@UInt32` | — |
+
+**Тип результата LMX:** `@UInt32`.
 
 ```c
 UInt32 * Bt3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 ```
 
-**Native result:** `UInt32 *`.
+**Нативный результат:** `UInt32 *`.
 
-**Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L4397):**
+**Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../archive.lm2#L5677):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -679,16 +713,16 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `num` | `UInt32` | — |
 
 ```c
 void Bt3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L4348):**
+**Форма вызова [`Bt3Zip_MatchFinder_Skip`](../archive.lm2#L5628):**
 
 ```lm2
 archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
@@ -708,17 +742,19 @@ archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
+| `p` | `@CBuf` | — |
 | `size` | `size_t` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int Buf_Create ( CBuf * p , size_t size , ISzAllocPtr alloc )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`Buf_Create`](../archive.lm2#L4040):**
+**Форма вызова [`Buf_Create`](../archive.lm2#L5315):**
 
 ```lm2
 archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
@@ -738,16 +774,16 @@ archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CBuf` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Buf_Free ( CBuf * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Buf_Free`](../archive.lm2#L4026):**
+**Форма вызова [`Buf_Free`](../archive.lm2#L5301):**
 
 ```lm2
 archive\lzma_sdk\Buf_Free(input_p input_alloc)
@@ -767,7 +803,7 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CBuf` | — |
+| `p` | `@CBuf` | — |
 
 ```c
 void Buf_Init ( CBuf * p )
@@ -775,9 +811,9 @@ void Buf_Init ( CBuf * p )
 
 7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Buf_Init`](../archive.lm2#L5436):**
+**Форма вызова [`Buf_Init`](../archive.lm2#L6916):**
 
 ```lm2
 archive\lzma_sdk\Buf_Init(input_p)
@@ -795,13 +831,15 @@ archive\lzma_sdk\Buf_Init(input_p)
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AES ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_AES`](../archive.lm2#L5166):**
+**Форма вызова [`CPU_IsSupported_AES`](../archive.lm2#L6646):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AES()
@@ -821,15 +859,17 @@ archive\lzma_sdk\CPU_IsSupported_AES()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX ( void )
 ```
 
 #define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_AVX`](../archive.lm2#L5174):**
+**Форма вызова [`CPU_IsSupported_AVX`](../archive.lm2#L6654):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX()
@@ -847,13 +887,15 @@ archive\lzma_sdk\CPU_IsSupported_AVX()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX2 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_AVX2`](../archive.lm2#L5179):**
+**Форма вызова [`CPU_IsSupported_AVX2`](../archive.lm2#L6659):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX2()
@@ -873,13 +915,15 @@ archive\lzma_sdk\CPU_IsSupported_AVX2()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_AVX512F_AVX512VL ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L5184):**
+**Форма вызова [`CPU_IsSupported_AVX512F_AVX512VL`](../archive.lm2#L6664):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
@@ -899,13 +943,15 @@ archive\lzma_sdk\CPU_IsSupported_AVX512F_AVX512VL()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CMOV ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_CMOV`](../archive.lm2#L5189):**
+**Форма вызова [`CPU_IsSupported_CMOV`](../archive.lm2#L6669):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CMOV()
@@ -925,13 +971,15 @@ archive\lzma_sdk\CPU_IsSupported_CMOV()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CRC32 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_CRC32`](../archive.lm2#L5194):**
+**Форма вызова [`CPU_IsSupported_CRC32`](../archive.lm2#L6674):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRC32()
@@ -951,13 +999,15 @@ archive\lzma_sdk\CPU_IsSupported_CRC32()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_CRYPTO ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_CRYPTO`](../archive.lm2#L5199):**
+**Форма вызова [`CPU_IsSupported_CRYPTO`](../archive.lm2#L6679):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_CRYPTO()
@@ -977,13 +1027,15 @@ archive\lzma_sdk\CPU_IsSupported_CRYPTO()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_NEON ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_NEON`](../archive.lm2#L5204):**
+**Форма вызова [`CPU_IsSupported_NEON`](../archive.lm2#L6684):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_NEON()
@@ -1003,13 +1055,15 @@ archive\lzma_sdk\CPU_IsSupported_NEON()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_PageGB ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_PageGB`](../archive.lm2#L5209):**
+**Форма вызова [`CPU_IsSupported_PageGB`](../archive.lm2#L6689):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_PageGB()
@@ -1029,13 +1083,15 @@ archive\lzma_sdk\CPU_IsSupported_PageGB()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SHA`](../archive.lm2#L5214):**
+**Форма вызова [`CPU_IsSupported_SHA`](../archive.lm2#L6694):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA()
@@ -1055,15 +1111,17 @@ archive\lzma_sdk\CPU_IsSupported_SHA()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA1 ( void )
 ```
 
 BoolInt CPU_IsSupported_SHA3(void) {возврат z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SHA1`](../archive.lm2#L5220):**
+**Форма вызова [`CPU_IsSupported_SHA1`](../archive.lm2#L6700):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA1()
@@ -1081,13 +1139,15 @@ archive\lzma_sdk\CPU_IsSupported_SHA1()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA2 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SHA2`](../archive.lm2#L5225):**
+**Форма вызова [`CPU_IsSupported_SHA2`](../archive.lm2#L6705):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA2()
@@ -1107,13 +1167,15 @@ archive\lzma_sdk\CPU_IsSupported_SHA2()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SHA512 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SHA512`](../archive.lm2#L5230):**
+**Форма вызова [`CPU_IsSupported_SHA512`](../archive.lm2#L6710):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SHA512()
@@ -1133,13 +1195,15 @@ archive\lzma_sdk\CPU_IsSupported_SHA512()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SSE`](../archive.lm2#L5235):**
+**Форма вызова [`CPU_IsSupported_SSE`](../archive.lm2#L6715):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE()
@@ -1159,13 +1223,15 @@ archive\lzma_sdk\CPU_IsSupported_SSE()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE2 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SSE2`](../archive.lm2#L5240):**
+**Форма вызова [`CPU_IsSupported_SSE2`](../archive.lm2#L6720):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE2()
@@ -1185,13 +1251,15 @@ archive\lzma_sdk\CPU_IsSupported_SSE2()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSE41 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SSE41`](../archive.lm2#L5245):**
+**Форма вызова [`CPU_IsSupported_SSE41`](../archive.lm2#L6725):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSE41()
@@ -1211,13 +1279,15 @@ archive\lzma_sdk\CPU_IsSupported_SSE41()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_SSSE3 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_SSSE3`](../archive.lm2#L5250):**
+**Форма вызова [`CPU_IsSupported_SSSE3`](../archive.lm2#L6730):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_SSSE3()
@@ -1237,13 +1307,15 @@ archive\lzma_sdk\CPU_IsSupported_SSSE3()
 
 Без аргументов.
 
+**Тип результата LMX:** `BoolInt`.
+
 ```c
 BoolInt CPU_IsSupported_VAES_AVX2 ( void )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L5255):**
+**Форма вызова [`CPU_IsSupported_VAES_AVX2`](../archive.lm2#L6735):**
 
 ```lm2
 archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
@@ -1263,15 +1335,17 @@ archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
 
 Без аргументов.
 
+**Тип результата LMX:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
+
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 ```
 
 внешний UInt64 g_Crc64Table[];
 
-**Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
+**Нативный результат:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Форма вызова [`Crc64GenerateTable`](../archive.lm2#L5279):**
+**Форма вызова [`Crc64GenerateTable`](../archive.lm2#L6759):**
 
 ```lm2
 archive\lzma_sdk\Crc64GenerateTable()
@@ -1289,9 +1363,11 @@ archive\lzma_sdk\Crc64GenerateTable()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.UInt64` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `crc` | `UInt64` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `UInt64_Z7_FASTCALL`.
 
 ```c
 UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
@@ -1299,9 +1375,9 @@ UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 
 #define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
-**Native result:** `UInt64 Z7_FASTCALL`.
+**Нативный результат:** `UInt64 Z7_FASTCALL`.
 
-**Форма вызова [`Crc64Update`](../archive.lm2#L3472):**
+**Форма вызова [`Crc64Update`](../archive.lm2#L4941):**
 
 ```lm2
 archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
@@ -1319,16 +1395,18 @@ archive\lzma_sdk\Crc64Update(input_crc input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `UInt32_Z7_FASTCALL`.
 
 ```c
 UInt32 Z7_FASTCALL CrcCalc ( const void * data , size_t size )
 ```
 
-**Native result:** `UInt32 Z7_FASTCALL`.
+**Нативный результат:** `UInt32 Z7_FASTCALL`.
 
-**Форма вызова [`CrcCalc`](../archive.lm2#L3634):**
+**Форма вызова [`CrcCalc`](../archive.lm2#L4980):**
 
 ```lm2
 archive\lzma_sdk\CrcCalc(input_data input_size)
@@ -1348,15 +1426,17 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 
 Без аргументов.
 
+**Тип результата LMX:** `void_Z7_FASTCALL`.
+
 ```c
 void Z7_FASTCALL CrcGenerateTable ( void )
 ```
 
 Вызовите CrcGenerateTable один раз перед другими function CRC.
 
-**Native result:** `void Z7_FASTCALL`.
+**Нативный результат:** `void Z7_FASTCALL`.
 
-**Форма вызова [`CrcGenerateTable`](../archive.lm2#L5296):**
+**Форма вызова [`CrcGenerateTable`](../archive.lm2#L6800):**
 
 ```lm2
 archive\lzma_sdk\CrcGenerateTable()
@@ -1374,17 +1454,19 @@ archive\lzma_sdk\CrcGenerateTable()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.UInt32` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `crc` | `UInt32` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `UInt32_Z7_FASTCALL`.
 
 ```c
 UInt32 Z7_FASTCALL CrcUpdate ( UInt32 crc , const void * data , size_t size )
 ```
 
-**Native result:** `UInt32 Z7_FASTCALL`.
+**Нативный результат:** `UInt32 Z7_FASTCALL`.
 
-**Форма вызова [`CrcUpdate`](../archive.lm2#L3431):**
+**Форма вызова [`CrcUpdate`](../archive.lm2#L4900):**
 
 ```lm2
 archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
@@ -1404,15 +1486,15 @@ archive\lzma_sdk\CrcUpdate(input_crc input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Delete ( CCriticalSection * cs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`CriticalSection_Delete`](../archive.lm2#L5445):**
+**Форма вызова [`CriticalSection_Delete`](../archive.lm2#L6925):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Delete(input_cs)
@@ -1432,15 +1514,15 @@ archive\lzma_sdk\CriticalSection_Delete(input_cs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Enter ( CCriticalSection * cs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`CriticalSection_Enter`](../archive.lm2#L5450):**
+**Форма вызова [`CriticalSection_Enter`](../archive.lm2#L6930):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Enter(input_cs)
@@ -1460,15 +1542,17 @@ archive\lzma_sdk\CriticalSection_Enter(input_cs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CCriticalSection` | — |
+| `p` | `@CCriticalSection` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes CriticalSection_Init ( CCriticalSection * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`CriticalSection_Init`](../archive.lm2#L5464):**
+**Форма вызова [`CriticalSection_Init`](../archive.lm2#L6944):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Init(input_p)
@@ -1488,15 +1572,15 @@ archive\lzma_sdk\CriticalSection_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cs` | `@c.CCriticalSection` | — |
+| `cs` | `@CCriticalSection` | — |
 
 ```c
 void CriticalSection_Leave ( CCriticalSection * cs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`CriticalSection_Leave`](../archive.lm2#L5455):**
+**Форма вызова [`CriticalSection_Leave`](../archive.lm2#L6935):**
 
 ```lm2
 archive\lzma_sdk\CriticalSection_Leave(input_cs)
@@ -1516,18 +1600,18 @@ archive\lzma_sdk\CriticalSection_Leave(input_cs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.Byte` | — |
-| `delta` | `unsigned` | — |
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
+| `state` | `@Byte` | — |
+| `delta` | `uint` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
 
 ```c
 void Delta_Decode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Delta_Decode`](../archive.lm2#L3995):**
+**Форма вызова [`Delta_Decode`](../archive.lm2#L5270):**
 
 ```lm2
 archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -1547,18 +1631,18 @@ archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.Byte` | — |
-| `delta` | `unsigned` | — |
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
+| `state` | `@Byte` | — |
+| `delta` | `uint` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
 
 ```c
 void Delta_Encode ( Byte * state , unsigned delta , Byte * data , SizeT size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Delta_Encode`](../archive.lm2#L4003):**
+**Форма вызова [`Delta_Encode`](../archive.lm2#L5278):**
 
 ```lm2
 archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -1578,7 +1662,9 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.Byte` | — |
+| `state` | `@Byte` | — |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void Delta_Init ( Byte * state )
@@ -1588,9 +1674,9 @@ Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов
 
 Delta.c -- Дельта-конвертер 2021-02-09 : Игорь Павлов : Public Domain
 
-**Native result:** `EXTERN_C_BEGIN void`.
+**Нативный результат:** `EXTERN_C_BEGIN void`.
 
-**Форма вызова [`Delta_Init`](../archive.lm2#L5364):**
+**Форма вызова [`Delta_Init`](../archive.lm2#L6844):**
 
 ```lm2
 archive\lzma_sdk\Delta_Init(input_state)
@@ -1608,7 +1694,7 @@ archive\lzma_sdk\Delta_Init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
+| `p` | `@CDynBuf` | — |
 
 ```c
 void DynBuf_Construct ( CDynBuf * p )
@@ -1616,9 +1702,9 @@ void DynBuf_Construct ( CDynBuf * p )
 
 7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DynBuf_Construct`](../archive.lm2#L5474):**
+**Форма вызова [`DynBuf_Construct`](../archive.lm2#L6954):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Construct(input_p)
@@ -1636,16 +1722,16 @@ archive\lzma_sdk\DynBuf_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CDynBuf` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void DynBuf_Free ( CDynBuf * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DynBuf_Free`](../archive.lm2#L4051):**
+**Форма вызова [`DynBuf_Free`](../archive.lm2#L5326):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
@@ -1665,15 +1751,15 @@ archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
+| `p` | `@CDynBuf` | — |
 
 ```c
 void DynBuf_SeekToBeg ( CDynBuf * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`DynBuf_SeekToBeg`](../archive.lm2#L5479):**
+**Форма вызова [`DynBuf_SeekToBeg`](../archive.lm2#L6959):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
@@ -1693,18 +1779,20 @@ archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CDynBuf` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CDynBuf` | — |
+| `buf` | `@const_Byte` | — |
 | `size` | `size_t` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int DynBuf_Write ( CDynBuf * p , const Byte * buf , size_t size , ISzAllocPtr alloc )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`DynBuf_Write`](../archive.lm2#L4067):**
+**Форма вызова [`DynBuf_Write`](../archive.lm2#L5342):**
 
 ```lm2
 archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
@@ -1724,15 +1812,17 @@ archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Event_Close ( CEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Event_Close`](../archive.lm2#L5489):**
+**Форма вызова [`Event_Close`](../archive.lm2#L6969):**
 
 ```lm2
 archive\lzma_sdk\Event_Close(input_p)
@@ -1752,15 +1842,17 @@ archive\lzma_sdk\Event_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Event_Reset ( CEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Event_Reset`](../archive.lm2#L5494):**
+**Форма вызова [`Event_Reset`](../archive.lm2#L6974):**
 
 ```lm2
 archive\lzma_sdk\Event_Reset(input_p)
@@ -1780,15 +1872,17 @@ archive\lzma_sdk\Event_Reset(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Event_Set ( CEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Event_Set`](../archive.lm2#L5499):**
+**Форма вызова [`Event_Set`](../archive.lm2#L6979):**
 
 ```lm2
 archive\lzma_sdk\Event_Set(input_p)
@@ -1808,15 +1902,17 @@ archive\lzma_sdk\Event_Set(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CEvent` | — |
+| `p` | `@CEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Event_Wait ( CEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Event_Wait`](../archive.lm2#L5504):**
+**Форма вызова [`Event_Wait`](../archive.lm2#L6984):**
 
 ```lm2
 archive\lzma_sdk\Event_Wait(input_p)
@@ -1836,15 +1932,15 @@ archive\lzma_sdk\Event_Wait(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CFileInStream` | — |
+| `p` | `@CFileInStream` | — |
 
 ```c
 void FileInStream_CreateVTable ( CFileInStream * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FileInStream_CreateVTable`](../archive.lm2#L5513):**
+**Форма вызова [`FileInStream_CreateVTable`](../archive.lm2#L6993):**
 
 ```lm2
 archive\lzma_sdk\FileInStream_CreateVTable(input_p)
@@ -1864,15 +1960,15 @@ archive\lzma_sdk\FileInStream_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CFileOutStream` | — |
+| `p` | `@CFileOutStream` | — |
 
 ```c
 void FileOutStream_CreateVTable ( CFileOutStream * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FileOutStream_CreateVTable`](../archive.lm2#L5522):**
+**Форма вызова [`FileOutStream_CreateVTable`](../archive.lm2#L7002):**
 
 ```lm2
 archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
@@ -1892,15 +1988,15 @@ archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CFileSeqInStream` | — |
+| `p` | `@CFileSeqInStream` | — |
 
 ```c
 void FileSeqInStream_CreateVTable ( CFileSeqInStream * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`FileSeqInStream_CreateVTable`](../archive.lm2#L5531):**
+**Форма вызова [`FileSeqInStream_CreateVTable`](../archive.lm2#L7011):**
 
 ```lm2
 archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
@@ -1920,15 +2016,17 @@ archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes File_Close ( CSzFile * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`File_Close`](../archive.lm2#L5906):**
+**Форма вызова [`File_Close`](../archive.lm2#L7386):**
 
 ```lm2
 archive\lzma_sdk\File_Close(input_p)
@@ -1948,7 +2046,7 @@ archive\lzma_sdk\File_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
 
 ```c
 void File_Construct ( CSzFile * p )
@@ -1956,9 +2054,9 @@ void File_Construct ( CSzFile * p )
 
 function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`File_Construct`](../archive.lm2#L5918):**
+**Форма вызова [`File_Construct`](../archive.lm2#L7398):**
 
 ```lm2
 archive\lzma_sdk\File_Construct(input_p)
@@ -1976,16 +2074,18 @@ archive\lzma_sdk\File_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `length` | `@c.UInt64` | — |
+| `p` | `@CSzFile` | — |
+| `length` | `@UInt64` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes File_GetLength ( CSzFile * p , UInt64 * length )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`File_GetLength`](../archive.lm2#L4708):**
+**Форма вызова [`File_GetLength`](../archive.lm2#L5955):**
 
 ```lm2
 archive\lzma_sdk\File_GetLength(input_p input_length)
@@ -2005,9 +2105,11 @@ archive\lzma_sdk\File_GetLength(input_p input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
+| `p` | `@CSzFile` | — |
 | `data` | `@` | — |
 | `size` | `@size_t` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes File_Read ( CSzFile * p , void * data , size_t * size )
@@ -2015,9 +2117,9 @@ WRes File_Read ( CSzFile * p , void * data , size_t * size )
 
 читает max(*size, оставшийся размер файла) byte
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`File_Read`](../archive.lm2#L4682):**
+**Форма вызова [`File_Read`](../archive.lm2#L5970):**
 
 ```lm2
 archive\lzma_sdk\File_Read(input_p input_data input_size)
@@ -2035,17 +2137,19 @@ archive\lzma_sdk\File_Read(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `pos` | `@c.Int64` | — |
-| `origin` | `c.ESzSeek` | — |
+| `p` | `@CSzFile` | — |
+| `pos` | `@Int64` | — |
+| `origin` | `ESzSeek` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes File_Seek ( CSzFile * p , Int64 * pos , ESzSeek origin )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`File_Seek`](../archive.lm2#L4696):**
+**Форма вызова [`File_Seek`](../archive.lm2#L5943):**
 
 ```lm2
 archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
@@ -2065,9 +2169,11 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `p` | `@CSzFile` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `@size_t` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes File_Write ( CSzFile * p , const void * data , size_t * size )
@@ -2075,9 +2181,9 @@ WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 
 записывает *размер в byte
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`File_Write`](../archive.lm2#L4667):**
+**Форма вызова [`File_Write`](../archive.lm2#L5929):**
 
 ```lm2
 archive\lzma_sdk\File_Write(input_p input_data input_size)
@@ -2095,24 +2201,26 @@ archive\lzma_sdk\File_Write(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lenLimit` | `c.UInt32` | — |
-| `curMatch` | `c.UInt32` | — |
-| `pos` | `c.UInt32` | — |
-| `buffer` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `son` | `@c.CLzRef` | — |
+| `lenLimit` | `UInt32` | — |
+| `curMatch` | `UInt32` | — |
+| `pos` | `UInt32` | — |
+| `buffer` | `@const_Byte` | — |
+| `son` | `@CLzRef` | — |
 | `_cyclicBufferPos` | `size_t` | — |
-| `_cyclicBufferSize` | `c.UInt32` | — |
-| `_cutValue` | `c.UInt32` | — |
-| `distances` | `@c.UInt32` | — |
-| `maxLen` | `c.UInt32` | — |
+| `_cyclicBufferSize` | `UInt32` | — |
+| `_cutValue` | `UInt32` | — |
+| `distances` | `@UInt32` | — |
+| `maxLen` | `UInt32` | — |
+
+**Тип результата LMX:** `@UInt32`.
 
 ```c
 UInt32 * GetMatchesSpec1 ( UInt32 lenLimit , UInt32 curMatch , UInt32 pos , const Byte * buffer , CLzRef * son , size_t _cyclicBufferPos , UInt32 _cyclicBufferSize , UInt32 _cutValue , UInt32 * distances , UInt32 maxLen )
 ```
 
-**Native result:** `UInt32 *`.
+**Нативный результат:** `UInt32 *`.
 
-**Форма вызова [`GetMatchesSpec1`](../archive.lm2#L3417):**
+**Форма вызова [`GetMatchesSpec1`](../archive.lm2#L4874):**
 
 ```lm2
 archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_buffer input_son input__cyclicBufferPos input__cyclicBufferSize input__cutValue input_distances input_maxLen)
@@ -2132,7 +2240,9 @@ archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `@c.HANDLE` | — |
+| `h` | `@HANDLE` | — |
+
+**Тип результата LMX:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER_Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER_EXTERN_C_BEGIN_WRes`.
 
 ```c
 Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes HandlePtr_Close ( HANDLE * h )
@@ -2140,9 +2250,9 @@ Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RE
 
 #pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
 
-**Native result:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
+**Нативный результат:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
-**Форма вызова [`HandlePtr_Close`](../archive.lm2#L6029):**
+**Форма вызова [`HandlePtr_Close`](../archive.lm2#L7509):**
 
 ```lm2
 archive\lzma_sdk\HandlePtr_Close(input_h)
@@ -2160,15 +2270,17 @@ archive\lzma_sdk\HandlePtr_Close(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.HANDLE` | — |
+| `h` | `HANDLE` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Handle_WaitObject ( HANDLE h )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Handle_WaitObject`](../archive.lm2#L2821):**
+**Форма вызова [`Handle_WaitObject`](../archive.lm2#L3971):**
 
 ```lm2
 archive\lzma_sdk\Handle_WaitObject(input_h)
@@ -2188,16 +2300,18 @@ archive\lzma_sdk\Handle_WaitObject(input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `distances` | `@c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `distances` | `@UInt32` | — |
+
+**Тип результата LMX:** `@UInt32`.
 
 ```c
 UInt32 * Hc3Zip_MatchFinder_GetMatches ( CMatchFinder * p , UInt32 * distances )
 ```
 
-**Native result:** `UInt32 *`.
+**Нативный результат:** `UInt32 *`.
 
-**Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L4403):**
+**Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../archive.lm2#L5683):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
@@ -2217,16 +2331,16 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CMatchFinder` | — |
+| `num` | `UInt32` | — |
 
 ```c
 void Hc3Zip_MatchFinder_Skip ( CMatchFinder * p , UInt32 num )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L4354):**
+**Форма вызова [`Hc3Zip_MatchFinder_Skip`](../archive.lm2#L5634):**
 
 ```lm2
 archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
@@ -2246,8 +2360,10 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.UInt32` | — |
+| `p` | `@UInt32` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
@@ -2255,9 +2371,9 @@ EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 
 Sort.h — function сортировки: Игорь Павлов: Public Domain
 
-**Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
+**Нативный результат:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Форма вызова [`HeapSort`](../archive.lm2#L5157):**
+**Форма вызова [`HeapSort`](../archive.lm2#L6442):**
 
 ```lm2
 archive\lzma_sdk\HeapSort(input_p input_size)
@@ -2275,16 +2391,18 @@ archive\lzma_sdk\HeapSort(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes InFile_Open ( CSzFile * p , const char * name )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`InFile_Open`](../archive.lm2#L4646):**
+**Форма вызова [`InFile_Open`](../archive.lm2#L5908):**
 
 ```lm2
 archive\lzma_sdk\InFile_Open(input_p input_name)
@@ -2304,16 +2422,18 @@ archive\lzma_sdk\InFile_Open(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_WCHAR_b5e96a9785` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `@const_WCHAR` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes InFile_OpenW ( CSzFile * p , const WCHAR * name )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`InFile_OpenW`](../archive.lm2#L4628):**
+**Форма вызова [`InFile_OpenW`](../archive.lm2#L5982):**
 
 ```lm2
 archive\lzma_sdk\InFile_OpenW(input_p input_name)
@@ -2333,15 +2453,17 @@ archive\lzma_sdk\InFile_OpenW(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addend` | `c.lmx_archives_lzma_sdk_LONG_volatile_d47cecbdd2` | — |
+| `addend` | `@LONG_volatile` | — |
+
+**Тип результата LMX:** `LONG`.
 
 ```c
 LONG InterlockedDecrement ( LONG volatile * addend )
 ```
 
-**Native result:** `LONG`.
+**Нативный результат:** `LONG`.
 
-**Форма вызова [`InterlockedDecrement`](../archive.lm2#L2899):**
+**Форма вызова [`InterlockedDecrement`](../archive.lm2#L7519):**
 
 ```lm2
 archive\lzma_sdk\InterlockedDecrement(input_addend)
@@ -2361,15 +2483,17 @@ archive\lzma_sdk\InterlockedDecrement(input_addend)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addend` | `c.lmx_archives_lzma_sdk_LONG_volatile_d47cecbdd2` | — |
+| `addend` | `@LONG_volatile` | — |
+
+**Тип результата LMX:** `LONG`.
 
 ```c
 LONG InterlockedIncrement ( LONG volatile * addend )
 ```
 
-**Native result:** `LONG`.
+**Нативный результат:** `LONG`.
 
-**Форма вызова [`InterlockedIncrement`](../archive.lm2#L2904):**
+**Форма вызова [`InterlockedIncrement`](../archive.lm2#L7524):**
 
 ```lm2
 archive\lzma_sdk\InterlockedIncrement(input_addend)
@@ -2393,9 +2517,9 @@ archive\lzma_sdk\InterlockedIncrement(input_addend)
 void LoadSecurityDlls ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LoadSecurityDlls`](../archive.lm2#L5303):**
+**Форма вызова [`LoadSecurityDlls`](../archive.lm2#L6774):**
 
 ```lm2
 archive\lzma_sdk\LoadSecurityDlls()
@@ -2415,17 +2539,19 @@ archive\lzma_sdk\LoadSecurityDlls()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `@size_t` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LookInStream_LookRead ( ILookInStreamPtr stream , void * buf , size_t * size )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LookInStream_LookRead`](../archive.lm2#L3272):**
+**Форма вызова [`LookInStream_LookRead`](../archive.lm2#L4729):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
@@ -2445,17 +2571,19 @@ archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LookInStream_Read ( ILookInStreamPtr stream , void * buf , size_t size )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LookInStream_Read`](../archive.lm2#L3286):**
+**Форма вызова [`LookInStream_Read`](../archive.lm2#L4743):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
@@ -2475,10 +2603,12 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
+| `stream` | `ILookInStreamPtr` | — |
 | `buf` | `@` | — |
 | `size` | `size_t` | — |
-| `errorType` | `c.SRes` | — |
+| `errorType` | `SRes` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , SRes errorType )
@@ -2486,9 +2616,9 @@ SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , S
 
 читает через ILookInStream::Read
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LookInStream_Read2`](../archive.lm2#L3303):**
+**Форма вызова [`LookInStream_Read2`](../archive.lm2#L4760):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
@@ -2506,16 +2636,18 @@ archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_erro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ILookInStreamPtr` | — |
-| `offset` | `c.UInt64` | — |
+| `stream` | `ILookInStreamPtr` | — |
+| `offset` | `UInt64` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LookInStream_SeekTo ( ILookInStreamPtr stream , UInt64 offset )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LookInStream_SeekTo`](../archive.lm2#L3258):**
+**Форма вызова [`LookInStream_SeekTo`](../archive.lm2#L4715):**
 
 ```lm2
 archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
@@ -2535,16 +2667,16 @@ archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLookToRead2` | — |
+| `p` | `@CLookToRead2` | — |
 | `lookahead` | `int` | — |
 
 ```c
 void LookToRead2_CreateVTable ( CLookToRead2 * p , int lookahead )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LookToRead2_CreateVTable`](../archive.lm2#L4078):**
+**Форма вызова [`LookToRead2_CreateVTable`](../archive.lm2#L5353):**
 
 ```lm2
 archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
@@ -2568,9 +2700,9 @@ archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
 void LzFindPrepare ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzFindPrepare`](../archive.lm2#L5308):**
+**Форма вызова [`LzFindPrepare`](../archive.lm2#L6779):**
 
 ```lm2
 archive\lzma_sdk\LzFindPrepare()
@@ -2590,7 +2722,7 @@ archive\lzma_sdk\LzFindPrepare()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2DecMtProps` | — |
+| `p` | `@CLzma2DecMtProps` | — |
 
 ```c
 void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
@@ -2598,9 +2730,9 @@ void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 
 инициализация в однопоточном режиме
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2DecMtProps_Init`](../archive.lm2#L5550):**
+**Форма вызова [`Lzma2DecMtProps_Init`](../archive.lm2#L7030):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
@@ -2618,8 +2750,10 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocMid` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocMid` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `CLzma2DecMtHandle`.
 
 ```c
 CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
@@ -2627,9 +2761,9 @@ CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 
 Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
-**Native result:** `CLzma2DecMtHandle`.
+**Нативный результат:** `CLzma2DecMtHandle`.
 
-**Форма вызова [`Lzma2DecMt_Create`](../archive.lm2#L2868):**
+**Форма вызова [`Lzma2DecMt_Create`](../archive.lm2#L4088):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
@@ -2647,24 +2781,26 @@ archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2DecMtHandle` | — |
-| `prop` | `c.Byte` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2DecMtProps_3a03484e7b` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | NULL означает, что значение не задано |
+| `p` | `CLzma2DecMtHandle` | — |
+| `prop` | `Byte` | — |
+| `props` | `@const_CLzma2DecMtProps` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `outDataSize` | `@const_UInt64` | NULL означает, что значение не задано |
 | `finishMode` | `int` | 0 — частичная распаковка разрешена; 1 — lzma2 stream должен быть завершён |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `inProcessed` | `@c.UInt64` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `inProcessed` | `@UInt64` | — |
 | `isMT` | `@int` | Выход: (*isMT == 0), если использовалось декодирование в один thread |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Decode ( CLzma2DecMtHandle p , Byte prop , const CLzma2DecMtProps * props , ISeqOutStreamPtr outStream , const UInt64 * outDataSize , int finishMode , ISeqInStreamPtr inStream , UInt64 * inProcessed , int * isMT , ICompressProgressPtr progress )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2DecMt_Decode`](../archive.lm2#L3021):**
+**Форма вызова [`Lzma2DecMt_Decode`](../archive.lm2#L4457):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
@@ -2682,15 +2818,15 @@ archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStrea
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2DecMtHandle` | — |
+| `p` | `CLzma2DecMtHandle` | — |
 
 ```c
 void Lzma2DecMt_Destroy ( CLzma2DecMtHandle p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2DecMt_Destroy`](../archive.lm2#L2755):**
+**Форма вызова [`Lzma2DecMt_Destroy`](../archive.lm2#L3395):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
@@ -2710,20 +2846,22 @@ archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `c.CLzma2DecMtHandle` | — |
-| `prop` | `c.Byte` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2DecMtProps_3a03484e7b` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | — |
+| `pp` | `CLzma2DecMtHandle` | — |
+| `prop` | `Byte` | — |
+| `props` | `@const_CLzma2DecMtProps` | — |
+| `outDataSize` | `@const_UInt64` | — |
 | `finishMode` | `int` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Init ( CLzma2DecMtHandle pp , Byte prop , const CLzma2DecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqInStreamPtr inStream )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2DecMt_Init`](../archive.lm2#L2993):**
+**Форма вызова [`Lzma2DecMt_Init`](../archive.lm2#L4477):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
@@ -2743,18 +2881,20 @@ archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pp` | `c.CLzma2DecMtHandle` | — |
-| `data` | `@c.Byte` | — |
+| `pp` | `CLzma2DecMtHandle` | — |
+| `data` | `@Byte` | — |
 | `outSize` | `@size_t` | — |
-| `inStreamProcessed` | `@c.UInt64` | — |
+| `inStreamProcessed` | `@UInt64` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2DecMt_Read ( CLzma2DecMtHandle pp , Byte * data , size_t * outSize , UInt64 * inStreamProcessed )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2DecMt_Read`](../archive.lm2#L3037):**
+**Форма вызова [`Lzma2DecMt_Read`](../archive.lm2#L4493):**
 
 ```lm2
 archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
@@ -2774,17 +2914,19 @@ archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStrea
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `prop` | `c.Byte` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzma2Dec` | — |
+| `prop` | `Byte` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Dec_Allocate ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2Dec_Allocate`](../archive.lm2#L4092):**
+**Форма вызова [`Lzma2Dec_Allocate`](../archive.lm2#L5367):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -2804,17 +2946,19 @@ archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `prop` | `c.Byte` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzma2Dec` | — |
+| `prop` | `Byte` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Dec_AllocateProbs ( CLzma2Dec * p , Byte prop , ISzAllocPtr alloc )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2Dec_AllocateProbs`](../archive.lm2#L4099):**
+**Форма вызова [`Lzma2Dec_AllocateProbs`](../archive.lm2#L5374):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -2834,21 +2978,23 @@ archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | — |
-| `status` | `@c.ELzmaStatus` | — |
+| `p` | `@CLzma2Dec` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | — |
+| `status` | `@ELzmaStatus` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Dec_DecodeToBuf ( CLzma2Dec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L4163):**
+**Форма вызова [`Lzma2Dec_DecodeToBuf`](../archive.lm2#L5440):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -2868,12 +3014,14 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `dicLimit` | `c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
-| `status` | `@c.ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT. |
+| `p` | `@CLzma2Dec` | — |
+| `dicLimit` | `SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
+| `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT. |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Dec_DecodeToDic ( CLzma2Dec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -2888,7 +3036,7 @@ LZMA_STATUS_NOT_FINISHED
 LZMA_STATUS_NEEDS_MORE_INPUT
 SZ_ERROR_DATA - Ошибка данных
 
-**Форма вызова [`Lzma2Dec_DecodeToDic`](../archive.lm2#L4123):**
+**Форма вызова [`Lzma2Dec_DecodeToDic`](../archive.lm2#L5399):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -2906,15 +3054,15 @@ archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_src
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
+| `p` | `@CLzma2Dec` | — |
 
 ```c
 void Lzma2Dec_Init ( CLzma2Dec * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2Dec_Init`](../archive.lm2#L5540):**
+**Форма вызова [`Lzma2Dec_Init`](../archive.lm2#L7020):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Init(input_p)
@@ -2934,19 +3082,21 @@ archive\lzma_sdk\Lzma2Dec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2Dec` | — |
-| `outSize` | `c.SizeT` | Размер выхода |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
+| `p` | `@CLzma2Dec` | — |
+| `outSize` | `SizeT` | Размер выхода |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
 | `checkFinishBlock` | `int` | Установить (checkFinishBlock = 1), если при достижении decoder.dicPos позиции blockMax необходимо прочитать все входные данные. |
+
+**Тип результата LMX:** `ELzma2ParseStatus`.
 
 ```c
 ELzma2ParseStatus Lzma2Dec_Parse ( CLzma2Dec * p , SizeT outSize , const Byte * src , SizeT * srcLen , int checkFinishBlock )
 ```
 
-**Native result:** `ELzma2ParseStatus`.
+**Нативный результат:** `ELzma2ParseStatus`.
 
-**Форма вызова [`Lzma2Dec_Parse`](../archive.lm2#L4141):**
+**Форма вызова [`Lzma2Dec_Parse`](../archive.lm2#L5418):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -2964,14 +3114,16 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `prop` | `c.Byte` | — |
-| `finishMode` | `c.ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
-| `status` | `@c.ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED. |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `prop` | `Byte` | — |
+| `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода (*destLen). LZMA_FINISH_ANY — использовать наименьшее число входных байтов. LZMA_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
+| `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED. |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , Byte prop , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
@@ -2985,7 +3137,7 @@ LZMA_STATUS_FINISHED_WITH_MARK
 LZMA_STATUS_NOT_FINISHED
 SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — Ошибка memory allocation SZ_ERROR_UNSUPPORTED — Неподдерживаемые свойства SZ_ERROR_INPUT_EOF — Требуется больше byte во input buffer (src).
 
-**Форма вызова [`Lzma2Decode`](../archive.lm2#L3897):**
+**Форма вызова [`Lzma2Decode`](../archive.lm2#L5200):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -3003,15 +3155,15 @@ archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | — |
 
 ```c
 void Lzma2EncProps_Init ( CLzma2EncProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2EncProps_Init`](../archive.lm2#L5559):**
+**Форма вызова [`Lzma2EncProps_Init`](../archive.lm2#L7039):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Init(input_p)
@@ -3031,15 +3183,15 @@ archive\lzma_sdk\Lzma2EncProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzma2EncProps` | — |
+| `p` | `@CLzma2EncProps` | — |
 
 ```c
 void Lzma2EncProps_Normalize ( CLzma2EncProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2EncProps_Normalize`](../archive.lm2#L5564):**
+**Форма вызова [`Lzma2EncProps_Normalize`](../archive.lm2#L7044):**
 
 ```lm2
 archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
@@ -3059,8 +3211,10 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `CLzma2EncHandle`.
 
 ```c
 CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -3068,9 +3222,9 @@ CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
-**Native result:** `CLzma2EncHandle`.
+**Нативный результат:** `CLzma2EncHandle`.
 
-**Форма вызова [`Lzma2Enc_Create`](../archive.lm2#L2844):**
+**Форма вызова [`Lzma2Enc_Create`](../archive.lm2#L4064):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
@@ -3088,15 +3242,15 @@ archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | — |
 
 ```c
 void Lzma2Enc_Destroy ( CLzma2EncHandle p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2Enc_Destroy`](../archive.lm2#L2773):**
+**Форма вызова [`Lzma2Enc_Destroy`](../archive.lm2#L3433):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
@@ -3116,22 +3270,24 @@ archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `outBuf` | `@c.Byte` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `outBuf` | `@Byte` | — |
 | `outBufSize` | `@size_t` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `inData` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `inData` | `@const_Byte` | — |
 | `inDataSize` | `size_t` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Enc_Encode2 ( CLzma2EncHandle p , ISeqOutStreamPtr outStream , Byte * outBuf , size_t * outBufSize , ISeqInStreamPtr inStream , const Byte * inData , size_t inDataSize , ICompressProgressPtr progress )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2Enc_Encode2`](../archive.lm2#L3061):**
+**Форма вызова [`Lzma2Enc_Encode2`](../archive.lm2#L4517):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
@@ -3151,16 +3307,16 @@ archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_out
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void Lzma2Enc_SetDataSize ( CLzma2EncHandle p , UInt64 expectedDataSiize )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Lzma2Enc_SetDataSize`](../archive.lm2#L3072):**
+**Форма вызова [`Lzma2Enc_SetDataSize`](../archive.lm2#L4528):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
@@ -3180,16 +3336,18 @@ archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzma2EncProps_de33f48f94` | — |
+| `p` | `CLzma2EncHandle` | — |
+| `props` | `@const_CLzma2EncProps` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma2Enc_SetProps ( CLzma2EncHandle p , const CLzma2EncProps * props )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma2Enc_SetProps`](../archive.lm2#L3084):**
+**Форма вызова [`Lzma2Enc_SetProps`](../archive.lm2#L4540):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
@@ -3209,15 +3367,17 @@ archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzma2EncHandle` | — |
+| `p` | `CLzma2EncHandle` | — |
+
+**Тип результата LMX:** `Byte`.
 
 ```c
 Byte Lzma2Enc_WriteProperties ( CLzma2EncHandle p )
 ```
 
-**Native result:** `Byte`.
+**Нативный результат:** `Byte`.
 
-**Форма вызова [`Lzma2Enc_WriteProperties`](../archive.lm2#L2765):**
+**Форма вызова [`Lzma2Enc_WriteProperties`](../archive.lm2#L3425):**
 
 ```lm2
 archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
@@ -3237,10 +3397,12 @@ archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Byte` | Выходные данные |
-| `destLen` | `@c.SizeT` | Размер выходных данных |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | Входные данные |
-| `srcLen` | `@c.SizeT` | Размер входных данных. |
+| `dest` | `@Byte` | Выходные данные |
+| `destLen` | `@SizeT` | Размер выходных данных |
+| `src` | `@const_Byte` | Входные данные |
+| `srcLen` | `@SizeT` | Размер входных данных. |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen )
@@ -3248,9 +3410,9 @@ SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * 
 
 Lzma86_Decode: In: dest — выходные данные destLen — размер выходных данных src — входные данные srcLen — размер входных данных Out: destLen — размер обработанных выходных данных srcLen — размер обработанных входных данных Код возврата: SZ_OK - OK SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — memory allocation ошибка SZ_ERROR_UNSUPPORTED - неподдерживаемый файл SZ_ERROR_INPUT_EOF - ему нужно больше byte во input buffer
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma86_Decode`](../archive.lm2#L3868):**
+**Форма вызова [`Lzma86_Decode`](../archive.lm2#L5170):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
@@ -3268,21 +3430,23 @@ archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
+| `dest` | `@Byte` | — |
 | `destLen` | `@size_t` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `src` | `@const_Byte` | — |
 | `srcLen` | `size_t` | — |
 | `level` | `int` | — |
-| `dictSize` | `c.UInt32` | — |
+| `dictSize` | `UInt32` | — |
 | `filterMode` | `int` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma86_Encode ( Byte * dest , size_t * destLen , const Byte * src , size_t srcLen , int level , UInt32 dictSize , int filterMode )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma86_Encode`](../archive.lm2#L3980):**
+**Форма вызова [`Lzma86_Encode`](../archive.lm2#L5255):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
@@ -3302,9 +3466,11 @@ archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | Входные данные |
-| `srcLen` | `c.SizeT` | Размер входных данных. |
-| `unpackSize` | `@c.UInt64` | Размер несжатого stream |
+| `src` | `@const_Byte` | Входные данные |
+| `srcLen` | `SizeT` | Размер входных данных. |
+| `unpackSize` | `@UInt64` | Размер несжатого stream |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSize )
@@ -3312,9 +3478,9 @@ SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSiz
 
 Lzma86_GetUnpackSize: In: src - входные данные srcLen - размер входных данных Out: unpackSize - размер несжатого stream Код возврата: SZ_OK - OK SZ_ERROR_INPUT_EOF - Ошибка в заголовках
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Lzma86_GetUnpackSize`](../archive.lm2#L3500):**
+**Форма вызова [`Lzma86_GetUnpackSize`](../archive.lm2#L6470):**
 
 ```lm2
 archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
@@ -3332,19 +3498,21 @@ archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | Buffer выходных данных |
+| `dest` | `@uchar` | Buffer выходных данных |
 | `destLen` | `@size_t` | Размер buffer выходных данных |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | Входные данные |
+| `src` | `const_uchar_ptr` | Входные данные |
 | `srcLen` | `size_t` | Размер входных данных. |
-| `outProps` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | — |
+| `outProps` | `@uchar` | — |
 | `outPropsSize` | `@size_t` | outPropsSize должен быть = 5 |
 | `level` | `int` | Уровень compression: 0 <= level <= 9; |
-| `dictSize` | `unsigned` | Размер dictionary в bytes. Максимум составляет 128 MB = (1 << 27) bytes для 32-bit версии и 1 GB = (1 << 30) bytes для 64-bit версии. Default — 16 MB = (1 << 24) bytes. Рекомендуется dictionary больше 4 KB с размером, представимым как (1 << N) или (3 << N). |
+| `dictSize` | `uint` | Размер dictionary в bytes. Максимум составляет 128 MB = (1 << 27) bytes для 32-bit версии и 1 GB = (1 << 30) bytes для 64-bit версии. Default — 16 MB = (1 << 24) bytes. Рекомендуется dictionary больше 4 KB с размером, представимым как (1 << N) или (3 << N). |
 | `lc` | `int` | Число literal context bits (старшие bits предыдущего literal). Диапазон от 0 до 8. Default равен 3. Иногда lc=4 улучшает результат для больших файлов. |
 | `lp` | `int` | Число literal pos bits (младшие bits текущей позиции literals). Диапазон от 0 до 4. Default равен 0. Параметр lp предназначен для периодических данных с периодом 2^lp. Например, для периодических 32-bit (4 bytes) данных можно задать lp=2. При изменении lp часто лучше установить lc=0. |
 | `pb` | `int` | Число pos bits (младшие bits текущей позиции). Диапазон от 0 до 4. Default равен 2. Параметр pb предназначен для периодических данных с периодом 2^pb. |
 | `fb` | `int` | Word size (число fast bytes). Диапазон от 5 до 273. Default равен 32. Обычно увеличение немного улучшает compression ratio, замедляя compression. |
 | `numThreads` | `int` | Число threads: 1 или 2. Default равен 2. Fast mode (algo = 0) может использовать только 1 thread. |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_Z7_STDAPI`.
 
 ```c
 EXTERN_C_BEGIN Z7_STDAPI LzmaCompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , size_t srcLen , unsigned char * outProps , size_t * outPropsSize , int level , unsigned dictSize , int lc , int lp , int pb , int fb , int numThreads )
@@ -3410,7 +3578,7 @@ destLen — размер обработанного вывода
 **Результат:** SZ_OK               - OK
 SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
 
-**Форма вызова [`LzmaCompress`](../archive.lm2#L3696):**
+**Форма вызова [`LzmaCompress`](../archive.lm2#L6637):**
 
 ```lm2
 archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -3428,18 +3596,20 @@ archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propsSize` | `unsigned` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `props` | `@const_Byte` | — |
+| `propsSize` | `uint` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaDec_Allocate ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaDec_Allocate`](../archive.lm2#L4220):**
+**Форма вызова [`LzmaDec_Allocate`](../archive.lm2#L5525):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -3459,10 +3629,12 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propsSize` | `unsigned` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `props` | `@const_Byte` | — |
+| `propsSize` | `uint` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
@@ -3474,9 +3646,9 @@ LzmaDec_Allocate* может вернуть:
 SZ_OK
 SZ_ERROR_MEM         - Ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaDec_AllocateProbs`](../archive.lm2#L4231):**
+**Форма вызова [`LzmaDec_AllocateProbs`](../archive.lm2#L5536):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -3494,13 +3666,15 @@ archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
-| `status` | `@c.ELzmaStatus` | — |
+| `p` | `@CLzmaDec` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
+| `status` | `@ELzmaStatus` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -3513,9 +3687,9 @@ finishMode:
 LZMA_FINISH_ANY - Декодировать только destLen bytes.
 LZMA_FINISH_END - Stream должен завершиться после (*destLen).
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaDec_DecodeToBuf`](../archive.lm2#L4256):**
+**Форма вызова [`LzmaDec_DecodeToBuf`](../archive.lm2#L5509):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -3533,12 +3707,14 @@ archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `dicLimit` | `c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ELzmaFinishMode` | Имеет значение только при достижении предела вывода dicLimit. LZMA_FINISH_ANY — декодировать только dicLimit байтов. LZMA_FINISH_END — поток должен завершиться после dicLimit. |
-| `status` | `@c.ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
+| `p` | `@CLzmaDec` | — |
+| `dicLimit` | `SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предела вывода dicLimit. LZMA_FINISH_ANY — декодировать только dicLimit байтов. LZMA_FINISH_END — поток должен завершиться после dicLimit. |
+| `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_NEEDS_MORE_INPUT, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaDec_DecodeToDic ( CLzmaDec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
@@ -3562,7 +3738,7 @@ LZMA_STATUS_NEEDS_MORE_INPUT
 LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
 SZ_ERROR_DATA - Ошибка данных SZ_ERROR_FAIL — некоторая непредвиденная ошибка: внутренняя ошибка кода, повреждение memory или аппаратный сбой.
 
-**Форма вызова [`LzmaDec_DecodeToDic`](../archive.lm2#L4204):**
+**Форма вызова [`LzmaDec_DecodeToDic`](../archive.lm2#L5483):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -3580,16 +3756,16 @@ archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcL
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaDec_Free ( CLzmaDec * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaDec_Free`](../archive.lm2#L4174):**
+**Форма вызова [`LzmaDec_Free`](../archive.lm2#L5451):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -3609,16 +3785,16 @@ archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CLzmaDec` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaDec_FreeProbs ( CLzmaDec * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaDec_FreeProbs`](../archive.lm2#L4180):**
+**Форма вызова [`LzmaDec_FreeProbs`](../archive.lm2#L5457):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -3638,15 +3814,15 @@ archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaDec` | — |
+| `p` | `@CLzmaDec` | — |
 
 ```c
 void LzmaDec_Init ( CLzmaDec * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaDec_Init`](../archive.lm2#L5573):**
+**Форма вызова [`LzmaDec_Init`](../archive.lm2#L7053):**
 
 ```lm2
 archive\lzma_sdk\LzmaDec_Init(input_p)
@@ -3666,15 +3842,17 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `propData` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `propSize` | `unsigned` | — |
-| `finishMode` | `c.ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
-| `status` | `@c.ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `propData` | `@const_Byte` | — |
+| `propSize` | `uint` | — |
+| `finishMode` | `ELzmaFinishMode` | Имеет значение только при достижении предельного объёма вывода (*destLen). LZMA_FINISH_ANY — декодировать только destLen байтов. LZMA_FINISH_END — поток должен завершиться после (*destLen). |
+| `status` | `@ELzmaStatus` | Возможные значения: LZMA_STATUS_FINISHED_WITH_MARK, LZMA_STATUS_NOT_FINISHED, LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK. |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaDecode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , const Byte * propData , unsigned propSize , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
@@ -3695,7 +3873,7 @@ LZMA_STATUS_MAYBE_FINISHED_WITHOUT_MARK
 SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — Ошибка memory allocation SZ_ERROR_UNSUPPORTED — Неподдерживаемые свойства SZ_ERROR_INPUT_EOF — Требуется больше byte во input buffer (src).
 SZ_ERROR_FAIL — некоторая непредвиденная ошибка: внутренняя ошибка кода, повреждение memory или аппаратный сбой.
 
-**Форма вызова [`LzmaDecode`](../archive.lm2#L3928):**
+**Форма вызова [`LzmaDecode`](../archive.lm2#L5233):**
 
 ```lm2
 archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -3713,15 +3891,17 @@ archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `props2` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
+| `props2` | `@const_CLzmaEncProps` | — |
+
+**Тип результата LMX:** `UInt32`.
 
 ```c
 UInt32 LzmaEncProps_GetDictSize ( const CLzmaEncProps * props2 )
 ```
 
-**Native result:** `UInt32`.
+**Нативный результат:** `UInt32`.
 
-**Форма вызова [`LzmaEncProps_GetDictSize`](../archive.lm2#L2914):**
+**Форма вызова [`LzmaEncProps_GetDictSize`](../archive.lm2#L7534):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
@@ -3741,15 +3921,15 @@ archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | — |
 
 ```c
 void LzmaEncProps_Init ( CLzmaEncProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaEncProps_Init`](../archive.lm2#L5582):**
+**Форма вызова [`LzmaEncProps_Init`](../archive.lm2#L7062):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Init(input_p)
@@ -3769,15 +3949,15 @@ archive\lzma_sdk\LzmaEncProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaEncProps` | — |
+| `p` | `@CLzmaEncProps` | — |
 
 ```c
 void LzmaEncProps_Normalize ( CLzmaEncProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaEncProps_Normalize`](../archive.lm2#L5587):**
+**Форма вызова [`LzmaEncProps_Normalize`](../archive.lm2#L7067):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
@@ -3797,7 +3977,9 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `CLzmaEncHandle`.
 
 ```c
 CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
@@ -3805,9 +3987,9 @@ CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 
 Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
-**Native result:** `CLzmaEncHandle`.
+**Нативный результат:** `CLzmaEncHandle`.
 
-**Форма вызова [`LzmaEnc_Create`](../archive.lm2#L2889):**
+**Форма вызова [`LzmaEnc_Create`](../archive.lm2#L4109):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Create(input_alloc)
@@ -3825,17 +4007,17 @@ archive\lzma_sdk\LzmaEnc_Create(input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
 
 ```c
 void LzmaEnc_Destroy ( CLzmaEncHandle p , ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaEnc_Destroy`](../archive.lm2#L3117):**
+**Форма вызова [`LzmaEnc_Destroy`](../archive.lm2#L4573):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
@@ -3855,20 +4037,22 @@ archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaEnc_Encode ( CLzmaEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaEnc_Encode`](../archive.lm2#L3104):**
+**Форма вызова [`LzmaEnc_Encode`](../archive.lm2#L4560):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
@@ -3888,15 +4072,17 @@ archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_pro
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
+| `p` | `CLzmaEncHandle` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned LzmaEnc_IsWriteEndMark ( CLzmaEncHandle p )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L2783):**
+**Форма вызова [`LzmaEnc_IsWriteEndMark`](../archive.lm2#L3473):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
@@ -3916,23 +4102,25 @@ archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `c.SizeT` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `SizeT` | — |
 | `writeEndMark` | `int` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaEnc_MemEncode ( CLzmaEncHandle p , Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLen , int writeEndMark , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaEnc_MemEncode`](../archive.lm2#L3180):**
+**Форма вызова [`LzmaEnc_MemEncode`](../archive.lm2#L4624):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
@@ -3952,16 +4140,16 @@ archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void LzmaEnc_SetDataSize ( CLzmaEncHandle p , UInt64 expectedDataSiize )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`LzmaEnc_SetDataSize`](../archive.lm2#L3128):**
+**Форма вызова [`LzmaEnc_SetDataSize`](../archive.lm2#L4584):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -3981,16 +4169,18 @@ archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `props` | `@const_CLzmaEncProps` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaEnc_SetProps ( CLzmaEncHandle p , const CLzmaEncProps * props )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaEnc_SetProps`](../archive.lm2#L3140):**
+**Форма вызова [`LzmaEnc_SetProps`](../archive.lm2#L4636):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
@@ -4010,17 +4200,19 @@ archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CLzmaEncHandle` | — |
-| `properties` | `@c.Byte` | — |
-| `size` | `@c.SizeT` | — |
+| `p` | `CLzmaEncHandle` | — |
+| `properties` | `@Byte` | — |
+| `size` | `@SizeT` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaEnc_WriteProperties ( CLzmaEncHandle p , Byte * properties , SizeT * size )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaEnc_WriteProperties`](../archive.lm2#L3154):**
+**Форма вызова [`LzmaEnc_WriteProperties`](../archive.lm2#L4598):**
 
 ```lm2
 archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
@@ -4040,25 +4232,27 @@ archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `c.SizeT` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CLzmaEncProps_abbdea9584` | — |
-| `propsEncoded` | `@c.Byte` | — |
-| `propsSize` | `@c.SizeT` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `SizeT` | — |
+| `props` | `@const_CLzmaEncProps` | — |
+| `propsEncoded` | `@Byte` | — |
+| `propsSize` | `@SizeT` | — |
 | `writeEndMark` | `int` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaEncode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT srcLen , const CLzmaEncProps * props , Byte * propsEncoded , SizeT * propsSize , int writeEndMark , ICompressProgressPtr progress , ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`LzmaEncode`](../archive.lm2#L3958):**
+**Форма вызова [`LzmaEncode`](../archive.lm2#L5151):**
 
 ```lm2
 archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
@@ -4078,9 +4272,11 @@ archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CLzmaProps` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `size` | `unsigned` | — |
+| `p` | `@CLzmaProps` | — |
+| `data` | `@const_Byte` | — |
+| `size` | `uint` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
@@ -4091,7 +4287,7 @@ LzmaProps_Decode — декодирует свойства
 **Результат:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Неподдерживаемые свойства
 
-**Форма вызова [`LzmaProps_Decode`](../archive.lm2#L4272):**
+**Форма вызова [`LzmaProps_Decode`](../archive.lm2#L5552):**
 
 ```lm2
 archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -4109,12 +4305,14 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.lmx_archives_lzma_sdk_unsigned_char_7ada919c0b` | Buffer выходных данных |
+| `dest` | `@uchar` | Buffer выходных данных |
 | `destLen` | `@size_t` | Размер buffer выходных данных |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | Входные данные |
-| `srcLen` | `@c.SizeT` | Размер входных данных. |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_unsigned_char_7d3d9e3987` | — |
+| `src` | `const_uchar_ptr` | Входные данные |
+| `srcLen` | `@SizeT` | Размер входных данных. |
+| `props` | `const_uchar_ptr` | — |
 | `propsSize` | `size_t` | — |
+
+**Тип результата LMX:** `Z7_STDAPI`.
 
 ```c
 Z7_STDAPI LzmaUncompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , SizeT * srcLen , const unsigned char * props , size_t propsSize )
@@ -4125,7 +4323,7 @@ LzmaUncompress -------------- In: dest - buffer выходных данных de
 **Результат:** SZ_OK                - OK
 SZ_ERROR_DATA        - Ошибка данных SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства SZ_ERROR_INPUT_EOF — требуется больше byte во input buffer (src)
 
-**Форма вызова [`LzmaUncompress`](../archive.lm2#L3658):**
+**Форма вызова [`LzmaUncompress`](../archive.lm2#L6589):**
 
 ```lm2
 archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
@@ -4143,16 +4341,18 @@ archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | — |
 | `signaled` | `int` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes ManualResetEvent_Create ( CManualResetEvent * p , int signaled )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`ManualResetEvent_Create`](../archive.lm2#L4284):**
+**Форма вызова [`ManualResetEvent_Create`](../archive.lm2#L5564):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
@@ -4172,15 +4372,17 @@ archive\lzma_sdk\ManualResetEvent_Create(input_p input_signaled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CManualResetEvent` | — |
+| `p` | `@CManualResetEvent` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes ManualResetEvent_CreateNotSignaled ( CManualResetEvent * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L5597):**
+**Форма вызова [`ManualResetEvent_CreateNotSignaled`](../archive.lm2#L7077):**
 
 ```lm2
 archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
@@ -4200,7 +4402,7 @@ archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
 
 ```c
 void MatchFinderMt_Construct ( CMatchFinderMt * p )
@@ -4208,9 +4410,9 @@ void MatchFinderMt_Construct ( CMatchFinderMt * p )
 
 только для части горы
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinderMt_Construct`](../archive.lm2#L5663):**
+**Форма вызова [`MatchFinderMt_Construct`](../archive.lm2#L7143):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Construct(input_p)
@@ -4228,20 +4430,22 @@ archive\lzma_sdk\MatchFinderMt_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `historySize` | `c.UInt32` | — |
-| `keepAddBufferBefore` | `c.UInt32` | — |
-| `matchMaxLen` | `c.UInt32` | — |
-| `keepAddBufferAfter` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `historySize` | `UInt32` | — |
+| `keepAddBufferBefore` | `UInt32` | — |
+| `matchMaxLen` | `UInt32` | — |
+| `keepAddBufferAfter` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MatchFinderMt_Create ( CMatchFinderMt * p , UInt32 historySize , UInt32 keepAddBufferBefore , UInt32 matchMaxLen , UInt32 keepAddBufferAfter , ISzAllocPtr alloc )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MatchFinderMt_Create`](../archive.lm2#L4315):**
+**Форма вызова [`MatchFinderMt_Create`](../archive.lm2#L5595):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -4261,16 +4465,16 @@ archive\lzma_sdk\MatchFinderMt_Create(input_p input_historySize input_keepAddBuf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `vTable` | `@c.IMatchFinder2` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `vTable` | `@IMatchFinder2` | — |
 
 ```c
 void MatchFinderMt_CreateVTable ( CMatchFinderMt * p , IMatchFinder2 * vTable )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinderMt_CreateVTable`](../archive.lm2#L4326):**
+**Форма вызова [`MatchFinderMt_CreateVTable`](../archive.lm2#L5606):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
@@ -4290,16 +4494,16 @@ archive\lzma_sdk\MatchFinderMt_CreateVTable(input_p input_vTable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinderMt` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void MatchFinderMt_Destruct ( CMatchFinderMt * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinderMt_Destruct`](../archive.lm2#L4295):**
+**Форма вызова [`MatchFinderMt_Destruct`](../archive.lm2#L5575):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
@@ -4319,7 +4523,9 @@ archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
@@ -4327,9 +4533,9 @@ SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 
 вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MatchFinderMt_InitMt`](../archive.lm2#L5654):**
+**Форма вызова [`MatchFinderMt_InitMt`](../archive.lm2#L7134):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
@@ -4347,15 +4553,15 @@ archive\lzma_sdk\MatchFinderMt_InitMt(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinderMt` | — |
+| `p` | `@CMatchFinderMt` | — |
 
 ```c
 void MatchFinderMt_ReleaseStream ( CMatchFinderMt * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinderMt_ReleaseStream`](../archive.lm2#L5668):**
+**Форма вызова [`MatchFinderMt_ReleaseStream`](../archive.lm2#L7148):**
 
 ```lm2
 archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
@@ -4375,15 +4581,15 @@ archive\lzma_sdk\MatchFinderMt_ReleaseStream(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Construct ( CMatchFinder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Construct`](../archive.lm2#L5617):**
+**Форма вызова [`MatchFinder_Construct`](../archive.lm2#L7097):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Construct(input_p)
@@ -4403,20 +4609,22 @@ archive\lzma_sdk\MatchFinder_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `historySize` | `c.UInt32` | — |
-| `keepAddBufferBefore` | `c.UInt32` | — |
-| `matchMaxLen` | `c.UInt32` | — |
-| `keepAddBufferAfter` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinder` | — |
+| `historySize` | `UInt32` | — |
+| `keepAddBufferBefore` | `UInt32` | — |
+| `matchMaxLen` | `UInt32` | — |
+| `keepAddBufferAfter` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int MatchFinder_Create ( CMatchFinder * p , UInt32 historySize , UInt32 keepAddBufferBefore , UInt32 matchMaxLen , UInt32 keepAddBufferAfter , ISzAllocPtr alloc )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`MatchFinder_Create`](../archive.lm2#L4374):**
+**Форма вызова [`MatchFinder_Create`](../archive.lm2#L5654):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBufferBefore input_matchMaxLen input_keepAddBufferAfter input_alloc)
@@ -4436,16 +4644,16 @@ archive\lzma_sdk\MatchFinder_Create(input_p input_historySize input_keepAddBuffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `vTable` | `@c.IMatchFinder2` | — |
+| `p` | `@CMatchFinder` | — |
+| `vTable` | `@IMatchFinder2` | — |
 
 ```c
 void MatchFinder_CreateVTable ( CMatchFinder * p , IMatchFinder2 * vTable )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_CreateVTable`](../archive.lm2#L4385):**
+**Форма вызова [`MatchFinder_CreateVTable`](../archive.lm2#L5665):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
@@ -4465,16 +4673,16 @@ archive\lzma_sdk\MatchFinder_CreateVTable(input_p input_vTable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CMatchFinder` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void MatchFinder_Free ( CMatchFinder * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Free`](../archive.lm2#L4337):**
+**Форма вызова [`MatchFinder_Free`](../archive.lm2#L5617):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
@@ -4502,9 +4710,9 @@ void MatchFinder_Init ( void * p )
 
 void MatchFinder_Init(CMatchFinder *p);
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Init`](../archive.lm2#L5348):**
+**Форма вызова [`MatchFinder_Init`](../archive.lm2#L6828):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init(input_p)
@@ -4522,15 +4730,15 @@ archive\lzma_sdk\MatchFinder_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_4 ( CMatchFinder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Init_4`](../archive.lm2#L5622):**
+**Форма вызова [`MatchFinder_Init_4`](../archive.lm2#L7102):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_4(input_p)
@@ -4550,15 +4758,15 @@ archive\lzma_sdk\MatchFinder_Init_4(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_HighHash ( CMatchFinder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Init_HighHash`](../archive.lm2#L5627):**
+**Форма вызова [`MatchFinder_Init_HighHash`](../archive.lm2#L7107):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
@@ -4578,15 +4786,15 @@ archive\lzma_sdk\MatchFinder_Init_HighHash(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_Init_LowHash ( CMatchFinder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Init_LowHash`](../archive.lm2#L5632):**
+**Форма вызова [`MatchFinder_Init_LowHash`](../archive.lm2#L7112):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
@@ -4606,7 +4814,7 @@ archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_MoveBlock ( CMatchFinder * p )
@@ -4614,9 +4822,9 @@ void MatchFinder_MoveBlock ( CMatchFinder * p )
 
 byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_MoveBlock`](../archive.lm2#L5638):**
+**Форма вызова [`MatchFinder_MoveBlock`](../archive.lm2#L7118):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
@@ -4634,7 +4842,9 @@ archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int MatchFinder_NeedMove ( CMatchFinder * p )
@@ -4642,9 +4852,9 @@ int MatchFinder_NeedMove ( CMatchFinder * p )
 
 #define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`MatchFinder_NeedMove`](../archive.lm2#L5609):**
+**Форма вызова [`MatchFinder_NeedMove`](../archive.lm2#L7089):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_NeedMove(input_p)
@@ -4662,17 +4872,17 @@ archive\lzma_sdk\MatchFinder_NeedMove(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subValue` | `c.UInt32` | — |
-| `items` | `@c.CLzRef` | — |
+| `subValue` | `UInt32` | — |
+| `items` | `@CLzRef` | — |
 | `numItems` | `size_t` | — |
 
 ```c
 void MatchFinder_Normalize3 ( UInt32 subValue , CLzRef * items , size_t numItems )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_Normalize3`](../archive.lm2#L3444):**
+**Форма вызова [`MatchFinder_Normalize3`](../archive.lm2#L4913):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItems)
@@ -4692,15 +4902,15 @@ archive\lzma_sdk\MatchFinder_Normalize3(input_subValue input_items input_numItem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMatchFinder` | — |
+| `p` | `@CMatchFinder` | — |
 
 ```c
 void MatchFinder_ReadIfRequired ( CMatchFinder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MatchFinder_ReadIfRequired`](../archive.lm2#L5643):**
+**Форма вызова [`MatchFinder_ReadIfRequired`](../archive.lm2#L7123):**
 
 ```lm2
 archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
@@ -4722,13 +4932,15 @@ archive\lzma_sdk\MatchFinder_ReadIfRequired(input_p)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * MidAlloc ( size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`MidAlloc`](../archive.lm2#L6057):**
+**Форма вызова [`MidAlloc`](../archive.lm2#L7608):**
 
 ```lm2
 archive\lzma_sdk\MidAlloc(input_size)
@@ -4754,9 +4966,9 @@ archive\lzma_sdk\MidAlloc(input_size)
 void MidFree ( void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MidFree`](../archive.lm2#L5334):**
+**Форма вызова [`MidFree`](../archive.lm2#L6814):**
 
 ```lm2
 archive\lzma_sdk\MidFree(input_address)
@@ -4776,15 +4988,17 @@ archive\lzma_sdk\MidFree(input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MtCoder_Code ( CMtCoder * p )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MtCoder_Code`](../archive.lm2#L5678):**
+**Форма вызова [`MtCoder_Code`](../archive.lm2#L7158):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Code(input_p)
@@ -4804,15 +5018,15 @@ archive\lzma_sdk\MtCoder_Code(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
 
 ```c
 void MtCoder_Construct ( CMtCoder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtCoder_Construct`](../archive.lm2#L5686):**
+**Форма вызова [`MtCoder_Construct`](../archive.lm2#L7166):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Construct(input_p)
@@ -4832,15 +5046,15 @@ archive\lzma_sdk\MtCoder_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtCoder` | — |
+| `p` | `@CMtCoder` | — |
 
 ```c
 void MtCoder_Destruct ( CMtCoder * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtCoder_Destruct`](../archive.lm2#L5691):**
+**Форма вызова [`MtCoder_Destruct`](../archive.lm2#L7171):**
 
 ```lm2
 archive\lzma_sdk\MtCoder_Destruct(input_p)
@@ -4860,15 +5074,15 @@ archive\lzma_sdk\MtCoder_Destruct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.CMtDecThread` | — |
+| `t` | `@CMtDecThread` | — |
 
 ```c
 void MtDecThread_FreeInBufs ( CMtDecThread * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtDecThread_FreeInBufs`](../archive.lm2#L5743):**
+**Форма вызова [`MtDecThread_FreeInBufs`](../archive.lm2#L7223):**
 
 ```lm2
 archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
@@ -4888,7 +5102,9 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MtDec_Code ( CMtDec * p )
@@ -4896,9 +5112,9 @@ SRes MtDec_Code ( CMtDec * p )
 
 MtDec_Code() возвращает: SZ_OK - в большинстве случаев MY_SRes_HRESULT_FROM_WRes(WRes_error) - в случае неожиданной ошибки в function обработки потоков.
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MtDec_Code`](../archive.lm2#L5703):**
+**Форма вызова [`MtDec_Code`](../archive.lm2#L7183):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Code(input_p)
@@ -4916,15 +5132,15 @@ archive\lzma_sdk\MtDec_Code(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 
 ```c
 void MtDec_Construct ( CMtDec * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtDec_Construct`](../archive.lm2#L5729):**
+**Форма вызова [`MtDec_Construct`](../archive.lm2#L7209):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Construct(input_p)
@@ -4944,15 +5160,15 @@ archive\lzma_sdk\MtDec_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 
 ```c
 void MtDec_Destruct ( CMtDec * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtDec_Destruct`](../archive.lm2#L5734):**
+**Форма вызова [`MtDec_Destruct`](../archive.lm2#L7214):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Destruct(input_p)
@@ -4972,15 +5188,17 @@ archive\lzma_sdk\MtDec_Destruct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * MtDec_GetCrossBuff ( CMtDec * p )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`MtDec_GetCrossBuff`](../archive.lm2#L5721):**
+**Форма вызова [`MtDec_GetCrossBuff`](../archive.lm2#L7201):**
 
 ```lm2
 archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
@@ -5000,15 +5218,17 @@ archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int MtDec_PrepareRead ( CMtDec * p )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`MtDec_PrepareRead`](../archive.lm2#L5712):**
+**Форма вызова [`MtDec_PrepareRead`](../archive.lm2#L7192):**
 
 ```lm2
 archive\lzma_sdk\MtDec_PrepareRead(input_p)
@@ -5028,16 +5248,18 @@ archive\lzma_sdk\MtDec_PrepareRead(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtDec` | — |
+| `p` | `@CMtDec` | — |
 | `inLim` | `@size_t` | — |
+
+**Тип результата LMX:** `@const_Byte`.
 
 ```c
 const Byte * MtDec_Read ( CMtDec * p , size_t * inLim )
 ```
 
-**Native result:** `const Byte *`.
+**Нативный результат:** `const Byte *`.
 
-**Форма вызова [`MtDec_Read`](../archive.lm2#L4415):**
+**Форма вызова [`MtDec_Read`](../archive.lm2#L5695):**
 
 ```lm2
 archive\lzma_sdk\MtDec_Read(input_p input_inLim)
@@ -5057,15 +5279,15 @@ archive\lzma_sdk\MtDec_Read(input_p input_inLim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgressThunk` | — |
+| `p` | `@CMtProgressThunk` | — |
 
 ```c
 void MtProgressThunk_CreateVTable ( CMtProgressThunk * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtProgressThunk_CreateVTable`](../archive.lm2#L5767):**
+**Форма вызова [`MtProgressThunk_CreateVTable`](../archive.lm2#L7247):**
 
 ```lm2
 archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
@@ -5085,15 +5307,17 @@ archive\lzma_sdk\MtProgressThunk_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
+| `p` | `@CMtProgress` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MtProgress_GetError ( CMtProgress * p )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MtProgress_GetError`](../archive.lm2#L5753):**
+**Форма вызова [`MtProgress_GetError`](../archive.lm2#L7233):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_GetError(input_p)
@@ -5113,16 +5337,16 @@ archive\lzma_sdk\MtProgress_GetError(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `p` | `@CMtProgress` | — |
+| `progress` | `ICompressProgressPtr` | — |
 
 ```c
 void MtProgress_Init ( CMtProgress * p , ICompressProgressPtr progress )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtProgress_Init`](../archive.lm2#L4426):**
+**Форма вызова [`MtProgress_Init`](../archive.lm2#L5706):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Init(input_p input_progress)
@@ -5142,17 +5366,19 @@ archive\lzma_sdk\MtProgress_Init(input_p input_progress)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `inSize` | `c.UInt64` | — |
-| `outSize` | `c.UInt64` | — |
+| `p` | `@CMtProgress` | — |
+| `inSize` | `UInt64` | — |
+| `outSize` | `UInt64` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MtProgress_ProgressAdd ( CMtProgress * p , UInt64 inSize , UInt64 outSize )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MtProgress_ProgressAdd`](../archive.lm2#L4451):**
+**Форма вызова [`MtProgress_ProgressAdd`](../archive.lm2#L5731):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
@@ -5172,15 +5398,17 @@ archive\lzma_sdk\MtProgress_ProgressAdd(input_p input_inSize input_outSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
+| `p` | `@CMtProgress` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes MtProgress_Progress_ST ( CMtProgress * p )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`MtProgress_Progress_ST`](../archive.lm2#L5758):**
+**Форма вызова [`MtProgress_Progress_ST`](../archive.lm2#L7238):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_Progress_ST(input_p)
@@ -5200,16 +5428,16 @@ archive\lzma_sdk\MtProgress_Progress_ST(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CMtProgress` | — |
-| `res` | `c.SRes` | — |
+| `p` | `@CMtProgress` | — |
+| `res` | `SRes` | — |
 
 ```c
 void MtProgress_SetError ( CMtProgress * p , SRes res )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MtProgress_SetError`](../archive.lm2#L4437):**
+**Форма вызова [`MtProgress_SetError`](../archive.lm2#L5717):**
 
 ```lm2
 archive\lzma_sdk\MtProgress_SetError(input_p input_res)
@@ -5231,15 +5459,17 @@ archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 ```
 
 разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
 
-**Native result:** `EXTERN_C_BEGIN void *`.
+**Нативный результат:** `EXTERN_C_BEGIN void *`.
 
-**Форма вызова [`MyAlloc`](../archive.lm2#L6043):**
+**Форма вызова [`MyAlloc`](../archive.lm2#L7626):**
 
 ```lm2
 archive\lzma_sdk\MyAlloc(input_size)
@@ -5263,9 +5493,9 @@ archive\lzma_sdk\MyAlloc(input_size)
 void MyFree ( void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`MyFree`](../archive.lm2#L5339):**
+**Форма вызова [`MyFree`](../archive.lm2#L6819):**
 
 ```lm2
 archive\lzma_sdk\MyFree(input_address)
@@ -5288,13 +5518,15 @@ archive\lzma_sdk\MyFree(input_address)
 | `address` | `@` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * MyRealloc ( void * address , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`MyRealloc`](../archive.lm2#L3708):**
+**Форма вызова [`MyRealloc`](../archive.lm2#L6454):**
 
 ```lm2
 archive\lzma_sdk\MyRealloc(input_address input_size)
@@ -5314,15 +5546,17 @@ archive\lzma_sdk\MyRealloc(input_address input_size)
 
 Без аргументов.
 
+**Тип результата LMX:** `EXTERN_C_BEGIN_void`.
+
 ```c
 EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 ```
 
 DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
 
-**Native result:** `EXTERN_C_BEGIN void`.
+**Нативный результат:** `EXTERN_C_BEGIN void`.
 
-**Форма вызова [`My_SetDefaultDllDirectories`](../archive.lm2#L5270):**
+**Форма вызова [`My_SetDefaultDllDirectories`](../archive.lm2#L6750):**
 
 ```lm2
 archive\lzma_sdk\My_SetDefaultDllDirectories()
@@ -5340,16 +5574,18 @@ archive\lzma_sdk\My_SetDefaultDllDirectories()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes OutFile_Open ( CSzFile * p , const char * name )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`OutFile_Open`](../archive.lm2#L4652):**
+**Форма вызова [`OutFile_Open`](../archive.lm2#L5914):**
 
 ```lm2
 archive\lzma_sdk\OutFile_Open(input_p input_name)
@@ -5369,16 +5605,18 @@ archive\lzma_sdk\OutFile_Open(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzFile` | — |
-| `name` | `c.lmx_archives_lzma_sdk_readonly_WCHAR_b5e96a9785` | — |
+| `p` | `@CSzFile` | — |
+| `name` | `@const_WCHAR` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes OutFile_OpenW ( CSzFile * p , const WCHAR * name )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`OutFile_OpenW`](../archive.lm2#L4634):**
+**Форма вызова [`OutFile_OpenW`](../archive.lm2#L5988):**
 
 ```lm2
 archive\lzma_sdk\OutFile_OpenW(input_p input_name)
@@ -5398,17 +5636,19 @@ archive\lzma_sdk\OutFile_OpenW(input_p input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `size` | `c.UInt32` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CPpmd7` | — |
+| `size` | `UInt32` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7_Alloc ( CPpmd7 * p , UInt32 size , ISzAllocPtr alloc )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`Ppmd7_Alloc`](../archive.lm2#L4476):**
+**Форма вызова [`Ppmd7_Alloc`](../archive.lm2#L5756):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
@@ -5428,15 +5668,15 @@ archive\lzma_sdk\Ppmd7_Alloc(input_p input_size input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Construct ( CPpmd7 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Construct`](../archive.lm2#L5791):**
+**Форма вызова [`Ppmd7_Construct`](../archive.lm2#L7271):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Construct(input_p)
@@ -5456,16 +5696,16 @@ archive\lzma_sdk\Ppmd7_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CPpmd7` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Ppmd7_Free ( CPpmd7 * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Free`](../archive.lm2#L4462):**
+**Форма вызова [`Ppmd7_Free`](../archive.lm2#L5742):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
@@ -5485,16 +5725,16 @@ archive\lzma_sdk\Ppmd7_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `maxOrder` | `unsigned` | — |
+| `p` | `@CPpmd7` | — |
+| `maxOrder` | `uint` | — |
 
 ```c
 void Ppmd7_Init ( CPpmd7 * p , unsigned maxOrder )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Init`](../archive.lm2#L4501):**
+**Форма вызова [`Ppmd7_Init`](../archive.lm2#L5781):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
@@ -5514,17 +5754,19 @@ archive\lzma_sdk\Ppmd7_Init(input_p input_maxOrder)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `numMasked` | `unsigned` | — |
-| `scale` | `@c.UInt32` | — |
+| `p` | `@CPpmd7` | — |
+| `numMasked` | `uint` | — |
+| `scale` | `@UInt32` | — |
+
+**Тип результата LMX:** `@CPpmd_See`.
 
 ```c
 CPpmd_See * Ppmd7_MakeEscFreq ( CPpmd7 * p , unsigned numMasked , UInt32 * scale )
 ```
 
-**Native result:** `CPpmd_See *`.
+**Нативный результат:** `CPpmd_See *`.
 
-**Форма вызова [`Ppmd7_MakeEscFreq`](../archive.lm2#L4515):**
+**Форма вызова [`Ppmd7_MakeEscFreq`](../archive.lm2#L5795):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
@@ -5544,15 +5786,15 @@ archive\lzma_sdk\Ppmd7_MakeEscFreq(input_p input_numMasked input_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update1 ( CPpmd7 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Update1`](../archive.lm2#L5796):**
+**Форма вызова [`Ppmd7_Update1`](../archive.lm2#L7276):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1(input_p)
@@ -5572,15 +5814,15 @@ archive\lzma_sdk\Ppmd7_Update1(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update1_0 ( CPpmd7 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Update1_0`](../archive.lm2#L5801):**
+**Форма вызова [`Ppmd7_Update1_0`](../archive.lm2#L7281):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update1_0(input_p)
@@ -5600,7 +5842,7 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7_Update2 ( CPpmd7 * p )
@@ -5608,9 +5850,9 @@ void Ppmd7_Update2 ( CPpmd7 * p )
 
 void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7_Update2`](../archive.lm2#L5808):**
+**Форма вызова [`Ppmd7_Update2`](../archive.lm2#L7288):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7_Update2(input_p)
@@ -5628,15 +5870,17 @@ archive\lzma_sdk\Ppmd7_Update2(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int Ppmd7a_DecodeSymbol ( CPpmd7 * p )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`Ppmd7a_DecodeSymbol`](../archive.lm2#L5777):**
+**Форма вызова [`Ppmd7a_DecodeSymbol`](../archive.lm2#L7257):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
@@ -5656,7 +5900,9 @@ archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
@@ -5664,9 +5910,9 @@ BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 
 Ppmd7a_* : исходный PPMdH
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`Ppmd7a_RangeDec_Init`](../archive.lm2#L5829):**
+**Форма вызова [`Ppmd7a_RangeDec_Init`](../archive.lm2#L7309):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
@@ -5684,7 +5930,9 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
@@ -5692,9 +5940,9 @@ int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 
 Z7_FORCE_INLINE статический
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`Ppmd7z_DecodeSymbol`](../archive.lm2#L5783):**
+**Форма вызова [`Ppmd7z_DecodeSymbol`](../archive.lm2#L7263):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -5712,9 +5960,9 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `lim` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CPpmd7` | — |
+| `buf` | `@const_Byte` | — |
+| `lim` | `@const_Byte` | — |
 
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
@@ -5722,9 +5970,9 @@ void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 
 void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7z_EncodeSymbols`](../archive.lm2#L4490):**
+**Форма вызова [`Ppmd7z_EncodeSymbols`](../archive.lm2#L5770):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
@@ -5742,15 +5990,15 @@ archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7z_Flush_RangeEnc ( CPpmd7 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L5813):**
+**Форма вызова [`Ppmd7z_Flush_RangeEnc`](../archive.lm2#L7293):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
@@ -5770,15 +6018,15 @@ archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7` | — |
+| `p` | `@CPpmd7` | — |
 
 ```c
 void Ppmd7z_Init_RangeEnc ( CPpmd7 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L5818):**
+**Форма вызова [`Ppmd7z_Init_RangeEnc`](../archive.lm2#L7298):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
@@ -5798,7 +6046,9 @@ archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CPpmd7_RangeDec` | — |
+| `p` | `@CPpmd7_RangeDec` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
@@ -5809,9 +6059,9 @@ Ppmd7z_*: модифицированный PPMdH с кодером диапаз�
 Ppmd7Dec.c — Ppmd7z (PPMdH с кодером диапазона 7z) Декодер 2023-09-07 : Игорь Павлов: общественное достояние. Этот код основан на:
 PPMd var.H (2001): Дмитрий Шкарин : Public Domain
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`Ppmd7z_RangeDec_Init`](../archive.lm2#L5835):**
+**Форма вызова [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7315):**
 
 ```lm2
 archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -5829,15 +6079,15 @@ archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSecToLook` | — |
+| `p` | `@CSecToLook` | — |
 
 ```c
 void SecToLook_CreateVTable ( CSecToLook * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SecToLook_CreateVTable`](../archive.lm2#L5844):**
+**Форма вызова [`SecToLook_CreateVTable`](../archive.lm2#L7324):**
 
 ```lm2
 archive\lzma_sdk\SecToLook_CreateVTable(input_p)
@@ -5857,15 +6107,15 @@ archive\lzma_sdk\SecToLook_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSecToRead` | — |
+| `p` | `@CSecToRead` | — |
 
 ```c
 void SecToRead_CreateVTable ( CSecToRead * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SecToRead_CreateVTable`](../archive.lm2#L5853):**
+**Форма вызова [`SecToRead_CreateVTable`](../archive.lm2#L7333):**
 
 ```lm2
 archive\lzma_sdk\SecToRead_CreateVTable(input_p)
@@ -5885,15 +6135,17 @@ archive\lzma_sdk\SecToRead_CreateVTable(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_Close ( CSemaphore * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_Close`](../archive.lm2#L5863):**
+**Форма вызова [`Semaphore_Close`](../archive.lm2#L7343):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Close(input_p)
@@ -5913,17 +6165,19 @@ archive\lzma_sdk\Semaphore_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `initCount` | `c.UInt32` | — |
-| `maxCount` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `initCount` | `UInt32` | — |
+| `maxCount` | `UInt32` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_Create ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_Create`](../archive.lm2#L4541):**
+**Форма вызова [`Semaphore_Create`](../archive.lm2#L5821):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
@@ -5943,17 +6197,19 @@ archive\lzma_sdk\Semaphore_Create(input_p input_initCount input_maxCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `initCount` | `c.UInt32` | — |
-| `maxCount` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `initCount` | `UInt32` | — |
+| `maxCount` | `UInt32` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_OptCreateInit ( CSemaphore * p , UInt32 initCount , UInt32 maxCount )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_OptCreateInit`](../archive.lm2#L4548):**
+**Форма вызова [`Semaphore_OptCreateInit`](../archive.lm2#L5828):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
@@ -5973,15 +6229,17 @@ archive\lzma_sdk\Semaphore_OptCreateInit(input_p input_initCount input_maxCount)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_Release1 ( CSemaphore * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_Release1`](../archive.lm2#L5868):**
+**Форма вызова [`Semaphore_Release1`](../archive.lm2#L7348):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Release1(input_p)
@@ -6001,16 +6259,18 @@ archive\lzma_sdk\Semaphore_Release1(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
-| `num` | `c.UInt32` | — |
+| `p` | `@CSemaphore` | — |
+| `num` | `UInt32` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_ReleaseN ( CSemaphore * p , UInt32 num )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_ReleaseN`](../archive.lm2#L4527):**
+**Форма вызова [`Semaphore_ReleaseN`](../archive.lm2#L5807):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
@@ -6030,15 +6290,17 @@ archive\lzma_sdk\Semaphore_ReleaseN(input_p input_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSemaphore` | — |
+| `p` | `@CSemaphore` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Semaphore_Wait ( CSemaphore * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Semaphore_Wait`](../archive.lm2#L5873):**
+**Форма вызова [`Semaphore_Wait`](../archive.lm2#L7353):**
 
 ```lm2
 archive\lzma_sdk\Semaphore_Wait(input_p)
@@ -6058,8 +6320,10 @@ archive\lzma_sdk\Semaphore_Wait(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ISeqInStreamPtr` | — |
-| `buf` | `@c.Byte` | — |
+| `stream` | `ISeqInStreamPtr` | — |
+| `buf` | `@Byte` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
@@ -6086,9 +6350,9 @@ SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size)
 return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 }
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SeqInStream_ReadByte`](../archive.lm2#L3332):**
+**Форма вызова [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
@@ -6106,9 +6370,11 @@ archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `c.ISeqInStreamPtr` | — |
+| `stream` | `ISeqInStreamPtr` | — |
 | `buf` | `@` | — |
 | `processedSize` | `@size_t` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * processedSize )
@@ -6118,9 +6384,9 @@ SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * proces
 
 7zStream.c -- 7z Потоковые function 2023-04-02 : Игорь Павлов : Общественное достояние
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SeqInStream_ReadMax`](../archive.lm2#L3318):**
+**Форма вызова [`SeqInStream_ReadMax`](../archive.lm2#L4789):**
 
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
@@ -6144,9 +6410,9 @@ void Sha256Prepare ( void )
 
 вызовите Sha256Prepare() один раз при запуске программы. Он подготавливает все поддерживаемые реализации и определяет самую быструю реализацию.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Sha256Prepare`](../archive.lm2#L5315):**
+**Форма вызова [`Sha256Prepare`](../archive.lm2#L6786):**
 
 ```lm2
 archive\lzma_sdk\Sha256Prepare()
@@ -6164,16 +6430,16 @@ archive\lzma_sdk\Sha256Prepare()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `digest` | `@c.Byte` | — |
+| `p` | `@CSha256` | — |
+| `digest` | `@Byte` | — |
 
 ```c
 void Sha256_Final ( CSha256 * p , Byte * digest )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Sha256_Final`](../archive.lm2#L4572):**
+**Форма вызова [`Sha256_Final`](../archive.lm2#L5839):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Final(input_p input_digest)
@@ -6193,15 +6459,15 @@ archive\lzma_sdk\Sha256_Final(input_p input_digest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
+| `p` | `@CSha256` | — |
 
 ```c
 void Sha256_Init ( CSha256 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Sha256_Init`](../archive.lm2#L5882):**
+**Форма вызова [`Sha256_Init`](../archive.lm2#L7362):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Init(input_p)
@@ -6221,15 +6487,15 @@ archive\lzma_sdk\Sha256_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
+| `p` | `@CSha256` | — |
 
 ```c
 void Sha256_InitState ( CSha256 * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Sha256_InitState`](../archive.lm2#L5887):**
+**Форма вызова [`Sha256_InitState`](../archive.lm2#L7367):**
 
 ```lm2
 archive\lzma_sdk\Sha256_InitState(input_p)
@@ -6249,8 +6515,10 @@ archive\lzma_sdk\Sha256_InitState(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `algo` | `unsigned` | — |
+| `p` | `@CSha256` | — |
+| `algo` | `uint` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
@@ -6260,7 +6528,7 @@ Sha256_SetFunction()
 
 **Результат:** 0 - значение (алгоритм) не поддерживается, и func_UpdateBlocks не менялось. 1 - func_UpdateBlocks  был установлен в соответствии со значением (алгоритм).
 
-**Форма вызова [`Sha256_SetFunction`](../archive.lm2#L4587):**
+**Форма вызова [`Sha256_SetFunction`](../archive.lm2#L5867):**
 
 ```lm2
 archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
@@ -6278,17 +6546,17 @@ archive\lzma_sdk\Sha256_SetFunction(input_p input_algo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSha256` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CSha256` | — |
+| `data` | `@const_Byte` | — |
 | `size` | `size_t` | — |
 
 ```c
 void Sha256_Update ( CSha256 * p , const Byte * data , size_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Sha256_Update`](../archive.lm2#L4561):**
+**Форма вызова [`Sha256_Update`](../archive.lm2#L5852):**
 
 ```lm2
 archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
@@ -6308,8 +6576,10 @@ archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `@EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
@@ -6317,9 +6587,9 @@ EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 
 7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
 
-**Native result:** `EXTERN_C_BEGIN void *`.
+**Нативный результат:** `EXTERN_C_BEGIN void *`.
 
-**Форма вызова [`SzAlloc`](../archive.lm2#L3378):**
+**Форма вызова [`SzAlloc`](../archive.lm2#L4846):**
 
 ```lm2
 archive\lzma_sdk\SzAlloc(input_p input_size)
@@ -6337,16 +6607,18 @@ archive\lzma_sdk\SzAlloc(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * SzAllocTemp ( ISzAllocPtr p , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`SzAllocTemp`](../archive.lm2#L3389):**
+**Форма вызова [`SzAllocTemp`](../archive.lm2#L4834):**
 
 ```lm2
 archive\lzma_sdk\SzAllocTemp(input_p input_size)
@@ -6366,16 +6638,18 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `fileIndex` | `c.UInt32` | Index файла |
-| `blockIndex` | `@c.UInt32` | Index solid block |
-| `outBuffer` | `@@c.Byte` | Указатель на указатель на выходной буфер, выделенный с помощью allocMain. |
+| `db` | `@const_CSzArEx` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `fileIndex` | `UInt32` | Index файла |
+| `blockIndex` | `@UInt32` | Index solid block |
+| `outBuffer` | `@@Byte` | Указатель на указатель на выходной буфер, выделенный с помощью allocMain. |
 | `outBufferSize` | `@size_t` | Размер выходного buffer |
 | `offset` | `@size_t` | Offset stream нужного файла в *outBuffer |
 | `outSizeProcessed` | `@size_t` | Размер файла в *outBuffer |
-| `allocMain` | `c.ISzAllocPtr` | — |
-| `allocTemp` | `c.ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+| `allocTemp` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fileIndex , UInt32 * blockIndex , Byte * * outBuffer , size_t * outBufferSize , size_t * offset , size_t * outSizeProcessed , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
@@ -6396,9 +6670,9 @@ outBufferSize
 
 Освободите *outBuffer и установите для *outBuffer значение 0, если вы хотите очистить cache.
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SzArEx_Extract`](../archive.lm2#L3544):**
+**Форма вызова [`SzArEx_Extract`](../archive.lm2#L6514):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
@@ -6416,16 +6690,16 @@ archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_bl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void SzArEx_Free ( CSzArEx * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SzArEx_Free`](../archive.lm2#L4616):**
+**Форма вызова [`SzArEx_Free`](../archive.lm2#L5896):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
@@ -6445,9 +6719,11 @@ archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
+| `p` | `@const_CSzArEx` | — |
 | `fileIndex` | `size_t` | — |
-| `dest` | `@c.UInt16` | — |
+| `dest` | `@UInt16` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 * dest )
@@ -6455,9 +6731,9 @@ size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 *
 
 если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`SzArEx_GetFileNameUtf16`](../archive.lm2#L3561):**
+**Форма вызова [`SzArEx_GetFileNameUtf16`](../archive.lm2#L6531):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
@@ -6475,15 +6751,17 @@ archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `resSize` | `@c.UInt64` | — |
+| `p` | `@const_CSzArEx` | — |
+| `folderIndex` | `UInt32` | — |
+| `resSize` | `@UInt64` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt64 * resSize )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `SzArEx_GetFolderFullPackSize`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -6499,15 +6777,17 @@ int SzArEx_GetFolderFullPackSize ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzArEx_69e216e005` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `indexInFolder` | `c.UInt32` | — |
+| `p` | `@const_CSzArEx` | — |
+| `folderIndex` | `UInt32` | — |
+| `indexInFolder` | `UInt32` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt32 indexInFolder )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
 **Форма вызова `SzArEx_GetFolderStreamPos`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -6523,15 +6803,15 @@ UInt64 SzArEx_GetFolderStreamPos ( const CSzArEx * p , UInt32 folderIndex , UInt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
+| `p` | `@CSzArEx` | — |
 
 ```c
 void SzArEx_Init ( CSzArEx * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SzArEx_Init`](../archive.lm2#L5896):**
+**Форма вызова [`SzArEx_Init`](../archive.lm2#L7376):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Init(input_p)
@@ -6551,10 +6831,12 @@ archive\lzma_sdk\SzArEx_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CSzArEx` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `allocMain` | `c.ISzAllocPtr` | — |
-| `allocTemp` | `c.ISzAllocPtr` | — |
+| `p` | `@CSzArEx` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+| `allocTemp` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
@@ -6562,9 +6844,9 @@ SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMa
 
 SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SzArEx_Open`](../archive.lm2#L4605):**
+**Форма вызова [`SzArEx_Open`](../archive.lm2#L5885):**
 
 ```lm2
 archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
@@ -6582,21 +6864,23 @@ archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocT
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzAr_f932fbdce5` | — |
-| `folderIndex` | `c.UInt32` | — |
-| `stream` | `c.ILookInStreamPtr` | — |
-| `startPos` | `c.UInt64` | — |
-| `outBuffer` | `@c.Byte` | — |
+| `p` | `@const_CSzAr` | — |
+| `folderIndex` | `UInt32` | — |
+| `stream` | `ILookInStreamPtr` | — |
+| `startPos` | `UInt64` | — |
+| `outBuffer` | `@Byte` | — |
 | `outSize` | `size_t` | — |
-| `allocMain` | `c.ISzAllocPtr` | — |
+| `allocMain` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SzAr_DecodeFolder ( const CSzAr * p , UInt32 folderIndex , ILookInStreamPtr stream , UInt64 startPos , Byte * outBuffer , size_t outSize , ISzAllocPtr allocMain )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SzAr_DecodeFolder`](../archive.lm2#L3595):**
+**Форма вызова [`SzAr_DecodeFolder`](../archive.lm2#L6565):**
 
 ```lm2
 archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -6616,16 +6900,18 @@ archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CSzAr_f932fbdce5` | — |
-| `folderIndex` | `c.UInt32` | — |
+| `p` | `@const_CSzAr` | — |
+| `folderIndex` | `UInt32` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 SzAr_GetFolderUnpackSize ( const CSzAr * p , UInt32 folderIndex )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`SzAr_GetFolderUnpackSize`](../archive.lm2#L3573):**
+**Форма вызова [`SzAr_GetFolderUnpackSize`](../archive.lm2#L6543):**
 
 ```lm2
 archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -6645,16 +6931,16 @@ archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `address` | `@` | — |
 
 ```c
 void SzFree ( ISzAllocPtr p , void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SzFree`](../archive.lm2#L3359):**
+**Форма вызова [`SzFree`](../archive.lm2#L4816):**
 
 ```lm2
 archive\lzma_sdk\SzFree(input_p input_address)
@@ -6674,16 +6960,16 @@ archive\lzma_sdk\SzFree(input_p input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.ISzAllocPtr` | — |
+| `p` | `ISzAllocPtr` | — |
 | `address` | `@` | — |
 
 ```c
 void SzFreeTemp ( ISzAllocPtr p , void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`SzFreeTemp`](../archive.lm2#L3365):**
+**Форма вызова [`SzFreeTemp`](../archive.lm2#L4822):**
 
 ```lm2
 archive\lzma_sdk\SzFreeTemp(input_p input_address)
@@ -6703,16 +6989,18 @@ archive\lzma_sdk\SzFreeTemp(input_p input_address)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.CSzFolder` | — |
-| `sd` | `@c.CSzData` | — |
+| `f` | `@CSzFolder` | — |
+| `sd` | `@CSzData` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes SzGetNextFolderItem ( CSzFolder * f , CSzData * sd )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`SzGetNextFolderItem`](../archive.lm2#L4720):**
+**Форма вызова [`SzGetNextFolderItem`](../archive.lm2#L6000):**
 
 ```lm2
 archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
@@ -6732,15 +7020,17 @@ archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThreadNextGroup` | — |
+| `p` | `@CThreadNextGroup` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned ThreadNextGroup_GetNext ( CThreadNextGroup * p )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`ThreadNextGroup_GetNext`](../archive.lm2#L5943):**
+**Форма вызова [`ThreadNextGroup_GetNext`](../archive.lm2#L7423):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
@@ -6760,17 +7050,17 @@ archive\lzma_sdk\ThreadNextGroup_GetNext(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThreadNextGroup` | — |
-| `numGroups` | `unsigned` | — |
-| `startGroup` | `unsigned` | — |
+| `p` | `@CThreadNextGroup` | — |
+| `numGroups` | `uint` | — |
+| `startGroup` | `uint` | — |
 
 ```c
 void ThreadNextGroup_Init ( CThreadNextGroup * p , unsigned numGroups , unsigned startGroup )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ThreadNextGroup_Init`](../archive.lm2#L4733):**
+**Форма вызова [`ThreadNextGroup_Init`](../archive.lm2#L6013):**
 
 ```lm2
 archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
@@ -6790,15 +7080,17 @@ archive\lzma_sdk\ThreadNextGroup_Init(input_p input_numGroups input_startGroup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
+| `p` | `@CThread` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Close ( CThread * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Close`](../archive.lm2#L5928):**
+**Форма вызова [`Thread_Close`](../archive.lm2#L7408):**
 
 ```lm2
 archive\lzma_sdk\Thread_Close(input_p)
@@ -6818,17 +7110,19 @@ archive\lzma_sdk\Thread_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Create ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Create`](../archive.lm2#L4747):**
+**Форма вызова [`Thread_Create`](../archive.lm2#L6027):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create(input_p input_func input_param)
@@ -6848,18 +7142,20 @@ archive\lzma_sdk\Thread_Create(input_p input_func input_param)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `affinity` | `c.CAffinityMask` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `affinity` | `CAffinityMask` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Create_With_Affinity ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , CAffinityMask affinity )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Create_With_Affinity`](../archive.lm2#L4763):**
+**Форма вызова [`Thread_Create_With_Affinity`](../archive.lm2#L6043):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param input_affinity)
@@ -6879,18 +7175,20 @@ archive\lzma_sdk\Thread_Create_With_Affinity(input_p input_func input_param inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `cpuSet` | `c.lmx_archives_lzma_sdk_readonly_CCpuSet_99dd680e68` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `cpuSet` | `@const_CCpuSet` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Create_With_CpuSet ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , const CCpuSet * cpuSet )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Create_With_CpuSet`](../archive.lm2#L4779):**
+**Форма вызова [`Thread_Create_With_CpuSet`](../archive.lm2#L6059):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_cpuSet)
@@ -6910,19 +7208,21 @@ archive\lzma_sdk\Thread_Create_With_CpuSet(input_p input_func input_param input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
-| `func` | `c.THREAD_FUNC_TYPE` | — |
-| `param` | `c.LPVOID` | — |
-| `group` | `unsigned` | — |
-| `affinityMask` | `c.CAffinityMask` | — |
+| `p` | `@CThread` | — |
+| `func` | `THREAD_FUNC_TYPE` | — |
+| `param` | `LPVOID` | — |
+| `group` | `uint` | — |
+| `affinityMask` | `CAffinityMask` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Create_With_Group ( CThread * p , THREAD_FUNC_TYPE func , LPVOID param , unsigned group , CAffinityMask affinityMask )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Create_With_Group`](../archive.lm2#L4797):**
+**Форма вызова [`Thread_Create_With_Group`](../archive.lm2#L6077):**
 
 ```lm2
 archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_group input_affinityMask)
@@ -6942,15 +7242,17 @@ archive\lzma_sdk\Thread_Create_With_Group(input_p input_func input_param input_g
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CThread` | — |
+| `p` | `@CThread` | — |
+
+**Тип результата LMX:** `WRes`.
 
 ```c
 WRes Thread_Wait_Close ( CThread * p )
 ```
 
-**Native result:** `WRes`.
+**Нативный результат:** `WRes`.
 
-**Форма вызова [`Thread_Wait_Close`](../archive.lm2#L5933):**
+**Форма вызова [`Thread_Wait_Close`](../archive.lm2#L7413):**
 
 ```lm2
 archive\lzma_sdk\Thread_Wait_Close(input_p)
@@ -6970,16 +7272,18 @@ archive\lzma_sdk\Thread_Wait_Close(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzBlock` | — |
-| `header` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CXzBlock` | — |
+| `header` | `@const_Byte` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzBlock_Parse ( CXzBlock * p , const Byte * header )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzBlock_Parse`](../archive.lm2#L4825):**
+**Форма вызова [`XzBlock_Parse`](../archive.lm2#L6105):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_Parse(input_p input_header)
@@ -6999,18 +7303,20 @@ archive\lzma_sdk\XzBlock_Parse(input_p input_header)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzBlock` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `isIndex` | `@c.BoolInt` | — |
-| `headerSizeRes` | `@c.UInt32` | — |
+| `p` | `@CXzBlock` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `isIndex` | `@BoolInt` | — |
+| `headerSizeRes` | `@UInt32` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzBlock_ReadHeader ( CXzBlock * p , ISeqInStreamPtr inStream , BoolInt * isIndex , UInt32 * headerSizeRes )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzBlock_ReadHeader`](../archive.lm2#L4813):**
+**Форма вызова [`XzBlock_ReadHeader`](../archive.lm2#L6093):**
 
 ```lm2
 archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
@@ -7030,16 +7336,18 @@ archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `digest` | `@c.Byte` | — |
+| `p` | `@CXzCheck` | — |
+| `digest` | `@Byte` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int XzCheck_Final ( CXzCheck * p , Byte * digest )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`XzCheck_Final`](../archive.lm2#L4850):**
+**Форма вызова [`XzCheck_Final`](../archive.lm2#L6130):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Final(input_p input_digest)
@@ -7059,16 +7367,16 @@ archive\lzma_sdk\XzCheck_Final(input_p input_digest)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `mode` | `unsigned` | — |
+| `p` | `@CXzCheck` | — |
+| `mode` | `uint` | — |
 
 ```c
 void XzCheck_Init ( CXzCheck * p , unsigned mode )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzCheck_Init`](../archive.lm2#L4861):**
+**Форма вызова [`XzCheck_Init`](../archive.lm2#L6141):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Init(input_p input_mode)
@@ -7088,17 +7396,17 @@ archive\lzma_sdk\XzCheck_Init(input_p input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzCheck` | — |
-| `data` | `c.lmx_archives_lzma_sdk_readonly_void_f4aa7d48b3` | — |
+| `p` | `@CXzCheck` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 
 ```c
 void XzCheck_Update ( CXzCheck * p , const void * data , size_t size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzCheck_Update`](../archive.lm2#L4838):**
+**Форма вызова [`XzCheck_Update`](../archive.lm2#L6118):**
 
 ```lm2
 archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
@@ -7118,15 +7426,15 @@ archive\lzma_sdk\XzCheck_Update(input_p input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzDecMtProps` | — |
+| `p` | `@CXzDecMtProps` | — |
 
 ```c
 void XzDecMtProps_Init ( CXzDecMtProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzDecMtProps_Init`](../archive.lm2#L5952):**
+**Форма вызова [`XzDecMtProps_Init`](../archive.lm2#L7432):**
 
 ```lm2
 archive\lzma_sdk\XzDecMtProps_Init(input_p)
@@ -7146,16 +7454,18 @@ archive\lzma_sdk\XzDecMtProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | XzDecMt использует CAlignOffsetAlloc для address, выделенных с помощью (alloc). |
-| `allocMid` | `c.ISzAllocPtr` | для больших выделений лучше использовать выровненное распределение |
+| `alloc` | `ISzAllocPtr` | XzDecMt использует CAlignOffsetAlloc для address, выделенных с помощью (alloc). |
+| `allocMid` | `ISzAllocPtr` | для больших выделений лучше использовать выровненное распределение |
+
+**Тип результата LMX:** `CXzDecMtHandle`.
 
 ```c
 CXzDecMtHandle XzDecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 ```
 
-**Native result:** `CXzDecMtHandle`.
+**Нативный результат:** `CXzDecMtHandle`.
 
-**Форма вызова [`XzDecMt_Create`](../archive.lm2#L2879):**
+**Форма вызова [`XzDecMt_Create`](../archive.lm2#L4099):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
@@ -7173,15 +7483,17 @@ archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzDecMtHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzDecMtProps_1895e5f37d` | — |
-| `outDataSize` | `c.lmx_archives_lzma_sdk_readonly_UInt64_b850867fd2` | NULL означает, что значение не задано |
+| `p` | `CXzDecMtHandle` | — |
+| `props` | `@const_CXzDecMtProps` | — |
+| `outDataSize` | `@const_UInt64` | NULL означает, что значение не задано |
 | `finishMode` | `int` | 0 — частичная распаковка разрешена; 1 — xz stream(s) должны быть завершены |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `stat` | `@c.CXzStatInfo` | Выход: результаты и статистика декодирования |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `stat` | `@CXzStatInfo` | Выход: результаты и статистика декодирования |
 | `isMT` | `@int` | Выходной признак: 0 означает использование однопоточной версии (ST), 1 — многопоточной версии (MT). |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , CXzStatInfo * stat , int * isMT , ICompressProgressPtr progress )
@@ -7193,9 +7505,9 @@ SZ_OK — проверка отсутствия ошибок также выво
 
 SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_NO_ARCHIVE — это не архив xz SZ_ERROR_ARCHIVE — ошибка заголовков SZ_ERROR_DATA — ошибка данных SZ_ERROR_UNSUPPORTED — неподдерживаемый method или свойства method SZ_ERROR_CRC        - CRC Error SZ_ERROR_INPUT_EOF — требуется больше входных данных SZ_ERROR_WRITE - ошибка ISeqOutStream (SZ_ERROR_READ) - ошибки ISeqInStream (SZ_ERROR_PROGRESS) - ошибки ICompressProgress SZ_ERROR_THREAD - ошибка в многопоточных function MY_SRes_HRESULT_FROM_WRes(WRes_error) - ошибка в многопоточной function
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzDecMt_Decode`](../archive.lm2#L3207):**
+**Форма вызова [`XzDecMt_Decode`](../archive.lm2#L4664):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -7213,15 +7525,15 @@ archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_fini
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzDecMtHandle` | — |
+| `p` | `CXzDecMtHandle` | — |
 
 ```c
 void XzDecMt_Destroy ( CXzDecMtHandle p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzDecMt_Destroy`](../archive.lm2#L2792):**
+**Форма вызова [`XzDecMt_Destroy`](../archive.lm2#L3742):**
 
 ```lm2
 archive\lzma_sdk\XzDecMt_Destroy(input_p)
@@ -7241,8 +7553,10 @@ archive\lzma_sdk\XzDecMt_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alloc` | `c.ISzAllocPtr` | — |
-| `allocBig` | `c.ISzAllocPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+| `allocBig` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `CXzEncHandle`.
 
 ```c
 CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
@@ -7250,9 +7564,9 @@ CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 
 Z7_DECLARE_HANDLE(CXzEncHandle)
 
-**Native result:** `CXzEncHandle`.
+**Нативный результат:** `CXzEncHandle`.
 
-**Форма вызова [`XzEnc_Create`](../archive.lm2#L2856):**
+**Форма вызова [`XzEnc_Create`](../archive.lm2#L4076):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
@@ -7270,15 +7584,15 @@ archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
+| `p` | `CXzEncHandle` | — |
 
 ```c
 void XzEnc_Destroy ( CXzEncHandle p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzEnc_Destroy`](../archive.lm2#L2801):**
+**Форма вызова [`XzEnc_Destroy`](../archive.lm2#L3771):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Destroy(input_p)
@@ -7298,18 +7612,20 @@ archive\lzma_sdk\XzEnc_Destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `p` | `CXzEncHandle` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzEnc_Encode ( CXzEncHandle p , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , ICompressProgressPtr progress )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzEnc_Encode`](../archive.lm2#L3223):**
+**Форма вызова [`XzEnc_Encode`](../archive.lm2#L4680):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
@@ -7329,16 +7645,16 @@ archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `expectedDataSiize` | `c.UInt64` | — |
+| `p` | `CXzEncHandle` | — |
+| `expectedDataSiize` | `UInt64` | — |
 
 ```c
 void XzEnc_SetDataSize ( CXzEncHandle p , UInt64 expectedDataSiize )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzEnc_SetDataSize`](../archive.lm2#L3234):**
+**Форма вызова [`XzEnc_SetDataSize`](../archive.lm2#L4691):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -7358,16 +7674,18 @@ archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.CXzEncHandle` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzProps_592055ff97` | — |
+| `p` | `CXzEncHandle` | — |
+| `props` | `@const_CXzProps` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzEnc_SetProps ( CXzEncHandle p , const CXzProps * props )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzEnc_SetProps`](../archive.lm2#L3246):**
+**Форма вызова [`XzEnc_SetProps`](../archive.lm2#L4703):**
 
 ```lm2
 archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
@@ -7387,15 +7705,15 @@ archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzFilterProps` | — |
+| `p` | `@CXzFilterProps` | — |
 
 ```c
 void XzFilterProps_Init ( CXzFilterProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzFilterProps_Init`](../archive.lm2#L5961):**
+**Форма вызова [`XzFilterProps_Init`](../archive.lm2#L7441):**
 
 ```lm2
 archive\lzma_sdk\XzFilterProps_Init(input_p)
@@ -7415,15 +7733,17 @@ archive\lzma_sdk\XzFilterProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.CXzStreamFlags` | — |
+| `f` | `CXzStreamFlags` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned XzFlags_GetCheckSize ( CXzStreamFlags f )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`XzFlags_GetCheckSize`](../archive.lm2#L2811):**
+**Форма вызова [`XzFlags_GetCheckSize`](../archive.lm2#L3831):**
 
 ```lm2
 archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
@@ -7443,15 +7763,15 @@ archive\lzma_sdk\XzFlags_GetCheckSize(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzProps` | — |
+| `p` | `@CXzProps` | — |
 
 ```c
 void XzProps_Init ( CXzProps * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzProps_Init`](../archive.lm2#L5970):**
+**Форма вызова [`XzProps_Init`](../archive.lm2#L7450):**
 
 ```lm2
 archive\lzma_sdk\XzProps_Init(input_p)
@@ -7471,15 +7791,15 @@ archive\lzma_sdk\XzProps_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzStatInfo` | — |
+| `p` | `@CXzStatInfo` | — |
 
 ```c
 void XzStatInfo_Clear ( CXzStatInfo * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzStatInfo_Clear`](../archive.lm2#L5979):**
+**Форма вызова [`XzStatInfo_Clear`](../archive.lm2#L7459):**
 
 ```lm2
 archive\lzma_sdk\XzStatInfo_Clear(input_p)
@@ -7499,14 +7819,16 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
+| `p` | `@CXzUnpacker` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
 | `srcFinished` | `int` | — |
-| `finishMode` | `c.ECoderFinishMode` | Имеет значение только при достижении предела вывода (*destLen). CODER_FINISH_ANY — использовать наименьшее число входных байтов. CODER_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
-| `status` | `@c.ECoderStatus` | CODER_STATUS_NOT_FINISHED; CODER_STATUS_NEEDS_MORE_INPUT — декодер возвращает это значение в двух случаях: 1) для завершения текущего потока xz нужны дополнительные входные данные; 2) поток xz успешно завершён, но декодер поддерживает несколько последовательно соединённых потоков и ожидает данные следующего. XzUnpacker_IsStreamWasFinished() позволяет проверить успешное завершение последнего потока xz. |
+| `finishMode` | `ECoderFinishMode` | Имеет значение только при достижении предела вывода (*destLen). CODER_FINISH_ANY — использовать наименьшее число входных байтов. CODER_FINISH_END — после декодирования прочитать маркер конца потока EndOfStream. |
+| `status` | `@ECoderStatus` | CODER_STATUS_NOT_FINISHED; CODER_STATUS_NEEDS_MORE_INPUT — декодер возвращает это значение в двух случаях: 1) для завершения текущего потока xz нужны дополнительные входные данные; 2) поток xz успешно завершён, но декодер поддерживает несколько последовательно соединённых потоков и ожидает данные следующего. XzUnpacker_IsStreamWasFinished() позволяет проверить успешное завершение последнего потока xz. |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzUnpacker_Code ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , int srcFinished , ECoderFinishMode finishMode , ECoderStatus * status )
@@ -7529,7 +7851,7 @@ SZ_ERROR_NO_ARCHIVE — ошибка с заголовком stream xz по од
 — Размер заполнения stream не кратен четырем byte.
 Эту ошибку можно получить, если stream xz был завершен и stream содержит другие данные. В этом случае вы можете вызвать function XzUnpacker_GetExtraSize(), чтобы получить реальный размер stream xz.
 
-**Форма вызова [`XzUnpacker_Code`](../archive.lm2#L4943):**
+**Форма вызова [`XzUnpacker_Code`](../archive.lm2#L6250):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
@@ -7547,21 +7869,23 @@ archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `dest` | `@c.Byte` | — |
-| `destLen` | `@c.SizeT` | — |
-| `src` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
-| `srcLen` | `@c.SizeT` | — |
-| `finishMode` | `c.ECoderFinishMode` | — |
-| `status` | `@c.ECoderStatus` | — |
+| `p` | `@CXzUnpacker` | — |
+| `dest` | `@Byte` | — |
+| `destLen` | `@SizeT` | — |
+| `src` | `@const_Byte` | — |
+| `srcLen` | `@SizeT` | — |
+| `finishMode` | `ECoderFinishMode` | — |
+| `status` | `@ECoderStatus` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes XzUnpacker_CodeFull ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ECoderFinishMode finishMode , ECoderStatus * status )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`XzUnpacker_CodeFull`](../archive.lm2#L4965):**
+**Форма вызова [`XzUnpacker_CodeFull`](../archive.lm2#L6209):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -7581,16 +7905,16 @@ archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `alloc` | `c.ISzAllocPtr` | лучше выровнено для распределения строк cache |
+| `p` | `@CXzUnpacker` | — |
+| `alloc` | `ISzAllocPtr` | лучше выровнено для распределения строк cache |
 
 ```c
 void XzUnpacker_Construct ( CXzUnpacker * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzUnpacker_Construct`](../archive.lm2#L4907):**
+**Форма вызова [`XzUnpacker_Construct`](../archive.lm2#L6187):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
@@ -7608,15 +7932,15 @@ archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_Free ( CXzUnpacker * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzUnpacker_Free`](../archive.lm2#L5997):**
+**Форма вызова [`XzUnpacker_Free`](../archive.lm2#L7477):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Free(input_p)
@@ -7636,7 +7960,9 @@ archive\lzma_sdk\XzUnpacker_Free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
@@ -7647,9 +7973,9 @@ XzUnpacker_GetExtraSize() возвращает количество неподт
 Вызовите XzUnpacker_GetExtraSize() после function XzUnpacker_Code(), чтобы определить реальный размер stream xz в двух случаях, если XzUnpacker_Code() возвращает:
 res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT res == SZ_ERROR_NO_ARCHIVE
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`XzUnpacker_GetExtraSize`](../archive.lm2#L2958):**
+**Форма вызова [`XzUnpacker_GetExtraSize`](../archive.lm2#L7578):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -7667,15 +7993,15 @@ archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_Init ( CXzUnpacker * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzUnpacker_Init`](../archive.lm2#L6002):**
+**Форма вызова [`XzUnpacker_Init`](../archive.lm2#L7482):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_Init(input_p)
@@ -7695,15 +8021,17 @@ archive\lzma_sdk\XzUnpacker_Init(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt XzUnpacker_IsBlockFinished ( const CXzUnpacker * p )
 ```
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`XzUnpacker_IsBlockFinished`](../archive.lm2#L2939):**
+**Форма вызова [`XzUnpacker_IsBlockFinished`](../archive.lm2#L7559):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
@@ -7723,7 +8051,9 @@ archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzUnpacker_3338586507` | — |
+| `p` | `@const_CXzUnpacker` | — |
+
+**Тип результата LMX:** `BoolInt`.
 
 ```c
 BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
@@ -7731,9 +8061,9 @@ BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 
 Если вы декодируете полный stream(и) xz, то вы можете вызвать XzUnpacker_IsStreamWasFinished() после успешного XzUnpacker_CodeFull() или после последнего вызова XzUnpacker_Code().
 
-**Native result:** `BoolInt`.
+**Нативный результат:** `BoolInt`.
 
-**Форма вызова [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L2946):**
+**Форма вызова [`XzUnpacker_IsStreamWasFinished`](../archive.lm2#L7566):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
@@ -7751,7 +8081,7 @@ archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
+| `p` | `@CXzUnpacker` | — |
 
 ```c
 void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
@@ -7759,9 +8089,9 @@ void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 
 для случайного декодирования блоков: XzUnpacker_Init(); установите CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L6009):**
+**Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../archive.lm2#L7489):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
@@ -7779,17 +8109,17 @@ archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzUnpacker` | — |
-| `outBuf` | `@c.Byte` | — |
+| `p` | `@CXzUnpacker` | — |
+| `outBuf` | `@Byte` | — |
 | `outBufSize` | `size_t` | — |
 
 ```c
 void XzUnpacker_SetOutBuf ( CXzUnpacker * p , Byte * outBuf , size_t outBufSize )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XzUnpacker_SetOutBuf`](../archive.lm2#L4978):**
+**Форма вызова [`XzUnpacker_SetOutBuf`](../archive.lm2#L6263):**
 
 ```lm2
 archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
@@ -7809,15 +8139,15 @@ archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzStream` | — |
+| `p` | `@CXzStream` | — |
 
 ```c
 void Xz_Construct ( CXzStream * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Xz_Construct`](../archive.lm2#L5988):**
+**Форма вызова [`Xz_Construct`](../archive.lm2#L7468):**
 
 ```lm2
 archive\lzma_sdk\Xz_Construct(input_p)
@@ -7837,18 +8167,20 @@ archive\lzma_sdk\Xz_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outStream` | `c.ISeqOutStreamPtr` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
-| `props` | `c.lmx_archives_lzma_sdk_readonly_CXzProps_592055ff97` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+| `props` | `@const_CXzProps` | — |
+| `progress` | `ICompressProgressPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xz_Encode ( ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , const CXzProps * props , ICompressProgressPtr progress )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xz_Encode`](../archive.lm2#L3348):**
+**Форма вызова [`Xz_Encode`](../archive.lm2#L4805):**
 
 ```lm2
 archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
@@ -7868,15 +8200,17 @@ archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_prog
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `outStream` | `c.ISeqOutStreamPtr` | — |
+| `outStream` | `ISeqOutStreamPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xz_EncodeEmpty ( ISeqOutStreamPtr outStream )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xz_EncodeEmpty`](../archive.lm2#L2831):**
+**Форма вызова [`Xz_EncodeEmpty`](../archive.lm2#L4031):**
 
 ```lm2
 archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
@@ -7896,16 +8230,16 @@ archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzStream` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzStream` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Xz_Free ( CXzStream * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Xz_Free`](../archive.lm2#L4896):**
+**Форма вызова [`Xz_Free`](../archive.lm2#L6176):**
 
 ```lm2
 archive\lzma_sdk\Xz_Free(input_p input_alloc)
@@ -7925,15 +8259,17 @@ archive\lzma_sdk\Xz_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzStream_40406058db` | — |
+| `p` | `@const_CXzStream` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 Xz_GetPackSize ( const CXzStream * p )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`Xz_GetPackSize`](../archive.lm2#L2924):**
+**Форма вызова [`Xz_GetPackSize`](../archive.lm2#L7544):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetPackSize(input_p)
@@ -7953,15 +8289,17 @@ archive\lzma_sdk\Xz_GetPackSize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzStream_40406058db` | — |
+| `p` | `@const_CXzStream` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 Xz_GetUnpackSize ( const CXzStream * p )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`Xz_GetUnpackSize`](../archive.lm2#L2929):**
+**Форма вызова [`Xz_GetUnpackSize`](../archive.lm2#L7549):**
 
 ```lm2
 archive\lzma_sdk\Xz_GetUnpackSize(input_p)
@@ -7981,16 +8319,18 @@ archive\lzma_sdk\Xz_GetUnpackSize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzStreamFlags` | — |
-| `buf` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@CXzStreamFlags` | — |
+| `buf` | `@const_Byte` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xz_ParseHeader ( CXzStreamFlags * p , const Byte * buf )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xz_ParseHeader`](../archive.lm2#L4885):**
+**Форма вызова [`Xz_ParseHeader`](../archive.lm2#L6165):**
 
 ```lm2
 archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
@@ -8010,16 +8350,18 @@ archive\lzma_sdk\Xz_ParseHeader(input_p input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzStreamFlags` | — |
-| `inStream` | `c.ISeqInStreamPtr` | — |
+| `p` | `@CXzStreamFlags` | — |
+| `inStream` | `ISeqInStreamPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xz_ReadHeader ( CXzStreamFlags * p , ISeqInStreamPtr inStream )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xz_ReadHeader`](../archive.lm2#L4873):**
+**Форма вызова [`Xz_ReadHeader`](../archive.lm2#L6153):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
@@ -8039,9 +8381,11 @@ archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_Byte_955c967446` | — |
+| `p` | `@const_Byte` | — |
 | `maxSize` | `size_t` | — |
-| `value` | `@c.UInt64` | — |
+| `value` | `@UInt64` | — |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_unsigned`.
 
 ```c
 EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64 * value )
@@ -8049,9 +8393,9 @@ EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64
 
 Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
 
-**Native result:** `EXTERN_C_BEGIN unsigned`.
+**Нативный результат:** `EXTERN_C_BEGIN unsigned`.
 
-**Форма вызова [`Xz_ReadVarInt`](../archive.lm2#L3515):**
+**Форма вызова [`Xz_ReadVarInt`](../archive.lm2#L6485):**
 
 ```lm2
 archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
@@ -8069,18 +8413,20 @@ archive\lzma_sdk\Xz_ReadVarInt(input_p input_maxSize input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.IStateCoder` | — |
-| `id` | `c.UInt64` | — |
-| `func` | `c.Xz_Func_BcFilterStateBase_Filter` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@IStateCoder` | — |
+| `id` | `UInt64` | — |
+| `func` | `Xz_Func_BcFilterStateBase_Filter` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xz_StateCoder_Bc_SetFromMethod_Func ( IStateCoder * p , UInt64 id , Xz_Func_BcFilterStateBase_Filter func , ISzAllocPtr alloc )
 ```
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L5025):**
+**Форма вызова [`Xz_StateCoder_Bc_SetFromMethod_Func`](../archive.lm2#L6310):**
 
 ```lm2
 archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func input_alloc)
@@ -8100,16 +8446,18 @@ archive\lzma_sdk\Xz_StateCoder_Bc_SetFromMethod_Func(input_p input_id input_func
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `@c.Byte` | — |
-| `v` | `c.UInt64` | — |
+| `buf` | `@Byte` | — |
+| `v` | `UInt64` | — |
+
+**Тип результата LMX:** `uint`.
 
 ```c
 unsigned Xz_WriteVarInt ( Byte * buf , UInt64 v )
 ```
 
-**Native result:** `unsigned`.
+**Нативный результат:** `unsigned`.
 
-**Форма вызова [`Xz_WriteVarInt`](../archive.lm2#L3849):**
+**Форма вызова [`Xz_WriteVarInt`](../archive.lm2#L5121):**
 
 ```lm2
 archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
@@ -8129,15 +8477,15 @@ archive\lzma_sdk\Xz_WriteVarInt(input_buf input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
+| `p` | `@CXzs` | — |
 
 ```c
 void Xzs_Construct ( CXzs * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Xzs_Construct`](../archive.lm2#L6018):**
+**Форма вызова [`Xzs_Construct`](../archive.lm2#L7498):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Construct(input_p)
@@ -8157,16 +8505,16 @@ archive\lzma_sdk\Xzs_Construct(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzs` | — |
+| `alloc` | `ISzAllocPtr` | — |
 
 ```c
 void Xzs_Free ( CXzs * p , ISzAllocPtr alloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`Xzs_Free`](../archive.lm2#L5009):**
+**Форма вызова [`Xzs_Free`](../archive.lm2#L6294):**
 
 ```lm2
 archive\lzma_sdk\Xzs_Free(input_p input_alloc)
@@ -8186,15 +8534,17 @@ archive\lzma_sdk\Xzs_Free(input_p input_alloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzs_9c9388fd52` | — |
+| `p` | `@const_CXzs` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 Xzs_GetNumBlocks ( const CXzs * p )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`Xzs_GetNumBlocks`](../archive.lm2#L2968):**
+**Форма вызова [`Xzs_GetNumBlocks`](../archive.lm2#L7588):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
@@ -8214,15 +8564,17 @@ archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_archives_lzma_sdk_readonly_CXzs_9c9388fd52` | — |
+| `p` | `@const_CXzs` | — |
+
+**Тип результата LMX:** `UInt64`.
 
 ```c
 UInt64 Xzs_GetUnpackSize ( const CXzs * p )
 ```
 
-**Native result:** `UInt64`.
+**Нативный результат:** `UInt64`.
 
-**Форма вызова [`Xzs_GetUnpackSize`](../archive.lm2#L2973):**
+**Форма вызова [`Xzs_GetUnpackSize`](../archive.lm2#L7593):**
 
 ```lm2
 archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
@@ -8242,11 +8594,13 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.CXzs` | — |
-| `inStream` | `c.ILookInStreamPtr` | — |
-| `startOffset` | `@c.Int64` | — |
-| `progress` | `c.ICompressProgressPtr` | — |
-| `alloc` | `c.ISzAllocPtr` | — |
+| `p` | `@CXzs` | — |
+| `inStream` | `ILookInStreamPtr` | — |
+| `startOffset` | `@Int64` | — |
+| `progress` | `ICompressProgressPtr` | — |
+| `alloc` | `ISzAllocPtr` | — |
+
+**Тип результата LMX:** `SRes`.
 
 ```c
 SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffset , ICompressProgressPtr progress , ISzAllocPtr alloc )
@@ -8254,9 +8608,9 @@ SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffs
 
 Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
 
-**Native result:** `SRes`.
+**Нативный результат:** `SRes`.
 
-**Форма вызова [`Xzs_ReadBackward`](../archive.lm2#L4998):**
+**Форма вызова [`Xzs_ReadBackward`](../archive.lm2#L6283):**
 
 ```lm2
 archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input_progress input_alloc)
@@ -8276,13 +8630,15 @@ archive\lzma_sdk\Xzs_ReadBackward(input_p input_inStream input_startOffset input
 |---|---|---|
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * z7_AlignedAlloc ( size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`z7_AlignedAlloc`](../archive.lm2#L6062):**
+**Форма вызова [`z7_AlignedAlloc`](../archive.lm2#L7613):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedAlloc(input_size)
@@ -8308,9 +8664,9 @@ archive\lzma_sdk\z7_AlignedAlloc(input_size)
 void z7_AlignedFree ( void * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`z7_AlignedFree`](../archive.lm2#L5353):**
+**Форма вызова [`z7_AlignedFree`](../archive.lm2#L6833):**
 
 ```lm2
 archive\lzma_sdk\z7_AlignedFree(input_p)
@@ -8330,18 +8686,20 @@ archive\lzma_sdk\z7_AlignedFree(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
-| `state` | `@c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+| `state` | `@UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConvSt_X86_Dec ( Byte * data , SizeT size , UInt32 pc , UInt32 * state )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L3829):**
+**Форма вызова [`z7_BranchConvSt_X86_Dec`](../archive.lm2#L5101):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_state)
@@ -8361,18 +8719,20 @@ archive\lzma_sdk\z7_BranchConvSt_X86_Dec(input_data input_size input_pc input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
-| `state` | `@c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+| `state` | `@UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConvSt_X86_Enc ( Byte * data , SizeT size , UInt32 pc , UInt32 * state )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L3837):**
+**Форма вызова [`z7_BranchConvSt_X86_Enc`](../archive.lm2#L5109):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
@@ -8392,17 +8752,19 @@ archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM64_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L3722):**
+**Форма вызова [`z7_BranchConv_ARM64_Dec`](../archive.lm2#L4994):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
@@ -8422,17 +8784,19 @@ archive\lzma_sdk\z7_BranchConv_ARM64_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM64_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L3729):**
+**Форма вызова [`z7_BranchConv_ARM64_Enc`](../archive.lm2#L5001):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
@@ -8452,17 +8816,19 @@ archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARMT_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L3736):**
+**Форма вызова [`z7_BranchConv_ARMT_Dec`](../archive.lm2#L5008):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
@@ -8482,17 +8848,19 @@ archive\lzma_sdk\z7_BranchConv_ARMT_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARMT_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L3743):**
+**Форма вызова [`z7_BranchConv_ARMT_Enc`](../archive.lm2#L5015):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
@@ -8512,17 +8880,19 @@ archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARM_Dec`](../archive.lm2#L3750):**
+**Форма вызова [`z7_BranchConv_ARM_Dec`](../archive.lm2#L5022):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
@@ -8542,17 +8912,19 @@ archive\lzma_sdk\z7_BranchConv_ARM_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_ARM_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_ARM_Enc`](../archive.lm2#L3757):**
+**Форма вызова [`z7_BranchConv_ARM_Enc`](../archive.lm2#L5029):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
@@ -8572,17 +8944,19 @@ archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_IA64_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_IA64_Dec`](../archive.lm2#L3764):**
+**Форма вызова [`z7_BranchConv_IA64_Dec`](../archive.lm2#L5036):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
@@ -8602,17 +8976,19 @@ archive\lzma_sdk\z7_BranchConv_IA64_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_IA64_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_IA64_Enc`](../archive.lm2#L3771):**
+**Форма вызова [`z7_BranchConv_IA64_Enc`](../archive.lm2#L5043):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
@@ -8632,17 +9008,19 @@ archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_PPC_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_PPC_Dec`](../archive.lm2#L3778):**
+**Форма вызова [`z7_BranchConv_PPC_Dec`](../archive.lm2#L5050):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
@@ -8662,17 +9040,19 @@ archive\lzma_sdk\z7_BranchConv_PPC_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_PPC_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_PPC_Enc`](../archive.lm2#L3785):**
+**Форма вызова [`z7_BranchConv_PPC_Enc`](../archive.lm2#L5057):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
@@ -8692,17 +9072,19 @@ archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_RISCV_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L3792):**
+**Форма вызова [`z7_BranchConv_RISCV_Dec`](../archive.lm2#L5064):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
@@ -8722,17 +9104,19 @@ archive\lzma_sdk\z7_BranchConv_RISCV_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_RISCV_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L3799):**
+**Форма вызова [`z7_BranchConv_RISCV_Enc`](../archive.lm2#L5071):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
@@ -8752,17 +9136,19 @@ archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_SPARC_Dec ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L3806):**
+**Форма вызова [`z7_BranchConv_SPARC_Dec`](../archive.lm2#L5078):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
@@ -8782,17 +9168,19 @@ archive\lzma_sdk\z7_BranchConv_SPARC_Dec(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.Byte` | — |
-| `size` | `c.SizeT` | — |
-| `pc` | `c.UInt32` | — |
+| `data` | `@Byte` | — |
+| `size` | `SizeT` | — |
+| `pc` | `UInt32` | — |
+
+**Тип результата LMX:** `@Byte`.
 
 ```c
 Byte * z7_BranchConv_SPARC_Enc ( Byte * data , SizeT size , UInt32 pc )
 ```
 
-**Native result:** `Byte *`.
+**Нативный результат:** `Byte *`.
 
-**Форма вызова [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L3813):**
+**Форма вызова [`z7_BranchConv_SPARC_Enc`](../archive.lm2#L5085):**
 
 ```lm2
 archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
@@ -8812,15 +9200,17 @@ archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `algo` | `unsigned` | — |
+| `algo` | `uint` | — |
+
+**Тип результата LMX:** `Z7_CRC_UPDATE_FUNC`.
 
 ```c
 Z7_CRC_UPDATE_FUNC z7_GetFunc_CrcUpdate ( unsigned algo )
 ```
 
-**Native result:** `Z7_CRC_UPDATE_FUNC`.
+**Нативный результат:** `Z7_CRC_UPDATE_FUNC`.
 
-**Форма вызова [`z7_GetFunc_CrcUpdate`](../archive.lm2#L6072):**
+**Форма вызова [`z7_GetFunc_CrcUpdate`](../archive.lm2#L7636):**
 
 ```lm2
 archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
@@ -8840,7 +9230,7 @@ archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `flags` | `c.UInt32` | — |
+| `flags` | `UInt32` | — |
 | `pageSize` | `size_t` | — |
 | `threshold` | `size_t` | — |
 
@@ -8848,9 +9238,9 @@ archive\lzma_sdk\z7_GetFunc_CrcUpdate(input_algo)
 void z7_LargePage_Set ( UInt32 flags , size_t pageSize , size_t threshold )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`z7_LargePage_Set`](../archive.lm2#L3457):**
+**Форма вызова [`z7_LargePage_Set`](../archive.lm2#L4926):**
 
 ```lm2
 archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
@@ -8870,8 +9260,10 @@ archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.UInt16` | — |
+| `data` | `@UInt16` | — |
 | `numItems` | `size_t` | — |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_void`.
 
 ```c
 EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
@@ -8879,9 +9271,9 @@ EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 
 SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
 
-**Native result:** `EXTERN_C_BEGIN void`.
+**Нативный результат:** `EXTERN_C_BEGIN void`.
 
-**Форма вызова [`z7_SwapBytes2`](../archive.lm2#L5038):**
+**Форма вызова [`z7_SwapBytes2`](../archive.lm2#L6323):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
@@ -8899,16 +9291,16 @@ archive\lzma_sdk\z7_SwapBytes2(input_data input_numItems)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `@c.UInt32` | — |
+| `data` | `@UInt32` | — |
 | `numItems` | `size_t` | — |
 
 ```c
 void z7_SwapBytes4 ( UInt32 * data , size_t numItems )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`z7_SwapBytes4`](../archive.lm2#L5145):**
+**Форма вызова [`z7_SwapBytes4`](../archive.lm2#L6430):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
@@ -8932,9 +9324,9 @@ archive\lzma_sdk\z7_SwapBytes4(input_data input_numItems)
 void z7_SwapBytesPrepare ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`z7_SwapBytesPrepare`](../archive.lm2#L5320):**
+**Форма вызова [`z7_SwapBytesPrepare`](../archive.lm2#L6791):**
 
 ```lm2
 archive\lzma_sdk\z7_SwapBytesPrepare()
@@ -8954,9 +9346,11 @@ archive\lzma_sdk\z7_SwapBytesPrepare()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
+| `name` | `const_char_ptr` | — |
 | `buf` | `@` | — |
 | `bufSize` | `@size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
@@ -8964,9 +9358,9 @@ int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 
 MY_HWCAP_CHECK_FUNC (SHA3)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`z7_sysctlbyname_Get`](../archive.lm2#L3610):**
+**Форма вызова [`z7_sysctlbyname_Get`](../archive.lm2#L4968):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
@@ -8984,16 +9378,18 @@ archive\lzma_sdk\z7_sysctlbyname_Get(input_name input_buf input_bufSize)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_archives_lzma_sdk_readonly_char_993d10e7b7` | — |
-| `val` | `@c.UInt32` | — |
+| `name` | `const_char_ptr` | — |
+| `val` | `@UInt32` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int z7_sysctlbyname_Get_UInt32 ( const char * name , UInt32 * val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L3622):**
+**Форма вызова [`z7_sysctlbyname_Get_UInt32`](../archive.lm2#L4953):**
 
 ```lm2
 archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
@@ -9013,16 +9409,18 @@ archive\lzma_sdk\z7_sysctlbyname_Get_UInt32(input_name input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_archives_lzma_sdk_UInt32_4_3bdfdf686c` | — |
-| `function` | `c.UInt32` | — |
+| `a` | `UInt32_array_4` | — |
+| `function` | `UInt32` | — |
+
+**Тип результата LMX:** `EXTERN_C_BEGIN_void_Z7_FASTCALL`.
 
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL z7_x86_cpuid ( UInt32 a [ 4 ] , UInt32 function )
 ```
 
-**Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
+**Нативный результат:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
-**Форма вызова [`z7_x86_cpuid`](../archive.lm2#L3484):**
+**Форма вызова [`z7_x86_cpuid`](../archive.lm2#L4886):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
@@ -9042,13 +9440,15 @@ archive\lzma_sdk\z7_x86_cpuid(input_a input_function)
 
 Без аргументов.
 
+**Тип результата LMX:** `UInt32_Z7_FASTCALL`.
+
 ```c
 UInt32 Z7_FASTCALL z7_x86_cpuid_GetMaxFunc ( void )
 ```
 
-**Native result:** `UInt32 Z7_FASTCALL`.
+**Нативный результат:** `UInt32 Z7_FASTCALL`.
 
-**Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L5287):**
+**Форма вызова [`z7_x86_cpuid_GetMaxFunc`](../archive.lm2#L6767):**
 
 ```lm2
 archive\lzma_sdk\z7_x86_cpuid_GetMaxFunc()

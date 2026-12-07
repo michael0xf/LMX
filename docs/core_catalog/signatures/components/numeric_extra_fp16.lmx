@@ -3,27 +3,27 @@
 
 C99Signatures_numeric_extra_fp16:
     Facades:
-        fp16_alt_from_fp32_value :: number\float\fp16\float\f_to_c_uint16_t
-        fp16_alt_to_fp32_bits :: number\float\fp16\c_uint16_t\h_to_c_uint32_t
-        fp16_alt_to_fp32_value :: number\float\fp16\c_uint16_t\h_to_float
-        fp16_ieee_from_fp32_value :: number\float\fp16\float\f_to_c_uint16_t
-        fp16_ieee_to_fp32_bits :: number\float\fp16\c_uint16_t\h_to_c_uint32_t
-        fp16_ieee_to_fp32_value :: number\float\fp16\c_uint16_t\h_to_float
-        lmx_fp16_alt_from_float :: number\float\fp16\float\value_to_c_uint16_t
-        lmx_fp16_alt_to_float :: number\float\fp16\c_uint16_t\encoded_to_float
-        lmx_fp16_ieee_from_float :: number\float\fp16\float\value_to_c_uint16_t
-        lmx_fp16_ieee_to_float :: number\float\fp16\c_uint16_t\encoded_to_float
+        fp16_alt_from_fp32_value :: number\float\fp16\float\f_to_uint16_t
+        fp16_alt_to_fp32_bits :: number\float\fp16\uint16_t\h_to_uint32_t
+        fp16_alt_to_fp32_value :: number\float\fp16\uint16_t\h_to_float
+        fp16_ieee_from_fp32_value :: number\float\fp16\float\f_to_uint16_t
+        fp16_ieee_to_fp32_bits :: number\float\fp16\uint16_t\h_to_uint32_t
+        fp16_ieee_to_fp32_value :: number\float\fp16\uint16_t\h_to_float
+        lmx_fp16_alt_from_float :: number\float\fp16\float\value_to_uint16_t
+        lmx_fp16_alt_to_float :: number\float\fp16\uint16_t\encoded_to_float
+        lmx_fp16_ieee_from_float :: number\float\fp16\float\value_to_uint16_t
+        lmx_fp16_ieee_to_float :: number\float\fp16\uint16_t\encoded_to_float
     Native:
-        fp16_alt_from_fp32_value :: number\float\fp16\float\f_to_c_uint16_t
-        fp16_alt_to_fp32_bits :: number\float\fp16\c_uint16_t\h_to_c_uint32_t
-        fp16_alt_to_fp32_value :: number\float\fp16\c_uint16_t\h_to_float
-        fp16_ieee_from_fp32_value :: number\float\fp16\float\f_to_c_uint16_t
-        fp16_ieee_to_fp32_bits :: number\float\fp16\c_uint16_t\h_to_c_uint32_t
-        fp16_ieee_to_fp32_value :: number\float\fp16\c_uint16_t\h_to_float
-        lmx_fp16_alt_from_float :: number\float\fp16\float\value_to_c_uint16_t
-        lmx_fp16_alt_to_float :: number\float\fp16\c_uint16_t\encoded_to_float
-        lmx_fp16_ieee_from_float :: number\float\fp16\float\value_to_c_uint16_t
-        lmx_fp16_ieee_to_float :: number\float\fp16\c_uint16_t\encoded_to_float
+        fp16_alt_from_fp32_value :: number\float\fp16\float\f_to_uint16_t
+        fp16_alt_to_fp32_bits :: number\float\fp16\uint16_t\h_to_uint32_t
+        fp16_alt_to_fp32_value :: number\float\fp16\uint16_t\h_to_float
+        fp16_ieee_from_fp32_value :: number\float\fp16\float\f_to_uint16_t
+        fp16_ieee_to_fp32_bits :: number\float\fp16\uint16_t\h_to_uint32_t
+        fp16_ieee_to_fp32_value :: number\float\fp16\uint16_t\h_to_float
+        lmx_fp16_alt_from_float :: number\float\fp16\float\value_to_uint16_t
+        lmx_fp16_alt_to_float :: number\float\fp16\uint16_t\encoded_to_float
+        lmx_fp16_ieee_from_float :: number\float\fp16\float\value_to_uint16_t
+        lmx_fp16_ieee_to_float :: number\float\fp16\uint16_t\encoded_to_float
 
 C99SignatureIndex_numeric_extra_fp16:
     []char: format "lmx.named-c-contracts.v1"

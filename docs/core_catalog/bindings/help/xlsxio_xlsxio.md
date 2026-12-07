@@ -13,7 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
+| `handle` | `xlsxioreader` | read handle for .xlsx object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
@@ -25,7 +27,7 @@ close .xlsx file
 
 sa: xlsxioread_open()
 
-**Call shape [`xlsxioread_close`](../document.lm2#L95013):**
+**Call shape [`xlsxioread_close`](../document.lm2#L106168):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_close(input_handle)
@@ -43,7 +45,9 @@ Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `@c.XLSXIOCHAR` | memory to be freed |
+| `data` | `@XLSXIOCHAR` | memory to be freed |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
@@ -56,7 +60,7 @@ free memory allocated by the library
 sa: xlsxioread_sheet_next_cell()
 sa: xlsxioread_sheet_next_cell_string()
 
-**Call shape [`xlsxioread_free`](../document.lm2#L95373):**
+**Call shape [`xlsxioread_free`](../document.lm2#L106094):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_free(input_data)
@@ -78,6 +82,8 @@ Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `pminor` | `@int` | pointer to integer that will receive minor version number |
 | `pmicro` | `@int` | pointer to integer that will receive micro version number |
 
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
+
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
@@ -88,7 +94,7 @@ get xlsxio_write version
 
 sa: xlsxiowrite_get_version_string()
 
-**Call shape [`xlsxioread_get_version`](../document.lm2#L95388):**
+**Call shape [`xlsxioread_get_version`](../document.lm2#L106109):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
@@ -105,6 +111,8 @@ Source: [xlsxio_read.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `@DLL_EXPORT_XLSXIO_const_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
@@ -128,9 +136,11 @@ Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
-| `callback` | `c.xlsxioread_list_sheets_callback_fn` | callback function called for each worksheet |
+| `handle` | `xlsxioreader` | read handle for .xlsx object |
+| `callback` | `xlsxioread_list_sheets_callback_fn` | callback function called for each worksheet |
 | `callbackdata` | `@` | custom data as passed to quickmail_add_body_custom/quickmail_add_attachment_custom |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
@@ -144,7 +154,7 @@ list all worksheets
 
 sa: xlsxioread_list_sheets_callback_fn
 
-**Call shape [`xlsxioread_list_sheets`](../document.lm2#L95192):**
+**Call shape [`xlsxioread_list_sheets`](../document.lm2#L105930):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
@@ -162,7 +172,9 @@ Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | path of .xlsx file to open |
+| `filename` | `const_char_ptr` | path of .xlsx file to open |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
@@ -174,7 +186,7 @@ open .xlsx file
 
 sa: xlsxioread_close()
 
-**Call shape [`xlsxioread_open`](../document.lm2#L95002):**
+**Call shape [`xlsxioread_open`](../document.lm2#L105848):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open(input_filename)
@@ -194,6 +206,8 @@ Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `filehandle` | `int` | file handle of .xlsx file opened with read access in binary mode |
 
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
+
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 ```
@@ -204,7 +218,7 @@ open .xlsx file
 
 sa: xlsxioread_close()
 
-**Call shape [`xlsxioread_open_filehandle`](../document.lm2#L95139):**
+**Call shape [`xlsxioread_open_filehandle`](../document.lm2#L105860):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
@@ -223,8 +237,10 @@ Source: [xlsxio_read.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | memory buffer containing .xlsx file (data must remain valid as long as any xlsxioread_ functions are called) |
-| `datalen` | `c.uint64_t` | size of memory buffer containing .xlsx file |
+| `datalen` | `uint64_t` | size of memory buffer containing .xlsx file |
 | `freedata` | `int` | if non-zero data will be freed by xlsxioread_close() |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxioreader`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )
@@ -236,7 +252,7 @@ open .xlsx from memory buffer
 
 sa: xlsxioread_close()
 
-**Call shape [`xlsxioread_open_memory`](../document.lm2#L95362):**
+**Call shape [`xlsxioread_open_memory`](../document.lm2#L105877):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
@@ -254,12 +270,14 @@ Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | worksheet name (NULL for first sheet) |
-| `flags` | `unsigned` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
-| `cell_callback` | `c.xlsxioread_process_cell_callback_fn` | callback function called for each cell |
-| `row_callback` | `c.xlsxioread_process_row_callback_fn` | callback function called after each row |
+| `handle` | `xlsxioreader` | read handle for .xlsx object |
+| `sheetname` | `@const_XLSXIOCHAR` | worksheet name (NULL for first sheet) |
+| `flags` | `uint` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
+| `cell_callback` | `xlsxioread_process_cell_callback_fn` | callback function called for each cell |
+| `row_callback` | `xlsxioread_process_row_callback_fn` | callback function called after each row |
 | `callbackdata` | `@` | callback data passed to xlsxioread_process |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
@@ -272,7 +290,7 @@ process all rows and columns of a worksheet in an .xlsx file
 sa: xlsxioread_process_row_callback_fn
 sa: xlsxioread_process_cell_callback_fn
 
-**Call shape [`xlsxioread_process`](../document.lm2#L95177):**
+**Call shape [`xlsxioread_process`](../document.lm2#L105915):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
@@ -290,7 +308,9 @@ Source: [xlsxio_read.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
@@ -302,7 +322,7 @@ close worksheet
 
 sa: xlsxioread_sheet_open()
 
-**Call shape [`xlsxioread_sheet_close`](../document.lm2#L95083):**
+**Call shape [`xlsxioread_sheet_close`](../document.lm2#L106236):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
@@ -320,7 +340,9 @@ Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_unsigned_int`.
 
 ```c
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
@@ -332,7 +354,7 @@ get flags used to open worksheet
 
 sa: xlsxioread_sheet_open()
 
-**Call shape [`xlsxioread_sheet_flags`](../document.lm2#L95073):**
+**Call shape [`xlsxioread_sheet_flags`](../document.lm2#L106226):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
@@ -350,7 +372,9 @@ Source: [xlsxio_read.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_size_t`.
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
@@ -362,7 +386,7 @@ get index of last column read from current row in worksheet (returns 0 if no col
 
 sa: xlsxioread_sheet_open()
 
-**Call shape [`xlsxioread_sheet_last_column_index`](../document.lm2#L95057):**
+**Call shape [`xlsxioread_sheet_last_column_index`](../document.lm2#L106210):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
@@ -380,7 +404,9 @@ Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_size_t`.
 
 ```c
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
@@ -392,7 +418,7 @@ get index of last row read from worksheet (returns 0 if no row was read yet)
 
 sa: xlsxioread_sheet_open()
 
-**Call shape [`xlsxioread_sheet_last_row_index`](../document.lm2#L95063):**
+**Call shape [`xlsxioread_sheet_last_row_index`](../document.lm2#L106216):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
@@ -410,7 +436,9 @@ Source: [xlsxio_read.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `@DLL_EXPORT_XLSXIO_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
@@ -423,7 +451,7 @@ get next cell from worksheet
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_free()
 
-**Call shape [`xlsxioread_sheet_next_cell`](../document.lm2#L95036):**
+**Call shape [`xlsxioread_sheet_next_cell`](../document.lm2#L106248):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
@@ -441,8 +469,10 @@ Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `@c.time_t` | pointer where date and time data will be stored if data is available |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@time_t` | pointer where date and time data will be stored if data is available |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
@@ -455,7 +485,7 @@ get next cell from worksheet as date and time data
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L95220):**
+**Call shape [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L105987):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
@@ -473,8 +503,10 @@ Source: [xlsxio_read.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
 | `pvalue` | `@double` | pointer where floating point value will be stored if data is available |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
@@ -487,7 +519,7 @@ get next cell from worksheet as a floating point value
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape [`xlsxioread_sheet_next_cell_float`](../document.lm2#L95234):**
+**Call shape [`xlsxioread_sheet_next_cell_float`](../document.lm2#L105944):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
@@ -505,8 +537,10 @@ Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `@c.int64_t` | pointer where integer will be stored if data is available |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@int64_t` | pointer where integer will be stored if data is available |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
@@ -519,7 +553,7 @@ get next cell from worksheet as an integer
 sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 
-**Call shape [`xlsxioread_sheet_next_cell_int`](../document.lm2#L95206):**
+**Call shape [`xlsxioread_sheet_next_cell_int`](../document.lm2#L105958):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
@@ -537,8 +571,10 @@ Source: [xlsxio_read.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
-| `pvalue` | `@@c.XLSXIOCHAR` | pointer where string will be stored if data is available (caller must free the result using xlsxioread_free()) |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+| `pvalue` | `@@XLSXIOCHAR` | pointer where string will be stored if data is available (caller must free the result using xlsxioread_free()) |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
@@ -552,7 +588,7 @@ sa: xlsxioread_sheet_open()
 sa: xlsxioread_sheet_next_cell()
 sa: xlsxioread_free()
 
-**Call shape [`xlsxioread_sheet_next_cell_string`](../document.lm2#L95249):**
+**Call shape [`xlsxioread_sheet_next_cell_string`](../document.lm2#L105973):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
@@ -570,7 +606,9 @@ Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheethandle` | `c.xlsxioreadersheet` | read handle for worksheet object |
+| `sheethandle` | `xlsxioreadersheet` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
@@ -582,7 +620,7 @@ get next row from worksheet (to be called before each row)
 
 sa: xlsxioread_sheet_open()
 
-**Call shape [`xlsxioread_sheet_next_row`](../document.lm2#L95047):**
+**Call shape [`xlsxioread_sheet_next_row`](../document.lm2#L106200):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
@@ -600,9 +638,11 @@ Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_XLSXIOCHAR_5c804486cf` | worksheet name (NULL for first sheet) |
-| `flags` | `unsigned` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
+| `handle` | `xlsxioreader` | read handle for .xlsx object |
+| `sheetname` | `@const_XLSXIOCHAR` | worksheet name (NULL for first sheet) |
+| `flags` | `uint` | XLSXIOREAD_SKIP_ flag(s) to determine how data is processed |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxioreadersheet`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
@@ -615,7 +655,7 @@ open worksheet
 sa: xlsxioread_sheet_close()
 sa: xlsxioread_open()
 
-**Call shape [`xlsxioread_sheet_open`](../document.lm2#L95155):**
+**Call shape [`xlsxioread_sheet_open`](../document.lm2#L105893):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
@@ -633,7 +673,9 @@ Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheetlisthandle` | `c.xlsxioreadersheetlist` | read handle for worksheet object |
+| `sheetlisthandle` | `xlsxioreadersheetlist` | read handle for worksheet object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
@@ -645,7 +687,7 @@ close worksheet
 
 sa: xlsxioread_sheetlist_open()
 
-**Call shape [`xlsxioread_sheetlist_close`](../document.lm2#L95105):**
+**Call shape [`xlsxioread_sheetlist_close`](../document.lm2#L106269):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
@@ -663,7 +705,9 @@ Source: [xlsxio_read.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheetlisthandle` | `c.xlsxioreadersheetlist` | read handle for worksheet object |
+| `sheetlisthandle` | `xlsxioreadersheetlist` | read handle for worksheet object |
+
+**LMX result type:** `@DLL_EXPORT_XLSXIO_const_XLSXIOCHAR`.
 
 ```c
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
@@ -675,7 +719,7 @@ get next worksheet name
 
 sa: xlsxioread_sheetlist_open()
 
-**Call shape [`xlsxioread_sheetlist_next`](../document.lm2#L95095):**
+**Call shape [`xlsxioread_sheetlist_next`](../document.lm2#L106280):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
@@ -693,7 +737,9 @@ Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxioreader` | read handle for .xlsx object |
+| `handle` | `xlsxioreader` | read handle for .xlsx object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxioreadersheetlist`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
@@ -706,7 +752,7 @@ open list of worksheet names
 sa: xlsxioread_sheetlist_close()
 sa: xlsxioread_open()
 
-**Call shape [`xlsxioread_sheetlist_open`](../document.lm2#L95023):**
+**Call shape [`xlsxioread_sheetlist_open`](../document.lm2#L106178):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
@@ -724,8 +770,10 @@ Source: [xlsxio_read.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
-| `value` | `c.time_t` | date and time value |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `value` | `time_t` | date and time value |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
@@ -737,7 +785,7 @@ add a cell with date and time data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_add_cell_datetime`](../document.lm2#L95305):**
+**Call shape [`xlsxiowrite_add_cell_datetime`](../document.lm2#L106083):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
@@ -755,8 +803,10 @@ Source: [xlsxio_write.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
 | `value` | `double` | floating point value |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )
@@ -768,7 +818,7 @@ add a cell with floating point data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_add_cell_float`](../document.lm2#L95318):**
+**Call shape [`xlsxiowrite_add_cell_float`](../document.lm2#L106030):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
@@ -786,8 +836,10 @@ Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
-| `value` | `c.int64_t` | integer value |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `value` | `int64_t` | integer value |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
@@ -799,7 +851,7 @@ add a cell with integer data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_add_cell_int`](../document.lm2#L95262):**
+**Call shape [`xlsxiowrite_add_cell_int`](../document.lm2#L106043):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
@@ -817,8 +869,10 @@ Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
-| `value` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | string value |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `value` | `const_char_ptr` | string value |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
@@ -830,7 +884,7 @@ add a cell with string data
 
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_add_cell_string`](../document.lm2#L95275):**
+**Call shape [`xlsxiowrite_add_cell_string`](../document.lm2#L106000):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
@@ -848,9 +902,11 @@ Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
-| `name` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | column name |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+| `name` | `const_char_ptr` | column name |
 | `width` | `int` | column width (in characters) Only one row of column names is supported or none. Call for each column, and finish column row by calling xlsxiowrite_next_row(). Must be called before any xlsxiowrite_next_row() or the xlsxiowrite_add_cell_ functions. |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )
@@ -863,7 +919,7 @@ add a column cell
 sa: xlsxiowrite_next_row()
 sa: xlsxiowrite_set_detection_rows()
 
-**Call shape [`xlsxiowrite_add_column`](../document.lm2#L95292):**
+**Call shape [`xlsxiowrite_add_column`](../document.lm2#L106017):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
@@ -881,7 +937,9 @@ Source: [xlsxio_write.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_int`.
 
 ```c
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
@@ -893,7 +951,7 @@ close .xlsx file
 
 sa: xlsxiowrite_open()
 
-**Call shape [`xlsxiowrite_close`](../document.lm2#L95117):**
+**Call shape [`xlsxiowrite_close`](../document.lm2#L106302):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_close(input_handle)
@@ -915,6 +973,8 @@ Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | `pminor` | `@int` | pointer to integer that will receive minor version number |
 | `pmicro` | `@int` | pointer to integer that will receive micro version number |
 
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
+
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
@@ -927,7 +987,7 @@ get xlsxio_write version
 
 sa: xlsxiowrite_get_version_string()
 
-**Call shape [`xlsxiowrite_get_version`](../document.lm2#L95396):**
+**Call shape [`xlsxiowrite_get_version`](../document.lm2#L106117):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
@@ -944,6 +1004,8 @@ Source: [xlsxio_write.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `@DLL_EXPORT_XLSXIO_const_char`.
 
 ```c
 DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
@@ -967,7 +1029,9 @@ Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
@@ -989,7 +1053,7 @@ Excel Timestamp = (Unix Timestamp / 86400) + 24107
 
 sa: xlsxiowrite_add_cell_string()
 
-**Call shape [`xlsxiowrite_next_row`](../document.lm2#L95127):**
+**Call shape [`xlsxiowrite_next_row`](../document.lm2#L106312):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
@@ -1007,8 +1071,10 @@ Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | path of .xlsx file to open |
-| `sheetname` | `c.lmx_xlsxio_xlsxio_readonly_char_4850a29cb7` | name of worksheet |
+| `filename` | `const_char_ptr` | path of .xlsx file to open |
+| `sheetname` | `const_char_ptr` | name of worksheet |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_xlsxiowriter`.
 
 ```c
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
@@ -1020,7 +1086,7 @@ create and open .xlsx file
 
 sa: xlsxiowrite_close()
 
-**Call shape [`xlsxiowrite_open`](../document.lm2#L94991):**
+**Call shape [`xlsxiowrite_open`](../document.lm2#L105837):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
@@ -1038,8 +1104,10 @@ Source: [xlsxio_write.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
 | `rows` | `size_t` | number of rows to buffer in memory, zero for none Must be called before the first call to xlsxiowrite_next_row() |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )
@@ -1052,7 +1120,7 @@ specify how many initial rows will be buffered in memory to determine column wid
 sa: xlsxiowrite_add_column()
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_set_detection_rows`](../document.lm2#L95345):**
+**Call shape [`xlsxiowrite_set_detection_rows`](../document.lm2#L106070):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
@@ -1070,8 +1138,10 @@ Source: [xlsxio_write.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `c.xlsxiowriter` | write handle for .xlsx object |
+| `handle` | `xlsxiowriter` | write handle for .xlsx object |
 | `height` | `size_t` | row height (in text lines), zero for unspecified Must be called before the first call to any xlsxiowrite_add_ function of the current row |
+
+**LMX result type:** `DLL_EXPORT_XLSXIO_void`.
 
 ```c
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )
@@ -1083,7 +1153,7 @@ specify the row height to use for the current and next rows
 
 sa: xlsxiowrite_next_row()
 
-**Call shape [`xlsxiowrite_set_row_height`](../document.lm2#L95332):**
+**Call shape [`xlsxiowrite_set_row_height`](../document.lm2#L106057):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)

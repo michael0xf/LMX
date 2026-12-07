@@ -13,11 +13,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `reflect` | `int` | — |
 | `peak_time` | `float` | — |
 | `half_height` | `float` | — |
 | `zero_wait` | `float` | — |
+
+**LMX result type:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -32,7 +34,7 @@ zero_wait is clamped to 0..1
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape [`hexwave_change`](../image.lm2#L68980):**
+**Call shape [`hexwave_change`](../image.lm2#L77919):**
 
 ```lm2
 image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -50,11 +52,13 @@ Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `reflect` | `int` | — |
 | `peak_time` | `float` | — |
 | `half_height` | `float` | — |
 | `zero_wait` | `float` | — |
+
+**LMX result type:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
@@ -64,7 +68,7 @@ user_buffer: pass in same parameter as passed to hexwave_init
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape [`hexwave_create`](../image.lm2#L68990):**
+**Call shape [`hexwave_create`](../image.lm2#L77929):**
 
 ```lm2
 image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
@@ -84,8 +88,10 @@ Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 |---|---|---|
 | `output` | `@float` | — |
 | `num_samples` | `int` | — |
-| `hex` | `@c.HexWave` | — |
+| `hex` | `@HexWave` | — |
 | `freq` | `float` | — |
+
+**LMX result type:** `STB_HEXWAVE_DEF_void`.
 
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
@@ -95,7 +101,7 @@ see docs
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape [`hexwave_generate_samples`](../image.lm2#L70191):**
+**Call shape [`hexwave_generate_samples`](../image.lm2#L78314):**
 
 ```lm2
 image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
@@ -117,6 +123,8 @@ Source: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 | `oversample` | `int` | — |
 | `user_buffer` | `@float` | — |
 
+**LMX result type:** `STB_HEXWAVE_DEF_void`.
+
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
 ```
@@ -125,7 +133,7 @@ buffer should be NULL or must be 4*(width*(oversample+1)*2 +
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape [`hexwave_init`](../image.lm2#L68877):**
+**Call shape [`hexwave_init`](../image.lm2#L77832):**
 
 ```lm2
 image\stb\hexwave_init(input_width input_oversample input_user_buffer)
@@ -145,6 +153,8 @@ Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 |---|---|---|
 | `user_buffer` | `@float` | optional, if provided the library will perform no allocations. |
 
+**LMX result type:** `STB_HEXWAVE_DEF_void`.
+
 ```c
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 ```
@@ -155,7 +165,7 @@ width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a large
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
-**Call shape [`hexwave_shutdown`](../image.lm2#L70471):**
+**Call shape [`hexwave_shutdown`](../image.lm2#L79616):**
 
 ```lm2
 image\stb\hexwave_shutdown(input_user_buffer)
@@ -173,9 +183,9 @@ Source: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `c.lmx_base_stb_readonly_stb_lexer_4f7f469d83` | — |
-| `where` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `loc` | `@c.stb_lex_location` | — |
+| `lexer` | `@const_stb_lexer` | — |
+| `where` | `const_char_ptr` | — |
+| `loc` | `@stb_lex_location` | — |
 
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
@@ -185,7 +195,7 @@ this function returns non-zero if a token is parsed, or 0 if at EOF Output: - le
 
 **Native result:** `void`.
 
-**Call shape [`stb_c_lexer_get_location`](../image.lm2#L68511):**
+**Call shape [`stb_c_lexer_get_location`](../image.lm2#L78297):**
 
 ```lm2
 image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
@@ -203,7 +213,9 @@ Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `@c.stb_lexer` | — |
+| `lexer` | `@stb_lexer` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
@@ -218,7 +230,7 @@ library will just return parse errors.
 
 **Native result:** `int`.
 
-**Call shape [`stb_c_lexer_get_token`](../image.lm2#L70355):**
+**Call shape [`stb_c_lexer_get_token`](../image.lm2#L79629):**
 
 ```lm2
 image\stb\stb_c_lexer_get_token(input_lexer)
@@ -236,9 +248,9 @@ Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `lexer` | `@c.stb_lexer` | — |
-| `input_stream` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `input_stream_end` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `lexer` | `@stb_lexer` | — |
+| `input_stream` | `const_char_ptr` | — |
+| `input_stream_end` | `const_char_ptr` | — |
 | `string_store` | `@char` | — |
 | `store_length` | `int` | — |
 
@@ -250,7 +262,7 @@ API function
 
 **Native result:** `void`.
 
-**Call shape [`stb_c_lexer_init`](../image.lm2#L69298):**
+**Call shape [`stb_c_lexer_init`](../image.lm2#L78332):**
 
 ```lm2
 image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
@@ -268,8 +280,10 @@ Source: [stb_c_lexer.h:297](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_r_one_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_r_one_byte_per_pixel` | `const_uchar_ptr` | — |
+
+**LMX result type:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char * src_r_one_byte_per_pixel )
@@ -277,7 +291,7 @@ STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape [`stb_compress_bc4_block`](../image.lm2#L68835):**
+**Call shape [`stb_compress_bc4_block`](../image.lm2#L79414):**
 
 ```lm2
 image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
@@ -297,8 +311,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_rg_two_byte_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_rg_two_byte_per_pixel` | `const_uchar_ptr` | — |
+
+**LMX result type:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char * src_rg_two_byte_per_pixel )
@@ -306,7 +322,7 @@ STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape [`stb_compress_bc5_block`](../image.lm2#L68846):**
+**Call shape [`stb_compress_bc5_block`](../image.lm2#L79425):**
 
 ```lm2
 image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
@@ -326,10 +342,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
-| `src_rgba_four_bytes_per_pixel` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `dest` | `@uchar` | — |
+| `src_rgba_four_bytes_per_pixel` | `const_uchar_ptr` | — |
 | `alpha` | `int` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `STBDDEF_void`.
 
 ```c
 STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char * src_rgba_four_bytes_per_pixel , int alpha , int mode )
@@ -337,7 +355,7 @@ STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char
 
 **Native result:** `STBDDEF void`.
 
-**Call shape [`stb_compress_dxt_block`](../image.lm2#L68862):**
+**Call shape [`stb_compress_dxt_block`](../image.lm2#L79441):**
 
 ```lm2
 image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
@@ -360,13 +378,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_div_eucl`](../image.lm2#L68090):**
+**Call shape [`stb_div_eucl`](../image.lm2#L77340):**
 
 ```lm2
 image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -389,13 +409,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_div_floor`](../image.lm2#L68096):**
+**Call shape [`stb_div_floor`](../image.lm2#L77346):**
 
 ```lm2
 image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -418,13 +440,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_div_trunc`](../image.lm2#L68102):**
+**Call shape [`stb_div_trunc`](../image.lm2#L77352):**
 
 ```lm2
 image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -444,10 +468,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `filename` | `const_char_ptr` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
@@ -457,7 +483,7 @@ Load the file 'filename' and do include-processing on the string therein. note t
 
 **Native result:** `char *`.
 
-**Call shape [`stb_include_file`](../image.lm2#L68390):**
+**Call shape [`stb_include_file`](../image.lm2#L77406):**
 
 ```lm2
 image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
@@ -485,7 +511,7 @@ Free return values of stb_include_xxx
 
 **Native result:** `void`.
 
-**Call shape [`stb_include_free`](../image.lm2#L70457):**
+**Call shape [`stb_include_free`](../image.lm2#L79602):**
 
 ```lm2
 image\stb\stb_include_free(input_p)
@@ -503,11 +529,13 @@ Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `str` | `const_char_ptr` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `filename_for_line_directive` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -517,7 +545,7 @@ Do include-processing on the string 'str'. To free the return value, pass it to 
 
 **Native result:** `char *`.
 
-**Call shape [`stb_include_string`](../image.lm2#L68372):**
+**Call shape [`stb_include_string`](../image.lm2#L77425):**
 
 ```lm2
 image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -535,12 +563,14 @@ Source: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `strs` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `strs` | `const_char_ptr_ptr` | — |
 | `count` | `int` | — |
-| `inject` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `path_to_includes` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `filename_for_line_directive` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
-| `error` | `c.lmx_base_stb_char_256_067a9afa79` | — |
+| `inject` | `const_char_ptr` | — |
+| `path_to_includes` | `const_char_ptr` | — |
+| `filename_for_line_directive` | `const_char_ptr` | — |
+| `error` | `char_array_256_parameter` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
@@ -550,7 +580,7 @@ Concatenate the strings 'strs' and do include-processing on the result. To free 
 
 **Native result:** `char *`.
 
-**Call shape [`stb_include_strings`](../image.lm2#L68468):**
+**Call shape [`stb_include_strings`](../image.lm2#L77650):**
 
 ```lm2
 image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
@@ -570,8 +600,10 @@ Source: [stb_include.h:73](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 |---|---|---|
 | `nelem` | `size_t` | — |
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * file , int line )
@@ -579,7 +611,7 @@ extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * fil
 
 **Native result:** `void *`.
 
-**Call shape [`stb_leakcheck_calloc`](../image.lm2#L70221):**
+**Call shape [`stb_leakcheck_calloc`](../image.lm2#L79471):**
 
 ```lm2
 image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
@@ -605,7 +637,7 @@ extern void stb_leakcheck_dumpmem ( void )
 
 **Native result:** `void`.
 
-**Call shape [`stb_leakcheck_dumpmem`](../image.lm2#L70275):**
+**Call shape [`stb_leakcheck_dumpmem`](../image.lm2#L79525):**
 
 ```lm2
 image\stb\stb_leakcheck_dumpmem()
@@ -633,7 +665,7 @@ extern void stb_leakcheck_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`stb_leakcheck_free`](../image.lm2#L70284):**
+**Call shape [`stb_leakcheck_free`](../image.lm2#L79534):**
 
 ```lm2
 image\stb\stb_leakcheck_free(input_ptr)
@@ -654,8 +686,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
@@ -663,7 +697,7 @@ extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 
 **Native result:** `void *`.
 
-**Call shape [`stb_leakcheck_malloc`](../image.lm2#L70205):**
+**Call shape [`stb_leakcheck_malloc`](../image.lm2#L79455):**
 
 ```lm2
 image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
@@ -685,8 +719,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ptr` | `@` | — |
 | `sz` | `size_t` | — |
-| `file` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `file` | `const_char_ptr` | — |
 | `line` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file , int line )
@@ -694,7 +730,7 @@ extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file
 
 **Native result:** `void *`.
 
-**Call shape [`stb_leakcheck_realloc`](../image.lm2#L68893):**
+**Call shape [`stb_leakcheck_realloc`](../image.lm2#L78235):**
 
 ```lm2
 image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
@@ -717,13 +753,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_mod_eucl`](../image.lm2#L68108):**
+**Call shape [`stb_mod_eucl`](../image.lm2#L77358):**
 
 ```lm2
 image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
@@ -746,13 +784,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_mod_floor`](../image.lm2#L68114):**
+**Call shape [`stb_mod_floor`](../image.lm2#L77364):**
 
 ```lm2
 image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
@@ -775,13 +815,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `value_to_be_divided` | `int` | — |
 | `value_to_divide_by` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`stb_mod_trunc`](../image.lm2#L68120):**
+**Call shape [`stb_mod_trunc`](../image.lm2#L77370):**
 
 ```lm2
 image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
@@ -808,13 +850,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `gain` | `float` | — |
 | `octaves` | `int` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_fbm_noise3`](../math.lm2#L37286):**
+**Call shape [`stb_perlin_fbm_noise3`](../math.lm2#L40132):**
 
 ```lm2
 math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -841,13 +885,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_noise3`](../math.lm2#L37316):**
+**Call shape [`stb_perlin_noise3`](../math.lm2#L40162):**
 
 ```lm2
 math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
@@ -878,13 +924,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `dy` | `@float` | — |
 | `dz` | `@float` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed , float * dx , float * dy , float * dz )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_noise3_derivatives`](../math.lm2#L37388):**
+**Call shape [`stb_perlin_noise3_derivatives`](../math.lm2#L40212):**
 
 ```lm2
 math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
@@ -912,13 +960,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `z_wrap` | `int` | — |
 | `seed` | `int` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , int seed )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_noise3_seed`](../math.lm2#L37360):**
+**Call shape [`stb_perlin_noise3_seed`](../math.lm2#L40184):**
 
 ```lm2
 math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -944,7 +994,9 @@ The retained source has no individual prose comment for this declaration. The si
 | `x_wrap` | `int` | — |
 | `y_wrap` | `int` | — |
 | `z_wrap` | `int` | — |
-| `seed` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `seed` | `uchar` | — |
+
+**LMX result type:** `float`.
 
 ```c
 extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int x_wrap , int y_wrap , int z_wrap , unsigned char seed )
@@ -952,7 +1004,7 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L37338):**
+**Call shape [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L40234):**
 
 ```lm2
 math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -980,13 +1032,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `offset` | `float` | — |
 | `octaves` | `int` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacunarity , float gain , float offset , int octaves )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_ridge_noise3`](../math.lm2#L37266):**
+**Call shape [`stb_perlin_ridge_noise3`](../math.lm2#L40112):**
 
 ```lm2
 math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
@@ -1013,13 +1067,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `gain` | `float` | — |
 | `octaves` | `int` | — |
 
+**LMX result type:** `float`.
+
 ```c
 extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float lacunarity , float gain , int octaves )
 ```
 
 **Native result:** `float`.
 
-**Call shape [`stb_perlin_turbulence_noise3`](../math.lm2#L37296):**
+**Call shape [`stb_perlin_turbulence_noise3`](../math.lm2#L40142):**
 
 ```lm2
 math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -1039,9 +1095,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
@@ -1051,7 +1109,7 @@ get a unique id for the connected component this is in; it's not necessarily sma
 
 **Native result:** `unsigned int`.
 
-**Call shape [`stbcc_get_unique_id`](../image.lm2#L69344):**
+**Call shape [`stbcc_get_unique_id`](../image.lm2#L78362):**
 
 ```lm2
 image\stb\stbcc_get_unique_id(input_g input_x input_y)
@@ -1069,6 +1127,8 @@ Source: [stb_connected_components.h:133](https://github.com/nothings/stb/blob/6b
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 extern size_t stbcc_grid_sizeof ( void )
 ```
@@ -1081,7 +1141,7 @@ you allocate the grid data structure to this size (note that it will be very big
 
 **Native result:** `size_t`.
 
-**Call shape [`stbcc_grid_sizeof`](../image.lm2#L70268):**
+**Call shape [`stbcc_grid_sizeof`](../image.lm2#L79518):**
 
 ```lm2
 image\stb\stbcc_grid_sizeof()
@@ -1099,8 +1159,8 @@ Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
-| `map` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `g` | `@stbcc_grid` | — |
+| `map` | `@uchar` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 
@@ -1112,7 +1172,7 @@ initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
 **Native result:** `void`.
 
-**Call shape [`stbcc_init_grid`](../image.lm2#L69314):**
+**Call shape [`stbcc_init_grid`](../image.lm2#L78413):**
 
 ```lm2
 image\stb\stbcc_init_grid(input_g input_map input_w input_h)
@@ -1130,11 +1190,13 @@ Source: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
@@ -1144,7 +1206,7 @@ query if two grid squares are reachable from each other
 
 **Native result:** `int`.
 
-**Call shape [`stbcc_query_grid_node_connection`](../image.lm2#L69379):**
+**Call shape [`stbcc_query_grid_node_connection`](../image.lm2#L78397):**
 
 ```lm2
 image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
@@ -1162,9 +1224,11 @@ Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
@@ -1174,7 +1238,7 @@ query the grid data structure for whether a given square is open or not
 
 **Native result:** `int`.
 
-**Call shape [`stbcc_query_grid_open`](../image.lm2#L69329):**
+**Call shape [`stbcc_query_grid_open`](../image.lm2#L78347):**
 
 ```lm2
 image\stb\stbcc_query_grid_open(input_g input_x input_y)
@@ -1192,7 +1256,7 @@ Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
@@ -1207,7 +1271,7 @@ multiple updates more efficiently; cannot make queries inside batch
 
 **Native result:** `void`.
 
-**Call shape [`stbcc_update_batch_begin`](../image.lm2#L70365):**
+**Call shape [`stbcc_update_batch_begin`](../image.lm2#L79639):**
 
 ```lm2
 image\stb\stbcc_update_batch_begin(input_g)
@@ -1225,7 +1289,7 @@ Source: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 
 ```c
 extern void stbcc_update_batch_end ( stbcc_grid * g )
@@ -1233,7 +1297,7 @@ extern void stbcc_update_batch_end ( stbcc_grid * g )
 
 **Native result:** `void`.
 
-**Call shape [`stbcc_update_batch_end`](../image.lm2#L70370):**
+**Call shape [`stbcc_update_batch_end`](../image.lm2#L79644):**
 
 ```lm2
 image\stb\stbcc_update_batch_end(input_g)
@@ -1253,7 +1317,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.stbcc_grid` | — |
+| `g` | `@stbcc_grid` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `solid` | `int` | — |
@@ -1271,7 +1335,7 @@ i can add a batch-update if it's needed
 
 **Native result:** `void`.
 
-**Call shape [`stbcc_update_grid`](../image.lm2#L69360):**
+**Call shape [`stbcc_update_grid`](../image.lm2#L78378):**
 
 ```lm2
 image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
@@ -1297,7 +1361,7 @@ extern void stbds_arrfreef ( void * a )
 
 **Native result:** `void`.
 
-**Call shape [`stbds_arrfreef`](../seq.lm2#L4858):**
+**Call shape [`stbds_arrfreef`](../seq.lm2#L5739):**
 
 ```lm2
 seq\stb\stbds_arrfreef(input_a)
@@ -1322,6 +1386,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `addlen` | `size_t` | — |
 | `min_cap` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
 ```
@@ -1333,7 +1399,7 @@ int num_prev;
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_arrgrowf`](../seq.lm2#L4804):**
+**Call shape [`stbds_arrgrowf`](../seq.lm2#L5685):**
 
 ```lm2
 seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
@@ -1355,6 +1421,8 @@ Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 | `len` | `size_t` | — |
 | `seed` | `size_t` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 ```
@@ -1363,7 +1431,7 @@ these are the hash functions used internally if you want to test them or use the
 
 **Native result:** `size_t`.
 
-**Call shape [`stbds_hash_bytes`](../seq.lm2#L4787):**
+**Call shape [`stbds_hash_bytes`](../seq.lm2#L5668):**
 
 ```lm2
 seq\stb\stbds_hash_bytes(input_p input_len input_seed)
@@ -1384,13 +1452,15 @@ Source: [stb_ds.h:517](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 | `str` | `@char` | — |
 | `seed` | `size_t` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 extern size_t stbds_hash_string ( char * str , size_t seed )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`stbds_hash_string`](../seq.lm2#L4828):**
+**Call shape [`stbds_hash_string`](../seq.lm2#L5697):**
 
 ```lm2
 seq\stb\stbds_hash_string(input_str input_seed)
@@ -1412,10 +1482,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `keyoffset` | `size_t` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , size_t keysize , size_t keyoffset , int mode )
@@ -1423,7 +1495,7 @@ extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hmdel_key`](../seq.lm2#L4772):**
+**Call shape [`stbds_hmdel_key`](../seq.lm2#L5653):**
 
 ```lm2
 seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
@@ -1452,7 +1524,7 @@ extern void stbds_hmfree_func ( void * p , size_t elemsize )
 
 **Native result:** `void`.
 
-**Call shape [`stbds_hmfree_func`](../seq.lm2#L4705):**
+**Call shape [`stbds_hmfree_func`](../seq.lm2#L5586):**
 
 ```lm2
 seq\stb\stbds_hmfree_func(input_p input_elemsize)
@@ -1474,9 +1546,11 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1484,7 +1558,7 @@ extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hmget_key`](../seq.lm2#L4723):**
+**Call shape [`stbds_hmget_key`](../seq.lm2#L5604):**
 
 ```lm2
 seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -1506,10 +1580,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
-| `temp` | `@c.ptrdiff_t` | — |
+| `temp` | `@ptrdiff_t` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key , size_t keysize , ptrdiff_t * temp , int mode )
@@ -1517,7 +1593,7 @@ extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hmget_key_ts`](../seq.lm2#L4752):**
+**Call shape [`stbds_hmget_key_ts`](../seq.lm2#L5633):**
 
 ```lm2
 seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
@@ -1540,13 +1616,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hminit_impl`](../seq.lm2#L4689):**
+**Call shape [`stbds_hminit_impl`](../seq.lm2#L5570):**
 
 ```lm2
 seq\stb\stbds_hminit_impl(input_a input_elemsize)
@@ -1569,13 +1647,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern void * stbds_hmput_default ( void * a , size_t elemsize )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hmput_default`](../seq.lm2#L4695):**
+**Call shape [`stbds_hmput_default`](../seq.lm2#L5576):**
 
 ```lm2
 seq\stb\stbds_hmput_default(input_a input_elemsize)
@@ -1597,9 +1677,11 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `a` | `@` | — |
 | `elemsize` | `size_t` | — |
-| `key` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `key` | `const_void_ptr` | — |
 | `keysize` | `size_t` | — |
 | `mode` | `int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , size_t keysize , int mode )
@@ -1607,7 +1689,7 @@ extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , 
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_hmput_key`](../seq.lm2#L4732):**
+**Call shape [`stbds_hmput_key`](../seq.lm2#L5613):**
 
 ```lm2
 seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
@@ -1637,7 +1719,7 @@ for security against attackers, seed the library with a random number, at least 
 
 **Native result:** `void`.
 
-**Call shape [`stbds_rand_seed`](../seq.lm2#L4877):**
+**Call shape [`stbds_rand_seed`](../seq.lm2#L5758):**
 
 ```lm2
 seq\stb\stbds_rand_seed(input_seed)
@@ -1658,13 +1740,15 @@ Source: [stb_ds.h:514](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 | `elemsize` | `size_t` | — |
 | `mode` | `int` | — |
 
+**LMX result type:** `@`.
+
 ```c
 extern void * stbds_shmode_func ( size_t elemsize , int mode )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`stbds_shmode_func`](../seq.lm2#L4840):**
+**Call shape [`stbds_shmode_func`](../seq.lm2#L5721):**
 
 ```lm2
 seq\stb\stbds_shmode_func(input_elemsize input_mode)
@@ -1684,8 +1768,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | — |
 | `str` | `@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
@@ -1693,7 +1779,7 @@ extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 
 **Native result:** `char *`.
 
-**Call shape [`stbds_stralloc`](../seq.lm2#L4816):**
+**Call shape [`stbds_stralloc`](../seq.lm2#L5709):**
 
 ```lm2
 seq\stb\stbds_stralloc(input_a input_str)
@@ -1713,7 +1799,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.stbds_string_arena` | — |
+| `a` | `@stbds_string_arena` | — |
 
 ```c
 extern void stbds_strreset ( stbds_string_arena * a )
@@ -1721,7 +1807,7 @@ extern void stbds_strreset ( stbds_string_arena * a )
 
 **Native result:** `void`.
 
-**Call shape [`stbds_strreset`](../seq.lm2#L4867):**
+**Call shape [`stbds_strreset`](../seq.lm2#L5748):**
 
 ```lm2
 seq\stb\stbds_strreset(input_a)
@@ -1749,7 +1835,7 @@ have to #define STBDS_UNIT_TESTS to call this
 
 **Native result:** `void`.
 
-**Call shape [`stbds_unit_tests`](../seq.lm2#L4849):**
+**Call shape [`stbds_unit_tests`](../seq.lm2#L5730):**
 
 ```lm2
 seq\stb\stbds_unit_tests()
@@ -1767,11 +1853,13 @@ Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `ts` | `@stbhw_tileset` | — |
+| `pixels` | `@uchar` | — |
 | `stride_in_bytes` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1781,7 +1869,7 @@ build a tileset from an image that conforms to a template created by this librar
 
 **Native result:** `int`.
 
-**Call shape [`stbhw_build_tileset_from_image`](../image.lm2#L69433):**
+**Call shape [`stbhw_build_tileset_from_image`](../image.lm2#L78490):**
 
 ```lm2
 image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
@@ -1799,7 +1887,7 @@ Source: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
+| `ts` | `@stbhw_tileset` | — |
 
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
@@ -1809,7 +1897,7 @@ free a tileset built by stbhw_build_tileset_from_image
 
 **Native result:** `void`.
 
-**Call shape [`stbhw_free_tileset`](../image.lm2#L70380):**
+**Call shape [`stbhw_free_tileset`](../image.lm2#L79654):**
 
 ```lm2
 image\stb\stbhw_free_tileset(input_ts)
@@ -1827,12 +1915,14 @@ Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ts` | `@c.stbhw_tileset` | — |
+| `ts` | `@stbhw_tileset` | — |
 | `weighting` | `@@int` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pixels` | `@uchar` | — |
 | `stride_in_bytes` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
@@ -1842,7 +1932,7 @@ generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 
 
 **Native result:** `int`.
 
-**Call shape [`stbhw_generate_image`](../image.lm2#L69456):**
+**Call shape [`stbhw_generate_image`](../image.lm2#L78469):**
 
 ```lm2
 image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
@@ -1860,6 +1950,8 @@ Source: [stb_herringbone_wang_tile.h:189](https://github.com/nothings/stb/blob/6
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 STBHW_EXTERN const char * stbhw_get_last_error ( void )
 ```
@@ -1868,7 +1960,7 @@ returns description of last error produced by any function (not thread-safe)
 
 **Native result:** `const char *`.
 
-**Call shape [`stbhw_get_last_error`](../image.lm2#L70254):**
+**Call shape [`stbhw_get_last_error`](../image.lm2#L79481):**
 
 ```lm2
 image\stb\stbhw_get_last_error()
@@ -1886,7 +1978,7 @@ Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.stbhw_config` | — |
+| `c` | `@stbhw_config` | — |
 | `w` | `@int` | — |
 | `h` | `@int` | — |
 
@@ -1898,7 +1990,7 @@ computes the size needed for the template image
 
 **Native result:** `void`.
 
-**Call shape [`stbhw_get_template_size`](../image.lm2#L69412):**
+**Call shape [`stbhw_get_template_size`](../image.lm2#L78427):**
 
 ```lm2
 image\stb\stbhw_get_template_size(input_c input_w input_h)
@@ -1916,11 +2008,13 @@ Source: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.stbhw_config` | — |
-| `data` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `c` | `@stbhw_config` | — |
+| `data` | `@uchar` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `stride_in_bytes` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
@@ -1930,7 +2024,7 @@ generates a template image, assuming data is 3*w*h bytes long, RGB format
 
 **Native result:** `int`.
 
-**Call shape [`stbhw_make_template`](../image.lm2#L69398):**
+**Call shape [`stbhw_make_template`](../image.lm2#L78446):**
 
 ```lm2
 image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
@@ -1958,7 +2052,7 @@ indicate whether we should process iphone images back to canonical format, or ju
 
 **Native result:** `void`.
 
-**Call shape [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L67994):**
+**Call shape [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L77244):**
 
 ```lm2
 image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
@@ -1984,7 +2078,7 @@ STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_con
 
 **Native result:** `void`.
 
-**Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L67999):**
+**Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L77249):**
 
 ```lm2
 image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
@@ -2006,7 +2100,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@char` | — |
 | `bufferlen` | `size_t` | — |
-| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
+| `input` | `const_wchar_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -2014,7 +2110,7 @@ STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , cons
 
 **Native result:** `int`.
 
-**Call shape [`stbi_convert_wchar_to_utf8`](../image.lm2#L70167):**
+**Call shape [`stbi_convert_wchar_to_utf8`](../image.lm2#L78273):**
 
 ```lm2
 image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -2034,13 +2130,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 STBIDEF const char * stbi_failure_reason ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`stbi_failure_reason`](../image.lm2#L70259):**
+**Call shape [`stbi_failure_reason`](../image.lm2#L79486):**
 
 ```lm2
 image\stb\stbi_failure_reason()
@@ -2068,7 +2166,7 @@ STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 
 **Native result:** `void`.
 
-**Call shape [`stbi_flip_vertically_on_write`](../image.lm2#L68039):**
+**Call shape [`stbi_flip_vertically_on_write`](../image.lm2#L77289):**
 
 ```lm2
 image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
@@ -2096,7 +2194,7 @@ STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Call shape [`stbi_hdr_to_ldr_gamma`](../image.lm2#L67966):**
+**Call shape [`stbi_hdr_to_ldr_gamma`](../image.lm2#L77216):**
 
 ```lm2
 image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
@@ -2124,7 +2222,7 @@ STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Call shape [`stbi_hdr_to_ldr_scale`](../image.lm2#L67979):**
+**Call shape [`stbi_hdr_to_ldr_scale`](../image.lm2#L77229):**
 
 ```lm2
 image\stb\stbi_hdr_to_ldr_scale(input_scale)
@@ -2154,7 +2252,7 @@ free the loaded image -- this is just free()
 
 **Native result:** `void`.
 
-**Call shape [`stbi_image_free`](../image.lm2#L70293):**
+**Call shape [`stbi_image_free`](../image.lm2#L79543):**
 
 ```lm2
 image\stb\stbi_image_free(input_retval_from_stbi_load)
@@ -2172,10 +2270,12 @@ Source: [stb_image.h:532](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
@@ -2183,7 +2283,7 @@ STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_info`](../image.lm2#L68301):**
+**Call shape [`stbi_info`](../image.lm2#L77666):**
 
 ```lm2
 image\stb\stbi_info(input_filename input_x input_y input_comp)
@@ -2203,7 +2303,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2 ( char const * filename )
@@ -2211,7 +2313,7 @@ STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 
 **Native result:** `stbi_info_res`.
 
-**Call shape [`stbi_info2`](../image.lm2#L67943):**
+**Call shape [`stbi_info2`](../image.lm2#L77187):**
 
 ```lm2
 image\stb\stbi_info2(input_filename)
@@ -2231,8 +2333,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**LMX result type:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2240,7 +2344,7 @@ STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk
 
 **Native result:** `stbi_info_res`.
 
-**Call shape [`stbi_info2_from_callbacks`](../image.lm2#L68596):**
+**Call shape [`stbi_info2_from_callbacks`](../image.lm2#L78519):**
 
 ```lm2
 image\stb\stbi_info2_from_callbacks(input_clbk input_user)
@@ -2260,7 +2364,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**LMX result type:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
@@ -2268,7 +2374,7 @@ STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 
 **Native result:** `stbi_info_res`.
 
-**Call shape [`stbi_info2_from_file`](../image.lm2#L70303):**
+**Call shape [`stbi_info2_from_file`](../image.lm2#L79567):**
 
 ```lm2
 image\stb\stbi_info2_from_file(input_f)
@@ -2288,8 +2394,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `stbi_info_res`.
 
 ```c
 STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len )
@@ -2297,7 +2405,7 @@ STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len 
 
 **Native result:** `stbi_info_res`.
 
-**Call shape [`stbi_info2_from_memory`](../image.lm2#L68701):**
+**Call shape [`stbi_info2_from_memory`](../image.lm2#L78624):**
 
 ```lm2
 image\stb\stbi_info2_from_memory(input_buffer input_len)
@@ -2317,11 +2425,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * comp )
@@ -2329,7 +2439,7 @@ STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * u
 
 **Native result:** `int`.
 
-**Call shape [`stbi_info_from_callbacks`](../image.lm2#L68631):**
+**Call shape [`stbi_info_from_callbacks`](../image.lm2#L78537):**
 
 ```lm2
 image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
@@ -2349,10 +2459,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
@@ -2360,7 +2472,7 @@ STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_info_from_file`](../image.lm2#L68909):**
+**Call shape [`stbi_info_from_file`](../image.lm2#L77848):**
 
 ```lm2
 image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
@@ -2380,11 +2492,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `comp` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
@@ -2394,7 +2508,7 @@ get image dimensions & components without fully decoding (old api)
 
 **Native result:** `int`.
 
-**Call shape [`stbi_info_from_memory`](../image.lm2#L68737):**
+**Call shape [`stbi_info_from_memory`](../image.lm2#L78643):**
 
 ```lm2
 image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
@@ -2412,7 +2526,9 @@ Source: [stb_image.h:557](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit ( char const * filename )
@@ -2420,7 +2536,7 @@ STBIDEF int stbi_is_16_bit ( char const * filename )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_16_bit`](../image.lm2#L67952):**
+**Call shape [`stbi_is_16_bit`](../image.lm2#L77173):**
 
 ```lm2
 image\stb\stbi_is_16_bit(input_filename)
@@ -2440,8 +2556,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2449,7 +2567,7 @@ STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_16_bit_from_callbacks`](../image.lm2#L68607):**
+**Call shape [`stbi_is_16_bit_from_callbacks`](../image.lm2#L78502):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
@@ -2469,7 +2587,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
@@ -2477,7 +2597,7 @@ STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_16_bit_from_file`](../image.lm2#L70312):**
+**Call shape [`stbi_is_16_bit_from_file`](../image.lm2#L79553):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_file(input_f)
@@ -2497,8 +2617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
@@ -2506,7 +2628,7 @@ STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_16_bit_from_memory`](../image.lm2#L68712):**
+**Call shape [`stbi_is_16_bit_from_memory`](../image.lm2#L78607):**
 
 ```lm2
 image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
@@ -2526,7 +2648,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr ( char const * filename )
@@ -2534,7 +2658,7 @@ STBIDEF int stbi_is_hdr ( char const * filename )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_hdr`](../image.lm2#L67957):**
+**Call shape [`stbi_is_hdr`](../image.lm2#L77178):**
 
 ```lm2
 image\stb\stbi_is_hdr(input_filename)
@@ -2554,8 +2678,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void * user )
@@ -2563,7 +2689,7 @@ STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void *
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_hdr_from_callbacks`](../image.lm2#L68613):**
+**Call shape [`stbi_is_hdr_from_callbacks`](../image.lm2#L78508):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
@@ -2583,7 +2709,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_file ( FILE * f )
@@ -2591,7 +2719,7 @@ STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_hdr_from_file`](../image.lm2#L70317):**
+**Call shape [`stbi_is_hdr_from_file`](../image.lm2#L79558):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_file(input_f)
@@ -2611,8 +2739,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
@@ -2620,7 +2750,7 @@ STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 
 **Native result:** `int`.
 
-**Call shape [`stbi_is_hdr_from_memory`](../image.lm2#L68718):**
+**Call shape [`stbi_is_hdr_from_memory`](../image.lm2#L78613):**
 
 ```lm2
 image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
@@ -2648,7 +2778,7 @@ STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 
 **Native result:** `void`.
 
-**Call shape [`stbi_ldr_to_hdr_gamma`](../image.lm2#L67971):**
+**Call shape [`stbi_ldr_to_hdr_gamma`](../image.lm2#L77221):**
 
 ```lm2
 image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
@@ -2676,7 +2806,7 @@ STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 
 **Native result:** `void`.
 
-**Call shape [`stbi_ldr_to_hdr_scale`](../image.lm2#L67984):**
+**Call shape [`stbi_ldr_to_hdr_scale`](../image.lm2#L77234):**
 
 ```lm2
 image\stb\stbi_ldr_to_hdr_scale(input_scale)
@@ -2696,11 +2826,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2708,7 +2840,7 @@ STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * 
 
 **Native result:** `stbi_uc *`.
 
-**Call shape [`stbi_load`](../image.lm2#L68319):**
+**Call shape [`stbi_load`](../image.lm2#L77701):**
 
 ```lm2
 image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -2728,11 +2860,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_us`.
 
 ```c
 STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2740,7 +2874,7 @@ STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int
 
 **Native result:** `stbi_us *`.
 
-**Call shape [`stbi_load_16`](../image.lm2#L68336):**
+**Call shape [`stbi_load_16`](../image.lm2#L77718):**
 
 ```lm2
 image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -2760,12 +2894,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_us`.
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2773,7 +2909,7 @@ STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk ,
 
 **Native result:** `stbi_us *`.
 
-**Call shape [`stbi_load_16_from_callbacks`](../image.lm2#L68670):**
+**Call shape [`stbi_load_16_from_callbacks`](../image.lm2#L78595):**
 
 ```lm2
 image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -2793,12 +2929,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_us`.
 
 ```c
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2810,7 +2948,7 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 
 **Native result:** `stbi_us *`.
 
-**Call shape [`stbi_load_16_from_memory`](../image.lm2#L68778):**
+**Call shape [`stbi_load_16_from_memory`](../image.lm2#L78704):**
 
 ```lm2
 image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2828,12 +2966,14 @@ Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2841,7 +2981,7 @@ STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , vo
 
 **Native result:** `stbi_uc *`.
 
-**Call shape [`stbi_load_from_callbacks`](../image.lm2#L68651):**
+**Call shape [`stbi_load_from_callbacks`](../image.lm2#L78576):**
 
 ```lm2
 image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -2861,11 +3001,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2873,7 +3015,7 @@ STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * cha
 
 **Native result:** `stbi_uc *`.
 
-**Call shape [`stbi_load_from_file`](../image.lm2#L68927):**
+**Call shape [`stbi_load_from_file`](../image.lm2#L77883):**
 
 ```lm2
 image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -2893,11 +3035,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_us`.
 
 ```c
 STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2905,7 +3049,7 @@ STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * 
 
 **Native result:** `stbi_us *`.
 
-**Call shape [`stbi_load_from_file_16`](../image.lm2#L68944):**
+**Call shape [`stbi_load_from_file_16`](../image.lm2#L77900):**
 
 ```lm2
 image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -2925,12 +3069,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -2942,7 +3088,7 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 
 **Native result:** `stbi_uc *`.
 
-**Call shape [`stbi_load_from_memory`](../image.lm2#L68758):**
+**Call shape [`stbi_load_from_memory`](../image.lm2#L78684):**
 
 ```lm2
 image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -2960,7 +3106,7 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `delays` | `@@int` | — |
 | `x` | `@int` | — |
@@ -2968,6 +3114,8 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 | `z` | `@int` | — |
 | `comp` | `@int` | — |
 | `req_comp` | `int` | — |
+
+**LMX result type:** `@stbi_uc`.
 
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
@@ -2977,7 +3125,7 @@ for stbi_load_from_file, file pointer is left pointing immediately after image
 
 **Native result:** `stbi_uc *`.
 
-**Call shape [`stbi_load_gif_from_memory`](../image.lm2#L68823):**
+**Call shape [`stbi_load_gif_from_memory`](../image.lm2#L78729):**
 
 ```lm2
 image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
@@ -2995,11 +3143,13 @@ Source: [stb_image.h:471](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3007,7 +3157,7 @@ STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * c
 
 **Native result:** `float *`.
 
-**Call shape [`stbi_loadf`](../image.lm2#L68353):**
+**Call shape [`stbi_loadf`](../image.lm2#L77684):**
 
 ```lm2
 image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
@@ -3027,12 +3177,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `clbk` | `c.lmx_base_stb_stbi_io_callbacks_const_983cb25737` | — |
+| `clbk` | `@stbi_io_callbacks_const` | — |
 | `user` | `@` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , void * user , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3040,7 +3192,7 @@ STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , voi
 
 **Native result:** `float *`.
 
-**Call shape [`stbi_loadf_from_callbacks`](../image.lm2#L68689):**
+**Call shape [`stbi_loadf_from_callbacks`](../image.lm2#L78557):**
 
 ```lm2
 image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
@@ -3060,11 +3212,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.FILE` | — |
+| `f` | `@FILE` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3072,7 +3226,7 @@ STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * chan
 
 **Native result:** `float *`.
 
-**Call shape [`stbi_loadf_from_file`](../image.lm2#L68961):**
+**Call shape [`stbi_loadf_from_file`](../image.lm2#L77866):**
 
 ```lm2
 image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
@@ -3092,12 +3246,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_stbi_uc_const_58730e24d1` | — |
+| `buffer` | `@stbi_uc_const` | — |
 | `len` | `int` | — |
 | `x` | `@int` | — |
 | `y` | `@int` | — |
 | `channels_in_file` | `@int` | — |
 | `desired_channels` | `int` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
@@ -3109,7 +3265,7 @@ float-per-channel interface
 
 **Native result:** `float *`.
 
-**Call shape [`stbi_loadf_from_memory`](../image.lm2#L68798):**
+**Call shape [`stbi_loadf_from_memory`](../image.lm2#L78664):**
 
 ```lm2
 image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
@@ -3137,7 +3293,7 @@ flip the image vertically, so the first pixel in the output array is the bottom 
 
 **Native result:** `void`.
 
-**Call shape [`stbi_set_flip_vertically_on_load`](../image.lm2#L68008):**
+**Call shape [`stbi_set_flip_vertically_on_load`](../image.lm2#L77258):**
 
 ```lm2
 image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
@@ -3163,7 +3319,7 @@ STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_f
 
 **Native result:** `void`.
 
-**Call shape [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L68013):**
+**Call shape [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L77263):**
 
 ```lm2
 image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
@@ -3193,7 +3349,7 @@ for image formats that explicitly notate that they have premultiplied alpha, we 
 
 **Native result:** `void`.
 
-**Call shape [`stbi_set_unpremultiply_on_load`](../image.lm2#L68023):**
+**Call shape [`stbi_set_unpremultiply_on_load`](../image.lm2#L77273):**
 
 ```lm2
 image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
@@ -3221,7 +3377,7 @@ as above, but only applies to images loaded on the thread that calls the functio
 
 **Native result:** `void`.
 
-**Call shape [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L68031):**
+**Call shape [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L77281):**
 
 ```lm2
 image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
@@ -3239,11 +3395,13 @@ Source: [stb_image.h:584](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp , const void * data )
@@ -3251,7 +3409,7 @@ STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_bmp`](../image.lm2#L68176):**
+**Call shape [`stbi_write_bmp`](../image.lm2#L77481):**
 
 ```lm2
 image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
@@ -3271,12 +3429,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3284,7 +3444,7 @@ STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_bmp_strided`](../image.lm2#L68223):**
+**Call shape [`stbi_write_bmp_strided`](../image.lm2#L77530):**
 
 ```lm2
 image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3304,13 +3464,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3318,7 +3480,7 @@ STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_bmp_strided_to_func`](../image.lm2#L69502):**
+**Call shape [`stbi_write_bmp_strided_to_func`](../image.lm2#L78845):**
 
 ```lm2
 image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3338,12 +3500,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3351,7 +3515,7 @@ STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_bmp_to_func`](../image.lm2#L69586):**
+**Call shape [`stbi_write_bmp_to_func`](../image.lm2#L78791):**
 
 ```lm2
 image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3371,11 +3535,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `data` | `const_float_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp , const float * data )
@@ -3383,7 +3549,7 @@ STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_hdr`](../image.lm2#L68203):**
+**Call shape [`stbi_write_hdr`](../image.lm2#L77443):**
 
 ```lm2
 image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
@@ -3403,12 +3569,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_float_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3416,7 +3584,7 @@ STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_hdr_strided`](../image.lm2#L68263):**
+**Call shape [`stbi_write_hdr_strided`](../image.lm2#L77463):**
 
 ```lm2
 image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3436,13 +3604,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_float_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data , ptrdiff_t stride_in_bytes )
@@ -3450,7 +3620,7 @@ STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_hdr_strided_to_func`](../image.lm2#L69546):**
+**Call shape [`stbi_write_hdr_strided_to_func`](../image.lm2#L78771):**
 
 ```lm2
 image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3470,12 +3640,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `data` | `const_float_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const float * data )
@@ -3483,7 +3655,7 @@ STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_hdr_to_func`](../image.lm2#L69566):**
+**Call shape [`stbi_write_hdr_to_func`](../image.lm2#L78749):**
 
 ```lm2
 image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3503,12 +3675,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
 | `quality` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp , const void * data , int quality )
@@ -3516,7 +3690,7 @@ STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp ,
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_jpg`](../image.lm2#L68158):**
+**Call shape [`stbi_write_jpg`](../image.lm2#L77510):**
 
 ```lm2
 image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
@@ -3536,13 +3710,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
 | `quality` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3550,7 +3726,7 @@ STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , in
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_jpg_strided`](../image.lm2#L68285):**
+**Call shape [`stbi_write_jpg_strided`](../image.lm2#L77572):**
 
 ```lm2
 image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -3570,14 +3746,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
 | `quality` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , ptrdiff_t stride_in_bytes , int quality )
@@ -3585,7 +3763,7 @@ STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_jpg_strided_to_func`](../image.lm2#L69480):**
+**Call shape [`stbi_write_jpg_strided_to_func`](../image.lm2#L78891):**
 
 ```lm2
 image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
@@ -3605,13 +3783,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
 | `quality` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , int x , int y , int comp , const void * data , int quality )
@@ -3619,7 +3799,7 @@ STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_jpg_to_func`](../image.lm2#L69618):**
+**Call shape [`stbi_write_jpg_to_func`](../image.lm2#L78823):**
 
 ```lm2
 image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
@@ -3639,12 +3819,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3652,7 +3834,7 @@ STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_png`](../image.lm2#L68233):**
+**Call shape [`stbi_write_png`](../image.lm2#L77540):**
 
 ```lm2
 image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3672,13 +3854,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3686,7 +3870,7 @@ STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_png_to_func`](../image.lm2#L69513):**
+**Call shape [`stbi_write_png_to_func`](../image.lm2#L78856):**
 
 ```lm2
 image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3706,11 +3890,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp , const void * data )
@@ -3718,7 +3904,7 @@ STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp ,
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_tga`](../image.lm2#L68185):**
+**Call shape [`stbi_write_tga`](../image.lm2#L77490):**
 
 ```lm2
 image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
@@ -3738,12 +3924,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `filename` | `const_char_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3751,7 +3939,7 @@ STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , in
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_tga_strided`](../image.lm2#L68243):**
+**Call shape [`stbi_write_tga_strided`](../image.lm2#L77550):**
 
 ```lm2
 image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3771,13 +3959,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `stride_in_bytes` | `c.ptrdiff_t` | — |
+| `data` | `const_void_ptr` | — |
+| `stride_in_bytes` | `ptrdiff_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data , ptrdiff_t stride_in_bytes )
@@ -3785,7 +3975,7 @@ STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * co
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_tga_strided_to_func`](../image.lm2#L69524):**
+**Call shape [`stbi_write_tga_strided_to_func`](../image.lm2#L78867):**
 
 ```lm2
 image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
@@ -3805,12 +3995,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `@c.stbi_write_func` | — |
+| `func` | `@stbi_write_func` | — |
 | `context` | `@` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `comp` | `int` | — |
-| `data` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , int w , int h , int comp , const void * data )
@@ -3818,7 +4010,7 @@ STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , 
 
 **Native result:** `int`.
 
-**Call shape [`stbi_write_tga_to_func`](../image.lm2#L69596):**
+**Call shape [`stbi_write_tga_to_func`](../image.lm2#L78801):**
 
 ```lm2
 image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
@@ -3840,8 +4032,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `obuffer` | `@char` | — |
 | `olen` | `int` | — |
-| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ibuffer` | `const_char_ptr` | — |
 | `ilen` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3849,7 +4043,7 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 
 **Native result:** `int`.
 
-**Call shape [`stbi_zlib_decode_buffer`](../image.lm2#L70145):**
+**Call shape [`stbi_zlib_decode_buffer`](../image.lm2#L78251):**
 
 ```lm2
 image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -3869,9 +4063,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `outlen` | `@int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * outlen )
@@ -3879,7 +4075,7 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 
 **Native result:** `char *`.
 
-**Call shape [`stbi_zlib_decode_malloc`](../image.lm2#L68439):**
+**Call shape [`stbi_zlib_decode_malloc`](../image.lm2#L77621):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
@@ -3899,10 +4095,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `initial_size` | `int` | — |
 | `outlen` | `@int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
@@ -3912,7 +4110,7 @@ ZLIB client - used by PNG, available for other purposes
 
 **Native result:** `char *`.
 
-**Call shape [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L68407):**
+**Call shape [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L77589):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
@@ -3930,11 +4128,13 @@ Source: [stb_image.h:591](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `initial_size` | `int` | — |
 | `outlen` | `@int` | — |
 | `parse_header` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffer , int len , int initial_size , int * outlen , int parse_header )
@@ -3942,7 +4142,7 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffe
 
 **Native result:** `char *`.
 
-**Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L68425):**
+**Call shape [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L77607):**
 
 ```lm2
 image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
@@ -3964,8 +4164,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `obuffer` | `@char` | — |
 | `olen` | `int` | — |
-| `ibuffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `ibuffer` | `const_char_ptr` | — |
 | `ilen` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const char * ibuffer , int ilen )
@@ -3973,7 +4175,7 @@ STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const
 
 **Native result:** `int`.
 
-**Call shape [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L70153):**
+**Call shape [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L78259):**
 
 ```lm2
 image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
@@ -3993,9 +4195,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `buffer` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `outlen` | `@int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len , int * outlen )
@@ -4003,7 +4207,7 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 
 **Native result:** `char *`.
 
-**Call shape [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L68446):**
+**Call shape [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L77628):**
 
 ```lm2
 image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
@@ -4023,7 +4227,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
@@ -4042,7 +4248,7 @@ This builds the samplers and does one allocation
 
 **Native result:** `int`.
 
-**Call shape [`stbir_build_samplers`](../image.lm2#L70328):**
+**Call shape [`stbir_build_samplers`](../image.lm2#L79578):**
 
 ```lm2
 image\stb\stbir_build_samplers(input_resize)
@@ -4060,8 +4266,10 @@ Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `try_splits` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
@@ -4077,7 +4285,7 @@ the build's estimate says more threads wouldn't help.
 
 **Native result:** `int`.
 
-**Call shape [`stbir_build_samplers_with_splits`](../image.lm2#L69171):**
+**Call shape [`stbir_build_samplers_with_splits`](../image.lm2#L78037):**
 
 ```lm2
 image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
@@ -4095,7 +4303,7 @@ Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
@@ -4105,7 +4313,7 @@ You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_wit
 
 **Native result:** `void`.
 
-**Call shape [`stbir_free_samplers`](../image.lm2#L70342):**
+**Call shape [`stbir_free_samplers`](../image.lm2#L79592):**
 
 ```lm2
 image\stb\stbir_free_samplers(input_resize)
@@ -4123,18 +4331,20 @@ Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `input_pixels` | `const_void_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_layout` | `c.stbir_pixel_layout` | — |
-| `data_type` | `c.stbir_datatype` | — |
-| `edge` | `c.stbir_edge` | — |
-| `filter` | `c.stbir_filter` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_layout` | `stbir_pixel_layout` | — |
+| `data_type` | `stbir_datatype` | — |
+| `edge` | `stbir_edge` | — |
+| `filter` | `stbir_filter` | — |
+
+**LMX result type:** `@`.
 
 ```c
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
@@ -4144,7 +4354,7 @@ medium api
 
 **Native result:** `void *`.
 
-**Call shape [`stbir_resize`](../image.lm2#L68584):**
+**Call shape [`stbir_resize`](../image.lm2#L77817):**
 
 ```lm2
 image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
@@ -4162,8 +4372,8 @@ Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4173,7 +4383,7 @@ use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_
 
 **Native result:** `void`.
 
-**Call shape [`stbir_resize_build_profile_info`](../image.lm2#L69002):**
+**Call shape [`stbir_resize_build_profile_info`](../image.lm2#L77941):**
 
 ```lm2
 image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
@@ -4191,7 +4401,9 @@ Source: [stb_image_resize2.h:875](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
@@ -4199,7 +4411,7 @@ STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 
 **Native result:** `int`.
 
-**Call shape [`stbir_resize_extended`](../image.lm2#L70333):**
+**Call shape [`stbir_resize_extended`](../image.lm2#L79583):**
 
 ```lm2
 image\stb\stbir_resize_extended(input_resize)
@@ -4219,8 +4431,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
@@ -4230,7 +4442,7 @@ use after calling stbir_resize_extended
 
 **Native result:** `void`.
 
-**Call shape [`stbir_resize_extended_profile_info`](../image.lm2#L69009):**
+**Call shape [`stbir_resize_extended_profile_info`](../image.lm2#L77948):**
 
 ```lm2
 image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
@@ -4248,9 +4460,11 @@ Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `split_start` | `int` | — |
 | `split_count` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
@@ -4268,7 +4482,7 @@ split_count each time to turn in into a 4 thread resize. (This is unusual).
 
 **Native result:** `int`.
 
-**Call shape [`stbir_resize_extended_split`](../image.lm2#L69187):**
+**Call shape [`stbir_resize_extended_split`](../image.lm2#L78053):**
 
 ```lm2
 image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
@@ -4286,15 +4500,17 @@ Source: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_float_d5cd6b2aae` | — |
+| `input_pixels` | `const_float_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@float` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , float * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4302,7 +4518,7 @@ STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int in
 
 **Native result:** `float *`.
 
-**Call shape [`stbir_resize_float_linear`](../image.lm2#L68494):**
+**Call shape [`stbir_resize_float_linear`](../image.lm2#L77744):**
 
 ```lm2
 image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4322,17 +4538,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixels` | `const_void_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | stride can be zero |
+| `input_stride_in_bytes` | `stbir_int64` | stride can be zero |
 | `output_pixels` | `@` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | stride can be zero |
-| `pixel_layout` | `c.stbir_pixel_layout` | — |
-| `data_type` | `c.stbir_datatype` | — |
+| `output_stride_in_bytes` | `stbir_int64` | stride can be zero |
+| `pixel_layout` | `stbir_pixel_layout` | — |
+| `data_type` | `stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
@@ -4344,7 +4560,7 @@ First off, you must ALWAYS call stbir_resize_init on your resize structure befor
 
 **Native result:** `void`.
 
-**Call shape [`stbir_resize_init`](../image.lm2#L69072):**
+**Call shape [`stbir_resize_init`](../image.lm2#L77994):**
 
 ```lm2
 image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
@@ -4362,8 +4578,8 @@ Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out_info` | `@c.STBIR_PROFILE_INFO` | — |
-| `resize` | `c.lmx_base_stb_STBIR_RESIZE_const_28df96d213` | — |
+| `out_info` | `@STBIR_PROFILE_INFO` | — |
+| `resize` | `@STBIR_RESIZE_const` | — |
 | `split_start` | `int` | — |
 | `split_num` | `int` | — |
 
@@ -4375,7 +4591,7 @@ use after calling stbir_resize_extended_split
 
 **Native result:** `void`.
 
-**Call shape [`stbir_resize_split_profile_info`](../image.lm2#L69025):**
+**Call shape [`stbir_resize_split_profile_info`](../image.lm2#L77964):**
 
 ```lm2
 image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
@@ -4393,15 +4609,17 @@ Source: [stb_image_resize2.h:881](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_pixels` | `const_uchar_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
-| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
+| `output_pixels` | `@uchar` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4409,7 +4627,7 @@ STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbir_resize_uint8_linear`](../image.lm2#L68537):**
+**Call shape [`stbir_resize_uint8_linear`](../image.lm2#L77770):**
 
 ```lm2
 image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4429,15 +4647,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input_pixels` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `input_pixels` | `const_uchar_ptr` | — |
 | `input_w` | `int` | — |
 | `input_h` | `int` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
-| `output_pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
+| `output_pixels` | `@uchar` | — |
 | `output_w` | `int` | — |
 | `output_h` | `int` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
-| `pixel_type` | `c.stbir_pixel_layout` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
+| `pixel_type` | `stbir_pixel_layout` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
@@ -4450,7 +4670,7 @@ If output_pixels is NULL (0), then we will allocate the buffer and return it to 
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbir_resize_uint8_srgb`](../image.lm2#L68551):**
+**Call shape [`stbir_resize_uint8_srgb`](../image.lm2#L77784):**
 
 ```lm2
 image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
@@ -4468,11 +4688,11 @@ Source: [stb_image_resize2.h:535](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixels` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
-| `input_stride_in_bytes` | `c.stbir_int64` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixels` | `const_void_ptr` | — |
+| `input_stride_in_bytes` | `stbir_int64` | — |
 | `output_pixels` | `@` | — |
-| `output_stride_in_bytes` | `c.stbir_int64` | — |
+| `output_stride_in_bytes` | `stbir_int64` | — |
 
 ```c
 STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input_pixels , stbir_int64 input_stride_in_bytes , void * output_pixels , stbir_int64 output_stride_in_bytes )
@@ -4480,7 +4700,7 @@ STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input
 
 **Native result:** `void`.
 
-**Call shape [`stbir_set_buffer_ptrs`](../image.lm2#L69042):**
+**Call shape [`stbir_set_buffer_ptrs`](../image.lm2#L78011):**
 
 ```lm2
 image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
@@ -4500,9 +4720,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_type` | `c.stbir_datatype` | — |
-| `output_type` | `c.stbir_datatype` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_type` | `stbir_datatype` | — |
+| `output_type` | `stbir_datatype` | — |
 
 ```c
 STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input_type , stbir_datatype output_type )
@@ -4510,7 +4730,7 @@ STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input
 
 **Native result:** `void`.
 
-**Call shape [`stbir_set_datatypes`](../image.lm2#L69085):**
+**Call shape [`stbir_set_datatypes`](../image.lm2#L78159):**
 
 ```lm2
 image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
@@ -4530,9 +4750,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_edge` | `c.stbir_edge` | — |
-| `vertical_edge` | `c.stbir_edge` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_edge` | `stbir_edge` | — |
+| `vertical_edge` | `stbir_edge` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal_edge , stbir_edge vertical_edge )
@@ -4540,7 +4762,7 @@ STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_edgemodes`](../image.lm2#L69099):**
+**Call shape [`stbir_set_edgemodes`](../image.lm2#L78173):**
 
 ```lm2
 image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
@@ -4560,11 +4782,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `@c.stbir__kernel_callback` | — |
-| `horizontal_support` | `@c.stbir__support_callback` | — |
-| `vertical_filter` | `@c.stbir__kernel_callback` | — |
-| `vertical_support` | `@c.stbir__support_callback` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `@stbir__kernel_callback` | — |
+| `horizontal_support` | `@stbir__support_callback` | — |
+| `vertical_filter` | `@stbir__kernel_callback` | — |
+| `vertical_support` | `@stbir__support_callback` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
@@ -4574,7 +4798,7 @@ Old version of the filter callbacks (for backwards compatibility) - please use s
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_filter_callbacks`](../image.lm2#L69267):**
+**Call shape [`stbir_set_filter_callbacks`](../image.lm2#L78133):**
 
 ```lm2
 image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
@@ -4592,13 +4816,15 @@ Source: [stb_image_resize2.h:734](https://github.com/nothings/stb/blob/6b5799bae
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `@c.stbir__kernel_callback_new` | — |
-| `horizontal_support` | `@c.stbir__support_callback_new` | — |
-| `horizontal_radius` | `@c.stbir__radius_callback_new` | — |
-| `vertical_filter` | `@c.stbir__kernel_callback_new` | — |
-| `vertical_support` | `@c.stbir__support_callback_new` | — |
-| `vertical_radius` | `@c.stbir__radius_callback_new` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `@stbir__kernel_callback_new` | — |
+| `horizontal_support` | `@stbir__support_callback_new` | — |
+| `horizontal_radius` | `@stbir__radius_callback_new` | — |
+| `vertical_filter` | `@stbir__kernel_callback_new` | — |
+| `vertical_support` | `@stbir__support_callback_new` | — |
+| `vertical_radius` | `@stbir__radius_callback_new` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__kernel_callback_new * horizontal_filter , stbir__support_callback_new * horizontal_support , stbir__radius_callback_new * horizontal_radius , stbir__kernel_callback_new * vertical_filter , stbir__support_callback_new * vertical_support , stbir__radius_callback_new * vertical_radius )
@@ -4606,7 +4832,7 @@ STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__ker
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_filter_callbacks_new`](../image.lm2#L69247):**
+**Call shape [`stbir_set_filter_callbacks_new`](../image.lm2#L78113):**
 
 ```lm2
 image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
@@ -4626,9 +4852,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `horizontal_filter` | `c.stbir_filter` | — |
-| `vertical_filter` | `c.stbir_filter` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `horizontal_filter` | `stbir_filter` | — |
+| `vertical_filter` | `stbir_filter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal_filter , stbir_filter vertical_filter )
@@ -4636,7 +4864,7 @@ STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_filters`](../image.lm2#L69113):**
+**Call shape [`stbir_set_filters`](../image.lm2#L78187):**
 
 ```lm2
 image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
@@ -4656,11 +4884,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `s0` | `c.stbir_real` | — |
-| `t0` | `c.stbir_real` | — |
-| `s1` | `c.stbir_real` | — |
-| `t1` | `c.stbir_real` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `s0` | `stbir_real` | — |
+| `t0` | `stbir_real` | — |
+| `s1` | `stbir_real` | — |
+| `t1` | `stbir_real` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , stbir_real t0 , stbir_real s1 , stbir_real t1 )
@@ -4668,7 +4898,7 @@ STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , s
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_input_subrect`](../image.lm2#L69145):**
+**Call shape [`stbir_set_input_subrect`](../image.lm2#L78219):**
 
 ```lm2
 image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
@@ -4688,8 +4918,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `non_pma_alpha_speed_over_quality` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize , int non_pma_alpha_speed_over_quality )
@@ -4697,7 +4929,7 @@ STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize ,
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L69157):**
+**Call shape [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L78023):**
 
 ```lm2
 image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
@@ -4717,11 +4949,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
 | `subh` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4729,7 +4963,7 @@ STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx ,
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_output_pixel_subrect`](../image.lm2#L69205):**
+**Call shape [`stbir_set_output_pixel_subrect`](../image.lm2#L78071):**
 
 ```lm2
 image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -4749,9 +4983,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_cb` | `@c.stbir_input_callback` | — |
-| `output_cb` | `@c.stbir_output_callback` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_cb` | `@stbir_input_callback` | — |
+| `output_cb` | `@stbir_output_callback` | — |
 
 ```c
 STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_callback * input_cb , stbir_output_callback * output_cb )
@@ -4759,7 +4993,7 @@ STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_ca
 
 **Native result:** `void`.
 
-**Call shape [`stbir_set_pixel_callbacks`](../image.lm2#L69280):**
+**Call shape [`stbir_set_pixel_callbacks`](../image.lm2#L78146):**
 
 ```lm2
 image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
@@ -4779,9 +5013,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
-| `input_pixel_layout` | `c.stbir_pixel_layout` | — |
-| `output_pixel_layout` | `c.stbir_pixel_layout` | — |
+| `resize` | `@STBIR_RESIZE` | — |
+| `input_pixel_layout` | `stbir_pixel_layout` | — |
+| `output_pixel_layout` | `stbir_pixel_layout` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layout input_pixel_layout , stbir_pixel_layout output_pixel_layout )
@@ -4789,7 +5025,7 @@ STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layou
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_pixel_layouts`](../image.lm2#L69127):**
+**Call shape [`stbir_set_pixel_layouts`](../image.lm2#L78201):**
 
 ```lm2
 image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
@@ -4809,11 +5045,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `subx` | `int` | — |
 | `suby` | `int` | — |
 | `subw` | `int` | — |
 | `subh` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int suby , int subw , int subh )
@@ -4821,7 +5059,7 @@ STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int su
 
 **Native result:** `int`.
 
-**Call shape [`stbir_set_pixel_subrect`](../image.lm2#L69214):**
+**Call shape [`stbir_set_pixel_subrect`](../image.lm2#L78080):**
 
 ```lm2
 image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
@@ -4841,7 +5079,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `resize` | `@c.STBIR_RESIZE` | — |
+| `resize` | `@STBIR_RESIZE` | — |
 | `user_data` | `@` | — |
 
 ```c
@@ -4850,7 +5088,7 @@ STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 
 **Native result:** `void`.
 
-**Call shape [`stbir_set_user_data`](../image.lm2#L69225):**
+**Call shape [`stbir_set_user_data`](../image.lm2#L78091):**
 
 ```lm2
 image\stb\stbir_set_user_data(input_resize input_user_data)
@@ -4872,7 +5110,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@char` | — |
 | `bufferlen` | `size_t` | — |
-| `input` | `c.lmx_base_stb_readonly_wchar_t_fa1c515c6b` | — |
+| `input` | `const_wchar_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , const wchar_t * input )
@@ -4880,7 +5120,7 @@ STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , co
 
 **Native result:** `int`.
 
-**Call shape [`stbiw_convert_wchar_to_utf8`](../image.lm2#L70174):**
+**Call shape [`stbiw_convert_wchar_to_utf8`](../image.lm2#L78280):**
 
 ```lm2
 image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
@@ -4900,10 +5140,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `nodes` | `@c.stbrp_node` | — |
+| `nodes` | `@stbrp_node` | — |
 | `num_nodes` | `int` | — |
 
 ```c
@@ -4912,7 +5152,7 @@ STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int hei
 
 **Native result:** `void`.
 
-**Call shape [`stbrp_init_target`](../image.lm2#L69660):**
+**Call shape [`stbrp_init_target`](../image.lm2#L78933):**
 
 ```lm2
 image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
@@ -4932,9 +5172,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `context` | `@stbrp_context` | — |
+| `rects` | `@stbrp_rect` | — |
 | `num_rects` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
@@ -4944,7 +5186,7 @@ Mostly for internal use, but this is the maximum supported coordinate value.
 
 **Native result:** `int`.
 
-**Call shape [`stbrp_pack_rects`](../image.lm2#L69675):**
+**Call shape [`stbrp_pack_rects`](../image.lm2#L78948):**
 
 ```lm2
 image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
@@ -4962,7 +5204,7 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `allow_out_of_mem` | `int` | — |
 
 ```c
@@ -4989,7 +5231,7 @@ may run out of temporary storage and be unable to pack some rectangles.
 
 **Native result:** `void`.
 
-**Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L69631):**
+**Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
 
 ```lm2
 image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
@@ -5007,7 +5249,7 @@ Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `context` | `@c.stbrp_context` | — |
+| `context` | `@stbrp_context` | — |
 | `heuristic` | `int` | — |
 
 ```c
@@ -5018,7 +5260,7 @@ Optionally call this function after init but before doing any packing to change 
 
 **Native result:** `void`.
 
-**Call shape [`stbrp_setup_heuristic`](../image.lm2#L69643):**
+**Call shape [`stbrp_setup_heuristic`](../image.lm2#L78916):**
 
 ```lm2
 image\stb\stbrp_setup_heuristic(input_context input_heuristic)
@@ -5045,7 +5287,7 @@ extern void stbsp_set_separators ( char comma , char period )
 
 **Native result:** `void`.
 
-**Call shape [`stbsp_set_separators`](../text.lm2#L8245):**
+**Call shape [`stbsp_set_separators`](../text.lm2#L9506):**
 
 ```lm2
 text\stb\stbsp_set_separators(input_comma input_period)
@@ -5067,10 +5309,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbsp_snprintf ( char * buf , int count , char const * fmt , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -5093,10 +5337,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbsp_sprintf ( char * buf , char const * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -5120,8 +5366,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buf` | `@char` | — |
 | `count` | `int` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list va )
@@ -5129,7 +5377,7 @@ extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list
 
 **Native result:** `int`.
 
-**Call shape [`stbsp_vsnprintf`](../text.lm2#L8293):**
+**Call shape [`stbsp_vsnprintf`](../text.lm2#L9554):**
 
 ```lm2
 text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
@@ -5150,8 +5398,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
@@ -5159,7 +5409,7 @@ extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 
 **Native result:** `int`.
 
-**Call shape [`stbsp_vsprintf`](../text.lm2#L8277):**
+**Call shape [`stbsp_vsprintf`](../text.lm2#L9538):**
 
 ```lm2
 text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
@@ -5179,11 +5429,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `callback` | `@c.STBSP_SPRINTFCB` | — |
+| `callback` | `@STBSP_SPRINTFCB` | — |
 | `user` | `@` | — |
 | `buf` | `@char` | — |
-| `fmt` | `c.lmx_base_stb_char_const_a0f1b057b1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * buf , char const * fmt , va_list va )
@@ -5191,7 +5443,7 @@ extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * 
 
 **Native result:** `int`.
 
-**Call shape [`stbsp_vsprintfcb`](../text.lm2#L8263):**
+**Call shape [`stbsp_vsprintfcb`](../text.lm2#L9524):**
 
 ```lm2
 text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
@@ -5211,8 +5463,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `act` | `c.lmx_base_stb_enum_stbte_action_dc1e748446` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `act` | `enum_stbte_action` | — |
 
 ```c
 extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
@@ -5220,7 +5472,7 @@ extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 
 **Native result:** `void`.
 
-**Call shape [`stbte_action`](../image.lm2#L69686):**
+**Call shape [`stbte_action`](../image.lm2#L78979):**
 
 ```lm2
 image\stb\stbte_action(input_tm input_act)
@@ -5240,7 +5492,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
@@ -5250,7 +5502,7 @@ set the dimensions of the level, overrides previous stbte_create_map() values or
 
 **Native result:** `void`.
 
-**Call shape [`stbte_clear_map`](../image.lm2#L70390):**
+**Call shape [`stbte_clear_map`](../image.lm2#L79664):**
 
 ```lm2
 image\stb\stbte_clear_map(input_tm)
@@ -5275,6 +5527,8 @@ Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799ba
 | `spacing_y` | `int` | — |
 | `max_tiles` | `int` | — |
 
+**LMX result type:** `@stbte_tilemap`.
+
 ```c
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
 ```
@@ -5285,7 +5539,7 @@ creation
 
 **Native result:** `stbte_tilemap *`.
 
-**Call shape [`stbte_create_map`](../image.lm2#L68070):**
+**Call shape [`stbte_create_map`](../image.lm2#L77320):**
 
 ```lm2
 image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
@@ -5303,10 +5557,10 @@ Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `id` | `c.lmx_base_stb_unsigned_short_a87f2775c6` | — |
-| `layermask` | `unsigned` | — |
-| `category` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `id` | `ushort` | — |
+| `layermask` | `uint` | — |
+| `category` | `const_char_ptr` | — |
 
 ```c
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
@@ -5318,7 +5572,7 @@ If insufficient memory, returns NULL
 
 **Native result:** `void`.
 
-**Call shape [`stbte_define_tile`](../image.lm2#L69725):**
+**Call shape [`stbte_define_tile`](../image.lm2#L79238):**
 
 ```lm2
 image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
@@ -5336,7 +5590,7 @@ Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 
 ```c
 extern void stbte_draw ( stbte_tilemap * tm )
@@ -5350,7 +5604,7 @@ every frame
 
 **Native result:** `void`.
 
-**Call shape [`stbte_draw`](../image.lm2#L70396):**
+**Call shape [`stbte_draw`](../image.lm2#L79670):**
 
 ```lm2
 image\stb\stbte_draw(input_tm)
@@ -5368,7 +5622,7 @@ Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `max_x` | `@int` | — |
 | `max_y` | `@int` | — |
 
@@ -5387,7 +5641,7 @@ first! You may also want to autosave to a temp file periodically, etc etc.)
 
 **Native result:** `void`.
 
-**Call shape [`stbte_get_dimensions`](../image.lm2#L69965):**
+**Call shape [`stbte_get_dimensions`](../image.lm2#L79207):**
 
 ```lm2
 image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
@@ -5405,7 +5659,7 @@ Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `@int` | — |
@@ -5419,7 +5673,7 @@ get the property array associated with the tile at x,y. this is an array of floa
 
 **Native result:** `void`.
 
-**Call shape [`stbte_get_link`](../image.lm2#L69951):**
+**Call shape [`stbte_get_link`](../image.lm2#L79193):**
 
 ```lm2
 image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
@@ -5437,9 +5691,11 @@ Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
@@ -5449,7 +5705,7 @@ returns an array of shorts that is 'map_layers' in length. each short is either 
 
 **Native result:** `float *`.
 
-**Call shape [`stbte_get_properties`](../image.lm2#L69807):**
+**Call shape [`stbte_get_properties`](../image.lm2#L79035):**
 
 ```lm2
 image\stb\stbte_get_properties(input_tm input_x input_y)
@@ -5467,9 +5723,11 @@ Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `@short`.
 
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
@@ -5479,7 +5737,7 @@ get the dimensions of the level, since the user can change them
 
 **Native result:** `short *`.
 
-**Call shape [`stbte_get_tile`](../image.lm2#L69792):**
+**Call shape [`stbte_get_tile`](../image.lm2#L79049):**
 
 ```lm2
 image\stb\stbte_get_tile(input_tm input_x input_y)
@@ -5497,7 +5755,7 @@ Source: [stb_tilemap_editor.h:452](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `right` | `int` | — |
@@ -5511,7 +5769,7 @@ extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right 
 
 **Native result:** `void`.
 
-**Call shape [`stbte_mouse_button`](../image.lm2#L69932):**
+**Call shape [`stbte_mouse_button`](../image.lm2#L79155):**
 
 ```lm2
 image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
@@ -5531,7 +5789,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `shifted` | `int` | — |
@@ -5545,7 +5803,7 @@ otherwise, hook these up explicitly:
 
 **Native result:** `void`.
 
-**Call shape [`stbte_mouse_move`](../image.lm2#L69911):**
+**Call shape [`stbte_mouse_move`](../image.lm2#L79134):**
 
 ```lm2
 image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
@@ -5563,8 +5821,8 @@ Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `sdl_event` | `c.lmx_base_stb_readonly_void_1b8e3c95f3` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `sdl_event` | `const_void_ptr` | — |
 | `xscale` | `float` | — |
 | `yscale` | `float` | — |
 | `xoffset` | `int` | — |
@@ -5583,7 +5841,7 @@ the transformation lets you scale from SDL mouse coords to stb_tilemap_editor co
 
 **Native result:** `void`.
 
-**Call shape [`stbte_mouse_sdl`](../image.lm2#L69706):**
+**Call shape [`stbte_mouse_sdl`](../image.lm2#L78968):**
 
 ```lm2
 image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
@@ -5601,7 +5859,7 @@ Source: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `vscroll` | `int` | — |
@@ -5612,7 +5870,7 @@ extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll
 
 **Native result:** `void`.
 
-**Call shape [`stbte_mouse_wheel`](../image.lm2#L69822):**
+**Call shape [`stbte_mouse_wheel`](../image.lm2#L79064):**
 
 ```lm2
 image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
@@ -5632,8 +5890,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
-| `id` | `c.short` | — |
+| `tm` | `@stbte_tilemap` | — |
+| `id` | `short` | — |
 
 ```c
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
@@ -5647,7 +5905,7 @@ optional
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_background_tile`](../image.lm2#L69737):**
+**Call shape [`stbte_set_background_tile`](../image.lm2#L79219):**
 
 ```lm2
 image\stb\stbte_set_background_tile(input_tm input_id)
@@ -5665,7 +5923,7 @@ Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `max_x` | `int` | — |
 | `max_y` | `int` | — |
 
@@ -5677,7 +5935,7 @@ returns an array of map_layers shorts. each short is either one of the tile_id v
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_dimensions`](../image.lm2#L69778):**
+**Call shape [`stbte_set_dimensions`](../image.lm2#L79020):**
 
 ```lm2
 image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
@@ -5708,7 +5966,7 @@ call this repeatedly for each tile to install the tile definitions into the edit
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_display`](../image.lm2#L68138):**
+**Call shape [`stbte_set_display`](../image.lm2#L77388):**
 
 ```lm2
 image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
@@ -5726,9 +5984,9 @@ Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `layer` | `int` | — |
-| `layername` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `layername` | `const_char_ptr` | — |
 
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
@@ -5738,7 +5996,7 @@ call this to set the spacing of map tiles and the spacing of palette tiles. if y
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_layername`](../image.lm2#L69763):**
+**Call shape [`stbte_set_layername`](../image.lm2#L79005):**
 
 ```lm2
 image\stb\stbte_set_layername(input_tm input_layer input_layername)
@@ -5756,7 +6014,7 @@ Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `destx` | `int` | — |
@@ -5770,7 +6028,7 @@ set the value of the n'th slot of the tile at x,y
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_link`](../image.lm2#L69894):**
+**Call shape [`stbte_set_link`](../image.lm2#L79117):**
 
 ```lm2
 image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
@@ -5788,7 +6046,7 @@ Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `n` | `int` | — |
@@ -5802,7 +6060,7 @@ tile is your tile_id from define_tile, or STBTE_EMPTY
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_property`](../image.lm2#L69859):**
+**Call shape [`stbte_set_property`](../image.lm2#L79082):**
 
 ```lm2
 image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
@@ -5831,7 +6089,7 @@ selects the tile to fill the bottom layer with and used to clear bottom tiles to
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_sidewidths`](../image.lm2#L68050):**
+**Call shape [`stbte_set_sidewidths`](../image.lm2#L77300):**
 
 ```lm2
 image\stb\stbte_set_sidewidths(input_left input_right)
@@ -5849,7 +6107,7 @@ Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `spacing_x` | `int` | — |
 | `spacing_y` | `int` | — |
 | `palette_spacing_x` | `int` | — |
@@ -5863,7 +6121,7 @@ call this once to set the left & right side widths. don't call it again since th
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_spacing`](../image.lm2#L69877):**
+**Call shape [`stbte_set_spacing`](../image.lm2#L79100):**
 
 ```lm2
 image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
@@ -5881,11 +6139,11 @@ Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `layer` | `int` | — |
-| `tile` | `c.lmx_base_stb_signed_short_1caa53896c` | — |
+| `tile` | `short` | — |
 
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
@@ -5895,7 +6153,7 @@ clears the map, including the region outside the defined region, so if the user 
 
 **Native result:** `void`.
 
-**Call shape [`stbte_set_tile`](../image.lm2#L69841):**
+**Call shape [`stbte_set_tile`](../image.lm2#L79174):**
 
 ```lm2
 image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
@@ -5913,7 +6171,7 @@ Source: [stb_tilemap_editor.h:471](https://github.com/nothings/stb/blob/6b5799ba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tm` | `@c.stbte_tilemap` | — |
+| `tm` | `@stbte_tilemap` | — |
 | `time_in_seconds_since_last_frame` | `float` | — |
 
 ```c
@@ -5922,7 +6180,7 @@ extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_f
 
 **Native result:** `void`.
 
-**Call shape [`stbte_tick`](../image.lm2#L69748):**
+**Call shape [`stbte_tick`](../image.lm2#L78990):**
 
 ```lm2
 image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
@@ -5942,15 +6200,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
 | `offset` | `int` | font location (use offset=0 for plain .ttf) |
 | `pixel_height` | `float` | height of font in pixels |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `pixels` | `@uchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | bitmap to be filled in |
 | `first_char` | `int` | — |
 | `num_chars` | `int` | characters to bake |
-| `chardata` | `@c.stbtt_bakedchar` | — |
+| `chardata` | `@stbtt_bakedchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , float pixel_height , unsigned char * pixels , int pw , int ph , int first_char , int num_chars , stbtt_bakedchar * chardata )
@@ -5958,7 +6218,7 @@ STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , f
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_BakeFontBitmap`](../text.lm2#L2536):**
+**Call shape [`stbtt_BakeFontBitmap`](../text.lm2#L1838):**
 
 ```lm2
 text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
@@ -5976,10 +6236,12 @@ Source: [stb_truetype.h:537](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `s1` | `const_char_ptr` | — |
 | `len1` | `int` | — |
-| `s2` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `s2` | `const_char_ptr` | — |
 | `len2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , const char * s2 , int len2 )
@@ -5987,7 +6249,7 @@ STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , 
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1600):**
+**Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1759):**
 
 ```lm2
 text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
@@ -6007,8 +6269,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
@@ -6022,7 +6286,7 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_FindGlyphIndex`](../text.lm2#L2030):**
+**Call shape [`stbtt_FindGlyphIndex`](../text.lm2#L2096):**
 
 ```lm2
 text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
@@ -6040,9 +6304,11 @@ Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
-| `name` | `c.lmx_base_stb_readonly_char_46009721b1` | — |
+| `fontdata` | `const_uchar_ptr` | — |
+| `name` | `const_char_ptr` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
@@ -6105,7 +6371,7 @@ You have to have called stbtt_InitFont() first.
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_FindMatchingFont`](../text.lm2#L2494):**
+**Call shape [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
 
 ```lm2
 text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
@@ -6123,8 +6389,10 @@ Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `gl` | `int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
@@ -6134,7 +6402,7 @@ frees the data allocated above
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_FindSVGDoc`](../text.lm2#L2004):**
+**Call shape [`stbtt_FindSVGDoc`](../text.lm2#L2070):**
 
 ```lm2
 text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
@@ -6152,7 +6420,7 @@ Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `bitmap` | `@uchar` | — |
 | `userdata` | `@` | — |
 
 ```c
@@ -6167,7 +6435,7 @@ BITMAP RENDERING
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_FreeBitmap`](../text.lm2#L2567):**
+**Call shape [`stbtt_FreeBitmap`](../text.lm2#L2904):**
 
 ```lm2
 text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
@@ -6185,7 +6453,7 @@ Source: [stb_truetype.h:880](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `bitmap` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `bitmap` | `@uchar` | — |
 | `userdata` | `@` | — |
 
 ```c
@@ -6194,7 +6462,7 @@ STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_FreeSDF`](../text.lm2#L2573):**
+**Call shape [`stbtt_FreeSDF`](../text.lm2#L2910):**
 
 ```lm2
 text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
@@ -6214,8 +6482,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `vertices` | `@c.stbtt_vertex` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `vertices` | `@stbtt_vertex` | — |
 
 ```c
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
@@ -6232,7 +6500,7 @@ its x,y, using cx,cy as the bezier control point.
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_FreeShape`](../text.lm2#L2328):**
+**Call shape [`stbtt_FreeShape`](../text.lm2#L2516):**
 
 ```lm2
 text\font\stb\stbtt_FreeShape(input_info input_vertices)
@@ -6250,13 +6518,13 @@ Source: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chardata` | `c.lmx_base_stb_readonly_stbtt_bakedchar_a3b0f78236` | — |
+| `chardata` | `@const_stbtt_bakedchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | same data as above |
 | `char_index` | `int` | character to display |
 | `xpos` | `@float` | — |
 | `ypos` | `@float` | pointers to current position in screen pixel space |
-| `q` | `@c.stbtt_aligned_quad` | output: quad to draw |
+| `q` | `@stbtt_aligned_quad` | output: quad to draw |
 | `opengl_fillrule` | `int` | — |
 
 ```c
@@ -6265,7 +6533,7 @@ STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , 
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetBakedQuad`](../text.lm2#L1623):**
+**Call shape [`stbtt_GetBakedQuad`](../text.lm2#L1861):**
 
 ```lm2
 text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
@@ -6283,7 +6551,7 @@ Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `codepoint` | `int` | — |
@@ -6291,6 +6559,8 @@ Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6300,7 +6570,7 @@ frees the bitmap allocated below
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetCodepointBitmap`](../text.lm2#L1911):**
+**Call shape [`stbtt_GetCodepointBitmap`](../text.lm2#L1977):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -6318,7 +6588,7 @@ Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6335,7 +6605,7 @@ same as stbtt_MakeCodepointBitmapSubpixel, but prefiltering is performed (see st
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2081):**
+**Call shape [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2203):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6353,7 +6623,7 @@ Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6372,7 +6642,7 @@ get the bbox of the bitmap centered around the glyph origin; so the bitmap width
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2133):**
+**Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2153):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6390,7 +6660,7 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `shift_x` | `float` | — |
@@ -6400,6 +6670,8 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
@@ -6411,7 +6683,7 @@ xoff/yoff are the offset it pixel space from the glyph origin to the top-left of
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1859):**
+**Call shape [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1925):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -6429,12 +6701,14 @@ Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
 | `y1` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -6444,7 +6718,7 @@ an additional amount to add to the 'advance' value between ch1 and ch2
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetCodepointBox`](../text.lm2#L2210):**
+**Call shape [`stbtt_GetCodepointBox`](../text.lm2#L2321):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
@@ -6462,7 +6736,7 @@ Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `codepoint` | `int` | — |
 | `advanceWidth` | `@int` | — |
 | `leftSideBearing` | `@int` | — |
@@ -6477,7 +6751,7 @@ Returns 1 on success (table present), 0 on failure.
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetCodepointHMetrics`](../text.lm2#L2245):**
+**Call shape [`stbtt_GetCodepointHMetrics`](../text.lm2#L2271):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
@@ -6495,9 +6769,11 @@ Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `ch1` | `int` | — |
 | `ch2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
@@ -6507,7 +6783,7 @@ leftSideBearing is the offset from the current horizontal position to the left e
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2176):**
+**Call shape [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2242):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
@@ -6525,16 +6801,18 @@ Source: [stb_truetype.h:805](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale` | `float` | — |
 | `codepoint` | `int` | — |
 | `padding` | `int` | — |
-| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , float scale , int codepoint , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -6542,7 +6820,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , 
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetCodepointSDF`](../text.lm2#L1963):**
+**Call shape [`stbtt_GetCodepointSDF`](../text.lm2#L2029):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -6562,9 +6840,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
-| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `svg` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_codepoint , const char * * svg )
@@ -6572,7 +6852,7 @@ STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetCodepointSVG`](../text.lm2#L2057):**
+**Call shape [`stbtt_GetCodepointSVG`](../text.lm2#L2123):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
@@ -6592,9 +6872,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `unicode_codepoint` | `int` | — |
-| `vertices` | `@@c.stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
@@ -6604,7 +6886,7 @@ returns non-zero if nothing is drawn for this glyph
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetCodepointShape`](../text.lm2#L2302):**
+**Call shape [`stbtt_GetCodepointShape`](../text.lm2#L2368):**
 
 ```lm2
 text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
@@ -6622,7 +6904,7 @@ Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
@@ -6638,7 +6920,7 @@ Returns 1 on success (table present), 0 on failure.
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetFontBoundingBox`](../text.lm2#L2450):**
+**Call shape [`stbtt_GetFontBoundingBox`](../text.lm2#L2490):**
 
 ```lm2
 text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
@@ -6656,7 +6938,7 @@ Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `vertTypoAscender` | `@int` | — |
 | `vertTypoDescender` | `@int` | — |
 | `vertTypoLineGap` | `@int` | — |
@@ -6669,7 +6951,7 @@ ascent is the coordinate above the baseline the font extends; descent is the coo
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetFontHMetrics`](../text.lm2#L2431):**
+**Call shape [`stbtt_GetFontHMetrics`](../text.lm2#L2471):**
 
 ```lm2
 text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
@@ -6687,9 +6969,11 @@ Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `output_buffer` | `@char` | — |
 | `output_buffer_len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
@@ -6703,7 +6987,7 @@ http://www.microsoft.com/typography/otspec/name.htm
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetFontNameDefault`](../text.lm2#L2344):**
+**Call shape [`stbtt_GetFontNameDefault`](../text.lm2#L2384):**
 
 ```lm2
 text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
@@ -6721,12 +7005,14 @@ Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `length` | `@int` | — |
 | `platformID` | `int` | — |
 | `encodingID` | `int` | — |
 | `languageID` | `int` | — |
 | `nameID` | `int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
@@ -6736,7 +7022,7 @@ returns 1/0 whether the first string interpreted as utf8 is identical to the sec
 
 **Native result:** `const char *`.
 
-**Call shape [`stbtt_GetFontNameString`](../text.lm2#L2366):**
+**Call shape [`stbtt_GetFontNameString`](../text.lm2#L2406):**
 
 ```lm2
 text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
@@ -6754,8 +7040,10 @@ Source: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
 | `index` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
@@ -6765,7 +7053,7 @@ This function will determine the number of fonts in a font file. TrueType collec
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetFontOffsetForIndex`](../text.lm2#L2510):**
+**Call shape [`stbtt_GetFontOffsetForIndex`](../text.lm2#L1793):**
 
 ```lm2
 text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
@@ -6783,9 +7071,11 @@ Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `position` | `@int` | — |
 | `thickness` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
@@ -6795,7 +7085,7 @@ the bounding box around all possible characters
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2381):**
+**Call shape [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2421):**
 
 ```lm2
 text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
@@ -6813,7 +7103,7 @@ Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `ascent` | `@int` | — |
 | `descent` | `@int` | — |
 | `lineGap` | `@int` | — |
@@ -6826,7 +7116,7 @@ computes a scale factor to produce a font whose EM size is mapped to 'pixels' ta
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetFontVMetrics`](../text.lm2#L2398):**
+**Call shape [`stbtt_GetFontVMetrics`](../text.lm2#L2438):**
 
 ```lm2
 text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
@@ -6844,10 +7134,12 @@ Source: [stb_truetype.h:775](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `typoAscent` | `@int` | — |
 | `typoDescent` | `@int` | — |
 | `typoLineGap` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typoAscent , int * typoDescent , int * typoLineGap )
@@ -6855,7 +7147,7 @@ STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typ
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2413):**
+**Call shape [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2453):**
 
 ```lm2
 text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
@@ -6875,7 +7167,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `glyph` | `int` | — |
@@ -6883,6 +7175,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
@@ -6895,7 +7189,7 @@ on glyph indices instead of Unicode codepoints (for efficiency)
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetGlyphBitmap`](../text.lm2#L1935):**
+**Call shape [`stbtt_GetGlyphBitmap`](../text.lm2#L2001):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
@@ -6913,7 +7207,7 @@ Source: [stb_truetype.h:926](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `glyph` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6928,7 +7222,7 @@ STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2103):**
+**Call shape [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2225):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6948,7 +7242,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `font` | `@const_stbtt_fontinfo` | — |
 | `glyph` | `int` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
@@ -6965,7 +7259,7 @@ STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , i
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2159):**
+**Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2179):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -6985,7 +7279,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | — |
 | `shift_x` | `float` | — |
@@ -6996,13 +7290,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
 
+**LMX result type:** `@uchar`.
+
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int glyph , int * width , int * height , int * xoff , int * yoff )
 ```
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1886):**
+**Call shape [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1952):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
@@ -7022,12 +7318,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `x0` | `@int` | — |
 | `y0` | `@int` | — |
 | `x1` | `@int` | — |
 | `y1` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index , int * x0 , int * y0 , int * x1 , int * y1 )
@@ -7035,7 +7333,7 @@ STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index 
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetGlyphBox`](../text.lm2#L2229):**
+**Call shape [`stbtt_GetGlyphBox`](../text.lm2#L2340):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
@@ -7055,7 +7353,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `advanceWidth` | `@int` | — |
 | `leftSideBearing` | `@int` | — |
@@ -7068,7 +7366,7 @@ Gets the bounding box of the visible part of the glyph, in unscaled coordinates
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetGlyphHMetrics`](../text.lm2#L2274):**
+**Call shape [`stbtt_GetGlyphHMetrics`](../text.lm2#L2300):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
@@ -7086,9 +7384,11 @@ Source: [stb_truetype.h:813](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph1` | `int` | — |
 | `glyph2` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyph1 , int glyph2 )
@@ -7096,7 +7396,7 @@ STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyp
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2189):**
+**Call shape [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2255):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
@@ -7116,16 +7416,18 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `scale` | `float` | — |
 | `glyph` | `int` | — |
 | `padding` | `int` | — |
-| `onedge_value` | `c.lmx_base_stb_unsigned_char_60a4c884d4` | — |
+| `onedge_value` | `uchar` | — |
 | `pixel_dist_scale` | `float` | — |
 | `width` | `@int` | — |
 | `height` | `@int` | — |
 | `xoff` | `@int` | — |
 | `yoff` | `@int` | — |
+
+**LMX result type:** `@uchar`.
 
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
@@ -7135,7 +7437,7 @@ frees the SDF bitmap allocated below
 
 **Native result:** `unsigned char *`.
 
-**Call shape [`stbtt_GetGlyphSDF`](../text.lm2#L1991):**
+**Call shape [`stbtt_GetGlyphSDF`](../text.lm2#L2057):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -7153,9 +7455,11 @@ Source: [stb_truetype.h:963](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `gl` | `int` | — |
-| `svg` | `c.lmx_base_stb_readonly_char_602e42481f` | — |
+| `svg` | `const_char_ptr_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const char * * svg )
@@ -7163,7 +7467,7 @@ STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const c
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetGlyphSVG`](../text.lm2#L2044):**
+**Call shape [`stbtt_GetGlyphSVG`](../text.lm2#L2110):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
@@ -7183,9 +7487,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
-| `vertices` | `@@c.stbtt_vertex` | — |
+| `vertices` | `@@stbtt_vertex` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_index , stbtt_vertex * * vertices )
@@ -7193,7 +7499,7 @@ STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_inde
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetGlyphShape`](../text.lm2#L2288):**
+**Call shape [`stbtt_GetGlyphShape`](../text.lm2#L2354):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
@@ -7213,7 +7519,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
 | `advanceHeight` | `@int` | — |
 | `topSideBearing` | `@int` | — |
@@ -7224,7 +7530,7 @@ STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetGlyphVMetrics`](../text.lm2#L2259):**
+**Call shape [`stbtt_GetGlyphVMetrics`](../text.lm2#L2285):**
 
 ```lm2
 text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
@@ -7244,9 +7550,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `table` | `@c.stbtt_kerningentry` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `table` | `@stbtt_kerningentry` | — |
 | `table_length` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kerningentry * table , int table_length )
@@ -7254,7 +7562,7 @@ STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kernin
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetKerningTable`](../text.lm2#L2316):**
+**Call shape [`stbtt_GetKerningTable`](../text.lm2#L2504):**
 
 ```lm2
 text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
@@ -7274,7 +7582,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
@@ -7282,7 +7592,7 @@ STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetKerningTableLength`](../text.lm2#L1573):**
+**Call shape [`stbtt_GetKerningTableLength`](../text.lm2#L2920):**
 
 ```lm2
 text\font\stb\stbtt_GetKerningTableLength(input_info)
@@ -7302,7 +7612,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `data` | `const_uchar_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
@@ -7314,7 +7626,7 @@ FONT LOADING
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_GetNumberOfFonts`](../text.lm2#L1584):**
+**Call shape [`stbtt_GetNumberOfFonts`](../text.lm2#L1743):**
 
 ```lm2
 text\font\stb\stbtt_GetNumberOfFonts(input_data)
@@ -7332,13 +7644,13 @@ Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `chardata` | `c.lmx_base_stb_readonly_stbtt_packedchar_f885680d42` | — |
+| `chardata` | `@const_stbtt_packedchar` | — |
 | `pw` | `int` | — |
 | `ph` | `int` | same data as above |
 | `char_index` | `int` | character to display |
 | `xpos` | `@float` | — |
 | `ypos` | `@float` | pointers to current position in screen pixel space |
-| `q` | `@c.stbtt_aligned_quad` | output: quad to draw |
+| `q` | `@stbtt_aligned_quad` | output: quad to draw |
 | `align_to_integer` | `int` | — |
 
 ```c
@@ -7349,7 +7661,7 @@ If skip != 0, this tells stb_truetype to skip any codepoints for which there is 
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetPackedQuad`](../text.lm2#L2476):**
+**Call shape [`stbtt_GetPackedQuad`](../text.lm2#L2714):**
 
 ```lm2
 text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
@@ -7367,7 +7679,7 @@ Source: [stb_truetype.h:656](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `index` | `int` | — |
 | `size` | `float` | — |
 | `ascent` | `@float` | — |
@@ -7380,7 +7692,7 @@ STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , in
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_GetScaledFontVMetrics`](../text.lm2#L2555):**
+**Call shape [`stbtt_GetScaledFontVMetrics`](../text.lm2#L1812):**
 
 ```lm2
 text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
@@ -7400,9 +7712,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@c.stbtt_fontinfo` | — |
-| `data` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `info` | `@stbtt_fontinfo` | — |
+| `data` | `const_uchar_ptr` | — |
 | `offset` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * data , int offset )
@@ -7410,7 +7724,7 @@ STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * dat
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_InitFont`](../text.lm2#L2619):**
+**Call shape [`stbtt_InitFont`](../text.lm2#L2760):**
 
 ```lm2
 text\font\stb\stbtt_InitFont(input_info input_data input_offset)
@@ -7430,8 +7744,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `glyph_index` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index )
@@ -7439,7 +7755,7 @@ STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_IsGlyphEmpty`](../text.lm2#L2015):**
+**Call shape [`stbtt_IsGlyphEmpty`](../text.lm2#L2081):**
 
 ```lm2
 text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
@@ -7459,8 +7775,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7476,7 +7792,7 @@ the same as stbtt_GetCodepointBitmap, but you can specify a subpixel shift for t
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeCodepointBitmap`](../text.lm2#L1703):**
+**Call shape [`stbtt_MakeCodepointBitmap`](../text.lm2#L2666):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
@@ -7494,8 +7810,8 @@ Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7513,7 +7829,7 @@ the same as stbtt_GetCodepointBitmap, but you pass in storage for the bitmap in 
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L1653):**
+**Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2616):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
@@ -7531,8 +7847,8 @@ Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7554,7 +7870,7 @@ same as stbtt_MakeCodepointBitmap, but you can specify a subpixel shift for the 
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L1795):**
+**Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L2586):**
 
 ```lm2
 text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
@@ -7572,8 +7888,8 @@ Source: [stb_truetype.h:911](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7587,7 +7903,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned ch
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeGlyphBitmap`](../text.lm2#L1725):**
+**Call shape [`stbtt_MakeGlyphBitmap`](../text.lm2#L2688):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
@@ -7607,8 +7923,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7624,7 +7940,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , uns
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L1679):**
+**Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L2642):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
@@ -7644,8 +7960,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `output` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `output` | `@uchar` | — |
 | `out_w` | `int` | — |
 | `out_h` | `int` | — |
 | `out_stride` | `int` | — |
@@ -7665,7 +7981,7 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * i
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L1760):**
+**Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L2551):**
 
 ```lm2
 text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
@@ -7685,13 +8001,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `pixels` | `c.lmx_base_stb_unsigned_char_c72e7168e1` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `pixels` | `@uchar` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
 | `stride_in_bytes` | `int` | — |
 | `padding` | `int` | — |
 | `alloc_context` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixels , int width , int height , int stride_in_bytes , int padding , void * alloc_context )
@@ -7699,7 +8017,7 @@ STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixel
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_PackBegin`](../text.lm2#L2709):**
+**Call shape [`stbtt_PackBegin`](../text.lm2#L2876):**
 
 ```lm2
 text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
@@ -7719,7 +8037,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | — |
 
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
@@ -7731,7 +8049,7 @@ Returns 0 on failure, 1 on success.
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_PackEnd`](../text.lm2#L2764):**
+**Call shape [`stbtt_PackEnd`](../text.lm2#L2933):**
 
 ```lm2
 text\font\stb\stbtt_PackEnd(input_spc)
@@ -7749,13 +8067,15 @@ Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
 | `font_size` | `float` | — |
 | `first_unicode_char_in_range` | `int` | — |
 | `num_chars_in_range` | `int` | — |
-| `chardata_for_range` | `@c.stbtt_packedchar` | — |
+| `chardata_for_range` | `@stbtt_packedchar` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
@@ -7765,7 +8085,7 @@ Cleans up the packing context and frees all memory.
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_PackFontRange`](../text.lm2#L2687):**
+**Call shape [`stbtt_PackFontRange`](../text.lm2#L2783):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
@@ -7783,11 +8103,13 @@ Source: [stb_truetype.h:604](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `fontdata` | `c.lmx_base_stb_readonly_unsigned_char_d9484717b7` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `fontdata` | `const_uchar_ptr` | — |
 | `font_index` | `int` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , stbtt_pack_range * ranges , int num_ranges )
@@ -7795,7 +8117,7 @@ STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned c
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_PackFontRanges`](../text.lm2#L2664):**
+**Call shape [`stbtt_PackFontRanges`](../text.lm2#L2801):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
@@ -7815,11 +8137,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7827,7 +8151,7 @@ STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2637):**
+**Call shape [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2832):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -7847,8 +8171,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `rects` | `@stbrp_rect` | — |
 | `num_rects` | `int` | — |
 
 ```c
@@ -7857,7 +8181,7 @@ STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_PackFontRangesPackRects`](../text.lm2#L2735):**
+**Call shape [`stbtt_PackFontRangesPackRects`](../text.lm2#L2854):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
@@ -7877,11 +8201,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
-| `ranges` | `@c.stbtt_pack_range` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
+| `ranges` | `@stbtt_pack_range` | — |
 | `num_ranges` | `int` | — |
-| `rects` | `@c.stbrp_rect` | — |
+| `rects` | `@stbrp_rect` | — |
+
+**LMX result type:** `int`.
 
 ```c
 STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , const stbtt_fontinfo * info , stbtt_pack_range * ranges , int num_ranges , stbrp_rect * rects )
@@ -7889,7 +8215,7 @@ STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , c
 
 **Native result:** `int`.
 
-**Call shape [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2646):**
+**Call shape [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2841):**
 
 ```lm2
 text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -7909,9 +8235,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
-| `h_oversample` | `unsigned` | — |
-| `v_oversample` | `unsigned` | — |
+| `spc` | `@stbtt_pack_context` | — |
+| `h_oversample` | `uint` | — |
+| `v_oversample` | `uint` | — |
 
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
@@ -7921,7 +8247,7 @@ Creates character bitmaps from multiple ranges of characters stored in ranges. T
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_PackSetOversampling`](../text.lm2#L2751):**
+**Call shape [`stbtt_PackSetOversampling`](../text.lm2#L2892):**
 
 ```lm2
 text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
@@ -7939,7 +8265,7 @@ Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `spc` | `@c.stbtt_pack_context` | — |
+| `spc` | `@stbtt_pack_context` | — |
 | `skip` | `int` | — |
 
 ```c
@@ -7962,7 +8288,7 @@ call to PackFontRangesGatherRects.
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2722):**
+**Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2814):**
 
 ```lm2
 text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
@@ -7980,9 +8306,9 @@ Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.stbtt__bitmap` | 1-channel bitmap to draw into |
+| `result` | `@stbtt__bitmap` | 1-channel bitmap to draw into |
 | `flatness_in_pixels` | `float` | allowable error of curve in pixels |
-| `vertices` | `@c.stbtt_vertex` | array of vertices defining shape |
+| `vertices` | `@stbtt_vertex` | array of vertices defining shape |
 | `num_verts` | `int` | number of vertices in above array |
 | `scale_x` | `float` | — |
 | `scale_y` | `float` | scale applied to input vertices |
@@ -8001,7 +8327,7 @@ rasterize a shape with quadratic beziers into a bitmap
 
 **Native result:** `void`.
 
-**Call shape [`stbtt_Rasterize`](../text.lm2#L2605):**
+**Call shape [`stbtt_Rasterize`](../text.lm2#L2746):**
 
 ```lm2
 text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
@@ -8019,8 +8345,10 @@ Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
@@ -8030,7 +8358,7 @@ computes a scale factor to produce a font whose width is 'pixels' wide. Width is
 
 **Native result:** `float`.
 
-**Call shape [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1809):**
+**Call shape [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1875):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
@@ -8048,8 +8376,10 @@ Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
@@ -8063,7 +8393,7 @@ CHARACTER PROPERTIES
 
 **Native result:** `float`.
 
-**Call shape [`stbtt_ScaleForPixelHeight`](../text.lm2#L1818):**
+**Call shape [`stbtt_ScaleForPixelHeight`](../text.lm2#L1884):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
@@ -8081,8 +8411,10 @@ Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `c.lmx_base_stb_readonly_stbtt_fontinfo_a6b69a21d0` | — |
+| `info` | `@const_stbtt_fontinfo` | — |
 | `pixels` | `float` | — |
+
+**LMX result type:** `float`.
 
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
@@ -8092,7 +8424,7 @@ computes a scale factor to produce a font whose "height" is 'pixels' tall. Heigh
 
 **Native result:** `float`.
 
-**Call shape [`stbtt_ScaleForPixelWidth`](../text.lm2#L1828):**
+**Call shape [`stbtt_ScaleForPixelWidth`](../text.lm2#L1894):**
 
 ```lm2
 text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
@@ -8110,8 +8442,10 @@ Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
-| `bounds` | `c.lmx_base_stb_float_2_3_d8b52270d5` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+| `bounds` | `float_array_2_by_3_parameter` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
@@ -8121,7 +8455,7 @@ Sets the global coordinates for this chunk, such that (0,0,0) relative coordinat
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_get_bounds`](../image.lm2#L69979):**
+**Call shape [`stbvox_get_bounds`](../image.lm2#L79252):**
 
 ```lm2
 image\stb\stbvox_get_bounds(input_mm input_bounds)
@@ -8139,7 +8473,9 @@ Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**LMX result type:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
@@ -8168,7 +8504,7 @@ that will be accessed through the sampler identified by STBVOX_UNIFORM_face_data
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape [`stbvox_get_buffer_count`](../image.lm2#L70409):**
+**Call shape [`stbvox_get_buffer_count`](../image.lm2#L79683):**
 
 ```lm2
 image\stb\stbvox_get_buffer_count(input_mm)
@@ -8186,8 +8522,10 @@ Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `slot` | `int` | — |
+
+**LMX result type:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
@@ -8197,7 +8535,7 @@ Returns the number of buffers needed per mesh as described above.
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape [`stbvox_get_buffer_size_per_quad`](../image.lm2#L70037):**
+**Call shape [`stbvox_get_buffer_size_per_quad`](../image.lm2#L79310):**
 
 ```lm2
 image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
@@ -8215,6 +8553,8 @@ Source: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8
 
 No arguments.
 
+**LMX result type:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_fragment_shader ( void )
 ```
@@ -8223,7 +8563,7 @@ Returns the (currently GLSL-only) vertex shader.
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape [`stbvox_get_fragment_shader`](../image.lm2#L70231):**
+**Call shape [`stbvox_get_fragment_shader`](../image.lm2#L79495):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader()
@@ -8241,6 +8581,8 @@ Source: [stb_voxel_render.h:517](https://github.com/nothings/stb/blob/6b5799bae8
 
 No arguments.
 
+**LMX result type:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 ```
@@ -8249,7 +8591,7 @@ Returns the (currently GLSL-only) fragment shader. You can override the lighting
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L70238):**
+**Call shape [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L79502):**
 
 ```lm2
 image\stb\stbvox_get_fragment_shader_alpha_only()
@@ -8267,7 +8609,9 @@ Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**LMX result type:** `@STBVXDEC_stbvox_input_description`.
 
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
@@ -8277,7 +8621,7 @@ Selects which mesh the mesher will output to (see previous function) if the inpu
 
 **Native result:** `STBVXDEC stbvox_input_description *`.
 
-**Call shape [`stbvox_get_input_description`](../image.lm2#L70428):**
+**Call shape [`stbvox_get_input_description`](../image.lm2#L79721):**
 
 ```lm2
 image\stb\stbvox_get_input_description(input_mm)
@@ -8295,8 +8639,10 @@ Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
+
+**LMX result type:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
@@ -8315,7 +8661,7 @@ consider the following functions:
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape [`stbvox_get_quad_count`](../image.lm2#L70011):**
+**Call shape [`stbvox_get_quad_count`](../image.lm2#L79284):**
 
 ```lm2
 image\stb\stbvox_get_quad_count(input_mm input_mesh)
@@ -8333,8 +8679,10 @@ Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
-| `transform` | `c.lmx_base_stb_float_3_3_ea399588b6` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+| `transform` | `float_array_3_by_3_parameter` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
@@ -8344,7 +8692,7 @@ Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_get_transform`](../image.lm2#L69995):**
+**Call shape [`stbvox_get_transform`](../image.lm2#L79268):**
 
 ```lm2
 image\stb\stbvox_get_transform(input_mm input_transform)
@@ -8362,8 +8710,10 @@ Source: [stb_voxel_render.h:485](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `info` | `@c.stbvox_uniform_info` | — |
+| `info` | `@stbvox_uniform_info` | — |
 | `uniform` | `int` | — |
+
+**LMX result type:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform )
@@ -8371,7 +8721,7 @@ STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform 
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape [`stbvox_get_uniform_info`](../image.lm2#L70129):**
+**Call shape [`stbvox_get_uniform_info`](../image.lm2#L79402):**
 
 ```lm2
 image\stb\stbvox_get_uniform_info(input_info input_uniform)
@@ -8391,6 +8741,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@STBVXDEC_char`.
+
 ```c
 STBVXDEC char * stbvox_get_vertex_shader ( void )
 ```
@@ -8403,7 +8755,7 @@ RENDERING
 
 **Native result:** `STBVXDEC char *`.
 
-**Call shape [`stbvox_get_vertex_shader`](../image.lm2#L70245):**
+**Call shape [`stbvox_get_vertex_shader`](../image.lm2#L79509):**
 
 ```lm2
 image\stb\stbvox_get_vertex_shader()
@@ -8421,7 +8773,9 @@ Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
@@ -8538,7 +8892,7 @@ Input to the meshing step is documented further down
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_init_mesh_maker`](../image.lm2#L70438):**
+**Call shape [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
 
 ```lm2
 image\stb\stbvox_init_mesh_maker(input_mm)
@@ -8556,7 +8910,9 @@ Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**LMX result type:** `STBVXDEC_int`.
 
 ```c
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
@@ -8591,7 +8947,7 @@ chunk for the entire height, which limits the height to 255 blocks
 
 **Native result:** `STBVXDEC int`.
 
-**Call shape [`stbvox_make_mesh`](../image.lm2#L70417):**
+**Call shape [`stbvox_make_mesh`](../image.lm2#L79691):**
 
 ```lm2
 image\stb\stbvox_make_mesh(input_mm)
@@ -8609,7 +8965,9 @@ Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
@@ -8619,7 +8977,7 @@ Returns the 'transform' data for the shader uniforms. It is your job to set this
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_reset_buffers`](../image.lm2#L70447):**
+**Call shape [`stbvox_reset_buffers`](../image.lm2#L79710):**
 
 ```lm2
 image\stb\stbvox_reset_buffers(input_mm)
@@ -8637,11 +8995,13 @@ Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
 | `slot` | `int` | — |
 | `buffer` | `@` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
@@ -8651,7 +9011,7 @@ Call this function to initialize a mesh-maker context structure used to build me
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_set_buffer`](../image.lm2#L70117):**
+**Call shape [`stbvox_set_buffer`](../image.lm2#L79390):**
 
 ```lm2
 image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
@@ -8669,8 +9029,10 @@ Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `mesh` | `int` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
@@ -8680,7 +9042,7 @@ Returns how much of a given buffer will get used per quad. This allows you to ch
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_set_default_mesh`](../image.lm2#L70025):**
+**Call shape [`stbvox_set_default_mesh`](../image.lm2#L79298):**
 
 ```lm2
 image\stb\stbvox_set_default_mesh(input_mm input_mesh)
@@ -8698,13 +9060,15 @@ Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x0` | `int` | — |
 | `y0` | `int` | — |
 | `z0` | `int` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `z1` | `int` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
@@ -8714,7 +9078,7 @@ This sets the stride between successive elements of the 3D arrays in the stbvox_
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_set_input_range`](../image.lm2#L70097):**
+**Call shape [`stbvox_set_input_range`](../image.lm2#L79370):**
 
 ```lm2
 image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
@@ -8732,9 +9096,11 @@ Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x_stride_in_elements` | `int` | — |
 | `y_stride_in_elements` | `int` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
@@ -8746,7 +9112,7 @@ See further documentation at the description of stbvox_input_description below.
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_set_input_stride`](../image.lm2#L70054):**
+**Call shape [`stbvox_set_input_stride`](../image.lm2#L79327):**
 
 ```lm2
 image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
@@ -8764,10 +9130,12 @@ Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.stbvox_mesh_maker` | — |
+| `mm` | `@stbvox_mesh_maker` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `z` | `int` | — |
+
+**LMX result type:** `STBVXDEC_void`.
 
 ```c
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
@@ -8787,7 +9155,7 @@ per quad, more than the 20 bytes for the vertex/face mesh data.)
 
 **Native result:** `STBVXDEC void`.
 
-**Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L70073):**
+**Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L79346):**
 
 ```lm2
 image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
@@ -8807,13 +9175,15 @@ Source: [stb_voxel_render.h:465](https://github.com/nothings/stb/blob/6b5799bae8
 |---|---|---|
 | `n` | `int` | — |
 
+**LMX result type:** `@char`.
+
 ```c
 char * strkey ( int n )
 ```
 
 **Native result:** `char *`.
 
-**Call shape [`strkey`](../image.lm2#L68079):**
+**Call shape [`strkey`](../image.lm2#L77329):**
 
 ```lm2
 image\stb\strkey(input_n)

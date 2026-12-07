@@ -3,91 +3,91 @@
 
 C99Signatures_channel_codes_libcorrect:
     Facades:
-        chainback_viterbi27 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi29 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi39 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi615 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        correct_convolutional_create :: code\channel\libcorrect\mixed_size_t_size_t_c_lmx_channel_codes_libcorrect_readonly_correct_65d6ead7cb71\inv_rate_order_poly_to_ref_c_correct_convolutional
-        correct_convolutional_decode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_034d00d39227\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_decode_soft :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_0adedc8c4d36\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_destroy :: code\channel\libcorrect\ref_c_correct_convolutional\conv_to_void
-        correct_convolutional_encode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_034d00d39227\conv_msg_msg_len_encoded_to_size_t
-        correct_convolutional_encode_len :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_size_t\conv_msg_len_to_size_t
-        correct_convolutional_sse_create :: code\channel\libcorrect\mixed_size_t_size_t_c_lmx_channel_codes_libcorrect_readonly_correct_65d6ead7cb71\rate_order_poly_to_ref_c_correct_convolutional_sse
-        correct_convolutional_sse_decode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_efdece50e0e4\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_sse_decode_soft :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_5affb537abb5\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_sse_destroy :: code\channel\libcorrect\ref_c_correct_convolutional_sse\conv_to_void
-        correct_convolutional_sse_encode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_efdece50e0e4\conv_msg_msg_len_encoded_to_size_t
-        correct_convolutional_sse_encode_len :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_size_t\conv_msg_len_to_size_t
-        correct_reed_solomon_create :: code\channel\libcorrect\mixed_c_uint16_t_c_uint8_t_c_uint8_t_size_t\primitive_polynomial_first_consecutive_root_generator_root_gap_num_r_b8a9ebdb9719
-        correct_reed_solomon_decode :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_35068fffac1d\rs_encoded_encoded_length_msg_to_c_ssize_t
-        correct_reed_solomon_decode_with_erasures :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_96358c2bf2ac\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_c_ssize_t
-        correct_reed_solomon_destroy :: code\channel\libcorrect\ref_c_correct_reed_solomon\rs_to_void
-        correct_reed_solomon_encode :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_35068fffac1d\rs_msg_msg_length_encoded_to_c_ssize_t
+        chainback_viterbi27 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi29 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi39 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi615 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        correct_convolutional_create :: code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\inv_rate_order_poly_to_ref_correct_convolutional
+        correct_convolutional_decode :: code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_decode_soft :: code\channel\libcorrect\mixed_ref_correct_convolutional_ref_const_correct_convolutional_soft_fcf530b3b8ef\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_destroy :: code\channel\libcorrect\ref_correct_convolutional\conv_to_void
+        correct_convolutional_encode :: code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_msg_msg_len_encoded_to_size_t
+        correct_convolutional_encode_len :: code\channel\libcorrect\mixed_ref_correct_convolutional_size_t\conv_msg_len_to_size_t
+        correct_convolutional_sse_create :: code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\rate_order_poly_to_ref_correct_convolutional_sse
+        correct_convolutional_sse_decode :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_sse_decode_soft :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_ref_const_correct_convolutional_814b9cfdb136\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_sse_destroy :: code\channel\libcorrect\ref_correct_convolutional_sse\conv_to_void
+        correct_convolutional_sse_encode :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_const_uint8_t_ptr_size_t_ref_uint8_t\conv_msg_msg_len_encoded_to_size_t
+        correct_convolutional_sse_encode_len :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_size_t\conv_msg_len_to_size_t
+        correct_reed_solomon_create :: code\channel\libcorrect\mixed_uint16_t_uint8_t_uint8_t_size_t\primitive_polynomial_first_consecutive_root_generator_root_gap_num_r_f012265e5da1
+        correct_reed_solomon_decode :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_encoded_encoded_length_msg_to_native_ssize_t
+        correct_reed_solomon_decode_with_erasures :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_const_uint8_07cff7e5b492\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_native_ssize_t
+        correct_reed_solomon_destroy :: code\channel\libcorrect\ref_correct_reed_solomon\rs_to_void
+        correct_reed_solomon_encode :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_msg_msg_length_encoded_to_native_ssize_t
         create_viterbi27 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi29 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi39 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi615 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
-        decode_rs_char :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_ref_int_int\rs_block_erasure_locations_num_erasures_to_void
+        decode_rs_char :: code\channel\libcorrect\mixed_ref__ref_uchar_ref_int_int\rs_block_erasure_locations_num_erasures_to_void
         delete_viterbi27 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi29 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi39 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi615 :: code\channel\libcorrect\ref_\vit_to_void
-        encode_rs_char :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_readonly_unsigned_char_d07_390e3b5e75e7\rs_msg_parity_to_void
+        encode_rs_char :: code\channel\libcorrect\mixed_ref__const_uchar_ptr_ref_uchar\rs_msg_parity_to_void
         free_rs_char :: code\channel\libcorrect\ref_\rs_to_void
-        init_rs_char :: code\channel\libcorrect\mixed_int_int_int_int_int_unsigned\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a
+        init_rs_char :: code\channel\libcorrect\mixed_int_int_int_int_int_uint\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a
         init_viterbi27 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi29 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi39 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi615 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
-        parity :: code\channel\libcorrect\unsigned\x_to_int
-        update_viterbi27_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi29_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi39_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi615_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
+        parity :: code\channel\libcorrect\uint\x_to_int
+        update_viterbi27_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi29_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi39_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi615_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
     Native:
-        chainback_viterbi27 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi29 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi39 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        chainback_viterbi615 :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_unsigned_unsigned\vit_decoded_n_decoded_bits__mystery_to_int
-        correct_convolutional_create :: code\channel\libcorrect\mixed_size_t_size_t_c_lmx_channel_codes_libcorrect_readonly_correct_65d6ead7cb71\inv_rate_order_poly_to_ref_c_correct_convolutional
-        correct_convolutional_decode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_034d00d39227\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_decode_soft :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_0adedc8c4d36\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_destroy :: code\channel\libcorrect\ref_c_correct_convolutional\conv_to_void
-        correct_convolutional_encode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_c_lmx_channel_codes_libcorrect_rea_034d00d39227\conv_msg_msg_len_encoded_to_size_t
-        correct_convolutional_encode_len :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_size_t\conv_msg_len_to_size_t
-        correct_convolutional_sse_create :: code\channel\libcorrect\mixed_size_t_size_t_c_lmx_channel_codes_libcorrect_readonly_correct_65d6ead7cb71\rate_order_poly_to_ref_c_correct_convolutional_sse
-        correct_convolutional_sse_decode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_efdece50e0e4\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_sse_decode_soft :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_5affb537abb5\conv_encoded_num_encoded_bits_msg_to_c_ssize_t
-        correct_convolutional_sse_destroy :: code\channel\libcorrect\ref_c_correct_convolutional_sse\conv_to_void
-        correct_convolutional_sse_encode :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_c_lmx_channel_codes_libcorrect_efdece50e0e4\conv_msg_msg_len_encoded_to_size_t
-        correct_convolutional_sse_encode_len :: code\channel\libcorrect\mixed_ref_c_correct_convolutional_sse_size_t\conv_msg_len_to_size_t
-        correct_reed_solomon_create :: code\channel\libcorrect\mixed_c_uint16_t_c_uint8_t_c_uint8_t_size_t\primitive_polynomial_first_consecutive_root_generator_root_gap_num_r_b8a9ebdb9719
-        correct_reed_solomon_decode :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_35068fffac1d\rs_encoded_encoded_length_msg_to_c_ssize_t
-        correct_reed_solomon_decode_with_erasures :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_96358c2bf2ac\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_c_ssize_t
-        correct_reed_solomon_destroy :: code\channel\libcorrect\ref_c_correct_reed_solomon\rs_to_void
-        correct_reed_solomon_encode :: code\channel\libcorrect\mixed_ref_c_correct_reed_solomon_c_lmx_channel_codes_libcorrect_read_35068fffac1d\rs_msg_msg_length_encoded_to_c_ssize_t
+        chainback_viterbi27 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi29 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi39 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        chainback_viterbi615 :: code\channel\libcorrect\mixed_ref__ref_uchar_uint_uint\vit_decoded_n_decoded_bits__mystery_to_int
+        correct_convolutional_create :: code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\inv_rate_order_poly_to_ref_correct_convolutional
+        correct_convolutional_decode :: code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_decode_soft :: code\channel\libcorrect\mixed_ref_correct_convolutional_ref_const_correct_convolutional_soft_fcf530b3b8ef\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_destroy :: code\channel\libcorrect\ref_correct_convolutional\conv_to_void
+        correct_convolutional_encode :: code\channel\libcorrect\mixed_ref_correct_convolutional_const_uint8_t_ptr_size_t_ref_uint8_t\conv_msg_msg_len_encoded_to_size_t
+        correct_convolutional_encode_len :: code\channel\libcorrect\mixed_ref_correct_convolutional_size_t\conv_msg_len_to_size_t
+        correct_convolutional_sse_create :: code\channel\libcorrect\mixed_size_t_size_t_ref_const_correct_convolutional_polynomial_t\rate_order_poly_to_ref_correct_convolutional_sse
+        correct_convolutional_sse_decode :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_const_uint8_t_ptr_size_t_ref_uint8_t\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_sse_decode_soft :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_ref_const_correct_convolutional_814b9cfdb136\conv_encoded_num_encoded_bits_msg_to_native_ssize_t
+        correct_convolutional_sse_destroy :: code\channel\libcorrect\ref_correct_convolutional_sse\conv_to_void
+        correct_convolutional_sse_encode :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_const_uint8_t_ptr_size_t_ref_uint8_t\conv_msg_msg_len_encoded_to_size_t
+        correct_convolutional_sse_encode_len :: code\channel\libcorrect\mixed_ref_correct_convolutional_sse_size_t\conv_msg_len_to_size_t
+        correct_reed_solomon_create :: code\channel\libcorrect\mixed_uint16_t_uint8_t_uint8_t_size_t\primitive_polynomial_first_consecutive_root_generator_root_gap_num_r_f012265e5da1
+        correct_reed_solomon_decode :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_encoded_encoded_length_msg_to_native_ssize_t
+        correct_reed_solomon_decode_with_erasures :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_const_uint8_07cff7e5b492\rs_encoded_encoded_length_erasure_locations_erasure_length_msg_to_native_ssize_t
+        correct_reed_solomon_destroy :: code\channel\libcorrect\ref_correct_reed_solomon\rs_to_void
+        correct_reed_solomon_encode :: code\channel\libcorrect\mixed_ref_correct_reed_solomon_const_uint8_t_ptr_size_t_ref_uint8_t\rs_msg_msg_length_encoded_to_native_ssize_t
         create_viterbi27 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi29 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi39 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
         create_viterbi615 :: code\channel\libcorrect\int\num_decoded_bits_to_ref_
-        decode_rs_char :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_ref_int_int\rs_block_erasure_locations_num_erasures_to_void
+        decode_rs_char :: code\channel\libcorrect\mixed_ref__ref_uchar_ref_int_int\rs_block_erasure_locations_num_erasures_to_void
         delete_viterbi27 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi29 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi39 :: code\channel\libcorrect\ref_\vit_to_void
         delete_viterbi615 :: code\channel\libcorrect\ref_\vit_to_void
-        encode_rs_char :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_readonly_unsigned_char_d07_390e3b5e75e7\rs_msg_parity_to_void
+        encode_rs_char :: code\channel\libcorrect\mixed_ref__const_uchar_ptr_ref_uchar\rs_msg_parity_to_void
         free_rs_char :: code\channel\libcorrect\ref_\rs_to_void
-        init_rs_char :: code\channel\libcorrect\mixed_int_int_int_int_int_unsigned\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a
+        init_rs_char :: code\channel\libcorrect\mixed_int_int_int_int_int_uint\symbol_size_primitive_polynomial_first_consecutive_root_root_gap_num_9c30fa95245a
         init_viterbi27 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi29 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi39 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
         init_viterbi615 :: code\channel\libcorrect\mixed_ref__int\vit__mystery_to_int
-        parity :: code\channel\libcorrect\unsigned\x_to_int
-        update_viterbi27_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi29_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi39_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
-        update_viterbi615_blk :: code\channel\libcorrect\mixed_ref__c_lmx_channel_codes_libcorrect_unsigned_char_d95ffa53f5_int\vit_encoded_soft_n_encoded_groups_to_int
+        parity :: code\channel\libcorrect\uint\x_to_int
+        update_viterbi27_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi29_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi39_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
+        update_viterbi615_blk :: code\channel\libcorrect\mixed_ref__ref_uchar_int\vit_encoded_soft_n_encoded_groups_to_int
 
 C99SignatureIndex_channel_codes_libcorrect:
     []char: format "lmx.named-c-contracts.v1"

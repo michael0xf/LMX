@@ -13,11 +13,13 @@
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Пример LMX:**
 
@@ -27,7 +29,7 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 32. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`crypto_aead_aegis128l_abytes`](../crypto.lm2#L6234):**
+**Форма вызова [`crypto_aead_aegis128l_abytes`](../crypto.lm2#L7130):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_abytes()
@@ -47,23 +49,25 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis128l_decrypt`](../crypto.lm2#L3776):**
+**Форма вызова [`crypto_aead_aegis128l_decrypt`](../crypto.lm2#L6100):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -81,23 +85,25 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aegis128l_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aegis128l_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis128l_decrypt_detached`](../crypto.lm2#L4014):**
+**Форма вызова [`crypto_aead_aegis128l_decrypt_detached`](../crypto.lm2#L5578):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -115,23 +121,25 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis128l_encrypt`](../crypto.lm2#L4290):**
+**Форма вызова [`crypto_aead_aegis128l_encrypt`](../crypto.lm2#L5843):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -149,24 +157,26 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aegis128l_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aegis128l_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis128l_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis128l_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis128l_encrypt_detached`](../crypto.lm2#L4183):**
+**Форма вызова [`crypto_aead_aegis128l_encrypt_detached`](../crypto.lm2#L5691):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -184,13 +194,15 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis128l_keybytes`](../crypto.lm2#L6239):**
+**Форма вызова [`crypto_aead_aegis128l_keybytes`](../crypto.lm2#L7135):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_keybytes()
@@ -210,15 +222,15 @@ crypto\libsodium\crypto_aead_aegis128l_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aegis128l_KEYBYTES_bbfa319e65` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aegis128l_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aegis128l_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aegis128l_keygen ( unsigned char k [ crypto_aead_aegis128l_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_aegis128l_keygen`](../crypto.lm2#L1884):**
+**Форма вызова [`crypto_aead_aegis128l_keygen`](../crypto.lm2#L9086):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
@@ -236,13 +248,15 @@ crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis128l_messagebytes_max`](../crypto.lm2#L6244):**
+**Форма вызова [`crypto_aead_aegis128l_messagebytes_max`](../crypto.lm2#L7140):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
@@ -262,13 +276,15 @@ crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis128l_npubbytes`](../crypto.lm2#L6249):**
+**Форма вызова [`crypto_aead_aegis128l_npubbytes`](../crypto.lm2#L7145):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_npubbytes()
@@ -288,13 +304,15 @@ crypto\libsodium\crypto_aead_aegis128l_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis128l_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis128l_nsecbytes`](../crypto.lm2#L6254):**
+**Форма вызова [`crypto_aead_aegis128l_nsecbytes`](../crypto.lm2#L7150):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
@@ -314,13 +332,15 @@ crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis256_abytes`](../crypto.lm2#L6259):**
+**Форма вызова [`crypto_aead_aegis256_abytes`](../crypto.lm2#L7155):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_abytes()
@@ -340,23 +360,25 @@ crypto\libsodium\crypto_aead_aegis256_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis256_decrypt`](../crypto.lm2#L3789):**
+**Форма вызова [`crypto_aead_aegis256_decrypt`](../crypto.lm2#L6115):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -374,23 +396,25 @@ crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aegis256_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aegis256_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis256_decrypt_detached`](../crypto.lm2#L4027):**
+**Форма вызова [`crypto_aead_aegis256_decrypt_detached`](../crypto.lm2#L5594):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -408,23 +432,25 @@ crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis256_encrypt`](../crypto.lm2#L4303):**
+**Форма вызова [`crypto_aead_aegis256_encrypt`](../crypto.lm2#L5859):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -442,24 +468,26 @@ crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aegis256_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aegis256_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aegis256_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aegis256_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aegis256_encrypt_detached`](../crypto.lm2#L4197):**
+**Форма вызова [`crypto_aead_aegis256_encrypt_detached`](../crypto.lm2#L5710):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -477,13 +505,15 @@ crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_m
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis256_keybytes`](../crypto.lm2#L6264):**
+**Форма вызова [`crypto_aead_aegis256_keybytes`](../crypto.lm2#L7160):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_keybytes()
@@ -503,15 +533,15 @@ crypto\libsodium\crypto_aead_aegis256_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aegis256_KEYBYTES_ddba603549` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aegis256_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aegis256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aegis256_keygen ( unsigned char k [ crypto_aead_aegis256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_aegis256_keygen`](../crypto.lm2#L1893):**
+**Форма вызова [`crypto_aead_aegis256_keygen`](../crypto.lm2#L9106):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
@@ -529,13 +559,15 @@ crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis256_messagebytes_max`](../crypto.lm2#L6269):**
+**Форма вызова [`crypto_aead_aegis256_messagebytes_max`](../crypto.lm2#L7165):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
@@ -555,13 +587,15 @@ crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis256_npubbytes`](../crypto.lm2#L6274):**
+**Форма вызова [`crypto_aead_aegis256_npubbytes`](../crypto.lm2#L7170):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_npubbytes()
@@ -581,13 +615,15 @@ crypto\libsodium\crypto_aead_aegis256_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aegis256_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aegis256_nsecbytes`](../crypto.lm2#L6279):**
+**Форма вызова [`crypto_aead_aegis256_nsecbytes`](../crypto.lm2#L7175):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aegis256_nsecbytes()
@@ -607,13 +643,15 @@ crypto\libsodium\crypto_aead_aegis256_nsecbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_abytes`](../crypto.lm2#L6284):**
+**Форма вызова [`crypto_aead_aes256gcm_abytes`](../crypto.lm2#L7180):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_abytes()
@@ -633,8 +671,10 @@ crypto\libsodium\crypto_aead_aes256gcm_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ctx_` | `@c.crypto_aead_aes256gcm_state` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ctx_` | `@crypto_aead_aes256gcm_state` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state * ctx_ , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -642,9 +682,9 @@ SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state *
 
 -- Интерфейс предварительных вычислений --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_beforenm`](../crypto.lm2#L5112):**
+**Форма вызова [`crypto_aead_aes256gcm_beforenm`](../crypto.lm2#L3273):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
@@ -662,23 +702,25 @@ crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_decrypt`](../crypto.lm2#L3802):**
+**Форма вызова [`crypto_aead_aes256gcm_decrypt`](../crypto.lm2#L6130):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -696,23 +738,25 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `nsec` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_afternm ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_decrypt_afternm`](../crypto.lm2#L2599):**
+**Форма вызова [`crypto_aead_aes256gcm_decrypt_afternm`](../crypto.lm2#L6072):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
@@ -732,23 +776,25 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aes256gcm_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_aes256gcm_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_decrypt_detached`](../crypto.lm2#L4040):**
+**Форма вызова [`crypto_aead_aes256gcm_decrypt_detached`](../crypto.lm2#L5610):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -766,23 +812,25 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `m` | `@uchar` | — |
+| `nsec` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `mac` | `const_uchar_ptr` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_decrypt_detached_afternm ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../crypto.lm2#L4105):**
+**Форма вызова [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../crypto.lm2#L5490):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
@@ -802,23 +850,25 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_ns
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_encrypt`](../crypto.lm2#L4316):**
+**Форма вызова [`crypto_aead_aes256gcm_encrypt`](../crypto.lm2#L5875):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -836,23 +886,25 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `c` | `@uchar` | — |
+| `clen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `nsec` | `const_uchar_ptr` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_afternm ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_encrypt_afternm`](../crypto.lm2#L3368):**
+**Форма вызова [`crypto_aead_aes256gcm_encrypt_afternm`](../crypto.lm2#L5949):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
@@ -872,24 +924,26 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aes256gcm_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_aes256gcm_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_aes256gcm_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_encrypt_detached`](../crypto.lm2#L4211):**
+**Форма вызова [`crypto_aead_aes256gcm_encrypt_detached`](../crypto.lm2#L5729):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -907,24 +961,26 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `ctx_` | `c.lmx_base_libsodium_readonly_crypto_aead_aes256gcm_state_0d6225abd4` | — |
+| `c` | `@uchar` | — |
+| `mac` | `@uchar` | — |
+| `maclen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `nsec` | `const_uchar_ptr` | — |
+| `npub` | `const_uchar_ptr` | — |
+| `ctx_` | `@const_crypto_aead_aes256gcm_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_encrypt_detached_afternm ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const crypto_aead_aes256gcm_state * ctx_ ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../crypto.lm2#L3396):**
+**Форма вызова [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../crypto.lm2#L5814):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
@@ -944,13 +1000,15 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_ma
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_is_available ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_aes256gcm_is_available`](../crypto.lm2#L6196):**
+**Форма вызова [`crypto_aead_aes256gcm_is_available`](../crypto.lm2#L7092):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_is_available()
@@ -970,13 +1028,15 @@ crypto\libsodium\crypto_aead_aes256gcm_is_available()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_keybytes`](../crypto.lm2#L6289):**
+**Форма вызова [`crypto_aead_aes256gcm_keybytes`](../crypto.lm2#L7185):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_keybytes()
@@ -996,15 +1056,15 @@ crypto\libsodium\crypto_aead_aes256gcm_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_aes256gcm_KEYBYTES_ba1f5bb2d8` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_aes256gcm_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_aes256gcm_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_aes256gcm_keygen ( unsigned char k [ crypto_aead_aes256gcm_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_aes256gcm_keygen`](../crypto.lm2#L1902):**
+**Форма вызова [`crypto_aead_aes256gcm_keygen`](../crypto.lm2#L9126):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
@@ -1022,13 +1082,15 @@ crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_messagebytes_max`](../crypto.lm2#L6294):**
+**Форма вызова [`crypto_aead_aes256gcm_messagebytes_max`](../crypto.lm2#L7190):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
@@ -1048,13 +1110,15 @@ crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_npubbytes`](../crypto.lm2#L6299):**
+**Форма вызова [`crypto_aead_aes256gcm_npubbytes`](../crypto.lm2#L7195):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
@@ -1074,13 +1138,15 @@ crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_nsecbytes`](../crypto.lm2#L6304):**
+**Форма вызова [`crypto_aead_aes256gcm_nsecbytes`](../crypto.lm2#L7200):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
@@ -1100,13 +1166,15 @@ crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_aes256gcm_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_aes256gcm_statebytes`](../crypto.lm2#L6309):**
+**Форма вызова [`crypto_aead_aes256gcm_statebytes`](../crypto.lm2#L7205):**
 
 ```lm2
 crypto\libsodium\crypto_aead_aes256gcm_statebytes()
@@ -1126,13 +1194,15 @@ crypto\libsodium\crypto_aead_aes256gcm_statebytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_abytes`](../crypto.lm2#L6314):**
+**Форма вызова [`crypto_aead_chacha20poly1305_abytes`](../crypto.lm2#L7210):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
@@ -1152,23 +1222,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_decrypt`](../crypto.lm2#L3815):**
+**Форма вызова [`crypto_aead_chacha20poly1305_decrypt`](../crypto.lm2#L6145):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1186,23 +1258,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_chacha20poly1305_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_chacha20poly1305_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_decrypt_detached`](../crypto.lm2#L4053):**
+**Форма вызова [`crypto_aead_chacha20poly1305_decrypt_detached`](../crypto.lm2#L5626):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1220,23 +1294,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nse
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_encrypt`](../crypto.lm2#L4329):**
+**Форма вызова [`crypto_aead_chacha20poly1305_encrypt`](../crypto.lm2#L5891):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1254,24 +1330,26 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_chacha20poly1305_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_chacha20poly1305_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_encrypt_detached`](../crypto.lm2#L4225):**
+**Форма вызова [`crypto_aead_chacha20poly1305_encrypt_detached`](../crypto.lm2#L5748):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1289,13 +1367,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_abytes`](../crypto.lm2#L6319):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_abytes`](../crypto.lm2#L7215):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
@@ -1315,23 +1395,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt`](../crypto.lm2#L3828):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt`](../crypto.lm2#L6160):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1349,23 +1431,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4066):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L5642):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1383,23 +1467,25 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt`](../crypto.lm2#L4342):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt`](../crypto.lm2#L5907):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1417,24 +1503,26 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_chacha20poly1305_ietf_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_chacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_chacha20poly1305_ietf_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L4239):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5767):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1452,15 +1540,17 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 ```
 
 -- Конструкция IETF ChaCha20-Poly1305 с одноразовым номером 96 и внутренним счетчиком 32 --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_keybytes`](../crypto.lm2#L6325):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_keybytes`](../crypto.lm2#L7221):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
@@ -1478,15 +1568,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_chacha20poly1305_ietf__dd6e575922` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_chacha20poly1305_ietf_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_chacha20poly1305_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_chacha20poly1305_ietf_keygen ( unsigned char k [ crypto_aead_chacha20poly1305_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_keygen`](../crypto.lm2#L1920):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_keygen`](../crypto.lm2#L9166):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
@@ -1504,13 +1594,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6330):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L7226):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
@@ -1530,13 +1622,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6335):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../crypto.lm2#L7231):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
@@ -1556,13 +1650,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6340):**
+**Форма вызова [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L7236):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
@@ -1582,15 +1678,17 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 ```
 
 -- Оригинальная конструкция ChaCha20-Poly1305 с одноразовым номером 64 и внутренним счетчиком 64 --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_keybytes`](../crypto.lm2#L6346):**
+**Форма вызова [`crypto_aead_chacha20poly1305_keybytes`](../crypto.lm2#L7242):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
@@ -1608,15 +1706,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_chacha20poly1305_KEYBY_a203832fc7` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_chacha20poly1305_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_chacha20poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_chacha20poly1305_keygen ( unsigned char k [ crypto_aead_chacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_keygen`](../crypto.lm2#L1911):**
+**Форма вызова [`crypto_aead_chacha20poly1305_keygen`](../crypto.lm2#L9146):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
@@ -1634,13 +1732,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_messagebytes_max`](../crypto.lm2#L6351):**
+**Форма вызова [`crypto_aead_chacha20poly1305_messagebytes_max`](../crypto.lm2#L7247):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
@@ -1660,13 +1760,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_npubbytes`](../crypto.lm2#L6356):**
+**Форма вызова [`crypto_aead_chacha20poly1305_npubbytes`](../crypto.lm2#L7252):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
@@ -1686,13 +1788,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_chacha20poly1305_nsecbytes`](../crypto.lm2#L6361):**
+**Форма вызова [`crypto_aead_chacha20poly1305_nsecbytes`](../crypto.lm2#L7257):**
 
 ```lm2
 crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
@@ -1712,13 +1816,15 @@ crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_abytes`](../crypto.lm2#L6366):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_abytes`](../crypto.lm2#L7262):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
@@ -1738,23 +1844,25 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext, за которым следует authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число входных bytes в c, включая добавленный authentication tag. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `mlen_p` | `@ulonglong` | [out] Необязательный output pointer для числа восстановленных bytes plaintext. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext, за которым следует authentication tag. |
+| `clen` | `ulonglong` | [in] Число входных bytes в c, включая добавленный authentication tag. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt ( unsigned char * m , unsigned long long * mlen_p , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 4 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../crypto.lm2#L3841):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../crypto.lm2#L6175):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
@@ -1772,23 +1880,25 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `nsec` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `nsec` | `@uchar` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; authentication tag передаётся отдельно. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельно передаваемого tag. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_decrypt_detached ( unsigned char * m , unsigned char * nsec , const unsigned char * c , unsigned long long clen , const unsigned char * mac , const unsigned char * ad , unsigned long long adlen , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L4079):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../crypto.lm2#L5658):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
@@ -1806,23 +1916,25 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext, за которым следует authentication tag. |
+| `clen_p` | `@ulonglong` | [out] Необязательный output pointer для общего числа bytes ciphertext и tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt ( unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 8 , 9 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../crypto.lm2#L4355):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../crypto.lm2#L5923):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1840,24 +1952,26 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
-| `maclen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Дополнительные данные для authentication без encryption. |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes дополнительных данных в ad. |
-| `nsec` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
-| `npub` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно в mac. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_aead_xchacha20poly1305_ietf_ABYTES bytes. |
+| `maclen_p` | `@ulonglong` | [out] Необязательный output pointer для числа bytes созданного authentication tag. |
+| `m` | `const_uchar_ptr` | [in] Входной plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `ad` | `const_uchar_ptr` | [in] Дополнительные данные для authentication без encryption. |
+| `adlen` | `ulonglong` | [in] Число bytes дополнительных данных в ad. |
+| `nsec` | `const_uchar_ptr` | Неиспользуемый параметр secret nonce; эта реализация его игнорирует, допустим NULL. |
+| `npub` | `const_uchar_ptr` | [in] Public nonce для этой операции authenticated encryption. Требуется crypto_aead_xchacha20poly1305_ietf_NPUBBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_aead_xchacha20poly1305_ietf_encrypt_detached ( unsigned char * c , unsigned char * mac , unsigned long long * maclen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , const unsigned char * nsec , const unsigned char * npub , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 9 , 10 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L4253):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../crypto.lm2#L5786):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
@@ -1875,13 +1989,15 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c inp
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../crypto.lm2#L6371):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../crypto.lm2#L7267):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
@@ -1901,15 +2017,15 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_aead_xchacha20poly1305_ietf_ba18b0a38b` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_aead_xchacha20poly1305_ietf_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_aead_xchacha20poly1305_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_aead_xchacha20poly1305_ietf_keygen ( unsigned char k [ crypto_aead_xchacha20poly1305_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keygen`](../crypto.lm2#L1929):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keygen`](../crypto.lm2#L9186):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
@@ -1927,13 +2043,15 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L6376):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../crypto.lm2#L7272):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
@@ -1953,13 +2071,15 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_npubbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../crypto.lm2#L6381):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../crypto.lm2#L7277):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
@@ -1979,13 +2099,15 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_aead_xchacha20poly1305_ietf_nsecbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L6386):**
+**Форма вызова [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../crypto.lm2#L7282):**
 
 ```lm2
 crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
@@ -2005,18 +2127,20 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth`](../crypto.lm2#L3666):**
+**Форма вызова [`crypto_auth`](../crypto.lm2#L4769):**
 
 ```lm2
 crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
@@ -2034,13 +2158,15 @@ crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_bytes`](../crypto.lm2#L6391):**
+**Форма вызова [`crypto_auth_bytes`](../crypto.lm2#L7287):**
 
 ```lm2
 crypto\libsodium\crypto_auth_bytes()
@@ -2060,18 +2186,20 @@ crypto\libsodium\crypto_auth_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha256`](../crypto.lm2#L3674):**
+**Форма вызова [`crypto_auth_hmacsha256`](../crypto.lm2#L4779):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
@@ -2089,13 +2217,15 @@ crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha256_bytes`](../crypto.lm2#L6396):**
+**Форма вызова [`crypto_auth_hmacsha256_bytes`](../crypto.lm2#L7292):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_bytes()
@@ -2115,16 +2245,18 @@ crypto\libsodium\crypto_auth_hmacsha256_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha256_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha256_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha256_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_final ( crypto_auth_hmacsha256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha256_final`](../crypto.lm2#L5152):**
+**Форма вызова [`crypto_auth_hmacsha256_final`](../crypto.lm2#L3316):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
@@ -2142,17 +2274,19 @@ crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Bytes secret key для инициализации authentication state. |
+| `state` | `@crypto_auth_hmacsha256_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Bytes secret key для инициализации authentication state. |
 | `keylen` | `size_t` | [in] Число bytes в key. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_init ( crypto_auth_hmacsha256_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha256_init`](../crypto.lm2#L5126):**
+**Форма вызова [`crypto_auth_hmacsha256_init`](../crypto.lm2#L3288):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
@@ -2170,13 +2304,15 @@ crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha256_keybytes`](../crypto.lm2#L6401):**
+**Форма вызова [`crypto_auth_hmacsha256_keybytes`](../crypto.lm2#L7297):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_keybytes()
@@ -2196,15 +2332,15 @@ crypto\libsodium\crypto_auth_hmacsha256_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha256_KEYBYTES_acd4aee9d5` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha256_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha256_keygen ( unsigned char k [ crypto_auth_hmacsha256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_auth_hmacsha256_keygen`](../crypto.lm2#L1947):**
+**Форма вызова [`crypto_auth_hmacsha256_keygen`](../crypto.lm2#L9226):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
@@ -2222,13 +2358,15 @@ crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha256_statebytes`](../crypto.lm2#L6406):**
+**Форма вызова [`crypto_auth_hmacsha256_statebytes`](../crypto.lm2#L7302):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_statebytes()
@@ -2248,17 +2386,19 @@ crypto\libsodium\crypto_auth_hmacsha256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_auth_hmacsha256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_update ( crypto_auth_hmacsha256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha256_update`](../crypto.lm2#L5140):**
+**Форма вызова [`crypto_auth_hmacsha256_update`](../crypto.lm2#L3303):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
@@ -2276,18 +2416,20 @@ crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha256_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha256_verify`](../crypto.lm2#L2451):**
+**Форма вызова [`crypto_auth_hmacsha256_verify`](../crypto.lm2#L3117):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
@@ -2305,18 +2447,20 @@ crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512`](../crypto.lm2#L3682):**
+**Форма вызова [`crypto_auth_hmacsha512`](../crypto.lm2#L4789):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
@@ -2334,18 +2478,20 @@ crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512256`](../crypto.lm2#L3690):**
+**Форма вызова [`crypto_auth_hmacsha512256`](../crypto.lm2#L4799):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
@@ -2363,13 +2509,15 @@ crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_bytes`](../crypto.lm2#L6411):**
+**Форма вызова [`crypto_auth_hmacsha512256_bytes`](../crypto.lm2#L7307):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_bytes()
@@ -2389,16 +2537,18 @@ crypto\libsodium\crypto_auth_hmacsha512256_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_final ( crypto_auth_hmacsha512256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_final`](../crypto.lm2#L5192):**
+**Форма вызова [`crypto_auth_hmacsha512256_final`](../crypto.lm2#L3360):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
@@ -2416,17 +2566,19 @@ crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Bytes secret key для инициализации authentication state. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Bytes secret key для инициализации authentication state. |
 | `keylen` | `size_t` | [in] Число bytes в key. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_init ( crypto_auth_hmacsha512256_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_init`](../crypto.lm2#L5166):**
+**Форма вызова [`crypto_auth_hmacsha512256_init`](../crypto.lm2#L3331):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
@@ -2444,13 +2596,15 @@ crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keyl
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../crypto.lm2#L6416):**
+**Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../crypto.lm2#L7312):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
@@ -2470,15 +2624,15 @@ crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha512256_KEYBYTES_feacfdeb76` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha512256_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha512256_keygen ( unsigned char k [ crypto_auth_hmacsha512256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_keygen`](../crypto.lm2#L1956):**
+**Форма вызова [`crypto_auth_hmacsha512256_keygen`](../crypto.lm2#L9246):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
@@ -2496,13 +2650,15 @@ crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../crypto.lm2#L6421):**
+**Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../crypto.lm2#L7317):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
@@ -2522,17 +2678,19 @@ crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_auth_hmacsha512256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_update ( crypto_auth_hmacsha512256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_update`](../crypto.lm2#L5180):**
+**Форма вызова [`crypto_auth_hmacsha512256_update`](../crypto.lm2#L3346):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
@@ -2550,18 +2708,20 @@ crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha512256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512256_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512256_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512256_verify`](../crypto.lm2#L2459):**
+**Форма вызова [`crypto_auth_hmacsha512256_verify`](../crypto.lm2#L3127):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
@@ -2579,13 +2739,15 @@ crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen i
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512_bytes`](../crypto.lm2#L6426):**
+**Форма вызова [`crypto_auth_hmacsha512_bytes`](../crypto.lm2#L7322):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_bytes()
@@ -2605,16 +2767,18 @@ crypto\libsodium\crypto_auth_hmacsha512_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512_BYTES bytes. |
+| `state` | `@crypto_auth_hmacsha512_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_auth_hmacsha512_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_final ( crypto_auth_hmacsha512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512_final`](../crypto.lm2#L5232):**
+**Форма вызова [`crypto_auth_hmacsha512_final`](../crypto.lm2#L3403):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
@@ -2632,17 +2796,19 @@ crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Bytes secret key для инициализации authentication state. |
+| `state` | `@crypto_auth_hmacsha512_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] Bytes secret key для инициализации authentication state. |
 | `keylen` | `size_t` | [in] Число bytes в key. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_init ( crypto_auth_hmacsha512_state * state , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512_init`](../crypto.lm2#L5206):**
+**Форма вызова [`crypto_auth_hmacsha512_init`](../crypto.lm2#L3375):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
@@ -2660,13 +2826,15 @@ crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512_keybytes`](../crypto.lm2#L6431):**
+**Форма вызова [`crypto_auth_hmacsha512_keybytes`](../crypto.lm2#L7327):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_keybytes()
@@ -2686,15 +2854,15 @@ crypto\libsodium\crypto_auth_hmacsha512_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_hmacsha512_KEYBYTES_f47ad1db3c` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_hmacsha512_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_hmacsha512_keygen ( unsigned char k [ crypto_auth_hmacsha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_auth_hmacsha512_keygen`](../crypto.lm2#L1965):**
+**Форма вызова [`crypto_auth_hmacsha512_keygen`](../crypto.lm2#L9266):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
@@ -2712,13 +2880,15 @@ crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_hmacsha512_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_hmacsha512_statebytes`](../crypto.lm2#L6436):**
+**Форма вызова [`crypto_auth_hmacsha512_statebytes`](../crypto.lm2#L7332):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_statebytes()
@@ -2738,17 +2908,19 @@ crypto\libsodium\crypto_auth_hmacsha512_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_auth_hmacsha512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_auth_hmacsha512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_update ( crypto_auth_hmacsha512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512_update`](../crypto.lm2#L5220):**
+**Форма вызова [`crypto_auth_hmacsha512_update`](../crypto.lm2#L3390):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
@@ -2766,18 +2938,20 @@ crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_hmacsha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_hmacsha512_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_hmacsha512_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_hmacsha512_verify`](../crypto.lm2#L2467):**
+**Форма вызова [`crypto_auth_hmacsha512_verify`](../crypto.lm2#L3137):**
 
 ```lm2
 crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
@@ -2795,13 +2969,15 @@ crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_auth_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_auth_keybytes`](../crypto.lm2#L6441):**
+**Форма вызова [`crypto_auth_keybytes`](../crypto.lm2#L7337):**
 
 ```lm2
 crypto\libsodium\crypto_auth_keybytes()
@@ -2821,15 +2997,15 @@ crypto\libsodium\crypto_auth_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_auth_KEYBYTES_18a62e6db3` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_auth_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_auth_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_auth_keygen ( unsigned char k [ crypto_auth_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_auth_keygen`](../crypto.lm2#L1938):**
+**Форма вызова [`crypto_auth_keygen`](../crypto.lm2#L9206):**
 
 ```lm2
 crypto\libsodium\crypto_auth_keygen(input_k)
@@ -2847,13 +3023,15 @@ crypto\libsodium\crypto_auth_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_auth_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_auth_primitive`](../crypto.lm2#L6060):**
+**Форма вызова [`crypto_auth_primitive`](../crypto.lm2#L6999):**
 
 ```lm2
 crypto\libsodium\crypto_auth_primitive()
@@ -2873,18 +3051,20 @@ crypto\libsodium\crypto_auth_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_auth_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_auth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_auth_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_auth_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_auth_verify`](../crypto.lm2#L2475):**
+**Форма вызова [`crypto_auth_verify`](../crypto.lm2#L3146):**
 
 ```lm2
 crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
@@ -2902,20 +3082,22 @@ crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box`](../crypto.lm2#L2995):**
+**Форма вызова [`crypto_box`](../crypto.lm2#L4866):**
 
 ```lm2
 crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
@@ -2933,19 +3115,21 @@ crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_afternm`](../crypto.lm2#L2617):**
+**Форма вызова [`crypto_box_afternm`](../crypto.lm2#L4988):**
 
 ```lm2
 crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
@@ -2963,17 +3147,19 @@ crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_beforenm`](../crypto.lm2#L3188):**
+**Форма вызова [`crypto_box_beforenm`](../crypto.lm2#L4381):**
 
 ```lm2
 crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
@@ -2991,15 +3177,17 @@ crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 ```
 
 -- Интерфейс предварительных вычислений --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_beforenmbytes`](../crypto.lm2#L6447):**
+**Форма вызова [`crypto_box_beforenmbytes`](../crypto.lm2#L7343):**
 
 ```lm2
 crypto\libsodium\crypto_box_beforenmbytes()
@@ -3017,13 +3205,15 @@ crypto\libsodium\crypto_box_beforenmbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_boxzerobytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_boxzerobytes`](../crypto.lm2#L6452):**
+**Форма вызова [`crypto_box_boxzerobytes`](../crypto.lm2#L7348):**
 
 ```lm2
 crypto\libsodium\crypto_box_boxzerobytes()
@@ -3043,9 +3233,11 @@ crypto\libsodium\crypto_box_boxzerobytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -3053,9 +3245,9 @@ SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned cha
 
 -- Интерфейс предварительных вычислений --
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenm`](../crypto.lm2#L3196):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenm`](../crypto.lm2#L4392):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_pk input_sk)
@@ -3073,13 +3265,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_p
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_beforenmbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../crypto.lm2#L6457):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_beforenmbytes`](../crypto.lm2#L7353):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
@@ -3099,21 +3293,23 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 , 7 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached`](../crypto.lm2#L3418):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached`](../crypto.lm2#L5450):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -3131,20 +3327,22 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_detached_afternm ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../crypto.lm2#L4125):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_detached_afternm`](../crypto.lm2#L5513):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -3162,20 +3360,22 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy`](../crypto.lm2#L3005):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy`](../crypto.lm2#L4879):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -3193,19 +3393,21 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_easy_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../crypto.lm2#L2626):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_easy_afternm`](../crypto.lm2#L4999):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -3223,16 +3425,18 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_keypair`](../crypto.lm2#L1825):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_keypair`](../crypto.lm2#L8979):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_sk)
@@ -3250,13 +3454,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_s
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_macbytes`](../crypto.lm2#L6462):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_macbytes`](../crypto.lm2#L7358):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
@@ -3276,13 +3482,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../crypto.lm2#L6467):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7363):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
@@ -3302,13 +3510,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../crypto.lm2#L6472):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_noncebytes`](../crypto.lm2#L7368):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
@@ -3328,21 +3538,23 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 , 7 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached`](../crypto.lm2#L4377):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached`](../crypto.lm2#L4675):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -3360,20 +3572,22 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_curve25519xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_detached_afternm ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../crypto.lm2#L3144):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_detached_afternm`](../crypto.lm2#L4614):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -3391,20 +3605,22 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy`](../crypto.lm2#L3044):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy`](../crypto.lm2#L4928):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -3422,19 +3638,21 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_open_easy_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../crypto.lm2#L2769):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_open_easy_afternm`](../crypto.lm2#L5169):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -3452,13 +3670,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../crypto.lm2#L6477):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_publickeybytes`](../crypto.lm2#L7373):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
@@ -3478,18 +3698,20 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `c` | `@uchar` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal`](../crypto.lm2#L3643):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal`](../crypto.lm2#L4746):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m input_mlen input_pk)
@@ -3509,19 +3731,21 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seal_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal_open`](../crypto.lm2#L2849):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seal_open`](../crypto.lm2#L5264):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -3541,13 +3765,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_sealbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../crypto.lm2#L6482):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_sealbytes`](../crypto.lm2#L7378):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
@@ -3567,13 +3793,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../crypto.lm2#L6487):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_secretkeybytes`](../crypto.lm2#L7383):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
@@ -3593,17 +3821,19 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_curve25519xchacha20poly1305_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_curve25519xchacha20poly1305_SEEDBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../crypto.lm2#L4415):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seed_keypair`](../crypto.lm2#L5383):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -3621,13 +3851,15 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk in
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xchacha20poly1305_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../crypto.lm2#L6492):**
+**Форма вызова [`crypto_box_curve25519xchacha20poly1305_seedbytes`](../crypto.lm2#L7388):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
@@ -3647,20 +3879,22 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305 ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305`](../crypto.lm2#L3015):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305`](../crypto.lm2#L4893):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mlen input_n input_pk input_sk)
@@ -3678,19 +3912,21 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_afternm`](../crypto.lm2#L2635):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_afternm`](../crypto.lm2#L5011):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m input_mlen input_n input_k)
@@ -3708,17 +3944,19 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `k` | `@uchar` | [out] Output buffer для предварительно вычисленного shared key, используемого операциями afternm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key другой стороны для вывода shared key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key для вывода shared key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../crypto.lm2#L3203):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenm`](../crypto.lm2#L4402):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk input_sk)
@@ -3736,13 +3974,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_beforenmbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../crypto.lm2#L6497):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_beforenmbytes`](../crypto.lm2#L7393):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
@@ -3762,15 +4002,17 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 ```
 
 -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L6503):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L7399):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
@@ -3788,16 +4030,18 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_boxzerobytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_keypair`](../crypto.lm2#L1831):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_keypair`](../crypto.lm2#L8987):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk)
@@ -3815,13 +4059,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../crypto.lm2#L6508):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_macbytes`](../crypto.lm2#L7404):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
@@ -3841,13 +4087,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L6513):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L7409):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
@@ -3867,13 +4115,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../crypto.lm2#L6518):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_noncebytes`](../crypto.lm2#L7414):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
@@ -3893,20 +4143,22 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open`](../crypto.lm2#L3054):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open`](../crypto.lm2#L4942):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -3924,19 +4176,21 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_curve25519xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_open_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../crypto.lm2#L2778):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_open_afternm`](../crypto.lm2#L5181):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m input_c input_clen input_n input_k)
@@ -3954,13 +4208,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../crypto.lm2#L6523):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_publickeybytes`](../crypto.lm2#L7419):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
@@ -3980,13 +4236,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../crypto.lm2#L6528):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_secretkeybytes`](../crypto.lm2#L7424):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
@@ -4006,17 +4264,19 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_curve25519xsalsa20poly1305_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_curve25519xsalsa20poly1305_SEEDBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xsalsa20poly1305_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../crypto.lm2#L4422):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seed_keypair`](../crypto.lm2#L5393):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk input_sk input_seed)
@@ -4034,13 +4294,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk inp
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../crypto.lm2#L6533):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_seedbytes`](../crypto.lm2#L7429):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
@@ -4060,13 +4322,15 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_zerobytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../crypto.lm2#L6538):**
+**Форма вызова [`crypto_box_curve25519xsalsa20poly1305_zerobytes`](../crypto.lm2#L7434):**
 
 ```lm2
 crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
@@ -4086,21 +4350,23 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 , 7 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_detached`](../crypto.lm2#L3429):**
+**Форма вызова [`crypto_box_detached`](../crypto.lm2#L5464):**
 
 ```lm2
 crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
@@ -4118,20 +4384,22 @@ crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_box_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_detached_afternm ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_detached_afternm`](../crypto.lm2#L4135):**
+**Форма вызова [`crypto_box_detached_afternm`](../crypto.lm2#L5525):**
 
 ```lm2
 crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
@@ -4149,20 +4417,22 @@ crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key получателя для encryption сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key отправителя для authentication сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_easy`](../crypto.lm2#L3025):**
+**Форма вызова [`crypto_box_easy`](../crypto.lm2#L4905):**
 
 ```lm2
 crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
@@ -4180,19 +4450,21 @@ crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_easy_afternm ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_easy_afternm`](../crypto.lm2#L2644):**
+**Форма вызова [`crypto_box_easy_afternm`](../crypto.lm2#L5021):**
 
 ```lm2
 crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
@@ -4210,16 +4482,18 @@ crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_keypair`](../crypto.lm2#L1837):**
+**Форма вызова [`crypto_box_keypair`](../crypto.lm2#L8995):**
 
 ```lm2
 crypto\libsodium\crypto_box_keypair(input_pk input_sk)
@@ -4237,13 +4511,15 @@ crypto\libsodium\crypto_box_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_macbytes`](../crypto.lm2#L6543):**
+**Форма вызова [`crypto_box_macbytes`](../crypto.lm2#L7439):**
 
 ```lm2
 crypto\libsodium\crypto_box_macbytes()
@@ -4263,13 +4539,15 @@ crypto\libsodium\crypto_box_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_messagebytes_max`](../crypto.lm2#L6548):**
+**Форма вызова [`crypto_box_messagebytes_max`](../crypto.lm2#L7444):**
 
 ```lm2
 crypto\libsodium\crypto_box_messagebytes_max()
@@ -4289,13 +4567,15 @@ crypto\libsodium\crypto_box_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_noncebytes`](../crypto.lm2#L6553):**
+**Форма вызова [`crypto_box_noncebytes`](../crypto.lm2#L7449):**
 
 ```lm2
 crypto\libsodium\crypto_box_noncebytes()
@@ -4315,20 +4595,22 @@ crypto\libsodium\crypto_box_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open`](../crypto.lm2#L3064):**
+**Форма вызова [`crypto_box_open`](../crypto.lm2#L4955):**
 
 ```lm2
 crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
@@ -4346,19 +4628,21 @@ crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open_afternm`](../crypto.lm2#L2787):**
+**Форма вызова [`crypto_box_open_afternm`](../crypto.lm2#L5192):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
@@ -4376,21 +4660,23 @@ crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 , 7 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open_detached`](../crypto.lm2#L4388):**
+**Форма вызова [`crypto_box_open_detached`](../crypto.lm2#L4688):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
@@ -4408,20 +4694,22 @@ crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_box_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_detached_afternm ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open_detached_afternm`](../crypto.lm2#L3154):**
+**Форма вызова [`crypto_box_open_detached_afternm`](../crypto.lm2#L4625):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
@@ -4439,20 +4727,22 @@ crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `pk` | `const_uchar_ptr` | [in] Public key отправителя для authentication сообщения. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `const_uchar_ptr` | [in] Собственный secret key получателя для decryption сообщения. Требуется crypto_box_SECRETKEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open_easy`](../crypto.lm2#L3074):**
+**Форма вызова [`crypto_box_open_easy`](../crypto.lm2#L4968):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
@@ -4470,19 +4760,21 @@ crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_box_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Shared key, ранее вычисленный соответствующей операцией beforenm. Требуется crypto_box_BEFORENMBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_open_easy_afternm ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_open_easy_afternm`](../crypto.lm2#L2796):**
+**Форма вызова [`crypto_box_open_easy_afternm`](../crypto.lm2#L5203):**
 
 ```lm2
 crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
@@ -4500,13 +4792,15 @@ crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_box_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_box_primitive`](../crypto.lm2#L6065):**
+**Форма вызова [`crypto_box_primitive`](../crypto.lm2#L7004):**
 
 ```lm2
 crypto\libsodium\crypto_box_primitive()
@@ -4526,13 +4820,15 @@ crypto\libsodium\crypto_box_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_publickeybytes`](../crypto.lm2#L6558):**
+**Форма вызова [`crypto_box_publickeybytes`](../crypto.lm2#L7454):**
 
 ```lm2
 crypto\libsodium\crypto_box_publickeybytes()
@@ -4552,18 +4848,20 @@ crypto\libsodium\crypto_box_publickeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `c` | `@uchar` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seal ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_seal`](../crypto.lm2#L3651):**
+**Форма вызова [`crypto_box_seal`](../crypto.lm2#L4754):**
 
 ```lm2
 crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
@@ -4583,19 +4881,21 @@ crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seal_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_seal_open`](../crypto.lm2#L2858):**
+**Форма вызова [`crypto_box_seal_open`](../crypto.lm2#L5273):**
 
 ```lm2
 crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
@@ -4615,15 +4915,17 @@ crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 ```
 
 -- Эфемерный интерфейс SK --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_sealbytes`](../crypto.lm2#L6564):**
+**Форма вызова [`crypto_box_sealbytes`](../crypto.lm2#L7460):**
 
 ```lm2
 crypto\libsodium\crypto_box_sealbytes()
@@ -4641,13 +4943,15 @@ crypto\libsodium\crypto_box_sealbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_secretkeybytes`](../crypto.lm2#L6569):**
+**Форма вызова [`crypto_box_secretkeybytes`](../crypto.lm2#L7465):**
 
 ```lm2
 crypto\libsodium\crypto_box_secretkeybytes()
@@ -4667,17 +4971,19 @@ crypto\libsodium\crypto_box_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_SECRETKEYBYTES bytes. |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_SEEDBYTES bytes. |
+| `pk` | `@uchar` | [out] Output buffer для сгенерированного public key. Требуется crypto_box_PUBLICKEYBYTES bytes. |
+| `sk` | `@uchar` | [out] Output buffer для сгенерированного secret key. Требуется crypto_box_SECRETKEYBYTES bytes. |
+| `seed` | `const_uchar_ptr` | [in] Seed, из которого детерминированно выводится одна и та же key pair. Требуется crypto_box_SEEDBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_box_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_box_seed_keypair`](../crypto.lm2#L4429):**
+**Форма вызова [`crypto_box_seed_keypair`](../crypto.lm2#L5403):**
 
 ```lm2
 crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
@@ -4695,13 +5001,15 @@ crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_seedbytes`](../crypto.lm2#L6574):**
+**Форма вызова [`crypto_box_seedbytes`](../crypto.lm2#L7470):**
 
 ```lm2
 crypto\libsodium\crypto_box_seedbytes()
@@ -4721,15 +5029,17 @@ crypto\libsodium\crypto_box_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 ```
 
 -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_box_zerobytes`](../crypto.lm2#L6580):**
+**Форма вызова [`crypto_box_zerobytes`](../crypto.lm2#L7476):**
 
 ```lm2
 crypto\libsodium\crypto_box_zerobytes()
@@ -4747,17 +5057,19 @@ crypto\libsodium\crypto_box_zerobytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_add ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_add`](../crypto.lm2#L3261):**
+**Форма вызова [`crypto_core_ed25519_add`](../crypto.lm2#L4460):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
@@ -4777,13 +5089,15 @@ crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ed25519_bytes`](../crypto.lm2#L6585):**
+**Форма вызова [`crypto_core_ed25519_bytes`](../crypto.lm2#L7481):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_bytes()
@@ -4803,8 +5117,10 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `h` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsigned char * h ) __attribute__ ( ( nonnull ) ) __attribute__ ( ( deprecated ) )
@@ -4812,9 +5128,9 @@ SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsi
 
 LCOV_EXCL_START
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_from_hash`](../crypto.lm2#L3516):**
+**Форма вызова [`crypto_core_ed25519_from_hash`](../crypto.lm2#L4233):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
@@ -4832,8 +5148,10 @@ crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `r` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `r` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
@@ -4841,9 +5159,9 @@ SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const u
 
 Уведомление об удалении: эта function недокументирована и помечена как устаревшая начиная с 2019. Оно будет удалено. binding не должны ссылаться на него.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_from_uniform`](../crypto.lm2#L3540):**
+**Форма вызова [`crypto_core_ed25519_from_uniform`](../crypto.lm2#L4257):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
@@ -4861,13 +5179,15 @@ crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_hashbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ed25519_hashbytes`](../crypto.lm2#L6590):**
+**Форма вызова [`crypto_core_ed25519_hashbytes`](../crypto.lm2#L7486):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_hashbytes()
@@ -4887,15 +5207,17 @@ crypto\libsodium\crypto_core_ed25519_hashbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_is_valid_point ( const unsigned char * p ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_is_valid_point`](../crypto.lm2#L1771):**
+**Форма вызова [`crypto_core_ed25519_is_valid_point`](../crypto.lm2#L2321):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
@@ -4915,13 +5237,15 @@ crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_nonreducedscalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ed25519_nonreducedscalarbytes`](../crypto.lm2#L6595):**
+**Форма вызова [`crypto_core_ed25519_nonreducedscalarbytes`](../crypto.lm2#L7491):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
@@ -4941,7 +5265,7 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `p` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
@@ -4949,9 +5273,9 @@ SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute_
 
 LCOV_EXCL_STOP
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_random`](../crypto.lm2#L1809):**
+**Форма вызова [`crypto_core_ed25519_random`](../crypto.lm2#L8961):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_random(input_p)
@@ -4969,17 +5293,17 @@ crypto\libsodium\crypto_core_ed25519_random(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_add`](../crypto.lm2#L3307):**
+**Форма вызова [`crypto_core_ed25519_scalar_add`](../crypto.lm2#L4506):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
@@ -4999,16 +5323,16 @@ crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comp` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `comp` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_complement`](../crypto.lm2#L3460):**
+**Форма вызова [`crypto_core_ed25519_scalar_complement`](../crypto.lm2#L4177):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
@@ -5028,16 +5352,18 @@ crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `recip` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `recip` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_scalar_invert ( unsigned char * recip , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_invert`](../crypto.lm2#L3592):**
+**Форма вызова [`crypto_core_ed25519_scalar_invert`](../crypto.lm2#L4309):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
@@ -5057,17 +5383,17 @@ crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_mul`](../crypto.lm2#L3314):**
+**Форма вызова [`crypto_core_ed25519_scalar_mul`](../crypto.lm2#L4513):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
@@ -5087,16 +5413,16 @@ crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `neg` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `neg` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_negate`](../crypto.lm2#L3498):**
+**Форма вызова [`crypto_core_ed25519_scalar_negate`](../crypto.lm2#L4215):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
@@ -5116,15 +5442,15 @@ crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `r` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_random`](../crypto.lm2#L1870):**
+**Форма вызова [`crypto_core_ed25519_scalar_random`](../crypto.lm2#L9028):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
@@ -5144,8 +5470,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -5153,9 +5479,9 @@ SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const
 
 Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_reduce`](../crypto.lm2#L3609):**
+**Форма вызова [`crypto_core_ed25519_scalar_reduce`](../crypto.lm2#L4326):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
@@ -5173,17 +5499,17 @@ crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ed25519_scalar_sub`](../crypto.lm2#L3321):**
+**Форма вызова [`crypto_core_ed25519_scalar_sub`](../crypto.lm2#L4520):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
@@ -5203,13 +5529,15 @@ crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ed25519_scalarbytes`](../crypto.lm2#L6600):**
+**Форма вызова [`crypto_core_ed25519_scalarbytes`](../crypto.lm2#L7496):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_scalarbytes()
@@ -5229,17 +5557,19 @@ crypto\libsodium\crypto_core_ed25519_scalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_sub ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ed25519_sub`](../crypto.lm2#L3268):**
+**Форма вызова [`crypto_core_ed25519_sub`](../crypto.lm2#L4467):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
@@ -5259,13 +5589,15 @@ crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ed25519_uniformbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ed25519_uniformbytes`](../crypto.lm2#L6605):**
+**Форма вызова [`crypto_core_ed25519_uniformbytes`](../crypto.lm2#L7501):**
 
 ```lm2
 crypto\libsodium\crypto_core_ed25519_uniformbytes()
@@ -5285,18 +5617,20 @@ crypto\libsodium\crypto_core_ed25519_uniformbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_hchacha20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_hchacha20`](../crypto.lm2#L3090):**
+**Форма вызова [`crypto_core_hchacha20`](../crypto.lm2#L4557):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
@@ -5316,13 +5650,15 @@ crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_constbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hchacha20_constbytes`](../crypto.lm2#L6610):**
+**Форма вызова [`crypto_core_hchacha20_constbytes`](../crypto.lm2#L7506):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_constbytes()
@@ -5342,13 +5678,15 @@ crypto\libsodium\crypto_core_hchacha20_constbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hchacha20_inputbytes`](../crypto.lm2#L6615):**
+**Форма вызова [`crypto_core_hchacha20_inputbytes`](../crypto.lm2#L7511):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_inputbytes()
@@ -5368,13 +5706,15 @@ crypto\libsodium\crypto_core_hchacha20_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hchacha20_keybytes`](../crypto.lm2#L6620):**
+**Форма вызова [`crypto_core_hchacha20_keybytes`](../crypto.lm2#L7516):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_keybytes()
@@ -5394,13 +5734,15 @@ crypto\libsodium\crypto_core_hchacha20_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hchacha20_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hchacha20_outputbytes`](../crypto.lm2#L6625):**
+**Форма вызова [`crypto_core_hchacha20_outputbytes`](../crypto.lm2#L7521):**
 
 ```lm2
 crypto\libsodium\crypto_core_hchacha20_outputbytes()
@@ -5420,10 +5762,12 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -5431,9 +5775,9 @@ SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned ch
 
 версия 20080912 DJ Bernstein Общественное достояние.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_hsalsa20`](../crypto.lm2#L3099):**
+**Форма вызова [`crypto_core_hsalsa20`](../crypto.lm2#L4566):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
@@ -5451,13 +5795,15 @@ crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_constbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hsalsa20_constbytes`](../crypto.lm2#L6630):**
+**Форма вызова [`crypto_core_hsalsa20_constbytes`](../crypto.lm2#L7526):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_constbytes()
@@ -5477,13 +5823,15 @@ crypto\libsodium\crypto_core_hsalsa20_constbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hsalsa20_inputbytes`](../crypto.lm2#L6635):**
+**Форма вызова [`crypto_core_hsalsa20_inputbytes`](../crypto.lm2#L7531):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_inputbytes()
@@ -5503,13 +5851,15 @@ crypto\libsodium\crypto_core_hsalsa20_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hsalsa20_keybytes`](../crypto.lm2#L6640):**
+**Форма вызова [`crypto_core_hsalsa20_keybytes`](../crypto.lm2#L7536):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_keybytes()
@@ -5529,13 +5879,15 @@ crypto\libsodium\crypto_core_hsalsa20_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_hsalsa20_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_hsalsa20_outputbytes`](../crypto.lm2#L6645):**
+**Форма вызова [`crypto_core_hsalsa20_outputbytes`](../crypto.lm2#L7541):**
 
 ```lm2
 crypto\libsodium\crypto_core_hsalsa20_outputbytes()
@@ -5555,8 +5907,8 @@ crypto\libsodium\crypto_core_hsalsa20_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_base_libsodium_readonly_crypto_core_keccak1600_state_01fa538f20` | — |
-| `bytes` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@const_crypto_core_keccak1600_state` | — |
+| `bytes` | `@uchar` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 
@@ -5564,9 +5916,9 @@ crypto\libsodium\crypto_core_hsalsa20_outputbytes()
 SODIUM_EXPORT void crypto_core_keccak1600_extract_bytes ( const crypto_core_keccak1600_state * state , unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_keccak1600_extract_bytes`](../crypto.lm2#L2397):**
+**Форма вызова [`crypto_core_keccak1600_extract_bytes`](../crypto.lm2#L3260):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
@@ -5586,15 +5938,15 @@ crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_init ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_keccak1600_init`](../crypto.lm2#L7890):**
+**Форма вызова [`crypto_core_keccak1600_init`](../crypto.lm2#L8829):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_init(input_state)
@@ -5614,15 +5966,15 @@ crypto\libsodium\crypto_core_keccak1600_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_12 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_keccak1600_permute_12`](../crypto.lm2#L7895):**
+**Форма вызова [`crypto_core_keccak1600_permute_12`](../crypto.lm2#L8834):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
@@ -5642,15 +5994,15 @@ crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_keccak1600_permute_24 ( crypto_core_keccak1600_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_keccak1600_permute_24`](../crypto.lm2#L7900):**
+**Форма вызова [`crypto_core_keccak1600_permute_24`](../crypto.lm2#L8839):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
@@ -5670,13 +6022,15 @@ crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_keccak1600_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_keccak1600_statebytes`](../crypto.lm2#L6650):**
+**Форма вызова [`crypto_core_keccak1600_statebytes`](../crypto.lm2#L7546):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_statebytes()
@@ -5696,8 +6050,8 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_core_keccak1600_state` | — |
-| `bytes` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_core_keccak1600_state` | — |
+| `bytes` | `const_uchar_ptr` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 
@@ -5705,9 +6059,9 @@ crypto\libsodium\crypto_core_keccak1600_statebytes()
 SODIUM_EXPORT void crypto_core_keccak1600_xor_bytes ( crypto_core_keccak1600_state * state , const unsigned char * bytes , size_t offset , size_t length ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_keccak1600_xor_bytes`](../crypto.lm2#L5247):**
+**Форма вызова [`crypto_core_keccak1600_xor_bytes`](../crypto.lm2#L3418):**
 
 ```lm2
 crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
@@ -5727,17 +6081,19 @@ crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_add ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ristretto255_add`](../crypto.lm2#L3275):**
+**Форма вызова [`crypto_core_ristretto255_add`](../crypto.lm2#L4474):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
@@ -5757,13 +6113,15 @@ crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ristretto255_bytes`](../crypto.lm2#L6655):**
+**Форма вызова [`crypto_core_ristretto255_bytes`](../crypto.lm2#L7551):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_bytes()
@@ -5783,16 +6141,18 @@ crypto\libsodium\crypto_core_ristretto255_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `r` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `@uchar` | — |
+| `r` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_from_hash ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ristretto255_from_hash`](../crypto.lm2#L3546):**
+**Форма вызова [`crypto_core_ristretto255_from_hash`](../crypto.lm2#L4263):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
@@ -5812,13 +6172,15 @@ crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_hashbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ristretto255_hashbytes`](../crypto.lm2#L6660):**
+**Форма вызова [`crypto_core_ristretto255_hashbytes`](../crypto.lm2#L7556):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_hashbytes()
@@ -5838,15 +6200,17 @@ crypto\libsodium\crypto_core_ristretto255_hashbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_is_valid_point ( const unsigned char * p ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ristretto255_is_valid_point`](../crypto.lm2#L1776):**
+**Форма вызова [`crypto_core_ristretto255_is_valid_point`](../crypto.lm2#L2326):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
@@ -5866,13 +6230,15 @@ crypto\libsodium\crypto_core_ristretto255_is_valid_point(input_p)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_nonreducedscalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ristretto255_nonreducedscalarbytes`](../crypto.lm2#L6665):**
+**Форма вызова [`crypto_core_ristretto255_nonreducedscalarbytes`](../crypto.lm2#L7561):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
@@ -5892,15 +6258,15 @@ crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `p` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_random`](../crypto.lm2#L1814):**
+**Форма вызова [`crypto_core_ristretto255_random`](../crypto.lm2#L8966):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_random(input_p)
@@ -5920,17 +6286,17 @@ crypto\libsodium\crypto_core_ristretto255_random(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_add ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_add`](../crypto.lm2#L3328):**
+**Форма вызова [`crypto_core_ristretto255_scalar_add`](../crypto.lm2#L4527):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
@@ -5950,16 +6316,16 @@ crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `comp` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `comp` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_complement ( unsigned char * comp , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_complement`](../crypto.lm2#L3466):**
+**Форма вызова [`crypto_core_ristretto255_scalar_complement`](../crypto.lm2#L4183):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
@@ -5979,16 +6345,18 @@ crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `recip` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `recip` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_scalar_invert ( unsigned char * recip , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_invert`](../crypto.lm2#L3598):**
+**Форма вызова [`crypto_core_ristretto255_scalar_invert`](../crypto.lm2#L4315):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
@@ -6008,17 +6376,17 @@ crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_mul ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_mul`](../crypto.lm2#L3335):**
+**Форма вызова [`crypto_core_ristretto255_scalar_mul`](../crypto.lm2#L4534):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
@@ -6038,16 +6406,16 @@ crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `neg` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `neg` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_negate ( unsigned char * neg , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_negate`](../crypto.lm2#L3504):**
+**Форма вызова [`crypto_core_ristretto255_scalar_negate`](../crypto.lm2#L4221):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
@@ -6067,15 +6435,15 @@ crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `r` | `@uchar` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_random ( unsigned char * r ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_random`](../crypto.lm2#L1875):**
+**Форма вызова [`crypto_core_ristretto255_scalar_random`](../crypto.lm2#L9033):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
@@ -6095,8 +6463,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `s` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `s` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
@@ -6104,9 +6472,9 @@ SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , 
 
 Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_reduce`](../crypto.lm2#L3616):**
+**Форма вызова [`crypto_core_ristretto255_scalar_reduce`](../crypto.lm2#L4333):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
@@ -6124,17 +6492,17 @@ crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `z` | `@uchar` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
 
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_sub ( unsigned char * z , const unsigned char * x , const unsigned char * y ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_core_ristretto255_scalar_sub`](../crypto.lm2#L3342):**
+**Форма вызова [`crypto_core_ristretto255_scalar_sub`](../crypto.lm2#L4541):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
@@ -6154,13 +6522,15 @@ crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_ristretto255_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_ristretto255_scalarbytes`](../crypto.lm2#L6670):**
+**Форма вызова [`crypto_core_ristretto255_scalarbytes`](../crypto.lm2#L7566):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_scalarbytes()
@@ -6180,17 +6550,19 @@ crypto\libsodium\crypto_core_ristretto255_scalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `q` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `r` | `@uchar` | — |
+| `p` | `const_uchar_ptr` | — |
+| `q` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_ristretto255_sub ( unsigned char * r , const unsigned char * p , const unsigned char * q ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_ristretto255_sub`](../crypto.lm2#L3282):**
+**Форма вызова [`crypto_core_ristretto255_sub`](../crypto.lm2#L4481):**
 
 ```lm2
 crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
@@ -6210,18 +6582,20 @@ crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_salsa20`](../crypto.lm2#L3107):**
+**Форма вызова [`crypto_core_salsa20`](../crypto.lm2#L4574):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
@@ -6241,10 +6615,12 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -6252,9 +6628,9 @@ SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned c
 
 LCOV_EXCL_START
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_salsa2012`](../crypto.lm2#L3116):**
+**Форма вызова [`crypto_core_salsa2012`](../crypto.lm2#L4583):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
@@ -6272,13 +6648,15 @@ crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_constbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa2012_constbytes`](../crypto.lm2#L6675):**
+**Форма вызова [`crypto_core_salsa2012_constbytes`](../crypto.lm2#L7571):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_constbytes()
@@ -6298,13 +6676,15 @@ crypto\libsodium\crypto_core_salsa2012_constbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa2012_inputbytes`](../crypto.lm2#L6680):**
+**Форма вызова [`crypto_core_salsa2012_inputbytes`](../crypto.lm2#L7576):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_inputbytes()
@@ -6324,13 +6704,15 @@ crypto\libsodium\crypto_core_salsa2012_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa2012_keybytes`](../crypto.lm2#L6685):**
+**Форма вызова [`crypto_core_salsa2012_keybytes`](../crypto.lm2#L7581):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_keybytes()
@@ -6350,13 +6732,15 @@ crypto\libsodium\crypto_core_salsa2012_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa2012_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa2012_outputbytes`](../crypto.lm2#L6690):**
+**Форма вызова [`crypto_core_salsa2012_outputbytes`](../crypto.lm2#L7586):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa2012_outputbytes()
@@ -6376,18 +6760,20 @@ crypto\libsodium\crypto_core_salsa2012_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `k` | `const_uchar_ptr` | — |
+| `c` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_core_salsa208 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_core_salsa208`](../crypto.lm2#L3124):**
+**Форма вызова [`crypto_core_salsa208`](../crypto.lm2#L4591):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
@@ -6407,13 +6793,15 @@ crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_constbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa208_constbytes`](../crypto.lm2#L6695):**
+**Форма вызова [`crypto_core_salsa208_constbytes`](../crypto.lm2#L7591):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_constbytes()
@@ -6433,13 +6821,15 @@ crypto\libsodium\crypto_core_salsa208_constbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_inputbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa208_inputbytes`](../crypto.lm2#L6700):**
+**Форма вызова [`crypto_core_salsa208_inputbytes`](../crypto.lm2#L7596):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_inputbytes()
@@ -6459,13 +6849,15 @@ crypto\libsodium\crypto_core_salsa208_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa208_keybytes`](../crypto.lm2#L6705):**
+**Форма вызова [`crypto_core_salsa208_keybytes`](../crypto.lm2#L7601):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_keybytes()
@@ -6485,13 +6877,15 @@ crypto\libsodium\crypto_core_salsa208_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa208_outputbytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa208_outputbytes`](../crypto.lm2#L6710):**
+**Форма вызова [`crypto_core_salsa208_outputbytes`](../crypto.lm2#L7606):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa208_outputbytes()
@@ -6511,13 +6905,15 @@ crypto\libsodium\crypto_core_salsa208_outputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_constbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa20_constbytes`](../crypto.lm2#L6715):**
+**Форма вызова [`crypto_core_salsa20_constbytes`](../crypto.lm2#L7611):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_constbytes()
@@ -6537,13 +6933,15 @@ crypto\libsodium\crypto_core_salsa20_constbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa20_inputbytes`](../crypto.lm2#L6720):**
+**Форма вызова [`crypto_core_salsa20_inputbytes`](../crypto.lm2#L7616):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_inputbytes()
@@ -6563,13 +6961,15 @@ crypto\libsodium\crypto_core_salsa20_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa20_keybytes`](../crypto.lm2#L6725):**
+**Форма вызова [`crypto_core_salsa20_keybytes`](../crypto.lm2#L7621):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_keybytes()
@@ -6589,13 +6989,15 @@ crypto\libsodium\crypto_core_salsa20_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_core_salsa20_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_core_salsa20_outputbytes`](../crypto.lm2#L6730):**
+**Форма вызова [`crypto_core_salsa20_outputbytes`](../crypto.lm2#L7626):**
 
 ```lm2
 crypto\libsodium\crypto_core_salsa20_outputbytes()
@@ -6615,20 +7017,22 @@ crypto\libsodium\crypto_core_salsa20_outputbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash`](../crypto.lm2#L4494):**
+**Форма вызова [`crypto_generichash`](../crypto.lm2#L6298):**
 
 ```lm2
 crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -6648,20 +7052,22 @@ crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b`](../crypto.lm2#L4504):**
+**Форма вызова [`crypto_generichash_blake2b`](../crypto.lm2#L6308):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
@@ -6681,13 +7087,15 @@ crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_bytes`](../crypto.lm2#L6735):**
+**Форма вызова [`crypto_generichash_blake2b_bytes`](../crypto.lm2#L7631):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes()
@@ -6707,13 +7115,15 @@ crypto\libsodium\crypto_generichash_blake2b_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_bytes_max`](../crypto.lm2#L6740):**
+**Форма вызова [`crypto_generichash_blake2b_bytes_max`](../crypto.lm2#L7636):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes_max()
@@ -6733,13 +7143,15 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_bytes_min`](../crypto.lm2#L6745):**
+**Форма вызова [`crypto_generichash_blake2b_bytes_min`](../crypto.lm2#L7641):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_bytes_min()
@@ -6759,17 +7171,19 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `out` | `@uchar` | — |
+| `outlen` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_final ( crypto_generichash_blake2b_state * state , unsigned char * out , const size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b_final`](../crypto.lm2#L5311):**
+**Форма вызова [`crypto_generichash_blake2b_final`](../crypto.lm2#L3482):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
@@ -6789,18 +7203,20 @@ crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_init ( crypto_generichash_blake2b_state * state , const unsigned char * key , const size_t keylen , const size_t outlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b_init`](../crypto.lm2#L5297):**
+**Форма вызова [`crypto_generichash_blake2b_init`](../crypto.lm2#L3454):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
@@ -6820,20 +7236,22 @@ crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_key
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `personal` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+| `salt` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_init_salt_personal ( crypto_generichash_blake2b_state * state , const unsigned char * key , const size_t keylen , const size_t outlen , const unsigned char * salt , const unsigned char * personal ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../crypto.lm2#L5281):**
+**Форма вызова [`crypto_generichash_blake2b_init_salt_personal`](../crypto.lm2#L3438):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
@@ -6853,13 +7271,15 @@ crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_keybytes`](../crypto.lm2#L6750):**
+**Форма вызова [`crypto_generichash_blake2b_keybytes`](../crypto.lm2#L7646):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes()
@@ -6879,13 +7299,15 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../crypto.lm2#L6755):**
+**Форма вызова [`crypto_generichash_blake2b_keybytes_max`](../crypto.lm2#L7651):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
@@ -6905,13 +7327,15 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_keybytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../crypto.lm2#L6760):**
+**Форма вызова [`crypto_generichash_blake2b_keybytes_min`](../crypto.lm2#L7656):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
@@ -6931,15 +7355,15 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_generichash_blake2b_KEYBYTE_aa01478e88` | — |
+| `k` | `unsigned_char_array_crypto_generichash_blake2b_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_blake2b_keygen ( unsigned char k [ crypto_generichash_blake2b_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_generichash_blake2b_keygen`](../crypto.lm2#L1983):**
+**Форма вызова [`crypto_generichash_blake2b_keygen`](../crypto.lm2#L9304):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
@@ -6959,13 +7383,15 @@ crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_personalbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_personalbytes`](../crypto.lm2#L6765):**
+**Форма вызова [`crypto_generichash_blake2b_personalbytes`](../crypto.lm2#L7661):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_personalbytes()
@@ -6985,22 +7411,24 @@ crypto\libsodium\crypto_generichash_blake2b_personalbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `key` | `const_uchar_ptr` | — |
 | `keylen` | `size_t` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `personal` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `salt` | `const_uchar_ptr` | — |
+| `personal` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_salt_personal ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen , const unsigned char * key , size_t keylen , const unsigned char * salt , const unsigned char * personal ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b_salt_personal`](../crypto.lm2#L4474):**
+**Форма вызова [`crypto_generichash_blake2b_salt_personal`](../crypto.lm2#L6278):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
@@ -7020,13 +7448,15 @@ crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_saltbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_saltbytes`](../crypto.lm2#L6770):**
+**Форма вызова [`crypto_generichash_blake2b_saltbytes`](../crypto.lm2#L7666):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_saltbytes()
@@ -7046,13 +7476,15 @@ crypto\libsodium\crypto_generichash_blake2b_saltbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_blake2b_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_blake2b_statebytes`](../crypto.lm2#L6775):**
+**Форма вызова [`crypto_generichash_blake2b_statebytes`](../crypto.lm2#L7671):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_statebytes()
@@ -7072,17 +7504,19 @@ crypto\libsodium\crypto_generichash_blake2b_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_blake2b_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_generichash_blake2b_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_blake2b_update ( crypto_generichash_blake2b_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_blake2b_update`](../crypto.lm2#L5261):**
+**Форма вызова [`crypto_generichash_blake2b_update`](../crypto.lm2#L3468):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
@@ -7102,13 +7536,15 @@ crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_in
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_bytes`](../crypto.lm2#L6780):**
+**Форма вызова [`crypto_generichash_bytes`](../crypto.lm2#L7676):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes()
@@ -7128,13 +7564,15 @@ crypto\libsodium\crypto_generichash_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_bytes_max`](../crypto.lm2#L6785):**
+**Форма вызова [`crypto_generichash_bytes_max`](../crypto.lm2#L7681):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes_max()
@@ -7154,13 +7592,15 @@ crypto\libsodium\crypto_generichash_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_bytes_min`](../crypto.lm2#L6790):**
+**Форма вызова [`crypto_generichash_bytes_min`](../crypto.lm2#L7686):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_bytes_min()
@@ -7180,17 +7620,19 @@ crypto\libsodium\crypto_generichash_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `out` | `@uchar` | — |
+| `outlen` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_final ( crypto_generichash_state * state , unsigned char * out , const size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_final`](../crypto.lm2#L5355):**
+**Форма вызова [`crypto_generichash_final`](../crypto.lm2#L3526):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
@@ -7210,18 +7652,20 @@ crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `keylen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `outlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `key` | `const_uchar_ptr` | — |
+| `keylen` | `const_size_t` | — |
+| `outlen` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_init ( crypto_generichash_state * state , const unsigned char * key , const size_t keylen , const size_t outlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_init`](../crypto.lm2#L5341):**
+**Форма вызова [`crypto_generichash_init`](../crypto.lm2#L3498):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
@@ -7241,13 +7685,15 @@ crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_keybytes`](../crypto.lm2#L6795):**
+**Форма вызова [`crypto_generichash_keybytes`](../crypto.lm2#L7691):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes()
@@ -7267,13 +7713,15 @@ crypto\libsodium\crypto_generichash_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_keybytes_max`](../crypto.lm2#L6800):**
+**Форма вызова [`crypto_generichash_keybytes_max`](../crypto.lm2#L7696):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes_max()
@@ -7293,13 +7741,15 @@ crypto\libsodium\crypto_generichash_keybytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_keybytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_keybytes_min`](../crypto.lm2#L6805):**
+**Форма вызова [`crypto_generichash_keybytes_min`](../crypto.lm2#L7701):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keybytes_min()
@@ -7319,15 +7769,15 @@ crypto\libsodium\crypto_generichash_keybytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_generichash_KEYBYTES_ad1a8d4b55` | — |
+| `k` | `unsigned_char_array_crypto_generichash_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_generichash_keygen ( unsigned char k [ crypto_generichash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_generichash_keygen`](../crypto.lm2#L1974):**
+**Форма вызова [`crypto_generichash_keygen`](../crypto.lm2#L9285):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_keygen(input_k)
@@ -7347,13 +7797,15 @@ crypto\libsodium\crypto_generichash_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_generichash_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_generichash_primitive`](../crypto.lm2#L6070):**
+**Форма вызова [`crypto_generichash_primitive`](../crypto.lm2#L7009):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_primitive()
@@ -7373,13 +7825,15 @@ crypto\libsodium\crypto_generichash_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_generichash_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_generichash_statebytes`](../crypto.lm2#L6810):**
+**Форма вызова [`crypto_generichash_statebytes`](../crypto.lm2#L7706):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_statebytes()
@@ -7399,17 +7853,19 @@ crypto\libsodium\crypto_generichash_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_generichash_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_generichash_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_generichash_update ( crypto_generichash_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_generichash_update`](../crypto.lm2#L5325):**
+**Форма вызова [`crypto_generichash_update`](../crypto.lm2#L3512):**
 
 ```lm2
 crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
@@ -7429,17 +7885,19 @@ crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash`](../crypto.lm2#L2872):**
+**Форма вызова [`crypto_hash`](../crypto.lm2#L4702):**
 
 ```lm2
 crypto\libsodium\crypto_hash(input_out input_in input_inlen)
@@ -7457,13 +7915,15 @@ crypto\libsodium\crypto_hash(input_out input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_bytes`](../crypto.lm2#L6815):**
+**Форма вызова [`crypto_hash_bytes`](../crypto.lm2#L7711):**
 
 ```lm2
 crypto\libsodium\crypto_hash_bytes()
@@ -7483,13 +7943,15 @@ crypto\libsodium\crypto_hash_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_hash_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_hash_primitive`](../crypto.lm2#L6075):**
+**Форма вызова [`crypto_hash_primitive`](../crypto.lm2#L7014):**
 
 ```lm2
 crypto\libsodium\crypto_hash_primitive()
@@ -7509,17 +7971,19 @@ crypto\libsodium\crypto_hash_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha256`](../crypto.lm2#L2879):**
+**Форма вызова [`crypto_hash_sha256`](../crypto.lm2#L4709):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
@@ -7537,13 +8001,15 @@ crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha256_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha256_bytes`](../crypto.lm2#L6820):**
+**Форма вызова [`crypto_hash_sha256_bytes`](../crypto.lm2#L7716):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_bytes()
@@ -7563,16 +8029,18 @@ crypto\libsodium\crypto_hash_sha256_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha256_BYTES bytes. |
+| `state` | `@crypto_hash_sha256_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha256_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_final ( crypto_hash_sha256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha256_final`](../crypto.lm2#L5381):**
+**Форма вызова [`crypto_hash_sha256_final`](../crypto.lm2#L3552):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
@@ -7590,15 +8058,17 @@ crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+| `state` | `@crypto_hash_sha256_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_init ( crypto_hash_sha256_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha256_init`](../crypto.lm2#L7910):**
+**Форма вызова [`crypto_hash_sha256_init`](../crypto.lm2#L8849):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_init(input_state)
@@ -7616,13 +8086,15 @@ crypto\libsodium\crypto_hash_sha256_init(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha256_statebytes`](../crypto.lm2#L6825):**
+**Форма вызова [`crypto_hash_sha256_statebytes`](../crypto.lm2#L7721):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_statebytes()
@@ -7642,17 +8114,19 @@ crypto\libsodium\crypto_hash_sha256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_hash_sha256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha256_update ( crypto_hash_sha256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha256_update`](../crypto.lm2#L5369):**
+**Форма вызова [`crypto_hash_sha256_update`](../crypto.lm2#L3540):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
@@ -7670,17 +8144,19 @@ crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3256_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3256_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3256`](../crypto.lm2#L2886):**
+**Форма вызова [`crypto_hash_sha3256`](../crypto.lm2#L4716):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
@@ -7698,13 +8174,15 @@ crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3256_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha3256_bytes`](../crypto.lm2#L6830):**
+**Форма вызова [`crypto_hash_sha3256_bytes`](../crypto.lm2#L7726):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_bytes()
@@ -7724,16 +8202,18 @@ crypto\libsodium\crypto_hash_sha3256_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3256_BYTES bytes. |
+| `state` | `@crypto_hash_sha3256_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3256_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_final ( crypto_hash_sha3256_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3256_final`](../crypto.lm2#L5407):**
+**Форма вызова [`crypto_hash_sha3256_final`](../crypto.lm2#L3579):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
@@ -7751,15 +8231,17 @@ crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+| `state` | `@crypto_hash_sha3256_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_init ( crypto_hash_sha3256_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3256_init`](../crypto.lm2#L7920):**
+**Форма вызова [`crypto_hash_sha3256_init`](../crypto.lm2#L8859):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_init(input_state)
@@ -7777,13 +8259,15 @@ crypto\libsodium\crypto_hash_sha3256_init(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha3256_statebytes`](../crypto.lm2#L6835):**
+**Форма вызова [`crypto_hash_sha3256_statebytes`](../crypto.lm2#L7731):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_statebytes()
@@ -7803,17 +8287,19 @@ crypto\libsodium\crypto_hash_sha3256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_hash_sha3256_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3256_update ( crypto_hash_sha3256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3256_update`](../crypto.lm2#L5395):**
+**Форма вызова [`crypto_hash_sha3256_update`](../crypto.lm2#L3567):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
@@ -7831,17 +8317,19 @@ crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3512`](../crypto.lm2#L2893):**
+**Форма вызова [`crypto_hash_sha3512`](../crypto.lm2#L4723):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
@@ -7859,13 +8347,15 @@ crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3512_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha3512_bytes`](../crypto.lm2#L6840):**
+**Форма вызова [`crypto_hash_sha3512_bytes`](../crypto.lm2#L7736):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_bytes()
@@ -7885,16 +8375,18 @@ crypto\libsodium\crypto_hash_sha3512_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3512_BYTES bytes. |
+| `state` | `@crypto_hash_sha3512_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha3512_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_final ( crypto_hash_sha3512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3512_final`](../crypto.lm2#L5433):**
+**Форма вызова [`crypto_hash_sha3512_final`](../crypto.lm2#L3606):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
@@ -7912,15 +8404,17 @@ crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+| `state` | `@crypto_hash_sha3512_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_init ( crypto_hash_sha3512_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3512_init`](../crypto.lm2#L7930):**
+**Форма вызова [`crypto_hash_sha3512_init`](../crypto.lm2#L8869):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_init(input_state)
@@ -7938,13 +8432,15 @@ crypto\libsodium\crypto_hash_sha3512_init(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha3512_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha3512_statebytes`](../crypto.lm2#L6845):**
+**Форма вызова [`crypto_hash_sha3512_statebytes`](../crypto.lm2#L7741):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_statebytes()
@@ -7964,17 +8460,19 @@ crypto\libsodium\crypto_hash_sha3512_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha3512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_hash_sha3512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha3512_update ( crypto_hash_sha3512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha3512_update`](../crypto.lm2#L5421):**
+**Форма вызова [`crypto_hash_sha3512_update`](../crypto.lm2#L3594):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
@@ -7992,17 +8490,19 @@ crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha512_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha512_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512 ( unsigned char * out , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha512`](../crypto.lm2#L2900):**
+**Форма вызова [`crypto_hash_sha512`](../crypto.lm2#L4730):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
@@ -8020,13 +8520,15 @@ crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha512_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha512_bytes`](../crypto.lm2#L6850):**
+**Форма вызова [`crypto_hash_sha512_bytes`](../crypto.lm2#L7746):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_bytes()
@@ -8046,16 +8548,18 @@ crypto\libsodium\crypto_hash_sha512_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для hash digest. Требуется crypto_hash_sha512_BYTES bytes. |
+| `state` | `@crypto_hash_sha512_state` | [inout] State incremental hash calculation, завершаемого для получения digest. |
+| `out` | `@uchar` | [out] Output buffer для hash digest. Требуется crypto_hash_sha512_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_final ( crypto_hash_sha512_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha512_final`](../crypto.lm2#L5459):**
+**Форма вызова [`crypto_hash_sha512_final`](../crypto.lm2#L3632):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
@@ -8073,15 +8577,17 @@ crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+| `state` | `@crypto_hash_sha512_state` | [out] Объект state, инициализируемый для нового incremental hash calculation. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_init ( crypto_hash_sha512_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha512_init`](../crypto.lm2#L7940):**
+**Форма вызова [`crypto_hash_sha512_init`](../crypto.lm2#L8879):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_init(input_state)
@@ -8099,13 +8605,15 @@ crypto\libsodium\crypto_hash_sha512_init(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_hash_sha512_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_hash_sha512_statebytes`](../crypto.lm2#L6855):**
+**Форма вызова [`crypto_hash_sha512_statebytes`](../crypto.lm2#L7751):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_statebytes()
@@ -8125,17 +8633,19 @@ crypto\libsodium\crypto_hash_sha512_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_hash_sha512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления hash. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_hash_sha512_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления hash. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_hash_sha512_update ( crypto_hash_sha512_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_hash_sha512_update`](../crypto.lm2#L5447):**
+**Форма вызова [`crypto_hash_sha512_update`](../crypto.lm2#L3620):**
 
 ```lm2
 crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
@@ -8153,13 +8663,15 @@ crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_bytes`](../crypto.lm2#L6860):**
+**Форма вызова [`crypto_ipcrypt_bytes`](../crypto.lm2#L7756):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_bytes()
@@ -8179,17 +8691,17 @@ crypto\libsodium\crypto_ipcrypt_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_BYTES_f4744eaeb6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_BYTES_7a443e4076` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_KEYBYTES_138cac12b2` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_decrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_decrypt`](../crypto.lm2#L4750):**
+**Форма вызова [`crypto_ipcrypt_decrypt`](../crypto.lm2#L6578):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
@@ -8209,17 +8721,17 @@ crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_BYTES_f4744eaeb6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_BYTES_7a443e4076` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_KEYBYTES_138cac12b2` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_encrypt ( unsigned char out [ crypto_ipcrypt_BYTES ] , const unsigned char in [ crypto_ipcrypt_BYTES ] , const unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_encrypt`](../crypto.lm2#L4757):**
+**Форма вызова [`crypto_ipcrypt_encrypt`](../crypto.lm2#L6585):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
@@ -8239,13 +8751,15 @@ crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_keybytes`](../crypto.lm2#L6865):**
+**Форма вызова [`crypto_ipcrypt_keybytes`](../crypto.lm2#L7761):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_keybytes()
@@ -8265,15 +8779,15 @@ crypto\libsodium\crypto_ipcrypt_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_KEYBYTES_7e6fd6b2fc` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_keygen ( unsigned char k [ crypto_ipcrypt_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_keygen`](../crypto.lm2#L1992):**
+**Форма вызова [`crypto_ipcrypt_keygen`](../crypto.lm2#L9333):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_keygen(input_k)
@@ -8293,17 +8807,17 @@ crypto\libsodium\crypto_ipcrypt_keygen(input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_INPUTBYTES_b8be8029c9` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_OUTPUTB_d9f0e34038` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_KEYBYTE_748b4f1a23` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_decrypt ( unsigned char out [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_nd_decrypt`](../crypto.lm2#L4798):**
+**Форма вызова [`crypto_ipcrypt_nd_decrypt`](../crypto.lm2#L6626):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
@@ -8323,18 +8837,18 @@ crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_OUTPUTBYTES_ba8493c3f6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_INPUTBY_4b948b6919` | — |
-| `t` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_TWEAKBY_fcbd250834` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_ND_KEYBYTE_748b4f1a23` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_ND_OUTPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_ND_INPUTBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_ND_TWEAKBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_encrypt ( unsigned char out [ crypto_ipcrypt_ND_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_ND_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_ND_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_nd_encrypt`](../crypto.lm2#L4813):**
+**Форма вызова [`crypto_ipcrypt_nd_encrypt`](../crypto.lm2#L6641):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
@@ -8354,13 +8868,15 @@ crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_nd_inputbytes`](../crypto.lm2#L6870):**
+**Форма вызова [`crypto_ipcrypt_nd_inputbytes`](../crypto.lm2#L7766):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
@@ -8380,13 +8896,15 @@ crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_nd_keybytes`](../crypto.lm2#L6875):**
+**Форма вызова [`crypto_ipcrypt_nd_keybytes`](../crypto.lm2#L7771):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_keybytes()
@@ -8406,15 +8924,15 @@ crypto\libsodium\crypto_ipcrypt_nd_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_ND_KEYBYTES_9083a01f7a` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_ND_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_nd_keygen ( unsigned char k [ crypto_ipcrypt_ND_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_nd_keygen`](../crypto.lm2#L2010):**
+**Форма вызова [`crypto_ipcrypt_nd_keygen`](../crypto.lm2#L9401):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
@@ -8434,13 +8952,15 @@ crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_nd_outputbytes`](../crypto.lm2#L6880):**
+**Форма вызова [`crypto_ipcrypt_nd_outputbytes`](../crypto.lm2#L7776):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
@@ -8460,13 +8980,15 @@ crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_nd_tweakbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_nd_tweakbytes`](../crypto.lm2#L6885):**
+**Форма вызова [`crypto_ipcrypt_nd_tweakbytes`](../crypto.lm2#L7781):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
@@ -8486,17 +9008,17 @@ crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_INPUTBYTES_7b23b7893f` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_OUTPUT_9a05793479` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_KEYBYT_4c44aec335` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_decrypt ( unsigned char out [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_decrypt`](../crypto.lm2#L4770):**
+**Форма вызова [`crypto_ipcrypt_ndx_decrypt`](../crypto.lm2#L6598):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
@@ -8516,18 +9038,18 @@ crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_OUTPUTBYTES_1dcdeff4f6` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_INPUTB_3786ed52bb` | — |
-| `t` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_TWEAKB_1ad0b0302f` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_NDX_KEYBYT_4c44aec335` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_NDX_OUTPUTBYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_NDX_INPUTBYTES` | — |
+| `t` | `const_unsigned_char_array_crypto_ipcrypt_NDX_TWEAKBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_encrypt ( unsigned char out [ crypto_ipcrypt_NDX_OUTPUTBYTES ] , const unsigned char in [ crypto_ipcrypt_NDX_INPUTBYTES ] , const unsigned char t [ crypto_ipcrypt_NDX_TWEAKBYTES ] , const unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_encrypt`](../crypto.lm2#L4785):**
+**Форма вызова [`crypto_ipcrypt_ndx_encrypt`](../crypto.lm2#L6613):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
@@ -8547,13 +9069,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_inputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_inputbytes`](../crypto.lm2#L6890):**
+**Форма вызова [`crypto_ipcrypt_ndx_inputbytes`](../crypto.lm2#L7786):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
@@ -8573,13 +9097,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_keybytes`](../crypto.lm2#L6895):**
+**Форма вызова [`crypto_ipcrypt_ndx_keybytes`](../crypto.lm2#L7791):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
@@ -8599,15 +9125,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_NDX_KEYBYTES_826b93afb8` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_NDX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_ndx_keygen ( unsigned char k [ crypto_ipcrypt_NDX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_keygen`](../crypto.lm2#L2001):**
+**Форма вызова [`crypto_ipcrypt_ndx_keygen`](../crypto.lm2#L9362):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
@@ -8627,13 +9153,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_outputbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_outputbytes`](../crypto.lm2#L6900):**
+**Форма вызова [`crypto_ipcrypt_ndx_outputbytes`](../crypto.lm2#L7796):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
@@ -8653,13 +9181,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_ndx_tweakbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_ndx_tweakbytes`](../crypto.lm2#L6905):**
+**Форма вызова [`crypto_ipcrypt_ndx_tweakbytes`](../crypto.lm2#L7801):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
@@ -8679,13 +9209,15 @@ crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_pfx_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_pfx_bytes`](../crypto.lm2#L6910):**
+**Форма вызова [`crypto_ipcrypt_pfx_bytes`](../crypto.lm2#L7806):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_bytes()
@@ -8705,17 +9237,17 @@ crypto\libsodium\crypto_ipcrypt_pfx_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_BYTES_d7e5fc1267` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_BYTES_94880b9823` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_KEYBYT_7dfa76a412` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_decrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_pfx_decrypt`](../crypto.lm2#L4826):**
+**Форма вызова [`crypto_ipcrypt_pfx_decrypt`](../crypto.lm2#L6654):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
@@ -8735,17 +9267,17 @@ crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_BYTES_d7e5fc1267` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_BYTES_94880b9823` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_ipcrypt_PFX_KEYBYT_7dfa76a412` | — |
+| `out` | `unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `in` | `const_unsigned_char_array_crypto_ipcrypt_PFX_BYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_encrypt ( unsigned char out [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char in [ crypto_ipcrypt_PFX_BYTES ] , const unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_pfx_encrypt`](../crypto.lm2#L4833):**
+**Форма вызова [`crypto_ipcrypt_pfx_encrypt`](../crypto.lm2#L6661):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
@@ -8765,13 +9297,15 @@ crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_ipcrypt_pfx_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_ipcrypt_pfx_keybytes`](../crypto.lm2#L6915):**
+**Форма вызова [`crypto_ipcrypt_pfx_keybytes`](../crypto.lm2#L7811):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
@@ -8791,15 +9325,15 @@ crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_ipcrypt_PFX_KEYBYTES_26d3773baa` | — |
+| `k` | `unsigned_char_array_crypto_ipcrypt_PFX_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_ipcrypt_pfx_keygen ( unsigned char k [ crypto_ipcrypt_PFX_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_ipcrypt_pfx_keygen`](../crypto.lm2#L2019):**
+**Форма вызова [`crypto_ipcrypt_pfx_keygen`](../crypto.lm2#L9440):**
 
 ```lm2
 crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
@@ -8819,13 +9353,15 @@ crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_blake2b_bytes_max`](../crypto.lm2#L6920):**
+**Форма вызова [`crypto_kdf_blake2b_bytes_max`](../crypto.lm2#L7816):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_bytes_max()
@@ -8845,13 +9381,15 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_blake2b_bytes_min`](../crypto.lm2#L6925):**
+**Форма вызова [`crypto_kdf_blake2b_bytes_min`](../crypto.lm2#L7821):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_bytes_min()
@@ -8871,13 +9409,15 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_contextbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_blake2b_contextbytes`](../crypto.lm2#L6930):**
+**Форма вызова [`crypto_kdf_blake2b_contextbytes`](../crypto.lm2#L7826):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_contextbytes()
@@ -8897,19 +9437,21 @@ crypto\libsodium\crypto_kdf_blake2b_contextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subkey` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `subkey` | `@uchar` | — |
 | `subkey_len` | `size_t` | — |
-| `subkey_id` | `c.uint64_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_crypto_kdf_blake2b_CONTEXTBYTES_ae5e4202ac` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_blake2b_KEYBYT_773ad53a65` | — |
+| `subkey_id` | `uint64_t` | — |
+| `ctx` | `const_char_array_crypto_kdf_blake2b_CONTEXTBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_blake2b_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_blake2b_derive_from_key ( unsigned char * subkey , size_t subkey_len , uint64_t subkey_id , const char ctx [ crypto_kdf_blake2b_CONTEXTBYTES ] , const unsigned char key [ crypto_kdf_blake2b_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../crypto.lm2#L4619):**
+**Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../crypto.lm2#L6344):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -8929,13 +9471,15 @@ crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_le
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_blake2b_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_blake2b_keybytes`](../crypto.lm2#L6935):**
+**Форма вызова [`crypto_kdf_blake2b_keybytes`](../crypto.lm2#L7831):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_blake2b_keybytes()
@@ -8955,13 +9499,15 @@ crypto\libsodium\crypto_kdf_blake2b_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_bytes_max`](../crypto.lm2#L6940):**
+**Форма вызова [`crypto_kdf_bytes_max`](../crypto.lm2#L7836):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_bytes_max()
@@ -8981,13 +9527,15 @@ crypto\libsodium\crypto_kdf_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_bytes_min`](../crypto.lm2#L6945):**
+**Форма вызова [`crypto_kdf_bytes_min`](../crypto.lm2#L7841):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_bytes_min()
@@ -9007,13 +9555,15 @@ crypto\libsodium\crypto_kdf_bytes_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_contextbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_contextbytes`](../crypto.lm2#L6950):**
+**Форма вызова [`crypto_kdf_contextbytes`](../crypto.lm2#L7846):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_contextbytes()
@@ -9033,19 +9583,21 @@ crypto\libsodium\crypto_kdf_contextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `subkey` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `subkey` | `@uchar` | — |
 | `subkey_len` | `size_t` | — |
-| `subkey_id` | `c.uint64_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_crypto_kdf_CONTEXTBYTES_f150befbc9` | — |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_KEYBYTES_f65864e8d4` | — |
+| `subkey_id` | `uint64_t` | — |
+| `ctx` | `const_char_array_crypto_kdf_CONTEXTBYTES` | — |
+| `key` | `const_unsigned_char_array_crypto_kdf_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_derive_from_key ( unsigned char * subkey , size_t subkey_len , uint64_t subkey_id , const char ctx [ crypto_kdf_CONTEXTBYTES ] , const unsigned char key [ crypto_kdf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_derive_from_key`](../crypto.lm2#L4601):**
+**Форма вызова [`crypto_kdf_derive_from_key`](../crypto.lm2#L6326):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
@@ -9065,13 +9617,15 @@ crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../crypto.lm2#L6955):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../crypto.lm2#L7851):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
@@ -9091,13 +9645,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../crypto.lm2#L6960):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../crypto.lm2#L7856):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
@@ -9117,19 +9673,21 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `out_len` | `size_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `ctx` | `const_char_ptr` | — |
 | `ctx_len` | `size_t` | — |
-| `prk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_hkdf_sha256_KE_19f829c176` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_expand ( unsigned char * out , size_t out_len , const char * ctx , size_t ctx_len , const unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../crypto.lm2#L4522):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../crypto.lm2#L6193):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -9149,19 +9707,21 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] , const unsigned char * salt , size_t salt_len , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ( 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../crypto.lm2#L4851):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../crypto.lm2#L6679):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -9181,16 +9741,18 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_final ( crypto_kdf_hkdf_sha256_state * state , unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../crypto.lm2#L5498):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../crypto.lm2#L3671):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
@@ -9210,17 +9772,19 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_init ( crypto_kdf_hkdf_sha256_state * state , const unsigned char * salt , size_t salt_len ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../crypto.lm2#L5486):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../crypto.lm2#L3659):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
@@ -9240,17 +9804,19 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha256_state` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha256_state` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha256_extract_update ( crypto_kdf_hkdf_sha256_state * state , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../crypto.lm2#L5473):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../crypto.lm2#L3646):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
@@ -9270,13 +9836,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm inp
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../crypto.lm2#L6965):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../crypto.lm2#L7861):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
@@ -9296,15 +9864,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha256_KEYBYTES_dfa8ce26d4` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha256_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha256_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha256_KEYBYTES ] )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../crypto.lm2#L2037):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../crypto.lm2#L9478):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
@@ -9324,13 +9892,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../crypto.lm2#L6970):**
+**Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../crypto.lm2#L7866):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
@@ -9350,13 +9920,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../crypto.lm2#L6975):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../crypto.lm2#L7871):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
@@ -9376,13 +9948,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../crypto.lm2#L6980):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../crypto.lm2#L7876):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
@@ -9402,19 +9976,21 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `out_len` | `size_t` | — |
-| `ctx` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `ctx` | `const_char_ptr` | — |
 | `ctx_len` | `size_t` | — |
-| `prk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kdf_hkdf_sha512_KE_34c7be442e` | — |
+| `prk` | `const_unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_expand ( unsigned char * out , size_t out_len , const char * ctx , size_t ctx_len , const unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../crypto.lm2#L4583):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../crypto.lm2#L6211):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
@@ -9434,19 +10010,21 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] , const unsigned char * salt , size_t salt_len , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../crypto.lm2#L4869):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../crypto.lm2#L6697):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
@@ -9466,16 +10044,18 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_final ( crypto_kdf_hkdf_sha512_state * state , unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../crypto.lm2#L5537):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../crypto.lm2#L3710):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
@@ -9495,17 +10075,19 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `salt` | `const_uchar_ptr` | — |
 | `salt_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_init ( crypto_kdf_hkdf_sha512_state * state , const unsigned char * salt , size_t salt_len ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../crypto.lm2#L5525):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../crypto.lm2#L3698):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
@@ -9525,17 +10107,19 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_kdf_hkdf_sha512_state` | — |
-| `ikm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_kdf_hkdf_sha512_state` | — |
+| `ikm` | `const_uchar_ptr` | — |
 | `ikm_len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kdf_hkdf_sha512_extract_update ( crypto_kdf_hkdf_sha512_state * state , const unsigned char * ikm , size_t ikm_len ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../crypto.lm2#L5512):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../crypto.lm2#L3685):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
@@ -9555,13 +10139,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm inp
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../crypto.lm2#L6985):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../crypto.lm2#L7881):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
@@ -9581,15 +10167,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prk` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_hkdf_sha512_KEYBYTES_2d3e5a84af` | — |
+| `prk` | `unsigned_char_array_crypto_kdf_hkdf_sha512_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_hkdf_sha512_keygen ( unsigned char prk [ crypto_kdf_hkdf_sha512_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../crypto.lm2#L2046):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../crypto.lm2#L9497):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
@@ -9609,13 +10195,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_hkdf_sha512_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../crypto.lm2#L6990):**
+**Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../crypto.lm2#L7886):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
@@ -9635,13 +10223,15 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kdf_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kdf_keybytes`](../crypto.lm2#L6995):**
+**Форма вызова [`crypto_kdf_keybytes`](../crypto.lm2#L7891):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_keybytes()
@@ -9661,15 +10251,15 @@ crypto\libsodium\crypto_kdf_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_kdf_KEYBYTES_b401ba71c3` | — |
+| `k` | `unsigned_char_array_crypto_kdf_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_kdf_keygen ( unsigned char k [ crypto_kdf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_kdf_keygen`](../crypto.lm2#L2028):**
+**Форма вызова [`crypto_kdf_keygen`](../crypto.lm2#L9459):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_keygen(input_k)
@@ -9689,13 +10279,15 @@ crypto\libsodium\crypto_kdf_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kdf_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_kdf_primitive`](../crypto.lm2#L6080):**
+**Форма вызова [`crypto_kdf_primitive`](../crypto.lm2#L7019):**
 
 ```lm2
 crypto\libsodium\crypto_kdf_primitive()
@@ -9715,13 +10307,15 @@ crypto\libsodium\crypto_kdf_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_ciphertextbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_ciphertextbytes`](../crypto.lm2#L7000):**
+**Форма вызова [`crypto_kem_ciphertextbytes`](../crypto.lm2#L7896):**
 
 ```lm2
 crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -9741,17 +10335,19 @@ crypto\libsodium\crypto_kem_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ss` | `@uchar` | — |
+| `ct` | `const_uchar_ptr` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_dec ( unsigned char * ss , const unsigned char * ct , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_dec`](../crypto.lm2#L3295):**
+**Форма вызова [`crypto_kem_dec`](../crypto.lm2#L4494):**
 
 ```lm2
 crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -9771,17 +10367,19 @@ crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `ct` | `@uchar` | — |
+| `ss` | `@uchar` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_enc ( unsigned char * ct , unsigned char * ss , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_enc`](../crypto.lm2#L4402):**
+**Форма вызова [`crypto_kem_enc`](../crypto.lm2#L5367):**
 
 ```lm2
 crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -9801,16 +10399,18 @@ crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_keypair`](../crypto.lm2#L1843):**
+**Форма вызова [`crypto_kem_keypair`](../crypto.lm2#L9001):**
 
 ```lm2
 crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -9830,13 +10430,15 @@ crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_ciphertextbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../crypto.lm2#L7005):**
+**Форма вызова [`crypto_kem_mlkem768_ciphertextbytes`](../crypto.lm2#L7901):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -9856,17 +10458,19 @@ crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_CIPHE_365f4df9ad` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_SECRE_35fec78acd` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `ct` | `const_unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_dec ( unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , const unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_mlkem768_dec`](../crypto.lm2#L4939):**
+**Форма вызова [`crypto_kem_mlkem768_dec`](../crypto.lm2#L6767):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -9886,17 +10490,19 @@ crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_CIPHERTEXTBYTE_4977e391bc` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_PUBLI_865f815fff` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_enc ( unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_mlkem768_enc`](../crypto.lm2#L4899):**
+**Форма вызова [`crypto_kem_mlkem768_enc`](../crypto.lm2#L6711):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -9916,18 +10522,20 @@ crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_CIPHERTEXTBYTE_4977e391bc` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SHAREDSECRETBY_9b1a6a88d4` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_PUBLI_865f815fff` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_32_cf5a6358db` | — |
+| `ct` | `unsigned_char_array_crypto_kem_mlkem768_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_mlkem768_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `seed` | `const_uchar_array_32_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_enc_deterministic ( unsigned char ct [ crypto_kem_mlkem768_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_mlkem768_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , const unsigned char seed [ 32 ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../crypto.lm2#L4885):**
+**Форма вызова [`crypto_kem_mlkem768_enc_deterministic`](../crypto.lm2#L6727):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -9947,16 +10555,18 @@ crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_PUBLICKEYBYTES_5d16663138` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SECRETKEYBYTES_aa91c9eabd` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_keypair ( unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_mlkem768_keypair`](../crypto.lm2#L4925):**
+**Форма вызова [`crypto_kem_mlkem768_keypair`](../crypto.lm2#L6753):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -9976,13 +10586,15 @@ crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../crypto.lm2#L7010):**
+**Форма вызова [`crypto_kem_mlkem768_publickeybytes`](../crypto.lm2#L7906):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -10002,13 +10614,15 @@ crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../crypto.lm2#L7015):**
+**Форма вызова [`crypto_kem_mlkem768_secretkeybytes`](../crypto.lm2#L7911):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -10028,17 +10642,19 @@ crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_PUBLICKEYBYTES_5d16663138` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_mlkem768_SECRETKEYBYTES_aa91c9eabd` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_mlkem768_SEEDB_861c79fbac` | — |
+| `pk` | `unsigned_char_array_crypto_kem_mlkem768_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_mlkem768_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kem_mlkem768_SEEDBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_mlkem768_seed_keypair ( unsigned char pk [ crypto_kem_mlkem768_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_mlkem768_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kem_mlkem768_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../crypto.lm2#L4913):**
+**Форма вызова [`crypto_kem_mlkem768_seed_keypair`](../crypto.lm2#L6741):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -10058,13 +10674,15 @@ crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_mlkem768_seedbytes`](../crypto.lm2#L7020):**
+**Форма вызова [`crypto_kem_mlkem768_seedbytes`](../crypto.lm2#L7916):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -10084,13 +10702,15 @@ crypto\libsodium\crypto_kem_mlkem768_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_mlkem768_sharedsecretbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../crypto.lm2#L7025):**
+**Форма вызова [`crypto_kem_mlkem768_sharedsecretbytes`](../crypto.lm2#L7921):**
 
 ```lm2
 crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -10110,13 +10730,15 @@ crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kem_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_kem_primitive`](../crypto.lm2#L6085):**
+**Форма вызова [`crypto_kem_primitive`](../crypto.lm2#L7024):**
 
 ```lm2
 crypto\libsodium\crypto_kem_primitive()
@@ -10136,13 +10758,15 @@ crypto\libsodium\crypto_kem_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_publickeybytes`](../crypto.lm2#L7030):**
+**Форма вызова [`crypto_kem_publickeybytes`](../crypto.lm2#L7926):**
 
 ```lm2
 crypto\libsodium\crypto_kem_publickeybytes()
@@ -10162,13 +10786,15 @@ crypto\libsodium\crypto_kem_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_secretkeybytes`](../crypto.lm2#L7035):**
+**Форма вызова [`crypto_kem_secretkeybytes`](../crypto.lm2#L7931):**
 
 ```lm2
 crypto\libsodium\crypto_kem_secretkeybytes()
@@ -10188,17 +10814,19 @@ crypto\libsodium\crypto_kem_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_seed_keypair`](../crypto.lm2#L4436):**
+**Форма вызова [`crypto_kem_seed_keypair`](../crypto.lm2#L5410):**
 
 ```lm2
 crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -10218,13 +10846,15 @@ crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_seedbytes`](../crypto.lm2#L7040):**
+**Форма вызова [`crypto_kem_seedbytes`](../crypto.lm2#L7936):**
 
 ```lm2
 crypto\libsodium\crypto_kem_seedbytes()
@@ -10244,13 +10874,15 @@ crypto\libsodium\crypto_kem_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_sharedsecretbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_sharedsecretbytes`](../crypto.lm2#L7045):**
+**Форма вызова [`crypto_kem_sharedsecretbytes`](../crypto.lm2#L7941):**
 
 ```lm2
 crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -10270,13 +10902,15 @@ crypto\libsodium\crypto_kem_sharedsecretbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_ciphertextbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../crypto.lm2#L7050):**
+**Форма вызова [`crypto_kem_xwing_ciphertextbytes`](../crypto.lm2#L7946):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -10296,17 +10930,19 @@ crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `ct` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_CIPHERTE_a7533dd9dd` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_SECRETKE_572aeaca35` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `ct` | `const_unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `sk` | `const_unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_dec ( unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , const unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_xwing_dec`](../crypto.lm2#L5009):**
+**Форма вызова [`crypto_kem_xwing_dec`](../crypto.lm2#L6837):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -10326,17 +10962,19 @@ crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_CIPHERTEXTBYTES_d300b323b0` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_PUBLICKE_571be8776e` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_enc ( unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_xwing_enc`](../crypto.lm2#L4969):**
+**Форма вызова [`crypto_kem_xwing_enc`](../crypto.lm2#L6781):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -10356,18 +10994,20 @@ crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ct` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_CIPHERTEXTBYTES_d300b323b0` | — |
-| `ss` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SHAREDSECRETBYTES_f283ff55c6` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_PUBLICKE_571be8776e` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_64_737f5f0609` | — |
+| `ct` | `unsigned_char_array_crypto_kem_xwing_CIPHERTEXTBYTES` | — |
+| `ss` | `unsigned_char_array_crypto_kem_xwing_SHAREDSECRETBYTES` | — |
+| `pk` | `const_unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `seed` | `const_uchar_array_64_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_enc_deterministic ( unsigned char ct [ crypto_kem_xwing_CIPHERTEXTBYTES ] , unsigned char ss [ crypto_kem_xwing_SHAREDSECRETBYTES ] , const unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , const unsigned char seed [ 64 ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_xwing_enc_deterministic`](../crypto.lm2#L4955):**
+**Форма вызова [`crypto_kem_xwing_enc_deterministic`](../crypto.lm2#L6797):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -10387,16 +11027,18 @@ crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_PUBLICKEYBYTES_ced2b8ae03` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SECRETKEYBYTES_0595f1d800` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_keypair ( unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_xwing_keypair`](../crypto.lm2#L4995):**
+**Форма вызова [`crypto_kem_xwing_keypair`](../crypto.lm2#L6823):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -10416,13 +11058,15 @@ crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_xwing_publickeybytes`](../crypto.lm2#L7055):**
+**Форма вызова [`crypto_kem_xwing_publickeybytes`](../crypto.lm2#L7951):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -10442,13 +11086,15 @@ crypto\libsodium\crypto_kem_xwing_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_xwing_secretkeybytes`](../crypto.lm2#L7060):**
+**Форма вызова [`crypto_kem_xwing_secretkeybytes`](../crypto.lm2#L7956):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -10468,17 +11114,19 @@ crypto\libsodium\crypto_kem_xwing_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_PUBLICKEYBYTES_ced2b8ae03` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kem_xwing_SECRETKEYBYTES_0595f1d800` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kem_xwing_SEEDBYTE_f988ef1bae` | — |
+| `pk` | `unsigned_char_array_crypto_kem_xwing_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kem_xwing_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kem_xwing_SEEDBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kem_xwing_seed_keypair ( unsigned char pk [ crypto_kem_xwing_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kem_xwing_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kem_xwing_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kem_xwing_seed_keypair`](../crypto.lm2#L4983):**
+**Форма вызова [`crypto_kem_xwing_seed_keypair`](../crypto.lm2#L6811):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -10498,13 +11146,15 @@ crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_xwing_seedbytes`](../crypto.lm2#L7065):**
+**Форма вызова [`crypto_kem_xwing_seedbytes`](../crypto.lm2#L7961):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -10524,13 +11174,15 @@ crypto\libsodium\crypto_kem_xwing_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kem_xwing_sharedsecretbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../crypto.lm2#L7070):**
+**Форма вызова [`crypto_kem_xwing_sharedsecretbytes`](../crypto.lm2#L7966):**
 
 ```lm2
 crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -10550,19 +11202,21 @@ crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `tx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `client_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
-| `client_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SECRETKEYBYTES_fe22834086` | — |
-| `server_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `client_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_client_session_keys ( unsigned char rx [ crypto_kx_SESSIONKEYBYTES ] , unsigned char tx [ crypto_kx_SESSIONKEYBYTES ] , const unsigned char client_pk [ crypto_kx_PUBLICKEYBYTES ] , const unsigned char client_sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char server_pk [ crypto_kx_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kx_client_session_keys`](../crypto.lm2#L5053):**
+**Форма вызова [`crypto_kx_client_session_keys`](../crypto.lm2#L6881):**
 
 ```lm2
 crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk input_client_sk input_server_pk)
@@ -10582,16 +11236,18 @@ crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_PUBLICKEYBYTES_b0e4b9b75e` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SECRETKEYBYTES_622ba00228` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kx_SECRETKEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kx_keypair`](../crypto.lm2#L5021):**
+**Форма вызова [`crypto_kx_keypair`](../crypto.lm2#L6849):**
 
 ```lm2
 crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
@@ -10611,13 +11267,15 @@ crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_kx_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_kx_primitive`](../crypto.lm2#L6090):**
+**Форма вызова [`crypto_kx_primitive`](../crypto.lm2#L7029):**
 
 ```lm2
 crypto\libsodium\crypto_kx_primitive()
@@ -10637,13 +11295,15 @@ crypto\libsodium\crypto_kx_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kx_publickeybytes`](../crypto.lm2#L7075):**
+**Форма вызова [`crypto_kx_publickeybytes`](../crypto.lm2#L7971):**
 
 ```lm2
 crypto\libsodium\crypto_kx_publickeybytes()
@@ -10663,13 +11323,15 @@ crypto\libsodium\crypto_kx_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kx_secretkeybytes`](../crypto.lm2#L7080):**
+**Форма вызова [`crypto_kx_secretkeybytes`](../crypto.lm2#L7976):**
 
 ```lm2
 crypto\libsodium\crypto_kx_secretkeybytes()
@@ -10689,17 +11351,19 @@ crypto\libsodium\crypto_kx_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_PUBLICKEYBYTES_b0e4b9b75e` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SECRETKEYBYTES_622ba00228` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SEEDBYTES_40a37144e9` | — |
+| `pk` | `unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `sk` | `unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `seed` | `const_unsigned_char_array_crypto_kx_SEEDBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_seed_keypair ( unsigned char pk [ crypto_kx_PUBLICKEYBYTES ] , unsigned char sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char seed [ crypto_kx_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kx_seed_keypair`](../crypto.lm2#L5035):**
+**Форма вызова [`crypto_kx_seed_keypair`](../crypto.lm2#L6863):**
 
 ```lm2
 crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
@@ -10719,13 +11383,15 @@ crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kx_seedbytes`](../crypto.lm2#L7085):**
+**Форма вызова [`crypto_kx_seedbytes`](../crypto.lm2#L7981):**
 
 ```lm2
 crypto\libsodium\crypto_kx_seedbytes()
@@ -10745,19 +11411,21 @@ crypto\libsodium\crypto_kx_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `tx` | `c.lmx_base_libsodium_unsigned_char_crypto_kx_SESSIONKEYBYTES_bb1fd281a1` | — |
-| `server_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
-| `server_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_SECRETKEYBYTES_fe22834086` | — |
-| `client_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_kx_PUBLICKEYBYTES_f56971af43` | — |
+| `rx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `tx` | `unsigned_char_array_crypto_kx_SESSIONKEYBYTES` | — |
+| `server_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+| `server_sk` | `const_unsigned_char_array_crypto_kx_SECRETKEYBYTES` | — |
+| `client_pk` | `const_unsigned_char_array_crypto_kx_PUBLICKEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_kx_server_session_keys ( unsigned char rx [ crypto_kx_SESSIONKEYBYTES ] , unsigned char tx [ crypto_kx_SESSIONKEYBYTES ] , const unsigned char server_pk [ crypto_kx_PUBLICKEYBYTES ] , const unsigned char server_sk [ crypto_kx_SECRETKEYBYTES ] , const unsigned char client_pk [ crypto_kx_PUBLICKEYBYTES ] ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_kx_server_session_keys`](../crypto.lm2#L5070):**
+**Форма вызова [`crypto_kx_server_session_keys`](../crypto.lm2#L6898):**
 
 ```lm2
 crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk input_server_sk input_client_pk)
@@ -10777,13 +11445,15 @@ crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_kx_sessionkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_kx_sessionkeybytes`](../crypto.lm2#L7090):**
+**Форма вызова [`crypto_kx_sessionkeybytes`](../crypto.lm2#L7986):**
 
 ```lm2
 crypto\libsodium\crypto_kx_sessionkeybytes()
@@ -10803,18 +11473,20 @@ crypto\libsodium\crypto_kx_sessionkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth`](../crypto.lm2#L3698):**
+**Форма вызова [`crypto_onetimeauth`](../crypto.lm2#L4809):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
@@ -10832,13 +11504,15 @@ crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_bytes`](../crypto.lm2#L7095):**
+**Форма вызова [`crypto_onetimeauth_bytes`](../crypto.lm2#L7991):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_bytes()
@@ -10858,16 +11532,18 @@ crypto\libsodium\crypto_onetimeauth_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_BYTES bytes. |
+| `state` | `@crypto_onetimeauth_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_final ( crypto_onetimeauth_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_final`](../crypto.lm2#L5613):**
+**Форма вызова [`crypto_onetimeauth_final`](../crypto.lm2#L3794):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
@@ -10885,16 +11561,18 @@ crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time authentication key для инициализации state. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+| `state` | `@crypto_onetimeauth_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] One-time authentication key для инициализации state. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_init ( crypto_onetimeauth_state * state , const unsigned char * key ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_init`](../crypto.lm2#L5587):**
+**Форма вызова [`crypto_onetimeauth_init`](../crypto.lm2#L3767):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
@@ -10912,13 +11590,15 @@ crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_keybytes`](../crypto.lm2#L7100):**
+**Форма вызова [`crypto_onetimeauth_keybytes`](../crypto.lm2#L7996):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_keybytes()
@@ -10938,15 +11618,15 @@ crypto\libsodium\crypto_onetimeauth_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_onetimeauth_KEYBYTES_60342ad9bc` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_onetimeauth_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_onetimeauth_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_onetimeauth_keygen ( unsigned char k [ crypto_onetimeauth_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_onetimeauth_keygen`](../crypto.lm2#L2055):**
+**Форма вызова [`crypto_onetimeauth_keygen`](../crypto.lm2#L9627):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_keygen(input_k)
@@ -10964,18 +11644,20 @@ crypto\libsodium\crypto_onetimeauth_keygen(input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305`](../crypto.lm2#L3706):**
+**Форма вызова [`crypto_onetimeauth_poly1305`](../crypto.lm2#L4819):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
@@ -10993,13 +11675,15 @@ crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../crypto.lm2#L7105):**
+**Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../crypto.lm2#L8001):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
@@ -11019,16 +11703,18 @@ crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [inout] State incremental authentication calculation, завершаемого для получения tag. |
+| `out` | `@uchar` | [out] Output buffer для authentication tag. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_final ( crypto_onetimeauth_poly1305_state * state , unsigned char * out ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_final`](../crypto.lm2#L5575):**
+**Форма вызова [`crypto_onetimeauth_poly1305_final`](../crypto.lm2#L3753):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
@@ -11046,16 +11732,18 @@ crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
-| `key` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] One-time authentication key для инициализации state. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [out] Объект state, инициализируемый для нового incremental authentication calculation. |
+| `key` | `const_uchar_ptr` | [in] One-time authentication key для инициализации state. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_init ( crypto_onetimeauth_poly1305_state * state , const unsigned char * key ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_init`](../crypto.lm2#L5549):**
+**Форма вызова [`crypto_onetimeauth_poly1305_init`](../crypto.lm2#L3724):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
@@ -11073,13 +11761,15 @@ crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../crypto.lm2#L7110):**
+**Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../crypto.lm2#L8006):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
@@ -11099,15 +11789,15 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_onetimeauth_poly1305_KEYBYT_2ccc81dae7` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_onetimeauth_poly1305_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_onetimeauth_poly1305_keygen ( unsigned char k [ crypto_onetimeauth_poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../crypto.lm2#L2064):**
+**Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../crypto.lm2#L9647):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
@@ -11125,13 +11815,15 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_poly1305_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../crypto.lm2#L7115):**
+**Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../crypto.lm2#L8011):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
@@ -11151,17 +11843,19 @@ crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_poly1305_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_onetimeauth_poly1305_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_update ( crypto_onetimeauth_poly1305_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_update`](../crypto.lm2#L5563):**
+**Форма вызова [`crypto_onetimeauth_poly1305_update`](../crypto.lm2#L3739):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
@@ -11179,18 +11873,20 @@ crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_onetimeauth_poly1305_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_poly1305_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_poly1305_verify`](../crypto.lm2#L2483):**
+**Форма вызова [`crypto_onetimeauth_poly1305_verify`](../crypto.lm2#L3156):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
@@ -11208,13 +11904,15 @@ crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_onetimeauth_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_onetimeauth_primitive`](../crypto.lm2#L6095):**
+**Форма вызова [`crypto_onetimeauth_primitive`](../crypto.lm2#L7034):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_primitive()
@@ -11234,13 +11932,15 @@ crypto\libsodium\crypto_onetimeauth_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_onetimeauth_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_onetimeauth_statebytes`](../crypto.lm2#L7120):**
+**Форма вызова [`crypto_onetimeauth_statebytes`](../crypto.lm2#L8016):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_statebytes()
@@ -11260,17 +11960,19 @@ crypto\libsodium\crypto_onetimeauth_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_onetimeauth_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
+| `state` | `@crypto_onetimeauth_state` | [inout] State incremental calculation, обновляемый очередными bytes сообщения. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_update ( crypto_onetimeauth_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_update`](../crypto.lm2#L5601):**
+**Форма вызова [`crypto_onetimeauth_update`](../crypto.lm2#L3781):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
@@ -11288,18 +11990,20 @@ crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `h` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_onetimeauth_BYTES bytes. |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes сообщения для вычисления authentication tag. |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes для чтения из in. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+| `h` | `const_uchar_ptr` | [in] Ожидаемый authentication tag для сравнения с tag, вычисленным для сообщения. Требуется crypto_onetimeauth_BYTES bytes. |
+| `in` | `const_uchar_ptr` | [in] Входные bytes сообщения для вычисления authentication tag. |
+| `inlen` | `ulonglong` | [in] Число bytes для чтения из in. |
+| `k` | `const_uchar_ptr` | [in] Одноразовый secret key для authentication этого сообщения. Требуется crypto_onetimeauth_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_onetimeauth_verify ( const unsigned char * h , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_onetimeauth_verify`](../crypto.lm2#L2491):**
+**Форма вызова [`crypto_onetimeauth_verify`](../crypto.lm2#L3166):**
 
 ```lm2
 crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
@@ -11317,14 +12021,16 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -11332,9 +12038,9 @@ SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long
 
 С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash`](../crypto.lm2#L4667):**
+**Форма вызова [`crypto_pwhash`](../crypto.lm2#L6541):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -11352,13 +12058,15 @@ crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdl
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_argon2i13 ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_alg_argon2i13`](../crypto.lm2#L6201):**
+**Форма вызова [`crypto_pwhash_alg_argon2i13`](../crypto.lm2#L7097):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_argon2i13()
@@ -11378,13 +12086,15 @@ crypto\libsodium\crypto_pwhash_alg_argon2i13()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_argon2id13 ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_alg_argon2id13`](../crypto.lm2#L6206):**
+**Форма вызова [`crypto_pwhash_alg_argon2id13`](../crypto.lm2#L7102):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_argon2id13()
@@ -11404,13 +12114,15 @@ crypto\libsodium\crypto_pwhash_alg_argon2id13()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_alg_default ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_alg_default`](../crypto.lm2#L6211):**
+**Форма вызова [`crypto_pwhash_alg_default`](../crypto.lm2#L7107):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_alg_default()
@@ -11430,22 +12142,24 @@ crypto\libsodium\crypto_pwhash_alg_default()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2i`](../crypto.lm2#L4679):**
+**Форма вызова [`crypto_pwhash_argon2i`](../crypto.lm2#L6553):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -11465,13 +12179,15 @@ crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_alg_argon2i13 ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../crypto.lm2#L6216):**
+**Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../crypto.lm2#L7112):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
@@ -11491,13 +12207,15 @@ crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../crypto.lm2#L7125):**
+**Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../crypto.lm2#L8021):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
@@ -11517,13 +12235,15 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../crypto.lm2#L7130):**
+**Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../crypto.lm2#L8026):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
@@ -11543,13 +12263,15 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../crypto.lm2#L7135):**
+**Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../crypto.lm2#L8031):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
@@ -11569,13 +12291,15 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../crypto.lm2#L7140):**
+**Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../crypto.lm2#L8036):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
@@ -11595,13 +12319,15 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../crypto.lm2#L7145):**
+**Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../crypto.lm2#L8041):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
@@ -11621,13 +12347,15 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../crypto.lm2#L7150):**
+**Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../crypto.lm2#L8046):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
@@ -11647,13 +12375,15 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_memlimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../crypto.lm2#L7155):**
+**Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../crypto.lm2#L8051):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
@@ -11673,13 +12403,15 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../crypto.lm2#L7160):**
+**Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../crypto.lm2#L8056):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
@@ -11699,13 +12431,15 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../crypto.lm2#L7165):**
+**Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../crypto.lm2#L8061):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
@@ -11725,13 +12459,15 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../crypto.lm2#L7170):**
+**Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../crypto.lm2#L8066):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
@@ -11751,13 +12487,15 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../crypto.lm2#L7175):**
+**Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../crypto.lm2#L8071):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
@@ -11777,13 +12515,15 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_opslimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../crypto.lm2#L7180):**
+**Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../crypto.lm2#L8076):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
@@ -11803,13 +12543,15 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../crypto.lm2#L7185):**
+**Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../crypto.lm2#L8081):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
@@ -11829,13 +12571,15 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_passwd_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../crypto.lm2#L7190):**
+**Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../crypto.lm2#L8086):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
@@ -11855,13 +12599,15 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_saltbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../crypto.lm2#L7195):**
+**Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../crypto.lm2#L8091):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
@@ -11881,19 +12627,21 @@ crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_argon2i_STRBYTES_aa7b808e89` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_argon2i_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str ( char out [ crypto_pwhash_argon2i_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2i_str`](../crypto.lm2#L2276):**
+**Форма вызова [`crypto_pwhash_argon2i_str`](../crypto.lm2#L2917):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -11913,17 +12661,19 @@ crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../crypto.lm2#L2326):**
+**Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../crypto.lm2#L3037):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -11943,17 +12693,19 @@ crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2i_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2i_str_verify`](../crypto.lm2#L2361):**
+**Форма вызова [`crypto_pwhash_argon2i_str_verify`](../crypto.lm2#L3002):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
@@ -11973,13 +12725,15 @@ crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_p
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2i_strbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2i_strbytes`](../crypto.lm2#L7200):**
+**Форма вызова [`crypto_pwhash_argon2i_strbytes`](../crypto.lm2#L8096):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_strbytes()
@@ -11999,13 +12753,15 @@ crypto\libsodium\crypto_pwhash_argon2i_strbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_argon2i_strprefix ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_pwhash_argon2i_strprefix`](../crypto.lm2#L6100):**
+**Форма вызова [`crypto_pwhash_argon2i_strprefix`](../crypto.lm2#L7039):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2i_strprefix()
@@ -12025,22 +12781,24 @@ crypto\libsodium\crypto_pwhash_argon2i_strprefix()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2id`](../crypto.lm2#L4691):**
+**Форма вызова [`crypto_pwhash_argon2id`](../crypto.lm2#L6565):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
@@ -12060,13 +12818,15 @@ crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_alg_argon2id13 ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../crypto.lm2#L6221):**
+**Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../crypto.lm2#L7117):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
@@ -12086,13 +12846,15 @@ crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../crypto.lm2#L7205):**
+**Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../crypto.lm2#L8101):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
@@ -12112,13 +12874,15 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../crypto.lm2#L7210):**
+**Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../crypto.lm2#L8106):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
@@ -12138,13 +12902,15 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../crypto.lm2#L7215):**
+**Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../crypto.lm2#L8111):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
@@ -12164,13 +12930,15 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../crypto.lm2#L7220):**
+**Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../crypto.lm2#L8116):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
@@ -12190,13 +12958,15 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../crypto.lm2#L7225):**
+**Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../crypto.lm2#L8121):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
@@ -12216,13 +12986,15 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../crypto.lm2#L7230):**
+**Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../crypto.lm2#L8126):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
@@ -12242,13 +13014,15 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_memlimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../crypto.lm2#L7235):**
+**Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../crypto.lm2#L8131):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
@@ -12268,13 +13042,15 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../crypto.lm2#L7240):**
+**Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../crypto.lm2#L8136):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
@@ -12294,13 +13070,15 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../crypto.lm2#L7245):**
+**Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../crypto.lm2#L8141):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
@@ -12320,13 +13098,15 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../crypto.lm2#L7250):**
+**Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../crypto.lm2#L8146):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
@@ -12346,13 +13126,15 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../crypto.lm2#L7255):**
+**Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../crypto.lm2#L8151):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
@@ -12372,13 +13154,15 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_opslimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../crypto.lm2#L7260):**
+**Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../crypto.lm2#L8156):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
@@ -12398,13 +13182,15 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../crypto.lm2#L7265):**
+**Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../crypto.lm2#L8161):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
@@ -12424,13 +13210,15 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_passwd_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../crypto.lm2#L7270):**
+**Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../crypto.lm2#L8166):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
@@ -12450,13 +13238,15 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_saltbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../crypto.lm2#L7275):**
+**Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../crypto.lm2#L8171):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
@@ -12476,19 +13266,21 @@ crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_argon2id_STRBYTES_5bd07d2405` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_argon2id_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str ( char out [ crypto_pwhash_argon2id_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2id_str`](../crypto.lm2#L2294):**
+**Форма вызова [`crypto_pwhash_argon2id_str`](../crypto.lm2#L2935):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -12508,17 +13300,19 @@ crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../crypto.lm2#L2333):**
+**Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../crypto.lm2#L3044):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -12538,17 +13332,19 @@ crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_argon2id_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_argon2id_str_verify`](../crypto.lm2#L2368):**
+**Форма вызова [`crypto_pwhash_argon2id_str_verify`](../crypto.lm2#L3009):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
@@ -12568,13 +13364,15 @@ crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_argon2id_strbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_argon2id_strbytes`](../crypto.lm2#L7280):**
+**Форма вызова [`crypto_pwhash_argon2id_strbytes`](../crypto.lm2#L8176):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_strbytes()
@@ -12594,13 +13392,15 @@ crypto\libsodium\crypto_pwhash_argon2id_strbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_argon2id_strprefix ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_pwhash_argon2id_strprefix`](../crypto.lm2#L6105):**
+**Форма вызова [`crypto_pwhash_argon2id_strprefix`](../crypto.lm2#L7044):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_argon2id_strprefix()
@@ -12620,13 +13420,15 @@ crypto\libsodium\crypto_pwhash_argon2id_strprefix()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_bytes_max`](../crypto.lm2#L7285):**
+**Форма вызова [`crypto_pwhash_bytes_max`](../crypto.lm2#L8181):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_bytes_max()
@@ -12646,13 +13448,15 @@ crypto\libsodium\crypto_pwhash_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_bytes_min`](../crypto.lm2#L7290):**
+**Форма вызова [`crypto_pwhash_bytes_min`](../crypto.lm2#L8186):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_bytes_min()
@@ -12672,13 +13476,15 @@ crypto\libsodium\crypto_pwhash_bytes_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_memlimit_interactive`](../crypto.lm2#L7295):**
+**Форма вызова [`crypto_pwhash_memlimit_interactive`](../crypto.lm2#L8191):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_interactive()
@@ -12698,13 +13504,15 @@ crypto\libsodium\crypto_pwhash_memlimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_memlimit_max`](../crypto.lm2#L7300):**
+**Форма вызова [`crypto_pwhash_memlimit_max`](../crypto.lm2#L8196):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_max()
@@ -12724,13 +13532,15 @@ crypto\libsodium\crypto_pwhash_memlimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_memlimit_min`](../crypto.lm2#L7305):**
+**Форма вызова [`crypto_pwhash_memlimit_min`](../crypto.lm2#L8201):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_min()
@@ -12750,13 +13560,15 @@ crypto\libsodium\crypto_pwhash_memlimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_memlimit_moderate`](../crypto.lm2#L7310):**
+**Форма вызова [`crypto_pwhash_memlimit_moderate`](../crypto.lm2#L8206):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_moderate()
@@ -12776,13 +13588,15 @@ crypto\libsodium\crypto_pwhash_memlimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_memlimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_memlimit_sensitive`](../crypto.lm2#L7315):**
+**Форма вызова [`crypto_pwhash_memlimit_sensitive`](../crypto.lm2#L8211):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_memlimit_sensitive()
@@ -12802,13 +13616,15 @@ crypto\libsodium\crypto_pwhash_memlimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_opslimit_interactive`](../crypto.lm2#L7320):**
+**Форма вызова [`crypto_pwhash_opslimit_interactive`](../crypto.lm2#L8216):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_interactive()
@@ -12828,13 +13644,15 @@ crypto\libsodium\crypto_pwhash_opslimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_opslimit_max`](../crypto.lm2#L7325):**
+**Форма вызова [`crypto_pwhash_opslimit_max`](../crypto.lm2#L8221):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_max()
@@ -12854,13 +13672,15 @@ crypto\libsodium\crypto_pwhash_opslimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_opslimit_min`](../crypto.lm2#L7330):**
+**Форма вызова [`crypto_pwhash_opslimit_min`](../crypto.lm2#L8226):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_min()
@@ -12880,13 +13700,15 @@ crypto\libsodium\crypto_pwhash_opslimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_moderate ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_opslimit_moderate`](../crypto.lm2#L7335):**
+**Форма вызова [`crypto_pwhash_opslimit_moderate`](../crypto.lm2#L8231):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_moderate()
@@ -12906,13 +13728,15 @@ crypto\libsodium\crypto_pwhash_opslimit_moderate()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_opslimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_opslimit_sensitive`](../crypto.lm2#L7340):**
+**Форма вызова [`crypto_pwhash_opslimit_sensitive`](../crypto.lm2#L8236):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_opslimit_sensitive()
@@ -12932,13 +13756,15 @@ crypto\libsodium\crypto_pwhash_opslimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_passwd_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_passwd_max`](../crypto.lm2#L7345):**
+**Форма вызова [`crypto_pwhash_passwd_max`](../crypto.lm2#L8241):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_passwd_max()
@@ -12958,13 +13784,15 @@ crypto\libsodium\crypto_pwhash_passwd_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_passwd_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_passwd_min`](../crypto.lm2#L7350):**
+**Форма вызова [`crypto_pwhash_passwd_min`](../crypto.lm2#L8246):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_passwd_min()
@@ -12984,13 +13812,15 @@ crypto\libsodium\crypto_pwhash_passwd_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_primitive ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_pwhash_primitive`](../crypto.lm2#L6110):**
+**Форма вызова [`crypto_pwhash_primitive`](../crypto.lm2#L7049):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_primitive()
@@ -13010,13 +13840,15 @@ crypto\libsodium\crypto_pwhash_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_saltbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_saltbytes`](../crypto.lm2#L7355):**
+**Форма вызова [`crypto_pwhash_saltbytes`](../crypto.lm2#L8251):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_saltbytes()
@@ -13036,21 +13868,23 @@ crypto\libsodium\crypto_pwhash_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `outlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `uchar_ptr_const` | — |
+| `outlen` | `ulonglong` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `salt` | `const_uchar_ptr_const` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256 ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../crypto.lm2#L4713):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../crypto.lm2#L6515):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
@@ -13070,13 +13904,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../crypto.lm2#L7360):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../crypto.lm2#L8256):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
@@ -13096,13 +13932,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_bytes_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../crypto.lm2#L7365):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../crypto.lm2#L8261):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
@@ -13122,23 +13960,25 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `passwd` | `c.lmx_base_libsodium_readonly_uint8_t_5a2b066b65` | — |
+| `passwd` | `const_uint8_t_ptr` | — |
 | `passwdlen` | `size_t` | — |
-| `salt` | `c.lmx_base_libsodium_readonly_uint8_t_5a2b066b65` | — |
+| `salt` | `const_uint8_t_ptr` | — |
 | `saltlen` | `size_t` | — |
-| `N` | `c.uint64_t` | — |
-| `r` | `c.uint32_t` | — |
-| `p` | `c.uint32_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `N` | `uint64_t` | — |
+| `r` | `uint32_t` | — |
+| `p` | `uint32_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buflen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_ll ( const uint8_t * passwd , size_t passwdlen , const uint8_t * salt , size_t saltlen , uint64_t N , uint32_t r , uint32_t p , uint8_t * buf , size_t buflen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../crypto.lm2#L2435):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../crypto.lm2#L3215):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
@@ -13158,13 +13998,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwd
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../crypto.lm2#L7370):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../crypto.lm2#L8266):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
@@ -13184,13 +14026,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../crypto.lm2#L7375):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../crypto.lm2#L8271):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
@@ -13210,13 +14054,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../crypto.lm2#L7380):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../crypto.lm2#L8276):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
@@ -13236,13 +14082,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../crypto.lm2#L7385):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../crypto.lm2#L8281):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
@@ -13262,13 +14110,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_interactive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../crypto.lm2#L7390):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../crypto.lm2#L8286):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
@@ -13288,13 +14138,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../crypto.lm2#L7395):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../crypto.lm2#L8291):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
@@ -13314,13 +14166,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../crypto.lm2#L7400):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../crypto.lm2#L8296):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
@@ -13340,13 +14194,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../crypto.lm2#L7405):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../crypto.lm2#L8301):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
@@ -13366,13 +14222,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../crypto.lm2#L7410):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../crypto.lm2#L8306):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
@@ -13392,13 +14250,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_passwd_min ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../crypto.lm2#L7415):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../crypto.lm2#L8311):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
@@ -13418,13 +14278,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_saltbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../crypto.lm2#L7420):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../crypto.lm2#L8316):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
@@ -13444,19 +14306,21 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_scryptsalsa208sha256_STRBYTES_e80efb1d87` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_scryptsalsa208sha256_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str ( char out [ crypto_pwhash_scryptsalsa208sha256_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../crypto.lm2#L2312):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../crypto.lm2#L2953):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -13476,17 +14340,19 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../crypto.lm2#L2340):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../crypto.lm2#L3051):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -13506,17 +14372,19 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_scryptsalsa208sha256_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../crypto.lm2#L2375):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../crypto.lm2#L3016):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
@@ -13536,13 +14404,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_p
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_scryptsalsa208sha256_strbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../crypto.lm2#L7425):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../crypto.lm2#L8321):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
@@ -13562,13 +14432,15 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_scryptsalsa208sha256_strprefix ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../crypto.lm2#L6115):**
+**Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../crypto.lm2#L7054):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
@@ -13588,11 +14460,13 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_STRBYTES_283ac46b80` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13600,9 +14474,9 @@ SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , cons
 
 Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_str`](../crypto.lm2#L2258):**
+**Форма вызова [`crypto_pwhash_str`](../crypto.lm2#L2899):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
@@ -13620,20 +14494,22 @@ crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_char_crypto_pwhash_STRBYTES_283ac46b80` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `out` | `char_array_crypto_pwhash_STRBYTES` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
 | `alg` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_alg ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_str_alg`](../crypto.lm2#L2238):**
+**Форма вызова [`crypto_pwhash_str_alg`](../crypto.lm2#L2879):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
@@ -13653,17 +14529,19 @@ crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `opslimit` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `opslimit` | `ulonglong` | — |
 | `memlimit` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_needs_rehash ( const char * str , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_str_needs_rehash`](../crypto.lm2#L2347):**
+**Форма вызова [`crypto_pwhash_str_needs_rehash`](../crypto.lm2#L3058):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
@@ -13683,17 +14561,19 @@ crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
-| `passwd` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `passwdlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `str` | `const_char_ptr` | — |
+| `passwd` | `const_char_ptr_const` | — |
+| `passwdlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_pwhash_str_verify ( const char * str , const char * const passwd , unsigned long long passwdlen ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_pwhash_str_verify`](../crypto.lm2#L2382):**
+**Форма вызова [`crypto_pwhash_str_verify`](../crypto.lm2#L3023):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
@@ -13713,13 +14593,15 @@ crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_pwhash_strbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_pwhash_strbytes`](../crypto.lm2#L7430):**
+**Форма вызова [`crypto_pwhash_strbytes`](../crypto.lm2#L8326):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_strbytes()
@@ -13739,13 +14621,15 @@ crypto\libsodium\crypto_pwhash_strbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_pwhash_strprefix ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_pwhash_strprefix`](../crypto.lm2#L6120):**
+**Форма вызова [`crypto_pwhash_strprefix`](../crypto.lm2#L7059):**
 
 ```lm2
 crypto\libsodium\crypto_pwhash_strprefix()
@@ -13765,9 +14649,11 @@ crypto\libsodium\crypto_pwhash_strprefix()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13779,9 +14665,9 @@ SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * 
 
 Или, если это не вариант, вместо этого используйте crypto_kx() API .
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult`](../crypto.lm2#L3217):**
+**Форма вызова [`crypto_scalarmult`](../crypto.lm2#L4416):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
@@ -13799,16 +14685,18 @@ crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_base`](../crypto.lm2#L3557):**
+**Форма вызова [`crypto_scalarmult_base`](../crypto.lm2#L4274):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_base(input_q input_n)
@@ -13828,13 +14716,15 @@ crypto\libsodium\crypto_scalarmult_base(input_q input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_bytes`](../crypto.lm2#L7435):**
+**Форма вызова [`crypto_scalarmult_bytes`](../crypto.lm2#L8331):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_bytes()
@@ -13854,9 +14744,11 @@ crypto\libsodium\crypto_scalarmult_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13868,9 +14760,9 @@ SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsig
 
 Или, если это не вариант, вместо этого используйте crypto_kx() API .
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_curve25519`](../crypto.lm2#L3225):**
+**Форма вызова [`crypto_scalarmult_curve25519`](../crypto.lm2#L4424):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
@@ -13888,16 +14780,18 @@ crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_curve25519_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_curve25519_base`](../crypto.lm2#L3563):**
+**Форма вызова [`crypto_scalarmult_curve25519_base`](../crypto.lm2#L4280):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
@@ -13917,13 +14811,15 @@ crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_curve25519_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_curve25519_bytes`](../crypto.lm2#L7440):**
+**Форма вызова [`crypto_scalarmult_curve25519_bytes`](../crypto.lm2#L8336):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_bytes()
@@ -13943,13 +14839,15 @@ crypto\libsodium\crypto_scalarmult_curve25519_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_curve25519_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_curve25519_scalarbytes`](../crypto.lm2#L7445):**
+**Форма вызова [`crypto_scalarmult_curve25519_scalarbytes`](../crypto.lm2#L8341):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
@@ -13969,9 +14867,11 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -13983,9 +14883,9 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned
 
 Или, если это не вариант, вместо этого используйте crypto_kx() API .
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ed25519`](../crypto.lm2#L3233):**
+**Форма вызова [`crypto_scalarmult_ed25519`](../crypto.lm2#L4432):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
@@ -14003,16 +14903,18 @@ crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ed25519_base`](../crypto.lm2#L3569):**
+**Форма вызова [`crypto_scalarmult_ed25519_base`](../crypto.lm2#L4286):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
@@ -14032,16 +14934,18 @@ crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_base_noclamp ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ed25519_base_noclamp`](../crypto.lm2#L3575):**
+**Форма вызова [`crypto_scalarmult_ed25519_base_noclamp`](../crypto.lm2#L4292):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
@@ -14061,13 +14965,15 @@ crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ed25519_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_ed25519_bytes`](../crypto.lm2#L7450):**
+**Форма вызова [`crypto_scalarmult_ed25519_bytes`](../crypto.lm2#L8346):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_bytes()
@@ -14087,17 +14993,19 @@ crypto\libsodium\crypto_scalarmult_ed25519_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ed25519_noclamp ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ed25519_noclamp`](../crypto.lm2#L3240):**
+**Форма вызова [`crypto_scalarmult_ed25519_noclamp`](../crypto.lm2#L4439):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
@@ -14117,13 +15025,15 @@ crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ed25519_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_ed25519_scalarbytes`](../crypto.lm2#L7455):**
+**Форма вызова [`crypto_scalarmult_ed25519_scalarbytes`](../crypto.lm2#L8351):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
@@ -14143,13 +15053,15 @@ crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_scalarmult_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_scalarmult_primitive`](../crypto.lm2#L6125):**
+**Форма вызова [`crypto_scalarmult_primitive`](../crypto.lm2#L7064):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_primitive()
@@ -14169,9 +15081,11 @@ crypto\libsodium\crypto_scalarmult_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `p` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+| `p` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
@@ -14183,9 +15097,9 @@ SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const uns
 
 Или, если это не вариант, вместо этого используйте crypto_kx() API .
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ristretto255`](../crypto.lm2#L3248):**
+**Форма вызова [`crypto_scalarmult_ristretto255`](../crypto.lm2#L4447):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
@@ -14203,16 +15117,18 @@ crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `q` | `@uchar` | — |
+| `n` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_scalarmult_ristretto255_base ( unsigned char * q , const unsigned char * n ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_scalarmult_ristretto255_base`](../crypto.lm2#L3581):**
+**Форма вызова [`crypto_scalarmult_ristretto255_base`](../crypto.lm2#L4298):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
@@ -14232,13 +15148,15 @@ crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_ristretto255_bytes`](../crypto.lm2#L7460):**
+**Форма вызова [`crypto_scalarmult_ristretto255_bytes`](../crypto.lm2#L8356):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
@@ -14258,13 +15176,15 @@ crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_ristretto255_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_ristretto255_scalarbytes`](../crypto.lm2#L7465):**
+**Форма вызова [`crypto_scalarmult_ristretto255_scalarbytes`](../crypto.lm2#L8361):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
@@ -14284,13 +15204,15 @@ crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_scalarmult_scalarbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_scalarmult_scalarbytes`](../crypto.lm2#L7470):**
+**Форма вызова [`crypto_scalarmult_scalarbytes`](../crypto.lm2#L8366):**
 
 ```lm2
 crypto\libsodium\crypto_scalarmult_scalarbytes()
@@ -14310,19 +15232,21 @@ crypto\libsodium\crypto_scalarmult_scalarbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox`](../crypto.lm2#L2653):**
+**Форма вызова [`crypto_secretbox`](../crypto.lm2#L5031):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
@@ -14340,13 +15264,15 @@ crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_boxzerobytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_boxzerobytes`](../crypto.lm2#L7475):**
+**Форма вызова [`crypto_secretbox_boxzerobytes`](../crypto.lm2#L8371):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_boxzerobytes()
@@ -14366,20 +15292,22 @@ crypto\libsodium\crypto_secretbox_boxzerobytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_secretbox_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_secretbox_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_detached`](../crypto.lm2#L4145):**
+**Форма вызова [`crypto_secretbox_detached`](../crypto.lm2#L5536):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
@@ -14397,19 +15325,21 @@ crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_easy`](../crypto.lm2#L2662):**
+**Форма вызова [`crypto_secretbox_easy`](../crypto.lm2#L5040):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
@@ -14427,13 +15357,15 @@ crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_keybytes`](../crypto.lm2#L7480):**
+**Форма вызова [`crypto_secretbox_keybytes`](../crypto.lm2#L8376):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_keybytes()
@@ -14453,15 +15385,15 @@ crypto\libsodium\crypto_secretbox_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretbox_KEYBYTES_6c277525e6` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_secretbox_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_secretbox_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_secretbox_keygen ( unsigned char k [ crypto_secretbox_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_secretbox_keygen`](../crypto.lm2#L2073):**
+**Форма вызова [`crypto_secretbox_keygen`](../crypto.lm2#L9667):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_keygen(input_k)
@@ -14479,13 +15411,15 @@ crypto\libsodium\crypto_secretbox_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_macbytes`](../crypto.lm2#L7485):**
+**Форма вызова [`crypto_secretbox_macbytes`](../crypto.lm2#L8381):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_macbytes()
@@ -14505,13 +15439,15 @@ crypto\libsodium\crypto_secretbox_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_messagebytes_max`](../crypto.lm2#L7490):**
+**Форма вызова [`crypto_secretbox_messagebytes_max`](../crypto.lm2#L8386):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_messagebytes_max()
@@ -14531,13 +15467,15 @@ crypto\libsodium\crypto_secretbox_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_noncebytes`](../crypto.lm2#L7495):**
+**Форма вызова [`crypto_secretbox_noncebytes`](../crypto.lm2#L8391):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_noncebytes()
@@ -14557,19 +15495,21 @@ crypto\libsodium\crypto_secretbox_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_open`](../crypto.lm2#L2805):**
+**Форма вызова [`crypto_secretbox_open`](../crypto.lm2#L5213):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
@@ -14587,20 +15527,22 @@ crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_secretbox_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_secretbox_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_open_detached`](../crypto.lm2#L3164):**
+**Форма вызова [`crypto_secretbox_open_detached`](../crypto.lm2#L4636):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
@@ -14618,19 +15560,21 @@ crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_open_easy`](../crypto.lm2#L2814):**
+**Форма вызова [`crypto_secretbox_open_easy`](../crypto.lm2#L5223):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
@@ -14648,13 +15592,15 @@ crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n i
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_secretbox_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_secretbox_primitive`](../crypto.lm2#L6130):**
+**Форма вызова [`crypto_secretbox_primitive`](../crypto.lm2#L7069):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_primitive()
@@ -14674,20 +15620,22 @@ crypto\libsodium\crypto_secretbox_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для ciphertext; tag записывается отдельно. |
-| `mac` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для отдельного authentication tag. Требуется crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для ciphertext; tag записывается отдельно. |
+| `mac` | `@uchar` | [out] Output buffer для отдельного authentication tag. Требуется crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_detached ( unsigned char * c , unsigned char * mac , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 2 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_detached`](../crypto.lm2#L4155):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_detached`](../crypto.lm2#L5549):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
@@ -14705,19 +15653,21 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext для encryption и authentication. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes plaintext в m. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для authentication tag, за которым следует ciphertext. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext для encryption и authentication. |
+| `mlen` | `ulonglong` | [in] Число bytes plaintext в m. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_easy ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_easy`](../crypto.lm2#L2671):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_easy`](../crypto.lm2#L5051):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
@@ -14735,13 +15685,15 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_m
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_keybytes`](../crypto.lm2#L7500):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_keybytes`](../crypto.lm2#L8396):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
@@ -14761,13 +15713,15 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_macbytes`](../crypto.lm2#L7505):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_macbytes`](../crypto.lm2#L8401):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
@@ -14787,13 +15741,15 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7510):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L8406):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
@@ -14813,13 +15769,15 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xchacha20poly1305_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_noncebytes`](../crypto.lm2#L7515):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_noncebytes`](../crypto.lm2#L8411):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
@@ -14839,20 +15797,22 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной ciphertext; tag передаётся отдельно. |
-| `mac` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Отдельный authentication tag для проверки. Требуется crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes ciphertext без отдельного tag. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной ciphertext; tag передаётся отдельно. |
+| `mac` | `const_uchar_ptr` | [in] Отдельный authentication tag для проверки. Требуется crypto_secretbox_xchacha20poly1305_MACBYTES bytes. |
+| `clen` | `ulonglong` | [in] Число bytes ciphertext без отдельного tag. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_detached ( unsigned char * m , const unsigned char * c , const unsigned char * mac , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 3 , 5 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_open_detached`](../crypto.lm2#L3174):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_open_detached`](../crypto.lm2#L4649):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
@@ -14870,19 +15830,21 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для plaintext после проверки authentication. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной authentication tag, за которым следует ciphertext. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer для plaintext после проверки authentication. |
+| `c` | `const_uchar_ptr` | [in] Входной authentication tag, за которым следует ciphertext. |
+| `clen` | `ulonglong` | [in] Общее число входных bytes, включая authentication tag перед ciphertext. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xchacha20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xchacha20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xchacha20poly1305_open_easy ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xchacha20poly1305_open_easy`](../crypto.lm2#L2823):**
+**Форма вызова [`crypto_secretbox_xchacha20poly1305_open_easy`](../crypto.lm2#L5235):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
@@ -14900,19 +15862,21 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer ciphertext с padding; сначала BOXZEROBYTES zero bytes, затем authentication tag и зашифрованные данные. |
+| `m` | `const_uchar_ptr` | [in] Входной buffer plaintext с обязательным начальным zero padding длиной ZEROBYTES. |
+| `mlen` | `ulonglong` | [in] Общее число bytes в m, включая обязательный начальный zero padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305 ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305`](../crypto.lm2#L2680):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305`](../crypto.lm2#L5063):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
@@ -14930,15 +15894,17 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen in
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 ```
 
 -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L7521):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../crypto.lm2#L8417):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
@@ -14956,13 +15922,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_keybytes`](../crypto.lm2#L7526):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_keybytes`](../crypto.lm2#L8422):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
@@ -14982,15 +15950,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretbox_xsalsa20poly1305__7dc7caeacc` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_secretbox_xsalsa20poly1305_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_secretbox_xsalsa20poly1305_keygen ( unsigned char k [ crypto_secretbox_xsalsa20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_keygen`](../crypto.lm2#L2082):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_keygen`](../crypto.lm2#L9687):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
@@ -15008,13 +15976,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_macbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_macbytes`](../crypto.lm2#L7531):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_macbytes`](../crypto.lm2#L8427):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
@@ -15034,13 +16004,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L7536):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../crypto.lm2#L8432):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
@@ -15060,13 +16032,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../crypto.lm2#L7541):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../crypto.lm2#L8437):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
@@ -15086,19 +16060,21 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Общее число bytes в buffer ciphertext c с padding. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+| `m` | `@uchar` | [out] Output buffer plaintext с сохранённым начальным zero padding длиной ZEROBYTES. |
+| `c` | `const_uchar_ptr` | [in] Входной buffer ciphertext с padding, включая начальные BOXZEROBYTES zero bytes и authentication tag. |
+| `clen` | `ulonglong` | [in] Общее число bytes в buffer ciphertext c с padding. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_secretbox_xsalsa20poly1305_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretbox_xsalsa20poly1305_open ( unsigned char * m , const unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 2 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_open`](../crypto.lm2#L2832):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_open`](../crypto.lm2#L5247):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
@@ -15116,13 +16092,15 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_cl
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_zerobytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../crypto.lm2#L7546):**
+**Форма вызова [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../crypto.lm2#L8442):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
@@ -15142,15 +16120,17 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 ```
 
 -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretbox_zerobytes`](../crypto.lm2#L7552):**
+**Форма вызова [`crypto_secretbox_zerobytes`](../crypto.lm2#L8448):**
 
 ```lm2
 crypto\libsodium\crypto_secretbox_zerobytes()
@@ -15168,13 +16148,15 @@ crypto\libsodium\crypto_secretbox_zerobytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_abytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_abytes`](../crypto.lm2#L7557):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_abytes`](../crypto.lm2#L8453):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
@@ -15194,13 +16176,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_headerbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_headerbytes`](../crypto.lm2#L7562):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_headerbytes`](../crypto.lm2#L8458):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
@@ -15220,17 +16204,19 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `header` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_031501c585` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_2a4d704473` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `header` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_pull ( crypto_secretstream_xchacha20poly1305_state * state , const unsigned char header [ crypto_secretstream_xchacha20poly1305_HEADERBYTES ] , const unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_init_pull`](../crypto.lm2#L5665):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_init_pull`](../crypto.lm2#L3808):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
@@ -15250,17 +16236,19 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `header` | `c.lmx_base_libsodium_unsigned_char_crypto_secretstream_xchacha20poly1_c3f72fc475` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_crypto_secretstream_xchac_2a4d704473` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `header` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_HEADERBYTES` | — |
+| `k` | `const_unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_init_push ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char header [ crypto_secretstream_xchacha20poly1305_HEADERBYTES ] , const unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_init_push`](../crypto.lm2#L5627):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_init_push`](../crypto.lm2#L3870):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
@@ -15280,13 +16268,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state inp
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_keybytes`](../crypto.lm2#L7567):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_keybytes`](../crypto.lm2#L8463):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
@@ -15306,15 +16296,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_secretstream_xchacha20poly1_751f08d272` | — |
+| `k` | `unsigned_char_array_crypto_secretstream_xchacha20poly1305_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_keygen ( unsigned char k [ crypto_secretstream_xchacha20poly1305_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_keygen`](../crypto.lm2#L2091):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_keygen`](../crypto.lm2#L9716):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
@@ -15334,13 +16324,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L7572):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../crypto.lm2#L8468):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
@@ -15360,22 +16352,24 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `tag_p` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `c` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `tag_p` | `@uchar` | — |
+| `c` | `const_uchar_ptr` | — |
+| `clen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_pull ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char * m , unsigned long long * mlen_p , unsigned char * tag_p , const unsigned char * c , unsigned long long clen , const unsigned char * ad , unsigned long long adlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_pull`](../crypto.lm2#L5689):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_pull`](../crypto.lm2#L3832):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
@@ -15395,22 +16389,24 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `clen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `ad` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `adlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `tag` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
+| `c` | `@uchar` | — |
+| `clen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `ad` | `const_uchar_ptr` | — |
+| `adlen` | `ulonglong` | — |
+| `tag` | `uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_secretstream_xchacha20poly1305_push ( crypto_secretstream_xchacha20poly1305_state * state , unsigned char * c , unsigned long long * clen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * ad , unsigned long long adlen , unsigned char tag ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_push`](../crypto.lm2#L5651):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_push`](../crypto.lm2#L3856):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
@@ -15430,15 +16426,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_secretstream_xchacha20poly1305_state` | — |
+| `state` | `@crypto_secretstream_xchacha20poly1305_state` | — |
 
 ```c
 SODIUM_EXPORT void crypto_secretstream_xchacha20poly1305_rekey ( crypto_secretstream_xchacha20poly1305_state * state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_rekey`](../crypto.lm2#L7949):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_rekey`](../crypto.lm2#L8888):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
@@ -15458,13 +16454,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_secretstream_xchacha20poly1305_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_statebytes`](../crypto.lm2#L7577):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_statebytes`](../crypto.lm2#L8473):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
@@ -15484,13 +16482,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_final ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_final`](../crypto.lm2#L6153):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_final`](../crypto.lm2#L8750):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
@@ -15510,13 +16510,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_message ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_message`](../crypto.lm2#L6158):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_message`](../crypto.lm2#L8755):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
@@ -15536,13 +16538,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_push ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_push`](../crypto.lm2#L6163):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_push`](../crypto.lm2#L8760):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
@@ -15562,13 +16566,15 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_secretstream_xchacha20poly1305_tag_rekey ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../crypto.lm2#L6168):**
+**Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../crypto.lm2#L8765):**
 
 ```lm2
 crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
@@ -15588,18 +16594,20 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_shorthash`](../crypto.lm2#L3714):**
+**Форма вызова [`crypto_shorthash`](../crypto.lm2#L4827):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
@@ -15619,13 +16627,15 @@ crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_bytes`](../crypto.lm2#L7582):**
+**Форма вызова [`crypto_shorthash_bytes`](../crypto.lm2#L8478):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_bytes()
@@ -15645,13 +16655,15 @@ crypto\libsodium\crypto_shorthash_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_keybytes`](../crypto.lm2#L7587):**
+**Форма вызова [`crypto_shorthash_keybytes`](../crypto.lm2#L8483):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_keybytes()
@@ -15671,15 +16683,15 @@ crypto\libsodium\crypto_shorthash_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_shorthash_KEYBYTES_54400c6b47` | — |
+| `k` | `unsigned_char_array_crypto_shorthash_KEYBYTES` | — |
 
 ```c
 SODIUM_EXPORT void crypto_shorthash_keygen ( unsigned char k [ crypto_shorthash_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_shorthash_keygen`](../crypto.lm2#L2100):**
+**Форма вызова [`crypto_shorthash_keygen`](../crypto.lm2#L9735):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_keygen(input_k)
@@ -15699,13 +16711,15 @@ crypto\libsodium\crypto_shorthash_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_shorthash_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_shorthash_primitive`](../crypto.lm2#L6135):**
+**Форма вызова [`crypto_shorthash_primitive`](../crypto.lm2#L7074):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_primitive()
@@ -15725,18 +16739,20 @@ crypto\libsodium\crypto_shorthash_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash_siphash24 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_shorthash_siphash24`](../crypto.lm2#L3722):**
+**Форма вызова [`crypto_shorthash_siphash24`](../crypto.lm2#L4835):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
@@ -15756,15 +16772,17 @@ crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 ```
 
 -- 64-битовый вывод --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_siphash24_bytes`](../crypto.lm2#L7593):**
+**Форма вызова [`crypto_shorthash_siphash24_bytes`](../crypto.lm2#L8489):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24_bytes()
@@ -15782,13 +16800,15 @@ crypto\libsodium\crypto_shorthash_siphash24_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_siphash24_keybytes`](../crypto.lm2#L7598):**
+**Форма вызова [`crypto_shorthash_siphash24_keybytes`](../crypto.lm2#L8494):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphash24_keybytes()
@@ -15808,18 +16828,20 @@ crypto\libsodium\crypto_shorthash_siphash24_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `out` | `@uchar` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+| `k` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_shorthash_siphashx24 ( unsigned char * out , const unsigned char * in , unsigned long long inlen , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_shorthash_siphashx24`](../crypto.lm2#L3730):**
+**Форма вызова [`crypto_shorthash_siphashx24`](../crypto.lm2#L4843):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
@@ -15839,15 +16861,17 @@ crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 ```
 
 -- 128-битовый вывод --
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_siphashx24_bytes`](../crypto.lm2#L7604):**
+**Форма вызова [`crypto_shorthash_siphashx24_bytes`](../crypto.lm2#L8500):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24_bytes()
@@ -15865,13 +16889,15 @@ crypto\libsodium\crypto_shorthash_siphashx24_bytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../crypto.lm2#L7609):**
+**Форма вызова [`crypto_shorthash_siphashx24_keybytes`](../crypto.lm2#L8505):**
 
 ```lm2
 crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
@@ -15891,19 +16917,21 @@ crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign`](../crypto.lm2#L3970):**
+**Форма вызова [`crypto_sign`](../crypto.lm2#L6028):**
 
 ```lm2
 crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -15923,13 +16951,15 @@ crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_bytes`](../crypto.lm2#L7614):**
+**Форма вызова [`crypto_sign_bytes`](../crypto.lm2#L8510):**
 
 ```lm2
 crypto\libsodium\crypto_sign_bytes()
@@ -15949,19 +16979,21 @@ crypto\libsodium\crypto_sign_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_detached ( unsigned char * sig , unsigned long long * siglen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_detached`](../crypto.lm2#L3944):**
+**Форма вызова [`crypto_sign_detached`](../crypto.lm2#L6002):**
 
 ```lm2
 crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -15981,19 +17013,21 @@ crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519 ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519`](../crypto.lm2#L3979):**
+**Форма вызова [`crypto_sign_ed25519`](../crypto.lm2#L6037):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -16013,13 +17047,15 @@ crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen i
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519_bytes`](../crypto.lm2#L7619):**
+**Форма вызова [`crypto_sign_ed25519_bytes`](../crypto.lm2#L8515):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_bytes()
@@ -16039,19 +17075,21 @@ crypto\libsodium\crypto_sign_ed25519_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_detached ( unsigned char * sig , unsigned long long * siglen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_detached`](../crypto.lm2#L3953):**
+**Форма вызова [`crypto_sign_ed25519_detached`](../crypto.lm2#L6011):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
@@ -16071,16 +17109,18 @@ crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_keypair`](../crypto.lm2#L1849):**
+**Форма вызова [`crypto_sign_ed25519_keypair`](../crypto.lm2#L9007):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
@@ -16100,13 +17140,15 @@ crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519_messagebytes_max`](../crypto.lm2#L7624):**
+**Форма вызова [`crypto_sign_ed25519_messagebytes_max`](../crypto.lm2#L8520):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
@@ -16126,19 +17168,21 @@ crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_open`](../crypto.lm2#L3909):**
+**Форма вызова [`crypto_sign_ed25519_open`](../crypto.lm2#L5967):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16158,16 +17202,18 @@ crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_sm
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve25519_pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ed25519_pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `curve25519_pk` | `@uchar` | — |
+| `ed25519_pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_pk_to_curve25519 ( unsigned char * curve25519_pk , const unsigned char * ed25519_pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_pk_to_curve25519`](../crypto.lm2#L3477):**
+**Форма вызова [`crypto_sign_ed25519_pk_to_curve25519`](../crypto.lm2#L4194):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
@@ -16187,13 +17233,15 @@ crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519_publickeybytes`](../crypto.lm2#L7629):**
+**Форма вызова [`crypto_sign_ed25519_publickeybytes`](../crypto.lm2#L8525):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_publickeybytes()
@@ -16213,13 +17261,15 @@ crypto\libsodium\crypto_sign_ed25519_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519_secretkeybytes`](../crypto.lm2#L7634):**
+**Форма вызова [`crypto_sign_ed25519_secretkeybytes`](../crypto.lm2#L8530):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
@@ -16239,17 +17289,19 @@ crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_seed_keypair`](../crypto.lm2#L4443):**
+**Форма вызова [`crypto_sign_ed25519_seed_keypair`](../crypto.lm2#L5417):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
@@ -16269,13 +17321,15 @@ crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519_seedbytes`](../crypto.lm2#L7639):**
+**Форма вызова [`crypto_sign_ed25519_seedbytes`](../crypto.lm2#L8535):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_seedbytes()
@@ -16295,16 +17349,18 @@ crypto\libsodium\crypto_sign_ed25519_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `curve25519_sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `ed25519_sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `curve25519_sk` | `@uchar` | — |
+| `ed25519_sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_curve25519 ( unsigned char * curve25519_sk , const unsigned char * ed25519_sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_sk_to_curve25519`](../crypto.lm2#L3488):**
+**Форма вызова [`crypto_sign_ed25519_sk_to_curve25519`](../crypto.lm2#L4205):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
@@ -16324,16 +17380,18 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_pk ( unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_sk_to_pk`](../crypto.lm2#L3527):**
+**Форма вызова [`crypto_sign_ed25519_sk_to_pk`](../crypto.lm2#L4244):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
@@ -16353,16 +17411,18 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `seed` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `seed` | `@uchar` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_sk_to_seed ( unsigned char * seed , const unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_sk_to_seed`](../crypto.lm2#L3627):**
+**Форма вызова [`crypto_sign_ed25519_sk_to_seed`](../crypto.lm2#L4344):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
@@ -16382,18 +17442,20 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519_verify_detached ( const unsigned char * sig , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519_verify_detached`](../crypto.lm2#L2506):**
+**Форма вызова [`crypto_sign_ed25519_verify_detached`](../crypto.lm2#L3181):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
@@ -16413,18 +17475,20 @@ crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_final_create ( crypto_sign_ed25519ph_state * state , unsigned char * sig , unsigned long long * siglen_p , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 2 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519ph_final_create`](../crypto.lm2#L5733):**
+**Форма вызова [`crypto_sign_ed25519ph_final_create`](../crypto.lm2#L3914):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
@@ -16444,17 +17508,19 @@ crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_final_verify ( crypto_sign_ed25519ph_state * state , const unsigned char * sig , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519ph_final_verify`](../crypto.lm2#L5717):**
+**Форма вызова [`crypto_sign_ed25519ph_final_verify`](../crypto.lm2#L3884):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
@@ -16474,15 +17540,17 @@ crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_init ( crypto_sign_ed25519ph_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519ph_init`](../crypto.lm2#L7959):**
+**Форма вызова [`crypto_sign_ed25519ph_init`](../crypto.lm2#L8898):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
@@ -16502,13 +17570,15 @@ crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_ed25519ph_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_ed25519ph_statebytes`](../crypto.lm2#L7644):**
+**Форма вызова [`crypto_sign_ed25519ph_statebytes`](../crypto.lm2#L8540):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_statebytes()
@@ -16528,17 +17598,19 @@ crypto\libsodium\crypto_sign_ed25519ph_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_ed25519ph_state` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_sign_ed25519ph_state` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_ed25519ph_update ( crypto_sign_ed25519ph_state * state , const unsigned char * m , unsigned long long mlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_ed25519ph_update`](../crypto.lm2#L5703):**
+**Форма вызова [`crypto_sign_ed25519ph_update`](../crypto.lm2#L3898):**
 
 ```lm2
 crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
@@ -16558,19 +17630,21 @@ crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sm` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `smlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sm` | `@uchar` | — |
+| `smlen_p` | `@ulonglong` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch ( unsigned char * sm , unsigned long long * smlen_p , const unsigned char * m , unsigned long long mlen , const unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 1 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_edwards25519sha512batch`](../crypto.lm2#L3988):**
+**Форма вызова [`crypto_sign_edwards25519sha512batch`](../crypto.lm2#L6046):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
@@ -16590,8 +17664,10 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
@@ -16599,9 +17675,9 @@ SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * 
 
 LCOV_EXCL_START
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_edwards25519sha512batch_keypair`](../crypto.lm2#L1856):**
+**Форма вызова [`crypto_sign_edwards25519sha512batch_keypair`](../crypto.lm2#L9014):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
@@ -16619,19 +17695,21 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_edwards25519sha512batch_open`](../crypto.lm2#L3918):**
+**Форма вызова [`crypto_sign_edwards25519sha512batch_open`](../crypto.lm2#L5976):**
 
 ```lm2
 crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16651,18 +17729,20 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `sig` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `siglen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_state` | — |
+| `sig` | `@uchar` | — |
+| `siglen_p` | `@ulonglong` | — |
+| `sk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_final_create ( crypto_sign_state * state , unsigned char * sig , unsigned long long * siglen_p , const unsigned char * sk ) __attribute__ ( ( nonnull ( 1 , 2 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_final_create`](../crypto.lm2#L5777):**
+**Форма вызова [`crypto_sign_final_create`](../crypto.lm2#L3958):**
 
 ```lm2
 crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
@@ -16682,17 +17762,19 @@ crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `state` | `@crypto_sign_state` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_final_verify ( crypto_sign_state * state , const unsigned char * sig , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_final_verify`](../crypto.lm2#L5761):**
+**Форма вызова [`crypto_sign_final_verify`](../crypto.lm2#L3928):**
 
 ```lm2
 crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
@@ -16712,15 +17794,17 @@ crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
+| `state` | `@crypto_sign_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_init ( crypto_sign_state * state )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_init`](../crypto.lm2#L7969):**
+**Форма вызова [`crypto_sign_init`](../crypto.lm2#L8908):**
 
 ```lm2
 crypto\libsodium\crypto_sign_init(input_state)
@@ -16740,16 +17824,18 @@ crypto\libsodium\crypto_sign_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_keypair`](../crypto.lm2#L1862):**
+**Форма вызова [`crypto_sign_keypair`](../crypto.lm2#L9020):**
 
 ```lm2
 crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
@@ -16769,13 +17855,15 @@ crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_messagebytes_max`](../crypto.lm2#L7649):**
+**Форма вызова [`crypto_sign_messagebytes_max`](../crypto.lm2#L8545):**
 
 ```lm2
 crypto\libsodium\crypto_sign_messagebytes_max()
@@ -16795,19 +17883,21 @@ crypto\libsodium\crypto_sign_messagebytes_max()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `mlen_p` | `c.lmx_base_libsodium_unsigned_long_long_885cf7e976` | — |
-| `sm` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `smlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `m` | `@uchar` | — |
+| `mlen_p` | `@ulonglong` | — |
+| `sm` | `const_uchar_ptr` | — |
+| `smlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_open ( unsigned char * m , unsigned long long * mlen_p , const unsigned char * sm , unsigned long long smlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 3 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_open`](../crypto.lm2#L3927):**
+**Форма вызова [`crypto_sign_open`](../crypto.lm2#L5985):**
 
 ```lm2
 crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
@@ -16827,13 +17917,15 @@ crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen inpu
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_sign_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_sign_primitive`](../crypto.lm2#L6140):**
+**Форма вызова [`crypto_sign_primitive`](../crypto.lm2#L7079):**
 
 ```lm2
 crypto\libsodium\crypto_sign_primitive()
@@ -16853,13 +17945,15 @@ crypto\libsodium\crypto_sign_primitive()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_publickeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_publickeybytes`](../crypto.lm2#L7654):**
+**Форма вызова [`crypto_sign_publickeybytes`](../crypto.lm2#L8550):**
 
 ```lm2
 crypto\libsodium\crypto_sign_publickeybytes()
@@ -16879,13 +17973,15 @@ crypto\libsodium\crypto_sign_publickeybytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_secretkeybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_secretkeybytes`](../crypto.lm2#L7659):**
+**Форма вызова [`crypto_sign_secretkeybytes`](../crypto.lm2#L8555):**
 
 ```lm2
 crypto\libsodium\crypto_sign_secretkeybytes()
@@ -16905,17 +18001,19 @@ crypto\libsodium\crypto_sign_secretkeybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `sk` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `pk` | `@uchar` | — |
+| `sk` | `@uchar` | — |
+| `seed` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_seed_keypair ( unsigned char * pk , unsigned char * sk , const unsigned char * seed ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_seed_keypair`](../crypto.lm2#L4450):**
+**Форма вызова [`crypto_sign_seed_keypair`](../crypto.lm2#L5424):**
 
 ```lm2
 crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
@@ -16935,13 +18033,15 @@ crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_seedbytes`](../crypto.lm2#L7664):**
+**Форма вызова [`crypto_sign_seedbytes`](../crypto.lm2#L8560):**
 
 ```lm2
 crypto\libsodium\crypto_sign_seedbytes()
@@ -16961,13 +18061,15 @@ crypto\libsodium\crypto_sign_seedbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_sign_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_sign_statebytes`](../crypto.lm2#L7669):**
+**Форма вызова [`crypto_sign_statebytes`](../crypto.lm2#L8565):**
 
 ```lm2
 crypto\libsodium\crypto_sign_statebytes()
@@ -16987,17 +18089,19 @@ crypto\libsodium\crypto_sign_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_sign_state` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_sign_state` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_update ( crypto_sign_state * state , const unsigned char * m , unsigned long long mlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_update`](../crypto.lm2#L5747):**
+**Форма вызова [`crypto_sign_update`](../crypto.lm2#L3942):**
 
 ```lm2
 crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
@@ -17017,18 +18121,20 @@ crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sig` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
-| `pk` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `sig` | `const_uchar_ptr` | — |
+| `m` | `const_uchar_ptr` | — |
+| `mlen` | `ulonglong` | — |
+| `pk` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_sign_verify_detached ( const unsigned char * sig , const unsigned char * m , unsigned long long mlen , const unsigned char * pk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ( 1 , 4 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_sign_verify_detached`](../crypto.lm2#L2514):**
+**Форма вызова [`crypto_sign_verify_detached`](../crypto.lm2#L3189):**
 
 ```lm2
 crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
@@ -17048,18 +18154,20 @@ crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream`](../crypto.lm2#L2916):**
+**Форма вызова [`crypto_stream`](../crypto.lm2#L6360):**
 
 ```lm2
 crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
@@ -17077,10 +18185,12 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17088,9 +18198,9 @@ SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long lon
 
 ChaCha20 с одноразовым номером 64 и счетчиком 64, как это было изначально задумано.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20`](../crypto.lm2#L2925):**
+**Форма вызова [`crypto_stream_chacha20`](../crypto.lm2#L6371):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
@@ -17108,18 +18218,20 @@ crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf`](../crypto.lm2#L2933):**
+**Форма вызова [`crypto_stream_chacha20_ietf`](../crypto.lm2#L6381):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
@@ -17137,15 +18249,17 @@ crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_keybytes ( void )
 ```
 
 ChaCha20 с одноразовым номером 96 и счетчиком 32 (IETF)
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_keybytes`](../crypto.lm2#L7675):**
+**Форма вызова [`crypto_stream_chacha20_ietf_keybytes`](../crypto.lm2#L8571):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
@@ -17163,15 +18277,15 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_chacha20_ietf_KEYBYT_3dc7ee46c2` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_chacha20_ietf_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_chacha20_ietf_keygen ( unsigned char k [ crypto_stream_chacha20_ietf_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_keygen`](../crypto.lm2#L2127):**
+**Форма вызова [`crypto_stream_chacha20_ietf_keygen`](../crypto.lm2#L9795):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
@@ -17189,13 +18303,15 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_messagebytes_max`](../crypto.lm2#L7680):**
+**Форма вызова [`crypto_stream_chacha20_ietf_messagebytes_max`](../crypto.lm2#L8576):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
@@ -17215,13 +18331,15 @@ crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_noncebytes`](../crypto.lm2#L7685):**
+**Форма вызова [`crypto_stream_chacha20_ietf_noncebytes`](../crypto.lm2#L8581):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
@@ -17241,19 +18359,21 @@ crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_xor`](../crypto.lm2#L2689):**
+**Форма вызова [`crypto_stream_chacha20_ietf_xor`](../crypto.lm2#L5074):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen input_n input_k)
@@ -17271,20 +18391,22 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
-| `ic` | `c.uint32_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_ietf_NONCEBYTES bytes. |
+| `ic` | `uint32_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_ietf_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_ietf_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint32_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20_ietf_xor_ic`](../crypto.lm2#L3449):**
+**Форма вызова [`crypto_stream_chacha20_ietf_xor_ic`](../crypto.lm2#L5295):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -17302,13 +18424,15 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen i
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_keybytes`](../crypto.lm2#L7690):**
+**Форма вызова [`crypto_stream_chacha20_keybytes`](../crypto.lm2#L8586):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_keybytes()
@@ -17328,15 +18452,15 @@ crypto\libsodium\crypto_stream_chacha20_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_chacha20_KEYBYTES_6368347d73` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_chacha20_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_chacha20_keygen ( unsigned char k [ crypto_stream_chacha20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_chacha20_keygen`](../crypto.lm2#L2118):**
+**Форма вызова [`crypto_stream_chacha20_keygen`](../crypto.lm2#L9775):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
@@ -17354,13 +18478,15 @@ crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_messagebytes_max`](../crypto.lm2#L7695):**
+**Форма вызова [`crypto_stream_chacha20_messagebytes_max`](../crypto.lm2#L8591):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
@@ -17380,13 +18506,15 @@ crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_chacha20_noncebytes`](../crypto.lm2#L7700):**
+**Форма вызова [`crypto_stream_chacha20_noncebytes`](../crypto.lm2#L8596):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_noncebytes()
@@ -17406,19 +18534,21 @@ crypto\libsodium\crypto_stream_chacha20_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20_xor`](../crypto.lm2#L2698):**
+**Форма вызова [`crypto_stream_chacha20_xor`](../crypto.lm2#L5085):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -17436,20 +18566,22 @@ crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_chacha20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_chacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_chacha20_xor_ic`](../crypto.lm2#L3861):**
+**Форма вызова [`crypto_stream_chacha20_xor_ic`](../crypto.lm2#L5317):**
 
 ```lm2
 crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -17467,13 +18599,15 @@ crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_keybytes`](../crypto.lm2#L7705):**
+**Форма вызова [`crypto_stream_keybytes`](../crypto.lm2#L8601):**
 
 ```lm2
 crypto\libsodium\crypto_stream_keybytes()
@@ -17493,15 +18627,15 @@ crypto\libsodium\crypto_stream_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_KEYBYTES_54d574dfd0` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_keygen ( unsigned char k [ crypto_stream_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_keygen`](../crypto.lm2#L2109):**
+**Форма вызова [`crypto_stream_keygen`](../crypto.lm2#L9755):**
 
 ```lm2
 crypto\libsodium\crypto_stream_keygen(input_k)
@@ -17519,13 +18653,15 @@ crypto\libsodium\crypto_stream_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_messagebytes_max`](../crypto.lm2#L7710):**
+**Форма вызова [`crypto_stream_messagebytes_max`](../crypto.lm2#L8606):**
 
 ```lm2
 crypto\libsodium\crypto_stream_messagebytes_max()
@@ -17545,13 +18681,15 @@ crypto\libsodium\crypto_stream_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_noncebytes`](../crypto.lm2#L7715):**
+**Форма вызова [`crypto_stream_noncebytes`](../crypto.lm2#L8611):**
 
 ```lm2
 crypto\libsodium\crypto_stream_noncebytes()
@@ -17571,13 +18709,15 @@ crypto\libsodium\crypto_stream_noncebytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * crypto_stream_primitive ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`crypto_stream_primitive`](../crypto.lm2#L6145):**
+**Форма вызова [`crypto_stream_primitive`](../crypto.lm2#L7084):**
 
 ```lm2
 crypto\libsodium\crypto_stream_primitive()
@@ -17597,18 +18737,20 @@ crypto\libsodium\crypto_stream_primitive()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa20`](../crypto.lm2#L2941):**
+**Форма вызова [`crypto_stream_salsa20`](../crypto.lm2#L6391):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
@@ -17626,10 +18768,12 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa2012_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa2012_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
@@ -17637,9 +18781,9 @@ SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long lo
 
 версия 20140420 DJ Bernstein Общественное достояние.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa2012`](../crypto.lm2#L2950):**
+**Форма вызова [`crypto_stream_salsa2012`](../crypto.lm2#L6402):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
@@ -17657,13 +18801,15 @@ crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa2012_keybytes`](../crypto.lm2#L7720):**
+**Форма вызова [`crypto_stream_salsa2012_keybytes`](../crypto.lm2#L8616):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_keybytes()
@@ -17683,15 +18829,15 @@ crypto\libsodium\crypto_stream_salsa2012_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa2012_KEYBYTES_9a45ec4eac` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa2012_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa2012_keygen ( unsigned char k [ crypto_stream_salsa2012_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_salsa2012_keygen`](../crypto.lm2#L2136):**
+**Форма вызова [`crypto_stream_salsa2012_keygen`](../crypto.lm2#L9815):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
@@ -17709,13 +18855,15 @@ crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa2012_messagebytes_max`](../crypto.lm2#L7725):**
+**Форма вызова [`crypto_stream_salsa2012_messagebytes_max`](../crypto.lm2#L8621):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
@@ -17735,13 +18883,15 @@ crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa2012_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa2012_noncebytes`](../crypto.lm2#L7730):**
+**Форма вызова [`crypto_stream_salsa2012_noncebytes`](../crypto.lm2#L8626):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_noncebytes()
@@ -17761,19 +18911,21 @@ crypto\libsodium\crypto_stream_salsa2012_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa2012_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa2012_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa2012_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa2012_xor`](../crypto.lm2#L2707):**
+**Форма вызова [`crypto_stream_salsa2012_xor`](../crypto.lm2#L5096):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n input_k)
@@ -17791,10 +18943,12 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa208_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa208_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
@@ -17802,9 +18956,9 @@ SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long lon
 
 LCOV_EXCL_START
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa208`](../crypto.lm2#L2959):**
+**Форма вызова [`crypto_stream_salsa208`](../crypto.lm2#L6413):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
@@ -17822,15 +18976,17 @@ crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
 LCOV_EXCL_START
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa208_keybytes`](../crypto.lm2#L7736):**
+**Форма вызова [`crypto_stream_salsa208_keybytes`](../crypto.lm2#L8632):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_keybytes()
@@ -17848,15 +19004,15 @@ crypto\libsodium\crypto_stream_salsa208_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa208_KEYBYTES_95d3e3dc57` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa208_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa208_keygen ( unsigned char k [ crypto_stream_salsa208_KEYBYTES ] ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_salsa208_keygen`](../crypto.lm2#L2145):**
+**Форма вызова [`crypto_stream_salsa208_keygen`](../crypto.lm2#L9835):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
@@ -17874,13 +19030,15 @@ crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_messagebytes_max ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa208_messagebytes_max`](../crypto.lm2#L7741):**
+**Форма вызова [`crypto_stream_salsa208_messagebytes_max`](../crypto.lm2#L8637):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
@@ -17900,13 +19058,15 @@ crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_noncebytes ( void ) __attribute__ ( ( deprecated ) )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa208_noncebytes`](../crypto.lm2#L7746):**
+**Форма вызова [`crypto_stream_salsa208_noncebytes`](../crypto.lm2#L8642):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_noncebytes()
@@ -17926,19 +19086,21 @@ crypto\libsodium\crypto_stream_salsa208_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa208_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa208_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa208_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa208_xor`](../crypto.lm2#L2716):**
+**Форма вызова [`crypto_stream_salsa208_xor`](../crypto.lm2#L5107):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n input_k)
@@ -17956,13 +19118,15 @@ crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n i
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa20_keybytes`](../crypto.lm2#L7751):**
+**Форма вызова [`crypto_stream_salsa20_keybytes`](../crypto.lm2#L8647):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_keybytes()
@@ -17982,15 +19146,15 @@ crypto\libsodium\crypto_stream_salsa20_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_salsa20_KEYBYTES_fe2f507d90` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_salsa20_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_salsa20_keygen ( unsigned char k [ crypto_stream_salsa20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_salsa20_keygen`](../crypto.lm2#L2154):**
+**Форма вызова [`crypto_stream_salsa20_keygen`](../crypto.lm2#L9855):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
@@ -18008,13 +19172,15 @@ crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa20_messagebytes_max`](../crypto.lm2#L7756):**
+**Форма вызова [`crypto_stream_salsa20_messagebytes_max`](../crypto.lm2#L8652):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
@@ -18034,13 +19200,15 @@ crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa20_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_salsa20_noncebytes`](../crypto.lm2#L7761):**
+**Форма вызова [`crypto_stream_salsa20_noncebytes`](../crypto.lm2#L8657):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_noncebytes()
@@ -18060,19 +19228,21 @@ crypto\libsodium\crypto_stream_salsa20_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa20_xor`](../crypto.lm2#L2725):**
+**Форма вызова [`crypto_stream_salsa20_xor`](../crypto.lm2#L5118):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -18090,20 +19260,22 @@ crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_salsa20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_salsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_salsa20_xor_ic`](../crypto.lm2#L3871):**
+**Форма вызова [`crypto_stream_salsa20_xor_ic`](../crypto.lm2#L5329):**
 
 ```lm2
 crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18121,18 +19293,20 @@ crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xchacha20`](../crypto.lm2#L2967):**
+**Форма вызова [`crypto_stream_xchacha20`](../crypto.lm2#L6423):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
@@ -18150,13 +19324,15 @@ crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xchacha20_keybytes`](../crypto.lm2#L7766):**
+**Форма вызова [`crypto_stream_xchacha20_keybytes`](../crypto.lm2#L8662):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_keybytes()
@@ -18176,15 +19352,15 @@ crypto\libsodium\crypto_stream_xchacha20_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_xchacha20_KEYBYTES_8a36c20cce` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_xchacha20_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_xchacha20_keygen ( unsigned char k [ crypto_stream_xchacha20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_xchacha20_keygen`](../crypto.lm2#L2163):**
+**Форма вызова [`crypto_stream_xchacha20_keygen`](../crypto.lm2#L9875):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
@@ -18202,13 +19378,15 @@ crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xchacha20_messagebytes_max`](../crypto.lm2#L7771):**
+**Форма вызова [`crypto_stream_xchacha20_messagebytes_max`](../crypto.lm2#L8667):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
@@ -18228,13 +19406,15 @@ crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xchacha20_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xchacha20_noncebytes`](../crypto.lm2#L7776):**
+**Форма вызова [`crypto_stream_xchacha20_noncebytes`](../crypto.lm2#L8672):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_noncebytes()
@@ -18254,19 +19434,21 @@ crypto\libsodium\crypto_stream_xchacha20_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xchacha20_xor`](../crypto.lm2#L2734):**
+**Форма вызова [`crypto_stream_xchacha20_xor`](../crypto.lm2#L5129):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n input_k)
@@ -18284,20 +19466,22 @@ crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xchacha20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xchacha20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xchacha20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xchacha20_xor_ic`](../crypto.lm2#L3881):**
+**Форма вызова [`crypto_stream_xchacha20_xor_ic`](../crypto.lm2#L5341):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18315,19 +19499,21 @@ crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xor`](../crypto.lm2#L2743):**
+**Форма вызова [`crypto_stream_xor`](../crypto.lm2#L5138):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
@@ -18345,18 +19531,20 @@ crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для сгенерированного keystream. |
-| `clen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes keystream, создаваемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для сгенерированного keystream. |
+| `clen` | `ulonglong` | [in] Число bytes keystream, создаваемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xsalsa20`](../crypto.lm2#L2975):**
+**Форма вызова [`crypto_stream_xsalsa20`](../crypto.lm2#L6433):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
@@ -18374,13 +19562,15 @@ crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_keybytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xsalsa20_keybytes`](../crypto.lm2#L7781):**
+**Форма вызова [`crypto_stream_xsalsa20_keybytes`](../crypto.lm2#L8677):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_keybytes()
@@ -18400,15 +19590,15 @@ crypto\libsodium\crypto_stream_xsalsa20_keybytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `k` | `c.lmx_base_libsodium_unsigned_char_crypto_stream_xsalsa20_KEYBYTES_f087699e48` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `k` | `unsigned_char_array_crypto_stream_xsalsa20_KEYBYTES` | [out] Output buffer для случайно сгенерированного secret key. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
 
 ```c
 SODIUM_EXPORT void crypto_stream_xsalsa20_keygen ( unsigned char k [ crypto_stream_xsalsa20_KEYBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`crypto_stream_xsalsa20_keygen`](../crypto.lm2#L2172):**
+**Форма вызова [`crypto_stream_xsalsa20_keygen`](../crypto.lm2#L9895):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
@@ -18426,13 +19616,15 @@ crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_messagebytes_max ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xsalsa20_messagebytes_max`](../crypto.lm2#L7786):**
+**Форма вызова [`crypto_stream_xsalsa20_messagebytes_max`](../crypto.lm2#L8682):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
@@ -18452,13 +19644,15 @@ crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_stream_xsalsa20_noncebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_stream_xsalsa20_noncebytes`](../crypto.lm2#L7791):**
+**Форма вызова [`crypto_stream_xsalsa20_noncebytes`](../crypto.lm2#L8687):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
@@ -18478,19 +19672,21 @@ crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20_xor ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 5 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xsalsa20_xor`](../crypto.lm2#L2752):**
+**Форма вызова [`crypto_stream_xsalsa20_xor`](../crypto.lm2#L5149):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n input_k)
@@ -18508,20 +19704,22 @@ crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | [out] Output buffer для результата XOR входных bytes и keystream. |
-| `m` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
-| `mlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
-| `ic` | `c.uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
-| `k` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+| `c` | `@uchar` | [out] Output buffer для результата XOR входных bytes и keystream. |
+| `m` | `const_uchar_ptr` | [in] Входные bytes plaintext или ciphertext для XOR с keystream. |
+| `mlen` | `ulonglong` | [in] Число bytes, обрабатываемых из m и записываемых в c. |
+| `n` | `const_uchar_ptr` | [in] Nonce для этой операции. Требуется crypto_stream_xsalsa20_NONCEBYTES bytes. |
+| `ic` | `uint64_t` | [in] Начальное значение stream block counter; это index блока, а не byte offset. |
+| `k` | `const_uchar_ptr` | [in] Secret key для этой операции. Требуется crypto_stream_xsalsa20_KEYBYTES bytes. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_stream_xsalsa20_xor_ic ( unsigned char * c , const unsigned char * m , unsigned long long mlen , const unsigned char * n , uint64_t ic , const unsigned char * k ) __attribute__ ( ( nonnull ( 1 , 4 , 6 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_stream_xsalsa20_xor_ic`](../crypto.lm2#L3891):**
+**Форма вызова [`crypto_stream_xsalsa20_xor_ic`](../crypto.lm2#L5353):**
 
 ```lm2
 crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_n input_ic input_k)
@@ -18539,16 +19737,18 @@ crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_16 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify_16`](../crypto.lm2#L1787):**
+**Форма вызова [`crypto_verify_16`](../crypto.lm2#L2337):**
 
 ```lm2
 crypto\libsodium\crypto_verify_16(input_x input_y)
@@ -18568,13 +19768,15 @@ crypto\libsodium\crypto_verify_16(input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_16_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_verify_16_bytes`](../crypto.lm2#L7796):**
+**Форма вызова [`crypto_verify_16_bytes`](../crypto.lm2#L8692):**
 
 ```lm2
 crypto\libsodium\crypto_verify_16_bytes()
@@ -18594,16 +19796,18 @@ crypto\libsodium\crypto_verify_16_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_32 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify_32`](../crypto.lm2#L1793):**
+**Форма вызова [`crypto_verify_32`](../crypto.lm2#L2343):**
 
 ```lm2
 crypto\libsodium\crypto_verify_32(input_x input_y)
@@ -18623,13 +19827,15 @@ crypto\libsodium\crypto_verify_32(input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_32_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_verify_32_bytes`](../crypto.lm2#L7801):**
+**Форма вызова [`crypto_verify_32_bytes`](../crypto.lm2#L8697):**
 
 ```lm2
 crypto\libsodium\crypto_verify_32_bytes()
@@ -18649,16 +19855,18 @@ crypto\libsodium\crypto_verify_32_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `y` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `x` | `const_uchar_ptr` | — |
+| `y` | `const_uchar_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_verify_64 ( const unsigned char * x , const unsigned char * y ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_verify_64`](../crypto.lm2#L1799):**
+**Форма вызова [`crypto_verify_64`](../crypto.lm2#L2349):**
 
 ```lm2
 crypto\libsodium\crypto_verify_64(input_x input_y)
@@ -18678,13 +19886,15 @@ crypto\libsodium\crypto_verify_64(input_x input_y)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_verify_64_bytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_verify_64_bytes`](../crypto.lm2#L7806):**
+**Форма вызова [`crypto_verify_64_bytes`](../crypto.lm2#L8702):**
 
 ```lm2
 crypto\libsodium\crypto_verify_64_bytes()
@@ -18704,18 +19914,20 @@ crypto\libsodium\crypto_verify_64_bytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake128`](../crypto.lm2#L4538):**
+**Форма вызова [`crypto_xof_shake128`](../crypto.lm2#L6227):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
@@ -18735,13 +19947,15 @@ crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake128_blockbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_shake128_blockbytes`](../crypto.lm2#L7811):**
+**Форма вызова [`crypto_xof_shake128_blockbytes`](../crypto.lm2#L8707):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_blockbytes()
@@ -18761,13 +19975,15 @@ crypto\libsodium\crypto_xof_shake128_blockbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_shake128_domain_standard ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_xof_shake128_domain_standard`](../crypto.lm2#L6173):**
+**Форма вызова [`crypto_xof_shake128_domain_standard`](../crypto.lm2#L8770):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_domain_standard()
@@ -18787,15 +20003,17 @@ crypto\libsodium\crypto_xof_shake128_domain_standard()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_init ( crypto_xof_shake128_state * state ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake128_init`](../crypto.lm2#L7979):**
+**Форма вызова [`crypto_xof_shake128_init`](../crypto.lm2#L8918):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_init(input_state)
@@ -18815,16 +20033,18 @@ crypto\libsodium\crypto_xof_shake128_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `domain` | `uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_init_with_domain ( crypto_xof_shake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake128_init_with_domain`](../crypto.lm2#L5817):**
+**Форма вызова [`crypto_xof_shake128_init_with_domain`](../crypto.lm2#L3998):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
@@ -18844,17 +20064,19 @@ crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_squeeze ( crypto_xof_shake128_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake128_squeeze`](../crypto.lm2#L5805):**
+**Форма вызова [`crypto_xof_shake128_squeeze`](../crypto.lm2#L3986):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
@@ -18874,13 +20096,15 @@ crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake128_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_shake128_statebytes`](../crypto.lm2#L7816):**
+**Форма вызова [`crypto_xof_shake128_statebytes`](../crypto.lm2#L8712):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_statebytes()
@@ -18900,17 +20124,19 @@ crypto\libsodium\crypto_xof_shake128_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake128_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_shake128_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake128_update ( crypto_xof_shake128_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake128_update`](../crypto.lm2#L5791):**
+**Форма вызова [`crypto_xof_shake128_update`](../crypto.lm2#L3972):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
@@ -18930,10 +20156,12 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -18941,9 +20169,9 @@ SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , co
 
 Одноразовый API
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake256`](../crypto.lm2#L4547):**
+**Форма вызова [`crypto_xof_shake256`](../crypto.lm2#L6236):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
@@ -18961,13 +20189,15 @@ crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake256_blockbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_shake256_blockbytes`](../crypto.lm2#L7821):**
+**Форма вызова [`crypto_xof_shake256_blockbytes`](../crypto.lm2#L8717):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_blockbytes()
@@ -18987,13 +20217,15 @@ crypto\libsodium\crypto_xof_shake256_blockbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_shake256_domain_standard ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_xof_shake256_domain_standard`](../crypto.lm2#L6178):**
+**Форма вызова [`crypto_xof_shake256_domain_standard`](../crypto.lm2#L8775):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_domain_standard()
@@ -19013,7 +20245,9 @@ crypto\libsodium\crypto_xof_shake256_domain_standard()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state ) __attribute__ ( ( nonnull ) )
@@ -19021,9 +20255,9 @@ SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state )
 
 Потоковая передача API со стандартным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake256_init`](../crypto.lm2#L7990):**
+**Форма вызова [`crypto_xof_shake256_init`](../crypto.lm2#L8929):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_init(input_state)
@@ -19041,8 +20275,10 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `domain` | `uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19050,9 +20286,9 @@ SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_sta
 
 Потоковая передача API с личным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake256_init_with_domain`](../crypto.lm2#L5858):**
+**Форма вызова [`crypto_xof_shake256_init_with_domain`](../crypto.lm2#L4039):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
@@ -19070,17 +20306,19 @@ crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_squeeze ( crypto_xof_shake256_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake256_squeeze`](../crypto.lm2#L5845):**
+**Форма вызова [`crypto_xof_shake256_squeeze`](../crypto.lm2#L4026):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
@@ -19100,13 +20338,15 @@ crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_shake256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_shake256_statebytes`](../crypto.lm2#L7826):**
+**Форма вызова [`crypto_xof_shake256_statebytes`](../crypto.lm2#L8722):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_statebytes()
@@ -19126,17 +20366,19 @@ crypto\libsodium\crypto_xof_shake256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_shake256_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_shake256_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_update ( crypto_xof_shake256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_shake256_update`](../crypto.lm2#L5831):**
+**Форма вызова [`crypto_xof_shake256_update`](../crypto.lm2#L4012):**
 
 ```lm2
 crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
@@ -19156,10 +20398,12 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19167,9 +20411,9 @@ SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen
 
 Одноразовый API
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake128`](../crypto.lm2#L4556):**
+**Форма вызова [`crypto_xof_turboshake128`](../crypto.lm2#L6245):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
@@ -19187,13 +20431,15 @@ crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake128_blockbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_turboshake128_blockbytes`](../crypto.lm2#L7831):**
+**Форма вызова [`crypto_xof_turboshake128_blockbytes`](../crypto.lm2#L8727):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_blockbytes()
@@ -19213,13 +20459,15 @@ crypto\libsodium\crypto_xof_turboshake128_blockbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_turboshake128_domain_standard ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_xof_turboshake128_domain_standard`](../crypto.lm2#L6183):**
+**Форма вызова [`crypto_xof_turboshake128_domain_standard`](../crypto.lm2#L8780):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_domain_standard()
@@ -19239,7 +20487,9 @@ crypto\libsodium\crypto_xof_turboshake128_domain_standard()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state * state ) __attribute__ ( ( nonnull ) )
@@ -19247,9 +20497,9 @@ SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state
 
 Потоковая передача API со стандартным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake128_init`](../crypto.lm2#L8001):**
+**Форма вызова [`crypto_xof_turboshake128_init`](../crypto.lm2#L8940):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_init(input_state)
@@ -19267,8 +20517,10 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `domain` | `uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turboshake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19276,9 +20528,9 @@ SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turbosh
 
 Потоковая передача API с личным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../crypto.lm2#L5899):**
+**Форма вызова [`crypto_xof_turboshake128_init_with_domain`](../crypto.lm2#L4080):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
@@ -19296,17 +20548,19 @@ crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_dom
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_squeeze ( crypto_xof_turboshake128_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake128_squeeze`](../crypto.lm2#L5886):**
+**Форма вызова [`crypto_xof_turboshake128_squeeze`](../crypto.lm2#L4067):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
@@ -19326,13 +20580,15 @@ crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_ou
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake128_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_turboshake128_statebytes`](../crypto.lm2#L7836):**
+**Форма вызова [`crypto_xof_turboshake128_statebytes`](../crypto.lm2#L8732):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_statebytes()
@@ -19352,17 +20608,19 @@ crypto\libsodium\crypto_xof_turboshake128_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake128_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_turboshake128_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_update ( crypto_xof_turboshake128_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake128_update`](../crypto.lm2#L5872):**
+**Форма вызова [`crypto_xof_turboshake128_update`](../crypto.lm2#L4053):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
@@ -19382,10 +20640,12 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -19393,9 +20653,9 @@ SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen
 
 Одноразовый API
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake256`](../crypto.lm2#L4565):**
+**Форма вызова [`crypto_xof_turboshake256`](../crypto.lm2#L6254):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
@@ -19413,13 +20673,15 @@ crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake256_blockbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_turboshake256_blockbytes`](../crypto.lm2#L7841):**
+**Форма вызова [`crypto_xof_turboshake256_blockbytes`](../crypto.lm2#L8737):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_blockbytes()
@@ -19439,13 +20701,15 @@ crypto\libsodium\crypto_xof_turboshake256_blockbytes()
 
 Без аргументов.
 
+**Тип результата LMX:** `uchar`.
+
 ```c
 SODIUM_EXPORT unsigned char crypto_xof_turboshake256_domain_standard ( void )
 ```
 
-**Native result:** `unsigned char`.
+**Нативный результат:** `unsigned char`.
 
-**Форма вызова [`crypto_xof_turboshake256_domain_standard`](../crypto.lm2#L6188):**
+**Форма вызова [`crypto_xof_turboshake256_domain_standard`](../crypto.lm2#L8785):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_domain_standard()
@@ -19465,7 +20729,9 @@ crypto\libsodium\crypto_xof_turboshake256_domain_standard()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state * state ) __attribute__ ( ( nonnull ) )
@@ -19473,9 +20739,9 @@ SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state
 
 Потоковая передача API со стандартным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake256_init`](../crypto.lm2#L8012):**
+**Форма вызова [`crypto_xof_turboshake256_init`](../crypto.lm2#L8951):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_init(input_state)
@@ -19493,8 +20759,10 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `domain` | `c.lmx_base_libsodium_unsigned_char_6c1fd41977` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `domain` | `uchar` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turboshake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
@@ -19502,9 +20770,9 @@ SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turbosh
 
 Потоковая передача API с личным доменом
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../crypto.lm2#L5940):**
+**Форма вызова [`crypto_xof_turboshake256_init_with_domain`](../crypto.lm2#L4121):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
@@ -19522,17 +20790,19 @@ crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_dom
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `out` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `out` | `@uchar` | — |
 | `outlen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_squeeze ( crypto_xof_turboshake256_state * state , unsigned char * out , size_t outlen ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake256_squeeze`](../crypto.lm2#L5927):**
+**Форма вызова [`crypto_xof_turboshake256_squeeze`](../crypto.lm2#L4108):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
@@ -19552,13 +20822,15 @@ crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_ou
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t crypto_xof_turboshake256_statebytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`crypto_xof_turboshake256_statebytes`](../crypto.lm2#L7846):**
+**Форма вызова [`crypto_xof_turboshake256_statebytes`](../crypto.lm2#L8742):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_statebytes()
@@ -19578,17 +20850,19 @@ crypto\libsodium\crypto_xof_turboshake256_statebytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.crypto_xof_turboshake256_state` | — |
-| `in` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `inlen` | `c.lmx_base_libsodium_unsigned_long_long_c932660570` | — |
+| `state` | `@crypto_xof_turboshake256_state` | — |
+| `in` | `const_uchar_ptr` | — |
+| `inlen` | `ulonglong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_update ( crypto_xof_turboshake256_state * state , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`crypto_xof_turboshake256_update`](../crypto.lm2#L5913):**
+**Форма вызова [`crypto_xof_turboshake256_update`](../crypto.lm2#L4094):**
 
 ```lm2
 crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
@@ -19608,8 +20882,8 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `buf_len` | `c.lmx_base_libsodium_readonly_unsigned_long_long_0fab5cba91` | — |
+| `buf` | `uchar_ptr_const` | — |
+| `buf_len` | `const_ulonglong` | — |
 
 ```c
 SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long long buf_len ) __attribute__ ( ( nonnull ) )
@@ -19617,9 +20891,9 @@ SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long
 
 -- Интерфейс совместимости с NaCl --
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`randombytes`](../random.lm2#L355):**
+**Форма вызова [`randombytes`](../random.lm2#L515):**
 
 ```lm2
 random\libsodium\randombytes(input_buf input_buf_len)
@@ -19637,16 +20911,16 @@ random\libsodium\randombytes(input_buf input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `buf` | `void_ptr_const` | — |
+| `size` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void randombytes_buf ( void * const buf , const size_t size ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`randombytes_buf`](../random.lm2#L366):**
+**Форма вызова [`randombytes_buf`](../random.lm2#L526):**
 
 ```lm2
 random\libsodium\randombytes_buf(input_buf input_size)
@@ -19666,17 +20940,17 @@ random\libsodium\randombytes_buf(input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `seed` | `c.lmx_base_libsodium_readonly_unsigned_char_randombytes_SEEDBYTES_2f8342ffb0` | — |
+| `buf` | `void_ptr_const` | — |
+| `size` | `const_size_t` | — |
+| `seed` | `const_unsigned_char_array_randombytes_SEEDBYTES` | — |
 
 ```c
 SODIUM_EXPORT void randombytes_buf_deterministic ( void * const buf , const size_t size , const unsigned char seed [ randombytes_SEEDBYTES ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`randombytes_buf_deterministic`](../random.lm2#L379):**
+**Форма вызова [`randombytes_buf_deterministic`](../random.lm2#L539):**
 
 ```lm2
 random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
@@ -19696,13 +20970,15 @@ random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int randombytes_close ( void )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`randombytes_close`](../random.lm2#L404):**
+**Форма вызова [`randombytes_close`](../random.lm2#L556):**
 
 ```lm2
 random\libsodium\randombytes_close()
@@ -19722,13 +20998,15 @@ random\libsodium\randombytes_close()
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 SODIUM_EXPORT const char * randombytes_implementation_name ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`randombytes_implementation_name`](../random.lm2#L388):**
+**Форма вызова [`randombytes_implementation_name`](../random.lm2#L548):**
 
 ```lm2
 random\libsodium\randombytes_implementation_name()
@@ -19748,13 +21026,15 @@ random\libsodium\randombytes_implementation_name()
 
 Без аргументов.
 
+**Тип результата LMX:** `uint32_t`.
+
 ```c
 SODIUM_EXPORT uint32_t randombytes_random ( void )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`randombytes_random`](../random.lm2#L396):**
+**Форма вызова [`randombytes_random`](../random.lm2#L572):**
 
 ```lm2
 random\libsodium\randombytes_random()
@@ -19774,13 +21054,15 @@ random\libsodium\randombytes_random()
 
 Без аргументов.
 
+**Тип результата LMX:** `size_t`.
+
 ```c
 SODIUM_EXPORT size_t randombytes_seedbytes ( void )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`randombytes_seedbytes`](../random.lm2#L412):**
+**Форма вызова [`randombytes_seedbytes`](../random.lm2#L564):**
 
 ```lm2
 random\libsodium\randombytes_seedbytes()
@@ -19800,15 +21082,17 @@ random\libsodium\randombytes_seedbytes()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `impl` | `c.lmx_base_libsodium_readonly_randombytes_implementation_67d697d769` | — |
+| `impl` | `@const_randombytes_implementation` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int randombytes_set_implementation ( const randombytes_implementation * impl ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`randombytes_set_implementation`](../random.lm2#L333):**
+**Форма вызова [`randombytes_set_implementation`](../random.lm2#L589):**
 
 ```lm2
 random\libsodium\randombytes_set_implementation(input_impl)
@@ -19832,9 +21116,9 @@ random\libsodium\randombytes_set_implementation(input_impl)
 SODIUM_EXPORT void randombytes_stir ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`randombytes_stir`](../random.lm2#L419):**
+**Форма вызова [`randombytes_stir`](../random.lm2#L579):**
 
 ```lm2
 random\libsodium\randombytes_stir()
@@ -19854,15 +21138,17 @@ random\libsodium\randombytes_stir()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `upper_bound` | `c.lmx_base_libsodium_readonly_uint32_t_c02f5ef615` | — |
+| `upper_bound` | `const_uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 SODIUM_EXPORT uint32_t randombytes_uniform ( const uint32_t upper_bound )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`randombytes_uniform`](../random.lm2#L343):**
+**Форма вызова [`randombytes_uniform`](../random.lm2#L493):**
 
 ```lm2
 random\libsodium\randombytes_uniform(input_upper_bound)
@@ -19882,17 +21168,17 @@ random\libsodium\randombytes_uniform(input_upper_bound)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `b` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `a` | `@uchar` | — |
+| `b` | `const_uchar_ptr` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_add ( unsigned char * a , const unsigned char * b , const size_t len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_add`](../crypto.lm2#L3743):**
+**Форма вызова [`sodium_add`](../crypto.lm2#L4357):**
 
 ```lm2
 crypto\libsodium\add(input_a input_b input_len)
@@ -19915,13 +21201,15 @@ crypto\libsodium\add(input_a input_b input_len)
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 SODIUM_EXPORT void * sodium_allocarray ( size_t count , size_t size ) __attribute__ ( ( malloc ) )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sodium_allocarray`](../crypto.lm2#L8024):**
+**Форма вызова [`sodium_allocarray`](../crypto.lm2#L9045):**
 
 ```lm2
 crypto\libsodium\allocarray(input_count input_size)
@@ -19941,22 +21229,24 @@ crypto\libsodium\allocarray(input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `bin_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `b64` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `b64_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `ignore` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `bin_len` | `c.lmx_base_libsodium_size_t_const_6caff87430` | — |
-| `b64_end` | `c.lmx_base_libsodium_readonly_char_const_0957d678ee` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `bin` | `uchar_ptr_const` | — |
+| `bin_maxlen` | `const_size_t` | — |
+| `b64` | `const_char_ptr_const` | — |
+| `b64_len` | `const_size_t` | — |
+| `ignore` | `const_char_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | — |
+| `b64_end` | `const_char_ptr_ptr_const` | — |
+| `variant` | `const_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_base642bin ( unsigned char * const bin , const size_t bin_maxlen , const char * const b64 , const size_t b64_len , const char * const ignore , size_t * const bin_len , const char * * const b64_end , const int variant ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_base642bin`](../crypto.lm2#L4737):**
+**Форма вызова [`sodium_base642bin`](../crypto.lm2#L6493):**
 
 ```lm2
 crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len input_ignore input_bin_len input_b64_end input_variant)
@@ -19976,16 +21266,18 @@ crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `bin_len` | `const_size_t` | — |
+| `variant` | `const_int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 SODIUM_EXPORT size_t sodium_base64_encoded_len ( const size_t bin_len , const int variant )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`sodium_base64_encoded_len`](../crypto.lm2#L2409):**
+**Форма вызова [`sodium_base64_encoded_len`](../crypto.lm2#L3070):**
 
 ```lm2
 crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
@@ -20005,19 +21297,21 @@ crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b64` | `c.lmx_base_libsodium_char_const_5e35992f87` | — |
-| `b64_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `variant` | `c.lmx_base_libsodium_readonly_int_cc8eb533e5` | — |
+| `b64` | `char_ptr_const` | — |
+| `b64_maxlen` | `const_size_t` | — |
+| `bin` | `const_uchar_ptr_const` | — |
+| `bin_len` | `const_size_t` | — |
+| `variant` | `const_int` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2base64 ( char * const b64 , const size_t b64_maxlen , const unsigned char * const bin , const size_t bin_len , const int variant ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`sodium_bin2base64`](../crypto.lm2#L2201):**
+**Форма вызова [`sodium_bin2base64`](../crypto.lm2#L2988):**
 
 ```lm2
 crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len input_variant)
@@ -20037,10 +21331,12 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `hex` | `c.lmx_base_libsodium_char_const_5e35992f87` | — |
-| `hex_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_const_261bf34d7d` | — |
-| `bin_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `hex` | `char_ptr_const` | — |
+| `hex_maxlen` | `const_size_t` | — |
+| `bin` | `const_uchar_ptr_const` | — |
+| `bin_len` | `const_size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen , const unsigned char * const bin , const size_t bin_len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -20048,9 +21344,9 @@ SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen
 
 Получено из исходного кода CodesInChaos.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`sodium_bin2hex`](../crypto.lm2#L2218):**
+**Форма вызова [`sodium_bin2hex`](../crypto.lm2#L2970):**
 
 ```lm2
 crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
@@ -20070,15 +21366,17 @@ crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
 |---|---|---|
 | `ip` | `@char` | — |
 | `ip_maxlen` | `size_t` | — |
-| `bin` | `c.lmx_base_libsodium_readonly_unsigned_char_16_4bae3cd534` | — |
+| `bin` | `const_uchar_array_16_parameter` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 SODIUM_EXPORT char * sodium_bin2ip ( char * ip , size_t ip_maxlen , const unsigned char bin [ 16 ] ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`sodium_bin2ip`](../crypto.lm2#L5954):**
+**Форма вызова [`sodium_bin2ip`](../crypto.lm2#L3245):**
 
 ```lm2
 crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
@@ -20098,9 +21396,11 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b1_` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `b2_` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `b1_` | `const_uchar_ptr` | — |
+| `b2_` | `const_uchar_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned char * b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
@@ -20108,9 +21408,9 @@ SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned ch
 
 sodium_compare() возвращает -1, если b1_ < b2_, 1 , если b1_ > b2_  и 0, если b1_ == b2_ . Он подходит для лексикографических сравнений или для сравнения одноразовых номеров и счетчиков, хранящихся в format с прямым порядком байтов. Однако он медленнее, чем sodium_memcmp().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_compare`](../crypto.lm2#L2531):**
+**Форма вызова [`sodium_compare`](../crypto.lm2#L3099):**
 
 ```lm2
 crypto\libsodium\compare(input_b1_ input_b2_ input_len)
@@ -20134,9 +21434,9 @@ crypto\libsodium\compare(input_b1_ input_b2_ input_len)
 SODIUM_EXPORT void sodium_free ( void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_free`](../crypto.lm2#L7881):**
+**Форма вызова [`sodium_free`](../crypto.lm2#L8820):**
 
 ```lm2
 crypto\libsodium\free(input_ptr)
@@ -20156,21 +21456,23 @@ crypto\libsodium\free(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_const_fb410c15f8` | — |
-| `bin_maxlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `hex` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `hex_len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
-| `ignore` | `c.lmx_base_libsodium_readonly_char_const_5fe743e24c` | — |
-| `bin_len` | `c.lmx_base_libsodium_size_t_const_6caff87430` | — |
-| `hex_end` | `c.lmx_base_libsodium_readonly_char_const_0957d678ee` | — |
+| `bin` | `uchar_ptr_const` | — |
+| `bin_maxlen` | `const_size_t` | — |
+| `hex` | `const_char_ptr_const` | — |
+| `hex_len` | `const_size_t` | — |
+| `ignore` | `const_char_ptr_const` | — |
+| `bin_len` | `size_t_ptr_const` | — |
+| `hex_end` | `const_char_ptr_ptr_const` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_hex2bin ( unsigned char * const bin , const size_t bin_maxlen , const char * const hex , const size_t hex_len , const char * const ignore , size_t * const bin_len , const char * * const hex_end ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_hex2bin`](../crypto.lm2#L4641):**
+**Форма вызова [`sodium_hex2bin`](../crypto.lm2#L6469):**
 
 ```lm2
 crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len input_ignore input_bin_len input_hex_end)
@@ -20190,16 +21492,16 @@ crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `nlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `n` | `@uchar` | — |
+| `nlen` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_increment ( unsigned char * n , const size_t nlen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_increment`](../crypto.lm2#L4264):**
+**Форма вызова [`sodium_increment`](../crypto.lm2#L4166):**
 
 ```lm2
 crypto\libsodium\increment(input_n input_nlen)
@@ -20219,13 +21521,15 @@ crypto\libsodium\increment(input_n input_nlen)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_init ( void ) __attribute__ ( ( warn_unused_result ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_init`](../crypto.lm2#L6226):**
+**Форма вызова [`sodium_init`](../crypto.lm2#L7122):**
 
 ```lm2
 crypto\libsodium\init()
@@ -20245,17 +21549,19 @@ crypto\libsodium\init()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `bin` | `c.lmx_base_libsodium_unsigned_char_16_0353fa6f17` | — |
-| `ip` | `c.lmx_base_libsodium_readonly_char_08ed7024d0` | — |
+| `bin` | `uchar_array_16_parameter` | — |
+| `ip` | `const_char_ptr` | — |
 | `ip_len_` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_ip2bin ( unsigned char bin [ 16 ] , const char * ip , size_t ip_len_ ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_ip2bin`](../crypto.lm2#L2573):**
+**Форма вызова [`sodium_ip2bin`](../crypto.lm2#L6447):**
 
 ```lm2
 crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
@@ -20275,16 +21581,18 @@ crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `nlen` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `n` | `const_uchar_ptr` | — |
+| `nlen` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_is_zero ( const unsigned char * n , const size_t nlen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_is_zero`](../crypto.lm2#L2543):**
+**Форма вызова [`sodium_is_zero`](../crypto.lm2#L3082):**
 
 ```lm2
 crypto\libsodium\is_zero(input_n input_nlen)
@@ -20304,7 +21612,9 @@ crypto\libsodium\is_zero(input_n input_nlen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `size` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `size` | `const_size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 SODIUM_EXPORT void * sodium_malloc ( const size_t size ) __attribute__ ( ( malloc ) )
@@ -20333,9 +21643,9 @@ structure crypto_generichash_state упакована, ее длина равн�
 
 состояние = sodium_malloc(crypto_generichash_statebytes());
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`sodium_malloc`](../crypto.lm2#L1761):**
+**Форма вызова [`sodium_malloc`](../crypto.lm2#L2311):**
 
 ```lm2
 crypto\libsodium\malloc(input_size)
@@ -20353,9 +21663,11 @@ crypto\libsodium\malloc(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `b1_` | `c.lmx_base_libsodium_readonly_void_const_ac36329343` | — |
-| `b2_` | `c.lmx_base_libsodium_readonly_void_const_ac36329343` | — |
+| `b1_` | `const_void_ptr_const` | — |
+| `b2_` | `const_void_ptr_const` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
@@ -20363,9 +21675,9 @@ SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2
 
 предупреждение: sodium_memcmp() необходимо использовать для проверки равенства двух secret key за постоянное время. Он возвращает 0, если ключи равны, и -1, если они различаются. Эта function не предназначена для лексикографических сравнений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_memcmp`](../crypto.lm2#L2559):**
+**Форма вызова [`sodium_memcmp`](../crypto.lm2#L3231):**
 
 ```lm2
 crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
@@ -20383,8 +21695,8 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pnt` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `pnt` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
@@ -20392,9 +21704,9 @@ SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
 
 LCOV_EXCL_STOP
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_memzero`](../crypto.lm2#L5099):**
+**Форма вызова [`sodium_memzero`](../crypto.lm2#L6927):**
 
 ```lm2
 crypto\libsodium\memzero(input_pnt input_len)
@@ -20416,9 +21728,9 @@ crypto\libsodium\memzero(input_pnt input_len)
 SODIUM_EXPORT void sodium_misuse ( void ) __attribute__ ( ( noreturn ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_misuse`](../crypto.lm2#L7853):**
+**Форма вызова [`sodium_misuse`](../crypto.lm2#L8792):**
 
 ```lm2
 crypto\libsodium\misuse()
@@ -20438,16 +21750,18 @@ crypto\libsodium\misuse()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `addr` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_mlock ( void * const addr , const size_t len ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_mlock`](../crypto.lm2#L5082):**
+**Форма вызова [`sodium_mlock`](../crypto.lm2#L6910):**
 
 ```lm2
 crypto\libsodium\mlock(input_addr input_len)
@@ -20469,13 +21783,15 @@ crypto\libsodium\mlock(input_addr input_len)
 |---|---|---|
 | `ptr` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_noaccess ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_mprotect_noaccess`](../crypto.lm2#L7863):**
+**Форма вызова [`sodium_mprotect_noaccess`](../crypto.lm2#L8802):**
 
 ```lm2
 crypto\libsodium\mprotect_noaccess(input_ptr)
@@ -20497,13 +21813,15 @@ crypto\libsodium\mprotect_noaccess(input_ptr)
 |---|---|---|
 | `ptr` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_readonly ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_mprotect_readonly`](../crypto.lm2#L7868):**
+**Форма вызова [`sodium_mprotect_readonly`](../crypto.lm2#L8807):**
 
 ```lm2
 crypto\libsodium\mprotect_readonly(input_ptr)
@@ -20525,13 +21843,15 @@ crypto\libsodium\mprotect_readonly(input_ptr)
 |---|---|---|
 | `ptr` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 SODIUM_EXPORT int sodium_mprotect_readwrite ( void * ptr ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_mprotect_readwrite`](../crypto.lm2#L7873):**
+**Форма вызова [`sodium_mprotect_readwrite`](../crypto.lm2#L8812):**
 
 ```lm2
 crypto\libsodium\mprotect_readwrite(input_ptr)
@@ -20551,16 +21871,18 @@ crypto\libsodium\mprotect_readwrite(input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `addr` | `c.lmx_base_libsodium_void_const_b5a97409db` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `addr` | `void_ptr_const` | — |
+| `len` | `const_size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_munlock ( void * const addr , const size_t len ) __attribute__ ( ( nonnull ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_munlock`](../crypto.lm2#L5088):**
+**Форма вызова [`sodium_munlock`](../crypto.lm2#L6916):**
 
 ```lm2
 crypto\libsodium\munlock(input_addr input_len)
@@ -20581,18 +21903,20 @@ crypto\libsodium\munlock(input_addr input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `padded_buflen_p` | `@size_t` | — |
-| `buf` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
+| `buf` | `@uchar` | — |
 | `unpadded_buflen` | `size_t` | — |
 | `blocksize` | `size_t` | — |
 | `max_buflen` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_pad ( size_t * padded_buflen_p , unsigned char * buf , size_t unpadded_buflen , size_t blocksize , size_t max_buflen ) __attribute__ ( ( nonnull ( 2 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_pad`](../crypto.lm2#L5988):**
+**Форма вызова [`sodium_pad`](../crypto.lm2#L4155):**
 
 ```lm2
 crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input_blocksize input_max_buflen)
@@ -20612,13 +21936,15 @@ crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_aesni ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_aesni`](../crypto.lm2#L5997):**
+**Форма вызова [`sodium_runtime_has_aesni`](../crypto.lm2#L6936):**
 
 ```lm2
 crypto\libsodium\runtime_has_aesni()
@@ -20638,13 +21964,15 @@ crypto\libsodium\runtime_has_aesni()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_armcrypto ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_armcrypto`](../crypto.lm2#L6002):**
+**Форма вызова [`sodium_runtime_has_armcrypto`](../crypto.lm2#L6941):**
 
 ```lm2
 crypto\libsodium\runtime_has_armcrypto()
@@ -20664,13 +21992,15 @@ crypto\libsodium\runtime_has_armcrypto()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_avx`](../crypto.lm2#L6007):**
+**Форма вызова [`sodium_runtime_has_avx`](../crypto.lm2#L6946):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx()
@@ -20690,13 +22020,15 @@ crypto\libsodium\runtime_has_avx()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx2 ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_avx2`](../crypto.lm2#L6012):**
+**Форма вызова [`sodium_runtime_has_avx2`](../crypto.lm2#L6951):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx2()
@@ -20716,13 +22048,15 @@ crypto\libsodium\runtime_has_avx2()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_avx512f ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_avx512f`](../crypto.lm2#L6017):**
+**Форма вызова [`sodium_runtime_has_avx512f`](../crypto.lm2#L6956):**
 
 ```lm2
 crypto\libsodium\runtime_has_avx512f()
@@ -20742,13 +22076,15 @@ crypto\libsodium\runtime_has_avx512f()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_neon ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_neon`](../crypto.lm2#L6022):**
+**Форма вызова [`sodium_runtime_has_neon`](../crypto.lm2#L6961):**
 
 ```lm2
 crypto\libsodium\runtime_has_neon()
@@ -20768,13 +22104,15 @@ crypto\libsodium\runtime_has_neon()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_pclmul ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_pclmul`](../crypto.lm2#L6027):**
+**Форма вызова [`sodium_runtime_has_pclmul`](../crypto.lm2#L6966):**
 
 ```lm2
 crypto\libsodium\runtime_has_pclmul()
@@ -20794,13 +22132,15 @@ crypto\libsodium\runtime_has_pclmul()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_rdrand ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_rdrand`](../crypto.lm2#L6032):**
+**Форма вызова [`sodium_runtime_has_rdrand`](../crypto.lm2#L6971):**
 
 ```lm2
 crypto\libsodium\runtime_has_rdrand()
@@ -20820,13 +22160,15 @@ crypto\libsodium\runtime_has_rdrand()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse2 ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_sse2`](../crypto.lm2#L6037):**
+**Форма вызова [`sodium_runtime_has_sse2`](../crypto.lm2#L6976):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse2()
@@ -20846,13 +22188,15 @@ crypto\libsodium\runtime_has_sse2()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse3 ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_sse3`](../crypto.lm2#L6042):**
+**Форма вызова [`sodium_runtime_has_sse3`](../crypto.lm2#L6981):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse3()
@@ -20872,13 +22216,15 @@ crypto\libsodium\runtime_has_sse3()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_sse41 ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_sse41`](../crypto.lm2#L6047):**
+**Форма вызова [`sodium_runtime_has_sse41`](../crypto.lm2#L6986):**
 
 ```lm2
 crypto\libsodium\runtime_has_sse41()
@@ -20898,13 +22244,15 @@ crypto\libsodium\runtime_has_sse41()
 
 Без аргументов.
 
+**Тип результата LMX:** `SODIUM_EXPORT_WEAK_int`.
+
 ```c
 SODIUM_EXPORT_WEAK int sodium_runtime_has_ssse3 ( void )
 ```
 
-**Native result:** `SODIUM_EXPORT_WEAK int`.
+**Нативный результат:** `SODIUM_EXPORT_WEAK int`.
 
-**Форма вызова [`sodium_runtime_has_ssse3`](../crypto.lm2#L6052):**
+**Форма вызова [`sodium_runtime_has_ssse3`](../crypto.lm2#L6991):**
 
 ```lm2
 crypto\libsodium\runtime_has_ssse3()
@@ -20924,7 +22272,9 @@ crypto\libsodium\runtime_has_ssse3()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handler` | `c.lmx_base_libsodium_void_void_b3ff9afba6` | — |
+| `handler` | `sodium_set_misuse_handler_handler_callback` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
@@ -20932,9 +22282,9 @@ SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
 
 LCOV_EXCL_STOP
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_set_misuse_handler`](../crypto.lm2#L2183):**
+**Форма вызова [`sodium_set_misuse_handler`](../crypto.lm2#L9066):**
 
 ```lm2
 crypto\libsodium\set_misuse_handler(input_handler)
@@ -20952,15 +22302,15 @@ crypto\libsodium\set_misuse_handler(input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_stackzero ( const size_t len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_stackzero`](../crypto.lm2#L1751):**
+**Форма вызова [`sodium_stackzero`](../crypto.lm2#L2301):**
 
 ```lm2
 crypto\libsodium\stackzero(input_len)
@@ -20980,17 +22330,17 @@ crypto\libsodium\stackzero(input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libsodium_unsigned_char_a0f1b73eb7` | — |
-| `b` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
-| `len` | `c.lmx_base_libsodium_readonly_size_t_44d085b502` | — |
+| `a` | `@uchar` | — |
+| `b` | `const_uchar_ptr` | — |
+| `len` | `const_size_t` | — |
 
 ```c
 SODIUM_EXPORT void sodium_sub ( unsigned char * a , const unsigned char * b , const size_t len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`sodium_sub`](../crypto.lm2#L3750):**
+**Форма вызова [`sodium_sub`](../crypto.lm2#L4364):**
 
 ```lm2
 crypto\libsodium\sub(input_a input_b input_len)
@@ -21011,17 +22361,19 @@ crypto\libsodium\sub(input_a input_b input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `unpadded_buflen_p` | `@size_t` | — |
-| `buf` | `c.lmx_base_libsodium_readonly_unsigned_char_936083e7cc` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `padded_buflen` | `size_t` | — |
 | `blocksize` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 SODIUM_EXPORT int sodium_unpad ( size_t * unpadded_buflen_p , const unsigned char * buf , size_t padded_buflen , size_t blocksize ) __attribute__ ( ( nonnull ( 2 ) ) )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`sodium_unpad`](../crypto.lm2#L5970):**
+**Форма вызова [`sodium_unpad`](../crypto.lm2#L4137):**
 
 ```lm2
 crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen input_blocksize)

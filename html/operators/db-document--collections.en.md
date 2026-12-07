@@ -10,7 +10,7 @@ Group: `db\document`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| MongoDB C Driver | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L769) | BSON document construction plus MongoDB client APIs. |
+| MongoDB C Driver | [Help](../../docs/core_catalog/bindings/databases_mongo_c_driver.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L959) | BSON document construction plus MongoDB client APIs. |
 
 <a id="purpose-collections"></a>
 ## Collections, queries and indexes
@@ -28,9 +28,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `opts`, `options`, `read_prefs` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `index_name`, `new_db`, `new_name`, `drop_target_before_rename`, `models`, `n_models` | An index name, new database/collection name or index-model array and its count. The rename flag controls an existing destination collection. |
 
-- [`db\document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10011)
+- [`db\document\mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L12559)
 
-  **Call shape [`mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L10011):**
+  **Call shape [`mongoc_collection_copy`](../../docs/core_catalog/bindings/db.lm2#L12559):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_copy(input_collection)
@@ -38,13 +38,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L51)
+  Source: [mongoc-collection.h:51](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L51) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fd7f67a20ae99302).
 
-- [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6975)
+- [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6673)
 
-  **Call shape [`mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6975):**
+  **Call shape [`mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6673):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_create_indexes_with_opts(input_collection input_models input_n_models input_opts input_reply input_error)
@@ -52,11 +52,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L115)
+  Source: [mongoc-collection.h:115](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L115) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e7e22eab893f95).
 
-- [`db\document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L10031)
+- [`db\document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L12581)
 
   **Upstream usage excerpt:**
 
@@ -77,7 +77,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L10031):**
+  **Call shape [`mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L12581):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_destroy(input_collection)
@@ -89,9 +89,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0cd4e4a96e2dd26).
 
-- [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L7512)
+- [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L6202)
 
-  **Call shape [`mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L7512):**
+  **Call shape [`mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L6202):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_drop(input_collection input_error)
@@ -99,13 +99,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L89)
+  Source: [mongoc-collection.h:89](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L89) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8588330d9e8f8fa).
 
-- [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L7222)
+- [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L6078)
 
-  **Call shape [`mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L7222):**
+  **Call shape [`mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L6078):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_drop_index(input_collection input_index_name input_error)
@@ -113,13 +113,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L95)
+  Source: [mongoc-collection.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L95) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_750f8a87e87ad38a).
 
-- [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7238)
+- [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6097)
 
-  **Call shape [`mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7238):**
+  **Call shape [`mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6097):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_drop_index_with_opts(input_collection input_index_name input_opts input_error)
@@ -127,13 +127,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L98)
+  Source: [mongoc-collection.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L98) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ace2abaf5f4cb55).
 
-- [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7208)
+- [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6246)
 
-  **Call shape [`mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7208):**
+  **Call shape [`mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6246):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_drop_with_opts(input_collection input_opts input_error)
@@ -141,13 +141,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L92)
+  Source: [mongoc-collection.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L92) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f52463ee5c7e1ad7).
 
-- [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7110)
+- [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6229)
 
-  **Call shape [`mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7110):**
+  **Call shape [`mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6229):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collection input_opts)
@@ -155,11 +155,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L104)
+  Source: [mongoc-collection.h:104](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L104) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b82d4ce4786cab77).
 
-- [`db\document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L10023)
+- [`db\document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L12572)
 
   --------------------------------------------------------------------------
 
@@ -170,7 +170,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L10023):**
+  **Call shape [`mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L12572):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
@@ -182,7 +182,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_14466b09d72fa534).
 
-- [`db\document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2047)
+- [`db\document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L11228)
 
   --------------------------------------------------------------------------
 
@@ -193,7 +193,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L2047):**
+  **Call shape [`mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L11228):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
@@ -205,7 +205,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5885c6e619e25411).
 
-- [`db\document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2059)
+- [`db\document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L11241)
 
   --------------------------------------------------------------------------
 
@@ -216,7 +216,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L2059):**
+  **Call shape [`mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L11241):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
@@ -228,7 +228,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_136eda23b76304a8).
 
-- [`db\document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2071)
+- [`db\document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L11254)
 
   --------------------------------------------------------------------------
 
@@ -239,7 +239,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L2071):**
+  **Call shape [`mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L11254):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
@@ -251,7 +251,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ba6dab70c4b3741).
 
-- [`db\document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L7150)
+- [`db\document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L6062)
 
   --------------------------------------------------------------------------
 
@@ -259,7 +259,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Side effects:
 
-  **Call shape [`mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L7150):**
+  **Call shape [`mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L6062):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
@@ -271,9 +271,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c127ac709206c0e0).
 
-- [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7170)
+- [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6040)
 
-  **Call shape [`mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7170):**
+  **Call shape [`mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6040):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_rename_with_opts(input_collection input_new_db input_new_name input_drop_target_before_rename input_opts input_error)
@@ -281,13 +281,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L202)
+  Source: [mongoc-collection.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L202) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfdabd16fd76989f).
 
-- [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7700)
+- [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7005)
 
-  **Call shape [`mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7700):**
+  **Call shape [`mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7005):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_aggregate(input_db input_pipeline input_opts input_read_prefs)
@@ -295,13 +295,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L60)
+  Source: [mongoc-database.h:60](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L60) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8dfb6b7dc1fd17e).
 
-- [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L7783)
+- [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6891)
 
-  **Call shape [`mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L7783):**
+  **Call shape [`mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6891):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_create_collection(input_database input_name input_options input_error)
@@ -309,13 +309,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:113](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L113)
+  Source: [mongoc-database.h:113](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L113) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_571f663c3f157749).
 
-- [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7862)
+- [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6929)
 
-  **Call shape [`mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7862):**
+  **Call shape [`mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6929):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_find_collections_with_opts(input_database input_opts)
@@ -323,13 +323,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L137)
+  Source: [mongoc-database.h:137](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L137) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8ccf32bd97d59620).
 
-- [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L7874)
+- [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6815)
 
-  **Call shape [`mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L7874):**
+  **Call shape [`mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6815):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_get_collection(input_database input_name)
@@ -337,13 +337,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:145](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L145)
+  Source: [mongoc-database.h:145](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L145) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6a78f48cd47bb473).
 
-- [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7850)
+- [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6962)
 
-  **Call shape [`mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7850):**
+  **Call shape [`mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6962):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_get_collection_names_with_opts(input_database input_opts input_error)
@@ -351,17 +351,17 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-database.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L141)
+  Source: [mongoc-database.h:141](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L141) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_625d53ef0f618e9f).
 
-- [`db\document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L7637)
+- [`db\document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6857)
 
   mongoc_database_has_collection:
 
   **Result:** %true if @name exists, otherwise %false. @error may be set.
 
-  **Call shape [`mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L7637):**
+  **Call shape [`mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6857):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_database_has_collection(input_database input_name input_error)
@@ -382,9 +382,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `pipeline`, `filter`, `command` | A BSON command, pipeline, selection condition or new data. For multiple documents, n_documents specifies the array length. |
 | `opts`, `read_prefs`, `flags` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 
-- [`db\document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7462)
+- [`db\document\mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6141)
 
-  **Call shape [`mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L7462):**
+  **Call shape [`mongoc_collection_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6141):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_aggregate(input_collection input_flags input_pipeline input_opts input_read_prefs)
@@ -392,13 +392,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L41)
+  Source: [mongoc-collection.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L41) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7d8e01bb101c8e66).
 
-- [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L7026)
+- [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L6457)
 
-  **Call shape [`mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L7026):**
+  **Call shape [`mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L6457):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_count_documents(input_coll input_filter input_opts input_read_prefs input_reply input_error)
@@ -406,11 +406,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:261](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L261)
+  Source: [mongoc-collection.h:261](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L261) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f8a90be440a19139).
 
-- [`db\document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7130)
+- [`db\document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6477)
 
   --------------------------------------------------------------------------
 
@@ -445,7 +445,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7130):**
+  **Call shape [`mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6477):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_find_with_opts(input_collection input_filter input_opts input_read_prefs)
@@ -457,9 +457,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bdd1c714b8d57024).
 
-- [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7330)
+- [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6544)
 
-  **Call shape [`mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7330):**
+  **Call shape [`mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6544):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_read_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
@@ -467,13 +467,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L54)
+  Source: [mongoc-collection.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L54) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5be267366dcaa4e).
 
-- [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L3592)
+- [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L2569)
 
-  **Call shape [`mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L3592):**
+  **Call shape [`mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L2569):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_watch(input_coll input_pipeline input_opts)
@@ -481,7 +481,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L257)
+  Source: [mongoc-collection.h:257](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L257) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc0f99ebb7520254).
 
@@ -494,9 +494,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `selector`, `command`, `update`, `document`, `documents`, `n_documents`, `replacement`, `keys` | A BSON command, pipeline, selection condition or new data. For multiple documents, n_documents specifies the array length. |
 | `opts`, `read_prefs`, `write_concern`, `flags`, `read_concern` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 
-- [`db\document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7061)
+- [`db\document\mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6604)
 
-  **Call shape [`mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L7061):**
+  **Call shape [`mongoc_collection_command_simple`](../../docs/core_catalog/bindings/db.lm2#L6604):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_command_simple(input_collection input_command input_read_prefs input_reply input_error)
@@ -504,13 +504,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L82)
+  Source: [mongoc-collection.h:82](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L82) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_379a7666e9677e70).
 
-- [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7320)
+- [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6528)
 
-  **Call shape [`mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7320):**
+  **Call shape [`mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6528):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
@@ -518,13 +518,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L74)
+  Source: [mongoc-collection.h:74](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L74) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f179eb750c3f18ac).
 
-- [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L7396)
+- [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L6312)
 
-  **Call shape [`mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L7396):**
+  **Call shape [`mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L6312):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_delete_many(input_collection input_selector input_opts input_reply input_error)
@@ -532,13 +532,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:191](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L191)
+  Source: [mongoc-collection.h:191](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L191) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a7d53ae31706d30).
 
-- [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L7405)
+- [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L6326)
 
-  **Call shape [`mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L7405):**
+  **Call shape [`mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L6326):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_delete_one(input_collection input_selector input_opts input_reply input_error)
@@ -546,13 +546,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:187](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L187)
+  Source: [mongoc-collection.h:187](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L187) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_147e588cf5cb33f6).
 
-- [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L7044)
+- [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L6582)
 
-  **Call shape [`mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L7044):**
+  **Call shape [`mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L6582):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll input_opts input_read_prefs input_reply input_error)
@@ -560,13 +560,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:269](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L269)
+  Source: [mongoc-collection.h:269](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L269) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0a424a2b5b91b7fd).
 
-- [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L7444)
+- [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L6119)
 
-  **Call shape [`mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L7444):**
+  **Call shape [`mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L6119):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags input_document input_write_concern input_error)
@@ -574,11 +574,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L129)
+  Source: [mongoc-collection.h:129](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L129) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c31a6b5f41419a5b).
 
-- [`db\document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L7194)
+- [`db\document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6697)
 
   --------------------------------------------------------------------------
 
@@ -590,7 +590,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L7194):**
+  **Call shape [`mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6697):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
@@ -602,7 +602,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f05639f94bd7562).
 
-- [`db\document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L7379)
+- [`db\document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L6290)
 
   --------------------------------------------------------------------------
 
@@ -634,7 +634,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L7379):**
+  **Call shape [`mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L6290):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_insert_one(input_collection input_document input_opts input_reply input_error)
@@ -646,9 +646,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_53b6480514cd2f3c).
 
-- [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L908)
+- [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L10159)
 
-  **Call shape [`mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L908):**
+  **Call shape [`mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L10159):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_keys_to_index_string(input_keys)
@@ -656,13 +656,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:254](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L254)
+  Source: [mongoc-collection.h:254](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L254) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_106cb4dd1eae1d1b).
 
-- [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7340)
+- [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6559)
 
-  **Call shape [`mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7340):**
+  **Call shape [`mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6559):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_read_write_command_with_opts(input_collection input_command input_read_prefs input_opts input_reply input_error)
@@ -670,13 +670,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L66) · [mongoc-collection.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection.c#L396)
+  Source: [mongoc-collection.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L66) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6b12792ce7f2cf6).
 
-- [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L7480)
+- [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L6163)
 
-  **Call shape [`mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L7480):**
+  **Call shape [`mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L6163):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags input_selector input_write_concern input_error)
@@ -684,13 +684,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L180)
+  Source: [mongoc-collection.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L180) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_019ba0aa544c5f7b).
 
-- [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L7271)
+- [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L6352)
 
-  **Call shape [`mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L7271):**
+  **Call shape [`mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L6352):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_selector input_replacement input_opts input_reply input_error)
@@ -698,11 +698,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L172)
+  Source: [mongoc-collection.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L172) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0502345d9ecf6db6).
 
-- [`db\document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7074)
+- [`db\document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6619)
 
   --------------------------------------------------------------------------
 
@@ -713,7 +713,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L7074):**
+  **Call shape [`mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L6619):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
@@ -725,7 +725,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4be05e724b7e5959).
 
-- [`db\document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7251)
+- [`db\document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6634)
 
   --------------------------------------------------------------------------
 
@@ -736,7 +736,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L7251):**
+  **Call shape [`mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L6634):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
@@ -748,7 +748,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a8920181325acf9b).
 
-- [`db\document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7087)
+- [`db\document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6649)
 
   --------------------------------------------------------------------------
 
@@ -759,7 +759,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   --------------------------------------------------------------------------
 
-  **Call shape [`mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L7087):**
+  **Call shape [`mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L6649):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
@@ -771,9 +771,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e2f71d6fc130c937).
 
-- [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L7500)
+- [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L6188)
 
-  **Call shape [`mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L7500):**
+  **Call shape [`mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L6188):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_update(input_collection input_flags input_selector input_update input_write_concern input_error)
@@ -781,13 +781,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L148)
+  Source: [mongoc-collection.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L148) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5ea07ffe7656b5ab).
 
-- [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L7290)
+- [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L6377)
 
-  **Call shape [`mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L7290):**
+  **Call shape [`mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L6377):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_update_many(input_collection input_selector input_update input_opts input_reply input_error)
@@ -795,13 +795,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L164)
+  Source: [mongoc-collection.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L164) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c1ae6cf2719c4f49).
 
-- [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L7300)
+- [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L6393)
 
-  **Call shape [`mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L7300):**
+  **Call shape [`mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L6393):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_update_one(input_collection input_selector input_update input_opts input_reply input_error)
@@ -809,13 +809,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L156)
+  Source: [mongoc-collection.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L156) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54d2ca4a5d5bc1db).
 
-- [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7358)
+- [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6269)
 
-  **Call shape [`mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L7358):**
+  **Call shape [`mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6269):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_write_command_with_opts(input_collection input_command input_opts input_reply input_error)
@@ -823,7 +823,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L62)
+  Source: [mongoc-collection.h:62](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L62) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_33acb8e83776ed9b).
 
@@ -837,11 +837,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 | `opts`, `flags` | Execution options and read/write-acknowledgment settings. Supply the operation’s options document or prepared read/write-concern object. |
 | `full_collection_name`, `ns`, `model`, `number_to_return`, `number_to_skip` | The collection namespace in the protocol and a command model; number_to_skip/return specify the requested offset and batch size. |
 
-- [`db\document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L4254)
+- [`db\document\mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L3059)
 
   `mcd_nsinfo_append` adds `ns`. It is the callers responsibility to ensure duplicates are not inserted. Namespaces are assigned indexes in order of insertion, starting at 0. Returns the resulting non-negative index on success. Returns -1 on error.
 
-  **Call shape [`mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L4254):**
+  **Call shape [`mcd_nsinfo_append`](../../docs/core_catalog/bindings/db.lm2#L3059):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
@@ -853,11 +853,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_11dd6b980bb010e3).
 
-- [`db\document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1011)
+- [`db\document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L10171)
 
   `mcd_nsinfo_as_document_sequence` returns a document sequence. Useful for constructing an OP_MSG Section with payloadType=1.
 
-  **Call shape [`mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1011):**
+  **Call shape [`mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L10171):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_as_document_sequence(input_self)
@@ -869,9 +869,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3308f9c0108fe50d).
 
-- [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L9672)
+- [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L12202)
 
-  **Call shape [`mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L9672):**
+  **Call shape [`mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L12202):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
@@ -883,11 +883,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f24b74c5159371bb).
 
-- [`db\document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L3336)
+- [`db\document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L2297)
 
   `mcd_nsinfo_find` returns the non-negative index if found. Returns -1 if not found.
 
-  **Call shape [`mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L3336):**
+  **Call shape [`mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L2297):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
@@ -899,11 +899,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_293aca10b712cad6).
 
-- [`db\document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L981)
+- [`db\document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1270)
 
   `mcd_nsinfo_get_bson_size` returns the size of the BSON document { "ns": "<ns>" } Useful for checking whether a namespace can be added without exceeding a size limit.
 
-  **Call shape [`mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L981):**
+  **Call shape [`mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1270):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_get_bson_size(input_ns)
@@ -915,9 +915,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_95514dafe1643416).
 
-- [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9307)
+- [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9806)
 
-  **Call shape [`mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9307):**
+  **Call shape [`mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L9806):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_nsinfo_new()
@@ -929,11 +929,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0039d14144e7123b).
 
-- [`db\document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1144)
+- [`db\document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10182)
 
   Get the OP_DELETE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1144):**
+  **Call shape [`mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10182):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
@@ -945,11 +945,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dfd563d066c3b7c6).
 
-- [`db\document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4504)
+- [`db\document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3072)
 
   Set the OP_DELETE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4504):**
+  **Call shape [`mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3072):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
@@ -961,11 +961,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c462d916907393e3).
 
-- [`db\document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1150)
+- [`db\document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10188)
 
   Get the OP_GET_MORE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1150):**
+  **Call shape [`mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10188):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
@@ -977,11 +977,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e8c4ad0149297feb).
 
-- [`db\document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4511)
+- [`db\document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3079)
 
   Set the OP_GET_MORE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4511):**
+  **Call shape [`mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3079):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
@@ -993,11 +993,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3879d3a0054a6f06).
 
-- [`db\document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1156)
+- [`db\document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10194)
 
   Get the OP_INSERT fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1156):**
+  **Call shape [`mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10194):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
@@ -1009,11 +1009,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c77408985b61824).
 
-- [`db\document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4518)
+- [`db\document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3086)
 
   Set the OP_INSERT fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4518):**
+  **Call shape [`mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3086):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
@@ -1025,11 +1025,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ef7d20b524abdcf4).
 
-- [`db\document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1082)
+- [`db\document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10348)
 
   Get the OP_QUERY flags field.
 
-  **Call shape [`mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L1082):**
+  **Call shape [`mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L10348):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
@@ -1041,11 +1041,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7766e991e4ec1ead).
 
-- [`db\document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1162)
+- [`db\document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10200)
 
   Get the OP_QUERY fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1162):**
+  **Call shape [`mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10200):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
@@ -1057,11 +1057,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df657d0de1f5d564).
 
-- [`db\document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1088)
+- [`db\document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L10354)
 
   Get the OP_QUERY numberToReturn field.
 
-  **Call shape [`mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L1088):**
+  **Call shape [`mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L10354):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
@@ -1073,11 +1073,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7792a88b1c7a549a).
 
-- [`db\document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L1094)
+- [`db\document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L10360)
 
   Get the OP_QUERY numberToSkip field.
 
-  **Call shape [`mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L1094):**
+  **Call shape [`mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L10360):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_skip(input_rpc)
@@ -1089,11 +1089,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_39d3eb84ff82a0b4).
 
-- [`db\document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L1216)
+- [`db\document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L10254)
 
   Get the OP_QUERY query field.
 
-  **Call shape [`mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L1216):**
+  **Call shape [`mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L10254):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
@@ -1105,11 +1105,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_55f15d9c1d4a0828).
 
-- [`db\document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L1222)
+- [`db\document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L10260)
 
   Get the OP_QUERY returnFieldsSelector field.
 
-  **Call shape [`mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L1222):**
+  **Call shape [`mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L10260):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
@@ -1121,11 +1121,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6dca7e1f96cc5c2b).
 
-- [`db\document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4281)
+- [`db\document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3252)
 
   Set the OP_QUERY flags field.
 
-  **Call shape [`mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L4281):**
+  **Call shape [`mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L3252):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
@@ -1137,11 +1137,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8cb5c4493e20b9b5).
 
-- [`db\document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4525)
+- [`db\document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3093)
 
   Set the OP_QUERY fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4525):**
+  **Call shape [`mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3093):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
@@ -1153,11 +1153,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d35c63e3e85decd2).
 
-- [`db\document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4331)
+- [`db\document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L3302)
 
   Set the OP_QUERY numberToReturn field.
 
-  **Call shape [`mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L4331):**
+  **Call shape [`mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L3302):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
@@ -1169,11 +1169,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_84b081522fe08a7c).
 
-- [`db\document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L4343)
+- [`db\document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L3314)
 
   Set the OP_QUERY numberToSkip field.
 
-  **Call shape [`mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L4343):**
+  **Call shape [`mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L3314):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
@@ -1185,11 +1185,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f9e6fd085bb0249).
 
-- [`db\document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L4582)
+- [`db\document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L3128)
 
   Set the OP_QUERY query field.
 
-  **Call shape [`mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L4582):**
+  **Call shape [`mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L3128):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
@@ -1201,11 +1201,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3e59abedf8179333).
 
-- [`db\document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L4594)
+- [`db\document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L3140)
 
   Set the OP_QUERY returnFieldsSelector field.
 
-  **Call shape [`mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L4594):**
+  **Call shape [`mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L3140):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
@@ -1217,11 +1217,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_93b150f35d970918).
 
-- [`db\document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1168)
+- [`db\document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10206)
 
   Get the OP_UPDATE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L1168):**
+  **Call shape [`mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L10206):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
@@ -1233,11 +1233,11 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9f71a58c7b69ddb).
 
-- [`db\document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4532)
+- [`db\document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3100)
 
   Set the OP_UPDATE fullCollectionName field.
 
-  **Call shape [`mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L4532):**
+  **Call shape [`mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L3100):**
 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
@@ -1249,7 +1249,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fb933726aad8ee19).
 
-- [`db\document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6842)
+- [`db\document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L5541)
 
   --------------------------------------------------------------------------
 
@@ -1281,7 +1281,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: Apache-2.0 plus bundled third-party notices. Execution: NOT_RUN. Source prerequisites: Локальный/тестовый MongoDB без обязательного TLS и SCRAM; URI/host/port задаётся argv.
 
-  **Call shape [`mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6842):**
+  **Call shape [`mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L5541):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
@@ -1293,9 +1293,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b475af40113d07e6).
 
-- [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L10237)
+- [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L12792)
 
-  **Call shape [`mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L10237):**
+  **Call shape [`mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L12792):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_index_model_destroy(input_model)
@@ -1307,9 +1307,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1eab66b5cb25b881).
 
-- [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L899)
+- [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L10149)
 
-  **Call shape [`mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L899):**
+  **Call shape [`mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L10149):**
 
   ```lm2
   db\document\mongo_c_driver\mongoc_index_model_new(input_keys input_opts)
@@ -1317,7 +1317,7 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mongoc-collection.h:110](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L110)
+  Source: [mongoc-collection.h:110](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L110) · [bson_t.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/bson_t.h#L27)
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_921a5cdff5cc8b6e).
 

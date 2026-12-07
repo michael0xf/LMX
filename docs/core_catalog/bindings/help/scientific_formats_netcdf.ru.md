@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@c.NCjson` | — |
+| `json` | `@NCjson` | — |
 | `sort` | `int` | — |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
@@ -23,9 +25,9 @@ OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
 
 Добавьте atomic значение к object array или dict.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJaddstring`](../document.lm2#L60412):**
+**Форма вызова [`NCJaddstring`](../document.lm2#L66172):**
 
 ```lm2
 document\json\netcdf\NCJaddstring(input_json input_sort input_s)
@@ -43,8 +45,10 @@ document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `value` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `value` | `@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
@@ -52,9 +56,9 @@ OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
 
 Добавить значение к object array или dict.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJappend`](../document.lm2#L60474):**
+**Форма вызова [`NCJappend`](../document.lm2#L66345):**
 
 ```lm2
 document\json\netcdf\NCJappend(input_object input_value)
@@ -72,8 +76,10 @@ document\json\netcdf\NCJappend(input_object input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `n` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | — |
+| `object` | `@NCjson` | — |
+| `n` | `longlong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJappendint ( NCjson * object , long long n )
@@ -83,9 +89,9 @@ OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 
 Добавьте значение int в object array/диктанта.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJappendint`](../document.lm2#L60338):**
+**Форма вызова [`NCJappendint`](../document.lm2#L66199):**
 
 ```lm2
 document\json\netcdf\NCJappendint(input_object input_n)
@@ -103,9 +109,11 @@ document\json\netcdf\NCJappendint(input_object input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
 | `sort` | `int` | — |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `s` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
@@ -113,9 +121,9 @@ OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
 
 Добавьте строковое значение в object array или dict.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJappendstring`](../document.lm2#L60426):**
+**Форма вызова [`NCJappendstring`](../document.lm2#L66186):**
 
 ```lm2
 document\json\netcdf\NCJappendstring(input_object input_sort input_s)
@@ -133,8 +141,10 @@ document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `clonep` | `@@c.NCjson` | — |
+| `json` | `@const_NCjson` | — |
+| `clonep` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
@@ -142,9 +152,9 @@ OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
 
 Глубокое клонирование object json
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJclone`](../document.lm2#L60223):**
+**Форма вызова [`NCJclone`](../document.lm2#L66255):**
 
 ```lm2
 document\json\netcdf\NCJclone(input_json input_clonep)
@@ -162,9 +172,11 @@ document\json\netcdf\NCJclone(input_json input_clonep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
+| `value` | `@const_NCjson` | — |
 | `outsort` | `int` | — |
-| `output` | `c.lmx_scientific_formats_netcdf_struct_NCJconst_32cf339f6d` | — |
+| `output` | `@struct_NCJconst` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * output )
@@ -174,9 +186,9 @@ OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * ou
 
 Преобразование значения JSON в эквивалентное значение указанного типа.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJcvt`](../document.lm2#L60210):**
+**Форма вызова [`NCJcvt`](../document.lm2#L66242):**
 
 ```lm2
 document\json\netcdf\NCJcvt(input_value input_outsort input_output)
@@ -194,9 +206,11 @@ document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `valuep` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_3d87fe42aa` | — |
+| `dict` | `@const_NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `valuep` | `@@const_NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson * * valuep )
@@ -204,9 +218,9 @@ OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson
 
 Получить значение ключа dict по имени
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJdictget`](../document.lm2#L60195):**
+**Форма вызова [`NCJdictget`](../document.lm2#L66227):**
 
 ```lm2
 document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
@@ -224,8 +238,10 @@ document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dict` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dict` | `@const_NCjson` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@NCjson`.
 
 ```c
 OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
@@ -233,9 +249,9 @@ OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
 
 Функциональная версия NCJdictget
 
-**Native result:** `NCjson *`.
+**Нативный результат:** `NCjson *`.
 
-**Форма вызова [`NCJdictlookup`](../document.lm2#L60180):**
+**Форма вызова [`NCJdictlookup`](../document.lm2#L66212):**
 
 ```lm2
 document\json\netcdf\NCJdictlookup(input_dict input_key)
@@ -253,7 +269,7 @@ document\json\netcdf\NCJdictlookup(input_dict input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jdict` | `@c.NCjson` | — |
+| `jdict` | `@NCjson` | — |
 
 ```c
 extern void NCJdictsort ( NCjson * jdict )
@@ -261,9 +277,9 @@ extern void NCJdictsort ( NCjson * jdict )
 
 Сортировка словаря по ключу
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`NCJdictsort`](../document.lm2#L60453):**
+**Форма вызова [`NCJdictsort`](../document.lm2#L66324):**
 
 ```lm2
 document\json\netcdf\NCJdictsort(input_jdict)
@@ -281,9 +297,9 @@ document\json\netcdf\NCJdictsort(input_jdict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
-| `arg3` | `@c.FILE` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
+| `arg3` | `@FILE` | — |
 
 ```c
 OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
@@ -291,9 +307,9 @@ OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
 
 дамп object NCjson* в выходной файл
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`NCJdump`](../document.lm2#L60250):**
+**Форма вызова [`NCJdump`](../document.lm2#L66282):**
 
 ```lm2
 document\json\netcdf\NCJdump(input_json input_flags input_arg3)
@@ -311,9 +327,11 @@ document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jvalue` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `jvalue` | `@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
@@ -324,9 +342,9 @@ OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 Вставьте пару ключ-значение в object dict. ключ будет strdup, jvalue будет использоваться без копирования.
 Если ключ уже существует, его значение перезаписывается.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJinsert`](../document.lm2#L60383):**
+**Форма вызова [`NCJinsert`](../document.lm2#L66143):**
 
 ```lm2
 document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
@@ -344,9 +362,11 @@ document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `n` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `n` | `longlong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
@@ -356,9 +376,9 @@ OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 
 Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJinsertint`](../document.lm2#L60353):**
+**Форма вызова [`NCJinsertint`](../document.lm2#L66128):**
 
 ```lm2
 document\json\netcdf\NCJinsertint(input_object input_key input_n)
@@ -376,9 +396,11 @@ document\json\netcdf\NCJinsertint(input_object input_key input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char * value )
@@ -388,9 +410,9 @@ OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char 
 
 Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJinsertstring`](../document.lm2#L60368):**
+**Форма вызова [`NCJinsertstring`](../document.lm2#L66113):**
 
 ```lm2
 document\json\netcdf\NCJinsertstring(input_object input_key input_value)
@@ -409,7 +431,9 @@ document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sort` | `int` | — |
-| `objectp` | `@@c.NCjson` | — |
+| `objectp` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
@@ -419,9 +443,9 @@ OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
 
 function сборки
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJnew`](../document.lm2#L60308):**
+**Форма вызова [`NCJnew`](../document.lm2#L66081):**
 
 ```lm2
 document\json\netcdf\NCJnew(input_sort input_objectp)
@@ -440,8 +464,10 @@ document\json\netcdf\NCJnew(input_sort input_objectp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sort` | `int` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `value` | `const_char_ptr` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
@@ -449,9 +475,9 @@ OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
 
 Создать новый object json с заданным строковым содержимым.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJnewstring`](../document.lm2#L60295):**
+**Форма вызова [`NCJnewstring`](../document.lm2#L66068):**
 
 ```lm2
 document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
@@ -471,8 +497,10 @@ document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 |---|---|---|
 | `sort` | `int` | — |
 | `len` | `size_t` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `value` | `const_char_ptr` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjson * * jsonp )
@@ -480,9 +508,9 @@ OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjso
 
 Создайте новый object json с заданным содержимым подсчитанной string.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJnewstringn`](../document.lm2#L60325):**
+**Форма вызова [`NCJnewstringn`](../document.lm2#L66098):**
 
 ```lm2
 document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
@@ -500,9 +528,11 @@ document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `@c.NCjson` | — |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `@c.NCjson` | — |
+| `object` | `@NCjson` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value )
@@ -513,9 +543,9 @@ OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value
 Перезаписать пару ключ-значение в object dict.
 Если ключ не существует, действуйте как NCJinsert().
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJoverwrite`](../document.lm2#L60397):**
+**Форма вызова [`NCJoverwrite`](../document.lm2#L66157):**
 
 ```lm2
 document\json\netcdf\NCJoverwrite(input_object input_key input_value)
@@ -533,9 +563,11 @@ document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `flags` | `unsigned` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `text` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
@@ -543,9 +575,9 @@ OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
 
 Разобрать string в NCjson
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJparse`](../document.lm2#L60280):**
+**Форма вызова [`NCJparse`](../document.lm2#L66053):**
 
 ```lm2
 document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
@@ -564,9 +596,11 @@ document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `len` | `size_t` | — |
-| `text` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `flags` | `unsigned` | — |
-| `jsonp` | `@@c.NCjson` | — |
+| `text` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+| `jsonp` | `@@NCjson` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjson * * jsonp )
@@ -574,9 +608,9 @@ OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjs
 
 Разобрать посчитанную string в NCjson
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJparsen`](../document.lm2#L60443):**
+**Форма вызова [`NCJparsen`](../document.lm2#L66314):**
 
 ```lm2
 document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
@@ -594,7 +628,7 @@ document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `@c.NCjson` | — |
+| `json` | `@NCjson` | — |
 
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
@@ -602,9 +636,9 @@ OPTEXPORT void NCJreclaim ( NCjson * json )
 
 Восстановить дерево JSON
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`NCJreclaim`](../document.lm2#L60462):**
+**Форма вызова [`NCJreclaim`](../document.lm2#L66333):**
 
 ```lm2
 document\json\netcdf\NCJreclaim(input_json)
@@ -622,8 +656,10 @@ document\json\netcdf\NCJreclaim(input_json)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
@@ -631,9 +667,9 @@ OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
 
 преобразовать object NCjson* в выходную string
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`NCJtotext`](../document.lm2#L60236):**
+**Форма вызова [`NCJtotext`](../document.lm2#L66268):**
 
 ```lm2
 document\json\netcdf\NCJtotext(input_json input_flags)
@@ -651,9 +687,11 @@ document\json\netcdf\NCJtotext(input_json input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `json` | `c.lmx_scientific_formats_netcdf_readonly_NCjson_89b18a75d7` | — |
-| `flags` | `unsigned` | — |
+| `json` | `@const_NCjson` | — |
+| `flags` | `uint` | — |
 | `textp` | `@@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp )
@@ -661,9 +699,9 @@ OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp
 
 Unparser для преобразования object NCjson в текст в buffer
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NCJunparse`](../document.lm2#L60265):**
+**Форма вызова [`NCJunparse`](../document.lm2#L66297):**
 
 ```lm2
 document\json\netcdf\NCJunparse(input_json input_flags input_textp)
@@ -682,7 +720,9 @@ document\json\netcdf\NCJunparse(input_json input_flags input_textp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
-| `id` | `unsigned` | Игнорируется. |
+| `id` | `uint` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
@@ -692,7 +732,7 @@ EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
 
 **Результат:** ::NC_ENOFILTER Фильтр отсутствует.
 
-**Форма вызова [`NC_NOOP_inq_filter_avail`](../document.lm2#L71221):**
+**Форма вызова [`NC_NOOP_inq_filter_avail`](../document.lm2#L78250):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
@@ -713,7 +753,9 @@ document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
 | `nfilters` | `@size_t` | Получает 0, если не NULL. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Игнорируется. |
+| `filterids` | `@uint` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -723,7 +765,7 @@ EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilter
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`NC_NOOP_inq_var_filter_ids`](../document.lm2#L70385):**
+**Форма вызова [`NC_NOOP_inq_var_filter_ids`](../document.lm2#L76566):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -743,9 +785,11 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_n
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `id` | `unsigned` | Игнорируется. |
+| `id` | `uint` | Игнорируется. |
 | `nparams` | `@size_t` | Игнорируется. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Игнорируется. |
+| `params` | `@uint` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -755,7 +799,7 @@ EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id
 
 **Результат:** ::NC_ENOFILTER Фильтр не определен.
 
-**Форма вызова [`NC_NOOP_inq_var_filter_info`](../document.lm2#L70517):**
+**Форма вызова [`NC_NOOP_inq_var_filter_info`](../document.lm2#L76745):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -775,12 +819,14 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Игнорируется. |
-| `edges` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Игнорируется. |
-| `stride` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Игнорируется. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Игнорируется. |
+| `start` | `const_size_t_ptr` | Игнорируется. |
+| `edges` | `const_size_t_ptr` | Игнорируется. |
+| `stride` | `const_ptrdiff_t_ptr` | Игнорируется. |
+| `imapp` | `const_ptrdiff_t_ptr` | Игнорируется. |
 | `value0` | `@` | Игнорируется. |
-| `memtype` | `c.nc_type` | Игнорируется. |
+| `memtype` | `nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , void * value0 , nc_type memtype )
@@ -792,7 +838,7 @@ EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , c
 
 **Результат:** ::NC_ENOTNC3 Не является файлом классического format netCDF.
 
-**Форма вызова [`NC_NOTNC3_get_varm`](../document.lm2#L68822):**
+**Форма вызова [`NC_NOTNC3_get_varm`](../document.lm2#L73961):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
@@ -812,12 +858,14 @@ document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start inp
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Игнорируется. |
-| `edges` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Игнорируется. |
-| `stride` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Игнорируется. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | Игнорируется. |
-| `value0` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
-| `memtype` | `c.nc_type` | Игнорируется. |
+| `start` | `const_size_t_ptr` | Игнорируется. |
+| `edges` | `const_size_t_ptr` | Игнорируется. |
+| `stride` | `const_ptrdiff_t_ptr` | Игнорируется. |
+| `imapp` | `const_ptrdiff_t_ptr` | Игнорируется. |
+| `value0` | `const_void_ptr` | Игнорируется. |
+| `memtype` | `nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , const void * value0 , nc_type memtype )
@@ -827,7 +875,7 @@ EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , c
 
 **Результат:** ::NC_ENOTNC3 Не является файлом классического format netCDF.
 
-**Форма вызова [`NC_NOTNC3_put_varm`](../document.lm2#L68239):**
+**Форма вызова [`NC_NOTNC3_put_varm`](../document.lm2#L73731):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
@@ -847,8 +895,10 @@ document\netcdf\netcdf\NC_NOTNC3_put_varm(input_ncid input_varid input_start inp
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `size_t` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `arg4` | `@c.nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
+| `arg4` | `@nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
@@ -858,7 +908,7 @@ EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_compound`](../document.lm2#L71123):**
+**Форма вызова [`NC_NOTNC4_def_compound`](../document.lm2#L78152):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -877,9 +927,11 @@ document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `arg4` | `@c.nc_type` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
+| `arg4` | `@nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
@@ -889,7 +941,7 @@ EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_enum`](../document.lm2#L65121):**
+**Форма вызова [`NC_NOTNC4_def_enum`](../document.lm2#L76954):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -908,8 +960,10 @@ document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
@@ -919,7 +973,7 @@ EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_grp`](../document.lm2#L64889):**
+**Форма вызова [`NC_NOTNC4_def_grp`](../document.lm2#L71486):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
@@ -939,8 +993,10 @@ document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `size_t` | — |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `arg4` | `@c.nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
+| `arg4` | `@nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
@@ -950,7 +1006,7 @@ EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_opaque`](../document.lm2#L71133):**
+**Форма вызова [`NC_NOTNC4_def_opaque`](../document.lm2#L78162):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -971,7 +1027,9 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | Игнорируется. |
+| `arg4` | `const_size_t_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
@@ -981,7 +1039,7 @@ EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_var_chunking`](../document.lm2#L69623):**
+**Форма вызова [`NC_NOTNC4_def_var_chunking`](../document.lm2#L75721):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1005,6 +1063,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_ar
 | `arg4` | `int` | Игнорируется. |
 | `arg5` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 ```
@@ -1013,7 +1073,7 @@ EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_var_deflate`](../document.lm2#L63697):**
+**Форма вызова [`NC_NOTNC4_def_var_deflate`](../document.lm2#L70385):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1035,6 +1095,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 ```
@@ -1043,7 +1105,7 @@ EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_var_endian`](../document.lm2#L63643):**
+**Форма вызова [`NC_NOTNC4_def_var_endian`](../document.lm2#L70331):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3)
@@ -1063,9 +1125,11 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `int` | Игнорируется. |
-| `arg3` | `unsigned` | Игнорируется. |
+| `arg3` | `uint` | Игнорируется. |
 | `arg4` | `size_t` | Игнорируется. |
-| `arg5` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | Игнорируется. |
+| `arg5` | `const_uint_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const unsigned int * )
@@ -1077,7 +1141,7 @@ EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-**Форма вызова [`NC_NOTNC4_def_var_filter`](../document.lm2#L70562):**
+**Форма вызова [`NC_NOTNC4_def_var_filter`](../document.lm2#L76790):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1099,6 +1163,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 ```
@@ -1107,7 +1173,7 @@ EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_var_fletcher32`](../document.lm2#L63652):**
+**Форма вызова [`NC_NOTNC4_def_var_fletcher32`](../document.lm2#L70340):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_arg3)
@@ -1130,6 +1196,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_
 | `arg3` | `int` | Игнорируется. |
 | `arg4` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 ```
@@ -1138,7 +1206,7 @@ EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-**Форма вызова [`NC_NOTNC4_def_var_quantize`](../document.lm2#L63678):**
+**Форма вызова [`NC_NOTNC4_def_var_quantize`](../document.lm2#L70366):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1157,9 +1225,11 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `base_typeid` | `c.nc_type` | Игнорируется. |
-| `arg4` | `@c.nc_type` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
+| `base_typeid` | `nc_type` | Игнорируется. |
+| `arg4` | `@nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_type * )
@@ -1169,7 +1239,7 @@ EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_t
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_def_vlen`](../document.lm2#L64788):**
+**Форма вызова [`NC_NOTNC4_def_vlen`](../document.lm2#L71449):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
@@ -1193,6 +1263,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typei
 | `arg4` | `@size_t` | Игнорируется. |
 | `arg5` | `@float` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , float * )
 ```
@@ -1201,7 +1273,7 @@ EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , fl
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_get_var_chunk_cache`](../document.lm2#L70428):**
+**Форма вызова [`NC_NOTNC4_get_var_chunk_cache`](../document.lm2#L76523):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1221,9 +1293,11 @@ document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `int` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
+| `arg3` | `const_void_ptr` | Игнорируется. |
 | `arg4` | `@size_t` | Игнорируется. |
 | `arg5` | `@` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , void * )
@@ -1233,7 +1307,7 @@ EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , v
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_get_vlen_element`](../document.lm2#L69485):**
+**Форма вызова [`NC_NOTNC4_get_vlen_element`](../document.lm2#L75684):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1252,13 +1326,15 @@ document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
 | `arg4` | `@char` | Игнорируется. |
 | `arg5` | `@size_t` | Игнорируется. |
-| `arg6` | `@c.nc_type` | — |
+| `arg6` | `@nc_type` | — |
 | `arg7` | `@int` | Игнорируется. |
 | `arg8` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t * , nc_type * , int * , int * )
@@ -1268,7 +1344,7 @@ EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_compound_field`](../document.lm2#L65475):**
+**Форма вызова [`NC_NOTNC4_inq_compound_field`](../document.lm2#L77214):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
@@ -1287,9 +1363,11 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
 | `arg4` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , int * )
@@ -1299,7 +1377,7 @@ EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , i
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../document.lm2#L65290):**
+**Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../document.lm2#L76918):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1322,6 +1400,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 i
 | `arg3` | `@int` | Игнорируется. |
 | `arg4` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 ```
@@ -1330,7 +1410,7 @@ EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_dimids`](../document.lm2#L70936):**
+**Форма вызова [`NC_NOTNC4_inq_dimids`](../document.lm2#L77965):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1349,9 +1429,11 @@ document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
+| `arg3` | `longlong` | Игнорируется. |
 | `arg4` | `@char` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
@@ -1361,7 +1443,7 @@ EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_enum_ident`](../document.lm2#L65085):**
+**Форма вызова [`NC_NOTNC4_inq_enum_ident`](../document.lm2#L77334):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1380,10 +1462,12 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
 | `arg4` | `@char` | Игнорируется. |
 | `arg5` | `@` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
@@ -1393,7 +1477,7 @@ EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_enum_member`](../document.lm2#L65429):**
+**Форма вызова [`NC_NOTNC4_inq_enum_member`](../document.lm2#L77168):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1412,8 +1496,10 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
@@ -1423,7 +1509,7 @@ EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_grp_full_ncid`](../document.lm2#L64898):**
+**Форма вызова [`NC_NOTNC4_inq_grp_full_ncid`](../document.lm2#L71495):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_arg3)
@@ -1444,6 +1530,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_a
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `@int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 ```
@@ -1452,7 +1540,7 @@ EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_grp_parent`](../document.lm2#L70692):**
+**Форма вызова [`NC_NOTNC4_inq_grp_parent`](../document.lm2#L77721):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
@@ -1473,6 +1561,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `@char` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 ```
@@ -1481,7 +1571,7 @@ EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_grpname`](../document.lm2#L70651):**
+**Форма вызова [`NC_NOTNC4_inq_grpname`](../document.lm2#L77680):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
@@ -1503,6 +1593,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 | `arg2` | `@size_t` | Игнорируется. |
 | `arg3` | `@char` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 ```
@@ -1511,7 +1603,7 @@ EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_grpname_full`](../document.lm2#L71075):**
+**Форма вызова [`NC_NOTNC4_inq_grpname_full`](../document.lm2#L78104):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_arg3)
@@ -1533,6 +1625,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_ar
 | `arg2` | `@int` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 ```
@@ -1541,7 +1635,7 @@ EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_grps`](../document.lm2#L70817):**
+**Форма вызова [`NC_NOTNC4_inq_grps`](../document.lm2#L77846):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
@@ -1560,8 +1654,10 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
@@ -1571,7 +1667,7 @@ EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_ncid`](../document.lm2#L64907):**
+**Форма вызова [`NC_NOTNC4_inq_ncid`](../document.lm2#L71504):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
@@ -1590,8 +1686,10 @@ document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `arg3` | `@c.nc_type` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
+| `arg3` | `@nc_type` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
@@ -1601,7 +1699,7 @@ EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_typeid`](../document.lm2#L64857):**
+**Форма вызова [`NC_NOTNC4_inq_typeid`](../document.lm2#L71617):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
@@ -1623,6 +1721,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 | `arg2` | `@int` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 ```
@@ -1631,7 +1731,7 @@ EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_typeids`](../document.lm2#L70826):**
+**Форма вызова [`NC_NOTNC4_inq_typeids`](../document.lm2#L77855):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
@@ -1650,12 +1750,14 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
 | `arg3` | `@char` | Игнорируется. |
 | `arg4` | `@size_t` | Игнорируется. |
-| `arg5` | `@c.nc_type` | Игнорируется. |
+| `arg5` | `@nc_type` | Игнорируется. |
 | `arg6` | `@size_t` | Игнорируется. |
 | `arg7` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_type * , size_t * , int * )
@@ -1665,7 +1767,7 @@ EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_typ
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_user_type`](../document.lm2#L65736):**
+**Форма вызова [`NC_NOTNC4_inq_user_type`](../document.lm2#L77530):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1686,7 +1788,9 @@ document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
 | `nfilters` | `@size_t` | Игнорируется. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Игнорируется. |
+| `filterids` | `@uint` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -1696,7 +1800,7 @@ EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilt
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
-**Форма вызова [`NC_NOTNC4_inq_var_filter_ids`](../document.lm2#L70395):**
+**Форма вызова [`NC_NOTNC4_inq_var_filter_ids`](../document.lm2#L76576):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -1716,9 +1820,11 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `id` | `unsigned` | Игнорируется. |
+| `id` | `uint` | Игнорируется. |
 | `nparams` | `@size_t` | Игнорируется. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | Игнорируется. |
+| `params` | `@uint` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -1728,7 +1834,7 @@ EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int 
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
-**Форма вызова [`NC_NOTNC4_inq_var_filter_info`](../document.lm2#L70528):**
+**Форма вызова [`NC_NOTNC4_inq_var_filter_info`](../document.lm2#L76756):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -1751,6 +1857,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid inpu
 | `arg3` | `@int` | Игнорируется. |
 | `arg4` | `@int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 ```
@@ -1759,7 +1867,7 @@ EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
-**Форма вызова [`NC_NOTNC4_inq_var_quantize`](../document.lm2#L70178):**
+**Форма вызова [`NC_NOTNC4_inq_var_quantize`](../document.lm2#L76236):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1781,6 +1889,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_ar
 | `arg2` | `@int` | Игнорируется. |
 | `arg3` | `@int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 ```
@@ -1789,7 +1899,7 @@ EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_inq_varids`](../document.lm2#L70835):**
+**Форма вызова [`NC_NOTNC4_inq_varids`](../document.lm2#L77864):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
@@ -1808,20 +1918,22 @@ document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | — |
-| `arg2` | `c.nc_type` | — |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `arg2` | `nc_type` | — |
+| `arg3` | `const_char_ptr` | — |
 | `arg4` | `size_t` | — |
-| `arg5` | `c.nc_type` | — |
+| `arg5` | `nc_type` | — |
 | `arg6` | `int` | — |
-| `arg7` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | — |
+| `arg7` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_array_compound ( int , nc_type , const char * , size_t , nc_type , int , const int * )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NC_NOTNC4_insert_array_compound`](../document.lm2#L65245):**
+**Форма вызова [`NC_NOTNC4_insert_array_compound`](../document.lm2#L77039):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -1842,10 +1954,12 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
 | `arg4` | `size_t` | Игнорируется. |
-| `arg5` | `c.nc_type` | — |
+| `arg5` | `nc_type` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , nc_type )
@@ -1855,7 +1969,7 @@ EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , 
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_insert_compound`](../document.lm2#L65162):**
+**Форма вызова [`NC_NOTNC4_insert_compound`](../document.lm2#L76995):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1874,9 +1988,11 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.nc_type` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
+| `arg2` | `nc_type` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
+| `arg4` | `const_void_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * )
@@ -1886,7 +2002,7 @@ EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * 
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_insert_enum`](../document.lm2#L65202):**
+**Форма вызова [`NC_NOTNC4_insert_enum`](../document.lm2#L76879):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1908,7 +2024,9 @@ document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 in
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `@` | Игнорируется. |
 | `arg4` | `size_t` | Игнорируется. |
-| `arg5` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
+| `arg5` | `const_void_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const void * )
@@ -1918,7 +2036,7 @@ EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const voi
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
-**Форма вызова [`NC_NOTNC4_put_vlen_element`](../document.lm2#L69793):**
+**Форма вызова [`NC_NOTNC4_put_vlen_element`](../document.lm2#L75892):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1937,7 +2055,9 @@ document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_ar
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `arg1` | `int` | Игнорируется. |
-| `arg2` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg2` | `const_char_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
@@ -1947,7 +2067,7 @@ EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_rename_grp`](../document.lm2#L64660):**
+**Форма вызова [`NC_NOTNC4_rename_grp`](../document.lm2#L71289):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
@@ -1971,6 +2091,8 @@ document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 | `arg4` | `size_t` | Игнорируется. |
 | `arg5` | `float` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float )
 ```
@@ -1979,7 +2101,7 @@ EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float 
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_set_var_chunk_cache`](../document.lm2#L70473):**
+**Форма вызова [`NC_NOTNC4_set_var_chunk_cache`](../document.lm2#L76701):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -2001,6 +2123,8 @@ document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 ```
@@ -2009,7 +2133,7 @@ EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
-**Форма вызова [`NC_NOTNC4_var_par_access`](../document.lm2#L63661):**
+**Форма вызова [`NC_NOTNC4_var_par_access`](../document.lm2#L70349):**
 
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3)
@@ -2033,6 +2157,8 @@ document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3
 | `v_minfree` | `size_t` | Игнорируется. |
 | `r_align` | `size_t` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
@@ -2041,7 +2167,7 @@ EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO__enddef`](../document.lm2#L71195):**
+**Форма вызова [`NC_RO__enddef`](../document.lm2#L78224):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -2059,14 +2185,16 @@ document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `path` | `const_char_ptr` | Игнорируется. |
 | `cmode` | `int` | Игнорируется. |
 | `initialsz` | `size_t` | Игнорируется. |
 | `basepe` | `int` | Игнорируется. |
 | `chunksizehintp` | `@size_t` | Игнорируется. |
 | `parameters` | `@` | Игнорируется. |
-| `arg7` | `c.lmx_scientific_formats_netcdf_readonly_NC_Dispatch_f0d99e906e` | Игнорируется. |
+| `arg7` | `@const_NC_Dispatch` | Игнорируется. |
 | `arg8` | `int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , void * parameters , const NC_Dispatch * , int )
@@ -2078,7 +2206,7 @@ EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , in
 
 **Результат:** ::NC_EPERM Невозможно создавать файлы.
 
-**Форма вызова [`NC_RO_create`](../document.lm2#L64409):**
+**Форма вызова [`NC_RO_create`](../document.lm2#L71076):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
@@ -2097,9 +2225,11 @@ document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `name` | `const_char_ptr` | Игнорируется. |
 | `len` | `size_t` | Игнорируется. |
 | `idp` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * idp )
@@ -2109,7 +2239,7 @@ EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * id
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_def_dim`](../document.lm2#L65022):**
+**Форма вызова [`NC_RO_def_dim`](../document.lm2#L71651):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
@@ -2128,11 +2258,13 @@ document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `xtype` | `c.nc_type` | Игнорируется. |
+| `name` | `const_char_ptr` | Игнорируется. |
+| `xtype` | `nc_type` | Игнорируется. |
 | `ndims` | `int` | Игнорируется. |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Игнорируется. |
+| `dimidsp` | `const_int_ptr` | Игнорируется. |
 | `varidp` | `@int` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
@@ -2142,7 +2274,7 @@ EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int n
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_def_var`](../document.lm2#L64748):**
+**Форма вызова [`NC_RO_def_var`](../document.lm2#L71409):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -2163,7 +2295,9 @@ document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndi
 | `arg1` | `int` | Игнорируется. |
 | `arg2` | `int` | Игнорируется. |
 | `arg3` | `int` | Игнорируется. |
-| `arg4` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
+| `arg4` | `const_void_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
@@ -2173,7 +2307,7 @@ EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_def_var_fill`](../document.lm2#L69672):**
+**Форма вызова [`NC_RO_def_var_fill`](../document.lm2#L75770):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2193,7 +2327,9 @@ document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `arg3` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `arg3` | `const_char_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
@@ -2203,7 +2339,7 @@ EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_del_att`](../document.lm2#L66499):**
+**Форма вызова [`NC_RO_del_att`](../document.lm2#L71718):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
@@ -2223,11 +2359,13 @@ document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `datatype` | `c.nc_type` | Игнорируется. |
+| `name` | `const_char_ptr` | Игнорируется. |
+| `datatype` | `nc_type` | Игнорируется. |
 | `len` | `size_t` | Игнорируется. |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Игнорируется. |
-| `arg7` | `c.nc_type` | — |
+| `value` | `const_void_ptr` | Игнорируется. |
+| `arg7` | `nc_type` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type datatype , size_t len , const void * value , nc_type )
@@ -2237,7 +2375,7 @@ EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type d
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_put_att`](../document.lm2#L66424):**
+**Форма вызова [`NC_RO_put_att`](../document.lm2#L72196):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
@@ -2257,18 +2395,20 @@ document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_dat
 |---|---|---|
 | `ncid` | `int` | — |
 | `varid` | `int` | — |
-| `start` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | — |
-| `count` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | — |
-| `arg6` | `c.nc_type` | — |
+| `start` | `const_size_t_ptr` | — |
+| `count` | `const_size_t_ptr` | — |
+| `value` | `const_void_ptr` | — |
+| `arg6` | `nc_type` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_put_vara ( int ncid , int varid , const size_t * start , const size_t * count , const void * value , nc_type )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`NC_RO_put_vara`](../document.lm2#L68882):**
+**Форма вызова [`NC_RO_put_vara`](../document.lm2#L74911):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_count input_value input_arg6)
@@ -2290,6 +2430,8 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_RO_redef ( int ncid )
 ```
@@ -2298,7 +2440,7 @@ EXTERNL int NC_RO_redef ( int ncid )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_redef`](../document.lm2#L63721):**
+**Форма вызова [`NC_RO_redef`](../document.lm2#L70409):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_redef(input_ncid)
@@ -2318,8 +2460,10 @@ document\netcdf\netcdf\NC_RO_redef(input_ncid)
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `varid` | `int` | Игнорируется. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `name` | `const_char_ptr` | Игнорируется. |
+| `newname` | `const_char_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const char * newname )
@@ -2329,7 +2473,7 @@ EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const 
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_rename_att`](../document.lm2#L65889):**
+**Форма вызова [`NC_RO_rename_att`](../document.lm2#L71805):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
@@ -2349,7 +2493,9 @@ document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 | `dimid` | `int` | Игнорируется. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Игнорируется. |
+| `name` | `const_char_ptr` | Игнорируется. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
@@ -2359,7 +2505,7 @@ EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_rename_dim`](../document.lm2#L66463):**
+**Форма вызова [`NC_RO_rename_dim`](../document.lm2#L71682):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
@@ -2379,7 +2525,9 @@ document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 |---|---|---|
 | `ncid` | `int` | Файл ID. |
 | `varid` | `int` | Переменная ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Новое имя переменной. |
+| `name` | `const_char_ptr` | Новое имя переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
@@ -2389,7 +2537,7 @@ EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_rename_var`](../document.lm2#L66514):**
+**Форма вызова [`NC_RO_rename_var`](../document.lm2#L71733):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
@@ -2411,6 +2559,8 @@ document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 | `fillmode` | `int` | Файловый режим. |
 | `old_modep` | `@int` | pointer, который переходит в старый режим. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
@@ -2419,7 +2569,7 @@ EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_set_fill`](../document.lm2#L70029):**
+**Форма вызова [`NC_RO_set_fill`](../document.lm2#L76086):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
@@ -2439,6 +2589,8 @@ document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 |---|---|---|
 | `ncid` | `int` | Игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int NC_RO_sync ( int ncid )
 ```
@@ -2447,7 +2599,7 @@ EXTERNL int NC_RO_sync ( int ncid )
 
 **Результат:** ::NC_EPERM Не разрешено.
 
-**Форма вызова [`NC_RO_sync`](../document.lm2#L63728):**
+**Форма вызова [`NC_RO_sync`](../document.lm2#L70416):**
 
 ```lm2
 document\netcdf\netcdf\NC_RO_sync(input_ncid)
@@ -2465,11 +2617,13 @@ document\netcdf\netcdf\NC_RO_sync(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла нового dataset netCDF. |
+| `path` | `const_char_ptr` | Имя файла нового dataset netCDF. |
 | `cmode` | `int` | flag режима создания, такой же, как в nc_create(). |
 | `initialsz` | `size_t` | В некоторых системах, а также при использовании пользовательских уровней ввода-вывода может быть полезно установить размер выходного файла во время создания. Этот parameter устанавливает начальный размер файла во время создания. Это применимо только к классическим файлам CDF-1, 2,  и 5.  Специальное значение NC_SIZEHINT_DEFAULT (то есть значение 0) позволяет библиотеке netcdf выбрать подходящий начальный размер. |
 | `chunksizehintp` | `@size_t` | pointer на подсказку о размере фрагмента, которая управляет соотношением пространства и времени, memory, выделяемой в библиотеке netcdf, в зависимости от количества системных вызовов. Из-за внутренних требований значение может быть установлено не совсем так, как запрошено. Выбранное фактическое значение возвращается по ссылке. Использование pointer NULL или наличие pointer на значение NC_SIZEHINT_DEFAULT приводит к тому, что библиотека выбирает значение по умолчанию. То, как система выбирает значение по умолчанию, зависит от системы. Во многих системах "preferred I/O block size" доступен из системного вызова stat(), member struct stat st_blksize. Если это доступно, оно используется. В противном случае используется двойной размер страницы системы. Из-за отсутствия вызова для определения размера страницы системы мы просто устанавливаем размер буфера по умолчанию равным 8192. Размер буфера — это свойство данного открытого descriptor netcdf ncid, а не постоянное свойство dataset netcdf. Это относится только к классическим файлам. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc__create ( const char * path , int cmode , size_t initialsz , size_t * chunksizehintp , int * ncidp )
@@ -2508,7 +2662,7 @@ bufrsize = 1024;
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc__create`](../document.lm2#L64468):**
+**Форма вызова [`nc__create`](../document.lm2#L71179):**
 
 ```lm2
 document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
@@ -2526,12 +2680,14 @@ document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла. |
+| `path` | `const_char_ptr` | Имя файла. |
 | `cmode` | `int` | Создать режим. |
 | `initialsz` | `size_t` | Начальный размер области метаданных для классических файлов, игнорируется для других файлов. |
 | `basepe` | `int` | Устаревший parameter со времен Cray. |
 | `chunksizehintp` | `@size_t` | pointer на подсказку о размере фрагмента. Это относится только к классическим файлам. |
 | `ncidp` | `@int` | pointer, который получает ncid. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , int * ncidp )
@@ -2545,7 +2701,7 @@ EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , i
 
 устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_create().
 
-**Форма вызова [`nc__create_mp`](../document.lm2#L64433):**
+**Форма вызова [`nc__create_mp`](../document.lm2#L71100):**
 
 ```lm2
 document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
@@ -2568,6 +2724,8 @@ document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz inpu
 | `v_align` | `size_t` | Управляет alignment начала раздела данных для переменных фиксированного размера. |
 | `v_minfree` | `size_t` | Устанавливает отступ в конце раздела данных для переменных фиксированного размера. |
 | `r_align` | `size_t` | Управляет alignment начала раздела данных для переменных, имеющих неограниченную размерность (переменные record). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
@@ -2595,7 +2753,7 @@ EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc__enddef`](../document.lm2#L71207):**
+**Форма вызова [`nc__enddef`](../document.lm2#L78236):**
 
 ```lm2
 document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -2613,10 +2771,12 @@ document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла для dataset netCDF, который нужно открыть. Если поддержка DAP включена, путь может быть OPeNDAP URL, а не путем к файлу. |
+| `path` | `const_char_ptr` | Имя файла для dataset netCDF, который нужно открыть. Если поддержка DAP включена, путь может быть OPeNDAP URL, а не путем к файлу. |
 | `mode` | `int` | flag открытого режима может включать NC_WRITE (для доступа для чтения/записи) и NC_SHARE, как в nc_open(). |
 | `chunksizehintp` | `@size_t` | Подсказка по размеру классической библиотеки. Применяется только к классическим файлам. Дополнительную информацию см. ниже. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID .  <h1>parameter chunksizehintp</h1>  argument, на который ссылается bufrsizehintp, управляет соотношением пространства и времени, memory, выделяемой в библиотеке netcdf, в зависимости от количества системных вызовов.  Из-за внутренних требований значение может быть установлено не совсем так, как запрошено. Выбранное фактическое значение возвращается по ссылке.  Использование pointer NULL или наличие pointer на значение NC_SIZEHINT_DEFAULT приводит к тому, что библиотека выбирает значение по умолчанию. То, как система выбирает значение по умолчанию, зависит от системы. Во многих системах "preferred I/O block size" доступен из системного вызова stat(), member struct stat st_blksize. Если это доступно, оно используется. В противном случае используется двойной размер страницы системы.  Из-за отсутствия вызова для определения размера страницы системы мы просто устанавливаем размер буфера по умолчанию равным 8192.  Размер буфера — это свойство данного открытого descriptor netcdf ncid, а не постоянное свойство dataset netcdf. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc__open ( const char * path , int mode , size_t * chunksizehintp , int * ncidp )
@@ -2630,7 +2790,7 @@ EXTERNL int nc__open ( const char * path , int mode , size_t * chunksizehintp , 
 
 ::NC_EDIMMETA Ошибка в метаданных измерения netCDF-4 . (Только файлы NetCDF-4.)
 
-**Форма вызова [`nc__open`](../document.lm2#L64383):**
+**Форма вызова [`nc__open`](../document.lm2#L71050):**
 
 ```lm2
 document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
@@ -2648,11 +2808,13 @@ document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла нового dataset netCDF. |
+| `path` | `const_char_ptr` | Имя файла нового dataset netCDF. |
 | `mode` | `int` | Открытый режим. |
 | `basepe` | `int` | Устаревший parameter со времен Cray. |
 | `chunksizehintp` | `@size_t` | pointer на подсказку о размере фрагмента. Это относится только к классическим файлам. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * chunksizehintp , int * ncidp )
@@ -2664,7 +2826,7 @@ EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * c
 
 устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_open().
 
-**Форма вызова [`nc__open_mp`](../document.lm2#L64182):**
+**Форма вызова [`nc__open_mp`](../document.lm2#L70899):**
 
 ```lm2
 document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
@@ -2683,6 +2845,8 @@ document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chun
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_abort ( int ncid )
@@ -2717,7 +2881,7 @@ EXTERNL int nc_abort ( int ncid )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_abort`](../document.lm2#L63735):**
+**Форма вызова [`nc_abort`](../document.lm2#L70423):**
 
 ```lm2
 document\netcdf\netcdf\nc_abort(input_ncid)
@@ -2735,9 +2899,9 @@ document\netcdf\netcdf\nc_abort(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cdf_routine_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `cdf_routine_name` | `const_char_ptr` | — |
 | `err` | `int` | error code |
-| `fmt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Pointer на char array, содержащий format string. |
+| `fmt` | `const_char_ptr` | Pointer на char array, содержащий format string. |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -2746,7 +2910,7 @@ document\netcdf\netcdf\nc_abort(input_ncid)
 EXTERNL void nc_advise ( const char * cdf_routine_name , int err , const char * fmt , ... )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `nc_advise`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2761,6 +2925,8 @@ EXTERNL void nc_advise ( const char * cdf_routine_name , int err , const char * 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_close ( int ncid )
@@ -2795,7 +2961,7 @@ EXTERNL int nc_close ( int ncid )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_close`](../document.lm2#L63743):**
+**Форма вызова [`nc_close`](../document.lm2#L70431):**
 
 ```lm2
 document\netcdf\netcdf\nc_close(input_ncid)
@@ -2814,7 +2980,9 @@ document\netcdf\netcdf\nc_close(input_ncid)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
-| `info` | `@c.NC_memio` | pointer на object NC_memio, в который будут возвращены окончательный допустимый размер memory и memory. |
+| `info` | `@NC_memio` | pointer на object NC_memio, в который будут возвращены окончательный допустимый размер memory и memory. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
@@ -2855,7 +3023,7 @@ EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_close_memio`](../document.lm2#L70637):**
+**Форма вызова [`nc_close_memio`](../document.lm2#L77666):**
 
 ```lm2
 document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
@@ -2875,9 +3043,11 @@ document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
 |---|---|---|
 | `ncid_in` | `int` | Файл ID для копирования. |
 | `varid_in` | `int` | Переменная ID для копирования. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута для копирования. |
+| `name` | `const_char_ptr` | Имя атрибута для копирования. |
 | `ncid_out` | `int` | Файл ID, в который нужно скопировать. |
 | `varid_out` | `int` | Переменная ID, в которую необходимо скопировать. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
@@ -2891,7 +3061,7 @@ EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int n
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_copy_att`](../document.lm2#L66588):**
+**Форма вызова [`nc_copy_att`](../document.lm2#L71850):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -2910,10 +3080,12 @@ document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | корневой идентификатор |
-| `xtypeid` | `c.nc_type` | type идентификатора |
-| `memory` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | ptr в memory верхнего уровня для копирования |
+| `xtypeid` | `nc_type` | type идентификатора |
+| `memory` | `const_void_ptr` | ptr в memory верхнего уровня для копирования |
 | `count` | `size_t` | количество instance type в блоке memory |
 | `copy` | `@` | пространство верхнего уровня, в которое можно скопировать instance |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * copy )
@@ -2928,7 +3100,7 @@ EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , si
 
 **Результат:** error code
 
-**Форма вызова [`nc_copy_data`](../document.lm2#L65329):**
+**Форма вызова [`nc_copy_data`](../document.lm2#L77087):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
@@ -2947,10 +3119,12 @@ document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | корневой идентификатор |
-| `xtypeid` | `c.nc_type` | type идентификатора |
-| `memory` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | ptr в memory верхнего уровня для копирования |
+| `xtypeid` | `nc_type` | type идентификатора |
+| `memory` | `const_void_ptr` | ptr в memory верхнего уровня для копирования |
 | `count` | `size_t` | количество instance type в блоке memory |
 | `copyp` | `@@` | pointer, в котором сохраняется выделенное пространство верхнего уровня. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * * copyp )
@@ -2958,7 +3132,7 @@ EXTERNL int nc_copy_data_all ( int ncid , nc_type xtypeid , const void * memory 
 
 **Результат:** error code
 
-**Форма вызова [`nc_copy_data_all`](../document.lm2#L65348):**
+**Форма вызова [`nc_copy_data_all`](../document.lm2#L77106):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
@@ -2980,6 +3154,8 @@ document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory in
 | `varid` | `int` | Переменная ID для копирования. |
 | `ncid_out` | `int` | Файл ID, в который нужно скопировать. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 ```
@@ -2994,7 +3170,7 @@ EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_copy_var`](../document.lm2#L63833):**
+**Форма вызова [`nc_copy_var`](../document.lm2#L70521):**
 
 ```lm2
 document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
@@ -3012,9 +3188,11 @@ document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла нового dataset netCDF. |
+| `path` | `const_char_ptr` | Имя файла нового dataset netCDF. |
 | `cmode` | `int` | flag режима создания. Доступны следующие flag: NC_CLOBBER (перезаписать существующий файл), NC_NOCLOBBER (не перезаписывать существующий файл), NC_SHARE (ограничить кэширование записи — только файлы netcdf classic), NC_64BIT_OFFSET (создать файл 64-битового offset), NC_64BIT_DATA (псевдоним NC_CDF5) (создать файл CDF-5 ), NC_NETCDF4 (создать файл netCDF-4/HDF5 ), NC_CLASSIC_MODEL (применить классический режим netCDF для файлов netCDF-4/HDF5 ), NC_DISKLESS (сохранить данные в memory) и NC_PERSIST (принудительно NC_DISKLESS данные из memory в файл), NC_MMAP (используйте MMAP для NC_DISKLESS вместо NC_INMEMORY — устарело). Смотрите обсуждение ниже. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID .  <h2>flag cmode</h2>  flag cmode используется для управления type создаваемого файла и некоторыми аспектами его использования.  Установка NC_NOCLOBBER означает, что вы не хотите затирать (перезаписывать) существующий dataset; ошибка (NC_EEXIST) возвращается, если указанный dataset уже существует.  flag NC_SHARE подходит, когда один процесс может записывать dataset, а один или несколько других процессов одновременно читают dataset; это означает, что доступ к dataset не буферизуется и кэширование ограничено. Поскольку схема буферизации оптимизирована для последовательного доступа, программы, которые не обращаются к данным последовательно, могут увидеть некоторое повышение производительности, установив flag NC_SHARE. Этот flag игнорируется для файлов netCDF-4 .  Установка NC_64BIT_OFFSET приводит к тому, что netCDF создает файл format битового offset 64 вместо файла классического format netCDF. format битового offset 64 накладывает гораздо меньше ограничений на очень большие файлы данных (т. е. файлы данных 2 GB) . См. раздел «Поддержка больших файлов»).  Установка NC_64BIT_DATA (псевдоним NC_CDF5) приводит к тому, что netCDF создает format файла CDF-5 , который поддерживает большие файлы (т. е. более 2 ГБ) и большие переменные (более 2 Б элементов array). См. раздел Поддержка больших файлов.  Нулевое значение (определенное для удобства как NC_CLOBBER) определяет поведение по умолчанию: перезаписать любой существующий dataset с тем же именем файла и доступом к buffer и cache для повышения эффективности. dataset будет в классическом format netCDF. См. Ограничения классического format NetCDF.  Установка NC_NETCDF4 приводит к тому, что netCDF создает файл HDF5/NetCDF-4.  Установка NC_CLASSIC_MODEL приводит к тому, что netCDF применяет классическую модель данных в этом файле. (Это действует только для файлов netCDF-4/HDF5 , поскольку файлы CDF-1, 2  и 5 всегда используют классическую модель.) используемый с NC_NETCDF4, этот flag гарантирует, что результирующий файл netCDF-4/HDF5  никогда не будет содержать никаких новых конструкций из расширенной модели данных. То есть он не может содержать группы, определяемые пользователем type, несколько неограниченных измерений или новые atomic type. Преимущество этого ограничения в том, что такие файлы гарантированно будут работать с существующим программным обеспечением netCDF.  Установка NC_DISKLESS приводит к тому, что netCDF создает файл только в memory и при необходимости записывает окончательное содержимое в файл на диске с соответствующим именем. Это позволяет использовать файлы, не имеющие долгосрочной цели. Работа с существующим файлом в memory также может быть быстрее. Решение о том, следует ли сохранять содержимое memory "persist" в файл диска, подробно описано в файле docs/inmemory.md, который является окончательным.  По умолчанию закрытие бездискового заполнения приведет к потере его содержимого.  Если NC_DISKLESS будет использоваться для создания большого классического файла, следует использовать nc__create и указать достаточно большое значение parameter Initialsz, чтобы избежать большого количества расширений пространства в memory для файла.  Этот flag применяется к файлам в классическом format и к файлам в расширенном format (netcdf-4).  Обратите внимание, что nc_create(path,cmode,ncidp) эквивалентен вызову nc__create(path,cmode,NC_SIZEHINT_DEFAULT,NULL,ncidp). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
@@ -3075,7 +3253,7 @@ EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_create`](../document.lm2#L64306):**
+**Форма вызова [`nc_create`](../document.lm2#L70973):**
 
 ```lm2
 document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
@@ -3093,10 +3271,12 @@ document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
+| `path` | `const_char_ptr` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
 | `mode` | `int` | flag режима; Обратите внимание, что эта процедура использует ограниченный набор flag, поскольку она принудительно устанавливает NC_INMEMORY. |
 | `initialsize` | `size_t` | (рекомендательный) размер, выделяемый для создаваемого файла |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_create_mem ( const char * path , int mode , size_t initialsize , int * ncidp )
@@ -3130,7 +3310,7 @@ EXTERNL int nc_create_mem ( const char * path , int mode , size_t initialsize , 
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_create_mem`](../document.lm2#L64512):**
+**Форма вызова [`nc_create_mem`](../document.lm2#L71144):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
@@ -3148,11 +3328,13 @@ document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла нового dataset netCDF. |
+| `path` | `const_char_ptr` | Имя файла нового dataset netCDF. |
 | `cmode` | `int` | flag режима создания. Доступны следующие flag: NC_CLOBBER (перезаписать существующий файл), NC_NOCLOBBER (не перезаписывать существующий файл), NC_NETCDF4 (создать файл netCDF-4/HDF5 ), NC_CLASSIC_MODEL (применить классический режим netCDF для файлов netCDF-4/HDF5 ), NC_64BIT_OFFSET (создать CDF-2 file), NC_64BIT_DATA (создать CDF-5 file). |
-| `comm` | `c.MPI_Comm` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
-| `info` | `c.MPI_Info` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
+| `comm` | `MPI_Comm` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
+| `info` | `MPI_Info` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_create_par ( const char * path , int cmode , MPI_Comm comm , MPI_Info info , int * ncidp )
@@ -3219,7 +3401,7 @@ nc_create_par_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_create_par`](../document.lm2#L64136):**
+**Форма вызова [`nc_create_par`](../document.lm2#L70803):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
@@ -3237,11 +3419,13 @@ document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_inf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла нового dataset netCDF. |
+| `path` | `const_char_ptr` | Имя файла нового dataset netCDF. |
 | `cmode` | `int` | flag режима создания. Доступны следующие flag: NC_CLOBBER (перезаписать существующий файл), NC_NOCLOBBER (не перезаписывать существующий файл), NC_NETCDF4 (создать файл netCDF-4/HDF5 ), NC_CLASSIC_MODEL (применить классический режим netCDF для файлов netCDF-4/HDF5 ), NC_64BIT_OFFSET (создать CDF-2 file) NC_64BIT_DATA (создать CDF-5 file) |
 | `comm` | `int` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
 | `info` | `int` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , int info , int * ncidp )
@@ -3260,7 +3444,7 @@ EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , i
 ::NC_EHDFERR HDF5 error (только для файлов netCDF-4 ).
 ::NC_EFILEMETA Ошибка записи метаданных уровня файла netCDF-4  в файле HDF5. (Только для файлов netCDF-4 ).
 
-**Форма вызова [`nc_create_par_fortran`](../document.lm2#L64209):**
+**Форма вызова [`nc_create_par_fortran`](../document.lm2#L70856):**
 
 ```lm2
 document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
@@ -3280,8 +3464,10 @@ document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm i
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `size` | `size_t` | Размер составного type в byte. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` созданного type. |
-| `typeidp` | `@c.nc_type` | Сюда копируется type ID нового type. |
+| `name` | `const_char_ptr` | `object_name` созданного type. |
+| `typeidp` | `@nc_type` | Сюда копируется type ID нового type. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_compound ( int ncid , size_t size , const char * name , nc_type * typeidp )
@@ -3327,7 +3513,7 @@ if (nc_close(ncid)) ERR;
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_compound`](../document.lm2#L71155):**
+**Форма вызова [`nc_def_compound`](../document.lm2#L78184):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
@@ -3346,9 +3532,11 @@ document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_ty
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя создаваемого измерения. |
+| `name` | `const_char_ptr` | Имя создаваемого измерения. |
 | `len` | `size_t` | Длина создаваемого размера. Используйте NC_UNLIMITED для неограниченных размеров. |
 | `idp` | `@int` | pointer, в котором будет храниться размер ID. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_dim ( int ncid , const char * name , size_t len , int * idp )
@@ -3390,7 +3578,7 @@ nc_def_dim_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_dim`](../document.lm2#L65037):**
+**Форма вызова [`nc_def_dim`](../document.lm2#L71666):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
@@ -3409,9 +3597,11 @@ document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `base_typeid` | `c.nc_type` | Базовый integer type для этого перечисления. Должно быть один из: ::NC_BYTE, ::NC_UBYTE, ::NC_SHORT, ::NC_USHORT, ::NC_INT, ::NC_UINT, ::NC_INT64, ::NC_UINT64. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` нового type. |
-| `typeidp` | `@c.nc_type` | pointer на nc_type. Туда будет помещен typeid нового type. |
+| `base_typeid` | `nc_type` | Базовый integer type для этого перечисления. Должно быть один из: ::NC_BYTE, ::NC_UBYTE, ::NC_SHORT, ::NC_USHORT, ::NC_INT, ::NC_UINT, ::NC_INT64, ::NC_UINT64. |
+| `name` | `const_char_ptr` | `object_name` нового type. |
+| `typeidp` | `@nc_type` | pointer на nc_type. Туда будет помещен typeid нового type. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , nc_type * typeidp )
@@ -3430,7 +3620,7 @@ EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , n
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_def_enum`](../document.lm2#L65142):**
+**Форма вызова [`nc_def_enum`](../document.lm2#L76975):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
@@ -3449,8 +3639,10 @@ document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parent_ncid` | `int` | [in] Ncid родительского элемента группы. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Имя новой группы. |
+| `name` | `const_char_ptr` | [in] Имя новой группы. |
 | `new_ncid` | `@int` | [out] pointer на memory для хранения нового ncid. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_grp ( int parent_ncid , const char * name , int * new_ncid )
@@ -3489,7 +3681,7 @@ nc_def_grp_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_grp`](../document.lm2#L65004):**
+**Форма вызова [`nc_def_grp`](../document.lm2#L71601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
@@ -3509,8 +3701,10 @@ document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `size` | `size_t` | Размер каждого непрозрачного object в byte. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` нового type. |
-| `xtypep` | `@c.nc_type` | pointer, куда возвращается новый идентификатор type для этого type. |
+| `name` | `const_char_ptr` | `object_name` нового type. |
+| `xtypep` | `@nc_type` | pointer, куда возвращается новый идентификатор type для этого type. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type * xtypep )
@@ -3529,7 +3723,7 @@ EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_def_opaque`](../document.lm2#L71175):**
+**Форма вызова [`nc_def_opaque`](../document.lm2#L78204):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
@@ -3548,8 +3742,10 @@ document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtyp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mode_flag` | `int` | NC_UDF0 или NC_UDF1 |
-| `dispatch_table` | `@c.NC_Dispatch` | pointer на таблицу отправки, которая будет использоваться для этого пользовательского format. |
+| `dispatch_table` | `@NC_Dispatch` | pointer на таблицу отправки, которая будет использоваться для этого пользовательского format. |
 | `magic_number` | `@char` | Магическое число, используемое для идентификации файла. Игнорируется, если NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_user_format ( int mode_flag , NC_Dispatch * dispatch_table , char * magic_number )
@@ -3567,7 +3763,7 @@ API. . Как только эти function предоставлены и ука�
 
 Примечание. В отличие от общедоступной версии netCDF API, , таблица диспетчеризации может не иметь обратной совместимости между выпусками netCDF. Вместо этого он содержит номер версии отправки. Если этот номер неверен (т.е. не соответствует текущей версии таблицы диспетчеризации), то будет возвращен ::NC_EINVAL.
 
-**Форма вызова [`nc_def_user_format`](../document.lm2#L70619):**
+**Форма вызова [`nc_def_user_format`](../document.lm2#L77648):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -3586,11 +3782,13 @@ document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Переменная `object_name`. |
-| `xtype` | `c.nc_type` | (datatype)[https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type] переменной. |
+| `name` | `const_char_ptr` | Переменная `object_name`. |
+| `xtype` | `nc_type` | (datatype)[https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type] переменной. |
 | `ndims` | `int` | Число измерений переменной. Например, 2 указывает матрицу, 1 указывает вектор, а 0 означает, что переменная является скалярной величиной без размеров. Не должно быть отрицательным или превышать предопределенную константу ::NC_MAX_VAR_DIMS. В файлах netCDF-4/HDF5  не может превышать максимальное количество размеров HDF5 (32). |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | Вектор идентификаторов измерений ndims, соответствующих переменным измерениям. Для файлов классической модели netCDF, если включен ID неограниченного размера, он должен быть первым. Этот argument игнорируется, если ndims равен 0. Для файлов расширенной модели netCDF4/HDF5  может быть любое количество неограниченных размеров, и их можно использовать в любом элементе array dimids. |
+| `dimidsp` | `const_int_ptr` | Вектор идентификаторов измерений ndims, соответствующих переменным измерениям. Для файлов классической модели netCDF, если включен ID неограниченного размера, он должен быть первым. Этот argument игнорируется, если ndims равен 0. Для файлов расширенной модели netCDF4/HDF5  может быть любое количество неограниченных размеров, и их можно использовать в любом элементе array dimids. |
 | `varidp` | `@int` | pointer на местоположение возвращаемой переменной ID. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
@@ -3650,7 +3848,7 @@ nc_def_var_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_var`](../document.lm2#L64770):**
+**Форма вызова [`nc_def_var`](../document.lm2#L71431):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
@@ -3670,10 +3868,12 @@ document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims 
 |---|---|---|
 | `ncid` | `int` | Файл ID. |
 | `varid` | `int` | Переменная ID. |
-| `subcompressor` | `unsigned` | Субкомпрессор. |
-| `level` | `unsigned` | Настройка уровня. |
-| `blocksize` | `unsigned` | Размер блока. |
-| `addshuffle` | `unsigned` | Если не ноль, включите перемешивание. |
+| `subcompressor` | `uint` | Субкомпрессор. |
+| `level` | `uint` | Настройка уровня. |
+| `blocksize` | `uint` | Размер блока. |
+| `addshuffle` | `uint` | Если не ноль, включите перемешивание. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , unsigned level , unsigned blocksize , unsigned addshuffle )
@@ -3685,7 +3885,7 @@ EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , u
 
 с: 4.9.0
 
-**Форма вызова [`nc_def_var_blosc`](../document.lm2#L70603):**
+**Форма вызова [`nc_def_var_blosc`](../document.lm2#L76831):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
@@ -3707,6 +3907,8 @@ document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompress
 | `varid` | `int` | Переменная ID. |
 | `level` | `int` | От 1 до 9. Установите размер блока 100 КБ, 200 КБ... 900 КБ при сжатии. (уровень по умолчанию для bzip2 — 9). |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_def_var_bzip2 ( int ncid , int varid , int level )
 ```
@@ -3719,7 +3921,7 @@ function доступа к стандартизированным фильтра
 
 с: 4.9.0
 
-**Форма вызова [`nc_def_var_bzip2`](../document.lm2#L63901):**
+**Форма вызова [`nc_def_var_bzip2`](../document.lm2#L70589):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
@@ -3740,7 +3942,9 @@ document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 | `varid` | `int` | Переменная ID. |
 | `storage` | `int` | Если ::NC_CONTIGUOUS или ::NC_COMPACT, то для этой переменной используется непрерывное или компактное storage. Переменные с одним или несколькими неограниченными измерениями не могут использовать непрерывное или компактное storage. Если включено непрерывное или компактное storage, parameter chunksize игнорируется. Если ::NC_CHUNKED, то для этой переменной используется фрагментированное storage. Размеры блоков можно указать с помощью parameter chunksizes, или будут использоваться размеры по умолчанию, если этот parameter равен NULL. |
-| `chunksizesp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | pointer на список array размеров фрагментов. array должен иметь один размер фрагмента для каждого измерения переменной. Если установлено storage ::NC_CONTIGUOUS, то parameter chunksize игнорируется. Игнорируется, если NULL. |
+| `chunksizesp` | `const_size_t_ptr` | pointer на список array размеров фрагментов. array должен иметь один размер фрагмента для каждого измерения переменной. Если установлено storage ::NC_CONTIGUOUS, то parameter chunksize игнорируется. Игнорируется, если NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_chunking ( int ncid , int varid , int storage , const size_t * chunksizesp )
@@ -3816,7 +4020,7 @@ nc_def_var_chunking_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_var_chunking`](../document.lm2#L69654):**
+**Форма вызова [`nc_def_var_chunking`](../document.lm2#L75752):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
@@ -3839,6 +4043,8 @@ document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage 
 | `shuffle` | `int` | Верно, чтобы включить фильтр случайного воспроизведения. Фильтр перемешивания может способствовать сжатию данных путем изменения byte order в stream данных. Нет смысла использовать фильтр перемешивания без установки уровня сдувания. |
 | `deflate` | `int` | Значение true, чтобы включить дефляцию для этой переменной. |
 | `deflate_level` | `int` | Число от 0 (без сжатия) до 9 (максимальное сжатие). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_deflate ( int ncid , int varid , int shuffle , int deflate , int deflate_level )
@@ -3930,7 +4136,7 @@ nc_def_var_deflate_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_var_deflate`](../document.lm2#L64008):**
+**Форма вызова [`nc_def_var_deflate`](../document.lm2#L70696):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
@@ -3951,6 +4157,8 @@ document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle i
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 | `varid` | `int` | Переменная ID. |
 | `endian` | `int` | ::NC_ENDIAN_NATIVE, чтобы выбрать собственный byte order платформы (по умолчанию), ::NC_ENDIAN_LITTLE, чтобы использовать прямой byte order, ::NC_ENDIAN_BIG, чтобы использовать обратный byte order. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_endian ( int ncid , int varid , int endian )
@@ -4006,7 +4214,7 @@ nc_def_var_endian_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_var_endian`](../document.lm2#L63867):**
+**Форма вызова [`nc_def_var_endian`](../document.lm2#L70555):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
@@ -4027,7 +4235,9 @@ document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 | `varid` | `int` | Переменная ID. |
 | `no_fill` | `int` | Установите значение ::NC_NOFILL, чтобы отключить режим заполнения для этой переменной. Установите значение ::NC_FILL (по умолчанию), чтобы включить режим заполнения для переменной. |
-| `fill_value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | значение заполнения, которое будет использоваться для этой переменной. Должен быть того же type, что и переменная. Это должно указывать на достаточно свободной memory для хранения одного элемента datatype переменной. (Например, для ::NC_INT потребуются byte 4 для значения заполнения, которое также является ::NC_INT.) |
+| `fill_value` | `const_void_ptr` | значение заполнения, которое будет использоваться для этой переменной. Должен быть того же type, что и переменная. Это должно указывать на достаточно свободной memory для хранения одного элемента datatype переменной. (Например, для ::NC_INT потребуются byte 4 для значения заполнения, которое также является ::NC_INT.) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_fill ( int ncid , int varid , int no_fill , const void * fill_value )
@@ -4085,7 +4295,7 @@ nc_def_var_fill_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_def_var_fill`](../document.lm2#L69696):**
+**Форма вызова [`nc_def_var_fill`](../document.lm2#L75794):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
@@ -4105,9 +4315,11 @@ document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill inpu
 |---|---|---|
 | `ncid` | `int` | Файл и группа ID. |
 | `varid` | `int` | Переменная ID. |
-| `id` | `unsigned` | Фильтр ID. |
+| `id` | `uint` | Фильтр ID. |
 | `nparams` | `size_t` | Количество parameter фильтра. |
-| `parms` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | parameter фильтра. |
+| `parms` | `const_uint_ptr` | parameter фильтра. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t nparams , const unsigned int * parms )
@@ -4122,7 +4334,7 @@ EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t 
 ::NC_EINVAL Переменная должна быть разбита на фрагменты.
 ::NC_EBADID Плохой ID.
 
-**Форма вызова [`nc_def_var_filter`](../document.lm2#L70581):**
+**Форма вызова [`nc_def_var_filter`](../document.lm2#L76809):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
@@ -4143,6 +4355,8 @@ document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_n
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
 | `fletcher32` | `int` | Значение true, чтобы включить контрольные суммы Fletcher32 для этой переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
@@ -4167,7 +4381,7 @@ EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
 Примечание. Параллельное чтение ввода-вывода работает с данными, закодированными fletcher32. Параллельная запись ввода-вывода работает с fletcher32 в netcdf-c-4.7.4
  и более поздних версиях, используя hdf5-1.10.2  и более поздних версиях. Использование фильтра fletcher32 (или любого другого) требует использования коллективного доступа к переменной. Включение fletcher32 для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
 
-**Форма вызова [`nc_def_var_fletcher32`](../document.lm2#L63885):**
+**Форма вызова [`nc_def_var_fletcher32`](../document.lm2#L70573):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
@@ -4189,6 +4403,8 @@ document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletch
 | `varid` | `int` | Переменную ID. ::NC_GLOBAL  использовать нельзя. |
 | `quantize_mode` | `int` | Режим квантования. Может быть ::NC_NOQUANTIZE или ::NC_QUANTIZE_BITGROOM или ::NC_QUANTIZE_GRANULARBR или ::NC_QUANTIZE_BITROUND. |
 | `nsd` | `int` | Количество значащих цифр (десятичных или двоичных). Может быть любым integer от 1 до ::NC_QUANTIZE_MAX_FLOAT_NSD (для переменных type ::NC_FLOAT) или ::NC_QUANTIZE_MAX_DOUBLE_NSD (для переменных type ::NC_DOUBLE) для режима ::NC_QUANTIZE_BITGROOM и режима ::NC_QUANTIZE_GRANULARBR. Может быть любым integer от 1 до ::NC_QUANTIZE_MAX_FLOAT_NSB (для переменных type ::NC_FLOAT) или ::NC_QUANTIZE_MAX_DOUBLE_NSB (для переменных type ::NC_DOUBLE) для режима ::NC_QUANTIZE_BITROUND. Игнорируется, если quantize_mode = NC_NOQUANTIZE. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int nsd )
@@ -4236,7 +4452,7 @@ EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int
 
 с: 4.9.0
 
-**Форма вызова [`nc_def_var_quantize`](../document.lm2#L63980):**
+**Форма вызова [`nc_def_var_quantize`](../document.lm2#L70668):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
@@ -4258,6 +4474,8 @@ document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize
 | `varid` | `int` | Переменная ID. |
 | `options_mask` | `int` | mask опций. Может быть ::NC_SZIP_EC или ::NC_SZIP_NN. |
 | `pixels_per_block` | `int` | Пикселей на блок. Должно быть четным и не превышать 32, типичные значения — 8, 10, 16,  или 32. Этот parameter влияет на степень сжатия; чем больше варьируются значения пикселей, тем меньше должно быть это число для достижения лучшей производительности. Если pixels_per_block больше общего количества элементов в фрагменте dataset, будет возвращен ::NC_EINVAL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixels_per_block )
@@ -4289,7 +4507,7 @@ EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixe
 
 с: 4.0.0
 
-**Форма вызова [`nc_def_var_szip`](../document.lm2#L63936):**
+**Форма вызова [`nc_def_var_szip`](../document.lm2#L70624):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
@@ -4311,6 +4529,8 @@ document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask
 | `varid` | `int` | Переменная ID. |
 | `level` | `int` | От -131072 до 22 (зависит от версии Zstandard). при сжатии. Обычные уровни сжатия — от 1 до 19. Используйте уровни >= 20, помеченные `--ultra`, осторожно: они требуют больше memory. Отрицательные уровни сжатия, которые расширяют диапазон предпочтений скорости и соотношения сторон. Чем ниже уровень, тем выше скорость (за счет сжатия). |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 ```
@@ -4323,7 +4543,7 @@ EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 
 с: 4.9.0
 
-**Форма вызова [`nc_def_var_zstandard`](../document.lm2#L63913):**
+**Форма вызова [`nc_def_var_zstandard`](../document.lm2#L70601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
@@ -4342,9 +4562,11 @@ document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` нового type. |
-| `base_typeid` | `c.nc_type` | Идентификатор базового type VLEN. Например, для шорт VLEN базовым type является ::NC_SHORT. Это может быть type, определяемый пользователем. |
-| `xtypep` | `@c.nc_type` | pointer на переменную nc_type. Здесь будет установлен typeid нового type VLEN. |
+| `name` | `const_char_ptr` | `object_name` нового type. |
+| `base_typeid` | `nc_type` | Идентификатор базового type VLEN. Например, для шорт VLEN базовым type является ::NC_SHORT. Это может быть type, определяемый пользователем. |
+| `xtypep` | `@nc_type` | pointer на переменную nc_type. Здесь будет установлен typeid нового type VLEN. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , nc_type * xtypep )
@@ -4363,7 +4585,7 @@ EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , n
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_def_vlen`](../document.lm2#L64809):**
+**Форма вызова [`nc_def_vlen`](../document.lm2#L71470):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
@@ -4383,7 +4605,9 @@ document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута.  <h1>Пример</h1>  Вот пример использования nc_del_att() для удаления атрибута переменной Units для переменной rh в существующем dataset netCDF с именем foo.nc: |
+| `name` | `const_char_ptr` | Имя атрибута.  <h1>Пример</h1>  Вот пример использования nc_del_att() для удаления атрибута переменной Units для переменной rh в существующем dataset netCDF с именем foo.nc: |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_del_att ( int ncid , int varid , const char * name )
@@ -4428,7 +4652,7 @@ function nc_del_att() удаляет атрибут netCDF из открытог
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_del_att`](../document.lm2#L66527):**
+**Форма вызова [`nc_del_att`](../document.lm2#L71746):**
 
 ```lm2
 document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
@@ -4446,7 +4670,9 @@ document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_delete ( const char * path )
@@ -4454,9 +4680,9 @@ EXTERNL int nc_delete ( const char * path )
 
 Удалить файл.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_delete`](../document.lm2#L63584):**
+**Форма вызова [`nc_delete`](../document.lm2#L70305):**
 
 ```lm2
 document\netcdf\netcdf\nc_delete(input_path)
@@ -4474,8 +4700,10 @@ document\netcdf\netcdf\nc_delete(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла для удаления. |
+| `path` | `const_char_ptr` | Имя файла для удаления. |
 | `basepe` | `int` | Должно быть 0. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_delete_mp ( const char * path , int basepe )
@@ -4487,7 +4715,7 @@ EXTERNL int nc_delete_mp ( const char * path , int basepe )
 ::NC_EIO Не удалось удалить файл.
 ::NC_EINVAL Недействительная база. Должно быть 0.
 
-**Форма вызова [`nc_delete_mp`](../document.lm2#L64084):**
+**Форма вызова [`nc_delete_mp`](../document.lm2#L70751):**
 
 ```lm2
 document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
@@ -4506,6 +4734,8 @@ document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create().  Если вы используете идентификатор группы (в файле netCDF-4/HDF5 ), enddef будет применяться ко всему файлу. Это означает, что enddef завершит режим определения не только в одной группе, но и во всем файле. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_enddef ( int ncid )
@@ -4538,7 +4768,7 @@ EXTERNL int nc_enddef ( int ncid )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_enddef`](../document.lm2#L63752):**
+**Форма вызова [`nc_enddef`](../document.lm2#L70440):**
 
 ```lm2
 document\netcdf\netcdf\nc_enddef(input_ncid)
@@ -4558,13 +4788,15 @@ document\netcdf\netcdf\nc_enddef(input_ncid)
 |---|---|---|
 | `id` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_filter_path_query ( int id )
 ```
 
 Запрос/установка пути фильтра
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `nc_filter_path_query`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -4577,6 +4809,8 @@ EXTERNL int nc_filter_path_query ( int id )
 ### Аргументы
 
 Без аргументов.
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_finalize ( void )
@@ -4597,7 +4831,7 @@ EXTERNL int nc_finalize ( void )
 
 см.: nc_initialize
 
-**Форма вызова [`nc_finalize`](../document.lm2#L71523):**
+**Форма вызова [`nc_finalize`](../document.lm2#L78653):**
 
 ```lm2
 document\netcdf\netcdf\nc_finalize()
@@ -4618,6 +4852,8 @@ document\netcdf\netcdf\nc_finalize()
 | `nelems` | `size_t` | Количество array символов в array. |
 | `data` | `@@char` | pointer на array данных. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_free_string ( size_t nelems , char * * data )
 ```
@@ -4632,7 +4868,7 @@ EXTERNL int nc_free_string ( size_t nelems , char * * data )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_free_string`](../document.lm2#L71475):**
+**Форма вызова [`nc_free_string`](../document.lm2#L78563):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_string(input_nelems input_data)
@@ -4650,7 +4886,9 @@ document\netcdf\netcdf\nc_free_string(input_nelems input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vl` | `@c.nc_vlen_t` | pointer на object vlen. |
+| `vl` | `@nc_vlen_t` | pointer на object vlen. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
@@ -4660,7 +4898,7 @@ EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_free_vlen`](../document.lm2#L71662):**
+**Форма вызова [`nc_free_vlen`](../document.lm2#L78806):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_vlen(input_vl)
@@ -4679,7 +4917,9 @@ document\netcdf\netcdf\nc_free_vlen(input_vl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `nelems` | `size_t` | количество элементов в array. |
-| `vlens` | `c.lmx_scientific_formats_netcdf_nc_vlen_t_a1211b3e01` | pointer на object vlen. |
+| `vlens` | `nc_vlen_t_array` | pointer на object vlen. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
@@ -4691,7 +4931,7 @@ EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_free_vlens`](../document.lm2#L71437):**
+**Форма вызова [`nc_free_vlens`](../document.lm2#L78546):**
 
 ```lm2
 document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
@@ -4712,6 +4952,8 @@ document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 | `thresholdp` | `@int` | Возвращает текущий минимальный размер, к которому применяется alignment, или ноль. |
 | `alignmentp` | `@int` | Возвращает текущее значение alignment или ноль. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_alignment ( int * thresholdp , int * alignmentp )
 ```
@@ -4725,7 +4967,7 @@ function nc_get_alignment возвращает последние значени
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
 
-**Форма вызова [`nc_get_alignment`](../document.lm2#L71676):**
+**Форма вызова [`nc_get_alignment`](../document.lm2#L78794):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
@@ -4745,8 +4987,10 @@ document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
@@ -4796,7 +5040,7 @@ EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_get_att`](../document.lm2#L66618):**
+**Форма вызова [`nc_get_att`](../document.lm2#L72230):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
@@ -4816,8 +5060,10 @@ document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@double` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , double * ip )
@@ -4833,7 +5079,7 @@ EXTERNL int nc_get_att_double ( int ncid , int varid , const char * name , doubl
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_double`](../document.lm2#L66725):**
+**Форма вызова [`nc_get_att_double`](../document.lm2#L72277):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
@@ -4853,8 +5099,10 @@ document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@float` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float * ip )
@@ -4870,7 +5118,7 @@ EXTERNL int nc_get_att_float ( int ncid , int varid , const char * name , float 
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_float`](../document.lm2#L66744):**
+**Форма вызова [`nc_get_att_float`](../document.lm2#L72296):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
@@ -4890,8 +5138,10 @@ document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@int` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip )
@@ -4907,7 +5157,7 @@ EXTERNL int nc_get_att_int ( int ncid , int varid , const char * name , int * ip
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_int`](../document.lm2#L66784):**
+**Форма вызова [`nc_get_att_int`](../document.lm2#L72336):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
@@ -4927,8 +5177,10 @@ document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `@c.long` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@long` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * ip )
@@ -4944,7 +5196,7 @@ EXTERNL int nc_get_att_long ( int ncid , int varid , const char * name , long * 
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_long`](../document.lm2#L66646):**
+**Форма вызова [`nc_get_att_long`](../document.lm2#L72355):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
@@ -4964,8 +5216,10 @@ document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_i
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@longlong` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , long long * ip )
@@ -4981,7 +5235,7 @@ EXTERNL int nc_get_att_longlong ( int ncid , int varid , const char * name , lon
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_longlong`](../document.lm2#L65871):**
+**Форма вызова [`nc_get_att_longlong`](../document.lm2#L72374):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
@@ -5001,8 +5255,10 @@ document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name inp
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@schar` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed char * ip )
@@ -5018,7 +5274,7 @@ EXTERNL int nc_get_att_schar ( int ncid , int varid , const char * name , signed
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_schar`](../document.lm2#L66356):**
+**Форма вызова [`nc_get_att_schar`](../document.lm2#L72482):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
@@ -5038,8 +5294,10 @@ document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `@c.short` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@short` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short * ip )
@@ -5055,7 +5313,7 @@ EXTERNL int nc_get_att_short ( int ncid , int varid , const char * name , short 
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_short`](../document.lm2#L66687):**
+**Форма вызова [`nc_get_att_short`](../document.lm2#L72501):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
@@ -5075,8 +5333,10 @@ document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@@char` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_string ( int ncid , int varid , const char * name , char * * ip )
@@ -5143,7 +5403,7 @@ int main(int argc, char ** argv) {
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_get_att_string`](../document.lm2#L66804):**
+**Форма вызова [`nc_get_att_string`](../document.lm2#L72463):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
@@ -5163,8 +5423,10 @@ document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
+| `name` | `const_char_ptr` | Имя атрибута. |
 | `ip` | `@char` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * ip )
@@ -5218,7 +5480,7 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_get_att_text`](../document.lm2#L66706):**
+**Форма вызова [`nc_get_att_text`](../document.lm2#L72258):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
@@ -5238,8 +5500,10 @@ document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_i
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@uchar` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsigned char * ip )
@@ -5255,7 +5519,7 @@ EXTERNL int nc_get_att_ubyte ( int ncid , int varid , const char * name , unsign
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_ubyte`](../document.lm2#L66156):**
+**Форма вызова [`nc_get_att_ubyte`](../document.lm2#L72542):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
@@ -5275,8 +5539,10 @@ document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@uchar` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsigned char * ip )
@@ -5292,7 +5558,7 @@ EXTERNL int nc_get_att_uchar ( int ncid , int varid , const char * name , unsign
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_uchar`](../document.lm2#L66167):**
+**Форма вызова [`nc_get_att_uchar`](../document.lm2#L72553):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
@@ -5312,8 +5578,10 @@ document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@uint` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigned int * ip )
@@ -5329,7 +5597,7 @@ EXTERNL int nc_get_att_uint ( int ncid , int varid , const char * name , unsigne
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_uint`](../document.lm2#L66095):**
+**Форма вызова [`nc_get_att_uint`](../document.lm2#L72572):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
@@ -5349,8 +5617,10 @@ document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_i
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@ulonglong` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , unsigned long long * ip )
@@ -5366,7 +5636,7 @@ EXTERNL int nc_get_att_ulonglong ( int ncid , int varid , const char * name , un
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_ulonglong`](../document.lm2#L66030):**
+**Форма вызова [`nc_get_att_ulonglong`](../document.lm2#L72592):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
@@ -5386,8 +5656,10 @@ document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name in
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя атрибута. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+| `name` | `const_char_ptr` | Имя атрибута. |
+| `ip` | `@ushort` | pointer, который получит array значений атрибута. Используйте nc_inq_attlen(), чтобы узнать длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsigned short * ip )
@@ -5403,7 +5675,7 @@ EXTERNL int nc_get_att_ushort ( int ncid , int varid , const char * name , unsig
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-**Форма вызова [`nc_get_att_ushort`](../document.lm2#L66114):**
+**Форма вызова [`nc_get_att_ushort`](../document.lm2#L72611):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
@@ -5425,6 +5697,8 @@ document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input
 | `nelemsp` | `@size_t` | pointer, который получает количество элементов, которые будут храниться в cache. Игнорируется, если NULL. |
 | `preemptionp` | `@float` | pointer, который получает стратегию вытеснения (между 0 и 1). Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
@@ -5435,7 +5709,7 @@ EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * pre
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_get_chunk_cache`](../document.lm2#L71420):**
+**Форма вызова [`nc_get_chunk_cache`](../document.lm2#L78469):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
@@ -5455,6 +5729,8 @@ document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemp
 |---|---|---|
 | `sizep` | `@size_t` | В ответ текущий минимальный размер блока метаданных в byte или 0, если переопределение отключено. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 ```
@@ -5467,7 +5743,7 @@ EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_get_meta_block_size`](../document.lm2#L71700):**
+**Форма вызова [`nc_get_meta_block_size`](../document.lm2#L78830):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
@@ -5489,15 +5765,17 @@ document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 ```
 
 Прочитать всю переменную любого type.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var`](../document.lm2#L69743):**
+**Форма вызова [`nc_get_var`](../document.lm2#L75842):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
@@ -5517,8 +5795,10 @@ document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * ip )
@@ -5526,9 +5806,9 @@ EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * 
 
 Прочитайте одно значение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1`](../document.lm2#L67115):**
+**Форма вызова [`nc_get_var1`](../document.lm2#L75337):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
@@ -5548,16 +5828,18 @@ document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_double ( int ncid , int varid , const size_t * indexp , double * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_double`](../document.lm2#L67179):**
+**Форма вызова [`nc_get_var1_double`](../document.lm2#L75373):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
@@ -5577,16 +5859,18 @@ document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_float ( int ncid , int varid , const size_t * indexp , float * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_float`](../document.lm2#L67195):**
+**Форма вызова [`nc_get_var1_float`](../document.lm2#L75391):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
@@ -5606,16 +5890,18 @@ document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_int ( int ncid , int varid , const size_t * indexp , int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_int`](../document.lm2#L67211):**
+**Форма вызова [`nc_get_var1_int`](../document.lm2#L75409):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
@@ -5635,16 +5921,18 @@ document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@c.long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_long ( int ncid , int varid , const size_t * indexp , long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_long`](../document.lm2#L67131):**
+**Форма вызова [`nc_get_var1_long`](../document.lm2#L75427):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
@@ -5664,16 +5952,18 @@ document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_longlong ( int ncid , int varid , const size_t * indexp , long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_longlong`](../document.lm2#L69387):**
+**Форма вызова [`nc_get_var1_longlong`](../document.lm2#L75445):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
@@ -5693,16 +5983,18 @@ document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_schar ( int ncid , int varid , const size_t * indexp , signed char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_schar`](../document.lm2#L68290):**
+**Форма вызова [`nc_get_var1_schar`](../document.lm2#L75481):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
@@ -5722,16 +6014,18 @@ document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `@c.short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_short ( int ncid , int varid , const size_t * indexp , short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_short`](../document.lm2#L67147):**
+**Форма вызова [`nc_get_var1_short`](../document.lm2#L75499):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
@@ -5751,16 +6045,18 @@ document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_string ( int ncid , int varid , const size_t * indexp , char * * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_string`](../document.lm2#L67227):**
+**Форма вызова [`nc_get_var1_string`](../document.lm2#L75463):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
@@ -5780,16 +6076,18 @@ document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
 | `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_text ( int ncid , int varid , const size_t * indexp , char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_text`](../document.lm2#L67163):**
+**Форма вызова [`nc_get_var1_text`](../document.lm2#L75355):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
@@ -5809,16 +6107,18 @@ document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ubyte ( int ncid , int varid , const size_t * indexp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_ubyte`](../document.lm2#L68422):**
+**Форма вызова [`nc_get_var1_ubyte`](../document.lm2#L75517):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
@@ -5838,16 +6138,18 @@ document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_uchar ( int ncid , int varid , const size_t * indexp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_uchar`](../document.lm2#L68430):**
+**Форма вызова [`nc_get_var1_uchar`](../document.lm2#L75527):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
@@ -5867,16 +6169,18 @@ document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_uint ( int ncid , int varid , const size_t * indexp , unsigned int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_uint`](../document.lm2#L68347):**
+**Форма вызова [`nc_get_var1_uint`](../document.lm2#L75545):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
@@ -5896,16 +6200,18 @@ document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ulonglong ( int ncid , int varid , const size_t * indexp , unsigned long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_ulonglong`](../document.lm2#L69289):**
+**Форма вызова [`nc_get_var1_ulonglong`](../document.lm2#L75563):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
@@ -5925,16 +6231,18 @@ document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var1_ushort ( int ncid , int varid , const size_t * indexp , unsigned short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var1_ushort`](../document.lm2#L68522):**
+**Форма вызова [`nc_get_var1_ushort`](../document.lm2#L75581):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
@@ -5958,6 +6266,8 @@ document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp in
 | `nelemsp` | `@size_t` | Здесь будет указано количество слотов фрагментов в hash table cache фрагментов необработанных данных. `ignored_if_null`. |
 | `preemptionp` | `@float` | Здесь будет размещено упреждение. Значение вытеснения находится в диапазоне от 0 до 1 включительно и указывает, сколько фрагментов, которые были полностью прочитаны, имеют преимущество для вытеснения. Значение 0 означает, что полностью прочитанные фрагменты обрабатываются так же, как и другие фрагменты (вытеснение строго соответствует LRU), а значение единицы означает, что полностью прочитанные фрагменты всегда вытесняются раньше других фрагментов. @ref ignored_if_null. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
@@ -5974,7 +6284,7 @@ EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , siz
 ::NC_ESTRICTNC3 Попытка операции netcdf-4 со строгим файлом nc3 netcdf-4.
 ::NC_EINVAL Неверный ввод
 
-**Форма вызова [`nc_get_var_chunk_cache`](../document.lm2#L70453):**
+**Форма вызова [`nc_get_var_chunk_cache`](../document.lm2#L76548):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
@@ -5996,13 +6306,15 @@ document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_double ( int ncid , int varid , double * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_double`](../document.lm2#L69999):**
+**Форма вызова [`nc_get_var_double`](../document.lm2#L76055):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
@@ -6024,13 +6336,15 @@ document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_float ( int ncid , int varid , float * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_float`](../document.lm2#L70013):**
+**Форма вызова [`nc_get_var_float`](../document.lm2#L76070):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
@@ -6052,13 +6366,15 @@ document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_int ( int ncid , int varid , int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_int`](../document.lm2#L70108):**
+**Форма вызова [`nc_get_var_int`](../document.lm2#L76166):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
@@ -6078,15 +6394,17 @@ document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@c.long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_long ( int ncid , int varid , long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_long`](../document.lm2#L69828):**
+**Форма вызова [`nc_get_var_long`](../document.lm2#L76395):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
@@ -6106,15 +6424,17 @@ document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_longlong ( int ncid , int varid , long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_longlong`](../document.lm2#L65852):**
+**Форма вызова [`nc_get_var_longlong`](../document.lm2#L76410):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
@@ -6134,15 +6454,17 @@ document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_schar ( int ncid , int varid , signed char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_schar`](../document.lm2#L69518):**
+**Форма вызова [`nc_get_var_schar`](../document.lm2#L76457):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
@@ -6162,15 +6484,17 @@ document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `@c.short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_short ( int ncid , int varid , short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_short`](../document.lm2#L69859):**
+**Форма вызова [`nc_get_var_short`](../document.lm2#L76472):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
@@ -6192,13 +6516,15 @@ document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_string ( int ncid , int varid , char * * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_string`](../document.lm2#L70336):**
+**Форма вызова [`nc_get_var_string`](../document.lm2#L76442):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
@@ -6220,13 +6546,15 @@ document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
 | `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_get_var_text ( int ncid , int varid , char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_text`](../document.lm2#L69892):**
+**Форма вызова [`nc_get_var_text`](../document.lm2#L75947):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
@@ -6246,15 +6574,17 @@ document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ubyte ( int ncid , int varid , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_ubyte`](../document.lm2#L69532):**
+**Форма вызова [`nc_get_var_ubyte`](../document.lm2#L76604):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
@@ -6274,15 +6604,17 @@ document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_uchar ( int ncid , int varid , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_uchar`](../document.lm2#L69539):**
+**Форма вызова [`nc_get_var_uchar`](../document.lm2#L76612):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
@@ -6302,15 +6634,17 @@ document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_uint ( int ncid , int varid , unsigned int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_uint`](../document.lm2#L69553):**
+**Форма вызова [`nc_get_var_uint`](../document.lm2#L76627):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
@@ -6330,15 +6664,17 @@ document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ulonglong ( int ncid , int varid , unsigned long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_ulonglong`](../document.lm2#L69591):**
+**Форма вызова [`nc_get_var_ulonglong`](../document.lm2#L76666):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
@@ -6358,15 +6694,17 @@ document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_var_ushort ( int ncid , int varid , unsigned short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_var_ushort`](../document.lm2#L69605):**
+**Форма вызова [`nc_get_var_ushort`](../document.lm2#L76681):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
@@ -6386,9 +6724,11 @@ document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , void * ip )
@@ -6396,9 +6736,9 @@ EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const s
 
 Прочитайте array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara`](../document.lm2#L67599):**
+**Форма вызова [`nc_get_vara`](../document.lm2#L74933):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
@@ -6418,17 +6758,19 @@ document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_double ( int ncid , int varid , const size_t * startp , const size_t * countp , double * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_double`](../document.lm2#L68034):**
+**Форма вызова [`nc_get_vara_double`](../document.lm2#L74975):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
@@ -6448,17 +6790,19 @@ document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_float ( int ncid , int varid , const size_t * startp , const size_t * countp , float * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_float`](../document.lm2#L67739):**
+**Форма вызова [`nc_get_vara_float`](../document.lm2#L74996):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
@@ -6478,17 +6822,19 @@ document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_int ( int ncid , int varid , const size_t * startp , const size_t * countp , int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_int`](../document.lm2#L68737):**
+**Форма вызова [`nc_get_vara_int`](../document.lm2#L75017):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
@@ -6508,17 +6854,19 @@ document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@c.long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_long ( int ncid , int varid , const size_t * startp , const size_t * countp , long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_long`](../document.lm2#L68795):**
+**Форма вызова [`nc_get_vara_long`](../document.lm2#L75038):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
@@ -6538,17 +6886,19 @@ document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_longlong`](../document.lm2#L68213):**
+**Форма вызова [`nc_get_vara_longlong`](../document.lm2#L75059):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
@@ -6568,17 +6918,19 @@ document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , signed char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_schar`](../document.lm2#L69351):**
+**Форма вызова [`nc_get_vara_schar`](../document.lm2#L75101):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
@@ -6598,17 +6950,19 @@ document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `@c.short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_short ( int ncid , int varid , const size_t * startp , const size_t * countp , short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_short`](../document.lm2#L68173):**
+**Форма вызова [`nc_get_vara_short`](../document.lm2#L75122):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
@@ -6628,17 +6982,19 @@ document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_string ( int ncid , int varid , const size_t * startp , const size_t * countp , char * * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_string`](../document.lm2#L68755):**
+**Форма вызова [`nc_get_vara_string`](../document.lm2#L75080):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
@@ -6658,17 +7014,19 @@ document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
 | `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_text`](../document.lm2#L67637):**
+**Форма вызова [`nc_get_vara_text`](../document.lm2#L74954):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
@@ -6688,17 +7046,19 @@ document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_ubyte`](../document.lm2#L67892):**
+**Форма вызова [`nc_get_vara_ubyte`](../document.lm2#L75143):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
@@ -6718,17 +7078,19 @@ document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_uchar`](../document.lm2#L67901):**
+**Форма вызова [`nc_get_vara_uchar`](../document.lm2#L75155):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
@@ -6748,17 +7110,19 @@ document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_uint`](../document.lm2#L68388):**
+**Форма вызова [`nc_get_vara_uint`](../document.lm2#L75176):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
@@ -6778,17 +7142,19 @@ document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_ulonglong`](../document.lm2#L67939):**
+**Форма вызова [`nc_get_vara_ulonglong`](../document.lm2#L75197):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
@@ -6808,17 +7174,19 @@ document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vara_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , unsigned short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vara_ushort`](../document.lm2#L67802):**
+**Форма вызова [`nc_get_vara_ushort`](../document.lm2#L75218):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
@@ -6838,11 +7206,13 @@ document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , void * ip )
@@ -6850,9 +7220,9 @@ EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const s
 
 Чтение сопоставленных фрагментов array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm`](../document.lm2#L67762):**
+**Форма вызова [`nc_get_varm`](../document.lm2#L73261):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -6872,19 +7242,21 @@ document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , double * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_double`](../document.lm2#L68682):**
+**Форма вызова [`nc_get_varm_double`](../document.lm2#L73288):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -6904,19 +7276,21 @@ document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , float * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_float`](../document.lm2#L67366):**
+**Форма вызова [`nc_get_varm_float`](../document.lm2#L73785):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -6936,19 +7310,21 @@ document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_int`](../document.lm2#L67580):**
+**Форма вызова [`nc_get_varm_int`](../document.lm2#L73865):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -6968,19 +7344,21 @@ document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@c.long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_long`](../document.lm2#L68972):**
+**Форма вызова [`nc_get_varm_long`](../document.lm2#L73450):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7000,19 +7378,21 @@ document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_longlong`](../document.lm2#L68622):**
+**Форма вызова [`nc_get_varm_longlong`](../document.lm2#L73988):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7032,19 +7412,21 @@ document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , signed char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_schar`](../document.lm2#L68660):**
+**Форма вызова [`nc_get_varm_schar`](../document.lm2#L73758):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7064,19 +7446,21 @@ document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `@c.short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_short`](../document.lm2#L68777):**
+**Форма вызова [`nc_get_varm_short`](../document.lm2#L74383):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7096,19 +7480,21 @@ document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , char * * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_string`](../document.lm2#L69333):**
+**Форма вызова [`nc_get_varm_string`](../document.lm2#L73679):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7128,19 +7514,21 @@ document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
 | `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_text`](../document.lm2#L67388):**
+**Форма вызова [`nc_get_varm_text`](../document.lm2#L73315):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7160,19 +7548,21 @@ document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_ubyte`](../document.lm2#L69032):**
+**Форма вызова [`nc_get_varm_ubyte`](../document.lm2#L73583):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7192,19 +7582,21 @@ document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_uchar`](../document.lm2#L69043):**
+**Форма вызова [`nc_get_varm_uchar`](../document.lm2#L73599):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7224,19 +7616,21 @@ document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_uint`](../document.lm2#L67659):**
+**Форма вызова [`nc_get_varm_uint`](../document.lm2#L73396):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7256,19 +7650,21 @@ document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_ulonglong`](../document.lm2#L68016):**
+**Форма вызова [`nc_get_varm_ulonglong`](../document.lm2#L73369):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7288,19 +7684,21 @@ document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_varm_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , unsigned short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_varm_ushort`](../document.lm2#L67824):**
+**Форма вызова [`nc_get_varm_ushort`](../document.lm2#L73530):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -7320,10 +7718,12 @@ document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , void * ip )
@@ -7331,9 +7731,9 @@ EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const s
 
 Чтение фрагментов array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars`](../document.lm2#L67680):**
+**Форма вызова [`nc_get_vars`](../document.lm2#L74408):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7353,18 +7753,20 @@ document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@double` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , double * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_double`](../document.lm2#L69221):**
+**Форма вызова [`nc_get_vars_double`](../document.lm2#L74456):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7384,18 +7786,20 @@ document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@float` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , float * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_float`](../document.lm2#L68950):**
+**Форма вызова [`nc_get_vars_float`](../document.lm2#L74480):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7415,18 +7819,20 @@ document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@int` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_int`](../document.lm2#L68862):**
+**Форма вызова [`nc_get_vars_int`](../document.lm2#L74504):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7446,18 +7852,20 @@ document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@c.long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@long` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_long`](../document.lm2#L67921):**
+**Форма вызова [`nc_get_vars_long`](../document.lm2#L74528):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7477,18 +7885,20 @@ document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_long_long_ee152b10db` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@longlong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_longlong`](../document.lm2#L69101):**
+**Форма вызова [`nc_get_vars_longlong`](../document.lm2#L74552):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7508,18 +7918,20 @@ document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_signed_char_9c8c75b183` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@schar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , signed char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_schar`](../document.lm2#L68310):**
+**Форма вызова [`nc_get_vars_schar`](../document.lm2#L74600):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7539,18 +7951,20 @@ document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `@c.short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@short` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_short`](../document.lm2#L67619):**
+**Форма вызова [`nc_get_vars_short`](../document.lm2#L74624):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7570,18 +7984,20 @@ document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , char * * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_string`](../document.lm2#L68054):**
+**Форма вызова [`nc_get_vars_string`](../document.lm2#L74576):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7601,18 +8017,20 @@ document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
 | `ip` | `@char` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_text`](../document.lm2#L67289):**
+**Форма вызова [`nc_get_vars_text`](../document.lm2#L74432):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7632,18 +8050,20 @@ document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_ubyte`](../document.lm2#L67844):**
+**Форма вызова [`nc_get_vars_ubyte`](../document.lm2#L74648):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7663,18 +8083,20 @@ document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@uchar` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned char * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_uchar`](../document.lm2#L67854):**
+**Форма вызова [`nc_get_vars_uchar`](../document.lm2#L74662):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7694,18 +8116,20 @@ document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@uint` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned int * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_uint`](../document.lm2#L67309):**
+**Форма вызова [`nc_get_vars_uint`](../document.lm2#L74686):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7725,18 +8149,20 @@ document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_long_long_0ba242d1e1` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@ulonglong` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned long long * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_ulonglong`](../document.lm2#L67247):**
+**Форма вызова [`nc_get_vars_ulonglong`](../document.lm2#L74710):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7756,18 +8182,20 @@ document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `ip` | `c.lmx_scientific_formats_netcdf_unsigned_short_083e346e94` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `ip` | `@ushort` | [out] Доступный для записи buffer для выбранных значений переменной; caller выделяет storage для всех выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vars_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , unsigned short * ip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_get_vars_ushort`](../document.lm2#L68600):**
+**Форма вызова [`nc_get_vars_ushort`](../document.lm2#L74734):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -7787,9 +8215,11 @@ document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | `ncid` |
 | `typeid1` | `int` | Типовой идентификатор VLEN. |
-| `vlen_element` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на элемент VLEN. |
+| `vlen_element` | `const_void_ptr` | pointer на элемент VLEN. |
 | `len` | `@size_t` | Длина элемента VLEN. |
 | `data` | `@` | Данные VLEN. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_element , size_t * len , void * data )
@@ -7801,7 +8231,7 @@ EXTERNL int nc_get_vlen_element ( int ncid , int typeid1 , const void * vlen_ele
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_get_vlen_element`](../document.lm2#L69504):**
+**Форма вызова [`nc_get_vlen_element`](../document.lm2#L75703):**
 
 ```lm2
 document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
@@ -7819,15 +8249,17 @@ document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_e
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_initialize ( void )
 ```
 
 Эту function можно вызвать, чтобы заставить библиотеку инициализировать себя. Однако это не обязательно.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_initialize`](../document.lm2#L71529):**
+**Форма вызова [`nc_initialize`](../document.lm2#L78659):**
 
 ```lm2
 document\netcdf\netcdf\nc_initialize()
@@ -7850,6 +8282,8 @@ document\netcdf\netcdf\nc_initialize()
 | `nvarsp` | `@int` | pointer на местоположение возвращаемого количества переменных, определенных для этого dataset netCDF. Игнорируется, если NULL. |
 | `nattsp` | `@int` | pointer на местоположение возвращаемого количества глобальных атрибутов, определенных для этого dataset netCDF. Игнорируется, если NULL. |
 | `unlimdimidp` | `@int` | pointer на местоположение возвращенного ID неограниченного размера, если таковой имеется для этого dataset netCDF. Если размер неограниченной длины не был определен, возвращается -1. Игнорируется, если NULL.  Если существует несколько неограниченных размеров (возможно только для файлов netCDF-4 ), для обратной совместимости возвращается только pointer на первый.  Если вы хотите их все, используйте nc_inq_unlimids(). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int * unlimdimidp )
@@ -7879,7 +8313,7 @@ EXTERNL int nc_inq ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq`](../document.lm2#L70997):**
+**Форма вызова [`nc_inq`](../document.lm2#L78009):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
@@ -7899,9 +8333,11 @@ document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp 
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | pointer на расположение возвращаемого атрибута \ref object_name. `ignored_if_null`. |
-| `xtypep` | `@c.nc_type` | pointer на местоположение возвращаемого атрибута [datatype](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). \ref ignored_if_null. |
+| `name` | `const_char_ptr` | pointer на расположение возвращаемого атрибута \ref object_name. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | pointer на местоположение возвращаемого атрибута [datatype](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). \ref ignored_if_null. |
 | `lenp` | `@size_t` | pointer на местоположение возвращаемого количества значений, хранящихся в данный момент в атрибуте. Для атрибутов type ::NC_CHAR не следует предполагать, что он включает в себя завершающий нулевой byte; это не так, если атрибут был сохранен без конечного нулевого byte, например, из программы FORTRAN. Прежде чем использовать значение в виде string C, убедитесь, что оно заканчивается нулем. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_att ( int ncid , int varid , const char * name , nc_type * xtypep , size_t * lenp )
@@ -7949,7 +8385,7 @@ nc_inq_att_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_att`](../document.lm2#L65964):**
+**Форма вызова [`nc_inq_att`](../document.lm2#L72443):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -7969,8 +8405,10 @@ document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
 | `idp` | `@int` | pointer на местоположение возвращаемого номера атрибута, который указывает, какой это атрибут для этой переменной (или какой глобальный атрибут). Если вы уже знаете имя атрибута, знать его номер не очень полезно, поскольку для доступа к информации об атрибуте требуется его имя. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_attid ( int ncid , int varid , const char * name , int * idp )
@@ -8024,7 +8462,7 @@ nc_inq_attid_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_attid`](../document.lm2#L66766):**
+**Форма вызова [`nc_inq_attid`](../document.lm2#L72318):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
@@ -8044,8 +8482,10 @@ document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального или группового атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
 | `lenp` | `@size_t` | pointer на местоположение возвращаемого количества значений, хранящихся в данный момент в атрибуте. Прежде чем использовать значение в виде string C, убедитесь, что оно заканчивается нулем. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_attlen ( int ncid , int varid , const char * name , size_t * lenp )
@@ -8092,7 +8532,7 @@ check_attrs(int ncid, int obj)
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_attlen`](../document.lm2#L66826):**
+**Форма вызова [`nc_inq_attlen`](../document.lm2#L72523):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
@@ -8114,6 +8554,8 @@ document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_len
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального атрибута. |
 | `attnum` | `int` | Номер атрибута. Атрибуты каждой переменной пронумерованы от 0 (первый атрибут) до natts-1, где natts — это количество атрибутов переменной, возвращаемое вызовом nc_inq_varnatts(). |
 | `name` | `@char` | pointer на расположение возвращаемого атрибута \ref object_name. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_attname ( int ncid , int varid , int attnum , char * name )
@@ -8182,7 +8624,7 @@ tst_att_ordering(int cmode)
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_attname`](../document.lm2#L69719):**
+**Форма вызова [`nc_inq_attname`](../document.lm2#L75817):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
@@ -8202,8 +8644,10 @@ document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального или группового атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtypep` | `@c.nc_type` | pointer на местоположение возвращаемого атрибута [datatype](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtypep` | `@nc_type` | pointer на местоположение возвращаемого атрибута [datatype](https://docs.unidata.ucar.edu/nug/current/md_types.html#data_type). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_atttype ( int ncid , int varid , const char * name , nc_type * xtypep )
@@ -8242,7 +8686,7 @@ nc_inq_atttype_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_atttype`](../document.lm2#L66668):**
+**Форма вызова [`nc_inq_atttype`](../document.lm2#L72396):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
@@ -8263,6 +8707,8 @@ document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xt
 | `ncid` | `int` | Файл и группа ID. |
 | `pe` | `@int` | pointer для базы PE. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 ```
@@ -8274,7 +8720,7 @@ EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 
 устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Края давно нет, и этот призыв теперь бессмыслен. Значение, возвращаемое для pe, всегда равно 0.
 
-**Форма вызова [`nc_inq_base_pe`](../document.lm2#L70786):**
+**Форма вызова [`nc_inq_base_pe`](../document.lm2#L77815):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
@@ -8293,10 +8739,12 @@ document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `name` | `@char` | Возвращен `object_name` составного type. \ref ignored_if_null. |
 | `sizep` | `@size_t` | Возвращаемый размер составного type в byte. `ignored_if_null`. |
 | `nfieldsp` | `@size_t` | Здесь будет размещено количество field составного type. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * sizep , size_t * nfieldsp )
@@ -8310,7 +8758,7 @@ EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * 
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound`](../document.lm2#L65805):**
+**Форма вызова [`nc_inq_compound`](../document.lm2#L77599):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
@@ -8329,13 +8777,15 @@ document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_s
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
 | `name` | `@char` | Возвратил `object_name` field. \ref ignored_if_null. |
 | `offsetp` | `@size_t` | pointer, который получит offset field. \ref ignored_if_null. |
-| `field_typeidp` | `@c.nc_type` | pointer, который получит typeid field. `ignored_if_null`. |
+| `field_typeidp` | `@nc_type` | pointer, который получит typeid field. `ignored_if_null`. |
 | `ndimsp` | `@int` | pointer, который получит количество измерений field. `ignored_if_null`. |
 | `dim_sizesp` | `@int` | pointer, который будет получать размеры field. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , char * name , size_t * offsetp , nc_type * field_typeidp , int * ndimsp , int * dim_sizesp )
@@ -8349,7 +8799,7 @@ EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , cha
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_field`](../document.lm2#L65501):**
+**Форма вызова [`nc_inq_compound_field`](../document.lm2#L77240):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
@@ -8368,9 +8818,11 @@ document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
 | `dim_sizes` | `@int` | pointer, который будет получать размеры field. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fieldid , int * dim_sizes )
@@ -8384,7 +8836,7 @@ EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fiel
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fielddim_sizes`](../document.lm2#L65521):**
+**Форма вызова [`nc_inq_compound_fielddim_sizes`](../document.lm2#L77260):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
@@ -8403,9 +8855,11 @@ document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` field. `ignored_if_null`. |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `name` | `const_char_ptr` | `object_name` field. `ignored_if_null`. |
 | `fieldidp` | `@int` | pointer, который получит index именованного field. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char * name , int * fieldidp )
@@ -8419,7 +8873,7 @@ EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char *
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fieldindex`](../document.lm2#L65308):**
+**Форма вызова [`nc_inq_compound_fieldindex`](../document.lm2#L76936):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
@@ -8438,9 +8892,11 @@ document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_n
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
 | `name` | `@char` | Возвратил `object_name` field. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid , char * name )
@@ -8454,7 +8910,7 @@ EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid ,
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fieldname`](../document.lm2#L65409):**
+**Форма вызова [`nc_inq_compound_fieldname`](../document.lm2#L77148):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
@@ -8473,9 +8929,11 @@ document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
 | `ndimsp` | `@int` | pointer, который получит количество измерений field. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid , int * ndimsp )
@@ -8489,7 +8947,7 @@ EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid 
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fieldndims`](../document.lm2#L65539):**
+**Форма вызова [`nc_inq_compound_fieldndims`](../document.lm2#L77278):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
@@ -8508,9 +8966,11 @@ document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_f
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
 | `offsetp` | `@size_t` | pointer, который получит offset field. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid , size_t * offsetp )
@@ -8524,7 +8984,7 @@ EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fieldoffset`](../document.lm2#L65558):**
+**Форма вызова [`nc_inq_compound_fieldoffset`](../document.lm2#L77316):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
@@ -8543,9 +9003,11 @@ document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `fieldid` | `int` | Индексный номер, начинающийся с нуля, определяющий field составного type. |
-| `field_typeidp` | `@c.nc_type` | pointer, который получит typeid field. `ignored_if_null`. |
+| `field_typeidp` | `@nc_type` | pointer, который получит typeid field. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid , nc_type * field_typeidp )
@@ -8559,7 +9021,7 @@ EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid ,
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_fieldtype`](../document.lm2#L65390):**
+**Форма вызова [`nc_inq_compound_fieldtype`](../document.lm2#L77297):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
@@ -8578,8 +9040,10 @@ document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fi
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `name` | `@char` | Возвращен `object_name` составного type. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
@@ -8593,7 +9057,7 @@ EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_name`](../document.lm2#L65622):**
+**Форма вызова [`nc_inq_compound_name`](../document.lm2#L77416):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
@@ -8612,8 +9076,10 @@ document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `nfieldsp` | `@size_t` | Здесь будет размещено количество field составного type. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfieldsp )
@@ -8627,7 +9093,7 @@ EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfield
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_nfields`](../document.lm2#L65822):**
+**Форма вызова [`nc_inq_compound_nfields`](../document.lm2#L77616):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
@@ -8646,8 +9112,10 @@ document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfie
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
 | `sizep` | `@size_t` | Возвращаемый размер составного type в byte. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
@@ -8661,7 +9129,7 @@ EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_compound_size`](../document.lm2#L65838):**
+**Форма вызова [`nc_inq_compound_size`](../document.lm2#L77632):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
@@ -8683,6 +9151,8 @@ document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
 | `dimid` | `int` | Размерность ID из предыдущего вызова nc_inq_dimid() или nc_def_dim(). |
 | `name` | `@char` | Возвращаемое имя измерения. Вызывающая сторона должна выделить место для возвращаемого имени. Максимально возможная длина имени измерения в символах задается предопределенной константой ::NC_MAX_NAME. (Здесь не учитывается нулевой терминатор, поэтому объявите размер вашего array NC_MAX_NAME+1). . Возвращаемый array символов будет завершаться нулем. |
 | `lenp` | `@size_t` | pointer на местоположение возвращаемой длины размера. Для неограниченного измерения это количество записей, записанных на данный момент. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_dim ( int ncid , int dimid , char * name , size_t * lenp )
@@ -8725,7 +9195,7 @@ nc_inq_dim_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_dim`](../document.lm2#L69985):**
+**Форма вызова [`nc_inq_dim`](../document.lm2#L76040):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
@@ -8744,8 +9214,10 @@ document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя измерения. |
+| `name` | `const_char_ptr` | Имя измерения. |
 | `idp` | `@int` | pointer, в котором будет храниться размер ID. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimid ( int ncid , const char * name , int * idp )
@@ -8759,7 +9231,7 @@ function nc_inq_dimid возвращает (в качестве argument) ID и�
 ::NC_EBADID Недопустимый ID.
 ::NC_EBADDIM Недопустимый размер ID.
 
-**Форма вызова [`nc_inq_dimid`](../document.lm2#L64971):**
+**Форма вызова [`nc_inq_dimid`](../document.lm2#L71568):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
@@ -8782,6 +9254,8 @@ document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 | `dimids` | `@int` | [out] pointer на memory, содержащую количество измерений, связанных с группой. |
 | `include_parents` | `int` | [in] Если ненулевое значение, также просматриваются родительские группы. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_parents )
 ```
@@ -8791,7 +9265,7 @@ EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_dimids`](../document.lm2#L70953):**
+**Форма вызова [`nc_inq_dimids`](../document.lm2#L77982):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_include_parents)
@@ -8812,6 +9286,8 @@ document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_i
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `dimid` | `int` | Размерность ID из предыдущего вызова nc_inq_dimid() или nc_def_dim(). |
 | `lenp` | `@size_t` | pointer, в котором будет храниться длина. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimlen ( int ncid , int dimid , size_t * lenp )
@@ -8854,7 +9330,7 @@ nc_inq_dim_example3 Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_dimlen`](../document.lm2#L70353):**
+**Форма вызова [`nc_inq_dimlen`](../document.lm2#L76489):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
@@ -8875,6 +9351,8 @@ document\netcdf\netcdf\nc_inq_dimlen(input_ncid input_dimid input_lenp)
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `dimid` | `int` | Размерность ID из предыдущего вызова nc_inq_dimid() или nc_def_dim(). |
 | `name` | `@char` | Возвращаемое имя измерения. Вызывающая сторона должна выделить место для возвращаемого имени. Максимально возможная длина имени измерения в символах задается предопределенной константой ::NC_MAX_NAME. (Это не включает нулевой терминатор, поэтому объявите свой array размером NC_MAX_NAME+1). . Возвращаемый array символов будет завершаться нулем. Игнорируется, если NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_dimname ( int ncid , int dimid , char * name )
@@ -8915,7 +9393,7 @@ nc_inq_dim_example2 Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_dimname`](../document.lm2#L69879):**
+**Форма вызова [`nc_inq_dimname`](../document.lm2#L75933):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
@@ -8934,11 +9412,13 @@ document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Введите идентификатор, о котором нужно узнать. |
+| `xtype` | `nc_type` | Введите идентификатор, о котором нужно узнать. |
 | `name` | `@char` | Сюда будет скопировано значение type `object_name`. \ref ignored_if_null. |
-| `base_nc_typep` | `@c.nc_type` | Typeid, если это базовый type перечисления.\ref ignored_if_null. |
+| `base_nc_typep` | `@nc_type` | Typeid, если это базовый type перечисления.\ref ignored_if_null. |
 | `base_sizep` | `@size_t` | pointer, который получит размер в byte базового type. `ignored_if_null`. |
 | `num_membersp` | `@size_t` | pointer, который получит количество member, определенных для этого type перечисления. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * base_nc_typep , size_t * base_sizep , size_t * num_membersp )
@@ -8952,7 +9432,7 @@ EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * bas
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_enum`](../document.lm2#L65646):**
+**Форма вызова [`nc_inq_enum`](../document.lm2#L77440):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
@@ -8971,9 +9451,11 @@ document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid type перечисления. |
-| `value` | `c.lmx_scientific_formats_netcdf_long_long_c209cbeef1` | Стоимость интереса. |
+| `xtype` | `nc_type` | Typeid type перечисления. |
+| `value` | `longlong` | Стоимость интереса. |
 | `identifier` | `@char` | Сюда будет скопирован идентификатор (`object_name`) этого значения; ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , char * identifier )
@@ -8987,7 +9469,7 @@ EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , cha
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_enum_ident`](../document.lm2#L65103):**
+**Форма вызова [`nc_inq_enum_ident`](../document.lm2#L77352):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
@@ -9006,10 +9488,12 @@ document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid type перечисления. |
+| `xtype` | `nc_type` | Typeid type перечисления. |
 | `idx` | `int` | Указатель участника, о котором нужно узнать. |
 | `name` | `@char` | Сюда будет скопирован идентификатор (`object_name`) этого участника. `ignored_if_null`. |
 | `value` | `@` | Значение этого member будет скопировано сюда. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * name , void * value )
@@ -9023,7 +9507,7 @@ EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * nam
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_enum_member`](../document.lm2#L65449):**
+**Форма вызова [`nc_inq_enum_member`](../document.lm2#L77188):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
@@ -9042,7 +9526,9 @@ document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | ID файла, для которого требуется список фильтров |
-| `id` | `unsigned` | интересующий идентификатор фильтра |
+| `id` | `uint` | интересующий идентификатор фильтра |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
@@ -9054,7 +9540,7 @@ EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
 
 **Результат:** NC_NOERR, если фильтр доступен. NC_EBADID, если ncid недействителен. NC_ENOFILTER, если фильтр недоступен.
 
-**Форма вызова [`nc_inq_filter_avail`](../document.lm2#L71230):**
+**Форма вызова [`nc_inq_filter_avail`](../document.lm2#L78259):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
@@ -9075,6 +9561,8 @@ document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 | `formatp` | `@int` | pointer на местоположение возвращаемой версии format, одна из NC_FORMAT_CLASSIC, NC_FORMAT_64BIT_OFFSET, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, NC_FORMAT_NETCDF4_CLASSIC.. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_format ( int ncid , int * formatp )
 ```
@@ -9084,7 +9572,7 @@ EXTERNL int nc_inq_format ( int ncid , int * formatp )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Передан неверный ncid.
 
-**Форма вызова [`nc_inq_format`](../document.lm2#L70719):**
+**Форма вызова [`nc_inq_format`](../document.lm2#L77748):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
@@ -9106,6 +9594,8 @@ document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 | `formatp` | `@int` | pointer на местоположение возвращаемого истинного format. |
 | `modep` | `@int` | pointer на расположение возвращаемых flag режима.  Обратитесь к фактическому списку в файле netcdf.h, чтобы увидеть текущий определенный набор. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 ```
@@ -9116,7 +9606,7 @@ EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 
 ::NC_EBADID Передан неверный ncid.
 
-**Форма вызова [`nc_inq_format_extended`](../document.lm2#L70851):**
+**Форма вызова [`nc_inq_format_extended`](../document.lm2#L77880):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
@@ -9135,8 +9625,10 @@ document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_mod
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | [in] Ncid файла. |
-| `full_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Полное название рассматриваемой группы. |
+| `full_name` | `const_char_ptr` | [in] Полное название рассматриваемой группы. |
 | `grp_ncid` | `@int` | [out] pointer на memory, содержащую идентификатор всей рассматриваемой группы. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp_ncid )
@@ -9150,7 +9642,7 @@ EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp
 ::NC_ENOMEM Недостаточно memory.
 ::NC_EINVAL Требуется имя.
 
-**Форма вызова [`nc_inq_grp_full_ncid`](../document.lm2#L64923):**
+**Форма вызова [`nc_inq_grp_full_ncid`](../document.lm2#L71520):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp_ncid)
@@ -9169,8 +9661,10 @@ document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | [in] Ncid файла. |
-| `grp_name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Имя рассматриваемой группы. |
+| `grp_name` | `const_char_ptr` | [in] Имя рассматриваемой группы. |
 | `grp_ncid` | `@int` | [out] pointer на memory, содержащую идентификатор рассматриваемой группы. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid )
@@ -9185,7 +9679,7 @@ EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid 
 
 примечание: {Это имеет ту же семантику, что и nc_inq_ncid}
 
-**Форма вызова [`nc_inq_grp_ncid`](../document.lm2#L64939):**
+**Форма вызова [`nc_inq_grp_ncid`](../document.lm2#L71536):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
@@ -9206,6 +9700,8 @@ document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 | `ncid` | `int` | [in] Ncid рассматриваемой группы. |
 | `parent_ncid` | `@int` | [out] pointer на memory, содержащую идентификатор родительского элемента рассматриваемой группы. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 ```
@@ -9216,7 +9712,7 @@ EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOGRP Родительская группа отсутствует (т. е. задана корневая группа).
 
-**Форма вызова [`nc_inq_grp_parent`](../document.lm2#L70773):**
+**Форма вызова [`nc_inq_grp_parent`](../document.lm2#L77802):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
@@ -9237,6 +9733,8 @@ document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 | `ncid` | `int` | [in] Ncid файла или родительской группы. |
 | `name` | `@char` | [out] Имя группы, связанное с идентификатором. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname ( int ncid , char * name )
 ```
@@ -9246,7 +9744,7 @@ EXTERNL int nc_inq_grpname ( int ncid , char * name )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_grpname`](../document.lm2#L70664):**
+**Форма вызова [`nc_inq_grpname`](../document.lm2#L77693):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
@@ -9268,6 +9766,8 @@ document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 | `lenp` | `@size_t` | [out] pointer на memory для хранения длины полного имени. |
 | `full_name` | `@char` | [out] pointer на memory для хранения полного имени группы, включая корневую/родительскую. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 ```
@@ -9278,7 +9778,7 @@ EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOMEM Недостаточно memory.
 
-**Форма вызова [`nc_inq_grpname_full`](../document.lm2#L71090):**
+**Форма вызова [`nc_inq_grpname_full`](../document.lm2#L78119):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name)
@@ -9299,6 +9799,8 @@ document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name
 | `ncid` | `int` | [in] Ncid рассматриваемой группы. |
 | `lenp` | `@size_t` | [out] pointer на memory, содержащую длину имени рассматриваемой группы. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ```
@@ -9309,7 +9811,7 @@ EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOMEM Недостаточно memory.
 
-**Форма вызова [`nc_inq_grpname_len`](../document.lm2#L71059):**
+**Форма вызова [`nc_inq_grpname_len`](../document.lm2#L78088):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
@@ -9331,6 +9833,8 @@ document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 | `numgrps` | `@int` | [out] pointer на memory для хранения количества групп. |
 | `ncids` | `@int` | [out] pointer на memory для хранения ncid для каждой группы. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 ```
@@ -9340,7 +9844,7 @@ EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_grps`](../document.lm2#L70881):**
+**Форма вызова [`nc_inq_grps`](../document.lm2#L77910):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
@@ -9358,6 +9862,8 @@ document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 EXTERNL const char * nc_inq_libvers ( void )
 ```
@@ -9366,7 +9872,7 @@ EXTERNL const char * nc_inq_libvers ( void )
 
 **Результат:** короткая string, содержащая информацию о версии библиотеки.
 
-**Форма вызова [`nc_inq_libvers`](../document.lm2#L71512):**
+**Форма вызова [`nc_inq_libvers`](../document.lm2#L78642):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_libvers()
@@ -9386,6 +9892,8 @@ document\netcdf\netcdf\nc_inq_libvers()
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `nattsp` | `@int` | pointer, куда будет записано количество глобальных или групповых атрибутов. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_natts ( int ncid , int * nattsp )
@@ -9419,7 +9927,7 @@ check_4D_example(char *file_name, int expected_format)
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_natts`](../document.lm2#L70733):**
+**Форма вызова [`nc_inq_natts`](../document.lm2#L77762):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
@@ -9438,8 +9946,10 @@ document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | [in] Действительный файл или группа ncid. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Имя запрашиваемой группы. |
+| `name` | `const_char_ptr` | [in] Имя запрашиваемой группы. |
 | `grp_ncid` | `@int` | [out] pointer на memory для хранения группы ncid. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
@@ -9452,7 +9962,7 @@ EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
 ::NC_ENOTNC4 Это не файл netCDF-4 .
 ::NC_ENOGRP Группа не найдена.
 
-**Форма вызова [`nc_inq_ncid`](../document.lm2#L64955):**
+**Форма вызова [`nc_inq_ncid`](../document.lm2#L71552):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
@@ -9473,6 +9983,8 @@ document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `ndimsp` | `@int` | pointer, куда будет записано количество измерений. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 ```
@@ -9484,7 +9996,7 @@ EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недействительный ID.
 
-**Форма вызова [`nc_inq_ndims`](../document.lm2#L70747):**
+**Форма вызова [`nc_inq_ndims`](../document.lm2#L77776):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
@@ -9505,6 +10017,8 @@ document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 | `ncid` | `int` | Файл и группа ID. |
 | `nvarsp` | `@int` | pointer, получающий количество переменных. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 ```
@@ -9514,7 +10028,7 @@ EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_nvars`](../document.lm2#L70760):**
+**Форма вызова [`nc_inq_nvars`](../document.lm2#L77789):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
@@ -9533,9 +10047,11 @@ document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Введите идентификатор, о котором нужно узнать. |
+| `xtype` | `nc_type` | Введите идентификатор, о котором нужно узнать. |
 | `name` | `@char` | Сюда будет скопирован `object_name` этого type. `ignored_if_null`. |
 | `sizep` | `@size_t` | Сюда будет скопирован размер шрифта. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * sizep )
@@ -9549,7 +10065,7 @@ EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * si
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_opaque`](../document.lm2#L65690):**
+**Форма вызова [`nc_inq_opaque`](../document.lm2#L77484):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
@@ -9571,6 +10087,8 @@ document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_siz
 | `pathlen` | `@size_t` | pointer, куда будет возвращена длина пути. Игнорируется, если NULL. |
 | `path` | `@char` | pointer, куда будет скопировано имя пути. Место уже должно быть выделено. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 ```
@@ -9581,7 +10099,7 @@ EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 
 ::NC_EBADID Передан неверный ncid.
 
-**Форма вызова [`nc_inq_path`](../document.lm2#L71105):**
+**Форма вызова [`nc_inq_path`](../document.lm2#L78134):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
@@ -9600,9 +10118,11 @@ document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | Ncid для группы, содержащей type (игнорируется для atomic type). |
-| `xtype` | `c.nc_type` | Идентификатор type для этого type, возвращаемый nc_def_compound, nc_def_opaque, nc_def_enum, nc_def_vlen,  или nc_inq_var, или найденный в netcdf.h в списке atomic type (NC_CHAR, NC_INT, etc.). |
+| `xtype` | `nc_type` | Идентификатор type для этого type, возвращаемый nc_def_compound, nc_def_opaque, nc_def_enum, nc_def_vlen,  или nc_inq_var, или найденный в netcdf.h в списке atomic type (NC_CHAR, NC_INT, etc.). |
 | `name` | `@char` | Если это не NULL, сюда будет скопировано имя определяемого пользователем type. Это будет NC_MAX_NAME byte или меньше. Для atomic type будет указано имя type CDL. |
 | `size` | `@size_t` | Если это не NULL, сюда будет скопирован размер type в byte (в memory). Размер type VLEN соответствует размеру nc_vlen_t. Размер string возвращается как размер pointer символа. Размер может использоваться для выделения пространства для данных независимо от их type. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size )
@@ -9652,7 +10172,7 @@ EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_type`](../document.lm2#L65672):**
+**Форма вызова [`nc_inq_type`](../document.lm2#L77466):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
@@ -9671,10 +10191,12 @@ document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid1` | `int` | `ncid` первого типа. |
-| `typeid1` | `c.nc_type` | Первый тип. |
+| `typeid1` | `nc_type` | Первый тип. |
 | `ncid2` | `int` | `ncid` второго типа. |
-| `typeid2` | `c.nc_type` | Второй типид. |
+| `typeid2` | `nc_type` | Второй типид. |
 | `equal` | `@int` | pointer на int. Сюда будет скопировано ненулевое значение, если два type равны, и нулевое, если они не равны. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_type typeid2 , int * equal )
@@ -9688,7 +10210,7 @@ EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_typ
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5. Это произойдет, если какой-либо из type не был зафиксирован в файле (с помощью nc_enddef()).
 
-**Форма вызова [`nc_inq_type_equal`](../document.lm2#L65371):**
+**Форма вызова [`nc_inq_type_equal`](../document.lm2#L77129):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 input_typeid2 input_equal)
@@ -9707,8 +10229,10 @@ document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` type для поиска. |
-| `typeidp` | `@c.nc_type` | Сюда будет скопирован Typeid именованного type, если он будет найден. |
+| `name` | `const_char_ptr` | `object_name` type для поиска. |
+| `typeidp` | `@nc_type` | Сюда будет скопирован Typeid именованного type, если он будет найден. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
@@ -9722,7 +10246,7 @@ EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_typeid`](../document.lm2#L64873):**
+**Форма вызова [`nc_inq_typeid`](../document.lm2#L71633):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
@@ -9744,6 +10268,8 @@ document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 | `ntypes` | `@int` | [out] pointer на memory, содержащую количество идентификаторов типов, содержащихся в рассматриваемой группе. |
 | `typeids` | `@int` | [out] pointer на memory для хранения идентификаторов типов, содержащихся в рассматриваемой группе. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 ```
@@ -9753,7 +10279,7 @@ EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_typeids`](../document.lm2#L70866):**
+**Форма вызова [`nc_inq_typeids`](../document.lm2#L77895):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
@@ -9774,6 +10300,8 @@ document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `unlimdimidp` | `@int` | pointer, в котором будет храниться неограниченный размер ID. Если неограниченного размера нет, здесь будет храниться -1. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```
@@ -9785,7 +10313,7 @@ EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недействительный ID.
 
-**Форма вызова [`nc_inq_unlimdim`](../document.lm2#L70801):**
+**Форма вызова [`nc_inq_unlimdim`](../document.lm2#L77830):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
@@ -9806,6 +10334,8 @@ document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 | `ncid` | `int` | Файл NetCDF и группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(), etc. |
 | `nunlimdimsp` | `@int` | pointer на int, который получит количество видимых неограниченных измерений. Игнорируется, если NULL. |
 | `unlimdimidsp` | `@int` | pointer на уже выделенный array int, который получит идентификаторы всех видимых неограниченных измерений. Игнорируется, если NULL. Чтобы выделить правильную длину для этого array, вызовите nc_inq_unlimdims с NULL для этого parameter и используйте parameter nunlimdimsp, чтобы получить количество видимых неограниченных измерений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_unlimdims ( int ncid , int * nunlimdimsp , int * unlimdimidsp )
@@ -9857,7 +10387,7 @@ nc_inq_unlimdims_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_unlimdims`](../document.lm2#L70903):**
+**Форма вызова [`nc_inq_unlimdims`](../document.lm2#L77932):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
@@ -9876,8 +10406,10 @@ document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlim
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `mode_flag` | `int` | NC_UDF0 или NC_UDF1 |
-| `dispatch_table` | `@@c.NC_Dispatch` | pointer, который получает pointer на таблицу отправки, которая будет использоваться для этого пользовательского format, или NULL, если этот пользовательский format не определен. Игнорируется, если NULL. |
+| `dispatch_table` | `@@NC_Dispatch` | pointer, который получает pointer на таблицу отправки, которая будет использоваться для этого пользовательского format, или NULL, если этот пользовательский format не определен. Игнорируется, если NULL. |
 | `magic_number` | `@char` | pointer, которому присваивается магический номер, используемый для идентификации файла, если он был установлен. Магическое число будет иметь максимальный размер NC_MAX_MAGIC_NUMBER_LEN. Игнорируется, если NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table , char * magic_number )
@@ -9888,7 +10420,7 @@ EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
 
-**Форма вызова [`nc_inq_user_format`](../document.lm2#L71034):**
+**Форма вызова [`nc_inq_user_format`](../document.lm2#L78063):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -9907,12 +10439,14 @@ document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table i
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Типид |
+| `xtype` | `nc_type` | Типид |
 | `name` | `@char` | Сюда будет скопирован `object_name`. \ref ignored_if_null. |
 | `size` | `@size_t` | Сюда будет скопирован (в memory) размер type в byte. Размер type VLEN соответствует размеру nc_vlen_t. Размер string возвращается как размер pointer символа. Размер может использоваться для выделения пространства для данных независимо от их type. `ignored_if_null`. |
-| `base_nc_typep` | `@c.nc_type` | Сюда будет скопирован базовый type для type enum и VLEN. `ignored_if_null`. |
+| `base_nc_typep` | `@nc_type` | Сюда будет скопирован базовый type для type enum и VLEN. `ignored_if_null`. |
 | `nfieldsp` | `@size_t` | Сюда будет скопировано количество field для перечислимых и составных type. `ignored_if_null`. |
 | `classp` | `@int` | Возвращает class пользовательского type::NC_VLEN, ::NC_OPAQUE, ::NC_ENUM, or::NC_COMPOUND. `ignored_if_null`.. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t * size , nc_type * base_nc_typep , size_t * nfieldsp , int * classp )
@@ -9926,7 +10460,7 @@ EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t *
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_user_type`](../document.lm2#L65784):**
+**Форма вызова [`nc_inq_user_type`](../document.lm2#L77578):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
@@ -9947,10 +10481,12 @@ document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
 | `name` | `@char` | Возвращена переменная `object_name`. \ref ignored_if_null. |
-| `xtypep` | `@c.nc_type` | pointer, в котором будет храниться typeid. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | pointer, в котором будет храниться typeid. `ignored_if_null`. |
 | `ndimsp` | `@int` | pointer, в котором будет храниться количество измерений. `ignored_if_null`. |
 | `dimidsp` | `@int` | pointer, в котором будет храниться array dimension IDs. `ignored_if_null`. |
 | `nattsp` | `@int` | pointer, в котором будет храниться количество атрибутов. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
@@ -9989,7 +10525,7 @@ EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep ,
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_var`](../document.lm2#L69950):**
+**Форма вызова [`nc_inq_var`](../document.lm2#L76005):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -10010,10 +10546,12 @@ document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep
 | `ncid` | `int` | Файл ID. |
 | `varid` | `int` | Переменная ID. |
 | `hasfilterp` | `@int` | pointer, который получает 0, если blosc не используется для этой переменной, и 1, если он используется. Игнорируется, если NULL. |
-| `subcompressorp` | `@unsigned` | pointer, который получает субкомпрессор, если используется blosc. Игнорируется, если NULL. |
-| `levelp` | `@unsigned` | pointer, который получает настройку уровня, если используется blosc. Игнорируется, если NULL. |
-| `blocksizep` | `@unsigned` | pointer, который получает размер блока, если blosc используется. Игнорируется, если NULL. |
-| `addshufflep` | `@unsigned` | pointer, который получает ненулевое значение, если используется перемешивание или blosc. Игнорируется, если NULL. |
+| `subcompressorp` | `@uint` | pointer, который получает субкомпрессор, если используется blosc. Игнорируется, если NULL. |
+| `levelp` | `@uint` | pointer, который получает настройку уровня, если используется blosc. Игнорируется, если NULL. |
+| `blocksizep` | `@uint` | pointer, который получает размер блока, если blosc используется. Игнорируется, если NULL. |
+| `addshufflep` | `@uint` | pointer, который получает ненулевое значение, если используется перемешивание или blosc. Игнорируется, если NULL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigned * subcompressorp , unsigned * levelp , unsigned * blocksizep , unsigned * addshufflep )
@@ -10025,7 +10563,7 @@ EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigne
 
 с: 4.9.0
 
-**Форма вызова [`nc_inq_var_blosc`](../document.lm2#L70322):**
+**Форма вызова [`nc_inq_var_blosc`](../document.lm2#L76380):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
@@ -10048,6 +10586,8 @@ document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp 
 | `hasfilterp` | `@int` | pointer, который получает 0, если bzip2 не используется для этой переменной, и 1, если используется. Игнорируется, если NULL. |
 | `levelp` | `@int` | pointer, который получает настройку уровня (от 1 до 9), если используется bzip2. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
@@ -10058,7 +10598,7 @@ EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * l
 
 с: 4.9.0
 
-**Форма вызова [`nc_inq_var_bzip2`](../document.lm2#L70196):**
+**Форма вызова [`nc_inq_var_bzip2`](../document.lm2#L76254):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
@@ -10080,6 +10620,8 @@ document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp 
 | `varid` | `int` | Переменная ID |
 | `storagep` | `@int` | Адрес возвращаемого свойства storage, возвращаемого как ::NC_CONTIGUOUS, если эта переменная использует непрерывное storage, ::NC_CHUNKED, если оно использует фрагментированное storage, или ::NC_COMPACT для компактного storage. `ignored_if_null`. |
 | `chunksizesp` | `@size_t` | Размеры кусков будут скопированы сюда. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_chunking ( int ncid , int varid , int * storagep , size_t * chunksizesp )
@@ -10132,7 +10674,7 @@ nc_inq_var_chunking_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_var_chunking`](../document.lm2#L70296):**
+**Форма вызова [`nc_inq_var_chunking`](../document.lm2#L76354):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
@@ -10156,6 +10698,8 @@ document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep
 | `deflatep` | `@int` | Если этот pointer не NULL, function nc_inq_var_deflate запишет 1, если для этой переменной включен фильтр дефляции, и 0 в противном случае. `ignored_if_null`. |
 | `deflate_levelp` | `@int` | Если для этой переменной используется фильтр выкачивания, здесь будет записано deflate_level. Если deflate не используется и указан deflate_levelp, он получит ноль. (Такое поведение ожидается API-интерфейсами Fortran). `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * deflatep , int * deflate_levelp )
 ```
@@ -10166,7 +10710,7 @@ EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * d
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_var_deflate`](../document.lm2#L70274):**
+**Форма вызова [`nc_inq_var_deflate`](../document.lm2#L76332):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep input_deflatep input_deflate_levelp)
@@ -10188,6 +10732,8 @@ document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep 
 | `varid` | `int` | Переменная ID |
 | `endianp` | `@int` | storage, которое получит ::NC_ENDIAN_LITTLE, если эта переменная хранится в format с прямым byte order, ::NC_ENDIAN_BIG, если она хранится в format с прямым byte order, и ::NC_ENDIAN_NATIVE, если byte order не установлен и переменная еще не создана. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 ```
@@ -10199,7 +10745,7 @@ EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_var_endian`](../document.lm2#L70077):**
+**Форма вызова [`nc_inq_var_endian`](../document.lm2#L76134):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
@@ -10222,6 +10768,8 @@ document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 | `no_fill` | `@int` | pointer на integer, которое получит 1, если для этой переменной установлен режим no_fill. `ignored_if_null`. |
 | `fill_valuep` | `@` | pointer, который получит значение заполнения для этой переменной. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill_valuep )
 ```
@@ -10232,7 +10780,7 @@ EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_var_fill`](../document.lm2#L70160):**
+**Форма вызова [`nc_inq_var_fill`](../document.lm2#L76218):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill input_fill_valuep)
@@ -10252,9 +10800,11 @@ document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill inpu
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
-| `idp` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | storage, которое получит идентификатор фильтра; нулевое return value означает, что переменная не имеет фильтров. |
+| `idp` | `@uint` | storage, которое получит идентификатор фильтра; нулевое return value означает, что переменная не имеет фильтров. |
 | `nparams` | `@size_t` | storage, в которое будет передано количество parameter фильтра. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | storage, которое получит связанные parameter (вызов выделяет и освобождает).  Это избыточно по сравнению с мультифильтром API, поэтому его можно реализовать с помощью этих function. |
+| `params` | `@uint` | storage, которое получит связанные parameter (вызов выделяет и освобождает).  Это избыточно по сравнению с мультифильтром API, поэтому его можно реализовать с помощью этих function. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size_t * nparams , unsigned int * params )
@@ -10270,7 +10820,7 @@ EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_var_filter`](../document.lm2#L69577):**
+**Форма вызова [`nc_inq_var_filter`](../document.lm2#L76651):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
@@ -10291,7 +10841,9 @@ document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
 | `nfilters` | `@size_t` | pointer, получающий количество фильтров; может быть нулевым. |
-| `filterids` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | вернуть идентификаторы фильтров (вызывающая сторона выделяет) |
+| `filterids` | `@uint` | вернуть идентификаторы фильтров (вызывающая сторона выделяет) |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
@@ -10307,7 +10859,7 @@ EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , u
 ::NC_EBADID Неверный ncid ::NC_ENOTVAR Недопустимая переменная ID.
 ::NC_EINVAL Недопустимые argument
 
-**Форма вызова [`nc_inq_var_filter_ids`](../document.lm2#L70408):**
+**Форма вызова [`nc_inq_var_filter_ids`](../document.lm2#L76589):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
@@ -10327,9 +10879,11 @@ document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilte
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
-| `id` | `unsigned` | Идентификатор интересующего фильтра |
+| `id` | `uint` | Идентификатор интересующего фильтра |
 | `nparams` | `@size_t` | (Out) storage, в которое будет передано количество parameter фильтра. |
-| `params` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | (Out) storage, которое получит связанные parameter. Примечание: вызывающий абонент должен выделить и освободить. |
+| `params` | `@uint` | (Out) storage, которое получит связанные parameter. Примечание: вызывающий абонент должен выделить и освободить. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
@@ -10346,7 +10900,7 @@ EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , si
 ::NC_ENOTVAR Недопустимая переменная. ID.
 ::NC_ENOFILTER Для этой переменной не определен фильтр.
 
-**Форма вызова [`nc_inq_var_filter_info`](../document.lm2#L70542):**
+**Форма вызова [`nc_inq_var_filter_info`](../document.lm2#L76770):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
@@ -10368,6 +10922,8 @@ document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id in
 | `varid` | `int` | Переменная ID |
 | `fletcher32p` | `@int` | Будет установлено значение ::NC_FLETCHER32, если для этой переменной включен фильтр контрольной суммы fletcher32, и ::NC_NOCHECKSUM, если это не так. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 ```
@@ -10379,7 +10935,7 @@ EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 ::NC_ENOTNC4 — файл не имеет формата netCDF-4.
 ::NC_ENOTVAR — недопустимый идентификатор переменной.
 
-**Форма вызова [`nc_inq_var_fletcher32`](../document.lm2#L70095):**
+**Форма вызова [`nc_inq_var_fletcher32`](../document.lm2#L76152):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletcher32p)
@@ -10402,6 +10958,8 @@ document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletch
 | `quantize_modep` | `@int` | pointer, который получает 0, если квантование не используется для этой переменной, и 1, если оно используется. Игнорируется, если NULL. |
 | `nsdp` | `@int` | pointer, который получает настройку NSD (от 1 до 15), если используется квантование. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , int * nsdp )
 ```
@@ -10412,7 +10970,7 @@ EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , 
 
 с: 4.9.0
 
-**Форма вызова [`nc_inq_var_quantize`](../document.lm2#L70249):**
+**Форма вызова [`nc_inq_var_quantize`](../document.lm2#L76307):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
@@ -10435,6 +10993,8 @@ document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize
 | `options_maskp` | `@int` | mask параметров szip будет скопирована в этот pointer. Обратите внимание, что слой HDF5 добавляется к options_mask, поэтому это значение может отличаться от значения, используемого при настройке сжатия szip, однако bit, установленный при настройке сжатия szip, все равно будет установлен в options_maskp и его можно проверить. Если возвращается ноль, для этой переменной не используется szip.`ignored_if_null`. |
 | `pixels_per_blockp` | `@int` | Сюда будут скопированы szip-пиксели на блок. Слой HDF5 может изменить это значение, поэтому оно может не совпадать со значением, переданным при настройке сжатия szip. Если возвращается ноль, szip для этой переменной не используется. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int * pixels_per_blockp )
 ```
@@ -10446,7 +11006,7 @@ EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int *
 ::NC_ENOTVAR Недопустимая переменная ID.
 ::NC_EFILTER Filter, ошибка.
 
-**Форма вызова [`nc_inq_var_szip`](../document.lm2#L70231):**
+**Форма вызова [`nc_inq_var_szip`](../document.lm2#L76289):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_maskp input_pixels_per_blockp)
@@ -10469,6 +11029,8 @@ document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_mask
 | `hasfilterp` | `@int` | pointer, который получает 0, если Zstandard не используется для этой переменной, и 1, если он используется. Игнорируется, если NULL. |
 | `levelp` | `@int` | pointer, который получает настройку уровня (от -131072 до 22), если используется Zstandard. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
@@ -10479,7 +11041,7 @@ EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int
 
 с: 4.9.0
 
-**Форма вызова [`nc_inq_var_zstandard`](../document.lm2#L70208):**
+**Форма вызова [`nc_inq_var_zstandard`](../document.lm2#L76266):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
@@ -10501,6 +11063,8 @@ document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilt
 | `varid` | `int` | Переменная ID |
 | `dimidsp` | `@int` | pointer, в котором будет храниться array dimension IDs. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ```
@@ -10511,7 +11075,7 @@ EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_vardimid`](../document.lm2#L70058):**
+**Форма вызова [`nc_inq_vardimid`](../document.lm2#L76115):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
@@ -10530,8 +11094,10 @@ document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя переменной. |
+| `name` | `const_char_ptr` | Имя переменной. |
 | `varidp` | `@int` | pointer на местоположение возвращаемой переменной ID.  \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
@@ -10561,7 +11127,7 @@ EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_inq_varid`](../document.lm2#L64987):**
+**Форма вызова [`nc_inq_varid`](../document.lm2#L71584):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
@@ -10583,6 +11149,8 @@ document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 | `nvars` | `@int` | [out] pointer на memory, содержащую количество переменных в рассматриваемой группе. |
 | `varids` | `@int` | [out] pointer на memory для хранения идентификаторов переменных, содержащихся в рассматриваемой группе. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 ```
@@ -10592,7 +11160,7 @@ EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_inq_varids`](../document.lm2#L70918):**
+**Форма вызова [`nc_inq_varids`](../document.lm2#L77947):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
@@ -10614,6 +11182,8 @@ document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
 | `varid` | `int` | Переменная ID |
 | `name` | `@char` | Возвращаемое имя переменной. Вызывающая сторона должна выделить место для возвращаемого имени. Максимальная длина:::NC_MAX_NAME. Игнорируется, если NULL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 ```
@@ -10622,7 +11192,7 @@ EXTERNL int nc_inq_varname ( int ncid , int varid , char * name )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_varname`](../document.lm2#L69908):**
+**Форма вызова [`nc_inq_varname`](../document.lm2#L75963):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
@@ -10644,6 +11214,8 @@ document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 | `varid` | `int` | Переменная ID |
 | `nattsp` | `@int` | pointer, в котором будет храниться количество атрибутов. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 ```
@@ -10654,7 +11226,7 @@ EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_varnatts`](../document.lm2#L70124):**
+**Форма вызова [`nc_inq_varnatts`](../document.lm2#L76182):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
@@ -10676,6 +11248,8 @@ document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 | `varid` | `int` | Переменная ID |
 | `ndimsp` | `@int` | pointer, в котором будет храниться количество измерений. `ignored_if_null`. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 ```
@@ -10686,7 +11260,7 @@ EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_varndims`](../document.lm2#L70140):**
+**Форма вызова [`nc_inq_varndims`](../document.lm2#L76198):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
@@ -10706,7 +11280,9 @@ document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
-| `xtypep` | `@c.nc_type` | pointer, в котором будет храниться typeid. `ignored_if_null`. |
+| `xtypep` | `@nc_type` | pointer, в котором будет храниться typeid. `ignored_if_null`. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
@@ -10718,7 +11294,7 @@ EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
 
-**Форма вызова [`nc_inq_vartype`](../document.lm2#L69845):**
+**Форма вызова [`nc_inq_vartype`](../document.lm2#L76427):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
@@ -10737,10 +11313,12 @@ document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | type VLEN, о котором необходимо узнать. |
+| `xtype` | `nc_type` | type VLEN, о котором необходимо узнать. |
 | `name` | `@char` | `object_name` type. `ignored_if_null`. |
 | `datum_sizep` | `@size_t` | pointer на size_t, он получит размер одного элемента этого vlen. `ignored_if_null`. |
-| `base_nc_typep` | `@c.nc_type` | pointer на получение базового type VLEN. \ref ignored_if_null. |
+| `base_nc_typep` | `@nc_type` | pointer на получение базового type VLEN. \ref ignored_if_null. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datum_sizep , nc_type * base_nc_typep )
@@ -10754,7 +11332,7 @@ EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datu
 ::NC_ENOTNC4 Не включен файл netCDF-4  или классическая модель.
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 
-**Форма вызова [`nc_inq_vlen`](../document.lm2#L65712):**
+**Форма вызова [`nc_inq_vlen`](../document.lm2#L77506):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
@@ -10773,12 +11351,14 @@ document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` нового field. |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `name` | `const_char_ptr` | `object_name` нового field. |
 | `offset` | `size_t` | offset в byte от начала составного type для этого field. |
-| `field_typeid` | `c.nc_type` | type field, которое необходимо вставить. |
+| `field_typeid` | `nc_type` | type field, которое необходимо вставить. |
 | `ndims` | `int` | Количество измерений в array. |
-| `dim_sizes` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | array размерных размеров. |
+| `dim_sizes` | `const_int_ptr` | array размерных размеров. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid , int ndims , const int * dim_sizes )
@@ -10798,7 +11378,7 @@ EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * n
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_insert_array_compound`](../document.lm2#L65272):**
+**Форма вызова [`nc_insert_array_compound`](../document.lm2#L77066):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
@@ -10817,10 +11397,12 @@ document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_nam
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | `object_name` нового field. |
+| `xtype` | `nc_type` | Идентификатор этого составного type, возвращаемый функцией nc_def_compound() или nc_inq_var(). |
+| `name` | `const_char_ptr` | `object_name` нового field. |
 | `offset` | `size_t` | offset в byte от начала составного type для этого field. |
-| `field_typeid` | `c.nc_type` | type field, которое необходимо вставить. |
+| `field_typeid` | `nc_type` | type field, которое необходимо вставить. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid )
@@ -10839,7 +11421,7 @@ EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , 
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_insert_compound`](../document.lm2#L65184):**
+**Форма вызова [`nc_insert_compound`](../document.lm2#L77017):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
@@ -10858,9 +11440,11 @@ document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | `ncid` |
-| `xtype` | `c.nc_type` | Typeid type перечисления. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Идентификатор (`object_name`) нового участника. |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Значение, которое должно быть связано с этим элементом. |
+| `xtype` | `nc_type` | Typeid type перечисления. |
+| `name` | `const_char_ptr` | Идентификатор (`object_name`) нового участника. |
+| `value` | `const_void_ptr` | Значение, которое должно быть связано с этим элементом. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , const void * value )
@@ -10879,7 +11463,7 @@ EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , cons
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 ::NC_ENOTINDEFINE Не в режиме определения.
 
-**Форма вызова [`nc_insert_enum`](../document.lm2#L65223):**
+**Форма вызова [`nc_insert_enum`](../document.lm2#L76900):**
 
 ```lm2
 document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
@@ -10897,9 +11481,11 @@ document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла для dataset netCDF, который нужно открыть. Если dataset расположен на каком-либо удаленном сервере, путь может быть OPeNDAP URL, а не путем к файлу. |
+| `path` | `const_char_ptr` | Имя файла для dataset netCDF, который нужно открыть. Если dataset расположен на каком-либо удаленном сервере, путь может быть OPeNDAP URL, а не путем к файлу. |
 | `mode` | `int` | flag открытого режима может включать NC_WRITE (для доступа для чтения/записи), NC_SHARE (см. ниже) и NC_DISKLESS (см. ниже). |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID .  <h2>Открытый режим</h2>  Нулевое значение (или ::NC_NOWRITE) определяет поведение по умолчанию: открытие dataset с доступом read-only, доступом к буферизации и кэшированию для повышения эффективности.  В противном случае режим открытия будет::NC_WRITE, ::NC_SHARE, или::NC_WRITE\|::NC_SHARE. . Установка flag ::NC_WRITE открывает dataset с доступом read-write. ("Writing" означает любое изменение dataset, включая добавление или изменение данных, добавление или переименование измерений, переменных и атрибутов или удаление атрибутов.)  flag NC_SHARE используется только для классических файлов netCDF. Это целесообразно, когда один процесс может записывать dataset, а один или несколько других процессов одновременно читают dataset; это означает, что доступ к dataset не буферизуется и кэширование ограничено. Поскольку схема буферизации оптимизирована для последовательного доступа, программы, которые не обращаются к данным последовательно, могут увидеть некоторое повышение производительности, установив flag NC_SHARE.  Эту процедуру также можно вызвать с flag NC_DISKLESS, установленным в argument omode, если открываемый файл имеет классический format.  Для nc_open() этот flag применяется только к файлам классического format.  Если файл имеет type NC_NETCDF4, то flag NC_DISKLESS будет игнорироваться.  Если указан NC_DISKLESS, то весь файл полностью считывается в memory. По сути, это создает cache файла в memory. Если flag omode также указывает NC_PERSIST, то cache в memory будет перезаписан в файл на диске при вызове nc_close().  Для некоторых видов манипуляций наличие cache в memory может ускорить обработку файлов. Но в простых случаях обработка без кэширования может оказаться быстрее, чем обработка с кэшированием.  Вам придется поэкспериментировать, чтобы определить, целесообразно ли кэширование в memory для вашего приложения.  Обычно NC_DISKLESS выделяет место в heap для хранения файла в memory. Однако если используются flag ./configure --enable-mmap и указан дополнительный flag omode NC_MMAP, то файл будет открыт с использованием средства операционной системы MMAP.  Этот flag применяется только к файлам в классическом format. Файлы расширенного format (netcdf-4) игнорируют flag NC_MMAP.  В большинстве случаев использование MMAP не дает преимуществ только для NC_DISKLESS. Единственный случай, когда использование MMAP является преимуществом, — это когда файл должен быть открыт и только небольшая часть его данных должна быть прочитана и/или записана.  В этом сценарии MMAP приведет к извлечению с диска только данных, к которым был осуществлен доступ. Без MMAP, NC_DISKLESS  прочитает весь файл в memory на nc_open. Таким образом, MMAP в этом случае обеспечит некоторое улучшение производительности.  Нет необходимости передавать какую-либо информацию о format открываемого файла. type файла будет определен автоматически библиотекой netCDF.  Если путь — DAP URL, , то режим открытия доступен read-only. Установка NC_WRITE будет игнорироваться.  Начиная с версии 4.3.1.2, , несколько вызовов nc_open по одному и тому же пути будут возвращать одно и то же значение ncid. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_open ( const char * path , int mode , int * ncidp )
@@ -10939,7 +11525,7 @@ if (status != NC_NOERR) handle_error(status);
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_open`](../document.lm2#L64354):**
+**Форма вызова [`nc_open`](../document.lm2#L71021):**
 
 ```lm2
 document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
@@ -10957,11 +11543,13 @@ document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
+| `path` | `const_char_ptr` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
 | `mode` | `int` | flag открытого режима; Обратите внимание, что эта процедура использует ограниченный набор flag, поскольку она принудительно устанавливает NC_INMEMORY. |
 | `size` | `size_t` | Длина передаваемого блока memory. |
 | `memory` | `@` | pointer на блок memory, содержащий содержимое файла netcdf. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * memory , int * ncidp )
@@ -11001,7 +11589,7 @@ EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * me
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_open_mem`](../document.lm2#L64492):**
+**Форма вызова [`nc_open_mem`](../document.lm2#L71124):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
@@ -11019,10 +11607,12 @@ document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
+| `path` | `const_char_ptr` | Должно быть ненулевым, но в противном случае используется только для установки имени dataset. |
 | `mode` | `int` | flag открытого режима; Обратите внимание, что эта процедура использует ограниченный набор flag, поскольку она принудительно устанавливает NC_INMEMORY. |
-| `info` | `@c.NC_memio` | parameter управления |
+| `info` | `@NC_memio` | parameter управления |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID . |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int * ncidp )
@@ -11062,7 +11652,7 @@ EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_open_memio`](../document.lm2#L64254):**
+**Форма вызова [`nc_open_memio`](../document.lm2#L70921):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncidp)
@@ -11080,11 +11670,13 @@ document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncid
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла для dataset netCDF, который нужно открыть. |
+| `path` | `const_char_ptr` | Имя файла для dataset netCDF, который нужно открыть. |
 | `mode` | `int` | flag открытого режима может быть NC_WRITE (для доступа для чтения/записи) или NC_NOWRITE (для доступа read-only). |
-| `comm` | `c.MPI_Comm` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
-| `info` | `c.MPI_Info` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
+| `comm` | `MPI_Comm` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
+| `info` | `MPI_Info` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID .  nc_open_par() возвращает значение NC_NOERR, если ошибок не произошло. В противном случае возвращаемый статус указывает на ошибку. Возможные причины ошибок: |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Info info , int * ncidp )
@@ -11134,7 +11726,7 @@ EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Inf
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_open_par`](../document.lm2#L64162):**
+**Форма вызова [`nc_open_par`](../document.lm2#L70829):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
@@ -11152,11 +11744,13 @@ document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Имя файла для dataset netCDF, который нужно открыть. |
+| `path` | `const_char_ptr` | Имя файла для dataset netCDF, который нужно открыть. |
 | `mode` | `int` | flag открытого режима может быть NC_WRITE (для доступа для чтения/записи) или NC_NOWRITE (для доступа read-only). |
 | `comm` | `int` | коммуникатор MPI, определяющий процессы, участвующие в параллельном вводе-выводе в этот файл. |
 | `info` | `int` | Информационный object MPI, содержащий подсказки ввода-вывода, или MPI_INFO_NULL. |
 | `ncidp` | `@int` | pointer на место, где будет сохранен возвращенный netCDF ID .  nc_open_par() возвращает значение NC_NOERR, если ошибок не произошло. В противном случае возвращаемый статус указывает на ошибку. Возможные причины ошибок: |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int info , int * ncidp )
@@ -11170,7 +11764,7 @@ EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int 
 ::NC_ENOMEM Недостаточно memory.
 ::NC_EHDFERR HDF5 ошибка. (Только файлы NetCDF-4.) ::NC_EDIMMETA Ошибка в метаданных измерения netCDF-4 . (Только файлы NetCDF-4.)
 
-**Форма вызова [`nc_open_par_fortran`](../document.lm2#L64232):**
+**Форма вызова [`nc_open_par_fortran`](../document.lm2#L70879):**
 
 ```lm2
 document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
@@ -11188,7 +11782,9 @@ document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `@c.NCPluginList` | pointer на object NCPluginList |
+| `dirs` | `@NCPluginList` | pointer на object NCPluginList |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
@@ -11198,7 +11794,7 @@ EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`nc_plugin_path_get`](../document.lm2#L71583):**
+**Форма вызова [`nc_plugin_path_get`](../document.lm2#L78713):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
@@ -11218,6 +11814,8 @@ document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
 |---|---|---|
 | `ndirsp` | `@size_t` | здесь возвращается длина |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 ```
@@ -11226,7 +11824,7 @@ EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`nc_plugin_path_ndirs`](../document.lm2#L71688):**
+**Форма вызова [`nc_plugin_path_ndirs`](../document.lm2#L78818):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
@@ -11244,7 +11842,9 @@ document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `@c.NCPluginList` | pointer на object NCPluginList, содержащий количество и вектор путей к каталогам |
+| `dirs` | `@NCPluginList` | pointer на object NCPluginList, содержащий количество и вектор путей к каталогам |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
@@ -11259,7 +11859,7 @@ EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`nc_plugin_path_set`](../document.lm2#L71590):**
+**Форма вызова [`nc_plugin_path_set`](../document.lm2#L78720):**
 
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
@@ -11279,10 +11879,12 @@ document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на одно или несколько значений. |
+| `op` | `const_void_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const void * op )
@@ -11332,7 +11934,7 @@ nc_put_att_double_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_put_att`](../document.lm2#L66250):**
+**Форма вызова [`nc_put_att`](../document.lm2#L72172):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11352,10 +11954,12 @@ document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype 
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | pointer на одно или несколько значений. |
+| `op` | `const_double_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const double * op )
@@ -11367,7 +11971,7 @@ EXTERNL int nc_put_att_double ( int ncid , int varid , const char * name , nc_ty
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_double`](../document.lm2#L65937):**
+**Форма вызова [`nc_put_att_double`](../document.lm2#L71904):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11387,10 +11991,12 @@ document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | pointer на одно или несколько значений. |
+| `op` | `const_float_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const float * op )
@@ -11402,7 +12008,7 @@ EXTERNL int nc_put_att_float ( int ncid , int varid , const char * name , nc_typ
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_float`](../document.lm2#L66010):**
+**Форма вызова [`nc_put_att_float`](../document.lm2#L71927):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11422,10 +12028,12 @@ document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | pointer на одно или несколько значений. |
+| `op` | `const_int_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const int * op )
@@ -11437,7 +12045,7 @@ EXTERNL int nc_put_att_int ( int ncid , int varid , const char * name , nc_type 
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_int`](../document.lm2#L66273):**
+**Форма вызова [`nc_put_att_int`](../document.lm2#L71950):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11457,10 +12065,12 @@ document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xt
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на одно или несколько значений. |
+| `op` | `const_long_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const long * op )
@@ -11472,7 +12082,7 @@ EXTERNL int nc_put_att_long ( int ncid , int varid , const char * name , nc_type
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_long`](../document.lm2#L66076):**
+**Форма вызова [`nc_put_att_long`](../document.lm2#L71973):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11492,10 +12102,12 @@ document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_x
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | pointer на одно или несколько значений. |
+| `op` | `const_longlong_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const long long * op )
@@ -11507,7 +12119,7 @@ EXTERNL int nc_put_att_longlong ( int ncid , int varid , const char * name , nc_
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_longlong`](../document.lm2#L66447):**
+**Форма вызова [`nc_put_att_longlong`](../document.lm2#L71996):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11527,10 +12139,12 @@ document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name inp
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | pointer на одно или несколько значений. |
+| `op` | `const_schar_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const signed char * op )
@@ -11542,7 +12156,7 @@ EXTERNL int nc_put_att_schar ( int ncid , int varid , const char * name , nc_typ
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_schar`](../document.lm2#L65987):**
+**Форма вызова [`nc_put_att_schar`](../document.lm2#L72019):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11562,10 +12176,12 @@ document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | pointer на одно или несколько значений. |
+| `op` | `const_short_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const short * op )
@@ -11577,7 +12193,7 @@ EXTERNL int nc_put_att_short ( int ncid , int varid , const char * name , nc_typ
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_short`](../document.lm2#L66379):**
+**Форма вызова [`nc_put_att_short`](../document.lm2#L72042):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11597,9 +12213,11 @@ document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | pointer на одно или несколько значений. |
+| `op` | `const_char_ptr_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_t len , const char * * op )
@@ -11611,7 +12229,7 @@ EXTERNL int nc_put_att_string ( int ncid , int varid , const char * name , size_
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_string`](../document.lm2#L66317):**
+**Форма вызова [`nc_put_att_string`](../document.lm2#L72654):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
@@ -11631,9 +12249,11 @@ document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
 | `len` | `size_t` | Длина текстового array. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | pointer на начало array символов. |
+| `op` | `const_char_ptr` | pointer на начало array символов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_text ( int ncid , int varid , const char * name , size_t len , const char * op )
@@ -11683,7 +12303,7 @@ nc_put_att_text_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_put_att_text`](../document.lm2#L66226):**
+**Форма вызова [`nc_put_att_text`](../document.lm2#L72633):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
@@ -11703,10 +12323,12 @@ document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_l
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | pointer на одно или несколько значений. |
+| `op` | `const_uchar_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
@@ -11720,7 +12342,7 @@ EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_typ
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_ubyte`](../document.lm2#L66191):**
+**Форма вызова [`nc_put_att_ubyte`](../document.lm2#L72066):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11740,10 +12362,12 @@ document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | pointer на одно или несколько значений. |
+| `op` | `const_uchar_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
@@ -11755,7 +12379,7 @@ EXTERNL int nc_put_att_uchar ( int ncid , int varid , const char * name , nc_typ
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_uchar`](../document.lm2#L66204):**
+**Форма вызова [`nc_put_att_uchar`](../document.lm2#L72079):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11775,10 +12399,12 @@ document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | pointer на одно или несколько значений. |
+| `op` | `const_uint_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned int * op )
@@ -11790,7 +12416,7 @@ EXTERNL int nc_put_att_uint ( int ncid , int varid , const char * name , nc_type
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_uint`](../document.lm2#L66053):**
+**Форма вызова [`nc_put_att_uint`](../document.lm2#L72102):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11810,10 +12436,12 @@ document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_x
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | pointer на одно или несколько значений. |
+| `op` | `const_ulonglong_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned long long * op )
@@ -11825,7 +12453,7 @@ EXTERNL int nc_put_att_ulonglong ( int ncid , int varid , const char * name , nc
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_ulonglong`](../document.lm2#L66137):**
+**Форма вызова [`nc_put_att_ulonglong`](../document.lm2#L72125):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11845,10 +12473,12 @@ document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name in
 |---|---|---|
 | `ncid` | `int` | Файл или группа NetCDF ID. |
 | `varid` | `int` | Переменная ID или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `xtype` | `c.nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `xtype` | `nc_type` | type записываемого атрибута. Данные будут преобразованы в этот type. |
 | `len` | `size_t` | Количество значений, предоставленных для атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | pointer на одно или несколько значений. |
+| `op` | `const_ushort_ptr` | pointer на одно или несколько значений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned short * op )
@@ -11860,7 +12490,7 @@ EXTERNL int nc_put_att_ushort ( int ncid , int varid , const char * name , nc_ty
 ::NC_EBADTYPE Значение заполнения и переменная должны быть одного type.
 ::NC_ENOMEM Недостаточно memory ::NC_ELATEFILL Слишком поздно устанавливать значение заполнения.
 
-**Форма вызова [`nc_put_att_ushort`](../document.lm2#L66296):**
+**Форма вызова [`nc_put_att_ushort`](../document.lm2#L72148):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -11880,7 +12510,9 @@ document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
@@ -11888,9 +12520,9 @@ EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
 
 Напишите целую переменную любого type.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var`](../document.lm2#L69465):**
+**Форма вызова [`nc_put_var`](../document.lm2#L75664):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
@@ -11910,8 +12542,10 @@ document\netcdf\netcdf\nc_put_var(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const void * op )
@@ -11919,9 +12553,9 @@ EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const v
 
 Напишите одно значение.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1`](../document.lm2#L67344):**
+**Форма вызова [`nc_put_var1`](../document.lm2#L75318):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
@@ -11941,16 +12575,18 @@ document\netcdf\netcdf\nc_put_var1(input_ncid input_varid input_indexp input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_double ( int ncid , int varid , const size_t * indexp , const double * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_double`](../document.lm2#L69179):**
+**Форма вызова [`nc_put_var1_double`](../document.lm2#L72964):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp input_op)
@@ -11970,16 +12606,18 @@ document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_float ( int ncid , int varid , const size_t * indexp , const float * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_float`](../document.lm2#L69237):**
+**Форма вызова [`nc_put_var1_float`](../document.lm2#L72981):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp input_op)
@@ -11999,16 +12637,18 @@ document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_int ( int ncid , int varid , const size_t * indexp , const int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_int`](../document.lm2#L68698):**
+**Форма вызова [`nc_put_var1_int`](../document.lm2#L72998):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input_op)
@@ -12028,16 +12668,18 @@ document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_long ( int ncid , int varid , const size_t * indexp , const long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_long`](../document.lm2#L68930):**
+**Форма вызова [`nc_put_var1_long`](../document.lm2#L73015):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp input_op)
@@ -12057,16 +12699,18 @@ document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_longlong ( int ncid , int varid , const size_t * indexp , const long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_longlong`](../document.lm2#L68638):**
+**Форма вызова [`nc_put_var1_longlong`](../document.lm2#L73032):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp input_op)
@@ -12086,16 +12730,18 @@ document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_schar ( int ncid , int varid , const size_t * indexp , const signed char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_schar`](../document.lm2#L68580):**
+**Форма вызова [`nc_put_var1_schar`](../document.lm2#L73049):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp input_op)
@@ -12115,16 +12761,18 @@ document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_short ( int ncid , int varid , const size_t * indexp , const short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_short`](../document.lm2#L68898):**
+**Форма вызова [`nc_put_var1_short`](../document.lm2#L73066):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp input_op)
@@ -12144,16 +12792,18 @@ document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_string ( int ncid , int varid , const size_t * indexp , const char * * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_string`](../document.lm2#L69253):**
+**Форма вызова [`nc_put_var1_string`](../document.lm2#L72947):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp input_op)
@@ -12173,8 +12823,10 @@ document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , const char * op )
@@ -12182,9 +12834,9 @@ EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , co
 
 Начать {put,get}_var1
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_text`](../document.lm2#L68274):**
+**Форма вызова [`nc_put_var1_text`](../document.lm2#L72930):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp input_op)
@@ -12204,16 +12856,18 @@ document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ubyte ( int ncid , int varid , const size_t * indexp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_ubyte`](../document.lm2#L67404):**
+**Форма вызова [`nc_put_var1_ubyte`](../document.lm2#L75236):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp input_op)
@@ -12233,16 +12887,18 @@ document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_uchar ( int ncid , int varid , const size_t * indexp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_uchar`](../document.lm2#L67412):**
+**Форма вызова [`nc_put_var1_uchar`](../document.lm2#L75246):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp input_op)
@@ -12262,16 +12918,18 @@ document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_uint ( int ncid , int varid , const size_t * indexp , const unsigned int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_uint`](../document.lm2#L68914):**
+**Форма вызова [`nc_put_var1_uint`](../document.lm2#L75264):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp input_op)
@@ -12291,16 +12949,18 @@ document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ulonglong ( int ncid , int varid , const size_t * indexp , const unsigned long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_ulonglong`](../document.lm2#L68155):**
+**Форма вызова [`nc_put_var1_ulonglong`](../document.lm2#L75282):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp input_op)
@@ -12320,16 +12980,18 @@ document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `indexp` | `const_size_t_ptr` | [in] Координаты единственного элемента с отсчётом от 0; по одному index на dimension переменной, в порядке объявления. |
+| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var1_ushort ( int ncid , int varid , const size_t * indexp , const unsigned short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var1_ushort`](../document.lm2#L68090):**
+**Форма вызова [`nc_put_var1_ushort`](../document.lm2#L75300):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp input_op)
@@ -12349,15 +13011,17 @@ document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_double ( int ncid , int varid , const double * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_double`](../document.lm2#L66854):**
+**Форма вызова [`nc_put_var_double`](../document.lm2#L72668):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
@@ -12377,15 +13041,17 @@ document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_float ( int ncid , int varid , const float * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_float`](../document.lm2#L66868):**
+**Форма вызова [`nc_put_var_float`](../document.lm2#L72682):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
@@ -12405,15 +13071,17 @@ document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_int ( int ncid , int varid , const int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_int`](../document.lm2#L66882):**
+**Форма вызова [`nc_put_var_int`](../document.lm2#L72696):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
@@ -12433,15 +13101,17 @@ document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_long ( int ncid , int varid , const long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_long`](../document.lm2#L67039):**
+**Форма вызова [`nc_put_var_long`](../document.lm2#L72710):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
@@ -12461,15 +13131,17 @@ document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_longlong ( int ncid , int varid , const long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_longlong`](../document.lm2#L67070):**
+**Форма вызова [`nc_put_var_longlong`](../document.lm2#L72884):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
@@ -12489,15 +13161,17 @@ document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_schar ( int ncid , int varid , const signed char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_schar`](../document.lm2#L67098):**
+**Форма вызова [`nc_put_var_schar`](../document.lm2#L72898):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
@@ -12517,15 +13191,17 @@ document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_short ( int ncid , int varid , const short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_short`](../document.lm2#L67084):**
+**Форма вызова [`nc_put_var_short`](../document.lm2#L72912):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
@@ -12545,15 +13221,17 @@ document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_string ( int ncid , int varid , const char * * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_string`](../document.lm2#L66840):**
+**Форма вызова [`nc_put_var_string`](../document.lm2#L72210):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
@@ -12573,7 +13251,9 @@ document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
@@ -12581,9 +13261,9 @@ EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
 
 Начать {put,get}_var
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_text`](../document.lm2#L66568):**
+**Форма вызова [`nc_put_var_text`](../document.lm2#L71787):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
@@ -12603,15 +13283,17 @@ document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ubyte ( int ncid , int varid , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_ubyte`](../document.lm2#L69401):**
+**Форма вызова [`nc_put_var_ubyte`](../document.lm2#L75596):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
@@ -12631,15 +13313,17 @@ document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_uchar ( int ncid , int varid , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_uchar`](../document.lm2#L69408):**
+**Форма вызова [`nc_put_var_uchar`](../document.lm2#L75604):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
@@ -12659,15 +13343,17 @@ document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_uint ( int ncid , int varid , const unsigned int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_uint`](../document.lm2#L69422):**
+**Форма вызова [`nc_put_var_uint`](../document.lm2#L75619):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
@@ -12687,15 +13373,17 @@ document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ulonglong ( int ncid , int varid , const unsigned long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_ulonglong`](../document.lm2#L69436):**
+**Форма вызова [`nc_put_var_ulonglong`](../document.lm2#L75634):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
@@ -12715,15 +13403,17 @@ document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_var_ushort ( int ncid , int varid , const unsigned short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_var_ushort`](../document.lm2#L69450):**
+**Форма вызова [`nc_put_var_ushort`](../document.lm2#L75649):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
@@ -12743,9 +13433,11 @@ document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , const void * op )
@@ -12753,9 +13445,9 @@ EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const s
 
 Напишите array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara`](../document.lm2#L67449):**
+**Форма вызова [`nc_put_vara`](../document.lm2#L74891):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_countp input_op)
@@ -12775,17 +13467,19 @@ document\netcdf\netcdf\nc_put_vara(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const double * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_double`](../document.lm2#L68990):**
+**Форма вызова [`nc_put_vara_double`](../document.lm2#L73127):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp input_countp input_op)
@@ -12805,17 +13499,19 @@ document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const float * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_float`](../document.lm2#L68257):**
+**Форма вызова [`nc_put_vara_float`](../document.lm2#L73147):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp input_countp input_op)
@@ -12835,17 +13531,19 @@ document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_int`](../document.lm2#L67430):**
+**Форма вызова [`nc_put_vara_int`](../document.lm2#L73167):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input_countp input_op)
@@ -12865,17 +13563,19 @@ document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_long`](../document.lm2#L68448):**
+**Форма вызова [`nc_put_vara_long`](../document.lm2#L73187):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp input_countp input_op)
@@ -12895,17 +13595,19 @@ document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_longlong`](../document.lm2#L68506):**
+**Форма вызова [`nc_put_vara_longlong`](../document.lm2#L73207):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp input_countp input_op)
@@ -12925,17 +13627,19 @@ document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const signed char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_schar`](../document.lm2#L67327):**
+**Форма вызова [`nc_put_vara_schar`](../document.lm2#L74754):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp input_countp input_op)
@@ -12955,17 +13659,19 @@ document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_short`](../document.lm2#L69061):**
+**Форма вызова [`nc_put_vara_short`](../document.lm2#L74774):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp input_countp input_op)
@@ -12985,17 +13691,19 @@ document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_string`](../document.lm2#L69163):**
+**Форма вызова [`nc_put_vara_string`](../document.lm2#L73107):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp input_countp input_op)
@@ -13015,9 +13723,11 @@ document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * op )
@@ -13025,9 +13735,9 @@ EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , co
 
 Начать {put,get}_vara
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_text`](../document.lm2#L67721):**
+**Форма вызова [`nc_put_vara_text`](../document.lm2#L73087):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp input_countp input_op)
@@ -13047,17 +13757,19 @@ document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_ubyte`](../document.lm2#L68130):**
+**Форма вызова [`nc_put_vara_ubyte`](../document.lm2#L74795):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp input_countp input_op)
@@ -13077,17 +13789,19 @@ document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_uchar`](../document.lm2#L68139):**
+**Форма вызова [`nc_put_vara_uchar`](../document.lm2#L74807):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp input_countp input_op)
@@ -13107,17 +13821,19 @@ document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_uint`](../document.lm2#L67497):**
+**Форма вызова [`nc_put_vara_uint`](../document.lm2#L74828):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp input_countp input_op)
@@ -13137,17 +13853,19 @@ document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_ulonglong`](../document.lm2#L68406):**
+**Форма вызова [`nc_put_vara_ulonglong`](../document.lm2#L74849):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp input_countp input_op)
@@ -13167,17 +13885,19 @@ document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vara_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const unsigned short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vara_ushort`](../document.lm2#L67558):**
+**Форма вызова [`nc_put_vara_ushort`](../document.lm2#L74870):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp input_countp input_op)
@@ -13197,11 +13917,13 @@ document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const void * op )
@@ -13209,9 +13931,9 @@ EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const s
 
 Запишите сопоставленные фрагменты array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm`](../document.lm2#L67540):**
+**Форма вызова [`nc_put_varm`](../document.lm2#L73342):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13231,19 +13953,21 @@ document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const double * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_double`](../document.lm2#L67702):**
+**Форма вызова [`nc_put_varm_double`](../document.lm2#L73625):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13263,19 +13987,21 @@ document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const float * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_float`](../document.lm2#L67269):**
+**Форма вызова [`nc_put_varm_float`](../document.lm2#L73476):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13295,19 +14021,21 @@ document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_int`](../document.lm2#L68112):**
+**Форма вызова [`nc_put_varm_int`](../document.lm2#L73556):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13327,19 +14055,21 @@ document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_long`](../document.lm2#L68195):**
+**Форма вызова [`nc_put_varm_long`](../document.lm2#L73811):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13359,19 +14089,21 @@ document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_longlong`](../document.lm2#L69201):**
+**Форма вызова [`nc_put_varm_longlong`](../document.lm2#L73705):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13391,19 +14123,21 @@ document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const signed char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_schar`](../document.lm2#L67961):**
+**Форма вызова [`nc_put_varm_schar`](../document.lm2#L73891):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13423,19 +14157,21 @@ document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_short`](../document.lm2#L69145):**
+**Форма вызова [`nc_put_varm_short`](../document.lm2#L74356):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13455,19 +14191,21 @@ document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_string`](../document.lm2#L68564):**
+**Форма вызова [`nc_put_varm_string`](../document.lm2#L73233):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13487,11 +14225,13 @@ document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * op )
@@ -13499,9 +14239,9 @@ EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , co
 
 Начать {put,get}_varm
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_text`](../document.lm2#L68370):**
+**Форма вызова [`nc_put_varm_text`](../document.lm2#L73838):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13521,19 +14261,21 @@ document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_ubyte`](../document.lm2#L67983):**
+**Форма вызова [`nc_put_varm_ubyte`](../document.lm2#L73918):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13553,19 +14295,21 @@ document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_uchar`](../document.lm2#L67994):**
+**Форма вызова [`nc_put_varm_uchar`](../document.lm2#L73934):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13585,19 +14329,21 @@ document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_uint`](../document.lm2#L69123):**
+**Форма вызова [`nc_put_varm_uint`](../document.lm2#L73423):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13617,19 +14363,21 @@ document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_ulonglong`](../document.lm2#L69311):**
+**Форма вызова [`nc_put_varm_ulonglong`](../document.lm2#L73652):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13649,19 +14397,21 @@ document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `imapp` | `const_ptrdiff_t_ptr` | [in] Расстояние в memory между соседними элементами по каждой dimension переменной, в элементах. NULL использует тот же layout, что у переменной. |
+| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_varm_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const unsigned short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_varm_ushort`](../document.lm2#L67784):**
+**Форма вызова [`nc_put_varm_ushort`](../document.lm2#L73503):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -13681,10 +14431,12 @@ document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_void_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const void * op )
@@ -13692,9 +14444,9 @@ EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const s
 
 Запишите фрагменты array значений.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars`](../document.lm2#L68331):**
+**Форма вызова [`nc_put_vars`](../document.lm2#L74330):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13714,18 +14466,20 @@ document\netcdf\netcdf\nc_put_vars(input_ncid input_varid input_startp input_cou
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_double_011f4caa1d` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_double_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_double ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const double * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_double`](../document.lm2#L67874):**
+**Форма вызова [`nc_put_vars_double`](../document.lm2#L74058):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13745,18 +14499,20 @@ document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_float_3b54b1c449` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_float_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_float ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const float * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_float`](../document.lm2#L69371):**
+**Форма вызова [`nc_put_vars_float`](../document.lm2#L74081):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13776,18 +14532,20 @@ document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_int_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_int ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_int`](../document.lm2#L68842):**
+**Форма вызова [`nc_put_vars_int`](../document.lm2#L74104):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13807,18 +14565,20 @@ document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_long_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_long ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_long`](../document.lm2#L68074):**
+**Форма вызова [`nc_put_vars_long`](../document.lm2#L74127):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13838,18 +14598,20 @@ document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_long_long_b4dfb5a45e` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_longlong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_longlong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_longlong`](../document.lm2#L69081):**
+**Форма вызова [`nc_put_vars_longlong`](../document.lm2#L74150):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13869,18 +14631,20 @@ document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp 
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_signed_char_489697e86b` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_schar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_schar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const signed char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_schar`](../document.lm2#L69273):**
+**Форма вызова [`nc_put_vars_schar`](../document.lm2#L74173):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13900,18 +14664,20 @@ document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_short_c7d8b7e483` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_short_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_short ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_short`](../document.lm2#L68488):**
+**Форма вызова [`nc_put_vars_short`](../document.lm2#L74196):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13931,18 +14697,20 @@ document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_4b16b8ceca` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_char_ptr_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_string ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_string`](../document.lm2#L69010):**
+**Форма вызова [`nc_put_vars_string`](../document.lm2#L74035):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13962,10 +14730,12 @@ document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp in
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_char_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * op )
@@ -13973,9 +14743,9 @@ EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , co
 
 Начать {put,get}_vars
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_text`](../document.lm2#L68719):**
+**Форма вызова [`nc_put_vars_text`](../document.lm2#L74012):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -13995,18 +14765,20 @@ document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ubyte ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_ubyte`](../document.lm2#L67469):**
+**Форма вызова [`nc_put_vars_ubyte`](../document.lm2#L74220):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14026,18 +14798,20 @@ document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_char_0af59b7ff1` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_uchar_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_uchar ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned char * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_uchar`](../document.lm2#L67479):**
+**Форма вызова [`nc_put_vars_uchar`](../document.lm2#L74234):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14057,18 +14831,20 @@ document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp inp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_int_eda2b94292` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_uint_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_uint ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned int * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_uint`](../document.lm2#L68468):**
+**Форма вызова [`nc_put_vars_uint`](../document.lm2#L74258):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14088,18 +14864,20 @@ document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp inpu
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_long_long_07a536344c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_ulonglong_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ulonglong ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned long long * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_ulonglong`](../document.lm2#L67517):**
+**Форма вызова [`nc_put_vars_ulonglong`](../document.lm2#L74282):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14119,18 +14897,20 @@ document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp
 |---|---|---|
 | `ncid` | `int` | [in] ID открытого netCDF dataset или group, содержащего переменную. |
 | `varid` | `int` | [in] ID переменной в этом netCDF dataset или group. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_size_t_e610552e7d` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_ptrdiff_t_b1a6b295a8` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_unsigned_short_22672fa00c` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+| `startp` | `const_size_t_ptr` | [in] Начальные координаты выбранного участка array с отсчётом от 0, по одной на dimension переменной. |
+| `countp` | `const_size_t_ptr` | [in] Число выбранных элементов по каждой dimension переменной, в том же порядке, что startp. |
+| `stridep` | `const_ptrdiff_t_ptr` | [in] Шаг выборки по каждой dimension переменной, в элементах. NULL задаёт шаг 1 по всем dimensions. |
+| `op` | `const_ushort_ptr` | [in] Входной buffer со значениями переменной, записываемыми для выбранных элементов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vars_ushort ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const unsigned short * op )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_put_vars_ushort`](../document.lm2#L68542):**
+**Форма вызова [`nc_put_vars_ushort`](../document.lm2#L74306):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -14152,7 +14932,9 @@ document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp in
 | `typeid1` | `int` | Типовой идентификатор VLEN. |
 | `vlen_element` | `@` | pointer на элемент VLEN. |
 | `len` | `size_t` | Длина элемента VLEN. |
-| `data` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | Данные VLEN. |
+| `data` | `const_void_ptr` | Данные VLEN. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element , size_t len , const void * data )
@@ -14167,7 +14949,7 @@ EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element ,
 ::NC_EHDFERR Об ошибке сообщил слой HDF5.
 ::NC_EPERM Попытка записи в файл, доступный read-only.
 
-**Форма вызова [`nc_put_vlen_element`](../document.lm2#L69814):**
+**Форма вызова [`nc_put_vlen_element`](../document.lm2#L75913):**
 
 ```lm2
 document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)
@@ -14185,7 +14967,9 @@ document\netcdf\netcdf\nc_put_vlen_element(input_ncid input_typeid1 input_vlen_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Ключевое field записи таблицы |
+| `key` | `const_char_ptr` | Ключевое field записи таблицы |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 EXTERNL char * nc_rc_get ( const char * key )
@@ -14198,7 +14982,7 @@ EXTERNL char * nc_rc_get ( const char * key )
 
 **Результат:** значение, соответствующее ключу - вызывающий объект освобождает NULL, если не существует записи в форме ключ=значение
 
-**Форма вызова [`nc_rc_get`](../document.lm2#L63561):**
+**Форма вызова [`nc_rc_get`](../document.lm2#L70282):**
 
 ```lm2
 document\netcdf\netcdf\nc_rc_get(input_key)
@@ -14216,8 +15000,10 @@ document\netcdf\netcdf\nc_rc_get(input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `key` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_rc_set ( const char * key , const char * value )
@@ -14230,7 +15016,7 @@ EXTERNL int nc_rc_set ( const char * key , const char * value )
 
 **Результат:** NC_NOERR в случае успеха NC_EINVAL в случае неудачи
 
-**Форма вызова [`nc_rc_set`](../document.lm2#L63574):**
+**Форма вызова [`nc_rc_set`](../document.lm2#L70295):**
 
 ```lm2
 document\netcdf\netcdf\nc_rc_set(input_key input_value)
@@ -14249,9 +15035,11 @@ document\netcdf\netcdf\nc_rc_set(input_key input_value)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | корневой идентификатор |
-| `xtypeid` | `c.nc_type` | type идентификатора |
+| `xtypeid` | `nc_type` | type идентификатора |
 | `memory` | `@` | ptr в memory верхнего уровня для восстановления |
 | `nelems` | `size_t` | количество instance type в блоке memory |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
@@ -14267,7 +15055,7 @@ EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_
 
 **Результат:** error code
 
-**Форма вызова [`nc_reclaim_data`](../document.lm2#L65578):**
+**Форма вызова [`nc_reclaim_data`](../document.lm2#L77372):**
 
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
@@ -14286,9 +15074,11 @@ document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | корневой идентификатор |
-| `xtypeid` | `c.nc_type` | — |
+| `xtypeid` | `nc_type` | — |
 | `memory` | `@` | ptr в memory верхнего уровня для восстановления |
 | `nelems` | `size_t` | количество instance type в блоке memory |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
@@ -14296,7 +15086,7 @@ EXTERNL int nc_reclaim_data_all ( int ncid , nc_type xtypeid , void * memory , s
 
 **Результат:** error code
 
-**Форма вызова [`nc_reclaim_data_all`](../document.lm2#L65587):**
+**Форма вызова [`nc_reclaim_data_all`](../document.lm2#L77381):**
 
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
@@ -14315,6 +15105,8 @@ document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_redef ( int ncid )
@@ -14351,7 +15143,7 @@ EXTERNL int nc_redef ( int ncid )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_redef`](../document.lm2#L63761):**
+**Форма вызова [`nc_redef`](../document.lm2#L70449):**
 
 ```lm2
 document\netcdf\netcdf\nc_redef(input_ncid)
@@ -14371,8 +15163,10 @@ document\netcdf\netcdf\nc_redef(input_ncid)
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID переменной атрибута или ::NC_GLOBAL для глобального атрибута. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Атрибут `object_name`. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Новый атрибут `object_name`.  <h1>Example</h1>.  Вот пример использования nc_rename_att() для переименования единиц атрибута переменной в Units для переменной rh в существующем dataset netCDF с именем foo.nc: |
+| `name` | `const_char_ptr` | Атрибут `object_name`. |
+| `newname` | `const_char_ptr` | Новый атрибут `object_name`.  <h1>Example</h1>.  Вот пример использования nc_rename_att() для переименования единиц атрибута переменной в Units для переменной rh в существующем dataset netCDF с именем foo.nc: |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_rename_att ( int ncid , int varid , const char * name , const char * newname )
@@ -14416,7 +15210,7 @@ function nc_rename_att() изменяет имя атрибута. В класс
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_rename_att`](../document.lm2#L65905):**
+**Форма вызова [`nc_rename_att`](../document.lm2#L71821):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
@@ -14436,7 +15230,9 @@ document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_new
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `dimid` | `int` | Размерность ID из предыдущего вызова nc_inq_dimid() или nc_def_dim(). |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Новое имя измерения. Должна быть string с нулевым завершением и длиной меньше ::NC_MAX_NAME. |
+| `name` | `const_char_ptr` | Новое имя измерения. Должна быть string с нулевым завершением и длиной меньше ::NC_MAX_NAME. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_rename_dim ( int ncid , int dimid , const char * name )
@@ -14481,7 +15277,7 @@ nc_rename_dim_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_rename_dim`](../document.lm2#L66476):**
+**Форма вызова [`nc_rename_dim`](../document.lm2#L71695):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
@@ -14500,7 +15296,9 @@ document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `grpid` | `int` | [in] ID для рассматриваемой группы. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | [in] Новое название группы. |
+| `name` | `const_char_ptr` | [in] Новое название группы. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_rename_grp ( int grpid , const char * name )
@@ -14515,7 +15313,7 @@ EXTERNL int nc_rename_grp ( int grpid , const char * name )
 ::NC_EBADNAME Плохое имя.
 ::NC_ENAMEINUSE Имя уже используется.
 
-**Форма вызова [`nc_rename_grp`](../document.lm2#L64674):**
+**Форма вызова [`nc_rename_grp`](../document.lm2#L71303):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
@@ -14535,7 +15333,9 @@ document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 |---|---|---|
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open(), nc_create(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | Новое имя переменной. |
+| `name` | `const_char_ptr` | Новое имя переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_rename_var ( int ncid , int varid , const char * name )
@@ -14585,7 +15385,7 @@ nc_rename_var_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_rename_var`](../document.lm2#L66538):**
+**Форма вызова [`nc_rename_var`](../document.lm2#L71757):**
 
 ```lm2
 document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
@@ -14605,6 +15405,8 @@ document\netcdf\netcdf\nc_rename_var(input_ncid input_varid input_name)
 |---|---|---|
 | `threshold` | `int` | Минимальный размер, к которому применяется alignment. |
 | `alignment` | `int` | Значение alignment. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_set_alignment ( int threshold , int alignment )
@@ -14630,7 +15432,7 @@ alignment применяется ко всем вновь записанным �
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
 
-**Форма вызова [`nc_set_alignment`](../document.lm2#L64032):**
+**Форма вызова [`nc_set_alignment`](../document.lm2#L70720):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
@@ -14651,6 +15453,8 @@ document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
 | `ncid` | `int` | Файл ID. |
 | `pe` | `int` | База PE. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_set_base_pe ( int ncid , int pe )
 ```
@@ -14662,7 +15466,7 @@ EXTERNL int nc_set_base_pe ( int ncid , int pe )
 
 устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости.
 
-**Форма вызова [`nc_set_base_pe`](../document.lm2#L63846):**
+**Форма вызова [`nc_set_base_pe`](../document.lm2#L70534):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
@@ -14684,6 +15488,8 @@ document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 | `nelems` | `size_t` | Количество элементов, которые будут храниться в cache. Это передается в parameter nslots function HDF5 H5Pset_cache(). Это должно быть простое число, по крайней мере в десять раз превышающее максимальное количество фрагментов, установленных в cache. Значение по умолчанию — 4133; значение по умолчанию может быть установлено с помощью опции настройки --with-chunk-cache-nelems. |
 | `preemption` | `float` | Стратегия вытеснения, float между 0 и 1 включительно, указывает вес, в соответствии с которым фрагменты, которые были полностью прочитаны или записаны, наказываются при определении того, какие фрагменты следует сбросить из cache. Значение 0 означает, что полностью прочитанные или записанные фрагменты обрабатываются так же, как и другие фрагменты (вытеснение строго LRU), а значение 1 означает, что полностью прочитанные или записанные фрагменты всегда вытесняются перед другими фрагментами. Если ваше приложение читает или записывает данные только один раз, для него можно безопасно установить 1. В противном случае следует установить меньшее значение в зависимости от того, как часто вы перечитываете или перезаписываете одни и те же данные. Значение по умолчанию — 0.75; значение по умолчанию может быть установлено с помощью опции настройки --with-chunk-cache-preemption. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_set_chunk_cache ( size_t size , size_t nelems , float preemption )
 ```
@@ -14703,7 +15509,7 @@ cache фрагментов HDF5 для каждого dataset используе
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Плохое упреждение.
 
-**Форма вызова [`nc_set_chunk_cache`](../document.lm2#L71501):**
+**Форма вызова [`nc_set_chunk_cache`](../document.lm2#L78589):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
@@ -14724,15 +15530,17 @@ document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preempti
 | `format` | `int` | Формат, который должен стать default. |
 | `old_formatp` | `@int` | Pointer для получения предыдущего default. При NULL игнорируется. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 ```
 
 Установите format nc_create по умолчанию на NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4,  или NC_FORMAT_NETCDF4_CLASSIC.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`nc_set_default_format`](../document.lm2#L70705):**
+**Форма вызова [`nc_set_default_format`](../document.lm2#L77734):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
@@ -14753,6 +15561,8 @@ document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 | `fillmode` | `int` | Желаемый режим заполнения dataset:::NC_NOFILL или ::NC_FILL. |
 | `old_modep` | `@int` | pointer на местоположение возвращаемого текущего режима заполнения dataset перед этим вызовом:::NC_NOFILL или ::NC_FILL. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
@@ -14792,7 +15602,7 @@ EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_set_fill`](../document.lm2#L70042):**
+**Форма вызова [`nc_set_fill`](../document.lm2#L76099):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
@@ -14812,6 +15622,8 @@ document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 |---|---|---|
 | `new_level` | `int` | Новый уровень логирования. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_set_log_level ( int new_level )
 ```
@@ -14824,7 +15636,7 @@ EXTERNL int nc_set_log_level ( int new_level )
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_set_log_level`](../document.lm2#L64019):**
+**Форма вызова [`nc_set_log_level`](../document.lm2#L70707):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_log_level(input_new_level)
@@ -14843,6 +15655,8 @@ document\netcdf\netcdf\nc_set_log_level(input_new_level)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `size` | `size_t` | Минимальный размер блока метаданных в byte или 0, чтобы использовать значение HDF5 по умолчанию (2048 byte). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_set_meta_block_size ( size_t size )
@@ -14866,7 +15680,7 @@ HDF5 записывает метаданные — B-деревья index фра
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
-**Форма вызова [`nc_set_meta_block_size`](../document.lm2#L71712):**
+**Форма вызова [`nc_set_meta_block_size`](../document.lm2#L78873):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_meta_block_size(input_size)
@@ -14889,6 +15703,8 @@ document\netcdf\netcdf\nc_set_meta_block_size(input_size)
 | `size` | `size_t` | Общий размер cache фрагментов необработанных данных в byte. |
 | `nelems` | `size_t` | Количество слотов фрагментов в cache фрагментов необработанных данных. |
 | `preemption` | `float` | Вытеснение — значение между 0 и 1 включительно, которое указывает, сколько фрагментов, которые были полностью прочитаны, предпочтительны для вытеснения. Значение 0 означает, что полностью прочитанные фрагменты обрабатываются так же, как и другие фрагменты (вытеснение строго соответствует LRU), а значение единицы означает, что полностью прочитанные фрагменты всегда вытесняются раньше других фрагментов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_set_var_chunk_cache ( int ncid , int varid , size_t size , size_t nelems , float preemption )
@@ -14939,7 +15755,7 @@ nc_def_var_chunk_cache_example Example.
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_set_var_chunk_cache`](../document.lm2#L70497):**
+**Форма вызова [`nc_set_var_chunk_cache`](../document.lm2#L76725):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
@@ -14959,6 +15775,8 @@ document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size 
 |---|---|---|
 | `ncid` | `int` | [in] Ncid открытого файла. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_show_metadata ( int ncid )
 ```
@@ -14968,7 +15786,7 @@ EXTERNL int nc_show_metadata ( int ncid )
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 
-**Форма вызова [`nc_show_metadata`](../document.lm2#L63768):**
+**Форма вызова [`nc_show_metadata`](../document.lm2#L70456):**
 
 ```lm2
 document\netcdf\netcdf\nc_show_metadata(input_ncid)
@@ -14987,6 +15805,8 @@ document\netcdf\netcdf\nc_show_metadata(input_ncid)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncerr` | `int` | номер ошибки |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 EXTERNL const char * nc_strerror ( int ncerr )
@@ -15015,7 +15835,7 @@ EXTERNL const char * nc_strerror ( int ncerr )
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_strerror`](../document.lm2#L63710):**
+**Форма вызова [`nc_strerror`](../document.lm2#L70398):**
 
 ```lm2
 document\netcdf\netcdf\nc_strerror(input_ncerr)
@@ -15035,6 +15855,8 @@ document\netcdf\netcdf\nc_strerror(input_ncerr)
 |---|---|---|
 | `ncid` | `int` | NetCDF ID, из предыдущего вызова nc_open() или nc_create(). |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int nc_sync ( int ncid )
 ```
@@ -15043,7 +15865,7 @@ EXTERNL int nc_sync ( int ncid )
 
 ::NC_EBADID Передан неверный ncid.
 
-**Форма вызова [`nc_sync`](../document.lm2#L63774):**
+**Форма вызова [`nc_sync`](../document.lm2#L70462):**
 
 ```lm2
 document\netcdf\netcdf\nc_sync(input_ncid)
@@ -15064,6 +15886,8 @@ document\netcdf\netcdf\nc_sync(input_ncid)
 | `ncid` | `int` | NetCDF или группа ID из предыдущего вызова nc_open_par(), nc_create_par(), nc_def_grp(),  или связанных function запроса, таких как nc_inq_ncid(). |
 | `varid` | `int` | Переменная ID |
 | `par_access` | `int` | NC_COLLECTIVE или NC_INDEPENDENT. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nc_var_par_access ( int ncid , int varid , int par_access )
@@ -15121,7 +15945,7 @@ nc_var_par_access_example Пример
 
 Пример из документации закреплённой версии исходников; здесь не запускался.
 
-**Форма вызова [`nc_var_par_access`](../document.lm2#L63954):**
+**Форма вызова [`nc_var_par_access`](../document.lm2#L70642):**
 
 ```lm2
 document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
@@ -15141,13 +15965,15 @@ document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access
 |---|---|---|
 | `ncid` | `int` | файл ID |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncabort ( int ncid )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncabort`](../document.lm2#L63780):**
+**Форма вызова [`ncabort`](../document.lm2#L70468):**
 
 ```lm2
 document\netcdf\netcdf\ncabort(input_ncid)
@@ -15167,9 +15993,11 @@ document\netcdf\netcdf\ncabort(input_ncid)
 |---|---|---|
 | `ncid_in` | `int` | файл ID для копирования. |
 | `varid_in` | `int` | переменная ID или NC_GLOBAL для копирования. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
+| `name` | `const_char_ptr` | имя атрибута. |
 | `ncid_out` | `int` | файл ID, в который нужно скопировать. |
 | `varid_out` | `int` | переменная ID или NC_GLOBAL для копирования. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
@@ -15177,7 +16005,7 @@ EXTERNL int ncattcopy ( int ncid_in , int varid_in , const char * name , int nci
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncattcopy`](../document.lm2#L66598):**
+**Форма вызова [`ncattcopy`](../document.lm2#L71860):**
 
 ```lm2
 document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
@@ -15197,7 +16025,9 @@ document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_n
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
+| `name` | `const_char_ptr` | имя атрибута. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattdel ( int ncid , int varid , const char * name )
@@ -15205,7 +16035,7 @@ EXTERNL int ncattdel ( int ncid , int varid , const char * name )
 
 **Результат:** 1 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncattdel`](../document.lm2#L66546):**
+**Форма вызова [`ncattdel`](../document.lm2#L71765):**
 
 ```lm2
 document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
@@ -15225,8 +16055,10 @@ document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
 |---|---|---|
 | `ncid` | `int` | файл ID. |
 | `varid` | `int` | переменная ID или NC_GLOBAL. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
+| `name` | `const_char_ptr` | имя атрибута. |
 | `ip` | `@` | pointer, который получит данные атрибута. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
@@ -15234,7 +16066,7 @@ EXTERNL int ncattget ( int ncid , int varid , const char * name , void * ip )
 
 **Результат:** 1 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncattget`](../document.lm2#L66627):**
+**Форма вызова [`ncattget`](../document.lm2#L72239):**
 
 ```lm2
 document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
@@ -15254,9 +16086,11 @@ document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
-| `xtypep` | `@c.nc_type` | pointer, который получит datatype. |
+| `name` | `const_char_ptr` | имя атрибута. |
+| `xtypep` | `@nc_type` | pointer, который получит datatype. |
 | `lenp` | `@int` | pointer, который получит длину. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattinq ( int ncid , int varid , const char * name , nc_type * xtypep , int * lenp )
@@ -15264,7 +16098,7 @@ EXTERNL int ncattinq ( int ncid , int varid , const char * name , nc_type * xtyp
 
 **Результат:** 1 для успеха или -1 для неудачи. (Это восхитительный артефакт ушедшей эпохи программирования на C, не так ли?)
 
-**Форма вызова [`ncattinq`](../document.lm2#L66337):**
+**Форма вызова [`ncattinq`](../document.lm2#L72416):**
 
 ```lm2
 document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
@@ -15287,13 +16121,15 @@ document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep i
 | `attnum` | `int` | номер атрибута. |
 | `name` | `@char` | имя атрибута. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncattname ( int ncid , int varid , int attnum , char * name )
 ```
 
 **Результат:** attnum в случае успеха или -1 в случае неудачи.
 
-**Форма вызова [`ncattname`](../document.lm2#L69728):**
+**Форма вызова [`ncattname`](../document.lm2#L75826):**
 
 ```lm2
 document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
@@ -15313,10 +16149,12 @@ document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID или NC_GLOBAL. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
-| `xtype` | `c.nc_type` | type атрибута. |
+| `name` | `const_char_ptr` | имя атрибута. |
+| `xtype` | `nc_type` | type атрибута. |
 | `len` | `int` | длина атрибута. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | значение атрибута. |
+| `op` | `const_void_ptr` | значение атрибута. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype , int len , const void * op )
@@ -15324,7 +16162,7 @@ EXTERNL int ncattput ( int ncid , int varid , const char * name , nc_type xtype 
 
 **Результат:** dimid или -1 в случае сбоя.
 
-**Форма вызова [`ncattput`](../document.lm2#L66400):**
+**Форма вызова [`ncattput`](../document.lm2#L71881):**
 
 ```lm2
 document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
@@ -15344,8 +16182,10 @@ document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype in
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя атрибута. |
-| `newname` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | новое имя. |
+| `name` | `const_char_ptr` | имя атрибута. |
+| `newname` | `const_char_ptr` | новое имя. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char * newname )
@@ -15353,7 +16193,7 @@ EXTERNL int ncattrename ( int ncid , int varid , const char * name , const char 
 
 **Результат:** 1 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncattrename`](../document.lm2#L65914):**
+**Форма вызова [`ncattrename`](../document.lm2#L71830):**
 
 ```lm2
 document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
@@ -15373,13 +16213,15 @@ document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newna
 |---|---|---|
 | `tag` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_abort_compound ( void * tag )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_abort_compound`](../document.lm2#L71570):**
+**Форма вызова [`ncaux_abort_compound`](../document.lm2#L78700):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_abort_compound(input_tag)
@@ -15400,18 +16242,20 @@ document\netcdf\netcdf\ncaux_abort_compound(input_tag)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tag` | `@` | — |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `field_type` | `c.nc_type` | — |
+| `name` | `const_char_ptr` | — |
+| `field_type` | `nc_type` | — |
 | `ndims` | `int` | — |
-| `dimsizes` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | — |
+| `dimsizes` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_add_field ( void * tag , const char * name , nc_type field_type , int ndims , const int * dimsizes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_add_field`](../document.lm2#L71248):**
+**Форма вызова [`ncaux_add_field`](../document.lm2#L78421):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type input_ndims input_dimsizes)
@@ -15432,9 +16276,11 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | — |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `name` | `const_char_ptr` | — |
 | `alignmode` | `int` | — |
 | `tag` | `@@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode , void * * tag )
@@ -15442,9 +16288,9 @@ EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode 
 
 Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_begin_compound`](../document.lm2#L64841):**
+**Форма вызова [`ncaux_begin_compound`](../document.lm2#L71353):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
@@ -15465,13 +16311,15 @@ document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmod
 | `ncclass` | `int` | - class type, для которого запрашивается alignment; исключает ENUM\|COMPOUND |
 | `alignp` | `@size_t` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_class_alignment ( int ncclass , size_t * alignp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_class_alignment`](../document.lm2#L71046):**
+**Форма вызова [`ncaux_class_alignment`](../document.lm2#L78075):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
@@ -15495,11 +16343,13 @@ document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
 | `count` | `size_t` | — |
 | `copy` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t count , void * copy )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `ncaux_copy_data`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -15521,11 +16371,13 @@ EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t coun
 | `count` | `size_t` | — |
 | `copyp` | `@@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t count , void * * copyp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `ncaux_copy_data_all`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -15542,18 +16394,20 @@ EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | — |
-| `xtypeid` | `c.nc_type` | — |
+| `xtypeid` | `nc_type` | — |
 | `memory` | `@` | — |
 | `count` | `size_t` | — |
 | `buf` | `@@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_dump_data ( int ncid , nc_type xtypeid , void * memory , size_t count , char * * buf )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_dump_data`](../document.lm2#L65605):**
+**Форма вызова [`ncaux_dump_data`](../document.lm2#L77399):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory input_count input_buf)
@@ -15574,15 +16428,17 @@ document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tag` | `@` | — |
-| `xtypeid` | `@c.nc_type` | — |
+| `xtypeid` | `@nc_type` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_end_compound ( void * tag , nc_type * xtypeid )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_end_compound`](../document.lm2#L71260):**
+**Форма вызова [`ncaux_end_compound`](../document.lm2#L78433):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
@@ -15602,7 +16458,7 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mem` | `c.lmx_scientific_formats_netcdf_unsigned_char_b3e90e8507` | — |
+| `mem` | `@uchar` | — |
 | `decode` | `int` | — |
 
 ```c
@@ -15614,9 +16470,9 @@ EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
 mem8 — это pointer на значение byte 8, которое необходимо исправить.
 decode — 1, если function должна применять алгоритм декодирования byte 8, иначе применяется алгоритм кодирования.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ncaux_h5filterspec_fix8`](../document.lm2#L64646):**
+**Форма вызова [`ncaux_h5filterspec_fix8`](../document.lm2#L78508):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
@@ -15634,15 +16490,15 @@ document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_scientific_formats_netcdf_struct_NC_H5_Filterspec_11693fb165` | — |
+| `f` | `@struct_NC_H5_Filterspec` | — |
 
 ```c
 EXTERNL void ncaux_h5filterspec_free ( struct NC_H5_Filterspec * f )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ncaux_h5filterspec_free`](../document.lm2#L63615):**
+**Форма вызова [`ncaux_h5filterspec_free`](../document.lm2#L78861):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
@@ -15662,10 +16518,12 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `txt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — string, содержащая спецификацию в виде последовательности констант, разделенных запятыми, где первая константа — это идентификатор фильтра, а остальные — parameter. |
-| `idp` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | - сохраните здесь идентификатор проанализированного фильтра |
+| `txt` | `const_char_ptr` | — string, содержащая спецификацию в виде последовательности констант, разделенных запятыми, где первая константа — это идентификатор фильтра, а остальные — parameter. |
+| `idp` | `@uint` | - сохраните здесь идентификатор проанализированного фильтра |
 | `nparamsp` | `@size_t` | - хранить здесь количество parameter |
-| `paramsp` | `c.lmx_scientific_formats_netcdf_unsigned_int_e81c80e7c7` | - хранить здесь вектор parameter; звонящий освобождается. |
+| `paramsp` | `@@uint` | - хранить здесь вектор parameter; звонящий освобождается. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , size_t * nparamsp , unsigned int * * paramsp )
@@ -15675,7 +16533,7 @@ EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , s
 
 **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-**Форма вызова [`ncaux_h5filterspec_parse`](../document.lm2#L64053):**
+**Форма вызова [`ncaux_h5filterspec_parse`](../document.lm2#L71261):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
@@ -15693,9 +16551,11 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparam
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `txt` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | - string, содержащая string parameter. |
+| `txt` | `const_char_ptr` | - string, содержащая string parameter. |
 | `nuiparamsp` | `@size_t` | - хранить здесь количество unsigned целых чисел |
-| `uiparams` | `c.lmx_scientific_formats_netcdf_unsigned_int_b3e8d90de8` | — |
+| `uiparams` | `@uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nuiparamsp , unsigned int * uiparams )
@@ -15705,7 +16565,7 @@ EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nui
 
 **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
-**Форма вызова [`ncaux_h5filterspec_parse_parameter`](../document.lm2#L64558):**
+**Форма вызова [`ncaux_h5filterspec_parse_parameter`](../document.lm2#L71240):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
@@ -15723,18 +16583,20 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuipar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `txt0` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `txt0` | `const_char_ptr` | — |
 | `formatp` | `@int` | — |
 | `nspecsp` | `@size_t` | — |
-| `vectorp` | `c.lmx_scientific_formats_netcdf_struct_NC_H5_Filterspec_41d9c24a6d` | — |
+| `vectorp` | `@@@struct_NC_H5_Filterspec` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_h5filterspec_parselist ( const char * txt0 , int * formatp , size_t * nspecsp , struct NC_H5_Filterspec * * * vectorp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_h5filterspec_parselist`](../document.lm2#L64528):**
+**Форма вызова [`ncaux_h5filterspec_parselist`](../document.lm2#L71195):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
@@ -15755,20 +16617,22 @@ document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | — |
-| `typeid` | `c.nc_type` | — |
+| `typeid` | `nc_type` | — |
 | `name` | `@char` | — |
 | `size` | `@size_t` | — |
-| `basetypep` | `@c.nc_type` | — |
+| `basetypep` | `@nc_type` | — |
 | `nfieldsp` | `@size_t` | — |
 | `classp` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_inq_any_type ( int ncid , nc_type typeid , char * name , size_t * size , nc_type * basetypep , size_t * nfieldsp , int * classp )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_inq_any_type`](../document.lm2#L65757):**
+**Форма вызова [`ncaux_inq_any_type`](../document.lm2#L77551):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
@@ -15788,8 +16652,10 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ncprop` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | содержимое атрибута _NCProperties. |
+| `ncprop` | `const_char_ptr` | содержимое атрибута _NCProperties. |
 | `pairsp` | `@@@char` | выделить и вернуть pointer на завершаемый вектор NULL пар (ключ, значение). |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
@@ -15801,7 +16667,7 @@ EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`ncaux_parse_provenance`](../document.lm2#L64542):**
+**Форма вызова [`ncaux_parse_provenance`](../document.lm2#L71209):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
@@ -15819,8 +16685,10 @@ document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
-| `dir` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
+| `dir` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char * dir )
@@ -15833,7 +16701,7 @@ EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char *
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_append`](../document.lm2#L64622):**
+**Форма вызова [`ncaux_plugin_path_append`](../document.lm2#L78484):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
@@ -15851,7 +16719,9 @@ document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginList, указывающий количество и вектор каталогов для восстановления |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов для восстановления |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
@@ -15864,7 +16734,7 @@ EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_clear`](../document.lm2#L63597):**
+**Форма вызова [`ncaux_plugin_path_clear`](../document.lm2#L78843):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
@@ -15882,9 +16752,11 @@ document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pathlist` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | string, кодирующая список каталогов |
+| `pathlist` | `const_char_ptr` | string, кодирующая список каталогов |
 | `sep` | `char` | один из ';' \| ':' \| '\0' , где '\0' означает использование разделителя платформы по умолчанию. |
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginPath для возврата количества и вектора каталогов из анализа. |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginPath для возврата количества и вектора каталогов из анализа. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct NCPluginList * dirs )
@@ -15896,7 +16768,7 @@ EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct 
 Смотрите также комментарии к ncaux_plugin_path_parsen
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_parse`](../document.lm2#L64070):**
+**Форма вызова [`ncaux_plugin_path_parse`](../document.lm2#L70737):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_dirs)
@@ -15915,9 +16787,11 @@ document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_di
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pathlen` | `size_t` | длина списка путей arg |
-| `pathlist` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | string, кодирующая список каталогов |
+| `pathlist` | `const_char_ptr` | string, кодирующая список каталогов |
 | `sep` | `char` | один из ';' \| ':' \| '\0' , где '\0' означает использование разделителя платформы по умолчанию. |
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginPath для возврата количества и вектора каталогов из анализа. |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginPath для возврата количества и вектора каталогов из анализа. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_parsen ( size_t pathlen , const char * pathlist , char sep , struct NCPluginList * dirs )
@@ -15936,7 +16810,7 @@ dir := <OS specific directory path>
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_parsen`](../document.lm2#L71458):**
+**Форма вызова [`ncaux_plugin_path_parsen`](../document.lm2#L78529):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
@@ -15954,8 +16828,10 @@ document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
-| `dir` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов, к которым добавляется argument 'dir'. |
+| `dir` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char * dir )
@@ -15975,7 +16851,7 @@ EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char 
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_prepend`](../document.lm2#L64632):**
+**Форма вызова [`ncaux_plugin_path_prepend`](../document.lm2#L78494):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
@@ -15993,7 +16869,9 @@ document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_struct_NCPluginList_dce32bba20` | pointer на object NCPluginList, указывающий количество и вектор каталогов для восстановления |
+| `dirs` | `@struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов для восстановления |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
@@ -16006,7 +16884,7 @@ EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_reclaim`](../document.lm2#L63606):**
+**Форма вызова [`ncaux_plugin_path_reclaim`](../document.lm2#L78852):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
@@ -16027,6 +16905,8 @@ document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 | `pathlen` | `int` | длина argument пути. |
 | `path` | `@char` | string, в которой закодированы текущие пути плагинов. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 ```
@@ -16035,7 +16915,7 @@ EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`ncaux_plugin_path_stringget`](../document.lm2#L70678):**
+**Форма вызова [`ncaux_plugin_path_stringget`](../document.lm2#L77707):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
@@ -16053,6 +16933,8 @@ document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_plugin_path_stringlen ( void )
 ```
@@ -16063,7 +16945,7 @@ EXTERNL int ncaux_plugin_path_stringlen ( void )
 
 длина пути к плагину в строковом кодировании или -1 в случае неудачи.
 
-**Форма вызова [`ncaux_plugin_path_stringlen`](../document.lm2#L71536):**
+**Форма вызова [`ncaux_plugin_path_stringlen`](../document.lm2#L78666):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringlen()
@@ -16082,7 +16964,9 @@ document\netcdf\netcdf\ncaux_plugin_path_stringlen()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `pathlen` | `int` | длина argument пути. |
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | string, кодирующая последовательность каталогов и использующая ';' для их разделения. |
+| `path` | `const_char_ptr` | string, кодирующая последовательность каталогов и использующая ';' для их разделения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
@@ -16092,7 +16976,7 @@ EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
 
 **Результат:** NC_NOERR | NC_EXXX
 
-**Форма вызова [`ncaux_plugin_path_stringset`](../document.lm2#L64707):**
+**Форма вызова [`ncaux_plugin_path_stringset`](../document.lm2#L71336):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
@@ -16110,9 +16994,11 @@ document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dirs` | `c.lmx_scientific_formats_netcdf_readonly_struct_NCPluginList_9213f4284f` | pointer на object NCPluginList, указывающий количество и вектор каталогов для объединения. |
+| `dirs` | `@const_struct_NCPluginList` | pointer на object NCPluginList, указывающий количество и вектор каталогов для объединения. |
 | `sep` | `char` | один из ';', ':',  или '\0' |
 | `catp` | `@@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_plugin_path_tostring ( const struct NCPluginList * dirs , char sep , char * * catp )
@@ -16132,7 +17018,7 @@ dir := <OS specific directory path>
 
 Автор: Деннис Хаймбигнер
 
-**Форма вызова [`ncaux_plugin_path_tostring`](../document.lm2#L64607):**
+**Форма вызова [`ncaux_plugin_path_tostring`](../document.lm2#L78453):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
@@ -16150,9 +17036,11 @@ document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_cat
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `filename` | `const_char_ptr` | — |
 | `sizep` | `@size_t` | — |
 | `content` | `@@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * content )
@@ -16160,9 +17048,9 @@ EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * c
 
 Обертки для экспорта выбранных function из libnetcdf
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_readfile`](../document.lm2#L64573):**
+**Форма вызова [`ncaux_readfile`](../document.lm2#L71224):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
@@ -16184,6 +17072,8 @@ document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 | `xtype` | `int` | type идентификатора |
 | `memory` | `@` | вернуть себе |
 | `count` | `size_t` | количество instance type в memory |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t count )
@@ -16210,7 +17100,7 @@ EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t c
 
 **Результат:** error code
 
-**Форма вызова [`ncaux_reclaim_data`](../document.lm2#L69763):**
+**Форма вызова [`ncaux_reclaim_data`](../document.lm2#L75862):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
@@ -16233,6 +17123,8 @@ document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory in
 | `memory` | `@` | вернуть себе |
 | `count` | `size_t` | количество instance type в memory |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size_t count )
 ```
@@ -16241,7 +17133,7 @@ EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size
 
 **Результат:** error code
 
-**Форма вызова [`ncaux_reclaim_data_all`](../document.lm2#L69773):**
+**Форма вызова [`ncaux_reclaim_data_all`](../document.lm2#L75872):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
@@ -16263,15 +17155,17 @@ document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memor
 | `ncid` | `int` | - нужен только для составного type |
 | `alignp` | `@size_t` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 ```
 
 Берет любой type
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_type_alignment`](../document.lm2#L70367):**
+**Форма вызова [`ncaux_type_alignment`](../document.lm2#L76503):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
@@ -16289,17 +17183,19 @@ document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `filename` | `const_char_ptr` | — |
 | `size` | `size_t` | — |
 | `content` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncaux_writefile ( const char * filename , size_t size , void * content )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncaux_writefile`](../document.lm2#L64587):**
+**Форма вызова [`ncaux_writefile`](../document.lm2#L71275):**
 
 ```lm2
 document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
@@ -16321,13 +17217,15 @@ document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncclose ( int ncid )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncclose`](../document.lm2#L63786):**
+**Форма вызова [`ncclose`](../document.lm2#L70474):**
 
 ```lm2
 document\netcdf\netcdf\ncclose(input_ncid)
@@ -16345,8 +17243,10 @@ document\netcdf\netcdf\ncclose(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | путь и имя создаваемого файла. |
+| `path` | `const_char_ptr` | путь и имя создаваемого файла. |
 | `cmode` | `int` | см. nc_create() для полного обсуждения режима создания. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nccreate ( const char * path , int cmode )
@@ -16354,7 +17254,7 @@ EXTERNL int nccreate ( const char * path , int cmode )
 
 **Результат:** ncid созданного файла.
 
-**Форма вызова [`nccreate`](../document.lm2#L64096):**
+**Форма вызова [`nccreate`](../document.lm2#L70763):**
 
 ```lm2
 document\netcdf\netcdf\nccreate(input_path input_cmode)
@@ -16373,8 +17273,10 @@ document\netcdf\netcdf\nccreate(input_path input_cmode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | название измерения. |
-| `len` | `c.long` | длина измерения, NC_UNLIMITED для рекордного измерения. |
+| `name` | `const_char_ptr` | название измерения. |
+| `len` | `long` | длина измерения, NC_UNLIMITED для рекордного измерения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncdimdef ( int ncid , const char * name , long len )
@@ -16382,7 +17284,7 @@ EXTERNL int ncdimdef ( int ncid , const char * name , long len )
 
 **Результат:** dimid или -1 в случае сбоя.
 
-**Форма вызова [`ncdimdef`](../document.lm2#L64824):**
+**Форма вызова [`ncdimdef`](../document.lm2#L71368):**
 
 ```lm2
 document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
@@ -16401,7 +17303,9 @@ document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | название измерения. |
+| `name` | `const_char_ptr` | название измерения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncdimid ( int ncid , const char * name )
@@ -16409,7 +17313,7 @@ EXTERNL int ncdimid ( int ncid , const char * name )
 
 **Результат:** dimid или -1 в случае сбоя.
 
-**Форма вызова [`ncdimid`](../document.lm2#L64686):**
+**Форма вызова [`ncdimid`](../document.lm2#L71315):**
 
 ```lm2
 document\netcdf\netcdf\ncdimid(input_ncid input_name)
@@ -16430,7 +17334,9 @@ document\netcdf\netcdf\ncdimid(input_ncid input_name)
 | `ncid` | `int` | файл ID |
 | `dimid` | `int` | размер ID, чтобы узнать о нем |
 | `name` | `@char` | pointer, который получит имя измерения. |
-| `lenp` | `@c.long` | pointer, который получит длину измерения. |
+| `lenp` | `@long` | pointer, который получит длину измерения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
@@ -16438,7 +17344,7 @@ EXTERNL int ncdiminq ( int ncid , int dimid , char * name , long * lenp )
 
 **Результат:** dimid или -1 в случае сбоя.
 
-**Форма вызова [`ncdiminq`](../document.lm2#L69925):**
+**Форма вызова [`ncdiminq`](../document.lm2#L75980):**
 
 ```lm2
 document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
@@ -16458,7 +17364,9 @@ document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `dimid` | `int` | размер ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | новое имя. |
+| `name` | `const_char_ptr` | новое имя. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
@@ -16466,7 +17374,7 @@ EXTERNL int ncdimrename ( int ncid , int dimid , const char * name )
 
 **Результат:** dimid или -1 в случае сбоя.
 
-**Форма вызова [`ncdimrename`](../document.lm2#L66484):**
+**Форма вызова [`ncdimrename`](../document.lm2#L71703):**
 
 ```lm2
 document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
@@ -16486,13 +17394,15 @@ document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncendef ( int ncid )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncendef`](../document.lm2#L63792):**
+**Форма вызова [`ncendef`](../document.lm2#L70480):**
 
 ```lm2
 document\netcdf\netcdf\ncendef(input_ncid)
@@ -16516,13 +17426,15 @@ document\netcdf\netcdf\ncendef(input_ncid)
 | `nattsp` | `@int` | pointer, который получит количество глобальных атрибутов. |
 | `unlimdimp` | `@int` | pointer, который получит измерение ID измерения record или -1, если измерения record нет. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncinquire ( int ncid , int * ndimsp , int * nvarsp , int * nattsp , int * unlimdimp )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncinquire`](../document.lm2#L71016):**
+**Форма вызова [`ncinquire`](../document.lm2#L78028):**
 
 ```lm2
 document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
@@ -16540,8 +17452,10 @@ document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_natt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | путь и имя создаваемого файла. |
+| `path` | `const_char_ptr` | путь и имя создаваемого файла. |
 | `mode` | `int` | см. nc_open() для полного обсуждения открытого режима. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncopen ( const char * path , int mode )
@@ -16549,7 +17463,7 @@ EXTERNL int ncopen ( const char * path , int mode )
 
 **Результат:** ncid созданного файла.
 
-**Форма вызова [`ncopen`](../document.lm2#L64108):**
+**Форма вызова [`ncopen`](../document.lm2#L70775):**
 
 ```lm2
 document\netcdf\netcdf\ncopen(input_path input_mode)
@@ -16567,9 +17481,11 @@ document\netcdf\netcdf\ncopen(input_path input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plist` | `@c.NCproplist` | в который будет вставлено значение. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `value` | `c.uintptr_t` | — |
+| `plist` | `@NCproplist` | в который будет вставлено значение. |
+| `key` | `const_char_ptr` | — |
+| `value` | `uintptr_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t value )
@@ -16581,7 +17497,7 @@ OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t 
 
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`ncproplistadd`](../seq.lm2#L4225):**
+**Форма вызова [`ncproplistadd`](../seq.lm2#L4984):**
 
 ```lm2
 seq\netcdf\ncproplistadd(input_plist input_key input_value)
@@ -16599,10 +17515,12 @@ seq\netcdf\ncproplistadd(input_plist input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plist` | `@c.NCproplist` | в который будет вставлено значение. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | в который будет вставлено значение. |
+| `key` | `const_char_ptr` | — |
 | `value` | `@` | PTR в фрагмент memory |
-| `size` | `c.uintptr_t` | \|значение\| |
+| `size` | `uintptr_t` | \|значение\| |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void * value , uintptr_t size )
@@ -16615,7 +17533,7 @@ OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void 
 
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`ncproplistaddbytes`](../seq.lm2#L4171):**
+**Форма вызова [`ncproplistaddbytes`](../seq.lm2#L4946):**
 
 ```lm2
 seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
@@ -16633,9 +17551,11 @@ seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plist` | `@c.NCproplist` | в который будет вставлено значение. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
-| `str` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | в который будет вставлено значение. |
+| `key` | `const_char_ptr` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , const char * str )
@@ -16649,7 +17569,7 @@ OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , cons
 
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`ncproplistaddstring`](../seq.lm2#L4209):**
+**Форма вызова [`ncproplistaddstring`](../seq.lm2#L4928):**
 
 ```lm2
 seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
@@ -16667,12 +17587,14 @@ seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `plist` | `@c.NCproplist` | в который будет вставлено значение. |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `plist` | `@NCproplist` | в который будет вставлено значение. |
+| `key` | `const_char_ptr` | — |
 | `value` | `@` | — |
-| `size` | `c.uintptr_t` | — |
-| `userdata` | `c.uintptr_t` | дополнительные данные среды для function восстановления. |
-| `typefcn` | `c.NCPtypefcn` | function операций с type |
+| `size` | `uintptr_t` | — |
+| `userdata` | `uintptr_t` | дополнительные данные среды для function восстановления. |
+| `typefcn` | `NCPtypefcn` | function операций с type |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * value , uintptr_t size , uintptr_t userdata , NCPtypefcn typefcn )
@@ -16686,7 +17608,7 @@ OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * va
 
 **Результат:** >= 0 в случае успеха, < 0 в противном случае.
 
-**Форма вызова [`ncproplistaddx`](../seq.lm2#L4193):**
+**Форма вызова [`ncproplistaddx`](../seq.lm2#L4968):**
 
 ```lm2
 seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
@@ -16704,8 +17626,10 @@ seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_use
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | — |
-| `clone` | `@c.NCproplist` | — |
+| `src` | `@const_NCproplist` | — |
+| `clone` | `@NCproplist` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
@@ -16715,9 +17639,9 @@ OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 
 Клонирование с использованием NCtypefcn для копирования значений
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ncproplistclone`](../seq.lm2#L4153):**
+**Форма вызова [`ncproplistclone`](../seq.lm2#L5016):**
 
 ```lm2
 seq\netcdf\ncproplistclone(input_src input_clone)
@@ -16735,7 +17659,9 @@ seq\netcdf\ncproplistclone(input_src input_clone)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.NCproplist` | вернуть себе |
+| `arg1` | `@NCproplist` | вернуть себе |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistfree ( NCproplist * )
@@ -16745,7 +17671,7 @@ OPTEXPORT int ncproplistfree ( NCproplist * )
 
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
-**Форма вызова [`ncproplistfree`](../seq.lm2#L4248):**
+**Форма вызова [`ncproplistfree`](../seq.lm2#L5059):**
 
 ```lm2
 seq\netcdf\ncproplistfree(input_arg1)
@@ -16763,10 +17689,12 @@ seq\netcdf\ncproplistfree(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | искать |
-| `key` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | для чего искать |
-| `datap` | `@c.uintptr_t` | возвращаемое значение |
-| `sizep` | `@c.uintptr_t` | возвращаемый размер |
+| `arg1` | `@const_NCproplist` | искать |
+| `key` | `const_char_ptr` | для чего искать |
+| `datap` | `@uintptr_t` | возвращаемое значение |
+| `sizep` | `@uintptr_t` | возвращаемый размер |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistget ( const NCproplist * , const char * key , uintptr_t * datap , uintptr_t * sizep )
@@ -16780,7 +17708,7 @@ OPTEXPORT int ncproplistget ( const NCproplist * , const char * key , uintptr_t 
 
 NC_NOERR, если ключ найден, NC_ENOOBJECT, если ключ не найден; NC_EXXX иначе
 
-**Форма вызова [`ncproplistget`](../seq.lm2#L4120):**
+**Форма вызова [`ncproplistget`](../seq.lm2#L5003):**
 
 ```lm2
 seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
@@ -16798,11 +17726,13 @@ seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_scientific_formats_netcdf_readonly_NCproplist_515de6e459` | искать |
+| `arg1` | `@const_NCproplist` | искать |
 | `i` | `size_t` | какое имущество получить. |
-| `keyp` | `c.lmx_scientific_formats_netcdf_char_const_7780f7913f` | верните ключ |
-| `valuep` | `c.lmx_scientific_formats_netcdf_uintptr_t_const_b8bdc65d8f` | вернуть i-е значение вернуть i-й размер |
-| `sizep` | `@c.uintptr_t` | — |
+| `keyp` | `char_ptr_const_ptr` | верните ключ |
+| `valuep` | `const_uintptr_t_ptr` | вернуть i-е значение вернуть i-й размер |
+| `sizep` | `@uintptr_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * keyp , uintptr_t const * valuep , uintptr_t * sizep )
@@ -16814,7 +17744,7 @@ OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * key
 
 **Результат:** NC_NOERR в случае успеха, NC_EINVAL в противном случае.
 
-**Форма вызова [`ncproplistith`](../seq.lm2#L4140):**
+**Форма вызова [`ncproplistith`](../seq.lm2#L5036):**
 
 ```lm2
 seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
@@ -16832,6 +17762,8 @@ seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 
 Без аргументов.
 
+**Тип результата LMX:** `@NCproplist`.
+
 ```c
 OPTEXPORT NCproplist * ncproplistnew ( void )
 ```
@@ -16842,7 +17774,7 @@ OPTEXPORT NCproplist * ncproplistnew ( void )
 
 **Результат:** pointer на созданный список свойств.
 
-**Форма вызова [`ncproplistnew`](../seq.lm2#L4236):**
+**Форма вызова [`ncproplistnew`](../seq.lm2#L5047):**
 
 ```lm2
 seq\netcdf\ncproplistnew()
@@ -16861,8 +17793,10 @@ seq\netcdf\ncproplistnew()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `recnum` | `c.long` | номер record для чтения. |
+| `recnum` | `long` | номер record для чтения. |
 | `datap` | `@@` | memory pointer для хранения одной record данных для всех переменных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
@@ -16870,7 +17804,7 @@ EXTERNL int ncrecget ( int ncid , long recnum , void * * datap )
 
 **Результат:** 0 — успех, -1 — ошибка.
 
-**Форма вызова [`ncrecget`](../document.lm2#L65067):**
+**Форма вызова [`ncrecget`](../document.lm2#L76846):**
 
 ```lm2
 document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
@@ -16891,7 +17825,9 @@ document\netcdf\netcdf\ncrecget(input_ncid input_recnum input_datap)
 | `ncid` | `int` | файл ID |
 | `nrecvarsp` | `@int` | pointer, который получит количество переменных record. |
 | `recvaridsp` | `@int` | pointer, который получит array идентификаторов переменных record. |
-| `recsizesp` | `@c.long` | pointer, который получит array длины измерения record. |
+| `recsizesp` | `@long` | pointer, который получит array длины измерения record. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * recsizesp )
@@ -16899,7 +17835,7 @@ EXTERNL int ncrecinq ( int ncid , int * nrecvarsp , int * recvaridsp , long * re
 
 **Результат:** oldmode для успеха или -1 для неудачи.
 
-**Форма вызова [`ncrecinq`](../document.lm2#L70970):**
+**Форма вызова [`ncrecinq`](../document.lm2#L78045):**
 
 ```lm2
 document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
@@ -16918,8 +17854,10 @@ document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `recnum` | `c.long` | номер записи для записи. |
-| `datap` | `c.lmx_scientific_formats_netcdf_void_const_0fcde481e9` | pointer на данные одной record для всех переменных. |
+| `recnum` | `long` | номер записи для записи. |
+| `datap` | `void_ptr_const_ptr` | pointer на данные одной record для всех переменных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
@@ -16927,7 +17865,7 @@ EXTERNL int ncrecput ( int ncid , long recnum , void * const * datap )
 
 **Результат:** 0 — успех, -1 — ошибка.
 
-**Форма вызова [`ncrecput`](../document.lm2#L65052):**
+**Форма вызова [`ncrecput`](../document.lm2#L76861):**
 
 ```lm2
 document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
@@ -16947,13 +17885,15 @@ document\netcdf\netcdf\ncrecput(input_ncid input_recnum input_datap)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncredef ( int ncid )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncredef`](../document.lm2#L63798):**
+**Форма вызова [`ncredef`](../document.lm2#L70486):**
 
 ```lm2
 document\netcdf\netcdf\ncredef(input_ncid)
@@ -16974,13 +17914,15 @@ document\netcdf\netcdf\ncredef(input_ncid)
 | `ncid` | `int` | файл ID |
 | `fillmode` | `int` | NC_FILL или NC_NOFILL. |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncsetfill ( int ncid , int fillmode )
 ```
 
 **Результат:** oldmode для успеха или -1 для неудачи.
 
-**Форма вызова [`ncsetfill`](../document.lm2#L63816):**
+**Форма вызова [`ncsetfill`](../document.lm2#L70504):**
 
 ```lm2
 document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
@@ -17000,13 +17942,15 @@ document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 
+**Тип результата LMX:** `int`.
+
 ```c
 EXTERNL int ncsync ( int ncid )
 ```
 
 **Результат:** 0 для успеха, -1 для неудачи.
 
-**Форма вызова [`ncsync`](../document.lm2#L63804):**
+**Форма вызова [`ncsync`](../document.lm2#L70492):**
 
 ```lm2
 document\netcdf\netcdf\ncsync(input_ncid)
@@ -17024,7 +17968,9 @@ document\netcdf\netcdf\ncsync(input_ncid)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `datatype` | `c.nc_type` | Атомный type netCDF. |
+| `datatype` | `nc_type` | Атомный type netCDF. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int nctypelen ( nc_type datatype )
@@ -17036,7 +17982,7 @@ EXTERNL int nctypelen ( nc_type datatype )
 
 **Результат:** Длина type в byte или -1, если type не найден.
 
-**Форма вызова [`nctypelen`](../document.lm2#L63627):**
+**Форма вызова [`nctypelen`](../document.lm2#L78611):**
 
 ```lm2
 document\netcdf\netcdf\nctypelen(input_datatype)
@@ -17055,10 +18001,12 @@ document\netcdf\netcdf\nctypelen(input_datatype)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя переменной. |
-| `xtype` | `c.nc_type` | datatype переменной. |
+| `name` | `const_char_ptr` | имя переменной. |
+| `xtype` | `nc_type` | datatype переменной. |
 | `ndims` | `int` | количество измерений. |
-| `dimidsp` | `c.lmx_scientific_formats_netcdf_readonly_int_98e7c0bcd3` | array ID измерений. |
+| `dimidsp` | `const_int_ptr` | array ID измерений. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp )
@@ -17066,7 +18014,7 @@ EXTERNL int ncvardef ( int ncid , const char * name , nc_type xtype , int ndims 
 
 **Результат:** varid или -1 в случае сбоя.
 
-**Форма вызова [`ncvardef`](../document.lm2#L64726):**
+**Форма вызова [`ncvardef`](../document.lm2#L71387):**
 
 ```lm2
 document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims input_dimidsp)
@@ -17086,9 +18034,11 @@ document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims in
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
 | `ip` | `@` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long * countp , void * ip )
@@ -17096,7 +18046,7 @@ EXTERNL int ncvarget ( int ncid , int varid , const long * startp , const long *
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarget`](../document.lm2#L67004):**
+**Форма вызова [`ncvarget`](../document.lm2#L72836):**
 
 ```lm2
 document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp input_ip)
@@ -17116,8 +18066,10 @@ document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений index. |
+| `indexp` | `const_long_ptr` | pointer на array значений index. |
 | `ip` | `@` | pointer, который будет получать данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
@@ -17125,7 +18077,7 @@ EXTERNL int ncvarget1 ( int ncid , int varid , const long * indexp , void * ip )
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarget1`](../document.lm2#L67056):**
+**Форма вызова [`ncvarget1`](../document.lm2#L72870):**
 
 ```lm2
 document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
@@ -17145,11 +18097,13 @@ document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений stride. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений карты. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
+| `stridep` | `const_long_ptr` | pointer на array значений stride. |
+| `imapp` | `const_long_ptr` | pointer на array значений карты. |
 | `ip` | `@` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const long * imapp , void * ip )
@@ -17157,7 +18111,7 @@ EXTERNL int ncvargetg ( int ncid , int varid , const long * startp , const long 
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvargetg`](../document.lm2#L66985):**
+**Форма вызова [`ncvargetg`](../document.lm2#L72756):**
 
 ```lm2
 document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -17177,10 +18131,12 @@ document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_count
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений stride. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
+| `stridep` | `const_long_ptr` | pointer на array значений stride. |
 | `ip` | `@` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , void * ip )
@@ -17188,7 +18144,7 @@ EXTERNL int ncvargets ( int ncid , int varid , const long * startp , const long 
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvargets`](../document.lm2#L67025):**
+**Форма вызова [`ncvargets`](../document.lm2#L72798):**
 
 ```lm2
 document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -17207,7 +18163,9 @@ document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_count
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ncid` | `int` | файл ID |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | имя переменной. |
+| `name` | `const_char_ptr` | имя переменной. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarid ( int ncid , const char * name )
@@ -17215,7 +18173,7 @@ EXTERNL int ncvarid ( int ncid , const char * name )
 
 **Результат:** varid или -1 в случае сбоя.
 
-**Форма вызова [`ncvarid`](../document.lm2#L64693):**
+**Форма вызова [`ncvarid`](../document.lm2#L71322):**
 
 ```lm2
 document\netcdf\netcdf\ncvarid(input_ncid input_name)
@@ -17236,10 +18194,12 @@ document\netcdf\netcdf\ncvarid(input_ncid input_name)
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
 | `name` | `@char` | pointer на array char, который получит имя переменной. |
-| `xtypep` | `@c.nc_type` | pointer, который получит переменный datatype. |
+| `xtypep` | `@nc_type` | pointer, который получит переменный datatype. |
 | `ndimsp` | `@int` | pointer, который получит количество измерений. |
 | `dimidsp` | `@int` | pointer на array, в который будут записаны ID измерений. |
 | `nattsp` | `@int` | pointer, который получит количество атрибутов переменных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
@@ -17247,7 +18207,7 @@ EXTERNL int ncvarinq ( int ncid , int varid , char * name , nc_type * xtypep , i
 
 **Результат:** varid или -1 в случае сбоя.
 
-**Форма вызова [`ncvarinq`](../document.lm2#L69962):**
+**Форма вызова [`ncvarinq`](../document.lm2#L76017):**
 
 ```lm2
 document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -17267,9 +18227,11 @@ document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep i
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на данные. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
+| `op` | `const_void_ptr` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long * countp , const void * op )
@@ -17277,7 +18239,7 @@ EXTERNL int ncvarput ( int ncid , int varid , const long * startp , const long *
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarput`](../document.lm2#L66962):**
+**Форма вызова [`ncvarput`](../document.lm2#L72817):**
 
 ```lm2
 document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp input_op)
@@ -17297,8 +18259,10 @@ document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `indexp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений index. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на данные. |
+| `indexp` | `const_long_ptr` | pointer на array значений index. |
+| `op` | `const_void_ptr` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void * op )
@@ -17306,7 +18270,7 @@ EXTERNL int ncvarput1 ( int ncid , int varid , const long * indexp , const void 
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarput1`](../document.lm2#L66899):**
+**Форма вызова [`ncvarput1`](../document.lm2#L72853):**
 
 ```lm2
 document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
@@ -17326,11 +18290,13 @@ document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений stride. |
-| `imapp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений карты. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на данные. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
+| `stridep` | `const_long_ptr` | pointer на array значений stride. |
+| `imapp` | `const_long_ptr` | pointer на array значений карты. |
+| `op` | `const_void_ptr` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const long * imapp , const void * op )
@@ -17338,7 +18304,7 @@ EXTERNL int ncvarputg ( int ncid , int varid , const long * startp , const long 
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarputg`](../document.lm2#L66922):**
+**Форма вызова [`ncvarputg`](../document.lm2#L72733):**
 
 ```lm2
 document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_op)
@@ -17358,10 +18324,12 @@ document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_count
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `startp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array начальных значений. |
-| `countp` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений счетчика. |
-| `stridep` | `c.lmx_scientific_formats_netcdf_readonly_long_08d362c2e1` | pointer на array значений stride. |
-| `op` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | pointer на данные. |
+| `startp` | `const_long_ptr` | pointer на array начальных значений. |
+| `countp` | `const_long_ptr` | pointer на array значений счетчика. |
+| `stridep` | `const_long_ptr` | pointer на array значений stride. |
+| `op` | `const_void_ptr` | pointer на данные. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long * countp , const long * stridep , const void * op )
@@ -17369,7 +18337,7 @@ EXTERNL int ncvarputs ( int ncid , int varid , const long * startp , const long 
 
 **Результат:** 0 для успеха или -1 для неудачи.
 
-**Форма вызова [`ncvarputs`](../document.lm2#L66943):**
+**Форма вызова [`ncvarputs`](../document.lm2#L72777):**
 
 ```lm2
 document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_countp input_stridep input_op)
@@ -17389,7 +18357,9 @@ document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_count
 |---|---|---|
 | `ncid` | `int` | файл ID |
 | `varid` | `int` | переменная ID. |
-| `name` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | новое имя. |
+| `name` | `const_char_ptr` | новое имя. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
@@ -17397,7 +18367,7 @@ EXTERNL int ncvarrename ( int ncid , int varid , const char * name )
 
 **Результат:** varid или -1 в случае сбоя.
 
-**Форма вызова [`ncvarrename`](../document.lm2#L66554):**
+**Форма вызова [`ncvarrename`](../document.lm2#L71773):**
 
 ```lm2
 document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
@@ -17419,9 +18389,9 @@ document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
 static void util_initialize ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`util_initialize`](../document.lm2#L71560):**
+**Форма вызова [`util_initialize`](../document.lm2#L78690):**
 
 ```lm2
 document\netcdf\netcdf\util_initialize()
@@ -17441,15 +18411,15 @@ document\netcdf\netcdf\util_initialize()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistexpand ( VList * l )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vlistexpand`](../document.lm2#L71608):**
+**Форма вызова [`vlistexpand`](../document.lm2#L78738):**
 
 ```lm2
 document\netcdf\netcdf\vlistexpand(input_l)
@@ -17469,15 +18439,17 @@ document\netcdf\netcdf\vlistexpand(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static void * vlistfirst ( VList * l )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vlistfirst`](../document.lm2#L71600):**
+**Форма вызова [`vlistfirst`](../document.lm2#L78730):**
 
 ```lm2
 document\netcdf\netcdf\vlistfirst(input_l)
@@ -17497,15 +18469,15 @@ document\netcdf\netcdf\vlistfirst(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistfree ( VList * l )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vlistfree`](../document.lm2#L71613):**
+**Форма вызова [`vlistfree`](../document.lm2#L78743):**
 
 ```lm2
 document\netcdf\netcdf\vlistfree(input_l)
@@ -17525,15 +18497,15 @@ document\netcdf\netcdf\vlistfree(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 
 ```c
 static void vlistfreeall ( VList * l )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vlistfreeall`](../document.lm2#L71618):**
+**Форма вызова [`vlistfreeall`](../document.lm2#L78748):**
 
 ```lm2
 document\netcdf\netcdf\vlistfreeall(input_l)
@@ -17553,16 +18525,18 @@ document\netcdf\netcdf\vlistfreeall(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `index` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static void * vlistget ( VList * l , size_t index )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vlistget`](../document.lm2#L71283):**
+**Форма вызова [`vlistget`](../document.lm2#L78282):**
 
 ```lm2
 document\netcdf\netcdf\vlistget(input_l input_index)
@@ -17582,7 +18556,7 @@ document\netcdf\netcdf\vlistget(input_l input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `pos` | `size_t` | — |
 | `elem` | `@` | — |
 
@@ -17590,9 +18564,9 @@ document\netcdf\netcdf\vlistget(input_l input_index)
 static void vlistinsert ( VList * l , size_t pos , void * elem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vlistinsert`](../document.lm2#L71307):**
+**Форма вызова [`vlistinsert`](../document.lm2#L78306):**
 
 ```lm2
 document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
@@ -17612,15 +18586,17 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 
 Без аргументов.
 
+**Тип результата LMX:** `@VList`.
+
 ```c
 static VList * vlistnew ( void )
 ```
 
 Вперед
 
-**Native result:** `VList *`.
+**Нативный результат:** `VList *`.
 
-**Форма вызова [`vlistnew`](../document.lm2#L71545):**
+**Форма вызова [`vlistnew`](../document.lm2#L78675):**
 
 ```lm2
 document\netcdf\netcdf\vlistnew()
@@ -17638,16 +18614,16 @@ document\netcdf\netcdf\vlistnew()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `elem` | `@` | — |
 
 ```c
 static void vlistpush ( VList * l , void * elem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vlistpush`](../document.lm2#L71271):**
+**Форма вызова [`vlistpush`](../document.lm2#L78270):**
 
 ```lm2
 document\netcdf\netcdf\vlistpush(input_l input_elem)
@@ -17667,16 +18643,18 @@ document\netcdf\netcdf\vlistpush(input_l input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.VList` | — |
+| `l` | `@VList` | — |
 | `pos` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 static void * vlistremove ( VList * l , size_t pos )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vlistremove`](../document.lm2#L71294):**
+**Форма вызова [`vlistremove`](../document.lm2#L78293):**
 
 ```lm2
 document\netcdf\netcdf\vlistremove(input_l input_pos)
@@ -17696,16 +18674,16 @@ document\netcdf\netcdf\vlistremove(input_l input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
-| `elem` | `c.lmx_scientific_formats_netcdf_readonly_char_939cac4f77` | — |
+| `vs` | `@VString` | — |
+| `elem` | `const_char` | — |
 
 ```c
 static void vsappend ( VString * vs , const char elem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsappend`](../document.lm2#L71331):**
+**Форма вызова [`vsappend`](../document.lm2#L78317):**
 
 ```lm2
 document\netcdf\netcdf\vsappend(input_vs input_elem)
@@ -17725,17 +18703,17 @@ document\netcdf\netcdf\vsappend(input_vs input_elem)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
-| `elem` | `c.lmx_scientific_formats_netcdf_readonly_char_1ffa234cc1` | — |
+| `vs` | `@VString` | — |
+| `elem` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
 
 ```c
 static void vsappendn ( VString * vs , const char * elem , size_t n )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsappendn`](../document.lm2#L71320):**
+**Форма вызова [`vsappendn`](../document.lm2#L78330):**
 
 ```lm2
 document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
@@ -17755,15 +18733,17 @@ document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
+
+**Тип результата LMX:** `@VString`.
 
 ```c
 static VString * vsclone ( VString * vs )
 ```
 
-**Native result:** `VString *`.
+**Нативный результат:** `VString *`.
 
-**Форма вызова [`vsclone`](../document.lm2#L71628):**
+**Форма вызова [`vsclone`](../document.lm2#L78758):**
 
 ```lm2
 document\netcdf\netcdf\vsclone(input_vs)
@@ -17783,15 +18763,15 @@ document\netcdf\netcdf\vsclone(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 
 ```c
 static void vsexpand ( VString * vs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsexpand`](../document.lm2#L71645):**
+**Форма вызова [`vsexpand`](../document.lm2#L78775):**
 
 ```lm2
 document\netcdf\netcdf\vsexpand(input_vs)
@@ -17811,15 +18791,17 @@ document\netcdf\netcdf\vsexpand(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 static char * vsextract ( VString * vs )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`vsextract`](../document.lm2#L71637):**
+**Форма вызова [`vsextract`](../document.lm2#L78767):**
 
 ```lm2
 document\netcdf\netcdf\vsextract(input_vs)
@@ -17839,15 +18821,15 @@ document\netcdf\netcdf\vsextract(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 
 ```c
 static void vsfree ( VString * vs )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsfree`](../document.lm2#L71650):**
+**Форма вызова [`vsfree`](../document.lm2#L78780):**
 
 ```lm2
 document\netcdf\netcdf\vsfree(input_vs)
@@ -17867,16 +18849,18 @@ document\netcdf\netcdf\vsfree(input_vs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `index` | `size_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 static char * vsgetp ( VString * vs , size_t index )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`vsgetp`](../document.lm2#L71356):**
+**Форма вызова [`vsgetp`](../document.lm2#L78355):**
 
 ```lm2
 document\netcdf\netcdf\vsgetp(input_vs input_index)
@@ -17896,18 +18880,18 @@ document\netcdf\netcdf\vsgetp(input_vs input_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `pos` | `size_t` | Позиция вставки; если pos > \|vs->content\|, расширяет vs. |
-| `s` | `c.lmx_scientific_formats_netcdf_readonly_void_f78d128382` | — |
+| `s` | `const_void_ptr` | — |
 | `slen` | `size_t` | — |
 
 ```c
 static void vsinsertn ( VString * vs , size_t pos , const void * s , size_t slen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsinsertn`](../document.lm2#L71391):**
+**Форма вызова [`vsinsertn`](../document.lm2#L78390):**
 
 ```lm2
 document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
@@ -17925,13 +18909,15 @@ document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
 
 Без аргументов.
 
+**Тип результата LMX:** `@VString`.
+
 ```c
 static VString * vsnew ( void )
 ```
 
-**Native result:** `VString *`.
+**Нативный результат:** `VString *`.
 
-**Форма вызова [`vsnew`](../document.lm2#L71553):**
+**Форма вызова [`vsnew`](../document.lm2#L78683):**
 
 ```lm2
 document\netcdf\netcdf\vsnew()
@@ -17951,7 +18937,7 @@ document\netcdf\netcdf\vsnew()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `pos` | `size_t` | Позиция удаления; если pos > \|vs->content\|, ничего не делает. |
 | `elide` | `size_t` | Число удаляемых элементов. |
 
@@ -17959,9 +18945,9 @@ document\netcdf\netcdf\vsnew()
 static void vsremoven ( VString * vs , size_t pos , size_t elide )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vsremoven`](../document.lm2#L71404):**
+**Форма вызова [`vsremoven`](../document.lm2#L78403):**
 
 ```lm2
 document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
@@ -17979,16 +18965,16 @@ document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | Расширяемый array. |
+| `vs` | `@VString` | Расширяемый array. |
 | `newalloc` | `size_t` | Минимальный требуемый размер alloc. |
 
 ```c
 static void vssetalloc ( VString * vs , size_t newalloc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vssetalloc`](../document.lm2#L71366):**
+**Форма вызова [`vssetalloc`](../document.lm2#L78365):**
 
 ```lm2
 document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
@@ -18006,7 +18992,7 @@ document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `contents` | `@char` | — |
 | `length` | `size_t` | — |
 
@@ -18014,9 +19000,9 @@ document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 static void vssetcontents ( VString * vs , char * contents , size_t length )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vssetcontents`](../document.lm2#L71344):**
+**Форма вызова [`vssetcontents`](../document.lm2#L78343):**
 
 ```lm2
 document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
@@ -18036,16 +19022,16 @@ document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vs` | `@c.VString` | — |
+| `vs` | `@VString` | — |
 | `newlen` | `size_t` | — |
 
 ```c
 static void vssetlength ( VString * vs , size_t newlen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vssetlength`](../document.lm2#L71376):**
+**Форма вызова [`vssetlength`](../document.lm2#L78375):**
 
 ```lm2
 document\netcdf\netcdf\vssetlength(input_vs input_newlen)

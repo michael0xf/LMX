@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
 | `out_h` | `int` | — |
 | `out_w` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , int out_w )
@@ -28,9 +30,9 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 
 Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L280):**
+**Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L316):**
 
 ```lm2
 tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
@@ -48,8 +50,10 @@ tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
@@ -62,9 +66,9 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 
 Поэлементное сложение
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_add`](../tensor.lm2#L640):**
+**Форма вызова [`mt_add`](../tensor.lm2#L727):**
 
 ```lm2
 tensor\mint\mt_add(input_a input_b)
@@ -82,9 +86,11 @@ tensor\mint\mt_add(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
-| `w` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+| `w` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor * b )
@@ -97,9 +103,9 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 
 Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_affine`](../tensor.lm2#L822):**
+**Форма вызова [`mt_affine`](../tensor.lm2#L909):**
 
 ```lm2
 tensor\mint\mt_affine(input_x input_w input_b)
@@ -117,10 +123,12 @@ tensor\mint\mt_affine(input_x input_w input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
 | `kernel_size` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `@int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int stride , int * pad )
@@ -133,9 +141,9 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 
 Средний пул
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L302):**
+**Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L338):**
 
 ```lm2
 tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
@@ -153,9 +161,11 @@ tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inputs` | `@@c.mt_tensor` | — |
+| `inputs` | `@@mt_tensor` | — |
 | `num_inputs` | `int` | — |
 | `axis` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , int axis )
@@ -168,9 +178,9 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 
 Объединение нескольких тензоров на определенной оси
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_concat`](../tensor.lm2#L589):**
+**Форма вызова [`mt_concat`](../tensor.lm2#L579):**
 
 ```lm2
 tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
@@ -188,13 +198,15 @@ tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
-| `w` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+| `w` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
 | `stride` | `int` | — |
 | `pads` | `@int` | — |
 | `dilations` | `@int` | — |
 | `group` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_tensor * b , int stride , int * pads , int * dilations , int group )
@@ -207,9 +219,9 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 
 Свертка 2d
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_convolve_2d`](../tensor.lm2#L397):**
+**Форма вызова [`mt_convolve_2d`](../tensor.lm2#L559):**
 
 ```lm2
 tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
@@ -227,8 +239,10 @@ tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
@@ -241,9 +255,9 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 
 Поэлементное деление
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_div`](../tensor.lm2#L652):**
+**Форма вызова [`mt_div`](../tensor.lm2#L739):**
 
 ```lm2
 tensor\mint\mt_div(input_a input_b)
@@ -261,7 +275,9 @@ tensor\mint\mt_div(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_exp ( mt_tensor * a )
@@ -274,9 +290,9 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 
 Поэлементное возведение в степень
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_exp`](../tensor.lm2#L623):**
+**Форма вызова [`mt_exp`](../tensor.lm2#L710):**
 
 ```lm2
 tensor\mint\mt_exp(input_a)
@@ -294,7 +310,9 @@ tensor\mint\mt_exp(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | — |
+| `x` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
@@ -307,9 +325,9 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 
 Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_global_avg_pool_2d`](../tensor.lm2#L802):**
+**Форма вызова [`mt_global_avg_pool_2d`](../tensor.lm2#L889):**
 
 ```lm2
 tensor\mint\mt_global_avg_pool_2d(input_x)
@@ -327,9 +345,11 @@ tensor\mint\mt_global_avg_pool_2d(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `target_height` | `int` | — |
 | `target_width` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , int target_width )
@@ -342,9 +362,9 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 
 Изменение размера изображения до определенной цели с использованием билинейной интерполяции
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_image_resize`](../tensor.lm2#L260):**
+**Форма вызова [`mt_image_resize`](../tensor.lm2#L296):**
 
 ```lm2
 tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
@@ -362,7 +382,7 @@ tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `mu` | `@float` | — |
 | `std` | `@float` | — |
 
@@ -377,9 +397,9 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 
 Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_image_standardize`](../tensor.lm2#L416):**
+**Форма вызова [`mt_image_standardize`](../tensor.lm2#L426):**
 
 ```lm2
 tensor\mint\mt_image_standardize(input_t input_mu input_std)
@@ -397,10 +417,12 @@ tensor\mint\mt_image_standardize(input_t input_mu input_std)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
-| `scale` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+| `scale` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
 | `epsilon` | `float` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * scale , mt_tensor * b , float epsilon )
@@ -413,9 +435,9 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 
 Выполнить нормализацию instance
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_instance_normalize`](../tensor.lm2#L369):**
+**Форма вызова [`mt_instance_normalize`](../tensor.lm2#L531):**
 
 ```lm2
 tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
@@ -433,15 +455,15 @@ tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.mt_layer` | — |
+| `l` | `@mt_layer` | — |
 
 ```c
 static inline void mt_layer_debug_info ( mt_layer * l )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_layer_debug_info`](../tensor.lm2#L598):**
+**Форма вызова [`mt_layer_debug_info`](../tensor.lm2#L685):**
 
 ```lm2
 tensor\mint\mt_layer_debug_info(input_l)
@@ -461,15 +483,17 @@ tensor\mint\mt_layer_debug_info(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kind` | `c.mt_layer_kind` | — |
+| `kind` | `mt_layer_kind` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 static inline const char * mt_layer_kind_to_string ( mt_layer_kind kind )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mt_layer_kind_to_string`](../tensor.lm2#L23):**
+**Форма вызова [`mt_layer_kind_to_string`](../tensor.lm2#L609):**
 
 ```lm2
 tensor\mint\mt_layer_kind_to_string(input_kind)
@@ -489,7 +513,7 @@ tensor\mint\mt_layer_kind_to_string(input_kind)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `alpha` | `float` | — |
 
 ```c
@@ -503,9 +527,9 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 
 Дырявое релю
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_leaky_relu_inplace`](../tensor.lm2#L78):**
+**Форма вызова [`mt_leaky_relu_inplace`](../tensor.lm2#L138):**
 
 ```lm2
 tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
@@ -523,11 +547,13 @@ tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `size` | `int` | — |
 | `alpha` | `float` | — |
 | `beta` | `float` | — |
 | `k` | `float` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , float alpha , float beta , float k )
@@ -540,9 +566,9 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 
 Местная норма реагирования, представленная в статье AlexNet.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_local_response_norm`](../tensor.lm2#L182):**
+**Форма вызова [`mt_local_response_norm`](../tensor.lm2#L218):**
 
 ```lm2
 tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
@@ -560,8 +586,10 @@ tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
@@ -574,9 +602,9 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 
 Умножение матриц. И a, и b должны иметь размеры 2.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_matmul`](../tensor.lm2#L664):**
+**Форма вызова [`mt_matmul`](../tensor.lm2#L751):**
 
 ```lm2
 tensor\mint\mt_matmul(input_a input_b)
@@ -594,9 +622,11 @@ tensor\mint\mt_matmul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims )
@@ -609,9 +639,9 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 
 Найдите максимальные значения по размерам
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_max`](../tensor.lm2#L202):**
+**Форма вызова [`mt_max`](../tensor.lm2#L238):**
 
 ```lm2
 tensor\mint\mt_max(input_input input_axis input_keep_dims)
@@ -629,10 +659,12 @@ tensor\mint\mt_max(input_input input_axis input_keep_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mt_tensor` | Входной тензор в format NCHW (Пакет, Каналы, Высота, Ширина) |
+| `x` | `@mt_tensor` | Входной тензор в format NCHW (Пакет, Каналы, Высота, Ширина) |
 | `kernel_size` | `int` | Размер окна объединения (предполагается квадратным) |
 | `stride` | `int` | Размер шага ядра |
 | `pads` | `@int` | array значений заполнения [pad_top, pad_left, pad_bottom, pad_right] |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int stride , int * pads )
@@ -645,9 +677,9 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 
 Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L324):**
+**Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L360):**
 
 ```lm2
 tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
@@ -665,9 +697,11 @@ tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims )
@@ -680,9 +714,9 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 
 Найдите средние значения по измерениям
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_mean`](../tensor.lm2#L215):**
+**Форма вызова [`mt_mean`](../tensor.lm2#L251):**
 
 ```lm2
 tensor\mint\mt_mean(input_input input_axis input_keep_dims)
@@ -700,9 +734,11 @@ tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims )
@@ -715,9 +751,9 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 
 Найдите минимальные значения по размерам
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_min`](../tensor.lm2#L228):**
+**Форма вызова [`mt_min`](../tensor.lm2#L264):**
 
 ```lm2
 tensor\mint\mt_min(input_input input_axis input_keep_dims)
@@ -735,15 +771,15 @@ tensor\mint\mt_min(input_input input_axis input_keep_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
+| `model` | `@mt_model` | — |
 
 ```c
 static inline void mt_model_free ( mt_model * model )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_free`](../tensor.lm2#L607):**
+**Форма вызова [`mt_model_free`](../tensor.lm2#L694):**
 
 ```lm2
 tensor\mint\mt_model_free(input_model)
@@ -763,16 +799,18 @@ tensor\mint\mt_model_free(input_model)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
+| `model` | `@mt_model` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_model_get_output ( mt_model * model , const char * name )
 ```
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_model_get_output`](../tensor.lm2#L35):**
+**Форма вызова [`mt_model_get_output`](../tensor.lm2#L95):**
 
 ```lm2
 tensor\mint\mt_model_get_output(input_model input_name)
@@ -792,13 +830,15 @@ tensor\mint\mt_model_get_output(input_model input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@mt_model`.
 
 ```c
 static inline mt_model * mt_model_load ( const char * filename )
 ```
 
-**Native result:** `mt_model *`.
+**Нативный результат:** `mt_model *`.
 
 **Форма вызова [`mt_model_load`](../tensor.lm2#L13):**
 
@@ -820,17 +860,17 @@ tensor\mint\mt_model_load(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `callbak` | `c.lmx_tensors_mint_void_int_layer_index_int_layer_count_void_data_c60c95261e` | — |
+| `model` | `@mt_model` | — |
+| `callbak` | `mt_model_run_callbak_callback` | — |
 | `data` | `@` | — |
 
 ```c
 static inline void mt_model_run ( mt_model * model , void ( * callbak ) ( int layer_index , int layer_count , void * data ) , void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_run`](../tensor.lm2#L61):**
+**Форма вызова [`mt_model_run`](../tensor.lm2#L121):**
 
 ```lm2
 tensor\mint\mt_model_run(input_model input_callbak input_data)
@@ -850,17 +890,17 @@ tensor\mint\mt_model_run(input_model input_callbak input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `model` | `@c.mt_model` | — |
-| `name` | `c.lmx_tensors_mint_readonly_char_8a1b7be62e` | — |
-| `t` | `@c.mt_tensor` | — |
+| `model` | `@mt_model` | — |
+| `name` | `const_char_ptr` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_model_set_input ( mt_model * model , const char * name , mt_tensor * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_model_set_input`](../tensor.lm2#L48):**
+**Форма вызова [`mt_model_set_input`](../tensor.lm2#L108):**
 
 ```lm2
 tensor\mint\mt_model_set_input(input_model input_name input_t)
@@ -880,8 +920,10 @@ tensor\mint\mt_model_set_input(input_model input_name input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
@@ -894,9 +936,9 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 
 Поэлементное умножение
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_mul`](../tensor.lm2#L676):**
+**Форма вызова [`mt_mul`](../tensor.lm2#L763):**
 
 ```lm2
 tensor\mint\mt_mul(input_a input_b)
@@ -914,11 +956,13 @@ tensor\mint\mt_mul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
-| `reduce_op` | `c.mt_reduce_func` | — |
+| `reduce_op` | `mt_reduce_func` | — |
 | `init_val` | `float` | — |
 | `keep_dims` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func reduce_op , float init_val , int keep_dims )
@@ -931,9 +975,9 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 
 Общая function сокращения
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_reduce`](../tensor.lm2#L158):**
+**Форма вызова [`mt_reduce`](../tensor.lm2#L384):**
 
 ```lm2
 tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
@@ -951,7 +995,7 @@ tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_ke
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_relu_inplace ( mt_tensor * t )
@@ -964,9 +1008,9 @@ static inline void mt_relu_inplace ( mt_tensor * t )
 
 function активации Relu, версия на месте.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_relu_inplace`](../tensor.lm2#L732):**
+**Форма вызова [`mt_relu_inplace`](../tensor.lm2#L819):**
 
 ```lm2
 tensor\mint\mt_relu_inplace(input_t)
@@ -984,7 +1028,7 @@ tensor\mint\mt_relu_inplace(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_sigmoid_inplace ( mt_tensor * t )
@@ -997,9 +1041,9 @@ static inline void mt_sigmoid_inplace ( mt_tensor * t )
 
 function активации сигмовидной кишки, версия на месте.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_sigmoid_inplace`](../tensor.lm2#L743):**
+**Форма вызова [`mt_sigmoid_inplace`](../tensor.lm2#L830):**
 
 ```lm2
 tensor\mint\mt_sigmoid_inplace(input_t)
@@ -1017,8 +1061,10 @@ tensor\mint\mt_sigmoid_inplace(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
@@ -1031,9 +1077,9 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 
 софтмакс
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_softmax`](../tensor.lm2#L118):**
+**Форма вызова [`mt_softmax`](../tensor.lm2#L178):**
 
 ```lm2
 tensor\mint\mt_softmax(input_input input_axis)
@@ -1051,8 +1097,10 @@ tensor\mint\mt_softmax(input_input input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mt_tensor` | — |
-| `b` | `@c.mt_tensor` | — |
+| `a` | `@mt_tensor` | — |
+| `b` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
@@ -1065,9 +1113,9 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 
 Поэлементное вычитание
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_sub`](../tensor.lm2#L688):**
+**Форма вызова [`mt_sub`](../tensor.lm2#L775):**
 
 ```lm2
 tensor\mint\mt_sub(input_a input_b)
@@ -1085,9 +1133,11 @@ tensor\mint\mt_sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `keep_dims` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims )
@@ -1100,9 +1150,9 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 
 Найдите значения суммы по измерениям
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_sum`](../tensor.lm2#L241):**
+**Форма вызова [`mt_sum`](../tensor.lm2#L277):**
 
 ```lm2
 tensor\mint\mt_sum(input_input input_axis input_keep_dims)
@@ -1123,6 +1173,8 @@ tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 | `shape` | `@int` | — |
 | `ndim` | `int` | — |
 
+**Тип результата LMX:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 ```
@@ -1134,9 +1186,9 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 
 Выделить тензор без инициализации значения
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L517):**
+**Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L31):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc(input_shape input_ndim)
@@ -1158,6 +1210,8 @@ tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 | `ndim` | `int` | — |
 | `value` | `float` | — |
 
+**Тип результата LMX:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float value )
 ```
@@ -1169,9 +1223,9 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 
 Выделите тензор и заполните данные постоянным значением
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L549):**
+**Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L63):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
@@ -1192,6 +1246,8 @@ tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 | `shape` | `@int` | — |
 | `ndim` | `int` | — |
 
+**Тип результата LMX:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 ```
@@ -1203,9 +1259,9 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 
 Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L529):**
+**Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L43):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
@@ -1227,6 +1283,8 @@ tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 | `ndim` | `int` | — |
 | `values` | `@float` | — |
 
+**Тип результата LMX:** `@mt_tensor`.
+
 ```c
 static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , float * values )
 ```
@@ -1238,9 +1296,9 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 
 Выделите тензор и заполните данные указанным array значений.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L569):**
+**Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L83):**
 
 ```lm2
 tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
@@ -1258,7 +1316,9 @@ tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
@@ -1271,9 +1331,9 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 
 Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_clone`](../tensor.lm2#L703):**
+**Форма вызова [`mt_tensor_clone`](../tensor.lm2#L790):**
 
 ```lm2
 tensor\mint\mt_tensor_clone(input_t)
@@ -1291,7 +1351,9 @@ tensor\mint\mt_tensor_clone(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int mt_tensor_count_element ( mt_tensor * t )
@@ -1304,9 +1366,9 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 
 Получить количество элементов тензора
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mt_tensor_count_element`](../tensor.lm2#L718):**
+**Форма вызова [`mt_tensor_count_element`](../tensor.lm2#L805):**
 
 ```lm2
 tensor\mint\mt_tensor_count_element(input_t)
@@ -1324,7 +1386,7 @@ tensor\mint\mt_tensor_count_element(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_debug_info ( mt_tensor * t )
@@ -1337,9 +1399,9 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 
 Вспомогательная function для печати сводки тензора
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_debug_info`](../tensor.lm2#L754):**
+**Форма вызова [`mt_tensor_debug_info`](../tensor.lm2#L841):**
 
 ```lm2
 tensor\mint\mt_tensor_debug_info(input_t)
@@ -1357,7 +1419,7 @@ tensor\mint\mt_tensor_debug_info(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_free ( mt_tensor * t )
@@ -1370,9 +1432,9 @@ static inline void mt_tensor_free ( mt_tensor * t )
 
 Свободный тензор
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_free`](../tensor.lm2#L765):**
+**Форма вызова [`mt_tensor_free`](../tensor.lm2#L852):**
 
 ```lm2
 tensor\mint\mt_tensor_free(input_t)
@@ -1392,6 +1454,8 @@ tensor\mint\mt_tensor_free(input_t)
 |---|---|---|
 | `filename` | `@char` | — |
 
+**Тип результата LMX:** `@mt_tensor`.
+
 ```c
 mt_tensor * mt_tensor_load_image ( char * filename )
 ```
@@ -1403,9 +1467,9 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 
 Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_load_image`](../tensor.lm2#L839):**
+**Форма вызова [`mt_tensor_load_image`](../tensor.lm2#L676):**
 
 ```lm2
 tensor\mint\mt_tensor_load_image(input_filename)
@@ -1423,9 +1487,11 @@ tensor\mint\mt_tensor_load_image(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | Входной тензор для заполнения |
+| `t` | `@mt_tensor` | Входной тензор для заполнения |
 | `pads` | `@int` | array, определяющий заполнение для каждого измерения (до и после) |
-| `mode` | `c.mt_pad_mode` | Режим заполнения (на данный момент реализован только MT_PAD_REFLECT) |
+| `mode` | `mt_pad_mode` | Режим заполнения (на данный момент реализован только MT_PAD_REFLECT) |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mode mode )
@@ -1440,9 +1506,9 @@ static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mo
 
 constant_val: значение постоянного заполнения (не используется в режиме отражения).
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_pad`](../tensor.lm2#L454):**
+**Форма вызова [`mt_tensor_pad`](../tensor.lm2#L483):**
 
 ```lm2
 tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
@@ -1460,8 +1526,10 @@ tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `dims` | `@int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
@@ -1474,9 +1542,9 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 
 Основная function перестановки, которая выбирает подходящую реализацию
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L434):**
+**Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L444):**
 
 ```lm2
 tensor\mint\mt_tensor_permute_dims(input_t input_dims)
@@ -1494,7 +1562,7 @@ tensor\mint\mt_tensor_permute_dims(input_t input_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_print ( mt_tensor * t )
@@ -1507,9 +1575,9 @@ static inline void mt_tensor_print ( mt_tensor * t )
 
 Распечатать представление тензорного содержимого
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_print`](../tensor.lm2#L776):**
+**Форма вызова [`mt_tensor_print`](../tensor.lm2#L863):**
 
 ```lm2
 tensor\mint\mt_tensor_print(input_t)
@@ -1527,7 +1595,7 @@ tensor\mint\mt_tensor_print(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `new_shape` | `@int` | — |
 | `new_ndim` | `int` | — |
 
@@ -1542,9 +1610,9 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 
 Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_reshape_inplace`](../tensor.lm2#L473):**
+**Форма вызова [`mt_tensor_reshape_inplace`](../tensor.lm2#L463):**
 
 ```lm2
 tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
@@ -1562,12 +1630,14 @@ tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `starts` | `@int` | — |
 | `ends` | `@int` | — |
 | `axes` | `@int` | — |
 | `steps` | `@int` | — |
 | `num_axes` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int * ends , int * axes , int * steps , int num_axes )
@@ -1580,9 +1650,9 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 
 Тензорный срез
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_tensor_slice`](../tensor.lm2#L499):**
+**Форма вызова [`mt_tensor_slice`](../tensor.lm2#L509):**
 
 ```lm2
 tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
@@ -1600,11 +1670,11 @@ tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_ste
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 | `splits` | `@int` | — |
 | `n_split` | `int` | — |
-| `out` | `@@c.mt_tensor` | — |
+| `out` | `@@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , int n_split , mt_tensor * * out )
@@ -1617,9 +1687,9 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 
 Разбить тензор на части `n_split`
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_split`](../tensor.lm2#L347):**
+**Форма вызова [`mt_tensor_split`](../tensor.lm2#L407):**
 
 ```lm2
 tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
@@ -1637,7 +1707,7 @@ tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 
 ```c
 static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
@@ -1650,9 +1720,9 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 
 Сжать тензор по заданной оси
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_squeeze_inplace`](../tensor.lm2#L787):**
+**Форма вызова [`mt_tensor_squeeze_inplace`](../tensor.lm2#L874):**
 
 ```lm2
 tensor\mint\mt_tensor_squeeze_inplace(input_t)
@@ -1670,7 +1740,7 @@ tensor\mint\mt_tensor_squeeze_inplace(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.mt_tensor` | — |
+| `t` | `@mt_tensor` | — |
 | `axis` | `int` | — |
 
 ```c
@@ -1684,9 +1754,9 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 
 Разжать по заданной оси
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L134):**
+**Форма вызова [`mt_tensor_unsqueeze_inplace`](../tensor.lm2#L194):**
 
 ```lm2
 tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
@@ -1704,10 +1774,12 @@ tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `@c.mt_tensor` | — |
+| `input` | `@mt_tensor` | — |
 | `x_scale` | `float` | — |
 | `y_scale` | `float` | — |
 | `mode` | `int` | — |
+
+**Тип результата LMX:** `@mt_tensor`.
 
 ```c
 static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , float y_scale , int mode )
@@ -1720,9 +1792,9 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 
 4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
-**Native result:** `mt_tensor *`.
+**Нативный результат:** `mt_tensor *`.
 
-**Форма вызова [`mt_upsample`](../tensor.lm2#L100):**
+**Форма вызова [`mt_upsample`](../tensor.lm2#L160):**
 
 ```lm2
 tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)

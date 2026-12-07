@@ -13,10 +13,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 | `y` | `@double` | — |
 | `t` | `@double` | — |
 | `tout` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
@@ -26,7 +28,7 @@ integrate from t towards tout on context ctx.
 
 **Native result:** `int`.
 
-**Call shape [`lsoda`](../math.lm2#L34932):**
+**Call shape [`lsoda`](../math.lm2#L37582):**
 
 ```lm2
 math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -43,6 +45,8 @@ Source: [lsoda.c:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `@struct_lsoda_context_t`.
 
 ```c
 struct lsoda_context_t * lsoda_create_ctx ( )
@@ -64,6 +68,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 The C declaration does not specify an argument prototype.
 
+**LMX result type:** `@struct_lsoda_opt_t`.
+
 ```c
 struct lsoda_opt_t * lsoda_create_opt ( )
 ```
@@ -84,7 +90,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
@@ -94,7 +100,7 @@ destory a context, notice that the memory holding the context is not freed, sinc
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free`](../math.lm2#L34900):**
+**Call shape [`lsoda_free`](../math.lm2#L37606):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free(input_ctx)
@@ -112,7 +118,7 @@ Source: [lsoda.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
+| `opt` | `@struct_lsoda_opt_t` | — |
 
 ```c
 void lsoda_free_opt ( struct lsoda_opt_t * opt )
@@ -120,7 +126,7 @@ void lsoda_free_opt ( struct lsoda_opt_t * opt )
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_free_opt`](../math.lm2#L34915):**
+**Call shape [`lsoda_free_opt`](../math.lm2#L37621):**
 
 ```lm2
 math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -140,8 +146,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
-| `opt` | `c.lmx_science_extra_liblsoda_struct_lsoda_opt_t_8f30ed7455` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
+| `opt` | `@struct_lsoda_opt_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
@@ -155,7 +163,7 @@ with lsoda.
 
 **Native result:** `int`.
 
-**Call shape [`lsoda_prepare`](../math.lm2#L34945):**
+**Call shape [`lsoda_prepare`](../math.lm2#L37595):**
 
 ```lm2
 math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -173,7 +181,7 @@ Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `c.lmx_science_extra_liblsoda_struct_lsoda_context_t_d74bb6c87b` | — |
+| `ctx` | `@struct_lsoda_context_t` | — |
 
 ```c
 void lsoda_reset ( struct lsoda_context_t * ctx )
@@ -186,7 +194,7 @@ this function merely resets all internal variables to their default value.
 
 **Native result:** `void`.
 
-**Call shape [`lsoda_reset`](../math.lm2#L34906):**
+**Call shape [`lsoda_reset`](../math.lm2#L37612):**
 
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)

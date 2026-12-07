@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L370) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L410) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -34,13 +34,13 @@
 
 Window — окно, в котором очищается ещё не завершённая композиция ввода IME.
 
-- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2887)
+- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3403)
 
   Закройте окно композиции/IME, не отключая подсистему.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L2887):**
+  **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3403):**
 
   ```lm2
   io\input\sdl\ClearComposition(input_window)
@@ -58,13 +58,13 @@ Window — окно, в котором очищается ещё не завер
 
 Name — текстовое имя клавиши для GetKeyFromName; key — SDL_Keycode для обратного преобразования GetKeyName.
 
-- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L926)
+- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1415)
 
   Получите код ключа от удобочитаемого имени.
 
   **Результат:** код ключа или `SDLK_UNKNOWN`, если имя не распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L926):**
+  **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1415):**
 
   ```lm2
   io\input\sdl\GetKeyFromName(input_name)
@@ -76,13 +76,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb789bddde65498a).
 
-- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L705)
+- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L975)
 
   Получите удобочитаемое имя для ключа.
 
   **Результат:** string имени ключа, закодированная UTF-8 Z.
 
-  **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L705):**
+  **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L975):**
 
   ```lm2
   io\input\sdl\GetKeyName(input_key)
@@ -106,13 +106,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 | `window`, `props` | Window выбирает окно текстового ввода; props задаёт свойства StartTextInputWithProperties. Start/Stop включает и выключает ввод, Active/ScreenKeyboardShown запрашивает состояние. |
 | `rect`, `cursor` | SetTextInputArea получает прямоугольник в координатах окна и смещение курсора относительно rect.x. GetTextInputArea записывает эти значения через выходные указатели rect/cursor. |
 
-- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1156)
+- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1645)
 
   Получите код клавиши, соответствующий данному скан-коду, в соответствии с текущей layout клавиатуры.
 
   **Результат:** SDL_Keycode, соответствующий данному SDL_Scancode.
 
-  **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1156):**
+  **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1645):**
 
   ```lm2
   io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
@@ -124,13 +124,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ac0a8507096d5ca).
 
-- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2278)
+- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2794)
 
   Запросите окно, которое в данный момент находится в фокусе клавиатуры.
 
   **Результат:** окно с фокусом клавиатуры.
 
-  **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2278):**
+  **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2794):**
 
   ```lm2
   io\input\sdl\GetKeyboardFocus()
@@ -142,13 +142,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72b07aac0378632b).
 
-- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L693)
+- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L953)
 
   Получить имя клавиатуры.
 
   **Результат:** имя выбранной клавиатуры или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L693):**
+  **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L953):**
 
   ```lm2
   io\input\sdl\GetKeyboardNameForID(input_instance_id)
@@ -160,13 +160,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_360fe4cc7c93bdcc).
 
-- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3048)
+- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3588)
 
   Получите снимок текущего состояния клавиатуры.
 
   **Результат:** pointer на array ключевых состояний.
 
-  **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3048):**
+  **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3588):**
 
   ```lm2
   io\input\sdl\GetKeyboardState(input_numkeys)
@@ -178,13 +178,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8358dbf09a9888e).
 
-- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3001)
+- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3541)
 
   Получите список подключенных в данный момент клавиатур.
 
   **Результат:** array ID instance клавиатур, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3001):**
+  **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3541):**
 
   ```lm2
   io\input\sdl\GetKeyboards(input_count)
@@ -196,13 +196,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df4ba46500c736ab).
 
-- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1125)
+- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1614)
 
   Получите скан-код, соответствующий данному коду клавиши, в соответствии с текущей layout клавиатуры.
 
   **Результат:** SDL_Scancode, соответствующий данному SDL_Keycode.
 
-  **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1125):**
+  **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1614):**
 
   ```lm2
   io\input\sdl\GetScancodeFromKey(input_key input_modstate)
@@ -214,13 +214,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6f244090084ffa0).
 
-- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L938)
+- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1427)
 
   Получите сканкод от удобочитаемого имени.
 
   **Результат:** SDL_Scancode или `SDL_SCANCODE_UNKNOWN`, если имя не было распознано; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L938):**
+  **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1427):**
 
   ```lm2
   io\input\sdl\GetScancodeFromName(input_name)
@@ -232,13 +232,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6431c9f46da24435).
 
-- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L753)
+- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1123)
 
   Получите удобочитаемое имя для сканкода.
 
   **Результат:** pointer на имя сканкода. Если у скан-кода нет имени, эта function возвращает пустую string ("").
 
-  **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L753):**
+  **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1123):**
 
   ```lm2
   io\input\sdl\GetScancodeName(input_scancode)
@@ -250,13 +250,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9505d0cd4f11c22).
 
-- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2143)
+- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2574)
 
   Получите область, используемую для ввода текста в Юникоде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2143):**
+  **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2574):**
 
   ```lm2
   io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
@@ -268,13 +268,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_840d8d2c71697fc3).
 
-- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2192)
+- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2708)
 
   Возвращает информацию о том, подключена ли в данный момент клавиатура.
 
   **Результат:** true, если клавиатура подключена, в противном случае — false.
 
-  **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2192):**
+  **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2708):**
 
   ```lm2
   io\input\sdl\HasKeyboard()
@@ -286,13 +286,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f7a1620a0dc5748).
 
-- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2206)
+- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2722)
 
   Проверьте, поддерживает ли платформа экранную клавиатуру.
 
   **Результат:** true, если платформа поддерживает экранную клавиатуру, или false, если нет.
 
-  **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2206):**
+  **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2722):**
 
   ```lm2
   io\input\sdl\HasScreenKeyboardSupport()
@@ -304,11 +304,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7072fcd51df93aaa).
 
-- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2305)
+- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2821)
 
   Очистите состояние клавиатуры.
 
-  **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2305):**
+  **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2821):**
 
   ```lm2
   io\input\sdl\ResetKeyboard()
@@ -320,13 +320,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c77a6b81ccfa87d2).
 
-- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2901)
+- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3417)
 
   Проверьте, отображается ли экранная клавиатура для данного окна.
 
   **Результат:** true, если экранная клавиатура отображается, или false, если нет.
 
-  **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L2901):**
+  **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3417):**
 
   ```lm2
   io\input\sdl\ScreenKeyboardShown(input_window)
@@ -338,13 +338,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0ecf0161fe6a269).
 
-- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1171)
+- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1660)
 
   Установите удобочитаемое имя для сканкода.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1171):**
+  **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1660):**
 
   ```lm2
   io\input\sdl\SetScancodeName(input_scancode input_name)
@@ -356,13 +356,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a09aeab3a81af3c).
 
-- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2113)
+- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2591)
 
   Установите область, используемую для ввода текста в Юникоде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2113):**
+  **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2591):**
 
   ```lm2
   io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
@@ -374,13 +374,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c8d853dc1163a97).
 
-- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2908)
+- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3424)
 
   Начните принимать события ввода текста в формате Unicode в окне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L2908):**
+  **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3424):**
 
   ```lm2
   io\input\sdl\StartTextInput(input_window)
@@ -392,13 +392,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5495e7317546e).
 
-- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2082)
+- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2530)
 
   Начните принимать события ввода текста в Юникоде в окне со свойствами, описывающими ввод.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2082):**
+  **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2530):**
 
   ```lm2
   io\input\sdl\StartTextInputWithProperties(input_window input_props)
@@ -410,13 +410,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_918091dbb44f9e57).
 
-- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2915)
+- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3431)
 
   Прекратите получать любые события ввода текста в окне.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L2915):**
+  **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3431):**
 
   ```lm2
   io\input\sdl\StopTextInput(input_window)
@@ -428,13 +428,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff9db53d69aa1e94).
 
-- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2922)
+- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3438)
 
   Проверьте, включены ли события ввода текста в Юникоде для окна.
 
   **Результат:** true, если события ввода текста включены, иначе false.
 
-  **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L2922):**
+  **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3438):**
 
   ```lm2
   io\input\sdl\TextInputActive(input_window)
@@ -452,13 +452,13 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Без аргументов. Возвращает текущую маску модификаторов клавиатуры SDL_Keymod.
 
-- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2154)
+- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2670)
 
   Получите текущее состояние модификатора клавиши для клавиатуры.
 
   **Результат:** комбинация клавиш-модификаторов клавиатуры OR.
 
-  **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2154):**
+  **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2670):**
 
   ```lm2
   io\input\sdl\GetModState()
@@ -476,11 +476,11 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Modstate — новая маска модификаторов SDL_Keymod, сохраняемая как текущее состояние.
 
-- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L715)
+- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L995)
 
   Установите текущее состояние модификатора клавиши для клавиатуры.
 
-  **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L715):**
+  **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L995):**
 
   ```lm2
   io\input\sdl\SetModState(input_modstate)
@@ -508,13 +508,13 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
 ShowCursor/HideCursor меняют видимость без аргументов; CursorVisible и HasMouse запрашивают видимость и наличие мыши.
 
-- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L852)
+- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2644)
 
   Захват мыши и отслеживание ввода за пределами окна SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L852):**
+  **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2644):**
 
   ```lm2
   io\input\sdl\CaptureMouse(input_enabled)
@@ -526,13 +526,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5b64df7b2c0c91f).
 
-- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2164)
+- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2680)
 
   Возвращает, отображается ли курсор в данный момент.
 
   **Результат:** `true`, если курсор отображается, или `false`, если курсор скрыт.
 
-  **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2164):**
+  **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2680):**
 
   ```lm2
   io\input\sdl\CursorVisible()
@@ -544,13 +544,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97116dbd30d7627b).
 
-- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2199)
+- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2715)
 
   Возвращает информацию о том, подключена ли в данный момент мышь.
 
   **Результат:** true, если мышь подключена, в противном случае — false.
 
-  **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2199):**
+  **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2715):**
 
   ```lm2
   io\input\sdl\HasMouse()
@@ -562,13 +562,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bff44e04e67d691).
 
-- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2213)
+- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2729)
 
   Скрыть курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2213):**
+  **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2729):**
 
   ```lm2
   io\input\sdl\HideCursor()
@@ -580,13 +580,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51f0ab7c36d43939).
 
-- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2241)
+- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2757)
 
   Покажите курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2241):**
+  **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2757):**
 
   ```lm2
   io\input\sdl\ShowCursor()
@@ -598,13 +598,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe18f9ca4658dcf).
 
-- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L988)
+- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1477)
 
   Переместите указатель мыши в заданную позицию в глобальном пространстве экрана.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L988):**
+  **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1477):**
 
   ```lm2
   io\input\sdl\WarpMouseGlobal(input_x input_y)
@@ -616,11 +616,11 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8ed05408431e634).
 
-- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2127)
+- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2544)
 
   Переместите курсор мыши в заданную позицию в окне.
 
-  **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2127):**
+  **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2544):**
 
   ```lm2
   io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
@@ -643,13 +643,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 | `hot_x`, `hot_y` | Положение активной точки внутри изображения в пикселях: 0 ≤ hot_x < ширина, 0 ≤ hot_y < высота. |
 | `id` | SDL_SystemCursor выбирает стандартный системный курсор. |
 
-- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1257)
+- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1705)
 
   Создайте анимированный цветной курсор.
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1257):**
+  **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1705):**
 
   ```lm2
   io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
@@ -661,13 +661,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cbc68503925a1364).
 
-- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2068)
+- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2516)
 
   Создайте цветной курсор.
 
   **Результат:** новый курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2068):**
+  **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2516):**
 
   ```lm2
   io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
@@ -679,13 +679,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6af18f3e93d96b93).
 
-- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1239)
+- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2632)
 
   Создайте курсор, используя указанные растровые данные и mask (в format MSB).
 
   **Результат:** новый курсор с указанными parameter в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L1239):**
+  **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2632):**
 
   ```lm2
   io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
@@ -697,13 +697,13 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9745ec2ea8f15b9a).
 
-- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L765)
+- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1165)
 
   Создайте системный курсор.
 
   **Результат:** курсор в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L765):**
+  **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1165):**
 
   ```lm2
   io\input\sdl\CreateSystemCursor(input_id)
@@ -721,11 +721,11 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 Cursor — созданный SDL-курсор, память которого освобождается.
 
-- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2344)
+- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2860)
 
   Освободите ранее созданный курсор.
 
-  **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2344):**
+  **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2860):**
 
   ```lm2
   io\input\sdl\DestroyCursor(input_cursor)
@@ -749,13 +749,13 @@ Cursor — созданный SDL-курсор, память которого о
 
 GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргументов и возвращают текущий курсор, курсор по умолчанию или окно с фокусом мыши.
 
-- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2251)
+- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2767)
 
   Получите активный курсор.
 
   **Результат:** активный курсор или NULL, если мыши нет.
 
-  **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2251):**
+  **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2767):**
 
   ```lm2
   io\input\sdl\GetCursor()
@@ -767,13 +767,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f524abb6fc123315).
 
-- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2258)
+- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2774)
 
   Получите курсор по умолчанию.
 
   **Результат:** курсор по умолчанию в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2258):**
+  **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2774):**
 
   ```lm2
   io\input\sdl\GetDefaultCursor()
@@ -785,13 +785,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_541dcd8c2b6b9899).
 
-- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2938)
+- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3478)
 
   Запросите у платформы состояние асинхронной кнопки мыши и положение курсора платформы относительно рабочего стола.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L2938):**
+  **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3478):**
 
   ```lm2
   io\input\sdl\GetGlobalMouseState(input_x input_y)
@@ -803,13 +803,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3ba5e3dcfcea516).
 
-- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3013)
+- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3553)
 
   Получите список подключенных в данный момент мышей.
 
   **Результат:** array mouse instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3013):**
+  **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3553):**
 
   ```lm2
   io\input\sdl\GetMice(input_count)
@@ -821,13 +821,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9af0af1e71b0efb3).
 
-- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2285)
+- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2801)
 
   Получите окно, которое в данный момент находится в фокусе мыши.
 
   **Результат:** окно с фокусом мыши.
 
-  **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2285):**
+  **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2801):**
 
   ```lm2
   io\input\sdl\GetMouseFocus()
@@ -839,13 +839,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17e6fd41e3e61288).
 
-- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2948)
+- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3488)
 
   Запросите cache SDL для синхронного состояния кнопки мыши и положения курсора SDL относительно окна.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L2948):**
+  **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3488):**
 
   ```lm2
   io\input\sdl\GetMouseState(input_x input_y)
@@ -857,13 +857,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5860432ed39cff35).
 
-- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2956)
+- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3496)
 
   Запросите cache SDL на предмет синхронного состояния кнопки мыши и накопленной разницы мыши с момента последнего вызова.
 
   **Результат:** bitmask состояния кнопки 32, которую можно побитово сравнить с макросом SDL_BUTTON_MASK(X).
 
-  **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L2956):**
+  **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3496):**
 
   ```lm2
   io\input\sdl\GetRelativeMouseState(input_x input_y)
@@ -875,13 +875,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4287e808bf873bf0).
 
-- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2894)
+- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3410)
 
   Запросить, включен ли относительный режим мыши для окна.
 
   **Результат:** true, если относительный режим включен для окна, или false в противном случае.
 
-  **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2894):**
+  **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3410):**
 
   ```lm2
   io\input\sdl\GetWindowRelativeMouseMode(input_window)
@@ -899,13 +899,13 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
 Instance_id — SDL_MouseID мыши, имя которой запрашивается.
 
-- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L727)
+- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1027)
 
   Узнайте имя мышки.
 
   **Результат:** имя выбранной мыши или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L727):**
+  **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1027):**
 
   ```lm2
   io\input\sdl\GetMouseNameForID(input_instance_id)
@@ -923,13 +923,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 Без аргументов. IsMouseHaptic проверяет поддержку тактильной обратной связи, OpenHapticFromMouse открывает устройство для управления эффектами мыши.
 
-- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2220)
+- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2736)
 
   Запросите, имеет ли текущая мышь тактильные возможности.
 
   **Результат:** true, если мышь тактильная, или false, если нет.
 
-  **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2220):**
+  **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2736):**
 
   ```lm2
   io\input\sdl\IsMouseHaptic()
@@ -941,13 +941,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdba7ce382addab6).
 
-- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2268)
+- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2784)
 
   Попробуйте открыть тактильное устройство с помощью текущей мыши.
 
   **Результат:** идентификатор тактильного устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2268):**
+  **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2784):**
 
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
@@ -969,13 +969,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 | `window`, `enabled` | Window выбирает окно; enabled включает или выключает относительный режим мыши. |
 | `callback`, `userdata` | Callback преобразует относительное движение мыши и получает userdata; NULL возвращает стандартное преобразование. |
 
-- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2335)
+- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2851)
 
   Установите активный курсор.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2335):**
+  **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2851):**
 
   ```lm2
   io\input\sdl\SetCursor(input_cursor)
@@ -987,13 +987,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b18f37ac420274a8).
 
-- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1140)
+- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1629)
 
   Установите определяемую пользователем function для преобразования относительных входных данных мыши.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1140):**
+  **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1629):**
 
   ```lm2
   io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
@@ -1005,13 +1005,13 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5958eb8d683252e0).
 
-- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2096)
+- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2558)
 
   Установите относительный режим мыши для окна.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2096):**
+  **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2558):**
 
   ```lm2
   io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
@@ -1038,13 +1038,13 @@ Joystick предоставляет оси и кнопки устройства;
 | `gamepad`, `guid`, `instance_id` | Открытый gamepad, GUID модели или ID устройства выбирает привязки для запроса/замены. |
 | `count` | Выходная длина списка привязок или строк mapping, возвращённого запросом. |
 
-- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L915)
+- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1404)
 
   Добавьте поддержку геймпадов, о которых SDL не знает, или измените binding существующего геймпада.
 
   **Результат:** 1, если добавляется новое сопоставление, 0, если существующее сопоставление обновляется, -1 в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L915):**
+  **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1404):**
 
   ```lm2
   io\input\sdl\AddGamepadMapping(input_mapping)
@@ -1056,13 +1056,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83bde5aa130dcfb5).
 
-- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L903)
+- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1392)
 
   Загрузите набор сопоставлений геймпада из файла.
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L903):**
+  **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1392):**
 
   ```lm2
   io\input\sdl\AddGamepadMappingsFromFile(input_file)
@@ -1074,13 +1074,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a79610f93b8f855).
 
-- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L1766)
+- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2214)
 
   Загрузите набор сопоставлений геймпада из SDL_IOStream.
 
   **Результат:** количество добавленных сопоставлений или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L1766):**
+  **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2214):**
 
   ```lm2
   io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
@@ -1092,13 +1092,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56e7fb9e58c47b1d).
 
-- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1602)
+- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2050)
 
   Получите binding слоя джойстика SDL для геймпада.
 
   **Результат:** завершенный array pointer на binding NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L1602):**
+  **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2050):**
 
   ```lm2
   io\input\sdl\GetGamepadBindings(input_gamepad input_count)
@@ -1110,13 +1110,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b797b0b7f493e5a).
 
-- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2549)
+- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3065)
 
   Получите текущее отображение геймпада.
 
   **Результат:** string, содержащая сопоставление геймпада, или NULL, если сопоставление недоступно; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L2549):**
+  **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3065):**
 
   ```lm2
   io\input\sdl\GetGamepadMapping(input_gamepad)
@@ -1128,13 +1128,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1fe038ec07478b38).
 
-- [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L381)
+- [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L491)
 
   Получите string сопоставления геймпада для данного GUID.
 
   **Результат:** string сопоставления или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L381):**
+  **Форма вызова [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L491):**
 
   ```lm2
   io\input\sdl\GetGamepadMappingForGUID(input_guid)
@@ -1146,13 +1146,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3b5e18172586a3f).
 
-- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L681)
+- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L921)
 
   Получите отображение геймпада.
 
   **Результат:** string сопоставления. Возвращает NULL, если сопоставление недоступно. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L681):**
+  **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L921):**
 
   ```lm2
   io\input\sdl\GetGamepadMappingForID(input_instance_id)
@@ -1164,13 +1164,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d92922e73eeb63b0).
 
-- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3037)
+- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3577)
 
   Получите текущие сопоставления геймпада.
 
   **Результат:** array string сопоставления, завершающийся NULL или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3037):**
+  **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3577):**
 
   ```lm2
   io\input\sdl\GetGamepadMappings(input_count)
@@ -1182,13 +1182,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fa49ee585e253f0).
 
-- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2234)
+- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2750)
 
   Повторно инициализируйте базу данных сопоставления SDL в исходное состояние.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2234):**
+  **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2750):**
 
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
@@ -1200,13 +1200,13 @@ Joystick предоставляет оси и кнопки устройства;
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f229890880a27a80).
 
-- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1110)
+- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1599)
 
   Установите текущее отображение джойстика или геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1110):**
+  **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1599):**
 
   ```lm2
   io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
@@ -1230,13 +1230,13 @@ Joystick предоставляет оси и кнопки устройства;
 
 Has*/EventsEnabled запрашивают наличие устройств и включённость событий; Update* обновляет состояние. LockJoysticks/UnlockJoysticks образуют парную блокировку доступа к joystick. Эти операции не принимают аргументов.
 
-- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L891)
+- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3462)
 
   Прикрепите новый виртуальный джойстик.
 
   **Результат:** instance джойстика ID или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L891):**
+  **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3462):**
 
   ```lm2
   io\input\sdl\AttachVirtualJoystick(input_desc)
@@ -1248,13 +1248,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_63e363e39d75d35a).
 
-- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L562)
+- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L856)
 
   Отсоедините виртуальный джойстик.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L562):**
+  **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L856):**
 
   ```lm2
   io\input\sdl\DetachVirtualJoystick(input_instance_id)
@@ -1266,7 +1266,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0739d246355a0b6c).
 
-- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2481)
+- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3042)
 
   Проверьте, открыт ли геймпад и подключен ли он в данный момент.
 
@@ -1274,7 +1274,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   0, если не подключен, 1, если все еще присутствует.
 
-  **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2481):**
+  **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L3042):**
 
   ```lm2
   io\input\sdl\GamepadConnected(input_gamepad)
@@ -1286,13 +1286,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90fa50de0a477687).
 
-- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2171)
+- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2687)
 
   Запросить состояние обработки событий геймпада.
 
   **Результат:** true, если обрабатываются события геймпада, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2171):**
+  **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2687):**
 
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
@@ -1304,13 +1304,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19fbb77aefd90b2a).
 
-- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2178)
+- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2694)
 
   Возвращает информацию о том, подключен ли в данный момент геймпад.
 
   **Результат:** true, если геймпад подключен, в противном случае — false.
 
-  **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2178):**
+  **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2694):**
 
   ```lm2
   io\input\sdl\HasGamepad()
@@ -1322,13 +1322,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22a16fe1820bb5ff).
 
-- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2185)
+- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2701)
 
   Возвращает информацию о том, подключен ли в данный момент джойстик.
 
   **Результат:** true, если джойстик подключен, в противном случае — false.
 
-  **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2185):**
+  **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2701):**
 
   ```lm2
   io\input\sdl\HasJoystick()
@@ -1340,13 +1340,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30dbd3d72992f13a).
 
-- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L570)
+- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L864)
 
   Проверьте, поддерживается ли данный джойстик интерфейсом геймпада.
 
   **Результат:** true, если данный джойстик поддерживается интерфейсом геймпада, false, если это не так или это неверный index.
 
-  **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L570):**
+  **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L864):**
 
   ```lm2
   io\input\sdl\IsGamepad(input_instance_id)
@@ -1358,13 +1358,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32605296ba0162c8).
 
-- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L577)
+- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L871)
 
   Запросите, является ли джойстик виртуальным.
 
   **Результат:** true, если джойстик виртуальный, в противном случае — false.
 
-  **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L577):**
+  **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L871):**
 
   ```lm2
   io\input\sdl\IsJoystickVirtual(input_instance_id)
@@ -1376,7 +1376,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e0d1ab03b47d382).
 
-- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2787)
+- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3370)
 
   Получить статус указанного джойстика.
 
@@ -1384,7 +1384,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   false, если не подключен, true, если все еще присутствует.
 
-  **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L2787):**
+  **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3370):**
 
   ```lm2
   io\input\sdl\JoystickConnected(input_joystick)
@@ -1396,13 +1396,13 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc91aa5308943b50).
 
-- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2227)
+- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2743)
 
   Запросить состояние обработки событий джойстика.
 
   **Результат:** true, если события джойстика обрабатываются, в противном случае — false.
 
-  **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2227):**
+  **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2743):**
 
   ```lm2
   io\input\sdl\JoystickEventsEnabled()
@@ -1414,11 +1414,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14d75c7fa35f8b75).
 
-- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2293)
+- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809)
 
   Блокировка atomic доступа к джойстику API.
 
-  **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2293):**
+  **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2809):**
 
   ```lm2
   io\input\sdl\LockJoysticks()
@@ -1430,11 +1430,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14164905d7de74ae).
 
-- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2311)
+- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2827)
 
   Разблокировка для атомного доступа к джойстику API.
 
-  **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2311):**
+  **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2827):**
 
   ```lm2
   io\input\sdl\UnlockJoysticks()
@@ -1446,11 +1446,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_feaa4c7e0fdb9850).
 
-- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2317)
+- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2833)
 
   Вручную качать обновления геймпада, если не использовать шлейф.
 
-  **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2317):**
+  **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2833):**
 
   ```lm2
   io\input\sdl\UpdateGamepads()
@@ -1462,11 +1462,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8685352cb8a52d0a).
 
-- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2323)
+- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2839)
 
   Обновите текущее состояние открытых джойстиков.
 
-  **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2323):**
+  **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2839):**
 
   ```lm2
   io\input\sdl\UpdateJoysticks()
@@ -1484,11 +1484,11 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
 Gamepad или joystick — открытое устройство, которое закрывает соответствующая функция.
 
-- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L2558)
+- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3074)
 
   Закройте геймпад, ранее открытый с помощью SDL_OpenGamepad().
 
-  **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L2558):**
+  **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3074):**
 
   ```lm2
   io\input\sdl\CloseGamepad(input_gamepad)
@@ -1500,11 +1500,11 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b6588c4d04638ee).
 
-- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L2875)
+- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3391)
 
   Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
 
-  **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L2875):**
+  **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3391):**
 
   ```lm2
   io\input\sdl\CloseJoystick(input_joystick)
@@ -1527,13 +1527,13 @@ Gamepad или joystick — открытое устройство, которо�
 | `state`, `dx`, `dy` | Выходы: начальное значение оси в state или относительное перемещение trackball в dx/dy. |
 | `value`, `xrel`, `yrel` | Входы виртуального устройства: value задаёт значение оси Sint16 либо маску SDL_HAT_*; xrel/yrel — относительное движение trackball. |
 
-- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1334)
+- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1795)
 
   Запросить, имеет ли геймпад заданную ось.
 
   **Результат:** true, если геймпад имеет эту ось, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1334):**
+  **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1795):**
 
   ```lm2
   io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
@@ -1545,13 +1545,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9702b01ab60dcc28).
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1347)
+- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1782)
 
   Вернуть sfSymbolsName для заданной оси на геймпаде на платформах Apple.
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1347):**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1782):**
 
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
@@ -1563,13 +1563,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_650fbe8c8c54c1df).
 
-- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1321)
+- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1769)
 
   Получите текущее состояние элемента управления осью на геймпаде.
 
   **Результат:** состояние оси.
 
-  **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1321):**
+  **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1769):**
 
   ```lm2
   io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
@@ -1581,13 +1581,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f3602766e462e9b).
 
-- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L950)
+- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1439)
 
   Преобразуйте string в перечисление SDL_GamepadAxis.
 
   **Результат:** перечисление SDL_GamepadAxis, соответствующее входной string, или `SDL_GAMEPAD_AXIS_INVALID`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L950):**
+  **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1439):**
 
   ```lm2
   io\input\sdl\GetGamepadAxisFromString(input_str)
@@ -1599,13 +1599,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e575e86796f9b576).
 
-- [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L394)
+- [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L524)
 
   Преобразование перечисления SDL_GamepadAxis в string.
 
   **Результат:** string для данной оси или NULL, если указана недопустимая ось. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L394):**
+  **Форма вызова [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L524):**
 
   ```lm2
   io\input\sdl\GetGamepadStringForAxis(input_axis)
@@ -1617,13 +1617,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d1af9e218a67b68).
 
-- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L1870)
+- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2318)
 
   Получите текущее состояние управления осью на джойстике.
 
   **Результат:** integer со знаком 16, представляющее текущее положение оси, или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L1870):**
+  **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2318):**
 
   ```lm2
   io\input\sdl\GetJoystickAxis(input_joystick input_axis)
@@ -1635,13 +1635,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3647f0463996ebc).
 
-- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2018)
+- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2466)
 
   Получите исходное состояние управления осью на джойстике.
 
   **Результат:** true, если эта ось имеет какое-либо начальное значение, или false, если нет.
 
-  **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2018):**
+  **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2466):**
 
   ```lm2
   io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
@@ -1653,13 +1653,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5e0a4d9d621aa86).
 
-- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2036)
+- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2484)
 
   Получите изменение оси шара с момента последнего опроса.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2036):**
+  **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2484):**
 
   ```lm2
   io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
@@ -1671,13 +1671,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f06f14dbf961ea09).
 
-- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L1896)
+- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2344)
 
   Получите текущее состояние шляпы POV на джойстике.
 
   **Результат:** текущая позиция шляпы.
 
-  **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L1896):**
+  **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2344):**
 
   ```lm2
   io\input\sdl\GetJoystickHat(input_joystick input_hat)
@@ -1689,13 +1689,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3c553fc93b2d9a).
 
-- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2840)
+- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3337)
 
   Получите количество трекболов на джойстике.
 
   **Результат:** количество трекболов в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L2840):**
+  **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3337):**
 
   ```lm2
   io\input\sdl\GetNumJoystickBalls(input_joystick)
@@ -1707,13 +1707,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efafd8df971ddeb3).
 
-- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2854)
+- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3351)
 
   Получите количество шляп POV на джойстике.
 
   **Результат:** количество шляп POV в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L2854):**
+  **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3351):**
 
   ```lm2
   io\input\sdl\GetNumJoystickHats(input_joystick)
@@ -1725,13 +1725,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a6b42dd585b9d17).
 
-- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L1926)
+- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2374)
 
   Установите состояние оси на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L1926):**
+  **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2374):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
@@ -1743,13 +1743,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae029f542c4c782c).
 
-- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L1944)
+- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2392)
 
   Генерируйте движение мяча с помощью открытого виртуального джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L1944):**
+  **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2392):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
@@ -1761,13 +1761,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42603187bc387f01).
 
-- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L1960)
+- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2408)
 
   Установите состояние шапки на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L1960):**
+  **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2408):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
@@ -1789,13 +1789,13 @@ Gamepad или joystick — открытое устройство, которо�
 | `str`, `type` | Str — имя кнопки для преобразования; type — SDL_GamepadType для выбора обозначения кнопки по виду контроллера. |
 | `down` | Новое состояние кнопки виртуального joystick: true — нажата, false — отпущена. |
 
-- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1374)
+- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1835)
 
   Запросить, есть ли на геймпаде данная кнопка.
 
   **Результат:** true, если на геймпаде есть эта кнопка, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1374):**
+  **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1835):**
 
   ```lm2
   io\input\sdl\GamepadHasButton(input_gamepad input_button)
@@ -1807,13 +1807,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aaa8c3d807ac9930).
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1395)
+- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1822)
 
   Верните sfSymbolsName для данной кнопки на геймпаде на платформах Apple.
 
   **Результат:** sfSymbolsName или NULL, если имя не найдено.
 
-  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1395):**
+  **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1822):**
 
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
@@ -1825,13 +1825,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c031962e4f6a149).
 
-- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1382)
+- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1843)
 
   Получите текущее состояние кнопки на геймпаде.
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1382):**
+  **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1843):**
 
   ```lm2
   io\input\sdl\GetGamepadButton(input_gamepad input_button)
@@ -1843,13 +1843,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_905dba56ea6348ae).
 
-- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L962)
+- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1451)
 
   Преобразуйте string в перечисление SDL_GamepadButton.
 
   **Результат:** перечисление SDL_GamepadButton, соответствующее входной string, или `SDL_GAMEPAD_BUTTON_INVALID`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L962):**
+  **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1451):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonFromString(input_str)
@@ -1861,13 +1861,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce9846cf21edd37c).
 
-- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1361)
+- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1809)
 
   Получите метку кнопки на геймпаде.
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1361):**
+  **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1809):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
@@ -1879,13 +1879,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76d6664bd3d1b885).
 
-- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1096)
+- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1585)
 
   Получите метку кнопки на геймпаде.
 
   **Результат:** перечисление SDL_GamepadButtonLabel, соответствующее метке кнопки.
 
-  **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1096):**
+  **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1585):**
 
   ```lm2
   io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
@@ -1897,13 +1897,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2483587abd475b42).
 
-- [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L407)
+- [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L567)
 
   Преобразование перечисления SDL_GamepadButton в string.
 
   **Результат:** string для данной кнопки или NULL, если указана недопустимая кнопка. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L407):**
+  **Форма вызова [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L567):**
 
   ```lm2
   io\input\sdl\GetGamepadStringForButton(input_button)
@@ -1915,13 +1915,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2e6add0efb903fd0).
 
-- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L1883)
+- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2331)
 
   Получите текущее состояние кнопки на джойстике.
 
   **Результат:** true, если кнопка нажата, в противном случае — false.
 
-  **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L1883):**
+  **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2331):**
 
   ```lm2
   io\input\sdl\GetJoystickButton(input_joystick input_button)
@@ -1933,13 +1933,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8d4aa4c4e2781).
 
-- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2847)
+- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3344)
 
   Получите количество кнопок на джойстике.
 
   **Результат:** количество кнопок в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L2847):**
+  **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3344):**
 
   ```lm2
   io\input\sdl\GetNumJoystickButtons(input_joystick)
@@ -1951,13 +1951,13 @@ Gamepad или joystick — открытое устройство, которо�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59a1399cbfa248a7).
 
-- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L1976)
+- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2450)
 
   Установите состояние кнопки на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L1976):**
+  **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2450):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
@@ -1982,13 +1982,13 @@ Gamepad или joystick — открытое устройство, которо�
 
 GetGamepadSensorDataRate возвращает частоту обновления сенсора в герцах.
 
-- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1409)
+- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1870)
 
   Возвращает информацию о том, есть ли на геймпаде определенный датчик.
 
   **Результат:** true, если датчик существует, и false в противном случае.
 
-  **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1409):**
+  **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1870):**
 
   ```lm2
   io\input\sdl\GamepadHasSensor(input_gamepad input_type)
@@ -2000,13 +2000,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28e4de42b1d165a9).
 
-- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1417)
+- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1878)
 
   Запросите, включена ли передача данных датчиков для геймпада.
 
   **Результат:** true, если датчик включен, в противном случае — false.
 
-  **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1417):**
+  **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1878):**
 
   ```lm2
   io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
@@ -2018,13 +2018,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c79ba8743591248f).
 
-- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1464)
+- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1912)
 
   Получите текущее состояние датчика геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1464):**
+  **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1912):**
 
   ```lm2
   io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
@@ -2036,13 +2036,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_054e581a0c38a1e2).
 
-- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1430)
+- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1857)
 
   Получите скорость передачи данных (количество событий в секунду) датчика геймпада.
 
   **Результат:** скорость передачи данных или 0.0f, если скорость передачи данных недоступна.
 
-  **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1430):**
+  **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1857):**
 
   ```lm2
   io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
@@ -2054,13 +2054,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b15bf194634cb1fb).
 
-- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1587)
+- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2035)
 
   Получите текущее состояние пальца на тачпаде геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1587):**
+  **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L2035):**
 
   ```lm2
   io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -2072,13 +2072,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_244404d7a8e73e94).
 
-- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1561)
+- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L2009)
 
   Получите количество поддерживаемых одновременных пальцев на сенсорной панели игрового геймпада.
 
   **Результат:** количество поддерживаемых одновременно пальцев.
 
-  **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1561):**
+  **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L2009):**
 
   ```lm2
   io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
@@ -2090,13 +2090,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_242532cbb9cd3955).
 
-- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2526)
+- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3030)
 
   Получите количество тачпадов на геймпаде.
 
   **Результат:** количество тачпадов.
 
-  **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2526):**
+  **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L3030):**
 
   ```lm2
   io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
@@ -2108,13 +2108,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a02158d3bbeb3ce8).
 
-- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1786)
+- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2234)
 
   Отправьте обновление датчика для открытого виртуального джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L1786):**
+  **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2234):**
 
   ```lm2
   io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
@@ -2126,13 +2126,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c14e2897ae4777e).
 
-- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1446)
+- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1894)
 
   Установите, включена ли передача данных для датчика геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1446):**
+  **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1894):**
 
   ```lm2
   io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
@@ -2144,13 +2144,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_788329deab311638).
 
-- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2002)
+- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2434)
 
   Установите состояние пальца сенсорной панели на открытом виртуальном джойстике.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2002):**
+  **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2434):**
 
   ```lm2
   io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
@@ -2172,13 +2172,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `percent` | Выходной заряд в процентах; -1 означает, что оценка неизвестна. |
 | `count` | Выходное число ID в возвращённом списке устройств. |
 
-- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2403)
+- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2919)
 
   Получите состояние подключения геймпада.
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2403):**
+  **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2919):**
 
   ```lm2
   io\input\sdl\GetGamepadConnectionState(input_gamepad)
@@ -2190,13 +2190,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_930abfdf179803f0).
 
-- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2537)
+- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3053)
 
   Возьмите основной джойстик от геймпада.
 
   **Результат:** object SDL_Joystick или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2537):**
+  **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L3053):**
 
   ```lm2
   io\input\sdl\GetGamepadJoystick(input_gamepad)
@@ -2208,13 +2208,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_475c1973e937d7d2).
 
-- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1616)
+- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2064)
 
   Получите состояние батареи геймпада.
 
   **Результат:** текущее состояние батареи.
 
-  **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L1616):**
+  **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2064):**
 
   ```lm2
   io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
@@ -2226,13 +2226,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_765b74291461a701).
 
-- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2469)
+- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2985)
 
   Получите handle ввода Steam открытого геймпада, если он доступен.
 
   **Результат:** handle геймпада или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2469):**
+  **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2985):**
 
   ```lm2
   io\input\sdl\GetGamepadSteamHandle(input_gamepad)
@@ -2244,13 +2244,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_709f4852cdf0f09f).
 
-- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L2981)
+- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3521)
 
   Получите список подключенных в данный момент геймпадов.
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L2981):**
+  **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3521):**
 
   ```lm2
   io\input\sdl\GetGamepads(input_count)
@@ -2262,13 +2262,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2b4e49e184404af6).
 
-- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2702)
+- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3218)
 
   Получите состояние подключения джойстика.
 
   **Результат:** состояние соединения в случае успеха или `SDL_JOYSTICK_CONNECTION_INVALID` в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2702):**
+  **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3218):**
 
   ```lm2
   io\input\sdl\GetJoystickConnectionState(input_joystick)
@@ -2280,13 +2280,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5fec44b4bdd5310).
 
-- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2052)
+- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2500)
 
   Получите состояние батареи джойстика.
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2052):**
+  **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2500):**
 
   ```lm2
   io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
@@ -2298,13 +2298,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29eb16cc07134a52).
 
-- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2989)
+- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3529)
 
   Получите список подключенных в данный момент джойстиков.
 
   **Результат:** array joystick instance IDs, завершающийся 0, либо NULL при ошибке; подробности даёт SDL_GetError(). Когда array больше не нужен, его следует освободить вызовом SDL_free().
 
-  **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2989):**
+  **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3529):**
 
   ```lm2
   io\input\sdl\GetJoysticks(input_count)
@@ -2327,13 +2327,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `guid`, `vendor`, `product`, `version`, `crc16` | GetJoystickGUIDInfo разбирает входной GUID и записывает vendor/product/version/crc16 через выходные указатели. |
 | `type`, `str` | SDL_GamepadType и его строковое имя для взаимного преобразования. |
 
-- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2437)
+- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2953)
 
   Получите версию прошивки открытого геймпада, если таковая имеется.
 
   **Результат:** версию прошивки геймпада или ноль, если она недоступна.
 
-  **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2437):**
+  **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2953):**
 
   ```lm2
   io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
@@ -2345,13 +2345,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4e813c561acc155).
 
-- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L643)
+- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L883)
 
   Получите SDL_Gamepad, связанный с instance джойстика ID, если он был открыт.
 
   **Результат:** SDL_Gamepad в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L643):**
+  **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L883):**
 
   ```lm2
   io\input\sdl\GetGamepadFromID(input_instance_id)
@@ -2363,13 +2363,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2edb10f1eb187275).
 
-- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1012)
+- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1501)
 
   Получите SDL_Gamepad, связанный с index игрока.
 
   **Результат:** SDL_Gamepad, связанный с index игрока.
 
-  **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1012):**
+  **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1501):**
 
   ```lm2
   io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
@@ -2381,13 +2381,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e87fd199f7e5d60c).
 
-- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L464)
+- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L704)
 
   Получите зависящий от реализации GUID геймпада.
 
   **Результат:** GUID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль GUID.
 
-  **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L464):**
+  **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L704):**
 
   ```lm2
   io\input\sdl\GetGamepadGUIDForID(input_instance_id)
@@ -2399,13 +2399,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_151518aeb9006597).
 
-- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2415)
+- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2931)
 
   Получите instance ID открытого геймпада.
 
   **Результат:** instance ID указанного геймпада в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2415):**
+  **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2931):**
 
   ```lm2
   io\input\sdl\GetGamepadID(input_gamepad)
@@ -2417,13 +2417,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4cbe47f7a6895aeb).
 
-- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2493)
+- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2997)
 
   Получите зависящее от реализации имя открытого геймпада.
 
   **Результат:** имя геймпада, зависящее от реализации, или NULL, если имя отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2493):**
+  **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2997):**
 
   ```lm2
   io\input\sdl\GetGamepadName(input_gamepad)
@@ -2435,13 +2435,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9513800b4c9ed4ad).
 
-- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L589)
+- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L803)
 
   Получите имя геймпада, зависящее от реализации.
 
   **Результат:** имя выбранного геймпада. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L589):**
+  **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L803):**
 
   ```lm2
   io\input\sdl\GetGamepadNameForID(input_instance_id)
@@ -2453,13 +2453,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cbbb24af3389397).
 
-- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2501)
+- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L3005)
 
   Получите зависящий от реализации путь для открытого геймпада.
 
   **Результат:** путь для геймпада, зависящий от реализации, или NULL, если путь отсутствует или переданный идентификатор недействителен.
 
-  **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2501):**
+  **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L3005):**
 
   ```lm2
   io\input\sdl\GetGamepadPath(input_gamepad)
@@ -2471,13 +2471,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41292a49dd4520c1).
 
-- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L597)
+- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L811)
 
   Получите путь, зависящий от реализации геймпада.
 
   **Результат:** путь выбранного геймпада. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L597):**
+  **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L811):**
 
   ```lm2
   io\input\sdl\GetGamepadPathForID(input_instance_id)
@@ -2489,13 +2489,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1408e538a5e2ca87).
 
-- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2519)
+- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3023)
 
   Получите index игрока открытого геймпада.
 
   **Результат:** index игрока для геймпада или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2519):**
+  **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3023):**
 
   ```lm2
   io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
@@ -2507,13 +2507,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_726b475d4a6986ba).
 
-- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L624)
+- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L838)
 
   Получите index игрока геймпада.
 
   **Результат:** index игрока геймпада или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L624):**
+  **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L838):**
 
   ```lm2
   io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
@@ -2525,13 +2525,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_028c2d1ce4f9c813).
 
-- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2444)
+- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2960)
 
   Получите продукт USB ID открытого геймпада, если таковой имеется.
 
   **Результат:** продукт USB ID или ноль, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2444):**
+  **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2960):**
 
   ```lm2
   io\input\sdl\GetGamepadProduct(input_gamepad)
@@ -2543,13 +2543,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970fbbedf7a2bd85).
 
-- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L513)
+- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L753)
 
   Приобретите продукт USB ID для геймпада, если он доступен.
 
   **Результат:** продукт USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L513):**
+  **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L753):**
 
   ```lm2
   io\input\sdl\GetGamepadProductForID(input_instance_id)
@@ -2561,13 +2561,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeb77d18af120d70).
 
-- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2451)
+- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2967)
 
   Получите версию продукта открытого геймпада, если она доступна.
 
   **Результат:** версию продукта USB или ноль, если она недоступна.
 
-  **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2451):**
+  **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2967):**
 
   ```lm2
   io\input\sdl\GetGamepadProductVersion(input_gamepad)
@@ -2579,13 +2579,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55583181dbbd01ef).
 
-- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L520)
+- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L760)
 
   Получите версию геймпада, если таковая имеется.
 
   **Результат:** версию продукта выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L520):**
+  **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L760):**
 
   ```lm2
   io\input\sdl\GetGamepadProductVersionForID(input_instance_id)
@@ -2597,13 +2597,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e0c3d330834a544).
 
-- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2426)
+- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2942)
 
   Получите свойства, связанные с открытым геймпадом.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2426):**
+  **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2942):**
 
   ```lm2
   io\input\sdl\GetGamepadProperties(input_gamepad)
@@ -2615,13 +2615,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9146e86fd1084567).
 
-- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2508)
+- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L3012)
 
   Получите серийный номер открытого геймпада, если таковой имеется.
 
   **Результат:** серийный номер или NULL, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2508):**
+  **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L3012):**
 
   ```lm2
   io\input\sdl\GetGamepadSerial(input_gamepad)
@@ -2633,13 +2633,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_936ce95f1cae951d).
 
-- [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L420)
+- [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L590)
 
   Преобразование перечисления SDL_GamepadType в string.
 
   **Результат:** string для данного type или NULL, если указан недопустимый type. Возвращаемая string имеет format, используемый string сопоставления SDL_Gamepad.
 
-  **Форма вызова [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L420):**
+  **Форма вызова [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L590):**
 
   ```lm2
   io\input\sdl\GetGamepadStringForType(input_type)
@@ -2651,13 +2651,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db1c4cdf04365c9c).
 
-- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2384)
+- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2900)
 
   Получите type открытого геймпада.
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2384):**
+  **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2900):**
 
   ```lm2
   io\input\sdl\GetGamepadType(input_gamepad)
@@ -2669,13 +2669,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f36e161bed262fad).
 
-- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L483)
+- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L723)
 
   Получите type геймпада.
 
   **Результат:** type геймпада.
 
-  **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L483):**
+  **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L723):**
 
   ```lm2
   io\input\sdl\GetGamepadTypeForID(input_instance_id)
@@ -2687,13 +2687,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ee764e1d8c2b7f3).
 
-- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L974)
+- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1463)
 
   Преобразуйте string в перечисление SDL_GamepadType.
 
   **Результат:** перечисление SDL_GamepadType, соответствующее входной string, или `SDL_GAMEPAD_TYPE_UNKNOWN`, если совпадение не найдено.
 
-  **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L974):**
+  **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1463):**
 
   ```lm2
   io\input\sdl\GetGamepadTypeFromString(input_str)
@@ -2705,13 +2705,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f4ca1aa973d80ea).
 
-- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2458)
+- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2974)
 
   Получите USB поставщика ID открытого геймпада, если таковой имеется.
 
   **Результат:** поставщик USB ID или ноль, если он недоступен.
 
-  **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2458):**
+  **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2974):**
 
   ```lm2
   io\input\sdl\GetGamepadVendor(input_gamepad)
@@ -2723,13 +2723,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e054f6aefa8c70eb).
 
-- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L527)
+- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L767)
 
   Получите геймпад USB от производителя ID, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного геймпада. При вызове по недопустимому index эта function возвращает ноль.
 
-  **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L527):**
+  **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L767):**
 
   ```lm2
   io\input\sdl\GetGamepadVendorForID(input_instance_id)
@@ -2741,13 +2741,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd38e97f01577cad).
 
-- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2747)
+- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3263)
 
   Получите версию прошивки открытого джойстика, если таковая имеется.
 
   **Результат:** версию прошивки выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2747):**
+  **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3263):**
 
   ```lm2
   io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
@@ -2759,13 +2759,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ed7afb14ca56aea).
 
-- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L662)
+- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L902)
 
   Получите SDL_Joystick, связанный с instance ID, если он был открыт.
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L662):**
+  **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L902):**
 
   ```lm2
   io\input\sdl\GetJoystickFromID(input_instance_id)
@@ -2777,13 +2777,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0919ad7206e2ddb).
 
-- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1023)
+- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1512)
 
   Получите SDL_Joystick, связанный с index игрока.
 
   **Результат:** SDL_Joystick в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1023):**
+  **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1512):**
 
   ```lm2
   io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
@@ -2795,13 +2795,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67e8863861195a1b).
 
-- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L2690)
+- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3206)
 
   Получите зависящий от реализации GUID для джойстика.
 
   **Результат:** GUID данного джойстика. При вызове по недопустимому index эта function возвращает ноль GUID; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L2690):**
+  **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3206):**
 
   ```lm2
   io\input\sdl\GetJoystickGUID(input_joystick)
@@ -2813,13 +2813,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88b29367da767372).
 
-- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L472)
+- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L712)
 
   Получите зависящий от реализации GUID джойстика.
 
   **Результат:** GUID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает ноль GUID.
 
-  **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L472):**
+  **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L712):**
 
   ```lm2
   io\input\sdl\GetJoystickGUIDForID(input_instance_id)
@@ -2831,11 +2831,11 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36809819eab90aea).
 
-- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1082)
+- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1571)
 
   Получите информацию об устройстве, закодированную в structure SDL_GUID.
 
-  **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1082):**
+  **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1571):**
 
   ```lm2
   io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
@@ -2847,13 +2847,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3fd57330e52007).
 
-- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L2714)
+- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3230)
 
   Получите instance ID открытого джойстика.
 
   **Результат:** instance ID указанного джойстика в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L2714):**
+  **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3230):**
 
   ```lm2
   io\input\sdl\GetJoystickID(input_joystick)
@@ -2865,13 +2865,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2daaea183ea944ec).
 
-- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L2799)
+- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3296)
 
   Получите имя джойстика, зависящее от реализации.
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L2799):**
+  **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3296):**
 
   ```lm2
   io\input\sdl\GetJoystickName(input_joystick)
@@ -2883,13 +2883,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9719d5a4182d669).
 
-- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L605)
+- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L819)
 
   Получите имя джойстика, зависящее от реализации.
 
   **Результат:** имя выбранного джойстика. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L605):**
+  **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L819):**
 
   ```lm2
   io\input\sdl\GetJoystickNameForID(input_instance_id)
@@ -2901,13 +2901,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e20500eb80cdd01).
 
-- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L2807)
+- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3304)
 
   Получите путь джойстика, зависящий от реализации.
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L2807):**
+  **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3304):**
 
   ```lm2
   io\input\sdl\GetJoystickPath(input_joystick)
@@ -2919,13 +2919,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f9ebbf63a0f1c75).
 
-- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L613)
+- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L827)
 
   Получите путь джойстика, зависящий от реализации.
 
   **Результат:** путь выбранного джойстика. Если путь не найден, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L613):**
+  **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L827):**
 
   ```lm2
   io\input\sdl\GetJoystickPathForID(input_instance_id)
@@ -2937,13 +2937,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16340c53e5703ec5).
 
-- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2825)
+- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3322)
 
   Получите index игрока открытого джойстика.
 
   **Результат:** index игрока или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2825):**
+  **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3322):**
 
   ```lm2
   io\input\sdl\GetJoystickPlayerIndex(input_joystick)
@@ -2955,13 +2955,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe8da8cc9ea6ad4f).
 
-- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L631)
+- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L845)
 
   Получите index игрока джойстика.
 
   **Результат:** номер игрока джойстика или -1, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L631):**
+  **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L845):**
 
   ```lm2
   io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
@@ -2973,13 +2973,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_212293911eb1dec0).
 
-- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L2754)
+- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3270)
 
   Получите продукт USB ID открытого джойстика, если таковой имеется.
 
   **Результат:** продукт USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L2754):**
+  **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3270):**
 
   ```lm2
   io\input\sdl\GetJoystickProduct(input_joystick)
@@ -2991,13 +2991,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f122b33d8f32e12d).
 
-- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L535)
+- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L775)
 
   Приобретите джойстик USB ID, если таковой имеется.
 
   **Результат:** продукт USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L535):**
+  **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L775):**
 
   ```lm2
   io\input\sdl\GetJoystickProductForID(input_instance_id)
@@ -3009,13 +3009,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29982f6cafcfc69d).
 
-- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2761)
+- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3277)
 
   Получите версию продукта открытого джойстика, если она доступна.
 
   **Результат:** версию продукта выбранного джойстика или 0, если она недоступна.
 
-  **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2761):**
+  **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3277):**
 
   ```lm2
   io\input\sdl\GetJoystickProductVersion(input_joystick)
@@ -3027,13 +3027,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91de7357981f4899).
 
-- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L543)
+- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L783)
 
   Получите версию джойстика, если она доступна.
 
   **Результат:** версию продукта выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L543):**
+  **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L783):**
 
   ```lm2
   io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
@@ -3045,13 +3045,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2876610c4ca4894e).
 
-- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L2736)
+- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3252)
 
   Получите свойства, связанные с джойстиком.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L2736):**
+  **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3252):**
 
   ```lm2
   io\input\sdl\GetJoystickProperties(input_joystick)
@@ -3063,13 +3063,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5dc73301a26505d).
 
-- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L2814)
+- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3311)
 
   Получите серийный номер открытого джойстика, если таковой имеется.
 
   **Результат:** серийный номер выбранного джойстика или NULL, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L2814):**
+  **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3311):**
 
   ```lm2
   io\input\sdl\GetJoystickSerial(input_joystick)
@@ -3081,13 +3081,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03a0efe22766d595).
 
-- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L2725)
+- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3241)
 
   Получить type открытого джойстика.
 
   **Результат:** SDL_JoystickType выбранного джойстика.
 
-  **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L2725):**
+  **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3241):**
 
   ```lm2
   io\input\sdl\GetJoystickType(input_joystick)
@@ -3099,13 +3099,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fecb2efbedfa4200).
 
-- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L502)
+- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L742)
 
   Получите type джойстика, если он доступен.
 
   **Результат:** SDL_JoystickType выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает `SDL_JOYSTICK_TYPE_UNKNOWN`.
 
-  **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L502):**
+  **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L742):**
 
   ```lm2
   io\input\sdl\GetJoystickTypeForID(input_instance_id)
@@ -3117,13 +3117,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4220d07413e7df9).
 
-- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2768)
+- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3284)
 
   Получите у поставщика USB ID открытого джойстика, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного джойстика или 0, если он недоступен.
 
-  **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L2768):**
+  **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3284):**
 
   ```lm2
   io\input\sdl\GetJoystickVendor(input_joystick)
@@ -3135,13 +3135,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a852fb263630303b).
 
-- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L551)
+- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L791)
 
   Приобретите джойстик USB у поставщика ID, если таковой имеется.
 
   **Результат:** поставщик USB ID выбранного джойстика. При вызове с недопустимым instance_id эта function возвращает 0.
 
-  **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L551):**
+  **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L791):**
 
   ```lm2
   io\input\sdl\GetJoystickVendorForID(input_instance_id)
@@ -3153,13 +3153,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b761b66e8ffee13).
 
-- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2833)
+- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3330)
 
   Получите количество элементов управления общей осью на джойстике.
 
   **Результат:** количество элементов управления осями/количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L2833):**
+  **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3330):**
 
   ```lm2
   io\input\sdl\GetNumJoystickAxes(input_joystick)
@@ -3171,13 +3171,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5938cd522dc608fe).
 
-- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2391)
+- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2907)
 
   Получите type открытого геймпада, игнорируя любые переопределения сопоставления.
 
   **Результат:** type геймпада или SDL_GAMEPAD_TYPE_UNKNOWN, если он недоступен.
 
-  **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2391):**
+  **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2907):**
 
   ```lm2
   io\input\sdl\GetRealGamepadType(input_gamepad)
@@ -3189,13 +3189,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0edb0043a8111fc).
 
-- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L490)
+- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L730)
 
   Получите type геймпада, игнорируя любые переопределения сопоставления.
 
   **Результат:** type геймпада.
 
-  **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L490):**
+  **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L730):**
 
   ```lm2
   io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
@@ -3207,13 +3207,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94ed8509d0675649).
 
-- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1548)
+- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1996)
 
   Установите index игрока открытого геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1548):**
+  **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1996):**
 
   ```lm2
   io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
@@ -3225,13 +3225,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3780d3a1e7ef9100).
 
-- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1910)
+- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2358)
 
   Установите index игрока открытого джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1910):**
+  **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2358):**
 
   ```lm2
   io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
@@ -3254,13 +3254,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `data`, `size` | Send*Effect читает описание эффекта из входного буфера на size байтов; формат зависит от устройства. |
 | `red`, `green`, `blue` | Входные компоненты LED от 0 до 255. |
 
-- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2779)
+- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3362)
 
   Запросите, есть ли у джойстика тактильные функции.
 
   **Результат:** true, если джойстик тактильный, или false, если нет.
 
-  **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L2779):**
+  **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3362):**
 
   ```lm2
   io\input\sdl\IsJoystickHaptic(input_joystick)
@@ -3272,13 +3272,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38c0711c98c8cdf9).
 
-- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2866)
+- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3382)
 
   Откройте тактильное устройство для использования с джойстика.
 
   **Результат:** действительный идентификатор тактильного устройства в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L2866):**
+  **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3382):**
 
   ```lm2
   io\input\sdl\OpenHapticFromJoystick(input_joystick)
@@ -3290,13 +3290,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bb58242c8fe1733).
 
-- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1499)
+- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1947)
 
   Запустите эффект грохота на геймпаде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1499):**
+  **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1947):**
 
   ```lm2
   io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -3308,13 +3308,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_133c339339da6643).
 
-- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1482)
+- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1930)
 
   Запустите эффект грохота в триггерах геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1482):**
+  **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1930):**
 
   ```lm2
   io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
@@ -3326,13 +3326,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff5f82670245eaa3).
 
-- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1821)
+- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2269)
 
   Запустите эффект грохота.
 
   **Результат:** true или false, если этот джойстик не поддерживает функцию Rumble.
 
-  **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L1821):**
+  **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2269):**
 
   ```lm2
   io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
@@ -3344,13 +3344,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a0975cf82240c5c7).
 
-- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1804)
+- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2252)
 
   Запустите эффект грохота в триггерах джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L1804):**
+  **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2252):**
 
   ```lm2
   io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
@@ -3362,13 +3362,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13974f2aa8917344).
 
-- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1533)
+- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1981)
 
   Отправьте packet эффектов, специфичный для геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1533):**
+  **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1981):**
 
   ```lm2
   io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
@@ -3380,13 +3380,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f422bde2c52a61ce).
 
-- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1855)
+- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2303)
 
   Отправьте packet эффектов, специфичный для джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L1855):**
+  **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2303):**
 
   ```lm2
   io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
@@ -3398,13 +3398,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c220499288a176).
 
-- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1517)
+- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1965)
 
   Обновите цвет LED геймпада.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1517):**
+  **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1965):**
 
   ```lm2
   io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
@@ -3416,13 +3416,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bc03635a40680af).
 
-- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1839)
+- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2287)
 
   Обновите цвет LED джойстика.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L1839):**
+  **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2287):**
 
   ```lm2
   io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
@@ -3440,13 +3440,13 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 Instance_id — SDL_JoystickID устройства; Open возвращает открытый gamepad или joystick для следующих операций.
 
-- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L650)
+- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L890)
 
   Откройте геймпад для использования.
 
   **Результат:** идентификатор геймпада или NULL, если произошла ошибка; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L650):**
+  **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L890):**
 
   ```lm2
   io\input\sdl\OpenGamepad(input_instance_id)
@@ -3458,13 +3458,13 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af464113b3c0a0a6).
 
-- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L669)
+- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L909)
 
   Откройте джойстик для использования.
 
   **Результат:** идентификатор джойстика или NULL в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L669):**
+  **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L909):**
 
   ```lm2
   io\input\sdl\OpenJoystick(input_instance_id)
@@ -3482,11 +3482,11 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
 Enabled включает или выключает события gamepad либо joystick.
 
-- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L861)
+- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2653)
 
   Установите состояние обработки событий геймпада.
 
-  **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L861):**
+  **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2653):**
 
   ```lm2
   io\input\sdl\SetGamepadEventsEnabled(input_enabled)
@@ -3498,11 +3498,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c671e049c82e9ff).
 
-- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L867)
+- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2659)
 
   Установите состояние обработки событий джойстика.
 
-  **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L867):**
+  **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2659):**
 
   ```lm2
   io\input\sdl\SetJoystickEventsEnabled(input_enabled)
@@ -3525,13 +3525,13 @@ Enabled включает или выключает события gamepad либ
 | `touchID` | Сенсорное устройство для запроса имени, типа или текущих контактов. |
 | `count` | Выходное число устройств или пальцев в возвращённом массиве. |
 
-- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L740)
+- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1070)
 
   Получите type устройства данного пера.
 
   **Результат:** type устройства данного пера или SDL_PEN_DEVICE_TYPE_INVALID в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L740):**
+  **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1070):**
 
   ```lm2
   io\input\sdl\GetPenDeviceType(input_instance_id)
@@ -3543,13 +3543,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f884441ba237fe30).
 
-- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L788)
+- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1208)
 
   Получите имя сенсорного устройства, сообщенное драйвером.
 
   **Результат:** коснитесь имени устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L788):**
+  **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1208):**
 
   ```lm2
   io\input\sdl\GetTouchDeviceName(input_touchID)
@@ -3561,13 +3561,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1a71271f71b8bf9).
 
-- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L777)
+- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1197)
 
   Получить type данного сенсорного устройства.
 
   **Результат:** type сенсорного устройства.
 
-  **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L777):**
+  **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1197):**
 
   ```lm2
   io\input\sdl\GetTouchDeviceType(input_touchID)
@@ -3579,13 +3579,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78c6b92fdee32699).
 
-- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3025)
+- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3565)
 
   Получите список зарегистрированных сенсорных устройств.
 
   **Результат:** Array ID touch device, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3025):**
+  **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3565):**
 
   ```lm2
   io\input\sdl\GetTouchDevices(input_count)
@@ -3597,13 +3597,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_511c2baf8f868b93).
 
-- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1186)
+- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1675)
 
   Получите список активных пальцев для данного сенсорного устройства.
 
   **Результат:** завершенный array pointer NULL SDL_Finger или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1186):**
+  **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1675):**
 
   ```lm2
   io\input\sdl\GetTouchFingers(input_touchID input_count)
@@ -3615,13 +3615,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dea12a31209940d8).
 
-- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L452)
+- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L652)
 
   Откройте тактильное устройство для использования.
 
   **Результат:** идентификатор устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L452):**
+  **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L652):**
 
   ```lm2
   io\input\sdl\OpenHaptic(input_instance_id)
@@ -3648,11 +3648,11 @@ Enabled включает или выключает события gamepad либ
 | `autocenter`, `gain` | Уровень автоматического центрирования и общий коэффициент усиления в процентах, от 0 до 100. |
 | `count` | Выходная длина списка ID, возвращённого GetHaptics. |
 
-- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2677)
+- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3193)
 
   Закройте тактильное устройство, ранее открытое с помощью SDL_OpenHaptic().
 
-  **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2677):**
+  **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3193):**
 
   ```lm2
   io\input\sdl\CloseHaptic(input_haptic)
@@ -3664,13 +3664,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_285392b2b96301fc).
 
-- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1696)
+- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2187)
 
   Создайте новый тактильный эффект на указанном устройстве.
 
   **Результат:** ID — эффект в случае успеха или -1 — в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1696):**
+  **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2187):**
 
   ```lm2
   io\input\sdl\CreateHapticEffect(input_haptic input_effect)
@@ -3682,11 +3682,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a75d9d2771bfaf47).
 
-- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1649)
+- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2097)
 
   Уничтожьте тактильный эффект на устройстве.
 
-  **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1649):**
+  **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2097):**
 
   ```lm2
   io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
@@ -3698,13 +3698,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67711fe8d7e2826f).
 
-- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L1630)
+- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2078)
 
   Получите статус текущего эффекта на указанном тактильном устройстве.
 
   **Результат:** true, если он играет, false, если он не воспроизводится или тактильный статус не поддерживается.
 
-  **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L1630):**
+  **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2078):**
 
   ```lm2
   io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
@@ -3716,13 +3716,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7d2ea2a93ab7a06).
 
-- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L2583)
+- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3099)
 
   Получите побитовую информацию о поддерживаемых функциях тактильного устройства.
 
   **Результат:** список поддерживаемых тактильных функций в поразрядном виде (OR) или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L2583):**
+  **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3099):**
 
   ```lm2
   io\input\sdl\GetHapticFeatures(input_haptic)
@@ -3734,13 +3734,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ab5db84d8b5c7da).
 
-- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L445)
+- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L645)
 
   Получите SDL_Haptic, связанный с instance ID, если он был открыт.
 
   **Результат:** SDL_Haptic в случае успеха или NULL в случае неудачи или если он еще не был открыт; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L445):**
+  **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L645):**
 
   ```lm2
   io\input\sdl\GetHapticFromID(input_instance_id)
@@ -3752,13 +3752,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48c2248d54691fbb).
 
-- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L2571)
+- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3087)
 
   Получите instance ID открытого тактильного устройства.
 
   **Результат:** instance ID указанного тактильного устройства в случае успеха или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L2571):**
+  **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3087):**
 
   ```lm2
   io\input\sdl\GetHapticID(input_haptic)
@@ -3770,13 +3770,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64c10fdf0df8a7d1).
 
-- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L2641)
+- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3111)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L2641):**
+  **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3111):**
 
   ```lm2
   io\input\sdl\GetHapticName(input_haptic)
@@ -3788,13 +3788,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65b5745b1b38b5cb).
 
-- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L433)
+- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L633)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
   **Результат:** имя выбранного тактильного устройства. Если имя не найдено, эта function возвращает NULL; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L433):**
+  **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L633):**
 
   ```lm2
   io\input\sdl\GetHapticNameForID(input_instance_id)
@@ -3806,13 +3806,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_694784dcc4a04800).
 
-- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L2969)
+- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3509)
 
   Получите список подключенных в данный момент тактильных устройств.
 
   **Результат:** array ID instance haptic devices, завершающийся 0, либо NULL при ошибке; дополнительные сведения можно получить вызовом SDL_GetError(). Когда array больше не нужен, его следует освободить через SDL_free().
 
-  **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L2969):**
+  **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3509):**
 
   ```lm2
   io\input\sdl\GetHaptics(input_count)
@@ -3824,13 +3824,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9931ee5c750dd881).
 
-- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2653)
+- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3123)
 
   Получите количество эффектов, которые может сохранить тактильное устройство.
 
   **Результат:** количество эффектов, которые тактильное устройство может сохранить, или отрицательный error code в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2653):**
+  **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3123):**
 
   ```lm2
   io\input\sdl\GetMaxHapticEffects(input_haptic)
@@ -3842,13 +3842,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0555cbb375441985).
 
-- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L2661)
+- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3131)
 
   Получите количество эффектов, которые тактильное устройство может воспроизводить одновременно.
 
   **Результат:** количество эффектов, которые тактильное устройство может воспроизводить одновременно, или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L2661):**
+  **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3131):**
 
   ```lm2
   io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
@@ -3860,13 +3860,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cb1713200dacae8).
 
-- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L2668)
+- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3138)
 
   Получите количество тактильных осей, которые имеет устройство.
 
   **Результат:** количество осей в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L2668):**
+  **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3138):**
 
   ```lm2
   io\input\sdl\GetNumHapticAxes(input_haptic)
@@ -3878,13 +3878,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_593e02531011d9ea).
 
-- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1709)
+- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2200)
 
   Проверьте, поддерживается ли эффект тактильным устройством.
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L1709):**
+  **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2200):**
 
   ```lm2
   io\input\sdl\HapticEffectSupported(input_haptic input_effect)
@@ -3896,13 +3896,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f23f865b408f231).
 
-- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L2594)
+- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3149)
 
   Проверьте, поддерживается ли вибрация на тактильном устройстве.
 
   **Результат:** true, если эффект поддерживается, или false, если нет.
 
-  **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L2594):**
+  **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3149):**
 
   ```lm2
   io\input\sdl\HapticRumbleSupported(input_haptic)
@@ -3914,13 +3914,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_137e73cd06c206eb).
 
-- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2601)
+- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3156)
 
   Инициализируйте тактильное устройство для простого воспроизведения грохота.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2601):**
+  **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3156):**
 
   ```lm2
   io\input\sdl\InitHapticRumble(input_haptic)
@@ -3932,13 +3932,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_580111508b3dddfb).
 
-- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2608)
+- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163)
 
   Приостановите тактильное устройство.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2608):**
+  **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3163):**
 
   ```lm2
   io\input\sdl\PauseHaptic(input_haptic)
@@ -3950,13 +3950,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea5d0c1d0d6e730).
 
-- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1725)
+- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2145)
 
   Запустите простой эффект грохота на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L1725):**
+  **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2145):**
 
   ```lm2
   io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
@@ -3968,13 +3968,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10761a15d4011f6a).
 
-- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L2615)
+- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3170)
 
   Возобновите работу тактильного устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L2615):**
+  **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3170):**
 
   ```lm2
   io\input\sdl\ResumeHaptic(input_haptic)
@@ -3986,13 +3986,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a751681b640e5578).
 
-- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1665)
+- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2113)
 
   Запустите тактильный эффект на связанном с ним тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1665):**
+  **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2113):**
 
   ```lm2
   io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
@@ -4004,13 +4004,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8da82d7fdebffd84).
 
-- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L1739)
+- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2159)
 
   Установите глобальный автоцентр устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L1739):**
+  **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2159):**
 
   ```lm2
   io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
@@ -4022,13 +4022,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b7bf5611f1e56ab).
 
-- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L1752)
+- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2172)
 
   Установите глобальное усиление указанного тактильного устройства.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L1752):**
+  **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2172):**
 
   ```lm2
   io\input\sdl\SetHapticGain(input_haptic input_gain)
@@ -4040,13 +4040,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68448b042a02dca).
 
-- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1638)
+- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2086)
 
   Остановите тактильный эффект на связанном с ним тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1638):**
+  **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2086):**
 
   ```lm2
   io\input\sdl\StopHapticEffect(input_haptic input_effect)
@@ -4058,13 +4058,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea0dbd71c3b9a824).
 
-- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2622)
+- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3177)
 
   Остановите все воспроизводимые в данный момент эффекты на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L2622):**
+  **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3177):**
 
   ```lm2
   io\input\sdl\StopHapticEffects(input_haptic)
@@ -4076,13 +4076,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2897dcbc1a784f1).
 
-- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2629)
+- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3184)
 
   Остановите простой грохот на тактильном устройстве.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2629):**
+  **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3184):**
 
   ```lm2
   io\input\sdl\StopHapticRumble(input_haptic)
@@ -4094,13 +4094,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca6b3636c66a6d00).
 
-- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1681)
+- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2129)
 
   Обновите свойства эффекта.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L1681):**
+  **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2129):**
 
   ```lm2
   io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
@@ -4129,13 +4129,13 @@ Enabled включает или выключает события gamepad либ
 | `events`, `numevents`, `action` | PeepEvents получает массив и число его элементов; ADD читает events, PEEK/GET заполняет его. RegisterEvents использует numevents как число новых типов для резервирования. |
 | `timeoutMS` | Максимальное время ожидания события в миллисекундах. |
 
-- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1037)
+- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1526)
 
   Добавьте callback, который будет запускаться при добавлении события в queue событий.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1037):**
+  **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1526):**
 
   ```lm2
   io\input\sdl\AddEventWatch(input_filter input_userdata)
@@ -4147,13 +4147,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ae8a6736044ea35).
 
-- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L824)
+- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1294)
 
   Запросить состояние обработки событий по type.
 
   **Результат:** true, если событие обрабатывается, в противном случае — false.
 
-  **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L824):**
+  **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1294):**
 
   ```lm2
   io\input\sdl\EventEnabled(input_type)
@@ -4165,11 +4165,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babbe865a77727f4).
 
-- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1049)
+- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1538)
 
   Запустите определенную function фильтра в текущей queue событий, удалив все события, для которых фильтр возвращает false.
 
-  **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1049):**
+  **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1538):**
 
   ```lm2
   io\input\sdl\FilterEvents(input_filter input_userdata)
@@ -4181,11 +4181,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54c37e9e35951ec0).
 
-- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L840)
+- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1310)
 
   Удалить события определенного type из queue событий.
 
-  **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L840):**
+  **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1310):**
 
   ```lm2
   io\input\sdl\FlushEvent(input_type)
@@ -4197,11 +4197,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ea0394de74c562e).
 
-- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L813)
+- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1283)
 
   Удаление событий различных type из queue событий.
 
-  **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L813):**
+  **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1283):**
 
   ```lm2
   io\input\sdl\FlushEvents(input_minType input_maxType)
@@ -4213,13 +4213,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf51a0522001531f).
 
-- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L831)
+- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1301)
 
   Проверьте наличие определенного type событий в queue событий.
 
   **Результат:** true, если события, соответствующие `type`, присутствуют, или false, если события, соответствующие `type`, отсутствуют.
 
-  **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L831):**
+  **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1301):**
 
   ```lm2
   io\input\sdl\HasEvent(input_type)
@@ -4231,13 +4231,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_065ff86cf84b71c3).
 
-- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L802)
+- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1272)
 
   Проверьте наличие определенных type событий в queue событий.
 
   **Результат:** true, если присутствуют события type >= `minType` и <= `maxType`, или false, если нет.
 
-  **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L802):**
+  **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1272):**
 
   ```lm2
   io\input\sdl\HasEvents(input_minType input_maxType)
@@ -4249,13 +4249,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d1fe25aee6f86df).
 
-- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1307)
+- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1755)
 
   Проверьте queue событий на наличие сообщений и при необходимости верните их.
 
   **Результат:** количество фактически сохраненных событий или -1 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1307):**
+  **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1755):**
 
   ```lm2
   io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
@@ -4267,13 +4267,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e16c1015b65b7daa).
 
-- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2356)
+- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2872)
 
   Опрос на предстоящие события.
 
   **Результат:** true, если произошло событие, или false, если таковых нет.
 
-  **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2356):**
+  **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2872):**
 
   ```lm2
   io\input\sdl\PollEvent(input_event)
@@ -4285,11 +4285,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5292c08aae2ce79).
 
-- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2299)
+- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2815)
 
   Прокачивайте event loop, собирая события с устройств ввода.
 
-  **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2299):**
+  **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2815):**
 
   ```lm2
   io\input\sdl\PumpEvents()
@@ -4301,13 +4301,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_736c81f87746ff71).
 
-- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2364)
+- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2880)
 
   Добавьте событие в queue событий.
 
   **Результат:** true в случае успеха, false, если событие было отфильтровано или в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Распространенной причиной ошибки является переполнение queue событий.
 
-  **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2364):**
+  **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2880):**
 
   ```lm2
   io\input\sdl\PushEvent(input_event)
@@ -4319,13 +4319,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea876a78131ed96).
 
-- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1001)
+- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1490)
 
   Выделите набор пользовательских событий и верните начальный номер события для этого набора событий.
 
   **Результат:** номер начального события или 0, если число событий недопустимо или если осталось недостаточно пользовательских событий.
 
-  **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1001):**
+  **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1490):**
 
   ```lm2
   io\input\sdl\RegisterEvents(input_numevents)
@@ -4337,11 +4337,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dab8dfc6cadd020).
 
-- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1056)
+- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1545)
 
   Удалите callback наблюдения за событиями, добавленный с помощью SDL_AddEventWatch().
 
-  **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1056):**
+  **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1545):**
 
   ```lm2
   io\input\sdl\RemoveEventWatch(input_filter input_userdata)
@@ -4353,13 +4353,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ea16714a2a148ef).
 
-- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2372)
+- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2888)
 
   Подождите бесконечно до следующего доступного события.
 
   **Результат:** true в случае успеха или false, если во время ожидания событий произошла ошибка; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2372):**
+  **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2888):**
 
   ```lm2
   io\input\sdl\WaitEvent(input_event)
@@ -4371,13 +4371,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b53ce09f63b4cb45).
 
-- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1285)
+- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1733)
 
   Дождитесь указанного timeout (в миллисекундах) для следующего доступного события.
 
   **Результат:** true, если произошло событие, или false, если timeout истек, а событий нет.
 
-  **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1285):**
+  **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1733):**
 
   ```lm2
   io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
@@ -4398,13 +4398,13 @@ Enabled включает или выключает события gamepad либ
 | `event`, `buf`, `buflen` | Event — входное событие. GetEventDescription записывает его описание в buf ёмкостью buflen байтов; GetWindowFromEvent возвращает связанное окно. |
 | `filter`, `userdata` | Выходные указатели для установленного фильтра событий и данных, передаваемых ему. |
 
-- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1214)
+- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2607)
 
   Создайте описание события на английском языке.
 
   **Результат:** количество byte, необходимых для полной string, не считая byte нулевого терминатора.
 
-  **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L1214):**
+  **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2607):**
 
   ```lm2
   io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
@@ -4416,13 +4416,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81d73f4e47f0f154).
 
-- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1271)
+- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1719)
 
   Запросить текущий фильтр событий.
 
   **Результат:** true в случае успеха или false, если фильтр событий не установлен.
 
-  **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1271):**
+  **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1719):**
 
   ```lm2
   io\input\sdl\GetEventFilter(input_filter input_userdata)
@@ -4434,13 +4434,13 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c9c003237eaa239).
 
-- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L879)
+- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3450)
 
   Получить окно, связанное с событием.
 
   **Результат:** соответствующее окно об успехе или NULL, если его нет.
 
-  **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L879):**
+  **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3450):**
 
   ```lm2
   io\input\sdl\GetWindowFromEvent(input_event)
@@ -4461,11 +4461,11 @@ Enabled включает или выключает события gamepad либ
 | `type`, `enabled` | Type выбирает тип события SDL; enabled включает или выключает его поступление. |
 | `filter`, `userdata` | Новый фильтр событий и данные для его вызовов; фильтр решает, пропускать ли событие в очередь. |
 
-- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1198)
+- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1687)
 
   Установите состояние обработки событий по type.
 
-  **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1198):**
+  **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1687):**
 
   ```lm2
   io\input\sdl\SetEventEnabled(input_type input_enabled)
@@ -4477,11 +4477,11 @@ Enabled включает или выключает события gamepad либ
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7996478c1d2a781).
 
-- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1063)
+- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1552)
 
   Настройте фильтр для обработки всех событий перед их добавлением во внутреннюю queue событий.
 
-  **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1063):**
+  **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1552):**
 
   ```lm2
   io\input\sdl\SetEventFilter(input_filter input_userdata)

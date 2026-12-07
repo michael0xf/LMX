@@ -4,6 +4,7 @@ C99Help_scientific_formats_libxml2:
     []char: component "scientific_formats:libxml2"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/scientific_formats_libxml2.lmx"
     []char: methodGuide "help/scientific_formats_libxml2.md#method-capi_de52a96810e94fae"
     Brief:
@@ -41,7 +42,7 @@ C99Help_scientific_formats_libxml2:
     ---
     Examples:
         usage:
-            c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
+            @document\xml\libxml2\const_xmlChar: str
             return: int
             run:
                 return: document\xml\xmlStrlen(str)
@@ -54,10 +55,10 @@ C99Help_scientific_formats_libxml2:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count bytes in the NUL-terminated UTF-8 string cafe with e-acute: 63 61 66 C3 A9."
         behavior:
-            c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: str
+            @document\xml\libxml2\const_xmlChar: str
             return: int
             check:
-                c.lmx_scientific_formats_libxml2_readonly_xmlChar_18ee657dac: input00_00 str
+                @document\xml\libxml2\const_xmlChar: input00_00 str
                 int: actual00 C99Help_scientific_formats_libxml2\Examples\usage\run(input00_00)
                 if: actual00 != (5)
                     return: 0

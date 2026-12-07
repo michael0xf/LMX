@@ -4,6 +4,7 @@ C99Help_tensors_mint:
     []char: component "tensors:mint"
     []char: revision "2026-12-06"
     []char: adapterFile "tensor.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/tensors_mint.lmx"
     []char: methodGuide "help/tensors_mint.md#method-capi_8ec8ab463f0558b0"
     Brief:
@@ -45,7 +46,7 @@ C99Help_tensors_mint:
     ---
     Examples:
         usage:
-            @c.mt_tensor: t
+            @tensor\mint\mt_tensor: t
             return: int
             run:
                 return: tensor\mt_tensor_count_element(t)
@@ -58,10 +59,10 @@ C99Help_tensors_mint:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count the elements of a CPU tensor with shape [2,3,4]."
         behavior:
-            @c.mt_tensor: t
+            @tensor\mint\mt_tensor: t
             return: int
             check:
-                @c.mt_tensor: input00_00 t
+                @tensor\mint\mt_tensor: input00_00 t
                 int: actual00 C99Help_tensors_mint\Examples\usage\run(input00_00)
                 if: actual00 != (24)
                     return: 0

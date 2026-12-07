@@ -16,13 +16,15 @@
 | `N` | `int` | — |
 | `L` | `int` | — |
 
+**Тип результата LMX:** `conv_object`.
+
 ```c
 conv_object conv_init ( int N , int L )
 ```
 
-**Native result:** `conv_object`.
+**Нативный результат:** `conv_object`.
 
-**Форма вызова [`conv_init`](../math.lm2#L38417):**
+**Форма вызова [`conv_init`](../math.lm2#L41391):**
 
 ```lm2
 math\transform\wavelib\conv_init(input_N input_L)
@@ -42,16 +44,16 @@ math\transform\wavelib\conv_init(input_N input_L)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `cwt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void cwt ( cwt_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwt`](../math.lm2#L38452):**
+**Форма вызова [`cwt`](../math.lm2#L41444):**
 
 ```lm2
 math\transform\wavelib\cwt(input_wt input_inp)
@@ -71,15 +73,15 @@ math\transform\wavelib\cwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.cwt_object` | — |
+| `object` | `cwt_object` | — |
 
 ```c
 void cwt_free ( cwt_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwt_free`](../math.lm2#L38296):**
+**Форма вызова [`cwt_free`](../math.lm2#L41332):**
 
 ```lm2
 math\transform\wavelib\cwt_free(input_object)
@@ -99,19 +101,21 @@ math\transform\wavelib\cwt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `const_char_ptr` | — |
 | `param` | `double` | — |
 | `siglength` | `int` | — |
 | `dt` | `double` | — |
 | `J` | `int` | — |
 
+**Тип результата LMX:** `cwt_object`.
+
 ```c
 cwt_object cwt_init ( const char * wave , double param , int siglength , double dt , int J )
 ```
 
-**Native result:** `cwt_object`.
+**Нативный результат:** `cwt_object`.
 
-**Форма вызова [`cwt_init`](../math.lm2#L38526):**
+**Форма вызова [`cwt_init`](../math.lm2#L41433):**
 
 ```lm2
 math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -131,15 +135,15 @@ math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 
 ```c
 void cwt_summary ( cwt_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwt_summary`](../math.lm2#L38304):**
+**Форма вызова [`cwt_summary`](../math.lm2#L41340):**
 
 ```lm2
 math\transform\wavelib\cwt_summary(input_wt)
@@ -159,7 +163,7 @@ math\transform\wavelib\cwt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
+| `obj` | `denoise_object` | — |
 | `signal` | `@double` | — |
 | `denoised` | `@double` | — |
 
@@ -167,7 +171,7 @@ math\transform\wavelib\cwt_summary(input_wt)
 void denoise ( denoise_object obj , double * signal , double * denoised )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `denoise`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -183,13 +187,13 @@ void denoise ( denoise_object obj , double * signal , double * denoised )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.denoise_object` | — |
+| `object` | `denoise_object` | — |
 
 ```c
 void denoise_free ( denoise_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `denoise_free`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -207,13 +211,15 @@ void denoise_free ( denoise_object object )
 |---|---|---|
 | `length` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `denoise_object`.
 
 ```c
 denoise_object denoise_init ( int length , int J , const char * wname )
 ```
 
-**Native result:** `denoise_object`.
+**Нативный результат:** `denoise_object`.
 
 **Форма вызова `denoise_init`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -237,9 +243,9 @@ denoise_object denoise_init ( int length , int J , const char * wname )
 void dispWT2Coeffs ( double * A , int row , int col )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dispWT2Coeffs`](../math.lm2#L38907):**
+**Форма вызова [`dispWT2Coeffs`](../math.lm2#L41513):**
 
 ```lm2
 math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -259,16 +265,16 @@ math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wpt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void dwpt ( wpt_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dwpt`](../math.lm2#L38622):**
+**Форма вызова [`dwpt`](../math.lm2#L41609):**
 
 ```lm2
 math\transform\wavelib\dwpt(input_wt input_inp)
@@ -288,16 +294,16 @@ math\transform\wavelib\dwpt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void dwt ( wt_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dwt`](../math.lm2#L38781):**
+**Форма вызова [`dwt`](../math.lm2#L41768):**
 
 ```lm2
 math\transform\wavelib\dwt(input_wt input_inp)
@@ -317,16 +323,18 @@ math\transform\wavelib\dwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * dwt2 ( wt2_object wt , double * inp )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`dwt2`](../math.lm2#L38685):**
+**Форма вызова [`dwt2`](../math.lm2#L41672):**
 
 ```lm2
 math\transform\wavelib\dwt2(input_wt input_inp)
@@ -349,6 +357,8 @@ math\transform\wavelib\dwt2(input_wt input_inp)
 | `N` | `int` | — |
 | `sgn` | `int` | — |
 
+**Тип результата LMX:** `fft_object`.
+
 ```c
 fft_object fft_init ( int N , int sgn )
 ```
@@ -358,9 +368,9 @@ hsfft.c
 Создано: апрель 14, 2013
 Автор: Рафат Хусейн
 
-**Native result:** `fft_object`.
+**Нативный результат:** `fft_object`.
 
-**Форма вызова [`fft_init`](../math.lm2#L38429):**
+**Форма вызова [`fft_init`](../math.lm2#L41403):**
 
 ```lm2
 math\transform\wavelib\fft_init(input_N input_sgn)
@@ -381,6 +391,8 @@ math\transform\wavelib\fft_init(input_N input_sgn)
 | `N` | `int` | — |
 | `sgn` | `int` | — |
 
+**Тип результата LMX:** `fft_real_object`.
+
 ```c
 fft_real_object fft_real_init ( int N , int sgn )
 ```
@@ -390,9 +402,9 @@ fft_real_object fft_real_init ( int N , int sgn )
 Создано: апрель 20, 2013
 Автор: Рафат Хусейн
 
-**Native result:** `fft_real_object`.
+**Нативный результат:** `fft_real_object`.
 
-**Форма вызова [`fft_real_init`](../math.lm2#L38441):**
+**Форма вызова [`fft_real_init`](../math.lm2#L41415):**
 
 ```lm2
 math\transform\wavelib\fft_real_init(input_N input_sgn)
@@ -412,11 +424,13 @@ math\transform\wavelib\fft_real_init(input_N input_sgn)
 |---|---|---|
 | `N` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int getCWTScaleLength ( int N )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -426,7 +440,7 @@ math\transform\wavelib\getCWTScaleLength(8)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 4. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`getCWTScaleLength`](../math.lm2#L38406):**
+**Форма вызова [`getCWTScaleLength`](../math.lm2#L41380):**
 
 ```lm2
 math\transform\wavelib\getCWTScaleLength(input_N)
@@ -446,7 +460,7 @@ math\transform\wavelib\getCWTScaleLength(input_N)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `X` | `int` | — |
 | `Y` | `int` | — |
 | `coeffs` | `@double` | — |
@@ -456,9 +470,9 @@ math\transform\wavelib\getCWTScaleLength(input_N)
 void getDWPTCoeffs ( wpt_object wt , int X , int Y , double * coeffs , int N )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`getDWPTCoeffs`](../math.lm2#L38651):**
+**Форма вызова [`getDWPTCoeffs`](../math.lm2#L41638):**
 
 ```lm2
 math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -478,16 +492,18 @@ math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `X` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int getDWPTNodelength ( wpt_object wt , int X )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`getDWPTNodelength`](../math.lm2#L38634):**
+**Форма вызова [`getDWPTNodelength`](../math.lm2#L41621):**
 
 ```lm2
 math\transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -509,8 +525,8 @@ math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 |---|---|---|
 | `coeff` | `@double` | — |
 | `length` | `@int` | — |
-| `ctype` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `ctype` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
 | `level` | `int` | — |
 | `J` | `int` | — |
 | `lpr` | `@double` | — |
@@ -523,7 +539,7 @@ math\transform\wavelib\getDWPTNodelength(input_wt input_X)
 void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const char * ext , int level , int J , double * lpr , double * hpr , int lf , int siglength , double * reccoeff )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `getDWTRecCoeff`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -539,16 +555,18 @@ void getDWTRecCoeff ( double * coeff , int * length , const char * ctype , const
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * getDWTmra ( wt_object wt , double * wavecoeffs )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`getDWTmra`](../math.lm2#L38831):**
+**Форма вызова [`getDWTmra`](../math.lm2#L41818):**
 
 ```lm2
 math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -568,16 +586,18 @@ math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * getMODWTmra ( wt_object wt , double * wavecoeffs )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`getMODWTmra`](../math.lm2#L38837):**
+**Форма вызова [`getMODWTmra`](../math.lm2#L41824):**
 
 ```lm2
 math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -597,16 +617,18 @@ math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `wavecoeffs` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * getSWTmra ( wt_object wt , double * wavecoeffs )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`getSWTmra`](../math.lm2#L38843):**
+**Форма вызова [`getSWTmra`](../math.lm2#L41830):**
 
 ```lm2
 math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -626,20 +648,22 @@ math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wcoeffs` | `@double` | — |
 | `level` | `int` | — |
 | `type` | `@char` | — |
 | `rows` | `@int` | — |
 | `cols` | `@int` | — |
 
+**Тип результата LMX:** `@double`.
+
 ```c
 double * getWT2Coeffs ( wt2_object wt , double * wcoeffs , int level , char * type , int * rows , int * cols )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`getWT2Coeffs`](../math.lm2#L38717):**
+**Форма вызова [`getWT2Coeffs`](../math.lm2#L41704):**
 
 ```lm2
 math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -659,7 +683,7 @@ math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_typ
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 | `X` | `int` | — |
 | `Y` | `int` | — |
 | `coeffs` | `@double` | — |
@@ -669,9 +693,9 @@ math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_typ
 void getWTREECoeffs ( wtree_object wt , int X , int Y , double * coeffs , int N )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`getWTREECoeffs`](../math.lm2#L38894):**
+**Форма вызова [`getWTREECoeffs`](../math.lm2#L41881):**
 
 ```lm2
 math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -691,16 +715,18 @@ math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 | `X` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int getWTREENodelength ( wtree_object wt , int X )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`getWTREENodelength`](../math.lm2#L38877):**
+**Форма вызова [`getWTREENodelength`](../math.lm2#L41864):**
 
 ```lm2
 math\transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -720,16 +746,16 @@ math\transform\wavelib\getWTREENodelength(input_wt input_X)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `cwtop` | `@double` | — |
 
 ```c
 void icwt ( cwt_object wt , double * cwtop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`icwt`](../math.lm2#L38508):**
+**Форма вызова [`icwt`](../math.lm2#L41500):**
 
 ```lm2
 math\transform\wavelib\icwt(input_wt input_cwtop)
@@ -749,16 +775,16 @@ math\transform\wavelib\icwt(input_wt input_cwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
 void idwpt ( wpt_object wt , double * dwtop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`idwpt`](../math.lm2#L38662):**
+**Форма вызова [`idwpt`](../math.lm2#L41649):**
 
 ```lm2
 math\transform\wavelib\idwpt(input_wt input_dwtop)
@@ -778,16 +804,16 @@ math\transform\wavelib\idwpt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
 void idwt ( wt_object wt , double * dwtop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`idwt`](../math.lm2#L38804):**
+**Форма вызова [`idwt`](../math.lm2#L41791):**
 
 ```lm2
 math\transform\wavelib\idwt(input_wt input_dwtop)
@@ -807,7 +833,7 @@ math\transform\wavelib\idwt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeff` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -815,9 +841,9 @@ math\transform\wavelib\idwt(input_wt input_dwtop)
 void idwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`idwt2`](../math.lm2#L38730):**
+**Форма вызова [`idwt2`](../math.lm2#L41717):**
 
 ```lm2
 math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -837,16 +863,16 @@ math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `dwtop` | `@double` | — |
 
 ```c
 void imodwt ( wt_object wt , double * dwtop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`imodwt`](../math.lm2#L38810):**
+**Форма вызова [`imodwt`](../math.lm2#L41797):**
 
 ```lm2
 math\transform\wavelib\imodwt(input_wt input_dwtop)
@@ -866,7 +892,7 @@ math\transform\wavelib\imodwt(input_wt input_dwtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeff` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -874,9 +900,9 @@ math\transform\wavelib\imodwt(input_wt input_dwtop)
 void imodwt2 ( wt2_object wt , double * wavecoeff , double * oup )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`imodwt2`](../math.lm2#L38737):**
+**Форма вызова [`imodwt2`](../math.lm2#L41724):**
 
 ```lm2
 math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -896,16 +922,16 @@ math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 | `swtop` | `@double` | — |
 
 ```c
 void iswt ( wt_object wt , double * swtop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`iswt`](../math.lm2#L38820):**
+**Форма вызова [`iswt`](../math.lm2#L41807):**
 
 ```lm2
 math\transform\wavelib\iswt(input_wt input_swtop)
@@ -925,7 +951,7 @@ math\transform\wavelib\iswt(input_wt input_swtop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `wavecoeffs` | `@double` | — |
 | `oup` | `@double` | — |
 
@@ -933,9 +959,9 @@ math\transform\wavelib\iswt(input_wt input_swtop)
 void iswt2 ( wt2_object wt , double * wavecoeffs , double * oup )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`iswt2`](../math.lm2#L38749):**
+**Форма вызова [`iswt2`](../math.lm2#L41736):**
 
 ```lm2
 math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -958,11 +984,13 @@ math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
 | `x` | `@double` | — |
 | `N` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double mad ( double * x , int N )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова `mad`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -978,16 +1006,16 @@ double mad ( double * x , int N )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void modwt ( wt_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`modwt`](../math.lm2#L38787):**
+**Форма вызова [`modwt`](../math.lm2#L41774):**
 
 ```lm2
 math\transform\wavelib\modwt(input_wt input_inp)
@@ -1007,16 +1035,18 @@ math\transform\wavelib\modwt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * modwt2 ( wt2_object wt , double * inp )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`modwt2`](../math.lm2#L38691):**
+**Форма вызова [`modwt2`](../math.lm2#L41678):**
 
 ```lm2
 math\transform\wavelib\modwt2(input_wt input_inp)
@@ -1039,17 +1069,17 @@ math\transform\wavelib\modwt2(input_wt input_inp)
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `cmethod` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
 void modwtshrink ( double * signal , int N , int J , const char * wname , const char * cmethod , const char * ext , const char * thresh , double * denoised )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `modwtshrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1065,16 +1095,16 @@ void modwtshrink ( double * signal , int N , int J , const char * wname , const 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `pad` | `int` | — |
 
 ```c
 void setCWTPadding ( cwt_object wt , int pad )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setCWTPadding`](../math.lm2#L38497):**
+**Форма вызова [`setCWTPadding`](../math.lm2#L41489):**
 
 ```lm2
 math\transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -1094,8 +1124,8 @@ math\transform\wavelib\setCWTPadding(input_wt input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
-| `scale` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `cwt_object` | — |
+| `scale` | `const_double_ptr` | — |
 | `J` | `int` | — |
 | `s0` | `double` | — |
 | `dj` | `double` | — |
@@ -1104,9 +1134,9 @@ math\transform\wavelib\setCWTPadding(input_wt input_pad)
 void setCWTScaleVector ( cwt_object wt , const double * scale , int J , double s0 , double dj )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setCWTScaleVector`](../math.lm2#L38469):**
+**Форма вызова [`setCWTScaleVector`](../math.lm2#L41461):**
 
 ```lm2
 math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -1126,19 +1156,19 @@ math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.cwt_object` | — |
+| `wt` | `cwt_object` | — |
 | `s0` | `double` | — |
 | `dj` | `double` | — |
-| `type` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `type` | `const_char_ptr` | — |
 | `power` | `int` | — |
 
 ```c
 void setCWTScales ( cwt_object wt , double s0 , double dj , const char * type , int power )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setCWTScales`](../math.lm2#L38486):**
+**Форма вызова [`setCWTScales`](../math.lm2#L41478):**
 
 ```lm2
 math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -1158,17 +1188,17 @@ math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `entropy` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wpt_object` | — |
+| `entropy` | `const_char_ptr` | — |
 | `eparam` | `double` | — |
 
 ```c
 void setDWPTEntropy ( wpt_object wt , const char * entropy , double eparam )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setDWPTEntropy`](../math.lm2#L38611):**
+**Форма вызова [`setDWPTEntropy`](../math.lm2#L41598):**
 
 ```lm2
 math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -1188,16 +1218,16 @@ math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wpt_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWPTExtension ( wpt_object wt , const char * extension )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setDWPTExtension`](../math.lm2#L38598):**
+**Форма вызова [`setDWPTExtension`](../math.lm2#L41585):**
 
 ```lm2
 math\transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -1217,16 +1247,16 @@ math\transform\wavelib\setDWPTExtension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt2_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWT2Extension ( wt2_object wt , const char * extension )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setDWT2Extension`](../math.lm2#L38673):**
+**Форма вызова [`setDWT2Extension`](../math.lm2#L41660):**
 
 ```lm2
 math\transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -1246,16 +1276,16 @@ math\transform\wavelib\setDWT2Extension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDWTExtension ( wt_object wt , const char * extension )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setDWTExtension`](../math.lm2#L38770):**
+**Форма вызова [`setDWTExtension`](../math.lm2#L41757):**
 
 ```lm2
 math\transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -1275,14 +1305,14 @@ math\transform\wavelib\setDWTExtension(input_wt input_extension)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `dmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `dmethod` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `setDenoiseMethod`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1298,15 +1328,15 @@ void setDenoiseMethod ( denoise_object obj , const char * dmethod )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseParameters ( denoise_object obj , const char * thresh , const char * level )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `setDenoiseParameters`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1322,14 +1352,14 @@ void setDenoiseParameters ( denoise_object obj , const char * thresh , const cha
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `setDenoiseWTExtension`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1345,14 +1375,14 @@ void setDenoiseWTExtension ( denoise_object obj , const char * extension )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.denoise_object` | — |
-| `wmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `obj` | `denoise_object` | — |
+| `wmethod` | `const_char_ptr` | — |
 
 ```c
 void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `setDenoiseWTMethod`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1368,16 +1398,16 @@ void setDenoiseWTMethod ( denoise_object obj , const char * wmethod )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `cmethod` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wt_object` | — |
+| `cmethod` | `const_char_ptr` | — |
 
 ```c
 void setWTConv ( wt_object wt , const char * cmethod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setWTConv`](../math.lm2#L38760):**
+**Форма вызова [`setWTConv`](../math.lm2#L41747):**
 
 ```lm2
 math\transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -1397,16 +1427,16 @@ math\transform\wavelib\setWTConv(input_wt input_cmethod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
-| `extension` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wt` | `wtree_object` | — |
+| `extension` | `const_char_ptr` | — |
 
 ```c
 void setWTREEExtension ( wtree_object wt , const char * extension )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`setWTREEExtension`](../math.lm2#L38854):**
+**Форма вызова [`setWTREEExtension`](../math.lm2#L41841):**
 
 ```lm2
 math\transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -1429,18 +1459,18 @@ math\transform\wavelib\setWTREEExtension(input_wt input_extension)
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `method` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
 void sureshrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `sureshrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1456,16 +1486,16 @@ void sureshrink ( double * signal , int N , int J , const char * wname , const c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wt_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void swt ( wt_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`swt`](../math.lm2#L38793):**
+**Форма вызова [`swt`](../math.lm2#L41780):**
 
 ```lm2
 math\transform\wavelib\swt(input_wt input_inp)
@@ -1485,16 +1515,18 @@ math\transform\wavelib\swt(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 | `inp` | `@double` | — |
+
+**Тип результата LMX:** `@double`.
 
 ```c
 double * swt2 ( wt2_object wt , double * inp )
 ```
 
-**Native result:** `double *`.
+**Нативный результат:** `double *`.
 
-**Форма вызова [`swt2`](../math.lm2#L38697):**
+**Форма вызова [`swt2`](../math.lm2#L41684):**
 
 ```lm2
 math\transform\wavelib\swt2(input_wt input_inp)
@@ -1517,18 +1549,18 @@ math\transform\wavelib\swt2(input_wt input_inp)
 | `signal` | `@double` | — |
 | `N` | `int` | — |
 | `J` | `int` | — |
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `ext` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `thresh` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
-| `level` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+| `method` | `const_char_ptr` | — |
+| `ext` | `const_char_ptr` | — |
+| `thresh` | `const_char_ptr` | — |
+| `level` | `const_char_ptr` | — |
 | `denoised` | `@double` | — |
 
 ```c
 void visushrink ( double * signal , int N , int J , const char * wname , const char * method , const char * ext , const char * thresh , const char * level , double * denoised )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `visushrink`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1544,15 +1576,15 @@ void visushrink ( double * signal , int N , int J , const char * wname , const c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.wave_object` | — |
+| `object` | `wave_object` | — |
 
 ```c
 void wave_free ( wave_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wave_free`](../math.lm2#L38331):**
+**Форма вызова [`wave_free`](../math.lm2#L41908):**
 
 ```lm2
 math\transform\wavelib\wave_free(input_object)
@@ -1572,15 +1604,17 @@ math\transform\wavelib\wave_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wname` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wname` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `wave_object`.
 
 ```c
 wave_object wave_init ( const char * wname )
 ```
 
-**Native result:** `wave_object`.
+**Нативный результат:** `wave_object`.
 
-**Форма вызова [`wave_init`](../math.lm2#L38314):**
+**Форма вызова [`wave_init`](../math.lm2#L41303):**
 
 ```lm2
 math\transform\wavelib\wave_init(input_wname)
@@ -1600,15 +1634,15 @@ math\transform\wavelib\wave_init(input_wname)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `obj` | `c.wave_object` | — |
+| `obj` | `wave_object` | — |
 
 ```c
 void wave_summary ( wave_object obj )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wave_summary`](../math.lm2#L38323):**
+**Форма вызова [`wave_summary`](../math.lm2#L41900):**
 
 ```lm2
 math\transform\wavelib\wave_summary(input_obj)
@@ -1628,15 +1662,15 @@ math\transform\wavelib\wave_summary(input_obj)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.wpt_object` | — |
+| `object` | `wpt_object` | — |
 
 ```c
 void wpt_free ( wpt_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wpt_free`](../math.lm2#L38340):**
+**Форма вызова [`wpt_free`](../math.lm2#L41927):**
 
 ```lm2
 math\transform\wavelib\wpt_free(input_object)
@@ -1656,17 +1690,19 @@ math\transform\wavelib\wpt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
+| `wave` | `wave_object` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**Тип результата LMX:** `wpt_object`.
 
 ```c
 wpt_object wpt_init ( wave_object wave , int siglength , int J )
 ```
 
-**Native result:** `wpt_object`.
+**Нативный результат:** `wpt_object`.
 
-**Форма вызова [`wpt_init`](../math.lm2#L38574):**
+**Форма вызова [`wpt_init`](../math.lm2#L41561):**
 
 ```lm2
 math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -1686,15 +1722,15 @@ math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wpt_object` | — |
+| `wt` | `wpt_object` | — |
 
 ```c
 void wpt_summary ( wpt_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wpt_summary`](../math.lm2#L38348):**
+**Форма вызова [`wpt_summary`](../math.lm2#L41935):**
 
 ```lm2
 math\transform\wavelib\wpt_summary(input_wt)
@@ -1714,15 +1750,15 @@ math\transform\wavelib\wpt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 
 ```c
 void wt2_free ( wt2_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wt2_free`](../math.lm2#L38357):**
+**Форма вызова [`wt2_free`](../math.lm2#L41954):**
 
 ```lm2
 math\transform\wavelib\wt2_free(input_wt)
@@ -1742,19 +1778,21 @@ math\transform\wavelib\wt2_free(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `wave_object` | — |
+| `method` | `const_char_ptr` | — |
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 | `J` | `int` | — |
+
+**Тип результата LMX:** `wt2_object`.
 
 ```c
 wt2_object wt2_init ( wave_object wave , const char * method , int rows , int cols , int J )
 ```
 
-**Native result:** `wt2_object`.
+**Нативный результат:** `wt2_object`.
 
-**Форма вызова [`wt2_init`](../math.lm2#L38560):**
+**Форма вызова [`wt2_init`](../math.lm2#L41547):**
 
 ```lm2
 math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -1774,15 +1812,15 @@ math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt2_object` | — |
+| `wt` | `wt2_object` | — |
 
 ```c
 void wt2_summary ( wt2_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wt2_summary`](../math.lm2#L38362):**
+**Форма вызова [`wt2_summary`](../math.lm2#L41959):**
 
 ```lm2
 math\transform\wavelib\wt2_summary(input_wt)
@@ -1802,15 +1840,15 @@ math\transform\wavelib\wt2_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.wt_object` | — |
+| `object` | `wt_object` | — |
 
 ```c
 void wt_free ( wt_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wt_free`](../math.lm2#L38371):**
+**Форма вызова [`wt_free`](../math.lm2#L41978):**
 
 ```lm2
 math\transform\wavelib\wt_free(input_object)
@@ -1830,18 +1868,20 @@ math\transform\wavelib\wt_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
-| `method` | `c.lmx_base_wavelib_readonly_char_64a2d8b62d` | — |
+| `wave` | `wave_object` | — |
+| `method` | `const_char_ptr` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**Тип результата LMX:** `wt_object`.
 
 ```c
 wt_object wt_init ( wave_object wave , const char * method , int siglength , int J )
 ```
 
-**Native result:** `wt_object`.
+**Нативный результат:** `wt_object`.
 
-**Форма вызова [`wt_init`](../math.lm2#L38542):**
+**Форма вызова [`wt_init`](../math.lm2#L41529):**
 
 ```lm2
 math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -1861,15 +1901,15 @@ math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wt_object` | — |
+| `wt` | `wt_object` | — |
 
 ```c
 void wt_summary ( wt_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wt_summary`](../math.lm2#L38379):**
+**Форма вызова [`wt_summary`](../math.lm2#L41986):**
 
 ```lm2
 math\transform\wavelib\wt_summary(input_wt)
@@ -1889,16 +1929,16 @@ math\transform\wavelib\wt_summary(input_wt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
-| `inp` | `c.lmx_base_wavelib_readonly_double_b39255f9f3` | — |
+| `wt` | `wtree_object` | — |
+| `inp` | `const_double_ptr` | — |
 
 ```c
 void wtree ( wtree_object wt , const double * inp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wtree`](../math.lm2#L38865):**
+**Форма вызова [`wtree`](../math.lm2#L41852):**
 
 ```lm2
 math\transform\wavelib\wtree(input_wt input_inp)
@@ -1918,15 +1958,15 @@ math\transform\wavelib\wtree(input_wt input_inp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `object` | `c.wtree_object` | — |
+| `object` | `wtree_object` | — |
 
 ```c
 void wtree_free ( wtree_object object )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wtree_free`](../math.lm2#L38388):**
+**Форма вызова [`wtree_free`](../math.lm2#L42005):**
 
 ```lm2
 math\transform\wavelib\wtree_free(input_object)
@@ -1946,17 +1986,19 @@ math\transform\wavelib\wtree_free(input_object)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wave` | `c.wave_object` | — |
+| `wave` | `wave_object` | — |
 | `siglength` | `int` | — |
 | `J` | `int` | — |
+
+**Тип результата LMX:** `wtree_object`.
 
 ```c
 wtree_object wtree_init ( wave_object wave , int siglength , int J )
 ```
 
-**Native result:** `wtree_object`.
+**Нативный результат:** `wtree_object`.
 
-**Форма вызова [`wtree_init`](../math.lm2#L38587):**
+**Форма вызова [`wtree_init`](../math.lm2#L41574):**
 
 ```lm2
 math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -1976,15 +2018,15 @@ math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `wt` | `c.wtree_object` | — |
+| `wt` | `wtree_object` | — |
 
 ```c
 void wtree_summary ( wtree_object wt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`wtree_summary`](../math.lm2#L38396):**
+**Форма вызова [`wtree_summary`](../math.lm2#L42013):**
 
 ```lm2
 math\transform\wavelib\wtree_summary(input_wt)

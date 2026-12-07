@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_sync:
     []char: component "bundles_extra:cute_sync"
     []char: revision "2026-12-06"
     []char: adapterFile "os.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_sync.lmx"
     []char: methodGuide "help/bundles_extra_cute_sync.md#method-capi_1485a27592554898"
     Brief:
@@ -41,7 +42,7 @@ C99Help_bundles_extra_cute_sync:
     ---
     Examples:
         usage:
-            @c.cute_atomic_int_t: atomic
+            @os\thread\cute_sync\cute_atomic_int_t: atomic
             return: int
             run:
                 return: os\thread\cute_atomic_get(atomic)
@@ -54,10 +55,10 @@ C99Help_bundles_extra_cute_sync:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Read an isolated native atomic integer initialized to 42."
         behavior:
-            @c.cute_atomic_int_t: atomic
+            @os\thread\cute_sync\cute_atomic_int_t: atomic
             return: int
             check:
-                @c.cute_atomic_int_t: input00_00 atomic
+                @os\thread\cute_sync\cute_atomic_int_t: input00_00 atomic
                 int: actual00 C99Help_bundles_extra_cute_sync\Examples\usage\run(input00_00)
                 if: actual00 != (42)
                     return: 0

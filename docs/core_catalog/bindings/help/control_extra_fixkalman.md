@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `@c.kalman16_observation_t` | — |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure to correct. |
+| `kfm` | `@kalman16_observation_t` | — |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
@@ -24,7 +26,7 @@ Performs the measurement update step.
 
 **Native result:** `HOT NONNULL void`.
 
-**Call shape [`kalman_correct`](../math.lm2#L1570):**
+**Call shape [`kalman_correct`](../math.lm2#L1750):**
 
 ```lm2
 math\filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -42,8 +44,10 @@ Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to correct. |
-| `kfm` | `@c.kalman16_observation_t` | — |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure to correct. |
+| `kfm` | `@kalman16_observation_t` | — |
+
+**LMX result type:** `HOT_NONNULL_STATIC_INLINE_void`.
 
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
@@ -53,7 +57,7 @@ Performs the measurement update step.
 
 **Native result:** `HOT NONNULL STATIC_INLINE void`.
 
-**Call shape [`kalman_correct_uc`](../math.lm2#L1611):**
+**Call shape [`kalman_correct_uc`](../math.lm2#L1791):**
 
 ```lm2
 math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
@@ -71,8 +75,10 @@ Source: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `c.fix16_t` | [in] The time differential (seconds) |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `fix16_t` | [in] The time differential (seconds) |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -87,7 +93,7 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_uc
 see: kalman_predict_P_tuned_uc
 
-**Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1510):**
+**Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1690):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -105,8 +111,10 @@ Source: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `c.fix16_t` | [in] The time differential (seconds)  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `fix16_t` | [in] The time differential (seconds)  This call assumes that the input covariance and variables are already set in the filter structure. |
+
+**LMX result type:** `NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
@@ -119,7 +127,7 @@ Performs the continous-time filter time update / prediction step with integratio
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape [`kalman_cpredict_uc`](../math.lm2#L1584):**
+**Call shape [`kalman_cpredict_uc`](../math.lm2#L1764):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -137,8 +145,10 @@ Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
-| `deltaT` | `c.fix16_t` | [in] The time differential (seconds) |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+| `deltaT` | `fix16_t` | [in] The time differential (seconds) |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
@@ -153,7 +163,7 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict_uc
 see: kalman_predict_tuned_uc
 
-**Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1517):**
+**Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1697):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -171,9 +181,11 @@ Source: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to initialize |
-| `num_states` | `c.uint_fast8_t` | [in] The number of state variables |
-| `num_inputs` | `c.uint_fast8_t` | [in] The number of input variables |
+| `kf` | `kalman16_t_ptr_const` | [in] The Kalman Filter structure to initialize |
+| `num_states` | `uint_fast8_t` | [in] The number of state variables |
+| `num_inputs` | `uint_fast8_t` | [in] The number of input variables |
+
+**LMX result type:** `COLD_NONNULL_void`.
 
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
@@ -183,7 +195,7 @@ Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape [`kalman_filter_initialize`](../math.lm2#L1497):**
+**Call shape [`kalman_filter_initialize`](../math.lm2#L1677):**
 
 ```lm2
 math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -201,8 +213,10 @@ Source: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to initialize |
-| `num_states` | `c.uint_fast8_t` | [in] The number of state variables |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to initialize |
+| `num_states` | `uint_fast8_t` | [in] The number of state variables |
+
+**LMX result type:** `COLD_NONNULL_void`.
 
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
@@ -212,7 +226,7 @@ Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
-**Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1542):**
+**Call shape [`kalman_filter_initialize_uc`](../math.lm2#L1722):**
 
 ```lm2
 math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -230,7 +244,9 @@ Source: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
@@ -240,7 +256,7 @@ Gets a pointer to the input covariance matrix P.
 
 **Result:** The input covariance matrix.
 
-**Call shape [`kalman_get_input_covariance`](../math.lm2#L1663):**
+**Call shape [`kalman_get_input_covariance`](../math.lm2#L1843):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_covariance(input_kf)
@@ -258,7 +274,9 @@ Source: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
@@ -268,7 +286,7 @@ Gets a pointer to the input transition matrix B.
 
 **Result:** The input transition matrix B.
 
-**Call shape [`kalman_get_input_transition`](../math.lm2#L1670):**
+**Call shape [`kalman_get_input_transition`](../math.lm2#L1850):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_transition(input_kf)
@@ -286,7 +304,9 @@ Source: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
@@ -296,7 +316,7 @@ Gets a pointer to the input vector u.
 
 **Result:** The input vector u.
 
-**Call shape [`kalman_get_input_vector`](../math.lm2#L1677):**
+**Call shape [`kalman_get_input_vector`](../math.lm2#L1857):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -314,7 +334,9 @@ Source: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
@@ -324,7 +346,7 @@ Gets a pointer to the process noise matrix R.
 
 **Result:** The process noise matrix R.
 
-**Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1623):**
+**Call shape [`kalman_get_observation_process_noise`](../math.lm2#L1803):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
@@ -342,7 +364,9 @@ Source: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+
+**LMX result type:** `@RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
@@ -352,7 +376,7 @@ Gets a pointer to the measurement transformation matrix H.
 
 **Result:** The measurement transformation matrix H.
 
-**Call shape [`kalman_get_observation_transformation`](../math.lm2#L1641):**
+**Call shape [`kalman_get_observation_transformation`](../math.lm2#L1821):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
@@ -370,7 +394,9 @@ Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `@c.kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+| `kfm` | `@kalman16_observation_t` | [in] The Kalman Filter measurement structure. |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
@@ -380,7 +406,7 @@ Gets a pointer to the measurement vector z.
 
 **Result:** The measurement vector z.
 
-**Call shape [`kalman_get_observation_vector`](../math.lm2#L1630):**
+**Call shape [`kalman_get_observation_vector`](../math.lm2#L1810):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
@@ -398,7 +424,9 @@ Source: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
@@ -408,7 +436,7 @@ Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
-**Call shape [`kalman_get_state_transition`](../math.lm2#L1684):**
+**Call shape [`kalman_get_state_transition`](../math.lm2#L1864):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_transition(input_kf)
@@ -426,7 +454,9 @@ Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
@@ -436,7 +466,7 @@ Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
-**Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1714):**
+**Call shape [`kalman_get_state_transition_uc`](../math.lm2#L1904):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
@@ -454,7 +484,9 @@ Source: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
@@ -464,7 +496,7 @@ Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
-**Call shape [`kalman_get_state_vector`](../math.lm2#L1691):**
+**Call shape [`kalman_get_state_vector`](../math.lm2#L1871):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_vector(input_kf)
@@ -482,7 +514,9 @@ Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
@@ -492,7 +526,7 @@ Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
-**Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1721):**
+**Call shape [`kalman_get_state_vector_uc`](../math.lm2#L1911):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
@@ -510,7 +544,9 @@ Source: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
@@ -520,7 +556,7 @@ Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
-**Call shape [`kalman_get_system_covariance`](../math.lm2#L1702):**
+**Call shape [`kalman_get_system_covariance`](../math.lm2#L1882):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_covariance(input_kf)
@@ -538,7 +574,9 @@ Source: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
@@ -548,7 +586,7 @@ Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
-**Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1732):**
+**Call shape [`kalman_get_system_covariance_uc`](../math.lm2#L1922):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
@@ -566,7 +604,9 @@ Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure |
+
+**LMX result type:** `@LEAF_RETURNS_NONNULL_NONNULL_PURE_EXTERN_INLINE_KALMAN_mf16`.
 
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
@@ -576,7 +616,7 @@ Gets a pointer to the system process noise vector.
 
 **Result:** The process noise vector.
 
-**Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1739):**
+**Call shape [`kalman_get_system_process_noise_uc`](../math.lm2#L1929):**
 
 ```lm2
 math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
@@ -594,9 +634,11 @@ Source: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kfm` | `c.lmx_control_extra_fixkalman_kalman16_observation_t_const_f4857787b4` | [in] The Kalman Filter measurement structure to initialize |
-| `num_states` | `c.uint_fast8_t` | [in] The number of states |
-| `num_observations` | `c.uint_fast8_t` | [in] The number of observations |
+| `kfm` | `kalman16_observation_t_ptr_const` | [in] The Kalman Filter measurement structure to initialize |
+| `num_states` | `uint_fast8_t` | [in] The number of states |
+| `num_observations` | `uint_fast8_t` | [in] The number of observations |
+
+**LMX result type:** `COLD_LEAF_NONNULL_void`.
 
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
@@ -606,7 +648,7 @@ Sets the measurement vector
 
 **Native result:** `COLD LEAF NONNULL void`.
 
-**Call shape [`kalman_observation_initialize`](../math.lm2#L1469):**
+**Call shape [`kalman_observation_initialize`](../math.lm2#L1649):**
 
 ```lm2
 math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -624,7 +666,9 @@ Source: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
@@ -637,7 +681,7 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape [`kalman_predict`](../math.lm2#L1652):**
+**Call shape [`kalman_predict`](../math.lm2#L1832):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict(input_kf)
@@ -655,7 +699,9 @@ Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `kalman16_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
@@ -668,7 +714,7 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict
 see: kalman_predict_P_tuned
 
-**Call shape [`kalman_predict_P`](../math.lm2#L1431):**
+**Call shape [`kalman_predict_P`](../math.lm2#L1591):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P(input_kf)
@@ -686,8 +732,10 @@ Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `c.fix16_t` | — |
+| `kf` | `kalman16_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `fix16_t` | — |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
@@ -700,7 +748,7 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_tuned
 see: kalman_predict_P
 
-**Call shape [`kalman_predict_P_tuned`](../math.lm2#L1482):**
+**Call shape [`kalman_predict_P_tuned`](../math.lm2#L1662):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -718,8 +766,10 @@ Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `c.fix16_t` | — |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `fix16_t` | — |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
@@ -732,7 +782,7 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_tuned_uc
 see: kalman_predict_P_uc
 
-**Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1529):**
+**Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1709):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -750,7 +800,9 @@ Source: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
@@ -763,7 +815,7 @@ Performs the time update / prediction step of only the state covariance matrix
 see: kalman_predict_uc
 see: kalman_predict_P_tuned_uc
 
-**Call shape [`kalman_predict_P_uc`](../math.lm2#L1448):**
+**Call shape [`kalman_predict_P_uc`](../math.lm2#L1628):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -781,8 +833,10 @@ Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_t` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `c.fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@kalman16_t` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+
+**LMX result type:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
@@ -795,7 +849,7 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P_tuned
 
-**Call shape [`kalman_predict_tuned`](../math.lm2#L1557):**
+**Call shape [`kalman_predict_tuned`](../math.lm2#L1737):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -813,8 +867,10 @@ Source: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
-| `lambda` | `c.fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+| `lambda` | `fix16_t` | [in] Lambda factor (`0` < {`lambda`} <= `1`) to forcibly reduce prediction certainty. Smaller values mean larger uncertainty.  This call assumes that the input covariance and variables are already set in the filter structure. |
+
+**LMX result type:** `HOT_NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
@@ -827,7 +883,7 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P_tuned
 
-**Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1598):**
+**Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1778):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -845,7 +901,9 @@ Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `@c.kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `@kalman16_uc_t` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `NONNULL_EXTERN_INLINE_KALMAN_void`.
 
 ```c
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
@@ -858,7 +916,7 @@ Performs the time update / prediction step.
 see: kalman_predict_x
 see: kalman_predict_P
 
-**Call shape [`kalman_predict_uc`](../math.lm2#L1749):**
+**Call shape [`kalman_predict_uc`](../math.lm2#L1893):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_uc(input_kf)
@@ -876,7 +934,9 @@ Source: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_t_const_a2d2a83820` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `kalman16_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
@@ -889,7 +949,7 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict
 see: kalman_predict_tuned
 
-**Call shape [`kalman_predict_x`](../math.lm2#L1437):**
+**Call shape [`kalman_predict_x`](../math.lm2#L1597):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x(input_kf)
@@ -907,7 +967,9 @@ Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kf` | `c.lmx_control_extra_fixkalman_kalman16_uc_t_const_59fd6ed4e8` | [in] The Kalman Filter structure to predict with. |
+| `kf` | `kalman16_uc_t_ptr_const` | [in] The Kalman Filter structure to predict with. |
+
+**LMX result type:** `HOT_NONNULL_void`.
 
 ```c
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
@@ -920,7 +982,7 @@ Performs the time update / prediction step of only the state vector
 see: kalman_predict_uc
 see: kalman_predict_tuned_uc
 
-**Call shape [`kalman_predict_x_uc`](../math.lm2#L1454):**
+**Call shape [`kalman_predict_x_uc`](../math.lm2#L1634):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x_uc(input_kf)

@@ -15,11 +15,13 @@
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_acos ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_acos`](../math.lm2#L248):**
 
@@ -43,11 +45,13 @@ math\cephes\acos(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_acosh ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_acosh`](../math.lm2#L253):**
 
@@ -75,13 +79,15 @@ math\cephes\acosh(input_x)
 | `bi` | `@double` | — |
 | `bip` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi , double * bip )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_cephes_airy`](../math.lm2#L683):**
+**Форма вызова [`lmx_cephes_airy`](../math.lm2#L693):**
 
 ```lm2
 math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -103,11 +109,13 @@ math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_asin ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_asin`](../math.lm2#L258):**
 
@@ -131,11 +139,13 @@ math\cephes\asin(input_x)
 |---|---|---|
 | `xx` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_asinh ( double xx )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_asinh`](../math.lm2#L506):**
 
@@ -159,11 +169,13 @@ math\cephes\asinh(input_xx)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_atan ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_atan`](../math.lm2#L263):**
 
@@ -188,11 +200,13 @@ math\cephes\atan(input_x)
 | `y` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_atan2 ( double y , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_atan2`](../math.lm2#L552):**
 
@@ -216,11 +230,13 @@ math\cephes\atan2(input_y input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_atanh ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_atanh`](../math.lm2#L268):**
 
@@ -246,13 +262,15 @@ math\cephes\atanh(input_x)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_bdtr ( int k , int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_bdtr`](../math.lm2#L843):**
+**Форма вызова [`lmx_cephes_bdtr`](../math.lm2#L853):**
 
 ```lm2
 math\cephes\bdtr(input_k input_n input_p)
@@ -276,13 +294,15 @@ math\cephes\bdtr(input_k input_n input_p)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_bdtrc ( int k , int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_bdtrc`](../math.lm2#L850):**
+**Форма вызова [`lmx_cephes_bdtrc`](../math.lm2#L860):**
 
 ```lm2
 math\cephes\bdtrc(input_k input_n input_p)
@@ -306,13 +326,15 @@ math\cephes\bdtrc(input_k input_n input_p)
 | `n` | `int` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_bdtri ( int k , int n , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_bdtri`](../math.lm2#L884):**
+**Форма вызова [`lmx_cephes_bdtri`](../math.lm2#L894):**
 
 ```lm2
 math\cephes\bdtri(input_k input_n input_y)
@@ -335,11 +357,13 @@ math\cephes\bdtri(input_k input_n input_y)
 | `a` | `double` | — |
 | `b` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_beta ( double a , double b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_beta`](../math.lm2#L83):**
 
@@ -365,11 +389,13 @@ math\cephes\beta(input_a input_b)
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_btdtr ( double a , double b , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_btdtr`](../math.lm2#L117):**
 
@@ -391,15 +417,17 @@ math\cephes\btdtr(input_a input_b input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_cabs`](../math.lm2#L970):**
+**Форма вызова [`lmx_cephes_cabs`](../math.lm2#L990):**
 
 ```lm2
 math\cephes\cabs(input_z)
@@ -419,16 +447,16 @@ math\cephes\cabs(input_z)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cacos`](../math.lm2#L980):**
+**Форма вызова [`lmx_cephes_cacos`](../math.lm2#L1000):**
 
 ```lm2
 math\cephes\cacos(input_z input_w)
@@ -448,16 +476,16 @@ math\cephes\cacos(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cacosh`](../math.lm2#L986):**
+**Форма вызова [`lmx_cephes_cacosh`](../math.lm2#L1006):**
 
 ```lm2
 math\cephes\cacosh(input_z input_w)
@@ -477,17 +505,17 @@ math\cephes\cacosh(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cadd`](../math.lm2#L928):**
+**Форма вызова [`lmx_cephes_cadd`](../math.lm2#L948):**
 
 ```lm2
 math\cephes\cadd(input_a input_b input_c)
@@ -507,16 +535,16 @@ math\cephes\cadd(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_casin`](../math.lm2#L992):**
+**Форма вызова [`lmx_cephes_casin`](../math.lm2#L1012):**
 
 ```lm2
 math\cephes\casin(input_z input_w)
@@ -536,16 +564,16 @@ math\cephes\casin(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_casinh`](../math.lm2#L998):**
+**Форма вызова [`lmx_cephes_casinh`](../math.lm2#L1018):**
 
 ```lm2
 math\cephes\casinh(input_z input_w)
@@ -565,16 +593,16 @@ math\cephes\casinh(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_catan`](../math.lm2#L1004):**
+**Форма вызова [`lmx_cephes_catan`](../math.lm2#L1024):**
 
 ```lm2
 math\cephes\catan(input_z input_w)
@@ -594,16 +622,16 @@ math\cephes\catan(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_catanh`](../math.lm2#L1010):**
+**Форма вызова [`lmx_cephes_catanh`](../math.lm2#L1030):**
 
 ```lm2
 math\cephes\catanh(input_z input_w)
@@ -625,11 +653,13 @@ math\cephes\catanh(input_z input_w)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cbrt ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cbrt`](../math.lm2#L273):**
 
@@ -651,16 +681,16 @@ math\cephes\cbrt(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_ccos`](../math.lm2#L1016):**
+**Форма вызова [`lmx_cephes_ccos`](../math.lm2#L1036):**
 
 ```lm2
 math\cephes\ccos(input_z input_w)
@@ -680,16 +710,16 @@ math\cephes\ccos(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_ccosh`](../math.lm2#L1022):**
+**Форма вызова [`lmx_cephes_ccosh`](../math.lm2#L1042):**
 
 ```lm2
 math\cephes\ccosh(input_z input_w)
@@ -709,16 +739,16 @@ math\cephes\ccosh(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_ccot`](../math.lm2#L1028):**
+**Форма вызова [`lmx_cephes_ccot`](../math.lm2#L1048):**
 
 ```lm2
 math\cephes\ccot(input_z input_w)
@@ -738,17 +768,17 @@ math\cephes\ccot(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cdiv`](../math.lm2#L935):**
+**Форма вызова [`lmx_cephes_cdiv`](../math.lm2#L955):**
 
 ```lm2
 math\cephes\cdiv(input_a input_b input_c)
@@ -770,11 +800,13 @@ math\cephes\cdiv(input_a input_b input_c)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_ceil ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_ceil`](../math.lm2#L278):**
 
@@ -796,16 +828,16 @@ math\cephes\ceil(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cexp`](../math.lm2#L1034):**
+**Форма вызова [`lmx_cephes_cexp`](../math.lm2#L1054):**
 
 ```lm2
 math\cephes\cexp(input_z input_w)
@@ -829,13 +861,15 @@ math\cephes\cexp(input_z input_w)
 | `array` | `@double` | — |
 | `n` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_chbevl ( double x , double * array , int n )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_chbevl`](../math.lm2#L645):**
+**Форма вызова [`lmx_cephes_chbevl`](../math.lm2#L655):**
 
 ```lm2
 math\cephes\chbevl(input_x input_array input_n)
@@ -858,11 +892,13 @@ math\cephes\chbevl(input_x input_array input_n)
 | `df` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_chdtr ( double df , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_chdtr`](../math.lm2#L166):**
 
@@ -887,11 +923,13 @@ math\cephes\chdtr(input_df input_x)
 | `df` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_chdtrc ( double df , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_chdtrc`](../math.lm2#L172):**
 
@@ -916,11 +954,13 @@ math\cephes\chdtrc(input_df input_x)
 | `df` | `double` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_chdtri ( double df , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_chdtri`](../math.lm2#L183):**
 
@@ -942,16 +982,16 @@ math\cephes\chdtri(input_df input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_clog`](../math.lm2#L1040):**
+**Форма вызова [`lmx_cephes_clog`](../math.lm2#L1060):**
 
 ```lm2
 math\cephes\clog(input_z input_w)
@@ -978,9 +1018,9 @@ math\cephes\clog(input_z input_w)
 extern void lmx_cephes_cmov ( void * a , void * b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cmov`](../math.lm2#L907):**
+**Форма вызова [`lmx_cephes_cmov`](../math.lm2#L917):**
 
 ```lm2
 math\cephes\cmov(input_a input_b)
@@ -1000,17 +1040,17 @@ math\cephes\cmov(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cmul`](../math.lm2#L942):**
+**Форма вызова [`lmx_cephes_cmul`](../math.lm2#L962):**
 
 ```lm2
 math\cephes\cmul(input_a input_b input_c)
@@ -1030,15 +1070,15 @@ math\cephes\cmul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cneg`](../math.lm2#L916):**
+**Форма вызова [`lmx_cephes_cneg`](../math.lm2#L936):**
 
 ```lm2
 math\cephes\cneg(input_a)
@@ -1060,11 +1100,13 @@ math\cephes\cneg(input_a)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cos ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cos`](../math.lm2#L283):**
 
@@ -1088,11 +1130,13 @@ math\cephes\cos(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cosdg ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cosdg`](../math.lm2#L288):**
 
@@ -1116,11 +1160,13 @@ math\cephes\cosdg(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cosh ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cosh`](../math.lm2#L293):**
 
@@ -1144,11 +1190,13 @@ math\cephes\cosh(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cosm1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cosm1`](../math.lm2#L298):**
 
@@ -1172,11 +1220,13 @@ math\cephes\cosm1(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cot ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cot`](../math.lm2#L303):**
 
@@ -1200,11 +1250,13 @@ math\cephes\cot(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_cotdg ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_cotdg`](../math.lm2#L308):**
 
@@ -1226,17 +1278,17 @@ math\cephes\cotdg(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_cpow`](../math.lm2#L961):**
+**Форма вызова [`lmx_cephes_cpow`](../math.lm2#L981):**
 
 ```lm2
 math\cephes\cpow(input_a input_z input_w)
@@ -1256,16 +1308,16 @@ math\cephes\cpow(input_a input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_csin`](../math.lm2#L1046):**
+**Форма вызова [`lmx_cephes_csin`](../math.lm2#L1066):**
 
 ```lm2
 math\cephes\csin(input_z input_w)
@@ -1285,16 +1337,16 @@ math\cephes\csin(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_csinh`](../math.lm2#L1052):**
+**Форма вызова [`lmx_cephes_csinh`](../math.lm2#L1072):**
 
 ```lm2
 math\cephes\csinh(input_z input_w)
@@ -1314,16 +1366,16 @@ math\cephes\csinh(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_csqrt`](../math.lm2#L1058):**
+**Форма вызова [`lmx_cephes_csqrt`](../math.lm2#L1078):**
 
 ```lm2
 math\cephes\csqrt(input_z input_w)
@@ -1343,17 +1395,17 @@ math\cephes\csqrt(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.lmx_cephes_complex` | — |
-| `b` | `@c.lmx_cephes_complex` | — |
-| `c` | `@c.lmx_cephes_complex` | — |
+| `a` | `@lmx_cephes_complex` | — |
+| `b` | `@lmx_cephes_complex` | — |
+| `c` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , lmx_cephes_complex * c )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_csub`](../math.lm2#L949):**
+**Форма вызова [`lmx_cephes_csub`](../math.lm2#L969):**
 
 ```lm2
 math\cephes\csub(input_a input_b input_c)
@@ -1373,16 +1425,16 @@ math\cephes\csub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_ctan`](../math.lm2#L1064):**
+**Форма вызова [`lmx_cephes_ctan`](../math.lm2#L1084):**
 
 ```lm2
 math\cephes\ctan(input_z input_w)
@@ -1402,16 +1454,16 @@ math\cephes\ctan(input_z input_w)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `z` | `@c.lmx_cephes_complex` | — |
-| `w` | `@c.lmx_cephes_complex` | — |
+| `z` | `@lmx_cephes_complex` | — |
+| `w` | `@lmx_cephes_complex` | — |
 
 ```c
 extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_cephes_ctanh`](../math.lm2#L1070):**
+**Форма вызова [`lmx_cephes_ctanh`](../math.lm2#L1090):**
 
 ```lm2
 math\cephes\ctanh(input_z input_w)
@@ -1433,13 +1485,15 @@ math\cephes\ctanh(input_z input_w)
 |---|---|---|
 | `a` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_drand ( double * a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_cephes_drand`](../math.lm2#L1080):**
+**Форма вызова [`lmx_cephes_drand`](../math.lm2#L927):**
 
 ```lm2
 math\cephes\drand(input_a)
@@ -1461,11 +1515,13 @@ math\cephes\drand(input_a)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_erf ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -1497,11 +1553,13 @@ math\cephes\erf(input_x)
 |---|---|---|
 | `a` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_erfc ( double a )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_erfc`](../math.lm2#L30):**
 
@@ -1525,11 +1583,13 @@ math\cephes\erfc(input_a)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_exp ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_exp`](../math.lm2#L318):**
 
@@ -1553,11 +1613,13 @@ math\cephes\exp(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_exp10 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_exp10`](../math.lm2#L323):**
 
@@ -1581,11 +1643,13 @@ math\cephes\exp10(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_exp2 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_exp2`](../math.lm2#L328):**
 
@@ -1609,11 +1673,13 @@ math\cephes\exp2(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_expm1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_expm1`](../math.lm2#L333):**
 
@@ -1638,13 +1704,15 @@ math\cephes\expm1(input_x)
 | `x` | `double` | — |
 | `sign` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_expx2 ( double x , int sign )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_expx2`](../math.lm2#L631):**
+**Форма вызова [`lmx_cephes_expx2`](../math.lm2#L641):**
 
 ```lm2
 math\cephes\expx2(input_x input_sign)
@@ -1666,11 +1734,13 @@ math\cephes\expx2(input_x input_sign)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_fabs ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_fabs`](../math.lm2#L338):**
 
@@ -1696,13 +1766,15 @@ math\cephes\fabs(input_x)
 | `ib` | `int` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_fdtr ( int ia , int ib , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_fdtr`](../math.lm2#L810):**
+**Форма вызова [`lmx_cephes_fdtr`](../math.lm2#L820):**
 
 ```lm2
 math\cephes\fdtr(input_ia input_ib input_x)
@@ -1726,13 +1798,15 @@ math\cephes\fdtr(input_ia input_ib input_x)
 | `ib` | `int` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_fdtrc`](../math.lm2#L817):**
+**Форма вызова [`lmx_cephes_fdtrc`](../math.lm2#L827):**
 
 ```lm2
 math\cephes\fdtrc(input_ia input_ib input_x)
@@ -1756,13 +1830,15 @@ math\cephes\fdtrc(input_ia input_ib input_x)
 | `ib` | `int` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_fdtri ( int ia , int ib , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_fdtri`](../math.lm2#L830):**
+**Форма вызова [`lmx_cephes_fdtri`](../math.lm2#L840):**
 
 ```lm2
 math\cephes\fdtri(input_ia input_ib input_y)
@@ -1784,11 +1860,13 @@ math\cephes\fdtri(input_ia input_ib input_y)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_floor ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_floor`](../math.lm2#L343):**
 
@@ -1813,13 +1891,15 @@ math\cephes\floor(input_x)
 | `x` | `double` | — |
 | `pw2` | `@int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_frexp ( double x , int * pw2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_frexp`](../math.lm2#L695):**
+**Форма вызова [`lmx_cephes_frexp`](../math.lm2#L705):**
 
 ```lm2
 math\cephes\frexp(input_x input_pw2)
@@ -1841,11 +1921,13 @@ math\cephes\frexp(input_x input_pw2)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_gamma ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_gamma`](../math.lm2#L348):**
 
@@ -1871,11 +1953,13 @@ math\cephes\gamma(input_x)
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_gdtr ( double a , double b , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_gdtr`](../math.lm2#L124):**
 
@@ -1901,11 +1985,13 @@ math\cephes\gdtr(input_a input_b input_x)
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_gdtrc ( double a , double b , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_gdtrc`](../math.lm2#L131):**
 
@@ -1933,13 +2019,15 @@ math\cephes\gdtrc(input_a input_b input_x)
 | `type` | `int` | — |
 | `err` | `@double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , double * err )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_hyp2f0`](../math.lm2#L597):**
+**Форма вызова [`lmx_cephes_hyp2f0`](../math.lm2#L607):**
 
 ```lm2
 math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -1964,11 +2052,13 @@ math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
 | `c` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_hyp2f1`](../math.lm2#L104):**
 
@@ -1994,11 +2084,13 @@ math\cephes\hyp2f1(input_a input_b input_c input_x)
 | `b` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_hyperg ( double a , double b , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_hyperg`](../math.lm2#L138):**
 
@@ -2023,11 +2115,13 @@ math\cephes\hyperg(input_a input_b input_x)
 | `x` | `double` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_hypot ( double x , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_hypot`](../math.lm2#L517):**
 
@@ -2051,11 +2145,13 @@ math\cephes\hypot(input_x input_y)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_i0 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_i0`](../math.lm2#L353):**
 
@@ -2079,11 +2175,13 @@ math\cephes\i0(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_i0e ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_i0e`](../math.lm2#L358):**
 
@@ -2107,11 +2205,13 @@ math\cephes\i0e(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_i1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_i1`](../math.lm2#L363):**
 
@@ -2135,11 +2235,13 @@ math\cephes\i1(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_i1e ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_i1e`](../math.lm2#L368):**
 
@@ -2164,11 +2266,13 @@ math\cephes\i1e(input_x)
 | `a` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_igam ( double a , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_igam`](../math.lm2#L149):**
 
@@ -2193,11 +2297,13 @@ math\cephes\igam(input_a input_x)
 | `a` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_igamc ( double a , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_igamc`](../math.lm2#L155):**
 
@@ -2222,11 +2328,13 @@ math\cephes\igamc(input_a input_x)
 | `a` | `double` | — |
 | `y0` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_igami ( double a , double y0 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_igami`](../math.lm2#L46):**
 
@@ -2252,11 +2360,13 @@ math\cephes\igami(input_a input_y0)
 | `bb` | `double` | — |
 | `xx` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_incbet ( double aa , double bb , double xx )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_incbet`](../math.lm2#L59):**
 
@@ -2282,11 +2392,13 @@ math\cephes\incbet(input_aa input_bb input_xx)
 | `bb` | `double` | — |
 | `yy0` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_incbi`](../math.lm2#L72):**
 
@@ -2310,11 +2422,13 @@ math\cephes\incbi(input_aa input_bb input_yy0)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_isfinite ( double x )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова [`lmx_cephes_isfinite`](../math.lm2#L487):**
 
@@ -2338,11 +2452,13 @@ math\cephes\isfinite(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_isnan ( double x )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова [`lmx_cephes_isnan`](../math.lm2#L492):**
 
@@ -2367,11 +2483,13 @@ math\cephes\isnan(input_x)
 | `v` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_iv ( double v , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_iv`](../math.lm2#L227):**
 
@@ -2395,11 +2513,13 @@ math\cephes\iv(input_v input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_j0 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_j0`](../math.lm2#L373):**
 
@@ -2423,11 +2543,13 @@ math\cephes\j0(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_j1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_j1`](../math.lm2#L378):**
 
@@ -2452,13 +2574,15 @@ math\cephes\j1(input_x)
 | `n` | `int` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_jn ( int n , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_jn`](../math.lm2#L790):**
+**Форма вызова [`lmx_cephes_jn`](../math.lm2#L800):**
 
 ```lm2
 math\cephes\jn(input_n input_x)
@@ -2481,11 +2605,13 @@ math\cephes\jn(input_n input_x)
 | `n` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_jv ( double n , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_jv`](../math.lm2#L207):**
 
@@ -2509,11 +2635,13 @@ math\cephes\jv(input_n input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_k0 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_k0`](../math.lm2#L383):**
 
@@ -2537,11 +2665,13 @@ math\cephes\k0(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_k0e ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_k0e`](../math.lm2#L388):**
 
@@ -2565,11 +2695,13 @@ math\cephes\k0e(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_k1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_k1`](../math.lm2#L393):**
 
@@ -2593,11 +2725,13 @@ math\cephes\k1(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_k1e ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_k1e`](../math.lm2#L398):**
 
@@ -2622,13 +2756,15 @@ math\cephes\k1e(input_x)
 | `nn` | `int` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_kn ( int nn , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_kn`](../math.lm2#L768):**
+**Форма вызова [`lmx_cephes_kn`](../math.lm2#L778):**
 
 ```lm2
 math\cephes\kn(input_nn input_x)
@@ -2650,11 +2786,13 @@ math\cephes\kn(input_nn input_x)
 |---|---|---|
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_kolmogi ( double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_kolmogi`](../math.lm2#L216):**
 
@@ -2678,11 +2816,13 @@ math\cephes\kolmogi(input_p)
 |---|---|---|
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_kolmogorov ( double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_kolmogorov`](../math.lm2#L532):**
 
@@ -2707,11 +2847,13 @@ math\cephes\kolmogorov(input_y)
 | `a` | `double` | — |
 | `b` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_lbeta ( double a , double b )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_lbeta`](../math.lm2#L89):**
 
@@ -2736,13 +2878,15 @@ math\cephes\lbeta(input_a input_b)
 | `x` | `double` | — |
 | `pw2` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_ldexp ( double x , int pw2 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_ldexp`](../math.lm2#L620):**
+**Форма вызова [`lmx_cephes_ldexp`](../math.lm2#L630):**
 
 ```lm2
 math\cephes\ldexp(input_x input_pw2)
@@ -2764,11 +2908,13 @@ math\cephes\ldexp(input_x input_pw2)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_lgam ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_lgam`](../math.lm2#L403):**
 
@@ -2792,11 +2938,13 @@ math\cephes\lgam(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_log ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_log`](../math.lm2#L408):**
 
@@ -2820,11 +2968,13 @@ math\cephes\log(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_log10 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_log10`](../math.lm2#L413):**
 
@@ -2848,11 +2998,13 @@ math\cephes\log10(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_log1p ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_log1p`](../math.lm2#L418):**
 
@@ -2876,11 +3028,13 @@ math\cephes\log1p(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_log2 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_log2`](../math.lm2#L423):**
 
@@ -2905,13 +3059,15 @@ math\cephes\log2(input_x)
 | `name` | `@char` | — |
 | `code` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_mtherr ( char * name , int code )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmx_cephes_mtherr`](../math.lm2#L896):**
+**Форма вызова [`lmx_cephes_mtherr`](../math.lm2#L906):**
 
 ```lm2
 math\cephes\mtherr(input_name input_code)
@@ -2935,13 +3091,15 @@ math\cephes\mtherr(input_name input_code)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtr ( int k , int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_nbdtr`](../math.lm2#L857):**
+**Форма вызова [`lmx_cephes_nbdtr`](../math.lm2#L867):**
 
 ```lm2
 math\cephes\nbdtr(input_k input_n input_p)
@@ -2965,13 +3123,15 @@ math\cephes\nbdtr(input_k input_n input_p)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtrc ( int k , int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_nbdtrc`](../math.lm2#L864):**
+**Форма вызова [`lmx_cephes_nbdtrc`](../math.lm2#L874):**
 
 ```lm2
 math\cephes\nbdtrc(input_k input_n input_p)
@@ -2995,13 +3155,15 @@ math\cephes\nbdtrc(input_k input_n input_p)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_nbdtri ( int k , int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_nbdtri`](../math.lm2#L871):**
+**Форма вызова [`lmx_cephes_nbdtri`](../math.lm2#L881):**
 
 ```lm2
 math\cephes\nbdtri(input_k input_n input_p)
@@ -3023,11 +3185,13 @@ math\cephes\nbdtri(input_k input_n input_p)
 |---|---|---|
 | `a` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_ndtr ( double a )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_ndtr`](../math.lm2#L35):**
 
@@ -3051,11 +3215,13 @@ math\cephes\ndtr(input_a)
 |---|---|---|
 | `y0` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_ndtri ( double y0 )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_ndtri`](../math.lm2#L541):**
 
@@ -3083,13 +3249,15 @@ math\cephes\ndtri(input_y0)
 | `x` | `double` | — |
 | `err` | `@double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_onef2 ( double a , double b , double c , double x , double * err )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_onef2`](../math.lm2#L570):**
+**Форма вызова [`lmx_cephes_onef2`](../math.lm2#L580):**
 
 ```lm2
 math\cephes\onef2(input_a input_b input_c input_x input_err)
@@ -3113,13 +3281,15 @@ math\cephes\onef2(input_a input_b input_c input_x input_err)
 | `coef` | `@double` | — |
 | `N` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_p1evl ( double x , double * coef , int N )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_p1evl`](../math.lm2#L658):**
+**Форма вызова [`lmx_cephes_p1evl`](../math.lm2#L668):**
 
 ```lm2
 math\cephes\p1evl(input_x input_coef input_N)
@@ -3142,13 +3312,15 @@ math\cephes\p1evl(input_x input_coef input_N)
 | `k` | `int` | — |
 | `m` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_pdtr ( int k , double m )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_pdtr`](../math.lm2#L707):**
+**Форма вызова [`lmx_cephes_pdtr`](../math.lm2#L717):**
 
 ```lm2
 math\cephes\pdtr(input_k input_m)
@@ -3171,13 +3343,15 @@ math\cephes\pdtr(input_k input_m)
 | `k` | `int` | — |
 | `m` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_pdtrc ( int k , double m )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_pdtrc`](../math.lm2#L713):**
+**Форма вызова [`lmx_cephes_pdtrc`](../math.lm2#L723):**
 
 ```lm2
 math\cephes\pdtrc(input_k input_m)
@@ -3200,13 +3374,15 @@ math\cephes\pdtrc(input_k input_m)
 | `k` | `int` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_pdtri ( int k , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_pdtri`](../math.lm2#L746):**
+**Форма вызова [`lmx_cephes_pdtri`](../math.lm2#L756):**
 
 ```lm2
 math\cephes\pdtri(input_k input_y)
@@ -3230,13 +3406,15 @@ math\cephes\pdtri(input_k input_y)
 | `coef` | `@double` | — |
 | `N` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_polevl ( double x , double * coef , int N )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_polevl`](../math.lm2#L665):**
+**Форма вызова [`lmx_cephes_polevl`](../math.lm2#L675):**
 
 ```lm2
 math\cephes\polevl(input_x input_coef input_N)
@@ -3259,11 +3437,13 @@ math\cephes\polevl(input_x input_coef input_N)
 | `x` | `double` | — |
 | `y` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_pow ( double x , double y )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_pow`](../math.lm2#L523):**
 
@@ -3288,13 +3468,15 @@ math\cephes\pow(input_x input_y)
 | `x` | `double` | — |
 | `nn` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_powi ( double x , int nn )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_powi`](../math.lm2#L609):**
+**Форма вызова [`lmx_cephes_powi`](../math.lm2#L619):**
 
 ```lm2
 math\cephes\powi(input_x input_nn)
@@ -3316,11 +3498,13 @@ math\cephes\powi(input_x input_nn)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_psi ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_psi`](../math.lm2#L428):**
 
@@ -3346,11 +3530,13 @@ math\cephes\psi(input_x)
 | `m` | `double` | — |
 | `s` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_radian ( double d , double m , double s )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_radian`](../math.lm2#L196):**
 
@@ -3374,11 +3560,13 @@ math\cephes\radian(input_d input_m input_s)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_round ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_round`](../math.lm2#L433):**
 
@@ -3402,11 +3590,13 @@ math\cephes\round(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 extern int lmx_cephes_signbit ( double x )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова [`lmx_cephes_signbit`](../math.lm2#L497):**
 
@@ -3430,11 +3620,13 @@ math\cephes\signbit(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_sin ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_sin`](../math.lm2#L438):**
 
@@ -3458,11 +3650,13 @@ math\cephes\sin(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_sindg ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_sindg`](../math.lm2#L443):**
 
@@ -3486,11 +3680,13 @@ math\cephes\sindg(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_sinh ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_sinh`](../math.lm2#L448):**
 
@@ -3515,13 +3711,15 @@ math\cephes\sinh(input_x)
 | `n` | `int` | — |
 | `e` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_smirnov ( int n , double e )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_smirnov`](../math.lm2#L757):**
+**Форма вызова [`lmx_cephes_smirnov`](../math.lm2#L767):**
 
 ```lm2
 math\cephes\smirnov(input_n input_e)
@@ -3544,13 +3742,15 @@ math\cephes\smirnov(input_n input_e)
 | `n` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_smirnovi ( int n , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_smirnovi`](../math.lm2#L779):**
+**Форма вызова [`lmx_cephes_smirnovi`](../math.lm2#L789):**
 
 ```lm2
 math\cephes\smirnovi(input_n input_p)
@@ -3572,11 +3772,13 @@ math\cephes\smirnovi(input_n input_p)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_sqrt ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_sqrt`](../math.lm2#L453):**
 
@@ -3601,13 +3803,15 @@ math\cephes\sqrt(input_x)
 | `k` | `int` | — |
 | `t` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_stdtr ( int k , double t )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_stdtr`](../math.lm2#L735):**
+**Форма вызова [`lmx_cephes_stdtr`](../math.lm2#L745):**
 
 ```lm2
 math\cephes\stdtr(input_k input_t)
@@ -3630,13 +3834,15 @@ math\cephes\stdtr(input_k input_t)
 | `k` | `int` | — |
 | `p` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_stdtri ( int k , double p )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_stdtri`](../math.lm2#L724):**
+**Форма вызова [`lmx_cephes_stdtri`](../math.lm2#L734):**
 
 ```lm2
 math\cephes\stdtri(input_k input_p)
@@ -3659,11 +3865,13 @@ math\cephes\stdtri(input_k input_p)
 | `v` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_struve ( double v , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_struve`](../math.lm2#L233):**
 
@@ -3687,11 +3895,13 @@ math\cephes\struve(input_v input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_tan ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_tan`](../math.lm2#L458):**
 
@@ -3715,11 +3925,13 @@ math\cephes\tan(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_tandg ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_tandg`](../math.lm2#L463):**
 
@@ -3743,11 +3955,13 @@ math\cephes\tandg(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_tanh ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_tanh`](../math.lm2#L468):**
 
@@ -3775,13 +3989,15 @@ math\cephes\tanh(input_x)
 | `x` | `double` | — |
 | `err` | `@double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_threef0 ( double a , double b , double c , double x , double * err )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_threef0`](../math.lm2#L579):**
+**Форма вызова [`lmx_cephes_threef0`](../math.lm2#L589):**
 
 ```lm2
 math\cephes\threef0(input_a input_b input_c input_x input_err)
@@ -3803,11 +4019,13 @@ math\cephes\threef0(input_a input_b input_c input_x input_err)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_y0 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_y0`](../math.lm2#L473):**
 
@@ -3831,11 +4049,13 @@ math\cephes\y0(input_x)
 |---|---|---|
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_y1 ( double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_y1`](../math.lm2#L478):**
 
@@ -3860,13 +4080,15 @@ math\cephes\y1(input_x)
 | `n` | `int` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_yn ( int n , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_cephes_yn`](../math.lm2#L796):**
+**Форма вызова [`lmx_cephes_yn`](../math.lm2#L806):**
 
 ```lm2
 math\cephes\yn(input_n input_x)
@@ -3889,11 +4111,13 @@ math\cephes\yn(input_n input_x)
 | `v` | `double` | — |
 | `x` | `double` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 extern double lmx_cephes_yv ( double v , double x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Форма вызова [`lmx_cephes_yv`](../math.lm2#L239):**
 

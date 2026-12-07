@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_xoshiro.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [random](../bindings/random.lm2#L3121).
+Адаптеры: [random](../bindings/random.lm2#L3454).
 
 Версия: `author source snapshot 2026-11-25`.
 Записей: **8**; кандидатов вызова: **8**; scalar prototypes: **0**.

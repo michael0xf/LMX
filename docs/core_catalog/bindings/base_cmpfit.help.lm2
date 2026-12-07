@@ -4,6 +4,7 @@ C99Help_base_cmpfit:
     []char: component "base:cmpfit"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_cmpfit.lmx"
     []char: methodGuide "help/base_cmpfit.md#method-capi_093ab4309a828439"
     Brief:
@@ -70,14 +71,14 @@ C99Help_base_cmpfit:
     ---
     Examples:
         usage:
-            c.mp_func: funct
+            math\fit\cmpfit\mp_func: funct
             int: m
             int: npar
             @double: xall
-            @c.mp_par: pars
-            @c.mp_config: config
+            @math\fit\cmpfit\mp_par: pars
+            @math\fit\cmpfit\mp_config: config
             @: private_data
-            @c.mp_result: result
+            @math\fit\cmpfit\mp_result: result
             return: int
             run:
                 return: math\fit\mpfit(funct m npar xall pars config private_data result)
@@ -90,24 +91,24 @@ C99Help_base_cmpfit:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check the explicit missing-callback error before a fit can start."
         behavior:
-            c.mp_func: funct
+            math\fit\cmpfit\mp_func: funct
             int: m
             int: npar
             @double: xall
-            @c.mp_par: pars
-            @c.mp_config: config
+            @math\fit\cmpfit\mp_par: pars
+            @math\fit\cmpfit\mp_config: config
             @: private_data
-            @c.mp_result: result
+            @math\fit\cmpfit\mp_result: result
             return: int
             check:
-                c.mp_func: input00_00 funct
+                math\fit\cmpfit\mp_func: input00_00 funct
                 int: input00_01 m
                 int: input00_02 npar
                 @double: input00_03 xall
-                @c.mp_par: input00_04 pars
-                @c.mp_config: input00_05 config
+                @math\fit\cmpfit\mp_par: input00_04 pars
+                @math\fit\cmpfit\mp_config: input00_05 config
                 @: input00_06 private_data
-                @c.mp_result: input00_07 result
+                @math\fit\cmpfit\mp_result: input00_07 result
                 int: actual00 C99Help_base_cmpfit\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07)
                 if: actual00 != (-17)
                     return: 0

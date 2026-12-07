@@ -4,6 +4,7 @@ C99Help_media_jo_mp1:
     []char: component "media:jo_mp1"
     []char: revision "2026-12-06"
     []char: adapterFile "audio.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_jo_mp1.lmx"
     []char: methodGuide "help/media_jo_mp1.md#method-capi_dd7db9a5c2d6654c"
     Brief:
@@ -13,8 +14,8 @@ C99Help_media_jo_mp1:
         []char: nativeSymbol "jo_read_mp1"
         []char: cDeclaration "extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )"
         []char: nativeResult "bool"
-        []char: resultModel "c.bool"
-        []char: adapterResult "c.bool"
+        []char: resultModel "native_bool"
+        []char: adapterResult "native_bool"
         []char: version "1.00 (upstream date 2014-26-1)"
         []char: license "LicenseRef-Public-Domain-Jon-Olick"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -57,17 +58,17 @@ C99Help_media_jo_mp1:
             []char: meaning "Writable native int initialized to 99."
     ---
     Contracts:
-        ObserveOutputSamples :: (c.lmx_media_jo_mp1_readonly_void_076ce333ff: input0; int: input1; @@c.short: input2; @int: input3; @int: input4; @int: input5; c.bool: nativeResult; return: int)
+        ObserveOutputSamples :: (const_void_ptr: input0; int: input1; @@short: input2; @int: input3; @int: input4; @int: input5; native_bool: nativeResult; return: int)
     ---
     Examples:
         usage:
-            c.lmx_media_jo_mp1_readonly_void_076ce333ff: input
+            const_void_ptr: input
             int: inputSize
-            @@c.short: output
+            @@short: output
             @int: outputSize
             @int: hz
             @int: channels
-            return: c.bool
+            return: native_bool
             run:
                 return: audio\jo_read_mp1(input inputSize output outputSize hz channels)
     ---
@@ -84,9 +85,9 @@ C99Help_media_jo_mp1:
             []char: resultType "int"
             []char: expected "0"
         behavior:
-            c.lmx_media_jo_mp1_readonly_void_076ce333ff: input
+            const_void_ptr: input
             int: inputSize
-            @@c.short: output
+            @@short: output
             @int: outputSize
             @int: hz
             @int: channels
@@ -95,13 +96,13 @@ C99Help_media_jo_mp1:
             check:
                 throws: copy(@observeOutputSamples\throws)
                 @C99Help_media_jo_mp1\Contracts\ObserveOutputSamples: savedOutputSamples observeOutputSamples
-                c.lmx_media_jo_mp1_readonly_void_076ce333ff: input00_00 input
+                const_void_ptr: input00_00 input
                 int: input00_01 inputSize
-                @@c.short: input00_02 output
+                @@short: input00_02 output
                 @int: input00_03 outputSize
                 @int: input00_04 hz
                 @int: input00_05 channels
-                c.bool: actual00 C99Help_media_jo_mp1\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
+                native_bool: actual00 C99Help_media_jo_mp1\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05)
                 if: actual00 != (0)
                     return: 0
                 int: observed0OutputSamples savedOutputSamples(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 actual00)

@@ -4,6 +4,7 @@ C99Help_media_jo_mpeg:
     []char: component "media:jo_mpeg"
     []char: revision "2026-12-06"
     []char: adapterFile "video.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_jo_mpeg.lmx"
     []char: methodGuide "help/media_jo_mpeg.md#method-capi_4b1df25f0240a045"
     Brief:
@@ -59,15 +60,15 @@ C99Help_media_jo_mpeg:
             []char: valueNotation "30"
     ---
     Contracts:
-        ObserveSequenceStartCode :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: u32)
-        ObserveHeaderWidth :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: int)
-        ObserveHeaderHeight :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: int)
-        ObserveFrameRateByte :: (@c.FILE: input0; c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input1; int: input2; int: input3; int: input4; return: u8)
+        ObserveSequenceStartCode :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: uint32_t)
+        ObserveHeaderWidth :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveHeaderHeight :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: int)
+        ObserveFrameRateByte :: (@FILE: input0; const_uchar_ptr: input1; int: input2; int: input3; int: input4; return: uint8_t)
     ---
     Examples:
         usage:
-            @c.FILE: fp
-            c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+            @FILE: fp
+            const_uchar_ptr: rgbx
             int: width
             int: height
             int: fps
@@ -84,7 +85,7 @@ C99Help_media_jo_mpeg:
         observationSequenceStartCode:
             []char: argument "observeSequenceStartCode"
             []char: meaning "Read the first four output bytes as a big-endian integer; 435 is 0x000001B3."
-            []char: resultType "u32"
+            []char: resultType "uint32_t"
             []char: expected "435"
         observationHeaderWidth:
             []char: argument "observeHeaderWidth"
@@ -99,11 +100,11 @@ C99Help_media_jo_mpeg:
         observationFrameRateByte:
             []char: argument "observeFrameRateByte"
             []char: meaning "For fps=30 the implementation writes 0x15 at byte7."
-            []char: resultType "u8"
+            []char: resultType "uint8_t"
             []char: expected "21"
         behavior:
-            @c.FILE: fp
-            c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: rgbx
+            @FILE: fp
+            const_uchar_ptr: rgbx
             int: width
             int: height
             int: fps
@@ -118,13 +119,13 @@ C99Help_media_jo_mpeg:
                 @C99Help_media_jo_mpeg\Contracts\ObserveHeaderWidth: savedHeaderWidth observeHeaderWidth
                 @C99Help_media_jo_mpeg\Contracts\ObserveHeaderHeight: savedHeaderHeight observeHeaderHeight
                 @C99Help_media_jo_mpeg\Contracts\ObserveFrameRateByte: savedFrameRateByte observeFrameRateByte
-                @c.FILE: input00_00 fp
-                c.lmx_media_jo_mpeg_readonly_unsigned_char_f938239db2: input00_01 rgbx
+                @FILE: input00_00 fp
+                const_uchar_ptr: input00_01 rgbx
                 int: input00_02 width
                 int: input00_03 height
                 int: input00_04 fps
                 C99Help_media_jo_mpeg\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04)
-                u32: observed0SequenceStartCode savedSequenceStartCode(input00_00 input00_01 input00_02 input00_03 input00_04)
+                uint32_t: observed0SequenceStartCode savedSequenceStartCode(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0SequenceStartCode != (435)
                     return: 0
                 int: observed0HeaderWidth savedHeaderWidth(input00_00 input00_01 input00_02 input00_03 input00_04)
@@ -133,7 +134,7 @@ C99Help_media_jo_mpeg:
                 int: observed0HeaderHeight savedHeaderHeight(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0HeaderHeight != (16)
                     return: 0
-                u8: observed0FrameRateByte savedFrameRateByte(input00_00 input00_01 input00_02 input00_03 input00_04)
+                uint8_t: observed0FrameRateByte savedFrameRateByte(input00_00 input00_01 input00_02 input00_03 input00_04)
                 if: observed0FrameRateByte != (21)
                     return: 0
                 return: 1

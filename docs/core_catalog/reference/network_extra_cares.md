@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/network_extra_cares.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\dns](../bindings/net.lm2#L4245).
+Адаптеры: [net\dns](../bindings/net.lm2#L5365).
 
 Версия: `1.34.9`.
 Записей: **206**; кандидатов вызова: **139**; scalar prototypes: **4**.

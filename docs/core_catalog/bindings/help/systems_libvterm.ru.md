@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `builder` | `c.lmx_systems_libvterm_readonly_struct_VTermBuilder_a300f84264` | — |
+| `builder` | `@const_struct_VTermBuilder` | — |
+
+**Тип результата LMX:** `@VTerm`.
 
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
@@ -21,9 +23,9 @@ VTerm * vterm_build ( const struct VTermBuilder * builder )
 
 Удобный макрос для значений по умолчанию из field компоновщика.
 
-**Native result:** `VTerm *`.
+**Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_build`](../ui.lm2#L10775):**
+**Форма вызова [`vterm_build`](../ui.lm2#L13521):**
 
 ```lm2
 ui\terminal\libvterm\vterm_build(input_builder)
@@ -48,9 +50,9 @@ ui\terminal\libvterm\vterm_build(input_builder)
 void vterm_check_version ( int major , int minor )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_check_version`](../ui.lm2#L10786):**
+**Форма вызова [`vterm_check_version`](../ui.lm2#L12725):**
 
 ```lm2
 ui\terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -70,8 +72,8 @@ ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.VTermColor` | — |
-| `idx` | `c.uint8_t` | — |
+| `col` | `@VTermColor` | — |
+| `idx` | `uint8_t` | — |
 
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
@@ -79,9 +81,9 @@ static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 
 Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_indexed`](../ui.lm2#L11051):**
+**Форма вызова [`vterm_color_indexed`](../ui.lm2#L12813):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
@@ -99,8 +101,10 @@ ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `b` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `a` | `@const_VTermColor` | — |
+| `b` | `@const_VTermColor` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
@@ -108,9 +112,9 @@ int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 
 Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L10733):**
+**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L13510):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -128,10 +132,10 @@ ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.VTermColor` | — |
-| `red` | `c.uint8_t` | — |
-| `green` | `c.uint8_t` | — |
-| `blue` | `c.uint8_t` | — |
+| `col` | `@VTermColor` | — |
+| `red` | `uint8_t` | — |
+| `green` | `uint8_t` | — |
+| `blue` | `uint8_t` | — |
 
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
@@ -139,9 +143,9 @@ static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t gr
 
 Создает новый instance VTermColor, представляющий заданные значения RGB.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_rgb`](../ui.lm2#L11067):**
+**Форма вызова [`vterm_color_rgb`](../ui.lm2#L12829):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
@@ -159,18 +163,18 @@ ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `c.VTermRect` | — |
-| `src` | `c.VTermRect` | — |
-| `copycell` | `c.lmx_systems_libvterm_void_VTermPos_dest_VTermPos_src_void_user_7ad30b8e87` | — |
+| `dest` | `VTermRect` | — |
+| `src` | `VTermRect` | — |
+| `copycell` | `vterm_copy_cells_copycell_callback` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( VTermPos dest , VTermPos src , void * user ) , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_copy_cells`](../ui.lm2#L10826):**
+**Форма вызова [`vterm_copy_cells`](../ui.lm2#L12765):**
 
 ```lm2
 ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -190,13 +194,13 @@ ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_free ( VTerm * vt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -214,7 +218,7 @@ void vterm_free ( VTerm * vt )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_free`](../ui.lm2#L11466):**
+**Форма вызова [`vterm_free`](../ui.lm2#L13405):**
 
 ```lm2
 ui\terminal\libvterm\vterm_free(input_vt)
@@ -234,15 +238,17 @@ ui\terminal\libvterm\vterm_free(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `attr` | `c.VTermAttr` | — |
+| `attr` | `VTermAttr` | — |
+
+**Тип результата LMX:** `VTermValueType`.
 
 ```c
 VTermValueType vterm_get_attr_type ( VTermAttr attr )
 ```
 
-**Native result:** `VTermValueType`.
+**Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L10697):**
+**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L12421):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -262,15 +268,17 @@ ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prop` | `c.VTermProp` | — |
+| `prop` | `VTermProp` | — |
+
+**Тип результата LMX:** `VTermValueType`.
 
 ```c
 VTermValueType vterm_get_prop_type ( VTermProp prop )
 ```
 
-**Native result:** `VTermValueType`.
+**Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L10720):**
+**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L12514):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -290,7 +298,7 @@ ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
 | `rowsp` | `@int` | — |
 | `colsp` | `@int` | — |
 
@@ -298,9 +306,9 @@ ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_get_size`](../ui.lm2#L11022):**
+**Форма вызова [`vterm_get_size`](../ui.lm2#L13369):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -320,15 +328,17 @@ ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_get_utf8 ( const VTerm * vt )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_get_utf8`](../ui.lm2#L10743):**
+**Форма вызова [`vterm_get_utf8`](../ui.lm2#L13476):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_utf8(input_vt)
@@ -348,15 +358,17 @@ ui\terminal\libvterm\vterm_get_utf8(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `bytes` | `c.lmx_systems_libvterm_readonly_char_397309c12c` | — |
+| `vt` | `@VTerm` | — |
+| `bytes` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_input_write ( VTerm * vt , const char * bytes , size_t len )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -378,7 +390,7 @@ vterm_free(vt);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_input_write`](../ui.lm2#L11335):**
+**Форма вызова [`vterm_input_write`](../ui.lm2#L13071):**
 
 ```lm2
 ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -398,15 +410,15 @@ ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_keyboard_end_paste ( VTerm * vt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L11471):**
+**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L13410):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -426,17 +438,17 @@ ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `key` | `c.VTermKey` | — |
-| `mod` | `c.VTermModifier` | — |
+| `vt` | `@VTerm` | — |
+| `key` | `VTermKey` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L11295):**
+**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L13057):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -456,15 +468,15 @@ ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 
 ```c
 void vterm_keyboard_start_paste ( VTerm * vt )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L11476):**
+**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L13415):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -484,17 +496,17 @@ ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `c` | `c.uint32_t` | — |
-| `mod` | `c.VTermModifier` | — |
+| `vt` | `@VTerm` | — |
+| `c` | `uint32_t` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L11348):**
+**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L13192):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -514,18 +526,18 @@ ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `button` | `int` | — |
-| `pressed` | `c.bool` | — |
-| `mod` | `c.VTermModifier` | — |
+| `pressed` | `native_bool` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier mod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_button`](../ui.lm2#L11374):**
+**Форма вызова [`vterm_mouse_button`](../ui.lm2#L13125):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -545,18 +557,18 @@ ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `row` | `int` | — |
 | `col` | `int` | — |
-| `mod` | `c.VTermModifier` | — |
+| `mod` | `VTermModifier` | — |
 
 ```c
 void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_move`](../ui.lm2#L11402):**
+**Форма вызова [`vterm_mouse_move`](../ui.lm2#L13110):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -579,13 +591,15 @@ ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 
+**Тип результата LMX:** `@VTerm`.
+
 ```c
 VTerm * vterm_new ( int rows , int cols )
 ```
 
 Удобный ярлык для случаев по умолчанию
 
-**Native result:** `VTerm *`.
+**Нативный результат:** `VTerm *`.
 
 **Фрагмент исходного примера:**
 
@@ -607,7 +621,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_new`](../ui.lm2#L10798):**
+**Форма вызова [`vterm_new`](../ui.lm2#L12737):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new(input_rows input_cols)
@@ -627,8 +641,10 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 |---|---|---|
 | `rows` | `int` | — |
 | `cols` | `int` | — |
-| `funcs` | `@c.VTermAllocatorFunctions` | — |
+| `funcs` | `@VTermAllocatorFunctions` | — |
 | `allocdata` | `@` | — |
+
+**Тип результата LMX:** `@VTerm`.
 
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
@@ -636,9 +652,9 @@ VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions
 
 Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
-**Native result:** `VTerm *`.
+**Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L11039):**
+**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L12801):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -656,15 +672,17 @@ ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**Тип результата LMX:** `@VTermScreen`.
 
 ```c
 VTermScreen * vterm_obtain_screen ( VTerm * vt )
 ```
 
-**Native result:** `VTermScreen *`.
+**Нативный результат:** `VTermScreen *`.
 
-**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L11449):**
+**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L13388):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -684,15 +702,17 @@ ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**Тип результата LMX:** `@VTermState`.
 
 ```c
 VTermState * vterm_obtain_state ( VTerm * vt )
 ```
 
-**Native result:** `VTermState *`.
+**Нативный результат:** `VTermState *`.
 
-**Форма вызова [`vterm_obtain_state`](../ui.lm2#L11458):**
+**Форма вызова [`vterm_obtain_state`](../ui.lm2#L13397):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_state(input_vt)
@@ -712,15 +732,17 @@ ui\terminal\libvterm\vterm_obtain_state(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_current ( const VTerm * vt )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L10752):**
+**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L13485):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -740,15 +762,17 @@ ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L10757):**
+**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L13490):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -768,7 +792,9 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `c.lmx_systems_libvterm_readonly_VTerm_45aa829726` | — |
+| `vt` | `@const_VTerm` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
@@ -776,9 +802,9 @@ size_t vterm_output_get_buffer_size ( const VTerm * vt )
 
 Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L10764):**
+**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L13497):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -796,9 +822,11 @@ ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `buffer` | `@char` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
@@ -806,9 +834,9 @@ size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 
 Это тоже
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_read`](../ui.lm2#L11430):**
+**Форма вызова [`vterm_output_read`](../ui.lm2#L13166):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -826,17 +854,17 @@ ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `func` | `@c.VTermOutputCallback` | — |
+| `vt` | `@VTerm` | — |
+| `func` | `@VTermOutputCallback` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L11415):**
+**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L13151):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -856,15 +884,17 @@ ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * vterm_parser_get_cbdata ( VTerm * vt )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L11440):**
+**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L13379):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -884,15 +914,15 @@ ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermParserCallbacks_2bd0a4d1b5` | — |
+| `vt` | `@VTerm` | — |
+| `callbacks` | `@const_VTermParserCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_parser_set_callbacks ( VTerm * vt , const VTermParserCallbacks * callbacks , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -914,7 +944,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L11321):**
+**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L13179):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -934,8 +964,8 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
-| `emit` | `c.bool` | — |
+| `vt` | `@VTerm` | — |
+| `emit` | `native_bool` | — |
 
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
@@ -943,7 +973,7 @@ void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
 
 Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -965,7 +995,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L11308):**
+**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L13138):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -983,8 +1013,10 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.VTermPos` | — |
-| `b` | `c.VTermPos` | — |
+| `a` | `VTermPos` | — |
+| `b` | `VTermPos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
@@ -992,9 +1024,9 @@ static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 
 упорядочить точки по порядку потока на экране
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L10710):**
+**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L12494):**
 
 ```lm2
 ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
@@ -1012,8 +1044,10 @@ ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `c.VTermRect` | — |
-| `p` | `c.VTermPos` | — |
+| `r` | `VTermRect` | — |
+| `p` | `VTermPos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
@@ -1021,9 +1055,9 @@ static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 
 true, если прямоугольник содержит точку
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_rect_contains`](../ui.lm2#L10811):**
+**Форма вызова [`vterm_rect_contains`](../ui.lm2#L12750):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
@@ -1041,7 +1075,7 @@ ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rect` | `@c.VTermRect` | — |
+| `rect` | `@VTermRect` | — |
 | `row_delta` | `int` | — |
 | `col_delta` | `int` | — |
 
@@ -1051,9 +1085,9 @@ static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_
 
 переместить прямоугольник
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_rect_move`](../ui.lm2#L11081):**
+**Форма вызова [`vterm_rect_move`](../ui.lm2#L12843):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
@@ -1071,8 +1105,8 @@ ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `col` | `@c.VTermColor` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `col` | `@VTermColor` | — |
 
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
@@ -1080,9 +1114,9 @@ void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor
 
 То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L10884):**
+**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L13231):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -1100,7 +1134,7 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 | `altscreen` | `int` | — |
 
 ```c
@@ -1109,9 +1143,9 @@ void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 
 Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L11155):**
+**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L12866):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -1129,16 +1163,16 @@ ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `reflow` | `c.bool` | — |
+| `screen` | `@VTermScreen` | — |
+| `reflow` | `native_bool` | — |
 
 ```c
 void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L11103):**
+**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L12887):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -1158,15 +1192,15 @@ ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 
 ```c
 void vterm_screen_flush_damage ( VTermScreen * screen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L11499):**
+**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L13438):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1186,18 +1220,20 @@ ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `extent` | `@c.VTermRect` | — |
-| `pos` | `c.VTermPos` | — |
-| `attrs` | `c.VTermAttrMask` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `extent` | `@VTermRect` | — |
+| `pos` | `VTermPos` | — |
+| `attrs` | `VTermAttrMask` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * extent , VTermPos pos , VTermAttrMask attrs )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L10900):**
+**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L13247):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -1217,15 +1253,17 @@ ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * vterm_screen_get_cbdata ( VTermScreen * screen )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L11486):**
+**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L13425):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -1245,9 +1283,11 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `pos` | `c.VTermPos` | — |
-| `cell` | `@c.VTermScreenCell` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `pos` | `VTermPos` | — |
+| `cell` | `@VTermScreenCell` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
@@ -1255,9 +1295,9 @@ int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScr
 
 Копирование внутреннего представления ячейки экрана во внешнее
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L10872):**
+**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L13219):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1275,10 +1315,12 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `chars` | `@c.uint32_t` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `chars` | `@uint32_t` | — |
 | `len` | `size_t` | — |
-| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
+| `rect` | `const_VTermRect` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
@@ -1286,9 +1328,9 @@ size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , 
 
 Ни одна из этих function NUL-завершает buffer
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L10917):**
+**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L13280):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1306,18 +1348,20 @@ ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
+| `screen` | `@const_VTermScreen` | — |
 | `str` | `@char` | — |
 | `len` | `size_t` | — |
-| `rect` | `c.lmx_systems_libvterm_readonly_VTermRect_8b72588425` | — |
+| `rect` | `const_VTermRect` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t len , const VTermRect rect )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L10933):**
+**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L13263):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1337,15 +1381,17 @@ ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L11491):**
+**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L13430):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -1365,16 +1411,18 @@ ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `c.lmx_systems_libvterm_readonly_VTermScreen_ec2b3bcfd6` | — |
-| `pos` | `c.VTermPos` | — |
+| `screen` | `@const_VTermScreen` | — |
+| `pos` | `VTermPos` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L10857):**
+**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L13204):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -1394,16 +1442,16 @@ ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
+| `screen` | `@VTermScreen` | — |
 | `hard` | `int` | — |
 
 ```c
 void vterm_screen_reset ( VTermScreen * screen , int hard )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_reset`](../ui.lm2#L11165):**
+**Форма вызова [`vterm_screen_reset`](../ui.lm2#L12876):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -1423,17 +1471,17 @@ ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermScreenCallbacks_3ac22c13c6` | — |
+| `screen` | `@VTermScreen` | — |
+| `callbacks` | `@const_VTermScreenCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallbacks * callbacks , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L11130):**
+**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L12914):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -1453,16 +1501,16 @@ ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `size` | `c.VTermDamageSize` | — |
+| `screen` | `@VTermScreen` | — |
+| `size` | `VTermDamageSize` | — |
 
 ```c
 void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L11092):**
+**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L12854):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -1482,9 +1530,9 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `screen` | `@VTermScreen` | — |
+| `default_fg` | `@const_VTermColor` | — |
+| `default_bg` | `@const_VTermColor` | — |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1492,9 +1540,9 @@ void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor *
 
 Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L11117):**
+**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L12901):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -1512,17 +1560,17 @@ ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@c.VTermScreen` | — |
-| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `screen` | `@VTermScreen` | — |
+| `fallbacks` | `@const_VTermStateFallbacks` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTermStateFallbacks * fallbacks , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L11143):**
+**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12927):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -1542,20 +1590,20 @@ ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rect` | `c.VTermRect` | — |
+| `rect` | `VTermRect` | — |
 | `downward` | `int` | — |
 | `rightward` | `int` | — |
-| `moverect` | `c.lmx_systems_libvterm_int_VTermRect_src_VTermRect_dest_void_user_c0d333cc58` | — |
-| `eraserect` | `c.lmx_systems_libvterm_int_VTermRect_rect_int_selective_void_user_fa025860b8` | — |
+| `moverect` | `vterm_scroll_rect_moverect_callback` | — |
+| `eraserect` | `vterm_scroll_rect_eraserect_callback` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( * moverect ) ( VTermRect src , VTermRect dest , void * user ) , int ( * eraserect ) ( VTermRect rect , int selective , void * user ) , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L10845):**
+**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L12784):**
 
 ```lm2
 ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1575,7 +1623,7 @@ ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `rows` | `int` | — |
 | `cols` | `int` | — |
 
@@ -1583,9 +1631,9 @@ ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 void vterm_set_size ( VTerm * vt , int rows , int cols )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_set_size`](../ui.lm2#L11387):**
+**Форма вызова [`vterm_set_size`](../ui.lm2#L13095):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -1605,14 +1653,14 @@ ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@c.VTerm` | — |
+| `vt` | `@VTerm` | — |
 | `is_utf8` | `int` | — |
 
 ```c
 void vterm_set_utf8 ( VTerm * vt , int is_utf8 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1634,7 +1682,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Файл с текстом и экранированными последовательностями либо stdin; тестовые двоичные и медиафайлы не требуются.
 
-**Форма вызова [`vterm_set_utf8`](../ui.lm2#L11359):**
+**Форма вызова [`vterm_set_utf8`](../ui.lm2#L13082):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1654,8 +1702,8 @@ ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
-| `col` | `@c.VTermColor` | — это pointer на instance VTermColor, который необходимо преобразовать в цвет RGB. |
+| `state` | `@const_VTermState` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
+| `col` | `@VTermColor` | — это pointer на instance VTermColor, который необходимо преобразовать в цвет RGB. |
 
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
@@ -1663,9 +1711,9 @@ void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * 
 
 Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L10998):**
+**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L13332):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -1683,15 +1731,15 @@ ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 
 ```c
 void vterm_state_focus_in ( VTermState * state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L11522):**
+**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L13461):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1711,15 +1759,15 @@ ui\terminal\libvterm\vterm_state_focus_in(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 
 ```c
 void vterm_state_focus_out ( VTermState * state )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L11527):**
+**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L13466):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1739,15 +1787,17 @@ ui\terminal\libvterm\vterm_state_focus_out(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * vterm_state_get_cbdata ( VTermState * state )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L11509):**
+**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L13448):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -1767,16 +1817,16 @@ ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `cursorpos` | `@c.VTermPos` | — |
+| `state` | `@const_VTermState` | — |
+| `cursorpos` | `@VTermPos` | — |
 
 ```c
 void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L11009):**
+**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L13356):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -1796,17 +1846,17 @@ ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `default_fg` | `@c.VTermColor` | — |
-| `default_bg` | `@c.VTermColor` | — |
+| `state` | `@const_VTermState` | — |
+| `default_fg` | `@VTermColor` | — |
+| `default_bg` | `@VTermColor` | — |
 
 ```c
 void vterm_state_get_default_colors ( const VTermState * state , VTermColor * default_fg , VTermColor * default_bg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L10985):**
+**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L13345):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -1826,16 +1876,18 @@ ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `state` | `@const_VTermState` | — |
 | `row` | `int` | — |
+
+**Тип результата LMX:** `@const_VTermLineInfo`.
 
 ```c
 const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )
 ```
 
-**Native result:** `const VTermLineInfo *`.
+**Нативный результат:** `const VTermLineInfo *`.
 
-**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L10959):**
+**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L13306):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -1855,17 +1907,17 @@ ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
+| `state` | `@const_VTermState` | — |
 | `index` | `int` | — |
-| `col` | `@c.VTermColor` | — |
+| `col` | `@VTermColor` | — |
 
 ```c
 void vterm_state_get_palette_color ( const VTermState * state , int index , VTermColor * col )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L10972):**
+**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L13319):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -1885,17 +1937,19 @@ ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `c.lmx_systems_libvterm_readonly_VTermState_a62c68f072` | — |
-| `attr` | `c.VTermAttr` | — |
-| `val` | `@c.VTermValue` | — |
+| `state` | `@const_VTermState` | — |
+| `attr` | `VTermAttr` | — |
+| `val` | `@VTermValue` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermValue * val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L10947):**
+**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L13294):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -1915,15 +1969,17 @@ ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L11514):**
+**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L13453):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -1943,16 +1999,16 @@ ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `hard` | `int` | — |
 
 ```c
 void vterm_state_reset ( VTermState * state , int hard )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_reset`](../ui.lm2#L11269):**
+**Форма вызова [`vterm_state_reset`](../ui.lm2#L12975):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -1972,17 +2028,17 @@ ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `mask` | `c.VTermSelectionMask` | — |
-| `frag` | `c.VTermStringFragment` | — |
+| `state` | `@VTermState` | — |
+| `mask` | `VTermSelectionMask` | — |
+| `frag` | `VTermStringFragment` | — |
 
 ```c
 void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask , VTermStringFragment frag )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L11192):**
+**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L12954):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2002,16 +2058,16 @@ ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_fra
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `bold_is_highbright` | `int` | — |
 
 ```c
 void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbright )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L11259):**
+**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L12965):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2031,17 +2087,17 @@ ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermStateCallbacks_e8732e562f` | — |
+| `state` | `@VTermState` | — |
+| `callbacks` | `@const_VTermStateCallbacks` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks * callbacks , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L11235):**
+**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L13031):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2061,17 +2117,17 @@ ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `default_fg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
-| `default_bg` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `state` | `@VTermState` | — |
+| `default_fg` | `@const_VTermColor` | — |
+| `default_bg` | `@const_VTermColor` | — |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L11205):**
+**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L13001):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -2091,17 +2147,17 @@ ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
+| `state` | `@VTermState` | — |
 | `index` | `int` | — |
-| `col` | `c.lmx_systems_libvterm_readonly_VTermColor_ee44e2df15` | — |
+| `col` | `@const_VTermColor` | — |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L11282):**
+**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L12988):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -2121,8 +2177,8 @@ ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `callbacks` | `c.lmx_systems_libvterm_readonly_VTermSelectionCallbacks_210dcf155b` | — |
+| `state` | `@VTermState` | — |
+| `callbacks` | `@const_VTermSelectionCallbacks` | — |
 | `user` | `@` | — |
 | `buffer` | `@char` | — |
 | `buflen` | `size_t` | — |
@@ -2131,9 +2187,9 @@ ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelectionCallbacks * callbacks , void * user , char * buffer , size_t buflen )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L11222):**
+**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L13018):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2153,17 +2209,19 @@ ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `prop` | `c.VTermProp` | — |
-| `val` | `@c.VTermValue` | — |
+| `state` | `@VTermState` | — |
+| `prop` | `VTermProp` | — |
+| `val` | `@VTermValue` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue * val )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L11179):**
+**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L12941):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2183,17 +2241,17 @@ ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@c.VTermState` | — |
-| `fallbacks` | `c.lmx_systems_libvterm_readonly_VTermStateFallbacks_cd2049faaa` | — |
+| `state` | `@VTermState` | — |
+| `fallbacks` | `@const_VTermStateFallbacks` | — |
 | `user` | `@` | — |
 
 ```c
 void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermStateFallbacks * fallbacks , void * user )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L11248):**
+**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L13044):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)

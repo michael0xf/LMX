@@ -2,20 +2,20 @@ include: "abi_value_bridge.h"
 include: "<stdlib.h>"
 BridgeAbiI64Read:
     @BridgeAbi\Integer: source
-    return: i64
+    return: int64_t
     read:
         throws: BridgeAbiError
         []char: text source\decimal
         @: fields sys\descriptor(text)
         @char: bytes (cast: (@char) \(fields\storage))
-        i64: value 0
+        int64_t: value 0
         int: status c.lmx_abi_read_i64(bytes, length(text), (@value))
         if: status != 0
             throw: BridgeAbiError(status "Integer does not fit int64_t")
         return: value
 ---
 BridgeAbiI64Write:
-    i64: value
+    int64_t: value
     return: @BridgeAbi\Integer
     write:
         throws: BridgeAbiError

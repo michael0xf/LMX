@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | #nestegg context, который нужно освободить.  @см. nestegg_init |
+| `context` | `@nestegg` | #nestegg context, который нужно освободить.  @см. nestegg_init |
 
 ```c
 void nestegg_destroy ( nestegg * context )
@@ -21,9 +21,9 @@ void nestegg_destroy ( nestegg * context )
 
 Уничтожьте context гнезда и освободите связанную memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nestegg_destroy`](../video.lm2#L2627):**
+**Форма вызова [`nestegg_destroy`](../video.lm2#L3047):**
 
 ```lm2
 video\nestegg\nestegg_destroy(input_context)
@@ -41,8 +41,10 @@ video\nestegg\nestegg_destroy(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `duration` | `@c.uint64_t` | Хранение на запрошенный период. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `duration` | `@uint64_t` | Хранение на запрошенный период. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_duration ( nestegg * context , uint64_t * duration )
@@ -53,7 +55,7 @@ int nestegg_duration ( nestegg * context , uint64_t * duration )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_duration`](../video.lm2#L2343):**
+**Форма вызова [`nestegg_duration`](../video.lm2#L2704):**
 
 ```lm2
 video\nestegg\nestegg_duration(input_context input_duration)
@@ -71,7 +73,7 @@ video\nestegg\nestegg_duration(input_context input_duration)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | #nestegg_packet будет освобожден. @см. nestegg_read_packet |
+| `packet` | `@nestegg_packet` | #nestegg_packet будет освобожден. @см. nestegg_read_packet |
 
 ```c
 void nestegg_free_packet ( nestegg_packet * packet )
@@ -79,9 +81,9 @@ void nestegg_free_packet ( nestegg_packet * packet )
 
 Уничтожьте nestegg_packet и освободите связанную memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`nestegg_free_packet`](../video.lm2#L2660):**
+**Форма вызова [`nestegg_free_packet`](../video.lm2#L3080):**
 
 ```lm2
 video\nestegg\nestegg_free_packet(input_packet)
@@ -99,12 +101,14 @@ video\nestegg\nestegg_free_packet(input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `cluster_num` | `unsigned` | Номер кластера, отсчитываемый от нуля; порядок их появления в репликах. |
-| `max_offset` | `c.int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
-| `start_pos` | `@c.int64_t` | Начальное offset кластера. -1 означает несуществующий. |
-| `end_pos` | `@c.int64_t` | Начальное offset кластера. -1 означает несуществующий или последний кластер. |
-| `tstamp` | `@c.uint64_t` | Начальная timestamp кластера. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `cluster_num` | `uint` | Номер кластера, отсчитываемый от нуля; порядок их появления в репликах. |
+| `max_offset` | `int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
+| `start_pos` | `@int64_t` | Начальное offset кластера. -1 означает несуществующий. |
+| `end_pos` | `@int64_t` | Начальное offset кластера. -1 означает несуществующий или последний кластер. |
+| `tstamp` | `@uint64_t` | Начальная timestamp кластера. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
@@ -115,7 +119,7 @@ int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_get_cue_point`](../video.lm2#L2442):**
+**Форма вызова [`nestegg_get_cue_point`](../video.lm2#L2821):**
 
 ```lm2
 video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_offset input_start_pos input_end_pos input_tstamp)
@@ -133,7 +137,9 @@ video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_has_cues ( nestegg * context )
@@ -144,7 +150,7 @@ int nestegg_has_cues ( nestegg * context )
 **Результат:** 0 В СМИ нет никаких намеков.
 1 В СМИ есть подсказки.
 
-**Форма вызова [`nestegg_has_cues`](../video.lm2#L2611):**
+**Форма вызова [`nestegg_has_cues`](../video.lm2#L3031):**
 
 ```lm2
 video\nestegg\nestegg_has_cues(input_context)
@@ -162,10 +168,12 @@ video\nestegg\nestegg_has_cues(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@@c.nestegg` | storage для нового context Nestegg.  @см. nestegg_destroy |
-| `io` | `c.nestegg_io` | Предоставленный пользователем context IO. |
-| `callback` | `c.nestegg_log` | Необязательный pointer callback журнала.  Может быть NULL. |
-| `max_offset` | `c.int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
+| `context` | `@@nestegg` | storage для нового context Nestegg.  @см. nestegg_destroy |
+| `io` | `nestegg_io` | Предоставленный пользователем context IO. |
+| `callback` | `nestegg_log` | Необязательный pointer callback журнала.  Может быть NULL. |
+| `max_offset` | `int64_t` | Необязательное максимальное offset для чтения. Установите -1 для игнорирования. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
@@ -176,7 +184,7 @@ int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , 
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_init`](../video.lm2#L2599):**
+**Форма вызова [`nestegg_init`](../video.lm2#L2959):**
 
 ```lm2
 video\nestegg\nestegg_init(input_context input_io input_callback input_max_offset)
@@ -194,8 +202,10 @@ video\nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `offset` | `c.uint64_t` | Абсолютное offset в byte. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `offset` | `uint64_t` | Абсолютное offset в byte. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_offset_seek ( nestegg * context , uint64_t offset )
@@ -206,7 +216,7 @@ Seek to `offset.` Stream будет искать прямое offset. Долже
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_offset_seek`](../video.lm2#L2160):**
+**Форма вызова [`nestegg_offset_seek`](../video.lm2#L2780):**
 
 ```lm2
 video\nestegg\nestegg_offset_seek(input_context input_offset)
@@ -224,10 +234,12 @@ video\nestegg\nestegg_offset_seek(input_context input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `id` | `unsigned` | Специальный идентификатор кодека. Для VP8 используйте 1, чтобы получить закодированный frame VP8, содержащий альфа-канал в плоскости Y. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `id` | `uint` | Специальный идентификатор кодека. Для VP8 используйте 1, чтобы получить закодированный frame VP8, содержащий альфа-канал в плоскости Y. |
+| `data` | `@@uchar` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
 | `length` | `@size_t` | storage для запрошенного размера данных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
@@ -238,7 +250,7 @@ int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id ,
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_additional_data`](../video.lm2#L2311):**
+**Форма вызова [`nestegg_packet_additional_data`](../video.lm2#L2642):**
 
 ```lm2
 video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data input_length)
@@ -256,8 +268,10 @@ video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | storage для количества запрошенных фрагментов. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `count` | `@uint` | storage для количества запрошенных фрагментов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
@@ -268,7 +282,7 @@ int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_count`](../video.lm2#L2208):**
+**Форма вызова [`nestegg_packet_count`](../video.lm2#L2581):**
 
 ```lm2
 video\nestegg\nestegg_packet_count(input_packet input_count)
@@ -286,10 +300,12 @@ video\nestegg\nestegg_packet_count(input_packet input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `item` | `unsigned` | Номер элемента фрагмента, отсчитываемый от нуля. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `item` | `uint` | Номер элемента фрагмента, отсчитываемый от нуля. |
+| `data` | `@@uchar` | storage для запрошенного pointer данных. Данные принадлежат packet #nestegg_packet. |
 | `length` | `@size_t` | storage для запрошенного размера данных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
@@ -300,7 +316,7 @@ int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_data`](../video.lm2#L2329):**
+**Форма вызова [`nestegg_packet_data`](../video.lm2#L2660):**
 
 ```lm2
 video\nestegg\nestegg_packet_data(input_packet input_item input_data input_length)
@@ -318,8 +334,10 @@ video\nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `discard_padding` | `@c.int64_t` | pointer для сохранения отбрасываемого заполнения. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `discard_padding` | `@int64_t` | pointer для сохранения отбрасываемого заполнения. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
@@ -330,7 +348,7 @@ int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_discard_padding`](../video.lm2#L2235):**
+**Форма вызова [`nestegg_packet_discard_padding`](../video.lm2#L2539):**
 
 ```lm2
 video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
@@ -348,8 +366,10 @@ video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `duration` | `@c.uint64_t` | Хранение на запрошенную продолжительность в наносекундах. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `duration` | `@uint64_t` | Хранение на запрошенную продолжительность в наносекундах. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
@@ -360,7 +380,7 @@ int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_duration`](../video.lm2#L2277):**
+**Форма вызова [`nestegg_packet_duration`](../video.lm2#L2608):**
 
 ```lm2
 video\nestegg\nestegg_packet_duration(input_packet input_duration)
@@ -378,7 +398,9 @@ video\nestegg\nestegg_packet_duration(input_packet input_duration)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_encryption ( nestegg_packet * packet )
@@ -392,7 +414,7 @@ int nestegg_packet_encryption ( nestegg_packet * packet )
 #NESTEGG_PACKET_HAS_SIGNAL_BYTE_PARTITIONED Набор разбитых bit, информация о шифровании и разделении считывается из packet.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_encryption`](../video.lm2#L2643):**
+**Форма вызова [`nestegg_packet_encryption`](../video.lm2#L3063):**
 
 ```lm2
 video\nestegg\nestegg_packet_encryption(input_packet)
@@ -410,8 +432,10 @@ video\nestegg\nestegg_packet_encryption(input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `end_offset` | `@c.int64_t` | Хранение запрошенного offset. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `end_offset` | `@int64_t` | Хранение запрошенного offset. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
@@ -422,7 +446,7 @@ int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_end_offset`](../video.lm2#L2250):**
+**Форма вызова [`nestegg_packet_end_offset`](../video.lm2#L2554):**
 
 ```lm2
 video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
@@ -440,7 +464,9 @@ video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_has_keyframe ( nestegg_packet * packet )
@@ -453,7 +479,7 @@ int nestegg_packet_has_keyframe ( nestegg_packet * packet )
 #NESTEGG_PACKET_HAS_KEYFRAME_UNKNOWN Неизвестное содержимое ключевого кадра packet.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_has_keyframe`](../video.lm2#L2651):**
+**Форма вызова [`nestegg_packet_has_keyframe`](../video.lm2#L3071):**
 
 ```lm2
 video\nestegg\nestegg_packet_has_keyframe(input_packet)
@@ -471,9 +497,11 @@ video\nestegg\nestegg_packet_has_keyframe(input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `iv` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | Хранение запрошенных iv. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `iv` | `const_uchar_ptr_ptr` | Хранение запрошенных iv. |
 | `length` | `@size_t` | Длина возвращаемого iv может быть 0. Данные принадлежат packet #nestegg_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
@@ -484,7 +512,7 @@ int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , s
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_iv`](../video.lm2#L2194):**
+**Форма вызова [`nestegg_packet_iv`](../video.lm2#L2508):**
 
 ```lm2
 video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
@@ -502,9 +530,11 @@ video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `partition_offsets` | `c.lmx_media_nestegg_uint32_t_const_c9f8aa697f` | Хранение запрошенных offset. |
-| `num_offsets` | `@c.uint8_t` | Длина возвращаемых offset может быть 0. Данные принадлежат packet #nestegg_packet. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `partition_offsets` | `const_uint32_t_ptr_ptr` | Хранение запрошенных offset. |
+| `num_offsets` | `@uint8_t` | Длина возвращаемых offset может быть 0. Данные принадлежат packet #nestegg_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
@@ -515,7 +545,7 @@ int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partit
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_offsets`](../video.lm2#L2177):**
+**Форма вызова [`nestegg_packet_offsets`](../video.lm2#L2525):**
 
 ```lm2
 video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_num_offsets)
@@ -533,8 +563,10 @@ video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `reference_block` | `@c.int64_t` | pointer для сохранения ссылочного блока. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `reference_block` | `@int64_t` | pointer для сохранения ссылочного блока. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
@@ -545,7 +577,7 @@ int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * referen
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_reference_block`](../video.lm2#L2263):**
+**Форма вызова [`nestegg_packet_reference_block`](../video.lm2#L2567):**
 
 ```lm2
 video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
@@ -563,8 +595,10 @@ video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `track` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | storage для запрошенного index дорожки, начинающегося с нуля. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `track` | `@uint` | storage для запрошенного index дорожки, начинающегося с нуля. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
@@ -575,7 +609,7 @@ int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_track`](../video.lm2#L2221):**
+**Форма вызова [`nestegg_packet_track`](../video.lm2#L2594):**
 
 ```lm2
 video\nestegg\nestegg_packet_track(input_packet input_track)
@@ -593,8 +627,10 @@ video\nestegg\nestegg_packet_track(input_packet input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `packet` | `@c.nestegg_packet` | packet инициализируется #nestegg_read_packet. |
-| `tstamp` | `@c.uint64_t` | Хранение запрошенной метки времени в наносекундах. |
+| `packet` | `@nestegg_packet` | packet инициализируется #nestegg_read_packet. |
+| `tstamp` | `@uint64_t` | Хранение запрошенной метки времени в наносекундах. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
@@ -605,7 +641,7 @@ int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_packet_tstamp`](../video.lm2#L2290):**
+**Форма вызова [`nestegg_packet_tstamp`](../video.lm2#L2621):**
 
 ```lm2
 video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
@@ -623,9 +659,11 @@ video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `packet` | `@@c.nestegg_packet` | storage для возвращенного nestegg_packet. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `packet` | `@@nestegg_packet` | storage для возвращенного nestegg_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
@@ -636,7 +674,7 @@ int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_read_last_packet`](../video.lm2#L2560):**
+**Форма вызова [`nestegg_read_last_packet`](../video.lm2#L2869):**
 
 ```lm2
 video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
@@ -654,8 +692,10 @@ video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context, возвращаемый #nestegg_init. |
-| `packet` | `@@c.nestegg_packet` | storage для возвращенного nestegg_packet. |
+| `context` | `@nestegg` | context, возвращаемый #nestegg_init. |
+| `packet` | `@@nestegg_packet` | storage для возвращенного nestegg_packet. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
@@ -667,7 +707,7 @@ int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
 0 Конец stream.
 Ошибка -1.
 
-**Форма вызова [`nestegg_read_packet`](../video.lm2#L2386):**
+**Форма вызова [`nestegg_read_packet`](../video.lm2#L2676):**
 
 ```lm2
 video\nestegg\nestegg_read_packet(input_context input_packet)
@@ -685,7 +725,9 @@ video\nestegg\nestegg_read_packet(input_context input_packet)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_read_reset ( nestegg * context )
@@ -696,7 +738,7 @@ int nestegg_read_reset ( nestegg * context )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_read_reset`](../video.lm2#L2618):**
+**Форма вызова [`nestegg_read_reset`](../video.lm2#L3038):**
 
 ```lm2
 video\nestegg\nestegg_read_reset(input_context)
@@ -714,8 +756,10 @@ video\nestegg\nestegg_read_reset(input_context)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `frames_out` | `@c.uint64_t` | storage для возвращенного общего количества frame. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `frames_out` | `@uint64_t` | storage для возвращенного общего количества frame. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
@@ -726,7 +770,7 @@ int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out 
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_read_total_frames_count`](../video.lm2#L2357):**
+**Форма вызова [`nestegg_read_total_frames_count`](../video.lm2#L2718):**
 
 ```lm2
 video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
@@ -744,8 +788,10 @@ video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | buffer, содержащий начало медиафайла. |
+| `buffer` | `const_uchar_ptr` | buffer, содержащий начало медиафайла. |
 | `length` | `size_t` | Размер buffer. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
@@ -756,7 +802,7 @@ int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
 **Результат:** 0 Этот файл не является файлом MKV.
 1 Файл имеет формат Mkv Mkv.
 
-**Форма вызова [`nestegg_sniff_mkv`](../video.lm2#L2123):**
+**Форма вызова [`nestegg_sniff_mkv`](../video.lm2#L2483):**
 
 ```lm2
 video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
@@ -774,8 +820,10 @@ video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `c.lmx_media_nestegg_unsigned_char_const_8f1b2a25b8` | buffer, содержащий начало медиафайла. |
+| `buffer` | `const_uchar_ptr` | buffer, содержащий начало медиафайла. |
 | `length` | `size_t` | Размер buffer. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
@@ -786,7 +834,7 @@ int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
 **Результат:** 0 Этот файл не является файлом WebM.
 1 Это файл WebM.
 
-**Форма вызова [`nestegg_sniff_webm`](../video.lm2#L2131):**
+**Форма вызова [`nestegg_sniff_webm`](../video.lm2#L2491):**
 
 ```lm2
 video\nestegg\nestegg_sniff_webm(input_buffer input_length)
@@ -804,9 +852,11 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `params` | `@c.nestegg_audio_params` | Хранение запрошенных аудиопараметров. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `params` | `@nestegg_audio_params` | Хранение запрошенных аудиопараметров. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
@@ -817,7 +867,7 @@ int nestegg_track_audio_params ( nestegg * context , unsigned int track , nesteg
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_audio_params`](../video.lm2#L2511):**
+**Форма вызова [`nestegg_track_audio_params`](../video.lm2#L2837):**
 
 ```lm2
 video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
@@ -835,11 +885,13 @@ video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `item` | `unsigned` | Номер элемента фрагмента, отсчитываемый от нуля. |
-| `data` | `c.lmx_media_nestegg_unsigned_char_d965891725` | storage для запрошенного pointer данных. Данные принадлежат context #nestegg. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `item` | `uint` | Номер элемента фрагмента, отсчитываемый от нуля. |
+| `data` | `@@uchar` | storage для запрошенного pointer данных. Данные принадлежат context #nestegg. |
 | `length` | `@size_t` | storage для запрошенного размера данных. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
@@ -850,7 +902,7 @@ int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_codec_data`](../video.lm2#L2580):**
+**Форма вызова [`nestegg_track_codec_data`](../video.lm2#L2940):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_data(input_context input_track input_item input_data input_length)
@@ -868,9 +920,11 @@ video\nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `count` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | storage для количества запрошенных фрагментов. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `count` | `@uint` | storage для количества запрошенных фрагментов. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
@@ -881,7 +935,7 @@ int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , un
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_codec_data_count`](../video.lm2#L2478):**
+**Форма вызова [`nestegg_track_codec_data_count`](../video.lm2#L2886):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_data_count(input_context input_track input_count)
@@ -899,8 +953,10 @@ video\nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_codec_id ( nestegg * context , unsigned int track )
@@ -916,7 +972,7 @@ int nestegg_track_codec_id ( nestegg * context , unsigned int track )
 #NESTEGG_CODEC_UNKNOWN Кодек дорожки неизвестен.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_codec_id`](../video.lm2#L2402):**
+**Форма вызова [`nestegg_track_codec_id`](../video.lm2#L2747):**
 
 ```lm2
 video\nestegg\nestegg_track_codec_id(input_context input_track)
@@ -934,10 +990,12 @@ video\nestegg\nestegg_track_codec_id(input_context input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `content_enc_key_id` | `c.lmx_media_nestegg_unsigned_char_const_9e1bd5a2fb` | storage для запрошенного идентификатора. Используемый cryptographic key контента. Принадлежит Nestegg и будет освобожден отдельно. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `content_enc_key_id` | `const_uchar_ptr_ptr` | storage для запрошенного идентификатора. Используемый cryptographic key контента. Принадлежит Nestegg и будет освобожден отдельно. |
 | `content_enc_key_id_length` | `@size_t` | Длина запрошенного ContentEncKeyId в byte. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
@@ -948,7 +1006,7 @@ int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , 
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_content_enc_key_id`](../video.lm2#L2461):**
+**Форма вызова [`nestegg_track_content_enc_key_id`](../video.lm2#L2799):**
 
 ```lm2
 video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_content_enc_key_id input_content_enc_key_id_length)
@@ -966,8 +1024,10 @@ video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `tracks` | `c.lmx_media_nestegg_unsigned_int_c3e88591f6` | Хранение запрошенного количества дорожек. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `tracks` | `@uint` | Хранение запрошенного количества дорожек. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_count ( nestegg * context , unsigned int * tracks )
@@ -978,7 +1038,7 @@ int nestegg_track_count ( nestegg * context , unsigned int * tracks )
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_count`](../video.lm2#L2145):**
+**Форма вызова [`nestegg_track_count`](../video.lm2#L2690):**
 
 ```lm2
 video\nestegg\nestegg_track_count(input_context input_tracks)
@@ -996,9 +1056,11 @@ video\nestegg\nestegg_track_count(input_context input_tracks)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `duration` | `@c.uint64_t` | Хранение в течение продолжительности по умолчанию в наносекундах. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `duration` | `@uint64_t` | Хранение в течение продолжительности по умолчанию в наносекундах. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
@@ -1009,7 +1071,7 @@ int nestegg_track_default_duration ( nestegg * context , unsigned int track , ui
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_default_duration`](../video.lm2#L2544):**
+**Форма вызова [`nestegg_track_default_duration`](../video.lm2#L2903):**
 
 ```lm2
 video\nestegg\nestegg_track_default_duration(input_context input_track input_duration)
@@ -1027,8 +1089,10 @@ video\nestegg\nestegg_track_default_duration(input_context input_track input_dur
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_encoding ( nestegg * context , unsigned int track )
@@ -1040,7 +1104,7 @@ int nestegg_track_encoding ( nestegg * context , unsigned int track )
 #NESTEGG_ENCODING_ENCRYPTION Трек зашифрован и сжат.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_encoding`](../video.lm2#L2411):**
+**Форма вызова [`nestegg_track_encoding`](../video.lm2#L2756):**
 
 ```lm2
 video\nestegg\nestegg_track_encoding(input_context input_track)
@@ -1058,9 +1122,11 @@ video\nestegg\nestegg_track_encoding(input_context input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `tstamp` | `c.uint64_t` | Абсолютная timestamp в наносекундах. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `tstamp` | `uint64_t` | Абсолютная timestamp в наносекундах. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
@@ -1071,7 +1137,7 @@ int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstam
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_seek`](../video.lm2#L2495):**
+**Форма вызова [`nestegg_track_seek`](../video.lm2#L2920):**
 
 ```lm2
 video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
@@ -1089,8 +1155,10 @@ video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_type ( nestegg * context , unsigned int track )
@@ -1103,7 +1171,7 @@ int nestegg_track_type ( nestegg * context , unsigned int track )
 #NESTEGG_TRACK_UNKNOWN type трека неизвестен.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_type`](../video.lm2#L2420):**
+**Форма вызова [`nestegg_track_type`](../video.lm2#L2765):**
 
 ```lm2
 video\nestegg\nestegg_track_type(input_context input_track)
@@ -1121,9 +1189,11 @@ video\nestegg\nestegg_track_type(input_context input_track)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `track` | `unsigned` | Трек-номер, начинающийся с нуля. |
-| `params` | `@c.nestegg_video_params` | Хранение запрошенных parameter видео. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `track` | `uint` | Трек-номер, начинающийся с нуля. |
+| `params` | `@nestegg_video_params` | Хранение запрошенных parameter видео. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
@@ -1134,7 +1204,7 @@ int nestegg_track_video_params ( nestegg * context , unsigned int track , nesteg
 **Результат:** 0 Успех.
 Ошибка -1.
 
-**Форма вызова [`nestegg_track_video_params`](../video.lm2#L2527):**
+**Форма вызова [`nestegg_track_video_params`](../video.lm2#L2853):**
 
 ```lm2
 video\nestegg\nestegg_track_video_params(input_context input_track input_params)
@@ -1152,8 +1222,10 @@ video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `context` | `@c.nestegg` | context stream инициализируется #nestegg_init. |
-| `scale` | `@c.uint64_t` | Хранение запрошенного масштабного коэффициента. |
+| `context` | `@nestegg` | context stream инициализируется #nestegg_init. |
+| `scale` | `@uint64_t` | Хранение запрошенного масштабного коэффициента. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
@@ -1166,7 +1238,7 @@ int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
 
 Примечание. timestamp, представленные negtegg, масштабируются на это значение перед представлением вызывающему объекту.
 
-**Форма вызова [`nestegg_tstamp_scale`](../video.lm2#L2370):**
+**Форма вызова [`nestegg_tstamp_scale`](../video.lm2#L2731):**
 
 ```lm2
 video\nestegg\nestegg_tstamp_scale(input_context input_scale)

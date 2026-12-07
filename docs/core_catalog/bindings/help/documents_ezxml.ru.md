@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
 | `off` | `size_t` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
@@ -23,9 +25,9 @@ ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 
 Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_add_child`](../document.lm2#L62034):**
+**Форма вызова [`ezxml_add_child`](../document.lm2#L68300):**
 
 ```lm2
 document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -43,8 +45,10 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `attr` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `attr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
@@ -54,9 +58,9 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 
 возвращает значение запрошенного атрибута тега или NULL, если не найдено
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ezxml_attr`](../document.lm2#L61966):**
+**Форма вызова [`ezxml_attr`](../document.lm2#L68232):**
 
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -74,8 +78,10 @@ document\markup\ezxml\ezxml_attr(input_xml input_attr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
@@ -83,9 +89,9 @@ ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 
 возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_child`](../document.lm2#L61978):**
+**Форма вызова [`ezxml_child`](../document.lm2#L68244):**
 
 ```lm2
 document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -103,7 +109,9 @@ document\markup\ezxml\ezxml_child(input_xml input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
@@ -111,9 +119,9 @@ ezxml_t ezxml_cut ( ezxml_t xml )
 
 удаляет тег вместе с его подтегами, не освобождая его memory
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_cut`](../document.lm2#L61876):**
+**Форма вызова [`ezxml_cut`](../document.lm2#L68178):**
 
 ```lm2
 document\markup\ezxml\ezxml_cut(input_xml)
@@ -131,7 +139,9 @@ document\markup\ezxml\ezxml_cut(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * ezxml_error ( ezxml_t xml )
@@ -141,9 +151,9 @@ const char * ezxml_error ( ezxml_t xml )
 
 вернуть сообщение об ошибке parser или пустую string, если ее нет
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`ezxml_error`](../document.lm2#L61886):**
+**Форма вызова [`ezxml_error`](../document.lm2#L68188):**
 
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
@@ -161,7 +171,7 @@ document\markup\ezxml\ezxml_error(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 
 ```c
 void ezxml_free ( ezxml_t xml )
@@ -171,9 +181,9 @@ void ezxml_free ( ezxml_t xml )
 
 освободить memory, выделенную для structure ezxml
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ezxml_free`](../document.lm2#L61905):**
+**Форма вызова [`ezxml_free`](../document.lm2#L68207):**
 
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
@@ -191,10 +201,12 @@ document\markup\ezxml\ezxml_free(input_xml)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_get ( ezxml_t xml , ... )
@@ -202,7 +214,7 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
 **Форма вызова `ezxml_get`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -216,8 +228,10 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
@@ -227,9 +241,9 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 
 возвращает N-й тег с тем же именем в том же подразделе или NULL, если не найден
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_idx`](../document.lm2#L62061):**
+**Форма вызова [`ezxml_idx`](../document.lm2#L68329):**
 
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -247,9 +261,11 @@ document\markup\ezxml\ezxml_idx(input_xml input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `dest` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+| `dest` | `ezxml_t` | — |
 | `off` | `size_t` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
@@ -257,9 +273,9 @@ ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 
 вставляет существующий тег в structure ezxml
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_insert`](../document.lm2#L61953):**
+**Форма вызова [`ezxml_insert`](../document.lm2#L68315):**
 
 ```lm2
 document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -277,7 +293,9 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_new ( const char * name )
@@ -285,9 +303,9 @@ ezxml_t ezxml_new ( const char * name )
 
 возвращает новую пустую structure ezxml с заданным именем корневого тега
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_new`](../document.lm2#L61926):**
+**Форма вызова [`ezxml_new`](../document.lm2#L68157):**
 
 ```lm2
 document\markup\ezxml\ezxml_new(input_name)
@@ -307,15 +325,17 @@ document\markup\ezxml\ezxml_new(input_name)
 |---|---|---|
 | `fd` | `int` | — |
 
+**Тип результата LMX:** `ezxml_t`.
+
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
 ```
 
 Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_fd`](../document.lm2#L61938):**
+**Форма вызова [`ezxml_parse_fd`](../document.lm2#L68219):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -333,7 +353,9 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `file` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
@@ -343,9 +365,9 @@ ezxml_t ezxml_parse_file ( const char * file )
 
 оболочка для ezxml_parse_fd, принимающая имя файла
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_file`](../document.lm2#L61916):**
+**Форма вызова [`ezxml_parse_file`](../document.lm2#L68147):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_file(input_file)
@@ -363,7 +385,9 @@ document\markup\ezxml\ezxml_parse_file(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
@@ -371,9 +395,9 @@ ezxml_t ezxml_parse_fp ( FILE * fp )
 
 Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_fp`](../document.lm2#L62088):**
+**Форма вызова [`ezxml_parse_fp`](../document.lm2#L68369):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -394,6 +418,8 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 | `s` | `@char` | — |
 | `len` | `size_t` | — |
 
+**Тип результата LMX:** `ezxml_t`.
+
 ```c
 ezxml_t ezxml_parse_str ( char * s , size_t len )
 ```
@@ -402,9 +428,9 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 
 проанализировать данную string XML и вернуть structure ezxml
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_str`](../document.lm2#L62076):**
+**Форма вызова [`ezxml_parse_str`](../document.lm2#L68357):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -422,8 +448,10 @@ document\markup\ezxml\ezxml_parse_str(input_s input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `target` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `target` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr_ptr`.
 
 ```c
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
@@ -433,9 +461,9 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 
 возвращает array инструкций обработки с нулевым завершением для заданной цели
 
-**Native result:** `const char * *`.
+**Нативный результат:** `const char * *`.
 
-**Форма вызова [`ezxml_pi`](../document.lm2#L61990):**
+**Форма вызова [`ezxml_pi`](../document.lm2#L68256):**
 
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -453,9 +481,11 @@ document\markup\ezxml\ezxml_pi(input_xml input_target)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `name` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
-| `value` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `name` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
@@ -463,9 +493,9 @@ ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 
 Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_attr`](../document.lm2#L62018):**
+**Форма вызова [`ezxml_set_attr`](../document.lm2#L68284):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -483,8 +513,10 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `flag` | `c.short` | — |
+| `xml` | `ezxml_t` | — |
+| `flag` | `short` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
@@ -492,9 +524,9 @@ ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 
 устанавливает flag для данного тега и возвращает тег
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_flag`](../document.lm2#L62047):**
+**Форма вызова [`ezxml_set_flag`](../document.lm2#L68342):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -512,8 +544,10 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
-| `txt` | `c.lmx_documents_ezxml_readonly_char_5a2ccfaee5` | — |
+| `xml` | `ezxml_t` | — |
+| `txt` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `ezxml_t`.
 
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
@@ -521,9 +555,9 @@ ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 
 устанавливает символьное содержимое для данного тега и возвращает тег
 
-**Native result:** `ezxml_t`.
+**Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_txt`](../document.lm2#L62002):**
+**Форма вызова [`ezxml_set_txt`](../document.lm2#L68268):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -541,7 +575,9 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xml` | `c.ezxml_t` | — |
+| `xml` | `ezxml_t` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * ezxml_toxml ( ezxml_t xml )
@@ -549,9 +585,9 @@ char * ezxml_toxml ( ezxml_t xml )
 
 Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`ezxml_toxml`](../document.lm2#L61896):**
+**Форма вызова [`ezxml_toxml`](../document.lm2#L68198):**
 
 ```lm2
 document\markup\ezxml\ezxml_toxml(input_xml)

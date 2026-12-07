@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_inih.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\config](../bindings/document.lm2#L21232).
+Адаптеры: [document\config](../bindings/document.lm2#L22694).
 
 Версия: `63 in upstream Meson; pinned upstream commit`.
 Записей: **7**; кандидатов вызова: **5**; scalar prototypes: **0**.

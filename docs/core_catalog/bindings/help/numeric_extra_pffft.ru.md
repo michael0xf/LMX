@@ -13,11 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.PFFASTCONV_Setup` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `s` | `@PFFASTCONV_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `inputLen` | `int` | — |
 | `output` | `@float` | — |
 | `applyFlush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
@@ -40,9 +42,9 @@ inputLen > , разрешен выход 'blockLen' (из pffastconv_new_setup()
 return value — это количество произведенных выборок в выходных данных [].
 такое же количество выборок обрабатывается из input[]. чтобы продолжить обработку, вызывающая сторона должна сохранить/переместить оставшиеся выборки ввода[].
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffastconv_apply`](../math.lm2#L38124):**
+**Форма вызова [`pffastconv_apply`](../math.lm2#L40765):**
 
 ```lm2
 math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -60,15 +62,15 @@ math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_o
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.PFFASTCONV_Setup` | — |
+| `arg1` | `@PFFASTCONV_Setup` | — |
 
 ```c
 PFFASTCONV_EXPORT void pffastconv_destroy_setup ( PFFASTCONV_Setup * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffastconv_destroy_setup`](../math.lm2#L38171):**
+**Форма вызова [`pffastconv_destroy_setup`](../math.lm2#L41167):**
 
 ```lm2
 math\transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -94,9 +96,9 @@ math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 PFFASTCONV_EXPORT void pffastconv_free ( void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffastconv_free`](../math.lm2#L38152):**
+**Форма вызова [`pffastconv_free`](../math.lm2#L41148):**
 
 ```lm2
 math\transform\pffft\pffastconv_free(input_arg1)
@@ -118,15 +120,17 @@ math\transform\pffft\pffastconv_free(input_arg1)
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 ```
 
 обнаружить вкус compiler
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`pffastconv_malloc`](../math.lm2#L38200):**
+**Форма вызова [`pffastconv_malloc`](../math.lm2#L41196):**
 
 ```lm2
 math\transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -144,10 +148,12 @@ math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filterCoeffs` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `filterCoeffs` | `const_float_ptr` | — |
 | `filterLen` | `int` | — |
 | `blockLen` | `@int` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `@PFFASTCONV_Setup`.
 
 ```c
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
@@ -159,9 +165,9 @@ PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filter
 
 structure PFFASTCONV_Setup не может использоваться несколькими фильтрами или параллельными thread.
 
-**Native result:** `PFFASTCONV_Setup *`.
+**Нативный результат:** `PFFASTCONV_Setup *`.
 
-**Форма вызова [`pffastconv_new_setup`](../math.lm2#L38033):**
+**Форма вызова [`pffastconv_new_setup`](../math.lm2#L40674):**
 
 ```lm2
 math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -179,13 +185,15 @@ math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen inp
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 ```
 
 верните 4 или 1, была ли включена поддержка инструкций SSE/Altivec при сборке pffft.c
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `pffastconv_simd_size`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -205,9 +213,9 @@ PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 PFFFT_EXPORT void pffft_aligned_free ( void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_aligned_free`](../math.lm2#L38157):**
+**Форма вызова [`pffft_aligned_free`](../math.lm2#L41153):**
 
 ```lm2
 math\transform\pffft\pffft_aligned_free(input_arg1)
@@ -229,15 +237,17 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 ```
 
 buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`pffft_aligned_malloc`](../math.lm2#L38207):**
+**Форма вызова [`pffft_aligned_malloc`](../math.lm2#L41203):**
 
 ```lm2
 math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -255,15 +265,15 @@ math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.PFFFT_Setup` | — |
+| `arg1` | `@PFFFT_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffft_destroy_setup ( PFFFT_Setup * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_destroy_setup`](../math.lm2#L38189):**
+**Форма вызова [`pffft_destroy_setup`](../math.lm2#L41185):**
 
 ```lm2
 math\transform\pffft\pffft_destroy_setup(input_arg1)
@@ -285,15 +295,17 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 |---|---|---|
 | `N` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 ```
 
 простой помощник для определения степени 2 - возвращает bool
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_is_power_of_two`](../math.lm2#L37679):**
+**Форма вызова [`pffft_is_power_of_two`](../math.lm2#L40638):**
 
 ```lm2
 math\transform\pffft\pffft_is_power_of_two(input_N)
@@ -312,7 +324,9 @@ math\transform\pffft\pffft_is_power_of_two(input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
@@ -320,9 +334,9 @@ PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 
 простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_is_valid_size`](../math.lm2#L38047):**
+**Форма вызова [`pffft_is_valid_size`](../math.lm2#L40688):**
 
 ```lm2
 math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
@@ -340,7 +354,9 @@ math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
@@ -348,9 +364,9 @@ PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 
 простой помощник для получения минимально возможного размера FFT
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_min_fft_size`](../math.lm2#L37662):**
+**Форма вызова [`pffft_min_fft_size`](../math.lm2#L41133):**
 
 ```lm2
 math\transform\pffft\pffft_min_fft_size(input_transform)
@@ -369,8 +385,10 @@ math\transform\pffft\pffft_min_fft_size(input_transform)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
@@ -378,9 +396,9 @@ PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx ,
 
 определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_nearest_transform_size`](../math.lm2#L38096):**
+**Форма вызова [`pffft_nearest_transform_size`](../math.lm2#L40737):**
 
 ```lm2
 math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
@@ -399,7 +417,9 @@ math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_highe
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `@PFFFT_Setup`.
 
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
@@ -407,9 +427,9 @@ PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform
 
 подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-**Native result:** `PFFFT_Setup *`.
+**Нативный результат:** `PFFFT_Setup *`.
 
-**Форма вызова [`pffft_new_setup`](../math.lm2#L38080):**
+**Форма вызова [`pffft_new_setup`](../math.lm2#L40721):**
 
 ```lm2
 math\transform\pffft\pffft_new_setup(input_N input_transform)
@@ -429,15 +449,17 @@ math\transform\pffft\pffft_new_setup(input_N input_transform)
 |---|---|---|
 | `N` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 ```
 
 простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_next_power_of_two`](../math.lm2#L37685):**
+**Форма вызова [`pffft_next_power_of_two`](../math.lm2#L40644):**
 
 ```lm2
 math\transform\pffft\pffft_next_power_of_two(input_N)
@@ -455,15 +477,17 @@ math\transform\pffft\pffft_next_power_of_two(input_N)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 PFFFT_EXPORT const char * pffft_simd_arch ( void )
 ```
 
 идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`pffft_simd_arch`](../math.lm2#L38134):**
+**Форма вызова [`pffft_simd_arch`](../math.lm2#L41093):**
 
 ```lm2
 math\transform\pffft\pffft_simd_arch()
@@ -481,15 +505,17 @@ math\transform\pffft\pffft_simd_arch()
 
 Без аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffft_simd_size ( void )
 ```
 
 вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_simd_size`](../math.lm2#L38143):**
+**Форма вызова [`pffft_simd_size`](../math.lm2#L41102):**
 
 ```lm2
 math\transform\pffft\pffft_simd_size()
@@ -507,11 +533,11 @@ math\transform\pffft\pffft_simd_size()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
 | `work` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -532,9 +558,9 @@ index k в 1 .. N/2 -1   соответствует частоте k * Samplerat
 
 input и output могут ссылаться на одну область memory (alias).
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_transform`](../math.lm2#L37877):**
+**Форма вызова [`pffft_transform`](../math.lm2#L41072):**
 
 ```lm2
 math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -552,11 +578,11 @@ math\transform\pffft\pffft_transform(input_setup input_input input_output input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
 | `work` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
@@ -566,9 +592,9 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 
 ввод и вывод могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_transform_ordered`](../math.lm2#L37888):**
+**Форма вызова [`pffft_transform_ordered`](../math.lm2#L41083):**
 
 ```lm2
 math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -586,10 +612,12 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `in` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `in` | `const_float_ptr` | — |
 | `out` | `@float` | — |
 | `scaling` | `float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
@@ -605,9 +633,9 @@ pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую све
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_zconvert_zp`](../math.lm2#L37977):**
+**Форма вызова [`pffft_zconvert_zp`](../math.lm2#L41034):**
 
 ```lm2
 math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -625,9 +653,9 @@ math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scal
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 
 ```c
@@ -640,9 +668,9 @@ PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * df
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_zconvolve`](../math.lm2#L37996):**
+**Форма вызова [`pffft_zconvolve`](../math.lm2#L40943):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -660,9 +688,9 @@ math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
 
@@ -676,9 +704,9 @@ PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_zconvolve_accumulate`](../math.lm2#L37944):**
+**Форма вызова [`pffft_zconvolve_accumulate`](../math.lm2#L40983):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -696,11 +724,13 @@ math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_df
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
+
+**Тип результата LMX:** `void_PFFFT_DEPRECATED`.
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
@@ -710,9 +740,9 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 
 устаревший синоним для pffft_zconvolve_scale() — сохранен для совместимости с ABI.
 
-**Native result:** `void PFFFT_DEPRECATED`.
+**Нативный результат:** `void PFFFT_DEPRECATED`.
 
-**Форма вызова [`pffft_zconvolve_no_accu`](../math.lm2#L37924):**
+**Форма вызова [`pffft_zconvolve_no_accu`](../math.lm2#L41014):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -730,9 +760,9 @@ math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_a` | `const_float_ptr` | — |
+| `dft_b` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
 | `scaling` | `float` | — |
 
@@ -746,9 +776,9 @@ PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const floa
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_zconvolve_scale`](../math.lm2#L37957):**
+**Форма вызова [`pffft_zconvolve_scale`](../math.lm2#L40996):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -766,10 +796,12 @@ math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
-| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `dft_x` | `const_float_ptr` | — |
+| `dft_hzp` | `const_float_ptr` | — |
 | `dft_ab` | `@float` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
@@ -779,9 +811,9 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffft_zconvolve_zp`](../math.lm2#L38015):**
+**Форма вызова [`pffft_zconvolve_zp`](../math.lm2#L40962):**
 
 ```lm2
 math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -799,10 +831,10 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFT_Setup_5cd0fdccd3` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_float_cb05e1ddfe` | — |
+| `setup` | `@const_PFFFT_Setup` | — |
+| `input` | `const_float_ptr` | — |
 | `output` | `@float` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
@@ -814,9 +846,9 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 
 ввод и вывод не должны иметь псевдонимов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffft_zreorder`](../math.lm2#L37905):**
+**Форма вызова [`pffft_zreorder`](../math.lm2#L41051):**
 
 ```lm2
 math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -840,9 +872,9 @@ math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_d
 PFFFT_EXPORT void pffftd_aligned_free ( void * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_aligned_free`](../math.lm2#L38162):**
+**Форма вызова [`pffftd_aligned_free`](../math.lm2#L41158):**
 
 ```lm2
 math\transform\pffft\pffftd_aligned_free(input_arg1)
@@ -864,15 +896,17 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 |---|---|---|
 | `nb_bytes` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 ```
 
 buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`pffftd_aligned_malloc`](../math.lm2#L38214):**
+**Форма вызова [`pffftd_aligned_malloc`](../math.lm2#L41210):**
 
 ```lm2
 math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -890,15 +924,15 @@ math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.PFFFTD_Setup` | — |
+| `arg1` | `@PFFFTD_Setup` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_destroy_setup ( PFFFTD_Setup * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_destroy_setup`](../math.lm2#L38180):**
+**Форма вызова [`pffftd_destroy_setup`](../math.lm2#L41176):**
 
 ```lm2
 math\transform\pffft\pffftd_destroy_setup(input_arg1)
@@ -920,15 +954,17 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 |---|---|---|
 | `N` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 ```
 
 простой помощник для определения степени 2 - возвращает bool
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_is_power_of_two`](../math.lm2#L37691):**
+**Форма вызова [`pffftd_is_power_of_two`](../math.lm2#L40650):**
 
 ```lm2
 math\transform\pffft\pffftd_is_power_of_two(input_N)
@@ -947,7 +983,9 @@ math\transform\pffft\pffftd_is_power_of_two(input_N)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
@@ -955,9 +993,9 @@ PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 
 простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_is_valid_size`](../math.lm2#L38054):**
+**Форма вызова [`pffftd_is_valid_size`](../math.lm2#L40695):**
 
 ```lm2
 math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
@@ -975,7 +1013,9 @@ math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
@@ -983,9 +1023,9 @@ PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 
 простой помощник для получения минимально возможного размера FFT
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_min_fft_size`](../math.lm2#L37668):**
+**Форма вызова [`pffftd_min_fft_size`](../math.lm2#L41139):**
 
 ```lm2
 math\transform\pffft\pffftd_min_fft_size(input_transform)
@@ -1004,8 +1044,10 @@ math\transform\pffft\pffftd_min_fft_size(input_transform)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `cplx` | `c.pffft_transform_t` | — |
+| `cplx` | `pffft_transform_t` | — |
 | `higher` | `int` | bool-flag для поиска ближайшего более высокого значения; остальное ниже. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
@@ -1013,9 +1055,9 @@ PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx 
 
 определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_nearest_transform_size`](../math.lm2#L38105):**
+**Форма вызова [`pffftd_nearest_transform_size`](../math.lm2#L40746):**
 
 ```lm2
 math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
@@ -1034,7 +1076,9 @@ math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_high
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `N` | `int` | — |
-| `transform` | `c.pffft_transform_t` | — |
+| `transform` | `pffft_transform_t` | — |
+
+**Тип результата LMX:** `@PFFFTD_Setup`.
 
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
@@ -1042,9 +1086,9 @@ PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transfo
 
 подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
-**Native result:** `PFFFTD_Setup *`.
+**Нативный результат:** `PFFFTD_Setup *`.
 
-**Форма вызова [`pffftd_new_setup`](../math.lm2#L38067):**
+**Форма вызова [`pffftd_new_setup`](../math.lm2#L40708):**
 
 ```lm2
 math\transform\pffft\pffftd_new_setup(input_N input_transform)
@@ -1064,15 +1108,17 @@ math\transform\pffft\pffftd_new_setup(input_N input_transform)
 |---|---|---|
 | `N` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 ```
 
 простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_next_power_of_two`](../math.lm2#L37697):**
+**Форма вызова [`pffftd_next_power_of_two`](../math.lm2#L40656):**
 
 ```lm2
 math\transform\pffft\pffftd_next_power_of_two(input_N)
@@ -1090,13 +1136,15 @@ math\transform\pffft\pffftd_next_power_of_two(input_N)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 PFFFT_EXPORT const char * pffftd_simd_arch ( )
 ```
 
 идентификатор возвращаемой string используемой архитектуры (AVX/..)
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Форма вызова `pffftd_simd_arch`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1110,13 +1158,15 @@ PFFFT_EXPORT const char * pffftd_simd_arch ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 PFFFT_EXPORT int pffftd_simd_size ( )
 ```
 
 вернуть 4 или 1, была ли включена поддержка инструкций AVX при сборке pffft-double.c
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `pffftd_simd_size`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -1130,11 +1180,11 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
 | `work` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1150,9 +1200,9 @@ pointer 'work' должен указывать на область из N (2*N �
 
 ввод и вывод могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_transform`](../math.lm2#L37738):**
+**Форма вызова [`pffftd_transform`](../math.lm2#L40913):**
 
 ```lm2
 math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -1170,11 +1220,11 @@ math\transform\pffft\pffftd_transform(input_setup input_input input_output input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
 | `work` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
@@ -1184,9 +1234,9 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 
 ввод и вывод могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_transform_ordered`](../math.lm2#L37749):**
+**Форма вызова [`pffftd_transform_ordered`](../math.lm2#L40924):**
 
 ```lm2
 math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -1204,10 +1254,12 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `in` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `in` | `const_double_ptr` | — |
 | `out` | `@double` | — |
 | `scaling` | `double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
@@ -1224,9 +1276,9 @@ pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивае�
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L37717):**
+**Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L40875):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -1244,9 +1296,9 @@ math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_sca
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 
 ```c
@@ -1259,9 +1311,9 @@ PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double *
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_zconvolve`](../math.lm2#L37768):**
+**Форма вызова [`pffftd_zconvolve`](../math.lm2#L40784):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -1279,9 +1331,9 @@ math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
 
@@ -1295,9 +1347,9 @@ PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , con
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_zconvolve_accumulate`](../math.lm2#L37826):**
+**Форма вызова [`pffftd_zconvolve_accumulate`](../math.lm2#L40824):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1315,11 +1367,13 @@ math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
+
+**Тип результата LMX:** `void_PFFFT_DEPRECATED`.
 
 ```c
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
@@ -1329,9 +1383,9 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 
 устаревший синоним для pffftd_zconvolve_scale() — сохранен для совместимости с ABI.
 
-**Native result:** `void PFFFT_DEPRECATED`.
+**Нативный результат:** `void PFFFT_DEPRECATED`.
 
-**Форма вызова [`pffftd_zconvolve_no_accu`](../math.lm2#L37806):**
+**Форма вызова [`pffftd_zconvolve_no_accu`](../math.lm2#L40855):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1349,9 +1403,9 @@ math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_a` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_b` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_a` | `const_double_ptr` | — |
+| `dft_b` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
 | `scaling` | `double` | — |
 
@@ -1365,9 +1419,9 @@ PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const do
 
 pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_zconvolve_scale`](../math.lm2#L37839):**
+**Форма вызова [`pffftd_zconvolve_scale`](../math.lm2#L40837):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -1385,10 +1439,12 @@ math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `dft_x` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
-| `dft_hzp` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `dft_x` | `const_double_ptr` | — |
+| `dft_hzp` | `const_double_ptr` | — |
 | `dft_ab` | `@double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
@@ -1398,9 +1454,9 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`pffftd_zconvolve_zp`](../math.lm2#L37787):**
+**Форма вызова [`pffftd_zconvolve_zp`](../math.lm2#L40803):**
 
 ```lm2
 math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1418,10 +1474,10 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `setup` | `c.lmx_numeric_extra_pffft_readonly_PFFFTD_Setup_6af22a1feb` | — |
-| `input` | `c.lmx_numeric_extra_pffft_readonly_double_4e3de740b5` | — |
+| `setup` | `@const_PFFFTD_Setup` | — |
+| `input` | `const_double_ptr` | — |
 | `output` | `@double` | — |
-| `direction` | `c.pffft_direction_t` | — |
+| `direction` | `pffft_direction_t` | — |
 
 ```c
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
@@ -1433,9 +1489,9 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 
 ввод и вывод не должны иметь псевдонимов.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`pffftd_zreorder`](../math.lm2#L37856):**
+**Форма вызова [`pffftd_zreorder`](../math.lm2#L40892):**
 
 ```lm2
 math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)

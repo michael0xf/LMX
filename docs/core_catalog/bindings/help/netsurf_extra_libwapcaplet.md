@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_netsurf_extra_libwapcaplet_readonly_char_891b802b3e` | Pointer to the start of the string to intern. |
+| `s` | `const_char_ptr` | Pointer to the start of the string to intern. |
 | `slen` | `size_t` | Length of the string in characters. (Not including any terminators) |
-| `ret` | `@@c.lwc_string` | Pointer to ::lwc_string pointer to fill out. |
+| `ret` | `@@lwc_string` | Pointer to ::lwc_string pointer to fill out. |
+
+**LMX result type:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
@@ -39,7 +41,7 @@ note: The returned string is currently NULL-terminated but this
 will not necessarily be the case in future.  Try not to rely
 on it.
 
-**Call shape [`lwc_intern_string`](../text.lm2#L3516):**
+**Call shape [`lwc_intern_string`](../text.lm2#L3945):**
 
 ```lm2
 text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
@@ -57,10 +59,12 @@ Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.lwc_string` | String to acquire substring from. |
+| `str` | `@lwc_string` | String to acquire substring from. |
 | `ssoffset` | `size_t` | Substring offset into `str.` |
 | `sslen` | `size_t` | Substring length. |
-| `ret` | `@@c.lwc_string` | Pointer to pointer to ::lwc_string to fill out. |
+| `ret` | `@@lwc_string` | Pointer to pointer to ::lwc_string to fill out. |
+
+**LMX result type:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
@@ -73,7 +77,7 @@ Intern a subsequence of the provided ::lwc_string.
 **Result:** Result of operation, if not OK then the value
 pointed to by `ret` will not be valid.
 
-**Call shape [`lwc_intern_substring`](../text.lm2#L3590):**
+**Call shape [`lwc_intern_substring`](../text.lm2#L4019):**
 
 ```lm2
 text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
@@ -91,7 +95,7 @@ Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cb` | `c.lwc_iteration_callback_fn` | The callback to give the string to. |
+| `cb` | `lwc_iteration_callback_fn` | The callback to give the string to. |
 | `pw` | `@` | The private word for the callback. |
 
 ```c
@@ -108,7 +112,7 @@ chances of false-positives on leak checkers.
 
 **Native result:** `void`.
 
-**Call shape [`lwc_iterate_strings`](../text.lm2#L3528):**
+**Call shape [`lwc_iterate_strings`](../text.lm2#L3957):**
 
 ```lm2
 text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
@@ -126,8 +130,10 @@ Source: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.lwc_string` | The string to get caseless hash value for. |
-| `hash` | `@c.lwc_hash` | A pointer to a hash value to be filled out with the result. |
+| `str` | `@lwc_string` | The string to get caseless hash value for. |
+| `hash` | `@lwc_hash` | A pointer to a hash value to be filled out with the result. |
+
+**LMX result type:** `lwc_error`.
 
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
@@ -138,7 +144,7 @@ Retrieve a hash value for the caseless content of the string.
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
 
-**Call shape [`lwc_string_caseless_hash_value`](../text.lm2#L3542):**
+**Call shape [`lwc_string_caseless_hash_value`](../text.lm2#L3971):**
 
 ```lm2
 text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
@@ -156,9 +162,11 @@ Source: [libwapcaplet.h:300](https://github.com/netsurf-browser/libwapcaplet/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `@c.lwc_string` | The first string in the comparison. |
-| `str2` | `@c.lwc_string` | The second string in the comparison. |
-| `ret` | `@c.bool` | A pointer to a boolean to be filled out with the result. |
+| `str1` | `@lwc_string` | The first string in the comparison. |
+| `str2` | `@lwc_string` | The second string in the comparison. |
+| `ret` | `@native_bool` | A pointer to a boolean to be filled out with the result. |
+
+**LMX result type:** `lwc_error`.
 
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
@@ -169,7 +177,7 @@ Check if two interned strings are case-insensitively equal.
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
 
-**Call shape [`lwc_string_caseless_isequal`](../text.lm2#L3558):**
+**Call shape [`lwc_string_caseless_isequal`](../text.lm2#L3987):**
 
 ```lm2
 text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
@@ -187,7 +195,7 @@ Source: [libwapcaplet.h:233](https://github.com/netsurf-browser/libwapcaplet/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.lwc_string` | The string to unref. |
+| `str` | `@lwc_string` | The string to unref. |
 
 ```c
 extern void lwc_string_destroy ( lwc_string * str )
@@ -199,7 +207,7 @@ This destroys an lwc_string whose reference count indicates that it should be.
 
 **Native result:** `void`.
 
-**Call shape [`lwc_string_destroy`](../text.lm2#L3611):**
+**Call shape [`lwc_string_destroy`](../text.lm2#L4040):**
 
 ```lm2
 text\libwapcaplet\lwc_string_destroy(input_str)
@@ -217,7 +225,9 @@ Source: [libwapcaplet.h:170](https://github.com/netsurf-browser/libwapcaplet/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.lwc_string` | The string to create another reference to. |
+| `str` | `@lwc_string` | The string to create another reference to. |
+
+**LMX result type:** `@lwc_string`.
 
 ```c
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
@@ -242,7 +252,7 @@ ownership.
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`lwc_string_ref`](../text.lm2#L3602):**
+**Call shape [`lwc_string_ref`](../text.lm2#L4031):**
 
 ```lm2
 text\libwapcaplet\lwc_string_ref(input_str)
@@ -260,8 +270,10 @@ Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `@c.lwc_string` | String to create lowercase string from. |
-| `ret` | `@@c.lwc_string` | Pointer to ::lwc_string pointer to fill out. |
+| `str` | `@lwc_string` | String to create lowercase string from. |
+| `ret` | `@@lwc_string` | Pointer to ::lwc_string pointer to fill out. |
+
+**LMX result type:** `lwc_error`.
 
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
@@ -272,7 +284,7 @@ Optain a lowercased lwc_string from given lwc_string.
 **Result:** Result of operation, if not OK then the value pointed
 to by `ret` will not be valid.
 
-**Call shape [`lwc_string_tolower`](../text.lm2#L3572):**
+**Call shape [`lwc_string_tolower`](../text.lm2#L4001):**
 
 ```lm2
 text\libwapcaplet\lwc_string_tolower(input_str input_ret)

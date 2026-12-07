@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L2748) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11280) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L9878) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3208) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13589) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12007) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
 | heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L838) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L958) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-compression"></a>
 ## Сжатие
@@ -32,9 +32,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES изменяет `data` на месте, `numBlocks` считает 16-байтовые блоки. Delta также изменяет `data` на месте: `size` — число байтов, `delta` — расстояние до предыдущего байта, `state` сохраняет историю между порциями. |
 | `p` | Состояние BCJ2: содержит позиции его входных и выходных потоков. `Init` подготавливает состояние, `Encode` или `Decode` обрабатывает доступные данные. |
 
-- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5106)
+- [`archive\AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6358)
 
-  **Форма вызова [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5106):**
+  **Форма вызова [`AesCbc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6358):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Encode(input_ivAes input_data input_numBlocks)
@@ -46,9 +46,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6c112a4d19b29c3e).
 
-- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113)
+- [`archive\AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6365)
 
-  **Форма вызова [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5113):**
+  **Форма вызова [`AesCbc_Encode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6365):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
@@ -60,9 +60,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_27a1ccc3c5d43a84).
 
-- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
+- [`archive\Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6419)
 
-  **Форма вызова [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071):**
+  **Форма вызова [`Aes_SetKey_Enc`](../../docs/core_catalog/bindings/archive.lm2#L6419):**
 
   ```lm2
   archive\lzma_sdk\Aes_SetKey_Enc(input_aes input_key input_keySize)
@@ -74,11 +74,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d846925604349a1c).
 
-- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5421)
+- [`archive\Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6901)
 
   при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
 
-  **Форма вызова [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5421):**
+  **Форма вызова [`Bcj2Enc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L6901):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Enc_Encode(input_p)
@@ -90,9 +90,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8059e7128a56d11b).
 
-- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426)
+- [`archive\Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906)
 
-  **Форма вызова [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L5426):**
+  **Форма вызова [`Bcj2Enc_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Enc_Init(input_p)
@@ -104,9 +104,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_df1b693f0808e2ca).
 
-- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003)
+- [`archive\Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5278)
 
-  **Форма вызова [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4003):**
+  **Форма вызова [`Delta_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5278):**
 
   ```lm2
   archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
@@ -132,7 +132,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `properties`, `size` | `LzmaEnc_WriteProperties` записывает свойства формата в `properties`; `size` сначала задаёт ёмкость, затем получает записанный размер. |
 | `good_length`, `max_lazy`, `nice_length`, `max_chain` | Параметры `deflateTune`: длины совпадений и пределы поиска. `max_chain` ограничивает число проверяемых звеньев цепочки. |
 
-- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2293)
+- [`archive\LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2680)
 
   Предоставляет минимум dstCapacity, необходимый для гарантии успеха LZ4F_compressUpdate(), с учетом srcSize и предпочтений для наихудшего сценария. Допускаются меньшие мощности, но тогда операция может не удаться. Когда srcSize==0, LZ4F_compressBound()  предоставляет dstCapacity для LZ4F_flush() и LZ4F_compressEnd() вместо этого: в однопоточном режиме их вывод остается строго под ним, так что их завершает один вызов; с nbWorkers >= 1, каждый вызов генерирует по крайней мере одно задание, см. LZ4F_preferences_t.nbWorkers. . Обратите внимание, что результат действителен только для одного вызова LZ4F_compressUpdate(). При многократном вызове LZ4F_compressUpdate(), если output buffer постепенно заполняется, а не очищается и повторно используется с самого начала, перед каждым вызовом необходимо проверять, достаточно ли осталось емкости, используя LZ4F_compressBound().
 
@@ -150,7 +150,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   structure LZ4F_preferences_t не является обязательной: если NULL, настройки будут установлены для покрытия наихудшего сценария.
   Эта function не может дать сбой.
 
-  **Форма вызова [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2293):**
+  **Форма вызова [`LZ4F_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L2680):**
 
   ```lm2
   archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
@@ -162,11 +162,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6d7e0d1c4c02c5e9).
 
-- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2269)
+- [`archive\LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2656)
 
   Возвращает максимально возможный сжатый размер с помощью LZ4F_compressFrame() с учетом srcSize и предпочтений. `preferencesPtr` является необязательным. Его можно заменить на NULL, и в этом случае function примет настройки по умолчанию. Примечание: этот результат можно использовать только с LZ4F_compressFrame(). Это также может относиться к LZ4F_compressUpdate() _only if_ никакая операция сброса() никогда не выполняется.
 
-  **Форма вызова [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2269):**
+  **Форма вызова [`LZ4F_compressFrameBound`](../../docs/core_catalog/bindings/archive.lm2#L2656):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrameBound(input_srcSize input_preferencesPtr)
@@ -178,7 +178,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_edec6f0d099544d1).
 
-- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L957)
+- [`archive\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1344)
 
   Обеспечивает максимальный размер, который может вывести сжатие LZ4 в сценарии "worst case" (входные данные не сжимаются). Эта function в первую очередь полезна для целей распределения memory (размера целевого buffer). Макрос LZ4_COMPRESSBOUND() также предусмотрен для оценки во время компиляции (например, memory allocation stack). Обратите внимание, что LZ4_compress_default() сжимается быстрее, если dstCapacity >= LZ4_compressBound(srcSize).
 
@@ -192,7 +192,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 16. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L957):**
+  **Форма вызова [`LZ4_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L1344):**
 
   ```lm2
   archive\lz4\compressBound(input_inputSize)
@@ -204,7 +204,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ee85d15bc2c0093).
 
-- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1885)
+- [`archive\compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2096)
 
   v1.9.0+ Аналогичен LZ4_compress_HC_continue(), но будет считывать как можно больше данных из `src`, чтобы уложиться в бюджет `targetDstSize`. Результат представлен в частях 2:
 
@@ -212,7 +212,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   `srcSizePtr` : в случае успеха *srcSizePtr будет обновлено, чтобы указать, сколько byte было прочитано из `src`.
   Обратите внимание, что эта function может не использовать весь ввод.
 
-  **Форма вызова [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1885):**
+  **Форма вызова [`LZ4_compress_HC_continue_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2096):**
 
   ```lm2
   archive\lz4\compress_HC_continue_destSize(input_LZ4_streamHCPtr input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -224,14 +224,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2ecfc1ead01a8e0b).
 
-- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1373)
+- [`archive\compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2470)
 
   v1.9.0+ Будет сжимать как можно больше данных из `src`, чтобы уложиться в бюджет `targetDstSize`. Результат представлен в частях 2:
 
   **Результат:** : количество byte, записанных в 'dst' (обязательно <= targetDstSize) или 0, если сжатие не удалось.
   `srcSizePtr` : в случае успеха *srcSizePtr обновляется, чтобы указать, сколько byte было прочитано из `src`.
 
-  **Форма вызова [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1373):**
+  **Форма вызова [`LZ4_compress_HC_destSize`](../../docs/core_catalog/bindings/archive.lm2#L2470):**
 
   ```lm2
   archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
@@ -243,7 +243,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1da1619925921289).
 
-- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1212)
+- [`archive\compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1599)
 
   Обратная логика: сжимает как можно больше данных из buffer 'src' в уже выделенный buffer 'dst' размером >= 'dstCapacity'. Эта function либо сжимает все содержимое 'src' в 'dst', если оно достаточно велико, либо полностью заполняет buffer 'dst' как можно большим количеством данных из 'src'. примечание: parameter ускорения имеет фиксированное значение "default".
 
@@ -257,7 +257,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Если это невозможно сделать или гарантировать, принимающая function декомпрессии должна предоставить dstCapacity, который > decompressedSize, по крайней мере, на 1 byte.
   Подробности см. в https://github.com/lz4/lz4/issues/859.
 
-  **Форма вызова [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1212):**
+  **Форма вызова [`LZ4_compress_destSize`](../../docs/core_catalog/bindings/archive.lm2#L1599):**
 
   ```lm2
   archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
@@ -269,11 +269,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_d81facf8a6b1433c).
 
-- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1394)
+- [`archive\compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2491)
 
   представлено в версии 1.10.0 То же, что и LZ4_compress_destSize(), но с использованием внешнего выделенного состояния. Также: раскрывает @acceleration
 
-  **Форма вызова [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L1394):**
+  **Форма вызова [`LZ4_compress_destSize_extState`](../../docs/core_catalog/bindings/archive.lm2#L2491):**
 
   ```lm2
   archive\lz4\compress_destSize_extState(input_state input_src input_dst input_srcSizePtr input_targetDstSize input_acceleration)
@@ -285,9 +285,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_8515a2519fe9eb72).
 
-- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559)
+- [`archive\Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7039)
 
-  **Форма вызова [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5559):**
+  **Форма вызова [`Lzma2EncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7039):**
 
   ```lm2
   archive\lzma_sdk\Lzma2EncProps_Init(input_p)
@@ -299,9 +299,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e2b0589698563d9d).
 
-- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564)
+- [`archive\Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7044)
 
-  **Форма вызова [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5564):**
+  **Форма вызова [`Lzma2EncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7044):**
 
   ```lm2
   archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
@@ -313,9 +313,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_51f8e6813c822bd5).
 
-- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072)
+- [`archive\Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4528)
 
-  **Форма вызова [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3072):**
+  **Форма вызова [`Lzma2Enc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4528):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_SetDataSize(input_p input_expectedDataSiize)
@@ -327,9 +327,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_151d319bdff3ecf1).
 
-- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084)
+- [`archive\Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4540)
 
-  **Форма вызова [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3084):**
+  **Форма вызова [`Lzma2Enc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4540):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_SetProps(input_p input_props)
@@ -341,9 +341,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ca29934f029a232d).
 
-- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765)
+- [`archive\Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3425)
 
-  **Форма вызова [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L2765):**
+  **Форма вызова [`Lzma2Enc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3425):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
@@ -355,9 +355,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ebd4f68894271d78).
 
-- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914)
+- [`archive\LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7534)
 
-  **Форма вызова [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L2914):**
+  **Форма вызова [`LzmaEncProps_GetDictSize`](../../docs/core_catalog/bindings/archive.lm2#L7534):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_GetDictSize(input_props2)
@@ -369,9 +369,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_aa6ea01878db3f15).
 
-- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582)
+- [`archive\LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7062)
 
-  **Форма вызова [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5582):**
+  **Форма вызова [`LzmaEncProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7062):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_Init(input_p)
@@ -383,9 +383,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_34172ad2da898484).
 
-- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587)
+- [`archive\LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7067)
 
-  **Форма вызова [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L5587):**
+  **Форма вызова [`LzmaEncProps_Normalize`](../../docs/core_catalog/bindings/archive.lm2#L7067):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
@@ -397,9 +397,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d33cd1e66e3ff8dd).
 
-- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783)
+- [`archive\LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3473)
 
-  **Форма вызова [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L2783):**
+  **Форма вызова [`LzmaEnc_IsWriteEndMark`](../../docs/core_catalog/bindings/archive.lm2#L3473):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_IsWriteEndMark(input_p)
@@ -411,9 +411,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b51c9756c01df2e8).
 
-- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128)
+- [`archive\LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4584)
 
-  **Форма вызова [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3128):**
+  **Форма вызова [`LzmaEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4584):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -425,9 +425,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_00806b834bf773df).
 
-- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140)
+- [`archive\LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4636)
 
-  **Форма вызова [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3140):**
+  **Форма вызова [`LzmaEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4636):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_SetProps(input_p input_props)
@@ -439,9 +439,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_edbef6ce52337374).
 
-- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154)
+- [`archive\LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4598)
 
-  **Форма вызова [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L3154):**
+  **Форма вызова [`LzmaEnc_WriteProperties`](../../docs/core_catalog/bindings/archive.lm2#L4598):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_WriteProperties(input_p input_properties input_size)
@@ -453,9 +453,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e44bc8909a8ba438).
 
-- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234)
+- [`archive\XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4691)
 
-  **Форма вызова [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L3234):**
+  **Форма вызова [`XzEnc_SetDataSize`](../../docs/core_catalog/bindings/archive.lm2#L4691):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_SetDataSize(input_p input_expectedDataSiize)
@@ -467,9 +467,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5eae06bea828ca52).
 
-- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246)
+- [`archive\XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4703)
 
-  **Форма вызова [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L3246):**
+  **Форма вызова [`XzEnc_SetProps`](../../docs/core_catalog/bindings/archive.lm2#L4703):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_SetProps(input_p input_props)
@@ -481,9 +481,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d0a72de0f62d9f8f).
 
-- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961)
+- [`archive\XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7441)
 
-  **Форма вызова [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5961):**
+  **Форма вызова [`XzFilterProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7441):**
 
   ```lm2
   archive\lzma_sdk\XzFilterProps_Init(input_p)
@@ -495,9 +495,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_96735bd0cda0115f).
 
-- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970)
+- [`archive\XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7450)
 
-  **Форма вызова [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5970):**
+  **Форма вызова [`XzProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7450):**
 
   ```lm2
   archive\lzma_sdk\XzProps_Init(input_p)
@@ -509,9 +509,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a35956fddf606937).
 
-- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924)
+- [`archive\Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7544)
 
-  **Форма вызова [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L2924):**
+  **Форма вызова [`Xz_GetPackSize`](../../docs/core_catalog/bindings/archive.lm2#L7544):**
 
   ```lm2
   archive\lzma_sdk\Xz_GetPackSize(input_p)
@@ -523,11 +523,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b39f2d9f97fe21f0).
 
-- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12535)
+- [`archive\CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14708)
 
   То же, что ZSTD_registerSequenceProducer(), но работает с ZSTD_CCtx_params. Это используется для точной оценки размера с помощью ZSTD_estimateCCtxSize_usingCCtxParams(), что необходимо при создании ZSTD_CCtx с помощью ZSTD_initStaticCCtx().
 
-  **Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12535):**
+  **Форма вызова [`ZSTD_CCtxParams_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14708):**
 
   ```lm2
   archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -539,7 +539,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ec358fa1f7ee7801).
 
-- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13570)
+- [`archive\zstd\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16300)
 
   < максимальный сжатый размер в худшем случае при однопроходном сценарии
 
@@ -563,7 +563,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13570):**
+  **Форма вызова [`ZSTD_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L16300):**
 
   ```lm2
   archive\zstd\compressBound(input_srcSize)
@@ -575,14 +575,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_c8501e55fe98b393).
 
-- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11744)
+- [`archive\findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14273)
 
   Требуется v1.4.0+ `src`  должен указывать на начало frame ZSTD или frame с возможностью пропуска. `srcSize` должен быть >= первого размера frame
 
   **Результат:** : сжатый размер первого frame, начиная с `src`, подходящий для передачи от `srcSize` до `ZSTD_decompress` или аналогичного, или error code, если введенные данные недействительны. Примечание 1: этот method называется _find*(), потому что недостаточно прочитать заголовок, возможно, ему придется сканировать содержимое frame, чтобы достичь его конца.
   Примечание 2: этот method также работает с пропускаемыми frame. В этом случае он возвращает размер всего пропускаемого frame, который всегда равен размеру его содержимого + 8 byte для заголовков.
 
-  **Форма вызова [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11744):**
+  **Форма вызова [`ZSTD_findFrameCompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14273):**
 
   ```lm2
   archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -594,7 +594,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_aa79a7c76921c349).
 
-- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L13578)
+- [`archive\sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16308)
 
   `srcSize` : размер input buffer.
 
@@ -602,7 +602,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   примечание: возвращает количество последовательностей — чтобы получить byte, умножьте на sizeof(ZSTD_Sequence).
 
-  **Форма вызова [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L13578):**
+  **Форма вызова [`ZSTD_sequenceBound`](../../docs/core_catalog/bindings/archive.lm2#L16308):**
 
   ```lm2
   archive\zstd\sequenceBound(input_srcSize)
@@ -614,11 +614,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7dbefc9b47df67de).
 
-- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10062)
+- [`archive\compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13295)
 
   ====================================================================== Если memLevel или windowBits для deflateInit() изменен, то эту function необходимо обновить.
 
-  **Форма вызова [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10062):**
+  **Форма вызова [`compressBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13295):**
 
   ```lm2
   archive\zlib\compressBound_z(input_sourceLen)
@@ -630,11 +630,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c30b04673b66d467).
 
-- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10654)
+- [`archive\deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13096)
 
   ===================================================================== Для windowBits по умолчанию для 15 и memLevel из 8, эта function возвращает близкую к точной, а также небольшую верхнюю границу сжатого размера. Это расширение ~0.03% плюс небольшая константа.
 
-  **Форма вызова [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L10654):**
+  **Форма вызова [`deflateBound_z`](../../docs/core_catalog/bindings/archive.lm2#L13096):**
 
   ```lm2
   archive\zlib\deflateBound_z(input_strm input_sourceLen)
@@ -646,11 +646,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e2879a1aa3425556).
 
-- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L10815)
+- [`archive\deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12914)
 
   Эта function эквивалентна deflateEnd, за которой следует deflateInit, но не освобождает и не перераспределяет внутреннее состояние сжатия. stream оставит без изменений уровень сжатия и любые другие атрибуты, которые могли быть установлены. total_in, total_out, adler и msg инициализируются.
 
-  **Форма вызова [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L10815):**
+  **Форма вызова [`deflateParams`](../../docs/core_catalog/bindings/archive.lm2#L12914):**
 
   ```lm2
   archive\zlib\deflateParams(input_strm input_level input_strategy)
@@ -662,11 +662,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dac5e153fedd9bb1).
 
-- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L10837)
+- [`archive\deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12936)
 
   Динамически обновляйте уровень сжатия и стратегию сжатия. Интерпретация уровня и стратегии аналогична deflateInit2(). Это можно использовать для переключения между сжатием и прямым копированием входных данных или для переключения на другой тип входных данных, требующий другой стратегии. Если метод сжатия (который является function уровня) или стратегия изменены, и если с момента инициализации или сброса состояния были какие-либо вызовы deflate(), то доступные на данный момент входные данные сжимаются со старым уровнем и стратегией с использованием deflate(strm, Z_BLOCK). Существует три подхода к уровням сжатия 0, 1..3,  и 4..9  соответственно. Новый уровень и стратегия вступят в силу при следующем вызове deflate().
 
-  **Форма вызова [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L10837):**
+  **Форма вызова [`deflateTune`](../../docs/core_catalog/bindings/archive.lm2#L12936):**
 
   ```lm2
   archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
@@ -678,9 +678,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_6a181ca348b0264d).
 
-- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839)
+- [`archive\miniz\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10094)
 
-  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6839):**
+  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10094):**
 
   ```lm2
   archive\miniz\compressBound(input_source_len)
@@ -692,9 +692,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_176c324ae8a006ed).
 
-- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213)
+- [`archive\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8811)
 
-  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7213):**
+  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8811):**
 
   ```lm2
   archive\miniz\deflateBound(input_pStream input_source_len)
@@ -706,11 +706,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d3d8d8ba3bad46b9).
 
-- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6846)
+- [`archive\mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10101)
 
   mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
 
-  **Форма вызова [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L6846):**
+  **Форма вызова [`mz_compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10101):**
 
   ```lm2
   archive\miniz\mz_compressBound(input_source_len)
@@ -722,11 +722,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3b4f0cf04ba26ce).
 
-- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7221)
+- [`archive\mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8819)
 
   mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
 
-  **Форма вызова [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L7221):**
+  **Форма вызова [`mz_deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L8819):**
 
   ```lm2
   archive\miniz\mz_deflateBound(input_pStream input_source_len)
@@ -738,11 +738,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_05b18431bedbddd3).
 
-- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10030)
+- [`archive\zlib\compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13183)
 
   Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных.
 
-  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L10030):**
+  **Форма вызова [`compressBound`](../../docs/core_catalog/bindings/archive.lm2#L13183):**
 
   ```lm2
   archive\zlib\compressBound(input_sourceLen)
@@ -754,11 +754,11 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c96172ff21b7735e).
 
-- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L10639)
+- [`archive\zlib\deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13081)
 
   Точная настройка parameter внутреннего сжатия deflate. Это должен использовать только тот, кто понимает алгоритм, используемый zlib deflate для поиска наиболее подходящей string, и даже в этом случае только самый фанатичный оптимизатор, пытающийся выжать последний сжатый bit для своих конкретных входных данных. Прочтите исходный код deflate.c, чтобы узнать значение parameter max_lazy, good_length, nice_length,  и max_chain.
 
-  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L10639):**
+  **Форма вызова [`deflateBound`](../../docs/core_catalog/bindings/archive.lm2#L13081):**
 
   ```lm2
   archive\zlib\deflateBound(input_strm input_sourceLen)
@@ -796,7 +796,7 @@ C99Help_systems_lz4\Examples\usage\run()
 
 Проверка ожидает нативный результат: `26`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L58)
+[Пример LMX](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/systems_lz4.help.lm2#L59)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -818,8 +818,8 @@ C99Help_systems_lz4\Examples\usage\run()
 ```lm2
 Examples:
     usage:
-        c.uLong: sourceLen
-        return: c.uLong
+        archive\zlib\uLong: sourceLen
+        return: archive\zlib\uLong
         run:
             return: archive\zlib\compressBound(sourceLen)
 ```
@@ -832,7 +832,7 @@ Examples:
 
 Проверка ожидает нативный результат: `113`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_zlib.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/base_zlib.help.lm2#L63)
+[Пример LMX](../../docs/core_catalog/bindings/base_zlib.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/base_zlib.help.lm2#L64)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -849,11 +849,11 @@ Examples:
 | `cctxPtr`, `version`, `stream_size` | `cctxPtr` принимает созданный контекст LZ4F, `version` передаёт `LZ4F_VERSION`. В zlib `version` — строка `ZLIB_VERSION`, `stream_size` — размер структуры `z_stream`. |
 | `d`, `pComp`, `flags` | `d`/`pComp` — состояние miniz tdefl; `flags` настраивает кодирование при `tdefl_init`. |
 
-- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2169)
+- [`archive\LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2556)
 
   Первое, что нужно сделать, — это создать object compressionContext, который будет отслеживать состояние работы во время потокового сжатия. Это достигается с помощью LZ4F_createCompressionContext(), который принимает в качестве argument версию и pointer на LZ4F_cctx*, в который нужно записать полученный pointer. предоставленный файл должен быть LZ4F_VERSION. Он предназначен для отслеживания потенциального несоответствия версий, особенно при использовании DLL. function предоставляет pointer на полностью выделенный object LZ4F_cctx. должно быть != NULL. Если @return != ноль, создание context не удалось. Созданный context сжатия можно использовать несколько раз для последовательных операций потоковой передачи. После завершения всех заданий потокового сжатия object состояния можно освободить с помощью LZ4F_freeCompressionContext(). Примечание 1. LZ4F_freeCompressionContext() всегда выполняется успешно. Его return value можно игнорировать. Примечание 2. LZ4F_freeCompressionContext() отлично работает с pointer ввода NULL (ничего не делать).
 
-  **Форма вызова [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2169):**
+  **Форма вызова [`LZ4F_createCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2556):**
 
   ```lm2
   archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
@@ -865,11 +865,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5f4bfc960aab214d).
 
-- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1000)
+- [`archive\LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1387)
 
   -********************************* Расширенные function сжатия *********************************
 
-  **Форма вызова [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1000):**
+  **Форма вызова [`LZ4F_createCompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1387):**
 
   ```lm2
   archive\lz4\LZ4F_createCompressionContext_advanced(input_customMem input_version)
@@ -881,9 +881,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cc52dedfe58be919).
 
-- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423)
+- [`archive\LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2810)
 
-  **Форма вызова [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2423):**
+  **Форма вызова [`LZ4F_freeCompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2810):**
 
   ```lm2
   archive\lz4\LZ4F_freeCompressionContext(input_cctx)
@@ -895,11 +895,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f5c52f591f5cb304).
 
-- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1349)
+- [`archive\compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2446)
 
   Вариант LZ4_compress_HC_extStateHC().
 
-  **Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1349):**
+  **Форма вызова [`LZ4_compress_HC_extStateHC_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2446):**
 
   ```lm2
   archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -911,11 +911,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_45470915828328f6).
 
-- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1329)
+- [`archive\compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2426)
 
   Вариант LZ4_compress_fast_extState().
 
-  **Форма вызова [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L1329):**
+  **Форма вызова [`LZ4_compress_fast_extState_fastReset`](../../docs/core_catalog/bindings/archive.lm2#L2426):**
 
   ```lm2
   archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -927,11 +927,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_96bf5921acdc9697).
 
-- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2844)
+- [`archive\Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064)
 
   Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
-  **Форма вызова [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2844):**
+  **Форма вызова [`Lzma2Enc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4064):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Create(input_alloc input_allocBig)
@@ -943,9 +943,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_756b24afadc650b9).
 
-- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773)
+- [`archive\Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3433)
 
-  **Форма вызова [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2773):**
+  **Форма вызова [`Lzma2Enc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3433):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Destroy(input_p)
@@ -957,11 +957,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c0d11dec3f9aa958).
 
-- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2889)
+- [`archive\LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4109)
 
   Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
-  **Форма вызова [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2889):**
+  **Форма вызова [`LzmaEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4109):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Create(input_alloc)
@@ -973,9 +973,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_94339ddec32d49c6).
 
-- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117)
+- [`archive\LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4573)
 
-  **Форма вызова [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3117):**
+  **Форма вызова [`LzmaEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4573):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Destroy(input_p input_alloc input_allocBig)
@@ -987,11 +987,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_932e9d642a4e8b86).
 
-- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2856)
+- [`archive\XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4076)
 
   Z7_DECLARE_HANDLE(CXzEncHandle)
 
-  **Форма вызова [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L2856):**
+  **Форма вызова [`XzEnc_Create`](../../docs/core_catalog/bindings/archive.lm2#L4076):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Create(input_alloc input_allocBig)
@@ -1003,9 +1003,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_e4e67b2a14f85836).
 
-- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801)
+- [`archive\XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3771)
 
-  **Форма вызова [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2801):**
+  **Форма вызова [`XzEnc_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3771):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Destroy(input_p)
@@ -1017,11 +1017,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_838816b18ad119c8).
 
-- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7267)
+- [`archive\deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8740)
 
   Совместимость с zlib API. См. вызываемые function для документации.
 
-  **Форма вызова [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7267):**
+  **Форма вызова [`deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8740):**
 
   ```lm2
   archive\miniz\deflateInit(input_pStream input_level)
@@ -1033,9 +1033,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3ee4f2b0d810cc13).
 
-- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313)
+- [`archive\deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8788)
 
-  **Форма вызова [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7313):**
+  **Форма вызова [`deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8788):**
 
   ```lm2
   archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -1047,9 +1047,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_4e91f329c21442f9).
 
-- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861)
+- [`archive\deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12960)
 
-  **Форма вызова [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10861):**
+  **Форма вызова [`deflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12960):**
 
   ```lm2
   archive\zlib\deflateInit2_(input_strm input_level input_method input_windowBits input_memLevel input_strategy input_version input_stream_size)
@@ -1061,11 +1061,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c302209dfbb81ea5).
 
-- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10737)
+- [`archive\deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12856)
 
   deflateInit и inflateInit — это макросы, позволяющие проверить версию zlib и представление z_stream compiler:
 
-  **Форма вызова [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10737):**
+  **Форма вызова [`deflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12856):**
 
   ```lm2
   archive\zlib\deflateInit_(input_strm input_level input_version input_stream_size)
@@ -1077,9 +1077,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_db085480176c5ee7).
 
-- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081)
+- [`archive\deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13315)
 
-  **Форма вызова [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10081):**
+  **Форма вызова [`deflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13315):**
 
   ```lm2
   archive\zlib\deflateResetKeep(input_arg1)
@@ -1091,11 +1091,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d4317138babdac47).
 
-- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L23)
+- [`archive\heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L244)
 
   Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
-  **Форма вызова [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L23):**
+  **Форма вызова [`heatshrink_encoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L244):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2)
@@ -1107,11 +1107,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_fd628a7f774b29bc).
 
-- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L158)
+- [`archive\heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L225)
 
   Освободите кодировщик.
 
-  **Форма вызова [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L158):**
+  **Форма вызова [`heatshrink_encoder_free`](../../docs/core_catalog/bindings/archive.lm2#L225):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_free(input_hse)
@@ -1123,11 +1123,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_8d6e64b00066c6c1).
 
-- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L164)
+- [`archive\heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L231)
 
   Сбросьте кодировщик.
 
-  **Форма вызова [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L164):**
+  **Форма вызова [`heatshrink_encoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L231):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_reset(input_hse)
@@ -1139,9 +1139,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_4f059dbaf5fcefb3).
 
-- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781)
+- [`archive\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9976)
 
-  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6781):**
+  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9976):**
 
   ```lm2
   archive\miniz\deflateReset(input_pStream)
@@ -1153,11 +1153,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9d26dff42507450a).
 
-- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7274)
+- [`archive\mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8749)
 
   MZ_MEM_ERROR Недостаточно memory.
 
-  **Форма вызова [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L7274):**
+  **Форма вызова [`mz_deflateInit`](../../docs/core_catalog/bindings/archive.lm2#L8749):**
 
   ```lm2
   archive\miniz\mz_deflateInit(input_pStream input_level)
@@ -1169,11 +1169,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_8b160baf0bceddbb).
 
-- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7324)
+- [`archive\mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8799)
 
   mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
 
-  **Форма вызова [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7324):**
+  **Форма вызова [`mz_deflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8799):**
 
   ```lm2
   archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -1185,11 +1185,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_09a1b5e3c4e812f4).
 
-- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6810)
+- [`archive\mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10005)
 
   Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
 
-  **Форма вызова [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6810):**
+  **Форма вызова [`mz_deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10005):**
 
   ```lm2
   archive\miniz\mz_deflateReset(input_pStream)
@@ -1201,11 +1201,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_98558f4f5728cb97).
 
-- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8350)
+- [`archive\tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10190)
 
   размер structure и механизм распределения.
 
-  **Форма вызова [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8350):**
+  **Форма вызова [`tdefl_compressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10190):**
 
   ```lm2
   archive\miniz\tdefl_compressor_alloc()
@@ -1217,9 +1217,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3322e95e25579dd6).
 
-- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545)
+- [`archive\tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10385)
 
-  **Форма вызова [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8545):**
+  **Форма вызова [`tdefl_compressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10385):**
 
   ```lm2
   archive\miniz\tdefl_compressor_free(input_pComp)
@@ -1231,9 +1231,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ee4ddda6c61f487b).
 
-- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307)
+- [`archive\tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9804)
 
-  **Форма вызова [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L8307):**
+  **Форма вызова [`tdefl_init`](../../docs/core_catalog/bindings/archive.lm2#L9804):**
 
   ```lm2
   archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -1245,11 +1245,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_50d50212ecf3a801).
 
-- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10149)
+- [`archive\zlib\deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13379)
 
   Устанавливает stream назначения как полную копию исходного stream.
 
-  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10149):**
+  **Форма вызова [`deflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13379):**
 
   ```lm2
   archive\zlib\deflateReset(input_strm)
@@ -1273,13 +1273,13 @@ Examples:
 | `sequenceProducer`, `sequenceProducerState` | Callback Zstandard формирует последовательности литералов и совпадений; вторым параметром передаётся его пользовательское состояние. |
 | `cdict`, `fParams`, `pledgedSrcSize` | `cdict` — подготовленный словарь сжатия. `fParams` задаёт параметры кадра Zstandard, `pledgedSrcSize` — обещанный полный размер входа в байтах. |
 
-- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1466)
+- [`archive\LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1777)
 
   стабильно с версии 1.10 Инициирует сжатие словаря потоковой передачи и записывает заголовок frame в dstBuffer. Успех гарантирован при @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (см. LZ4F_compressBegin()). не является обязательным: можно указать NULL в качестве argument, однако обратите внимание, что это единственный способ вставить @dictID в заголовок frame. должен пережить сеанс сжатия.
 
   **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code, который можно проверить с помощью LZ4F_isError().
 
-  **Форма вызова [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1466):**
+  **Форма вызова [`LZ4F_compressBegin_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1777):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin_usingCDict(input_cctx input_dstBuffer input_dstCapacity input_cdict input_prefsPtr)
@@ -1291,7 +1291,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6e734cddaa8451e5).
 
-- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1614)
+- [`archive\LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1754)
 
   стабильно с версии 1.10 Инициирует потоковую передачу сжатия по словарю и записывает заголовок frame в dstBuffer. Успех гарантирован при @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (см. LZ4F_compressBegin()). не является обязательным: можно указать NULL в качестве argument, однако это единственный способ указать dictID в заголовке frame. должен пережить сеанс сжатия.
 
@@ -1300,7 +1300,7 @@ Examples:
   Словарь переваривается при каждом запуске frame для его уровня сжатия: быстрее, чем LZ4F_createCDict(), но менее тщательно на быстрых уровнях (frame могут быть немного больше, чем при использовании CDict, или меньше на уровне 2).
   Чтобы сжать несколько frame, выберите CDict.
 
-  **Форма вызова [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1614):**
+  **Форма вызова [`LZ4F_compressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1754):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin_usingDict(input_cctx input_dstBuffer input_dstCapacity input_dictBuffer input_dictSize input_prefsPtr)
@@ -1312,7 +1312,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_bf973f07b73f3eb5).
 
-- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1556)
+- [`archive\LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1696)
 
   стабильно с версии 1.10 Сжимайте весь srcBuffer в действительный frame LZ4, используя обработанный словарь. должен указывать на context, созданный LZ4F_createCompressionContext(). Если @cdict==NULL, сжимайте без словаря. Успех гарантирован, если разрешен @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A меньшего размера @dstCapacity: предпринимается попытка сжатия, которая завершается неудачей с LZ4F_ERROR_dstCapacity_tooSmall, если frame не помещается. structure LZ4F_preferences_t необязательна: можно указать NULL в качестве argument, но это не рекомендуется, поскольку это единственный способ указать @dictID в заголовке frame.
 
@@ -1322,7 +1322,7 @@ Examples:
 
   : количество byte, записанных в dstBuffer, или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1556):**
+  **Форма вызова [`LZ4F_compressFrame_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L1696):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
@@ -1362,7 +1362,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0186d65c5b0142f6).
 
-- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L12681)
+- [`archive\compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14851)
 
   Сжатие с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Примечание. Уровень сжатия _определяется при создании словаря time_, а parameter frame жестко запрограммированы (dictID=да, contentSize=да, контрольная сумма=нет).
 
@@ -1386,7 +1386,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L12681):**
+  **Форма вызова [`ZSTD_compress_usingCDict`](../../docs/core_catalog/bindings/archive.lm2#L14851):**
 
   ```lm2
   archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -1406,11 +1406,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_21ea11cd55880e80).
 
-- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12658)
+- [`archive\compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14805)
 
   Сжатие на явном уровне сжатия с использованием словаря. Словарем может быть любой произвольный сегмент данных (также называемый префиксом) или buffer с указанной информацией (см. zdict.h). Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание 2: При `dict == NULL || dictSize < 8` словарь не используется.
 
-  **Форма вызова [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12658):**
+  **Форма вызова [`ZSTD_compress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14805):**
 
   ```lm2
   archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -1422,11 +1422,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_7a8d2bfc173590cd).
 
-- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12549)
+- [`archive\registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14754)
 
   Укажите zstd использовать function внешнего производителя последовательности на уровне блока.
 
-  **Форма вызова [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L12549):**
+  **Форма вызова [`ZSTD_registerSequenceProducer`](../../docs/core_catalog/bindings/archive.lm2#L14754):**
 
   ```lm2
   archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -1438,11 +1438,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_0204a01127fc15e3).
 
-- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10879)
+- [`archive\deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12998)
 
   Инициализирует словарь сжатия из заданной последовательности byte без создания сжатого вывода. При использовании format zlib эту function необходимо вызывать сразу после deflateInit, deflateInit2  или deflateReset и перед любым вызовом deflate. При выполнении необработанного выкачивания эту function необходимо вызывать либо перед любым вызовом выкачивания, либо сразу после завершения блока выкачивания, т. е. после того, как весь ввод был использован и весь вывод был доставлен при использовании любой из опций сброса Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH,  или Z_FULL_FLUSH. Компрессор и декомпрессор должны использовать один и тот же словарь (см. inflateSetDictionary).
 
-  **Форма вызова [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10879):**
+  **Форма вызова [`deflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12998):**
 
   ```lm2
   archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1454,11 +1454,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d8ae9843d9ba0e0a).
 
-- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10601)
+- [`archive\deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13024)
 
   ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, уровень int, method int, стратегия int windowBits, int memLevel, int );
 
-  **Форма вызова [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10601):**
+  **Форма вызова [`deflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13024):**
 
   ```lm2
   archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1485,13 +1485,13 @@ Examples:
 | `pending`, `head` | `deflatePending` записывает в `pending` число ожидающих байтов, а в `bits` — оставшиеся биты. `deflateUsed` записывает число использованных битов последнего байта. `head` передаёт заголовок gzip для записи. |
 | `cOptPtr`, `pledgedSrcSize` | `cOptPtr` задаёт настройки порции LZ4F; `pledgedSrcSize` — обещанный полный размер потока Zstandard в байтах. |
 
-- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1526)
+- [`archive\LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1837)
 
   запишет заголовок frame в dstBuffer. Успех гарантирован при dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Фактический размер заголовка находится между LZ4F_HEADER_SIZE_MIN и LZ4F_HEADER_SIZE_MAX, в зависимости от предпочтений, и требуется только этот размер. argument сначала проверяются: их отклонение (например, dstCapacity слишком мал) не изменяет `cctx`, поэтому текущий frame продолжается. Другие сбои (например, распределение) делают его недействительным (см. LZ4F_compressUpdate()). `prefsPtr` , это необязательно: NULL может быть предоставлен для установки всех настроек по умолчанию.
 
   **Результат:** : количество byte, записанных в dstBuffer для заголовка или error code (который можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1526):**
+  **Форма вызова [`LZ4F_compressBegin`](../../docs/core_catalog/bindings/archive.lm2#L1837):**
 
   ```lm2
   archive\lz4\LZ4F_compressBegin(input_cctx input_dstBuffer input_dstCapacity input_prefsPtr)
@@ -1503,7 +1503,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2e464b35b2defd0e).
 
-- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1488)
+- [`archive\LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1799)
 
   Чтобы правильно завершить frame LZ4, вызовите LZ4F_compressEnd(). Он очистит все данные, оставшиеся в `cctx` (например, LZ4_flush()), и правильно финализирует frame с помощью endMark и контрольной суммы. Каждый вызов заполняет dstBuffer или завершает frame (v1.11.0+): хотя он возвращает dstCapacity, вывод может остаться: снова вызовите LZ4F_compressEnd() с любым dstCapacity. В однопоточном режиме один вызов завершает frame, когда dstCapacity >= LZ4F_compressBound(0, prefsPtr). До завершения только LZ4F_compressEnd() может продолжить frame (LZ4F_compressBegin() покидает его). `cOptPtr` не является обязательным: можно указать NULL, и в этом случае для всех параметров будут установлены значения по умолчанию.
 
@@ -1511,7 +1511,7 @@ Examples:
   dstCapacity == 0  отклонен (LZ4F_ERROR_dstCapacity_tooSmall), без изменения frame.
   После завершения или после ошибки `cctx` снова доступен для другой задачи сжатия.
 
-  **Форма вызова [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1488):**
+  **Форма вызова [`LZ4F_compressEnd`](../../docs/core_catalog/bindings/archive.lm2#L1799):**
 
   ```lm2
   archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -1523,7 +1523,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_956619cc8a84e6e8).
 
-- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1584)
+- [`archive\LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1724)
 
   LZ4F_compressUpdate() можно вызывать повторно, чтобы сжать столько данных, сколько необходимо. Успех гарантирован, если разрешен dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A меньшего размера dstCapacity: предпринимается попытка сжатия, но с LZ4F_ERROR_dstCapacity_tooSmall происходит сбой, если выходные данные не подходят. После ошибки frame становится недействительным: его невозможно продолжить, и последующие операции завершаются неудачно, пока новый frame не будет запущен с помощью LZ4F_compressBegin(). При использовании cOptPtr->несжатый == 1 (v1.11.0+) вместо этого src сохраняется в виде несжатых блоков. Переключение между сжатыми и несжатыми входными данными сначала сбрасывает буферизованные данные как отдельный блок. В однопоточном режиме со связанными блоками блоки, сжатые после несжатого ввода, не ссылаются ни на что перед ними (коэффициент сжатия может быть немного ниже). `cOptPtr` не является обязательным: можно указать NULL, и в этом случае все параметры будут установлены по умолчанию.
 
@@ -1533,7 +1533,7 @@ Examples:
   : количество byte, записанных в dstBuffer. Оно может быть нулевым, что означает, что входные данные были только что буферизованы.
   или error code в случае сбоя (который можно проверить с помощью LZ4F_isError()). После ошибки frame становится недействительным и его необходимо перезапустить с помощью LZ4F_compressBegin().
 
-  **Форма вызова [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1584):**
+  **Форма вызова [`LZ4F_compressUpdate`](../../docs/core_catalog/bindings/archive.lm2#L1724):**
 
   ```lm2
   archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
@@ -1555,9 +1555,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_cdd2c47964ea3cd7).
 
-- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862)
+- [`archive\compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2073)
 
-  **Форма вызова [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L1862):**
+  **Форма вызова [`LZ4_compress_HC_continue`](../../docs/core_catalog/bindings/archive.lm2#L2073):**
 
   ```lm2
   archive\lz4\compress_HC_continue(input_streamHCPtr input_src input_dst input_srcSize input_maxDstSize)
@@ -1569,7 +1569,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_a4504e2aa87b25fe).
 
-- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2017)
+- [`archive\compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2228)
 
   Сжимайте контент 'src', используя данные из ранее сжатых блоков, для лучшей степени сжатия. buffer 'dst' должен быть уже выделен. Если dstCapacity >= LZ4_compressBound(srcSize), сжатие гарантированно пройдет успешно и будет работать быстрее.
 
@@ -1590,7 +1590,7 @@ Examples:
 
   . Примечание 5: После ошибки статус stream не определен (недействителен), его можно только сбросить или освободить.
 
-  **Форма вызова [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2017):**
+  **Форма вызова [`LZ4_compress_fast_continue`](../../docs/core_catalog/bindings/archive.lm2#L2228):**
 
   ```lm2
   archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -1636,11 +1636,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_f1da51615ff14a8d).
 
-- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L12812)
+- [`archive\compressStream`](../../docs/core_catalog/bindings/archive.lm2#L15041)
 
   Альтернатива для ZSTD_compressStream2(zcs,output,input,ZSTD_e_continue). Примечание. return value отличается. ZSTD_compressStream() возвращает подсказку для следующего размера чтения (если оно не равно нулю и не является ошибкой). ZSTD_compressStream2() возвращает минимальное количество byte, оставшихся для сброса (если оно не равно нулю и не является ошибкой).
 
-  **Форма вызова [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L12812):**
+  **Форма вызова [`ZSTD_compressStream`](../../docs/core_catalog/bindings/archive.lm2#L15041):**
 
   ```lm2
   archive\zstd\compressStream(input_zcs input_output input_input)
@@ -1652,7 +1652,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3f70e5f5fba5fa85).
 
-- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L12750)
+- [`archive\compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14728)
 
   Требуется v1.4.0+. Действует примерно так же, как ZSTD_compressStream, с дополнительным контролем в конечной директиве. - parameter сжатия помещаются в CCtx перед началом сжатия с помощью ZSTD_CCtx_set*() - parameter сжатия не могут быть изменены после начала сжатия (сохраните список исключений в многопоточном режиме) - вывод->pos должен быть <= dstCapacity, вход->pos должен быть <= srcSize - вывод->pos и ввод->pos будут обновлены. Они гарантированно останутся ниже соответствующего предела. - endOp должна быть допустимой директивой. - Если nbWorkers==0 (default), function блокируется: она завершает свою работу перед возвратом к вызывающей стороне. - Когда function nbWorkers>=1,  неблокируется: она копирует часть входных данных, распределяет задания по внутренним worker thread, сбрасывает на вывод все доступное, а затем немедленно возвращает, просто указывая, что остались некоторые данные, которые необходимо сбросить. Тем не менее, function гарантирует прогресс вперед: она вернется только после того, как прочитает или запишет хотя бы 1+ byte. - Исключение: если первый вызов запрашивает директиву ZSTD_e_end и предоставляет достаточно dstCapacity, function делегирует ZSTD_compress2(), которая всегда блокируется. - @return предоставляет минимальный объем данных, оставшихся для очистки из внутренних buffer, или error code, который можно проверить с помощью ZSTD_isError(). если @return != 0, очистка не завершена полностью, во внутренних buffer еще остались некоторые данные. Это полезно для ZSTD_e_flush, так как в этом случае необходимо больше сбросов для очистки всех buffer. Для ZSTD_e_end @return == 0, когда внутренние buffer полностью очищены и frame завершен. - после директивы ZSTD_e_end, если внутренний buffer не полностью очищен (@return != 0), разрешены только операции ZSTD_e_end или ZSTD_e_flush. Перед началом нового задания сжатия или изменением parameter сжатия необходимо полностью очистить внутренние buffer. - примечание: если операция завершается с ошибкой, @cctx может остаться в неопределенном состоянии. Следовательно, UB вызывает ZSTD_compressStream2() из ZSTD_compressStream() в таком состоянии. Для повторного использования после ошибки состояние должно быть сброшено, что можно сделать явно (ZSTD_CCtx_reset()) или иногда подразумевается method, запускающими новое задание сжатия (ZSTD_initCStream(), ZSTD_compressCCtx())
 
@@ -1676,7 +1676,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L12750):**
+  **Форма вызова [`ZSTD_compressStream2`](../../docs/core_catalog/bindings/archive.lm2#L14728):**
 
   ```lm2
   archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -1688,11 +1688,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9f378ce5eb81d8eb).
 
-- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L12730)
+- [`archive\compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14935)
 
   То же, что ZSTD_compressStream2(), но использует в качестве argument только целочисленные type. Этот вариант может быть полезен для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
-  **Форма вызова [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L12730):**
+  **Форма вызова [`ZSTD_compressStream2_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L14935):**
 
   ```lm2
   archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -1704,11 +1704,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1324394bcea9a01a).
 
-- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10110)
+- [`archive\deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13353)
 
   Возвращает скользящий словарь, поддерживаемый функцией deflate. dictLength установлено на количество byte в словаре, и это количество byte копируется в словарь. словарь должен иметь достаточно места, где byte 32768 всегда достаточно. Если deflateGetDictionary() вызывается со словарем, равным Z_NULL, то возвращается только длина словаря и ничего не копируется. Аналогично, если dictLength равен Z_NULL, то он не установлен.
 
-  **Форма вызова [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10110):**
+  **Форма вызова [`deflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13353):**
 
   ```lm2
   archive\zlib\deflateCopy(input_dest input_source)
@@ -1720,11 +1720,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_e82eb228d2f5d3e6).
 
-- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L10922)
+- [`archive\deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13065)
 
   deflateBound() возвращает верхнюю границу сжатого размера после дефляции sourceLen byte. Его необходимо вызывать после deflateInit() или deflateInit2(), а также после deflateSetHeader() или deflateSetDictionary(), если они используются. Это будет использоваться для выделения output buffer для дефляции за один проход и поэтому будет вызываться перед deflate(). Если этот первый вызов deflate() предоставляет входные byte sourceLen, output buffer, выделенный для размера, возвращаемого deflateBound(), и значение сброса Z_FINISH, то deflate() гарантированно вернет Z_STREAM_END. Обратите внимание, что сжатый размер может оказаться больше значения, возвращаемого функцией deflateBound(), если используются параметры очистки, отличные от Z_FINISH или Z_NO_FLUSH.
 
-  **Форма вызова [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L10922):**
+  **Форма вызова [`deflatePending`](../../docs/core_catalog/bindings/archive.lm2#L13065):**
 
   ```lm2
   archive\zlib\deflatePending(input_strm input_pending input_bits)
@@ -1736,11 +1736,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_c9b9bfdb872fe6a4).
 
-- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10789)
+- [`archive\deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12888)
 
   deflateUsed() возвращает в *bit самое последнее количество bit выкачивания, использованных в последнем byte при сбросе до границы byte. Результат будет 1..8,  или 0, если сброса еще не было. Это помогает определить местоположение последнего bit stream выкачивания.
 
-  **Форма вызова [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10789):**
+  **Форма вызова [`deflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12888):**
 
   ```lm2
   archive\zlib\deflatePrime(input_strm input_bits input_value)
@@ -1752,11 +1752,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_5b4cc48e2fc4e58c).
 
-- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10555)
+- [`archive\deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12743)
 
   deflatePrime() вставляет bit в output stream выкачивания. Цель состоит в том, чтобы эта function использовалась для запуска вывода выкачивания с bit, оставшимися от предыдущего stream выкачивания при добавлении к нему. Таким образом, эту function можно использовать только для необработанного дефлирования и ее необходимо использовать перед первым вызовом deflate() после deflateInit2() или deflateReset(). bit должны быть меньше или равны 16, и что многие из младших bit значения будут вставлены в выходные данные.
 
-  **Форма вызова [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10555):**
+  **Форма вызова [`deflateSetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12743):**
 
   ```lm2
   archive\zlib\deflateSetHeader(input_strm input_head)
@@ -1768,11 +1768,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b5680217daa75adf).
 
-- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L10905)
+- [`archive\deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13048)
 
   deflatePending() возвращает количество byte и bit вывода, которые были сгенерированы, но еще не представлены в доступном выводе. Непредоставленные byte могут быть связаны с использованием доступного выходного пространства. Количество непредоставленных выходных bit находится между 0 и 7, где они ожидают присоединения дополнительных bit для заполнения полного byte. Если ожидание или bit равны Z_NULL, то эти значения не устанавливаются.
 
-  **Форма вызова [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L10905):**
+  **Форма вызова [`deflateUsed`](../../docs/core_catalog/bindings/archive.lm2#L13048):**
 
   ```lm2
   archive\zlib\deflateUsed(input_strm input_bits)
@@ -1784,11 +1784,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_892497a51e2ef979).
 
-- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L149)
+- [`archive\heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L216)
 
   Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
 
-  **Форма вызова [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L149):**
+  **Форма вызова [`heatshrink_encoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L216):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_finish(input_hse)
@@ -1800,11 +1800,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_b8588be1a24e967b).
 
-- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L110)
+- [`archive\heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L160)
 
   Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
-  **Форма вызова [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L110):**
+  **Форма вызова [`heatshrink_encoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L160):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf_size input_output_size)
@@ -1816,11 +1816,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_856c4373ec4ffde1).
 
-- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L93)
+- [`archive\heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L143)
 
   Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
 
-  **Форма вызова [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L93):**
+  **Форма вызова [`heatshrink_encoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L143):**
 
   ```lm2
   archive\heatshrink\heatshrink_encoder_sink(input_hse input_in_buf input_size input_input_size)
@@ -1832,9 +1832,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_658a875594e807c2).
 
-- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776)
+- [`archive\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971)
 
-  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6776):**
+  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9971):**
 
   ```lm2
   archive\miniz\deflateEnd(input_pStream)
@@ -1846,11 +1846,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_39dd0fd99208c9a9).
 
-- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6803)
+- [`archive\mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9998)
 
   MZ_STREAM_ERROR, если stream фиктивный.
 
-  **Форма вызова [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6803):**
+  **Форма вызова [`mz_deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9998):**
 
   ```lm2
   archive\miniz\mz_deflateEnd(input_pStream)
@@ -1862,11 +1862,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fd55cfad963f3f8e).
 
-- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10143)
+- [`archive\zlib\deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13373)
 
   deflate сжимает как можно больше данных и останавливается, когда input buffer становится пустым или output buffer заполняется. Это может привести к некоторой задержке вывода (чтение входных данных без создания каких-либо выходных данных), за исключением случаев принудительной очистки.
 
-  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10143):**
+  **Форма вызова [`deflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13373):**
 
   ```lm2
   archive\zlib\deflateEnd(input_strm)
@@ -1895,14 +1895,14 @@ Examples:
 | `data`, `size`, `pc`, `state` | Фильтры `z7_BranchConv*` изменяют инструкции в `data` на месте: `size` — число байтов, `pc` — начальный адрес. X86-вариант сохраняет состояние между порциями в `state`. |
 | `writeEndMark`, `filterMode`, `lc`, `lp`, `pb`, `fb`, `numThreads` | Параметры LZMA: маркер конца, x86-фильтр, биты контекста литералов/позиции, длина поиска быстрых совпадений и число потоков. |
 
-- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1443)
+- [`archive\LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2540)
 
   Сжимайте содержимое srcBuffer в frame, сжатый LZ4. Это одноразовая операция: весь входной контент потребляется, а весь выходной контент генерируется.
 
   **Результат:** : количество byte, записанных в dstBuffer.
   или error code в случае сбоя (можно проверить с помощью LZ4F_isError())
 
-  **Форма вызова [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L1443):**
+  **Форма вызова [`LZ4F_compressFrame`](../../docs/core_catalog/bindings/archive.lm2#L2540):**
 
   ```lm2
   archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
@@ -1914,11 +1914,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_4c9e983d4377eba2).
 
-- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2312)
+- [`archive\LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2699)
 
   **Результат:** максимально допустимый уровень сжатия (на данный момент: 12)
 
-  **Форма вызова [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2312):**
+  **Форма вызова [`LZ4F_compressionLevel_max`](../../docs/core_catalog/bindings/archive.lm2#L2699):**
 
   ```lm2
   archive\lz4\LZ4F_compressionLevel_max()
@@ -1930,13 +1930,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_519ff7bfd8138dc3).
 
-- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1153)
+- [`archive\compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1516)
 
   Сжимает данные из `src` в `dst` более мощным, но медленным алгоритмом "HC". Для `dst` уже должна быть выделена memory. Compression гарантированно завершится успешно, если `dstCapacity >= LZ4_compressBound(srcSize)` (см. "lz4.h"). Максимальное поддерживаемое значение `srcSize` — LZ4_MAX_INPUT_SIZE (см. "lz4.h"). `compressionLevel`: допустимо любое значение от 1 до LZ4HC_CLEVEL_MAX. Уровни 1 и 2 идентичны: самый быстрый режим HC (начиная с v1.10.0). Уровни от 3 до 9, скорость торговли по соотношению (LZ4HC_CLEVEL_DEFAULT — 9). Уровни от LZ4HC_CLEVEL_OPT_MIN (10)  Используйте оптимальный parser, самый медленный. Значения < 1 выберите LZ4HC_CLEVEL_DEFAULT. Значения > LZ4HC_CLEVEL_MAX ведут себя так же, как LZ4HC_CLEVEL_MAX.
 
   **Результат:** : количество byte, записанных в 'dst' или 0 в случае сбоя сжатия.
 
-  **Форма вызова [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1153):**
+  **Форма вызова [`LZ4_compress_HC`](../../docs/core_catalog/bindings/archive.lm2#L1516):**
 
   ```lm2
   archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
@@ -1948,9 +1948,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_5cf766a8517df0ea).
 
-- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299)
+- [`archive\compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396)
 
-  **Форма вызова [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L1299):**
+  **Форма вызова [`LZ4_compress_HC_extStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2396):**
 
   ```lm2
   archive\lz4\compress_HC_extStateHC(input_stateHC input_src input_dst input_srcSize input_maxDstSize input_compressionLevel)
@@ -1962,13 +1962,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_c15dbbceb7724a9e).
 
-- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1062)
+- [`archive\compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1449)
 
   Сжимает byte 'srcSize' из buffer 'src' в уже выделенный buffer 'dst' размером 'dstCapacity'. Сжатие гарантированно будет успешным, если 'dstCapacity' >= LZ4_compressBound(srcSize). Он также работает быстрее, поэтому это рекомендуемая настройка. Если function не может сжать 'src' в более ограниченный бюджет 'dst', сжатие прекращается *немедленно*, и результат function равен нулю. В этом случае содержимое 'dst' не определено (недействительно).
 
   **Результат:** : количество byte, записанных в buffer 'dst' (обязательно <= dstCapacity) или 0 в случае сбоя сжатия. Примечание. Эта function защищена от сценариев переполнения buffer (никогда не записывает за пределы buffer 'dst' и не читает вне buffer 'source').
 
-  **Форма вызова [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1062):**
+  **Форма вызова [`LZ4_compress_default`](../../docs/core_catalog/bindings/archive.lm2#L1449):**
 
   ```lm2
   archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity)
@@ -1980,11 +1980,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_0ca034a42c30754a).
 
-- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1132)
+- [`archive\compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495)
 
   То же, что LZ4_compress_default(), но позволяет выбрать коэффициент "acceleration". Чем больше значение ускорения, тем быстрее алгоритм, но и меньше сжатие. Это компромисс. Его можно точно настроить, при этом каждое последующее значение обеспечивает примерно +~3% к скорости. Значение ускорения "1" такое же, как и у обычного LZ4_compress_default(). Значения <= 0 будут заменены на LZ4_ACCELERATION_DEFAULT (в настоящее время == 1, см. раздел LZ4_STATIC_LINKING_ONLY). Значения > LZ4_ACCELERATION_MAX будут заменены на LZ4_ACCELERATION_MAX (в настоящее время == 65537, см. раздел LZ4_STATIC_LINKING_ONLY).
 
-  **Форма вызова [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1132):**
+  **Форма вызова [`LZ4_compress_fast`](../../docs/core_catalog/bindings/archive.lm2#L1495):**
 
   ```lm2
   archive\lz4\compress_fast(input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -1996,9 +1996,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b1e0a8d65957c079).
 
-- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318)
+- [`archive\compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2415)
 
-  **Форма вызова [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L1318):**
+  **Форма вызова [`LZ4_compress_fast_extState`](../../docs/core_catalog/bindings/archive.lm2#L2415):**
 
   ```lm2
   archive\lz4\compress_fast_extState(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
@@ -2010,11 +2010,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_88d9eb840c3b84e6).
 
-- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1898)
+- [`archive\setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2109)
 
   v1.8.0+ (экспериментальная) Можно изменить уровень сжатия между последовательными вызовами LZ4_compress_HC_continue*() для динамической адаптации.
 
-  **Форма вызова [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L1898):**
+  **Форма вызова [`LZ4_setCompressionLevel`](../../docs/core_catalog/bindings/archive.lm2#L2109):**
 
   ```lm2
   archive\lz4\setCompressionLevel(input_LZ4_streamHCPtr input_compressionLevel)
@@ -2026,9 +2026,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b22312df03c82294).
 
-- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061)
+- [`archive\Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4517)
 
-  **Форма вызова [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L3061):**
+  **Форма вызова [`Lzma2Enc_Encode2`](../../docs/core_catalog/bindings/archive.lm2#L4517):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Enc_Encode2(input_p input_outStream input_outBuf input_outBufSize input_inStream input_inData input_inDataSize input_progress)
@@ -2040,9 +2040,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bbff482c048867b0).
 
-- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980)
+- [`archive\Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5255)
 
-  **Форма вызова [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3980):**
+  **Форма вызова [`Lzma86_Encode`](../../docs/core_catalog/bindings/archive.lm2#L5255):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen input_level input_dictSize input_filterMode)
@@ -2054,14 +2054,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_85de16af4b40dca2).
 
-- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L3696)
+- [`archive\LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6637)
 
   LzmaCompress ------------
 
   **Результат:** SZ_OK               - OK
   SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
 
-  **Форма вызова [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L3696):**
+  **Форма вызова [`LzmaCompress`](../../docs/core_catalog/bindings/archive.lm2#L6637):**
 
   ```lm2
   archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
@@ -2073,9 +2073,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_dbb5fe3d0f1a2708).
 
-- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104)
+- [`archive\LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4560)
 
-  **Форма вызова [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3104):**
+  **Форма вызова [`LzmaEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4560):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_Encode(input_p input_outStream input_inStream input_progress input_alloc input_allocBig)
@@ -2087,9 +2087,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3c868520d8d317e5).
 
-- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180)
+- [`archive\LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4624)
 
-  **Форма вызова [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L3180):**
+  **Форма вызова [`LzmaEnc_MemEncode`](../../docs/core_catalog/bindings/archive.lm2#L4624):**
 
   ```lm2
   archive\lzma_sdk\LzmaEnc_MemEncode(input_p input_dest input_destLen input_src input_srcLen input_writeEndMark input_progress input_alloc input_allocBig)
@@ -2101,9 +2101,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_20ac83f2ab6dd867).
 
-- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958)
+- [`archive\LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5151)
 
-  **Форма вызова [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L3958):**
+  **Форма вызова [`LzmaEncode`](../../docs/core_catalog/bindings/archive.lm2#L5151):**
 
   ```lm2
   archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen input_props input_propsEncoded input_propsSize input_writeEndMark input_progress input_alloc input_allocBig)
@@ -2115,9 +2115,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_93b2bea978caf310).
 
-- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223)
+- [`archive\XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4680)
 
-  **Форма вызова [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3223):**
+  **Форма вызова [`XzEnc_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4680):**
 
   ```lm2
   archive\lzma_sdk\XzEnc_Encode(input_p input_outStream input_inStream input_progress)
@@ -2129,9 +2129,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_180a177dbb38e2f1).
 
-- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348)
+- [`archive\Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4805)
 
-  **Форма вызова [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L3348):**
+  **Форма вызова [`Xz_Encode`](../../docs/core_catalog/bindings/archive.lm2#L4805):**
 
   ```lm2
   archive\lzma_sdk\Xz_Encode(input_outStream input_inStream input_props input_progress)
@@ -2143,9 +2143,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_31b9667a45821fde).
 
-- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831)
+- [`archive\Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4031)
 
-  **Форма вызова [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L2831):**
+  **Форма вызова [`Xz_EncodeEmpty`](../../docs/core_catalog/bindings/archive.lm2#L4031):**
 
   ```lm2
   archive\lzma_sdk\Xz_EncodeEmpty(input_outStream)
@@ -2157,7 +2157,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c69014159b831da0).
 
-- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L12197)
+- [`archive\zstd\compress`](../../docs/core_catalog/bindings/archive.lm2#L15729)
 
   Сжимает содержимое `src` как один сжатый zstd frame в уже выделенный `dst`. Примечание. Предоставление `dstCapacity >= ZSTD_compressBound(srcSize)` гарантирует, что zstd будет иметь достаточно места для успешного сжатия данных.
 
@@ -2183,7 +2183,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Файлы пользователя; для dictionary_* также нужен файл словаря.
 
-  **Форма вызова [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L12197):**
+  **Форма вызова [`ZSTD_compress`](../../docs/core_catalog/bindings/archive.lm2#L15729):**
 
   ```lm2
   archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2195,13 +2195,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_401975d9a2ff1e21).
 
-- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12704)
+- [`archive\zstd\compress2`](../../docs/core_catalog/bindings/archive.lm2#L14777)
 
   Работает так же, как ZSTD_compressCCtx(), но parameter сжатия задаются с использованием расширенного API. (обратите внимание, что эта точка входа даже не предоставляет parameter уровня сжатия). ZSTD_compress2() всегда начинает новый frame. Если в cctx хранятся данные из ранее незавершенного frame, все о нем забывается. - parameter сжатия помещаются в CCtx перед началом сжатия с помощью ZSTD_CCtx_set*(). - function всегда блокируется и возвращается после завершения сжатия. Примечание. Предоставление `dstCapacity >= ZSTD_compressBound(srcSize)` гарантирует, что zstd будет иметь достаточно места для успешного сжатия данных, хотя возможен сбой по другим причинам.
 
   **Результат:** : сжатый размер, записанный в `dst` (<= `dstCapacity), или error code в случае сбоя (который можно проверить с помощью ZSTD_isError()).
 
-  **Форма вызова [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L12704):**
+  **Форма вызова [`ZSTD_compress2`](../../docs/core_catalog/bindings/archive.lm2#L14777):**
 
   ```lm2
   archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2221,11 +2221,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_fa9b04f6f2324929).
 
-- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L12630)
+- [`archive\compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14828)
 
   То же, что и ZSTD_compress(), с использованием явного ZSTD_CCtx. Важно: чтобы отразить поведение `ZSTD_compress()`, эта function сжимает до запрошенного уровня сжатия __ignoring любой другой расширенный parameter__. Если какой-либо расширенный parameter был установлен с помощью расширенного API, все они будут сброшены. Остался только @compressionLevel.
 
-  **Форма вызова [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L12630):**
+  **Форма вызова [`ZSTD_compressCCtx`](../../docs/core_catalog/bindings/archive.lm2#L14828):**
 
   ```lm2
   archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2237,13 +2237,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4d2b4f8b1c29abc9).
 
-- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L12576)
+- [`archive\compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909)
 
   Сжать array ZSTD_Sequence, связанный с buffer @src, в dst. содержит весь ввод (а не только литералы). Если @srcSize > sum(sequence.length), оставшиеся byte считаются литералами. Если включен словарь, то cctx должен ссылаться на dict (см.: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). Весь исходник сжимается в один frame.
 
   **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-  **Форма вызова [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L12576):**
+  **Форма вызова [`ZSTD_compressSequences`](../../docs/core_catalog/bindings/archive.lm2#L14909):**
 
   ```lm2
   archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2255,13 +2255,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_6f432648a70fbf44).
 
-- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L12607)
+- [`archive\compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14882)
 
   Это вариант ZSTD_compressSequences(), который вместо получения (src,srcSize) в качестве входного parameter получает (литералы, litSize), то есть все литералы, уже извлеченные и помещенные в один непрерывный buffer. Это может быть полезно, если процесс генерации последовательностей также генерирует buffer литералов, пропуская таким образом этап извлечения + кэширования. Это оптимизация скорости, полезная при соблюдении правильных условий, но она также имеет следующие ограничения: - Поддерживается только режим явного разделителя - В настоящее время не поддерживается проверка последовательностей (поэтому входным последовательностям доверяют) - Несовместимо с контрольной суммой frame, которую необходимо отключить - Если какой-либо блок несжимаем, произойдет сбой и вернет ошибку - @litSize должен быть == суммой всех field @.litLength в @ inSeqs. Любое несоответствие приведет к ошибке. - @litBufCapacity — это размер базового buffer, в который записываются литералы, начиная с адреса @literals. должен быть как минимум на 8 byte больше, чем @litSize. - @decompressedSize должен быть правильным и соответствовать сумме всех последовательностей. Любое несоответствие приведет к ошибке. - Каждый блок должен регенерировать не более ZSTD_BLOCKSIZE_MAX byte или меньше при меньшем окне или ZSTD_c_maxBlockSize. Блок большего размера вызовет ошибку.
 
   **Результат:** : окончательный сжатый размер или error code ZSTD.
 
-  **Форма вызова [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L12607):**
+  **Форма вызова [`ZSTD_compressSequencesAndLiterals`](../../docs/core_catalog/bindings/archive.lm2#L14882):**
 
   ```lm2
   archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2289,11 +2289,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_90803b6c8419d2ee).
 
-- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11062)
+- [`archive\compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12570)
 
   ========================================================================= Сжимает исходный buffer в целевой buffer. parameter level имеет то же значение, что и в deflateInit. sourceLen  — это длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть как минимум на 0.1% больше, чем sourceLen плюс 12 byte. На выходе destLen — это фактический размер сжатого buffer.
 
-  **Форма вызова [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11062):**
+  **Форма вызова [`compress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12570):**
 
   ```lm2
   archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
@@ -2305,9 +2305,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8efb72d423249d2d).
 
-- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078)
+- [`archive\compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12541)
 
-  **Форма вызова [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L11078):**
+  **Форма вызова [`compress_z`](../../docs/core_catalog/bindings/archive.lm2#L12541):**
 
   ```lm2
   archive\zlib\compress_z(input_dest input_destLen input_source input_sourceLen)
@@ -2319,9 +2319,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a9a44b5bf4e2afda).
 
-- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L7175)
+- [`archive\compress`](../../docs/core_catalog/bindings/archive.lm2#L9844)
 
-  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L7175):**
+  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L9844):**
 
   ```lm2
   archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -2333,9 +2333,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_bc952607fe3b0677).
 
-- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150)
+- [`archive\compress2`](../../docs/core_catalog/bindings/archive.lm2#L9888)
 
-  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L7150):**
+  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L9888):**
 
   ```lm2
   archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -2347,9 +2347,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a4ba37a309eadc2d).
 
-- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233)
+- [`archive\deflate`](../../docs/core_catalog/bindings/archive.lm2#L8692)
 
-  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L7233):**
+  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L8692):**
 
   ```lm2
   archive\miniz\deflate(input_pStream input_flush)
@@ -2361,9 +2361,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c49669106104b040).
 
-- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201)
+- [`archive\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9870)
 
-  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
+  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9870):**
 
   ```lm2
   archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -2375,9 +2375,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_604230d50754f693).
 
-- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132)
+- [`archive\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9921)
 
-  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7132):**
+  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9921):**
 
   ```lm2
   archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -2389,11 +2389,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_33dafdf976016d37).
 
-- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L7184)
+- [`archive\mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9853)
 
   Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
-  **Форма вызова [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L7184):**
+  **Форма вызова [`mz_compress`](../../docs/core_catalog/bindings/archive.lm2#L9853):**
 
   ```lm2
   archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -2405,9 +2405,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_72023918e9f80a10).
 
-- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159)
+- [`archive\mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9897)
 
-  **Форма вызова [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L7159):**
+  **Форма вызова [`mz_compress2`](../../docs/core_catalog/bindings/archive.lm2#L9897):**
 
   ```lm2
   archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -2419,11 +2419,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_555c2ee30d704c4f).
 
-- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L7247)
+- [`archive\mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8713)
 
   MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
 
-  **Форма вызова [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L7247):**
+  **Форма вызова [`mz_deflate`](../../docs/core_catalog/bindings/archive.lm2#L8713):**
 
   ```lm2
   archive\miniz\mz_deflate(input_pStream input_flush)
@@ -2435,11 +2435,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_40d79121165e2875).
 
-- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7193)
+- [`archive\mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9862)
 
   Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
 
-  **Форма вызова [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L7193):**
+  **Форма вызова [`mz_uncompress`](../../docs/core_catalog/bindings/archive.lm2#L9862):**
 
   ```lm2
   archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -2451,9 +2451,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_a6632eacde0ce3b4).
 
-- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124)
+- [`archive\mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9913)
 
-  **Форма вызова [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L7124):**
+  **Форма вызова [`mz_uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L9913):**
 
   ```lm2
   archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -2465,11 +2465,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_7b92bb30ed781088).
 
-- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8274)
+- [`archive\tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9771)
 
   Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
 
-  **Форма вызова [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L8274):**
+  **Форма вызова [`tdefl_compress`](../../docs/core_catalog/bindings/archive.lm2#L9771):**
 
   ```lm2
   archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -2481,11 +2481,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0b5571d1266fa001).
 
-- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8291)
+- [`archive\tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9788)
 
   tdefl_compress_buffer() всегда использует весь input buffer.
 
-  **Форма вызова [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L8291):**
+  **Форма вызова [`tdefl_compress_buffer`](../../docs/core_catalog/bindings/archive.lm2#L9788):**
 
   ```lm2
   archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -2497,11 +2497,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_d0fc3ca227724ffa).
 
-- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7099)
+- [`archive\tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8647)
 
   Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
 
-  **Форма вызова [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7099):**
+  **Форма вызова [`tdefl_compress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8647):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -2513,11 +2513,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_62a1477e58e0e8d6).
 
-- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7402)
+- [`archive\tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897)
 
   Возвращает 0 в случае ошибки.
 
-  **Форма вызова [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7402):**
+  **Форма вызова [`tdefl_compress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8897):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -2529,11 +2529,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_ac070b74ea31a6c0).
 
-- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L7082)
+- [`archive\tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8678)
 
   tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
 
-  **Форма вызова [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L7082):**
+  **Форма вызова [`tdefl_compress_mem_to_output`](../../docs/core_catalog/bindings/archive.lm2#L8678):**
 
   ```lm2
   archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -2545,9 +2545,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_f3be2dd189ecc18e).
 
-- [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537)
+- [`archive\tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10377)
 
-  **Форма вызова [`tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L8537):**
+  **Форма вызова [`tdefl_get_prev_return_status`](../../docs/core_catalog/bindings/archive.lm2#L10377):**
 
   ```lm2
   archive\miniz\tdefl_get_prev_return_status(input_d)
@@ -2559,11 +2559,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cb94c40d311a2973).
 
-- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11041)
+- [`archive\uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12525)
 
   ======================================================================== Распаковывает исходный buffer в целевой buffer. *sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе destLen — это размер распакованных данных, а *sourceLen — количество использованных исходных byte. При возврате source + *sourceLen указывает на первый неиспользуемый входной byte.
 
-  **Форма вызова [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L11041):**
+  **Форма вызова [`uncompress2_z`](../../docs/core_catalog/bindings/archive.lm2#L12525):**
 
   ```lm2
   archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
@@ -2575,9 +2575,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_20877c6265cc66a2).
 
-- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086)
+- [`archive\uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12549)
 
-  **Форма вызова [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L11086):**
+  **Форма вызова [`uncompress_z`](../../docs/core_catalog/bindings/archive.lm2#L12549):**
 
   ```lm2
   archive\zlib\uncompress_z(input_dest input_destLen input_source input_sourceLen)
@@ -2589,9 +2589,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_dbaa616433522d1d).
 
-- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837)
+- [`archive\z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5109)
 
-  **Форма вызова [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3837):**
+  **Форма вызова [`z7_BranchConvSt_X86_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5109):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConvSt_X86_Enc(input_data input_size input_pc input_state)
@@ -2603,9 +2603,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b3f194cd65c394fe).
 
-- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729)
+- [`archive\z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5001)
 
-  **Форма вызова [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3729):**
+  **Форма вызова [`z7_BranchConv_ARM64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5001):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM64_Enc(input_data input_size input_pc)
@@ -2617,9 +2617,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a2cf273a70493174).
 
-- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743)
+- [`archive\z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5015)
 
-  **Форма вызова [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3743):**
+  **Форма вызова [`z7_BranchConv_ARMT_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5015):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARMT_Enc(input_data input_size input_pc)
@@ -2631,9 +2631,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_1e5db40db9c4326a).
 
-- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757)
+- [`archive\z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5029)
 
-  **Форма вызова [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3757):**
+  **Форма вызова [`z7_BranchConv_ARM_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5029):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_ARM_Enc(input_data input_size input_pc)
@@ -2645,9 +2645,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6af1ada2d827e494).
 
-- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771)
+- [`archive\z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5043)
 
-  **Форма вызова [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3771):**
+  **Форма вызова [`z7_BranchConv_IA64_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5043):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_IA64_Enc(input_data input_size input_pc)
@@ -2659,9 +2659,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c5f45196498a6485).
 
-- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785)
+- [`archive\z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5057)
 
-  **Форма вызова [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3785):**
+  **Форма вызова [`z7_BranchConv_PPC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5057):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_PPC_Enc(input_data input_size input_pc)
@@ -2673,9 +2673,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_28c433a141d7c620).
 
-- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799)
+- [`archive\z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071)
 
-  **Форма вызова [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3799):**
+  **Форма вызова [`z7_BranchConv_RISCV_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5071):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_RISCV_Enc(input_data input_size input_pc)
@@ -2687,9 +2687,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_10658db91cc58661).
 
-- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813)
+- [`archive\z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5085)
 
-  **Форма вызова [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L3813):**
+  **Форма вызова [`z7_BranchConv_SPARC_Enc`](../../docs/core_catalog/bindings/archive.lm2#L5085):**
 
   ```lm2
   archive\lzma_sdk\z7_BranchConv_SPARC_Enc(input_data input_size input_pc)
@@ -2701,11 +2701,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_eaa9173fe6d60cde).
 
-- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L10970)
+- [`archive\zlib\compress`](../../docs/core_catalog/bindings/archive.lm2#L12473)
 
   Следующие служебные function реализованы поверх основных потоко-ориентированных function. Для упрощения интерфейса предполагаются некоторые опции по умолчанию (уровень сжатия и использование memory, стандартные function memory allocation). Исходный код этих служебных function можно изменить, если вам нужны специальные опции. Версии function _z используют для длины type size_t. Обратите внимание, что в Windows long — это bit 32.
 
-  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L10970):**
+  **Форма вызова [`compress`](../../docs/core_catalog/bindings/archive.lm2#L12473):**
 
   ```lm2
   archive\zlib\compress(input_dest input_destLen input_source input_sourceLen)
@@ -2717,11 +2717,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_f8a226c7916c7675).
 
-- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L11002)
+- [`archive\zlib\compress2`](../../docs/core_catalog/bindings/archive.lm2#L12505)
 
   Сжимает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе destLen — это общий размер целевого buffer, который должен быть не меньше значения, возвращаемого compressBound(sourceLen). . При выходе destLen — это фактический размер сжатых данных. compress() эквивалентен compress2() с parameter уровня Z_DEFAULT_COMPRESSION.
 
-  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L11002):**
+  **Форма вызова [`compress2`](../../docs/core_catalog/bindings/archive.lm2#L12505):**
 
   ```lm2
   archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
@@ -2733,11 +2733,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0732eecb50673d02).
 
-- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L10684)
+- [`archive\zlib\deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803)
 
   ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int уровень);
 
-  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L10684):**
+  **Форма вызова [`deflate`](../../docs/core_catalog/bindings/archive.lm2#L12803):**
 
   ```lm2
   archive\zlib\deflate(input_strm input_flush)
@@ -2749,11 +2749,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_7ab0247d4e073e7f).
 
-- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L10980)
+- [`archive\zlib\uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12483)
 
   compressBound() возвращает верхнюю границу сжатого размера после сжатия() или compress2() для byte sourceLen. Он будет использоваться перед вызовом compress() или compress2() для выделения buffer назначения.
 
-  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L10980):**
+  **Форма вызова [`uncompress`](../../docs/core_catalog/bindings/archive.lm2#L12483):**
 
   ```lm2
   archive\zlib\uncompress(input_dest input_destLen input_source input_sourceLen)
@@ -2765,11 +2765,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_1b2367fd3fbb099e).
 
-- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L11021)
+- [`archive\zlib\uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12453)
 
   Распаковывает исходный buffer в целевой buffer. sourceLen — длина исходного buffer в byte. При вводе *destLen — это общий размер целевого buffer, который должен быть достаточно большим, чтобы вместить все несжатые данные. (Размер несжатых данных должен быть предварительно сохранен компрессором и передан в распаковщик каким-либо механизмом, выходящим за рамки этой библиотеки сжатия.) При выходе *destLen — это фактический размер несжатых данных.
 
-  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L11021):**
+  **Форма вызова [`uncompress2`](../../docs/core_catalog/bindings/archive.lm2#L12453):**
 
   ```lm2
   archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)

@@ -4,6 +4,7 @@ C99Help_databases_hiredis:
     []char: component "databases:hiredis"
     []char: revision "2026-12-06"
     []char: adapterFile "db.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/databases_hiredis.lmx"
     []char: methodGuide "help/databases_hiredis.md#method-capi_4a84191e1a0e863d"
     Brief:
@@ -13,8 +14,8 @@ C99Help_databases_hiredis:
         []char: nativeSymbol "redisFormatSdsCommandArgv"
         []char: cDeclaration "long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )"
         []char: nativeResult "long long"
-        []char: resultModel "c.lmx_databases_hiredis_long_long_ab8c7467e7"
-        []char: adapterResult "c.lmx_databases_hiredis_long_long_ab8c7467e7"
+        []char: resultModel "longlong"
+        []char: adapterResult "longlong"
         []char: version "v1.5.1"
         []char: license "BSD-3-Clause"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -52,15 +53,15 @@ C99Help_databases_hiredis:
             []char: meaning "A readable native size_t array [4] giving the exact argument byte length."
     ---
     Contracts:
-        ObserveOutputBytes :: (@c.sds: input0; int: input1; c.lmx_databases_hiredis_readonly_char_5cf187b9a7: input2; c.lmx_databases_hiredis_readonly_size_t_13549e12b0: input3; c.lmx_databases_hiredis_long_long_ab8c7467e7: nativeResult; return: []u8)
+        ObserveOutputBytes :: (@db\redis\hiredis\sds: input0; int: input1; const_char_ptr_ptr: input2; const_size_t_ptr: input3; longlong: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            @c.sds: target
+            @db\redis\hiredis\sds: target
             int: argc
-            c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
-            c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
-            return: c.lmx_databases_hiredis_long_long_ab8c7467e7
+            const_char_ptr_ptr: argv
+            const_size_t_ptr: argvlen
+            return: longlong
             run:
                 return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
     ---
@@ -74,26 +75,26 @@ C99Help_databases_hiredis:
         observationOutputBytes:
             []char: argument "observeOutputBytes"
             []char: meaning "Read the bytes produced in target. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-            []char: resultType "[]u8"
+            []char: resultType "[]uint8_t"
             []char: expected "[42, 49, 13, 10, 36, 52, 13, 10, 80, 73, 78, 71, 13, 10]"
         behavior:
-            @c.sds: target
+            @db\redis\hiredis\sds: target
             int: argc
-            c.lmx_databases_hiredis_readonly_char_5cf187b9a7: argv
-            c.lmx_databases_hiredis_readonly_size_t_13549e12b0: argvlen
+            const_char_ptr_ptr: argv
+            const_size_t_ptr: argvlen
             @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: observeOutputBytes
             return: int
             check:
                 throws: copy(@observeOutputBytes\throws)
                 @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
-                @c.sds: input00_00 target
+                @db\redis\hiredis\sds: input00_00 target
                 int: input00_01 argc
-                c.lmx_databases_hiredis_readonly_char_5cf187b9a7: input00_02 argv
-                c.lmx_databases_hiredis_readonly_size_t_13549e12b0: input00_03 argvlen
-                c.lmx_databases_hiredis_long_long_ab8c7467e7: actual00 C99Help_databases_hiredis\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                const_char_ptr_ptr: input00_02 argv
+                const_size_t_ptr: input00_03 argvlen
+                longlong: actual00 C99Help_databases_hiredis\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (14)
                     return: 0
-                []u8: observed0OutputBytes savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
+                []uint8_t: observed0OutputBytes savedOutputBytes(input00_00 input00_01 input00_02 input00_03 actual00)
                 if: length(observed0OutputBytes) != 14
                     return: 0
                 if: observed0OutputBytes[0] != 42

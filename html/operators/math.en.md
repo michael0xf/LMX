@@ -15,9 +15,9 @@ Scalar functions take numbers; sequence operations combine several values into a
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | Cephes | [Help](../../docs/core_catalog/bindings/base_cephes.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L22) | Elementary and special mathematical functions, including probability distributions. |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37246) | Image loading and processing, fonts, geometry and utility containers. |
-| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1268) | Strings, memory and portable standard-library operations. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L35057) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40092) | Image loading and processing, fonts, geometry and utility containers. |
+| Embedded Artistry libc | [Help](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L1278) | Strings, memory and portable standard-library operations. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37793) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="adapter-examples"></a>
 ## Adapter examples in LMX
@@ -131,14 +131,14 @@ Comparison establishes the order of values; classification checks properties suc
 | `x` | Number tested for finiteness, NaN or sign. In `copysign`, `x` supplies the magnitude. |
 | `y` | In `copysign`, `y` supplies the result sign. |
 
-- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L35230)
+- [`math\copysign`](../../docs/core_catalog/bindings/math.lm2#L37976)
 
   Copy the sign of one floating-point value to another.
 
   **Result:** the floating point value with the sign of y and the magnitude of
   x.
 
-  **Call shape [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L35230):**
+  **Call shape [`SDL_copysign`](../../docs/core_catalog/bindings/math.lm2#L37976):**
 
   ```lm2
   math\sdl\copysign(input_x input_y)
@@ -150,14 +150,14 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed9461aaa7f3b238).
 
-- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412)
+- [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158)
 
   Copy the sign of one floating-point value to another.
 
   **Result:** the floating point value with the sign of y and the magnitude of
   x.
 
-  **Call shape [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L35412):**
+  **Call shape [`SDL_copysignf`](../../docs/core_catalog/bindings/math.lm2#L38158):**
 
   ```lm2
   math\sdl\copysignf(input_x input_y)
@@ -169,13 +169,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1034248652ff335d).
 
-- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L35210)
+- [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L37945)
 
   Return whether the value is infinity.
 
   **Result:** non-zero if the value is infinity, 0 otherwise.
 
-  **Call shape [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L35210):**
+  **Call shape [`SDL_isinf`](../../docs/core_catalog/bindings/math.lm2#L37945):**
 
   ```lm2
   math\sdl\isinf(input_x)
@@ -187,13 +187,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afb5d42bf1013bce).
 
-- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L35392)
+- [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L38127)
 
   Return whether the value is infinity.
 
   **Result:** non-zero if the value is infinity, 0 otherwise.
 
-  **Call shape [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L35392):**
+  **Call shape [`SDL_isinff`](../../docs/core_catalog/bindings/math.lm2#L38127):**
 
   ```lm2
   math\sdl\isinff(input_x)
@@ -205,13 +205,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac31f8a0580bfdb9).
 
-- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L35217)
+- [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L37952)
 
   Return whether the value is NaN.
 
   **Result:** non-zero if the value is NaN, 0 otherwise.
 
-  **Call shape [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L35217):**
+  **Call shape [`SDL_isnan`](../../docs/core_catalog/bindings/math.lm2#L37952):**
 
   ```lm2
   math\sdl\isnan(input_x)
@@ -223,13 +223,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44585ec9065a82ba).
 
-- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399)
+- [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134)
 
   Return whether the value is NaN.
 
   **Result:** non-zero if the value is NaN, 0 otherwise.
 
-  **Call shape [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L35399):**
+  **Call shape [`SDL_isnanf`](../../docs/core_catalog/bindings/math.lm2#L38134):**
 
   ```lm2
   math\sdl\isnanf(input_x)
@@ -293,13 +293,13 @@ Comparison establishes the order of values; classification checks properties suc
 | `a`, `b` | Integer dividend `a` and divisor `b`; `div` forms return quotient and remainder. |
 | `aa`, `bb`, `xx`, `yy0` | `aa` and `bb` are positive beta-distribution parameters; `xx` is the [0, 1] evaluation point for `incbet`, and `yy0` the [0, 1] probability for inverse `incbi`. |
 
-- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L35454)
+- [`math\abs`](../../docs/core_catalog/bindings/math.lm2#L38200)
 
   Compute the absolute value of `x`.
 
   **Result:** the absolute value of x.
 
-  **Call shape [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L35454):**
+  **Call shape [`SDL_abs`](../../docs/core_catalog/bindings/math.lm2#L38200):**
 
   ```lm2
   math\sdl\abs(input_x)
@@ -311,13 +311,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fb4d4a0b7cbe300).
 
-- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L35132)
+- [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L37878)
 
   Compute the absolute value of `x`
 
   **Result:** the absolute value of `x`.
 
-  **Call shape [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L35132):**
+  **Call shape [`SDL_fabs`](../../docs/core_catalog/bindings/math.lm2#L37878):**
 
   ```lm2
   math\sdl\fabs(input_x)
@@ -329,13 +329,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6199f465e4bc162).
 
-- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314)
+- [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060)
 
   Compute the absolute value of `x`
 
   **Result:** the absolute value of `x`.
 
-  **Call shape [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L35314):**
+  **Call shape [`SDL_fabsf`](../../docs/core_catalog/bindings/math.lm2#L38060):**
 
   ```lm2
   math\sdl\fabsf(input_x)
@@ -347,13 +347,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db8f72160ab1d118).
 
-- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L35238)
+- [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L37984)
 
   Return the floating-point remainder of `x / y`
 
   **Result:** the remainder of `x / y`.
 
-  **Call shape [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L35238):**
+  **Call shape [`SDL_fmod`](../../docs/core_catalog/bindings/math.lm2#L37984):**
 
   ```lm2
   math\sdl\fmod(input_x input_y)
@@ -365,13 +365,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_611bc1b2246ea11b).
 
-- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420)
+- [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166)
 
   Return the floating-point remainder of `x / y`
 
   **Result:** the remainder of `x / y`.
 
-  **Call shape [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L35420):**
+  **Call shape [`SDL_fmodf`](../../docs/core_catalog/bindings/math.lm2#L38166):**
 
   ```lm2
   math\sdl\fmodf(input_x input_y)
@@ -383,13 +383,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_967f83e3c689939f).
 
-- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L35482)
+- [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L38228)
 
   Split `x` into integer and fractional parts
 
   **Result:** the fractional part of `x`.
 
-  **Call shape [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L35482):**
+  **Call shape [`SDL_modf`](../../docs/core_catalog/bindings/math.lm2#L38228):**
 
   ```lm2
   math\sdl\modf(input_x input_y)
@@ -401,13 +401,13 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e8bcaf8eb46d4bb).
 
-- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L35510)
+- [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L38256)
 
   Split `x` into integer and fractional parts
 
   **Result:** the fractional part of `x`.
 
-  **Call shape [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L35510):**
+  **Call shape [`SDL_modff`](../../docs/core_catalog/bindings/math.lm2#L38256):**
 
   ```lm2
   math\sdl\modff(input_x input_y)
@@ -461,7 +461,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_58112c544d8114ce).
 
-- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1388)
+- [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327)
 
   **LMX example:**
 
@@ -471,7 +471,7 @@ Comparison establishes the order of values; classification checks properties suc
 
   Source-grounded example from the component help. Expected result: 17. Execution: NOT_RUN.
 
-  **Call shape [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1388):**
+  **Call shape [`lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1327):**
 
   ```lm2
   math\ea_libc\lmx_ea_abs(input_value)
@@ -483,9 +483,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84).
 
-- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379)
+- [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318)
 
-  **Call shape [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1379):**
+  **Call shape [`lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1318):**
 
   ```lm2
   math\ea_libc\lmx_ea_div(input_a input_b)
@@ -497,9 +497,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7a9c6b5ec7388ce2).
 
-- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357)
+- [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286)
 
-  **Call shape [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1357):**
+  **Call shape [`lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1286):**
 
   ```lm2
   math\ea_libc\lmx_ea_fabs(input_value)
@@ -511,9 +511,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_81358cc9833f4734).
 
-- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367)
+- [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
-  **Call shape [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1367):**
+  **Call shape [`lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1296):**
 
   ```lm2
   math\ea_libc\lmx_ea_fabsf(input_value)
@@ -525,9 +525,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_deabe52783243778).
 
-- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287)
+- [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353)
 
-  **Call shape [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1287):**
+  **Call shape [`lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1353):**
 
   ```lm2
   math\ea_libc\lmx_ea_imaxabs(input_value)
@@ -539,9 +539,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_d2948e57fe591eb2).
 
-- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278)
+- [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344)
 
-  **Call shape [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1278):**
+  **Call shape [`lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1344):**
 
   ```lm2
   math\ea_libc\lmx_ea_imaxdiv(input_a input_b)
@@ -553,9 +553,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_23d06dff8a7bf394).
 
-- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338)
+- [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374)
 
-  **Call shape [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1338):**
+  **Call shape [`lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1374):**
 
   ```lm2
   math\ea_libc\lmx_ea_labs(input_value)
@@ -567,9 +567,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b72175bf5ca4bcf3).
 
-- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329)
+- [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365)
 
-  **Call shape [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1329):**
+  **Call shape [`lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1365):**
 
   ```lm2
   math\ea_libc\lmx_ea_ldiv(input_a input_b)
@@ -581,9 +581,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5988ffbe970a835a).
 
-- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308)
+- [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404)
 
-  **Call shape [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1308):**
+  **Call shape [`lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1404):**
 
   ```lm2
   math\ea_libc\lmx_ea_llabs(input_value)
@@ -595,9 +595,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_50165eb495cd789e).
 
-- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299)
+- [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395)
 
-  **Call shape [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1299):**
+  **Call shape [`lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1395):**
 
   ```lm2
   math\ea_libc\lmx_ea_lldiv(input_a input_b)
@@ -631,7 +631,7 @@ C99Help_bundles_extra_ea_libc\Examples\usage\run()
 
 The check expects the native result: `17`.
 
-[LMX example](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/bundles_extra_ea_libc.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -640,13 +640,13 @@ Test execution status: `NOT_RUN`.
 
 **Arguments:** `value`, `x` — Integer word whose bits are counted or whose neighboring power of two is found.
 
-- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067)
+- [`math\HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37824)
 
   Determine if a unsigned 32-bit value has exactly one bit set.
 
   **Result:** true if exactly one bit is set in `x`, false otherwise.
 
-  **Call shape [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L35067):**
+  **Call shape [`SDL_HasExactlyOneBitSet32`](../../docs/core_catalog/bindings/math.lm2#L37824):**
 
   ```lm2
   math\sdl\HasExactlyOneBitSet32(input_x)
@@ -658,13 +658,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26e10e247ede6e87).
 
-- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078)
+- [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813)
 
   Get the index of the most significant (set) bit in a 32-bit number.
 
   **Result:** the index of the most significant bit, or -1 if the value is 0.
 
-  **Call shape [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L35078):**
+  **Call shape [`SDL_MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L37813):**
 
   ```lm2
   math\sdl\MostSignificantBitIndex32(input_x)
@@ -676,9 +676,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df7ad6531c06b3bc).
 
-- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393)
+- [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
-  **Call shape [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1393):**
+  **Call shape [`lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1332):**
 
   ```lm2
   math\ea_libc\lmx_ea_fls(input_value)
@@ -690,9 +690,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_f11f474f4e7dff2e).
 
-- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347)
+- [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383)
 
-  **Call shape [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1347):**
+  **Call shape [`lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1383):**
 
   ```lm2
   math\ea_libc\lmx_ea_flsl(input_value)
@@ -704,9 +704,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2d108501493de904).
 
-- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317)
+- [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413)
 
-  **Call shape [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1317):**
+  **Call shape [`lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1413):**
 
   ```lm2
   math\ea_libc\lmx_ea_flsll(input_value)
@@ -728,13 +728,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `x` | Number to round. |
 | `n`, `pw2` | Integer power-of-two exponent in `ldexp`: result is `x × 2^n`. |
 
-- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L35111)
+- [`math\ceil`](../../docs/core_catalog/bindings/math.lm2#L37857)
 
   Compute the ceiling of `x`.
 
   **Result:** the ceiling of `x`.
 
-  **Call shape [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L35111):**
+  **Call shape [`SDL_ceil`](../../docs/core_catalog/bindings/math.lm2#L37857):**
 
   ```lm2
   math\sdl\ceil(input_x)
@@ -746,13 +746,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_917272fa6c63ad0c).
 
-- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293)
+- [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039)
 
   Compute the ceiling of `x`.
 
   **Result:** the ceiling of `x`.
 
-  **Call shape [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L35293):**
+  **Call shape [`SDL_ceilf`](../../docs/core_catalog/bindings/math.lm2#L38039):**
 
   ```lm2
   math\sdl\ceilf(input_x)
@@ -764,13 +764,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faf8650655693c2e).
 
-- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L35139)
+- [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L37885)
 
   Compute the floor of `x`.
 
   **Result:** the floor of `x`.
 
-  **Call shape [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L35139):**
+  **Call shape [`SDL_floor`](../../docs/core_catalog/bindings/math.lm2#L37885):**
 
   ```lm2
   math\sdl\floor(input_x)
@@ -782,13 +782,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9f89a07fda81d6d).
 
-- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L35321)
+- [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L38067)
 
   Compute the floor of `x`.
 
   **Result:** the floor of `x`.
 
-  **Call shape [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L35321):**
+  **Call shape [`SDL_floorf`](../../docs/core_catalog/bindings/math.lm2#L38067):**
 
   ```lm2
   math\sdl\floorf(input_x)
@@ -800,13 +800,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b112b4894c72a85).
 
-- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L35199)
+- [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L37963)
 
   Round `x` to the nearest integer representable as a long
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L35199):**
+  **Call shape [`SDL_lround`](../../docs/core_catalog/bindings/math.lm2#L37963):**
 
   ```lm2
   math\sdl\lround(input_x)
@@ -818,13 +818,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29c63771af579090).
 
-- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381)
+- [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145)
 
   Round `x` to the nearest integer representable as a long
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L35381):**
+  **Call shape [`SDL_lroundf`](../../docs/core_catalog/bindings/math.lm2#L38145):**
 
   ```lm2
   math\sdl\lroundf(input_x)
@@ -836,13 +836,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbb5349e84ecf1).
 
-- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L35160)
+- [`math\round`](../../docs/core_catalog/bindings/math.lm2#L37906)
 
   Round `x` to the nearest integer.
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L35160):**
+  **Call shape [`SDL_round`](../../docs/core_catalog/bindings/math.lm2#L37906):**
 
   ```lm2
   math\sdl\round(input_x)
@@ -854,13 +854,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0647afa0df71da8).
 
-- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L35342)
+- [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L38088)
 
   Round `x` to the nearest integer.
 
   **Result:** the nearest integer to `x`.
 
-  **Call shape [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L35342):**
+  **Call shape [`SDL_roundf`](../../docs/core_catalog/bindings/math.lm2#L38088):**
 
   ```lm2
   math\sdl\roundf(input_x)
@@ -872,13 +872,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8fcd70bc14a5757).
 
-- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468)
+- [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214)
 
   Scale `x` by an integer power of two.
 
   **Result:** `x * 2^n`.
 
-  **Call shape [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L35468):**
+  **Call shape [`SDL_scalbn`](../../docs/core_catalog/bindings/math.lm2#L38214):**
 
   ```lm2
   math\sdl\scalbn(input_x input_n)
@@ -890,13 +890,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93f288959ec9b25e).
 
-- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496)
+- [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242)
 
   Scale `x` by an integer power of two.
 
   **Result:** `x * 2^n`.
 
-  **Call shape [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L35496):**
+  **Call shape [`SDL_scalbnf`](../../docs/core_catalog/bindings/math.lm2#L38242):**
 
   ```lm2
   math\sdl\scalbnf(input_x input_n)
@@ -908,13 +908,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d49cf4bb74b9998).
 
-- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L35188)
+- [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L37934)
 
   Truncate `x` to an integer.
 
   **Result:** `x` truncated to an integer.
 
-  **Call shape [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L35188):**
+  **Call shape [`SDL_trunc`](../../docs/core_catalog/bindings/math.lm2#L37934):**
 
   ```lm2
   math\sdl\trunc(input_x)
@@ -926,13 +926,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eddaa15f2df2010e).
 
-- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L35370)
+- [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L38116)
 
   Truncate `x` to an integer.
 
   **Result:** `x` truncated to an integer.
 
-  **Call shape [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L35370):**
+  **Call shape [`SDL_truncf`](../../docs/core_catalog/bindings/math.lm2#L38116):**
 
   ```lm2
   math\sdl\truncf(input_x)
@@ -972,9 +972,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4865d2fab3cdfd57).
 
-- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L695)
+- [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L705)
 
-  **Call shape [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L695):**
+  **Call shape [`lmx_cephes_frexp`](../../docs/core_catalog/bindings/math.lm2#L705):**
 
   ```lm2
   math\cephes\frexp(input_x input_pw2)
@@ -986,9 +986,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_0fe0ddce9b8a55e6).
 
-- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L620)
+- [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L630)
 
-  **Call shape [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L620):**
+  **Call shape [`lmx_cephes_ldexp`](../../docs/core_catalog/bindings/math.lm2#L630):**
 
   ```lm2
   math\cephes\ldexp(input_x input_pw2)
@@ -1023,13 +1023,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `y` | The y coordinate in `atan2(y, x)`, or the second leg length in `hypot(x, y)`. |
 | `d`, `m`, `s` | Degrees, arcminutes and arcseconds converted to radians by `radian`. |
 
-- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L35090)
+- [`math\acos`](../../docs/core_catalog/bindings/math.lm2#L37836)
 
   Compute the arc cosine of `x`.
 
   **Result:** arc cosine of `x`, in radians.
 
-  **Call shape [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L35090):**
+  **Call shape [`SDL_acos`](../../docs/core_catalog/bindings/math.lm2#L37836):**
 
   ```lm2
   math\sdl\acos(input_x)
@@ -1041,13 +1041,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee6b6391b1d342b7).
 
-- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L35272)
+- [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L38018)
 
   Compute the arc cosine of `x`.
 
   **Result:** arc cosine of `x`, in radians.
 
-  **Call shape [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L35272):**
+  **Call shape [`SDL_acosf`](../../docs/core_catalog/bindings/math.lm2#L38018):**
 
   ```lm2
   math\sdl\acosf(input_x)
@@ -1059,13 +1059,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17363e900b48ad1f).
 
-- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L35097)
+- [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L37843)
 
   Compute the arc sine of `x`.
 
   **Result:** arc sine of `x`, in radians.
 
-  **Call shape [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L35097):**
+  **Call shape [`SDL_asin`](../../docs/core_catalog/bindings/math.lm2#L37843):**
 
   ```lm2
   math\sdl\asin(input_x)
@@ -1077,13 +1077,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff02207003697789).
 
-- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L35279)
+- [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L38025)
 
   Compute the arc sine of `x`.
 
   **Result:** arc sine of `x`, in radians.
 
-  **Call shape [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L35279):**
+  **Call shape [`SDL_asinf`](../../docs/core_catalog/bindings/math.lm2#L38025):**
 
   ```lm2
   math\sdl\asinf(input_x)
@@ -1095,13 +1095,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e628fb9435d7ed95).
 
-- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L35104)
+- [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L37850)
 
   Compute the arc tangent of `x`.
 
   **Result:** arc tangent of of `x` in radians, or 0 if `x = 0`.
 
-  **Call shape [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L35104):**
+  **Call shape [`SDL_atan`](../../docs/core_catalog/bindings/math.lm2#L37850):**
 
   ```lm2
   math\sdl\atan(input_x)
@@ -1113,14 +1113,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8373998da5266bba).
 
-- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L35260)
+- [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L38006)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
   **Result:** arc tangent of of `y / x` in radians, or, if `x = 0`, either
   `-Pi/2`, `0`, or `Pi/2`, depending on the value of `y`.
 
-  **Call shape [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L35260):**
+  **Call shape [`SDL_atan2`](../../docs/core_catalog/bindings/math.lm2#L38006):**
 
   ```lm2
   math\sdl\atan2(input_y input_x)
@@ -1132,14 +1132,14 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c1b6e066586510d).
 
-- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442)
+- [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188)
 
   Compute the arc tangent of `y / x`, using the signs of x and y to adjust the result's quadrant.
 
   **Result:** arc tangent of of `y / x` in radians, or, if `x = 0`, either
   `-Pi/2`, `0`, or `Pi/2`, depending on the value of `y`.
 
-  **Call shape [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L35442):**
+  **Call shape [`SDL_atan2f`](../../docs/core_catalog/bindings/math.lm2#L38188):**
 
   ```lm2
   math\sdl\atan2f(input_y input_x)
@@ -1151,13 +1151,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9df00d4294977000).
 
-- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L35286)
+- [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L38032)
 
   Compute the arc tangent of `x`.
 
   **Result:** arc tangent of of `x` in radians, or 0 if `x = 0`.
 
-  **Call shape [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L35286):**
+  **Call shape [`SDL_atanf`](../../docs/core_catalog/bindings/math.lm2#L38032):**
 
   ```lm2
   math\sdl\atanf(input_x)
@@ -1169,13 +1169,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d7cca72ee289d82).
 
-- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L35118)
+- [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L37864)
 
   Compute the cosine of `x`.
 
   **Result:** cosine of `x`.
 
-  **Call shape [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L35118):**
+  **Call shape [`SDL_cos`](../../docs/core_catalog/bindings/math.lm2#L37864):**
 
   ```lm2
   math\sdl\cos(input_x)
@@ -1187,13 +1187,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05ceb9666eb3abe4).
 
-- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L35300)
+- [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L38046)
 
   Compute the cosine of `x`.
 
   **Result:** cosine of `x`.
 
-  **Call shape [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L35300):**
+  **Call shape [`SDL_cosf`](../../docs/core_catalog/bindings/math.lm2#L38046):**
 
   ```lm2
   math\sdl\cosf(input_x)
@@ -1205,13 +1205,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fe87ea73a1263b8).
 
-- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L35167)
+- [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L37913)
 
   Compute the sine of `x`.
 
   **Result:** sine of `x`.
 
-  **Call shape [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L35167):**
+  **Call shape [`SDL_sin`](../../docs/core_catalog/bindings/math.lm2#L37913):**
 
   ```lm2
   math\sdl\sin(input_x)
@@ -1223,13 +1223,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b173df46fb211d1f).
 
-- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L35349)
+- [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L38095)
 
   Compute the sine of `x`.
 
   **Result:** sine of `x`.
 
-  **Call shape [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L35349):**
+  **Call shape [`SDL_sinf`](../../docs/core_catalog/bindings/math.lm2#L38095):**
 
   ```lm2
   math\sdl\sinf(input_x)
@@ -1241,13 +1241,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b4214873e771f1).
 
-- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L35181)
+- [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L37927)
 
   Compute the tangent of `x`.
 
   **Result:** tangent of `x`.
 
-  **Call shape [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L35181):**
+  **Call shape [`SDL_tan`](../../docs/core_catalog/bindings/math.lm2#L37927):**
 
   ```lm2
   math\sdl\tan(input_x)
@@ -1259,13 +1259,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_256735740e1c4b47).
 
-- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L35363)
+- [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L38109)
 
   Compute the tangent of `x`.
 
   **Result:** tangent of `x`.
 
-  **Call shape [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L35363):**
+  **Call shape [`SDL_tanf`](../../docs/core_catalog/bindings/math.lm2#L38109):**
 
   ```lm2
   math\sdl\tanf(input_x)
@@ -1582,13 +1582,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 | `ret`, `err` | `ret` receives overflow-checked addition/multiplication; `err` receives a hypergeometric-function error estimate. |
 | `sign`, `type` | In `expx2`, negative `sign` selects `exp(−x²)`; otherwise the result is `exp(x²)`. `type` selects the convergence adjustment in `hyp2f0`. |
 
-- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L35125)
+- [`math\exp`](../../docs/core_catalog/bindings/math.lm2#L37871)
 
   Compute the exponential of `x`.
 
   **Result:** value of `e^x`.
 
-  **Call shape [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L35125):**
+  **Call shape [`SDL_exp`](../../docs/core_catalog/bindings/math.lm2#L37871):**
 
   ```lm2
   math\sdl\exp(input_x)
@@ -1600,13 +1600,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a35528d0998d0fe).
 
-- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L35307)
+- [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L38053)
 
   Compute the exponential of `x`.
 
   **Result:** value of `e^x`.
 
-  **Call shape [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L35307):**
+  **Call shape [`SDL_expf`](../../docs/core_catalog/bindings/math.lm2#L38053):**
 
   ```lm2
   math\sdl\expf(input_x)
@@ -1618,13 +1618,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_662b52111ee7bb69).
 
-- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L35146)
+- [`math\log`](../../docs/core_catalog/bindings/math.lm2#L37892)
 
   Compute the natural logarithm of `x`.
 
   **Result:** the natural logarithm of `x`.
 
-  **Call shape [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L35146):**
+  **Call shape [`SDL_log`](../../docs/core_catalog/bindings/math.lm2#L37892):**
 
   ```lm2
   math\sdl\log(input_x)
@@ -1636,13 +1636,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_825ccdf3542c4810).
 
-- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L35153)
+- [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L37899)
 
   Compute the base-10 logarithm of `x`.
 
   **Result:** the logarithm of `x`.
 
-  **Call shape [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L35153):**
+  **Call shape [`SDL_log10`](../../docs/core_catalog/bindings/math.lm2#L37899):**
 
   ```lm2
   math\sdl\log10(input_x)
@@ -1654,13 +1654,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb6c2e16ee969c36).
 
-- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L35328)
+- [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L38074)
 
   Compute the base-10 logarithm of `x`.
 
   **Result:** the logarithm of `x`.
 
-  **Call shape [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L35328):**
+  **Call shape [`SDL_log10f`](../../docs/core_catalog/bindings/math.lm2#L38074):**
 
   ```lm2
   math\sdl\log10f(input_x)
@@ -1672,13 +1672,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_517d3d24100297d0).
 
-- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L35335)
+- [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L38081)
 
   Compute the natural logarithm of `x`.
 
   **Result:** the natural logarithm of `x`.
 
-  **Call shape [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L35335):**
+  **Call shape [`SDL_logf`](../../docs/core_catalog/bindings/math.lm2#L38081):**
 
   ```lm2
   math\sdl\logf(input_x)
@@ -1690,13 +1690,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80a7b2204e2fa6c8).
 
-- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L35246)
+- [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L37992)
 
   Raise `x` to the power `y`
 
   **Result:** `x` raised to the power `y`.
 
-  **Call shape [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L35246):**
+  **Call shape [`SDL_pow`](../../docs/core_catalog/bindings/math.lm2#L37992):**
 
   ```lm2
   math\sdl\pow(input_x input_y)
@@ -1708,13 +1708,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9cb8ccd0e102ae).
 
-- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L35428)
+- [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L38174)
 
   Raise `x` to the power `y`
 
   **Result:** `x` raised to the power `y`.
 
-  **Call shape [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L35428):**
+  **Call shape [`SDL_powf`](../../docs/core_catalog/bindings/math.lm2#L38174):**
 
   ```lm2
   math\sdl\powf(input_x input_y)
@@ -1726,13 +1726,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb339d9740740de7).
 
-- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526)
+- [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272)
 
   Add two integers, checking for overflow.
 
   **Result:** false on overflow, true if result is added without overflow.
 
-  **Call shape [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35526):**
+  **Call shape [`SDL_size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38272):**
 
   ```lm2
   math\sdl\size_add_check_overflow(input_a input_b input_ret)
@@ -1744,11 +1744,11 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e49291e35864a44).
 
-- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535)
+- [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281)
 
   This needs to be wrapped in an inline rather than being a direct #define, the same as the call to __builtin_mul_overflow() above.
 
-  **Call shape [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35535):**
+  **Call shape [`SDL_size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38281):**
 
   ```lm2
   math\sdl\size_add_check_overflow_builtin(input_a input_b input_ret)
@@ -1760,13 +1760,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcd709730f631ad8).
 
-- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544)
+- [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290)
 
   Multiply two integers, checking for overflow.
 
   **Result:** false on overflow, true if result is multiplied without overflow.
 
-  **Call shape [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L35544):**
+  **Call shape [`SDL_size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L38290):**
 
   ```lm2
   math\sdl\size_mul_check_overflow(input_a input_b input_ret)
@@ -1778,11 +1778,11 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b3c71e9704cbe86).
 
-- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553)
+- [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299)
 
   This needs to be wrapped in an inline rather than being a direct #define, because __builtin_mul_overflow() is type-generic, but we want to be consistent about interpreting a and b as size_t.
 
-  **Call shape [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L35553):**
+  **Call shape [`SDL_size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L38299):**
 
   ```lm2
   math\sdl\size_mul_check_overflow_builtin(input_a input_b input_ret)
@@ -1794,7 +1794,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0cdbe3944ea49f52).
 
-- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174)
+- [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920)
 
   Compute the square root of `x`.
 
@@ -1808,7 +1808,7 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Source-grounded example from the component help. Expected result: 9.0. Execution: NOT_RUN.
 
-  **Call shape [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L35174):**
+  **Call shape [`SDL_sqrt`](../../docs/core_catalog/bindings/math.lm2#L37920):**
 
   ```lm2
   math\sdl\sqrt(input_x)
@@ -1820,13 +1820,13 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e).
 
-- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356)
+- [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102)
 
   Compute the square root of `x`.
 
   **Result:** square root of `x`.
 
-  **Call shape [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L35356):**
+  **Call shape [`SDL_sqrtf`](../../docs/core_catalog/bindings/math.lm2#L38102):**
 
   ```lm2
   math\sdl\sqrtf(input_x)
@@ -1838,9 +1838,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_187058960e793da9).
 
-- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L683)
+- [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L693)
 
-  **Call shape [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L683):**
+  **Call shape [`lmx_cephes_airy`](../../docs/core_catalog/bindings/math.lm2#L693):**
 
   ```lm2
   math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
@@ -1972,9 +1972,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_967acf6696dc27a8).
 
-- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L631)
+- [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L641)
 
-  **Call shape [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L631):**
+  **Call shape [`lmx_cephes_expx2`](../../docs/core_catalog/bindings/math.lm2#L641):**
 
   ```lm2
   math\cephes\expx2(input_x input_sign)
@@ -2000,9 +2000,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_6bf54a6c5d8fab87).
 
-- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597)
+- [`math\hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607)
 
-  **Call shape [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L597):**
+  **Call shape [`lmx_cephes_hyp2f0`](../../docs/core_catalog/bindings/math.lm2#L607):**
 
   ```lm2
   math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
@@ -2182,9 +2182,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fde57f70be327a65).
 
-- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L790)
+- [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L800)
 
-  **Call shape [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L790):**
+  **Call shape [`lmx_cephes_jn`](../../docs/core_catalog/bindings/math.lm2#L800):**
 
   ```lm2
   math\cephes\jn(input_n input_x)
@@ -2266,9 +2266,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fe3606bfbf803200).
 
-- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L768)
+- [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L778)
 
-  **Call shape [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L768):**
+  **Call shape [`lmx_cephes_kn`](../../docs/core_catalog/bindings/math.lm2#L778):**
 
   ```lm2
   math\cephes\kn(input_nn input_x)
@@ -2364,9 +2364,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8e816e1b7f7cfe00).
 
-- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L570)
+- [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L580)
 
-  **Call shape [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L570):**
+  **Call shape [`lmx_cephes_onef2`](../../docs/core_catalog/bindings/math.lm2#L580):**
 
   ```lm2
   math\cephes\onef2(input_a input_b input_c input_x input_err)
@@ -2392,9 +2392,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e6847b79377ea5d9).
 
-- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L609)
+- [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L619)
 
-  **Call shape [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L609):**
+  **Call shape [`lmx_cephes_powi`](../../docs/core_catalog/bindings/math.lm2#L619):**
 
   ```lm2
   math\cephes\powi(input_x input_nn)
@@ -2434,9 +2434,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea061486af6a4996).
 
-- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L579)
+- [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L589)
 
-  **Call shape [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L579):**
+  **Call shape [`lmx_cephes_threef0`](../../docs/core_catalog/bindings/math.lm2#L589):**
 
   ```lm2
   math\cephes\threef0(input_a input_b input_c input_x input_err)
@@ -2476,9 +2476,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_978dd0d6fe5fa5f7).
 
-- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L796)
+- [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L806)
 
-  **Call shape [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L796):**
+  **Call shape [`lmx_cephes_yn`](../../docs/core_catalog/bindings/math.lm2#L806):**
 
   ```lm2
   math\cephes\yn(input_n input_x)
@@ -2530,7 +2530,7 @@ Conditions of this example:
 
 The check expects the native result: `9.0`.
 
-[LMX example](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L58)
+[LMX example](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2#L59)
 
 Test execution status: `NOT_RUN`.
 
@@ -2556,7 +2556,7 @@ C99Help_base_cephes\Examples\usage\run()
 
 The check expects the native result: `0.0`.
 
-[LMX example](../../docs/core_catalog/bindings/base_cephes.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/base_cephes.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/base_cephes.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/base_cephes.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -2570,9 +2570,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 | `z`, `a`, `b` | Complex numbers with real and imaginary parts. `cmov(a, b)` copies `a` into `b`; `cneg(a)` modifies `a` in place. |
 | `w`, `c` | Complex-result destination. Cephes `csub`/`cdiv` use the order `b−a` and `b/a`. |
 
-- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L970)
+- [`math\cabs`](../../docs/core_catalog/bindings/math.lm2#L990)
 
-  **Call shape [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L970):**
+  **Call shape [`lmx_cephes_cabs`](../../docs/core_catalog/bindings/math.lm2#L990):**
 
   ```lm2
   math\cephes\cabs(input_z)
@@ -2584,9 +2584,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c97bb84f7b8a882e).
 
-- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L980)
+- [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L1000)
 
-  **Call shape [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L980):**
+  **Call shape [`lmx_cephes_cacos`](../../docs/core_catalog/bindings/math.lm2#L1000):**
 
   ```lm2
   math\cephes\cacos(input_z input_w)
@@ -2598,9 +2598,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4b1dc55e36f737b4).
 
-- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L986)
+- [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006)
 
-  **Call shape [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L986):**
+  **Call shape [`lmx_cephes_cacosh`](../../docs/core_catalog/bindings/math.lm2#L1006):**
 
   ```lm2
   math\cephes\cacosh(input_z input_w)
@@ -2612,9 +2612,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_039f19eaace562ba).
 
-- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L928)
+- [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L948)
 
-  **Call shape [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L928):**
+  **Call shape [`lmx_cephes_cadd`](../../docs/core_catalog/bindings/math.lm2#L948):**
 
   ```lm2
   math\cephes\cadd(input_a input_b input_c)
@@ -2626,9 +2626,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1891ff982e551417).
 
-- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L992)
+- [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L1012)
 
-  **Call shape [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L992):**
+  **Call shape [`lmx_cephes_casin`](../../docs/core_catalog/bindings/math.lm2#L1012):**
 
   ```lm2
   math\cephes\casin(input_z input_w)
@@ -2640,9 +2640,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a4023a9b571e4acf).
 
-- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L998)
+- [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L1018)
 
-  **Call shape [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L998):**
+  **Call shape [`lmx_cephes_casinh`](../../docs/core_catalog/bindings/math.lm2#L1018):**
 
   ```lm2
   math\cephes\casinh(input_z input_w)
@@ -2654,9 +2654,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8db993ade65f90c8).
 
-- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1004)
+- [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L1024)
 
-  **Call shape [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1004):**
+  **Call shape [`lmx_cephes_catan`](../../docs/core_catalog/bindings/math.lm2#L1024):**
 
   ```lm2
   math\cephes\catan(input_z input_w)
@@ -2668,9 +2668,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_780145de0f7f77a2).
 
-- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1010)
+- [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L1030)
 
-  **Call shape [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1010):**
+  **Call shape [`lmx_cephes_catanh`](../../docs/core_catalog/bindings/math.lm2#L1030):**
 
   ```lm2
   math\cephes\catanh(input_z input_w)
@@ -2682,9 +2682,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9d6ff6c332ef7299).
 
-- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1016)
+- [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1036)
 
-  **Call shape [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1016):**
+  **Call shape [`lmx_cephes_ccos`](../../docs/core_catalog/bindings/math.lm2#L1036):**
 
   ```lm2
   math\cephes\ccos(input_z input_w)
@@ -2696,9 +2696,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9f23fa66d705619d).
 
-- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022)
+- [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042)
 
-  **Call shape [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1022):**
+  **Call shape [`lmx_cephes_ccosh`](../../docs/core_catalog/bindings/math.lm2#L1042):**
 
   ```lm2
   math\cephes\ccosh(input_z input_w)
@@ -2710,9 +2710,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f4edcf6aa4e1abbb).
 
-- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1028)
+- [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1048)
 
-  **Call shape [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1028):**
+  **Call shape [`lmx_cephes_ccot`](../../docs/core_catalog/bindings/math.lm2#L1048):**
 
   ```lm2
   math\cephes\ccot(input_z input_w)
@@ -2724,9 +2724,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_21d837b2e725e75e).
 
-- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L935)
+- [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L955)
 
-  **Call shape [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L935):**
+  **Call shape [`lmx_cephes_cdiv`](../../docs/core_catalog/bindings/math.lm2#L955):**
 
   ```lm2
   math\cephes\cdiv(input_a input_b input_c)
@@ -2738,9 +2738,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_849cbfc54ee1a1ad).
 
-- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1034)
+- [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1054)
 
-  **Call shape [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1034):**
+  **Call shape [`lmx_cephes_cexp`](../../docs/core_catalog/bindings/math.lm2#L1054):**
 
   ```lm2
   math\cephes\cexp(input_z input_w)
@@ -2752,9 +2752,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_64ce623adcbb719c).
 
-- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1040)
+- [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1060)
 
-  **Call shape [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1040):**
+  **Call shape [`lmx_cephes_clog`](../../docs/core_catalog/bindings/math.lm2#L1060):**
 
   ```lm2
   math\cephes\clog(input_z input_w)
@@ -2766,9 +2766,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1bd2a7b9cb6cd14d).
 
-- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L907)
+- [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L917)
 
-  **Call shape [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L907):**
+  **Call shape [`lmx_cephes_cmov`](../../docs/core_catalog/bindings/math.lm2#L917):**
 
   ```lm2
   math\cephes\cmov(input_a input_b)
@@ -2780,9 +2780,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b0d7f99d1ecf9620).
 
-- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L942)
+- [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L962)
 
-  **Call shape [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L942):**
+  **Call shape [`lmx_cephes_cmul`](../../docs/core_catalog/bindings/math.lm2#L962):**
 
   ```lm2
   math\cephes\cmul(input_a input_b input_c)
@@ -2794,9 +2794,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4a7215282768c204).
 
-- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L916)
+- [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L936)
 
-  **Call shape [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L916):**
+  **Call shape [`lmx_cephes_cneg`](../../docs/core_catalog/bindings/math.lm2#L936):**
 
   ```lm2
   math\cephes\cneg(input_a)
@@ -2808,9 +2808,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_38193f032414c977).
 
-- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L961)
+- [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L981)
 
-  **Call shape [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L961):**
+  **Call shape [`lmx_cephes_cpow`](../../docs/core_catalog/bindings/math.lm2#L981):**
 
   ```lm2
   math\cephes\cpow(input_a input_z input_w)
@@ -2822,9 +2822,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2cdb10261f5d1854).
 
-- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1046)
+- [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1066)
 
-  **Call shape [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1046):**
+  **Call shape [`lmx_cephes_csin`](../../docs/core_catalog/bindings/math.lm2#L1066):**
 
   ```lm2
   math\cephes\csin(input_z input_w)
@@ -2836,9 +2836,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_27e9f2e9c2935760).
 
-- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1052)
+- [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1072)
 
-  **Call shape [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1052):**
+  **Call shape [`lmx_cephes_csinh`](../../docs/core_catalog/bindings/math.lm2#L1072):**
 
   ```lm2
   math\cephes\csinh(input_z input_w)
@@ -2850,9 +2850,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_87b33880182eb270).
 
-- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058)
+- [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078)
 
-  **Call shape [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1058):**
+  **Call shape [`lmx_cephes_csqrt`](../../docs/core_catalog/bindings/math.lm2#L1078):**
 
   ```lm2
   math\cephes\csqrt(input_z input_w)
@@ -2864,9 +2864,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fa5883bd46bf232c).
 
-- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L949)
+- [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L969)
 
-  **Call shape [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L949):**
+  **Call shape [`lmx_cephes_csub`](../../docs/core_catalog/bindings/math.lm2#L969):**
 
   ```lm2
   math\cephes\csub(input_a input_b input_c)
@@ -2878,9 +2878,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_476aee6ffab92ca6).
 
-- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1064)
+- [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1084)
 
-  **Call shape [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1064):**
+  **Call shape [`lmx_cephes_ctan`](../../docs/core_catalog/bindings/math.lm2#L1084):**
 
   ```lm2
   math\cephes\ctan(input_z input_w)
@@ -2892,9 +2892,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a0e696bf7526bb41).
 
-- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070)
+- [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090)
 
-  **Call shape [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1070):**
+  **Call shape [`lmx_cephes_ctanh`](../../docs/core_catalog/bindings/math.lm2#L1090):**
 
   ```lm2
   math\cephes\ctanh(input_z input_w)
@@ -2917,9 +2917,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `coef`, `N` | Horner coefficients in descending powers and degree N: `polevl` reads N+1 coefficients; `p1evl` assumes the leading coefficient is 1. |
 | `array`, `n` | Chebyshev-series coefficients and their count. |
 
-- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L645)
+- [`math\chbevl`](../../docs/core_catalog/bindings/math.lm2#L655)
 
-  **Call shape [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L645):**
+  **Call shape [`lmx_cephes_chbevl`](../../docs/core_catalog/bindings/math.lm2#L655):**
 
   ```lm2
   math\cephes\chbevl(input_x input_array input_n)
@@ -2931,9 +2931,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_66074631b0733a60).
 
-- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L658)
+- [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L668)
 
-  **Call shape [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L658):**
+  **Call shape [`lmx_cephes_p1evl`](../../docs/core_catalog/bindings/math.lm2#L668):**
 
   ```lm2
   math\cephes\p1evl(input_x input_coef input_N)
@@ -2945,9 +2945,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a055bd6490b30c33).
 
-- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L665)
+- [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L675)
 
-  **Call shape [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L665):**
+  **Call shape [`lmx_cephes_polevl`](../../docs/core_catalog/bindings/math.lm2#L675):**
 
   ```lm2
   math\cephes\polevl(input_x input_coef input_N)
@@ -2968,9 +2968,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `x`, `y`, `y0` | CDF evaluation point or probability for the inverse function. |
 | `a`, `b`, `ia`, `ib`, `df`, `m` | Shape parameters, degrees of freedom or mean of the respective distribution. |
 
-- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
+- [`math\bdtr`](../../docs/core_catalog/bindings/math.lm2#L853)
 
-  **Call shape [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L843):**
+  **Call shape [`lmx_cephes_bdtr`](../../docs/core_catalog/bindings/math.lm2#L853):**
 
   ```lm2
   math\cephes\bdtr(input_k input_n input_p)
@@ -2982,9 +2982,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_944098d887a1b712).
 
-- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
+- [`math\bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860)
 
-  **Call shape [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L850):**
+  **Call shape [`lmx_cephes_bdtrc`](../../docs/core_catalog/bindings/math.lm2#L860):**
 
   ```lm2
   math\cephes\bdtrc(input_k input_n input_p)
@@ -2996,9 +2996,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_cade60fb8ada0294).
 
-- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L884)
+- [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L894)
 
-  **Call shape [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L884):**
+  **Call shape [`lmx_cephes_bdtri`](../../docs/core_catalog/bindings/math.lm2#L894):**
 
   ```lm2
   math\cephes\bdtri(input_k input_n input_y)
@@ -3066,9 +3066,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_604d86165337f9ca).
 
-- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L1080)
+- [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L927)
 
-  **Call shape [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L1080):**
+  **Call shape [`lmx_cephes_drand`](../../docs/core_catalog/bindings/math.lm2#L927):**
 
   ```lm2
   math\cephes\drand(input_a)
@@ -3080,9 +3080,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_abc34594e0e81356).
 
-- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L810)
+- [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L820)
 
-  **Call shape [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L810):**
+  **Call shape [`lmx_cephes_fdtr`](../../docs/core_catalog/bindings/math.lm2#L820):**
 
   ```lm2
   math\cephes\fdtr(input_ia input_ib input_x)
@@ -3094,9 +3094,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c453e31f54c0feda).
 
-- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817)
+- [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827)
 
-  **Call shape [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L817):**
+  **Call shape [`lmx_cephes_fdtrc`](../../docs/core_catalog/bindings/math.lm2#L827):**
 
   ```lm2
   math\cephes\fdtrc(input_ia input_ib input_x)
@@ -3108,9 +3108,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_996fbef5919c8956).
 
-- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L830)
+- [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L840)
 
-  **Call shape [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L830):**
+  **Call shape [`lmx_cephes_fdtri`](../../docs/core_catalog/bindings/math.lm2#L840):**
 
   ```lm2
   math\cephes\fdtri(input_ia input_ib input_y)
@@ -3178,9 +3178,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_352d21b2df962a7b).
 
-- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857)
+- [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867)
 
-  **Call shape [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L857):**
+  **Call shape [`lmx_cephes_nbdtr`](../../docs/core_catalog/bindings/math.lm2#L867):**
 
   ```lm2
   math\cephes\nbdtr(input_k input_n input_p)
@@ -3192,9 +3192,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea507ad91d925964).
 
-- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864)
+- [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874)
 
-  **Call shape [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L864):**
+  **Call shape [`lmx_cephes_nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L874):**
 
   ```lm2
   math\cephes\nbdtrc(input_k input_n input_p)
@@ -3206,9 +3206,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7807d590b7e6205e).
 
-- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871)
+- [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881)
 
-  **Call shape [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L871):**
+  **Call shape [`lmx_cephes_nbdtri`](../../docs/core_catalog/bindings/math.lm2#L881):**
 
   ```lm2
   math\cephes\nbdtri(input_k input_n input_p)
@@ -3248,9 +3248,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f95e398fdfa64a9a).
 
-- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L707)
+- [`math\pdtr`](../../docs/core_catalog/bindings/math.lm2#L717)
 
-  **Call shape [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L707):**
+  **Call shape [`lmx_cephes_pdtr`](../../docs/core_catalog/bindings/math.lm2#L717):**
 
   ```lm2
   math\cephes\pdtr(input_k input_m)
@@ -3262,9 +3262,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_16fdb4ea79d2f459).
 
-- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713)
+- [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723)
 
-  **Call shape [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L713):**
+  **Call shape [`lmx_cephes_pdtrc`](../../docs/core_catalog/bindings/math.lm2#L723):**
 
   ```lm2
   math\cephes\pdtrc(input_k input_m)
@@ -3276,9 +3276,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_091c70c14424b659).
 
-- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L746)
+- [`math\pdtri`](../../docs/core_catalog/bindings/math.lm2#L756)
 
-  **Call shape [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L746):**
+  **Call shape [`lmx_cephes_pdtri`](../../docs/core_catalog/bindings/math.lm2#L756):**
 
   ```lm2
   math\cephes\pdtri(input_k input_y)
@@ -3290,9 +3290,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a5ad1332305dd793).
 
-- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L757)
+- [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L767)
 
-  **Call shape [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L757):**
+  **Call shape [`lmx_cephes_smirnov`](../../docs/core_catalog/bindings/math.lm2#L767):**
 
   ```lm2
   math\cephes\smirnov(input_n input_e)
@@ -3304,9 +3304,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a81ee6f87fe5c0a3).
 
-- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779)
+- [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789)
 
-  **Call shape [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L779):**
+  **Call shape [`lmx_cephes_smirnovi`](../../docs/core_catalog/bindings/math.lm2#L789):**
 
   ```lm2
   math\cephes\smirnovi(input_n input_p)
@@ -3318,9 +3318,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_63f7fc0bed4fb38b).
 
-- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L735)
+- [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L745)
 
-  **Call shape [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L735):**
+  **Call shape [`lmx_cephes_stdtr`](../../docs/core_catalog/bindings/math.lm2#L745):**
 
   ```lm2
   math\cephes\stdtr(input_k input_t)
@@ -3332,9 +3332,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_bf6f05ddc57f5e64).
 
-- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L724)
+- [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L734)
 
-  **Call shape [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L724):**
+  **Call shape [`lmx_cephes_stdtri`](../../docs/core_catalog/bindings/math.lm2#L734):**
 
   ```lm2
   math\cephes\stdtri(input_k input_p)
@@ -3356,9 +3356,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 | `lacunarity`, `gain`, `octaves`, `offset`, `seed` | Frequency/amplitude changes between octaves, octave count, ridge offset and seed. |
 | `dx`, `dy`, `dz` | Destinations for coordinate derivatives of the noise. |
 
-- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286)
+- [`math\stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L40132)
 
-  **Call shape [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L37286):**
+  **Call shape [`stb_perlin_fbm_noise3`](../../docs/core_catalog/bindings/math.lm2#L40132):**
 
   ```lm2
   math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -3370,9 +3370,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f1c35c9c4e3f33b4).
 
-- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316)
+- [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162)
 
-  **Call shape [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L37316):**
+  **Call shape [`stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L40162):**
 
   ```lm2
   math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
@@ -3384,9 +3384,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_43db81fc6c524cbf).
 
-- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388)
+- [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212)
 
-  **Call shape [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L37388):**
+  **Call shape [`stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L40212):**
 
   ```lm2
   math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
@@ -3398,9 +3398,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_31e77bc04acc5963).
 
-- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360)
+- [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184)
 
-  **Call shape [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L37360):**
+  **Call shape [`stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L40184):**
 
   ```lm2
   math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -3412,9 +3412,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ce1760ce1111811).
 
-- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338)
+- [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234)
 
-  **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L37338):**
+  **Call shape [`stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L40234):**
 
   ```lm2
   math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
@@ -3426,9 +3426,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_83d6ee6775c718ed).
 
-- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266)
+- [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112)
 
-  **Call shape [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L37266):**
+  **Call shape [`stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L40112):**
 
   ```lm2
   math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
@@ -3440,9 +3440,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6193233e15f55521).
 
-- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296)
+- [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142)
 
-  **Call shape [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L37296):**
+  **Call shape [`stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L40142):**
 
   ```lm2
   math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
@@ -3459,9 +3459,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
 **Arguments:** `name`, `code` — Mathematical function name and error code for the Cephes diagnostic handler.
 
-- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L896)
+- [`math\mtherr`](../../docs/core_catalog/bindings/math.lm2#L906)
 
-  **Call shape [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L896):**
+  **Call shape [`lmx_cephes_mtherr`](../../docs/core_catalog/bindings/math.lm2#L906):**
 
   ```lm2
   math\cephes\mtherr(input_name input_code)

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_libdivsufsort.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\search](../bindings/text.lm2#L7892).
+Адаптеры: [text\search](../bindings/text.lm2#L9073).
 
 Версия: `2.0.2-1; pinned upstream commit`.
 Записей: **16**; кандидатов вызова: **16**; scalar prototypes: **0**.

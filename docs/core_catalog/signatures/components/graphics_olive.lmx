@@ -19,55 +19,55 @@ C99SignatureData_graphics_olive:
 
 C99Signatures_graphics_olive:
     Facades:
-        olivec_barycentric :: image\olive\mixed_int_int_int_int_int_int_int_int_ref_int_ref_int_ref_int\x1_y1_x2_y2_x3_y3_xp_yp_u1_u2_det_to_c_bool
-        olivec_blend_color :: image\olive\mixed_ref_c_uint32_t_c_uint32_t\c1_c2_to_void
-        olivec_canvas :: image\olive\mixed_ref_c_uint32_t_size_t_size_t_size_t\pixels_width_height_stride_to_c_Olivec_Canvas
-        olivec_circle :: image\olive\mixed_c_Olivec_Canvas_int_int_int_c_uint32_t\oc_cx_cy_r_color_to_void
-        olivec_ellipse :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_cx_cy_rx_ry_color_to_void
-        olivec_fill :: image\olive\mixed_c_Olivec_Canvas_c_uint32_t\oc_color_to_void
-        olivec_frame :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_size_t_c_uint32_t\oc_x_y_w_h_thiccness_color_to_void
-        olivec_in_bounds :: image\olive\mixed_c_Olivec_Canvas_int_int\oc_x_y_to_c_bool
-        olivec_line :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_x1_y1_x2_y2_color_to_void
-        olivec_normalize_rect :: image\olive\mixed_int_int_int_int_size_t_size_t_ref_c_Olivec_Normalized_Rect\x_y_w_h_canvas_width_canvas_height_nr_to_c_bool
-        olivec_normalize_triangle :: image\olive\mixed_size_t_size_t_int_int_int_int_int_int_ref_int_ref_int_ref_int_ref_int\width_height_x1_y1_x2_y2_x3_y3_lx_hx_ly_hy_to_c_bool
-        olivec_pixel_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int\sprite_nx_ny_w_h_to_c_uint32_t
-        olivec_rect :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_x_y_w_h_color_to_void
-        olivec_sprite_blend :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_sprite_copy :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_sprite_copy_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_subcanvas :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int\oc_x_y_w_h
-        olivec_text :: image\olive\mixed_c_Olivec_Canvas_c_lmx_graphics_olive_readonly_char_e0838c7647_a39c6e507c80\oc_text_x_y_font_size_color_to_void
-        olivec_triangle :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_c_uint32_t\oc_x1_y1_x2_y2_x3_y3_color_to_void
-        olivec_triangle3c :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_c_uint32_t_c_uint32_t_c_uint32_t\oc_x1_y1_x2_y2_x3_y3_c1_c2_c3_to_void
-        olivec_triangle3uv :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float_floa_c9e051293630\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
-        olivec_triangle3uv_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float_floa_c9e051293630\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
-        olivec_triangle3z :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float\oc_x1_y1_x2_y2_x3_y3_z1_z2_z3_to_void
+        olivec_barycentric :: image\olive\mixed_int_int_int_int_int_int_int_int_ref_int_ref_int_ref_int\x1_y1_x2_y2_x3_y3_xp_yp_u1_u2_det_to_native_bool
+        olivec_blend_color :: image\olive\mixed_ref_uint32_t_uint32_t\c1_c2_to_void
+        olivec_canvas :: image\olive\mixed_ref_uint32_t_size_t_size_t_size_t\pixels_width_height_stride_to_Olivec_Canvas
+        olivec_circle :: image\olive\mixed_Olivec_Canvas_int_int_int_uint32_t\oc_cx_cy_r_color_to_void
+        olivec_ellipse :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_cx_cy_rx_ry_color_to_void
+        olivec_fill :: image\olive\mixed_Olivec_Canvas_uint32_t\oc_color_to_void
+        olivec_frame :: image\olive\mixed_Olivec_Canvas_int_int_int_int_size_t_uint32_t\oc_x_y_w_h_thiccness_color_to_void
+        olivec_in_bounds :: image\olive\mixed_Olivec_Canvas_int_int\oc_x_y_to_native_bool
+        olivec_line :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_x1_y1_x2_y2_color_to_void
+        olivec_normalize_rect :: image\olive\mixed_int_int_int_int_size_t_size_t_ref_Olivec_Normalized_Rect\x_y_w_h_canvas_width_canvas_height_nr_to_native_bool
+        olivec_normalize_triangle :: image\olive\mixed_size_t_size_t_int_int_int_int_int_int_ref_int_ref_int_ref_int_ref_int\width_height_x1_y1_x2_y2_x3_y3_lx_hx_ly_hy_to_native_bool
+        olivec_pixel_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int\sprite_nx_ny_w_h_to_uint32_t
+        olivec_rect :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_x_y_w_h_color_to_void
+        olivec_sprite_blend :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_sprite_copy :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_sprite_copy_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_subcanvas :: image\olive\mixed_Olivec_Canvas_int_int_int_int\oc_x_y_w_h
+        olivec_text :: image\olive\mixed_Olivec_Canvas_const_char_ptr_int_int_Olivec_Font_size_t_uint32_t\oc_text_x_y_font_size_color_to_void
+        olivec_triangle :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_uint32_t\oc_x1_y1_x2_y2_x3_y3_color_to_void
+        olivec_triangle3c :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_uint32_t_uint32_t_uint32_t\oc_x1_y1_x2_y2_x3_y3_c1_c2_c3_to_void
+        olivec_triangle3uv :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float_float_9bb126e37a88\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
+        olivec_triangle3uv_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float_float_9bb126e37a88\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
+        olivec_triangle3z :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float\oc_x1_y1_x2_y2_x3_y3_z1_z2_z3_to_void
     Native:
         mix_colors2 :: C99SignatureData_graphics_olive\d_b5589ceaf9935b33752d
         mix_colors3 :: C99SignatureData_graphics_olive\d_cb7bf6819d803e3f16d2
-        olivec_barycentric :: image\olive\mixed_int_int_int_int_int_int_int_int_ref_int_ref_int_ref_int\x1_y1_x2_y2_x3_y3_xp_yp_u1_u2_det_to_c_bool
-        olivec_blend_color :: image\olive\mixed_ref_c_uint32_t_c_uint32_t\c1_c2_to_void
-        olivec_canvas :: image\olive\mixed_ref_c_uint32_t_size_t_size_t_size_t\pixels_width_height_stride_to_c_Olivec_Canvas
-        olivec_circle :: image\olive\mixed_c_Olivec_Canvas_int_int_int_c_uint32_t\oc_cx_cy_r_color_to_void
-        olivec_ellipse :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_cx_cy_rx_ry_color_to_void
-        olivec_fill :: image\olive\mixed_c_Olivec_Canvas_c_uint32_t\oc_color_to_void
-        olivec_frame :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_size_t_c_uint32_t\oc_x_y_w_h_thiccness_color_to_void
-        olivec_in_bounds :: image\olive\mixed_c_Olivec_Canvas_int_int\oc_x_y_to_c_bool
-        olivec_line :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_x1_y1_x2_y2_color_to_void
-        olivec_normalize_rect :: image\olive\mixed_int_int_int_int_size_t_size_t_ref_c_Olivec_Normalized_Rect\x_y_w_h_canvas_width_canvas_height_nr_to_c_bool
-        olivec_normalize_triangle :: image\olive\mixed_size_t_size_t_int_int_int_int_int_int_ref_int_ref_int_ref_int_ref_int\width_height_x1_y1_x2_y2_x3_y3_lx_hx_ly_hy_to_c_bool
-        olivec_pixel_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int\sprite_nx_ny_w_h_to_c_uint32_t
-        olivec_rect :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_uint32_t\oc_x_y_w_h_color_to_void
-        olivec_sprite_blend :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_sprite_copy :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_sprite_copy_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_c_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
-        olivec_subcanvas :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int\oc_x_y_w_h
-        olivec_text :: image\olive\mixed_c_Olivec_Canvas_c_lmx_graphics_olive_readonly_char_e0838c7647_a39c6e507c80\oc_text_x_y_font_size_color_to_void
-        olivec_triangle :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_c_uint32_t\oc_x1_y1_x2_y2_x3_y3_color_to_void
-        olivec_triangle3c :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_c_uint32_t_c_uint32_t_c_uint32_t\oc_x1_y1_x2_y2_x3_y3_c1_c2_c3_to_void
-        olivec_triangle3uv :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float_floa_c9e051293630\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
-        olivec_triangle3uv_bilinear :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float_floa_c9e051293630\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
-        olivec_triangle3z :: image\olive\mixed_c_Olivec_Canvas_int_int_int_int_int_int_float_float_float\oc_x1_y1_x2_y2_x3_y3_z1_z2_z3_to_void
+        olivec_barycentric :: image\olive\mixed_int_int_int_int_int_int_int_int_ref_int_ref_int_ref_int\x1_y1_x2_y2_x3_y3_xp_yp_u1_u2_det_to_native_bool
+        olivec_blend_color :: image\olive\mixed_ref_uint32_t_uint32_t\c1_c2_to_void
+        olivec_canvas :: image\olive\mixed_ref_uint32_t_size_t_size_t_size_t\pixels_width_height_stride_to_Olivec_Canvas
+        olivec_circle :: image\olive\mixed_Olivec_Canvas_int_int_int_uint32_t\oc_cx_cy_r_color_to_void
+        olivec_ellipse :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_cx_cy_rx_ry_color_to_void
+        olivec_fill :: image\olive\mixed_Olivec_Canvas_uint32_t\oc_color_to_void
+        olivec_frame :: image\olive\mixed_Olivec_Canvas_int_int_int_int_size_t_uint32_t\oc_x_y_w_h_thiccness_color_to_void
+        olivec_in_bounds :: image\olive\mixed_Olivec_Canvas_int_int\oc_x_y_to_native_bool
+        olivec_line :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_x1_y1_x2_y2_color_to_void
+        olivec_normalize_rect :: image\olive\mixed_int_int_int_int_size_t_size_t_ref_Olivec_Normalized_Rect\x_y_w_h_canvas_width_canvas_height_nr_to_native_bool
+        olivec_normalize_triangle :: image\olive\mixed_size_t_size_t_int_int_int_int_int_int_ref_int_ref_int_ref_int_ref_int\width_height_x1_y1_x2_y2_x3_y3_lx_hx_ly_hy_to_native_bool
+        olivec_pixel_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int\sprite_nx_ny_w_h_to_uint32_t
+        olivec_rect :: image\olive\mixed_Olivec_Canvas_int_int_int_int_uint32_t\oc_x_y_w_h_color_to_void
+        olivec_sprite_blend :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_sprite_copy :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_sprite_copy_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int_Olivec_Canvas\oc_x_y_w_h_sprite_to_void
+        olivec_subcanvas :: image\olive\mixed_Olivec_Canvas_int_int_int_int\oc_x_y_w_h
+        olivec_text :: image\olive\mixed_Olivec_Canvas_const_char_ptr_int_int_Olivec_Font_size_t_uint32_t\oc_text_x_y_font_size_color_to_void
+        olivec_triangle :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_uint32_t\oc_x1_y1_x2_y2_x3_y3_color_to_void
+        olivec_triangle3c :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_uint32_t_uint32_t_uint32_t\oc_x1_y1_x2_y2_x3_y3_c1_c2_c3_to_void
+        olivec_triangle3uv :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float_float_9bb126e37a88\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
+        olivec_triangle3uv_bilinear :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float_float_9bb126e37a88\oc_x1_y1_x2_y2_x3_y3_tx1_ty1_tx2_ty2_tx3_ty3_z1_z2_z3_texture_to_void
+        olivec_triangle3z :: image\olive\mixed_Olivec_Canvas_int_int_int_int_int_int_float_float_float\oc_x1_y1_x2_y2_x3_y3_z1_z2_z3_to_void
 
 C99SignatureIndex_graphics_olive:
     []char: format "lmx.named-c-contracts.v1"

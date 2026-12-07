@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_decnumber.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\decimal](../bindings/number.lm2#L3359).
+Адаптеры: [number\decimal](../bindings/number.lm2#L3549).
 
 Версия: `3.68`.
 Записей: **351**; кандидатов вызова: **280**; scalar prototypes: **0**.

@@ -13,7 +13,7 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.c99_quad_1d_func` | — |
+| `func` | `c99_quad_1d_func` | — |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
 | `epsabs` | `double` | — |
@@ -22,15 +22,17 @@
 | `neval` | `@int` | — |
 | `ier` | `@int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
 inf=1: [связанный,+бесконечность); inf=-1: (-бесконечность,связка]; inf=2: вся реальная строка.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqagi`](../math.lm2#L2774):**
+**Форма вызова [`c99_quad_dqagi`](../math.lm2#L3084):**
 
 ```lm2
 math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -48,7 +50,7 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.c99_quad_1d_func` | — |
+| `func` | `c99_quad_1d_func` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `epsabs` | `double` | — |
@@ -57,15 +59,17 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 | `neval` | `@int` | — |
 | `ier` | `@int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
 Простые callback, соответствующие предлагаемому интерфейсу; используйте lmx_quadpack_*, когда callback требуются пользовательские данные. Недопустимые argument возвращают NAN и ier=6 при предоставлении.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqags`](../math.lm2#L2728):**
+**Форма вызова [`c99_quad_dqags`](../math.lm2#L3038):**
 
 ```lm2
 math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier)
@@ -83,12 +87,14 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.c99_quad_1d_func` | — |
+| `func` | `c99_quad_1d_func` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
 | `resabs` | `@double` | — |
 | `resasc` | `@double` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * abserr , double * resabs , double * resasc )
@@ -96,9 +102,9 @@ double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * a
 
 Собственная подпрограмма точки CQUADPACK 21 называется G_K21, а не dqk21.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_dqk21`](../math.lm2#L2749):**
+**Форма вызова [`c99_quad_dqk21`](../math.lm2#L3059):**
 
 ```lm2
 math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr input_resabs input_resasc)
@@ -116,10 +122,12 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.c99_quad_nd_func` | — |
+| `func` | `c99_quad_nd_func` | — |
 | `dim` | `int` | — |
 | `num_samples` | `int` | — |
 | `userdata` | `@` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , void * userdata )
@@ -127,9 +135,9 @@ double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , 
 
 Детерминированная квадратура Соболя на [0,1]^dim; нет вероятностной оценки ошибки. Эта удобная оболочка намеренно ограничивает яркость до 40; родной Соболь поддерживает до 1111. Недопустимые argument/результаты с неконечным подынтегральным выражением возвращают NAN. Первая выборка представляет собой полностью нулевую точку, поэтому особенности конечной точки требуют внимания.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`c99_quad_qmc_sobol`](../math.lm2#L2793):**
+**Форма вызова [`c99_quad_qmc_sobol`](../math.lm2#L3103):**
 
 ```lm2
 math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_samples input_userdata)
@@ -147,7 +155,7 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_sampl
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -155,15 +163,17 @@ math\integrate\cquadpack\c99_quad_qmc_sobol(input_func input_dim input_num_sampl
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
 Гаусса-Кронрода для интегрирования в конечном диапазоне.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3302):**
+**Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3677):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -181,7 +191,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `boun` | `double` | — |
 | `inf` | `int` | — |
 | `a` | `double` | — |
@@ -191,15 +201,17 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int inf , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
 Гаусса-Кронрода для интегрирования в бесконечном диапазоне.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3410):**
+**Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3785):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -217,8 +229,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
-| `w` | `c.lmx_base_cquadpack_double_0ee9ac2f38` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
+| `w` | `lmx_quadpack_G_K15W_w_callback` | — |
 | `p1` | `double` | — |
 | `p2` | `double` | — |
 | `p3` | `double` | — |
@@ -231,15 +243,17 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , double p1 , double p2 , double p3 , double p4 , int kp , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
 Гаусса-Кронрода для интегрирования весовой function.
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K15W`](../math.lm2#L2828):**
+**Форма вызова [`lmx_quadpack_G_K15W`](../math.lm2#L3820):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 input_p3 input_p4 input_kp input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -257,7 +271,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -265,13 +279,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K21 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K21`](../math.lm2#L3313):**
+**Форма вызова [`lmx_quadpack_G_K21`](../math.lm2#L3688):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -291,7 +307,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -299,13 +315,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K31 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K31`](../math.lm2#L3324):**
+**Форма вызова [`lmx_quadpack_G_K31`](../math.lm2#L3699):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -325,7 +343,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -333,13 +351,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K41 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K41`](../math.lm2#L3335):**
+**Форма вызова [`lmx_quadpack_G_K41`](../math.lm2#L3710):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -359,7 +379,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -367,13 +387,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K51 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K51`](../math.lm2#L3346):**
+**Форма вызова [`lmx_quadpack_G_K51`](../math.lm2#L3721):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -393,7 +415,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `abserr` | `@double` | — |
@@ -401,13 +423,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 | `resasc` | `@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_G_K61 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_G_K61`](../math.lm2#L3357):**
+**Форма вызова [`lmx_quadpack_G_K61`](../math.lm2#L3732):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr input_resabs input_resasc input_user_data)
@@ -427,7 +451,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `epsabs` | `double` | — |
@@ -438,13 +462,15 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqag ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqag`](../math.lm2#L2968):**
+**Форма вызова [`lmx_quadpack_dqag`](../math.lm2#L3313):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_user_data)
@@ -464,7 +490,7 @@ math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `epsabs` | `double` | — |
@@ -476,13 +502,15 @@ math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 | `last` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqage ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , int irule , double * abserr , int * neval , int * ier , int * last , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqage`](../math.lm2#L2940):**
+**Форма вызова [`lmx_quadpack_dqage`](../math.lm2#L3343):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs input_epsrel input_irule input_abserr input_neval input_ier input_last input_user_data)
@@ -502,7 +530,7 @@ math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `bound` | `double` | — |
 | `inf` | `int` | — |
 | `epsabs` | `double` | — |
@@ -512,13 +540,15 @@ math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqagi ( lmx_quadpack_dq_function_type f , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqagi`](../math.lm2#L3383):**
+**Форма вызова [`lmx_quadpack_dqagi`](../math.lm2#L3758):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -538,7 +568,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `npts2` | `int` | — |
@@ -550,13 +580,15 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqagp ( lmx_quadpack_dq_function_type f , double a , double b , int npts2 , double * points , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqagp`](../math.lm2#L3279):**
+**Форма вызова [`lmx_quadpack_dqagp`](../math.lm2#L3654):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 input_points input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -576,7 +608,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `epsabs` | `double` | — |
@@ -586,13 +618,15 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqags ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqags`](../math.lm2#L3042):**
+**Форма вызова [`lmx_quadpack_dqags`](../math.lm2#L3417):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -612,7 +646,7 @@ math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `c` | `double` | — |
@@ -623,13 +657,15 @@ math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawc ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawc`](../math.lm2#L2856):**
+**Форма вызова [`lmx_quadpack_dqawc`](../math.lm2#L3231):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -649,7 +685,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `c` | `double` | — |
@@ -660,13 +696,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawce ( lmx_quadpack_dq_function_type f , double a , double b , double c , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawce`](../math.lm2#L2870):**
+**Форма вызова [`lmx_quadpack_dqawce`](../math.lm2#L3245):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -686,7 +724,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `omega` | `double` | — |
 | `integr` | `int` | — |
@@ -696,13 +734,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawf ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawf`](../math.lm2#L3249):**
+**Форма вызова [`lmx_quadpack_dqawf`](../math.lm2#L3624):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_integr input_epsabs input_abserr input_neval input_ier input_user_data)
@@ -722,7 +762,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `omega` | `double` | — |
 | `integr` | `int` | — |
@@ -738,13 +778,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 | `chebmo` | `@@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawfe ( lmx_quadpack_dq_function_type f , double a , double omega , int integr , double epsabs , int limlst , int maxp1 , double * abserr , int * neval , int * ier , double * rslst , double * erlist , int * ierlst , double * * chebmo , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawfe`](../math.lm2#L3223):**
+**Форма вызова [`lmx_quadpack_dqawfe`](../math.lm2#L3598):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_integr input_epsabs input_limlst input_maxp1 input_abserr input_neval input_ier input_rslst input_erlist input_ierlst input_chebmo input_user_data)
@@ -764,7 +806,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `omega` | `double` | — |
@@ -776,13 +818,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawo ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawo`](../math.lm2#L3085):**
+**Форма вызова [`lmx_quadpack_dqawo`](../math.lm2#L3498):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -802,7 +846,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `alfa` | `double` | — |
@@ -815,13 +859,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqaws ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqaws`](../math.lm2#L3000):**
+**Форма вызова [`lmx_quadpack_dqaws`](../math.lm2#L3375):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -841,7 +887,7 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `alfa` | `double` | — |
@@ -854,13 +900,15 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqawse ( lmx_quadpack_dq_function_type f , double a , double b , double alfa , double beta , int wgtfunc , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqawse`](../math.lm2#L3016):**
+**Форма вызова [`lmx_quadpack_dqawse`](../math.lm2#L3391):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa input_beta input_wgtfunc input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -880,7 +928,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `c` | `double` | — |
@@ -889,13 +937,15 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 | `neval` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqc25c ( lmx_quadpack_dq_function_type f , double a , double b , double c , double * abserr , int * krul , int * neval , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25c`](../math.lm2#L3185):**
+**Форма вызова [`lmx_quadpack_dqc25c`](../math.lm2#L3560):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c input_abserr input_krul input_neval input_user_data)
@@ -915,7 +965,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `omega` | `double` | — |
@@ -931,13 +981,15 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 | `chebmo` | `@@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqc25o ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , int nrmom , int maxp1 , int ksave , double * abserr , int * neval , double * resabs , double * resasc , int * momcom , double * * chebmo , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25o`](../math.lm2#L3161):**
+**Форма вызова [`lmx_quadpack_dqc25o`](../math.lm2#L3536):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega input_integr input_nrmom input_maxp1 input_ksave input_abserr input_neval input_resabs input_resasc input_momcom input_chebmo input_user_data)
@@ -957,30 +1009,32 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `bl` | `double` | — |
 | `br` | `double` | — |
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
-| `ri` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rj` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rg` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rh` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `ri` | `double_array_parameter` | — |
+| `rj` | `double_array_parameter` | — |
+| `rg` | `double_array_parameter` | — |
+| `rh` | `double_array_parameter` | — |
 | `abserr` | `@double` | — |
 | `resasc` | `@double` | — |
 | `wgtfunc` | `int` | — |
 | `nev` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqc25s ( lmx_quadpack_dq_function_type f , double a , double b , double bl , double br , double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , double * abserr , double * resasc , int wgtfunc , int * nev , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqc25s`](../math.lm2#L2910):**
+**Форма вызова [`lmx_quadpack_dqc25s`](../math.lm2#L3285):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl input_br input_alfa input_beta input_ri input_rj input_rg input_rh input_abserr input_resasc input_wgtfunc input_nev input_user_data)
@@ -1009,9 +1063,9 @@ math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl in
 void lmx_quadpack_dqcheb ( double * x , double * fval , double * cheb12 , double * cheb24 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqcheb`](../math.lm2#L3543):**
+**Форма вызова [`lmx_quadpack_dqcheb`](../math.lm2#L3853):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 input_cheb24)
@@ -1032,18 +1086,20 @@ math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 inp
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `@int` | — |
-| `epstab` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `epstab` | `double_array_parameter` | — |
 | `abserr` | `@double` | — |
-| `res3la` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `res3la` | `double_array_parameter` | — |
 | `nres` | `@int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double lmx_quadpack_dqext ( int * n , double epstab [ ] , double * abserr , double res3la [ ] , int * nres )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqext`](../math.lm2#L3528):**
+**Форма вызова [`lmx_quadpack_dqext`](../math.lm2#L3838):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr input_res3la input_nres)
@@ -1063,7 +1119,7 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `omega` | `double` | — |
@@ -1079,13 +1135,15 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 | `chebmo` | `@@double` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqfour ( lmx_quadpack_dq_function_type f , double a , double b , double omega , int integr , double epsabs , double epsrel , int icall , int maxp1 , double * abserr , int * neval , int * ier , int * momcom , double * * chebmo , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqfour`](../math.lm2#L3123):**
+**Форма вызова [`lmx_quadpack_dqfour`](../math.lm2#L3468):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega input_integr input_epsabs input_epsrel input_icall input_maxp1 input_abserr input_neval input_ier input_momcom input_chebmo input_user_data)
@@ -1107,19 +1165,19 @@ math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega
 |---|---|---|
 | `alfa` | `double` | — |
 | `beta` | `double` | — |
-| `ri` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rj` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rg` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `rh` | `c.lmx_base_cquadpack_double_719eda2837` | — |
+| `ri` | `double_array_parameter` | — |
+| `rj` | `double_array_parameter` | — |
+| `rg` | `double_array_parameter` | — |
+| `rh` | `double_array_parameter` | — |
 | `wgtfunc` | `int` | — |
 
 ```c
 void lmx_quadpack_dqmomo ( double alfa , double beta , double ri [ ] , double rj [ ] , double rg [ ] , double rh [ ] , int wgtfunc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqmomo`](../math.lm2#L3431):**
+**Форма вызова [`lmx_quadpack_dqmomo`](../math.lm2#L3124):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri input_rj input_rg input_rh input_wgtfunc)
@@ -1139,7 +1197,7 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `c.lmx_quadpack_dq_function_type` | — |
+| `f` | `lmx_quadpack_dq_function_type` | — |
 | `a` | `double` | — |
 | `b` | `double` | — |
 | `epsabs` | `double` | — |
@@ -1149,13 +1207,15 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 | `ier` | `@int` | — |
 | `user_data` | `@` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqng ( lmx_quadpack_dq_function_type f , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier , void * user_data )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqng`](../math.lm2#L3055):**
+**Форма вызова [`lmx_quadpack_dqng`](../math.lm2#L3430):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs input_epsrel input_abserr input_neval input_ier input_user_data)
@@ -1179,17 +1239,17 @@ math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs 
 | `last` | `int` | — |
 | `maxerr` | `@int` | — |
 | `ermax` | `@double` | — |
-| `elist` | `c.lmx_base_cquadpack_double_719eda2837` | — |
-| `iord` | `c.lmx_base_cquadpack_int_c4fe8fc2d0` | — |
+| `elist` | `double_array_parameter` | — |
+| `iord` | `int_array_parameter` | — |
 | `nrmax` | `@int` | — |
 
 ```c
 void lmx_quadpack_dqsort ( int limit , int last , int * maxerr , double * ermax , double elist [ ] , int iord [ ] , int * nrmax )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_quadpack_dqsort`](../math.lm2#L3510):**
+**Форма вызова [`lmx_quadpack_dqsort`](../math.lm2#L3203):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr input_ermax input_elist input_iord input_nrmax)
@@ -1216,11 +1276,13 @@ math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr
 | `p4` | `double` | — |
 | `kp` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqwgtc ( double x , double c , double p2 , double p3 , double p4 , int kp )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
 **Пример LMX:**
 
@@ -1230,7 +1292,7 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(3.0 1.0 0.0 0.0 0.0 0)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 0.5. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`lmx_quadpack_dqwgtc`](../math.lm2#L3470):**
+**Форма вызова [`lmx_quadpack_dqwgtc`](../math.lm2#L3163):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 input_p4 input_kp)
@@ -1257,13 +1319,15 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 i
 | `p4` | `double` | — |
 | `integr` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqwgto ( double x , double omega , double p2 , double p3 , double p4 , int integr )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqwgto`](../math.lm2#L3489):**
+**Форма вызова [`lmx_quadpack_dqwgto`](../math.lm2#L3182):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_p3 input_p4 input_integr)
@@ -1290,13 +1354,15 @@ math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_
 | `beta` | `double` | — |
 | `integr` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double lmx_quadpack_dqwgts ( double x , double a , double b , double alpha , double beta , int integr )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`lmx_quadpack_dqwgts`](../math.lm2#L3451):**
+**Форма вызова [`lmx_quadpack_dqwgts`](../math.lm2#L3144):**
 
 ```lm2
 math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha input_beta input_integr)

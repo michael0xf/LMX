@@ -13,7 +13,7 @@ A style stores colors, dimensions, padding and widget appearance. Set a persiste
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L816) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L916) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-styles"></a>
 ## Styles and colors
@@ -47,9 +47,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_b443fcf4cc0970b5).
 
-- [`ui\nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L1349)
+- [`ui\nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L9187)
 
-  **Call shape [`nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L1349):**
+  **Call shape [`nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L9187):**
 
   ```lm2
   ui\nuklear\nk_color_cf(input_arg1)
@@ -57,13 +57,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3995](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3995)
+  Source: [nuklear.h:3995](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3995) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a15376dbc751539b).
 
-- [`ui\nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L7844)
+- [`ui\nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2719)
 
-  **Call shape [`nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L7844):**
+  **Call shape [`nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2719):**
 
   ```lm2
   ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
@@ -71,13 +71,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3996](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3996)
+  Source: [nuklear.h:3996](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3996) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_29a48e9e4733a413).
 
-- [`ui\nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L7827)
+- [`ui\nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2730)
 
-  **Call shape [`nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L7827):**
+  **Call shape [`nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2730):**
 
   ```lm2
   ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
@@ -85,15 +85,15 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3997)
+  Source: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3997) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5506a065a8649e62).
 
-- [`ui\nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L7935)
+- [`ui\nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2764)
 
   color (conversion nuklear --> user)
 
-  **Call shape [`nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L7935):**
+  **Call shape [`nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2764):**
 
   ```lm2
   ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
@@ -105,9 +105,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1ed666d79dafab75).
 
-- [`ui\nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L7875)
+- [`ui\nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2827)
 
-  **Call shape [`nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L7875):**
+  **Call shape [`nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2827):**
 
   ```lm2
   ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
@@ -115,13 +115,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3994](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3994)
+  Source: [nuklear.h:3994](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3994) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5b09c1deccac6e7).
 
-- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L7810)
+- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L2102)
 
-  **Call shape [`nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L7810):**
+  **Call shape [`nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L2102):**
 
   ```lm2
   ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
@@ -129,13 +129,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4001)
+  Source: [nuklear.h:4001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4001) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_68804166819f5f00).
 
-- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L7816)
+- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2108)
 
-  **Call shape [`nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L7816):**
+  **Call shape [`nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2108):**
 
   ```lm2
   ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
@@ -143,13 +143,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4000](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4000)
+  Source: [nuklear.h:4000](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4000) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8ddd3f628badb982).
 
-- [`ui\nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L7782)
+- [`ui\nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2923)
 
-  **Call shape [`nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L7782):**
+  **Call shape [`nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2923):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
@@ -157,13 +157,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4004)
+  Source: [nuklear.h:4004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4004) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_adaeaf0cfc12bc3d).
 
-- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7757)
+- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2934)
 
-  **Call shape [`nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7757):**
+  **Call shape [`nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2934):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
@@ -171,13 +171,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4006)
+  Source: [nuklear.h:4006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4006) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_75cf8f1ce1503f98).
 
-- [`ui\nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L7901)
+- [`ui\nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2796)
 
-  **Call shape [`nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L7901):**
+  **Call shape [`nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2796):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
@@ -185,13 +185,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4007](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4007)
+  Source: [nuklear.h:4007](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4007) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_20f124cf16cca9c1).
 
-- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L7855)
+- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2807)
 
-  **Call shape [`nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L7855):**
+  **Call shape [`nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2807):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
@@ -199,13 +199,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4008](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4008)
+  Source: [nuklear.h:4008](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4008) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aa2f2ed705af0edf).
 
-- [`ui\nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L7988)
+- [`ui\nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2870)
 
-  **Call shape [`nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L7988):**
+  **Call shape [`nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2870):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
@@ -213,13 +213,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4003](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4003)
+  Source: [nuklear.h:4003](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4003) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_95b970ba83a95117).
 
-- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L7963)
+- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2881)
 
-  **Call shape [`nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L7963):**
+  **Call shape [`nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2881):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
@@ -227,13 +227,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4005](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4005)
+  Source: [nuklear.h:4005](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4005) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_43face6545da4a10).
 
-- [`ui\nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L7799)
+- [`ui\nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2908)
 
-  **Call shape [`nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L7799):**
+  **Call shape [`nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2908):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
@@ -241,13 +241,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4011](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4011)
+  Source: [nuklear.h:4011](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4011) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_44ab7ede144a38ff).
 
-- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7767)
+- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2944)
 
-  **Call shape [`nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7767):**
+  **Call shape [`nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2944):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
@@ -255,13 +255,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4013](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4013)
+  Source: [nuklear.h:4013](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4013) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ff83acbf36f0ce72).
 
-- [`ui\nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7918)
+- [`ui\nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2747)
 
-  **Call shape [`nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7918):**
+  **Call shape [`nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2747):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
@@ -269,13 +269,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4014](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4014)
+  Source: [nuklear.h:4014](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4014) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6a09c9d78f3b5379).
 
-- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7865)
+- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2817)
 
-  **Call shape [`nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7865):**
+  **Call shape [`nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2817):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
@@ -283,13 +283,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4015)
+  Source: [nuklear.h:4015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4015) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4c28c160b5b19679).
 
-- [`ui\nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L8005)
+- [`ui\nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2855)
 
-  **Call shape [`nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L8005):**
+  **Call shape [`nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2855):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
@@ -297,13 +297,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4010](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4010)
+  Source: [nuklear.h:4010](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4010) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_85e5dda63eeb4017).
 
-- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L7973)
+- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2891)
 
-  **Call shape [`nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L7973):**
+  **Call shape [`nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2891):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
@@ -311,13 +311,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:4012](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4012)
+  Source: [nuklear.h:4012](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4012) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_df16eaee5cdc8e47).
 
-- [`ui\nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L1367)
+- [`ui\nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L9178)
 
-  **Call shape [`nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L1367):**
+  **Call shape [`nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
 
   ```lm2
   ui\nuklear\nk_color_u32(input_arg1)
@@ -325,13 +325,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3999)
+  Source: [nuklear.h:3999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3999) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6f3677648d63bcac).
 
-- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7952)
+- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2781)
 
-  **Call shape [`nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7952):**
+  **Call shape [`nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2781):**
 
   ```lm2
   ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
@@ -339,11 +339,11 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3977)
+  Source: [nuklear.h:3977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3977) · [nuklear.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ceb7a6bedf9925b5).
 
-- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7886)
+- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2838)
 
   **Upstream usage excerpt:**
 
@@ -365,7 +365,7 @@ Color operations set components and convert between supported representations.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7886):**
+  **Call shape [`nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2838):**
 
   ```lm2
   ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
@@ -377,9 +377,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f00c8bb4770355ba).
 
-- [`ui\nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1963)
+- [`ui\nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1698)
 
-  **Call shape [`nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1963):**
+  **Call shape [`nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1698):**
 
   ```lm2
   ui\nuklear\nk_hsv(input_h input_s input_v)
@@ -391,9 +391,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ac591a093b82b70f).
 
-- [`ui\nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L999)
+- [`ui\nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L8364)
 
-  **Call shape [`nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L999):**
+  **Call shape [`nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L8364):**
 
   ```lm2
   ui\nuklear\nk_hsv_bv(input_hsv)
@@ -405,9 +405,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e85dd5e94a74ec6b).
 
-- [`ui\nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1838)
+- [`ui\nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1573)
 
-  **Call shape [`nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1838):**
+  **Call shape [`nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1573):**
 
   ```lm2
   ui\nuklear\nk_hsv_f(input_h input_s input_v)
@@ -419,9 +419,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9b10eee5dbe1b1b6).
 
-- [`ui\nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L889)
+- [`ui\nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L999)
 
-  **Call shape [`nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L889):**
+  **Call shape [`nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L999):**
 
   ```lm2
   ui\nuklear\nk_hsv_fv(input_hsv)
@@ -433,9 +433,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_dfa0d71a8a80a6cb).
 
-- [`ui\nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L944)
+- [`ui\nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054)
 
-  **Call shape [`nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L944):**
+  **Call shape [`nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054):**
 
   ```lm2
   ui\nuklear\nk_hsv_iv(input_hsv)
@@ -447,9 +447,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b2276d440ccf77c).
 
-- [`ui\nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1978)
+- [`ui\nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1713)
 
-  **Call shape [`nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1978):**
+  **Call shape [`nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1713):**
 
   ```lm2
   ui\nuklear\nk_hsva(input_h input_s input_v input_a)
@@ -461,9 +461,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aa6e6d83a5557c22).
 
-- [`ui\nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L1008)
+- [`ui\nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L8373)
 
-  **Call shape [`nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L1008):**
+  **Call shape [`nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L8373):**
 
   ```lm2
   ui\nuklear\nk_hsva_bv(input_hsva)
@@ -475,9 +475,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_31f38fcb2ee37a18).
 
-- [`ui\nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1868)
+- [`ui\nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1603)
 
-  **Call shape [`nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1868):**
+  **Call shape [`nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1603):**
 
   ```lm2
   ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
@@ -489,7 +489,7 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d864a24d1cf154dc).
 
-- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L880)
+- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L990)
 
   **Upstream usage excerpt:**
 
@@ -511,7 +511,7 @@ Color operations set components and convert between supported representations.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L880):**
+  **Call shape [`nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L990):**
 
   ```lm2
   ui\nuklear\nk_hsva_colorfv(input_c)
@@ -523,9 +523,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3c9a377283576eae).
 
-- [`ui\nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1853)
+- [`ui\nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1588)
 
-  **Call shape [`nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1853):**
+  **Call shape [`nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1588):**
 
   ```lm2
   ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
@@ -537,9 +537,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_71aa825ef40148bd).
 
-- [`ui\nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L898)
+- [`ui\nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L1008)
 
-  **Call shape [`nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L898):**
+  **Call shape [`nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L1008):**
 
   ```lm2
   ui\nuklear\nk_hsva_fv(input_hsva)
@@ -551,9 +551,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_62e15260e9cee9f3).
 
-- [`ui\nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L953)
+- [`ui\nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1063)
 
-  **Call shape [`nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L953):**
+  **Call shape [`nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1063):**
 
   ```lm2
   ui\nuklear\nk_hsva_iv(input_hsva)
@@ -565,7 +565,7 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e2f1b99486e11ee3).
 
-- [`ui\nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1991)
+- [`ui\nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1726)
 
   **Upstream usage excerpt:**
 
@@ -587,7 +587,7 @@ Color operations set components and convert between supported representations.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1991):**
+  **Call shape [`nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1726):**
 
   ```lm2
   ui\nuklear\nk_rgb(input_r input_g input_b)
@@ -599,9 +599,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0ce6935ae3b0c3a4).
 
-- [`ui\nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
+- [`ui\nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L8382)
 
-  **Call shape [`nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L1017):**
+  **Call shape [`nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L8382):**
 
   ```lm2
   ui\nuklear\nk_rgb_bv(input_rgb)
@@ -613,7 +613,7 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b648df8f9ecabe1).
 
-- [`ui\nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L1377)
+- [`ui\nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L9216)
 
   **Upstream usage excerpt:**
 
@@ -635,7 +635,7 @@ Color operations set components and convert between supported representations.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L1377):**
+  **Call shape [`nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L9216):**
 
   ```lm2
   ui\nuklear\nk_rgb_cf(input_c)
@@ -647,9 +647,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3f897587b2b61620).
 
-- [`ui\nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1890)
+- [`ui\nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1625)
 
-  **Call shape [`nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1890):**
+  **Call shape [`nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1625):**
 
   ```lm2
   ui\nuklear\nk_rgb_f(input_r input_g input_b)
@@ -661,9 +661,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_1ff2c3d88dfdb447).
 
-- [`ui\nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L2788)
+- [`ui\nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L8134)
 
-  **Call shape [`nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L2788):**
+  **Call shape [`nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L8134):**
 
   ```lm2
   ui\nuklear\nk_rgb_factor(input_col input_factor)
@@ -671,13 +671,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3964](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3964)
+  Source: [nuklear.h:3964](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3964) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b412b890669f4bd9).
 
-- [`ui\nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L907)
+- [`ui\nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
 
-  **Call shape [`nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L907):**
+  **Call shape [`nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L1017):**
 
   ```lm2
   ui\nuklear\nk_rgb_fv(input_rgb)
@@ -689,9 +689,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b8ef74fae8e936ee).
 
-- [`ui\nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L834)
+- [`ui\nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L934)
 
-  **Call shape [`nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L834):**
+  **Call shape [`nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L934):**
 
   ```lm2
   ui\nuklear\nk_rgb_hex(input_rgb)
@@ -703,9 +703,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7aa82e8f7616063c).
 
-- [`ui\nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L962)
+- [`ui\nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1072)
 
-  **Call shape [`nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L962):**
+  **Call shape [`nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1072):**
 
   ```lm2
   ui\nuklear\nk_rgb_iv(input_rgb)
@@ -717,9 +717,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_19279726c1e6d0bc).
 
-- [`ui\nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2006)
+- [`ui\nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1741)
 
-  **Call shape [`nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2006):**
+  **Call shape [`nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1741):**
 
   ```lm2
   ui\nuklear\nk_rgba(input_r input_g input_b input_a)
@@ -731,9 +731,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_baa963325988524c).
 
-- [`ui\nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L1026)
+- [`ui\nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L8391)
 
-  **Call shape [`nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L1026):**
+  **Call shape [`nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L8391):**
 
   ```lm2
   ui\nuklear\nk_rgba_bv(input_rgba)
@@ -745,9 +745,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b21960eb4c58737f).
 
-- [`ui\nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L1382)
+- [`ui\nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L9221)
 
-  **Call shape [`nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L1382):**
+  **Call shape [`nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L9221):**
 
   ```lm2
   ui\nuklear\nk_rgba_cf(input_c)
@@ -755,13 +755,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3972)
+  Source: [nuklear.h:3972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3972) · [nuklear.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L458)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_68809e04bcad8e22).
 
-- [`ui\nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1905)
+- [`ui\nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1640)
 
-  **Call shape [`nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1905):**
+  **Call shape [`nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1640):**
 
   ```lm2
   ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
@@ -773,9 +773,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a092f11a4fe221ab).
 
-- [`ui\nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L916)
+- [`ui\nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L1026)
 
-  **Call shape [`nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L916):**
+  **Call shape [`nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L1026):**
 
   ```lm2
   ui\nuklear\nk_rgba_fv(input_rgba)
@@ -787,9 +787,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b627dfbb9e9e9a34).
 
-- [`ui\nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L839)
+- [`ui\nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L939)
 
-  **Call shape [`nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L839):**
+  **Call shape [`nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L939):**
 
   ```lm2
   ui\nuklear\nk_rgba_hex(input_rgb)
@@ -801,9 +801,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_09ec9cf526995a02).
 
-- [`ui\nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L971)
+- [`ui\nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1081)
 
-  **Call shape [`nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L971):**
+  **Call shape [`nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1081):**
 
   ```lm2
   ui\nuklear\nk_rgba_iv(input_rgba)
@@ -815,9 +815,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f9a81066a2f28bc2).
 
-- [`ui\nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L1824)
+- [`ui\nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L8284)
 
-  **Call shape [`nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L1824):**
+  **Call shape [`nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L8284):**
 
   ```lm2
   ui\nuklear\nk_rgba_u32(input_arg1)
@@ -829,9 +829,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8072c0b362e01c7d).
 
-- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L824)
+- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1509)
 
-  **Call shape [`nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L824):**
+  **Call shape [`nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1509):**
 
   ```lm2
   ui\nuklear\nk_style_get_color_by_name(input_arg1)
@@ -843,7 +843,7 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_710a340570033087).
 
-- [`ui\nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L1358)
+- [`ui\nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L9196)
 
   **Upstream usage excerpt:**
 
@@ -865,7 +865,7 @@ Color operations set components and convert between supported representations.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L1358):**
+  **Call shape [`nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L9196):**
 
   ```lm2
   ui\nuklear\nk_style_item_color(input_arg1)
@@ -877,9 +877,9 @@ Color operations set components and convert between supported representations.
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fb66355b563faf31).
 
-- [`ui\nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L1408)
+- [`ui\nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L8738)
 
-  **Call shape [`nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L1408):**
+  **Call shape [`nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L8738):**
 
   ```lm2
   ui\nuklear\nk_style_pop_color(input_arg1)
@@ -887,13 +887,13 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3951)
+  Source: [nuklear.h:3951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3951) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2246b4a8ad055fd3).
 
-- [`ui\nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6099)
+- [`ui\nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6715)
 
-  **Call shape [`nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6099):**
+  **Call shape [`nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6715):**
 
   ```lm2
   ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
@@ -901,7 +901,7 @@ Color operations set components and convert between supported representations.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3944](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3944)
+  Source: [nuklear.h:3944](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3944) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_47cafc29b29dc96f).
 
@@ -916,9 +916,9 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 | `arg2` (`cursors`), `arg2` (`cursor`), `arg3` (`c`), `arg2` (`c`) | Load_all_cursors reads NK_CURSOR_COUNT nk_cursor structures. Load_cursor takes a cursor ID and description c; set_cursor takes an ID in its c. |
 | `arg1`, `arg2`, `arg3` | For style_push_*, arg1 is the context, arg2 the target-field address, and arg3 the new value of the matching type. The paired pop takes arg1 and restores the field. |
 
-- [`ui\nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L1573)
+- [`ui\nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8941)
 
-  **Call shape [`nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L1573):**
+  **Call shape [`nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8941):**
 
   ```lm2
   ui\nuklear\nk_style_default(input_arg1)
@@ -926,13 +926,13 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3929](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3929)
+  Source: [nuklear.h:3929](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3929) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fc3be71f0040cef6).
 
-- [`ui\nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L4474)
+- [`ui\nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L6325)
 
-  **Call shape [`nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L4474):**
+  **Call shape [`nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L6325):**
 
   ```lm2
   ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
@@ -940,13 +940,13 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3930](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3930)
+  Source: [nuklear.h:3930](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3930) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bf146f8e47e3f525).
 
-- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5322)
+- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L6353)
 
-  **Call shape [`nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5322):**
+  **Call shape [`nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L6353):**
 
   ```lm2
   ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
@@ -954,13 +954,13 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3932](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3932)
+  Source: [nuklear.h:3932](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3932) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_80f91765b4382b13).
 
-- [`ui\nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4119)
+- [`ui\nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5326)
 
-  **Call shape [`nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4119):**
+  **Call shape [`nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5326):**
 
   ```lm2
   ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
@@ -968,13 +968,13 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3931)
+  Source: [nuklear.h:3931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3931) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5cdf09a75f220080).
 
-- [`ui\nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L1413)
+- [`ui\nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L8744)
 
-  **Call shape [`nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L1413):**
+  **Call shape [`nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L8744):**
 
   ```lm2
   ui\nuklear\nk_style_pop_flags(input_arg1)
@@ -982,11 +982,11 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3950](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3950)
+  Source: [nuklear.h:3950](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3950) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_802058d68ae163e2).
 
-- [`ui\nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L1418)
+- [`ui\nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L8750)
 
   **Upstream usage excerpt:**
 
@@ -1008,7 +1008,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L1418):**
+  **Call shape [`nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L8750):**
 
   ```lm2
   ui\nuklear\nk_style_pop_float(input_arg1)
@@ -1020,9 +1020,9 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c59d91329b46b7d8).
 
-- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L1428)
+- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L8762)
 
-  **Call shape [`nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L1428):**
+  **Call shape [`nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L8762):**
 
   ```lm2
   ui\nuklear\nk_style_pop_style_item(input_arg1)
@@ -1030,11 +1030,11 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3949](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3949)
+  Source: [nuklear.h:3949](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3949) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9dfd2c12ee0dd9c5).
 
-- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1433)
+- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L8768)
 
   **Upstream usage excerpt:**
 
@@ -1056,7 +1056,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1433):**
+  **Call shape [`nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L8768):**
 
   ```lm2
   ui\nuklear\nk_style_pop_vec2(input_arg1)
@@ -1068,9 +1068,9 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_6dac48410905e479).
 
-- [`ui\nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6628)
+- [`ui\nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6607)
 
-  **Call shape [`nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6628):**
+  **Call shape [`nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6607):**
 
   ```lm2
   ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
@@ -1078,11 +1078,11 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3943](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3943)
+  Source: [nuklear.h:3943](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3943) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_dfc7f4e69d18c5b9).
 
-- [`ui\nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6680)
+- [`ui\nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6592)
 
   **Upstream usage excerpt:**
 
@@ -1104,7 +1104,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6680):**
+  **Call shape [`nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6592):**
 
   ```lm2
   ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
@@ -1116,9 +1116,9 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fd37e9cdfde7c8e7).
 
-- [`ui\nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L5785)
+- [`ui\nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6787)
 
-  **Call shape [`nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L5785):**
+  **Call shape [`nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6787):**
 
   ```lm2
   ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
@@ -1126,11 +1126,11 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3942](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3942)
+  Source: [nuklear.h:3942](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3942) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_54b023914d1897f9).
 
-- [`ui\nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6050)
+- [`ui\nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6802)
 
   **Upstream usage excerpt:**
 
@@ -1152,7 +1152,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT OR Unlicense. Execution: NOT_RUN. Source prerequisites: Приложение-хозяин предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Call shape [`nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6050):**
+  **Call shape [`nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6802):**
 
   ```lm2
   ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
@@ -1164,9 +1164,9 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_837e79c0956088ad).
 
-- [`ui\nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5619)
+- [`ui\nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5312)
 
-  **Call shape [`nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5619):**
+  **Call shape [`nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5312):**
 
   ```lm2
   ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
@@ -1174,7 +1174,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [nuklear.h:3935](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3935)
+  Source: [nuklear.h:3935](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3935) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_55957c74b9575ee2).
 

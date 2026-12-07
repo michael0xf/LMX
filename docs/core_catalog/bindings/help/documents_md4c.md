@@ -13,12 +13,14 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
-| `input_size` | `c.MD_SIZE` | — |
-| `process_output` | `c.lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7` | — |
+| `input` | `@const_MD_CHAR` | — |
+| `input_size` | `MD_SIZE` | — |
+| `process_output` | `md_html_process_output_callback` | — |
 | `userdata` | `@` | — |
-| `parser_flags` | `unsigned` | — |
-| `renderer_flags` | `unsigned` | — |
+| `parser_flags` | `uint` | — |
+| `renderer_flags` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )
@@ -62,7 +64,7 @@ if(ret != 0) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Markdown из stdin или указанного файла.
 
-**Call shape [`md_html`](../document.lm2#L62318):**
+**Call shape [`md_html`](../document.lm2#L68719):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -80,10 +82,12 @@ Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d612
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
-| `size` | `c.MD_SIZE` | — |
-| `parser` | `c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06` | — |
+| `text` | `@const_MD_CHAR` | — |
+| `size` | `MD_SIZE` | — |
+| `parser` | `@const_MD_PARSER` | — |
 | `userdata` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )
@@ -101,7 +105,7 @@ returning non-zero, the return value of the callback is returned.
 
 **Native result:** `int`.
 
-**Call shape [`md_parse`](../document.lm2#L62337):**
+**Call shape [`md_parse`](../document.lm2#L68738):**
 
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)

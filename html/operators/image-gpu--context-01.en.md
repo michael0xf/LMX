@@ -10,8 +10,8 @@ Group: `image\gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L50695) | Application windows, input, graphics and resource loading. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2277) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| Sokol | [Help](../../docs/core_catalog/bindings/graphics_sokol.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L56595) | Application windows, input, graphics and resource loading. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2707) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-context"></a>
 ## Devices, contexts and surfaces
@@ -33,14 +33,14 @@ For example, window rendering creates a graphics device, associates the window w
 | `width`, `height`, `title`, `name`, `window_flags`, `format_flags`, `debug_mode`, `major`, `minor` | Window dimensions, title/name, capability flags and requested API version. |
 | `allocator`, `buffer`, `buftype`, `file_descriptor`, `condition`, `type` | Allocator, native buffer and its type/descriptor, or condition for a synchronization object. |
 
-- [`image\gpu\CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L41161)
+- [`image\gpu\CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L45632)
 
   Creates a GPU context.
 
   **Result:** a GPU context on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L41161):**
+  **Call shape [`SDL_CreateGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L45632):**
 
   ```lm2
   image\gpu\sdl\CreateGPUDevice(input_format_flags input_debug_mode input_name)
@@ -52,14 +52,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26204e4daf4a2afc).
 
-- [`image\gpu\CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L7949)
+- [`image\gpu\CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10250)
 
   Creates a GPU context.
 
   **Result:** a GPU context on success or NULL on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L7949):**
+  **Call shape [`SDL_CreateGPUDeviceWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10250):**
 
   ```lm2
   image\gpu\sdl\CreateGPUDeviceWithProperties(input_props)
@@ -71,14 +71,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5faf67029ae8d9a9).
 
-- [`image\gpu\CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L44005)
+- [`image\gpu\CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L48233)
 
   Create a 2D rendering context for a window.
 
   **Result:** a valid rendering context or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L44005):**
+  **Call shape [`SDL_CreateRenderer`](../../docs/core_catalog/bindings/image.lm2#L48233):**
 
   ```lm2
   image\gpu\sdl\CreateRenderer(input_window input_name)
@@ -90,14 +90,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f59d28df6c71de3).
 
-- [`image\gpu\CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L7960)
+- [`image\gpu\CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10261)
 
   Create a 2D rendering context for a window, with the specified properties.
 
   **Result:** a valid rendering context or NULL if there was an error; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L7960):**
+  **Call shape [`SDL_CreateRendererWithProperties`](../../docs/core_catalog/bindings/image.lm2#L10261):**
 
   ```lm2
   image\gpu\sdl\CreateRendererWithProperties(input_props)
@@ -109,14 +109,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a20834f9274d360e).
 
-- [`image\gpu\CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L41461)
+- [`image\gpu\CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L45703)
 
   Create a window and default renderer.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L41461):**
+  **Call shape [`SDL_CreateWindowAndRenderer`](../../docs/core_catalog/bindings/image.lm2#L45703):**
 
   ```lm2
   image\gpu\sdl\CreateWindowAndRenderer(input_title input_width input_height input_window_flags input_window input_renderer)
@@ -128,11 +128,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a18861130f24a825).
 
-- [`image\gpu\DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44629)
+- [`image\gpu\DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L49086)
 
   Destroys a GPU context previously returned by SDL_CreateGPUDevice.
 
-  **Call shape [`SDL_DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L44629):**
+  **Call shape [`SDL_DestroyGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L49086):**
 
   ```lm2
   image\gpu\sdl\DestroyGPUDevice(input_device)
@@ -144,11 +144,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e655f4dfc3367e3).
 
-- [`image\gpu\DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L44786)
+- [`image\gpu\DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L49243)
 
   Destroy the rendering context for a window and free all associated textures.
 
-  **Call shape [`SDL_DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L44786):**
+  **Call shape [`SDL_DestroyRenderer`](../../docs/core_catalog/bindings/image.lm2#L49243):**
 
   ```lm2
   image\gpu\sdl\DestroyRenderer(input_renderer)
@@ -160,13 +160,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c282c5e4470067c5).
 
-- [`image\gpu\Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L44860)
+- [`image\gpu\Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L49317)
 
   Create a CAMetalLayer-backed NSView/UIView and attach it to the specified window.
 
   **Result:** handle NSView or UIView.
 
-  **Call shape [`SDL_Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L44860):**
+  **Call shape [`SDL_Metal_CreateView`](../../docs/core_catalog/bindings/image.lm2#L49317):**
 
   ```lm2
   image\gpu\sdl\Metal_CreateView(input_window)
@@ -178,11 +178,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1989e42c9a3e9c9c).
 
-- [`image\gpu\Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L7913)
+- [`image\gpu\Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10174)
 
   Destroy an existing SDL_MetalView object.
 
-  **Call shape [`SDL_Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L7913):**
+  **Call shape [`SDL_Metal_DestroyView`](../../docs/core_catalog/bindings/image.lm2#L10174):**
 
   ```lm2
   image\gpu\sdl\Metal_DestroyView(input_view)
@@ -194,11 +194,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dff96527f562768d).
 
-- [`image\gpu\ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L42438)
+- [`image\gpu\ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46565)
 
   Unclaims a window, destroying its swapchain structure.
 
-  **Call shape [`SDL_ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L42438):**
+  **Call shape [`SDL_ReleaseWindowFromGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46565):**
 
   ```lm2
   image\gpu\sdl\ReleaseWindowFromGPUDevice(input_device input_window)
@@ -210,14 +210,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6f75dfeeb34f46).
 
-- [`image\gpu\Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L43991)
+- [`image\gpu\Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L48219)
 
   Create a Vulkan rendering surface for a window.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L43991):**
+  **Call shape [`SDL_Vulkan_CreateSurface`](../../docs/core_catalog/bindings/image.lm2#L48219):**
 
   ```lm2
   image\gpu\sdl\Vulkan_CreateSurface(input_window input_instance input_allocator input_surface)
@@ -229,11 +229,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b96da2ef43159a23).
 
-- [`image\gpu\Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L41224)
+- [`image\gpu\Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L45681)
 
   Destroy the Vulkan rendering surface of a window.
 
-  **Call shape [`SDL_Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L41224):**
+  **Call shape [`SDL_Vulkan_DestroySurface`](../../docs/core_catalog/bindings/image.lm2#L45681):**
 
   ```lm2
   image\gpu\sdl\Vulkan_DestroySurface(input_instance input_surface input_allocator)
@@ -245,9 +245,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16b282c6567d0369).
 
-- [`image\gpu\eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L9403)
+- [`image\gpu\eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L11202)
 
-  **Call shape [`eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L9403):**
+  **Call shape [`eglCreateContext`](../../docs/core_catalog/bindings/image.lm2#L11202):**
 
   ```lm2
   image\gpu\sdl\eglCreateContext(input_dpy input_config input_share_context input_attrib_list)
@@ -255,13 +255,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_egl.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L659)
+  Source: [SDL_egl.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L659) · [eglCreateContext.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreateContext.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38f1afe03ba3ee35).
 
-- [`image\gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10960)
+- [`image\gpu\eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L12792)
 
-  **Call shape [`eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L10960):**
+  **Call shape [`eglCreateDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L12792):**
 
   ```lm2
   image\gpu\sdl\eglCreateDRMImageMESA(input_dpy input_attrib_list)
@@ -273,9 +273,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_edd6adb4012d2b5a).
 
-- [`image\gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10776)
+- [`image\gpu\eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12582)
 
-  **Call shape [`eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10776):**
+  **Call shape [`eglCreateFenceSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12582):**
 
   ```lm2
   image\gpu\sdl\eglCreateFenceSyncNV(input_dpy input_condition input_attrib_list)
@@ -287,9 +287,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9bb02722c026a8d2).
 
-- [`image\gpu\eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L9607)
+- [`image\gpu\eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L11410)
 
-  **Call shape [`eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L9607):**
+  **Call shape [`eglCreateImage`](../../docs/core_catalog/bindings/image.lm2#L11410):**
 
   ```lm2
   image\gpu\sdl\eglCreateImage(input_dpy input_ctx input_target input_buffer input_attrib_list)
@@ -301,9 +301,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c22d1c1827bd2c98).
 
-- [`image\gpu\eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L9625)
+- [`image\gpu\eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L11428)
 
-  **Call shape [`eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L9625):**
+  **Call shape [`eglCreateImageKHR`](../../docs/core_catalog/bindings/image.lm2#L11428):**
 
   ```lm2
   image\gpu\sdl\eglCreateImageKHR(input_dpy input_ctx input_target input_buffer input_attrib_list)
@@ -315,9 +315,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a8bdced82d567450).
 
-- [`image\gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L7970)
+- [`image\gpu\eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L49351)
 
-  **Call shape [`eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L7970):**
+  **Call shape [`eglCreateNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L49351):**
 
   ```lm2
   image\gpu\sdl\eglCreateNativeClientBufferANDROID(input_attrib_list)
@@ -329,9 +329,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_55db9b9fe25014fe).
 
-- [`image\gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L10718)
+- [`image\gpu\eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L12524)
 
-  **Call shape [`eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L10718):**
+  **Call shape [`eglCreatePbufferFromClientBuffer`](../../docs/core_catalog/bindings/image.lm2#L12524):**
 
   ```lm2
   image\gpu\sdl\eglCreatePbufferFromClientBuffer(input_dpy input_buftype input_buffer input_config input_attrib_list)
@@ -339,13 +339,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_egl.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L753)
+  Source: [SDL_egl.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L753) · [eglCreatePbufferFromClientBuffer.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePbufferFromClientBuffer.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9171566abef70749).
 
-- [`image\gpu\eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L9481)
+- [`image\gpu\eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L11366)
 
-  **Call shape [`eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L9481):**
+  **Call shape [`eglCreatePbufferSurface`](../../docs/core_catalog/bindings/image.lm2#L11366):**
 
   ```lm2
   image\gpu\sdl\eglCreatePbufferSurface(input_dpy input_config input_attrib_list)
@@ -353,13 +353,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_egl.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L660)
+  Source: [SDL_egl.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L660) · [eglCreatePbufferSurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePbufferSurface.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_982c62c8700db0d4).
 
-- [`image\gpu\eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L9419)
+- [`image\gpu\eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L11218)
 
-  **Call shape [`eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L9419):**
+  **Call shape [`eglCreatePixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L11218):**
 
   ```lm2
   image\gpu\sdl\eglCreatePixmapSurface(input_dpy input_config input_pixmap input_attrib_list)
@@ -371,9 +371,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b5e8d23736f7b828).
 
-- [`image\gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L9515)
+- [`image\gpu\eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L11380)
 
-  **Call shape [`eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L9515):**
+  **Call shape [`eglCreatePixmapSurfaceHI`](../../docs/core_catalog/bindings/image.lm2#L11380):**
 
   ```lm2
   image\gpu\sdl\eglCreatePixmapSurfaceHI(input_dpy input_config input_pixmap)
@@ -385,9 +385,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_565790107e0894d2).
 
-- [`image\gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L9531)
+- [`image\gpu\eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L11282)
 
-  **Call shape [`eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L9531):**
+  **Call shape [`eglCreatePlatformPixmapSurface`](../../docs/core_catalog/bindings/image.lm2#L11282):**
 
   ```lm2
   image\gpu\sdl\eglCreatePlatformPixmapSurface(input_dpy input_config input_native_pixmap input_attrib_list)
@@ -399,9 +399,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2bfd70533e5b6f87).
 
-- [`image\gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L9562)
+- [`image\gpu\eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L11315)
 
-  **Call shape [`eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L9562):**
+  **Call shape [`eglCreatePlatformPixmapSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L11315):**
 
   ```lm2
   image\gpu\sdl\eglCreatePlatformPixmapSurfaceEXT(input_dpy input_config input_native_pixmap input_attrib_list)
@@ -413,9 +413,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d8843da2e358674).
 
-- [`image\gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L9546)
+- [`image\gpu\eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L11299)
 
-  **Call shape [`eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L9546):**
+  **Call shape [`eglCreatePlatformWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L11299):**
 
   ```lm2
   image\gpu\sdl\eglCreatePlatformWindowSurface(input_dpy input_config input_native_window input_attrib_list)
@@ -423,13 +423,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_egl.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L858)
+  Source: [SDL_egl.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L858) · [eglCreatePlatformWindowSurface.xml:1](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglCreatePlatformWindowSurface.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_371fb568ecc4b1a6).
 
-- [`image\gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L9577)
+- [`image\gpu\eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L11330)
 
-  **Call shape [`eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L9577):**
+  **Call shape [`eglCreatePlatformWindowSurfaceEXT`](../../docs/core_catalog/bindings/image.lm2#L11330):**
 
   ```lm2
   image\gpu\sdl\eglCreatePlatformWindowSurfaceEXT(input_dpy input_config input_native_window input_attrib_list)
@@ -441,9 +441,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1936c364cfdda89).
 
-- [`image\gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10894)
+- [`image\gpu\eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12744)
 
-  **Call shape [`eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10894):**
+  **Call shape [`eglCreateStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12744):**
 
   ```lm2
   image\gpu\sdl\eglCreateStreamAttribKHR(input_dpy input_attrib_list)
@@ -455,9 +455,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09ae6b1d0cd8b210).
 
-- [`image\gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L9742)
+- [`image\gpu\eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L11545)
 
-  **Call shape [`eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L9742):**
+  **Call shape [`eglCreateStreamFromFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L11545):**
 
   ```lm2
   image\gpu\sdl\eglCreateStreamFromFileDescriptorKHR(input_dpy input_file_descriptor)
@@ -469,9 +469,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c511b3722d6a48f).
 
-- [`image\gpu\eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10971)
+- [`image\gpu\eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L12803)
 
-  **Call shape [`eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10971):**
+  **Call shape [`eglCreateStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L12803):**
 
   ```lm2
   image\gpu\sdl\eglCreateStreamKHR(input_dpy input_attrib_list)
@@ -483,9 +483,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aa4d0fab086dd3fd).
 
-- [`image\gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L9451)
+- [`image\gpu\eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11250)
 
-  **Call shape [`eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L9451):**
+  **Call shape [`eglCreateStreamProducerSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11250):**
 
   ```lm2
   image\gpu\sdl\eglCreateStreamProducerSurfaceKHR(input_dpy input_config input_stream input_attrib_list)
@@ -497,9 +497,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54b527e282a85df0).
 
-- [`image\gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10019)
+- [`image\gpu\eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11886)
 
-  **Call shape [`eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L10019):**
+  **Call shape [`eglCreateStreamSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11886):**
 
   ```lm2
   image\gpu\sdl\eglCreateStreamSyncNV(input_dpy input_stream input_type input_attrib_list)
@@ -511,9 +511,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a24634ec9f080f46).
 
-- [`image\gpu\eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L10762)
+- [`image\gpu\eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L12554)
 
-  **Call shape [`eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L10762):**
+  **Call shape [`eglCreateSync`](../../docs/core_catalog/bindings/image.lm2#L12554):**
 
   ```lm2
   image\gpu\sdl\eglCreateSync(input_dpy input_type input_attrib_list)
@@ -525,9 +525,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5175e6615f3c64d9).
 
-- [`image\gpu\eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L10748)
+- [`image\gpu\eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L12568)
 
-  **Call shape [`eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L10748):**
+  **Call shape [`eglCreateSync64KHR`](../../docs/core_catalog/bindings/image.lm2#L12568):**
 
   ```lm2
   image\gpu\sdl\eglCreateSync64KHR(input_dpy input_type input_attrib_list)
@@ -539,9 +539,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8f8f2ce21d31bf72).
 
-- [`image\gpu\eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10789)
+- [`image\gpu\eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12595)
 
-  **Call shape [`eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10789):**
+  **Call shape [`eglCreateSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12595):**
 
   ```lm2
   image\gpu\sdl\eglCreateSyncKHR(input_dpy input_type input_attrib_list)
@@ -553,9 +553,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad9b89ee930bd333).
 
-- [`image\gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L9676)
+- [`image\gpu\eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L11479)
 
-  **Call shape [`eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L9676):**
+  **Call shape [`eglCreateWaylandBufferFromImageWL`](../../docs/core_catalog/bindings/image.lm2#L11479):**
 
   ```lm2
   image\gpu\sdl\eglCreateWaylandBufferFromImageWL(input_dpy input_image)
@@ -567,9 +567,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c62e5603addd6902).
 
-- [`image\gpu\eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L9435)
+- [`image\gpu\eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L11234)
 
-  **Call shape [`eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L9435):**
+  **Call shape [`eglCreateWindowSurface`](../../docs/core_catalog/bindings/image.lm2#L11234):**
 
   ```lm2
   image\gpu\sdl\eglCreateWindowSurface(input_dpy input_config input_win input_attrib_list)
@@ -581,9 +581,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e79ffc8635e69698).
 
-- [`image\gpu\eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L9589)
+- [`image\gpu\eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L11392)
 
-  **Call shape [`eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L9589):**
+  **Call shape [`eglDestroyContext`](../../docs/core_catalog/bindings/image.lm2#L11392):**
 
   ```lm2
   image\gpu\sdl\eglDestroyContext(input_dpy input_ctx)
@@ -595,9 +595,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_30e318bf6ae61d77).
 
-- [`image\gpu\eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L9653)
+- [`image\gpu\eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L11456)
 
-  **Call shape [`eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L9653):**
+  **Call shape [`eglDestroyImage`](../../docs/core_catalog/bindings/image.lm2#L11456):**
 
   ```lm2
   image\gpu\sdl\eglDestroyImage(input_dpy input_image)
@@ -609,9 +609,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d759ff97f806896).
 
-- [`image\gpu\eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L9665)
+- [`image\gpu\eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L11468)
 
-  **Call shape [`eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L9665):**
+  **Call shape [`eglDestroyImageKHR`](../../docs/core_catalog/bindings/image.lm2#L11468):**
 
   ```lm2
   image\gpu\sdl\eglDestroyImageKHR(input_dpy input_image)
@@ -623,9 +623,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0fdb3d25d35cd8d).
 
-- [`image\gpu\eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L9860)
+- [`image\gpu\eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11663)
 
-  **Call shape [`eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L9860):**
+  **Call shape [`eglDestroyStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11663):**
 
   ```lm2
   image\gpu\sdl\eglDestroyStreamKHR(input_dpy input_stream)
@@ -637,9 +637,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_936de90d0a0a858f).
 
-- [`image\gpu\eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L10177)
+- [`image\gpu\eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11980)
 
-  **Call shape [`eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L10177):**
+  **Call shape [`eglDestroySurface`](../../docs/core_catalog/bindings/image.lm2#L11980):**
 
   ```lm2
   image\gpu\sdl\eglDestroySurface(input_dpy input_surface)
@@ -651,9 +651,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ef122713e1d8dd7).
 
-- [`image\gpu\eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L10550)
+- [`image\gpu\eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L12353)
 
-  **Call shape [`eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L10550):**
+  **Call shape [`eglDestroySync`](../../docs/core_catalog/bindings/image.lm2#L12353):**
 
   ```lm2
   image\gpu\sdl\eglDestroySync(input_dpy input_sync)
@@ -665,9 +665,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d3e04820bde60d5).
 
-- [`image\gpu\eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10562)
+- [`image\gpu\eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12365)
 
-  **Call shape [`eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10562):**
+  **Call shape [`eglDestroySyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12365):**
 
   ```lm2
   image\gpu\sdl\eglDestroySyncKHR(input_dpy input_sync)
@@ -679,9 +679,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1001a3a41255367).
 
-- [`image\gpu\eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L2323)
+- [`image\gpu\eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L3213)
 
-  **Call shape [`eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L2323):**
+  **Call shape [`eglDestroySyncNV`](../../docs/core_catalog/bindings/image.lm2#L3213):**
 
   ```lm2
   image\gpu\sdl\eglDestroySyncNV(input_sync)
@@ -693,9 +693,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b56682725dfa050).
 
-- [`image\gpu\eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11047)
+- [`image\gpu\eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L12732)
 
-  **Call shape [`eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L11047):**
+  **Call shape [`eglInitialize`](../../docs/core_catalog/bindings/image.lm2#L12732):**
 
   ```lm2
   image\gpu\sdl\eglInitialize(input_dpy input_major input_minor)
@@ -707,9 +707,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7181ea6ed18121a6).
 
-- [`image\gpu\eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L10240)
+- [`image\gpu\eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L12043)
 
-  **Call shape [`eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L10240):**
+  **Call shape [`eglReleaseTexImage`](../../docs/core_catalog/bindings/image.lm2#L12043):**
 
   ```lm2
   image\gpu\sdl\eglReleaseTexImage(input_dpy input_surface input_buffer)
@@ -721,9 +721,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f8f35d4abaf1e1b0).
 
-- [`image\gpu\eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L44025)
+- [`image\gpu\eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L48471)
 
-  **Call shape [`eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L44025):**
+  **Call shape [`eglReleaseThread`](../../docs/core_catalog/bindings/image.lm2#L48471):**
 
   ```lm2
   image\gpu\sdl\eglReleaseThread()
@@ -735,9 +735,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f120cba710f7b22).
 
-- [`image\gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10149)
+- [`image\gpu\eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11968)
 
-  **Call shape [`eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10149):**
+  **Call shape [`eglStreamConsumerReleaseAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11968):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerReleaseAttribKHR(input_dpy input_stream input_attrib_list)
@@ -749,9 +749,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c019dadbd54661eb).
 
-- [`image\gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L9884)
+- [`image\gpu\eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L11687)
 
-  **Call shape [`eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L9884):**
+  **Call shape [`eglStreamConsumerReleaseKHR`](../../docs/core_catalog/bindings/image.lm2#L11687):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerReleaseKHR(input_dpy input_stream)
@@ -763,9 +763,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a5cffa9378635bbc).
 
-- [`image\gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L9917)
+- [`image\gpu\eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L11720)
 
-  **Call shape [`eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L9917):**
+  **Call shape [`eglStreamReleaseImageNV`](../../docs/core_catalog/bindings/image.lm2#L11720):**
 
   ```lm2
   image\gpu\sdl\eglStreamReleaseImageNV(input_dpy input_stream input_image input_sync)
@@ -792,14 +792,14 @@ For example, window rendering creates a graphics device, associates the window w
 | `rects`, `n_rects`, `numRects`, `box`, `x`, `y`, `z`, `w`, `v`, `window_x`, `window_y` | Update regions and count, or surface-placement coordinates in the window system. |
 | `attrib_list`, `window_attributes`, `attribute`, `value`, `readdraw`, `count`, `num_entries` | Surface attributes and values; readdraw selects reading/drawing, while count/num_entries bounds a list. |
 
-- [`image\gpu\AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L41848)
+- [`image\gpu\AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L46022)
 
   Acquire a texture to use in presentation.
 
   **Result:** true on success, false on error; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L41848):**
+  **Call shape [`SDL_AcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L46022):**
 
   ```lm2
   image\gpu\sdl\AcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
@@ -811,14 +811,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_167c46efdcead039).
 
-- [`image\gpu\ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L42406)
+- [`image\gpu\ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46533)
 
   Claims a window, creating a swapchain structure for it.
 
   **Result:** true on success, or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L42406):**
+  **Call shape [`SDL_ClaimWindowForGPUDevice`](../../docs/core_catalog/bindings/image.lm2#L46533):**
 
   ```lm2
   image\gpu\sdl\ClaimWindowForGPUDevice(input_device input_window)
@@ -830,13 +830,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1aaca0286ed11e9).
 
-- [`image\gpu\GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L42393)
+- [`image\gpu\GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L46520)
 
   Obtains the texture format of the swapchain for the given window.
 
   **Result:** the texture format of the swapchain.
 
-  **Call shape [`SDL_GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L42393):**
+  **Call shape [`SDL_GetGPUSwapchainTextureFormat`](../../docs/core_catalog/bindings/image.lm2#L46520):**
 
   ```lm2
   image\gpu\sdl\GetGPUSwapchainTextureFormat(input_device input_window)
@@ -848,14 +848,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9de218b180dcd6f5).
 
-- [`image\gpu\GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L44777)
+- [`image\gpu\GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L49234)
 
   Get the window associated with a renderer.
 
   **Result:** the window on success or NULL on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L44777):**
+  **Call shape [`SDL_GetRenderWindow`](../../docs/core_catalog/bindings/image.lm2#L49234):**
 
   ```lm2
   image\gpu\sdl\GetRenderWindow(input_renderer)
@@ -867,14 +867,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52c331739395bf1b).
 
-- [`image\gpu\RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L43103)
+- [`image\gpu\RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L47206)
 
   Get a point in render coordinates when given a point in window coordinates.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L43103):**
+  **Call shape [`SDL_RenderCoordinatesFromWindow`](../../docs/core_catalog/bindings/image.lm2#L47206):**
 
   ```lm2
   image\gpu\sdl\RenderCoordinatesFromWindow(input_renderer input_window_x input_window_y input_x input_y)
@@ -886,14 +886,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f64398f70dac1b18).
 
-- [`image\gpu\RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L43122)
+- [`image\gpu\RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L47225)
 
   Get a point in window coordinates when given a point in render coordinates.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L43122):**
+  **Call shape [`SDL_RenderCoordinatesToWindow`](../../docs/core_catalog/bindings/image.lm2#L47225):**
 
   ```lm2
   image\gpu\sdl\RenderCoordinatesToWindow(input_renderer input_x input_y input_window_x input_window_y)
@@ -905,14 +905,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1772e3b4e4657f6e).
 
-- [`image\gpu\SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L42472)
+- [`image\gpu\SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L46615)
 
   Changes the swapchain parameters for the given claimed window.
 
   **Result:** true if successful, false on error; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L42472):**
+  **Call shape [`SDL_SetGPUSwapchainParameters`](../../docs/core_catalog/bindings/image.lm2#L46615):**
 
   ```lm2
   image\gpu\sdl\SetGPUSwapchainParameters(input_device input_window input_swapchain_composition input_present_mode)
@@ -924,13 +924,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16a4262fd84e55ff).
 
-- [`image\gpu\Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L41209)
+- [`image\gpu\Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L45666)
 
   Query support for presentation via a given physical device and queue family.
 
   **Result:** true if supported, false if unsupported or an error occurred.
 
-  **Call shape [`SDL_Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L41209):**
+  **Call shape [`SDL_Vulkan_GetPresentationSupport`](../../docs/core_catalog/bindings/image.lm2#L45666):**
 
   ```lm2
   image\gpu\sdl\Vulkan_GetPresentationSupport(input_instance input_physicalDevice input_queueFamilyIndex)
@@ -942,14 +942,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c63d4c01fba76858).
 
-- [`image\gpu\WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L41859)
+- [`image\gpu\WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L46033)
 
   Blocks the thread until a swapchain texture is available to be acquired, and then acquires it.
 
   **Result:** true on success, false on error; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L41859):**
+  **Call shape [`SDL_WaitAndAcquireGPUSwapchainTexture`](../../docs/core_catalog/bindings/image.lm2#L46033):**
 
   ```lm2
   image\gpu\sdl\WaitAndAcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
@@ -961,14 +961,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_119c32a498577973).
 
-- [`image\gpu\WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L42414)
+- [`image\gpu\WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L46541)
 
   Blocks the thread until a swapchain texture is available to be acquired.
 
   **Result:** true on success, false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L42414):**
+  **Call shape [`SDL_WaitForGPUSwapchain`](../../docs/core_catalog/bindings/image.lm2#L46541):**
 
   ```lm2
   image\gpu\sdl\WaitForGPUSwapchain(input_device input_window)
@@ -980,13 +980,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9338b756b647821b).
 
-- [`image\gpu\WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L42454)
+- [`image\gpu\WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L46581)
 
   Determines whether a presentation mode is supported by the window.
 
   **Result:** true if supported, false if unsupported.
 
-  **Call shape [`SDL_WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L42454):**
+  **Call shape [`SDL_WindowSupportsGPUPresentMode`](../../docs/core_catalog/bindings/image.lm2#L46581):**
 
   ```lm2
   image\gpu\sdl\WindowSupportsGPUPresentMode(input_device input_window input_present_mode)
@@ -998,13 +998,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f632a4203167f714).
 
-- [`image\gpu\WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L42488)
+- [`image\gpu\WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L46597)
 
   Determines whether a swapchain composition is supported by the window.
 
   **Result:** true if supported, false if unsupported.
 
-  **Call shape [`SDL_WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L42488):**
+  **Call shape [`SDL_WindowSupportsGPUSwapchainComposition`](../../docs/core_catalog/bindings/image.lm2#L46597):**
 
   ```lm2
   image\gpu\sdl\WindowSupportsGPUSwapchainComposition(input_device input_window input_swapchain_composition)
@@ -1016,9 +1016,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4a57a05983b2c1cf).
 
-- [`image\gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L2368)
+- [`image\gpu\eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L3308)
 
-  **Call shape [`eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L2368):**
+  **Call shape [`eglCompositorBindTexWindowEXT`](../../docs/core_catalog/bindings/image.lm2#L3308):**
 
   ```lm2
   image\gpu\sdl\eglCompositorBindTexWindowEXT(input_external_win_id)
@@ -1030,9 +1030,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d666df53f68b1961).
 
-- [`image\gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11155)
+- [`image\gpu\eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12993)
 
-  **Call shape [`eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11155):**
+  **Call shape [`eglCompositorSetWindowAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12993):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSetWindowAttributesEXT(input_external_win_id input_window_attributes input_num_entries)
@@ -1044,9 +1044,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6ad8503a390908cf).
 
-- [`image\gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L11142)
+- [`image\gpu\eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12980)
 
-  **Call shape [`eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L11142):**
+  **Call shape [`eglCompositorSetWindowListEXT`](../../docs/core_catalog/bindings/image.lm2#L12980):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSetWindowListEXT(input_external_ref_id input_external_win_ids input_num_entries)
@@ -1058,9 +1058,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb4de40e338b1a7c).
 
-- [`image\gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L2359)
+- [`image\gpu\eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L3299)
 
-  **Call shape [`eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L2359):**
+  **Call shape [`eglCompositorSwapPolicyEXT`](../../docs/core_catalog/bindings/image.lm2#L3299):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSwapPolicyEXT(input_external_win_id input_policy)
@@ -1072,9 +1072,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92ee11db2f261533).
 
-- [`image\gpu\eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L2390)
+- [`image\gpu\eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L3330)
 
-  **Call shape [`eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L2390):**
+  **Call shape [`eglGetCurrentSurface`](../../docs/core_catalog/bindings/image.lm2#L3330):**
 
   ```lm2
   image\gpu\sdl\eglGetCurrentSurface(input_readdraw)
@@ -1086,9 +1086,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c893627e12d17f9).
 
-- [`image\gpu\eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10440)
+- [`image\gpu\eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L12317)
 
-  **Call shape [`eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10440):**
+  **Call shape [`eglLockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L12317):**
 
   ```lm2
   image\gpu\sdl\eglLockSurfaceKHR(input_dpy input_surface input_attrib_list)
@@ -1100,9 +1100,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cdd85a00799aad41).
 
-- [`image\gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L10406)
+- [`image\gpu\eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L12209)
 
-  **Call shape [`eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L10406):**
+  **Call shape [`eglPresentationTimeANDROID`](../../docs/core_catalog/bindings/image.lm2#L12209):**
 
   ```lm2
   image\gpu\sdl\eglPresentationTimeANDROID(input_dpy input_surface input_time)
@@ -1114,9 +1114,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ffb58995c2a714f1).
 
-- [`image\gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L10492)
+- [`image\gpu\eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L12257)
 
-  **Call shape [`eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L10492):**
+  **Call shape [`eglQueryNativeWindowNV`](../../docs/core_catalog/bindings/image.lm2#L12257):**
 
   ```lm2
   image\gpu\sdl\eglQueryNativeWindowNV(input_dpy input_surf input_window)
@@ -1128,9 +1128,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3462df56baf1c063).
 
-- [`image\gpu\eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L10376)
+- [`image\gpu\eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L12137)
 
-  **Call shape [`eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L10376):**
+  **Call shape [`eglQuerySurface`](../../docs/core_catalog/bindings/image.lm2#L12137):**
 
   ```lm2
   image\gpu\sdl\eglQuerySurface(input_dpy input_surface input_attribute input_value)
@@ -1142,9 +1142,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ba4094ab34627753).
 
-- [`image\gpu\eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L10360)
+- [`image\gpu\eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L12121)
 
-  **Call shape [`eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L10360):**
+  **Call shape [`eglQuerySurface64KHR`](../../docs/core_catalog/bindings/image.lm2#L12121):**
 
   ```lm2
   image\gpu\sdl\eglQuerySurface64KHR(input_dpy input_surface input_attribute input_value)
@@ -1156,9 +1156,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b78cd51c515e0b62).
 
-- [`image\gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L10392)
+- [`image\gpu\eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L12195)
 
-  **Call shape [`eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L10392):**
+  **Call shape [`eglQuerySurfacePointerANGLE`](../../docs/core_catalog/bindings/image.lm2#L12195):**
 
   ```lm2
   image\gpu\sdl\eglQuerySurfacePointerANGLE(input_dpy input_surface input_attribute input_value)
@@ -1170,9 +1170,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70d63d0b9b7ae362).
 
-- [`image\gpu\eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L10282)
+- [`image\gpu\eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L12085)
 
-  **Call shape [`eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L10282):**
+  **Call shape [`eglSurfaceAttrib`](../../docs/core_catalog/bindings/image.lm2#L12085):**
 
   ```lm2
   image\gpu\sdl\eglSurfaceAttrib(input_dpy input_surface input_attribute input_value)
@@ -1184,9 +1184,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_160c83c84fac4f5d).
 
-- [`image\gpu\eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L10183)
+- [`image\gpu\eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11986)
 
-  **Call shape [`eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L10183):**
+  **Call shape [`eglSwapBuffers`](../../docs/core_catalog/bindings/image.lm2#L11986):**
 
   ```lm2
   image\gpu\sdl\eglSwapBuffers(input_dpy input_surface)
@@ -1198,9 +1198,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8747871c1e17ce7).
 
-- [`image\gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L10318)
+- [`image\gpu\eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L12153)
 
-  **Call shape [`eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L10318):**
+  **Call shape [`eglSwapBuffersRegion2NOK`](../../docs/core_catalog/bindings/image.lm2#L12153):**
 
   ```lm2
   image\gpu\sdl\eglSwapBuffersRegion2NOK(input_dpy input_surface input_numRects input_rects)
@@ -1212,9 +1212,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0e84e9cad279f4d2).
 
-- [`image\gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L10326)
+- [`image\gpu\eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L12161)
 
-  **Call shape [`eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L10326):**
+  **Call shape [`eglSwapBuffersRegionNOK`](../../docs/core_catalog/bindings/image.lm2#L12161):**
 
   ```lm2
   image\gpu\sdl\eglSwapBuffersRegionNOK(input_dpy input_surface input_numRects input_rects)
@@ -1226,9 +1226,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24692a229e4d3560).
 
-- [`image\gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L10456)
+- [`image\gpu\eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L12333)
 
-  **Call shape [`eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L10456):**
+  **Call shape [`eglSwapBuffersWithDamageEXT`](../../docs/core_catalog/bindings/image.lm2#L12333):**
 
   ```lm2
   image\gpu\sdl\eglSwapBuffersWithDamageEXT(input_dpy input_surface input_rects input_n_rects)
@@ -1240,9 +1240,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_36eec64f2f201c19).
 
-- [`image\gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464)
+- [`image\gpu\eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L12341)
 
-  **Call shape [`eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L10464):**
+  **Call shape [`eglSwapBuffersWithDamageKHR`](../../docs/core_catalog/bindings/image.lm2#L12341):**
 
   ```lm2
   image\gpu\sdl\eglSwapBuffersWithDamageKHR(input_dpy input_surface input_rects input_n_rects)
@@ -1254,9 +1254,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f03df279bd2324a8).
 
-- [`image\gpu\eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L10801)
+- [`image\gpu\eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L12608)
 
-  **Call shape [`eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L10801):**
+  **Call shape [`eglSwapInterval`](../../docs/core_catalog/bindings/image.lm2#L12608):**
 
   ```lm2
   image\gpu\sdl\eglSwapInterval(input_dpy input_interval)
@@ -1268,9 +1268,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dc74160211de13c4).
 
-- [`image\gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10189)
+- [`image\gpu\eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11992)
 
-  **Call shape [`eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L10189):**
+  **Call shape [`eglUnlockSurfaceKHR`](../../docs/core_catalog/bindings/image.lm2#L11992):**
 
   ```lm2
   image\gpu\sdl\eglUnlockSurfaceKHR(input_dpy input_surface)
@@ -1282,9 +1282,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b78e2afabd8ad065).
 
-- [`image\gpu\glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L3064)
+- [`image\gpu\glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L4493)
 
-  **Call shape [`glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L3064):**
+  **Call shape [`glWindowPos2d`](../../docs/core_catalog/bindings/image.lm2#L4493):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2d(input_x input_y)
@@ -1296,9 +1296,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af9d1d86483c02dd).
 
-- [`image\gpu\glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L3070)
+- [`image\gpu\glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L4499)
 
-  **Call shape [`glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L3070):**
+  **Call shape [`glWindowPos2dARB`](../../docs/core_catalog/bindings/image.lm2#L4499):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2dARB(input_x input_y)
@@ -1310,9 +1310,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b6bd85ad9357dbd).
 
-- [`image\gpu\glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L3076)
+- [`image\gpu\glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L4505)
 
-  **Call shape [`glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L3076):**
+  **Call shape [`glWindowPos2dMESA`](../../docs/core_catalog/bindings/image.lm2#L4505):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2dMESA(input_x input_y)
@@ -1324,9 +1324,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db0bca9f7238e68b).
 
-- [`image\gpu\glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L8203)
+- [`image\gpu\glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L49581)
 
-  **Call shape [`glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L8203):**
+  **Call shape [`glWindowPos2dv`](../../docs/core_catalog/bindings/image.lm2#L49581):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2dv(input_v)
@@ -1338,9 +1338,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ace40d6f646bb5bc).
 
-- [`image\gpu\glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L8208)
+- [`image\gpu\glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L49587)
 
-  **Call shape [`glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L8208):**
+  **Call shape [`glWindowPos2dvARB`](../../docs/core_catalog/bindings/image.lm2#L49587):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2dvARB(input_v)
@@ -1352,9 +1352,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0b0378399ed71b9).
 
-- [`image\gpu\glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8213)
+- [`image\gpu\glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49593)
 
-  **Call shape [`glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8213):**
+  **Call shape [`glWindowPos2dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49593):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2dvMESA(input_v)
@@ -1366,9 +1366,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5460cb40d831be5).
 
-- [`image\gpu\glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L5113)
+- [`image\gpu\glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L6769)
 
-  **Call shape [`glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L5113):**
+  **Call shape [`glWindowPos2f`](../../docs/core_catalog/bindings/image.lm2#L6769):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2f(input_x input_y)
@@ -1380,9 +1380,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02952d612169e92e).
 
-- [`image\gpu\glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L5119)
+- [`image\gpu\glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L6775)
 
-  **Call shape [`glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L5119):**
+  **Call shape [`glWindowPos2fARB`](../../docs/core_catalog/bindings/image.lm2#L6775):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2fARB(input_x input_y)
@@ -1394,9 +1394,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_846f27cfb95cc6fd).
 
-- [`image\gpu\glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L5125)
+- [`image\gpu\glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L6781)
 
-  **Call shape [`glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L5125):**
+  **Call shape [`glWindowPos2fMESA`](../../docs/core_catalog/bindings/image.lm2#L6781):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2fMESA(input_x input_y)
@@ -1408,9 +1408,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f1b2f2faf058d058).
 
-- [`image\gpu\glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L8652)
+- [`image\gpu\glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L50041)
 
-  **Call shape [`glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L8652):**
+  **Call shape [`glWindowPos2fv`](../../docs/core_catalog/bindings/image.lm2#L50041):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2fv(input_v)
@@ -1422,9 +1422,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_450e592010a2e50b).
 
-- [`image\gpu\glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L8657)
+- [`image\gpu\glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L50047)
 
-  **Call shape [`glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L8657):**
+  **Call shape [`glWindowPos2fvARB`](../../docs/core_catalog/bindings/image.lm2#L50047):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2fvARB(input_v)
@@ -1436,9 +1436,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_039af14ffa71c585).
 
-- [`image\gpu\glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8662)
+- [`image\gpu\glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50053)
 
-  **Call shape [`glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8662):**
+  **Call shape [`glWindowPos2fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50053):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2fvMESA(input_v)
@@ -1450,9 +1450,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53165858bc9d64f1).
 
-- [`image\gpu\glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L5812)
+- [`image\gpu\glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L7541)
 
-  **Call shape [`glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L5812):**
+  **Call shape [`glWindowPos2i`](../../docs/core_catalog/bindings/image.lm2#L7541):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2i(input_x input_y)
@@ -1464,9 +1464,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_902ee04c0b1dda2b).
 
-- [`image\gpu\glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L5818)
+- [`image\gpu\glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L7547)
 
-  **Call shape [`glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L5818):**
+  **Call shape [`glWindowPos2iARB`](../../docs/core_catalog/bindings/image.lm2#L7547):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2iARB(input_x input_y)
@@ -1478,9 +1478,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c3e5b0c5852feeee).
 
-- [`image\gpu\glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L5824)
+- [`image\gpu\glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L7553)
 
-  **Call shape [`glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L5824):**
+  **Call shape [`glWindowPos2iMESA`](../../docs/core_catalog/bindings/image.lm2#L7553):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2iMESA(input_x input_y)
@@ -1492,9 +1492,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_345a92efb0811fd0).
 
-- [`image\gpu\glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L8888)
+- [`image\gpu\glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L50297)
 
-  **Call shape [`glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L8888):**
+  **Call shape [`glWindowPos2iv`](../../docs/core_catalog/bindings/image.lm2#L50297):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2iv(input_v)
@@ -1506,9 +1506,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_558d646701edb072).
 
-- [`image\gpu\glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L8893)
+- [`image\gpu\glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L50303)
 
-  **Call shape [`glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L8893):**
+  **Call shape [`glWindowPos2ivARB`](../../docs/core_catalog/bindings/image.lm2#L50303):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2ivARB(input_v)
@@ -1520,9 +1520,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fa4a6b779ba58077).
 
-- [`image\gpu\glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8898)
+- [`image\gpu\glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50309)
 
-  **Call shape [`glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8898):**
+  **Call shape [`glWindowPos2ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50309):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2ivMESA(input_v)
@@ -1534,9 +1534,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4e0e46fe7f09e7c).
 
-- [`image\gpu\glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L6121)
+- [`image\gpu\glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L7905)
 
-  **Call shape [`glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L6121):**
+  **Call shape [`glWindowPos2s`](../../docs/core_catalog/bindings/image.lm2#L7905):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2s(input_x input_y)
@@ -1548,9 +1548,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3ba0e9f83c3ac70b).
 
-- [`image\gpu\glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L6127)
+- [`image\gpu\glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L7911)
 
-  **Call shape [`glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L6127):**
+  **Call shape [`glWindowPos2sARB`](../../docs/core_catalog/bindings/image.lm2#L7911):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2sARB(input_x input_y)
@@ -1562,9 +1562,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf6b11f49c18389e).
 
-- [`image\gpu\glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L6133)
+- [`image\gpu\glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L7917)
 
-  **Call shape [`glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L6133):**
+  **Call shape [`glWindowPos2sMESA`](../../docs/core_catalog/bindings/image.lm2#L7917):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2sMESA(input_x input_y)
@@ -1576,9 +1576,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c77f9bebff0c405d).
 
-- [`image\gpu\glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L9037)
+- [`image\gpu\glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L50466)
 
-  **Call shape [`glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L9037):**
+  **Call shape [`glWindowPos2sv`](../../docs/core_catalog/bindings/image.lm2#L50466):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2sv(input_v)
@@ -1590,9 +1590,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f120445fe018e017).
 
-- [`image\gpu\glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L9042)
+- [`image\gpu\glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L50472)
 
-  **Call shape [`glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L9042):**
+  **Call shape [`glWindowPos2svARB`](../../docs/core_catalog/bindings/image.lm2#L50472):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2svARB(input_v)
@@ -1604,9 +1604,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c366c909f7046907).
 
-- [`image\gpu\glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L9047)
+- [`image\gpu\glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L50478)
 
-  **Call shape [`glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L9047):**
+  **Call shape [`glWindowPos2svMESA`](../../docs/core_catalog/bindings/image.lm2#L50478):**
 
   ```lm2
   image\gpu\sdl\glWindowPos2svMESA(input_v)
@@ -1618,9 +1618,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70a1ead431ea2bf4).
 
-- [`image\gpu\glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L3106)
+- [`image\gpu\glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L4537)
 
-  **Call shape [`glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L3106):**
+  **Call shape [`glWindowPos3d`](../../docs/core_catalog/bindings/image.lm2#L4537):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3d(input_x input_y input_z)
@@ -1632,9 +1632,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_96e8c778a512b3f5).
 
-- [`image\gpu\glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L3113)
+- [`image\gpu\glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L4544)
 
-  **Call shape [`glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L3113):**
+  **Call shape [`glWindowPos3dARB`](../../docs/core_catalog/bindings/image.lm2#L4544):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3dARB(input_x input_y input_z)
@@ -1646,9 +1646,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97d5e34e34a344f6).
 
-- [`image\gpu\glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L3120)
+- [`image\gpu\glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L4551)
 
-  **Call shape [`glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L3120):**
+  **Call shape [`glWindowPos3dMESA`](../../docs/core_catalog/bindings/image.lm2#L4551):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3dMESA(input_x input_y input_z)
@@ -1660,9 +1660,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1195c5702351856).
 
-- [`image\gpu\glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L8218)
+- [`image\gpu\glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L49599)
 
-  **Call shape [`glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L8218):**
+  **Call shape [`glWindowPos3dv`](../../docs/core_catalog/bindings/image.lm2#L49599):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3dv(input_v)
@@ -1674,9 +1674,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_90160f55433b0666).
 
-- [`image\gpu\glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L8223)
+- [`image\gpu\glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L49605)
 
-  **Call shape [`glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L8223):**
+  **Call shape [`glWindowPos3dvARB`](../../docs/core_catalog/bindings/image.lm2#L49605):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3dvARB(input_v)
@@ -1688,9 +1688,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2c3c9c32eab0dd7a).
 
-- [`image\gpu\glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8228)
+- [`image\gpu\glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49611)
 
-  **Call shape [`glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8228):**
+  **Call shape [`glWindowPos3dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49611):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3dvMESA(input_v)
@@ -1702,9 +1702,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_70fe03361e5462cf).
 
-- [`image\gpu\glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L5155)
+- [`image\gpu\glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L6813)
 
-  **Call shape [`glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L5155):**
+  **Call shape [`glWindowPos3f`](../../docs/core_catalog/bindings/image.lm2#L6813):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3f(input_x input_y input_z)
@@ -1716,9 +1716,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37a324de5c924af8).
 
-- [`image\gpu\glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L5162)
+- [`image\gpu\glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L6820)
 
-  **Call shape [`glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L5162):**
+  **Call shape [`glWindowPos3fARB`](../../docs/core_catalog/bindings/image.lm2#L6820):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3fARB(input_x input_y input_z)
@@ -1730,9 +1730,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8b9120b36b66873).
 
-- [`image\gpu\glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L5169)
+- [`image\gpu\glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L6827)
 
-  **Call shape [`glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L5169):**
+  **Call shape [`glWindowPos3fMESA`](../../docs/core_catalog/bindings/image.lm2#L6827):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3fMESA(input_x input_y input_z)
@@ -1744,9 +1744,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_23d5c56b1aad73df).
 
-- [`image\gpu\glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L8667)
+- [`image\gpu\glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L50059)
 
-  **Call shape [`glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L8667):**
+  **Call shape [`glWindowPos3fv`](../../docs/core_catalog/bindings/image.lm2#L50059):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3fv(input_v)
@@ -1758,9 +1758,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44dab9b7eecac233).
 
-- [`image\gpu\glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L8672)
+- [`image\gpu\glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L50065)
 
-  **Call shape [`glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L8672):**
+  **Call shape [`glWindowPos3fvARB`](../../docs/core_catalog/bindings/image.lm2#L50065):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3fvARB(input_v)
@@ -1772,9 +1772,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bf8b3cabfa664709).
 
-- [`image\gpu\glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8677)
+- [`image\gpu\glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50071)
 
-  **Call shape [`glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8677):**
+  **Call shape [`glWindowPos3fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50071):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3fvMESA(input_v)
@@ -1786,9 +1786,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f292029fbfdcbd9).
 
-- [`image\gpu\glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L5854)
+- [`image\gpu\glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L7585)
 
-  **Call shape [`glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L5854):**
+  **Call shape [`glWindowPos3i`](../../docs/core_catalog/bindings/image.lm2#L7585):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3i(input_x input_y input_z)
@@ -1800,9 +1800,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e30bdab71f4ab56).
 
-- [`image\gpu\glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L5861)
+- [`image\gpu\glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L7592)
 
-  **Call shape [`glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L5861):**
+  **Call shape [`glWindowPos3iARB`](../../docs/core_catalog/bindings/image.lm2#L7592):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3iARB(input_x input_y input_z)
@@ -1814,9 +1814,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1c18f88d098da870).
 
-- [`image\gpu\glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L5868)
+- [`image\gpu\glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L7599)
 
-  **Call shape [`glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L5868):**
+  **Call shape [`glWindowPos3iMESA`](../../docs/core_catalog/bindings/image.lm2#L7599):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3iMESA(input_x input_y input_z)
@@ -1828,9 +1828,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b5a4e69552e366f).
 
-- [`image\gpu\glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L8903)
+- [`image\gpu\glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L50315)
 
-  **Call shape [`glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L8903):**
+  **Call shape [`glWindowPos3iv`](../../docs/core_catalog/bindings/image.lm2#L50315):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3iv(input_v)
@@ -1842,9 +1842,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8654ba83bae63f08).
 
-- [`image\gpu\glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L8908)
+- [`image\gpu\glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L50321)
 
-  **Call shape [`glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L8908):**
+  **Call shape [`glWindowPos3ivARB`](../../docs/core_catalog/bindings/image.lm2#L50321):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3ivARB(input_v)
@@ -1856,9 +1856,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efd0bdf137f84726).
 
-- [`image\gpu\glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8913)
+- [`image\gpu\glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50327)
 
-  **Call shape [`glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8913):**
+  **Call shape [`glWindowPos3ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50327):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3ivMESA(input_v)
@@ -1870,9 +1870,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a01c5b81a7f8929a).
 
-- [`image\gpu\glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L6163)
+- [`image\gpu\glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L7949)
 
-  **Call shape [`glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L6163):**
+  **Call shape [`glWindowPos3s`](../../docs/core_catalog/bindings/image.lm2#L7949):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3s(input_x input_y input_z)
@@ -1884,9 +1884,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c72e4ca3a47bd11).
 
-- [`image\gpu\glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L6170)
+- [`image\gpu\glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L7956)
 
-  **Call shape [`glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L6170):**
+  **Call shape [`glWindowPos3sARB`](../../docs/core_catalog/bindings/image.lm2#L7956):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3sARB(input_x input_y input_z)
@@ -1898,9 +1898,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0bf3ad50b0bb4920).
 
-- [`image\gpu\glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L6177)
+- [`image\gpu\glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L7963)
 
-  **Call shape [`glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L6177):**
+  **Call shape [`glWindowPos3sMESA`](../../docs/core_catalog/bindings/image.lm2#L7963):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3sMESA(input_x input_y input_z)
@@ -1912,9 +1912,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fe64270083d72eac).
 
-- [`image\gpu\glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L9052)
+- [`image\gpu\glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L50484)
 
-  **Call shape [`glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L9052):**
+  **Call shape [`glWindowPos3sv`](../../docs/core_catalog/bindings/image.lm2#L50484):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3sv(input_v)
@@ -1926,9 +1926,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d153fb7dbacfa8bd).
 
-- [`image\gpu\glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L9057)
+- [`image\gpu\glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L50490)
 
-  **Call shape [`glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L9057):**
+  **Call shape [`glWindowPos3svARB`](../../docs/core_catalog/bindings/image.lm2#L50490):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3svARB(input_v)
@@ -1940,9 +1940,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64eea527d6605257).
 
-- [`image\gpu\glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L9062)
+- [`image\gpu\glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L50496)
 
-  **Call shape [`glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L9062):**
+  **Call shape [`glWindowPos3svMESA`](../../docs/core_catalog/bindings/image.lm2#L50496):**
 
   ```lm2
   image\gpu\sdl\glWindowPos3svMESA(input_v)
@@ -1954,9 +1954,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d74f39cca44b5ff6).
 
-- [`image\gpu\glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L3169)
+- [`image\gpu\glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L4603)
 
-  **Call shape [`glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L3169):**
+  **Call shape [`glWindowPos4dMESA`](../../docs/core_catalog/bindings/image.lm2#L4603):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4dMESA(input_x input_y input_z input_w)
@@ -1964,13 +1964,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9762)
+  Source: [SDL_opengl_glext.h:9762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9762) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d9c0b7a10c4c8f89).
 
-- [`image\gpu\glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8233)
+- [`image\gpu\glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49616)
 
-  **Call shape [`glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L8233):**
+  **Call shape [`glWindowPos4dvMESA`](../../docs/core_catalog/bindings/image.lm2#L49616):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4dvMESA(input_v)
@@ -1978,13 +1978,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9763)
+  Source: [SDL_opengl_glext.h:9763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9763) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eeaef94130e75ac6).
 
-- [`image\gpu\glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L5218)
+- [`image\gpu\glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L6879)
 
-  **Call shape [`glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L5218):**
+  **Call shape [`glWindowPos4fMESA`](../../docs/core_catalog/bindings/image.lm2#L6879):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4fMESA(input_x input_y input_z input_w)
@@ -1992,13 +1992,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9764)
+  Source: [SDL_opengl_glext.h:9764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9764) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_38273e95e9c9e1c8).
 
-- [`image\gpu\glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8682)
+- [`image\gpu\glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50076)
 
-  **Call shape [`glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L8682):**
+  **Call shape [`glWindowPos4fvMESA`](../../docs/core_catalog/bindings/image.lm2#L50076):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4fvMESA(input_v)
@@ -2006,13 +2006,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9765)
+  Source: [SDL_opengl_glext.h:9765](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9765) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17b0ca8b39600851).
 
-- [`image\gpu\glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L5903)
+- [`image\gpu\glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L7637)
 
-  **Call shape [`glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L5903):**
+  **Call shape [`glWindowPos4iMESA`](../../docs/core_catalog/bindings/image.lm2#L7637):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4iMESA(input_x input_y input_z input_w)
@@ -2020,13 +2020,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9766)
+  Source: [SDL_opengl_glext.h:9766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9766) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5e3f3e435c0e1d3f).
 
-- [`image\gpu\glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8918)
+- [`image\gpu\glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50332)
 
-  **Call shape [`glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L8918):**
+  **Call shape [`glWindowPos4ivMESA`](../../docs/core_catalog/bindings/image.lm2#L50332):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4ivMESA(input_v)
@@ -2034,13 +2034,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9767)
+  Source: [SDL_opengl_glext.h:9767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9767) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d482c19d1246cde4).
 
-- [`image\gpu\glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L6212)
+- [`image\gpu\glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8001)
 
-  **Call shape [`glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L6212):**
+  **Call shape [`glWindowPos4sMESA`](../../docs/core_catalog/bindings/image.lm2#L8001):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4sMESA(input_x input_y input_z input_w)
@@ -2048,13 +2048,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9768)
+  Source: [SDL_opengl_glext.h:9768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9768) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ee7731d9b195fc8).
 
-- [`image\gpu\glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L9067)
+- [`image\gpu\glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L50501)
 
-  **Call shape [`glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L9067):**
+  **Call shape [`glWindowPos4svMESA`](../../docs/core_catalog/bindings/image.lm2#L50501):**
 
   ```lm2
   image\gpu\sdl\glWindowPos4svMESA(input_v)
@@ -2062,13 +2062,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_opengl_glext.h:9769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9769)
+  Source: [SDL_opengl_glext.h:9769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_opengl_glext.h#L9769) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2fce9def3eb6e48e).
 
-- [`image\gpu\glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L20342)
+- [`image\gpu\glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L23606)
 
-  **Call shape [`glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L20342):**
+  **Call shape [`glWindowRectanglesEXT`](../../docs/core_catalog/bindings/image.lm2#L23606):**
 
   ```lm2
   image\gpu\sdl\glWindowRectanglesEXT(input_mode input_count input_box)
@@ -2080,11 +2080,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_374453245da453b6).
 
-- [`image\gpu\sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54161)
+- [`image\gpu\sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59119)
 
   acquire swapchain info for the next swapchain render pass, call exactly once per frame
 
-  **Call shape [`sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L54161):**
+  **Call shape [`sapp_acquire_swapchain`](../../docs/core_catalog/bindings/image.lm2#L59119):**
 
   ```lm2
   image\gpu\sokol\sapp_acquire_swapchain()
@@ -2096,11 +2096,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ea5fcb05c0ab645d).
 
-- [`image\gpu\sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L53996)
+- [`image\gpu\sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L58774)
 
   Android: get native window handle
 
-  **Call shape [`sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L53996):**
+  **Call shape [`sapp_android_get_native_window`](../../docs/core_catalog/bindings/image.lm2#L58774):**
 
   ```lm2
   image\gpu\sokol\sapp_android_get_native_window()
@@ -2112,11 +2112,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1caa34253c77e7de).
 
-- [`image\gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L54002)
+- [`image\gpu\sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L58780)
 
   D3D11: get pointer to IDXGISwapChain object
 
-  **Call shape [`sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L54002):**
+  **Call shape [`sapp_d3d11_get_swap_chain`](../../docs/core_catalog/bindings/image.lm2#L58780):**
 
   ```lm2
   image\gpu\sokol\sapp_d3d11_get_swap_chain()
@@ -2128,11 +2128,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_56db0f47188acfa0).
 
-- [`image\gpu\sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L54020)
+- [`image\gpu\sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L58798)
 
   iOS: get bridged pointer to iOS UIWindow
 
-  **Call shape [`sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L54020):**
+  **Call shape [`sapp_ios_get_window`](../../docs/core_catalog/bindings/image.lm2#L58798):**
 
   ```lm2
   image\gpu\sokol\sapp_ios_get_window()
@@ -2144,11 +2144,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c6812a963cca1085).
 
-- [`image\gpu\sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L53926)
+- [`image\gpu\sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59013)
 
   query fullscreen mode
 
-  **Call shape [`sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L53926):**
+  **Call shape [`sapp_is_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L59013):**
 
   ```lm2
   image\gpu\sokol\sapp_is_fullscreen()
@@ -2160,11 +2160,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a8952dcd462fe061).
 
-- [`image\gpu\sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L54026)
+- [`image\gpu\sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L58804)
 
   macOS: get bridged pointer to macOS NSWindow
 
-  **Call shape [`sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L54026):**
+  **Call shape [`sapp_macos_get_window`](../../docs/core_catalog/bindings/image.lm2#L58804):**
 
   ```lm2
   image\gpu\sokol\sapp_macos_get_window()
@@ -2197,14 +2197,14 @@ For example, window rendering creates a graphics device, associates the window w
 | `get`, `set`, `callback`, `data`, `event`, `flags`, `mode`, `engine`, `aux` | Integration callbacks, application data/event and selected interchange flags/mode. |
 | `cursor`, `procname`, `path`, `label`, `layer`, `port`, `format`, `value`, `values`, `size`, `max_size`, `count`, `n`, `num_entries`, `n_rects`, `rects`, `x`, `y` | Cursor, native function/object name or path; property queries take a selector and output storage, and lists include capacity/count. |
 
-- [`image\gpu\AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L42834)
+- [`image\gpu\AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L47062)
 
   Add a set of synchronization semaphores for the current frame.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L42834):**
+  **Call shape [`SDL_AddVulkanRenderSemaphores`](../../docs/core_catalog/bindings/image.lm2#L47062):**
 
   ```lm2
   image\gpu\sdl\AddVulkanRenderSemaphores(input_renderer input_wait_stage_mask input_wait_semaphore input_signal_semaphore)
@@ -2216,14 +2216,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff85759048bc7c25).
 
-- [`image\gpu\GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L44736)
+- [`image\gpu\GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L49193)
 
   Get the Metal command encoder for the current frame.
 
   **Result:** an `id<MTLRenderCommandEncoder>` on success, or NULL if the
   renderer isn't a Metal renderer or there was an error.
 
-  **Call shape [`SDL_GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L44736):**
+  **Call shape [`SDL_GetRenderMetalCommandEncoder`](../../docs/core_catalog/bindings/image.lm2#L49193):**
 
   ```lm2
   image\gpu\sdl\GetRenderMetalCommandEncoder(input_renderer)
@@ -2235,14 +2235,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e31d5e05cd17a2fc).
 
-- [`image\gpu\GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L44743)
+- [`image\gpu\GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L49200)
 
   Get the CAMetalLayer associated with the given Metal renderer.
 
   **Result:** a `CAMetalLayer *` on success, or NULL if the renderer isn't a
   Metal renderer.
 
-  **Call shape [`SDL_GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L44743):**
+  **Call shape [`SDL_GetRenderMetalLayer`](../../docs/core_catalog/bindings/image.lm2#L49200):**
 
   ```lm2
   image\gpu\sdl\GetRenderMetalLayer(input_renderer)
@@ -2254,13 +2254,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69a13b30f640408d).
 
-- [`image\gpu\Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L7904)
+- [`image\gpu\Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10165)
 
   Get a pointer to the backing CAMetalLayer for the given view.
 
   **Result:** a pointer.
 
-  **Call shape [`SDL_Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L7904):**
+  **Call shape [`SDL_Metal_GetLayer`](../../docs/core_catalog/bindings/image.lm2#L10165):**
 
   ```lm2
   image\gpu\sdl\Metal_GetLayer(input_view)
@@ -2272,14 +2272,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ff9d1a675b80aa5).
 
-- [`image\gpu\Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L44884)
+- [`image\gpu\Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L49341)
 
   Get the Vulkan instance extensions needed for vkCreateInstance.
 
   **Result:** an array of extension name strings on success, NULL on failure;
   call SDL_GetError() for more information.
 
-  **Call shape [`SDL_Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L44884):**
+  **Call shape [`SDL_Vulkan_GetInstanceExtensions`](../../docs/core_catalog/bindings/image.lm2#L49341):**
 
   ```lm2
   image\gpu\sdl\Vulkan_GetInstanceExtensions(input_count)
@@ -2291,14 +2291,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da331fce399f40c0).
 
-- [`image\gpu\Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L44017)
+- [`image\gpu\Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L48870)
 
   Get the address of the `vkGetInstanceProcAddr` function.
 
   **Result:** the function pointer for `vkGetInstanceProcAddr` or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L44017):**
+  **Call shape [`SDL_Vulkan_GetVkGetInstanceProcAddr`](../../docs/core_catalog/bindings/image.lm2#L48870):**
 
   ```lm2
   image\gpu\sdl\Vulkan_GetVkGetInstanceProcAddr()
@@ -2310,14 +2310,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c5feaaa2a1cf5798).
 
-- [`image\gpu\Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L9281)
+- [`image\gpu\Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L11067)
 
   Dynamically load the Vulkan loader library.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L9281):**
+  **Call shape [`SDL_Vulkan_LoadLibrary`](../../docs/core_catalog/bindings/image.lm2#L11067):**
 
   ```lm2
   image\gpu\sdl\Vulkan_LoadLibrary(input_path)
@@ -2329,11 +2329,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13a030c667f565b5).
 
-- [`image\gpu\Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L44438)
+- [`image\gpu\Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L48895)
 
   Unload the Vulkan library previously loaded by SDL_Vulkan_LoadLibrary().
 
-  **Call shape [`SDL_Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L44438):**
+  **Call shape [`SDL_Vulkan_UnloadLibrary`](../../docs/core_catalog/bindings/image.lm2#L48895):**
 
   ```lm2
   image\gpu\sdl\Vulkan_UnloadLibrary()
@@ -2345,9 +2345,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c06199c5d4f35b81).
 
-- [`image\gpu\eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L2338)
+- [`image\gpu\eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L3268)
 
-  **Call shape [`eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L2338):**
+  **Call shape [`eglBindAPI`](../../docs/core_catalog/bindings/image.lm2#L3268):**
 
   ```lm2
   image\gpu\sdl\eglBindAPI(input_api)
@@ -2359,9 +2359,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02ff8a4d25b10983).
 
-- [`image\gpu\eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L10233)
+- [`image\gpu\eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L12036)
 
-  **Call shape [`eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L10233):**
+  **Call shape [`eglBindTexImage`](../../docs/core_catalog/bindings/image.lm2#L12036):**
 
   ```lm2
   image\gpu\sdl\eglBindTexImage(input_dpy input_surface input_buffer)
@@ -2373,9 +2373,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acdd6a7035213800).
 
-- [`image\gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L10983)
+- [`image\gpu\eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L12837)
 
-  **Call shape [`eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L10983):**
+  **Call shape [`eglBindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L12837):**
 
   ```lm2
   image\gpu\sdl\eglBindWaylandDisplayWL(input_dpy input_display)
@@ -2387,9 +2387,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28e82c32f1599d79).
 
-- [`image\gpu\eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L10948)
+- [`image\gpu\eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L12825)
 
-  **Call shape [`eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L10948):**
+  **Call shape [`eglChooseConfig`](../../docs/core_catalog/bindings/image.lm2#L12825):**
 
   ```lm2
   image\gpu\sdl\eglChooseConfig(input_dpy input_attrib_list input_configs input_config_size input_num_config)
@@ -2397,13 +2397,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [SDL_egl.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L657)
+  Source: [SDL_egl.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_egl.h#L657) · [eglChooseConfig.xml:55](https://github.com/KhronosGroup/EGL-Registry/blob/aa39a34729e6d20b0b982e279c351976a5c91075/sdk/docs/man/eglChooseConfig.xml#L55)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b67e40ca8786a7b).
 
-- [`image\gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L10693)
+- [`image\gpu\eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L12496)
 
-  **Call shape [`eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L10693):**
+  **Call shape [`eglClientSignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L12496):**
 
   ```lm2
   image\gpu\sdl\eglClientSignalSyncEXT(input_dpy input_sync input_attrib_list)
@@ -2415,9 +2415,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9cf1637caff23144).
 
-- [`image\gpu\eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L10663)
+- [`image\gpu\eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L12466)
 
-  **Call shape [`eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L10663):**
+  **Call shape [`eglClientWaitSync`](../../docs/core_catalog/bindings/image.lm2#L12466):**
 
   ```lm2
   image\gpu\sdl\eglClientWaitSync(input_dpy input_sync input_flags input_timeout)
@@ -2429,9 +2429,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_99d9b2d8d7cf793d).
 
-- [`image\gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10617)
+- [`image\gpu\eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12420)
 
-  **Call shape [`eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10617):**
+  **Call shape [`eglClientWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12420):**
 
   ```lm2
   image\gpu\sdl\eglClientWaitSyncKHR(input_dpy input_sync input_flags input_timeout)
@@ -2443,9 +2443,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_73e4648a7988e49d).
 
-- [`image\gpu\eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11073)
+- [`image\gpu\eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12885)
 
-  **Call shape [`eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11073):**
+  **Call shape [`eglClientWaitSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12885):**
 
   ```lm2
   image\gpu\sdl\eglClientWaitSyncNV(input_sync input_flags input_timeout)
@@ -2457,9 +2457,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3640ea2667cd59d).
 
-- [`image\gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11129)
+- [`image\gpu\eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12967)
 
-  **Call shape [`eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L11129):**
+  **Call shape [`eglCompositorSetContextAttributesEXT`](../../docs/core_catalog/bindings/image.lm2#L12967):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSetContextAttributesEXT(input_external_ref_id input_context_attributes input_num_entries)
@@ -2471,9 +2471,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e66565d37613f046).
 
-- [`image\gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L41236)
+- [`image\gpu\eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L48245)
 
-  **Call shape [`eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L41236):**
+  **Call shape [`eglCompositorSetContextListEXT`](../../docs/core_catalog/bindings/image.lm2#L48245):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSetContextListEXT(input_external_ref_ids input_num_entries)
@@ -2485,9 +2485,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cfdd9b639b12574).
 
-- [`image\gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L2381)
+- [`image\gpu\eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L3321)
 
-  **Call shape [`eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L2381):**
+  **Call shape [`eglCompositorSetSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L3321):**
 
   ```lm2
   image\gpu\sdl\eglCompositorSetSizeEXT(input_external_win_id input_width input_height)
@@ -2499,9 +2499,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_24b4406c7edf4399).
 
-- [`image\gpu\eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L10203)
+- [`image\gpu\eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L12006)
 
-  **Call shape [`eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L10203):**
+  **Call shape [`eglCopyBuffers`](../../docs/core_catalog/bindings/image.lm2#L12006):**
 
   ```lm2
   image\gpu\sdl\eglCopyBuffers(input_dpy input_surface input_target)
@@ -2513,9 +2513,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c37e95e2b34b0d90).
 
-- [`image\gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L9343)
+- [`image\gpu\eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L11139)
 
-  **Call shape [`eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L9343):**
+  **Call shape [`eglDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L11139):**
 
   ```lm2
   image\gpu\sdl\eglDebugMessageControlKHR(input_callback input_attrib_list)
@@ -2527,9 +2527,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98571b849c3c91b5).
 
-- [`image\gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L10573)
+- [`image\gpu\eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L12376)
 
-  **Call shape [`eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L10573):**
+  **Call shape [`eglDupNativeFenceFDANDROID`](../../docs/core_catalog/bindings/image.lm2#L12376):**
 
   ```lm2
   image\gpu\sdl\eglDupNativeFenceFDANDROID(input_dpy input_sync)
@@ -2541,9 +2541,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f7cd0661362d713).
 
-- [`image\gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L9712)
+- [`image\gpu\eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11515)
 
-  **Call shape [`eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L9712):**
+  **Call shape [`eglExportDMABUFImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11515):**
 
   ```lm2
   image\gpu\sdl\eglExportDMABUFImageMESA(input_dpy input_image input_fds input_strides input_offsets)
@@ -2555,9 +2555,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_352ca68283566aa5).
 
-- [`image\gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L9730)
+- [`image\gpu\eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L11533)
 
-  **Call shape [`eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L9730):**
+  **Call shape [`eglExportDMABUFImageQueryMESA`](../../docs/core_catalog/bindings/image.lm2#L11533):**
 
   ```lm2
   image\gpu\sdl\eglExportDMABUFImageQueryMESA(input_dpy input_image input_fourcc input_num_planes input_modifiers)
@@ -2569,9 +2569,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3de6e5d21d1d9b4b).
 
-- [`image\gpu\eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L9694)
+- [`image\gpu\eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11497)
 
-  **Call shape [`eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L9694):**
+  **Call shape [`eglExportDRMImageMESA`](../../docs/core_catalog/bindings/image.lm2#L11497):**
 
   ```lm2
   image\gpu\sdl\eglExportDRMImageMESA(input_dpy input_image input_name input_handle input_stride)
@@ -2583,9 +2583,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc99abc5b933bb6d).
 
-- [`image\gpu\eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L2328)
+- [`image\gpu\eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L3218)
 
-  **Call shape [`eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L2328):**
+  **Call shape [`eglFenceNV`](../../docs/core_catalog/bindings/image.lm2#L3218):**
 
   ```lm2
   image\gpu\sdl\eglFenceNV(input_sync)
@@ -2597,9 +2597,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e8d2965dcf8c0be).
 
-- [`image\gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L10344)
+- [`image\gpu\eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L12179)
 
-  **Call shape [`eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L10344):**
+  **Call shape [`eglGetCompositorTimingANDROID`](../../docs/core_catalog/bindings/image.lm2#L12179):**
 
   ```lm2
   image\gpu\sdl\eglGetCompositorTimingANDROID(input_dpy input_surface input_numTimestamps input_names input_values)
@@ -2611,9 +2611,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_094b715e8147cc7c).
 
-- [`image\gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L10253)
+- [`image\gpu\eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L12056)
 
-  **Call shape [`eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L10253):**
+  **Call shape [`eglGetCompositorTimingSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L12056):**
 
   ```lm2
   image\gpu\sdl\eglGetCompositorTimingSupportedANDROID(input_dpy input_surface input_name)
@@ -2625,9 +2625,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_463b11863bb588ba).
 
-- [`image\gpu\eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L9467)
+- [`image\gpu\eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L11266)
 
-  **Call shape [`eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L9467):**
+  **Call shape [`eglGetConfigAttrib`](../../docs/core_catalog/bindings/image.lm2#L11266):**
 
   ```lm2
   image\gpu\sdl\eglGetConfigAttrib(input_dpy input_config input_attribute input_value)
@@ -2639,9 +2639,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4c8d39630269c996).
 
-- [`image\gpu\eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11021)
+- [`image\gpu\eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L12706)
 
-  **Call shape [`eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L11021):**
+  **Call shape [`eglGetConfigs`](../../docs/core_catalog/bindings/image.lm2#L12706):**
 
   ```lm2
   image\gpu\sdl\eglGetConfigs(input_dpy input_configs input_config_size input_num_config)
@@ -2653,9 +2653,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7adc493f897365f7).
 
-- [`image\gpu\eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L44043)
+- [`image\gpu\eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L48489)
 
-  **Call shape [`eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L44043):**
+  **Call shape [`eglGetCurrentContext`](../../docs/core_catalog/bindings/image.lm2#L48489):**
 
   ```lm2
   image\gpu\sdl\eglGetCurrentContext()
@@ -2667,9 +2667,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab5a3a363a74aa45).
 
-- [`image\gpu\eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L44051)
+- [`image\gpu\eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L48497)
 
-  **Call shape [`eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L44051):**
+  **Call shape [`eglGetCurrentDisplay`](../../docs/core_catalog/bindings/image.lm2#L48497):**
 
   ```lm2
   image\gpu\sdl\eglGetCurrentDisplay()
@@ -2681,9 +2681,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_54ee7147a83a1121).
 
-- [`image\gpu\eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L2313)
+- [`image\gpu\eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L3083)
 
-  **Call shape [`eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L2313):**
+  **Call shape [`eglGetDisplay`](../../docs/core_catalog/bindings/image.lm2#L3083):**
 
   ```lm2
   image\gpu\sdl\eglGetDisplay(input_display_id)
@@ -2695,9 +2695,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9e3275b578cadc97).
 
-- [`image\gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L2294)
+- [`image\gpu\eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L3014)
 
-  **Call shape [`eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L2294):**
+  **Call shape [`eglGetDisplayDriverConfig`](../../docs/core_catalog/bindings/image.lm2#L3014):**
 
   ```lm2
   image\gpu\sdl\eglGetDisplayDriverConfig(input_dpy)
@@ -2709,9 +2709,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42c148a00f9aca83).
 
-- [`image\gpu\eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L2303)
+- [`image\gpu\eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L3023)
 
-  **Call shape [`eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L2303):**
+  **Call shape [`eglGetDisplayDriverName`](../../docs/core_catalog/bindings/image.lm2#L3023):**
 
   ```lm2
   image\gpu\sdl\eglGetDisplayDriverName(input_dpy)
@@ -2723,9 +2723,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_91854af948eca44e).
 
-- [`image\gpu\eglGetError`](../../docs/core_catalog/bindings/image.lm2#L44067)
+- [`image\gpu\eglGetError`](../../docs/core_catalog/bindings/image.lm2#L48513)
 
-  **Call shape [`eglGetError`](../../docs/core_catalog/bindings/image.lm2#L44067):**
+  **Call shape [`eglGetError`](../../docs/core_catalog/bindings/image.lm2#L48513):**
 
   ```lm2
   image\gpu\sdl\eglGetError()
@@ -2737,9 +2737,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e85821253b9e5969).
 
-- [`image\gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L10266)
+- [`image\gpu\eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L12069)
 
-  **Call shape [`eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L10266):**
+  **Call shape [`eglGetFrameTimestampSupportedANDROID`](../../docs/core_catalog/bindings/image.lm2#L12069):**
 
   ```lm2
   image\gpu\sdl\eglGetFrameTimestampSupportedANDROID(input_dpy input_surface input_timestamp)
@@ -2751,9 +2751,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5197d802c32c6150).
 
-- [`image\gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10426)
+- [`image\gpu\eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L12229)
 
-  **Call shape [`eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L10426):**
+  **Call shape [`eglGetFrameTimestampsANDROID`](../../docs/core_catalog/bindings/image.lm2#L12229):**
 
   ```lm2
   image\gpu\sdl\eglGetFrameTimestampsANDROID(input_dpy input_surface input_frameId input_numTimestamps input_timestamps input_values)
@@ -2765,9 +2765,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d5aa11ab7f5dd62c).
 
-- [`image\gpu\eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L10524)
+- [`image\gpu\eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L12289)
 
-  **Call shape [`eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L10524):**
+  **Call shape [`eglGetMscRateANGLE`](../../docs/core_catalog/bindings/image.lm2#L12289):**
 
   ```lm2
   image\gpu\sdl\eglGetMscRateANGLE(input_dpy input_surface input_numerator input_denominator)
@@ -2779,9 +2779,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a59b65810a58003f).
 
-- [`image\gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L9300)
+- [`image\gpu\eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L50734)
 
-  **Call shape [`eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L9300):**
+  **Call shape [`eglGetNativeClientBufferANDROID`](../../docs/core_catalog/bindings/image.lm2#L50734):**
 
   ```lm2
   image\gpu\sdl\eglGetNativeClientBufferANDROID(input_buffer)
@@ -2793,9 +2793,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c5d4deb6204f75b).
 
-- [`image\gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L10538)
+- [`image\gpu\eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L12303)
 
-  **Call shape [`eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L10538):**
+  **Call shape [`eglGetNextFrameIdANDROID`](../../docs/core_catalog/bindings/image.lm2#L12303):**
 
   ```lm2
   image\gpu\sdl\eglGetNextFrameIdANDROID(input_dpy input_surface input_frameId)
@@ -2807,9 +2807,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b4f8eb1a017d47a).
 
-- [`image\gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L10930)
+- [`image\gpu\eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L12762)
 
-  **Call shape [`eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L10930):**
+  **Call shape [`eglGetOutputLayersEXT`](../../docs/core_catalog/bindings/image.lm2#L12762):**
 
   ```lm2
   image\gpu\sdl\eglGetOutputLayersEXT(input_dpy input_attrib_list input_layers input_max_layers input_num_layers)
@@ -2821,9 +2821,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dfa941e5d1410ce4).
 
-- [`image\gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L10912)
+- [`image\gpu\eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L12780)
 
-  **Call shape [`eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L10912):**
+  **Call shape [`eglGetOutputPortsEXT`](../../docs/core_catalog/bindings/image.lm2#L12780):**
 
   ```lm2
   image\gpu\sdl\eglGetOutputPortsEXT(input_dpy input_attrib_list input_ports input_max_ports input_num_ports)
@@ -2835,9 +2835,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_64c68904a6b7749e).
 
-- [`image\gpu\eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11101)
+- [`image\gpu\eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L12913)
 
-  **Call shape [`eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L11101):**
+  **Call shape [`eglGetPlatformDisplay`](../../docs/core_catalog/bindings/image.lm2#L12913):**
 
   ```lm2
   image\gpu\sdl\eglGetPlatformDisplay(input_platform input_native_display input_attrib_list)
@@ -2849,9 +2849,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9432aca6bfeb9bbd).
 
-- [`image\gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11115)
+- [`image\gpu\eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L12927)
 
-  **Call shape [`eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L11115):**
+  **Call shape [`eglGetPlatformDisplayEXT`](../../docs/core_catalog/bindings/image.lm2#L12927):**
 
   ```lm2
   image\gpu\sdl\eglGetPlatformDisplayEXT(input_platform input_native_display input_attrib_list)
@@ -2863,9 +2863,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_21909c6637748dac).
 
-- [`image\gpu\eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L9290)
+- [`image\gpu\eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L11076)
 
-  **Call shape [`eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L9290):**
+  **Call shape [`eglGetProcAddress`](../../docs/core_catalog/bindings/image.lm2#L11076):**
 
   ```lm2
   image\gpu\sdl\eglGetProcAddress(input_procname)
@@ -2877,9 +2877,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52d0bdfee9a587d9).
 
-- [`image\gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L9901)
+- [`image\gpu\eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L11704)
 
-  **Call shape [`eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L9901):**
+  **Call shape [`eglGetStreamFileDescriptorKHR`](../../docs/core_catalog/bindings/image.lm2#L11704):**
 
   ```lm2
   image\gpu\sdl\eglGetStreamFileDescriptorKHR(input_dpy input_stream)
@@ -2891,9 +2891,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5d67df6de337c54e).
 
-- [`image\gpu\eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L10679)
+- [`image\gpu\eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L12482)
 
-  **Call shape [`eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L10679):**
+  **Call shape [`eglGetSyncAttrib`](../../docs/core_catalog/bindings/image.lm2#L12482):**
 
   ```lm2
   image\gpu\sdl\eglGetSyncAttrib(input_dpy input_sync input_attribute input_value)
@@ -2905,9 +2905,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6410fe2e956a774a).
 
-- [`image\gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10633)
+- [`image\gpu\eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12436)
 
-  **Call shape [`eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10633):**
+  **Call shape [`eglGetSyncAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12436):**
 
   ```lm2
   image\gpu\sdl\eglGetSyncAttribKHR(input_dpy input_sync input_attribute input_value)
@@ -2919,9 +2919,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_724b889b7a70ce6d).
 
-- [`image\gpu\eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11087)
+- [`image\gpu\eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L12899)
 
-  **Call shape [`eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L11087):**
+  **Call shape [`eglGetSyncAttribNV`](../../docs/core_catalog/bindings/image.lm2#L12899):**
 
   ```lm2
   image\gpu\sdl\eglGetSyncAttribNV(input_sync input_attribute input_value)
@@ -2933,9 +2933,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cc6045eb88ee89cb).
 
-- [`image\gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L44075)
+- [`image\gpu\eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L48521)
 
-  **Call shape [`eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L44075):**
+  **Call shape [`eglGetSystemTimeFrequencyNV`](../../docs/core_catalog/bindings/image.lm2#L48521):**
 
   ```lm2
   image\gpu\sdl\eglGetSystemTimeFrequencyNV()
@@ -2947,9 +2947,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5844014b1a6080c8).
 
-- [`image\gpu\eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L44080)
+- [`image\gpu\eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L48526)
 
-  **Call shape [`eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L44080):**
+  **Call shape [`eglGetSystemTimeNV`](../../docs/core_catalog/bindings/image.lm2#L48526):**
 
   ```lm2
   image\gpu\sdl\eglGetSystemTimeNV()
@@ -2961,9 +2961,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_31568d14dd3f5e8c).
 
-- [`image\gpu\eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L10734)
+- [`image\gpu\eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L12540)
 
-  **Call shape [`eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L10734):**
+  **Call shape [`eglLabelObjectKHR`](../../docs/core_catalog/bindings/image.lm2#L12540):**
 
   ```lm2
   image\gpu\sdl\eglLabelObjectKHR(input_display input_objectType input_object input_label)
@@ -2975,9 +2975,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8b1c41703cb9110d).
 
-- [`image\gpu\eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L10219)
+- [`image\gpu\eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L12022)
 
-  **Call shape [`eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L10219):**
+  **Call shape [`eglMakeCurrent`](../../docs/core_catalog/bindings/image.lm2#L12022):**
 
   ```lm2
   image\gpu\sdl\eglMakeCurrent(input_dpy input_draw input_read input_ctx)
@@ -2989,9 +2989,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_774ae5dfcc26c862).
 
-- [`image\gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9772)
+- [`image\gpu\eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11575)
 
-  **Call shape [`eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9772):**
+  **Call shape [`eglOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11575):**
 
   ```lm2
   image\gpu\sdl\eglOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
@@ -3003,9 +3003,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca433c8c33a43473).
 
-- [`image\gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9818)
+- [`image\gpu\eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11621)
 
-  **Call shape [`eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9818):**
+  **Call shape [`eglOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11621):**
 
   ```lm2
   image\gpu\sdl\eglOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
@@ -3017,9 +3017,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4430342bed1c90ff).
 
-- [`image\gpu\eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L10302)
+- [`image\gpu\eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L12105)
 
-  **Call shape [`eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L10302):**
+  **Call shape [`eglPostSubBufferNV`](../../docs/core_catalog/bindings/image.lm2#L12105):**
 
   ```lm2
   image\gpu\sdl\eglPostSubBufferNV(input_dpy input_surface input_x input_y input_width input_height)
@@ -3031,9 +3031,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_37d04b1e6e173cc4).
 
-- [`image\gpu\eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L44059)
+- [`image\gpu\eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L48505)
 
-  **Call shape [`eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L44059):**
+  **Call shape [`eglQueryAPI`](../../docs/core_catalog/bindings/image.lm2#L48505):**
 
   ```lm2
   image\gpu\sdl\eglQueryAPI()
@@ -3045,9 +3045,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ed0edb11bff6bbe).
 
-- [`image\gpu\eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L9641)
+- [`image\gpu\eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L11444)
 
-  **Call shape [`eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L9641):**
+  **Call shape [`eglQueryContext`](../../docs/core_catalog/bindings/image.lm2#L11444):**
 
   ```lm2
   image\gpu\sdl\eglQueryContext(input_dpy input_ctx input_attribute input_value)
@@ -3059,9 +3059,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98f121e519c96138).
 
-- [`image\gpu\eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11167)
+- [`image\gpu\eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L12939)
 
-  **Call shape [`eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L11167):**
+  **Call shape [`eglQueryDebugKHR`](../../docs/core_catalog/bindings/image.lm2#L12939):**
 
   ```lm2
   image\gpu\sdl\eglQueryDebugKHR(input_attribute input_value)
@@ -3073,9 +3073,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06f5f8f3304237e8).
 
-- [`image\gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9387)
+- [`image\gpu\eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11183)
 
-  **Call shape [`eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9387):**
+  **Call shape [`eglQueryDeviceAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11183):**
 
   ```lm2
   image\gpu\sdl\eglQueryDeviceAttribEXT(input_device input_attribute input_value)
@@ -3087,9 +3087,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4f4e8a32203bb723).
 
-- [`image\gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L9373)
+- [`image\gpu\eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L11169)
 
-  **Call shape [`eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L9373):**
+  **Call shape [`eglQueryDeviceBinaryEXT`](../../docs/core_catalog/bindings/image.lm2#L11169):**
 
   ```lm2
   image\gpu\sdl\eglQueryDeviceBinaryEXT(input_device input_name input_max_size input_value input_size)
@@ -3101,9 +3101,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bc87f8bc8e3115f1).
 
-- [`image\gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9355)
+- [`image\gpu\eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11151)
 
-  **Call shape [`eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9355):**
+  **Call shape [`eglQueryDeviceStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11151):**
 
   ```lm2
   image\gpu\sdl\eglQueryDeviceStringEXT(input_device input_name)
@@ -3115,9 +3115,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_28d6363a7fee9a95).
 
-- [`image\gpu\eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11181)
+- [`image\gpu\eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L12953)
 
-  **Call shape [`eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L11181):**
+  **Call shape [`eglQueryDevicesEXT`](../../docs/core_catalog/bindings/image.lm2#L12953):**
 
   ```lm2
   image\gpu\sdl\eglQueryDevicesEXT(input_max_devices input_devices input_num_devices)
@@ -3129,9 +3129,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_584dc2cdc15921d2).
 
-- [`image\gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10846)
+- [`image\gpu\eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L12654)
 
-  **Call shape [`eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L10846):**
+  **Call shape [`eglQueryDisplayAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L12654):**
 
   ```lm2
   image\gpu\sdl\eglQueryDisplayAttribEXT(input_dpy input_attribute input_value)
@@ -3143,9 +3143,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7a9bcc98d12ec94e).
 
-- [`image\gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10866)
+- [`image\gpu\eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12674)
 
-  **Call shape [`eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10866):**
+  **Call shape [`eglQueryDisplayAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L12674):**
 
   ```lm2
   image\gpu\sdl\eglQueryDisplayAttribKHR(input_dpy input_name input_value)
@@ -3157,9 +3157,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5752b2c7fe9ebaa0).
 
-- [`image\gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L10853)
+- [`image\gpu\eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L12661)
 
-  **Call shape [`eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L10853):**
+  **Call shape [`eglQueryDisplayAttribNV`](../../docs/core_catalog/bindings/image.lm2#L12661):**
 
   ```lm2
   image\gpu\sdl\eglQueryDisplayAttribNV(input_dpy input_attribute input_value)
@@ -3171,9 +3171,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bd4ebbb615eafef9).
 
-- [`image\gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L10882)
+- [`image\gpu\eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L12690)
 
-  **Call shape [`eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L10882):**
+  **Call shape [`eglQueryDmaBufFormatsEXT`](../../docs/core_catalog/bindings/image.lm2#L12690):**
 
   ```lm2
   image\gpu\sdl\eglQueryDmaBufFormatsEXT(input_dpy input_max_formats input_formats input_num_formats)
@@ -3185,9 +3185,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d79880b85aa41c4c).
 
-- [`image\gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L10832)
+- [`image\gpu\eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L12640)
 
-  **Call shape [`eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L10832):**
+  **Call shape [`eglQueryDmaBufModifiersEXT`](../../docs/core_catalog/bindings/image.lm2#L12640):**
 
   ```lm2
   image\gpu\sdl\eglQueryDmaBufModifiersEXT(input_dpy input_format input_max_modifiers input_modifiers input_external_only input_num_modifiers)
@@ -3199,9 +3199,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c8705e521907f6d3).
 
-- [`image\gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11033)
+- [`image\gpu\eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L12718)
 
-  **Call shape [`eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L11033):**
+  **Call shape [`eglQueryNativeDisplayNV`](../../docs/core_catalog/bindings/image.lm2#L12718):**
 
   ```lm2
   image\gpu\sdl\eglQueryNativeDisplayNV(input_dpy input_display_id)
@@ -3213,9 +3213,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6215f27a607ce014).
 
-- [`image\gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L10478)
+- [`image\gpu\eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L12243)
 
-  **Call shape [`eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L10478):**
+  **Call shape [`eglQueryNativePixmapNV`](../../docs/core_catalog/bindings/image.lm2#L12243):**
 
   ```lm2
   image\gpu\sdl\eglQueryNativePixmapNV(input_dpy input_surf input_pixmap)
@@ -3227,9 +3227,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_71c8724274c6dd3e).
 
-- [`image\gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9788)
+- [`image\gpu\eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11591)
 
-  **Call shape [`eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9788):**
+  **Call shape [`eglQueryOutputLayerAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11591):**
 
   ```lm2
   image\gpu\sdl\eglQueryOutputLayerAttribEXT(input_dpy input_layer input_attribute input_value)
@@ -3241,9 +3241,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13614f7fff67564b).
 
-- [`image\gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9756)
+- [`image\gpu\eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11559)
 
-  **Call shape [`eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9756):**
+  **Call shape [`eglQueryOutputLayerStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11559):**
 
   ```lm2
   image\gpu\sdl\eglQueryOutputLayerStringEXT(input_dpy input_layer input_name)
@@ -3255,9 +3255,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_225c3c5823455319).
 
-- [`image\gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9834)
+- [`image\gpu\eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11637)
 
-  **Call shape [`eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L9834):**
+  **Call shape [`eglQueryOutputPortAttribEXT`](../../docs/core_catalog/bindings/image.lm2#L11637):**
 
   ```lm2
   image\gpu\sdl\eglQueryOutputPortAttribEXT(input_dpy input_port input_attribute input_value)
@@ -3269,9 +3269,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42cd17d55b4c5b7a).
 
-- [`image\gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9802)
+- [`image\gpu\eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11605)
 
-  **Call shape [`eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L9802):**
+  **Call shape [`eglQueryOutputPortStringEXT`](../../docs/core_catalog/bindings/image.lm2#L11605):**
 
   ```lm2
   image\gpu\sdl\eglQueryOutputPortStringEXT(input_dpy input_port input_name)
@@ -3283,9 +3283,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05c074c60018df34).
 
-- [`image\gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10035)
+- [`image\gpu\eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11822)
 
-  **Call shape [`eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10035):**
+  **Call shape [`eglQueryStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11822):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamAttribKHR(input_dpy input_stream input_attribute input_value)
@@ -3297,9 +3297,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8c6fea6b29387086).
 
-- [`image\gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L9949)
+- [`image\gpu\eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L11752)
 
-  **Call shape [`eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L9949):**
+  **Call shape [`eglQueryStreamConsumerEventNV`](../../docs/core_catalog/bindings/image.lm2#L11752):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamConsumerEventNV(input_dpy input_stream input_timeout input_event input_aux)
@@ -3311,9 +3311,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b94d2788741d4a2b).
 
-- [`image\gpu\eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10067)
+- [`image\gpu\eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11854)
 
-  **Call shape [`eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L10067):**
+  **Call shape [`eglQueryStreamKHR`](../../docs/core_catalog/bindings/image.lm2#L11854):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamKHR(input_dpy input_stream input_attribute input_value)
@@ -3325,9 +3325,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29d89e5146fe58d7).
 
-- [`image\gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10003)
+- [`image\gpu\eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L11806)
 
-  **Call shape [`eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10003):**
+  **Call shape [`eglQueryStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L11806):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamMetadataNV(input_dpy input_stream input_name input_n input_offset input_size input_data)
@@ -3339,9 +3339,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff61588a7d636219).
 
-- [`image\gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10051)
+- [`image\gpu\eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L11838)
 
-  **Call shape [`eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L10051):**
+  **Call shape [`eglQueryStreamTimeKHR`](../../docs/core_catalog/bindings/image.lm2#L11838):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamTimeKHR(input_dpy input_stream input_attribute input_value)
@@ -3353,9 +3353,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f3d4cb47dd5097d).
 
-- [`image\gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10083)
+- [`image\gpu\eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L11870)
 
-  **Call shape [`eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L10083):**
+  **Call shape [`eglQueryStreamu64KHR`](../../docs/core_catalog/bindings/image.lm2#L11870):**
 
   ```lm2
   image\gpu\sdl\eglQueryStreamu64KHR(input_dpy input_stream input_attribute input_value)
@@ -3367,9 +3367,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04b0e0acb9ff515e).
 
-- [`image\gpu\eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L10812)
+- [`image\gpu\eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L12620)
 
-  **Call shape [`eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L10812):**
+  **Call shape [`eglQueryString`](../../docs/core_catalog/bindings/image.lm2#L12620):**
 
   ```lm2
   image\gpu\sdl\eglQueryString(input_dpy input_name)
@@ -3381,9 +3381,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee52b00a4ce4a142).
 
-- [`image\gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L9501)
+- [`image\gpu\eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L11350)
 
-  **Call shape [`eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L9501):**
+  **Call shape [`eglQuerySupportedCompressionRatesEXT`](../../docs/core_catalog/bindings/image.lm2#L11350):**
 
   ```lm2
   image\gpu\sdl\eglQuerySupportedCompressionRatesEXT(input_dpy input_config input_attrib_list input_rates input_rate_size input_num_rates)
@@ -3395,9 +3395,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_04ed6e04b8567fcd).
 
-- [`image\gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11005)
+- [`image\gpu\eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L12859)
 
-  **Call shape [`eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L11005):**
+  **Call shape [`eglQueryWaylandBufferWL`](../../docs/core_catalog/bindings/image.lm2#L12859):**
 
   ```lm2
   image\gpu\sdl\eglQueryWaylandBufferWL(input_dpy input_buffer input_attribute input_value)
@@ -3409,9 +3409,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8791fc6d52033524).
 
-- [`image\gpu\eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L9866)
+- [`image\gpu\eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L11669)
 
-  **Call shape [`eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L9866):**
+  **Call shape [`eglResetStreamNV`](../../docs/core_catalog/bindings/image.lm2#L11669):**
 
   ```lm2
   image\gpu\sdl\eglResetStreamNV(input_dpy input_stream)
@@ -3423,9 +3423,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3bb42adc307cbad4).
 
-- [`image\gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L9848)
+- [`image\gpu\eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11651)
 
-  **Call shape [`eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L9848):**
+  **Call shape [`eglSetBlobCacheFuncsANDROID`](../../docs/core_catalog/bindings/image.lm2#L11651):**
 
   ```lm2
   image\gpu\sdl\eglSetBlobCacheFuncsANDROID(input_dpy input_set input_get)
@@ -3437,9 +3437,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a52b91bb2a20eb56).
 
-- [`image\gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L10508)
+- [`image\gpu\eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L12273)
 
-  **Call shape [`eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L10508):**
+  **Call shape [`eglSetDamageRegionKHR`](../../docs/core_catalog/bindings/image.lm2#L12273):**
 
   ```lm2
   image\gpu\sdl\eglSetDamageRegionKHR(input_dpy input_surface input_rects input_n_rects)
@@ -3451,9 +3451,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0c794fb7758c7ad8).
 
-- [`image\gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L9965)
+- [`image\gpu\eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11768)
 
-  **Call shape [`eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L9965):**
+  **Call shape [`eglSetStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11768):**
 
   ```lm2
   image\gpu\sdl\eglSetStreamAttribKHR(input_dpy input_stream input_attribute input_value)
@@ -3465,9 +3465,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_46eb99aacb8c6adc).
 
-- [`image\gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10103)
+- [`image\gpu\eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L11906)
 
-  **Call shape [`eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L10103):**
+  **Call shape [`eglSetStreamMetadataNV`](../../docs/core_catalog/bindings/image.lm2#L11906):**
 
   ```lm2
   image\gpu\sdl\eglSetStreamMetadataNV(input_dpy input_stream input_n input_offset input_size input_data)
@@ -3479,9 +3479,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5decf05daf5e8cc).
 
-- [`image\gpu\eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10587)
+- [`image\gpu\eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12390)
 
-  **Call shape [`eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10587):**
+  **Call shape [`eglSignalSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12390):**
 
   ```lm2
   image\gpu\sdl\eglSignalSyncKHR(input_dpy input_sync input_mode)
@@ -3493,9 +3493,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a4ef8b4a12aaf0dc).
 
-- [`image\gpu\eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11059)
+- [`image\gpu\eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12871)
 
-  **Call shape [`eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L11059):**
+  **Call shape [`eglSignalSyncNV`](../../docs/core_catalog/bindings/image.lm2#L12871):**
 
   ```lm2
   image\gpu\sdl\eglSignalSyncNV(input_sync input_mode)
@@ -3507,9 +3507,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_390c0be95c56aff9).
 
-- [`image\gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10165)
+- [`image\gpu\eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L11940)
 
-  **Call shape [`eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L10165):**
+  **Call shape [`eglStreamAcquireImageNV`](../../docs/core_catalog/bindings/image.lm2#L11940):**
 
   ```lm2
   image\gpu\sdl\eglStreamAcquireImageNV(input_dpy input_stream input_pImage input_sync)
@@ -3521,9 +3521,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2b219ae3fbf269aa).
 
-- [`image\gpu\eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L9981)
+- [`image\gpu\eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11784)
 
-  **Call shape [`eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L9981):**
+  **Call shape [`eglStreamAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11784):**
 
   ```lm2
   image\gpu\sdl\eglStreamAttribKHR(input_dpy input_stream input_attribute input_value)
@@ -3535,9 +3535,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6f6aa49eb42bf131).
 
-- [`image\gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10135)
+- [`image\gpu\eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11954)
 
-  **Call shape [`eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L10135):**
+  **Call shape [`eglStreamConsumerAcquireAttribKHR`](../../docs/core_catalog/bindings/image.lm2#L11954):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerAcquireAttribKHR(input_dpy input_stream input_attrib_list)
@@ -3549,9 +3549,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_855233d3db5f5daf).
 
-- [`image\gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L9872)
+- [`image\gpu\eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L11675)
 
-  **Call shape [`eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L9872):**
+  **Call shape [`eglStreamConsumerAcquireKHR`](../../docs/core_catalog/bindings/image.lm2#L11675):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerAcquireKHR(input_dpy input_stream)
@@ -3563,9 +3563,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67d99719f59b49b6).
 
-- [`image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10142)
+- [`image\gpu\eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L11961)
 
-  **Call shape [`eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L10142):**
+  **Call shape [`eglStreamConsumerGLTextureExternalAttribsNV`](../../docs/core_catalog/bindings/image.lm2#L11961):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerGLTextureExternalAttribsNV(input_dpy input_stream input_attrib_list)
@@ -3577,9 +3577,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47baf6dd795c2636).
 
-- [`image\gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L9878)
+- [`image\gpu\eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L11681)
 
-  **Call shape [`eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L9878):**
+  **Call shape [`eglStreamConsumerGLTextureExternalKHR`](../../docs/core_catalog/bindings/image.lm2#L11681):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerGLTextureExternalKHR(input_dpy input_stream)
@@ -3591,9 +3591,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e8afed72a0428db1).
 
-- [`image\gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L9931)
+- [`image\gpu\eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L11734)
 
-  **Call shape [`eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L9931):**
+  **Call shape [`eglStreamConsumerOutputEXT`](../../docs/core_catalog/bindings/image.lm2#L11734):**
 
   ```lm2
   image\gpu\sdl\eglStreamConsumerOutputEXT(input_dpy input_stream input_layer)
@@ -3605,9 +3605,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b94ffe1c6133cb1d).
 
-- [`image\gpu\eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L9890)
+- [`image\gpu\eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L11693)
 
-  **Call shape [`eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L9890):**
+  **Call shape [`eglStreamFlushNV`](../../docs/core_catalog/bindings/image.lm2#L11693):**
 
   ```lm2
   image\gpu\sdl\eglStreamFlushNV(input_dpy input_stream)
@@ -3619,9 +3619,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1d464b27844a3761).
 
-- [`image\gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10121)
+- [`image\gpu\eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L11924)
 
-  **Call shape [`eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L10121):**
+  **Call shape [`eglStreamImageConsumerConnectNV`](../../docs/core_catalog/bindings/image.lm2#L11924):**
 
   ```lm2
   image\gpu\sdl\eglStreamImageConsumerConnectNV(input_dpy input_stream input_num_modifiers input_modifiers input_attrib_list)
@@ -3633,9 +3633,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3d65b5f934b4b85a).
 
-- [`image\gpu\eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L2285)
+- [`image\gpu\eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L3005)
 
-  **Call shape [`eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L2285):**
+  **Call shape [`eglTerminate`](../../docs/core_catalog/bindings/image.lm2#L3005):**
 
   ```lm2
   image\gpu\sdl\eglTerminate(input_dpy)
@@ -3647,9 +3647,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_633462e1bcea5d1c).
 
-- [`image\gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L10989)
+- [`image\gpu\eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L12843)
 
-  **Call shape [`eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L10989):**
+  **Call shape [`eglUnbindWaylandDisplayWL`](../../docs/core_catalog/bindings/image.lm2#L12843):**
 
   ```lm2
   image\gpu\sdl\eglUnbindWaylandDisplayWL(input_dpy input_display)
@@ -3661,9 +3661,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bfba6186f9744452).
 
-- [`image\gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L10700)
+- [`image\gpu\eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L12503)
 
-  **Call shape [`eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L10700):**
+  **Call shape [`eglUnsignalSyncEXT`](../../docs/core_catalog/bindings/image.lm2#L12503):**
 
   ```lm2
   image\gpu\sdl\eglUnsignalSyncEXT(input_dpy input_sync input_attrib_list)
@@ -3675,9 +3675,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4ea7329d53a067c0).
 
-- [`image\gpu\eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L44030)
+- [`image\gpu\eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L48476)
 
-  **Call shape [`eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L44030):**
+  **Call shape [`eglWaitClient`](../../docs/core_catalog/bindings/image.lm2#L48476):**
 
   ```lm2
   image\gpu\sdl\eglWaitClient()
@@ -3689,9 +3689,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3205d64c8342ab79).
 
-- [`image\gpu\eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L44035)
+- [`image\gpu\eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L48481)
 
-  **Call shape [`eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L44035):**
+  **Call shape [`eglWaitGL`](../../docs/core_catalog/bindings/image.lm2#L48481):**
 
   ```lm2
   image\gpu\sdl\eglWaitGL()
@@ -3703,9 +3703,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e53c107c7874eeaa).
 
-- [`image\gpu\eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L2348)
+- [`image\gpu\eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L3288)
 
-  **Call shape [`eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L2348):**
+  **Call shape [`eglWaitNative`](../../docs/core_catalog/bindings/image.lm2#L3288):**
 
   ```lm2
   image\gpu\sdl\eglWaitNative(input_engine)
@@ -3717,9 +3717,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_769e33f6e30797e9).
 
-- [`image\gpu\eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L10647)
+- [`image\gpu\eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L12450)
 
-  **Call shape [`eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L10647):**
+  **Call shape [`eglWaitSync`](../../docs/core_catalog/bindings/image.lm2#L12450):**
 
   ```lm2
   image\gpu\sdl\eglWaitSync(input_dpy input_sync input_flags)
@@ -3731,9 +3731,9 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7357477a05f92287).
 
-- [`image\gpu\eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10601)
+- [`image\gpu\eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12404)
 
-  **Call shape [`eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L10601):**
+  **Call shape [`eglWaitSyncKHR`](../../docs/core_catalog/bindings/image.lm2#L12404):**
 
   ```lm2
   image\gpu\sdl\eglWaitSyncKHR(input_dpy input_sync input_flags)
@@ -3745,11 +3745,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_69e5607e8ffac7ae).
 
-- [`image\gpu\sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L53990)
+- [`image\gpu\sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L58768)
 
   Android: get native activity handle
 
-  **Call shape [`sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L53990):**
+  **Call shape [`sapp_android_get_native_activity`](../../docs/core_catalog/bindings/image.lm2#L58768):**
 
   ```lm2
   image\gpu\sokol\sapp_android_get_native_activity()
@@ -3761,11 +3761,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_0dc38fbfb164aaeb).
 
-- [`image\gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L53029)
+- [`image\gpu\sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L58269)
 
   associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 
-  **Call shape [`sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L53029):**
+  **Call shape [`sapp_bind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L58269):**
 
   ```lm2
   image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
@@ -3777,11 +3777,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4280226fe6e1f2d1).
 
-- [`image\gpu\sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L54008)
+- [`image\gpu\sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L58786)
 
   EGL: get EGLContext object
 
-  **Call shape [`sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L54008):**
+  **Call shape [`sapp_egl_get_context`](../../docs/core_catalog/bindings/image.lm2#L58786):**
 
   ```lm2
   image\gpu\sokol\sapp_egl_get_context()
@@ -3793,11 +3793,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_88a795716111079c).
 
-- [`image\gpu\sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L54014)
+- [`image\gpu\sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L58792)
 
   EGL: get EGLDisplay object
 
-  **Call shape [`sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L54014):**
+  **Call shape [`sapp_egl_get_display`](../../docs/core_catalog/bindings/image.lm2#L58792):**
 
   ```lm2
   image\gpu\sokol\sapp_egl_get_display()
@@ -3820,11 +3820,11 @@ For example, window rendering creates a graphics device, associates the window w
 | `lock` | Cursor lock, visibility and selected shape. |
 | `request`, `str` | Dropped-file access request or clipboard text. |
 
-- [`image\gpu\sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L53981)
+- [`image\gpu\sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L58759)
 
   read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
-  **Call shape [`sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L53981):**
+  **Call shape [`sapp_get_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L58759):**
 
   ```lm2
   image\gpu\sokol\sapp_get_clipboard_string()
@@ -3836,11 +3836,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f719405f94d55f13).
 
-- [`image\gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L52879)
+- [`image\gpu\sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L57690)
 
   gets the dropped file paths
 
-  **Call shape [`sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L52879):**
+  **Call shape [`sapp_get_dropped_file_path`](../../docs/core_catalog/bindings/image.lm2#L57690):**
 
   ```lm2
   image\gpu\sokol\sapp_get_dropped_file_path(input_index)
@@ -3852,11 +3852,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f67e8a425105e334).
 
-- [`image\gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L54137)
+- [`image\gpu\sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L59095)
 
   get current mouse cursor type
 
-  **Call shape [`sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L54137):**
+  **Call shape [`sapp_get_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L59095):**
 
   ```lm2
   image\gpu\sokol\sapp_get_mouse_cursor()
@@ -3868,11 +3868,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_37d26a94174446af).
 
-- [`image\gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L54435)
+- [`image\gpu\sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L58933)
 
   gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED event)
 
-  **Call shape [`sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L54435):**
+  **Call shape [`sapp_get_num_dropped_files`](../../docs/core_catalog/bindings/image.lm2#L58933):**
 
   ```lm2
   image\gpu\sokol\sapp_get_num_dropped_files()
@@ -3884,11 +3884,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4a53f0adacf3d09f).
 
-- [`image\gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L50875)
+- [`image\gpu\sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L59614)
 
   HTML5: asynchronously load the content of a dropped file
 
-  **Call shape [`sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L50875):**
+  **Call shape [`sapp_html5_fetch_dropped_file`](../../docs/core_catalog/bindings/image.lm2#L59614):**
 
   ```lm2
   image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
@@ -3900,11 +3900,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_f9c702824701754a).
 
-- [`image\gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L52901)
+- [`image\gpu\sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L57712)
 
   HTML5: get byte size of a dropped file
 
-  **Call shape [`sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L52901):**
+  **Call shape [`sapp_html5_get_dropped_file_size`](../../docs/core_catalog/bindings/image.lm2#L57712):**
 
   ```lm2
   image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
@@ -3916,11 +3916,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_083771a9cc950cc0).
 
-- [`image\gpu\sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L53938)
+- [`image\gpu\sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L59025)
 
   return true if the mobile device onscreen keyboard is currently shown
 
-  **Call shape [`sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L53938):**
+  **Call shape [`sapp_keyboard_shown`](../../docs/core_catalog/bindings/image.lm2#L59025):**
 
   ```lm2
   image\gpu\sokol\sapp_keyboard_shown()
@@ -3932,11 +3932,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_09b7d6954ccbf63e).
 
-- [`image\gpu\sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L50712)
+- [`image\gpu\sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L58734)
 
   enable/disable mouse-pointer-lock mode
 
-  **Call shape [`sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L50712):**
+  **Call shape [`sapp_lock_mouse`](../../docs/core_catalog/bindings/image.lm2#L58734):**
 
   ```lm2
   image\gpu\sokol\sapp_lock_mouse(input_lock)
@@ -3948,11 +3948,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ba882ce11468e55a).
 
-- [`image\gpu\sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L53944)
+- [`image\gpu\sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L59031)
 
   return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 
-  **Call shape [`sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L53944):**
+  **Call shape [`sapp_mouse_locked`](../../docs/core_catalog/bindings/image.lm2#L59031):**
 
   ```lm2
   image\gpu\sokol\sapp_mouse_locked()
@@ -3964,11 +3964,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_855b2eeaa5fe6064).
 
-- [`image\gpu\sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L53950)
+- [`image\gpu\sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L59037)
 
   show or hide the mouse cursor
 
-  **Call shape [`sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L53950):**
+  **Call shape [`sapp_mouse_shown`](../../docs/core_catalog/bindings/image.lm2#L59037):**
 
   ```lm2
   image\gpu\sokol\sapp_mouse_shown()
@@ -3980,11 +3980,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6c5c5270c1bb6cbc).
 
-- [`image\gpu\sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L50805)
+- [`image\gpu\sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L56681)
 
   write string into clipboard
 
-  **Call shape [`sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L50805):**
+  **Call shape [`sapp_set_clipboard_string`](../../docs/core_catalog/bindings/image.lm2#L56681):**
 
   ```lm2
   image\gpu\sokol\sapp_set_clipboard_string(input_str)
@@ -4007,13 +4007,13 @@ For example, window rendering creates a graphics device, associates the window w
 | `desc`, `props` | Application/window settings, property object and window-icon description. |
 | `format_flags`, `texture`, `name` | GPU format flags, texture or requested capability/driver name. |
 
-- [`image\gpu\GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L7938)
+- [`image\gpu\GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L10239)
 
   Checks for GPU runtime support.
 
   **Result:** true if supported, false otherwise.
 
-  **Call shape [`SDL_GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L7938):**
+  **Call shape [`SDL_GPUSupportsProperties`](../../docs/core_catalog/bindings/image.lm2#L10239):**
 
   ```lm2
   image\gpu\sdl\GPUSupportsProperties(input_props)
@@ -4025,13 +4025,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad759623fa6b061e).
 
-- [`image\gpu\GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L41175)
+- [`image\gpu\GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L45616)
 
   Checks for GPU runtime support.
 
   **Result:** true if supported, false otherwise.
 
-  **Call shape [`SDL_GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L41175):**
+  **Call shape [`SDL_GPUSupportsShaderFormats`](../../docs/core_catalog/bindings/image.lm2#L45616):**
 
   ```lm2
   image\gpu\sdl\GPUSupportsShaderFormats(input_format_flags input_name)
@@ -4043,13 +4043,13 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d2ba5973fde80cd).
 
-- [`image\gpu\GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L44609)
+- [`image\gpu\GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L49055)
 
   Returns the name of the backend used to create this GPU context.
 
   **Result:** the name of the device's driver, or NULL on error.
 
-  **Call shape [`SDL_GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L44609):**
+  **Call shape [`SDL_GetGPUDeviceDriver`](../../docs/core_catalog/bindings/image.lm2#L49055):**
 
   ```lm2
   image\gpu\sdl\GetGPUDeviceDriver(input_device)
@@ -4061,14 +4061,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb87f3ac1dcc4be0).
 
-- [`image\gpu\GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L44587)
+- [`image\gpu\GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L49044)
 
   Get the properties associated with a GPU device.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L44587):**
+  **Call shape [`SDL_GetGPUDeviceProperties`](../../docs/core_catalog/bindings/image.lm2#L49044):**
 
   ```lm2
   image\gpu\sdl\GetGPUDeviceProperties(input_device)
@@ -4080,14 +4080,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a88584c9abe50328).
 
-- [`image\gpu\GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L44755)
+- [`image\gpu\GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L49212)
 
   Return the GPU device used by a renderer.
 
   **Result:** the GPU device used by the renderer, or NULL if the renderer is
   not a GPU renderer; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L44755):**
+  **Call shape [`SDL_GetGPURendererDevice`](../../docs/core_catalog/bindings/image.lm2#L49212):**
 
   ```lm2
   image\gpu\sdl\GetGPURendererDevice(input_renderer)
@@ -4099,14 +4099,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_27184c2d7def8607).
 
-- [`image\gpu\GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L44871)
+- [`image\gpu\GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L49328)
 
   Get the renderer associated with a window.
 
   **Result:** the rendering context on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L44871):**
+  **Call shape [`SDL_GetRenderer`](../../docs/core_catalog/bindings/image.lm2#L49328):**
 
   ```lm2
   image\gpu\sdl\GetRenderer(input_window)
@@ -4118,14 +4118,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_118141c35c2b3609).
 
-- [`image\gpu\GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L44833)
+- [`image\gpu\GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L49290)
 
   Get the renderer that created an SDL_Texture.
 
   **Result:** a pointer to the SDL_Renderer that created the texture, or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L44833):**
+  **Call shape [`SDL_GetRendererFromTexture`](../../docs/core_catalog/bindings/image.lm2#L49290):**
 
   ```lm2
   image\gpu\sdl\GetRendererFromTexture(input_texture)
@@ -4137,14 +4137,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_63578cd71f6d8a33).
 
-- [`image\gpu\GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L44724)
+- [`image\gpu\GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L49141)
 
   Get the name of a renderer.
 
   **Result:** the name of the selected renderer, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L44724):**
+  **Call shape [`SDL_GetRendererName`](../../docs/core_catalog/bindings/image.lm2#L49141):**
 
   ```lm2
   image\gpu\sdl\GetRendererName(input_renderer)
@@ -4156,14 +4156,14 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a3cf8819ad0d6a20).
 
-- [`image\gpu\GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L44673)
+- [`image\gpu\GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L49130)
 
   Get the properties associated with a renderer.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L44673):**
+  **Call shape [`SDL_GetRendererProperties`](../../docs/core_catalog/bindings/image.lm2#L49130):**
 
   ```lm2
   image\gpu\sdl\GetRendererProperties(input_renderer)
@@ -4175,11 +4175,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d3c9f24319558dc).
 
-- [`image\gpu\sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L54511)
+- [`image\gpu\sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L59356)
 
   cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 
-  **Call shape [`sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L54511):**
+  **Call shape [`sapp_cancel_quit`](../../docs/core_catalog/bindings/image.lm2#L59356):**
 
   ```lm2
   image\gpu\sokol\sapp_cancel_quit()
@@ -4191,11 +4191,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_20d3718a1efdda46).
 
-- [`image\gpu\sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L54146)
+- [`image\gpu\sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L59104)
 
   get default framebuffer color pixel format
 
-  **Call shape [`sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L54146):**
+  **Call shape [`sapp_color_format`](../../docs/core_catalog/bindings/image.lm2#L59104):**
 
   ```lm2
   image\gpu\sokol\sapp_color_format()
@@ -4207,11 +4207,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c82c74ae38032841).
 
-- [`image\gpu\sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L54152)
+- [`image\gpu\sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L59110)
 
   get default framebuffer depth pixel format
 
-  **Call shape [`sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L54152):**
+  **Call shape [`sapp_depth_format`](../../docs/core_catalog/bindings/image.lm2#L59110):**
 
   ```lm2
   image\gpu\sokol\sapp_depth_format()
@@ -4223,11 +4223,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fa045acd9bd93e4f).
 
-- [`image\gpu\sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L54414)
+- [`image\gpu\sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L58912)
 
   returns the dpi scaling factor (window pixels to framebuffer pixels)
 
-  **Call shape [`sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L54414):**
+  **Call shape [`sapp_dpi_scale`](../../docs/core_catalog/bindings/image.lm2#L58912):**
 
   ```lm2
   image\gpu\sokol\sapp_dpi_scale()
@@ -4239,11 +4239,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9080c6cabed50b03).
 
-- [`image\gpu\sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L54128)
+- [`image\gpu\sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L59086)
 
   get runtime environment information
 
-  **Call shape [`sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L54128):**
+  **Call shape [`sapp_get_environment`](../../docs/core_catalog/bindings/image.lm2#L59086):**
 
   ```lm2
   image\gpu\sokol\sapp_get_environment()
@@ -4255,11 +4255,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_7fd7ba67608b0f7f).
 
-- [`image\gpu\sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L54441)
+- [`image\gpu\sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L58939)
 
   GL: get major version
 
-  **Call shape [`sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L54441):**
+  **Call shape [`sapp_gl_get_major_version`](../../docs/core_catalog/bindings/image.lm2#L58939):**
 
   ```lm2
   image\gpu\sokol\sapp_gl_get_major_version()
@@ -4271,11 +4271,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c4b7cf648a223473).
 
-- [`image\gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L54447)
+- [`image\gpu\sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L58945)
 
   GL: get minor version
 
-  **Call shape [`sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L54447):**
+  **Call shape [`sapp_gl_get_minor_version`](../../docs/core_catalog/bindings/image.lm2#L58945):**
 
   ```lm2
   image\gpu\sokol\sapp_gl_get_minor_version()
@@ -4287,11 +4287,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5f5665eced2a0e2a).
 
-- [`image\gpu\sapp_height`](../../docs/core_catalog/bindings/image.lm2#L54453)
+- [`image\gpu\sapp_height`](../../docs/core_catalog/bindings/image.lm2#L58951)
 
   returns the current framebuffer height in pixels
 
-  **Call shape [`sapp_height`](../../docs/core_catalog/bindings/image.lm2#L54453):**
+  **Call shape [`sapp_height`](../../docs/core_catalog/bindings/image.lm2#L58951):**
 
   ```lm2
   image\gpu\sokol\sapp_height()
@@ -4303,11 +4303,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_49df59d9cce996ad).
 
-- [`image\gpu\sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L54420)
+- [`image\gpu\sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L58918)
 
   same as sapp_height(), but returns float
 
-  **Call shape [`sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L54420):**
+  **Call shape [`sapp_heightf`](../../docs/core_catalog/bindings/image.lm2#L58918):**
 
   ```lm2
   image\gpu\sokol\sapp_heightf()
@@ -4319,11 +4319,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_92c9b5f64733519e).
 
-- [`image\gpu\sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L53920)
+- [`image\gpu\sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L59007)
 
   returns true when high_dpi was requested and actually running in a high-dpi scenario
 
-  **Call shape [`sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L53920):**
+  **Call shape [`sapp_high_dpi`](../../docs/core_catalog/bindings/image.lm2#L59007):**
 
   ```lm2
   image\gpu\sokol\sapp_high_dpi()
@@ -4335,11 +4335,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_61014fbc9ed4db07).
 
-- [`image\gpu\sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53932)
+- [`image\gpu\sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59019)
 
   returns true after sokol-app has been initialized
 
-  **Call shape [`sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L53932):**
+  **Call shape [`sapp_isvalid`](../../docs/core_catalog/bindings/image.lm2#L59019):**
 
   ```lm2
   image\gpu\sokol\sapp_isvalid()
@@ -4351,11 +4351,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8258145ffae37235).
 
-- [`image\gpu\sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54119)
+- [`image\gpu\sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59077)
 
   return a copy of the sapp_desc structure
 
-  **Call shape [`sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L54119):**
+  **Call shape [`sapp_query_desc`](../../docs/core_catalog/bindings/image.lm2#L59077):**
 
   ```lm2
   image\gpu\sokol\sapp_query_desc()
@@ -4367,11 +4367,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8357d0cbe844e672).
 
-- [`image\gpu\sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L54523)
+- [`image\gpu\sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L59368)
 
   initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQUESTED)
 
-  **Call shape [`sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L54523):**
+  **Call shape [`sapp_quit`](../../docs/core_catalog/bindings/image.lm2#L59368):**
 
   ```lm2
   image\gpu\sokol\sapp_quit()
@@ -4383,11 +4383,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_490a09576b9fb415).
 
-- [`image\gpu\sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L54529)
+- [`image\gpu\sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L59374)
 
   initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 
-  **Call shape [`sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L54529):**
+  **Call shape [`sapp_request_quit`](../../docs/core_catalog/bindings/image.lm2#L59374):**
 
   ```lm2
   image\gpu\sokol\sapp_request_quit()
@@ -4399,11 +4399,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_da473aa61e98e4e4).
 
-- [`image\gpu\sapp_run`](../../docs/core_catalog/bindings/image.lm2#L50865)
+- [`image\gpu\sapp_run`](../../docs/core_catalog/bindings/image.lm2#L59604)
 
   special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 
-  **Call shape [`sapp_run`](../../docs/core_catalog/bindings/image.lm2#L50865):**
+  **Call shape [`sapp_run`](../../docs/core_catalog/bindings/image.lm2#L59604):**
 
   ```lm2
   image\gpu\sokol\sapp_run(input_desc)
@@ -4415,11 +4415,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_235e5a78a9c0715a).
 
-- [`image\gpu\sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L54459)
+- [`image\gpu\sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L58957)
 
   get default framebuffer sample count
 
-  **Call shape [`sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L54459):**
+  **Call shape [`sapp_sample_count`](../../docs/core_catalog/bindings/image.lm2#L58957):**
 
   ```lm2
   image\gpu\sokol\sapp_sample_count()
@@ -4440,11 +4440,11 @@ For example, window rendering creates a graphics device, associates the window w
 | --- | --- |
 | `ask` | Whether closing the application window/tab should request confirmation. |
 
-- [`image\gpu\sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L54517)
+- [`image\gpu\sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L59362)
 
   call from inside event callback to consume the current event (don't forward to platform)
 
-  **Call shape [`sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L54517):**
+  **Call shape [`sapp_consume_event`](../../docs/core_catalog/bindings/image.lm2#L59362):**
 
   ```lm2
   image\gpu\sokol\sapp_consume_event()
@@ -4456,11 +4456,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_80674dcc4a1400e8).
 
-- [`image\gpu\sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L54385)
+- [`image\gpu\sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L59343)
 
   get the current frame counter (for comparison with sapp_event.frame_count)
 
-  **Call shape [`sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L54385):**
+  **Call shape [`sapp_frame_count`](../../docs/core_catalog/bindings/image.lm2#L59343):**
 
   ```lm2
   image\gpu\sokol\sapp_frame_count()
@@ -4472,11 +4472,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8f6d09523ef35872).
 
-- [`image\gpu\sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L54399)
+- [`image\gpu\sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L58897)
 
   get an averaged/smoothed frame duration in seconds
 
-  **Call shape [`sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L54399):**
+  **Call shape [`sapp_frame_duration`](../../docs/core_catalog/bindings/image.lm2#L58897):**
 
   ```lm2
   image\gpu\sokol\sapp_frame_duration()
@@ -4488,11 +4488,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a6411ebad487be8d).
 
-- [`image\gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L54405)
+- [`image\gpu\sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L58903)
 
   get 'raw' unfiltered frame duration in seconds
 
-  **Call shape [`sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L54405):**
+  **Call shape [`sapp_frame_duration_unfiltered`](../../docs/core_catalog/bindings/image.lm2#L58903):**
 
   ```lm2
   image\gpu\sokol\sapp_frame_duration_unfiltered()
@@ -4504,11 +4504,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_27d99a95fa7349c7).
 
-- [`image\gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L50703)
+- [`image\gpu\sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L58725)
 
   HTML5: enable or disable the hardwired "Leave Site?" dialog box
 
-  **Call shape [`sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L50703):**
+  **Call shape [`sapp_html5_ask_leave_site`](../../docs/core_catalog/bindings/image.lm2#L58725):**
 
   ```lm2
   image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
@@ -4529,9 +4529,9 @@ For example, window rendering creates a graphics device, associates the window w
 | --- | --- |
 | `pname`, `params` | igloo extension selector and data; pname determines the params layout. |
 
-- [`image\gpu\glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L23954)
+- [`image\gpu\glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L26170)
 
-  **Call shape [`glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L23954):**
+  **Call shape [`glIglooInterfaceSGIX`](../../docs/core_catalog/bindings/image.lm2#L26170):**
 
   ```lm2
   image\gpu\sdl\glIglooInterfaceSGIX(input_pname input_params)
@@ -4543,11 +4543,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5016b781c111bbe).
 
-- [`image\gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L54236)
+- [`image\gpu\lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L59194)
 
   The compiled API, queryable before the host creates a context/device. Upstream sg_query_backend() instead describes initialized sg_setup state.
 
-  **Call shape [`lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L54236):**
+  **Call shape [`lmx_sokol_compiled_backend`](../../docs/core_catalog/bindings/image.lm2#L59194):**
 
   ```lm2
   image\gpu\sokol\lmx_sokol_compiled_backend()
@@ -4559,11 +4559,11 @@ For example, window rendering creates a graphics device, associates the window w
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_d8a3397a06caea26).
 
-- [`image\gpu\sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L53914)
+- [`image\gpu\sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L59001)
 
   GL: return true if the context is GLES
 
-  **Call shape [`sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L53914):**
+  **Call shape [`sapp_gl_is_gles`](../../docs/core_catalog/bindings/image.lm2#L59001):**
 
   ```lm2
   image\gpu\sokol\sapp_gl_is_gles()

@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2101) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L710) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| klib | [Справка](../../docs/core_catalog/bindings/base_klib.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L2522) | Контейнеры, хеш-таблицы, строки, сортировка и численные утилиты. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/seq.lm2#L841) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-buffers"></a>
 ## Буферы и потоковые блоки
@@ -26,11 +26,11 @@ APR brigade связывает последовательность buckets. Buc
 | `b`, `bb`, `len`, `e`, `bbIn`, `bbOut`, `point`, `after_point` | Brigade и bucket, граница разбиения или диапазон чтения. Maxbytes ограничивает передаваемые байты, block выбирает ожидание данных. |
 | `flush`, `ctx`, `str`, `vec`, `nvec`, `fmt`, `varargs`, `va` | Данные для brigade, массив буферов или форматированный текст. Flush вызывается с ctx при необходимости вывести накопленные buckets. |
 
-- [`seq\brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1615)
+- [`seq\brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1966)
 
   опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
 
-  **Форма вызова [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1615):**
+  **Форма вызова [`apr_brigade_cleanup`](../../docs/core_catalog/bindings/seq.lm2#L1966):**
 
   ```lm2
   seq\apr_util\brigade_cleanup(input_data)
@@ -42,13 +42,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_189a4962e07b8dbe).
 
-- [`seq\brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1421)
+- [`seq\brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1772)
 
   Создайте новую бригаду ведер. Ковшовая бригада изначально пуста.
 
   **Результат:** Бригада пустых ведер
 
-  **Форма вызова [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1421):**
+  **Форма вызова [`apr_brigade_create`](../../docs/core_catalog/bindings/seq.lm2#L1772):**
 
   ```lm2
   seq\apr_util\brigade_create(input_p input_list)
@@ -60,11 +60,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0617cc82c392d856).
 
-- [`seq\brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1716)
+- [`seq\brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2067)
 
   уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
 
-  **Форма вызова [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1716):**
+  **Форма вызова [`apr_brigade_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2067):**
 
   ```lm2
   seq\apr_util\brigade_destroy(input_b)
@@ -76,11 +76,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_447e3fcca0986361).
 
-- [`seq\brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1055)
+- [`seq\brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1442)
 
   Возьмите бригаду ведра и сохраните данные в плоском char*.
 
-  **Форма вызова [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1055):**
+  **Форма вызова [`apr_brigade_flatten`](../../docs/core_catalog/bindings/seq.lm2#L1442):**
 
   ```lm2
   seq\apr_util\brigade_flatten(input_bb input_c input_len)
@@ -92,13 +92,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_2e491dc485252c07).
 
-- [`seq\brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1039)
+- [`seq\brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1426)
 
   Служебная function для вставки файла (или сегмента файла) в конец бригады. Файл разбивается на несколько сегментов, если он превышает максимальный размер, который может быть представлен одним блоком.
 
   **Результат:** последнее ведро вставлено
 
-  **Форма вызова [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1039):**
+  **Форма вызова [`apr_brigade_insert_file`](../../docs/core_catalog/bindings/seq.lm2#L1426):**
 
   ```lm2
   seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
@@ -110,11 +110,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1bc42ae65b22cf34).
 
-- [`seq\brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L966)
+- [`seq\brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1353)
 
   Возвращает общую длину бригады.
 
-  **Форма вызова [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L966):**
+  **Форма вызова [`apr_brigade_length`](../../docs/core_catalog/bindings/seq.lm2#L1353):**
 
   ```lm2
   seq\apr_util\brigade_length(input_bb input_read_all input_length)
@@ -126,13 +126,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_94d289b68256a79d).
 
-- [`seq\brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L933)
+- [`seq\brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1337)
 
   Разделить бригаду сегментов по заданному offset (в byte от начала бригады). Это полезно, когда фильтр хочет использовать известные диапазоны byte из бригады; диапазоны могут даже перекрываться. если возвращается APR_INCOMPLETE, `after_point` будет установлен в качестве часового бригады.
 
   **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
-  **Форма вызова [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L933):**
+  **Форма вызова [`apr_brigade_partition`](../../docs/core_catalog/bindings/seq.lm2#L1337):**
 
   ```lm2
   seq\apr_util\brigade_partition(input_b input_point input_after_point)
@@ -144,11 +144,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eef131b778bbf9bd).
 
-- [`seq\brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1072)
+- [`seq\brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1459)
 
   Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
 
-  **Форма вызова [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1072):**
+  **Форма вызова [`apr_brigade_pflatten`](../../docs/core_catalog/bindings/seq.lm2#L1459):**
 
   ```lm2
   seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
@@ -172,13 +172,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_14bed5b213762021).
 
-- [`seq\brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L896)
+- [`seq\brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1222)
 
   Эта function записывает символ в бригаду ведер.
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L896):**
+  **Форма вызова [`apr_brigade_putc`](../../docs/core_catalog/bindings/seq.lm2#L1222):**
 
   ```lm2
   seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
@@ -190,13 +190,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_16d79b2ed9bfbb43).
 
-- [`seq\brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L818)
+- [`seq\brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1240)
 
   Эта function записывает string в бригаду ведер.
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L818):**
+  **Форма вызова [`apr_brigade_puts`](../../docs/core_catalog/bindings/seq.lm2#L1240):**
 
   ```lm2
   seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
@@ -220,13 +220,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_930c0b1f076e2e2e).
 
-- [`seq\brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L981)
+- [`seq\brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1368)
 
   Создайте новую бригаду ведер и переместите ведра из хвостовой части существующей бригады в новую бригаду. Ведра от е до последнего ведра (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду.
 
   **Результат:** Новая бригада
 
-  **Форма вызова [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L981):**
+  **Форма вызова [`apr_brigade_split`](../../docs/core_catalog/bindings/seq.lm2#L1368):**
 
   ```lm2
   seq\apr_util\brigade_split(input_b input_e)
@@ -238,13 +238,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_34b96fa0f5966f6f).
 
-- [`seq\brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1018)
+- [`seq\brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1405)
 
   Переместите ведра из хвостовой части существующей бригады `b` в бригаду `a.`. Если `a` равен NULL, создается новая бригада. Ведра из `e` в последний ведро (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду `a.`.
 
   **Результат:** Бригада поставлена в `a` или новая, если `a` был NULL.
 
-  **Форма вызова [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1018):**
+  **Форма вызова [`apr_brigade_split_ex`](../../docs/core_catalog/bindings/seq.lm2#L1405):**
 
   ```lm2
   seq\apr_util\brigade_split_ex(input_b input_e input_a)
@@ -256,11 +256,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_295c5b2a8dee77da).
 
-- [`seq\brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L999)
+- [`seq\brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1386)
 
   Разделите бригаду, чтобы она представляла одну линию LF.
 
-  **Форма вызова [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L999):**
+  **Форма вызова [`apr_brigade_split_line`](../../docs/core_catalog/bindings/seq.lm2#L1386):**
 
   ```lm2
   seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbytes)
@@ -272,11 +272,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_af1b891db5d65d5e).
 
-- [`seq\brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L950)
+- [`seq\brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1476)
 
   Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
 
-  **Форма вызова [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L950):**
+  **Форма вызова [`apr_brigade_to_iovec`](../../docs/core_catalog/bindings/seq.lm2#L1476):**
 
   ```lm2
   seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
@@ -288,13 +288,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3a9458a92a269002).
 
-- [`seq\brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L838)
+- [`seq\brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1280)
 
   Вычислите printf и поместите полученную string в конец бригады сегментов.
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L838):**
+  **Форма вызова [`apr_brigade_vprintf`](../../docs/core_catalog/bindings/seq.lm2#L1280):**
 
   ```lm2
   seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
@@ -306,13 +306,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5e6e791eab13941b).
 
-- [`seq\brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L914)
+- [`seq\brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1318)
 
   Эта function записывает список string в бригаду ведер.
 
   **Результат:** APR_SUCCESS или error code.
 
-  **Форма вызова [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L914):**
+  **Форма вызова [`apr_brigade_vputstrs`](../../docs/core_catalog/bindings/seq.lm2#L1318):**
 
   ```lm2
   seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
@@ -324,13 +324,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c258f019b916cec6).
 
-- [`seq\brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L878)
+- [`seq\brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1260)
 
   Эта function записывает string в бригаду ведер.
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L878):**
+  **Форма вызова [`apr_brigade_write`](../../docs/core_catalog/bindings/seq.lm2#L1260):**
 
   ```lm2
   seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
@@ -342,13 +342,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5e51269f3b37d21a).
 
-- [`seq\brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L858)
+- [`seq\brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1300)
 
   Эта function записывает несколько string в бригаду ведер.
 
   **Результат:** APR_SUCCESS или error code
 
-  **Форма вызова [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L858):**
+  **Форма вызова [`apr_brigade_writev`](../../docs/core_catalog/bindings/seq.lm2#L1300):**
 
   ```lm2
   seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
@@ -367,11 +367,11 @@ APR brigade связывает последовательность buckets. Buc
 | `b`, `list`, `a` | Контейнер выбранного семейства: массив, таблица, очередь, список или brigade. Индексы и операции относятся к этому экземпляру. |
 | `b`, `data`, `buf`, `nbyte`, `start`, `length`, `point`, `fd` | Bucket описывает память, файл, mmap, pipe или сокет. Смещение/длина выбирают диапазон, allocator/pool задаёт память и время жизни bucket. |
 
-- [`seq\bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L721)
+- [`seq\bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1072)
 
   Выделите memory для использования сегментами.
 
-  **Форма вызова [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L721):**
+  **Форма вызова [`apr_bucket_alloc`](../../docs/core_catalog/bindings/seq.lm2#L1072):**
 
   ```lm2
   seq\apr_util\bucket_alloc(input_size input_list)
@@ -383,13 +383,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_eaa38629d5d1b489).
 
-- [`seq\bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L800)
+- [`seq\bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1151)
 
   Получите выровненный размер, соответствующий запрошенному размеру, но за вычетом накладных расходов allocator, чтобы выделение оставалось в той же границе.
 
   **Результат:** Соответствующий размер с выравниванием/настилом.
 
-  **Форма вызова [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L800):**
+  **Форма вызова [`apr_bucket_alloc_aligned_floor`](../../docs/core_catalog/bindings/seq.lm2#L1151):**
 
   ```lm2
   seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
@@ -401,11 +401,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_87c12bf88b69b8a5).
 
-- [`seq\bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L1731)
+- [`seq\bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2082)
 
   Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
 
-  **Форма вызова [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L1731):**
+  **Форма вызова [`apr_bucket_alloc_create`](../../docs/core_catalog/bindings/seq.lm2#L2082):**
 
   ```lm2
   seq\apr_util\bucket_alloc_create(input_p)
@@ -417,11 +417,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_495c547084212257).
 
-- [`seq\bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1653)
+- [`seq\bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L2004)
 
   Создайте allocator сегментов.
 
-  **Форма вызова [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L1653):**
+  **Форма вызова [`apr_bucket_alloc_create_ex`](../../docs/core_catalog/bindings/seq.lm2#L2004):**
 
   ```lm2
   seq\apr_util\bucket_alloc_create_ex(input_allocator)
@@ -433,11 +433,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_7fcd663738e803ff).
 
-- [`seq\bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1704)
+- [`seq\bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2055)
 
   Уничтожить allocator сегментов.
 
-  **Форма вызова [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1704):**
+  **Форма вызова [`apr_bucket_alloc_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2055):**
 
   ```lm2
   seq\apr_util\bucket_alloc_destroy(input_list)
@@ -449,13 +449,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_cbe29002b4e8233a).
 
-- [`seq\bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1350)
+- [`seq\bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1701)
 
   function-заполнитель, которая означает, что function копирования не была реализована для этого сегмента.
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1350):**
+  **Форма вызова [`apr_bucket_copy_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1701):**
 
   ```lm2
   seq\apr_util\bucket_copy_notimpl(input_e input_c)
@@ -467,11 +467,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_465f71e3af48ea5c).
 
-- [`seq\bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1640)
+- [`seq\bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1991)
 
   function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
 
-  **Форма вызова [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1640):**
+  **Форма вызова [`apr_bucket_destroy_noop`](../../docs/core_catalog/bindings/seq.lm2#L1991):**
 
   ```lm2
   seq\apr_util\bucket_destroy_noop(input_data)
@@ -483,13 +483,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c8accfc0286e9c2e).
 
-- [`seq\bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1687)
+- [`seq\bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L2038)
 
   Создайте сегмент «Конец stream». Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L1687):**
+  **Форма вызова [`apr_bucket_eos_create`](../../docs/core_catalog/bindings/seq.lm2#L2038):**
 
   ```lm2
   seq\apr_util\bucket_eos_create(input_list)
@@ -501,13 +501,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b809c9baf30197b2).
 
-- [`seq\bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1666)
+- [`seq\bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L2017)
 
   Сделайте так, чтобы ведро перешло в ведро EOS. Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L1666):**
+  **Форма вызова [`apr_bucket_eos_make`](../../docs/core_catalog/bindings/seq.lm2#L2017):**
 
   ```lm2
   seq\apr_util\bucket_eos_make(input_b)
@@ -519,13 +519,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e6f00a40ef700cb3).
 
-- [`seq\bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1374)
+- [`seq\bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1725)
 
   Создайте корзину, ссылаясь на файл. Если файл усечен так, что сегмент файла, на который ссылается корзина, больше не существует, попытка чтения из корзины завершится неудачей с APR_EOF. apr_brigade_insert_file() , как правило, следует использовать для вставки файлов в бригады, поскольку эта function может правильно обрабатывать большие проблемы с файлами.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1374):**
+  **Форма вызова [`apr_bucket_file_create`](../../docs/core_catalog/bindings/seq.lm2#L1725):**
 
   ```lm2
   seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_list)
@@ -537,13 +537,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_0ef445fe02ca12a5).
 
-- [`seq\bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1201)
+- [`seq\bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1552)
 
   Включить или отключить отображение memory для корзины FILE (по умолчанию включено)
 
   **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
-  **Форма вызова [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1201):**
+  **Форма вызова [`apr_bucket_file_enable_mmap`](../../docs/core_catalog/bindings/seq.lm2#L1552):**
 
   ```lm2
   seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
@@ -555,13 +555,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_958f6e27605bd115).
 
-- [`seq\bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1256)
+- [`seq\bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1607)
 
   Сделать ведро, переданное в ведре, ссылкой на файл
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1256):**
+  **Форма вызова [`apr_bucket_file_make`](../../docs/core_catalog/bindings/seq.lm2#L1607):**
 
   ```lm2
   seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
@@ -573,13 +573,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_8857cc632d12dd5e).
 
-- [`seq\bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1695)
+- [`seq\bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L2046)
 
   Создайте сливное ведро. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L1695):**
+  **Форма вызова [`apr_bucket_flush_create`](../../docs/core_catalog/bindings/seq.lm2#L2046):**
 
   ```lm2
   seq\apr_util\bucket_flush_create(input_list)
@@ -591,13 +591,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_16b38b973d744f16).
 
-- [`seq\bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1674)
+- [`seq\bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L2025)
 
   Сделайте так, чтобы ведро перешло в ведро FLUSH. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L1674):**
+  **Форма вызова [`apr_bucket_flush_make`](../../docs/core_catalog/bindings/seq.lm2#L2025):**
 
   ```lm2
   seq\apr_util\bucket_flush_make(input_b)
@@ -609,11 +609,11 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c852c4c74faf88dd).
 
-- [`seq\bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1602)
+- [`seq\bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1953)
 
   Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
 
-  **Форма вызова [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1602):**
+  **Форма вызова [`apr_bucket_free`](../../docs/core_catalog/bindings/seq.lm2#L1953):**
 
   ```lm2
   seq\apr_util\bucket_free(input_block)
@@ -625,13 +625,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bd5c5da21d4da640).
 
-- [`seq\bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L776)
+- [`seq\bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1109)
 
   Создайте сегмент, относящийся к долгоживущим данным.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L776):**
+  **Форма вызова [`apr_bucket_immortal_create`](../../docs/core_catalog/bindings/seq.lm2#L1109):**
 
   ```lm2
   seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
@@ -643,13 +643,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d4bf645cd002b30f).
 
-- [`seq\bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1178)
+- [`seq\bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1492)
 
   Сделайте так, чтобы сегмент, передаваемый в контейнере, ссылался на долгоживущие данные.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1178):**
+  **Форма вызова [`apr_bucket_immortal_make`](../../docs/core_catalog/bindings/seq.lm2#L1492):**
 
   ```lm2
   seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
@@ -661,13 +661,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4559eed0add1a882).
 
-- [`seq\bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1406)
+- [`seq\bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1757)
 
   Создайте сегмент, ссылающийся на memory, обработанную mmap().
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1406):**
+  **Форма вызова [`apr_bucket_mmap_create`](../../docs/core_catalog/bindings/seq.lm2#L1757):**
 
   ```lm2
   seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
@@ -679,13 +679,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_fa53ccef35c61dcb).
 
-- [`seq\bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1274)
+- [`seq\bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1625)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на файл MMAP.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1274):**
+  **Форма вызова [`apr_bucket_mmap_make`](../../docs/core_catalog/bindings/seq.lm2#L1625):**
 
   ```lm2
   seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
@@ -697,13 +697,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_85dce27e290cab57).
 
-- [`seq\bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1388)
+- [`seq\bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1739)
 
   Создайте ведро, ссылаясь на трубу.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1388):**
+  **Форма вызова [`apr_bucket_pipe_create`](../../docs/core_catalog/bindings/seq.lm2#L1739):**
 
   ```lm2
   seq\apr_util\bucket_pipe_create(input_thispipe input_list)
@@ -715,13 +715,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c6d57eff7fad9ada).
 
-- [`seq\bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1235)
+- [`seq\bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1586)
 
   Сделать ведро, переданное в ведре, ссылкой на трубу
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1235):**
+  **Форма вызова [`apr_bucket_pipe_make`](../../docs/core_catalog/bindings/seq.lm2#L1586):**
 
   ```lm2
   seq\apr_util\bucket_pipe_make(input_b input_thispipe)
@@ -733,13 +733,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_8f805a9c42a84db8).
 
-- [`seq\bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1290)
+- [`seq\bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1641)
 
   Эта function просто возвращает APR_SUCCESS, чтобы указать, что сегмент не требует, чтобы что-либо происходило для его function setaside(). Это подходит для сегментов с данными "immortal" — данные будут жить как минимум столько же, сколько и сегмент.
 
   **Результат:** APR_SUCCESS
 
-  **Форма вызова [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1290):**
+  **Форма вызова [`apr_bucket_setaside_noop`](../../docs/core_catalog/bindings/seq.lm2#L1641):**
 
   ```lm2
   seq\apr_util\bucket_setaside_noop(input_data input_pool)
@@ -751,13 +751,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b3ee05dd7b792069).
 
-- [`seq\bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1298)
+- [`seq\bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1649)
 
   function-заполнитель, которая означает, что function setaside не была реализована для этого сегмента.
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1298):**
+  **Форма вызова [`apr_bucket_setaside_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1649):**
 
   ```lm2
   seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
@@ -769,13 +769,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ce9b04c2a1a50a02).
 
-- [`seq\bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1327)
+- [`seq\bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1678)
 
   Скопируйте сегмент с пересчетом, увеличивая reference count. Большинство type сегментов с reference count смогут использовать эту function в качестве function копирования без какой-либо дополнительной обработки, специфичной для type.
 
   **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1327):**
+  **Форма вызова [`apr_bucket_shared_copy`](../../docs/core_catalog/bindings/seq.lm2#L1678):**
 
   ```lm2
   seq\apr_util\bucket_shared_copy(input_a input_b)
@@ -787,13 +787,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_5faa19b502e2fb9e).
 
-- [`seq\bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1628)
+- [`seq\bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1979)
 
   Уменьшите счетчик ссылок данных в сегменте. Эту function следует вызывать только function уничтожения сегментов конкретного type.
 
   **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
-  **Форма вызова [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1628):**
+  **Форма вызова [`apr_bucket_shared_destroy`](../../docs/core_catalog/bindings/seq.lm2#L1979):**
 
   ```lm2
   seq\apr_util\bucket_shared_destroy(input_data)
@@ -805,13 +805,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a5966b2f9444a8d4).
 
-- [`seq\bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1221)
+- [`seq\bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1572)
 
   Инициализируйте сегмент, содержащий данные с подсчетом ссылок, которые могут быть разделены. Вызывающая сторона должна выделить сегмент, если необходимо, и инициализировать его field, зависящие от type, а также выделить и инициализировать свою собственную частную structure данных. Эту function следует вызывать только function создания сегментов конкретного type.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1221):**
+  **Форма вызова [`apr_bucket_shared_make`](../../docs/core_catalog/bindings/seq.lm2#L1572):**
 
   ```lm2
   seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
@@ -823,13 +823,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_c55598af80105969).
 
-- [`seq\bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1088)
+- [`seq\bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1167)
 
   Разделите сегмент на две части в заданной точке и настройте счетчик ссылок на базовые данные. Большинство type сегментов подсчета ссылок смогут использовать эту function в качестве function разделения без какой-либо дополнительной обработки, специфичной для type.
 
   **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1088):**
+  **Форма вызова [`apr_bucket_shared_split`](../../docs/core_catalog/bindings/seq.lm2#L1167):**
 
   ```lm2
   seq\apr_util\bucket_shared_split(input_b input_point)
@@ -841,13 +841,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e939898eca2903cd).
 
-- [`seq\bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1337)
+- [`seq\bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1688)
 
   Скопируйте простое ведро. Большинство сегментов без подсчета ссылок, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function копирования без какой-либо дополнительной обработки, зависящей от type.
 
   **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1337):**
+  **Форма вызова [`apr_bucket_simple_copy`](../../docs/core_catalog/bindings/seq.lm2#L1688):**
 
   ```lm2
   seq\apr_util\bucket_simple_copy(input_a input_b)
@@ -859,13 +859,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_fa64cb98902e85f4).
 
-- [`seq\bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1098)
+- [`seq\bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1177)
 
   Разделите простое ведро на две части в заданной точке. Большинство сегментов без reference count, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function разделения без какой-либо дополнительной обработки, зависящей от type.
 
   **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
-  **Форма вызова [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1098):**
+  **Форма вызова [`apr_bucket_simple_split`](../../docs/core_catalog/bindings/seq.lm2#L1177):**
 
   ```lm2
   seq\apr_util\bucket_simple_split(input_b input_point)
@@ -877,13 +877,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1f341daac9b324bb).
 
-- [`seq\bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1545)
+- [`seq\bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1896)
 
   Создайте корзину, ссылаясь на socket.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1545):**
+  **Форма вызова [`apr_bucket_socket_create`](../../docs/core_catalog/bindings/seq.lm2#L1896):**
 
   ```lm2
   seq\apr_util\bucket_socket_create(input_thissock input_list)
@@ -895,13 +895,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d1cf72281c1fbb59).
 
-- [`seq\bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1312)
+- [`seq\bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1663)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на socket
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1312):**
+  **Форма вызова [`apr_bucket_socket_make`](../../docs/core_catalog/bindings/seq.lm2#L1663):**
 
   ```lm2
   seq\apr_util\bucket_socket_make(input_b input_thissock)
@@ -913,13 +913,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d462d986c1b01e75).
 
-- [`seq\bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1125)
+- [`seq\bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1204)
 
   function-заполнитель, которая означает, что function разделения не была реализована для этого сегмента.
 
   **Результат:** APR_ENOTIMPL
 
-  **Форма вызова [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1125):**
+  **Форма вызова [`apr_bucket_split_notimpl`](../../docs/core_catalog/bindings/seq.lm2#L1204):**
 
   ```lm2
   seq\apr_util\bucket_split_notimpl(input_data input_point)
@@ -931,13 +931,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_817c715a5d5d94b8).
 
-- [`seq\bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L785)
+- [`seq\bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1118)
 
   Создайте сегмент, ссылаясь на данные в stack.
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L785):**
+  **Форма вызова [`apr_bucket_transient_create`](../../docs/core_catalog/bindings/seq.lm2#L1118):**
 
   ```lm2
   seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
@@ -949,13 +949,13 @@ APR brigade связывает последовательность buckets. Buc
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_335ccf2dc8107726).
 
-- [`seq\bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1187)
+- [`seq\bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1501)
 
   Сделайте так, чтобы ведро, переданное в ведро, ссылалось на данные stack
 
   **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
-  **Форма вызова [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1187):**
+  **Форма вызова [`apr_bucket_transient_make`](../../docs/core_catalog/bindings/seq.lm2#L1501):**
 
   ```lm2
   seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
@@ -973,9 +973,9 @@ APR brigade связывает последовательность buckets. Buc
 | --- | --- |
 | `s`, `z` | В kf_gammap s — параметр формы, z — верхний предел интегрирования регуляризованной нижней неполной гамма-функции P(s, z). |
 
-- [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319)
+- [`seq\kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2720)
 
-  **Форма вызова [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2319):**
+  **Форма вызова [`kf_gammap`](../../docs/core_catalog/bindings/seq.lm2#L2720):**
 
   ```lm2
   seq\klib\kf_gammap(input_s input_z)

@@ -13,17 +13,17 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg3` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+| `arg3` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_add ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_add`](../number.lm2#L13516):**
+**Форма вызова [`extF80M_add`](../number.lm2#L14461):**
 
 ```lm2
 number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
@@ -43,17 +43,17 @@ number\float\softfloat\extF80M_add(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg3` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+| `arg3` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_div ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_div`](../number.lm2#L13523):**
+**Форма вызова [`extF80M_div`](../number.lm2#L14468):**
 
 ```lm2
 number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
@@ -73,16 +73,18 @@ number\float\softfloat\extF80M_div(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_eq ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_eq`](../number.lm2#L12477):**
+**Форма вызова [`extF80M_eq`](../number.lm2#L14826):**
 
 ```lm2
 number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
@@ -102,16 +104,18 @@ number\float\softfloat\extF80M_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_eq_signaling ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_eq_signaling`](../number.lm2#L12483):**
+**Форма вызова [`extF80M_eq_signaling`](../number.lm2#L14832):**
 
 ```lm2
 number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
@@ -131,15 +135,17 @@ number\float\softfloat\extF80M_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_isSignalingNaN ( const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_isSignalingNaN`](../number.lm2#L12516):**
+**Форма вызова [`extF80M_isSignalingNaN`](../number.lm2#L14892):**
 
 ```lm2
 number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
@@ -159,16 +165,18 @@ number\float\softfloat\extF80M_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_le ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_le`](../number.lm2#L12489):**
+**Форма вызова [`extF80M_le`](../number.lm2#L14838):**
 
 ```lm2
 number\float\softfloat\extF80M_le(input_arg1 input_arg2)
@@ -188,16 +196,18 @@ number\float\softfloat\extF80M_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_le_quiet ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_le_quiet`](../number.lm2#L12495):**
+**Форма вызова [`extF80M_le_quiet`](../number.lm2#L14844):**
 
 ```lm2
 number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
@@ -217,16 +227,18 @@ number\float\softfloat\extF80M_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_lt ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_lt`](../number.lm2#L12501):**
+**Форма вызова [`extF80M_lt`](../number.lm2#L14850):**
 
 ```lm2
 number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
@@ -246,16 +258,18 @@ number\float\softfloat\extF80M_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80M_lt_quiet ( const extFloat80_t * , const extFloat80_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80M_lt_quiet`](../number.lm2#L12507):**
+**Форма вызова [`extF80M_lt_quiet`](../number.lm2#L14856):**
 
 ```lm2
 number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
@@ -275,17 +289,17 @@ number\float\softfloat\extF80M_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg3` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+| `arg3` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_mul ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_mul`](../number.lm2#L13530):**
+**Форма вызова [`extF80M_mul`](../number.lm2#L14475):**
 
 ```lm2
 number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
@@ -305,17 +319,17 @@ number\float\softfloat\extF80M_mul(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg3` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+| `arg3` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_rem ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_rem`](../number.lm2#L13537):**
+**Форма вызова [`extF80M_rem`](../number.lm2#L14482):**
 
 ```lm2
 number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
@@ -335,18 +349,18 @@ number\float\softfloat\extF80M_rem(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
-| `arg4` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+| `arg4` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_roundToInt ( const extFloat80_t * , uint_fast8_t , bool , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_roundToInt`](../number.lm2#L13405):**
+**Форма вызова [`extF80M_roundToInt`](../number.lm2#L14579):**
 
 ```lm2
 number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -366,16 +380,16 @@ number\float\softfloat\extF80M_roundToInt(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_sqrt ( const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_sqrt`](../number.lm2#L13555):**
+**Форма вызова [`extF80M_sqrt`](../number.lm2#L14500):**
 
 ```lm2
 number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
@@ -395,17 +409,17 @@ number\float\softfloat\extF80M_sqrt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg3` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@const_extFloat80_t` | — |
+| `arg3` | `@extFloat80_t` | — |
 
 ```c
 void extF80M_sub ( const extFloat80_t * , const extFloat80_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_sub`](../number.lm2#L13544):**
+**Форма вызова [`extF80M_sub`](../number.lm2#L14489):**
 
 ```lm2
 number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
@@ -425,16 +439,16 @@ number\float\softfloat\extF80M_sub(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void extF80M_to_f128M ( const extFloat80_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`extF80M_to_f128M`](../number.lm2#L13566):**
+**Форма вызова [`extF80M_to_f128M`](../number.lm2#L14511):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
@@ -454,15 +468,17 @@ number\float\softfloat\extF80M_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t extF80M_to_f16 ( const extFloat80_t * )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`extF80M_to_f16`](../number.lm2#L12525):**
+**Форма вызова [`extF80M_to_f16`](../number.lm2#L14865):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f16(input_arg1)
@@ -482,15 +498,17 @@ number\float\softfloat\extF80M_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t extF80M_to_f32 ( const extFloat80_t * )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`extF80M_to_f32`](../number.lm2#L12534):**
+**Форма вызова [`extF80M_to_f32`](../number.lm2#L14874):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f32(input_arg1)
@@ -510,15 +528,17 @@ number\float\softfloat\extF80M_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t extF80M_to_f64 ( const extFloat80_t * )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`extF80M_to_f64`](../number.lm2#L12543):**
+**Форма вызова [`extF80M_to_f64`](../number.lm2#L14883):**
 
 ```lm2
 number\float\softfloat\extF80M_to_f64(input_arg1)
@@ -538,17 +558,19 @@ number\float\softfloat\extF80M_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t extF80M_to_i32 ( const extFloat80_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80M_to_i32`](../number.lm2#L13464):**
+**Форма вызова [`extF80M_to_i32`](../number.lm2#L14525):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -568,16 +590,18 @@ number\float\softfloat\extF80M_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t extF80M_to_i32_r_minMag ( const extFloat80_t * , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80M_to_i32_r_minMag`](../number.lm2#L13417):**
+**Форма вызова [`extF80M_to_i32_r_minMag`](../number.lm2#L14415):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -597,17 +621,19 @@ number\float\softfloat\extF80M_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t extF80M_to_i64 ( const extFloat80_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80M_to_i64`](../number.lm2#L13477):**
+**Форма вызова [`extF80M_to_i64`](../number.lm2#L14538):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -627,16 +653,18 @@ number\float\softfloat\extF80M_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t extF80M_to_i64_r_minMag ( const extFloat80_t * , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80M_to_i64_r_minMag`](../number.lm2#L13428):**
+**Форма вызова [`extF80M_to_i64_r_minMag`](../number.lm2#L14426):**
 
 ```lm2
 number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -656,17 +684,19 @@ number\float\softfloat\extF80M_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t extF80M_to_ui32 ( const extFloat80_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80M_to_ui32`](../number.lm2#L13490):**
+**Форма вызова [`extF80M_to_ui32`](../number.lm2#L14551):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -686,16 +716,18 @@ number\float\softfloat\extF80M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t extF80M_to_ui32_r_minMag ( const extFloat80_t * , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80M_to_ui32_r_minMag`](../number.lm2#L13439):**
+**Форма вызова [`extF80M_to_ui32_r_minMag`](../number.lm2#L14437):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -715,17 +747,19 @@ number\float\softfloat\extF80M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t extF80M_to_ui64 ( const extFloat80_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80M_to_ui64`](../number.lm2#L13503):**
+**Форма вызова [`extF80M_to_ui64`](../number.lm2#L14564):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -745,16 +779,18 @@ number\float\softfloat\extF80M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_extFloat80_t_5b946b386c` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t extF80M_to_ui64_r_minMag ( const extFloat80_t * , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80M_to_ui64_r_minMag`](../number.lm2#L13450):**
+**Форма вызова [`extF80M_to_ui64_r_minMag`](../number.lm2#L14448):**
 
 ```lm2
 number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -774,16 +810,18 @@ number\float\softfloat\extF80M_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_add ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_add`](../number.lm2#L11687):**
+**Форма вызова [`extF80_add`](../number.lm2#L12920):**
 
 ```lm2
 number\float\softfloat\extF80_add(input_arg1 input_arg2)
@@ -803,16 +841,18 @@ number\float\softfloat\extF80_add(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_div ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_div`](../number.lm2#L11693):**
+**Форма вызова [`extF80_div`](../number.lm2#L12926):**
 
 ```lm2
 number\float\softfloat\extF80_div(input_arg1 input_arg2)
@@ -832,16 +872,18 @@ number\float\softfloat\extF80_div(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_eq ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_eq`](../number.lm2#L11722):**
+**Форма вызова [`extF80_eq`](../number.lm2#L12955):**
 
 ```lm2
 number\float\softfloat\extF80_eq(input_arg1 input_arg2)
@@ -861,16 +903,18 @@ number\float\softfloat\extF80_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_eq_signaling ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_eq_signaling`](../number.lm2#L11728):**
+**Форма вызова [`extF80_eq_signaling`](../number.lm2#L12961):**
 
 ```lm2
 number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
@@ -890,15 +934,17 @@ number\float\softfloat\extF80_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_isSignalingNaN ( extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_isSignalingNaN`](../number.lm2#L11761):**
+**Форма вызова [`extF80_isSignalingNaN`](../number.lm2#L13030):**
 
 ```lm2
 number\float\softfloat\extF80_isSignalingNaN(input_arg1)
@@ -918,16 +964,18 @@ number\float\softfloat\extF80_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_le ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_le`](../number.lm2#L11734):**
+**Форма вызова [`extF80_le`](../number.lm2#L12967):**
 
 ```lm2
 number\float\softfloat\extF80_le(input_arg1 input_arg2)
@@ -947,16 +995,18 @@ number\float\softfloat\extF80_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_le_quiet ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_le_quiet`](../number.lm2#L11740):**
+**Форма вызова [`extF80_le_quiet`](../number.lm2#L12973):**
 
 ```lm2
 number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
@@ -976,16 +1026,18 @@ number\float\softfloat\extF80_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_lt ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_lt`](../number.lm2#L11746):**
+**Форма вызова [`extF80_lt`](../number.lm2#L12979):**
 
 ```lm2
 number\float\softfloat\extF80_lt(input_arg1 input_arg2)
@@ -1005,16 +1057,18 @@ number\float\softfloat\extF80_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool extF80_lt_quiet ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`extF80_lt_quiet`](../number.lm2#L11752):**
+**Форма вызова [`extF80_lt_quiet`](../number.lm2#L12985):**
 
 ```lm2
 number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
@@ -1034,16 +1088,18 @@ number\float\softfloat\extF80_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_mul ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_mul`](../number.lm2#L11699):**
+**Форма вызова [`extF80_mul`](../number.lm2#L12932):**
 
 ```lm2
 number\float\softfloat\extF80_mul(input_arg1 input_arg2)
@@ -1063,16 +1119,18 @@ number\float\softfloat\extF80_mul(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_rem ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_rem`](../number.lm2#L11705):**
+**Форма вызова [`extF80_rem`](../number.lm2#L12938):**
 
 ```lm2
 number\float\softfloat\extF80_rem(input_arg1 input_arg2)
@@ -1092,17 +1150,19 @@ number\float\softfloat\extF80_rem(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_roundToInt ( extFloat80_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_roundToInt`](../number.lm2#L12784):**
+**Форма вызова [`extF80_roundToInt`](../number.lm2#L13797):**
 
 ```lm2
 number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -1122,15 +1182,17 @@ number\float\softfloat\extF80_roundToInt(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_sqrt ( extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_sqrt`](../number.lm2#L11676):**
+**Форма вызова [`extF80_sqrt`](../number.lm2#L12909):**
 
 ```lm2
 number\float\softfloat\extF80_sqrt(input_arg1)
@@ -1150,16 +1212,18 @@ number\float\softfloat\extF80_sqrt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t extF80_sub ( extFloat80_t , extFloat80_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`extF80_sub`](../number.lm2#L11711):**
+**Форма вызова [`extF80_sub`](../number.lm2#L12944):**
 
 ```lm2
 number\float\softfloat\extF80_sub(input_arg1 input_arg2)
@@ -1179,15 +1243,17 @@ number\float\softfloat\extF80_sub(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t extF80_to_f128 ( extFloat80_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`extF80_to_f128`](../number.lm2#L11770):**
+**Форма вызова [`extF80_to_f128`](../number.lm2#L12994):**
 
 ```lm2
 number\float\softfloat\extF80_to_f128(input_arg1)
@@ -1207,15 +1273,17 @@ number\float\softfloat\extF80_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t extF80_to_f16 ( extFloat80_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`extF80_to_f16`](../number.lm2#L11779):**
+**Форма вызова [`extF80_to_f16`](../number.lm2#L13003):**
 
 ```lm2
 number\float\softfloat\extF80_to_f16(input_arg1)
@@ -1235,15 +1303,17 @@ number\float\softfloat\extF80_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t extF80_to_f32 ( extFloat80_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`extF80_to_f32`](../number.lm2#L11788):**
+**Форма вызова [`extF80_to_f32`](../number.lm2#L13012):**
 
 ```lm2
 number\float\softfloat\extF80_to_f32(input_arg1)
@@ -1263,15 +1333,17 @@ number\float\softfloat\extF80_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
+| `arg1` | `extFloat80_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t extF80_to_f64 ( extFloat80_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`extF80_to_f64`](../number.lm2#L11797):**
+**Форма вызова [`extF80_to_f64`](../number.lm2#L13021):**
 
 ```lm2
 number\float\softfloat\extF80_to_f64(input_arg1)
@@ -1291,17 +1363,19 @@ number\float\softfloat\extF80_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t extF80_to_i32 ( extFloat80_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80_to_i32`](../number.lm2#L12797):**
+**Форма вызова [`extF80_to_i32`](../number.lm2#L13810):**
 
 ```lm2
 number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
@@ -1321,16 +1395,18 @@ number\float\softfloat\extF80_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t extF80_to_i32_r_minMag ( extFloat80_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`extF80_to_i32_r_minMag`](../number.lm2#L12737):**
+**Форма вызова [`extF80_to_i32_r_minMag`](../number.lm2#L13750):**
 
 ```lm2
 number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
@@ -1350,17 +1426,19 @@ number\float\softfloat\extF80_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t extF80_to_i64 ( extFloat80_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80_to_i64`](../number.lm2#L12810):**
+**Форма вызова [`extF80_to_i64`](../number.lm2#L13823):**
 
 ```lm2
 number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
@@ -1380,16 +1458,18 @@ number\float\softfloat\extF80_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t extF80_to_i64_r_minMag ( extFloat80_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`extF80_to_i64_r_minMag`](../number.lm2#L12748):**
+**Форма вызова [`extF80_to_i64_r_minMag`](../number.lm2#L13761):**
 
 ```lm2
 number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
@@ -1409,17 +1489,19 @@ number\float\softfloat\extF80_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t extF80_to_ui32 ( extFloat80_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80_to_ui32`](../number.lm2#L12823):**
+**Форма вызова [`extF80_to_ui32`](../number.lm2#L13836):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -1439,16 +1521,18 @@ number\float\softfloat\extF80_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t extF80_to_ui32_r_minMag ( extFloat80_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`extF80_to_ui32_r_minMag`](../number.lm2#L12759):**
+**Форма вызова [`extF80_to_ui32_r_minMag`](../number.lm2#L13772):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -1468,17 +1552,19 @@ number\float\softfloat\extF80_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t extF80_to_ui64 ( extFloat80_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80_to_ui64`](../number.lm2#L12836):**
+**Форма вызова [`extF80_to_ui64`](../number.lm2#L13849):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -1498,16 +1584,18 @@ number\float\softfloat\extF80_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.extFloat80_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `extFloat80_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t extF80_to_ui64_r_minMag ( extFloat80_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`extF80_to_ui64_r_minMag`](../number.lm2#L12770):**
+**Форма вызова [`extF80_to_ui64_r_minMag`](../number.lm2#L13783):**
 
 ```lm2
 number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -1527,17 +1615,17 @@ number\float\softfloat\extF80_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@float128_t` | — |
 
 ```c
 void f128M_add ( const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_add`](../number.lm2#L13654):**
+**Форма вызова [`f128M_add`](../number.lm2#L14652):**
 
 ```lm2
 number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
@@ -1557,17 +1645,17 @@ number\float\softfloat\f128M_add(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@float128_t` | — |
 
 ```c
 void f128M_div ( const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_div`](../number.lm2#L13661):**
+**Форма вызова [`f128M_div`](../number.lm2#L14659):**
 
 ```lm2
 number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
@@ -1587,16 +1675,18 @@ number\float\softfloat\f128M_div(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_eq ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_eq`](../number.lm2#L12555):**
+**Форма вызова [`f128M_eq`](../number.lm2#L14904):**
 
 ```lm2
 number\float\softfloat\f128M_eq(input_arg1 input_arg2)
@@ -1616,16 +1706,18 @@ number\float\softfloat\f128M_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_eq_signaling ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_eq_signaling`](../number.lm2#L12561):**
+**Форма вызова [`f128M_eq_signaling`](../number.lm2#L14910):**
 
 ```lm2
 number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
@@ -1645,15 +1737,17 @@ number\float\softfloat\f128M_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_isSignalingNaN ( const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_isSignalingNaN`](../number.lm2#L12594):**
+**Форма вызова [`f128M_isSignalingNaN`](../number.lm2#L14970):**
 
 ```lm2
 number\float\softfloat\f128M_isSignalingNaN(input_arg1)
@@ -1673,16 +1767,18 @@ number\float\softfloat\f128M_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_le ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_le`](../number.lm2#L12567):**
+**Форма вызова [`f128M_le`](../number.lm2#L14916):**
 
 ```lm2
 number\float\softfloat\f128M_le(input_arg1 input_arg2)
@@ -1702,16 +1798,18 @@ number\float\softfloat\f128M_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_le_quiet ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_le_quiet`](../number.lm2#L12573):**
+**Форма вызова [`f128M_le_quiet`](../number.lm2#L14922):**
 
 ```lm2
 number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
@@ -1731,16 +1829,18 @@ number\float\softfloat\f128M_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_lt ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_lt`](../number.lm2#L12579):**
+**Форма вызова [`f128M_lt`](../number.lm2#L14928):**
 
 ```lm2
 number\float\softfloat\f128M_lt(input_arg1 input_arg2)
@@ -1760,16 +1860,18 @@ number\float\softfloat\f128M_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128M_lt_quiet ( const float128_t * , const float128_t * )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128M_lt_quiet`](../number.lm2#L12585):**
+**Форма вызова [`f128M_lt_quiet`](../number.lm2#L14934):**
 
 ```lm2
 number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
@@ -1789,17 +1891,17 @@ number\float\softfloat\f128M_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@float128_t` | — |
 
 ```c
 void f128M_mul ( const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_mul`](../number.lm2#L13668):**
+**Форма вызова [`f128M_mul`](../number.lm2#L14666):**
 
 ```lm2
 number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
@@ -1819,18 +1921,18 @@ number\float\softfloat\f128M_mul(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg4` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@const_float128_t` | — |
+| `arg4` | `@float128_t` | — |
 
 ```c
 void f128M_mulAdd ( const float128_t * , const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_mulAdd`](../number.lm2#L13581):**
+**Форма вызова [`f128M_mulAdd`](../number.lm2#L14639):**
 
 ```lm2
 number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1850,17 +1952,17 @@ number\float\softfloat\f128M_mulAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@float128_t` | — |
 
 ```c
 void f128M_rem ( const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_rem`](../number.lm2#L13675):**
+**Форма вызова [`f128M_rem`](../number.lm2#L14673):**
 
 ```lm2
 number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
@@ -1880,18 +1982,18 @@ number\float\softfloat\f128M_rem(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
-| `arg4` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+| `arg4` | `@float128_t` | — |
 
 ```c
 void f128M_roundToInt ( const float128_t * , uint_fast8_t , bool , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_roundToInt`](../number.lm2#L13596):**
+**Форма вызова [`f128M_roundToInt`](../number.lm2#L14770):**
 
 ```lm2
 number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1911,16 +2013,16 @@ number\float\softfloat\f128M_roundToInt(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void f128M_sqrt ( const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_sqrt`](../number.lm2#L13757):**
+**Форма вызова [`f128M_sqrt`](../number.lm2#L14702):**
 
 ```lm2
 number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
@@ -1940,17 +2042,17 @@ number\float\softfloat\f128M_sqrt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg3` | `@c.float128_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@const_float128_t` | — |
+| `arg3` | `@float128_t` | — |
 
 ```c
 void f128M_sub ( const float128_t * , const float128_t * , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_sub`](../number.lm2#L13682):**
+**Форма вызова [`f128M_sub`](../number.lm2#L14680):**
 
 ```lm2
 number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
@@ -1970,16 +2072,16 @@ number\float\softfloat\f128M_sub(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void f128M_to_extF80M ( const float128_t * , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f128M_to_extF80M`](../number.lm2#L13746):**
+**Форма вызова [`f128M_to_extF80M`](../number.lm2#L14691):**
 
 ```lm2
 number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
@@ -1999,15 +2101,17 @@ number\float\softfloat\f128M_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f128M_to_f16 ( const float128_t * )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f128M_to_f16`](../number.lm2#L12603):**
+**Форма вызова [`f128M_to_f16`](../number.lm2#L14943):**
 
 ```lm2
 number\float\softfloat\f128M_to_f16(input_arg1)
@@ -2027,15 +2131,17 @@ number\float\softfloat\f128M_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f128M_to_f32 ( const float128_t * )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f128M_to_f32`](../number.lm2#L12612):**
+**Форма вызова [`f128M_to_f32`](../number.lm2#L14952):**
 
 ```lm2
 number\float\softfloat\f128M_to_f32(input_arg1)
@@ -2055,15 +2161,17 @@ number\float\softfloat\f128M_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
+| `arg1` | `@const_float128_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f128M_to_f64 ( const float128_t * )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f128M_to_f64`](../number.lm2#L12621):**
+**Форма вызова [`f128M_to_f64`](../number.lm2#L14961):**
 
 ```lm2
 number\float\softfloat\f128M_to_f64(input_arg1)
@@ -2083,17 +2191,19 @@ number\float\softfloat\f128M_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f128M_to_i32 ( const float128_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128M_to_i32`](../number.lm2#L13696):**
+**Форма вызова [`f128M_to_i32`](../number.lm2#L14716):**
 
 ```lm2
 number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
@@ -2113,16 +2223,18 @@ number\float\softfloat\f128M_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f128M_to_i32_r_minMag ( const float128_t * , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128M_to_i32_r_minMag`](../number.lm2#L13608):**
+**Форма вызова [`f128M_to_i32_r_minMag`](../number.lm2#L14591):**
 
 ```lm2
 number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
@@ -2142,17 +2254,19 @@ number\float\softfloat\f128M_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f128M_to_i64 ( const float128_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128M_to_i64`](../number.lm2#L13709):**
+**Форма вызова [`f128M_to_i64`](../number.lm2#L14729):**
 
 ```lm2
 number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
@@ -2172,16 +2286,18 @@ number\float\softfloat\f128M_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f128M_to_i64_r_minMag ( const float128_t * , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128M_to_i64_r_minMag`](../number.lm2#L13619):**
+**Форма вызова [`f128M_to_i64_r_minMag`](../number.lm2#L14602):**
 
 ```lm2
 number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
@@ -2201,17 +2317,19 @@ number\float\softfloat\f128M_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f128M_to_ui32 ( const float128_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128M_to_ui32`](../number.lm2#L13722):**
+**Форма вызова [`f128M_to_ui32`](../number.lm2#L14742):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -2231,16 +2349,18 @@ number\float\softfloat\f128M_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f128M_to_ui32_r_minMag ( const float128_t * , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128M_to_ui32_r_minMag`](../number.lm2#L13630):**
+**Форма вызова [`f128M_to_ui32_r_minMag`](../number.lm2#L14613):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -2260,17 +2380,19 @@ number\float\softfloat\f128M_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f128M_to_ui64 ( const float128_t * , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128M_to_ui64`](../number.lm2#L13735):**
+**Форма вызова [`f128M_to_ui64`](../number.lm2#L14755):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -2290,16 +2412,18 @@ number\float\softfloat\f128M_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_numeric_extra_softfloat_readonly_float128_t_fa25683a22` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `@const_float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f128M_to_ui64_r_minMag ( const float128_t * , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128M_to_ui64_r_minMag`](../number.lm2#L13641):**
+**Форма вызова [`f128M_to_ui64_r_minMag`](../number.lm2#L14624):**
 
 ```lm2
 number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -2319,16 +2443,18 @@ number\float\softfloat\f128M_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_add ( float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_add`](../number.lm2#L11818):**
+**Форма вызова [`f128_add`](../number.lm2#L13061):**
 
 ```lm2
 number\float\softfloat\f128_add(input_arg1 input_arg2)
@@ -2348,16 +2474,18 @@ number\float\softfloat\f128_add(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_div ( float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_div`](../number.lm2#L11824):**
+**Форма вызова [`f128_div`](../number.lm2#L13067):**
 
 ```lm2
 number\float\softfloat\f128_div(input_arg1 input_arg2)
@@ -2377,16 +2505,18 @@ number\float\softfloat\f128_div(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_eq ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_eq`](../number.lm2#L11866):**
+**Форма вызова [`f128_eq`](../number.lm2#L13109):**
 
 ```lm2
 number\float\softfloat\f128_eq(input_arg1 input_arg2)
@@ -2406,16 +2536,18 @@ number\float\softfloat\f128_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_eq_signaling ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_eq_signaling`](../number.lm2#L11872):**
+**Форма вызова [`f128_eq_signaling`](../number.lm2#L13115):**
 
 ```lm2
 number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
@@ -2435,15 +2567,17 @@ number\float\softfloat\f128_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_isSignalingNaN ( float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_isSignalingNaN`](../number.lm2#L11905):**
+**Форма вызова [`f128_isSignalingNaN`](../number.lm2#L13184):**
 
 ```lm2
 number\float\softfloat\f128_isSignalingNaN(input_arg1)
@@ -2463,16 +2597,18 @@ number\float\softfloat\f128_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_le ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_le`](../number.lm2#L11878):**
+**Форма вызова [`f128_le`](../number.lm2#L13121):**
 
 ```lm2
 number\float\softfloat\f128_le(input_arg1 input_arg2)
@@ -2492,16 +2628,18 @@ number\float\softfloat\f128_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_le_quiet ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_le_quiet`](../number.lm2#L11884):**
+**Форма вызова [`f128_le_quiet`](../number.lm2#L13127):**
 
 ```lm2
 number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
@@ -2521,16 +2659,18 @@ number\float\softfloat\f128_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_lt ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_lt`](../number.lm2#L11890):**
+**Форма вызова [`f128_lt`](../number.lm2#L13133):**
 
 ```lm2
 number\float\softfloat\f128_lt(input_arg1 input_arg2)
@@ -2550,16 +2690,18 @@ number\float\softfloat\f128_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f128_lt_quiet ( float128_t , float128_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f128_lt_quiet`](../number.lm2#L11896):**
+**Форма вызова [`f128_lt_quiet`](../number.lm2#L13139):**
 
 ```lm2
 number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
@@ -2579,16 +2721,18 @@ number\float\softfloat\f128_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_mul ( float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_mul`](../number.lm2#L11830):**
+**Форма вызова [`f128_mul`](../number.lm2#L13073):**
 
 ```lm2
 number\float\softfloat\f128_mul(input_arg1 input_arg2)
@@ -2608,17 +2752,19 @@ number\float\softfloat\f128_mul(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
-| `arg3` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+| `arg3` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_mulAdd ( float128_t , float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_mulAdd`](../number.lm2#L11855):**
+**Форма вызова [`f128_mulAdd`](../number.lm2#L13098):**
 
 ```lm2
 number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -2638,16 +2784,18 @@ number\float\softfloat\f128_mulAdd(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_rem ( float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_rem`](../number.lm2#L11836):**
+**Форма вызова [`f128_rem`](../number.lm2#L13079):**
 
 ```lm2
 number\float\softfloat\f128_rem(input_arg1 input_arg2)
@@ -2667,17 +2815,19 @@ number\float\softfloat\f128_rem(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_roundToInt ( float128_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_roundToInt`](../number.lm2#L12895):**
+**Форма вызова [`f128_roundToInt`](../number.lm2#L13908):**
 
 ```lm2
 number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -2697,15 +2847,17 @@ number\float\softfloat\f128_roundToInt(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_sqrt ( float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_sqrt`](../number.lm2#L11807):**
+**Форма вызова [`f128_sqrt`](../number.lm2#L13050):**
 
 ```lm2
 number\float\softfloat\f128_sqrt(input_arg1)
@@ -2725,16 +2877,18 @@ number\float\softfloat\f128_sqrt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `float128_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f128_sub ( float128_t , float128_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f128_sub`](../number.lm2#L11842):**
+**Форма вызова [`f128_sub`](../number.lm2#L13085):**
 
 ```lm2
 number\float\softfloat\f128_sub(input_arg1 input_arg2)
@@ -2754,15 +2908,17 @@ number\float\softfloat\f128_sub(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t f128_to_extF80 ( float128_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f128_to_extF80`](../number.lm2#L11914):**
+**Форма вызова [`f128_to_extF80`](../number.lm2#L13148):**
 
 ```lm2
 number\float\softfloat\f128_to_extF80(input_arg1)
@@ -2782,15 +2938,17 @@ number\float\softfloat\f128_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f128_to_f16 ( float128_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f128_to_f16`](../number.lm2#L11923):**
+**Форма вызова [`f128_to_f16`](../number.lm2#L13157):**
 
 ```lm2
 number\float\softfloat\f128_to_f16(input_arg1)
@@ -2810,15 +2968,17 @@ number\float\softfloat\f128_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f128_to_f32 ( float128_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f128_to_f32`](../number.lm2#L11932):**
+**Форма вызова [`f128_to_f32`](../number.lm2#L13166):**
 
 ```lm2
 number\float\softfloat\f128_to_f32(input_arg1)
@@ -2838,15 +2998,17 @@ number\float\softfloat\f128_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
+| `arg1` | `float128_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f128_to_f64 ( float128_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f128_to_f64`](../number.lm2#L11941):**
+**Форма вызова [`f128_to_f64`](../number.lm2#L13175):**
 
 ```lm2
 number\float\softfloat\f128_to_f64(input_arg1)
@@ -2866,17 +3028,19 @@ number\float\softfloat\f128_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f128_to_i32 ( float128_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128_to_i32`](../number.lm2#L12908):**
+**Форма вызова [`f128_to_i32`](../number.lm2#L13921):**
 
 ```lm2
 number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
@@ -2896,16 +3060,18 @@ number\float\softfloat\f128_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f128_to_i32_r_minMag ( float128_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f128_to_i32_r_minMag`](../number.lm2#L12848):**
+**Форма вызова [`f128_to_i32_r_minMag`](../number.lm2#L13861):**
 
 ```lm2
 number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
@@ -2925,17 +3091,19 @@ number\float\softfloat\f128_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f128_to_i64 ( float128_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128_to_i64`](../number.lm2#L12921):**
+**Форма вызова [`f128_to_i64`](../number.lm2#L13934):**
 
 ```lm2
 number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
@@ -2955,16 +3123,18 @@ number\float\softfloat\f128_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f128_to_i64_r_minMag ( float128_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f128_to_i64_r_minMag`](../number.lm2#L12859):**
+**Форма вызова [`f128_to_i64_r_minMag`](../number.lm2#L13872):**
 
 ```lm2
 number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
@@ -2984,17 +3154,19 @@ number\float\softfloat\f128_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f128_to_ui32 ( float128_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128_to_ui32`](../number.lm2#L12934):**
+**Форма вызова [`f128_to_ui32`](../number.lm2#L13947):**
 
 ```lm2
 number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -3014,16 +3186,18 @@ number\float\softfloat\f128_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f128_to_ui32_r_minMag ( float128_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f128_to_ui32_r_minMag`](../number.lm2#L12870):**
+**Форма вызова [`f128_to_ui32_r_minMag`](../number.lm2#L13883):**
 
 ```lm2
 number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -3043,17 +3217,19 @@ number\float\softfloat\f128_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f128_to_ui64 ( float128_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128_to_ui64`](../number.lm2#L12947):**
+**Форма вызова [`f128_to_ui64`](../number.lm2#L13960):**
 
 ```lm2
 number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -3073,16 +3249,18 @@ number\float\softfloat\f128_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float128_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float128_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f128_to_ui64_r_minMag ( float128_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f128_to_ui64_r_minMag`](../number.lm2#L12881):**
+**Форма вызова [`f128_to_ui64_r_minMag`](../number.lm2#L13894):**
 
 ```lm2
 number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -3102,16 +3280,18 @@ number\float\softfloat\f128_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_add ( float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_add`](../number.lm2#L11962):**
+**Форма вызова [`f16_add`](../number.lm2#L13215):**
 
 ```lm2
 number\float\softfloat\f16_add(input_arg1 input_arg2)
@@ -3131,16 +3311,18 @@ number\float\softfloat\f16_add(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_div ( float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_div`](../number.lm2#L11968):**
+**Форма вызова [`f16_div`](../number.lm2#L13221):**
 
 ```lm2
 number\float\softfloat\f16_div(input_arg1 input_arg2)
@@ -3160,16 +3342,18 @@ number\float\softfloat\f16_div(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_eq ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_eq`](../number.lm2#L12010):**
+**Форма вызова [`f16_eq`](../number.lm2#L13263):**
 
 ```lm2
 number\float\softfloat\f16_eq(input_arg1 input_arg2)
@@ -3189,16 +3373,18 @@ number\float\softfloat\f16_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_eq_signaling ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_eq_signaling`](../number.lm2#L12016):**
+**Форма вызова [`f16_eq_signaling`](../number.lm2#L13269):**
 
 ```lm2
 number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
@@ -3218,15 +3404,17 @@ number\float\softfloat\f16_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_isSignalingNaN ( float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_isSignalingNaN`](../number.lm2#L12049):**
+**Форма вызова [`f16_isSignalingNaN`](../number.lm2#L13338):**
 
 ```lm2
 number\float\softfloat\f16_isSignalingNaN(input_arg1)
@@ -3246,16 +3434,18 @@ number\float\softfloat\f16_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_le ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_le`](../number.lm2#L12022):**
+**Форма вызова [`f16_le`](../number.lm2#L13275):**
 
 ```lm2
 number\float\softfloat\f16_le(input_arg1 input_arg2)
@@ -3275,16 +3465,18 @@ number\float\softfloat\f16_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_le_quiet ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_le_quiet`](../number.lm2#L12028):**
+**Форма вызова [`f16_le_quiet`](../number.lm2#L13281):**
 
 ```lm2
 number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
@@ -3304,16 +3496,18 @@ number\float\softfloat\f16_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_lt ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_lt`](../number.lm2#L12034):**
+**Форма вызова [`f16_lt`](../number.lm2#L13287):**
 
 ```lm2
 number\float\softfloat\f16_lt(input_arg1 input_arg2)
@@ -3333,16 +3527,18 @@ number\float\softfloat\f16_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f16_lt_quiet ( float16_t , float16_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f16_lt_quiet`](../number.lm2#L12040):**
+**Форма вызова [`f16_lt_quiet`](../number.lm2#L13293):**
 
 ```lm2
 number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
@@ -3362,16 +3558,18 @@ number\float\softfloat\f16_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_mul ( float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_mul`](../number.lm2#L11974):**
+**Форма вызова [`f16_mul`](../number.lm2#L13227):**
 
 ```lm2
 number\float\softfloat\f16_mul(input_arg1 input_arg2)
@@ -3391,17 +3589,19 @@ number\float\softfloat\f16_mul(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
-| `arg3` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+| `arg3` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_mulAdd ( float16_t , float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_mulAdd`](../number.lm2#L11999):**
+**Форма вызова [`f16_mulAdd`](../number.lm2#L13252):**
 
 ```lm2
 number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -3421,16 +3621,18 @@ number\float\softfloat\f16_mulAdd(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_rem ( float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_rem`](../number.lm2#L11980):**
+**Форма вызова [`f16_rem`](../number.lm2#L13233):**
 
 ```lm2
 number\float\softfloat\f16_rem(input_arg1 input_arg2)
@@ -3450,17 +3652,19 @@ number\float\softfloat\f16_rem(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_roundToInt ( float16_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_roundToInt`](../number.lm2#L13006):**
+**Форма вызова [`f16_roundToInt`](../number.lm2#L14041):**
 
 ```lm2
 number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -3480,15 +3684,17 @@ number\float\softfloat\f16_roundToInt(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_sqrt ( float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_sqrt`](../number.lm2#L11951):**
+**Форма вызова [`f16_sqrt`](../number.lm2#L13204):**
 
 ```lm2
 number\float\softfloat\f16_sqrt(input_arg1)
@@ -3508,16 +3714,18 @@ number\float\softfloat\f16_sqrt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `float16_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f16_sub ( float16_t , float16_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f16_sub`](../number.lm2#L11986):**
+**Форма вызова [`f16_sub`](../number.lm2#L13239):**
 
 ```lm2
 number\float\softfloat\f16_sub(input_arg1 input_arg2)
@@ -3537,15 +3745,17 @@ number\float\softfloat\f16_sub(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t f16_to_extF80 ( float16_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f16_to_extF80`](../number.lm2#L12058):**
+**Форма вызова [`f16_to_extF80`](../number.lm2#L13302):**
 
 ```lm2
 number\float\softfloat\f16_to_extF80(input_arg1)
@@ -3565,16 +3775,16 @@ number\float\softfloat\f16_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void f16_to_extF80M ( float16_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f16_to_extF80M`](../number.lm2#L13069):**
+**Форма вызова [`f16_to_extF80M`](../number.lm2#L14016):**
 
 ```lm2
 number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
@@ -3594,15 +3804,17 @@ number\float\softfloat\f16_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f16_to_f128 ( float16_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f16_to_f128`](../number.lm2#L12067):**
+**Форма вызова [`f16_to_f128`](../number.lm2#L13311):**
 
 ```lm2
 number\float\softfloat\f16_to_f128(input_arg1)
@@ -3622,16 +3834,16 @@ number\float\softfloat\f16_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void f16_to_f128M ( float16_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f16_to_f128M`](../number.lm2#L13080):**
+**Форма вызова [`f16_to_f128M`](../number.lm2#L14027):**
 
 ```lm2
 number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
@@ -3651,15 +3863,17 @@ number\float\softfloat\f16_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f16_to_f32 ( float16_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f16_to_f32`](../number.lm2#L12076):**
+**Форма вызова [`f16_to_f32`](../number.lm2#L13320):**
 
 ```lm2
 number\float\softfloat\f16_to_f32(input_arg1)
@@ -3679,15 +3893,17 @@ number\float\softfloat\f16_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
+| `arg1` | `float16_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f16_to_f64 ( float16_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f16_to_f64`](../number.lm2#L12085):**
+**Форма вызова [`f16_to_f64`](../number.lm2#L13329):**
 
 ```lm2
 number\float\softfloat\f16_to_f64(input_arg1)
@@ -3707,17 +3923,19 @@ number\float\softfloat\f16_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f16_to_i32 ( float16_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f16_to_i32`](../number.lm2#L13019):**
+**Форма вызова [`f16_to_i32`](../number.lm2#L14054):**
 
 ```lm2
 number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
@@ -3737,16 +3955,18 @@ number\float\softfloat\f16_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f16_to_i32_r_minMag ( float16_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f16_to_i32_r_minMag`](../number.lm2#L12959):**
+**Форма вызова [`f16_to_i32_r_minMag`](../number.lm2#L13972):**
 
 ```lm2
 number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
@@ -3766,17 +3986,19 @@ number\float\softfloat\f16_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f16_to_i64 ( float16_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f16_to_i64`](../number.lm2#L13032):**
+**Форма вызова [`f16_to_i64`](../number.lm2#L14067):**
 
 ```lm2
 number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
@@ -3796,16 +4018,18 @@ number\float\softfloat\f16_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f16_to_i64_r_minMag ( float16_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f16_to_i64_r_minMag`](../number.lm2#L12970):**
+**Форма вызова [`f16_to_i64_r_minMag`](../number.lm2#L13983):**
 
 ```lm2
 number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
@@ -3825,17 +4049,19 @@ number\float\softfloat\f16_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f16_to_ui32 ( float16_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f16_to_ui32`](../number.lm2#L13045):**
+**Форма вызова [`f16_to_ui32`](../number.lm2#L14080):**
 
 ```lm2
 number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -3855,16 +4081,18 @@ number\float\softfloat\f16_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f16_to_ui32_r_minMag ( float16_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f16_to_ui32_r_minMag`](../number.lm2#L12981):**
+**Форма вызова [`f16_to_ui32_r_minMag`](../number.lm2#L13994):**
 
 ```lm2
 number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -3884,17 +4112,19 @@ number\float\softfloat\f16_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f16_to_ui64 ( float16_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f16_to_ui64`](../number.lm2#L13058):**
+**Форма вызова [`f16_to_ui64`](../number.lm2#L14093):**
 
 ```lm2
 number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -3914,16 +4144,18 @@ number\float\softfloat\f16_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float16_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float16_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f16_to_ui64_r_minMag ( float16_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f16_to_ui64_r_minMag`](../number.lm2#L12992):**
+**Форма вызова [`f16_to_ui64_r_minMag`](../number.lm2#L14005):**
 
 ```lm2
 number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -3943,16 +4175,18 @@ number\float\softfloat\f16_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_add ( float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_add`](../number.lm2#L12106):**
+**Форма вызова [`f32_add`](../number.lm2#L13369):**
 
 ```lm2
 number\float\softfloat\f32_add(input_arg1 input_arg2)
@@ -3972,16 +4206,18 @@ number\float\softfloat\f32_add(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_div ( float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_div`](../number.lm2#L12112):**
+**Форма вызова [`f32_div`](../number.lm2#L13375):**
 
 ```lm2
 number\float\softfloat\f32_div(input_arg1 input_arg2)
@@ -4001,16 +4237,18 @@ number\float\softfloat\f32_div(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_eq ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_eq`](../number.lm2#L12154):**
+**Форма вызова [`f32_eq`](../number.lm2#L13417):**
 
 ```lm2
 number\float\softfloat\f32_eq(input_arg1 input_arg2)
@@ -4030,16 +4268,18 @@ number\float\softfloat\f32_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_eq_signaling ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_eq_signaling`](../number.lm2#L12160):**
+**Форма вызова [`f32_eq_signaling`](../number.lm2#L13423):**
 
 ```lm2
 number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
@@ -4059,15 +4299,17 @@ number\float\softfloat\f32_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_isSignalingNaN ( float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_isSignalingNaN`](../number.lm2#L12193):**
+**Форма вызова [`f32_isSignalingNaN`](../number.lm2#L13492):**
 
 ```lm2
 number\float\softfloat\f32_isSignalingNaN(input_arg1)
@@ -4087,16 +4329,18 @@ number\float\softfloat\f32_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_le ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_le`](../number.lm2#L12166):**
+**Форма вызова [`f32_le`](../number.lm2#L13429):**
 
 ```lm2
 number\float\softfloat\f32_le(input_arg1 input_arg2)
@@ -4116,16 +4360,18 @@ number\float\softfloat\f32_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_le_quiet ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_le_quiet`](../number.lm2#L12172):**
+**Форма вызова [`f32_le_quiet`](../number.lm2#L13435):**
 
 ```lm2
 number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
@@ -4145,16 +4391,18 @@ number\float\softfloat\f32_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_lt ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_lt`](../number.lm2#L12178):**
+**Форма вызова [`f32_lt`](../number.lm2#L13441):**
 
 ```lm2
 number\float\softfloat\f32_lt(input_arg1 input_arg2)
@@ -4174,16 +4422,18 @@ number\float\softfloat\f32_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f32_lt_quiet ( float32_t , float32_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f32_lt_quiet`](../number.lm2#L12184):**
+**Форма вызова [`f32_lt_quiet`](../number.lm2#L13447):**
 
 ```lm2
 number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
@@ -4203,16 +4453,18 @@ number\float\softfloat\f32_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_mul ( float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_mul`](../number.lm2#L12118):**
+**Форма вызова [`f32_mul`](../number.lm2#L13381):**
 
 ```lm2
 number\float\softfloat\f32_mul(input_arg1 input_arg2)
@@ -4232,17 +4484,19 @@ number\float\softfloat\f32_mul(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
-| `arg3` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+| `arg3` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_mulAdd ( float32_t , float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_mulAdd`](../number.lm2#L12143):**
+**Форма вызова [`f32_mulAdd`](../number.lm2#L13406):**
 
 ```lm2
 number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -4262,16 +4516,18 @@ number\float\softfloat\f32_mulAdd(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_rem ( float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_rem`](../number.lm2#L12124):**
+**Форма вызова [`f32_rem`](../number.lm2#L13387):**
 
 ```lm2
 number\float\softfloat\f32_rem(input_arg1 input_arg2)
@@ -4291,17 +4547,19 @@ number\float\softfloat\f32_rem(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_roundToInt ( float32_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_roundToInt`](../number.lm2#L13139):**
+**Форма вызова [`f32_roundToInt`](../number.lm2#L14174):**
 
 ```lm2
 number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -4321,15 +4579,17 @@ number\float\softfloat\f32_roundToInt(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_sqrt ( float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_sqrt`](../number.lm2#L12095):**
+**Форма вызова [`f32_sqrt`](../number.lm2#L13358):**
 
 ```lm2
 number\float\softfloat\f32_sqrt(input_arg1)
@@ -4349,16 +4609,18 @@ number\float\softfloat\f32_sqrt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `float32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f32_sub ( float32_t , float32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f32_sub`](../number.lm2#L12130):**
+**Форма вызова [`f32_sub`](../number.lm2#L13393):**
 
 ```lm2
 number\float\softfloat\f32_sub(input_arg1 input_arg2)
@@ -4378,15 +4640,17 @@ number\float\softfloat\f32_sub(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t f32_to_extF80 ( float32_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f32_to_extF80`](../number.lm2#L12202):**
+**Форма вызова [`f32_to_extF80`](../number.lm2#L13456):**
 
 ```lm2
 number\float\softfloat\f32_to_extF80(input_arg1)
@@ -4406,16 +4670,16 @@ number\float\softfloat\f32_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void f32_to_extF80M ( float32_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f32_to_extF80M`](../number.lm2#L13202):**
+**Форма вызова [`f32_to_extF80M`](../number.lm2#L14149):**
 
 ```lm2
 number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
@@ -4435,15 +4699,17 @@ number\float\softfloat\f32_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f32_to_f128 ( float32_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f32_to_f128`](../number.lm2#L12211):**
+**Форма вызова [`f32_to_f128`](../number.lm2#L13465):**
 
 ```lm2
 number\float\softfloat\f32_to_f128(input_arg1)
@@ -4463,16 +4729,16 @@ number\float\softfloat\f32_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void f32_to_f128M ( float32_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f32_to_f128M`](../number.lm2#L13213):**
+**Форма вызова [`f32_to_f128M`](../number.lm2#L14160):**
 
 ```lm2
 number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
@@ -4492,15 +4758,17 @@ number\float\softfloat\f32_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f32_to_f16 ( float32_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f32_to_f16`](../number.lm2#L12220):**
+**Форма вызова [`f32_to_f16`](../number.lm2#L13474):**
 
 ```lm2
 number\float\softfloat\f32_to_f16(input_arg1)
@@ -4520,15 +4788,17 @@ number\float\softfloat\f32_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
+| `arg1` | `float32_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f32_to_f64 ( float32_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f32_to_f64`](../number.lm2#L12229):**
+**Форма вызова [`f32_to_f64`](../number.lm2#L13483):**
 
 ```lm2
 number\float\softfloat\f32_to_f64(input_arg1)
@@ -4548,17 +4818,19 @@ number\float\softfloat\f32_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f32_to_i32 ( float32_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f32_to_i32`](../number.lm2#L13152):**
+**Форма вызова [`f32_to_i32`](../number.lm2#L14187):**
 
 ```lm2
 number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
@@ -4578,16 +4850,18 @@ number\float\softfloat\f32_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f32_to_i32_r_minMag ( float32_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f32_to_i32_r_minMag`](../number.lm2#L13092):**
+**Форма вызова [`f32_to_i32_r_minMag`](../number.lm2#L14105):**
 
 ```lm2
 number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
@@ -4607,17 +4881,19 @@ number\float\softfloat\f32_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f32_to_i64 ( float32_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f32_to_i64`](../number.lm2#L13165):**
+**Форма вызова [`f32_to_i64`](../number.lm2#L14200):**
 
 ```lm2
 number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
@@ -4637,16 +4913,18 @@ number\float\softfloat\f32_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f32_to_i64_r_minMag ( float32_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f32_to_i64_r_minMag`](../number.lm2#L13103):**
+**Форма вызова [`f32_to_i64_r_minMag`](../number.lm2#L14116):**
 
 ```lm2
 number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
@@ -4666,17 +4944,19 @@ number\float\softfloat\f32_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f32_to_ui32 ( float32_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f32_to_ui32`](../number.lm2#L13178):**
+**Форма вызова [`f32_to_ui32`](../number.lm2#L14213):**
 
 ```lm2
 number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -4696,16 +4976,18 @@ number\float\softfloat\f32_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f32_to_ui32_r_minMag ( float32_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f32_to_ui32_r_minMag`](../number.lm2#L13114):**
+**Форма вызова [`f32_to_ui32_r_minMag`](../number.lm2#L14127):**
 
 ```lm2
 number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -4725,17 +5007,19 @@ number\float\softfloat\f32_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f32_to_ui64 ( float32_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f32_to_ui64`](../number.lm2#L13191):**
+**Форма вызова [`f32_to_ui64`](../number.lm2#L14226):**
 
 ```lm2
 number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -4755,16 +5039,18 @@ number\float\softfloat\f32_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float32_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float32_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f32_to_ui64_r_minMag ( float32_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f32_to_ui64_r_minMag`](../number.lm2#L13125):**
+**Форма вызова [`f32_to_ui64_r_minMag`](../number.lm2#L14138):**
 
 ```lm2
 number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -4784,16 +5070,18 @@ number\float\softfloat\f32_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_add ( float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_add`](../number.lm2#L12250):**
+**Форма вызова [`f64_add`](../number.lm2#L13523):**
 
 ```lm2
 number\float\softfloat\f64_add(input_arg1 input_arg2)
@@ -4813,16 +5101,18 @@ number\float\softfloat\f64_add(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_div ( float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_div`](../number.lm2#L12256):**
+**Форма вызова [`f64_div`](../number.lm2#L13529):**
 
 ```lm2
 number\float\softfloat\f64_div(input_arg1 input_arg2)
@@ -4842,16 +5132,18 @@ number\float\softfloat\f64_div(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_eq ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_eq`](../number.lm2#L12298):**
+**Форма вызова [`f64_eq`](../number.lm2#L13571):**
 
 ```lm2
 number\float\softfloat\f64_eq(input_arg1 input_arg2)
@@ -4871,16 +5163,18 @@ number\float\softfloat\f64_eq(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_eq_signaling ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_eq_signaling`](../number.lm2#L12304):**
+**Форма вызова [`f64_eq_signaling`](../number.lm2#L13577):**
 
 ```lm2
 number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
@@ -4900,15 +5194,17 @@ number\float\softfloat\f64_eq_signaling(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_isSignalingNaN ( float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_isSignalingNaN`](../number.lm2#L12337):**
+**Форма вызова [`f64_isSignalingNaN`](../number.lm2#L13646):**
 
 ```lm2
 number\float\softfloat\f64_isSignalingNaN(input_arg1)
@@ -4928,16 +5224,18 @@ number\float\softfloat\f64_isSignalingNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_le ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_le`](../number.lm2#L12310):**
+**Форма вызова [`f64_le`](../number.lm2#L13583):**
 
 ```lm2
 number\float\softfloat\f64_le(input_arg1 input_arg2)
@@ -4957,16 +5255,18 @@ number\float\softfloat\f64_le(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_le_quiet ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_le_quiet`](../number.lm2#L12316):**
+**Форма вызова [`f64_le_quiet`](../number.lm2#L13589):**
 
 ```lm2
 number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
@@ -4986,16 +5286,18 @@ number\float\softfloat\f64_le_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_lt ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_lt`](../number.lm2#L12322):**
+**Форма вызова [`f64_lt`](../number.lm2#L13595):**
 
 ```lm2
 number\float\softfloat\f64_lt(input_arg1 input_arg2)
@@ -5015,16 +5317,18 @@ number\float\softfloat\f64_lt(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool f64_lt_quiet ( float64_t , float64_t )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`f64_lt_quiet`](../number.lm2#L12328):**
+**Форма вызова [`f64_lt_quiet`](../number.lm2#L13601):**
 
 ```lm2
 number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
@@ -5044,16 +5348,18 @@ number\float\softfloat\f64_lt_quiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_mul ( float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_mul`](../number.lm2#L12262):**
+**Форма вызова [`f64_mul`](../number.lm2#L13535):**
 
 ```lm2
 number\float\softfloat\f64_mul(input_arg1 input_arg2)
@@ -5073,17 +5379,19 @@ number\float\softfloat\f64_mul(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
-| `arg3` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+| `arg3` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_mulAdd ( float64_t , float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_mulAdd`](../number.lm2#L12287):**
+**Форма вызова [`f64_mulAdd`](../number.lm2#L13560):**
 
 ```lm2
 number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
@@ -5103,16 +5411,18 @@ number\float\softfloat\f64_mulAdd(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_rem ( float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_rem`](../number.lm2#L12268):**
+**Форма вызова [`f64_rem`](../number.lm2#L13541):**
 
 ```lm2
 number\float\softfloat\f64_rem(input_arg1 input_arg2)
@@ -5132,17 +5442,19 @@ number\float\softfloat\f64_rem(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_roundToInt ( float64_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_roundToInt`](../number.lm2#L13272):**
+**Форма вызова [`f64_roundToInt`](../number.lm2#L14307):**
 
 ```lm2
 number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
@@ -5162,15 +5474,17 @@ number\float\softfloat\f64_roundToInt(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_sqrt ( float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_sqrt`](../number.lm2#L12239):**
+**Форма вызова [`f64_sqrt`](../number.lm2#L13512):**
 
 ```lm2
 number\float\softfloat\f64_sqrt(input_arg1)
@@ -5190,16 +5504,18 @@ number\float\softfloat\f64_sqrt(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `float64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t f64_sub ( float64_t , float64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`f64_sub`](../number.lm2#L12274):**
+**Форма вызова [`f64_sub`](../number.lm2#L13547):**
 
 ```lm2
 number\float\softfloat\f64_sub(input_arg1 input_arg2)
@@ -5219,15 +5535,17 @@ number\float\softfloat\f64_sub(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t f64_to_extF80 ( float64_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`f64_to_extF80`](../number.lm2#L12346):**
+**Форма вызова [`f64_to_extF80`](../number.lm2#L13610):**
 
 ```lm2
 number\float\softfloat\f64_to_extF80(input_arg1)
@@ -5247,16 +5565,16 @@ number\float\softfloat\f64_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void f64_to_extF80M ( float64_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f64_to_extF80M`](../number.lm2#L13335):**
+**Форма вызова [`f64_to_extF80M`](../number.lm2#L14282):**
 
 ```lm2
 number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
@@ -5276,15 +5594,17 @@ number\float\softfloat\f64_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t f64_to_f128 ( float64_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`f64_to_f128`](../number.lm2#L12355):**
+**Форма вызова [`f64_to_f128`](../number.lm2#L13619):**
 
 ```lm2
 number\float\softfloat\f64_to_f128(input_arg1)
@@ -5304,16 +5624,16 @@ number\float\softfloat\f64_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void f64_to_f128M ( float64_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`f64_to_f128M`](../number.lm2#L13346):**
+**Форма вызова [`f64_to_f128M`](../number.lm2#L14293):**
 
 ```lm2
 number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
@@ -5333,15 +5653,17 @@ number\float\softfloat\f64_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t f64_to_f16 ( float64_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`f64_to_f16`](../number.lm2#L12364):**
+**Форма вызова [`f64_to_f16`](../number.lm2#L13628):**
 
 ```lm2
 number\float\softfloat\f64_to_f16(input_arg1)
@@ -5361,15 +5683,17 @@ number\float\softfloat\f64_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
+| `arg1` | `float64_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t f64_to_f32 ( float64_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`f64_to_f32`](../number.lm2#L12373):**
+**Форма вызова [`f64_to_f32`](../number.lm2#L13637):**
 
 ```lm2
 number\float\softfloat\f64_to_f32(input_arg1)
@@ -5389,17 +5713,19 @@ number\float\softfloat\f64_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f64_to_i32 ( float64_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f64_to_i32`](../number.lm2#L13285):**
+**Форма вызова [`f64_to_i32`](../number.lm2#L14320):**
 
 ```lm2
 number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
@@ -5419,16 +5745,18 @@ number\float\softfloat\f64_to_i32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast32_t`.
 
 ```c
 int_fast32_t f64_to_i32_r_minMag ( float64_t , bool )
 ```
 
-**Native result:** `int_fast32_t`.
+**Нативный результат:** `int_fast32_t`.
 
-**Форма вызова [`f64_to_i32_r_minMag`](../number.lm2#L13225):**
+**Форма вызова [`f64_to_i32_r_minMag`](../number.lm2#L14238):**
 
 ```lm2
 number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
@@ -5448,17 +5776,19 @@ number\float\softfloat\f64_to_i32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f64_to_i64 ( float64_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f64_to_i64`](../number.lm2#L13298):**
+**Форма вызова [`f64_to_i64`](../number.lm2#L14333):**
 
 ```lm2
 number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
@@ -5478,16 +5808,18 @@ number\float\softfloat\f64_to_i64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `int_fast64_t`.
 
 ```c
 int_fast64_t f64_to_i64_r_minMag ( float64_t , bool )
 ```
 
-**Native result:** `int_fast64_t`.
+**Нативный результат:** `int_fast64_t`.
 
-**Форма вызова [`f64_to_i64_r_minMag`](../number.lm2#L13236):**
+**Форма вызова [`f64_to_i64_r_minMag`](../number.lm2#L14249):**
 
 ```lm2
 number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
@@ -5507,17 +5839,19 @@ number\float\softfloat\f64_to_i64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f64_to_ui32 ( float64_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f64_to_ui32`](../number.lm2#L13311):**
+**Форма вызова [`f64_to_ui32`](../number.lm2#L14346):**
 
 ```lm2
 number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
@@ -5537,16 +5871,18 @@ number\float\softfloat\f64_to_ui32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast32_t`.
 
 ```c
 uint_fast32_t f64_to_ui32_r_minMag ( float64_t , bool )
 ```
 
-**Native result:** `uint_fast32_t`.
+**Нативный результат:** `uint_fast32_t`.
 
-**Форма вызова [`f64_to_ui32_r_minMag`](../number.lm2#L13247):**
+**Форма вызова [`f64_to_ui32_r_minMag`](../number.lm2#L14260):**
 
 ```lm2
 number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
@@ -5566,17 +5902,19 @@ number\float\softfloat\f64_to_ui32_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.uint_fast8_t` | — |
-| `arg3` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `uint_fast8_t` | — |
+| `arg3` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f64_to_ui64 ( float64_t , uint_fast8_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f64_to_ui64`](../number.lm2#L13324):**
+**Форма вызова [`f64_to_ui64`](../number.lm2#L14359):**
 
 ```lm2
 number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
@@ -5596,16 +5934,18 @@ number\float\softfloat\f64_to_ui64(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.float64_t` | — |
-| `arg2` | `c.bool` | — |
+| `arg1` | `float64_t` | — |
+| `arg2` | `native_bool` | — |
+
+**Тип результата LMX:** `uint_fast64_t`.
 
 ```c
 uint_fast64_t f64_to_ui64_r_minMag ( float64_t , bool )
 ```
 
-**Native result:** `uint_fast64_t`.
+**Нативный результат:** `uint_fast64_t`.
 
-**Форма вызова [`f64_to_ui64_r_minMag`](../number.lm2#L13258):**
+**Форма вызова [`f64_to_ui64_r_minMag`](../number.lm2#L14271):**
 
 ```lm2
 number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
@@ -5625,15 +5965,17 @@ number\float\softfloat\f64_to_ui64_r_minMag(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
+| `arg1` | `int32_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t i32_to_extF80 ( int32_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`i32_to_extF80`](../number.lm2#L12383):**
+**Форма вызова [`i32_to_extF80`](../number.lm2#L13656):**
 
 ```lm2
 number\float\softfloat\i32_to_extF80(input_arg1)
@@ -5653,16 +5995,16 @@ number\float\softfloat\i32_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `int32_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void i32_to_extF80M ( int32_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`i32_to_extF80M`](../number.lm2#L13357):**
+**Форма вызова [`i32_to_extF80M`](../number.lm2#L14370):**
 
 ```lm2
 number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
@@ -5682,15 +6024,17 @@ number\float\softfloat\i32_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
+| `arg1` | `int32_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t i32_to_f128 ( int32_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`i32_to_f128`](../number.lm2#L12392):**
+**Форма вызова [`i32_to_f128`](../number.lm2#L13665):**
 
 ```lm2
 number\float\softfloat\i32_to_f128(input_arg1)
@@ -5710,16 +6054,16 @@ number\float\softfloat\i32_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `int32_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void i32_to_f128M ( int32_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`i32_to_f128M`](../number.lm2#L13368):**
+**Форма вызова [`i32_to_f128M`](../number.lm2#L14381):**
 
 ```lm2
 number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
@@ -5739,15 +6083,17 @@ number\float\softfloat\i32_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
+| `arg1` | `int32_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t i32_to_f16 ( int32_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`i32_to_f16`](../number.lm2#L12401):**
+**Форма вызова [`i32_to_f16`](../number.lm2#L13674):**
 
 ```lm2
 number\float\softfloat\i32_to_f16(input_arg1)
@@ -5767,15 +6113,17 @@ number\float\softfloat\i32_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
+| `arg1` | `int32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t i32_to_f32 ( int32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`i32_to_f32`](../number.lm2#L12410):**
+**Форма вызова [`i32_to_f32`](../number.lm2#L13683):**
 
 ```lm2
 number\float\softfloat\i32_to_f32(input_arg1)
@@ -5795,15 +6143,17 @@ number\float\softfloat\i32_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int32_t` | — |
+| `arg1` | `int32_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t i32_to_f64 ( int32_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`i32_to_f64`](../number.lm2#L12419):**
+**Форма вызова [`i32_to_f64`](../number.lm2#L13692):**
 
 ```lm2
 number\float\softfloat\i32_to_f64(input_arg1)
@@ -5823,15 +6173,17 @@ number\float\softfloat\i32_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
+| `arg1` | `int64_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t i64_to_extF80 ( int64_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`i64_to_extF80`](../number.lm2#L12429):**
+**Форма вызова [`i64_to_extF80`](../number.lm2#L13702):**
 
 ```lm2
 number\float\softfloat\i64_to_extF80(input_arg1)
@@ -5851,16 +6203,16 @@ number\float\softfloat\i64_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `int64_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void i64_to_extF80M ( int64_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`i64_to_extF80M`](../number.lm2#L13379):**
+**Форма вызова [`i64_to_extF80M`](../number.lm2#L14392):**
 
 ```lm2
 number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
@@ -5880,15 +6232,17 @@ number\float\softfloat\i64_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
+| `arg1` | `int64_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t i64_to_f128 ( int64_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`i64_to_f128`](../number.lm2#L12438):**
+**Форма вызова [`i64_to_f128`](../number.lm2#L13711):**
 
 ```lm2
 number\float\softfloat\i64_to_f128(input_arg1)
@@ -5908,16 +6262,16 @@ number\float\softfloat\i64_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `int64_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void i64_to_f128M ( int64_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`i64_to_f128M`](../number.lm2#L13390):**
+**Форма вызова [`i64_to_f128M`](../number.lm2#L14403):**
 
 ```lm2
 number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
@@ -5937,15 +6291,17 @@ number\float\softfloat\i64_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
+| `arg1` | `int64_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t i64_to_f16 ( int64_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`i64_to_f16`](../number.lm2#L12447):**
+**Форма вызова [`i64_to_f16`](../number.lm2#L13720):**
 
 ```lm2
 number\float\softfloat\i64_to_f16(input_arg1)
@@ -5965,15 +6321,17 @@ number\float\softfloat\i64_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
+| `arg1` | `int64_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t i64_to_f32 ( int64_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`i64_to_f32`](../number.lm2#L12456):**
+**Форма вызова [`i64_to_f32`](../number.lm2#L13729):**
 
 ```lm2
 number\float\softfloat\i64_to_f32(input_arg1)
@@ -5993,15 +6351,17 @@ number\float\softfloat\i64_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.int64_t` | — |
+| `arg1` | `int64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t i64_to_f64 ( int64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`i64_to_f64`](../number.lm2#L12465):**
+**Форма вызова [`i64_to_f64`](../number.lm2#L13738):**
 
 ```lm2
 number\float\softfloat\i64_to_f64(input_arg1)
@@ -6021,7 +6381,7 @@ number\float\softfloat\i64_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint_fast8_t` | — |
+| `arg1` | `uint_fast8_t` | — |
 
 ```c
 void softfloat_raiseFlags ( uint_fast8_t )
@@ -6029,9 +6389,9 @@ void softfloat_raiseFlags ( uint_fast8_t )
 
 ---------------------------------------------------------------------------- | Вызывает исключения, указанные `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`softfloat_raiseFlags`](../number.lm2#L12725):**
+**Форма вызова [`softfloat_raiseFlags`](../number.lm2#L15074):**
 
 ```lm2
 number\float\softfloat\softfloat_raiseFlags(input_arg1)
@@ -6049,15 +6409,17 @@ number\float\softfloat\softfloat_raiseFlags(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t ui32_to_extF80 ( uint32_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`ui32_to_extF80`](../number.lm2#L12631):**
+**Форма вызова [`ui32_to_extF80`](../number.lm2#L14980):**
 
 ```lm2
 number\float\softfloat\ui32_to_extF80(input_arg1)
@@ -6077,16 +6439,16 @@ number\float\softfloat\ui32_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void ui32_to_extF80M ( uint32_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ui32_to_extF80M`](../number.lm2#L13768):**
+**Форма вызова [`ui32_to_extF80M`](../number.lm2#L14781):**
 
 ```lm2
 number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
@@ -6106,15 +6468,17 @@ number\float\softfloat\ui32_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t ui32_to_f128 ( uint32_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`ui32_to_f128`](../number.lm2#L12640):**
+**Форма вызова [`ui32_to_f128`](../number.lm2#L14989):**
 
 ```lm2
 number\float\softfloat\ui32_to_f128(input_arg1)
@@ -6134,16 +6498,16 @@ number\float\softfloat\ui32_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void ui32_to_f128M ( uint32_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ui32_to_f128M`](../number.lm2#L13779):**
+**Форма вызова [`ui32_to_f128M`](../number.lm2#L14792):**
 
 ```lm2
 number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
@@ -6163,15 +6527,17 @@ number\float\softfloat\ui32_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t ui32_to_f16 ( uint32_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`ui32_to_f16`](../number.lm2#L12649):**
+**Форма вызова [`ui32_to_f16`](../number.lm2#L14998):**
 
 ```lm2
 number\float\softfloat\ui32_to_f16(input_arg1)
@@ -6191,15 +6557,17 @@ number\float\softfloat\ui32_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t ui32_to_f32 ( uint32_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`ui32_to_f32`](../number.lm2#L12658):**
+**Форма вызова [`ui32_to_f32`](../number.lm2#L15007):**
 
 ```lm2
 number\float\softfloat\ui32_to_f32(input_arg1)
@@ -6219,15 +6587,17 @@ number\float\softfloat\ui32_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t ui32_to_f64 ( uint32_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`ui32_to_f64`](../number.lm2#L12667):**
+**Форма вызова [`ui32_to_f64`](../number.lm2#L15016):**
 
 ```lm2
 number\float\softfloat\ui32_to_f64(input_arg1)
@@ -6247,15 +6617,17 @@ number\float\softfloat\ui32_to_f64(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
+| `arg1` | `uint64_t` | — |
+
+**Тип результата LMX:** `extFloat80_t`.
 
 ```c
 extFloat80_t ui64_to_extF80 ( uint64_t )
 ```
 
-**Native result:** `extFloat80_t`.
+**Нативный результат:** `extFloat80_t`.
 
-**Форма вызова [`ui64_to_extF80`](../number.lm2#L12677):**
+**Форма вызова [`ui64_to_extF80`](../number.lm2#L15026):**
 
 ```lm2
 number\float\softfloat\ui64_to_extF80(input_arg1)
@@ -6275,16 +6647,16 @@ number\float\softfloat\ui64_to_extF80(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
-| `arg2` | `@c.extFloat80_t` | — |
+| `arg1` | `uint64_t` | — |
+| `arg2` | `@extFloat80_t` | — |
 
 ```c
 void ui64_to_extF80M ( uint64_t , extFloat80_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ui64_to_extF80M`](../number.lm2#L13790):**
+**Форма вызова [`ui64_to_extF80M`](../number.lm2#L14803):**
 
 ```lm2
 number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
@@ -6304,15 +6676,17 @@ number\float\softfloat\ui64_to_extF80M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
+| `arg1` | `uint64_t` | — |
+
+**Тип результата LMX:** `float128_t`.
 
 ```c
 float128_t ui64_to_f128 ( uint64_t )
 ```
 
-**Native result:** `float128_t`.
+**Нативный результат:** `float128_t`.
 
-**Форма вызова [`ui64_to_f128`](../number.lm2#L12686):**
+**Форма вызова [`ui64_to_f128`](../number.lm2#L15035):**
 
 ```lm2
 number\float\softfloat\ui64_to_f128(input_arg1)
@@ -6332,16 +6706,16 @@ number\float\softfloat\ui64_to_f128(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
-| `arg2` | `@c.float128_t` | — |
+| `arg1` | `uint64_t` | — |
+| `arg2` | `@float128_t` | — |
 
 ```c
 void ui64_to_f128M ( uint64_t , float128_t * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ui64_to_f128M`](../number.lm2#L13801):**
+**Форма вызова [`ui64_to_f128M`](../number.lm2#L14814):**
 
 ```lm2
 number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
@@ -6361,15 +6735,17 @@ number\float\softfloat\ui64_to_f128M(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
+| `arg1` | `uint64_t` | — |
+
+**Тип результата LMX:** `float16_t`.
 
 ```c
 float16_t ui64_to_f16 ( uint64_t )
 ```
 
-**Native result:** `float16_t`.
+**Нативный результат:** `float16_t`.
 
-**Форма вызова [`ui64_to_f16`](../number.lm2#L12695):**
+**Форма вызова [`ui64_to_f16`](../number.lm2#L15044):**
 
 ```lm2
 number\float\softfloat\ui64_to_f16(input_arg1)
@@ -6389,15 +6765,17 @@ number\float\softfloat\ui64_to_f16(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
+| `arg1` | `uint64_t` | — |
+
+**Тип результата LMX:** `float32_t`.
 
 ```c
 float32_t ui64_to_f32 ( uint64_t )
 ```
 
-**Native result:** `float32_t`.
+**Нативный результат:** `float32_t`.
 
-**Форма вызова [`ui64_to_f32`](../number.lm2#L12704):**
+**Форма вызова [`ui64_to_f32`](../number.lm2#L15053):**
 
 ```lm2
 number\float\softfloat\ui64_to_f32(input_arg1)
@@ -6417,15 +6795,17 @@ number\float\softfloat\ui64_to_f32(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint64_t` | — |
+| `arg1` | `uint64_t` | — |
+
+**Тип результата LMX:** `float64_t`.
 
 ```c
 float64_t ui64_to_f64 ( uint64_t )
 ```
 
-**Native result:** `float64_t`.
+**Нативный результат:** `float64_t`.
 
-**Форма вызова [`ui64_to_f64`](../number.lm2#L12713):**
+**Форма вызова [`ui64_to_f64`](../number.lm2#L15062):**
 
 ```lm2
 number\float\softfloat\ui64_to_f64(input_arg1)

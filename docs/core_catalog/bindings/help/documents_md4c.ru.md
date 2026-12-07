@@ -13,12 +13,14 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
-| `input_size` | `c.MD_SIZE` | — |
-| `process_output` | `c.lmx_documents_md4c_void_readonly_MD_CHAR_MD_SIZE_void_5b518aa4b7` | — |
+| `input` | `@const_MD_CHAR` | — |
+| `input_size` | `MD_SIZE` | — |
+| `process_output` | `md_html_process_output_callback` | — |
 | `userdata` | `@` | — |
-| `parser_flags` | `unsigned` | — |
-| `renderer_flags` | `unsigned` | — |
+| `parser_flags` | `uint` | — |
+| `renderer_flags` | `uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )
@@ -37,7 +39,7 @@ callback process_output() вызывается с фрагментами выв�
 
 Возвращает -1 в случае ошибки (если md_parse() завершается неудачно.) Возвращает 0 в случае успеха.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -59,7 +61,7 @@ if(ret != 0) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Markdown из stdin или указанного файла.
 
-**Форма вызова [`md_html`](../document.lm2#L62318):**
+**Форма вызова [`md_html`](../document.lm2#L68719):**
 
 ```lm2
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
@@ -77,10 +79,12 @@ document\markup\md4c\md_html(input_input input_input_size input_process_output i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_documents_md4c_readonly_MD_CHAR_1575fb7c5c` | — |
-| `size` | `c.MD_SIZE` | — |
-| `parser` | `c.lmx_documents_md4c_readonly_MD_PARSER_2815142f06` | — |
+| `text` | `@const_MD_CHAR` | — |
+| `size` | `MD_SIZE` | — |
+| `parser` | `@const_MD_PARSER` | — |
 | `userdata` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )
@@ -94,9 +98,9 @@ int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , 
 ** Публичный API ***
 ******************
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`md_parse`](../document.lm2#L62337):**
+**Форма вызова [`md_parse`](../document.lm2#L68738):**
 
 ```lm2
 document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)

@@ -12,13 +12,13 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L735) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
-| dr_flac | [Справка](../../docs/core_catalog/bindings/media_dr_flac.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L1231) | Декодирование FLAC из явных потоков или памяти. |
-| dr_mp3 | [Справка](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L1823) | Декодирование MPEG-аудиокадров с явным состоянием декодера и PCM-буфером вызывающего. |
-| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2325) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
-| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L37149) | Создание аудиоустройств и обработка PCM с явным владением. |
-| minimp3 | [Справка](../../docs/core_catalog/bindings/media_minimp3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L49866) | Обнаружение и декодирование MPEG-аудио из явных буферов памяти или потоков. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L51449) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| cute_sound | [Справка](../../docs/core_catalog/bindings/bundles_extra_cute_sound.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L905) | Загрузка звуковых источников, воспроизведение и микширование через объекты движка. |
+| dr_flac | [Справка](../../docs/core_catalog/bindings/media_dr_flac.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L1481) | Декодирование FLAC из явных потоков или памяти. |
+| dr_mp3 | [Справка](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2234) | Декодирование MPEG-аудиокадров с явным состоянием декодера и PCM-буфером вызывающего. |
+| dr_wav | [Справка](../../docs/core_catalog/bindings/media_dr_wav.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L2886) | Чтение и запись WAV и преобразование упакованных отсчётов независимо от порядка байтов платформы. |
+| miniaudio | [Справка](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L40077) | Создание аудиоустройств и обработка PCM с явным владением. |
+| minimp3 | [Справка](../../docs/core_catalog/bindings/media_minimp3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L56389) | Обнаружение и декодирование MPEG-аудио из явных буферов памяти или потоков. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L58342) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 <a id="purpose-decoding"></a>
 ## Чтение и декодирование
@@ -35,9 +35,9 @@
 | `ppPCMFramesOut`, `pFrameCountOut` | Выделенный буфер всего декодированного PCM и число PCM-кадров в нём. |
 | `pAvailableFrames`, `pCursor`, `pFormat`, `pChannels`, `pSampleRate`, `pChannelMap`, `channelMapCap` | Места для текущих свойств декодера; позиция и остаток — в PCM-кадрах, `channelMapCap` — вместимость карты каналов. |
 
-- [`audio\ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40698)
+- [`audio\ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43418)
 
-  **Форма вызова [`ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40698):**
+  **Форма вызова [`ma_decoding_backend_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43418):**
 
   ```lm2
   audio\miniaudio\ma_decoding_backend_config_init(input_preferredFormat input_seekPointCount)
@@ -49,9 +49,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_96dc4eaa8fa25a04).
 
-- [`audio\ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L38439)
+- [`audio\ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L43155)
 
-  **Форма вызова [`ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L38439):**
+  **Форма вызова [`ma_decode_file`](../../docs/core_catalog/bindings/audio.lm2#L43155):**
 
   ```lm2
   audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
@@ -59,15 +59,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10120)
+  Источник: [miniaudio.h:10120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10120) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_91b60f0ddd265fcb).
 
-- [`audio\ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46713)
+- [`audio\ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52145)
 
   Помощник для открытия и декодирования файла в выделенный в heap блок memory. Освободите возвращенный pointer с помощью ma_free(). При вводе pConfig должно быть установлено то, что вы хотите. На выходе будет установлено то, что вы получили.
 
-  **Форма вызова [`ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46713):**
+  **Форма вызова [`ma_decode_from_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52145):**
 
   ```lm2
   audio\miniaudio\ma_decode_from_vfs(input_pVFS input_pFilePath input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
@@ -79,9 +79,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a348ed08f04d9605).
 
-- [`audio\ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L40564)
+- [`audio\ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L43264)
 
-  **Форма вызова [`ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L40564):**
+  **Форма вызова [`ma_decode_memory`](../../docs/core_catalog/bindings/audio.lm2#L43264):**
 
   ```lm2
   audio\miniaudio\ma_decode_memory(input_pData input_dataSize input_pConfig input_pFrameCountOut input_ppPCMFramesOut)
@@ -89,11 +89,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10121)
+  Источник: [miniaudio.h:10121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10121) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f5901d21eedef23b).
 
-- [`audio\ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40781)
+- [`audio\ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43505)
 
   **Фрагмент исходного примера:**
 
@@ -115,7 +115,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Указанные пользователем звуковые файлы и устройство вывода. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40781):**
+  **Форма вызова [`ma_decoder_config_init`](../../docs/core_catalog/bindings/audio.lm2#L43505):**
 
   ```lm2
   audio\miniaudio\ma_decoder_config_init(input_outputFormat input_outputChannels input_outputSampleRate)
@@ -127,9 +127,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_20b67e7955ddb3b7).
 
-- [`audio\ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L47196)
+- [`audio\ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L52510)
 
-  **Форма вызова [`ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L47196):**
+  **Форма вызова [`ma_decoder_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L52510):**
 
   ```lm2
   audio\miniaudio\ma_decoder_config_init_default()
@@ -141,11 +141,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_46eb0b0aa08e46d6).
 
-- [`audio\ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L42641)
+- [`audio\ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47741)
 
   Получает количество frame, которые можно прочитать до достижения конца.
 
-  **Форма вызова [`ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L42641):**
+  **Форма вызова [`ma_decoder_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47741):**
 
   ```lm2
   audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
@@ -157,11 +157,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8f2313698877c114).
 
-- [`audio\ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42653)
+- [`audio\ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47754)
 
   Получает текущую позицию курсора чтения в frame PCM.
 
-  **Форма вызова [`ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42653):**
+  **Форма вызова [`ma_decoder_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47754):**
 
   ```lm2
   audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor)
@@ -173,11 +173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f91692c53f2c7b62).
 
-- [`audio\ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42628)
+- [`audio\ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47727)
 
   Получает format выходных данных декодера.
 
-  **Форма вызова [`ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42628):**
+  **Форма вызова [`ma_decoder_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47727):**
 
   ```lm2
   audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
@@ -189,11 +189,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_05d1a92e63d6736c).
 
-- [`audio\ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42665)
+- [`audio\ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47767)
 
   Получает длину декодера в frame PCM.
 
-  **Форма вызова [`ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42665):**
+  **Форма вызова [`ma_decoder_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47767):**
 
   ```lm2
   audio\miniaudio\ma_decoder_get_length_in_pcm_frames(input_pDecoder input_pLength)
@@ -205,9 +205,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f6ef15ef3ff2a9e5).
 
-- [`audio\ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40610)
+- [`audio\ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43329)
 
-  **Форма вызова [`ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L40610):**
+  **Форма вызова [`ma_decoder_init`](../../docs/core_catalog/bindings/audio.lm2#L43329):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init(input_onRead input_onSeek input_pUserData input_pConfig input_pDecoder)
@@ -215,11 +215,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10052)
+  Источник: [miniaudio.h:10052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10052) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2ba8b20bfd0e7977).
 
-- [`audio\ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38410)
+- [`audio\ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L43109)
 
   **Фрагмент исходного примера:**
 
@@ -241,7 +241,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L38410):**
+  **Форма вызова [`ma_decoder_init_file`](../../docs/core_catalog/bindings/audio.lm2#L43109):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init_file(input_pFilePath input_pConfig input_pDecoder)
@@ -253,9 +253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_1cecd47770daf344).
 
-- [`audio\ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40592)
+- [`audio\ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43281)
 
-  **Форма вызова [`ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L40592):**
+  **Форма вызова [`ma_decoder_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L43281):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init_file_w(input_pFilePath input_pConfig input_pDecoder)
@@ -263,13 +263,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10057)
+  Источник: [miniaudio.h:10057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10057) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ab434cf2dc14a3ff).
 
-- [`audio\ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L40546)
+- [`audio\ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L43244)
 
-  **Форма вызова [`ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L40546):**
+  **Форма вызова [`ma_decoder_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L43244):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init_memory(input_pData input_dataSize input_pConfig input_pDecoder)
@@ -277,13 +277,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10053)
+  Источник: [miniaudio.h:10053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10053) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_0581f1c5e110282b).
 
-- [`audio\ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46659)
+- [`audio\ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52106)
 
-  **Форма вызова [`ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L46659):**
+  **Форма вызова [`ma_decoder_init_vfs`](../../docs/core_catalog/bindings/audio.lm2#L52106):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init_vfs(input_pVFS input_pFilePath input_pConfig input_pDecoder)
@@ -291,13 +291,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10054)
+  Источник: [miniaudio.h:10054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10054) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_899020f987b6a9a6).
 
-- [`audio\ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46761)
+- [`audio\ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52199)
 
-  **Форма вызова [`ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L46761):**
+  **Форма вызова [`ma_decoder_init_vfs_w`](../../docs/core_catalog/bindings/audio.lm2#L52199):**
 
   ```lm2
   audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig input_pDecoder)
@@ -305,11 +305,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10055)
+  Источник: [miniaudio.h:10055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10055) · [miniaudio.h:10011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_002ba43ed9701840).
 
-- [`audio\ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42607)
+- [`audio\ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47705)
 
   Считывает frame PCM из данного декодера.
 
@@ -333,7 +333,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42607):**
+  **Форма вызова [`ma_decoder_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47705):**
 
   ```lm2
   audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
@@ -345,11 +345,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b17b92db3bb2d1d9).
 
-- [`audio\ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42590)
+- [`audio\ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47683)
 
   Ищет frame PCM на основе его абсолютного index.
 
-  **Форма вызова [`ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L42590):**
+  **Форма вызова [`ma_decoder_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47683):**
 
   ```lm2
   audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
@@ -361,7 +361,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a10f3dcaf3f9b603).
 
-- [`audio\ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47451)
+- [`audio\ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53885)
 
   Деинициализирует декодер.
 
@@ -385,7 +385,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Unlicense OR MIT-0. Пример не запускался (NOT_RUN). Условия запуска: Аудиофайл пользователя и аудиоустройство воспроизведения. Запуск интерактивный; аудиоустройства при отборе примеров не открывались.
 
-  **Форма вызова [`ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47451):**
+  **Форма вызова [`ma_decoder_uninit`](../../docs/core_catalog/bindings/audio.lm2#L53885):**
 
   ```lm2
   audio\miniaudio\ma_decoder_uninit(input_pDecoder)
@@ -408,7 +408,7 @@
 | `spec`, `audio_buf`, `audio_len` | SDL возвращает формат, выделенный PCM-буфер и его размер в байтах. |
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `pAllocationCallbacks` | Callback ввода и управления памятью; пользовательские данные передаются callback. |
 
-- [`audio\LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L51754)
+- [`audio\LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L58738)
 
   Загружает WAV из пути к файлу.
 
@@ -418,7 +418,7 @@
 
   Когда приложение закончит работу с данными, возвращенными в `audio_buf`, оно должно вызвать SDL_free(), чтобы избавиться от них.
 
-  **Форма вызова [`SDL_LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L51754):**
+  **Форма вызова [`SDL_LoadWAV`](../../docs/core_catalog/bindings/audio.lm2#L58738):**
 
   ```lm2
   audio\sdl\LoadWAV(input_path input_spec input_audio_buf input_audio_len)
@@ -430,7 +430,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c91dc97821361fb).
 
-- [`audio\LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L51985)
+- [`audio\LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L58981)
 
   Загрузите аудиоданные файла WAVE в memory.
 
@@ -440,7 +440,7 @@
 
   Когда приложение закончит работу с данными, возвращенными в `audio_buf`, оно должно вызвать SDL_free(), чтобы избавиться от них.
 
-  **Форма вызова [`SDL_LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L51985):**
+  **Форма вызова [`SDL_LoadWAV_IO`](../../docs/core_catalog/bindings/audio.lm2#L58981):**
 
   ```lm2
   audio\sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
@@ -452,11 +452,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1d97068500936de).
 
-- [`audio\cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L982)
+- [`audio\cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1131)
 
   Загрузите файл WAV с диска или memory.
 
-  **Форма вызова [`cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L982):**
+  **Форма вызова [`cs_load_wav`](../../docs/core_catalog/bindings/audio.lm2#L1131):**
 
   ```lm2
   audio\cute_sound\cs_load_wav(input_path input_err)
@@ -468,11 +468,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_0e9a258fd43788d6).
 
-- [`audio\cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1043)
+- [`audio\cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1256)
 
   Предоставляет возможность использовать cs_load_wav с object SDL_RWops.
 
-  **Форма вызова [`cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1043):**
+  **Форма вызова [`cs_load_wav_rw`](../../docs/core_catalog/bindings/audio.lm2#L1256):**
 
   ```lm2
   audio\cute_sound\cs_load_wav_rw(input_context input_err)
@@ -484,9 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_1bd191ee30ad090b).
 
-- [`audio\cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1004)
+- [`audio\cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1153)
 
-  **Форма вызова [`cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1004):**
+  **Форма вызова [`cs_read_mem_wav`](../../docs/core_catalog/bindings/audio.lm2#L1153):**
 
   ```lm2
   audio\cute_sound\cs_read_mem_wav(input_memory input_size input_err)
@@ -498,9 +498,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_f27bdb9f5215efae).
 
-- [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2435)
+- [`audio\drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328)
 
-  **Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2435):**
+  **Форма вызова [`drwav_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3328):**
 
   ```lm2
   audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -512,11 +512,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f5fcd4760cf15ddf).
 
-- [`audio\drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2482)
+- [`audio\drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3352)
 
   Открывает и читает весь WAV-файл за одну операцию.
 
-  **Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2482):**
+  **Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3352):**
 
   ```lm2
   audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -528,9 +528,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_77ff4621b798a080).
 
-- [`audio\drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2458)
+- [`audio\drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3305)
 
-  **Форма вызова [`drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2458):**
+  **Форма вызова [`drwav_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3305):**
 
   ```lm2
   audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -542,9 +542,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_167eb6d7fe93afa5).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2535)
+- [`audio\drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2535):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3170):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -556,9 +556,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_f35251402823d34b).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L2677)
+- [`audio\drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3281)
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L2677):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_f32_w`](../../docs/core_catalog/bindings/audio.lm2#L3281):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -570,11 +570,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ca17a62c788ce4c2).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2501)
+- [`audio\drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3153)
 
   Открывает и декодирует весь WAV-файл за одну операцию.
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2501):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3153):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -586,9 +586,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_74821280f041fba7).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L2643)
+- [`audio\drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3264)
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L2643):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s16_w`](../../docs/core_catalog/bindings/audio.lm2#L3264):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -600,9 +600,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_c1af2b5ae0c356ca).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2518)
+- [`audio\drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3135)
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2518):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3135):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -614,9 +614,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_6052c3db8740cc7b).
 
-- [`audio\drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L2660)
+- [`audio\drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3247)
 
-  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L2660):**
+  **Форма вызова [`drwav_open_file_and_read_pcm_frames_s32_w`](../../docs/core_catalog/bindings/audio.lm2#L3247):**
 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -628,9 +628,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_eed503c64fe737a3).
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2605)
+- [`audio\drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3210)
 
-  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2605):**
+  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3210):**
 
   ```lm2
   audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -642,11 +642,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_0c84cea94cae767c).
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2625)
+- [`audio\drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3191)
 
   Открывает и декодирует весь WAV-файл из блока memory за одну операцию.
 
-  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2625):**
+  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3191):**
 
   ```lm2
   audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -658,9 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_117d7d0a27773e19).
 
-- [`audio\drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2586)
+- [`audio\drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3229)
 
-  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2586):**
+  **Форма вызова [`drwav_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3229):**
 
   ```lm2
   audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -672,11 +672,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_913fb1d9b85f4ca0).
 
-- [`audio\drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2815)
+- [`audio\drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3782)
 
   Считывает указанное количество frame PCM из файла WAV.
 
-  **Форма вызова [`drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L2815):**
+  **Форма вызова [`drwav_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L3782):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
@@ -688,9 +688,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_3a67d69966095e3f).
 
-- [`audio\drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2822)
+- [`audio\drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3789)
 
-  **Форма вызова [`drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L2822):**
+  **Форма вызова [`drwav_read_pcm_frames_be`](../../docs/core_catalog/bindings/audio.lm2#L3789):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
@@ -702,11 +702,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_ddb265b12d242270).
 
-- [`audio\drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2902)
+- [`audio\drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3869)
 
   Считывает фрагмент аудиоданных и преобразует его в образцы с плавающей запятой IEEE 32-bit.
 
-  **Форма вызова [`drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2902):**
+  **Форма вызова [`drwav_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L3869):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
@@ -718,9 +718,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_22fbebefbef5e9eb).
 
-- [`audio\drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L2909)
+- [`audio\drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3876)
 
-  **Форма вызова [`drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L2909):**
+  **Форма вызова [`drwav_read_pcm_frames_f32be`](../../docs/core_catalog/bindings/audio.lm2#L3876):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
@@ -732,9 +732,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_12f5ed0e72f48cf0).
 
-- [`audio\drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L2916)
+- [`audio\drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3883)
 
-  **Форма вызова [`drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L2916):**
+  **Форма вызова [`drwav_read_pcm_frames_f32le`](../../docs/core_catalog/bindings/audio.lm2#L3883):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
@@ -746,9 +746,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_90046c70917c294d).
 
-- [`audio\drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2829)
+- [`audio\drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
-  **Форма вызова [`drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L2829):**
+  **Форма вызова [`drwav_read_pcm_frames_le`](../../docs/core_catalog/bindings/audio.lm2#L3796):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
@@ -760,11 +760,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_85c25c75e85248bb).
 
-- [`audio\drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2844)
+- [`audio\drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3811)
 
   Считывает фрагмент аудиоданных и преобразует его в подписанные 16-битные сэмплы PCM.
 
-  **Форма вызова [`drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2844):**
+  **Форма вызова [`drwav_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L3811):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
@@ -776,9 +776,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_320367d21209cd34).
 
-- [`audio\drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L2851)
+- [`audio\drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3818)
 
-  **Форма вызова [`drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L2851):**
+  **Форма вызова [`drwav_read_pcm_frames_s16be`](../../docs/core_catalog/bindings/audio.lm2#L3818):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
@@ -790,9 +790,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_eea3e89123a29b8f).
 
-- [`audio\drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L2858)
+- [`audio\drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3825)
 
-  **Форма вызова [`drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L2858):**
+  **Форма вызова [`drwav_read_pcm_frames_s16le`](../../docs/core_catalog/bindings/audio.lm2#L3825):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
@@ -804,11 +804,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_6fd5eea3255302be).
 
-- [`audio\drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2873)
+- [`audio\drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3840)
 
   Считывает фрагмент аудиоданных и преобразует его в подписанные 32-битные семплы PCM.
 
-  **Форма вызова [`drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2873):**
+  **Форма вызова [`drwav_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L3840):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
@@ -820,9 +820,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_9752ad971985c899).
 
-- [`audio\drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L2880)
+- [`audio\drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3847)
 
-  **Форма вызова [`drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L2880):**
+  **Форма вызова [`drwav_read_pcm_frames_s32be`](../../docs/core_catalog/bindings/audio.lm2#L3847):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
@@ -834,9 +834,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_db39b5f2ce2827fb).
 
-- [`audio\drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L2887)
+- [`audio\drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3854)
 
-  **Форма вызова [`drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L2887):**
+  **Форма вызова [`drwav_read_pcm_frames_s32le`](../../docs/core_catalog/bindings/audio.lm2#L3854):**
 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
@@ -848,11 +848,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_wav.ru.md#method-capi_6fe3860e12a2027f).
 
-- [`audio\drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L3536)
+- [`audio\drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4242)
 
   Считывает необработанные аудиоданные.
 
-  **Форма вызова [`drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L3536):**
+  **Форма вызова [`drwav_read_raw`](../../docs/core_catalog/bindings/audio.lm2#L4242):**
 
   ```lm2
   audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
@@ -872,11 +872,11 @@
 | `path`, `rw`, `memory`, `size` | Источник Ogg: файл, поток SDL либо буфер `memory` размером `size` байтов. |
 | `err` | Место для сообщения об ошибке; успешный вызов возвращает загруженные аудиоданные. |
 
-- [`audio\cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L975)
+- [`audio\cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1124)
 
   Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
-  **Форма вызова [`cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L975):**
+  **Форма вызова [`cs_load_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1124):**
 
   ```lm2
   audio\cute_sound\cs_load_ogg(input_path input_err)
@@ -888,11 +888,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_4ad2585d388c7fbc).
 
-- [`audio\cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1055)
+- [`audio\cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1268)
 
   Предоставляет возможность использовать cs_load_ogg с object SDL_RWops.
 
-  **Форма вызова [`cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1055):**
+  **Форма вызова [`cs_load_ogg_rw`](../../docs/core_catalog/bindings/audio.lm2#L1268):**
 
   ```lm2
   audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
@@ -904,11 +904,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.ru.md#method-capi_9b6f2eef056c4204).
 
-- [`audio\cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L997)
+- [`audio\cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1146)
 
   Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
-  **Форма вызова [`cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L997):**
+  **Форма вызова [`cs_read_mem_ogg`](../../docs/core_catalog/bindings/audio.lm2#L1146):**
 
   ```lm2
   audio\cute_sound\cs_read_mem_ogg(input_memory input_size input_err)
@@ -932,11 +932,11 @@
 | `onRead`, `onSeek`, `onTell`, `onMeta`, `pUserData` | Callback чтения, позиционирования и метаданных; `pUserData` передаётся им. |
 | `pAllocationCallbacks` | Функции выделения/освобождения памяти декодера и результатов. |
 
-- [`audio\drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L1745)
+- [`audio\drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L2156)
 
   Закрывает данный декодер FLAC.
 
-  **Форма вызова [`drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L1745):**
+  **Форма вызова [`drflac_close`](../../docs/core_catalog/bindings/audio.lm2#L2156):**
 
   ```lm2
   audio\dr_flac\drflac_close(input_pFlac)
@@ -948,11 +948,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_fd74c21c47a41fe2).
 
-- [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1610)
+- [`audio\drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L2021)
 
   Освобождает memory, выделенную внутри dr_flac.
 
-  **Форма вызова [`drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L1610):**
+  **Форма вызова [`drflac_free`](../../docs/core_catalog/bindings/audio.lm2#L2021):**
 
   ```lm2
   audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
@@ -964,11 +964,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_b8ac4e94f7c1f22e).
 
-- [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1683)
+- [`audio\drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2036)
 
   Инициализирует iterator дорожки таблицы меток. Это можно использовать для перебора дорожек таблицы меток в блоке метаданных CUESHEET.
 
-  **Форма вызова [`drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1683):**
+  **Форма вызова [`drflac_init_cuesheet_track_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2036):**
 
   ```lm2
   audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount input_pTrackData)
@@ -980,11 +980,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_9a30ab5a82f773fb).
 
-- [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1712)
+- [`audio\drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2123)
 
   Инициализирует iterator комментариев vorbis. Это можно использовать для перебора комментариев vorbis в блоке метаданных VORBIS_COMMENT.
 
-  **Форма вызова [`drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L1712):**
+  **Форма вызова [`drflac_init_vorbis_comment_iterator`](../../docs/core_catalog/bindings/audio.lm2#L2123):**
 
   ```lm2
   audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount input_pComments)
@@ -996,11 +996,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_af1c823c0d985232).
 
-- [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1697)
+- [`audio\drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L2050)
 
   Переходит к следующей дорожке таблицы Cue в данном iterator. Если возвращается DRFLAC_FALSE, это означает, что комментариев больше нет.
 
-  **Форма вызова [`drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L1697):**
+  **Форма вызова [`drflac_next_cuesheet_track`](../../docs/core_catalog/bindings/audio.lm2#L2050):**
 
   ```lm2
   audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
@@ -1012,11 +1012,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_a992fafae4402adf).
 
-- [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1726)
+- [`audio\drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L2137)
 
   Переходит к следующему комментарию vorbis в данном iterator. Если возвращается ноль, это означает, что комментариев больше нет. Возвращенная string не завершается нулем.
 
-  **Форма вызова [`drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L1726):**
+  **Форма вызова [`drflac_next_vorbis_comment`](../../docs/core_catalog/bindings/audio.lm2#L2137):**
 
   ```lm2
   audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
@@ -1028,11 +1028,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_f8b08c531ffee621).
 
-- [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1314)
+- [`audio\drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1935)
 
   Открывает декодер FLAC.
 
-  **Форма вызова [`drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1314):**
+  **Форма вызова [`drflac_open`](../../docs/core_catalog/bindings/audio.lm2#L1935):**
 
   ```lm2
   audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -1044,11 +1044,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_e55c01161d8af916).
 
-- [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1388)
+- [`audio\drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2009)
 
   То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-  **Форма вызова [`drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1388):**
+  **Форма вызова [`drflac_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2009):**
 
   ```lm2
   audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1060,11 +1060,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_89b4dc8f781f88b4).
 
-- [`audio\drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1364)
+- [`audio\drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1960)
 
   То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-  **Форма вызова [`drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1364):**
+  **Форма вызова [`drflac_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1960):**
 
   ```lm2
   audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1076,11 +1076,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_1100b14cd28755b1).
 
-- [`audio\drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1340)
+- [`audio\drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1985)
 
   Открывает stream FLAC из заданных callback и полностью декодирует его за одну операцию. return value представляет собой pointer на выборку данных в виде чередующихся signed 32-bit PCM. Возвращенные данные необходимо освободить с помощью drflac_free().
 
-  **Форма вызова [`drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1340):**
+  **Форма вызова [`drflac_open_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1985):**
 
   ```lm2
   audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1092,11 +1092,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_d0eded0a34f584ee).
 
-- [`audio\drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1419)
+- [`audio\drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1664)
 
   Открывает декодер FLAC из файла по указанному пути.
 
-  **Форма вызова [`drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1419):**
+  **Форма вызова [`drflac_open_file`](../../docs/core_catalog/bindings/audio.lm2#L1664):**
 
   ```lm2
   audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
@@ -1108,11 +1108,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_541b7bb70ab5f213).
 
-- [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1474)
+- [`audio\drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1719)
 
   То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-  **Форма вызова [`drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1474):**
+  **Форма вызова [`drflac_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1719):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1124,11 +1124,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_7aaf991770aa51a3).
 
-- [`audio\drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1438)
+- [`audio\drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1683)
 
   То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-  **Форма вызова [`drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1438):**
+  **Форма вызова [`drflac_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1683):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1140,11 +1140,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_154eaa19d93be1fa).
 
-- [`audio\drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1456)
+- [`audio\drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1701)
 
   То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из файла.
 
-  **Форма вызова [`drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1456):**
+  **Форма вызова [`drflac_open_file_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1701):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_and_read_pcm_frames_s32(input_filename input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1156,9 +1156,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_494f31faa603ddb6).
 
-- [`audio\drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1598)
+- [`audio\drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1845)
 
-  **Форма вызова [`drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1598):**
+  **Форма вызова [`drflac_open_file_w`](../../docs/core_catalog/bindings/audio.lm2#L1845):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
@@ -1170,11 +1170,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_346e0280b5c335c6).
 
-- [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1406)
+- [`audio\drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1649)
 
   Открывает декодер FLAC из файла по заданному пути и уведомляет вызывающую сторону о фрагментах метаданных (обложка альбома и т. д.).
 
-  **Форма вызова [`drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1406):**
+  **Форма вызова [`drflac_open_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1649):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1186,9 +1186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_c8ef8cb4e9b58217).
 
-- [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1586)
+- [`audio\drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1833)
 
-  **Форма вызова [`drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1586):**
+  **Форма вызова [`drflac_open_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L1833):**
 
   ```lm2
   audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1200,11 +1200,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_a1f14027539b1d43).
 
-- [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1509)
+- [`audio\drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1756)
 
   Открывает декодер FLAC из заранее выделенного блока memory.
 
-  **Форма вызова [`drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1509):**
+  **Форма вызова [`drflac_open_memory`](../../docs/core_catalog/bindings/audio.lm2#L1756):**
 
   ```lm2
   audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
@@ -1216,11 +1216,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_69054cdaa7adc713).
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1570)
+- [`audio\drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1817)
 
   То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
-  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1570):**
+  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1817):**
 
   ```lm2
   audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1232,11 +1232,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_0aaa806ba95cd1a4).
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1530)
+- [`audio\drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1777)
 
   То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
-  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1530):**
+  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1777):**
 
   ```lm2
   audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1248,11 +1248,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_379b9e7fbd87a999).
 
-- [`audio\drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1550)
+- [`audio\drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1797)
 
   То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из блока memory.
 
-  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1550):**
+  **Форма вызова [`drflac_open_memory_and_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1797):**
 
   ```lm2
   audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1264,11 +1264,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_4675971f7bda25b4).
 
-- [`audio\drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1494)
+- [`audio\drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1740)
 
   Открывает декодер FLAC из заранее выделенного блока memory и уведомляет вызывающую сторону о фрагментах метаданных (обложки альбомов и т. д.).
 
-  **Форма вызова [`drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1494):**
+  **Форма вызова [`drflac_open_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1740):**
 
   ```lm2
   audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1280,11 +1280,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_5d7ff0d83c29226a).
 
-- [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1295)
+- [`audio\drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1868)
 
   Открывает stream FLAC с упрощенной проверкой блока заголовка.
 
-  **Форма вызова [`drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1295):**
+  **Форма вызова [`drflac_open_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1868):**
 
   ```lm2
   audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
@@ -1296,11 +1296,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_c6d3b855e5f36436).
 
-- [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1274)
+- [`audio\drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1891)
 
   Открывает декодер FLAC и уведомляет вызывающую сторону о фрагментах метаданных (обложке альбома и т. д.).
 
-  **Форма вызова [`drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1274):**
+  **Форма вызова [`drflac_open_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L1891):**
 
   ```lm2
   audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1312,11 +1312,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_9705b14678078375).
 
-- [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1253)
+- [`audio\drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1915)
 
   То же, что drflac_open_with_metadata(), за исключением попыток открыть stream, даже если блок заголовка отсутствует.
 
-  **Форма вызова [`drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1253):**
+  **Форма вызова [`drflac_open_with_metadata_relaxed`](../../docs/core_catalog/bindings/audio.lm2#L1915):**
 
   ```lm2
   audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
@@ -1328,11 +1328,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_5c14b0e462217f26).
 
-- [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1668)
+- [`audio\drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2108)
 
   Считывает выборочные данные из заданного декодера FLAC, выводит их в виде чередующихся bit 32 с плавающей запятой PCM.
 
-  **Форма вызова [`drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1668):**
+  **Форма вызова [`drflac_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2108):**
 
   ```lm2
   audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1344,11 +1344,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_3be7058dbe806c2e).
 
-- [`audio\drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1638)
+- [`audio\drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2078)
 
   Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 16 PCM.
 
-  **Форма вызова [`drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1638):**
+  **Форма вызова [`drflac_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2078):**
 
   ```lm2
   audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
@@ -1360,11 +1360,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_155ab251e562252f).
 
-- [`audio\drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1653)
+- [`audio\drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2093)
 
   Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 32 PCM.
 
-  **Форма вызова [`drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L1653):**
+  **Форма вызова [`drflac_read_pcm_frames_s32`](../../docs/core_catalog/bindings/audio.lm2#L2093):**
 
   ```lm2
   audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
@@ -1376,11 +1376,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_693467a90ba19824).
 
-- [`audio\drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1623)
+- [`audio\drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2063)
 
   Ищет frame PCM по заданному index.
 
-  **Форма вызова [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L1623):**
+  **Форма вызова [`drflac_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2063):**
 
   ```lm2
   audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
@@ -1392,9 +1392,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_f08afdc52770e901).
 
-- [`audio\drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L1758)
+- [`audio\drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2169)
 
-  **Форма вызова [`drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L1758):**
+  **Форма вызова [`drflac_version`](../../docs/core_catalog/bindings/audio.lm2#L2169):**
 
   ```lm2
   audio\dr_flac\drflac_version(input_pMajor input_pMinor input_pRevision)
@@ -1406,9 +1406,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_flac.ru.md#method-capi_6c7fa1baa53efea3).
 
-- [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1735)
+- [`audio\drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2146)
 
-  **Форма вызова [`drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L1735):**
+  **Форма вызова [`drflac_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2146):**
 
   ```lm2
   audio\dr_flac\drflac_version_string()
@@ -1430,9 +1430,9 @@
 ```lm2
 Examples:
     usage:
-        @c.drflac: pFlac
-        c.drflac_uint64: pcmFrameIndex
-        return: c.drflac_bool32
+        @audio\dr_flac\drflac: pFlac
+        audio\dr_flac\drflac_uint64: pcmFrameIndex
+        return: audio\dr_flac\drflac_bool32
         run:
             return: audio\drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
 ```
@@ -1456,7 +1456,7 @@ Examples:
 | --- | --- |
 | Observe decoder currentPCMFrame through the admitted drflac layout after successful seek. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L76)
+[Пример LMX](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_flac.help.lm2#L77)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -1472,11 +1472,11 @@ Examples:
 | `onRead`, `onSeek`, `onTell`, `onMeta`, `io`, `callback`, `progress_cb`, `pUserData`, `user_data` | Callback ввода, метаданных или прогресса с пользовательскими данными. |
 | `flags`, `pAllocationCallbacks` | Режим декодирования и функции управления памятью. |
 
-- [`audio\drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L1995)
+- [`audio\drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L2658)
 
   Привязывает таблицу поиска к декодеру.
 
-  **Форма вызова [`drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L1995):**
+  **Форма вызова [`drmp3_bind_seek_table`](../../docs/core_catalog/bindings/audio.lm2#L2658):**
 
   ```lm2
   audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
@@ -1488,11 +1488,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_ffb82c47e638cc0a).
 
-- [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2155)
+- [`audio\drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2716)
 
   Вычисляет точки поиска на основе frame PCM. Это медленно.
 
-  **Форма вызова [`drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2155):**
+  **Форма вызова [`drmp3_calculate_seek_points`](../../docs/core_catalog/bindings/audio.lm2#L2716):**
 
   ```lm2
   audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
@@ -1504,11 +1504,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_02b6cd57bf5d28c2).
 
-- [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L1957)
+- [`audio\drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2518)
 
   Освобождает всю memory, выделенную общедоступным drmp3 API.
 
-  **Форма вызова [`drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L1957):**
+  **Форма вызова [`drmp3_free`](../../docs/core_catalog/bindings/audio.lm2#L2518):**
 
   ```lm2
   audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
@@ -1520,11 +1520,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_dca02f86a9ac18f9).
 
-- [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2171)
+- [`audio\drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2732)
 
   Вычисляет общее количество frame MP3 и PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. Возвращает 0 в случае ошибки.
 
-  **Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2171):**
+  **Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2732):**
 
   ```lm2
   audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
@@ -1536,11 +1536,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_5b23779478a1ccfb).
 
-- [`audio\drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2224)
+- [`audio\drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2785)
 
   Вычисляет общее количество frame MP3 в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. В случае ошибки возвращает 0.
 
-  **Форма вызова [`drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2224):**
+  **Форма вызова [`drmp3_get_mp3_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2785):**
 
   ```lm2
   audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
@@ -1552,11 +1552,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_3af2fcdadc405762).
 
-- [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2232)
+- [`audio\drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2793)
 
   Вычисляет общее количество frame PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Следует считать подсказкой. Ненадежно для некорректных stream. Работает в линейном времени. В случае ошибки возвращает 0.
 
-  **Форма вызова [`drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2232):**
+  **Форма вызова [`drmp3_get_pcm_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L2793):**
 
   ```lm2
   audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
@@ -1568,11 +1568,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_d184673810071299).
 
-- [`audio\drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L1980)
+- [`audio\drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2643)
 
   Инициализирует декодер MP3.
 
-  **Форма вызова [`drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L1980):**
+  **Форма вызова [`drmp3_init`](../../docs/core_catalog/bindings/audio.lm2#L2643):**
 
   ```lm2
   audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
@@ -1584,9 +1584,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_e085bfdfad662f72).
 
-- [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2071)
+- [`audio\drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2551)
 
-  **Форма вызова [`drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2071):**
+  **Форма вызова [`drmp3_init_file`](../../docs/core_catalog/bindings/audio.lm2#L2551):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -1598,9 +1598,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_4e5b4cd0e49f2b71).
 
-- [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2140)
+- [`audio\drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2620)
 
-  **Форма вызова [`drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2140):**
+  **Форма вызова [`drmp3_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L2620):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
@@ -1612,11 +1612,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_e2badf4fd026a58a).
 
-- [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2057)
+- [`audio\drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2537)
 
   Инициализирует декодер MP3 из файла.
 
-  **Форма вызова [`drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2057):**
+  **Форма вызова [`drmp3_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2537):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -1628,9 +1628,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_3c59bd94c51fe71e).
 
-- [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2126)
+- [`audio\drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2606)
 
-  **Форма вызова [`drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2126):**
+  **Форма вызова [`drmp3_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L2606):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -1642,9 +1642,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_f2e026c539af0c54).
 
-- [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2108)
+- [`audio\drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2588)
 
-  **Форма вызова [`drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2108):**
+  **Форма вызова [`drmp3_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L2588):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
@@ -1656,11 +1656,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_71510c3f6821670c).
 
-- [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2092)
+- [`audio\drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2572)
 
   Инициализирует декодер MP3 из блока memory.
 
-  **Форма вызова [`drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2092):**
+  **Форма вызова [`drmp3_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L2572):**
 
   ```lm2
   audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
@@ -1672,11 +1672,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_dbbf5f7627f74072).
 
-- [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2203)
+- [`audio\drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2764)
 
   Выделяет блок memory в heap.
 
-  **Форма вызова [`drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2203):**
+  **Форма вызова [`drmp3_malloc`](../../docs/core_catalog/bindings/audio.lm2#L2764):**
 
   ```lm2
   audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
@@ -1688,11 +1688,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_72b8288581f542a9).
 
-- [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1865)
+- [`audio\drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2506)
 
   Открывает и декодирует весь stream MP3 как одну операцию.
 
-  **Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1865):**
+  **Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2506):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1704,9 +1704,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_a73287fd983ed9d4).
 
-- [`audio\drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1843)
+- [`audio\drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2484)
 
-  **Форма вызова [`drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1843):**
+  **Форма вызова [`drmp3_open_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2484):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1718,9 +1718,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_467d2b60e547912c).
 
-- [`audio\drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1896)
+- [`audio\drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2413)
 
-  **Форма вызова [`drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1896):**
+  **Форма вызова [`drmp3_open_file_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2413):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1732,9 +1732,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_3b890ca4e6169b3e).
 
-- [`audio\drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1881)
+- [`audio\drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2398)
 
-  **Форма вызова [`drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1881):**
+  **Форма вызова [`drmp3_open_file_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2398):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1746,9 +1746,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_fb5ea65dcbaa74b6).
 
-- [`audio\drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1945)
+- [`audio\drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2462)
 
-  **Форма вызова [`drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L1945):**
+  **Форма вызова [`drmp3_open_memory_and_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2462):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1760,9 +1760,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_96123dd58c6e46f8).
 
-- [`audio\drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1928)
+- [`audio\drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2445)
 
-  **Форма вызова [`drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L1928):**
+  **Форма вызова [`drmp3_open_memory_and_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2445):**
 
   ```lm2
   audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
@@ -1774,11 +1774,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_6f5de296d84f8864).
 
-- [`audio\drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2038)
+- [`audio\drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2701)
 
   Считывает frame PCM в виде чередующихся bit 32 IEEE с плавающей запятой PCM.
 
-  **Форма вызова [`drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2038):**
+  **Форма вызова [`drmp3_read_pcm_frames_f32`](../../docs/core_catalog/bindings/audio.lm2#L2701):**
 
   ```lm2
   audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
@@ -1790,11 +1790,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_fceecda4040169b4).
 
-- [`audio\drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2023)
+- [`audio\drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2686)
 
   Считывает frame PCM как чередующиеся signed 16-битные integer PCM.
 
-  **Форма вызова [`drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2023):**
+  **Форма вызова [`drmp3_read_pcm_frames_s16`](../../docs/core_catalog/bindings/audio.lm2#L2686):**
 
   ```lm2
   audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
@@ -1806,11 +1806,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_3ebdcf0c906fed1a).
 
-- [`audio\drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2008)
+- [`audio\drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2671)
 
   Ищет определенный frame.
 
-  **Форма вызова [`drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2008):**
+  **Форма вызова [`drmp3_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L2671):**
 
   ```lm2
   audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
@@ -1822,11 +1822,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_1b35f3dee35d54f1).
 
-- [`audio\drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2241)
+- [`audio\drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2802)
 
   Деинициализирует декодер MP3.
 
-  **Форма вызова [`drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2241):**
+  **Форма вызова [`drmp3_uninit`](../../docs/core_catalog/bindings/audio.lm2#L2802):**
 
   ```lm2
   audio\dr_mp3\drmp3_uninit(input_pMP3)
@@ -1838,11 +1838,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_a101fa4df106c49e).
 
-- [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2255)
+- [`audio\drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2816)
 
   Конец встроенного
 
-  **Форма вызова [`drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2255):**
+  **Форма вызова [`drmp3_version`](../../docs/core_catalog/bindings/audio.lm2#L2816):**
 
   ```lm2
   audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
@@ -1854,9 +1854,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_9d5683221e476793).
 
-- [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2212)
+- [`audio\drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2773)
 
-  **Форма вызова [`drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2212):**
+  **Форма вызова [`drmp3_version_string`](../../docs/core_catalog/bindings/audio.lm2#L2773):**
 
   ```lm2
   audio\dr_mp3\drmp3_version_string()
@@ -1868,11 +1868,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_03e76879a2152b91).
 
-- [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2190)
+- [`audio\drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2751)
 
   Считывает frame из декодера низкого уровня.
 
-  **Форма вызова [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2190):**
+  **Форма вызова [`drmp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L2751):**
 
   ```lm2
   audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -1884,11 +1884,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_decf731eafcbadf0).
 
-- [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L1910)
+- [`audio\drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2427)
 
   Помощник для конвертации между f32 и s16.
 
-  **Форма вызова [`drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L1910):**
+  **Форма вызова [`drmp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L2427):**
 
   ```lm2
   audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -1900,11 +1900,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_bca8f284b0f812cd).
 
-- [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2265)
+- [`audio\drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2826)
 
   Инициализирует декодер низкого уровня.
 
-  **Форма вызова [`drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2265):**
+  **Форма вызова [`drmp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L2826):**
 
   ```lm2
   audio\dr_mp3\drmp3dec_init(input_dec)
@@ -1916,13 +1916,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_dr_mp3.ru.md#method-capi_bd4b77ae672c761d).
 
-- [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L50149)
+- [`audio\mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L56671)
 
   Декодирует один frame MPEG, сначала находя следующий frame и пропуская любой начальный мусор или тег ID3v2.
 
   **Результат:** количество выборок PCM на канал или 0 при ошибке/EOF
 
-  **Форма вызова [`mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L50149):**
+  **Форма вызова [`mp3dec_decode_frame`](../../docs/core_catalog/bindings/audio.lm2#L56671):**
 
   ```lm2
   audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -1934,11 +1934,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_78e4e0e0ed659329).
 
-- [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L49875)
+- [`audio\mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L56418)
 
   stdio-версии обнаружения файлов, загрузки, итерации и потоковой передачи
 
-  **Форма вызова [`mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L49875):**
+  **Форма вызова [`mp3dec_detect`](../../docs/core_catalog/bindings/audio.lm2#L56418):**
 
   ```lm2
   audio\minimp3\mp3dec_detect(input_file_name)
@@ -1950,11 +1950,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_b313b25441d4e1f5).
 
-- [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L49925)
+- [`audio\mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L56468)
 
   определить format mp3/mpa
 
-  **Форма вызова [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L49925):**
+  **Форма вызова [`mp3dec_detect_buf`](../../docs/core_catalog/bindings/audio.lm2#L56468):**
 
   ```lm2
   audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
@@ -1966,9 +1966,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_7e39e65659d399ff).
 
-- [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L50071)
+- [`audio\mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L56614)
 
-  **Форма вызова [`mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L50071):**
+  **Форма вызова [`mp3dec_detect_cb`](../../docs/core_catalog/bindings/audio.lm2#L56614):**
 
   ```lm2
   audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
@@ -1980,9 +1980,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_b5821f136a1da6ac).
 
-- [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L49885)
+- [`audio\mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L56428)
 
-  **Форма вызова [`mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L49885):**
+  **Форма вызова [`mp3dec_detect_w`](../../docs/core_catalog/bindings/audio.lm2#L56428):**
 
   ```lm2
   audio\minimp3\mp3dec_detect_w(input_file_name)
@@ -1994,9 +1994,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_4dc354e12a705be6).
 
-- [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L50198)
+- [`audio\mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L56801)
 
-  **Форма вызова [`mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L50198):**
+  **Форма вызова [`mp3dec_ex_close`](../../docs/core_catalog/bindings/audio.lm2#L56801):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_close(input_dec)
@@ -2008,9 +2008,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_e09c6536df236407).
 
-- [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L49970)
+- [`audio\mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L56513)
 
-  **Форма вызова [`mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L49970):**
+  **Форма вызова [`mp3dec_ex_open`](../../docs/core_catalog/bindings/audio.lm2#L56513):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
@@ -2022,11 +2022,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_52d2135103a491db).
 
-- [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L49987)
+- [`audio\mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L56530)
 
   потоковый декодер с возможностью поиска
 
-  **Форма вызова [`mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L49987):**
+  **Форма вызова [`mp3dec_ex_open_buf`](../../docs/core_catalog/bindings/audio.lm2#L56530):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
@@ -2038,9 +2038,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_bbb82ed76de042e8).
 
-- [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L50041)
+- [`audio\mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L56572)
 
-  **Форма вызова [`mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L50041):**
+  **Форма вызова [`mp3dec_ex_open_cb`](../../docs/core_catalog/bindings/audio.lm2#L56572):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
@@ -2052,9 +2052,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_56c1d346c362e5a7).
 
-- [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L50001)
+- [`audio\mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L56544)
 
-  **Форма вызова [`mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L50001):**
+  **Форма вызова [`mp3dec_ex_open_w`](../../docs/core_catalog/bindings/audio.lm2#L56544):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
@@ -2066,9 +2066,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_9bc6cfce8e6365db).
 
-- [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L50027)
+- [`audio\mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L56558)
 
-  **Форма вызова [`mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L50027):**
+  **Форма вызова [`mp3dec_ex_read`](../../docs/core_catalog/bindings/audio.lm2#L56558):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
@@ -2080,9 +2080,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_d90207d202d0351e).
 
-- [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L50057)
+- [`audio\mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L56588)
 
-  **Форма вызова [`mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L50057):**
+  **Форма вызова [`mp3dec_ex_read_frame`](../../docs/core_catalog/bindings/audio.lm2#L56588):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
@@ -2094,9 +2094,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_b27b07194f0c01b3).
 
-- [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L50013)
+- [`audio\mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L56600)
 
-  **Форма вызова [`mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L50013):**
+  **Форма вызова [`mp3dec_ex_seek`](../../docs/core_catalog/bindings/audio.lm2#L56600):**
 
   ```lm2
   audio\minimp3\mp3dec_ex_seek(input_dec input_position)
@@ -2108,9 +2108,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_006e1e36ac88decf).
 
-- [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L49912)
+- [`audio\mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L56455)
 
-  **Форма вызова [`mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L49912):**
+  **Форма вызова [`mp3dec_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L56455):**
 
   ```lm2
   audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -2122,9 +2122,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_688dd86b048a6b71).
 
-- [`audio\mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L50207)
+- [`audio\mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L56810)
 
-  **Форма вызова [`mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L50207):**
+  **Форма вызова [`mp3dec_init`](../../docs/core_catalog/bindings/audio.lm2#L56810):**
 
   ```lm2
   audio\minimp3\mp3dec_init(input_dec)
@@ -2136,9 +2136,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_826d8c880af3e96c).
 
-- [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L49899)
+- [`audio\mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442)
 
-  **Форма вызова [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L49899):**
+  **Форма вызова [`mp3dec_iterate`](../../docs/core_catalog/bindings/audio.lm2#L56442):**
 
   ```lm2
   audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
@@ -2150,11 +2150,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_48960870eab676e3).
 
-- [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L49942)
+- [`audio\mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L56485)
 
   перебирать frame
 
-  **Форма вызова [`mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L49942):**
+  **Форма вызова [`mp3dec_iterate_buf`](../../docs/core_catalog/bindings/audio.lm2#L56485):**
 
   ```lm2
   audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
@@ -2166,9 +2166,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_5c23372f0261e08c).
 
-- [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L50089)
+- [`audio\mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L56632)
 
-  **Форма вызова [`mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L50089):**
+  **Форма вызова [`mp3dec_iterate_cb`](../../docs/core_catalog/bindings/audio.lm2#L56632):**
 
   ```lm2
   audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
@@ -2180,9 +2180,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_e2a7abe504114a0c).
 
-- [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L49956)
+- [`audio\mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L56499)
 
-  **Форма вызова [`mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L49956):**
+  **Форма вызова [`mp3dec_iterate_w`](../../docs/core_catalog/bindings/audio.lm2#L56499):**
 
   ```lm2
   audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
@@ -2194,9 +2194,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_49daa7512a1cc6a1).
 
-- [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L50107)
+- [`audio\mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L56650)
 
-  **Форма вызова [`mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L50107):**
+  **Форма вызова [`mp3dec_load`](../../docs/core_catalog/bindings/audio.lm2#L56650):**
 
   ```lm2
   audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
@@ -2208,11 +2208,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_412788c6a4131acd).
 
-- [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L50128)
+- [`audio\mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L56692)
 
   декодировать весь буферный блок
 
-  **Форма вызова [`mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L50128):**
+  **Форма вызова [`mp3dec_load_buf`](../../docs/core_catalog/bindings/audio.lm2#L56692):**
 
   ```lm2
   audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -2224,9 +2224,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_d1c3fc89c8031670).
 
-- [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L50189)
+- [`audio\mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L56732)
 
-  **Форма вызова [`mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L50189):**
+  **Форма вызова [`mp3dec_load_cb`](../../docs/core_catalog/bindings/audio.lm2#L56732):**
 
   ```lm2
   audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -2238,9 +2238,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_minimp3.ru.md#method-capi_b387f78a758f511f).
 
-- [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L50167)
+- [`audio\mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L56710)
 
-  **Форма вызова [`mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L50167):**
+  **Форма вызова [`mp3dec_load_w`](../../docs/core_catalog/bindings/audio.lm2#L56710):**
 
   ```lm2
   audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)
@@ -2262,11 +2262,11 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.drmp3dec: dec
-        c.lmx_media_dr_mp3_readonly_drmp3_uint8_7c9eade593: mp3
+        @audio\dr_mp3\drmp3dec: dec
+        @audio\dr_mp3\const_drmp3_uint8: mp3
         int: mp3_bytes
         @: pcm
-        @c.drmp3dec_frame_info: info
+        @audio\dr_mp3\drmp3dec_frame_info: info
         return: int
         run:
             return: audio\drmp3dec_decode_frame(dec mp3 mp3_bytes pcm info)
@@ -2290,7 +2290,7 @@ Examples:
 | --- | --- |
 | Observe the layer field written to info; zero means no frame layer was recognized. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L67) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L90)
+[Пример LMX](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L68) · [Проверка LMX](../../docs/core_catalog/bindings/media_dr_mp3.help.lm2#L91)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2304,7 +2304,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_media_minimp3_readonly_uint8_t_1a2725103c: buf
+        const_uint8_t_ptr: buf
         size_t: buf_size
         return: int
         run:
@@ -2320,7 +2320,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-4`.
 
-[Пример LMX](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/media_minimp3.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -2333,9 +2333,9 @@ Examples:
 | `pFramesOut`, `frameCount` | Выходной буфер, запрошенные PCM-кадры и фактически прочитанное число кадров. |
 | `loop` | Разрешает продолжить чтение с начала буфера при достижении конца. |
 
-- [`audio\ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41974)
+- [`audio\ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47023)
 
-  **Форма вызова [`ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41974):**
+  **Форма вызова [`ma_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47023):**
 
   ```lm2
   audio\miniaudio\ma_audio_buffer_read_pcm_frames(input_pAudioBuffer input_pFramesOut input_frameCount input_loop)
@@ -2347,9 +2347,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_521a9bfbad8a2922).
 
-- [`audio\ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42028)
+- [`audio\ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47077)
 
-  **Форма вызова [`ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42028):**
+  **Форма вызова [`ma_audio_buffer_ref_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47077):**
 
   ```lm2
   audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(input_pAudioBufferRef input_pFramesOut input_frameCount input_loop)
@@ -2369,11 +2369,11 @@ Examples:
 | `pDataSource` | Источник PCM и его текущая позиция чтения. |
 | `pFramesOut`, `frameCount`, `pFramesRead` | Выходной буфер, запрошенные PCM-кадры и фактически прочитанное число кадров. |
 
-- [`audio\ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42510)
+- [`audio\ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47597)
 
   Должен поддерживать pFramesOut = NULL , в этом случае следует выполнить прямой поиск.
 
-  **Форма вызова [`ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L42510):**
+  **Форма вызова [`ma_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47597):**
 
   ```lm2
   audio\miniaudio\ma_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
@@ -2394,9 +2394,9 @@ Examples:
 | `pFramesOut`, `frameCount`, `pFramesRead` | Выходной буфер, запрошенные PCM-кадры и фактически прочитанное число кадров. |
 | `pResourceManager`, `pName`, `pData`, `format`, `channels`, `sampleRate` | При регистрации PCM задаются менеджер, имя, данные, формат, каналы и частота в Hz. |
 
-- [`audio\ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45285)
+- [`audio\ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50513)
 
-  **Форма вызова [`ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45285):**
+  **Форма вызова [`ma_resource_manager_data_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50513):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_data_buffer_read_pcm_frames(input_pDataBuffer input_pFramesOut input_frameCount input_pFramesRead)
@@ -2404,13 +2404,13 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10579)
+  Источник: [miniaudio.h:10579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10579) · [miniaudio.h:10461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_790295cf67e1abf5).
 
-- [`audio\ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45379)
+- [`audio\ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50614)
 
-  **Форма вызова [`ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45379):**
+  **Форма вызова [`ma_resource_manager_data_source_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50614):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_data_source_read_pcm_frames(input_pDataSource input_pFramesOut input_frameCount input_pFramesRead)
@@ -2418,13 +2418,13 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10610)
+  Источник: [miniaudio.h:10610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10610) · [miniaudio.h:10510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b68ccfc5a649d700).
 
-- [`audio\ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45473)
+- [`audio\ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50715)
 
-  **Форма вызова [`ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45473):**
+  **Форма вызова [`ma_resource_manager_data_stream_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50715):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_data_stream_read_pcm_frames(input_pDataStream input_pFramesOut input_frameCount input_pFramesRead)
@@ -2432,15 +2432,15 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10594)
+  Источник: [miniaudio.h:10594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10594) · [miniaudio.h:10482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_95f0b9656a4f556e).
 
-- [`audio\ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44994)
+- [`audio\ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L50223)
 
   Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
 
-  **Форма вызова [`ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L44994):**
+  **Форма вызова [`ma_resource_manager_register_decoded_data`](../../docs/core_catalog/bindings/audio.lm2#L50223):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_register_decoded_data(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
@@ -2452,9 +2452,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ead7284cebdfbfae).
 
-- [`audio\ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45138)
+- [`audio\ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L50373)
 
-  **Форма вызова [`ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L45138):**
+  **Форма вызова [`ma_resource_manager_register_decoded_data_w`](../../docs/core_catalog/bindings/audio.lm2#L50373):**
 
   ```lm2
   audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManager input_pName input_pData input_frameCount input_format input_channels input_sampleRate)
@@ -2462,7 +2462,7 @@ Examples:
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10565)
+  Источник: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10565) · [miniaudio.h:10543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_50c0cff205c65dc1).
 

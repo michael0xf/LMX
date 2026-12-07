@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L36115) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39436) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Операции по назначению
 
@@ -43,7 +43,7 @@ Dataspace описывает размерности и выбранные эле
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count и block задают начало, шаг, число блоков и их размер по каждой оси. Op выбирает замену, объединение или пересечение с существующей выборкой. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | Dataspace или два пространства для сравнения/копирования. Buf/nalloc используется для сериализации описания, elmt_size задаёт размер элемента итератора в байтах. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L37491)
+- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42740)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
@@ -51,7 +51,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L37491):**
+  **Форма вызова [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42740):**
 
   ```lm2
   document\hdf5\hdf5\H5Sclose(input_space_id)
@@ -63,13 +63,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78d990f6eeb33c54).
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39298)
+- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46491)
 
   H5Scombine_hyperslab() объединяет выбор гиперслоя, заданный `start`, `stride`, `count`  и `block`, с текущим выбором для dataspace `space_id`, создавая новое dataspace для возврата сгенерированного выбора. Если текущий выбор не является гиперплитой, он освобождается, и переданные parameter гиперплиты объединяются с гиперплитой #H5S_SEL_ALL (т. е. выделением, составляющим весь текущий экстент). Если `stride` или блок — NULL, то ему будет присвоено значение `1.`.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39298):**
+  **Форма вызова [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46491):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -81,13 +81,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7b275027135e0a8).
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L39256)
+- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46531)
 
   H5Scombine_select() объединяет два выбора гиперслоев space1_id и `space2_id` с операцией, возвращающей новое dataspace с результирующим выбором. Экстент dataspace из `space1_id` копируется в экстент dataspace вновь созданного dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L39256):**
+  **Форма вызова [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46531):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
@@ -99,7 +99,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d21b348928b9e05).
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L37467)
+- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42716)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -109,7 +109,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L37467):**
+  **Форма вызова [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42716):**
 
   ```lm2
   document\hdf5\hdf5\H5Scopy(input_space_id)
@@ -121,13 +121,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80fd6c12dfd19803).
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L36251)
+- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40662)
 
   H5Screate() создает новое dataspace определенного type. В настоящее время поддерживаются type #H5S_SCALAR, #H5S_SIMPLE и #H5S_NULL.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L36251):**
+  **Форма вызова [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L40662):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate(input_type)
@@ -139,13 +139,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9472f5262db4092c).
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L51485)
+- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56701)
 
   H5Screate_simple() создает новое простое dataspace и открывает его для доступа, возвращая идентификатор dataspace.
 
   **Результат:** \hid_t{dataspace}
 
-  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L51485):**
+  **Форма вызова [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56701):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
@@ -157,7 +157,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2d5abe6aea0eeb0).
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L38192)
+- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41472)
 
   Учитывая объектное описание dataspace в двоичном виде в buffer, H5Sdecode() реконструирует object datatype HDF5 и возвращает для него новый handle object. Бинарное описание object кодируется function H5Sencode(). Пользователь несет ответственность за передачу правильного buffer. type dataspace, адресуемые в этой function, — это нулевое, скалярное и простое пространство. Для простого dataspace информация выбора (например, выбор гиперслоя) также кодируется и декодируется. В библиотеке не реализовано сложное dataspace.
 
@@ -169,7 +169,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L38192):**
+  **Форма вызова [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41472):**
 
   ```lm2
   document\hdf5\hdf5\H5Sdecode(input_buf)
@@ -181,7 +181,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a855b06ceb90d6bf).
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L45423)
+- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53263)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode1() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (`hid_t`) для этого dataspace.
 
@@ -192,7 +192,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L45423):**
+  **Форма вызова [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53263):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
@@ -204,7 +204,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ed1e4ceab4a1f7).
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L45473)
+- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53313)
 
   Учитывая идентификатор dataspace `obj_id`, H5Sencode2() преобразует описание dataspace в двоичную форму в buffer. Используя эту двоичную форму в buffer, object dataspace можно реконструировать с помощью H5Sdecode(), чтобы вернуть новый handle object (#hid_t) для этого dataspace.
 
@@ -215,7 +215,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L45473):**
+  **Форма вызова [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L53313):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
@@ -227,7 +227,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d559aba8e881d2ae).
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L36603)
+- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41846)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -235,7 +235,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L36603):**
+  **Форма вызова [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41846):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
@@ -247,7 +247,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b2f5a0fc0e9ce9).
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L37445)
+- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42694)
 
   ------------------------------------------------------------------------- function: H5Sextent_equal
 
@@ -257,7 +257,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L37445):**
+  **Форма вызова [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42694):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
@@ -269,13 +269,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_23ebf0dee9cd3045).
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L41276)
+- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51859)
 
   H5Sget_regular_hyperslab() принимает идентификатор dataspace spaceid и извлекает значения `start`, `stride`, count и `block` для обычного выбора гиперслоя.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L41276):**
+  **Форма вызова [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51859):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
@@ -287,13 +287,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a4639dfa3bf2c104).
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L41328)
+- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51838)
 
   H5Sget_select_bounds() извлекает координаты ограничивающего прямоугольника, содержащего текущий выбор, и помещает их в buffer, предоставленные пользователем.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L41328):**
+  **Форма вызова [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51838):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
@@ -305,11 +305,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8b682029da92001f).
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L37574)
+- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42823)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints  Цель Получить количество точек в текущем выборе элемента USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число точек элемента в выборе в случае успеха, отрицательное значение в случае неудачи. Описание Возвращает количество точек элемента в текущем выборе для dataspace. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L37574):**
+  **Форма вызова [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42823):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
@@ -321,13 +321,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dfe8711702771f3c).
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L41198)
+- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51955)
 
   H5Sget_select_elem_pointlist() возвращает список точек элементов в текущем выборе dataspace. `space_id.` Начиная с `startpoint` в списке точек, точки `numpoints` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены точки `numpoints`, buffer будет содержать только столько точек, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L41198):**
+  **Форма вызова [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51955):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
@@ -339,13 +339,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_99f039b108968290).
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L41178)
+- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51935)
 
   H5Sget_select_hyper_blocklist() возвращает список выбранных в данный момент блоков гиперплиты. Начиная с `startblock`-го блока в списке блоков, блоки `numblocks` помещаются в пользовательский buffer. Если buffer пользователя заполнится до того, как будут вставлены блоки `numblocks`, buffer будет содержать ровно столько блоков, сколько поместится.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L41178):**
+  **Форма вызова [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51935):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
@@ -357,11 +357,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b8a0befd3b4b76d).
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L37583)
+- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42832)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks  Цель Получить количество блоков гиперплиты в текущем выборе гиперплиты USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: dataspace ID выбора для запроса RETURNS Число блоков гиперслоев в выборе в случае успеха, отрицательное значение в случае неудачи. Описание Возвращает количество блоков гиперслоев в текущем выборе для dataspace. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L37583):**
+  **Форма вызова [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42832):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
@@ -373,11 +373,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_81516fe56d2ba413).
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L37589)
+- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42838)
 
   Подпрограмма 1.4.0 Fortran, представленная в этом выпуске.
 
-  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L37589):**
+  **Форма вызова [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42838):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
@@ -389,11 +389,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2c02a068cda5ba1).
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L37545)
+- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42794)
 
   ------------------------------------------------------------------------- NAME H5Sget_select_type  Цель Получить type выбора в dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN:  object Dataspace для запроса RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи. return value — из набора значений перечислимого type H5S_sel_type. описание Эта function извлекает type выбора, определенный в данный момент для dataspace. --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L37545):**
+  **Форма вызова [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42794):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
@@ -405,13 +405,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6a673b778525bc06).
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L41311)
+- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51821)
 
   H5Sget_simple_extent_dims() возвращает размер и максимальные размеры каждого измерения dataspace `space_id` через parameter `dims` и `maxdims`.
 
   **Результат:** Возвращает количество измерений в dataspace в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L41311):**
+  **Форма вызова [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51821):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
@@ -423,7 +423,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64382d68f400784b).
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L37532)
+- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42781)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -432,7 +432,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L37532):**
+  **Форма вызова [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42781):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
@@ -444,7 +444,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a56b9a8f246aec52).
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L37510)
+- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42759)
 
   Представлена подпрограмма 1.4.0 Fortran.
 
@@ -453,7 +453,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L37510):**
+  **Форма вызова [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42759):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
@@ -465,7 +465,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca1d117fae20616d).
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L37479)
+- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42728)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
@@ -475,7 +475,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L37479):**
+  **Форма вызова [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42728):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
@@ -487,11 +487,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27e0aa890a1b54c7).
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L37599)
+- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42848)
 
   spaceid и запрашивает type выбора гиперплиты.
 
-  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L37599):**
+  **Форма вызова [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42848):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
@@ -503,11 +503,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b39c64de88cc0829).
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L37520)
+- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42769)
 
   Добавлена подпрограмма 1.4.0 Fortran.
 
-  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L37520):**
+  **Форма вызова [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42769):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_simple(input_space_id)
@@ -519,13 +519,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_383814e7929d7e5c).
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L39273)
+- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46548)
 
   H5Smodify_select() уточняет существующий выбор гиперплиты space1_id с помощью операции `op`, используя вторую гиперплиту space2_id. Первый выбор изменен и теперь содержит результат `space1_id`, обработанный `space2_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L39273):**
+  **Форма вызова [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46548):**
 
   ```lm2
   document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
@@ -537,13 +537,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9331efddb8c28abc).
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L45112)
+- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53795)
 
   H5Soffset_simple() устанавливает offset простого dataspace space_id. array offset должен содержать то же количество элементов, что и количество измерений dataspace. Если для array offset установлено значение NULL, offset для dataspace сбрасывается до 0 во всех измерениях.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L45112):**
+  **Форма вызова [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53795):**
 
   ```lm2
   document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
@@ -555,13 +555,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5726f29806f151c7).
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L37431)
+- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42680)
 
   H5Ssel_iter_close() закрывает iterator выбора dataspace, указанный `sel_iter_id`, освобождая его состояние.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L37431):**
+  **Форма вызова [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42680):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
@@ -573,13 +573,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3cc6e824f4c48df).
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L48629)
+- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55864)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create()  создает iterator выбора и инициализирует его, начиная с первого элемента, выбранного в dataspace.
 
   **Результат:** \hid_t{действительный iterator выбора dataspace}
 
-  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L48629):**
+  **Форма вызова [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55864):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
@@ -591,13 +591,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a701e47c73a9d0c).
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L48567)
+- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55802)
 
   H5Ssel_iter_get_seq_list() извлекает список пар offset/длины (список "sequences"), соответствующих выбранным элементам для iterator `sel_iter_id`, в соответствии с порядком итерации для iterator. Возвращаемые длины указаны в byte, а не в элементах.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L48567):**
+  **Форма вызова [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55802):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
@@ -609,13 +609,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f185b22ff9e9a082).
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L37420)
+- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42669)
 
   H5Ssel_iter_reset() сбрасывает iterator выбора dataspace обратно в исходное состояние, чтобы iterator можно было снова использовать для итерации.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L37420):**
+  **Форма вызова [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42669):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
@@ -627,13 +627,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89753ec61e4e2262).
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L45125)
+- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53808)
 
   H5Sselect_adjust() сдвигает выбранное dataspace на указанное логическое offset в пределах экстента dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L45125):**
+  **Форма вызова [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53808):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
@@ -645,11 +645,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a6ed12b759487fc).
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L37555)
+- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42804)
 
   dspace_id.
 
-  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L37555):**
+  **Форма вызова [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42804):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_all(input_spaceid)
@@ -661,11 +661,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_470224b972a5ca75).
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L36612)
+- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41855)
 
   ---------------------------------------------------------- NAME H5Sselect_copy  Цель Копировать выделенный фрагмент из одного dataspace в другое USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID  dataspace назначения hid_t src; IN: ID из исходного dataspace
 
-  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L36612):**
+  **Форма вызова [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41855):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
@@ -677,13 +677,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae7f2761d4761a9).
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L39341)
+- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46569)
 
   H5Sselect_elements() выбирает элементы array, которые будут включены в выборку для dataspace `space_id`. Это называется выбором точки.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L39341):**
+  **Форма вызова [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46569):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
@@ -695,13 +695,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe7457cb56a543ce).
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39320)
+- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46513)
 
   H5Sselect_hyperslab() выбирает область гиперслоя для добавления к текущей выбранной области для dataspace, указанного space_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L39320):**
+  **Форма вызова [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46513):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -713,13 +713,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35fdb579fa434aac).
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L45006)
+- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53716)
 
   H5Sselect_intersect_block() проверяет, пересекается ли текущий выбор `space_id` в dataspace с блоком, указанным `start` и `end.`.
 
   **Результат:** \htri_t
 
-  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L45006):**
+  **Форма вызова [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53716):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
@@ -731,11 +731,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c2d7946fb4256db).
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L37561)
+- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42810)
 
   space_id, чтобы не включать элементы.
 
-  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L37561):**
+  **Форма вызова [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42810):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_none(input_spaceid)
@@ -747,11 +747,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4b996cfc3a7b767f).
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L37634)
+- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42885)
 
   src_intersect_space_id и `src_space_id` проецируются от src_space до `dst_space` в случае успеха, отрицательные в случае неудачи.
 
-  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L37634):**
+  **Форма вызова [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42885):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
@@ -763,11 +763,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_80450fca1855570c).
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L37455)
+- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704)
 
   ------------------------------------------------------------------------- NAME H5Sselect_shape_same  Цель Проверить, имеют ли два выбора одинаковую форму USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1-й pointer dataspace для сравнения hid_t space2_id; IN: ID of 2-й pointer dataspace для сравнения RETURNS true/false/FAIL описание Проверяет, находится ли текущий выбор в dataspace имеют одинаковую размерность и форму. В основном это используется для чтения всего выделенного фрагмента одним махом. GLOBAL VARIABLES комментарии, ошибки, предположения примеры ревизии LOG --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L37455):**
+  **Форма вызова [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
@@ -779,11 +779,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ea4eb14e5a5063f).
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L37605)
+- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42854)
 
   space_id находится в пределах dataspace, если используется текущее offset dataspace.
 
-  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L37605):**
+  **Форма вызова [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42854):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
@@ -795,11 +795,11 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30314a405f30a16a).
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L37498)
+- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42747)
 
   1.10.7, 1.12.1 Поведение function изменилось. Предыдущее поведение заключалось в установке class #H5S_NO_CLASS. 1.4.0 Fortran. Была введена подпрограмма.
 
-  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L37498):**
+  **Форма вызова [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42747):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
@@ -811,13 +811,13 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_432941369edf0c84).
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L45335)
+- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52031)
 
   H5Sset_extent_simple() устанавливает или сбрасывает размер существующего dataspace.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L45335):**
+  **Форма вызова [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52031):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
@@ -829,7 +829,7 @@ Dataspace описывает размерности и выбранные эле
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec6983e79dbfb335).
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L38284)
+- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43332)
 
   H5set_free_list_limits() устанавливает ограничения на размер всех type свободных списков. Библиотека HDF5 использует свободные списки для управления memory. Используемые type списков свободных: Обычные списки свободных управляют memory для отдельных внутренних structure данных. Списки свободных array управляют memory для array внутренних structure данных. Списки свободных блоков управляют memory для блоков byte произвольного размера. Фабричные свободные списки управляют memory для блоков byte фиксированного размера.
 
@@ -841,7 +841,7 @@ Dataspace описывает размерности и выбранные эле
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L38284):**
+  **Форма вызова [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43332):**
 
   ```lm2
   document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
@@ -863,8 +863,8 @@ Dataspace описывает размерности и выбранные эле
 ```lm2
 Examples:
     usage:
-        c.hid_t: space_id
-        return: c.hssize_t
+        document\hdf5\hdf5\hid_t: space_id
+        return: document\hdf5\hdf5\hssize_t
         run:
             return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
 ```
@@ -881,7 +881,7 @@ Examples:
 
 Проверка ожидает нативный результат: `6`.
 
-[Пример LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -900,7 +900,7 @@ Examples:
 | `op_data`, `func`, `ctx` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Вид индекса, порядок обхода и позиция n выбирают объект. Структура info или буфер заданной ёмкости получает его метаданные/имя; fields выбирает состав сведений. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L36344)
+- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41586)
 
   attr_id и освобождает идентификатор.
 
@@ -908,7 +908,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L36344):**
+  **Форма вызова [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41586):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose(input_attr_id)
@@ -920,7 +920,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0fd26888871d49e).
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L50935)
+- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44791)
 
   ------------------------------------------------------------------------- function: H5Aclose_async
 
@@ -928,7 +928,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L50935):**
+  **Форма вызова [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44791):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
@@ -940,7 +940,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_71a0162bffe3ebb8).
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L42360)
+- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49600)
 
   H5Acreate1() создает атрибут `name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -950,7 +950,7 @@ Examples:
 
   \plist_unused{acpl}
 
-  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L42360):**
+  **Форма вызова [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49600):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
@@ -962,7 +962,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe298019fa21641b).
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L42550)
+- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49650)
 
   H5Acreate2() создает атрибут `attr_name`, который прикрепляется к object, указанному идентификатором `loc_id.`.
 
@@ -974,7 +974,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L42550):**
+  **Форма вызова [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49650):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
@@ -986,7 +986,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5f674b5a598ecd95).
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L50697)
+- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44314)
 
   ------------------------------------------------------------------------- function: H5Acreate_sync
 
@@ -995,7 +995,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L50697):**
+  **Форма вызова [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44314):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
@@ -1007,13 +1007,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02345c5862070583).
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L44283)
+- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48819)
 
   H5Acreate_by_name() создает атрибут `attr_name`, который прикрепляется к object, указанному `loc_id` и `obj_name.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L44283):**
+  **Форма вызова [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48819):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
@@ -1025,7 +1025,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0514ae6409386204).
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49653)
+- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44036)
 
   ------------------------------------------------------------------------- function: H5Acreate_by_name_async
 
@@ -1034,7 +1034,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49653):**
+  **Форма вызова [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44036):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
@@ -1046,13 +1046,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_efc2a4fcaf713b69).
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L41562)
+- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47289)
 
   H5Adelete() удаляет атрибут, указанный по его имени, attr_name, из файла, dataset, группы или именованного datatype.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L41562):**
+  **Форма вызова [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L47289):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
@@ -1064,13 +1064,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b4f05fd1e24a02c6).
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44234)
+- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47856)
 
   H5Adelete_by_idx() удаляет из object атрибут, указанный его местоположением в index.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44234):**
+  **Форма вызова [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47856):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
@@ -1082,13 +1082,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_84035a3dda762a92).
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L43387)
+- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48751)
 
   H5Adelete_by_name() удаляет атрибут `attr_name` из object, указанного местоположением и именем, `loc_id` и obj_name соответственно.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L43387):**
+  **Форма вызова [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48751):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
@@ -1100,7 +1100,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1646fdc13000b899).
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L41690)
+- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47420)
 
   H5Aexists() определяет, существует ли атрибут `attr_name` для object, указанного `obj_id.`.
 
@@ -1111,7 +1111,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L41690):**
+  **Форма вызова [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47420):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
@@ -1123,11 +1123,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0e84712e82e06700).
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L50181)
+- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44742)
 
   ------------------------------------------------------------------------- Имя H5Aexists_async Назначение Асинхронная версия H5Aexists Результат Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L50181):**
+  **Форма вызова [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44742):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
@@ -1139,7 +1139,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcf0d63c7ff3dd8d).
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43406)
+- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48771)
 
   H5Aexists_by_name() определяет, существует ли атрибут attr_name у object. Этот object определяется его местоположением и именем `loc_id` и `obj_name` соответственно.
 
@@ -1150,7 +1150,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43406):**
+  **Форма вызова [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48771):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
@@ -1162,11 +1162,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c7f9d006f5c4bdc).
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50636)
+- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44098)
 
   ------------------------------------------------------------------------- NAME H5Aexists_by_name_async Назначение Асинхронная версия H5Aexists_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50636):**
+  **Форма вызова [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44098):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
@@ -1178,11 +1178,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a758938329d7163b).
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36317)
+- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41559)
 
   ------------------------------------------------------------------------- NAME H5Aget_create_plist function Получает копию списка свойств создания для атрибута USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute для получения имени RETURNS Эта function возвращает ID копии списка свойств создания атрибута, или H5I_INVALID_HID при сбое.
 
-  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36317):**
+  **Форма вызова [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41559):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
@@ -1194,13 +1194,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6bad3d29eebdb24e).
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L45628)
+- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52463)
 
   H5Aget_info() извлекает информацию об атрибуте, находя атрибут с идентификатором атрибута `attr_id.`. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L45628):**
+  **Форма вызова [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L52463):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
@@ -1212,13 +1212,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fe0997a5589d0065).
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L42859)
+- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47908)
 
   H5Aget_info_by_idx() извлекает информацию для атрибута, прикрепленного к object, который определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут находится по его индексной позиции, а информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L42859):**
+  **Форма вызова [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47908):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
@@ -1230,13 +1230,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4d4120c7e31283ee).
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L44577)
+- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48888)
 
   H5Aget_info_by_name() извлекает информацию для атрибута attr_name, который прикреплен к object, указанному его местоположением и именем, `loc_id` и `obj_name` соответственно. Информация об атрибуте возвращается в структуре `ainfo`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L44577):**
+  **Форма вызова [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48888):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
@@ -1248,13 +1248,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6dac06d814b2b705).
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L48377)
+- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55612)
 
   H5Aget_name() извлекает имя атрибута, указанного идентификатором `attr_id.`.
 
   **Результат:** Возвращает длину имени атрибута, которая в случае успеха может быть длиннее `buf_size`. В противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L48377):**
+  **Форма вызова [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55612):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
@@ -1266,13 +1266,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_20576538e4077374).
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43127)
+- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48173)
 
   H5Aget_name_by_idx() извлекает имя атрибута, прикрепленного к object, которое определяется его местоположением и именем, `loc_id` и `obj_name` соответственно. Атрибут располагается по его индексной позиции, размер имени указывается в `size`, а имя атрибута возвращается в `name.`.
 
   **Результат:** Возвращает размер имени атрибута в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43127):**
+  **Форма вызова [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48173):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -1284,11 +1284,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d6885fa998466fa).
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L37014)
+- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42258)
 
   ------------------------------------------------------------------------- NAME H5Aget_num_attrs  Цель Определяет количество атрибутов, прикрепленных к object. Примечание. Устарело в пользу H5Oget_info[_by_idx] USAGE int H5Aget_num_attrs (loc_id) hid_t loc_id; IN: object (dataset или группа), который будет запрошен RETURNS Количество атрибутов в случае успеха, отрицательное значение в случае сбоя. Описание Эта function возвращает количество атрибутов, прикрепленных к dataset или группе, 'location_id'. Примечание Устарело в пользу H5Oget_info ---------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L37014):**
+  **Форма вызова [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42258):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
@@ -1300,11 +1300,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975f49262a29152c).
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L36325)
+- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41567)
 
   ------------------------------------------------------------------------- NAME H5Aget_space  Цель Получает копию dataspace для атрибута USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute для получения dataspace RETURNS dataspace ID в случае успеха, H5I_INVALID_HID в случае сбоя
 
-  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L36325):**
+  **Форма вызова [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41567):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_space(input_attr_id)
@@ -1316,7 +1316,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8bbcf81a661432e0).
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36356)
+- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41598)
 
   ------------------------------------------------------------------------- function: H5Aget_storage_size
 
@@ -1326,7 +1326,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L36356):**
+  **Форма вызова [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41598):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
@@ -1338,11 +1338,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5356d9e14626f9b1).
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L36333)
+- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41575)
 
   ------------------------------------------------------------------------- NAME H5Aget_type  Цель Получает копию datatype для атрибута USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute для получения datatype RETURNS datatype ID в случае успеха, H5I_INVALID_HID в случае неудачи
 
-  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L36333):**
+  **Форма вызова [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41575):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_type(input_attr_id)
@@ -1354,7 +1354,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b7cbf7e27b1750ae).
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L47971)
+- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55177)
 
   H5Aiterate1() перебирает атрибуты object, указанные его идентификатором `loc_id.`. object может быть группой, dataset или именованным datatype. Для каждого атрибута object операторной function `op.` передаются `op_data` и некоторая дополнительная информация, указанная ниже. Итерация начинается с атрибута, указанного его index `idx`; index следующего атрибута, который будет обработан operator op, возвращается в `idx.`. Если `idx` является null pointer, то обрабатываются все атрибуты.
 
@@ -1362,7 +1362,7 @@ Examples:
 
   \deprecation_note{H5Aiterate2()}
 
-  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L47971):**
+  **Форма вызова [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55177):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
@@ -1374,13 +1374,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d0781221bf87a8a).
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L39844)
+- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47075)
 
   H5Aiterate2() выполняет итерацию по атрибутам, прикрепленным к dataset, именованному datatype или группе, как указано в `loc_id.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно было ненулевым, что может быть отрицательным значением, нулевым, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L39844):**
+  **Форма вызова [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47075):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
@@ -1392,13 +1392,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1ac777da486ea72a).
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42998)
+- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48238)
 
   H5Aiterate_by_name() выполняет итерацию по атрибутам, прикрепленным к dataset или группе, указанным с помощью `loc_id` и `obj_name.`. Для каждого атрибута предоставленные пользователем данные `op_data` с дополнительной информацией, как определено ниже, передаются пользовательской function `op`, которая работает с этим атрибутом.
 
   **Результат:** \herr_t Далее обратите внимание, что эта function возвращает return value последнего operator, если оно не равно нулю, что может быть отрицательным значением, нулем, если были обработаны все атрибуты, или положительным значением, указывающим на успех короткого замыкания.
 
-  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42998):**
+  **Форма вызова [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48238):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -1410,13 +1410,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6d524909ba995f2a).
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L44043)
+- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49406)
 
   H5Aopen() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному идентификатором object `obj_id.`.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L44043):**
+  **Форма вызова [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L49406):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
@@ -1428,11 +1428,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f1808fe2c82132a8).
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L49939)
+- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44600)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async Назначение Асинхронная версия H5Aopen
 
-  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L49939):**
+  **Форма вызова [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44600):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
@@ -1444,13 +1444,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_caecdb2af59f269f).
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43023)
+- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47881)
 
   H5Aopen_by_idx() открывает существующий атрибут, прикрепленный к object, указанному по местоположению и имени, `loc_id` и obj_name соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43023):**
+  **Форма вызова [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47881):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
@@ -1462,11 +1462,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_42e6dc3d3606a4c5).
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50156)
+- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43996)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async Назначение Асинхронная версия H5Aopen_by_idx
 
-  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50156):**
+  **Форма вызова [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43996):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
@@ -1478,13 +1478,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_59bbf1539650f46c).
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L42487)
+- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48792)
 
   H5Aopen_by_name() открывает существующий атрибут `attr_name`, прикрепленный к object, указанному по местоположению и имени loc_id и `obj_name` соответственно.
 
   **Результат:** \hid_ti{атрибут}
 
-  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L42487):**
+  **Форма вызова [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48792):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
@@ -1496,11 +1496,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8ba96003418b7bd).
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49771)
+- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44069)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async Назначение Асинхронная версия H5Aopen_by_name
 
-  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49771):**
+  **Форма вызова [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44069):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
@@ -1512,7 +1512,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4f5e924bb13d793).
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L48761)
+- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55996)
 
   H5Aopen_idx() открывает атрибут, прикрепленный к object, указанному с помощью `loc_id.`. object местоположения может быть группой, dataset или именованным datatype, каждый из которых может иметь атрибут любого типа. Атрибут, указанный index, idx, указывает атрибут, к которому осуществляется доступ. Значение `idx` представляет собой неотрицательное integer на основе 0. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -1520,7 +1520,7 @@ Examples:
 
   \deprecation_note{H5Aopen_by_idx()}
 
-  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L48761):**
+  **Форма вызова [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55996):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
@@ -1532,7 +1532,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31f27082c7852cb).
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L41595)
+- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47322)
 
   H5Aopen_name() открывает атрибут, указанный его именем, name, который прикреплен к object, указанному с помощью loc_id. object местоположения может быть группа, dataset или именованный datatype, который может иметь атрибут любого типа. Идентификатор атрибута, возвращаемый этой function, должен быть освобожден с помощью H5Aclose(), иначе произойдет утечка ресурсов.
 
@@ -1540,7 +1540,7 @@ Examples:
 
   \deprecation_note{H5Aopen_by_name()}
 
-  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L41595):**
+  **Форма вызова [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L47322):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
@@ -1552,13 +1552,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9624f2cc0d69aab3).
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L40794)
+- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51343)
 
   H5Aread() считывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут считывается в `buf` из файла.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L40794):**
+  **Форма вызова [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L51343):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
@@ -1570,9 +1570,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8ea3087ced3ad214).
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L50254)
+- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45195)
 
-  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L50254):**
+  **Форма вызова [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L45195):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
@@ -1584,7 +1584,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4e36be3bb84e7785).
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L42282)
+- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48347)
 
   H5Arename() изменяет имя атрибута, расположенного по адресу loc_id.
 
@@ -1595,7 +1595,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L42282):**
+  **Форма вызова [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L48347):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
@@ -1607,11 +1607,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ae5b9ebcd438a09).
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L50206)
+- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44127)
 
   ------------------------------------------------------------------------- NAME H5Arename_async Назначение Асинхронная версия H5Arename RETURNS Неотрицательное значение в случае успеха/Отрицательное значение в случае неудачи --------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L50206):**
+  **Форма вызова [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L44127):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
@@ -1623,7 +1623,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3429b86eabf419f).
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L42407)
+- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48427)
 
   H5Arename_by_name() изменяет имя атрибута, прикрепленного к object, указанному `loc_id` и `obj_name.`. Атрибут с именем `old_attr_name` переименовывается в new_attr_name.
 
@@ -1632,7 +1632,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L42407):**
+  **Форма вызова [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48427):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
@@ -1644,11 +1644,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef1841a7c6db475d).
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49682)
+- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44160)
 
   ------------------------------------------------------------------------- NAME H5Arename_by_name_async Назначение Асинхронная версия H5Arename_by_name RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------------------------------------
 
-  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49682):**
+  **Форма вызова [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44160):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
@@ -1660,13 +1660,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_03ce5f72ffe869e3).
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L40587)
+- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51027)
 
   H5Awrite() записывает атрибут, указанный с помощью `attr_id.`. datatype атрибута в memory указывается с помощью `type_id.`. Весь атрибут записывается из `buf` в файл.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L40587):**
+  **Форма вызова [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51027):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
@@ -1678,11 +1678,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_003f811fdec38509).
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L51183)
+- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45108)
 
   ---------------------------------------------------------- NAME H5Awrite_async  Цель Асинхронная версия H5Awrite RETURNS Неотрицательный в случае успеха/Отрицательный в случае неудачи -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L51183):**
+  **Форма вызова [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L45108):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
@@ -1694,7 +1694,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e3cbc6ba4bcaba1c).
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L53292)
+- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58651)
 
   H5allocate_memory() выделяет buffer memory размером в byte, который позже будет освобожден внутри библиотеки HDF5.
 
@@ -1706,7 +1706,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L53292):**
+  **Форма вызова [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58651):**
 
   ```lm2
   document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
@@ -1718,7 +1718,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b0eeab347dac9d5e).
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L38592)
+- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43640)
 
   H5atclose() регистрирует callback, который будет вызывать библиотека HDF5 при закрытии. Все возможности библиотеки HDF5 доступны для callback, вызываемых через этот механизм, и серьезное завершение работы библиотеки начнется только тогда, когда все callback будут вызваны и вернутся.
 
@@ -1728,7 +1728,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L38592):**
+  **Форма вызова [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43640):**
 
   ```lm2
   document\hdf5\hdf5\H5atclose(input_func input_ctx)
@@ -1749,7 +1749,7 @@ Examples:
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | Путь и позиция в списке поиска плагинов; маска разрешает категории загрузки. Filter/cls задаёт фильтр или его описание, config_flags сообщает его возможности. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L38159)
+- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41389)
 
   H5PLappend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -1760,7 +1760,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L38159):**
+  **Форма вызова [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41389):**
 
   ```lm2
   document\hdf5\hdf5\H5PLappend(input_search_path)
@@ -1772,7 +1772,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fe54b2014835ec7).
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L53479)
+- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58754)
 
   H5PLget() запрашивает путь к плагину по указанному index. Если `path_buf` не NULL, то он записывает до `buf_size` byte в этот buffer и всегда возвращает длину пути.
 
@@ -1783,7 +1783,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L53479):**
+  **Форма вызова [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58754):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
@@ -1795,13 +1795,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a2170cfb21850b8).
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L38254)
+- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59161)
 
   H5PLget_loading_state() извлекает bitmask, которая контролирует, будет ли определенный type плагина (например, фильтры, драйверы VOL) загружаться библиотекой HDF5.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L38254):**
+  **Форма вызова [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59161):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
@@ -1813,9 +1813,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3fa30a79612661ad).
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L53567)
+- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58857)
 
-  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L53567):**
+  **Форма вызова [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58857):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_info()
@@ -1827,11 +1827,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d32dcc3059748a5).
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L53559)
+- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58779)
 
   Эти две function необходимы для загрузки этого плагина с помощью библиотеки HDF5.
 
-  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L53559):**
+  **Форма вызова [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58779):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_type()
@@ -1843,7 +1843,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f501a0af726d2b60).
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L51301)
+- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45612)
 
   H5PLinsert() вставляет путь к плагину по указанному index в списке путей поиска плагинов, перемещая другие пути после `index.`.
 
@@ -1854,7 +1854,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L51301):**
+  **Форма вызова [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45612):**
 
   ```lm2
   document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
@@ -1866,7 +1866,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_992188dfe7e11c17).
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L38167)
+- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41397)
 
   H5PLprepend() вставляет путь к плагину в конец списка путей поиска плагинов.
 
@@ -1877,7 +1877,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L38167):**
+  **Форма вызова [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41397):**
 
   ```lm2
   document\hdf5\hdf5\H5PLprepend(input_search_path)
@@ -1889,7 +1889,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63d6188d8137e927).
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L53783)
+- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59174)
 
   H5PLremove() удаляет путь к плагину по указанному адресу `index` и сжимает список путей поиска плагинов.
 
@@ -1902,7 +1902,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L53783):**
+  **Форма вызова [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59174):**
 
   ```lm2
   document\hdf5\hdf5\H5PLremove(input_index)
@@ -1914,7 +1914,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4821f61c02714a99).
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L51310)
+- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45621)
 
   H5PLreplace() заменяет путь к плагину по указанному index в списке путей поиска плагинов.
 
@@ -1924,7 +1924,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L51310):**
+  **Форма вызова [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45621):**
 
   ```lm2
   document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
@@ -1936,7 +1936,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0960f0a27f255079).
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L53828)
+- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59219)
 
   H5PLset_loading_state() использует один argument для включения или отключения отдельных type плагинов.
 
@@ -1947,7 +1947,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L53828):**
+  **Форма вызова [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59219):**
 
   ```lm2
   document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
@@ -1959,7 +1959,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f1525747c5eea0f).
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L38238)
+- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59145)
 
   H5PLsize() извлекает количество путей, хранящихся в списке путей поиска плагина.
 
@@ -1969,7 +1969,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L38238):**
+  **Форма вызова [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59145):**
 
   ```lm2
   document\hdf5\hdf5\H5PLsize(input_num_paths)
@@ -1981,7 +1981,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fefa2e716363228).
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L36304)
+- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41125)
 
   H5Zfilter_avail() определяет, доступен ли приложению фильтр, указанный в `id`.
 
@@ -1990,7 +1990,7 @@ Examples:
   Неотрицательное (истина/ложь) в случае успеха/отрицательное в случае неудачи.
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L36304):**
+  **Форма вызова [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41125):**
 
   ```lm2
   document\hdf5\hdf5\H5Zfilter_avail(input_id)
@@ -2002,7 +2002,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bea9600f83f85990).
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L38575)
+- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43623)
 
   H5Zget_filter_info() получает информацию о фильтре. В настоящее время это означает, что function извлекает flag конфигурации фильтра, указывающие, настроен ли фильтр для декодирования данных, кодирования данных, ни для того, ни для другого, или для того и другого.
 
@@ -2016,7 +2016,7 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L38575):**
+  **Форма вызова [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43623):**
 
   ```lm2
   document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
@@ -2028,7 +2028,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_37f515222b4bfaa8).
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L38214)
+- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41494)
 
   H5Zregister() регистрирует новый фильтр в библиотеке HDF5.
 
@@ -2037,7 +2037,7 @@ Examples:
   Неотрицательный в случае успеха/Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L38214):**
+  **Форма вызова [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41494):**
 
   ```lm2
   document\hdf5\hdf5\H5Zregister(input_cls)
@@ -2049,7 +2049,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_975690f96cb873e6).
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L36292)
+- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41113)
 
   H5Zunregister() отменяет регистрацию фильтра, указанного в `id.`.
 
@@ -2058,7 +2058,7 @@ Examples:
   Неотрицательный в случае успеха Отрицательный в случае неудачи
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L36292):**
+  **Форма вызова [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41113):**
 
   ```lm2
   document\hdf5\hdf5\H5Zunregister(input_id)
@@ -2084,7 +2084,7 @@ Examples:
 | `op_data`, `func` | Callback обхода/преобразования и передаваемое ему пользовательское состояние. Callback получает сведения о текущем объекте по своему контракту. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | Идентификатор и его категория либо ключ/значение HDF5 map. Регистрация связывает object с категорией и free_func; force управляет принудительной очисткой группы идентификаторов. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L38396)
+- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43481)
 
   H5Iclear_type() удаляет все идентификаторы type, определенного argument `type.`.
 
@@ -2094,7 +2094,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L38396):**
+  **Форма вызова [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43481):**
 
   ```lm2
   document\hdf5\hdf5\H5Iclear_type(input_type input_force)
@@ -2106,7 +2106,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b24377d77669068f).
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L36919)
+- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42162)
 
   ------------------------------------------------------------------------- function: H5Idec_ref
 
@@ -2115,7 +2115,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L36919):**
+  **Форма вызова [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42162):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_ref(input_id)
@@ -2127,7 +2127,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2dce7fb1d8caeb6e).
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36193)
+- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40264)
 
   H5Idec_type_ref() уменьшает reference count на type идентификатора. reference count используется библиотекой, чтобы указать, когда type идентификатора может быть уничтожен. Если reference count достигнет нуля, эта function уничтожит его.
 
@@ -2138,7 +2138,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36193):**
+  **Форма вызова [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40264):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_type_ref(input_type)
@@ -2150,7 +2150,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93eb5df9700009a9).
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L36168)
+- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40239)
 
   H5Idestroy_type удаляет весь type идентификатора `type.`. Все идентификаторы этого type уничтожаются, и новые идентификаторы этого type не могут быть зарегистрированы.
 
@@ -2160,7 +2160,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L36168):**
+  **Форма вызова [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L40239):**
 
   ```lm2
   document\hdf5\hdf5\H5Idestroy_type(input_type)
@@ -2172,7 +2172,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1277b10b52ecd099).
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L36870)
+- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42113)
 
   ------------------------------------------------------------------------- function: H5Iget_file_id
 
@@ -2182,7 +2182,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L36870):**
+  **Форма вызова [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L42113):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_file_id(input_id)
@@ -2194,13 +2194,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a2f5057392f5ac69).
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L47210)
+- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53492)
 
   H5Iget_name() извлекает имя object, идентифицированного `id.`.
 
   **Результат:** ssize_t
 
-  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L47210):**
+  **Форма вызова [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L53492):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
@@ -2212,7 +2212,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ea79d9946398cad8).
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L36927)
+- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42170)
 
   ------------------------------------------------------------------------- function: H5Iget_ref
 
@@ -2221,7 +2221,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L36927):**
+  **Форма вызова [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42170):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_ref(input_id)
@@ -2233,7 +2233,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ead5133a5dec9ca6).
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L36895)
+- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42138)
 
   идентификатор. Если допустимый type не может быть определен или отправленный идентификатор недействителен, function возвращает #H5I_BADID.
 
@@ -2242,7 +2242,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L36895):**
+  **Форма вызова [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42138):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type(input_id)
@@ -2254,7 +2254,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_91f7b31b574d40b1).
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36202)
+- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40273)
 
   H5Iget_type_ref() извлекает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -2265,7 +2265,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36202):**
+  **Форма вызова [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40273):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type_ref(input_type)
@@ -2277,7 +2277,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff6c5df7fc5a9fa4).
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L36935)
+- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42178)
 
   ------------------------------------------------------------------------- function: H5Iinc_ref
 
@@ -2286,7 +2286,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L36935):**
+  **Форма вызова [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42178):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_ref(input_id)
@@ -2298,7 +2298,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8122ef68ff2dce32).
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36211)
+- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40282)
 
   H5Iinc_type_ref() увеличивает reference count для type ID. reference count используется библиотекой, чтобы указать, когда type ID может быть уничтожен.
 
@@ -2309,7 +2309,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L36211):**
+  **Форма вызова [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L40282):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_type_ref(input_type)
@@ -2321,7 +2321,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be6b686ed230a93e).
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L36907)
+- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42150)
 
   Значения вне диапазона: например, отрицательные. Ранее действительные идентификаторы, которые были выпущены: например, идентификатор dataset, для которого dataset был закрыт.
 
@@ -2329,7 +2329,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L36907):**
+  **Форма вызова [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42150):**
 
   ```lm2
   document\hdf5\hdf5\H5Iis_valid(input_id)
@@ -2341,7 +2341,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4a886d02a6721315).
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L38361)
+- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43409)
 
   H5Iiterate() вызывает callback `op` для каждого member type идентификатора `type.`. type callback для `op`, H5I_iterate_func_t,  определен в H5Ipublic.h следующим образом: эта операция H5I_iterate_func_t_snip принимает в качестве parameter идентификатор и проход op_data и возвращает herr_t.
 
@@ -2351,7 +2351,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L38361):**
+  **Форма вызова [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43409):**
 
   ```lm2
   document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
@@ -2363,7 +2363,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d835e3025ea3ce09).
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L38447)
+- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43495)
 
   H5Inmembers() возвращает количество идентификаторов type идентификатора, указанного в `type.`.
 
@@ -2373,7 +2373,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L38447):**
+  **Форма вызова [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43495):**
 
   ```lm2
   document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
@@ -2385,7 +2385,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63ba381b0f479ae0).
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L39034)
+- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46261)
 
   H5Iobject_verify() возвращает pointer на memory, на которую ссылается идентификатор, после проверки того, что `id` имеет type `type.`. Эта function аналогична разыменованию pointer в C с проверкой type.
 
@@ -2396,7 +2396,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L39034):**
+  **Форма вызова [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L46261):**
 
   ```lm2
   document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
@@ -2408,7 +2408,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_63182b54477d7125).
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L38411)
+- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43445)
 
   H5Iregister() создает и возвращает новый ID для object.
 
@@ -2419,7 +2419,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L38411):**
+  **Форма вызова [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43445):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister(input_type input_object)
@@ -2431,7 +2431,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9456557d4f526d76).
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L38433)
+- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43467)
 
   H5Iregister_future() создает и возвращает новый ID для object "future". Будущие object представляют собой особый тип object и представляют собой заполнитель для object, который еще не был создан или открыт. `realize_cb` будет вызываться библиотекой HDF5 для 'realize' будущего object как фактического object. Вызов H5Iobject_verify() вызовет callback `realize_cb` и в случае успешного завершения вернет фактический object, а не будущий object.
 
@@ -2442,7 +2442,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L38433):**
+  **Форма вызова [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43467):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
@@ -2454,13 +2454,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_083cf3e83a0d9e09).
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L53430)
+- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58668)
 
   H5Iregister_type1() выделяет место для нового type ID и возвращает для него идентификатор.
 
   **Результат:** Возвращает идентификатор type в случае успеха и отрицательный в случае неудачи.
 
-  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L53430):**
+  **Форма вызова [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58668):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
@@ -2472,7 +2472,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b0394fd4bbfe67c).
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L53445)
+- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58735)
 
   H5Iregister_type2() выделяет место для нового type ID и возвращает для него идентификатор.
 
@@ -2483,7 +2483,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L53445):**
+  **Форма вызова [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58735):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
@@ -2495,7 +2495,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ec462f95d846561).
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L39046)
+- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46273)
 
   H5Iremove_verify() сначала проверяет, принадлежит ли `id` к `type.`. Если это так, он удаляет `id` из его type и возвращает pointer на memory, на которую он ссылается. Этот pointer — тот же pointer, который был помещен в storage функцией H5Iregister(). Если id не принадлежит type, то возвращается NULL.
 
@@ -2506,7 +2506,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L39046):**
+  **Форма вызова [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L46273):**
 
   ```lm2
   document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
@@ -2518,7 +2518,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca7ab8b66dafe12c).
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L38382)
+- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43430)
 
   H5Isearch() выполняет поиск по заданному type ID, чтобы найти object, удовлетворяющий критериям, определенным `func.`. Если такой object найден, возвращается pointer на memory, содержащую этот object. В противном случае возвращается NULL. Для этого `func` вызывается для каждого member type `type.`. Возвращается первый member, удовлетворяющий func.
 
@@ -2530,7 +2530,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L38382):**
+  **Форма вызова [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43430):**
 
   ```lm2
   document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
@@ -2542,7 +2542,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8fb0d860a29b4870).
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L36179)
+- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40250)
 
   H5Itype_exists() определяет, зарегистрирован ли данный type идентификатора type в библиотеке.
 
@@ -2552,7 +2552,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L36179):**
+  **Форма вызова [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L40250):**
 
   ```lm2
   document\hdf5\hdf5\H5Itype_exists(input_type)
@@ -2564,7 +2564,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1dde3716b7c51fa0).
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L37107)
+- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42352)
 
   ------------------------------------------------------------------------- function: H5Mclose
 
@@ -2572,7 +2572,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L37107):**
+  **Форма вызова [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42352):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose(input_map_id)
@@ -2584,7 +2584,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_855d548ac0f15e7f).
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L51052)
+- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44926)
 
   ------------------------------------------------------------------------- function: H5Mclose_async
 
@@ -2592,7 +2592,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L51052):**
+  **Форма вызова [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44926):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
@@ -2604,7 +2604,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fbcaf8205cfc8ce1).
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L42649)
+- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49705)
 
   H5Mcreate() создает новый object карты для хранения пар ключ-значение. datatype в файле для ключей определяется `key_type_id`, а datatype в файле для значений определяется `val_type_id.`. \p loc_id указывает местоположение для создания object карты, а \p name указывает имя ссылки на object карты относительно loc_id.
 
@@ -2616,7 +2616,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L42649):**
+  **Форма вызова [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49705):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
@@ -2628,7 +2628,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e85e8a13080b96c7).
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37001)
+- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42245)
 
   ------------------------------------------------------------------------- function: H5Mcreate_anon
 
@@ -2638,7 +2638,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L37001):**
+  **Форма вызова [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42245):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
@@ -2650,7 +2650,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cae17ff9b5b7b2cf).
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50287)
+- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44197)
 
   ------------------------------------------------------------------------- function: H5Mcreate_async
 
@@ -2660,7 +2660,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50287):**
+  **Форма вызова [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44197):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
@@ -2672,7 +2672,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f47253dbcf873d06).
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L40659)
+- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51099)
 
   H5Mdelete() удаляет пару ключ-значение из object карты, указанного `map_id.` `key_mem_type_id` , указывает datatype для предоставленного ключа buffer ключей, и если он отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты.
 
@@ -2682,7 +2682,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L40659):**
+  **Форма вызова [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51099):**
 
   ```lm2
   document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
@@ -2694,7 +2694,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_34a5f6a08806834f).
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L40681)
+- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51168)
 
   H5Mexists() проверяет, хранится ли предоставленный ключ в object карты, указанном `map_id.`. Если `key_mem_type_id` отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты для запроса.
 
@@ -2704,7 +2704,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L40681):**
+  **Форма вызова [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51168):**
 
   ```lm2
   document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
@@ -2716,7 +2716,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0cad4ab4d91134f8).
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L40728)
+- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51146)
 
   H5Mget() извлекает из object карты, указанного `map_id`, значение, связанное с предоставленным ключом `key.` `key_mem_type_id` , а `val_mem_type_id` указывает datatype для предоставленных buffer ключей и значений. Если datatype, указанный в \p key_mem_type_id, отличается от того, который использовался для создания object карты, ключ будет внутренне преобразован в datatype для object карты для запроса, и если datatype, указанный в \p val_mem_type_id, отличается от того, который использовался для создания object карты, возвращаемое значение будет преобразовано в datatype, указанный в `val_mem_type_id`, перед возвратом function.
 
@@ -2726,7 +2726,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L40728):**
+  **Форма вызова [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51146):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -2738,7 +2738,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0a80e63b26075ca).
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L37072)
+- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42317)
 
   ------------------------------------------------------------------------- function: H5Mget_access_plist
 
@@ -2748,7 +2748,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L37072):**
+  **Форма вызова [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42317):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
@@ -2760,7 +2760,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c41499fa764b41b0).
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L50666)
+- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45047)
 
   ------------------------------------------------------------------------- function: H5Mget_async
 
@@ -2768,7 +2768,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L50666):**
+  **Форма вызова [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45047):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -2780,13 +2780,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a86bb8675709502).
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L46916)
+- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54058)
 
   H5Mget_count() извлекает количество пар ключ-значение, хранящихся в карте, указанной map_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L46916):**
+  **Форма вызова [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54058):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
@@ -2798,7 +2798,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53553a851c4a1597).
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37080)
+- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42325)
 
   ------------------------------------------------------------------------- function: H5Mget_create_plist
 
@@ -2808,7 +2808,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L37080):**
+  **Форма вызова [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42325):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
@@ -2820,7 +2820,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c4b7f684259ca313).
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L37088)
+- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42333)
 
   ------------------------------------------------------------------------- function: H5Mget_key_type
 
@@ -2830,7 +2830,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L37088):**
+  **Форма вызова [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42333):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_key_type(input_map_id)
@@ -2842,7 +2842,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b8ad36a230cabf7e).
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L37096)
+- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42341)
 
   ------------------------------------------------------------------------- function: H5Mget_val_type
 
@@ -2852,7 +2852,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L37096):**
+  **Форма вызова [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42341):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_val_type(input_map_id)
@@ -2864,7 +2864,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6c3733dc90c1fb4e).
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L46942)
+- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54084)
 
   H5Miterate() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный \p op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации. В начале итерации для `idx` должно быть установлено значение 0, а для перезапуска итерации в том же месте при последующем вызове H5Miterate() `idx` должно иметь то же значение, которое было возвращено предыдущим вызовом. callback Iterate определяется следующим образом: этот H5M_iterate_t_snip parameter `key` — это buffer для ключа для этой итерации, преобразованный в datatype, указанный `key_mem_type_id.`. parameter \p op_data — это простая передача значения, передаваемого в H5Miterate(), который можно использовать для хранения определяемых приложением данных для итерации. Отрицательное return value этой function приведет к тому, что H5Miterate() выдаст ошибку, а положительное return value приведет к тому, что H5Miterate() прекратит итерацию и вернет это значение без выдачи ошибки. return value, равное нулю, позволяет продолжить итерацию.
 
@@ -2874,7 +2874,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L46942):**
+  **Форма вызова [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54084):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
@@ -2886,7 +2886,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_19e0caa2fdd17d7a).
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42967)
+- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50396)
 
   H5Miterate_by_name() перебирает все пары ключ-значение, хранящиеся в object карты, указанном `map_id`, выполняя callback, указанный op для каждой. parameter `idx` — это входной/выходной parameter, который можно использовать для перезапуска ранее прерванной итерации. В начале итерации для `idx` должно быть установлено значение 0, а для перезапуска итерации в том же месте при последующем вызове H5Miterate() `idx` должно иметь то же значение, которое было возвращено предыдущим вызовом. callback Iterate определяется следующим образом: этот H5M_iterate_t_snip parameter `key` — это buffer для ключа для этой итерации, преобразованный в datatype, указанный `key_mem_type_id.`. parameter \p op_data — это простая передача значения, передаваемого в H5Miterate(), который можно использовать для хранения определяемых приложением данных для итерации. Отрицательное return value этой function приведет к тому, что H5Miterate() выдаст ошибку, а положительное return value приведет к тому, что H5Miterate() прекратит итерацию и вернет это значение без выдачи ошибки. return value, равное нулю, позволяет продолжить итерацию.
 
@@ -2896,7 +2896,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L42967):**
+  **Форма вызова [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50396):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
@@ -2908,7 +2908,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e6fbb7576d85d28).
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L43993)
+- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49355)
 
   H5Mopen() находит object карты, указанный `name`, в местоположении, указанном `loc_id.`. object карты должен быть закрыт с помощью H5Mclose(), когда приложение больше не заинтересовано в доступе к нему.
 
@@ -2920,7 +2920,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L43993):**
+  **Форма вызова [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L49355):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
@@ -2932,7 +2932,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_44cf859111e0dadb).
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L49892)
+- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44548)
 
   ------------------------------------------------------------------------ function: H5Mopen_async
 
@@ -2942,7 +2942,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L49892):**
+  **Форма вызова [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44548):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
@@ -2954,7 +2954,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1d94b7d0994b8f85).
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L40704)
+- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51122)
 
   H5Mput() добавляет пару ключ-значение к object карты, указанному \p map_id, или обновляет значение для указанного ключа, если оно было установлено ранее.
 
@@ -2964,7 +2964,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L40704):**
+  **Форма вызова [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51122):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -2976,7 +2976,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fec1989f7fababb0).
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L50028)
+- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45080)
 
   ------------------------------------------------------------------------- function: H5Mput_async
 
@@ -2984,7 +2984,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L50028):**
+  **Форма вызова [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45080):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -2996,13 +2996,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ced5f8e9346d6f36).
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L53800)
+- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59191)
 
   H5check_version() проверяет, что версия библиотеки HDF5, с которой было скомпилировано приложение, как указано в переданных parameter, соответствует версии библиотеки HDF5, с которой в данный момент связано приложение.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L53800):**
+  **Форма вызова [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59191):**
 
   ```lm2
   document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
@@ -3014,7 +3014,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ba203ec55e9a0205).
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L53499)
+- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58798)
 
   ------------------------------------------------------------------------- function: H5close
 
@@ -3022,7 +3022,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L53499):**
+  **Форма вызова [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58798):**
 
   ```lm2
   document\hdf5\hdf5\H5close()
@@ -3034,13 +3034,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1a0efdbe661f255a).
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L53672)
+- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59036)
 
   H5is_library_terminating() запрашивает, находится ли библиотека HDF5 в процессе завершения работы. flag `is_terminating` будет установлен в значение true только после начала завершения работы, он будет иметь значение false до инициализации библиотеки, во время инициализации библиотеки и после ее закрытия. Значение `is_terminating` не определено в случае сбоя этой процедуры.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L53672):**
+  **Форма вызова [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59036):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
@@ -3052,13 +3052,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef104d1a9c9e53c9).
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L53685)
+- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59049)
 
   Библиотека HDF5, хотя и не является многопоточной внутри, может быть построена с включенной функцией потокобезопасности, которая защищает внутренние structure данных с помощью mutex. В определенных обстоятельствах может быть полезно во время выполнения определить, была ли собрана связанная библиотека HDF5 с включенной функцией потокобезопасности.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L53685):**
+  **Форма вызова [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59049):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
@@ -3082,13 +3082,13 @@ Examples:
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | Стек ошибок, направление его обхода и сообщение с major/minor-кодами. Stream задаёт вывод диагностики, file/line — место возникновения. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | Event set или запрос асинхронной операции; wait/cancel возвращают состояние и число ещё выполняемых/неотменённых операций. Timeout задаёт предел ожидания по API HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L47578)
+- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54674)
 
   H5EScancel() пытается отменить операции в наборе событий, указанном `es_id.` H5ES_NONE . Это допустимое значение для `es_id`, но работает как неактивный.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L47578):**
+  **Форма вызова [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54674):**
 
   ```lm2
   document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
@@ -3100,7 +3100,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3032c8bb3383add).
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L36672)
+- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41915)
 
   ------------------------------------------------------------------------- function: H5ESclose
 
@@ -3108,7 +3108,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L36672):**
+  **Форма вызова [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41915):**
 
   ```lm2
   document\hdf5\hdf5\H5ESclose(input_es_id)
@@ -3120,7 +3120,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9d6e92d439a6495b).
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L53534)
+- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58833)
 
   ------------------------------------------------------------------------- function: H5EScreate
 
@@ -3129,7 +3129,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L53534):**
+  **Форма вызова [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58833):**
 
   ```lm2
   document\hdf5\hdf5\H5EScreate()
@@ -3141,7 +3141,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e7658a2dadf8254).
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L53306)
+- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58579)
 
   ------------------------------------------------------------------------- function: H5ESfree_err_info
 
@@ -3151,7 +3151,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L53306):**
+  **Форма вызова [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58579):**
 
   ```lm2
   document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
@@ -3163,13 +3163,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ff1e6d93ff6246ca).
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L47483)
+- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54579)
 
   H5ESget_count() извлекает количество событий в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L47483):**
+  **Форма вызова [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54579):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
@@ -3181,13 +3181,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b4596ea4272cecb).
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L47496)
+- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54592)
 
   H5ESget_err_count() извлекает количество неудачных операций в наборе событий, указанном `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L47496):**
+  **Форма вызова [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54592):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
@@ -3199,13 +3199,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e51a68d38c2d3cc1).
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L48280)
+- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55498)
 
   H5ESget_err_info() извлекает информацию о неудачных операциях в наборе событий, указанном `es_id.`. string, полученные для каждой информации об ошибке, должны быть освобождены путем вызова H5free_memory().
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L48280):**
+  **Форма вызова [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L55498):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
@@ -3217,13 +3217,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1fb746707012d8a4).
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L46448)
+- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54206)
 
   H5ESget_err_status() проверяет, произошел ли сбой при выполнении набора событий, указанного es_id.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L46448):**
+  **Форма вызова [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54206):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
@@ -3235,13 +3235,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_875fbddd740ad7aa).
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L47057)
+- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55128)
 
   H5ESget_op_counter() извлекает текущее совокупное количество операций с набором событий с момента создания набора событий `es_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L47057):**
+  **Форма вызова [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55128):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
@@ -3253,9 +3253,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a99c63ee7780723d).
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L39922)
+- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47153)
 
-  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L39922):**
+  **Форма вызова [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L47153):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
@@ -3267,7 +3267,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f8d6135dab601960).
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L40809)
+- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51358)
 
   ------------------------------------------------------------------------- function: H5ESinsert_request
 
@@ -3275,7 +3275,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L40809):**
+  **Форма вызова [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L51358):**
 
   ```lm2
   document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
@@ -3287,7 +3287,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8cc2793685d387c8).
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L38690)
+- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45917)
 
   Для каждого набора событий можно зарегистрировать только один полный callback. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -3297,7 +3297,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L38690):**
+  **Форма вызова [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45917):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
@@ -3309,7 +3309,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_09b5a8363d28c129).
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L38707)
+- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45934)
 
   Для каждого набора событий можно зарегистрировать только один callback вставки. Регистрация нового callback заменит существующий. H5ES_NONE является допустимым значением для 'es_id', но работает как неактивный
 
@@ -3319,7 +3319,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L38707):**
+  **Форма вызова [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45934):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
@@ -3331,13 +3331,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6e2fbe47efb49f4f).
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L45263)
+- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56248)
 
   H5ESwait() ожидает операций в наборе событий `es_id` для ожидания с `timeout.`
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L45263):**
+  **Форма вызова [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56248):**
 
   ```lm2
   document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
@@ -3349,7 +3349,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96c7133f8f137bfc).
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L40293)
+- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51326)
 
   ------------------------------------------------------------------------- H5Eappend_stack() добавляет сообщения из stack ошибок src_stack_id в stack ошибок `dst_stack_id.`. Если `close_source_stack` равен `true`, исходный stack ошибок будет закрыт.
 
@@ -3359,7 +3359,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L40293):**
+  **Форма вызова [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L51326):**
 
   ```lm2
   document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
@@ -3371,7 +3371,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dc4ae73947c38550).
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L47781)
+- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54877)
 
   ------------------------------------------------------------------------- H5Eauto_is_v2() определяет, соответствует ли function автоматического сообщения об ошибках для stack ошибок #H5E_auto2_t `typedef`  или #H5E_auto1_t `typedef.`
 
@@ -3381,7 +3381,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L47781):**
+  **Форма вызова [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54877):**
 
   ```lm2
   document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
@@ -3393,7 +3393,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d2e1f370f0af7f5).
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L53491)
+- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58790)
 
   ------------------------------------------------------------------------- function: H5Eclear1
 
@@ -3401,7 +3401,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L53491):**
+  **Форма вызова [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58790):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear1()
@@ -3413,7 +3413,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c618efaa642ded3d).
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L36649)
+- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41892)
 
   -------------------------------------------------------------------------- err_stack имеет значение #H5E_DEFAULT, stack ошибок для текущего thread.
 
@@ -3421,7 +3421,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L36649):**
+  **Форма вызова [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41892):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear2(input_err_stack)
@@ -3433,7 +3433,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9244d063926f5c72).
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L36624)
+- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41867)
 
   -------------------------------------------------------------------------- H5Eclose_msg() закрывает идентификатор сообщения об ошибке, который может быть как основным, так и второстепенным сообщением.
 
@@ -3443,7 +3443,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L36624):**
+  **Форма вызова [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41867):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_msg(input_err_id)
@@ -3455,7 +3455,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ac3260f9a4058eb7).
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L37646)
+- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42897)
 
   ------------------------------------------------------------------------- function: H5Eclose_stack
 
@@ -3463,7 +3463,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L37646):**
+  **Форма вызова [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42897):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
@@ -3475,7 +3475,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_27bc49926deab216).
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L38766)
+- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45993)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() добавляет сообщение об ошибке в class ошибок, определенный клиентской библиотекой или прикладной программой. Сообщение об ошибке может быть как серьезным, так и второстепенным, как указано в parameter `msg_type.`.
 
@@ -3486,7 +3486,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L38766):**
+  **Форма вызова [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45993):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
@@ -3498,7 +3498,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_edb7a5d3b687e64f).
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L53542)
+- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58841)
 
   ------------------------------------------------------------------------- function: H5Ecreate_stack
 
@@ -3507,7 +3507,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L53542):**
+  **Форма вызова [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58841):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_stack()
@@ -3519,13 +3519,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1908d68f9f877362).
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L52737)
+- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56717)
 
   -------------------------------------------------------------------------- H5Eget_auto1() возвращает текущие настройки function автоматического обхода stack ошибок `func` и ее данные client_data. Один или оба argument могут быть `NULL`, и в этом случае значение не возвращается.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L52737):**
+  **Форма вызова [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56717):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
@@ -3537,13 +3537,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bd68fd34e273e400).
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L45783)
+- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52618)
 
   ------------------------------------------------------------------------- H5Eget_auto2() возвращает настройки function автоматического обхода stack ошибок `func` и ее данные `client_data`, которые связаны со stack ошибок, указанным `estack_id.`.
 
   **Результат:** \herr_t
 
-  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L45783):**
+  **Форма вызова [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52618):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
@@ -3555,13 +3555,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2f76230a9ef96c97).
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L47129)
+- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53411)
 
   -------------------------------------------------------------------------- H5Eget_class_name() извлекает имя class ошибки, указанное идентификатором class. Если для имени \p передается pointer, отличный от NULL, и `size` больше нуля, возвращается имя class `size` long. Также возвращается длина имени class ошибки.
 
   **Результат:** Возвращает неотрицательное значение в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L47129):**
+  **Форма вызова [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L53411):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
@@ -3573,7 +3573,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f44f9a314fd5975).
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L53550)
+- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58849)
 
   ------------------------------------------------------------------------- function: H5Eget_current_stack
 
@@ -3582,7 +3582,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L53550):**
+  **Форма вызова [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58849):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
@@ -3594,7 +3594,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6716eecc04e1b88c).
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L36127)
+- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39728)
 
   -------------------------------------------------------------------------- H5Eget_major() возвращает постоянную string символов, описывающую ошибку, учитывая номер основной ошибки.
 
@@ -3605,7 +3605,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L36127):**
+  **Форма вызова [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L39728):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_major(input_maj)
@@ -3617,7 +3617,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e5e11135b937aeff).
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L36141)
+- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39752)
 
   -------------------------------------------------------------------------- H5Eget_minor() возвращает постоянную string символов, описывающую ошибку, учитывая второстепенный номер ошибки.
 
@@ -3628,7 +3628,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L36141):**
+  **Форма вызова [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L39752):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_minor(input_min)
@@ -3640,13 +3640,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9a01afafcca0d95c).
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L45804)
+- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52639)
 
   -------------------------------------------------------------------------- H5Eget_msg() извлекает сообщение об ошибке, включая его длину и type. Сообщение об ошибке определяется `msg_id.`. Пользователь несет ответственность за передачу достаточного буферного пространства для сообщения. Если `msg` не NULL и `size` больше нуля, возвращается сообщение об ошибке `size` long. Также возвращается длина сообщения. Если NULL передается как `msg`, возвращается только длина и type сообщения. Если return value равно нулю, это означает, что сообщения нет.
 
   **Результат:** Возвращает размер сообщения об ошибке в byte в случае успеха; в противном случае возвращает отрицательное значение.
 
-  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L45804):**
+  **Форма вызова [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52639):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
@@ -3658,7 +3658,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a6f38fa86ab5bb80).
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L36661)
+- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41904)
 
   ------------------------------------------------------------------------- function: H5Eget_num
 
@@ -3667,7 +3667,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L36661):**
+  **Форма вызова [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41904):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
@@ -3679,7 +3679,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0c78f8eda4e94572).
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L46627)
+- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54385)
 
   ------------------------------------------------------------------------- H5Eis_paused() можно использовать в коннекторах HDF5 VOL  и других динамически загружаемых компонентах, чтобы проверить, не приостановила ли библиотека HDF5 или другой компонент отправку ошибки в stack ошибок по умолчанию или в stack приложения.
 
@@ -3689,7 +3689,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L46627):**
+  **Форма вызова [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L54385):**
 
   ```lm2
   document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
@@ -3701,7 +3701,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_57092c7540f55d44).
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L37654)
+- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42905)
 
   ------------------------------------------------------------------------- function: H5Epause_stack
 
@@ -3709,7 +3709,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L37654):**
+  **Форма вызова [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42905):**
 
   ```lm2
   document\hdf5\hdf5\H5Epause_stack(input_stack_id)
@@ -3721,7 +3721,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dede052fca256741).
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L48120)
+- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55355)
 
   ------------------------------------------------------------------------- H5Epop() удаляет количество record об ошибках, указанное в `count`, из верхней части stack ошибок, указанного `err_stack` (включая основные, второстепенные сообщения и описание). Количество сообщений об ошибках, которые необходимо удалить, определяется `count.`.
 
@@ -3731,7 +3731,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L48120):**
+  **Форма вызова [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L55355):**
 
   ```lm2
   document\hdf5\hdf5\H5Epop(input_err_stack input_count)
@@ -3743,7 +3743,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ace43a7cd5f79a3).
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L53621)
+- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58911)
 
   ------------------------------------------------------------------------- H5Eprint1() печатает stack ошибок для текущего потока в указанном потоке, `stream.` Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида: H5Eprint1() — это удобная function для H5Ewalk1() с function, которая печатает сообщения об ошибках. Пользователям рекомендуется писать свои собственные, более конкретные обработчики ошибок.
 
@@ -3761,7 +3761,7 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L53621):**
+  **Форма вызова [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58911):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint1(input_stream)
@@ -3773,7 +3773,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85542c68bf735099).
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L45545)
+- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52380)
 
   ---------------------------------------------------------- H5Eprint2() печатает stack ошибок, указанный `err_stack`, в указанном stream, `stream.`. Даже если stack ошибок пуст, будет напечатано однострочное сообщение следующего вида:
 
@@ -3791,7 +3791,7 @@ Examples:
 
   Пример из документации закреплённой версии исходников; здесь не запускался.
 
-  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L45545):**
+  **Форма вызова [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L52380):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
@@ -3803,7 +3803,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_991c456400fb431b).
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L50232)
+- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43710)
 
   ------------------------------------------------------------------------- H5Epush1() помещает новую record об ошибке в stack ошибок для текущего thread.\n Ошибка имеет старшие и младшие номера `maj_num` и `min_num`, function `func`, в которой обнаружена ошибка, имя файла `file`, в котором обнаружена ошибка, строку `line` в этом файле и строка описания ошибки `str.`\n Имя function, имя файла и строки описания ошибки должны быть выделены статически.
 
@@ -3813,7 +3813,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L50232):**
+  **Форма вызова [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43710):**
 
   ```lm2
   document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
@@ -3837,7 +3837,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b513c4d16c9b10b).
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L38096)
+- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41326)
 
   ------------------------------------------------------------------------- H5Eregister_class() регистрирует клиентскую библиотеку или прикладную программу в ошибке HDF5 API, чтобы клиентская библиотека или прикладная программа могли сообщать об ошибках вместе с библиотекой HDF5. Он получает идентификатор этого class ошибок для дальнейших операций с ошибками. Имя библиотеки и номер версии будут распечатаны в сообщении об ошибке в качестве преамбулы.
 
@@ -3848,7 +3848,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L38096):**
+  **Форма вызова [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41326):**
 
   ```lm2
   document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
@@ -3860,7 +3860,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d892d0f2800e2a4).
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L37662)
+- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42913)
 
   ------------------------------------------------------------------------- function: H5Eresume_stack
 
@@ -3868,7 +3868,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L37662):**
+  **Форма вызова [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42913):**
 
   ```lm2
   document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
@@ -3880,7 +3880,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3718dc40a2b422e5).
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L38324)
+- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43372)
 
   -------------------------------------------------------------------------- H5Eset_auto1() включает или выключает автоматическую печать ошибок. При включении (ненулевой pointer `func`) любая function API, возвращающая индикацию ошибки, сначала вызывает `func`, передавая ей \p client_data в качестве argument.
 
@@ -3890,7 +3890,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L38324):**
+  **Форма вызова [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43372):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
@@ -3902,7 +3902,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9c59fd5e807ff63b).
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L38726)
+- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45953)
 
   ------------------------------------------------------------------------- H5Eset_auto2() включает или выключает автоматическую печать ошибок для stack ошибок, указанного с помощью `estack_id.`. Значение `estack_id` #H5E_DEFAULT указывает текущий stack.
 
@@ -3912,7 +3912,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L38726):**
+  **Форма вызова [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45953):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
@@ -3924,7 +3924,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b2c31d298062100).
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L36636)
+- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41879)
 
   ------------------------------------------------------------------------- function: H5Eset_current_stack
 
@@ -3932,7 +3932,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L36636):**
+  **Форма вызова [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41879):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
@@ -3944,7 +3944,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bc9dfb6ff6024d5d).
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L36402)
+- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41645)
 
   -------------------------------------------------------------------------- H5Eunregister_class() удаляет class ошибок, указанный \p class_id. Все крупные и мелкие ошибки в этом class также будут закрыты.
 
@@ -3954,7 +3954,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L36402):**
+  **Форма вызова [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41645):**
 
   ```lm2
   document\hdf5\hdf5\H5Eunregister_class(input_class_id)
@@ -3966,7 +3966,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_105033282fde96ed).
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L38342)
+- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43390)
 
   ---------------------------------------------------------- H5Ewalk1() просматривает stack ошибок текущего thread и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -3976,7 +3976,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L38342):**
+  **Форма вызова [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43390):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
@@ -3988,7 +3988,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_667e1287bccab41c).
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L38747)
+- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45974)
 
   ---------------------------------------------------------- H5Ewalk2() просматривает stack ошибок, указанный err_stack для текущего thread, и вызывает function, указанную в `func`, для каждой ошибки на этом пути.
 
@@ -3998,7 +3998,7 @@ Examples:
 
   -------------------------------------------------------------------------
 
-  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L38747):**
+  **Форма вызова [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45974):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)

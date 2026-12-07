@@ -19,9 +19,9 @@ void init_graphemebreak ( void )
 
 Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`init_graphemebreak`](../text.lm2#L9714):**
+**Форма вызова [`init_graphemebreak`](../text.lm2#L11245):**
 
 ```lm2
 text\unicode\libunibreak\init_graphemebreak()
@@ -45,9 +45,9 @@ void init_linebreak ( void )
 
 Ничего не делает. Это сохранено для двоичной совместимости.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`init_linebreak`](../text.lm2#L9720):**
+**Форма вызова [`init_linebreak`](../text.lm2#L11251):**
 
 ```lm2
 text\unicode\libunibreak\init_linebreak()
@@ -71,9 +71,9 @@ void init_wordbreak ( void )
 
 Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`init_wordbreak`](../text.lm2#L9726):**
+**Форма вызова [`init_wordbreak`](../text.lm2#L11257):**
 
 ```lm2
 text\unicode\libunibreak\init_wordbreak()
@@ -91,9 +91,11 @@ text\unicode\libunibreak\init_wordbreak()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `char1` | `c.utf32_t` | первый символ Юникода |
-| `char2` | `c.utf32_t` | второй символ Юникода |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | язык ввода |
+| `char1` | `utf32_t` | первый символ Юникода |
+| `char2` | `utf32_t` | второй символ Юникода |
+| `lang` | `const_char_ptr` | язык ввода |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
@@ -104,7 +106,7 @@ int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
 
-**Форма вызова [`is_line_breakable`](../text.lm2#L9705):**
+**Форма вызова [`is_line_breakable`](../text.lm2#L11236):**
 
 ```lm2
 text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -122,9 +124,9 @@ text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
+| `s` | `@const_utf16_t` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
@@ -133,9 +135,9 @@ void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * la
 
 Устанавливает информацию о разрыве графемы для входной string UTF-16 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L9522):**
+**Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L11088):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -153,9 +155,9 @@ text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
+| `s` | `@const_utf32_t` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
@@ -164,9 +166,9 @@ void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * la
 
 Устанавливает информацию о разрыве графемы для входной string UTF-32 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L9560):**
+**Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L11126):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -184,9 +186,9 @@ text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
+| `s` | `@const_utf8_t` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #GRAPHEMEBREAK_BREAK или #GRAPHEMEBREAK_NOBREAK. Первый элемент выходного array предназначен для разрыва после первого символа, pointer должен указывать на array, содержащий как минимум столько элементов, сколько символов в string. |
 
 ```c
@@ -195,9 +197,9 @@ void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang
 
 Устанавливает информацию о разрыве графемы для входной string UTF-8 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L9616):**
+**Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L11182):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -215,9 +217,9 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
+| `s` | `@const_utf16_t` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `lang` | `const_char_ptr` | [in] язык ввода |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
@@ -226,11 +228,11 @@ void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова [`set_linebreaks_utf16`](../text.lm2#L9532):**
+**Форма вызова [`set_linebreaks_utf16`](../text.lm2#L11098):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -248,10 +250,12 @@ text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
+| `s` | `@const_utf16_t` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `lang` | `const_char_ptr` | [in] язык ввода |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
@@ -263,7 +267,7 @@ size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , co
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L9505):**
+**Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L11071):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -281,9 +285,9 @@ text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
+| `s` | `@const_utf32_t` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `lang` | `const_char_ptr` | [in] язык ввода |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
@@ -292,11 +296,11 @@ void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 Устанавливает информацию о разрыве строки для входной строки UTF-32 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова [`set_linebreaks_utf32`](../text.lm2#L9570):**
+**Форма вызова [`set_linebreaks_utf32`](../text.lm2#L11136):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -314,9 +318,9 @@ text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
+| `s` | `@const_utf8_t` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `lang` | `const_char_ptr` | [in] язык ввода |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR |
 
 ```c
@@ -325,11 +329,11 @@ void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова [`set_linebreaks_utf8`](../text.lm2#L9626):**
+**Форма вызова [`set_linebreaks_utf8`](../text.lm2#L11192):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -347,10 +351,12 @@ text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
+| `s` | `@const_utf8_t` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода |
+| `lang` | `const_char_ptr` | [in] язык ввода |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK, #LINEBREAK_NOBREAK |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
@@ -362,7 +368,7 @@ size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , cons
 
 см.: #set_linebreaks для примечания о `lang.`.
 
-**Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L9599):**
+**Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L11165):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -380,9 +386,9 @@ text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf16_t_142895fc22` | [in] ввод UTF-16 string |
+| `s` | `@const_utf16_t` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
@@ -391,9 +397,9 @@ void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L9542):**
+**Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L11108):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -411,9 +417,9 @@ text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf32_t_f68aa491e1` | [in] ввод UTF-32 string |
+| `s` | `@const_utf32_t` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
@@ -422,9 +428,9 @@ void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 Устанавливает информацию о разбиении на слова для входной string UTF-32 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L9580):**
+**Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L11146):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -442,9 +448,9 @@ text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.lmx_text_hash_extra_libunibreak_readonly_utf8_t_9cc67e91be` | [in] ввод UTF-8 string |
+| `s` | `@const_utf8_t` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина входа |
-| `lang` | `c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b` | [in] язык ввода (зарезервирован для использования в будущем) |
+| `lang` | `const_char_ptr` | [in] язык ввода (зарезервирован для использования в будущем) |
 | `brks` | `@char` | [out] pointer на выходные данные прерывания, содержащие #WORDBREAK_BREAK, #WORDBREAK_NOBREAK или #WORDBREAK_INSIDEACHAR |
 
 ```c
@@ -453,9 +459,9 @@ void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 Устанавливает информацию о разбиении на слова для входной string UTF-8 .
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L9636):**
+**Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L11202):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -473,18 +479,20 @@ text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ch` | `c.utf32_t` | — |
-| `ptr` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | — |
+| `ch` | `utf32_t` | — |
+| `ptr` | `const_void_ptr` | — |
 | `count` | `size_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , size_t size )
 ```
 
-**Native result:** `const void *`.
+**Нативный результат:** `const void *`.
 
-**Форма вызова [`ub_bsearch`](../text.lm2#L9687):**
+**Форма вызова [`ub_bsearch`](../text.lm2#L11218):**
 
 ```lm2
 text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
@@ -504,9 +512,11 @@ text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-16 string |
+| `sv` | `const_void_ptr` | [in] ввод UTF-16 string |
 | `len` | `size_t` | [in] длина string в словах |
 | `ip` | `@size_t` | [in,out] pointer на index |
+
+**Тип результата LMX:** `utf32_t`.
 
 ```c
 utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
@@ -517,7 +527,7 @@ utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L9653):**
+**Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L11034):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -535,9 +545,11 @@ text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-32 string |
+| `sv` | `const_void_ptr` | [in] ввод UTF-32 string |
 | `len` | `size_t` | [in] длина string в dwords |
 | `ip` | `@size_t` | [in,out] pointer на index |
+
+**Тип результата LMX:** `utf32_t`.
 
 ```c
 utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
@@ -548,7 +560,7 @@ utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L9662):**
+**Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L11043):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -566,9 +578,11 @@ text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sv` | `c.lmx_text_hash_extra_libunibreak_readonly_void_006131a662` | [in] ввод UTF-8 string |
+| `sv` | `const_void_ptr` | [in] ввод UTF-8 string |
 | `len` | `size_t` | [in] длина string в byte |
 | `ip` | `@size_t` | [in,out] pointer на index |
+
+**Тип результата LMX:** `utf32_t`.
 
 ```c
 utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
@@ -581,7 +595,7 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L9671):**
+**Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L11052):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)

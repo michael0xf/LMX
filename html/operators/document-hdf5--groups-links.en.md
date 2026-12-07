@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L36115) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39436) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-groups-links"></a>
 ## Groups, links and objects
@@ -27,7 +27,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `ginfo`, `idx`, `idx_type`, `order`, `n`, `buf`, `size`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L36842)
+- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L42085)
 
   ------------------------------------------------------------------------- group_id cannot be used again until another H5Gcreate() or H5Gopen() is called on it.
 
@@ -35,7 +35,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L36842):**
+  **Call shape [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L42085):**
 
   ```lm2
   document\hdf5\hdf5\H5Gclose(input_group_id)
@@ -47,7 +47,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d2f9e5524f967dee).
 
-- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L51033)
+- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44904)
 
   ------------------------------------------------------------------------- Function: H5Gclose_async
 
@@ -55,7 +55,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L51033):**
+  **Call shape [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44904):**
 
   ```lm2
   document\hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
@@ -67,7 +67,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b1f9db2faaf8c19).
 
-- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L44930)
+- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50557)
 
   ------------------------------------------------------------------------- H5Gcreate1() creates a new group with the specified name at the specified location, `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for `loc_id` then the group will be created at the location where the attribute, dataset, or named datatype is attached. The name, name, must not already be taken by some other object and all parent groups must already exist.
 
@@ -81,7 +81,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L44930):**
+  **Call shape [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50557):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
@@ -93,7 +93,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23ceeab0dbfb0cbe).
 
-- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L42341)
+- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49581)
 
   ------------------------------------------------------------------------- H5Gcreate2() creates a new group in a file. After a group has been created, links to datasets and to other groups can be added.
 
@@ -107,7 +107,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L42341):**
+  **Call shape [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49581):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
@@ -119,7 +119,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a202d5f52b92edb7).
 
-- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36980)
+- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42223)
 
   ------------------------------------------------------------------------- H5Gcreate1() does not provide for the use of custom property lists; H5Gcreate1() always uses default properties. H5Gcreate_anon() neither provides the new group's name nor links it into the HDF5 file structure; those actions must be performed separately through a call to H5Olink(), which offers greater control over linking. H5Gcreate_anon() does not directly provide a hint mechanism for the group's heap size. Comparable information can be included in the group creation property list `gcpl_id` through a H5Pset_local_heap_size_hint() call.
 
@@ -131,7 +131,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L36980):**
+  **Call shape [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42223):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
@@ -143,7 +143,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8deb8692e0644a3).
 
-- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50399)
+- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44633)
 
   ------------------------------------------------------------------------- Function: H5Gcreate_async
 
@@ -152,7 +152,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L50399):**
+  **Call shape [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44633):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
@@ -164,7 +164,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5522145850a8a69b).
 
-- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L36850)
+- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L42093)
 
   ------------------------------------------------------------------------- Function: H5Gflush
 
@@ -172,7 +172,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L36850):**
+  **Call shape [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L42093):**
 
   ```lm2
   document\hdf5\hdf5\H5Gflush(input_group_id)
@@ -184,14 +184,14 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_338be3e10d833781).
 
-- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L44971)
+- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50735)
 
   ------------------------------------------------------------------------- bufsize. Otherwise returns a negative value.
 
   **Result:** Returns the number of characters in the comment, counting the `NULL`
   terminator, if successful; the value returned may be larger than
 
-  **Call shape [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L44971):**
+  **Call shape [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50735):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
@@ -203,7 +203,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8dee9ba7f8749c3).
 
-- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36830)
+- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42073)
 
   ------------------------------------------------------------------------- Function: H5Gget_create_plist
 
@@ -215,7 +215,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L36830):**
+  **Call shape [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42073):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_create_plist(input_group_id)
@@ -227,13 +227,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a7a2d0c585b3230).
 
-- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L46190)
+- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L53028)
 
   ------------------------------------------------------------------------- H5Gget_info() retrieves information about the group at location specified by `loc_id.` The information is returned in the `ginfo.`
 
   **Result:** \hid_t{group}
 
-  **Call shape [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L46190):**
+  **Call shape [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L53028):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
@@ -245,9 +245,9 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ea2a01d51de53f05).
 
-- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L50915)
+- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L45219)
 
-  **Call shape [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L50915):**
+  **Call shape [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L45219):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
@@ -255,17 +255,17 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [H5Gpublic.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L284)
+  Source: [H5Gpublic.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L284) · [H5Gpublic.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_01e6fdfaf42ef8d7).
 
-- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44308)
+- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47934)
 
   ------------------------------------------------------------------------- The size of the object name if successful, or 0 if no name is associated with the group identifier, or negative value, if failure occurred
 
   **Result:** Returns
 
-  **Call shape [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44308):**
+  **Call shape [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47934):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
@@ -277,9 +277,9 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8caf8fb6364d513f).
 
-- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50862)
+- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43960)
 
-  **Call shape [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L50862):**
+  **Call shape [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43960):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
@@ -287,17 +287,17 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [H5Gpublic.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L394)
+  Source: [H5Gpublic.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L394) · [H5Gpublic.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d0a946e3b76f25e).
 
-- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L42769)
+- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50098)
 
   ------------------------------------------------------------------------- H5Gget_info_by_name() retrieves information about the group `name` at location specified by `loc_id.` The information is returned in the `ginfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L42769):**
+  **Call shape [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50098):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
@@ -309,9 +309,9 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6f8ac064e12f01f).
 
-- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50075)
+- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44661)
 
-  **Call shape [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L50075):**
+  **Call shape [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44661):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
@@ -319,17 +319,17 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [H5Gpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L331)
+  Source: [H5Gpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L331) · [H5Gpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Gpublic.h#L331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22a0137a7fe8cf11).
 
-- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L44989)
+- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50753)
 
   ------------------------------------------------------------------------- H5Gget_linkval() returns up to size characters of the name of the object that the symbolic link name points to.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L44989):**
+  **Call shape [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50753):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
@@ -341,13 +341,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ba06defebc688141).
 
-- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L46844)
+- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53986)
 
   ------------------------------------------------------------------------- H5Gget_num_objs() returns number of objects in a group. Group is specified by its identifier `loc_id.` If a file identifier is passed in, then the number of objects in the root group is returned.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L46844):**
+  **Call shape [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53986):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
@@ -359,7 +359,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f147a8cc077a493b).
 
-- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L42526)
+- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L50044)
 
   ------------------------------------------------------------------------- H5Gget_objinfo() returns information about the specified object through the `statbuf` argument.
 
@@ -374,7 +374,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L42526):**
+  **Call shape [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L50044):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
@@ -386,7 +386,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_62d60893cf89d534).
 
-- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41218)
+- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51975)
 
   ------------------------------------------------------------------------- H5Gget_objname_by_idx() returns the name of the object specified by the index `idx` in the group `loc_id.`
 
@@ -394,7 +394,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   associated with the group identifier. Otherwise returns a negative
   value.
 
-  **Call shape [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41218):**
+  **Call shape [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51975):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
@@ -406,7 +406,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_254da4d712dd8857).
 
-- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41075)
+- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51743)
 
   ------------------------------------------------------------------------- H5Gget_objtype_by_idx() returns the type of the object specified by the index `idx` in the group `loc_id.`
 
@@ -418,7 +418,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L41075):**
+  **Call shape [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51743):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
@@ -430,7 +430,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d64dfa0509057260).
 
-- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L44671)
+- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50481)
 
   ------------------------------------------------------------------------- H5Giterate() iterates over the members of name in the file or group specified with `loc_id.` For each object in the group, the \p op_data and some additional information, specified below, are passed to the operator function. The iteration begins with the `idx` object in the group and the next element to be processed by the operator is returned in `idx.` If `idx` is NULL, then the iterator starts at the first group member; since no stopping point is returned in this case, the iterator cannot be restarted if one of the calls to its operator returns non-zero. H5Giterate() does not recursively follow links into subgroups of the specified group.
 
@@ -446,7 +446,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L44671):**
+  **Call shape [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50481):**
 
   ```lm2
   document\hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
@@ -458,13 +458,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0666dddd4499cee7).
 
-- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L39017)
+- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L46244)
 
   ------------------------------------------------------------------------- H5Glink() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L39017):**
+  **Call shape [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L46244):**
 
   ```lm2
   document\hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
@@ -476,13 +476,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3314fbbfce62dfc).
 
-- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L43482)
+- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47575)
 
   ------------------------------------------------------------------------- H5Glink2() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L43482):**
+  **Call shape [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47575):**
 
   ```lm2
   document\hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
@@ -494,13 +494,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3c58649aa1468300).
 
-- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L42318)
+- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48383)
 
   ------------------------------------------------------------------------- H5Gmove() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation. Both names are interpreted relative to `loc_id`, which is either a file or a group identifier.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L42318):**
+  **Call shape [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48383):**
 
   ```lm2
   document\hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
@@ -512,13 +512,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ff7677a556ddc9b).
 
-- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L42507)
+- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49426)
 
   ------------------------------------------------------------------------- H5Gmove2() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L42507):**
+  **Call shape [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49426):**
 
   ```lm2
   document\hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
@@ -530,7 +530,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f0b156dbfbeba172).
 
-- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L41617)
+- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L47346)
 
   ------------------------------------------------------------------------- H5Gopen1() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -542,7 +542,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L41617):**
+  **Call shape [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L47346):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen1(input_loc_id input_name)
@@ -554,7 +554,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_12eb516bfe67fca8).
 
-- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L43911)
+- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L49268)
 
   ------------------------------------------------------------------------- H5Gopen2() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -566,7 +566,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L43911):**
+  **Call shape [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L49268):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
@@ -578,7 +578,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_65899c92f536216c).
 
-- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L49820)
+- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44464)
 
   ------------------------------------------------------------------------- Function: H5Gopen_async
 
@@ -587,7 +587,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L49820):**
+  **Call shape [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44464):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
@@ -599,7 +599,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5cd1fe9f7a9d38c).
 
-- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L36858)
+- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L42101)
 
   ------------------------------------------------------------------------- Function: H5Grefresh
 
@@ -607,7 +607,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L36858):**
+  **Call shape [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L42101):**
 
   ```lm2
   document\hdf5\hdf5\H5Grefresh(input_group_id)
@@ -619,7 +619,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc71a9a6dad0490d).
 
-- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L42266)
+- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L48330)
 
   ------------------------------------------------------------------------- H5Gset_comment() sets the comment for the object specified by \p loc_id and name to comment. Any previously existing comment is overwritten.
 
@@ -629,7 +629,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L42266):**
+  **Call shape [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L48330):**
 
   ```lm2
   document\hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
@@ -641,13 +641,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fcec398c1fe8999e).
 
-- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L41652)
+- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47405)
 
   ------------------------------------------------------------------------- H5Gunlink() removes the object specified by `name` from the group graph and decrements the link count for the object to which `name` points. This action eliminates any association between name and the object to which name pointed.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L41652):**
+  **Call shape [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47405):**
 
   ```lm2
   document\hdf5\hdf5\H5Gunlink(input_loc_id input_name)
@@ -659,7 +659,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4d48a7b6d8d5a70).
 
-- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L53515)
+- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58814)
 
   ------------------------------------------------------------------------- Function: H5garbage_collect
 
@@ -669,7 +669,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L53515):**
+  **Call shape [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58814):**
 
   ```lm2
   document\hdf5\hdf5\H5garbage_collect()
@@ -681,13 +681,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e9b650a1847a6a6).
 
-- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L53729)
+- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L59093)
 
   H5get_free_list_sizes() obtains the current size of the different kinds of free lists that the library uses to manage memory. The free list sizes can be set with H5set_free_list_limits() and garbage collected with H5garbage_collect(). These lists are global for the entire library.
 
   **Result:** \herr_t
 
-  **Call shape [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L53729):**
+  **Call shape [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L59093):**
 
   ```lm2
   document\hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
@@ -699,13 +699,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dd07cd05d21507bc).
 
-- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L53770)
+- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L59134)
 
   H5get_libversion() retrieves the major, minor, and release numbers of the version of the HDF5 library which is linked to the application.
 
   **Result:** \herr_t
 
-  **Call shape [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L53770):**
+  **Call shape [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L59134):**
 
   ```lm2
   document\hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
@@ -727,7 +727,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data`, `udata` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `idx`, `linfo`, `buf`, `size`, `fields` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L46779)
+- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53921)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves the current dimension sizes for the dataset `did` through the parameter `cur_dims.` It will return failure if `cur_dims` is NULL.
 
@@ -738,7 +738,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L46779):**
+  **Call shape [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53921):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
@@ -750,7 +750,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1b3455e97ff3e1b).
 
-- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L45051)
+- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53739)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves selected data of the dataset did and stores the data in the parameter `buf.` The difference between the parameters `prev_dims` and cur_dims indicates the dimension sizes of the data to be selected from the dataset. Note that `cur_dims` must have at least one dimension whose size is greater than the corresponding dimension in `prev_dims.` Users can determine the size of buf by multiplying the datatype size of the dataset by the number of selected elements.
 
@@ -761,7 +761,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L45051):**
+  **Call shape [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53739):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
@@ -773,7 +773,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff10f95b601b2042).
 
-- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L41500)
+- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L47227)
 
   ------------------------------------------------------------------------- H5LDget_dset_type_size() allows the user to find out the datatype size for the dataset associated with `did.` If the parameter `fields` is NULL, this routine just returns the size of the dataset's datatype. If the dataset has a compound datatype and `fields` is non-NULL, this routine returns the size of the datatype(s) for the selected fields specified in `fields.` Note that ’,’ is the separator for the fields of a compound datatype while ’.’ (dot) is the separator for a nested field. Use a backslash ( \ ) to escape characters in field names that conflict with these two separators.
 
@@ -785,7 +785,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L41500):**
+  **Call shape [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L47227):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
@@ -797,7 +797,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ba184745102a31f).
 
-- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L42009)
+- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49521)
 
   H5Lcopy() copies the link specified by `src_name` from the location specified by `src_loc_id` to the location specified by dst_loc_id. The new copy of the link is created with the name dst_name.
 
@@ -807,7 +807,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L42009):**
+  **Call shape [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49521):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -819,7 +819,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05a2c139ab695a5c).
 
-- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L50124)
+- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43684)
 
   H5Lcreate_external() creates a new external link. An external link is a soft link to an object in a different HDF5 file from the location of the link, i.e., to an external object.
 
@@ -829,7 +829,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L50124):**
+  **Call shape [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43684):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
@@ -841,7 +841,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac6afb9bbdba60c8).
 
-- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L41963)
+- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49473)
 
   H5Lcreate_hard() creates a new hard link to a pre-existing object in an HDF5 file.
 
@@ -851,7 +851,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L41963):**
+  **Call shape [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49473):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -863,7 +863,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c20cd0e80899eac0).
 
-- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L50758)
+- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44375)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_hard_async
 
@@ -871,7 +871,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L50758):**
+  **Call shape [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44375):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
@@ -883,7 +883,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9922a81279980a5).
 
-- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L49559)
+- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45564)
 
   H5Lcreate_soft() creates a new soft link to an object in an HDF5 file.
 
@@ -893,7 +893,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L49559):**
+  **Call shape [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45564):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
@@ -905,7 +905,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_88011dab14873498).
 
-- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L51158)
+- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43743)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_soft_async
 
@@ -913,7 +913,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L51158):**
+  **Call shape [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43743):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
@@ -925,7 +925,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_07306dd8e533ae74).
 
-- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L42833)
+- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47601)
 
   H5Lcreate_ud() creates a link of user-defined type `link_type` named `link_name` at the location specified in `link_loc_id` with user-specified data `udata.`
 
@@ -935,7 +935,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L42833):**
+  **Call shape [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47601):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
@@ -947,7 +947,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a0885579b89c095).
 
-- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L43944)
+- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L49303)
 
   H5Ldelete() removes the link specified by `name` from the location loc_id.
 
@@ -957,7 +957,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L43944):**
+  **Call shape [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L49303):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
@@ -969,7 +969,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_69ae61df8f3941d4).
 
-- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L49844)
+- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44492)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_async
 
@@ -977,7 +977,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L49844):**
+  **Call shape [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44492):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
@@ -989,7 +989,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99a79fc249956b7f).
 
-- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44213)
+- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47835)
 
   H5Ldelete_by_idx() removes the \Emph{n}-th link in a group according to the specified order, `order`, in the specified index, index.
 
@@ -999,7 +999,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44213):**
+  **Call shape [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47835):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
@@ -1011,7 +1011,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_253bec5f064a7e8a).
 
-- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49713)
+- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43892)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_by_idx_async
 
@@ -1019,7 +1019,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49713):**
+  **Call shape [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43892):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
@@ -1031,7 +1031,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7e1bcd82fcdcad57).
 
-- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L43961)
+- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L49321)
 
   H5Lexists() allows an application to determine whether the link \p name exists in the location specified by `loc_id.` The link may be of any type; only the presence of a link with that name is checked.
 
@@ -1041,7 +1041,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L43961):**
+  **Call shape [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L49321):**
 
   ```lm2
   document\hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
@@ -1053,7 +1053,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1c2b9b326d383d50).
 
-- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L50577)
+- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44717)
 
   -------------------------------------------------------------------------- Function: H5Lexists_async
 
@@ -1061,7 +1061,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   --------------------------------------------------------------------------
 
-  **Call shape [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L50577):**
+  **Call shape [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44717):**
 
   ```lm2
   document\hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
@@ -1073,13 +1073,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ce345af8508bb865).
 
-- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L42125)
+- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L50117)
 
   H5Lget_info1() returns information about the specified link through the `linfo` argument.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L42125):**
+  **Call shape [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L50117):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
@@ -1091,13 +1091,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_64fc051e3205664f).
 
-- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L43286)
+- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L50136)
 
   H5Lget_info2() returns information about the specified link through the `linfo` argument.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L43286):**
+  **Call shape [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L50136):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
@@ -1109,13 +1109,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3e2bb04fe89a573).
 
-- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L42600)
+- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47959)
 
   H5Lget_info_by_idx1() returns the metadata for a link in a group according to a specified field or index and a specified order.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L42600):**
+  **Call shape [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47959):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
@@ -1127,13 +1127,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e123d6e081e81cf).
 
-- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L43049)
+- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47985)
 
   H5Lget_info_by_idx2() returns the metadata for a link in a group according to a specified field or index and a specified order. The link for which information is to be returned is specified by \p idx_type, `order`, and `n` as follows:
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L43049):**
+  **Call shape [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47985):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
@@ -1145,14 +1145,14 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8c748d0faaa290de).
 
-- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43100)
+- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48146)
 
   H5Lget_name_by_idx() retrieves the name of the \Emph{n}-th link in a group, according to the specified order, `order`, within a specified field or index, `idx_type.`
 
   **Result:** Returns the size of the link name if successful; otherwise returns a
   negative value.
 
-  **Call shape [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43100):**
+  **Call shape [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48146):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -1164,13 +1164,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ce6a36ad0305f85).
 
-- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L44725)
+- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L50267)
 
   H5Lget_val() returns the value of link `name.` For symbolic links, this is the path to which the link points, including the null terminator. For external and user-defined links, it is the link buffer.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L44725):**
+  **Call shape [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L50267):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
@@ -1182,13 +1182,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_10a142a85c9fcb6b).
 
-- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43650)
+- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48119)
 
   H5Lget_val_by_idx() retrieves the value of the \Emph{n}-th link in a group, according to the specified order, `order`, within an index, `index.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43650):**
+  **Call shape [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48119):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
@@ -1200,7 +1200,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9bf18b32bad06ab3).
 
-- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L36238)
+- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L40379)
 
   H5Lis_registered() tests whether a user-defined link class is currently registered, either by the HDF5 library or by the user through the use of H5Lregister().
 
@@ -1212,7 +1212,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L36238):**
+  **Call shape [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L40379):**
 
   ```lm2
   document\hdf5\hdf5\H5Lis_registered(input_id)
@@ -1224,7 +1224,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_db7806935c35e4b2).
 
-- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L39873)
+- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L47104)
 
   \op_data H5Literate1() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate1() does not recursively follow links into subgroups of the specified group.
 
@@ -1244,7 +1244,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L39873):**
+  **Call shape [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L47104):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
@@ -1256,7 +1256,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5399d02eef560e70).
 
-- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L39902)
+- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L47133)
 
   \op_data H5Literate2() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate2() does not recursively follow links into subgroups of the specified group.
 
@@ -1276,7 +1276,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L39902):**
+  **Call shape [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L47133):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
@@ -1288,7 +1288,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b01970fa83e27a47).
 
-- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L49998)
+- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43857)
 
   ------------------------------------------------------------------------- Function: H5Literate_async
 
@@ -1302,7 +1302,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L49998):**
+  **Call shape [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43857):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
@@ -1314,7 +1314,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_511a62db952c38f4).
 
-- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L43716)
+- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48270)
 
   \op_data \lapl_id
 
@@ -1334,7 +1334,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L43716):**
+  **Call shape [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48270):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -1346,7 +1346,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24e159476e92df86).
 
-- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L42466)
+- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48207)
 
   \op_data \lapl_id H5Literate_by_name2() iterates through the links in a group specified by `loc_id` and `group_name`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate_by_name2() does not recursively follow links into subgroups of the specified group.
 
@@ -1366,7 +1366,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L42466):**
+  **Call shape [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48207):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -1378,7 +1378,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_68877df5c3ebe8aa).
 
-- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L42023)
+- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49537)
 
   H5Lmove() moves a link within an HDF5 file. The original link, src_name, is removed from `src_loc` and the new link, dst_name, is inserted at dst_loc. This change is accomplished as an atomic operation.
 
@@ -1388,7 +1388,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L42023):**
+  **Call shape [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49537):**
 
   ```lm2
   document\hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -1400,7 +1400,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_623d52c2e35f12c8).
 
-- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L38045)
+- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58991)
 
   H5Lregister() registers a class of user-defined links, or changes the behavior of an existing class.
 
@@ -1418,7 +1418,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L38045):**
+  **Call shape [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58991):**
 
   ```lm2
   document\hdf5\hdf5\H5Lregister(input_cls)
@@ -1430,7 +1430,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84071a3991ca5ddb).
 
-- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L51469)
+- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45819)
 
   H5Lunpack_elink_val() decodes the external link information returned by H5Lget_val() in the `ext_linkval` buffer.
 
@@ -1440,7 +1440,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L51469):**
+  **Call shape [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45819):**
 
   ```lm2
   document\hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
@@ -1452,7 +1452,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_944358771bd84cf9).
 
-- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L36225)
+- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L40366)
 
   H5Lunregister() unregisters a class of user-defined links, preventing them from being traversed, queried, moved, etc.
 
@@ -1462,7 +1462,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L36225):**
+  **Call shape [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L40366):**
 
   ```lm2
   document\hdf5\hdf5\H5Lunregister(input_id)
@@ -1474,7 +1474,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca89e88663c4c2fe).
 
-- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L39709)
+- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46937)
 
   \op_data
 
@@ -1494,7 +1494,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L39709):**
+  **Call shape [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46937):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
@@ -1506,7 +1506,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_be13dfbe4d30ffb4).
 
-- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L39736)
+- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46964)
 
   \op_data H5Lvisit2() is a recursive iteration function to visit all links in and below a group in an HDF5 file, thus providing a mechanism for an application to perform a common set of operations across all of those links or a dynamically selected subset. For non-recursive iteration across the members of a group, see H5Literate2().
 
@@ -1526,7 +1526,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L39736):**
+  **Call shape [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46964):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
@@ -1538,7 +1538,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7cefee2c8796f81e).
 
-- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44499)
+- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47660)
 
   \op_data \lapl_id
 
@@ -1558,7 +1558,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44499):**
+  **Call shape [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47660):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -1570,7 +1570,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5126d8ade20a5436).
 
-- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44604)
+- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47687)
 
   \op_data \lapl_id
 
@@ -1586,7 +1586,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44604):**
+  **Call shape [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47687):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -1608,7 +1608,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `fields`, `oinfo`, `idx_type`, `order`, `n`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L46541)
+- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L54299)
 
   ------------------------------------------------------------------------- H5Oare_mdc_flushes_disabled() determines if an HDF5 object (dataset, group, committed datatype) has had flushes of metadata entries disabled.
 
@@ -1621,7 +1621,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L46541):**
+  **Call shape [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L54299):**
 
   ```lm2
   document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
@@ -1633,7 +1633,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08462fdad1a7b0ec).
 
-- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L37154)
+- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42400)
 
   ------------------------------------------------------------------------- Function: H5Oclose
 
@@ -1641,7 +1641,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L37154):**
+  **Call shape [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42400):**
 
   ```lm2
   document\hdf5\hdf5\H5Oclose(input_object_id)
@@ -1653,7 +1653,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fbfd165df4c4c5b8).
 
-- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L51090)
+- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44971)
 
   ------------------------------------------------------------------------- Function: H5Oclose_async
 
@@ -1661,7 +1661,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L51090):**
+  **Call shape [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44971):**
 
   ```lm2
   document\hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
@@ -1673,7 +1673,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fd2614a95850358).
 
-- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L41986)
+- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49496)
 
   ------------------------------------------------------------------------- H5Ocopy() copies the group, dataset or committed datatype specified by `src_name` from the file or group specified by src_loc_id to the destination location `dst_loc_id.`
 
@@ -1683,7 +1683,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L41986):**
+  **Call shape [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49496):**
 
   ```lm2
   document\hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
@@ -1695,7 +1695,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef43d33d729d0710).
 
-- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L50787)
+- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44407)
 
   ------------------------------------------------------------------------- Function: H5Ocopy_async
 
@@ -1703,7 +1703,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L50787):**
+  **Call shape [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44407):**
 
   ```lm2
   document\hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
@@ -1715,7 +1715,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1232e2e5aeb30201).
 
-- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37162)
+- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42409)
 
   ------------------------------------------------------------------------- Function: H5Odecr_refcount
 
@@ -1724,7 +1724,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37162):**
+  **Call shape [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42409):**
 
   ```lm2
   document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
@@ -1736,7 +1736,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cac2dd5d7b073388).
 
-- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37173)
+- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42420)
 
   ------------------------------------------------------------------------- H5Odisable_mdc_flushes(), H5Oenable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -1747,7 +1747,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37173):**
+  **Call shape [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42420):**
 
   ```lm2
   document\hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
@@ -1759,7 +1759,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7c3bfe7818211158).
 
-- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37184)
+- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42431)
 
   ------------------------------------------------------------------------- H5Oenable_mdc_flushes(), H5Odisable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -1770,7 +1770,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L37184):**
+  **Call shape [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42431):**
 
   ```lm2
   document\hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
@@ -1782,7 +1782,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_edc88602ee9883b8).
 
-- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43976)
+- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L49337)
 
   ------------------------------------------------------------------------- H5Oexists_by_name() allows an application to determine whether the link `name` in the group or file specified with `loc_id` resolves to an HDF5 object to open or if the link dangles. The link may be of any type, but hard links will always resolve to objects and do not need to be verified.
 
@@ -1797,7 +1797,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L43976):**
+  **Call shape [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L49337):**
 
   ```lm2
   document\hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
@@ -1809,7 +1809,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3b340ab16c5b472).
 
-- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L37131)
+- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42377)
 
   ------------------------------------------------------------------------- Function: H5Oflush
 
@@ -1817,7 +1817,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L37131):**
+  **Call shape [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42377):**
 
   ```lm2
   document\hdf5\hdf5\H5Oflush(input_obj_id)
@@ -1829,7 +1829,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_83f00433a10bca4a).
 
-- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L51071)
+- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44949)
 
   ------------------------------------------------------------------------- Function: H5Oflush_async
 
@@ -1837,7 +1837,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L51071):**
+  **Call shape [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44949):**
 
   ```lm2
   document\hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
@@ -1849,7 +1849,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a9d2d789b418c14).
 
-- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L47238)
+- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53521)
 
   ------------------------------------------------------------------------- H5Oget_comment() retrieves the comment for the specified object in the buffer `comment.`
 
@@ -1858,7 +1858,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   the object has no comment. The value returned may be larger
   than `bufsize.` Otherwise returns a negative value.
 
-  **Call shape [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L47238):**
+  **Call shape [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53521):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
@@ -1870,7 +1870,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0815762e743e7333).
 
-- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L41846)
+- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L50328)
 
   ------------------------------------------------------------------------- H5Oget_comment_by_name() retrieves the comment for an object in the buffer `comment.`
 
@@ -1879,7 +1879,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   has no comment. The value returned may be larger than `bufsize.`
   Otherwise returns a negative value.
 
-  **Call shape [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L41846):**
+  **Call shape [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L50328):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
@@ -1891,13 +1891,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_12861e848a603282).
 
-- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L46245)
+- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L53084)
 
   ------------------------------------------------------------------------- H5Oget_info1() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L46245):**
+  **Call shape [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L53084):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
@@ -1909,13 +1909,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9a13f51b0d192b4).
 
-- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L46263)
+- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L53103)
 
   ------------------------------------------------------------------------- H5Oget_info2() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo` , an H5O_info1_t `struct.` This `struct` type is described in H5Oget_info1().
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L46263):**
+  **Call shape [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L53103):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
@@ -1927,13 +1927,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5988cd436d6e301).
 
-- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L46280)
+- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L53121)
 
   ------------------------------------------------------------------------- H5Oget_info3() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L46280):**
+  **Call shape [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L53121):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
@@ -1945,13 +1945,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3d94c463d9bbb77c).
 
-- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L44470)
+- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48010)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L44470):**
+  **Call shape [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48010):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
@@ -1963,13 +1963,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9b6e86efbae1a570).
 
-- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L44110)
+- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48037)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L44110):**
+  **Call shape [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48037):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -1981,13 +1981,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_125c821ecda578eb).
 
-- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L42704)
+- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L48064)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L42704):**
+  **Call shape [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L48064):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -1999,13 +1999,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cf8a053a0b36357c).
 
-- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44624)
+- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L50157)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name1() specifies an object's location and name, `loc_id` and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L44624):**
+  **Call shape [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L50157):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
@@ -2017,13 +2017,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1847d993ceb21a99).
 
-- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44330)
+- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L50180)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name2() specifies an object's location and name, `loc_id` and name, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44330):**
+  **Call shape [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L50180):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -2035,13 +2035,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe8e5af23855db88).
 
-- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43569)
+- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L50203)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name3() specifies an object's location and name, loc_id and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info2_t struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43569):**
+  **Call shape [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L50203):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -2053,9 +2053,9 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f52c6e782c20e662).
 
-- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49965)
+- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44691)
 
-  **Call shape [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L49965):**
+  **Call shape [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44691):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
@@ -2063,17 +2063,17 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [H5Opublic.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h#L558)
+  Source: [H5Opublic.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h#L558) · [H5Opublic.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Opublic.h#L558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bacc3378e0e24800).
 
-- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L46314)
+- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L53156)
 
   ------------------------------------------------------------------------- H5Oget_native_info() retrieves the native file format information for an object specified by `loc_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L46314):**
+  **Call shape [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L53156):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
@@ -2085,13 +2085,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_457fc4ac49df69fe).
 
-- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43268)
+- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48091)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L43268):**
+  **Call shape [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48091):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -2103,13 +2103,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a52864e69c845ef2).
 
-- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L43350)
+- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50225)
 
   ------------------------------------------------------------------------- H5Oget_native_info_by_name() retrieves the native file format information for an object specified by `loc_id` and the name \p name.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L43350):**
+  **Call shape [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50225):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -2121,7 +2121,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e25029acc1a6d278).
 
-- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37192)
+- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42440)
 
   ------------------------------------------------------------------------- Function: H5Oincr_refcount
 
@@ -2130,7 +2130,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L37192):**
+  **Call shape [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42440):**
 
   ```lm2
   document\hdf5\hdf5\H5Oincr_refcount(input_object_id)
@@ -2142,7 +2142,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b1ce120d7ea4f8e).
 
-- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L40472)
+- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L51010)
 
   ------------------------------------------------------------------------- H5Olink() creates a new hard link to an object in an HDF5 file. new_loc_id and \p `new_link_name` specify the location and name of the new link, while `object_id` identifies the object that the link points to.
 
@@ -2172,7 +2172,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L40472):**
+  **Call shape [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L51010):**
 
   ```lm2
   document\hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
@@ -2184,7 +2184,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89b3bdb19e326fab).
 
-- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L43928)
+- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L49286)
 
   ------------------------------------------------------------------------- H5Oopen() opens a group, dataset, or committed (named) datatype specified by a location, `loc_id`, and a path name, `name`, in an HDF5 file.
 
@@ -2196,7 +2196,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L43928):**
+  **Call shape [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L49286):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
@@ -2208,7 +2208,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b49676ff35e602c7).
 
-- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L49868)
+- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44520)
 
   ------------------------------------------------------------------------- Function: H5Oopen_async
 
@@ -2217,7 +2217,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L49868):**
+  **Call shape [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44520):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
@@ -2229,7 +2229,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4476a9829db0f5c7).
 
-- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L40216)
+- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50884)
 
   ------------------------------------------------------------------------- H5Oopen_by_addr() opens a group, dataset, or committed (named) datatype using its address within an HDF5 file, `addr.` The resulting opened object is identical to an object opened with H5Oopen() and should be closed with H5Oclose() or an object-type-specific closing function (such as H5Gclose()) when no longer needed.
 
@@ -2240,7 +2240,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L40216):**
+  **Call shape [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50884):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
@@ -2252,7 +2252,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b1bf348a5dee933).
 
-- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44190)
+- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47811)
 
   -------------------------------------------------------------------------
 
@@ -2263,7 +2263,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L44190):**
+  **Call shape [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47811):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
@@ -2275,7 +2275,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_af2b16373e91b905).
 
-- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49743)
+- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43926)
 
   ------------------------------------------------------------------------- Function: H5Oopen_by_idx_async
 
@@ -2284,7 +2284,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L49743):**
+  **Call shape [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43926):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
@@ -2296,7 +2296,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_91617250828870a8).
 
-- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L39123)
+- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L46351)
 
   ------------------------------------------------------------------------- H5Oopen_by_token() opens an object specified by the object identifier, `loc_id` and object token, `token.`
 
@@ -2307,7 +2307,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L39123):**
+  **Call shape [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L46351):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
@@ -2319,7 +2319,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_88d47aa921d34aee).
 
-- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L37204)
+- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42453)
 
   ------------------------------------------------------------------------- Function: H5Orefresh
 
@@ -2327,7 +2327,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L37204):**
+  **Call shape [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42453):**
 
   ```lm2
   document\hdf5\hdf5\H5Orefresh(input_oid)
@@ -2339,7 +2339,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8c7dfc68ec594289).
 
-- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L51109)
+- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44994)
 
   ------------------------------------------------------------------------- Function: H5Orefresh_async
 
@@ -2347,7 +2347,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L51109):**
+  **Call shape [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44994):**
 
   ```lm2
   document\hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
@@ -2359,7 +2359,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_801f3410be3e948d).
 
-- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L41704)
+- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47435)
 
   ------------------------------------------------------------------------- H5Oset_comment() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -2369,7 +2369,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L41704):**
+  **Call shape [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47435):**
 
   ```lm2
   document\hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
@@ -2381,7 +2381,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1aa524728fdec25b).
 
-- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L43369)
+- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48733)
 
   ------------------------------------------------------------------------- H5Oset_comment_by_name() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -2391,7 +2391,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L43369):**
+  **Call shape [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48733):**
 
   ```lm2
   document\hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
@@ -2403,7 +2403,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9c318b6b1739e58).
 
-- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L41436)
+- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53679)
 
   ------------------------------------------------------------------------- H5Otoken_cmp() compares two VOL connector object tokens, `token1` and `token2` for the file or group identifier specified by `loc_id.` Both object tokens must be from the same VOL connector class.
 
@@ -2417,7 +2417,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L41436):**
+  **Call shape [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53679):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
@@ -2429,7 +2429,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_aafac30717fbe8f2).
 
-- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L44744)
+- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L50245)
 
   ------------------------------------------------------------------------- H5Otoken_from_str() deserializes a string, `token_str`, into a connector object token, `token`, for the object specified by the location identifier, `loc_id.`
 
@@ -2440,7 +2440,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L44744):**
+  **Call shape [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L50245):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
@@ -2452,7 +2452,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84f0eb3c5c55c54d).
 
-- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L41455)
+- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53699)
 
   ------------------------------------------------------------------------- H5Otoken_to_str() serializes a connector's object token specified by token and the location identifier for the object, `loc_id`, into a string, `token_str.`
 
@@ -2463,7 +2463,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L41455):**
+  **Call shape [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53699):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
@@ -2475,7 +2475,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d988d4ee553955de).
 
-- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L39762)
+- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46991)
 
   -------------------------------------------------------------------------
 
@@ -2497,7 +2497,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L39762):**
+  **Call shape [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46991):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
@@ -2509,7 +2509,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22f8ea0d7cf02773).
 
-- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L39790)
+- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L47020)
 
   -------------------------------------------------------------------------
 
@@ -2531,7 +2531,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L39790):**
+  **Call shape [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L47020):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
@@ -2543,7 +2543,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43aa59222ebe92b2).
 
-- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L39818)
+- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L47049)
 
   -------------------------------------------------------------------------
 
@@ -2565,7 +2565,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L39818):**
+  **Call shape [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L47049):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
@@ -2577,7 +2577,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_655d5d3ed8e9ee48).
 
-- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L42890)
+- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47719)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -2599,7 +2599,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L42890):**
+  **Call shape [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47719):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -2611,7 +2611,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1913ce2a42f0d512).
 
-- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44167)
+- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47753)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -2633,7 +2633,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L44167):**
+  **Call shape [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47753):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
@@ -2645,7 +2645,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7506c65d8b7907f9).
 
-- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43602)
+- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47787)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -2667,7 +2667,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L43602):**
+  **Call shape [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47787):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
@@ -2679,7 +2679,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9a9549fa5cba494).
 
-- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L53523)
+- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L58822)
 
   ------------------------------------------------------------------------- Function: H5open
 
@@ -2687,7 +2687,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5open`](../../docs/core_catalog/bindings/document.lm2#L53523):**
+  **Call shape [`H5open`](../../docs/core_catalog/bindings/document.lm2#L58822):**
 
   ```lm2
   document\hdf5\hdf5\H5open()
@@ -2710,7 +2710,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `data`, `buffer`, `attr_data`, `type_size`, `type_class` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L41667)
+- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47372)
 
   ------------------------------------------------------------------------- H5LTfind_attribute() determines whether an attribute named name exists attached to the object specified by `loc_id.`
 
@@ -2722,7 +2722,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Error:          Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L41667):**
+  **Call shape [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47372):**
 
   ```lm2
   document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
@@ -2734,7 +2734,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_49844accc28ae356).
 
-- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L42749)
+- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48841)
 
   ------------------------------------------------------------------------- H5LTget_attribute() reads an attribute named attr_name with the memory type `mem_type_id.`
 
@@ -2746,7 +2746,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L42749):**
+  **Call shape [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48841):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
@@ -2758,7 +2758,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a9db66a5540eb44b).
 
-- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L42146)
+- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48909)
 
   ------------------------------------------------------------------------- H5LTget_attribute_char() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -2770,7 +2770,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L42146):**
+  **Call shape [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48909):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
@@ -2782,7 +2782,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d301b7ee27059bd).
 
-- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L44645)
+- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48943)
 
   ------------------------------------------------------------------------- H5LTget_attribute_double() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -2794,7 +2794,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L44645):**
+  **Call shape [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48943):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
@@ -2806,7 +2806,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_00c8ba705d509402).
 
-- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42044)
+- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48964)
 
   ------------------------------------------------------------------------- H5LTget_attribute_float() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -2818,7 +2818,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42044):**
+  **Call shape [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48964):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
@@ -2830,7 +2830,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3e86e52d91d5025).
 
-- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L43807)
+- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48989)
 
   ------------------------------------------------------------------------- H5LTget_attribute_info() gets information about an attribute named `attr_name` attached to the object specified by the name `obj_name.`
 
@@ -2840,7 +2840,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L43807):**
+  **Call shape [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48989):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
@@ -2852,7 +2852,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_30c19df4bb348ee7).
 
-- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L43503)
+- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49010)
 
   ------------------------------------------------------------------------- H5LTget_attribute_int() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -2864,7 +2864,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L43503):**
+  **Call shape [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49010):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
@@ -2876,7 +2876,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0e12a23197838e81).
 
-- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43782)
+- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49051)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -2888,7 +2888,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43782):**
+  **Call shape [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49051):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
@@ -2900,7 +2900,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8652be12e5178c6).
 
-- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L42230)
+- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49071)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long_long() reads the attribute specified by `loc_id` and `obj_name.`
 
@@ -2912,7 +2912,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L42230):**
+  **Call shape [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49071):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
@@ -2924,7 +2924,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2eb4769470dac858).
 
-- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L43523)
+- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L49030)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ndims() gets the dimensionality of an attribute named `attr_name` that is attached to the object specified by the name `obj_name.`
 
@@ -2934,7 +2934,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L43523):**
+  **Call shape [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L49030):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
@@ -2946,7 +2946,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f80d89350f3ba01b).
 
-- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43427)
+- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49092)
 
   ------------------------------------------------------------------------- H5LTget_attribute_short() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT
 
@@ -2958,7 +2958,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43427):**
+  **Call shape [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49092):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
@@ -2970,7 +2970,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d5692f652873efb0).
 
-- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L42159)
+- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48922)
 
   ------------------------------------------------------------------------- H5LTget_attribute_string() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype is a string.
 
@@ -2982,7 +2982,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L42159):**
+  **Call shape [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48922):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
@@ -2994,7 +2994,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_358af2c73d634372).
 
-- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L43623)
+- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49113)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uchar() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR
 
@@ -3006,7 +3006,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L43623):**
+  **Call shape [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49113):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
@@ -3018,7 +3018,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_78d863ae25dcc299).
 
-- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L42621)
+- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49134)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uint() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -3030,7 +3030,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L42621):**
+  **Call shape [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49134):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
@@ -3042,7 +3042,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_17fef9c184677078).
 
-- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L42065)
+- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49176)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ullong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULLONG.
 
@@ -3054,7 +3054,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L42065):**
+  **Call shape [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49176):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
@@ -3066,7 +3066,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_25607b0246e7b4a0).
 
-- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L42180)
+- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49155)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ulong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -3078,7 +3078,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L42180):**
+  **Call shape [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49155):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
@@ -3090,7 +3090,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ffd77b2375352322).
 
-- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L43148)
+- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L49197)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ushort() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -3102,7 +3102,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L43148):**
+  **Call shape [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L49197):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
@@ -3114,7 +3114,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fad2765401dc32bb).
 
-- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L43831)
+- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48451)
 
   ------------------------------------------------------------------------- H5LTset_attribute_char() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -3126,7 +3126,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L43831):**
+  **Call shape [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48451):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3138,7 +3138,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a4553cc69046b51).
 
-- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L42914)
+- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48475)
 
   ------------------------------------------------------------------------- H5LTset_attribute_double() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -3150,7 +3150,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L42914):**
+  **Call shape [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48475):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3162,7 +3162,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43b17b62d58dec84).
 
-- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42432)
+- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48500)
 
   ------------------------------------------------------------------------- H5LTset_attribute_float() creates and writes a numerical floating point attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -3174,7 +3174,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L42432):**
+  **Call shape [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48500):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3186,7 +3186,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c31cfcb19c140482).
 
-- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L44424)
+- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48524)
 
   ------------------------------------------------------------------------- H5LTset_attribute_int() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -3198,7 +3198,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L44424):**
+  **Call shape [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48524):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3210,7 +3210,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_04d0369a77f20e2d).
 
-- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43073)
+- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48548)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -3222,7 +3222,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L43073):**
+  **Call shape [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48548):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3234,7 +3234,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_385d4bc0f13193ba).
 
-- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L43171)
+- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48571)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -3246,7 +3246,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L43171):**
+  **Call shape [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48571):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3258,7 +3258,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f21180f7bdc0339).
 
-- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43547)
+- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48595)
 
   ------------------------------------------------------------------------- H5LTset_attribute_short() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT.
 
@@ -3270,7 +3270,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L43547):**
+  **Call shape [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48595):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3282,7 +3282,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e6e8f2ed5f6dd0d).
 
-- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L43192)
+- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48404)
 
   ------------------------------------------------------------------------- H5LTset_attribute_string() creates and writes a string attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` If the attribute already exists, it is overwritten.
 
@@ -3294,7 +3294,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L43192):**
+  **Call shape [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48404):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
@@ -3306,7 +3306,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d0855886ff5c1c42).
 
-- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L41916)
+- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48619)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uchar() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR.
 
@@ -3318,7 +3318,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L41916):**
+  **Call shape [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48619):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3330,7 +3330,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ec740e4a4a024f4).
 
-- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L41870)
+- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48643)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uint() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UINT.
 
@@ -3342,7 +3342,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L41870):**
+  **Call shape [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48643):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3354,7 +3354,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08440ccf5aea15ba).
 
-- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L44446)
+- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48689)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ullong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -3366,7 +3366,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L44446):**
+  **Call shape [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48689):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3378,7 +3378,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e26f285dddd21ee).
 
-- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L44376)
+- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48667)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ulong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -3390,7 +3390,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L44376):**
+  **Call shape [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48667):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3402,7 +3402,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c873a38ad47bf80).
 
-- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L44400)
+- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48713)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ushort() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -3414,7 +3414,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L44400):**
+  **Call shape [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48713):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -3437,7 +3437,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `ref_ptr`, `oapl_id`, `rapl_id`, `ref`, `ref_type`, `src_ref_ptr`, `dst_ref_ptr`, `ref1_ptr` | An HDF5 reference to an object, attribute or region. Ref_type sets the reference kind; src/dst is used for copying, two refs for comparison, and access lists for opening the target. |
 
-- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L49413)
+- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L58483)
 
   -------------------------------------------------------------------------- H5Rcopy() creates a copy of an existing reference. src_ref_ptr points to the reference to copy, and `dst_ref_ptr` is the pointer to the destination reference.
 
@@ -3447,7 +3447,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L49413):**
+  **Call shape [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L58483):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
@@ -3459,7 +3459,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6412a7822293f74f).
 
-- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L51871)
+- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L57424)
 
   -------------------------------------------------------------------------- H5Rcreate() creates the reference, `ref`, of the type specified in ref_type, pointing to the object `name` located at `loc_id.`
 
@@ -3469,7 +3469,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L51871):**
+  **Call shape [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L57424):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
@@ -3481,7 +3481,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc854e55f93d7a87).
 
-- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L43761)
+- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48865)
 
   -------------------------------------------------------------------------- H5Rcreate_attr() creates the reference, `ref_ptr`, pointing to the attribute named `attr_name` and attached to the object named `name` located at `loc_id.`
 
@@ -3491,7 +3491,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L43761):**
+  **Call shape [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48865):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
@@ -3503,7 +3503,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4bfd163260c03c5a).
 
-- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L43329)
+- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49846)
 
   -------------------------------------------------------------------------- H5Rcreate_object() creates a reference pointing to the object named `name` located at `loc_id.` The parameters \p loc_id and `name` are used to locate the object.
 
@@ -3513,7 +3513,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L43329):**
+  **Call shape [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49846):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
@@ -3525,7 +3525,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7566a7d5c6d5edb).
 
-- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L42937)
+- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49759)
 
   -------------------------------------------------------------------------- H5Rcreate_region() creates the reference, `ref_ptr`, pointing to the region represented by `space_id` within the object named name located at `loc_id.`
 
@@ -3535,7 +3535,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L42937):**
+  **Call shape [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49759):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
@@ -3547,7 +3547,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8291f651bb445c63).
 
-- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L39238)
+- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46422)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference1() opens that object and returns an identifier.
 
@@ -3559,7 +3559,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L39238):**
+  **Call shape [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46422):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
@@ -3571,7 +3571,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bfcb930f0f3a3811).
 
-- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L40274)
+- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50942)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference2() opens that object and returns an identifier.
 
@@ -3583,7 +3583,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L40274):**
+  **Call shape [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50942):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
@@ -3595,7 +3595,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b081152554744744).
 
-- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L53657)
+- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58947)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, region or attribute attached to an object, H5Rdestroy() releases allocated resources from a previous create call.
 
@@ -3605,7 +3605,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L53657):**
+  **Call shape [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58947):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdestroy(input_ref_ptr)
@@ -3617,7 +3617,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0fd38889d2bf4573).
 
-- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L38062)
+- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L59008)
 
   -------------------------------------------------------------------------- H5Requal() determines whether two references point to the same object, region or attribute.
 
@@ -3629,7 +3629,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L38062):**
+  **Call shape [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L59008):**
 
   ```lm2
   document\hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
@@ -3641,13 +3641,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d20f3ce33258087).
 
-- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L49430)
+- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L58500)
 
   -------------------------------------------------------------------------- H5Rget_attr_name() retrieves the attribute name for the attribute reference pointed to by `ref_ptr.`
 
   **Result:** Returns the length of the name if successful, otherwise, a negative value.
 
-  **Call shape [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L49430):**
+  **Call shape [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L58500):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
@@ -3659,13 +3659,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ae3cd88f7b0bf04).
 
-- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L49441)
+- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L58511)
 
   -------------------------------------------------------------------------- H5Rget_file_name() retrieves the file name for the object, region or attribute reference pointed to by `ref_ptr.`
 
   **Result:** Returns the length of the name if successful, otherwise, a negative value.
 
-  **Call shape [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L49441):**
+  **Call shape [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L58511):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
@@ -3677,7 +3677,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bdb2731ef5017844).
 
-- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L39164)
+- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46466)
 
   -------------------------------------------------------------------------- H5Rget_name() retrieves a name for the object identified by `ref.`\n loc_id is used to identify the file containing the reference. It can be the file identifier for the file containing the reference or an identifier for any object in that file.
 
@@ -3685,7 +3685,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   no name is associated with the identifier. Otherwise returns a
   negative value.
 
-  **Call shape [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L39164):**
+  **Call shape [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46466):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
@@ -3697,7 +3697,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dc5f83ecef2bd77b).
 
-- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L53213)
+- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L57193)
 
   -------------------------------------------------------------------------- H5Rget_obj_name() retrieves the object name for the object, region or attribute reference pointed to by `ref_ptr.`
 
@@ -3705,7 +3705,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   0 (zero) if no name is associated with the identifier. Otherwise
   returns a negative value.
 
-  **Call shape [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L53213):**
+  **Call shape [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L57193):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
@@ -3717,7 +3717,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5294e94946740633).
 
-- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L39221)
+- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46405)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type1() returns the type of the referenced object.
 
@@ -3729,7 +3729,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L39221):**
+  **Call shape [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46405):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
@@ -3741,13 +3741,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f839787971986d15).
 
-- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L39183)
+- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46441)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type2() returns the type of the referenced object in `obj_type.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L39183):**
+  **Call shape [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46441):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
@@ -3759,13 +3759,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_201a048f199d1443).
 
-- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L53192)
+- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L57172)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_obj_type3() retrieves the type of the referenced object in `obj_type.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L53192):**
+  **Call shape [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L57172):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
@@ -3777,7 +3777,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b3c2f66cc3db421).
 
-- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L39203)
+- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46387)
 
   -------------------------------------------------------------------------- H5Rget_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref`, and defines a selection matching the selection pointed to by ref within the dataspace copy.
 
@@ -3789,7 +3789,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L39203):**
+  **Call shape [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46387):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
@@ -3801,7 +3801,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8137866d34dcd668).
 
-- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L38075)
+- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L59021)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_type() returns the type of the reference.
 
@@ -3811,7 +3811,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L38075):**
+  **Call shape [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L59021):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_type(input_ref_ptr)
@@ -3823,7 +3823,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_65f24dde11a8fc54).
 
-- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L53145)
+- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L57125)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an attribute attached to an object, H5Ropen_attr() opens the attribute attached to that object and returns an identifier.
 
@@ -3833,7 +3833,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L53145):**
+  **Call shape [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L57125):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
@@ -3845,7 +3845,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_39f9bce49d23b9ea).
 
-- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L51208)
+- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45368)
 
   -------------------------------------------------------------------------- Function: H5Ropen_attr_async
 
@@ -3853,7 +3853,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L51208):**
+  **Call shape [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45368):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
@@ -3865,7 +3865,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4cf496cbe6a4e76).
 
-- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L53163)
+- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L57143)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, a region in an object, or an attribute attached to an object, H5Ropen_object() opens that object and returns an identifier.
 
@@ -3875,7 +3875,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L53163):**
+  **Call shape [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L57143):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
@@ -3887,7 +3887,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_47749eeedef0073e).
 
-- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L51232)
+- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45395)
 
   ------------------------------------------------------------------------- Function: H5Ropen_object_async
 
@@ -3895,7 +3895,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L51232):**
+  **Call shape [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45395):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
@@ -3907,7 +3907,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_070c439cde390186).
 
-- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L53175)
+- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L57155)
 
   -------------------------------------------------------------------------- H5Ropen_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref_ptr`, and defines a selection matching the selection pointed to by `ref_ptr` within the dataspace copy.
 
@@ -3917,7 +3917,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L53175):**
+  **Call shape [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L57155):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
@@ -3929,7 +3929,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8bcb422f308af5f1).
 
-- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L51246)
+- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45412)
 
   ------------------------------------------------------------------------- Function: H5Ropen_region_async
 
@@ -3937,7 +3937,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L51246):**
+  **Call shape [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45412):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
@@ -3949,7 +3949,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_60c00ea7607d48b2).
 
-- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L52701)
+- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L58434)
 
   H5resize_memory() takes a pointer to an existing buffer and resizes the buffer to match the value in `size.` If necessary, the buffer is reallocated. If `size` is 0, the buffer is released.
 
@@ -3963,7 +3963,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L52701):**
+  **Call shape [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L58434):**
 
   ```lm2
   document\hdf5\hdf5\H5resize_memory(input_mem input_size)
@@ -3986,7 +3986,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `buf` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `buffer`, `buf`, `lang_type`, `type_size`, `type_class`, `str`, `len`, `text` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L47109)
+- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L53391)
 
   ------------------------------------------------------------------------- Given an HDF5 datatype identifier, this function creates a description of this datatype in `lang_type` language format. A preliminary H5LTdtype_to_text() call can be made to determine the size of the buffer needed with a NULL passed in for `str.` This value is returned as `len.` That value can then be assigned to len for a second H5Ttype_to_text() call, which will retrieve the actual text description for the datatype.
 
@@ -3998,7 +3998,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L47109):**
+  **Call shape [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L53391):**
 
   ```lm2
   document\hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
@@ -4010,13 +4010,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_76e76a58f8573b0f).
 
-- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L41676)
+- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47381)
 
   ------------------------------------------------------------------------- H5LTfind_dataset() determines whether a dataset named name exists in the group specified by `loc_id.`
 
   **Result:** \htri_t
 
-  **Call shape [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L41676):**
+  **Call shape [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47381):**
 
   ```lm2
   document\hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
@@ -4028,7 +4028,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced92ca3a309c0dc).
 
-- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L42727)
+- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L50419)
 
   ------------------------------------------------------------------------- H5LTget_dataset_info() retrieves information about a dataset named `dset_name` attached to the object `loc_id.`
 
@@ -4037,7 +4037,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Success: 0, Failure: -1
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L42727):**
+  **Call shape [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L50419):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
@@ -4049,7 +4049,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05ab50527db9faa1).
 
-- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L44893)
+- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50455)
 
   ------------------------------------------------------------------------- H5LTget_dataset_ndims() gets the dimensionality of a dataset named `dset_name` exists attached to the object `loc_id.`
 
@@ -4059,7 +4059,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L44893):**
+  **Call shape [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50455):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
@@ -4071,7 +4071,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80dc1dcb031e24da).
 
-- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L44134)
+- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L50002)
 
   ------------------------------------------------------------------------- H5LTmake_dataset() creates and writes a dataset named dset_name attached to the object specified by the identifier `loc_id.`
 
@@ -4083,7 +4083,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L44134):**
+  **Call shape [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L50002):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
@@ -4095,7 +4095,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6eda2c5be4da28c2).
 
-- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44256)
+- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49868)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_char() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4107,7 +4107,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44256):**
+  **Call shape [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49868):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4119,7 +4119,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fa8d161b7159f7fc).
 
-- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L41892)
+- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49890)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_double() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4131,7 +4131,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L41892):**
+  **Call shape [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49890):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4143,7 +4143,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_848dfc13a3d020fa).
 
-- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44352)
+- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49912)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_float() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4155,7 +4155,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44352):**
+  **Call shape [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49912):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4167,7 +4167,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5fa14e7bd95198f3).
 
-- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L42107)
+- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49934)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_int() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4179,7 +4179,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L42107):**
+  **Call shape [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49934):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4191,7 +4191,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1527de2a930f5f4).
 
-- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44555)
+- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49956)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_long() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4203,7 +4203,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44555):**
+  **Call shape [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49956):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4215,7 +4215,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_68943f2e03b7ca89).
 
-- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L43738)
+- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49978)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_short() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4227,7 +4227,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L43738):**
+  **Call shape [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49978):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -4239,7 +4239,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b49e2cd8bef478f).
 
-- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L42248)
+- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L48311)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_string() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4251,7 +4251,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L42248):**
+  **Call shape [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L48311):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
@@ -4263,7 +4263,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3c935d2809ba84e).
 
-- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L52721)
+- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L58454)
 
   ------------------------------------------------------------------------- H5LTopen_file_image() opens the HDF5 file image that is located in system memory at the address indicated by buf_ptr of size `buf_size.` H5LTopen_file_image() opens a file image with the Core driver, #H5FD_CORE.
 
@@ -4274,7 +4274,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L52721):**
+  **Call shape [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L58454):**
 
   ```lm2
   document\hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
@@ -4286,7 +4286,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a5cef3082d4434b9).
 
-- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L43876)
+- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L50024)
 
   ------------------------------------------------------------------------- H5LTpath_valid() checks the validity of `path` relative to the identifier of an object, `loc_id.` Optionally, check_object_valid can be set to determine whether the final component of `path` resolves to an HDF5 object; if not, the final component is a dangling link.
 
@@ -4301,7 +4301,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Upon error, returns a negative value.
 
-  **Call shape [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L43876):**
+  **Call shape [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L50024):**
 
   ```lm2
   document\hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
@@ -4313,7 +4313,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc10a94b9eb508c7).
 
-- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L44084)
+- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49824)
 
   ------------------------------------------------------------------------- H5LTread_dataset() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -4323,7 +4323,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L44084):**
+  **Call shape [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49824):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
@@ -4335,7 +4335,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d57659bc48ceda35).
 
-- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44819)
+- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L50304)
 
   ------------------------------------------------------------------------- H5LTread_dataset_char() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_CHAR.
 
@@ -4345,7 +4345,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L44819):**
+  **Call shape [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L50304):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
@@ -4357,7 +4357,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bba673e5a4e2b9ad).
 
-- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L44838)
+- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L50347)
 
   ------------------------------------------------------------------------- H5LTread_dataset_double() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_DOUBLE.
 
@@ -4367,7 +4367,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L44838):**
+  **Call shape [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L50347):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
@@ -4379,7 +4379,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_abff021d2f55fd41).
 
-- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44857)
+- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L50366)
 
   ------------------------------------------------------------------------- H5LTread_dataset_float() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_FLOAT.
 
@@ -4389,7 +4389,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L44857):**
+  **Call shape [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L50366):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
@@ -4401,7 +4401,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_592ac9f53696884a).
 
-- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L44876)
+- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L50438)
 
   ------------------------------------------------------------------------- H5LTread_dataset_int() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_INT.
 
@@ -4411,7 +4411,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L44876):**
+  **Call shape [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L50438):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
@@ -4423,7 +4423,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b9981bbd1536d56).
 
-- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44763)
+- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50500)
 
   ------------------------------------------------------------------------- H5LTread_dataset_long() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_LONG.
 
@@ -4433,7 +4433,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L44763):**
+  **Call shape [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50500):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
@@ -4445,7 +4445,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee4c7fd88887449e).
 
-- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L44782)
+- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50519)
 
   ------------------------------------------------------------------------- H5LTread_dataset_short() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_SHORT.
 
@@ -4455,7 +4455,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L44782):**
+  **Call shape [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50519):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
@@ -4467,7 +4467,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f3d16f9eb41757bd).
 
-- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L44801)
+- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L50286)
 
   ------------------------------------------------------------------------- H5LTread_dataset_string() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_C_S1.
 
@@ -4477,7 +4477,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L44801):**
+  **Call shape [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L50286):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
@@ -4489,7 +4489,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c45d6cd9120afc6).
 
-- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L49477)
+- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43659)
 
   ------------------------------------------------------------------------- Given a text description of a datatype, this function creates an HDF5 datatype and returns the datatype identifier. The text description of the datatype has to comply with the lang_type definition of HDF5 datatypes. Currently, only the DDL(#H5LT_DDL) is supported. The complete DDL definition of HDF5 datatypes can be found in the `SPEC` chapter of the HDF5 User's Guide</a>.
 
@@ -4502,7 +4502,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L49477):**
+  **Call shape [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43659):**
 
   ```lm2
   document\hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)

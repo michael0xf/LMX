@@ -1053,7 +1053,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
@@ -1080,7 +1080,7 @@ curl_easy_cleanup() is the external interface to cleaning/freeing the given easy
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_easy_cleanup`](../net.lm2#L2522):**
+**Call shape [`curl_easy_cleanup`](../net.lm2#L3249):**
 
 ```lm2
 net\curl\curl_easy_cleanup(input_curl)
@@ -1098,7 +1098,9 @@ Source: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `@CURL`.
 
 ```c
 CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
@@ -1121,7 +1123,7 @@ with all options set exactly as the input source handle.
 
 **Native result:** `CURL *`.
 
-**Call shape [`curl_easy_duphandle`](../net.lm2#L2487):**
+**Call shape [`curl_easy_duphandle`](../net.lm2#L3214):**
 
 ```lm2
 net\curl\curl_easy_duphandle(input_curl)
@@ -1139,9 +1141,11 @@ Source: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
@@ -1160,7 +1164,7 @@ Escapes for URL the given unescaped string of given length.
 
 **Native result:** `char *`.
 
-**Call shape [`curl_easy_escape`](../net.lm2#L2075):**
+**Call shape [`curl_easy_escape`](../net.lm2#L2730):**
 
 ```lm2
 net\curl\curl_easy_escape(input_curl input_string input_length)
@@ -1178,11 +1182,13 @@ Source: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `info` | `c.CURLINFO` | — |
+| `curl` | `@CURL` | — |
+| `info` | `CURLINFO` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
@@ -1234,12 +1240,14 @@ Source: [easy.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `name` | `const_char_ptr` | — |
 | `nameindex` | `size_t` | — |
-| `origin` | `unsigned` | — |
+| `origin` | `uint` | — |
 | `request` | `int` | — |
-| `hout` | `c.lmx_base_curl_struct_curl_header_6805ff294d` | — |
+| `hout` | `@@struct_curl_header` | — |
+
+**LMX result type:** `CURLHcode`.
 
 ```c
 CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
@@ -1269,7 +1277,7 @@ printf("All server headers:\n");
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_easy_header`](../net.lm2#L2113):**
+**Call shape [`curl_easy_header`](../net.lm2#L2768):**
 
 ```lm2
 net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
@@ -1286,6 +1294,8 @@ Source: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@CURL`.
 
 ```c
 CURL_EXTERN CURL * curl_easy_init ( void )
@@ -1315,7 +1325,7 @@ if(curl) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_easy_init`](../net.lm2#L2422):**
+**Call shape [`curl_easy_init`](../net.lm2#L3149):**
 
 ```lm2
 net\curl\curl_easy_init()
@@ -1333,10 +1343,12 @@ Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `origin` | `unsigned` | — |
+| `curl` | `@CURL` | — |
+| `origin` | `uint` | — |
 | `request` | `int` | — |
-| `prev` | `c.lmx_base_curl_struct_curl_header_d592d278ff` | — |
+| `prev` | `@struct_curl_header` | — |
+
+**LMX result type:** `@struct_curl_header`.
 
 ```c
 CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
@@ -1366,7 +1378,7 @@ curl_easy_cleanup(curl);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_easy_nextheader`](../net.lm2#L2247):**
+**Call shape [`curl_easy_nextheader`](../net.lm2#L2902):**
 
 ```lm2
 net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
@@ -1384,7 +1396,9 @@ Source: [headers.c:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `c.CURLoption` | — |
+| `id` | `CURLoption` | — |
+
+**LMX result type:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption id )
@@ -1392,7 +1406,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_by_id`](../net.lm2#L1505):**
+**Call shape [`curl_easy_option_by_id`](../net.lm2#L2035):**
 
 ```lm2
 net\curl\curl_easy_option_by_id(input_id)
@@ -1412,7 +1426,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char * name )
@@ -1420,7 +1436,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_by_name`](../net.lm2#L1559):**
+**Call shape [`curl_easy_option_by_name`](../net.lm2#L2107):**
 
 ```lm2
 net\curl\curl_easy_option_by_name(input_name)
@@ -1440,7 +1456,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prev` | `c.lmx_base_curl_readonly_struct_curl_easyoption_faa879b00c` | — |
+| `prev` | `@const_struct_curl_easyoption` | — |
+
+**LMX result type:** `@const_struct_curl_easyoption`.
 
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
@@ -1450,7 +1468,7 @@ Iterates over available options
 
 **Native result:** `const struct curl_easyoption *`.
 
-**Call shape [`curl_easy_option_next`](../net.lm2#L1592):**
+**Call shape [`curl_easy_option_next`](../net.lm2#L3339):**
 
 ```lm2
 net\curl\curl_easy_option_next(input_prev)
@@ -1468,8 +1486,10 @@ Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `action` | `int` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
@@ -1496,7 +1516,7 @@ within a callback.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_pause`](../net.lm2#L2164):**
+**Call shape [`curl_easy_pause`](../net.lm2#L2819):**
 
 ```lm2
 net\curl\curl_easy_pause(input_curl input_action)
@@ -1514,7 +1534,9 @@ Source: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
@@ -1544,7 +1566,7 @@ curl_easy_cleanup(curl);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_easy_perform`](../net.lm2#L2497):**
+**Call shape [`curl_easy_perform`](../net.lm2#L3224):**
 
 ```lm2
 net\curl\curl_easy_perform(input_curl)
@@ -1562,10 +1584,12 @@ Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `buffer` | `@` | — |
 | `buflen` | `size_t` | — |
 | `n` | `@size_t` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
@@ -1580,7 +1604,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_recv`](../net.lm2#L2181):**
+**Call shape [`curl_easy_recv`](../net.lm2#L2836):**
 
 ```lm2
 net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
@@ -1598,7 +1622,7 @@ Source: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 
 ```c
 CURL_EXTERN void curl_easy_reset ( CURL * curl )
@@ -1619,7 +1643,7 @@ initialize a session handle to the default values.
 
 **Native result:** `void`.
 
-**Call shape [`curl_easy_reset`](../net.lm2#L2528):**
+**Call shape [`curl_easy_reset`](../net.lm2#L3255):**
 
 ```lm2
 net\curl\curl_easy_reset(input_curl)
@@ -1637,10 +1661,12 @@ Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `buffer` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `curl` | `@CURL` | — |
+| `buffer` | `const_void_ptr` | — |
 | `buflen` | `size_t` | — |
 | `n` | `@size_t` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
@@ -1658,7 +1684,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_send`](../net.lm2#L2151):**
+**Call shape [`curl_easy_send`](../net.lm2#L2785):**
 
 ```lm2
 net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
@@ -1676,11 +1702,13 @@ Source: [easy.c:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `option` | `c.CURLoption` | — |
+| `curl` | `@CURL` | — |
+| `option` | `CURLoption` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_setopt ( CURL * curl , CURLoption option , ... )
@@ -1722,9 +1750,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `export_fn` | `@c.curl_ssls_export_cb` | — |
+| `curl` | `@CURL` | — |
+| `export_fn` | `@curl_ssls_export_cb` | — |
 | `userptr` | `@` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
@@ -1740,7 +1770,7 @@ callback.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_ssls_export`](../net.lm2#L2215):**
+**Call shape [`curl_easy_ssls_export`](../net.lm2#L2870):**
 
 ```lm2
 net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
@@ -1758,12 +1788,14 @@ Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `session_key` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `shmac` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `curl` | `@CURL` | — |
+| `session_key` | `const_char_ptr` | — |
+| `shmac` | `const_uchar_ptr` | — |
 | `shmac_len` | `size_t` | — |
-| `sdata` | `c.lmx_base_curl_readonly_unsigned_char_566653906f` | — |
+| `sdata` | `const_uchar_ptr` | — |
 | `sdata_len` | `size_t` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
@@ -1778,7 +1810,7 @@ to the SSL session cache of the easy handle (or the underlying share).
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_ssls_import`](../net.lm2#L2060):**
+**Call shape [`curl_easy_ssls_import`](../net.lm2#L2715):**
 
 ```lm2
 net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
@@ -1796,7 +1828,9 @@ Source: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.CURLcode` | — |
+| `error` | `CURLcode` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
@@ -1832,7 +1866,7 @@ for printing meaningful error messages.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_easy_strerror`](../net.lm2#L1495):**
+**Call shape [`curl_easy_strerror`](../net.lm2#L2015):**
 
 ```lm2
 net\curl\curl_easy_strerror(input_error)
@@ -1850,10 +1884,12 @@ Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `curl` | `@CURL` | — |
+| `string` | `const_char_ptr` | — |
 | `inlength` | `int` | — |
 | `outlength` | `@int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
@@ -1877,7 +1913,7 @@ If olen == NULL, no output length is stored.
 
 **Native result:** `char *`.
 
-**Call shape [`curl_easy_unescape`](../net.lm2#L2092):**
+**Call shape [`curl_easy_unescape`](../net.lm2#L2747):**
 
 ```lm2
 net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
@@ -1895,7 +1931,9 @@ Source: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
@@ -1911,7 +1949,7 @@ Performs connection upkeep for the given session handle.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_easy_upkeep`](../net.lm2#L2503):**
+**Call shape [`curl_easy_upkeep`](../net.lm2#L3230):**
 
 ```lm2
 net\curl\curl_easy_upkeep(input_curl)
@@ -1929,8 +1967,10 @@ Source: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_escape ( const char * string , int length )
@@ -1942,7 +1982,7 @@ for ABI-compatibility with previous versions
 
 **Native result:** `char *`.
 
-**Call shape [`curl_escape`](../net.lm2#L1723):**
+**Call shape [`curl_escape`](../net.lm2#L2381):**
 
 ```lm2
 net\curl\curl_escape(input_string input_length)
@@ -1960,8 +2000,8 @@ Source: [escape.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `httppost` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
-| `last_post` | `c.lmx_base_curl_struct_curl_httppost_9799bb5e1d` | — |
+| `httppost` | `@@struct_curl_httppost` | — |
+| `last_post` | `@@struct_curl_httppost` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -1986,7 +2026,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
+| `form` | `@struct_curl_httppost` | — |
 
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
@@ -2008,9 +2048,9 @@ Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `form` | `c.lmx_base_curl_struct_curl_httppost_8ffc7efa88` | — |
+| `form` | `@struct_curl_httppost` | — |
 | `arg` | `@` | — |
-| `append` | `c.curl_formget_callback` | — |
+| `append` | `curl_formget_callback` | — |
 
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
@@ -2051,7 +2091,7 @@ the library's memory system
 
 **Native result:** `void`.
 
-**Call shape [`curl_free`](../net.lm2#L2476):**
+**Call shape [`curl_free`](../net.lm2#L3203):**
 
 ```lm2
 net\curl\curl_free(input_p)
@@ -2069,8 +2109,10 @@ Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `unused` | `c.lmx_base_curl_readonly_time_t_205809c5f8` | — |
+| `p` | `const_char_ptr` | — |
+| `unused` | `@const_time_t` | — |
+
+**LMX result type:** `time_t`.
 
 ```c
 CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
@@ -2086,7 +2128,7 @@ and should be set to NULL.
 
 **Native result:** `time_t`.
 
-**Call shape [`curl_getdate`](../net.lm2#L1687):**
+**Call shape [`curl_getdate`](../net.lm2#L2401):**
 
 ```lm2
 net\curl\curl_getdate(input_p input_unused)
@@ -2104,7 +2146,9 @@ Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `variable` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `variable` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_getenv ( const char * variable )
@@ -2119,7 +2163,7 @@ complete. DEPRECATED - see lib/README.curlx
 
 **Native result:** `char *`.
 
-**Call shape [`curl_getenv`](../net.lm2#L1581):**
+**Call shape [`curl_getenv`](../net.lm2#L2129):**
 
 ```lm2
 net\curl\curl_getenv(input_variable)
@@ -2167,7 +2211,7 @@ curl_global_cleanup() globally cleanups curl.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_global_cleanup`](../net.lm2#L2466):**
+**Call shape [`curl_global_cleanup`](../net.lm2#L3193):**
 
 ```lm2
 net\curl\curl_global_cleanup()
@@ -2185,7 +2229,9 @@ Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `c.long` | — |
+| `flags` | `long` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_init ( long flags )
@@ -2226,7 +2272,7 @@ different features of what to initialize.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Свой HTTP endpoint для POST: postit.example.com в исходнике является заполнителем.
 
-**Call shape [`curl_global_init`](../net.lm2#L1613):**
+**Call shape [`curl_global_init`](../net.lm2#L2340):**
 
 ```lm2
 net\curl\curl_global_init(input_flags)
@@ -2244,12 +2290,14 @@ Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flags` | `c.long` | — |
-| `m` | `c.curl_malloc_callback` | — |
-| `f` | `c.curl_free_callback` | — |
-| `r` | `c.curl_realloc_callback` | — |
-| `s` | `c.curl_strdup_callback` | — |
-| `c` | `c.curl_calloc_callback` | — |
+| `flags` | `long` | — |
+| `m` | `curl_malloc_callback` | — |
+| `f` | `curl_free_callback` | — |
+| `r` | `curl_realloc_callback` | — |
+| `s` | `curl_strdup_callback` | — |
+| `c` | `curl_calloc_callback` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
@@ -2272,7 +2320,7 @@ user provided callback routines.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_global_init_mem`](../net.lm2#L1805):**
+**Call shape [`curl_global_init_mem`](../net.lm2#L2476):**
 
 ```lm2
 net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
@@ -2290,9 +2338,11 @@ Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `id` | `c.curl_sslbackend` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `avail` | `c.lmx_base_curl_readonly_curl_ssl_backend_756940aa38` | — |
+| `id` | `curl_sslbackend` | — |
+| `name` | `const_char_ptr` | — |
+| `avail` | `@@@const_curl_ssl_backend` | — |
+
+**LMX result type:** `CURLsslset`.
 
 ```c
 CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
@@ -2302,7 +2352,7 @@ curl_global_sslset() globally initializes the SSL backend to use.
 
 **Native result:** `CURLsslset`.
 
-**Call shape [`curl_global_sslset`](../net.lm2#L1628):**
+**Call shape [`curl_global_sslset`](../net.lm2#L2455):**
 
 ```lm2
 net\curl\curl_global_sslset(input_id input_name input_avail)
@@ -2320,7 +2370,9 @@ Source: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `config` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_global_trace ( const char * config )
@@ -2340,7 +2392,7 @@ curl_global_trace() globally initializes curl logging.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_global_trace`](../net.lm2#L1550):**
+**Call shape [`curl_global_trace`](../net.lm2#L2098):**
 
 ```lm2
 net\curl\curl_global_trace(input_config)
@@ -2358,10 +2410,12 @@ Source: [easy.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
@@ -2383,11 +2437,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `@c.FILE` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `fd` | `@FILE` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
@@ -2409,7 +2465,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mime` | `@c.curl_mime` | — |
+| `mime` | `@curl_mime` | — |
+
+**LMX result type:** `@curl_mimepart`.
 
 ```c
 CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
@@ -2426,7 +2484,7 @@ Create a mime part and append it to a mime handle's part list.
 
 **Native result:** `curl_mimepart *`.
 
-**Call shape [`curl_mime_addpart`](../net.lm2#L2600):**
+**Call shape [`curl_mime_addpart`](../net.lm2#L3350):**
 
 ```lm2
 net\curl\curl_mime_addpart(input_mime)
@@ -2444,9 +2502,11 @@ Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `data` | `const_char_ptr` | — |
 | `datasize` | `size_t` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
@@ -2462,7 +2522,7 @@ Set mime part content from memory data.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_data`](../net.lm2#L2353):**
+**Call shape [`curl_mime_data`](../net.lm2#L3051):**
 
 ```lm2
 net\curl\curl_mime_data(input_part input_data input_datasize)
@@ -2480,12 +2540,14 @@ Source: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `datasize` | `c.curl_off_t` | — |
-| `readfunc` | `c.curl_read_callback` | — |
-| `seekfunc` | `c.curl_seek_callback` | — |
-| `freefunc` | `c.curl_free_callback` | — |
+| `part` | `@curl_mimepart` | — |
+| `datasize` | `curl_off_t` | — |
+| `readfunc` | `curl_read_callback` | — |
+| `seekfunc` | `curl_seek_callback` | — |
+| `freefunc` | `curl_free_callback` | — |
 | `arg` | `@` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
@@ -2501,7 +2563,7 @@ Set mime part content from callback.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_data_cb`](../net.lm2#L2282):**
+**Call shape [`curl_mime_data_cb`](../net.lm2#L3072):**
 
 ```lm2
 net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
@@ -2519,8 +2581,10 @@ Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `encoding` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `encoding` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
@@ -2536,7 +2600,7 @@ Set mime data transfer encoder.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_encoder`](../net.lm2#L2295):**
+**Call shape [`curl_mime_encoder`](../net.lm2#L2993):**
 
 ```lm2
 net\curl\curl_mime_encoder(input_part input_encoding)
@@ -2554,8 +2618,10 @@ Source: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
@@ -2571,7 +2637,7 @@ Set mime part content from named local file.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_filedata`](../net.lm2#L2307):**
+**Call shape [`curl_mime_filedata`](../net.lm2#L3005):**
 
 ```lm2
 net\curl\curl_mime_filedata(input_part input_filename)
@@ -2589,8 +2655,10 @@ Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `filename` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `filename` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
@@ -2606,7 +2674,7 @@ Set mime part remote filename.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_filename`](../net.lm2#L2314):**
+**Call shape [`curl_mime_filename`](../net.lm2#L3012):**
 
 ```lm2
 net\curl\curl_mime_filename(input_part input_filename)
@@ -2624,7 +2692,7 @@ Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mime` | `@c.curl_mime` | — |
+| `mime` | `@curl_mime` | — |
 
 ```c
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
@@ -2640,7 +2708,7 @@ Non-recursively delete a mime handle and its parts.
 
 **Native result:** `void`.
 
-**Call shape [`curl_mime_free`](../net.lm2#L2609):**
+**Call shape [`curl_mime_free`](../net.lm2#L3359):**
 
 ```lm2
 net\curl\curl_mime_free(input_mime)
@@ -2658,9 +2726,11 @@ Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `headers` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `part` | `@curl_mimepart` | — |
+| `headers` | `@struct_curl_slist` | — |
 | `take_ownership` | `int` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
@@ -2676,7 +2746,7 @@ Set mime part headers.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_headers`](../net.lm2#L2368):**
+**Call shape [`curl_mime_headers`](../net.lm2#L3100):**
 
 ```lm2
 net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
@@ -2694,7 +2764,9 @@ Source: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `easy` | `@c.CURL` | — |
+| `easy` | `@CURL` | — |
+
+**LMX result type:** `@curl_mime`.
 
 ```c
 CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
@@ -2711,7 +2783,7 @@ Mime not compiled in: define stubs for externally-referenced functions.
 
 **Native result:** `curl_mime *`.
 
-**Call shape [`curl_mime_init`](../net.lm2#L2538):**
+**Call shape [`curl_mime_init`](../net.lm2#L3265):**
 
 ```lm2
 net\curl\curl_mime_init(input_easy)
@@ -2729,8 +2801,10 @@ Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
@@ -2746,7 +2820,7 @@ Set mime part name.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_name`](../net.lm2#L2338):**
+**Call shape [`curl_mime_name`](../net.lm2#L3036):**
 
 ```lm2
 net\curl\curl_mime_name(input_part input_name)
@@ -2764,8 +2838,10 @@ Source: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `subparts` | `@c.curl_mime` | — |
+| `part` | `@curl_mimepart` | — |
+| `subparts` | `@curl_mime` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
@@ -2779,7 +2855,7 @@ Set mime part data source from subparts.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_subparts`](../net.lm2#L2381):**
+**Call shape [`curl_mime_subparts`](../net.lm2#L3085):**
 
 ```lm2
 net\curl\curl_mime_subparts(input_part input_subparts)
@@ -2797,8 +2873,10 @@ Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `part` | `@c.curl_mimepart` | — |
-| `mimetype` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `part` | `@curl_mimepart` | — |
+| `mimetype` | `const_char_ptr` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
@@ -2814,7 +2892,7 @@ Set mime part type.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_mime_type`](../net.lm2#L2326):**
+**Call shape [`curl_mime_type`](../net.lm2#L3024):**
 
 ```lm2
 net\curl\curl_mime_type(input_part input_mimetype)
@@ -2832,10 +2910,12 @@ Source: [mime.c:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 , 2 )
@@ -2859,10 +2939,12 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@char` | — |
 | `maxlength` | `size_t` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char * format , ... ) CURL_TEMP_PRINTF ( 3 , 4 )
@@ -2885,10 +2967,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL_TEMP_PRINTF ( 2 , 3 )
@@ -2910,8 +2994,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `curl` | `@c.CURL` | — |
+| `m` | `@CURLM` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
@@ -2943,7 +3029,7 @@ if(multi) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_add_handle`](../net.lm2#L1932):**
+**Call shape [`curl_multi_add_handle`](../net.lm2#L2538):**
 
 ```lm2
 net\curl\curl_multi_add_handle(input_m input_curl)
@@ -2961,9 +3047,11 @@ Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `sockfd` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `sockfd` | `curl_socket_t` | — |
 | `sockp` | `@` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
@@ -2977,7 +3065,7 @@ given socket and a private pointer of the application. This is
 
 **Result:** CURLM error code.
 
-**Call shape [`curl_multi_assign`](../net.lm2#L1869):**
+**Call shape [`curl_multi_assign`](../net.lm2#L2524):**
 
 ```lm2
 net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
@@ -2995,7 +3083,9 @@ Source: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
@@ -3030,7 +3120,7 @@ curl_global_cleanup();
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_cleanup`](../net.lm2#L2550):**
+**Call shape [`curl_multi_cleanup`](../net.lm2#L3277):**
 
 ```lm2
 net\curl\curl_multi_cleanup(input_m)
@@ -3048,11 +3138,13 @@ Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `read_fd_set` | `@c.fd_set` | — |
-| `write_fd_set` | `@c.fd_set` | — |
-| `exc_fd_set` | `@c.fd_set` | — |
+| `m` | `@CURLM` | — |
+| `read_fd_set` | `@fd_set` | — |
+| `write_fd_set` | `@fd_set` | — |
+| `exc_fd_set` | `@fd_set` | — |
 | `max_fd` | `@int` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
@@ -3066,7 +3158,7 @@ them are ready.
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_fdset`](../net.lm2#L1960):**
+**Call shape [`curl_multi_fdset`](../net.lm2#L2566):**
 
 ```lm2
 net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
@@ -3084,7 +3176,9 @@ Source: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**LMX result type:** `@@CURL`.
 
 ```c
 CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
@@ -3099,7 +3193,7 @@ returns an array with the first entry as a NULL pointer.
 
 **Result:** NULL on failure, otherwise a CURL **array pointer
 
-**Call shape [`curl_multi_get_handles`](../net.lm2#L2568):**
+**Call shape [`curl_multi_get_handles`](../net.lm2#L3295):**
 
 ```lm2
 net\curl\curl_multi_get_handles(input_m)
@@ -3117,9 +3211,11 @@ Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `info` | `c.CURLMinfo_offt` | — |
-| `pvalue` | `@c.curl_off_t` | — |
+| `m` | `@CURLM` | — |
+| `info` | `CURLMinfo_offt` | — |
+| `pvalue` | `@curl_off_t` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
@@ -3131,7 +3227,7 @@ Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
 
 **Result:** CULRM_OK or error when value could not be obtained.
 
-**Call shape [`curl_multi_get_offt`](../net.lm2#L1837):**
+**Call shape [`curl_multi_get_offt`](../net.lm2#L2492):**
 
 ```lm2
 net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
@@ -3149,8 +3245,10 @@ Source: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `msgs_in_queue` | `@int` | — |
+
+**LMX result type:** `@CURLMsg`.
 
 ```c
 CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
@@ -3188,7 +3286,7 @@ of structs. It also writes the number of messages left in the
 queue (after this read) in the integer the second argument points
 to.
 
-**Call shape [`curl_multi_info_read`](../net.lm2#L1989):**
+**Call shape [`curl_multi_info_read`](../net.lm2#L2581):**
 
 ```lm2
 net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
@@ -3205,6 +3303,8 @@ Source: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@CURLM`.
 
 ```c
 CURL_EXTERN CURLM * curl_multi_init ( void )
@@ -3236,7 +3336,7 @@ if(multi) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_init`](../net.lm2#L2432):**
+**Call shape [`curl_multi_init`](../net.lm2#L3159):**
 
 ```lm2
 net\curl\curl_multi_init()
@@ -3254,8 +3354,10 @@ Source: [multi.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `notification` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `notification` | `uint` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notification )
@@ -3263,7 +3365,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_notify_disable`](../net.lm2#L2015):**
+**Call shape [`curl_multi_notify_disable`](../net.lm2#L2670):**
 
 ```lm2
 net\curl\curl_multi_notify_disable(input_m input_notification)
@@ -3283,8 +3385,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `notification` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `notification` | `uint` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notification )
@@ -3292,7 +3396,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_notify_enable`](../net.lm2#L2021):**
+**Call shape [`curl_multi_notify_enable`](../net.lm2#L2676):**
 
 ```lm2
 net\curl\curl_multi_notify_enable(input_m input_notification)
@@ -3312,8 +3416,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `running_handles` | `@int` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
@@ -3354,7 +3460,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_perform`](../net.lm2#L2003):**
+**Call shape [`curl_multi_perform`](../net.lm2#L2595):**
 
 ```lm2
 net\curl\curl_multi_perform(input_m input_running_handles)
@@ -3372,11 +3478,13 @@ Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
-| `extra_nfds` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | — |
+| `extra_nfds` | `uint` | — |
 | `timeout_ms` | `int` | — |
 | `ret` | `@int` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3409,7 +3517,7 @@ do {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_poll`](../net.lm2#L1889):**
+**Call shape [`curl_multi_poll`](../net.lm2#L2647):**
 
 ```lm2
 net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -3427,8 +3535,10 @@ Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `curl` | `@c.CURL` | — |
+| `m` | `@CURLM` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
@@ -3460,7 +3570,7 @@ Desc:    removes a curl handle from the multi stack again
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_multi_remove_handle`](../net.lm2#L1940):**
+**Call shape [`curl_multi_remove_handle`](../net.lm2#L2546):**
 
 ```lm2
 net\curl\curl_multi_remove_handle(input_m input_curl)
@@ -3478,11 +3588,13 @@ Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `option` | `c.CURLMoption` | — |
+| `m` | `@CURLM` | — |
+| `option` | `CURLMoption` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
@@ -3506,8 +3618,8 @@ Source: [multi.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `s` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `s` | `curl_socket_t` | — |
 | `running_handles` | `@int` | — |
 
 ```c
@@ -3530,10 +3642,12 @@ Source: [multi.c:3461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `s` | `c.curl_socket_t` | — |
+| `m` | `@CURLM` | — |
+| `s` | `curl_socket_t` | — |
 | `ev_bitmask` | `int` | — |
 | `running_handles` | `@int` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , int ev_bitmask , int * running_handles )
@@ -3541,7 +3655,7 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 
 **Native result:** `CURLMcode`.
 
-**Call shape [`curl_multi_socket_action`](../net.lm2#L1853):**
+**Call shape [`curl_multi_socket_action`](../net.lm2#L2508):**
 
 ```lm2
 net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
@@ -3561,7 +3675,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
 | `running_handles` | `@int` | — |
 
 ```c
@@ -3584,7 +3698,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.CURLMcode` | — |
+| `error` | `CURLMcode` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
@@ -3598,7 +3714,7 @@ useful for printing meaningful error messages.
 
 **Result:** A pointer to a null-terminated error message.
 
-**Call shape [`curl_multi_strerror`](../net.lm2#L1461):**
+**Call shape [`curl_multi_strerror`](../net.lm2#L1881):**
 
 ```lm2
 net\curl\curl_multi_strerror(input_error)
@@ -3616,8 +3732,10 @@ Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `timeout_ms` | `@c.long` | — |
+| `m` | `@CURLM` | — |
+| `timeout_ms` | `@long` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
@@ -3631,7 +3749,7 @@ called (to allow libcurl's timed events to take place).
 
 **Result:** CURLM error code.
 
-**Call shape [`curl_multi_timeout`](../net.lm2#L1974):**
+**Call shape [`curl_multi_timeout`](../net.lm2#L2609):**
 
 ```lm2
 net\curl\curl_multi_timeout(input_m input_timeout_ms)
@@ -3649,11 +3767,13 @@ Source: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `extra_fds` | `c.lmx_base_curl_struct_curl_waitfd_d133c0aabf` | — |
-| `extra_nfds` | `unsigned` | — |
+| `m` | `@CURLM` | — |
+| `extra_fds` | `struct_curl_waitfd_array` | — |
+| `extra_nfds` | `uint` | — |
 | `timeout_ms` | `int` | — |
 | `ret` | `@int` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
@@ -3666,7 +3786,7 @@ additional fds passed to the function.
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_wait`](../net.lm2#L1900):**
+**Call shape [`curl_multi_wait`](../net.lm2#L2658):**
 
 ```lm2
 net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
@@ -3684,10 +3804,12 @@ Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
-| `ufds` | `c.lmx_base_curl_struct_curl_waitfd_da8fd6cc8f` | — |
-| `size` | `unsigned` | — |
-| `fd_count` | `c.lmx_base_curl_unsigned_int_52ec9e52b0` | — |
+| `m` | `@CURLM` | — |
+| `ufds` | `@struct_curl_waitfd` | — |
+| `size` | `uint` | — |
+| `fd_count` | `@uint` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
@@ -3701,7 +3823,7 @@ ready. Passing zero size allows to get a number of fds.
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_waitfds`](../net.lm2#L1918):**
+**Call shape [`curl_multi_waitfds`](../net.lm2#L2627):**
 
 ```lm2
 net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
@@ -3719,7 +3841,9 @@ Source: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.CURLM` | — |
+| `m` | `@CURLM` | — |
+
+**LMX result type:** `CURLMcode`.
 
 ```c
 CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
@@ -3731,7 +3855,7 @@ Desc:     wakes up a sleeping curl_multi_poll call.
 
 **Result:** CURLMcode type, general multi error code.
 
-**Call shape [`curl_multi_wakeup`](../net.lm2#L2557):**
+**Call shape [`curl_multi_wakeup`](../net.lm2#L3284):**
 
 ```lm2
 net\curl\curl_multi_wakeup(input_m)
@@ -3749,8 +3873,10 @@ Source: [multi.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
@@ -3758,7 +3884,7 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 
 **Native result:** `char *`.
 
-**Call shape [`curl_mvaprintf`](../net.lm2#L1710):**
+**Call shape [`curl_mvaprintf`](../net.lm2#L2424):**
 
 ```lm2
 net\curl\curl_mvaprintf(input_format input_args)
@@ -3778,9 +3904,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `@c.FILE` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `fd` | `@FILE` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
@@ -3788,7 +3916,7 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvfprintf`](../net.lm2#L2261):**
+**Call shape [`curl_mvfprintf`](../net.lm2#L2916):**
 
 ```lm2
 net\curl\curl_mvfprintf(input_fd input_format input_args)
@@ -3808,8 +3936,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_PRINTF ( 1 , 0 )
@@ -3817,7 +3947,7 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvprintf`](../net.lm2#L1699):**
+**Call shape [`curl_mvprintf`](../net.lm2#L2413):**
 
 ```lm2
 net\curl\curl_mvprintf(input_format input_args)
@@ -3839,8 +3969,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `buffer` | `@char` | — |
 | `maxlength` | `size_t` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char * format , va_list args ) CURL_TEMP_PRINTF ( 3 , 0 )
@@ -3848,7 +3980,7 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvsnprintf`](../net.lm2#L2411):**
+**Call shape [`curl_mvsnprintf`](../net.lm2#L2962):**
 
 ```lm2
 net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
@@ -3869,8 +4001,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buffer` | `@char` | — |
-| `format` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `args` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list args ) CURL_TEMP_PRINTF ( 2 , 0 )
@@ -3878,7 +4012,7 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 
 **Native result:** `int`.
 
-**Call shape [`curl_mvsprintf`](../net.lm2#L2395):**
+**Call shape [`curl_mvsprintf`](../net.lm2#L2946):**
 
 ```lm2
 net\curl\curl_mvsprintf(input_buffer input_format input_args)
@@ -3898,8 +4032,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
-| `name` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `h` | `@struct_curl_pushheaders` | — |
+| `name` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
@@ -3909,7 +4045,7 @@ push header access function. Only to be used from within the push callback
 
 **Native result:** `char *`.
 
-**Call shape [`curl_pushheader_byname`](../net.lm2#L1759):**
+**Call shape [`curl_pushheader_byname`](../net.lm2#L3113):**
 
 ```lm2
 net\curl\curl_pushheader_byname(input_h input_name)
@@ -3927,8 +4063,10 @@ Source: [http2.c:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.lmx_base_curl_struct_curl_pushheaders_a473d806e4` | — |
+| `h` | `@struct_curl_pushheaders` | — |
 | `num` | `size_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t num )
@@ -3936,7 +4074,7 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 
 **Native result:** `char *`.
 
-**Call shape [`curl_pushheader_bynum`](../net.lm2#L1771):**
+**Call shape [`curl_pushheader_bynum`](../net.lm2#L3125):**
 
 ```lm2
 net\curl\curl_pushheader_bynum(input_h input_num)
@@ -3956,7 +4094,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sh` | `@c.CURLSH` | — |
+| `sh` | `@CURLSH` | — |
+
+**LMX result type:** `CURLSHcode`.
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
@@ -3964,7 +4104,7 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 
 **Native result:** `CURLSHcode`.
 
-**Call shape [`curl_share_cleanup`](../net.lm2#L2578):**
+**Call shape [`curl_share_cleanup`](../net.lm2#L3305):**
 
 ```lm2
 net\curl\curl_share_cleanup(input_sh)
@@ -3984,13 +4124,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@CURLSH`.
+
 ```c
 CURL_EXTERN CURLSH * curl_share_init ( void )
 ```
 
 **Native result:** `CURLSH *`.
 
-**Call shape [`curl_share_init`](../net.lm2#L2440):**
+**Call shape [`curl_share_init`](../net.lm2#L3167):**
 
 ```lm2
 net\curl\curl_share_init()
@@ -4010,11 +4152,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sh` | `@c.CURLSH` | — |
-| `option` | `c.CURLSHoption` | — |
+| `sh` | `@CURLSH` | — |
+| `option` | `CURLSHoption` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `CURLSHcode`.
 
 ```c
 CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , ... )
@@ -4036,7 +4180,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.CURLSHcode` | — |
+| `error` | `CURLSHcode` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
@@ -4052,7 +4198,7 @@ for printing meaningful error messages.
 
 **Native result:** `const char *`.
 
-**Call shape [`curl_share_strerror`](../net.lm2#L1472):**
+**Call shape [`curl_share_strerror`](../net.lm2#L1942):**
 
 ```lm2
 net\curl\curl_share_strerror(input_error)
@@ -4070,8 +4216,10 @@ Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
-| `data` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `list` | `@struct_curl_slist` | — |
+| `data` | `const_char_ptr` | — |
+
+**LMX result type:** `@struct_curl_slist`.
 
 ```c
 CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
@@ -4112,7 +4260,7 @@ if(curl) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Call shape [`curl_slist_append`](../net.lm2#L1784):**
+**Call shape [`curl_slist_append`](../net.lm2#L3138):**
 
 ```lm2
 net\curl\curl_slist_append(input_list input_data)
@@ -4130,7 +4278,7 @@ Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `list` | `c.lmx_base_curl_struct_curl_slist_d3d27200ad` | — |
+| `list` | `@struct_curl_slist` | — |
 
 ```c
 CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
@@ -4163,7 +4311,7 @@ be nice and clean up resources
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Локальный HTTP-сервер либо заменённый адрес localhost.
 
-**Call shape [`curl_slist_free_all`](../net.lm2#L1602):**
+**Call shape [`curl_slist_free_all`](../net.lm2#L3369):**
 
 ```lm2
 net\curl\curl_slist_free_all(input_list)
@@ -4181,8 +4329,10 @@ Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
@@ -4194,7 +4344,7 @@ curl_strequal() and curl_strnequal() are subject for removal in a future release
 
 **Native result:** `int`.
 
-**Call shape [`curl_strequal`](../net.lm2#L1571):**
+**Call shape [`curl_strequal`](../net.lm2#L2119):**
 
 ```lm2
 net\curl\curl_strequal(input_s1 input_s2)
@@ -4212,9 +4362,11 @@ Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `s2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
@@ -4224,7 +4376,7 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`curl_strnequal`](../net.lm2#L1674):**
+**Call shape [`curl_strnequal`](../net.lm2#L2368):**
 
 ```lm2
 net\curl\curl_strnequal(input_s1 input_s2 input_n)
@@ -4242,8 +4394,10 @@ Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `int` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_unescape ( const char * string , int length )
@@ -4255,7 +4409,7 @@ for ABI-compatibility with previous versions
 
 **Native result:** `char *`.
 
-**Call shape [`curl_unescape`](../net.lm2#L1730):**
+**Call shape [`curl_unescape`](../net.lm2#L2388):**
 
 ```lm2
 net\curl\curl_unescape(input_string input_length)
@@ -4272,6 +4426,8 @@ Source: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@CURLU`.
 
 ```c
 CURL_EXTERN CURLU * curl_url ( void )
@@ -4301,7 +4457,7 @@ if(uc) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_url`](../net.lm2#L2449):**
+**Call shape [`curl_url`](../net.lm2#L3176):**
 
 ```lm2
 net\curl\curl_url()
@@ -4319,7 +4475,7 @@ Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `@c.CURLU` | — |
+| `u` | `@CURLU` | — |
 
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
@@ -4346,7 +4502,7 @@ cleanup:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_url_cleanup`](../net.lm2#L2589):**
+**Call shape [`curl_url_cleanup`](../net.lm2#L3316):**
 
 ```lm2
 net\curl\curl_url_cleanup(input_u)
@@ -4364,7 +4520,9 @@ Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
+| `in` | `@const_CURLU` | — |
+
+**LMX result type:** `@CURLU`.
 
 ```c
 CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
@@ -4374,7 +4532,7 @@ curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle 
 
 **Native result:** `CURLU *`.
 
-**Call shape [`curl_url_dup`](../net.lm2#L1528):**
+**Call shape [`curl_url_dup`](../net.lm2#L3328):**
 
 ```lm2
 net\curl\curl_url_dup(input_in)
@@ -4392,10 +4550,12 @@ Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `c.lmx_base_curl_readonly_CURLU_d5b7994d5a` | — |
-| `what` | `c.CURLUPart` | — |
+| `u` | `@const_CURLU` | — |
+| `what` | `CURLUPart` | — |
 | `part` | `@@char` | — |
-| `flags` | `unsigned` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `CURLUcode`.
 
 ```c
 CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
@@ -4405,7 +4565,7 @@ curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns 
 
 **Native result:** `CURLUcode`.
 
-**Call shape [`curl_url_get`](../net.lm2#L1646):**
+**Call shape [`curl_url_get`](../net.lm2#L2980):**
 
 ```lm2
 net\curl\curl_url_get(input_u input_what input_part input_flags)
@@ -4423,10 +4583,12 @@ Source: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `u` | `@c.CURLU` | — |
-| `what` | `c.CURLUPart` | — |
-| `part` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `flags` | `unsigned` | — |
+| `u` | `@CURLU` | — |
+| `what` | `CURLUPart` | — |
+| `part` | `const_char_ptr` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `CURLUcode`.
 
 ```c
 CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
@@ -4456,7 +4618,7 @@ if(uc) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_url_set`](../net.lm2#L2039):**
+**Call shape [`curl_url_set`](../net.lm2#L2694):**
 
 ```lm2
 net\curl\curl_url_set(input_u input_what input_part input_flags)
@@ -4474,7 +4636,9 @@ Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.CURLUcode` | — |
+| `error` | `CURLUcode` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
@@ -4504,7 +4668,7 @@ if(curl) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный сервер по URL, указанному в исходнике; для HTTPS — доверенный CA bundle.
 
-**Call shape [`curl_url_strerror`](../net.lm2#L1484):**
+**Call shape [`curl_url_strerror`](../net.lm2#L1994):**
 
 ```lm2
 net\curl\curl_url_strerror(input_error)
@@ -4521,6 +4685,8 @@ Source: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@char`.
 
 ```c
 CURL_EXTERN char * curl_version ( void )
@@ -4540,7 +4706,7 @@ zeros in the data.
 
 **Native result:** `char *`.
 
-**Call shape [`curl_version`](../net.lm2#L2458):**
+**Call shape [`curl_version`](../net.lm2#L3185):**
 
 ```lm2
 net\curl\curl_version()
@@ -4558,7 +4724,9 @@ Source: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stamp` | `c.CURLversion` | — |
+| `stamp` | `CURLversion` | — |
+
+**LMX result type:** `@curl_version_info_data`.
 
 ```c
 CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
@@ -4573,7 +4741,7 @@ struct. See above.
 
 **Native result:** `curl_version_info_data *`.
 
-**Call shape [`curl_version_info`](../net.lm2#L1516):**
+**Call shape [`curl_version_info`](../net.lm2#L2066):**
 
 ```lm2
 net\curl\curl_version_info(input_stamp)
@@ -4591,7 +4759,9 @@ Source: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
+
+**LMX result type:** `@const_struct_curl_ws_frame`.
 
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
@@ -4601,7 +4771,7 @@ bits for the CURLOPT_WS_OPTIONS bitmask:
 
 **Native result:** `const struct curl_ws_frame *`.
 
-**Call shape [`curl_ws_meta`](../net.lm2#L2513):**
+**Call shape [`curl_ws_meta`](../net.lm2#L3240):**
 
 ```lm2
 net\curl\curl_ws_meta(input_curl)
@@ -4619,11 +4789,13 @@ Source: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
+| `curl` | `@CURL` | — |
 | `buffer` | `@` | — |
 | `buflen` | `size_t` | — |
 | `recv` | `@size_t` | — |
-| `metap` | `c.lmx_base_curl_readonly_struct_curl_ws_frame_34ff3d8d57` | — |
+| `metap` | `@@const_struct_curl_ws_frame` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
@@ -4638,7 +4810,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_recv`](../net.lm2#L2200):**
+**Call shape [`curl_ws_recv`](../net.lm2#L2855):**
 
 ```lm2
 net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
@@ -4656,12 +4828,14 @@ Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `buffer_arg` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `curl` | `@CURL` | — |
+| `buffer_arg` | `const_void_ptr` | — |
 | `buflen` | `size_t` | — |
 | `sent` | `@size_t` | — |
-| `fragsize` | `c.curl_off_t` | — |
-| `flags` | `unsigned` | — |
+| `fragsize` | `curl_off_t` | — |
+| `flags` | `uint` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
@@ -4676,7 +4850,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_send`](../net.lm2#L2134):**
+**Call shape [`curl_ws_send`](../net.lm2#L2806):**
 
 ```lm2
 net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
@@ -4694,9 +4868,11 @@ Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `curl` | `@c.CURL` | — |
-| `flags` | `unsigned` | — |
-| `frame_len` | `c.curl_off_t` | — |
+| `curl` | `@CURL` | — |
+| `flags` | `uint` | — |
+| `frame_len` | `curl_off_t` | — |
+
+**LMX result type:** `CURLcode`.
 
 ```c
 CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
@@ -4712,7 +4888,7 @@ payload has been added.
 
 **Native result:** `CURLcode`.
 
-**Call shape [`curl_ws_start_frame`](../net.lm2#L2230):**
+**Call shape [`curl_ws_start_frame`](../net.lm2#L2885):**
 
 ```lm2
 net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
@@ -4733,7 +4909,9 @@ Source: [websockets.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | `arg1` | `@` | — |
 | `arg2` | `size_t` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.FILE` | — |
+| `arg4` | `@FILE` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fread ( void * , size_t , size_t , FILE * )
@@ -4741,7 +4919,7 @@ size_t fread ( void * , size_t , size_t , FILE * )
 
 **Native result:** `size_t`.
 
-**Call shape [`fread`](../net.lm2#L1821):**
+**Call shape [`fread`](../net.lm2#L2932):**
 
 ```lm2
 net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4761,10 +4939,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_void_5f66b5ad98` | — |
+| `arg1` | `const_void_ptr` | — |
 | `arg2` | `size_t` | — |
 | `arg3` | `size_t` | — |
-| `arg4` | `@c.FILE` | — |
+| `arg4` | `@FILE` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fwrite ( const void * , size_t , size_t , FILE * )
@@ -4792,7 +4972,7 @@ int main(void)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: curl; COPYING retained. Execution: NOT_RUN. Source prerequisites: Доступный SSH/SFTP-сервер, учётная запись и SSH-agent с поддерживаемым libssh2 ключом.
 
-**Call shape [`fwrite`](../net.lm2#L1746):**
+**Call shape [`fwrite`](../net.lm2#L2440):**
 
 ```lm2
 net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4812,8 +4992,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int strcasecmp ( const char * , const char * )
@@ -4821,7 +5003,7 @@ int strcasecmp ( const char * , const char * )
 
 **Native result:** `int`.
 
-**Call shape [`strcasecmp`](../net.lm2#L1540):**
+**Call shape [`strcasecmp`](../net.lm2#L2088):**
 
 ```lm2
 net\curl\strcasecmp(input_arg1 input_arg2)
@@ -4841,9 +5023,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
-| `arg2` | `c.lmx_base_curl_readonly_char_2eaabb6ce7` | — |
+| `arg1` | `const_char_ptr` | — |
+| `arg2` | `const_char_ptr` | — |
 | `arg3` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int strncasecmp ( const char * , const char * , size_t )
@@ -4851,7 +5035,7 @@ int strncasecmp ( const char * , const char * , size_t )
 
 **Native result:** `int`.
 
-**Call shape [`strncasecmp`](../net.lm2#L1660):**
+**Call shape [`strncasecmp`](../net.lm2#L2354):**
 
 ```lm2
 net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)

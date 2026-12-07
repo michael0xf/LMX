@@ -4,6 +4,7 @@ C99Help_micro_mlp_afan_neural_network:
     []char: component "micro_mlp:afan_neural_network"
     []char: revision "2026-12-06"
     []char: adapterFile "ml.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/micro_mlp_afan_neural_network.lmx"
     []char: methodGuide "help/micro_mlp_afan_neural_network.md#method-capi_c55981e6d1e00d43"
     Brief:

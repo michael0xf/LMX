@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L7855) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| libdivsufsort | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L7892) | Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9006) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| libdivsufsort | [Справка](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/text.lm2#L9073) | Построение суффиксных массивов и поиск по точным массивам индексов для строк байтов. |
 
 ## Содержание
 
@@ -28,13 +28,13 @@
 | --- | --- |
 | `p`, `s`, `case_sensitive` | Пул памяти APR, искомый строковый шаблон и признак сравнения с учётом регистра. Подготовленный шаблон живёт в переданном пуле. |
 
-- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L7885)
+- [`text\search\strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9050)
 
   Предварительно скомпилируйте шаблон для сопоставления с помощью алгоритма Бойера-Мура-Хорспула.
 
   **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
-  **Форма вызова [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L7885):**
+  **Форма вызова [`apr_strmatch_precompile`](../../docs/core_catalog/bindings/text.lm2#L9050):**
 
   ```lm2
   text\search\apr_util\strmatch_precompile(input_p input_s input_case_sensitive)
@@ -55,13 +55,13 @@
 | --- | --- |
 | `T`, `Tsize`, `SA`, `SAsize`, `left`, `P`, `Psize`, `c` | Исходный текст и suffix array с их размерами, шаблон P с длиной или один символ c. Left получает начало диапазона совпадений в индексе. |
 
-- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L7869)
+- [`text\search\strmatch`](../../docs/core_catalog/bindings/text.lm2#L9066)
 
   Поиск предварительно скомпилированного шаблона в string
 
   **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
-  **Форма вызова [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L7869):**
+  **Форма вызова [`apr_strmatch`](../../docs/core_catalog/bindings/text.lm2#L9066):**
 
   ```lm2
   text\search\apr_util\strmatch(input_pattern input_s input_slen)
@@ -73,13 +73,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_43bcca599d1a80e1).
 
-- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L8014)
+- [`text\search\sa_search`](../../docs/core_catalog/bindings/text.lm2#L9377)
 
   Найдите шаблон P в string T.
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L8014):**
+  **Форма вызова [`sa_search`](../../docs/core_catalog/bindings/text.lm2#L9377):**
 
   ```lm2
   text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -91,13 +91,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_c8c7c525f1a33517).
 
-- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L8090)
+- [`text\search\sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9331)
 
   Найдите шаблон P в string T.
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L8090):**
+  **Форма вызова [`sa_search64`](../../docs/core_catalog/bindings/text.lm2#L9331):**
 
   ```lm2
   text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
@@ -109,13 +109,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_83779f30125c1d5e).
 
-- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L7972)
+- [`text\search\sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9353)
 
   Найдите символ c в string T.
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L7972):**
+  **Форма вызова [`sa_simplesearch`](../../docs/core_catalog/bindings/text.lm2#L9353):**
 
   ```lm2
   text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -127,13 +127,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_c2391992e9bd7f39).
 
-- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L7950)
+- [`text\search\sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9307)
 
   Найдите символ c в string T.
 
   **Результат:** Количество совпадений, если ошибок не произошло, в противном случае -1.
 
-  **Форма вызова [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L7950):**
+  **Форма вызова [`sa_simplesearch64`](../../docs/core_catalog/bindings/text.lm2#L9307):**
 
   ```lm2
   text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
@@ -155,14 +155,14 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: T
-        c.saidx_t: Tsize
-        c.lmx_text_hash_extra_libdivsufsort_readonly_sauchar_t_081d36696a: P
-        c.saidx_t: Psize
-        c.lmx_text_hash_extra_libdivsufsort_readonly_saidx_t_c23691767d: SA
-        c.saidx_t: SAsize
-        @c.saidx_t: left
-        return: c.saidx_t
+        @text\search\libdivsufsort\const_sauchar_t: T
+        text\search\libdivsufsort\saidx_t: Tsize
+        @text\search\libdivsufsort\const_sauchar_t: P
+        text\search\libdivsufsort\saidx_t: Psize
+        @text\search\libdivsufsort\const_saidx_t: SA
+        text\search\libdivsufsort\saidx_t: SAsize
+        @text\search\libdivsufsort\saidx_t: left
+        return: text\search\libdivsufsort\saidx_t
         run:
             return: text\search\sa_search(T Tsize P Psize SA SAsize left)
 ```
@@ -192,7 +192,7 @@ Examples:
 | --- | --- |
 | The matching interval starts at suffix-array index 1. | `1` |
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L79) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L104)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L80) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_libdivsufsort.help.lm2#L105)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -205,13 +205,13 @@ Examples:
 | --- | --- |
 | `T`, `n`, `U`, `SA`, `A`, `idx`, `verbose` | Исходная строка T, результат U и рабочий индекс SA/A. N задаёт длину; idx хранит первичную позицию BWT, нужную для обратного преобразования. |
 
-- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L8146)
+- [`text\search\bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9265)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string и array суффиксов.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L8146):**
+  **Форма вызова [`bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9265):**
 
   ```lm2
   text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
@@ -223,13 +223,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_af48fd6d7626511a).
 
-- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8166)
+- [`text\search\bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9207)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string и array суффиксов.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8166):**
+  **Форма вызова [`bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9207):**
 
   ```lm2
   text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
@@ -241,13 +241,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_2957d5a498a53626).
 
-- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L8048)
+- [`text\search\divbwt`](../../docs/core_catalog/bindings/text.lm2#L9245)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string.
 
   **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L8048):**
+  **Форма вызова [`divbwt`](../../docs/core_catalog/bindings/text.lm2#L9245):**
 
   ```lm2
   text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
@@ -259,13 +259,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_1a7b6b762be13f3c).
 
-- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L7928)
+- [`text\search\divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9187)
 
   Создает преобразованную string Берроуза-Уиллера для заданной string.
 
   **Результат:** Основной index, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L7928):**
+  **Форма вызова [`divbwt64`](../../docs/core_catalog/bindings/text.lm2#L9187):**
 
   ```lm2
   text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
@@ -277,13 +277,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_9648ae06163225a7).
 
-- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8030)
+- [`text\search\divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9169)
 
   Создает array суффиксов заданной string.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L8030):**
+  **Форма вызова [`divsufsort`](../../docs/core_catalog/bindings/text.lm2#L9169):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
@@ -295,13 +295,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f6d85bd795f8a2c5).
 
-- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8106)
+- [`text\search\divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9153)
 
   Создает array суффиксов заданной string.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L8106):**
+  **Форма вызова [`divsufsort64`](../../docs/core_catalog/bindings/text.lm2#L9153):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
@@ -313,13 +313,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_f5d2f2b48925b702).
 
-- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L8177)
+- [`text\search\divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9388)
 
   Возвращает версию библиотеки divsufsort.
 
   **Результат:** string номера версии.
 
-  **Форма вызова [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L8177):**
+  **Форма вызова [`divsufsort64_version`](../../docs/core_catalog/bindings/text.lm2#L9388):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort64_version()
@@ -331,13 +331,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_0866815a9cada866).
 
-- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L8184)
+- [`text\search\divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9395)
 
   Возвращает версию библиотеки divsufsort.
 
   **Результат:** string номера версии.
 
-  **Форма вызова [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L8184):**
+  **Форма вызова [`divsufsort_version`](../../docs/core_catalog/bindings/text.lm2#L9395):**
 
   ```lm2
   text\search\libdivsufsort\divsufsort_version()
@@ -349,13 +349,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_9125061f60b06864).
 
-- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L7910)
+- [`text\search\inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9285)
 
   Inverse BW — преобразует заданную string BWTed.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L7910):**
+  **Форма вызова [`inverse_bw_transform`](../../docs/core_catalog/bindings/text.lm2#L9285):**
 
   ```lm2
   text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
@@ -367,13 +367,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_4738d10ac93df67e).
 
-- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8126)
+- [`text\search\inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9227)
 
   Inverse BW — преобразует заданную string BWTed.
 
   **Результат:** 0, если ошибок не произошло, -1 или -2 в противном случае.
 
-  **Форма вызова [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L8126):**
+  **Форма вызова [`inverse_bw_transform64`](../../docs/core_catalog/bindings/text.lm2#L9227):**
 
   ```lm2
   text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
@@ -385,13 +385,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_4f695560a8afe151).
 
-- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L7990)
+- [`text\search\sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9137)
 
   Проверяет правильность данного array суффиксов.
 
   **Результат:** 0, если ошибок не произошло.
 
-  **Форма вызова [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L7990):**
+  **Форма вызова [`sufcheck`](../../docs/core_catalog/bindings/text.lm2#L9137):**
 
   ```lm2
   text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
@@ -403,13 +403,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_libdivsufsort.ru.md#method-capi_7ac751ca212a143e).
 
-- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8066)
+- [`text\search\sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9119)
 
   Проверяет правильность данного array суффиксов.
 
   **Результат:** 0, если ошибок не произошло.
 
-  **Форма вызова [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L8066):**
+  **Форма вызова [`sufcheck64`](../../docs/core_catalog/bindings/text.lm2#L9119):**
 
   ```lm2
   text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)

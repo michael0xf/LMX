@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2AABB` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2AABB` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
@@ -22,7 +24,7 @@ CUTE_C2_API int c2AABBtoAABB ( c2AABB A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoAABB`](../geo.lm2#L22):**
+**Call shape [`c2AABBtoAABB`](../geo.lm2#L42):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
@@ -42,9 +44,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2AABB` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2AABB` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
@@ -52,7 +54,7 @@ CUTE_C2_API void c2AABBtoAABBManifold ( c2AABB A , c2AABB B , c2Manifold * m )
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L283):**
+**Call shape [`c2AABBtoAABBManifold`](../geo.lm2#L453):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
@@ -72,8 +74,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2Capsule` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
@@ -81,7 +85,7 @@ CUTE_C2_API int c2AABBtoCapsule ( c2AABB A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoCapsule`](../geo.lm2#L295):**
+**Call shape [`c2AABBtoCapsule`](../geo.lm2#L465):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
@@ -101,9 +105,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold * m )
@@ -111,7 +115,7 @@ CUTE_C2_API void c2AABBtoCapsuleManifold ( c2AABB A , c2Capsule B , c2Manifold *
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L308):**
+**Call shape [`c2AABBtoCapsuleManifold`](../geo.lm2#L478):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
@@ -131,9 +135,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2AABB` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
@@ -141,7 +147,7 @@ CUTE_C2_API int c2AABBtoPoly ( c2AABB A , const c2Poly * B , const c2x * bx )
 
 **Native result:** `int`.
 
-**Call shape [`c2AABBtoPoly`](../geo.lm2#L322):**
+**Call shape [`c2AABBtoPoly`](../geo.lm2#L492):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
@@ -161,10 +167,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2AABB` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2AABB` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -174,7 +180,7 @@ Forms a c2Poly and uses c2PolytoPolyManifold
 
 **Native result:** `void`.
 
-**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L338):**
+**Call shape [`c2AABBtoPolyManifold`](../geo.lm2#L508):**
 
 ```lm2
 geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
@@ -192,7 +198,9 @@ Source: [cute_c2.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Absv ( c2v a )
@@ -200,7 +208,7 @@ C2_INLINE c2v c2Absv ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Absv`](../geo.lm2#L118):**
+**Call shape [`c2Absv`](../geo.lm2#L258):**
 
 ```lm2
 geo\collision\cute_c2\c2Absv(input_a)
@@ -220,8 +228,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Add ( c2v a , c2v b )
@@ -229,7 +239,7 @@ C2_INLINE c2v c2Add ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Add`](../geo.lm2#L186):**
+**Call shape [`c2Add`](../geo.lm2#L326):**
 
 ```lm2
 geo\collision\cute_c2\c2Add(input_a input_b)
@@ -249,8 +259,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `out` | `@c.c2v` | — |
-| `bb` | `@c.c2AABB` | — |
+| `out` | `@c2v` | — |
+| `bb` | `@c2AABB` | — |
 
 ```c
 C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
@@ -258,7 +268,7 @@ C2_INLINE void c2BBVerts ( c2v * out , c2AABB * bb )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2BBVerts`](../geo.lm2#L913):**
+**Call shape [`c2BBVerts`](../geo.lm2#L1046):**
 
 ```lm2
 geo\collision\cute_c2\c2BBVerts(input_out input_bb)
@@ -278,7 +288,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2CCW90 ( c2v a )
@@ -286,7 +298,7 @@ C2_INLINE c2v c2CCW90 ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2CCW90`](../geo.lm2#L123):**
+**Call shape [`c2CCW90`](../geo.lm2#L263):**
 
 ```lm2
 geo\collision\cute_c2\c2CCW90(input_a)
@@ -306,8 +318,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `c2Capsule` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
@@ -315,7 +329,7 @@ CUTE_C2_API int c2CapsuletoCapsule ( c2Capsule A , c2Capsule B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L34):**
+**Call shape [`c2CapsuletoCapsule`](../geo.lm2#L64):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
@@ -335,9 +349,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Manifold * m )
@@ -345,7 +359,7 @@ CUTE_C2_API void c2CapsuletoCapsuleManifold ( c2Capsule A , c2Capsule B , c2Mani
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L351):**
+**Call shape [`c2CapsuletoCapsuleManifold`](../geo.lm2#L521):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
@@ -365,9 +379,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * bx )
@@ -375,7 +391,7 @@ CUTE_C2_API int c2CapsuletoPoly ( c2Capsule A , const c2Poly * B , const c2x * b
 
 **Native result:** `int`.
 
-**Call shape [`c2CapsuletoPoly`](../geo.lm2#L365):**
+**Call shape [`c2CapsuletoPoly`](../geo.lm2#L535):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
@@ -395,10 +411,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Capsule` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Capsule` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -406,7 +422,7 @@ CUTE_C2_API void c2CapsuletoPolyManifold ( c2Capsule A , const c2Poly * B , cons
 
 **Native result:** `void`.
 
-**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L380):**
+**Call shape [`c2CapsuletoPolyManifold`](../geo.lm2#L550):**
 
 ```lm2
 geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
@@ -426,11 +442,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+| `out` | `@c2Raycast` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE typeB , c2Raycast * out )
@@ -438,7 +456,7 @@ CUTE_C2_API int c2CastRay ( c2Ray A , const void * B , const c2x * bx , C2_TYPE 
 
 **Native result:** `int`.
 
-**Call shape [`c2CastRay`](../geo.lm2#L554):**
+**Call shape [`c2CastRay`](../geo.lm2#L708):**
 
 ```lm2
 geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
@@ -458,8 +476,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2AABB` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2AABB` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
@@ -467,7 +487,7 @@ CUTE_C2_API int c2CircletoAABB ( c2Circle A , c2AABB B )
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoAABB`](../geo.lm2#L392):**
+**Call shape [`c2CircletoAABB`](../geo.lm2#L562):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
@@ -487,9 +507,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2AABB` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2AABB` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m )
@@ -497,7 +517,7 @@ CUTE_C2_API void c2CircletoAABBManifold ( c2Circle A , c2AABB B , c2Manifold * m
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L405):**
+**Call shape [`c2CircletoAABBManifold`](../geo.lm2#L575):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
@@ -517,8 +537,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Capsule` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Capsule` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
@@ -528,7 +550,7 @@ See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Po
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCapsule`](../geo.lm2#L418):**
+**Call shape [`c2CircletoCapsule`](../geo.lm2#L588):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
@@ -546,9 +568,9 @@ Source: [cute_c2.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Capsule` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Capsule` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifold * m )
@@ -556,7 +578,7 @@ CUTE_C2_API void c2CircletoCapsuleManifold ( c2Circle A , c2Capsule B , c2Manifo
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L431):**
+**Call shape [`c2CircletoCapsuleManifold`](../geo.lm2#L601):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
@@ -576,8 +598,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Circle` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Circle` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
@@ -587,7 +611,7 @@ boolean collision detection these versions are faster than the manifold versions
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoCircle`](../geo.lm2#L47):**
+**Call shape [`c2CircletoCircle`](../geo.lm2#L87):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
@@ -605,9 +629,9 @@ Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.c2Circle` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `c2Circle` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
@@ -617,7 +641,7 @@ manifold generation These functions are (generally) slower than the boolean vers
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L447):**
+**Call shape [`c2CircletoCircleManifold`](../geo.lm2#L617):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
@@ -635,9 +659,11 @@ Source: [cute_c2.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `c2Circle` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx )
@@ -645,7 +671,7 @@ CUTE_C2_API int c2CircletoPoly ( c2Circle A , const c2Poly * B , const c2x * bx 
 
 **Native result:** `int`.
 
-**Call shape [`c2CircletoPoly`](../geo.lm2#L476):**
+**Call shape [`c2CircletoPoly`](../geo.lm2#L631):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
@@ -665,10 +691,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Circle` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `c2Circle` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -676,7 +702,7 @@ CUTE_C2_API void c2CircletoPolyManifold ( c2Circle A , const c2Poly * B , const 
 
 **Native result:** `void`.
 
-**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L462):**
+**Call shape [`c2CircletoPolyManifold`](../geo.lm2#L646):**
 
 ```lm2
 geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
@@ -696,9 +722,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `lo` | `c.c2v` | — |
-| `hi` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `lo` | `c2v` | — |
+| `hi` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
@@ -706,7 +734,7 @@ C2_INLINE c2v c2Clampv ( c2v a , c2v lo , c2v hi )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Clampv`](../geo.lm2#L156):**
+**Call shape [`c2Clampv`](../geo.lm2#L296):**
 
 ```lm2
 geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
@@ -726,13 +754,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `const_void_ptr` | — |
+| `ax` | `@const_c2x` | — |
+| `typeA` | `C2_TYPE` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB , c2Manifold * m )
@@ -740,7 +768,7 @@ CUTE_C2_API void c2Collide ( const void * A , const c2x * ax , C2_TYPE typeA , c
 
 **Native result:** `void`.
 
-**Call shape [`c2Collide`](../geo.lm2#L837):**
+**Call shape [`c2Collide`](../geo.lm2#L970):**
 
 ```lm2
 geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
@@ -760,12 +788,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `typeB` | `c.C2_TYPE` | — |
+| `A` | `const_void_ptr` | — |
+| `ax` | `@const_c2x` | — |
+| `typeA` | `C2_TYPE` | — |
+| `B` | `const_void_ptr` | — |
+| `bx` | `@const_c2x` | — |
+| `typeB` | `C2_TYPE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB )
@@ -775,7 +805,7 @@ Generic collision detection routines, useful for games that want to use some pol
 
 **Native result:** `int`.
 
-**Call shape [`c2Collided`](../geo.lm2#L861):**
+**Call shape [`c2Collided`](../geo.lm2#L994):**
 
 ```lm2
 geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
@@ -793,8 +823,10 @@ Source: [cute_c2.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Det2 ( c2v a , c2v b )
@@ -802,7 +834,7 @@ C2_INLINE float c2Det2 ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Det2`](../geo.lm2#L221):**
+**Call shape [`c2Det2`](../geo.lm2#L361):**
 
 ```lm2
 geo\collision\cute_c2\c2Det2(input_a input_b)
@@ -822,8 +854,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.c2h` | — |
-| `p` | `c.c2v` | — |
+| `h` | `c2h` | — |
+| `p` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Dist ( c2h h , c2v p )
@@ -831,7 +865,7 @@ C2_INLINE float c2Dist ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dist`](../geo.lm2#L577):**
+**Call shape [`c2Dist`](../geo.lm2#L747):**
 
 ```lm2
 geo\collision\cute_c2\c2Dist(input_h input_p)
@@ -851,8 +885,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
 | `b` | `float` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Div ( c2v a , float b )
@@ -860,7 +896,7 @@ C2_INLINE c2v c2Div ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Div`](../geo.lm2#L668):**
+**Call shape [`c2Div`](../geo.lm2#L838):**
 
 ```lm2
 geo\collision\cute_c2\c2Div(input_a input_b)
@@ -880,8 +916,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Dot ( c2v a , c2v b )
@@ -889,7 +927,7 @@ C2_INLINE float c2Dot ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Dot`](../geo.lm2#L227):**
+**Call shape [`c2Dot`](../geo.lm2#L367):**
 
 ```lm2
 geo\collision\cute_c2\c2Dot(input_a input_b)
@@ -909,17 +947,19 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `outA` | `@c.c2v` | — |
-| `outB` | `@c.c2v` | — |
+| `A` | `const_void_ptr` | — |
+| `typeA` | `C2_TYPE` | — |
+| `ax_ptr` | `@const_c2x` | — |
+| `B` | `const_void_ptr` | — |
+| `typeB` | `C2_TYPE` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `outA` | `@c2v` | — |
+| `outB` | `@c2v` | — |
 | `use_radius` | `int` | — |
 | `iterations` | `@int` | — |
-| `cache` | `@c.c2GJKCache` | — |
+| `cache` | `@c2GJKCache` | — |
+
+**LMX result type:** `float`.
 
 ```c
 CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v * outA , c2v * outB , int use_radius , int * iterations , c2GJKCache * cache )
@@ -944,7 +984,7 @@ cute c2 function, and simply render the geometry larger on-screen by scaling it 
 
 **Native result:** `float`.
 
-**Call shape [`c2GJK`](../geo.lm2#L789):**
+**Call shape [`c2GJK`](../geo.lm2#L949):**
 
 ```lm2
 geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
@@ -962,7 +1002,9 @@ Source: [cute_c2.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Hmax ( c2v a )
@@ -970,7 +1012,7 @@ C2_INLINE float c2Hmax ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmax`](../geo.lm2#L165):**
+**Call shape [`c2Hmax`](../geo.lm2#L305):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmax(input_a)
@@ -990,7 +1032,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Hmin ( c2v a )
@@ -998,7 +1042,7 @@ C2_INLINE float c2Hmin ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Hmin`](../geo.lm2#L170):**
+**Call shape [`c2Hmin`](../geo.lm2#L310):**
 
 ```lm2
 geo\collision\cute_c2\c2Hmin(input_a)
@@ -1018,8 +1062,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `@c.c2v` | — |
+| `verts` | `@c2v` | — |
 | `count` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2Hull ( c2v * verts , int count )
@@ -1029,7 +1075,7 @@ Computes 2D convex hull. Will not do anything if less than two verts supplied. I
 
 **Native result:** `int`.
 
-**Call shape [`c2Hull`](../geo.lm2#L902):**
+**Call shape [`c2Hull`](../geo.lm2#L1035):**
 
 ```lm2
 geo\collision\cute_c2\c2Hull(input_verts input_count)
@@ -1048,7 +1094,7 @@ Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `shape` | `@` | — |
-| `type` | `c.C2_TYPE` | — |
+| `type` | `C2_TYPE` | — |
 | `skin_factor` | `float` | — |
 
 ```c
@@ -1070,7 +1116,7 @@ appropriately small skin factor, for example 1.0e-6f.
 
 **Native result:** `void`.
 
-**Call shape [`c2Inflate`](../geo.lm2#L888):**
+**Call shape [`c2Inflate`](../geo.lm2#L1021):**
 
 ```lm2
 geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
@@ -1088,10 +1134,12 @@ Source: [cute_c2.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `da` | `float` | — |
 | `db` | `float` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
@@ -1099,7 +1147,7 @@ C2_INLINE c2v c2Intersect ( c2v a , c2v b , float da , float db )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Intersect`](../geo.lm2#L656):**
+**Call shape [`c2Intersect`](../geo.lm2#L826):**
 
 ```lm2
 geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
@@ -1119,7 +1167,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `float`.
 
 ```c
 C2_INLINE float c2Len ( c2v a )
@@ -1127,7 +1177,7 @@ C2_INLINE float c2Len ( c2v a )
 
 **Native result:** `C2_INLINE float`.
 
-**Call shape [`c2Len`](../geo.lm2#L175):**
+**Call shape [`c2Len`](../geo.lm2#L315):**
 
 ```lm2
 geo\collision\cute_c2\c2Len(input_a)
@@ -1147,9 +1197,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `t` | `float` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
@@ -1157,7 +1209,7 @@ C2_INLINE c2v c2Lerp ( c2v a , c2v b , float t )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Lerp`](../geo.lm2#L640):**
+**Call shape [`c2Lerp`](../geo.lm2#L810):**
 
 ```lm2
 geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
@@ -1177,7 +1229,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.c2Poly` | — |
+| `p` | `@c2Poly` | — |
 
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
@@ -1187,7 +1239,7 @@ runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid val
 
 **Native result:** `void`.
 
-**Call shape [`c2MakePoly`](../geo.lm2#L954):**
+**Call shape [`c2MakePoly`](../geo.lm2#L1124):**
 
 ```lm2
 geo\collision\cute_c2\c2MakePoly(input_p)
@@ -1205,8 +1257,10 @@ Source: [cute_c2.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Maxv ( c2v a , c2v b )
@@ -1214,7 +1268,7 @@ C2_INLINE c2v c2Maxv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Maxv`](../geo.lm2#L192):**
+**Call shape [`c2Maxv`](../geo.lm2#L332):**
 
 ```lm2
 geo\collision\cute_c2\c2Maxv(input_a input_b)
@@ -1234,8 +1288,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Minv ( c2v a , c2v b )
@@ -1243,7 +1299,7 @@ C2_INLINE c2v c2Minv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Minv`](../geo.lm2#L198):**
+**Call shape [`c2Minv`](../geo.lm2#L338):**
 
 ```lm2
 geo\collision\cute_c2\c2Minv(input_a input_b)
@@ -1263,8 +1319,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2m` | — |
+| `a` | `c2m` | — |
+| `b` | `c2m` | — |
+
+**LMX result type:** `c2m`.
 
 ```c
 C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
@@ -1272,7 +1330,7 @@ C2_INLINE c2m c2Mulmm ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2Mulmm`](../geo.lm2#L70):**
+**Call shape [`c2Mulmm`](../geo.lm2#L190):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmm(input_a input_b)
@@ -1292,8 +1350,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2m` | — |
+| `a` | `c2m` | — |
+| `b` | `c2m` | — |
+
+**LMX result type:** `c2m`.
 
 ```c
 C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
@@ -1301,7 +1361,7 @@ C2_INLINE c2m c2MulmmT ( c2m a , c2m b )
 
 **Native result:** `C2_INLINE c2m`.
 
-**Call shape [`c2MulmmT`](../geo.lm2#L76):**
+**Call shape [`c2MulmmT`](../geo.lm2#L196):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmmT(input_a input_b)
@@ -1321,8 +1381,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2m` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
@@ -1330,7 +1392,7 @@ C2_INLINE c2v c2Mulmv ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulmv`](../geo.lm2#L589):**
+**Call shape [`c2Mulmv`](../geo.lm2#L759):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulmv(input_a input_b)
@@ -1350,8 +1412,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2m` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2m` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
@@ -1359,7 +1423,7 @@ C2_INLINE c2v c2MulmvT ( c2m a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulmvT`](../geo.lm2#L595):**
+**Call shape [`c2MulmvT`](../geo.lm2#L765):**
 
 ```lm2
 geo\collision\cute_c2\c2MulmvT(input_a input_b)
@@ -1379,8 +1443,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2r` | — |
+| `a` | `c2r` | — |
+| `b` | `c2r` | — |
+
+**LMX result type:** `c2r`.
 
 ```c
 C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
@@ -1388,7 +1454,7 @@ C2_INLINE c2r c2Mulrr ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Mulrr`](../geo.lm2#L88):**
+**Call shape [`c2Mulrr`](../geo.lm2#L218):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrr(input_a input_b)
@@ -1408,8 +1474,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2r` | — |
+| `a` | `c2r` | — |
+| `b` | `c2r` | — |
+
+**LMX result type:** `c2r`.
 
 ```c
 C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
@@ -1417,7 +1485,7 @@ C2_INLINE c2r c2MulrrT ( c2r a , c2r b )
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2MulrrT`](../geo.lm2#L94):**
+**Call shape [`c2MulrrT`](../geo.lm2#L224):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrrT(input_a input_b)
@@ -1437,8 +1505,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2r` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
@@ -1446,7 +1516,7 @@ C2_INLINE c2v c2Mulrv ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulrv`](../geo.lm2#L607):**
+**Call shape [`c2Mulrv`](../geo.lm2#L777):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulrv(input_a input_b)
@@ -1466,8 +1536,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2r` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2r` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
@@ -1475,7 +1547,7 @@ C2_INLINE c2v c2MulrvT ( c2r a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulrvT`](../geo.lm2#L613):**
+**Call shape [`c2MulrvT`](../geo.lm2#L783):**
 
 ```lm2
 geo\collision\cute_c2\c2MulrvT(input_a input_b)
@@ -1495,8 +1567,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
 | `b` | `float` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulvs ( c2v a , float b )
@@ -1504,7 +1578,7 @@ C2_INLINE c2v c2Mulvs ( c2v a , float b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvs`](../geo.lm2#L674):**
+**Call shape [`c2Mulvs`](../geo.lm2#L844):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvs(input_a input_b)
@@ -1524,8 +1598,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
@@ -1533,7 +1609,7 @@ C2_INLINE c2v c2Mulvv ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulvv`](../geo.lm2#L204):**
+**Call shape [`c2Mulvv`](../geo.lm2#L344):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulvv(input_a input_b)
@@ -1553,8 +1629,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2h` | — |
+| `a` | `c2x` | — |
+| `b` | `c2h` | — |
+
+**LMX result type:** `c2h`.
 
 ```c
 C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
@@ -1562,7 +1640,7 @@ C2_INLINE c2h c2Mulxh ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2Mulxh`](../geo.lm2#L697):**
+**Call shape [`c2Mulxh`](../geo.lm2#L867):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxh(input_a input_b)
@@ -1582,8 +1660,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2h` | — |
+| `a` | `c2x` | — |
+| `b` | `c2h` | — |
+
+**LMX result type:** `c2h`.
 
 ```c
 C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
@@ -1591,7 +1671,7 @@ C2_INLINE c2h c2MulxhT ( c2x a , c2h b )
 
 **Native result:** `C2_INLINE c2h`.
 
-**Call shape [`c2MulxhT`](../geo.lm2#L703):**
+**Call shape [`c2MulxhT`](../geo.lm2#L873):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxhT(input_a input_b)
@@ -1611,8 +1691,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2x` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
@@ -1620,7 +1702,7 @@ C2_INLINE c2v c2Mulxv ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Mulxv`](../geo.lm2#L715):**
+**Call shape [`c2Mulxv`](../geo.lm2#L885):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxv(input_a input_b)
@@ -1640,8 +1722,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2x` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
@@ -1649,7 +1733,7 @@ C2_INLINE c2v c2MulxvT ( c2x a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2MulxvT`](../geo.lm2#L721):**
+**Call shape [`c2MulxvT`](../geo.lm2#L891):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxvT(input_a input_b)
@@ -1669,8 +1753,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2x` | — |
+| `a` | `c2x` | — |
+| `b` | `c2x` | — |
+
+**LMX result type:** `c2x`.
 
 ```c
 C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
@@ -1678,7 +1764,7 @@ C2_INLINE c2x c2Mulxx ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Mulxx`](../geo.lm2#L239):**
+**Call shape [`c2Mulxx`](../geo.lm2#L389):**
 
 ```lm2
 geo\collision\cute_c2\c2Mulxx(input_a input_b)
@@ -1698,8 +1784,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2x` | — |
-| `b` | `c.c2x` | — |
+| `a` | `c2x` | — |
+| `b` | `c2x` | — |
+
+**LMX result type:** `c2x`.
 
 ```c
 C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
@@ -1707,7 +1795,7 @@ C2_INLINE c2x c2MulxxT ( c2x a , c2x b )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2MulxxT`](../geo.lm2#L245):**
+**Call shape [`c2MulxxT`](../geo.lm2#L395):**
 
 ```lm2
 geo\collision\cute_c2\c2MulxxT(input_a input_b)
@@ -1727,7 +1815,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Neg ( c2v a )
@@ -1735,7 +1825,7 @@ C2_INLINE c2v c2Neg ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Neg`](../geo.lm2#L128):**
+**Call shape [`c2Neg`](../geo.lm2#L268):**
 
 ```lm2
 geo\collision\cute_c2\c2Neg(input_a)
@@ -1755,7 +1845,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Norm ( c2v a )
@@ -1763,7 +1855,7 @@ C2_INLINE c2v c2Norm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Norm`](../geo.lm2#L133):**
+**Call shape [`c2Norm`](../geo.lm2#L273):**
 
 ```lm2
 geo\collision\cute_c2\c2Norm(input_a)
@@ -1783,8 +1875,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `verts` | `@c.c2v` | — |
-| `norms` | `@c.c2v` | — |
+| `verts` | `@c2v` | — |
+| `norms` | `@c2v` | — |
 | `count` | `int` | — |
 
 ```c
@@ -1793,7 +1885,7 @@ CUTE_C2_API void c2Norms ( c2v * verts , c2v * norms , int count )
 
 **Native result:** `void`.
 
-**Call shape [`c2Norms`](../geo.lm2#L926):**
+**Call shape [`c2Norms`](../geo.lm2#L1059):**
 
 ```lm2
 geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
@@ -1813,7 +1905,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.c2h` | — |
+| `h` | `c2h` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Origin ( c2h h )
@@ -1823,7 +1917,7 @@ halfspace ops
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Origin`](../geo.lm2#L58):**
+**Call shape [`c2Origin`](../geo.lm2#L168):**
 
 ```lm2
 geo\collision\cute_c2\c2Origin(input_h)
@@ -1841,9 +1935,11 @@ Source: [cute_c2.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
 | `kTol` | `float` | — |
+
+**LMX result type:** `int`.
 
 ```c
 C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
@@ -1851,7 +1947,7 @@ C2_INLINE int c2Parallel ( c2v a , c2v b , float kTol )
 
 **Native result:** `C2_INLINE int`.
 
-**Call shape [`c2Parallel`](../geo.lm2#L627):**
+**Call shape [`c2Parallel`](../geo.lm2#L797):**
 
 ```lm2
 geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
@@ -1871,10 +1967,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
+| `A` | `@const_c2Poly` | — |
+| `ax` | `@const_c2x` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx )
@@ -1882,7 +1980,7 @@ CUTE_C2_API int c2PolytoPoly ( const c2Poly * A , const c2x * ax , const c2Poly 
 
 **Native result:** `int`.
 
-**Call shape [`c2PolytoPoly`](../geo.lm2#L758):**
+**Call shape [`c2PolytoPoly`](../geo.lm2#L1075):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
@@ -1902,11 +2000,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `ax` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `m` | `@c.c2Manifold` | — |
+| `A` | `@const_c2Poly` | — |
+| `ax` | `@const_c2x` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx` | `@const_c2x` | — |
+| `m` | `@c2Manifold` | — |
 
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
@@ -1916,7 +2014,7 @@ Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for 
 
 **Native result:** `void`.
 
-**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L742):**
+**Call shape [`c2PolytoPolyManifold`](../geo.lm2#L1096):**
 
 ```lm2
 geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
@@ -1934,8 +2032,10 @@ Source: [cute_c2.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `h` | `c.c2h` | — |
-| `p` | `c.c2v` | — |
+| `h` | `c2h` | — |
+| `p` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Project ( c2h h , c2v p )
@@ -1943,7 +2043,7 @@ C2_INLINE c2v c2Project ( c2h h , c2v p )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Project`](../geo.lm2#L566):**
+**Call shape [`c2Project`](../geo.lm2#L736):**
 
 ```lm2
 geo\collision\cute_c2\c2Project(input_h input_p)
@@ -1963,9 +2063,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2AABB` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2AABB` | — |
+| `out` | `@c2Raycast` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
@@ -1973,7 +2075,7 @@ CUTE_C2_API int c2RaytoAABB ( c2Ray A , c2AABB B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoAABB`](../geo.lm2#L490):**
+**Call shape [`c2RaytoAABB`](../geo.lm2#L660):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
@@ -1993,9 +2095,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2Capsule` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2Capsule` | — |
+| `out` | `@c2Raycast` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
@@ -2003,7 +2107,7 @@ CUTE_C2_API int c2RaytoCapsule ( c2Ray A , c2Capsule B , c2Raycast * out )
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCapsule`](../geo.lm2#L504):**
+**Call shape [`c2RaytoCapsule`](../geo.lm2#L674):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
@@ -2023,9 +2127,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.c2Circle` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `c2Circle` | — |
+| `out` | `@c2Raycast` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
@@ -2035,7 +2141,7 @@ ray operations output is placed into the c2Raycast struct, which represents the 
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoCircle`](../geo.lm2#L520):**
+**Call shape [`c2RaytoCircle`](../geo.lm2#L690):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
@@ -2053,10 +2159,12 @@ Source: [cute_c2.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.c2Ray` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_c2Poly_6bb2ba21e3` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `out` | `@c.c2Raycast` | — |
+| `A` | `c2Ray` | — |
+| `B` | `@const_c2Poly` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `out` | `@c2Raycast` | — |
+
+**LMX result type:** `int`.
 
 ```c
 CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , c2Raycast * out )
@@ -2064,7 +2172,7 @@ CUTE_C2_API int c2RaytoPoly ( c2Ray A , const c2Poly * B , const c2x * bx_ptr , 
 
 **Native result:** `int`.
 
-**Call shape [`c2RaytoPoly`](../geo.lm2#L536):**
+**Call shape [`c2RaytoPoly`](../geo.lm2#L724):**
 
 ```lm2
 geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
@@ -2086,6 +2194,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `radians` | `float` | — |
 
+**LMX result type:** `c2r`.
+
 ```c
 C2_INLINE c2r c2Rot ( float radians )
 ```
@@ -2094,7 +2204,7 @@ rotation ops
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2Rot`](../geo.lm2#L256):**
+**Call shape [`c2Rot`](../geo.lm2#L426):**
 
 ```lm2
 geo\collision\cute_c2\c2Rot(input_radians)
@@ -2112,13 +2222,15 @@ Source: [cute_c2.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
+**LMX result type:** `c2r`.
+
 ```c
 C2_INLINE c2r c2RotIdentity ( void )
 ```
 
 **Native result:** `C2_INLINE c2r`.
 
-**Call shape [`c2RotIdentity`](../geo.lm2#L935):**
+**Call shape [`c2RotIdentity`](../geo.lm2#L1105):**
 
 ```lm2
 geo\collision\cute_c2\c2RotIdentity()
@@ -2138,7 +2250,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.c2r` | — |
+| `r` | `c2r` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2RotX ( c2r r )
@@ -2146,7 +2260,7 @@ C2_INLINE c2v c2RotX ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotX`](../geo.lm2#L103):**
+**Call shape [`c2RotX`](../geo.lm2#L233):**
 
 ```lm2
 geo\collision\cute_c2\c2RotX(input_r)
@@ -2166,7 +2280,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `c.c2r` | — |
+| `r` | `c2r` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2RotY ( c2r r )
@@ -2174,7 +2290,7 @@ C2_INLINE c2v c2RotY ( c2r r )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2RotY`](../geo.lm2#L108):**
+**Call shape [`c2RotY`](../geo.lm2#L238):**
 
 ```lm2
 geo\collision\cute_c2\c2RotY(input_r)
@@ -2194,7 +2310,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2SafeNorm ( c2v a )
@@ -2202,7 +2320,7 @@ C2_INLINE c2v c2SafeNorm ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2SafeNorm`](../geo.lm2#L138):**
+**Call shape [`c2SafeNorm`](../geo.lm2#L278):**
 
 ```lm2
 geo\collision\cute_c2\c2SafeNorm(input_a)
@@ -2232,7 +2350,7 @@ C2_INLINE void c2SinCos ( float radians , float * s , float * c )
 
 **Native result:** `C2_INLINE void`.
 
-**Call shape [`c2SinCos`](../geo.lm2#L874):**
+**Call shape [`c2SinCos`](../geo.lm2#L1007):**
 
 ```lm2
 geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
@@ -2252,7 +2370,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
+| `a` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Skew ( c2v a )
@@ -2260,7 +2380,7 @@ C2_INLINE c2v c2Skew ( c2v a )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Skew`](../geo.lm2#L143):**
+**Call shape [`c2Skew`](../geo.lm2#L283):**
 
 ```lm2
 geo\collision\cute_c2\c2Skew(input_a)
@@ -2280,8 +2400,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.c2v` | — |
-| `b` | `c.c2v` | — |
+| `a` | `c2v` | — |
+| `b` | `c2v` | — |
+
+**LMX result type:** `c2v`.
 
 ```c
 C2_INLINE c2v c2Sub ( c2v a , c2v b )
@@ -2289,7 +2411,7 @@ C2_INLINE c2v c2Sub ( c2v a , c2v b )
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2Sub`](../geo.lm2#L210):**
+**Call shape [`c2Sub`](../geo.lm2#L350):**
 
 ```lm2
 geo\collision\cute_c2\c2Sub(input_a input_b)
@@ -2309,15 +2431,17 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `A` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeA` | `c.C2_TYPE` | — |
-| `ax_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `vA` | `c.c2v` | — |
-| `B` | `c.lmx_bundles_extra_cute_c2_readonly_void_cd3214058c` | — |
-| `typeB` | `c.C2_TYPE` | — |
-| `bx_ptr` | `c.lmx_bundles_extra_cute_c2_readonly_c2x_72e4469f72` | — |
-| `vB` | `c.c2v` | — |
+| `A` | `const_void_ptr` | — |
+| `typeA` | `C2_TYPE` | — |
+| `ax_ptr` | `@const_c2x` | — |
+| `vA` | `c2v` | — |
+| `B` | `const_void_ptr` | — |
+| `typeB` | `C2_TYPE` | — |
+| `bx_ptr` | `@const_c2x` | — |
+| `vB` | `c2v` | — |
 | `use_radius` | `int` | — |
+
+**LMX result type:** `c2TOIResult`.
 
 ```c
 CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , c2v vA , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v vB , int use_radius )
@@ -2355,7 +2479,7 @@ See the function `c2Inflate` for some more details.
 
 **Native result:** `c2TOIResult`.
 
-**Call shape [`c2TOI`](../geo.lm2#L816):**
+**Call shape [`c2TOI`](../geo.lm2#L918):**
 
 ```lm2
 geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
@@ -2373,8 +2497,10 @@ Source: [cute_c2.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `c.c2v` | — |
+| `p` | `c2v` | — |
 | `radians` | `float` | — |
+
+**LMX result type:** `c2x`.
 
 ```c
 C2_INLINE c2x c2Transform ( c2v p , float radians )
@@ -2382,7 +2508,7 @@ C2_INLINE c2x c2Transform ( c2v p , float radians )
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2Transform`](../geo.lm2#L685):**
+**Call shape [`c2Transform`](../geo.lm2#L855):**
 
 ```lm2
 geo\collision\cute_c2\c2Transform(input_p input_radians)
@@ -2405,6 +2531,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `x` | `float` | — |
 | `y` | `float` | — |
 
+**LMX result type:** `c2v`.
+
 ```c
 C2_INLINE c2v c2V ( float x , float y )
 ```
@@ -2420,7 +2548,7 @@ vector ops
 
 **Native result:** `C2_INLINE c2v`.
 
-**Call shape [`c2V`](../geo.lm2#L270):**
+**Call shape [`c2V`](../geo.lm2#L440):**
 
 ```lm2
 geo\collision\cute_c2\c2V(input_x input_y)
@@ -2438,6 +2566,8 @@ Source: [cute_c2.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
+**LMX result type:** `c2x`.
+
 ```c
 C2_INLINE c2x c2xIdentity ( void )
 ```
@@ -2446,7 +2576,7 @@ transform ops
 
 **Native result:** `C2_INLINE c2x`.
 
-**Call shape [`c2xIdentity`](../geo.lm2#L944):**
+**Call shape [`c2xIdentity`](../geo.lm2#L1114):**
 
 ```lm2
 geo\collision\cute_c2\c2xIdentity()

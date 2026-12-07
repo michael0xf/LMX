@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tileset` | `@c.cute_tiled_tileset_t` | — |
+| `tileset` | `@cute_tiled_tileset_t` | — |
 
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
@@ -23,7 +23,7 @@ Free all dynamic memory associated with this external tileset.
 
 **Native result:** `void`.
 
-**Call shape [`cute_tiled_free_external_tileset`](../document.lm2#L60840):**
+**Call shape [`cute_tiled_free_external_tileset`](../document.lm2#L66741):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
@@ -41,7 +41,7 @@ Source: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@c.cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | — |
 
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
@@ -51,7 +51,7 @@ Free all dynamic memory associated with this map.
 
 **Native result:** `void`.
 
-**Call shape [`cute_tiled_free_map`](../document.lm2#L60824):**
+**Call shape [`cute_tiled_free_map`](../document.lm2#L66725):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_free_map(input_map)
@@ -82,7 +82,7 @@ Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are s
 
 **Native result:** `CUTE_TILED_INLINE void`.
 
-**Call shape [`cute_tiled_get_flags`](../document.lm2#L60814):**
+**Call shape [`cute_tiled_get_flags`](../document.lm2#L66715):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
@@ -100,8 +100,10 @@ Source: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3` | — |
+| `path` | `const_char_ptr` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@cute_tiled_tileset_t`.
 
 ```c
 cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )
@@ -115,7 +117,7 @@ load tilesets externally from your map. If so, please also consider defining
 
 **Native result:** `cute_tiled_tileset_t *`.
 
-**Call shape [`cute_tiled_load_external_tileset`](../document.lm2#L60768):**
+**Call shape [`cute_tiled_load_external_tileset`](../document.lm2#L66669):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
@@ -133,9 +135,11 @@ Source: [cute_tiled.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a` | — |
+| `memory` | `const_void_ptr` | — |
 | `size_in_bytes` | `int` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@cute_tiled_tileset_t`.
 
 ```c
 cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
@@ -149,7 +153,7 @@ load tilesets externally from your map. If so, please also consider defining
 
 **Native result:** `cute_tiled_tileset_t *`.
 
-**Call shape [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L60797):**
+**Call shape [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L66698):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
@@ -167,8 +171,10 @@ Source: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_cute_tiled_readonly_char_ed53ebb7d3` | — |
+| `path` | `const_char_ptr` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@cute_tiled_map_t`.
 
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )
@@ -178,7 +184,7 @@ Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. 
 
 **Native result:** `cute_tiled_map_t *`.
 
-**Call shape [`cute_tiled_load_map_from_file`](../document.lm2#L60755):**
+**Call shape [`cute_tiled_load_map_from_file`](../document.lm2#L66656):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
@@ -196,9 +202,11 @@ Source: [cute_tiled.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `memory` | `c.lmx_bundles_extra_cute_tiled_readonly_void_e353e89e7a` | — |
+| `memory` | `const_void_ptr` | — |
 | `size_in_bytes` | `int` | — |
 | `mem_ctx` | `@` | — |
+
+**LMX result type:** `@cute_tiled_map_t`.
 
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
@@ -208,7 +216,7 @@ Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations
 
 **Native result:** `cute_tiled_map_t *`.
 
-**Call shape [`cute_tiled_load_map_from_memory`](../document.lm2#L60783):**
+**Call shape [`cute_tiled_load_map_from_memory`](../document.lm2#L66684):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
@@ -226,7 +234,7 @@ Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `map` | `@c.cute_tiled_map_t` | — |
+| `map` | `@cute_tiled_map_t` | — |
 
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
@@ -236,7 +244,7 @@ Reverses the layers order, so they appear in reverse-order from what is shown in
 
 **Native result:** `void`.
 
-**Call shape [`cute_tiled_reverse_layers`](../document.lm2#L60830):**
+**Call shape [`cute_tiled_reverse_layers`](../document.lm2#L66731):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
@@ -256,6 +264,8 @@ Source: [cute_tiled.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 |---|---|---|
 | `tile_data_gid` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
 ```
@@ -272,7 +282,7 @@ document\map\cute_tiled\cute_tiled_unset_flags(1073741831)
 
 Source-grounded example from the component help. Expected result: 7. Execution: NOT_RUN.
 
-**Call shape [`cute_tiled_unset_flags`](../document.lm2#L60741):**
+**Call shape [`cute_tiled_unset_flags`](../document.lm2#L66642):**
 
 ```lm2
 document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)

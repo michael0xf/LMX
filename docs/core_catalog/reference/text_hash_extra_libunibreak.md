@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_hash_extra_libunibreak.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\unicode](../bindings/text.lm2#L9488).
+Адаптеры: [text\unicode](../bindings/text.lm2#L10989).
 
 Версия: `8.0`.
 Записей: **21**; кандидатов вызова: **19**; scalar prototypes: **3**.

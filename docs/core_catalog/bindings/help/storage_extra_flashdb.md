@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `blob` | `c.fdb_blob_t` | blob object |
-| `value_buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | value buffer |
+| `blob` | `fdb_blob_t` | blob object |
+| `value_buf` | `const_void_ptr` | value buffer |
 | `buf_len` | `size_t` | buffer length |
+
+**LMX result type:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf_len )
@@ -27,7 +29,7 @@ Make a blob object.
 
 **Result:** new blob object
 
-**Call shape [`fdb_blob_make`](../db.lm2#L13175):**
+**Call shape [`fdb_blob_make`](../db.lm2#L16139):**
 
 ```lm2
 db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
@@ -45,8 +47,10 @@ Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_db_t` | database object |
-| `blob` | `c.fdb_blob_t` | blob object |
+| `db` | `fdb_db_t` | database object |
+| `blob` | `fdb_blob_t` | blob object |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
@@ -56,7 +60,7 @@ Read the blob object in database.
 
 **Result:** read length
 
-**Call shape [`fdb_blob_read`](../db.lm2#L13189):**
+**Call shape [`fdb_blob_read`](../db.lm2#L16153):**
 
 ```lm2
 db\flash\flashdb\fdb_blob_read(input_db input_blob)
@@ -74,9 +78,11 @@ Source: [fdb_utils.c:229](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `crc` | `c.uint32_t` | accumulated CRC32 value, must be 0 on first call |
-| `buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | buffer to calculate CRC32 value for |
+| `crc` | `uint32_t` | accumulated CRC32 value, must be 0 on first call |
+| `buf` | `const_void_ptr` | buffer to calculate CRC32 value for |
 | `size` | `size_t` | bytes in buffer |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )
@@ -88,7 +94,7 @@ Calculate the CRC32 value of a memory buffer.
 
 **Result:** calculated CRC32 value
 
-**Call shape [`fdb_calc_crc32`](../db.lm2#L13538):**
+**Call shape [`fdb_calc_crc32`](../db.lm2#L16502):**
 
 ```lm2
 db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
@@ -106,8 +112,10 @@ Source: [fdb_utils.c:68](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
@@ -117,7 +125,7 @@ Delete an KV.
 
 **Result:** result
 
-**Call shape [`fdb_kv_del`](../db.lm2#L13294):**
+**Call shape [`fdb_kv_del`](../db.lm2#L16195):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_del(input_db input_key)
@@ -135,8 +143,10 @@ Source: [fdb_kvdb.c:1329](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+
+**LMX result type:** `@char`.
 
 ```c
 char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
@@ -149,7 +159,7 @@ Get an KV value by key name.
 note: this function is NOT supported reentrant
 note: this function is DEPRECATED
 
-**Call shape [`fdb_kv_get`](../db.lm2#L13307):**
+**Call shape [`fdb_kv_get`](../db.lm2#L16208):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get(input_db input_key)
@@ -167,9 +177,11 @@ Source: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
-| `blob` | `c.fdb_blob_t` | blob object |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+| `blob` | `fdb_blob_t` | blob object |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -179,7 +191,7 @@ Get a blob KV value by key name.
 
 **Result:** the actually get size on successful
 
-**Call shape [`fdb_kv_get_blob`](../db.lm2#L13338):**
+**Call shape [`fdb_kv_get_blob`](../db.lm2#L16275):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
@@ -197,9 +209,11 @@ Source: [fdb_kvdb.c:752](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
-| `kv` | `c.fdb_kv_t` | KV object |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+| `kv` | `fdb_kv_t` | KV object |
+
+**LMX result type:** `fdb_kv_t`.
 
 ```c
 fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
@@ -209,7 +223,7 @@ Get a KV object by key name
 
 **Result:** KV object when is not NULL
 
-**Call shape [`fdb_kv_get_obj`](../db.lm2#L13354):**
+**Call shape [`fdb_kv_get_obj`](../db.lm2#L16291):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
@@ -227,8 +241,10 @@ Source: [fdb_kvdb.c:706](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `itr` | `c.fdb_kv_iterator_t` | the iterator structure |
+| `db` | `fdb_kvdb_t` | database object |
+| `itr` | `fdb_kv_iterator_t` | the iterator structure |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -238,7 +254,7 @@ The KV database iterator.
 
 **Result:** false if iteration is ended, true if iteration is not ended.
 
-**Call shape [`fdb_kv_iterate`](../db.lm2#L13231):**
+**Call shape [`fdb_kv_iterate`](../db.lm2#L16318):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
@@ -256,8 +272,10 @@ Source: [fdb_kvdb.c:1938](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `itr` | `c.fdb_kv_iterator_t` | iterator structure to be initialized |
+| `db` | `fdb_kvdb_t` | database object |
+| `itr` | `fdb_kv_iterator_t` | iterator structure to be initialized |
+
+**LMX result type:** `fdb_kv_iterator_t`.
 
 ```c
 fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -267,7 +285,7 @@ The KV database initialization.
 
 **Result:** pointer to the iterator initialized.
 
-**Call shape [`fdb_kv_iterator_init`](../db.lm2#L13244):**
+**Call shape [`fdb_kv_iterator_init`](../db.lm2#L16305):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
@@ -285,7 +303,7 @@ Source: [fdb_kvdb.c:1916](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
+| `db` | `fdb_kvdb_t` | database object |
 
 ```c
 void fdb_kv_print ( fdb_kvdb_t db )
@@ -295,7 +313,7 @@ Print all KV.
 
 **Native result:** `void`.
 
-**Call shape [`fdb_kv_print`](../db.lm2#L13126):**
+**Call shape [`fdb_kv_print`](../db.lm2#L16030):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_print(input_db)
@@ -313,9 +331,11 @@ Source: [fdb_kvdb.c:1548](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
-| `value` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV value |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+| `value` | `const_char_ptr` | KV value |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
@@ -328,7 +348,7 @@ If not find it in flash, then create it.
 
 **Result:** result
 
-**Call shape [`fdb_kv_set`](../db.lm2#L13260):**
+**Call shape [`fdb_kv_set`](../db.lm2#L16224):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
@@ -346,9 +366,11 @@ Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV name |
-| `blob` | `c.fdb_blob_t` | blob object |
+| `db` | `fdb_kvdb_t` | database object |
+| `key` | `const_char_ptr` | KV name |
+| `blob` | `fdb_blob_t` | blob object |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -358,7 +380,7 @@ Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, the
 
 **Result:** result
 
-**Call shape [`fdb_kv_set_blob`](../db.lm2#L13323):**
+**Call shape [`fdb_kv_set_blob`](../db.lm2#L16260):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
@@ -376,7 +398,9 @@ Source: [fdb_kvdb.c:1391](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
+| `db` | `fdb_kvdb_t` | database object |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
@@ -386,7 +410,7 @@ recovery all KV to default.
 
 **Result:** result
 
-**Call shape [`fdb_kv_set_default`](../db.lm2#L13103):**
+**Call shape [`fdb_kv_set_default`](../db.lm2#L16007):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set_default(input_db)
@@ -404,8 +428,10 @@ Source: [fdb_kvdb.c:1488](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `kv` | `c.fdb_kv_t` | KV object |
-| `blob` | `c.fdb_blob_t` | blob object |
+| `kv` | `fdb_kv_t` | KV object |
+| `blob` | `fdb_blob_t` | blob object |
+
+**LMX result type:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
@@ -415,7 +441,7 @@ Convert the KV object to blob object
 
 **Result:** new blob object
 
-**Call shape [`fdb_kv_to_blob`](../db.lm2#L13217):**
+**Call shape [`fdb_kv_to_blob`](../db.lm2#L16181):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
@@ -433,7 +459,9 @@ Source: [fdb_kvdb.c:735](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
+| `db` | `fdb_kvdb_t` | database object |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
@@ -443,7 +471,7 @@ The database inergrity check
 
 **Result:** result, FDB_NO_ERR: check OK
 
-**Call shape [`fdb_kvdb_check`](../db.lm2#L13110):**
+**Call shape [`fdb_kvdb_check`](../db.lm2#L16014):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_check(input_db)
@@ -461,7 +489,7 @@ Source: [fdb_kvdb.c:1996](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
+| `db` | `fdb_kvdb_t` | database object |
 | `cmd` | `int` | the control command |
 | `arg` | `@` | the argument |
 
@@ -473,7 +501,7 @@ This function will get or set some options of the database
 
 **Native result:** `void`.
 
-**Call shape [`fdb_kvdb_control`](../db.lm2#L13368):**
+**Call shape [`fdb_kvdb_control`](../db.lm2#L16332):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
@@ -491,7 +519,9 @@ Source: [fdb_kvdb.c:1736](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
+| `db` | `fdb_kvdb_t` | database object |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
@@ -501,7 +531,7 @@ The KV database initialization.
 
 **Result:** result
 
-**Call shape [`fdb_kvdb_deinit`](../db.lm2#L13117):**
+**Call shape [`fdb_kvdb_deinit`](../db.lm2#L16021):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_deinit(input_db)
@@ -519,11 +549,13 @@ Source: [fdb_kvdb.c:1899](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | database object |
-| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | database name |
-| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | FAL mode: partition name, file mode: database saved directory path |
-| `default_kv` | `c.lmx_storage_extra_flashdb_struct_fdb_default_kv_df22e78474` | the default KV set @see fdb_default_kv |
+| `db` | `fdb_kvdb_t` | database object |
+| `name` | `const_char_ptr` | database name |
+| `path` | `const_char_ptr` | FAL mode: partition name, file mode: database saved directory path |
+| `default_kv` | `@struct_fdb_default_kv` | the default KV set @see fdb_default_kv |
 | `user_data` | `@` | user data |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )
@@ -535,7 +567,7 @@ The KV database initialization.
 
 **Result:** result
 
-**Call shape [`fdb_kvdb_init`](../db.lm2#L13280):**
+**Call shape [`fdb_kvdb_init`](../db.lm2#L16244):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
@@ -553,7 +585,7 @@ Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
+| `db` | `fdb_tsdb_t` | database object |
 | `cmd` | `int` | the control command |
 | `arg` | `@` | the argument |
 
@@ -565,7 +597,7 @@ This function will get or set some options of the database
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsdb_control`](../db.lm2#L13508):**
+**Call shape [`fdb_tsdb_control`](../db.lm2#L16472):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
@@ -583,7 +615,9 @@ Source: [fdb_tsdb.c:933](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
+| `db` | `fdb_tsdb_t` | database object |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
@@ -593,7 +627,7 @@ The time series database deinitialization.
 
 **Result:** result
 
-**Call shape [`fdb_tsdb_deinit`](../db.lm2#L13138):**
+**Call shape [`fdb_tsdb_deinit`](../db.lm2#L16062):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_deinit(input_db)
@@ -611,12 +645,14 @@ Source: [fdb_tsdb.c:1107](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | database name |
-| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | FAL mode: partition name, file mode: database saved directory path |
-| `get_time` | `c.fdb_get_time` | get current time function |
+| `db` | `fdb_tsdb_t` | database object |
+| `name` | `const_char_ptr` | database name |
+| `path` | `const_char_ptr` | FAL mode: partition name, file mode: database saved directory path |
+| `get_time` | `fdb_get_time` | get current time function |
 | `max_len` | `size_t` | maximum length of each log |
 | `user_data` | `@` | user data |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )
@@ -626,7 +662,7 @@ The time series database initialization.
 
 **Result:** result
 
-**Call shape [`fdb_tsdb_init`](../db.lm2#L13494):**
+**Call shape [`fdb_tsdb_init`](../db.lm2#L16354):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
@@ -644,8 +680,10 @@ Source: [fdb_tsdb.c:1008](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `blob` | `c.fdb_blob_t` | log blob data |
+| `db` | `fdb_tsdb_t` | database object |
+| `blob` | `fdb_blob_t` | log blob data |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
@@ -657,7 +695,7 @@ Append a new log to TSDB.
 
 **Result:** result
 
-**Call shape [`fdb_tsl_append`](../db.lm2#L13382):**
+**Call shape [`fdb_tsl_append`](../db.lm2#L16368):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_append(input_db input_blob)
@@ -675,9 +713,11 @@ Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `blob` | `c.fdb_blob_t` | log blob data |
-| `timestamp` | `c.fdb_time_t` | — |
+| `db` | `fdb_tsdb_t` | database object |
+| `blob` | `fdb_blob_t` | log blob data |
+| `timestamp` | `fdb_time_t` | — |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )
@@ -687,7 +727,7 @@ Append a new log to TSDB with specific timestamp.
 
 **Result:** result
 
-**Call shape [`fdb_tsl_append_with_ts`](../db.lm2#L13398):**
+**Call shape [`fdb_tsl_append_with_ts`](../db.lm2#L16384):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
@@ -705,7 +745,7 @@ Source: [fdb_tsdb.c:525](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
+| `db` | `fdb_tsdb_t` | database object |
 
 ```c
 void fdb_tsl_clean ( fdb_tsdb_t db )
@@ -717,7 +757,7 @@ Clean all the data in the TSDB.
 
 note: It's DANGEROUS. This operation is not reversible.
 
-**Call shape [`fdb_tsl_clean`](../db.lm2#L13159):**
+**Call shape [`fdb_tsl_clean`](../db.lm2#L16083):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_clean(input_db)
@@ -735,8 +775,8 @@ Source: [fdb_tsdb.c:919](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | database object |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | callback argument |
 
 ```c
@@ -747,7 +787,7 @@ The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter`](../db.lm2#L13448):**
+**Call shape [`fdb_tsl_iter`](../db.lm2#L16434):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
@@ -765,10 +805,10 @@ Source: [fdb_tsdb.c:549](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `from` | `c.fdb_time_t` | starting timestamp. It will be a reverse iterator when ending timestamp less than starting timestamp |
-| `to` | `c.fdb_time_t` | ending timestamp |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | database object |
+| `from` | `fdb_time_t` | starting timestamp. It will be a reverse iterator when ending timestamp less than starting timestamp |
+| `to` | `fdb_time_t` | ending timestamp |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | — |
 
 ```c
@@ -779,7 +819,7 @@ The TSDB iterator for each TSL by timestamp.
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter_by_time`](../db.lm2#L13417):**
+**Call shape [`fdb_tsl_iter_by_time`](../db.lm2#L16403):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
@@ -797,8 +837,8 @@ Source: [fdb_tsdb.c:682](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | database object |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | — |
 
 ```c
@@ -809,7 +849,7 @@ The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
-**Call shape [`fdb_tsl_iter_reverse`](../db.lm2#L13456):**
+**Call shape [`fdb_tsl_iter_reverse`](../db.lm2#L16442):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
@@ -827,7 +867,9 @@ Source: [fdb_tsdb.c:599](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
+| `db` | `fdb_tsdb_t` | database object |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
@@ -837,7 +879,7 @@ Get the maximum number of blobs that a TSL can hold, assuming all blobs are max_
 
 **Result:** the database capacity
 
-**Call shape [`fdb_tsl_max_blob_count`](../db.lm2#L13150):**
+**Call shape [`fdb_tsl_max_blob_count`](../db.lm2#L16074):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
@@ -855,10 +897,12 @@ Source: [fdb_tsdb.c:807](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `from` | `c.fdb_time_t` | starting timestamp |
-| `to` | `c.fdb_time_t` | ending timestamp |
-| `status` | `c.fdb_tsl_status_t` | status |
+| `db` | `fdb_tsdb_t` | database object |
+| `from` | `fdb_time_t` | starting timestamp |
+| `to` | `fdb_time_t` | ending timestamp |
+| `status` | `fdb_tsl_status_t` | status |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )
@@ -868,7 +912,7 @@ Query some TSL's count by timestamp and status.
 
 **Native result:** `size_t`.
 
-**Call shape [`fdb_tsl_query_count`](../db.lm2#L13434):**
+**Call shape [`fdb_tsl_query_count`](../db.lm2#L16420):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
@@ -886,9 +930,11 @@ Source: [fdb_tsdb.c:782](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | database object |
-| `tsl` | `c.fdb_tsl_t` | TSL object |
-| `status` | `c.fdb_tsl_status_t` | status |
+| `db` | `fdb_tsdb_t` | database object |
+| `tsl` | `fdb_tsl_t` | TSL object |
+| `status` | `fdb_tsl_status_t` | status |
+
+**LMX result type:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )
@@ -898,7 +944,7 @@ Set the TSL status.
 
 **Result:** result
 
-**Call shape [`fdb_tsl_set_status`](../db.lm2#L13472):**
+**Call shape [`fdb_tsl_set_status`](../db.lm2#L16458):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
@@ -916,8 +962,10 @@ Source: [fdb_tsdb.c:829](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tsl` | `c.fdb_tsl_t` | TSL object |
-| `blob` | `c.fdb_blob_t` | blob object |
+| `tsl` | `fdb_tsl_t` | TSL object |
+| `blob` | `fdb_blob_t` | blob object |
+
+**LMX result type:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
@@ -927,7 +975,7 @@ Convert the TSL object to blob object
 
 **Result:** new blob object
 
-**Call shape [`fdb_tsl_to_blob`](../db.lm2#L13522):**
+**Call shape [`fdb_tsl_to_blob`](../db.lm2#L16486):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
@@ -945,9 +993,9 @@ Source: [fdb_tsdb.c:849](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `db` | `c.fdb_db_t` | — |
-| `lock` | `c.lmx_fdb_callback` | — |
-| `unlock` | `c.lmx_fdb_callback` | — |
+| `db` | `fdb_db_t` | — |
+| `lock` | `lmx_fdb_callback` | — |
+| `unlock` | `lmx_fdb_callback` | — |
 
 ```c
 static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )
@@ -957,7 +1005,7 @@ Set before initialization; use native typed fields, never void
 
 **Native result:** `void`.
 
-**Call shape [`lmx_fdb_set_callbacks`](../db.lm2#L13203):**
+**Call shape [`lmx_fdb_set_callbacks`](../db.lm2#L16167):**
 
 ```lm2
 db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)

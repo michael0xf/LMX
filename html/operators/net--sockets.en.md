@@ -12,11 +12,11 @@ Create a socket, bind a local address when needed, then connect it or listen for
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L2784) | Client/server packet transport, endpoint values and connection tokens. |
-| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L15240) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
+| cute_net | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_net.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L3604) | Client/server packet transport, endpoint values and connection tokens. |
+| lwIP | [Help](../../docs/core_catalog/bindings/control_extra_lwip.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L18800) | Lightweight IP/TCP/UDP stack with explicit host port and allocator configuration. |
 | Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L19) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
-| Dyad | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L6133) | Asynchronous TCP connections with event-driven data transfer. |
-| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L6434) | Reliable packet delivery over UDP and connection management. |
+| Dyad | [Help](../../docs/core_catalog/bindings/systems_dyad.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7873) | Asynchronous TCP connections with event-driven data transfer. |
+| ENet | [Help](../../docs/core_catalog/bindings/systems_enet.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L8214) | Reliable packet delivery over UDP and connection management. |
 
 <a id="purpose-sockets"></a>
 ## Sockets and connection operations
@@ -34,11 +34,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `application_id`, `client_id`, `creation_timestamp`, `expiration_timestamp`, `handshake_timeout` | The connect token holds application/client IDs. Timestamps use Unix seconds; handshake_timeout is the handshake waiting period in seconds. |
 | `address_list`, `address_count`, `client_to_server_key`, `server_to_client_key`, `shared_secret_key`, `user_data`, `token_ptr_out` | Address_list contains address_count server addresses. Directional keys encrypt traffic; shared_secret_key signs the token. User_data carries client data; token_ptr_out must hold CN_CONNECT_TOKEN_SIZE bytes. |
 
-- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L649)
+- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L814)
 
   Accept a new connection request
 
-  **Call shape [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L649):**
+  **Call shape [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L814):**
 
   ```lm2
   net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
@@ -50,11 +50,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_89aaa2a776f6b29d).
 
-- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L439)
+- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L567)
 
   Set an OS level accept filter. name and args should have been declared as const char *, as they are in APR 2.0
 
-  **Call shape [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L439):**
+  **Call shape [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L567):**
 
   ```lm2
   net\apr\socket_accept_filter(input_sock input_name input_args)
@@ -66,11 +66,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c836d88c621b287).
 
-- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L347)
+- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L475)
 
   Bind the socket to its associated port This may be where we will find out if there is any other process using the selected port.
 
-  **Call shape [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L347):**
+  **Call shape [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L475):**
 
   ```lm2
   net\apr\socket_bind(input_sock input_sa)
@@ -82,11 +82,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_edbb6a3b227375ae).
 
-- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L712)
+- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L877)
 
   Close a socket.
 
-  **Call shape [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L712):**
+  **Call shape [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L877):**
 
   ```lm2
   net\apr\socket_close(input_thesocket)
@@ -98,11 +98,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_05d69f9e4ef6480b).
 
-- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L354)
+- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L482)
 
   Issue a connection request to a socket either on the same machine or a different one.
 
-  **Call shape [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L354):**
+  **Call shape [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L482):**
 
   ```lm2
   net\apr\socket_connect(input_sock input_sa)
@@ -114,11 +114,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_92aeb9216719bc30).
 
-- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L633)
+- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L798)
 
   Create a socket.
 
-  **Call shape [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L633):**
+  **Call shape [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L798):**
 
   ```lm2
   net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
@@ -130,11 +130,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_080db3e2d5a1a304).
 
-- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L162)
+- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L307)
 
   Listen to a bound socket for connections.
 
-  **Call shape [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L162):**
+  **Call shape [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L307):**
 
   ```lm2
   net\apr\socket_listen(input_sock input_backlog)
@@ -146,11 +146,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_daa49d1e37e35939).
 
-- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L234)
+- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L379)
 
   Shutdown either reading, writing, or both sides of a socket. This does not actually close the socket descriptor, it just controls which calls are still valid on the socket.
 
-  **Call shape [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L234):**
+  **Call shape [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L379):**
 
   ```lm2
   net\apr\socket_shutdown(input_thesocket input_how)
@@ -162,11 +162,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a6d37b218a2e3cce).
 
-- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L2907)
+- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4142)
 
   Generates a connect token, useable by clients to authenticate and securely connect to a server. You can use this function whenever a validated client wants to join your game servers.
 
-  **Call shape [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L2907):**
+  **Call shape [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4142):**
 
   ```lm2
   net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
@@ -178,9 +178,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_93ec65605d376fc0).
 
-- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378)
+- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8158)
 
-  **Call shape [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L6378):**
+  **Call shape [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8158):**
 
   ```lm2
   net\dyad\dyad_close(input_stream)
@@ -192,9 +192,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_8b31b3ea8acb4da9).
 
-- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182)
+- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7949)
 
-  **Call shape [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L6182):**
+  **Call shape [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7949):**
 
   ```lm2
   net\dyad\dyad_connect(input_stream input_host input_port)
@@ -206,7 +206,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_630ddf05ab68f9ec).
 
-- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L6254)
+- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L8034)
 
   **Upstream usage excerpt:**
 
@@ -228,7 +228,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L6254):**
+  **Call shape [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L8034):**
 
   ```lm2
   net\dyad\dyad_listen(input_stream input_port)
@@ -240,9 +240,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_03653648ed0903e6).
 
-- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198)
+- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7965)
 
-  **Call shape [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L6198):**
+  **Call shape [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7965):**
 
   ```lm2
   net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -254,7 +254,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_790a2019d66ce168).
 
-- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L6310)
+- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8090)
 
   **Upstream usage excerpt:**
 
@@ -276,7 +276,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L6310):**
+  **Call shape [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8090):**
 
   ```lm2
   net\dyad\dyad_newStream()
@@ -288,9 +288,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_82f44c29c13d60b5).
 
-- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233)
+- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L8013)
 
-  **Call shape [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L6233):**
+  **Call shape [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L8013):**
 
   ```lm2
   net\dyad\dyad_removeAllListeners(input_stream input_event)
@@ -302,9 +302,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_d99ba88aa0fa73fb).
 
-- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277)
+- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L8057)
 
-  **Call shape [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L6277):**
+  **Call shape [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L8057):**
 
   ```lm2
   net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -316,9 +316,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_3e7dd30bcd6cc18a).
 
-- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322)
+- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8102)
 
-  **Call shape [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6322):**
+  **Call shape [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8102):**
 
   ```lm2
   net\dyad\dyad_shutdown()
@@ -330,9 +330,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_ee3b2ae7082936e1).
 
-- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605)
+- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8621)
 
-  **Call shape [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L6605):**
+  **Call shape [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8621):**
 
   ```lm2
   net\enet\enet_socket_accept(input_arg1 input_arg2)
@@ -344,9 +344,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_2b5a0667c6356a64).
 
-- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559)
+- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8676)
 
-  **Call shape [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L6559):**
+  **Call shape [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8676):**
 
   ```lm2
   net\enet\enet_socket_bind(input_arg1 input_arg2)
@@ -358,9 +358,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_55b4ee12db086ad9).
 
-- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565)
+- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8682)
 
-  **Call shape [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L6565):**
+  **Call shape [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8682):**
 
   ```lm2
   net\enet\enet_socket_connect(input_arg1 input_arg2)
@@ -372,9 +372,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_8bd13727cd9bfd27).
 
-- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461)
+- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8402)
 
-  **Call shape [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L6461):**
+  **Call shape [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8402):**
 
   ```lm2
   net\enet\enet_socket_create(input_arg1)
@@ -386,9 +386,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_67d12146cf03a855).
 
-- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593)
+- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8609)
 
-  **Call shape [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L6593):**
+  **Call shape [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8609):**
 
   ```lm2
   net\enet\enet_socket_listen(input_arg1 input_arg2)
@@ -400,9 +400,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_09a81d54f42de622).
 
-- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547)
+- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8597)
 
-  **Call shape [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L6547):**
+  **Call shape [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8597):**
 
   ```lm2
   net\enet\enet_socket_shutdown(input_arg1 input_arg2)
@@ -414,9 +414,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_e954a58a9a70648a).
 
-- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223)
+- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19977)
 
-  **Call shape [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L20223):**
+  **Call shape [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19977):**
 
   ```lm2
   net\lwip\lwip_accept(input_s input_addr input_addrlen)
@@ -428,9 +428,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f74ae4d18f2aadb4).
 
-- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122)
+- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19924)
 
-  **Call shape [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L20122):**
+  **Call shape [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19924):**
 
   ```lm2
   net\lwip\lwip_bind(input_s input_name input_namelen)
@@ -442,9 +442,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c2ebec2a8083ac5).
 
-- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392)
+- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L19254)
 
-  **Call shape [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L16392):**
+  **Call shape [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L19254):**
 
   ```lm2
   net\lwip\lwip_close(input_s)
@@ -456,9 +456,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2b649d850b1bc8af).
 
-- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129)
+- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19931)
 
-  **Call shape [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L20129):**
+  **Call shape [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19931):**
 
   ```lm2
   net\lwip\lwip_connect(input_s input_name input_namelen)
@@ -470,9 +470,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c775303dc2512711).
 
-- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403)
+- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L19265)
 
-  **Call shape [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L16403):**
+  **Call shape [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L19265):**
 
   ```lm2
   net\lwip\lwip_listen(input_s input_backlog)
@@ -484,9 +484,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_63393506bf59c0f3).
 
-- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427)
+- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19289)
 
-  **Call shape [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L16427):**
+  **Call shape [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L19289):**
 
   ```lm2
   net\lwip\lwip_shutdown(input_s input_how)
@@ -498,9 +498,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4258e281f542a082).
 
-- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383)
+- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L19245)
 
-  **Call shape [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L16383):**
+  **Call shape [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L19245):**
 
   ```lm2
   net\lwip\lwip_socket(input_domain input_type input_protocol)
@@ -512,9 +512,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_076d648319c28b5f).
 
-- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430)
+- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20972)
 
-  **Call shape [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L17430):**
+  **Call shape [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20972):**
 
   ```lm2
   net\lwip\netconn_accept(input_conn input_new_conn)
@@ -526,9 +526,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6bee189543bb6e9f).
 
-- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490)
+- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20888)
 
-  **Call shape [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L17490):**
+  **Call shape [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20888):**
 
   ```lm2
   net\lwip\netconn_bind(input_conn input_addr input_port)
@@ -540,9 +540,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7cf620e70e3c3413).
 
-- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578)
+- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L21079)
 
-  **Call shape [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L17578):**
+  **Call shape [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L21079):**
 
   ```lm2
   net\lwip\netconn_bind_if(input_conn input_if_idx)
@@ -554,9 +554,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2557aa88f6fe24b4).
 
-- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691)
+- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L24395)
 
-  **Call shape [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L15691):**
+  **Call shape [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L24395):**
 
   ```lm2
   net\lwip\netconn_close(input_conn)
@@ -568,9 +568,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a97db2c5dcda569d).
 
-- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497)
+- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20895)
 
-  **Call shape [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L17497):**
+  **Call shape [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20895):**
 
   ```lm2
   net\lwip\netconn_connect(input_conn input_addr input_port)
@@ -582,9 +582,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_59adbfc8da68fca5).
 
-- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696)
+- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L24400)
 
-  **Call shape [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L15696):**
+  **Call shape [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L24400):**
 
   ```lm2
   net\lwip\netconn_delete(input_conn)
@@ -596,9 +596,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_caf2e1fc791cd7dd).
 
-- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701)
+- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24405)
 
-  **Call shape [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L15701):**
+  **Call shape [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24405):**
 
   ```lm2
   net\lwip\netconn_disconnect(input_conn)
@@ -610,9 +610,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b6977505c64c211c).
 
-- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567)
+- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L21068)
 
-  **Call shape [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L17567):**
+  **Call shape [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L21068):**
 
   ```lm2
   net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
@@ -624,9 +624,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e56c5cb0804e786a).
 
-- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454)
+- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19695)
 
-  **Call shape [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L16454):**
+  **Call shape [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19695):**
 
   ```lm2
   net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
@@ -638,9 +638,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d4040f04438be836).
 
-- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711)
+- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L24415)
 
-  **Call shape [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L15711):**
+  **Call shape [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L24415):**
 
   ```lm2
   net\lwip\netconn_prepare_delete(input_conn)
@@ -652,9 +652,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e4fcdbfbfd42f9ed).
 
-- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592)
+- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L21093)
 
-  **Call shape [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L17592):**
+  **Call shape [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L21093):**
 
   ```lm2
   net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -666,14 +666,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c40cf28fc55ce46a).
 
-- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L19178)
+- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22631)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
   - ERR_USE. The specified IP address is already bound to by
   another RAW PCB.
 
-  **Call shape [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L19178):**
+  **Call shape [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22631):**
 
   ```lm2
   net\lwip\raw_bind(input_pcb input_ipaddr)
@@ -685,11 +685,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_333f6362f10f1892).
 
-- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L19185)
+- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22638)
 
   **Result:** lwIP error code
 
-  **Call shape [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L19185):**
+  **Call shape [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22638):**
 
   ```lm2
   net\lwip\raw_connect(input_pcb input_ipaddr)
@@ -701,9 +701,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c68516c9b2f83226).
 
-- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050)
+- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24754)
 
-  **Call shape [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L16050):**
+  **Call shape [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24754):**
 
   ```lm2
   net\lwip\raw_disconnect(input_pcb)
@@ -715,11 +715,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_36434f0a4e13a5ac).
 
-- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L16335)
+- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L25640)
 
   The following functions is the application layer interface to the RAW code.
 
-  **Call shape [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L16335):**
+  **Call shape [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L25640):**
 
   ```lm2
   net\lwip\raw_new(input_proto)
@@ -731,9 +731,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_201e99688949d848).
 
-- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056)
+- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24760)
 
-  **Call shape [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L16056):**
+  **Call shape [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24760):**
 
   ```lm2
   net\lwip\raw_remove(input_pcb)
@@ -745,13 +745,13 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_03ae4eee847a96b2).
 
-- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L16297)
+- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L25602)
 
   Opens a serial device for communication.
 
   **Result:** handle to serial device if successful, NULL otherwise
 
-  **Call shape [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L16297):**
+  **Call shape [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L25602):**
 
   ```lm2
   net\lwip\sio_open(input_devnum)
@@ -776,11 +776,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 | `callback`, `udata`, `func`, `data`, `key`, `cleanup`, `event` | Dyad registers an event callback with udata and panic handler func. APR data_set associates data with key and cleanup; data_get returns the stored pointer through data. |
 | `address`, `buffers`, `bufferCount`, `name`, `namelen` | ENet receive fills bufferCount spans in buffers and sender address address. Getpeername/getsockname writes name; namelen supplies capacity and receives the address size. |
 
-- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L452)
+- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L597)
 
   Query the specified socket if at the OOB/Urgent data mark
 
-  **Call shape [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L452):**
+  **Call shape [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L597):**
 
   ```lm2
   net\apr\socket_atmark(input_sock input_atmark)
@@ -792,11 +792,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_eeff56ba0531e5a2).
 
-- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L540)
+- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L705)
 
   Return the data associated with the current socket
 
-  **Call shape [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L540):**
+  **Call shape [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L705):**
 
   ```lm2
   net\apr\socket_data_get(input_data input_key input_sock)
@@ -808,11 +808,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b8cd4ab9f246e0d7).
 
-- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L283)
+- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L411)
 
   Set the data associated with the current socket.
 
-  **Call shape [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L283):**
+  **Call shape [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L411):**
 
   ```lm2
   net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
@@ -824,11 +824,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fddebd00063e1216).
 
-- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L203)
+- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L348)
 
   Query socket options for the specified socket
 
-  **Call shape [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L203):**
+  **Call shape [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L348):**
 
   ```lm2
   net\apr\socket_opt_get(input_sock input_opt input_on)
@@ -840,11 +840,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_402b34f7a18965fc).
 
-- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L183)
+- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L328)
 
   Setup socket options for the specified socket
 
-  **Call shape [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L183):**
+  **Call shape [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L328):**
 
   ```lm2
   net\apr\socket_opt_set(input_sock input_opt input_on)
@@ -856,11 +856,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1eaae524a8b2b8ce).
 
-- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L481)
+- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L626)
 
   Return the protocol of the socket.
 
-  **Call shape [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L481):**
+  **Call shape [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L626):**
 
   ```lm2
   net\apr\socket_protocol_get(input_sock input_protocol)
@@ -872,11 +872,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e244bd1ee2991a06).
 
-- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L321)
+- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L449)
 
   Query socket timeout for the specified socket
 
-  **Call shape [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L321):**
+  **Call shape [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L449):**
 
   ```lm2
   net\apr\socket_timeout_get(input_sock input_t)
@@ -888,11 +888,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_054734347793cbed).
 
-- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L218)
+- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L363)
 
   Setup socket timeout for the specified socket
 
-  **Call shape [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L218):**
+  **Call shape [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L363):**
 
   ```lm2
   net\apr\socket_timeout_set(input_sock input_t)
@@ -904,11 +904,11 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d2af1d4035e3ba20).
 
-- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L493)
+- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L638)
 
   Return the type of the socket.
 
-  **Call shape [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L493):**
+  **Call shape [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L638):**
 
   ```lm2
   net\apr\socket_type_get(input_sock input_type)
@@ -920,7 +920,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_198a73cb1e943d44).
 
-- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L6269)
+- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L8049)
 
   **Upstream usage excerpt:**
 
@@ -942,7 +942,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L6269):**
+  **Call shape [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L8049):**
 
   ```lm2
   net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -954,9 +954,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_68440d9d1f7e342e).
 
-- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141)
+- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7915)
 
-  **Call shape [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L6141):**
+  **Call shape [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7915):**
 
   ```lm2
   net\dyad\dyad_atPanic(input_func)
@@ -968,7 +968,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_ca09e4186464a2bb).
 
-- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L6383)
+- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8163)
 
   **Upstream usage excerpt:**
 
@@ -990,7 +990,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-  **Call shape [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L6383):**
+  **Call shape [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8163):**
 
   ```lm2
   net\dyad\dyad_end(input_stream)
@@ -1002,9 +1002,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_5162133b7573cf20).
 
-- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355)
+- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8135)
 
-  **Call shape [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L6355):**
+  **Call shape [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8135):**
 
   ```lm2
   net\dyad\dyad_getBytesReceived(input_stream)
@@ -1016,9 +1016,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_080bdce2df9904b4).
 
-- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360)
+- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8140)
 
-  **Call shape [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L6360):**
+  **Call shape [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8140):**
 
   ```lm2
   net\dyad\dyad_getBytesSent(input_stream)
@@ -1030,7 +1030,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_5d416440fd4f8901).
 
-- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L6365)
+- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8145)
 
   **Upstream usage excerpt:**
 
@@ -1052,7 +1052,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-  **Call shape [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L6365):**
+  **Call shape [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8145):**
 
   ```lm2
   net\dyad\dyad_getPort(input_stream)
@@ -1064,9 +1064,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_f486148b4b283820).
 
-- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337)
+- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8126)
 
-  **Call shape [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L6337):**
+  **Call shape [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8126):**
 
   ```lm2
   net\dyad\dyad_getSocket(input_stream)
@@ -1078,9 +1078,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_bc0802f1d25621ff).
 
-- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370)
+- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8150)
 
-  **Call shape [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L6370):**
+  **Call shape [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8150):**
 
   ```lm2
   net\dyad\dyad_getState(input_stream)
@@ -1092,7 +1092,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_eb501fb38ddf8645).
 
-- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L6302)
+- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8082)
 
   **Upstream usage excerpt:**
 
@@ -1112,7 +1112,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L6302):**
+  **Call shape [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8082):**
 
   ```lm2
   net\dyad\dyad_getStreamCount()
@@ -1124,9 +1124,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_c4c65c183a0edbeb).
 
-- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294)
+- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8074)
 
-  **Call shape [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L6294):**
+  **Call shape [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8074):**
 
   ```lm2
   net\dyad\dyad_getTime()
@@ -1138,9 +1138,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_afb91618be6565a4).
 
-- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286)
+- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L8066)
 
-  **Call shape [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L6286):**
+  **Call shape [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L8066):**
 
   ```lm2
   net\dyad\dyad_getVersion()
@@ -1152,7 +1152,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_881aefd1e87296ff).
 
-- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L6317)
+- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8097)
 
   **Upstream usage excerpt:**
 
@@ -1174,7 +1174,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L6317):**
+  **Call shape [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8097):**
 
   ```lm2
   net\dyad\dyad_init()
@@ -1186,9 +1186,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_f3883e3d797134ff).
 
-- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243)
+- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L8023)
 
-  **Call shape [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L6243):**
+  **Call shape [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L8023):**
 
   ```lm2
   net\dyad\dyad_setNoDelay(input_stream input_opt)
@@ -1200,9 +1200,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_38999bb868130675).
 
-- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150)
+- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7880)
 
-  **Call shape [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L6150):**
+  **Call shape [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7880):**
 
   ```lm2
   net\dyad\dyad_setTickInterval(input_seconds)
@@ -1214,9 +1214,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_fc57773ffeb3deb7).
 
-- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222)
+- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L8002)
 
-  **Call shape [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L6222):**
+  **Call shape [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L8002):**
 
   ```lm2
   net\dyad\dyad_setTimeout(input_stream input_seconds)
@@ -1228,9 +1228,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_982ae3c518460d9d).
 
-- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155)
+- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7885)
 
-  **Call shape [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L6155):**
+  **Call shape [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7885):**
 
   ```lm2
   net\dyad\dyad_setUpdateTimeout(input_seconds)
@@ -1242,7 +1242,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_5b61c4462fba5bdb).
 
-- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L6327)
+- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8107)
 
   **Upstream usage excerpt:**
 
@@ -1261,7 +1261,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L6327):**
+  **Call shape [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8107):**
 
   ```lm2
   net\dyad\dyad_update()
@@ -1273,9 +1273,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_3b09078e8b02fff1).
 
-- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451)
+- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8411)
 
-  **Call shape [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L6451):**
+  **Call shape [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8411):**
 
   ```lm2
   net\enet\enet_socket_destroy(input_arg1)
@@ -1287,9 +1287,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_459544fb1e50a070).
 
-- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535)
+- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8585)
 
-  **Call shape [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L6535):**
+  **Call shape [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8585):**
 
   ```lm2
   net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
@@ -1301,9 +1301,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_8ad77c281a13f935).
 
-- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632)
+- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8648)
 
-  **Call shape [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L6632):**
+  **Call shape [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8648):**
 
   ```lm2
   net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1315,9 +1315,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_bddda9c53cbe1a94).
 
-- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521)
+- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8571)
 
-  **Call shape [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L6521):**
+  **Call shape [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8571):**
 
   ```lm2
   net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
@@ -1329,9 +1329,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_0843378ecce8241f).
 
-- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662)
+- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8712)
 
-  **Call shape [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L6662):**
+  **Call shape [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8712):**
 
   ```lm2
   net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
@@ -1343,9 +1343,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_97a47f0b07fdfda4).
 
-- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648)
+- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8664)
 
-  **Call shape [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L6648):**
+  **Call shape [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8664):**
 
   ```lm2
   net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1367,9 +1367,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8008d92d81012e1e).
 
-- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416)
+- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L19278)
 
-  **Call shape [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L16416):**
+  **Call shape [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L19278):**
 
   ```lm2
   net\lwip\lwip_fcntl(input_s input_cmd input_val)
@@ -1381,9 +1381,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_dff443e26cbe27f0).
 
-- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236)
+- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19990)
 
-  **Call shape [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L20236):**
+  **Call shape [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19990):**
 
   ```lm2
   net\lwip\lwip_getpeername(input_s input_name input_namelen)
@@ -1395,9 +1395,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2955d42c79e1f5fe).
 
-- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243)
+- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19997)
 
-  **Call shape [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L20243):**
+  **Call shape [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19997):**
 
   ```lm2
   net\lwip\lwip_getsockname(input_s input_name input_namelen)
@@ -1409,9 +1409,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4ab31ae92650b714).
 
-- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293)
+- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19811)
 
-  **Call shape [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L20293):**
+  **Call shape [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19811):**
 
   ```lm2
   net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -1423,9 +1423,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5b0e353bbd618ef9).
 
-- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257)
+- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19825)
 
-  **Call shape [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L20257):**
+  **Call shape [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19825):**
 
   ```lm2
   net\lwip\lwip_ioctl(input_s input_cmd input_argp)
@@ -1437,9 +1437,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bd13573fb483e6c3).
 
-- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132)
+- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22604)
 
-  **Call shape [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L19132):**
+  **Call shape [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22604):**
 
   ```lm2
   net\lwip\lwip_poll(input_fds input_nfds input_timeout)
@@ -1451,9 +1451,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_78cb9f398c26a8e3).
 
-- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361)
+- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19949)
 
-  **Call shape [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L20361):**
+  **Call shape [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19949):**
 
   ```lm2
   net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
@@ -1465,9 +1465,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7a5a65fc1c4b021d).
 
-- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275)
+- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19793)
 
-  **Call shape [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L20275):**
+  **Call shape [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19793):**
 
   ```lm2
   net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
@@ -1479,9 +1479,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ae3b5af86fc8cb70).
 
-- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706)
+- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L24410)
 
-  **Call shape [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L15706):**
+  **Call shape [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L24410):**
 
   ```lm2
   net\lwip\netconn_err(input_conn)
@@ -1503,7 +1503,7 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.dyad_Stream: stream
+        @net\dyad\dyad_Stream: stream
         return: int
         run:
             return: net\dyad_getBytesSent(stream)
@@ -1522,7 +1522,7 @@ Conditions of this example:
 
 The check expects the native result: `0`.
 
-[LMX example](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/systems_dyad.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -1540,14 +1540,14 @@ Operations transfer the next chunk or report received data; interpret the result
 | `flags`, `apiflags`, `fmt`, `args`, `varargs`, `atreadeof` | Flags/apiflags selects transfer behavior; fmt and its arguments specify formatted text. Atreadeof receives the APR receive-EOF indication. |
 | `recv`, `recv_arg`, `name`, `thread`, `arg`, `stacksize`, `prio` | Raw recv registers a callback with recv_arg. Sys_thread_new creates thread(arg) with name, stack size stacksize, and priority prio. |
 
-- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L469)
+- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L614)
 
   Determine whether the receive part of the socket has been closed by the peer (such that a subsequent call to apr_socket_read would return APR_EOF), if the socket's receive buffer is empty. This function does not block waiting for I/O.
 
   **Result:** an error is returned if it was not possible to determine the
   status, in which case *atreadeof is not changed.
 
-  **Call shape [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L469):**
+  **Call shape [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L614):**
 
   ```lm2
   net\apr\socket_atreadeof(input_sock input_atreadeof)
@@ -1559,11 +1559,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8690cde3668e6083).
 
-- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L424)
+- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L552)
 
   Read data from a network.
 
-  **Call shape [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L424):**
+  **Call shape [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L552):**
 
   ```lm2
   net\apr\socket_recv(input_sock input_buf input_len)
@@ -1575,11 +1575,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d350334eedb35b07).
 
-- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L122)
+- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L267)
 
   Read data from a socket. On success, the address of the peer from which the data was sent is copied into the `from` parameter, and the len parameter is updated to give the number of bytes written to buf.
 
-  **Call shape [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L122):**
+  **Call shape [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L267):**
 
   ```lm2
   net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
@@ -1591,11 +1591,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b4a1b33dbe04722b).
 
-- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L249)
+- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L394)
 
   Send data over a network.
 
-  **Call shape [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L249):**
+  **Call shape [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L394):**
 
   ```lm2
   net\apr\socket_send(input_sock input_buf input_len)
@@ -1607,11 +1607,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6e0327c06e5dfa3).
 
-- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L308)
+- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L436)
 
   Send a file from an open file descriptor to a socket, along with optional headers and trailers This functions acts like a blocking write by default. To change this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK socket option. The number of bytes actually sent is stored in the len parameter. The offset parameter is passed by reference for no reason; its value will never be modified by the apr_socket_sendfile() function.
 
-  **Call shape [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L308):**
+  **Call shape [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L436):**
 
   ```lm2
   net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
@@ -1623,9 +1623,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6cb21d3b75285246).
 
-- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372)
+- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L500)
 
-  **Call shape [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L372):**
+  **Call shape [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L500):**
 
   ```lm2
   net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
@@ -1637,11 +1637,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_56a72a2ba0239006).
 
-- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L266)
+- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L584)
 
   Send multiple buffers over a network.
 
-  **Call shape [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L266):**
+  **Call shape [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L584):**
 
   ```lm2
   net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
@@ -1653,9 +1653,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dfb1277ddd06ef11).
 
-- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168)
+- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7978)
 
-  **Call shape [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L6168):**
+  **Call shape [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7978):**
 
   ```lm2
   net\dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -1667,7 +1667,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_8532646cddeca41c).
 
-- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L6211)
+- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7991)
 
   **Upstream usage excerpt:**
 
@@ -1689,7 +1689,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-  **Call shape [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L6211):**
+  **Call shape [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7991):**
 
   ```lm2
   net\dyad\dyad_write(input_stream input_data input_size)
@@ -1729,9 +1729,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52).
 
-- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581)
+- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8698)
 
-  **Call shape [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L6581):**
+  **Call shape [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8698):**
 
   ```lm2
   net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1743,9 +1743,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_165657401fb916e2).
 
-- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307)
+- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19839)
 
-  **Call shape [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L20307):**
+  **Call shape [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19839):**
 
   ```lm2
   net\lwip\lwip_read(input_s input_mem input_len)
@@ -1757,9 +1757,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b3fce336ac426bf1).
 
-- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087)
+- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19889)
 
-  **Call shape [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L20087):**
+  **Call shape [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19889):**
 
   ```lm2
   net\lwip\lwip_readv(input_s input_iov input_iovcnt)
@@ -1771,9 +1771,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ed9b23111ed86056).
 
-- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323)
+- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19855)
 
-  **Call shape [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L20323):**
+  **Call shape [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19855):**
 
   ```lm2
   net\lwip\lwip_recv(input_s input_mem input_len input_flags)
@@ -1785,9 +1785,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_de7570fa72eff904).
 
-- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343)
+- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19875)
 
-  **Call shape [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L20343):**
+  **Call shape [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19875):**
 
   ```lm2
   net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
@@ -1799,9 +1799,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_60f403675a93888a).
 
-- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209)
+- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19963)
 
-  **Call shape [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L20209):**
+  **Call shape [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19963):**
 
   ```lm2
   net\lwip\lwip_recvmsg(input_s input_message input_flags)
@@ -1813,9 +1813,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cd5858bfadb63fd2).
 
-- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195)
+- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19755)
 
-  **Call shape [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L20195):**
+  **Call shape [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19755):**
 
   ```lm2
   net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
@@ -1827,9 +1827,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_504f36a5299bb072).
 
-- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108)
+- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19910)
 
-  **Call shape [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L20108):**
+  **Call shape [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19910):**
 
   ```lm2
   net\lwip\lwip_sendmsg(input_s input_message input_flags)
@@ -1841,9 +1841,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f502b3f3d3b12b87).
 
-- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179)
+- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19775)
 
-  **Call shape [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L20179):**
+  **Call shape [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19775):**
 
   ```lm2
   net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
@@ -1855,11 +1855,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_06429e1c8fe0a337).
 
-- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20799)
+- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23855)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
 
-  **Call shape [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20799):**
+  **Call shape [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23855):**
 
   ```lm2
   net\lwip\lwip_socket_thread_cleanup()
@@ -1871,11 +1871,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8ef6492aa7989f4b).
 
-- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20805)
+- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23861)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
 
-  **Call shape [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20805):**
+  **Call shape [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23861):**
 
   ```lm2
   net\lwip\lwip_socket_thread_init()
@@ -1887,9 +1887,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_22a2ca29edd13188).
 
-- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159)
+- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19739)
 
-  **Call shape [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L20159):**
+  **Call shape [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19739):**
 
   ```lm2
   net\lwip\lwip_write(input_s input_dataptr input_size)
@@ -1901,9 +1901,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fe2da290ed32a205).
 
-- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094)
+- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19896)
 
-  **Call shape [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L20094):**
+  **Call shape [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19896):**
 
   ```lm2
   net\lwip\lwip_writev(input_s input_iov input_iovcnt)
@@ -1915,9 +1915,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_631f8ea62e29d528).
 
-- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412)
+- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20940)
 
-  **Call shape [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L17412):**
+  **Call shape [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20940):**
 
   ```lm2
   net\lwip\netconn_recv(input_conn input_new_buf)
@@ -1929,9 +1929,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d8c71afae4c71ef4).
 
-- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509)
+- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L21010)
 
-  **Call shape [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L17509):**
+  **Call shape [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L21010):**
 
   ```lm2
   net\lwip\netconn_send(input_conn input_buf)
@@ -1943,9 +1943,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_270de1054b4c21a2).
 
-- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476)
+- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L21026)
 
-  **Call shape [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L17476):**
+  **Call shape [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L21026):**
 
   ```lm2
   net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
@@ -1957,9 +1957,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a7ebeb83699684f2).
 
-- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839)
+- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23895)
 
-  **Call shape [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L20839):**
+  **Call shape [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23895):**
 
   ```lm2
   net\lwip\netconn_thread_cleanup()
@@ -1971,9 +1971,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_17a2a5153f434b06).
 
-- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844)
+- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23900)
 
-  **Call shape [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L20844):**
+  **Call shape [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23900):**
 
   ```lm2
   net\lwip\netconn_thread_init()
@@ -1985,9 +1985,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_153192d86c52bb8e).
 
-- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527)
+- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20858)
 
-  **Call shape [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L17527):**
+  **Call shape [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20858):**
 
   ```lm2
   net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
@@ -1999,9 +1999,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d1460d09a8475405).
 
-- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400)
+- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L21044)
 
-  **Call shape [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L17400):**
+  **Call shape [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L21044):**
 
   ```lm2
   net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
@@ -2013,9 +2013,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7677eb51815eb520).
 
-- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221)
+- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22617)
 
-  **Call shape [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L19221):**
+  **Call shape [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22617):**
 
   ```lm2
   net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
@@ -2027,9 +2027,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_da251f753a81227c).
 
-- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208)
+- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L22661)
 
-  **Call shape [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L19208):**
+  **Call shape [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L22661):**
 
   ```lm2
   net\lwip\raw_send(input_pcb input_p)
@@ -2041,9 +2041,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e1d946b9a6b3e176).
 
-- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164)
+- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22675)
 
-  **Call shape [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L19164):**
+  **Call shape [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22675):**
 
   ```lm2
   net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
@@ -2055,9 +2055,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3f93291dbc7b1762).
 
-- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150)
+- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22693)
 
-  **Call shape [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L19150):**
+  **Call shape [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22693):**
 
   ```lm2
   net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
@@ -2069,13 +2069,13 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0f60ea99136ff246).
 
-- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L19836)
+- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L23315)
 
   Reads from the serial device.
 
   **Result:** number of bytes actually received - may be 0 if aborted by sio_read_abort
 
-  **Call shape [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L19836):**
+  **Call shape [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L23315):**
 
   ```lm2
   net\lwip\sio_read(input_fd input_data input_len)
@@ -2087,11 +2087,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2c783adea4619989).
 
-- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L16222)
+- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L25017)
 
   Aborts a blocking sio_read() call.
 
-  **Call shape [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L16222):**
+  **Call shape [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L25017):**
 
   ```lm2
   net\lwip\sio_read_abort(input_fd)
@@ -2103,11 +2103,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2f33fe80f0a9b8be).
 
-- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L16213)
+- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L25008)
 
   Receives a single character from the serial device.
 
-  **Call shape [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L16213):**
+  **Call shape [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L25008):**
 
   ```lm2
   net\lwip\sio_recv(input_fd)
@@ -2119,11 +2119,11 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_979622454bff387d).
 
-- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L20036)
+- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L23556)
 
   Sends a single character to the serial device.
 
-  **Call shape [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L20036):**
+  **Call shape [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L23556):**
 
   ```lm2
   net\lwip\sio_send(input_c input_fd)
@@ -2135,13 +2135,13 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eaff8901b85a15f4).
 
-- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L19846)
+- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L23325)
 
   Tries to read from the serial device. Same as sio_read but returns immediately if no data is available and never blocks.
 
   **Result:** number of bytes actually received
 
-  **Call shape [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L19846):**
+  **Call shape [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L23325):**
 
   ```lm2
   net\lwip\sio_tryread(input_fd input_data input_len)
@@ -2153,13 +2153,13 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fc5fbddaf2b36286).
 
-- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L19820)
+- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L23299)
 
   Writes to the serial device.
 
   **Result:** number of bytes actually sent
 
-  **Call shape [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L19820):**
+  **Call shape [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L23299):**
 
   ```lm2
   net\lwip\sio_write(input_fd input_data input_len)
@@ -2171,9 +2171,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_78a1036adf8bb843).
 
-- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570)
+- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L19454)
 
-  **Call shape [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L16570):**
+  **Call shape [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L19454):**
 
   ```lm2
   net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)

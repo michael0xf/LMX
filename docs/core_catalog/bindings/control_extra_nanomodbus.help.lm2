@@ -4,6 +4,7 @@ C99Help_control_extra_nanomodbus:
     []char: component "control_extra:nanomodbus"
     []char: revision "2026-12-06"
     []char: adapterFile "net.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/control_extra_nanomodbus.lmx"
     []char: methodGuide "help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671"
     Brief:
@@ -13,8 +14,8 @@ C99Help_control_extra_nanomodbus:
         []char: nativeSymbol "nmbs_crc_calc"
         []char: cDeclaration "uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )"
         []char: nativeResult "uint16_t"
-        []char: resultModel "c.uint16_t"
-        []char: adapterResult "c.uint16_t"
+        []char: resultModel "uint16_t"
+        []char: adapterResult "uint16_t"
         []char: version "snapshot 91d6782930ee"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -49,10 +50,10 @@ C99Help_control_extra_nanomodbus:
     ---
     Examples:
         usage:
-            c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: data
-            c.uint32_t: length
+            const_uint8_t_ptr: data
+            uint32_t: length
             @: arg
-            return: c.uint16_t
+            return: uint16_t
             run:
                 return: net\modbus\nmbs_crc_calc(data length arg)
     ---
@@ -64,15 +65,15 @@ C99Help_control_extra_nanomodbus:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the library wire-order CRC of the ASCII bytes 123456789."
         behavior:
-            c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: data
-            c.uint32_t: length
+            const_uint8_t_ptr: data
+            uint32_t: length
             @: arg
             return: int
             check:
-                c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: input00_00 data
-                c.uint32_t: input00_01 length
+                const_uint8_t_ptr: input00_00 data
+                uint32_t: input00_01 length
                 @: input00_02 arg
-                c.uint16_t: actual00 C99Help_control_extra_nanomodbus\Examples\usage\run(input00_00 input00_01 input00_02)
+                uint16_t: actual00 C99Help_control_extra_nanomodbus\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (14155)
                     return: 0
                 return: 1

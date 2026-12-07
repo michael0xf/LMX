@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
-| `handler` | `c.ini_handler` | — |
+| `filename` | `const_char_ptr` | — |
+| `handler` | `ini_handler` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )
@@ -29,9 +31,9 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 
 См. документацию в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse`](../document.lm2#L21265):**
+**Форма вызова [`ini_parse`](../document.lm2#L22729):**
 
 ```lm2
 document\config\inih\ini_parse(input_filename input_handler input_user)
@@ -49,9 +51,11 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.FILE` | — |
-| `handler` | `c.ini_handler` | — |
+| `file` | `@FILE` | — |
+| `handler` | `ini_handler` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
@@ -61,9 +65,9 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 
 См. документацию в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_file`](../document.lm2#L21314):**
+**Форма вызова [`ini_parse_file`](../document.lm2#L22796):**
 
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
@@ -81,10 +85,12 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `reader` | `c.ini_reader` | — |
+| `reader` | `ini_reader` | — |
 | `stream` | `@` | — |
-| `handler` | `c.ini_handler` | — |
+| `handler` | `ini_handler` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )
@@ -94,9 +100,9 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 
 См. документацию в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_stream`](../document.lm2#L21248):**
+**Форма вызова [`ini_parse_stream`](../document.lm2#L22780):**
 
 ```lm2
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
@@ -114,9 +120,11 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
-| `handler` | `c.ini_handler` | — |
+| `string` | `const_char_ptr` | — |
+| `handler` | `ini_handler` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )
@@ -126,9 +134,9 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 
 См. документацию в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_string`](../document.lm2#L21280):**
+**Форма вызова [`ini_parse_string`](../document.lm2#L22744):**
 
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
@@ -146,10 +154,12 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `string` | `c.lmx_text_hash_extra_inih_readonly_char_e6799d0278` | — |
+| `string` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
-| `handler` | `c.ini_handler` | — |
+| `handler` | `ini_handler` | — |
 | `user` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )
@@ -159,9 +169,9 @@ INI_API int ini_parse_string_length ( const char * string , size_t length , ini_
 
 См. документацию в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ini_parse_string_length`](../document.lm2#L21298):**
+**Форма вызова [`ini_parse_string_length`](../document.lm2#L22762):**
 
 ```lm2
 document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)

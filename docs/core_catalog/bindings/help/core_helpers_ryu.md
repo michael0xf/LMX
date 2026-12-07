@@ -14,7 +14,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * d2exp ( double d , uint32_t precision )
@@ -22,7 +24,7 @@ char * d2exp ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape [`d2exp`](../text.lm2#L7065):**
+**Call shape [`d2exp`](../text.lm2#L8178):**
 
 ```lm2
 text\ryu\d2exp(input_d input_precision)
@@ -43,7 +45,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
 
 ```c
@@ -52,7 +54,7 @@ void d2exp_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2exp_buffered`](../text.lm2#L7104):**
+**Call shape [`d2exp_buffered`](../text.lm2#L8217):**
 
 ```lm2
 text\ryu\d2exp_buffered(input_d input_precision input_result)
@@ -73,8 +75,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int d2exp_buffered_n ( double d , uint32_t precision , char * result )
@@ -82,7 +86,7 @@ int d2exp_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`d2exp_buffered_n`](../text.lm2#L7085):**
+**Call shape [`d2exp_buffered_n`](../text.lm2#L8198):**
 
 ```lm2
 text\ryu\d2exp_buffered_n(input_d input_precision input_result)
@@ -103,7 +107,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * d2fixed ( double d , uint32_t precision )
@@ -111,7 +117,7 @@ char * d2fixed ( double d , uint32_t precision )
 
 **Native result:** `char *`.
 
-**Call shape [`d2fixed`](../text.lm2#L7071):**
+**Call shape [`d2fixed`](../text.lm2#L8184):**
 
 ```lm2
 text\ryu\d2fixed(input_d input_precision)
@@ -132,7 +138,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
 
 ```c
@@ -141,7 +147,7 @@ void d2fixed_buffered ( double d , uint32_t precision , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2fixed_buffered`](../text.lm2#L7111):**
+**Call shape [`d2fixed_buffered`](../text.lm2#L8224):**
 
 ```lm2
 text\ryu\d2fixed_buffered(input_d input_precision input_result)
@@ -162,8 +168,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `d` | `double` | — |
-| `precision` | `c.uint32_t` | — |
+| `precision` | `uint32_t` | — |
 | `result` | `@char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
@@ -171,7 +179,7 @@ int d2fixed_buffered_n ( double d , uint32_t precision , char * result )
 
 **Native result:** `int`.
 
-**Call shape [`d2fixed_buffered_n`](../text.lm2#L7092):**
+**Call shape [`d2fixed_buffered_n`](../text.lm2#L8205):**
 
 ```lm2
 text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
@@ -193,13 +201,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `f` | `double` | — |
 
+**LMX result type:** `@char`.
+
 ```c
 char * d2s ( double f )
 ```
 
 **Native result:** `char *`.
 
-**Call shape [`d2s`](../text.lm2#L7043):**
+**Call shape [`d2s`](../text.lm2#L8134):**
 
 ```lm2
 text\ryu\d2s(input_f)
@@ -228,7 +238,7 @@ void d2s_buffered ( double f , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`d2s_buffered`](../text.lm2#L7133):**
+**Call shape [`d2s_buffered`](../text.lm2#L8166):**
 
 ```lm2
 text\ryu\d2s_buffered(input_f input_result)
@@ -251,13 +261,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `f` | `double` | — |
 | `result` | `@char` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int d2s_buffered_n ( double f , char * result )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`d2s_buffered_n`](../text.lm2#L7123):**
+**Call shape [`d2s_buffered_n`](../text.lm2#L8156):**
 
 ```lm2
 text\ryu\d2s_buffered_n(input_f input_result)
@@ -279,13 +291,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `f` | `float` | — |
 
+**LMX result type:** `@char`.
+
 ```c
 char * f2s ( float f )
 ```
 
 **Native result:** `char *`.
 
-**Call shape [`f2s`](../text.lm2#L7053):**
+**Call shape [`f2s`](../text.lm2#L8144):**
 
 ```lm2
 text\ryu\f2s(input_f)
@@ -314,7 +328,7 @@ void f2s_buffered ( float f , char * result )
 
 **Native result:** `void`.
 
-**Call shape [`f2s_buffered`](../text.lm2#L7155):**
+**Call shape [`f2s_buffered`](../text.lm2#L8246):**
 
 ```lm2
 text\ryu\f2s_buffered(input_f input_result)
@@ -337,13 +351,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `f` | `float` | — |
 | `result` | `@char` | — |
 
+**LMX result type:** `int`.
+
 ```c
 int f2s_buffered_n ( float f , char * result )
 ```
 
 **Native result:** `int`.
 
-**Call shape [`f2s_buffered_n`](../text.lm2#L7145):**
+**Call shape [`f2s_buffered_n`](../text.lm2#L8236):**
 
 ```lm2
 text\ryu\f2s_buffered_n(input_f input_result)

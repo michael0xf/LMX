@@ -10,10 +10,10 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11280) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13589) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
 
 <a id="purpose-dictionaries"></a>
 ## Dictionaries and stream options
@@ -39,11 +39,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa).
 
-- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110)
+- [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15706)
 
   Given a custom content as a basis for dictionary, and a set of samples, finalize dictionary by adding headers and statistics according to the zstd dictionary format.
 
-  **Call shape [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12110):**
+  **Call shape [`ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15706):**
 
   ```lm2
   archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -55,11 +55,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b18c051e098d0327).
 
-- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634)
+- [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14214)
 
   returns dict header size; returns a ZSTD error code on failure
 
-  **Call shape [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11634):**
+  **Call shape [`ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14214):**
 
   ```lm2
   archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -71,11 +71,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6db03808d7ca41c3).
 
-- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646)
+- [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14226)
 
   < extracts dictID; @return zero if error (not a valid dictionary)
 
-  **Call shape [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L11646):**
+  **Call shape [`ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14226):**
 
   ```lm2
   archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -87,9 +87,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_04d3c199196dab74).
 
-- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502)
+- [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16232)
 
-  **Call shape [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L13502):**
+  **Call shape [`ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16232):**
 
   ```lm2
   archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -101,9 +101,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9a6a17c6da99e008).
 
-- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511)
+- [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16241)
 
-  **Call shape [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L13511):**
+  **Call shape [`ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16241):**
 
   ```lm2
   archive\zstd\ZDICT_isError(input_errorCode)
@@ -115,11 +115,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b3a9cb40516483b6).
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038)
+- [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15590)
 
   The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`.
 
-  **Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12038):**
+  **Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15590):**
 
   ```lm2
   archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -131,11 +131,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_94bd8f06bee54e81).
 
-- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084)
+- [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614)
 
   The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional. If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used. If accel is zero, default value of 1 is used.
 
-  **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L12084):**
+  **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614):**
 
   ```lm2
   archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -147,11 +147,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a95b7bf003875787).
 
-- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060)
+- [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15497)
 
   Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrainFromBuffer_fastCover() single-threaded, with d=8, steps=4, f=20, and accel=1. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L12060):**
+  **Call shape [`ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15497):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -163,11 +163,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6b3f975322b406cf).
 
-- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015)
+- [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15520)
 
   Train a dictionary from an array of samples using the COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L12015):**
+  **Call shape [`ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15520):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -179,11 +179,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ea0c70926df0a9f3).
 
-- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968)
+- [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15543)
 
   Train a dictionary from an array of samples using a modified version of COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. d and k are required. All other parameters are optional, will use default values if not provided The resulting dictionary will be saved into `dictBuffer`.
 
-  **Call shape [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L11968):**
+  **Call shape [`ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15543):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -195,11 +195,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_adcd988bc86cb263).
 
-- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992)
+- [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15567)
 
   Train a dictionary from an array of samples. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`. `parameters` is optional and can be provided with values set to 0 to mean "default".
 
-  **Call shape [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L11992):**
+  **Call shape [`ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15567):**
 
   ```lm2
   archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -211,11 +211,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6252951d0241d27c).
 
-- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441)
+- [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L16170)
 
   Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
 
-  **Call shape [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L11441):**
+  **Call shape [`ZSTD_getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L16170):**
 
   ```lm2
   archive\zstd\getDictID_fromCDict(input_cdict)
@@ -227,7 +227,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1a6f075cf11d4ffb).
 
-- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483)
+- [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16212)
 
   Requires v1.4.0+ Provides the dictID of the dictionary loaded into `ddict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
 
@@ -251,7 +251,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L11483):**
+  **Call shape [`ZSTD_getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16212):**
 
   ```lm2
   archive\zstd\getDictID_fromDDict(input_ddict)
@@ -263,11 +263,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6ae584679becb71d).
 
-- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659)
+- [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14239)
 
   Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, the dictionary is not conformant with Zstandard specification. It can still be loaded, but as a content-only dictionary.
 
-  **Call shape [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L11659):**
+  **Call shape [`ZSTD_getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14239):**
 
   ```lm2
   archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -279,7 +279,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_041813f41e26ad9d).
 
-- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767)
+- [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14296)
 
   Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed. Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
 
@@ -303,7 +303,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11767):**
+  **Call shape [`ZSTD_getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14296):**
 
   ```lm2
   archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -324,13 +324,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 | `customMem` | Allocators, a progress handler or a data-transfer callback. Supply callback state together with its handler. |
 | `dictLoadMethod`, `dictContentType`, `workspace`, `workspaceSize`, `safeBuffer`, `maxDictSize` | The load mode distinguishes copying from referencing; content type distinguishes a prepared dictionary from raw bytes. workspace and safeBuffer supply explicitly sized storage. |
 
-- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229)
+- [`archive\LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1616)
 
   stable since v1.10 When compressing multiple messages / blocks using the same dictionary, it's recommended to initialize it just once. LZ4_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay. LZ4_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after LZ4_CDict creation, since its content is copied within CDict.
 
   **Result:** : digested dictionary for compression, or NULL if failed
 
-  **Call shape [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1229):**
+  **Call shape [`LZ4F_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L1616):**
 
   ```lm2
   archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
@@ -342,11 +342,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_3f7c1ab22daa31ba).
 
-- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987)
+- [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1374)
 
   -*************************************************** Dictionary compression ***************************************************
 
-  **Call shape [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L987):**
+  **Call shape [`LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1374):**
 
   ```lm2
   archive\lz4\LZ4F_createCDict_advanced(input_customMem input_dictBuffer input_dictSize)
@@ -358,9 +358,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2189444d6c02c9db).
 
-- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413)
+- [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2800)
 
-  **Call shape [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2413):**
+  **Call shape [`LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2800):**
 
   ```lm2
   archive\lz4\LZ4F_freeCDict(input_CDict)
@@ -372,11 +372,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_87a1ab23603124d8).
 
-- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829)
+- [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2166)
 
   stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times.
 
-  **Call shape [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1829):**
+  **Call shape [`LZ4_attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2166):**
 
   ```lm2
   archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
@@ -388,11 +388,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_827d28a166c98c79).
 
-- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955)
+- [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2259)
 
   stable since v1.10.0
 
-  **Call shape [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L1955):**
+  **Call shape [`LZ4_attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2259):**
 
   ```lm2
   archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
@@ -404,13 +404,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_dffbd32229c9d603).
 
-- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974)
+- [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2185)
 
   Use this function to reference a static dictionary into LZ4_stream_t. The dictionary must remain available during compression. LZ4_loadDict() triggers a reset, so any previous data will be forgotten. The same dictionary will have to be loaded on decompression side for successful decoding. Dictionary are useful for better compression of small data (KB range). While LZ4 itself accepts any input as dictionary, dictionary efficiency is also a topic. When in doubt, employ the Zstandard's Dictionary Builder. Loading a size of 0 is allowed, and is the same as reset.
 
   **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-  **Call shape [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L1974):**
+  **Call shape [`LZ4_loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
 
   ```lm2
   archive\lz4\loadDict(input_streamPtr input_dictionary input_dictSize)
@@ -422,11 +422,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b474b88fc128f4f6).
 
-- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844)
+- [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2055)
 
   LZ4_streamHCPtr is presumed properly initialized
 
-  **Call shape [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1844):**
+  **Call shape [`LZ4_loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2055):**
 
   ```lm2
   archive\lz4\loadDictHC(input_streamHCPtr input_dictionary input_dictSize)
@@ -438,13 +438,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b136e0761dcffdad).
 
-- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985)
+- [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2196)
 
   v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictionary content more thoroughly. This is expected to slightly improve compression ratio. The extra-cpu cost is likely worth it if the dictionary is re-used across multiple sessions.
 
   **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
-  **Call shape [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L1985):**
+  **Call shape [`LZ4_loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2196):**
 
   ```lm2
   archive\lz4\loadDictSlow(input_streamPtr input_dictionary input_dictSize)
@@ -456,7 +456,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_21664c960e7bcfe3).
 
-- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036)
+- [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2247)
 
   If last 64KB data cannot be guaranteed to remain available at its current memory location, save it into a safer place (char* safeBuffer). This is schematically equivalent to a memcpy() followed by LZ4_loadDict(), but is much faster, because LZ4_saveDict() doesn't need to rebuild tables.
 
@@ -464,7 +464,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
 
-  **Call shape [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2036):**
+  **Call shape [`LZ4_saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2247):**
 
   ```lm2
   archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
@@ -476,7 +476,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_245644ee0e8808fc).
 
-- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943)
+- [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2154)
 
   save history content (up to 64 KB) into a user-provided buffer @param safeBuffer.
 
@@ -485,7 +485,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   To this end, let's remind that (NULL,0) is valid,
   but (NULL,!0) is not, and will result in a segfault (or assert() depending on compilation mode).
 
-  **Call shape [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1943):**
+  **Call shape [`LZ4_saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2154):**
 
   ```lm2
   archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
@@ -497,7 +497,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6a54d0b127fd9d33).
 
-- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414)
+- [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14570)
 
   Requires v1.4.0+ Create an internal CDict from `dict` buffer. Decompression will have to use same dictionary.
 
@@ -520,7 +520,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   If you want to employ LDM on some large dictionary content,
   prefer employing ZSTD_CCtx_refPrefix() described below.
 
-  **Call shape [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12414):**
+  **Call shape [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14570):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -532,11 +532,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f17413822328e60).
 
-- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370)
+- [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14642)
 
   Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?)
 
-  **Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12370):**
+  **Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14642):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -548,7 +548,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_607374ecf6587de3).
 
-- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350)
+- [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14970)
 
   Requires v1.4.0+ Reference a prepared dictionary, to be used for all future compressed frames. Note that compression parameters are enforced from within CDict, and supersede any compression parameter previously set within CCtx. The parameters ignored are labelled as "superseded-by-cdict" in the ZSTD_cParameter enum docs. The ignored parameters will be used again if the CCtx is returned to no-dictionary mode. The dictionary will remain valid for future compressed frames using same CCtx.
 
@@ -558,7 +558,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Referencing a new dictionary effectively "discards" any previous one.
   Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
 
-  **Call shape [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L12350):**
+  **Call shape [`ZSTD_CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14970):**
 
   ```lm2
   archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -570,7 +570,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_62bb525677bb6a1d).
 
-- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949)
+- [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15116)
 
   Requires v1.4.0+ Create an internal DDict from dict buffer, to be used to decompress all future frames. The dictionary remains valid for all future frames, until explicitly invalidated, or a new dictionary is loaded.
 
@@ -587,7 +587,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
   how dictionary content is loaded and interpreted.
 
-  **Call shape [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12949):**
+  **Call shape [`ZSTD_DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15116):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -599,11 +599,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc837f674d445e3a).
 
-- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925)
+- [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15197)
 
   Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?).
 
-  **Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12925):**
+  **Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15197):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -615,7 +615,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7ce5520a8506281b).
 
-- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880)
+- [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15319)
 
   Requires v1.4.0+ Reference a prepared dictionary, to be used to decompress next frames. In single-DDict mode, the dictionary remains active for decompression of future frames using the same DCtx.
 
@@ -623,7 +623,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Special: referencing a NULL DDict means "return to no-dictionary mode".
   Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
 
-  **Call shape [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L12880):**
+  **Call shape [`ZSTD_DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15319):**
 
   ```lm2
   archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -635,7 +635,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_32a0586a4f99cba0).
 
-- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844)
+- [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14424)
 
   When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost. ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel. This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
 
@@ -659,7 +659,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L11844):**
+  **Call shape [`ZSTD_createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14424):**
 
   ```lm2
   archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -671,9 +671,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_06471215fc1afac5).
 
-- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805)
+- [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14388)
 
-  **Call shape [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11805):**
+  **Call shape [`ZSTD_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14388):**
 
   ```lm2
   archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -685,11 +685,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b6bcc1abbb1b473e).
 
-- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826)
+- [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14368)
 
   This API is temporary and is expected to change or disappear in the future!
 
-  **Call shape [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L11826):**
+  **Call shape [`ZSTD_createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14368):**
 
   ```lm2
   archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -701,7 +701,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af12ec3d6fa4b3b).
 
-- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613)
+- [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L14193)
 
   Create a digested dictionary, ready to start decompression operation without startup delay. dictBuffer can be released after DDict creation, as its content is copied inside DDict.
 
@@ -725,7 +725,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L11613):**
+  **Call shape [`ZSTD_createDDict`](../../docs/core_catalog/bindings/archive.lm2#L14193):**
 
   ```lm2
   archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -737,9 +737,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6a8ab66afd95b092).
 
-- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785)
+- [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14406)
 
-  **Call shape [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L11785):**
+  **Call shape [`ZSTD_createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14406):**
 
   ```lm2
   archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -751,11 +751,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7e3c880dff31b96).
 
-- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229)
+- [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15846)
 
   ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is relatively "small", and content is copied, like ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() makes it possible to control compression parameters precisely, like ZSTD_createCDict_advanced(). These estimates return an error code if dictSize is too large. Check the result with ZSTD_isError(). Note : dictionaries created by reference (`ZSTD_dlm_byRef`) are logically smaller.
 
-  **Call shape [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13229):**
+  **Call shape [`ZSTD_estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15846):**
 
   ```lm2
   archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -767,9 +767,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7b98909dc81e2d4a).
 
-- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201)
+- [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15818)
 
-  **Call shape [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13201):**
+  **Call shape [`ZSTD_estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15818):**
 
   ```lm2
   archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -781,9 +781,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af7d6123f171e3b).
 
-- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213)
+- [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15830)
 
-  **Call shape [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L13213):**
+  **Call shape [`ZSTD_estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15830):**
 
   ```lm2
   archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -795,7 +795,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e774c65661fac9f3).
 
-- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408)
+- [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L16025)
 
   Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is passed, no operation is performed.
 
@@ -815,7 +815,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L13408):**
+  **Call shape [`ZSTD_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L16025):**
 
   ```lm2
   archive\zstd\freeCDict(input_CDict)
@@ -827,7 +827,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b8f26b19fb621e5a).
 
-- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464)
+- [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L16081)
 
   Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is passed, no operation is performed.
 
@@ -847,7 +847,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L13464):**
+  **Call shape [`ZSTD_freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L16081):**
 
   ```lm2
   archive\zstd\freeDDict(input_ddict)
@@ -899,9 +899,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d).
 
-- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132)
+- [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15660)
 
-  **Call shape [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L12132):**
+  **Call shape [`ZSTD_initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15660):**
 
   ```lm2
   archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -913,9 +913,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa5375ef900d0d39).
 
-- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152)
+- [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15680)
 
-  **Call shape [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L12152):**
+  **Call shape [`ZSTD_initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15680):**
 
   ```lm2
   archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -927,9 +927,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c4f5334b719e9e88).
 
-- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429)
+- [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L16158)
 
-  **Call shape [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L11429):**
+  **Call shape [`ZSTD_sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L16158):**
 
   ```lm2
   archive\zstd\sizeof_CDict(input_cdict)
@@ -941,9 +941,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8fe3f13389cb8466).
 
-- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471)
+- [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16200)
 
-  **Call shape [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L11471):**
+  **Call shape [`ZSTD_sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16200):**
 
   ```lm2
   archive\zstd\sizeof_DDict(input_ddict)
@@ -955,11 +955,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_072bdc2ab5be510c).
 
-- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423)
+- [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14579)
 
   Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instead of being copied into CCtx. It saves some memory, but also requires that `dict` outlives its usage within `cctx`
 
-  **Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12423):**
+  **Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14579):**
 
   ```lm2
   archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -971,11 +971,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a586a20ce5d40c8b).
 
-- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959)
+- [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L15126)
 
   Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of copying it into `dctx`. This saves memory if `dict` remains around., However, it's imperative that `dict` remains accessible (and unmodified) while being used, so it must outlive decompression.
 
-  **Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L12959):**
+  **Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L15126):**
 
   ```lm2
   archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -987,11 +987,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c96cee22f3ba266f).
 
-- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854)
+- [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14434)
 
   Create a digested dictionary for compression Dictionary content is just referenced, not duplicated. As a consequence, `dictBuffer` **must** outlive CDict, and its content must remain unmodified throughout the lifetime of CDict. note: equivalent to ZSTD_createCDict_advanced(), with dictLoadMethod==ZSTD_dlm_byRef
 
-  **Call shape [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11854):**
+  **Call shape [`ZSTD_createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14434):**
 
   ```lm2
   archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -1003,11 +1003,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_64643ee7b93df014).
 
-- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622)
+- [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14202)
 
   Requires v1.6.0+ Create a digested dictionary, ready to start decompression operation without startup delay. Dictionary content is referenced, and therefore stays in dictBuffer. It is important that dictBuffer outlives DDict, it must remain read accessible throughout the lifetime of DDict
 
-  **Call shape [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L11622):**
+  **Call shape [`ZSTD_createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14202):**
 
   ```lm2
   archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -1029,7 +1029,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 | `dict`, `dictSize` | Dictionary or prefix contents and their byte length. With byReference variants, retain the original bytes for as long as the context uses them. |
 | `zfhPtr`, `magicVariant`, `frameInfoPtr`, `frameInfo`, `header`, `headerSizeRes`, `blockSizeID`, `format` | Frame/header information filled by the reader; block-size identifiers and header variants select the required mode. |
 
-- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504)
+- [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1815)
 
   When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity. In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
 
@@ -1038,7 +1038,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
   LZ4F_flush() requires a frame in progress.
 
-  **Call shape [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1504):**
+  **Call shape [`LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1815):**
 
   ```lm2
   archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
@@ -1050,13 +1050,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ec3c95732054f619).
 
-- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848)
+- [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L998)
 
   **Result:** , in scalar format (size_t),
   the maximum block size associated with @blockSizeID,
   or an error code (can be tested using LZ4F_isError()) if @blockSizeID is invalid.
 
-  **Call shape [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L848):**
+  **Call shape [`LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L998):**
 
   ```lm2
   archive\lz4\LZ4F_getBlockSize(input_blockSizeID)
@@ -1068,7 +1068,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b5fdfcd9b267dfe1).
 
-- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722)
+- [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1862)
 
   This function extracts frame parameters (max blockSize, dictID, etc.). Its usage is optional: user can also invoke LZ4F_decompress() directly.
 
@@ -1082,7 +1082,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
   note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
 
-  **Call shape [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1722):**
+  **Call shape [`LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1862):**
 
   ```lm2
   archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
@@ -1094,7 +1094,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_81734c5f1e7c9f60).
 
-- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245)
+- [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1632)
 
   v1.9.0+ Provide the header size of a frame starting at `src`. `srcSize` must be >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, which is enough to decode the header length.
 
@@ -1106,7 +1106,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   : size of frame header
   or an error code, which can be tested using LZ4F_isError()
 
-  **Call shape [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1245):**
+  **Call shape [`LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1632):**
 
   ```lm2
   archive\lz4\LZ4F_headerSize(input_src input_srcSize)
@@ -1118,13 +1118,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f89a1e927bcd6da3).
 
-- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637)
+- [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1945)
 
   v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass. Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any. Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header. Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
 
   **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
-  **Call shape [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1637):**
+  **Call shape [`LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1945):**
 
   ```lm2
   archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
@@ -1136,11 +1136,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_50eaa9b6efe028c6).
 
-- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638)
+- [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L7118)
 
   Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
-  **Call shape [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L5638):**
+  **Call shape [`MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L7118):**
 
   ```lm2
   archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
@@ -1152,9 +1152,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2f61eaf6328d196d).
 
-- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825)
+- [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L6105)
 
-  **Call shape [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4825):**
+  **Call shape [`XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L6105):**
 
   ```lm2
   archive\lzma_sdk\XzBlock_Parse(input_p input_header)
@@ -1166,9 +1166,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_384306a894335c5d).
 
-- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813)
+- [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6093)
 
-  **Call shape [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L4813):**
+  **Call shape [`XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6093):**
 
   ```lm2
   archive\lzma_sdk\XzBlock_ReadHeader(input_p input_inStream input_isIndex input_headerSizeRes)
@@ -1180,9 +1180,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b5a103ed4d363a4a).
 
-- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968)
+- [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7588)
 
-  **Call shape [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L2968):**
+  **Call shape [`Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7588):**
 
   ```lm2
   archive\lzma_sdk\Xzs_GetNumBlocks(input_p)
@@ -1194,9 +1194,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b4022215fd42b336).
 
-- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731)
+- [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14260)
 
-  **Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L11731):**
+  **Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14260):**
 
   ```lm2
   archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -1208,14 +1208,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a522d9c627454efb).
 
-- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752)
+- [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14281)
 
   srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 
   **Result:** : size of the Frame Header,
   or an error code (if srcSize is too small)
 
-  **Call shape [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L11752):**
+  **Call shape [`ZSTD_frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14281):**
 
   ```lm2
   archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -1235,7 +1235,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118).
 
-- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710)
+- [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14347)
 
   Returns the decompressed content size stored in a ZSTD frame header.
 
@@ -1263,7 +1263,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L11710):**
+  **Call shape [`ZSTD_getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14347):**
 
   ```lm2
   archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -1275,7 +1275,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_13af5c9a3b508a69).
 
-- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155)
+- [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384)
 
   Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`.
 
@@ -1283,7 +1283,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
   or an error code, which can be tested using ZSTD_isError()
 
-  **Call shape [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L13155):**
+  **Call shape [`ZSTD_getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384):**
 
   ```lm2
   archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -1295,11 +1295,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a271e91beaeb99ec).
 
-- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172)
+- [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15401)
 
   same as ZSTD_getFrameHeader(), with added capability to select a format (like ZSTD_f_zstd1_magicless)
 
-  **Call shape [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13172):**
+  **Call shape [`ZSTD_getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15401):**
 
   ```lm2
   archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -1311,11 +1311,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2346f1c391c9ea22).
 
-- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393)
+- [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L16122)
 
   tells how much data has been ingested (read from input) consumed (input actually compressed) and produced (output) for current frame. Note : (ingested - consumed) is amount of input data buffered internally, not yet compressed. Aggregates progression inside active worker threads.
 
-  **Call shape [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L11393):**
+  **Call shape [`ZSTD_getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L16122):**
 
   ```lm2
   archive\zstd\getFrameProgression(input_cctx)
@@ -1337,11 +1337,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f).
 
-- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593)
+- [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L14173)
 
   Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Frame Identifier is 4 bytes. If `size < 4`, @return will always be 0. Note 2 : Legacy Frame Identifiers are considered valid only if Legacy Support is enabled. Note 3 : Skippable Frame Identifiers are considered valid.
 
-  **Call shape [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L11593):**
+  **Call shape [`ZSTD_isFrame`](../../docs/core_catalog/bindings/archive.lm2#L14173):**
 
   ```lm2
   archive\zstd\isFrame(input_buffer input_size)
@@ -1353,11 +1353,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e42cdb55c836df41).
 
-- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600)
+- [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14180)
 
   Tells if the content of `buffer` starts with a valid Frame Identifier for a skippable frame.
 
-  **Call shape [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L11600):**
+  **Call shape [`ZSTD_isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L14180):**
 
   ```lm2
   archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -1369,13 +1369,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dad9af652a2116d).
 
-- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187)
+- [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15416)
 
   Given an array of ZSTD_Sequence, remove all sequences that represent block delimiters/last literals by merging them into the literals of the next sequence.
 
   **Result:** : number of sequences left after merging
 
-  **Call shape [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L13187):**
+  **Call shape [`ZSTD_mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15416):**
 
   ```lm2
   archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -1387,13 +1387,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_78817dc0b704ec5a).
 
-- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237)
+- [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15771)
 
   Retrieves the content of a zstd skippable frame starting at @src, and writes it to @dst buffer.
 
   **Result:** : number of bytes written or a ZSTD error.
 
-  **Call shape [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12237):**
+  **Call shape [`ZSTD_readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15771):**
 
   ```lm2
   archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -1405,13 +1405,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c2bf796aa3e0957d).
 
-- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217)
+- [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15749)
 
   Generates a zstd skippable frame containing data given by src, and writes it to dst buffer.
 
   **Result:** : number of bytes written or a ZSTD error.
 
-  **Call shape [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L12217):**
+  **Call shape [`ZSTD_writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15749):**
 
   ```lm2
   archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
@@ -1429,11 +1429,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 | --- | --- |
 | `code`, `functionResult` | An operation result or extracted error code, checked or converted to an error name by the matching LZ4/Zstandard family. |
 
-- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539)
+- [`archive\LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2999)
 
   former name, kept for compatibility
 
-  **Call shape [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2539):**
+  **Call shape [`LZ4F_getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L2999):**
 
   ```lm2
   archive\lz4\LZ4F_getErrorCode(input_functionResult)
@@ -1445,11 +1445,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9d8371761afd7873).
 
-- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859)
+- [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1039)
 
   < return error code string; for debugging
 
-  **Call shape [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L859):**
+  **Call shape [`LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1039):**
 
   ```lm2
   archive\lz4\LZ4F_getErrorName(input_code)
@@ -1461,11 +1461,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d0700752777414d1).
 
-- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869)
+- [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1049)
 
   < tells when a function result is an error code
 
-  **Call shape [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L869):**
+  **Call shape [`LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1049):**
 
   ```lm2
   archive\lz4\LZ4F_isError(input_code)
@@ -1486,11 +1486,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 | `prefix`, `prefixSize`, `dictSize` | Dictionary or prefix contents and their byte length. With byReference variants, retain the original bytes for as long as the context uses them. |
 | `params`, `param`, `value`, `compressionLevel`, `cctxParams`, `cParams`, `cparams`, `fparams` | A parameter set, the parameter identifier and its value. Compression, frame and decompression settings use different types. |
 
-- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880)
+- [`archive\LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2926)
 
   Context size inspection : v1.11.0+ These functions return the total memory footprint of the provided context.
 
-  **Call shape [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L880):**
+  **Call shape [`LZ4F_cctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2926):**
 
   ```lm2
   archive\lz4\LZ4F_cctx_size(input_cctx)
@@ -1502,9 +1502,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_90399fc52058e896).
 
-- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890)
+- [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2936)
 
-  **Call shape [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L890):**
+  **Call shape [`LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2936):**
 
   ```lm2
   archive\lz4\LZ4F_dctx_size(input_dctx)
@@ -1516,7 +1516,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_19025645f5c9748a).
 
-- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393)
+- [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2780)
 
   v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
 
@@ -1524,7 +1524,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
   otherwise the cap applied to LZ4F_preferences_t.nbWorkers (1024, or 128 on 32-bit systems).
 
-  **Call shape [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2393):**
+  **Call shape [`LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2780):**
 
   ```lm2
   archive\lz4\LZ4F_getMaxNbWorkers()
@@ -1536,9 +1536,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4feb96acae0c09df).
 
-- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398)
+- [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2785)
 
-  **Call shape [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2398):**
+  **Call shape [`LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2785):**
 
   ```lm2
   archive\lz4\LZ4F_getVersion()
@@ -1550,13 +1550,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6c992c810a9d4bf8).
 
-- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578)
+- [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15804)
 
   Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression parameter, selected by enum ZSTD_cParameter.
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11578):**
+  **Call shape [`ZSTD_CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15804):**
 
   ```lm2
   archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -1568,11 +1568,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ded0f917ca2b318a).
 
-- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519)
+- [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14692)
 
   Initializes the compression parameters of cctxParams according to compression level. All other parameters are reset to their default values.
 
-  **Call shape [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L12519):**
+  **Call shape [`ZSTD_CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14692):**
 
   ```lm2
   archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -1584,7 +1584,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_801eefdd93e7c15b).
 
-- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505)
+- [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14678)
 
   Initialize an existing compression-parameter object from a ZSTD_parameters value. Compression parameters and frame parameters are taken from params; all other settings return to their defaults. Apply the parameter object to a compression context with ZSTD_CCtx_setParametersUsingCCtxParams before using that context for compression.
 
@@ -1596,10 +1596,10 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Example:
       return: int
       run:
-          @c.ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
+          @archive\zstd\ZSTD_CCtx_params: options c.ZSTD_createCCtxParams()
           if: options = 0
               return: 0
-          c.ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
+          archive\zstd\ZSTD_parameters: parameters c.ZSTD_getParams(3 0U 0U)
           size_t: status archive\zstd\CCtxParams_init_advanced(options parameters)
           c.ZSTD_freeCCtxParams(options)
           return: c.ZSTD_isError(status) = 0
@@ -1607,7 +1607,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Written LMX example: creates and releases its own native parameter object and checks the native status. Load the zstd binding with its advanced-API native header profile. This configures parameters only; it does not compress data. Execution: NOT_RUN.
 
-  **Call shape [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12505):**
+  **Call shape [`ZSTD_CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14678):**
 
   ```lm2
   archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -1619,11 +1619,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_69505a85fb6391d9).
 
-- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391)
+- [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L16008)
 
   Reset params to default values.
 
-  **Call shape [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L13391):**
+  **Call shape [`ZSTD_CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L16008):**
 
   ```lm2
   archive\zstd\CCtxParams_reset(input_params)
@@ -1635,14 +1635,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f8f424ebeb24753e).
 
-- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486)
+- [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14659)
 
   Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression parameter, selected by enum ZSTD_cParameter. Parameters must be applied to a ZSTD_CCtx using ZSTD_CCtx_setParametersUsingCCtxParams().
 
   **Result:** : a code representing success or failure (which can be tested with
   ZSTD_isError()).
 
-  **Call shape [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12486):**
+  **Call shape [`ZSTD_CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14659):**
 
   ```lm2
   archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -1654,13 +1654,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2970801b0014132e).
 
-- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561)
+- [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15787)
 
   Get the requested compression parameter value, selected by enum ZSTD_cParameter, and store it into int* value.
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L11561):**
+  **Call shape [`ZSTD_CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15787):**
 
   ```lm2
   archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -1672,7 +1672,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a84059c77d420e5f).
 
-- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448)
+- [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14604)
 
   Requires v1.4.0+ Reference a prefix (single-usage dictionary) for next compressed frame. A prefix is **only used once**. Tables are discarded at end of frame (ZSTD_e_end). Decompression will need same prefix to properly regenerate data. Compressing with a prefix is similar in outcome as performing a diff and compressing it, but performs much faster, especially during decompression (compression speed is tunable with compression level). This method is compatible with LDM (long distance mode).
 
@@ -1689,7 +1689,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
   Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
-  **Call shape [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12448):**
+  **Call shape [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14604):**
 
   ```lm2
   archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -1701,11 +1701,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f2b4d49ad6f0de55).
 
-- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388)
+- [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14622)
 
   Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?)
 
-  **Call shape [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12388):**
+  **Call shape [`ZSTD_CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14622):**
 
   ```lm2
   archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -1717,14 +1717,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db33a091ad0af70f).
 
-- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287)
+- [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14516)
 
   Set all parameters provided within `cparams` into the working `cctx.` Note : if modifying parameters during compression (MT mode only), note that changes to the .windowLog parameter will be ignored.
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
   On failure, no parameters are updated.
 
-  **Call shape [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L12287):**
+  **Call shape [`ZSTD_CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14516):**
 
   ```lm2
   archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -1736,13 +1736,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_743e7d1d99721176).
 
-- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301)
+- [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14530)
 
   Set all parameters provided within `fparams` into the working `cctx.`
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-  **Call shape [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L12301):**
+  **Call shape [`ZSTD_CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14530):**
 
   ```lm2
   archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -1754,7 +1754,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8e4e9c64711e31fd).
 
-- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271)
+- [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14500)
 
   Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
 
@@ -1780,7 +1780,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12271):**
+  **Call shape [`ZSTD_CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14500):**
 
   ```lm2
   archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1792,11 +1792,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_93c9693e62b6a194).
 
-- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330)
+- [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14950)
 
   Apply a set of ZSTD_CCtx_params to the compression context. This can be done even after compression is started, if nbWorkers==0, this will have no impact until a new compression is started. if nbWorkers>=1, new parameters will be picked up at next job, with a few restrictions (windowLog, pledgedSrcSize, nbWorkers, jobSize, and overlapLog are not updated).
 
-  **Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L12330):**
+  **Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14950):**
 
   ```lm2
   archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1808,13 +1808,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d0a56829cd2948f).
 
-- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315)
+- [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14544)
 
   Set all parameters provided within `params` into the working `cctx.`
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-  **Call shape [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L12315):**
+  **Call shape [`ZSTD_CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14544):**
 
   ```lm2
   archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1826,13 +1826,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de4aab0228e56298).
 
-- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863)
+- [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15092)
 
   Get the requested decompression parameter value, selected by enum ZSTD_dParameter, and store it into int* value.
 
   **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-  **Call shape [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L12863):**
+  **Call shape [`ZSTD_DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15092):**
 
   ```lm2
   archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1844,7 +1844,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_61a80d3a9f791f59).
 
-- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991)
+- [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158)
 
   Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input. The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
 
@@ -1862,7 +1862,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
   A full dictionary is more costly, as it requires building tables.
 
-  **Call shape [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L12991):**
+  **Call shape [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158):**
 
   ```lm2
   archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1874,11 +1874,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5756e43130beb926).
 
-- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905)
+- [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15177)
 
   Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?). The prefix has the same single-use lifetime and reset behavior described by ZSTD_DCtx_refPrefix().
 
-  **Call shape [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L12905):**
+  **Call shape [`ZSTD_DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15177):**
 
   ```lm2
   archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1898,13 +1898,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687).
 
-- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112)
+- [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15341)
 
   Refuses allocating internal buffers for frames requiring a window size larger than provided limit. This protects a decoder context from reserving too much memory for itself (potential attack scenario). This parameter is only useful in streaming mode, since no internal buffer is allocated in single-pass mode. By default, a decompression context accepts all window sizes <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
 
   **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-  **Call shape [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L13112):**
+  **Call shape [`ZSTD_DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15341):**
 
   ```lm2
   archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1916,13 +1916,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_80731b804c70b4db).
 
-- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847)
+- [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L15076)
 
   Set one compression parameter, selected by enum ZSTD_dParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_dParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is only possible during frame initialization (before starting decompression).
 
   **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-  **Call shape [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L12847):**
+  **Call shape [`ZSTD_DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L15076):**
 
   ```lm2
   archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1934,11 +1934,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a93ca57ef335f1e9).
 
-- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545)
+- [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L14158)
 
   optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, in which case use ZSTD_CONTENTSIZE_UNKNOWN. `dictSize` must be `0` when there is no dictionary. cPar can be invalid : all parameters will be clamped within valid range in the @return struct. This function never fails (wide contract)
 
-  **Call shape [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L11545):**
+  **Call shape [`ZSTD_adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L14158):**
 
   ```lm2
   archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1950,7 +1950,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af69013399075e52).
 
-- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303)
+- [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13802)
 
   All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
 
@@ -1958,7 +1958,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   - an error status field, which must be tested using ZSTD_isError()
   - lower and upper bounds, both inclusive
 
-  **Call shape [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11303):**
+  **Call shape [`ZSTD_cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13802):**
 
   ```lm2
   archive\zstd\cParam_getBounds(input_cParam)
@@ -1970,13 +1970,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0638446e33efbb21).
 
-- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329)
+- [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13838)
 
   Ensure param values remain within authorized range.
 
   **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
-  **Call shape [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L11329):**
+  **Call shape [`ZSTD_checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13838):**
 
   ```lm2
   archive\zstd\checkCParams(input_params)
@@ -1988,11 +1988,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b869fe1f5d9a625d).
 
-- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289)
+- [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15906)
 
   ZSTD_CCtx_params : Quick howto : - ZSTD_createCCtxParams() : Create a ZSTD_CCtx_params structure - ZSTD_CCtxParams_setParameter() : Push parameters one by one into an existing ZSTD_CCtx_params structure. This is similar to ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Apply parameters to an existing CCtx. These parameters will be applied to all subsequent frames. - ZSTD_compressStream2() : Do compression using the CCtx. - ZSTD_freeCCtxParams() : Free the memory, accept NULL pointer.
 
-  **Call shape [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13289):**
+  **Call shape [`ZSTD_createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15906):**
 
   ```lm2
   archive\zstd\createCCtxParams()
@@ -2004,7 +2004,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3dc4ec7ad278a871).
 
-- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380)
+- [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13909)
 
   All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
 
@@ -2012,7 +2012,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   - an error status field, which must be tested using ZSTD_isError()
   - both lower and upper bounds, inclusive
 
-  **Call shape [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L11380):**
+  **Call shape [`ZSTD_dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13909):**
 
   ```lm2
   archive\zstd\dParam_getBounds(input_dParam)
@@ -2024,9 +2024,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_566072334303ae06).
 
-- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414)
+- [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16143)
 
-  **Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11414):**
+  **Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16143):**
 
   ```lm2
   archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -2038,9 +2038,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_63daf399bfb00f0a).
 
-- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313)
+- [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13822)
 
-  **Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11313):**
+  **Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13822):**
 
   ```lm2
   archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -2052,9 +2052,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7d6a878e04b7eca).
 
-- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+- [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16148)
 
-  **Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L11419):**
+  **Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16148):**
 
   ```lm2
   archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -2066,9 +2066,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e17b59ec85ca081b).
 
-- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318)
+- [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13827)
 
-  **Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L11318):**
+  **Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13827):**
 
   ```lm2
   archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -2080,11 +2080,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af004c4456b31fea).
 
-- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397)
+- [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16014)
 
   accept NULL pointer
 
-  **Call shape [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L13397):**
+  **Call shape [`ZSTD_freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L16014):**
 
   ```lm2
   archive\zstd\freeCCtxParams(input_params)
@@ -2096,12 +2096,12 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a988b594bb4a21c9).
 
-- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870)
+- [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14450)
 
   **Result:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
   `estimatedSrcSize` value is optional, select 0 if not known
 
-  **Call shape [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L11870):**
+  **Call shape [`ZSTD_getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14450):**
 
   ```lm2
   archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -2113,11 +2113,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a3addaaba370fde2).
 
-- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886)
+- [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L14466)
 
   same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead of sub-component `ZSTD_compressionParameters`. All fields of `ZSTD_frameParameters` are set to default : contentSize=1, checksum=0, noDictID=0
 
-  **Call shape [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L11886):**
+  **Call shape [`ZSTD_getParams`](../../docs/core_catalog/bindings/archive.lm2#L14466):**
 
   ```lm2
   archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -2129,11 +2129,11 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_622bc55c200ead3e).
 
-- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336)
+- [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12295)
 
   Set the internal buffer size used by this library's functions for file to size. The default buffer size is 8192 bytes. This function must be called after gzopen() or gzdopen(), and before any other calls that read or write the file. The buffer memory allocation is always deferred to the first read or write. Three times that size in buffer space is allocated. A larger buffer size of, for example, 64K or 128K bytes will noticeably increase the speed of decompression (reading).
 
-  **Call shape [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L10336):**
+  **Call shape [`gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12295):**
 
   ```lm2
   archive\zlib\gzsetparams(input_file input_level input_strategy)

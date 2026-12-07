@@ -13,7 +13,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 
 ```c
 SPNG_API void spng_ctx_free ( spng_ctx * ctx )
@@ -41,7 +41,7 @@ const char *color_type_str(enum spng_color_type color_type)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_ctx_free`](../image.lm2#L60897):**
+**Call shape [`spng_ctx_free`](../image.lm2#L68317):**
 
 ```lm2
 image\libspng\spng_ctx_free(input_ctx)
@@ -62,6 +62,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `flags` | `int` | — |
+
+**LMX result type:** `@spng_ctx`.
 
 ```c
 SPNG_API spng_ctx * spng_ctx_new ( int flags )
@@ -89,7 +91,7 @@ spng_set_option(ctx, SPNG_ENCODE_TO_BUFFER, 1);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_ctx_new`](../image.lm2#L60195):**
+**Call shape [`spng_ctx_new`](../image.lm2#L67615):**
 
 ```lm2
 image\libspng\spng_ctx_new(input_flags)
@@ -109,8 +111,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `alloc` | `c.lmx_graphics_libspng_struct_spng_alloc_65559f71ec` | — |
+| `alloc` | `@struct_spng_alloc` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `@spng_ctx`.
 
 ```c
 SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
@@ -118,7 +122,7 @@ SPNG_API spng_ctx * spng_ctx_new2 ( struct spng_alloc * alloc , int flags )
 
 **Native result:** `spng_ctx *`.
 
-**Call shape [`spng_ctx_new2`](../image.lm2#L60207):**
+**Call shape [`spng_ctx_new2`](../image.lm2#L68285):**
 
 ```lm2
 image\libspng\spng_ctx_new2(input_alloc input_flags)
@@ -138,7 +142,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
@@ -146,7 +152,7 @@ SPNG_API int spng_decode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape [`spng_decode_chunks`](../image.lm2#L60884):**
+**Call shape [`spng_decode_chunks`](../image.lm2#L68304):**
 
 ```lm2
 image\libspng\spng_decode_chunks(input_ctx)
@@ -166,11 +172,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )
@@ -200,7 +208,7 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_decode_image`](../image.lm2#L60747):**
+**Call shape [`spng_decode_image`](../image.lm2#L67796):**
 
 ```lm2
 image\libspng\spng_decode_image(input_ctx input_out input_len input_fmt input_flags)
@@ -218,9 +226,11 @@ Source: [spng.h:465](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_decode_row ( spng_ctx * ctx , void * out , size_t len )
@@ -248,7 +258,7 @@ if(ret != SPNG_EOI)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_decode_row`](../image.lm2#L60720):**
+**Call shape [`spng_decode_row`](../image.lm2#L67769):**
 
 ```lm2
 image\libspng\spng_decode_row(input_ctx input_out input_len)
@@ -268,9 +278,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `out` | `@` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
@@ -280,7 +292,7 @@ Progressive decode
 
 **Native result:** `int`.
 
-**Call shape [`spng_decode_scanline`](../image.lm2#L60728):**
+**Call shape [`spng_decode_scanline`](../image.lm2#L67777):**
 
 ```lm2
 image\libspng\spng_decode_scanline(input_ctx input_out input_len)
@@ -298,9 +310,11 @@ Source: [spng.h:468](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `fmt` | `int` | — |
 | `len` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_decoded_image_size ( spng_ctx * ctx , int fmt , size_t * len )
@@ -328,7 +342,7 @@ if(image == NULL) goto error;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_decoded_image_size`](../image.lm2#L60706):**
+**Call shape [`spng_decoded_image_size`](../image.lm2#L67743):**
 
 ```lm2
 image\libspng\spng_decoded_image_size(input_ctx input_fmt input_len)
@@ -348,7 +362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
@@ -356,7 +372,7 @@ SPNG_API int spng_encode_chunks ( spng_ctx * ctx )
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_chunks`](../image.lm2#L60889):**
+**Call shape [`spng_encode_chunks`](../image.lm2#L68309):**
 
 ```lm2
 image\libspng\spng_encode_chunks(input_ctx)
@@ -376,11 +392,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `img` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `img` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 | `fmt` | `int` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )
@@ -410,7 +428,7 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_encode_image`](../image.lm2#L60295):**
+**Call shape [`spng_encode_image`](../image.lm2#L67675):**
 
 ```lm2
 image\libspng\spng_encode_image(input_ctx input_img input_len input_fmt input_flags)
@@ -428,9 +446,11 @@ Source: [spng.h:476](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `row` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `row` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
@@ -438,7 +458,7 @@ SPNG_API int spng_encode_row ( spng_ctx * ctx , const void * row , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_row`](../image.lm2#L60262):**
+**Call shape [`spng_encode_row`](../image.lm2#L67642):**
 
 ```lm2
 image\libspng\spng_encode_row(input_ctx input_row input_len)
@@ -458,9 +478,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `scanline` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `scanline` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )
@@ -470,7 +492,7 @@ Progressive encode
 
 **Native result:** `int`.
 
-**Call shape [`spng_encode_scanline`](../image.lm2#L60276):**
+**Call shape [`spng_encode_scanline`](../image.lm2#L67656):**
 
 ```lm2
 image\libspng\spng_encode_scanline(input_ctx input_scanline input_len)
@@ -488,8 +510,10 @@ Source: [spng.h:479](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `bkgd` | `@struct_spng_bkgd` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
@@ -497,7 +521,7 @@ SPNG_API int spng_get_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_bkgd`](../image.lm2#L60307):**
+**Call shape [`spng_get_bkgd`](../image.lm2#L67862):**
 
 ```lm2
 image\libspng\spng_get_bkgd(input_ctx input_bkgd)
@@ -517,8 +541,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm` | `@struct_spng_chrm` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
@@ -526,7 +552,7 @@ SPNG_API int spng_get_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chrm`](../image.lm2#L60325):**
+**Call shape [`spng_get_chrm`](../image.lm2#L67880):**
 
 ```lm2
 image\libspng\spng_get_chrm(input_ctx input_chrm)
@@ -546,8 +572,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
@@ -555,7 +583,7 @@ SPNG_API int spng_get_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chrm_int`](../image.lm2#L60343):**
+**Call shape [`spng_get_chrm_int`](../image.lm2#L67898):**
 
 ```lm2
 image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
@@ -575,9 +603,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `chunk_size` | `@size_t` | — |
 | `cache_size` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size_t * cache_size )
@@ -585,7 +615,7 @@ SPNG_API int spng_get_chunk_limits ( spng_ctx * ctx , size_t * chunk_size , size
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_chunk_limits`](../image.lm2#L60851):**
+**Call shape [`spng_get_chunk_limits`](../image.lm2#L67836):**
 
 ```lm2
 image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -605,8 +635,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
+| `ctx` | `@spng_ctx` | — |
+| `exif` | `@struct_spng_exif` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
@@ -614,7 +646,7 @@ SPNG_API int spng_get_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_exif`](../image.lm2#L60361):**
+**Call shape [`spng_get_exif`](../image.lm2#L67916):**
 
 ```lm2
 image\libspng\spng_get_exif(input_ctx input_exif)
@@ -634,8 +666,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `gamma` | `@double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
@@ -643,7 +677,7 @@ SPNG_API int spng_get_gama ( spng_ctx * ctx , double * gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_gama`](../image.lm2#L60823):**
+**Call shape [`spng_get_gama`](../image.lm2#L67808):**
 
 ```lm2
 image\libspng\spng_get_gama(input_ctx input_gamma)
@@ -663,8 +697,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `gama_int` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `gama_int` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
@@ -672,7 +708,7 @@ SPNG_API int spng_get_gama_int ( spng_ctx * ctx , uint32_t * gama_int )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_gama_int`](../image.lm2#L60785):**
+**Call shape [`spng_get_gama_int`](../image.lm2#L68195):**
 
 ```lm2
 image\libspng\spng_get_gama_int(input_ctx input_gama_int)
@@ -692,8 +728,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
+| `ctx` | `@spng_ctx` | — |
+| `hist` | `@struct_spng_hist` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
@@ -701,7 +739,7 @@ SPNG_API int spng_get_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_hist`](../image.lm2#L60379):**
+**Call shape [`spng_get_hist`](../image.lm2#L67934):**
 
 ```lm2
 image\libspng\spng_get_hist(input_ctx input_hist)
@@ -721,8 +759,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
+| `ctx` | `@spng_ctx` | — |
+| `iccp` | `@struct_spng_iccp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
@@ -730,7 +770,7 @@ SPNG_API int spng_get_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_iccp`](../image.lm2#L60397):**
+**Call shape [`spng_get_iccp`](../image.lm2#L67952):**
 
 ```lm2
 image\libspng\spng_get_iccp(input_ctx input_iccp)
@@ -750,8 +790,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
+| `ctx` | `@spng_ctx` | — |
+| `ihdr` | `@struct_spng_ihdr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
@@ -779,7 +821,7 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_get_ihdr`](../image.lm2#L60415):**
+**Call shape [`spng_get_ihdr`](../image.lm2#L67970):**
 
 ```lm2
 image\libspng\spng_get_ihdr(input_ctx input_ihdr)
@@ -799,9 +841,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `width` | `@c.uint32_t` | — |
-| `height` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `width` | `@uint32_t` | — |
+| `height` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_t * height )
@@ -809,7 +853,7 @@ SPNG_API int spng_get_image_limits ( spng_ctx * ctx , uint32_t * width , uint32_
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_image_limits`](../image.lm2#L60799):**
+**Call shape [`spng_get_image_limits`](../image.lm2#L68209):**
 
 ```lm2
 image\libspng\spng_get_image_limits(input_ctx input_width input_height)
@@ -829,8 +873,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
+| `ctx` | `@spng_ctx` | — |
+| `offs` | `@struct_spng_offs` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -840,7 +886,7 @@ Official extensions
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_offs`](../image.lm2#L60434):**
+**Call shape [`spng_get_offs`](../image.lm2#L67989):**
 
 ```lm2
 image\libspng\spng_get_offs(input_ctx input_offs)
@@ -858,9 +904,11 @@ Source: [spng.h:502](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `ctx` | `@spng_ctx` | — |
+| `option` | `enum_spng_option` | — |
 | `value` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * value )
@@ -868,7 +916,7 @@ SPNG_API int spng_get_option ( spng_ctx * ctx , enum spng_option option , int * 
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_option`](../image.lm2#L60235):**
+**Call shape [`spng_get_option`](../image.lm2#L67715):**
 
 ```lm2
 image\libspng\spng_get_option(input_ctx input_option input_value)
@@ -888,8 +936,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
+| `ctx` | `@spng_ctx` | — |
+| `phys` | `@struct_spng_phys` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
@@ -897,7 +947,7 @@ SPNG_API int spng_get_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_phys`](../image.lm2#L60453):**
+**Call shape [`spng_get_phys`](../image.lm2#L68008):**
 
 ```lm2
 image\libspng\spng_get_phys(input_ctx input_phys)
@@ -917,8 +967,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
+| `ctx` | `@spng_ctx` | — |
+| `plte` | `@struct_spng_plte` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_plte ( spng_ctx * ctx , struct spng_plte * plte )
@@ -946,7 +998,7 @@ if(ret && ret != SPNG_ECHUNKAVAIL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_get_plte`](../image.lm2#L60471):**
+**Call shape [`spng_get_plte`](../image.lm2#L68026):**
 
 ```lm2
 image\libspng\spng_get_plte(input_ctx input_plte)
@@ -966,9 +1018,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `len` | `@size_t` | — |
 | `error` | `@int` | — |
+
+**LMX result type:** `@`.
 
 ```c
 SPNG_API void * spng_get_png_buffer ( spng_ctx * ctx , size_t * len , int * error )
@@ -996,7 +1050,7 @@ if(png_buf == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_get_png_buffer`](../image.lm2#L60837):**
+**Call shape [`spng_get_png_buffer`](../image.lm2#L67822):**
 
 ```lm2
 image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
@@ -1016,8 +1070,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `row_info` | `c.lmx_graphics_libspng_struct_spng_row_info_5b5bfca158` | — |
+| `ctx` | `@spng_ctx` | — |
+| `row_info` | `@struct_spng_row_info` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )
@@ -1047,7 +1103,7 @@ if(ret != SPNG_EOI)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_get_row_info`](../image.lm2#L60490):**
+**Call shape [`spng_get_row_info`](../image.lm2#L68045):**
 
 ```lm2
 image\libspng\spng_get_row_info(input_ctx input_row_info)
@@ -1065,8 +1121,10 @@ Source: [spng.h:473](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
+| `ctx` | `@spng_ctx` | — |
+| `sbit` | `@struct_spng_sbit` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
@@ -1074,7 +1132,7 @@ SPNG_API int spng_get_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_sbit`](../image.lm2#L60502):**
+**Call shape [`spng_get_sbit`](../image.lm2#L68057):**
 
 ```lm2
 image\libspng\spng_get_sbit(input_ctx input_sbit)
@@ -1094,9 +1152,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
-| `n_splt` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `splt` | `@struct_spng_splt` | — |
+| `n_splt` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t * n_splt )
@@ -1104,7 +1164,7 @@ SPNG_API int spng_get_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_splt`](../image.lm2#L60536):**
+**Call shape [`spng_get_splt`](../image.lm2#L68077):**
 
 ```lm2
 image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
@@ -1124,8 +1184,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rendering_intent` | `@c.uint8_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rendering_intent` | `@uint8_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
@@ -1133,7 +1195,7 @@ SPNG_API int spng_get_srgb ( spng_ctx * ctx , uint8_t * rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_srgb`](../image.lm2#L60811):**
+**Call shape [`spng_get_srgb`](../image.lm2#L68221):**
 
 ```lm2
 image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
@@ -1153,9 +1215,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
-| `n_text` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `text` | `@struct_spng_text` | — |
+| `n_text` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_text ( spng_ctx * ctx , struct spng_text * text , uint32_t * n_text )
@@ -1183,7 +1247,7 @@ if(ret == SPNG_ECHUNKAVAIL) /* No text chunks in file */
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_get_text`](../image.lm2#L60564):**
+**Call shape [`spng_get_text`](../image.lm2#L68105):**
 
 ```lm2
 image\libspng\spng_get_text(input_ctx input_text input_n_text)
@@ -1203,8 +1267,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
+| `ctx` | `@spng_ctx` | — |
+| `time` | `@struct_spng_time` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
@@ -1212,7 +1278,7 @@ SPNG_API int spng_get_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_time`](../image.lm2#L60576):**
+**Call shape [`spng_get_time`](../image.lm2#L68131):**
 
 ```lm2
 image\libspng\spng_get_time(input_ctx input_time)
@@ -1232,8 +1298,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
+| `ctx` | `@spng_ctx` | — |
+| `trns` | `@struct_spng_trns` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
@@ -1241,7 +1309,7 @@ SPNG_API int spng_get_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_trns`](../image.lm2#L60594):**
+**Call shape [`spng_get_trns`](../image.lm2#L68149):**
 
 ```lm2
 image\libspng\spng_get_trns(input_ctx input_trns)
@@ -1261,9 +1329,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
-| `n_chunks` | `@c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `n_chunks` | `@uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t * n_chunks )
@@ -1271,7 +1341,7 @@ SPNG_API int spng_get_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape [`spng_get_unknown_chunks`](../image.lm2#L60614):**
+**Call shape [`spng_get_unknown_chunks`](../image.lm2#L68169):**
 
 ```lm2
 image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -1291,8 +1361,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `bkgd` | `c.lmx_graphics_libspng_struct_spng_bkgd_f0085a28ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `bkgd` | `@struct_spng_bkgd` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
@@ -1300,7 +1372,7 @@ SPNG_API int spng_set_bkgd ( spng_ctx * ctx , struct spng_bkgd * bkgd )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_bkgd`](../image.lm2#L60313):**
+**Call shape [`spng_set_bkgd`](../image.lm2#L67868):**
 
 ```lm2
 image\libspng\spng_set_bkgd(input_ctx input_bkgd)
@@ -1320,8 +1392,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm` | `c.lmx_graphics_libspng_struct_spng_chrm_fb484e9445` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm` | `@struct_spng_chrm` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
@@ -1329,7 +1403,7 @@ SPNG_API int spng_set_chrm ( spng_ctx * ctx , struct spng_chrm * chrm )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_chrm`](../image.lm2#L60331):**
+**Call shape [`spng_set_chrm`](../image.lm2#L67886):**
 
 ```lm2
 image\libspng\spng_set_chrm(input_ctx input_chrm)
@@ -1349,8 +1423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chrm_int` | `c.lmx_graphics_libspng_struct_spng_chrm_int_556bab73ae` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chrm_int` | `@struct_spng_chrm_int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_int )
@@ -1358,7 +1434,7 @@ SPNG_API int spng_set_chrm_int ( spng_ctx * ctx , struct spng_chrm_int * chrm_in
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_chrm_int`](../image.lm2#L60349):**
+**Call shape [`spng_set_chrm_int`](../image.lm2#L67904):**
 
 ```lm2
 image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
@@ -1378,9 +1454,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `chunk_size` | `size_t` | — |
 | `cache_size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_chunk_limits ( spng_ctx * ctx , size_t chunk_size , size_t cache_size )
@@ -1408,7 +1486,7 @@ ret = spng_get_ihdr(ctx, &ihdr);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_set_chunk_limits`](../image.lm2#L60865):**
+**Call shape [`spng_set_chunk_limits`](../image.lm2#L68235):**
 
 ```lm2
 image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
@@ -1428,9 +1506,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `critical` | `int` | — |
 | `ancillary` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_crc_action ( spng_ctx * ctx , int critical , int ancillary )
@@ -1458,7 +1538,7 @@ spng_set_chunk_limits(ctx, limit, limit);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_set_crc_action`](../image.lm2#L60692):**
+**Call shape [`spng_set_crc_action`](../image.lm2#L67729):**
 
 ```lm2
 image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
@@ -1478,8 +1558,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `exif` | `c.lmx_graphics_libspng_struct_spng_exif_cc12ae68ed` | — |
+| `ctx` | `@spng_ctx` | — |
+| `exif` | `@struct_spng_exif` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
@@ -1487,7 +1569,7 @@ SPNG_API int spng_set_exif ( spng_ctx * ctx , struct spng_exif * exif )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_exif`](../image.lm2#L60367):**
+**Call shape [`spng_set_exif`](../image.lm2#L67922):**
 
 ```lm2
 image\libspng\spng_set_exif(input_ctx input_exif)
@@ -1507,8 +1589,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
+| `ctx` | `@spng_ctx` | — |
 | `gamma` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
@@ -1516,7 +1600,7 @@ SPNG_API int spng_set_gama ( spng_ctx * ctx , double gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_gama`](../image.lm2#L60678):**
+**Call shape [`spng_set_gama`](../image.lm2#L67687):**
 
 ```lm2
 image\libspng\spng_set_gama(input_ctx input_gamma)
@@ -1536,8 +1620,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `gamma` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `gamma` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
@@ -1545,7 +1631,7 @@ SPNG_API int spng_set_gama_int ( spng_ctx * ctx , uint32_t gamma )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_gama_int`](../image.lm2#L60640):**
+**Call shape [`spng_set_gama_int`](../image.lm2#L68247):**
 
 ```lm2
 image\libspng\spng_set_gama_int(input_ctx input_gamma)
@@ -1565,8 +1651,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `hist` | `c.lmx_graphics_libspng_struct_spng_hist_8ba768fca5` | — |
+| `ctx` | `@spng_ctx` | — |
+| `hist` | `@struct_spng_hist` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
@@ -1574,7 +1662,7 @@ SPNG_API int spng_set_hist ( spng_ctx * ctx , struct spng_hist * hist )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_hist`](../image.lm2#L60385):**
+**Call shape [`spng_set_hist`](../image.lm2#L67940):**
 
 ```lm2
 image\libspng\spng_set_hist(input_ctx input_hist)
@@ -1594,8 +1682,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `iccp` | `c.lmx_graphics_libspng_struct_spng_iccp_9ace9384f7` | — |
+| `ctx` | `@spng_ctx` | — |
+| `iccp` | `@struct_spng_iccp` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
@@ -1603,7 +1693,7 @@ SPNG_API int spng_set_iccp ( spng_ctx * ctx , struct spng_iccp * iccp )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_iccp`](../image.lm2#L60403):**
+**Call shape [`spng_set_iccp`](../image.lm2#L67958):**
 
 ```lm2
 image\libspng\spng_set_iccp(input_ctx input_iccp)
@@ -1623,8 +1713,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `ihdr` | `c.lmx_graphics_libspng_struct_spng_ihdr_b740daceab` | — |
+| `ctx` | `@spng_ctx` | — |
+| `ihdr` | `@struct_spng_ihdr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_ihdr ( spng_ctx * ctx , struct spng_ihdr * ihdr )
@@ -1652,7 +1744,7 @@ ret = spng_encode_image(ctx, image, length, fmt, SPNG_ENCODE_FINALIZE);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_set_ihdr`](../image.lm2#L60421):**
+**Call shape [`spng_set_ihdr`](../image.lm2#L67976):**
 
 ```lm2
 image\libspng\spng_set_ihdr(input_ctx input_ihdr)
@@ -1672,9 +1764,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `width` | `c.uint32_t` | — |
-| `height` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `width` | `uint32_t` | — |
+| `height` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t height )
@@ -1682,7 +1776,7 @@ SPNG_API int spng_set_image_limits ( spng_ctx * ctx , uint32_t width , uint32_t 
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_image_limits`](../image.lm2#L60654):**
+**Call shape [`spng_set_image_limits`](../image.lm2#L68261):**
 
 ```lm2
 image\libspng\spng_set_image_limits(input_ctx input_width input_height)
@@ -1702,8 +1796,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `offs` | `c.lmx_graphics_libspng_struct_spng_offs_82d4b67b7d` | — |
+| `ctx` | `@spng_ctx` | — |
+| `offs` | `@struct_spng_offs` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
@@ -1713,7 +1809,7 @@ Official extensions
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_offs`](../image.lm2#L60441):**
+**Call shape [`spng_set_offs`](../image.lm2#L67996):**
 
 ```lm2
 image\libspng\spng_set_offs(input_ctx input_offs)
@@ -1731,9 +1827,11 @@ Source: [spng.h:525](https://github.com/randy408/libspng/blob/fb768002d428859008
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `option` | `c.lmx_graphics_libspng_enum_spng_option_2d0765c816` | — |
+| `ctx` | `@spng_ctx` | — |
+| `option` | `enum_spng_option` | — |
 | `value` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_option ( spng_ctx * ctx , enum spng_option option , int value )
@@ -1761,7 +1859,7 @@ ihdr.color_type = color_type;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_set_option`](../image.lm2#L60221):**
+**Call shape [`spng_set_option`](../image.lm2#L67701):**
 
 ```lm2
 image\libspng\spng_set_option(input_ctx input_option input_value)
@@ -1781,8 +1879,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `phys` | `c.lmx_graphics_libspng_struct_spng_phys_d2e6904b41` | — |
+| `ctx` | `@spng_ctx` | — |
+| `phys` | `@struct_spng_phys` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
@@ -1790,7 +1890,7 @@ SPNG_API int spng_set_phys ( spng_ctx * ctx , struct spng_phys * phys )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_phys`](../image.lm2#L60459):**
+**Call shape [`spng_set_phys`](../image.lm2#L68014):**
 
 ```lm2
 image\libspng\spng_set_phys(input_ctx input_phys)
@@ -1810,8 +1910,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `plte` | `c.lmx_graphics_libspng_struct_spng_plte_64f6c18f85` | — |
+| `ctx` | `@spng_ctx` | — |
+| `plte` | `@struct_spng_plte` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
@@ -1819,7 +1921,7 @@ SPNG_API int spng_set_plte ( spng_ctx * ctx , struct spng_plte * plte )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_plte`](../image.lm2#L60477):**
+**Call shape [`spng_set_plte`](../image.lm2#L68032):**
 
 ```lm2
 image\libspng\spng_set_plte(input_ctx input_plte)
@@ -1839,9 +1941,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `buf` | `c.lmx_graphics_libspng_readonly_void_6e8e2c5dba` | — |
+| `ctx` | `@spng_ctx` | — |
+| `buf` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t size )
@@ -1849,7 +1953,7 @@ SPNG_API int spng_set_png_buffer ( spng_ctx * ctx , const void * buf , size_t si
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_png_buffer`](../image.lm2#L60249):**
+**Call shape [`spng_set_png_buffer`](../image.lm2#L67629):**
 
 ```lm2
 image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
@@ -1869,8 +1973,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `file` | `@c.FILE` | — |
+| `ctx` | `@spng_ctx` | — |
+| `file` | `@FILE` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_png_file ( spng_ctx * ctx , FILE * file )
@@ -1898,7 +2004,7 @@ if(ret)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_set_png_file`](../image.lm2#L60759):**
+**Call shape [`spng_set_png_file`](../image.lm2#L67755):**
 
 ```lm2
 image\libspng\spng_set_png_file(input_ctx input_file)
@@ -1918,9 +2024,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rw_func` | `@c.spng_rw_fn` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rw_func` | `@spng_rw_fn` | — |
 | `user` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void * user )
@@ -1928,7 +2036,7 @@ SPNG_API int spng_set_png_stream ( spng_ctx * ctx , spng_rw_fn * rw_func , void 
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_png_stream`](../image.lm2#L60773):**
+**Call shape [`spng_set_png_stream`](../image.lm2#L67850):**
 
 ```lm2
 image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
@@ -1948,8 +2056,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `sbit` | `c.lmx_graphics_libspng_struct_spng_sbit_bef3174d50` | — |
+| `ctx` | `@spng_ctx` | — |
+| `sbit` | `@struct_spng_sbit` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
@@ -1957,7 +2067,7 @@ SPNG_API int spng_set_sbit ( spng_ctx * ctx , struct spng_sbit * sbit )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_sbit`](../image.lm2#L60508):**
+**Call shape [`spng_set_sbit`](../image.lm2#L68063):**
 
 ```lm2
 image\libspng\spng_set_sbit(input_ctx input_sbit)
@@ -1977,9 +2087,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `splt` | `c.lmx_graphics_libspng_struct_spng_splt_2d4556bea8` | — |
-| `n_splt` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `splt` | `@struct_spng_splt` | — |
+| `n_splt` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t n_splt )
@@ -1987,7 +2099,7 @@ SPNG_API int spng_set_splt ( spng_ctx * ctx , struct spng_splt * splt , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_splt`](../image.lm2#L60522):**
+**Call shape [`spng_set_splt`](../image.lm2#L68091):**
 
 ```lm2
 image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
@@ -2007,8 +2119,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `rendering_intent` | `c.uint8_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `rendering_intent` | `uint8_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
@@ -2016,7 +2130,7 @@ SPNG_API int spng_set_srgb ( spng_ctx * ctx , uint8_t rendering_intent )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_srgb`](../image.lm2#L60666):**
+**Call shape [`spng_set_srgb`](../image.lm2#L68273):**
 
 ```lm2
 image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
@@ -2036,9 +2150,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `text` | `c.lmx_graphics_libspng_struct_spng_text_1406e39d71` | — |
-| `n_text` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `text` | `@struct_spng_text` | — |
+| `n_text` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t n_text )
@@ -2046,7 +2162,7 @@ SPNG_API int spng_set_text ( spng_ctx * ctx , struct spng_text * text , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_text`](../image.lm2#L60550):**
+**Call shape [`spng_set_text`](../image.lm2#L68119):**
 
 ```lm2
 image\libspng\spng_set_text(input_ctx input_text input_n_text)
@@ -2066,8 +2182,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `time` | `c.lmx_graphics_libspng_struct_spng_time_d8de838f60` | — |
+| `ctx` | `@spng_ctx` | — |
+| `time` | `@struct_spng_time` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
@@ -2075,7 +2193,7 @@ SPNG_API int spng_set_time ( spng_ctx * ctx , struct spng_time * time )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_time`](../image.lm2#L60582):**
+**Call shape [`spng_set_time`](../image.lm2#L68137):**
 
 ```lm2
 image\libspng\spng_set_time(input_ctx input_time)
@@ -2095,8 +2213,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `trns` | `c.lmx_graphics_libspng_struct_spng_trns_0f08a29356` | — |
+| `ctx` | `@spng_ctx` | — |
+| `trns` | `@struct_spng_trns` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
@@ -2104,7 +2224,7 @@ SPNG_API int spng_set_trns ( spng_ctx * ctx , struct spng_trns * trns )
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_trns`](../image.lm2#L60600):**
+**Call shape [`spng_set_trns`](../image.lm2#L68155):**
 
 ```lm2
 image\libspng\spng_set_trns(input_ctx input_trns)
@@ -2124,9 +2244,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.spng_ctx` | — |
-| `chunks` | `c.lmx_graphics_libspng_struct_spng_unknown_chunk_44cc4d77f1` | — |
-| `n_chunks` | `c.uint32_t` | — |
+| `ctx` | `@spng_ctx` | — |
+| `chunks` | `@struct_spng_unknown_chunk` | — |
+| `n_chunks` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chunk * chunks , uint32_t n_chunks )
@@ -2134,7 +2256,7 @@ SPNG_API int spng_set_unknown_chunks ( spng_ctx * ctx , struct spng_unknown_chun
 
 **Native result:** `int`.
 
-**Call shape [`spng_set_unknown_chunks`](../image.lm2#L60628):**
+**Call shape [`spng_set_unknown_chunks`](../image.lm2#L68183):**
 
 ```lm2
 image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
@@ -2155,6 +2277,8 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `err` | `int` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 SPNG_API const char * spng_strerror ( int err )
@@ -2182,7 +2306,7 @@ void *png_buf = NULL;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-2-Clause. Execution: NOT_RUN. Source prerequisites: PNG-файл пользователя.
 
-**Call shape [`spng_strerror`](../image.lm2#L60186):**
+**Call shape [`spng_strerror`](../image.lm2#L67606):**
 
 ```lm2
 image\libspng\spng_strerror(input_err)
@@ -2202,13 +2326,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 SPNG_API const char * spng_version_string ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`spng_version_string`](../image.lm2#L60874):**
+**Call shape [`spng_version_string`](../image.lm2#L68294):**
 
 ```lm2
 image\libspng\spng_version_string()

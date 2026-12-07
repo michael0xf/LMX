@@ -4,6 +4,7 @@ C99Help_extras_quirc:
     []char: component "extras:quirc"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/extras_quirc.lmx"
     []char: methodGuide "help/extras_quirc.md#method-capi_ec93b02db9ed6c17"
     Brief:
@@ -41,7 +42,7 @@ C99Help_extras_quirc:
     ---
     Examples:
         usage:
-            c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
+            @image\code\quirc\const_struct_quirc: q
             return: int
             run:
                 return: image\code\quirc_count(q)
@@ -54,10 +55,10 @@ C99Help_extras_quirc:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Detect no QR grids in a uniform white 32 by 32 image."
         behavior:
-            c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: q
+            @image\code\quirc\const_struct_quirc: q
             return: int
             check:
-                c.lmx_extras_quirc_readonly_struct_quirc_155019fb75: input00_00 q
+                @image\code\quirc\const_struct_quirc: input00_00 q
                 int: actual00 C99Help_extras_quirc\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

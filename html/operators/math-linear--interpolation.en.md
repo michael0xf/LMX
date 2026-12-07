@@ -12,7 +12,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-interpolation"></a>
 ## Curves and interpolation
@@ -27,13 +27,13 @@ Interpolation computes a value between specified points or states. Linear varian
 | `c0`, `c1`, `t0`, `t1` | Bézier control values or Hermite endpoint tangents. |
 | `s`, `prm` | Curve parameter; 0 and 1 correspond to its endpoints. |
 
-- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L16243)
+- [`math\linear\bezier`](../../docs/core_catalog/bindings/math.lm2#L9731)
 
   cubic bezier interpolation
 
   **Result:** B(s)
 
-  **Call shape [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L16243):**
+  **Call shape [`glm_bezier`](../../docs/core_catalog/bindings/math.lm2#L9731):**
 
   ```lm2
   math\linear\cglm\bezier(input_s input_p0 input_c0 input_c1 input_p1)
@@ -45,13 +45,13 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29307a865beabd73).
 
-- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16205)
+- [`math\linear\decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9693)
 
   iterative way to solve cubic equation
 
   **Result:** parameter to use in cubic equation
 
-  **Call shape [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16205):**
+  **Call shape [`glm_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9693):**
 
   ```lm2
   math\linear\cglm\decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
@@ -63,13 +63,13 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c8ec3f316a0e57c).
 
-- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L16280)
+- [`math\linear\hermite`](../../docs/core_catalog/bindings/math.lm2#L9768)
 
   cubic hermite interpolation
 
   **Result:** H(s)
 
-  **Call shape [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L16280):**
+  **Call shape [`glm_hermite`](../../docs/core_catalog/bindings/math.lm2#L9768):**
 
   ```lm2
   math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
@@ -81,9 +81,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cb92558ae20ff7a).
 
-- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252)
+- [`math\linear\glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740)
 
-  **Call shape [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L16252):**
+  **Call shape [`glmc_bezier`](../../docs/core_catalog/bindings/math.lm2#L9740):**
 
   ```lm2
   math\linear\cglm\glmc_bezier(input_s input_p0 input_c0 input_c1 input_p1)
@@ -95,9 +95,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2593c52a3e5822fa).
 
-- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214)
+- [`math\linear\glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9702)
 
-  **Call shape [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L16214):**
+  **Call shape [`glmc_decasteljau`](../../docs/core_catalog/bindings/math.lm2#L9702):**
 
   ```lm2
   math\linear\cglm\glmc_decasteljau(input_prm input_p0 input_c0 input_c1 input_p1)
@@ -109,9 +109,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8f94be680f2e5cb).
 
-- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269)
+- [`math\linear\glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757)
 
-  **Call shape [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L16269):**
+  **Call shape [`glmc_hermite`](../../docs/core_catalog/bindings/math.lm2#L9757):**
 
   ```lm2
   math\linear\cglm\glmc_hermite(input_s input_p0 input_t0 input_t1 input_p1)
@@ -128,9 +128,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
 **Arguments:** `t` — Normalized interpolation progress from 0 to 1; the function returns progress adjusted by the chosen easing curve.
 
-- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332)
+- [`math\linear\ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9831)
 
-  **Call shape [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16332):**
+  **Call shape [`glm_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9831):**
 
   ```lm2
   math\linear\cglm\ease_back_in(input_t)
@@ -142,9 +142,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e2c41fc0087091b).
 
-- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337)
+- [`math\linear\ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836)
 
-  **Call shape [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16337):**
+  **Call shape [`glm_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9836):**
 
   ```lm2
   math\linear\cglm\ease_back_inout(input_t)
@@ -156,9 +156,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ed9529cd1c77d82).
 
-- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342)
+- [`math\linear\ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9841)
 
-  **Call shape [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16342):**
+  **Call shape [`glm_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9841):**
 
   ```lm2
   math\linear\cglm\ease_back_out(input_t)
@@ -170,9 +170,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_64d4da028fa691a7).
 
-- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347)
+- [`math\linear\ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846)
 
-  **Call shape [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16347):**
+  **Call shape [`glm_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L9846):**
 
   ```lm2
   math\linear\cglm\ease_bounce_in(input_t)
@@ -184,9 +184,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ab87f44eb84bfa3).
 
-- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352)
+- [`math\linear\ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9851)
 
-  **Call shape [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16352):**
+  **Call shape [`glm_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L9851):**
 
   ```lm2
   math\linear\cglm\ease_bounce_inout(input_t)
@@ -198,9 +198,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87356b61adac1d88).
 
-- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357)
+- [`math\linear\ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856)
 
-  **Call shape [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16357):**
+  **Call shape [`glm_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L9856):**
 
   ```lm2
   math\linear\cglm\ease_bounce_out(input_t)
@@ -212,9 +212,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5888f5fda82b6fc9).
 
-- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362)
+- [`math\linear\ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9861)
 
-  **Call shape [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16362):**
+  **Call shape [`glm_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L9861):**
 
   ```lm2
   math\linear\cglm\ease_circ_in(input_t)
@@ -226,9 +226,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_340abdb79e1ad28e).
 
-- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367)
+- [`math\linear\ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866)
 
-  **Call shape [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16367):**
+  **Call shape [`glm_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L9866):**
 
   ```lm2
   math\linear\cglm\ease_circ_inout(input_t)
@@ -240,9 +240,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_079ccb46575d1b17).
 
-- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372)
+- [`math\linear\ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9871)
 
-  **Call shape [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16372):**
+  **Call shape [`glm_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L9871):**
 
   ```lm2
   math\linear\cglm\ease_circ_out(input_t)
@@ -254,9 +254,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5ec57a5dcf1bfbc5).
 
-- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377)
+- [`math\linear\ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876)
 
-  **Call shape [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16377):**
+  **Call shape [`glm_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L9876):**
 
   ```lm2
   math\linear\cglm\ease_cubic_in(input_t)
@@ -268,9 +268,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2cafd5ed0cc06366).
 
-- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382)
+- [`math\linear\ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9881)
 
-  **Call shape [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16382):**
+  **Call shape [`glm_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L9881):**
 
   ```lm2
   math\linear\cglm\ease_cubic_inout(input_t)
@@ -282,9 +282,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_925b178434509890).
 
-- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387)
+- [`math\linear\ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886)
 
-  **Call shape [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16387):**
+  **Call shape [`glm_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L9886):**
 
   ```lm2
   math\linear\cglm\ease_cubic_out(input_t)
@@ -296,9 +296,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_200ebe1df9e9bab2).
 
-- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392)
+- [`math\linear\ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9891)
 
-  **Call shape [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16392):**
+  **Call shape [`glm_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L9891):**
 
   ```lm2
   math\linear\cglm\ease_elast_in(input_t)
@@ -310,9 +310,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e70b55c5bdfecfd9).
 
-- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397)
+- [`math\linear\ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896)
 
-  **Call shape [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16397):**
+  **Call shape [`glm_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L9896):**
 
   ```lm2
   math\linear\cglm\ease_elast_inout(input_t)
@@ -324,9 +324,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_306451c26a8c5b6e).
 
-- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402)
+- [`math\linear\ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9901)
 
-  **Call shape [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16402):**
+  **Call shape [`glm_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L9901):**
 
   ```lm2
   math\linear\cglm\ease_elast_out(input_t)
@@ -338,9 +338,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54046c1deb313fdc).
 
-- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407)
+- [`math\linear\ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906)
 
-  **Call shape [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16407):**
+  **Call shape [`glm_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L9906):**
 
   ```lm2
   math\linear\cglm\ease_exp_in(input_t)
@@ -352,9 +352,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fd640ce85d3e725).
 
-- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412)
+- [`math\linear\ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9911)
 
-  **Call shape [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16412):**
+  **Call shape [`glm_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L9911):**
 
   ```lm2
   math\linear\cglm\ease_exp_inout(input_t)
@@ -366,9 +366,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_694fde8021ecf69d).
 
-- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417)
+- [`math\linear\ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916)
 
-  **Call shape [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16417):**
+  **Call shape [`glm_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L9916):**
 
   ```lm2
   math\linear\cglm\ease_exp_out(input_t)
@@ -380,9 +380,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6f678a6583d998e).
 
-- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422)
+- [`math\linear\ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9921)
 
-  **Call shape [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16422):**
+  **Call shape [`glm_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L9921):**
 
   ```lm2
   math\linear\cglm\ease_linear(input_t)
@@ -394,9 +394,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6219389120de322e).
 
-- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427)
+- [`math\linear\ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926)
 
-  **Call shape [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16427):**
+  **Call shape [`glm_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L9926):**
 
   ```lm2
   math\linear\cglm\ease_quad_in(input_t)
@@ -408,9 +408,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e8d68f8f14c671a).
 
-- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432)
+- [`math\linear\ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9931)
 
-  **Call shape [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16432):**
+  **Call shape [`glm_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L9931):**
 
   ```lm2
   math\linear\cglm\ease_quad_inout(input_t)
@@ -422,9 +422,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c8a501157d1fb0f).
 
-- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437)
+- [`math\linear\ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936)
 
-  **Call shape [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16437):**
+  **Call shape [`glm_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L9936):**
 
   ```lm2
   math\linear\cglm\ease_quad_out(input_t)
@@ -436,9 +436,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed96e9c1011e8685).
 
-- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442)
+- [`math\linear\ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9941)
 
-  **Call shape [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16442):**
+  **Call shape [`glm_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L9941):**
 
   ```lm2
   math\linear\cglm\ease_quart_in(input_t)
@@ -450,9 +450,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7d65f62c22300ab5).
 
-- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447)
+- [`math\linear\ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946)
 
-  **Call shape [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16447):**
+  **Call shape [`glm_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L9946):**
 
   ```lm2
   math\linear\cglm\ease_quart_inout(input_t)
@@ -464,9 +464,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e487cb0bde3c873b).
 
-- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452)
+- [`math\linear\ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9951)
 
-  **Call shape [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16452):**
+  **Call shape [`glm_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L9951):**
 
   ```lm2
   math\linear\cglm\ease_quart_out(input_t)
@@ -478,9 +478,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91e7df476906ec14).
 
-- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457)
+- [`math\linear\ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956)
 
-  **Call shape [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16457):**
+  **Call shape [`glm_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L9956):**
 
   ```lm2
   math\linear\cglm\ease_quint_in(input_t)
@@ -492,9 +492,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af6f3f42da76bc15).
 
-- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462)
+- [`math\linear\ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9961)
 
-  **Call shape [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16462):**
+  **Call shape [`glm_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L9961):**
 
   ```lm2
   math\linear\cglm\ease_quint_inout(input_t)
@@ -506,9 +506,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e96bd090d2c444ea).
 
-- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467)
+- [`math\linear\ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966)
 
-  **Call shape [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16467):**
+  **Call shape [`glm_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L9966):**
 
   ```lm2
   math\linear\cglm\ease_quint_out(input_t)
@@ -520,9 +520,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81970078eac2c152).
 
-- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472)
+- [`math\linear\ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9971)
 
-  **Call shape [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16472):**
+  **Call shape [`glm_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L9971):**
 
   ```lm2
   math\linear\cglm\ease_sine_in(input_t)
@@ -534,9 +534,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d58102802de3b944).
 
-- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477)
+- [`math\linear\ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976)
 
-  **Call shape [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16477):**
+  **Call shape [`glm_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L9976):**
 
   ```lm2
   math\linear\cglm\ease_sine_inout(input_t)
@@ -548,9 +548,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dff78f579de98bf8).
 
-- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482)
+- [`math\linear\ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9981)
 
-  **Call shape [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16482):**
+  **Call shape [`glm_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L9981):**
 
   ```lm2
   math\linear\cglm\ease_sine_out(input_t)
@@ -562,9 +562,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_994741cc757dff8e).
 
-- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487)
+- [`math\linear\glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986)
 
-  **Call shape [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L16487):**
+  **Call shape [`glmc_ease_back_in`](../../docs/core_catalog/bindings/math.lm2#L9986):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_in(input_t)
@@ -576,9 +576,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb1e642ad4fd998b).
 
-- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492)
+- [`math\linear\glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9991)
 
-  **Call shape [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L16492):**
+  **Call shape [`glmc_ease_back_inout`](../../docs/core_catalog/bindings/math.lm2#L9991):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_inout(input_t)
@@ -590,9 +590,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a4a5b878c8802db).
 
-- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497)
+- [`math\linear\glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996)
 
-  **Call shape [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L16497):**
+  **Call shape [`glmc_ease_back_out`](../../docs/core_catalog/bindings/math.lm2#L9996):**
 
   ```lm2
   math\linear\cglm\glmc_ease_back_out(input_t)
@@ -604,9 +604,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93a25bf54226322b).
 
-- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502)
+- [`math\linear\glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L10001)
 
-  **Call shape [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L16502):**
+  **Call shape [`glmc_ease_bounce_in`](../../docs/core_catalog/bindings/math.lm2#L10001):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_in(input_t)
@@ -618,9 +618,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0819e51dedbef0f5).
 
-- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507)
+- [`math\linear\glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006)
 
-  **Call shape [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L16507):**
+  **Call shape [`glmc_ease_bounce_inout`](../../docs/core_catalog/bindings/math.lm2#L10006):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_inout(input_t)
@@ -632,9 +632,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6c891f0f0bdbc4e).
 
-- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512)
+- [`math\linear\glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L10011)
 
-  **Call shape [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L16512):**
+  **Call shape [`glmc_ease_bounce_out`](../../docs/core_catalog/bindings/math.lm2#L10011):**
 
   ```lm2
   math\linear\cglm\glmc_ease_bounce_out(input_t)
@@ -646,9 +646,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f71402d3b203029).
 
-- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517)
+- [`math\linear\glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016)
 
-  **Call shape [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L16517):**
+  **Call shape [`glmc_ease_circ_in`](../../docs/core_catalog/bindings/math.lm2#L10016):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_in(input_t)
@@ -660,9 +660,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf932f397cf10ec5).
 
-- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522)
+- [`math\linear\glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L10021)
 
-  **Call shape [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L16522):**
+  **Call shape [`glmc_ease_circ_inout`](../../docs/core_catalog/bindings/math.lm2#L10021):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_inout(input_t)
@@ -674,9 +674,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd0db4061538426e).
 
-- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527)
+- [`math\linear\glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026)
 
-  **Call shape [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L16527):**
+  **Call shape [`glmc_ease_circ_out`](../../docs/core_catalog/bindings/math.lm2#L10026):**
 
   ```lm2
   math\linear\cglm\glmc_ease_circ_out(input_t)
@@ -688,9 +688,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f037b60651976f33).
 
-- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532)
+- [`math\linear\glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L10031)
 
-  **Call shape [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L16532):**
+  **Call shape [`glmc_ease_cubic_in`](../../docs/core_catalog/bindings/math.lm2#L10031):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_in(input_t)
@@ -702,9 +702,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bdc0cd6fbc1fe19e).
 
-- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537)
+- [`math\linear\glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036)
 
-  **Call shape [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L16537):**
+  **Call shape [`glmc_ease_cubic_inout`](../../docs/core_catalog/bindings/math.lm2#L10036):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_inout(input_t)
@@ -716,9 +716,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87b2da0faa39f9bb).
 
-- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542)
+- [`math\linear\glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L10041)
 
-  **Call shape [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L16542):**
+  **Call shape [`glmc_ease_cubic_out`](../../docs/core_catalog/bindings/math.lm2#L10041):**
 
   ```lm2
   math\linear\cglm\glmc_ease_cubic_out(input_t)
@@ -730,9 +730,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f88584acbf00fe8).
 
-- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547)
+- [`math\linear\glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046)
 
-  **Call shape [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L16547):**
+  **Call shape [`glmc_ease_elast_in`](../../docs/core_catalog/bindings/math.lm2#L10046):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_in(input_t)
@@ -744,9 +744,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7a8ee8a67255ec5).
 
-- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552)
+- [`math\linear\glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L10051)
 
-  **Call shape [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L16552):**
+  **Call shape [`glmc_ease_elast_inout`](../../docs/core_catalog/bindings/math.lm2#L10051):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_inout(input_t)
@@ -758,9 +758,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93dd516f62b23c29).
 
-- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557)
+- [`math\linear\glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056)
 
-  **Call shape [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L16557):**
+  **Call shape [`glmc_ease_elast_out`](../../docs/core_catalog/bindings/math.lm2#L10056):**
 
   ```lm2
   math\linear\cglm\glmc_ease_elast_out(input_t)
@@ -772,9 +772,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57e8c03f2c445542).
 
-- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562)
+- [`math\linear\glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L10061)
 
-  **Call shape [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L16562):**
+  **Call shape [`glmc_ease_exp_in`](../../docs/core_catalog/bindings/math.lm2#L10061):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_in(input_t)
@@ -786,9 +786,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_508323389f518d34).
 
-- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567)
+- [`math\linear\glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066)
 
-  **Call shape [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L16567):**
+  **Call shape [`glmc_ease_exp_inout`](../../docs/core_catalog/bindings/math.lm2#L10066):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_inout(input_t)
@@ -800,9 +800,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f438f8228377a74).
 
-- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572)
+- [`math\linear\glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L10071)
 
-  **Call shape [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L16572):**
+  **Call shape [`glmc_ease_exp_out`](../../docs/core_catalog/bindings/math.lm2#L10071):**
 
   ```lm2
   math\linear\cglm\glmc_ease_exp_out(input_t)
@@ -814,9 +814,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f46f6ec7607d258).
 
-- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577)
+- [`math\linear\glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076)
 
-  **Call shape [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L16577):**
+  **Call shape [`glmc_ease_linear`](../../docs/core_catalog/bindings/math.lm2#L10076):**
 
   ```lm2
   math\linear\cglm\glmc_ease_linear(input_t)
@@ -828,7 +828,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_818f8db0d319d7c5).
 
-- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16582)
+- [`math\linear\glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L10081)
 
   **LMX example:**
 
@@ -838,7 +838,7 @@ Interpolation computes a value between specified points or states. Linear varian
 
   Source-grounded example from the component help. Expected result: 0.0. Execution: NOT_RUN.
 
-  **Call shape [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L16582):**
+  **Call shape [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/math.lm2#L10081):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_in(input_t)
@@ -850,9 +850,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_849d06d403a165fa).
 
-- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587)
+- [`math\linear\glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086)
 
-  **Call shape [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L16587):**
+  **Call shape [`glmc_ease_quad_inout`](../../docs/core_catalog/bindings/math.lm2#L10086):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_inout(input_t)
@@ -864,9 +864,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dfbf8b6a6aea0863).
 
-- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592)
+- [`math\linear\glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L10091)
 
-  **Call shape [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L16592):**
+  **Call shape [`glmc_ease_quad_out`](../../docs/core_catalog/bindings/math.lm2#L10091):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quad_out(input_t)
@@ -878,9 +878,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e8d9bfc22649a08).
 
-- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597)
+- [`math\linear\glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096)
 
-  **Call shape [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L16597):**
+  **Call shape [`glmc_ease_quart_in`](../../docs/core_catalog/bindings/math.lm2#L10096):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_in(input_t)
@@ -892,9 +892,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c339ed8a1a866186).
 
-- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602)
+- [`math\linear\glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L10101)
 
-  **Call shape [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L16602):**
+  **Call shape [`glmc_ease_quart_inout`](../../docs/core_catalog/bindings/math.lm2#L10101):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_inout(input_t)
@@ -906,9 +906,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bde3b6a92c5d65ef).
 
-- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607)
+- [`math\linear\glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106)
 
-  **Call shape [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L16607):**
+  **Call shape [`glmc_ease_quart_out`](../../docs/core_catalog/bindings/math.lm2#L10106):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quart_out(input_t)
@@ -920,9 +920,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1622f648633701c).
 
-- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612)
+- [`math\linear\glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L10111)
 
-  **Call shape [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L16612):**
+  **Call shape [`glmc_ease_quint_in`](../../docs/core_catalog/bindings/math.lm2#L10111):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_in(input_t)
@@ -934,9 +934,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f248b1495f6ba113).
 
-- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617)
+- [`math\linear\glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116)
 
-  **Call shape [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L16617):**
+  **Call shape [`glmc_ease_quint_inout`](../../docs/core_catalog/bindings/math.lm2#L10116):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_inout(input_t)
@@ -948,9 +948,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d2c9a7d1df50ea02).
 
-- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622)
+- [`math\linear\glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L10121)
 
-  **Call shape [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L16622):**
+  **Call shape [`glmc_ease_quint_out`](../../docs/core_catalog/bindings/math.lm2#L10121):**
 
   ```lm2
   math\linear\cglm\glmc_ease_quint_out(input_t)
@@ -962,9 +962,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_07bb368566699afc).
 
-- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627)
+- [`math\linear\glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126)
 
-  **Call shape [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L16627):**
+  **Call shape [`glmc_ease_sine_in`](../../docs/core_catalog/bindings/math.lm2#L10126):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_in(input_t)
@@ -976,9 +976,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_377144a400ee514f).
 
-- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632)
+- [`math\linear\glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L10131)
 
-  **Call shape [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L16632):**
+  **Call shape [`glmc_ease_sine_inout`](../../docs/core_catalog/bindings/math.lm2#L10131):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_inout(input_t)
@@ -990,9 +990,9 @@ Interpolation computes a value between specified points or states. Linear varian
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9cc4a623fe9f428a).
 
-- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637)
+- [`math\linear\glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
-  **Call shape [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L16637):**
+  **Call shape [`glmc_ease_sine_out`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
   math\linear\cglm\glmc_ease_sine_out(input_t)
@@ -1032,7 +1032,7 @@ Native inputs of this example:
 
 The check expects the native result: `0.25`.
 
-[LMX example](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L45) · [LMX test](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L57)
+[LMX example](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L46) · [LMX test](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L58)
 
 Test execution status: `NOT_RUN`.
 
@@ -1053,11 +1053,11 @@ The source checks cover these cases:
 | `edge0`, `edge1`, `x` | Transition bounds and the `smoothstep` input. |
 | `s`, `m`, `c` | Cubic polynomial parameter, 4 × 4 basis matrix and four-component coefficient vector. |
 
-- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L16033)
+- [`math\linear\lerp`](../../docs/core_catalog/bindings/math.lm2#L9521)
 
   linear interpolation between two numbers
 
-  **Call shape [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L16033):**
+  **Call shape [`glm_lerp`](../../docs/core_catalog/bindings/math.lm2#L9521):**
 
   ```lm2
   math\linear\cglm\lerp(input_from input_to input_t)
@@ -1069,11 +1069,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_744619505f372cd6).
 
-- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L16041)
+- [`math\linear\lerpc`](../../docs/core_catalog/bindings/math.lm2#L9529)
 
   clamped linear interpolation between two numbers
 
-  **Call shape [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L16041):**
+  **Call shape [`glm_lerpc`](../../docs/core_catalog/bindings/math.lm2#L9529):**
 
   ```lm2
   math\linear\cglm\lerpc(input_from input_to input_t)
@@ -1085,13 +1085,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4b83525dc3083b0).
 
-- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L26805)
+- [`math\linear\smc`](../../docs/core_catalog/bindings/math.lm2#L14846)
 
   helper function to calculate S*M*C multiplication for curves
 
   **Result:** B(s)
 
-  **Call shape [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L26805):**
+  **Call shape [`glm_smc`](../../docs/core_catalog/bindings/math.lm2#L14846):**
 
   ```lm2
   math\linear\cglm\smc(input_s input_m input_c)
@@ -1103,11 +1103,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cad37128030a853b).
 
-- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L16643)
+- [`math\linear\smooth`](../../docs/core_catalog/bindings/math.lm2#L10142)
 
   smooth Hermite interpolation
 
-  **Call shape [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L16643):**
+  **Call shape [`glm_smooth`](../../docs/core_catalog/bindings/math.lm2#L10142):**
 
   ```lm2
   math\linear\cglm\smooth(input_t)
@@ -1119,11 +1119,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e51ea6d73151c72).
 
-- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L16049)
+- [`math\linear\smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9537)
 
   smoothstep interpolation between two numbers
 
-  **Call shape [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L16049):**
+  **Call shape [`glm_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L9537):**
 
   ```lm2
   math\linear\cglm\smoothinterp(input_from input_to input_t)
@@ -1135,11 +1135,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fddfe96e24e427dc).
 
-- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L16057)
+- [`math\linear\smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9545)
 
   clamped smoothstep interpolation between two numbers
 
-  **Call shape [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L16057):**
+  **Call shape [`glm_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L9545):**
 
   ```lm2
   math\linear\cglm\smoothinterpc(input_from input_to input_t)
@@ -1151,11 +1151,11 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8a3ef94627bef78).
 
-- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15927)
+- [`math\linear\smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9415)
 
   threshold function with a smooth transition (according to OpenCL specs)
 
-  **Call shape [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L15927):**
+  **Call shape [`glm_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L9415):**
 
   ```lm2
   math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
@@ -1167,9 +1167,9 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_316578ab151b1047).
 
-- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796)
+- [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 
-  **Call shape [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L26796):**
+  **Call shape [`glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837):**
 
   ```lm2
   math\linear\cglm\glmc_smc(input_s input_m input_c)
@@ -1181,13 +1181,13 @@ The source checks cover these cases:
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_35b0e2bfa006d019).
 
-- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L26821)
+- [`math\linear\glms_smc`](../../docs/core_catalog/bindings/math.lm2#L14862)
 
   helper function to calculate S*M*C multiplication for curves
 
   **Result:** B(s)
 
-  **Call shape [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L26821):**
+  **Call shape [`glms_smc`](../../docs/core_catalog/bindings/math.lm2#L14862):**
 
   ```lm2
   math\linear\cglm\glms_smc(input_s input_m input_c)

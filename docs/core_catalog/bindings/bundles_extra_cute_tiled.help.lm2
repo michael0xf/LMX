@@ -4,6 +4,7 @@ C99Help_bundles_extra_cute_tiled:
     []char: component "bundles_extra:cute_tiled"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/bundles_extra_cute_tiled.lmx"
     []char: methodGuide "help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845"
     Brief:
@@ -76,10 +77,10 @@ C99Help_bundles_extra_cute_tiled:
             []char: sha256 "9e050b42d5f9c929d5834d2eee7907156d511a142bdd0d77b2dfee094902b733"
         local002:
             []char: file "document.lm2"
-            int: line 60741
+            int: line 66642
             []char: role "Source of this example and its expected behavior; not the LMX test entry."
             []char: note "Authoritative grouped scalar adapter DATA and method body, including the scalar return type."
-            []char: sha256 "8a5c5066c6267dee717ffbd7f430fdede6c5c593bad4fbf5e719da81f155a39a"
+            []char: sha256 "052512bdf4f9ddcc1813802b4ce6e7f9c3fc485764cc69e2aeeae868adbad99c"
         upstream000:
             []char: url "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
             []char: review "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."

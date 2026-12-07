@@ -4,6 +4,7 @@ C99Help_graphics_microui:
     []char: component "graphics:microui"
     []char: revision "2026-12-06"
     []char: adapterFile "ui.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_microui.lmx"
     []char: methodGuide "help/graphics_microui.md#method-capi_05763b940ffc14fe"
     Brief:
@@ -43,8 +44,8 @@ C99Help_graphics_microui:
     ---
     Examples:
         usage:
-            @c.mu_Context: ctx
-            c.mu_Rect: r
+            @ui\microui\mu_Context: ctx
+            ui\microui\mu_Rect: r
             return: int
             run:
                 return: ui\mu_check_clip(ctx r)
@@ -57,12 +58,12 @@ C99Help_graphics_microui:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Classify rectangle [20,20,2,2] against the current clip [0,0,10,10] as fully clipped."
         behavior:
-            @c.mu_Context: ctx
-            c.mu_Rect: r
+            @ui\microui\mu_Context: ctx
+            ui\microui\mu_Rect: r
             return: int
             check:
-                @c.mu_Context: input00_00 ctx
-                c.mu_Rect: input00_01 r
+                @ui\microui\mu_Context: input00_00 ctx
+                ui\microui\mu_Rect: input00_01 r
                 int: actual00 C99Help_graphics_microui\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (2)
                     return: 0

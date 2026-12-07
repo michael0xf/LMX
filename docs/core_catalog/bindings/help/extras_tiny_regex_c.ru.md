@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `re_t`.
 
 ```c
 re_t re_compile ( const char * pattern )
@@ -21,9 +23,9 @@ re_t re_compile ( const char * pattern )
 
 Скомпилируйте шаблон string регулярного выражения в array regex_t.
 
-**Native result:** `re_t`.
+**Нативный результат:** `re_t`.
 
-**Форма вызова [`re_compile`](../text.lm2#L8313):**
+**Форма вызова [`re_compile`](../text.lm2#L9574):**
 
 ```lm2
 text\tiny_regex_c\re_compile(input_pattern)
@@ -41,9 +43,11 @@ text\tiny_regex_c\re_compile(input_pattern)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
-| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `const_char_ptr` | — |
+| `text` | `const_char_ptr` | — |
 | `matchlength` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int re_match ( const char * pattern , const char * text , int * matchlength )
@@ -53,9 +57,9 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 
 Публичные function:
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`re_match`](../text.lm2#L8328):**
+**Форма вызова [`re_match`](../text.lm2#L9589):**
 
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
@@ -73,9 +77,11 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pattern` | `c.re_t` | — |
-| `text` | `c.lmx_extras_tiny_regex_c_readonly_char_778fcfd601` | — |
+| `pattern` | `re_t` | — |
+| `text` | `const_char_ptr` | — |
 | `matchlength` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int re_matchp ( re_t pattern , const char * text , int * matchlength )
@@ -83,9 +89,9 @@ int re_matchp ( re_t pattern , const char * text , int * matchlength )
 
 Найдите совпадения скомпилированного шаблона внутри текста.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`re_matchp`](../text.lm2#L8343):**
+**Форма вызова [`re_matchp`](../text.lm2#L9604):**
 
 ```lm2
 text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)

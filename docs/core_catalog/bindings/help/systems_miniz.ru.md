@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `adler` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 static mz_ulong adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
 ```
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`adler32`](../archive.lm2#L7338):**
+**Форма вызова [`adler32`](../archive.lm2#L8833):**
 
 ```lm2
 archive\miniz\adler32(input_adler input_ptr input_buf_len)
@@ -43,18 +45,20 @@ archive\miniz\adler32(input_adler input_ptr input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress`](../archive.lm2#L7175):**
+**Форма вызова [`compress`](../archive.lm2#L9844):**
 
 ```lm2
 archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -74,19 +78,21 @@ archive\miniz\compress(input_pDest input_pDest_len input_pSource input_source_le
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`compress2`](../archive.lm2#L7150):**
+**Форма вызова [`compress2`](../archive.lm2#L9888):**
 
 ```lm2
 archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -106,15 +112,17 @@ archive\miniz\compress2(input_pDest input_pDest_len input_pSource input_source_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_len` | `c.mz_ulong` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 static mz_ulong compressBound ( mz_ulong source_len )
 ```
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`compressBound`](../archive.lm2#L6839):**
+**Форма вызова [`compressBound`](../archive.lm2#L10094):**
 
 ```lm2
 archive\miniz\compressBound(input_source_len)
@@ -134,17 +142,19 @@ archive\miniz\compressBound(input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `crc` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 static mz_ulong crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
 ```
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`crc32`](../archive.lm2#L7359):**
+**Форма вызова [`crc32`](../archive.lm2#L8854):**
 
 ```lm2
 archive\miniz\crc32(input_crc input_ptr input_buf_len)
@@ -164,16 +174,18 @@ archive\miniz\crc32(input_crc input_ptr input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
+| `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int deflate ( mz_streamp pStream , int flush )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflate`](../archive.lm2#L7233):**
+**Форма вызова [`deflate`](../archive.lm2#L8692):**
 
 ```lm2
 archive\miniz\deflate(input_pStream input_flush)
@@ -191,16 +203,18 @@ archive\miniz\deflate(input_pStream input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pStream` | `mz_streamp` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 static mz_ulong deflateBound ( mz_streamp pStream , mz_ulong source_len )
 ```
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`deflateBound`](../archive.lm2#L7213):**
+**Форма вызова [`deflateBound`](../archive.lm2#L8811):**
 
 ```lm2
 archive\miniz\deflateBound(input_pStream input_source_len)
@@ -220,15 +234,17 @@ archive\miniz\deflateBound(input_pStream input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int deflateEnd ( mz_streamp pStream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateEnd`](../archive.lm2#L6776):**
+**Форма вызова [`deflateEnd`](../archive.lm2#L9971):**
 
 ```lm2
 archive\miniz\deflateEnd(input_pStream)
@@ -248,8 +264,10 @@ archive\miniz\deflateEnd(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | Должно находиться в диапазоне [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. Level 1 включает специальную compression function, оптимизированную для скорости, а не степени сжатия. Сейчас она доступна только при определённых MINIZ_USE_UNALIGNED_LOADS_AND_STORES и MINIZ_LITTLE_ENDIAN. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int deflateInit ( mz_streamp pStream , int level )
@@ -257,9 +275,9 @@ static int deflateInit ( mz_streamp pStream , int level )
 
 Совместимость с zlib API. См. вызываемые function для документации.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateInit`](../archive.lm2#L7267):**
+**Форма вызова [`deflateInit`](../archive.lm2#L8740):**
 
 ```lm2
 archive\miniz\deflateInit(input_pStream input_level)
@@ -277,20 +295,22 @@ archive\miniz\deflateInit(input_pStream input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
 | `mem_level` | `int` | — |
 | `strategy` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 static int deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateInit2`](../archive.lm2#L7313):**
+**Форма вызова [`deflateInit2`](../archive.lm2#L8788):**
 
 ```lm2
 archive\miniz\deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -310,15 +330,17 @@ archive\miniz\deflateInit2(input_pStream input_level input_method input_window_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int deflateReset ( mz_streamp pStream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`deflateReset`](../archive.lm2#L6781):**
+**Форма вызова [`deflateReset`](../archive.lm2#L9976):**
 
 ```lm2
 archive\miniz\deflateReset(input_pStream)
@@ -338,16 +360,18 @@ archive\miniz\deflateReset(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
+| `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int inflate ( mz_streamp pStream , int flush )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflate`](../archive.lm2#L7239):**
+**Форма вызова [`inflate`](../archive.lm2#L8703):**
 
 ```lm2
 archive\miniz\inflate(input_pStream input_flush)
@@ -365,15 +389,17 @@ archive\miniz\inflate(input_pStream input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int inflateEnd ( mz_streamp pStream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateEnd`](../archive.lm2#L6786):**
+**Форма вызова [`inflateEnd`](../archive.lm2#L9981):**
 
 ```lm2
 archive\miniz\inflateEnd(input_pStream)
@@ -393,7 +419,9 @@ archive\miniz\inflateEnd(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int inflateInit ( mz_streamp pStream )
@@ -401,9 +429,9 @@ static int inflateInit ( mz_streamp pStream )
 
 Совместимость с zlib API. См. вызываемые function для документации.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateInit`](../archive.lm2#L6792):**
+**Форма вызова [`inflateInit`](../archive.lm2#L9987):**
 
 ```lm2
 archive\miniz\inflateInit(input_pStream)
@@ -421,16 +449,18 @@ archive\miniz\inflateInit(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `window_bits` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int inflateInit2 ( mz_streamp pStream , int window_bits )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateInit2`](../archive.lm2#L7285):**
+**Форма вызова [`inflateInit2`](../archive.lm2#L8760):**
 
 ```lm2
 archive\miniz\inflateInit2(input_pStream input_window_bits)
@@ -450,15 +480,17 @@ archive\miniz\inflateInit2(input_pStream input_window_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int inflateReset ( mz_streamp pStream )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`inflateReset`](../archive.lm2#L6797):**
+**Форма вызова [`inflateReset`](../archive.lm2#L9992):**
 
 ```lm2
 archive\miniz\inflateReset(input_pStream)
@@ -482,13 +514,15 @@ archive\miniz\inflateReset(input_pStream)
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern MINIZ_EXPORT void * miniz_def_alloc_func ( void * opaque , size_t items , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`miniz_def_alloc_func`](../archive.lm2#L7426):**
+**Форма вызова [`miniz_def_alloc_func`](../archive.lm2#L8921):**
 
 ```lm2
 archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
@@ -515,9 +549,9 @@ archive\miniz\miniz_def_alloc_func(input_opaque input_items input_size)
 extern MINIZ_EXPORT void miniz_def_free_func ( void * opaque , void * address )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`miniz_def_free_func`](../archive.lm2#L8370):**
+**Форма вызова [`miniz_def_free_func`](../archive.lm2#L10210):**
 
 ```lm2
 archive\miniz\miniz_def_free_func(input_opaque input_address)
@@ -542,13 +576,15 @@ archive\miniz\miniz_def_free_func(input_opaque input_address)
 | `items` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 extern MINIZ_EXPORT void * miniz_def_realloc_func ( void * opaque , void * address , size_t items , size_t size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`miniz_def_realloc_func`](../archive.lm2#L7383):**
+**Форма вызова [`miniz_def_realloc_func`](../archive.lm2#L8878):**
 
 ```lm2
 archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items input_size)
@@ -568,9 +604,11 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `adler` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `adler` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
@@ -580,9 +618,9 @@ mz_adler32() возвращает исходное значение adler-32, к
 
 ------------------- API в стиле zlib
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`mz_adler32`](../archive.lm2#L7346):**
+**Форма вызова [`mz_adler32`](../archive.lm2#L8841):**
 
 ```lm2
 archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
@@ -600,10 +638,12 @@ archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -611,9 +651,9 @@ MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , co
 
 Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_compress`](../archive.lm2#L7184):**
+**Форма вызова [`mz_compress`](../archive.lm2#L9853):**
 
 ```lm2
 archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -631,19 +671,21 @@ archive\miniz\mz_compress(input_pDest input_pDest_len input_pSource input_source
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
 | `level` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_compress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len , int level )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_compress2`](../archive.lm2#L7159):**
+**Форма вызова [`mz_compress2`](../archive.lm2#L9897):**
 
 ```lm2
 archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_source_len input_level)
@@ -663,7 +705,9 @@ archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_sourc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source_len` | `c.mz_ulong` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
@@ -671,9 +715,9 @@ MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
 
 mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`mz_compressBound`](../archive.lm2#L6846):**
+**Форма вызова [`mz_compressBound`](../archive.lm2#L10101):**
 
 ```lm2
 archive\miniz\mz_compressBound(input_source_len)
@@ -691,9 +735,11 @@ archive\miniz\mz_compressBound(input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.mz_ulong` | — |
-| `ptr` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
+| `crc` | `mz_ulong` | — |
+| `ptr` | `const_uchar_ptr` | — |
 | `buf_len` | `size_t` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
@@ -701,9 +747,9 @@ MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size
 
 mz_crc32() возвращает исходное значение CRC-32 , которое будет использоваться при вызове с ptr==NULL.
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`mz_crc32`](../archive.lm2#L7367):**
+**Форма вызова [`mz_crc32`](../archive.lm2#L8862):**
 
 ```lm2
 archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
@@ -721,8 +767,10 @@ archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
+| `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_PARTIAL_FLUSH/MZ_SYNC_FLUSH, MZ_FULL_FLUSH или MZ_FINISH. |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
@@ -730,9 +778,9 @@ MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
 
 MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_deflate`](../archive.lm2#L7247):**
+**Форма вызова [`mz_deflate`](../archive.lm2#L8713):**
 
 ```lm2
 archive\miniz\mz_deflate(input_pStream input_flush)
@@ -750,8 +798,10 @@ archive\miniz\mz_deflate(input_pStream input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pStream` | `mz_streamp` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `mz_ulong`.
 
 ```c
 MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len )
@@ -759,9 +809,9 @@ MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len
 
 mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
 
-**Native result:** `mz_ulong`.
+**Нативный результат:** `mz_ulong`.
 
-**Форма вызова [`mz_deflateBound`](../archive.lm2#L7221):**
+**Форма вызова [`mz_deflateBound`](../archive.lm2#L8819):**
 
 ```lm2
 archive\miniz\mz_deflateBound(input_pStream input_source_len)
@@ -779,7 +829,9 @@ archive\miniz\mz_deflateBound(input_pStream input_source_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
@@ -787,9 +839,9 @@ MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
 
 MZ_STREAM_ERROR, если stream фиктивный.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_deflateEnd`](../archive.lm2#L6803):**
+**Форма вызова [`mz_deflateEnd`](../archive.lm2#L9998):**
 
 ```lm2
 archive\miniz\mz_deflateEnd(input_pStream)
@@ -807,8 +859,10 @@ archive\miniz\mz_deflateEnd(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | Должно находиться в диапазоне [MZ_NO_COMPRESSION, MZ_BEST_COMPRESSION]. Level 1 включает специальную compression function, оптимизированную для скорости, а не степени сжатия. Сейчас она доступна только при определённых MINIZ_USE_UNALIGNED_LOADS_AND_STORES и MINIZ_LITTLE_ENDIAN. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
@@ -816,9 +870,9 @@ MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
 
 MZ_MEM_ERROR Недостаточно memory.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_deflateInit`](../archive.lm2#L7274):**
+**Форма вызова [`mz_deflateInit`](../archive.lm2#L8749):**
 
 ```lm2
 archive\miniz\mz_deflateInit(input_pStream input_level)
@@ -836,12 +890,14 @@ archive\miniz\mz_deflateInit(input_pStream input_level)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `level` | `int` | — |
 | `method` | `int` | — |
 | `window_bits` | `int` | — |
 | `mem_level` | `int` | — |
 | `strategy` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
@@ -849,9 +905,9 @@ MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method ,
 
 mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_deflateInit2`](../archive.lm2#L7324):**
+**Форма вызова [`mz_deflateInit2`](../archive.lm2#L8799):**
 
 ```lm2
 archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_window_bits input_mem_level input_strategy)
@@ -869,7 +925,9 @@ archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_windo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
@@ -877,9 +935,9 @@ MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
 
 Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_deflateReset`](../archive.lm2#L6810):**
+**Форма вызова [`mz_deflateReset`](../archive.lm2#L10005):**
 
 ```lm2
 archive\miniz\mz_deflateReset(input_pStream)
@@ -899,15 +957,17 @@ archive\miniz\mz_deflateReset(input_pStream)
 |---|---|---|
 | `err` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 MINIZ_EXPORT const char * mz_error ( int err )
 ```
 
 Возвращает строковое описание указанного error code или NULL, если error code недействителен.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mz_error`](../archive.lm2#L6867):**
+**Форма вызова [`mz_error`](../archive.lm2#L8431):**
 
 ```lm2
 archive\miniz\mz_error(input_err)
@@ -933,9 +993,9 @@ MINIZ_EXPORT void mz_free ( void * p )
 
 mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mz_free`](../archive.lm2#L8380):**
+**Форма вызова [`mz_free`](../archive.lm2#L10220):**
 
 ```lm2
 archive\miniz\mz_free(input_p)
@@ -953,8 +1013,10 @@ archive\miniz\mz_free(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
+| `pStream` | `mz_streamp` | Stream для чтения и записи. Нужно инициализировать/обновлять поля next_in, avail_in, next_out и avail_out. flush может быть MZ_NO_FLUSH, MZ_SYNC_FLUSH или MZ_FINISH. Если при первом вызове flush равен MZ_FINISH, предполагается, что input buffer и output buffer вмещают весь stream для распаковки за один вызов; это немного быстрее. MZ_FINISH означает, что кроме уже находящихся в input buffer source bytes больше нет, а output buffer вмещает все оставшиеся распакованные данные. |
 | `flush` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
@@ -962,9 +1024,9 @@ MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
 
 с большим количеством входных данных или с большим количеством места в output buffer (кроме случаев использования декомпрессии однократного вызова, описанной выше).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_inflate`](../archive.lm2#L7255):**
+**Форма вызова [`mz_inflate`](../archive.lm2#L8726):**
 
 ```lm2
 archive\miniz\mz_inflate(input_pStream input_flush)
@@ -982,7 +1044,9 @@ archive\miniz\mz_inflate(input_pStream input_flush)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
@@ -990,9 +1054,9 @@ MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
 
 Деинициализирует декомпрессор.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_inflateEnd`](../archive.lm2#L6816):**
+**Форма вызова [`mz_inflateEnd`](../archive.lm2#L10011):**
 
 ```lm2
 archive\miniz\mz_inflateEnd(input_pStream)
@@ -1010,7 +1074,9 @@ archive\miniz\mz_inflateEnd(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
@@ -1018,9 +1084,9 @@ MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
 
 Инициализирует декомпрессор.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_inflateInit`](../archive.lm2#L6822):**
+**Форма вызова [`mz_inflateInit`](../archive.lm2#L10017):**
 
 ```lm2
 archive\miniz\mz_inflateInit(input_pStream)
@@ -1038,8 +1104,10 @@ archive\miniz\mz_inflateInit(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
 | `window_bits` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
@@ -1047,9 +1115,9 @@ MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
 
 window_bits должен быть MZ_DEFAULT_WINDOW_BITS (для анализа верхнего и нижнего колонтитула zlib) или -MZ_DEFAULT_WINDOW_BITS (необработанное выкачивание).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_inflateInit2`](../archive.lm2#L7293):**
+**Форма вызова [`mz_inflateInit2`](../archive.lm2#L8768):**
 
 ```lm2
 archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -1067,7 +1135,9 @@ archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pStream` | `c.mz_streamp` | — |
+| `pStream` | `mz_streamp` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
@@ -1075,9 +1145,9 @@ MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
 
 Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_inflateEnd() с последующим mz_inflateInit()/mz_inflateInit2()..
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_inflateReset`](../archive.lm2#L6829):**
+**Форма вызова [`mz_inflateReset`](../archive.lm2#L10024):**
 
 ```lm2
 archive\miniz\mz_inflateReset(input_pStream)
@@ -1095,10 +1165,12 @@ archive\miniz\mz_inflateReset(input_pStream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
@@ -1106,9 +1178,9 @@ MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , 
 
 Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_uncompress`](../archive.lm2#L7193):**
+**Форма вызова [`mz_uncompress`](../archive.lm2#L9862):**
 
 ```lm2
 archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -1126,18 +1198,20 @@ archive\miniz\mz_uncompress(input_pDest input_pDest_len input_pSource input_sour
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `pSource_len` | `@c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `pSource_len` | `@mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_uncompress2`](../archive.lm2#L7124):**
+**Форма вызова [`mz_uncompress2`](../archive.lm2#L9913):**
 
 ```lm2
 archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -1157,15 +1231,17 @@ archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSo
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 MINIZ_EXPORT const char * mz_version ( void )
 ```
 
 Возвращает string версии miniz.c.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mz_version`](../archive.lm2#L8341):**
+**Форма вызова [`mz_version`](../archive.lm2#L10181):**
 
 ```lm2
 archive\miniz\mz_version()
@@ -1183,13 +1259,15 @@ archive\miniz\mz_version()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -1197,9 +1275,9 @@ MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip
 
 TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L6927):**
+**Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../archive.lm2#L8495):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
@@ -1217,22 +1295,24 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place_v2 ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_zip_error * pErr )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L6951):**
+**Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../archive.lm2#L8519):**
 
 ```lm2
 archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
@@ -1252,15 +1332,17 @@ archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_clear_last_error ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_zip_error`.
+**Нативный результат:** `mz_zip_error`.
 
-**Форма вызова [`mz_zip_clear_last_error`](../archive.lm2#L8451):**
+**Форма вызова [`mz_zip_clear_last_error`](../archive.lm2#L10291):**
 
 ```lm2
 archive\miniz\mz_zip_clear_last_error(input_pZip)
@@ -1280,7 +1362,9 @@ archive\miniz\mz_zip_clear_last_error(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
@@ -1288,9 +1372,9 @@ MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
 
 Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_end`](../archive.lm2#L8391):**
+**Форма вызова [`mz_zip_end`](../archive.lm2#L10231):**
 
 ```lm2
 archive\miniz\mz_zip_end(input_pZip)
@@ -1308,10 +1392,12 @@ archive\miniz\mz_zip_end(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_filename , const char * pArchive_name , size_t * pSize , mz_uint flags )
@@ -1319,9 +1405,9 @@ MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_file
 
 Возвращает NULL в случае ошибки.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L6903):**
+**Форма вызова [`mz_zip_extract_archive_file_to_heap`](../archive.lm2#L8536):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
@@ -1339,20 +1425,22 @@ archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArc
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip_filename` | `const_char_ptr` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap_v2 ( const char * pZip_filename , const char * pArchive_name , const char * pComment , size_t * pSize , mz_uint flags , mz_zip_error * pErr )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L6971):**
+**Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../archive.lm2#L8470):**
 
 ```lm2
 archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
@@ -1372,15 +1460,17 @@ archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_uint64`.
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_file_start_offset ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_uint64`.
+**Нативный результат:** `mz_uint64`.
 
-**Форма вызова [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L8437):**
+**Форма вызова [`mz_zip_get_archive_file_start_offset`](../archive.lm2#L10277):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
@@ -1400,15 +1490,17 @@ archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_uint64`.
 
 ```c
 MINIZ_EXPORT mz_uint64 mz_zip_get_archive_size ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_uint64`.
+**Нативный результат:** `mz_uint64`.
 
-**Форма вызова [`mz_zip_get_archive_size`](../archive.lm2#L8442):**
+**Форма вызова [`mz_zip_get_archive_size`](../archive.lm2#L10282):**
 
 ```lm2
 archive\miniz\mz_zip_get_archive_size(input_pZip)
@@ -1428,7 +1520,9 @@ archive\miniz\mz_zip_get_archive_size(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
@@ -1436,9 +1530,9 @@ MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
 
 Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mz_zip_get_central_dir_size`](../archive.lm2#L8499):**
+**Форма вызова [`mz_zip_get_central_dir_size`](../archive.lm2#L10339):**
 
 ```lm2
 archive\miniz\mz_zip_get_central_dir_size(input_pZip)
@@ -1456,15 +1550,17 @@ archive\miniz\mz_zip_get_central_dir_size(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `@MZ_FILE`.
 
 ```c
 MINIZ_EXPORT MZ_FILE * mz_zip_get_cfile ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `MZ_FILE *`.
+**Нативный результат:** `MZ_FILE *`.
 
-**Форма вызова [`mz_zip_get_cfile`](../archive.lm2#L8489):**
+**Форма вызова [`mz_zip_get_cfile`](../archive.lm2#L10329):**
 
 ```lm2
 archive\miniz\mz_zip_get_cfile(input_pZip)
@@ -1484,15 +1580,17 @@ archive\miniz\mz_zip_get_cfile(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mz_err` | `c.mz_zip_error` | — |
+| `mz_err` | `mz_zip_error` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 MINIZ_EXPORT const char * mz_zip_get_error_string ( mz_zip_error mz_err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mz_zip_get_error_string`](../archive.lm2#L6856):**
+**Форма вызова [`mz_zip_get_error_string`](../archive.lm2#L10141):**
 
 ```lm2
 archive\miniz\mz_zip_get_error_string(input_mz_err)
@@ -1512,15 +1610,17 @@ archive\miniz\mz_zip_get_error_string(input_mz_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_get_last_error ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_zip_error`.
+**Нативный результат:** `mz_zip_error`.
 
-**Форма вызова [`mz_zip_get_last_error`](../archive.lm2#L8456):**
+**Форма вызова [`mz_zip_get_last_error`](../archive.lm2#L10296):**
 
 ```lm2
 archive\miniz\mz_zip_get_last_error(input_pZip)
@@ -1540,7 +1640,9 @@ archive\miniz\mz_zip_get_last_error(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_zip_mode`.
 
 ```c
 MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
@@ -1548,9 +1650,9 @@ MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 
 ------------------- Разные утилиты
 
-**Native result:** `mz_zip_mode`.
+**Нативный результат:** `mz_zip_mode`.
 
-**Форма вызова [`mz_zip_get_mode`](../archive.lm2#L8471):**
+**Форма вызова [`mz_zip_get_mode`](../archive.lm2#L10311):**
 
 ```lm2
 archive\miniz\mz_zip_get_mode(input_pZip)
@@ -1568,15 +1670,17 @@ archive\miniz\mz_zip_get_mode(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_zip_type`.
 
 ```c
 MINIZ_EXPORT mz_zip_type mz_zip_get_type ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_zip_type`.
+**Нативный результат:** `mz_zip_type`.
 
-**Форма вызова [`mz_zip_get_type`](../archive.lm2#L8480):**
+**Форма вызова [`mz_zip_get_type`](../archive.lm2#L10320):**
 
 ```lm2
 archive\miniz\mz_zip_get_type(input_pZip)
@@ -1596,7 +1700,9 @@ archive\miniz\mz_zip_get_type(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
@@ -1606,9 +1712,9 @@ MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
 
 Примечание. Тот факт, что архив не в формате zip64, не обязательно означает, что в нем нет дополнительного field расширенной информации Zip64, ага.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_is_zip64`](../archive.lm2#L8398):**
+**Форма вызова [`mz_zip_is_zip64`](../archive.lm2#L10238):**
 
 ```lm2
 archive\miniz\mz_zip_is_zip64(input_pZip)
@@ -1626,15 +1732,17 @@ archive\miniz\mz_zip_is_zip64(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_peek_last_error ( mz_zip_archive * pZip )
 ```
 
-**Native result:** `mz_zip_error`.
+**Нативный результат:** `mz_zip_error`.
 
-**Форма вызова [`mz_zip_peek_last_error`](../archive.lm2#L8461):**
+**Форма вызова [`mz_zip_peek_last_error`](../archive.lm2#L10301):**
 
 ```lm2
 archive\miniz\mz_zip_peek_last_error(input_pZip)
@@ -1654,10 +1762,12 @@ archive\miniz\mz_zip_peek_last_error(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_ofs` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_ofs` | `mz_uint64` | — |
 | `pBuf` | `@` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64 file_ofs , void * pBuf , size_t n )
@@ -1665,9 +1775,9 @@ MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64
 
 Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mz_zip_read_archive_data`](../archive.lm2#L7957):**
+**Форма вызова [`mz_zip_read_archive_data`](../archive.lm2#L9454):**
 
 ```lm2
 archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
@@ -1685,7 +1795,9 @@ archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
@@ -1693,9 +1805,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
 
 Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_end`](../archive.lm2#L8405):**
+**Форма вызова [`mz_zip_reader_end`](../archive.lm2#L10245):**
 
 ```lm2
 archive\miniz\mz_zip_reader_end(input_pZip)
@@ -1713,17 +1825,19 @@ archive\miniz\mz_zip_reader_end(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `@mz_zip_reader_extract_iter_state`.
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_file_iter_new ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
 ```
 
-**Native result:** `mz_zip_reader_extract_iter_state *`.
+**Нативный результат:** `mz_zip_reader_extract_iter_state *`.
 
-**Форма вызова [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L7466):**
+**Форма вызова [`mz_zip_reader_extract_file_iter_new`](../archive.lm2#L9171):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
@@ -1743,19 +1857,21 @@ archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pCallback` | `c.mz_file_write_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_callback ( mz_zip_archive * pZip , const char * pFilename , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L7718):**
+**Форма вызова [`mz_zip_reader_extract_file_to_callback`](../archive.lm2#L9144):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
@@ -1775,18 +1891,20 @@ archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_filename` | `const_char_ptr` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_cfile ( mz_zip_archive * pZip , const char * pArchive_filename , MZ_FILE * pFile , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L7528):**
+**Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../archive.lm2#L9251):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
@@ -1806,18 +1924,20 @@ archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_file
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_filename` | `const_char_ptr` | — |
+| `pDst_filename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_file ( mz_zip_archive * pZip , const char * pArchive_filename , const char * pDst_filename , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L7622):**
+**Форма вызова [`mz_zip_reader_extract_file_to_file`](../archive.lm2#L8973):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
@@ -1837,18 +1957,20 @@ archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_file_to_heap ( mz_zip_archive * pZip , const char * pFilename , size_t * pSize , mz_uint flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L7512):**
+**Форма вызова [`mz_zip_reader_extract_file_to_heap`](../archive.lm2#L9340):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
@@ -1868,19 +1990,21 @@ archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L7787):**
+**Форма вызова [`mz_zip_reader_extract_file_to_mem`](../archive.lm2#L9302):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
@@ -1900,21 +2024,23 @@ archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
 | `pUser_read_buf` | `@` | — |
 | `user_read_buf_size` | `size_t` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_file_to_mem_no_alloc ( mz_zip_archive * pZip , const char * pFilename , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L7568):**
+**Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../archive.lm2#L9324):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -1934,15 +2060,17 @@ archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilen
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_iter_free ( mz_zip_reader_extract_iter_state * pState )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_iter_free`](../archive.lm2#L8518):**
+**Форма вызова [`mz_zip_reader_extract_iter_free`](../archive.lm2#L10358):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
@@ -1962,9 +2090,11 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `@mz_zip_reader_extract_iter_state`.
 
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -1972,9 +2102,9 @@ MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new (
 
 Итерационное извлечение файла
 
-**Native result:** `mz_zip_reader_extract_iter_state *`.
+**Нативный результат:** `mz_zip_reader_extract_iter_state *`.
 
-**Форма вызова [`mz_zip_reader_extract_iter_new`](../archive.lm2#L8023):**
+**Форма вызова [`mz_zip_reader_extract_iter_new`](../archive.lm2#L9520):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
@@ -1992,17 +2122,19 @@ archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pState` | `@c.mz_zip_reader_extract_iter_state` | — |
+| `pState` | `@mz_zip_reader_extract_iter_state` | — |
 | `pvBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t mz_zip_reader_extract_iter_read ( mz_zip_reader_extract_iter_state * pState , void * pvBuf , size_t buf_size )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mz_zip_reader_extract_iter_read`](../archive.lm2#L8252):**
+**Форма вызова [`mz_zip_reader_extract_iter_read`](../archive.lm2#L9749):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
@@ -2022,11 +2154,13 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pCallback` | `c.mz_file_write_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pCallback` | `mz_file_write_func` | — |
 | `pOpaque` | `@` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip , mz_uint file_index , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
@@ -2034,9 +2168,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip ,
 
 Извлекает архивный файл, используя callback для вывода данных файла.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_to_callback`](../archive.lm2#L7993):**
+**Форма вызова [`mz_zip_reader_extract_to_callback`](../archive.lm2#L9490):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
@@ -2054,10 +2188,12 @@ archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `File` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `File` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz_uint file_index , MZ_FILE * File , mz_uint flags )
@@ -2065,9 +2201,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz
 
 Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L8082):**
+**Форма вызова [`mz_zip_reader_extract_to_cfile`](../archive.lm2#L9537):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
@@ -2085,10 +2221,12 @@ archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_F
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pDst_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pDst_filename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_uint file_index , const char * pDst_filename , mz_uint flags )
@@ -2096,9 +2234,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_
 
 Эта function извлекает только файлы, а не record каталога архива.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_to_file`](../archive.lm2#L7974):**
+**Форма вызова [`mz_zip_reader_extract_to_file`](../archive.lm2#L9471):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
@@ -2116,10 +2254,12 @@ archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pD
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pSize` | `@size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_uint file_index , size_t * pSize , mz_uint flags )
@@ -2127,9 +2267,9 @@ MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_u
 
 Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`mz_zip_reader_extract_to_heap`](../archive.lm2#L8132):**
+**Форма вызова [`mz_zip_reader_extract_to_heap`](../archive.lm2#L9629):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
@@ -2147,11 +2287,13 @@ archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pS
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags )
@@ -2159,9 +2301,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_u
 
 Извлекает архивный файл в buffer memory.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_to_mem`](../archive.lm2#L8042):**
+**Форма вызова [`mz_zip_reader_extract_to_mem`](../archive.lm2#L9556):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
@@ -2179,13 +2321,15 @@ archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pBuf` | `@` | — |
 | `buf_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
 | `pUser_read_buf` | `@` | — |
 | `user_read_buf_size` | `size_t` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
@@ -2193,9 +2337,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZ
 
 В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L8065):**
+**Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../archive.lm2#L9579):**
 
 ```lm2
 archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
@@ -2213,9 +2357,11 @@ archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `pStat` | `@c.mz_zip_archive_file_stat` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `pStat` | `@mz_zip_archive_file_stat` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint file_index , mz_zip_archive_file_stat * pStat )
@@ -2223,9 +2369,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint f
 
 Возвращает подробную информацию о записи архивного файла.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_file_stat`](../archive.lm2#L8097):**
+**Форма вызова [`mz_zip_reader_file_stat`](../archive.lm2#L9612):**
 
 ```lm2
 archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
@@ -2243,10 +2389,12 @@ archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
 | `pFilename` | `@char` | — |
-| `filename_buf_size` | `c.mz_uint` | — |
+| `filename_buf_size` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_uint`.
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uint file_index , char * pFilename , mz_uint filename_buf_size )
@@ -2254,9 +2402,9 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uin
 
 Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
 
-**Native result:** `mz_uint`.
+**Нативный результат:** `mz_uint`.
 
-**Форма вызова [`mz_zip_reader_get_filename`](../archive.lm2#L8115):**
+**Форма вызова [`mz_zip_reader_get_filename`](../archive.lm2#L9597):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
@@ -2274,7 +2422,9 @@ archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFile
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_uint`.
 
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
@@ -2282,9 +2432,9 @@ MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
 
 Возвращает общее количество файлов в архиве.
 
-**Native result:** `mz_uint`.
+**Нативный результат:** `mz_uint`.
 
-**Форма вызова [`mz_zip_reader_get_num_files`](../archive.lm2#L8428):**
+**Форма вызова [`mz_zip_reader_get_num_files`](../archive.lm2#L10268):**
 
 ```lm2
 archive\miniz\mz_zip_reader_get_num_files(input_pZip)
@@ -2302,9 +2452,11 @@ archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size , mz_uint flags )
@@ -2312,9 +2464,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size
 
 Эти function читают и проверяют центральный каталог архива.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_init`](../archive.lm2#L7940):**
+**Форма вызова [`mz_zip_reader_init`](../archive.lm2#L9437):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
@@ -2332,10 +2484,12 @@ archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `archive_size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `archive_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint64 archive_size , mz_uint flags )
@@ -2343,9 +2497,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE 
 
 FILE не будет закрыт при вызове mz_zip_reader_end().
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_init_cfile`](../archive.lm2#L8176):**
+**Форма вызова [`mz_zip_reader_init_cfile`](../archive.lm2#L9673):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
@@ -2363,9 +2517,11 @@ archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint32` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint32` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint32 flags )
@@ -2373,9 +2529,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const cha
 
 actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_init_file`](../archive.lm2#L7482):**
+**Форма вызова [`mz_zip_reader_init_file`](../archive.lm2#L9187):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
@@ -2393,19 +2549,21 @@ archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `file_start_ofs` | `c.mz_uint64` | — |
-| `archive_size` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `file_start_ofs` | `mz_uint64` | — |
+| `archive_size` | `mz_uint64` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags , mz_uint64 file_start_ofs , mz_uint64 archive_size )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_init_file_v2`](../archive.lm2#L7546):**
+**Форма вызова [`mz_zip_reader_init_file_v2`](../archive.lm2#L9235):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
@@ -2425,18 +2583,20 @@ archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pMem` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_mem ( mz_zip_archive * pZip , const void * pMem , size_t size , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_init_mem`](../archive.lm2#L7859):**
+**Форма вызова [`mz_zip_reader_init_mem`](../archive.lm2#L9356):**
 
 ```lm2
 archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
@@ -2456,8 +2616,10 @@ archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2465,9 +2627,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip ,
 
 MZ_TRUE, если запись архивного файла является записью каталога.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L7872):**
+**Форма вызова [`mz_zip_reader_is_file_a_directory`](../archive.lm2#L9369):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
@@ -2485,8 +2647,10 @@ archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2494,9 +2658,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , m
 
 MZ_TRUE, если файл зашифрован/надежно зашифрован.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L7879):**
+**Форма вызова [`mz_zip_reader_is_file_encrypted`](../archive.lm2#L9376):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
@@ -2514,8 +2678,10 @@ archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , mz_uint file_index )
@@ -2523,9 +2689,9 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , m
 
 MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_is_file_supported`](../archive.lm2#L7887):**
+**Форма вызова [`mz_zip_reader_is_file_supported`](../archive.lm2#L9384):**
 
 ```lm2
 archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
@@ -2543,10 +2709,12 @@ archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pName` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags )
@@ -2554,9 +2722,9 @@ MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char 
 
 Возвращает -1, если файл не найден.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mz_zip_reader_locate_file`](../archive.lm2#L7638):**
+**Форма вызова [`mz_zip_reader_locate_file`](../archive.lm2#L8989):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
@@ -2574,19 +2742,21 @@ archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pName` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `file_index` | `@c.mz_uint32` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pName` | `const_char_ptr` | — |
+| `pComment` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `file_index` | `@mz_uint32` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_locate_file_v2 ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags , mz_uint32 * file_index )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_reader_locate_file_v2`](../archive.lm2#L7769):**
+**Форма вызова [`mz_zip_reader_locate_file_v2`](../archive.lm2#L9007):**
 
 ```lm2
 archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
@@ -2606,8 +2776,10 @@ archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `err_num` | `c.mz_zip_error` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `err_num` | `mz_zip_error` | — |
+
+**Тип результата LMX:** `mz_zip_error`.
 
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip_error err_num )
@@ -2615,9 +2787,9 @@ MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip
 
 Обратите внимание, что функция m_last_error не является thread-safe.
 
-**Native result:** `mz_zip_error`.
+**Нативный результат:** `mz_zip_error`.
 
-**Форма вызова [`mz_zip_set_last_error`](../archive.lm2#L8145):**
+**Форма вызова [`mz_zip_set_last_error`](../archive.lm2#L9642):**
 
 ```lm2
 archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
@@ -2635,8 +2807,10 @@ archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint flags )
@@ -2644,9 +2818,9 @@ MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint f
 
 Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_validate_archive`](../archive.lm2#L7899):**
+**Форма вызова [`mz_zip_validate_archive`](../archive.lm2#L9396):**
 
 ```lm2
 archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
@@ -2664,9 +2838,11 @@ archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `file_index` | `c.mz_uint` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `file_index` | `mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
@@ -2674,9 +2850,9 @@ MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file
 
 Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_validate_file`](../archive.lm2#L8009):**
+**Форма вызова [`mz_zip_validate_file`](../archive.lm2#L9506):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
@@ -2694,17 +2870,19 @@ archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file_archive ( const char * pFilename , mz_uint flags , mz_zip_error * pErr )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_validate_file_archive`](../archive.lm2#L6985):**
+**Форма вызова [`mz_zip_validate_file_archive`](../archive.lm2#L8550):**
 
 ```lm2
 archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
@@ -2724,10 +2902,12 @@ archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pEr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pMem` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pMem` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
-| `pErr` | `@c.mz_zip_error` | — |
+| `flags` | `mz_uint` | — |
+| `pErr` | `@mz_zip_error` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t size , mz_uint flags , mz_zip_error * pErr )
@@ -2735,9 +2915,9 @@ MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t si
 
 Разные утилиты/помощники, действительны для чтения или записи ZIP.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_validate_mem_archive`](../archive.lm2#L7062):**
+**Форма вызова [`mz_zip_validate_mem_archive`](../archive.lm2#L8627):**
 
 ```lm2
 archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
@@ -2755,18 +2935,20 @@ archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pSrc_file` | `@c.MZ_FILE` | — |
-| `max_size` | `c.mz_uint64` | — |
-| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pSrc_file` | `@MZ_FILE` | — |
+| `max_size` | `mz_uint64` | — |
+| `pFile_time` | `@const_MZ_TIME_T` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const char * pArchive_name , MZ_FILE * pSrc_file , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2774,9 +2956,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const cha
 
 Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_cfile`](../archive.lm2#L7751):**
+**Форма вызова [`mz_zip_writer_add_cfile`](../archive.lm2#L9284):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -2794,12 +2976,14 @@ archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pSrc_filename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pSrc_filename` | `const_char_ptr` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char * pArchive_name , const char * pSrc_filename , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
@@ -2807,9 +2991,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char
 
 level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_file`](../archive.lm2#L7590):**
+**Форма вызова [`mz_zip_writer_add_file`](../archive.lm2#L8957):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
@@ -2827,9 +3011,11 @@ archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pSource_zip` | `@c.mz_zip_archive` | — |
-| `src_file_index` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pSource_zip` | `@mz_zip_archive` | — |
+| `src_file_index` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip , mz_zip_archive * pSource_zip , mz_uint src_file_index )
@@ -2839,9 +3025,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip ,
 
 TODO: Эта функция теперь чертовски сложна из-за zip64, разделить ее?
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L8193):**
+**Форма вызова [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9690):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
@@ -2859,11 +3045,13 @@ archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `level_and_flags` | `c.mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+| `level_and_flags` | `mz_uint` | Compression level (0–10; см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION и др.), объединённый побитовым OR с нулём или несколькими mz_zip_flags; либо MZ_DEFAULT_COMPRESSION. |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , mz_uint level_and_flags )
@@ -2873,9 +3061,9 @@ level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_B
 
 TODO: pArchive_name  — это ужасное имя!
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_mem`](../archive.lm2#L7807):**
+**Форма вызова [`mz_zip_writer_add_mem`](../archive.lm2#L9091):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
@@ -2893,15 +3081,17 @@ archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `uncomp_size` | `c.mz_uint64` | — |
-| `uncomp_crc32` | `c.mz_uint32` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `uncomp_size` | `mz_uint64` | — |
+| `uncomp_crc32` | `mz_uint32` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 )
@@ -2909,9 +3099,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const ch
 
 uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_mem_ex`](../archive.lm2#L7665):**
+**Форма вызова [`mz_zip_writer_add_mem_ex`](../archive.lm2#L9034):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
@@ -2929,28 +3119,30 @@ archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `uncomp_size` | `c.mz_uint64` | — |
-| `uncomp_crc32` | `c.mz_uint32` | — |
-| `last_modified` | `@c.MZ_TIME_T` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `uncomp_size` | `mz_uint64` | — |
+| `uncomp_crc32` | `mz_uint32` | — |
+| `last_modified` | `@MZ_TIME_T` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex_v2 ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 , MZ_TIME_T * last_modified , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L7843):**
+**Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../archive.lm2#L9070):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -2970,19 +3162,21 @@ archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pArchive_name` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `read_callback` | `c.mz_file_read_func` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pArchive_name` | `const_char_ptr` | — |
+| `read_callback` | `mz_file_read_func` | — |
 | `callback_opaque` | `@` | — |
-| `max_size` | `c.mz_uint64` | — |
-| `pFile_time` | `c.lmx_systems_miniz_readonly_MZ_TIME_T_4b2e8fabd8` | — |
-| `pComment` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
-| `comment_size` | `c.mz_uint16` | — |
-| `level_and_flags` | `c.mz_uint` | — |
-| `user_extra_data_local` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_local_len` | `c.mz_uint` | — |
-| `user_extra_data_central` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `user_extra_data_central_len` | `c.mz_uint` | — |
+| `max_size` | `mz_uint64` | — |
+| `pFile_time` | `@const_MZ_TIME_T` | — |
+| `pComment` | `const_void_ptr` | — |
+| `comment_size` | `mz_uint16` | — |
+| `level_and_flags` | `mz_uint` | — |
+| `user_extra_data_local` | `const_char_ptr` | — |
+| `user_extra_data_local_len` | `mz_uint` | — |
+| `user_extra_data_central` | `const_char_ptr` | — |
+| `user_extra_data_central_len` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip , const char * pArchive_name , mz_file_read_func read_callback , void * callback_opaque , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
@@ -2990,9 +3184,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip
 
 Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L7700):**
+**Форма вызова [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9126):**
 
 ```lm2
 archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
@@ -3010,7 +3204,9 @@ archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
@@ -3018,9 +3214,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
 
 Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_end`](../archive.lm2#L8412):**
+**Форма вызова [`mz_zip_writer_end`](../archive.lm2#L10252):**
 
 ```lm2
 archive\miniz\mz_zip_writer_end(input_pZip)
@@ -3038,7 +3234,9 @@ archive\miniz\mz_zip_writer_end(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
@@ -3046,9 +3244,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
 
 Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_finalize_archive`](../archive.lm2#L8418):**
+**Форма вызова [`mz_zip_writer_finalize_archive`](../archive.lm2#L10258):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
@@ -3066,9 +3264,11 @@ archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `ppBuf` | `@@` | — |
 | `pSize` | `@size_t` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip , void * * ppBuf , size_t * pSize )
@@ -3076,9 +3276,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip
 
 Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L8208):**
+**Форма вызова [`mz_zip_writer_finalize_heap_archive`](../archive.lm2#L9705):**
 
 ```lm2
 archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
@@ -3096,8 +3296,10 @@ archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `existing_size` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `existing_size` | `mz_uint64` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 existing_size )
@@ -3105,9 +3307,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 exis
 
 Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init`](../archive.lm2#L7912):**
+**Форма вызова [`mz_zip_writer_init`](../archive.lm2#L9409):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
@@ -3125,17 +3327,19 @@ archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFile` | `@c.MZ_FILE` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFile` | `@MZ_FILE` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_cfile`](../archive.lm2#L8159):**
+**Форма вызова [`mz_zip_writer_init_cfile`](../archive.lm2#L9656):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
@@ -3155,17 +3359,19 @@ archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_file`](../archive.lm2#L7496):**
+**Форма вызова [`mz_zip_writer_init_file`](../archive.lm2#L9201):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
@@ -3185,18 +3391,20 @@ archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_r
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `size_to_reserve_at_beginning` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `size_to_reserve_at_beginning` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_file_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint64 size_to_reserve_at_beginning , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_file_v2`](../archive.lm2#L7606):**
+**Форма вызова [`mz_zip_writer_init_file_v2`](../archive.lm2#L9217):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
@@ -3216,8 +3424,10 @@ archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , const char * pFilename )
@@ -3225,9 +3435,9 @@ MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , co
 
 архив завершен, центральный каталог файла будет удален.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_from_reader`](../archive.lm2#L7439):**
+**Форма вызова [`mz_zip_writer_init_from_reader`](../archive.lm2#L8934):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
@@ -3245,17 +3455,19 @@ archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `pFilename` | `c.lmx_systems_miniz_readonly_char_605fbf01d2` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `pFilename` | `const_char_ptr` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader_v2 ( mz_zip_archive * pZip , const char * pFilename , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L7453):**
+**Форма вызова [`mz_zip_writer_init_from_reader_v2`](../archive.lm2#L9158):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
@@ -3275,17 +3487,19 @@ archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_heap`](../archive.lm2#L8222):**
+**Форма вызова [`mz_zip_writer_init_heap`](../archive.lm2#L9719):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
@@ -3305,18 +3519,20 @@ archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginn
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 | `size_to_reserve_at_beginning` | `size_t` | — |
 | `initial_allocation_size` | `size_t` | — |
-| `flags` | `c.mz_uint` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_heap_v2 ( mz_zip_archive * pZip , size_t size_to_reserve_at_beginning , size_t initial_allocation_size , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_heap_v2`](../archive.lm2#L8238):**
+**Форма вызова [`mz_zip_writer_init_heap_v2`](../archive.lm2#L9735):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
@@ -3336,17 +3552,19 @@ archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
-| `existing_size` | `c.mz_uint64` | — |
-| `flags` | `c.mz_uint` | — |
+| `pZip` | `@mz_zip_archive` | — |
+| `existing_size` | `mz_uint64` | — |
+| `flags` | `mz_uint` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_v2 ( mz_zip_archive * pZip , mz_uint64 existing_size , mz_uint flags )
 ```
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`mz_zip_writer_init_v2`](../archive.lm2#L7926):**
+**Форма вызова [`mz_zip_writer_init_v2`](../archive.lm2#L9423):**
 
 ```lm2
 archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
@@ -3366,7 +3584,7 @@ archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pZip` | `@c.mz_zip_archive` | — |
+| `pZip` | `@mz_zip_archive` | — |
 
 ```c
 MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
@@ -3374,9 +3592,9 @@ MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
 
 Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mz_zip_zero_struct`](../archive.lm2#L8508):**
+**Форма вызова [`mz_zip_zero_struct`](../archive.lm2#L10348):**
 
 ```lm2
 archive\miniz\mz_zip_zero_struct(input_pZip)
@@ -3394,12 +3612,14 @@ archive\miniz\mz_zip_zero_struct(input_pZip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `pIn_buf_size` | `@size_t` | — |
 | `pOut_buf` | `@` | — |
 | `pOut_buf_size` | `@size_t` | — |
-| `flush` | `c.tdefl_flush` | — |
+| `flush` | `tdefl_flush` | — |
+
+**Тип результата LMX:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * pIn_buf , size_t * pIn_buf_size , void * pOut_buf , size_t * pOut_buf_size , tdefl_flush flush )
@@ -3407,9 +3627,9 @@ MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * p
 
 Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
 
-**Native result:** `tdefl_status`.
+**Нативный результат:** `tdefl_status`.
 
-**Форма вызова [`tdefl_compress`](../archive.lm2#L8274):**
+**Форма вызова [`tdefl_compress`](../archive.lm2#L9771):**
 
 ```lm2
 archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut_buf input_pOut_buf_size input_flush)
@@ -3427,10 +3647,12 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `in_buf_size` | `size_t` | — |
-| `flush` | `c.tdefl_flush` | — |
+| `flush` | `tdefl_flush` | — |
+
+**Тип результата LMX:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const void * pIn_buf , size_t in_buf_size , tdefl_flush flush )
@@ -3438,9 +3660,9 @@ MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const v
 
 tdefl_compress_buffer() всегда использует весь input buffer.
 
-**Native result:** `tdefl_status`.
+**Нативный результат:** `tdefl_status`.
 
-**Форма вызова [`tdefl_compress_buffer`](../archive.lm2#L8291):**
+**Форма вызова [`tdefl_compress_buffer`](../archive.lm2#L9788):**
 
 ```lm2
 archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size input_flush)
@@ -3458,10 +3680,12 @@ archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Указатель на исходный блок для сжатия; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
+| `pSrc_buf` | `const_void_ptr` | Указатель на исходный блок для сжатия; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `src_buf_len` | `size_t` | Размер исходного блока для сжатия; 2-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `pOut_len` | `@size_t` | — |
 | `flags` | `int` | Максимальное число probes match finder (по умолчанию 128), объединённое побитовым OR с перечисленными flags. Большее число probes замедляет работу, но повышает степень сжатия. |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3469,9 +3693,9 @@ MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t 
 
 Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tdefl_compress_mem_to_heap`](../archive.lm2#L7099):**
+**Форма вызова [`tdefl_compress_mem_to_heap`](../archive.lm2#L8647):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3491,9 +3715,11 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 |---|---|---|
 | `pOut_buf` | `@` | — |
 | `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pSrc_buf` | `const_void_ptr` | — |
 | `src_buf_len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3501,9 +3727,9 @@ MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf
 
 Возвращает 0 в случае ошибки.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tdefl_compress_mem_to_mem`](../archive.lm2#L7402):**
+**Форма вызова [`tdefl_compress_mem_to_mem`](../archive.lm2#L8897):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3521,11 +3747,13 @@ archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_p
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pBuf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pBuf` | `const_void_ptr` | — |
 | `buf_len` | `size_t` | — |
-| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `mz_bool`.
 
 ```c
 MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t buf_len , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
@@ -3533,9 +3761,9 @@ MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t b
 
 tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
 
-**Native result:** `mz_bool`.
+**Нативный результат:** `mz_bool`.
 
-**Форма вызова [`tdefl_compress_mem_to_output`](../archive.lm2#L7082):**
+**Форма вызова [`tdefl_compress_mem_to_output`](../archive.lm2#L8678):**
 
 ```lm2
 archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3553,15 +3781,17 @@ archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_b
 
 Без аргументов.
 
+**Тип результата LMX:** `@tdefl_compressor`.
+
 ```c
 MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )
 ```
 
 размер structure и механизм распределения.
 
-**Native result:** `tdefl_compressor *`.
+**Нативный результат:** `tdefl_compressor *`.
 
-**Форма вызова [`tdefl_compressor_alloc`](../archive.lm2#L8350):**
+**Форма вызова [`tdefl_compressor_alloc`](../archive.lm2#L10190):**
 
 ```lm2
 archive\miniz\tdefl_compressor_alloc()
@@ -3579,15 +3809,15 @@ archive\miniz\tdefl_compressor_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pComp` | `@c.tdefl_compressor` | — |
+| `pComp` | `@tdefl_compressor` | — |
 
 ```c
 MINIZ_EXPORT void tdefl_compressor_free ( tdefl_compressor * pComp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tdefl_compressor_free`](../archive.lm2#L8545):**
+**Форма вызова [`tdefl_compressor_free`](../archive.lm2#L10385):**
 
 ```lm2
 archive\miniz\tdefl_compressor_free(input_pComp)
@@ -3611,6 +3841,8 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 | `window_bits` | `int` | — |
 | `strategy` | `int` | — |
 
+**Тип результата LMX:** `mz_uint`.
+
 ```c
 MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int window_bits , int strategy )
 ```
@@ -3619,9 +3851,9 @@ MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int w
 
 уровень на самом деле может варьироваться от [0,10] (10  — это максимальный уровень "hidden", где нам нужно немного больше сжатия, и это нормально, если пропускная способность для некоторых файлов резко упадет).
 
-**Native result:** `mz_uint`.
+**Нативный результат:** `mz_uint`.
 
-**Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L6886):**
+**Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8450):**
 
 ```lm2
 archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
@@ -3639,15 +3871,17 @@ archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | — |
+
+**Тип результата LMX:** `mz_uint32`.
 
 ```c
 MINIZ_EXPORT mz_uint32 tdefl_get_adler32 ( tdefl_compressor * d )
 ```
 
-**Native result:** `mz_uint32`.
+**Нативный результат:** `mz_uint32`.
 
-**Форма вызова [`tdefl_get_adler32`](../archive.lm2#L8528):**
+**Форма вызова [`tdefl_get_adler32`](../archive.lm2#L10368):**
 
 ```lm2
 archive\miniz\tdefl_get_adler32(input_d)
@@ -3667,15 +3901,17 @@ archive\miniz\tdefl_get_adler32(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
+| `d` | `@tdefl_compressor` | — |
+
+**Тип результата LMX:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_get_prev_return_status ( tdefl_compressor * d )
 ```
 
-**Native result:** `tdefl_status`.
+**Нативный результат:** `tdefl_status`.
 
-**Форма вызова [`tdefl_get_prev_return_status`](../archive.lm2#L8537):**
+**Форма вызова [`tdefl_get_prev_return_status`](../archive.lm2#L10377):**
 
 ```lm2
 archive\miniz\tdefl_get_prev_return_status(input_d)
@@ -3695,18 +3931,20 @@ archive\miniz\tdefl_get_prev_return_status(input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `d` | `@c.tdefl_compressor` | — |
-| `pPut_buf_func` | `c.tdefl_put_buf_func_ptr` | — |
+| `d` | `@tdefl_compressor` | — |
+| `pPut_buf_func` | `tdefl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | См. приведенные выше перечисления (TDEFL_HUFFMAN_ONLY, TDEFL_WRITE_ZLIB_HEADER, etc.) |
+
+**Тип результата LMX:** `tdefl_status`.
 
 ```c
 MINIZ_EXPORT tdefl_status tdefl_init ( tdefl_compressor * d , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
 ```
 
-**Native result:** `tdefl_status`.
+**Нативный результат:** `tdefl_status`.
 
-**Форма вызова [`tdefl_init`](../archive.lm2#L8307):**
+**Форма вызова [`tdefl_init`](../archive.lm2#L9804):**
 
 ```lm2
 archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3724,19 +3962,21 @@ archive\miniz\tdefl_init(input_d input_pPut_buf_func input_pPut_buf_user input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pImage` | `const_void_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `num_chans` | `int` | — |
 | `pLen_out` | `@size_t` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L7027):**
+**Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../archive.lm2#L8568):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
@@ -3756,13 +3996,15 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pImage` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pImage` | `const_void_ptr` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `num_chans` | `int` | — |
 | `pLen_out` | `@size_t` | — |
-| `level` | `c.mz_uint` | — |
-| `flip` | `c.mz_bool` | — |
+| `level` | `mz_uint` | — |
+| `flip` | `mz_bool` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out , mz_uint level , mz_bool flip )
@@ -3772,9 +4014,9 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pI
 
 Простая function записи PNG от Алекса Эванса, 2011. Выпущено в общественное достояние: https://gist.github.com/908299,. Дополнительный context: http://altdevblogaday.org/2011/04/06/a-smaller-jpg-encoder/.. На самом деле это модификация исходного кода Алекса, поэтому файлы PNG, сгенерированные этой function, проходят проверку pngcheck.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L7009):**
+**Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8592):**
 
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
@@ -3792,13 +4034,15 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.tinfl_decompressor` | — |
-| `pIn_buf_next` | `c.lmx_systems_miniz_readonly_mz_uint8_b22770d641` | — |
+| `r` | `@tinfl_decompressor` | — |
+| `pIn_buf_next` | `@const_mz_uint8` | — |
 | `pIn_buf_size` | `@size_t` | — |
-| `pOut_buf_start` | `@c.mz_uint8` | — |
-| `pOut_buf_next` | `@c.mz_uint8` | — |
+| `pOut_buf_start` | `@mz_uint8` | — |
+| `pOut_buf_next` | `@mz_uint8` | — |
 | `pOut_buf_size` | `@size_t` | — |
-| `decomp_flags` | `c.lmx_systems_miniz_readonly_mz_uint32_d6dbb22a77` | — |
+| `decomp_flags` | `const_mz_uint32` | — |
+
+**Тип результата LMX:** `tinfl_status`.
 
 ```c
 MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_uint8 * pIn_buf_next , size_t * pIn_buf_size , mz_uint8 * pOut_buf_start , mz_uint8 * pOut_buf_next , size_t * pOut_buf_size , const mz_uint32 decomp_flags )
@@ -3806,9 +4050,9 @@ MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_u
 
 Это универсальный API, т. е. его можно использовать в качестве строительного блока для создания любого желаемого более высокого уровня декомпрессии API. В предельном случае его можно вызывать один раз для каждого ввода или вывода byte.
 
-**Native result:** `tinfl_status`.
+**Нативный результат:** `tinfl_status`.
 
-**Форма вызова [`tinfl_decompress`](../archive.lm2#L8331):**
+**Форма вызова [`tinfl_decompress`](../archive.lm2#L9828):**
 
 ```lm2
 archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -3826,19 +4070,21 @@ archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pIn_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pIn_buf` | `const_void_ptr` | — |
 | `pIn_buf_size` | `@size_t` | — |
-| `pPut_buf_func` | `c.tinfl_put_buf_func_ptr` | — |
+| `pPut_buf_func` | `tinfl_put_buf_func_ptr` | — |
 | `pPut_buf_user` | `@` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 MINIZ_EXPORT int tinfl_decompress_mem_to_callback ( const void * pIn_buf , size_t * pIn_buf_size , tinfl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tinfl_decompress_mem_to_callback`](../archive.lm2#L7045):**
+**Форма вызова [`tinfl_decompress_mem_to_callback`](../archive.lm2#L8610):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -3858,10 +4104,12 @@ archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | Указатель на исходные данные Deflate или zlib для распаковки; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
+| `pSrc_buf` | `const_void_ptr` | Указатель на исходные данные Deflate или zlib для распаковки; 1-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `src_buf_len` | `size_t` | Размер исходных данных Deflate или zlib для распаковки; 2-й параметр группы `pSrc_buf, src_buf_len` (указатель и размер). |
 | `pOut_len` | `@size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
@@ -3871,9 +4119,9 @@ MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_
 
 Вспомогательные function более высокого уровня.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`tinfl_decompress_mem_to_heap`](../archive.lm2#L7108):**
+**Форма вызова [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8658):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -3893,9 +4141,11 @@ archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len inpu
 |---|---|---|
 | `pOut_buf` | `@` | — |
 | `out_buf_len` | `size_t` | — |
-| `pSrc_buf` | `c.lmx_systems_miniz_readonly_void_3c85acd8ee` | — |
+| `pSrc_buf` | `const_void_ptr` | — |
 | `src_buf_len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
@@ -3903,9 +4153,9 @@ MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_b
 
 Возвращает TINFL_DECOMPRESS_MEM_TO_MEM_FAILED в случае неудачи или количество byte, записанных в случае успеха.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`tinfl_decompress_mem_to_mem`](../archive.lm2#L7412):**
+**Форма вызова [`tinfl_decompress_mem_to_mem`](../archive.lm2#L8907):**
 
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -3923,15 +4173,17 @@ archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input
 
 Без аргументов.
 
+**Тип результата LMX:** `@tinfl_decompressor`.
+
 ```c
 MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )
 ```
 
 размер structure и механизм распределения.
 
-**Native result:** `tinfl_decompressor *`.
+**Нативный результат:** `tinfl_decompressor *`.
 
-**Форма вызова [`tinfl_decompressor_alloc`](../archive.lm2#L8359):**
+**Форма вызова [`tinfl_decompressor_alloc`](../archive.lm2#L10199):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_alloc()
@@ -3949,15 +4201,15 @@ archive\miniz\tinfl_decompressor_alloc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDecomp` | `@c.tinfl_decompressor` | — |
+| `pDecomp` | `@tinfl_decompressor` | — |
 
 ```c
 MINIZ_EXPORT void tinfl_decompressor_free ( tinfl_decompressor * pDecomp )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`tinfl_decompressor_free`](../archive.lm2#L8554):**
+**Форма вызова [`tinfl_decompressor_free`](../archive.lm2#L10394):**
 
 ```lm2
 archive\miniz\tinfl_decompressor_free(input_pDecomp)
@@ -3977,18 +4229,20 @@ archive\miniz\tinfl_decompressor_free(input_pDecomp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `source_len` | `c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `source_len` | `mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress`](../archive.lm2#L7201):**
+**Форма вызова [`uncompress`](../archive.lm2#L9870):**
 
 ```lm2
 archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_len)
@@ -4008,18 +4262,20 @@ archive\miniz\uncompress(input_pDest input_pDest_len input_pSource input_source_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pDest` | `c.lmx_systems_miniz_unsigned_char_99dd804225` | — |
-| `pDest_len` | `@c.mz_ulong` | — |
-| `pSource` | `c.lmx_systems_miniz_readonly_unsigned_char_35cfb557ab` | — |
-| `pSource_len` | `@c.mz_ulong` | — |
+| `pDest` | `@uchar` | — |
+| `pDest_len` | `@mz_ulong` | — |
+| `pSource` | `const_uchar_ptr` | — |
+| `pSource_len` | `@mz_ulong` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static int uncompress2 ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong * pSource_len )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`uncompress2`](../archive.lm2#L7132):**
+**Форма вызова [`uncompress2`](../archive.lm2#L9921):**
 
 ```lm2
 archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSource_len)
@@ -4041,13 +4297,15 @@ archive\miniz\uncompress2(input_pDest input_pDest_len input_pSource input_pSourc
 |---|---|---|
 | `err` | `int` | — |
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 static const char * zError ( int err )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`zError`](../archive.lm2#L6872):**
+**Форма вызова [`zError`](../archive.lm2#L8436):**
 
 ```lm2
 archive\miniz\zError(input_err)

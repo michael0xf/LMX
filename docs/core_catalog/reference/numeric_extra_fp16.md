@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_fp16.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\float](../bindings/number.lm2#L11567).
+Адаптеры: [number\float](../bindings/number.lm2#L12770).
 
 Версия: `snapshot 782eea126dc5`.
 Записей: **10**; кандидатов вызова: **10**; scalar prototypes: **0**.

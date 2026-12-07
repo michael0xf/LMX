@@ -29,11 +29,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 | `r`, `v` | Three-component output arrays: position in km and velocity in km/s. |
 | `epoch`, `opsmode` | Epoch and selected SGP4 operating mode at initialization. |
 
-- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104)
+- [`orbit\dpper`](../../docs/core_catalog/bindings/orbit.lm2#L124)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L104):**
+  **Call shape [`dpper`](../../docs/core_catalog/bindings/orbit.lm2#L124):**
 
   ```lm2
   orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
@@ -45,11 +45,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_e5b083b5177ef7f8).
 
-- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128)
+- [`orbit\dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L128):**
+  **Call shape [`dscom`](../../docs/core_catalog/bindings/orbit.lm2#L148):**
 
   ```lm2
   orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
@@ -61,11 +61,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_9b9904d9db6a9cfc).
 
-- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142)
+- [`orbit\dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L142):**
+  **Call shape [`dsinit`](../../docs/core_catalog/bindings/orbit.lm2#L162):**
 
   ```lm2
   orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
@@ -77,11 +77,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_fb4d76cc4ddbd5fc).
 
-- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165)
+- [`orbit\dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L165):**
+  **Call shape [`dspace`](../../docs/core_catalog/bindings/orbit.lm2#L185):**
 
   ```lm2
   orbit\sgp4\dspace(input_tc input_rec)
@@ -93,11 +93,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_3ed810363f5a1837).
 
-- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201)
+- [`orbit\getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L201):**
+  **Call shape [`getgravconst`](../../docs/core_catalog/bindings/orbit.lm2#L221):**
 
   ```lm2
   orbit\sgp4\getgravconst(input_whichconst input_rec)
@@ -109,7 +109,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_335838512bf0a658).
 
-- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13)
+- [`orbit\gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33)
 
   -----------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   Source-grounded example from the component help. Expected result: 4.894961212823059. Execution: NOT_RUN.
 
-  **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L13):**
+  **Call shape [`gstime`](../../docs/core_catalog/bindings/orbit.lm2#L33):**
 
   ```lm2
   orbit\sgp4\gstime(input_jdut1)
@@ -133,11 +133,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_321d925afa0ec545).
 
-- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L154)
+- [`orbit\initl`](../../docs/core_catalog/bindings/orbit.lm2#L174)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L154):**
+  **Call shape [`initl`](../../docs/core_catalog/bindings/orbit.lm2#L174):**
 
   ```lm2
   orbit\sgp4\initl(input_epoch input_rec)
@@ -149,11 +149,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_c8c3fa1d86f6a2b3).
 
-- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L189)
+- [`orbit\jday`](../../docs/core_catalog/bindings/orbit.lm2#L209)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L189):**
+  **Call shape [`jday`](../../docs/core_catalog/bindings/orbit.lm2#L209):**
 
   ```lm2
   orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
@@ -165,11 +165,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_66143cc0ee8ca1e7).
 
-- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L218)
+- [`orbit\sgp4_call`](../../docs/core_catalog/bindings/orbit.lm2#L238)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L218):**
+  **Call shape [`sgp4`](../../docs/core_catalog/bindings/orbit.lm2#L238):**
 
   ```lm2
   orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
@@ -181,11 +181,11 @@ A pair of TLE lines specifies orbital elements and an epoch. After parsing and i
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_8d2e944f9c998fbb).
 
-- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26)
+- [`orbit\sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46)
 
   -----------------------------------------------------------------------------
 
-  **Call shape [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L26):**
+  **Call shape [`sgp4init`](../../docs/core_catalog/bindings/orbit.lm2#L46):**
 
   ```lm2
   orbit\sgp4\sgp4init(input_opsmode input_satrec)
@@ -223,7 +223,7 @@ Conditions of this example:
 
 The check expects the native result: `4.894961212823059 ± 0.000000000001`.
 
-[LMX example](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L54)
+[LMX example](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L43) · [LMX test](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2#L55)
 
 Test execution status: `NOT_RUN`.
 
@@ -237,9 +237,9 @@ Test execution status: `NOT_RUN`.
 | `r`, `v` | Three-component output arrays: km and km/s. |
 | `rec`, `str` | Orbit state and TLE epoch text for `parseEpoch`. |
 
-- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260)
+- [`orbit\getRV`](../../docs/core_catalog/bindings/orbit.lm2#L265)
 
-  **Call shape [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L260):**
+  **Call shape [`getRV`](../../docs/core_catalog/bindings/orbit.lm2#L265):**
 
   ```lm2
   orbit\sgp4\getRV(input_tle input_minutesAfterEpoch input_r input_v)
@@ -251,9 +251,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_140d403250088d3c).
 
-- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245)
+- [`orbit\getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280)
 
-  **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L245):**
+  **Call shape [`getRVForDate`](../../docs/core_catalog/bindings/orbit.lm2#L280):**
 
   ```lm2
   orbit\sgp4\getRVForDate(input_tle input_millisSince1970 input_r input_v)
@@ -265,9 +265,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_11f80119cd8d76ac).
 
-- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230)
+- [`orbit\parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250)
 
-  **Call shape [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L230):**
+  **Call shape [`parseEpoch`](../../docs/core_catalog/bindings/orbit.lm2#L250):**
 
   ```lm2
   orbit\sgp4\parseEpoch(input_rec input_str)
@@ -279,9 +279,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/orbits_sgp4.md#method-capi_0a7762e8915ff483).
 
-- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273)
+- [`orbit\parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293)
 
-  **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L273):**
+  **Call shape [`parseLines`](../../docs/core_catalog/bindings/orbit.lm2#L293):**
 
   ```lm2
   orbit\sgp4\parseLines(input_tle input_line1 input_line2)

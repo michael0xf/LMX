@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `@toml_array_t`.
 
 ```c
 TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )
@@ -22,7 +24,7 @@ TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )
 
 ... получить array или таблицу по index.
 
-**Native result:** `toml_array_t *`.
+**Нативный результат:** `toml_array_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -44,7 +46,7 @@ for (int i = 0; i < n; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_array_at`](../document.lm2#L22158):**
+**Форма вызова [`toml_array_at`](../document.lm2#L23744):**
 
 ```lm2
 document\config\tomlc99\toml_array_at(input_arr input_idx)
@@ -62,8 +64,10 @@ document\config\tomlc99\toml_array_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `tab` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@toml_array_t`.
 
 ```c
 TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char * key )
@@ -71,7 +75,7 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 
 .. получить array или таблицу с помощью ключа.
 
-**Native result:** `toml_array_t *`.
+**Нативный результат:** `toml_array_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -93,7 +97,7 @@ TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_array_in`](../document.lm2#L22241):**
+**Форма вызова [`toml_array_in`](../document.lm2#L23863):**
 
 ```lm2
 document\config\tomlc99\toml_array_in(input_tab input_key)
@@ -111,7 +115,9 @@ document\config\tomlc99\toml_array_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
@@ -119,9 +125,9 @@ TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 
 Вернуть ключ array
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`toml_array_key`](../document.lm2#L22009):**
+**Форма вызова [`toml_array_key`](../document.lm2#L24004):**
 
 ```lm2
 document\config\tomlc99\toml_array_key(input_arr)
@@ -139,7 +145,9 @@ document\config\tomlc99\toml_array_key(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
+
+**Тип результата LMX:** `char`.
 
 ```c
 TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )
@@ -147,7 +155,7 @@ TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )
 
 Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
 
-**Native result:** `char`.
+**Нативный результат:** `char`.
 
 **Фрагмент исходного примера:**
 
@@ -169,7 +177,7 @@ static void print_array(toml_array_t *curarr) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_array_kind`](../document.lm2#L22019):**
+**Форма вызова [`toml_array_kind`](../document.lm2#L23987):**
 
 ```lm2
 document\config\tomlc99\toml_array_kind(input_arr)
@@ -187,7 +195,9 @@ document\config\tomlc99\toml_array_kind(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )
@@ -195,7 +205,7 @@ TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )
 
 ... получить размер array.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -217,7 +227,7 @@ for (int i = 0; i < n; i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_array_nelem`](../document.lm2#L22036):**
+**Форма вызова [`toml_array_nelem`](../document.lm2#L24014):**
 
 ```lm2
 document\config\tomlc99\toml_array_nelem(input_arr)
@@ -235,7 +245,9 @@ document\config\tomlc99\toml_array_nelem(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
+
+**Тип результата LMX:** `char`.
 
 ```c
 TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
@@ -243,9 +255,9 @@ TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 
 Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
 
-**Native result:** `char`.
+**Нативный результат:** `char`.
 
-**Форма вызова [`toml_array_type`](../document.lm2#L22026):**
+**Форма вызова [`toml_array_type`](../document.lm2#L23994):**
 
 ```lm2
 document\config\tomlc99\toml_array_type(input_arr)
@@ -263,14 +275,16 @@ document\config\tomlc99\toml_array_type(input_arr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_bool_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -292,7 +306,7 @@ d = toml_int_at(curarr, i);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_bool_at`](../document.lm2#L22110):**
+**Форма вызова [`toml_bool_at`](../document.lm2#L23766):**
 
 ```lm2
 document\config\tomlc99\toml_bool_at(input_arr input_idx)
@@ -312,14 +326,16 @@ document\config\tomlc99\toml_bool_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `arr` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_bool_in ( const toml_table_t * arr , const char * key )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -341,7 +357,7 @@ d = toml_int_in(curtab, key);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_bool_in`](../document.lm2#L22181):**
+**Форма вызова [`toml_bool_in`](../document.lm2#L23814):**
 
 ```lm2
 document\config\tomlc99\toml_bool_in(input_arr input_key)
@@ -361,14 +377,16 @@ document\config\tomlc99\toml_bool_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_double_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -390,7 +408,7 @@ d = toml_timestamp_at(curarr, i);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_double_at`](../document.lm2#L22116):**
+**Форма вызова [`toml_double_at`](../document.lm2#L23772):**
 
 ```lm2
 document\config\tomlc99\toml_double_at(input_arr input_idx)
@@ -410,14 +428,16 @@ document\config\tomlc99\toml_double_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `arr` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_double_in ( const toml_table_t * arr , const char * key )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -439,7 +459,7 @@ d = toml_timestamp_in(curtab, key);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_double_in`](../document.lm2#L22187):**
+**Форма вызова [`toml_double_in`](../document.lm2#L23820):**
 
 ```lm2
 document\config\tomlc99\toml_double_in(input_arr input_key)
@@ -459,7 +479,7 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `@c.toml_table_t` | — |
+| `tab` | `@toml_table_t` | — |
 
 ```c
 TOML_EXTERN void toml_free ( toml_table_t * tab )
@@ -467,7 +487,7 @@ TOML_EXTERN void toml_free ( toml_table_t * tab )
 
 Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -489,7 +509,7 @@ int main(int argc, const char *argv[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_free`](../document.lm2#L22396):**
+**Форма вызова [`toml_free`](../document.lm2#L24058):**
 
 ```lm2
 document\config\tomlc99\toml_free(input_tab)
@@ -507,14 +527,16 @@ document\config\tomlc99\toml_free(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_int_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -536,7 +558,7 @@ d = toml_double_at(curarr, i);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_int_at`](../document.lm2#L22122):**
+**Форма вызова [`toml_int_at`](../document.lm2#L23778):**
 
 ```lm2
 document\config\tomlc99\toml_int_at(input_arr input_idx)
@@ -556,14 +578,16 @@ document\config\tomlc99\toml_int_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `arr` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_int_in ( const toml_table_t * arr , const char * key )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -585,7 +609,7 @@ d = toml_double_in(curtab, key);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_int_in`](../document.lm2#L22193):**
+**Форма вызова [`toml_int_in`](../document.lm2#L23826):**
 
 ```lm2
 document\config\tomlc99\toml_int_in(input_arr input_key)
@@ -605,8 +629,10 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `tab` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
@@ -614,9 +640,9 @@ TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 
 ... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_key_exists`](../document.lm2#L22229):**
+**Форма вызова [`toml_key_exists`](../document.lm2#L23851):**
 
 ```lm2
 document\config\tomlc99\toml_key_exists(input_tab input_key)
@@ -634,8 +660,10 @@ document\config\tomlc99\toml_key_exists(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
+| `tab` | `@const_toml_table_t` | — |
 | `keyidx` | `int` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )
@@ -643,7 +671,7 @@ TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )
 
 ... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
 **Фрагмент исходного примера:**
 
@@ -665,7 +693,7 @@ for (i = 0; 0 != (key = toml_key_in(curtab, i)); i++) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_key_in`](../document.lm2#L22265):**
+**Форма вызова [`toml_key_in`](../document.lm2#L23898):**
 
 ```lm2
 document\config\tomlc99\toml_key_in(input_tab input_keyidx)
@@ -687,15 +715,17 @@ document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 | `errbuf` | `@char` | — |
 | `errbufsz` | `int` | — |
 
+**Тип результата LMX:** `@toml_table_t`.
+
 ```c
 TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbufsz )
 ```
 
 Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
-**Native result:** `toml_table_t *`.
+**Нативный результат:** `toml_table_t *`.
 
-**Форма вызова [`toml_parse`](../document.lm2#L22385):**
+**Форма вызова [`toml_parse`](../document.lm2#L23731):**
 
 ```lm2
 document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
@@ -713,9 +743,11 @@ document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `errbuf` | `@char` | — |
 | `errbufsz` | `int` | — |
+
+**Тип результата LMX:** `@toml_table_t`.
 
 ```c
 TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int errbufsz )
@@ -723,7 +755,7 @@ TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int err
 
 Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
-**Native result:** `toml_table_t *`.
+**Нативный результат:** `toml_table_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -745,7 +777,7 @@ static void cat(FILE *fp) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_parse_file`](../document.lm2#L22369):**
+**Форма вызова [`toml_parse_file`](../document.lm2#L23715):**
 
 ```lm2
 document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
@@ -763,14 +795,16 @@ document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_raw_t`.
 
 ```c
 TOML_EXTERN toml_raw_t toml_raw_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_raw_t`.
+**Нативный результат:** `toml_raw_t`.
 
 **Фрагмент исходного примера:**
 
@@ -792,7 +826,7 @@ fprintf(stderr, "ERROR: unable to decode value in array\n");
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_raw_at`](../document.lm2#L22146):**
+**Форма вызова [`toml_raw_at`](../document.lm2#L23802):**
 
 ```lm2
 document\config\tomlc99\toml_raw_at(input_arr input_idx)
@@ -812,14 +846,16 @@ document\config\tomlc99\toml_raw_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `tab` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_raw_t`.
 
 ```c
 TOML_EXTERN toml_raw_t toml_raw_in ( const toml_table_t * tab , const char * key )
 ```
 
-**Native result:** `toml_raw_t`.
+**Нативный результат:** `toml_raw_t`.
 
 **Фрагмент исходного примера:**
 
@@ -841,7 +877,7 @@ if (0 != (raw = toml_raw_in(curtab, key))) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_raw_in`](../document.lm2#L22217):**
+**Форма вызова [`toml_raw_in`](../document.lm2#L23885):**
 
 ```lm2
 document\config\tomlc99\toml_raw_in(input_tab input_key)
@@ -861,8 +897,10 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
+| `s` | `toml_raw_t` | — |
 | `ret` | `@int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
@@ -870,7 +908,7 @@ TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 
 Необработанное значение в boolean значение
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -892,7 +930,7 @@ TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_rtob`](../document.lm2#L22342):**
+**Форма вызова [`toml_rtob`](../document.lm2#L23939):**
 
 ```lm2
 document\config\tomlc99\toml_rtob(input_s input_ret)
@@ -910,16 +948,18 @@ document\config\tomlc99\toml_rtob(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
+| `s` | `toml_raw_t` | — |
 | `ret` | `@double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtod ( toml_raw_t s , double * ret )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_rtod`](../document.lm2#L22313):**
+**Форма вызова [`toml_rtod`](../document.lm2#L23910):**
 
 ```lm2
 document\config\tomlc99\toml_rtod(input_s input_ret)
@@ -939,16 +979,18 @@ document\config\tomlc99\toml_rtod(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
+| `s` | `toml_raw_t` | — |
 | `ret` | `@double` | — |
 | `buf` | `@char` | — |
 | `buflen` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int buflen )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -970,7 +1012,7 @@ TOML_EXTERN int toml_rtod_ex ( toml_raw_t s , double * ret , char * buf , int bu
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_rtod_ex`](../document.lm2#L22329):**
+**Форма вызова [`toml_rtod_ex`](../document.lm2#L23926):**
 
 ```lm2
 document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
@@ -990,8 +1032,10 @@ document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
-| `ret` | `@c.int64_t` | — |
+| `s` | `toml_raw_t` | — |
+| `ret` | `@int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )
@@ -999,7 +1043,7 @@ TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )
 
 Необработанное значение до integer
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1021,7 +1065,7 @@ if (0 == toml_rtos(s, &sval)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_rtoi`](../document.lm2#L22289):**
+**Форма вызова [`toml_rtoi`](../document.lm2#L23952):**
 
 ```lm2
 document\config\tomlc99\toml_rtoi(input_s input_ret)
@@ -1039,14 +1083,16 @@ document\config\tomlc99\toml_rtoi(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
+| `s` | `toml_raw_t` | — |
 | `ret` | `@@char` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtos ( toml_raw_t s , char * * ret )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1068,7 +1114,7 @@ if (0 == toml_rtos(s, &sval)) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_rtos`](../document.lm2#L22354):**
+**Форма вызова [`toml_rtos`](../document.lm2#L23964):**
 
 ```lm2
 document\config\tomlc99\toml_rtos(input_s input_ret)
@@ -1088,14 +1134,16 @@ document\config\tomlc99\toml_rtos(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.toml_raw_t` | — |
-| `ret` | `@c.toml_timestamp_t` | — |
+| `s` | `toml_raw_t` | — |
+| `ret` | `@toml_timestamp_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -1117,7 +1165,7 @@ TOML_EXTERN int toml_rtots ( toml_raw_t s , toml_timestamp_t * ret )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_rtots`](../document.lm2#L22301):**
+**Форма вызова [`toml_rtots`](../document.lm2#L23976):**
 
 ```lm2
 document\config\tomlc99\toml_rtots(input_s input_ret)
@@ -1137,16 +1185,16 @@ document\config\tomlc99\toml_rtots(input_s input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `xxmalloc` | `c.lmx_documents_tomlc99_void_size_t_bc99b3d275` | — |
-| `xxfree` | `c.lmx_documents_tomlc99_void_void_6f36107ec3` | — |
+| `xxmalloc` | `allocator` | — |
+| `xxfree` | `toml_set_memutil_xxfree_callback` | — |
 
 ```c
 TOML_EXTERN void toml_set_memutil ( void * ( * xxmalloc ) ( size_t ) , void ( * xxfree ) ( void * ) )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`toml_set_memutil`](../document.lm2#L22276):**
+**Форма вызова [`toml_set_memutil`](../document.lm2#L23671):**
 
 ```lm2
 document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
@@ -1166,8 +1214,10 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )
@@ -1175,7 +1225,7 @@ TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )
 
 ... получить значения с помощью index.
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1197,7 +1247,7 @@ if (d.ok) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_string_at`](../document.lm2#L22129):**
+**Форма вызова [`toml_string_at`](../document.lm2#L23785):**
 
 ```lm2
 document\config\tomlc99\toml_string_at(input_arr input_idx)
@@ -1215,8 +1265,10 @@ document\config\tomlc99\toml_string_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `arr` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char * key )
@@ -1224,7 +1276,7 @@ TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char 
 
 ... получить значения с помощью ключа.
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1246,7 +1298,7 @@ if (d.ok) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_string_in`](../document.lm2#L22200):**
+**Форма вызова [`toml_string_in`](../document.lm2#L23833):**
 
 ```lm2
 document\config\tomlc99\toml_string_in(input_arr input_key)
@@ -1264,14 +1316,16 @@ document\config\tomlc99\toml_string_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `@toml_table_t`.
 
 ```c
 TOML_EXTERN toml_table_t * toml_table_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_table_t *`.
+**Нативный результат:** `toml_table_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -1293,7 +1347,7 @@ static void print_array(toml_array_t *curarr) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_table_at`](../document.lm2#L22169):**
+**Форма вызова [`toml_table_at`](../document.lm2#L23755):**
 
 ```lm2
 document\config\tomlc99\toml_table_at(input_arr input_idx)
@@ -1313,14 +1367,16 @@ document\config\tomlc99\toml_table_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `tab` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@toml_table_t`.
 
 ```c
 TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char * key )
 ```
 
-**Native result:** `toml_table_t *`.
+**Нативный результат:** `toml_table_t *`.
 
 **Фрагмент исходного примера:**
 
@@ -1342,7 +1398,7 @@ TOML_EXTERN toml_table_t * toml_table_in ( const toml_table_t * tab , const char
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_table_in`](../document.lm2#L22252):**
+**Форма вызова [`toml_table_in`](../document.lm2#L23874):**
 
 ```lm2
 document\config\tomlc99\toml_table_in(input_tab input_key)
@@ -1362,7 +1418,9 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
+| `tab` | `@const_toml_table_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
@@ -1370,9 +1428,9 @@ TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 
 Вернуть ключ таблицы
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`toml_table_key`](../document.lm2#L22047):**
+**Форма вызова [`toml_table_key`](../document.lm2#L24025):**
 
 ```lm2
 document\config\tomlc99\toml_table_key(input_tab)
@@ -1390,7 +1448,9 @@ document\config\tomlc99\toml_table_key(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
+| `tab` | `@const_toml_table_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
@@ -1398,9 +1458,9 @@ TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 
 Возвращает количество array в таблице
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_table_narr`](../document.lm2#L22057):**
+**Форма вызова [`toml_table_narr`](../document.lm2#L24035):**
 
 ```lm2
 document\config\tomlc99\toml_table_narr(input_tab)
@@ -1418,7 +1478,9 @@ document\config\tomlc99\toml_table_narr(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
+| `tab` | `@const_toml_table_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
@@ -1426,9 +1488,9 @@ TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 
 Вернуть количество значений ключа в таблице
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_table_nkval`](../document.lm2#L22063):**
+**Форма вызова [`toml_table_nkval`](../document.lm2#L24041):**
 
 ```lm2
 document\config\tomlc99\toml_table_nkval(input_tab)
@@ -1446,7 +1508,9 @@ document\config\tomlc99\toml_table_nkval(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tab` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
+| `tab` | `@const_toml_table_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
@@ -1454,9 +1518,9 @@ TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 
 Возвращает количество подтаблиц в таблице
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_table_ntab`](../document.lm2#L22069):**
+**Форма вызова [`toml_table_ntab`](../document.lm2#L24047):**
 
 ```lm2
 document\config\tomlc99\toml_table_ntab(input_tab)
@@ -1474,14 +1538,16 @@ document\config\tomlc99\toml_table_ntab(input_tab)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e` | — |
+| `arr` | `@const_toml_array_t` | — |
 | `idx` | `int` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_timestamp_at ( const toml_array_t * arr , int idx )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1503,7 +1569,7 @@ if (d.ok) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_timestamp_at`](../document.lm2#L22135):**
+**Форма вызова [`toml_timestamp_at`](../document.lm2#L23791):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
@@ -1523,14 +1589,16 @@ document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arr` | `c.lmx_documents_tomlc99_readonly_toml_table_t_1fc4cf8d41` | — |
-| `key` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `arr` | `@const_toml_table_t` | — |
+| `key` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `toml_datum_t`.
 
 ```c
 TOML_EXTERN toml_datum_t toml_timestamp_in ( const toml_table_t * arr , const char * key )
 ```
 
-**Native result:** `toml_datum_t`.
+**Нативный результат:** `toml_datum_t`.
 
 **Фрагмент исходного примера:**
 
@@ -1552,7 +1620,7 @@ if (d.ok) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-**Форма вызова [`toml_timestamp_in`](../document.lm2#L22206):**
+**Форма вызова [`toml_timestamp_in`](../document.lm2#L23839):**
 
 ```lm2
 document\config\tomlc99\toml_timestamp_in(input_arr input_key)
@@ -1572,8 +1640,10 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.int64_t` | — |
-| `buf` | `c.lmx_documents_tomlc99_char_6_b5d1cc9200` | — |
+| `code` | `int64_t` | — |
+| `buf` | `char_array_6_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
@@ -1581,9 +1651,9 @@ TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 
 Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_ucs_to_utf8`](../document.lm2#L22083):**
+**Форма вызова [`toml_ucs_to_utf8`](../document.lm2#L23700):**
 
 ```lm2
 document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
@@ -1601,9 +1671,11 @@ document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `orig` | `c.lmx_documents_tomlc99_readonly_char_26dbd1e9e3` | — |
+| `orig` | `const_char_ptr` | — |
 | `len` | `int` | — |
-| `ret` | `@c.int64_t` | — |
+| `ret` | `@int64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
@@ -1611,9 +1683,9 @@ TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 
 Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`toml_utf8_to_ucs`](../document.lm2#L22098):**
+**Форма вызова [`toml_utf8_to_ucs`](../document.lm2#L23686):**
 
 ```lm2
 document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)

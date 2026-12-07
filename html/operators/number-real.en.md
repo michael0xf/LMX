@@ -12,8 +12,8 @@ Configurable-precision numbers require prepared storage and calculation paramete
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libbf | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L14418) | Arbitrary-precision binary floating-point arithmetic. |
-| LibTomFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L16450) | Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas. |
+| libbf | [Help](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L15691) | Arbitrary-precision binary floating-point arithmetic. |
+| LibTomFloat | [Help](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2) | [Adapters](../../docs/core_catalog/bindings/number.lm2#L17863) | Multiprecision floating-point arithmetic backed by LibTomMath integer mantissas. |
 
 ## Contents
 
@@ -37,11 +37,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `a`, `T` | Number receiving the selected constant. |
 | `prec`, `flags` | libbf precision in bits and rounding/exponent-limit flags. |
 
-- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054)
+- [`number\real\const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299)
 
   transcendental functions
 
-  **Call shape [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L15054):**
+  **Call shape [`bf_const_log2`](../../docs/core_catalog/bindings/number.lm2#L16299):**
 
   ```lm2
   number\real\libbf\const_log2(input_T input_prec input_flags)
@@ -53,9 +53,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_276b1f570ec2f057).
 
-- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061)
+- [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306)
 
-  **Call shape [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L15061):**
+  **Call shape [`bf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16306):**
 
   ```lm2
   number\real\libbf\const_pi(input_T input_prec input_flags)
@@ -67,11 +67,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b78612ef40998b3).
 
-- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564)
+- [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997)
 
   constants
 
-  **Call shape [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L16564):**
+  **Call shape [`mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L17997):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_0(input_a)
@@ -83,11 +83,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f730f5dac6fc7c4d).
 
-- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570)
+- [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003)
 
   1/Pi
 
-  **Call shape [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L16570):**
+  **Call shape [`mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18003):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1pi(input_a)
@@ -99,11 +99,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_98ca656df55090da).
 
-- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576)
+- [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009)
 
   1/sqrt(2)
 
-  **Call shape [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L16576):**
+  **Call shape [`mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18009):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_1r2(input_a)
@@ -115,11 +115,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7b0ed449f1d4ffcc).
 
-- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582)
+- [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015)
 
   2/Pi
 
-  **Call shape [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L16582):**
+  **Call shape [`mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18015):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2pi(input_a)
@@ -131,11 +131,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7aa952d7cb6ac57f).
 
-- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588)
+- [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021)
 
   2/sqrt(Pi)
 
-  **Call shape [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L16588):**
+  **Call shape [`mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18021):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_2rpi(input_a)
@@ -147,11 +147,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_c333f3df8b97b454).
 
-- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499)
+- [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912)
 
   valid d
 
-  **Call shape [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L16499):**
+  **Call shape [`mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17912):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_d(input_a input_d)
@@ -163,11 +163,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_18a254230cc03683).
 
-- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594)
+- [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027)
 
   math constants as they appear in math.h
 
-  **Call shape [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L16594):**
+  **Call shape [`mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18027):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_e(input_a)
@@ -179,11 +179,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_a9c26559e130ddba).
 
-- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600)
+- [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033)
 
   log_10 e
 
-  **Call shape [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L16600):**
+  **Call shape [`mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18033):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l10e(input_a)
@@ -195,11 +195,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d4cf5f51443d88f1).
 
-- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606)
+- [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039)
 
   log_2 e
 
-  **Call shape [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L16606):**
+  **Call shape [`mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18039):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_l2e(input_a)
@@ -211,11 +211,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_02d37ba18de7d7bc).
 
-- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612)
+- [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045)
 
   log_e 2
 
-  **Call shape [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L16612):**
+  **Call shape [`mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18045):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_le2(input_a)
@@ -227,11 +227,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_007bc709b0f5f8a4).
 
-- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480)
+- [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893)
 
   a = ln(b)
 
-  **Call shape [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L16480):**
+  **Call shape [`mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17893):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
@@ -243,11 +243,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_3fbe6e72764f71ef).
 
-- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618)
+- [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051)
 
   Pi
 
-  **Call shape [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L16618):**
+  **Call shape [`mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18051):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi(input_a)
@@ -259,11 +259,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84bae14db7413476).
 
-- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624)
+- [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057)
 
   Pi/2
 
-  **Call shape [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L16624):**
+  **Call shape [`mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18057):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi2(input_a)
@@ -275,11 +275,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e8c0c280fa256be8).
 
-- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630)
+- [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063)
 
   Pi/4
 
-  **Call shape [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L16630):**
+  **Call shape [`mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18063):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_pi4(input_a)
@@ -291,11 +291,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_375b1c9ba8112b5c).
 
-- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636)
+- [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069)
 
   sqrt(2)
 
-  **Call shape [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L16636):**
+  **Call shape [`mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18069):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_r2(input_a)
@@ -307,11 +307,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8a841622c7c8fd55).
 
-- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487)
+- [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900)
 
   a = sqrt(b);
 
-  **Call shape [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L16487):**
+  **Call shape [`mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17900):**
 
   ```lm2
   number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
@@ -340,11 +340,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `val`, `d`, `is_neg`, `c` | Machine number or byte to store; `is_neg` selects the sign of zero or infinity. In `unicode_to_utf8`, `c` is a Unicode code point. |
 | `p`, `max_len`, `pp` | UTF-8 start, available byte count and output address of the next character in `unicode_from_utf8`. |
 
-- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L15427)
+- [`number\real\atof`](../../docs/core_catalog/bindings/number.lm2#L16217)
 
   return the exponent separately
 
-  **Call shape [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L15427):**
+  **Call shape [`bf_atof`](../../docs/core_catalog/bindings/number.lm2#L16217):**
 
   ```lm2
   number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec input_flags)
@@ -356,11 +356,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9f888009c89e55f5).
 
-- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L15560)
+- [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16713)
 
   this version accepts prec = BF_PREC_INF and returns the radix exponent
 
-  **Call shape [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L15560):**
+  **Call shape [`bf_atof2`](../../docs/core_catalog/bindings/number.lm2#L16713):**
 
   ```lm2
   number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
@@ -372,11 +372,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9b76c8a8c91e5e13).
 
-- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063)
+- [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207)
 
   return "Infinity" instead of "Inf" and add a "+" for positive exponents
 
-  **Call shape [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16063):**
+  **Call shape [`bf_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17207):**
 
   ```lm2
   number\real\libbf\ftoa(input_plen input_a input_radix input_prec input_flags)
@@ -388,9 +388,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0572138ef2b679cb).
 
-- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426)
+- [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749)
 
-  **Call shape [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14426):**
+  **Call shape [`bf_get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15749):**
 
   ```lm2
   number\real\libbf\get_exp_bits(input_flags)
@@ -402,11 +402,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c6f7119684b5d039).
 
-- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448)
+- [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438)
 
   Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or Nan.
 
-  **Call shape [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L14448):**
+  **Call shape [`bf_get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17438):**
 
   ```lm2
   number\real\libbf\get_exp_min(input_a)
@@ -418,9 +418,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db382467ffe60684).
 
-- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044)
+- [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156)
 
-  **Call shape [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L16044):**
+  **Call shape [`bf_get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17156):**
 
   ```lm2
   number\real\libbf\get_fft_size(input_pdpl input_pnb_mods input_len)
@@ -432,9 +432,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_191ddf7f12270312).
 
-- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694)
+- [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081)
 
-  **Call shape [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L14694):**
+  **Call shape [`bf_get_float64`](../../docs/core_catalog/bindings/number.lm2#L17081):**
 
   ```lm2
   number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
@@ -446,11 +446,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_89460ca5a3853585).
 
-- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016)
+- [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128)
 
   modulo 2^n instead of saturation. NaN and infinity return 0
 
-  **Call shape [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16016):**
+  **Call shape [`bf_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17128):**
 
   ```lm2
   number\real\libbf\get_int32(input_pres input_a input_flags)
@@ -462,11 +462,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b9755024318ed55b).
 
-- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872)
+- [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise.
 
-  **Call shape [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L15872):**
+  **Call shape [`bf_get_int64`](../../docs/core_catalog/bindings/number.lm2#L17113):**
 
   ```lm2
   number\real\libbf\get_int64(input_pres input_a input_flags)
@@ -478,11 +478,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_26de958ce1107171).
 
-- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939)
+- [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an overflow and 0 otherwise.
 
-  **Call shape [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L15939):**
+  **Call shape [`bf_get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17258):**
 
   ```lm2
   number\real\libbf\get_uint64(input_pres input_a)
@@ -494,11 +494,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8dfab4e78b286c6).
 
-- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L14706)
+- [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15921)
 
   for debugging
 
-  **Call shape [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L14706):**
+  **Call shape [`bf_print_str`](../../docs/core_catalog/bindings/number.lm2#L15921):**
 
   ```lm2
   number\real\libbf\print_str(input_str input_a)
@@ -510,11 +510,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0f2b0069ed0f28b).
 
-- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L15102)
+- [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16386)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L15102):**
+  **Call shape [`bf_set`](../../docs/core_catalog/bindings/number.lm2#L16386):**
 
   ```lm2
   number\real\libbf\set(input_r input_a)
@@ -526,9 +526,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_543d821aaf9341eb).
 
-- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650)
+- [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861)
 
-  **Call shape [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L14650):**
+  **Call shape [`bf_set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15861):**
 
   ```lm2
   number\real\libbf\set_exp_bits(input_n)
@@ -540,9 +540,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0ea20f78ba9de14b).
 
-- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469)
+- [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229)
 
-  **Call shape [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L15469):**
+  **Call shape [`bf_set_float64`](../../docs/core_catalog/bindings/number.lm2#L16229):**
 
   ```lm2
   number\real\libbf\set_float64(input_a input_d)
@@ -554,9 +554,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0542aec3f2a72265).
 
-- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480)
+- [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240)
 
-  **Call shape [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15480):**
+  **Call shape [`bf_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16240):**
 
   ```lm2
   number\real\libbf\set_inf(input_r input_is_neg)
@@ -568,9 +568,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_81af920de0f98e69).
 
-- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136)
+- [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368)
 
-  **Call shape [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16136):**
+  **Call shape [`bf_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17368):**
 
   ```lm2
   number\real\libbf\set_nan(input_r)
@@ -582,11 +582,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5dc00a71ef0d0230).
 
-- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L15026)
+- [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16271)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L15026):**
+  **Call shape [`bf_set_si`](../../docs/core_catalog/bindings/number.lm2#L16271):**
 
   ```lm2
   number\real\libbf\set_si(input_r input_a)
@@ -598,11 +598,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ebccf2b4e5b03801).
 
-- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457)
+- [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743)
 
   return 0 or BF_ST_MEM_ERROR
 
-  **Call shape [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15457):**
+  **Call shape [`bf_set_ui`](../../docs/core_catalog/bindings/number.lm2#L16743):**
 
   ```lm2
   number\real\libbf\set_ui(input_r input_a)
@@ -614,9 +614,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e05ec20c7410f2ac).
 
-- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486)
+- [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246)
 
-  **Call shape [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15486):**
+  **Call shape [`bf_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16246):**
 
   ```lm2
   number\real\libbf\set_zero(input_r input_is_neg)
@@ -628,9 +628,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_efc90be011d59ffa).
 
-- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089)
+- [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321)
 
-  **Call shape [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L16089):**
+  **Call shape [`dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17321):**
 
   ```lm2
   number\real\libbf\dbuf_error(input_s)
@@ -642,9 +642,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daeafcb0e886021c).
 
-- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097)
+- [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329)
 
-  **Call shape [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L16097):**
+  **Call shape [`dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17329):**
 
   ```lm2
   number\real\libbf\dbuf_free(input_s)
@@ -656,9 +656,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_24734d37f4d63c22).
 
-- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102)
+- [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334)
 
-  **Call shape [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L16102):**
+  **Call shape [`dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17334):**
 
   ```lm2
   number\real\libbf\dbuf_init(input_s)
@@ -670,9 +670,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b6e8d4bacefbee34).
 
-- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854)
+- [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001)
 
-  **Call shape [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L14854):**
+  **Call shape [`dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16001):**
 
   ```lm2
   number\real\libbf\dbuf_init2(input_s input_opaque input_realloc_func)
@@ -692,9 +692,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e).
 
-- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805)
+- [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988)
 
-  **Call shape [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L14805):**
+  **Call shape [`dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L15988):**
 
   ```lm2
   number\real\libbf\dbuf_put(input_s input_data input_len)
@@ -706,9 +706,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db5f88b4de481195).
 
-- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817)
+- [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042)
 
-  **Call shape [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L14817):**
+  **Call shape [`dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16042):**
 
   ```lm2
   number\real\libbf\dbuf_put_u16(input_s input_val)
@@ -720,9 +720,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d587c69df2190991).
 
-- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829)
+- [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054)
 
-  **Call shape [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L14829):**
+  **Call shape [`dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16054):**
 
   ```lm2
   number\real\libbf\dbuf_put_u32(input_s input_val)
@@ -734,9 +734,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9d21cf271e0c05b3).
 
-- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841)
+- [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066)
 
-  **Call shape [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L14841):**
+  **Call shape [`dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16066):**
 
   ```lm2
   number\real\libbf\dbuf_putc(input_s input_c)
@@ -748,9 +748,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4db99230635cbedd).
 
-- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791)
+- [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974)
 
-  **Call shape [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L14791):**
+  **Call shape [`dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L15974):**
 
   ```lm2
   number\real\libbf\dbuf_putstr(input_s input_str)
@@ -762,11 +762,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f5a681b15b72a573).
 
-- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867)
+- [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014)
 
   return < 0 if error
 
-  **Call shape [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14867):**
+  **Call shape [`dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16014):**
 
   ```lm2
   number\real\libbf\dbuf_realloc(input_s input_new_size)
@@ -778,9 +778,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ba894702a7d1b1cf).
 
-- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883)
+- [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030)
 
-  **Call shape [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L14883):**
+  **Call shape [`dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16030):**
 
   ```lm2
   number\real\libbf\dbuf_write(input_s input_offset input_data input_len)
@@ -792,9 +792,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_089d2c3ccf35cb00).
 
-- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583)
+- [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829)
 
-  **Call shape [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L14583):**
+  **Call shape [`get_u16`](../../docs/core_catalog/bindings/number.lm2#L15829):**
 
   ```lm2
   number\real\libbf\get_u16(input_tab)
@@ -806,9 +806,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b2b9719a77e881b7).
 
-- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588)
+- [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834)
 
-  **Call shape [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L14588):**
+  **Call shape [`get_u32`](../../docs/core_catalog/bindings/number.lm2#L15834):**
 
   ```lm2
   number\real\libbf\get_u32(input_tab)
@@ -820,11 +820,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a1bf1a3f0c71b441).
 
-- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746)
+- [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947)
 
   the following functions are exported for testing only.
 
-  **Call shape [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L14746):**
+  **Call shape [`mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L15947):**
 
   ```lm2
   number\real\libbf\mp_print_str(input_str input_tab input_n)
@@ -854,11 +854,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226).
 
-- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989)
+- [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055)
 
   strcat and truncate.
 
-  **Call shape [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L15989):**
+  **Call shape [`pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17055):**
 
   ```lm2
   number\real\libbf\pstrcat(input_buf input_buf_size input_s)
@@ -870,9 +870,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4700be90f5073a78).
 
-- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001)
+- [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067)
 
-  **Call shape [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L16001):**
+  **Call shape [`pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17067):**
 
   ```lm2
   number\real\libbf\pstrcpy(input_buf input_buf_size input_str)
@@ -884,9 +884,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4b70cc672378faa6).
 
-- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950)
+- [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282)
 
-  **Call shape [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L15950):**
+  **Call shape [`put_u16`](../../docs/core_catalog/bindings/number.lm2#L17282):**
 
   ```lm2
   number\real\libbf\put_u16(input_tab input_val)
@@ -898,9 +898,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1de74354ee1a02fa).
 
-- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961)
+- [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293)
 
-  **Call shape [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L15961):**
+  **Call shape [`put_u32`](../../docs/core_catalog/bindings/number.lm2#L17293):**
 
   ```lm2
   number\real\libbf\put_u32(input_tab input_val)
@@ -912,9 +912,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f06e09c4c96a910f).
 
-- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L14732)
+- [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15909)
 
-  **Call shape [`strstart`](../../docs/core_catalog/bindings/number.lm2#L14732):**
+  **Call shape [`strstart`](../../docs/core_catalog/bindings/number.lm2#L15909):**
 
   ```lm2
   number\real\libbf\strstart(input_str input_val input_ptr)
@@ -926,11 +926,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e4216f6ad082ba4b).
 
-- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761)
+- [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962)
 
   return -1 if error. *pp is not updated in this case. max_len must be >= 1.
 
-  **Call shape [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L14761):**
+  **Call shape [`unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L15962):**
 
   ```lm2
   number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
@@ -942,11 +942,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d828f607eb066697).
 
-- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974)
+- [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271)
 
   Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
 
-  **Call shape [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L15974):**
+  **Call shape [`unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17271):**
 
   ```lm2
   number\real\libbf\unicode_to_utf8(input_buf input_c)
@@ -969,9 +969,9 @@ Mathematical constants are computed with specified precision and rounding so the
 | `prec`, `flags` | Decimal computation precision is in decimal digits; `bfdec_to_f` produces a binary result and takes bit precision. Formatting flags select the format and `prec` specifies significant or fractional digits. |
 | `is_neg` | Sign of the zero or infinity being set. |
 
-- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793)
+- [`number\real\bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761)
 
-  **Call shape [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L15793):**
+  **Call shape [`bfdec_atof`](../../docs/core_catalog/bindings/number.lm2#L16761):**
 
   ```lm2
   number\real\libbf\bfdec_atof(input_r input_str input_pnext input_prec input_flags)
@@ -983,11 +983,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0a9fc8a04ca610a5).
 
-- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630)
+- [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883)
 
   convert a binary float to decimal float.
 
-  **Call shape [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L15630):**
+  **Call shape [`bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16883):**
 
   ```lm2
   number\real\libbf\bfdec_from_f(input_r input_a input_prec input_flags)
@@ -999,9 +999,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8cde6e90baae9fd4).
 
-- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079)
+- [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223)
 
-  **Call shape [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L16079):**
+  **Call shape [`bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17223):**
 
   ```lm2
   number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
@@ -1013,11 +1013,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5e8f3d6fcfbc7438).
 
-- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030)
+- [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142)
 
   The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise. No memory error is possible.
 
-  **Call shape [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L16030):**
+  **Call shape [`bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17142):**
 
   ```lm2
   number\real\libbf\bfdec_get_int32(input_pres input_a)
@@ -1029,11 +1029,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bbefd6dc01cb1250).
 
-- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718)
+- [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933)
 
   for debugging
 
-  **Call shape [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L14718):**
+  **Call shape [`bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15933):**
 
   ```lm2
   number\real\libbf\bfdec_print_str(input_str input_a)
@@ -1045,9 +1045,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d518c77c391450a3).
 
-- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642)
+- [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895)
 
-  **Call shape [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L15642):**
+  **Call shape [`bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16895):**
 
   ```lm2
   number\real\libbf\bfdec_set(input_r input_a)
@@ -1059,9 +1059,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3e68d59ab265b450).
 
-- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816)
+- [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772)
 
-  **Call shape [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L15816):**
+  **Call shape [`bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16772):**
 
   ```lm2
   number\real\libbf\bfdec_set_inf(input_r input_is_neg)
@@ -1073,9 +1073,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d223ca9914128778).
 
-- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166)
+- [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398)
 
-  **Call shape [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L16166):**
+  **Call shape [`bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17398):**
 
   ```lm2
   number\real\libbf\bfdec_set_nan(input_r)
@@ -1087,9 +1087,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9dac58158323e931).
 
-- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572)
+- [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802)
 
-  **Call shape [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L15572):**
+  **Call shape [`bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16802):**
 
   ```lm2
   number\real\libbf\bfdec_set_si(input_r input_a)
@@ -1101,9 +1101,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7991ddc3b763cefa).
 
-- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805)
+- [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040)
 
-  **Call shape [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L15805):**
+  **Call shape [`bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17040):**
 
   ```lm2
   number\real\libbf\bfdec_set_ui(input_r input_a)
@@ -1115,9 +1115,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf16cf534f9875f5).
 
-- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822)
+- [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778)
 
-  **Call shape [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L15822):**
+  **Call shape [`bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16778):**
 
   ```lm2
   number\real\libbf\bfdec_set_zero(input_r input_is_neg)
@@ -1129,11 +1129,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_84db3940ff82e735).
 
-- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406)
+- [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690)
 
   convert a decimal float to binary float.
 
-  **Call shape [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L15406):**
+  **Call shape [`bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16690):**
 
   ```lm2
   number\real\libbf\bfdec_to_f(input_r input_a input_prec input_flags)
@@ -1153,11 +1153,11 @@ Mathematical constants are computed with specified precision and rounding so the
 | `a`, `b` | Numbers to compare or test. |
 | `val`, `min_val`, `max_val`, `res` | Small value, interval bounds and separate result location in applicable forms. |
 
-- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L14480)
+- [`number\real\cmp`](../../docs/core_catalog/bindings/number.lm2#L17451)
 
   Standard floating point comparison: return 2 if one of the operands is NaN (unordered) or -1, 0, 1 depending on the ordering assuming -0 == +0
 
-  **Call shape [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L14480):**
+  **Call shape [`bf_cmp`](../../docs/core_catalog/bindings/number.lm2#L17451):**
 
   ```lm2
   number\real\libbf\cmp(input_a input_b)
@@ -1169,9 +1169,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2).
 
-- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486)
+- [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457)
 
-  **Call shape [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14486):**
+  **Call shape [`bf_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17457):**
 
   ```lm2
   number\real\libbf\cmp_eq(input_a input_b)
@@ -1183,11 +1183,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_72d483ccc0f6925a).
 
-- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493)
+- [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464)
 
   Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
 
-  **Call shape [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14493):**
+  **Call shape [`bf_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17464):**
 
   ```lm2
   number\real\libbf\cmp_full(input_a input_b)
@@ -1199,9 +1199,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6e56743d98b2dc2f).
 
-- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499)
+- [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470)
 
-  **Call shape [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14499):**
+  **Call shape [`bf_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17470):**
 
   ```lm2
   number\real\libbf\cmp_le(input_a input_b)
@@ -1213,9 +1213,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0ed8d93d89cac66).
 
-- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505)
+- [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476)
 
-  **Call shape [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14505):**
+  **Call shape [`bf_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17476):**
 
   ```lm2
   number\real\libbf\cmp_lt(input_a input_b)
@@ -1227,11 +1227,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_18388a5dd92e3c90).
 
-- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512)
+- [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483)
 
   compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and > 0 otherwise.
 
-  **Call shape [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14512):**
+  **Call shape [`bf_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17483):**
 
   ```lm2
   number\real\libbf\cmpu(input_a input_b)
@@ -1243,9 +1243,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d932f4d8cc7c673e).
 
-- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457)
+- [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418)
 
-  **Call shape [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14457):**
+  **Call shape [`bf_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17418):**
 
   ```lm2
   number\real\libbf\is_finite(input_a)
@@ -1257,9 +1257,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_858e9215d96658f9).
 
-- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462)
+- [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423)
 
-  **Call shape [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14462):**
+  **Call shape [`bf_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17423):**
 
   ```lm2
   number\real\libbf\is_nan(input_a)
@@ -1271,9 +1271,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b7b6b7def5381422).
 
-- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467)
+- [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428)
 
-  **Call shape [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14467):**
+  **Call shape [`bf_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17428):**
 
   ```lm2
   number\real\libbf\is_zero(input_a)
@@ -1285,11 +1285,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68347bd44ec60f0b).
 
-- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437)
+- [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895)
 
   return floor(sqrt(a))
 
-  **Call shape [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L14437):**
+  **Call shape [`bf_isqrt`](../../docs/core_catalog/bindings/number.lm2#L15895):**
 
   ```lm2
   number\real\libbf\isqrt(input_a)
@@ -1301,9 +1301,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_345ed07460974413).
 
-- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L14600)
+- [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17566)
 
-  **Call shape [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L14600):**
+  **Call shape [`bf_max`](../../docs/core_catalog/bindings/number.lm2#L17566):**
 
   ```lm2
   number\real\libbf\max(input_a input_b)
@@ -1315,9 +1315,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5f942455c6375ec8).
 
-- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L14606)
+- [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17572)
 
-  **Call shape [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L14606):**
+  **Call shape [`bf_min`](../../docs/core_catalog/bindings/number.lm2#L17572):**
 
   ```lm2
   number\real\libbf\min(input_a input_b)
@@ -1329,9 +1329,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ceea2093a7c26836).
 
-- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543)
+- [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514)
 
-  **Call shape [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L14543):**
+  **Call shape [`bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17514):**
 
   ```lm2
   number\real\libbf\bfdec_cmp(input_a input_b)
@@ -1343,9 +1343,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68748a2e4fed1df8).
 
-- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549)
+- [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520)
 
-  **Call shape [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L14549):**
+  **Call shape [`bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17520):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_eq(input_a input_b)
@@ -1357,9 +1357,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daef5b9c45617055).
 
-- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555)
+- [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526)
 
-  **Call shape [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L14555):**
+  **Call shape [`bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17526):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_full(input_a input_b)
@@ -1371,9 +1371,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c96fa220e2ed13c5).
 
-- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561)
+- [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532)
 
-  **Call shape [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L14561):**
+  **Call shape [`bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17532):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_le(input_a input_b)
@@ -1385,9 +1385,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9ff606d07da55da3).
 
-- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567)
+- [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538)
 
-  **Call shape [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L14567):**
+  **Call shape [`bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17538):**
 
   ```lm2
   number\real\libbf\bfdec_cmp_lt(input_a input_b)
@@ -1399,9 +1399,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7c021c27ea610efb).
 
-- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573)
+- [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544)
 
-  **Call shape [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L14573):**
+  **Call shape [`bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17544):**
 
   ```lm2
   number\real\libbf\bfdec_cmpu(input_a input_b)
@@ -1413,9 +1413,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0eee2c75869d4b56).
 
-- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522)
+- [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493)
 
-  **Call shape [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L14522):**
+  **Call shape [`bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17493):**
 
   ```lm2
   number\real\libbf\bfdec_is_finite(input_a)
@@ -1427,9 +1427,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c24b4caa6fbd56d).
 
-- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527)
+- [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498)
 
-  **Call shape [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L14527):**
+  **Call shape [`bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17498):**
 
   ```lm2
   number\real\libbf\bfdec_is_nan(input_a)
@@ -1441,9 +1441,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_99e98c85bda73cb1).
 
-- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532)
+- [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503)
 
-  **Call shape [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L14532):**
+  **Call shape [`bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17503):**
 
   ```lm2
   number\real\libbf\bfdec_is_zero(input_a)
@@ -1455,9 +1455,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_63cae543134b0467).
 
-- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663)
+- [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874)
 
-  **Call shape [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L14663):**
+  **Call shape [`clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15874):**
 
   ```lm2
   number\real\libbf\clamp_int(input_val input_min_val input_max_val)
@@ -1469,9 +1469,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_50ad8168b6ceb3ba).
 
-- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L14635)
+- [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15846)
 
-  **Call shape [`max_int`](../../docs/core_catalog/bindings/number.lm2#L14635):**
+  **Call shape [`max_int`](../../docs/core_catalog/bindings/number.lm2#L15846):**
 
   ```lm2
   number\real\libbf\max_int(input_a input_b)
@@ -1483,9 +1483,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e2197016912d4fff).
 
-- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L14641)
+- [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15852)
 
-  **Call shape [`min_int`](../../docs/core_catalog/bindings/number.lm2#L14641):**
+  **Call shape [`min_int`](../../docs/core_catalog/bindings/number.lm2#L15852):**
 
   ```lm2
   number\real\libbf\min_int(input_a input_b)
@@ -1497,11 +1497,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5b4d32ac5267f622).
 
-- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697)
+- [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130)
 
   compares
 
-  **Call shape [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L16697):**
+  **Call shape [`mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18130):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp(input_a input_b)
@@ -1513,11 +1513,11 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c).
 
-- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553)
+- [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L16553):**
+  **Call shape [`mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17927):**
 
   ```lm2
   number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
@@ -1539,8 +1539,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: a
-        c.lmx_numeric_extra_libbf_readonly_bf_t_1dde63b635: b
+        @number\real\libbf\const_bf_t: a
+        @number\real\libbf\const_bf_t: b
         return: int
         run:
             return: number\real\cmp(a b)
@@ -1560,7 +1560,7 @@ Conditions of this example:
 
 The check expects the native result: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libbf.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -1574,8 +1574,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.mp_float: a
-        @c.mp_float: b
+        @number\real\libtomfloat\mp_float: a
+        @number\real\libtomfloat\mp_float: b
         return: int
         run:
             return: number\real\mpf_cmp(a b)
@@ -1595,7 +1595,7 @@ Conditions of this example:
 
 The check expects the native result: `-1`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L51) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L65)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L52) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_libtomfloat.help.lm2#L66)
 
 Test execution status: `NOT_RUN`.
 
@@ -1615,9 +1615,9 @@ Test execution status: `NOT_RUN`.
 | `op1`, `op2`, `op1_size`, `op2_size`, `n`, `carry` | For limb-array integers: input arrays and lengths in `limb_t` elements; `mp_add` reads `n` limbs from each array and the input `carry`. |
 | `res`, `result`, `tab`, `tabr`, `taba` | `res`/`result` receive the sum/product; `mp_add_ui` modifies `tab`. `mp_recip` reads `n` limbs from `taba` and writes `n+1` limbs to `tabr`. |
 
-- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L15282)
+- [`number\real\add`](../../docs/core_catalog/bindings/number.lm2#L16573)
 
-  **Call shape [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L15282):**
+  **Call shape [`bf_add`](../../docs/core_catalog/bindings/number.lm2#L16573):**
 
   ```lm2
   number\real\libbf\add(input_r input_a input_b input_prec input_flags)
@@ -1629,9 +1629,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_40fbf3b4bdad0bea).
 
-- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L15362)
+- [`number\real\add_si`](../../docs/core_catalog/bindings/number.lm2#L16414)
 
-  **Call shape [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L15362):**
+  **Call shape [`bf_add_si`](../../docs/core_catalog/bindings/number.lm2#L16414):**
 
   ```lm2
   number\real\libbf\add_si(input_r input_a input_b1 input_prec input_flags)
@@ -1643,9 +1643,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_11151dd089183532).
 
-- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L15291)
+- [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16582)
 
-  **Call shape [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L15291):**
+  **Call shape [`bf_div`](../../docs/core_catalog/bindings/number.lm2#L16582):**
 
   ```lm2
   number\real\libbf\div(input_r input_a input_b input_prec input_flags)
@@ -1657,11 +1657,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8f10be2d77b158a).
 
-- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L15537)
+- [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16373)
 
   division and remainder.
 
-  **Call shape [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L15537):**
+  **Call shape [`bf_divrem`](../../docs/core_catalog/bindings/number.lm2#L16373):**
 
   ```lm2
   number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1673,9 +1673,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1035c68376448cbb).
 
-- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L15300)
+- [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16591)
 
-  **Call shape [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L15300):**
+  **Call shape [`bf_mul`](../../docs/core_catalog/bindings/number.lm2#L16591):**
 
   ```lm2
   number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
@@ -1687,11 +1687,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8b79c72bfa05c6e).
 
-- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444)
+- [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730)
 
   multiply 'r' by 2^e
 
-  **Call shape [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L15444):**
+  **Call shape [`bf_mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16730):**
 
   ```lm2
   number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
@@ -1703,11 +1703,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_30083e3c852a611f).
 
-- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779)
+- [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311)
 
   compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_inv = 0, strict accuracy is not guaranteed when radix is not a power of two.
 
-  **Call shape [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L14779):**
+  **Call shape [`bf_mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17311):**
 
   ```lm2
   number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil1)
@@ -1719,11 +1719,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_20ae7197e6d55e04).
 
-- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153)
+- [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524)
 
   compute and round T * radix^expn.
 
-  **Call shape [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L15153):**
+  **Call shape [`bf_mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16524):**
 
   ```lm2
   number\real\libbf\mul_pow_radix(input_r input_T input_radix input_expn input_prec input_flags)
@@ -1735,9 +1735,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f8d9dbe3a5deb830).
 
-- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371)
+- [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423)
 
-  **Call shape [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15371):**
+  **Call shape [`bf_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16423):**
 
   ```lm2
   number\real\libbf\mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -1749,9 +1749,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c0a505e70244aa1).
 
-- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389)
+- [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673)
 
-  **Call shape [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L15389):**
+  **Call shape [`bf_mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16673):**
 
   ```lm2
   number\real\libbf\mul_ui(input_r input_a input_b1 input_prec input_flags)
@@ -1763,9 +1763,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_692e7d836ebc10c9).
 
-- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L16131)
+- [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17363)
 
-  **Call shape [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L16131):**
+  **Call shape [`bf_neg`](../../docs/core_catalog/bindings/number.lm2#L17363):**
 
   ```lm2
   number\real\libbf\neg(input_r)
@@ -1777,9 +1777,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3757aac35f030522).
 
-- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L15132)
+- [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16655)
 
-  **Call shape [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L15132):**
+  **Call shape [`bf_rem`](../../docs/core_catalog/bindings/number.lm2#L16655):**
 
   ```lm2
   number\real\libbf\rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1791,9 +1791,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2f8afe2a7c6198aa).
 
-- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L15926)
+- [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17245)
 
-  **Call shape [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L15926):**
+  **Call shape [`bf_remquo`](../../docs/core_catalog/bindings/number.lm2#L17245):**
 
   ```lm2
   number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -1805,9 +1805,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8a660ec350654cc7).
 
-- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L15309)
+- [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16600)
 
-  **Call shape [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L15309):**
+  **Call shape [`bf_sub`](../../docs/core_catalog/bindings/number.lm2#L16600):**
 
   ```lm2
   number\real\libbf\sub(input_r input_a input_b input_prec input_flags)
@@ -1819,9 +1819,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a57b85c5788a183e).
 
-- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904)
+- [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188)
 
-  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L15904):**
+  **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L17188):**
 
   ```lm2
   number\real\libbf\mp_add(input_res input_op1 input_op2 input_n input_carry)
@@ -1833,9 +1833,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8312182933c41b88).
 
-- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886)
+- [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170)
 
-  **Call shape [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L15886):**
+  **Call shape [`mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17170):**
 
   ```lm2
   number\real\libbf\mp_add_ui(input_tab input_b input_n)
@@ -1847,11 +1847,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f6eec8629a9d1111).
 
-- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983)
+- [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166)
 
   XXX: change API so that result can be allocated
 
-  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L14983):**
+  **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16166):**
 
   ```lm2
   number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2 input_op2_size)
@@ -1863,11 +1863,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cdfa10d0667a4a68).
 
-- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962)
+- [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145)
 
   compute r=B^(2*n)/a such as a*r < B^(2*n) < a*r + 2 with n >= 1. 'a' has n limbs with a[n-1] >= B/2 and 'r' has n+1 limbs with r[n] = 1.
 
-  **Call shape [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L14962):**
+  **Call shape [`mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16145):**
 
   ```lm2
   number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
@@ -1879,11 +1879,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e648f88c0ca0576a).
 
-- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669)
+- [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102)
 
   sign operators
 
-  **Call shape [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L16669):**
+  **Call shape [`mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18102):**
 
   ```lm2
   number\real\libtomfloat\mpf_abs(input_a input_b)
@@ -1895,11 +1895,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_87cafad4034d4a0a).
 
-- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813)
+- [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246)
 
   c = a + b
 
-  **Call shape [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L16813):**
+  **Call shape [`mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18246):**
 
   ```lm2
   number\real\libtomfloat\mpf_add(input_a input_b input_c)
@@ -1911,11 +1911,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_ffcea5ccf6129986).
 
-- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514)
+- [`number\real\mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942)
 
   c = a + b
 
-  **Call shape [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L16514):**
+  **Call shape [`mpf_add_d`](../../docs/core_catalog/bindings/number.lm2#L17942):**
 
   ```lm2
   number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
@@ -1927,11 +1927,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f44fa6912feb2c9e).
 
-- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821)
+- [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254)
 
   c = a / b
 
-  **Call shape [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L16821):**
+  **Call shape [`mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18254):**
 
   ```lm2
   number\real\libtomfloat\mpf_div(input_a input_b input_c)
@@ -1943,11 +1943,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_03ccb17d61954630).
 
-- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711)
+- [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144)
 
   b = a/2
 
-  **Call shape [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L16711):**
+  **Call shape [`mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18144):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_2(input_a input_b)
@@ -1959,11 +1959,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_0aa63fe908b6a181).
 
-- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522)
+- [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950)
 
   c = a / b
 
-  **Call shape [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L16522):**
+  **Call shape [`mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L17950):**
 
   ```lm2
   number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
@@ -1975,11 +1975,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2744afd3163b7aa4).
 
-- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732)
+- [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165)
 
   b = 1/a
 
-  **Call shape [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L16732):**
+  **Call shape [`mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18165):**
 
   ```lm2
   number\real\libtomfloat\mpf_inv(input_a input_b)
@@ -1991,11 +1991,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_19dc811c7ef17da6).
 
-- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829)
+- [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262)
 
   c = a * b
 
-  **Call shape [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L16829):**
+  **Call shape [`mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18262):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul(input_a input_b input_c)
@@ -2007,11 +2007,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2186c8ebda070eb5).
 
-- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753)
+- [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186)
 
   basic math
 
-  **Call shape [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L16753):**
+  **Call shape [`mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18186):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_2(input_a input_b)
@@ -2023,11 +2023,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6f12c286aebde9a).
 
-- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530)
+- [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958)
 
   c = a * b
 
-  **Call shape [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L16530):**
+  **Call shape [`mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L17958):**
 
   ```lm2
   number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
@@ -2039,11 +2039,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6c67d24cd0d5706).
 
-- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760)
+- [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193)
 
   negation
 
-  **Call shape [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L16760):**
+  **Call shape [`mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18193):**
 
   ```lm2
   number\real\libtomfloat\mpf_neg(input_a input_b)
@@ -2055,11 +2055,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_9df98605170586f7).
 
-- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774)
+- [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207)
 
   b = a^2
 
-  **Call shape [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L16774):**
+  **Call shape [`mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18207):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqr(input_a input_b)
@@ -2071,11 +2071,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f6f51896f924bded).
 
-- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845)
+- [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278)
 
   c = a - b
 
-  **Call shape [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L16845):**
+  **Call shape [`mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18278):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub(input_a input_b input_c)
@@ -2087,11 +2087,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_12cbe832d8704371).
 
-- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538)
+- [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
 
   c = a - b
 
-  **Call shape [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L16538):**
+  **Call shape [`mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L17966):**
 
   ```lm2
   number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
@@ -2113,9 +2113,9 @@ Test execution status: `NOT_RUN`.
 | `prec` | Result precision in decimal digits. |
 | `flags`, `rnd_mode` | Rounding mode and result-representation limits. |
 
-- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701)
+- [`number\real\bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981)
 
-  **Call shape [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L15701):**
+  **Call shape [`bfdec_add`](../../docs/core_catalog/bindings/number.lm2#L16981):**
 
   ```lm2
   number\real\libbf\bfdec_add(input_r input_a input_b input_prec input_flags)
@@ -2127,9 +2127,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b935cc3e8bb22c57).
 
-- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766)
+- [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923)
 
-  **Call shape [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L15766):**
+  **Call shape [`bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16923):**
 
   ```lm2
   number\real\libbf\bfdec_add_si(input_r input_a input_b1 input_prec input_flags)
@@ -2141,9 +2141,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f2f6e001edf7d6d).
 
-- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710)
+- [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990)
 
-  **Call shape [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L15710):**
+  **Call shape [`bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L16990):**
 
   ```lm2
   number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
@@ -2155,11 +2155,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6dd19e96cf628012).
 
-- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857)
+- [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866)
 
   division and remainder.
 
-  **Call shape [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L15857):**
+  **Call shape [`bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16866):**
 
   ```lm2
   number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2171,9 +2171,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_edd2de0aa5e8c2c8).
 
-- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719)
+- [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999)
 
-  **Call shape [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L15719):**
+  **Call shape [`bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L16999):**
 
   ```lm2
   number\real\libbf\bfdec_mul(input_r input_a input_b input_prec input_flags)
@@ -2185,9 +2185,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f0bdfa54c8acb96c).
 
-- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775)
+- [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932)
 
-  **Call shape [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L15775):**
+  **Call shape [`bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16932):**
 
   ```lm2
   number\real\libbf\bfdec_mul_si(input_r input_a input_b1 input_prec input_flags)
@@ -2199,9 +2199,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8d9f06075530acf5).
 
-- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161)
+- [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393)
 
-  **Call shape [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L16161):**
+  **Call shape [`bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17393):**
 
   ```lm2
   number\real\libbf\bfdec_neg(input_r)
@@ -2213,9 +2213,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ec0d3338f87c168e).
 
-- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748)
+- [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028)
 
-  **Call shape [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L15748):**
+  **Call shape [`bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17028):**
 
   ```lm2
   number\real\libbf\bfdec_rem(input_r input_a input_b input_prec input_flags input_rnd_mode)
@@ -2227,9 +2227,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5db9bb540f23fe41).
 
-- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728)
+- [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008)
 
-  **Call shape [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L15728):**
+  **Call shape [`bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17008):**
 
   ```lm2
   number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
@@ -2249,11 +2249,11 @@ Test execution status: `NOT_RUN`.
 | `a`, `b` | Input integer values. `clz32`/`clz64` and `ctz32`/`ctz64` take a machine word `a`. |
 | `r` | Destination for the bitwise operation on `a` and `b`. |
 
-- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176)
+- [`number\real\logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L15176):**
+  **Call shape [`bf_logic_or`](../../docs/core_catalog/bindings/number.lm2#L16547):**
 
   ```lm2
   number\real\libbf\logic_or(input_r input_a input_b)
@@ -2265,11 +2265,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bb593c1ff96d9cfd).
 
-- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168)
+- [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L15168):**
+  **Call shape [`bf_logic_and`](../../docs/core_catalog/bindings/number.lm2#L16539):**
 
   ```lm2
   number\real\libbf\logic_and(input_r input_a input_b)
@@ -2281,11 +2281,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6cba8d131c3a6d77).
 
-- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184)
+- [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555)
 
   'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L15184):**
+  **Call shape [`bf_logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16555):**
 
   ```lm2
   number\real\libbf\logic_xor(input_r input_a input_b)
@@ -2297,11 +2297,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a4d27fb2ccb12955).
 
-- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L16187)
+- [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17583)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`clz32`](../../docs/core_catalog/bindings/number.lm2#L16187):**
+  **Call shape [`clz32`](../../docs/core_catalog/bindings/number.lm2#L17583):**
 
   ```lm2
   number\real\libbf\clz32(input_a)
@@ -2313,11 +2313,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a78e57fb2a55e230).
 
-- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L14617)
+- [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17600)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`clz64`](../../docs/core_catalog/bindings/number.lm2#L14617):**
+  **Call shape [`clz64`](../../docs/core_catalog/bindings/number.lm2#L17600):**
 
   ```lm2
   number\real\libbf\clz64(input_a)
@@ -2329,11 +2329,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c0b73bb37c7b47).
 
-- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193)
+- [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L16193):**
+  **Call shape [`ctz32`](../../docs/core_catalog/bindings/number.lm2#L17589):**
 
   ```lm2
   number\real\libbf\ctz32(input_a)
@@ -2345,11 +2345,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_aa932435fa2a5e51).
 
-- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623)
+- [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606)
 
   WARNING: undefined if a = 0
 
-  **Call shape [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L14623):**
+  **Call shape [`ctz64`](../../docs/core_catalog/bindings/number.lm2#L17606):**
 
   ```lm2
   number\real\libbf\ctz64(input_a)
@@ -2371,11 +2371,11 @@ Test execution status: `NOT_RUN`.
 | `flags`, `rnd_mode` | Rounding mode and result-representation limits. |
 | `k` | In `bf_can_round`, specifies the known approximation-error bound: `\|exact − a\| ≤ 2^(EXP(a)−k)`. |
 
-- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L14680)
+- [`number\real\can_round`](../../docs/core_catalog/bindings/number.lm2#L17098)
 
   XXX: check the case where the exponent would be incremented by the rounding
 
-  **Call shape [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L14680):**
+  **Call shape [`bf_can_round`](../../docs/core_catalog/bindings/number.lm2#L17098):**
 
   ```lm2
   number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
@@ -2387,11 +2387,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1f94194f44ff425d).
 
-- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075)
+- [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320)
 
   'r' must be a finite number.
 
-  **Call shape [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15075):**
+  **Call shape [`bf_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16320):**
 
   ```lm2
   number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
@@ -2403,11 +2403,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_af2ec6c129d47d06).
 
-- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L15498)
+- [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16258)
 
   round to integer with infinite precision
 
-  **Call shape [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L15498):**
+  **Call shape [`bf_rint`](../../docs/core_catalog/bindings/number.lm2#L16258):**
 
   ```lm2
   number\real\libbf\rint(input_r input_rnd_mode)
@@ -2419,11 +2419,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_75fbac45f1fa7937).
 
-- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L15089)
+- [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16334)
 
   Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L15089):**
+  **Call shape [`bf_round`](../../docs/core_catalog/bindings/number.lm2#L16334):**
 
   ```lm2
   number\real\libbf\round(input_r input_prec input_flags)
@@ -2435,11 +2435,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_91408160fff3fef6).
 
-- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599)
+- [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829)
 
   'r' must be a finite number. Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L15599):**
+  **Call shape [`bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16829):**
 
   ```lm2
   number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
@@ -2451,11 +2451,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b573dc88d5868fd).
 
-- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834)
+- [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790)
 
   convert to integer (infinite precision)
 
-  **Call shape [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L15834):**
+  **Call shape [`bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16790):**
 
   ```lm2
   number\real\libbf\bfdec_rint(input_r input_rnd_mode)
@@ -2467,11 +2467,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a50ce035e8b8625f).
 
-- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613)
+- [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843)
 
   Cannot fail with BF_ST_MEM_ERROR.
 
-  **Call shape [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L15613):**
+  **Call shape [`bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16843):**
 
   ```lm2
   number\real\libbf\bfdec_round(input_r input_prec input_flags)
@@ -2483,11 +2483,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4e67051435674471).
 
-- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648)
+- [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081)
 
   maintainers/misc
 
-  **Call shape [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L16648):**
+  **Call shape [`mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18081):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize(input_a)
@@ -2499,11 +2499,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84d532432567cdf5).
 
-- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468)
+- [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L16468):**
+  **Call shape [`mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17881):**
 
   ```lm2
   number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
@@ -2524,9 +2524,9 @@ Test execution status: `NOT_RUN`.
 | `r`, `b` | Destination: `r` in libbf, `b` in LibTomFloat. |
 | `prec`, `flags` | libbf bit precision, rounding mode and representation limits. |
 
-- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L15200)
+- [`number\real\acos`](../../docs/core_catalog/bindings/number.lm2#L16439)
 
-  **Call shape [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L15200):**
+  **Call shape [`bf_acos`](../../docs/core_catalog/bindings/number.lm2#L16439):**
 
   ```lm2
   number\real\libbf\acos(input_r input_a input_prec input_flags)
@@ -2538,9 +2538,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d2d973366e726240).
 
-- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L15208)
+- [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16447)
 
-  **Call shape [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L15208):**
+  **Call shape [`bf_asin`](../../docs/core_catalog/bindings/number.lm2#L16447):**
 
   ```lm2
   number\real\libbf\asin(input_r input_a input_prec input_flags)
@@ -2552,9 +2552,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f5d4530d6164277).
 
-- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L15216)
+- [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16455)
 
-  **Call shape [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L15216):**
+  **Call shape [`bf_atan`](../../docs/core_catalog/bindings/number.lm2#L16455):**
 
   ```lm2
   number\real\libbf\atan(input_r input_a input_prec input_flags)
@@ -2566,9 +2566,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_222a546fd2c86a66).
 
-- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L15344)
+- [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16635)
 
-  **Call shape [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L15344):**
+  **Call shape [`bf_atan2`](../../docs/core_catalog/bindings/number.lm2#L16635):**
 
   ```lm2
   number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
@@ -2580,9 +2580,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c922f0bed533db98).
 
-- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L15224)
+- [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16463)
 
-  **Call shape [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L15224):**
+  **Call shape [`bf_cos`](../../docs/core_catalog/bindings/number.lm2#L16463):**
 
   ```lm2
   number\real\libbf\cos(input_r input_a input_prec input_flags)
@@ -2594,9 +2594,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2c50a2d45866896e).
 
-- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L15248)
+- [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16487)
 
-  **Call shape [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L15248):**
+  **Call shape [`bf_sin`](../../docs/core_catalog/bindings/number.lm2#L16487):**
 
   ```lm2
   number\real\libbf\sin(input_r input_a input_prec input_flags)
@@ -2608,9 +2608,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bb0678881715dc8).
 
-- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L15264)
+- [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16503)
 
-  **Call shape [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L15264):**
+  **Call shape [`bf_tan`](../../docs/core_catalog/bindings/number.lm2#L16503):**
 
   ```lm2
   number\real\libbf\tan(input_r input_a input_prec input_flags)
@@ -2622,11 +2622,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_09b1affb58faf55d).
 
-- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676)
+- [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109)
 
   b = acos(a)
 
-  **Call shape [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L16676):**
+  **Call shape [`mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18109):**
 
   ```lm2
   number\real\libtomfloat\mpf_acos(input_a input_b)
@@ -2638,11 +2638,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_688b08b1817f98c5).
 
-- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683)
+- [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116)
 
   b = asin(a)
 
-  **Call shape [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L16683):**
+  **Call shape [`mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18116):**
 
   ```lm2
   number\real\libtomfloat\mpf_asin(input_a input_b)
@@ -2654,11 +2654,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e70f465842658115).
 
-- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690)
+- [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123)
 
   b = atan(a)
 
-  **Call shape [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L16690):**
+  **Call shape [`mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18123):**
 
   ```lm2
   number\real\libtomfloat\mpf_atan(input_a input_b)
@@ -2670,11 +2670,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc987d7507330bc2).
 
-- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704)
+- [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137)
 
   Trig
 
-  **Call shape [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L16704):**
+  **Call shape [`mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18137):**
 
   ```lm2
   number\real\libtomfloat\mpf_cos(input_a input_b)
@@ -2686,11 +2686,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d5aa6643b3cc0f87).
 
-- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767)
+- [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200)
 
   b = sin(a)
 
-  **Call shape [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L16767):**
+  **Call shape [`mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18200):**
 
   ```lm2
   number\real\libtomfloat\mpf_sin(input_a input_b)
@@ -2702,11 +2702,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_466d7935555a7392).
 
-- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788)
+- [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221)
 
   b = tan(a)
 
-  **Call shape [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L16788):**
+  **Call shape [`mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18221):**
 
   ```lm2
   number\real\libtomfloat\mpf_tan(input_a input_b)
@@ -2728,9 +2728,9 @@ Test execution status: `NOT_RUN`.
 | `prec`, `flags` | Result precision: bits for `bf_*`, decimal digits for `bfdec_*`; `flags` selects rounding and representation limits. |
 | `tabs`, `taba`, `n` | In `mp_sqrtrem`, `taba` holds 2n input limbs; `tabs` receives n root limbs and the low limbs of `taba` receive the remainder. |
 
-- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L15232)
+- [`number\real\exp`](../../docs/core_catalog/bindings/number.lm2#L16471)
 
-  **Call shape [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L15232):**
+  **Call shape [`bf_exp`](../../docs/core_catalog/bindings/number.lm2#L16471):**
 
   ```lm2
   number\real\libbf\exp(input_r input_a input_prec input_flags)
@@ -2742,9 +2742,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bf952830b155e9c).
 
-- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L15240)
+- [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16479)
 
-  **Call shape [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L15240):**
+  **Call shape [`bf_log`](../../docs/core_catalog/bindings/number.lm2#L16479):**
 
   ```lm2
   number\real\libbf\log(input_r input_a input_prec input_flags)
@@ -2756,11 +2756,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d061f477eb79022).
 
-- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L15327)
+- [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16618)
 
   prec = BF_PREC_INF is accepted for x and y integers and y >= 0
 
-  **Call shape [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L15327):**
+  **Call shape [`bf_pow`](../../docs/core_catalog/bindings/number.lm2#L16618):**
 
   ```lm2
   number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
@@ -2772,9 +2772,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0182f6ab12e9f336).
 
-- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256)
+- [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495)
 
-  **Call shape [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15256):**
+  **Call shape [`bf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16495):**
 
   ```lm2
   number\real\libbf\sqrt(input_r input_a input_prec input_flags)
@@ -2786,11 +2786,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_44c211ab62339d27).
 
-- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514)
+- [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350)
 
   Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) and rem = a - r^2. BF_ST_INEXACT is set if the result is inexact. 'rem' can be NULL if the remainder is not needed.
 
-  **Call shape [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15514):**
+  **Call shape [`bf_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16350):**
 
   ```lm2
   number\real\libbf\sqrtrem(input_r input_rem1 input_a)
@@ -2802,11 +2802,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_959def0550091688).
 
-- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667)
+- [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947)
 
   power to an integer with infinite precision
 
-  **Call shape [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L15667):**
+  **Call shape [`bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L16947):**
 
   ```lm2
   number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
@@ -2818,9 +2818,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e451b242b811ff66).
 
-- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683)
+- [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963)
 
-  **Call shape [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L15683):**
+  **Call shape [`bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16963):**
 
   ```lm2
   number\real\libbf\bfdec_sqrt(input_r input_a input_prec input_flags)
@@ -2832,11 +2832,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9964ff9e4118428).
 
-- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000)
+- [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183)
 
   Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspirated from its GMP implementation
 
-  **Call shape [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L15000):**
+  **Call shape [`mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16183):**
 
   ```lm2
   number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
@@ -2848,11 +2848,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f9f1ec93d6bc034e).
 
-- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718)
+- [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151)
 
   Algebra
 
-  **Call shape [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L16718):**
+  **Call shape [`mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18151):**
 
   ```lm2
   number\real\libtomfloat\mpf_exp(input_a input_b)
@@ -2864,11 +2864,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8cd3d17e7e95bc52).
 
-- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739)
+- [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172)
 
   b = 1/sqrt(a)
 
-  **Call shape [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L16739):**
+  **Call shape [`mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18172):**
 
   ```lm2
   number\real\libtomfloat\mpf_invsqrt(input_a input_b)
@@ -2880,11 +2880,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_afce5d2174c7764a).
 
-- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746)
+- [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179)
 
   b = ln a
 
-  **Call shape [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L16746):**
+  **Call shape [`mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18179):**
 
   ```lm2
   number\real\libtomfloat\mpf_ln(input_a input_b)
@@ -2896,11 +2896,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_69c7250e3bd01b34).
 
-- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837)
+- [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270)
 
   c = a^b
 
-  **Call shape [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L16837):**
+  **Call shape [`mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18270):**
 
   ```lm2
   number\real\libtomfloat\mpf_pow(input_a input_b input_c)
@@ -2912,11 +2912,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b586c0bbce1f11e6).
 
-- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781)
+- [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214)
 
   b = sqrt(a)
 
-  **Call shape [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L16781):**
+  **Call shape [`mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18214):**
 
   ```lm2
   number\real\libtomfloat\mpf_sqrt(input_a input_b)
@@ -2938,11 +2938,11 @@ Test execution status: `NOT_RUN`.
 | `radix`, `len`, `size`, `ptr` | In LibTomFloat, `radix` is mantissa precision in bits; `len`/`size` and `ptr` control storage. |
 | `realloc_func`, `realloc_opaque` | Context reallocation function and its user data. |
 
-- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112)
+- [`number\real\clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344)
 
   free memory allocated for the bf cache data
 
-  **Call shape [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L16112):**
+  **Call shape [`bf_clear_cache`](../../docs/core_catalog/bindings/number.lm2#L17344):**
 
   ```lm2
   number\real\libbf\clear_cache(input_s)
@@ -2954,9 +2954,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_47bbd9dc90a56774).
 
-- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L16117)
+- [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17349)
 
-  **Call shape [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L16117):**
+  **Call shape [`bf_context_end`](../../docs/core_catalog/bindings/number.lm2#L17349):**
 
   ```lm2
   number\real\libbf\context_end(input_s)
@@ -2968,9 +2968,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4ed51b1f7bfdc6a8).
 
-- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L14921)
+- [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16104)
 
-  **Call shape [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L14921):**
+  **Call shape [`bf_context_init`](../../docs/core_catalog/bindings/number.lm2#L16104):**
 
   ```lm2
   number\real\libbf\context_init(input_s input_realloc_func input_realloc_opaque)
@@ -2982,9 +2982,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6ff60e60e0353b1c).
 
-- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L16126)
+- [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17358)
 
-  **Call shape [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L16126):**
+  **Call shape [`bf_delete`](../../docs/core_catalog/bindings/number.lm2#L17358):**
 
   ```lm2
   number\real\libbf\delete(input_r)
@@ -2996,9 +2996,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_487d280ed8a51e14).
 
-- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L14894)
+- [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16077)
 
-  **Call shape [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L14894):**
+  **Call shape [`bf_free`](../../docs/core_catalog/bindings/number.lm2#L16077):**
 
   ```lm2
   number\real\libbf\free(input_s input_ptr)
@@ -3010,9 +3010,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a915f313b72729a0).
 
-- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L14932)
+- [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16115)
 
-  **Call shape [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L14932):**
+  **Call shape [`bf_init`](../../docs/core_catalog/bindings/number.lm2#L16115):**
 
   ```lm2
   number\real\libbf\init(input_s input_r)
@@ -3024,11 +3024,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7f930b09ea096b4e).
 
-- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L15013)
+- [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16196)
 
   'size' must be != 0
 
-  **Call shape [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L15013):**
+  **Call shape [`bf_malloc`](../../docs/core_catalog/bindings/number.lm2#L16196):**
 
   ```lm2
   number\real\libbf\malloc(input_s input_size)
@@ -3040,9 +3040,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9cb5a4804cd5372).
 
-- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112)
+- [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396)
 
-  **Call shape [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15112):**
+  **Call shape [`bf_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16396):**
 
   ```lm2
   number\real\libbf\memcpy(input_r input_a)
@@ -3054,11 +3054,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_016aac46c700d1ac).
 
-- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L16147)
+- [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17379)
 
   equivalent to bf_set(r, a); bf_delete(a)
 
-  **Call shape [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L16147):**
+  **Call shape [`bf_move`](../../docs/core_catalog/bindings/number.lm2#L17379):**
 
   ```lm2
   number\real\libbf\move(input_r input_a)
@@ -3070,9 +3070,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_adc5f17dcd68908d).
 
-- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L14908)
+- [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16091)
 
-  **Call shape [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L14908):**
+  **Call shape [`bf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16091):**
 
   ```lm2
   number\real\libbf\realloc(input_s input_ptr input_size)
@@ -3084,11 +3084,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_de97c4bb9a40f8dc).
 
-- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L15039)
+- [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16284)
 
   return 0 if OK, -1 if alloc error
 
-  **Call shape [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L15039):**
+  **Call shape [`bf_resize`](../../docs/core_catalog/bindings/number.lm2#L16284):**
 
   ```lm2
   number\real\libbf\resize(input_r input_len)
@@ -3100,9 +3100,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0817dbcfc406c738).
 
-- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156)
+- [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388)
 
-  **Call shape [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L16156):**
+  **Call shape [`bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17388):**
 
   ```lm2
   number\real\libbf\bfdec_delete(input_r)
@@ -3114,11 +3114,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf1e4849947b38bf).
 
-- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944)
+- [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127)
 
   decimal floating point
 
-  **Call shape [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L14944):**
+  **Call shape [`bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16127):**
 
   ```lm2
   number\real\libbf\bfdec_init(input_s input_r)
@@ -3130,9 +3130,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_260405adae2be8c3).
 
-- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652)
+- [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905)
 
-  **Call shape [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L15652):**
+  **Call shape [`bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16905):**
 
   ```lm2
   number\real\libbf\bfdec_memcpy(input_r input_a)
@@ -3144,9 +3144,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc9862ef86beeb78).
 
-- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176)
+- [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408)
 
-  **Call shape [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L16176):**
+  **Call shape [`bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17408):**
 
   ```lm2
   number\real\libbf\bfdec_move(input_r input_a)
@@ -3158,9 +3158,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_479c50cc8742a857).
 
-- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584)
+- [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814)
 
-  **Call shape [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L15584):**
+  **Call shape [`bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16814):**
 
   ```lm2
   number\real\libbf\bfdec_resize(input_r input_len)
@@ -3172,11 +3172,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_420dd0ba183f77a4).
 
-- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657)
+- [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L16657):**
+  **Call shape [`mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18090):**
 
   ```lm2
   number\real\libtomfloat\mpf_clear(input_a)
@@ -3196,11 +3196,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8).
 
-- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857)
+- [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L16857):**
+  **Call shape [`mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18290):**
 
   ```lm2
   number\real\libtomfloat\mpf_copy(input_src input_dest)
@@ -3212,11 +3212,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f421e9a36dd92d9).
 
-- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799)
+- [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L16799):**
+  **Call shape [`mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18232):**
 
   ```lm2
   number\real\libtomfloat\mpf_exch(input_a input_b)
@@ -3228,11 +3228,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8c46b35b56ad2f9b).
 
-- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461)
+- [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874)
 
   initializers
 
-  **Call shape [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L16461):**
+  **Call shape [`mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17874):**
 
   ```lm2
   number\real\libtomfloat\mpf_init(input_a input_radix)
@@ -3244,11 +3244,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8e03711a1c8704c5).
 
-- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725)
+- [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L16725):**
+  **Call shape [`mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18158):**
 
   ```lm2
   number\real\libtomfloat\mpf_init_copy(input_a input_b)
@@ -3268,11 +3268,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b).
 
-- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642)
+- [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075)
 
   LibTomFloat, multiple-precision floating-point library
 
-  **Call shape [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L16642):**
+  **Call shape [`mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18075):**
 
   ```lm2
   number\real\libtomfloat\mpf_iterations(input_a)

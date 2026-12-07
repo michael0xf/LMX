@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1` | — |
+| `mode` | `enum_qrcodegen_Mode` | — |
 | `numChars` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
@@ -24,7 +26,7 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
 **Фрагмент исходного примера:**
 
@@ -46,7 +48,7 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1605):**
+**Форма вызова [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L2028):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -64,14 +66,16 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dataAndTemp` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `dataAndTemp` | `uint8_t_array_parameter` | — |
 | `dataLen` | `size_t` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -102,9 +106,9 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L1764):**
+**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L2068):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -122,11 +126,13 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | — |
 | `len` | `size_t` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -155,7 +161,7 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -177,7 +183,7 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_encodeSegments`](../image.lm2#L1705):**
+**Форма вызова [`qrcodegen_encodeSegments`](../image.lm2#L1979):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -195,15 +201,17 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | — |
 | `len` | `size_t` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -234,9 +242,9 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1685):**
+**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1959):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -254,14 +262,16 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `text` | `const_char_ptr` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -293,7 +303,7 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -315,7 +325,7 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_encodeText`](../image.lm2#L1631):**
+**Форма вызова [`qrcodegen_encodeText`](../image.lm2#L1931):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -333,9 +343,11 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
@@ -345,7 +357,7 @@ bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
 **Фрагмент исходного примера:**
 
@@ -365,7 +377,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_getModule`](../image.lm2#L1722):**
+**Форма вызова [`qrcodegen_getModule`](../image.lm2#L1996):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -383,7 +395,9 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int qrcodegen_getSize ( const uint8_t qrcode [ ] )
@@ -393,7 +407,7 @@ int qrcodegen_getSize ( const uint8_t qrcode [ ] )
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -415,7 +429,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_getSize`](../image.lm2#L1589):**
+**Форма вызова [`qrcodegen_getSize`](../image.lm2#L1849):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -433,7 +447,9 @@ image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `text` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_isAlphanumeric ( const char * text )
@@ -443,9 +459,9 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1569):**
+**Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1819):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -463,7 +479,9 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `text` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool qrcodegen_isNumeric ( const char * text )
@@ -473,9 +491,9 @@ bool qrcodegen_isNumeric ( const char * text )
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1576):**
+**Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1826):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -493,8 +511,10 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `text` | `const_char_ptr` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
@@ -504,7 +524,7 @@ struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `struct qrcodegen_Segment`.
+**Нативный результат:** `struct qrcodegen_Segment`.
 
 **Фрагмент исходного примера:**
 
@@ -526,7 +546,7 @@ if (ok)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_makeAlphanumeric`](../image.lm2#L1657):**
+**Форма вызова [`qrcodegen_makeAlphanumeric`](../image.lm2#L1905):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -544,9 +564,11 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `data` | `const_uint8_t_array_parameter` | — |
 | `len` | `size_t` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
@@ -556,7 +578,7 @@ struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t l
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `struct qrcodegen_Segment`.
+**Нативный результат:** `struct qrcodegen_Segment`.
 
 **Фрагмент исходного примера:**
 
@@ -578,7 +600,7 @@ free(segBuf1);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_makeBytes`](../image.lm2#L1738):**
+**Форма вызова [`qrcodegen_makeBytes`](../image.lm2#L2012):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -596,8 +618,10 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `assignVal` | `c.long` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `assignVal` | `long` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
@@ -607,9 +631,9 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `struct qrcodegen_Segment`.
+**Нативный результат:** `struct qrcodegen_Segment`.
 
-**Форма вызова [`qrcodegen_makeEci`](../image.lm2#L1778):**
+**Форма вызова [`qrcodegen_makeEci`](../image.lm2#L2042):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -627,8 +651,10 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `digits` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `digits` | `const_char_ptr` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**Тип результата LMX:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
@@ -638,7 +664,7 @@ struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t b
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Native result:** `struct qrcodegen_Segment`.
+**Нативный результат:** `struct qrcodegen_Segment`.
 
 **Фрагмент исходного примера:**
 
@@ -660,7 +686,7 @@ struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t b
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: stdout; входные тексты встроены в пример.
 
-**Форма вызова [`qrcodegen_makeNumeric`](../image.lm2#L1644):**
+**Форма вызова [`qrcodegen_makeNumeric`](../image.lm2#L1892):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)

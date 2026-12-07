@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L1744) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L8992) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2204) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L10863) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
 | Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
 
 <a id="purpose-configuration"></a>
@@ -25,13 +25,13 @@
 
 `f` — APR crypto context для cleanup; `driver` — crypto `driver` для shutdown.
 
-- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L350)
+- [`crypto\crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L467)
 
   Очистите context шифрования/дешифрования.
 
   **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
 
-  **Форма вызова [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L350):**
+  **Форма вызова [`apr_crypto_cleanup`](../../docs/core_catalog/bindings/crypto.lm2#L467):**
 
   ```lm2
   crypto\apr_util\crypto_cleanup(input_f)
@@ -43,13 +43,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_d6bb21ee3e862880).
 
-- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L17)
+- [`crypto\crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L491)
 
   Завершите работу криптобиблиотеки.
 
   **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
 
-  **Форма вызова [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L17):**
+  **Форма вызова [`apr_crypto_shutdown`](../../docs/core_catalog/bindings/crypto.lm2#L491):**
 
   ```lm2
   crypto\apr_util\crypto_shutdown(input_driver)
@@ -74,11 +74,11 @@
 | `s`, `n`, `fmt`, `arg`, `varargs` | Выходная строка, ёмкость в байтах, формат и подставляемые значения. |
 | `location`, `methods`, `ctx` | Местоположение защищённого ключа и таблица методов его драйвера; `ctx` — платформенное состояние для завершения работы. |
 
-- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L168)
+- [`crypto\crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L190)
 
   Обнуление buffer, предоставляемого при очистке пула.
 
-  **Форма вызова [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L168):**
+  **Форма вызова [`apr_crypto_clear`](../../docs/core_catalog/bindings/crypto.lm2#L190):**
 
   ```lm2
   crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
@@ -90,13 +90,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_db9a131f5676ec67).
 
-- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L63)
+- [`crypto\crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L383)
 
   Получите результат последней операции над context. Если результат NULL, операция прошла успешно.
 
   **Результат:** APR_SUCCESS для успеха
 
-  **Форма вызова [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L63):**
+  **Форма вызова [`apr_crypto_error`](../../docs/core_catalog/bindings/crypto.lm2#L383):**
 
   ```lm2
   crypto\apr_util\crypto_error(input_result input_f)
@@ -108,13 +108,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bc1bd54834744ca8).
 
-- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L297)
+- [`crypto\crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L319)
 
   Создайте context для поддержки шифрования. Ключи, сертификаты, алгоритмы и другие parameter будут установлены для каждого context. Одновременно можно создать более одного context. Очистка будет автоматически зарегистрирована в данном пуле, чтобы гарантировать корректное завершение работы. NSS: на данный момент parameter не поддерживаются. OpenSSL: parameter могут иметь ключ "engine", за которым следуют знак равенства и значение.
 
   **Результат:** APR_EINVAL, если f, driver или pool равен NULL. APR_ENOENGINE, если указанный криптографический механизм не существует. APR_EINITENGINE, если этот механизм невозможно инициализировать.
 
-  **Форма вызова [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L297):**
+  **Форма вызова [`apr_crypto_make`](../../docs/core_catalog/bindings/crypto.lm2#L319):**
 
   ```lm2
   crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
@@ -126,11 +126,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_b7d698f2f353e928).
 
-- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13829)
+- [`crypto\mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13155)
 
   Объединяет error code высокого и низкого уровня.
 
-  **Форма вызова [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13829):**
+  **Форма вызова [`mbedtls_error_add`](../../docs/core_catalog/bindings/crypto.lm2#L13155):**
 
   ```lm2
   crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
@@ -142,13 +142,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6dd8a6254ce9d6bd).
 
-- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10083)
+- [`crypto\mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11477)
 
   Переведите высокоуровневую часть error code Mbed TLS в строковое представление.
 
   **Результат:** Строковое представление error code или `NULL`, если error code неизвестен.
 
-  **Форма вызова [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10083):**
+  **Форма вызова [`mbedtls_high_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11477):**
 
   ```lm2
   crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
@@ -160,13 +160,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dbe9e1602f60d8f6).
 
-- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10090)
+- [`crypto\mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11484)
 
   Переведите низкоуровневую часть error code Mbed TLS в строковое представление.
 
   **Результат:** Строковое представление error code или `NULL`, если error code неизвестен.
 
-  **Форма вызова [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L10090):**
+  **Форма вызова [`mbedtls_low_level_strerr`](../../docs/core_catalog/bindings/crypto.lm2#L11484):**
 
   ```lm2
   crypto\mbedtls\mbedtls_low_level_strerr(input_error_code)
@@ -178,13 +178,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55436e5495f22bfd).
 
-- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20674)
+- [`crypto\mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L23213)
 
   Получите время в миллисекундах.
 
   **Результат:** Монотонно-растущее текущее время в миллисекундах.
 
-  **Форма вызова [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L20674):**
+  **Форма вызова [`mbedtls_ms_time`](../../docs/core_catalog/bindings/crypto.lm2#L23213):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ms_time()
@@ -196,13 +196,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0e70ef07f124a0ce).
 
-- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L11503)
+- [`crypto\mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L15484)
 
   Реализация gmtime_r() для конкретной платформы.
 
   **Результат:** pointer на object type struct tm в случае успеха, в противном случае NULL.
 
-  **Форма вызова [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L11503):**
+  **Форма вызова [`mbedtls_platform_gmtime_r`](../../docs/core_catalog/bindings/crypto.lm2#L15484):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
@@ -214,11 +214,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6b2f5763e8b73b7a).
 
-- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L12158)
+- [`crypto\mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L22982)
 
   Определения внутренних стандартов платформы
 
-  **Форма вызова [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L12158):**
+  **Форма вызова [`mbedtls_platform_std_nv_seed_read`](../../docs/core_catalog/bindings/crypto.lm2#L22982):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
@@ -230,9 +230,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d367c1386a4f995b).
 
-- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
+- [`crypto\mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L22988)
 
-  **Форма вызова [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L12164):**
+  **Форма вызова [`mbedtls_platform_std_nv_seed_write`](../../docs/core_catalog/bindings/crypto.lm2#L22988):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_write(input_buf input_buf_len)
@@ -244,11 +244,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4b933ec2da146217).
 
-- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L21551)
+- [`crypto\mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L25096)
 
   Эта function выполняет любые операции по демонтажу платформы.
 
-  **Форма вызова [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L21551):**
+  **Форма вызова [`mbedtls_platform_teardown`](../../docs/core_catalog/bindings/crypto.lm2#L25096):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
@@ -270,11 +270,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a95517ada293c9ca).
 
-- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L20494)
+- [`crypto\mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L14352)
 
   Для старых версий Windows (включая MSYS2) мы предоставляем собственную фиксированную реализацию.
 
-  **Форма вызова [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L20494):**
+  **Форма вызова [`mbedtls_platform_win32_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L14352):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_win32_vsnprintf(input_s input_n input_fmt input_arg)
@@ -286,11 +286,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fb241eb1ecd9a86c).
 
-- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13844)
+- [`crypto\mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13170)
 
   Переведите error code Mbed TLS в строковое представление. Результат при необходимости усекается и всегда включает null terminator.
 
-  **Форма вызова [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13844):**
+  **Форма вызова [`mbedtls_strerror`](../../docs/core_catalog/bindings/crypto.lm2#L13170):**
 
   ```lm2
   crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
@@ -302,7 +302,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5d04f376721826ff).
 
-- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L13798)
+- [`crypto\psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L14190)
 
   Зарегистрируйте драйвер внешнего криптопроцессора (элемента безопасности).
 
@@ -317,7 +317,7 @@
   #PSA_ERROR_STORAGE_FAILURE
   #PSA_ERROR_DATA_CORRUPT
 
-  **Форма вызова [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L13798):**
+  **Форма вызова [`psa_register_se_driver`](../../docs/core_catalog/bindings/crypto.lm2#L14190):**
 
   ```lm2
   crypto\mbedtls\psa_register_se_driver(input_location input_methods)
@@ -329,9 +329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_196ab36abff0c89d).
 
-- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853)
+- [`crypto\misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8792)
 
-  **Форма вызова [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L7853):**
+  **Форма вызова [`sodium_misuse`](../../docs/core_catalog/bindings/crypto.lm2#L8792):**
 
   ```lm2
   crypto\libsodium\misuse()
@@ -355,13 +355,13 @@
 
 Методы `runtime_has_*`, `version_get_number` и `interruptible_get_max_ops` не принимают аргументов и возвращают соответствующее свойство среды.
 
-- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L28)
+- [`crypto\crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L502)
 
   Вернуть имя водителя.
 
   **Результат:** Имя водителя.
 
-  **Форма вызова [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L28):**
+  **Форма вызова [`apr_crypto_driver_name`](../../docs/core_catalog/bindings/crypto.lm2#L502):**
 
   ```lm2
   crypto\apr_util\crypto_driver_name(input_driver)
@@ -373,13 +373,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a58740df68124be2).
 
-- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L49)
+- [`crypto\crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L369)
 
   Получить структуру драйвера для имени
 
   **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
-  **Форма вызова [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L49):**
+  **Форма вызова [`apr_crypto_get_driver`](../../docs/core_catalog/bindings/crypto.lm2#L369):**
 
   ```lm2
   crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
@@ -391,14 +391,14 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_4f6df5af38a9d3e8).
 
-- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L20856)
+- [`crypto\mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L23753)
 
   Получить статус задержек (Помощник по memory: количество прошедших задержек.)
 
   **Результат:** -1 в случае отмены (fin_ms = 0),
   0 , если не пройдена ни одна из задержек, 1, если пройдена только промежуточная задержка, 2, если пройдена окончательная задержка.
 
-  **Форма вызова [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L20856):**
+  **Форма вызова [`mbedtls_timing_get_delay`](../../docs/core_catalog/bindings/crypto.lm2#L23753):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_delay(input_data)
@@ -410,13 +410,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_924d8cd39fcbc1f8).
 
-- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L9604)
+- [`crypto\mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L24227)
 
   Получите окончательную задержку времени
 
   **Результат:** Конечная задержка времени в миллисекундах.
 
-  **Форма вызова [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L9604):**
+  **Форма вызова [`mbedtls_timing_get_final_delay`](../../docs/core_catalog/bindings/crypto.lm2#L24227):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
@@ -428,13 +428,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad1a3cd7971e56f9).
 
-- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L12133)
+- [`crypto\mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L22969)
 
   Внутреннее использование
 
   **Результат:** Прошедшее время с момента предыдущего сброса в мс. При перезапуске это всегда 0.
 
-  **Форма вызова [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L12133):**
+  **Форма вызова [`mbedtls_timing_get_timer`](../../docs/core_catalog/bindings/crypto.lm2#L22969):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
@@ -446,13 +446,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6e12ae3b14864aeb).
 
-- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9096)
+- [`crypto\mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L10907)
 
   Проверьте, была ли поддержка функции скомпилирована в этот двоичный файл Mbed TLS. Это позволяет вам видеть во время выполнения, была ли библиотека, например, скомпилирована с поддержкой многопоточности или без нее.
 
   **Результат:** 0, если функция присутствует, -1, если функция отсутствует, и -2, если поддержка проверки функций в целом не была скомпилирована.
 
-  **Форма вызова [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L9096):**
+  **Форма вызова [`mbedtls_version_check_feature`](../../docs/core_catalog/bindings/crypto.lm2#L10907):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_check_feature(input_feature)
@@ -464,7 +464,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_13985606d745bab4).
 
-- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20809)
+- [`crypto\mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L23363)
 
   Получите номер версии.
 
@@ -478,7 +478,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 50726656. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L20809):**
+  **Форма вызова [`mbedtls_version_get_number`](../../docs/core_catalog/bindings/crypto.lm2#L23363):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_number()
@@ -490,11 +490,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b30b8cb798a1ae9c).
 
-- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21885)
+- [`crypto\mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L23771)
 
   Получите string версии ("x.y.z").
 
-  **Форма вызова [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L21885):**
+  **Форма вызова [`mbedtls_version_get_string`](../../docs/core_catalog/bindings/crypto.lm2#L23771):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_string(input_string)
@@ -506,11 +506,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad1d7639d668cf5d).
 
-- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21892)
+- [`crypto\mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L23778)
 
   Получите string полной версии ("Mbed TLS x.y.z").
 
-  **Форма вызова [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L21892):**
+  **Форма вызова [`mbedtls_version_get_string_full`](../../docs/core_catalog/bindings/crypto.lm2#L23778):**
 
   ```lm2
   crypto\mbedtls\mbedtls_version_get_string_full(input_string)
@@ -522,13 +522,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e39261eb26b6e862).
 
-- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20781)
+- [`crypto\psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L23375)
 
   Получите максимальное количество операций, которые может выполнить прерываемая function за один вызов. Это вернет последнее значение, установленное psa_interruptible_set_max_ops() или #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED, если эта function никогда не вызывалась.
 
   **Результат:** Максимальное количество операций, которые может выполнить прерываемая function за один вызов.
 
-  **Форма вызова [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L20781):**
+  **Форма вызова [`psa_interruptible_get_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L23375):**
 
   ```lm2
   crypto\mbedtls\psa_interruptible_get_max_ops()
@@ -540,9 +540,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2806cd90cb49d90f).
 
-- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002)
+- [`crypto\runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6941)
 
-  **Форма вызова [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6002):**
+  **Форма вызова [`sodium_runtime_has_armcrypto`](../../docs/core_catalog/bindings/crypto.lm2#L6941):**
 
   ```lm2
   crypto\libsodium\runtime_has_armcrypto()
@@ -554,9 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b86173be463e3863).
 
-- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007)
+- [`crypto\runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6946)
 
-  **Форма вызова [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6007):**
+  **Форма вызова [`sodium_runtime_has_avx`](../../docs/core_catalog/bindings/crypto.lm2#L6946):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx()
@@ -568,9 +568,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0acb62567b9b5e24).
 
-- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012)
+- [`crypto\runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6951)
 
-  **Форма вызова [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6012):**
+  **Форма вызова [`sodium_runtime_has_avx2`](../../docs/core_catalog/bindings/crypto.lm2#L6951):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx2()
@@ -582,9 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3319ddff1a1b6cd7).
 
-- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017)
+- [`crypto\runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6956)
 
-  **Форма вызова [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6017):**
+  **Форма вызова [`sodium_runtime_has_avx512f`](../../docs/core_catalog/bindings/crypto.lm2#L6956):**
 
   ```lm2
   crypto\libsodium\runtime_has_avx512f()
@@ -596,9 +596,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_23f4c5c1d34583dc).
 
-- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022)
+- [`crypto\runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6961)
 
-  **Форма вызова [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6022):**
+  **Форма вызова [`sodium_runtime_has_neon`](../../docs/core_catalog/bindings/crypto.lm2#L6961):**
 
   ```lm2
   crypto\libsodium\runtime_has_neon()
@@ -610,9 +610,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2d11267ce918bf82).
 
-- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027)
+- [`crypto\runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6966)
 
-  **Форма вызова [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6027):**
+  **Форма вызова [`sodium_runtime_has_pclmul`](../../docs/core_catalog/bindings/crypto.lm2#L6966):**
 
   ```lm2
   crypto\libsodium\runtime_has_pclmul()
@@ -624,9 +624,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4270b6461070611c).
 
-- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032)
+- [`crypto\runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6971)
 
-  **Форма вызова [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6032):**
+  **Форма вызова [`sodium_runtime_has_rdrand`](../../docs/core_catalog/bindings/crypto.lm2#L6971):**
 
   ```lm2
   crypto\libsodium\runtime_has_rdrand()
@@ -638,9 +638,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2df2816a3a1b38a0).
 
-- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037)
+- [`crypto\runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6976)
 
-  **Форма вызова [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6037):**
+  **Форма вызова [`sodium_runtime_has_sse2`](../../docs/core_catalog/bindings/crypto.lm2#L6976):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse2()
@@ -652,9 +652,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8a1c33c4928cdcb4).
 
-- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042)
+- [`crypto\runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6981)
 
-  **Форма вызова [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6042):**
+  **Форма вызова [`sodium_runtime_has_sse3`](../../docs/core_catalog/bindings/crypto.lm2#L6981):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse3()
@@ -666,9 +666,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ad4b527602306498).
 
-- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047)
+- [`crypto\runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6986)
 
-  **Форма вызова [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6047):**
+  **Форма вызова [`sodium_runtime_has_sse41`](../../docs/core_catalog/bindings/crypto.lm2#L6986):**
 
   ```lm2
   crypto\libsodium\runtime_has_sse41()
@@ -680,9 +680,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4dbae95d4824451f).
 
-- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052)
+- [`crypto\runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6991)
 
-  **Форма вызова [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6052):**
+  **Форма вызова [`sodium_runtime_has_ssse3`](../../docs/core_catalog/bindings/crypto.lm2#L6991):**
 
   ```lm2
   crypto\libsodium\runtime_has_ssse3()
@@ -702,7 +702,7 @@
 ```lm2
 Examples:
     usage:
-        return: unsigned
+        return: uint
         run:
             return: crypto\mbedtls_version_get_number()
 ```
@@ -715,7 +715,7 @@ C99Help_base_mbedtls\Examples\usage\run()
 
 Проверка ожидает нативный результат: `50726656`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L44) · [Проверка LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L56)
+[Пример LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L45) · [Проверка LMX](../../docs/core_catalog/bindings/base_mbedtls.help.lm2#L57)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -725,13 +725,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
 `pool` владеет состоянием APR crypto init. `psa_crypto_init` и `sodium_init` вызываются без аргументов.
 
-- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L362)
+- [`crypto\crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L479)
 
   Выполните однократную инициализацию. Звоните только один раз.
 
   **Результат:** APR_NOTIMPL в случае отсутствия поддержки шифрования.
 
-  **Форма вызова [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L362):**
+  **Форма вызова [`apr_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L479):**
 
   ```lm2
   crypto\apr_util\crypto_init(input_pool)
@@ -743,7 +743,7 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9fc638f157ca79a3).
 
-- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20760)
+- [`crypto\psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L23299)
 
   Инициализация библиотеки.
 
@@ -778,7 +778,7 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: Apache-2.0. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L20760):**
+  **Форма вызова [`psa_crypto_init`](../../docs/core_catalog/bindings/crypto.lm2#L23299):**
 
   ```lm2
   crypto\mbedtls\psa_crypto_init()
@@ -790,9 +790,9 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7fe679f8d7ddb9d9).
 
-- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L6226)
+- [`crypto\init`](../../docs/core_catalog/bindings/crypto.lm2#L7122)
 
-  **Форма вызова [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L6226):**
+  **Форма вызова [`sodium_init`](../../docs/core_catalog/bindings/crypto.lm2#L7122):**
 
   ```lm2
   crypto\libsodium\init()
@@ -817,11 +817,11 @@ C99Help_base_mbedtls\Examples\usage\run()
 | `threshold`, `max_ops` | Порог диагностических сообщений; `max_ops` ограничивает объём работы между возобновлениями прерываемой операции PSA. |
 | `ctx`, `handler` | Платформенное состояние для инициализации и callback sodium для критической ошибки использования API. |
 
-- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10101)
+- [`crypto\mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L11495)
 
   Установите пороговый уровень ошибок для глобальной обработки всех выходных данных отладки. Сообщения отладки, уровень которых превышает пороговое значение, отбрасываются. (Значение по умолчанию: 0 = Без отладки)
 
-  **Форма вызова [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L10101):**
+  **Форма вызова [`mbedtls_debug_set_threshold`](../../docs/core_catalog/bindings/crypto.lm2#L11495):**
 
   ```lm2
   crypto\mbedtls\mbedtls_debug_set_threshold(input_threshold)
@@ -833,13 +833,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3fde5b7a89e82022).
 
-- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L9840)
+- [`crypto\mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L12511)
 
   Эта function динамически настраивает function выхода, которая вызывается, когда function mbedtls_exit() вызывается библиотекой.
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L9840):**
+  **Форма вызова [`mbedtls_platform_set_exit`](../../docs/core_catalog/bindings/crypto.lm2#L12511):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_exit(input_exit_func)
@@ -851,13 +851,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0e5afdb261fc146b).
 
-- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9003)
+- [`crypto\mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12534)
 
   Эта function динамически настраивает function fprintf, которая вызывается, когда библиотека вызывает function mbedtls_fprintf().
 
   **Результат:** `0.`
 
-  **Форма вызова [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9003):**
+  **Форма вызова [`mbedtls_platform_set_fprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12534):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_fprintf(input_fprintf_func)
@@ -869,13 +869,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5e4a53a88ba89427).
 
-- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L9058)
+- [`crypto\mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L13439)
 
   Эта function позволяет настраивать собственные function записи и чтения исходного файла.
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L9058):**
+  **Форма вызова [`mbedtls_platform_set_nv_seed`](../../docs/core_catalog/bindings/crypto.lm2#L13439):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_nv_seed(input_nv_seed_read_func input_nv_seed_write_func)
@@ -887,13 +887,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_859d35ed1eed726b).
 
-- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L9042)
+- [`crypto\mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L12577)
 
   Эта function динамически настраивает function snprintf, которая вызывается, когда библиотека вызывает function mbedtls_snprintf().
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L9042):**
+  **Форма вызова [`mbedtls_platform_set_printf`](../../docs/core_catalog/bindings/crypto.lm2#L12577):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_printf(input_printf_func)
@@ -905,13 +905,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_75eb93e0d3ae6e79).
 
-- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L9827)
+- [`crypto\mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L12599)
 
   Динамически настройте function, которая вызывается, когда function mbedtls_setbuf() вызывается библиотекой.
 
   **Результат:** `0`
 
-  **Форма вызова [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L9827):**
+  **Форма вызова [`mbedtls_platform_set_setbuf`](../../docs/core_catalog/bindings/crypto.lm2#L12599):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_setbuf(input_setbuf_func)
@@ -923,13 +923,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2c925460bbab5ae3).
 
-- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9016)
+- [`crypto\mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12622)
 
   Эта function позволяет настроить пользовательский pointer function snprintf.
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9016):**
+  **Форма вызова [`mbedtls_platform_set_snprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12622):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_snprintf(input_snprintf_func)
@@ -941,13 +941,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4699a9ae92cc9962).
 
-- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L9070)
+- [`crypto\mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L12644)
 
   Установите свой собственный pointer function времени
 
   **Результат:** 0
 
-  **Форма вызова [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L9070):**
+  **Форма вызова [`mbedtls_platform_set_time`](../../docs/core_catalog/bindings/crypto.lm2#L12644):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_time(input_time_func)
@@ -959,13 +959,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2cb42b4617126a04).
 
-- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9029)
+- [`crypto\mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12667)
 
   Установите свой собственный function pointer snprintf
 
   **Результат:** `0`
 
-  **Форма вызова [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L9029):**
+  **Форма вызова [`mbedtls_platform_set_vsnprintf`](../../docs/core_catalog/bindings/crypto.lm2#L12667):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_set_vsnprintf(input_vsnprintf_func)
@@ -977,13 +977,13 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dc5969637af2b5b).
 
-- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21542)
+- [`crypto\mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L25087)
 
   Эта function выполняет любые операции инициализации, специфичные для платформы.
 
   **Результат:** `0` об успехе.
 
-  **Форма вызова [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L21542):**
+  **Форма вызова [`mbedtls_platform_setup`](../../docs/core_catalog/bindings/crypto.lm2#L25087):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_setup(input_ctx)
@@ -995,11 +995,11 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8271615f3b979f53).
 
-- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L12822)
+- [`crypto\mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L14062)
 
   Установите pointer function реализации альтернативной потоковой передачи и инициализируйте глобальные mutex. Если она используется, эта function должна быть вызвана один раз в main thread перед вызовом любой другой function Mbed TLS, а mbedtls_threading_free_alt() должна быть вызвана один раз в main thread после всех других function Mbed TLS.
 
-  **Форма вызова [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L12822):**
+  **Форма вызова [`mbedtls_threading_set_alt`](../../docs/core_catalog/bindings/crypto.lm2#L14062):**
 
   ```lm2
   crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
@@ -1011,11 +1011,11 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9f91e297c0d45dc6).
 
-- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L13963)
+- [`crypto\mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L14335)
 
   Установите пару задержек для просмотра (см. `mbedtls_timing_get_delay`().)
 
-  **Форма вызова [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L13963):**
+  **Форма вызова [`mbedtls_timing_set_delay`](../../docs/core_catalog/bindings/crypto.lm2#L14335):**
 
   ```lm2
   crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
@@ -1027,11 +1027,11 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3ea520e1c65e48fa).
 
-- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
+- [`crypto\psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25570)
 
   Установите максимальное количество операций, которые может выполнить прерываемая function за один вызов.
 
-  **Форма вызова [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L10071):**
+  **Форма вызова [`psa_interruptible_set_max_ops`](../../docs/core_catalog/bindings/crypto.lm2#L25570):**
 
   ```lm2
   crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
@@ -1043,11 +1043,11 @@ C99Help_base_mbedtls\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_923d8f7dba1abf88).
 
-- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L2183)
+- [`crypto\set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L9066)
 
   LCOV_EXCL_STOP
 
-  **Форма вызова [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L2183):**
+  **Форма вызова [`sodium_set_misuse_handler`](../../docs/core_catalog/bindings/crypto.lm2#L9066):**
 
   ```lm2
   crypto\libsodium\set_misuse_handler(input_handler)

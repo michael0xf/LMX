@@ -12,9 +12,9 @@ Choose length, direction and real or complex format before transforming data. Re
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| KISS FFT | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37405) | Small mixed-radix Fourier transforms. |
-| wavelib | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L38289) | Discrete, packet and continuous wavelet transforms. |
-| PFFFT | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37653) | Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions. |
+| KISS FFT | [Help](../../docs/core_catalog/bindings/base_kissfft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40251) | Small mixed-radix Fourier transforms. |
+| wavelib | [Help](../../docs/core_catalog/bindings/base_wavelib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L41295) | Discrete, packet and continuous wavelet transforms. |
+| PFFFT | [Help](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L40579) | Single- and double-precision FFT support with aligned buffers and transform-specific size restrictions. |
 
 ## Contents
 
@@ -36,11 +36,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 | `dft_a`, `dft_b`, `dft_ab`, `scaling` | Two input spectra, destination for their convolution spectrum and scaling factor. |
 | `mem`, `lenmem` | Preallocated plan storage and its byte size; a size query allows advance allocation. |
 
-- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429)
+- [`math\transform\fft_init`](../../docs/core_catalog/bindings/math.lm2#L41403)
 
   hsfft.c
 
-  **Call shape [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L38429):**
+  **Call shape [`fft_init`](../../docs/core_catalog/bindings/math.lm2#L41403):**
 
   ```lm2
   math\transform\wavelib\fft_init(input_N input_sgn)
@@ -52,11 +52,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f17cead4809255ae).
 
-- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441)
+- [`math\transform\fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41415)
 
   real.c
 
-  **Call shape [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L38441):**
+  **Call shape [`fft_real_init`](../../docs/core_catalog/bindings/math.lm2#L41415):**
 
   ```lm2
   math\transform\wavelib\fft_real_init(input_N input_sgn)
@@ -68,11 +68,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f9816f5992956126).
 
-- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564)
+- [`math\transform\kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40421)
 
   forward complex FFT
 
-  **Call shape [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L37564):**
+  **Call shape [`kfc_fft`](../../docs/core_catalog/bindings/math.lm2#L40421):**
 
   ```lm2
   math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
@@ -84,11 +84,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_efbe456a765fdfa1).
 
-- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572)
+- [`math\transform\kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40429)
 
   reverse complex FFT
 
-  **Call shape [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L37572):**
+  **Call shape [`kfc_ifft`](../../docs/core_catalog/bindings/math.lm2#L40429):**
 
   ```lm2
   math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
@@ -100,11 +100,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4d486dcd91cde067).
 
-- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428)
+- [`math\transform\kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40443)
 
   kiss_fft(cfg,in_out_buf)
 
-  **Call shape [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L37428):**
+  **Call shape [`kiss_fft`](../../docs/core_catalog/bindings/math.lm2#L40443):**
 
   ```lm2
   math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
@@ -116,11 +116,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_fe71bec71a4ba0fb).
 
-- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589)
+- [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392)
 
   kiss_fft_alloc
 
-  **Call shape [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L37589):**
+  **Call shape [`kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -132,11 +132,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_8318dc5908d4364d).
 
-- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620)
+- [`math\transform\kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40546)
 
   Cleans up some memory that gets managed internally. Not necessary to call, but it might clean up your compiler output to call this before you exit.
 
-  **Call shape [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37620):**
+  **Call shape [`kiss_fft_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40546):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_cleanup()
@@ -148,7 +148,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_6b5e51bf4cb6ae9f).
 
-- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414)
+- [`math\transform\kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40280)
 
   Returns the smallest integer k, such that k>=n and k has only "fast" factors (2,3,5)
 
@@ -160,7 +160,7 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   Source-grounded example from the component help. Expected result: 18. Execution: NOT_RUN.
 
-  **Call shape [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L37414):**
+  **Call shape [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/math.lm2#L40280):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_next_fast_size(input_n)
@@ -172,11 +172,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4488a19c73e22051).
 
-- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444)
+- [`math\transform\kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40459)
 
   A more generic version of the above function. It reads its input from every Nth sample.
 
-  **Call shape [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L37444):**
+  **Call shape [`kiss_fft_stride`](../../docs/core_catalog/bindings/math.lm2#L40459):**
 
   ```lm2
   math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
@@ -188,11 +188,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_55a4d7c587d73fca).
 
-- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458)
+- [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473)
 
   This works by tackling one dimension at a time.
 
-  **Call shape [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L37458):**
+  **Call shape [`kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
@@ -204,9 +204,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_c4861bb39d1b570d).
 
-- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533)
+- [`math\transform\kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40358)
 
-  **Call shape [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L37533):**
+  **Call shape [`kiss_fftnd_alloc`](../../docs/core_catalog/bindings/math.lm2#L40358):**
 
   ```lm2
   math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -218,11 +218,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_e00b29335be3d451).
 
-- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487)
+- [`math\transform\kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40502)
 
   dims[0] must be even
 
-  **Call shape [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L37487):**
+  **Call shape [`kiss_fftndr`](../../docs/core_catalog/bindings/math.lm2#L40502):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
@@ -234,9 +234,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4ca8e1bfccf3006f).
 
-- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550)
+- [`math\transform\kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40375)
 
-  **Call shape [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37550):**
+  **Call shape [`kiss_fftndr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40375):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
@@ -248,11 +248,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_853c2de1df470a8e).
 
-- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473)
+- [`math\transform\kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40488)
 
   input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output freqdata has dims[0] X dims[1] X ... X dims[ndims-1]/2+1 complex points
 
-  **Call shape [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L37473):**
+  **Call shape [`kiss_fftndri`](../../docs/core_catalog/bindings/math.lm2#L40488):**
 
   ```lm2
   math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
@@ -264,11 +264,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4214401cc8fa50ce).
 
-- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515)
+- [`math\transform\kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40530)
 
   nfft must be even
 
-  **Call shape [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L37515):**
+  **Call shape [`kiss_fftr`](../../docs/core_catalog/bindings/math.lm2#L40530):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
@@ -280,9 +280,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_a3e765d3dfc10e81).
 
-- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604)
+- [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407)
 
-  **Call shape [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L37604):**
+  **Call shape [`kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407):**
 
   ```lm2
   math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
@@ -294,11 +294,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_1bd7eeaf6e1b9b01).
 
-- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501)
+- [`math\transform\kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40516)
 
   input timedata has nfft scalar points output freqdata has nfft/2+1 complex points
 
-  **Call shape [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L37501):**
+  **Call shape [`kiss_fftri`](../../docs/core_catalog/bindings/math.lm2#L40516):**
 
   ```lm2
   math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
@@ -310,11 +310,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_f184bbf783bbdf1e).
 
-- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124)
+- [`math\transform\pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40765)
 
   Perform the fast convolution.
 
-  **Call shape [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L38124):**
+  **Call shape [`pffastconv_apply`](../../docs/core_catalog/bindings/math.lm2#L40765):**
 
   ```lm2
   math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
@@ -326,9 +326,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_8e7e537cd920f1cf).
 
-- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171)
+- [`math\transform\pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41167)
 
-  **Call shape [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38171):**
+  **Call shape [`pffastconv_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41167):**
 
   ```lm2
   math\transform\pffft\pffastconv_destroy_setup(input_arg1)
@@ -340,9 +340,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_afff1c9f7173eae8).
 
-- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152)
+- [`math\transform\pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L41148)
 
-  **Call shape [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L38152):**
+  **Call shape [`pffastconv_free`](../../docs/core_catalog/bindings/math.lm2#L41148):**
 
   ```lm2
   math\transform\pffft\pffastconv_free(input_arg1)
@@ -354,11 +354,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_23848ec2258efce2).
 
-- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200)
+- [`math\transform\pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L41196)
 
   detect compiler flavour
 
-  **Call shape [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L38200):**
+  **Call shape [`pffastconv_malloc`](../../docs/core_catalog/bindings/math.lm2#L41196):**
 
   ```lm2
   math\transform\pffft\pffastconv_malloc(input_nb_bytes)
@@ -370,11 +370,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_096bbfdadcade5ba).
 
-- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033)
+- [`math\transform\pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40674)
 
   prepare for performing fast convolution(s) of 'filterLen' with input 'blockLen'. The output 'blockLen' might be bigger to allow the fast convolution.
 
-  **Call shape [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38033):**
+  **Call shape [`pffastconv_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40674):**
 
   ```lm2
   math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
@@ -396,9 +396,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9c5dbab43042a659).
 
-- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157)
+- [`math\transform\pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41153)
 
-  **Call shape [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38157):**
+  **Call shape [`pffft_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41153):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_free(input_arg1)
@@ -410,11 +410,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_625135b660c577ff).
 
-- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207)
+- [`math\transform\pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41203)
 
   the float buffers must have the correct alignment (16-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
-  **Call shape [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38207):**
+  **Call shape [`pffft_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41203):**
 
   ```lm2
   math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
@@ -426,9 +426,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_3c43fd9c8cec40c2).
 
-- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189)
+- [`math\transform\pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41185)
 
-  **Call shape [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38189):**
+  **Call shape [`pffft_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41185):**
 
   ```lm2
   math\transform\pffft\pffft_destroy_setup(input_arg1)
@@ -440,11 +440,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_bb07286e208ce8a1).
 
-- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679)
+- [`math\transform\pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40638)
 
   simple helper to determine if power of 2 - returns bool
 
-  **Call shape [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37679):**
+  **Call shape [`pffft_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40638):**
 
   ```lm2
   math\transform\pffft\pffft_is_power_of_two(input_N)
@@ -456,11 +456,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_188a6ab40bb54de2).
 
-- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047)
+- [`math\transform\pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40688)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5 returns bool
 
-  **Call shape [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38047):**
+  **Call shape [`pffft_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40688):**
 
   ```lm2
   math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
@@ -472,11 +472,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a3e174b4f11c18dc).
 
-- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662)
+- [`math\transform\pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41133)
 
   simple helper to get minimum possible fft size
 
-  **Call shape [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37662):**
+  **Call shape [`pffft_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41133):**
 
   ```lm2
   math\transform\pffft\pffft_min_fft_size(input_transform)
@@ -488,11 +488,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9e60a93b1dd3493c).
 
-- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096)
+- [`math\transform\pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40737)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
-  **Call shape [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38096):**
+  **Call shape [`pffft_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40737):**
 
   ```lm2
   math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_higher)
@@ -504,11 +504,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_f1cd2a169f04671b).
 
-- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080)
+- [`math\transform\pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40721)
 
   prepare for performing transforms of size N -- the returned PFFFT_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
-  **Call shape [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38080):**
+  **Call shape [`pffft_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40721):**
 
   ```lm2
   math\transform\pffft\pffft_new_setup(input_N input_transform)
@@ -520,11 +520,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_c3302ee56493b5a8).
 
-- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685)
+- [`math\transform\pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40644)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
-  **Call shape [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37685):**
+  **Call shape [`pffft_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40644):**
 
   ```lm2
   math\transform\pffft\pffft_next_power_of_two(input_N)
@@ -536,11 +536,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_59749e9a3e6b7a49).
 
-- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134)
+- [`math\transform\pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L41093)
 
   return string identifier of used architecture (SSE/NEON/Altivec/..)
 
-  **Call shape [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L38134):**
+  **Call shape [`pffft_simd_arch`](../../docs/core_catalog/bindings/math.lm2#L41093):**
 
   ```lm2
   math\transform\pffft\pffft_simd_arch()
@@ -552,11 +552,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ac88ada43f30995a).
 
-- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143)
+- [`math\transform\pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L41102)
 
   return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c
 
-  **Call shape [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L38143):**
+  **Call shape [`pffft_simd_size`](../../docs/core_catalog/bindings/math.lm2#L41102):**
 
   ```lm2
   math\transform\pffft\pffft_simd_size()
@@ -568,11 +568,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_e894367463387d6e).
 
-- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877)
+- [`math\transform\pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L41072)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
-  **Call shape [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L37877):**
+  **Call shape [`pffft_transform`](../../docs/core_catalog/bindings/math.lm2#L41072):**
 
   ```lm2
   math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
@@ -584,11 +584,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_33ae0ce19380a7d3).
 
-- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888)
+- [`math\transform\pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L41083)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
-  **Call shape [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37888):**
+  **Call shape [`pffft_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L41083):**
 
   ```lm2
   math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -600,11 +600,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_b49ad375cea68ddd).
 
-- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977)
+- [`math\transform\pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffft_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
-  **Call shape [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37977):**
+  **Call shape [`pffft_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L41034):**
 
   ```lm2
   math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -616,11 +616,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_7a606ef8e29c59c0).
 
-- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996)
+- [`math\transform\pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40943)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37996):**
+  **Call shape [`pffft_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40943):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -632,11 +632,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_db5b7a515f1cb600).
 
-- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944)
+- [`math\transform\pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40983)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37944):**
+  **Call shape [`pffft_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40983):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -648,11 +648,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_b4aee48f806e89dc).
 
-- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924)
+- [`math\transform\pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L41014)
 
   deprecated synonym for pffft_zconvolve_scale()
 
-  **Call shape [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37924):**
+  **Call shape [`pffft_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L41014):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -664,11 +664,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_0e75a16e23f8f315).
 
-- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957)
+- [`math\transform\pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40996)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37957):**
+  **Call shape [`pffft_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40996):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -680,11 +680,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_9a3fe418ccbf59b2).
 
-- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015)
+- [`math\transform\pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40962)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
-  **Call shape [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L38015):**
+  **Call shape [`pffft_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40962):**
 
   ```lm2
   math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -696,11 +696,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_dad96c7b27d27536).
 
-- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905)
+- [`math\transform\pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L41051)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
-  **Call shape [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37905):**
+  **Call shape [`pffft_zreorder`](../../docs/core_catalog/bindings/math.lm2#L41051):**
 
   ```lm2
   math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
@@ -712,9 +712,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_83cd2482efaad04e).
 
-- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162)
+- [`math\transform\pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41158)
 
-  **Call shape [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L38162):**
+  **Call shape [`pffftd_aligned_free`](../../docs/core_catalog/bindings/math.lm2#L41158):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_free(input_arg1)
@@ -726,11 +726,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_00bd0b300b25ffa7).
 
-- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214)
+- [`math\transform\pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41210)
 
   the double buffers must have the correct alignment (32-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
-  **Call shape [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L38214):**
+  **Call shape [`pffftd_aligned_malloc`](../../docs/core_catalog/bindings/math.lm2#L41210):**
 
   ```lm2
   math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
@@ -742,9 +742,9 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ba4a1fea26e1dd13).
 
-- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180)
+- [`math\transform\pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41176)
 
-  **Call shape [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L38180):**
+  **Call shape [`pffftd_destroy_setup`](../../docs/core_catalog/bindings/math.lm2#L41176):**
 
   ```lm2
   math\transform\pffft\pffftd_destroy_setup(input_arg1)
@@ -756,11 +756,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_111168c5ab8ee2d3).
 
-- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691)
+- [`math\transform\pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40650)
 
   simple helper to determine if power of 2 - returns bool
 
-  **Call shape [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37691):**
+  **Call shape [`pffftd_is_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40650):**
 
   ```lm2
   math\transform\pffft\pffftd_is_power_of_two(input_N)
@@ -772,11 +772,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a99734d03a6e4910).
 
-- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054)
+- [`math\transform\pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40695)
 
   simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5
 
-  **Call shape [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L38054):**
+  **Call shape [`pffftd_is_valid_size`](../../docs/core_catalog/bindings/math.lm2#L40695):**
 
   ```lm2
   math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
@@ -788,11 +788,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_4829caf128e34c20).
 
-- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668)
+- [`math\transform\pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41139)
 
   simple helper to get minimum possible fft size
 
-  **Call shape [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L37668):**
+  **Call shape [`pffftd_min_fft_size`](../../docs/core_catalog/bindings/math.lm2#L41139):**
 
   ```lm2
   math\transform\pffft\pffftd_min_fft_size(input_transform)
@@ -804,11 +804,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cf0de83186bac8aa).
 
-- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105)
+- [`math\transform\pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40746)
 
   determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
-  **Call shape [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L38105):**
+  **Call shape [`pffftd_nearest_transform_size`](../../docs/core_catalog/bindings/math.lm2#L40746):**
 
   ```lm2
   math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_higher)
@@ -820,11 +820,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_584b5da861efd983).
 
-- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067)
+- [`math\transform\pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40708)
 
   prepare for performing transforms of size N -- the returned PFFFTD_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
-  **Call shape [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L38067):**
+  **Call shape [`pffftd_new_setup`](../../docs/core_catalog/bindings/math.lm2#L40708):**
 
   ```lm2
   math\transform\pffft\pffftd_new_setup(input_N input_transform)
@@ -836,11 +836,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_ea58aafe997c0eef).
 
-- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697)
+- [`math\transform\pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40656)
 
   simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
-  **Call shape [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L37697):**
+  **Call shape [`pffftd_next_power_of_two`](../../docs/core_catalog/bindings/math.lm2#L40656):**
 
   ```lm2
   math\transform\pffft\pffftd_next_power_of_two(input_N)
@@ -872,11 +872,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_08308df63450de47).
 
-- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738)
+- [`math\transform\pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40913)
 
   Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
 
-  **Call shape [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L37738):**
+  **Call shape [`pffftd_transform`](../../docs/core_catalog/bindings/math.lm2#L40913):**
 
   ```lm2
   math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
@@ -888,11 +888,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_5362253430a56a22).
 
-- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749)
+- [`math\transform\pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40924)
 
   Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
-  **Call shape [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L37749):**
+  **Call shape [`pffftd_transform_ordered`](../../docs/core_catalog/bindings/math.lm2#L40924):**
 
   ```lm2
   math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
@@ -904,11 +904,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a8d6ae5f8030bab3).
 
-- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717)
+- [`math\transform\pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40875)
 
   Convert an unordered PFFFT_REAL forward-transform result (as produced by pffftd_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
-  **Call shape [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L37717):**
+  **Call shape [`pffftd_zconvert_zp`](../../docs/core_catalog/bindings/math.lm2#L40875):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
@@ -920,11 +920,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cfd896b40ad5fd76).
 
-- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768)
+- [`math\transform\pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40784)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L37768):**
+  **Call shape [`pffftd_zconvolve`](../../docs/core_catalog/bindings/math.lm2#L40784):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
@@ -936,11 +936,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_5da5784b4b91239c).
 
-- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826)
+- [`math\transform\pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40824)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L37826):**
+  **Call shape [`pffftd_zconvolve_accumulate`](../../docs/core_catalog/bindings/math.lm2#L40824):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -952,11 +952,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_d6952572548f3dd4).
 
-- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806)
+- [`math\transform\pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40855)
 
   deprecated synonym for pffftd_zconvolve_scale()
 
-  **Call shape [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L37806):**
+  **Call shape [`pffftd_zconvolve_no_accu`](../../docs/core_catalog/bindings/math.lm2#L40855):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -968,11 +968,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_cf0edb3ec8e6e267).
 
-- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839)
+- [`math\transform\pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40837)
 
   Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
-  **Call shape [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L37839):**
+  **Call shape [`pffftd_zconvolve_scale`](../../docs/core_catalog/bindings/math.lm2#L40837):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
@@ -984,11 +984,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_abc7542406b96db3).
 
-- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787)
+- [`math\transform\pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40803)
 
   Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
-  **Call shape [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L37787):**
+  **Call shape [`pffftd_zconvolve_zp`](../../docs/core_catalog/bindings/math.lm2#L40803):**
 
   ```lm2
   math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
@@ -1000,11 +1000,11 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pffft.md#method-capi_a1632329012c18dc).
 
-- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856)
+- [`math\transform\pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40892)
 
   call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
-  **Call shape [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L37856):**
+  **Call shape [`pffftd_zreorder`](../../docs/core_catalog/bindings/math.lm2#L40892):**
 
   ```lm2
   math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
@@ -1038,7 +1038,7 @@ C99Help_base_kissfft\Examples\usage\run()
 
 The check expects the native result: `18`.
 
-[LMX example](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -1077,7 +1077,7 @@ Conditions of this example:
 
 The check expects the native result: `32`.
 
-[LMX example](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L47) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L60)
+[LMX example](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L48) · [LMX test](../../docs/core_catalog/bindings/numeric_extra_pffft.help.lm2#L61)
 
 Test execution status: `NOT_RUN`.
 
@@ -1092,9 +1092,9 @@ Test execution status: `NOT_RUN`.
 | `ext`, `extension`, `dwtop` | Boundary extension and DWT computation variant. |
 | `dt`, `s0`, `dj` | Input-signal spacing, initial scale and CWT scale increment. |
 
-- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L38452)
+- [`math\transform\cwt`](../../docs/core_catalog/bindings/math.lm2#L41444)
 
-  **Call shape [`cwt`](../../docs/core_catalog/bindings/math.lm2#L38452):**
+  **Call shape [`cwt`](../../docs/core_catalog/bindings/math.lm2#L41444):**
 
   ```lm2
   math\transform\wavelib\cwt(input_wt input_inp)
@@ -1106,9 +1106,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d675fb6f8a0a8996).
 
-- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296)
+- [`math\transform\cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41332)
 
-  **Call shape [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L38296):**
+  **Call shape [`cwt_free`](../../docs/core_catalog/bindings/math.lm2#L41332):**
 
   ```lm2
   math\transform\wavelib\cwt_free(input_object)
@@ -1120,9 +1120,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_bc0457d07f3f13ac).
 
-- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526)
+- [`math\transform\cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41433)
 
-  **Call shape [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L38526):**
+  **Call shape [`cwt_init`](../../docs/core_catalog/bindings/math.lm2#L41433):**
 
   ```lm2
   math\transform\wavelib\cwt_init(input_wave input_param input_siglength input_dt input_J)
@@ -1134,9 +1134,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_de5b76bbc2a5a5df).
 
-- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304)
+- [`math\transform\cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41340)
 
-  **Call shape [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L38304):**
+  **Call shape [`cwt_summary`](../../docs/core_catalog/bindings/math.lm2#L41340):**
 
   ```lm2
   math\transform\wavelib\cwt_summary(input_wt)
@@ -1148,9 +1148,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a89e9ec527fed634).
 
-- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L38781)
+- [`math\transform\dwt`](../../docs/core_catalog/bindings/math.lm2#L41768)
 
-  **Call shape [`dwt`](../../docs/core_catalog/bindings/math.lm2#L38781):**
+  **Call shape [`dwt`](../../docs/core_catalog/bindings/math.lm2#L41768):**
 
   ```lm2
   math\transform\wavelib\dwt(input_wt input_inp)
@@ -1162,9 +1162,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_895eada2929b4390).
 
-- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685)
+- [`math\transform\dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672)
 
-  **Call shape [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L38685):**
+  **Call shape [`dwt2`](../../docs/core_catalog/bindings/math.lm2#L41672):**
 
   ```lm2
   math\transform\wavelib\dwt2(input_wt input_inp)
@@ -1176,7 +1176,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_91055192f2ec3460).
 
-- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406)
+- [`math\transform\getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41380)
 
   **LMX example:**
 
@@ -1186,7 +1186,7 @@ Test execution status: `NOT_RUN`.
 
   Source-grounded example from the component help. Expected result: 4. Execution: NOT_RUN.
 
-  **Call shape [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L38406):**
+  **Call shape [`getCWTScaleLength`](../../docs/core_catalog/bindings/math.lm2#L41380):**
 
   ```lm2
   math\transform\wavelib\getCWTScaleLength(input_N)
@@ -1206,9 +1206,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_0c1d0e18a62c03e8).
 
-- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L38508)
+- [`math\transform\icwt`](../../docs/core_catalog/bindings/math.lm2#L41500)
 
-  **Call shape [`icwt`](../../docs/core_catalog/bindings/math.lm2#L38508):**
+  **Call shape [`icwt`](../../docs/core_catalog/bindings/math.lm2#L41500):**
 
   ```lm2
   math\transform\wavelib\icwt(input_wt input_cwtop)
@@ -1220,9 +1220,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d6cd8b2ded2a6820).
 
-- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L38804)
+- [`math\transform\idwt`](../../docs/core_catalog/bindings/math.lm2#L41791)
 
-  **Call shape [`idwt`](../../docs/core_catalog/bindings/math.lm2#L38804):**
+  **Call shape [`idwt`](../../docs/core_catalog/bindings/math.lm2#L41791):**
 
   ```lm2
   math\transform\wavelib\idwt(input_wt input_dwtop)
@@ -1234,9 +1234,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5279029d14eeb6b2).
 
-- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730)
+- [`math\transform\idwt2`](../../docs/core_catalog/bindings/math.lm2#L41717)
 
-  **Call shape [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L38730):**
+  **Call shape [`idwt2`](../../docs/core_catalog/bindings/math.lm2#L41717):**
 
   ```lm2
   math\transform\wavelib\idwt2(input_wt input_wavecoeff input_oup)
@@ -1248,9 +1248,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f4b9fc531a026ab8).
 
-- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810)
+- [`math\transform\imodwt`](../../docs/core_catalog/bindings/math.lm2#L41797)
 
-  **Call shape [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L38810):**
+  **Call shape [`imodwt`](../../docs/core_catalog/bindings/math.lm2#L41797):**
 
   ```lm2
   math\transform\wavelib\imodwt(input_wt input_dwtop)
@@ -1262,9 +1262,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a8e56604ba74221f).
 
-- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737)
+- [`math\transform\imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41724)
 
-  **Call shape [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L38737):**
+  **Call shape [`imodwt2`](../../docs/core_catalog/bindings/math.lm2#L41724):**
 
   ```lm2
   math\transform\wavelib\imodwt2(input_wt input_wavecoeff input_oup)
@@ -1276,9 +1276,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_eb8b5adcab67359f).
 
-- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L38787)
+- [`math\transform\modwt`](../../docs/core_catalog/bindings/math.lm2#L41774)
 
-  **Call shape [`modwt`](../../docs/core_catalog/bindings/math.lm2#L38787):**
+  **Call shape [`modwt`](../../docs/core_catalog/bindings/math.lm2#L41774):**
 
   ```lm2
   math\transform\wavelib\modwt(input_wt input_inp)
@@ -1290,9 +1290,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4cbfdb077a9212a6).
 
-- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691)
+- [`math\transform\modwt2`](../../docs/core_catalog/bindings/math.lm2#L41678)
 
-  **Call shape [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L38691):**
+  **Call shape [`modwt2`](../../docs/core_catalog/bindings/math.lm2#L41678):**
 
   ```lm2
   math\transform\wavelib\modwt2(input_wt input_inp)
@@ -1312,9 +1312,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b0e045fa22c4dbad).
 
-- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497)
+- [`math\transform\setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41489)
 
-  **Call shape [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L38497):**
+  **Call shape [`setCWTPadding`](../../docs/core_catalog/bindings/math.lm2#L41489):**
 
   ```lm2
   math\transform\wavelib\setCWTPadding(input_wt input_pad)
@@ -1326,9 +1326,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_6480121d76a261bc).
 
-- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469)
+- [`math\transform\setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41461)
 
-  **Call shape [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L38469):**
+  **Call shape [`setCWTScaleVector`](../../docs/core_catalog/bindings/math.lm2#L41461):**
 
   ```lm2
   math\transform\wavelib\setCWTScaleVector(input_wt input_scale input_J input_s0 input_dj)
@@ -1340,9 +1340,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_2b8053aa691877ca).
 
-- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486)
+- [`math\transform\setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41478)
 
-  **Call shape [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L38486):**
+  **Call shape [`setCWTScales`](../../docs/core_catalog/bindings/math.lm2#L41478):**
 
   ```lm2
   math\transform\wavelib\setCWTScales(input_wt input_s0 input_dj input_type input_power)
@@ -1354,9 +1354,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4fc875d5f0ca72b6).
 
-- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673)
+- [`math\transform\setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41660)
 
-  **Call shape [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L38673):**
+  **Call shape [`setDWT2Extension`](../../docs/core_catalog/bindings/math.lm2#L41660):**
 
   ```lm2
   math\transform\wavelib\setDWT2Extension(input_wt input_extension)
@@ -1368,9 +1368,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a96fe56d3993c3d2).
 
-- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770)
+- [`math\transform\setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41757)
 
-  **Call shape [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L38770):**
+  **Call shape [`setDWTExtension`](../../docs/core_catalog/bindings/math.lm2#L41757):**
 
   ```lm2
   math\transform\wavelib\setDWTExtension(input_wt input_extension)
@@ -1404,7 +1404,7 @@ C99Help_base_wavelib\Examples\usage\run()
 
 The check expects the native result: `4`.
 
-[LMX example](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L53)
+[LMX example](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L42) · [LMX test](../../docs/core_catalog/bindings/base_wavelib.help.lm2#L54)
 
 Test execution status: `NOT_RUN`.
 
@@ -1420,9 +1420,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 | `inp`, `signal`, `X`, `Y`, `wavecoeffs`, `coeffs`, `rows` | Input signal/matrix and coefficients; `rows` specifies the row count for 2D processing. |
 | `denoised`, `thresh`, `level` | Denoised output signal, threshold method and selected level. |
 
-- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417)
+- [`math\transform\conv_init`](../../docs/core_catalog/bindings/math.lm2#L41391)
 
-  **Call shape [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L38417):**
+  **Call shape [`conv_init`](../../docs/core_catalog/bindings/math.lm2#L41391):**
 
   ```lm2
   math\transform\wavelib\conv_init(input_N input_L)
@@ -1458,9 +1458,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_db1209f59b05c66c).
 
-- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907)
+- [`math\transform\dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41513)
 
-  **Call shape [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38907):**
+  **Call shape [`dispWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41513):**
 
   ```lm2
   math\transform\wavelib\dispWT2Coeffs(input_A input_row input_col)
@@ -1472,9 +1472,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_f6555ebbfb3adab5).
 
-- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622)
+- [`math\transform\dwpt`](../../docs/core_catalog/bindings/math.lm2#L41609)
 
-  **Call shape [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L38622):**
+  **Call shape [`dwpt`](../../docs/core_catalog/bindings/math.lm2#L41609):**
 
   ```lm2
   math\transform\wavelib\dwpt(input_wt input_inp)
@@ -1486,9 +1486,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_43f032a6b968a7fa).
 
-- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651)
+- [`math\transform\getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41638)
 
-  **Call shape [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L38651):**
+  **Call shape [`getDWPTCoeffs`](../../docs/core_catalog/bindings/math.lm2#L41638):**
 
   ```lm2
   math\transform\wavelib\getDWPTCoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -1500,9 +1500,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e570752fc1ab069e).
 
-- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634)
+- [`math\transform\getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41621)
 
-  **Call shape [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L38634):**
+  **Call shape [`getDWPTNodelength`](../../docs/core_catalog/bindings/math.lm2#L41621):**
 
   ```lm2
   math\transform\wavelib\getDWPTNodelength(input_wt input_X)
@@ -1514,9 +1514,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4a1f3d25be4691a1).
 
-- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831)
+- [`math\transform\getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41818)
 
-  **Call shape [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L38831):**
+  **Call shape [`getDWTmra`](../../docs/core_catalog/bindings/math.lm2#L41818):**
 
   ```lm2
   math\transform\wavelib\getDWTmra(input_wt input_wavecoeffs)
@@ -1528,9 +1528,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_868cb5a788edd286).
 
-- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837)
+- [`math\transform\getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41824)
 
-  **Call shape [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L38837):**
+  **Call shape [`getMODWTmra`](../../docs/core_catalog/bindings/math.lm2#L41824):**
 
   ```lm2
   math\transform\wavelib\getMODWTmra(input_wt input_wavecoeffs)
@@ -1542,9 +1542,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4e368fa64c89e437).
 
-- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843)
+- [`math\transform\getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41830)
 
-  **Call shape [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L38843):**
+  **Call shape [`getSWTmra`](../../docs/core_catalog/bindings/math.lm2#L41830):**
 
   ```lm2
   math\transform\wavelib\getSWTmra(input_wt input_wavecoeffs)
@@ -1556,9 +1556,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b2f5e120252935c9).
 
-- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717)
+- [`math\transform\getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41704)
 
-  **Call shape [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L38717):**
+  **Call shape [`getWT2Coeffs`](../../docs/core_catalog/bindings/math.lm2#L41704):**
 
   ```lm2
   math\transform\wavelib\getWT2Coeffs(input_wt input_wcoeffs input_level input_type input_rows input_cols)
@@ -1570,9 +1570,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_7decb97f79f1ddb0).
 
-- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894)
+- [`math\transform\getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41881)
 
-  **Call shape [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L38894):**
+  **Call shape [`getWTREECoeffs`](../../docs/core_catalog/bindings/math.lm2#L41881):**
 
   ```lm2
   math\transform\wavelib\getWTREECoeffs(input_wt input_X input_Y input_coeffs input_N)
@@ -1584,9 +1584,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_60ebd134b37cc450).
 
-- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877)
+- [`math\transform\getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41864)
 
-  **Call shape [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L38877):**
+  **Call shape [`getWTREENodelength`](../../docs/core_catalog/bindings/math.lm2#L41864):**
 
   ```lm2
   math\transform\wavelib\getWTREENodelength(input_wt input_X)
@@ -1598,9 +1598,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_beeaeb65e382cfa3).
 
-- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662)
+- [`math\transform\idwpt`](../../docs/core_catalog/bindings/math.lm2#L41649)
 
-  **Call shape [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L38662):**
+  **Call shape [`idwpt`](../../docs/core_catalog/bindings/math.lm2#L41649):**
 
   ```lm2
   math\transform\wavelib\idwpt(input_wt input_dwtop)
@@ -1612,9 +1612,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_9db07e5a0b125fec).
 
-- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L38820)
+- [`math\transform\iswt`](../../docs/core_catalog/bindings/math.lm2#L41807)
 
-  **Call shape [`iswt`](../../docs/core_catalog/bindings/math.lm2#L38820):**
+  **Call shape [`iswt`](../../docs/core_catalog/bindings/math.lm2#L41807):**
 
   ```lm2
   math\transform\wavelib\iswt(input_wt input_swtop)
@@ -1626,9 +1626,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_d5e7efd9b40849da).
 
-- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749)
+- [`math\transform\iswt2`](../../docs/core_catalog/bindings/math.lm2#L41736)
 
-  **Call shape [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L38749):**
+  **Call shape [`iswt2`](../../docs/core_catalog/bindings/math.lm2#L41736):**
 
   ```lm2
   math\transform\wavelib\iswt2(input_wt input_wavecoeffs input_oup)
@@ -1640,11 +1640,11 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5f9fa70e79c28176).
 
-- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613)
+- [`math\transform\kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40539)
 
   free all cached objects
 
-  **Call shape [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L37613):**
+  **Call shape [`kfc_cleanup`](../../docs/core_catalog/bindings/math.lm2#L40539):**
 
   ```lm2
   math\transform\kissfft\kfc_cleanup()
@@ -1664,9 +1664,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_953e0b2b1aed8f89).
 
-- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611)
+- [`math\transform\setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41598)
 
-  **Call shape [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L38611):**
+  **Call shape [`setDWPTEntropy`](../../docs/core_catalog/bindings/math.lm2#L41598):**
 
   ```lm2
   math\transform\wavelib\setDWPTEntropy(input_wt input_entropy input_eparam)
@@ -1678,9 +1678,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a065b04b72bbe16a).
 
-- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598)
+- [`math\transform\setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41585)
 
-  **Call shape [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L38598):**
+  **Call shape [`setDWPTExtension`](../../docs/core_catalog/bindings/math.lm2#L41585):**
 
   ```lm2
   math\transform\wavelib\setDWPTExtension(input_wt input_extension)
@@ -1724,9 +1724,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4590f3bda001078f).
 
-- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760)
+- [`math\transform\setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41747)
 
-  **Call shape [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L38760):**
+  **Call shape [`setWTConv`](../../docs/core_catalog/bindings/math.lm2#L41747):**
 
   ```lm2
   math\transform\wavelib\setWTConv(input_wt input_cmethod)
@@ -1738,9 +1738,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e417438a54aed4ef).
 
-- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854)
+- [`math\transform\setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41841)
 
-  **Call shape [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L38854):**
+  **Call shape [`setWTREEExtension`](../../docs/core_catalog/bindings/math.lm2#L41841):**
 
   ```lm2
   math\transform\wavelib\setWTREEExtension(input_wt input_extension)
@@ -1760,9 +1760,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b628ba5f93808aad).
 
-- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L38793)
+- [`math\transform\swt`](../../docs/core_catalog/bindings/math.lm2#L41780)
 
-  **Call shape [`swt`](../../docs/core_catalog/bindings/math.lm2#L38793):**
+  **Call shape [`swt`](../../docs/core_catalog/bindings/math.lm2#L41780):**
 
   ```lm2
   math\transform\wavelib\swt(input_wt input_inp)
@@ -1774,9 +1774,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b772e5a05fcfeb27).
 
-- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L38697)
+- [`math\transform\swt2`](../../docs/core_catalog/bindings/math.lm2#L41684)
 
-  **Call shape [`swt2`](../../docs/core_catalog/bindings/math.lm2#L38697):**
+  **Call shape [`swt2`](../../docs/core_catalog/bindings/math.lm2#L41684):**
 
   ```lm2
   math\transform\wavelib\swt2(input_wt input_inp)
@@ -1796,9 +1796,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_70adcb569b4fe9bf).
 
-- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331)
+- [`math\transform\wave_free`](../../docs/core_catalog/bindings/math.lm2#L41908)
 
-  **Call shape [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L38331):**
+  **Call shape [`wave_free`](../../docs/core_catalog/bindings/math.lm2#L41908):**
 
   ```lm2
   math\transform\wavelib\wave_free(input_object)
@@ -1810,9 +1810,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_a03d2a1a7379fb65).
 
-- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314)
+- [`math\transform\wave_init`](../../docs/core_catalog/bindings/math.lm2#L41303)
 
-  **Call shape [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L38314):**
+  **Call shape [`wave_init`](../../docs/core_catalog/bindings/math.lm2#L41303):**
 
   ```lm2
   math\transform\wavelib\wave_init(input_wname)
@@ -1824,9 +1824,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_32b928228bb44578).
 
-- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323)
+- [`math\transform\wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41900)
 
-  **Call shape [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L38323):**
+  **Call shape [`wave_summary`](../../docs/core_catalog/bindings/math.lm2#L41900):**
 
   ```lm2
   math\transform\wavelib\wave_summary(input_obj)
@@ -1838,9 +1838,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_8769c93ac9a85ba3).
 
-- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340)
+- [`math\transform\wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41927)
 
-  **Call shape [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L38340):**
+  **Call shape [`wpt_free`](../../docs/core_catalog/bindings/math.lm2#L41927):**
 
   ```lm2
   math\transform\wavelib\wpt_free(input_object)
@@ -1852,9 +1852,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_163639cb77e47a2a).
 
-- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574)
+- [`math\transform\wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41561)
 
-  **Call shape [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L38574):**
+  **Call shape [`wpt_init`](../../docs/core_catalog/bindings/math.lm2#L41561):**
 
   ```lm2
   math\transform\wavelib\wpt_init(input_wave input_siglength input_J)
@@ -1866,9 +1866,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_6b5751ec676b5fc7).
 
-- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348)
+- [`math\transform\wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41935)
 
-  **Call shape [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L38348):**
+  **Call shape [`wpt_summary`](../../docs/core_catalog/bindings/math.lm2#L41935):**
 
   ```lm2
   math\transform\wavelib\wpt_summary(input_wt)
@@ -1880,9 +1880,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_acd1d5ad4a3e735e).
 
-- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357)
+- [`math\transform\wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41954)
 
-  **Call shape [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L38357):**
+  **Call shape [`wt2_free`](../../docs/core_catalog/bindings/math.lm2#L41954):**
 
   ```lm2
   math\transform\wavelib\wt2_free(input_wt)
@@ -1894,9 +1894,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_496716d982e9e6dc).
 
-- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560)
+- [`math\transform\wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41547)
 
-  **Call shape [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L38560):**
+  **Call shape [`wt2_init`](../../docs/core_catalog/bindings/math.lm2#L41547):**
 
   ```lm2
   math\transform\wavelib\wt2_init(input_wave input_method input_rows input_cols input_J)
@@ -1908,9 +1908,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_e417b9633363c89d).
 
-- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362)
+- [`math\transform\wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41959)
 
-  **Call shape [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L38362):**
+  **Call shape [`wt2_summary`](../../docs/core_catalog/bindings/math.lm2#L41959):**
 
   ```lm2
   math\transform\wavelib\wt2_summary(input_wt)
@@ -1922,9 +1922,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_21eee4040705c64e).
 
-- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371)
+- [`math\transform\wt_free`](../../docs/core_catalog/bindings/math.lm2#L41978)
 
-  **Call shape [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L38371):**
+  **Call shape [`wt_free`](../../docs/core_catalog/bindings/math.lm2#L41978):**
 
   ```lm2
   math\transform\wavelib\wt_free(input_object)
@@ -1936,9 +1936,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_b2b384b494bafc16).
 
-- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542)
+- [`math\transform\wt_init`](../../docs/core_catalog/bindings/math.lm2#L41529)
 
-  **Call shape [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L38542):**
+  **Call shape [`wt_init`](../../docs/core_catalog/bindings/math.lm2#L41529):**
 
   ```lm2
   math\transform\wavelib\wt_init(input_wave input_method input_siglength input_J)
@@ -1950,9 +1950,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_5376050f6d67c1a1).
 
-- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379)
+- [`math\transform\wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41986)
 
-  **Call shape [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L38379):**
+  **Call shape [`wt_summary`](../../docs/core_catalog/bindings/math.lm2#L41986):**
 
   ```lm2
   math\transform\wavelib\wt_summary(input_wt)
@@ -1964,9 +1964,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_32fcd698d8ec8ca5).
 
-- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L38865)
+- [`math\transform\wtree`](../../docs/core_catalog/bindings/math.lm2#L41852)
 
-  **Call shape [`wtree`](../../docs/core_catalog/bindings/math.lm2#L38865):**
+  **Call shape [`wtree`](../../docs/core_catalog/bindings/math.lm2#L41852):**
 
   ```lm2
   math\transform\wavelib\wtree(input_wt input_inp)
@@ -1978,9 +1978,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_1728cff4783058d9).
 
-- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388)
+- [`math\transform\wtree_free`](../../docs/core_catalog/bindings/math.lm2#L42005)
 
-  **Call shape [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L38388):**
+  **Call shape [`wtree_free`](../../docs/core_catalog/bindings/math.lm2#L42005):**
 
   ```lm2
   math\transform\wavelib\wtree_free(input_object)
@@ -1992,9 +1992,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_4c69c8588e95ea15).
 
-- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587)
+- [`math\transform\wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41574)
 
-  **Call shape [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L38587):**
+  **Call shape [`wtree_init`](../../docs/core_catalog/bindings/math.lm2#L41574):**
 
   ```lm2
   math\transform\wavelib\wtree_init(input_wave input_siglength input_J)
@@ -2006,9 +2006,9 @@ Plans and work buffers are created for a selected size and format. Check the per
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_wavelib.md#method-capi_3cdd0875904a0ed8).
 
-- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396)
+- [`math\transform\wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L42013)
 
-  **Call shape [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L38396):**
+  **Call shape [`wtree_summary`](../../docs/core_catalog/bindings/math.lm2#L42013):**
 
   ```lm2
   math\transform\wavelib\wtree_summary(input_wt)

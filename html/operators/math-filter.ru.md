@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1422) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
+| libfixkalman | [Справка](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1442) | Фильтр Калмана с фиксированной точкой, матрицами вызывающего и явными размерностями состояния. |
 
 ## Содержание
 
@@ -28,11 +28,11 @@
 | `kf`, `kfm` | Состояние фильтра и описание измерений, которые требуется инициализировать. |
 | `num_states`, `num_inputs`, `num_observations` | Размеры вектора состояния, управления и измерений; они определяют размеры матриц Q16.16. |
 
-- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497)
+- [`math\filter\kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1677)
 
   Инициализирует фильтр Калмана
 
-  **Форма вызова [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1497):**
+  **Форма вызова [`kalman_filter_initialize`](../../docs/core_catalog/bindings/math.lm2#L1677):**
 
   ```lm2
   math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
@@ -44,11 +44,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_803c25066ae04fc5).
 
-- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542)
+- [`math\filter\kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1722)
 
   Инициализирует фильтр Калмана
 
-  **Форма вызова [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1542):**
+  **Форма вызова [`kalman_filter_initialize_uc`](../../docs/core_catalog/bindings/math.lm2#L1722):**
 
   ```lm2
   math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
@@ -60,11 +60,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_406ef932083b3559).
 
-- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469)
+- [`math\filter\kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1649)
 
   Устанавливает вектор измерения
 
-  **Форма вызова [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1469):**
+  **Форма вызова [`kalman_observation_initialize`](../../docs/core_catalog/bindings/math.lm2#L1649):**
 
   ```lm2
   math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
@@ -87,11 +87,11 @@
 | `kfm` | Модель измерений: вектор `z`, матрица наблюдения `H` и ковариация шума `R`. |
 | `deltaT`, `lambda` | Интервал шага для временной модели и коэффициент настройки уверенности; значения передаются в Q16.16. |
 
-- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454)
+- [`math\filter\kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1634)
 
   Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
-  **Форма вызова [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1454):**
+  **Форма вызова [`kalman_predict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1634):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_x_uc(input_kf)
@@ -103,11 +103,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_9b3683e32df50868).
 
-- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437)
+- [`math\filter\kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1597)
 
   Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
-  **Форма вызова [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1437):**
+  **Форма вызова [`kalman_predict_x`](../../docs/core_catalog/bindings/math.lm2#L1597):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_x(input_kf)
@@ -119,11 +119,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_1f78aa14d54ea612).
 
-- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749)
+- [`math\filter\kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1893)
 
   Выполняет этап обновления/прогноза времени.
 
-  **Форма вызова [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1749):**
+  **Форма вызова [`kalman_predict_uc`](../../docs/core_catalog/bindings/math.lm2#L1893):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_uc(input_kf)
@@ -135,11 +135,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_c4ea6901ad8e7cbc).
 
-- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598)
+- [`math\filter\kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1778)
 
   Выполняет этап обновления/прогноза времени.
 
-  **Форма вызова [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1598):**
+  **Форма вызова [`kalman_predict_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1778):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
@@ -151,11 +151,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_8e2230a35053dee4).
 
-- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557)
+- [`math\filter\kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1737)
 
   Выполняет этап обновления/прогноза времени.
 
-  **Форма вызова [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1557):**
+  **Форма вызова [`kalman_predict_tuned`](../../docs/core_catalog/bindings/math.lm2#L1737):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
@@ -167,11 +167,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_3a8b7361528ed6cb).
 
-- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448)
+- [`math\filter\kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1628)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-  **Форма вызова [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1448):**
+  **Форма вызова [`kalman_predict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1628):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_uc(input_kf)
@@ -183,11 +183,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_6f6c1cb8184367ef).
 
-- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529)
+- [`math\filter\kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1709)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-  **Форма вызова [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1529):**
+  **Форма вызова [`kalman_predict_P_tuned_uc`](../../docs/core_catalog/bindings/math.lm2#L1709):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
@@ -199,11 +199,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_cdb11c268f1cc102).
 
-- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482)
+- [`math\filter\kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1662)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-  **Форма вызова [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1482):**
+  **Форма вызова [`kalman_predict_P_tuned`](../../docs/core_catalog/bindings/math.lm2#L1662):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
@@ -215,11 +215,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_d6ec0fc5b0c5f488).
 
-- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431)
+- [`math\filter\kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1591)
 
   Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
-  **Форма вызова [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1431):**
+  **Форма вызова [`kalman_predict_P`](../../docs/core_catalog/bindings/math.lm2#L1591):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict_P(input_kf)
@@ -231,11 +231,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_ec6b25e2fc8d4eb2).
 
-- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652)
+- [`math\filter\kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1832)
 
   Выполняет этап обновления/прогноза времени.
 
-  **Форма вызова [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1652):**
+  **Форма вызова [`kalman_predict`](../../docs/core_catalog/bindings/math.lm2#L1832):**
 
   ```lm2
   math\filter\fixkalman\kalman_predict(input_kf)
@@ -247,11 +247,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_22b5f42230814278).
 
-- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517)
+- [`math\filter\kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1697)
 
   Выполняет этап обновления/прогнозирования времени только вектора состояния с интегрированием.
 
-  **Форма вызова [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1517):**
+  **Форма вызова [`kalman_cpredict_x_uc`](../../docs/core_catalog/bindings/math.lm2#L1697):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
@@ -263,11 +263,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_faeecec4531fbf91).
 
-- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584)
+- [`math\filter\kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1764)
 
   Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
 
-  **Форма вызова [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1584):**
+  **Форма вызова [`kalman_cpredict_uc`](../../docs/core_catalog/bindings/math.lm2#L1764):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
@@ -279,11 +279,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_e595a5d704518d8c).
 
-- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510)
+- [`math\filter\kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1690)
 
   Выполняет этап обновления/прогнозирования в непрерывном времени только для ковариационной матрицы состояния с интегрированием.
 
-  **Форма вызова [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1510):**
+  **Форма вызова [`kalman_cpredict_P_uc`](../../docs/core_catalog/bindings/math.lm2#L1690):**
 
   ```lm2
   math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
@@ -295,11 +295,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_01542b26020b10d1).
 
-- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611)
+- [`math\filter\kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1791)
 
   Выполняет этап обновления измерений.
 
-  **Форма вызова [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1611):**
+  **Форма вызова [`kalman_correct_uc`](../../docs/core_catalog/bindings/math.lm2#L1791):**
 
   ```lm2
   math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
@@ -311,11 +311,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_76a11ec9c25b371d).
 
-- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570)
+- [`math\filter\kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1750)
 
   Выполняет этап обновления измерений.
 
-  **Форма вызова [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1570):**
+  **Форма вызова [`kalman_correct`](../../docs/core_catalog/bindings/math.lm2#L1750):**
 
   ```lm2
   math\filter\fixkalman\kalman_correct(input_kf input_kfm)
@@ -334,13 +334,13 @@
 
 **Аргументы:** `kf`, `kfm` — Фильтр или модель измерений, из которых получают матрицы. Возвращаемые адреса относятся к их внутренним данным: изменения этих матриц меняют модель.
 
-- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739)
+- [`math\filter\kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1929)
 
   Получает pointer на вектор шума системного процесса.
 
   **Результат:** Вектор шума процесса.
 
-  **Форма вызова [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1739):**
+  **Форма вызова [`kalman_get_system_process_noise_uc`](../../docs/core_catalog/bindings/math.lm2#L1929):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
@@ -352,13 +352,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_be261444cb0a1ffa).
 
-- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623)
+- [`math\filter\kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1803)
 
   Получает pointer на матрицу шума процесса R.
 
   **Результат:** Матрица шума процесса R.
 
-  **Форма вызова [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1623):**
+  **Форма вызова [`kalman_get_observation_process_noise`](../../docs/core_catalog/bindings/math.lm2#L1803):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
@@ -370,13 +370,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_eb3263a178f10571).
 
-- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663)
+- [`math\filter\kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1843)
 
   Получает pointer на входную ковариационную матрицу P.
 
   **Результат:** Входная ковариационная матрица.
 
-  **Форма вызова [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1663):**
+  **Форма вызова [`kalman_get_input_covariance`](../../docs/core_catalog/bindings/math.lm2#L1843):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_covariance(input_kf)
@@ -388,13 +388,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5cac032959d295bc).
 
-- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670)
+- [`math\filter\kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1850)
 
   Получает pointer на входную матрицу перехода B.
 
   **Результат:** Входная матрица перехода B.
 
-  **Форма вызова [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1670):**
+  **Форма вызова [`kalman_get_input_transition`](../../docs/core_catalog/bindings/math.lm2#L1850):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_transition(input_kf)
@@ -406,13 +406,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_0be482e1702e9ed3).
 
-- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677)
+- [`math\filter\kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1857)
 
   Получает pointer на входной вектор u.
 
   **Результат:** Входной вектор u.
 
-  **Форма вызова [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1677):**
+  **Форма вызова [`kalman_get_input_vector`](../../docs/core_catalog/bindings/math.lm2#L1857):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_input_vector(input_kf)
@@ -424,13 +424,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_dc9d63e9766d5445).
 
-- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641)
+- [`math\filter\kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1821)
 
   Получает pointer на матрицу преобразования измерений H.
 
   **Результат:** Матрица преобразования измерений H.
 
-  **Форма вызова [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1641):**
+  **Форма вызова [`kalman_get_observation_transformation`](../../docs/core_catalog/bindings/math.lm2#L1821):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
@@ -442,13 +442,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5db71cdc219d6f46).
 
-- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630)
+- [`math\filter\kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1810)
 
   Получает pointer на вектор измерения z.
 
   **Результат:** Вектор измерения z.
 
-  **Форма вызова [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1630):**
+  **Форма вызова [`kalman_get_observation_vector`](../../docs/core_catalog/bindings/math.lm2#L1810):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
@@ -460,13 +460,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_50c7ac983bcc3772).
 
-- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684)
+- [`math\filter\kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1864)
 
   Получает pointer на матрицу перехода состояний A.
 
   **Результат:** Матрица перехода состояний А.
 
-  **Форма вызова [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1684):**
+  **Форма вызова [`kalman_get_state_transition`](../../docs/core_catalog/bindings/math.lm2#L1864):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_transition(input_kf)
@@ -478,13 +478,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_91cfaad17e702608).
 
-- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714)
+- [`math\filter\kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1904)
 
   Получает pointer на матрицу перехода состояний A.
 
   **Результат:** Матрица перехода состояний А.
 
-  **Форма вызова [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1714):**
+  **Форма вызова [`kalman_get_state_transition_uc`](../../docs/core_catalog/bindings/math.lm2#L1904):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
@@ -496,13 +496,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_9bd284fa14da9058).
 
-- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691)
+- [`math\filter\kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1871)
 
   Получает pointer на вектор состояния x.
 
   **Результат:** Вектор состояния x.
 
-  **Форма вызова [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1691):**
+  **Форма вызова [`kalman_get_state_vector`](../../docs/core_catalog/bindings/math.lm2#L1871):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_vector(input_kf)
@@ -514,13 +514,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_a9346de9013bf90a).
 
-- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721)
+- [`math\filter\kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1911)
 
   Получает pointer на вектор состояния x.
 
   **Результат:** Вектор состояния x.
 
-  **Форма вызова [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1721):**
+  **Форма вызова [`kalman_get_state_vector_uc`](../../docs/core_catalog/bindings/math.lm2#L1911):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
@@ -532,13 +532,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_5a3c64675543ae11).
 
-- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702)
+- [`math\filter\kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1882)
 
   Получает pointer на ковариационную матрицу системы P.
 
   **Результат:** Ковариационная матрица системы.
 
-  **Форма вызова [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1702):**
+  **Форма вызова [`kalman_get_system_covariance`](../../docs/core_catalog/bindings/math.lm2#L1882):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_covariance(input_kf)
@@ -550,13 +550,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_fixkalman.ru.md#method-capi_d2e869bc22b8ffa1).
 
-- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732)
+- [`math\filter\kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1922)
 
   Получает pointer на ковариационную матрицу системы P.
 
   **Результат:** Ковариационная матрица системы.
 
-  **Форма вызова [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1732):**
+  **Форма вызова [`kalman_get_system_covariance_uc`](../../docs/core_catalog/bindings/math.lm2#L1922):**
 
   ```lm2
   math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
@@ -578,8 +578,8 @@
 ```lm2
 Examples:
     usage:
-        @c.kalman16_t: kf
-        return: c.lmx_control_extra_fixkalman_LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INL_1e970e6540
+        @math\filter\fixkalman\kalman16_t: kf
+        return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
         run:
             return: math\filter\kalman_get_state_vector(kf)
 ```
@@ -605,6 +605,6 @@ Examples:
 | Read the first state coordinate as its raw Q16.16 signed value. | `0` |
 | Read the second state coordinate as its raw Q16.16 signed value. | `0` |
 
-[Пример LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L105)
+[Пример LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/control_extra_fixkalman.help.lm2#L106)
 
 Статус исполнения проверок: `NOT_RUN`.

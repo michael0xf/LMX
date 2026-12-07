@@ -403,7 +403,11 @@ def _documented_shapes(raw, symbol, arguments):
 
 
 def _source_text(path):
-    data = path.read_bytes()
+    return _source_data(path.read_bytes())
+
+
+def _source_data(data):
+    """Lex source bytes without assuming they came from a filesystem path."""
     text = data.decode("utf-8", errors="replace")
     offsets = [0] + [match.end() for match in re.finditer("\n", text)]
     comments = []
@@ -444,6 +448,11 @@ def _declarations(source, targets):
     _, text, masked, offsets, comments, inline = source
     ends = [comment[1] for comment in comments]
     starts = [comment[0] for comment in comments]
+    # Documentation can be much longer than a small look-behind window (the
+    # retained miniaudio device configuration is one such contract).  Work
+    # from real C statement/body boundaries after comments and literals have
+    # been masked; a documentation paragraph must not hide its declaration.
+    boundaries = [match.start() for match in re.finditer(r"[;{}]", masked)]
     for match in IDENTIFIER.finditer(masked):
         symbol = match[1]
         if symbol not in targets:
@@ -455,9 +464,8 @@ def _declarations(source, targets):
         tail = re.match(r"\s*([;{])", masked[end:end + 18000])
         if not tail:
             continue
-        boundary = max(masked.rfind(";", max(0, match.start() - 12000), match.start()),
-                       masked.rfind("{", max(0, match.start() - 12000), match.start()),
-                       masked.rfind("}", max(0, match.start() - 12000), match.start())) + 1
+        previous_boundary = bisect_right(boundaries, match.start()) - 1
+        boundary = boundaries[previous_boundary] + 1 if previous_boundary >= 0 else 0
         if not _prefix_ok(masked[boundary:match.start()]):
             continue
         parts = _parameters(masked[opening + 1:end - 1])
@@ -658,13 +666,38 @@ def collect_argument_documentation(project_root, records, source_revision):
             source = _source_text(path)
             _, text, masked, offsets, _, comments = source
             comment_starts = [comment[0] for comment in comments]
-            for declaration in _declarations(source, local_targets):
+            declarations = list(_declarations(source, local_targets))
+            definitions = defaultdict(list)
+            for declaration in declarations:
+                if declaration["body"] is not None:
+                    definitions[declaration["symbol"]].append(declaration)
+            for declaration in declarations:
                 for record in local_targets[declaration["symbol"]]:
                     arguments = record.get("arguments", [])
                     shapes = _same_signature(declaration["parts"], arguments, substitutions)
                     if shapes is None:
                         continue
                     remap = {shape[0]: argument["c_name"] for shape, argument in zip(shapes, arguments) if shape[0]}
+                    named_definition = None
+                    if any(not shape[0] for shape in shapes):
+                        candidates = []
+                        for definition in definitions[declaration["symbol"]]:
+                            named = _same_signature(definition["parts"], arguments, substitutions)
+                            if named and all(shape[0] for shape in named):
+                                candidates.append((named, definition["line"]))
+                        # Names from an implementation may explain an unnamed
+                        # public formal only under the complete ordered type
+                        # contract. Conflicting conditional definitions do not
+                        # provide a unique positional name mapping.
+                        if candidates and all(item[0] == candidates[0][0] for item in candidates):
+                            named, line = candidates[0]
+                            extra = {shape[0]: argument["c_name"]
+                                     for shape, argument, original in zip(named, arguments, shapes)
+                                     if not original[0]}
+                            if all(name not in remap or remap[name] == target for name, target in extra.items()):
+                                remap.update(extra)
+                                named_definition = {"path": relative, "line": line, "sha256": digest,
+                                                    "role": "verified_named_definition"}
                     extracted = {}
                     for begin, _, raw, role in declaration["comments"]:
                         documented = _documented_shapes(raw, record["symbol"], arguments)
@@ -741,7 +774,9 @@ def collect_argument_documentation(project_root, records, source_revision):
                             continue
                         item = {"description": found["description"], "source": {"path": relative, "line": found["line"], "sha256": digest, "role": found["role"]}}
                         if declaration["symbol"] in alias_proofs:
-                            item["related_sources"] = alias_proofs[declaration["symbol"]]
+                            item["related_sources"] = list(alias_proofs[declaration["symbol"]])
+                        if named_definition:
+                            item.setdefault("related_sources", []).append(named_definition)
                         if found.get("direction"):
                             item["direction"] = re.sub(r"\s+", "", found["direction"])
                         output.setdefault(record["id"], {}).setdefault(name, item)

@@ -4,6 +4,7 @@ C99Help_base_sobol:
     []char: component "base:sobol"
     []char: revision "2026-12-06"
     []char: adapterFile "random.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_sobol.lmx"
     []char: methodGuide "help/base_sobol.md#method-capi_e2f2b23ce8df5e52"
     Brief:

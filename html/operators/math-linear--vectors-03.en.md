@@ -12,7 +12,7 @@ Vector operations are grouped by component count. `dot` returns a scalar; three-
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-vectors"></a>
 ## Vectors
@@ -32,9 +32,9 @@ Vector components, arithmetic, norms, directions and products.
 | `angle`, `axis` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L24809)
+- [`math\linear\glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21558)
 
-  **Call shape [`glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L24809):**
+  **Call shape [`glmc_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L21558):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_rotate(input_v input_angle input_axis)
@@ -46,9 +46,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_964137407eab76a3).
 
-- [`math\linear\glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19627)
+- [`math\linear\glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L17041)
 
-  **Call shape [`glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L19627):**
+  **Call shape [`glmc_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L17041):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_rotate_m3(input_m input_v input_dest)
@@ -60,9 +60,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fcc05bff28d8dd8b).
 
-- [`math\linear\glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L21106)
+- [`math\linear\glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18961)
 
-  **Call shape [`glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L21106):**
+  **Call shape [`glmc_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L18961):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_rotate_m4(input_m input_v input_dest)
@@ -74,9 +74,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ed622c3e0088806).
 
-- [`math\linear\glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L24843)
+- [`math\linear\glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21592)
 
-  **Call shape [`glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L24843):**
+  **Call shape [`glmc_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L21592):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_scale(input_v input_s input_dest)
@@ -88,9 +88,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_735e8dfb2745dae5).
 
-- [`math\linear\glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L24850)
+- [`math\linear\glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21599)
 
-  **Call shape [`glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L24850):**
+  **Call shape [`glmc_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L21599):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_scale_as(input_v input_s input_dest)
@@ -102,9 +102,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81497592774d5bec).
 
-- [`math\linear\glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L13062)
+- [`math\linear\glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27231)
 
-  **Call shape [`glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L13062):**
+  **Call shape [`glmc_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L27231):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_sign(input_v input_dest)
@@ -116,9 +116,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2436e875cd71af0b).
 
-- [`math\linear\glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24375)
+- [`math\linear\glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22073)
 
-  **Call shape [`glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24375):**
+  **Call shape [`glmc_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L22073):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_smoothinterp(input_from input_to input_t input_dest)
@@ -130,9 +130,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_09a80e002ee4a5cb).
 
-- [`math\linear\glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24383)
+- [`math\linear\glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22081)
 
-  **Call shape [`glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24383):**
+  **Call shape [`glmc_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L22081):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_smoothinterpc(input_from input_to input_t input_dest)
@@ -144,9 +144,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d95072ebc15df79).
 
-- [`math\linear\glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L12938)
+- [`math\linear\glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27107)
 
-  **Call shape [`glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L12938):**
+  **Call shape [`glmc_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L27107):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
@@ -158,9 +158,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f31c9550d7777fd0).
 
-- [`math\linear\glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27099)
+- [`math\linear\glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14522)
 
-  **Call shape [`glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27099):**
+  **Call shape [`glmc_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14522):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
@@ -172,9 +172,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8407edb77b5b75b9).
 
-- [`math\linear\glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L13068)
+- [`math\linear\glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27237)
 
-  **Call shape [`glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L13068):**
+  **Call shape [`glmc_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L27237):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_sqrt(input_v input_dest)
@@ -186,9 +186,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_76d5ac459b8ffab1).
 
-- [`math\linear\glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L12959)
+- [`math\linear\glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27128)
 
-  **Call shape [`glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L12959):**
+  **Call shape [`glmc_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L27128):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_step(input_edge input_x input_dest)
@@ -200,9 +200,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_344bf0c75fc12e4c).
 
-- [`math\linear\glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L24789)
+- [`math\linear\glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21538)
 
-  **Call shape [`glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L24789):**
+  **Call shape [`glmc_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L21538):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_stepr(input_edge input_x input_dest)
@@ -214,9 +214,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1042a9970e967c1e).
 
-- [`math\linear\glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26885)
+- [`math\linear\glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14946)
 
-  **Call shape [`glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L26885):**
+  **Call shape [`glmc_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14946):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_steps(input_edge input_x input_dest)
@@ -228,9 +228,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7612204faf84174).
 
-- [`math\linear\glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L12583)
+- [`math\linear\glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26752)
 
-  **Call shape [`glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L12583):**
+  **Call shape [`glmc_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L26752):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_sub(input_a input_b input_dest)
@@ -242,9 +242,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_288b7c39893b1cf3).
 
-- [`math\linear\glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L12590)
+- [`math\linear\glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26759)
 
-  **Call shape [`glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L12590):**
+  **Call shape [`glmc_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L26759):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_subadd(input_a input_b input_dest)
@@ -256,9 +256,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87f2481e73a86c33).
 
-- [`math\linear\glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L24857)
+- [`math\linear\glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21606)
 
-  **Call shape [`glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L24857):**
+  **Call shape [`glmc_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L21606):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_subs(input_v input_s input_dest)
@@ -270,9 +270,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_965923029aaf254d).
 
-- [`math\linear\glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L12597)
+- [`math\linear\glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26766)
 
-  **Call shape [`glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L12597):**
+  **Call shape [`glmc_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L26766):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_subsub(input_a input_b input_dest)
@@ -284,9 +284,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ef0175dd6b3adee).
 
-- [`math\linear\glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L12889)
+- [`math\linear\glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L27058)
 
-  **Call shape [`glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L12889):**
+  **Call shape [`glmc_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L27058):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_swap(input_a input_b)
@@ -298,9 +298,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ce9085f46df01ef).
 
-- [`math\linear\glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L24961)
+- [`math\linear\glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21715)
 
-  **Call shape [`glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L24961):**
+  **Call shape [`glmc_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L21715):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_swizzle(input_v input_mask input_dest)
@@ -312,9 +312,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c6be6c68a339fe57).
 
-- [`math\linear\glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L13326)
+- [`math\linear\glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27495)
 
-  **Call shape [`glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L13326):**
+  **Call shape [`glmc_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27495):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_zero(input_v)
@@ -326,13 +326,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ba35fcde2634a75).
 
-- [`math\linear\glms_cross`](../../docs/core_catalog/bindings/math.lm2#L13446)
+- [`math\linear\glms_cross`](../../docs/core_catalog/bindings/math.lm2#L27625)
 
   vec3 cross product
 
   **Result:** destination
 
-  **Call shape [`glms_cross`](../../docs/core_catalog/bindings/math.lm2#L13446):**
+  **Call shape [`glms_cross`](../../docs/core_catalog/bindings/math.lm2#L27625):**
 
   ```lm2
   math\linear\cglm\glms_cross(input_a input_b)
@@ -344,13 +344,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_171dfead5822f570).
 
-- [`math\linear\glms_dot`](../../docs/core_catalog/bindings/math.lm2#L13547)
+- [`math\linear\glms_dot`](../../docs/core_catalog/bindings/math.lm2#L27721)
 
   vec3 dot product
 
   **Result:** dot product
 
-  **Call shape [`glms_dot`](../../docs/core_catalog/bindings/math.lm2#L13547):**
+  **Call shape [`glms_dot`](../../docs/core_catalog/bindings/math.lm2#L27721):**
 
   ```lm2
   math\linear\cglm\glms_dot(input_a input_b)
@@ -362,13 +362,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_30ae0ea4f7fa0edb).
 
-- [`math\linear\glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L13975)
+- [`math\linear\glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L28180)
 
   normalize vec3 and store result in same vec
 
   **Result:** normalized vector
 
-  **Call shape [`glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L13975):**
+  **Call shape [`glms_normalize`](../../docs/core_catalog/bindings/math.lm2#L28180):**
 
   ```lm2
   math\linear\cglm\glms_normalize(input_v)
@@ -380,13 +380,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b91dd39bad6795c8).
 
-- [`math\linear\glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L13954)
+- [`math\linear\glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L28159)
 
   Classic perlin noise
 
   **Result:** perlin noise value
 
-  **Call shape [`glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L13954):**
+  **Call shape [`glms_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L28159):**
 
   ```lm2
   math\linear\cglm\glms_perlin_vec3(input_point)
@@ -398,13 +398,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a4b46fc31a5dac65).
 
-- [`math\linear\glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L15253)
+- [`math\linear\glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L29716)
 
   init vec3 using vec4
 
   **Result:** destination
 
-  **Call shape [`glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L15253):**
+  **Call shape [`glms_vec3`](../../docs/core_catalog/bindings/math.lm2#L29716):**
 
   ```lm2
   math\linear\cglm\glms_vec3(input_v4)
@@ -416,9 +416,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee95f5079bdaa764).
 
-- [`math\linear\glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L7760)
+- [`math\linear\glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L9024)
 
-  **Call shape [`glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L7760):**
+  **Call shape [`glms_vec3_`](../../docs/core_catalog/bindings/math.lm2#L9024):**
 
   ```lm2
   math\linear\cglm\glms_vec3_(input_arg1)
@@ -430,9 +430,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb0e0e52f27d13e2).
 
-- [`math\linear\glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13980)
+- [`math\linear\glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L28185)
 
-  **Call shape [`glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13980):**
+  **Call shape [`glms_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L28185):**
 
   ```lm2
   math\linear\cglm\glms_vec3_abs(input_v)
@@ -440,7 +440,7 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec3-ext.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec3-ext.h#L217)
+  Source: [vec3-ext.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec3-ext.h#L217) · [vec3-ext.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec3-ext.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_457aef206fa9b61d).
 
@@ -456,11 +456,11 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L24919)
+- [`math\linear\glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L21668)
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape [`glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L24919):**
+  **Call shape [`glmc_vec4`](../../docs/core_catalog/bindings/math.lm2#L21668):**
 
   ```lm2
   math\linear\cglm\glmc_vec4(input_v3 input_last input_dest)
@@ -472,9 +472,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7abc67b1d9d5bdfe).
 
-- [`math\linear\glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L14624)
+- [`math\linear\glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29062)
 
-  **Call shape [`glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L14624):**
+  **Call shape [`glmc_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L29062):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_abs(input_v input_dest)
@@ -486,9 +486,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7a370573d7036a3).
 
-- [`math\linear\glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L14136)
+- [`math\linear\glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28574)
 
-  **Call shape [`glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L14136):**
+  **Call shape [`glmc_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L28574):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_add(input_a input_b input_dest)
@@ -500,9 +500,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb8f1c253eceeb05).
 
-- [`math\linear\glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14143)
+- [`math\linear\glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28581)
 
-  **Call shape [`glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L14143):**
+  **Call shape [`glmc_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L28581):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_addadd(input_a input_b input_dest)
@@ -514,9 +514,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70b7c1060c9be319).
 
-- [`math\linear\glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L25791)
+- [`math\linear\glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23732)
 
-  **Call shape [`glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L25791):**
+  **Call shape [`glmc_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L23732):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_adds(input_v input_s input_dest)
@@ -528,9 +528,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7bcb48e265017aa).
 
-- [`math\linear\glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14150)
+- [`math\linear\glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28588)
 
-  **Call shape [`glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L14150):**
+  **Call shape [`glmc_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L28588):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_addsub(input_a input_b input_dest)
@@ -542,9 +542,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0612415b6a0c0534).
 
-- [`math\linear\glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26959)
+- [`math\linear\glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L15022)
 
-  **Call shape [`glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26959):**
+  **Call shape [`glmc_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L15022):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_broadcast(input_val input_d)
@@ -556,9 +556,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a681f264ac3ddfe).
 
-- [`math\linear\glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L25887)
+- [`math\linear\glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23656)
 
-  **Call shape [`glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L25887):**
+  **Call shape [`glmc_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L23656):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_clamp(input_v input_minVal input_maxVal)
@@ -570,9 +570,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_093785655921f3c1).
 
-- [`math\linear\glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L14630)
+- [`math\linear\glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29068)
 
-  **Call shape [`glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L14630):**
+  **Call shape [`glmc_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L29068):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_copy(input_v input_dest)
@@ -584,9 +584,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf94e7c58306287c).
 
-- [`math\linear\glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L25528)
+- [`math\linear\glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23942)
 
-  **Call shape [`glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L25528):**
+  **Call shape [`glmc_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L23942):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_copy3(input_v input_dest)
@@ -598,9 +598,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a3a672e6225e5b1).
 
-- [`math\linear\glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L26942)
+- [`math\linear\glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L15005)
 
-  **Call shape [`glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L26942):**
+  **Call shape [`glmc_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L15005):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_cubic(input_s input_dest)
@@ -612,9 +612,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28ce63fe2b4eb443).
 
-- [`math\linear\glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L14409)
+- [`math\linear\glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28830)
 
-  **Call shape [`glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L14409):**
+  **Call shape [`glmc_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L28830):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_distance(input_a input_b)
@@ -626,9 +626,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b8660890fe1ebab).
 
-- [`math\linear\glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L14415)
+- [`math\linear\glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28836)
 
-  **Call shape [`glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L14415):**
+  **Call shape [`glmc_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L28836):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_distance2(input_a input_b)
@@ -640,9 +640,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_654da458de57a833).
 
-- [`math\linear\glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L14157)
+- [`math\linear\glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28595)
 
-  **Call shape [`glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L14157):**
+  **Call shape [`glmc_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L28595):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_div(input_a input_b input_dest)
@@ -654,9 +654,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_872bf3768b6ef37a).
 
-- [`math\linear\glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L25798)
+- [`math\linear\glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23739)
 
-  **Call shape [`glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L25798):**
+  **Call shape [`glmc_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L23739):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_divs(input_v input_s input_dest)
@@ -668,9 +668,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1c63d790a8e8c865).
 
-- [`math\linear\glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L14421)
+- [`math\linear\glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28842)
 
-  **Call shape [`glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L14421):**
+  **Call shape [`glmc_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L28842):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_dot(input_a input_b)
@@ -682,9 +682,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_47a0e10dffdf4d3f).
 
-- [`math\linear\glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L25700)
+- [`math\linear\glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23620)
 
-  **Call shape [`glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L25700):**
+  **Call shape [`glmc_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L23620):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_eq(input_v input_val)
@@ -696,9 +696,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9247743fad1448da).
 
-- [`math\linear\glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14792)
+- [`math\linear\glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29319)
 
-  **Call shape [`glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L14792):**
+  **Call shape [`glmc_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L29319):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_eq_all(input_v)
@@ -710,9 +710,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_df679d6c7ca2af79).
 
-- [`math\linear\glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25706)
+- [`math\linear\glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23626)
 
-  **Call shape [`glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L25706):**
+  **Call shape [`glmc_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23626):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_eq_eps(input_v input_val)
@@ -724,9 +724,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_de05b05dd4737db1).
 
-- [`math\linear\glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L14392)
+- [`math\linear\glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28877)
 
-  **Call shape [`glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L14392):**
+  **Call shape [`glmc_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28877):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_eqv(input_a input_b)
@@ -738,9 +738,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_753ce1edf96f2be2).
 
-- [`math\linear\glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L14398)
+- [`math\linear\glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28883)
 
-  **Call shape [`glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L14398):**
+  **Call shape [`glmc_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28883):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_eqv_eps(input_a input_b)
@@ -752,9 +752,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c0d13c571132bfa).
 
-- [`math\linear\glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L25716)
+- [`math\linear\glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23636)
 
-  **Call shape [`glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L25716):**
+  **Call shape [`glmc_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23636):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_fill(input_v input_val)
@@ -766,9 +766,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ac50038683f8e7b).
 
-- [`math\linear\glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L14636)
+- [`math\linear\glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29074)
 
-  **Call shape [`glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L14636):**
+  **Call shape [`glmc_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29074):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_floor(input_v input_dest)
@@ -780,9 +780,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ef7e7102f70738d).
 
-- [`math\linear\glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L14642)
+- [`math\linear\glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29080)
 
-  **Call shape [`glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L14642):**
+  **Call shape [`glmc_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29080):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_fract(input_v input_dest)
@@ -794,9 +794,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d05777e907140571).
 
-- [`math\linear\glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L14827)
+- [`math\linear\glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29230)
 
-  **Call shape [`glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L14827):**
+  **Call shape [`glmc_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29230):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_hadd(input_v)
@@ -808,9 +808,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_383f8d715e9ae223).
 
-- [`math\linear\glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L14797)
+- [`math\linear\glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29324)
 
-  **Call shape [`glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L14797):**
+  **Call shape [`glmc_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29324):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_isinf(input_v)
@@ -822,9 +822,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e084092172a529c).
 
-- [`math\linear\glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L14802)
+- [`math\linear\glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29329)
 
-  **Call shape [`glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L14802):**
+  **Call shape [`glmc_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29329):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_isnan(input_v)
@@ -836,9 +836,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e57b22321bd2fbda).
 
-- [`math\linear\glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14807)
+- [`math\linear\glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29334)
 
-  **Call shape [`glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14807):**
+  **Call shape [`glmc_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29334):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_isvalid(input_v)
@@ -850,9 +850,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d60e330e61617168).
 
-- [`math\linear\glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25543)
+- [`math\linear\glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23957)
 
-  **Call shape [`glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25543):**
+  **Call shape [`glmc_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L23957):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_lerp(input_from input_to input_t input_dest)
@@ -864,9 +864,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5761f866583cb62).
 
-- [`math\linear\glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25551)
+- [`math\linear\glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23965)
 
-  **Call shape [`glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25551):**
+  **Call shape [`glmc_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L23965):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_lerpc(input_from input_to input_t input_dest)
@@ -878,9 +878,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3580faa2788ad989).
 
-- [`math\linear\glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L18254)
+- [`math\linear\glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13927)
 
-  **Call shape [`glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L18254):**
+  **Call shape [`glmc_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13927):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_make(input_src input_dest)
@@ -892,9 +892,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da30287bc14efbf0).
 
-- [`math\linear\glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L14832)
+- [`math\linear\glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29235)
 
-  **Call shape [`glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L14832):**
+  **Call shape [`glmc_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29235):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_max(input_v)
@@ -906,9 +906,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_35c9f5a8e265324c).
 
-- [`math\linear\glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14164)
+- [`math\linear\glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28602)
 
-  **Call shape [`glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14164):**
+  **Call shape [`glmc_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28602):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_maxadd(input_a input_b input_dest)
@@ -920,9 +920,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dedafefc066bc40f).
 
-- [`math\linear\glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14171)
+- [`math\linear\glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28609)
 
-  **Call shape [`glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14171):**
+  **Call shape [`glmc_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28609):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_maxsub(input_a input_b input_dest)
@@ -934,9 +934,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_89511c50fdec2535).
 
-- [`math\linear\glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L14178)
+- [`math\linear\glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28616)
 
-  **Call shape [`glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L14178):**
+  **Call shape [`glmc_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28616):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_maxv(input_a input_b input_dest)
@@ -948,9 +948,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28ff990343845ef3).
 
-- [`math\linear\glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L14837)
+- [`math\linear\glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29240)
 
-  **Call shape [`glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L14837):**
+  **Call shape [`glmc_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29240):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_min(input_v)
@@ -962,9 +962,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9b62fdebe0beda5).
 
-- [`math\linear\glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14185)
+- [`math\linear\glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28623)
 
-  **Call shape [`glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14185):**
+  **Call shape [`glmc_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28623):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_minadd(input_a input_b input_dest)
@@ -976,9 +976,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3beffdc7eb6e4e12).
 
-- [`math\linear\glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L14192)
+- [`math\linear\glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28630)
 
-  **Call shape [`glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L14192):**
+  **Call shape [`glmc_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28630):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_minsub(input_a input_b input_dest)
@@ -990,9 +990,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b9d64131fcd64f3).
 
-- [`math\linear\glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L14199)
+- [`math\linear\glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28637)
 
-  **Call shape [`glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L14199):**
+  **Call shape [`glmc_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28637):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_minv(input_a input_b input_dest)
@@ -1004,9 +1004,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13293f96e3f00005).
 
-- [`math\linear\glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25559)
+- [`math\linear\glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23973)
 
-  **Call shape [`glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25559):**
+  **Call shape [`glmc_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L23973):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mix(input_from input_to input_t input_dest)
@@ -1018,9 +1018,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e7755162fbe26d7).
 
-- [`math\linear\glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L25567)
+- [`math\linear\glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23981)
 
-  **Call shape [`glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L25567):**
+  **Call shape [`glmc_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L23981):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mixc(input_from input_to input_t input_dest)
@@ -1032,9 +1032,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9daeeaef6d273018).
 
-- [`math\linear\glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L25805)
+- [`math\linear\glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23746)
 
-  **Call shape [`glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L25805):**
+  **Call shape [`glmc_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23746):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mods(input_v input_s input_dest)
@@ -1046,9 +1046,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ec50f2ab641d64cb).
 
-- [`math\linear\glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L14474)
+- [`math\linear\glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28912)
 
-  **Call shape [`glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L14474):**
+  **Call shape [`glmc_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28912):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mul(input_a input_b input_d)
@@ -1060,9 +1060,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ff313e58121f2b77).
 
-- [`math\linear\glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L14206)
+- [`math\linear\glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28644)
 
-  **Call shape [`glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L14206):**
+  **Call shape [`glmc_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28644):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_muladd(input_a input_b input_dest)
@@ -1074,9 +1074,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa1221f6b1a4a580).
 
-- [`math\linear\glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L25736)
+- [`math\linear\glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23677)
 
-  **Call shape [`glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L25736):**
+  **Call shape [`glmc_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23677):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_muladds(input_a input_s input_dest)
@@ -1088,9 +1088,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe7346e73a5dd8d9).
 
-- [`math\linear\glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L14213)
+- [`math\linear\glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28651)
 
-  **Call shape [`glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L14213):**
+  **Call shape [`glmc_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28651):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mulsub(input_a input_b input_dest)
@@ -1102,9 +1102,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7170537208da2085).
 
-- [`math\linear\glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25743)
+- [`math\linear\glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23684)
 
-  **Call shape [`glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25743):**
+  **Call shape [`glmc_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23684):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mulsubs(input_a input_s input_dest)
@@ -1116,11 +1116,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee3531dbdafa897f).
 
-- [`math\linear\glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L14482)
+- [`math\linear\glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L28920)
 
   ext
 
-  **Call shape [`glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L14482):**
+  **Call shape [`glmc_vec4_mulv`](../../docs/core_catalog/bindings/math.lm2#L28920):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_mulv(input_a input_b input_d)
@@ -1132,9 +1132,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7b3d811911805cba).
 
-- [`math\linear\glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L14915)
+- [`math\linear\glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29353)
 
-  **Call shape [`glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L14915):**
+  **Call shape [`glmc_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29353):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_negate(input_v)
@@ -1146,9 +1146,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_062589d4f16cfa65).
 
-- [`math\linear\glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L14648)
+- [`math\linear\glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L29086)
 
-  **Call shape [`glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L14648):**
+  **Call shape [`glmc_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L29086):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_negate_to(input_v input_dest)
@@ -1160,9 +1160,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1d342b731dd817d).
 
-- [`math\linear\glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L14842)
+- [`math\linear\glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29245)
 
-  **Call shape [`glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L14842):**
+  **Call shape [`glmc_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29245):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_norm(input_v)
@@ -1174,9 +1174,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bf9eddad400e29a).
 
-- [`math\linear\glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L14847)
+- [`math\linear\glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29250)
 
-  **Call shape [`glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L14847):**
+  **Call shape [`glmc_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29250):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_norm2(input_v)
@@ -1188,9 +1188,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_185c16506eb04bec).
 
-- [`math\linear\glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14852)
+- [`math\linear\glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29255)
 
-  **Call shape [`glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14852):**
+  **Call shape [`glmc_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29255):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_norm_inf(input_v)
@@ -1202,9 +1202,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fd6c26a8b2f52a89).
 
-- [`math\linear\glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14857)
+- [`math\linear\glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29260)
 
-  **Call shape [`glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14857):**
+  **Call shape [`glmc_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29260):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_norm_one(input_v)
@@ -1216,9 +1216,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c95d9efc60a1e33).
 
-- [`math\linear\glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L14920)
+- [`math\linear\glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29358)
 
-  **Call shape [`glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L14920):**
+  **Call shape [`glmc_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29358):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_normalize(input_v)
@@ -1230,9 +1230,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2bd0d138650146d).
 
-- [`math\linear\glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L14654)
+- [`math\linear\glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29092)
 
-  **Call shape [`glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L14654):**
+  **Call shape [`glmc_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29092):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_normalize_to(input_v input_dest)
@@ -1244,9 +1244,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd7bb17ff8a315d9).
 
-- [`math\linear\glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L14925)
+- [`math\linear\glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L29363)
 
-  **Call shape [`glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L14925):**
+  **Call shape [`glmc_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L29363):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_one(input_v)
@@ -1258,9 +1258,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10a25949cc0b395b).
 
-- [`math\linear\glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25416)
+- [`math\linear\glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23583)
 
-  **Call shape [`glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25416):**
+  **Call shape [`glmc_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23583):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_print(input_vec input_ostream)
@@ -1272,9 +1272,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01817173fa9dc0d3).
 
-- [`math\linear\glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L14747)
+- [`math\linear\glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29185)
 
-  **Call shape [`glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L14747):**
+  **Call shape [`glmc_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29185):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_reflect(input_v input_n input_dest)
@@ -1286,9 +1286,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a065f13e1bd52d5).
 
-- [`math\linear\glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L25669)
+- [`math\linear\glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L24083)
 
-  **Call shape [`glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L25669):**
+  **Call shape [`glmc_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L24083):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_refract(input_v input_n input_eta input_dest)
@@ -1300,9 +1300,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_579c21bfb3b70999).
 
-- [`math\linear\glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L25812)
+- [`math\linear\glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23753)
 
-  **Call shape [`glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L25812):**
+  **Call shape [`glmc_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23753):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_scale(input_v input_s input_dest)
@@ -1314,9 +1314,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4e2ab882f79caca6).
 
-- [`math\linear\glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25819)
+- [`math\linear\glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23760)
 
-  **Call shape [`glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25819):**
+  **Call shape [`glmc_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23760):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_scale_as(input_v input_s input_dest)
@@ -1328,9 +1328,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e1686c00d6674e51).
 
-- [`math\linear\glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L14660)
+- [`math\linear\glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29098)
 
-  **Call shape [`glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L14660):**
+  **Call shape [`glmc_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29098):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_sign(input_v input_dest)
@@ -1342,9 +1342,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_97709c87fb4bc107).
 
-- [`math\linear\glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25575)
+- [`math\linear\glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23989)
 
-  **Call shape [`glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25575):**
+  **Call shape [`glmc_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L23989):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_smoothinterp(input_from input_to input_t input_dest)
@@ -1356,9 +1356,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a4b49599ccaa9800).
 
-- [`math\linear\glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25583)
+- [`math\linear\glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23997)
 
-  **Call shape [`glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25583):**
+  **Call shape [`glmc_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L23997):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_smoothinterpc(input_from input_to input_t input_dest)
@@ -1370,9 +1370,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20561a6fb5eb230f).
 
-- [`math\linear\glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L14496)
+- [`math\linear\glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28934)
 
-  **Call shape [`glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L14496):**
+  **Call shape [`glmc_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28934):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_smoothstep(input_edge0 input_edge1 input_x input_dest)
@@ -1384,9 +1384,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1641ef5cb9b02d10).
 
-- [`math\linear\glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27137)
+- [`math\linear\glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14563)
 
-  **Call shape [`glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27137):**
+  **Call shape [`glmc_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14563):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
@@ -1398,9 +1398,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d50d945646880e16).
 
-- [`math\linear\glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14666)
+- [`math\linear\glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29104)
 
-  **Call shape [`glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14666):**
+  **Call shape [`glmc_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29104):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_sqrt(input_v input_dest)
@@ -1412,9 +1412,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b810d97b29be37d3).
 
-- [`math\linear\glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L14517)
+- [`math\linear\glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28955)
 
-  **Call shape [`glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L14517):**
+  **Call shape [`glmc_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28955):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_step(input_edge input_x input_dest)
@@ -1426,9 +1426,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4657ec759c1b2d8b).
 
-- [`math\linear\glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L25771)
+- [`math\linear\glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23712)
 
-  **Call shape [`glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L25771):**
+  **Call shape [`glmc_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23712):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_stepr(input_edge input_x input_dest)
@@ -1440,9 +1440,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a55f284599e472cf).
 
-- [`math\linear\glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26979)
+- [`math\linear\glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L15042)
 
-  **Call shape [`glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26979):**
+  **Call shape [`glmc_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L15042):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_steps(input_edge input_x input_dest)
@@ -1454,9 +1454,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_31b299ade369b05f).
 
-- [`math\linear\glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L14220)
+- [`math\linear\glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28658)
 
-  **Call shape [`glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L14220):**
+  **Call shape [`glmc_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28658):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_sub(input_a input_b input_dest)
@@ -1468,9 +1468,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_06647fe36487f62e).
 
-- [`math\linear\glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L14227)
+- [`math\linear\glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28665)
 
-  **Call shape [`glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L14227):**
+  **Call shape [`glmc_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28665):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_subadd(input_a input_b input_dest)
@@ -1482,9 +1482,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0e3bd7d530605da).
 
-- [`math\linear\glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L25826)
+- [`math\linear\glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23767)
 
-  **Call shape [`glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L25826):**
+  **Call shape [`glmc_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23767):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_subs(input_v input_s input_dest)
@@ -1496,9 +1496,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_263acc641d3bf3ca).
 
-- [`math\linear\glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L14234)
+- [`math\linear\glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28672)
 
-  **Call shape [`glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L14234):**
+  **Call shape [`glmc_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28672):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_subsub(input_a input_b input_dest)
@@ -1510,9 +1510,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cab26d2e4f219397).
 
-- [`math\linear\glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L14455)
+- [`math\linear\glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28893)
 
-  **Call shape [`glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L14455):**
+  **Call shape [`glmc_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28893):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_swap(input_a input_b)
@@ -1524,9 +1524,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_821563afe1916533).
 
-- [`math\linear\glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25908)
+- [`math\linear\glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23828)
 
-  **Call shape [`glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25908):**
+  **Call shape [`glmc_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23828):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_swizzle(input_v input_mask input_dest)
@@ -1538,9 +1538,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_490d4bc32a314fc3).
 
-- [`math\linear\glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L14672)
+- [`math\linear\glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29110)
 
-  **Call shape [`glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L14672):**
+  **Call shape [`glmc_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29110):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_ucopy(input_v input_dest)
@@ -1552,9 +1552,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0ebfb9678c0f564).
 
-- [`math\linear\glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L14930)
+- [`math\linear\glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L29368)
 
-  **Call shape [`glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L14930):**
+  **Call shape [`glmc_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L29368):**
 
   ```lm2
   math\linear\cglm\glmc_vec4_zero(input_v)
@@ -1566,13 +1566,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f72216fc6f39b60).
 
-- [`math\linear\glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L15158)
+- [`math\linear\glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L29620)
 
   Classic perlin noise
 
   **Result:** perlin noise value
 
-  **Call shape [`glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L15158):**
+  **Call shape [`glms_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L29620):**
 
   ```lm2
   math\linear\cglm\glms_perlin_vec4(input_point)
@@ -1584,13 +1584,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_47e0082feda965bf).
 
-- [`math\linear\glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L15147)
+- [`math\linear\glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L29609)
 
   normalizes a plane
 
   **Result:** normalized plane
 
-  **Call shape [`glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L15147):**
+  **Call shape [`glms_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L29609):**
 
   ```lm2
   math\linear\cglm\glms_plane_normalize(input_plane)
@@ -1612,13 +1612,13 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L9540)
+- [`math\linear\glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L10355)
 
   init ivec2 using ivec3 or ivec4
 
   **Result:** destination
 
-  **Call shape [`glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L9540):**
+  **Call shape [`glms_ivec2`](../../docs/core_catalog/bindings/math.lm2#L10355):**
 
   ```lm2
   math\linear\cglm\glms_ivec2(input_v)
@@ -1630,11 +1630,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_813038b6eb65600d).
 
-- [`math\linear\glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L11396)
+- [`math\linear\glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L25022)
 
   pack an array of ivec2 into an array of ivec2s
 
-  **Call shape [`glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L11396):**
+  **Call shape [`glms_ivec2_`](../../docs/core_catalog/bindings/math.lm2#L25022):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_(input_arg1)
@@ -1646,9 +1646,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_438349d0c6cb00f8).
 
-- [`math\linear\glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8398)
+- [`math\linear\glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10996)
 
-  **Call shape [`glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8398):**
+  **Call shape [`glms_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10996):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_abs(input_v)
@@ -1656,13 +1656,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:702](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L702)
+  Source: [ivec2.h:702](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L702) · [ivec2.h:697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L697)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_80ad61ca3ee96454).
 
-- [`math\linear\glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L8308)
+- [`math\linear\glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10896)
 
-  **Call shape [`glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L8308):**
+  **Call shape [`glms_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10896):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_add(input_a input_b)
@@ -1670,13 +1670,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:187](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L187)
+  Source: [ivec2.h:187](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L187) · [ivec2.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L181)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_56ec08dd59e2946b).
 
-- [`math\linear\glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L8234)
+- [`math\linear\glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10809)
 
-  **Call shape [`glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L8234):**
+  **Call shape [`glms_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10809):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_addadd(input_a input_b input_dest)
@@ -1684,13 +1684,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L325)
+  Source: [ivec2.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L325) · [ivec2.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a6020b99d6f3833).
 
-- [`math\linear\glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L17085)
+- [`math\linear\glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15438)
 
-  **Call shape [`glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L17085):**
+  **Call shape [`glms_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15438):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_addadds(input_a input_s input_dest)
@@ -1698,13 +1698,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:342](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L342)
+  Source: [ivec2.h:342](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L342) · [ivec2.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ec51f6bc7a165ca5).
 
-- [`math\linear\glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L17053)
+- [`math\linear\glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15384)
 
-  **Call shape [`glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L17053):**
+  **Call shape [`glms_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15384):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_adds(input_v input_s)
@@ -1712,13 +1712,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L202)
+  Source: [ivec2.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L202) · [ivec2.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L197)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ec57a150c8401d9).
 
-- [`math\linear\glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L8241)
+- [`math\linear\glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10818)
 
-  **Call shape [`glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L8241):**
+  **Call shape [`glms_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10818):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_addsub(input_a input_b input_dest)
@@ -1726,13 +1726,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:495](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L495)
+  Source: [ivec2.h:495](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L495) · [ivec2.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5857271aa4084c5e).
 
-- [`math\linear\glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17092)
+- [`math\linear\glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15447)
 
-  **Call shape [`glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17092):**
+  **Call shape [`glms_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15447):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_addsubs(input_a input_s input_dest)
@@ -1740,13 +1740,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L512)
+  Source: [ivec2.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L512) · [ivec2.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1097ab0ae85b3c2b).
 
-- [`math\linear\glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17134)
+- [`math\linear\glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15422)
 
-  **Call shape [`glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17134):**
+  **Call shape [`glms_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15422):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_clamp(input_v input_minVal input_maxVal)
@@ -1754,13 +1754,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:689](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L689)
+  Source: [ivec2.h:689](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L689) · [ivec2.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9af7ebd3e4a4442b).
 
-- [`math\linear\glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8377)
+- [`math\linear\glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10971)
 
-  **Call shape [`glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8377):**
+  **Call shape [`glms_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10971):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_cross(input_a input_b)
@@ -1768,13 +1768,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:174](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L174)
+  Source: [ivec2.h:174](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L174) · [ivec2.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L167)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bede2ee9c3fc43b2).
 
-- [`math\linear\glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8366)
+- [`math\linear\glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10958)
 
-  **Call shape [`glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8366):**
+  **Call shape [`glms_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10958):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_distance(input_a input_b)
@@ -1782,13 +1782,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:607](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L607)
+  Source: [ivec2.h:607](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L607) · [ivec2.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b72871360feb2e70).
 
-- [`math\linear\glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8383)
+- [`math\linear\glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10979)
 
-  **Call shape [`glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8383):**
+  **Call shape [`glms_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10979):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_distance2(input_a input_b)
@@ -1796,13 +1796,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:594](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L594)
+  Source: [ivec2.h:594](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L594) · [ivec2.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2c6ef968e5a03f9).
 
-- [`math\linear\glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L8314)
+- [`math\linear\glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10902)
 
-  **Call shape [`glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L8314):**
+  **Call shape [`glms_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10902):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_div(input_a input_b)
@@ -1810,13 +1810,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L277)
+  Source: [ivec2.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L277) · [ivec2.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd3dafd4f19f5b2c).
 
-- [`math\linear\glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L17059)
+- [`math\linear\glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15391)
 
-  **Call shape [`glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L17059):**
+  **Call shape [`glms_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15391):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_divs(input_v input_s)
@@ -1824,13 +1824,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:292](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L292)
+  Source: [ivec2.h:292](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L292) · [ivec2.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ed968fd0e2b526d).
 
-- [`math\linear\glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8389)
+- [`math\linear\glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10987)
 
-  **Call shape [`glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8389):**
+  **Call shape [`glms_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10987):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_dot(input_a input_b)
@@ -1838,13 +1838,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L158)
+  Source: [ivec2.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L158) · [ivec2.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f0ebe09f10f19729).
 
-- [`math\linear\glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L17042)
+- [`math\linear\glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15372)
 
-  **Call shape [`glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L17042):**
+  **Call shape [`glms_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15372):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_eq(input_v input_val)
@@ -1852,13 +1852,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:633](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L633)
+  Source: [ivec2.h:633](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L633) · [ivec2.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_42fef36fe882a07a).
 
-- [`math\linear\glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8355)
+- [`math\linear\glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10945)
 
-  **Call shape [`glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8355):**
+  **Call shape [`glms_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10945):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_eqv(input_a input_b)
@@ -1866,13 +1866,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:645](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L645)
+  Source: [ivec2.h:645](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L645) · [ivec2.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L640)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1b74f1f7b61daa4b).
 
-- [`math\linear\glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16776)
+- [`math\linear\glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10323)
 
-  **Call shape [`glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16776):**
+  **Call shape [`glms_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10323):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_fill(input_val)
@@ -1880,13 +1880,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:619](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L619)
+  Source: [ivec2.h:619](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L619) · [ivec2.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25e9cd32caf94178).
 
-- [`math\linear\glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8248)
+- [`math\linear\glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10826)
 
-  **Call shape [`glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8248):**
+  **Call shape [`glms_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10826):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_maxadd(input_a input_b input_dest)
@@ -1894,13 +1894,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:427](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L427)
+  Source: [ivec2.h:427](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L427) · [ivec2.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87d4bd8eba2bde78).
 
-- [`math\linear\glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8255)
+- [`math\linear\glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10834)
 
-  **Call shape [`glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8255):**
+  **Call shape [`glms_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10834):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_maxsub(input_a input_b input_dest)
@@ -1908,13 +1908,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L563)
+  Source: [ivec2.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L563) · [ivec2.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b5efd8d7508cd50d).
 
-- [`math\linear\glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L8320)
+- [`math\linear\glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10908)
 
-  **Call shape [`glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L8320):**
+  **Call shape [`glms_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10908):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_maxv(input_a input_b)
@@ -1922,13 +1922,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:658](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L658)
+  Source: [ivec2.h:658](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L658) · [ivec2.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9933cc105e534c89).
 
-- [`math\linear\glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L8262)
+- [`math\linear\glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10842)
 
-  **Call shape [`glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L8262):**
+  **Call shape [`glms_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10842):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_minadd(input_a input_b input_dest)
@@ -1936,13 +1936,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:444](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L444)
+  Source: [ivec2.h:444](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L444) · [ivec2.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6041d2b90cf8799).
 
-- [`math\linear\glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L8269)
+- [`math\linear\glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10850)
 
-  **Call shape [`glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L8269):**
+  **Call shape [`glms_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10850):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_minsub(input_a input_b input_dest)
@@ -1950,13 +1950,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L580)
+  Source: [ivec2.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L580) · [ivec2.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_64e615ff072a4287).
 
-- [`math\linear\glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L8326)
+- [`math\linear\glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10914)
 
-  **Call shape [`glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L8326):**
+  **Call shape [`glms_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10914):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_minv(input_a input_b)
@@ -1964,13 +1964,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:673](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L673)
+  Source: [ivec2.h:673](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L673) · [ivec2.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L667)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f7dc9b1bc8014b4).
 
-- [`math\linear\glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L8332)
+- [`math\linear\glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10920)
 
-  **Call shape [`glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L8332):**
+  **Call shape [`glms_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10920):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_mod(input_a input_b)
@@ -1978,13 +1978,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:307](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L307)
+  Source: [ivec2.h:307](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L307) · [ivec2.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L301)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f18fe755afcf5de).
 
-- [`math\linear\glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L8338)
+- [`math\linear\glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10926)
 
-  **Call shape [`glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L8338):**
+  **Call shape [`glms_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10926):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_mul(input_a input_b)
@@ -1992,13 +1992,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L247)
+  Source: [ivec2.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L247) · [ivec2.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d653bb9bead227d7).
 
-- [`math\linear\glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L8276)
+- [`math\linear\glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10858)
 
-  **Call shape [`glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L8276):**
+  **Call shape [`glms_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10858):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_muladd(input_a input_b input_dest)
@@ -2006,13 +2006,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:393](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L393)
+  Source: [ivec2.h:393](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L393) · [ivec2.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_554701327206b5ca).
 
-- [`math\linear\glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L17099)
+- [`math\linear\glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15456)
 
-  **Call shape [`glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L17099):**
+  **Call shape [`glms_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15456):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_muladds(input_a input_s input_dest)
@@ -2020,13 +2020,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:410](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L410)
+  Source: [ivec2.h:410](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L410) · [ivec2.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_344f8d81e329f6fd).
 
-- [`math\linear\glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8283)
+- [`math\linear\glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10867)
 
-  **Call shape [`glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8283):**
+  **Call shape [`glms_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10867):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_mulsub(input_a input_b input_dest)
@@ -2034,13 +2034,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:529](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L529)
+  Source: [ivec2.h:529](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L529) · [ivec2.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_35990844016726f0).
 
-- [`math\linear\glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17106)
+- [`math\linear\glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15465)
 
-  **Call shape [`glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17106):**
+  **Call shape [`glms_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15465):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_mulsubs(input_a input_s input_dest)
@@ -2048,13 +2048,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L546)
+  Source: [ivec2.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L546) · [ivec2.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c51273c80bbc65f).
 
-- [`math\linear\glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L27639)
+- [`math\linear\glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L24837)
 
-  **Call shape [`glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L27639):**
+  **Call shape [`glms_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L24837):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_one()
@@ -2066,9 +2066,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d213acac722be01f).
 
-- [`math\linear\glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L17873)
+- [`math\linear\glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L15359)
 
-  **Call shape [`glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L17873):**
+  **Call shape [`glms_ivec2_pack`](../../docs/core_catalog/bindings/math.lm2#L15359):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_pack(input_dst input_src input_len)
@@ -2076,13 +2076,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:97](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L97)
+  Source: [ivec2.h:97](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L97) · [ivec2.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c70859e2783ae367).
 
-- [`math\linear\glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L17030)
+- [`math\linear\glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L15343)
 
-  **Call shape [`glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L17030):**
+  **Call shape [`glms_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L15343):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_print(input_vec input_ostream)
@@ -2094,9 +2094,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0605bcb56a5f5514).
 
-- [`math\linear\glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L17065)
+- [`math\linear\glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15398)
 
-  **Call shape [`glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L17065):**
+  **Call shape [`glms_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15398):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_scale(input_v input_s)
@@ -2104,13 +2104,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L262)
+  Source: [ivec2.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L262) · [ivec2.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d4e2ae255f58110e).
 
-- [`math\linear\glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L8344)
+- [`math\linear\glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10932)
 
-  **Call shape [`glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L8344):**
+  **Call shape [`glms_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10932):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_sub(input_a input_b)
@@ -2118,13 +2118,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L217)
+  Source: [ivec2.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L217) · [ivec2.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c08ae1e3b47f41d8).
 
-- [`math\linear\glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L8290)
+- [`math\linear\glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10876)
 
-  **Call shape [`glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L8290):**
+  **Call shape [`glms_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10876):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_subadd(input_a input_b input_dest)
@@ -2132,13 +2132,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:359](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L359)
+  Source: [ivec2.h:359](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L359) · [ivec2.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee932213ebff2538).
 
-- [`math\linear\glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L17113)
+- [`math\linear\glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15474)
 
-  **Call shape [`glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L17113):**
+  **Call shape [`glms_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15474):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_subadds(input_a input_s input_dest)
@@ -2146,13 +2146,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L376)
+  Source: [ivec2.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L376) · [ivec2.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b232892dcb172a24).
 
-- [`math\linear\glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L17071)
+- [`math\linear\glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15405)
 
-  **Call shape [`glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L17071):**
+  **Call shape [`glms_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15405):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_subs(input_v input_s)
@@ -2160,13 +2160,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L232)
+  Source: [ivec2.h:232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L232) · [ivec2.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dccaf2880f1b2e79).
 
-- [`math\linear\glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L8297)
+- [`math\linear\glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10885)
 
-  **Call shape [`glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L8297):**
+  **Call shape [`glms_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10885):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_subsub(input_a input_b input_dest)
@@ -2174,13 +2174,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:461](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L461)
+  Source: [ivec2.h:461](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L461) · [ivec2.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28e0babb24f63b57).
 
-- [`math\linear\glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17120)
+- [`math\linear\glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15483)
 
-  **Call shape [`glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17120):**
+  **Call shape [`glms_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15483):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_subsubs(input_a input_s input_dest)
@@ -2188,13 +2188,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:478](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L478)
+  Source: [ivec2.h:478](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L478) · [ivec2.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fe30fc36881df5c).
 
-- [`math\linear\glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L17860)
+- [`math\linear\glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L15098)
 
-  **Call shape [`glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L17860):**
+  **Call shape [`glms_ivec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L15098):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_unpack(input_dst input_src input_len)
@@ -2202,13 +2202,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec2.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L114)
+  Source: [ivec2.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec2.h#L114) · [ivec2.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec2.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8544584ac4ec0cfa).
 
-- [`math\linear\glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L27644)
+- [`math\linear\glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24842)
 
-  **Call shape [`glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L27644):**
+  **Call shape [`glms_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24842):**
 
   ```lm2
   math\linear\cglm\glms_ivec2_zero()
@@ -2230,13 +2230,13 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L9489)
+- [`math\linear\glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L12208)
 
   init ivec3 using ivec4
 
   **Result:** destination
 
-  **Call shape [`glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L9489):**
+  **Call shape [`glms_ivec3`](../../docs/core_catalog/bindings/math.lm2#L12208):**
 
   ```lm2
   math\linear\cglm\glms_ivec3(input_v4)
@@ -2248,11 +2248,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccc0ce92f63c0623).
 
-- [`math\linear\glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L11402)
+- [`math\linear\glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L25028)
 
   pack an array of ivec3 into an array of ivec3s
 
-  **Call shape [`glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L11402):**
+  **Call shape [`glms_ivec3_`](../../docs/core_catalog/bindings/math.lm2#L25028):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_(input_arg1)
@@ -2264,9 +2264,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8de817da840f6000).
 
-- [`math\linear\glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8993)
+- [`math\linear\glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11653)
 
-  **Call shape [`glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8993):**
+  **Call shape [`glms_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11653):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_abs(input_v)
@@ -2274,13 +2274,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:719](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L719)
+  Source: [ivec3.h:719](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L719) · [ivec3.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L714)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_504ae1572969a5f4).
 
-- [`math\linear\glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8909)
+- [`math\linear\glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11561)
 
-  **Call shape [`glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8909):**
+  **Call shape [`glms_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11561):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_add(input_a input_b)
@@ -2288,13 +2288,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L202)
+  Source: [ivec3.h:202](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L202) · [ivec3.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63eb0a3163da92bb).
 
-- [`math\linear\glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8835)
+- [`math\linear\glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11474)
 
-  **Call shape [`glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8835):**
+  **Call shape [`glms_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11474):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_addadd(input_a input_b input_dest)
@@ -2302,13 +2302,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:342](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L342)
+  Source: [ivec3.h:342](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L342) · [ivec3.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e224b8a6c612d92).
 
-- [`math\linear\glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17468)
+- [`math\linear\glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15873)
 
-  **Call shape [`glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17468):**
+  **Call shape [`glms_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15873):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_addadds(input_a input_s input_dest)
@@ -2316,13 +2316,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:359](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L359)
+  Source: [ivec3.h:359](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L359) · [ivec3.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e21e9df2e29dc43).
 
-- [`math\linear\glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17436)
+- [`math\linear\glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15819)
 
-  **Call shape [`glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17436):**
+  **Call shape [`glms_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15819):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_adds(input_v input_s)
@@ -2330,13 +2330,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L217)
+  Source: [ivec3.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L217) · [ivec3.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L212)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_68a2e7bdbaeb90b7).
 
-- [`math\linear\glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8842)
+- [`math\linear\glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11483)
 
-  **Call shape [`glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8842):**
+  **Call shape [`glms_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11483):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_addsub(input_a input_b input_dest)
@@ -2344,13 +2344,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L512)
+  Source: [ivec3.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L512) · [ivec3.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L505)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0df256a5b224574a).
 
-- [`math\linear\glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17475)
+- [`math\linear\glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15882)
 
-  **Call shape [`glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17475):**
+  **Call shape [`glms_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15882):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_addsubs(input_a input_s input_dest)
@@ -2358,13 +2358,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:529](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L529)
+  Source: [ivec3.h:529](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L529) · [ivec3.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L522)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_60f1214e5fd89ef8).
 
-- [`math\linear\glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17517)
+- [`math\linear\glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15857)
 
-  **Call shape [`glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17517):**
+  **Call shape [`glms_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15857):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_clamp(input_v input_minVal input_maxVal)
@@ -2372,13 +2372,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:706](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L706)
+  Source: [ivec3.h:706](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L706) · [ivec3.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dbe01074bbeb0b9c).
 
-- [`math\linear\glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8967)
+- [`math\linear\glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11623)
 
-  **Call shape [`glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8967):**
+  **Call shape [`glms_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11623):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_distance(input_a input_b)
@@ -2386,13 +2386,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:624](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L624)
+  Source: [ivec3.h:624](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L624) · [ivec3.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ec3a17f8aef0550b).
 
-- [`math\linear\glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8978)
+- [`math\linear\glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11636)
 
-  **Call shape [`glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8978):**
+  **Call shape [`glms_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11636):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_distance2(input_a input_b)
@@ -2400,13 +2400,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:611](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L611)
+  Source: [ivec3.h:611](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L611) · [ivec3.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_574749e61a2a09e2).
 
-- [`math\linear\glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8915)
+- [`math\linear\glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11567)
 
-  **Call shape [`glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8915):**
+  **Call shape [`glms_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11567):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_div(input_a input_b)
@@ -2414,13 +2414,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:292](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L292)
+  Source: [ivec3.h:292](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L292) · [ivec3.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b9396b5089d9d1c8).
 
-- [`math\linear\glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17442)
+- [`math\linear\glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15826)
 
-  **Call shape [`glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17442):**
+  **Call shape [`glms_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15826):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_divs(input_v input_s)
@@ -2428,13 +2428,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:307](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L307)
+  Source: [ivec3.h:307](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L307) · [ivec3.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L302)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ebfa8d3e8ac5656a).
 
-- [`math\linear\glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8984)
+- [`math\linear\glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11644)
 
-  **Call shape [`glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8984):**
+  **Call shape [`glms_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11644):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_dot(input_a input_b)
@@ -2442,13 +2442,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L158)
+  Source: [ivec3.h:158](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L158) · [ivec3.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e68deeff8750fa8a).
 
-- [`math\linear\glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17425)
+- [`math\linear\glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15807)
 
-  **Call shape [`glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17425):**
+  **Call shape [`glms_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15807):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_eq(input_v input_val)
@@ -2456,13 +2456,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:650](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L650)
+  Source: [ivec3.h:650](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L650) · [ivec3.h:645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L645)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e94ec4ca15ddee30).
 
-- [`math\linear\glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8956)
+- [`math\linear\glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11610)
 
-  **Call shape [`glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8956):**
+  **Call shape [`glms_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11610):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_eqv(input_a input_b)
@@ -2470,13 +2470,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:662](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L662)
+  Source: [ivec3.h:662](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L662) · [ivec3.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L657)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_55e0dd213851bef7).
 
-- [`math\linear\glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L16785)
+- [`math\linear\glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10332)
 
-  **Call shape [`glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L16785):**
+  **Call shape [`glms_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L10332):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_fill(input_val)
@@ -2484,13 +2484,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:636](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L636)
+  Source: [ivec3.h:636](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L636) · [ivec3.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4156aa026a09644a).
 
-- [`math\linear\glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8849)
+- [`math\linear\glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11491)
 
-  **Call shape [`glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8849):**
+  **Call shape [`glms_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11491):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_maxadd(input_a input_b input_dest)
@@ -2498,13 +2498,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:444](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L444)
+  Source: [ivec3.h:444](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L444) · [ivec3.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L437)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe77667afb46db98).
 
-- [`math\linear\glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8856)
+- [`math\linear\glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11499)
 
-  **Call shape [`glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8856):**
+  **Call shape [`glms_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11499):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_maxsub(input_a input_b input_dest)
@@ -2512,13 +2512,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L580)
+  Source: [ivec3.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L580) · [ivec3.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L573)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53ecfd876df7d6c6).
 
-- [`math\linear\glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8921)
+- [`math\linear\glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11573)
 
-  **Call shape [`glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8921):**
+  **Call shape [`glms_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11573):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_maxv(input_a input_b)
@@ -2526,13 +2526,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:675](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L675)
+  Source: [ivec3.h:675](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L675) · [ivec3.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c608326292be055a).
 
-- [`math\linear\glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8863)
+- [`math\linear\glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11507)
 
-  **Call shape [`glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8863):**
+  **Call shape [`glms_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11507):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_minadd(input_a input_b input_dest)
@@ -2540,13 +2540,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:461](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L461)
+  Source: [ivec3.h:461](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L461) · [ivec3.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20e43de99aad01d4).
 
-- [`math\linear\glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8870)
+- [`math\linear\glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11515)
 
-  **Call shape [`glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8870):**
+  **Call shape [`glms_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11515):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_minsub(input_a input_b input_dest)
@@ -2554,13 +2554,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:597](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L597)
+  Source: [ivec3.h:597](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L597) · [ivec3.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87b2c09680dfc722).
 
-- [`math\linear\glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8927)
+- [`math\linear\glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11579)
 
-  **Call shape [`glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8927):**
+  **Call shape [`glms_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11579):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_minv(input_a input_b)
@@ -2568,13 +2568,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:690](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L690)
+  Source: [ivec3.h:690](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L690) · [ivec3.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L684)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1df7cc5f98cc18e).
 
-- [`math\linear\glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8933)
+- [`math\linear\glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11585)
 
-  **Call shape [`glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8933):**
+  **Call shape [`glms_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11585):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_mod(input_a input_b)
@@ -2582,13 +2582,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:324](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L324)
+  Source: [ivec3.h:324](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L324) · [ivec3.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L318)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c33ea2ef8d69271).
 
-- [`math\linear\glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8939)
+- [`math\linear\glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11591)
 
-  **Call shape [`glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8939):**
+  **Call shape [`glms_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11591):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_mul(input_a input_b)
@@ -2596,13 +2596,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L262)
+  Source: [ivec3.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L262) · [ivec3.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9b4db4a4e8e286c3).
 
-- [`math\linear\glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8877)
+- [`math\linear\glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11523)
 
-  **Call shape [`glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8877):**
+  **Call shape [`glms_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11523):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_muladd(input_a input_b input_dest)
@@ -2610,13 +2610,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:410](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L410)
+  Source: [ivec3.h:410](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L410) · [ivec3.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_549fe0de1d5dd782).
 
-- [`math\linear\glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17482)
+- [`math\linear\glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15891)
 
-  **Call shape [`glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17482):**
+  **Call shape [`glms_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15891):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_muladds(input_a input_s input_dest)
@@ -2624,13 +2624,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:427](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L427)
+  Source: [ivec3.h:427](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L427) · [ivec3.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83b9734749f3b4e4).
 
-- [`math\linear\glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8884)
+- [`math\linear\glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11532)
 
-  **Call shape [`glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8884):**
+  **Call shape [`glms_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11532):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_mulsub(input_a input_b input_dest)
@@ -2638,13 +2638,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L546)
+  Source: [ivec3.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L546) · [ivec3.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9683c50655de9592).
 
-- [`math\linear\glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17489)
+- [`math\linear\glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15900)
 
-  **Call shape [`glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17489):**
+  **Call shape [`glms_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15900):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_mulsubs(input_a input_s input_dest)
@@ -2652,13 +2652,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L563)
+  Source: [ivec3.h:563](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L563) · [ivec3.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L556)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_34ee37956730fc0f).
 
-- [`math\linear\glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L9002)
+- [`math\linear\glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11662)
 
-  **Call shape [`glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L9002):**
+  **Call shape [`glms_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11662):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_norm(input_v)
@@ -2666,13 +2666,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:189](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L189)
+  Source: [ivec3.h:189](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L189) · [ivec3.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d32a0a5ae6fcebc).
 
-- [`math\linear\glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L9007)
+- [`math\linear\glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11668)
 
-  **Call shape [`glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L9007):**
+  **Call shape [`glms_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11668):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_norm2(input_v)
@@ -2680,13 +2680,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:175](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L175)
+  Source: [ivec3.h:175](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L175) · [ivec3.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L169)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e3839883fc4909a7).
 
-- [`math\linear\glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L27652)
+- [`math\linear\glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L24850)
 
-  **Call shape [`glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L27652):**
+  **Call shape [`glms_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L24850):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_one()
@@ -2698,9 +2698,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1cd6f9987d7fd5d7).
 
-- [`math\linear\glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L17899)
+- [`math\linear\glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L15781)
 
-  **Call shape [`glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L17899):**
+  **Call shape [`glms_ivec3_pack`](../../docs/core_catalog/bindings/math.lm2#L15781):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_pack(input_dst input_src input_len)
@@ -2708,13 +2708,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:97](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L97)
+  Source: [ivec3.h:97](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L97) · [ivec3.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_31ba2fd71c28ed02).
 
-- [`math\linear\glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17400)
+- [`math\linear\glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15765)
 
-  **Call shape [`glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L17400):**
+  **Call shape [`glms_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L15765):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_print(input_vec input_ostream)
@@ -2726,9 +2726,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8ddb5be0ac3c7cf).
 
-- [`math\linear\glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17448)
+- [`math\linear\glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15833)
 
-  **Call shape [`glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17448):**
+  **Call shape [`glms_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15833):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_scale(input_v input_s)
@@ -2736,13 +2736,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L277)
+  Source: [ivec3.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L277) · [ivec3.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54eb9903a5581250).
 
-- [`math\linear\glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8945)
+- [`math\linear\glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11597)
 
-  **Call shape [`glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8945):**
+  **Call shape [`glms_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11597):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_sub(input_a input_b)
@@ -2750,13 +2750,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L232)
+  Source: [ivec3.h:232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L232) · [ivec3.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d3055d4f7d7ad99).
 
-- [`math\linear\glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8891)
+- [`math\linear\glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11541)
 
-  **Call shape [`glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8891):**
+  **Call shape [`glms_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11541):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_subadd(input_a input_b input_dest)
@@ -2764,13 +2764,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L376)
+  Source: [ivec3.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L376) · [ivec3.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04590704e13869b5).
 
-- [`math\linear\glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17496)
+- [`math\linear\glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15909)
 
-  **Call shape [`glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17496):**
+  **Call shape [`glms_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15909):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_subadds(input_a input_s input_dest)
@@ -2778,13 +2778,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:393](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L393)
+  Source: [ivec3.h:393](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L393) · [ivec3.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24c6ee2bba2e17c1).
 
-- [`math\linear\glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17454)
+- [`math\linear\glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15840)
 
-  **Call shape [`glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17454):**
+  **Call shape [`glms_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15840):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_subs(input_v input_s)
@@ -2792,13 +2792,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L247)
+  Source: [ivec3.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L247) · [ivec3.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L242)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7421cc0064257d7).
 
-- [`math\linear\glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8898)
+- [`math\linear\glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11550)
 
-  **Call shape [`glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8898):**
+  **Call shape [`glms_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11550):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_subsub(input_a input_b input_dest)
@@ -2806,13 +2806,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:478](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L478)
+  Source: [ivec3.h:478](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L478) · [ivec3.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16d277ba3bbc26f5).
 
-- [`math\linear\glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17503)
+- [`math\linear\glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15918)
 
-  **Call shape [`glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17503):**
+  **Call shape [`glms_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15918):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_subsubs(input_a input_s input_dest)
@@ -2820,13 +2820,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:495](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L495)
+  Source: [ivec3.h:495](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L495) · [ivec3.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f51b3a4eb14fe1fd).
 
-- [`math\linear\glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L17886)
+- [`math\linear\glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L15499)
 
-  **Call shape [`glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L17886):**
+  **Call shape [`glms_ivec3_unpack`](../../docs/core_catalog/bindings/math.lm2#L15499):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_unpack(input_dst input_src input_len)
@@ -2834,13 +2834,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec3.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L114)
+  Source: [ivec3.h:114](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec3.h#L114) · [ivec3.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec3.h#L108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_375ef378f51dbb9c).
 
-- [`math\linear\glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27657)
+- [`math\linear\glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24855)
 
-  **Call shape [`glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L27657):**
+  **Call shape [`glms_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L24855):**
 
   ```lm2
   math\linear\cglm\glms_ivec3_zero()
@@ -2862,13 +2862,13 @@ Vector components, arithmetic, norms, directions and products.
 | `s`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17414)
+- [`math\linear\glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15795)
 
   init ivec4 using ivec3
 
   **Result:** destination
 
-  **Call shape [`glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17414):**
+  **Call shape [`glms_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15795):**
 
   ```lm2
   math\linear\cglm\glms_ivec4(input_v3 input_last)
@@ -2880,11 +2880,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b6e7fd51febd3329).
 
-- [`math\linear\glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L11408)
+- [`math\linear\glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L25034)
 
   pack an array of ivec4 into an array of ivec4s
 
-  **Call shape [`glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L11408):**
+  **Call shape [`glms_ivec4_`](../../docs/core_catalog/bindings/math.lm2#L25034):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_(input_arg1)
@@ -2896,9 +2896,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb5145c17ad5307d).
 
-- [`math\linear\glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9478)
+- [`math\linear\glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L12197)
 
-  **Call shape [`glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9478):**
+  **Call shape [`glms_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L12197):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_abs(input_v)
@@ -2906,13 +2906,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:582](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L582)
+  Source: [ivec4.h:582](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L582) · [ivec4.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c7bd45b9b324170).
 
-- [`math\linear\glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9423)
+- [`math\linear\glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L12138)
 
-  **Call shape [`glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9423):**
+  **Call shape [`glms_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L12138):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_add(input_a input_b)
@@ -2920,13 +2920,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L150)
+  Source: [ivec4.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L150) · [ivec4.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5702213a24b1ce2).
 
-- [`math\linear\glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9349)
+- [`math\linear\glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L12051)
 
-  **Call shape [`glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9349):**
+  **Call shape [`glms_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L12051):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_addadd(input_a input_b input_dest)
@@ -2934,13 +2934,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:243](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L243)
+  Source: [ivec4.h:243](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L243) · [ivec4.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f690030ceddc690b).
 
-- [`math\linear\glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17762)
+- [`math\linear\glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L16217)
 
-  **Call shape [`glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17762):**
+  **Call shape [`glms_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L16217):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_addadds(input_a input_s input_dest)
@@ -2948,13 +2948,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L260)
+  Source: [ivec4.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L260) · [ivec4.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c2d5edf65dcde89).
 
-- [`math\linear\glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17736)
+- [`math\linear\glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16170)
 
-  **Call shape [`glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17736):**
+  **Call shape [`glms_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16170):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_adds(input_v input_s)
@@ -2962,13 +2962,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L165)
+  Source: [ivec4.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L165) · [ivec4.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_716106faa6929ea5).
 
-- [`math\linear\glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9356)
+- [`math\linear\glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L12060)
 
-  **Call shape [`glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9356):**
+  **Call shape [`glms_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L12060):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_addsub(input_a input_b input_dest)
@@ -2976,13 +2976,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:413](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L413)
+  Source: [ivec4.h:413](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L413) · [ivec4.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L406)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_786bbd368522c6c5).
 
-- [`math\linear\glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17769)
+- [`math\linear\glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16226)
 
-  **Call shape [`glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17769):**
+  **Call shape [`glms_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16226):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_addsubs(input_a input_s input_dest)
@@ -2990,13 +2990,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:430](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L430)
+  Source: [ivec4.h:430](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L430) · [ivec4.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L423)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_be12bedecf0a3c47).
 
-- [`math\linear\glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17811)
+- [`math\linear\glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L16201)
 
-  **Call shape [`glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17811):**
+  **Call shape [`glms_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L16201):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_clamp(input_v input_minVal input_maxVal)
@@ -3004,13 +3004,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:569](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L569)
+  Source: [ivec4.h:569](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L569) · [ivec4.h:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9968aeb1b59c423b).
 
-- [`math\linear\glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9458)
+- [`math\linear\glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L12175)
 
-  **Call shape [`glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9458):**
+  **Call shape [`glms_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L12175):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_distance(input_a input_b)
@@ -3018,13 +3018,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:525](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L525)
+  Source: [ivec4.h:525](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L525) · [ivec4.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L519)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7578ed40e2e2bdb5).
 
-- [`math\linear\glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9469)
+- [`math\linear\glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L12188)
 
-  **Call shape [`glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9469):**
+  **Call shape [`glms_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L12188):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_distance2(input_a input_b)
@@ -3032,13 +3032,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L512)
+  Source: [ivec4.h:512](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L512) · [ivec4.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a82c8f2ca133bf75).
 
-- [`math\linear\glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9363)
+- [`math\linear\glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12068)
 
-  **Call shape [`glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9363):**
+  **Call shape [`glms_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12068):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_maxadd(input_a input_b input_dest)
@@ -3046,13 +3046,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:345](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L345)
+  Source: [ivec4.h:345](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L345) · [ivec4.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L338)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a9904c301a412de).
 
-- [`math\linear\glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9370)
+- [`math\linear\glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12076)
 
-  **Call shape [`glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9370):**
+  **Call shape [`glms_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12076):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_maxsub(input_a input_b input_dest)
@@ -3060,13 +3060,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:481](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L481)
+  Source: [ivec4.h:481](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L481) · [ivec4.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_badebb3422fc47e7).
 
-- [`math\linear\glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9429)
+- [`math\linear\glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L12144)
 
-  **Call shape [`glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9429):**
+  **Call shape [`glms_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L12144):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_maxv(input_a input_b)
@@ -3074,13 +3074,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:538](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L538)
+  Source: [ivec4.h:538](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L538) · [ivec4.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6eed71288f0307d4).
 
-- [`math\linear\glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9377)
+- [`math\linear\glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L12084)
 
-  **Call shape [`glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9377):**
+  **Call shape [`glms_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L12084):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_minadd(input_a input_b input_dest)
@@ -3088,13 +3088,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L362)
+  Source: [ivec4.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L362) · [ivec4.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L355)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3637e7448c3f0b69).
 
-- [`math\linear\glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9384)
+- [`math\linear\glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L12092)
 
-  **Call shape [`glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9384):**
+  **Call shape [`glms_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L12092):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_minsub(input_a input_b input_dest)
@@ -3102,13 +3102,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:498](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L498)
+  Source: [ivec4.h:498](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L498) · [ivec4.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ca6aedbbed4095b).
 
-- [`math\linear\glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9435)
+- [`math\linear\glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L12150)
 
-  **Call shape [`glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9435):**
+  **Call shape [`glms_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L12150):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_minv(input_a input_b)
@@ -3116,13 +3116,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:553](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L553)
+  Source: [ivec4.h:553](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L553) · [ivec4.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L547)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b514b53f019ca002).
 
-- [`math\linear\glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9441)
+- [`math\linear\glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L12156)
 
-  **Call shape [`glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9441):**
+  **Call shape [`glms_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L12156):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_mul(input_a input_b)
@@ -3130,13 +3130,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:210](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L210)
+  Source: [ivec4.h:210](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L210) · [ivec4.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L204)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b8a7f2fc4ec93f09).
 
-- [`math\linear\glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9391)
+- [`math\linear\glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L12100)
 
-  **Call shape [`glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9391):**
+  **Call shape [`glms_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L12100):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_muladd(input_a input_b input_dest)
@@ -3144,13 +3144,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:311](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L311)
+  Source: [ivec4.h:311](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L311) · [ivec4.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L304)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a7f404ba499fa82).
 
-- [`math\linear\glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17776)
+- [`math\linear\glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L16235)
 
-  **Call shape [`glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17776):**
+  **Call shape [`glms_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L16235):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_muladds(input_a input_s input_dest)
@@ -3158,13 +3158,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:328](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L328)
+  Source: [ivec4.h:328](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L328) · [ivec4.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7698f12dd6b31dce).
 
-- [`math\linear\glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9398)
+- [`math\linear\glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12109)
 
-  **Call shape [`glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9398):**
+  **Call shape [`glms_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12109):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_mulsub(input_a input_b input_dest)
@@ -3172,13 +3172,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:447](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L447)
+  Source: [ivec4.h:447](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L447) · [ivec4.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7adb909e89c13471).
 
-- [`math\linear\glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17783)
+- [`math\linear\glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16244)
 
-  **Call shape [`glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17783):**
+  **Call shape [`glms_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16244):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_mulsubs(input_a input_s input_dest)
@@ -3186,13 +3186,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:464](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L464)
+  Source: [ivec4.h:464](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L464) · [ivec4.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_98948854cad31388).
 
-- [`math\linear\glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L27665)
+- [`math\linear\glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L24863)
 
-  **Call shape [`glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L27665):**
+  **Call shape [`glms_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L24863):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_one()
@@ -3204,9 +3204,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9de8ca8d56c67faf).
 
-- [`math\linear\glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L17925)
+- [`math\linear\glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L16157)
 
-  **Call shape [`glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L17925):**
+  **Call shape [`glms_ivec4_pack`](../../docs/core_catalog/bindings/math.lm2#L16157):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_pack(input_dst input_src input_len)
@@ -3214,13 +3214,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L90)
+  Source: [ivec4.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L90) · [ivec4.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L84)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d199febb71634391).
 
-- [`math\linear\glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17724)
+- [`math\linear\glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L16141)
 
-  **Call shape [`glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L17724):**
+  **Call shape [`glms_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L16141):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_print(input_vec input_ostream)
@@ -3232,9 +3232,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_80afe3662856579e).
 
-- [`math\linear\glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17742)
+- [`math\linear\glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16177)
 
-  **Call shape [`glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17742):**
+  **Call shape [`glms_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16177):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_scale(input_v input_s)
@@ -3242,13 +3242,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:225](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L225)
+  Source: [ivec4.h:225](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L225) · [ivec4.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04b2526c38b12994).
 
-- [`math\linear\glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9447)
+- [`math\linear\glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L12162)
 
-  **Call shape [`glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9447):**
+  **Call shape [`glms_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L12162):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_sub(input_a input_b)
@@ -3256,13 +3256,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:180](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L180)
+  Source: [ivec4.h:180](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L180) · [ivec4.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L174)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53c278f0f54416ae).
 
-- [`math\linear\glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9405)
+- [`math\linear\glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L12118)
 
-  **Call shape [`glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9405):**
+  **Call shape [`glms_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L12118):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_subadd(input_a input_b input_dest)
@@ -3270,13 +3270,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L277)
+  Source: [ivec4.h:277](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L277) · [ivec4.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c39dd3244c8af110).
 
-- [`math\linear\glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17790)
+- [`math\linear\glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16253)
 
-  **Call shape [`glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17790):**
+  **Call shape [`glms_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16253):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_subadds(input_a input_s input_dest)
@@ -3284,13 +3284,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:294](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L294)
+  Source: [ivec4.h:294](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L294) · [ivec4.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70d38c807958e3d2).
 
-- [`math\linear\glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17748)
+- [`math\linear\glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16184)
 
-  **Call shape [`glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17748):**
+  **Call shape [`glms_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16184):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_subs(input_v input_s)
@@ -3298,13 +3298,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L195)
+  Source: [ivec4.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L195) · [ivec4.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L190)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12917d86a2211145).
 
-- [`math\linear\glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9412)
+- [`math\linear\glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L12127)
 
-  **Call shape [`glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9412):**
+  **Call shape [`glms_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L12127):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_subsub(input_a input_b input_dest)
@@ -3312,13 +3312,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:379](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L379)
+  Source: [ivec4.h:379](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L379) · [ivec4.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99f9b24c5df7b1e9).
 
-- [`math\linear\glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17797)
+- [`math\linear\glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16262)
 
-  **Call shape [`glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17797):**
+  **Call shape [`glms_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16262):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_subsubs(input_a input_s input_dest)
@@ -3326,13 +3326,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:396](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L396)
+  Source: [ivec4.h:396](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L396) · [ivec4.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f22d54d2be3d6ff0).
 
-- [`math\linear\glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L17912)
+- [`math\linear\glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L15934)
 
-  **Call shape [`glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L17912):**
+  **Call shape [`glms_ivec4_unpack`](../../docs/core_catalog/bindings/math.lm2#L15934):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_unpack(input_dst input_src input_len)
@@ -3340,13 +3340,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [ivec4.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L107)
+  Source: [ivec4.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/ivec4.h#L107) · [ivec4.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/ivec4.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_be7645672f5c410c).
 
-- [`math\linear\glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L27670)
+- [`math\linear\glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24868)
 
-  **Call shape [`glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L27670):**
+  **Call shape [`glms_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L24868):**
 
   ```lm2
   math\linear\cglm\glms_ivec4_zero()
@@ -3370,13 +3370,13 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta`, `angle` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `dst`, `len` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L12340)
+- [`math\linear\glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L26297)
 
   Classic perlin noise
 
   **Result:** perlin noise value
 
-  **Call shape [`glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L12340):**
+  **Call shape [`glms_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L26297):**
 
   ```lm2
   math\linear\cglm\glms_perlin_vec2(input_point)
@@ -3388,13 +3388,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7688779b84e8705).
 
-- [`math\linear\glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L14031)
+- [`math\linear\glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L28238)
 
   init vec2 using vec2
 
   **Result:** destination
 
-  **Call shape [`glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L14031):**
+  **Call shape [`glms_vec2`](../../docs/core_catalog/bindings/math.lm2#L28238):**
 
   ```lm2
   math\linear\cglm\glms_vec2(input_v3)
@@ -3406,13 +3406,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66f80bdb67c7950a).
 
-- [`math\linear\glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L7799)
+- [`math\linear\glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L9204)
 
   fill a vector with specified value
 
   **Result:** dest
 
-  **Call shape [`glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L7799):**
+  **Call shape [`glms_vec2_`](../../docs/core_catalog/bindings/math.lm2#L9204):**
 
   ```lm2
   math\linear\cglm\glms_vec2_(input_arg1)
@@ -3424,9 +3424,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b9ad6f4297e968b4).
 
-- [`math\linear\glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L12349)
+- [`math\linear\glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L26306)
 
-  **Call shape [`glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L12349):**
+  **Call shape [`glms_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L26306):**
 
   ```lm2
   math\linear\cglm\glms_vec2_abs(input_v)
@@ -3434,13 +3434,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L201)
+  Source: [vec2-ext.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L201) · [vec2-ext.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L196)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9bf7b55cc4bf30d9).
 
-- [`math\linear\glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L12236)
+- [`math\linear\glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L26180)
 
-  **Call shape [`glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L12236):**
+  **Call shape [`glms_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L26180):**
 
   ```lm2
   math\linear\cglm\glms_vec2_add(input_a input_b)
@@ -3448,13 +3448,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L220)
+  Source: [vec2.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L220) · [vec2.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c63262bdfbd2df91).
 
-- [`math\linear\glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L12137)
+- [`math\linear\glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L26070)
 
-  **Call shape [`glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L12137):**
+  **Call shape [`glms_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L26070):**
 
   ```lm2
   math\linear\cglm\glms_vec2_addadd(input_a input_b input_dest)
@@ -3462,13 +3462,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:357](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L357)
+  Source: [vec2.h:357](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L357) · [vec2.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29a3ca306e53fa43).
 
-- [`math\linear\glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23414)
+- [`math\linear\glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20822)
 
-  **Call shape [`glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23414):**
+  **Call shape [`glms_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20822):**
 
   ```lm2
   math\linear\cglm\glms_vec2_adds(input_a input_s)
@@ -3476,13 +3476,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:235](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L235)
+  Source: [vec2.h:235](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L235) · [vec2.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b8e07de14a0ca3a6).
 
-- [`math\linear\glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L12144)
+- [`math\linear\glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L26077)
 
-  **Call shape [`glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L12144):**
+  **Call shape [`glms_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L26077):**
 
   ```lm2
   math\linear\cglm\glms_vec2_addsub(input_a input_b input_dest)
@@ -3490,13 +3490,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:469](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L469)
+  Source: [vec2.h:469](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L469) · [vec2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2853a040e2749551).
 
-- [`math\linear\glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L12242)
+- [`math\linear\glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L26186)
 
-  **Call shape [`glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L12242):**
+  **Call shape [`glms_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L26186):**
 
   ```lm2
   math\linear\cglm\glms_vec2_center(input_a input_b)
@@ -3504,13 +3504,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:588](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L588)
+  Source: [vec2.h:588](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L588) · [vec2.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_451211045032c1ad).
 
-- [`math\linear\glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23523)
+- [`math\linear\glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20925)
 
-  **Call shape [`glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23523):**
+  **Call shape [`glms_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20925):**
 
   ```lm2
   math\linear\cglm\glms_vec2_clamp(input_v input_minVal input_maxVal)
@@ -3518,13 +3518,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:660](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L660)
+  Source: [vec2.h:660](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L660) · [vec2.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L655)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7262b6b427ae35a).
 
-- [`math\linear\glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L12225)
+- [`math\linear\glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L26169)
 
-  **Call shape [`glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L12225):**
+  **Call shape [`glms_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L26169):**
 
   ```lm2
   math\linear\cglm\glms_vec2_complex_conjugate(input_a input_dest)
@@ -3532,13 +3532,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:332](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L332)
+  Source: [vec2-ext.h:332](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L332) · [vec2-ext.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_446a4b0a596caadd).
 
-- [`math\linear\glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L12151)
+- [`math\linear\glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L26088)
 
-  **Call shape [`glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L12151):**
+  **Call shape [`glms_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L26088):**
 
   ```lm2
   math\linear\cglm\glms_vec2_complex_div(input_a input_b input_dest)
@@ -3546,13 +3546,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:319](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L319)
+  Source: [vec2-ext.h:319](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L319) · [vec2-ext.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b0cc0768307d6b9).
 
-- [`math\linear\glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L12158)
+- [`math\linear\glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L26099)
 
-  **Call shape [`glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L12158):**
+  **Call shape [`glms_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L26099):**
 
   ```lm2
   math\linear\cglm\glms_vec2_complex_mul(input_a input_b input_dest)
@@ -3560,13 +3560,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:305](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L305)
+  Source: [vec2-ext.h:305](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L305) · [vec2-ext.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2da922a1aed3167f).
 
-- [`math\linear\glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L12300)
+- [`math\linear\glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L26250)
 
-  **Call shape [`glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L12300):**
+  **Call shape [`glms_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L26250):**
 
   ```lm2
   math\linear\cglm\glms_vec2_cross(input_a input_b)
@@ -3574,13 +3574,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L177)
+  Source: [vec2.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L177) · [vec2.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7a389e2953773a8c).
 
-- [`math\linear\glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L12306)
+- [`math\linear\glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L26258)
 
-  **Call shape [`glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L12306):**
+  **Call shape [`glms_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L26258):**
 
   ```lm2
   math\linear\cglm\glms_vec2_distance(input_a input_b)
@@ -3588,13 +3588,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:603](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L603)
+  Source: [vec2.h:603](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L603) · [vec2.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_240adb1a3f987b6f).
 
-- [`math\linear\glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L12312)
+- [`math\linear\glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L26266)
 
-  **Call shape [`glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L12312):**
+  **Call shape [`glms_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L26266):**
 
   ```lm2
   math\linear\cglm\glms_vec2_distance2(input_a input_b)
@@ -3602,13 +3602,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:616](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L616)
+  Source: [vec2.h:616](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L616) · [vec2.h:610](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e35a79950647b5dd).
 
-- [`math\linear\glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L12248)
+- [`math\linear\glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L26192)
 
-  **Call shape [`glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L12248):**
+  **Call shape [`glms_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L26192):**
 
   ```lm2
   math\linear\cglm\glms_vec2_div(input_a input_b)
@@ -3616,13 +3616,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L325)
+  Source: [vec2.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L325) · [vec2.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L319)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a8c4a8ee6c5dacd4).
 
-- [`math\linear\glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23420)
+- [`math\linear\glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20829)
 
-  **Call shape [`glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23420):**
+  **Call shape [`glms_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20829):**
 
   ```lm2
   math\linear\cglm\glms_vec2_divs(input_a input_s)
@@ -3630,13 +3630,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:340](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L340)
+  Source: [vec2.h:340](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L340) · [vec2.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L334)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_15916f463889a6ac).
 
-- [`math\linear\glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L12318)
+- [`math\linear\glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L26274)
 
-  **Call shape [`glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L12318):**
+  **Call shape [`glms_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L26274):**
 
   ```lm2
   math\linear\cglm\glms_vec2_dot(input_a input_b)
@@ -3644,13 +3644,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L161)
+  Source: [vec2.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L161) · [vec2.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e98ac174b5f65d8).
 
-- [`math\linear\glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23459)
+- [`math\linear\glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20873)
 
-  **Call shape [`glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23459):**
+  **Call shape [`glms_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20873):**
 
   ```lm2
   math\linear\cglm\glms_vec2_eq(input_v input_val)
@@ -3658,13 +3658,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L68)
+  Source: [vec2-ext.h:68](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L68) · [vec2-ext.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L63)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dbd4f2cf5c5395e3).
 
-- [`math\linear\glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L12388)
+- [`math\linear\glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26347)
 
-  **Call shape [`glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L12388):**
+  **Call shape [`glms_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26347):**
 
   ```lm2
   math\linear\cglm\glms_vec2_eq_all(input_v)
@@ -3672,13 +3672,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L91)
+  Source: [vec2-ext.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L91) · [vec2-ext.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_844a65f983593474).
 
-- [`math\linear\glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23465)
+- [`math\linear\glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20881)
 
-  **Call shape [`glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L23465):**
+  **Call shape [`glms_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20881):**
 
   ```lm2
   math\linear\cglm\glms_vec2_eq_eps(input_v input_val)
@@ -3686,13 +3686,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L80)
+  Source: [vec2-ext.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L80) · [vec2-ext.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L75)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f8df5c981747252).
 
-- [`math\linear\glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L12283)
+- [`math\linear\glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L26229)
 
-  **Call shape [`glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L12283):**
+  **Call shape [`glms_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L26229):**
 
   ```lm2
   math\linear\cglm\glms_vec2_eqv(input_a input_b)
@@ -3700,13 +3700,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L103)
+  Source: [vec2-ext.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L103) · [vec2-ext.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L98)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4be5fd895d588db).
 
-- [`math\linear\glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12289)
+- [`math\linear\glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L26237)
 
-  **Call shape [`glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12289):**
+  **Call shape [`glms_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L26237):**
 
   ```lm2
   math\linear\cglm\glms_vec2_eqv_eps(input_a input_b)
@@ -3714,13 +3714,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L115)
+  Source: [vec2-ext.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L115) · [vec2-ext.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8998b675f55f7c13).
 
-- [`math\linear\glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16682)
+- [`math\linear\glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10181)
 
-  **Call shape [`glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16682):**
+  **Call shape [`glms_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L10181):**
 
   ```lm2
   math\linear\cglm\glms_vec2_fill(input_val)
@@ -3728,13 +3728,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L54)
+  Source: [vec2-ext.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L54) · [vec2-ext.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b0aed6727f075498).
 
-- [`math\linear\glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L12354)
+- [`math\linear\glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L26312)
 
-  **Call shape [`glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L12354):**
+  **Call shape [`glms_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L26312):**
 
   ```lm2
   math\linear\cglm\glms_vec2_floor(input_v)
@@ -3742,13 +3742,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:229](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L229)
+  Source: [vec2-ext.h:229](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L229) · [vec2-ext.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_970663e5033b7e5d).
 
-- [`math\linear\glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L12359)
+- [`math\linear\glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L26317)
 
-  **Call shape [`glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L12359):**
+  **Call shape [`glms_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L26317):**
 
   ```lm2
   math\linear\cglm\glms_vec2_fract(input_v)
@@ -3756,13 +3756,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:215](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L215)
+  Source: [vec2-ext.h:215](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L215) · [vec2-ext.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_65452a45c072f512).
 
-- [`math\linear\glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L12393)
+- [`math\linear\glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L26352)
 
-  **Call shape [`glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L12393):**
+  **Call shape [`glms_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L26352):**
 
   ```lm2
   math\linear\cglm\glms_vec2_isinf(input_v)
@@ -3770,13 +3770,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L161)
+  Source: [vec2-ext.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L161) · [vec2-ext.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dcaa5e3aaceaef76).
 
-- [`math\linear\glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L12398)
+- [`math\linear\glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L26357)
 
-  **Call shape [`glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L12398):**
+  **Call shape [`glms_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L26357):**
 
   ```lm2
   math\linear\cglm\glms_vec2_isnan(input_v)
@@ -3784,15 +3784,15 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:149](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L149)
+  Source: [vec2-ext.h:149](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L149) · [vec2-ext.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L145)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6664421e77b8d10).
 
-- [`math\linear\glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L12404)
+- [`math\linear\glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26363)
 
   check if all items are valid number you should only use this in DEBUG mode or very critical asserts
 
-  **Call shape [`glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L12404):**
+  **Call shape [`glms_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26363):**
 
   ```lm2
   math\linear\cglm\glms_vec2_isvalid(input_v)
@@ -3804,9 +3804,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f298bb0f68aa142).
 
-- [`math\linear\glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23386)
+- [`math\linear\glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20978)
 
-  **Call shape [`glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23386):**
+  **Call shape [`glms_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20978):**
 
   ```lm2
   math\linear\cglm\glms_vec2_lerp(input_from input_to input_t)
@@ -3814,13 +3814,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:677](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L677)
+  Source: [vec2.h:677](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L677) · [vec2.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f68f9bfab7dc3f3).
 
-- [`math\linear\glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L9631)
+- [`math\linear\glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L9152)
 
-  **Call shape [`glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L9631):**
+  **Call shape [`glms_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L9152):**
 
   ```lm2
   math\linear\cglm\glms_vec2_make(input_src)
@@ -3828,13 +3828,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:706](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L706)
+  Source: [vec2.h:706](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L706) · [vec2.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L701)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d3d3f18eb7d7962).
 
-- [`math\linear\glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L12431)
+- [`math\linear\glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L26372)
 
-  **Call shape [`glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L12431):**
+  **Call shape [`glms_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L26372):**
 
   ```lm2
   math\linear\cglm\glms_vec2_max(input_v)
@@ -3842,13 +3842,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L126)
+  Source: [vec2-ext.h:126](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L126) · [vec2-ext.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_02f65dd15da76318).
 
-- [`math\linear\glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12165)
+- [`math\linear\glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26106)
 
-  **Call shape [`glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12165):**
+  **Call shape [`glms_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26106):**
 
   ```lm2
   math\linear\cglm\glms_vec2_maxadd(input_a input_b input_dest)
@@ -3856,13 +3856,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:421](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L421)
+  Source: [vec2.h:421](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L421) · [vec2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L415)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96c19d69469293d3).
 
-- [`math\linear\glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12172)
+- [`math\linear\glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26113)
 
-  **Call shape [`glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12172):**
+  **Call shape [`glms_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26113):**
 
   ```lm2
   math\linear\cglm\glms_vec2_maxsub(input_a input_b input_dest)
@@ -3870,13 +3870,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:517](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L517)
+  Source: [vec2.h:517](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L517) · [vec2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L511)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c00c4a50addf0df).
 
-- [`math\linear\glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L12254)
+- [`math\linear\glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L26198)
 
-  **Call shape [`glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L12254):**
+  **Call shape [`glms_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L26198):**
 
   ```lm2
   math\linear\cglm\glms_vec2_maxv(input_a input_b)
@@ -3884,15 +3884,15 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:629](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L629)
+  Source: [vec2.h:629](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L629) · [vec2.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd2e188c3e1da98d).
 
-- [`math\linear\glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L12437)
+- [`math\linear\glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L26378)
 
   min value of vector
 
-  **Call shape [`glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L12437):**
+  **Call shape [`glms_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L26378):**
 
   ```lm2
   math\linear\cglm\glms_vec2_min(input_v)
@@ -3904,9 +3904,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1867a13ee3c830ec).
 
-- [`math\linear\glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L12179)
+- [`math\linear\glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L26120)
 
-  **Call shape [`glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L12179):**
+  **Call shape [`glms_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L26120):**
 
   ```lm2
   math\linear\cglm\glms_vec2_minadd(input_a input_b input_dest)
@@ -3914,13 +3914,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:437](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L437)
+  Source: [vec2.h:437](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L437) · [vec2.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c09e6bb505ad1b81).
 
-- [`math\linear\glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L12186)
+- [`math\linear\glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L26127)
 
-  **Call shape [`glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L12186):**
+  **Call shape [`glms_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L26127):**
 
   ```lm2
   math\linear\cglm\glms_vec2_minsub(input_a input_b input_dest)
@@ -3928,13 +3928,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:533](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L533)
+  Source: [vec2.h:533](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L533) · [vec2.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_379835b20a6816f4).
 
-- [`math\linear\glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L12260)
+- [`math\linear\glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L26204)
 
-  **Call shape [`glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L12260):**
+  **Call shape [`glms_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L26204):**
 
   ```lm2
   math\linear\cglm\glms_vec2_minv(input_a input_b)
@@ -3942,13 +3942,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:644](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L644)
+  Source: [vec2.h:644](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L644) · [vec2.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L638)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c04734d61a2e5ab).
 
-- [`math\linear\glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23476)
+- [`math\linear\glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20893)
 
-  **Call shape [`glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23476):**
+  **Call shape [`glms_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20893):**
 
   ```lm2
   math\linear\cglm\glms_vec2_mods(input_v input_s)
@@ -3956,13 +3956,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:244](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L244)
+  Source: [vec2-ext.h:244](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L244) · [vec2-ext.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L239)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6085eb278378135).
 
-- [`math\linear\glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L12266)
+- [`math\linear\glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L26210)
 
-  **Call shape [`glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L12266):**
+  **Call shape [`glms_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L26210):**
 
   ```lm2
   math\linear\cglm\glms_vec2_mul(input_a input_b)
@@ -3970,13 +3970,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:280](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L280)
+  Source: [vec2.h:280](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L280) · [vec2.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L274)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9b2e5e684a940b83).
 
-- [`math\linear\glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L12193)
+- [`math\linear\glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L26134)
 
-  **Call shape [`glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L12193):**
+  **Call shape [`glms_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L26134):**
 
   ```lm2
   math\linear\cglm\glms_vec2_muladd(input_a input_b input_dest)
@@ -3984,13 +3984,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:389](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L389)
+  Source: [vec2.h:389](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L389) · [vec2.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a9e871aa1eb0468).
 
-- [`math\linear\glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23502)
+- [`math\linear\glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20940)
 
-  **Call shape [`glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23502):**
+  **Call shape [`glms_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20940):**
 
   ```lm2
   math\linear\cglm\glms_vec2_muladds(input_a input_s input_dest)
@@ -3998,13 +3998,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:405](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L405)
+  Source: [vec2.h:405](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L405) · [vec2.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L399)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2cf06b9cdde0a3e).
 
-- [`math\linear\glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12200)
+- [`math\linear\glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26141)
 
-  **Call shape [`glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12200):**
+  **Call shape [`glms_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26141):**
 
   ```lm2
   math\linear\cglm\glms_vec2_mulsub(input_a input_b input_dest)
@@ -4012,13 +4012,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:485](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L485)
+  Source: [vec2.h:485](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L485) · [vec2.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ebe9c94a3203416).
 
-- [`math\linear\glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23509)
+- [`math\linear\glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20948)
 
-  **Call shape [`glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23509):**
+  **Call shape [`glms_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20948):**
 
   ```lm2
   math\linear\cglm\glms_vec2_mulsubs(input_a input_s input_dest)
@@ -4026,13 +4026,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:501](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L501)
+  Source: [vec2.h:501](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L501) · [vec2.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L495)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb2718ce7d4af2bc).
 
-- [`math\linear\glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12364)
+- [`math\linear\glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L26322)
 
-  **Call shape [`glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12364):**
+  **Call shape [`glms_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L26322):**
 
   ```lm2
   math\linear\cglm\glms_vec2_negate(input_v)
@@ -4040,13 +4040,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L546)
+  Source: [vec2.h:546](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L546) · [vec2.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L541)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7579391013c6b047).
 
-- [`math\linear\glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12442)
+- [`math\linear\glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L26383)
 
-  **Call shape [`glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12442):**
+  **Call shape [`glms_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L26383):**
 
   ```lm2
   math\linear\cglm\glms_vec2_norm(input_v)
@@ -4054,13 +4054,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L207)
+  Source: [vec2.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L207) · [vec2.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L201)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_43d031813649a84e).
 
-- [`math\linear\glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12447)
+- [`math\linear\glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L26389)
 
-  **Call shape [`glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12447):**
+  **Call shape [`glms_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L26389):**
 
   ```lm2
   math\linear\cglm\glms_vec2_norm2(input_v)
@@ -4068,13 +4068,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L194)
+  Source: [vec2.h:194](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L194) · [vec2.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5ddda5006cd3f2be).
 
-- [`math\linear\glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12369)
+- [`math\linear\glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26327)
 
-  **Call shape [`glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12369):**
+  **Call shape [`glms_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26327):**
 
   ```lm2
   math\linear\cglm\glms_vec2_normalize(input_v)
@@ -4082,13 +4082,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:559](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L559)
+  Source: [vec2.h:559](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L559) · [vec2.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d0738e2cd1deaeed).
 
-- [`math\linear\glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L27765)
+- [`math\linear\glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24963)
 
-  **Call shape [`glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L27765):**
+  **Call shape [`glms_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24963):**
 
   ```lm2
   math\linear\cglm\glms_vec2_one()
@@ -4100,9 +4100,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b0143f4f2bbd4b6).
 
-- [`math\linear\glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L18404)
+- [`math\linear\glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L20809)
 
-  **Call shape [`glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L18404):**
+  **Call shape [`glms_vec2_pack`](../../docs/core_catalog/bindings/math.lm2#L20809):**
 
   ```lm2
   math\linear\cglm\glms_vec2_pack(input_dst input_src input_len)
@@ -4110,13 +4110,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L100)
+  Source: [vec2.h:100](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L100) · [vec2.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L94)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af6f4bf1c2fa4fd7).
 
-- [`math\linear\glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L23342)
+- [`math\linear\glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20793)
 
-  **Call shape [`glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L23342):**
+  **Call shape [`glms_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L20793):**
 
   ```lm2
   math\linear\cglm\glms_vec2_print(input_vec input_ostream)
@@ -4128,9 +4128,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bce2e49332aeb36b).
 
-- [`math\linear\glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L12458)
+- [`math\linear\glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L26418)
 
-  **Call shape [`glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L12458):**
+  **Call shape [`glms_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L26418):**
 
   ```lm2
   math\linear\cglm\glms_vec2_reflect(input_v input_n)
@@ -4142,9 +4142,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_150ee855018e3350).
 
-- [`math\linear\glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23402)
+- [`math\linear\glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20998)
 
-  **Call shape [`glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23402):**
+  **Call shape [`glms_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20998):**
 
   ```lm2
   math\linear\cglm\glms_vec2_refract(input_v input_n input_eta input_dest)
@@ -4152,13 +4152,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:743](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L743)
+  Source: [vec2.h:743](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L743) · [vec2.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6bc7bfbeff5edf80).
 
-- [`math\linear\glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23448)
+- [`math\linear\glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20861)
 
-  **Call shape [`glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23448):**
+  **Call shape [`glms_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20861):**
 
   ```lm2
   math\linear\cglm\glms_vec2_rotate(input_v input_angle)
@@ -4166,13 +4166,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:573](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L573)
+  Source: [vec2.h:573](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L573) · [vec2.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L568)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_52b82817fa5f76cc).
 
-- [`math\linear\glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23482)
+- [`math\linear\glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20900)
 
-  **Call shape [`glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23482):**
+  **Call shape [`glms_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20900):**
 
   ```lm2
   math\linear\cglm\glms_vec2_scale(input_v input_s)
@@ -4180,13 +4180,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:295](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L295)
+  Source: [vec2.h:295](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L295) · [vec2.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bc9ecc484b4667f8).
 
-- [`math\linear\glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23488)
+- [`math\linear\glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20908)
 
-  **Call shape [`glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23488):**
+  **Call shape [`glms_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20908):**
 
   ```lm2
   math\linear\cglm\glms_vec2_scale_as(input_v input_s)
@@ -4194,13 +4194,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L310)
+  Source: [vec2.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L310) · [vec2.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L305)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c824c0b0a84a2f1e).
 
-- [`math\linear\glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L12374)
+- [`math\linear\glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L26332)
 
-  **Call shape [`glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L12374):**
+  **Call shape [`glms_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L26332):**
 
   ```lm2
   math\linear\cglm\glms_vec2_sign(input_v)
@@ -4208,13 +4208,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:187](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L187)
+  Source: [vec2-ext.h:187](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L187) · [vec2-ext.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L182)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aa3cd0b583f7371).
 
-- [`math\linear\glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L12379)
+- [`math\linear\glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26337)
 
-  **Call shape [`glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L12379):**
+  **Call shape [`glms_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26337):**
 
   ```lm2
   math\linear\cglm\glms_vec2_sqrt(input_v)
@@ -4222,13 +4222,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:290](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L290)
+  Source: [vec2-ext.h:290](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L290) · [vec2-ext.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c307186d531311fc).
 
-- [`math\linear\glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L12329)
+- [`math\linear\glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L26286)
 
-  **Call shape [`glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L12329):**
+  **Call shape [`glms_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L26286):**
 
   ```lm2
   math\linear\cglm\glms_vec2_step(input_edge input_x)
@@ -4236,13 +4236,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:692](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L692)
+  Source: [vec2.h:692](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L692) · [vec2.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L686)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12317491c1846fe6).
 
-- [`math\linear\glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23437)
+- [`math\linear\glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20849)
 
-  **Call shape [`glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23437):**
+  **Call shape [`glms_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20849):**
 
   ```lm2
   math\linear\cglm\glms_vec2_stepr(input_edge input_x)
@@ -4250,13 +4250,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:276](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L276)
+  Source: [vec2-ext.h:276](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L276) · [vec2-ext.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a73e2f9c73a89bd).
 
-- [`math\linear\glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26854)
+- [`math\linear\glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14915)
 
-  **Call shape [`glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26854):**
+  **Call shape [`glms_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14915):**
 
   ```lm2
   math\linear\cglm\glms_vec2_steps(input_edge input_x)
@@ -4264,13 +4264,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2-ext.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L260)
+  Source: [vec2-ext.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2-ext.h#L260) · [vec2-ext.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2-ext.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81c0d7cb70619b4f).
 
-- [`math\linear\glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L12272)
+- [`math\linear\glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L26216)
 
-  **Call shape [`glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L12272):**
+  **Call shape [`glms_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L26216):**
 
   ```lm2
   math\linear\cglm\glms_vec2_sub(input_a input_b)
@@ -4278,13 +4278,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L250)
+  Source: [vec2.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L250) · [vec2.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_319fbc87d2f7c946).
 
-- [`math\linear\glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L12207)
+- [`math\linear\glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L26148)
 
-  **Call shape [`glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L12207):**
+  **Call shape [`glms_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L26148):**
 
   ```lm2
   math\linear\cglm\glms_vec2_subadd(input_a input_b input_dest)
@@ -4292,13 +4292,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:373](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L373)
+  Source: [vec2.h:373](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L373) · [vec2.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_19a4351380e847c0).
 
-- [`math\linear\glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23426)
+- [`math\linear\glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20836)
 
-  **Call shape [`glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23426):**
+  **Call shape [`glms_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20836):**
 
   ```lm2
   math\linear\cglm\glms_vec2_subs(input_a input_s)
@@ -4306,13 +4306,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:265](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L265)
+  Source: [vec2.h:265](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L265) · [vec2.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2b5851bf44a68274).
 
-- [`math\linear\glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L12214)
+- [`math\linear\glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L26155)
 
-  **Call shape [`glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L12214):**
+  **Call shape [`glms_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L26155):**
 
   ```lm2
   math\linear\cglm\glms_vec2_subsub(input_a input_b input_dest)
@@ -4320,13 +4320,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:453](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L453)
+  Source: [vec2.h:453](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L453) · [vec2.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b845c40ba807418d).
 
-- [`math\linear\glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L18391)
+- [`math\linear\glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L20407)
 
-  **Call shape [`glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L18391):**
+  **Call shape [`glms_vec2_unpack`](../../docs/core_catalog/bindings/math.lm2#L20407):**
 
   ```lm2
   math\linear\cglm\glms_vec2_unpack(input_dst input_src input_len)
@@ -4334,13 +4334,13 @@ Vector components, arithmetic, norms, directions and products.
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [vec2.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L117)
+  Source: [vec2.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/vec2.h#L117) · [vec2.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/vec2.h#L111)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25b0be152f3f7409).
 
-- [`math\linear\glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L27770)
+- [`math\linear\glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24968)
 
-  **Call shape [`glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L27770):**
+  **Call shape [`glms_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24968):**
 
   ```lm2
   math\linear\cglm\glms_vec2_zero()

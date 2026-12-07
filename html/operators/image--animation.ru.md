@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2207) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
-| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64625) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
-| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L64831) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
-| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59766) | Запись изображений и анимации в GIF. |
-| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L61013) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
-| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L59960) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
+| gifdec | [Справка](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2627) | Декодирование кадров GIF и композиция RGB-изображений с использованием действующего декодера и его текущей палитры. |
+| msf_gif | [Справка](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73035) | Кодирование кадров анимированного GIF в буферы с явным освобождением кодера и результата. |
+| Olive.c | [Справка](../../docs/core_catalog/bindings/graphics_olive.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L73281) | Рисование в пиксельной памяти вызывающего с явными шириной, высотой и шагом строки. |
+| jo_gif | [Справка](../../docs/core_catalog/bindings/media_jo_gif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67016) | Запись изображений и анимации в GIF. |
+| libwebp | [Справка](../../docs/core_catalog/bindings/media_libwebp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L68633) | Кодирование и декодирование WebP, преобразование цвета и работа с анимацией. |
+| LibNSGIF | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L67260) | Сканирование и декодирование анимированного GIF с различением общей палитры и палитр отдельных кадров. |
 
 <a id="purpose-animation"></a>
 ## Кадры и анимация
@@ -37,11 +37,11 @@
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `gif_out`, `area`, `err` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090)
+- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458)
 
   Анализирует полный файл WebP, заданный 'data'. Для отдельных изображений может отсутствовать только заголовок файла WebP или заголовок файла и заголовок фрагмента. Возвращает object WebPDemuxer при успешном анализе, в противном случае — NULL.
 
-  **Форма вызова [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L61090):**
+  **Форма вызова [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L71458):**
 
   ```lm2
   image\libwebp\WebPDemux(input_data)
@@ -53,11 +53,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3204c87f4198c840).
 
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099)
+- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283)
 
   Освобождает memory, связанную с 'dmux'.
 
-  **Форма вызова [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63099):**
+  **Форма вызова [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71283):**
 
   ```lm2
   image\libwebp\WebPDemuxDelete(input_dmux)
@@ -69,11 +69,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_fdd599e080b05f82).
 
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385)
+- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694)
 
   Извлекает instance 'chunk_number' чанка с идентификатором 'fourcc' из 'dmux'. 'fourcc'  — array символов, содержащего Fourcc возвращаемого чанка, например "ICCP", "XMP ", "EXIF", etc. Установка 'chunk_number' равным 0 вернет последний фрагмент в наборе. Возвращает true, если чанк найден, и false в противном случае. Доступ к payload фрагмента изображения осуществляется через WebPDemuxGetFrame() и связанные function. Вызовите WebPDemuxReleaseChunkIterator(), когда использование iterator будет завершено. примечание: 'dmux' должен сохраняться на протяжении всего lifetime iterator.
 
-  **Форма вызова [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61385):**
+  **Форма вызова [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70694):**
 
   ```lm2
   image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
@@ -85,11 +85,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b6c544d4c0221619).
 
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403)
+- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712)
 
   Извлекает frame 'frame_number' из 'dmux'. 'iter->fragment' указывает на frame при возврате из этой function. Установка 'frame_number' равным 0 вернет последний frame изображения. Возвращает false, если 'dmux' равен NULL или frame 'frame_number' отсутствует. Вызовите WebPDemuxReleaseIterator() после завершения использования iterator. примечание: 'dmux' должен сохраняться в течение всего срока службы 'iter'.
 
-  **Форма вызова [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61403):**
+  **Форма вызова [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70712):**
 
   ```lm2
   image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
@@ -101,11 +101,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_91749a3286fe859c).
 
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365)
+- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674)
 
   Получите значение 'feature' из 'dmux'. примечание: значения действительны только в том случае, если использовался WebPDemux() или WebPDemuxPartial() вернул состояние > WEBP_DEMUX_PARSING_HEADER. Если 'feature' — WEBP_FF_FORMAT_FLAGS, возвращаемое значение представляет собой побитовую комбинацию значений WebPFeatureFlags. Если 'feature' — WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, , возвращаемое значение имеет смысл только в том случае, если битовый поток анимирован.
 
-  **Форма вызова [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L61365):**
+  **Форма вызова [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L70674):**
 
   ```lm2
   image\libwebp\WebPDemuxGetI(input_dmux input_feature)
@@ -117,11 +117,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_299a4f1be02a42b0).
 
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320)
+- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595)
 
   Внутренняя, с проверкой версии, точка входа
 
-  **Форма вызова [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L61320):**
+  **Форма вызова [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L70595):**
 
   ```lm2
   image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -133,11 +133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7641b573db065d).
 
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998)
+- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182)
 
   Устанавливает 'iter->chunk' так, чтобы он указывал на следующий ('iter->chunk_num' + 1) или предыдущий ('iter->chunk_num' - 1) чанк. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-  **Форма вызова [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L62998):**
+  **Форма вызова [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L71182):**
 
   ```lm2
   image\libwebp\WebPDemuxNextChunk(input_iter)
@@ -149,11 +149,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_10a1fda2e3ec0ba4).
 
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122)
+- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306)
 
   Устанавливает 'iter->fragment' так, чтобы он указывал на следующий ('iter->frame_num' + 1) или предыдущий ('iter->frame_num' - 1) frame. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
-  **Форма вызова [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L63122):**
+  **Форма вызова [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L71306):**
 
   ```lm2
   image\libwebp\WebPDemuxNextFrame(input_iter)
@@ -165,11 +165,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5524db8ae23c92ae).
 
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349)
+- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624)
 
   Анализирует возможно неполный файл WebP, заданный 'data'. Если 'state' не NULL, он будет установлен для указания состояния демультиплексора. Возвращает NULL в случае ошибки или если данных недостаточно для начала анализа; и object WebPDemuxer при успешном анализе. Обратите внимание, что WebPDemuxer сохраняет внутренние pointer на сегмент memory 'data'. Если эти данные нестабильны, object демультиплексора следует удалить (путем вызова WebPDemuxDelete()) и повторного вызова WebPDemuxPartial() для новых данных. Обычно это недорогая операция.
 
-  **Форма вызова [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L61349):**
+  **Форма вызова [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L70624):**
 
   ```lm2
   image\libwebp\WebPDemuxPartial(input_data input_state)
@@ -181,9 +181,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8fd0075f38566ecf).
 
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003)
+- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187)
 
-  **Форма вызова [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L63003):**
+  **Форма вызова [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L71187):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevChunk(input_iter)
@@ -195,9 +195,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_698356ffdf68dc4a).
 
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127)
+- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311)
 
-  **Форма вызова [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L63127):**
+  **Форма вызова [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L71311):**
 
   ```lm2
   image\libwebp\WebPDemuxPrevFrame(input_iter)
@@ -209,11 +209,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_76f0738567f8ad79).
 
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013)
+- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197)
 
   Освобождает всю memory, связанную с 'iter'. Должен быть вызван перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-  **Форма вызова [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L63013):**
+  **Форма вызова [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L71197):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
@@ -225,11 +225,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_20a1b105fc736cfa).
 
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137)
+- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321)
 
   Освобождает всю memory, связанную с 'iter'. Должен вызываться перед любыми последующими вызовами WebPDemuxGetChunk() на том же итере. Кроме того, его необходимо вызывать перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
-  **Форма вызова [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L63137):**
+  **Форма вызова [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L71321):**
 
   ```lm2
   image\libwebp\WebPDemuxReleaseIterator(input_iter)
@@ -241,11 +241,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ad8121c5f1924fc7).
 
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895)
+- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069)
 
   ------------------------------------------------------------------------------
 
-  **Форма вызова [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62895):**
+  **Форма вызова [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71069):**
 
   ```lm2
   image\libwebp\WebPGetDemuxVersion()
@@ -257,9 +257,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_63dd141c89e87558).
 
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257)
+- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687)
 
-  **Форма вызова [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2257):**
+  **Форма вызова [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2687):**
 
   ```lm2
   image\gifdec\gd_close_gif(input_gif)
@@ -271,11 +271,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_4de055fe79192dc9).
 
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249)
+- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679)
 
   Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
 
-  **Форма вызова [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2249):**
+  **Форма вызова [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2679):**
 
   ```lm2
   image\gifdec\gd_get_frame(input_gif)
@@ -287,9 +287,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_d4936fc32c91ea9e).
 
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227)
+- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668)
 
-  **Форма вызова [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2227):**
+  **Форма вызова [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2668):**
 
   ```lm2
   image\gifdec\gd_is_bgcolor(input_gif input_color)
@@ -301,9 +301,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75).
 
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238)
+- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656)
 
-  **Форма вызова [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2238):**
+  **Форма вызова [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2656):**
 
   ```lm2
   image\gifdec\gd_render_frame(input_gif input_buffer)
@@ -315,9 +315,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_7201a249ce2ea2f3).
 
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262)
+- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692)
 
-  **Форма вызова [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2262):**
+  **Форма вызова [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2692):**
 
   ```lm2
   image\gifdec\gd_rewind(input_gif)
@@ -329,13 +329,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_873df9178571cf2c).
 
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010)
+- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336)
 
   Создайте object NSGIF.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L60010):**
+  **Форма вызова [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L67336):**
 
   ```lm2
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
@@ -347,11 +347,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_98e336c155c20086).
 
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142)
+- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542)
 
   Сообщите libnsgif, что все данные gif предоставлены.
 
-  **Форма вызова [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L60142):**
+  **Форма вызова [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L67542):**
 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
@@ -363,13 +363,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_246cd58d9ad18755).
 
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121)
+- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416)
 
   Сканируйте данные исходного изображения.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L60121):**
+  **Форма вызова [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L67416):**
 
   ```lm2
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
@@ -381,11 +381,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c56dfa10ef8b568).
 
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148)
+- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548)
 
   Освободите object NSGIF.
 
-  **Форма вызова [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L60148):**
+  **Форма вызова [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L67548):**
 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
@@ -397,13 +397,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f91738f806f53732).
 
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105)
+- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400)
 
   Приготовьтесь показать frame.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L60105):**
+  **Форма вызова [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L67400):**
 
   ```lm2
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
@@ -415,13 +415,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f79d51bb6df6f93e).
 
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056)
+- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350)
 
   Получите информацию о GIF из object `nsgif_t`.
 
   **Результат:** Информация о frame gif или NULL в случае ошибки.
 
-  **Форма вызова [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L60056):**
+  **Форма вызова [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L67350):**
 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
@@ -433,13 +433,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_033b2f8e2b6ab4f6).
 
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982)
+- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521)
 
   Получите информацию о GIF из object `nsgif_t`.
 
   **Результат:** Информация о gif или NULL в случае ошибки.
 
-  **Форма вызова [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L59982):**
+  **Форма вызова [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L67521):**
 
   ```lm2
   image\libnsgif\nsgif_get_info(input_gif)
@@ -451,11 +451,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_ee651b4a8b37800a).
 
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024)
+- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364)
 
   Получите глобальную цветовую палитру.
 
-  **Форма вызова [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L60024):**
+  **Форма вызова [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L67364):**
 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
@@ -467,13 +467,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7ced7007f6340456).
 
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042)
+- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382)
 
   Получите локальную цветовую палитру для frame.
 
   **Результат:** true, если возвращается палитра, в противном случае — false.
 
-  **Форма вызова [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L60042):**
+  **Форма вызова [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L67382):**
 
   ```lm2
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
@@ -485,13 +485,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc).
 
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133)
+- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533)
 
   Сбросьте анимацию GIF.
 
   **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
-  **Форма вызова [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L60133):**
+  **Форма вызова [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L67533):**
 
   ```lm2
   image\libnsgif\nsgif_reset(input_gif)
@@ -503,11 +503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_5acdbee38771f57c).
 
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070)
+- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430)
 
   Настройте обработку небольших задержек frame.
 
-  **Форма вызова [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L60070):**
+  **Форма вызова [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L67430):**
 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
@@ -519,13 +519,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_d009b30a7b436657).
 
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970)
+- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320)
 
   Преобразуйте method удаления в string.
 
   **Результат:** Строковое представление данного method утилизации.
 
-  **Форма вызова [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L59970):**
+  **Форма вызова [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L67320):**
 
   ```lm2
   image\libnsgif\nsgif_str_disposal(input_disposal)
@@ -537,13 +537,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c8edb29c9478e34).
 
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994)
+- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489)
 
   Преобразуйте error code в string.
 
   **Результат:** Строковое представление данного error code.
 
-  **Форма вызова [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L59994):**
+  **Форма вызова [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L67489):**
 
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
@@ -565,8 +565,8 @@
 ```lm2
 Examples:
     usage:
-        @c.gd_GIF: gif
-        c.lmx_graphics_gifdec_uint8_t_3_e57197659a: color
+        @image\gifdec\gd_GIF: gif
+        uint8_t_array_3_parameter: color
         return: int
         run:
             return: image\gd_is_bgcolor(gif color)
@@ -585,7 +585,7 @@ Examples:
 
 Проверка ожидает нативный результат: `1`.
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L50) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L64)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_gifdec.help.lm2#L65)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -599,11 +599,11 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850: gif
-        c.uint32_t: frame
-        c.lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0: table
+        @image\libnsgif\const_nsgif_t: gif
+        uint32_t: frame
+        image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
         @size_t: entries
-        return: c.bool
+        return: native_bool
         run:
             return: image\nsgif_local_palette(gif frame table entries)
 ```
@@ -629,7 +629,7 @@ Examples:
 | --- | --- |
 | Observe that the entries sentinel is unchanged when no local palette exists. | `123` |
 
-[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L86)
+[Пример LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L65) · [Проверка LMX](../../docs/core_catalog/bindings/netsurf_extra_libnsgif.help.lm2#L87)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -647,11 +647,11 @@ Examples:
 | `quality`, `localPalette`, `palSize` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `filePointer`, `filename`, `func`, `result` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812)
+- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072)
 
   гиф | состояние (возвращено из jo_gif_start)
 
-  **Форма вызова [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L59812):**
+  **Форма вызова [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L67072):**
 
   ```lm2
   image\jo_gif\jo_gif_end(input_gif)
@@ -663,11 +663,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_b51b879aeb0dccae).
 
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802)
+- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062)
 
   гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
 
-  **Форма вызова [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L59802):**
+  **Форма вызова [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L67062):**
 
   ```lm2
   image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -679,11 +679,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_d0152a072505d0ae).
 
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784)
+- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044)
 
   ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
 
-  **Форма вызова [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L59784):**
+  **Форма вызова [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L67044):**
 
   ```lm2
   image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
@@ -695,11 +695,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_004a3b6330597532).
 
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647)
+- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L64647):**
+  **Форма вызова [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L73087):**
 
   ```lm2
   image\msf_gif\msf_gif_begin(input_handle input_width input_height)
@@ -711,11 +711,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c).
 
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669)
+- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
   TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory. Если вы сомневаетесь в том, какой API использовать, сейчас вам следует использовать обычные (не файловые) function, описанные выше. Для удобства подпись MsfGifFileWriteFunc соответствует fwrite, поэтому вы можете использовать файл C API следующим образом: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&ручка); fзакрыть (фп); Если вы используете собственную function записи файла, вы должны позаботиться о том, чтобы возвращать те же значения, которые возвращает fwrite(). Обратите внимание, что все три function потенциально будут записывать данные в файл.
 
-  **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L64669):**
+  **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -727,12 +727,12 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e2465970a924a42c).
 
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718)
+- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158)
 
   **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
   Вы несете ответственность за его освобождение через `msf_gif_free()`.
 
-  **Форма вызова [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64718):**
+  **Форма вызова [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L73158):**
 
   ```lm2
   image\msf_gif\msf_gif_end(input_handle)
@@ -744,9 +744,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e362bf5394bf3291).
 
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727)
+- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167)
 
-  **Форма вызова [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L64727):**
+  **Форма вызова [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L73167):**
 
   ```lm2
   image\msf_gif\msf_gif_end_to_file(input_handle)
@@ -758,11 +758,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_bfd93ef75c1c7915).
 
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697)
+- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-  **Форма вызова [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64697):**
+  **Форма вызова [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L73137):**
 
   ```lm2
   image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -774,9 +774,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_3ceab790ef2a7849).
 
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706)
+- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146)
 
-  **Форма вызова [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L64706):**
+  **Форма вызова [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L73146):**
 
   ```lm2
   image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -788,9 +788,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_9736a133ad7c4c13).
 
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632)
+- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062)
 
-  **Форма вызова [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L64632):**
+  **Форма вызова [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L73062):**
 
   ```lm2
   image\msf_gif\msf_gif_free(input_result)
@@ -812,12 +812,12 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.lmx_media_jo_gif_readonly_char_ba6cb8fedb: filename
-        c.short: width
-        c.short: height
-        c.short: repeat
+        const_char_ptr: filename
+        short: width
+        short: height
+        short: repeat
         int: palSize
-        return: c.jo_gif_t
+        return: image\jo_gif\jo_gif_t
         run:
             return: image\jo_gif_start(filename width height repeat palSize)
 ```
@@ -848,7 +848,7 @@ Examples:
 | Decode file header bytes 8..9 as little-endian height. | `16` |
 | The last output byte after jo_gif_end is GIF trailer 0x3b. | `59` |
 
-[Пример LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L77) · [Проверка LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L118)
+[Пример LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L78) · [Проверка LMX](../../docs/core_catalog/bindings/media_jo_gif.help.lm2#L119)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -862,7 +862,7 @@ Examples:
 ```lm2
 Examples:
     usage:
-        @c.MsfGifState: handle
+        @image\msf_gif\MsfGifState: handle
         int: width
         int: height
         return: int
@@ -893,7 +893,7 @@ Examples:
 | Decode header bytes 6..7 as little-endian unsigned width. | `16` |
 | Decode header bytes 8..9 as little-endian unsigned height. | `16` |
 
-[Пример LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L64) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L97)
+[Пример LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L65) · [Проверка LMX](../../docs/core_catalog/bindings/graphics_msf_gif.help.lm2#L98)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -906,7 +906,7 @@ Examples:
 | --- | --- |
 | `webp_data`, `src`, `dst` | Описание массива байтов WebP; src читается при копировании, dst получает собственную копию. Clear освобождает данные выбранного описания. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036)
+- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220)
 
   Очищает содержимое object 'webp_data' путем вызова WebPFree(). Не освобождает сам object.
 
@@ -930,7 +930,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L63036):**
+  **Форма вызова [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L71220):**
 
   ```lm2
   image\libwebp\WebPDataClear(input_webp_data)
@@ -942,11 +942,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_33279b1754e93e04).
 
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333)
+- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608)
 
   Выделяет необходимое пространство для 'dst' и копирует содержимое 'src'. Возвращает true в случае успеха.
 
-  **Форма вызова [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L61333):**
+  **Форма вызова [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L70608):**
 
   ```lm2
   image\libwebp\WebPDataCopy(input_src input_dst)
@@ -958,7 +958,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7144bfcf73b1bf73).
 
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042)
+- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226)
 
   Инициализирует содержимое object 'webp_data' значениями по умолчанию.
 
@@ -982,7 +982,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L63042):**
+  **Форма вызова [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L71226):**
 
   ```lm2
   image\libwebp\WebPDataInit(input_webp_data)
@@ -1008,7 +1008,7 @@ Examples:
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Номер кадра/части, идентификатор части и место для её описания или количества. |
 | `params`, `flags`, `copy_data` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908)
+- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082)
 
   ------------------------------------------------------------------------------
 
@@ -1032,7 +1032,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L62908):**
+  **Форма вызова [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L71082):**
 
   ```lm2
   image\libwebp\WebPGetMuxVersion()
@@ -1044,7 +1044,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_876e6ad063c417b6).
 
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618)
+- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198)
 
   Собирает все фрагменты в format WebP RIFF и возвращает в format 'assembled_data'. Эта function также проверяет object мультиплексора. Примечание. Содержимое 'assembled_data' будет проигнорировано и перезаписано. Кроме того, содержимое 'assembled_data' выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). Всегда безопасно вызывать WebPDataClear() по возвращении, даже в случае ошибки. parameter: mux - object (вход/выход), фрагменты которого должны быть собраны. assembled_data - (out) assembled данные WebP.
 
@@ -1073,7 +1073,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L62618):**
+  **Форма вызова [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198):**
 
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
@@ -1085,7 +1085,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_92cd8b0256c94397).
 
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287)
+- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562)
 
   Создает object мультиплексирования из необработанных данных, заданных в format WebP RIFF. parameter: битовый поток - (in) данные битового потока в format WebP RIFF copy_data - (in) value 1 указывает, что данные WILL копируются в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать в течение всего времени существования object мультиплексирования.
 
@@ -1112,7 +1112,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L61287):**
+  **Форма вызова [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L70562):**
 
   ```lm2
   image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
@@ -1124,11 +1124,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4e495e7a65bdb14b).
 
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303)
+- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578)
 
   ------------------------------------------------------------------------------ Создайте мультиплексный object из данных WebP-RIFF.
 
-  **Форма вызова [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L61303):**
+  **Форма вызова [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L70578):**
 
   ```lm2
   image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
@@ -1140,7 +1140,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c67f2c99f5ae8dc2).
 
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163)
+- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347)
 
   Удаляет object мультиплексирования. parameter: mux - object (вход/выход), который необходимо удалить.
 
@@ -1164,7 +1164,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L63163):**
+  **Форма вызова [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L71347):**
 
   ```lm2
   image\libwebp\WebPMuxDelete(input_mux)
@@ -1176,7 +1176,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4ae08005508cae8b).
 
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548)
+- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142)
 
   Удаляет чанк с заданным 'fourcc' из object мультиплексирования. parameter: mux - object (входной/выходной), из которого необходимо удалить чанк fourcc - (in) array символов, содержащий Fourcc чанка; например, "ICCP", "XMP ", "EXIF" и т. д.
 
@@ -1204,7 +1204,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L62548):**
+  **Форма вызова [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L70142):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
@@ -1216,7 +1216,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7b617a39a3d0712a).
 
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583)
+- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272)
 
   Удаляет frame из object мультиплексирования. nth=0 имеет особое значение — последняя позиция. parameter: mux - object (входной/выходной), из которого должен быть удален frame nth - (in) Позиция, из которой должен быть удален frame
 
@@ -1224,7 +1224,7 @@ Examples:
   WEBP_MUX_NOT_FOUND - . Если перед удалением в object мультиплексирования меньше n-ных frame.
   WEBP_MUX_OK - об успехе.
 
-  **Форма вызова [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L62583):**
+  **Форма вызова [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L70272):**
 
   ```lm2
   image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
@@ -1236,7 +1236,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b1f340c9d7d08b34).
 
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577)
+- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866)
 
   Получает parameter анимации из object мультиплексирования. parameter: mux — object (in), из которого извлекаются parameter анимации. params — parameter анимации (out), извлеченные из фрагмента ANIM.
 
@@ -1264,7 +1264,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L61577):**
+  **Форма вызова [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70866):**
 
   ```lm2
   image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
@@ -1276,7 +1276,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_0d295b5817b0c8a5).
 
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614)
+- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885)
 
   Получает размер холста из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого нужно получить размер холста, ширина — ширина холста (out), высота — высота холста (out).
 
@@ -1304,7 +1304,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L61614):**
+  **Форма вызова [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885):**
 
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
@@ -1316,7 +1316,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_2e8cb8d63b3f2d90).
 
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540)
+- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850)
 
   Получает ссылку на данные фрагмента с идентификатором 'fourcc' в object mux. Вызывающий код НЕ должен освобождать возвращённые данные. parameter: mux — (in) object, из которого извлекаются данные фрагмента; fourcc — (in) array символов с кодом fourcc фрагмента, например "ICCP", "XMP ", "EXIF"; chunk_data — (out) возвращаемые данные фрагмента.
 
@@ -1344,7 +1344,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L61540):**
+  **Форма вызова [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L70850):**
 
   ```lm2
   image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
@@ -1356,7 +1356,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_52e3cd93051553c8).
 
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595)
+- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904)
 
   Получает flag функций из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого должны быть извлечены функции, flag — (out) flag, указывающие, какие функции присутствуют в object мультиплексирования. Это будет OR с различными значениями flag. Enum 'WebPFeatureFlags' можно использовать для проверки отдельных значений flag.
 
@@ -1384,7 +1384,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L61595):**
+  **Форма вызова [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904):**
 
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
@@ -1396,7 +1396,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8f8c59b620975263).
 
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561)
+- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925)
 
   Получает n-й frame из object мультиплексирования. Содержимое «frame->bitstream» выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). nth=0 имеет особое значение — последняя позиция. parameter: mux — object (in), из которого должна быть получена информация nth — index (in) frame в frame object мультиплексирования — (out) данные возвращенного frame
 
@@ -1426,7 +1426,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L61561):**
+  **Форма вызова [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L70925):**
 
   ```lm2
   image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
@@ -1438,7 +1438,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_546caf516e3a1cb7).
 
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873)
+- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092)
 
   Создает пустой object мультиплексирования.
 
@@ -1465,7 +1465,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L62873):**
+  **Форма вызова [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L71092):**
 
   ```lm2
   image\libwebp\WebPMuxNew()
@@ -1477,7 +1477,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_98e2050dd796478f).
 
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520)
+- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829)
 
   Получает количество фрагментов с заданным 'id' в object мультиплексирования. parameter: mux - object (in), из которого должна быть получена информация. id - идентификатор чанка (in), указывающий type чанка. num_elements - (out) Количество чанков с заданным идентификатором чанка.
 
@@ -1504,7 +1504,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L61520):**
+  **Форма вызова [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L70829):**
 
   ```lm2
   image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
@@ -1516,7 +1516,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_553417cff9b70485).
 
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531)
+- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256)
 
   Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in). Значение copy_data - (in)  1 указывает, что данные WILL будут скопированы в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
 
@@ -1544,7 +1544,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L62531):**
+  **Форма вызова [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256):**
 
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
@@ -1556,7 +1556,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b86c576fa2d14c62).
 
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511)
+- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235)
 
   Устанавливает parameter анимации в object мультиплексирования. Все существующие фрагменты ANIM будут удалены. parameter: mux - object (вход/выход), в котором должен быть установлен/добавлен чанк ANIM params - parameter анимации (in).
 
@@ -1584,7 +1584,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L62511):**
+  **Форма вызова [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L70235):**
 
   ```lm2
   image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
@@ -1596,13 +1596,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_e2f8107d9aa69ed5).
 
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600)
+- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180)
 
   ------------------------------------------------------------------------------ Разные утилиты.
 
   **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор NULL; или ширина или высота недействительны или выходят за пределы WEBP_MUX_OK — в случае успеха.
 
-  **Форма вызова [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L62600):**
+  **Форма вызова [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70180):**
 
   ```lm2
   image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
@@ -1614,7 +1614,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_71108fe4dc023c97).
 
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567)
+- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163)
 
   ------------------------------------------------------------------------------ Фрагменты, не являющиеся изображениями.
 
@@ -1642,7 +1642,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L62567):**
+  **Форма вызова [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L70163):**
 
   ```lm2
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
@@ -1654,7 +1654,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_55e09cd02e043d3a).
 
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495)
+- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219)
 
   Задаёт изображение без анимации в mux object. Примечание: все существующие изображения, включая frames, будут удалены. Parameters: mux - (in/out) object, в котором нужно задать изображение; bitstream - (in) может быть raw VP8/VP8L bitstream либо WebP-файлом с одним изображением без анимации; copy_data - (in) значение 1 означает обязательное копирование данных (WILL) в mux object, а значение 0 — отсутствие копирования. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
 
@@ -1682,7 +1682,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause AND LicenseRef-WebM-Patent-Grant. Пример не запускался (NOT_RUN). Условия запуска: WebP-файлы пользователя и параметры командной строки; выходные файлы задаются явными аргументами.
 
-  **Форма вызова [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L62495):**
+  **Форма вызова [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219):**
 
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
@@ -1694,9 +1694,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7fc335f32bad84).
 
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129)
+- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283)
 
-  **Форма вызова [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L61129):**
+  **Форма вызова [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L69283):**
 
   ```lm2
   image\libwebp\WebPNewInternal(input_arg1)
@@ -1720,9 +1720,9 @@ Examples:
 | `color` | Упакованный цвет рамки. |
 | `thiccness` | Толщина рамки в пикселях. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185)
+- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581)
 
-  **Форма вызова [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L65185):**
+  **Форма вызова [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L73581):**
 
   ```lm2
   image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)

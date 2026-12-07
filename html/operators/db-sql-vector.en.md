@@ -10,7 +10,7 @@ Group: `db\sql\vector`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L26070) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
+| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L31534) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
 
 <a id="purpose-operations"></a>
 ## Vector search in SQL
@@ -21,9 +21,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | The SQLite connection in which to register the extension, error-message storage and the API table SQLite supplies to the entry point. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L26082)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31556)
 
-  **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L26082):**
+  **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31556):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -35,9 +35,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f).
 
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L26089)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563)
 
-  **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L26089):**
+  **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31563):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -49,9 +49,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_5cbd69000ecd14bb).
 
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L26096)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31570)
 
-  **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L26096):**
+  **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31570):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
@@ -73,9 +73,9 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.sqlite3: db
+        @db\sql\vector\sqlite_vec\sqlite3: db
         @@char: pzErrMsg
-        c.lmx_sqlite_vec_sqlite_vec_readonly_sqlite3_api_routines_ac96073df2: pApi
+        @db\sql\vector\sqlite_vec\const_sqlite3_api_routines: pApi
         return: int
         run:
             return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
@@ -103,6 +103,6 @@ The check observes the result and output data:
 | --- | --- |
 | After successful registration, execute SELECT vec_distance_l2('[0,0]', '[3,4]') synchronously on the SAME admitted SQLite connection and return its actual scalar result. Finalize the statement on both success and failure; propagate query failures. Do not return a precomputed distance. | `5.0` |
 
-[LMX example](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L61) · [LMX test](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L82)
+[LMX example](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L62) · [LMX test](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L83)
 
 Test execution status: `NOT_RUN`.

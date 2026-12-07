@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -22,9 +24,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * sr
 
 Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
 
-**Native result:** `utf8_nonnull utf8_pure int`.
+**Нативный результат:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова [`utf8casecmp`](../text.lm2#L10209):**
+**Форма вызова [`utf8casecmp`](../text.lm2#L12030):**
 
 ```lm2
 text\utf8\utf8casecmp(input_src1 input_src2)
@@ -42,8 +44,10 @@ text\utf8\utf8casecmp(input_src1 input_src2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `haystack` | `@const_utf8_int8_t` | — |
+| `needle` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -51,9 +55,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_i
 
 Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8casestr`](../text.lm2#L10190):**
+**Форма вызова [`utf8casestr`](../text.lm2#L12011):**
 
 ```lm2
 text\utf8\utf8casestr(input_haystack input_needle)
@@ -71,8 +75,10 @@ text\utf8\utf8casestr(input_haystack input_needle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -80,9 +86,9 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst ,
 
 Добавьте string utf8 src к string utf8 dst.
 
-**Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8cat`](../text.lm2#L10560):**
+**Форма вызова [`utf8cat`](../text.lm2#L11965):**
 
 ```lm2
 text\utf8\utf8cat(input_dst input_src)
@@ -100,9 +106,11 @@ text\utf8\utf8cat(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.utf8_int8_t` | — |
-| `chr` | `c.utf8_int32_t` | — |
+| `str` | `@utf8_int8_t` | — |
+| `chr` | `utf8_int32_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )
@@ -110,9 +118,9 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8
 
 Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
 
-**Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8catcodepoint`](../text.lm2#L10598):**
+**Форма вызова [`utf8catcodepoint`](../text.lm2#L11952):**
 
 ```lm2
 text\utf8\utf8catcodepoint(input_str input_chr input_n)
@@ -130,8 +138,10 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `chr` | `c.utf8_int32_t` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )
@@ -139,9 +149,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_
 
 Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8chr`](../text.lm2#L10422):**
+**Форма вызова [`utf8chr`](../text.lm2#L11905):**
 
 ```lm2
 text\utf8\utf8chr(input_src input_chr)
@@ -159,8 +169,10 @@ text\utf8\utf8chr(input_src input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
@@ -168,9 +180,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 ,
 
 Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
 
-**Native result:** `utf8_nonnull utf8_pure int`.
+**Нативный результат:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова [`utf8cmp`](../text.lm2#L10216):**
+**Форма вызова [`utf8cmp`](../text.lm2#L12037):**
 
 ```lm2
 text\utf8\utf8cmp(input_src1 input_src2)
@@ -188,8 +200,10 @@ text\utf8\utf8cmp(input_src1 input_src2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
-| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -197,9 +211,9 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * 
 
 Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
 
-**Native result:** `utf8_nonnull utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_int8_t *`.
 
-**Форма вызова [`utf8codepoint`](../text.lm2#L10513):**
+**Форма вызова [`utf8codepoint`](../text.lm2#L11782):**
 
 ```lm2
 text\utf8\utf8codepoint(input_str input_out_codepoint)
@@ -217,7 +231,9 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )
@@ -225,9 +241,9 @@ utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t *
 
 Вычисляет размер следующего кода utf8 в str.
 
-**Native result:** `utf8_nonnull size_t`.
+**Нативный результат:** `utf8_nonnull size_t`.
 
-**Форма вызова [`utf8codepointcalcsize`](../text.lm2#L10276):**
+**Форма вызова [`utf8codepointcalcsize`](../text.lm2#L12107):**
 
 ```lm2
 text\utf8\utf8codepointcalcsize(input_str)
@@ -245,7 +261,9 @@ text\utf8\utf8codepointcalcsize(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
@@ -253,9 +271,9 @@ utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
 
 Возвращает размер заданной кодовой точки в byte.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`utf8codepointsize`](../text.lm2#L10352):**
+**Форма вызова [`utf8codepointsize`](../text.lm2#L12186):**
 
 ```lm2
 text\utf8\utf8codepointsize(input_chr)
@@ -273,14 +291,16 @@ text\utf8\utf8codepointsize(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_constexpr14_impl_int`.
 
 ```c
 utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
 ```
 
-**Native result:** `utf8_constexpr14_impl int`.
+**Нативный результат:** `utf8_constexpr14_impl int`.
 
 **Форма вызова `utf8coll`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -296,8 +316,10 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
@@ -305,9 +327,9 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst ,
 
 Скопируйте string utf8 src в memory, выделенную в dst.
 
-**Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8cpy`](../text.lm2#L10567):**
+**Форма вызова [`utf8cpy`](../text.lm2#L11972):**
 
 ```lm2
 text\utf8\utf8cpy(input_dst input_src)
@@ -325,8 +347,10 @@ text\utf8\utf8cpy(input_dst input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `reject` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `reject` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )
@@ -334,9 +358,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * sr
 
 Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8cspn`](../text.lm2#L10242):**
+**Форма вызова [`utf8cspn`](../text.lm2#L12063):**
 
 ```lm2
 text\utf8\utf8cspn(input_src input_reject)
@@ -354,7 +378,9 @@ text\utf8\utf8cspn(input_src input_reject)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
@@ -362,9 +388,9 @@ utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
 
 Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
 
-**Native result:** `utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8dup`](../text.lm2#L10253):**
+**Форма вызова [`utf8dup`](../text.lm2#L12074):**
 
 ```lm2
 text\utf8\utf8dup(input_src)
@@ -382,9 +408,11 @@ text\utf8\utf8dup(input_src)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
-| `user_data` | `@c.utf8_int8_t` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `alloc_func_ptr` | `utf8dup_ex_alloc_func_ptr_callback` | — |
+| `user_data` | `@utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -392,9 +420,9 @@ utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( *
 
 Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
 
-**Native result:** `utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8dup_ex`](../text.lm2#L10384):**
+**Форма вызова [`utf8dup_ex`](../text.lm2#L11921):**
 
 ```lm2
 text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
@@ -412,13 +440,15 @@ text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_constexpr14_impl_utf8_int8_t`.
 
 ```c
 utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 ```
 
-**Native result:** `utf8_constexpr14_impl utf8_int8_t *`.
+**Нативный результат:** `utf8_constexpr14_impl utf8_int8_t *`.
 
 **Форма вызова `utf8fry`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -434,7 +464,9 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
@@ -442,9 +474,9 @@ utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
 
 Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`utf8islower`](../text.lm2#L10336):**
+**Форма вызова [`utf8islower`](../text.lm2#L12170):**
 
 ```lm2
 text\utf8\utf8islower(input_chr)
@@ -462,7 +494,9 @@ text\utf8\utf8islower(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `chr` | `c.utf8_int32_t` | — |
+| `chr` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
@@ -470,9 +504,9 @@ utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
 
 Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`utf8isupper`](../text.lm2#L10342):**
+**Форма вызова [`utf8isupper`](../text.lm2#L12176):**
 
 ```lm2
 text\utf8\utf8isupper(input_chr)
@@ -490,7 +524,9 @@ text\utf8\utf8isupper(input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )
@@ -498,9 +534,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str
 
 Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8len`](../text.lm2#L10286):**
+**Форма вызова [`utf8len`](../text.lm2#L12117):**
 
 ```lm2
 text\utf8\utf8len(input_str)
@@ -518,7 +554,9 @@ text\utf8\utf8len(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_weak_void`.
 
 ```c
 utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
@@ -526,9 +564,9 @@ utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
 
 Преобразуйте данную string во все кодовые точки нижнего регистра.
 
-**Native result:** `utf8_nonnull utf8_weak void`.
+**Нативный результат:** `utf8_nonnull utf8_weak void`.
 
-**Форма вызова [`utf8lwr`](../text.lm2#L10319):**
+**Форма вызова [`utf8lwr`](../text.lm2#L12243):**
 
 ```lm2
 text\utf8\utf8lwr(input_str)
@@ -546,7 +584,9 @@ text\utf8\utf8lwr(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `utf8_int32_t`.
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
@@ -554,9 +594,9 @@ utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
 
 Если возможно, используйте строчные буквы кода.
 
-**Native result:** `utf8_int32_t`.
+**Нативный результат:** `utf8_int32_t`.
 
-**Форма вызова [`utf8lwrcodepoint`](../text.lm2#L10362):**
+**Форма вызова [`utf8lwrcodepoint`](../text.lm2#L12196):**
 
 ```lm2
 text\utf8\utf8lwrcodepoint(input_cp)
@@ -574,8 +614,10 @@ text\utf8\utf8lwrcodepoint(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `@c.utf8_int8_t` | — |
-| `replacement` | `c.lmx_text_paths_utf8_readonly_utf8_int32_t_be9c6dec25` | — |
+| `str` | `@utf8_int8_t` | — |
+| `replacement` | `const_utf8_int32_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_weak_int`.
 
 ```c
 utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )
@@ -583,9 +625,9 @@ utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_
 
 Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
 
-**Native result:** `utf8_nonnull utf8_weak int`.
+**Нативный результат:** `utf8_nonnull utf8_weak int`.
 
-**Форма вызова [`utf8makevalid`](../text.lm2#L10581):**
+**Форма вызова [`utf8makevalid`](../text.lm2#L11935):**
 
 ```lm2
 text\utf8\utf8makevalid(input_str input_replacement)
@@ -603,9 +645,11 @@ text\utf8\utf8makevalid(input_str input_replacement)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -613,9 +657,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * s
 
 Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
 
-**Native result:** `utf8_nonnull utf8_pure int`.
+**Нативный результат:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова [`utf8ncasecmp`](../text.lm2#L10400):**
+**Форма вызова [`utf8ncasecmp`](../text.lm2#L11819):**
 
 ```lm2
 text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
@@ -633,9 +677,11 @@ text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -643,9 +689,9 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst 
 
 Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
 
-**Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8ncat`](../text.lm2#L10537):**
+**Форма вызова [`utf8ncat`](../text.lm2#L11988):**
 
 ```lm2
 text\utf8\utf8ncat(input_dst input_src input_n)
@@ -663,9 +709,11 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src1` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `src2` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src1` | `@const_utf8_int8_t` | — |
+| `src2` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_int`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
@@ -673,9 +721,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 
 
 Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
 
-**Native result:** `utf8_nonnull utf8_pure int`.
+**Нативный результат:** `utf8_nonnull utf8_pure int`.
 
-**Форма вызова [`utf8ncmp`](../text.lm2#L10409):**
+**Форма вызова [`utf8ncmp`](../text.lm2#L11828):**
 
 ```lm2
 text\utf8\utf8ncmp(input_src1 input_src2 input_n)
@@ -693,9 +741,11 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dst` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
+| `dst` | `utf8_int8_t_ptr_utf8_restrict` | — |
+| `src` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
@@ -703,9 +753,9 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst 
 
 Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
 
-**Native result:** `utf8_nonnull utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8ncpy`](../text.lm2#L10547):**
+**Форма вызова [`utf8ncpy`](../text.lm2#L11998):**
 
 ```lm2
 text\utf8\utf8ncpy(input_dst input_src input_n)
@@ -723,8 +773,10 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
@@ -734,9 +786,9 @@ utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
 
 Возвращает новую string в случае успеха, в противном случае — 0.
 
-**Native result:** `utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8ndup`](../text.lm2#L10449):**
+**Форма вызова [`utf8ndup`](../text.lm2#L11842):**
 
 ```lm2
 text\utf8\utf8ndup(input_src input_n)
@@ -754,10 +806,12 @@ text\utf8\utf8ndup(input_src input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
-| `alloc_func_ptr` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_int8_t_size_t_ecb2704dbb` | — |
-| `user_data` | `@c.utf8_int8_t` | — |
+| `alloc_func_ptr` | `utf8ndup_ex_alloc_func_ptr_callback` | — |
+| `user_data` | `@utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_weak_utf8_int8_t`.
 
 ```c
 utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
@@ -767,9 +821,9 @@ utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_
 
 Возвращает новую string в случае успеха, в противном случае — 0.
 
-**Native result:** `utf8_weak utf8_int8_t *`.
+**Нативный результат:** `utf8_weak utf8_int8_t *`.
 
-**Форма вызова [`utf8ndup_ex`](../text.lm2#L10499):**
+**Форма вызова [`utf8ndup_ex`](../text.lm2#L11892):**
 
 ```lm2
 text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
@@ -787,8 +841,10 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )
@@ -796,9 +852,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * st
 
 Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8nlen`](../text.lm2#L10461):**
+**Форма вызова [`utf8nlen`](../text.lm2#L11866):**
 
 ```lm2
 text\utf8\utf8nlen(input_str input_n)
@@ -816,8 +872,10 @@ text\utf8\utf8nlen(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )
@@ -825,9 +883,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_
 
 Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8nsize_lazy`](../text.lm2#L10469):**
+**Форма вызова [`utf8nsize_lazy`](../text.lm2#L11874):**
 
 ```lm2
 text\utf8\utf8nsize_lazy(input_str input_n)
@@ -845,8 +903,10 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
 | `n` | `size_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )
@@ -854,9 +914,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_in
 
 Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8nvalid`](../text.lm2#L10481):**
+**Форма вызова [`utf8nvalid`](../text.lm2#L11854):**
 
 ```lm2
 text\utf8\utf8nvalid(input_str input_n)
@@ -874,8 +934,10 @@ text\utf8\utf8nvalid(input_str input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+| `accept` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )
@@ -883,9 +945,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8
 
 Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8pbrk`](../text.lm2#L10266):**
+**Форма вызова [`utf8pbrk`](../text.lm2#L12087):**
 
 ```lm2
 text\utf8\utf8pbrk(input_str input_accept)
@@ -903,8 +965,10 @@ text\utf8\utf8pbrk(input_str input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
 | `chr` | `int` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )
@@ -912,9 +976,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8
 
 Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8rchr`](../text.lm2#L10435):**
+**Форма вызова [`utf8rchr`](../text.lm2#L11803):**
 
 ```lm2
 text\utf8\utf8rchr(input_src input_chr)
@@ -932,8 +996,10 @@ text\utf8\utf8rchr(input_src input_chr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_utf8_restrict_f6152d184c` | — |
-| `out_codepoint` | `c.lmx_text_paths_utf8_utf8_int32_t_utf8_restrict_fb09d07712` | — |
+| `str` | `const_utf8_int8_t_ptr_utf8_restrict` | — |
+| `out_codepoint` | `utf8_int32_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
@@ -941,9 +1007,9 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t *
 
 Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
 
-**Native result:** `utf8_nonnull utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_int8_t *`.
 
-**Форма вызова [`utf8rcodepoint`](../text.lm2#L10521):**
+**Форма вызова [`utf8rcodepoint`](../text.lm2#L11790):**
 
 ```lm2
 text\utf8\utf8rcodepoint(input_str input_out_codepoint)
@@ -961,7 +1027,9 @@ text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )
@@ -969,9 +1037,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * st
 
 Количество byte в string utf8 str, включая нулевой завершающий byte.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8size`](../text.lm2#L10292):**
+**Форма вызова [`utf8size`](../text.lm2#L12123):**
 
 ```lm2
 text\utf8\utf8size(input_str)
@@ -989,7 +1057,9 @@ text\utf8\utf8size(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )
@@ -997,9 +1067,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t
 
 Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8size_lazy`](../text.lm2#L10298):**
+**Форма вызова [`utf8size_lazy`](../text.lm2#L12129):**
 
 ```lm2
 text\utf8\utf8size_lazy(input_str)
@@ -1017,8 +1087,10 @@ text\utf8\utf8size_lazy(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `src` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `accept` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `src` | `@const_utf8_int8_t` | — |
+| `accept` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_pure_size_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )
@@ -1026,9 +1098,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src
 
 Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
 
-**Native result:** `utf8_nonnull utf8_pure size_t`.
+**Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
-**Форма вызова [`utf8spn`](../text.lm2#L10229):**
+**Форма вызова [`utf8spn`](../text.lm2#L12050):**
 
 ```lm2
 text\utf8\utf8spn(input_src input_accept)
@@ -1046,8 +1118,10 @@ text\utf8\utf8spn(input_src input_accept)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `haystack` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
-| `needle` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `haystack` | `@const_utf8_int8_t` | — |
+| `needle` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
@@ -1055,9 +1129,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_
 
 Положение иглы string utf8 в стоге сена string utf8.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8str`](../text.lm2#L10197):**
+**Форма вызова [`utf8str`](../text.lm2#L12018):**
 
 ```lm2
 text\utf8\utf8str(input_haystack input_needle)
@@ -1075,7 +1149,9 @@ text\utf8\utf8str(input_haystack input_needle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_utf8_int8_t_utf8_restrict_dd885451ca` | — |
+| `str` | `utf8_int8_t_ptr_utf8_restrict` | — |
+
+**Тип результата LMX:** `utf8_nonnull_utf8_weak_void`.
 
 ```c
 utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
@@ -1083,9 +1159,9 @@ utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
 
 Преобразуйте данную string во все кодовые точки в верхнем регистре.
 
-**Native result:** `utf8_nonnull utf8_weak void`.
+**Нативный результат:** `utf8_nonnull utf8_weak void`.
 
-**Форма вызова [`utf8upr`](../text.lm2#L10325):**
+**Форма вызова [`utf8upr`](../text.lm2#L12249):**
 
 ```lm2
 text\utf8\utf8upr(input_str)
@@ -1103,7 +1179,9 @@ text\utf8\utf8upr(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cp` | `c.utf8_int32_t` | — |
+| `cp` | `utf8_int32_t` | — |
+
+**Тип результата LMX:** `utf8_int32_t`.
 
 ```c
 utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
@@ -1111,9 +1189,9 @@ utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
 
 Если возможно, используйте верхний регистр кода.
 
-**Native result:** `utf8_int32_t`.
+**Нативный результат:** `utf8_int32_t`.
 
-**Форма вызова [`utf8uprcodepoint`](../text.lm2#L10368):**
+**Форма вызова [`utf8uprcodepoint`](../text.lm2#L12202):**
 
 ```lm2
 text\utf8\utf8uprcodepoint(input_cp)
@@ -1131,7 +1209,9 @@ text\utf8\utf8uprcodepoint(input_cp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_utf8_readonly_utf8_int8_t_f75877e532` | — |
+| `str` | `@const_utf8_int8_t` | — |
+
+**Тип результата LMX:** `@utf8_nonnull_utf8_pure_utf8_int8_t`.
 
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )
@@ -1139,9 +1219,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int
 
 Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
 
-**Native result:** `utf8_nonnull utf8_pure utf8_int8_t *`.
+**Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
-**Форма вызова [`utf8valid`](../text.lm2#L10308):**
+**Форма вызова [`utf8valid`](../text.lm2#L12097):**
 
 ```lm2
 text\utf8\utf8valid(input_str)

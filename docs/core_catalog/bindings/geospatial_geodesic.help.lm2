@@ -4,6 +4,7 @@ C99Help_geospatial_geodesic:
     []char: component "geospatial:geodesic"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/geospatial_geodesic.lmx"
     []char: methodGuide "help/geospatial_geodesic.md#method-capi_526003efb9fc7595"
     Brief:
@@ -13,8 +14,8 @@ C99Help_geospatial_geodesic:
         []char: nativeSymbol "geod_geninverse"
         []char: cDeclaration "double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )"
         []char: nativeResult "double GEOD_DLL"
-        []char: resultModel "c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3"
-        []char: adapterResult "c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3"
+        []char: resultModel "double_GEOD_DLL"
+        []char: adapterResult "double_GEOD_DLL"
         []char: version "2.2"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -78,11 +79,11 @@ C99Help_geospatial_geodesic:
             []char: meaning "Admitted null double pointer; area is not requested."
     ---
     Contracts:
-        ObserveDistanceMeters :: (c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: input0; double: input1; double: input2; double: input3; double: input4; @double: input5; @double: input6; @double: input7; @double: input8; @double: input9; @double: input10; @double: input11; c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3: nativeResult; return: double)
+        ObserveDistanceMeters :: (@geo\geodesic\const_struct_geod_geodesic: input0; double: input1; double: input2; double: input3; double: input4; @double: input5; @double: input6; @double: input7; @double: input8; @double: input9; @double: input10; @double: input11; geo\geodesic\double_GEOD_DLL: nativeResult; return: double)
     ---
     Examples:
         usage:
-            c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
+            @geo\geodesic\const_struct_geod_geodesic: g
             double: lat1
             double: lon1
             double: lat2
@@ -94,7 +95,7 @@ C99Help_geospatial_geodesic:
             @double: pM12
             @double: pM21
             @double: pS12
-            return: c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3
+            return: geo\geodesic\double_GEOD_DLL
             run:
                 return: geo\geod_geninverse(g lat1 lon1 lat2 lon2 ps12 pazi1 pazi2 pm12 pM12 pM21 pS12)
     ---
@@ -111,7 +112,7 @@ C99Help_geospatial_geodesic:
             []char: resultType "double"
             []char: expected "0.0"
         behavior:
-            c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: g
+            @geo\geodesic\const_struct_geod_geodesic: g
             double: lat1
             double: lon1
             double: lat2
@@ -128,7 +129,7 @@ C99Help_geospatial_geodesic:
             check:
                 throws: copy(@observeDistanceMeters\throws)
                 @C99Help_geospatial_geodesic\Contracts\ObserveDistanceMeters: savedDistanceMeters observeDistanceMeters
-                c.lmx_geospatial_geodesic_readonly_struct_geod_geodesic_eacda22a75: input00_00 g
+                @geo\geodesic\const_struct_geod_geodesic: input00_00 g
                 double: input00_01 lat1
                 double: input00_02 lon1
                 double: input00_03 lat2
@@ -140,7 +141,7 @@ C99Help_geospatial_geodesic:
                 @double: input00_09 pM12
                 @double: input00_10 pM21
                 @double: input00_11 pS12
-                c.lmx_geospatial_geodesic_double_GEOD_DLL_6f5ede81f3: actual00 C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
+                geo\geodesic\double_GEOD_DLL: actual00 C99Help_geospatial_geodesic\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11)
                 if: actual00 != (0.0)
                     return: 0
                 double: observed0DistanceMeters savedDistanceMeters(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07 input00_08 input00_09 input00_10 input00_11 actual00)

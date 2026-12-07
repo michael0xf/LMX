@@ -4,6 +4,7 @@ C99Help_media_libwebp:
     []char: component "media:libwebp"
     []char: revision "2026-12-06"
     []char: adapterFile "image.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/media_libwebp.lmx"
     []char: methodGuide "help/media_libwebp.md#method-capi_b4fa37c89c11a23d"
     Brief:

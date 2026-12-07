@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L604) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2466) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7227) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L644) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2566) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7597) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
 
 <a id="purpose-write"></a>
 ## Кодирование и запись
@@ -26,11 +26,11 @@
 | `writer`, `ctx` | Контекст кодирования/декодирования, reader/writer или текущая позиция обхода. Каждый объект продолжают операциями того формата, для которого он создан. |
 | `size`, `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document\binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1428)
+- [`document\binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1835)
 
   Записывает карту в бэкэнд.
 
-  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1428):**
+  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1835):**
 
   ```lm2
   document\binary\cmp\cmp_write_map(input_ctx input_size)
@@ -42,9 +42,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_587d1535266d2638).
 
-- [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371)
+- [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1778)
 
-  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1371):**
+  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1778):**
 
   ```lm2
   document\binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -56,9 +56,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_24493c349a6ed228).
 
-- [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434)
+- [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1841)
 
-  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1434):**
+  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1841):**
 
   ```lm2
   document\binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -70,11 +70,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_dd7be8ae41042fa6).
 
-- [`document\binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6524)
+- [`document\binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6786)
 
   Завершает запись array.
 
-  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6524):**
+  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6786):**
 
   ```lm2
   document\binary\mpack\mpack_finish_array(input_writer)
@@ -86,11 +86,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d71cbb29de71125c).
 
-- [`document\binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6542)
+- [`document\binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6804)
 
   Заканчивает писать карту.
 
-  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6542):**
+  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6804):**
 
   ```lm2
   document\binary\mpack\mpack_finish_map(input_writer)
@@ -102,11 +102,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9e61dcedef2fc997).
 
-- [`document\binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5619)
+- [`document\binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5423)
 
   Открывает array.
 
-  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5619):**
+  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5423):**
 
   ```lm2
   document\binary\mpack\mpack_start_array(input_writer input_count)
@@ -118,11 +118,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fb45552f692c8c72).
 
-- [`document\binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5634)
+- [`document\binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5438)
 
   Открывает карту.
 
-  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5634):**
+  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5438):**
 
   ```lm2
   document\binary\mpack\mpack_start_map(input_writer input_count)
@@ -142,9 +142,9 @@
 | `value`, `val`, `b`, `data` | Значение для кодирования: число, boolean, текст или байтовый диапазон. Длину текстового/байтового буфера передают в предусмотренном этим вариантом поле. |
 | `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584)
+- [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L851)
 
-  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L1584):**
+  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L851):**
 
   ```lm2
   document\binary\cmp\cmp_write_float(input_ctx input_f)
@@ -156,11 +156,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_03a5dad719bd7c3b).
 
-- [`document\binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L945)
+- [`document\binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L888)
 
   Записывает integer со знаком в серверную часть
 
-  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L945):**
+  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L888):**
 
   ```lm2
   document\binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -172,9 +172,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c92bc0c0b3b53402).
 
-- [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920)
+- [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L863)
 
-  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L920):**
+  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L863):**
 
   ```lm2
   document\binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -186,9 +186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1fbec8cea52790c4).
 
-- [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932)
+- [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L875)
 
-  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L932):**
+  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L875):**
 
   ```lm2
   document\binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -200,9 +200,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_25953c1b0b0d750b).
 
-- [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956)
+- [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L899)
 
-  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L956):**
+  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L899):**
 
   ```lm2
   document\binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -214,9 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3d24718fc35f3030).
 
-- [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974)
+- [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L917)
 
-  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L974):**
+  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L917):**
 
   ```lm2
   document\binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -228,9 +228,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_50867ca57f36e0f1).
 
-- [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348)
+- [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1755)
 
-  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1348):**
+  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1755):**
 
   ```lm2
   document\binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -242,9 +242,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_58d3858325613e12).
 
-- [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389)
+- [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1796)
 
-  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1389):**
+  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1796):**
 
   ```lm2
   document\binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -256,9 +256,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_21fdd4ba2f3b4552).
 
-- [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469)
+- [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1876)
 
-  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1469):**
+  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1876):**
 
   ```lm2
   document\binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -270,9 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_043abc8fada47c4b).
 
-- [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512)
+- [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1919)
 
-  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1512):**
+  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L1919):**
 
   ```lm2
   document\binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -284,11 +284,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cb8543a1759378ee).
 
-- [`document\binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1495)
+- [`document\binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1902)
 
   Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
-  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1495):**
+  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L1902):**
 
   ```lm2
   document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -300,11 +300,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ddda511c45fb181c).
 
-- [`document\binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1481)
+- [`document\binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1888)
 
   Записывает integer без знака на серверную часть
 
-  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1481):**
+  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L1888):**
 
   ```lm2
   document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
@@ -316,9 +316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_5ad8b72c153de5cf).
 
-- [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770)
+- [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3483)
 
-  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3770):**
+  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3483):**
 
   ```lm2
   document\binary\mpack\mpack_print_append(input_print input_data input_count)
@@ -330,9 +330,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09c5fbd06acc061d).
 
-- [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757)
+- [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3470)
 
-  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3757):**
+  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3470):**
 
   ```lm2
   document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
@@ -344,9 +344,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_efe7902cc6c20e57).
 
-- [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896)
+- [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3360)
 
-  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L5896):**
+  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3360):**
 
   ```lm2
   document\binary\mpack\mpack_store_double(input_p input_value)
@@ -358,9 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_29274a4e3c6cc227).
 
-- [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907)
+- [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3371)
 
-  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L5907):**
+  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3371):**
 
   ```lm2
   document\binary\mpack\mpack_store_float(input_p input_value)
@@ -372,9 +372,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25aa60895af49d20).
 
-- [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852)
+- [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3426)
 
-  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L5852):**
+  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3426):**
 
   ```lm2
   document\binary\mpack\mpack_store_u16(input_p input_val)
@@ -386,9 +386,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba6a49ea38e2fdb1).
 
-- [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863)
+- [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3437)
 
-  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L5863):**
+  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3437):**
 
   ```lm2
   document\binary\mpack\mpack_store_u32(input_p input_val)
@@ -400,9 +400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4a1f90953d74d6e5).
 
-- [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874)
+- [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3448)
 
-  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L5874):**
+  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3448):**
 
   ```lm2
   document\binary\mpack\mpack_store_u64(input_p input_val)
@@ -414,9 +414,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1353552cf7bf3d9).
 
-- [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885)
+- [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3459)
 
-  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L5885):**
+  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3459):**
 
   ```lm2
   document\binary\mpack\mpack_store_u8(input_p input_val)
@@ -428,11 +428,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2020525d38ffc6af).
 
-- [`document\binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5207)
+- [`document\binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5332)
 
   Записывает boolean значение.
 
-  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5207):**
+  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5332):**
 
   ```lm2
   document\binary\mpack\mpack_write_bool(input_writer input_value)
@@ -444,11 +444,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_835683f852b2a7d8).
 
-- [`document\binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5718)
+- [`document\binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5050)
 
   Пишет double.
 
-  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5718):**
+  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5050):**
 
   ```lm2
   document\binary\mpack\mpack_write_double(input_writer input_value)
@@ -460,11 +460,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7442950fa35fd528).
 
-- [`document\binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5730)
+- [`document\binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5062)
 
   Пишет float.
 
-  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5730):**
+  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5062):**
 
   ```lm2
   document\binary\mpack\mpack_write_float(input_writer input_value)
@@ -476,11 +476,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3e6baab94dd58df6).
 
-- [`document\binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5261)
+- [`document\binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5116)
 
   Записывает integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5261):**
+  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5116):**
 
   ```lm2
   document\binary\mpack\mpack_write_int(input_writer input_value)
@@ -492,11 +492,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0bd2ec2bd48cd56d).
 
-- [`document\binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5676)
+- [`document\binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5480)
 
   Записывает double из необработанного uint64_t.
 
-  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5676):**
+  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5480):**
 
   ```lm2
   document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
@@ -508,11 +508,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c7f5cd4217023529).
 
-- [`document\binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5653)
+- [`document\binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5457)
 
   Записывает float из необработанного uint32_t.
 
-  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5653):**
+  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5457):**
 
   ```lm2
   document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
@@ -524,11 +524,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cfb729cd54ec5cb6).
 
-- [`document\binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5607)
+- [`document\binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5411)
 
   Записывает 16-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5607):**
+  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5411):**
 
   ```lm2
   document\binary\mpack\mpack_write_u16(input_writer input_value)
@@ -540,11 +540,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d89ddcc75333315a).
 
-- [`document\binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5664)
+- [`document\binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5468)
 
   Записывает 32-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5664):**
+  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5468):**
 
   ```lm2
   document\binary\mpack\mpack_write_u32(input_writer input_value)
@@ -556,11 +556,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b697484f272de59).
 
-- [`document\binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5687)
+- [`document\binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5491)
 
   Записывает 64-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5687):**
+  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5491):**
 
   ```lm2
   document\binary\mpack\mpack_write_u64(input_writer input_value)
@@ -572,11 +572,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b40115b7786d8fa).
 
-- [`document\binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5706)
+- [`document\binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5510)
 
   Записывает 8-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5706):**
+  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5510):**
 
   ```lm2
   document\binary\mpack\mpack_write_u8(input_writer input_value)
@@ -588,11 +588,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b442bbd42e269639).
 
-- [`document\binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5694)
+- [`document\binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5498)
 
   Записывает integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5694):**
+  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5498):**
 
   ```lm2
   document\binary\mpack\mpack_write_uint(input_writer input_value)
@@ -604,11 +604,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93efe0fac0270d80).
 
-- [`document\binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7689)
+- [`document\binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7979)
 
   Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
-  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7689):**
+  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L7979):**
 
   ```lm2
   document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -620,11 +620,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_4d8e57d91903814f).
 
-- [`document\binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7539)
+- [`document\binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7992)
 
   Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
-  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7539):**
+  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7992):**
 
   ```lm2
   document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -636,11 +636,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_80b46ca6f04d3e98).
 
-- [`document\binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L7676)
+- [`document\binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8109)
 
   Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L7676):**
+  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8109):**
 
   ```lm2
   document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -662,9 +662,9 @@
 ```lm2
 Examples:
     usage:
-        @c.pb_ostream_t: stream
-        c.uint64_t: value
-        return: c.bool
+        @document\binary\nanopb\pb_ostream_t: stream
+        uint64_t: value
+        return: native_bool
         run:
             return: document\binary\pb_encode_varint(stream value)
 ```
@@ -689,7 +689,7 @@ Examples:
 | Read the bytes produced in stream. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check. | `[150, 1]` |
 | Read the actual stream bytes_written field after encoding. | `2` |
 
-[Пример LMX](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L83)
+[Пример LMX](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L58) · [Проверка LMX](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L84)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -703,9 +703,9 @@ Examples:
 | `type`, `exttype`, `tag`, `wiretype`, `field_number`, `field` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `buffer` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991)
+- [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L934)
 
-  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L991):**
+  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L934):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -717,9 +717,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b4e503628c013b0a).
 
-- [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997)
+- [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L940)
 
-  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L997):**
+  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L940):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -731,9 +731,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ba41197947096747).
 
-- [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043)
+- [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L986)
 
-  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1043):**
+  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L986):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -745,9 +745,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2a800ce247d9cbdc).
 
-- [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003)
+- [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L946)
 
-  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L1003):**
+  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L946):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -759,9 +759,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_7af59ec3d236ee05).
 
-- [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050)
+- [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L993)
 
-  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1050):**
+  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L993):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -773,9 +773,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_bbaa73d8af176a04).
 
-- [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009)
+- [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L952)
 
-  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L1009):**
+  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L952):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -787,9 +787,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f799e18d25c89f2f).
 
-- [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057)
+- [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1000)
 
-  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1057):**
+  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1000):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -801,9 +801,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d4609ac2e34c47af).
 
-- [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015)
+- [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L958)
 
-  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1015):**
+  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L958):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -815,9 +815,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1a28b87a4ad856e7).
 
-- [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226)
+- [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L763)
 
-  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L1226):**
+  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L763):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -829,9 +829,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_4d65966295a18e77).
 
-- [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547)
+- [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1954)
 
-  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1547):**
+  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L1954):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -843,11 +843,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cee901a9b04e0b15).
 
-- [`document\binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2198)
+- [`document\binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2202)
 
   Записывает NULL на серверную часть.
 
-  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2198):**
+  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2202):**
 
   ```lm2
   document\binary\cmp\cmp_write_nil(input_ctx)
@@ -859,11 +859,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8a6b8dfd0594c33f).
 
-- [`document\binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L1195)
+- [`document\binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L732)
 
   Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
-  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L1195):**
+  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L732):**
 
   ```lm2
   document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -875,9 +875,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d98cbbd83f8b4c6f).
 
-- [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179)
+- [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L716)
 
-  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L1179):**
+  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L716):**
 
   ```lm2
   document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -889,9 +889,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_82f40d3ba4b38e2a).
 
-- [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377)
+- [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1784)
 
-  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1377):**
+  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1784):**
 
   ```lm2
   document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -903,9 +903,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9345929c8d49aee0).
 
-- [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202)
+- [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L739)
 
-  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L1202):**
+  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L739):**
 
   ```lm2
   document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -917,9 +917,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3313000eb1c39f14).
 
-- [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440)
+- [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1847)
 
-  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1440):**
+  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1847):**
 
   ```lm2
   document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -931,9 +931,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9b05a96305eddb4b).
 
-- [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233)
+- [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L770)
 
-  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L1233):**
+  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L770):**
 
   ```lm2
   document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -945,9 +945,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c63e11c28651fd46).
 
-- [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553)
+- [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1960)
 
-  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1553):**
+  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L1960):**
 
   ```lm2
   document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -959,11 +959,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8096cbc1ca38e988).
 
-- [`document\binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1448)
+- [`document\binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1855)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1448):**
+  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1855):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -975,11 +975,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_43010949c1792447).
 
-- [`document\binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1457)
+- [`document\binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1864)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1457):**
+  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1864):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -991,11 +991,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1eeba44b5b193d99).
 
-- [`document\binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L1212)
+- [`document\binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L749)
 
   Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L1212):**
+  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L749):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -1007,11 +1007,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_49aca786596f7d3c).
 
-- [`document\binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6530)
+- [`document\binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6792)
 
   Завершает запись двоичного объекта.
 
-  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6530):**
+  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6792):**
 
   ```lm2
   document\binary\mpack\mpack_finish_bin(input_writer)
@@ -1023,11 +1023,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7ccd7367ff5cd067).
 
-- [`document\binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6536)
+- [`document\binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6798)
 
   Завершает запись двоичного объекта расширенного type.
 
-  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6536):**
+  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6798):**
 
   ```lm2
   document\binary\mpack\mpack_finish_ext(input_writer)
@@ -1039,11 +1039,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2a8809877d0dec24).
 
-- [`document\binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6548)
+- [`document\binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6810)
 
   Завершает запись string.
 
-  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6548):**
+  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6810):**
 
   ```lm2
   document\binary\mpack\mpack_finish_str(input_writer)
@@ -1055,11 +1055,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b51951e7af6ef4c).
 
-- [`document\binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5627)
+- [`document\binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5431)
 
   Открывает двоичный объект. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_bin().
 
-  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5627):**
+  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5431):**
 
   ```lm2
   document\binary\mpack\mpack_start_bin(input_writer input_count)
@@ -1071,11 +1071,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ff07501cb1ac410a).
 
-- [`document\binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5330)
+- [`document\binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5185)
 
   Открывает type расширения. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_ext().
 
-  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5330):**
+  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5185):**
 
   ```lm2
   document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
@@ -1087,11 +1087,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e3ccc3e330654e04).
 
-- [`document\binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5642)
+- [`document\binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5446)
 
   Открывает string. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_str().
 
-  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5642):**
+  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5446):**
 
   ```lm2
   document\binary\mpack\mpack_start_str(input_writer input_count)
@@ -1103,11 +1103,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bb8280610c50e2db).
 
-- [`document\binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5411)
+- [`document\binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5017)
 
   Записывает двоичный объект.
 
-  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5411):**
+  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5017):**
 
   ```lm2
   document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
@@ -1119,11 +1119,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41bdf82b81018ad8).
 
-- [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5460)
+- [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003)
 
   Записывает часть byte для string, двоичного объекта или type расширения, который был открыт mpack_write_tag() или одной из function mpack_start_*().
 
-  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5460):**
+  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003):**
 
   ```lm2
   document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
@@ -1135,11 +1135,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_82bdb2ab5af035be).
 
-- [`document\binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5342)
+- [`document\binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L4920)
 
   Записывает string, завершающуюся нулем. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5342):**
+  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L4920):**
 
   ```lm2
   document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
@@ -1151,11 +1151,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b07f3659922b6d07).
 
-- [`document\binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5350)
+- [`document\binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4928)
 
   Записывает string с нулевым завершением или нулевой узел, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5350):**
+  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4928):**
 
   ```lm2
   document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
@@ -1167,11 +1167,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7fa961f4f87b4eae).
 
-- [`document\binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5315)
+- [`document\binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5170)
 
   Записывает type расширения.
 
-  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5315):**
+  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5170):**
 
   ```lm2
   document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
@@ -1183,11 +1183,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2229d4f1c281bfe2).
 
-- [`document\binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6560)
+- [`document\binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6822)
 
   Пишет ноль.
 
-  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6560):**
+  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6822):**
 
   ```lm2
   document\binary\mpack\mpack_write_nil(input_writer)
@@ -1199,11 +1199,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cefc3dba276d9ec8).
 
-- [`document\binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5446)
+- [`document\binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L4989)
 
   Напишите предварительно закодированный object пакета сообщений.
 
-  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5446):**
+  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L4989):**
 
   ```lm2
   document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
@@ -1215,11 +1215,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_23fd96a6c4aba9f1).
 
-- [`document\binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5424)
+- [`document\binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5030)
 
   Пишет string.
 
-  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5424):**
+  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5030):**
 
   ```lm2
   document\binary\mpack\mpack_write_str(input_writer input_str input_length)
@@ -1231,11 +1231,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1fa06c4dd09eba00).
 
-- [`document\binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5492)
+- [`document\binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5217)
 
   Записывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5492):**
+  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5217):**
 
   ```lm2
   document\binary\mpack\mpack_write_tag(input_writer input_tag)
@@ -1247,11 +1247,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41db42b324b84b29).
 
-- [`document\binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5504)
+- [`document\binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5229)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5504):**
+  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5229):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
@@ -1263,11 +1263,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c315c6bcdba2c294).
 
-- [`document\binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5357)
+- [`document\binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4935)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна. UTF-8. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5357):**
+  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4935):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
@@ -1279,11 +1279,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4dad4c2af4a596f6).
 
-- [`document\binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5365)
+- [`document\binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4943)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна UTF-8, или записывает ноль, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5365):**
+  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4943):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
@@ -1295,11 +1295,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f3f8c85f230e598b).
 
-- [`document\binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6480)
+- [`document\binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6742)
 
   Возвращает пользовательский context для callback записи.
 
-  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6480):**
+  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6742):**
 
   ```lm2
   document\binary\mpack\mpack_writer_context(input_writer)
@@ -1311,11 +1311,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ab9d21f22d7f79c3).
 
-- [`document\binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6464)
+- [`document\binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6726)
 
   Очищает модуль записи MPack, очищая и закрывая базовый stream, если таковой имеется. Возвращает окончательное состояние ошибки средства записи.
 
-  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6464):**
+  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6726):**
 
   ```lm2
   document\binary\mpack\mpack_writer_destroy(input_writer)
@@ -1327,11 +1327,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1feed7fdf766ac83).
 
-- [`document\binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5742)
+- [`document\binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5344)
 
   Устанавливает пользовательский pointer для передачи в callback средства записи, такие как сброс или удаление.
 
-  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5742):**
+  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5344):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_context(input_writer input_context)
@@ -1343,9 +1343,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8bf1978dceba90f3).
 
-- [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797)
+- [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5399)
 
-  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5797):**
+  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5399):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
@@ -1357,11 +1357,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93abca2121690913).
 
-- [`document\binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L7569)
+- [`document\binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8038)
 
   Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
-  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L7569):**
+  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8038):**
 
   ```lm2
   document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -1373,11 +1373,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_485f0b4ddeac7324).
 
-- [`document\binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L7663)
+- [`document\binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8008)
 
   Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
-  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L7663):**
+  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8008):**
 
   ```lm2
   document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -1389,11 +1389,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_a54e4a7cd9436da1).
 
-- [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L7583)
+- [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8052)
 
   Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
-  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L7583):**
+  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8052):**
 
   ```lm2
   document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -1405,11 +1405,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_cc645e2bce8325eb).
 
-- [`document\binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7277)
+- [`document\binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7697)
 
   Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
 
-  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7277):**
+  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7697):**
 
   ```lm2
   document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1431,9 +1431,9 @@ Examples:
 | `type` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `src_struct`, `fields`, `buffer`, `flush`, `teardown`, `error_fn`, `close_when_done` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541)
+- [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1948)
 
-  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1541):**
+  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L1948):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -1445,9 +1445,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_36a44cbd4e0e9502).
 
-- [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968)
+- [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L911)
 
-  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L968):**
+  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L911):**
 
   ```lm2
   document\binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -1459,11 +1459,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d96adb997b6fc456).
 
-- [`document\binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1246)
+- [`document\binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1229)
 
   Записывает object в бэкэнд
 
-  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1246):**
+  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1229):**
 
   ```lm2
   document\binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -1475,11 +1475,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d9ddecef8467c90d).
 
-- [`document\binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1254)
+- [`document\binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1237)
 
   Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
-  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1254):**
+  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1237):**
 
   ```lm2
   document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -1491,9 +1491,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_48b11c380099c404).
 
-- [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506)
+- [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1913)
 
-  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1506):**
+  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L1913):**
 
   ```lm2
   document\binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -1505,9 +1505,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_eedd40dad7a83583).
 
-- [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980)
+- [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L923)
 
-  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L980):**
+  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L923):**
 
   ```lm2
   document\binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -1519,11 +1519,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c8ff0112bfdd724f).
 
-- [`document\binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2204)
+- [`document\binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2208)
 
   Пишет правду на серверную часть
 
-  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2204):**
+  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2208):**
 
   ```lm2
   document\binary\cmp\cmp_write_true(input_ctx)
@@ -1535,9 +1535,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b8a09e70b3398efd).
 
-- [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518)
+- [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1925)
 
-  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1518):**
+  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L1925):**
 
   ```lm2
   document\binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -1549,11 +1549,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2ac5310d4e9e3df0).
 
-- [`document\binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L2653)
+- [`document\binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6844)
 
   Начинает создавать array.
 
-  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L2653):**
+  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6844):**
 
   ```lm2
   document\binary\mpack\mpack_build_array(input_writer)
@@ -1565,11 +1565,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7f5fd06cbe309516).
 
-- [`document\binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L2659)
+- [`document\binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6850)
 
   Начинает строить карту.
 
-  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L2659):**
+  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6850):**
 
   ```lm2
   document\binary\mpack\mpack_build_map(input_writer)
@@ -1581,9 +1581,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_67770a2733cdbc24).
 
-- [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513)
+- [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6775)
 
-  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6513):**
+  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6775):**
 
   ```lm2
   document\binary\mpack\mpack_builder_compound_pop(input_writer)
@@ -1595,9 +1595,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bdc3b3e486d7cbc8).
 
-- [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518)
+- [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6780)
 
-  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6518):**
+  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6780):**
 
   ```lm2
   document\binary\mpack\mpack_builder_compound_push(input_writer)
@@ -1609,11 +1609,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_733a67333bb950fd).
 
-- [`document\binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L2665)
+- [`document\binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6856)
 
   Завершает строящийся array.
 
-  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L2665):**
+  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6856):**
 
   ```lm2
   document\binary\mpack\mpack_complete_array(input_writer)
@@ -1625,11 +1625,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2f54a3195e816cc1).
 
-- [`document\binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L2671)
+- [`document\binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6862)
 
   Завершает построение карты.
 
-  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L2671):**
+  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6862):**
 
   ```lm2
   document\binary\mpack\mpack_complete_map(input_writer)
@@ -1641,11 +1641,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e869dc675c38adb).
 
-- [`document\binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5516)
+- [`document\binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5241)
 
   Завершает запись данного составного type.
 
-  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5516):**
+  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5241):**
 
   ```lm2
   document\binary\mpack\mpack_finish_type(input_writer input_type)
@@ -1657,9 +1657,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_614d576dd6da1bd1).
 
-- [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808)
+- [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3382)
 
-  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L5808):**
+  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3382):**
 
   ```lm2
   document\binary\mpack\mpack_store_i16(input_p input_val)
@@ -1671,9 +1671,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75dca7baaf3576b1).
 
-- [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819)
+- [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3393)
 
-  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L5819):**
+  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3393):**
 
   ```lm2
   document\binary\mpack\mpack_store_i32(input_p input_val)
@@ -1685,9 +1685,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e721a25d72d990e1).
 
-- [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830)
+- [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3404)
 
-  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L5830):**
+  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3404):**
 
   ```lm2
   document\binary\mpack\mpack_store_i64(input_p input_val)
@@ -1699,9 +1699,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f13c67308d97362f).
 
-- [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841)
+- [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3415)
 
-  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L5841):**
+  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3415):**
 
   ```lm2
   document\binary\mpack\mpack_store_i8(input_p input_val)
@@ -1713,11 +1713,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2596d32edeebfe11).
 
-- [`document\binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5288)
+- [`document\binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5143)
 
   Универсальные средства записи C++ для примитивных значений
 
-  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5288):**
+  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5143):**
 
   ```lm2
   document\binary\mpack\mpack_write(input_writer input_value)
@@ -1729,11 +1729,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0839668df1a57fa).
 
-- [`document\binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6554)
+- [`document\binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6816)
 
   Записывает boolean значение со значением false.
 
-  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6554):**
+  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6816):**
 
   ```lm2
   document\binary\mpack\mpack_write_false(input_writer)
@@ -1745,11 +1745,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f67947729fefdee6).
 
-- [`document\binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5219)
+- [`document\binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5074)
 
   Записывает 16-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5219):**
+  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5074):**
 
   ```lm2
   document\binary\mpack\mpack_write_i16(input_writer input_value)
@@ -1761,11 +1761,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e47410e655b94d05).
 
-- [`document\binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5231)
+- [`document\binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5086)
 
   Записывает 32-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5231):**
+  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5086):**
 
   ```lm2
   document\binary\mpack\mpack_write_i32(input_writer input_value)
@@ -1777,11 +1777,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c1eafd5678fd8bab).
 
-- [`document\binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5254)
+- [`document\binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5109)
 
   Записывает 64-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5254):**
+  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5109):**
 
   ```lm2
   document\binary\mpack\mpack_write_i64(input_writer input_value)
@@ -1793,11 +1793,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9a9b202f7e51c5b).
 
-- [`document\binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5299)
+- [`document\binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5154)
 
   Записывает 8-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5299):**
+  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5154):**
 
   ```lm2
   document\binary\mpack\mpack_write_i8(input_writer input_value)
@@ -1809,11 +1809,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0fce32f512f6b486).
 
-- [`document\binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5397)
+- [`document\binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L4975)
 
   Универсальная запись C++ для пар ключ-значение
 
-  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5397):**
+  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L4975):**
 
   ```lm2
   document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
@@ -1825,11 +1825,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b53f1222a57a609b).
 
-- [`document\binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5275)
+- [`document\binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5130)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5275):**
+  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5130):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
@@ -1841,11 +1841,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7b216b4948881c38).
 
-- [`document\binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5243)
+- [`document\binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5098)
 
   Записывает метку времени с заданным количеством секунд (и нулевыми наносекундами).
 
-  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5243):**
+  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5098):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
@@ -1857,11 +1857,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9365c7522e4c4420).
 
-- [`document\binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6566)
+- [`document\binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6828)
 
   Записывает boolean значение со значением true.
 
-  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6566):**
+  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6828):**
 
   ```lm2
   document\binary\mpack\mpack_write_true(input_writer)
@@ -1873,11 +1873,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02f008906efffc20).
 
-- [`document\binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5432)
+- [`document\binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5038)
 
   Записывает string, проверяя ее корректность UTF-8..
 
-  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5432):**
+  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5038):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
@@ -1889,11 +1889,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6ae4f0263848e039).
 
-- [`document\binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6491)
+- [`document\binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6753)
 
   Возвращает объем оставшегося места в buffer. Это значение может быть сброшено после записи, если byte сбрасываются в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6491):**
+  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6753):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_left(input_writer)
@@ -1905,11 +1905,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b8976a67a745d6f).
 
-- [`document\binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6498)
+- [`document\binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6760)
 
   Возвращает (текущий) размер buffer. Это может измениться после записи, если callback сброса изменит buffer.
 
-  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6498):**
+  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6760):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_size(input_writer)
@@ -1921,11 +1921,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c65c200fe1e86757).
 
-- [`document\binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6505)
+- [`document\binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6767)
 
   Возвращает количество byte, хранящихся в данный момент в buffer. Это может быть меньше общего количества записанных byte, если byte были сброшены в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6505):**
+  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6767):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_used(input_writer)
@@ -1937,11 +1937,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bdcb9ebc7c45162).
 
-- [`document\binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6470)
+- [`document\binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6732)
 
   Запрашивает состояние ошибки средства записи MPack.
 
-  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6470):**
+  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6732):**
 
   ```lm2
   document\binary\mpack\mpack_writer_error(input_writer)
@@ -1953,11 +1953,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_031ac310a99cd714).
 
-- [`document\binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5472)
+- [`document\binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5197)
 
   Помещает средство записи в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5472):**
+  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5197):**
 
   ```lm2
   document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
@@ -1969,11 +1969,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4faaa64440a4d631).
 
-- [`document\binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6572)
+- [`document\binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6834)
 
   Сбрасывает любые буферизованные данные в базовый stream.
 
-  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6572):**
+  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6834):**
 
   ```lm2
   document\binary\mpack\mpack_writer_flush_message(input_writer)
@@ -1985,11 +1985,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4028be0111232b5d).
 
-- [`document\binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5772)
+- [`document\binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5374)
 
   Инициализирует модуль записи MPack с заданным buffer. Средство записи не принимает на себя владение buffer.
 
-  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5772):**
+  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5374):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
@@ -2001,11 +2001,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_07873768560b69d6).
 
-- [`document\binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5480)
+- [`document\binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5205)
 
   Инициализирует модуль записи MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для mpack_writer_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5480):**
+  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5205):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_error(input_writer input_error)
@@ -2017,11 +2017,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_673b615344c00b20).
 
-- [`document\binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5376)
+- [`document\binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L4954)
 
   Устарело.
 
-  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5376):**
+  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L4954):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
@@ -2033,11 +2033,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cbff09b5417446b4).
 
-- [`document\binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5383)
+- [`document\binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4961)
 
   Инициализирует модуль записи MPack, который записывает в файл.
 
-  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5383):**
+  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4961):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
@@ -2049,11 +2049,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_13c0e4297473490b).
 
-- [`document\binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5786)
+- [`document\binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5388)
 
   Инициализирует модуль записи MPack, используя расширяемый buffer.
 
-  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5786):**
+  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5388):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
@@ -2065,11 +2065,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_076a676cd78471eb).
 
-- [`document\binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5758)
+- [`document\binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5360)
 
   Инициализирует модуль записи MPack, который записывает в libc FILE. Это можно использовать для записи в стандартный вывод или стандартный поток ошибок или в файл, открытый отдельно.
 
-  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5758):**
+  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5360):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
@@ -2081,11 +2081,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6c37617af322963d).
 
-- [`document\binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5571)
+- [`document\binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5296)
 
   Устанавливает function ошибки, которая будет вызываться, когда на записывающем устройстве отмечена ошибка.
 
-  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5571):**
+  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5296):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
@@ -2097,11 +2097,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fbe555075402e1db).
 
-- [`document\binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5583)
+- [`document\binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5308)
 
   Устанавливает function сброса для записи данных, когда buffer заполнен.
 
-  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5583):**
+  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5308):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
@@ -2113,11 +2113,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_97db13325372ab5e).
 
-- [`document\binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5595)
+- [`document\binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5320)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении средства записи.
 
-  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5595):**
+  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5320):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
@@ -2129,11 +2129,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_165b885842a63868).
 
-- [`document\binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5559)
+- [`document\binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5284)
 
   Устанавливает версию спецификации MessagePack, которая будет создана.
 
-  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5559):**
+  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5284):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_version(input_writer input_version)
@@ -2145,9 +2145,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4fb99da4091d31b).
 
-- [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522)
+- [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5247)
 
-  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5522):**
+  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5247):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
@@ -2159,9 +2159,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_317809427e13ad07).
 
-- [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528)
+- [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5253)
 
-  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5528):**
+  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5253):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
@@ -2173,9 +2173,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f66dcbc1716a3c2c).
 
-- [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547)
+- [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5272)
 
-  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5547):**
+  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5272):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
@@ -2187,9 +2187,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8b2b1b22443529e5).
 
-- [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534)
+- [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5259)
 
-  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5534):**
+  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5259):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
@@ -2201,11 +2201,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b4691253f72c131).
 
-- [`document\binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L7617)
+- [`document\binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8069)
 
   Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
 
-  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L7617):**
+  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8069):**
 
   ```lm2
   document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -2217,11 +2217,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_33f10b4ea11fed0d).
 
-- [`document\binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L7600)
+- [`document\binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8096)
 
   Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
 
-  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L7600):**
+  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8096):**
 
   ```lm2
   document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -2233,11 +2233,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fd5681b3d8d2645f).
 
-- [`document\binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7640)
+- [`document\binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7959)
 
   Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
-  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7640):**
+  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7959):**
 
   ```lm2
   document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -2249,11 +2249,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_21725e27a32d82e2).
 
-- [`document\binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7647)
+- [`document\binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7966)
 
   Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
-  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7647):**
+  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7966):**
 
   ```lm2
   document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -2265,11 +2265,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_88816a066ece8c87).
 
-- [`document\binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L7627)
+- [`document\binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8079)
 
   Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
-  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L7627):**
+  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8079):**
 
   ```lm2
   document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -2281,11 +2281,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_59ee3ef668f7aa1b).
 
-- [`document\binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L7704)
+- [`document\binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8124)
 
   Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
-  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L7704):**
+  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8124):**
 
   ```lm2
   document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -2297,11 +2297,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_2c2de848b28f8979).
 
-- [`document\binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L7555)
+- [`document\binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8024)
 
   function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
-  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L7555):**
+  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8024):**
 
   ```lm2
   document\binary\nanopb\pb_write(input_stream input_buf input_count)

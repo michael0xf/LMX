@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-utilities"></a>
 ## Memory, errors and options
@@ -23,11 +23,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | An interned-string dictionary, a name/length and optional prefix. Sub supplies the parent dictionary for a new child; limit bounds memory usage. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328)
+- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L117013)
 
   Cleanup function
 
-  **Call shape [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L106328):**
+  **Call shape [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L117013):**
 
   ```lm2
   document\xml\libxml2\xmlDictCleanup()
@@ -39,13 +39,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_77bac484c83577c8).
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524)
+- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117179)
 
   Constructor and destructor.
 
   **Result:** the newly created dictionary, or NULL if an error occurred.
 
-  **Call shape [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L106524):**
+  **Call shape [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L117179):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreate()
@@ -57,13 +57,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4c74524d1eb921fd).
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125)
+- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118485)
 
   Create a new dictionary, inheriting strings from the read-only dictionary `sub`. On lookup, strings are first searched in the new dictionary, then in `sub`, and if not found are created in the new dictionary.
 
   **Result:** the newly created dictionary, or NULL if an error occurred.
 
-  **Call shape [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L107125):**
+  **Call shape [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L118485):**
 
   ```lm2
   document\xml\libxml2\xmlDictCreateSub(input_sub)
@@ -75,13 +75,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ada64be3e683c12).
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027)
+- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111522)
 
   Check if a string exists in the dictionary.
 
   **Result:** the internal copy of the name or NULL if not found.
 
-  **Call shape [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L101027):**
+  **Call shape [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L111522):**
 
   ```lm2
   document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
@@ -93,11 +93,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4344b38b29bf944a).
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113)
+- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118473)
 
   Free the hash `dict` and its contents. The userdata is deallocated with `f` if provided.
 
-  **Call shape [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L107113):**
+  **Call shape [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L118473):**
 
   ```lm2
   document\xml\libxml2\xmlDictFree(input_dict)
@@ -109,13 +109,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8eacc44a6dd3ce9d).
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104)
+- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118464)
 
   Get how much memory is used by a dictionary for strings Added in 2.9.0
 
   **Result:** the amount of strings allocated
 
-  **Call shape [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L107104):**
+  **Call shape [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L118464):**
 
   ```lm2
   document\xml\libxml2\xmlDictGetUsage(input_dict)
@@ -127,14 +127,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7808f043e1e507e9).
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036)
+- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111531)
 
   Lookup of entry in the dictionary.
 
   **Result:** the interned copy of the string or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L101036):**
+  **Call shape [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L111531):**
 
   ```lm2
   document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
@@ -146,14 +146,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51bea1f72a3034e7).
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011)
+- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111506)
 
   check if a string is owned by the dictionary
 
   **Result:** 1 if true, 0 if false and -1 in case of error
   -1 in case of error
 
-  **Call shape [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L101011):**
+  **Call shape [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L111506):**
 
   ```lm2
   document\xml\libxml2\xmlDictOwns(input_dict input_str)
@@ -165,14 +165,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d9876cd827ac023c).
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997)
+- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111547)
 
   Lookup the QName `prefix:name` and add it to the dictionary if it wasn't found.
 
   **Result:** the interned copy of the string or NULL if a memory allocation
   failed.
 
-  **Call shape [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L100997):**
+  **Call shape [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L111547):**
 
   ```lm2
   document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
@@ -184,13 +184,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21f12af44723fda1).
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086)
+- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118446)
 
   Increment the reference counter of a dictionary
 
   **Result:** 0 in case of success and -1 in case of error
 
-  **Call shape [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L107086):**
+  **Call shape [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L118446):**
 
   ```lm2
   document\xml\libxml2\xmlDictReference(input_dict)
@@ -202,13 +202,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ca831124f85d1bcd).
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050)
+- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111561)
 
   Set a size limit for the dictionary Added in 2.9.0
 
   **Result:** the previous limit of the dictionary or 0
 
-  **Call shape [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L101050):**
+  **Call shape [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L111561):**
 
   ```lm2
   document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
@@ -220,14 +220,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e5d8f7577d5b56b9).
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093)
+- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118453)
 
   Query the number of elements installed in the hash `dict`.
 
   **Result:** the number of elements in the dictionary or
   -1 in case of error
 
-  **Call shape [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L107093):**
+  **Call shape [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L118453):**
 
   ```lm2
   document\xml\libxml2\xmlDictSize(input_dict)
@@ -245,13 +245,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | A hash table with a one-to-three-name key and value. Scan/dealloc/copy defines traversal, value cleanup and copying. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210)
+- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112577)
 
   Add a new entry to the hash table.
 
   **Result:** 1 on success, 0 if an entry exists and -1 in case of error.
 
-  **Call shape [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L102210):**
+  **Call shape [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L112577):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
@@ -263,13 +263,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e98aeac219b9fa05).
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239)
+- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112656)
 
   Add a hash table entry with two strings as key.
 
   **Result:** 1 on success, 0 if an entry exists and -1 in case of error.
 
-  **Call shape [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L102239):**
+  **Call shape [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L112656):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
@@ -281,13 +281,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e4a686026d4b57ed).
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143)
+- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112852)
 
   Add a hash table entry with three strings as key.
 
   **Result:** 1 on success, 0 if an entry exists and -1 in case of error.
 
-  **Call shape [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L102143):**
+  **Call shape [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L112852):**
 
   ```lm2
   document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -299,13 +299,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_172df206d7790fe2).
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221)
+- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112588)
 
   Add a hash table entry. If an entry with this key already exists, payload will not be updated and -1 is returned. This return value can't be distinguished from out-of-memory errors, so this function should be used with care.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L102221):**
+  **Call shape [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L112588):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
@@ -317,13 +317,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_574834059f679550).
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249)
+- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112666)
 
   Add a hash table entry with two strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L102249):**
+  **Call shape [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L112666):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
@@ -335,13 +335,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5df800638bc2afc4).
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154)
+- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112863)
 
   Add a hash table entry with three strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L102154):**
+  **Call shape [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L112863):**
 
   ```lm2
   document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
@@ -353,11 +353,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_341c4269c8e5b101).
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399)
+- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112910)
 
   **Result:** the new table or NULL if a memory allocation failed.
 
-  **Call shape [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L102399):**
+  **Call shape [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L112910):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopy(input_hash input_copy)
@@ -369,13 +369,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1e05033c9bfb69f).
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416)
+- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112927)
 
   Helpers.
 
   **Result:** the new table or NULL if a memory allocation failed.
 
-  **Call shape [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L102416):**
+  **Call shape [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L112927):**
 
   ```lm2
   document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
@@ -387,13 +387,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_771a8c8a7c48a0f2).
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524)
+- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108209)
 
   Constructor and destructor.
 
   **Result:** the newly created object, or NULL if a memory allocation failed.
 
-  **Call shape [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L97524):**
+  **Call shape [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L108209):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreate(input_size)
@@ -405,13 +405,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_71fbdccae17b3fd1).
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327)
+- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109098)
 
   Create a new hash table backed by a dictionary. This can reduce resource usage considerably if most keys passed to API functions originate from this dictionary.
 
   **Result:** the newly created object, or NULL if a memory allocation failed.
 
-  **Call shape [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L99327):**
+  **Call shape [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L109098):**
 
   ```lm2
   document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
@@ -423,9 +423,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_92d7f3499865ad62).
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640)
+- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500)
 
-  **Call shape [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L99640):**
+  **Call shape [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L109500):**
 
   ```lm2
   document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
@@ -437,11 +437,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c2a50b0c1ac33f0).
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428)
+- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112939)
 
   Free the hash and its contents. The payload is deallocated with `dealloc` if provided.
 
-  **Call shape [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L102428):**
+  **Call shape [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L112939):**
 
   ```lm2
   document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
@@ -453,13 +453,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a5a40e0fe0ef99eb).
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386)
+- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112561)
 
   Retrieve the payload.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L102386):**
+  **Call shape [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L112561):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup(input_hash input_name)
@@ -471,13 +471,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_95bfb46660a7642e).
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088)
+- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112623)
 
   Find the payload specified by the (`key`, `key2`) tuple.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L102088):**
+  **Call shape [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L112623):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
@@ -489,13 +489,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_080778255b48bea0).
 
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372)
+- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L112832)
 
   Find the payload specified by the (`key`, `key2`, `key3`) tuple.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L102372):**
+  **Call shape [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L112832):**
 
   ```lm2
   document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
@@ -507,13 +507,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_84cafdb671adc108).
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103)
+- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112638)
 
   Find the payload specified by the QName `prefix:name` or `name`.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L102103):**
+  **Call shape [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L112638):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
@@ -525,13 +525,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2e2ce14033ca1f69).
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056)
+- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112706)
 
   Find the payload specified by the QNames tuple.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L102056):**
+  **Call shape [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L112706):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
@@ -543,13 +543,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_46be4481bd4c4bff).
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315)
+- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112771)
 
   Find the payload specified by the QNames tuple.
 
   **Result:** a pointer to the payload or NULL if no entry was found.
 
-  **Call shape [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L102315):**
+  **Call shape [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L112771):**
 
   ```lm2
   document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
@@ -561,13 +561,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ebfc0c6d2a15d6c7).
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072)
+- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112897)
 
   Remove an entry from the hash table.
 
   **Result:** 0 on success and -1 if no entry was found.
 
-  **Call shape [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L102072):**
+  **Call shape [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L112897):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
@@ -579,13 +579,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa5991c1f2fc9169).
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194)
+- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112881)
 
   Remove an entry with two strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L102194):**
+  **Call shape [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L112881):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
@@ -597,13 +597,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_717f924e298fc815).
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354)
+- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112747)
 
   Remove an entry with three strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L102354):**
+  **Call shape [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L112747):**
 
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
@@ -615,11 +615,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fe3fe45814e7141d).
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456)
+- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112967)
 
   Scan the hash `table` and apply `scan` to each value.
 
-  **Call shape [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L102456):**
+  **Call shape [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L112967):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
@@ -631,11 +631,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e0083b1af1cf559f).
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291)
+- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112792)
 
   Scan the hash `table` and apply `scan` to each value matching (`key`, `key2`, `key3`) tuple. If one of the keys is null, the comparison is considered to match.
 
-  **Call shape [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L102291):**
+  **Call shape [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L112792):**
 
   ```lm2
   document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -647,11 +647,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e51f3242a0b0f433).
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442)
+- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112953)
 
   Scan the hash `table` and apply `scan` to each value.
 
-  **Call shape [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L102442):**
+  **Call shape [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L112953):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
@@ -663,11 +663,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_065a7c0b414d554e).
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270)
+- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112727)
 
   Scan the hash `table` and apply `scan` to each value matching (`key`, `key2`, `key3`) tuple. If one of the keys is null, the comparison is considered to match.
 
-  **Call shape [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L102270):**
+  **Call shape [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L112727):**
 
   ```lm2
   document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
@@ -679,14 +679,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e148024f064e89dc).
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320)
+- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118680)
 
   Query the number of elements in the hash table.
 
   **Result:** the number of elements in the hash table or
   -1 in case of error.
 
-  **Call shape [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L107320):**
+  **Call shape [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L118680):**
 
   ```lm2
   document\xml\libxml2\xmlHashSize(input_hash)
@@ -698,13 +698,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b9bfdc7ea780998a).
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334)
+- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112607)
 
   Add a hash table entry. If an entry with this key already exists, the old payload will be freed and updated with the new value.
 
   **Result:** 0 in case of success, -1 if a memory allocation failed.
 
-  **Call shape [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L102334):**
+  **Call shape [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L112607):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
@@ -716,13 +716,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ff190d810b3faf79).
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123)
+- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112686)
 
   Add a hash table entry with two strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L102123):**
+  **Call shape [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L112686):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
@@ -734,13 +734,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7ac8310bc4afbc4b).
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176)
+- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112814)
 
   Add a hash table entry with three strings as key.
 
   **Result:** 0 on success and -1 in case of error.
 
-  **Call shape [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L102176):**
+  **Call shape [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L112814):**
 
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
@@ -758,11 +758,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Allocation size/address and a compatible allocator set. File/line identifies the allocation site for memory accounting. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311)
+- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116996)
 
   Cleanup of the memory layer.
 
-  **Call shape [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L106311):**
+  **Call shape [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L116996):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupMemory()
@@ -774,13 +774,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_01424376bd35b49c).
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018)
+- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112529)
 
   Provides the memory access functions set currently in use The mallocAtomicFunc is specialized for atomic block allocations (i.e. of areas useful for garbage collected memory allocators
 
   **Result:** 0 on success
 
-  **Call shape [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L102018):**
+  **Call shape [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L112529):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -792,13 +792,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e243184961eda2a2).
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049)
+- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116768)
 
   Override the default memory access functions with a new set This has to be called before any other libxml routines ! The mallocAtomicFunc is specialized for atomic block allocations (i.e. of areas useful for garbage collected memory allocators
 
   **Result:** 0 on success
 
-  **Call shape [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99049):**
+  **Call shape [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116768):**
 
   ```lm2
   document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
@@ -810,13 +810,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_38cc8fbce8220f1f).
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277)
+- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116962)
 
   Initialization of the memory layer.
 
   **Result:** 0.
 
-  **Call shape [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L106277):**
+  **Call shape [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L116962):**
 
   ```lm2
   document\xml\libxml2\xmlInitMemory()
@@ -828,9 +828,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2813001eb4d3ea17).
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231)
+- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697)
 
-  **Call shape [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L106231):**
+  **Call shape [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L116697):**
 
   ```lm2
   document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
@@ -842,9 +842,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f0c7a33cf0352c7).
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238)
+- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704)
 
-  **Call shape [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L106238):**
+  **Call shape [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L116704):**
 
   ```lm2
   document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
@@ -856,13 +856,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0d5822a6d3ccbc5b).
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473)
+- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L117088)
 
   Provides the number of memory areas currently allocated
 
   **Result:** an int representing the number of blocks
 
-  **Call shape [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L106473):**
+  **Call shape [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L117088):**
 
   ```lm2
   document\xml\libxml2\xmlMemBlocks()
@@ -874,9 +874,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7a6f2fef2d2e026c).
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832)
+- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517)
 
-  **Call shape [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L106832):**
+  **Call shape [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L117517):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplay(input_fp)
@@ -888,9 +888,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb161ff40b106261).
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850)
+- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136)
 
-  **Call shape [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L99850):**
+  **Call shape [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L109136):**
 
   ```lm2
   document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
@@ -902,11 +902,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c7fdb579a54caa7).
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822)
+- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117507)
 
   a free() equivalent, with error checking.
 
-  **Call shape [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L106822):**
+  **Call shape [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L117507):**
 
   ```lm2
   document\xml\libxml2\xmlMemFree(input_ptr)
@@ -918,13 +918,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_813ea9d5d61cb980).
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036)
+- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112547)
 
   Provides the memory access functions set currently in use
 
   **Result:** 0 on success
 
-  **Call shape [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L102036):**
+  **Call shape [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L112547):**
 
   ```lm2
   document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -936,13 +936,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b4f15af6e4d1b62b).
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109)
+- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120457)
 
   a malloc() equivalent, with logging of the allocation info.
 
   **Result:** a pointer to the allocated area or NULL in case of lack of memory.
 
-  **Call shape [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L109109):**
+  **Call shape [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L120457):**
 
   ```lm2
   document\xml\libxml2\xmlMemMalloc(input_size)
@@ -954,13 +954,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5134e70d49ea3c32).
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810)
+- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109782)
 
   a realloc() equivalent, with logging of the allocation info.
 
   **Result:** a pointer to the allocated area or NULL in case of lack of memory.
 
-  **Call shape [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L99810):**
+  **Call shape [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L109782):**
 
   ```lm2
   document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
@@ -972,13 +972,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_45796312e8a24ef2).
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068)
+- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116787)
 
   The way to overload the existing functions. The xmlGc function have an extra entry for atomic block allocations useful for garbage collected memory allocators
 
   **Result:** 0 on success
 
-  **Call shape [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L99068):**
+  **Call shape [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L116787):**
 
   ```lm2
   document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
@@ -990,9 +990,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_16575edb95920a18).
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876)
+- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124)
 
-  **Call shape [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L99876):**
+  **Call shape [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L109124):**
 
   ```lm2
   document\xml\libxml2\xmlMemShow(input_fp input_nr)
@@ -1004,13 +1004,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efa75a0fe7dba515).
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813)
+- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117498)
 
   These are specific to the XML debug memory wrapper.
 
   **Result:** the size of a memory allocation.
 
-  **Call shape [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L106813):**
+  **Call shape [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L117498):**
 
   ```lm2
   document\xml\libxml2\xmlMemSize(input_ptr)
@@ -1022,9 +1022,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_537591d3550a8c0a).
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826)
+- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430)
 
-  **Call shape [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L97826):**
+  **Call shape [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L108430):**
 
   ```lm2
   document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
@@ -1036,13 +1036,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4e0200ba4edd65ff).
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480)
+- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L117095)
 
   Provides the amount of memory currently allocated
 
   **Result:** an int representing the amount of memory allocated.
 
-  **Call shape [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L106480):**
+  **Call shape [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L117095):**
 
   ```lm2
   document\xml\libxml2\xmlMemUsed()
@@ -1054,13 +1054,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2fdfd7eefc2fc7d0).
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572)
+- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108037)
 
   a strdup() equivalent, with logging of the allocation info.
 
   **Result:** a pointer to the new string or NULL if allocation error occurred.
 
-  **Call shape [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L96572):**
+  **Call shape [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L108037):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryStrdup(input_str)
@@ -1072,13 +1072,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_11a6d2d8e5a43151).
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473)
+- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118833)
 
   The free operations free the data associated to the module but does not unload the associated shared library which may still be in use.
 
   **Result:** 0 in case of success, -1 in case of argument error
 
-  **Call shape [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L107473):**
+  **Call shape [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L118833):**
 
   ```lm2
   document\xml\libxml2\xmlModuleFree(input_module)
@@ -1090,9 +1090,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7e04a226cc0bb608).
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826)
+- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798)
 
-  **Call shape [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L99826):**
+  **Call shape [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L109798):**
 
   ```lm2
   document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
@@ -1111,13 +1111,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 | `ctx` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | An error, copy/result location and diagnostic handler with user state. Module identifies a loaded module for support operations. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870)
+- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110429)
 
   Copy an error.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L98870):**
+  **Call shape [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L110429):**
 
   ```lm2
   document\xml\libxml2\xmlCopyError(input_from input_to)
@@ -1129,11 +1129,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cafdd1f0e693c195).
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856)
+- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110443)
 
   Report a formatted error to a printf-like callback.
 
-  **Call shape [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L98856):**
+  **Call shape [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L110443):**
 
   ```lm2
   document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
@@ -1145,13 +1145,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_76af3a167cd41727).
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425)
+- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117149)
 
   Extended error information routines
 
   **Result:** a pointer to the error
 
-  **Call shape [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L106425):**
+  **Call shape [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117149):**
 
   ```lm2
   document\xml\libxml2\xmlGetLastError()
@@ -1163,13 +1163,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d784b11b457f2f3d).
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284)
+- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116969)
 
   Initializer
 
   **Result:** 0.
 
-  **Call shape [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L106284):**
+  **Call shape [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L116969):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeDict()
@@ -1181,14 +1181,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f9c56c86cb417668).
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465)
+- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118825)
 
   The close operations unload the associated module and free the data associated to the module.
 
   **Result:** 0 in case of success, -1 in case of argument error and -2
   if the module could not be closed/unloaded.
 
-  **Call shape [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L107465):**
+  **Call shape [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L118825):**
 
   ```lm2
   document\xml\libxml2\xmlModuleClose(input_module)
@@ -1200,9 +1200,9 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_64b11b8f440a9881).
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002)
+- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577)
 
-  **Call shape [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L98002):**
+  **Call shape [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L108577):**
 
   ```lm2
   document\xml\libxml2\xmlModuleOpen(input_filename input_options)
@@ -1214,13 +1214,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_72f5c0b40cd9a106).
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577)
+- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L113088)
 
   Lookup for a symbol address in the given module
 
   **Result:** 0 if the symbol was found, or -1 in case of error
 
-  **Call shape [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L102577):**
+  **Call shape [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L113088):**
 
   ```lm2
   document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
@@ -1232,11 +1232,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3e27f93c04bd8282).
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308)
+- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118668)
 
   Reset the error to success.
 
-  **Call shape [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L107308):**
+  **Call shape [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L118668):**
 
   ```lm2
   document\xml\libxml2\xmlResetError(input_err)
@@ -1248,11 +1248,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_64209555d8cd6819).
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637)
+- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117292)
 
   Reset the last error to success.
 
-  **Call shape [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L106637):**
+  **Call shape [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L117292):**
 
   ```lm2
   document\xml\libxml2\xmlResetLastError()
@@ -1264,11 +1264,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8aa0495ad4205140).
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712)
+- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109836)
 
   Thread-local variable containing user data for the structured error handler.
 
-  **Call shape [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99712):**
+  **Call shape [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109836):**
 
   ```lm2
   document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
@@ -1280,11 +1280,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cbfddf91f0b145ae).
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736)
+- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109860)
 
   Set the thread-local "structured" handler and context for error messages.
 
-  **Call shape [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99736):**
+  **Call shape [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109860):**
 
   ```lm2
   document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
@@ -1296,11 +1296,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5327ae164aefb627).
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701)
+- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109825)
 
   Set per-thread default value.
 
-  **Call shape [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99701):**
+  **Call shape [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109825):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
@@ -1312,11 +1312,11 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_688e371aa47cbe99).
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725)
+- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109849)
 
   Set per-thread default value.
 
-  **Call shape [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L99725):**
+  **Call shape [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L109849):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)

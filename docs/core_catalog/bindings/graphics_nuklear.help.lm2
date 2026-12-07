@@ -4,6 +4,7 @@ C99Help_graphics_nuklear:
     []char: component "graphics:nuklear"
     []char: revision "2026-12-06"
     []char: adapterFile "ui.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/graphics_nuklear.lmx"
     []char: methodGuide "help/graphics_nuklear.md#method-capi_de420af4d5515780"
     Brief:
@@ -40,7 +41,7 @@ C99Help_graphics_nuklear:
     ---
     Examples:
         usage:
-            c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
+            const_char_ptr: str
             return: int
             run:
                 return: ui\nk_strlen(str)
@@ -53,10 +54,10 @@ C99Help_graphics_nuklear:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Measure the ASCII string LMX as 3 bytes."
         behavior:
-            c.lmx_graphics_nuklear_readonly_char_a7fe26576f: str
+            const_char_ptr: str
             return: int
             check:
-                c.lmx_graphics_nuklear_readonly_char_a7fe26576f: input00_00 str
+                const_char_ptr: input00_00 str
                 int: actual00 C99Help_graphics_nuklear\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

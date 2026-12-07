@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/text_paths_utf8.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text](../bindings/text.lm2#L10179).
+Адаптеры: [text](../bindings/text.lm2#L11740).
 
 Версия: `pre-ai`.
 Записей: **41**; кандидатов вызова: **40**; scalar prototypes: **0**.

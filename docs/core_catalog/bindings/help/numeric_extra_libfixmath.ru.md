@@ -13,7 +13,9 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_abs ( fix16_t x )
@@ -23,9 +25,9 @@ static inline fix16_t fix16_abs ( fix16_t x )
 
 Обратите внимание, что argument вычисляется несколько раз, и в противном случае его следует использовать только для постоянных значений. Для преобразований во время выполнения используйте приведенные выше function.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_abs`](../number.lm2#L11211):**
+**Форма вызова [`fix16_abs`](../number.lm2#L12426):**
 
 ```lm2
 number\fixed\libfixmath\fix16_abs(input_x)
@@ -43,7 +45,9 @@ number\fixed\libfixmath\fix16_abs(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -51,9 +55,9 @@ extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 Возвращает арккосинус заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_acos`](../number.lm2#L11139):**
+**Форма вызова [`fix16_acos`](../number.lm2#L12354):**
 
 ```lm2
 number\fixed\libfixmath\fix16_acos(input_inValue)
@@ -71,8 +75,10 @@ number\fixed\libfixmath\fix16_acos(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -80,9 +86,9 @@ extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_add`](../number.lm2#L11040):**
+**Форма вызова [`fix16_add`](../number.lm2#L12255):**
 
 ```lm2
 number\fixed\libfixmath\fix16_add(input_a input_b)
@@ -100,7 +106,9 @@ number\fixed\libfixmath\fix16_add(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -108,9 +116,9 @@ extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 Возвращает арксинус заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_asin`](../number.lm2#L11145):**
+**Форма вызова [`fix16_asin`](../number.lm2#L12360):**
 
 ```lm2
 number\fixed\libfixmath\fix16_asin(input_inValue)
@@ -128,7 +136,9 @@ number\fixed\libfixmath\fix16_asin(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -136,9 +146,9 @@ extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 Возвращает арктангенс заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_atan`](../number.lm2#L11151):**
+**Форма вызова [`fix16_atan`](../number.lm2#L12366):**
 
 ```lm2
 number\fixed\libfixmath\fix16_atan(input_inValue)
@@ -156,8 +166,10 @@ number\fixed\libfixmath\fix16_atan(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inY` | `c.fix16_t` | — |
-| `inX` | `c.fix16_t` | — |
+| `inY` | `fix16_t` | — |
+| `inX` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
@@ -165,9 +177,9 @@ extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 
 Возвращает арктангенс inY/inX..
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_atan2`](../number.lm2#L11181):**
+**Форма вызова [`fix16_atan2`](../number.lm2#L12396):**
 
 ```lm2
 number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
@@ -185,15 +197,17 @@ number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_ceil ( fix16_t x )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_ceil`](../number.lm2#L11216):**
+**Форма вызова [`fix16_ceil`](../number.lm2#L12431):**
 
 ```lm2
 number\fixed\libfixmath\fix16_ceil(input_x)
@@ -213,17 +227,19 @@ number\fixed\libfixmath\fix16_ceil(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `lo` | `c.fix16_t` | — |
-| `hi` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `lo` | `fix16_t` | — |
+| `hi` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_clamp`](../number.lm2#L11252):**
+**Форма вызова [`fix16_clamp`](../number.lm2#L12467):**
 
 ```lm2
 number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
@@ -243,7 +259,9 @@ number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -251,9 +269,9 @@ extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 Возвращает косинус заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_cos`](../number.lm2#L11078):**
+**Форма вызова [`fix16_cos`](../number.lm2#L12293):**
 
 ```lm2
 number\fixed\libfixmath\fix16_cos(input_inAngle)
@@ -271,15 +289,17 @@ number\fixed\libfixmath\fix16_cos(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `degrees` | `c.fix16_t` | — |
+| `degrees` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_deg_to_rad`](../number.lm2#L11068):**
+**Форма вызова [`fix16_deg_to_rad`](../number.lm2#L12283):**
 
 ```lm2
 number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
@@ -299,8 +319,10 @@ number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -311,9 +333,9 @@ extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 Альтернативная реализация 32-bit fix16_div. Самый быстрый, например. Атмел AVR.
 При этом деление выполняется вручную и поэтому подходит для процессоров, у которых нет аппаратного разделения.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_div`](../number.lm2#L11108):**
+**Форма вызова [`fix16_div`](../number.lm2#L12323):**
 
 ```lm2
 number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
@@ -331,7 +353,9 @@ number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -339,9 +363,9 @@ extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 Возвращает показатель степени (e^) заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_exp`](../number.lm2#L11157):**
+**Форма вызова [`fix16_exp`](../number.lm2#L12372):**
 
 ```lm2
 number\fixed\libfixmath\fix16_exp(input_inValue)
@@ -359,15 +383,17 @@ number\fixed\libfixmath\fix16_exp(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_floor ( fix16_t x )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_floor`](../number.lm2#L11221):**
+**Форма вызова [`fix16_floor`](../number.lm2#L12436):**
 
 ```lm2
 number\fixed\libfixmath\fix16_floor(input_x)
@@ -389,13 +415,15 @@ number\fixed\libfixmath\fix16_floor(input_x)
 |---|---|---|
 | `a` | `double` | — |
 
+**Тип результата LMX:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_dbl ( double a )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_from_dbl`](../number.lm2#L11333):**
+**Форма вызова [`fix16_from_dbl`](../number.lm2#L12204):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_dbl(input_a)
@@ -417,13 +445,15 @@ number\fixed\libfixmath\fix16_from_dbl(input_a)
 |---|---|---|
 | `a` | `float` | — |
 
+**Тип результата LMX:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_float ( float a )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_from_float`](../number.lm2#L11343):**
+**Форма вызова [`fix16_from_float`](../number.lm2#L12501):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_float(input_a)
@@ -445,15 +475,17 @@ number\fixed\libfixmath\fix16_from_float(input_a)
 |---|---|---|
 | `a` | `int` | — |
 
+**Тип результата LMX:** `fix16_t`.
+
 ```c
 static inline fix16_t fix16_from_int ( int a )
 ```
 
 function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_from_int`](../number.lm2#L11355):**
+**Форма вызова [`fix16_from_int`](../number.lm2#L12534):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_int(input_a)
@@ -471,7 +503,9 @@ number\fixed\libfixmath\fix16_from_int(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_numeric_extra_libfixmath_readonly_char_0d7e747b47` | — |
+| `buf` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
@@ -479,9 +513,9 @@ extern fix16_t fix16_from_str ( const char * buf )
 
 Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_from_str`](../number.lm2#L11299):**
+**Форма вызова [`fix16_from_str`](../number.lm2#L12194):**
 
 ```lm2
 number\fixed\libfixmath\fix16_from_str(input_buf)
@@ -499,17 +533,19 @@ number\fixed\libfixmath\fix16_from_str(input_buf)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract ) FIXMATH_FUNC_ATTRS
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_lerp16`](../number.lm2#L11369):**
+**Форма вызова [`fix16_lerp16`](../number.lm2#L12548):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
@@ -529,17 +565,19 @@ number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint32_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint32_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract ) FIXMATH_FUNC_ATTRS
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_lerp32`](../number.lm2#L11383):**
+**Форма вызова [`fix16_lerp32`](../number.lm2#L12562):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
@@ -559,9 +597,11 @@ number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
-| `inFract` | `c.uint8_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+| `inFract` | `uint8_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
@@ -569,9 +609,9 @@ extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract )
 
 Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_lerp8`](../number.lm2#L11398):**
+**Форма вызова [`fix16_lerp8`](../number.lm2#L12577):**
 
 ```lm2
 number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
@@ -589,7 +629,9 @@ number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -597,9 +639,9 @@ extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 
 Возвращает натуральный логарифм заданного значения fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_log`](../number.lm2#L11163):**
+**Форма вызова [`fix16_log`](../number.lm2#L12378):**
 
 ```lm2
 number\fixed\libfixmath\fix16_log(input_inValue)
@@ -617,7 +659,9 @@ number\fixed\libfixmath\fix16_log(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -634,9 +678,9 @@ extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 Это можно использовать как вспомогательную function для вычисления степеней с нецелыми степенями и/или основаниями.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_log2`](../number.lm2#L11227):**
+**Форма вызова [`fix16_log2`](../number.lm2#L12442):**
 
 ```lm2
 number\fixed\libfixmath\fix16_log2(input_x)
@@ -654,16 +698,18 @@ number\fixed\libfixmath\fix16_log2(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_max`](../number.lm2#L11263):**
+**Форма вызова [`fix16_max`](../number.lm2#L12478):**
 
 ```lm2
 number\fixed\libfixmath\fix16_max(input_x input_y)
@@ -683,16 +729,18 @@ number\fixed\libfixmath\fix16_max(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_min`](../number.lm2#L11269):**
+**Форма вызова [`fix16_min`](../number.lm2#L12484):**
 
 ```lm2
 number\fixed\libfixmath\fix16_min(input_x input_y)
@@ -712,8 +760,10 @@ number\fixed\libfixmath\fix16_min(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
-| `y` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+| `y` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
@@ -721,9 +771,9 @@ extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 
 Делит первое заданное значение fix16_t на второе и возвращает результат.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_mod`](../number.lm2#L11276):**
+**Форма вызова [`fix16_mod`](../number.lm2#L12491):**
 
 ```lm2
 number\fixed\libfixmath\fix16_mod(input_x input_y)
@@ -741,8 +791,10 @@ number\fixed\libfixmath\fix16_mod(input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -750,9 +802,9 @@ extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 Умножает два заданных значения fix16_t и возвращает результат.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_mul`](../number.lm2#L11115):**
+**Форма вызова [`fix16_mul`](../number.lm2#L12330):**
 
 ```lm2
 number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
@@ -770,15 +822,17 @@ number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `radians` | `c.fix16_t` | — |
+| `radians` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_rad_to_deg`](../number.lm2#L11199):**
+**Форма вызова [`fix16_rad_to_deg`](../number.lm2#L12414):**
 
 ```lm2
 number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
@@ -798,8 +852,10 @@ number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
@@ -807,9 +863,9 @@ extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 
 Насыщающая арифметика
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sadd`](../number.lm2#L11047):**
+**Форма вызова [`fix16_sadd`](../number.lm2#L12262):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sadd(input_a input_b)
@@ -827,8 +883,10 @@ number\fixed\libfixmath\fix16_sadd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -838,9 +896,9 @@ extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 Обертка вокруг fix16_div для добавления насыщающей арифметики.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sdiv`](../number.lm2#L11122):**
+**Форма вызова [`fix16_sdiv`](../number.lm2#L12337):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
@@ -858,7 +916,9 @@ number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -866,9 +926,9 @@ extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 Возвращает синус заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sin`](../number.lm2#L11084):**
+**Форма вызова [`fix16_sin`](../number.lm2#L12299):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sin(input_inAngle)
@@ -886,7 +946,9 @@ number\fixed\libfixmath\fix16_sin(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -894,9 +956,9 @@ extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 Возвращает синус заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sin_parabola`](../number.lm2#L11090):**
+**Форма вызова [`fix16_sin_parabola`](../number.lm2#L12305):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
@@ -914,7 +976,9 @@ number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
@@ -924,9 +988,9 @@ extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 Это оболочка для fix16_log2, реализующая арифметику насыщения.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_slog2`](../number.lm2#L11233):**
+**Форма вызова [`fix16_slog2`](../number.lm2#L12448):**
 
 ```lm2
 number\fixed\libfixmath\fix16_slog2(input_x)
@@ -944,8 +1008,10 @@ number\fixed\libfixmath\fix16_slog2(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inArg0` | `c.fix16_t` | — |
-| `inArg1` | `c.fix16_t` | — |
+| `inArg0` | `fix16_t` | — |
+| `inArg1` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
@@ -955,9 +1021,9 @@ extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 
 Обертка вокруг fix16_mul для добавления насыщающей арифметики.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_smul`](../number.lm2#L11129):**
+**Форма вызова [`fix16_smul`](../number.lm2#L12344):**
 
 ```lm2
 number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
@@ -975,7 +1041,9 @@ number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.fix16_t` | — |
+| `x` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
@@ -983,9 +1051,9 @@ static inline fix16_t fix16_sq ( fix16_t x )
 
 Возвращает квадрат заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sq`](../number.lm2#L11239):**
+**Форма вызова [`fix16_sq`](../number.lm2#L12454):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sq(input_x)
@@ -1003,7 +1071,9 @@ number\fixed\libfixmath\fix16_sq(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inValue` | `c.fix16_t` | — |
+| `inValue` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
@@ -1016,9 +1086,9 @@ extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 Обратите внимание, что для отрицательных чисел мы возвращаем -sqrt(-inValue).
 Не уверен, что кто-то полагается на такое поведение, но пока не собираюсь его нарушать. В целом это не сильно замедляет код.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sqrt`](../number.lm2#L11169):**
+**Форма вызова [`fix16_sqrt`](../number.lm2#L12384):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sqrt(input_inValue)
@@ -1036,16 +1106,18 @@ number\fixed\libfixmath\fix16_sqrt(input_inValue)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_ssub`](../number.lm2#L11053):**
+**Форма вызова [`fix16_ssub`](../number.lm2#L12268):**
 
 ```lm2
 number\fixed\libfixmath\fix16_ssub(input_a input_b)
@@ -1065,16 +1137,18 @@ number\fixed\libfixmath\fix16_ssub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
-| `b` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+| `b` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_sub`](../number.lm2#L11059):**
+**Форма вызова [`fix16_sub`](../number.lm2#L12274):**
 
 ```lm2
 number\fixed\libfixmath\fix16_sub(input_a input_b)
@@ -1094,7 +1168,9 @@ number\fixed\libfixmath\fix16_sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inAngle` | `c.fix16_t` | — |
+| `inAngle` | `fix16_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
@@ -1102,9 +1178,9 @@ extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 
 Возвращает тангенс заданного fix16_t.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fix16_tan`](../number.lm2#L11096):**
+**Форма вызова [`fix16_tan`](../number.lm2#L12311):**
 
 ```lm2
 number\fixed\libfixmath\fix16_tan(input_inAngle)
@@ -1122,15 +1198,17 @@ number\fixed\libfixmath\fix16_tan(input_inAngle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 static inline double fix16_to_dbl ( fix16_t a )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`fix16_to_dbl`](../number.lm2#L11009):**
+**Форма вызова [`fix16_to_dbl`](../number.lm2#L12224):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_dbl(input_a)
@@ -1150,15 +1228,17 @@ number\fixed\libfixmath\fix16_to_dbl(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 static inline float fix16_to_float ( fix16_t a )
 ```
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`fix16_to_float`](../number.lm2#L11018):**
+**Форма вызова [`fix16_to_float`](../number.lm2#L12233):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_float(input_a)
@@ -1178,15 +1258,17 @@ number\fixed\libfixmath\fix16_to_float(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.fix16_t` | — |
+| `a` | `fix16_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 static inline int fix16_to_int ( fix16_t a )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`fix16_to_int`](../number.lm2#L11027):**
+**Форма вызова [`fix16_to_int`](../number.lm2#L12242):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_int(input_a)
@@ -1206,7 +1288,7 @@ number\fixed\libfixmath\fix16_to_int(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.fix16_t` | — |
+| `value` | `fix16_t` | — |
 | `buf` | `@char` | — |
 | `decimals` | `int` | — |
 
@@ -1216,9 +1298,9 @@ extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 
 Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fix16_to_str`](../number.lm2#L11412):**
+**Форма вызова [`fix16_to_str`](../number.lm2#L12591):**
 
 ```lm2
 number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
@@ -1236,15 +1318,17 @@ number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.fix16_t` | — |
+| `in` | `fix16_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t fix_abs ( fix16_t in )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`fix_abs`](../number.lm2#L11190):**
+**Форма вызова [`fix_abs`](../number.lm2#L12405):**
 
 ```lm2
 number\fixed\libfixmath\fix_abs(input_in)
@@ -1264,8 +1348,10 @@ number\fixed\libfixmath\fix_abs(input_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inNumerator` | `c.uint32_t` | unsigned integer числитель |
-| `inDenominator` | `c.uint32_t` | unsigned integer знаменатель |
+| `inNumerator` | `uint32_t` | unsigned integer числитель |
+| `inDenominator` | `uint32_t` | unsigned integer знаменатель |
+
+**Тип результата LMX:** `fract32_t`.
 
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
@@ -1275,7 +1361,7 @@ extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator 
 
 **Результат:** дробь, используя заданные числитель и знаменатель
 
-**Форма вызова [`fract32_create`](../number.lm2#L11313):**
+**Форма вызова [`fract32_create`](../number.lm2#L12633):**
 
 ```lm2
 number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
@@ -1293,7 +1379,9 @@ number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inFract` | `c.fract32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**Тип результата LMX:** `fract32_t`.
 
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
@@ -1301,9 +1389,9 @@ extern fract32_t fract32_invert ( fract32_t inFract )
 
 Инвертирует заданную дробь, меняя местами числитель и знаменатель.
 
-**Native result:** `fract32_t`.
+**Нативный результат:** `fract32_t`.
 
-**Форма вызова [`fract32_invert`](../number.lm2#L11287):**
+**Форма вызова [`fract32_invert`](../number.lm2#L12522):**
 
 ```lm2
 number\fixed\libfixmath\fract32_invert(input_inFract)
@@ -1321,8 +1409,10 @@ number\fixed\libfixmath\fract32_invert(input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `c.int32_t` | — |
-| `inFract` | `c.fract32_t` | — |
+| `inVal` | `int32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
@@ -1330,9 +1420,9 @@ extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 
 Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`fract32_smul`](../number.lm2#L11426):**
+**Форма вызова [`fract32_smul`](../number.lm2#L12605):**
 
 ```lm2
 number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
@@ -1350,8 +1440,10 @@ number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `c.uint32_t` | — |
-| `inFract` | `c.fract32_t` | — |
+| `inVal` | `uint32_t` | — |
+| `inFract` | `fract32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
@@ -1359,9 +1451,9 @@ extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 
 Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`fract32_usmul`](../number.lm2#L11440):**
+**Форма вызова [`fract32_usmul`](../number.lm2#L12619):**
 
 ```lm2
 number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
@@ -1379,7 +1471,9 @@ number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `inVal` | `c.uint32_t` | — |
+| `inVal` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
@@ -1387,9 +1481,9 @@ extern uint32_t uint32_log2 ( uint32_t inVal )
 
 Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`uint32_log2`](../number.lm2#L11323):**
+**Форма вызова [`uint32_log2`](../number.lm2#L12643):**
 
 ```lm2
 number\fixed\libfixmath\uint32_log2(input_inVal)

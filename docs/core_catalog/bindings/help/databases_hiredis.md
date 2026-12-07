@@ -15,10 +15,12 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 |---|---|---|
 | `str` | `@char` | — |
 | `size` | `size_t` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 __inline int c99_snprintf ( char * str , size_t size , const char * format , ... )
@@ -42,8 +44,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `str` | `@char` | — |
 | `size` | `size_t` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va_list ap )
@@ -51,7 +55,7 @@ __inline int c99_vsnprintf ( char * str , size_t size , const char * format , va
 
 **Native result:** `int`.
 
-**Call shape [`c99_vsnprintf`](../db.lm2#L15901):**
+**Call shape [`c99_vsnprintf`](../db.lm2#L18270):**
 
 ```lm2
 db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
@@ -71,9 +75,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 | `key` | `@` | — |
 | `val` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
@@ -83,7 +89,7 @@ Add an element to the target hash table
 
 **Native result:** `int`.
 
-**Call shape [`dictAdd`](../db.lm2#L15248):**
+**Call shape [`dictAdd`](../db.lm2#L18333):**
 
 ```lm2
 db\redis\hiredis\dictAdd(input_ht input_key input_val)
@@ -101,8 +107,10 @@ Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `type` | `@c.dictType` | — |
+| `type` | `@dictType` | — |
 | `privDataPtr` | `@` | — |
+
+**LMX result type:** `@dict`.
 
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
@@ -112,7 +120,7 @@ Create a new hash table
 
 **Native result:** `dict *`.
 
-**Call shape [`dictCreate`](../db.lm2#L15196):**
+**Call shape [`dictCreate`](../db.lm2#L18294):**
 
 ```lm2
 db\redis\hiredis\dictCreate(input_type input_privDataPtr)
@@ -130,8 +138,10 @@ Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `ht` | `@dict` | — |
+| `key` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int dictDelete ( dict * ht , const void * key )
@@ -141,7 +151,7 @@ Search and remove an element
 
 **Native result:** `int`.
 
-**Call shape [`dictDelete`](../db.lm2#L15209):**
+**Call shape [`dictDelete`](../db.lm2#L18307):**
 
 ```lm2
 db\redis\hiredis\dictDelete(input_ht input_key)
@@ -159,8 +169,10 @@ Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `size` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
+| `ht` | `@dict` | — |
+| `size` | `ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
@@ -170,7 +182,7 @@ Expand or create the hashtable
 
 **Native result:** `int`.
 
-**Call shape [`dictExpand`](../db.lm2#L15233):**
+**Call shape [`dictExpand`](../db.lm2#L18355):**
 
 ```lm2
 db\redis\hiredis\dictExpand(input_ht input_size)
@@ -188,8 +200,10 @@ Source: [dict.c:91](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
-| `key` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `ht` | `@dict` | — |
+| `key` | `const_void_ptr` | — |
+
+**LMX result type:** `@dictEntry`.
 
 ```c
 static dictEntry * dictFind ( dict * ht , const void * key )
@@ -197,7 +211,7 @@ static dictEntry * dictFind ( dict * ht , const void * key )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictFind`](../db.lm2#L15220):**
+**Call shape [`dictFind`](../db.lm2#L18318):**
 
 ```lm2
 db\redis\hiredis\dictFind(input_ht input_key)
@@ -217,8 +231,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_databases_hiredis_readonly_unsigned_char_3fa485b21f` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `len` | `int` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
@@ -231,7 +247,7 @@ I tested a few and this was the best.
 
 **Native result:** `unsigned int`.
 
-**Call shape [`dictGenHashFunction`](../db.lm2#L14744):**
+**Call shape [`dictGenHashFunction`](../db.lm2#L18009):**
 
 ```lm2
 db\redis\hiredis\dictGenHashFunction(input_buf input_len)
@@ -249,8 +265,8 @@ Source: [dict.c:52](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.dictIterator` | — |
-| `ht` | `@c.dict` | — |
+| `iter` | `@dictIterator` | — |
+| `ht` | `@dict` | — |
 
 ```c
 static void dictInitIterator ( dictIterator * iter , dict * ht )
@@ -258,7 +274,7 @@ static void dictInitIterator ( dictIterator * iter , dict * ht )
 
 **Native result:** `void`.
 
-**Call shape [`dictInitIterator`](../db.lm2#L15183):**
+**Call shape [`dictInitIterator`](../db.lm2#L18281):**
 
 ```lm2
 db\redis\hiredis\dictInitIterator(input_iter input_ht)
@@ -278,7 +294,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.dictIterator` | — |
+| `iter` | `@dictIterator` | — |
+
+**LMX result type:** `@dictEntry`.
 
 ```c
 static dictEntry * dictNext ( dictIterator * iter )
@@ -286,7 +304,7 @@ static dictEntry * dictNext ( dictIterator * iter )
 
 **Native result:** `dictEntry *`.
 
-**Call shape [`dictNext`](../db.lm2#L16547):**
+**Call shape [`dictNext`](../db.lm2#L20083):**
 
 ```lm2
 db\redis\hiredis\dictNext(input_iter)
@@ -306,7 +324,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 
 ```c
 static void dictRelease ( dict * ht )
@@ -316,7 +334,7 @@ Clear & Release the hash table
 
 **Native result:** `void`.
 
-**Call shape [`dictRelease`](../db.lm2#L16537):**
+**Call shape [`dictRelease`](../db.lm2#L20073):**
 
 ```lm2
 db\redis\hiredis\dictRelease(input_ht)
@@ -334,9 +352,11 @@ Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.dict` | — |
+| `ht` | `@dict` | — |
 | `key` | `@` | — |
 | `val` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
@@ -346,7 +366,7 @@ Add an element, discarding the old if the key already exists. Return 1 if the ke
 
 **Native result:** `int`.
 
-**Call shape [`dictReplace`](../db.lm2#L15257):**
+**Call shape [`dictReplace`](../db.lm2#L18342):**
 
 ```lm2
 db\redis\hiredis\dictReplace(input_ht input_key input_val)
@@ -364,9 +384,11 @@ Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@double` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
@@ -376,7 +398,7 @@ When included from a FFC_IMPL translation unit, the critical-path API functions 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double`](../db.lm2#L14549):**
+**Call shape [`ffc_from_chars_double`](../db.lm2#L17805):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double(input_start input_end input_out)
@@ -394,10 +416,12 @@ Source: [ffc.h:239](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@double` | — |
-| `options` | `c.ffc_parse_options` | — |
+| `options` | `ffc_parse_options` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_double_options ( const char * start , const char * end , double * out , ffc_parse_options options )
@@ -405,7 +429,7 @@ ffc_result ffc_from_chars_double_options ( const char * start , const char * end
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_double_options`](../db.lm2#L14519):**
+**Call shape [`ffc_from_chars_double_options`](../db.lm2#L17821):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_double_options(input_start input_end input_out input_options)
@@ -425,9 +449,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@float` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_float ( const char * start , const char * end , float * out )
@@ -435,7 +461,7 @@ ffc_result ffc_from_chars_float ( const char * start , const char * end , float 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float`](../db.lm2#L14533):**
+**Call shape [`ffc_from_chars_float`](../db.lm2#L17849):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float(input_start input_end input_out)
@@ -455,10 +481,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
 | `out` | `@float` | — |
-| `options` | `c.ffc_parse_options` | — |
+| `options` | `ffc_parse_options` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_from_chars_float_options ( const char * start , const char * end , float * out , ffc_parse_options options )
@@ -466,7 +494,7 @@ ffc_result ffc_from_chars_float_options ( const char * start , const char * end 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_from_chars_float_options`](../db.lm2#L14600):**
+**Call shape [`ffc_from_chars_float_options`](../db.lm2#L17865):**
 
 ```lm2
 db\redis\hiredis\ffc_from_chars_float_options(input_start input_end input_out input_options)
@@ -487,8 +515,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `out` | `@double` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
@@ -496,7 +526,7 @@ ffc_result ffc_parse_double ( size_t len , const char * input , double * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_double`](../db.lm2#L16122):**
+**Call shape [`ffc_parse_double`](../db.lm2#L19397):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
@@ -517,8 +547,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `input` | `const_char_ptr` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
@@ -528,7 +560,7 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 
 **Native result:** `double`.
 
-**Call shape [`ffc_parse_double_simple`](../db.lm2#L16093):**
+**Call shape [`ffc_parse_double_simple`](../db.lm2#L19413):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_double_simple(input_len input_input input_outcome)
@@ -547,8 +579,10 @@ Source: [ffc.h:206](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `const_char_ptr` | — |
 | `out` | `@float` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
@@ -556,7 +590,7 @@ ffc_result ffc_parse_float ( size_t len , const char * s , float * out )
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_float`](../db.lm2#L16136):**
+**Call shape [`ffc_parse_float`](../db.lm2#L19442):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
@@ -577,8 +611,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `s` | `const_char_ptr` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
@@ -588,7 +624,7 @@ A simplified API; the result will be 0.0 on error, not uninitialized. If outcome
 
 **Native result:** `float`.
 
-**Call shape [`ffc_parse_float_simple`](../db.lm2#L16108):**
+**Call shape [`ffc_parse_float_simple`](../db.lm2#L19428):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_float_simple(input_len input_s input_outcome)
@@ -607,9 +643,11 @@ Source: [ffc.h:257](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.int32_t` | — |
+| `out` | `@int32_t` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t * out )
@@ -617,7 +655,7 @@ ffc_result ffc_parse_i32 ( size_t len , const char * input , int base , int32_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i32`](../db.lm2#L16029):**
+**Call shape [`ffc_parse_i32`](../db.lm2#L19335):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32(input_len input_input input_base input_out)
@@ -638,9 +676,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `int32_t`.
 
 ```c
 int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -648,7 +688,7 @@ int32_t ffc_parse_i32_simple ( size_t len , const char * input , int base , ffc_
 
 **Native result:** `int32_t`.
 
-**Call shape [`ffc_parse_i32_simple`](../db.lm2#L15966):**
+**Call shape [`ffc_parse_i32_simple`](../db.lm2#L19272):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i32_simple(input_len input_input input_base input_outcome)
@@ -669,9 +709,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.int64_t` | — |
+| `out` | `@int64_t` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t * out )
@@ -679,7 +721,7 @@ ffc_result ffc_parse_i64 ( size_t len , const char * input , int base , int64_t 
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_i64`](../db.lm2#L16045):**
+**Call shape [`ffc_parse_i64`](../db.lm2#L19351):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
@@ -700,9 +742,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `int64_t`.
 
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -712,7 +756,7 @@ A simplified API; the result will be 0 on error, not uninitialized. If outcome i
 
 **Native result:** `int64_t`.
 
-**Call shape [`ffc_parse_i64_simple`](../db.lm2#L15983):**
+**Call shape [`ffc_parse_i64_simple`](../db.lm2#L19289):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_i64_simple(input_len input_input input_base input_outcome)
@@ -730,9 +774,11 @@ Source: [ffc.h:271](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `start` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `end` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `out` | `@c.ffc_json_number` | — |
+| `start` | `const_char_ptr` | — |
+| `end` | `const_char_ptr` | — |
+| `out` | `@ffc_json_number` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_json_number * out )
@@ -740,7 +786,7 @@ ffc_result ffc_parse_json_number ( const char * start , const char * end , ffc_j
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_json_number`](../db.lm2#L14584):**
+**Call shape [`ffc_parse_json_number`](../db.lm2#L17835):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_json_number(input_start input_end input_out)
@@ -760,6 +806,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `ffc_parse_options`.
+
 ```c
 ffc_parse_options ffc_parse_options_default ( void )
 ```
@@ -768,7 +816,7 @@ section: parse
 
 **Native result:** `ffc_parse_options`.
 
-**Call shape [`ffc_parse_options_default`](../db.lm2#L16146):**
+**Call shape [`ffc_parse_options_default`](../db.lm2#L19470):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_options_default()
@@ -787,9 +835,11 @@ Source: [ffc.h:1224](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.uint32_t` | — |
+| `out` | `@uint32_t` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t * out )
@@ -797,7 +847,7 @@ ffc_result ffc_parse_u32 ( size_t len , const char * input , int base , uint32_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u32`](../db.lm2#L16061):**
+**Call shape [`ffc_parse_u32`](../db.lm2#L19367):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32(input_len input_input input_base input_out)
@@ -818,9 +868,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -828,7 +880,7 @@ uint32_t ffc_parse_u32_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint32_t`.
 
-**Call shape [`ffc_parse_u32_simple`](../db.lm2#L15998):**
+**Call shape [`ffc_parse_u32_simple`](../db.lm2#L19304):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u32_simple(input_len input_input input_base input_outcome)
@@ -849,9 +901,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `out` | `@c.uint64_t` | — |
+| `out` | `@uint64_t` | — |
+
+**LMX result type:** `ffc_result`.
 
 ```c
 ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t * out )
@@ -859,7 +913,7 @@ ffc_result ffc_parse_u64 ( size_t len , const char * input , int base , uint64_t
 
 **Native result:** `ffc_result`.
 
-**Call shape [`ffc_parse_u64`](../db.lm2#L16077):**
+**Call shape [`ffc_parse_u64`](../db.lm2#L19383):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64(input_len input_input input_base input_out)
@@ -880,9 +934,11 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `size_t` | — |
-| `input` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `input` | `const_char_ptr` | — |
 | `base` | `int` | — |
-| `outcome` | `@c.ffc_outcome` | — |
+| `outcome` | `@ffc_outcome` | — |
+
+**LMX result type:** `uint64_t`.
 
 ```c
 uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
@@ -890,7 +946,7 @@ uint64_t ffc_parse_u64_simple ( size_t len , const char * input , int base , ffc
 
 **Native result:** `uint64_t`.
 
-**Call shape [`ffc_parse_u64_simple`](../db.lm2#L16013):**
+**Call shape [`ffc_parse_u64_simple`](../db.lm2#L19319):**
 
 ```lm2
 db\redis\hiredis\ffc_parse_u64_simple(input_len input_input input_base input_outcome)
@@ -910,7 +966,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `redisRunLoop` | `@c.RedisRunLoop` | — |
+| `redisRunLoop` | `@RedisRunLoop` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
@@ -918,7 +976,7 @@ static int freeRedisRunLoop ( RedisRunLoop * redisRunLoop )
 
 **Native result:** `int`.
 
-**Call shape [`freeRedisRunLoop`](../db.lm2#L16527):**
+**Call shape [`freeRedisRunLoop`](../db.lm2#L20034):**
 
 ```lm2
 db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
@@ -970,7 +1028,7 @@ free(argv);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape [`freeReplyObject`](../db.lm2#L16471):**
+**Call shape [`freeReplyObject`](../db.lm2#L19968):**
 
 ```lm2
 db\redis\hiredis\freeReplyObject(input_reply)
@@ -991,13 +1049,15 @@ Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a
 | `nmemb` | `size_t` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * hi_calloc ( size_t nmemb , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`hi_calloc`](../db.lm2#L16794):**
+**Call shape [`hi_calloc`](../db.lm2#L20438):**
 
 ```lm2
 db\redis\hiredis\hi_calloc(input_nmemb input_size)
@@ -1025,7 +1085,7 @@ void hi_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`hi_free`](../db.lm2#L16457):**
+**Call shape [`hi_free`](../db.lm2#L19954):**
 
 ```lm2
 db\redis\hiredis\hi_free(input_ptr)
@@ -1047,13 +1107,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * hi_malloc ( size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`hi_malloc`](../db.lm2#L16803):**
+**Call shape [`hi_malloc`](../db.lm2#L20447):**
 
 ```lm2
 db\redis\hiredis\hi_malloc(input_size)
@@ -1076,13 +1138,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * hi_realloc ( void * ptr , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`hi_realloc`](../db.lm2#L15094):**
+**Call shape [`hi_realloc`](../db.lm2#L18158):**
 
 ```lm2
 db\redis\hiredis\hi_realloc(input_ptr input_size)
@@ -1102,7 +1166,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 char * hi_strdup ( const char * str )
@@ -1110,7 +1176,7 @@ char * hi_strdup ( const char * str )
 
 **Native result:** `char *`.
 
-**Call shape [`hi_strdup`](../db.lm2#L14106):**
+**Call shape [`hi_strdup`](../db.lm2#L17290):**
 
 ```lm2
 db\redis\hiredis\hi_strdup(input_str)
@@ -1138,7 +1204,7 @@ Reset allocators to use libc defaults
 
 **Native result:** `void`.
 
-**Call shape [`hiredisResetAllocators`](../db.lm2#L16194):**
+**Call shape [`hiredisResetAllocators`](../db.lm2#L19510):**
 
 ```lm2
 db\redis\hiredis\hiredisResetAllocators()
@@ -1156,7 +1222,9 @@ Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ha` | `@c.hiredisAllocFuncs` | — |
+| `ha` | `@hiredisAllocFuncs` | — |
+
+**LMX result type:** `hiredisAllocFuncs`.
 
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
@@ -1166,7 +1234,7 @@ Override hiredis' allocators with ones supplied by the user
 
 **Native result:** `hiredisAllocFuncs`.
 
-**Call shape [`hiredisSetAllocators`](../db.lm2#L16567):**
+**Call shape [`hiredisSetAllocators`](../db.lm2#L20103):**
 
 ```lm2
 db\redis\hiredis\hiredisSetAllocators(input_ha)
@@ -1184,7 +1252,7 @@ Source: [alloc.c:44](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | — |
 
 ```c
 static void on_handle_close ( uv_handle_t * handle )
@@ -1192,7 +1260,7 @@ static void on_handle_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_handle_close`](../db.lm2#L16768):**
+**Call shape [`on_handle_close`](../db.lm2#L20323):**
 
 ```lm2
 db\redis\hiredis\on_handle_close(input_handle)
@@ -1212,7 +1280,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.uv_handle_t` | — |
+| `handle` | `@uv_handle_t` | — |
 
 ```c
 static void on_timer_close ( uv_handle_t * handle )
@@ -1220,7 +1288,7 @@ static void on_timer_close ( uv_handle_t * handle )
 
 **Native result:** `void`.
 
-**Call shape [`on_timer_close`](../db.lm2#L16773):**
+**Call shape [`on_timer_close`](../db.lm2#L20328):**
 
 ```lm2
 db\redis\hiredis\on_timer_close(input_handle)
@@ -1248,7 +1316,7 @@ static void redisAeAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddRead`](../db.lm2#L16244):**
+**Call shape [`redisAeAddRead`](../db.lm2#L19741):**
 
 ```lm2
 db\redis\hiredis\redisAeAddRead(input_privdata)
@@ -1276,7 +1344,7 @@ static void redisAeAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeAddWrite`](../db.lm2#L16249):**
+**Call shape [`redisAeAddWrite`](../db.lm2#L19746):**
 
 ```lm2
 db\redis\hiredis\redisAeAddWrite(input_privdata)
@@ -1296,8 +1364,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `loop` | `@c.aeEventLoop` | — |
-| `ac` | `@c.redisAsyncContext` | — |
+| `loop` | `@aeEventLoop` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
@@ -1305,7 +1375,7 @@ static int redisAeAttach ( aeEventLoop * loop , redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisAeAttach`](../db.lm2#L15172):**
+**Call shape [`redisAeAttach`](../db.lm2#L18254):**
 
 ```lm2
 db\redis\hiredis\redisAeAttach(input_loop input_ac)
@@ -1333,7 +1403,7 @@ static void redisAeCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeCleanup`](../db.lm2#L16254):**
+**Call shape [`redisAeCleanup`](../db.lm2#L19751):**
 
 ```lm2
 db\redis\hiredis\redisAeCleanup(input_privdata)
@@ -1361,7 +1431,7 @@ static void redisAeDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelRead`](../db.lm2#L16259):**
+**Call shape [`redisAeDelRead`](../db.lm2#L19756):**
 
 ```lm2
 db\redis\hiredis\redisAeDelRead(input_privdata)
@@ -1389,7 +1459,7 @@ static void redisAeDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisAeDelWrite`](../db.lm2#L16264):**
+**Call shape [`redisAeDelWrite`](../db.lm2#L19761):**
 
 ```lm2
 db\redis\hiredis\redisAeDelWrite(input_privdata)
@@ -1409,7 +1479,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `el` | `@c.aeEventLoop` | — |
+| `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
 | `privdata` | `@` | — |
 | `mask` | `int` | — |
@@ -1420,7 +1490,7 @@ static void redisAeReadEvent ( aeEventLoop * el , int fd , void * privdata , int
 
 **Native result:** `void`.
 
-**Call shape [`redisAeReadEvent`](../db.lm2#L15152):**
+**Call shape [`redisAeReadEvent`](../db.lm2#L18234):**
 
 ```lm2
 db\redis\hiredis\redisAeReadEvent(input_el input_fd input_privdata input_mask)
@@ -1440,7 +1510,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `el` | `@c.aeEventLoop` | — |
+| `el` | `@aeEventLoop` | — |
 | `fd` | `int` | — |
 | `privdata` | `@` | — |
 | `mask` | `int` | — |
@@ -1451,7 +1521,7 @@ static void redisAeWriteEvent ( aeEventLoop * el , int fd , void * privdata , in
 
 **Native result:** `void`.
 
-**Call shape [`redisAeWriteEvent`](../db.lm2#L15160):**
+**Call shape [`redisAeWriteEvent`](../db.lm2#L18242):**
 
 ```lm2
 db\redis\hiredis\redisAeWriteEvent(input_el input_fd input_privdata input_mask)
@@ -1471,11 +1541,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 int redisAppendCommand ( redisContext * c , const char * format , ... )
@@ -1497,10 +1569,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -1508,7 +1582,7 @@ int redisAppendCommandArgv ( redisContext * c , int argc , const char * * argv ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendCommandArgv`](../db.lm2#L15623):**
+**Call shape [`redisAppendCommandArgv`](../db.lm2#L18708):**
 
 ```lm2
 db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -1528,9 +1602,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
@@ -1540,7 +1616,7 @@ Write a formatted command to the output buffer. Use these functions in blocking 
 
 **Native result:** `int`.
 
-**Call shape [`redisAppendFormattedCommand`](../db.lm2#L15509):**
+**Call shape [`redisAppendFormattedCommand`](../db.lm2#L18623):**
 
 ```lm2
 db\redis\hiredis\redisAppendFormattedCommand(input_c input_cmd input_len)
@@ -1558,13 +1634,15 @@ Source: [hiredis.h:340](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , ... )
@@ -1606,12 +1684,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , int argc , const char * * argv , const size_t * argvlen )
@@ -1619,7 +1699,7 @@ int redisAsyncCommandArgv ( redisAsyncContext * ac , redisCallbackFn * fn , void
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncCommandArgv`](../db.lm2#L15413):**
+**Call shape [`redisAsyncCommandArgv`](../db.lm2#L18475):**
 
 ```lm2
 db\redis\hiredis\redisAsyncCommandArgv(input_ac input_fn input_privdata input_argc input_argv input_argvlen)
@@ -1639,8 +1719,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**LMX result type:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnect ( const char * ip , int port )
@@ -1668,7 +1750,7 @@ int main (int argc, char **argv) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisAsyncConnect`](../db.lm2#L14624):**
+**Call shape [`redisAsyncConnect`](../db.lm2#L17889):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnect(input_ip input_port)
@@ -1688,9 +1770,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const char * source_addr )
@@ -1698,7 +1782,7 @@ redisAsyncContext * redisAsyncConnectBind ( const char * ip , int port , const c
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBind`](../db.lm2#L14657):**
+**Call shape [`redisAsyncConnectBind`](../db.lm2#L17922):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBind(input_ip input_port input_source_addr)
@@ -1718,9 +1802,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port , const char * source_addr )
@@ -1728,7 +1814,7 @@ redisAsyncContext * redisAsyncConnectBindWithReuse ( const char * ip , int port 
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L14664):**
+**Call shape [`redisAsyncConnectBindWithReuse`](../db.lm2#L17929):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectBindWithReuse(input_ip input_port input_source_addr)
@@ -1748,7 +1834,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectUnix ( const char * path )
@@ -1756,7 +1844,7 @@ redisAsyncContext * redisAsyncConnectUnix ( const char * path )
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectUnix`](../db.lm2#L14083):**
+**Call shape [`redisAsyncConnectUnix`](../db.lm2#L17267):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectUnix(input_path)
@@ -1776,7 +1864,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
+| `options` | `@const_redisOptions` | — |
+
+**LMX result type:** `@redisAsyncContext`.
 
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
@@ -1786,7 +1876,7 @@ Functions that proxy to hiredis
 
 **Native result:** `redisAsyncContext *`.
 
-**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L14117):**
+**Call shape [`redisAsyncConnectWithOptions`](../db.lm2#L20054):**
 
 ```lm2
 db\redis\hiredis\redisAsyncConnectWithOptions(input_options)
@@ -1804,7 +1894,7 @@ Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
@@ -1834,7 +1924,7 @@ void connectCallback(const redisAsyncContext *c, int status) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisAsyncDisconnect`](../db.lm2#L16612):**
+**Call shape [`redisAsyncDisconnect`](../db.lm2#L20148):**
 
 ```lm2
 db\redis\hiredis\redisAsyncDisconnect(input_ac)
@@ -1852,11 +1942,13 @@ Source: [async.c:454](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `cmd` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `cmd` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * cmd , size_t len )
@@ -1864,7 +1956,7 @@ int redisAsyncFormattedCommand ( redisAsyncContext * ac , redisCallbackFn * fn ,
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L15373):**
+**Call shape [`redisAsyncFormattedCommand`](../db.lm2#L18435):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata input_cmd input_len)
@@ -1884,7 +1976,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
@@ -1894,7 +1986,7 @@ Free the async context. When this function is called from a callback, control ne
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncFree`](../db.lm2#L16620):**
+**Call shape [`redisAsyncFree`](../db.lm2#L20156):**
 
 ```lm2
 db\redis\hiredis\redisAsyncFree(input_ac)
@@ -1912,7 +2004,7 @@ Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleRead ( redisAsyncContext * ac )
@@ -1925,7 +2017,7 @@ It processes all replies that can be read and executes their callbacks.
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleRead`](../db.lm2#L16626):**
+**Call shape [`redisAsyncHandleRead`](../db.lm2#L20162):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleRead(input_ac)
@@ -1943,7 +2035,7 @@ Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleTimeout ( redisAsyncContext * ac )
@@ -1951,7 +2043,7 @@ void redisAsyncHandleTimeout ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L16631):**
+**Call shape [`redisAsyncHandleTimeout`](../db.lm2#L20167):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleTimeout(input_ac)
@@ -1971,7 +2063,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncHandleWrite ( redisAsyncContext * ac )
@@ -1979,7 +2071,7 @@ void redisAsyncHandleWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncHandleWrite`](../db.lm2#L16636):**
+**Call shape [`redisAsyncHandleWrite`](../db.lm2#L20172):**
 
 ```lm2
 db\redis\hiredis\redisAsyncHandleWrite(input_ac)
@@ -1999,7 +2091,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncRead ( redisAsyncContext * ac )
@@ -2007,7 +2099,7 @@ void redisAsyncRead ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncRead`](../db.lm2#L16641):**
+**Call shape [`redisAsyncRead`](../db.lm2#L20177):**
 
 ```lm2
 db\redis\hiredis\redisAsyncRead(input_ac)
@@ -2027,8 +2119,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisConnectCallback` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisConnectCallback` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncSetConnectCallback ( redisAsyncContext * ac , redisConnectCallback * fn )
@@ -2056,7 +2150,7 @@ while (!exit_loop)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L15425):**
+**Call shape [`redisAsyncSetConnectCallback`](../db.lm2#L18487):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallback(input_ac input_fn)
@@ -2076,8 +2170,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisConnectCallbackNC` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisConnectCallbackNC` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallbackNC * fn )
@@ -2085,7 +2181,7 @@ int redisAsyncSetConnectCallbackNC ( redisAsyncContext * ac , redisConnectCallba
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L15437):**
+**Call shape [`redisAsyncSetConnectCallbackNC`](../db.lm2#L18499):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetConnectCallbackNC(input_ac input_fn)
@@ -2105,8 +2201,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisDisconnectCallback` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisDisconnectCallback` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncSetDisconnectCallback ( redisAsyncContext * ac , redisDisconnectCallback * fn )
@@ -2134,7 +2232,7 @@ return 0;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L15449):**
+**Call shape [`redisAsyncSetDisconnectCallback`](../db.lm2#L18511):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetDisconnectCallback(input_ac input_fn)
@@ -2154,8 +2252,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisAsyncPushFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisAsyncPushFn` | — |
+
+**LMX result type:** `@redisAsyncPushFn`.
 
 ```c
 redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsyncPushFn * fn )
@@ -2163,7 +2263,7 @@ redisAsyncPushFn * redisAsyncSetPushCallback ( redisAsyncContext * ac , redisAsy
 
 **Native result:** `redisAsyncPushFn *`.
 
-**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L15355):**
+**Call shape [`redisAsyncSetPushCallback`](../db.lm2#L18417):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetPushCallback(input_ac input_fn)
@@ -2183,8 +2283,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `tv` | `struct_timeval` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
@@ -2192,7 +2294,7 @@ int redisAsyncSetTimeout ( redisAsyncContext * ac , struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisAsyncSetTimeout`](../db.lm2#L15305):**
+**Call shape [`redisAsyncSetTimeout`](../db.lm2#L18559):**
 
 ```lm2
 db\redis\hiredis\redisAsyncSetTimeout(input_ac input_tv)
@@ -2212,7 +2314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 
 ```c
 void redisAsyncWrite ( redisAsyncContext * ac )
@@ -2220,7 +2322,7 @@ void redisAsyncWrite ( redisAsyncContext * ac )
 
 **Native result:** `void`.
 
-**Call shape [`redisAsyncWrite`](../db.lm2#L16646):**
+**Call shape [`redisAsyncWrite`](../db.lm2#L20182):**
 
 ```lm2
 db\redis\hiredis\redisAsyncWrite(input_ac)
@@ -2240,7 +2342,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisBufferRead ( redisContext * c )
@@ -2253,7 +2357,7 @@ see if there is a reply available.
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferRead`](../db.lm2#L16676):**
+**Call shape [`redisBufferRead`](../db.lm2#L20194):**
 
 ```lm2
 db\redis\hiredis\redisBufferRead(input_c)
@@ -2271,8 +2375,10 @@ Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `done` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
@@ -2289,7 +2395,7 @@ c->funcs->write function.
 
 **Native result:** `int`.
 
-**Call shape [`redisBufferWrite`](../db.lm2#L15702):**
+**Call shape [`redisBufferWrite`](../db.lm2#L18761):**
 
 ```lm2
 db\redis\hiredis\redisBufferWrite(input_c input_done)
@@ -2307,8 +2413,10 @@ Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a99
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `completed` | `@int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisCheckConnectDone ( redisContext * c , int * completed )
@@ -2316,7 +2424,7 @@ int redisCheckConnectDone ( redisContext * c , int * completed )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckConnectDone`](../db.lm2#L15690):**
+**Call shape [`redisCheckConnectDone`](../db.lm2#L18749):**
 
 ```lm2
 db\redis\hiredis\redisCheckConnectDone(input_c input_completed)
@@ -2336,7 +2444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisCheckSocketError ( redisContext * c )
@@ -2344,7 +2454,7 @@ int redisCheckSocketError ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisCheckSocketError`](../db.lm2#L16681):**
+**Call shape [`redisCheckSocketError`](../db.lm2#L20199):**
 
 ```lm2
 db\redis\hiredis\redisCheckSocketError(input_c)
@@ -2364,11 +2474,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@`.
 
 ```c
 void * redisCommand ( redisContext * c , const char * format , ... )
@@ -2410,10 +2522,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * redisCommandArgv ( redisContext * c , int argc , const char * * argv , const size_t * argvlen )
@@ -2441,7 +2555,7 @@ if (reply->type == REDIS_REPLY_INTEGER) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape [`redisCommandArgv`](../db.lm2#L15638):**
+**Call shape [`redisCommandArgv`](../db.lm2#L18723):**
 
 ```lm2
 db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
@@ -2461,8 +2575,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnect ( const char * ip , int port )
@@ -2472,7 +2588,7 @@ Connect to a Redis instance. On error the field error in the returned context wi
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnect`](../db.lm2#L14637):**
+**Call shape [`redisConnect`](../db.lm2#L17902):**
 
 ```lm2
 db\redis\hiredis\redisConnect(input_ip input_port)
@@ -2490,9 +2606,11 @@ Source: [hiredis.c:882](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectBindNonBlock ( const char * ip , int port , const char * source_addr )
@@ -2500,7 +2618,7 @@ redisContext * redisConnectBindNonBlock ( const char * ip , int port , const cha
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlock`](../db.lm2#L14677):**
+**Call shape [`redisConnectBindNonBlock`](../db.lm2#L17942):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlock(input_ip input_port input_source_addr)
@@ -2520,9 +2638,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , const char * source_addr )
@@ -2530,7 +2650,7 @@ redisContext * redisConnectBindNonBlockWithReuse ( const char * ip , int port , 
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L14684):**
+**Call shape [`redisConnectBindNonBlockWithReuse`](../db.lm2#L17949):**
 
 ```lm2
 db\redis\hiredis\redisConnectBindNonBlockWithReuse(input_ip input_port input_source_addr)
@@ -2550,7 +2670,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `c.redisFD` | — |
+| `fd` | `redisFD` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectFd ( redisFD fd )
@@ -2558,7 +2680,7 @@ redisContext * redisConnectFd ( redisFD fd )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectFd`](../db.lm2#L14201):**
+**Call shape [`redisConnectFd`](../db.lm2#L19600):**
 
 ```lm2
 db\redis\hiredis\redisConnectFd(input_fd)
@@ -2578,8 +2700,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectNonBlock ( const char * ip , int port )
@@ -2587,7 +2711,7 @@ redisContext * redisConnectNonBlock ( const char * ip , int port )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectNonBlock`](../db.lm2#L14643):**
+**Call shape [`redisConnectNonBlock`](../db.lm2#L17908):**
 
 ```lm2
 db\redis\hiredis\redisConnectNonBlock(input_ip input_port)
@@ -2607,7 +2731,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnix ( const char * path )
@@ -2615,7 +2741,7 @@ redisContext * redisConnectUnix ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnix`](../db.lm2#L14092):**
+**Call shape [`redisConnectUnix`](../db.lm2#L17276):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnix(input_path)
@@ -2635,7 +2761,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `path` | `const_char_ptr` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnixNonBlock ( const char * path )
@@ -2643,7 +2771,7 @@ redisContext * redisConnectUnixNonBlock ( const char * path )
 
 **Native result:** `redisContext *`.
 
-**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L14097):**
+**Call shape [`redisConnectUnixNonBlock`](../db.lm2#L17281):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixNonBlock(input_path)
@@ -2663,8 +2791,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `path` | `const_char_ptr` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectUnixWithTimeout ( const char * path , const struct timeval tv )
@@ -2692,7 +2822,7 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L14612):**
+**Call shape [`redisConnectUnixWithTimeout`](../db.lm2#L17877):**
 
 ```lm2
 db\redis\hiredis\redisConnectUnixWithTimeout(input_path input_tv)
@@ -2712,7 +2842,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `c.lmx_databases_hiredis_readonly_redisOptions_399ceaa51e` | — |
+| `options` | `@const_redisOptions` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectWithOptions ( const redisOptions * options )
@@ -2740,7 +2872,7 @@ enableClientTracking(c);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis 6+ с RESP3, без обязательного TLS/auth; тестовые key:* будут изменены.
 
-**Call shape [`redisConnectWithOptions`](../db.lm2#L14126):**
+**Call shape [`redisConnectWithOptions`](../db.lm2#L20063):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithOptions(input_options)
@@ -2760,9 +2892,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ip` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `ip` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**LMX result type:** `@redisContext`.
 
 ```c
 redisContext * redisConnectWithTimeout ( const char * ip , int port , const struct timeval tv )
@@ -2790,7 +2924,7 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape [`redisConnectWithTimeout`](../db.lm2#L14698):**
+**Call shape [`redisConnectWithTimeout`](../db.lm2#L17983):**
 
 ```lm2
 db\redis\hiredis\redisConnectWithTimeout(input_ip input_port input_tv)
@@ -2810,11 +2944,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `addr` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
-| `source_addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `timeout` | `@const_struct_timeval` | — |
+| `source_addr` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout , const char * source_addr )
@@ -2822,7 +2958,7 @@ int redisContextConnectBindTcp ( redisContext * c , const char * addr , int port
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectBindTcp`](../db.lm2#L15543):**
+**Call shape [`redisContextConnectBindTcp`](../db.lm2#L18593):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectBindTcp(input_c input_addr input_port input_timeout input_source_addr)
@@ -2842,10 +2978,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `c` | `@redisContext` | — |
+| `addr` | `const_char_ptr` | — |
 | `port` | `int` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `timeout` | `@const_struct_timeval` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisContextConnectTcp ( redisContext * c , const char * addr , int port , const struct timeval * timeout )
@@ -2853,7 +2991,7 @@ int redisContextConnectTcp ( redisContext * c , const char * addr , int port , c
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectTcp`](../db.lm2#L15525):**
+**Call shape [`redisContextConnectTcp`](../db.lm2#L18575):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectTcp(input_c input_addr input_port input_timeout)
@@ -2873,9 +3011,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `path` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `timeout` | `c.lmx_databases_hiredis_readonly_struct_timeval_3f06c64acc` | — |
+| `c` | `@redisContext` | — |
+| `path` | `const_char_ptr` | — |
+| `timeout` | `@const_struct_timeval` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisContextConnectUnix ( redisContext * c , const char * path , const struct timeval * timeout )
@@ -2883,7 +3023,7 @@ int redisContextConnectUnix ( redisContext * c , const char * path , const struc
 
 **Native result:** `int`.
 
-**Call shape [`redisContextConnectUnix`](../db.lm2#L15557):**
+**Call shape [`redisContextConnectUnix`](../db.lm2#L18607):**
 
 ```lm2
 db\redis\hiredis\redisContextConnectUnix(input_c input_path input_timeout)
@@ -2903,8 +3043,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `timeout` | `unsigned` | — |
+| `c` | `@redisContext` | — |
+| `timeout` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -2912,7 +3054,7 @@ int redisContextSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L15736):**
+**Call shape [`redisContextSetTcpUserTimeout`](../db.lm2#L18834):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTcpUserTimeout(input_c input_timeout)
@@ -2932,8 +3074,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `c` | `@redisContext` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
@@ -2941,7 +3085,7 @@ int redisContextSetTimeout ( redisContext * c , const struct timeval tv )
 
 **Native result:** `int`.
 
-**Call shape [`redisContextSetTimeout`](../db.lm2#L15569):**
+**Call shape [`redisContextSetTimeout`](../db.lm2#L18667):**
 
 ```lm2
 db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
@@ -2961,12 +3105,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cacert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `capath` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `cert_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `private_key_filename` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `server_name` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `error` | `@c.redisSSLContextError` | — |
+| `cacert_filename` | `const_char_ptr` | — |
+| `capath` | `const_char_ptr` | — |
+| `cert_filename` | `const_char_ptr` | — |
+| `private_key_filename` | `const_char_ptr` | — |
+| `server_name` | `const_char_ptr` | — |
+| `error` | `@redisSSLContextError` | — |
+
+**LMX result type:** `@redisSSLContext`.
 
 ```c
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
@@ -2996,7 +3142,7 @@ redisSSLContext helper context initialization.
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContext`](../db.lm2#L14570):**
+**Call shape [`redisCreateSSLContext`](../db.lm2#L17772):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
@@ -3014,8 +3160,10 @@ Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `options` | `@c.redisSSLOptions` | — |
-| `error` | `@c.redisSSLContextError` | — |
+| `options` | `@redisSSLOptions` | — |
+| `error` | `@redisSSLContextError` | — |
+
+**LMX result type:** `@redisSSLContext`.
 
 ```c
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
@@ -3030,7 +3178,7 @@ If error is non-null, it will be populated in case the context creation fails
 
 **Native result:** `redisSSLContext *`.
 
-**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L15783):**
+**Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18881):**
 
 ```lm2
 db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
@@ -3048,7 +3196,9 @@ Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisEnableKeepAlive ( redisContext * c )
@@ -3058,7 +3208,7 @@ Enable connection KeepAlive.
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAlive`](../db.lm2#L16687):**
+**Call shape [`redisEnableKeepAlive`](../db.lm2#L20205):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAlive(input_c)
@@ -3076,8 +3226,10 @@ Source: [hiredis.c:961](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `interval` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
@@ -3085,7 +3237,7 @@ int redisEnableKeepAliveWithInterval ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L15601):**
+**Call shape [`redisEnableKeepAliveWithInterval`](../db.lm2#L18686):**
 
 ```lm2
 db\redis\hiredis\redisEnableKeepAliveWithInterval(input_c input_interval)
@@ -3106,10 +3258,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `format` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 int redisFormatCommand ( char * * target , const char * format , ... )
@@ -3133,8 +3287,10 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `target` | `@@char` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3144,7 +3300,7 @@ Format a command according to the Redis protocol. This function takes the number
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatCommandArgv`](../db.lm2#L15935):**
+**Call shape [`redisFormatCommandArgv`](../db.lm2#L18915):**
 
 ```lm2
 db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3162,10 +3318,12 @@ Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `target` | `@c.sds` | — |
+| `target` | `@sds` | — |
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_readonly_char_5cf187b9a7` | — |
-| `argvlen` | `c.lmx_databases_hiredis_readonly_size_t_13549e12b0` | — |
+| `argv` | `const_char_ptr_ptr` | — |
+| `argvlen` | `const_size_t_ptr` | — |
+
+**LMX result type:** `longlong`.
 
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
@@ -3175,7 +3333,7 @@ Format a command according to the Redis protocol using an sds string and sdscatf
 
 **Native result:** `long long`.
 
-**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L15844):**
+**Call shape [`redisFormatSdsCommandArgv`](../db.lm2#L18991):**
 
 ```lm2
 db\redis\hiredis\redisFormatSdsCommandArgv(input_target input_argc input_argv input_argvlen)
@@ -3193,7 +3351,7 @@ Source: [hiredis.c:587](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 
 ```c
 void redisFree ( redisContext * c )
@@ -3221,7 +3379,7 @@ if (c == NULL || c->err) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis по host/port либо Unix socket; по умолчанию 127.0.0.1:6379.
 
-**Call shape [`redisFree`](../db.lm2#L16706):**
+**Call shape [`redisFree`](../db.lm2#L20242):**
 
 ```lm2
 db\redis\hiredis\redisFree(input_c)
@@ -3249,7 +3407,7 @@ void redisFreeCommand ( char * cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeCommand`](../db.lm2#L16782):**
+**Call shape [`redisFreeCommand`](../db.lm2#L20043):**
 
 ```lm2
 db\redis\hiredis\redisFreeCommand(input_cmd)
@@ -3269,7 +3427,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `redisFD`.
 
 ```c
 redisFD redisFreeKeepFd ( redisContext * c )
@@ -3277,7 +3437,7 @@ redisFD redisFreeKeepFd ( redisContext * c )
 
 **Native result:** `redisFD`.
 
-**Call shape [`redisFreeKeepFd`](../db.lm2#L16656):**
+**Call shape [`redisFreeKeepFd`](../db.lm2#L20234):**
 
 ```lm2
 db\redis\hiredis\redisFreeKeepFd(input_c)
@@ -3297,7 +3457,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | — |
 
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
@@ -3307,7 +3467,7 @@ Free a previously created OpenSSL context.
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSSLContext`](../db.lm2#L16759):**
+**Call shape [`redisFreeSSLContext`](../db.lm2#L20295):**
 
 ```lm2
 db\redis\hiredis\redisFreeSSLContext(input_redis_ssl_ctx)
@@ -3325,7 +3485,7 @@ Source: [hiredis_ssl.h:156](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cmd` | `c.sds` | — |
+| `cmd` | `sds` | — |
 
 ```c
 void redisFreeSdsCommand ( sds cmd )
@@ -3333,7 +3493,7 @@ void redisFreeSdsCommand ( sds cmd )
 
 **Native result:** `void`.
 
-**Call shape [`redisFreeSdsCommand`](../db.lm2#L14221):**
+**Call shape [`redisFreeSdsCommand`](../db.lm2#L20357):**
 
 ```lm2
 db\redis\hiredis\redisFreeSdsCommand(input_cmd)
@@ -3353,8 +3513,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `reply` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
@@ -3364,7 +3526,7 @@ In a blocking context, this function first checks if there are unconsumed replie
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReply`](../db.lm2#L15717):**
+**Call shape [`redisGetReply`](../db.lm2#L18802):**
 
 ```lm2
 db\redis\hiredis\redisGetReply(input_c input_reply)
@@ -3382,8 +3544,10 @@ Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `reply` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
@@ -3393,7 +3557,7 @@ Get a reply from our reader or set an error in the context.
 
 **Native result:** `int`.
 
-**Call shape [`redisGetReplyFromReader`](../db.lm2#L15724):**
+**Call shape [`redisGetReplyFromReader`](../db.lm2#L18809):**
 
 ```lm2
 db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
@@ -3411,6 +3575,8 @@ Source: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a99
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 int redisInitOpenSSL ( void )
 ```
@@ -3423,7 +3589,7 @@ elsewhere.
 
 **Native result:** `int`.
 
-**Call shape [`redisInitOpenSSL`](../db.lm2#L16172):**
+**Call shape [`redisInitOpenSSL`](../db.lm2#L19479):**
 
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
@@ -3441,8 +3607,10 @@ Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `ssl` | `c.lmx_databases_hiredis_struct_ssl_st_a49444bfcb` | — |
+| `c` | `@redisContext` | — |
+| `ssl` | `@struct_ssl_st` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
@@ -3452,7 +3620,7 @@ Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSL`](../db.lm2#L15589):**
+**Call shape [`redisInitiateSSL`](../db.lm2#L18822):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
@@ -3470,8 +3638,10 @@ Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `redis_ssl_ctx` | `@c.redisSSLContext` | — |
+| `c` | `@redisContext` | — |
+| `redis_ssl_ctx` | `@redisSSLContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
@@ -3488,7 +3658,7 @@ manage their own SSL objects.
 
 **Native result:** `int`.
 
-**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L15664):**
+**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
 
 ```lm2
 db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
@@ -3514,7 +3684,7 @@ static void redisIvykisAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddRead`](../db.lm2#L16269):**
+**Call shape [`redisIvykisAddRead`](../db.lm2#L19766):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddRead(input_privdata)
@@ -3542,7 +3712,7 @@ static void redisIvykisAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisAddWrite`](../db.lm2#L16274):**
+**Call shape [`redisIvykisAddWrite`](../db.lm2#L19771):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAddWrite(input_privdata)
@@ -3562,7 +3732,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisIvykisAttach ( redisAsyncContext * ac )
@@ -3570,7 +3742,7 @@ static int redisIvykisAttach ( redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisIvykisAttach`](../db.lm2#L16586):**
+**Call shape [`redisIvykisAttach`](../db.lm2#L20122):**
 
 ```lm2
 db\redis\hiredis\redisIvykisAttach(input_ac)
@@ -3598,7 +3770,7 @@ static void redisIvykisCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisCleanup`](../db.lm2#L16279):**
+**Call shape [`redisIvykisCleanup`](../db.lm2#L19776):**
 
 ```lm2
 db\redis\hiredis\redisIvykisCleanup(input_privdata)
@@ -3626,7 +3798,7 @@ static void redisIvykisDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelRead`](../db.lm2#L16284):**
+**Call shape [`redisIvykisDelRead`](../db.lm2#L19781):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelRead(input_privdata)
@@ -3654,7 +3826,7 @@ static void redisIvykisDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisDelWrite`](../db.lm2#L16289):**
+**Call shape [`redisIvykisDelWrite`](../db.lm2#L19786):**
 
 ```lm2
 db\redis\hiredis\redisIvykisDelWrite(input_privdata)
@@ -3682,7 +3854,7 @@ static void redisIvykisReadEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisReadEvent`](../db.lm2#L16203):**
+**Call shape [`redisIvykisReadEvent`](../db.lm2#L19700):**
 
 ```lm2
 db\redis\hiredis\redisIvykisReadEvent(input_arg)
@@ -3710,7 +3882,7 @@ static void redisIvykisWriteEvent ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`redisIvykisWriteEvent`](../db.lm2#L16208):**
+**Call shape [`redisIvykisWriteEvent`](../db.lm2#L19705):**
 
 ```lm2
 db\redis\hiredis\redisIvykisWriteEvent(input_arg)
@@ -3730,8 +3902,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `interval` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisKeepAlive ( redisContext * c , int interval )
@@ -3739,7 +3913,7 @@ int redisKeepAlive ( redisContext * c , int interval )
 
 **Native result:** `int`.
 
-**Call shape [`redisKeepAlive`](../db.lm2#L15607):**
+**Call shape [`redisKeepAlive`](../db.lm2#L18692):**
 
 ```lm2
 db\redis\hiredis\redisKeepAlive(input_c input_interval)
@@ -3767,7 +3941,7 @@ static void redisLibevAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddRead`](../db.lm2#L16294):**
+**Call shape [`redisLibevAddRead`](../db.lm2#L19791):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddRead(input_privdata)
@@ -3795,7 +3969,7 @@ static void redisLibevAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevAddWrite`](../db.lm2#L16299):**
+**Call shape [`redisLibevAddWrite`](../db.lm2#L19796):**
 
 ```lm2
 db\redis\hiredis\redisLibevAddWrite(input_privdata)
@@ -3815,7 +3989,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `c.lmx_databases_hiredis_EV_P__redisAsyncContext_4cab6ea435` | — |
+| `ac` | `@EV_P__redisAsyncContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
@@ -3823,7 +3999,7 @@ static int redisLibevAttach ( EV_P_ redisAsyncContext * ac )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibevAttach`](../db.lm2#L14052):**
+**Call shape [`redisLibevAttach`](../db.lm2#L20006):**
 
 ```lm2
 db\redis\hiredis\redisLibevAttach(input_ac)
@@ -3851,7 +4027,7 @@ static void redisLibevCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevCleanup`](../db.lm2#L16304):**
+**Call shape [`redisLibevCleanup`](../db.lm2#L19801):**
 
 ```lm2
 db\redis\hiredis\redisLibevCleanup(input_privdata)
@@ -3879,7 +4055,7 @@ static void redisLibevDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelRead`](../db.lm2#L16309):**
+**Call shape [`redisLibevDelRead`](../db.lm2#L19806):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelRead(input_privdata)
@@ -3907,7 +4083,7 @@ static void redisLibevDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevDelWrite`](../db.lm2#L16314):**
+**Call shape [`redisLibevDelWrite`](../db.lm2#L19811):**
 
 ```lm2
 db\redis\hiredis\redisLibevDelWrite(input_privdata)
@@ -3927,7 +4103,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `watcher` | `@EV_P__ev_io` | — |
 | `revents` | `int` | — |
 
 ```c
@@ -3936,7 +4112,7 @@ static void redisLibevReadEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevReadEvent`](../db.lm2#L14469):**
+**Call shape [`redisLibevReadEvent`](../db.lm2#L18079):**
 
 ```lm2
 db\redis\hiredis\redisLibevReadEvent(input_watcher input_revents)
@@ -3957,7 +4133,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
@@ -3965,7 +4141,7 @@ static void redisLibevSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevSetTimeout`](../db.lm2#L15035):**
+**Call shape [`redisLibevSetTimeout`](../db.lm2#L18185):**
 
 ```lm2
 db\redis\hiredis\redisLibevSetTimeout(input_privdata input_tv)
@@ -3993,7 +4169,7 @@ static void redisLibevStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevStopTimer`](../db.lm2#L16319):**
+**Call shape [`redisLibevStopTimer`](../db.lm2#L19816):**
 
 ```lm2
 db\redis\hiredis\redisLibevStopTimer(input_privdata)
@@ -4013,7 +4189,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `c.lmx_databases_hiredis_EV_P__ev_timer_74f9202fac` | — |
+| `timer` | `@EV_P__ev_timer` | — |
 | `revents` | `int` | — |
 
 ```c
@@ -4022,7 +4198,7 @@ static void redisLibevTimeout ( EV_P_ ev_timer * timer , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevTimeout`](../db.lm2#L14486):**
+**Call shape [`redisLibevTimeout`](../db.lm2#L18096):**
 
 ```lm2
 db\redis\hiredis\redisLibevTimeout(input_timer input_revents)
@@ -4042,7 +4218,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `watcher` | `c.lmx_databases_hiredis_EV_P__ev_io_34d16f40d3` | — |
+| `watcher` | `@EV_P__ev_io` | — |
 | `revents` | `int` | — |
 
 ```c
@@ -4051,7 +4227,7 @@ static void redisLibevWriteEvent ( EV_P_ ev_io * watcher , int revents )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibevWriteEvent`](../db.lm2#L14475):**
+**Call shape [`redisLibevWriteEvent`](../db.lm2#L18085):**
 
 ```lm2
 db\redis\hiredis\redisLibevWriteEvent(input_watcher input_revents)
@@ -4079,7 +4255,7 @@ static void redisLibeventAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddRead`](../db.lm2#L16324):**
+**Call shape [`redisLibeventAddRead`](../db.lm2#L19821):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddRead(input_privdata)
@@ -4107,7 +4283,7 @@ static void redisLibeventAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventAddWrite`](../db.lm2#L16329):**
+**Call shape [`redisLibeventAddWrite`](../db.lm2#L19826):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAddWrite(input_privdata)
@@ -4127,8 +4303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `base` | `c.lmx_databases_hiredis_struct_event_base_4a0ab717c6` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `base` | `@struct_event_base` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * base )
@@ -4136,7 +4314,7 @@ static int redisLibeventAttach ( redisAsyncContext * ac , struct event_base * ba
 
 **Native result:** `int`.
 
-**Call shape [`redisLibeventAttach`](../db.lm2#L15281):**
+**Call shape [`redisLibeventAttach`](../db.lm2#L18523):**
 
 ```lm2
 db\redis\hiredis\redisLibeventAttach(input_ac input_base)
@@ -4164,7 +4342,7 @@ static void redisLibeventCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventCleanup`](../db.lm2#L16334):**
+**Call shape [`redisLibeventCleanup`](../db.lm2#L19831):**
 
 ```lm2
 db\redis\hiredis\redisLibeventCleanup(input_privdata)
@@ -4192,7 +4370,7 @@ static void redisLibeventDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelRead`](../db.lm2#L16339):**
+**Call shape [`redisLibeventDelRead`](../db.lm2#L19836):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelRead(input_privdata)
@@ -4220,7 +4398,7 @@ static void redisLibeventDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDelWrite`](../db.lm2#L16344):**
+**Call shape [`redisLibeventDelWrite`](../db.lm2#L19841):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDelWrite(input_privdata)
@@ -4240,7 +4418,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.redisLibeventEvents` | — |
+| `e` | `@redisLibeventEvents` | — |
 
 ```c
 static void redisLibeventDestroy ( redisLibeventEvents * e )
@@ -4248,7 +4426,7 @@ static void redisLibeventDestroy ( redisLibeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventDestroy`](../db.lm2#L16720):**
+**Call shape [`redisLibeventDestroy`](../db.lm2#L20256):**
 
 ```lm2
 db\redis\hiredis\redisLibeventDestroy(input_e)
@@ -4268,8 +4446,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `c.evutil_socket_t` | — |
-| `event` | `c.short` | — |
+| `fd` | `evutil_socket_t` | — |
+| `event` | `short` | — |
 | `arg` | `@` | — |
 
 ```c
@@ -4278,7 +4456,7 @@ static void redisLibeventHandler ( evutil_socket_t fd , short event , void * arg
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventHandler`](../db.lm2#L14441):**
+**Call shape [`redisLibeventHandler`](../db.lm2#L18036):**
 
 ```lm2
 db\redis\hiredis\redisLibeventHandler(input_fd input_event input_arg)
@@ -4299,7 +4477,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
@@ -4307,7 +4485,7 @@ static void redisLibeventSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventSetTimeout`](../db.lm2#L15041):**
+**Call shape [`redisLibeventSetTimeout`](../db.lm2#L18191):**
 
 ```lm2
 db\redis\hiredis\redisLibeventSetTimeout(input_privdata input_tv)
@@ -4328,7 +4506,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `flag` | `c.short` | — |
+| `flag` | `short` | — |
 | `isRemove` | `int` | — |
 
 ```c
@@ -4337,7 +4515,7 @@ static void redisLibeventUpdate ( void * privdata , short flag , int isRemove )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibeventUpdate`](../db.lm2#L15082):**
+**Call shape [`redisLibeventUpdate`](../db.lm2#L18146):**
 
 ```lm2
 db\redis\hiredis\redisLibeventUpdate(input_privdata input_flag input_isRemove)
@@ -4365,7 +4543,7 @@ static void redisLibhvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddRead`](../db.lm2#L16349):**
+**Call shape [`redisLibhvAddRead`](../db.lm2#L19846):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddRead(input_privdata)
@@ -4393,7 +4571,7 @@ static void redisLibhvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvAddWrite`](../db.lm2#L16354):**
+**Call shape [`redisLibhvAddWrite`](../db.lm2#L19851):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAddWrite(input_privdata)
@@ -4413,8 +4591,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `loop` | `@c.hloop_t` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `loop` | `@hloop_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
@@ -4422,7 +4602,7 @@ static int redisLibhvAttach ( redisAsyncContext * ac , hloop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibhvAttach`](../db.lm2#L15343):**
+**Call shape [`redisLibhvAttach`](../db.lm2#L18405):**
 
 ```lm2
 db\redis\hiredis\redisLibhvAttach(input_ac input_loop)
@@ -4450,7 +4630,7 @@ static void redisLibhvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvCleanup`](../db.lm2#L16359):**
+**Call shape [`redisLibhvCleanup`](../db.lm2#L19856):**
 
 ```lm2
 db\redis\hiredis\redisLibhvCleanup(input_privdata)
@@ -4478,7 +4658,7 @@ static void redisLibhvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelRead`](../db.lm2#L16364):**
+**Call shape [`redisLibhvDelRead`](../db.lm2#L19861):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelRead(input_privdata)
@@ -4506,7 +4686,7 @@ static void redisLibhvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvDelWrite`](../db.lm2#L16369):**
+**Call shape [`redisLibhvDelWrite`](../db.lm2#L19866):**
 
 ```lm2
 db\redis\hiredis\redisLibhvDelWrite(input_privdata)
@@ -4526,7 +4706,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `io` | `@c.hio_t` | — |
+| `io` | `@hio_t` | — |
 
 ```c
 static void redisLibhvHandleEvents ( hio_t * io )
@@ -4534,7 +4714,7 @@ static void redisLibhvHandleEvents ( hio_t * io )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvHandleEvents`](../db.lm2#L16556):**
+**Call shape [`redisLibhvHandleEvents`](../db.lm2#L20092):**
 
 ```lm2
 db\redis\hiredis\redisLibhvHandleEvents(input_io)
@@ -4555,7 +4735,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
@@ -4563,7 +4743,7 @@ static void redisLibhvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvSetTimeout`](../db.lm2#L15047):**
+**Call shape [`redisLibhvSetTimeout`](../db.lm2#L18197):**
 
 ```lm2
 db\redis\hiredis\redisLibhvSetTimeout(input_privdata input_tv)
@@ -4583,7 +4763,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `@c.htimer_t` | — |
+| `timer` | `@htimer_t` | — |
 
 ```c
 static void redisLibhvTimeout ( htimer_t * timer )
@@ -4591,7 +4771,7 @@ static void redisLibhvTimeout ( htimer_t * timer )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibhvTimeout`](../db.lm2#L16576):**
+**Call shape [`redisLibhvTimeout`](../db.lm2#L20112):**
 
 ```lm2
 db\redis\hiredis\redisLibhvTimeout(input_timer)
@@ -4619,7 +4799,7 @@ static void redisLibsdeventAddRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddRead`](../db.lm2#L16479):**
+**Call shape [`redisLibsdeventAddRead`](../db.lm2#L19976):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddRead(input_userdata)
@@ -4647,7 +4827,7 @@ static void redisLibsdeventAddWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L16484):**
+**Call shape [`redisLibsdeventAddWrite`](../db.lm2#L19981):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAddWrite(input_userdata)
@@ -4667,8 +4847,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `event` | `c.lmx_databases_hiredis_struct_sd_event_6be00ce5a6` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `event` | `@struct_sd_event` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * event )
@@ -4676,7 +4858,7 @@ static int redisLibsdeventAttach ( redisAsyncContext * ac , struct sd_event * ev
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventAttach`](../db.lm2#L15293):**
+**Call shape [`redisLibsdeventAttach`](../db.lm2#L18535):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventAttach(input_ac input_event)
@@ -4704,7 +4886,7 @@ static void redisLibsdeventCleanup ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventCleanup`](../db.lm2#L16489):**
+**Call shape [`redisLibsdeventCleanup`](../db.lm2#L19986):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventCleanup(input_userdata)
@@ -4732,7 +4914,7 @@ static void redisLibsdeventDelRead ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelRead`](../db.lm2#L16494):**
+**Call shape [`redisLibsdeventDelRead`](../db.lm2#L19991):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelRead(input_userdata)
@@ -4760,7 +4942,7 @@ static void redisLibsdeventDelWrite ( void * userdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L16499):**
+**Call shape [`redisLibsdeventDelWrite`](../db.lm2#L19996):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDelWrite(input_userdata)
@@ -4780,7 +4962,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `e` | `@c.redisLibsdeventEvents` | — |
+| `e` | `@redisLibsdeventEvents` | — |
 
 ```c
 static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
@@ -4788,7 +4970,7 @@ static void redisLibsdeventDestroy ( redisLibsdeventEvents * e )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventDestroy`](../db.lm2#L16729):**
+**Call shape [`redisLibsdeventDestroy`](../db.lm2#L20265):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventDestroy(input_e)
@@ -4808,10 +4990,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.sd_event_source` | — |
+| `s` | `@sd_event_source` | — |
 | `fd` | `int` | — |
-| `event` | `c.uint32_t` | — |
+| `event` | `uint32_t` | — |
 | `userdata` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t event , void * userdata )
@@ -4819,7 +5003,7 @@ static int redisLibsdeventHandler ( sd_event_source * s , int fd , uint32_t even
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventHandler`](../db.lm2#L15813):**
+**Call shape [`redisLibsdeventHandler`](../db.lm2#L18946):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventHandler(input_s input_fd input_event input_userdata)
@@ -4840,7 +5024,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `userdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
@@ -4848,7 +5032,7 @@ static void redisLibsdeventSetTimeout ( void * userdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L15069):**
+**Call shape [`redisLibsdeventSetTimeout`](../db.lm2#L18219):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventSetTimeout(input_userdata input_tv)
@@ -4868,9 +5052,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `@c.sd_event_source` | — |
-| `usec` | `c.uint64_t` | — |
+| `s` | `@sd_event_source` | — |
+| `usec` | `uint64_t` | — |
 | `userdata` | `@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec , void * userdata )
@@ -4878,7 +5064,7 @@ static int redisLibsdeventTimeoutHandler ( sd_event_source * s , uint64_t usec ,
 
 **Native result:** `int`.
 
-**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L15797):**
+**Call shape [`redisLibsdeventTimeoutHandler`](../db.lm2#L18960):**
 
 ```lm2
 db\redis\hiredis\redisLibsdeventTimeoutHandler(input_s input_usec input_userdata)
@@ -4906,7 +5092,7 @@ static void redisLibuvAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddRead`](../db.lm2#L16374):**
+**Call shape [`redisLibuvAddRead`](../db.lm2#L19871):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddRead(input_privdata)
@@ -4934,7 +5120,7 @@ static void redisLibuvAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvAddWrite`](../db.lm2#L16379):**
+**Call shape [`redisLibuvAddWrite`](../db.lm2#L19876):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAddWrite(input_privdata)
@@ -4954,8 +5140,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `loop` | `@c.uv_loop_t` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `loop` | `@uv_loop_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
@@ -4963,7 +5151,7 @@ static int redisLibuvAttach ( redisAsyncContext * ac , uv_loop_t * loop )
 
 **Native result:** `int`.
 
-**Call shape [`redisLibuvAttach`](../db.lm2#L15461):**
+**Call shape [`redisLibuvAttach`](../db.lm2#L18547):**
 
 ```lm2
 db\redis\hiredis\redisLibuvAttach(input_ac input_loop)
@@ -4991,7 +5179,7 @@ static void redisLibuvCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvCleanup`](../db.lm2#L16384):**
+**Call shape [`redisLibuvCleanup`](../db.lm2#L19881):**
 
 ```lm2
 db\redis\hiredis\redisLibuvCleanup(input_privdata)
@@ -5019,7 +5207,7 @@ static void redisLibuvDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelRead`](../db.lm2#L16389):**
+**Call shape [`redisLibuvDelRead`](../db.lm2#L19886):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelRead(input_privdata)
@@ -5047,7 +5235,7 @@ static void redisLibuvDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvDelWrite`](../db.lm2#L16394):**
+**Call shape [`redisLibuvDelWrite`](../db.lm2#L19891):**
 
 ```lm2
 db\redis\hiredis\redisLibuvDelWrite(input_privdata)
@@ -5067,7 +5255,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.uv_poll_t` | — |
+| `handle` | `@uv_poll_t` | — |
 | `status` | `int` | — |
 | `events` | `int` | — |
 
@@ -5077,7 +5265,7 @@ static void redisLibuvPoll ( uv_poll_t * handle , int status , int events )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvPoll`](../db.lm2#L15874):**
+**Call shape [`redisLibuvPoll`](../db.lm2#L19035):**
 
 ```lm2
 db\redis\hiredis\redisLibuvPoll(input_handle input_status input_events)
@@ -5098,7 +5286,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
@@ -5106,7 +5294,7 @@ static void redisLibuvSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvSetTimeout`](../db.lm2#L15053):**
+**Call shape [`redisLibuvSetTimeout`](../db.lm2#L18203):**
 
 ```lm2
 db\redis\hiredis\redisLibuvSetTimeout(input_privdata input_tv)
@@ -5126,7 +5314,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `timer` | `@c.uv_timer_t` | — |
+| `timer` | `@uv_timer_t` | — |
 | `status` | `int` | — |
 
 ```c
@@ -5135,7 +5323,7 @@ static void redisLibuvTimeout ( uv_timer_t * timer , int status )
 
 **Native result:** `void`.
 
-**Call shape [`redisLibuvTimeout`](../db.lm2#L15885):**
+**Call shape [`redisLibuvTimeout`](../db.lm2#L19046):**
 
 ```lm2
 db\redis\hiredis\redisLibuvTimeout(input_timer input_status)
@@ -5163,7 +5351,7 @@ static void redisMacOSAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddRead`](../db.lm2#L16399):**
+**Call shape [`redisMacOSAddRead`](../db.lm2#L19896):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddRead(input_privdata)
@@ -5191,7 +5379,7 @@ static void redisMacOSAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAddWrite`](../db.lm2#L16404):**
+**Call shape [`redisMacOSAddWrite`](../db.lm2#L19901):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAddWrite(input_privdata)
@@ -5211,10 +5399,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_CFSocketRef___unused_4c1f3bd1e9` | — |
-| `callbackType` | `c.CFSocketCallBackType` | — |
-| `address` | `c.lmx_databases_hiredis_CFDataRef___unused_d44cbcbf7c` | — |
-| `data` | `c.lmx_databases_hiredis_readonly_void___unused_2cccf48244` | — |
+| `s` | `CFSocketRef___unused` | — |
+| `callbackType` | `CFSocketCallBackType` | — |
+| `address` | `CFDataRef___unused` | — |
+| `data` | `@const_void___unused` | — |
 | `info` | `@` | — |
 
 ```c
@@ -5223,7 +5411,7 @@ static void redisMacOSAsyncCallback ( CFSocketRef __unused s , CFSocketCallBackT
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L14458):**
+**Call shape [`redisMacOSAsyncCallback`](../db.lm2#L17636):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAsyncCallback(input_s input_callbackType input_address input_data input_info)
@@ -5243,8 +5431,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `redisAsyncCtx` | `@c.redisAsyncContext` | — |
-| `runLoop` | `c.CFRunLoopRef` | — |
+| `redisAsyncCtx` | `@redisAsyncContext` | — |
+| `runLoop` | `CFRunLoopRef` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef runLoop )
@@ -5252,7 +5442,7 @@ static int redisMacOSAttach ( redisAsyncContext * redisAsyncCtx , CFRunLoopRef r
 
 **Native result:** `int`.
 
-**Call shape [`redisMacOSAttach`](../db.lm2#L15269):**
+**Call shape [`redisMacOSAttach`](../db.lm2#L18367):**
 
 ```lm2
 db\redis\hiredis\redisMacOSAttach(input_redisAsyncCtx input_runLoop)
@@ -5280,7 +5470,7 @@ static void redisMacOSCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSCleanup`](../db.lm2#L16409):**
+**Call shape [`redisMacOSCleanup`](../db.lm2#L19906):**
 
 ```lm2
 db\redis\hiredis\redisMacOSCleanup(input_privdata)
@@ -5308,7 +5498,7 @@ static void redisMacOSDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelRead`](../db.lm2#L16414):**
+**Call shape [`redisMacOSDelRead`](../db.lm2#L19911):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelRead(input_privdata)
@@ -5336,7 +5526,7 @@ static void redisMacOSDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisMacOSDelWrite`](../db.lm2#L16419):**
+**Call shape [`redisMacOSDelWrite`](../db.lm2#L19916):**
 
 ```lm2
 db\redis\hiredis\redisMacOSDelWrite(input_privdata)
@@ -5364,7 +5554,7 @@ static inline void redisModuleAddRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddRead`](../db.lm2#L16424):**
+**Call shape [`redisModuleAddRead`](../db.lm2#L19921):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddRead(input_privdata)
@@ -5392,7 +5582,7 @@ static inline void redisModuleAddWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleAddWrite`](../db.lm2#L16429):**
+**Call shape [`redisModuleAddWrite`](../db.lm2#L19926):**
 
 ```lm2
 db\redis\hiredis\redisModuleAddWrite(input_privdata)
@@ -5412,8 +5602,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `module_ctx` | `@c.RedisModuleCtx` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `module_ctx` | `@RedisModuleCtx` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * module_ctx )
@@ -5421,7 +5613,7 @@ static inline int redisModuleAttach ( redisAsyncContext * ac , RedisModuleCtx * 
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleAttach`](../db.lm2#L15331):**
+**Call shape [`redisModuleAttach`](../db.lm2#L18393):**
 
 ```lm2
 db\redis\hiredis\redisModuleAttach(input_ac input_module_ctx)
@@ -5449,7 +5641,7 @@ static inline void redisModuleCleanup ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleCleanup`](../db.lm2#L16434):**
+**Call shape [`redisModuleCleanup`](../db.lm2#L19931):**
 
 ```lm2
 db\redis\hiredis\redisModuleCleanup(input_privdata)
@@ -5469,6 +5661,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `int`.
+
 ```c
 static inline int redisModuleCompatibilityCheck ( void )
 ```
@@ -5477,7 +5671,7 @@ Check if Redis version is compatible with the adapter.
 
 **Native result:** `int`.
 
-**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L16178):**
+**Call shape [`redisModuleCompatibilityCheck`](../db.lm2#L19485):**
 
 ```lm2
 db\redis\hiredis\redisModuleCompatibilityCheck()
@@ -5503,7 +5697,7 @@ static inline void redisModuleDelRead ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelRead`](../db.lm2#L16439):**
+**Call shape [`redisModuleDelRead`](../db.lm2#L19936):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelRead(input_privdata)
@@ -5531,7 +5725,7 @@ static inline void redisModuleDelWrite ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleDelWrite`](../db.lm2#L16444):**
+**Call shape [`redisModuleDelWrite`](../db.lm2#L19941):**
 
 ```lm2
 db\redis\hiredis\redisModuleDelWrite(input_privdata)
@@ -5561,7 +5755,7 @@ static inline void redisModuleReadEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleReadEvent`](../db.lm2#L15007):**
+**Call shape [`redisModuleReadEvent`](../db.lm2#L18061):**
 
 ```lm2
 db\redis\hiredis\redisModuleReadEvent(input_fd input_privdata input_mask)
@@ -5582,7 +5776,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `privdata` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
@@ -5590,7 +5784,7 @@ static inline void redisModuleSetTimeout ( void * privdata , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleSetTimeout`](../db.lm2#L15059):**
+**Call shape [`redisModuleSetTimeout`](../db.lm2#L18209):**
 
 ```lm2
 db\redis\hiredis\redisModuleSetTimeout(input_privdata input_tv)
@@ -5618,7 +5812,7 @@ static inline void redisModuleStopTimer ( void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleStopTimer`](../db.lm2#L16449):**
+**Call shape [`redisModuleStopTimer`](../db.lm2#L19946):**
 
 ```lm2
 db\redis\hiredis\redisModuleStopTimer(input_privdata)
@@ -5638,7 +5832,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.RedisModuleCtx` | — |
+| `ctx` | `@RedisModuleCtx` | — |
 | `privdata` | `@` | — |
 
 ```c
@@ -5647,7 +5841,7 @@ static inline void redisModuleTimeout ( RedisModuleCtx * ctx , void * privdata )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleTimeout`](../db.lm2#L15137):**
+**Call shape [`redisModuleTimeout`](../db.lm2#L18133):**
 
 ```lm2
 db\redis\hiredis\redisModuleTimeout(input_ctx input_privdata)
@@ -5677,7 +5871,7 @@ static inline void redisModuleWriteEvent ( int fd , void * privdata , int mask )
 
 **Native result:** `void`.
 
-**Call shape [`redisModuleWriteEvent`](../db.lm2#L15014):**
+**Call shape [`redisModuleWriteEvent`](../db.lm2#L18068):**
 
 ```lm2
 db\redis\hiredis\redisModuleWriteEvent(input_fd input_privdata input_mask)
@@ -5697,7 +5891,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 
 ```c
 void redisNetClose ( redisContext * c )
@@ -5705,7 +5899,7 @@ void redisNetClose ( redisContext * c )
 
 **Native result:** `void`.
 
-**Call shape [`redisNetClose`](../db.lm2#L16711):**
+**Call shape [`redisNetClose`](../db.lm2#L20247):**
 
 ```lm2
 db\redis\hiredis\redisNetClose(input_c)
@@ -5725,9 +5919,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
 | `buf` | `@char` | — |
 | `bufcap` | `size_t` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
@@ -5735,7 +5931,7 @@ ssize_t redisNetRead ( redisContext * c , char * buf , size_t bufcap )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetRead`](../db.lm2#L15678):**
+**Call shape [`redisNetRead`](../db.lm2#L18737):**
 
 ```lm2
 db\redis\hiredis\redisNetRead(input_c input_buf input_bufcap)
@@ -5755,7 +5951,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t redisNetWrite ( redisContext * c )
@@ -5763,7 +5961,7 @@ ssize_t redisNetWrite ( redisContext * c )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`redisNetWrite`](../db.lm2#L16665):**
+**Call shape [`redisNetWrite`](../db.lm2#L20225):**
 
 ```lm2
 db\redis\hiredis\redisNetWrite(input_c)
@@ -5791,7 +5989,7 @@ static void redisPollAddRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddRead`](../db.lm2#L16216):**
+**Call shape [`redisPollAddRead`](../db.lm2#L19713):**
 
 ```lm2
 db\redis\hiredis\redisPollAddRead(input_data)
@@ -5819,7 +6017,7 @@ static void redisPollAddWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollAddWrite`](../db.lm2#L16221):**
+**Call shape [`redisPollAddWrite`](../db.lm2#L19718):**
 
 ```lm2
 db\redis\hiredis\redisPollAddWrite(input_data)
@@ -5839,7 +6037,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisPollAttach ( redisAsyncContext * ac )
@@ -5867,7 +6067,7 @@ while (!exit_loop)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisPollAttach`](../db.lm2#L16591):**
+**Call shape [`redisPollAttach`](../db.lm2#L20127):**
 
 ```lm2
 db\redis\hiredis\redisPollAttach(input_ac)
@@ -5895,7 +6095,7 @@ static void redisPollCleanup ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollCleanup`](../db.lm2#L16226):**
+**Call shape [`redisPollCleanup`](../db.lm2#L19723):**
 
 ```lm2
 db\redis\hiredis\redisPollCleanup(input_data)
@@ -5923,7 +6123,7 @@ static void redisPollDelRead ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelRead`](../db.lm2#L16231):**
+**Call shape [`redisPollDelRead`](../db.lm2#L19728):**
 
 ```lm2
 db\redis\hiredis\redisPollDelRead(input_data)
@@ -5951,7 +6151,7 @@ static void redisPollDelWrite ( void * data )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollDelWrite`](../db.lm2#L16236):**
+**Call shape [`redisPollDelWrite`](../db.lm2#L19733):**
 
 ```lm2
 db\redis\hiredis\redisPollDelWrite(input_data)
@@ -5971,13 +6171,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 static double redisPollGetNow ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`redisPollGetNow`](../db.lm2#L16163):**
+**Call shape [`redisPollGetNow`](../db.lm2#L19461):**
 
 ```lm2
 db\redis\hiredis\redisPollGetNow()
@@ -5998,7 +6200,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | — |
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_ed7b4392ff` | — |
+| `tv` | `struct_timeval` | — |
 
 ```c
 static void redisPollScheduleTimer ( void * data , struct timeval tv )
@@ -6006,7 +6208,7 @@ static void redisPollScheduleTimer ( void * data , struct timeval tv )
 
 **Native result:** `void`.
 
-**Call shape [`redisPollScheduleTimer`](../db.lm2#L15025):**
+**Call shape [`redisPollScheduleTimer`](../db.lm2#L18175):**
 
 ```lm2
 db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
@@ -6026,8 +6228,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
 | `timeout` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
@@ -6053,7 +6257,7 @@ Poll for io, handling any pending callbacks. The timeout argument can be positiv
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Redis на 127.0.0.1:6379; значение для SET берётся из последнего argv.
 
-**Call shape [`redisPollTick`](../db.lm2#L15319):**
+**Call shape [`redisPollTick`](../db.lm2#L18381):**
 
 ```lm2
 db\redis\hiredis\redisPollTick(input_ac input_timeout)
@@ -6071,7 +6275,9 @@ Source: [poll.h:49](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tv` | `c.lmx_databases_hiredis_struct_timeval_9070f75e66` | — |
+| `tv` | `@struct_timeval` | — |
+
+**LMX result type:** `double`.
 
 ```c
 static double redisPollTimevalToDouble ( struct timeval * tv )
@@ -6079,7 +6285,7 @@ static double redisPollTimevalToDouble ( struct timeval * tv )
 
 **Native result:** `double`.
 
-**Call shape [`redisPollTimevalToDouble`](../db.lm2#L14191):**
+**Call shape [`redisPollTimevalToDouble`](../db.lm2#L20314):**
 
 ```lm2
 db\redis\hiredis\redisPollTimevalToDouble(input_tv)
@@ -6099,13 +6305,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `@redisReader`.
+
 ```c
 redisReader * redisReaderCreate ( void )
 ```
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreate`](../db.lm2#L16186):**
+**Call shape [`redisReaderCreate`](../db.lm2#L19493):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreate()
@@ -6125,7 +6333,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `@c.redisReplyObjectFunctions` | — |
+| `fn` | `@redisReplyObjectFunctions` | — |
+
+**LMX result type:** `@redisReader`.
 
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
@@ -6135,7 +6345,7 @@ Public API for the protocol parser.
 
 **Native result:** `redisReader *`.
 
-**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L16749):**
+**Call shape [`redisReaderCreateWithFunctions`](../db.lm2#L20285):**
 
 ```lm2
 db\redis\hiredis\redisReaderCreateWithFunctions(input_fn)
@@ -6153,9 +6363,11 @@ Source: [read.h:120](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
-| `buf` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `r` | `@redisReader` | — |
+| `buf` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
@@ -6163,7 +6375,7 @@ int redisReaderFeed ( redisReader * r , const char * buf , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderFeed`](../db.lm2#L15757):**
+**Call shape [`redisReaderFeed`](../db.lm2#L18855):**
 
 ```lm2
 db\redis\hiredis\redisReaderFeed(input_r input_buf input_len)
@@ -6183,7 +6395,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
+| `r` | `@redisReader` | — |
 
 ```c
 void redisReaderFree ( redisReader * r )
@@ -6191,7 +6403,7 @@ void redisReaderFree ( redisReader * r )
 
 **Native result:** `void`.
 
-**Call shape [`redisReaderFree`](../db.lm2#L16738):**
+**Call shape [`redisReaderFree`](../db.lm2#L20274):**
 
 ```lm2
 db\redis\hiredis\redisReaderFree(input_r)
@@ -6211,8 +6423,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.redisReader` | — |
+| `r` | `@redisReader` | — |
 | `reply` | `@@` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisReaderGetReply ( redisReader * r , void * * reply )
@@ -6220,7 +6434,7 @@ int redisReaderGetReply ( redisReader * r , void * * reply )
 
 **Native result:** `int`.
 
-**Call shape [`redisReaderGetReply`](../db.lm2#L15769):**
+**Call shape [`redisReaderGetReply`](../db.lm2#L18867):**
 
 ```lm2
 db\redis\hiredis\redisReaderGetReply(input_r input_reply)
@@ -6240,7 +6454,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisReconnect ( redisContext * c )
@@ -6256,7 +6472,7 @@ Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 **Native result:** `int`.
 
-**Call shape [`redisReconnect`](../db.lm2#L16693):**
+**Call shape [`redisReconnect`](../db.lm2#L20211):**
 
 ```lm2
 db\redis\hiredis\redisReconnect(input_c)
@@ -6274,7 +6490,9 @@ Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.redisSSLContextError` | — |
+| `error` | `redisSSLContextError` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
@@ -6286,7 +6504,7 @@ redisSSLContext helper context destruction.
 
 **Native result:** `const char *`.
 
-**Call shape [`redisSSLContextGetError`](../db.lm2#L14212):**
+**Call shape [`redisSSLContextGetError`](../db.lm2#L19681):**
 
 ```lm2
 db\redis\hiredis\redisSSLContextGetError(input_error)
@@ -6304,8 +6522,10 @@ Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `fn` | `@c.redisPushFn` | — |
+| `c` | `@redisContext` | — |
+| `fn` | `@redisPushFn` | — |
+
+**LMX result type:** `@redisPushFn`.
 
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
@@ -6315,7 +6535,7 @@ Set a user provided RESP3 PUSH handler and return any old one set.
 
 **Native result:** `redisPushFn *`.
 
-**Call shape [`redisSetPushCallback`](../db.lm2#L15651):**
+**Call shape [`redisSetPushCallback`](../db.lm2#L18774):**
 
 ```lm2
 db\redis\hiredis\redisSetPushCallback(input_c input_fn)
@@ -6333,7 +6553,9 @@ Source: [hiredis.c:971](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
+| `c` | `@redisContext` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisSetTcpNoDelay ( redisContext * c )
@@ -6341,7 +6563,7 @@ int redisSetTcpNoDelay ( redisContext * c )
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpNoDelay`](../db.lm2#L16698):**
+**Call shape [`redisSetTcpNoDelay`](../db.lm2#L20216):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpNoDelay(input_c)
@@ -6361,8 +6583,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `timeout` | `unsigned` | — |
+| `c` | `@redisContext` | — |
+| `timeout` | `uint` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
@@ -6372,7 +6596,7 @@ Set the socket option TCP_USER_TIMEOUT.
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L15743):**
+**Call shape [`redisSetTcpUserTimeout`](../db.lm2#L18841):**
 
 ```lm2
 db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
@@ -6390,8 +6614,10 @@ Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `tv` | `c.lmx_databases_hiredis_readonly_struct_timeval_9bad232db7` | — |
+| `c` | `@redisContext` | — |
+| `tv` | `const_struct_timeval` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
@@ -6401,7 +6627,7 @@ Set read/write timeout on a blocking socket.
 
 **Native result:** `int`.
 
-**Call shape [`redisSetTimeout`](../db.lm2#L15576):**
+**Call shape [`redisSetTimeout`](../db.lm2#L18674):**
 
 ```lm2
 db\redis\hiredis\redisSetTimeout(input_c input_tv)
@@ -6419,7 +6645,7 @@ Source: [hiredis.c:950](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_add_read ( gpointer data )
@@ -6427,7 +6653,7 @@ static void redis_source_add_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_read`](../db.lm2#L14022):**
+**Call shape [`redis_source_add_read`](../db.lm2#L17525):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_read(input_data)
@@ -6447,7 +6673,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_add_write ( gpointer data )
@@ -6455,7 +6681,7 @@ static void redis_source_add_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_add_write`](../db.lm2#L14027):**
+**Call shape [`redis_source_add_write`](../db.lm2#L17530):**
 
 ```lm2
 db\redis\hiredis\redis_source_add_write(input_data)
@@ -6475,7 +6701,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@c.GSource` | — |
+| `source` | `@GSource` | — |
+
+**LMX result type:** `gboolean`.
 
 ```c
 static gboolean redis_source_check ( GSource * source )
@@ -6483,7 +6711,7 @@ static gboolean redis_source_check ( GSource * source )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_check`](../db.lm2#L16509):**
+**Call shape [`redis_source_check`](../db.lm2#L20016):**
 
 ```lm2
 db\redis\hiredis\redis_source_check(input_source)
@@ -6503,7 +6731,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_cleanup ( gpointer data )
@@ -6511,7 +6739,7 @@ static void redis_source_cleanup ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_cleanup`](../db.lm2#L14032):**
+**Call shape [`redis_source_cleanup`](../db.lm2#L17535):**
 
 ```lm2
 db\redis\hiredis\redis_source_cleanup(input_data)
@@ -6531,7 +6759,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_del_read ( gpointer data )
@@ -6539,7 +6767,7 @@ static void redis_source_del_read ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_read`](../db.lm2#L14037):**
+**Call shape [`redis_source_del_read`](../db.lm2#L17540):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_read(input_data)
@@ -6559,7 +6787,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.gpointer` | — |
+| `data` | `gpointer` | — |
 
 ```c
 static void redis_source_del_write ( gpointer data )
@@ -6567,7 +6795,7 @@ static void redis_source_del_write ( gpointer data )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_del_write`](../db.lm2#L14042):**
+**Call shape [`redis_source_del_write`](../db.lm2#L17545):**
 
 ```lm2
 db\redis\hiredis\redis_source_del_write(input_data)
@@ -6587,9 +6815,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@c.GSource` | — |
-| `callback` | `c.GSourceFunc` | — |
-| `user_data` | `c.gpointer` | — |
+| `source` | `@GSource` | — |
+| `callback` | `GSourceFunc` | — |
+| `user_data` | `gpointer` | — |
+
+**LMX result type:** `gboolean`.
 
 ```c
 static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback , gpointer user_data )
@@ -6597,7 +6827,7 @@ static gboolean redis_source_dispatch ( GSource * source , GSourceFunc callback 
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_dispatch`](../db.lm2#L15114):**
+**Call shape [`redis_source_dispatch`](../db.lm2#L18110):**
 
 ```lm2
 db\redis\hiredis\redis_source_dispatch(input_source input_callback input_user_data)
@@ -6617,7 +6847,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@c.GSource` | — |
+| `source` | `@GSource` | — |
 
 ```c
 static void redis_source_finalize ( GSource * source )
@@ -6625,7 +6855,7 @@ static void redis_source_finalize ( GSource * source )
 
 **Native result:** `void`.
 
-**Call shape [`redis_source_finalize`](../db.lm2#L16517):**
+**Call shape [`redis_source_finalize`](../db.lm2#L20024):**
 
 ```lm2
 db\redis\hiredis\redis_source_finalize(input_source)
@@ -6645,7 +6875,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
+| `ac` | `@redisAsyncContext` | — |
+
+**LMX result type:** `@GSource`.
 
 ```c
 static GSource * redis_source_new ( redisAsyncContext * ac )
@@ -6653,7 +6885,7 @@ static GSource * redis_source_new ( redisAsyncContext * ac )
 
 **Native result:** `GSource *`.
 
-**Call shape [`redis_source_new`](../db.lm2#L16600):**
+**Call shape [`redis_source_new`](../db.lm2#L20136):**
 
 ```lm2
 db\redis\hiredis\redis_source_new(input_ac)
@@ -6673,8 +6905,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `source` | `@c.GSource` | — |
-| `timeout_` | `@c.gint` | — |
+| `source` | `@GSource` | — |
+| `timeout_` | `@gint` | — |
+
+**LMX result type:** `gboolean`.
 
 ```c
 static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
@@ -6682,7 +6916,7 @@ static gboolean redis_source_prepare ( GSource * source , gint * timeout_ )
 
 **Native result:** `gboolean`.
 
-**Call shape [`redis_source_prepare`](../db.lm2#L15126):**
+**Call shape [`redis_source_prepare`](../db.lm2#L18122):**
 
 ```lm2
 db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
@@ -6702,9 +6936,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
@@ -6714,7 +6950,7 @@ Write a command to the output buffer. Use these functions in blocking mode to ge
 
 **Native result:** `int`.
 
-**Call shape [`redisvAppendCommand`](../db.lm2#L15476):**
+**Call shape [`redisvAppendCommand`](../db.lm2#L18638):**
 
 ```lm2
 db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
@@ -6732,11 +6968,13 @@ Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ac` | `@c.redisAsyncContext` | — |
-| `fn` | `@c.redisCallbackFn` | — |
+| `ac` | `@redisAsyncContext` | — |
+| `fn` | `@redisCallbackFn` | — |
 | `privdata` | `@` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
@@ -6746,7 +6984,7 @@ Command functions for an async context. Write the command to the output buffer a
 
 **Native result:** `int`.
 
-**Call shape [`redisvAsyncCommand`](../db.lm2#L15393):**
+**Call shape [`redisvAsyncCommand`](../db.lm2#L18455):**
 
 ```lm2
 db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_format input_ap)
@@ -6764,9 +7002,11 @@ Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `c` | `@c.redisContext` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `c` | `@redisContext` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
@@ -6776,7 +7016,7 @@ Issue a command to Redis. In a blocking context, it is identical to calling redi
 
 **Native result:** `void *`.
 
-**Call shape [`redisvCommand`](../db.lm2#L15493):**
+**Call shape [`redisvCommand`](../db.lm2#L18655):**
 
 ```lm2
 db\redis\hiredis\redisvCommand(input_c input_format input_ap)
@@ -6795,8 +7035,10 @@ Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992
 | Name | LMX type | Meaning |
 |---|---|---|
 | `target` | `@@char` | — |
-| `format` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `format` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
@@ -6806,7 +7048,7 @@ Functions to format a command according to the protocol.
 
 **Native result:** `int`.
 
-**Call shape [`redisvFormatCommand`](../db.lm2#L15916):**
+**Call shape [`redisvFormatCommand`](../db.lm2#L18896):**
 
 ```lm2
 db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
@@ -6824,7 +7066,9 @@ Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * sdsAllocPtr ( sds s )
@@ -6834,7 +7078,7 @@ Return the pointer of the actual SDS allocation (normally SDS strings are refere
 
 **Native result:** `void *`.
 
-**Call shape [`sdsAllocPtr`](../db.lm2#L14243):**
+**Call shape [`sdsAllocPtr`](../db.lm2#L20379):**
 
 ```lm2
 db\redis\hiredis\sdsAllocPtr(input_s)
@@ -6852,7 +7096,9 @@ Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t sdsAllocSize ( sds s )
@@ -6862,7 +7108,7 @@ Return the total size of the allocation of the specifed sds string, including: 1
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsAllocSize`](../db.lm2#L14254):**
+**Call shape [`sdsAllocSize`](../db.lm2#L20390):**
 
 ```lm2
 db\redis\hiredis\sdsAllocSize(input_s)
@@ -6880,7 +7126,7 @@ Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `incr` | `int` | — |
 
 ```c
@@ -6910,7 +7156,7 @@ sdsIncrLen(s, nread);
 
 **Native result:** `void`.
 
-**Call shape [`sdsIncrLen`](../db.lm2#L14930):**
+**Call shape [`sdsIncrLen`](../db.lm2#L19186):**
 
 ```lm2
 db\redis\hiredis\sdsIncrLen(input_s input_incr)
@@ -6928,8 +7174,10 @@ Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `addlen` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsMakeRoomFor ( sds s , size_t addlen )
@@ -6946,7 +7194,7 @@ by sdslen(), but only the free buffer space we have.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsMakeRoomFor`](../db.lm2#L14943):**
+**Call shape [`sdsMakeRoomFor`](../db.lm2#L19217):**
 
 ```lm2
 db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
@@ -6964,7 +7212,9 @@ Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsRemoveFreeSpace ( sds s )
@@ -6977,7 +7227,7 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L14232):**
+**Call shape [`sdsRemoveFreeSpace`](../db.lm2#L20368):**
 
 ```lm2
 db\redis\hiredis\sdsRemoveFreeSpace(input_s)
@@ -6996,7 +7246,9 @@ Source: [sds.c:244](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 | Name | LMX type | Meaning |
 |---|---|---|
 | `argc` | `int` | — |
-| `argv` | `c.lmx_databases_hiredis_char_3511b58cd7` | — |
+| `argv` | `char_ptr_array_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int sdsTest ( int argc , char * argv [ ] )
@@ -7004,7 +7256,7 @@ int sdsTest ( int argc , char * argv [ ] )
 
 **Native result:** `int`.
 
-**Call shape [`sdsTest`](../db.lm2#L14994):**
+**Call shape [`sdsTest`](../db.lm2#L18048):**
 
 ```lm2
 db\redis\hiredis\sdsTest(input_argc input_argv)
@@ -7032,7 +7284,7 @@ void sds_free ( void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`sds_free`](../db.lm2#L16462):**
+**Call shape [`sds_free`](../db.lm2#L19959):**
 
 ```lm2
 db\redis\hiredis\sds_free(input_ptr)
@@ -7054,6 +7306,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * sds_malloc ( size_t size )
 ```
@@ -7068,7 +7322,7 @@ even if they use a different allocator.
 
 **Native result:** `void *`.
 
-**Call shape [`sds_malloc`](../db.lm2#L16811):**
+**Call shape [`sds_malloc`](../db.lm2#L20455):**
 
 ```lm2
 db\redis\hiredis\sds_malloc(input_size)
@@ -7089,13 +7343,15 @@ Source: [sds.c:1109](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 void * sds_realloc ( void * ptr , size_t size )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`sds_realloc`](../db.lm2#L15100):**
+**Call shape [`sds_realloc`](../db.lm2#L18164):**
 
 ```lm2
 db\redis\hiredis\sds_realloc(input_ptr input_size)
@@ -7115,7 +7371,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t sdsalloc ( const sds s )
@@ -7125,7 +7383,7 @@ sdsalloc() = sdsavail() + sdslen()
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsalloc`](../db.lm2#L14162):**
+**Call shape [`sdsalloc`](../db.lm2#L17346):**
 
 ```lm2
 db\redis\hiredis\sdsalloc(input_s)
@@ -7143,7 +7401,9 @@ Source: [sds.h:189](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t sdsavail ( const sds s )
@@ -7151,7 +7411,7 @@ static inline size_t sdsavail ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdsavail`](../db.lm2#L14167):**
+**Call shape [`sdsavail`](../db.lm2#L17351):**
 
 ```lm2
 db\redis\hiredis\sdsavail(input_s)
@@ -7171,8 +7431,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscat ( sds s , const char * t )
@@ -7185,7 +7447,7 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape [`sdscat`](../db.lm2#L14798):**
+**Call shape [`sdscat`](../db.lm2#L19072):**
 
 ```lm2
 db\redis\hiredis\sdscat(input_s input_t)
@@ -7203,11 +7465,13 @@ Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_char_const_9a66d2d31e` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatfmt ( sds s , char const * fmt , ... )
@@ -7229,9 +7493,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `s` | `sds` | — |
+| `t` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatlen ( sds s , const void * t , size_t len )
@@ -7244,7 +7510,7 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatlen`](../db.lm2#L14899):**
+**Call shape [`sdscatlen`](../db.lm2#L19173):**
 
 ```lm2
 db\redis\hiredis\sdscatlen(input_s input_t input_len)
@@ -7262,11 +7528,13 @@ Source: [sds.c:376](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -7288,9 +7556,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `p` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `p` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatrepr ( sds s , const char * p , size_t len )
@@ -7303,7 +7573,7 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatrepr`](../db.lm2#L14855):**
+**Call shape [`sdscatrepr`](../db.lm2#L19114):**
 
 ```lm2
 db\redis\hiredis\sdscatrepr(input_s input_p input_len)
@@ -7321,8 +7591,10 @@ Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `sds` | — |
+| `t` | `const_sds` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatsds ( sds s , const sds t )
@@ -7335,7 +7607,7 @@ references must be substituted with the new pointer returned by the call.
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatsds`](../db.lm2#L14883):**
+**Call shape [`sdscatsds`](../db.lm2#L19157):**
 
 ```lm2
 db\redis\hiredis\sdscatsds(input_s input_t)
@@ -7353,9 +7625,11 @@ Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `fmt` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `ap` | `c.va_list` | — |
+| `s` | `sds` | — |
+| `fmt` | `const_char_ptr` | — |
+| `ap` | `va_list` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
@@ -7365,7 +7639,7 @@ Like sdscatprintf() but gets va_list instead of being variadic.
 
 **Native result:** `sds`.
 
-**Call shape [`sdscatvprintf`](../db.lm2#L14839):**
+**Call shape [`sdscatvprintf`](../db.lm2#L19144):**
 
 ```lm2
 db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
@@ -7383,7 +7657,7 @@ Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsclear ( sds s )
@@ -7393,7 +7667,7 @@ Modify an sds string in-place to make it empty (zero length). However all the ex
 
 **Native result:** `void`.
 
-**Call shape [`sdsclear`](../db.lm2#L14265):**
+**Call shape [`sdsclear`](../db.lm2#L20401):**
 
 ```lm2
 db\redis\hiredis\sdsclear(input_s)
@@ -7411,8 +7685,10 @@ Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s1` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
-| `s2` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s1` | `const_sds` | — |
+| `s2` | `const_sds` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
@@ -7428,7 +7704,7 @@ If two strings share exactly the same prefix, but one of the two has
 additional characters, the longer string is considered to be greater than
 the smaller one.
 
-**Call shape [`sdscmp`](../db.lm2#L14142):**
+**Call shape [`sdscmp`](../db.lm2#L17326):**
 
 ```lm2
 db\redis\hiredis\sdscmp(input_s1 input_s2)
@@ -7446,8 +7722,10 @@ Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscpy ( sds s , const char * t )
@@ -7457,7 +7735,7 @@ Like sdscpylen() but 't' must be a null-terminated string so that the length of 
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpy`](../db.lm2#L14806):**
+**Call shape [`sdscpy`](../db.lm2#L19080):**
 
 ```lm2
 db\redis\hiredis\sdscpy(input_s input_t)
@@ -7475,9 +7753,11 @@ Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `t` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `t` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
@@ -7487,7 +7767,7 @@ Destructively modify the sds string 's' to hold the specified binary safe string
 
 **Native result:** `sds`.
 
-**Call shape [`sdscpylen`](../db.lm2#L14870):**
+**Call shape [`sdscpylen`](../db.lm2#L19129):**
 
 ```lm2
 db\redis\hiredis\sdscpylen(input_s input_t input_len)
@@ -7505,7 +7785,9 @@ Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsdup ( const sds s )
@@ -7515,7 +7797,7 @@ Duplicate an sds string.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsdup`](../db.lm2#L14152):**
+**Call shape [`sdsdup`](../db.lm2#L17336):**
 
 ```lm2
 db\redis\hiredis\sdsdup(input_s)
@@ -7533,6 +7815,8 @@ Source: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 No arguments.
 
+**LMX result type:** `sds`.
+
 ```c
 sds sdsempty ( void )
 ```
@@ -7541,7 +7825,7 @@ Create an empty (zero length) sds string. Even in this case the string always ha
 
 **Native result:** `sds`.
 
-**Call shape [`sdsempty`](../db.lm2#L16155):**
+**Call shape [`sdsempty`](../db.lm2#L19502):**
 
 ```lm2
 db\redis\hiredis\sdsempty()
@@ -7559,7 +7843,7 @@ Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsfree ( sds s )
@@ -7569,7 +7853,7 @@ Free an sds string. No operation is performed if 's' is NULL.
 
 **Native result:** `void`.
 
-**Call shape [`sdsfree`](../db.lm2#L14271):**
+**Call shape [`sdsfree`](../db.lm2#L20407):**
 
 ```lm2
 db\redis\hiredis\sdsfree(input_s)
@@ -7587,7 +7871,7 @@ Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tokens` | `@c.sds` | — |
+| `tokens` | `@sds` | — |
 | `count` | `int` | — |
 
 ```c
@@ -7598,7 +7882,7 @@ Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
 **Native result:** `void`.
 
-**Call shape [`sdsfreesplitres`](../db.lm2#L15825):**
+**Call shape [`sdsfreesplitres`](../db.lm2#L18972):**
 
 ```lm2
 db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
@@ -7616,7 +7900,9 @@ Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.lmx_databases_hiredis_long_long_a2f21382fd` | — |
+| `value` | `longlong` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsfromlonglong ( long long value )
@@ -7628,7 +7914,7 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 
 **Native result:** `sds`.
 
-**Call shape [`sdsfromlonglong`](../db.lm2#L14063):**
+**Call shape [`sdsfromlonglong`](../db.lm2#L17619):**
 
 ```lm2
 db\redis\hiredis\sdsfromlonglong(input_value)
@@ -7646,8 +7932,10 @@ Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `len` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsgrowzero ( sds s , size_t len )
@@ -7660,7 +7948,7 @@ is performed.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsgrowzero`](../db.lm2#L14966):**
+**Call shape [`sdsgrowzero`](../db.lm2#L19240):**
 
 ```lm2
 db\redis\hiredis\sdsgrowzero(input_s input_len)
@@ -7678,7 +7966,7 @@ Source: [sds.c:358](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `inc` | `size_t` | — |
 
 ```c
@@ -7687,7 +7975,7 @@ static inline void sdsinclen ( sds s , size_t inc )
 
 **Native result:** `void`.
 
-**Call shape [`sdsinclen`](../db.lm2#L14953):**
+**Call shape [`sdsinclen`](../db.lm2#L19227):**
 
 ```lm2
 db\redis\hiredis\sdsinclen(input_s input_inc)
@@ -7711,6 +7999,8 @@ The retained source has no individual prose comment for this declaration. The si
 | `argc` | `int` | — |
 | `sep` | `@char` | — |
 
+**LMX result type:** `sds`.
+
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
 ```
@@ -7719,7 +8009,7 @@ Join an array of C strings using the specified separator (also a C string). Retu
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoin`](../db.lm2#L15950):**
+**Call shape [`sdsjoin`](../db.lm2#L18930):**
 
 ```lm2
 db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
@@ -7737,10 +8027,12 @@ Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `@c.sds` | — |
+| `argv` | `@sds` | — |
 | `argc` | `int` | — |
-| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `sep` | `const_char_ptr` | — |
 | `seplen` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
@@ -7750,7 +8042,7 @@ Like sdsjoin, but joins an array of SDS strings.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsjoinsds`](../db.lm2#L15861):**
+**Call shape [`sdsjoinsds`](../db.lm2#L19008):**
 
 ```lm2
 db\redis\hiredis\sdsjoinsds(input_argv input_argc input_sep input_seplen)
@@ -7768,7 +8060,9 @@ Source: [sds.c:1097](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_sds_61324fdbf2` | — |
+| `s` | `const_sds` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t sdslen ( const sds s )
@@ -7776,7 +8070,7 @@ static inline size_t sdslen ( const sds s )
 
 **Native result:** `size_t`.
 
-**Call shape [`sdslen`](../db.lm2#L14172):**
+**Call shape [`sdslen`](../db.lm2#L17356):**
 
 ```lm2
 db\redis\hiredis\sdslen(input_s)
@@ -7796,10 +8090,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `from` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `to` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `from` | `const_char_ptr` | — |
+| `to` | `const_char_ptr` | — |
 | `setlen` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
@@ -7815,7 +8111,7 @@ as the input pointer since no resize is needed.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsmapchars`](../db.lm2#L14824):**
+**Call shape [`sdsmapchars`](../db.lm2#L19098):**
 
 ```lm2
 db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
@@ -7833,7 +8129,9 @@ Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `init` | `const_char_ptr` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsnew ( const char * init )
@@ -7843,7 +8141,7 @@ Create a new sds string starting from a null terminated C string.
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnew`](../db.lm2#L14074):**
+**Call shape [`sdsnew`](../db.lm2#L17258):**
 
 ```lm2
 db\redis\hiredis\sdsnew(input_init)
@@ -7861,8 +8159,10 @@ Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `init` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `init` | `const_void_ptr` | — |
 | `initlen` | `size_t` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdsnewlen ( const void * init , size_t initlen )
@@ -7881,7 +8181,7 @@ end of the string. However the string is binary safe and can contain
 
 **Native result:** `sds`.
 
-**Call shape [`sdsnewlen`](../db.lm2#L14758):**
+**Call shape [`sdsnewlen`](../db.lm2#L18023):**
 
 ```lm2
 db\redis\hiredis\sdsnewlen(input_init input_initlen)
@@ -7899,9 +8199,11 @@ Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `start` | `c.ssize_t` | — |
-| `end` | `c.ssize_t` | — |
+| `s` | `sds` | — |
+| `start` | `native_ssize_t` | — |
+| `end` | `native_ssize_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int sdsrange ( sds s , ssize_t start , ssize_t end )
@@ -7925,7 +8227,7 @@ Example:
 s = sdsnew("Hello World");
 sdsrange(s,1,-1); => "ello World"
 
-**Call shape [`sdsrange`](../db.lm2#L14917):**
+**Call shape [`sdsrange`](../db.lm2#L19204):**
 
 ```lm2
 db\redis\hiredis\sdsrange(input_s input_start input_end)
@@ -7943,7 +8245,7 @@ Source: [sds.c:709](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `newlen` | `size_t` | — |
 
 ```c
@@ -7952,7 +8254,7 @@ static inline void sdssetalloc ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetalloc`](../db.lm2#L14976):**
+**Call shape [`sdssetalloc`](../db.lm2#L19250):**
 
 ```lm2
 db\redis\hiredis\sdssetalloc(input_s input_newlen)
@@ -7972,7 +8274,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 | `newlen` | `size_t` | — |
 
 ```c
@@ -7981,7 +8283,7 @@ static inline void sdssetlen ( sds s , size_t newlen )
 
 **Native result:** `void`.
 
-**Call shape [`sdssetlen`](../db.lm2#L14982):**
+**Call shape [`sdssetlen`](../db.lm2#L19256):**
 
 ```lm2
 db\redis\hiredis\sdssetlen(input_s input_newlen)
@@ -8001,8 +8303,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `line` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `line` | `const_char_ptr` | — |
 | `argc` | `@int` | — |
+
+**LMX result type:** `@sds`.
 
 ```c
 sds * sdssplitargs ( const char * line , int * argc )
@@ -8028,7 +8332,7 @@ as in: "foo"bar or "foo'
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitargs`](../db.lm2#L14731):**
+**Call shape [`sdssplitargs`](../db.lm2#L17996):**
 
 ```lm2
 db\redis\hiredis\sdssplitargs(input_line input_argc)
@@ -8046,11 +8350,13 @@ Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
-| `sep` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `sep` | `const_char_ptr` | — |
 | `seplen` | `int` | — |
 | `count` | `@int` | — |
+
+**LMX result type:** `@sds`.
 
 ```c
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
@@ -8072,7 +8378,7 @@ same function but for zero-terminated strings.
 
 **Native result:** `sds *`.
 
-**Call shape [`sdssplitlen`](../db.lm2#L14718):**
+**Call shape [`sdssplitlen`](../db.lm2#L17969):**
 
 ```lm2
 db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
@@ -8090,7 +8396,7 @@ Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdstolower ( sds s )
@@ -8100,7 +8406,7 @@ Apply tolower() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
-**Call shape [`sdstolower`](../db.lm2#L14277):**
+**Call shape [`sdstolower`](../db.lm2#L20413):**
 
 ```lm2
 db\redis\hiredis\sdstolower(input_s)
@@ -8118,7 +8424,7 @@ Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdstoupper ( sds s )
@@ -8128,7 +8434,7 @@ Apply toupper() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
-**Call shape [`sdstoupper`](../db.lm2#L14283):**
+**Call shape [`sdstoupper`](../db.lm2#L20419):**
 
 ```lm2
 db\redis\hiredis\sdstoupper(input_s)
@@ -8146,8 +8452,10 @@ Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
-| `cset` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
+| `s` | `sds` | — |
+| `cset` | `const_char_ptr` | — |
+
+**LMX result type:** `sds`.
 
 ```c
 sds sdstrim ( sds s , const char * cset )
@@ -8168,7 +8476,7 @@ Output will be just "Hello World".
 
 **Native result:** `sds`.
 
-**Call shape [`sdstrim`](../db.lm2#L14786):**
+**Call shape [`sdstrim`](../db.lm2#L19060):**
 
 ```lm2
 db\redis\hiredis\sdstrim(input_s input_cset)
@@ -8186,7 +8494,7 @@ Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.sds` | — |
+| `s` | `sds` | — |
 
 ```c
 void sdsupdatelen ( sds s )
@@ -8208,7 +8516,7 @@ remains 6 bytes.
 
 **Native result:** `void`.
 
-**Call shape [`sdsupdatelen`](../db.lm2#L14290):**
+**Call shape [`sdsupdatelen`](../db.lm2#L20426):**
 
 ```lm2
 db\redis\hiredis\sdsupdatelen(input_s)
@@ -8226,9 +8534,11 @@ Source: [sds.c:163](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
-| `addrlen` | `c.socklen_t` | — |
+| `sockfd` | `SOCKET` | — |
+| `addr` | `@const_struct_sockaddr` | — |
+| `addrlen` | `socklen_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8236,7 +8546,7 @@ int win32_bind ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrle
 
 **Native result:** `int`.
 
-**Call shape [`win32_bind`](../db.lm2#L14327):**
+**Call shape [`win32_bind`](../db.lm2#L17730):**
 
 ```lm2
 db\redis\hiredis\win32_bind(input_sockfd input_addr input_addrlen)
@@ -8256,7 +8566,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `c.SOCKET` | — |
+| `fd` | `SOCKET` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_close ( SOCKET fd )
@@ -8264,7 +8576,7 @@ int win32_close ( SOCKET fd )
 
 **Native result:** `int`.
 
-**Call shape [`win32_close`](../db.lm2#L14013):**
+**Call shape [`win32_close`](../db.lm2#L17237):**
 
 ```lm2
 db\redis\hiredis\win32_close(input_fd)
@@ -8284,9 +8596,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `addr` | `c.lmx_databases_hiredis_readonly_struct_sockaddr_5add3f83e1` | — |
-| `addrlen` | `c.socklen_t` | — |
+| `sockfd` | `SOCKET` | — |
+| `addr` | `@const_struct_sockaddr` | — |
+| `addrlen` | `socklen_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t addrlen )
@@ -8294,7 +8608,7 @@ int win32_connect ( SOCKET sockfd , const struct sockaddr * addr , socklen_t add
 
 **Native result:** `int`.
 
-**Call shape [`win32_connect`](../db.lm2#L14334):**
+**Call shape [`win32_connect`](../db.lm2#L17737):**
 
 ```lm2
 db\redis\hiredis\win32_connect(input_sockfd input_addr input_addrlen)
@@ -8314,7 +8628,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res` | `c.lmx_databases_hiredis_struct_addrinfo_36063784cc` | — |
+| `res` | `@struct_addrinfo` | — |
 
 ```c
 void win32_freeaddrinfo ( struct addrinfo * res )
@@ -8322,7 +8636,7 @@ void win32_freeaddrinfo ( struct addrinfo * res )
 
 **Native result:** `void`.
 
-**Call shape [`win32_freeaddrinfo`](../db.lm2#L14181):**
+**Call shape [`win32_freeaddrinfo`](../db.lm2#L20304):**
 
 ```lm2
 db\redis\hiredis\win32_freeaddrinfo(input_res)
@@ -8344,13 +8658,15 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `errcode` | `int` | — |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * win32_gai_strerror ( int errcode )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`win32_gai_strerror`](../db.lm2#L14313):**
+**Call shape [`win32_gai_strerror`](../db.lm2#L17608):**
 
 ```lm2
 db\redis\hiredis\win32_gai_strerror(input_errcode)
@@ -8370,10 +8686,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `service` | `c.lmx_databases_hiredis_readonly_char_a7c522305d` | — |
-| `hints` | `c.lmx_databases_hiredis_readonly_struct_addrinfo_a8c9393617` | — |
-| `res` | `c.lmx_databases_hiredis_struct_addrinfo_0f4060689a` | — |
+| `node` | `const_char_ptr` | — |
+| `service` | `const_char_ptr` | — |
+| `hints` | `@const_struct_addrinfo` | — |
+| `res` | `@@struct_addrinfo` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
@@ -8383,7 +8701,7 @@ Emulate the parts of the BSD socket API that we need (override the winsock signa
 
 **Native result:** `int`.
 
-**Call shape [`win32_getaddrinfo`](../db.lm2#L14503):**
+**Call shape [`win32_getaddrinfo`](../db.lm2#L17789):**
 
 ```lm2
 db\redis\hiredis\win32_getaddrinfo(input_node input_service input_hints input_res)
@@ -8401,11 +8719,13 @@ Source: [sockcompat.h:59](https://github.com/redis/hiredis/blob/644e39907c7722a9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `level` | `int` | — |
 | `optname` | `int` | — |
 | `optval` | `@` | — |
-| `optlen` | `@c.socklen_t` | — |
+| `optlen` | `@socklen_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval , socklen_t * optlen )
@@ -8413,7 +8733,7 @@ int win32_getsockopt ( SOCKET sockfd , int level , int optname , void * optval ,
 
 **Native result:** `int`.
 
-**Call shape [`win32_getsockopt`](../db.lm2#L14412):**
+**Call shape [`win32_getsockopt`](../db.lm2#L17700):**
 
 ```lm2
 db\redis\hiredis\win32_getsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -8433,9 +8753,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fd` | `c.SOCKET` | — |
-| `request` | `c.lmx_databases_hiredis_unsigned_long_982b1b0038` | — |
-| `argp` | `c.lmx_databases_hiredis_unsigned_long_9454ea456f` | — |
+| `fd` | `SOCKET` | — |
+| `request` | `ulong` | — |
+| `argp` | `@ulong` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
@@ -8443,7 +8765,7 @@ int win32_ioctl ( SOCKET fd , unsigned long request , unsigned long * argp )
 
 **Native result:** `int`.
 
-**Call shape [`win32_ioctl`](../db.lm2#L14364):**
+**Call shape [`win32_ioctl`](../db.lm2#L17751):**
 
 ```lm2
 db\redis\hiredis\win32_ioctl(input_fd input_request input_argp)
@@ -8463,9 +8785,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fds` | `c.lmx_databases_hiredis_struct_pollfd_c54012f786` | — |
-| `nfds` | `c.nfds_t` | — |
+| `fds` | `@struct_pollfd` | — |
+| `nfds` | `nfds_t` | — |
 | `timeout` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
@@ -8473,7 +8797,7 @@ int win32_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`win32_poll`](../db.lm2#L14772):**
+**Call shape [`win32_poll`](../db.lm2#L19022):**
 
 ```lm2
 db\redis\hiredis\win32_poll(input_fds input_nfds input_timeout)
@@ -8493,10 +8817,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `buf` | `@` | — |
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
@@ -8504,7 +8830,7 @@ ssize_t win32_recv ( SOCKET sockfd , void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_recv`](../db.lm2#L14428):**
+**Call shape [`win32_recv`](../db.lm2#L17716):**
 
 ```lm2
 db\redis\hiredis\win32_recv(input_sockfd input_buf input_len input_flags)
@@ -8524,8 +8850,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `interval_ms` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
@@ -8533,7 +8861,7 @@ int win32_redisKeepAlive ( SOCKET sockfd , int interval_ms )
 
 **Native result:** `int`.
 
-**Call shape [`win32_redisKeepAlive`](../db.lm2#L14376):**
+**Call shape [`win32_redisKeepAlive`](../db.lm2#L17664):**
 
 ```lm2
 db\redis\hiredis\win32_redisKeepAlive(input_sockfd input_interval_ms)
@@ -8553,10 +8881,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
-| `buf` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
+| `sockfd` | `SOCKET` | — |
+| `buf` | `const_void_ptr` | — |
 | `len` | `size_t` | — |
 | `flags` | `int` | — |
+
+**LMX result type:** `native_ssize_t`.
 
 ```c
 ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
@@ -8564,7 +8894,7 @@ ssize_t win32_send ( SOCKET sockfd , const void * buf , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`win32_send`](../db.lm2#L14350):**
+**Call shape [`win32_send`](../db.lm2#L17652):**
 
 ```lm2
 db\redis\hiredis\win32_send(input_sockfd input_buf input_len input_flags)
@@ -8584,11 +8914,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockfd` | `c.SOCKET` | — |
+| `sockfd` | `SOCKET` | — |
 | `level` | `int` | — |
 | `optname` | `int` | — |
-| `optval` | `c.lmx_databases_hiredis_readonly_void_546c227e1e` | — |
-| `optlen` | `c.socklen_t` | — |
+| `optval` | `const_void_ptr` | — |
+| `optlen` | `socklen_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * optval , socklen_t optlen )
@@ -8596,7 +8928,7 @@ int win32_setsockopt ( SOCKET sockfd , int level , int optname , const void * op
 
 **Native result:** `int`.
 
-**Call shape [`win32_setsockopt`](../db.lm2#L14394):**
+**Call shape [`win32_setsockopt`](../db.lm2#L17682):**
 
 ```lm2
 db\redis\hiredis\win32_setsockopt(input_sockfd input_level input_optname input_optval input_optlen)
@@ -8620,13 +8952,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `type` | `int` | — |
 | `protocol` | `int` | — |
 
+**LMX result type:** `SOCKET`.
+
 ```c
 SOCKET win32_socket ( int domain , int type , int protocol )
 ```
 
 **Native result:** `SOCKET`.
 
-**Call shape [`win32_socket`](../db.lm2#L14304):**
+**Call shape [`win32_socket`](../db.lm2#L17599):**
 
 ```lm2
 db\redis\hiredis\win32_socket(input_domain input_type input_protocol)

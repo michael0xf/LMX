@@ -13,13 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
 
 ```c
 __attribute__ ( ( unused ) ) static void tinydir_close ( tinydir_dir * dir )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -36,7 +36,7 @@ bail:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_close`](../os.lm2#L5345):**
+**Форма вызова [`tinydir_close`](../os.lm2#L6594):**
 
 ```lm2
 os\path\tinydir\tinydir_close(input_dir)
@@ -56,14 +56,16 @@ os\path\tinydir\tinydir_close(input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.tinydir_file` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `file` | `@tinydir_file` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_file_open ( tinydir_file * file , const char * path )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -85,7 +87,7 @@ printf("Path: %s\nName: %s\nExtension: %s\nIs dir? %s\nIs regular file? %s\n",
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_file_open`](../os.lm2#L5327):**
+**Форма вызова [`tinydir_file_open`](../os.lm2#L6576):**
 
 ```lm2
 os\path\tinydir\tinydir_file_open(input_file input_path)
@@ -105,13 +107,15 @@ os\path\tinydir\tinydir_file_open(input_file input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_next ( tinydir_dir * dir )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -133,7 +137,7 @@ bail:
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_next`](../os.lm2#L5337):**
+**Форма вызова [`tinydir_next`](../os.lm2#L6586):**
 
 ```lm2
 os\path\tinydir\tinydir_next(input_dir)
@@ -153,8 +157,10 @@ os\path\tinydir\tinydir_next(input_dir)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `dir` | `@tinydir_dir` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
@@ -162,7 +168,7 @@ __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const
 
 декларации
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -184,7 +190,7 @@ int main(void)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_open`](../os.lm2#L5297):**
+**Форма вызова [`tinydir_open`](../os.lm2#L6546):**
 
 ```lm2
 os\path\tinydir\tinydir_open(input_dir input_path)
@@ -202,14 +208,16 @@ os\path\tinydir\tinydir_open(input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
-| `path` | `c.lmx_systems_tinydir_readonly_char_aecdf12d32` | — |
+| `dir` | `@tinydir_dir` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_sorted ( tinydir_dir * dir , const char * path )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -231,7 +239,7 @@ int main(int argc, char *argv[])
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_open_sorted`](../os.lm2#L5303):**
+**Форма вызова [`tinydir_open_sorted`](../os.lm2#L6552):**
 
 ```lm2
 os\path\tinydir\tinydir_open_sorted(input_dir input_path)
@@ -251,16 +259,18 @@ os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `@c.tinydir_dir` | — |
+| `dir` | `@tinydir_dir` | — |
 | `i` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open_subdir_n ( tinydir_dir * dir , size_t i )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`tinydir_open_subdir_n`](../os.lm2#L5315):**
+**Форма вызова [`tinydir_open_subdir_n`](../os.lm2#L6564):**
 
 ```lm2
 os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
@@ -280,14 +290,16 @@ os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
-| `file` | `@c.tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | — |
+| `file` | `@tinydir_file` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile ( const tinydir_dir * dir , tinydir_file * file )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -309,7 +321,7 @@ while (dir.has_next)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_readfile`](../os.lm2#L5270):**
+**Форма вызова [`tinydir_readfile`](../os.lm2#L6519):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile(input_dir input_file)
@@ -329,15 +341,17 @@ os\path\tinydir\tinydir_readfile(input_dir input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dir` | `c.lmx_systems_tinydir_readonly_tinydir_dir_8e13e257ed` | — |
-| `file` | `@c.tinydir_file` | — |
+| `dir` | `@const_tinydir_dir` | — |
+| `file` | `@tinydir_file` | — |
 | `i` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_readfile_n ( const tinydir_dir * dir , tinydir_file * file , size_t i )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Фрагмент исходного примера:**
 
@@ -359,7 +373,7 @@ for (i = 0; i < dir.n_files; i++)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-2-Clause. Пример не запускался (NOT_RUN). Условия запуска: Доступный локальный путь или каталог; программа только читает сведения о файлах.
 
-**Форма вызова [`tinydir_readfile_n`](../os.lm2#L5284):**
+**Форма вызова [`tinydir_readfile_n`](../os.lm2#L6533):**
 
 ```lm2
 os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)

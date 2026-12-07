@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L3359) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
-| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L6363) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
+| decNumber | [Справка](../../docs/core_catalog/bindings/base_decnumber.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L3549) | Десятичная арифметика с явными контекстами точности, округления и состояния. |
+| mpdecimal | [Справка](../../docs/core_catalog/bindings/base_mpdecimal.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/number.lm2#L6833) | Десятичная арифметика произвольной точности с явными контекстами округления и состояния. |
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
@@ -27,11 +27,11 @@
 | `arg1`, `arg2`, `arg3` | В `Compare*`, `Min`/`Max` и `CopySign`: `arg1` — результат, `arg2`/`arg3` — операнды. В `Is*`, `Class` и чтении свойств `arg1` — проверяемое число. |
 | `arg4` | Контекст десятичной операции, если он входит в сигнатуру. |
 
-- [`number\decimal\decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L3408)
+- [`number\decimal\decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L6068)
 
   Невычислительный
 
-  **Форма вызова [`decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L3408):**
+  **Форма вызова [`decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L6068):**
 
   ```lm2
   number\decimal\decnumber\decDoubleClass(input_arg1)
@@ -43,11 +43,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_ac31d07fe619328e).
 
-- [`number\decimal\decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4429)
+- [`number\decimal\decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4551)
 
   Сравнения
 
-  **Форма вызова [`decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4429):**
+  **Форма вызова [`decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4551):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -59,9 +59,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e80856618a2dc53b).
 
-- [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4437)
+- [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4559)
 
-  **Форма вызова [`decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4437):**
+  **Форма вызова [`decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4559):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -73,9 +73,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e4a024fb58323a1a).
 
-- [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4364)
+- [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4486)
 
-  **Форма вызова [`decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4364):**
+  **Форма вызова [`decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4486):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -87,9 +87,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_df373fc79bf7b89b).
 
-- [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4371)
+- [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4493)
 
-  **Форма вызова [`decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4371):**
+  **Форма вызова [`decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4493):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -101,9 +101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_43585de139fb4697).
 
-- [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4378)
+- [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4500)
 
-  **Форма вызова [`decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4378):**
+  **Форма вызова [`decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4500):**
 
   ```lm2
   number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
@@ -115,9 +115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_0506323f97833766).
 
-- [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3431)
+- [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6091)
 
-  **Форма вызова [`decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3431):**
+  **Форма вызова [`decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6091):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
@@ -129,9 +129,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_4a7f56397e24ee6d).
 
-- [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3436)
+- [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6096)
 
-  **Форма вызова [`decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3436):**
+  **Форма вызова [`decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6096):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsFinite(input_arg1)
@@ -143,9 +143,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_398a2b6688534158).
 
-- [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3441)
+- [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6101)
 
-  **Форма вызова [`decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3441):**
+  **Форма вызова [`decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6101):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
@@ -157,9 +157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_1ca5b3ed73203a21).
 
-- [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3446)
+- [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6106)
 
-  **Форма вызова [`decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3446):**
+  **Форма вызова [`decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6106):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsInteger(input_arg1)
@@ -171,9 +171,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5cc161ad10837f8b).
 
-- [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3451)
+- [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6111)
 
-  **Форма вызова [`decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3451):**
+  **Форма вызова [`decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6111):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsLogical(input_arg1)
@@ -185,9 +185,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_12a28dbd936a32bc).
 
-- [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3456)
+- [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6116)
 
-  **Форма вызова [`decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3456):**
+  **Форма вызова [`decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6116):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsNaN(input_arg1)
@@ -199,9 +199,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_44a72f80968ce10c).
 
-- [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3461)
+- [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6121)
 
-  **Форма вызова [`decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3461):**
+  **Форма вызова [`decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6121):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsNegative(input_arg1)
@@ -213,9 +213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_daa6dc5e7999144d).
 
-- [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3466)
+- [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6126)
 
-  **Форма вызова [`decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3466):**
+  **Форма вызова [`decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6126):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsNormal(input_arg1)
@@ -227,9 +227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_cc33c931d917a987).
 
-- [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3471)
+- [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6131)
 
-  **Форма вызова [`decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3471):**
+  **Форма вызова [`decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6131):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsPositive(input_arg1)
@@ -241,9 +241,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5a56cc3076209d46).
 
-- [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3476)
+- [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6136)
 
-  **Форма вызова [`decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3476):**
+  **Форма вызова [`decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6136):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
@@ -255,9 +255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_8eaa789ff815b49e).
 
-- [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3481)
+- [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6141)
 
-  **Форма вызова [`decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3481):**
+  **Форма вызова [`decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6141):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
@@ -269,9 +269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_bc4730646dcaa3da).
 
-- [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3486)
+- [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6146)
 
-  **Форма вызова [`decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3486):**
+  **Форма вызова [`decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6146):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsSigned(input_arg1)
@@ -283,9 +283,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_df97131449046316).
 
-- [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3491)
+- [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6151)
 
-  **Форма вызова [`decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3491):**
+  **Форма вызова [`decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6151):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
@@ -297,9 +297,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7d1b531edc0266d5).
 
-- [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L3496)
+- [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6156)
 
-  **Форма вызова [`decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L3496):**
+  **Форма вызова [`decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6156):**
 
   ```lm2
   number\decimal\decnumber\decDoubleIsZero(input_arg1)
@@ -311,9 +311,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7546796e9f90586a).
 
-- [`number\decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4461)
+- [`number\decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4583)
 
-  **Форма вызова [`decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4461):**
+  **Форма вызова [`decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4583):**
 
   ```lm2
   number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -325,9 +325,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_2ce065a21db61d3a).
 
-- [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4469)
+- [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4591)
 
-  **Форма вызова [`decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4469):**
+  **Форма вызова [`decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4591):**
 
   ```lm2
   number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -339,9 +339,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_fa1213c6f40e529e).
 
-- [`number\decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4477)
+- [`number\decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4599)
 
-  **Форма вызова [`decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4477):**
+  **Форма вызова [`decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4599):**
 
   ```lm2
   number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -353,9 +353,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_10439ad64401696e).
 
-- [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4485)
+- [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4607)
 
-  **Форма вызова [`decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4485):**
+  **Форма вызова [`decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4607):**
 
   ```lm2
   number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -367,9 +367,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_6b6bfe87e5664498).
 
-- [`number\decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4625)
+- [`number\decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4731)
 
-  **Форма вызова [`decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4625):**
+  **Форма вызова [`decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4731):**
 
   ```lm2
   number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
@@ -381,9 +381,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_b6b96432816e3d0a).
 
-- [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3389)
+- [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6049)
 
-  **Форма вызова [`decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3389):**
+  **Форма вызова [`decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6049):**
 
   ```lm2
   number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
@@ -395,11 +395,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_de9c8b8a5f57a236).
 
-- [`number\decimal\decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3678)
+- [`number\decimal\decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6338)
 
   Утилиты, зависящие от format
 
-  **Форма вызова [`decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3678):**
+  **Форма вызова [`decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6338):**
 
   ```lm2
   number\decimal\decnumber\decimal64IsCanonical(input_arg1)
@@ -422,11 +422,11 @@
 | `ctx` | Контекст определяет десятичную точность, округление и диапазон экспоненты. |
 | `status` | Место для флагов результата у quiet-форм `mpd_q*`; обычные формы обновляют состояние контекста. |
 
-- [`number\decimal\decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3864)
+- [`number\decimal\decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3927)
 
   Утилиты
 
-  **Форма вызова [`decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3864):**
+  **Форма вызова [`decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3927):**
 
   ```lm2
   number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
@@ -438,9 +438,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_975d5892d3a7c2ba).
 
-- [`number\decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4982)
+- [`number\decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4962)
 
-  **Форма вызова [`decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4982):**
+  **Форма вызова [`decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4962):**
 
   ```lm2
   number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -452,9 +452,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_48a8fb30259da612).
 
-- [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4990)
+- [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4970)
 
-  **Форма вызова [`decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4990):**
+  **Форма вызова [`decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4970):**
 
   ```lm2
   number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -466,9 +466,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_dcc5568685397e91).
 
-- [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4998)
+- [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4979)
 
-  **Форма вызова [`decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4998):**
+  **Форма вызова [`decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4979):**
 
   ```lm2
   number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -480,9 +480,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_9d9d1561aa80c83d).
 
-- [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5006)
+- [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4988)
 
-  **Форма вызова [`decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5006):**
+  **Форма вызова [`decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4988):**
 
   ```lm2
   number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -494,9 +494,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_295b071c8af3b68f).
 
-- [`number\decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4942)
+- [`number\decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4903)
 
-  **Форма вызова [`decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4942):**
+  **Форма вызова [`decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4903):**
 
   ```lm2
   number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
@@ -508,11 +508,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_240244022eaff9d4).
 
-- [`number\decimal\decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3840)
+- [`number\decimal\decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3939)
 
   function для тестирования decNumbers (нормальность зависит от context)
 
-  **Форма вызова [`decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3840):**
+  **Форма вызова [`decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3939):**
 
   ```lm2
   number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
@@ -524,9 +524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_406b3dd40005bc77).
 
-- [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3846)
+- [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3945)
 
-  **Форма вызова [`decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3846):**
+  **Форма вызова [`decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3945):**
 
   ```lm2
   number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
@@ -538,9 +538,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_64b5c74b6749fbcd).
 
-- [`number\decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5030)
+- [`number\decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5014)
 
-  **Форма вызова [`decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5030):**
+  **Форма вызова [`decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L5014):**
 
   ```lm2
   number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -552,9 +552,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_99f1effb978a4964).
 
-- [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5038)
+- [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5023)
 
-  **Форма вызова [`decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5038):**
+  **Форма вызова [`decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5023):**
 
   ```lm2
   number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -566,9 +566,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_f3d8c1a3fb1c5518).
 
-- [`number\decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5046)
+- [`number\decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5032)
 
-  **Форма вызова [`decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5046):**
+  **Форма вызова [`decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L5032):**
 
   ```lm2
   number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -580,9 +580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_064f0f7cdf65754d).
 
-- [`number\decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5054)
+- [`number\decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5041)
 
-  **Форма вызова [`decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5054):**
+  **Форма вызова [`decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L5041):**
 
   ```lm2
   number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -594,9 +594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_6b36e0c0f89b2ffe).
 
-- [`number\decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L4871)
+- [`number\decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5226)
 
-  **Форма вызова [`decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L4871):**
+  **Форма вызова [`decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5226):**
 
   ```lm2
   number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
@@ -608,9 +608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e1df28337a7e007f).
 
-- [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4949)
+- [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4910)
 
-  **Форма вызова [`decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4949):**
+  **Форма вызова [`decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4910):**
 
   ```lm2
   number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
@@ -622,9 +622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e19b2e669755bdc0).
 
-- [`number\decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L8880)
+- [`number\decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L9555)
 
-  **Форма вызова [`mpd_check_nan`](../../docs/core_catalog/bindings/number.lm2#L8880):**
+  **Форма вызова [`mpd_check_nan`](../../docs/core_catalog/bindings/number.lm2#L9555):**
 
   ```lm2
   number\decimal\mpdecimal\check_nan(input_result input_a input_ctx)
@@ -632,13 +632,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L556)
+  Источник: [mpdecimal.h.in:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L556) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_fc7cb7e461644a1c).
 
-- [`number\decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L7694)
+- [`number\decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L9306)
 
-  **Форма вызова [`mpd_check_nans`](../../docs/core_catalog/bindings/number.lm2#L7694):**
+  **Форма вызова [`mpd_check_nans`](../../docs/core_catalog/bindings/number.lm2#L9306):**
 
   ```lm2
   number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
@@ -646,15 +646,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L557)
+  Источник: [mpdecimal.h.in:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L557) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_238596d59f321874).
 
-- [`number\decimal\class`](../../docs/core_catalog/bindings/number.lm2#L6858)
+- [`number\decimal\class`](../../docs/core_catalog/bindings/number.lm2#L7014)
 
   class операнда. Возвращает pointer на имя константы.
 
-  **Форма вызова [`mpd_class`](../../docs/core_catalog/bindings/number.lm2#L6858):**
+  **Форма вызова [`mpd_class`](../../docs/core_catalog/bindings/number.lm2#L7014):**
 
   ```lm2
   number\decimal\mpdecimal\class(input_a input_ctx)
@@ -666,9 +666,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_210e99190114787b).
 
-- [`number\decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L6799)
+- [`number\decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L7070)
 
-  **Форма вызова [`mpd_cmp`](../../docs/core_catalog/bindings/number.lm2#L6799):**
+  **Форма вызова [`mpd_cmp`](../../docs/core_catalog/bindings/number.lm2#L7070):**
 
   ```lm2
   number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
@@ -676,15 +676,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L598)
+  Источник: [mpdecimal.h.in:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L598) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f8f815a30849e2a4).
 
-- [`number\decimal\cmp_total`](../../docs/core_catalog/bindings/number.lm2#L6459)
+- [`number\decimal\cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10706)
 
   Сравните операнды, используя общий порядок.
 
-  **Форма вызова [`mpd_cmp_total`](../../docs/core_catalog/bindings/number.lm2#L6459):**
+  **Форма вызова [`mpd_cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10706):**
 
   ```lm2
   number\decimal\mpdecimal\cmp_total(input_a input_b)
@@ -696,11 +696,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_8889ab3be814e46d).
 
-- [`number\decimal\cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L6466)
+- [`number\decimal\cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10713)
 
   Сравните величину операндов, используя общий порядок.
 
-  **Форма вызова [`mpd_cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L6466):**
+  **Форма вызова [`mpd_cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10713):**
 
   ```lm2
   number\decimal\mpdecimal\cmp_total_mag(input_a input_b)
@@ -712,9 +712,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_cf962dd08bc51b90).
 
-- [`number\decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L7702)
+- [`number\decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L9315)
 
-  **Форма вызова [`mpd_compare`](../../docs/core_catalog/bindings/number.lm2#L7702):**
+  **Форма вызова [`mpd_compare`](../../docs/core_catalog/bindings/number.lm2#L9315):**
 
   ```lm2
   number\decimal\mpdecimal\compare(input_result input_a input_b input_ctx)
@@ -722,13 +722,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L599)
+  Источник: [mpdecimal.h.in:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L599) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_513390e4d0eabf7c).
 
-- [`number\decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L7710)
+- [`number\decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9324)
 
-  **Форма вызова [`mpd_compare_signal`](../../docs/core_catalog/bindings/number.lm2#L7710):**
+  **Форма вызова [`mpd_compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9324):**
 
   ```lm2
   number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
@@ -736,15 +736,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L600)
+  Источник: [mpdecimal.h.in:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L600) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_940d8725ef7370e8).
 
-- [`number\decimal\compare_total`](../../docs/core_catalog/bindings/number.lm2#L7607)
+- [`number\decimal\compare_total`](../../docs/core_catalog/bindings/number.lm2#L8782)
 
   Сравните a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
 
-  **Форма вызова [`mpd_compare_total`](../../docs/core_catalog/bindings/number.lm2#L7607):**
+  **Форма вызова [`mpd_compare_total`](../../docs/core_catalog/bindings/number.lm2#L8782):**
 
   ```lm2
   number\decimal\mpdecimal\compare_total(input_result input_a input_b)
@@ -756,11 +756,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_14e96d582e165003).
 
-- [`number\decimal\compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L7616)
+- [`number\decimal\compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8791)
 
   Сравните величину a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
 
-  **Форма вызова [`mpd_compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L7616):**
+  **Форма вызова [`mpd_compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8791):**
 
   ```lm2
   number\decimal\mpdecimal\compare_total_mag(input_result input_a input_b)
@@ -772,9 +772,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e6a9e9adeb873489).
 
-- [`number\decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L7740)
+- [`number\decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9364)
 
-  **Форма вызова [`mpd_copy_sign`](../../docs/core_catalog/bindings/number.lm2#L7740):**
+  **Форма вызова [`mpd_copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9364):**
 
   ```lm2
   number\decimal\mpdecimal\copy_sign(input_result input_a input_b input_ctx)
@@ -782,15 +782,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L586)
+  Источник: [mpdecimal.h.in:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L586) · [mpsignal.c:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_143cf3cda58797c6).
 
-- [`number\decimal\iscanonical`](../../docs/core_catalog/bindings/number.lm2#L6524)
+- [`number\decimal\iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10735)
 
   Канонический
 
-  **Форма вызова [`mpd_iscanonical`](../../docs/core_catalog/bindings/number.lm2#L6524):**
+  **Форма вызова [`mpd_iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10735):**
 
   ```lm2
   number\decimal\mpdecimal\iscanonical(input_dec)
@@ -802,11 +802,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a2f12331cb3937ba).
 
-- [`number\decimal\isconst_data`](../../docs/core_catalog/bindings/number.lm2#L6530)
+- [`number\decimal\isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10741)
 
   Данные десятичной дроби являются константой
 
-  **Форма вызова [`mpd_isconst_data`](../../docs/core_catalog/bindings/number.lm2#L6530):**
+  **Форма вызова [`mpd_isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10741):**
 
   ```lm2
   number\decimal\mpdecimal\isconst_data(input_dec)
@@ -818,11 +818,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_71ec1312554d65d6).
 
-- [`number\decimal\isdynamic`](../../docs/core_catalog/bindings/number.lm2#L6536)
+- [`number\decimal\isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10747)
 
   Динамический десятичный
 
-  **Форма вызова [`mpd_isdynamic`](../../docs/core_catalog/bindings/number.lm2#L6536):**
+  **Форма вызова [`mpd_isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10747):**
 
   ```lm2
   number\decimal\mpdecimal\isdynamic(input_dec)
@@ -834,11 +834,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_5e5c6e384e7409b8).
 
-- [`number\decimal\isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L6542)
+- [`number\decimal\isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10753)
 
   Данные десятичной дроби являются динамическими
 
-  **Форма вызова [`mpd_isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L6542):**
+  **Форма вызова [`mpd_isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10753):**
 
   ```lm2
   number\decimal\mpdecimal\isdynamic_data(input_dec)
@@ -850,11 +850,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d73a84583b8f4765).
 
-- [`number\decimal\iseven`](../../docs/core_catalog/bindings/number.lm2#L6548)
+- [`number\decimal\iseven`](../../docs/core_catalog/bindings/number.lm2#L10759)
 
   даже десятичное, определено только для целых чисел
 
-  **Форма вызова [`mpd_iseven`](../../docs/core_catalog/bindings/number.lm2#L6548):**
+  **Форма вызова [`mpd_iseven`](../../docs/core_catalog/bindings/number.lm2#L10759):**
 
   ```lm2
   number\decimal\mpdecimal\iseven(input_dec)
@@ -866,11 +866,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f5dd710f31057ab6).
 
-- [`number\decimal\isfinite`](../../docs/core_catalog/bindings/number.lm2#L6554)
+- [`number\decimal\isfinite`](../../docs/core_catalog/bindings/number.lm2#L10765)
 
   Конечный
 
-  **Форма вызова [`mpd_isfinite`](../../docs/core_catalog/bindings/number.lm2#L6554):**
+  **Форма вызова [`mpd_isfinite`](../../docs/core_catalog/bindings/number.lm2#L10765):**
 
   ```lm2
   number\decimal\mpdecimal\isfinite(input_dec)
@@ -882,11 +882,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_6a6b415d6a11242a).
 
-- [`number\decimal\isinfinite`](../../docs/core_catalog/bindings/number.lm2#L6560)
+- [`number\decimal\isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10771)
 
   бесконечный
 
-  **Форма вызова [`mpd_isinfinite`](../../docs/core_catalog/bindings/number.lm2#L6560):**
+  **Форма вызова [`mpd_isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10771):**
 
   ```lm2
   number\decimal\mpdecimal\isinfinite(input_dec)
@@ -898,11 +898,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c7b483e2e0620cda).
 
-- [`number\decimal\isinteger`](../../docs/core_catalog/bindings/number.lm2#L6566)
+- [`number\decimal\isinteger`](../../docs/core_catalog/bindings/number.lm2#L10777)
 
   integer
 
-  **Форма вызова [`mpd_isinteger`](../../docs/core_catalog/bindings/number.lm2#L6566):**
+  **Форма вызова [`mpd_isinteger`](../../docs/core_catalog/bindings/number.lm2#L10777):**
 
   ```lm2
   number\decimal\mpdecimal\isinteger(input_dec)
@@ -914,11 +914,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_fd44a07c1065ed64).
 
-- [`number\decimal\isnan`](../../docs/core_catalog/bindings/number.lm2#L6572)
+- [`number\decimal\isnan`](../../docs/core_catalog/bindings/number.lm2#L10783)
 
   NaN
 
-  **Форма вызова [`mpd_isnan`](../../docs/core_catalog/bindings/number.lm2#L6572):**
+  **Форма вызова [`mpd_isnan`](../../docs/core_catalog/bindings/number.lm2#L10783):**
 
   ```lm2
   number\decimal\mpdecimal\isnan(input_dec)
@@ -930,11 +930,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f9b9bcda6a9ed3b3).
 
-- [`number\decimal\isnegative`](../../docs/core_catalog/bindings/number.lm2#L6578)
+- [`number\decimal\isnegative`](../../docs/core_catalog/bindings/number.lm2#L10789)
 
   Отрицательный
 
-  **Форма вызова [`mpd_isnegative`](../../docs/core_catalog/bindings/number.lm2#L6578):**
+  **Форма вызова [`mpd_isnegative`](../../docs/core_catalog/bindings/number.lm2#L10789):**
 
   ```lm2
   number\decimal\mpdecimal\isnegative(input_dec)
@@ -946,11 +946,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_592e38f9dfe2d49d).
 
-- [`number\decimal\isnormal`](../../docs/core_catalog/bindings/number.lm2#L6870)
+- [`number\decimal\isnormal`](../../docs/core_catalog/bindings/number.lm2#L7027)
 
   Нормальный
 
-  **Форма вызова [`mpd_isnormal`](../../docs/core_catalog/bindings/number.lm2#L6870):**
+  **Форма вызова [`mpd_isnormal`](../../docs/core_catalog/bindings/number.lm2#L7027):**
 
   ```lm2
   number\decimal\mpdecimal\isnormal(input_dec input_ctx)
@@ -962,11 +962,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_0475f1eeda7df703).
 
-- [`number\decimal\isodd`](../../docs/core_catalog/bindings/number.lm2#L6584)
+- [`number\decimal\isodd`](../../docs/core_catalog/bindings/number.lm2#L10795)
 
   нечетное десятичное число, определено только для целых чисел
 
-  **Форма вызова [`mpd_isodd`](../../docs/core_catalog/bindings/number.lm2#L6584):**
+  **Форма вызова [`mpd_isodd`](../../docs/core_catalog/bindings/number.lm2#L10795):**
 
   ```lm2
   number\decimal\mpdecimal\isodd(input_dec)
@@ -978,11 +978,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e615780f3b646b67).
 
-- [`number\decimal\isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L6590)
+- [`number\decimal\isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10801)
 
   нечетный коэффициент
 
-  **Форма вызова [`mpd_isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L6590):**
+  **Форма вызова [`mpd_isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10801):**
 
   ```lm2
   number\decimal\mpdecimal\isoddcoeff(input_dec)
@@ -994,11 +994,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_68c290204d363445).
 
-- [`number\decimal\isoddword`](../../docs/core_catalog/bindings/number.lm2#L6761)
+- [`number\decimal\isoddword`](../../docs/core_catalog/bindings/number.lm2#L10565)
 
   странное слово
 
-  **Форма вызова [`mpd_isoddword`](../../docs/core_catalog/bindings/number.lm2#L6761):**
+  **Форма вызова [`mpd_isoddword`](../../docs/core_catalog/bindings/number.lm2#L10565):**
 
   ```lm2
   number\decimal\mpdecimal\isoddword(input_word)
@@ -1010,11 +1010,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_c03cff54fa9a8e02).
 
-- [`number\decimal\ispositive`](../../docs/core_catalog/bindings/number.lm2#L6596)
+- [`number\decimal\ispositive`](../../docs/core_catalog/bindings/number.lm2#L10807)
 
   Позитивный
 
-  **Форма вызова [`mpd_ispositive`](../../docs/core_catalog/bindings/number.lm2#L6596):**
+  **Форма вызова [`mpd_ispositive`](../../docs/core_catalog/bindings/number.lm2#L10807):**
 
   ```lm2
   number\decimal\mpdecimal\ispositive(input_dec)
@@ -1026,11 +1026,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e041158fb91b2036).
 
-- [`number\decimal\isqnan`](../../docs/core_catalog/bindings/number.lm2#L6602)
+- [`number\decimal\isqnan`](../../docs/core_catalog/bindings/number.lm2#L10813)
 
   qNaN
 
-  **Форма вызова [`mpd_isqnan`](../../docs/core_catalog/bindings/number.lm2#L6602):**
+  **Форма вызова [`mpd_isqnan`](../../docs/core_catalog/bindings/number.lm2#L10813):**
 
   ```lm2
   number\decimal\mpdecimal\isqnan(input_dec)
@@ -1042,11 +1042,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_8f6cb5d4c8418cfc).
 
-- [`number\decimal\isshared_data`](../../docs/core_catalog/bindings/number.lm2#L6608)
+- [`number\decimal\isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10819)
 
   Данные десятичной дроби являются общими
 
-  **Форма вызова [`mpd_isshared_data`](../../docs/core_catalog/bindings/number.lm2#L6608):**
+  **Форма вызова [`mpd_isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10819):**
 
   ```lm2
   number\decimal\mpdecimal\isshared_data(input_dec)
@@ -1058,11 +1058,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_1a75c510f43ce698).
 
-- [`number\decimal\issigned`](../../docs/core_catalog/bindings/number.lm2#L6614)
+- [`number\decimal\issigned`](../../docs/core_catalog/bindings/number.lm2#L10825)
 
   Подписано
 
-  **Форма вызова [`mpd_issigned`](../../docs/core_catalog/bindings/number.lm2#L6614):**
+  **Форма вызова [`mpd_issigned`](../../docs/core_catalog/bindings/number.lm2#L10825):**
 
   ```lm2
   number\decimal\mpdecimal\issigned(input_dec)
@@ -1074,11 +1074,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_358fd1cd648c302d).
 
-- [`number\decimal\issnan`](../../docs/core_catalog/bindings/number.lm2#L6620)
+- [`number\decimal\issnan`](../../docs/core_catalog/bindings/number.lm2#L10831)
 
   sNaN
 
-  **Форма вызова [`mpd_issnan`](../../docs/core_catalog/bindings/number.lm2#L6620):**
+  **Форма вызова [`mpd_issnan`](../../docs/core_catalog/bindings/number.lm2#L10831):**
 
   ```lm2
   number\decimal\mpdecimal\issnan(input_dec)
@@ -1090,11 +1090,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_20e50fd967f98896).
 
-- [`number\decimal\isspecial`](../../docs/core_catalog/bindings/number.lm2#L6626)
+- [`number\decimal\isspecial`](../../docs/core_catalog/bindings/number.lm2#L10837)
 
   Специальный
 
-  **Форма вызова [`mpd_isspecial`](../../docs/core_catalog/bindings/number.lm2#L6626):**
+  **Форма вызова [`mpd_isspecial`](../../docs/core_catalog/bindings/number.lm2#L10837):**
 
   ```lm2
   number\decimal\mpdecimal\isspecial(input_dec)
@@ -1106,11 +1106,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_5061a32c3bfa2262).
 
-- [`number\decimal\isstatic`](../../docs/core_catalog/bindings/number.lm2#L6632)
+- [`number\decimal\isstatic`](../../docs/core_catalog/bindings/number.lm2#L10843)
 
   Статическая десятичная дробь
 
-  **Форма вызова [`mpd_isstatic`](../../docs/core_catalog/bindings/number.lm2#L6632):**
+  **Форма вызова [`mpd_isstatic`](../../docs/core_catalog/bindings/number.lm2#L10843):**
 
   ```lm2
   number\decimal\mpdecimal\isstatic(input_dec)
@@ -1122,11 +1122,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_bcc6e5530a67a0fb).
 
-- [`number\decimal\isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L6638)
+- [`number\decimal\isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10849)
 
   Данные десятичной дроби являются статическими
 
-  **Форма вызова [`mpd_isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L6638):**
+  **Форма вызова [`mpd_isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10849):**
 
   ```lm2
   number\decimal\mpdecimal\isstatic_data(input_dec)
@@ -1138,11 +1138,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_262d570a2a8963ff).
 
-- [`number\decimal\issubnormal`](../../docs/core_catalog/bindings/number.lm2#L6877)
+- [`number\decimal\issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7035)
 
   Субнормальный
 
-  **Форма вызова [`mpd_issubnormal`](../../docs/core_catalog/bindings/number.lm2#L6877):**
+  **Форма вызова [`mpd_issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7035):**
 
   ```lm2
   number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
@@ -1154,11 +1154,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e046a8b57bffed16).
 
-- [`number\decimal\iszero`](../../docs/core_catalog/bindings/number.lm2#L6644)
+- [`number\decimal\iszero`](../../docs/core_catalog/bindings/number.lm2#L10855)
 
   Ноль
 
-  **Форма вызова [`mpd_iszero`](../../docs/core_catalog/bindings/number.lm2#L6644):**
+  **Форма вызова [`mpd_iszero`](../../docs/core_catalog/bindings/number.lm2#L10855):**
 
   ```lm2
   number\decimal\mpdecimal\iszero(input_dec)
@@ -1170,11 +1170,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_e851652c9faba5b2).
 
-- [`number\decimal\iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L6650)
+- [`number\decimal\iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10861)
 
   не определено для специальных номеров
 
-  **Форма вызова [`mpd_iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L6650):**
+  **Форма вызова [`mpd_iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10861):**
 
   ```lm2
   number\decimal\mpdecimal\iszerocoeff(input_dec)
@@ -1186,9 +1186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a8f774903c308497).
 
-- [`number\decimal\max`](../../docs/core_catalog/bindings/number.lm2#L7748)
+- [`number\decimal\max`](../../docs/core_catalog/bindings/number.lm2#L9374)
 
-  **Форма вызова [`mpd_max`](../../docs/core_catalog/bindings/number.lm2#L7748):**
+  **Форма вызова [`mpd_max`](../../docs/core_catalog/bindings/number.lm2#L9374):**
 
   ```lm2
   number\decimal\mpdecimal\max(input_result input_a input_b input_ctx)
@@ -1196,13 +1196,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L622)
+  Источник: [mpdecimal.h.in:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L622) · [mpsignal.c:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_93d79bb5ae1d6dfb).
 
-- [`number\decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L7756)
+- [`number\decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L9384)
 
-  **Форма вызова [`mpd_max_mag`](../../docs/core_catalog/bindings/number.lm2#L7756):**
+  **Форма вызова [`mpd_max_mag`](../../docs/core_catalog/bindings/number.lm2#L9384):**
 
   ```lm2
   number\decimal\mpdecimal\max_mag(input_result input_a input_b input_ctx)
@@ -1210,13 +1210,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L623)
+  Источник: [mpdecimal.h.in:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L623) · [mpsignal.c:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_a91ab4677f5752cc).
 
-- [`number\decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L9505)
+- [`number\decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10060)
 
-  **Форма вызова [`mpd_maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L9505):**
+  **Форма вызова [`mpd_maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10060):**
 
   ```lm2
   number\decimal\mpdecimal\maxcoeff(input_result input_ctx)
@@ -1224,13 +1224,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L559)
+  Источник: [mpdecimal.h.in:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L559) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_1befae0ab82d0953).
 
-- [`number\decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L9765)
+- [`number\decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L10947)
 
-  **Форма вызова [`mpd_maxcontext`](../../docs/core_catalog/bindings/number.lm2#L9765):**
+  **Форма вызова [`mpd_maxcontext`](../../docs/core_catalog/bindings/number.lm2#L10947):**
 
   ```lm2
   number\decimal\mpdecimal\maxcontext(input_ctx)
@@ -1238,13 +1238,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L271)
+  Источник: [mpdecimal.h.in:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L271) · [mpdecimal.h.in:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_2e1278f284eda99b).
 
-- [`number\decimal\min`](../../docs/core_catalog/bindings/number.lm2#L7764)
+- [`number\decimal\min`](../../docs/core_catalog/bindings/number.lm2#L9394)
 
-  **Форма вызова [`mpd_min`](../../docs/core_catalog/bindings/number.lm2#L7764):**
+  **Форма вызова [`mpd_min`](../../docs/core_catalog/bindings/number.lm2#L9394):**
 
   ```lm2
   number\decimal\mpdecimal\min(input_result input_a input_b input_ctx)
@@ -1252,13 +1252,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L624)
+  Источник: [mpdecimal.h.in:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L624) · [mpsignal.c:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L740)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_02d329312e25acd8).
 
-- [`number\decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L7772)
+- [`number\decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L9404)
 
-  **Форма вызова [`mpd_min_mag`](../../docs/core_catalog/bindings/number.lm2#L7772):**
+  **Форма вызова [`mpd_min_mag`](../../docs/core_catalog/bindings/number.lm2#L9404):**
 
   ```lm2
   number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
@@ -1266,15 +1266,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L625)
+  Источник: [mpdecimal.h.in:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L625) · [mpsignal.c:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_f4a3d6c350632d60).
 
-- [`number\decimal\minalloc`](../../docs/core_catalog/bindings/number.lm2#L9802)
+- [`number\decimal\minalloc`](../../docs/core_catalog/bindings/number.lm2#L10985)
 
   Уменьшите размер memory для коэффициента до MPD_MINALLOC. Теоретически, realloc может дать сбой даже при уменьшении размера memory. Но в этом случае старая область memory всегда достаточно велика, поэтому проверка MPD_Malloc_error не является обязательной.
 
-  **Форма вызова [`mpd_minalloc`](../../docs/core_catalog/bindings/number.lm2#L9802):**
+  **Форма вызова [`mpd_minalloc`](../../docs/core_catalog/bindings/number.lm2#L10985):**
 
   ```lm2
   number\decimal\mpdecimal\minalloc(input_result)
@@ -1286,9 +1286,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_992d33353bcc8903).
 
-- [`number\decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L8983)
+- [`number\decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L9686)
 
-  **Форма вызова [`mpd_minus`](../../docs/core_catalog/bindings/number.lm2#L8983):**
+  **Форма вызова [`mpd_minus`](../../docs/core_catalog/bindings/number.lm2#L9686):**
 
   ```lm2
   number\decimal\mpdecimal\minus(input_result input_a input_ctx)
@@ -1296,15 +1296,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [mpdecimal.h.in:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L626)
+  Источник: [mpdecimal.h.in:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L626) · [mpsignal.c:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpsignal.c#L756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ee73ef4823f9361a).
 
-- [`number\decimal\qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8224)
+- [`number\decimal\qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8548)
 
   тихие function
 
-  **Форма вызова [`mpd_qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8224):**
+  **Форма вызова [`mpd_qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8548):**
 
   ```lm2
   number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
@@ -1316,11 +1316,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_670008978d38ee2a).
 
-- [`number\decimal\qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L7950)
+- [`number\decimal\qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8812)
 
   Проверьте, является ли какой-либо операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
 
-  **Форма вызова [`mpd_qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L7950):**
+  **Форма вызова [`mpd_qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8812):**
 
   ```lm2
   number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx input_status)
@@ -1332,11 +1332,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_bcc60070c8ec89c0).
 
-- [`number\decimal\qcmp`](../../docs/core_catalog/bindings/number.lm2#L6829)
+- [`number\decimal\qcmp`](../../docs/core_catalog/bindings/number.lm2#L7085)
 
   Сравните два значения и верните integer результат.
 
-  **Форма вызова [`mpd_qcmp`](../../docs/core_catalog/bindings/number.lm2#L6829):**
+  **Форма вызова [`mpd_qcmp`](../../docs/core_catalog/bindings/number.lm2#L7085):**
 
   ```lm2
   number\decimal\mpdecimal\qcmp(input_a input_b input_status)
@@ -1348,11 +1348,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_020356dd5cf38d5f).
 
-- [`number\decimal\qcompare`](../../docs/core_catalog/bindings/number.lm2#L8020)
+- [`number\decimal\qcompare`](../../docs/core_catalog/bindings/number.lm2#L8898)
 
   Сравните a и b, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения. Сравнения с участием NaN возвращают NaN/INT_MAX.
 
-  **Форма вызова [`mpd_qcompare`](../../docs/core_catalog/bindings/number.lm2#L8020):**
+  **Форма вызова [`mpd_qcompare`](../../docs/core_catalog/bindings/number.lm2#L8898):**
 
   ```lm2
   number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_status)
@@ -1364,11 +1364,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_7f9ce503b5d41254).
 
-- [`number\decimal\qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8030)
+- [`number\decimal\qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8909)
 
   То же, что mpd_compare(), но сигнал для всех NaN, т. е. также для тихих NaN.
 
-  **Форма вызова [`mpd_qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8030):**
+  **Форма вызова [`mpd_qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8909):**
 
   ```lm2
   number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx input_status)
@@ -1380,11 +1380,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_efb7fa4825a621ec).
 
-- [`number\decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L8068)
+- [`number\decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L8960)
 
   Максимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
 
-  **Форма вызова [`mpd_qmax`](../../docs/core_catalog/bindings/number.lm2#L8068):**
+  **Форма вызова [`mpd_qmax`](../../docs/core_catalog/bindings/number.lm2#L8960):**
 
   ```lm2
   number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
@@ -1396,11 +1396,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_9e3d6c3a1bd9eabb).
 
-- [`number\decimal\qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L8078)
+- [`number\decimal\qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L8973)
 
   Максимальная величина: То же, что и mpd_max(), но операнды сравниваются без учета их знака.
 
-  **Форма вызова [`mpd_qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L8078):**
+  **Форма вызова [`mpd_qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L8973):**
 
   ```lm2
   number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_status)
@@ -1412,11 +1412,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_0cb14819fcddb332).
 
-- [`number\decimal\qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7387)
+- [`number\decimal\qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7891)
 
   Установите коэффициент на все девятки.
 
-  **Форма вызова [`mpd_qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7387):**
+  **Форма вызова [`mpd_qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7891):**
 
   ```lm2
   number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
@@ -1428,11 +1428,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_93920f6cab7b1740).
 
-- [`number\decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L8089)
+- [`number\decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L8987)
 
   Минимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
 
-  **Форма вызова [`mpd_qmin`](../../docs/core_catalog/bindings/number.lm2#L8089):**
+  **Форма вызова [`mpd_qmin`](../../docs/core_catalog/bindings/number.lm2#L8987):**
 
   ```lm2
   number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
@@ -1444,11 +1444,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_8a9ca3aa9ce56c3e).
 
-- [`number\decimal\qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L8099)
+- [`number\decimal\qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9000)
 
   Минимальная величина: То же, что и mpd_min(), но операнды сравниваются без учета их знака.
 
-  **Форма вызова [`mpd_qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L8099):**
+  **Форма вызова [`mpd_qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9000):**
 
   ```lm2
   number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_status)
@@ -1460,11 +1460,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d2a60ea2ddc2db9a).
 
-- [`number\decimal\qminus`](../../docs/core_catalog/bindings/number.lm2#L8318)
+- [`number\decimal\qminus`](../../docs/core_catalog/bindings/number.lm2#L8673)
 
   Как operator минус.
 
-  **Форма вызова [`mpd_qminus`](../../docs/core_catalog/bindings/number.lm2#L8318):**
+  **Форма вызова [`mpd_qminus`](../../docs/core_catalog/bindings/number.lm2#L8673):**
 
   ```lm2
   number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
@@ -1476,9 +1476,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_ef03962884862062).
 
-- [`number\decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L6472)
+- [`number\decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10719)
 
-  **Форма вызова [`mpd_same_quantum`](../../docs/core_catalog/bindings/number.lm2#L6472):**
+  **Форма вызова [`mpd_same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10719):**
 
   ```lm2
   number\decimal\mpdecimal\same_quantum(input_a input_b)
@@ -1490,11 +1490,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_efadacc0e1ed6a0d).
 
-- [`number\decimal\sign`](../../docs/core_catalog/bindings/number.lm2#L6508)
+- [`number\decimal\sign`](../../docs/core_catalog/bindings/number.lm2#L10897)
 
   0, если десятичное число положительное, 1, если десятичное число отрицательное.
 
-  **Форма вызова [`mpd_sign`](../../docs/core_catalog/bindings/number.lm2#L6508):**
+  **Форма вызова [`mpd_sign`](../../docs/core_catalog/bindings/number.lm2#L10897):**
 
   ```lm2
   number\decimal\mpdecimal\sign(input_dec)
@@ -1506,11 +1506,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mpdecimal.ru.md#method-capi_d34a5e3ddeed4266).
 
-- [`number\decimal\signcpy`](../../docs/core_catalog/bindings/number.lm2#L7418)
+- [`number\decimal\signcpy`](../../docs/core_catalog/bindings/number.lm2#L7922)
 
   скопировать знак из другой десятичной дроби
 
-  **Форма вызова [`mpd_signcpy`](../../docs/core_catalog/bindings/number.lm2#L7418):**
+  **Форма вызова [`mpd_signcpy`](../../docs/core_catalog/bindings/number.lm2#L7922):**
 
   ```lm2
   number\decimal\mpdecimal\signcpy(input_result input_a)
@@ -1530,11 +1530,11 @@
 | `arg1`, `arg2`, `arg3` | В `Compare*`, `Min`/`Max` и `CopySign`: `arg1` — результат, `arg2`/`arg3` — операнды. В `Is*`, `Class` и чтении свойств `arg1` — проверяемое число. |
 | `arg4` | Контекст десятичной операции, если он входит в сигнатуру. |
 
-- [`number\decimal\decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L3532)
+- [`number\decimal\decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L6192)
 
   Невычислительный
 
-  **Форма вызова [`decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L3532):**
+  **Форма вызова [`decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L6192):**
 
   ```lm2
   number\decimal\decnumber\decQuadClass(input_arg1)
@@ -1546,11 +1546,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7c6b18ee2f4851bf).
 
-- [`number\decimal\decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5312)
+- [`number\decimal\decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5497)
 
   Сравнения
 
-  **Форма вызова [`decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5312):**
+  **Форма вызова [`decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5497):**
 
   ```lm2
   number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1562,9 +1562,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_bfa83fae26e60a31).
 
-- [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5320)
+- [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5505)
 
-  **Форма вызова [`decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5320):**
+  **Форма вызова [`decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5505):**
 
   ```lm2
   number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1576,9 +1576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_6a6707d8706aa3ac).
 
-- [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5486)
+- [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5432)
 
-  **Форма вызова [`decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5486):**
+  **Форма вызова [`decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5432):**
 
   ```lm2
   number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -1590,9 +1590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_53fcd9b15eaddb46).
 
-- [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5493)
+- [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5439)
 
-  **Форма вызова [`decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5493):**
+  **Форма вызова [`decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5439):**
 
   ```lm2
   number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -1604,9 +1604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_5171d1b1856921dc).
 
-- [`number\decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5500)
+- [`number\decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5446)
 
-  **Форма вызова [`decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5500):**
+  **Форма вызова [`decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5446):**
 
   ```lm2
   number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
@@ -1618,9 +1618,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_15f94310d8d06b44).
 
-- [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3555)
+- [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6215)
 
-  **Форма вызова [`decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3555):**
+  **Форма вызова [`decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6215):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsCanonical(input_arg1)
@@ -1632,9 +1632,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_19c15d4329b203dc).
 
-- [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3560)
+- [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6220)
 
-  **Форма вызова [`decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L3560):**
+  **Форма вызова [`decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6220):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsFinite(input_arg1)
@@ -1646,9 +1646,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_9b6a6db9be4c643b).
 
-- [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3565)
+- [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6225)
 
-  **Форма вызова [`decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L3565):**
+  **Форма вызова [`decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6225):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsInfinite(input_arg1)
@@ -1660,9 +1660,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_374ed0348890e16a).
 
-- [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3570)
+- [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6230)
 
-  **Форма вызова [`decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L3570):**
+  **Форма вызова [`decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6230):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsInteger(input_arg1)
@@ -1674,9 +1674,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_2b75e21bd76bca36).
 
-- [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3575)
+- [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6235)
 
-  **Форма вызова [`decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L3575):**
+  **Форма вызова [`decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6235):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsLogical(input_arg1)
@@ -1688,9 +1688,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_9aa9d19ac65da2bd).
 
-- [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3580)
+- [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6240)
 
-  **Форма вызова [`decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L3580):**
+  **Форма вызова [`decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6240):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsNaN(input_arg1)
@@ -1702,9 +1702,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_0a5680cbcf8b3601).
 
-- [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3585)
+- [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6245)
 
-  **Форма вызова [`decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L3585):**
+  **Форма вызова [`decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6245):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsNegative(input_arg1)
@@ -1716,9 +1716,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_c0cd1e990ad4996c).
 
-- [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3590)
+- [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6250)
 
-  **Форма вызова [`decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3590):**
+  **Форма вызова [`decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6250):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsNormal(input_arg1)
@@ -1730,9 +1730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_545ff471fdaa6145).
 
-- [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3595)
+- [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6255)
 
-  **Форма вызова [`decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L3595):**
+  **Форма вызова [`decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6255):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsPositive(input_arg1)
@@ -1744,9 +1744,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_e619483da43eae93).
 
-- [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3600)
+- [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6260)
 
-  **Форма вызова [`decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L3600):**
+  **Форма вызова [`decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6260):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsSignaling(input_arg1)
@@ -1758,9 +1758,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7f62b4e285bd603f).
 
-- [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3605)
+- [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6265)
 
-  **Форма вызова [`decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L3605):**
+  **Форма вызова [`decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6265):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsSignalling(input_arg1)
@@ -1772,9 +1772,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_b2e8103fca5dfb4a).
 
-- [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3610)
+- [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6270)
 
-  **Форма вызова [`decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L3610):**
+  **Форма вызова [`decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6270):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsSigned(input_arg1)
@@ -1786,9 +1786,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_478e792455e47f00).
 
-- [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3615)
+- [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6275)
 
-  **Форма вызова [`decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3615):**
+  **Форма вызова [`decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6275):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
@@ -1800,9 +1800,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_46b4d449801064a2).
 
-- [`number\decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L3620)
+- [`number\decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6280)
 
-  **Форма вызова [`decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L3620):**
+  **Форма вызова [`decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6280):**
 
   ```lm2
   number\decimal\decnumber\decQuadIsZero(input_arg1)
@@ -1814,9 +1814,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_482b7ae5b6eb98b4).
 
-- [`number\decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5344)
+- [`number\decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5529)
 
-  **Форма вызова [`decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5344):**
+  **Форма вызова [`decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5529):**
 
   ```lm2
   number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1828,9 +1828,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_d9f1bf633cf763ce).
 
-- [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5352)
+- [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5537)
 
-  **Форма вызова [`decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5352):**
+  **Форма вызова [`decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5537):**
 
   ```lm2
   number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1842,9 +1842,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_f87f10d2dd7114db).
 
-- [`number\decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5360)
+- [`number\decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5545)
 
-  **Форма вызова [`decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5360):**
+  **Форма вызова [`decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5545):**
 
   ```lm2
   number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1856,9 +1856,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_06fe49c682046e35).
 
-- [`number\decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5368)
+- [`number\decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5553)
 
-  **Форма вызова [`decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5368):**
+  **Форма вызова [`decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5553):**
 
   ```lm2
   number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1870,9 +1870,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_4da224abc3359f56).
 
-- [`number\decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5554)
+- [`number\decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5677)
 
-  **Форма вызова [`decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5554):**
+  **Форма вызова [`decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5677):**
 
   ```lm2
   number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
@@ -1884,9 +1884,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_18fe58ef3ee48548).
 
-- [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3513)
+- [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6173)
 
-  **Форма вызова [`decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L3513):**
+  **Форма вызова [`decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6173):**
 
   ```lm2
   number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
@@ -1898,11 +1898,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_decnumber.ru.md#method-capi_7cb9e2645af1a6b7).
 
-- [`number\decimal\decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3656)
+- [`number\decimal\decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6316)
 
   Утилиты, зависящие от format
 
-  **Форма вызова [`decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3656):**
+  **Форма вызова [`decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6316):**
 
   ```lm2
   number\decimal\decnumber\decimal128IsCanonical(input_arg1)
@@ -1919,11 +1919,11 @@
 
 **Аргументы:** `arg1` — В `Compare*`, `Min`/`Max` и `CopySign`: `arg1` — результат, `arg2`/`arg3` — операнды. В `Is*`, `Class` и чтении свойств `arg1` — проверяемое число.
 
-- [`number\decimal\decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3667)
+- [`number\decimal\decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6327)
 
   Утилиты, зависящие от format
 
-  **Форма вызова [`decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L3667):**
+  **Форма вызова [`decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6327):**
 
   ```lm2
   number\decimal\decnumber\decimal32IsCanonical(input_arg1)

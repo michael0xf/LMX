@@ -10,17 +10,17 @@ C99SignatureData_text_hash_extra_inih:
 
 C99Signatures_text_hash_extra_inih:
     Facades:
-        ini_parse :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_c_ini_handler_ref_\filename_handler_user_to_int
-        ini_parse_file :: document\config\inih\mixed_ref_c_FILE_c_ini_handler_ref_\file_handler_user_to_int
-        ini_parse_stream :: document\config\inih\mixed_c_ini_reader_ref__c_ini_handler_ref_\reader_stream_handler_user_to_int
-        ini_parse_string :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_c_ini_handler_ref_\string_handler_user_to_int
-        ini_parse_string_length :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_size_t_c_ini_handler_ref_\string_length_handler_user_to_int
+        ini_parse :: document\config\inih\mixed_const_char_ptr_ini_handler_ref_\filename_handler_user_to_int
+        ini_parse_file :: document\config\inih\mixed_ref_FILE_ini_handler_ref_\file_handler_user_to_int
+        ini_parse_stream :: document\config\inih\mixed_ini_reader_ref__ini_handler_ref_\reader_stream_handler_user_to_int
+        ini_parse_string :: document\config\inih\mixed_const_char_ptr_ini_handler_ref_\string_handler_user_to_int
+        ini_parse_string_length :: document\config\inih\mixed_const_char_ptr_size_t_ini_handler_ref_\string_length_handler_user_to_int
     Native:
-        ini_parse :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_c_ini_handler_ref_\filename_handler_user_to_int
-        ini_parse_file :: document\config\inih\mixed_ref_c_FILE_c_ini_handler_ref_\file_handler_user_to_int
-        ini_parse_stream :: document\config\inih\mixed_c_ini_reader_ref__c_ini_handler_ref_\reader_stream_handler_user_to_int
-        ini_parse_string :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_c_ini_handler_ref_\string_handler_user_to_int
-        ini_parse_string_length :: document\config\inih\mixed_c_lmx_text_hash_extra_inih_readonly_char_e6799d0278_size_t_c_ini_handler_ref_\string_length_handler_user_to_int
+        ini_parse :: document\config\inih\mixed_const_char_ptr_ini_handler_ref_\filename_handler_user_to_int
+        ini_parse_file :: document\config\inih\mixed_ref_FILE_ini_handler_ref_\file_handler_user_to_int
+        ini_parse_stream :: document\config\inih\mixed_ini_reader_ref__ini_handler_ref_\reader_stream_handler_user_to_int
+        ini_parse_string :: document\config\inih\mixed_const_char_ptr_ini_handler_ref_\string_handler_user_to_int
+        ini_parse_string_length :: document\config\inih\mixed_const_char_ptr_size_t_ini_handler_ref_\string_length_handler_user_to_int
     Callbacks:
         ini_reader :: C99SignatureData_text_hash_extra_inih\d_5b148a1777b9b39b225b
     CallbackFrames:

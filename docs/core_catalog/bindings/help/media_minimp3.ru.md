@@ -13,11 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | состояние декодера, инициализируемое с помощью mp3dec_init |
-| `mp3` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | buffer сжатых данных MPEG |
+| `dec` | `@mp3dec_t` | состояние декодера, инициализируемое с помощью mp3dec_init |
+| `mp3` | `const_uint8_t_ptr` | buffer сжатых данных MPEG |
 | `mp3_bytes` | `int` | количество byte, доступных в mp3 |
-| `pcm` | `@c.mp3d_sample_t` | output buffer для образцов PCM или NULL для проверки только заголовка |
-| `info` | `@c.mp3dec_frame_info_t` | получает метаданные frame; info->frame_bytes всегда установлено на количество использованных (или пропускаемых) byte, даже если возвращается 0. |
+| `pcm` | `@mp3d_sample_t` | output buffer для образцов PCM или NULL для проверки только заголовка |
+| `info` | `@mp3dec_frame_info_t` | получает метаданные frame; info->frame_bytes всегда установлено на количество использованных (или пропускаемых) byte, даже если возвращается 0. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
@@ -27,7 +29,7 @@ int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes ,
 
 **Результат:** количество выборок PCM на канал или 0 при ошибке/EOF
 
-**Форма вызова [`mp3dec_decode_frame`](../audio.lm2#L50149):**
+**Форма вызова [`mp3dec_decode_frame`](../audio.lm2#L56671):**
 
 ```lm2
 audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
@@ -45,7 +47,9 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `file_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_detect ( const char * file_name )
@@ -53,9 +57,9 @@ int mp3dec_detect ( const char * file_name )
 
 stdio-версии обнаружения файлов, загрузки, итерации и потоковой передачи
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect`](../audio.lm2#L49875):**
+**Форма вызова [`mp3dec_detect`](../audio.lm2#L56418):**
 
 ```lm2
 audio\minimp3\mp3dec_detect(input_file_name)
@@ -73,8 +77,10 @@ audio\minimp3\mp3dec_detect(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
@@ -82,9 +88,9 @@ int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 
 определить format mp3/mpa
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_buf`](../audio.lm2#L49925):**
+**Форма вызова [`mp3dec_detect_buf`](../audio.lm2#L56468):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
@@ -102,17 +108,19 @@ audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_detect_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_cb`](../audio.lm2#L50071):**
+**Форма вызова [`mp3dec_detect_cb`](../audio.lm2#L56614):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
@@ -132,15 +140,17 @@ audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_detect_w ( const wchar_t * file_name )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_detect_w`](../audio.lm2#L49885):**
+**Форма вызова [`mp3dec_detect_w`](../audio.lm2#L56428):**
 
 ```lm2
 audio\minimp3\mp3dec_detect_w(input_file_name)
@@ -160,15 +170,15 @@ audio\minimp3\mp3dec_detect_w(input_file_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
 
 ```c
 void mp3dec_ex_close ( mp3dec_ex_t * dec )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_ex_close`](../audio.lm2#L50198):**
+**Форма вызова [`mp3dec_ex_close`](../audio.lm2#L56801):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_close(input_dec)
@@ -188,17 +198,19 @@ audio\minimp3\mp3dec_ex_close(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `file_name` | `const_char_ptr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_ex_open ( mp3dec_ex_t * dec , const char * file_name , int flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open`](../audio.lm2#L49970):**
+**Форма вызова [`mp3dec_ex_open`](../audio.lm2#L56513):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
@@ -218,10 +230,12 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
@@ -229,9 +243,9 @@ int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_si
 
 потоковый декодер с возможностью поиска
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_buf`](../audio.lm2#L49987):**
+**Форма вызова [`mp3dec_ex_open_buf`](../audio.lm2#L56530):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
@@ -249,17 +263,19 @@ audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `io` | `@c.mp3dec_io_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `io` | `@mp3dec_io_t` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_ex_open_cb ( mp3dec_ex_t * dec , mp3dec_io_t * io , int flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_cb`](../audio.lm2#L50041):**
+**Форма вызова [`mp3dec_ex_open_cb`](../audio.lm2#L56572):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
@@ -279,17 +295,19 @@ audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_ex_open_w ( mp3dec_ex_t * dec , const wchar_t * file_name , int flags )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_open_w`](../audio.lm2#L50001):**
+**Форма вызова [`mp3dec_ex_open_w`](../audio.lm2#L56544):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
@@ -309,17 +327,19 @@ audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `@c.mp3d_sample_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `@mp3d_sample_t` | — |
 | `samples` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mp3dec_ex_read ( mp3dec_ex_t * dec , mp3d_sample_t * buf , size_t samples )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mp3dec_ex_read`](../audio.lm2#L50027):**
+**Форма вызова [`mp3dec_ex_read`](../audio.lm2#L56558):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
@@ -339,18 +359,20 @@ audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `buf` | `@@c.mp3d_sample_t` | — |
-| `frame_info` | `@c.mp3dec_frame_info_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `buf` | `@@mp3d_sample_t` | — |
+| `frame_info` | `@mp3dec_frame_info_t` | — |
 | `max_samples` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mp3dec_ex_read_frame ( mp3dec_ex_t * dec , mp3d_sample_t * * buf , mp3dec_frame_info_t * frame_info , size_t max_samples )
 ```
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mp3dec_ex_read_frame`](../audio.lm2#L50057):**
+**Форма вызова [`mp3dec_ex_read_frame`](../audio.lm2#L56588):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_max_samples)
@@ -370,16 +392,18 @@ audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_ma
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_ex_t` | — |
-| `position` | `c.uint64_t` | — |
+| `dec` | `@mp3dec_ex_t` | — |
+| `position` | `uint64_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_ex_seek ( mp3dec_ex_t * dec , uint64_t position )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_ex_seek`](../audio.lm2#L50013):**
+**Форма вызова [`mp3dec_ex_seek`](../audio.lm2#L56600):**
 
 ```lm2
 audio\minimp3\mp3dec_ex_seek(input_dec input_position)
@@ -399,17 +423,17 @@ audio\minimp3\mp3dec_ex_seek(input_dec input_position)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `in` | `c.lmx_media_minimp3_readonly_float_437e0ff7a9` | — |
-| `out` | `@c.int16_t` | — |
+| `in` | `const_float_ptr` | — |
+| `out` | `@int16_t` | — |
 | `num_samples` | `int` | — |
 
 ```c
 void mp3dec_f32_to_s16 ( const float * in , int16_t * out , int num_samples )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_f32_to_s16`](../audio.lm2#L49912):**
+**Форма вызова [`mp3dec_f32_to_s16`](../audio.lm2#L56455):**
 
 ```lm2
 audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
@@ -429,15 +453,15 @@ audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
+| `dec` | `@mp3dec_t` | — |
 
 ```c
 void mp3dec_init ( mp3dec_t * dec )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp3dec_init`](../audio.lm2#L50207):**
+**Форма вызова [`mp3dec_init`](../audio.lm2#L56810):**
 
 ```lm2
 audio\minimp3\mp3dec_init(input_dec)
@@ -457,17 +481,19 @@ audio\minimp3\mp3dec_init(input_dec)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `file_name` | `const_char_ptr` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_iterate ( const char * file_name , MP3D_ITERATE_CB callback , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate`](../audio.lm2#L49899):**
+**Форма вызова [`mp3dec_iterate`](../audio.lm2#L56442):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
@@ -487,10 +513,12 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
@@ -498,9 +526,9 @@ int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB
 
 перебирать frame
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_buf`](../audio.lm2#L49942):**
+**Форма вызова [`mp3dec_iterate_buf`](../audio.lm2#L56485):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_user_data)
@@ -518,19 +546,21 @@ audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_u
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_iterate_cb ( mp3dec_io_t * io , uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_cb`](../audio.lm2#L50089):**
+**Форма вызова [`mp3dec_iterate_cb`](../audio.lm2#L56632):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback input_user_data)
@@ -550,17 +580,19 @@ audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
-| `callback` | `c.MP3D_ITERATE_CB` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+| `callback` | `MP3D_ITERATE_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_iterate_w ( const wchar_t * file_name , MP3D_ITERATE_CB callback , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_iterate_w`](../audio.lm2#L49956):**
+**Форма вызова [`mp3dec_iterate_w`](../audio.lm2#L56499):**
 
 ```lm2
 audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
@@ -580,19 +612,21 @@ audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_char_b18aa9be8f` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `dec` | `@mp3dec_t` | — |
+| `file_name` | `const_char_ptr` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_load ( mp3dec_t * dec , const char * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load`](../audio.lm2#L50107):**
+**Форма вызова [`mp3dec_load`](../audio.lm2#L56650):**
 
 ```lm2
 audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb input_user_data)
@@ -612,12 +646,14 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `buf` | `c.lmx_media_minimp3_readonly_uint8_t_1a2725103c` | — |
+| `dec` | `@mp3dec_t` | — |
+| `buf` | `const_uint8_t_ptr` | — |
 | `buf_size` | `size_t` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
@@ -625,9 +661,9 @@ int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , m
 
 декодировать весь буферный блок
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_buf`](../audio.lm2#L50128):**
+**Форма вызова [`mp3dec_load_buf`](../audio.lm2#L56692):**
 
 ```lm2
 audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -645,21 +681,23 @@ audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `io` | `@c.mp3dec_io_t` | — |
-| `buf` | `@c.uint8_t` | — |
+| `dec` | `@mp3dec_t` | — |
+| `io` | `@mp3dec_io_t` | — |
+| `buf` | `@uint8_t` | — |
 | `buf_size` | `size_t` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_load_cb ( mp3dec_t * dec , mp3dec_io_t * io , uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_cb`](../audio.lm2#L50189):**
+**Форма вызова [`mp3dec_load_cb`](../audio.lm2#L56732):**
 
 ```lm2
 audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_info input_progress_cb input_user_data)
@@ -679,19 +717,21 @@ audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dec` | `@c.mp3dec_t` | — |
-| `file_name` | `c.lmx_media_minimp3_readonly_wchar_t_c7e5f7c12a` | — |
-| `info` | `@c.mp3dec_file_info_t` | — |
-| `progress_cb` | `c.MP3D_PROGRESS_CB` | — |
+| `dec` | `@mp3dec_t` | — |
+| `file_name` | `const_wchar_t_ptr` | — |
+| `info` | `@mp3dec_file_info_t` | — |
+| `progress_cb` | `MP3D_PROGRESS_CB` | — |
 | `user_data` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp3dec_load_w ( mp3dec_t * dec , const wchar_t * file_name , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp3dec_load_w`](../audio.lm2#L50167):**
+**Форма вызова [`mp3dec_load_w`](../audio.lm2#L56710):**
 
 ```lm2
 audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_cb input_user_data)

@@ -12,8 +12,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2649) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
-| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L1836) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
+| CMPFIT | [Справка](../../docs/core_catalog/bindings/base_cmpfit.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2879) | Подгонка по Левенбергу — Марквардту с ограничениями параметров и диагностикой. |
+| CMinpack | [Справка](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L2016) | Нелинейный метод наименьших квадратов и поиск корней из MINPACK. |
 
 ## Содержание
 
@@ -33,9 +33,9 @@
 | `wa`, `wa1`, `wa2`, `wa3`, `wa4`, `lwa`, `ipvt`, `qtf` | Рабочие массивы, их доступная длина и результаты факторизации; вместимость определяется выбранным solver и n/m. |
 | `nfev`, `njev`, `nprint` | Выходные счётчики функций/Jacobian и период диагностического callback. |
 
-- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324)
+- [`math\fit\lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2498)
 
-  **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2324):**
+  **Форма вызова [`lmstr1`](../../docs/core_catalog/bindings/math.lm2#L2498):**
 
   ```lm2
   math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -47,9 +47,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0bc0c6425b59a728).
 
-- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292)
+- [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2554)
 
-  **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2292):**
+  **Форма вызова [`lmstr`](../../docs/core_catalog/bindings/math.lm2#L2554):**
 
   ```lm2
   math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -61,9 +61,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_b23100bb9a977a8d).
 
-- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236)
+- [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2414)
 
-  **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2236):**
+  **Форма вызова [`hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2414):**
 
   ```lm2
   math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
@@ -75,9 +75,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7369ca7ac0515fd8).
 
-- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208)
+- [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2466)
 
-  **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2208):**
+  **Форма вызова [`hybrj`](../../docs/core_catalog/bindings/math.lm2#L2466):**
 
   ```lm2
   math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -89,9 +89,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_8171e2837f370054).
 
-- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068)
+- [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2298)
 
-  **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2068):**
+  **Форма вызова [`hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2298):**
 
   ```lm2
   math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -103,9 +103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_2ba09feffb6cabc4).
 
-- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044)
+- [`math\fit\hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274)
 
-  **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2044):**
+  **Форма вызова [`hybrd`](../../docs/core_catalog/bindings/math.lm2#L2274):**
 
   ```lm2
   math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -117,9 +117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ac25b6f8d8f3096c).
 
-- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2156)
+- [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2386)
 
-  **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2156):**
+  **Форма вызова [`lmder`](../../docs/core_catalog/bindings/math.lm2#L2386):**
 
   ```lm2
   math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -131,9 +131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_145d7be088dce97c).
 
-- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100)
+- [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2330)
 
-  **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2100):**
+  **Форма вызова [`lmder1`](../../docs/core_catalog/bindings/math.lm2#L2330):**
 
   ```lm2
   math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -145,9 +145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_426e4f1dc54bb345).
 
-- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928)
+- [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2158)
 
-  **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L1928):**
+  **Форма вызова [`lmdif`](../../docs/core_catalog/bindings/math.lm2#L2158):**
 
   ```lm2
   math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -159,9 +159,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_ebba22cf594ca118).
 
-- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956)
+- [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2186)
 
-  **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L1956):**
+  **Форма вызова [`lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2186):**
 
   ```lm2
   math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
@@ -173,11 +173,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cedcb3f6954005a6).
 
-- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672)
+- [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2902)
 
   Объявления прототипов внешних function
 
-  **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2672):**
+  **Форма вызова [`mpfit`](../../docs/core_catalog/bindings/math.lm2#L2902):**
 
   ```lm2
   math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
@@ -199,14 +199,14 @@
 ```lm2
 Examples:
     usage:
-        c.mp_func: funct
+        math\fit\cmpfit\mp_func: funct
         int: m
         int: npar
         @double: xall
-        @c.mp_par: pars
-        @c.mp_config: config
+        @math\fit\cmpfit\mp_par: pars
+        @math\fit\cmpfit\mp_config: config
         @: private_data
-        @c.mp_result: result
+        @math\fit\cmpfit\mp_result: result
         return: int
         run:
             return: math\fit\mpfit(funct m npar xall pars config private_data result)
@@ -231,7 +231,7 @@ Examples:
 
 Проверка ожидает нативный результат: `-17`.
 
-[Пример LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L82) · [Проверка LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L102)
+[Пример LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L83) · [Проверка LMX](../../docs/core_catalog/bindings/base_cmpfit.help.lm2#L103)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -248,9 +248,9 @@ Examples:
 | `wa`, `wa1`, `wa2`, `sdiag`, `qtb`, `ipvt` | Рабочие буферы, диагональ/преобразованный правый вектор и перестановка столбцов. |
 | `tol`, `epsfcn`, `p` | Допуск, оценка относительной ошибки функции и данные callback. |
 
-- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2388)
+- [`math\fit\chkder`](../../docs/core_catalog/bindings/math.lm2#L2618)
 
-  **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2388):**
+  **Форма вызова [`chkder`](../../docs/core_catalog/bindings/math.lm2#L2618):**
 
   ```lm2
   math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -262,9 +262,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_7774c65c31c0e1dd).
 
-- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2596)
+- [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2826)
 
-  **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2596):**
+  **Форма вызова [`covar`](../../docs/core_catalog/bindings/math.lm2#L2826):**
 
   ```lm2
   math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -276,9 +276,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_124d7695c502971c).
 
-- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2412)
+- [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2642)
 
-  **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2412):**
+  **Форма вызова [`covar1`](../../docs/core_catalog/bindings/math.lm2#L2642):**
 
   ```lm2
   math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -290,9 +290,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_87fc9bbdeb00a280).
 
-- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361)
+- [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2591)
 
-  **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2361):**
+  **Форма вызова [`dogleg`](../../docs/core_catalog/bindings/math.lm2#L2591):**
 
   ```lm2
   math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -304,9 +304,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_cdfb1223f9c4875b).
 
-- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844)
+- [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2074)
 
-  **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1844):**
+  **Форма вызова [`dpmpar`](../../docs/core_catalog/bindings/math.lm2#L2074):**
 
   ```lm2
   math\fit\cminpack\dpmpar(input_i)
@@ -318,9 +318,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_aa549ecdc1e6355d).
 
-- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2336)
+- [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2566)
 
-  **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2336):**
+  **Форма вызова [`enorm`](../../docs/core_catalog/bindings/math.lm2#L2566):**
 
   ```lm2
   math\fit\cminpack\enorm(input_n input_x)
@@ -332,9 +332,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a3b86c2a6774e584).
 
-- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988)
+- [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218)
 
-  **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L1988):**
+  **Форма вызова [`fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2218):**
 
   ```lm2
   math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
@@ -346,9 +346,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_0938c6c6897a4a61).
 
-- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872)
+- [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2102)
 
-  **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L1872):**
+  **Форма вызова [`fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2102):**
 
   ```lm2
   math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
@@ -360,9 +360,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_6597ddabd45c6292).
 
-- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552)
+- [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2782)
 
-  **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2552):**
+  **Форма вызова [`lmpar`](../../docs/core_catalog/bindings/math.lm2#L2782):**
 
   ```lm2
   math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -374,9 +374,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_18d5e629fc8b1c52).
 
-- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2498)
+- [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2728)
 
-  **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2498):**
+  **Форма вызова [`qform`](../../docs/core_catalog/bindings/math.lm2#L2728):**
 
   ```lm2
   math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -388,9 +388,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_c2c36b97ffc4f9f5).
 
-- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481)
+- [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2711)
 
-  **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2481):**
+  **Форма вызова [`qrfac`](../../docs/core_catalog/bindings/math.lm2#L2711):**
 
   ```lm2
   math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -402,9 +402,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_a50d792843e5bdbb).
 
-- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577)
+- [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2807)
 
-  **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2577):**
+  **Форма вызова [`qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2807):**
 
   ```lm2
   math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -416,9 +416,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_1c4b0c1a60bf29d9).
 
-- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431)
+- [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2661)
 
-  **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2431):**
+  **Форма вызова [`r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2661):**
 
   ```lm2
   math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -430,9 +430,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_51818d7d8ba22d95).
 
-- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454)
+- [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2684)
 
-  **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2454):**
+  **Форма вызова [`r1updt`](../../docs/core_catalog/bindings/math.lm2#L2684):**
 
   ```lm2
   math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -444,9 +444,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.ru.md#method-capi_714df8fa0032c0f6).
 
-- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521)
+- [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2751)
 
-  **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2521):**
+  **Форма вызова [`rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2751):**
 
   ```lm2
   math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)
@@ -469,7 +469,7 @@ Examples:
 Examples:
     usage:
         int: n
-        c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b: x
+        const_double_ptr: x
         return: double
         run:
             return: math\fit\enorm(n x)
@@ -489,6 +489,6 @@ Examples:
 
 Проверка ожидает нативный результат: `5.0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L66)
+[Пример LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L53) · [Проверка LMX](../../docs/core_catalog/bindings/numeric_extra_cminpack.help.lm2#L67)
 
 Статус исполнения проверок: `NOT_RUN`.

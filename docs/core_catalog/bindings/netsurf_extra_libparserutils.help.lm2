@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libparserutils:
     []char: component "netsurf_extra:libparserutils"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libparserutils.lmx"
     []char: methodGuide "help/netsurf_extra_libparserutils.md#method-capi_3cad491b1a01facf"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libparserutils:
         []char: nativeSymbol "parserutils_charset_mibenum_from_name"
         []char: cDeclaration "uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )"
         []char: nativeResult "uint16_t"
-        []char: resultModel "c.uint16_t"
-        []char: adapterResult "c.uint16_t"
+        []char: resultModel "uint16_t"
+        []char: adapterResult "uint16_t"
         []char: version "0.2.5"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -44,9 +45,9 @@ C99Help_netsurf_extra_libparserutils:
     ---
     Examples:
         usage:
-            c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: alias
+            const_char_ptr: alias
             size_t: len
-            return: c.uint16_t
+            return: uint16_t
             run:
                 return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
     ---
@@ -58,13 +59,13 @@ C99Help_netsurf_extra_libparserutils:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Resolve UTF-8 to MIB enum 106."
         behavior:
-            c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: alias
+            const_char_ptr: alias
             size_t: len
             return: int
             check:
-                c.lmx_netsurf_extra_libparserutils_readonly_char_cc6d89c7f8: input00_00 alias
+                const_char_ptr: input00_00 alias
                 size_t: input00_01 len
-                c.uint16_t: actual00 C99Help_netsurf_extra_libparserutils\Examples\usage\run(input00_00 input00_01)
+                uint16_t: actual00 C99Help_netsurf_extra_libparserutils\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (106)
                     return: 0
                 return: 1

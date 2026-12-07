@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L3835) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
+| liquid-dsp | [Справка](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/audio.lm2#L4616) | Потоковые фильтры, модуляция, ресемплинг и базовые операции DSP. |
 
 <a id="purpose-framing"></a>
 ## Кадры и пакетная передача
@@ -31,11 +31,11 @@
 | `_callback`, `_userdata` | Callback завершённого кадра и пользовательские данные. |
 | `_bps`, `_k`, `_m` | Битов на символ, отсчётов на символ и задержка фильтра в символах. |
 
-- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084)
+- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L27543)
 
   создать object bpacketgen
 
-  **Форма вызова [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L29084):**
+  **Форма вызова [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L27543):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -47,11 +47,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6747a2bb8f269ca3).
 
-- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310)
+- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5207)
 
   уничтожить object bpacketgen, освободив всю внутренне выделенную memory
 
-  **Форма вызова [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4310):**
+  **Форма вызова [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5207):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_destroy(input__q)
@@ -63,11 +63,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1ebb598b31617b51).
 
-- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617)
+- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L11297)
 
   Закодируйте необработанное сообщение в packet, пригодный для передачи.
 
-  **Форма вызова [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L12617):**
+  **Форма вызова [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L11297):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
@@ -79,11 +79,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_133af82249948e60).
 
-- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301)
+- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5198)
 
   возвращаемая длина полного packet
 
-  **Форма вызова [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L4301):**
+  **Форма вызова [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5198):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
@@ -95,11 +95,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a2d1a1fc5c72f1bd).
 
-- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316)
+- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5213)
 
   вывести внутренние данные bpacketgen на стандартный вывод
 
-  **Форма вызова [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L4316):**
+  **Форма вызова [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5213):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_print(input__q)
@@ -111,11 +111,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_585c0b61e86d6c38).
 
-- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638)
+- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11318)
 
   воссоздать object bpacketgen из старого object
 
-  **Форма вызова [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L12638):**
+  **Форма вызова [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11318):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -127,11 +127,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6dbe54c6eb169a21).
 
-- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160)
+- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L25634)
 
   Создайте object bpacketsync, подходящий для восстановления данных из object bpacketgen.
 
-  **Форма вызова [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L27160):**
+  **Форма вызова [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L25634):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
@@ -143,11 +143,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_26d73b5f92bcfc39).
 
-- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327)
+- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5234)
 
   уничтожить object bpacketsync, освободив всю внутренне выделенную memory
 
-  **Форма вызова [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4327):**
+  **Форма вызова [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5234):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_destroy(input__q)
@@ -159,11 +159,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_79c46ba2dfd694ff).
 
-- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693)
+- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11333)
 
   запустить синхронизатор для array входных byte
 
-  **Форма вызова [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12693):**
+  **Форма вызова [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11333):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
@@ -175,11 +175,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1fe060d6fb4748e8).
 
-- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651)
+- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L11346)
 
   выполнять по одному bit за раз
 
-  **Форма вызова [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L12651):**
+  **Форма вызова [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L11346):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
@@ -191,11 +191,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41cb57fe7ad44a43).
 
-- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663)
+- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L11358)
 
   запустить синхронизатор для входного byte
 
-  **Форма вызова [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L12663):**
+  **Форма вызова [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L11358):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
@@ -207,11 +207,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1f4eeee04f222a68).
 
-- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678)
+- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L11373)
 
   запустить синхронизатор для входного символа
 
-  **Форма вызова [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L12678):**
+  **Форма вызова [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L11373):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
@@ -223,11 +223,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c56713786f019091).
 
-- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333)
+- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5240)
 
   вывести внутренние данные bpacketsync на стандартный вывод
 
-  **Форма вызова [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L4333):**
+  **Форма вызова [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5240):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_print(input__q)
@@ -239,11 +239,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6d253a18adb19e08).
 
-- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339)
+- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5246)
 
   сбросить внутреннее состояние bpacketsync
 
-  **Форма вызова [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L4339):**
+  **Форма вызова [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5246):**
 
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_reset(input__q)
@@ -255,11 +255,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16f2091788146f74).
 
-- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953)
+- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26234)
 
   Вычислите количество декодированных byte перед пакетизацией
 
-  **Форма вызова [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27953):**
+  **Форма вызова [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26234):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
@@ -271,11 +271,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e0509ea2792cc8c).
 
-- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969)
+- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26250)
 
   Вычислить количество закодированных byte после пакетирования
 
-  **Форма вызова [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27969):**
+  **Форма вызова [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L26250):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
@@ -287,11 +287,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c47abccfc805e552).
 
-- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967)
+- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L29511)
 
   Копировать object, включая все внутренние object и состояние
 
-  **Форма вызова [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L8967):**
+  **Форма вызова [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L29511):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_copy(input__p)
@@ -303,11 +303,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a6f2389048a44115).
 
-- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937)
+- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L26218)
 
   Создать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L27937):**
+  **Форма вызова [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L26218):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -319,11 +319,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d118b98c0e191797).
 
-- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813)
+- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L18958)
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L19813):**
+  **Форма вызова [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L18958):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
@@ -335,11 +335,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9422f941002f9d70).
 
-- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821)
+- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18966)
 
   Запустите пакетизатор для декодирования входного сообщения и возврата проверки достоверности результирующих данных.
 
-  **Форма вызова [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L19821):**
+  **Форма вызова [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18966):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
@@ -351,11 +351,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f1f159b64407bdc9).
 
-- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003)
+- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29547)
 
   Уничтожить object пакетизатора
 
-  **Форма вызова [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9003):**
+  **Форма вызова [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29547):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_destroy(input__p)
@@ -367,11 +367,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cc9255af44f3c9d7).
 
-- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799)
+- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L18944)
 
   Выполнить пакетизатор входного сообщения
 
-  **Форма вызова [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L19799):**
+  **Форма вызова [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L18944):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
@@ -383,11 +383,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0a56081a7beeff72).
 
-- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977)
+- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29521)
 
   Получить указанную проверку целостности данных
 
-  **Форма вызова [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L8977):**
+  **Форма вызова [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L29521):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_crc(input__p)
@@ -399,11 +399,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3c343c4337a5d452).
 
-- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019)
+- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29563)
 
   Получить длину декодированного сообщения
 
-  **Форма вызова [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9019):**
+  **Форма вызова [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29563):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
@@ -415,11 +415,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2c1631c41a251fa8).
 
-- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025)
+- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29569)
 
   Получить длину закодированного сообщения
 
-  **Форма вызова [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L9025):**
+  **Форма вызова [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
@@ -431,11 +431,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d04faf613e0a7352).
 
-- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987)
+- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29531)
 
   Получите указанную внутреннюю схему прямого исправления ошибок.
 
-  **Форма вызова [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L8987):**
+  **Форма вызова [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L29531):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_fec0(input__p)
@@ -447,11 +447,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0368a190a724cbcd).
 
-- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993)
+- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29537)
 
   Получить указанную внешнюю схему прямого исправления ошибок
 
-  **Форма вызова [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L8993):**
+  **Форма вызова [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L29537):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_fec1(input__p)
@@ -463,11 +463,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b261a0a3eb0349aa).
 
-- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009)
+- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L29553)
 
   Распечатать внутренние данные object пакетизатора
 
-  **Форма вызова [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L9009):**
+  **Форма вызова [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L29553):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_print(input__p)
@@ -479,11 +479,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_82d5ea15fcb2071b).
 
-- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840)
+- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18985)
 
   Воссоздать object пакетизатора _n: количество некодированных входных byte.
 
-  **Форма вызова [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L19840):**
+  **Форма вызова [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L18985):**
 
   ```lm2
   audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
@@ -507,11 +507,11 @@
 | `_callback`, `_userdata`, `_context` | Callback обнаруженного кадра и передаваемые ему пользовательские данные. |
 | `_stats`, `_filename` | Статистика декодирования и имя файла для диагностического вывода. |
 
-- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131)
+- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6340)
 
   копировать object
 
-  **Форма вызова [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L5131):**
+  **Форма вызова [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6340):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
@@ -533,11 +533,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f5b5409f92039cc4).
 
-- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105)
+- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6314)
 
   уничтожить object dsssframe64gen
 
-  **Форма вызова [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5105):**
+  **Форма вызова [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6314):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
@@ -549,11 +549,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_588e0fd3f4624550).
 
-- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527)
+- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L12210)
 
   создать frame _frame : выходные образцы frame, [размер: dsssframegen64gen_get_frame_len() x 1]
 
-  **Форма вызова [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L13527):**
+  **Форма вызова [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L12210):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
@@ -565,11 +565,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b1bdd55cbec5a972).
 
-- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121)
+- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6330)
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L5121):**
+  **Форма вызова [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6330):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
@@ -581,11 +581,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_92e624f1aefa8c45).
 
-- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111)
+- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6320)
 
   Распечатать внутренние данные object dsssframe64gen
 
-  **Форма вызова [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L5111):**
+  **Форма вызова [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6320):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_print(input__q)
@@ -597,11 +597,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d4873bed6c1b4c78).
 
-- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201)
+- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6420)
 
   копировать object
 
-  **Форма вызова [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L5201):**
+  **Форма вызова [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6420):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
@@ -613,11 +613,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ad47627d7ac7ba42).
 
-- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521)
+- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L15374)
 
   создать object dsssframe64sync _context: пользовательский object данных, передаваемый в callback
 
-  **Форма вызова [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L16521):**
+  **Форма вызова [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L15374):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
@@ -629,11 +629,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_229711158aa3fda5).
 
-- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168)
+- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6387)
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5168):**
+  **Форма вызова [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6387):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
@@ -645,11 +645,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c24b53494180d880).
 
-- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593)
+- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12276)
 
   выполнить синхронизатор frame
 
-  **Форма вызова [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13593):**
+  **Форма вызова [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12276):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
@@ -661,11 +661,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_89c8dc5a2451dac8).
 
-- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142)
+- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6377)
 
   получить статистику данных frame
 
-  **Форма вызова [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5142):**
+  **Форма вызова [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6377):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
@@ -677,11 +677,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_56e291544f62dbc7).
 
-- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152)
+- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6361)
 
   получить диапазон поиска offset несущей [радианы/выборка]
 
-  **Форма вызова [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L5152):**
+  **Форма вызова [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6361):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
@@ -693,11 +693,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2f94413f9312e81a).
 
-- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158)
+- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6367)
 
   получить порог обнаружения
 
-  **Форма вызова [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L5158):**
+  **Форма вызова [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6367):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
@@ -709,9 +709,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3d960f65ea298991).
 
-- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173)
+- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6392)
 
-  **Форма вызова [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5173):**
+  **Форма вызова [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6392):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
@@ -723,11 +723,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_008294fc5ef5b7fb).
 
-- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179)
+- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6398)
 
   распечатать внутренности object синхронизатора frame
 
-  **Форма вызова [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L5179):**
+  **Форма вызова [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6398):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_print(input__q)
@@ -739,11 +739,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9652b018b7237e18).
 
-- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185)
+- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6404)
 
   сбросить object синхронизатора frame
 
-  **Форма вызова [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5185):**
+  **Форма вызова [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6404):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_reset(input__q)
@@ -755,11 +755,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6d63f47f2a0f2c3c).
 
-- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191)
+- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6410)
 
   сбросить статистику данных frame
 
-  **Форма вызова [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5191):**
+  **Форма вызова [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6410):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
@@ -771,11 +771,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_933ad44dc4c1b55c).
 
-- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540)
+- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L12248)
 
   установить callback
 
-  **Форма вызова [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L13540):**
+  **Форма вызова [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L12248):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
@@ -787,11 +787,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ea4b7e9471d2f296).
 
-- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578)
+- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L12261)
 
   установить пользовательское field данных (context)
 
-  **Форма вызова [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L13578):**
+  **Форма вызова [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L12261):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
@@ -803,11 +803,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_aae6d3a918ac43b0).
 
-- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553)
+- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L12223)
 
   установить диапазон поиска offset несущей
 
-  **Форма вызова [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L13553):**
+  **Форма вызова [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L12223):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
@@ -819,11 +819,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_59ec3395c283e275).
 
-- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565)
+- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12235)
 
   установить порог обнаружения
 
-  **Форма вызова [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L13565):**
+  **Форма вызова [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L12235):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
@@ -835,11 +835,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_51c03a81ea7db8f0).
 
-- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610)
+- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L12293)
 
   собрать frame из array данных
 
-  **Форма вызова [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13610):**
+  **Форма вызова [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L12293):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -851,9 +851,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4364d7069ea2676d).
 
-- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650)
+- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30305)
 
-  **Форма вызова [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29650):**
+  **Форма вызова [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30305):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_create(input__props)
@@ -865,9 +865,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_84024075c362a5f9).
 
-- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211)
+- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6440)
 
-  **Форма вызова [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5211):**
+  **Форма вызова [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6440):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_destroy(input__q)
@@ -879,9 +879,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a0107d13502de1dc).
 
-- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230)
+- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6459)
 
-  **Форма вызова [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L5230):**
+  **Форма вызова [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6459):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_getframelen(input__q)
@@ -893,9 +893,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_62f8cf6c942cc406).
 
-- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622)
+- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L12305)
 
-  **Форма вызова [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13622):**
+  **Форма вызова [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L12305):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
@@ -907,9 +907,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_75e8219948c65358).
 
-- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216)
+- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6445)
 
-  **Форма вызова [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L5216):**
+  **Форма вызова [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6445):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
@@ -921,9 +921,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e986ae60dcf3f7d1).
 
-- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221)
+- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6450)
 
-  **Форма вызова [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L5221):**
+  **Форма вызова [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6450):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
@@ -935,9 +935,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e073789c307ffa62).
 
-- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660)
+- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12343)
 
-  **Форма вызова [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13660):**
+  **Форма вызова [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12343):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
@@ -949,9 +949,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5372d1d3e163851a).
 
-- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628)
+- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12311)
 
-  **Форма вызова [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13628):**
+  **Форма вызова [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12311):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
@@ -963,9 +963,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_85a3ab0ddc5fe180).
 
-- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634)
+- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L12317)
 
-  **Форма вызова [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13634):**
+  **Форма вызова [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L12317):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
@@ -977,9 +977,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61cd2a5d08815534).
 
-- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648)
+- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L12331)
 
-  **Форма вызова [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13648):**
+  **Форма вызова [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L12331):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -991,9 +991,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d3523d705a9486a3).
 
-- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532)
+- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15385)
 
-  **Форма вызова [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16532):**
+  **Форма вызова [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15385):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
@@ -1005,9 +1005,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1324c2aec3e279ef).
 
-- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249)
+- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6498)
 
-  **Форма вызова [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L5249):**
+  **Форма вызова [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6498):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
@@ -1019,9 +1019,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e6f286b19db08c5b).
 
-- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254)
+- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6503)
 
-  **Форма вызова [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L5254):**
+  **Форма вызова [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6503):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
@@ -1033,9 +1033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b96d7347d6559b30).
 
-- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672)
+- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L12355)
 
-  **Форма вызова [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13672):**
+  **Форма вызова [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L12355):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
@@ -1047,9 +1047,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7ad5b24ce64985bb).
 
-- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684)
+- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L12367)
 
-  **Форма вызова [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13684):**
+  **Форма вызова [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L12367):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
@@ -1061,9 +1061,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2e7376f1e3b8e101).
 
-- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690)
+- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L12373)
 
-  **Форма вызова [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13690):**
+  **Форма вызова [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L12373):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
@@ -1075,9 +1075,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_dd7c876d2b9b4995).
 
-- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259)
+- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6508)
 
-  **Форма вызова [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5259):**
+  **Форма вызова [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6508):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
@@ -1089,9 +1089,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5dc61bdfcda42068).
 
-- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716)
+- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12399)
 
-  **Форма вызова [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L13716):**
+  **Форма вызова [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L12399):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
@@ -1103,9 +1103,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4b6fe91b511fbd00).
 
-- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240)
+- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6489)
 
-  **Форма вызова [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5240):**
+  **Форма вызова [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6489):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
@@ -1117,9 +1117,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98c57efe88dbd64d).
 
-- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264)
+- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6513)
 
-  **Форма вызова [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L5264):**
+  **Форма вызова [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6513):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
@@ -1131,9 +1131,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cb4f0385fd10e305).
 
-- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269)
+- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6518)
 
-  **Форма вызова [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L5269):**
+  **Форма вызова [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6518):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_print(input__q)
@@ -1145,9 +1145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_08495a0517b3693e).
 
-- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274)
+- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6523)
 
-  **Форма вызова [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5274):**
+  **Форма вызова [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6523):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_reset(input__q)
@@ -1159,9 +1159,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e281a966b4c41609).
 
-- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279)
+- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6528)
 
-  **Форма вызова [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L5279):**
+  **Форма вызова [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6528):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
@@ -1173,9 +1173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_176ca22e23271ad6).
 
-- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728)
+- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12411)
 
-  **Форма вызова [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13728):**
+  **Форма вызова [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L12411):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
@@ -1187,9 +1187,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7277e0ff0508e36c).
 
-- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702)
+- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12385)
 
-  **Форма вызова [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13702):**
+  **Форма вызова [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L12385):**
 
   ```lm2
   audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
@@ -1201,11 +1201,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd48e0c4f3d8c82c).
 
-- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268)
+- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14955)
 
   собрать frame из array данных
 
-  **Форма вызова [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L16268):**
+  **Форма вызова [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14955):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -1217,11 +1217,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6a451e34c310d8b1).
 
-- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670)
+- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30325)
 
   создать object flexframegen
 
-  **Форма вызова [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29670):**
+  **Форма вызова [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L30325):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_create(input__props)
@@ -1233,11 +1233,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_379a0326a4d8716e).
 
-- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639)
+- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8262)
 
   уничтожить object flexframegen
 
-  **Форма вызова [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6639):**
+  **Форма вызова [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8262):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_destroy(input__q)
@@ -1249,11 +1249,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_84ca6c67101e0799).
 
-- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667)
+- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8290)
 
   получить длину собранной рамы (образцы)
 
-  **Форма вызова [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6667):**
+  **Форма вызова [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8290):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
@@ -1265,11 +1265,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a717cccd72a14c68).
 
-- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281)
+- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L14968)
 
   получить свойства фрейма
 
-  **Форма вызова [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L16281):**
+  **Форма вызова [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L14968):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
@@ -1281,11 +1281,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4d9dbb32d44b87c4).
 
-- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645)
+- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8268)
 
   flag возврата, указывающий, собрана рама или нет.
 
-  **Форма вызова [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6645):**
+  **Форма вызова [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8268):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
@@ -1297,11 +1297,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4801e6e52877fd36).
 
-- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651)
+- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8274)
 
   Распечатать внутренности object flexframegen
 
-  **Форма вызова [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L6651):**
+  **Форма вызова [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8274):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_print(input__q)
@@ -1313,11 +1313,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3e0c626d05c05dea).
 
-- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657)
+- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8280)
 
   сбросить внутренние параметры object flexframegen
 
-  **Форма вызова [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6657):**
+  **Форма вызова [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8280):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_reset(input__q)
@@ -1329,11 +1329,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7534d434d3460b76).
 
-- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324)
+- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15011)
 
   установить длину определяемой пользователем части заголовка
 
-  **Форма вызова [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16324):**
+  **Форма вызова [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15011):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
@@ -1345,11 +1345,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_080da2d983e95e8b).
 
-- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288)
+- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14975)
 
   установить свойства для раздела заголовка
 
-  **Форма вызова [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16288):**
+  **Форма вызова [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14975):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
@@ -1361,11 +1361,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_30a107c0779dc173).
 
-- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295)
+- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L14982)
 
   установить свойства фрейма
 
-  **Форма вызова [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L16295):**
+  **Форма вызова [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L14982):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
@@ -1377,11 +1377,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fb5143e439b441e2).
 
-- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311)
+- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14998)
 
   записывать образцы собранного frame, по два образца за раз, возвращая '1', когда frame завершен, и '0' в противном случае. В buffer будут записаны нули, если frame не собран
 
-  **Форма вызова [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L16311):**
+  **Форма вызова [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14998):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
@@ -1393,9 +1393,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e99831494893d226).
 
-- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660)
+- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30315)
 
-  **Форма вызова [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29660):**
+  **Форма вызова [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30315):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
@@ -1407,11 +1407,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0375f08b17f95e9a).
 
-- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544)
+- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15397)
 
   создать object flexframesync
 
-  **Форма вызова [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L16544):**
+  **Форма вызова [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L15397):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
@@ -1423,11 +1423,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f6fb66f1fb6dbdf7).
 
-- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688)
+- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8331)
 
   Отключить возможности отладки
 
-  **Форма вызова [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6688):**
+  **Форма вызова [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8331):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
@@ -1439,11 +1439,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_400361135f5aba29).
 
-- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694)
+- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8337)
 
   Включить возможности отладки
 
-  **Форма вызова [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6694):**
+  **Форма вызова [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8337):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
@@ -1455,11 +1455,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c9466bb105dcd48e).
 
-- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337)
+- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15024)
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16337):**
+  **Форма вызова [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15024):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
@@ -1471,11 +1471,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b6f789967fdbeb61).
 
-- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350)
+- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L15037)
 
   включить или отключить мягкое декодирование заголовка
 
-  **Форма вызова [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L16350):**
+  **Форма вызова [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L15037):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
@@ -1487,11 +1487,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9d1fc4a2616707d).
 
-- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357)
+- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L15044)
 
   включить или отключить мягкое декодирование payload
 
-  **Форма вызова [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L16357):**
+  **Форма вызова [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L15044):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
@@ -1503,11 +1503,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98ba23ecf13a230a).
 
-- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700)
+- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8343)
 
   уничтожить синхронизатор frame
 
-  **Форма вызова [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6700):**
+  **Форма вызова [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8343):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
@@ -1519,11 +1519,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_61f172e12d55ecc0).
 
-- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385)
+- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15072)
 
   проталкивать образцы через синхронизатор frame
 
-  **Форма вызова [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L16385):**
+  **Форма вызова [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L15072):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
@@ -1535,11 +1535,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_66d73bd99ac2cc82).
 
-- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678)
+- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8321)
 
   Получить статистику данных frame
 
-  **Форма вызова [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6678):**
+  **Форма вызова [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8321):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
@@ -1551,11 +1551,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a982c37d05b87e1f).
 
-- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706)
+- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8349)
 
   frame обнаружен?
 
-  **Форма вызова [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6706):**
+  **Форма вызова [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8349):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
@@ -1567,11 +1567,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_67c3e0750b1bea66).
 
-- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712)
+- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8355)
 
   внутренние свойства синхронизатора frame печати
 
-  **Форма вызова [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6712):**
+  **Форма вызова [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8355):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_print(input__q)
@@ -1583,11 +1583,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_543caae709a1e1c3).
 
-- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718)
+- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8361)
 
   сбросить внутреннее состояние синхронизатора frame
 
-  **Форма вызова [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6718):**
+  **Форма вызова [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8361):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset(input__q)
@@ -1599,11 +1599,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1b9ff142b517538c).
 
-- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724)
+- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8367)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6724):**
+  **Форма вызова [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8367):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
@@ -1615,11 +1615,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a28f414e37364060).
 
-- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398)
+- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15085)
 
   изменить длину пользовательского региона в заголовке
 
-  **Форма вызова [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L16398):**
+  **Форма вызова [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L15085):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
@@ -1631,11 +1631,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b2cf1f8e86bc1433).
 
-- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370)
+- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L15057)
 
   установить свойства для раздела заголовка
 
-  **Форма вызова [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L16370):**
+  **Форма вызова [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L15057):**
 
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
@@ -1647,11 +1647,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3888bf20976d3d34).
 
-- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681)
+- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L30372)
 
   Распечатать object FrameDataStats
 
-  **Форма вызова [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L29681):**
+  **Форма вызова [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L30372):**
 
   ```lm2
   audio\dsp\liquid_dsp\framedatastats_print(input__stats)
@@ -1663,11 +1663,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c42090331b51e284).
 
-- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687)
+- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L30378)
 
   сбросить object FrameDataStats
 
-  **Форма вызова [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L29687):**
+  **Форма вызова [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L30378):**
 
   ```lm2
   audio\dsp\liquid_dsp\framedatastats_reset(input__stats)
@@ -1679,11 +1679,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b003c17152da2437).
 
-- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735)
+- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8969)
 
   Копировать object генератора frame
 
-  **Форма вызова [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6735):**
+  **Форма вызова [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8969):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_copy(input__q)
@@ -1705,11 +1705,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_93eda03a1eacaa7a).
 
-- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745)
+- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8979)
 
   Уничтожить генератор frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6745):**
+  **Форма вызова [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8979):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_destroy(input__q)
@@ -1721,11 +1721,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6e6d66c3bcf9e9d1).
 
-- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415)
+- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15268)
 
   Сгенерировать frame с учетом входного заголовка и field payload.
 
-  **Форма вызова [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16415):**
+  **Форма вызова [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15268):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
@@ -1737,11 +1737,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41956fe6dcf4bbe5).
 
-- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751)
+- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8985)
 
   внутренние свойства генератора рамок печати
 
-  **Форма вызова [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L6751):**
+  **Форма вызова [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8985):**
 
   ```lm2
   audio\dsp\liquid_dsp\framegen64_print(input__q)
@@ -1753,11 +1753,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_5db4cf5223548900).
 
-- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762)
+- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L9006)
 
   Копировать object синхронизатора frame
 
-  **Форма вызова [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L6762):**
+  **Форма вызова [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L9006):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_copy(input__q)
@@ -1769,11 +1769,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_98c33a46c7ead41c).
 
-- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556)
+- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L15409)
 
   создать object framesync64
 
-  **Форма вызова [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L16556):**
+  **Форма вызова [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L15409):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
@@ -1785,11 +1785,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_41ba6446aadd75f6).
 
-- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808)
+- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9052)
 
   устарело: отключить отладку
 
-  **Форма вызова [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6808):**
+  **Форма вызова [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L9052):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_disable(input__q)
@@ -1801,11 +1801,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_02d5c807150c0e1a).
 
-- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814)
+- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9058)
 
   устарело: включить отладку
 
-  **Форма вызова [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6814):**
+  **Форма вызова [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L9058):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_enable(input__q)
@@ -1817,11 +1817,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_eb9934d8294868da).
 
-- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441)
+- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15281)
 
   устарело: печатать отладочную информацию
 
-  **Форма вызова [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L16441):**
+  **Форма вызова [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L15281):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
@@ -1833,11 +1833,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d37ec2ea8985bc2c).
 
-- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820)
+- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9064)
 
   Уничтожить синхронизатор frame, освободив всю внутреннюю memory
 
-  **Форма вызова [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6820):**
+  **Форма вызова [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9064):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_destroy(input__q)
@@ -1849,11 +1849,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_64a803167482c02e).
 
-- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508)
+- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15361)
 
   Пропускайте образцы через синхронизатор frame
 
-  **Форма вызова [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L16508):**
+  **Форма вызова [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L15361):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
@@ -1865,11 +1865,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8fead89d1d8e4651).
 
-- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782)
+- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L9016)
 
   получить имя последнего записанного файла
 
-  **Форма вызова [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L6782):**
+  **Форма вызова [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L9016):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
@@ -1881,11 +1881,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bdadcc6e8a311a2e).
 
-- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772)
+- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9042)
 
   Получить статистику данных frame
 
-  **Форма вызова [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6772):**
+  **Форма вызова [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9042):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
@@ -1897,11 +1897,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f49b4913919d1e06).
 
-- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848)
+- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L9092)
 
   получить количество экспортированных файлов
 
-  **Форма вызова [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L6848):**
+  **Форма вызова [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L9092):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
@@ -1913,11 +1913,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9af6c1b259c019eb).
 
-- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788)
+- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L9022)
 
   получить префикс для экспорта файлов отладки
 
-  **Форма вызова [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L6788):**
+  **Форма вызова [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L9022):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_prefix(input__q)
@@ -1929,11 +1929,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ead5ff7d89b095e0).
 
-- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798)
+- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9032)
 
   Получить порог обнаружения frame
 
-  **Форма вызова [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6798):**
+  **Форма вызова [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L9032):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
@@ -1945,11 +1945,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_3e93b6d313194f1d).
 
-- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826)
+- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L9070)
 
   Печать внутренних свойств синхронизатора frame
 
-  **Форма вызова [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L6826):**
+  **Форма вызова [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L9070):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_print(input__q)
@@ -1961,11 +1961,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e3b66b222b669e8b).
 
-- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832)
+- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L9076)
 
   Сброс внутреннего состояния кадрового синхронизатора
 
-  **Форма вызова [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L6832):**
+  **Форма вызова [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L9076):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_reset(input__q)
@@ -1977,11 +1977,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6484475a513d776f).
 
-- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838)
+- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9082)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6838):**
+  **Форма вызова [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L9082):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
@@ -1993,11 +1993,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_146665b7e8c03058).
 
-- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428)
+- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L15333)
 
   Установите callback
 
-  **Форма вызова [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L16428):**
+  **Форма вызова [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L15333):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
@@ -2009,11 +2009,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_687fe70ce62297ae).
 
-- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453)
+- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L15293)
 
   установить префикс для экспорта файлов отладки, по умолчанию: "framesync64"
 
-  **Форма вызова [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L16453):**
+  **Форма вызова [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L15293):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
@@ -2025,11 +2025,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_48bdf9cf8005a6cb).
 
-- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468)
+- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L15308)
 
   Установите диапазон обнаружения offset несущей частоты. Это позволяет обнаруживать и захватывать frame в более широком или узком диапазоне offset частоты. Увеличение этого значения позволяет получить большее offset, но с более высокими вычислительными затратами и потенциально более высоким уровнем ложных тревог.
 
-  **Форма вызова [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L16468):**
+  **Форма вызова [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L15308):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
@@ -2041,11 +2041,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1a50f6be814e8e09).
 
-- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480)
+- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L15320)
 
   Установить порог обнаружения frame
 
-  **Форма вызова [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L16480):**
+  **Форма вызова [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L15320):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
@@ -2057,11 +2057,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_16ac8c16da9e4f11).
 
-- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493)
+- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L15346)
 
   Установите пользовательское field данных
 
-  **Форма вызова [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L16493):**
+  **Форма вызова [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L15346):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
@@ -2073,11 +2073,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a9932219d7460da2).
 
-- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698)
+- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30389)
 
   инициализировать object Framesyncstats по умолчанию
 
-  **Форма вызова [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29698):**
+  **Форма вызова [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30389):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
@@ -2089,11 +2089,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c252a9281e6843a8).
 
-- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704)
+- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L30395)
 
   распечатать object Framesyncstats
 
-  **Форма вызова [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L29704):**
+  **Форма вызова [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L30395):**
 
   ```lm2
   audio\dsp\liquid_dsp\framesyncstats_print(input__stats)
@@ -2117,11 +2117,11 @@
 | `_x`, `_y`, `_buf`, `_n`, `_len` | Буферы комплексных отсчётов; длина одного символа учитывает `_M + _cp_len`. |
 | `_callback`, `_userdata`, `_cfo` | Callback приёма с пользовательскими данными; `_cfo` задаёт поправку несущей. |
 
-- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447)
+- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L18592)
 
   Собрать frame из array данных (pointer NULL будут использовать случайные данные)
 
-  **Форма вызова [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L19447):**
+  **Форма вызова [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L18592):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
@@ -2133,11 +2133,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_cbd0a1c7605055f3).
 
-- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269)
+- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27953)
 
   Создайте object генератора гибкого кадрирования OFDM.
 
-  **Форма вызова [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29269):**
+  **Форма вызова [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27953):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
@@ -2149,11 +2149,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b0549607fe2fe51b).
 
-- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742)
+- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29216)
 
   Уничтожить object ofdmflexframegen
 
-  **Форма вызова [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8742):**
+  **Форма вызова [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29216):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
@@ -2165,11 +2165,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f98f1cfc2f71a99b).
 
-- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770)
+- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L29244)
 
   Получить длину frame (символы)
 
-  **Форма вызова [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8770):**
+  **Форма вызова [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L29244):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
@@ -2181,11 +2181,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_83facd59b72c0fe4).
 
-- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475)
+- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L18620)
 
   Получить свойства генератора frame
 
-  **Форма вызова [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L19475):**
+  **Форма вызова [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L18620):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
@@ -2197,11 +2197,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9cee583588dc2c19).
 
-- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748)
+- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L29222)
 
   flag возврата, указывающий, собран ли в данный момент frame.
 
-  **Форма вызова [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8748):**
+  **Форма вызова [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L29222):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
@@ -2213,11 +2213,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_472821ec4b5bb10d).
 
-- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754)
+- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29228)
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8754):**
+  **Форма вызова [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29228):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_print(input__q)
@@ -2229,11 +2229,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_baa6667aa07384fc).
 
-- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760)
+- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29234)
 
   Сброс внутренних свойств object dmflexframegen
 
-  **Форма вызова [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8760):**
+  **Форма вызова [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29234):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
@@ -2245,11 +2245,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_898e8bd50746d38e).
 
-- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502)
+- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18647)
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19502):**
+  **Форма вызова [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18647):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
@@ -2261,11 +2261,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_0de6de26209dc00b).
 
-- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482)
+- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18627)
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19482):**
+  **Форма вызова [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18627):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
@@ -2277,11 +2277,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_95d5ecae8932a104).
 
-- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489)
+- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L18634)
 
   Установить свойства генератора frame
 
-  **Форма вызова [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L19489):**
+  **Форма вызова [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L18634):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
@@ -2293,11 +2293,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_276aa714121ade5c).
 
-- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462)
+- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L18607)
 
   Напишите образцы собранного каркаса.
 
-  **Форма вызова [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L19462):**
+  **Форма вызова [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L18607):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
@@ -2309,9 +2309,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_14576559d57b8b7b).
 
-- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735)
+- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30426)
 
-  **Форма вызова [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L29735):**
+  **Форма вызова [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L30426):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
@@ -2323,11 +2323,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_08aff5bd6dbb2cee).
 
-- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307)
+- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27913)
 
   создать object синхронизатора гибкого кадрирования OFDM
 
-  **Форма вызова [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29307):**
+  **Форма вызова [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27913):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -2339,11 +2339,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2676a9a92898a4d4).
 
-- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807)
+- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29301)
 
   Отключить отладку object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8807):**
+  **Форма вызова [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29301):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
@@ -2355,11 +2355,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1962c2a7203fec1f).
 
-- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813)
+- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29307)
 
   Включить отладку object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8813):**
+  **Форма вызова [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29307):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
@@ -2371,11 +2371,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b7d7d3106cd9bc78).
 
-- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528)
+- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18660)
 
   Экспорт данных отладки в файл
 
-  **Форма вызова [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19528):**
+  **Форма вызова [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18660):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
@@ -2387,11 +2387,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b44a107611b946df).
 
-- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554)
+- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L18699)
 
   field заголовка декодирования (декодирование с мягким решением)
 
-  **Форма вызова [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L19554):**
+  **Форма вызова [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L18699):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
@@ -2403,11 +2403,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_b4cf3a8a16c00489).
 
-- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561)
+- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L18706)
 
   field payload декодирования (декодирование с мягким решением)
 
-  **Форма вызова [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L19561):**
+  **Форма вызова [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L18706):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
@@ -2419,11 +2419,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_bbf7d63a3eaf5b43).
 
-- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819)
+- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29313)
 
   Уничтожить object ofdmflexframesync
 
-  **Форма вызова [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8819):**
+  **Форма вызова [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29313):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
@@ -2435,11 +2435,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_1877affa93198586).
 
-- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589)
+- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18734)
 
   Обработка блока выборок через синхронизатор frame
 
-  **Форма вызова [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19589):**
+  **Форма вызова [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18734):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
@@ -2451,11 +2451,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e896d52e2fe119ac).
 
-- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791)
+- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29275)
 
   запросить полученную оценку offset несущей
 
-  **Форма вызова [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8791):**
+  **Форма вызова [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29275):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
@@ -2467,11 +2467,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_763a808f6463ae6f).
 
-- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781)
+- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29291)
 
   Получить статистику данных frame
 
-  **Форма вызова [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8781):**
+  **Форма вызова [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29291):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
@@ -2483,11 +2483,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_af01140a5c6c1e57).
 
-- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797)
+- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29281)
 
   запросить индикацию уровня полученного сигнала
 
-  **Форма вызова [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8797):**
+  **Форма вызова [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29281):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
@@ -2499,11 +2499,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6f61acbcf886c5f0).
 
-- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825)
+- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29319)
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8825):**
+  **Форма вызова [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29319):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
@@ -2515,11 +2515,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_ab40e0334f84c069).
 
-- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831)
+- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29325)
 
   Печать parameter, свойств и т. д.
 
-  **Форма вызова [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8831):**
+  **Форма вызова [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29325):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_print(input__q)
@@ -2531,11 +2531,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_365ec4448fed7dba).
 
-- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837)
+- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29331)
 
   Сбросить внутреннее состояние object синхронизатора frame
 
-  **Форма вызова [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8837):**
+  **Форма вызова [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29331):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
@@ -2547,11 +2547,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e0e88958e9e90cb0).
 
-- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843)
+- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29337)
 
   Сбросить статистику данных frame
 
-  **Форма вызова [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8843):**
+  **Форма вызова [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L29337):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
@@ -2563,11 +2563,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_040af0497d448550).
 
-- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515)
+- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L18686)
 
   Установите пользовательскую callback
 
-  **Форма вызова [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L19515):**
+  **Форма вызова [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L18686):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
@@ -2579,11 +2579,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87b416484d77b572).
 
-- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541)
+- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18673)
 
   установить полученную оценку offset несущей
 
-  **Форма вызова [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19541):**
+  **Форма вызова [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18673):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
@@ -2595,11 +2595,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2b8e6212099ae5c7).
 
-- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615)
+- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18760)
 
   Установить длину заголовка, определяемую пользователем
 
-  **Форма вызова [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L19615):**
+  **Форма вызова [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L18760):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
@@ -2611,11 +2611,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4117b694423d2d04).
 
-- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602)
+- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18747)
 
   Установите пользовательские свойства заголовка
 
-  **Форма вызова [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L19602):**
+  **Форма вызова [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L18747):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
@@ -2627,11 +2627,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d9d9ddfb21f64a12).
 
-- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574)
+- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L18719)
 
   Установите пользовательское field данных
 
-  **Форма вызова [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L19574):**
+  **Форма вызова [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L18719):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
@@ -2643,11 +2643,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c701485ed65cedf7).
 
-- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330)
+- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L26985)
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L27330):**
+  **Форма вызова [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L26985):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
@@ -2659,11 +2659,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_f56493363a1b8166).
 
-- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638)
+- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L26068)
 
   инициализировать распределение поднесущих по умолчанию
 
-  **Форма вызова [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L27638):**
+  **Форма вызова [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L26068):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
@@ -2675,11 +2675,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_38af53cfa945e19d).
 
-- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354)
+- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23130)
 
   вывести распределение поднесущих на экран
 
-  **Форма вызова [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18354):**
+  **Форма вызова [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23130):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
@@ -2691,11 +2691,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_588cbc626e011862).
 
-- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397)
+- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23248)
 
   проверить type поднесущей (подсчитать количество нулевых, пилотных поднесущих и поднесущих данных в распределении)
 
-  **Форма вызова [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L18397):**
+  **Форма вызова [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L23248):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
@@ -2707,11 +2707,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_9cad9f3cba524207).
 
-- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286)
+- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27892)
 
   Создайте object генератора кадра OFDM.
 
-  **Форма вызова [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L29286):**
+  **Форма вызова [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L27892):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
@@ -2723,11 +2723,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_01e51a63626641e3).
 
-- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854)
+- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29358)
 
   Уничтожить object генератора кадров OFDM
 
-  **Форма вызова [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8854):**
+  **Форма вызова [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29358):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
@@ -2739,11 +2739,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_373a04fb2ca9d494).
 
-- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860)
+- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29364)
 
   Распечатать object генератора кадров OFDM на стандартный вывод
 
-  **Форма вызова [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8860):**
+  **Форма вызова [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L29364):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_print(input__q)
@@ -2755,11 +2755,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_d272eaff9eb0194b).
 
-- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866)
+- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29370)
 
   Сбросить внутренние параметры object
 
-  **Форма вызова [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8866):**
+  **Форма вызова [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L29370):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
@@ -2771,11 +2771,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c069288425fb94e7).
 
-- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640)
+- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L18785)
 
   Запишите первый символ S0.
 
-  **Форма вызова [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L19640):**
+  **Форма вызова [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L18785):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
@@ -2787,11 +2787,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_57e0097f011a0e51).
 
-- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647)
+- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L18792)
 
   Записать второй символ S0 в output buffer.
 
-  **Форма вызова [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L19647):**
+  **Форма вызова [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L18792):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
@@ -2803,11 +2803,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8c94c01418fca1d6).
 
-- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654)
+- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L18799)
 
   Записать символ S1 в output buffer.
 
-  **Форма вызова [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L19654):**
+  **Форма вызова [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L18799):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
@@ -2819,11 +2819,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_fd4961625edd80a6).
 
-- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669)
+- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L18814)
 
   Записать символ данных в output buffer
 
-  **Форма вызова [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L19669):**
+  **Форма вызова [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L18814):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
@@ -2835,11 +2835,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e63d56d93672a3a).
 
-- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628)
+- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L18773)
 
   Записать хвост в output buffer
 
-  **Форма вызова [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L19628):**
+  **Форма вызова [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L18773):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
@@ -2851,11 +2851,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_7ae56f52ab2cb2d4).
 
-- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328)
+- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27934)
 
   Создайте object синхронизатора кадрирования OFDM.
 
-  **Форма вызова [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L29328):**
+  **Форма вызова [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L27934):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
@@ -2867,11 +2867,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_8b3e336ad8cf1e99).
 
-- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
+- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29407)
 
   Отключить возможности отладки
 
-  **Форма вызова [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
+  **Форма вызова [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L29407):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
@@ -2883,11 +2883,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4af9d421be2b5d36).
 
-- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
+- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29413)
 
   Включить возможности отладки
 
-  **Форма вызова [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
+  **Форма вызова [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L29413):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
@@ -2899,11 +2899,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_36b0d7059cf3d1b3).
 
-- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682)
+- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18827)
 
   Экспорт отладки в конкретный файл
 
-  **Форма вызова [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L19682):**
+  **Форма вызова [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L18827):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
@@ -2915,11 +2915,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_2937239d29dc38ca).
 
-- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
+- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29419)
 
   Уничтожить object синхронизатора кадрирования OFDM, освободив всю внутреннюю memory.
 
-  **Форма вызова [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
+  **Форма вызова [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29419):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
@@ -2931,11 +2931,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_53d9880cceb2272e).
 
-- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710)
+- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18855)
 
   Обработка выборки в buffer (обнаружение преамбулы, синхронизация и т. д.)
 
-  **Форма вызова [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L19710):**
+  **Форма вызова [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L18855):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
@@ -2947,11 +2947,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_6a0891a6ed3c0597).
 
-- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877)
+- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29391)
 
   Получить текущую оценку offset оператора связи
 
-  **Форма вызова [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L8877):**
+  **Форма вызова [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L29391):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
@@ -2963,11 +2963,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_03afc6b284dc8e9c).
 
-- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883)
+- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29397)
 
   Получить индикацию уровня принимаемого сигнала (RSSI)
 
-  **Форма вызова [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L8883):**
+  **Форма вызова [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L29397):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
@@ -2979,11 +2979,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_c95c7620f3b56aed).
 
-- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911)
+- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29425)
 
   flag возврата, указывающий, является ли frame "open" (активно принимается)
 
-  **Форма вызова [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8911):**
+  **Форма вызова [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L29425):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
@@ -2995,11 +2995,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_60275689a5c7bfa7).
 
-- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917)
+- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29431)
 
   Распечатать object синхронизатора кадрирования OFDM на стандартный вывод
 
-  **Форма вызова [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8917):**
+  **Форма вызова [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L29431):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_print(input__q)
@@ -3011,11 +3011,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_a086fb200b0af17d).
 
-- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923)
+- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29437)
 
   Сброс object синхронизатора кадрирования OFDM
 
-  **Форма вызова [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8923):**
+  **Форма вызова [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L29437):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
@@ -3027,11 +3027,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_e5892420b7251082).
 
-- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695)
+- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18840)
 
   Установить оценку offset несущей
 
-  **Форма вызова [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L19695):**
+  **Форма вызова [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L18840):**
 
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
@@ -3051,11 +3051,11 @@
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_payload_len`, `_pilot_spacing` | Число полезных символов и расстояние между вставляемыми pilot-символами. |
 
-- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649)
+- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L33312)
 
   получить длину frame с определенной длиной payload и расстоянием между пилотами
 
-  **Форма вызова [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30649):**
+  **Форма вызова [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L33312):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
@@ -3067,11 +3067,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_4e361339a1e5358f).
 
-- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425)
+- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30068)
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9425):**
+  **Форма вызова [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30068):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
@@ -3083,11 +3083,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_24cf8e8e0b02826b).
 
-- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496)
+- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30149)
 
   Получить длину frame, включая пилоты [символы]
 
-  **Форма вызова [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L9496):**
+  **Форма вызова [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L30149):**
 
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)

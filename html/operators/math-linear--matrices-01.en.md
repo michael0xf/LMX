@@ -12,7 +12,7 @@ Matrix dimensions are explicit. In cglm names, `matCxR` means C columns and R ro
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-matrices"></a>
 ## Matrices and linear systems
@@ -32,11 +32,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10282)
+- [`math\linear\mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12364)
 
   Copy mat2 (mat) to mat2 (dest).
 
-  **Call shape [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10282):**
+  **Call shape [`glm_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12364):**
 
   ```lm2
   math\linear\cglm\mat2_copy(input_mat input_dest)
@@ -48,13 +48,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f3ba3187ad62da8).
 
-- [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10210)
+- [`math\linear\mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12292)
 
   Returns mat2 determinant.
 
   **Result:** [out] mat2 determinant (float)
 
-  **Call shape [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10210):**
+  **Call shape [`glm_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12292):**
 
   ```lm2
   math\linear\cglm\mat2_det(input_m)
@@ -66,7 +66,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc312f325503e453).
 
-- [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10241)
+- [`math\linear\mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12323)
 
   Copy a mat2 identity to mat2 (m), or makes mat2 (m) an identity.
 
@@ -81,7 +81,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10241):**
+  **Call shape [`glm_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12323):**
 
   ```lm2
   math\linear\cglm\mat2_identity(input_m)
@@ -93,11 +93,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c3f3e38929f839a).
 
-- [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17943)
+- [`math\linear\mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16350)
 
   Given an array of mat2’s (mats) make each matrix an identity matrix.
 
-  **Call shape [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17943):**
+  **Call shape [`glm_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16350):**
 
   ```lm2
   math\linear\cglm\mat2_identity_array(input_mats input_count)
@@ -109,11 +109,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2324c107c4a6d6c).
 
-- [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10289)
+- [`math\linear\mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12371)
 
   Inverse mat2 (mat) and store in mat2 (dest).
 
-  **Call shape [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10289):**
+  **Call shape [`glm_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12371):**
 
   ```lm2
   math\linear\cglm\mat2_inv(input_mat input_dest)
@@ -125,11 +125,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dddcf16b32c43759).
 
-- [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18063)
+- [`math\linear\mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13736)
 
   Create mat2 (dest) from pointer (src).
 
-  **Call shape [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18063):**
+  **Call shape [`glm_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13736):**
 
   ```lm2
   math\linear\cglm\mat2_make(input_src input_dest)
@@ -141,7 +141,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f99e2c1c4d89a026).
 
-- [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10189)
+- [`math\linear\mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12271)
 
   Multiply mat2 (m1) by mat2 (m2) and store in mat2 (dest).
 
@@ -154,7 +154,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10189):**
+  **Call shape [`glm_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12271):**
 
   ```lm2
   math\linear\cglm\mat2_mul(input_m1 input_m2 input_dest)
@@ -166,11 +166,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a8802fe7ec36935).
 
-- [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19127)
+- [`math\linear\mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16371)
 
   Multiply mat2 (m) by vec2 (v) and store in vec2 (dest).
 
-  **Call shape [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19127):**
+  **Call shape [`glm_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16371):**
 
   ```lm2
   math\linear\cglm\mat2_mulv(input_m input_v input_dest)
@@ -182,9 +182,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58911dee7d4762f3).
 
-- [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106)
+- [`math\linear\mat2_print`](../../docs/core_catalog/bindings/math.lm2#L16273)
 
-  **Call shape [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L19106):**
+  **Call shape [`glm_mat2_print`](../../docs/core_catalog/bindings/math.lm2#L16273):**
 
   ```lm2
   math\linear\cglm\mat2_print(input_matrix input_ostream)
@@ -196,13 +196,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c614710fd9d2732c).
 
-- [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22990)
+- [`math\linear\mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20702)
 
   Helper for R (row vector) * M (matrix) * C (column vector)
 
   **Result:** [out] Scalar value (float, 1x1)
 
-  **Call shape [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22990):**
+  **Call shape [`glm_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20702):**
 
   ```lm2
   math\linear\cglm\mat2_rmc(input_r input_m input_c)
@@ -214,11 +214,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634e72baf195f76a).
 
-- [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19145)
+- [`math\linear\mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16291)
 
   Multiply mat2 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19145):**
+  **Call shape [`glm_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16291):**
 
   ```lm2
   math\linear\cglm\mat2_scale(input_m input_s)
@@ -230,11 +230,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91ebbcd728aceeef).
 
-- [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19166)
+- [`math\linear\mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16312)
 
   Swap two columns in mat2 (mat) and store in same matrix.
 
-  **Call shape [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19166):**
+  **Call shape [`glm_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16312):**
 
   ```lm2
   math\linear\cglm\mat2_swap_col(input_mat input_col1 input_col2)
@@ -246,11 +246,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_50e23d03ca4ba551).
 
-- [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19186)
+- [`math\linear\mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16332)
 
   Swap two rows in mat2 (mat) and store in same matrix.
 
-  **Call shape [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19186):**
+  **Call shape [`glm_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16332):**
 
   ```lm2
   math\linear\cglm\mat2_swap_row(input_mat input_row1 input_row2)
@@ -262,13 +262,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9f63c908e34a042).
 
-- [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10217)
+- [`math\linear\mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12299)
 
   Returns trace of matrix. Which is:
 
   **Result:** [out] mat2 trace (float)
 
-  **Call shape [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10217):**
+  **Call shape [`glm_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12299):**
 
   ```lm2
   math\linear\cglm\mat2_trace(input_m)
@@ -280,11 +280,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93825e947b21246f).
 
-- [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10247)
+- [`math\linear\mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12329)
 
   Transpose mat2 (m) and store result in the same matrix.
 
-  **Call shape [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10247):**
+  **Call shape [`glm_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12329):**
 
   ```lm2
   math\linear\cglm\mat2_transpose(input_m)
@@ -296,11 +296,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_417a4aa4f556ebce).
 
-- [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10296)
+- [`math\linear\mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12378)
 
   Transpose mat2 (mat) and store in mat2 (dest).
 
-  **Call shape [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10296):**
+  **Call shape [`glm_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12378):**
 
   ```lm2
   math\linear\cglm\mat2_transpose_to(input_mat input_dest)
@@ -312,11 +312,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6da6653c48598bc3).
 
-- [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10253)
+- [`math\linear\mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12335)
 
   Zero out the mat2 (m).
 
-  **Call shape [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10253):**
+  **Call shape [`glm_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12335):**
 
   ```lm2
   math\linear\cglm\mat2_zero(input_m)
@@ -328,9 +328,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4f19bf58330250b).
 
-- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263)
+- [`math\linear\glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12345)
 
-  **Call shape [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L10263):**
+  **Call shape [`glmc_mat2_copy`](../../docs/core_catalog/bindings/math.lm2#L12345):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_copy(input_mat input_dest)
@@ -342,9 +342,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7bd561aa40736ac).
 
-- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198)
+- [`math\linear\glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12280)
 
-  **Call shape [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10198):**
+  **Call shape [`glmc_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12280):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_det(input_m)
@@ -356,9 +356,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af4afefffc387157).
 
-- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225)
+- [`math\linear\glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12307)
 
-  **Call shape [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L10225):**
+  **Call shape [`glmc_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L12307):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_identity(input_m)
@@ -370,9 +370,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_adeac3dd48300e22).
 
-- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936)
+- [`math\linear\glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16343)
 
-  **Call shape [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17936):**
+  **Call shape [`glmc_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16343):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_identity_array(input_mats input_count)
@@ -384,9 +384,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83f9238c645af402).
 
-- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269)
+- [`math\linear\glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12351)
 
-  **Call shape [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10269):**
+  **Call shape [`glmc_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12351):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_inv(input_mat input_dest)
@@ -398,9 +398,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_874ac504dc20b2d7).
 
-- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056)
+- [`math\linear\glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13729)
 
-  **Call shape [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L18056):**
+  **Call shape [`glmc_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L13729):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_make(input_src input_dest)
@@ -412,9 +412,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a3a5e692150c5595).
 
-- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181)
+- [`math\linear\glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12263)
 
-  **Call shape [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10181):**
+  **Call shape [`glmc_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12263):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_mul(input_m1 input_m2 input_dest)
@@ -426,9 +426,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_438a6c54540ced63).
 
-- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119)
+- [`math\linear\glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16363)
 
-  **Call shape [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19119):**
+  **Call shape [`glmc_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16363):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_mulv(input_m input_v input_dest)
@@ -440,9 +440,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93990afef9a656a3).
 
-- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981)
+- [`math\linear\glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20693)
 
-  **Call shape [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L22981):**
+  **Call shape [`glmc_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20693):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_rmc(input_r input_m input_c)
@@ -454,9 +454,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9be60d9dea4dafb3).
 
-- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138)
+- [`math\linear\glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16284)
 
-  **Call shape [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19138):**
+  **Call shape [`glmc_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16284):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_scale(input_m input_s)
@@ -468,9 +468,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0eaec5229288133e).
 
-- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158)
+- [`math\linear\glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16304)
 
-  **Call shape [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19158):**
+  **Call shape [`glmc_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16304):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_swap_col(input_mat input_col1 input_col2)
@@ -482,9 +482,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36b586c2af6f5616).
 
-- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178)
+- [`math\linear\glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16324)
 
-  **Call shape [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19178):**
+  **Call shape [`glmc_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16324):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_swap_row(input_mat input_row1 input_row2)
@@ -496,9 +496,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a52d6324415fd947).
 
-- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203)
+- [`math\linear\glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12285)
 
-  **Call shape [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10203):**
+  **Call shape [`glmc_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12285):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_trace(input_m)
@@ -510,9 +510,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aefa6e6f419d2bf).
 
-- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230)
+- [`math\linear\glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12312)
 
-  **Call shape [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10230):**
+  **Call shape [`glmc_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12312):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_transpose(input_m)
@@ -524,9 +524,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0494805f5214cfd3).
 
-- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275)
+- [`math\linear\glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12357)
 
-  **Call shape [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10275):**
+  **Call shape [`glmc_mat2_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12357):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_transpose_to(input_mat input_dest)
@@ -538,9 +538,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d1a203f86ec8e9d).
 
-- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235)
+- [`math\linear\glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12317)
 
-  **Call shape [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L10235):**
+  **Call shape [`glmc_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L12317):**
 
   ```lm2
   math\linear\cglm\glmc_mat2_zero(input_m)
@@ -552,13 +552,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25fefc31a227158f).
 
-- [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L10168)
+- [`math\linear\glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L12240)
 
   Returns mat2s (r) from pointer (src).
 
   **Result:** [out] r   constructed mat2s from raw pointer
 
-  **Call shape [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L10168):**
+  **Call shape [`glms_mat2_`](../../docs/core_catalog/bindings/math.lm2#L12240):**
 
   ```lm2
   math\linear\cglm\glms_mat2_(input_arg1)
@@ -570,9 +570,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b59347749de576ef).
 
-- [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331)
+- [`math\linear\glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12433)
 
-  **Call shape [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L10331):**
+  **Call shape [`glms_mat2_det`](../../docs/core_catalog/bindings/math.lm2#L12433):**
 
   ```lm2
   math\linear\cglm\glms_mat2_det(input_m)
@@ -580,13 +580,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:234](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L234)
+  Source: [mat2.h:234](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L234) · [mat2.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c0cfff768c4a8079).
 
-- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678)
+- [`math\linear\glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24876)
 
-  **Call shape [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L27678):**
+  **Call shape [`glms_mat2_identity`](../../docs/core_catalog/bindings/math.lm2#L24876):**
 
   ```lm2
   math\linear\cglm\glms_mat2_identity()
@@ -598,9 +598,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0942bffae92199d7).
 
-- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954)
+- [`math\linear\glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16423)
 
-  **Call shape [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17954):**
+  **Call shape [`glms_mat2_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16423):**
 
   ```lm2
   math\linear\cglm\glms_mat2_identity_array(input_mats input_count)
@@ -608,13 +608,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L95)
+  Source: [mat2.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L95) · [mat2.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L91)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b80bc6bdb72d3021).
 
-- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306)
+- [`math\linear\glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12408)
 
-  **Call shape [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L10306):**
+  **Call shape [`glms_mat2_inv`](../../docs/core_catalog/bindings/math.lm2#L12408):**
 
   ```lm2
   math\linear\cglm\glms_mat2_inv(input_m)
@@ -622,13 +622,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:189](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L189)
+  Source: [mat2.h:189](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L189) · [mat2.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f10b30359ae66aa1).
 
-- [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550)
+- [`math\linear\glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9062)
 
-  **Call shape [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9550):**
+  **Call shape [`glms_mat2_make`](../../docs/core_catalog/bindings/math.lm2#L9062):**
 
   ```lm2
   math\linear\cglm\glms_mat2_make(input_src)
@@ -636,13 +636,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L57)
+  Source: [mat2.h:57](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L57) · [mat2.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L52)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a8ccfbc01c91d9ac).
 
-- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322)
+- [`math\linear\glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12424)
 
-  **Call shape [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L10322):**
+  **Call shape [`glms_mat2_mul`](../../docs/core_catalog/bindings/math.lm2#L12424):**
 
   ```lm2
   math\linear\cglm\glms_mat2_mul(input_m1 input_m2)
@@ -650,13 +650,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L133)
+  Source: [mat2.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L133) · [mat2.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c79adfab5cd4d3f2).
 
-- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198)
+- [`math\linear\glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16436)
 
-  **Call shape [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L19198):**
+  **Call shape [`glms_mat2_mulv`](../../docs/core_catalog/bindings/math.lm2#L16436):**
 
   ```lm2
   math\linear\cglm\glms_mat2_mulv(input_m input_v)
@@ -664,13 +664,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L148)
+  Source: [mat2.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L148) · [mat2.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9aeb644e7b519a05).
 
-- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356)
+- [`math\linear\glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20964)
 
-  **Call shape [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L23356):**
+  **Call shape [`glms_mat2_rmc`](../../docs/core_catalog/bindings/math.lm2#L20964):**
 
   ```lm2
   math\linear\cglm\glms_mat2_rmc(input_r input_m input_c)
@@ -678,13 +678,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:270](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L270)
+  Source: [mat2.h:270](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L270) · [mat2.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aef56ae6006b93bb).
 
-- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210)
+- [`math\linear\glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16383)
 
-  **Call shape [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L19210):**
+  **Call shape [`glms_mat2_scale`](../../docs/core_catalog/bindings/math.lm2#L16383):**
 
   ```lm2
   math\linear\cglm\glms_mat2_scale(input_m input_s)
@@ -692,13 +692,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L176)
+  Source: [mat2.h:176](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L176) · [mat2.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L170)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3e496a98d01c783).
 
-- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224)
+- [`math\linear\glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16397)
 
-  **Call shape [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19224):**
+  **Call shape [`glms_mat2_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16397):**
 
   ```lm2
   math\linear\cglm\glms_mat2_swap_col(input_mat input_col1 input_col2)
@@ -706,13 +706,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L205)
+  Source: [mat2.h:205](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L205) · [mat2.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f62c04dd8d9e8721).
 
-- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237)
+- [`math\linear\glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16410)
 
-  **Call shape [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19237):**
+  **Call shape [`glms_mat2_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16410):**
 
   ```lm2
   math\linear\cglm\glms_mat2_swap_row(input_mat input_row1 input_row2)
@@ -720,13 +720,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L220)
+  Source: [mat2.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L220) · [mat2.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5fbf08b23d9bcb94).
 
-- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336)
+- [`math\linear\glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12438)
 
-  **Call shape [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L10336):**
+  **Call shape [`glms_mat2_trace`](../../docs/core_catalog/bindings/math.lm2#L12438):**
 
   ```lm2
   math\linear\cglm\glms_mat2_trace(input_m)
@@ -734,13 +734,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L250)
+  Source: [mat2.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L250) · [mat2.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1f48a405ab94c12).
 
-- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311)
+- [`math\linear\glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12413)
 
-  **Call shape [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10311):**
+  **Call shape [`glms_mat2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12413):**
 
   ```lm2
   math\linear\cglm\glms_mat2_transpose(input_m)
@@ -748,13 +748,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L162)
+  Source: [mat2.h:162](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2.h#L162) · [mat2.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2.h#L157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7f60f74d1b29d98d).
 
-- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683)
+- [`math\linear\glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24881)
 
-  **Call shape [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L27683):**
+  **Call shape [`glms_mat2_zero`](../../docs/core_catalog/bindings/math.lm2#L24881):**
 
   ```lm2
   math\linear\cglm\glms_mat2_zero()
@@ -775,11 +775,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `dest` | Storage of the appropriate result size. `glms_*` returns a matrix structure by value; transposition without a separate destination modifies the input square matrix. |
 | `v`, `s` | `v` is the input vector, `s` the scale; `last` supplies the fourth component when multiplying a vec3 by a mat4. |
 
-- [`math\linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10368)
+- [`math\linear\mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12490)
 
   Copy mat2x3 (src) to mat2x3 (dest).
 
-  **Call shape [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10368):**
+  **Call shape [`glm_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12490):**
 
   ```lm2
   math\linear\cglm\mat2x3_copy(input_src input_dest)
@@ -791,11 +791,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cc26f4f38d5d23d).
 
-- [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18081)
+- [`math\linear\mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13754)
 
   Create mat2x3 (dest) from pointer (src).
 
-  **Call shape [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18081):**
+  **Call shape [`glm_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13754):**
 
   ```lm2
   math\linear\cglm\mat2x3_make(input_src input_dest)
@@ -807,7 +807,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00d63175fe8b9701).
 
-- [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19276)
+- [`math\linear\mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16493)
 
   Multiply mat2x3 (m1) by mat3x2 (m2) and store in mat3 (dest).
 
@@ -819,7 +819,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19276):**
+  **Call shape [`glm_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16493):**
 
   ```lm2
   math\linear\cglm\mat2x3_mul(input_m1 input_m2 input_dest)
@@ -831,11 +831,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0fab656baeaa16c6).
 
-- [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19297)
+- [`math\linear\mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16514)
 
   Multiply mat2x3 (m) by vec2 (v) and store in vec3 (dest).
 
-  **Call shape [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19297):**
+  **Call shape [`glm_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16514):**
 
   ```lm2
   math\linear\cglm\mat2x3_mulv(input_m input_v input_dest)
@@ -847,11 +847,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7fbd0e718f30184).
 
-- [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19315)
+- [`math\linear\mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16454)
 
   Multiply mat2x3 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19315):**
+  **Call shape [`glm_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16454):**
 
   ```lm2
   math\linear\cglm\mat2x3_scale(input_m input_s)
@@ -863,11 +863,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c86efd9320dfe1ed).
 
-- [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19255)
+- [`math\linear\mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16472)
 
   Transpose mat2x3 (src) and store in mat3x2 (dest).
 
-  **Call shape [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19255):**
+  **Call shape [`glm_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16472):**
 
   ```lm2
   math\linear\cglm\mat2x3_transpose(input_src input_dest)
@@ -879,11 +879,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aacbab178783b73e).
 
-- [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10351)
+- [`math\linear\mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12473)
 
   Zero out the mat2x3 (m).
 
-  **Call shape [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10351):**
+  **Call shape [`glm_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12473):**
 
   ```lm2
   math\linear\cglm\mat2x3_zero(input_m)
@@ -895,11 +895,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_395fc787ae547083).
 
-- [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10410)
+- [`math\linear\mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12552)
 
   Copy mat2x4 (src) to mat2x4 (dest).
 
-  **Call shape [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10410):**
+  **Call shape [`glm_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12552):**
 
   ```lm2
   math\linear\cglm\mat2x4_copy(input_src input_dest)
@@ -911,11 +911,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_869965dbef194194).
 
-- [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18099)
+- [`math\linear\mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13772)
 
   Create mat2x4 (dest) from pointer (src).
 
-  **Call shape [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18099):**
+  **Call shape [`glm_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13772):**
 
   ```lm2
   math\linear\cglm\mat2x4_make(input_src input_dest)
@@ -927,7 +927,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63e37dea0c3b288f).
 
-- [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19390)
+- [`math\linear\mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16611)
 
   Multiply mat2x4 (m1) by mat4x2 (m2) and store in mat4 (dest).
 
@@ -939,7 +939,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19390):**
+  **Call shape [`glm_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16611):**
 
   ```lm2
   math\linear\cglm\mat2x4_mul(input_m1 input_m2 input_dest)
@@ -951,11 +951,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1cef7bab150ea43c).
 
-- [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19411)
+- [`math\linear\mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16632)
 
   Multiply mat2x4 (m) by vec2 (v) and store in vec4 (dest).
 
-  **Call shape [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19411):**
+  **Call shape [`glm_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16632):**
 
   ```lm2
   math\linear\cglm\mat2x4_mulv(input_m input_v input_dest)
@@ -967,11 +967,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cdf0a3cc5a8a11).
 
-- [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19429)
+- [`math\linear\mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572)
 
   Multiply mat2x4 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19429):**
+  **Call shape [`glm_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16572):**
 
   ```lm2
   math\linear\cglm\mat2x4_scale(input_m input_s)
@@ -983,11 +983,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a8b65f7a27230f0).
 
-- [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19369)
+- [`math\linear\mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16590)
 
   Transpose mat2x4 (src) and store in mat4x2 (dest).
 
-  **Call shape [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19369):**
+  **Call shape [`glm_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16590):**
 
   ```lm2
   math\linear\cglm\mat2x4_transpose(input_src input_dest)
@@ -999,11 +999,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e832cbec0397df7).
 
-- [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10393)
+- [`math\linear\mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12535)
 
   Zero out the mat2x4 (m).
 
-  **Call shape [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10393):**
+  **Call shape [`glm_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12535):**
 
   ```lm2
   math\linear\cglm\mat2x4_zero(input_m)
@@ -1015,11 +1015,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a45618ea874ad5ea).
 
-- [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10665)
+- [`math\linear\mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12867)
 
   Copy mat3x2 (src) to mat3x2 (dest).
 
-  **Call shape [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10665):**
+  **Call shape [`glm_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12867):**
 
   ```lm2
   math\linear\cglm\mat3x2_copy(input_src input_dest)
@@ -1031,11 +1031,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c15e5a293fd5fea9).
 
-- [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18135)
+- [`math\linear\mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13808)
 
   Create mat3x2 (dest) from pointer (src).
 
-  **Call shape [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18135):**
+  **Call shape [`glm_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13808):**
 
   ```lm2
   math\linear\cglm\mat3x2_make(input_src input_dest)
@@ -1047,7 +1047,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fd2ca841b95b3ad1).
 
-- [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20046)
+- [`math\linear\mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17308)
 
   Multiply mat3x2 (m1) by mat2x3 (m2) and store in mat2 (dest).
 
@@ -1059,7 +1059,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20046):**
+  **Call shape [`glm_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17308):**
 
   ```lm2
   math\linear\cglm\mat3x2_mul(input_m1 input_m2 input_dest)
@@ -1071,11 +1071,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4e42a53e227ec464).
 
-- [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20067)
+- [`math\linear\mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17329)
 
   Multiply mat3x2 (m) by vec3 (v) and store in vec2 (dest).
 
-  **Call shape [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20067):**
+  **Call shape [`glm_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17329):**
 
   ```lm2
   math\linear\cglm\mat3x2_mulv(input_m input_v input_dest)
@@ -1087,11 +1087,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3eaa33fd789add7c).
 
-- [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20085)
+- [`math\linear\mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17269)
 
   Multiply mat3x2 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20085):**
+  **Call shape [`glm_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17269):**
 
   ```lm2
   math\linear\cglm\mat3x2_scale(input_m input_s)
@@ -1103,11 +1103,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18c603244b1e8e81).
 
-- [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20025)
+- [`math\linear\mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L17287)
 
   Transpose mat3x2 (src) and store in mat2x3 (dest).
 
-  **Call shape [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20025):**
+  **Call shape [`glm_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L17287):**
 
   ```lm2
   math\linear\cglm\mat3x2_transpose(input_src input_dest)
@@ -1119,11 +1119,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91ebee91f687a369).
 
-- [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10648)
+- [`math\linear\mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12850)
 
   Zero out the mat3x2 (m).
 
-  **Call shape [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10648):**
+  **Call shape [`glm_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12850):**
 
   ```lm2
   math\linear\cglm\mat3x2_zero(input_m)
@@ -1135,11 +1135,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91b9951f82e50e3d).
 
-- [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10707)
+- [`math\linear\mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12929)
 
   Copy mat3x4 (src) to mat3x4 (dest).
 
-  **Call shape [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10707):**
+  **Call shape [`glm_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12929):**
 
   ```lm2
   math\linear\cglm\mat3x4_copy(input_src input_dest)
@@ -1151,11 +1151,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54a95d67d2df790f).
 
-- [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18153)
+- [`math\linear\mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13826)
 
   Create mat3x4 (dest) from pointer (src).
 
-  **Call shape [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18153):**
+  **Call shape [`glm_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13826):**
 
   ```lm2
   math\linear\cglm\mat3x4_make(input_src input_dest)
@@ -1167,7 +1167,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_077fd918ec3c7545).
 
-- [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20160)
+- [`math\linear\mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17426)
 
   Multiply mat3x4 (m1) by mat4x3 (m2) and store in mat4 (dest).
 
@@ -1179,7 +1179,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20160):**
+  **Call shape [`glm_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17426):**
 
   ```lm2
   math\linear\cglm\mat3x4_mul(input_m1 input_m2 input_dest)
@@ -1191,11 +1191,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_758ee3a8a1f096e3).
 
-- [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20181)
+- [`math\linear\mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17447)
 
   Multiply mat3x4 (m) by vec3 (v) and store in vec4 (dest).
 
-  **Call shape [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20181):**
+  **Call shape [`glm_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17447):**
 
   ```lm2
   math\linear\cglm\mat3x4_mulv(input_m input_v input_dest)
@@ -1207,11 +1207,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_54f06cf25474b22b).
 
-- [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20199)
+- [`math\linear\mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17387)
 
   Multiply mat3x4 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20199):**
+  **Call shape [`glm_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17387):**
 
   ```lm2
   math\linear\cglm\mat3x4_scale(input_m input_s)
@@ -1223,11 +1223,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66d66bfd0db850cb).
 
-- [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20139)
+- [`math\linear\mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17405)
 
   Transpose mat3x4 (src) and store in mat4x3 (dest).
 
-  **Call shape [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20139):**
+  **Call shape [`glm_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17405):**
 
   ```lm2
   math\linear\cglm\mat3x4_transpose(input_src input_dest)
@@ -1239,11 +1239,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9bf341b899f730c8).
 
-- [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10690)
+- [`math\linear\mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12912)
 
   Zero out the mat3x4 (m).
 
-  **Call shape [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10690):**
+  **Call shape [`glm_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12912):**
 
   ```lm2
   math\linear\cglm\mat3x4_zero(input_m)
@@ -1255,11 +1255,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ec1da40543064d67).
 
-- [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11334)
+- [`math\linear\mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13636)
 
   Copy mat4x2 (src) to mat4x2 (dest).
 
-  **Call shape [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11334):**
+  **Call shape [`glm_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13636):**
 
   ```lm2
   math\linear\cglm\mat4x2_copy(input_src input_dest)
@@ -1271,11 +1271,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b88cdb54d7bed9d).
 
-- [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18189)
+- [`math\linear\mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13862)
 
   Create mat4x2 (dest) from pointer (src).
 
-  **Call shape [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18189):**
+  **Call shape [`glm_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13862):**
 
   ```lm2
   math\linear\cglm\mat4x2_make(input_src input_dest)
@@ -1287,7 +1287,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5d4357ff05246cad).
 
-- [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22767)
+- [`math\linear\mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20113)
 
   Multiply mat4x2 (m1) by mat2x4 (m2) and store in mat2 (dest).
 
@@ -1299,7 +1299,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22767):**
+  **Call shape [`glm_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20113):**
 
   ```lm2
   math\linear\cglm\mat4x2_mul(input_m1 input_m2 input_dest)
@@ -1311,11 +1311,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_291e523f41d01abf).
 
-- [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22788)
+- [`math\linear\mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20134)
 
   Multiply mat4x2 (m) by vec4 (v) and store in vec2 (dest).
 
-  **Call shape [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22788):**
+  **Call shape [`glm_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20134):**
 
   ```lm2
   math\linear\cglm\mat4x2_mulv(input_m input_v input_dest)
@@ -1327,11 +1327,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fa55b78f0157dc8).
 
-- [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22806)
+- [`math\linear\mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20070)
 
   Multiply mat4x2 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22806):**
+  **Call shape [`glm_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20070):**
 
   ```lm2
   math\linear\cglm\mat4x2_scale(input_m input_s)
@@ -1343,11 +1343,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21c4411e6101f384).
 
-- [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22736)
+- [`math\linear\mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20082)
 
   Transpose mat4x2 (src) and store in mat2x4 (dest).
 
-  **Call shape [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22736):**
+  **Call shape [`glm_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20082):**
 
   ```lm2
   math\linear\cglm\mat4x2_transpose(input_m input_dest)
@@ -1359,11 +1359,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd9049287cd943c3).
 
-- [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11317)
+- [`math\linear\mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13619)
 
   Zero out the mat4x2 (m).
 
-  **Call shape [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11317):**
+  **Call shape [`glm_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13619):**
 
   ```lm2
   math\linear\cglm\mat4x2_zero(input_m)
@@ -1375,11 +1375,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57c81069eca5413e).
 
-- [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11376)
+- [`math\linear\mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13698)
 
   Copy mat4x3 (src) to mat4x3 (dest).
 
-  **Call shape [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11376):**
+  **Call shape [`glm_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13698):**
 
   ```lm2
   math\linear\cglm\mat4x3_copy(input_src input_dest)
@@ -1391,11 +1391,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d893df9b900af85c).
 
-- [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18207)
+- [`math\linear\mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13880)
 
   Create mat4x3 (dest) from pointer (src).
 
-  **Call shape [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18207):**
+  **Call shape [`glm_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13880):**
 
   ```lm2
   math\linear\cglm\mat4x3_make(input_src input_dest)
@@ -1407,7 +1407,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7d74ae6dd7d88bd).
 
-- [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22881)
+- [`math\linear\mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20231)
 
   Multiply mat4x3 (m1) by mat3x4 (m2) and store in mat3 (dest).
 
@@ -1419,7 +1419,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22881):**
+  **Call shape [`glm_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20231):**
 
   ```lm2
   math\linear\cglm\mat4x3_mul(input_m1 input_m2 input_dest)
@@ -1431,11 +1431,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed22010a4e210767).
 
-- [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22902)
+- [`math\linear\mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20252)
 
   Multiply mat4x3 (m) by vec4 (v) and store in vec3 (dest).
 
-  **Call shape [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22902):**
+  **Call shape [`glm_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20252):**
 
   ```lm2
   math\linear\cglm\mat4x3_mulv(input_m input_v input_dest)
@@ -1447,11 +1447,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a7ee84123b7a17a).
 
-- [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22920)
+- [`math\linear\mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20192)
 
   Multiply mat4x3 (m) by scalar constant (s).
 
-  **Call shape [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22920):**
+  **Call shape [`glm_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20192):**
 
   ```lm2
   math\linear\cglm\mat4x3_scale(input_m input_s)
@@ -1463,11 +1463,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cce4fac7dbcd63).
 
-- [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22860)
+- [`math\linear\mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L20210)
 
   Transpose mat4x3 (src) and store in mat3x4 (dest).
 
-  **Call shape [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22860):**
+  **Call shape [`glm_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L20210):**
 
   ```lm2
   math\linear\cglm\mat4x3_transpose(input_src input_dest)
@@ -1479,11 +1479,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a55863dd00667228).
 
-- [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11359)
+- [`math\linear\mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13681)
 
   Zero out the mat4x3 (m).
 
-  **Call shape [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11359):**
+  **Call shape [`glm_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13681):**
 
   ```lm2
   math\linear\cglm\mat4x3_zero(input_m)
@@ -1495,9 +1495,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_59ccb4fad49c69d4).
 
-- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361)
+- [`math\linear\glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12483)
 
-  **Call shape [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L10361):**
+  **Call shape [`glmc_mat2x3_copy`](../../docs/core_catalog/bindings/math.lm2#L12483):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_copy(input_src input_dest)
@@ -1509,9 +1509,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_671769b4484fe302).
 
-- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074)
+- [`math\linear\glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13747)
 
-  **Call shape [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L18074):**
+  **Call shape [`glmc_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L13747):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_make(input_src input_dest)
@@ -1523,9 +1523,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_91512155a8df7e99).
 
-- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268)
+- [`math\linear\glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16485)
 
-  **Call shape [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19268):**
+  **Call shape [`glmc_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16485):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_mul(input_m1 input_m2 input_dest)
@@ -1537,9 +1537,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e746da63cc56c528).
 
-- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289)
+- [`math\linear\glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16506)
 
-  **Call shape [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19289):**
+  **Call shape [`glmc_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16506):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_mulv(input_m input_v input_dest)
@@ -1551,9 +1551,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dcec8ccb272f8df4).
 
-- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308)
+- [`math\linear\glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16447)
 
-  **Call shape [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19308):**
+  **Call shape [`glmc_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16447):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_scale(input_m input_s)
@@ -1565,9 +1565,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d4880231784e246e).
 
-- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248)
+- [`math\linear\glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16465)
 
-  **Call shape [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L19248):**
+  **Call shape [`glmc_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L16465):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_transpose(input_src input_dest)
@@ -1579,9 +1579,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c965d24fddeb85e).
 
-- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345)
+- [`math\linear\glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12467)
 
-  **Call shape [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L10345):**
+  **Call shape [`glmc_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L12467):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x3_zero(input_m)
@@ -1593,9 +1593,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eaeaad4fbcda885f).
 
-- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403)
+- [`math\linear\glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12545)
 
-  **Call shape [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10403):**
+  **Call shape [`glmc_mat2x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12545):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_copy(input_src input_dest)
@@ -1607,9 +1607,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5ebbcaa355c663).
 
-- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092)
+- [`math\linear\glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13765)
 
-  **Call shape [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L18092):**
+  **Call shape [`glmc_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L13765):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_make(input_src input_dest)
@@ -1621,9 +1621,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e4523752bef6a3c).
 
-- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382)
+- [`math\linear\glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16603)
 
-  **Call shape [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19382):**
+  **Call shape [`glmc_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16603):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_mul(input_m1 input_m2 input_dest)
@@ -1635,9 +1635,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e5d6bb7d84f4cc6).
 
-- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403)
+- [`math\linear\glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16624)
 
-  **Call shape [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19403):**
+  **Call shape [`glmc_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16624):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_mulv(input_m input_v input_dest)
@@ -1649,9 +1649,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9cf2a3b7153ef35).
 
-- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422)
+- [`math\linear\glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16565)
 
-  **Call shape [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19422):**
+  **Call shape [`glmc_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16565):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_scale(input_m input_s)
@@ -1663,9 +1663,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26f0c13ff2cb0419).
 
-- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362)
+- [`math\linear\glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16583)
 
-  **Call shape [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L19362):**
+  **Call shape [`glmc_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L16583):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_transpose(input_src input_dest)
@@ -1677,9 +1677,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d55d065dede6b89b).
 
-- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387)
+- [`math\linear\glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12529)
 
-  **Call shape [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10387):**
+  **Call shape [`glmc_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12529):**
 
   ```lm2
   math\linear\cglm\glmc_mat2x4_zero(input_m)
@@ -1691,9 +1691,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4043c6d4619ee746).
 
-- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658)
+- [`math\linear\glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12860)
 
-  **Call shape [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L10658):**
+  **Call shape [`glmc_mat3x2_copy`](../../docs/core_catalog/bindings/math.lm2#L12860):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_copy(input_src input_dest)
@@ -1705,9 +1705,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2ac8bef7b055f18).
 
-- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128)
+- [`math\linear\glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13801)
 
-  **Call shape [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L18128):**
+  **Call shape [`glmc_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L13801):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_make(input_src input_dest)
@@ -1719,9 +1719,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d011905d742796c6).
 
-- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038)
+- [`math\linear\glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17300)
 
-  **Call shape [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20038):**
+  **Call shape [`glmc_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17300):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_mul(input_m1 input_m2 input_dest)
@@ -1733,9 +1733,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e471ed098ed32b06).
 
-- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059)
+- [`math\linear\glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17321)
 
-  **Call shape [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20059):**
+  **Call shape [`glmc_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17321):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_mulv(input_m input_v input_dest)
@@ -1747,9 +1747,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6bc94be61280169).
 
-- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078)
+- [`math\linear\glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17262)
 
-  **Call shape [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20078):**
+  **Call shape [`glmc_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17262):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_scale(input_m input_s)
@@ -1761,9 +1761,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_27bb171056f57dae).
 
-- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018)
+- [`math\linear\glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L17280)
 
-  **Call shape [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20018):**
+  **Call shape [`glmc_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L17280):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_transpose(input_src input_dest)
@@ -1775,9 +1775,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ff72f0b4bc9f37).
 
-- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642)
+- [`math\linear\glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12844)
 
-  **Call shape [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L10642):**
+  **Call shape [`glmc_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L12844):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x2_zero(input_m)
@@ -1789,9 +1789,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84abc867bf421ce9).
 
-- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700)
+- [`math\linear\glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12922)
 
-  **Call shape [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L10700):**
+  **Call shape [`glmc_mat3x4_copy`](../../docs/core_catalog/bindings/math.lm2#L12922):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_copy(input_src input_dest)
@@ -1803,9 +1803,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c5ccd630d095aec).
 
-- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146)
+- [`math\linear\glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13819)
 
-  **Call shape [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L18146):**
+  **Call shape [`glmc_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L13819):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_make(input_src input_dest)
@@ -1817,9 +1817,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_addf70237b710827).
 
-- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152)
+- [`math\linear\glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17418)
 
-  **Call shape [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20152):**
+  **Call shape [`glmc_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17418):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_mul(input_m1 input_m2 input_dest)
@@ -1831,9 +1831,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fb7ecc1b0d45f51).
 
-- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173)
+- [`math\linear\glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17439)
 
-  **Call shape [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20173):**
+  **Call shape [`glmc_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17439):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_mulv(input_m input_v input_dest)
@@ -1845,9 +1845,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5c2885b99079cc7).
 
-- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192)
+- [`math\linear\glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17380)
 
-  **Call shape [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20192):**
+  **Call shape [`glmc_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17380):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_scale(input_m input_s)
@@ -1859,9 +1859,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_add4aca5f17ab9c1).
 
-- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132)
+- [`math\linear\glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17398)
 
-  **Call shape [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L20132):**
+  **Call shape [`glmc_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L17398):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_transpose(input_src input_dest)
@@ -1873,9 +1873,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ecd1f023ffcff76).
 
-- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684)
+- [`math\linear\glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906)
 
-  **Call shape [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L10684):**
+  **Call shape [`glmc_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L12906):**
 
   ```lm2
   math\linear\cglm\glmc_mat3x4_zero(input_m)
@@ -1887,9 +1887,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57ddd417430eabc6).
 
-- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327)
+- [`math\linear\glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13629)
 
-  **Call shape [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L11327):**
+  **Call shape [`glmc_mat4x2_copy`](../../docs/core_catalog/bindings/math.lm2#L13629):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_copy(input_src input_dest)
@@ -1901,9 +1901,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_256c6bc471282264).
 
-- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182)
+- [`math\linear\glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13855)
 
-  **Call shape [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L18182):**
+  **Call shape [`glmc_mat4x2_make`](../../docs/core_catalog/bindings/math.lm2#L13855):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_make(input_src input_dest)
@@ -1915,9 +1915,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b4b06746283ae183).
 
-- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759)
+- [`math\linear\glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20105)
 
-  **Call shape [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L22759):**
+  **Call shape [`glmc_mat4x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20105):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_mul(input_m1 input_m2 input_dest)
@@ -1929,9 +1929,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb841791ecfc10af).
 
-- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780)
+- [`math\linear\glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20126)
 
-  **Call shape [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L22780):**
+  **Call shape [`glmc_mat4x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20126):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_mulv(input_m input_v input_dest)
@@ -1943,9 +1943,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c6e854fe796cf6f).
 
-- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799)
+- [`math\linear\glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20063)
 
-  **Call shape [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L22799):**
+  **Call shape [`glmc_mat4x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20063):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_scale(input_m input_s)
@@ -1957,9 +1957,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_760b770845e3bd8f).
 
-- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746)
+- [`math\linear\glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20092)
 
-  **Call shape [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L22746):**
+  **Call shape [`glmc_mat4x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L20092):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_transpose(input_src input_dest)
@@ -1971,9 +1971,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04511c863dd9bd21).
 
-- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311)
+- [`math\linear\glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13613)
 
-  **Call shape [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L11311):**
+  **Call shape [`glmc_mat4x2_zero`](../../docs/core_catalog/bindings/math.lm2#L13613):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x2_zero(input_m)
@@ -1985,9 +1985,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e16ad93b3d68f4ea).
 
-- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369)
+- [`math\linear\glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13691)
 
-  **Call shape [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L11369):**
+  **Call shape [`glmc_mat4x3_copy`](../../docs/core_catalog/bindings/math.lm2#L13691):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_copy(input_src input_dest)
@@ -1999,9 +1999,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_baadb54ca976da8e).
 
-- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200)
+- [`math\linear\glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13873)
 
-  **Call shape [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L18200):**
+  **Call shape [`glmc_mat4x3_make`](../../docs/core_catalog/bindings/math.lm2#L13873):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_make(input_src input_dest)
@@ -2013,9 +2013,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9fd873cba96338ef).
 
-- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873)
+- [`math\linear\glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20223)
 
-  **Call shape [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L22873):**
+  **Call shape [`glmc_mat4x3_mul`](../../docs/core_catalog/bindings/math.lm2#L20223):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_mul(input_m1 input_m2 input_dest)
@@ -2027,9 +2027,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6dc8596a9fdbc404).
 
-- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894)
+- [`math\linear\glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20244)
 
-  **Call shape [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L22894):**
+  **Call shape [`glmc_mat4x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L20244):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_mulv(input_m input_v input_dest)
@@ -2041,9 +2041,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f18bce21b2bd967).
 
-- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913)
+- [`math\linear\glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20185)
 
-  **Call shape [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L22913):**
+  **Call shape [`glmc_mat4x3_scale`](../../docs/core_catalog/bindings/math.lm2#L20185):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_scale(input_m input_s)
@@ -2055,9 +2055,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba4caad737f6e512).
 
-- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853)
+- [`math\linear\glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L20203)
 
-  **Call shape [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L22853):**
+  **Call shape [`glmc_mat4x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L20203):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_transpose(input_src input_dest)
@@ -2069,9 +2069,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b157181eec73afb1).
 
-- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353)
+- [`math\linear\glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13675)
 
-  **Call shape [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L11353):**
+  **Call shape [`glmc_mat4x3_zero`](../../docs/core_catalog/bindings/math.lm2#L13675):**
 
   ```lm2
   math\linear\cglm\glmc_mat4x3_zero(input_m)
@@ -2083,13 +2083,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d19effaa0c0c35bb).
 
-- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L15661)
+- [`math\linear\glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L30244)
 
   Zero out the mat2x3s (dest).
 
   **Result:** [out] dest constructed mat2x3s from raw pointer
 
-  **Call shape [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L15661):**
+  **Call shape [`glms_mat2x3_`](../../docs/core_catalog/bindings/math.lm2#L30244):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_(input_arg1)
@@ -2101,9 +2101,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fba5cb08feb3572).
 
-- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559)
+- [`math\linear\glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9072)
 
-  **Call shape [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9559):**
+  **Call shape [`glms_mat2x3_make`](../../docs/core_catalog/bindings/math.lm2#L9072):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_make(input_src)
@@ -2111,13 +2111,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L58)
+  Source: [mat2x3.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L58) · [mat2x3.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84829b9925b8b4f2).
 
-- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327)
+- [`math\linear\glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16540)
 
-  **Call shape [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L19327):**
+  **Call shape [`glms_mat2x3_mul`](../../docs/core_catalog/bindings/math.lm2#L16540):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_mul(input_m1 input_m2)
@@ -2125,13 +2125,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L77)
+  Source: [mat2x3.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L77) · [mat2x3.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634eb09ae5e2d1ac).
 
-- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339)
+- [`math\linear\glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16554)
 
-  **Call shape [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19339):**
+  **Call shape [`glms_mat2x3_mulv`](../../docs/core_catalog/bindings/math.lm2#L16554):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_mulv(input_m input_v)
@@ -2139,13 +2139,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L92)
+  Source: [mat2x3.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L92) · [mat2x3.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e635315e29362abd).
 
-- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351)
+- [`math\linear\glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16527)
 
-  **Call shape [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L19351):**
+  **Call shape [`glms_mat2x3_scale`](../../docs/core_catalog/bindings/math.lm2#L16527):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_scale(input_m input_s)
@@ -2153,13 +2153,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L120)
+  Source: [mat2x3.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L120) · [mat2x3.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_997c46ee11c6574c).
 
-- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378)
+- [`math\linear\glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12510)
 
-  **Call shape [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10378):**
+  **Call shape [`glms_mat2x3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12510):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_transpose(input_m)
@@ -2167,13 +2167,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x3.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L106)
+  Source: [mat2x3.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x3.h#L106) · [mat2x3.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x3.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2993c779352e2ef0).
 
-- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691)
+- [`math\linear\glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24889)
 
-  **Call shape [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L27691):**
+  **Call shape [`glms_mat2x3_zero`](../../docs/core_catalog/bindings/math.lm2#L24889):**
 
   ```lm2
   math\linear\cglm\glms_mat2x3_zero()
@@ -2185,13 +2185,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a665571595026521).
 
-- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L15672)
+- [`math\linear\glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L30255)
 
   Zero out the mat2x4s (dest).
 
   **Result:** [out] dest constructed mat2x4s from raw pointer
 
-  **Call shape [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L15672):**
+  **Call shape [`glms_mat2x4_`](../../docs/core_catalog/bindings/math.lm2#L30255):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_(input_arg1)
@@ -2203,9 +2203,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd025df74f4567f6).
 
-- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568)
+- [`math\linear\glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9082)
 
-  **Call shape [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9568):**
+  **Call shape [`glms_mat2x4_make`](../../docs/core_catalog/bindings/math.lm2#L9082):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_make(input_src)
@@ -2213,13 +2213,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L58)
+  Source: [mat2x4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L58) · [mat2x4.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0bb9a4b907e1f232).
 
-- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441)
+- [`math\linear\glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16658)
 
-  **Call shape [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L19441):**
+  **Call shape [`glms_mat2x4_mul`](../../docs/core_catalog/bindings/math.lm2#L16658):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_mul(input_m1 input_m2)
@@ -2227,13 +2227,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L77)
+  Source: [mat2x4.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L77) · [mat2x4.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f6f1e7d731cbd2b).
 
-- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453)
+- [`math\linear\glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16672)
 
-  **Call shape [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19453):**
+  **Call shape [`glms_mat2x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L16672):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_mulv(input_m input_v)
@@ -2241,13 +2241,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L92)
+  Source: [mat2x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L92) · [mat2x4.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1e7b55e3cfe31f6).
 
-- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465)
+- [`math\linear\glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16645)
 
-  **Call shape [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L19465):**
+  **Call shape [`glms_mat2x4_scale`](../../docs/core_catalog/bindings/math.lm2#L16645):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_scale(input_m input_s)
@@ -2255,13 +2255,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L120)
+  Source: [mat2x4.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L120) · [mat2x4.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_198d683dd42315f0).
 
-- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420)
+- [`math\linear\glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12572)
 
-  **Call shape [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10420):**
+  **Call shape [`glms_mat2x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12572):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_transpose(input_m)
@@ -2269,13 +2269,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat2x4.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L106)
+  Source: [mat2x4.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat2x4.h#L106) · [mat2x4.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat2x4.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c16c5c5b8326a6b).
 
-- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699)
+- [`math\linear\glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24897)
 
-  **Call shape [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27699):**
+  **Call shape [`glms_mat2x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24897):**
 
   ```lm2
   math\linear\cglm\glms_mat2x4_zero()
@@ -2287,13 +2287,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3fe44f7c64efd8ea).
 
-- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L15683)
+- [`math\linear\glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L30266)
 
   Zero out the mat3x2s (dest).
 
   **Result:** [out] dest constructed mat3x2s from raw pointer
 
-  **Call shape [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L15683):**
+  **Call shape [`glms_mat3x2_`](../../docs/core_catalog/bindings/math.lm2#L30266):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_(input_arg1)
@@ -2305,9 +2305,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3483386b2e3c6113).
 
-- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586)
+- [`math\linear\glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9102)
 
-  **Call shape [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9586):**
+  **Call shape [`glms_mat3x2_make`](../../docs/core_catalog/bindings/math.lm2#L9102):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_make(input_src)
@@ -2315,13 +2315,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L58)
+  Source: [mat3x2.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L58) · [mat3x2.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dadb2d5d8b974f0b).
 
-- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097)
+- [`math\linear\glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17355)
 
-  **Call shape [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L20097):**
+  **Call shape [`glms_mat3x2_mul`](../../docs/core_catalog/bindings/math.lm2#L17355):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_mul(input_m1 input_m2)
@@ -2329,13 +2329,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L77)
+  Source: [mat3x2.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L77) · [mat3x2.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1bdfb2ca5a387303).
 
-- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109)
+- [`math\linear\glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17369)
 
-  **Call shape [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L20109):**
+  **Call shape [`glms_mat3x2_mulv`](../../docs/core_catalog/bindings/math.lm2#L17369):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_mulv(input_m input_v)
@@ -2343,13 +2343,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L92)
+  Source: [mat3x2.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L92) · [mat3x2.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ef6b28a7bf2b50d).
 
-- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121)
+- [`math\linear\glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17342)
 
-  **Call shape [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L20121):**
+  **Call shape [`glms_mat3x2_scale`](../../docs/core_catalog/bindings/math.lm2#L17342):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_scale(input_m input_s)
@@ -2357,13 +2357,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L120)
+  Source: [mat3x2.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L120) · [mat3x2.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b18a089d1631b607).
 
-- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675)
+- [`math\linear\glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12887)
 
-  **Call shape [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L10675):**
+  **Call shape [`glms_mat3x2_transpose`](../../docs/core_catalog/bindings/math.lm2#L12887):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_transpose(input_m)
@@ -2371,13 +2371,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x2.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L106)
+  Source: [mat3x2.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x2.h#L106) · [mat3x2.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x2.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_771fe2fd9622ed9f).
 
-- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720)
+- [`math\linear\glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24918)
 
-  **Call shape [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L27720):**
+  **Call shape [`glms_mat3x2_zero`](../../docs/core_catalog/bindings/math.lm2#L24918):**
 
   ```lm2
   math\linear\cglm\glms_mat3x2_zero()
@@ -2389,13 +2389,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f4bfedf79873f71).
 
-- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L15694)
+- [`math\linear\glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L30277)
 
   Zero out the mat3x4s (dest).
 
   **Result:** [out] dest constructed mat3x4s from raw pointer
 
-  **Call shape [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L15694):**
+  **Call shape [`glms_mat3x4_`](../../docs/core_catalog/bindings/math.lm2#L30277):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_(input_arg1)
@@ -2407,9 +2407,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6c09758f8503a8b5).
 
-- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595)
+- [`math\linear\glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9112)
 
-  **Call shape [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9595):**
+  **Call shape [`glms_mat3x4_make`](../../docs/core_catalog/bindings/math.lm2#L9112):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_make(input_src)
@@ -2417,13 +2417,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L58)
+  Source: [mat3x4.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L58) · [mat3x4.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h#L53)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fb680123d07095ce).
 
-- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211)
+- [`math\linear\glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17473)
 
-  **Call shape [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L20211):**
+  **Call shape [`glms_mat3x4_mul`](../../docs/core_catalog/bindings/math.lm2#L17473):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_mul(input_m1 input_m2)
@@ -2431,13 +2431,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L77)
+  Source: [mat3x4.h:77](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L77) · [mat3x4.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h#L71)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c3a7b385e6bcdd).
 
-- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223)
+- [`math\linear\glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17487)
 
-  **Call shape [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L20223):**
+  **Call shape [`glms_mat3x4_mulv`](../../docs/core_catalog/bindings/math.lm2#L17487):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_mulv(input_m input_v)
@@ -2445,13 +2445,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L92)
+  Source: [mat3x4.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L92) · [mat3x4.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h#L86)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8eff33c6a705017e).
 
-- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235)
+- [`math\linear\glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17460)
 
-  **Call shape [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L20235):**
+  **Call shape [`glms_mat3x4_scale`](../../docs/core_catalog/bindings/math.lm2#L17460):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_scale(input_m input_s)
@@ -2459,13 +2459,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L120)
+  Source: [mat3x4.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L120) · [mat3x4.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h#L115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a493b7a4608f490).
 
-- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717)
+- [`math\linear\glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12949)
 
-  **Call shape [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10717):**
+  **Call shape [`glms_mat3x4_transpose`](../../docs/core_catalog/bindings/math.lm2#L12949):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_transpose(input_m)
@@ -2473,13 +2473,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3x4.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L106)
+  Source: [mat3x4.h:106](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3x4.h#L106) · [mat3x4.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3x4.h#L101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58204f49ab9b778b).
 
-- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728)
+- [`math\linear\glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24926)
 
-  **Call shape [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L27728):**
+  **Call shape [`glms_mat3x4_zero`](../../docs/core_catalog/bindings/math.lm2#L24926):**
 
   ```lm2
   math\linear\cglm\glms_mat3x4_zero()
@@ -2503,13 +2503,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10469)
+- [`math\linear\mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12646)
 
   converts mat3 to Apple's simd type simd_float3x3
 
   **Result:** simd_float3x3
 
-  **Call shape [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10469):**
+  **Call shape [`glm_mat3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L12646):**
 
   ```lm2
   math\linear\cglm\mat3_applesimd(input_m)
@@ -2521,11 +2521,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9acce645af0b2a93).
 
-- [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10522)
+- [`math\linear\mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12684)
 
   copy all members of [mat] to [dest]
 
-  **Call shape [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10522):**
+  **Call shape [`glm_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12684):**
 
   ```lm2
   math\linear\cglm\mat3_copy(input_mat input_dest)
@@ -2537,13 +2537,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ce61dc967183e84).
 
-- [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10545)
+- [`math\linear\mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12707)
 
   mat3 determinant
 
   **Result:** determinant
 
-  **Call shape [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10545):**
+  **Call shape [`glm_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12707):**
 
   ```lm2
   math\linear\cglm\mat3_det(input_mat)
@@ -2555,7 +2555,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d3d43c982222d916).
 
-- [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10565)
+- [`math\linear\mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12727)
 
   make given matrix identity. It is identical with below, but it is more easy to do that with this func especially for members e.g. glm_mat3_identity(aStruct->aMatrix);
 
@@ -2570,7 +2570,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10565):**
+  **Call shape [`glm_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12727):**
 
   ```lm2
   math\linear\cglm\mat3_identity(input_mat)
@@ -2582,11 +2582,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf24e4ec330d3006).
 
-- [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17972)
+- [`math\linear\mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16914)
 
   make given matrix array's each element identity matrix
 
-  **Call shape [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17972):**
+  **Call shape [`glm_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16914):**
 
   ```lm2
   math\linear\cglm\mat3_identity_array(input_mat input_count)
@@ -2598,11 +2598,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_950b38fadf8067de).
 
-- [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10529)
+- [`math\linear\mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12691)
 
   inverse mat3 and store in dest
 
-  **Call shape [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10529):**
+  **Call shape [`glm_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12691):**
 
   ```lm2
   math\linear\cglm\mat3_inv(input_mat input_dest)
@@ -2614,11 +2614,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36557cec6e5871ba).
 
-- [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18117)
+- [`math\linear\mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13790)
 
   Create mat3 matrix from pointer
 
-  **Call shape [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18117):**
+  **Call shape [`glm_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13790):**
 
   ```lm2
   math\linear\cglm\mat3_make(input_src input_dest)
@@ -2630,7 +2630,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d998470c48b8040c).
 
-- [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10441)
+- [`math\linear\mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12603)
 
   multiply m1 and m2 to dest
 
@@ -2643,7 +2643,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10441):**
+  **Call shape [`glm_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12603):**
 
   ```lm2
   math\linear\cglm\mat3_mul(input_m1 input_m2 input_dest)
@@ -2655,11 +2655,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efef3286a4e91ac1).
 
-- [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19635)
+- [`math\linear\mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17049)
 
   multiply mat3 with vec3 (column vector) and store in dest vector
 
-  **Call shape [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19635):**
+  **Call shape [`glm_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17049):**
 
   ```lm2
   math\linear\cglm\mat3_mulv(input_m input_v input_dest)
@@ -2671,9 +2671,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3a04df81854ff11).
 
-- [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482)
+- [`math\linear\mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16689)
 
-  **Call shape [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19482):**
+  **Call shape [`glm_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16689):**
 
   ```lm2
   math\linear\cglm\mat3_print(input_matrix input_ostream)
@@ -2685,13 +2685,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee5e1fff86f90219).
 
-- [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23589)
+- [`math\linear\mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21746)
 
   helper for R (row vector) * M (matrix) * C (column vector)
 
   **Result:** scalar value e.g. Matrix1x1
 
-  **Call shape [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23589):**
+  **Call shape [`glm_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21746):**
 
   ```lm2
   math\linear\cglm\mat3_rmc(input_r input_m input_c)
@@ -2703,11 +2703,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0164fa3a8c0aca3b).
 
-- [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19738)
+- [`math\linear\mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16766)
 
   scale (multiply with scalar) matrix
 
-  **Call shape [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19738):**
+  **Call shape [`glm_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16766):**
 
   ```lm2
   math\linear\cglm\mat3_scale(input_m input_s)
@@ -2719,11 +2719,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_17387c8e30370e5a).
 
-- [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19830)
+- [`math\linear\mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16858)
 
   swap two matrix columns
 
-  **Call shape [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19830):**
+  **Call shape [`glm_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16858):**
 
   ```lm2
   math\linear\cglm\mat3_swap_col(input_mat input_col1 input_col2)
@@ -2735,11 +2735,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1851ba834dbb2e93).
 
-- [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19850)
+- [`math\linear\mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16878)
 
   swap two matrix rows
 
-  **Call shape [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19850):**
+  **Call shape [`glm_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16878):**
 
   ```lm2
   math\linear\cglm\mat3_swap_row(input_mat input_row1 input_row2)
@@ -2751,11 +2751,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bfc2d8bdf90cc5cf).
 
-- [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27360)
+- [`math\linear\mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L14222)
 
   Create mat3 matrix from texture transform parameters
 
-  **Call shape [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27360):**
+  **Call shape [`glm_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L14222):**
 
   ```lm2
   math\linear\cglm\mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
@@ -2767,11 +2767,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f5a8d36d95dca37b).
 
-- [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10484)
+- [`math\linear\mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12635)
 
   trace of matrix
 
-  **Call shape [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10484):**
+  **Call shape [`glm_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12635):**
 
   ```lm2
   math\linear\cglm\mat3_trace(input_m)
@@ -2783,11 +2783,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_05b6fe419b00ba6f).
 
-- [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10498)
+- [`math\linear\mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12660)
 
   transpose mat3 and store result in same matrix
 
-  **Call shape [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10498):**
+  **Call shape [`glm_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12660):**
 
   ```lm2
   math\linear\cglm\mat3_transpose(input_m)
@@ -2799,11 +2799,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b4bbbe816feff3b).
 
-- [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10458)
+- [`math\linear\mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12620)
 
   transpose mat3 and store in dest
 
-  **Call shape [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10458):**
+  **Call shape [`glm_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12620):**
 
   ```lm2
   math\linear\cglm\mat3_transpose_to(input_m input_dest)
@@ -2815,11 +2815,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea520873881a52ba).
 
-- [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10571)
+- [`math\linear\mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12733)
 
   make given matrix zero.
 
-  **Call shape [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10571):**
+  **Call shape [`glm_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12733):**
 
   ```lm2
   math\linear\cglm\mat3_zero(input_mat)
@@ -2831,11 +2831,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ff903ec81a113a8).
 
-- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10509)
+- [`math\linear\glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12671)
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10509):**
+  **Call shape [`glmc_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12671):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_copy(input_mat input_dest)
@@ -2847,9 +2847,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d0a7aa6c93b8253c).
 
-- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538)
+- [`math\linear\glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12700)
 
-  **Call shape [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10538):**
+  **Call shape [`glmc_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12700):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_det(input_mat)
@@ -2861,9 +2861,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33b9866f3eedd53d).
 
-- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553)
+- [`math\linear\glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12715)
 
-  **Call shape [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L10553):**
+  **Call shape [`glmc_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L12715):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_identity(input_mat)
@@ -2875,9 +2875,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_29915ee3524ca1a1).
 
-- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965)
+- [`math\linear\glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16907)
 
-  **Call shape [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17965):**
+  **Call shape [`glmc_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L16907):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_identity_array(input_mat input_count)
@@ -2889,9 +2889,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d7c19a0846022f58).
 
-- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515)
+- [`math\linear\glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12677)
 
-  **Call shape [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10515):**
+  **Call shape [`glmc_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12677):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_inv(input_mat input_dest)
@@ -2903,9 +2903,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0aed49bfad3207d).
 
-- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110)
+- [`math\linear\glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13783)
 
-  **Call shape [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L18110):**
+  **Call shape [`glmc_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L13783):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_make(input_src input_dest)
@@ -2917,9 +2917,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_227a28c1a0345835).
 
-- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433)
+- [`math\linear\glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12595)
 
-  **Call shape [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10433):**
+  **Call shape [`glmc_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12595):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_mul(input_m1 input_m2 input_dest)
@@ -2931,9 +2931,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e36b6d451fbfa3f).
 
-- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620)
+- [`math\linear\glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17034)
 
-  **Call shape [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19620):**
+  **Call shape [`glmc_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17034):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_mulv(input_m input_v input_dest)
@@ -2945,9 +2945,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a6bb55efb4e1ce0).
 
-- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476)
+- [`math\linear\glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16683)
 
-  **Call shape [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19476):**
+  **Call shape [`glmc_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L16683):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_print(input_matrix input_ostream)
@@ -2959,9 +2959,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66ab7c844e72e3a6).
 
-- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580)
+- [`math\linear\glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21737)
 
-  **Call shape [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23580):**
+  **Call shape [`glmc_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L21737):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_rmc(input_r input_m input_c)
@@ -2973,9 +2973,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aea5f5cb894f095).
 
-- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725)
+- [`math\linear\glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16753)
 
-  **Call shape [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19725):**
+  **Call shape [`glmc_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L16753):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_scale(input_m input_s)
@@ -2987,9 +2987,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4deb030113f99327).
 
-- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822)
+- [`math\linear\glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16850)
 
-  **Call shape [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19822):**
+  **Call shape [`glmc_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L16850):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_swap_col(input_mat input_col1 input_col2)
@@ -3001,9 +3001,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36e921260a161123).
 
-- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842)
+- [`math\linear\glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16870)
 
-  **Call shape [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19842):**
+  **Call shape [`glmc_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L16870):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_swap_row(input_mat input_row1 input_row2)
@@ -3015,9 +3015,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed714067a123c365).
 
-- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349)
+- [`math\linear\glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L14211)
 
-  **Call shape [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L27349):**
+  **Call shape [`glmc_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L14211):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
@@ -3029,9 +3029,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_22b0ba1d4c8f828d).
 
-- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478)
+- [`math\linear\glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12629)
 
-  **Call shape [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10478):**
+  **Call shape [`glmc_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12629):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_trace(input_m)
@@ -3043,9 +3043,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_384399c82e553aa3).
 
-- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492)
+- [`math\linear\glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12654)
 
-  **Call shape [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10492):**
+  **Call shape [`glmc_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12654):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_transpose(input_m)
@@ -3057,9 +3057,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_473e366fb18751b6).
 
-- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451)
+- [`math\linear\glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12613)
 
-  **Call shape [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10451):**
+  **Call shape [`glmc_mat3_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L12613):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_transpose_to(input_m input_dest)
@@ -3071,9 +3071,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_11be9ec591e502a8).
 
-- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558)
+- [`math\linear\glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12720)
 
-  **Call shape [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L10558):**
+  **Call shape [`glmc_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L12720):**
 
   ```lm2
   math\linear\cglm\glmc_mat3_zero(input_mat)
@@ -3085,9 +3085,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba907eaecc72ee1b).
 
-- [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769)
+- [`math\linear\glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L9033)
 
-  **Call shape [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L7769):**
+  **Call shape [`glms_mat3_`](../../docs/core_catalog/bindings/math.lm2#L9033):**
 
   ```lm2
   math\linear\cglm\glms_mat3_(input_arg1)
@@ -3099,9 +3099,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a2dd92748a16605).
 
-- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619)
+- [`math\linear\glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12801)
 
-  **Call shape [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L10619):**
+  **Call shape [`glms_mat3_copy`](../../docs/core_catalog/bindings/math.lm2#L12801):**
 
   ```lm2
   math\linear\cglm\glms_mat3_copy(input_mat)
@@ -3109,13 +3109,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L61)
+  Source: [mat3.h:61](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L61) · [mat3.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L56)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_16ee7a2217969088).
 
-- [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633)
+- [`math\linear\glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12815)
 
-  **Call shape [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L10633):**
+  **Call shape [`glms_mat3_det`](../../docs/core_catalog/bindings/math.lm2#L12815):**
 
   ```lm2
   math\linear\cglm\glms_mat3_det(input_mat)
@@ -3123,13 +3123,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:222](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L222)
+  Source: [mat3.h:222](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L222) · [mat3.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9d41174206a89c6).
 
-- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707)
+- [`math\linear\glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24905)
 
-  **Call shape [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L27707):**
+  **Call shape [`glms_mat3_identity`](../../docs/core_catalog/bindings/math.lm2#L24905):**
 
   ```lm2
   math\linear\cglm\glms_mat3_identity()
@@ -3141,9 +3141,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e9f3affbda237a8).
 
-- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983)
+- [`math\linear\glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17210)
 
-  **Call shape [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17983):**
+  **Call shape [`glms_mat3_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17210):**
 
   ```lm2
   math\linear\cglm\glms_mat3_identity_array(input_mat input_count)
@@ -3151,13 +3151,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L99)
+  Source: [mat3.h:99](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L99) · [mat3.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L95)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a8b4b9795b3b2ae).
 
-- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624)
+- [`math\linear\glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12806)
 
-  **Call shape [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L10624):**
+  **Call shape [`glms_mat3_inv`](../../docs/core_catalog/bindings/math.lm2#L12806):**
 
   ```lm2
   math\linear\cglm\glms_mat3_inv(input_mat)
@@ -3165,13 +3165,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:234](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L234)
+  Source: [mat3.h:234](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L234) · [mat3.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d34143a1aee75e9).
 
-- [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577)
+- [`math\linear\glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9092)
 
-  **Call shape [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9577):**
+  **Call shape [`glms_mat3_make`](../../docs/core_catalog/bindings/math.lm2#L9092):**
 
   ```lm2
   math\linear\cglm\glms_mat3_make(input_src)
@@ -3179,13 +3179,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L298)
+  Source: [mat3.h:298](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L298) · [mat3.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45b49e2484f82c0c).
 
-- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592)
+- [`math\linear\glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12774)
 
-  **Call shape [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L10592):**
+  **Call shape [`glms_mat3_mul`](../../docs/core_catalog/bindings/math.lm2#L12774):**
 
   ```lm2
   math\linear\cglm\glms_mat3_mul(input_m1 input_m2)
@@ -3193,13 +3193,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:137](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L137)
+  Source: [mat3.h:137](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L137) · [mat3.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L131)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5d4fb722f30ebac2).
 
-- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907)
+- [`math\linear\glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17245)
 
-  **Call shape [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L19907):**
+  **Call shape [`glms_mat3_mulv`](../../docs/core_catalog/bindings/math.lm2#L17245):**
 
   ```lm2
   math\linear\cglm\glms_mat3_mulv(input_m input_v)
@@ -3207,13 +3207,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:164](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L164)
+  Source: [mat3.h:164](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L164) · [mat3.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_783568032c832c72).
 
-- [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861)
+- [`math\linear\glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L17086)
 
-  **Call shape [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L19861):**
+  **Call shape [`glms_mat3_print`](../../docs/core_catalog/bindings/math.lm2#L17086):**
 
   ```lm2
   math\linear\cglm\glms_mat3_print(input_matrix input_ostream)
@@ -3225,9 +3225,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af641f6055e3de4f).
 
-- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008)
+- [`math\linear\glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23234)
 
-  **Call shape [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L25008):**
+  **Call shape [`glms_mat3_rmc`](../../docs/core_catalog/bindings/math.lm2#L23234):**
 
   ```lm2
   math\linear\cglm\glms_mat3_rmc(input_r input_m input_c)
@@ -3235,13 +3235,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:286](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L286)
+  Source: [mat3.h:286](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L286) · [mat3.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c32ef2f150a036d9).
 
-- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946)
+- [`math\linear\glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L17119)
 
-  **Call shape [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L19946):**
+  **Call shape [`glms_mat3_scale`](../../docs/core_catalog/bindings/math.lm2#L17119):**
 
   ```lm2
   math\linear\cglm\glms_mat3_scale(input_m input_s)
@@ -3249,13 +3249,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:208](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L208)
+  Source: [mat3.h:208](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L208) · [mat3.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccd02b815132c965).
 
-- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994)
+- [`math\linear\glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17169)
 
-  **Call shape [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19994):**
+  **Call shape [`glms_mat3_swap_col`](../../docs/core_catalog/bindings/math.lm2#L17169):**
 
   ```lm2
   math\linear\cglm\glms_mat3_swap_col(input_mat input_col1 input_col2)
@@ -3263,13 +3263,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L250)
+  Source: [mat3.h:250](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L250) · [mat3.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3f59ac46b6bfd16).
 
-- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007)
+- [`math\linear\glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17184)
 
-  **Call shape [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L20007):**
+  **Call shape [`glms_mat3_swap_row`](../../docs/core_catalog/bindings/math.lm2#L17184):**
 
   ```lm2
   math\linear\cglm\glms_mat3_swap_row(input_mat input_row1 input_row2)
@@ -3277,13 +3277,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:265](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L265)
+  Source: [mat3.h:265](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L265) · [mat3.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2e8e77b7af9af09).
 
-- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306)
+- [`math\linear\glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9800)
 
-  **Call shape [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L16306):**
+  **Call shape [`glms_mat3_textrans`](../../docs/core_catalog/bindings/math.lm2#L9800):**
 
   ```lm2
   math\linear\cglm\glms_mat3_textrans(input_sx input_sy input_rot input_tx input_ty)
@@ -3291,13 +3291,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:316](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L316)
+  Source: [mat3.h:316](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L316) · [mat3.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_746afeb4637c6cbb).
 
-- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610)
+- [`math\linear\glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12783)
 
-  **Call shape [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L10610):**
+  **Call shape [`glms_mat3_trace`](../../docs/core_catalog/bindings/math.lm2#L12783):**
 
   ```lm2
   math\linear\cglm\glms_mat3_trace(input_m)
@@ -3305,13 +3305,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L179)
+  Source: [mat3.h:179](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L179) · [mat3.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f0a178bb455fa44).
 
-- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581)
+- [`math\linear\glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12763)
 
-  **Call shape [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L10581):**
+  **Call shape [`glms_mat3_transpose`](../../docs/core_catalog/bindings/math.lm2#L12763):**
 
   ```lm2
   math\linear\cglm\glms_mat3_transpose(input_m)
@@ -3319,13 +3319,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat3.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L150)
+  Source: [mat3.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat3.h#L150) · [mat3.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat3.h#L146)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b7bd9facda74d3c).
 
-- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712)
+- [`math\linear\glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24910)
 
-  **Call shape [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L27712):**
+  **Call shape [`glms_mat3_zero`](../../docs/core_catalog/bindings/math.lm2#L24910):**
 
   ```lm2
   math\linear\cglm\glms_mat3_zero()
@@ -3349,13 +3349,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 | `col1`, `col2`, `row1`, `row2` | Zero-based indices of the columns or rows to swap. |
 | `r`, `c` | For `rmc`, input row and column vectors: the result is the scalar `r × m × c`. |
 
-- [`math\linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10817)
+- [`math\linear\mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L13085)
 
   converts mat4 to Apple's simd type simd_float4x4
 
   **Result:** simd_float4x4
 
-  **Call shape [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L10817):**
+  **Call shape [`glm_mat4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L13085):**
 
   ```lm2
   math\linear\cglm\mat4_applesimd(input_m)
@@ -3367,11 +3367,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_60d8b12d965d6c89).
 
-- [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10899)
+- [`math\linear\mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13141)
 
   copy all members of [mat] to [dest]
 
-  **Call shape [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10899):**
+  **Call shape [`glm_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13141):**
 
   ```lm2
   math\linear\cglm\mat4_copy(input_mat input_dest)
@@ -3383,13 +3383,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ff0d447059c4003e).
 
-- [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10936)
+- [`math\linear\mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13178)
 
   mat4 determinant
 
   **Result:** determinant
 
-  **Call shape [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10936):**
+  **Call shape [`glm_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13178):**
 
   ```lm2
   math\linear\cglm\mat4_det(input_mat)
@@ -3401,7 +3401,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2860b7bf5633658).
 
-- [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10967)
+- [`math\linear\mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L13209)
 
   make given matrix identity. It is identical with below, but it is more easy to do that with this func especially for members e.g. glm_mat4_identity(aStruct->aMatrix);
 
@@ -3416,7 +3416,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10967):**
+  **Call shape [`glm_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L13209):**
 
   ```lm2
   math\linear\cglm\mat4_identity(input_mat)
@@ -3428,11 +3428,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_355bd679d6a80ea4).
 
-- [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18001)
+- [`math\linear\mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18711)
 
   make given matrix array's each element identity matrix
 
-  **Call shape [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18001):**
+  **Call shape [`glm_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18711):**
 
   ```lm2
   math\linear\cglm\mat4_identity_array(input_mat input_count)
@@ -3444,11 +3444,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d119d2ba670993e3).
 
-- [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19500)
+- [`math\linear\mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16896)
 
   copy mat3 to mat4's upper-left
 
-  **Call shape [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19500):**
+  **Call shape [`glm_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16896):**
 
   ```lm2
   math\linear\cglm\mat4_ins3(input_mat input_dest)
@@ -3460,11 +3460,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_84715a405a889d74).
 
-- [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10906)
+- [`math\linear\mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13148)
 
   inverse mat4 and store in dest
 
-  **Call shape [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10906):**
+  **Call shape [`glm_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13148):**
 
   ```lm2
   math\linear\cglm\mat4_inv(input_mat input_dest)
@@ -3476,11 +3476,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb4b07b2f306e2cc).
 
-- [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10913)
+- [`math\linear\mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13155)
 
   inverse mat4 and store in dest
 
-  **Call shape [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10913):**
+  **Call shape [`glm_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13155):**
 
   ```lm2
   math\linear\cglm\mat4_inv_fast(input_mat input_dest)
@@ -3492,11 +3492,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_65462554eecd91b0).
 
-- [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18171)
+- [`math\linear\mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13844)
 
   Create mat4 matrix from pointer
 
-  **Call shape [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18171):**
+  **Call shape [`glm_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13844):**
 
   ```lm2
   math\linear\cglm\mat4_make(input_src input_dest)
@@ -3508,7 +3508,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0909f96d80e59d45).
 
-- [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10753)
+- [`math\linear\mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12995)
 
   multiply m1 and m2 to dest
 
@@ -3521,7 +3521,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10753):**
+  **Call shape [`glm_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12995):**
 
   ```lm2
   math\linear\cglm\mat4_mul(input_m1 input_m2 input_dest)
@@ -3533,7 +3533,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a4cc7e27221a3f88).
 
-- [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18022)
+- [`math\linear\mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18693)
 
   mupliply N mat4 matrices and store result in dest
 
@@ -3547,7 +3547,7 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Example included in the pinned source documentation; not executed here.
 
-  **Call shape [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18022):**
+  **Call shape [`glm_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18693):**
 
   ```lm2
   math\linear\cglm\mat4_mulN(input_matrices input_len input_dest)
@@ -3559,11 +3559,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86f17b27f15a4441).
 
-- [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21240)
+- [`math\linear\mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19050)
 
   multiply mat4 with vec4 (column vector) and store in dest vector
 
-  **Call shape [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21240):**
+  **Call shape [`glm_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19050):**
 
   ```lm2
   math\linear\cglm\mat4_mulv(input_m input_v input_dest)
@@ -3575,11 +3575,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1f7e6f3282d9e04c).
 
-- [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21195)
+- [`math\linear\mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18897)
 
   multiply vector with mat4
 
-  **Call shape [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21195):**
+  **Call shape [`glm_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18897):**
 
   ```lm2
   math\linear\cglm\mat4_mulv3(input_m input_v input_last input_dest)
@@ -3591,11 +3591,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f14fbd7287d3fe20).
 
-- [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20909)
+- [`math\linear\mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18644)
 
   copy upper-left of mat4 to mat3
 
-  **Call shape [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20909):**
+  **Call shape [`glm_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18644):**
 
   ```lm2
   math\linear\cglm\mat4_pick3(input_mat input_dest)
@@ -3607,11 +3607,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb02048ee946e482).
 
-- [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20916)
+- [`math\linear\mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18651)
 
   copy upper-left of mat4 to mat3 (transposed)
 
-  **Call shape [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20916):**
+  **Call shape [`glm_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18651):**
 
   ```lm2
   math\linear\cglm\mat4_pick3t(input_mat input_dest)
@@ -3623,9 +3623,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23e781e575437456).
 
-- [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252)
+- [`math\linear\mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17504)
 
-  **Call shape [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20252):**
+  **Call shape [`glm_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17504):**
 
   ```lm2
   math\linear\cglm\mat4_print(input_matrix input_ostream)
@@ -3637,13 +3637,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e6a82e30429a6be).
 
-- [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25445)
+- [`math\linear\mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23859)
 
   helper for R (row vector) * M (matrix) * C (column vector)
 
   **Result:** scalar value e.g. B(s)
 
-  **Call shape [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25445):**
+  **Call shape [`glm_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23859):**
 
   ```lm2
   math\linear\cglm\mat4_rmc(input_r input_m input_c)
@@ -3655,11 +3655,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aac8747f13d29f26).
 
-- [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21372)
+- [`math\linear\mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17556)
 
   scale (multiply with scalar) matrix
 
-  **Call shape [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21372):**
+  **Call shape [`glm_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17556):**
 
   ```lm2
   math\linear\cglm\mat4_scale(input_m input_s)
@@ -3671,11 +3671,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ed7b2987d645d36).
 
-- [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21379)
+- [`math\linear\mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17563)
 
   scale (multiply with scalar) matrix without simd optimization
 
-  **Call shape [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21379):**
+  **Call shape [`glm_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17563):**
 
   ```lm2
   math\linear\cglm\mat4_scale_p(input_m input_s)
@@ -3687,11 +3687,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb6f2b27c119bfcb).
 
-- [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21819)
+- [`math\linear\mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18600)
 
   swap two matrix columns
 
-  **Call shape [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21819):**
+  **Call shape [`glm_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18600):**
 
   ```lm2
   math\linear\cglm\mat4_swap_col(input_mat input_col1 input_col2)
@@ -3703,11 +3703,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8cd39844fa2e2d4e).
 
-- [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21839)
+- [`math\linear\mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18620)
 
   swap two matrix rows
 
-  **Call shape [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21839):**
+  **Call shape [`glm_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18620):**
 
   ```lm2
   math\linear\cglm\mat4_swap_row(input_mat input_row1 input_row2)
@@ -3719,11 +3719,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3fc973a721fb6c5).
 
-- [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27390)
+- [`math\linear\mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L14252)
 
   Create mat4 matrix from texture transform parameters
 
-  **Call shape [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27390):**
+  **Call shape [`glm_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L14252):**
 
   ```lm2
   math\linear\cglm\mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
@@ -3735,11 +3735,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2f9bb0d220c2a62).
 
-- [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10837)
+- [`math\linear\mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13059)
 
   trace of matrix
 
-  **Call shape [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10837):**
+  **Call shape [`glm_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13059):**
 
   ```lm2
   math\linear\cglm\mat4_trace(input_m)
@@ -3751,11 +3751,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d07dff840ae4f726).
 
-- [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10843)
+- [`math\linear\mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13065)
 
   trace of matrix (rotation part)
 
-  **Call shape [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10843):**
+  **Call shape [`glm_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13065):**
 
   ```lm2
   math\linear\cglm\mat4_trace3(input_m)
@@ -3767,11 +3767,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b38c39ce0348e685).
 
-- [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10857)
+- [`math\linear\mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13099)
 
   transpose mat4 and store result in same matrix
 
-  **Call shape [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10857):**
+  **Call shape [`glm_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13099):**
 
   ```lm2
   math\linear\cglm\mat4_transpose(input_m)
@@ -3783,11 +3783,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efc09ea4a688b1ea).
 
-- [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10786)
+- [`math\linear\mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L13028)
 
   transpose mat4 and store in dest
 
-  **Call shape [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10786):**
+  **Call shape [`glm_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L13028):**
 
   ```lm2
   math\linear\cglm\mat4_transpose_to(input_m input_dest)
@@ -3799,11 +3799,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f2135b132e66b19).
 
-- [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10920)
+- [`math\linear\mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13162)
 
   copy all members of [mat] to [dest]
 
-  **Call shape [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10920):**
+  **Call shape [`glm_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13162):**
 
   ```lm2
   math\linear\cglm\mat4_ucopy(input_mat input_dest)
@@ -3815,11 +3815,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efa85cefd03e3092).
 
-- [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10973)
+- [`math\linear\mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L13215)
 
   make given matrix zero.
 
-  **Call shape [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10973):**
+  **Call shape [`glm_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L13215):**
 
   ```lm2
   math\linear\cglm\mat4_zero(input_mat)
@@ -3831,11 +3831,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12bfb98b76ecff09).
 
-- [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23014)
+- [`math\linear\pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20782)
 
   define a picking region
 
-  **Call shape [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23014):**
+  **Call shape [`glm_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20782):**
 
   ```lm2
   math\linear\cglm\pickmatrix(input_center input_size input_vp input_dest)
@@ -3847,9 +3847,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_df0278646d179916).
 
-- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867)
+- [`math\linear\glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13109)
 
-  **Call shape [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L10867):**
+  **Call shape [`glmc_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13109):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_copy(input_mat input_dest)
@@ -3861,9 +3861,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3213789def1336b3).
 
-- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929)
+- [`math\linear\glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13171)
 
-  **Call shape [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L10929):**
+  **Call shape [`glmc_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13171):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_det(input_mat)
@@ -3875,9 +3875,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bdabbf5d261364c6).
 
-- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949)
+- [`math\linear\glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L13191)
 
-  **Call shape [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L10949):**
+  **Call shape [`glmc_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L13191):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_identity(input_mat)
@@ -3889,9 +3889,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a30d7bdaa044b41).
 
-- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994)
+- [`math\linear\glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18704)
 
-  **Call shape [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L17994):**
+  **Call shape [`glmc_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18704):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_identity_array(input_mat input_count)
@@ -3903,9 +3903,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c896128b3ac1588).
 
-- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493)
+- [`math\linear\glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16889)
 
-  **Call shape [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19493):**
+  **Call shape [`glmc_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L16889):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_ins3(input_mat input_dest)
@@ -3917,9 +3917,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d96d2043e94ead5b).
 
-- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873)
+- [`math\linear\glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13115)
 
-  **Call shape [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L10873):**
+  **Call shape [`glmc_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13115):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_inv(input_mat input_dest)
@@ -3931,9 +3931,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a73f0eddbc6b3015).
 
-- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879)
+- [`math\linear\glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13121)
 
-  **Call shape [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L10879):**
+  **Call shape [`glmc_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13121):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_inv_fast(input_mat input_dest)
@@ -3945,9 +3945,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_80c9827f779ecbd5).
 
-- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885)
+- [`math\linear\glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L13127)
 
-  **Call shape [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L10885):**
+  **Call shape [`glmc_mat4_inv_precise`](../../docs/core_catalog/bindings/math.lm2#L13127):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_inv_precise(input_mat input_dest)
@@ -3959,9 +3959,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b82f9a839cc2f52a).
 
-- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164)
+- [`math\linear\glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13837)
 
-  **Call shape [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L18164):**
+  **Call shape [`glmc_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L13837):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_make(input_src input_dest)
@@ -3973,9 +3973,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6498661a64de2cfe).
 
-- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730)
+- [`math\linear\glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12972)
 
-  **Call shape [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L10730):**
+  **Call shape [`glmc_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L12972):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_mul(input_m1 input_m2 input_dest)
@@ -3987,9 +3987,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a2f5f2d3ef418d1).
 
-- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014)
+- [`math\linear\glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18685)
 
-  **Call shape [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18014):**
+  **Call shape [`glmc_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18685):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_mulN(input_matrices input_len input_dest)
@@ -4001,9 +4001,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4cacc0a6447e835d).
 
-- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232)
+- [`math\linear\glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19042)
 
-  **Call shape [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L21232):**
+  **Call shape [`glmc_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19042):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_mulv(input_m input_v input_dest)
@@ -4015,9 +4015,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db52befa28de7620).
 
-- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186)
+- [`math\linear\glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18888)
 
-  **Call shape [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L21186):**
+  **Call shape [`glmc_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L18888):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_mulv3(input_m input_v input_last input_dest)
@@ -4029,9 +4029,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d682f19e481a33ca).
 
-- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896)
+- [`math\linear\glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18631)
 
-  **Call shape [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L20896):**
+  **Call shape [`glmc_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L18631):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_pick3(input_mat input_dest)
@@ -4043,9 +4043,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5699a557d462ccc).
 
-- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902)
+- [`math\linear\glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18637)
 
-  **Call shape [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L20902):**
+  **Call shape [`glmc_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L18637):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_pick3t(input_mat input_dest)
@@ -4057,9 +4057,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3efd4daa396ab53).
 
-- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246)
+- [`math\linear\glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17498)
 
-  **Call shape [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L20246):**
+  **Call shape [`glmc_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L17498):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_print(input_matrix input_ostream)
@@ -4071,9 +4071,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40a4b9ff625188bc).
 
-- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436)
+- [`math\linear\glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23850)
 
-  **Call shape [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25436):**
+  **Call shape [`glmc_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L23850):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_rmc(input_r input_m input_c)
@@ -4085,9 +4085,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a10cc9eb078f1c4e).
 
-- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353)
+- [`math\linear\glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17537)
 
-  **Call shape [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L21353):**
+  **Call shape [`glmc_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L17537):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_scale(input_m input_s)
@@ -4099,9 +4099,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_428e2320b986de07).
 
-- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359)
+- [`math\linear\glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17543)
 
-  **Call shape [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L21359):**
+  **Call shape [`glmc_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L17543):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_scale_p(input_m input_s)
@@ -4113,9 +4113,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa6bdb924b2f1511).
 
-- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811)
+- [`math\linear\glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18592)
 
-  **Call shape [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L21811):**
+  **Call shape [`glmc_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L18592):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_swap_col(input_mat input_col1 input_col2)
@@ -4127,9 +4127,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33321eeebb3119f4).
 
-- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831)
+- [`math\linear\glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18612)
 
-  **Call shape [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L21831):**
+  **Call shape [`glmc_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L18612):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_swap_row(input_mat input_row1 input_row2)
@@ -4141,9 +4141,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8acca9b7a7a1e82).
 
-- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379)
+- [`math\linear\glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L14241)
 
-  **Call shape [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L27379):**
+  **Call shape [`glmc_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L14241):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_textrans(input_sx input_sy input_rot input_tx input_ty input_dest)
@@ -4155,9 +4155,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3047d557bed9743).
 
-- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826)
+- [`math\linear\glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13048)
 
-  **Call shape [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L10826):**
+  **Call shape [`glmc_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13048):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_trace(input_m)
@@ -4169,9 +4169,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aedf7fd8481f08bb).
 
-- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831)
+- [`math\linear\glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13053)
 
-  **Call shape [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L10831):**
+  **Call shape [`glmc_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13053):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_trace3(input_m)
@@ -4183,9 +4183,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_90d3ea895843d49a).
 
-- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851)
+- [`math\linear\glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13093)
 
-  **Call shape [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L10851):**
+  **Call shape [`glmc_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13093):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_transpose(input_m)
@@ -4197,9 +4197,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ab2824c086d3789).
 
-- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779)
+- [`math\linear\glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L13021)
 
-  **Call shape [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L10779):**
+  **Call shape [`glmc_mat4_transpose_to`](../../docs/core_catalog/bindings/math.lm2#L13021):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_transpose_to(input_m input_dest)
@@ -4211,11 +4211,11 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9eeb2a24b86b8ffb).
 
-- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10892)
+- [`math\linear\glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13134)
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L10892):**
+  **Call shape [`glmc_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13134):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_ucopy(input_mat input_dest)
@@ -4227,9 +4227,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d2de2f948e8e56c).
 
-- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954)
+- [`math\linear\glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L13196)
 
-  **Call shape [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L10954):**
+  **Call shape [`glmc_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L13196):**
 
   ```lm2
   math\linear\cglm\glmc_mat4_zero(input_mat)
@@ -4241,9 +4241,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01c42f042c6e41b3).
 
-- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005)
+- [`math\linear\glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20773)
 
-  **Call shape [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L23005):**
+  **Call shape [`glmc_pickmatrix`](../../docs/core_catalog/bindings/math.lm2#L20773):**
 
   ```lm2
   math\linear\cglm\glmc_pickmatrix(input_center input_size input_vp input_dest)
@@ -4255,9 +4255,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_249d66d86f0357b2).
 
-- [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787)
+- [`math\linear\glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L9051)
 
-  **Call shape [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L7787):**
+  **Call shape [`glms_mat4_`](../../docs/core_catalog/bindings/math.lm2#L9051):**
 
   ```lm2
   math\linear\cglm\glms_mat4_(input_arg1)
@@ -4269,9 +4269,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_895e1970b4127dfc).
 
-- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196)
+- [`math\linear\glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13468)
 
-  **Call shape [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L11196):**
+  **Call shape [`glms_mat4_copy`](../../docs/core_catalog/bindings/math.lm2#L13468):**
 
   ```lm2
   math\linear\cglm\glms_mat4_copy(input_mat)
@@ -4279,13 +4279,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L93)
+  Source: [mat4.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L93) · [mat4.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L88)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_120c9b077cc7a096).
 
-- [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234)
+- [`math\linear\glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13492)
 
-  **Call shape [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L11234):**
+  **Call shape [`glms_mat4_det`](../../docs/core_catalog/bindings/math.lm2#L13492):**
 
   ```lm2
   math\linear\cglm\glms_mat4_det(input_mat)
@@ -4293,13 +4293,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L376)
+  Source: [mat4.h:376](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L376) · [mat4.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L370)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_297fca80c2e428b8).
 
-- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736)
+- [`math\linear\glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24934)
 
-  **Call shape [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L27736):**
+  **Call shape [`glms_mat4_identity`](../../docs/core_catalog/bindings/math.lm2#L24934):**
 
   ```lm2
   math\linear\cglm\glms_mat4_identity()
@@ -4311,9 +4311,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2cdb806c8a617b5).
 
-- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033)
+- [`math\linear\glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19883)
 
-  **Call shape [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L18033):**
+  **Call shape [`glms_mat4_identity_array`](../../docs/core_catalog/bindings/math.lm2#L19883):**
 
   ```lm2
   math\linear\cglm\glms_mat4_identity_array(input_mat input_count)
@@ -4321,13 +4321,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L131)
+  Source: [mat4.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L131) · [mat4.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72d717c85b91e357).
 
-- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873)
+- [`math\linear\glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L17198)
 
-  **Call shape [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L19873):**
+  **Call shape [`glms_mat4_ins3`](../../docs/core_catalog/bindings/math.lm2#L17198):**
 
   ```lm2
   math\linear\cglm\glms_mat4_ins3(input_mat input_dest)
@@ -4335,13 +4335,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:192](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L192)
+  Source: [mat4.h:192](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L192) · [mat4.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8ebf636080c57cc).
 
-- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201)
+- [`math\linear\glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13473)
 
-  **Call shape [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L11201):**
+  **Call shape [`glms_mat4_inv`](../../docs/core_catalog/bindings/math.lm2#L13473):**
 
   ```lm2
   math\linear\cglm\glms_mat4_inv(input_mat)
@@ -4349,13 +4349,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:388](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L388)
+  Source: [mat4.h:388](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L388) · [mat4.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L383)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96bdb9c393e6d4db).
 
-- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206)
+- [`math\linear\glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13478)
 
-  **Call shape [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L11206):**
+  **Call shape [`glms_mat4_inv_fast`](../../docs/core_catalog/bindings/math.lm2#L13478):**
 
   ```lm2
   math\linear\cglm\glms_mat4_inv_fast(input_mat)
@@ -4363,13 +4363,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:408](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L408)
+  Source: [mat4.h:408](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L408) · [mat4.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7375195aa6bea46).
 
-- [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604)
+- [`math\linear\glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9122)
 
-  **Call shape [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9604):**
+  **Call shape [`glms_mat4_make`](../../docs/core_catalog/bindings/math.lm2#L9122):**
 
   ```lm2
   math\linear\cglm\glms_mat4_make(input_src)
@@ -4377,13 +4377,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:472](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L472)
+  Source: [mat4.h:472](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L472) · [mat4.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c29bd63e98c87a5).
 
-- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119)
+- [`math\linear\glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13391)
 
-  **Call shape [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L11119):**
+  **Call shape [`glms_mat4_mul`](../../docs/core_catalog/bindings/math.lm2#L13391):**
 
   ```lm2
   math\linear\cglm\glms_mat4_mul(input_m1 input_m2)
@@ -4391,13 +4391,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L213)
+  Source: [mat4.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L213) · [mat4.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0443a9e23c4f96b0).
 
-- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045)
+- [`math\linear\glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19871)
 
-  **Call shape [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L18045):**
+  **Call shape [`glms_mat4_mulN`](../../docs/core_catalog/bindings/math.lm2#L19871):**
 
   ```lm2
   math\linear\cglm\glms_mat4_mulN(input_matrices input_len)
@@ -4405,13 +4405,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:240](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L240)
+  Source: [mat4.h:240](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L240) · [mat4.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_815a05a8d935e49f).
 
-- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348)
+- [`math\linear\glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19982)
 
-  **Call shape [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L22348):**
+  **Call shape [`glms_mat4_mulv`](../../docs/core_catalog/bindings/math.lm2#L19982):**
 
   ```lm2
   math\linear\cglm\glms_mat4_mulv(input_m input_v)
@@ -4419,13 +4419,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L260)
+  Source: [mat4.h:260](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L260) · [mat4.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L254)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b431a7ae01ffc8a2).
 
-- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308)
+- [`math\linear\glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19941)
 
-  **Call shape [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L22308):**
+  **Call shape [`glms_mat4_mulv3`](../../docs/core_catalog/bindings/math.lm2#L19941):**
 
   ```lm2
   math\linear\cglm\glms_mat4_mulv3(input_m input_v input_last)
@@ -4433,13 +4433,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:316](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L316)
+  Source: [mat4.h:316](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L316) · [mat4.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_652925a7498585a0).
 
-- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220)
+- [`math\linear\glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13501)
 
-  **Call shape [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L11220):**
+  **Call shape [`glms_mat4_pick3`](../../docs/core_catalog/bindings/math.lm2#L13501):**
 
   ```lm2
   math\linear\cglm\glms_mat4_pick3(input_mat)
@@ -4447,13 +4447,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L161)
+  Source: [mat4.h:161](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L161) · [mat4.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L156)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed352ec5fa8723dd).
 
-- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225)
+- [`math\linear\glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13506)
 
-  **Call shape [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L11225):**
+  **Call shape [`glms_mat4_pick3t`](../../docs/core_catalog/bindings/math.lm2#L13506):**
 
   ```lm2
   math\linear\cglm\glms_mat4_pick3t(input_mat)
@@ -4461,15 +4461,15 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L177)
+  Source: [mat4.h:177](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L177) · [mat4.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b829653aab7cb700).
 
-- [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L21854)
+- [`math\linear\glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L19145)
 
   Functions: CGLM_INLINE void glms_mat4_print(mat4s matrix, FILE *ostream); CGLM_INLINE void glms_mat3_print(mat3s matrix, FILE *ostream); CGLM_INLINE void glms_vec4_print(vec4s vec, FILE *ostream); CGLM_INLINE void glms_ivec4_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec3_print(vec3s vec, FILE *ostream); CGLM_INLINE void glms_ivec3_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_vec2_print(vec2s vec, FILE *ostream); CGLM_INLINE void glms_ivec2_print(ivec3s vec, FILE *ostream); CGLM_INLINE void glms_versor_print(versor vec, FILE *ostream); CGLM_INLINE void glms_aabb_print(vec3s bbox[2], const char *tag, FILE *ostream);
 
-  **Call shape [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L21854):**
+  **Call shape [`glms_mat4_print`](../../docs/core_catalog/bindings/math.lm2#L19145):**
 
   ```lm2
   math\linear\cglm\glms_mat4_print(input_matrix input_ostream)
@@ -4481,9 +4481,9 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad4888263904b46e).
 
-- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955)
+- [`math\linear\glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L24302)
 
-  **Call shape [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L25955):**
+  **Call shape [`glms_mat4_rmc`](../../docs/core_catalog/bindings/math.lm2#L24302):**
 
   ```lm2
   math\linear\cglm\glms_mat4_rmc(input_r input_m input_c)
@@ -4491,13 +4491,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:460](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L460)
+  Source: [mat4.h:460](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L460) · [mat4.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_67db02e1e1ebb798).
 
-- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439)
+- [`math\linear\glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L19210)
 
-  **Call shape [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L22439):**
+  **Call shape [`glms_mat4_scale`](../../docs/core_catalog/bindings/math.lm2#L19210):**
 
   ```lm2
   math\linear\cglm\glms_mat4_scale(input_m input_s)
@@ -4505,13 +4505,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L362)
+  Source: [mat4.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L362) · [mat4.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L356)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_749d9187635cb702).
 
-- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445)
+- [`math\linear\glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L19216)
 
-  **Call shape [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L22445):**
+  **Call shape [`glms_mat4_scale_p`](../../docs/core_catalog/bindings/math.lm2#L19216):**
 
   ```lm2
   math\linear\cglm\glms_mat4_scale_p(input_m input_s)
@@ -4519,13 +4519,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:346](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L346)
+  Source: [mat4.h:346](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L346) · [mat4.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a7c6138f7a86567f).
 
-- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711)
+- [`math\linear\glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19829)
 
-  **Call shape [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L22711):**
+  **Call shape [`glms_mat4_swap_col`](../../docs/core_catalog/bindings/math.lm2#L19829):**
 
   ```lm2
   math\linear\cglm\glms_mat4_swap_col(input_mat input_col1 input_col2)
@@ -4533,13 +4533,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:424](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L424)
+  Source: [mat4.h:424](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L424) · [mat4.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe55c4653a45c443).
 
-- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724)
+- [`math\linear\glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19844)
 
-  **Call shape [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L22724):**
+  **Call shape [`glms_mat4_swap_row`](../../docs/core_catalog/bindings/math.lm2#L19844):**
 
   ```lm2
   math\linear\cglm\glms_mat4_swap_row(input_mat input_row1 input_row2)
@@ -4547,13 +4547,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:439](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L439)
+  Source: [mat4.h:439](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L439) · [mat4.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72e29cba8eed1c2b).
 
-- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323)
+- [`math\linear\glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9822)
 
-  **Call shape [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L16323):**
+  **Call shape [`glms_mat4_textrans`](../../docs/core_catalog/bindings/math.lm2#L9822):**
 
   ```lm2
   math\linear\cglm\glms_mat4_textrans(input_sx input_sy input_rot input_tx input_ty)
@@ -4561,13 +4561,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:490](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L490)
+  Source: [mat4.h:490](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L490) · [mat4.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f6142efb7075361c).
 
-- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182)
+- [`math\linear\glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13427)
 
-  **Call shape [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L11182):**
+  **Call shape [`glms_mat4_trace`](../../docs/core_catalog/bindings/math.lm2#L13427):**
 
   ```lm2
   math\linear\cglm\glms_mat4_trace(input_m)
@@ -4575,13 +4575,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:275](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L275)
+  Source: [mat4.h:275](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L275) · [mat4.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93126aa0c10451a8).
 
-- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187)
+- [`math\linear\glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13432)
 
-  **Call shape [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L11187):**
+  **Call shape [`glms_mat4_trace3`](../../docs/core_catalog/bindings/math.lm2#L13432):**
 
   ```lm2
   math\linear\cglm\glms_mat4_trace3(input_m)
@@ -4589,13 +4589,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:288](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L288)
+  Source: [mat4.h:288](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L288) · [mat4.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a7231b863ac1f01).
 
-- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108)
+- [`math\linear\glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13380)
 
-  **Call shape [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L11108):**
+  **Call shape [`glms_mat4_transpose`](../../docs/core_catalog/bindings/math.lm2#L13380):**
 
   ```lm2
   math\linear\cglm\glms_mat4_transpose(input_m)
@@ -4603,13 +4603,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L330)
+  Source: [mat4.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L330) · [mat4.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L325)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04c4444955d0a31b).
 
-- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211)
+- [`math\linear\glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13483)
 
-  **Call shape [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L11211):**
+  **Call shape [`glms_mat4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L13483):**
 
   ```lm2
   math\linear\cglm\glms_mat4_ucopy(input_mat)
@@ -4617,13 +4617,13 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Call shape forwarding already initialized native input values into the adapter DATA. The input_ names stand for values of the exact types listed above; they do not allocate resources or establish pointer lifetimes.
 
-  Source: [mat4.h:79](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L79)
+  Source: [mat4.h:79](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4.h#L79) · [mat4.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cglm/include/cglm/struct/mat4.h#L74)
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a6e8840ba194874).
 
-- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741)
+- [`math\linear\glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24939)
 
-  **Call shape [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L27741):**
+  **Call shape [`glms_mat4_zero`](../../docs/core_catalog/bindings/math.lm2#L24939):**
 
   ```lm2
   math\linear\cglm\glms_mat4_zero()

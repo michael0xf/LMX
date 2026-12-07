@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
-| `connect_token` | `c.lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028` | — |
+| `client` | `@cn_client_t` | — |
+| `connect_token` | `const_uint8_t_ptr` | — |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 cn_result_t cn_client_connect ( cn_client_t * client , const uint8_t * connect_token )
@@ -24,7 +26,7 @@ The client will make an attempt to connect to all servers listed in the connect 
 
 **Native result:** `cn_result_t`.
 
-**Call shape [`cn_client_connect`](../net.lm2#L2935):**
+**Call shape [`cn_client_connect`](../net.lm2#L3825):**
 
 ```lm2
 net\cute_net\cn_client_connect(input_client input_connect_token)
@@ -42,10 +44,12 @@ Source: [cute_net.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `port` | `c.uint16_t` | Port for opening a UDP socket. |
-| `application_id` | `c.uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_server_create`. |
-| `use_ipv6` | `c.bool` | Whether or not the socket should turn on ipv6. Some users will not have ipv6 enabled, so this defaults to false. |
+| `port` | `uint16_t` | Port for opening a UDP socket. |
+| `application_id` | `uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_server_create`. |
+| `use_ipv6` | `native_bool` | Whether or not the socket should turn on ipv6. Some users will not have ipv6 enabled, so this defaults to false. |
 | `user_allocator_context` | `@` | Used for custom allocators, this can be set to NULL. |
+
+**LMX result type:** `@cn_client_t`.
 
 ```c
 cn_client_t * cn_client_create ( uint16_t port , uint64_t application_id , bool use_ipv6 , void * user_allocator_context )
@@ -53,7 +57,7 @@ cn_client_t * cn_client_create ( uint16_t port , uint64_t application_id , bool 
 
 **Native result:** `cn_client_t *`.
 
-**Call shape [`cn_client_create`](../net.lm2#L2873):**
+**Call shape [`cn_client_create`](../net.lm2#L4100):**
 
 ```lm2
 net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
@@ -71,7 +75,7 @@ Source: [cute_net.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 
 ```c
 void cn_client_destroy ( cn_client_t * client )
@@ -79,7 +83,7 @@ void cn_client_destroy ( cn_client_t * client )
 
 **Native result:** `void`.
 
-**Call shape [`cn_client_destroy`](../net.lm2#L3242):**
+**Call shape [`cn_client_destroy`](../net.lm2#L4192):**
 
 ```lm2
 net\cute_net\cn_client_destroy(input_client)
@@ -99,7 +103,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 
 ```c
 void cn_client_disconnect ( cn_client_t * client )
@@ -107,7 +111,7 @@ void cn_client_disconnect ( cn_client_t * client )
 
 **Native result:** `void`.
 
-**Call shape [`cn_client_disconnect`](../net.lm2#L3247):**
+**Call shape [`cn_client_disconnect`](../net.lm2#L4197):**
 
 ```lm2
 net\cute_net\cn_client_disconnect(input_client)
@@ -127,7 +131,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 | `latency` | `double` | — |
 | `jitter` | `double` | — |
 | `drop_chance` | `double` | — |
@@ -139,7 +143,7 @@ void cn_client_enable_network_simulator ( cn_client_t * client , double latency 
 
 **Native result:** `void`.
 
-**Call shape [`cn_client_enable_network_simulator`](../net.lm2#L2984):**
+**Call shape [`cn_client_enable_network_simulator`](../net.lm2#L3860):**
 
 ```lm2
 net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
@@ -159,7 +163,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 | `packet` | `@` | — |
 
 ```c
@@ -168,7 +172,7 @@ void cn_client_free_packet ( cn_client_t * client , void * packet )
 
 **Native result:** `void`.
 
-**Call shape [`cn_client_free_packet`](../net.lm2#L2995):**
+**Call shape [`cn_client_free_packet`](../net.lm2#L3885):**
 
 ```lm2
 net\cute_net\cn_client_free_packet(input_client input_packet)
@@ -188,7 +192,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_client_get_incoming_kbps_estimate ( cn_client_t * client )
@@ -196,7 +202,7 @@ float cn_client_get_incoming_kbps_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape [`cn_client_get_incoming_kbps_estimate`](../net.lm2#L3219):**
+**Call shape [`cn_client_get_incoming_kbps_estimate`](../net.lm2#L4169):**
 
 ```lm2
 net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
@@ -216,7 +222,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_client_get_outgoing_kbps_estimate ( cn_client_t * client )
@@ -224,7 +232,7 @@ float cn_client_get_outgoing_kbps_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape [`cn_client_get_outgoing_kbps_estimate`](../net.lm2#L3224):**
+**Call shape [`cn_client_get_outgoing_kbps_estimate`](../net.lm2#L4174):**
 
 ```lm2
 net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
@@ -244,7 +252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_client_get_packet_loss_estimate ( cn_client_t * client )
@@ -252,7 +262,7 @@ float cn_client_get_packet_loss_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape [`cn_client_get_packet_loss_estimate`](../net.lm2#L3229):**
+**Call shape [`cn_client_get_packet_loss_estimate`](../net.lm2#L4179):**
 
 ```lm2
 net\cute_net\cn_client_get_packet_loss_estimate(input_client)
@@ -272,7 +282,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_client_get_rtt_estimate ( cn_client_t * client )
@@ -280,7 +292,7 @@ float cn_client_get_rtt_estimate ( cn_client_t * client )
 
 **Native result:** `float`.
 
-**Call shape [`cn_client_get_rtt_estimate`](../net.lm2#L3234):**
+**Call shape [`cn_client_get_rtt_estimate`](../net.lm2#L4184):**
 
 ```lm2
 net\cute_net\cn_client_get_rtt_estimate(input_client)
@@ -300,10 +312,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 | `packet` | `@@` | — |
 | `size` | `@int` | — |
-| `was_sent_reliably` | `@c.bool` | — |
+| `was_sent_reliably` | `@native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cn_client_pop_packet ( cn_client_t * client , void * * packet , int * size , bool * was_sent_reliably )
@@ -313,7 +327,7 @@ Returns a packet from the server if one is available. You must free this packet 
 
 **Native result:** `bool`.
 
-**Call shape [`cn_client_pop_packet`](../net.lm2#L3013):**
+**Call shape [`cn_client_pop_packet`](../net.lm2#L3903):**
 
 ```lm2
 net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was_sent_reliably)
@@ -331,10 +345,12 @@ Source: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
-| `packet` | `c.lmx_bundles_extra_cute_net_readonly_void_50e731fb00` | — |
+| `client` | `@cn_client_t` | — |
+| `packet` | `const_void_ptr` | — |
 | `size` | `int` | — |
-| `send_reliably` | `c.bool` | — |
+| `send_reliably` | `native_bool` | — |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int size , bool send_reliably )
@@ -365,7 +381,7 @@ packet for every 16 received.
 
 **Native result:** `cn_result_t`.
 
-**Call shape [`cn_client_send`](../net.lm2#L2953):**
+**Call shape [`cn_client_send`](../net.lm2#L3843):**
 
 ```lm2
 net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
@@ -383,7 +399,9 @@ Source: [cute_net.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `c.lmx_bundles_extra_cute_net_readonly_cn_client_t_d1612b2d88` | — |
+| `client` | `@const_cn_client_t` | — |
+
+**LMX result type:** `cn_client_state_t`.
 
 ```c
 cn_client_state_t cn_client_state_get ( const cn_client_t * client )
@@ -391,7 +409,7 @@ cn_client_state_t cn_client_state_get ( const cn_client_t * client )
 
 **Native result:** `cn_client_state_t`.
 
-**Call shape [`cn_client_state_get`](../net.lm2#L2844):**
+**Call shape [`cn_client_state_get`](../net.lm2#L4221):**
 
 ```lm2
 net\cute_net\cn_client_state_get(input_client)
@@ -411,7 +429,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `state` | `c.cn_client_state_t` | — |
+| `state` | `cn_client_state_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * cn_client_state_string ( cn_client_state_t state )
@@ -419,7 +439,7 @@ const char * cn_client_state_string ( cn_client_state_t state )
 
 **Native result:** `const char *`.
 
-**Call shape [`cn_client_state_string`](../net.lm2#L2792):**
+**Call shape [`cn_client_state_string`](../net.lm2#L3622):**
 
 ```lm2
 net\cute_net\cn_client_state_string(input_state)
@@ -439,9 +459,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `client` | `@c.cn_client_t` | — |
+| `client` | `@cn_client_t` | — |
 | `dt` | `double` | — |
-| `current_time` | `c.uint64_t` | — |
+| `current_time` | `uint64_t` | — |
 
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
@@ -451,7 +471,7 @@ You should call this one per game loop after calling `cn_client_connect`.
 
 **Native result:** `void`.
 
-**Call shape [`cn_client_update`](../net.lm2#L2967):**
+**Call shape [`cn_client_update`](../net.lm2#L3874):**
 
 ```lm2
 net\cute_net\cn_client_update(input_client input_dt input_current_time)
@@ -468,6 +488,8 @@ Source: [cute_net.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ### Arguments
 
 The C declaration does not specify an argument prototype.
+
+**LMX result type:** `cn_crypto_key_t`.
 
 ```c
 cn_crypto_key_t cn_crypto_generate_key ( )
@@ -500,7 +522,7 @@ Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
 **Native result:** `void`.
 
-**Call shape [`cn_crypto_random_bytes`](../net.lm2#L2919):**
+**Call shape [`cn_crypto_random_bytes`](../net.lm2#L3809):**
 
 ```lm2
 net\cute_net\cn_crypto_random_bytes(input_data input_byte_count)
@@ -518,8 +540,8 @@ Source: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `public_key` | `@c.cn_crypto_sign_public_t` | — |
-| `secret_key` | `@c.cn_crypto_sign_secret_t` | — |
+| `public_key` | `@cn_crypto_sign_public_t` | — |
+| `secret_key` | `@cn_crypto_sign_secret_t` | — |
 
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
@@ -529,7 +551,7 @@ Generates a cryptographically secure keypair, used for facilitating connect toke
 
 **Native result:** `void`.
 
-**Call shape [`cn_crypto_sign_keygen`](../net.lm2#L3025):**
+**Call shape [`cn_crypto_sign_keygen`](../net.lm2#L3915):**
 
 ```lm2
 net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
@@ -547,8 +569,10 @@ Source: [cute_net.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.cn_endpoint_t` | — |
-| `b` | `c.cn_endpoint_t` | — |
+| `a` | `cn_endpoint_t` | — |
+| `b` | `cn_endpoint_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )
@@ -556,7 +580,7 @@ int cn_endpoint_equals ( cn_endpoint_t a , cn_endpoint_t b )
 
 **Native result:** `int`.
 
-**Call shape [`cn_endpoint_equals`](../net.lm2#L2804):**
+**Call shape [`cn_endpoint_equals`](../net.lm2#L3684):**
 
 ```lm2
 net\cute_net\cn_endpoint_equals(input_a input_b)
@@ -576,8 +600,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `@c.cn_endpoint_t` | — |
-| `address_and_port_string` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
+| `endpoint` | `@cn_endpoint_t` | — |
+| `address_and_port_string` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int cn_endpoint_init ( cn_endpoint_t * endpoint , const char * address_and_port_string )
@@ -585,7 +611,7 @@ int cn_endpoint_init ( cn_endpoint_t * endpoint , const char * address_and_port_
 
 **Native result:** `int`.
 
-**Call shape [`cn_endpoint_init`](../net.lm2#L3037):**
+**Call shape [`cn_endpoint_init`](../net.lm2#L3927):**
 
 ```lm2
 net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
@@ -605,7 +631,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `endpoint` | `c.cn_endpoint_t` | — |
+| `endpoint` | `cn_endpoint_t` | — |
 | `buffer` | `@char` | — |
 | `buffer_size` | `int` | — |
 
@@ -615,7 +641,7 @@ void cn_endpoint_to_string ( cn_endpoint_t endpoint , char * buffer , int buffer
 
 **Native result:** `void`.
 
-**Call shape [`cn_endpoint_to_string`](../net.lm2#L2857):**
+**Call shape [`cn_endpoint_to_string`](../net.lm2#L3797):**
 
 ```lm2
 net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size)
@@ -635,7 +661,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `details` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
+| `details` | `const_char_ptr` | — |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 CN_INLINE cn_result_t cn_error_failure ( const char * details )
@@ -643,7 +671,7 @@ CN_INLINE cn_result_t cn_error_failure ( const char * details )
 
 **Native result:** `CN_INLINE cn_result_t`.
 
-**Call shape [`cn_error_failure`](../net.lm2#L2834):**
+**Call shape [`cn_error_failure`](../net.lm2#L3754):**
 
 ```lm2
 net\cute_net\cn_error_failure(input_details)
@@ -663,13 +691,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `cn_result_t`.
+
 ```c
 CN_INLINE cn_result_t cn_error_success ( void )
 ```
 
 **Native result:** `CN_INLINE cn_result_t`.
 
-**Call shape [`cn_error_success`](../net.lm2#L3201):**
+**Call shape [`cn_error_success`](../net.lm2#L4151):**
 
 ```lm2
 net\cute_net\cn_error_success()
@@ -689,18 +719,20 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `application_id` | `c.uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_client_create` and `cn_server_create`. |
-| `creation_timestamp` | `c.uint64_t` | A unix timestamp of the current time. |
-| `client_to_server_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_key_t_7c1fbc333d` | A unique key for this connect token for the client to encrypt packets, and server to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
-| `server_to_client_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_key_t_7c1fbc333d` | A unique key for this connect token for the server to encrypt packets, and the client to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
-| `expiration_timestamp` | `c.uint64_t` | A unix timestamp for when this connect token expires and becomes invalid. |
-| `handshake_timeout` | `c.uint32_t` | The number of seconds the connection will stay alive during the handshake process before the client and server reject the handshake process as failed. |
+| `application_id` | `uint64_t` | A unique number to identify your game, can be whatever value you like. This must be the same number as in `cn_client_create` and `cn_server_create`. |
+| `creation_timestamp` | `uint64_t` | A unix timestamp of the current time. |
+| `client_to_server_key` | `@const_cn_crypto_key_t` | A unique key for this connect token for the client to encrypt packets, and server to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
+| `server_to_client_key` | `@const_cn_crypto_key_t` | A unique key for this connect token for the server to encrypt packets, and the client to decrypt packets. This can be generated with `cn_crypto_generate_key` on your web service. |
+| `expiration_timestamp` | `uint64_t` | A unix timestamp for when this connect token expires and becomes invalid. |
+| `handshake_timeout` | `uint32_t` | The number of seconds the connection will stay alive during the handshake process before the client and server reject the handshake process as failed. |
 | `address_count` | `int` | Must be from 1 to 32 (inclusive). The number of addresses in `address_list`. |
-| `address_list` | `c.lmx_bundles_extra_cute_net_readonly_char_a3d2b0426a` | A list of game servers the client can try connecting to, of length `address_count`. |
-| `client_id` | `c.uint64_t` | The unique client identifier. |
-| `user_data` | `c.lmx_bundles_extra_cute_net_readonly_uint8_t_343aafd028` | Optional buffer of data of `CN_CONNECT_TOKEN_USER_DATA_SIZE` (256) bytes. Can be NULL. |
-| `shared_secret_key` | `c.lmx_bundles_extra_cute_net_readonly_cn_crypto_sign_secret_t_52f9a32004` | Only your webservice and game servers know this key. |
-| `token_ptr_out` | `@c.uint8_t` | Pointer to your buffer, should be `CN_CONNECT_TOKEN_SIZE` bytes large. |
+| `address_list` | `const_char_ptr_ptr` | A list of game servers the client can try connecting to, of length `address_count`. |
+| `client_id` | `uint64_t` | The unique client identifier. |
+| `user_data` | `const_uint8_t_ptr` | Optional buffer of data of `CN_CONNECT_TOKEN_USER_DATA_SIZE` (256) bytes. Can be NULL. |
+| `shared_secret_key` | `@const_cn_crypto_sign_secret_t` | Only your webservice and game servers know this key. |
+| `token_ptr_out` | `@uint8_t` | Pointer to your buffer, should be `CN_CONNECT_TOKEN_SIZE` bytes large. |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 cn_result_t cn_generate_connect_token ( uint64_t application_id , uint64_t creation_timestamp , const cn_crypto_key_t * client_to_server_key , const cn_crypto_key_t * server_to_client_key , uint64_t expiration_timestamp , uint32_t handshake_timeout , int address_count , const char * * address_list , uint64_t client_id , const uint8_t * user_data , const cn_crypto_sign_secret_t * shared_secret_key , uint8_t * token_ptr_out )
@@ -722,7 +754,7 @@ new one and distribute it to your webservice and game servers.
 
 **Native result:** `cn_result_t`.
 
-**Call shape [`cn_generate_connect_token`](../net.lm2#L2907):**
+**Call shape [`cn_generate_connect_token`](../net.lm2#L4142):**
 
 ```lm2
 net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
@@ -740,7 +772,9 @@ Source: [cute_net.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `c.cn_result_t` | — |
+| `result` | `cn_result_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 CN_INLINE bool cn_is_error ( cn_result_t result )
@@ -748,7 +782,7 @@ CN_INLINE bool cn_is_error ( cn_result_t result )
 
 **Native result:** `CN_INLINE bool`.
 
-**Call shape [`cn_is_error`](../net.lm2#L2814):**
+**Call shape [`cn_is_error`](../net.lm2#L3704):**
 
 ```lm2
 net\cute_net\cn_is_error(input_result)
@@ -768,13 +802,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `cn_server_config_t`.
+
 ```c
 CN_INLINE cn_server_config_t cn_server_config_defaults ( void )
 ```
 
 **Native result:** `CN_INLINE cn_server_config_t`.
 
-**Call shape [`cn_server_config_defaults`](../net.lm2#L3209):**
+**Call shape [`cn_server_config_defaults`](../net.lm2#L4159):**
 
 ```lm2
 net\cute_net\cn_server_config_defaults()
@@ -794,7 +830,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `config` | `c.cn_server_config_t` | — |
+| `config` | `cn_server_config_t` | — |
+
+**LMX result type:** `@cn_server_t`.
 
 ```c
 cn_server_t * cn_server_create ( cn_server_config_t config )
@@ -802,7 +840,7 @@ cn_server_t * cn_server_create ( cn_server_config_t config )
 
 **Native result:** `cn_server_t *`.
 
-**Call shape [`cn_server_create`](../net.lm2#L2824):**
+**Call shape [`cn_server_create`](../net.lm2#L3724):**
 
 ```lm2
 net\cute_net\cn_server_create(input_config)
@@ -822,7 +860,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 
 ```c
 void cn_server_destroy ( cn_server_t * server )
@@ -830,7 +868,7 @@ void cn_server_destroy ( cn_server_t * server )
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_destroy`](../net.lm2#L3256):**
+**Call shape [`cn_server_destroy`](../net.lm2#L4206):**
 
 ```lm2
 net\cute_net\cn_server_destroy(input_server)
@@ -850,9 +888,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
-| `notify_client` | `c.bool` | — |
+| `notify_client` | `native_bool` | — |
 
 ```c
 void cn_server_disconnect_client ( cn_server_t * server , int client_index , bool notify_client )
@@ -860,7 +898,7 @@ void cn_server_disconnect_client ( cn_server_t * server , int client_index , boo
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_disconnect_client`](../net.lm2#L3165):**
+**Call shape [`cn_server_disconnect_client`](../net.lm2#L4055):**
 
 ```lm2
 net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
@@ -880,7 +918,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `latency` | `double` | — |
 | `jitter` | `double` | — |
 | `drop_chance` | `double` | — |
@@ -892,7 +930,7 @@ void cn_server_enable_network_simulator ( cn_server_t * server , double latency 
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_enable_network_simulator`](../net.lm2#L3111):**
+**Call shape [`cn_server_enable_network_simulator`](../net.lm2#L3988):**
 
 ```lm2
 net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
@@ -912,7 +950,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
 | `data` | `@` | — |
 
@@ -922,7 +960,7 @@ void cn_server_free_packet ( cn_server_t * server , int client_index , void * da
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_free_packet`](../net.lm2#L3178):**
+**Call shape [`cn_server_free_packet`](../net.lm2#L4068):**
 
 ```lm2
 net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
@@ -942,8 +980,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_server_get_incoming_kbps_estimate ( cn_server_t * server , int client_index )
@@ -951,7 +991,7 @@ float cn_server_get_incoming_kbps_estimate ( cn_server_t * server , int client_i
 
 **Native result:** `float`.
 
-**Call shape [`cn_server_get_incoming_kbps_estimate`](../net.lm2#L3134):**
+**Call shape [`cn_server_get_incoming_kbps_estimate`](../net.lm2#L4013):**
 
 ```lm2
 net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
@@ -971,8 +1011,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_server_get_outgoing_kbps_estimate ( cn_server_t * server , int client_index )
@@ -980,7 +1022,7 @@ float cn_server_get_outgoing_kbps_estimate ( cn_server_t * server , int client_i
 
 **Native result:** `float`.
 
-**Call shape [`cn_server_get_outgoing_kbps_estimate`](../net.lm2#L3140):**
+**Call shape [`cn_server_get_outgoing_kbps_estimate`](../net.lm2#L4019):**
 
 ```lm2
 net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
@@ -1000,8 +1042,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_server_get_packet_loss_estimate ( cn_server_t * server , int client_index )
@@ -1009,7 +1053,7 @@ float cn_server_get_packet_loss_estimate ( cn_server_t * server , int client_ind
 
 **Native result:** `float`.
 
-**Call shape [`cn_server_get_packet_loss_estimate`](../net.lm2#L3146):**
+**Call shape [`cn_server_get_packet_loss_estimate`](../net.lm2#L4025):**
 
 ```lm2
 net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
@@ -1029,8 +1073,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
+
+**LMX result type:** `float`.
 
 ```c
 float cn_server_get_rtt_estimate ( cn_server_t * server , int client_index )
@@ -1038,7 +1084,7 @@ float cn_server_get_rtt_estimate ( cn_server_t * server , int client_index )
 
 **Native result:** `float`.
 
-**Call shape [`cn_server_get_rtt_estimate`](../net.lm2#L3152):**
+**Call shape [`cn_server_get_rtt_estimate`](../net.lm2#L4031):**
 
 ```lm2
 net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
@@ -1058,8 +1104,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `client_index` | `int` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cn_server_is_client_connected ( cn_server_t * server , int client_index )
@@ -1067,7 +1115,7 @@ bool cn_server_is_client_connected ( cn_server_t * server , int client_index )
 
 **Native result:** `bool`.
 
-**Call shape [`cn_server_is_client_connected`](../net.lm2#L3123):**
+**Call shape [`cn_server_is_client_connected`](../net.lm2#L4042):**
 
 ```lm2
 net\cute_net\cn_server_is_client_connected(input_server input_client_index)
@@ -1087,8 +1135,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
-| `event` | `@c.cn_server_event_t` | — |
+| `server` | `@cn_server_t` | — |
+| `event` | `@cn_server_event_t` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool cn_server_pop_event ( cn_server_t * server , cn_server_event_t * event )
@@ -1098,7 +1148,7 @@ Server events notify of when a client connects/disconnects, or has sent a payloa
 
 **Native result:** `bool`.
 
-**Call shape [`cn_server_pop_event`](../net.lm2#L3192):**
+**Call shape [`cn_server_pop_event`](../net.lm2#L4082):**
 
 ```lm2
 net\cute_net\cn_server_pop_event(input_server input_event)
@@ -1116,11 +1166,13 @@ Source: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
-| `packet` | `c.lmx_bundles_extra_cute_net_readonly_void_50e731fb00` | — |
+| `server` | `@cn_server_t` | — |
+| `packet` | `const_void_ptr` | — |
 | `size` | `int` | — |
 | `client_index` | `int` | — |
-| `send_reliably` | `c.bool` | — |
+| `send_reliably` | `native_bool` | — |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int size , int client_index , bool send_reliably )
@@ -1151,7 +1203,7 @@ packet for every 16 received.
 
 **Native result:** `cn_result_t`.
 
-**Call shape [`cn_server_send`](../net.lm2#L3081):**
+**Call shape [`cn_server_send`](../net.lm2#L3971):**
 
 ```lm2
 net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
@@ -1169,8 +1221,8 @@ Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
-| `address_and_port` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
+| `server` | `@cn_server_t` | — |
+| `address_and_port` | `const_char_ptr` | — |
 
 ```c
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
@@ -1192,7 +1244,7 @@ For some more info/context you can see the original GitHub issue on this topic: 
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_set_public_ip`](../net.lm2#L3061):**
+**Call shape [`cn_server_set_public_ip`](../net.lm2#L3951):**
 
 ```lm2
 net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
@@ -1210,8 +1262,10 @@ Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
-| `address_and_port` | `c.lmx_bundles_extra_cute_net_readonly_char_0a8a3d609b` | — |
+| `server` | `@cn_server_t` | — |
+| `address_and_port` | `const_char_ptr` | — |
+
+**LMX result type:** `cn_result_t`.
 
 ```c
 cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_port )
@@ -1224,7 +1278,7 @@ be good to also provide a way to connect through ipv4.
 
 **Native result:** `cn_result_t`.
 
-**Call shape [`cn_server_start`](../net.lm2#L3050):**
+**Call shape [`cn_server_start`](../net.lm2#L3940):**
 
 ```lm2
 net\cute_net\cn_server_start(input_server input_address_and_port)
@@ -1242,7 +1296,7 @@ Source: [cute_net.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 
 ```c
 void cn_server_stop ( cn_server_t * server )
@@ -1250,7 +1304,7 @@ void cn_server_stop ( cn_server_t * server )
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_stop`](../net.lm2#L3261):**
+**Call shape [`cn_server_stop`](../net.lm2#L4211):**
 
 ```lm2
 net\cute_net\cn_server_stop(input_server)
@@ -1270,9 +1324,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `server` | `@c.cn_server_t` | — |
+| `server` | `@cn_server_t` | — |
 | `dt` | `double` | — |
-| `current_time` | `c.uint64_t` | — |
+| `current_time` | `uint64_t` | — |
 
 ```c
 void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time )
@@ -1280,7 +1334,7 @@ void cn_server_update ( cn_server_t * server , double dt , uint64_t current_time
 
 **Native result:** `void`.
 
-**Call shape [`cn_server_update`](../net.lm2#L3094):**
+**Call shape [`cn_server_update`](../net.lm2#L4001):**
 
 ```lm2
 net\cute_net\cn_server_update(input_server input_dt input_current_time)

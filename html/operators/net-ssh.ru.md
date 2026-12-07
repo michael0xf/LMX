@@ -12,7 +12,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L24650) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
+| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L29804) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
 
 ## Содержание
 
@@ -37,11 +37,11 @@
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype выбирает назначение callback. Set_last_error записывает в сеанс код errcode и текст errmsg. |
 | `want_reply`, `interval`, `timeout` | want_reply требует ответ на keepalive; interval — секунды между проверками. Set_timeout принимает миллисекунды и 0 отключает тайм-аут. Set_read_timeout принимает секунды; значение ≤ 0 выбирает 60 секунд. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720)
+- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091)
 
   libssh2_keepalive_config()
 
-  **Форма вызова [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L25720):**
+  **Форма вызова [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L31091):**
 
   ```lm2
   net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
@@ -53,11 +53,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_922b44198dec93cf).
 
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513)
+- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713)
 
   libssh2_session_banner_set Установите локальный баннер, который будет использоваться при подтверждении связи с сервером.
 
-  **Форма вызова [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L25513):**
+  **Форма вызова [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30713):**
 
   ```lm2
   net\ssh\libssh2\session_banner_set(input_session input_banner)
@@ -79,11 +79,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d434939f4decbffd).
 
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706)
+- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077)
 
   libssh2_session_callback_set2
 
-  **Форма вызова [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L25706):**
+  **Форма вызова [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L31077):**
 
   ```lm2
   net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
@@ -95,7 +95,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_41d2708655d39350).
 
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591)
+- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962)
 
   libssh2_session_set_blocking
 
@@ -119,7 +119,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L25591):**
+  **Форма вызова [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30962):**
 
   ```lm2
   net\ssh\libssh2\session_set_blocking(input_session input_blocking)
@@ -131,11 +131,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dec40dc1cf20fe86).
 
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645)
+- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001)
 
   libssh2_session_set_last_error
 
-  **Форма вызова [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L25645):**
+  **Форма вызова [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L31001):**
 
   ```lm2
   net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
@@ -147,11 +147,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_08db38349e9ff476).
 
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560)
+- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117)
 
   libssh2_session_set_read_timeout
 
-  **Форма вызова [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L25560):**
+  **Форма вызова [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31117):**
 
   ```lm2
   net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
@@ -163,11 +163,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_206ddc39c1b4d003).
 
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567)
+- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124)
 
   libssh2_session_set_timeout
 
-  **Форма вызова [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L25567):**
+  **Форма вызова [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L31124):**
 
   ```lm2
   net\ssh\libssh2\session_set_timeout(input_session input_timeout)
@@ -190,11 +190,11 @@
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error возвращает текст и его байтовую длину; want_buf выбирает выделенную копию вместо внутреннего указателя. Копию освобождают libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type выбирает категорию алгоритма. prefs задаёт список предпочтений, methods возвращает согласованный алгоритм, supported_algs — массив доступных имён через algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759)
+- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163)
 
   libssh2_keepalive_send()
 
-  **Форма вызова [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L25759):**
+  **Форма вызова [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L31163):**
 
   ```lm2
   net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
@@ -206,11 +206,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b3e06160e6e38e7b).
 
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360)
+- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784)
 
   libssh2_session_abstract Получить pointer на абстрактное свойство.
 
-  **Форма вызова [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L26360):**
+  **Форма вызова [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31784):**
 
   ```lm2
   net\ssh\libssh2\session_abstract(input_session)
@@ -222,11 +222,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_47aa38ff0fa10c0f).
 
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676)
+- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032)
 
   libssh2_session_disconnect_ex
 
-  **Форма вызова [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L25676):**
+  **Форма вызова [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L31032):**
 
   ```lm2
   net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
@@ -238,11 +238,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2a6c5a7294a0702).
 
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691)
+- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062)
 
   libssh2_session_flag
 
-  **Форма вызова [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L25691):**
+  **Форма вызова [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L31062):**
 
   ```lm2
   net\ssh\libssh2\session_flag(input_session input_flag input_value)
@@ -254,7 +254,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b1ea56fab3b87cda).
 
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290)
+- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105)
 
   libssh2_session_handshake
 
@@ -280,7 +280,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L25290):**
+  **Форма вызова [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L31105):**
 
   ```lm2
   net\ssh\libssh2\session_handshake(input_session input_sock)
@@ -292,7 +292,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0f77e79cdd32c328).
 
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303)
+- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711)
 
   libssh2_session_last_errno
 
@@ -316,7 +316,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L26303):**
+  **Форма вызова [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31711):**
 
   ```lm2
   net\ssh\libssh2\session_last_errno(input_session)
@@ -328,7 +328,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3ec512da8f82916d).
 
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808)
+- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193)
 
   libssh2_session_last_error
 
@@ -352,7 +352,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L25808):**
+  **Форма вызова [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L31193):**
 
   ```lm2
   net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
@@ -364,11 +364,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0ce0e800cd9a0091).
 
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659)
+- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015)
 
   libssh2_session_method_pref Установить предпочтительный method
 
-  **Форма вызова [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L25659):**
+  **Форма вызова [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L31015):**
 
   ```lm2
   net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
@@ -380,11 +380,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_719b0229e833d928).
 
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615)
+- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986)
 
   libssh2_session_methods
 
-  **Форма вызова [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L25615):**
+  **Форма вызова [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30986):**
 
   ```lm2
   net\ssh\libssh2\session_methods(input_session input_method_type)
@@ -408,11 +408,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2e7e2cc2bee2615a).
 
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630)
+- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047)
 
   libssh2_session_supported_algs()
 
-  **Форма вызова [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L25630):**
+  **Форма вызова [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L31047):**
 
   ```lm2
   net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
@@ -430,11 +430,11 @@
 
 `session` — существующий сеанс; запрос возвращает его banner, режим блокировки или тайм-аут. Get_timeout возвращает миллисекунды, get_read_timeout — секунды.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259)
+- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683)
 
   libssh2_session_banner_get Получить удаленный баннер (string сервера ID)
 
-  **Форма вызова [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L26259):**
+  **Форма вызова [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31683):**
 
   ```lm2
   net\ssh\libssh2\session_banner_get(input_session)
@@ -446,11 +446,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6e6338cbe1ee54d4).
 
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297)
+- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705)
 
   libssh2_session_get_blocking
 
-  **Форма вызова [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L26297):**
+  **Форма вызова [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31705):**
 
   ```lm2
   net\ssh\libssh2\session_get_blocking(input_session)
@@ -462,11 +462,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a6a231b558cfc21e).
 
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269)
+- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728)
 
   libssh2_session_get_read_timeout
 
-  **Форма вызова [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26269):**
+  **Форма вызова [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31728):**
 
   ```lm2
   net\ssh\libssh2\session_get_read_timeout(input_session)
@@ -478,11 +478,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b844768fb82112d).
 
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275)
+- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734)
 
   libssh2_session_get_timeout
 
-  **Форма вызова [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L26275):**
+  **Форма вызова [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31734):**
 
   ```lm2
   net\ssh\libssh2\session_get_timeout(input_session)
@@ -504,7 +504,7 @@
 ```lm2
 Examples:
     usage:
-        @c.LIBSSH2_SESSION: session
+        @net\ssh\libssh2\LIBSSH2_SESSION: session
         return: int
         run:
             return: net\ssh\session_get_blocking(session)
@@ -523,7 +523,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L60)
+[Пример LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/systems_libssh2.help.lm2#L61)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -533,7 +533,7 @@ Examples:
 
 `session` — освобождаемый сеанс SSH; освобождение завершает его время жизни после успешного возврата.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L26291)
+- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31699)
 
   libssh2_session_free
 
@@ -557,7 +557,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L26291):**
+  **Форма вызова [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31699):**
 
   ```lm2
   net\ssh\libssh2\session_free(input_session)
@@ -608,11 +608,11 @@ Examples:
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline читает или пишет записи формата type; line/comment имеют байтовые длины. Writeline форматирует known в buffer ёмкостью buflen и сообщает outlen. У session_hostkey len/type — выходы длины и типа ключа. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Управление открытыми ключами получает имя, двоичные данные и num_attrs атрибутов; overwrite разрешает замену. List_fetch возвращает num_keys записей через pkey_list. Userauth_banner возвращает приветствие через banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132)
+- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556)
 
   libssh2_agent_connect()
 
-  **Форма вызова [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L26132):**
+  **Форма вызова [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31556):**
 
   ```lm2
   net\ssh\libssh2\agent_connect(input_agent)
@@ -624,11 +624,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4a34fad7704030c).
 
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138)
+- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562)
 
   libssh2_agent_disconnect()
 
-  **Форма вызова [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L26138):**
+  **Форма вызова [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31562):**
 
   ```lm2
   net\ssh\libssh2\agent_disconnect(input_agent)
@@ -640,11 +640,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ecb223bb7401e6e).
 
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144)
+- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568)
 
   libssh2_agent_list_identities()
 
-  **Форма вызова [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L26144):**
+  **Форма вызова [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31568):**
 
   ```lm2
   net\ssh\libssh2\agent_list_identities(input_agent)
@@ -656,11 +656,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3b175b5881bd333f).
 
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720)
+- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160)
 
   libssh2_agent_sign()
 
-  **Форма вызова [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L24720):**
+  **Форма вызова [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L30160):**
 
   ```lm2
   net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
@@ -672,11 +672,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c14b67e02db40f2d).
 
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695)
+- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119)
 
   libssh2_agent_userauth()
 
-  **Форма вызова [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L24695):**
+  **Форма вызова [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L30119):**
 
   ```lm2
   net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
@@ -688,11 +688,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cef5e4bd797a009c).
 
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188)
+- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612)
 
   libssh2_channel_request_auth_agent
 
-  **Форма вызова [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L26188):**
+  **Форма вызова [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31612):**
 
   ```lm2
   net\ssh\libssh2\channel_request_auth_agent(input_channel)
@@ -704,7 +704,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1a92a97867dee381).
 
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603)
+- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974)
 
   libssh2_hostkey_hash
 
@@ -728,7 +728,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L25603):**
+  **Форма вызова [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30974):**
 
   ```lm2
   net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
@@ -740,11 +740,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b29d195275c1b6a0).
 
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089)
+- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474)
 
   libssh2_knownhost_add
 
-  **Форма вызова [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L25089):**
+  **Форма вызова [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L30474):**
 
   ```lm2
   net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
@@ -756,11 +756,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_25c6910a61a3edcb).
 
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116)
+- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451)
 
   libssh2_knownhost_addc()
 
-  **Форма вызова [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L25116):**
+  **Форма вызова [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L30451):**
 
   ```lm2
   net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
@@ -772,7 +772,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b36be01363a6c0ad).
 
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139)
+- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497)
 
   libssh2_knownhost_check()
 
@@ -783,7 +783,7 @@ Examples:
   LIBSSH2_KNOWNHOST_CHECK_MATCH
   LIBSSH2_KNOWNHOST_CHECK_MISMATCH
 
-  **Форма вызова [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L25139):**
+  **Форма вызова [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L30497):**
 
   ```lm2
   net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
@@ -795,7 +795,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_7dabfdfc1ca7606c).
 
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066)
+- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546)
 
   эта function идентична приведенной выше, но также принимает argument порта, который позволяет libssh2 лучше проверять
 
@@ -824,7 +824,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L25066):**
+  **Форма вызова [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L30546):**
 
   ```lm2
   net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
@@ -836,11 +836,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bf9e2b984771692).
 
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189)
+- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592)
 
   libssh2_knownhost_del()
 
-  **Форма вызова [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L25189):**
+  **Форма вызова [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30592):**
 
   ```lm2
   net\ssh\libssh2\knownhost_del(input_hosts input_entry)
@@ -852,7 +852,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2bfbf83ba1fdf475).
 
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015)
+- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512)
 
   libssh2_knownhost_readfile()
 
@@ -876,7 +876,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L25015):**
+  **Форма вызова [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L30512):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
@@ -888,11 +888,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_fb03d0be8dc139a2).
 
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040)
+- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563)
 
   libssh2_knownhost_readline()
 
-  **Форма вызова [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L25040):**
+  **Форма вызова [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30563):**
 
   ```lm2
   net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
@@ -904,7 +904,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3d2af56b34609659).
 
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023)
+- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520)
 
   libssh2_knownhost_writefile()
 
@@ -928,7 +928,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L25023):**
+  **Форма вызова [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L30520):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
@@ -940,11 +940,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2c138bfd0cd9a675).
 
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160)
+- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613)
 
   libssh2_knownhost_writeline()
 
-  **Форма вызова [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L25160):**
+  **Форма вызова [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30613):**
 
   ```lm2
   net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
@@ -956,11 +956,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_959f615e4685c70b).
 
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249)
+- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653)
 
   libssh2_publickey_add_ex
 
-  **Форма вызова [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L25249):**
+  **Форма вызова [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30653):**
 
   ```lm2
   net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
@@ -972,11 +972,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fc0a4d736106dd).
 
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264)
+- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700)
 
   libssh2_publickey_list_fetch Получить список поддерживаемых public key с сервера.
 
-  **Форма вызова [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L25264):**
+  **Форма вызова [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30700):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
@@ -988,11 +988,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b5dba35622047202).
 
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224)
+- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673)
 
   libssh2_publickey_remove_ex Удалите существующий открытый ключ, чтобы с его помощью больше нельзя было выполнять аутентификацию.
 
-  **Форма вызова [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L25224):**
+  **Форма вызова [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30673):**
 
   ```lm2
   net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
@@ -1004,7 +1004,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_787cf16e0a8d3973).
 
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823)
+- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247)
 
   libssh2_session_hostkey
 
@@ -1028,7 +1028,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L25823):**
+  **Форма вызова [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L31247):**
 
   ```lm2
   net\ssh\libssh2\session_hostkey(input_session input_len input_type)
@@ -1040,13 +1040,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ca62bf4663872fe).
 
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310)
+- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718)
 
   libssh2_userauth_authenticated
 
   **Результат:** 0, если еще не аутентифицирован 1, если аутентифицирован уже
 
-  **Форма вызова [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L26310):**
+  **Форма вызова [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31718):**
 
   ```lm2
   net\ssh\libssh2\userauth_authenticated(input_session)
@@ -1058,11 +1058,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcbe8b7dab6343f5).
 
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772)
+- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176)
 
   libssh2_userauth_banner
 
-  **Форма вызова [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L25772):**
+  **Форма вызова [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L31176):**
 
   ```lm2
   net\ssh\libssh2\userauth_banner(input_session input_banner)
@@ -1074,11 +1074,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2f63f6fe3c1e96a0).
 
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397)
+- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915)
 
   libssh2_userauth_hostbased_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
-  **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25397):**
+  **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30915):**
 
   ```lm2
   net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
@@ -1100,7 +1100,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5c25bd71c5fa0b69).
 
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528)
+- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865)
 
   Пользовательская аутентификация API
 
@@ -1124,7 +1124,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L25528):**
+  **Форма вызова [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30865):**
 
   ```lm2
   net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
@@ -1156,11 +1156,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_80c74a563918c3b1).
 
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311)
+- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886)
 
   libssh2_userauth_publickey_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
-  **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L25311):**
+  **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30886):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
@@ -1172,11 +1172,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4c6e8a25c016e258).
 
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422)
+- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850)
 
   libssh2_userauth_publickey_frommemory Аутентификация с использованием пары ключей из memory.
 
-  **Форма вызова [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L25422):**
+  **Форма вызова [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30850):**
 
   ```lm2
   net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
@@ -1207,11 +1207,11 @@ Examples:
 | `agent`, `hosts` | Объект агента либо набор известных узлов, освобождаемый соответствующей free-функцией. |
 | `pkey`, `pkey_list` | List_free освобождает список pkey_list, полученный у подсистемы pkey; shutdown завершает саму подсистему. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153)
+- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577)
 
   libssh2_agent_free()
 
-  **Форма вызова [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L26153):**
+  **Форма вызова [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31577):**
 
   ```lm2
   net\ssh\libssh2\agent_free(input_agent)
@@ -1223,7 +1223,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a612651f2d8bd1a7).
 
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216)
+- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640)
 
   libssh2_knownhost_free()
 
@@ -1247,7 +1247,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L26216):**
+  **Форма вызова [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31640):**
 
   ```lm2
   net\ssh\libssh2\knownhost_free(input_hosts)
@@ -1259,11 +1259,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_16a9392296e547b5).
 
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276)
+- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685)
 
   libssh2_publickey_list_free Освободить ранее полученный список public key.
 
-  **Форма вызова [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L25276):**
+  **Форма вызова [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30685):**
 
   ```lm2
   net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
@@ -1275,11 +1275,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_12c83ff6bd789d63).
 
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248)
+- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672)
 
   libssh2_publickey_shutdown Завершите работу подсистемы открытых ключей.
 
-  **Форма вызова [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26248):**
+  **Форма вызова [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31672):**
 
   ```lm2
   net\ssh\libssh2\publickey_shutdown(input_pkey)
@@ -1300,14 +1300,14 @@ Examples:
 | `agent`, `hosts` | Объект агента или набор известных узлов, записи которого обходятся; get_identity_path возвращает путь сокета агента. |
 | `prev`, `store` | prev — предыдущая запись, NULL начинает обход; store получает следующую запись. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736)
+- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135)
 
   libssh2_agent_get_identity()
 
   **Результат:** 0, если точный public key был сохранен в 'store'
   1 , если конец public key [отрицательный] при ошибках
 
-  **Форма вызова [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L24736):**
+  **Форма вызова [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L30135):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
@@ -1319,11 +1319,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fb2fa8cd8e04e5).
 
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122)
+- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546)
 
   libssh2_agent_get_identity_path()
 
-  **Форма вызова [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L26122):**
+  **Форма вызова [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31546):**
 
   ```lm2
   net\ssh\libssh2\agent_get_identity_path(input_agent)
@@ -1335,14 +1335,14 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6278d81e00628fa5).
 
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176)
+- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579)
 
   libssh2_knownhost_get()
 
   **Результат:** 0, если в 'store'
   1  был сохранен точный хост, если конец хостов [отрицательный] при ошибках
 
-  **Форма вызова [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L25176):**
+  **Форма вызова [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30579):**
 
   ```lm2
   net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
@@ -1360,11 +1360,11 @@ Examples:
 
 `session` — сеанс, к которому привязывается новый объект агента, набора известных узлов или подсистемы открытых ключей.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320)
+- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744)
 
   libssh2_agent_init()
 
-  **Форма вызова [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L26320):**
+  **Форма вызова [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31744):**
 
   ```lm2
   net\ssh\libssh2\agent_init(input_session)
@@ -1376,7 +1376,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_227f387c01fc0796).
 
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330)
+- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754)
 
   libssh2_knownhost_init()
 
@@ -1400,7 +1400,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L26330):**
+  **Форма вызова [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31754):**
 
   ```lm2
   net\ssh\libssh2\knownhost_init(input_session)
@@ -1412,11 +1412,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6c838e22d303555a).
 
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340)
+- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764)
 
   Подсистема открытых ключей
 
-  **Форма вызова [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L26340):**
+  **Форма вызова [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31764):**
 
   ```lm2
   net\ssh\libssh2\publickey_init(input_session)
@@ -1434,11 +1434,11 @@ Examples:
 
 `agent` — объект агента; `path` задаёт путь его сокета для последующего подключения.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680)
+- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104)
 
   libssh2_agent_set_identity_path()
 
-  **Форма вызова [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L24680):**
+  **Форма вызова [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L30104):**
 
   ```lm2
   net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
@@ -1461,7 +1461,7 @@ Examples:
 
 `channel` — канал: close начинает закрытие, wait_closed ожидает его завершения, free освобождает объект канала.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164)
+- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588)
 
   libssh2_channel_close
 
@@ -1485,7 +1485,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L26164):**
+  **Форма вызова [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31588):**
 
   ```lm2
   net\ssh\libssh2\channel_close(input_channel)
@@ -1497,7 +1497,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_29cb60341dd84180).
 
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176)
+- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600)
 
   libssh2_channel_free
 
@@ -1521,7 +1521,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L26176):**
+  **Форма вызова [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31600):**
 
   ```lm2
   net\ssh\libssh2\channel_free(input_channel)
@@ -1533,11 +1533,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f1699f30b1988a24).
 
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200)
+- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624)
 
   libssh2_channel_wait_closed
 
-  **Форма вызова [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L26200):**
+  **Форма вызова [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31624):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_closed(input_channel)
@@ -1563,11 +1563,11 @@ Examples:
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY получает имя терминала и закодированные режимы с байтовыми длинами; width/height — столбцы/строки, width_px/height_px — пиксели. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame задаёт отправляемый сигнал. Для X11 single_connection ограничивает число соединений, auth_proto/auth_cookie задают аутентификацию, screen_number выбирает экран. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349)
+- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730)
 
   libssh2_channel_direct_streamlocal_ex
 
-  **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L25349):**
+  **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30730):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
@@ -1579,11 +1579,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5b4de338abe80f04).
 
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479)
+- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749)
 
   libssh2_channel_direct_tcpip_ex
 
-  **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L25479):**
+  **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30749):**
 
   ```lm2
   net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
@@ -1595,11 +1595,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0d07ae9c9df07499).
 
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170)
+- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594)
 
   libssh2_channel_eof
 
-  **Форма вызова [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L26170):**
+  **Форма вызова [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31594):**
 
   ```lm2
   net\ssh\libssh2\channel_eof(input_channel)
@@ -1611,11 +1611,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bbed693c5d12453).
 
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906)
+- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286)
 
   libssh2_channel_flush_ex
 
-  **Форма вызова [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L24906):**
+  **Форма вызова [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L30286):**
 
   ```lm2
   net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
@@ -1627,11 +1627,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7a3771913413b26).
 
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237)
+- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661)
 
   libssh2_channel_forward_accept
 
-  **Форма вызова [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L26237):**
+  **Форма вызова [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31661):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_accept(input_listener)
@@ -1643,11 +1643,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a7569e0363015ed4).
 
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227)
+- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651)
 
   libssh2_channel_forward_cancel
 
-  **Форма вызова [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L26227):**
+  **Форма вызова [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31651):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_cancel(input_listener)
@@ -1659,11 +1659,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84ab3728bf1adf4e).
 
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368)
+- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789)
 
   libssh2_channel_forward_listen_ex
 
-  **Форма вызова [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L25368):**
+  **Форма вызова [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30789):**
 
   ```lm2
   net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
@@ -1685,11 +1685,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a327227147429239).
 
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894)
+- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274)
 
   libssh2_channel_handle_extended_data2
 
-  **Форма вызова [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L24894):**
+  **Форма вызова [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L30274):**
 
   ```lm2
   net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
@@ -1701,11 +1701,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_efdfa59577d4b8a1).
 
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445)
+- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938)
 
   Возвращается любой function, которая блокируется во время операции чтения/записи.
 
-  **Форма вызова [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L25445):**
+  **Форма вызова [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30938):**
 
   ```lm2
   net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
@@ -1717,11 +1717,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8795cf0e3701a886).
 
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782)
+- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193)
 
   libssh2_channel_process_startup
 
-  **Форма вызова [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L24782):**
+  **Форма вызова [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L30193):**
 
   ```lm2
   net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
@@ -1733,11 +1733,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ae41489e08b6da18).
 
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977)
+- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357)
 
   libssh2_channel_read_ex
 
-  **Форма вызова [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24977):**
+  **Форма вызова [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30357):**
 
   ```lm2
   net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1759,11 +1759,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6aca0076577e2710).
 
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858)
+- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424)
 
   libssh2_channel_receive_window_adjust2
 
-  **Форма вызова [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L24858):**
+  **Форма вызова [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L30424):**
 
   ```lm2
   net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
@@ -1775,11 +1775,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_557b5bc57d5cd720).
 
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763)
+- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238)
 
   libssh2_channel_request_pty_ex Да... Запросить PTY
 
-  **Форма вызова [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L24763):**
+  **Форма вызова [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L30238):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
@@ -1791,11 +1791,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d46838c0bd6285d1).
 
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194)
+- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618)
 
   libssh2_channel_send_eof
 
-  **Форма вызова [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L26194):**
+  **Форма вызова [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31618):**
 
   ```lm2
   net\ssh\libssh2\channel_send_eof(input_channel)
@@ -1807,9 +1807,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7dea1e9c895aacf).
 
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814)
+- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174)
 
-  **Форма вызова [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L24814):**
+  **Форма вызова [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L30174):**
 
   ```lm2
   net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
@@ -1821,11 +1821,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_617e229cdc8a9574).
 
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206)
+- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630)
 
   libssh2_channel_wait_eof
 
-  **Форма вызова [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L26206):**
+  **Форма вызова [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31630):**
 
   ```lm2
   net\ssh\libssh2\channel_wait_eof(input_channel)
@@ -1837,9 +1837,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4f7fb14a0a26456).
 
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828)
+- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407)
 
-  **Форма вызова [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L24828):**
+  **Форма вызова [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L30407):**
 
   ```lm2
   net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
@@ -1851,11 +1851,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_00a091b3db677d48).
 
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841)
+- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393)
 
   libssh2_channel_window_write_ex
 
-  **Форма вызова [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24841):**
+  **Форма вызова [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30393):**
 
   ```lm2
   net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
@@ -1867,11 +1867,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_98c75183f8d2440e).
 
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942)
+- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322)
 
   libssh2_channel_write_ex
 
-  **Форма вызова [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L24942):**
+  **Форма вызова [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L30322):**
 
   ```lm2
   net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
@@ -1883,11 +1883,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_33ed26c8697e55d6).
 
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925)
+- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305)
 
   libssh2_channel_x11_req_ex Переадресация запроса X11
 
-  **Форма вызова [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L24925):**
+  **Форма вызова [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L30305):**
 
   ```lm2
   net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
@@ -1899,11 +1899,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_313bc317232d20b7).
 
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882)
+- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262)
 
   libssh2_poll_channel_read
 
-  **Форма вызова [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L24882):**
+  **Форма вызова [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L30262):**
 
   ```lm2
   net\ssh\libssh2\poll_channel_read(input_channel input_extended)
@@ -1925,7 +1925,7 @@ Examples:
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Выходы получают сигнал завершения, описание ошибки и язык с отдельными байтовыми длинами. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size меняет размер терминала: столбцы/строки и дополнительный размер в пикселях. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000)
+- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380)
 
   libssh2_channel_get_exit_signal
 
@@ -1949,7 +1949,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L25000):**
+  **Форма вызова [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L30380):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
@@ -1961,7 +1961,7 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c869d83719fe01ea).
 
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182)
+- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606)
 
   libssh2_channel_get_exit_status
 
@@ -1985,7 +1985,7 @@ Examples:
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L26182):**
+  **Форма вызова [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31606):**
 
   ```lm2
   net\ssh\libssh2\channel_get_exit_status(input_channel)
@@ -1997,9 +1997,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8c6a767239004f0c).
 
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960)
+- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340)
 
-  **Форма вызова [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L24960):**
+  **Форма вызова [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L30340):**
 
   ```lm2
   net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
@@ -2011,11 +2011,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b28aafd557264b20).
 
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391)
+- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805)
 
   libssh2_sftp_get_channel Верните канал sftp, тогда вызывающий абонент сможет управлять поведением канала.
 
-  **Форма вызова [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L26391):**
+  **Форма вызова [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31805):**
 
   ```lm2
   net\ssh\libssh2\sftp_get_channel(input_sftp)
@@ -2036,11 +2036,11 @@ Examples:
 | `channel`, `blocking` | Канал и флаг блокирующего режима; режим связан с содержащим канал сеансом. |
 | `varname`, `varname_len`, `value`, `value_len` | Имя и значение переменной окружения удалённого процесса, каждое со своей байтовой длиной. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870)
+- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250)
 
   libssh2_channel_set_blocking
 
-  **Форма вызова [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L24870):**
+  **Форма вызова [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30250):**
 
   ```lm2
   net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
@@ -2052,11 +2052,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_076f159eff9774af).
 
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800)
+- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211)
 
   libssh2_channel_setenv_ex
 
-  **Форма вызова [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L24800):**
+  **Форма вызова [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L30211):**
 
   ```lm2
   net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
@@ -2096,11 +2096,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f28f18025ebd8d5b).
 
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460)
+- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825)
 
   Используйте libssh2_scp_recv2() для поддержки больших (> 2 ГБ) файлов в Windows.
 
-  **Форма вызова [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L25460):**
+  **Форма вызова [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30825):**
 
   ```lm2
   net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
@@ -2112,11 +2112,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_10b582d6f0c5d488).
 
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332)
+- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770)
 
   libssh2_scp_send64
 
-  **Форма вызова [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L25332):**
+  **Форма вызова [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30770):**
 
   ```lm2
   net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2128,11 +2128,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f7c5ff43bfaa6a6e).
 
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500)
+- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810)
 
   libssh2_scp_send_ex
 
-  **Форма вызова [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L25500):**
+  **Форма вызова [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30810):**
 
   ```lm2
   net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
@@ -2144,7 +2144,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bdd56adb547cf008).
 
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285)
+- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693)
 
   libssh2_session_block_directions
 
@@ -2168,7 +2168,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L26285):**
+  **Форма вызова [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31693):**
 
   ```lm2
   net\ssh\libssh2\session_block_directions(input_session)
@@ -2180,11 +2180,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_155648a6f97585a5).
 
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865)
+- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289)
 
   libssh2_sftp_fstat_ex Получить или установить статистику файла
 
-  **Форма вызова [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L25865):**
+  **Форма вызова [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L31289):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
@@ -2196,11 +2196,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bcd4fd3e5b3d0d83).
 
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879)
+- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303)
 
   libssh2_sftp_fstatvfs Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка fstatvfs@openssh.com на сервере)
 
-  **Форма вызова [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L25879):**
+  **Форма вызова [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L31303):**
 
   ```lm2
   net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
@@ -2212,11 +2212,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4271df1d8bf7937a).
 
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418)
+- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832)
 
   libssh2_sftp_fsync Зафиксировать данные handle на диске.
 
-  **Форма вызова [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L26418):**
+  **Форма вызова [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31832):**
 
   ```lm2
   net\ssh\libssh2\sftp_fsync(input_handle)
@@ -2228,7 +2228,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e5b955b2b6204c5a).
 
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371)
+- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815)
 
   libssh2_sftp_last_error Возвращает последний error code, о котором сообщил SFTP.
 
@@ -2252,7 +2252,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L26371):**
+  **Форма вызова [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31815):**
 
   ```lm2
   net\ssh\libssh2\sftp_last_error(input_sftp)
@@ -2264,11 +2264,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2179e8f3ca5e952b).
 
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952)
+- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476)
 
   libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 
-  **Форма вызова [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25952):**
+  **Форма вызова [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31476):**
 
   ```lm2
   net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
@@ -2280,11 +2280,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b193c5b48d3f857).
 
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057)
+- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518)
 
   Операции с файлами/каталогами
 
-  **Форма вызова [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L26057):**
+  **Форма вызова [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L31518):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
@@ -2296,11 +2296,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_447cc4fe1e29752f).
 
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975)
+- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390)
 
   libssh2_sftp_open_ex_r
 
-  **Форма вызова [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L25975):**
+  **Форма вызова [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L31390):**
 
   ```lm2
   net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
@@ -2312,11 +2312,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_85130bc48d4a9b2e).
 
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036)
+- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349)
 
   libssh2_sftp_posix_rename_ex Переименуйте файл на удаленном сервере, используя расширение posix-rename@openssh.com.
 
-  **Форма вызова [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26036):**
+  **Форма вызова [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31349):**
 
   ```lm2
   net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
@@ -2328,7 +2328,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_825dc0350b0b3808).
 
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894)
+- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318)
 
   libssh2_sftp_read Чтение из file handle SFTP.
 
@@ -2352,7 +2352,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L25894):**
+  **Форма вызова [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L31318):**
 
   ```lm2
   net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
@@ -2372,11 +2372,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_57278a8942ada1d9).
 
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017)
+- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440)
 
   Разные операции
 
-  **Форма вызова [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L26017):**
+  **Форма вызова [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L31440):**
 
   ```lm2
   net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
@@ -2388,11 +2388,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0a968e5e684d38e2).
 
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935)
+- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419)
 
   libssh2_sftp_rmdir_ex Удалить каталог
 
-  **Форма вызова [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L25935):**
+  **Форма вызова [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L31419):**
 
   ```lm2
   net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
@@ -2404,11 +2404,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4ad12504d74337fe).
 
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906)
+- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330)
 
   libssh2_sftp_seek Установить pointer чтения/записи в произвольную позицию в файле.
 
-  **Форма вызова [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L25906):**
+  **Форма вызова [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L31330):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek(input_handle input_offset)
@@ -2420,11 +2420,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b6a32bd3b0c4746a).
 
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835)
+- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274)
 
   libssh2_sftp_seek64 Установить pointer чтения/записи в произвольную позицию в файле.
 
-  **Форма вызова [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L25835):**
+  **Форма вызова [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L31274):**
 
   ```lm2
   net\ssh\libssh2\sftp_seek64(input_handle input_offset)
@@ -2436,11 +2436,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5d90aa1cc207e87c).
 
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094)
+- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459)
 
   libssh2_sftp_stat_ex Статус файла или символической ссылки
 
-  **Форма вызова [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L26094):**
+  **Форма вызова [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L31459):**
 
   ```lm2
   net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
@@ -2452,11 +2452,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5ba3b6e6b339c446).
 
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075)
+- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367)
 
   libssh2_sftp_statvfs_ex Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка statvfs@openssh.com на сервере)
 
-  **Форма вызова [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L26075):**
+  **Форма вызова [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L31367):**
 
   ```lm2
   net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
@@ -2468,11 +2468,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84afa6da9808c7ce).
 
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996)
+- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497)
 
   libssh2_sftp_symlink_ex Чтение или установка символической ссылки
 
-  **Форма вызова [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25996):**
+  **Форма вызова [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31497):**
 
   ```lm2
   net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
@@ -2484,11 +2484,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a3007cba8463940d).
 
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428)
+- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852)
 
   libssh2_sftp_tell Возвращает текущее offset pointer чтения/записи.
 
-  **Форма вызова [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L26428):**
+  **Форма вызова [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31852):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell(input_handle)
@@ -2500,11 +2500,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_94d3e65703ee3026).
 
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402)
+- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842)
 
   libssh2_sftp_tell64 Возвращает текущее offset pointer чтения/записи.
 
-  **Форма вызова [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L26402):**
+  **Форма вызова [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31842):**
 
   ```lm2
   net\ssh\libssh2\sftp_tell64(input_handle)
@@ -2516,11 +2516,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b507f35658462b24).
 
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921)
+- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405)
 
   libssh2_sftp_unlink_ex Удалить файл с удаленного сервера
 
-  **Форма вызова [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L25921):**
+  **Форма вызова [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L31405):**
 
   ```lm2
   net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
@@ -2532,11 +2532,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c5b364146b72541b).
 
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850)
+- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262)
 
   libssh2_sftp_write Запись данных в file handle.
 
-  **Форма вызова [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L25850):**
+  **Форма вызова [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L31262):**
 
   ```lm2
   net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
@@ -2554,11 +2554,11 @@ SFTP и SCP задают файловый обмен с собственными
 
 `handle` — закрываемый файл/каталог; `sftp` — завершаемая подсистема передачи файлов.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412)
+- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826)
 
   libssh2_sftp_close_handle
 
-  **Форма вызова [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L26412):**
+  **Форма вызова [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31826):**
 
   ```lm2
   net\ssh\libssh2\sftp_close_handle(input_handle)
@@ -2570,7 +2570,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e16496f5ee64722b).
 
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381)
+- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795)
 
   libssh2_sftp_shutdown Отключает подсистему SFTP.
 
@@ -2594,7 +2594,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L26381):**
+  **Форма вызова [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31795):**
 
   ```lm2
   net\ssh\libssh2\sftp_shutdown(input_sftp)
@@ -2612,7 +2612,7 @@ SFTP и SCP задают файловый обмен с собственными
 
 `session` — установленный SSH-сеанс, внутри которого создаётся подсистема SFTP.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350)
+- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774)
 
   SFTP API
 
@@ -2636,7 +2636,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L26350):**
+  **Форма вызова [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31774):**
 
   ```lm2
   net\ssh\libssh2\sftp_init(input_session)
@@ -2671,11 +2671,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cdf0133956abeb3e).
 
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791)
+- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212)
 
   устарел
 
-  **Форма вызова [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L25791):**
+  **Форма вызова [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L31212):**
 
   ```lm2
   net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
@@ -2687,9 +2687,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cf3ddf31bace3461).
 
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103)
+- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527)
 
-  **Форма вызова [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L26103):**
+  **Форма вызова [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L31527):**
 
   ```lm2
   net\ssh\libssh2\crypto_engine()
@@ -2701,7 +2701,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2ae6c00b02086bd).
 
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L26111)
+- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L31535)
 
   libssh2_exit()
 
@@ -2725,7 +2725,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L26111):**
+  **Форма вызова [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L31535):**
 
   ```lm2
   net\ssh\libssh2\exit()
@@ -2737,11 +2737,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1b35217636878d6a).
 
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L25732)
+- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L31136)
 
   libssh2_free()
 
-  **Форма вызова [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L25732):**
+  **Форма вызова [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L31136):**
 
   ```lm2
   net\ssh\libssh2\free(input_session input_ptr)
@@ -2753,7 +2753,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_09cc2e799c91c792).
 
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L24659)
+- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L30003)
 
   libssh2_init()
 
@@ -2777,7 +2777,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L24659):**
+  **Форма вызова [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L30003):**
 
   ```lm2
   net\ssh\libssh2\init(input_flags)
@@ -2789,11 +2789,11 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2e2a72555aba9ee).
 
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L25204)
+- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30628)
 
   libssh2_poll
 
-  **Форма вызова [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L25204):**
+  **Форма вызова [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30628):**
 
   ```lm2
   net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
@@ -2805,9 +2805,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_11a50de4e7a9fece).
 
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548)
+- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232)
 
-  **Форма вызова [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L25548):**
+  **Форма вызова [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L31232):**
 
   ```lm2
   net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
@@ -2819,7 +2819,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bab9f4e3f5f3c953).
 
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L25580)
+- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30951)
 
   примечание примечание примечание libssh2_trace() не имеет function в сборках, которые не построены с включенной отладкой
 
@@ -2843,7 +2843,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: BSD-3-Clause. Пример не запускался (NOT_RUN). Условия запуска: Собственный SSH-сервер, доступная учётная запись, пароль или поддерживаемый приватный ключ; команды и пути задаются исходником и argv.
 
-  **Форма вызова [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L25580):**
+  **Форма вызова [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30951):**
 
   ```lm2
   net\ssh\libssh2\trace(input_session input_bitmask)
@@ -2855,9 +2855,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2920da4f2ecf27d).
 
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746)
+- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150)
 
-  **Форма вызова [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L25746):**
+  **Форма вызова [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L31150):**
 
   ```lm2
   net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
@@ -2869,9 +2869,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d3d7d932e64b5a15).
 
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L24668)
+- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L30012)
 
-  **Форма вызова [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L24668):**
+  **Форма вызова [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L30012):**
 
   ```lm2
   net\ssh\libssh2\version(input_req_version_num)

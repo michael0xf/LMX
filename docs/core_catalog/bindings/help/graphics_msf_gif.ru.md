@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
 | `width` | `int` | Ширина изображения в пикселях. |
 | `height` | `int` | Высота изображения в пикселях. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int msf_gif_begin ( MsfGifState * handle , int width , int height )
@@ -23,7 +25,7 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_begin`](../image.lm2#L64647):**
+**Форма вызова [`msf_gif_begin`](../image.lm2#L73087):**
 
 ```lm2
 image\msf_gif\msf_gif_begin(input_handle input_width input_height)
@@ -41,11 +43,13 @@ image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
 | `width` | `int` | — |
 | `height` | `int` | — |
-| `func` | `c.MsfGifFileWriteFunc` | — |
+| `func` | `MsfGifFileWriteFunc` | — |
 | `filePointer` | `@` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfGifFileWriteFunc func , void * filePointer )
@@ -53,9 +57,9 @@ int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfG
 
 TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory. Если вы сомневаетесь в том, какой API использовать, сейчас вам следует использовать обычные (не файловые) function, описанные выше. Для удобства подпись MsfGifFileWriteFunc соответствует fwrite, поэтому вы можете использовать файл C API следующим образом: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&ручка); fзакрыть (фп); Если вы используете собственную function записи файла, вы должны позаботиться о том, чтобы возвращать те же значения, которые возвращает fwrite(). Обратите внимание, что все три function потенциально будут записывать данные в файл.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L64669):**
+**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L73109):**
 
 ```lm2
 image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -73,7 +77,9 @@ image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
+
+**Тип результата LMX:** `MsfGifResult`.
 
 ```c
 MsfGifResult msf_gif_end ( MsfGifState * handle )
@@ -82,7 +88,7 @@ MsfGifResult msf_gif_end ( MsfGifState * handle )
 **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
 Вы несете ответственность за его освобождение через `msf_gif_free()`.
 
-**Форма вызова [`msf_gif_end`](../image.lm2#L64718):**
+**Форма вызова [`msf_gif_end`](../image.lm2#L73158):**
 
 ```lm2
 image\msf_gif\msf_gif_end(input_handle)
@@ -100,15 +106,17 @@ image\msf_gif\msf_gif_end(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
+| `handle` | `@MsfGifState` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int msf_gif_end_to_file ( MsfGifState * handle )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L64727):**
+**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L73167):**
 
 ```lm2
 image\msf_gif\msf_gif_end_to_file(input_handle)
@@ -128,11 +136,13 @@ image\msf_gif\msf_gif_end_to_file(input_handle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
-| `pixelData` | `@c.uint8_t` | pointer на необработанные данные framebuffer. Строки должны быть смежными в memory в format RGBA8 (или BGRA8, если вы установили `msf_gif_bgra_flag = true`). Примечание. Эта function не освобождает `pixelData`. После этого вы должны освободить его самостоятельно. |
+| `handle` | `@MsfGifState` | — |
+| `pixelData` | `@uint8_t` | pointer на необработанные данные framebuffer. Строки должны быть смежными в memory в format RGBA8 (или BGRA8, если вы установили `msf_gif_bgra_flag = true`). Примечание. Эта function не освобождает `pixelData`. После этого вы должны освободить его самостоятельно. |
 | `centiSecondsPerFrame` | `int` | Сколько сотых секунды должен отображаться этот frame. Примечание. Указание в сантисекундах является ограничением format GIF. |
 | `quality` | `int` | Этот parameter ограничивает максимальную точность цвета при квантовании. Фактическая точность цветопередачи динамически меняется в зависимости от количества цветов, используемых в frame. `quality` зажимается между 1 и 16. Рекомендуемое значение по умолчанию — 16. Уменьшение этого значения может привести к уменьшению размера GIF-файлов и немного более быстрому экспорту, но полученные GIF-файлы могут выглядеть заметно хуже при более сильном шаблоне сглаживания. |
 | `pitchInBytes` | `int` | Число byte от начала одной строки пикселей до начала следующей. Если ноль, строки будут считаться смежными (что эквивалентно `width * 4`). Если отрицательно, строки будут перевернуты, таким образом перевернув изображение по вертикали. В любом случае, `pixelData` всегда должен указывать на *первую* строку в memory, а не на последнюю. |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )
@@ -140,7 +150,7 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_frame`](../image.lm2#L64697):**
+**Форма вызова [`msf_gif_frame`](../image.lm2#L73137):**
 
 ```lm2
 image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -158,19 +168,21 @@ image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `handle` | `@c.MsfGifState` | — |
-| `pixelData` | `@c.uint8_t` | — |
+| `handle` | `@MsfGifState` | — |
+| `pixelData` | `@uint8_t` | — |
 | `centiSecondsPerFrame` | `int` | — |
 | `quality` | `int` | — |
 | `pitchInBytes` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int centiSecondsPerFrame , int quality , int pitchInBytes )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L64706):**
+**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L73146):**
 
 ```lm2
 image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
@@ -190,15 +202,15 @@ image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSeco
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `result` | `c.MsfGifResult` | Структура MsfGifResult в том виде, в котором она была возвращена из `msf_gif_end()`. |
+| `result` | `MsfGifResult` | Структура MsfGifResult в том виде, в котором она была возвращена из `msf_gif_end()`. |
 
 ```c
 void msf_gif_free ( MsfGifResult result )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`msf_gif_free`](../image.lm2#L64632):**
+**Форма вызова [`msf_gif_free`](../image.lm2#L73062):**
 
 ```lm2
 image\msf_gif\msf_gif_free(input_result)

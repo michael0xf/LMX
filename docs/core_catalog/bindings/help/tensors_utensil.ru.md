@@ -14,8 +14,8 @@
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -27,9 +27,9 @@ static void ew_add ( float * out , const float * a , const float * b , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_add`](../tensor.lm2#L1935):**
+**Форма вызова [`ew_add`](../tensor.lm2#L1293):**
 
 ```lm2
 tensor\utensil\ew_add(input_out input_a input_b input_n)
@@ -49,10 +49,12 @@ tensor\utensil\ew_add(input_out input_a input_b input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
-| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
-| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_readonly_float_int_709ccae4b6` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+| `kern` | `const_char_ptr` | — |
+| `fn` | `ew_binary_fn_callback` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern , void ( * fn ) ( float * , const float * , const float * , int ) )
@@ -63,9 +65,9 @@ static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ew_binary`](../tensor.lm2#L1916):**
+**Форма вызова [`ew_binary`](../tensor.lm2#L2150):**
 
 ```lm2
 tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
@@ -86,8 +88,8 @@ tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -99,9 +101,9 @@ static void ew_div ( float * out , const float * a , const float * b , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_div`](../tensor.lm2#L1947):**
+**Форма вызова [`ew_div`](../tensor.lm2#L1305):**
 
 ```lm2
 tensor\utensil\ew_div(input_out input_a input_b input_n)
@@ -122,7 +124,7 @@ tensor\utensil\ew_div(input_out input_a input_b input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -134,9 +136,9 @@ static void ew_exp ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_exp`](../tensor.lm2#L1988):**
+**Форма вызова [`ew_exp`](../tensor.lm2#L1346):**
 
 ```lm2
 tensor\utensil\ew_exp(input_out input_a input_n)
@@ -157,7 +159,7 @@ tensor\utensil\ew_exp(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -169,9 +171,9 @@ static void ew_hardsigmoid ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_hardsigmoid`](../tensor.lm2#L1999):**
+**Форма вызова [`ew_hardsigmoid`](../tensor.lm2#L1357):**
 
 ```lm2
 tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
@@ -192,7 +194,7 @@ tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -204,9 +206,9 @@ static void ew_hardswish ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_hardswish`](../tensor.lm2#L2010):**
+**Форма вызова [`ew_hardswish`](../tensor.lm2#L1368):**
 
 ```lm2
 tensor\utensil\ew_hardswish(input_out input_a input_n)
@@ -227,8 +229,8 @@ tensor\utensil\ew_hardswish(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -240,9 +242,9 @@ static void ew_mul ( float * out , const float * a , const float * b , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_mul`](../tensor.lm2#L1959):**
+**Форма вызова [`ew_mul`](../tensor.lm2#L1317):**
 
 ```lm2
 tensor\utensil\ew_mul(input_out input_a input_b input_n)
@@ -263,7 +265,7 @@ tensor\utensil\ew_mul(input_out input_a input_b input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -275,9 +277,9 @@ static void ew_neg ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_neg`](../tensor.lm2#L2021):**
+**Форма вызова [`ew_neg`](../tensor.lm2#L1379):**
 
 ```lm2
 tensor\utensil\ew_neg(input_out input_a input_n)
@@ -298,7 +300,7 @@ tensor\utensil\ew_neg(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -310,9 +312,9 @@ static void ew_relu ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_relu`](../tensor.lm2#L2032):**
+**Форма вызова [`ew_relu`](../tensor.lm2#L1390):**
 
 ```lm2
 tensor\utensil\ew_relu(input_out input_a input_n)
@@ -333,7 +335,7 @@ tensor\utensil\ew_relu(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -345,9 +347,9 @@ static void ew_relu6 ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_relu6`](../tensor.lm2#L2043):**
+**Форма вызова [`ew_relu6`](../tensor.lm2#L1401):**
 
 ```lm2
 tensor\utensil\ew_relu6(input_out input_a input_n)
@@ -368,7 +370,7 @@ tensor\utensil\ew_relu6(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -380,9 +382,9 @@ static void ew_sigmoid ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_sigmoid`](../tensor.lm2#L2054):**
+**Форма вызова [`ew_sigmoid`](../tensor.lm2#L1412):**
 
 ```lm2
 tensor\utensil\ew_sigmoid(input_out input_a input_n)
@@ -403,8 +405,8 @@ tensor\utensil\ew_sigmoid(input_out input_a input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -416,9 +418,9 @@ static void ew_sub ( float * out , const float * a , const float * b , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_sub`](../tensor.lm2#L1971):**
+**Форма вызова [`ew_sub`](../tensor.lm2#L1329):**
 
 ```lm2
 tensor\utensil\ew_sub(input_out input_a input_b input_n)
@@ -439,7 +441,7 @@ tensor\utensil\ew_sub(input_out input_a input_b input_n)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `out` | `@float` | — |
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
 | `n` | `int` | — |
 
 ```c
@@ -451,9 +453,9 @@ static void ew_tanh ( float * out , const float * a , int n )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ew_tanh`](../tensor.lm2#L2065):**
+**Форма вызова [`ew_tanh`](../tensor.lm2#L1423):**
 
 ```lm2
 tensor\utensil\ew_tanh(input_out input_a input_n)
@@ -473,9 +475,11 @@ tensor\utensil\ew_tanh(input_out input_a input_n)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `kern` | `c.lmx_tensors_utensil_readonly_char_190e369cec` | — |
-| `fn` | `c.lmx_tensors_utensil_void_float_readonly_float_int_e4d1db4454` | — |
+| `a` | `@ut_tensor` | — |
+| `kern` | `const_char_ptr` | — |
+| `fn` | `ew_unary_fn_callback` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) ( float * , const float * , int ) )
@@ -486,9 +490,9 @@ static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ew_unary`](../tensor.lm2#L1623):**
+**Форма вызова [`ew_unary`](../tensor.lm2#L1892):**
 
 ```lm2
 tensor\utensil\ew_unary(input_a input_kern input_fn)
@@ -508,14 +512,14 @@ tensor\utensil\ew_unary(input_a input_kern input_fn)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `b` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
+| `a` | `const_float_ptr` | — |
+| `b` | `const_float_ptr` | — |
 | `c` | `@float` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
 | `k` | `int` | — |
-| `ta` | `c.bool` | — |
-| `tb` | `c.bool` | — |
+| `ta` | `native_bool` | — |
+| `tb` | `native_bool` | — |
 
 ```c
 static void gemm ( const float * a , const float * b , float * c , int m , int n , int k , bool ta , bool tb )
@@ -526,9 +530,9 @@ static void gemm ( const float * a , const float * b , float * c , int m , int n
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gemm`](../tensor.lm2#L956):**
+**Форма вызова [`gemm`](../tensor.lm2#L1046):**
 
 ```lm2
 tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
@@ -548,13 +552,15 @@ tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@@c.ut_tensor` | — |
+| `params` | `@@ut_tensor` | — |
 | `n` | `int` | — |
 | `lr` | `float` | — |
 | `beta1` | `float` | — |
 | `beta2` | `float` | — |
 | `eps` | `float` | — |
 | `wd` | `float` | — |
+
+**Тип результата LMX:** `ut_adam`.
 
 ```c
 ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , float beta2 , float eps , float wd )
@@ -565,9 +571,9 @@ ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_adam`.
+**Нативный результат:** `ut_adam`.
 
-**Форма вызова [`ut_adam_alloc`](../tensor.lm2#L2111):**
+**Форма вызова [`ut_adam_alloc`](../tensor.lm2#L1469):**
 
 ```lm2
 tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
@@ -587,7 +593,7 @@ tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_bet
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@c.ut_adam` | — |
+| `o` | `@ut_adam` | — |
 
 ```c
 void ut_adam_free ( ut_adam * o )
@@ -598,9 +604,9 @@ void ut_adam_free ( ut_adam * o )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_adam_free`](../tensor.lm2#L2133):**
+**Форма вызова [`ut_adam_free`](../tensor.lm2#L2223):**
 
 ```lm2
 tensor\utensil\ut_adam_free(input_o)
@@ -620,7 +626,7 @@ tensor\utensil\ut_adam_free(input_o)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@c.ut_adam` | — |
+| `o` | `@ut_adam` | — |
 | `clip` | `float` | — |
 
 ```c
@@ -632,9 +638,9 @@ void ut_adam_step ( ut_adam * o , float clip )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_adam_step`](../tensor.lm2#L1215):**
+**Форма вызова [`ut_adam_step`](../tensor.lm2#L1484):**
 
 ```lm2
 tensor\utensil\ut_adam_step(input_o input_clip)
@@ -654,8 +660,10 @@ tensor\utensil\ut_adam_step(input_o input_clip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
@@ -666,9 +674,9 @@ ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_add`](../tensor.lm2#L2442):**
+**Форма вызова [`ut_add`](../tensor.lm2#L2532):**
 
 ```lm2
 tensor\utensil\ut_add(input_a input_b)
@@ -689,8 +697,10 @@ tensor\utensil\ut_add(input_a input_b)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `dev` | `c.ut_dev` | — |
+| `dim` | `const_int_ptr` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
@@ -701,9 +711,9 @@ ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_alloc`](../tensor.lm2#L1026):**
+**Форма вызова [`ut_alloc`](../tensor.lm2#L1100):**
 
 ```lm2
 tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
@@ -723,11 +733,13 @@ tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], среднее значение для каждого окна kh x kw на канал |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], среднее значение для каждого окна kh x kw на канал |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -740,9 +752,9 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 (заполнение считается нулевым, что соответствует count_include_pad = True по умолчанию PyTorch)
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_avgpool2d`](../tensor.lm2#L1780):**
+**Форма вызова [`ut_avgpool2d`](../tensor.lm2#L2034):**
 
 ```lm2
 tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
@@ -760,7 +772,7 @@ tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
 | `N` | `int` | — |
 | `C` | `int` | — |
 | `H` | `int` | — |
@@ -769,6 +781,8 @@ tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -779,9 +793,9 @@ ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_avgpool2d_backward`](../tensor.lm2#L1852):**
+**Форма вызова [`ut_avgpool2d_backward`](../tensor.lm2#L2106):**
 
 ```lm2
 tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -802,7 +816,9 @@ tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H inpu
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `c` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_batchnorm2d`.
 
 ```c
 ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
@@ -813,9 +829,9 @@ ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_batchnorm2d`.
+**Нативный результат:** `ut_batchnorm2d`.
 
-**Форма вызова [`ut_batchnorm2d_alloc`](../tensor.lm2#L1042):**
+**Форма вызова [`ut_batchnorm2d_alloc`](../tensor.lm2#L1259):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
@@ -835,11 +851,13 @@ tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
-| `cache` | `@c.ut_batchnorm2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_batchnorm2d` | — |
+| `cache` | `@ut_batchnorm2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -850,9 +868,9 @@ ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_batchnorm2d_backward`](../tensor.lm2#L1237):**
+**Форма вызова [`ut_batchnorm2d_backward`](../tensor.lm2#L1506):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -872,7 +890,7 @@ tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_batchnorm2d_cache` | — |
+| `c` | `@ut_batchnorm2d_cache` | — |
 
 ```c
 void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
@@ -883,9 +901,9 @@ void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2159):**
+**Форма вызова [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2249):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_cache_free(input_c)
@@ -905,10 +923,12 @@ tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
-| `x` | `@c.ut_tensor` | [N,C,H,W] — нормализует каждый канал по N,H,W. Training=true использует пакетный режим |
-| `training` | `c.bool` | — |
-| `cache` | `@c.ut_batchnorm2d_cache` | — |
+| `l` | `@ut_batchnorm2d` | — |
+| `x` | `@ut_tensor` | [N,C,H,W] — нормализует каждый канал по N,H,W. Training=true использует пакетный режим |
+| `training` | `native_bool` | — |
+| `cache` | `@ut_batchnorm2d_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool training , ut_batchnorm2d_cache * cache )
@@ -921,9 +941,9 @@ ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool t
 
 stats and update running_mean/running_var (EMA); training=false вместо этого нормализуется с текущей статистикой (оценка/вывод), что соответствует nn.BatchNorm2d.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_batchnorm2d_forward`](../tensor.lm2#L1259):**
+**Форма вызова [`ut_batchnorm2d_forward`](../tensor.lm2#L1528):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
@@ -941,7 +961,7 @@ tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_batchnorm2d` | — |
+| `l` | `@ut_batchnorm2d` | — |
 
 ```c
 void ut_batchnorm2d_free ( ut_batchnorm2d * l )
@@ -952,9 +972,9 @@ void ut_batchnorm2d_free ( ut_batchnorm2d * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_batchnorm2d_free`](../tensor.lm2#L2146):**
+**Форма вызова [`ut_batchnorm2d_free`](../tensor.lm2#L2236):**
 
 ```lm2
 tensor\utensil\ut_batchnorm2d_free(input_l)
@@ -974,7 +994,9 @@ tensor\utensil\ut_batchnorm2d_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_clone ( ut_tensor * t )
@@ -985,9 +1007,9 @@ ut_tensor * ut_clone ( ut_tensor * t )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_clone`](../tensor.lm2#L2537):**
+**Форма вызова [`ut_clone`](../tensor.lm2#L2627):**
 
 ```lm2
 tensor\utensil\ut_clone(input_t)
@@ -1007,7 +1029,7 @@ tensor\utensil\ut_clone(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `col` | `@c.ut_tensor` | — |
+| `col` | `@ut_tensor` | — |
 | `N` | `int` | — |
 | `C` | `int` | — |
 | `H` | `int` | — |
@@ -1016,6 +1038,8 @@ tensor\utensil\ut_clone(input_t)
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh , int kw , int stride , int pad )
@@ -1026,9 +1050,9 @@ ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_col2im`](../tensor.lm2#L1823):**
+**Форма вызова [`ut_col2im`](../tensor.lm2#L2077):**
 
 ```lm2
 tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
@@ -1053,8 +1077,10 @@ tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh inpu
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_conv1d`.
 
 ```c
 ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1065,9 +1091,9 @@ ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_conv1d`.
+**Нативный результат:** `ut_conv1d`.
 
-**Форма вызова [`ut_conv1d_alloc`](../tensor.lm2#L1150):**
+**Форма вызова [`ut_conv1d_alloc`](../tensor.lm2#L1179):**
 
 ```lm2
 tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
@@ -1087,11 +1113,13 @@ tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
-| `cache` | `@c.ut_conv1d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_conv1d` | — |
+| `cache` | `@ut_conv1d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1102,9 +1130,9 @@ ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_te
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_conv1d_backward`](../tensor.lm2#L1281):**
+**Форма вызова [`ut_conv1d_backward`](../tensor.lm2#L1550):**
 
 ```lm2
 tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1124,7 +1152,7 @@ tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_conv1d_cache` | — |
+| `c` | `@ut_conv1d_cache` | — |
 
 ```c
 void ut_conv1d_cache_free ( ut_conv1d_cache * c )
@@ -1135,9 +1163,9 @@ void ut_conv1d_cache_free ( ut_conv1d_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_conv1d_cache_free`](../tensor.lm2#L2185):**
+**Форма вызова [`ut_conv1d_cache_free`](../tensor.lm2#L2275):**
 
 ```lm2
 tensor\utensil\ut_conv1d_cache_free(input_c)
@@ -1157,9 +1185,11 @@ tensor\utensil\ut_conv1d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
-| `x` | `@c.ut_tensor` | [N, C, L] — рассматривать как [N, C, 1, L] для conv2d im2col |
-| `cache` | `@c.ut_conv1d_cache` | — |
+| `l` | `@ut_conv1d` | — |
+| `x` | `@ut_tensor` | [N, C, L] — рассматривать как [N, C, 1, L] для conv2d im2col |
+| `cache` | `@ut_conv1d_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache * cache )
@@ -1170,9 +1200,9 @@ ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_conv1d_forward`](../tensor.lm2#L1299):**
+**Форма вызова [`ut_conv1d_forward`](../tensor.lm2#L1568):**
 
 ```lm2
 tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
@@ -1190,7 +1220,7 @@ tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv1d` | — |
+| `l` | `@ut_conv1d` | — |
 
 ```c
 void ut_conv1d_free ( ut_conv1d * l )
@@ -1201,9 +1231,9 @@ void ut_conv1d_free ( ut_conv1d * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_conv1d_free`](../tensor.lm2#L2172):**
+**Форма вызова [`ut_conv1d_free`](../tensor.lm2#L2262):**
 
 ```lm2
 tensor\utensil\ut_conv1d_free(input_l)
@@ -1229,8 +1259,10 @@ tensor\utensil\ut_conv1d_free(input_l)
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_conv2d`.
 
 ```c
 ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1241,9 +1273,9 @@ ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_conv2d`.
+**Нативный результат:** `ut_conv2d`.
 
-**Форма вызова [`ut_conv2d_alloc`](../tensor.lm2#L1178):**
+**Форма вызова [`ut_conv2d_alloc`](../tensor.lm2#L1128):**
 
 ```lm2
 tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -1263,11 +1295,13 @@ tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
-| `cache` | `@c.ut_conv2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_conv2d` | — |
+| `cache` | `@ut_conv2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1278,9 +1312,9 @@ ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_te
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_conv2d_backward`](../tensor.lm2#L1321):**
+**Форма вызова [`ut_conv2d_backward`](../tensor.lm2#L1590):**
 
 ```lm2
 tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1300,7 +1334,7 @@ tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_conv2d_cache` | — |
+| `c` | `@ut_conv2d_cache` | — |
 
 ```c
 void ut_conv2d_cache_free ( ut_conv2d_cache * c )
@@ -1311,9 +1345,9 @@ void ut_conv2d_cache_free ( ut_conv2d_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_conv2d_cache_free`](../tensor.lm2#L2211):**
+**Форма вызова [`ut_conv2d_cache_free`](../tensor.lm2#L2301):**
 
 ```lm2
 tensor\utensil\ut_conv2d_cache_free(input_c)
@@ -1333,9 +1367,11 @@ tensor\utensil\ut_conv2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
-| `x` | `@c.ut_tensor` | [Н, in_c, Ч, Ш] |
-| `cache` | `@c.ut_conv2d_cache` | — |
+| `l` | `@ut_conv2d` | — |
+| `x` | `@ut_tensor` | [Н, in_c, Ч, Ш] |
+| `cache` | `@ut_conv2d_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache * cache )
@@ -1346,9 +1382,9 @@ ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_conv2d_forward`](../tensor.lm2#L1339):**
+**Форма вызова [`ut_conv2d_forward`](../tensor.lm2#L1608):**
 
 ```lm2
 tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
@@ -1366,7 +1402,7 @@ tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_conv2d` | — |
+| `l` | `@ut_conv2d` | — |
 
 ```c
 void ut_conv2d_free ( ut_conv2d * l )
@@ -1377,9 +1413,9 @@ void ut_conv2d_free ( ut_conv2d * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_conv2d_free`](../tensor.lm2#L2198):**
+**Форма вызова [`ut_conv2d_free`](../tensor.lm2#L2288):**
 
 ```lm2
 tensor\utensil\ut_conv2d_free(input_l)
@@ -1399,9 +1435,11 @@ tensor\utensil\ut_conv2d_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `logits` | `@c.ut_tensor` | — |
-| `labels` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `grad_in` | `@c.ut_tensor` | — |
+| `logits` | `@ut_tensor` | — |
+| `labels` | `const_int_ptr` | — |
+| `grad_in` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * grad_in )
@@ -1412,9 +1450,9 @@ float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * g
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`ut_cross_entropy`](../tensor.lm2#L1641):**
+**Форма вызова [`ut_cross_entropy`](../tensor.lm2#L1910):**
 
 ```lm2
 tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
@@ -1434,8 +1472,10 @@ tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
@@ -1446,9 +1486,9 @@ ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_div`](../tensor.lm2#L2452):**
+**Форма вызова [`ut_div`](../tensor.lm2#L2542):**
 
 ```lm2
 tensor\utensil\ut_div(input_a input_b)
@@ -1473,8 +1513,10 @@ tensor\utensil\ut_div(input_a input_b)
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_dwconv2d`.
 
 ```c
 ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad , bool bias , ut_dev dev )
@@ -1485,9 +1527,9 @@ ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad ,
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_dwconv2d`.
+**Нативный результат:** `ut_dwconv2d`.
 
-**Форма вызова [`ut_dwconv2d_alloc`](../tensor.lm2#L1125):**
+**Форма вызова [`ut_dwconv2d_alloc`](../tensor.lm2#L1154):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
@@ -1507,11 +1549,13 @@ tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pa
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
-| `cache` | `@c.ut_dwconv2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_dwconv2d` | — |
+| `cache` | `@ut_dwconv2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -1522,9 +1566,9 @@ ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache ,
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_dwconv2d_backward`](../tensor.lm2#L1361):**
+**Форма вызова [`ut_dwconv2d_backward`](../tensor.lm2#L1630):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -1544,7 +1588,7 @@ tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_dwconv2d_cache` | — |
+| `c` | `@ut_dwconv2d_cache` | — |
 
 ```c
 void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
@@ -1555,9 +1599,9 @@ void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_dwconv2d_cache_free`](../tensor.lm2#L2237):**
+**Форма вызова [`ut_dwconv2d_cache_free`](../tensor.lm2#L2327):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_cache_free(input_c)
@@ -1577,9 +1621,11 @@ tensor\utensil\ut_dwconv2d_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], каждый канал свернут со своим собственным kh x kw |
-| `cache` | `@c.ut_dwconv2d_cache` | — |
+| `l` | `@ut_dwconv2d` | — |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], каждый канал свернут со своим собственным kh x kw |
+| `cache` | `@ut_dwconv2d_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_cache * cache )
@@ -1592,9 +1638,9 @@ ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_
 
 фильтр (без межканального смешивания) — половина по глубине разделяемого по глубине преобразования; затем введите 1x1 ut_conv2d для поточечной половины.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_dwconv2d_forward`](../tensor.lm2#L1381):**
+**Форма вызова [`ut_dwconv2d_forward`](../tensor.lm2#L1650):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
@@ -1612,7 +1658,7 @@ tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_dwconv2d` | — |
+| `l` | `@ut_dwconv2d` | — |
 
 ```c
 void ut_dwconv2d_free ( ut_dwconv2d * l )
@@ -1623,9 +1669,9 @@ void ut_dwconv2d_free ( ut_dwconv2d * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_dwconv2d_free`](../tensor.lm2#L2224):**
+**Форма вызова [`ut_dwconv2d_free`](../tensor.lm2#L2314):**
 
 ```lm2
 tensor\utensil\ut_dwconv2d_free(input_l)
@@ -1645,7 +1691,9 @@ tensor\utensil\ut_dwconv2d_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_exp ( ut_tensor * a )
@@ -1656,9 +1704,9 @@ ut_tensor * ut_exp ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_exp`](../tensor.lm2#L2364):**
+**Форма вызова [`ut_exp`](../tensor.lm2#L2454):**
 
 ```lm2
 tensor\utensil\ut_exp(input_a)
@@ -1678,7 +1726,7 @@ tensor\utensil\ut_exp(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_free ( ut_tensor * t )
@@ -1689,9 +1737,9 @@ void ut_free ( ut_tensor * t )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_free`](../tensor.lm2#L2558):**
+**Форма вызова [`ut_free`](../tensor.lm2#L2648):**
 
 ```lm2
 tensor\utensil\ut_free(input_t)
@@ -1712,9 +1760,11 @@ tensor\utensil\ut_free(input_t)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
-| `data` | `c.lmx_tensors_utensil_readonly_float_156b9642c4` | — |
-| `dev` | `c.ut_dev` | — |
+| `dim` | `const_int_ptr` | — |
+| `data` | `const_float_ptr` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_dev dev )
@@ -1725,9 +1775,9 @@ ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_from_data`](../tensor.lm2#L1008):**
+**Форма вызова [`ut_from_data`](../tensor.lm2#L1082):**
 
 ```lm2
 tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
@@ -1747,7 +1797,9 @@ tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C], усредняя каждый канал по H,W. Нет cache: назад |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C], усредняя каждый канал по H,W. Нет cache: назад |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
@@ -1762,9 +1814,9 @@ ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
 
 нужны только H,W, которые у вызывающего объекта уже есть из собственной формы x.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_global_avgpool2d`](../tensor.lm2#L2591):**
+**Форма вызова [`ut_global_avgpool2d`](../tensor.lm2#L2681):**
 
 ```lm2
 tensor\utensil\ut_global_avgpool2d(input_x)
@@ -1782,9 +1834,11 @@ tensor\utensil\ut_global_avgpool2d(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
 | `H` | `int` | — |
 | `W` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W )
@@ -1795,9 +1849,9 @@ ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_global_avgpool2d_backward`](../tensor.lm2#L1740):**
+**Форма вызова [`ut_global_avgpool2d_backward`](../tensor.lm2#L1994):**
 
 ```lm2
 tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
@@ -1817,7 +1871,9 @@ tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_hardsigmoid ( ut_tensor * a )
@@ -1828,9 +1884,9 @@ ut_tensor * ut_hardsigmoid ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_hardsigmoid`](../tensor.lm2#L2373):**
+**Форма вызова [`ut_hardsigmoid`](../tensor.lm2#L2463):**
 
 ```lm2
 tensor\utensil\ut_hardsigmoid(input_a)
@@ -1850,7 +1906,9 @@ tensor\utensil\ut_hardsigmoid(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_hardswish ( ut_tensor * a )
@@ -1861,9 +1919,9 @@ ut_tensor * ut_hardswish ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_hardswish`](../tensor.lm2#L2382):**
+**Форма вызова [`ut_hardswish`](../tensor.lm2#L2472):**
 
 ```lm2
 tensor\utensil\ut_hardswish(input_a)
@@ -1883,11 +1941,13 @@ tensor\utensil\ut_hardswish(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.ut_tensor` | — |
+| `x` | `@ut_tensor` | — |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
@@ -1898,9 +1958,9 @@ ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_im2col`](../tensor.lm2#L1793):**
+**Форма вызова [`ut_im2col`](../tensor.lm2#L2047):**
 
 ```lm2
 tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
@@ -1920,8 +1980,10 @@ tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `c.ut_shape` | — |
-| `idx` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `s` | `ut_shape` | — |
+| `idx` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int ut_index ( ut_shape s , const int * idx )
@@ -1932,9 +1994,9 @@ int ut_index ( ut_shape s , const int * idx )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`ut_index`](../tensor.lm2#L972):**
+**Форма вызова [`ut_index`](../tensor.lm2#L2201):**
 
 ```lm2
 tensor\utensil\ut_index(input_s input_idx)
@@ -1955,7 +2017,9 @@ tensor\utensil\ut_index(input_s input_idx)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `d` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_layernorm`.
 
 ```c
 ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
@@ -1966,9 +2030,9 @@ ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_layernorm`.
+**Нативный результат:** `ut_layernorm`.
 
-**Форма вызова [`ut_layernorm_alloc`](../tensor.lm2#L1057):**
+**Форма вызова [`ut_layernorm_alloc`](../tensor.lm2#L1274):**
 
 ```lm2
 tensor\utensil\ut_layernorm_alloc(input_d input_dev)
@@ -1988,11 +2052,13 @@ tensor\utensil\ut_layernorm_alloc(input_d input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
-| `cache` | `@c.ut_layernorm_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_layernorm` | — |
+| `cache` | `@ut_layernorm_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cache , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2003,9 +2069,9 @@ ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cach
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_layernorm_backward`](../tensor.lm2#L1403):**
+**Форма вызова [`ut_layernorm_backward`](../tensor.lm2#L1672):**
 
 ```lm2
 tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
@@ -2025,7 +2091,7 @@ tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_layernorm_cache` | — |
+| `c` | `@ut_layernorm_cache` | — |
 
 ```c
 void ut_layernorm_cache_free ( ut_layernorm_cache * c )
@@ -2036,9 +2102,9 @@ void ut_layernorm_cache_free ( ut_layernorm_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_layernorm_cache_free`](../tensor.lm2#L2263):**
+**Форма вызова [`ut_layernorm_cache_free`](../tensor.lm2#L2353):**
 
 ```lm2
 tensor\utensil\ut_layernorm_cache_free(input_c)
@@ -2058,9 +2124,11 @@ tensor\utensil\ut_layernorm_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
-| `x` | `@c.ut_tensor` | [..., d] — нормализует последнее измерение |
-| `cache` | `@c.ut_layernorm_cache` | — |
+| `l` | `@ut_layernorm` | — |
+| `x` | `@ut_tensor` | [..., d] — нормализует последнее измерение |
+| `cache` | `@ut_layernorm_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layernorm_cache * cache )
@@ -2071,9 +2139,9 @@ ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layerno
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_layernorm_forward`](../tensor.lm2#L1421):**
+**Форма вызова [`ut_layernorm_forward`](../tensor.lm2#L1690):**
 
 ```lm2
 tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
@@ -2091,7 +2159,7 @@ tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_layernorm` | — |
+| `l` | `@ut_layernorm` | — |
 
 ```c
 void ut_layernorm_free ( ut_layernorm * l )
@@ -2102,9 +2170,9 @@ void ut_layernorm_free ( ut_layernorm * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_layernorm_free`](../tensor.lm2#L2250):**
+**Форма вызова [`ut_layernorm_free`](../tensor.lm2#L2340):**
 
 ```lm2
 tensor\utensil\ut_layernorm_free(input_l)
@@ -2126,8 +2194,10 @@ tensor\utensil\ut_layernorm_free(input_l)
 |---|---|---|
 | `in` | `int` | — |
 | `out` | `int` | — |
-| `bias` | `c.bool` | — |
-| `dev` | `c.ut_dev` | — |
+| `bias` | `native_bool` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_linear`.
 
 ```c
 ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
@@ -2138,9 +2208,9 @@ ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_linear`.
+**Нативный результат:** `ut_linear`.
 
-**Форма вызова [`ut_linear_alloc`](../tensor.lm2#L1077):**
+**Форма вызова [`ut_linear_alloc`](../tensor.lm2#L1199):**
 
 ```lm2
 tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
@@ -2160,11 +2230,13 @@ tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
-| `x` | `@c.ut_tensor` | — |
-| `grad_out` | `@c.ut_tensor` | — |
-| `dW` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_linear` | — |
+| `x` | `@ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `dW` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * grad_out , ut_tensor * dW , ut_tensor * db )
@@ -2175,9 +2247,9 @@ ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * gra
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_linear_backward`](../tensor.lm2#L1460):**
+**Форма вызова [`ut_linear_backward`](../tensor.lm2#L1729):**
 
 ```lm2
 tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
@@ -2197,8 +2269,10 @@ tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
-| `x` | `@c.ut_tensor` | [B,вход], W:[in,out] → выход:[B,выход] |
+| `l` | `@ut_linear` | — |
+| `x` | `@ut_tensor` | [B,вход], W:[in,out] → выход:[B,выход] |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
@@ -2211,9 +2285,9 @@ ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
 
 выход = x@W + смещение
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_linear_forward`](../tensor.lm2#L1438):**
+**Форма вызова [`ut_linear_forward`](../tensor.lm2#L1707):**
 
 ```lm2
 tensor\utensil\ut_linear_forward(input_l input_x)
@@ -2231,7 +2305,7 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_linear` | — |
+| `l` | `@ut_linear` | — |
 
 ```c
 void ut_linear_free ( ut_linear * l )
@@ -2242,9 +2316,9 @@ void ut_linear_free ( ut_linear * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_linear_free`](../tensor.lm2#L2276):**
+**Форма вызова [`ut_linear_free`](../tensor.lm2#L2366):**
 
 ```lm2
 tensor\utensil\ut_linear_free(input_l)
@@ -2266,7 +2340,9 @@ tensor\utensil\ut_linear_free(input_l)
 |---|---|---|
 | `in` | `int` | — |
 | `hidden` | `int` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `ut_lstm`.
 
 ```c
 ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
@@ -2279,9 +2355,9 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 
 ===================================================== LSTM ===================================================== Ванильный однослойный LSTM. Два больших matmuls на каждый шаг (x@W_ih, h@W_hh) проходят через ut_matmul, поэтому они выполняются на любом устройстве, на котором указаны веса/входы; Нелинейность стробирования и обновление состояния представляют собой простой цикл CPU, точно так же, как conv1d/conv2d завершают добавление смещения, а Layernorm/batchnorm2d вычисляют свою статистику. Укладка слоев или двунаправленная работа остается на усмотрение вызывающей стороны — соедините два instance ut_lstm вместе.
 
-**Native result:** `ut_lstm`.
+**Нативный результат:** `ut_lstm`.
 
-**Форма вызова [`ut_lstm_alloc`](../tensor.lm2#L1099):**
+**Форма вызова [`ut_lstm_alloc`](../tensor.lm2#L1221):**
 
 ```lm2
 tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
@@ -2299,16 +2375,16 @@ tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `c` | `@c.ut_lstm_cache` | — |
-| `dh` | `@c.ut_tensor` | градиент относительно h этого шага (рекуррентный + любой прямой потребитель). |
-| `dc` | `@c.ut_tensor` | градиент относительно c этого шага вытекает из следующего шага (передайте |
-| `dW_ih` | `@c.ut_tensor` | — |
-| `dW_hh` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
-| `dx` | `@@c.ut_tensor` | — |
-| `dh_prev` | `@@c.ut_tensor` | — |
-| `dc_prev` | `@@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `c` | `@ut_lstm_cache` | — |
+| `dh` | `@ut_tensor` | градиент относительно h этого шага (рекуррентный + любой прямой потребитель). |
+| `dc` | `@ut_tensor` | градиент относительно c этого шага вытекает из следующего шага (передайте |
+| `dW_ih` | `@ut_tensor` | — |
+| `dW_hh` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+| `dx` | `@@ut_tensor` | — |
+| `dh_prev` | `@@ut_tensor` | — |
+| `dc_prev` | `@@ut_tensor` | — |
 
 ```c
 void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_tensor * dc , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db , ut_tensor * * dx , ut_tensor * * dh_prev , ut_tensor * * dc_prev )
@@ -2321,9 +2397,9 @@ void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_te
 
 обнуленный [B,hidden] тензор на последнем шаге последовательности). Накапливается в dW_ih/dW_hh/db (аккумуляторы, принадлежащие вызывающему абоненту, как и любой другой _backward в этом файле); пишет свежее *dx/*dh_prev/*dc_prev.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_lstm_backward`](../tensor.lm2#L1493):**
+**Форма вызова [`ut_lstm_backward`](../tensor.lm2#L1762):**
 
 ```lm2
 tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
@@ -2341,12 +2417,14 @@ tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `cache` | `@c.ut_lstm_seq_cache` | — |
-| `grad_h_seq` | `@c.ut_tensor` | [T,B,hidden], вклад внешнего градиента в h в каждом |
-| `dW_ih` | `@c.ut_tensor` | — |
-| `dW_hh` | `@c.ut_tensor` | — |
-| `db` | `@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `cache` | `@ut_lstm_seq_cache` | — |
+| `grad_h_seq` | `@ut_tensor` | [T,B,hidden], вклад внешнего градиента в h в каждом |
+| `dW_ih` | `@ut_tensor` | — |
+| `dW_hh` | `@ut_tensor` | — |
+| `db` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_tensor * grad_h_seq , ut_tensor * dW_ih , ut_tensor * dW_hh , ut_tensor * db )
@@ -2359,9 +2437,9 @@ ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_
 
 временной шаг (ноль везде, кроме тех случаев, где фактически используется h_t — например, заполняется только последний срез для классификатора «многие к одному», который читает h_n). Накапливается в dW_ih/dW_hh/db; возвращает dx_seq [T,B,in].
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_lstm_backward_seq`](../tensor.lm2#L1519):**
+**Форма вызова [`ut_lstm_backward_seq`](../tensor.lm2#L1788):**
 
 ```lm2
 tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
@@ -2379,7 +2457,7 @@ tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_d
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_lstm_cache` | — |
+| `c` | `@ut_lstm_cache` | — |
 
 ```c
 void ut_lstm_cache_free ( ut_lstm_cache * c )
@@ -2390,9 +2468,9 @@ void ut_lstm_cache_free ( ut_lstm_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_lstm_cache_free`](../tensor.lm2#L2302):**
+**Форма вызова [`ut_lstm_cache_free`](../tensor.lm2#L2392):**
 
 ```lm2
 tensor\utensil\ut_lstm_cache_free(input_c)
@@ -2412,13 +2490,15 @@ tensor\utensil\ut_lstm_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `x_seq` | `@c.ut_tensor` | [Т, Б, ин]. h0/c0: [B,скрытый] или NULL для нулевого начального состояния. |
-| `h0` | `@c.ut_tensor` | — |
-| `c0` | `@c.ut_tensor` | — |
-| `cache` | `@c.ut_lstm_seq_cache` | — |
-| `h_n` | `@@c.ut_tensor` | — |
-| `c_n` | `@@c.ut_tensor` | — |
+| `l` | `@ut_lstm` | — |
+| `x_seq` | `@ut_tensor` | [Т, Б, ин]. h0/c0: [B,скрытый] или NULL для нулевого начального состояния. |
+| `h0` | `@ut_tensor` | — |
+| `c0` | `@ut_tensor` | — |
+| `cache` | `@ut_lstm_seq_cache` | — |
+| `h_n` | `@@ut_tensor` | — |
+| `c_n` | `@@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * h0 , ut_tensor * c0 , ut_lstm_seq_cache * cache , ut_tensor * * h_n , ut_tensor * * c_n )
@@ -2431,9 +2511,9 @@ ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * 
 
 cache может быть NULL для прохода только для вывода (состояние шлюза для каждого шага не сохраняется, так же, как и передача NULL в _forward любого другого уровня в этом файле). Возвращает h_seq [T,B,скрытый]; записывает конечное состояние в *h_n/*c_n , если задано (оба новых тензора, которые вызывающий абонент должен освободить).
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_lstm_forward_seq`](../tensor.lm2#L1548):**
+**Форма вызова [`ut_lstm_forward_seq`](../tensor.lm2#L1843):**
 
 ```lm2
 tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
@@ -2451,7 +2531,7 @@ tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
+| `l` | `@ut_lstm` | — |
 
 ```c
 void ut_lstm_free ( ut_lstm * l )
@@ -2462,9 +2542,9 @@ void ut_lstm_free ( ut_lstm * l )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_lstm_free`](../tensor.lm2#L2289):**
+**Форма вызова [`ut_lstm_free`](../tensor.lm2#L2379):**
 
 ```lm2
 tensor\utensil\ut_lstm_free(input_l)
@@ -2484,7 +2564,7 @@ tensor\utensil\ut_lstm_free(input_l)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_lstm_seq_cache` | — |
+| `c` | `@ut_lstm_seq_cache` | — |
 
 ```c
 void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
@@ -2495,9 +2575,9 @@ void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_lstm_seq_cache_free`](../tensor.lm2#L2315):**
+**Форма вызова [`ut_lstm_seq_cache_free`](../tensor.lm2#L2405):**
 
 ```lm2
 tensor\utensil\ut_lstm_seq_cache_free(input_c)
@@ -2517,12 +2597,14 @@ tensor\utensil\ut_lstm_seq_cache_free(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `l` | `@c.ut_lstm` | — |
-| `x` | `@c.ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> возвращает h:[B,hidden], записывает новую ячейку |
-| `h_prev` | `@c.ut_tensor` | — |
-| `c_prev` | `@c.ut_tensor` | — |
-| `c_out` | `@@c.ut_tensor` | — |
-| `cache` | `@c.ut_lstm_cache` | — |
+| `l` | `@ut_lstm` | — |
+| `x` | `@ut_tensor` | [B,in], h_prev/c_prev:[B,hidden] -> возвращает h:[B,hidden], записывает новую ячейку |
+| `h_prev` | `@ut_tensor` | — |
+| `c_prev` | `@ut_tensor` | — |
+| `c_out` | `@@ut_tensor` | — |
+| `cache` | `@ut_lstm_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut_tensor * c_prev , ut_tensor * * c_out , ut_lstm_cache * cache )
@@ -2535,9 +2617,9 @@ ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut
 
 состояние в *c_out:[B,hidden] (обязательно; вызывающая сторона владеет возвращенным тензором и обычно передает его обратно как c_prev на следующем шаге).
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_lstm_step`](../tensor.lm2#L1574):**
+**Форма вызова [`ut_lstm_step`](../tensor.lm2#L1814):**
 
 ```lm2
 tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
@@ -2555,8 +2637,10 @@ tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_ou
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
@@ -2567,9 +2651,9 @@ ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_matmul`](../tensor.lm2#L2462):**
+**Форма вызова [`ut_matmul`](../tensor.lm2#L2552):**
 
 ```lm2
 tensor\utensil\ut_matmul(input_a input_b)
@@ -2589,10 +2673,12 @@ tensor\utensil\ut_matmul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
-| `ta` | `c.bool` | — |
-| `tb` | `c.bool` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+| `ta` | `native_bool` | — |
+| `tb` | `native_bool` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool tb )
@@ -2603,9 +2689,9 @@ static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool 
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_matmul_t`](../tensor.lm2#L1896):**
+**Форма вызова [`ut_matmul_t`](../tensor.lm2#L2170):**
 
 ```lm2
 tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
@@ -2625,12 +2711,14 @@ tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], максимум в каждом окне kh x kw на канал |
+| `x` | `@ut_tensor` | [N,C,H,W] -> [N,C,Ho,Wo], максимум в каждом окне kh x kw на канал |
 | `kh` | `int` | — |
 | `kw` | `int` | — |
 | `stride` | `int` | — |
 | `pad` | `int` | — |
-| `cache` | `@c.ut_maxpool2d_cache` | — |
+| `cache` | `@ut_maxpool2d_cache` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pad , ut_maxpool2d_cache * cache )
@@ -2641,9 +2729,9 @@ ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_maxpool2d`](../tensor.lm2#L1876):**
+**Форма вызова [`ut_maxpool2d`](../tensor.lm2#L2130):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
@@ -2661,8 +2749,10 @@ tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cache` | `@c.ut_maxpool2d_cache` | — |
-| `grad_out` | `@c.ut_tensor` | — |
+| `cache` | `@ut_maxpool2d_cache` | — |
+| `grad_out` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * grad_out )
@@ -2673,9 +2763,9 @@ ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * gra
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_maxpool2d_backward`](../tensor.lm2#L1590):**
+**Форма вызова [`ut_maxpool2d_backward`](../tensor.lm2#L1859):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
@@ -2695,7 +2785,7 @@ tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c` | `@c.ut_maxpool2d_cache` | — |
+| `c` | `@ut_maxpool2d_cache` | — |
 
 ```c
 void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
@@ -2706,9 +2796,9 @@ void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_maxpool2d_cache_free`](../tensor.lm2#L2328):**
+**Форма вызова [`ut_maxpool2d_cache_free`](../tensor.lm2#L2418):**
 
 ```lm2
 tensor\utensil\ut_maxpool2d_cache_free(input_c)
@@ -2728,13 +2818,15 @@ tensor\utensil\ut_maxpool2d_cache_free(input_c)
 
 Без аргументов.
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * ut_metal_ctx ( void )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`ut_metal_ctx`](../tensor.lm2#L2120):**
+**Форма вызова [`ut_metal_ctx`](../tensor.lm2#L2210):**
 
 ```lm2
 tensor\utensil\ut_metal_ctx()
@@ -2754,9 +2846,11 @@ tensor\utensil\ut_metal_ctx()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pred` | `@c.ut_tensor` | — |
-| `target` | `@c.ut_tensor` | — |
-| `grad_in` | `@c.ut_tensor` | — |
+| `pred` | `@ut_tensor` | — |
+| `target` | `@ut_tensor` | — |
+| `grad_in` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `float`.
 
 ```c
 float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
@@ -2767,9 +2861,9 @@ float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `float`.
+**Нативный результат:** `float`.
 
-**Форма вызова [`ut_mse`](../tensor.lm2#L2524):**
+**Форма вызова [`ut_mse`](../tensor.lm2#L2614):**
 
 ```lm2
 tensor\utensil\ut_mse(input_pred input_target input_grad_in)
@@ -2789,8 +2883,10 @@ tensor\utensil\ut_mse(input_pred input_target input_grad_in)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
@@ -2801,9 +2897,9 @@ ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_mul`](../tensor.lm2#L2472):**
+**Форма вызова [`ut_mul`](../tensor.lm2#L2562):**
 
 ```lm2
 tensor\utensil\ut_mul(input_a input_b)
@@ -2823,7 +2919,9 @@ tensor\utensil\ut_mul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_neg ( ut_tensor * a )
@@ -2834,9 +2932,9 @@ ut_tensor * ut_neg ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_neg`](../tensor.lm2#L2391):**
+**Форма вызова [`ut_neg`](../tensor.lm2#L2481):**
 
 ```lm2
 tensor\utensil\ut_neg(input_a)
@@ -2860,7 +2958,9 @@ tensor\utensil\ut_neg(input_a)
 | `dim` | `@int` | — |
 | `mean` | `float` | — |
 | `stddev` | `float` | — |
-| `dev` | `c.ut_dev` | — |
+| `dev` | `ut_dev` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev dev )
@@ -2871,9 +2971,9 @@ ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_randn`](../tensor.lm2#L1200):**
+**Форма вызова [`ut_randn`](../tensor.lm2#L1243):**
 
 ```lm2
 tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
@@ -2893,7 +2993,9 @@ tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu ( ut_tensor * a )
@@ -2904,9 +3006,9 @@ ut_tensor * ut_relu ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_relu`](../tensor.lm2#L2400):**
+**Форма вызова [`ut_relu`](../tensor.lm2#L2490):**
 
 ```lm2
 tensor\utensil\ut_relu(input_a)
@@ -2926,7 +3028,9 @@ tensor\utensil\ut_relu(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu6 ( ut_tensor * a )
@@ -2937,9 +3041,9 @@ ut_tensor * ut_relu6 ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_relu6`](../tensor.lm2#L2409):**
+**Форма вызова [`ut_relu6`](../tensor.lm2#L2499):**
 
 ```lm2
 tensor\utensil\ut_relu6(input_a)
@@ -2959,8 +3063,10 @@ tensor\utensil\ut_relu6(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
-| `fwd_input` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `fwd_input` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -2971,9 +3077,9 @@ ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_relu6_backward`](../tensor.lm2#L2497):**
+**Форма вызова [`ut_relu6_backward`](../tensor.lm2#L2587):**
 
 ```lm2
 tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
@@ -2993,8 +3099,10 @@ tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `grad_out` | `@c.ut_tensor` | — |
-| `fwd_input` | `@c.ut_tensor` | — |
+| `grad_out` | `@ut_tensor` | — |
+| `fwd_input` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
@@ -3005,9 +3113,9 @@ ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_relu_backward`](../tensor.lm2#L2507):**
+**Форма вызова [`ut_relu_backward`](../tensor.lm2#L2597):**
 
 ```lm2
 tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
@@ -3027,9 +3135,9 @@ tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `ndim` | `int` | — |
-| `dims` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dims` | `const_int_ptr` | — |
 
 ```c
 void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
@@ -3040,9 +3148,9 @@ void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_reshape`](../tensor.lm2#L1722):**
+**Форма вызова [`ut_reshape`](../tensor.lm2#L1976):**
 
 ```lm2
 tensor\utensil\ut_reshape(input_t input_ndim input_dims)
@@ -3062,7 +3170,9 @@ tensor\utensil\ut_reshape(input_t input_ndim input_dims)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_retain ( ut_tensor * t )
@@ -3073,9 +3183,9 @@ ut_tensor * ut_retain ( ut_tensor * t )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_retain`](../tensor.lm2#L2546):**
+**Форма вызова [`ut_retain`](../tensor.lm2#L2636):**
 
 ```lm2
 tensor\utensil\ut_retain(input_t)
@@ -3095,8 +3205,10 @@ tensor\utensil\ut_retain(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
 | `s` | `float` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_scale ( ut_tensor * a , float s )
@@ -3107,9 +3219,9 @@ ut_tensor * ut_scale ( ut_tensor * a , float s )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_scale`](../tensor.lm2#L1672):**
+**Форма вызова [`ut_scale`](../tensor.lm2#L1926):**
 
 ```lm2
 tensor\utensil\ut_scale(input_a input_s)
@@ -3129,10 +3241,12 @@ tensor\utensil\ut_scale(input_a input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `params` | `@@c.ut_tensor` | — |
+| `params` | `@@ut_tensor` | — |
 | `n` | `int` | — |
 | `lr` | `float` | — |
 | `mom` | `float` | — |
+
+**Тип результата LMX:** `ut_sgd`.
 
 ```c
 ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
@@ -3143,9 +3257,9 @@ ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_sgd`.
+**Нативный результат:** `ut_sgd`.
 
-**Форма вызова [`ut_sgd_alloc`](../tensor.lm2#L2085):**
+**Форма вызова [`ut_sgd_alloc`](../tensor.lm2#L1443):**
 
 ```lm2
 tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
@@ -3165,7 +3279,7 @@ tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 
 ```c
 void ut_sgd_free ( ut_sgd * o )
@@ -3176,9 +3290,9 @@ void ut_sgd_free ( ut_sgd * o )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_sgd_free`](../tensor.lm2#L2341):**
+**Форма вызова [`ut_sgd_free`](../tensor.lm2#L2431):**
 
 ```lm2
 tensor\utensil\ut_sgd_free(input_o)
@@ -3198,7 +3312,7 @@ tensor\utensil\ut_sgd_free(input_o)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 | `clip` | `float` | — |
 
 ```c
@@ -3210,9 +3324,9 @@ void ut_sgd_step ( ut_sgd * o , float clip )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_sgd_step`](../tensor.lm2#L1605):**
+**Форма вызова [`ut_sgd_step`](../tensor.lm2#L1874):**
 
 ```lm2
 tensor\utensil\ut_sgd_step(input_o input_clip)
@@ -3232,7 +3346,7 @@ tensor\utensil\ut_sgd_step(input_o input_clip)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `o` | `@c.ut_sgd` | — |
+| `o` | `@ut_sgd` | — |
 
 ```c
 void ut_sgd_zero ( ut_sgd * o )
@@ -3243,9 +3357,9 @@ void ut_sgd_zero ( ut_sgd * o )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_sgd_zero`](../tensor.lm2#L2350):**
+**Форма вызова [`ut_sgd_zero`](../tensor.lm2#L2440):**
 
 ```lm2
 tensor\utensil\ut_sgd_zero(input_o)
@@ -3266,7 +3380,9 @@ tensor\utensil\ut_sgd_zero(input_o)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dim` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `ut_shape`.
 
 ```c
 ut_shape ut_shape_new ( int ndim , const int * dim )
@@ -3277,9 +3393,9 @@ ut_shape ut_shape_new ( int ndim , const int * dim )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_shape`.
+**Нативный результат:** `ut_shape`.
 
-**Форма вызова [`ut_shape_new`](../tensor.lm2#L988):**
+**Форма вызова [`ut_shape_new`](../tensor.lm2#L1062):**
 
 ```lm2
 tensor\utensil\ut_shape_new(input_ndim input_dim)
@@ -3299,7 +3415,9 @@ tensor\utensil\ut_shape_new(input_ndim input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_sigmoid ( ut_tensor * a )
@@ -3310,9 +3428,9 @@ ut_tensor * ut_sigmoid ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_sigmoid`](../tensor.lm2#L2418):**
+**Форма вызова [`ut_sigmoid`](../tensor.lm2#L2508):**
 
 ```lm2
 tensor\utensil\ut_sigmoid(input_a)
@@ -3332,8 +3450,10 @@ tensor\utensil\ut_sigmoid(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `dim` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_softmax ( ut_tensor * t , int dim )
@@ -3344,9 +3464,9 @@ ut_tensor * ut_softmax ( ut_tensor * t , int dim )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_softmax`](../tensor.lm2#L1688):**
+**Форма вызова [`ut_softmax`](../tensor.lm2#L1942):**
 
 ```lm2
 tensor\utensil\ut_softmax(input_t input_dim)
@@ -3366,8 +3486,10 @@ tensor\utensil\ut_softmax(input_t input_dim)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
-| `b` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+| `b` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
@@ -3378,9 +3500,9 @@ ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_sub`](../tensor.lm2#L2482):**
+**Форма вызова [`ut_sub`](../tensor.lm2#L2572):**
 
 ```lm2
 tensor\utensil\ut_sub(input_a input_b)
@@ -3400,7 +3522,7 @@ tensor\utensil\ut_sub(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_sync_cpu ( ut_tensor * t )
@@ -3411,9 +3533,9 @@ void ut_sync_cpu ( ut_tensor * t )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_sync_cpu`](../tensor.lm2#L2567):**
+**Форма вызова [`ut_sync_cpu`](../tensor.lm2#L2657):**
 
 ```lm2
 tensor\utensil\ut_sync_cpu(input_t)
@@ -3433,7 +3555,7 @@ tensor\utensil\ut_sync_cpu(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 
 ```c
 void ut_sync_gpu ( ut_tensor * t )
@@ -3444,9 +3566,9 @@ void ut_sync_gpu ( ut_tensor * t )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_sync_gpu`](../tensor.lm2#L2576):**
+**Форма вызова [`ut_sync_gpu`](../tensor.lm2#L2666):**
 
 ```lm2
 tensor\utensil\ut_sync_gpu(input_t)
@@ -3466,7 +3588,9 @@ tensor\utensil\ut_sync_gpu(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.ut_tensor` | — |
+| `a` | `@ut_tensor` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_tanh ( ut_tensor * a )
@@ -3477,9 +3601,9 @@ ut_tensor * ut_tanh ( ut_tensor * a )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_tanh`](../tensor.lm2#L2427):**
+**Форма вызова [`ut_tanh`](../tensor.lm2#L2517):**
 
 ```lm2
 tensor\utensil\ut_tanh(input_a)
@@ -3499,8 +3623,8 @@ tensor\utensil\ut_tanh(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
-| `dev` | `c.ut_dev` | — |
+| `t` | `@ut_tensor` | — |
+| `dev` | `ut_dev` | — |
 
 ```c
 void ut_to_device ( ut_tensor * t , ut_dev dev )
@@ -3511,9 +3635,9 @@ void ut_to_device ( ut_tensor * t , ut_dev dev )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`ut_to_device`](../tensor.lm2#L1656):**
+**Форма вызова [`ut_to_device`](../tensor.lm2#L2185):**
 
 ```lm2
 tensor\utensil\ut_to_device(input_t input_dev)
@@ -3533,9 +3657,11 @@ tensor\utensil\ut_to_device(input_t input_dev)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `dim0` | `int` | — |
 | `dim1` | `int` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
@@ -3546,9 +3672,9 @@ ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_transpose`](../tensor.lm2#L1757):**
+**Форма вызова [`ut_transpose`](../tensor.lm2#L2011):**
 
 ```lm2
 tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
@@ -3568,9 +3694,11 @@ tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.ut_tensor` | — |
+| `t` | `@ut_tensor` | — |
 | `ndim` | `int` | — |
-| `dim` | `c.lmx_tensors_utensil_readonly_int_540743895f` | — |
+| `dim` | `const_int_ptr` | — |
+
+**Тип результата LMX:** `@ut_tensor`.
 
 ```c
 ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
@@ -3581,9 +3709,9 @@ ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
 - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
 - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
 
-**Native result:** `ut_tensor *`.
+**Нативный результат:** `ut_tensor *`.
 
-**Форма вызова [`ut_view`](../tensor.lm2#L1706):**
+**Форма вызова [`ut_view`](../tensor.lm2#L1960):**
 
 ```lm2
 tensor\utensil\ut_view(input_t input_ndim input_dim)

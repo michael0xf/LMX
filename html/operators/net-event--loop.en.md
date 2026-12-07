@@ -12,8 +12,8 @@ A registration connects an event source, a readiness condition and a callback. O
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7762) | Portable event dispatch and buffered I/O. |
-| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7449) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
+| Apache APR | [Help](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9499) | Apache Portable Runtime provides pools, collections and operating-system abstractions. |
 
 <a id="purpose-loop"></a>
 ## Event loop and handlers
@@ -28,11 +28,11 @@ Registration defines the observed sources; waiting returns ready events.
 | `pollcb`, `pollset`, `size`, `p`, `flags`, `method`, `descriptor` | Create returns pollcb/pollset with size-entry capacity using pool p. Flags/method selects capabilities and backend; descriptor supplies the entry to add or remove. |
 | `timeout`, `func`, `baton`, `num`, `descriptors` | Timeout is in microseconds. Pollcb invokes func with baton for ready descriptors; pollset_poll returns their array through descriptors and count through num. |
 
-- [`net\event\poll`](../../docs/core_catalog/bindings/net.lm2#L7533)
+- [`net\event\poll`](../../docs/core_catalog/bindings/net.lm2#L9713)
 
   Poll the descriptors in the poll structure The number of descriptors signalled is returned in the third argument. This is a blocking call, and it will not return until either a descriptor has been signalled or the timeout has expired. The rtnevents field in the apr_pollfd_t array will only be filled- in if the return value is APR_SUCCESS.
 
-  **Call shape [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L7533):**
+  **Call shape [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L9713):**
 
   ```lm2
   net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
@@ -44,11 +44,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fbbcb3cf99ab7549).
 
-- [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L7676)
+- [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9856)
 
   Return a printable representation of the default pollset method (APR_POLLSET_DEFAULT).
 
-  **Call shape [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L7676):**
+  **Call shape [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9856):**
 
   ```lm2
   net\event\apr\poll_method_defname()
@@ -60,11 +60,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_565872ba9edffc6f).
 
-- [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L7502)
+- [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9682)
 
   Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollcb with apr_pollcb_remove(), then add it again specifying all requested events.
 
-  **Call shape [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L7502):**
+  **Call shape [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9682):**
 
   ```lm2
   net\event\apr\pollcb_add(input_pollcb input_descriptor)
@@ -76,11 +76,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d33fd3aa0ac3aba).
 
-- [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L7623)
+- [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9781)
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
-  **Call shape [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L7623):**
+  **Call shape [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9781):**
 
   ```lm2
   net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
@@ -92,11 +92,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_848f4f22b877663a).
 
-- [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7603)
+- [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9803)
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
-  **Call shape [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7603):**
+  **Call shape [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9803):**
 
   ```lm2
   net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
@@ -108,11 +108,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0185c22b8fd3ccd9).
 
-- [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L7698)
+- [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9878)
 
   Return a printable representation of the pollcb method.
 
-  **Call shape [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L7698):**
+  **Call shape [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9878):**
 
   ```lm2
   net\event\apr\pollcb_method_name(input_pollcb)
@@ -124,11 +124,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1cec3b7b8348c78f).
 
-- [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L7486)
+- [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9666)
 
   Block for activity on the descriptor(s) in a pollcb Multiple signalled conditions for the same descriptor may be reported in one or more calls to the callback function, depending on the implementation. APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE and apr_pollcb_wakeup() has been called while waiting for activity.
 
-  **Call shape [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L7486):**
+  **Call shape [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9666):**
 
   ```lm2
   net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
@@ -140,11 +140,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a890da2b8f3e6d30).
 
-- [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L7511)
+- [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9691)
 
   Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND is returned. apr_pollcb_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
 
-  **Call shape [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L7511):**
+  **Call shape [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9691):**
 
   ```lm2
   net\event\apr\pollcb_remove(input_pollcb input_descriptor)
@@ -156,11 +156,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_612dda35d37ee29b).
 
-- [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7688)
+- [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9868)
 
   Interrupt the blocked apr_pollcb_poll() call. If the pollcb was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
-  **Call shape [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7688):**
+  **Call shape [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9868):**
 
   ```lm2
   net\event\apr\pollcb_wakeup(input_pollcb)
@@ -172,11 +172,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8693b60fab130aa4).
 
-- [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L7571)
+- [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9751)
 
   Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll(). If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
 
-  **Call shape [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L7571):**
+  **Call shape [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9751):**
 
   ```lm2
   net\event\apr\pollset_add(input_pollset input_descriptor)
@@ -188,11 +188,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_404ae28788c9ec88).
 
-- [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L7666)
+- [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9823)
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case `size` + 1. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
 
-  **Call shape [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L7666):**
+  **Call shape [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9823):**
 
   ```lm2
   net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
@@ -204,11 +204,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6f73288fc413dbb).
 
-- [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7646)
+- [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9846)
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
 
-  **Call shape [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L7646):**
+  **Call shape [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9846):**
 
   ```lm2
   net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
@@ -220,11 +220,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7543601591e1a4f9).
 
-- [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L7709)
+- [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9889)
 
   Destroy a pollset object
 
-  **Call shape [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L7709):**
+  **Call shape [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9889):**
 
   ```lm2
   net\event\apr\pollset_destroy(input_pollset)
@@ -236,11 +236,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2943a4e815559b68).
 
-- [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L7726)
+- [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9906)
 
   Return a printable representation of the pollset method.
 
-  **Call shape [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L7726):**
+  **Call shape [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9906):**
 
   ```lm2
   net\event\apr\pollset_method_name(input_pollset)
@@ -252,11 +252,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_93bf8456bc63757f).
 
-- [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L7555)
+- [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9735)
 
   Block for activity on the descriptor(s) in a pollset APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE, apr_pollset_wakeup() has been called while waiting for activity, and there were no signalled descriptors at the time of the wakeup call. Multiple signalled conditions for the same descriptor may be reported in one or more returned apr_pollfd_t structures, depending on the implementation.
 
-  **Call shape [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L7555):**
+  **Call shape [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9735):**
 
   ```lm2
   net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
@@ -268,11 +268,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_860d9c2027098f28).
 
-- [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L7581)
+- [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9761)
 
   Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
 
-  **Call shape [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L7581):**
+  **Call shape [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9761):**
 
   ```lm2
   net\event\apr\pollset_remove(input_pollset input_descriptor)
@@ -284,11 +284,11 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66ebe91fdc60e200).
 
-- [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7716)
+- [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9896)
 
   Interrupt the blocked apr_pollset_poll() call. If the pollset was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
-  **Call shape [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L7716):**
+  **Call shape [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9896):**
 
   ```lm2
   net\event\apr\pollset_wakeup(input_pollset)
@@ -312,11 +312,11 @@ An event associates a source with a handler and the base that services it.
 | `cfg`, `method`, `feature`, `flag`, `cpus`, `max_interval`, `max_callbacks`, `min_priority` | Cfg holds loop configuration. Method excludes a backend, feature requires capabilities, flag enables behavior, and cpus supplies a CPU-count hint. Max_interval/max_callbacks bounds a dispatch batch for priorities at or below min_priority. |
 | `which`, `malloc_fn`, `realloc_fn`, `free_fn` | Which selects debug-logging categories; malloc_fn/realloc_fn/free_fn supplies libevent memory management. |
 
-- [`net\event\active`](../../docs/core_catalog/bindings/net.lm2#L11469)
+- [`net\event\active`](../../docs/core_catalog/bindings/net.lm2#L14076)
 
   Make an event active.
 
-  **Call shape [`event_active`](../../docs/core_catalog/bindings/net.lm2#L11469):**
+  **Call shape [`event_active`](../../docs/core_catalog/bindings/net.lm2#L14076):**
 
   ```lm2
   net\event\libevent\active(input_ev input_res input_ncalls)
@@ -328,13 +328,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aa37703d68629e10).
 
-- [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L11441)
+- [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L14090)
 
   Add an event to the set of pending events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_add`](../../docs/core_catalog/bindings/net.lm2#L11441):**
+  **Call shape [`event_add`](../../docs/core_catalog/bindings/net.lm2#L14090):**
 
   ```lm2
   net\event\libevent\add(input_ev input_timeout)
@@ -346,13 +346,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2778bef8bf38c4f4).
 
-- [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L11427)
+- [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L14112)
 
   Prepare a new, already-allocated event structure to be added.
 
   **Result:** 0 if success, or -1 on invalid arguments.
 
-  **Call shape [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L11427):**
+  **Call shape [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L14112):**
 
   ```lm2
   net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -364,13 +364,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_51b37fa35eef5070).
 
-- [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L11931)
+- [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13963)
 
   Enters an event method that should be avoided into the configuration.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L11931):**
+  **Call shape [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13963):**
 
   ```lm2
   net\event\libevent\config_avoid_method(input_cfg input_method)
@@ -382,11 +382,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb8d012952d41e6d).
 
-- [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L8899)
+- [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L16287)
 
   Deallocates all memory associated with an event configuration object
 
-  **Call shape [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L8899):**
+  **Call shape [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L16287):**
 
   ```lm2
   net\event\libevent\config_free(input_cfg)
@@ -398,14 +398,14 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac141703798839e9).
 
-- [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L13328)
+- [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L15264)
 
   Allocates a new event configuration object.
 
   **Result:** an event_config object that can be used to store configuration, or
   NULL if an error is encountered.
 
-  **Call shape [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L13328):**
+  **Call shape [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L15264):**
 
   ```lm2
   net\event\libevent\config_new()
@@ -417,13 +417,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_112cf53faa61fce1).
 
-- [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L11985)
+- [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13992)
 
   Enters a required event method feature that the application demands.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L11985):**
+  **Call shape [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13992):**
 
   ```lm2
   net\event\libevent\config_require_features(input_cfg input_feature)
@@ -435,11 +435,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5e070aac9bcbdc0f).
 
-- [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L11998)
+- [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L14005)
 
   Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
 
-  **Call shape [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L11998):**
+  **Call shape [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L14005):**
 
   ```lm2
   net\event\libevent\config_set_flag(input_cfg input_flag)
@@ -451,13 +451,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0caeb88ecdeb45ba).
 
-- [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L11956)
+- [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L14030)
 
   Record an interval and/or a number of callbacks after which the event base should check for new events. By default, the event base will run as many events are as activated at the highest activated priority before checking for new events. If you configure it by setting max_interval, it will check the time after each callback, and not allow more than max_interval to elapse before checking for new events. If you configure it by setting max_callbacks to a value >= 0, it will run no more than max_callbacks callbacks before checking for new events.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L11956):**
+  **Call shape [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L14030):**
 
   ```lm2
   net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
@@ -469,13 +469,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9bfeda706c15992).
 
-- [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L11971)
+- [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13978)
 
   Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L11971):**
+  **Call shape [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13978):**
 
   ```lm2
   net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
@@ -487,11 +487,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04f0409438304710).
 
-- [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L8734)
+- [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L16122)
 
   When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
 
-  **Call shape [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L8734):**
+  **Call shape [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L16122):**
 
   ```lm2
   net\event\libevent\debug_unassign(input_arg1)
@@ -503,13 +503,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_119b9432b55ba9d2).
 
-- [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L8724)
+- [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L16112)
 
   Remove an event from the set of monitored events.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_del`](../../docs/core_catalog/bindings/net.lm2#L8724):**
+  **Call shape [`event_del`](../../docs/core_catalog/bindings/net.lm2#L16112):**
 
   ```lm2
   net\event\libevent\del(input_arg1)
@@ -521,11 +521,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed45d876d0d16da8).
 
-- [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L8751)
+- [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L16139)
 
   As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
 
-  **Call shape [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L8751):**
+  **Call shape [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L16139):**
 
   ```lm2
   net\event\libevent\del_block(input_ev)
@@ -537,11 +537,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_18d4867401e46262).
 
-- [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L8758)
+- [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L16146)
 
   As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
 
-  **Call shape [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L8758):**
+  **Call shape [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L16146):**
 
   ```lm2
   net\event\libevent\del_noblock(input_ev)
@@ -553,11 +553,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bdf387f0cc5f561c).
 
-- [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L13357)
+- [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L15148)
 
   Loop to process events.
 
-  **Call shape [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L13357):**
+  **Call shape [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15148):**
 
   ```lm2
   net\event\libevent\dispatch()
@@ -569,11 +569,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_714cab424469dae7).
 
-- [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L7772)
+- [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10393)
 
   Turn on debugging logs and have them sent to the default log handler.
 
-  **Call shape [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L7772):**
+  **Call shape [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10393):**
 
   ```lm2
   net\event\libevent\enable_debug_logging(input_which)
@@ -585,11 +585,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efc3bbd289e3c4ab).
 
-- [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L13447)
+- [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L15303)
 
   Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
 
-  **Call shape [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L13447):**
+  **Call shape [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L15303):**
 
   ```lm2
   net\event\libevent\enable_debug_mode()
@@ -601,9 +601,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e9b803f2008e5ae7).
 
-- [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L13239)
+- [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L15095)
 
-  **Call shape [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L13239):**
+  **Call shape [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L15095):**
 
   ```lm2
   net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
@@ -615,11 +615,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f6439cc0eccf628).
 
-- [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L8740)
+- [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L16128)
 
   Deallocate a struct event * returned by event_new().
 
-  **Call shape [`event_free`](../../docs/core_catalog/bindings/net.lm2#L8740):**
+  **Call shape [`event_free`](../../docs/core_catalog/bindings/net.lm2#L16128):**
 
   ```lm2
   net\event\libevent\free(input_arg1)
@@ -631,9 +631,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bc8d1f5cbcad48ff).
 
-- [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246)
+- [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L15102)
 
-  **Call shape [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L13246):**
+  **Call shape [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L15102):**
 
   ```lm2
   net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
@@ -645,11 +645,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_746a868276127e3e).
 
-- [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L9598)
+- [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L11712)
 
   Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
 
-  **Call shape [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L9598):**
+  **Call shape [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L11712):**
 
   ```lm2
   net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
@@ -661,11 +661,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b312bc72d410bb17).
 
-- [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L8040)
+- [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L15455)
 
   Get the event_base associated with an event.
 
-  **Call shape [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L8040):**
+  **Call shape [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L15455):**
 
   ```lm2
   net\event\libevent\get_base(input_ev)
@@ -677,11 +677,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_876d5ec66524be9a).
 
-- [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L8020)
+- [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L15408)
 
   Return the callback assigned to an event.
 
-  **Call shape [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L8020):**
+  **Call shape [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L15408):**
 
   ```lm2
   net\event\libevent\get_callback(input_ev)
@@ -693,11 +693,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2754c559ffe777be).
 
-- [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L8077)
+- [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L15445)
 
   Return the callback argument assigned to an event.
 
-  **Call shape [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L8077):**
+  **Call shape [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L15445):**
 
   ```lm2
   net\event\libevent\get_callback_arg(input_ev)
@@ -709,11 +709,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_af6efc3fea85cb56).
 
-- [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L8050)
+- [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L15465)
 
   Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
 
-  **Call shape [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L8050):**
+  **Call shape [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L15465):**
 
   ```lm2
   net\event\libevent\get_events(input_ev)
@@ -725,11 +725,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04636c34fce4a57e).
 
-- [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L8030)
+- [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L15418)
 
   Get the socket or signal assigned to an event, or -1 if the event has no socket.
 
-  **Call shape [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L8030):**
+  **Call shape [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15418):**
 
   ```lm2
   net\event\libevent\get_fd(input_ev)
@@ -741,11 +741,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02b8e224202ffb03).
 
-- [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L13265)
+- [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L15112)
 
   Get the kernel event notification mechanism used by Libevent.
 
-  **Call shape [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L13265):**
+  **Call shape [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L15112):**
 
   ```lm2
   net\event\libevent\get_method()
@@ -757,11 +757,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8de02d7f0609a3eb).
 
-- [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L8060)
+- [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L15428)
 
   Return the priority of an event.
 
-  **Call shape [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L8060):**
+  **Call shape [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L15428):**
 
   ```lm2
   net\event\libevent\get_priority(input_ev)
@@ -773,11 +773,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eedf035434ef784a).
 
-- [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L13437)
+- [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L15293)
 
   Return the size of struct event that the Libevent library was compiled with.
 
-  **Call shape [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L13437):**
+  **Call shape [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L15293):**
 
   ```lm2
   net\event\libevent\get_struct_event_size()
@@ -789,7 +789,7 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ccce22e58de3d749).
 
-- [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L13283)
+- [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L15130)
 
   Gets all event notification mechanisms supported by Libevent.
 
@@ -797,7 +797,7 @@ An event associates a source with a handler and the base that services it.
   The end of the array is indicated by a NULL pointer.  If an
   error is encountered NULL is returned.
 
-  **Call shape [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L13283):**
+  **Call shape [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L15130):**
 
   ```lm2
   net\event\libevent\get_supported_methods()
@@ -809,13 +809,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_565dea319d22dc70).
 
-- [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L13272)
+- [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L15119)
 
   Get the Libevent version.
 
   **Result:** a string containing the version number of Libevent
 
-  **Call shape [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L13272):**
+  **Call shape [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L15119):**
 
   ```lm2
   net\event\libevent\get_version()
@@ -827,11 +827,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_282483f696452efa).
 
-- [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L13256)
+- [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L15139)
 
   Return a numeric representation of Libevent's version.
 
-  **Call shape [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L13256):**
+  **Call shape [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L15139):**
 
   ```lm2
   net\event\libevent\get_version_number()
@@ -843,11 +843,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b2418429c3610cc0).
 
-- [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L13318)
+- [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L15254)
 
   Initialize the event API.
 
-  **Call shape [`event_init`](../../docs/core_catalog/bindings/net.lm2#L13318):**
+  **Call shape [`event_init`](../../docs/core_catalog/bindings/net.lm2#L15254):**
 
   ```lm2
   net\event\libevent\init()
@@ -859,14 +859,14 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_69f3cf2b2df44ac0).
 
-- [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L8067)
+- [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L15435)
 
   Test if an event structure might be initialized.
 
   **Result:** 1 if the structure might be initialized, or 0 if it has not been
   initialized
 
-  **Call shape [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L8067):**
+  **Call shape [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L15435):**
 
   ```lm2
   net\event\libevent\initialized(input_ev)
@@ -878,11 +878,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ac9ba8148ed8528).
 
-- [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L9258)
+- [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L11114)
 
   Handle events.
 
-  **Call shape [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L9258):**
+  **Call shape [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L11114):**
 
   ```lm2
   net\event\libevent\loop(input_arg1)
@@ -894,11 +894,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b78a67b32c0d5076).
 
-- [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L13418)
+- [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15209)
 
   Abort the active event_loop() immediately.
 
-  **Call shape [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L13418):**
+  **Call shape [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15209):**
 
   ```lm2
   net\event\libevent\loopbreak()
@@ -910,11 +910,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c53d66998a1b17a8).
 
-- [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L8247)
+- [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L15635)
 
   Exit the event loop after the specified time.
 
-  **Call shape [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L8247):**
+  **Call shape [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L15635):**
 
   ```lm2
   net\event\libevent\loopexit(input_arg1)
@@ -926,14 +926,14 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3431ed0ada413295).
 
-- [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L11553)
+- [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L13681)
 
   Allocate and assign a new event structure, ready to be added.
 
   **Result:** a newly allocated struct event that must later be freed with
   event_free() or NULL if an error occurred.
 
-  **Call shape [`event_new`](../../docs/core_catalog/bindings/net.lm2#L11553):**
+  **Call shape [`event_new`](../../docs/core_catalog/bindings/net.lm2#L13681):**
 
   ```lm2
   net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -945,11 +945,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_accc9cbe27e2fbae).
 
-- [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L9341)
+- [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L11461)
 
   Schedule a one-time event to occur.
 
-  **Call shape [`event_once`](../../docs/core_catalog/bindings/net.lm2#L9341):**
+  **Call shape [`event_once`](../../docs/core_catalog/bindings/net.lm2#L11461):**
 
   ```lm2
   net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -961,14 +961,14 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3a71d0a07fff951).
 
-- [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L9616)
+- [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L11730)
 
   Checks if a specific event is pending or scheduled.
 
   **Result:** true if the event is pending on any of the events in 'what', (that
   is to say, it has been added), or 0 if the event is not added.
 
-  **Call shape [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L9616):**
+  **Call shape [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L11730):**
 
   ```lm2
   net\event\libevent\pending(input_ev input_events input_tv)
@@ -980,11 +980,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3d029b55a8ce4e45).
 
-- [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L9264)
+- [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L11120)
 
   Set the number of different event priorities.
 
-  **Call shape [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L9264):**
+  **Call shape [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11120):**
 
   ```lm2
   net\event\libevent\priority_init(input_arg1)
@@ -996,13 +996,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fce1877ea7d570ea).
 
-- [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L11455)
+- [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L14062)
 
   Assign a priority to an event.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L11455):**
+  **Call shape [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L14062):**
 
   ```lm2
   net\event\libevent\priority_set(input_arg1 input_arg2)
@@ -1014,13 +1014,13 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4a6eecfbab6efc9).
 
-- [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L8878)
+- [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L16233)
 
   Reinitialize the event base after a fork
 
   **Result:** 0 if successful, or -1 if some events could not be re-added.
 
-  **Call shape [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L8878):**
+  **Call shape [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L16233):**
 
   ```lm2
   net\event\libevent\reinit(input_base)
@@ -1032,14 +1032,14 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_98430fd82ca93f36).
 
-- [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L13428)
+- [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L15219)
 
   Return a value used to specify that the event itself must be used as the callback argument.
 
   **Result:** a value to be passed as the callback argument to event_new() or
   event_assign().
 
-  **Call shape [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L13428):**
+  **Call shape [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L15219):**
 
   ```lm2
   net\event\libevent\self_cbarg()
@@ -1051,11 +1051,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0c0a9029fd0d6ad0).
 
-- [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L11405)
+- [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L14048)
 
   Prepare an event structure to be added.
 
-  **Call shape [`event_set`](../../docs/core_catalog/bindings/net.lm2#L11405):**
+  **Call shape [`event_set`](../../docs/core_catalog/bindings/net.lm2#L14048):**
 
   ```lm2
   net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1067,11 +1067,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3df4d48eb089c26).
 
-- [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L7793)
+- [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10608)
 
   Override Libevent's behavior in the event of a fatal internal error.
 
-  **Call shape [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L7793):**
+  **Call shape [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10608):**
 
   ```lm2
   net\event\libevent\set_fatal_callback(input_cb)
@@ -1083,11 +1083,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_13e00eb557254393).
 
-- [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L7805)
+- [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10640)
 
   Redirect Libevent's log messages.
 
-  **Call shape [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L7805):**
+  **Call shape [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10640):**
 
   ```lm2
   net\event\libevent\set_log_callback(input_cb)
@@ -1099,11 +1099,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5140adb135a0dd90).
 
-- [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L12960)
+- [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L11389)
 
   Override the functions that Libevent uses for memory management.
 
-  **Call shape [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L12960):**
+  **Call shape [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L11389):**
 
   ```lm2
   net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
@@ -1115,11 +1115,11 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3581fd1e57f8cde2).
 
-- [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L13479)
+- [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L15335)
 
   Release up all globally-allocated resources allocated by Libevent.
 
-  **Call shape [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L13479):**
+  **Call shape [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L15335):**
 
   ```lm2
   net\event\libevent\libevent_global_shutdown()
@@ -1141,11 +1141,11 @@ A base retains registrations and dispatches ready events.
 | `fd`, `events`, `callback`, `arg`, `fn` | Fd/events selects a readiness event; callback receives it with arg. Foreach_event invokes fn for registered events with arg. |
 | `flags`, `tv`, `npriorities`, `type`, `clear`, `output` | Flags selects loop behavior; tv specifies an once/loopexit delay or receives cached time. Npriorities sets priority levels. Type selects events to count; clear resets the maximum; output is the dump_events stream. |
 
-- [`net\event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L11567)
+- [`net\event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L13639)
 
   Activates all pending events for the given fd and event mask.
 
-  **Call shape [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L11567):**
+  **Call shape [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L13639):**
 
   ```lm2
   net\event\libevent\base_active_by_fd(input_base input_fd input_events)
@@ -1157,14 +1157,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa23c3fd857adaf).
 
-- [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L8777)
+- [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L16165)
 
   Event dispatching loop
 
   **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
   no events were pending or active.
 
-  **Call shape [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L8777):**
+  **Call shape [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L16165):**
 
   ```lm2
   net\event\libevent\base_dispatch(input_arg1)
@@ -1176,11 +1176,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32409816402c5b1f).
 
-- [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L11887)
+- [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L13756)
 
   Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
 
-  **Call shape [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L11887):**
+  **Call shape [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L13756):**
 
   ```lm2
   net\event\libevent\base_dump_events(input_arg1 input_arg2)
@@ -1192,14 +1192,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c84316023cb6570f).
 
-- [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L11533)
+- [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L13567)
 
   Iterate over all added or active events events in an event loop, and invoke a given callback on each one.
 
   **Result:** 0 if we iterated over every event, or the value returned by the
   callback function if the loop exited early.
 
-  **Call shape [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L11533):**
+  **Call shape [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L13567):**
 
   ```lm2
   net\event\libevent\base_foreach_event(input_base input_fn input_arg)
@@ -1211,11 +1211,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_16e4f7480de8b912).
 
-- [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L8814)
+- [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L16202)
 
   Deallocate all memory associated with an event_base, and free the base.
 
-  **Call shape [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L8814):**
+  **Call shape [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L16202):**
 
   ```lm2
   net\event\libevent\base_free(input_arg1)
@@ -1227,11 +1227,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4a48b24cff169686).
 
-- [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L8820)
+- [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L16208)
 
   As event_base_free, but do not run finalizers.
 
-  **Call shape [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L8820):**
+  **Call shape [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L16208):**
 
   ```lm2
   net\event\libevent\base_free_nofinalize(input_arg1)
@@ -1243,11 +1243,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_09bd217470e59479).
 
-- [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L8100)
+- [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L15488)
 
   Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
 
-  **Call shape [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L8100):**
+  **Call shape [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L15488):**
 
   ```lm2
   net\event\libevent\base_get_features(input_base)
@@ -1259,13 +1259,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_92c9cde96a6fb1d2).
 
-- [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L11917)
+- [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L13949)
 
   Get the maximum number of events in a given event_base as specified in the flags.
 
   **Result:** the number of events specified in the flags
 
-  **Call shape [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L11917):**
+  **Call shape [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L13949):**
 
   ```lm2
   net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
@@ -1277,13 +1277,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b7b0bbd45a3ad46).
 
-- [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L8089)
+- [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L15477)
 
   Get the kernel event notification mechanism used by Libevent.
 
   **Result:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
 
-  **Call shape [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L8089):**
+  **Call shape [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L15477):**
 
   ```lm2
   net\event\libevent\base_get_method(input_arg1)
@@ -1295,13 +1295,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_59469cea266f6a57).
 
-- [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L8889)
+- [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L16277)
 
   Get the number of different event priorities.
 
   **Result:** Number of different event priorities
 
-  **Call shape [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L8889):**
+  **Call shape [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L16277):**
 
   ```lm2
   net\event\libevent\base_get_npriorities(input_eb)
@@ -1313,13 +1313,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_908f177a39f2cda5).
 
-- [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L11901)
+- [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L13933)
 
   Gets the number of events in event_base, as specified in the flags.
 
   **Result:** the number of events specified in the flags
 
-  **Call shape [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L11901):**
+  **Call shape [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L13933):**
 
   ```lm2
   net\event\libevent\base_get_num_events(input_arg1 input_arg2)
@@ -1331,11 +1331,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f39065169f2b00fa).
 
-- [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L8830)
+- [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L16243)
 
   If called from within the callback for an event, returns that event.
 
-  **Call shape [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L8830):**
+  **Call shape [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L16243):**
 
   ```lm2
   net\event\libevent\base_get_running_event(input_base)
@@ -1347,11 +1347,11 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dda938c70b4c28b).
 
-- [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L11780)
+- [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L13919)
 
   Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
 
-  **Call shape [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L11780):**
+  **Call shape [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L13919):**
 
   ```lm2
   net\event\libevent\base_gettimeofday_cached(input_base input_tv)
@@ -1363,14 +1363,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1076e3ce8a395c35).
 
-- [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L8784)
+- [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L16172)
 
   Checks if the event loop was told to abort immediately by event_base_loopbreak().
 
   **Result:** true if event_base_loopbreak() was called on this event base,
   or 0 otherwise
 
-  **Call shape [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L8784):**
+  **Call shape [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L16172):**
 
   ```lm2
   net\event\libevent\base_got_break(input_arg1)
@@ -1382,14 +1382,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f4c02001c59e8b83).
 
-- [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L8791)
+- [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L16179)
 
   Checks if the event loop was told to exit by event_base_loopexit().
 
   **Result:** true if event_base_loopexit() was called on this event base,
   or 0 otherwise
 
-  **Call shape [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L8791):**
+  **Call shape [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L16179):**
 
   ```lm2
   net\event\libevent\base_got_exit(input_arg1)
@@ -1401,14 +1401,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd4ec49747bbb6).
 
-- [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L11826)
+- [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L13695)
 
   Wait for events to become active, and run their callbacks.
 
   **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
   no events were pending or active.
 
-  **Call shape [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L11826):**
+  **Call shape [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L13695):**
 
   ```lm2
   net\event\libevent\base_loop(input_arg1 input_arg2)
@@ -1420,13 +1420,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_078414b9fe964ae4).
 
-- [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L8798)
+- [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L16186)
 
   Abort the active event_base_loop() immediately.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L8798):**
+  **Call shape [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L16186):**
 
   ```lm2
   net\event\libevent\base_loopbreak(input_arg1)
@@ -1438,13 +1438,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_484f1091a0b8b1ba).
 
-- [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L8805)
+- [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L16193)
 
   Tell the active event_base_loop() to scan for new events immediately.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L8805):**
+  **Call shape [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L16193):**
 
   ```lm2
   net\event\libevent\base_loopcontinue(input_arg1)
@@ -1456,13 +1456,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa33e90186fe5db).
 
-- [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L11684)
+- [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L13788)
 
   Exit the event loop after the specified time
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L11684):**
+  **Call shape [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L13788):**
 
   ```lm2
   net\event\libevent\base_loopexit(input_arg1 input_arg2)
@@ -1474,13 +1474,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6198be5e3c1b5d10).
 
-- [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L13312)
+- [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L15248)
 
   Create and return a new event_base to use with the rest of Libevent.
 
   **Result:** a new event_base on success, or NULL on failure.
 
-  **Call shape [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L13312):**
+  **Call shape [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L15248):**
 
   ```lm2
   net\event\libevent\base_new()
@@ -1492,14 +1492,14 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_085861865ad929fa).
 
-- [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L8113)
+- [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L15501)
 
   Initialize the event API.
 
   **Result:** an initialized event_base that can be used to registering events,
   or NULL if no event base can be created with the requested event_config.
 
-  **Call shape [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L8113):**
+  **Call shape [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L15501):**
 
   ```lm2
   net\event\libevent\base_new_with_config(input_arg1)
@@ -1511,13 +1511,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee64172afe9db741).
 
-- [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L11516)
+- [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L13661)
 
   Schedule a one-time event
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L11516):**
+  **Call shape [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L13661):**
 
   ```lm2
   net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -1529,13 +1529,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc31fc81ea9fdc12).
 
-- [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11834)
+- [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L13703)
 
   Set the number of different event priorities
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L11834):**
+  **Call shape [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L13703):**
 
   ```lm2
   net\event\libevent\base_priority_init(input_arg1 input_arg2)
@@ -1547,13 +1547,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3477461d34689354).
 
-- [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L11794)
+- [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L13893)
 
   Associate a different event base with an event.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L11794):**
+  **Call shape [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L13893):**
 
   ```lm2
   net\event\libevent\base_set(input_arg1 input_arg2)
@@ -1565,13 +1565,13 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fcecdccc8b9e7b79).
 
-- [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L8864)
+- [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L16219)
 
   Update cached_tv in the 'base' to the current time
 
   **Result:** 0 on success, -1 on failure
 
-  **Call shape [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L8864):**
+  **Call shape [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L16219):**
 
   ```lm2
   net\event\libevent\base_update_cache_time(input_base)
@@ -1595,9 +1595,9 @@ Error codes and text describe operation outcomes; capability information helps s
 | `str1`, `str2`, `n`, `s`, `endptr` | Strcasecmp/strncasecmp compares strings ignoring ASCII case; n limits length. Strtoll reads a number from s and returns the ending position through endptr; its base selects the radix. |
 | `date`, `datelen`, `tm`, `err`, `buflen`, `format`, `varargs`, `ap` | Date receives RFC1123 text for tm within datelen bytes. Snprintf/vsnprintf formats into buf with buflen-byte capacity; format and its arguments supply content. Err is a resolver error code. |
 
-- [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550)
+- [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15938)
 
-  **Call shape [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L8550):**
+  **Call shape [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15938):**
 
   ```lm2
   net\event\libevent\evtag_consume(input_evbuf)
@@ -1609,11 +1609,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2cba449e9673969).
 
-- [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L10325)
+- [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L12441)
 
   Encode an integer and store it in an evbuffer.
 
-  **Call shape [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L10325):**
+  **Call shape [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L12441):**
 
   ```lm2
   net\event\libevent\evtag_encode_int(input_evbuf input_number)
@@ -1625,9 +1625,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b7cd4437c24492f5).
 
-- [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388)
+- [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L12628)
 
-  **Call shape [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L10388):**
+  **Call shape [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L12628):**
 
   ```lm2
   net\event\libevent\evtag_encode_int64(input_evbuf input_number)
@@ -1639,11 +1639,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1b1a87f01fbe8f37).
 
-- [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L13460)
+- [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L15316)
 
   Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
 
-  **Call shape [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L13460):**
+  **Call shape [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L15316):**
 
   ```lm2
   net\event\libevent\evtag_init()
@@ -1655,11 +1655,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a73f5289c9bd4bbe).
 
-- [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L10233)
+- [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L12470)
 
   Marshal a data type, the general format is as follows:
 
-  **Call shape [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L10233):**
+  **Call shape [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L12470):**
 
   ```lm2
   net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
@@ -1671,11 +1671,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ffa2d161d62a649).
 
-- [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L10287)
+- [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L12484)
 
   Marshaling for integers
 
-  **Call shape [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L10287):**
+  **Call shape [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L12484):**
 
   ```lm2
   net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
@@ -1687,9 +1687,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_205b92e1bfef11a5).
 
-- [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217)
+- [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12497)
 
-  **Call shape [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10217):**
+  **Call shape [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12497):**
 
   ```lm2
   net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
@@ -1701,9 +1701,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_583aff84de5e9be8).
 
-- [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300)
+- [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L12454)
 
-  **Call shape [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L10300):**
+  **Call shape [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L12454):**
 
   ```lm2
   net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
@@ -1715,9 +1715,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9c1736aaab7c3899).
 
-- [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898)
+- [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L12855)
 
-  **Call shape [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L10898):**
+  **Call shape [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L12855):**
 
   ```lm2
   net\event\libevent\evtag_payload_length(input_evbuf input_plength)
@@ -1729,9 +1729,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_396d7e2fcea19f09).
 
-- [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915)
+- [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L12872)
 
-  **Call shape [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L10915):**
+  **Call shape [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L12872):**
 
   ```lm2
   net\event\libevent\evtag_peek(input_evbuf input_ptag)
@@ -1743,9 +1743,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e67709c695dad17d).
 
-- [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904)
+- [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L12861)
 
-  **Call shape [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L10904):**
+  **Call shape [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L12861):**
 
   ```lm2
   net\event\libevent\evtag_peek_length(input_evbuf input_plength)
@@ -1757,11 +1757,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac889936f575ba73).
 
-- [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L10886)
+- [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L12895)
 
   Reads the data type from an event buffer
 
-  **Call shape [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L10886):**
+  **Call shape [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L12895):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
@@ -1773,11 +1773,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ed65270cfd88c85).
 
-- [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L10342)
+- [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L12514)
 
   Unmarshal a fixed length tag
 
-  **Call shape [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L10342):**
+  **Call shape [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L12514):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
@@ -1789,13 +1789,13 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aaa3fafd20049ab4).
 
-- [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L10923)
+- [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L12880)
 
   Unmarshals the header and returns the length of the payload
 
   **Result:** -1 on failure or the number of bytes in the remaining payload.
 
-  **Call shape [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L10923):**
+  **Call shape [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L12880):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
@@ -1807,11 +1807,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6362a3562a053ec0).
 
-- [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L10204)
+- [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L12529)
 
   Marshaling for integers
 
-  **Call shape [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L10204):**
+  **Call shape [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L12529):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
@@ -1823,9 +1823,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2d7f8083964ed9e).
 
-- [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247)
+- [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12543)
 
-  **Call shape [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L10247):**
+  **Call shape [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L12543):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
@@ -1837,9 +1837,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a43c772f8437fa95).
 
-- [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356)
+- [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L12557)
 
-  **Call shape [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L10356):**
+  **Call shape [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L12557):**
 
   ```lm2
   net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
@@ -1851,11 +1851,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2abf4d6ab3cef78f).
 
-- [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L13467)
+- [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L15323)
 
   Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
 
-  **Call shape [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L13467):**
+  **Call shape [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L15323):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debugging()
@@ -1867,11 +1867,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b61b0d604a29379).
 
-- [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L13473)
+- [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L15329)
 
   Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
 
-  **Call shape [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L13473):**
+  **Call shape [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L15329):**
 
   ```lm2
   net\event\libevent\evthread_enable_lock_debuging()
@@ -1883,13 +1883,13 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_47e9edb4d787db76).
 
-- [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L8871)
+- [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L16226)
 
   Make sure it's safe to tell an event base to wake up from another thread or a signal handler.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L8871):**
+  **Call shape [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L16226):**
 
   ```lm2
   net\event\libevent\evthread_make_base_notifiable(input_base)
@@ -1901,11 +1901,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fbd39dd6cbf1134).
 
-- [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8224)
+- [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15612)
 
   Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
 
-  **Call shape [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8224):**
+  **Call shape [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15612):**
 
   ```lm2
   net\event\libevent\evthread_set_condition_callbacks(input_arg1)
@@ -1917,11 +1917,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a556fca136a85654).
 
-- [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L9235)
+- [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L11021)
 
   Sets the function for determining the thread id.
 
-  **Call shape [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L9235):**
+  **Call shape [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L11021):**
 
   ```lm2
   net\event\libevent\evthread_set_id_callback(input_id_fn)
@@ -1933,11 +1933,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_709ef3674d9f9dea).
 
-- [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8236)
+- [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15624)
 
   Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
 
-  **Call shape [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8236):**
+  **Call shape [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L15624):**
 
   ```lm2
   net\event\libevent\evthread_set_lock_callbacks(input_arg1)
@@ -1949,13 +1949,13 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d81d102dbff6eb1).
 
-- [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L13398)
+- [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L15189)
 
   Sets up Libevent for use with Pthreads locking and thread ID functions. Unavailable if Libevent is not build for use with pthreads. Requires libraries to link against Libevent_pthreads as well as Libevent.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L13398):**
+  **Call shape [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L15189):**
 
   ```lm2
   net\event\libevent\evthread_use_pthreads()
@@ -1967,13 +1967,13 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_092cf97bd2a20bdf).
 
-- [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L13406)
+- [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L15197)
 
   Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
 
   **Result:** 0 on success, -1 on failure.
 
-  **Call shape [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L13406):**
+  **Call shape [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L15197):**
 
   ```lm2
   net\event\libevent\evthread_use_windows_threads()
@@ -1985,11 +1985,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4dbe4e7338806cf5).
 
-- [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L7934)
+- [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L10035)
 
   As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
-  **Call shape [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L7934):**
+  **Call shape [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L10035):**
 
   ```lm2
   net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
@@ -2001,11 +2001,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7a38afe9be0d1fcf).
 
-- [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L9473)
+- [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L11205)
 
   As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
-  **Call shape [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L9473):**
+  **Call shape [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L11205):**
 
   ```lm2
   net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
@@ -2017,11 +2017,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83d0fce86cd0ec42).
 
-- [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L13186)
+- [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L11673)
 
   Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
 
-  **Call shape [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L13186):**
+  **Call shape [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L11673):**
 
   ```lm2
   net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
@@ -2033,9 +2033,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_91ea42019e662938).
 
-- [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280)
+- [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L11136)
 
-  **Call shape [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L9280):**
+  **Call shape [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L11136):**
 
   ```lm2
   net\event\libevent\evutil_gai_strerror(input_err)
@@ -2057,11 +2057,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e).
 
-- [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L9551)
+- [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L11308)
 
   Parse a 64-bit value from a string. Arguments are as for strtol.
 
-  **Call shape [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L9551):**
+  **Call shape [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L11308):**
 
   ```lm2
   net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
@@ -2073,11 +2073,11 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0a116c36fc022a4).
 
-- [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L13204)
+- [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L11691)
 
   Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
-  **Call shape [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L13204):**
+  **Call shape [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L11691):**
 
   ```lm2
   net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
@@ -2098,11 +2098,11 @@ A timer schedules handling after an interval; time queries help determine the ne
 | `timer`, `flags` | Timer is the monotonic-clock object; flags selects the requested time-source behavior. |
 | `tv`, `tz` | Gettimeofday writes the current time into tv; pass NULL for tz. |
 
-- [`net\event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L12918)
+- [`net\event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L15032)
 
   Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
 
-  **Call shape [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L12918):**
+  **Call shape [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L15032):**
 
   ```lm2
   net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
@@ -2114,9 +2114,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bce747e11186a060).
 
-- [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946)
+- [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L15060)
 
-  **Call shape [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L12946):**
+  **Call shape [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L15060):**
 
   ```lm2
   net\event\libevent\evutil_gettimeofday(input_tv input_tz)
@@ -2137,11 +2137,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `af`, `src`, `dst`, `len`, `indexp` | Ntop reads binary src and writes text into dst with len-byte capacity. Pton does the reverse; af selects IPv4/IPv6. Pton_scope also returns the interface index through indexp. |
 | `str`, `out`, `outlen`, `sa1`, `sa2`, `include_port` | Parse_sockaddr_port reads str and fills out; outlen supplies capacity and receives the address size. Compare compares sa1/sa2, including the port when include_port is set. |
 
-- [`net\event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L13056)
+- [`net\event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L11524)
 
   Replacement for inet_ntop for platforms which lack it.
 
-  **Call shape [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L13056):**
+  **Call shape [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L11524):**
 
   ```lm2
   net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
@@ -2153,11 +2153,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83122e5f5e694a8f).
 
-- [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L13008)
+- [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L11490)
 
   Replacement for inet_pton for platforms which lack it.
 
-  **Call shape [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L13008):**
+  **Call shape [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L11490):**
 
   ```lm2
   net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
@@ -2169,11 +2169,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0f48d0187b6062ec).
 
-- [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L13025)
+- [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L11507)
 
   Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
 
-  **Call shape [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L13025):**
+  **Call shape [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L11507):**
 
   ```lm2
   net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
@@ -2185,7 +2185,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b3421b0ba1e7d23).
 
-- [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L9492)
+- [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L11349)
 
   Parse an IPv4 or IPv6 address, with optional port, from a string.
 
@@ -2193,7 +2193,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   or if out is not large enough to hold the result.  Otherwise returns
   0 on success.
 
-  **Call shape [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L9492):**
+  **Call shape [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L11349):**
 
   ```lm2
   net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
@@ -2205,11 +2205,11 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_581fac0b0e0521b3).
 
-- [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L9683)
+- [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L11797)
 
   Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
 
-  **Call shape [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L9683):**
+  **Call shape [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L11797):**
 
   ```lm2
   net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
@@ -2227,11 +2227,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 `dat`, `datlen`, `buf`, `n`, `fname` — Add_bytes mixes datlen input bytes from dat. Get_bytes fills buf with n random bytes. Fname selects the randomness-source file.
 
-- [`net\event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L9563)
+- [`net\event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L11361)
 
   Seed the random number generator with extra random bytes.
 
-  **Call shape [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L9563):**
+  **Call shape [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L11361):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
@@ -2243,11 +2243,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d53deee1c94b84f).
 
-- [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L13169)
+- [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L11656)
 
   Generate n bytes of secure pseudorandom data, and store them in buf.
 
-  **Call shape [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L13169):**
+  **Call shape [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L11656):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
@@ -2259,11 +2259,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ea7fc027bff4e9c).
 
-- [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L13412)
+- [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L15203)
 
   Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
 
-  **Call shape [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L13412):**
+  **Call shape [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L15203):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_init()
@@ -2275,11 +2275,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6ce38afd1989eccb).
 
-- [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L13502)
+- [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L15358)
 
   Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
 
-  **Call shape [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L13502):**
+  **Call shape [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L15358):**
 
   ```lm2
   net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)

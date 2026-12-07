@@ -35,9 +35,9 @@
 | `tai1`, `tai2`, `tt1`, `tt2`, `utc1`, `utc2`, `ut11`, `ut12`, `tdb1`, `tdb2` | Пары частей даты в шкале, указанной префиксом; UTC использует quasi-Julian Date с учётом leap seconds. |
 | `dut1`, `dta`, `dtr`, `dt`, `sec` | Поправки между шкалами времени и секунды внутри календарного времени задаются в секундах. |
 
-- [`astro\eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3642)
+- [`astro\eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3671)
 
-  **Форма вызова [`eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3642):**
+  **Форма вызова [`eraA2tf`](../../docs/core_catalog/bindings/astro.lm2#L3671):**
 
   ```lm2
   astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
@@ -49,11 +49,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3ea308b92df3baa5).
 
-- [`astro\eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3693)
+- [`astro\eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3739)
 
   Астрономия/Календари
 
-  **Форма вызова [`eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3693):**
+  **Форма вызова [`eraCal2jd`](../../docs/core_catalog/bindings/astro.lm2#L3739):**
 
   ```lm2
   astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
@@ -65,11 +65,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d862494f7b336d95).
 
-- [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L1003)
+- [`astro\eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L750)
 
   Астрономия/Временные шкалы
 
-  **Форма вызова [`eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L1003):**
+  **Форма вызова [`eraD2dtf`](../../docs/core_catalog/bindings/astro.lm2#L750):**
 
   ```lm2
   astro\erfa\eraD2dtf(input_scale input_ndp input_d1 input_d2 input_iy input_im input_id input_ihmsf)
@@ -81,9 +81,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_84563a7958ef2fa5).
 
-- [`astro\eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3656)
+- [`astro\eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3685)
 
-  **Форма вызова [`eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3656):**
+  **Форма вызова [`eraD2tf`](../../docs/core_catalog/bindings/astro.lm2#L3685):**
 
   ```lm2
   astro\erfa\eraD2tf(input_ndp input_days input_sign input_ihmsf)
@@ -95,9 +95,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cc8390b8546f6d6f).
 
-- [`astro\eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3674)
+- [`astro\eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3720)
 
-  **Форма вызова [`eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3674):**
+  **Форма вызова [`eraDat`](../../docs/core_catalog/bindings/astro.lm2#L3720):**
 
   ```lm2
   astro\erfa\eraDat(input_iy input_im input_id input_fd input_deltat)
@@ -109,9 +109,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1672d6a71f0d69de).
 
-- [`astro\eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L345)
+- [`astro\eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L152)
 
-  **Форма вызова [`eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L345):**
+  **Форма вызова [`eraDtdb`](../../docs/core_catalog/bindings/astro.lm2#L152):**
 
   ```lm2
   astro\erfa\eraDtdb(input_date1 input_date2 input_ut input_elong input_u input_v)
@@ -123,9 +123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_491474806ca8e7d9).
 
-- [`astro\eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L1029)
+- [`astro\eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L776)
 
-  **Форма вызова [`eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L1029):**
+  **Форма вызова [`eraDtf2d`](../../docs/core_catalog/bindings/astro.lm2#L776):**
 
   ```lm2
   astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn input_sec input_d1 input_d2)
@@ -137,9 +137,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_14e353024bc3ffa7).
 
-- [`astro\eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L379)
+- [`astro\eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L186)
 
-  **Форма вызова [`eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L379):**
+  **Форма вызова [`eraEpb`](../../docs/core_catalog/bindings/astro.lm2#L186):**
 
   ```lm2
   astro\erfa\eraEpb(input_dj1 input_dj2)
@@ -151,9 +151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cff463e139ba6d73).
 
-- [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L3531)
+- [`astro\eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L3566)
 
-  **Форма вызова [`eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L3531):**
+  **Форма вызова [`eraEpb2jd`](../../docs/core_catalog/bindings/astro.lm2#L3566):**
 
   ```lm2
   astro\erfa\eraEpb2jd(input_epb input_djm0 input_djm)
@@ -165,9 +165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1e81448e2b4dbbc3).
 
-- [`astro\eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L385)
+- [`astro\eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L192)
 
-  **Форма вызова [`eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L385):**
+  **Форма вызова [`eraEpj`](../../docs/core_catalog/bindings/astro.lm2#L192):**
 
   ```lm2
   astro\erfa\eraEpj(input_dj1 input_dj2)
@@ -179,9 +179,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2d019c8fcddcccef).
 
-- [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L3543)
+- [`astro\eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L3578)
 
-  **Форма вызова [`eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L3543):**
+  **Форма вызова [`eraEpj2jd`](../../docs/core_catalog/bindings/astro.lm2#L3578):**
 
   ```lm2
   astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
@@ -193,9 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6020d808bfe2a7d3).
 
-- [`astro\eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3507)
+- [`astro\eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3553)
 
-  **Форма вызова [`eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3507):**
+  **Форма вызова [`eraJd2cal`](../../docs/core_catalog/bindings/astro.lm2#L3553):**
 
   ```lm2
   astro\erfa\eraJd2cal(input_dj1 input_dj2 input_iy input_im input_id input_fd)
@@ -207,9 +207,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_306e36455a585a81).
 
-- [`astro\eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3594)
+- [`astro\eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3641)
 
-  **Форма вызова [`eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3594):**
+  **Форма вызова [`eraJdcalf`](../../docs/core_catalog/bindings/astro.lm2#L3641):**
 
   ```lm2
   astro\erfa\eraJdcalf(input_ndp input_dj1 input_dj2 input_iymdf)
@@ -221,9 +221,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9ddad21dc7040360).
 
-- [`astro\eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3214)
+- [`astro\eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3143)
 
-  **Форма вызова [`eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3214):**
+  **Форма вызова [`eraTaitt`](../../docs/core_catalog/bindings/astro.lm2#L3143):**
 
   ```lm2
   astro\erfa\eraTaitt(input_tai1 input_tai2 input_tt1 input_tt2)
@@ -235,9 +235,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_720b0ecd03d398dd).
 
-- [`astro\eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2830)
+- [`astro\eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2874)
 
-  **Форма вызова [`eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2830):**
+  **Форма вызова [`eraTaiut1`](../../docs/core_catalog/bindings/astro.lm2#L2874):**
 
   ```lm2
   astro\erfa\eraTaiut1(input_tai1 input_tai2 input_dta input_ut11 input_ut12)
@@ -249,9 +249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_69e08451d8750d34).
 
-- [`astro\eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3229)
+- [`astro\eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3158)
 
-  **Форма вызова [`eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3229):**
+  **Форма вызова [`eraTaiutc`](../../docs/core_catalog/bindings/astro.lm2#L3158):**
 
   ```lm2
   astro\erfa\eraTaiutc(input_tai1 input_tai2 input_utc1 input_utc2)
@@ -263,9 +263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_da4fad6d481de084).
 
-- [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L3244)
+- [`astro\eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L3173)
 
-  **Форма вызова [`eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L3244):**
+  **Форма вызова [`eraTcbtdb`](../../docs/core_catalog/bindings/astro.lm2#L3173):**
 
   ```lm2
   astro\erfa\eraTcbtdb(input_tcb1 input_tcb2 input_tdb1 input_tdb2)
@@ -277,9 +277,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2bf88bd9a8ffa433).
 
-- [`astro\eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3259)
+- [`astro\eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3188)
 
-  **Форма вызова [`eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3259):**
+  **Форма вызова [`eraTcgtt`](../../docs/core_catalog/bindings/astro.lm2#L3188):**
 
   ```lm2
   astro\erfa\eraTcgtt(input_tcg1 input_tcg2 input_tt1 input_tt2)
@@ -291,9 +291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_100cca20ceb1c1db).
 
-- [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L3274)
+- [`astro\eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L3203)
 
-  **Форма вызова [`eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L3274):**
+  **Форма вызова [`eraTdbtcb`](../../docs/core_catalog/bindings/astro.lm2#L3203):**
 
   ```lm2
   astro\erfa\eraTdbtcb(input_tdb1 input_tdb2 input_tcb1 input_tcb2)
@@ -305,9 +305,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_77b21084c415350d).
 
-- [`astro\eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2847)
+- [`astro\eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2891)
 
-  **Форма вызова [`eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2847):**
+  **Форма вызова [`eraTdbtt`](../../docs/core_catalog/bindings/astro.lm2#L2891):**
 
   ```lm2
   astro\erfa\eraTdbtt(input_tdb1 input_tdb2 input_dtr input_tt1 input_tt2)
@@ -319,9 +319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9114d3b4d1f7bdd8).
 
-- [`astro\eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L1081)
+- [`astro\eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L623)
 
-  **Форма вызова [`eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L1081):**
+  **Форма вызова [`eraTf2a`](../../docs/core_catalog/bindings/astro.lm2#L623):**
 
   ```lm2
   astro\erfa\eraTf2a(input_s input_ihour input_imin input_sec input_rad)
@@ -333,9 +333,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1466c81d2dad6cc5).
 
-- [`astro\eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L1064)
+- [`astro\eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L606)
 
-  **Форма вызова [`eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L1064):**
+  **Форма вызова [`eraTf2d`](../../docs/core_catalog/bindings/astro.lm2#L606):**
 
   ```lm2
   astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
@@ -347,9 +347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6a25e7f41335fe72).
 
-- [`astro\eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L3289)
+- [`astro\eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L3218)
 
-  **Форма вызова [`eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L3289):**
+  **Форма вызова [`eraTttai`](../../docs/core_catalog/bindings/astro.lm2#L3218):**
 
   ```lm2
   astro\erfa\eraTttai(input_tt1 input_tt2 input_tai1 input_tai2)
@@ -361,9 +361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4b2d637c0c9698ed).
 
-- [`astro\eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3304)
+- [`astro\eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3233)
 
-  **Форма вызова [`eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3304):**
+  **Форма вызова [`eraTttcg`](../../docs/core_catalog/bindings/astro.lm2#L3233):**
 
   ```lm2
   astro\erfa\eraTttcg(input_tt1 input_tt2 input_tcg1 input_tcg2)
@@ -375,9 +375,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e1226554e9e2cfe1).
 
-- [`astro\eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2881)
+- [`astro\eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2925)
 
-  **Форма вызова [`eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2881):**
+  **Форма вызова [`eraTttdb`](../../docs/core_catalog/bindings/astro.lm2#L2925):**
 
   ```lm2
   astro\erfa\eraTttdb(input_tt1 input_tt2 input_dtr input_tdb1 input_tdb2)
@@ -389,9 +389,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1cb9cb9f27cba9bc).
 
-- [`astro\eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2864)
+- [`astro\eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2908)
 
-  **Форма вызова [`eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2864):**
+  **Форма вызова [`eraTtut1`](../../docs/core_catalog/bindings/astro.lm2#L2908):**
 
   ```lm2
   astro\erfa\eraTtut1(input_tt1 input_tt2 input_dt input_ut11 input_ut12)
@@ -403,9 +403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0544b8941b15bf93).
 
-- [`astro\eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2915)
+- [`astro\eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2959)
 
-  **Форма вызова [`eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2915):**
+  **Форма вызова [`eraUt1tai`](../../docs/core_catalog/bindings/astro.lm2#L2959):**
 
   ```lm2
   astro\erfa\eraUt1tai(input_ut11 input_ut12 input_dta input_tai1 input_tai2)
@@ -417,9 +417,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f9f4c81d988afe20).
 
-- [`astro\eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2898)
+- [`astro\eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2942)
 
-  **Форма вызова [`eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2898):**
+  **Форма вызова [`eraUt1tt`](../../docs/core_catalog/bindings/astro.lm2#L2942):**
 
   ```lm2
   astro\erfa\eraUt1tt(input_ut11 input_ut12 input_dt input_tt1 input_tt2)
@@ -431,9 +431,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d352980bb2e0c9e8).
 
-- [`astro\eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2932)
+- [`astro\eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2976)
 
-  **Форма вызова [`eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2932):**
+  **Форма вызова [`eraUt1utc`](../../docs/core_catalog/bindings/astro.lm2#L2976):**
 
   ```lm2
   astro\erfa\eraUt1utc(input_ut11 input_ut12 input_dut1 input_utc1 input_utc2)
@@ -445,9 +445,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f3b8a0f419dad119).
 
-- [`astro\eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3319)
+- [`astro\eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3248)
 
-  **Форма вызова [`eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3319):**
+  **Форма вызова [`eraUtctai`](../../docs/core_catalog/bindings/astro.lm2#L3248):**
 
   ```lm2
   astro\erfa\eraUtctai(input_utc1 input_utc2 input_tai1 input_tai2)
@@ -459,9 +459,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_43b09af049d9ef69).
 
-- [`astro\eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2949)
+- [`astro\eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2993)
 
-  **Форма вызова [`eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2949):**
+  **Форма вызова [`eraUtcut1`](../../docs/core_catalog/bindings/astro.lm2#L2993):**
 
   ```lm2
   astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
@@ -484,11 +484,11 @@
 | `ideg`, `iamin`, `asec`, `s`, `sign`, `idmsf`, `ndp` | Градусы/угловые минуты/секунды, знак и выходное разложение угла; `ndp` — знаки дробной части секунд. |
 | `phpa`, `tc`, `rh`, `wl`, `refa`, `refb` | Для рефракции: давление hPa, температура °C, влажность 0–1 и длина волны µm; `refa`/`refb` получают коэффициенты. |
 
-- [`astro\eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3628)
+- [`astro\eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3657)
 
   VectorMatrix/AngleOps
 
-  **Форма вызова [`eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3628):**
+  **Форма вызова [`eraA2af`](../../docs/core_catalog/bindings/astro.lm2#L3657):**
 
   ```lm2
   astro\erfa\eraA2af(input_ndp input_angle input_sign input_idmsf)
@@ -500,11 +500,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bde448c0023b3706).
 
-- [`astro\eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2749)
+- [`astro\eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2793)
 
   Astronomy/HorizonEquatorial
 
-  **Форма вызова [`eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2749):**
+  **Форма вызова [`eraAe2hd`](../../docs/core_catalog/bindings/astro.lm2#L2793):**
 
   ```lm2
   astro\erfa\eraAe2hd(input_az input_el input_phi input_ha input_dec)
@@ -516,9 +516,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f1f961242d064650).
 
-- [`astro\eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L1047)
+- [`astro\eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L589)
 
-  **Форма вызова [`eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L1047):**
+  **Форма вызова [`eraAf2a`](../../docs/core_catalog/bindings/astro.lm2#L589):**
 
   ```lm2
   astro\erfa\eraAf2a(input_s input_ideg input_iamin input_asec input_rad)
@@ -530,7 +530,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4129ce2fef72493d).
 
-- [`astro\eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L205)
+- [`astro\eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L12)
 
   **Пример LMX:**
 
@@ -540,7 +540,7 @@
 
   Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6.183185307179587. Пример не запускался (NOT_RUN).
 
-  **Форма вызова [`eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L205):**
+  **Форма вызова [`eraAnp`](../../docs/core_catalog/bindings/astro.lm2#L12):**
 
   ```lm2
   astro\erfa\eraAnp(input_a)
@@ -552,9 +552,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d75e5c4f7bf302fb).
 
-- [`astro\eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L210)
+- [`astro\eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L17)
 
-  **Форма вызова [`eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L210):**
+  **Форма вызова [`eraAnpm`](../../docs/core_catalog/bindings/astro.lm2#L17):**
 
   ```lm2
   astro\erfa\eraAnpm(input_a)
@@ -566,9 +566,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f8c98d4361137977).
 
-- [`astro\eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L470)
+- [`astro\eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L277)
 
-  **Форма вызова [`eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L470):**
+  **Форма вызова [`eraFapa03`](../../docs/core_catalog/bindings/astro.lm2#L277):**
 
   ```lm2
   astro\erfa\eraFapa03(input_t)
@@ -580,9 +580,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_655d1eda1c937779).
 
-- [`astro\eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2797)
+- [`astro\eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2841)
 
-  **Форма вызова [`eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2797):**
+  **Форма вызова [`eraHd2ae`](../../docs/core_catalog/bindings/astro.lm2#L2841):**
 
   ```lm2
   astro\erfa\eraHd2ae(input_ha input_dec input_phi input_az input_el)
@@ -594,9 +594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c1d9a23f88e92484).
 
-- [`astro\eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L410)
+- [`astro\eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L217)
 
-  **Форма вызова [`eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L410):**
+  **Форма вызова [`eraHd2pa`](../../docs/core_catalog/bindings/astro.lm2#L217):**
 
   ```lm2
   astro\erfa\eraHd2pa(input_ha input_dec input_phi)
@@ -608,11 +608,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ce86a33a043a00e4).
 
-- [`astro\eraPap`](../../docs/core_catalog/bindings/astro.lm2#L154)
+- [`astro\eraPap`](../../docs/core_catalog/bindings/astro.lm2#L500)
 
   VectorMatrix/SeparationAndAngle
 
-  **Форма вызова [`eraPap`](../../docs/core_catalog/bindings/astro.lm2#L154):**
+  **Форма вызова [`eraPap`](../../docs/core_catalog/bindings/astro.lm2#L500):**
 
   ```lm2
   astro\erfa\eraPap(input_a input_b)
@@ -624,9 +624,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a0caf67b36370b1e).
 
-- [`astro\eraPas`](../../docs/core_catalog/bindings/astro.lm2#L225)
+- [`astro\eraPas`](../../docs/core_catalog/bindings/astro.lm2#L32)
 
-  **Форма вызова [`eraPas`](../../docs/core_catalog/bindings/astro.lm2#L225):**
+  **Форма вызова [`eraPas`](../../docs/core_catalog/bindings/astro.lm2#L32):**
 
   ```lm2
   astro\erfa\eraPas(input_al input_ap input_bl input_bp)
@@ -638,9 +638,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_55eb6951dec08043).
 
-- [`astro\eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2607)
+- [`astro\eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2647)
 
-  **Форма вызова [`eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2607):**
+  **Форма вызова [`eraRefco`](../../docs/core_catalog/bindings/astro.lm2#L2647):**
 
   ```lm2
   astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
@@ -652,9 +652,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b00c1b2a57321d9b).
 
-- [`astro\eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L167)
+- [`astro\eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L513)
 
-  **Форма вызова [`eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L167):**
+  **Форма вызова [`eraSepp`](../../docs/core_catalog/bindings/astro.lm2#L513):**
 
   ```lm2
   astro\erfa\eraSepp(input_a input_b)
@@ -666,9 +666,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_790e032e5187fc2c).
 
-- [`astro\eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L233)
+- [`astro\eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L40)
 
-  **Форма вызова [`eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L233):**
+  **Форма вызова [`eraSeps`](../../docs/core_catalog/bindings/astro.lm2#L40):**
 
   ```lm2
   astro\erfa\eraSeps(input_al input_ap input_bl input_bp)
@@ -702,7 +702,7 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
 Проверка ожидает нативный результат: `6.183185307179587 ± 0.00000000000001`.
 
-[Пример LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L41) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L53)
+[Пример LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/science_extra_erfa.help.lm2#L54)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -720,9 +720,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 | `rc2i`, `rc2t`, `rbpn` | Матрицы вращения 3 × 3 для перехода между системами координат. |
 | `phpa`, `tc`, `rh`, `wl` | Давление hPa, температура °C, относительная влажность 0–1 и длина волны µm для атмосферной поправки. |
 
-- [`astro\eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1316)
+- [`astro\eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1410)
 
-  **Форма вызова [`eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1316):**
+  **Форма вызова [`eraApcg`](../../docs/core_catalog/bindings/astro.lm2#L1410):**
 
   ```lm2
   astro\erfa\eraApcg(input_date1 input_date2 input_ebpv input_ehp input_astrom)
@@ -734,9 +734,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9641288de014e81e).
 
-- [`astro\eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2999)
+- [`astro\eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L3429)
 
-  **Форма вызова [`eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L2999):**
+  **Форма вызова [`eraApcg13`](../../docs/core_catalog/bindings/astro.lm2#L3429):**
 
   ```lm2
   astro\erfa\eraApcg13(input_date1 input_date2 input_astrom)
@@ -748,9 +748,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c18a7e65781cbb04).
 
-- [`astro\eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1380)
+- [`astro\eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1393)
 
-  **Форма вызова [`eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1380):**
+  **Форма вызова [`eraApci`](../../docs/core_catalog/bindings/astro.lm2#L1393):**
 
   ```lm2
   astro\erfa\eraApci(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_astrom)
@@ -762,9 +762,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b1ce12b61a28f528).
 
-- [`astro\eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3047)
+- [`astro\eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3477)
 
-  **Форма вызова [`eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3047):**
+  **Форма вызова [`eraApci13`](../../docs/core_catalog/bindings/astro.lm2#L3477):**
 
   ```lm2
   astro\erfa\eraApci13(input_date1 input_date2 input_astrom input_eo)
@@ -776,9 +776,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f752eef5efb3ff57).
 
-- [`astro\eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1357)
+- [`astro\eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1370)
 
-  **Форма вызова [`eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1357):**
+  **Форма вызова [`eraApco`](../../docs/core_catalog/bindings/astro.lm2#L1370):**
 
   ```lm2
   astro\erfa\eraApco(input_date1 input_date2 input_ebpv input_ehp input_x input_y input_s input_theta input_elong input_phi input_hm input_xp input_yp input_sp input_refa input_refb input_astrom)
@@ -790,9 +790,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2cabe8723cb5562f).
 
-- [`astro\eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1994)
+- [`astro\eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L2130)
 
-  **Форма вызова [`eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L1994):**
+  **Форма вызова [`eraApco13`](../../docs/core_catalog/bindings/astro.lm2#L2130):**
 
   ```lm2
   astro\erfa\eraApco13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom input_eo)
@@ -804,9 +804,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6392f7b04d673f98).
 
-- [`astro\eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1299)
+- [`astro\eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1298)
 
-  **Форма вызова [`eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1299):**
+  **Форма вызова [`eraApcs`](../../docs/core_catalog/bindings/astro.lm2#L1298):**
 
   ```lm2
   astro\erfa\eraApcs(input_date1 input_date2 input_pv input_ebpv input_ehp input_astrom)
@@ -818,9 +818,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_11f913ec19c559ef).
 
-- [`astro\eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1395)
+- [`astro\eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1425)
 
-  **Форма вызова [`eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1395):**
+  **Форма вызова [`eraApcs13`](../../docs/core_catalog/bindings/astro.lm2#L1425):**
 
   ```lm2
   astro\erfa\eraApcs13(input_date1 input_date2 input_pv input_astrom)
@@ -832,9 +832,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b997d9b7d2b39929).
 
-- [`astro\eraApio`](../../docs/core_catalog/bindings/astro.lm2#L2217)
+- [`astro\eraApio`](../../docs/core_catalog/bindings/astro.lm2#L2247)
 
-  **Форма вызова [`eraApio`](../../docs/core_catalog/bindings/astro.lm2#L2217):**
+  **Форма вызова [`eraApio`](../../docs/core_catalog/bindings/astro.lm2#L2247):**
 
   ```lm2
   astro\erfa\eraApio(input_sp input_theta input_elong input_phi input_hm input_xp input_yp input_refa input_refb input_astrom)
@@ -846,9 +846,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1b652591afe78167).
 
-- [`astro\eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2134)
+- [`astro\eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2220)
 
-  **Форма вызова [`eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2134):**
+  **Форма вызова [`eraApio13`](../../docs/core_catalog/bindings/astro.lm2#L2220):**
 
   ```lm2
   astro\erfa\eraApio13(input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_astrom)
@@ -860,9 +860,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7d16dc7a278e65c0).
 
-- [`astro\eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L2246)
+- [`astro\eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L2276)
 
-  **Форма вызова [`eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L2246):**
+  **Форма вызова [`eraAtci13`](../../docs/core_catalog/bindings/astro.lm2#L2276):**
 
   ```lm2
   astro\erfa\eraAtci13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ri input_di input_eo)
@@ -874,9 +874,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9b9506036c1f2dc4).
 
-- [`astro\eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2351)
+- [`astro\eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2511)
 
-  **Форма вызова [`eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2351):**
+  **Форма вызова [`eraAtciq`](../../docs/core_catalog/bindings/astro.lm2#L2511):**
 
   ```lm2
   astro\erfa\eraAtciq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ri input_di)
@@ -888,9 +888,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6de117ee0c709430).
 
-- [`astro\eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2302)
+- [`astro\eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2462)
 
-  **Форма вызова [`eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2302):**
+  **Форма вызова [`eraAtciqn`](../../docs/core_catalog/bindings/astro.lm2#L2462):**
 
   ```lm2
   astro\erfa\eraAtciqn(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_n input_b input_ri input_di)
@@ -902,9 +902,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e79a904e5f5a16e2).
 
-- [`astro\eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3064)
+- [`astro\eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3494)
 
-  **Форма вызова [`eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3064):**
+  **Форма вызова [`eraAtciqz`](../../docs/core_catalog/bindings/astro.lm2#L3494):**
 
   ```lm2
   astro\erfa\eraAtciqz(input_rc input_dc input_astrom input_ri input_di)
@@ -916,9 +916,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e2f7313009c21a01).
 
-- [`astro\eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L2190)
+- [`astro\eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L2186)
 
-  **Форма вызова [`eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L2190):**
+  **Форма вызова [`eraAtco13`](../../docs/core_catalog/bindings/astro.lm2#L2186):**
 
   ```lm2
   astro\erfa\eraAtco13(input_rc input_dc input_pr input_pd input_px input_rv input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob input_eo)
@@ -930,9 +930,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff2ea1a979a80e1f).
 
-- [`astro\eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2684)
+- [`astro\eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2724)
 
-  **Форма вызова [`eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2684):**
+  **Форма вызова [`eraAtic13`](../../docs/core_catalog/bindings/astro.lm2#L2724):**
 
   ```lm2
   astro\erfa\eraAtic13(input_ri input_di input_date1 input_date2 input_rc input_dc input_eo)
@@ -944,9 +944,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3697f0fcb511338c).
 
-- [`astro\eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L3080)
+- [`astro\eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L3510)
 
-  **Форма вызова [`eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L3080):**
+  **Форма вызова [`eraAticq`](../../docs/core_catalog/bindings/astro.lm2#L3510):**
 
   ```lm2
   astro\erfa\eraAticq(input_ri input_di input_astrom input_rc input_dc)
@@ -958,9 +958,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7e1fa7c37acdbbbe).
 
-- [`astro\eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3032)
+- [`astro\eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3462)
 
-  **Форма вызова [`eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3032):**
+  **Форма вызова [`eraAticqn`](../../docs/core_catalog/bindings/astro.lm2#L3462):**
 
   ```lm2
   astro\erfa\eraAticqn(input_ri input_di input_astrom input_n input_b input_rc input_dc)
@@ -972,9 +972,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_677019739754799e).
 
-- [`astro\eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L2100)
+- [`astro\eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L2094)
 
-  **Форма вызова [`eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L2100):**
+  **Форма вызова [`eraAtio13`](../../docs/core_catalog/bindings/astro.lm2#L2094):**
 
   ```lm2
   astro\erfa\eraAtio13(input_ri input_di input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_aob input_zob input_hob input_dob input_rob)
@@ -986,9 +986,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eca2081316433be3).
 
-- [`astro\eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3103)
+- [`astro\eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3533)
 
-  **Форма вызова [`eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3103):**
+  **Форма вызова [`eraAtioq`](../../docs/core_catalog/bindings/astro.lm2#L3533):**
 
   ```lm2
   astro\erfa\eraAtioq(input_ri input_di input_astrom input_aob input_zob input_hob input_dob input_rob)
@@ -1000,9 +1000,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c3f2da91d5d49571).
 
-- [`astro\eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L978)
+- [`astro\eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L706)
 
-  **Форма вызова [`eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L978):**
+  **Форма вызова [`eraAtoi13`](../../docs/core_catalog/bindings/astro.lm2#L706):**
 
   ```lm2
   astro\erfa\eraAtoi13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_ri input_di)
@@ -1014,9 +1014,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4bc39aa12870d107).
 
-- [`astro\eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L895)
+- [`astro\eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L725)
 
-  **Форма вызова [`eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L895):**
+  **Форма вызова [`eraAtoiq`](../../docs/core_catalog/bindings/astro.lm2#L725):**
 
   ```lm2
   astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_di)
@@ -1028,9 +1028,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d852a2cf08b186c0).
 
-- [`astro\eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1446)
+- [`astro\eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1476)
 
-  **Форма вызова [`eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1446):**
+  **Форма вызова [`eraC2i00a`](../../docs/core_catalog/bindings/astro.lm2#L1476):**
 
   ```lm2
   astro\erfa\eraC2i00a(input_date1 input_date2 input_rc2i)
@@ -1042,9 +1042,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0d6bcb59a4b60397).
 
-- [`astro\eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1453)
+- [`astro\eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1483)
 
-  **Форма вызова [`eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1453):**
+  **Форма вызова [`eraC2i00b`](../../docs/core_catalog/bindings/astro.lm2#L1483):**
 
   ```lm2
   astro\erfa\eraC2i00b(input_date1 input_date2 input_rc2i)
@@ -1056,9 +1056,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b926a4079219f0dd).
 
-- [`astro\eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1460)
+- [`astro\eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1490)
 
-  **Форма вызова [`eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1460):**
+  **Форма вызова [`eraC2i06a`](../../docs/core_catalog/bindings/astro.lm2#L1490):**
 
   ```lm2
   astro\erfa\eraC2i06a(input_date1 input_date2 input_rc2i)
@@ -1070,9 +1070,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a604c98d74210608).
 
-- [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1556)
+- [`astro\eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1586)
 
-  **Форма вызова [`eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1556):**
+  **Форма вызова [`eraC2ibpn`](../../docs/core_catalog/bindings/astro.lm2#L1586):**
 
   ```lm2
   astro\erfa\eraC2ibpn(input_date1 input_date2 input_rbpn input_rc2i)
@@ -1084,9 +1084,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eefcf8047ca96e1b).
 
-- [`astro\eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1723)
+- [`astro\eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1753)
 
-  **Форма вызова [`eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1723):**
+  **Форма вызова [`eraC2ixy`](../../docs/core_catalog/bindings/astro.lm2#L1753):**
 
   ```lm2
   astro\erfa\eraC2ixy(input_date1 input_date2 input_x input_y input_rc2i)
@@ -1098,9 +1098,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bd77b5e2a75decb6).
 
-- [`astro\eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1677)
+- [`astro\eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1707)
 
-  **Форма вызова [`eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1677):**
+  **Форма вызова [`eraC2ixys`](../../docs/core_catalog/bindings/astro.lm2#L1707):**
 
   ```lm2
   astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
@@ -1112,11 +1112,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3985e7f0805b1e70).
 
-- [`astro\eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L861)
+- [`astro\eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L1096)
 
   VectorMatrix/SphericalCartesian
 
-  **Форма вызова [`eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L861):**
+  **Форма вызова [`eraC2s`](../../docs/core_catalog/bindings/astro.lm2#L1096):**
 
   ```lm2
   astro\erfa\eraC2s(input_p input_theta input_phi)
@@ -1128,9 +1128,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e197142b743eb051).
 
-- [`astro\eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1839)
+- [`astro\eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1869)
 
-  **Форма вызова [`eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1839):**
+  **Форма вызова [`eraC2t00a`](../../docs/core_catalog/bindings/astro.lm2#L1869):**
 
   ```lm2
   astro\erfa\eraC2t00a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1142,9 +1142,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d026b92b33e5e607).
 
-- [`astro\eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1850)
+- [`astro\eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1880)
 
-  **Форма вызова [`eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1850):**
+  **Форма вызова [`eraC2t00b`](../../docs/core_catalog/bindings/astro.lm2#L1880):**
 
   ```lm2
   astro\erfa\eraC2t00b(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1156,9 +1156,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_80cce4532c2f5aa0).
 
-- [`astro\eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1861)
+- [`astro\eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1891)
 
-  **Форма вызова [`eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1861):**
+  **Форма вызова [`eraC2t06a`](../../docs/core_catalog/bindings/astro.lm2#L1891):**
 
   ```lm2
   astro\erfa\eraC2t06a(input_tta input_ttb input_uta input_utb input_xp input_yp input_rc2t)
@@ -1170,9 +1170,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_322d0f7f73d34ac8).
 
-- [`astro\eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L735)
+- [`astro\eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L970)
 
-  **Форма вызова [`eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L735):**
+  **Форма вызова [`eraC2tcio`](../../docs/core_catalog/bindings/astro.lm2#L970):**
 
   ```lm2
   astro\erfa\eraC2tcio(input_rc2i input_era input_rpom input_rc2t)
@@ -1184,9 +1184,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_20856b3514f7a915).
 
-- [`astro\eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L721)
+- [`astro\eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L956)
 
-  **Форма вызова [`eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L721):**
+  **Форма вызова [`eraC2teqx`](../../docs/core_catalog/bindings/astro.lm2#L956):**
 
   ```lm2
   astro\erfa\eraC2teqx(input_rbpn input_gst input_rpom input_rc2t)
@@ -1198,9 +1198,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ffbb72c297b40898).
 
-- [`astro\eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1934)
+- [`astro\eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1964)
 
-  **Форма вызова [`eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1934):**
+  **Форма вызова [`eraC2tpe`](../../docs/core_catalog/bindings/astro.lm2#L1964):**
 
   ```lm2
   astro\erfa\eraC2tpe(input_tta input_ttb input_uta input_utb input_dpsi input_deps input_xp input_yp input_rc2t)
@@ -1212,9 +1212,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8e722688b787874).
 
-- [`astro\eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1958)
+- [`astro\eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1988)
 
-  **Форма вызова [`eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1958):**
+  **Форма вызова [`eraC2txy`](../../docs/core_catalog/bindings/astro.lm2#L1988):**
 
   ```lm2
   astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y input_xp input_yp input_rc2t)
@@ -1226,11 +1226,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_aaa8b17238543440).
 
-- [`astro\eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3708)
+- [`astro\eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3754)
 
   Astronomy/GeodeticGeocentric
 
-  **Форма вызова [`eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3708):**
+  **Форма вызова [`eraEform`](../../docs/core_catalog/bindings/astro.lm2#L3754):**
 
   ```lm2
   astro\erfa\eraEform(input_n input_a input_f)
@@ -1242,11 +1242,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0c754ba51202fdf5).
 
-- [`astro\eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L2383)
+- [`astro\eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L2339)
 
   Astronomy/StarCatalogs
 
-  **Форма вызова [`eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L2383):**
+  **Форма вызова [`eraFk425`](../../docs/core_catalog/bindings/astro.lm2#L2339):**
 
   ```lm2
   astro\erfa\eraFk425(input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950 input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000)
@@ -1258,9 +1258,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_80a86ba93eaa0b89).
 
-- [`astro\eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2813)
+- [`astro\eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2857)
 
-  **Форма вызова [`eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2813):**
+  **Форма вызова [`eraFk45z`](../../docs/core_catalog/bindings/astro.lm2#L2857):**
 
   ```lm2
   astro\erfa\eraFk45z(input_r1950 input_d1950 input_bepoch input_r2000 input_d2000)
@@ -1272,9 +1272,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b68a9880a1b134c6).
 
-- [`astro\eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L2413)
+- [`astro\eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L2373)
 
-  **Форма вызова [`eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L2413):**
+  **Форма вызова [`eraFk524`](../../docs/core_catalog/bindings/astro.lm2#L2373):**
 
   ```lm2
   astro\erfa\eraFk524(input_r2000 input_d2000 input_dr2000 input_dd2000 input_p2000 input_v2000 input_r1950 input_d1950 input_dr1950 input_dd1950 input_p1950 input_v1950)
@@ -1286,9 +1286,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cdacf2dd329e4716).
 
-- [`astro\eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2443)
+- [`astro\eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2403)
 
-  **Форма вызова [`eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2443):**
+  **Форма вызова [`eraFk52h`](../../docs/core_catalog/bindings/astro.lm2#L2403):**
 
   ```lm2
   astro\erfa\eraFk52h(input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5 input_rh input_dh input_drh input_ddh input_pxh input_rvh)
@@ -1300,9 +1300,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_aedb50d0e2d979ca).
 
-- [`astro\eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2970)
+- [`astro\eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L3016)
 
-  **Форма вызова [`eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L2970):**
+  **Форма вызова [`eraFk54z`](../../docs/core_catalog/bindings/astro.lm2#L3016):**
 
   ```lm2
   astro\erfa\eraFk54z(input_r2000 input_d2000 input_bepoch input_r1950 input_d1950 input_dr1950 input_dd1950)
@@ -1314,9 +1314,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_61666c86b501ed2e).
 
-- [`astro\eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L632)
+- [`astro\eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L904)
 
-  **Форма вызова [`eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L632):**
+  **Форма вызова [`eraFk5hip`](../../docs/core_catalog/bindings/astro.lm2#L904):**
 
   ```lm2
   astro\erfa\eraFk5hip(input_r5h input_s5h)
@@ -1328,9 +1328,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8e7131031ffefe61).
 
-- [`astro\eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2625)
+- [`astro\eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2665)
 
-  **Форма вызова [`eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2625):**
+  **Форма вызова [`eraFk5hz`](../../docs/core_catalog/bindings/astro.lm2#L2665):**
 
   ```lm2
   astro\erfa\eraFk5hz(input_r5 input_d5 input_date1 input_date2 input_rh input_dh)
@@ -1342,11 +1342,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9e7dcf4d5f6e6ec4).
 
-- [`astro\eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L3185)
+- [`astro\eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L3114)
 
   Astronomy/GalacticCoordinates
 
-  **Форма вызова [`eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L3185):**
+  **Форма вызова [`eraG2icrs`](../../docs/core_catalog/bindings/astro.lm2#L3114):**
 
   ```lm2
   astro\erfa\eraG2icrs(input_dl input_db input_dr input_dd)
@@ -1358,9 +1358,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8a89ac616fdf1860).
 
-- [`astro\eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3561)
+- [`astro\eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3607)
 
-  **Форма вызова [`eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3561):**
+  **Форма вызова [`eraGc2gd`](../../docs/core_catalog/bindings/astro.lm2#L3607):**
 
   ```lm2
   astro\erfa\eraGc2gd(input_n input_xyz input_elong input_phi input_height)
@@ -1372,9 +1372,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9319bd88f71867a4).
 
-- [`astro\eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1648)
+- [`astro\eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1678)
 
-  **Форма вызова [`eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1648):**
+  **Форма вызова [`eraGc2gde`](../../docs/core_catalog/bindings/astro.lm2#L1678):**
 
   ```lm2
   astro\erfa\eraGc2gde(input_a input_f input_xyz input_elong input_phi input_height)
@@ -1386,9 +1386,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_38e80c6131081f35).
 
-- [`astro\eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3612)
+- [`astro\eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3625)
 
-  **Форма вызова [`eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3612):**
+  **Форма вызова [`eraGd2gc`](../../docs/core_catalog/bindings/astro.lm2#L3625):**
 
   ```lm2
   astro\erfa\eraGd2gc(input_n input_elong input_phi input_height input_xyz)
@@ -1400,9 +1400,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_001e11d2b327849b).
 
-- [`astro\eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1776)
+- [`astro\eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1806)
 
-  **Форма вызова [`eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1776):**
+  **Форма вызова [`eraGd2gce`](../../docs/core_catalog/bindings/astro.lm2#L1806):**
 
   ```lm2
   astro\erfa\eraGd2gce(input_a input_f input_elong input_phi input_height input_xyz)
@@ -1414,9 +1414,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8a269af365036b05).
 
-- [`astro\eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2473)
+- [`astro\eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2433)
 
-  **Форма вызова [`eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2473):**
+  **Форма вызова [`eraH2fk5`](../../docs/core_catalog/bindings/astro.lm2#L2433):**
 
   ```lm2
   astro\erfa\eraH2fk5(input_rh input_dh input_drh input_ddh input_pxh input_rvh input_r5 input_d5 input_dr5 input_dd5 input_px5 input_rv5)
@@ -1428,9 +1428,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c42ee8ccb204c2c7).
 
-- [`astro\eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2707)
+- [`astro\eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2747)
 
-  **Форма вызова [`eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2707):**
+  **Форма вызова [`eraHfk5z`](../../docs/core_catalog/bindings/astro.lm2#L2747):**
 
   ```lm2
   astro\erfa\eraHfk5z(input_rh input_dh input_date1 input_date2 input_r5 input_d5 input_dr5 input_dd5)
@@ -1442,9 +1442,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d9cf81620e119b33).
 
-- [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3199)
+- [`astro\eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3128)
 
-  **Форма вызова [`eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3199):**
+  **Форма вызова [`eraIcrs2g`](../../docs/core_catalog/bindings/astro.lm2#L3128):**
 
   ```lm2
   astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
@@ -1456,9 +1456,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d0f1c8dab6ba3b1b).
 
-- [`astro\eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1595)
+- [`astro\eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1625)
 
-  **Форма вызова [`eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1595):**
+  **Форма вызова [`eraS2c`](../../docs/core_catalog/bindings/astro.lm2#L1625):**
 
   ```lm2
   astro\erfa\eraS2c(input_theta input_phi input_c)
@@ -1470,9 +1470,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_00e949a4d10d7562).
 
-- [`astro\eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1706)
+- [`astro\eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1736)
 
-  **Форма вызова [`eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1706):**
+  **Форма вызова [`eraS2p`](../../docs/core_catalog/bindings/astro.lm2#L1736):**
 
   ```lm2
   astro\erfa\eraS2p(input_theta input_phi input_r input_p)
@@ -1484,9 +1484,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3c83e5d66dd6caa0).
 
-- [`astro\eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1818)
+- [`astro\eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1848)
 
-  **Форма вызова [`eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1818):**
+  **Форма вызова [`eraS2pv`](../../docs/core_catalog/bindings/astro.lm2#L1848):**
 
   ```lm2
   astro\erfa\eraS2pv(input_theta input_phi input_r input_td input_pd input_rd input_pv)
@@ -1498,9 +1498,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b60d234589f2793a).
 
-- [`astro\eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1280)
+- [`astro\eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1329)
 
-  **Форма вызова [`eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1280):**
+  **Форма вызова [`eraS2xpv`](../../docs/core_catalog/bindings/astro.lm2#L1329):**
 
   ```lm2
   astro\erfa\eraS2xpv(input_s1 input_s2 input_pv input_spv)
@@ -1524,9 +1524,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 | `dpsi`, `deps`, `epsa`, `x`, `y`, `s` | Углы nutation, средний наклон и параметры небесного полюса/CIO в радианах. |
 | `rb`, `rp`, `rbp`, `rn`, `rbpn`, `rnpb` | Матрицы 3 × 3 для frame bias, precession, nutation и их композиции: построители заполняют их, запросы углов используют готовые матрицы. |
 
-- [`astro\eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1573)
+- [`astro\eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1603)
 
-  **Форма вызова [`eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1573):**
+  **Форма вызова [`eraBp00`](../../docs/core_catalog/bindings/astro.lm2#L1603):**
 
   ```lm2
   astro\erfa\eraBp00(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1538,9 +1538,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0f1392ca24809929).
 
-- [`astro\eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1582)
+- [`astro\eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1612)
 
-  **Форма вызова [`eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1582):**
+  **Форма вызова [`eraBp06`](../../docs/core_catalog/bindings/astro.lm2#L1612):**
 
   ```lm2
   astro\erfa\eraBp06(input_date1 input_date2 input_rb input_rp input_rbp)
@@ -1552,9 +1552,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cae8a0298ff8d917).
 
-- [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L748)
+- [`astro\eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L983)
 
-  **Форма вызова [`eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L748):**
+  **Форма вызова [`eraBpn2xy`](../../docs/core_catalog/bindings/astro.lm2#L983):**
 
   ```lm2
   astro\erfa\eraBpn2xy(input_rbpn input_x input_y)
@@ -1566,11 +1566,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e6cd1feb1ba521aa).
 
-- [`astro\eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L326)
+- [`astro\eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L133)
 
   Астрономия/RotationAndTime
 
-  **Форма вызова [`eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L326):**
+  **Форма вызова [`eraEe00`](../../docs/core_catalog/bindings/astro.lm2#L133):**
 
   ```lm2
   astro\erfa\eraEe00(input_date1 input_date2 input_epsa input_dpsi)
@@ -1582,9 +1582,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22796729158b9a98).
 
-- [`astro\eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L244)
+- [`astro\eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L51)
 
-  **Форма вызова [`eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L244):**
+  **Форма вызова [`eraEe00a`](../../docs/core_catalog/bindings/astro.lm2#L51):**
 
   ```lm2
   astro\erfa\eraEe00a(input_date1 input_date2)
@@ -1596,9 +1596,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7b97cc4d4fbe88d2).
 
-- [`astro\eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L250)
+- [`astro\eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L57)
 
-  **Форма вызова [`eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L250):**
+  **Форма вызова [`eraEe00b`](../../docs/core_catalog/bindings/astro.lm2#L57):**
 
   ```lm2
   astro\erfa\eraEe00b(input_date1 input_date2)
@@ -1610,9 +1610,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_15fdbada9272dd7e).
 
-- [`astro\eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L256)
+- [`astro\eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L63)
 
-  **Форма вызова [`eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L256):**
+  **Форма вызова [`eraEe06a`](../../docs/core_catalog/bindings/astro.lm2#L63):**
 
   ```lm2
   astro\erfa\eraEe06a(input_date1 input_date2)
@@ -1624,9 +1624,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_886720143bbb84d1).
 
-- [`astro\eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L262)
+- [`astro\eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L69)
 
-  **Форма вызова [`eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L262):**
+  **Форма вызова [`eraEect00`](../../docs/core_catalog/bindings/astro.lm2#L69):**
 
   ```lm2
   astro\erfa\eraEect00(input_date1 input_date2)
@@ -1638,9 +1638,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_168114aa60da3dfd).
 
-- [`astro\eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L268)
+- [`astro\eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L75)
 
-  **Форма вызова [`eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L268):**
+  **Форма вызова [`eraEo06a`](../../docs/core_catalog/bindings/astro.lm2#L75):**
 
   ```lm2
   astro\erfa\eraEo06a(input_date1 input_date2)
@@ -1652,9 +1652,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e5bb57e8fb25c33c).
 
-- [`astro\eraEors`](../../docs/core_catalog/bindings/astro.lm2#L706)
+- [`astro\eraEors`](../../docs/core_catalog/bindings/astro.lm2#L868)
 
-  **Форма вызова [`eraEors`](../../docs/core_catalog/bindings/astro.lm2#L706):**
+  **Форма вызова [`eraEors`](../../docs/core_catalog/bindings/astro.lm2#L868):**
 
   ```lm2
   astro\erfa\eraEors(input_rnpb input_s)
@@ -1666,9 +1666,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c424759edced09b1).
 
-- [`astro\eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L391)
+- [`astro\eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L198)
 
-  **Форма вызова [`eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L391):**
+  **Форма вызова [`eraEra00`](../../docs/core_catalog/bindings/astro.lm2#L198):**
 
   ```lm2
   astro\erfa\eraEra00(input_dj1 input_dj2)
@@ -1680,9 +1680,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0dc6ed437c19e835).
 
-- [`astro\eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L517)
+- [`astro\eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L324)
 
-  **Форма вызова [`eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L517):**
+  **Форма вызова [`eraGmst00`](../../docs/core_catalog/bindings/astro.lm2#L324):**
 
   ```lm2
   astro\erfa\eraGmst00(input_uta input_utb input_tta input_ttb)
@@ -1694,9 +1694,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_935565e21b67b9de).
 
-- [`astro\eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L525)
+- [`astro\eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L332)
 
-  **Форма вызова [`eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L525):**
+  **Форма вызова [`eraGmst06`](../../docs/core_catalog/bindings/astro.lm2#L332):**
 
   ```lm2
   astro\erfa\eraGmst06(input_uta input_utb input_tta input_ttb)
@@ -1708,9 +1708,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_53e5e20ffcb5d3f3).
 
-- [`astro\eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L397)
+- [`astro\eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L204)
 
-  **Форма вызова [`eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L397):**
+  **Форма вызова [`eraGmst82`](../../docs/core_catalog/bindings/astro.lm2#L204):**
 
   ```lm2
   astro\erfa\eraGmst82(input_dj1 input_dj2)
@@ -1722,9 +1722,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eda3c471c61a9754).
 
-- [`astro\eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L533)
+- [`astro\eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L340)
 
-  **Форма вызова [`eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L533):**
+  **Форма вызова [`eraGst00a`](../../docs/core_catalog/bindings/astro.lm2#L340):**
 
   ```lm2
   astro\erfa\eraGst00a(input_uta input_utb input_tta input_ttb)
@@ -1736,9 +1736,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_20d4792532a4304b).
 
-- [`astro\eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L496)
+- [`astro\eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L303)
 
-  **Форма вызова [`eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L496):**
+  **Форма вызова [`eraGst00b`](../../docs/core_catalog/bindings/astro.lm2#L303):**
 
   ```lm2
   astro\erfa\eraGst00b(input_uta input_utb)
@@ -1750,9 +1750,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_36a43bea025a80f9).
 
-- [`astro\eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1756)
+- [`astro\eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1786)
 
-  **Форма вызова [`eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1756):**
+  **Форма вызова [`eraGst06`](../../docs/core_catalog/bindings/astro.lm2#L1786):**
 
   ```lm2
   astro\erfa\eraGst06(input_uta input_utb input_tta input_ttb input_rnpb)
@@ -1764,9 +1764,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8489185266070a3).
 
-- [`astro\eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L541)
+- [`astro\eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L348)
 
-  **Форма вызова [`eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L541):**
+  **Форма вызова [`eraGst06a`](../../docs/core_catalog/bindings/astro.lm2#L348):**
 
   ```lm2
   astro\erfa\eraGst06a(input_uta input_utb input_tta input_ttb)
@@ -1778,9 +1778,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7ff690c64216005a).
 
-- [`astro\eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L502)
+- [`astro\eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L309)
 
-  **Форма вызова [`eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L502):**
+  **Форма вызова [`eraGst94`](../../docs/core_catalog/bindings/astro.lm2#L309):**
 
   ```lm2
   astro\erfa\eraGst94(input_uta input_utb)
@@ -1792,9 +1792,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a1706a175bf5c7d5).
 
-- [`astro\eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L3118)
+- [`astro\eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L3047)
 
-  **Форма вызова [`eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L3118):**
+  **Форма вызова [`eraNut00a`](../../docs/core_catalog/bindings/astro.lm2#L3047):**
 
   ```lm2
   astro\erfa\eraNut00a(input_date1 input_date2 input_dpsi input_deps)
@@ -1806,9 +1806,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_65927e5a5251823d).
 
-- [`astro\eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3126)
+- [`astro\eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3055)
 
-  **Форма вызова [`eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3126):**
+  **Форма вызова [`eraNut00b`](../../docs/core_catalog/bindings/astro.lm2#L3055):**
 
   ```lm2
   astro\erfa\eraNut00b(input_date1 input_date2 input_dpsi input_deps)
@@ -1820,9 +1820,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_44ac6eb22c3f483c).
 
-- [`astro\eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L3134)
+- [`astro\eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L3063)
 
-  **Форма вызова [`eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L3134):**
+  **Форма вызова [`eraNut06a`](../../docs/core_catalog/bindings/astro.lm2#L3063):**
 
   ```lm2
   astro\erfa\eraNut06a(input_date1 input_date2 input_dpsi input_deps)
@@ -1834,9 +1834,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_993933c37341d545).
 
-- [`astro\eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3142)
+- [`astro\eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3071)
 
-  **Форма вызова [`eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3142):**
+  **Форма вызова [`eraNut80`](../../docs/core_catalog/bindings/astro.lm2#L3071):**
 
   ```lm2
   astro\erfa\eraNut80(input_date1 input_date2 input_dpsi input_deps)
@@ -1848,9 +1848,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2c18d5b542494ebb).
 
-- [`astro\eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1505)
+- [`astro\eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1535)
 
-  **Форма вызова [`eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1505):**
+  **Форма вызова [`eraNutm80`](../../docs/core_catalog/bindings/astro.lm2#L1535):**
 
   ```lm2
   astro\erfa\eraNutm80(input_date1 input_date2 input_rmatn)
@@ -1862,9 +1862,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bcd9d64dcb182e0b).
 
-- [`astro\eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L280)
+- [`astro\eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L87)
 
-  **Форма вызова [`eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L280):**
+  **Форма вызова [`eraObl06`](../../docs/core_catalog/bindings/astro.lm2#L87):**
 
   ```lm2
   astro\erfa\eraObl06(input_date1 input_date2)
@@ -1876,9 +1876,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_cf96cef6d16df9e8).
 
-- [`astro\eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L286)
+- [`astro\eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L93)
 
-  **Форма вызова [`eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L286):**
+  **Форма вызова [`eraObl80`](../../docs/core_catalog/bindings/astro.lm2#L93):**
 
   ```lm2
   astro\erfa\eraObl80(input_date1 input_date2)
@@ -1890,9 +1890,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d5faa0c84fc2ba63).
 
-- [`astro\eraPn`](../../docs/core_catalog/bindings/astro.lm2#L847)
+- [`astro\eraPn`](../../docs/core_catalog/bindings/astro.lm2#L1082)
 
-  **Форма вызова [`eraPn`](../../docs/core_catalog/bindings/astro.lm2#L847):**
+  **Форма вызова [`eraPn`](../../docs/core_catalog/bindings/astro.lm2#L1082):**
 
   ```lm2
   astro\erfa\eraPn(input_p input_r input_u)
@@ -1904,9 +1904,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_58a213635e1f3c33).
 
-- [`astro\eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2500)
+- [`astro\eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2538)
 
-  **Форма вызова [`eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2500):**
+  **Форма вызова [`eraPn00`](../../docs/core_catalog/bindings/astro.lm2#L2538):**
 
   ```lm2
   astro\erfa\eraPn00(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -1918,9 +1918,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_31173781bb289bc3).
 
-- [`astro\eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3397)
+- [`astro\eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3326)
 
-  **Форма вызова [`eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3397):**
+  **Форма вызова [`eraPn00a`](../../docs/core_catalog/bindings/astro.lm2#L3326):**
 
   ```lm2
   astro\erfa\eraPn00a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -1932,9 +1932,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_dd5b54774aeb471d).
 
-- [`astro\eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L3411)
+- [`astro\eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L3340)
 
-  **Форма вызова [`eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L3411):**
+  **Форма вызова [`eraPn00b`](../../docs/core_catalog/bindings/astro.lm2#L3340):**
 
   ```lm2
   astro\erfa\eraPn00b(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -1946,9 +1946,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bbfb71eb1e1cf729).
 
-- [`astro\eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2514)
+- [`astro\eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2552)
 
-  **Форма вызова [`eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2514):**
+  **Форма вызова [`eraPn06`](../../docs/core_catalog/bindings/astro.lm2#L2552):**
 
   ```lm2
   astro\erfa\eraPn06(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -1960,9 +1960,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2b0c4287886e31d5).
 
-- [`astro\eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L3425)
+- [`astro\eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L3354)
 
-  **Форма вызова [`eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L3425):**
+  **Форма вызова [`eraPn06a`](../../docs/core_catalog/bindings/astro.lm2#L3354):**
 
   ```lm2
   astro\erfa\eraPn06a(input_date1 input_date2 input_dpsi input_deps input_epsa input_rb input_rp input_rbp input_rn input_rbpn)
@@ -1974,9 +1974,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f31af7d836933260).
 
-- [`astro\eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1427)
+- [`astro\eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1457)
 
-  **Форма вызова [`eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1427):**
+  **Форма вызова [`eraPnm00a`](../../docs/core_catalog/bindings/astro.lm2#L1457):**
 
   ```lm2
   astro\erfa\eraPnm00a(input_date1 input_date2 input_rbpn)
@@ -1988,9 +1988,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3a564a5b0ac52a3a).
 
-- [`astro\eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1434)
+- [`astro\eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1464)
 
-  **Форма вызова [`eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1434):**
+  **Форма вызова [`eraPnm00b`](../../docs/core_catalog/bindings/astro.lm2#L1464):**
 
   ```lm2
   astro\erfa\eraPnm00b(input_date1 input_date2 input_rbpn)
@@ -2002,9 +2002,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c3b1c88c57b0326e).
 
-- [`astro\eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1541)
+- [`astro\eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1571)
 
-  **Форма вызова [`eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1541):**
+  **Форма вызова [`eraPnm06a`](../../docs/core_catalog/bindings/astro.lm2#L1571):**
 
   ```lm2
   astro\erfa\eraPnm06a(input_date1 input_date2 input_rnpb)
@@ -2016,9 +2016,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_467676fb91f33166).
 
-- [`astro\eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1529)
+- [`astro\eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1559)
 
-  **Форма вызова [`eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1529):**
+  **Форма вызова [`eraPnm80`](../../docs/core_catalog/bindings/astro.lm2#L1559):**
 
   ```lm2
   astro\erfa\eraPnm80(input_date1 input_date2 input_rmatpn)
@@ -2030,9 +2030,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bb18df9a705af6c8).
 
-- [`astro\eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1691)
+- [`astro\eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1721)
 
-  **Форма вызова [`eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1691):**
+  **Форма вызова [`eraPom00`](../../docs/core_catalog/bindings/astro.lm2#L1721):**
 
   ```lm2
   astro\erfa\eraPom00(input_xp input_yp input_sp input_rpom)
@@ -2044,9 +2044,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_630ad5a4c70b413d).
 
-- [`astro\eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2664)
+- [`astro\eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2704)
 
-  **Форма вызова [`eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2664):**
+  **Форма вызова [`eraPrec76`](../../docs/core_catalog/bindings/astro.lm2#L2704):**
 
   ```lm2
   astro\erfa\eraPrec76(input_date01 input_date02 input_date11 input_date12 input_zeta input_z input_theta)
@@ -2058,9 +2058,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_53ae70c91e9d5979).
 
-- [`astro\eraS00`](../../docs/core_catalog/bindings/astro.lm2#L360)
+- [`astro\eraS00`](../../docs/core_catalog/bindings/astro.lm2#L167)
 
-  **Форма вызова [`eraS00`](../../docs/core_catalog/bindings/astro.lm2#L360):**
+  **Форма вызова [`eraS00`](../../docs/core_catalog/bindings/astro.lm2#L167):**
 
   ```lm2
   astro\erfa\eraS00(input_date1 input_date2 input_x input_y)
@@ -2072,9 +2072,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_621d64311cdf694a).
 
-- [`astro\eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L292)
+- [`astro\eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L99)
 
-  **Форма вызова [`eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L292):**
+  **Форма вызова [`eraS00a`](../../docs/core_catalog/bindings/astro.lm2#L99):**
 
   ```lm2
   astro\erfa\eraS00a(input_date1 input_date2)
@@ -2086,9 +2086,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0afe551e5626306b).
 
-- [`astro\eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L298)
+- [`astro\eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L105)
 
-  **Форма вызова [`eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L298):**
+  **Форма вызова [`eraS00b`](../../docs/core_catalog/bindings/astro.lm2#L105):**
 
   ```lm2
   astro\erfa\eraS00b(input_date1 input_date2)
@@ -2100,9 +2100,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3ff6f16c46bab0df).
 
-- [`astro\eraS06`](../../docs/core_catalog/bindings/astro.lm2#L368)
+- [`astro\eraS06`](../../docs/core_catalog/bindings/astro.lm2#L175)
 
-  **Форма вызова [`eraS06`](../../docs/core_catalog/bindings/astro.lm2#L368):**
+  **Форма вызова [`eraS06`](../../docs/core_catalog/bindings/astro.lm2#L175):**
 
   ```lm2
   astro\erfa\eraS06(input_date1 input_date2 input_x input_y)
@@ -2114,9 +2114,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7dfbcb94d5e76607).
 
-- [`astro\eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L304)
+- [`astro\eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L111)
 
-  **Форма вызова [`eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L304):**
+  **Форма вызова [`eraS06a`](../../docs/core_catalog/bindings/astro.lm2#L111):**
 
   ```lm2
   astro\erfa\eraS06a(input_date1 input_date2)
@@ -2128,9 +2128,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0ca2aeb745da2c50).
 
-- [`astro\eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L310)
+- [`astro\eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L117)
 
-  **Форма вызова [`eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L310):**
+  **Форма вызова [`eraSp00`](../../docs/core_catalog/bindings/astro.lm2#L117):**
 
   ```lm2
   astro\erfa\eraSp00(input_date1 input_date2)
@@ -2142,9 +2142,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ad401db7ee77dc28).
 
-- [`astro\eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3170)
+- [`astro\eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3099)
 
-  **Форма вызова [`eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3170):**
+  **Форма вызова [`eraXy06`](../../docs/core_catalog/bindings/astro.lm2#L3099):**
 
   ```lm2
   astro\erfa\eraXy06(input_date1 input_date2 input_x input_y)
@@ -2156,9 +2156,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d9a2cc0853c4b5fc).
 
-- [`astro\eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L3352)
+- [`astro\eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L3281)
 
-  **Форма вызова [`eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L3352):**
+  **Форма вызова [`eraXys00a`](../../docs/core_catalog/bindings/astro.lm2#L3281):**
 
   ```lm2
   astro\erfa\eraXys00a(input_date1 input_date2 input_x input_y input_s)
@@ -2170,9 +2170,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_13024ac1d68b8a86).
 
-- [`astro\eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3361)
+- [`astro\eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3290)
 
-  **Форма вызова [`eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3361):**
+  **Форма вызова [`eraXys00b`](../../docs/core_catalog/bindings/astro.lm2#L3290):**
 
   ```lm2
   astro\erfa\eraXys00b(input_date1 input_date2 input_x input_y input_s)
@@ -2184,9 +2184,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ab74c5ba44fee39c).
 
-- [`astro\eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3370)
+- [`astro\eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3299)
 
-  **Форма вызова [`eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3370):**
+  **Форма вызова [`eraXys06a`](../../docs/core_catalog/bindings/astro.lm2#L3299):**
 
   ```lm2
   astro\erfa\eraXys06a(input_date1 input_date2 input_x input_y input_s)
@@ -2210,11 +2210,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 | `ra2`, `dec2`, `pmr2`, `pmd2`, `px2`, `rv2` | Выходные каталожные параметры в тех же единицах. |
 | `pv`, `pvh`, `pvb` | Массив 2 × 3: положение и скорость. У эфемерид ERFA — au и au/day. |
 
-- [`astro\eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1266)
+- [`astro\eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1315)
 
   Астрономия/Эфемериды
 
-  **Форма вызова [`eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1266):**
+  **Форма вызова [`eraEpv00`](../../docs/core_catalog/bindings/astro.lm2#L1315):**
 
   ```lm2
   astro\erfa\eraEpv00(input_date1 input_date2 input_pvh input_pvb)
@@ -2226,9 +2226,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a181ee2fab5178d3).
 
-- [`astro\eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1223)
+- [`astro\eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1266)
 
-  **Форма вызова [`eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1223):**
+  **Форма вызова [`eraLd`](../../docs/core_catalog/bindings/astro.lm2#L1266):**
 
   ```lm2
   astro\erfa\eraLd(input_bm input_p input_q input_e input_em input_dlim input_p1)
@@ -2240,9 +2240,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e5e07e6896ff9648).
 
-- [`astro\eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3578)
+- [`astro\eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3702)
 
-  **Форма вызова [`eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3578):**
+  **Форма вызова [`eraLdn`](../../docs/core_catalog/bindings/astro.lm2#L3702):**
 
   ```lm2
   astro\erfa\eraLdn(input_n input_b input_ob input_sc input_sn)
@@ -2254,9 +2254,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_60fe4944af12c910).
 
-- [`astro\eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L792)
+- [`astro\eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L1038)
 
-  **Форма вызова [`eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L792):**
+  **Форма вызова [`eraLdsun`](../../docs/core_catalog/bindings/astro.lm2#L1038):**
 
   ```lm2
   astro\erfa\eraLdsun(input_p input_e input_em input_p1)
@@ -2268,9 +2268,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_10be2e4f54b9597d).
 
-- [`astro\eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1249)
+- [`astro\eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1279)
 
-  **Форма вызова [`eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1249):**
+  **Форма вызова [`eraMoon98`](../../docs/core_catalog/bindings/astro.lm2#L1279):**
 
   ```lm2
   astro\erfa\eraMoon98(input_date1 input_date2 input_pv)
@@ -2282,9 +2282,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_efc8851b3578c9d6).
 
-- [`astro\eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2986)
+- [`astro\eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L3032)
 
-  **Форма вызова [`eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L2986):**
+  **Форма вызова [`eraPlan94`](../../docs/core_catalog/bindings/astro.lm2#L3032):**
 
   ```lm2
   astro\erfa\eraPlan94(input_date1 input_date2 input_np input_pv)
@@ -2296,9 +2296,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2e4a79ca59c0ab83).
 
-- [`astro\eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1909)
+- [`astro\eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1939)
 
-  **Форма вызова [`eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1909):**
+  **Форма вызова [`eraPmpx`](../../docs/core_catalog/bindings/astro.lm2#L1939):**
 
   ```lm2
   astro\erfa\eraPmpx(input_rc input_dc input_pr input_pd input_px input_rv input_pmt input_pob input_pco)
@@ -2310,9 +2310,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9146216701150a2b).
 
-- [`astro\eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2034)
+- [`astro\eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2028)
 
-  **Форма вызова [`eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2034):**
+  **Форма вызова [`eraPmsafe`](../../docs/core_catalog/bindings/astro.lm2#L2028):**
 
   ```lm2
   astro\erfa\eraPmsafe(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -2324,11 +2324,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a03069dffbf7f552).
 
-- [`astro\eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L588)
+- [`astro\eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L836)
 
   Astronomy/SpaceMotion
 
-  **Форма вызова [`eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L588):**
+  **Форма вызова [`eraPvstar`](../../docs/core_catalog/bindings/astro.lm2#L836):**
 
   ```lm2
   astro\erfa\eraPvstar(input_pv input_ra input_dec input_pmr input_pmd input_px input_rv)
@@ -2340,9 +2340,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_247e308844c15175).
 
-- [`astro\eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2054)
+- [`astro\eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2048)
 
-  **Форма вызова [`eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2054):**
+  **Форма вызова [`eraStarpm`](../../docs/core_catalog/bindings/astro.lm2#L2048):**
 
   ```lm2
   astro\erfa\eraStarpm(input_ra1 input_dec1 input_pmr1 input_pmd1 input_px1 input_rv1 input_ep1a input_ep1b input_ep2a input_ep2b input_ra2 input_dec2 input_pmr2 input_pmd2 input_px2 input_rv2)
@@ -2354,9 +2354,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_03ba7de34033ed33).
 
-- [`astro\eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1798)
+- [`astro\eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1828)
 
-  **Форма вызова [`eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1798):**
+  **Форма вызова [`eraStarpv`](../../docs/core_catalog/bindings/astro.lm2#L1828):**
 
   ```lm2
   astro\erfa\eraStarpv(input_ra input_dec input_pmr input_pmd input_px input_rv input_pv)
@@ -2382,11 +2382,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 | `t`, `date1`, `date2`, `epj` | В фундаментальных аргументах `t` — Julian centuries от J2000.0; даты задаются двумя частями, `epj` — Julian epoch. |
 | `xi`, `eta` | Координаты на касательной плоскости для gnomonic-проекции. |
 
-- [`astro\eraAb`](../../docs/core_catalog/bindings/astro.lm2#L777)
+- [`astro\eraAb`](../../docs/core_catalog/bindings/astro.lm2#L1023)
 
   Астрономия/Астрометрия
 
-  **Форма вызова [`eraAb`](../../docs/core_catalog/bindings/astro.lm2#L777):**
+  **Форма вызова [`eraAb`](../../docs/core_catalog/bindings/astro.lm2#L1023):**
 
   ```lm2
   astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
@@ -2398,9 +2398,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff365e3a0423b5da).
 
-- [`astro\eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3518)
+- [`astro\eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3589)
 
-  **Форма вызова [`eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3518):**
+  **Форма вызова [`eraAper`](../../docs/core_catalog/bindings/astro.lm2#L3589):**
 
   ```lm2
   astro\erfa\eraAper(input_theta input_astrom)
@@ -2412,9 +2412,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b994973c0d659b75).
 
-- [`astro\eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L3011)
+- [`astro\eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L3441)
 
-  **Форма вызова [`eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L3011):**
+  **Форма вызова [`eraAper13`](../../docs/core_catalog/bindings/astro.lm2#L3441):**
 
   ```lm2
   astro\erfa\eraAper13(input_ut11 input_ut12 input_astrom)
@@ -2426,9 +2426,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_da0fc0d436c2e8a7).
 
-- [`astro\eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2273)
+- [`astro\eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2303)
 
-  **Форма вызова [`eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2273):**
+  **Форма вызова [`eraAtcc13`](../../docs/core_catalog/bindings/astro.lm2#L2303):**
 
   ```lm2
   astro\erfa\eraAtcc13(input_rc input_dc input_pr input_pd input_px input_rv input_date1 input_date2 input_ra input_da)
@@ -2440,9 +2440,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_35e679a3d0933544).
 
-- [`astro\eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2327)
+- [`astro\eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2487)
 
-  **Форма вызова [`eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2327):**
+  **Форма вызова [`eraAtccq`](../../docs/core_catalog/bindings/astro.lm2#L2487):**
 
   ```lm2
   astro\erfa\eraAtccq(input_rc input_dc input_pr input_pd input_px input_rv input_astrom input_ra input_da)
@@ -2454,9 +2454,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5f36dfcc0cef4539).
 
-- [`astro\eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L937)
+- [`astro\eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L665)
 
-  **Форма вызова [`eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L937):**
+  **Форма вызова [`eraAtoc13`](../../docs/core_catalog/bindings/astro.lm2#L665):**
 
   ```lm2
   astro\erfa\eraAtoc13(input_type input_ob1 input_ob2 input_utc1 input_utc2 input_dut1 input_elong input_phi input_hm input_xp input_yp input_phpa input_tc input_rh input_wl input_rc input_dc)
@@ -2468,11 +2468,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_38f8cab91a6cb835).
 
-- [`astro\eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3770)
+- [`astro\eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3816)
 
   Астрономия/PrecNutPolar
 
-  **Форма вызова [`eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3770):**
+  **Форма вызова [`eraBi00`](../../docs/core_catalog/bindings/astro.lm2#L3816):**
 
   ```lm2
   astro\erfa\eraBi00(input_dpsibi input_depsbi input_dra)
@@ -2484,11 +2484,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1382de5cd58da2b9).
 
-- [`astro\eraCp`](../../docs/core_catalog/bindings/astro.lm2#L195)
+- [`astro\eraCp`](../../docs/core_catalog/bindings/astro.lm2#L541)
 
   VectorMatrix/CopyExtendExtract
 
-  **Форма вызова [`eraCp`](../../docs/core_catalog/bindings/astro.lm2#L195):**
+  **Форма вызова [`eraCp`](../../docs/core_catalog/bindings/astro.lm2#L541):**
 
   ```lm2
   astro\erfa\eraCp(input_p input_c)
@@ -2500,9 +2500,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f257df4a71838d8e).
 
-- [`astro\eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L49)
+- [`astro\eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L395)
 
-  **Форма вызова [`eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L49):**
+  **Форма вызова [`eraCpv`](../../docs/core_catalog/bindings/astro.lm2#L395):**
 
   ```lm2
   astro\erfa\eraCpv(input_pv input_c)
@@ -2514,9 +2514,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1a7bf4f302bc16f0).
 
-- [`astro\eraCr`](../../docs/core_catalog/bindings/astro.lm2#L105)
+- [`astro\eraCr`](../../docs/core_catalog/bindings/astro.lm2#L451)
 
-  **Форма вызова [`eraCr`](../../docs/core_catalog/bindings/astro.lm2#L105):**
+  **Форма вызова [`eraCr`](../../docs/core_catalog/bindings/astro.lm2#L451):**
 
   ```lm2
   astro\erfa\eraCr(input_r input_c)
@@ -2528,11 +2528,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0c4ddeb7a8f5c811).
 
-- [`astro\eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2553)
+- [`astro\eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2593)
 
   Astronomy/EclipticCoordinates
 
-  **Форма вызова [`eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2553):**
+  **Форма вызова [`eraEceq06`](../../docs/core_catalog/bindings/astro.lm2#L2593):**
 
   ```lm2
   astro\erfa\eraEceq06(input_date1 input_date2 input_dl input_db input_dr input_dd)
@@ -2544,9 +2544,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5795082fb0d9b156).
 
-- [`astro\eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1472)
+- [`astro\eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1502)
 
-  **Форма вызова [`eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1472):**
+  **Форма вызова [`eraEcm06`](../../docs/core_catalog/bindings/astro.lm2#L1502):**
 
   ```lm2
   astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
@@ -2558,9 +2558,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a140c0a9261f6966).
 
-- [`astro\eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2571)
+- [`astro\eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2611)
 
-  **Форма вызова [`eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2571):**
+  **Форма вызова [`eraEqec06`](../../docs/core_catalog/bindings/astro.lm2#L2611):**
 
   ```lm2
   astro\erfa\eraEqec06(input_date1 input_date2 input_dr input_dd input_dl input_db)
@@ -2572,9 +2572,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22ac651c50c352a5).
 
-- [`astro\eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L274)
+- [`astro\eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L81)
 
-  **Форма вызова [`eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L274):**
+  **Форма вызова [`eraEqeq94`](../../docs/core_catalog/bindings/astro.lm2#L81):**
 
   ```lm2
   astro\erfa\eraEqeq94(input_date1 input_date2)
@@ -2586,11 +2586,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9de21b86113e84d5).
 
-- [`astro\eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L420)
+- [`astro\eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L227)
 
   Astronomy/FundamentalArgs
 
-  **Форма вызова [`eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L420):**
+  **Форма вызова [`eraFad03`](../../docs/core_catalog/bindings/astro.lm2#L227):**
 
   ```lm2
   astro\erfa\eraFad03(input_t)
@@ -2602,9 +2602,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_22047e155dbb40be).
 
-- [`astro\eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L425)
+- [`astro\eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L232)
 
-  **Форма вызова [`eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L425):**
+  **Форма вызова [`eraFae03`](../../docs/core_catalog/bindings/astro.lm2#L232):**
 
   ```lm2
   astro\erfa\eraFae03(input_t)
@@ -2616,9 +2616,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5bf2fc2cec699fa1).
 
-- [`astro\eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L430)
+- [`astro\eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L237)
 
-  **Форма вызова [`eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L430):**
+  **Форма вызова [`eraFaf03`](../../docs/core_catalog/bindings/astro.lm2#L237):**
 
   ```lm2
   astro\erfa\eraFaf03(input_t)
@@ -2630,9 +2630,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5f8c48e8a8d6b6e7).
 
-- [`astro\eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L435)
+- [`astro\eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L242)
 
-  **Форма вызова [`eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L435):**
+  **Форма вызова [`eraFaju03`](../../docs/core_catalog/bindings/astro.lm2#L242):**
 
   ```lm2
   astro\erfa\eraFaju03(input_t)
@@ -2644,9 +2644,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_eb8db714fce43f5c).
 
-- [`astro\eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L440)
+- [`astro\eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L247)
 
-  **Форма вызова [`eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L440):**
+  **Форма вызова [`eraFal03`](../../docs/core_catalog/bindings/astro.lm2#L247):**
 
   ```lm2
   astro\erfa\eraFal03(input_t)
@@ -2658,9 +2658,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d3fbc4ea010dd6ef).
 
-- [`astro\eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L445)
+- [`astro\eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L252)
 
-  **Форма вызова [`eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L445):**
+  **Форма вызова [`eraFalp03`](../../docs/core_catalog/bindings/astro.lm2#L252):**
 
   ```lm2
   astro\erfa\eraFalp03(input_t)
@@ -2672,9 +2672,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_464f30d393b4fe0d).
 
-- [`astro\eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L450)
+- [`astro\eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L257)
 
-  **Форма вызова [`eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L450):**
+  **Форма вызова [`eraFama03`](../../docs/core_catalog/bindings/astro.lm2#L257):**
 
   ```lm2
   astro\erfa\eraFama03(input_t)
@@ -2686,9 +2686,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3356a2b1cb73824a).
 
-- [`astro\eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L455)
+- [`astro\eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L262)
 
-  **Форма вызова [`eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L455):**
+  **Форма вызова [`eraFame03`](../../docs/core_catalog/bindings/astro.lm2#L262):**
 
   ```lm2
   astro\erfa\eraFame03(input_t)
@@ -2700,9 +2700,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d240f645b1163ca6).
 
-- [`astro\eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L460)
+- [`astro\eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L267)
 
-  **Форма вызова [`eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L460):**
+  **Форма вызова [`eraFane03`](../../docs/core_catalog/bindings/astro.lm2#L267):**
 
   ```lm2
   astro\erfa\eraFane03(input_t)
@@ -2714,9 +2714,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ff8d4cffa8328b35).
 
-- [`astro\eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L465)
+- [`astro\eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L272)
 
-  **Форма вызова [`eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L465):**
+  **Форма вызова [`eraFaom03`](../../docs/core_catalog/bindings/astro.lm2#L272):**
 
   ```lm2
   astro\erfa\eraFaom03(input_t)
@@ -2728,9 +2728,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b61a57aed52c8178).
 
-- [`astro\eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L475)
+- [`astro\eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L282)
 
-  **Форма вызова [`eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L475):**
+  **Форма вызова [`eraFasa03`](../../docs/core_catalog/bindings/astro.lm2#L282):**
 
   ```lm2
   astro\erfa\eraFasa03(input_t)
@@ -2742,9 +2742,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fb7d125a0bace9bc).
 
-- [`astro\eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L480)
+- [`astro\eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L287)
 
-  **Форма вызова [`eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L480):**
+  **Форма вызова [`eraFaur03`](../../docs/core_catalog/bindings/astro.lm2#L287):**
 
   ```lm2
   astro\erfa\eraFaur03(input_t)
@@ -2756,9 +2756,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a40e58ed44e8337f).
 
-- [`astro\eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L485)
+- [`astro\eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L292)
 
-  **Форма вызова [`eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L485):**
+  **Форма вызова [`eraFave03`](../../docs/core_catalog/bindings/astro.lm2#L292):**
 
   ```lm2
   astro\erfa\eraFave03(input_t)
@@ -2770,9 +2770,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a61f8622bd5a590f).
 
-- [`astro\eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1739)
+- [`astro\eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1769)
 
-  **Форма вызова [`eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1739):**
+  **Форма вызова [`eraFw2m`](../../docs/core_catalog/bindings/astro.lm2#L1769):**
 
   ```lm2
   astro\erfa\eraFw2m(input_gamb input_phib input_psi input_eps input_r)
@@ -2784,9 +2784,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4309205f39b217ca).
 
-- [`astro\eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2589)
+- [`astro\eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2629)
 
-  **Форма вызова [`eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2589):**
+  **Форма вызова [`eraFw2xy`](../../docs/core_catalog/bindings/astro.lm2#L2629):**
 
   ```lm2
   astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
@@ -2798,9 +2798,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_61da7f64009d3585).
 
-- [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3780)
+- [`astro\eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3826)
 
-  **Форма вызова [`eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3780):**
+  **Форма вызова [`eraGetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3826):**
 
   ```lm2
   astro\erfa\eraGetLeapSeconds(input_leapseconds)
@@ -2812,11 +2812,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a8c0d5ac95784893).
 
-- [`astro\eraIr`](../../docs/core_catalog/bindings/astro.lm2#L90)
+- [`astro\eraIr`](../../docs/core_catalog/bindings/astro.lm2#L436)
 
   VectorMatrix/Initialization
 
-  **Форма вызова [`eraIr`](../../docs/core_catalog/bindings/astro.lm2#L90):**
+  **Форма вызова [`eraIr`](../../docs/core_catalog/bindings/astro.lm2#L436):**
 
   ```lm2
   astro\erfa\eraIr(input_r)
@@ -2828,9 +2828,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7448f064615586d6).
 
-- [`astro\eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2765)
+- [`astro\eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2809)
 
-  **Форма вызова [`eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2765):**
+  **Форма вызова [`eraLteceq`](../../docs/core_catalog/bindings/astro.lm2#L2809):**
 
   ```lm2
   astro\erfa\eraLteceq(input_epj input_dl input_db input_dr input_dd)
@@ -2842,9 +2842,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_07ff2b10d45d65c3).
 
-- [`astro\eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1130)
+- [`astro\eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1160)
 
-  **Форма вызова [`eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1130):**
+  **Форма вызова [`eraLtecm`](../../docs/core_catalog/bindings/astro.lm2#L1160):**
 
   ```lm2
   astro\erfa\eraLtecm(input_epj input_rm)
@@ -2856,9 +2856,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b0646f3beb0ed6da).
 
-- [`astro\eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2781)
+- [`astro\eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2825)
 
-  **Форма вызова [`eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2781):**
+  **Форма вызова [`eraLteqec`](../../docs/core_catalog/bindings/astro.lm2#L2825):**
 
   ```lm2
   astro\erfa\eraLteqec(input_epj input_dr input_dd input_dl input_db)
@@ -2870,9 +2870,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_bc07d0569f2bfc6b).
 
-- [`astro\eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1140)
+- [`astro\eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1170)
 
-  **Форма вызова [`eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1140):**
+  **Форма вызова [`eraLtp`](../../docs/core_catalog/bindings/astro.lm2#L1170):**
 
   ```lm2
   astro\erfa\eraLtp(input_epj input_rp)
@@ -2884,9 +2884,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b7f2f61b98cebd22).
 
-- [`astro\eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1150)
+- [`astro\eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1180)
 
-  **Форма вызова [`eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1150):**
+  **Форма вызова [`eraLtpb`](../../docs/core_catalog/bindings/astro.lm2#L1180):**
 
   ```lm2
   astro\erfa\eraLtpb(input_epj input_rpb)
@@ -2898,9 +2898,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_8e021044852681f3).
 
-- [`astro\eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1192)
+- [`astro\eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1222)
 
-  **Форма вызова [`eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1192):**
+  **Форма вызова [`eraLtpecl`](../../docs/core_catalog/bindings/astro.lm2#L1222):**
 
   ```lm2
   astro\erfa\eraLtpecl(input_epj input_vec)
@@ -2912,9 +2912,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d686904272bfb00e).
 
-- [`astro\eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1202)
+- [`astro\eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1232)
 
-  **Форма вызова [`eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1202):**
+  **Форма вызова [`eraLtpequ`](../../docs/core_catalog/bindings/astro.lm2#L1232):**
 
   ```lm2
   astro\erfa\eraLtpequ(input_epj input_veq)
@@ -2926,9 +2926,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_c98496e6d1d2fc6d).
 
-- [`astro\eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1484)
+- [`astro\eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1514)
 
-  **Форма вызова [`eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1484):**
+  **Форма вызова [`eraNum00a`](../../docs/core_catalog/bindings/astro.lm2#L1514):**
 
   ```lm2
   astro\erfa\eraNum00a(input_date1 input_date2 input_rmatn)
@@ -2940,9 +2940,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_04dbe3231e82a72c).
 
-- [`astro\eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1491)
+- [`astro\eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1521)
 
-  **Форма вызова [`eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1491):**
+  **Форма вызова [`eraNum00b`](../../docs/core_catalog/bindings/astro.lm2#L1521):**
 
   ```lm2
   astro\erfa\eraNum00b(input_date1 input_date2 input_rmatn)
@@ -2954,9 +2954,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_46e1a617821dc77c).
 
-- [`astro\eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1498)
+- [`astro\eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1528)
 
-  **Форма вызова [`eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1498):**
+  **Форма вызова [`eraNum06a`](../../docs/core_catalog/bindings/astro.lm2#L1528):**
 
   ```lm2
   astro\erfa\eraNum06a(input_date1 input_date2 input_rmatn)
@@ -2968,9 +2968,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7fb9df4aa33a644a).
 
-- [`astro\eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1663)
+- [`astro\eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1693)
 
-  **Форма вызова [`eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1663):**
+  **Форма вызова [`eraNumat`](../../docs/core_catalog/bindings/astro.lm2#L1693):**
 
   ```lm2
   astro\erfa\eraNumat(input_epsa input_dpsi input_deps input_rmatn)
@@ -2982,9 +2982,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f7e99c4c45207030).
 
-- [`astro\eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L3487)
+- [`astro\eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L3416)
 
-  **Форма вызова [`eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L3487):**
+  **Форма вызова [`eraP06e`](../../docs/core_catalog/bindings/astro.lm2#L3416):**
 
   ```lm2
   astro\erfa\eraP06e(input_date1 input_date2 input_eps0 input_psia input_oma input_bpa input_bqa input_pia input_bpia input_epsa input_chia input_za input_zetaa input_thetaa input_pa input_gam input_phi input_psi)
@@ -2996,9 +2996,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e73dd73718b7d56b).
 
-- [`astro\eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L819)
+- [`astro\eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L994)
 
-  **Форма вызова [`eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L819):**
+  **Форма вызова [`eraP2pv`](../../docs/core_catalog/bindings/astro.lm2#L994):**
 
   ```lm2
   astro\erfa\eraP2pv(input_p input_pv)
@@ -3010,9 +3010,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_03f0bbbee1018129).
 
-- [`astro\eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L876)
+- [`astro\eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L1111)
 
-  **Форма вызова [`eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L876):**
+  **Форма вызова [`eraP2s`](../../docs/core_catalog/bindings/astro.lm2#L1111):**
 
   ```lm2
   astro\erfa\eraP2s(input_p input_theta input_phi input_r)
@@ -3024,9 +3024,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fddd09db243795cd).
 
-- [`astro\eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3336)
+- [`astro\eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3265)
 
-  **Форма вызова [`eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3336):**
+  **Форма вызова [`eraPb06`](../../docs/core_catalog/bindings/astro.lm2#L3265):**
 
   ```lm2
   astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
@@ -3038,11 +3038,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0617d01ad64e9ba2).
 
-- [`astro\eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L161)
+- [`astro\eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L507)
 
   VectorMatrix/VectorOps
 
-  **Форма вызова [`eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L161):**
+  **Форма вызова [`eraPdp`](../../docs/core_catalog/bindings/astro.lm2#L507):**
 
   ```lm2
   astro\erfa\eraPdp(input_a input_b)
@@ -3054,9 +3054,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_46012da0a9b23792).
 
-- [`astro\eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3444)
+- [`astro\eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3373)
 
-  **Форма вызова [`eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3444):**
+  **Форма вызова [`eraPfw06`](../../docs/core_catalog/bindings/astro.lm2#L3373):**
 
   ```lm2
   astro\erfa\eraPfw06(input_date1 input_date2 input_gamb input_phib input_psib input_epsa)
@@ -3068,9 +3068,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a9fed392bd892dfa).
 
-- [`astro\eraPm`](../../docs/core_catalog/bindings/astro.lm2#L176)
+- [`astro\eraPm`](../../docs/core_catalog/bindings/astro.lm2#L522)
 
-  **Форма вызова [`eraPm`](../../docs/core_catalog/bindings/astro.lm2#L176):**
+  **Форма вызова [`eraPm`](../../docs/core_catalog/bindings/astro.lm2#L522):**
 
   ```lm2
   astro\erfa\eraPm(input_p)
@@ -3082,9 +3082,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1211587f2ddd1f98).
 
-- [`astro\eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1408)
+- [`astro\eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1438)
 
-  **Форма вызова [`eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1408):**
+  **Форма вызова [`eraPmat00`](../../docs/core_catalog/bindings/astro.lm2#L1438):**
 
   ```lm2
   astro\erfa\eraPmat00(input_date1 input_date2 input_rbp)
@@ -3096,9 +3096,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_725fd345760f7b12).
 
-- [`astro\eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1415)
+- [`astro\eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1445)
 
-  **Форма вызова [`eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1415):**
+  **Форма вызова [`eraPmat06`](../../docs/core_catalog/bindings/astro.lm2#L1445):**
 
   ```lm2
   astro\erfa\eraPmat06(input_date1 input_date2 input_rbp)
@@ -3110,9 +3110,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e13128b09ebee9e1).
 
-- [`astro\eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1517)
+- [`astro\eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1547)
 
-  **Форма вызова [`eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1517):**
+  **Форма вызова [`eraPmat76`](../../docs/core_catalog/bindings/astro.lm2#L1547):**
 
   ```lm2
   astro\erfa\eraPmat76(input_date1 input_date2 input_rmatp)
@@ -3124,9 +3124,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_431601e72cc80bd3).
 
-- [`astro\eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L118)
+- [`astro\eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L464)
 
-  **Форма вызова [`eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L118):**
+  **Форма вызова [`eraPmp`](../../docs/core_catalog/bindings/astro.lm2#L464):**
 
   ```lm2
   astro\erfa\eraPmp(input_a input_b input_amb)
@@ -3138,9 +3138,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_89c0a274ef433bf9).
 
-- [`astro\eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L130)
+- [`astro\eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L476)
 
-  **Форма вызова [`eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L130):**
+  **Форма вызова [`eraPpp`](../../docs/core_catalog/bindings/astro.lm2#L476):**
 
   ```lm2
   astro\erfa\eraPpp(input_a input_b input_apb)
@@ -3152,9 +3152,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5aea49dd05f0f6a2).
 
-- [`astro\eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L834)
+- [`astro\eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L1069)
 
-  **Форма вызова [`eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L834):**
+  **Форма вызова [`eraPpsp`](../../docs/core_catalog/bindings/astro.lm2#L1069):**
 
   ```lm2
   astro\erfa\eraPpsp(input_a input_s input_b input_apsb)
@@ -3166,9 +3166,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_14a5de8fcc65b38e).
 
-- [`astro\eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3156)
+- [`astro\eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3085)
 
-  **Форма вызова [`eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3156):**
+  **Форма вызова [`eraPr00`](../../docs/core_catalog/bindings/astro.lm2#L3085):**
 
   ```lm2
   astro\erfa\eraPr00(input_date1 input_date2 input_dpsipr input_depspr)
@@ -3180,9 +3180,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b711333f615992c4).
 
-- [`astro\eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L552)
+- [`astro\eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L800)
 
-  **Форма вызова [`eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L552):**
+  **Форма вызова [`eraPv2p`](../../docs/core_catalog/bindings/astro.lm2#L800):**
 
   ```lm2
   astro\erfa\eraPv2p(input_pv input_p)
@@ -3194,9 +3194,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ccea65c4d349e75f).
 
-- [`astro\eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L608)
+- [`astro\eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L856)
 
-  **Форма вызова [`eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L608):**
+  **Форма вызова [`eraPv2s`](../../docs/core_catalog/bindings/astro.lm2#L856):**
 
   ```lm2
   astro\erfa\eraPv2s(input_pv input_theta input_phi input_r input_td input_pd input_rd)
@@ -3208,9 +3208,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_72c52fa57a85e345).
 
-- [`astro\eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L565)
+- [`astro\eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L789)
 
-  **Форма вызова [`eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L565):**
+  **Форма вызова [`eraPvdpv`](../../docs/core_catalog/bindings/astro.lm2#L789):**
 
   ```lm2
   astro\erfa\eraPvdpv(input_a input_b input_adb)
@@ -3222,9 +3222,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_924e83b3e06c27a0).
 
-- [`astro\eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L621)
+- [`astro\eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L813)
 
-  **Форма вызова [`eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L621):**
+  **Форма вызова [`eraPvm`](../../docs/core_catalog/bindings/astro.lm2#L813):**
 
   ```lm2
   astro\erfa\eraPvm(input_pv input_r input_s)
@@ -3236,9 +3236,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_f30f3d104f504308).
 
-- [`astro\eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L15)
+- [`astro\eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L361)
 
-  **Форма вызова [`eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L15):**
+  **Форма вызова [`eraPvmpv`](../../docs/core_catalog/bindings/astro.lm2#L361):**
 
   ```lm2
   astro\erfa\eraPvmpv(input_a input_b input_amb)
@@ -3250,9 +3250,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1650c429e91e1fce).
 
-- [`astro\eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L27)
+- [`astro\eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L373)
 
-  **Форма вызова [`eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L27):**
+  **Форма вызова [`eraPvppv`](../../docs/core_catalog/bindings/astro.lm2#L373):**
 
   ```lm2
   astro\erfa\eraPvppv(input_a input_b input_apb)
@@ -3264,9 +3264,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fc091eb467fb53e6).
 
-- [`astro\eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1884)
+- [`astro\eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1914)
 
-  **Форма вызова [`eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1884):**
+  **Форма вызова [`eraPvtob`](../../docs/core_catalog/bindings/astro.lm2#L1914):**
 
   ```lm2
   astro\erfa\eraPvtob(input_elong input_phi input_height input_xp input_yp input_sp input_theta input_pv)
@@ -3278,9 +3278,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6f80fdd849af0442).
 
-- [`astro\eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1107)
+- [`astro\eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1124)
 
-  **Форма вызова [`eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1107):**
+  **Форма вызова [`eraPvu`](../../docs/core_catalog/bindings/astro.lm2#L1124):**
 
   ```lm2
   astro\erfa\eraPvu(input_dt input_pv input_upv)
@@ -3292,9 +3292,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_6255a08c7a492a19).
 
-- [`astro\eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1094)
+- [`astro\eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1149)
 
-  **Форма вызова [`eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1094):**
+  **Форма вызова [`eraPvup`](../../docs/core_catalog/bindings/astro.lm2#L1149):**
 
   ```lm2
   astro\erfa\eraPvup(input_dt input_pv input_p)
@@ -3306,9 +3306,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_173cbac2f675ecbe).
 
-- [`astro\eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L39)
+- [`astro\eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L385)
 
-  **Форма вызова [`eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L39):**
+  **Форма вызова [`eraPvxpv`](../../docs/core_catalog/bindings/astro.lm2#L385):**
 
   ```lm2
   astro\erfa\eraPvxpv(input_a input_b input_axb)
@@ -3320,9 +3320,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_62a289c32c42fc7f).
 
-- [`astro\eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L142)
+- [`astro\eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L488)
 
-  **Форма вызова [`eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L142):**
+  **Форма вызова [`eraPxp`](../../docs/core_catalog/bindings/astro.lm2#L488):**
 
   ```lm2
   astro\erfa\eraPxp(input_a input_b input_axb)
@@ -3334,11 +3334,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_914b5519b824f9c3).
 
-- [`astro\eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L643)
+- [`astro\eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L915)
 
   VectorMatrix/RotationVectors
 
-  **Форма вызова [`eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L643):**
+  **Форма вызова [`eraRm2v`](../../docs/core_catalog/bindings/astro.lm2#L915):**
 
   ```lm2
   astro\erfa\eraRm2v(input_r input_w)
@@ -3350,9 +3350,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_0003c13aa1446c24).
 
-- [`astro\eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L759)
+- [`astro\eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L1005)
 
-  **Форма вызова [`eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L759):**
+  **Форма вызова [`eraRv2m`](../../docs/core_catalog/bindings/astro.lm2#L1005):**
 
   ```lm2
   astro\erfa\eraRv2m(input_w input_r)
@@ -3364,11 +3364,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1aad26e2bf9fe3b5).
 
-- [`astro\eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1161)
+- [`astro\eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1191)
 
   VectorMatrix/BuildRotations
 
-  **Форма вызова [`eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1161):**
+  **Форма вызова [`eraRx`](../../docs/core_catalog/bindings/astro.lm2#L1191):**
 
   ```lm2
   astro\erfa\eraRx(input_phi input_r)
@@ -3380,11 +3380,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ffafccf0aa489ca5).
 
-- [`astro\eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L682)
+- [`astro\eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L929)
 
   VectorMatrix/MatrixVectorProducts
 
-  **Форма вызова [`eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L682):**
+  **Форма вызова [`eraRxp`](../../docs/core_catalog/bindings/astro.lm2#L929):**
 
   ```lm2
   astro\erfa\eraRxp(input_r input_p input_rp)
@@ -3396,9 +3396,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_13a0b2a5781299af).
 
-- [`astro\eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L656)
+- [`astro\eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L881)
 
-  **Форма вызова [`eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L656):**
+  **Форма вызова [`eraRxpv`](../../docs/core_catalog/bindings/astro.lm2#L881):**
 
   ```lm2
   astro\erfa\eraRxpv(input_r input_pv input_rpv)
@@ -3410,11 +3410,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_d4b1dfb196dac001).
 
-- [`astro\eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L71)
+- [`astro\eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L417)
 
   VectorMatrix/MatrixOps
 
-  **Форма вызова [`eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L71):**
+  **Форма вызова [`eraRxr`](../../docs/core_catalog/bindings/astro.lm2#L417):**
 
   ```lm2
   astro\erfa\eraRxr(input_a input_b input_atb)
@@ -3426,9 +3426,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_9d724135dc16fb82).
 
-- [`astro\eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1181)
+- [`astro\eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1211)
 
-  **Форма вызова [`eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1181):**
+  **Форма вызова [`eraRy`](../../docs/core_catalog/bindings/astro.lm2#L1211):**
 
   ```lm2
   astro\erfa\eraRy(input_theta input_r)
@@ -3440,9 +3440,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2878fa4197ef9687).
 
-- [`astro\eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1171)
+- [`astro\eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1201)
 
-  **Форма вызова [`eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1171):**
+  **Форма вызова [`eraRz`](../../docs/core_catalog/bindings/astro.lm2#L1201):**
 
   ```lm2
   astro\erfa\eraRz(input_psi input_r)
@@ -3454,9 +3454,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_7af55ce6e6145a79).
 
-- [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3719)
+- [`astro\eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3765)
 
-  **Форма вызова [`eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3719):**
+  **Форма вызова [`eraSetLeapSeconds`](../../docs/core_catalog/bindings/astro.lm2#L3765):**
 
   ```lm2
   astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
@@ -3468,11 +3468,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ad160e1e554f91c6).
 
-- [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3729)
+- [`astro\eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3775)
 
   * Возвращает соответствующую версию SOFA, * как определено в configure.ac * в строковом format.
 
-  **Форма вызова [`eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3729):**
+  **Форма вызова [`eraSofaVersion`](../../docs/core_catalog/bindings/astro.lm2#L3775):**
 
   ```lm2
   astro\erfa\eraSofaVersion()
@@ -3484,9 +3484,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_829cb52971946b97).
 
-- [`astro\eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1236)
+- [`astro\eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1245)
 
-  **Форма вызова [`eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1236):**
+  **Форма вызова [`eraSxp`](../../docs/core_catalog/bindings/astro.lm2#L1245):**
 
   ```lm2
   astro\erfa\eraSxp(input_s input_p input_sp)
@@ -3498,9 +3498,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_3e7ffb75bee67400).
 
-- [`astro\eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1119)
+- [`astro\eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1136)
 
-  **Форма вызова [`eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1119):**
+  **Форма вызова [`eraSxpv`](../../docs/core_catalog/bindings/astro.lm2#L1136):**
 
   ```lm2
   astro\erfa\eraSxpv(input_s input_pv input_spv)
@@ -3512,11 +3512,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_013c165b836e2c08).
 
-- [`astro\eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2731)
+- [`astro\eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2775)
 
   Астрономия/Гномоника
 
-  **Форма вызова [`eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2731):**
+  **Форма вызова [`eraTpors`](../../docs/core_catalog/bindings/astro.lm2#L2775):**
 
   ```lm2
   astro\erfa\eraTpors(input_xi input_eta input_a input_b input_a01 input_b01 input_a02 input_b02)
@@ -3528,9 +3528,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_ab7954310ea5d9d6).
 
-- [`astro\eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1613)
+- [`astro\eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1643)
 
-  **Форма вызова [`eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1613):**
+  **Форма вызова [`eraTporv`](../../docs/core_catalog/bindings/astro.lm2#L1643):**
 
   ```lm2
   astro\erfa\eraTporv(input_xi input_eta input_v input_v01 input_v02)
@@ -3542,9 +3542,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a55945cd2b0f7321).
 
-- [`astro\eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2643)
+- [`astro\eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2683)
 
-  **Форма вызова [`eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2643):**
+  **Форма вызова [`eraTpsts`](../../docs/core_catalog/bindings/astro.lm2#L2683):**
 
   ```lm2
   astro\erfa\eraTpsts(input_xi input_eta input_a0 input_b0 input_a input_b)
@@ -3556,9 +3556,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_199e0fdcff3ffb67).
 
-- [`astro\eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1628)
+- [`astro\eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1658)
 
-  **Форма вызова [`eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1628):**
+  **Форма вызова [`eraTpstv`](../../docs/core_catalog/bindings/astro.lm2#L1658):**
 
   ```lm2
   astro\erfa\eraTpstv(input_xi input_eta input_v0 input_v)
@@ -3570,9 +3570,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1a3f84e6700c045c).
 
-- [`astro\eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2534)
+- [`astro\eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2574)
 
-  **Форма вызова [`eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2534):**
+  **Форма вызова [`eraTpxes`](../../docs/core_catalog/bindings/astro.lm2#L2574):**
 
   ```lm2
   astro\erfa\eraTpxes(input_a input_b input_a0 input_b0 input_xi input_eta)
@@ -3584,9 +3584,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fccf0ba41cb92f11).
 
-- [`astro\eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L808)
+- [`astro\eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L1054)
 
-  **Форма вызова [`eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L808):**
+  **Форма вызова [`eraTpxev`](../../docs/core_catalog/bindings/astro.lm2#L1054):**
 
   ```lm2
   astro\erfa\eraTpxev(input_v input_v0 input_xi input_eta)
@@ -3598,9 +3598,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_2748d3262367a39b).
 
-- [`astro\eraTr`](../../docs/core_catalog/bindings/astro.lm2#L81)
+- [`astro\eraTr`](../../docs/core_catalog/bindings/astro.lm2#L427)
 
-  **Форма вызова [`eraTr`](../../docs/core_catalog/bindings/astro.lm2#L81):**
+  **Форма вызова [`eraTr`](../../docs/core_catalog/bindings/astro.lm2#L427):**
 
   ```lm2
   astro\erfa\eraTr(input_r input_rt)
@@ -3612,9 +3612,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fe6e091c5096977d).
 
-- [`astro\eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L694)
+- [`astro\eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L941)
 
-  **Форма вызова [`eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L694):**
+  **Форма вызова [`eraTrxp`](../../docs/core_catalog/bindings/astro.lm2#L941):**
 
   ```lm2
   astro\erfa\eraTrxp(input_r input_p input_trp)
@@ -3626,9 +3626,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_e40fc85faea00690).
 
-- [`astro\eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L668)
+- [`astro\eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L893)
 
-  **Форма вызова [`eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L668):**
+  **Форма вызова [`eraTrxpv`](../../docs/core_catalog/bindings/astro.lm2#L893):**
 
   ```lm2
   astro\erfa\eraTrxpv(input_r input_pv input_trpv)
@@ -3640,11 +3640,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_39e7252d42c6300e).
 
-- [`astro\eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3735)
+- [`astro\eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3781)
 
   * Возвращает версию пакета, * как определено в configure.ac * в строковом format.
 
-  **Форма вызова [`eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3735):**
+  **Форма вызова [`eraVersion`](../../docs/core_catalog/bindings/astro.lm2#L3781):**
 
   ```lm2
   astro\erfa\eraVersion()
@@ -3656,11 +3656,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_a3fc426a4cda2cba).
 
-- [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3744)
+- [`astro\eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3790)
 
   * Возвращает основную версию пакета, * как определено в configure.ac * как integer.
 
-  **Форма вызова [`eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3744):**
+  **Форма вызова [`eraVersionMajor`](../../docs/core_catalog/bindings/astro.lm2#L3790):**
 
   ```lm2
   astro\erfa\eraVersionMajor()
@@ -3672,11 +3672,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_b4865be6302a62a2).
 
-- [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3750)
+- [`astro\eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3796)
 
   * Возвращает микроверсию пакета * как определено в configure.ac * как integer
 
-  **Форма вызова [`eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3750):**
+  **Форма вызова [`eraVersionMicro`](../../docs/core_catalog/bindings/astro.lm2#L3796):**
 
   ```lm2
   astro\erfa\eraVersionMicro()
@@ -3688,11 +3688,11 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_fdd537f651c29220).
 
-- [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3756)
+- [`astro\eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3802)
 
   * Возвращает дополнительную версию пакета, * как определено в configure.ac * как integer.
 
-  **Форма вызова [`eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3756):**
+  **Форма вызова [`eraVersionMinor`](../../docs/core_catalog/bindings/astro.lm2#L3802):**
 
   ```lm2
   astro\erfa\eraVersionMinor()
@@ -3704,9 +3704,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_1912fd28910e6539).
 
-- [`astro\eraZp`](../../docs/core_catalog/bindings/astro.lm2#L184)
+- [`astro\eraZp`](../../docs/core_catalog/bindings/astro.lm2#L530)
 
-  **Форма вызова [`eraZp`](../../docs/core_catalog/bindings/astro.lm2#L184):**
+  **Форма вызова [`eraZp`](../../docs/core_catalog/bindings/astro.lm2#L530):**
 
   ```lm2
   astro\erfa\eraZp(input_p)
@@ -3718,9 +3718,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_4066e082bc59350a).
 
-- [`astro\eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L57)
+- [`astro\eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L403)
 
-  **Форма вызова [`eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L57):**
+  **Форма вызова [`eraZpv`](../../docs/core_catalog/bindings/astro.lm2#L403):**
 
   ```lm2
   astro\erfa\eraZpv(input_pv)
@@ -3732,9 +3732,9 @@ C99Help_science_extra_erfa\Examples\usage\run()
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_erfa.ru.md#method-capi_5d0bd9d99c1e60d3).
 
-- [`astro\eraZr`](../../docs/core_catalog/bindings/astro.lm2#L95)
+- [`astro\eraZr`](../../docs/core_catalog/bindings/astro.lm2#L441)
 
-  **Форма вызова [`eraZr`](../../docs/core_catalog/bindings/astro.lm2#L95):**
+  **Форма вызова [`eraZr`](../../docs/core_catalog/bindings/astro.lm2#L441):**
 
   ```lm2
   astro\erfa\eraZr(input_r)

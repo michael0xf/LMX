@@ -4,6 +4,7 @@ C99Help_text_hash_extra_libunibreak:
     []char: component "text_hash_extra:libunibreak"
     []char: revision "2026-12-06"
     []char: adapterFile "text.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/text_hash_extra_libunibreak.lmx"
     []char: methodGuide "help/text_hash_extra_libunibreak.md#method-capi_2478e5bc67112c89"
     Brief:
@@ -49,9 +50,9 @@ C99Help_text_hash_extra_libunibreak:
     ---
     Examples:
         usage:
-            c.utf32_t: char1
-            c.utf32_t: char2
-            c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+            text\unicode\libunibreak\utf32_t: char1
+            text\unicode\libunibreak\utf32_t: char2
+            const_char_ptr: lang
             return: int
             run:
                 return: text\unicode\is_line_breakable(char1 char2 lang)
@@ -64,14 +65,14 @@ C99Help_text_hash_extra_libunibreak:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Check that a line break is prohibited between the two ordinary Latin letters a and b."
         behavior:
-            c.utf32_t: char1
-            c.utf32_t: char2
-            c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: lang
+            text\unicode\libunibreak\utf32_t: char1
+            text\unicode\libunibreak\utf32_t: char2
+            const_char_ptr: lang
             return: int
             check:
-                c.utf32_t: input00_00 char1
-                c.utf32_t: input00_01 char2
-                c.lmx_text_hash_extra_libunibreak_readonly_char_212c3a543b: input00_02 lang
+                text\unicode\libunibreak\utf32_t: input00_00 char1
+                text\unicode\libunibreak\utf32_t: input00_01 char2
+                const_char_ptr: input00_02 lang
                 int: actual00 C99Help_text_hash_extra_libunibreak\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (2)
                     return: 0

@@ -4,6 +4,7 @@ C99Help_storage_extra_flashdb:
     []char: component "storage_extra:flashdb"
     []char: revision "2026-12-06"
     []char: adapterFile "db.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/storage_extra_flashdb.lmx"
     []char: methodGuide "help/storage_extra_flashdb.md#method-capi_53cb14645e095a52"
     Brief:
@@ -13,8 +14,8 @@ C99Help_storage_extra_flashdb:
         []char: nativeSymbol "fdb_calc_crc32"
         []char: cDeclaration "uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )"
         []char: nativeResult "uint32_t"
-        []char: resultModel "c.uint32_t"
-        []char: adapterResult "c.uint32_t"
+        []char: resultModel "uint32_t"
+        []char: adapterResult "uint32_t"
         []char: version "2.2.99 header version at pinned snapshot"
         []char: license "Apache-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -49,10 +50,10 @@ C99Help_storage_extra_flashdb:
     ---
     Examples:
         usage:
-            c.uint32_t: crc
-            c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: buf
+            uint32_t: crc
+            const_void_ptr: buf
             size_t: size
-            return: c.uint32_t
+            return: uint32_t
             run:
                 return: db\flash\fdb_calc_crc32(crc buf size)
     ---
@@ -64,15 +65,15 @@ C99Help_storage_extra_flashdb:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
         behavior:
-            c.uint32_t: crc
-            c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: buf
+            uint32_t: crc
+            const_void_ptr: buf
             size_t: size
             return: int
             check:
-                c.uint32_t: input00_00 crc
-                c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e: input00_01 buf
+                uint32_t: input00_00 crc
+                const_void_ptr: input00_01 buf
                 size_t: input00_02 size
-                c.uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(input00_00 input00_01 input00_02)
+                uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

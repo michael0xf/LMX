@@ -25,15 +25,17 @@
 | `u2` | `@int` | — |
 | `det` | `@int` | — |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )
 ```
 
 примечание: мы подразумеваем u3 = det - u1 - u2
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`olivec_barycentric`](../image.lm2#L65216):**
+**Форма вызова [`olivec_barycentric`](../image.lm2#L73696):**
 
 ```lm2
 image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_xp input_yp input_u1 input_u2 input_det)
@@ -51,8 +53,8 @@ image\olive\olivec_barycentric(input_x1 input_y1 input_x2 input_y2 input_x3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `c1` | `@c.uint32_t` | — |
-| `c2` | `c.uint32_t` | — |
+| `c1` | `@uint32_t` | — |
+| `c2` | `uint32_t` | — |
 
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
@@ -60,7 +62,7 @@ static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
 
 TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -81,7 +83,7 @@ TODO: пользовательские format пикселей. Возможно
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_blend_color`](../image.lm2#L65252):**
+**Форма вызова [`olivec_blend_color`](../image.lm2#L73748):**
 
 ```lm2
 image\olive\olivec_blend_color(input_c1 input_c2)
@@ -99,16 +101,18 @@ image\olive\olivec_blend_color(input_c1 input_c2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pixels` | `@c.uint32_t` | — |
+| `pixels` | `@uint32_t` | — |
 | `width` | `size_t` | — |
 | `height` | `size_t` | — |
 | `stride` | `size_t` | — |
+
+**Тип результата LMX:** `Olivec_Canvas`.
 
 ```c
 static inline Olivec_Canvas olivec_canvas ( uint32_t * pixels , size_t width , size_t height , size_t stride )
 ```
 
-**Native result:** `Olivec_Canvas`.
+**Нативный результат:** `Olivec_Canvas`.
 
 **Фрагмент исходного примера:**
 
@@ -130,7 +134,7 @@ Olivec_Canvas vc_render(float dt)
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_canvas`](../image.lm2#L65268):**
+**Форма вызова [`olivec_canvas`](../image.lm2#L73736):**
 
 ```lm2
 image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
@@ -150,17 +154,17 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `cx` | `int` | — |
 | `cy` | `int` | — |
 | `r` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_circle ( Olivec_Canvas oc , int cx , int cy , int r , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -182,7 +186,7 @@ olivec_text(oc, "aboba", ABOBA_PADDING, HEIGHT - ABOBA_PADDING - olivec_default_
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_circle`](../image.lm2#L64892):**
+**Форма вызова [`olivec_circle`](../image.lm2#L73654):**
 
 ```lm2
 image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
@@ -202,20 +206,20 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `cx` | `int` | — |
 | `cy` | `int` | — |
 | `rx` | `int` | — |
 | `ry` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_ellipse ( Olivec_Canvas oc , int cx , int cy , int rx , int ry , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_ellipse`](../image.lm2#L64987):**
+**Форма вызова [`olivec_ellipse`](../image.lm2#L73600):**
 
 ```lm2
 image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_color)
@@ -235,14 +239,14 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
-| `color` | `c.uint32_t` | — |
+| `oc` | `Olivec_Canvas` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -264,7 +268,7 @@ static inline void olivec_fill ( Olivec_Canvas oc , uint32_t color )
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_fill`](../image.lm2#L64861):**
+**Форма вызова [`olivec_fill`](../image.lm2#L73665):**
 
 ```lm2
 image\olive\olivec_fill(input_oc input_color)
@@ -284,21 +288,21 @@ image\olive\olivec_fill(input_oc input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 | `thiccness` | `size_t` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_frame ( Olivec_Canvas oc , int x , int y , int w , int h , size_t thiccness , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_frame`](../image.lm2#L65185):**
+**Форма вызова [`olivec_frame`](../image.lm2#L73581):**
 
 ```lm2
 image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
@@ -318,17 +322,19 @@ image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccnes
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static inline bool olivec_in_bounds ( Olivec_Canvas oc , int x , int y )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`olivec_in_bounds`](../image.lm2#L64875):**
+**Форма вызова [`olivec_in_bounds`](../image.lm2#L73344):**
 
 ```lm2
 image\olive\olivec_in_bounds(input_oc input_x input_y)
@@ -348,12 +354,12 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
@@ -363,9 +369,9 @@ TODO: линии разной толщины.
 
 TODO: AA для линии
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_line`](../image.lm2#L65006):**
+**Форма вызова [`olivec_line`](../image.lm2#L73619):**
 
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
@@ -389,7 +395,9 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 | `h` | `int` | — |
 | `canvas_width` | `size_t` | — |
 | `canvas_height` | `size_t` | — |
-| `nr` | `@c.Olivec_Normalized_Rect` | — |
+| `nr` | `@Olivec_Normalized_Rect` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )
@@ -399,9 +407,9 @@ static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_
 
 Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) { for (int x = nr.x1; x <= nr.x2; ++x) { for (int y = nr.y1; y <= nr.y2; ++y) { OLIVEC_PIXEL(oc, x, y) = 0x69696969; } } } else { // Прямоугольник невидим, потому что он полностью находится за пределами границ }
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`olivec_normalize_rect`](../image.lm2#L65240):**
+**Форма вызова [`olivec_normalize_rect`](../image.lm2#L73720):**
 
 ```lm2
 image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
@@ -432,13 +440,15 @@ image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_w
 | `ly` | `@int` | — |
 | `hy` | `@int` | — |
 
+**Тип результата LMX:** `native_bool`.
+
 ```c
 static inline bool olivec_normalize_triangle ( size_t width , size_t height , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int * lx , int * hx , int * ly , int * hy )
 ```
 
-**Native result:** `bool`.
+**Нативный результат:** `bool`.
 
-**Форма вызова [`olivec_normalize_triangle`](../image.lm2#L65300):**
+**Форма вызова [`olivec_normalize_triangle`](../image.lm2#L73780):**
 
 ```lm2
 image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_lx input_hx input_ly input_hy)
@@ -458,11 +468,13 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 | `nx` | `int` | — |
 | `ny` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )
@@ -470,9 +482,9 @@ static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , i
 
 TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`olivec_pixel_bilinear`](../image.lm2#L64929):**
+**Форма вызова [`olivec_pixel_bilinear`](../image.lm2#L73381):**
 
 ```lm2
 image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h)
@@ -490,20 +502,20 @@ image\olive\olivec_pixel_bilinear(input_sprite input_nx input_ny input_w input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_rect ( Olivec_Canvas oc , int x , int y , int w , int h , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_rect`](../image.lm2#L65024):**
+**Форма вызова [`olivec_rect`](../image.lm2#L73637):**
 
 ```lm2
 image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
@@ -523,20 +535,20 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_blend ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_sprite_blend`](../image.lm2#L64948):**
+**Форма вызова [`olivec_sprite_blend`](../image.lm2#L73400):**
 
 ```lm2
 image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_sprite)
@@ -556,20 +568,20 @@ image\olive\olivec_sprite_blend(input_oc input_x input_y input_w input_h input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_sprite_copy`](../image.lm2#L64958):**
+**Форма вызова [`olivec_sprite_copy`](../image.lm2#L73410):**
 
 ```lm2
 image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sprite)
@@ -589,20 +601,20 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
-| `sprite` | `c.Olivec_Canvas` | — |
+| `sprite` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_sprite_copy_bilinear ( Olivec_Canvas oc , int x , int y , int w , int h , Olivec_Canvas sprite )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_sprite_copy_bilinear`](../image.lm2#L64968):**
+**Форма вызова [`olivec_sprite_copy_bilinear`](../image.lm2#L73420):**
 
 ```lm2
 image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h input_sprite)
@@ -622,17 +634,19 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
 | `w` | `int` | — |
 | `h` | `int` | — |
 
+**Тип результата LMX:** `Olivec_Canvas`.
+
 ```c
 static inline Olivec_Canvas olivec_subcanvas ( Olivec_Canvas oc , int x , int y , int w , int h )
 ```
 
-**Native result:** `Olivec_Canvas`.
+**Нативный результат:** `Olivec_Canvas`.
 
 **Фрагмент исходного примера:**
 
@@ -654,7 +668,7 @@ for (size_t y = 0; y < vc_term_scaled_down_height; ++y) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`olivec_subcanvas`](../image.lm2#L64910):**
+**Форма вызова [`olivec_subcanvas`](../image.lm2#L73362):**
 
 ```lm2
 image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
@@ -674,19 +688,19 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
-| `text` | `c.lmx_graphics_olive_readonly_char_e0838c7647` | — |
+| `oc` | `Olivec_Canvas` | — |
+| `text` | `const_char_ptr` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
-| `font` | `c.Olivec_Font` | — |
+| `font` | `Olivec_Font` | — |
 | `size` | `size_t` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , int y , Olivec_Font font , size_t size , uint32_t color )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -704,7 +718,7 @@ static inline void olivec_text ( Olivec_Canvas oc , const char * text , int x , 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_text`](../image.lm2#L64850):**
+**Форма вызова [`olivec_text`](../image.lm2#L73330):**
 
 ```lm2
 image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
@@ -724,14 +738,14 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
 | `x3` | `int` | — |
 | `y3` | `int` | — |
-| `color` | `c.uint32_t` | — |
+| `color` | `uint32_t` | — |
 
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
@@ -739,9 +753,9 @@ static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2
 
 TODO: AA для треугольника
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_triangle`](../image.lm2#L65048):**
+**Форма вызова [`olivec_triangle`](../image.lm2#L73533):**
 
 ```lm2
 image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_color)
@@ -759,22 +773,22 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
 | `y2` | `int` | — |
 | `x3` | `int` | — |
 | `y3` | `int` | — |
-| `c1` | `c.uint32_t` | — |
-| `c2` | `c.uint32_t` | — |
-| `c3` | `c.uint32_t` | — |
+| `c1` | `uint32_t` | — |
+| `c2` | `uint32_t` | — |
+| `c3` | `uint32_t` | — |
 
 ```c
 static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t c1 , uint32_t c2 , uint32_t c3 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -796,7 +810,7 @@ static inline void olivec_triangle3c ( Olivec_Canvas oc , int x1 , int y1 , int 
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_triangle3c`](../image.lm2#L65075):**
+**Форма вызова [`olivec_triangle3c`](../image.lm2#L73560):**
 
 ```lm2
 image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_c1 input_c2 input_c3)
@@ -816,7 +830,7 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -832,15 +846,15 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 | `z1` | `float` | — |
 | `z2` | `float` | — |
 | `z3` | `float` | — |
-| `texture` | `c.Olivec_Canvas` | — |
+| `texture` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_triangle3uv`](../image.lm2#L65143):**
+**Форма вызова [`olivec_triangle3uv`](../image.lm2#L73488):**
 
 ```lm2
 image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -860,7 +874,7 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -876,15 +890,15 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 | `z1` | `float` | — |
 | `z2` | `float` | — |
 | `z3` | `float` | — |
-| `texture` | `c.Olivec_Canvas` | — |
+| `texture` | `Olivec_Canvas` | — |
 
 ```c
 static inline void olivec_triangle3uv_bilinear ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float tx1 , float ty1 , float tx2 , float ty2 , float tx3 , float ty3 , float z1 , float z2 , float z3 , Olivec_Canvas texture )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`olivec_triangle3uv_bilinear`](../image.lm2#L65164):**
+**Форма вызова [`olivec_triangle3uv_bilinear`](../image.lm2#L73509):**
 
 ```lm2
 image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_tx1 input_ty1 input_tx2 input_ty2 input_tx3 input_ty3 input_z1 input_z2 input_z3 input_texture)
@@ -904,7 +918,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `oc` | `c.Olivec_Canvas` | — |
+| `oc` | `Olivec_Canvas` | — |
 | `x1` | `int` | — |
 | `y1` | `int` | — |
 | `x2` | `int` | — |
@@ -919,7 +933,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 static inline void olivec_triangle3z ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , float z1 , float z2 , float z3 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -941,7 +955,7 @@ olivec_fill(zb2, 0);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: Интерактивный терминал с ANSI-последовательностями.
 
-**Форма вызова [`olivec_triangle3z`](../image.lm2#L65102):**
+**Форма вызова [`olivec_triangle3z`](../image.lm2#L73447):**
 
 ```lm2
 image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input_x3 input_y3 input_z1 input_z2 input_z3)

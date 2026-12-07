@@ -17,29 +17,29 @@ C99SignatureData_text_hash_extra_libtess2:
 
 C99Signatures_text_hash_extra_libtess2:
     Facades:
-        tessAddContour :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_c_lmx_text_hash_extra_libtess2_readon_1ac6b2bb2285\tess_size_pointer_stride_count_to_void
-        tessDeleteTess :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_void
-        tessGetElementCount :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_int
-        tessGetElements :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b
-        tessGetStatus :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_TESSstatus
-        tessGetVertexCount :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_int
-        tessGetVertexIndices :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b
-        tessGetVertices :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSreal_f1ec66a6ce
-        tessNewTess :: geo\tessellation\libtess2\ref_c_TESSalloc\alloc_to_ref_c_TESStesselator
-        tessSetOption :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_int\tess_option_value_to_void
-        tessTesselate :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_int_int_int_c_lmx_text_hash_extra_lib_6bf8c647cc10\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
+        tessAddContour :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_const_void_ptr_int_int\tess_size_pointer_stride_count_to_void
+        tessDeleteTess :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_void
+        tessGetElementCount :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_int
+        tessGetElements :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetStatus :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_TESSstatus
+        tessGetVertexCount :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_int
+        tessGetVertexIndices :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetVertices :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSreal
+        tessNewTess :: geo\tessellation\libtess2\ref_TESSalloc\alloc_to_ref_TESStesselator
+        tessSetOption :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_int\tess_option_value_to_void
+        tessTesselate :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_int_int_int_ref_const_TESSreal\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
     Native:
-        tessAddContour :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_c_lmx_text_hash_extra_libtess2_readon_1ac6b2bb2285\tess_size_pointer_stride_count_to_void
-        tessDeleteTess :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_void
-        tessGetElementCount :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_int
-        tessGetElements :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b
-        tessGetStatus :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_TESSstatus
-        tessGetVertexCount :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_int
-        tessGetVertexIndices :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSindex_da90dc948b
-        tessGetVertices :: geo\tessellation\libtess2\ref_c_TESStesselator\tess_to_c_lmx_text_hash_extra_libtess2_readonly_TESSreal_f1ec66a6ce
-        tessNewTess :: geo\tessellation\libtess2\ref_c_TESSalloc\alloc_to_ref_c_TESStesselator
-        tessSetOption :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_int\tess_option_value_to_void
-        tessTesselate :: geo\tessellation\libtess2\mixed_ref_c_TESStesselator_int_int_int_int_c_lmx_text_hash_extra_lib_6bf8c647cc10\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
+        tessAddContour :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_const_void_ptr_int_int\tess_size_pointer_stride_count_to_void
+        tessDeleteTess :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_void
+        tessGetElementCount :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_int
+        tessGetElements :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetStatus :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_TESSstatus
+        tessGetVertexCount :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_int
+        tessGetVertexIndices :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSindex
+        tessGetVertices :: geo\tessellation\libtess2\ref_TESStesselator\tess_to_ref_const_TESSreal
+        tessNewTess :: geo\tessellation\libtess2\ref_TESSalloc\alloc_to_ref_TESStesselator
+        tessSetOption :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_int\tess_option_value_to_void
+        tessTesselate :: geo\tessellation\libtess2\mixed_ref_TESStesselator_int_int_int_int_ref_const_TESSreal\tess_windingRule_elementType_polySize_vertexSize_normal_to_int
     Callbacks:
         memalloc :: C99SignatureData_text_hash_extra_libtess2\d_d7ed48224857e50730c2
         memfree :: C99SignatureData_text_hash_extra_libtess2\d_96c9057140868b83a1b0

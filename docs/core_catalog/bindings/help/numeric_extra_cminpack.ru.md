@@ -15,7 +15,7 @@
 |---|---|---|
 | `m` | `int` | — |
 | `n` | `int` | — |
-| `x` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `x` | `const_double_ptr` | — |
 | `fvec` | `@double` | — |
 | `fjac` | `@double` | — |
 | `ldfjac` | `int` | — |
@@ -28,9 +28,9 @@
 void chkder ( int m , int n , const double * x , double * fvec , double * fjac , int ldfjac , double * xp , double * fvecp , int mode , double * err )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`chkder`](../math.lm2#L2388):**
+**Форма вызова [`chkder`](../math.lm2#L2618):**
 
 ```lm2
 math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldfjac input_xp input_fvecp input_mode input_err)
@@ -53,7 +53,7 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `ipvt` | `const_int_ptr` | — |
 | `tol` | `double` | — |
 | `wa` | `@double` | — |
 
@@ -61,9 +61,9 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 void covar ( int n , double * r , int ldr , const int * ipvt , double tol , double * wa )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`covar`](../math.lm2#L2596):**
+**Форма вызова [`covar`](../math.lm2#L2826):**
 
 ```lm2
 math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
@@ -88,17 +88,19 @@ math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 | `fsumsq` | `double` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
+| `ipvt` | `const_int_ptr` | — |
 | `tol` | `double` | — |
 | `wa` | `@double` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int covar1 ( int m , int n , double fsumsq , double * r , int ldr , const int * ipvt , double tol , double * wa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`covar1`](../math.lm2#L2412):**
+**Форма вызова [`covar1`](../math.lm2#L2642):**
 
 ```lm2
 math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ipvt input_tol input_wa)
@@ -119,10 +121,10 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `r` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `r` | `const_double_ptr` | — |
 | `lr` | `int` | — |
-| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
-| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `diag` | `const_double_ptr` | — |
+| `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `x` | `@double` | — |
 | `wa1` | `@double` | — |
@@ -132,9 +134,9 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 void dogleg ( int n , const double * r , int lr , const double * diag , const double * qtb , double delta , double * x , double * wa1 , double * wa2 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`dogleg`](../math.lm2#L2361):**
+**Форма вызова [`dogleg`](../math.lm2#L2591):**
 
 ```lm2
 math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_delta input_x input_wa1 input_wa2)
@@ -156,13 +158,15 @@ math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_del
 |---|---|---|
 | `i` | `int` | — |
 
+**Тип результата LMX:** `double`.
+
 ```c
 double dpmpar ( int i )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`dpmpar`](../math.lm2#L1844):**
+**Форма вызова [`dpmpar`](../math.lm2#L2074):**
 
 ```lm2
 math\fit\cminpack\dpmpar(input_i)
@@ -183,15 +187,17 @@ math\fit\cminpack\dpmpar(input_i)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `n` | `int` | — |
-| `x` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `x` | `const_double_ptr` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double enorm ( int n , const double * x )
 ```
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`enorm`](../math.lm2#L2336):**
+**Форма вызова [`enorm`](../math.lm2#L2566):**
 
 ```lm2
 math\fit\cminpack\enorm(input_n input_x)
@@ -211,11 +217,11 @@ math\fit\cminpack\enorm(input_n input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `fcn_nn` | `cminpack_func_nn` | — |
 | `p` | `@` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
-| `fvec` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `fvec` | `const_double_ptr` | — |
 | `fjac` | `@double` | — |
 | `ldfjac` | `int` | — |
 | `ml` | `int` | — |
@@ -224,13 +230,15 @@ math\fit\cminpack\enorm(input_n input_x)
 | `wa1` | `@double` | — |
 | `wa2` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const double * fvec , double * fjac , int ldfjac , int ml , int mu , double epsfcn , double * wa1 , double * wa2 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`fdjac1`](../math.lm2#L1988):**
+**Форма вызова [`fdjac1`](../math.lm2#L2218):**
 
 ```lm2
 math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
@@ -250,24 +258,26 @@ math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `fcn_mn` | `cminpack_func_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
-| `fvec` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `fvec` | `const_double_ptr` | — |
 | `fjac` | `@double` | — |
 | `ldfjac` | `int` | — |
 | `epsfcn` | `double` | — |
 | `wa` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , const double * fvec , double * fjac , int ldfjac , double epsfcn , double * wa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`fdjac2`](../math.lm2#L1872):**
+**Форма вызова [`fdjac2`](../math.lm2#L2102):**
 
 ```lm2
 math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
@@ -287,7 +297,7 @@ math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `fcn_nn` | `cminpack_func_nn` | — |
 | `p` | `@` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
@@ -312,13 +322,15 @@ math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec
 | `wa3` | `@double` | — |
 | `wa4` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double xtol , int maxfev , int ml , int mu , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`hybrd`](../math.lm2#L2044):**
+**Форма вызова [`hybrd`](../math.lm2#L2274):**
 
 ```lm2
 math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -338,7 +350,7 @@ math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_nn` | `c.cminpack_func_nn` | — |
+| `fcn_nn` | `cminpack_func_nn` | — |
 | `p` | `@` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
@@ -347,13 +359,15 @@ math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xt
 | `wa` | `@double` | — |
 | `lwa` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int hybrd1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * fvec , double tol , double * wa , int lwa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`hybrd1`](../math.lm2#L2068):**
+**Форма вызова [`hybrd1`](../math.lm2#L2298):**
 
 ```lm2
 math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_tol input_wa input_lwa)
@@ -373,7 +387,7 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `c.cminpack_funcder_nn` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | — |
 | `p` | `@` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
@@ -396,13 +410,15 @@ math\fit\cminpack\hybrd1(input_fcn_nn input_p input_n input_x input_fvec input_t
 | `wa3` | `@double` | — |
 | `wa4` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double xtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , double * r , int lr , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`hybrj`](../math.lm2#L2208):**
+**Форма вызова [`hybrj`](../math.lm2#L2466):**
 
 ```lm2
 math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -422,7 +438,7 @@ math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_nn` | `c.cminpack_funcder_nn` | — |
+| `fcnder_nn` | `cminpack_funcder_nn` | — |
 | `p` | `@` | — |
 | `n` | `int` | — |
 | `x` | `@double` | — |
@@ -433,13 +449,15 @@ math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input
 | `wa` | `@double` | — |
 | `lwa` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , double * wa , int lwa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`hybrj1`](../math.lm2#L2236):**
+**Форма вызова [`hybrj1`](../math.lm2#L2414):**
 
 ```lm2
 math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
@@ -459,7 +477,7 @@ math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `c.cminpack_funcder_mn` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -484,13 +502,15 @@ math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec inpu
 | `wa3` | `@double` | — |
 | `wa4` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmder`](../math.lm2#L2156):**
+**Форма вызова [`lmder`](../math.lm2#L2386):**
 
 ```lm2
 math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -510,7 +530,7 @@ math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fv
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnder_mn` | `c.cminpack_funcder_mn` | — |
+| `fcnder_mn` | `cminpack_funcder_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -523,13 +543,15 @@ math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fv
 | `wa` | `@double` | — |
 | `lwa` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmder1`](../math.lm2#L2100):**
+**Форма вызова [`lmder1`](../math.lm2#L2330):**
 
 ```lm2
 math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -549,7 +571,7 @@ math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_f
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `fcn_mn` | `cminpack_func_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -574,13 +596,15 @@ math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_f
 | `wa3` | `@double` | — |
 | `wa4` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double ftol , double xtol , double gtol , int maxfev , double epsfcn , double * diag , int mode , double factor , int nprint , int * nfev , double * fjac , int ldfjac , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmdif`](../math.lm2#L1928):**
+**Форма вызова [`lmdif`](../math.lm2#L2158):**
 
 ```lm2
 math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -600,7 +624,7 @@ math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcn_mn` | `c.cminpack_func_mn` | — |
+| `fcn_mn` | `cminpack_func_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -611,13 +635,15 @@ math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec 
 | `wa` | `@double` | — |
 | `lwa` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , double * fvec , double tol , int * iwa , double * wa , int lwa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmdif1`](../math.lm2#L1956):**
+**Форма вызова [`lmdif1`](../math.lm2#L2186):**
 
 ```lm2
 math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
@@ -640,9 +666,9 @@ math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
-| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
-| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `ipvt` | `const_int_ptr` | — |
+| `diag` | `const_double_ptr` | — |
+| `qtb` | `const_double_ptr` | — |
 | `delta` | `double` | — |
 | `par` | `@double` | — |
 | `x` | `@double` | — |
@@ -654,9 +680,9 @@ math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec
 void lmpar ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double delta , double * par , double * x , double * sdiag , double * wa1 , double * wa2 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmpar`](../math.lm2#L2552):**
+**Форма вызова [`lmpar`](../math.lm2#L2782):**
 
 ```lm2
 math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qtb input_delta input_par input_x input_sdiag input_wa1 input_wa2)
@@ -676,7 +702,7 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `c.cminpack_funcderstr_mn` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -701,13 +727,15 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 | `wa3` | `@double` | — |
 | `wa4` | `@double` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double ftol , double xtol , double gtol , int maxfev , double * diag , int mode , double factor , int nprint , int * nfev , int * njev , int * ipvt , double * qtf , double * wa1 , double * wa2 , double * wa3 , double * wa4 )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmstr`](../math.lm2#L2292):**
+**Форма вызова [`lmstr`](../math.lm2#L2554):**
 
 ```lm2
 math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
@@ -727,7 +755,7 @@ math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fcnderstr_mn` | `c.cminpack_funcderstr_mn` | — |
+| `fcnderstr_mn` | `cminpack_funcderstr_mn` | — |
 | `p` | `@` | — |
 | `m` | `int` | — |
 | `n` | `int` | — |
@@ -740,13 +768,15 @@ math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input
 | `wa` | `@double` | — |
 | `lwa` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , double * x , double * fvec , double * fjac , int ldfjac , double tol , int * ipvt , double * wa , int lwa )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`lmstr1`](../math.lm2#L2324):**
+**Форма вызова [`lmstr1`](../math.lm2#L2498):**
 
 ```lm2
 math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
@@ -776,9 +806,9 @@ math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x inpu
 void qform ( int m , int n , double * q , int ldq , double * wa )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qform`](../math.lm2#L2498):**
+**Форма вызова [`qform`](../math.lm2#L2728):**
 
 ```lm2
 math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
@@ -813,9 +843,9 @@ math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 void qrfac ( int m , int n , double * a , int lda , int pivot , int * ipvt , int lipvt , double * rdiag , double * acnorm , double * wa )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qrfac`](../math.lm2#L2481):**
+**Форма вызова [`qrfac`](../math.lm2#L2711):**
 
 ```lm2
 math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt input_lipvt input_rdiag input_acnorm input_wa)
@@ -838,9 +868,9 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `ipvt` | `c.lmx_numeric_extra_cminpack_readonly_int_ea10642047` | — |
-| `diag` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
-| `qtb` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `ipvt` | `const_int_ptr` | — |
+| `diag` | `const_double_ptr` | — |
+| `qtb` | `const_double_ptr` | — |
 | `x` | `@double` | — |
 | `sdiag` | `@double` | — |
 | `wa` | `@double` | — |
@@ -849,9 +879,9 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 void qrsolv ( int n , double * r , int ldr , const int * ipvt , const double * diag , const double * qtb , double * x , double * sdiag , double * wa )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qrsolv`](../math.lm2#L2577):**
+**Форма вызова [`qrsolv`](../math.lm2#L2807):**
 
 ```lm2
 math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_qtb input_x input_sdiag input_wa)
@@ -875,16 +905,16 @@ math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 | `n` | `int` | — |
 | `a` | `@double` | — |
 | `lda` | `int` | — |
-| `v` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
-| `w` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `v` | `const_double_ptr` | — |
+| `w` | `const_double_ptr` | — |
 
 ```c
 void r1mpyq ( int m , int n , double * a , int lda , const double * v , const double * w )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`r1mpyq`](../math.lm2#L2431):**
+**Форма вызова [`r1mpyq`](../math.lm2#L2661):**
 
 ```lm2
 math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
@@ -908,7 +938,7 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 | `n` | `int` | — |
 | `s` | `@double` | — |
 | `ls` | `int` | — |
-| `u` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `u` | `const_double_ptr` | — |
 | `v` | `@double` | — |
 | `w` | `@double` | — |
 | `sing` | `@int` | — |
@@ -917,9 +947,9 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 void r1updt ( int m , int n , double * s , int ls , const double * u , double * v , double * w , int * sing )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`r1updt`](../math.lm2#L2454):**
+**Форма вызова [`r1updt`](../math.lm2#L2684):**
 
 ```lm2
 math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_w input_sing)
@@ -942,7 +972,7 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 | `n` | `int` | — |
 | `r` | `@double` | — |
 | `ldr` | `int` | — |
-| `w` | `c.lmx_numeric_extra_cminpack_readonly_double_4d0578473b` | — |
+| `w` | `const_double_ptr` | — |
 | `b` | `@double` | — |
 | `alpha` | `@double` | — |
 | `cos` | `@double` | — |
@@ -952,9 +982,9 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 void rwupdt ( int n , double * r , int ldr , const double * w , double * b , double * alpha , double * cos , double * sin )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`rwupdt`](../math.lm2#L2521):**
+**Форма вызова [`rwupdt`](../math.lm2#L2751):**
 
 ```lm2
 math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha input_cos input_sin)

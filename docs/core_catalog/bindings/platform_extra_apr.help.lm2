@@ -4,6 +4,7 @@ C99Help_platform_extra_apr:
     []char: component "platform_extra:apr"
     []char: revision "2026-12-06"
     []char: adapterFile "seq.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/platform_extra_apr.lmx"
     []char: methodGuide "help/platform_extra_apr.md#method-capi_3abbbeae1e474cb4"
     Brief:
@@ -13,8 +14,8 @@ C99Help_platform_extra_apr:
         []char: nativeSymbol "apr_hash_count"
         []char: cDeclaration "APR_DECLARE ( unsigned int ) apr_hash_count ( apr_hash_t * ht )"
         []char: nativeResult "unsigned int"
-        []char: resultModel "unsigned"
-        []char: adapterResult "unsigned"
+        []char: resultModel "uint"
+        []char: adapterResult "uint"
         []char: version "1.7.6"
         []char: license "Apache-2.0; bundled permissive notices retained"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -42,8 +43,8 @@ C99Help_platform_extra_apr:
     ---
     Examples:
         usage:
-            @c.apr_hash_t: ht
-            return: unsigned
+            @seq\apr\apr_hash_t: ht
+            return: uint
             run:
                 return: seq\hash_count(ht)
     ---
@@ -55,11 +56,11 @@ C99Help_platform_extra_apr:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
         behavior:
-            @c.apr_hash_t: ht
+            @seq\apr\apr_hash_t: ht
             return: int
             check:
-                @c.apr_hash_t: input00_00 ht
-                unsigned: actual00 C99Help_platform_extra_apr\Examples\usage\run(input00_00)
+                @seq\apr\apr_hash_t: input00_00 ht
+                uint: actual00 C99Help_platform_extra_apr\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0
                 return: 1

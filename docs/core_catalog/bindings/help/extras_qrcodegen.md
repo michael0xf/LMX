@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mode` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mode_6770e514b1` | — |
+| `mode` | `enum_qrcodegen_Mode` | — |
 | `numChars` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
@@ -46,7 +48,7 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L1605):**
+**Call shape [`qrcodegen_calcSegmentBufferSize`](../image.lm2#L2028):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
@@ -64,14 +66,16 @@ Source: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dataAndTemp` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `dataAndTemp` | `uint8_t_array_parameter` | — |
 | `dataLen` | `size_t` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -113,7 +117,7 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_encodeBinary`](../image.lm2#L1764):**
+**Call shape [`qrcodegen_encodeBinary`](../image.lm2#L2068):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -131,11 +135,13 @@ Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | — |
 | `len` | `size_t` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -193,7 +199,7 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1705):**
+**Call shape [`qrcodegen_encodeSegments`](../image.lm2#L1979):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
@@ -211,15 +217,17 @@ Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `segs` | `c.lmx_extras_qrcodegen_readonly_struct_qrcodegen_Segment_a547d66b88` | — |
+| `segs` | `const_struct_qrcodegen_Segment_array` | — |
 | `len` | `size_t` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
@@ -261,7 +269,7 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1685):**
+**Call shape [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1959):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
@@ -279,14 +287,16 @@ Source: [qrcodegen.c:203](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `tempBuffer` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `qrcode` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
-| `ecl` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Ecc_f578c6c33e` | — |
+| `text` | `const_char_ptr` | — |
+| `tempBuffer` | `uint8_t_array_parameter` | — |
+| `qrcode` | `uint8_t_array_parameter` | — |
+| `ecl` | `enum_qrcodegen_Ecc` | — |
 | `minVersion` | `int` | — |
 | `maxVersion` | `int` | — |
-| `mask` | `c.lmx_extras_qrcodegen_enum_qrcodegen_Mask_7ed4c1e45c` | — |
-| `boostEcl` | `c.bool` | — |
+| `mask` | `enum_qrcodegen_Mask` | — |
+| `boostEcl` | `native_bool` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
@@ -350,7 +360,7 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_encodeText`](../image.lm2#L1631):**
+**Call shape [`qrcodegen_encodeText`](../image.lm2#L1931):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
@@ -368,9 +378,11 @@ Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | — |
 | `x` | `int` | — |
 | `y` | `int` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
@@ -400,7 +412,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_getModule`](../image.lm2#L1722):**
+**Call shape [`qrcodegen_getModule`](../image.lm2#L1996):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
@@ -418,7 +430,9 @@ Source: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `qrcode` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `qrcode` | `const_uint8_t_array_parameter` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int qrcodegen_getSize ( const uint8_t qrcode [ ] )
@@ -450,7 +464,7 @@ static void printQr(const uint8_t qrcode[]) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_getSize`](../image.lm2#L1589):**
+**Call shape [`qrcodegen_getSize`](../image.lm2#L1849):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_getSize(input_qrcode)
@@ -468,7 +482,9 @@ Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `text` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_isAlphanumeric ( const char * text )
@@ -480,7 +496,7 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1569):**
+**Call shape [`qrcodegen_isAlphanumeric`](../image.lm2#L1819):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
@@ -498,7 +514,9 @@ Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
+| `text` | `const_char_ptr` | — |
+
+**LMX result type:** `native_bool`.
 
 ```c
 bool qrcodegen_isNumeric ( const char * text )
@@ -510,7 +528,7 @@ Public function - see documentation comment in header file.
 
 **Native result:** `bool`.
 
-**Call shape [`qrcodegen_isNumeric`](../image.lm2#L1576):**
+**Call shape [`qrcodegen_isNumeric`](../image.lm2#L1826):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_isNumeric(input_text)
@@ -528,8 +546,10 @@ Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `text` | `const_char_ptr` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
@@ -561,7 +581,7 @@ if (ok)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1657):**
+**Call shape [`qrcodegen_makeAlphanumeric`](../image.lm2#L1905):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
@@ -579,9 +599,11 @@ Source: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_extras_qrcodegen_readonly_uint8_t_7eb4deef57` | — |
+| `data` | `const_uint8_t_array_parameter` | — |
 | `len` | `size_t` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
@@ -613,7 +635,7 @@ free(segBuf1);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_makeBytes`](../image.lm2#L1738):**
+**Call shape [`qrcodegen_makeBytes`](../image.lm2#L2012):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
@@ -631,8 +653,10 @@ Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `assignVal` | `c.long` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `assignVal` | `long` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
@@ -644,7 +668,7 @@ Public function - see documentation comment in header file.
 
 **Native result:** `struct qrcodegen_Segment`.
 
-**Call shape [`qrcodegen_makeEci`](../image.lm2#L1778):**
+**Call shape [`qrcodegen_makeEci`](../image.lm2#L2042):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
@@ -662,8 +686,10 @@ Source: [qrcodegen.c:958](https://github.com/nayuki/QR-Code-generator/blob/720f6
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `digits` | `c.lmx_extras_qrcodegen_readonly_char_e2ed270516` | — |
-| `buf` | `c.lmx_extras_qrcodegen_uint8_t_a0e94da88c` | — |
+| `digits` | `const_char_ptr` | — |
+| `buf` | `uint8_t_array_parameter` | — |
+
+**LMX result type:** `struct_qrcodegen_Segment`.
 
 ```c
 struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
@@ -695,7 +721,7 @@ Public function - see documentation comment in header file.
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: stdout; входные тексты встроены в пример.
 
-**Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1644):**
+**Call shape [`qrcodegen_makeNumeric`](../image.lm2#L1892):**
 
 ```lm2
 image\code\qrcodegen\qrcodegen_makeNumeric(input_digits input_buf)

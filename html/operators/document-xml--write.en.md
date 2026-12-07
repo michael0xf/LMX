@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L96317) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107393) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-write"></a>
 ## Streaming output and serialization
@@ -24,11 +24,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `writer`, `doc`, `ctxt`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `format`, `name`, `content`, `varargs`, `argptr`, `prefix`, `namespaceURI`, `len` | Element/attribute name/namespace, text and length; format receives formatting values. Indent/quotechar/standalone controls XML serialization. |
 
-- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034)
+- [`document\xml\xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394)
 
   Deallocate all the resources associated to the writer
 
-  **Call shape [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L109034):**
+  **Call shape [`xmlFreeTextWriter`](../../docs/core_catalog/bindings/document.lm2#L120394):**
 
   ```lm2
   document\xml\libxml2\xmlFreeTextWriter(input_writer)
@@ -40,13 +40,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f964c6f06adf350).
 
-- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760)
+- [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120)
 
   Constructors & Destructor
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L107760):**
+  **Call shape [`xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L119120):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriter(input_out)
@@ -58,13 +58,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a366f744942abbe8).
 
-- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217)
+- [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558)
 
   Create a new xmlTextWriter structure with `doc` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L106217):**
+  **Call shape [`xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L110558):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
@@ -76,13 +76,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_322d9762552e0acb).
 
-- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053)
+- [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628)
 
   Create a new xmlTextWriter structure with `uri` as output
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L98053):**
+  **Call shape [`xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L108628):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
@@ -94,9 +94,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f300d6ea54c56519).
 
-- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512)
+- [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940)
 
-  **Call shape [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L100512):**
+  **Call shape [`xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L110940):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
@@ -108,9 +108,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f440a3c1dcc377db).
 
-- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545)
+- [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769)
 
-  **Call shape [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L103545):**
+  **Call shape [`xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L113769):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
@@ -122,13 +122,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9e86eef5c6dd226d).
 
-- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672)
+- [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173)
 
   Create a new xmlTextWriter structure with `doc` as output starting at `node`
 
   **Result:** the new xmlTextWriter or NULL in case of error
 
-  **Call shape [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L101672):**
+  **Call shape [`xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L112173):**
 
   ```lm2
   document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
@@ -140,13 +140,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b9cc3105653c08).
 
-- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927)
+- [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287)
 
   Flushes and closes the output buffer.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L108927):**
+  **Call shape [`xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L120287):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterClose(input_writer)
@@ -158,13 +158,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf1b107c2a55d00c).
 
-- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934)
+- [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L108934):**
+  **Call shape [`xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L120294):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
@@ -176,13 +176,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7b219363f4f15c0).
 
-- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941)
+- [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301)
 
   End an xml CDATA section.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L108941):**
+  **Call shape [`xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L120301):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
@@ -194,13 +194,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efff81943ea33e80).
 
-- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948)
+- [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308)
 
   End the current xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L108948):**
+  **Call shape [`xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L120308):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndComment(input_writer)
@@ -212,13 +212,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d72d942b01a0c37).
 
-- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983)
+- [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343)
 
   End an xml document. All open elements are closed, and the content is flushed to the output.
 
   **Result:** the bytes written or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L108983):**
+  **Call shape [`xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L120343):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
@@ -230,13 +230,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2aa374913e5915f).
 
-- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990)
+- [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350)
 
   End the current xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L108990):**
+  **Call shape [`xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L120350):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndElement(input_writer)
@@ -248,13 +248,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dbcd6bd04f5d285b).
 
-- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997)
+- [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357)
 
   End the current xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L108997):**
+  **Call shape [`xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L120357):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterEndPI(input_writer)
@@ -266,13 +266,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c1cfc730847821d).
 
-- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004)
+- [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364)
 
   misc
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L109004):**
+  **Call shape [`xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L120364):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFlush(input_writer)
@@ -284,13 +284,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4dd08a59b906a586).
 
-- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011)
+- [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371)
 
   End the current xml element. Writes an end tag even if the element is empty
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L109011):**
+  **Call shape [`xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L120371):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
@@ -302,13 +302,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf5620fb7538f0fd).
 
-- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621)
+- [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701)
 
   Indentation
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L105621):**
+  **Call shape [`xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L115701):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
@@ -320,13 +320,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dba8415bb8a9a184).
 
-- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580)
+- [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889)
 
   Set string indentation.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L105580):**
+  **Call shape [`xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115889):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
@@ -338,13 +338,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7400c859c4f0b15).
 
-- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607)
+- [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232)
 
   Set the character used for quoting attributes.
 
   **Result:** -1 on error or 0 otherwise.
 
-  **Call shape [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L105607):**
+  **Call shape [`xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L116232):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
@@ -356,13 +356,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c76b122887941fe7).
 
-- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543)
+- [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852)
 
   Attributes
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L105543):**
+  **Call shape [`xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L115852):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
@@ -374,13 +374,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4c1b9751481adc7).
 
-- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130)
+- [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191)
 
   Start an xml attribute with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105130):**
+  **Call shape [`xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116191):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
@@ -392,13 +392,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51d6c54f1f9dc74c).
 
-- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018)
+- [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378)
 
   CDATA
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L109018):**
+  **Call shape [`xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L120378):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
@@ -410,13 +410,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_445775d7c72902ae).
 
-- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025)
+- [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385)
 
   Comments
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L109025):**
+  **Call shape [`xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L120385):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartComment(input_writer)
@@ -428,13 +428,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_42df5c5263484510).
 
-- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492)
+- [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614)
 
   Document
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L105492):**
+  **Call shape [`xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L115614):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
@@ -446,13 +446,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f1ad92701837bd4).
 
-- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567)
+- [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876)
 
   Elements
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L105567):**
+  **Call shape [`xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L115876):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
@@ -464,13 +464,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d70c0ea22e04b775).
 
-- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140)
+- [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201)
 
   Start an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L105140):**
+  **Call shape [`xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L116201):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
@@ -482,13 +482,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ec99a7302cd4bec).
 
-- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593)
+- [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902)
 
   PI's
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L105593):**
+  **Call shape [`xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L115902):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
@@ -500,13 +500,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_70f43218b35103d1).
 
-- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223)
+- [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L105223):**
+  **Call shape [`xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L115999):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
@@ -518,13 +518,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12394be7de5ff0c8).
 
-- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196)
+- [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135)
 
   Write an xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105196):**
+  **Call shape [`xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116135):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -536,7 +536,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd79abee99e49b98).
 
-- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399)
+- [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634)
 
   Write an base64 encoded xml text.
 
@@ -547,7 +547,7 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   should know better the actual data and if it's reaching the end
   of the buffer or not.
 
-  **Call shape [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L105399):**
+  **Call shape [`xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L115634):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
@@ -559,13 +559,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0409ee84414de91d).
 
-- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409)
+- [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644)
 
   Write a BinHex encoded xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L105409):**
+  **Call shape [`xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L115644):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
@@ -577,13 +577,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60469bf6ec859a17).
 
-- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506)
+- [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815)
 
   Write an xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L105506):**
+  **Call shape [`xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L115815):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
@@ -595,13 +595,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08e95ffd135b1431).
 
-- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514)
+- [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L105514):**
+  **Call shape [`xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L115823):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
@@ -613,13 +613,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f4f947d61970eda).
 
-- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250)
+- [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026)
 
   Write an xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L105250):**
+  **Call shape [`xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L116026):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
@@ -631,13 +631,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a47cbc874f0db43).
 
-- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207)
+- [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146)
 
   Write an xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L105207):**
+  **Call shape [`xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L116146):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
@@ -731,13 +731,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c).
 
-- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265)
+- [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041)
 
   Write an xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L105265):**
+  **Call shape [`xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L116041):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
@@ -749,13 +749,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed5c3f84f146df1e).
 
-- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522)
+- [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831)
 
   Write a raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L105522):**
+  **Call shape [`xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L115831):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
@@ -767,13 +767,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_001db19dfc4ffded).
 
-- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324)
+- [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983)
 
   Write an xml text. TODO: what about entities and special chars??
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L105324):**
+  **Call shape [`xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L115983):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
@@ -785,13 +785,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_384f8b7fd1dd37dc).
 
-- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530)
+- [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839)
 
   Write an xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L105530):**
+  **Call shape [`xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L115839):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
@@ -803,13 +803,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb5942106a8fce7c).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427)
+- [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920)
 
   Write a formatted xml attribute.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L105427):**
+  **Call shape [`xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L115920):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
@@ -821,13 +821,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0612086db41bb0d).
 
-- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367)
+- [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084)
 
   Write a formatted xml attribute.with namespace support
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L105367):**
+  **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L116084):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -839,13 +839,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c51a6288be8c15).
 
-- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281)
+- [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660)
 
   Write a formatted xml CDATA.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L105281):**
+  **Call shape [`xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L115660):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
@@ -857,13 +857,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34ad78704ab11f1b).
 
-- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290)
+- [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669)
 
   Write an xml comment.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L105290):**
+  **Call shape [`xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L115669):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
@@ -875,13 +875,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154ae328099b0bc9).
 
-- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457)
+- [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950)
 
   Write a formatted xml element.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L105457):**
+  **Call shape [`xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L115950):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
@@ -893,13 +893,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1716460a78ed5bd).
 
-- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379)
+- [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096)
 
   Write a formatted xml element with namespace support.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L105379):**
+  **Call shape [`xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L116096):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
@@ -911,13 +911,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85f6b6be13e9579e).
 
-- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474)
+- [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967)
 
   Write a formatted xml PI.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L105474):**
+  **Call shape [`xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L115967):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
@@ -929,13 +929,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a417bac402a16d81).
 
-- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299)
+- [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678)
 
   Write a formatted raw xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L105299):**
+  **Call shape [`xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L115678):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
@@ -947,13 +947,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4b35e4024f4f4262).
 
-- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308)
+- [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687)
 
   Write a formatted xml text.
 
   **Result:** the bytes written (may be 0 because of buffering) or -1 in case of error
 
-  **Call shape [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L105308):**
+  **Call shape [`xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L115687):**
 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
@@ -972,13 +972,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `mode`, `inclusive_ns_prefixes`, `with_comments`, `nodes`, `buf`, `is_visible_callback`, `user_data`, `doc_txt_ptr` | Canonicalization mode, included namespace prefixes and comment flag. Nodes/callback selects visible nodes; buf/doc_txt_ptr receives output. |
 
-- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609)
+- [`document\xml\xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131)
 
   Dumps the canonized image of given XML document into memory. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written on success or a negative value on fail
 
-  **Call shape [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101609):**
+  **Call shape [`xmlC14NDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L112131):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
@@ -990,13 +990,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b99d2abfcb89f538).
 
-- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557)
+- [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105)
 
   Dumps the canonized image of given XML document into the file. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** the number of bytes written success or a negative value on fail
 
-  **Call shape [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L101557):**
+  **Call shape [`xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L112105):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
@@ -1008,13 +1008,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef50975a63be125a).
 
-- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583)
+- [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L101583):**
+  **Call shape [`xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L112157):**
 
   ```lm2
   document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1026,13 +1026,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dea37c9eaf9b2cb1).
 
-- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341)
+- [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414)
 
   Dumps the canonized image of given XML document into the provided buffer. For details see "Canonical XML" (http://www.w3.org/TR/xml-c14n) or "Exclusive XML Canonicalization" (http://www.w3.org/TR/xml-exc-c14n)
 
   **Result:** non-negative value on success or a negative value on fail
 
-  **Call shape [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L101341):**
+  **Call shape [`xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L112414):**
 
   ```lm2
   document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
@@ -1051,14 +1051,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `cur`, `ctxt`, `doc`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `encoding`, `format`, `output`, `buf`, `filename`, `depth`, `options`, `f` | Serialization destination: a file, stream or returned buffer/length. Encoding/format/options controls representation; depth sets the node’s initial output level. |
 
-- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362)
+- [`document\xml\xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873)
 
   Serialize an XML node to an xmlBuf.
 
   **Result:** the number of bytes written to the buffer, in case of error 0
   is returned or `buf` stores the error
 
-  **Call shape [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100362):**
+  **Call shape [`xmlBufNodeDump`](../../docs/core_catalog/bindings/document.lm2#L110873):**
 
   ```lm2
   document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1070,13 +1070,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a4ac688324c4399).
 
-- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912)
+- [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184)
 
   Dump a buffer to a `FILE`.
 
   **Result:** the number of bytes written
 
-  **Call shape [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L99912):**
+  **Call shape [`xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L109184):**
 
   ```lm2
   document\xml\libxml2\xmlBufferDump(input_file input_buf)
@@ -1088,11 +1088,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_569cdf7d61562147).
 
-- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890)
+- [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162)
 
   Dumps debug information for the attribute
 
-  **Call shape [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L99890):**
+  **Call shape [`xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L109162):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
@@ -1104,11 +1104,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62fe382e38060088).
 
-- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898)
+- [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170)
 
   Dumps debug information for the attribute list
 
-  **Call shape [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L99898):**
+  **Call shape [`xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L109170):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
@@ -1120,11 +1120,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1281cf3974d1b511).
 
-- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965)
+- [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237)
 
   Dumps debug information for the document, it's recursive
 
-  **Call shape [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L99965):**
+  **Call shape [`xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L109237):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
@@ -1136,11 +1136,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5804733e2d982c49).
 
-- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972)
+- [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244)
 
   Dumps debug information concerning the document, not recursive
 
-  **Call shape [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L99972):**
+  **Call shape [`xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L109244):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
@@ -1152,11 +1152,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8499191bfa6a5041).
 
-- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035)
+- [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307)
 
   Dumps debug information for the element node, it is recursive
 
-  **Call shape [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L100035):**
+  **Call shape [`xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L109307):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
@@ -1168,11 +1168,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ca8cca5ccff6143).
 
-- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043)
+- [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315)
 
   Dumps debug information for the list of element node, it is recursive
 
-  **Call shape [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L100043):**
+  **Call shape [`xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L109315):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
@@ -1184,11 +1184,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10fd7f3a7f3b55bb).
 
-- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051)
+- [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323)
 
   Dumps debug information for the element node, it is not recursive
 
-  **Call shape [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L100051):**
+  **Call shape [`xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L109323):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
@@ -1200,11 +1200,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d326aa55083b7c46).
 
-- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838)
+- [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148)
 
   The standard Dump routines.
 
-  **Call shape [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L99838):**
+  **Call shape [`xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L109148):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpString(input_output input_str)
@@ -1216,13 +1216,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9278adc48fe1e69e).
 
-- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940)
+- [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L99940):**
+  **Call shape [`xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L109212):**
 
   ```lm2
   document\xml\libxml2\xmlDocDump(input_f input_cur)
@@ -1234,11 +1234,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10457cc8f1ff0594).
 
-- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903)
+- [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970)
 
   Saving.
 
-  **Call shape [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L101903):**
+  **Call shape [`xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L111970):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
@@ -1250,11 +1250,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55568629a1123f38).
 
-- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871)
+- [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954)
 
   Serialize an XML document to memory.
 
-  **Call shape [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101871):**
+  **Call shape [`xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111954):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
@@ -1266,11 +1266,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b92e08624b4ddde3).
 
-- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853)
+- [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920)
 
   Same as #xmlDocDumpFormatMemoryEnc with `encoding` set to NULL and `format` set to 0.
 
-  **Call shape [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L101853):**
+  **Call shape [`xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L111920):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
@@ -1282,11 +1282,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_222a2d00e72756f3).
 
-- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887)
+- [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936)
 
   Same as #xmlDocDumpFormatMemoryEnc with `format` set to 0.
 
-  **Call shape [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L101887):**
+  **Call shape [`xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L111936):**
 
   ```lm2
   document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
@@ -1298,13 +1298,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5c48b4fa67bf984).
 
-- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995)
+- [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267)
 
   Serialize an XML document to a `FILE`.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L99995):**
+  **Call shape [`xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L109267):**
 
   ```lm2
   document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
@@ -1316,11 +1316,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa5faef366f0e075).
 
-- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009)
+- [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281)
 
   Serialize an XML node to a `FILE`.
 
-  **Call shape [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L100009):**
+  **Call shape [`xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L109281):**
 
   ```lm2
   document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
@@ -1332,9 +1332,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a9268995096e8c44).
 
-- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350)
+- [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035)
 
-  **Call shape [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L106350):**
+  **Call shape [`xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L117035):**
 
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
@@ -1346,13 +1346,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d20656f54fc31940).
 
-- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587)
+- [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087)
 
   Serialize an XML node to an xmlBuffer.
 
   **Result:** the number of bytes written to the buffer or -1 in case of error
 
-  **Call shape [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L100587):**
+  **Call shape [`xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L111087):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
@@ -1364,11 +1364,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1031107e374fdf2).
 
-- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130)
+- [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641)
 
   Serialize an XML node to an output buffer.
 
-  **Call shape [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L103130):**
+  **Call shape [`xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L113641):**
 
   ```lm2
   document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
@@ -1380,13 +1380,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e0753e9d235098bf).
 
-- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477)
+- [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L108477):**
+  **Call shape [`xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L119825):**
 
   ```lm2
   document\xml\libxml2\xmlSaveClose(input_ctxt)
@@ -1398,13 +1398,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c841f1c4e5deccbd).
 
-- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552)
+- [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043)
 
   Serialize a document.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L104552):**
+  **Call shape [`xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L115043):**
 
   ```lm2
   document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
@@ -1416,13 +1416,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0860dfe99e9ce1f8).
 
-- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229)
+- [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL and `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L98229):**
+  **Call shape [`xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L108811):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFile(input_filename input_cur)
@@ -1434,13 +1434,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e417947c678b84e7).
 
-- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261)
+- [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827)
 
   Same as #xmlSaveFormatFileEnc with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98261):**
+  **Call shape [`xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108827):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
@@ -1452,13 +1452,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1f7221852e4dbe1f).
 
-- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110)
+- [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603)
 
   Same as #xmlSaveFormatFileTo with `format` set to 0.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L103110):**
+  **Call shape [`xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L113603):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
@@ -1470,13 +1470,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8fcfc7bcf1b268e).
 
-- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465)
+- [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844)
 
   Close a document saving context, i.e. make sure that all buffered input has been processed and free the context struct.
 
   **Result:** an xmlParserErrors code.
 
-  **Call shape [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L108465):**
+  **Call shape [`xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L119844):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFinish(input_ctxt)
@@ -1488,13 +1488,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cbd0f4e2ef75c21).
 
-- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484)
+- [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832)
 
   Flush a document saving context, i.e. make sure that all buffered input has been processed.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L108484):**
+  **Call shape [`xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L119832):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFlush(input_ctxt)
@@ -1506,13 +1506,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b2ad0aba5e8f3dd).
 
-- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245)
+- [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862)
 
   Same as #xmlSaveFormatFileEnc with `encoding` set to NULL.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L98245):**
+  **Call shape [`xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L108862):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
@@ -1524,13 +1524,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bed783019d5354bf).
 
-- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215)
+- [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846)
 
   Serialize an XML document to a file using the given encoding. If `filename` is `"-"`, stdout is used. This is potentially insecure and might be changed in a future version.
 
   **Result:** the number of bytes written or -1 in case of error.
 
-  **Call shape [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L98215):**
+  **Call shape [`xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L108846):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
@@ -1542,13 +1542,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8d941351233f38e).
 
-- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094)
+- [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621)
 
   Serialize an XML document to an output buffer.
 
   **Result:** the number of bytes written or -1 in case of failure.
 
-  **Call shape [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L103094):**
+  **Call shape [`xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L113621):**
 
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
@@ -1560,9 +1560,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1e1acc8ab5f5dda).
 
-- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530)
+- [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069)
 
-  **Call shape [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L104530):**
+  **Call shape [`xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L115069):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
@@ -1574,13 +1574,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_415120cae7ab856c).
 
-- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538)
+- [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077)
 
   Set a custom escaping function to be used for text in element content.
 
   **Result:** 0 if successful or -1 in case of error.
 
-  **Call shape [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L104538):**
+  **Call shape [`xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L115077):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
@@ -1592,13 +1592,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_93d699c67bc6b0e0).
 
-- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518)
+- [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029)
 
   Sets the indent string.
 
   **Result:** 0 on success, -1 if the string is NULL, empty or too long.
 
-  **Call shape [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L104518):**
+  **Call shape [`xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L115029):**
 
   ```lm2
   document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
@@ -1610,13 +1610,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_180810aff79fbe27).
 
-- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417)
+- [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928)
 
   Create a document saving context serializing to a buffer with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L100417):**
+  **Call shape [`xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L110928):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
@@ -1628,13 +1628,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b07baa831618539).
 
-- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270)
+- [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L99270):**
+  **Call shape [`xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L109055):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
@@ -1646,13 +1646,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52656886fb11136a).
 
-- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797)
+- [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401)
 
   Create a document saving context serializing to a filename with the encoding and the options given.
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L97797):**
+  **Call shape [`xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L108401):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
@@ -1664,13 +1664,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a38d72ab1a75df72).
 
-- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200)
+- [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919)
 
   Create a document saving context serializing to a file descriptor with the encoding and the options given
 
   **Result:** a new serialization context or NULL in case of error.
 
-  **Call shape [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L99200):**
+  **Call shape [`xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L116919):**
 
   ```lm2
   document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
@@ -1682,13 +1682,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37b5b089d6a2777c).
 
-- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566)
+- [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057)
 
   Serialize a subtree starting.
 
   **Result:** 0 on success or -1 in case of error.
 
-  **Call shape [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L104566):**
+  **Call shape [`xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L115057):**
 
   ```lm2
   document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
@@ -1700,13 +1700,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_261239023c73e34b).
 
-- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046)
+- [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406)
 
   Save the URI as an escaped string
 
   **Result:** a new string (to be deallocated by caller)
 
-  **Call shape [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L109046):**
+  **Call shape [`xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L120406):**
 
   ```lm2
   document\xml\libxml2\xmlSaveUri(input_uri)
@@ -1725,13 +1725,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 | `ioctx`, `URI`, `fd`, `file`, `buffer`, `len`, `matchFunc`, `openFunc` | An I/O resource and callbacks to open, read/write and close it. A buffer has a length; context/ioctx links calls for the same resource. |
 | `out`, `encoder`, `str`, `func`, `buf`, `compression`, `escaping` | An XML output buffer, encoding converter and text; escaping/func controls special-character handling, and compression selects file-output compression level. |
 
-- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043)
+- [`document\xml\xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403)
 
   Create a buffered parser output
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L107043):**
+  **Call shape [`xmlAllocOutputBuffer`](../../docs/core_catalog/bindings/document.lm2#L118403):**
 
   ```lm2
   document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
@@ -1743,11 +1743,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73b04a39def6ae26).
 
-- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595)
+- [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250)
 
   Interfaces for output
 
-  **Call shape [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106595):**
+  **Call shape [`xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117250):**
 
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
@@ -1759,14 +1759,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4e97c1d4329d480).
 
-- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742)
+- [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091)
 
   flushes and close the output I/O channel and free up all the associated resources
 
   **Result:** the number of byte written or a negative xmlParserErrors
   code in case of error.
 
-  **Call shape [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L107742):**
+  **Call shape [`xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L119091):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferClose(input_out)
@@ -1778,13 +1778,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db934eeb98f96844).
 
-- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552)
+- [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052)
 
   Create a buffered output for the progressive saving to a xmlBuffer
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L100552):**
+  **Call shape [`xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L111052):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
@@ -1796,13 +1796,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f75335fb3259095).
 
-- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298)
+- [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069)
 
   Create a buffered output for the progressive saving to a file descriptor
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L99298):**
+  **Call shape [`xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L109069):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
@@ -1814,13 +1814,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fded63219b9b0f2c).
 
-- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926)
+- [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198)
 
   Create a buffered output for the progressive saving to a `FILE *` buffered C I/O.
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L99926):**
+  **Call shape [`xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L109198):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
@@ -1832,9 +1832,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d854bcf78f18bcfe).
 
-- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182)
+- [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797)
 
-  **Call shape [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L98182):**
+  **Call shape [`xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L108797):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
@@ -1846,13 +1846,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34743bbdecfaf56c).
 
-- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393)
+- [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373)
 
   Registers a callback for URI output file handling
 
   **Result:** the old value of the registration function
 
-  **Call shape [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97393):**
+  **Call shape [`xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121373):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
@@ -1864,13 +1864,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ea57ec8c5cc7171).
 
-- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218)
+- [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937)
 
   Create a buffered output for the progressive saving to an I/O handler
 
   **Result:** the new parser output or NULL
 
-  **Call shape [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L99218):**
+  **Call shape [`xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L116937):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
@@ -1882,13 +1882,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ca4fc0a24c76870).
 
-- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749)
+- [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098)
 
   flushes the output I/O channel
 
   **Result:** the number of byte written or -1 in case of error.
 
-  **Call shape [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L107749):**
+  **Call shape [`xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L119098):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferFlush(input_out)
@@ -1900,13 +1900,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_13b82fdb17174b15).
 
-- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731)
+- [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109)
 
   Couple of APIs to get the output without digging into the buffers
 
   **Result:** a pointer to the data or NULL in case of error
 
-  **Call shape [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L107731):**
+  **Call shape [`xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L119109):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetContent(input_out)
@@ -1918,13 +1918,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36fa4478a7f839b4).
 
-- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771)
+- [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131)
 
   Gives the length of the data currently held in the output buffer
 
   **Result:** 0 in case or error or no data is held, the size otherwise
 
-  **Call shape [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L107771):**
+  **Call shape [`xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L119131):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetSize(input_out)
@@ -1936,14 +1936,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0acfb2bbc0c99d1).
 
-- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076)
+- [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569)
 
   Write the content of the array in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L103076):**
+  **Call shape [`xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L113569):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
@@ -1955,14 +1955,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f6d0793594d4e3a).
 
-- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044)
+- [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587)
 
   Write the content of the string in the output I/O buffer This routine escapes the characters and then handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L103044):**
+  **Call shape [`xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L113587):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
@@ -1974,14 +1974,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4fc24572133ff98).
 
-- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059)
+- [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552)
 
   Write the content of the string in the output I/O buffer This routine handle the I18N transcoding from internal UTF-8 The buffer is lossless, i.e. will store in case of partial or delayed writes.
 
   **Result:** the number of chars immediately written, or -1
   in case of error.
 
-  **Call shape [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L103059):**
+  **Call shape [`xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L113552):**
 
   ```lm2
   document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
@@ -1993,13 +1993,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8817d99457424eef).
 
-- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494)
+- [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109)
 
   Remove the top output callbacks from the output stack. This includes the compiled-in I/O.
 
   **Result:** the number of output callback registered or -1 in case of error.
 
-  **Call shape [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106494):**
+  **Call shape [`xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117109):**
 
   ```lm2
   document\xml\libxml2\xmlPopOutputCallbacks()
@@ -2011,11 +2011,11 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_597b58c48751e0e5).
 
-- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631)
+- [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286)
 
   Registers the default compiled-in I/O handlers.
 
-  **Call shape [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L106631):**
+  **Call shape [`xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L117286):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
@@ -2027,13 +2027,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c6005aa2e9838ad).
 
-- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180)
+- [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899)
 
   Register a new set of I/O callback for handling output.
 
   **Result:** the registered handler number or -1 in case of error
 
-  **Call shape [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L99180):**
+  **Call shape [`xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L116899):**
 
   ```lm2
   document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
@@ -2045,13 +2045,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4f6ddc2648ac69f).
 
-- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549)
+- [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L97549):**
+  **Call shape [`xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L108234):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
@@ -2063,13 +2063,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0364f717beb39877).
 
-- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404)
+- [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L97404):**
+  **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L121384):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
@@ -2081,13 +2081,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c482a96539f60f02).
 
-- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582)
+- [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L97582):**
+  **Call shape [`xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L108267):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
@@ -2099,13 +2099,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_618b0caaca492424).
 
-- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583)
+- [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L96583):**
+  **Call shape [`xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L108059):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefTreeIndentString(input_v)

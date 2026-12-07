@@ -14,7 +14,7 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -25,7 +25,7 @@ Low-level function for converting A-law samples to IEEE 32-bit floating point sa
 
 **Native result:** `void`.
 
-**Call shape [`drwav_alaw_to_f32`](../audio.lm2#L3592):**
+**Call shape [`drwav_alaw_to_f32`](../audio.lm2#L4298):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -43,8 +43,8 @@ Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -55,7 +55,7 @@ Low-level function for converting A-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_alaw_to_s16`](../audio.lm2#L3303):**
+**Call shape [`drwav_alaw_to_s16`](../audio.lm2#L3939):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -73,8 +73,8 @@ Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -85,7 +85,7 @@ Low-level function for converting A-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_alaw_to_s32`](../audio.lm2#L3384):**
+**Call shape [`drwav_alaw_to_s32`](../audio.lm2#L4020):**
 
 ```lm2
 audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -103,7 +103,9 @@ Source: [dr_wav.h:1228](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `float`.
 
 ```c
 DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
@@ -111,7 +113,7 @@ DRWAV_API float drwav_bytes_to_f32 ( const drwav_uint8 * data )
 
 **Native result:** `float`.
 
-**Call shape [`drwav_bytes_to_f32`](../audio.lm2#L2411):**
+**Call shape [`drwav_bytes_to_f32`](../audio.lm2#L4407):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_f32(input_data)
@@ -131,7 +133,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
@@ -139,7 +143,7 @@ DRWAV_API drwav_int16 drwav_bytes_to_s16 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int16`.
 
-**Call shape [`drwav_bytes_to_s16`](../audio.lm2#L2356):**
+**Call shape [`drwav_bytes_to_s16`](../audio.lm2#L4352):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s16(input_data)
@@ -159,7 +163,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
@@ -167,7 +173,7 @@ DRWAV_API drwav_int32 drwav_bytes_to_s32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int32`.
 
-**Call shape [`drwav_bytes_to_s32`](../audio.lm2#L2365):**
+**Call shape [`drwav_bytes_to_s32`](../audio.lm2#L4361):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s32(input_data)
@@ -187,7 +193,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_int64`.
 
 ```c
 DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
@@ -195,7 +203,7 @@ DRWAV_API drwav_int64 drwav_bytes_to_s64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_int64`.
 
-**Call shape [`drwav_bytes_to_s64`](../audio.lm2#L2374):**
+**Call shape [`drwav_bytes_to_s64`](../audio.lm2#L4370):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_s64(input_data)
@@ -215,7 +223,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_uint16`.
 
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
@@ -225,7 +235,7 @@ Converts bytes from a wav stream to a sized type of native endian.
 
 **Native result:** `drwav_uint16`.
 
-**Call shape [`drwav_bytes_to_u16`](../audio.lm2#L2384):**
+**Call shape [`drwav_bytes_to_u16`](../audio.lm2#L4380):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u16(input_data)
@@ -243,7 +253,9 @@ Source: [dr_wav.h:1330](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_uint32`.
 
 ```c
 DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
@@ -251,7 +263,7 @@ DRWAV_API drwav_uint32 drwav_bytes_to_u32 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint32`.
 
-**Call shape [`drwav_bytes_to_u32`](../audio.lm2#L2393):**
+**Call shape [`drwav_bytes_to_u32`](../audio.lm2#L4389):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u32(input_data)
@@ -271,7 +283,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `data` | `@const_drwav_uint8` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
@@ -279,7 +293,7 @@ DRWAV_API drwav_uint64 drwav_bytes_to_u64 ( const drwav_uint8 * data )
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_bytes_to_u64`](../audio.lm2#L2402):**
+**Call shape [`drwav_bytes_to_u64`](../audio.lm2#L4398):**
 
 ```lm2
 audio\dr_wav\drwav_bytes_to_u64(input_data)
@@ -299,8 +313,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `const_float_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -311,7 +325,7 @@ Low-level function for converting IEEE 32-bit floating point samples to signed 1
 
 **Native result:** `void`.
 
-**Call shape [`drwav_f32_to_s16`](../audio.lm2#L3342):**
+**Call shape [`drwav_f32_to_s16`](../audio.lm2#L3911):**
 
 ```lm2
 audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -329,8 +343,8 @@ Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_float_965ace7e6a` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `const_float_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -341,7 +355,7 @@ Low-level function for converting IEEE 32-bit floating point samples to signed 3
 
 **Native result:** `void`.
 
-**Call shape [`drwav_f32_to_s32`](../audio.lm2#L3423):**
+**Call shape [`drwav_f32_to_s32`](../audio.lm2#L3992):**
 
 ```lm2
 audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
@@ -360,7 +374,7 @@ Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -371,7 +385,7 @@ Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-
 
 **Native result:** `void`.
 
-**Call shape [`drwav_f64_to_f32`](../audio.lm2#L3550):**
+**Call shape [`drwav_f64_to_f32`](../audio.lm2#L4256):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
@@ -389,8 +403,8 @@ Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -401,7 +415,7 @@ Low-level function for converting IEEE 64-bit floating point samples to signed 1
 
 **Native result:** `void`.
 
-**Call shape [`drwav_f64_to_s16`](../audio.lm2#L3275):**
+**Call shape [`drwav_f64_to_s16`](../audio.lm2#L3897):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
@@ -419,8 +433,8 @@ Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_double_229eb338aa` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `const_double_ptr` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -431,7 +445,7 @@ Low-level function for converting IEEE 64-bit floating point samples to signed 3
 
 **Native result:** `void`.
 
-**Call shape [`drwav_f64_to_s32`](../audio.lm2#L3356):**
+**Call shape [`drwav_f64_to_s32`](../audio.lm2#L3978):**
 
 ```lm2
 audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
@@ -449,7 +463,9 @@ Source: [dr_wav.h:1225](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFMT` | `c.lmx_media_dr_wav_readonly_drwav_fmt_02574b1a9e` | — |
+| `pFMT` | `@const_drwav_fmt` | — |
+
+**LMX result type:** `drwav_uint16`.
 
 ```c
 DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
@@ -457,7 +473,7 @@ DRWAV_API drwav_uint16 drwav_fmt_get_format ( const drwav_fmt * pFMT )
 
 **Native result:** `drwav_uint16`.
 
-**Call shape [`drwav_fmt_get_format`](../audio.lm2#L2333):**
+**Call shape [`drwav_fmt_get_format`](../audio.lm2#L4342):**
 
 ```lm2
 audio\dr_wav\drwav_fmt_get_format(input_pFMT)
@@ -477,8 +493,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
-| `b` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
+| `a` | `@const_drwav_uint8` | — |
+| `b` | `const_char_ptr` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
@@ -488,7 +506,7 @@ Compares a four-character-code for the purpose of checking the type of a RIFF ch
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_fourcc_equal`](../audio.lm2#L2566):**
+**Call shape [`drwav_fourcc_equal`](../audio.lm2#L3395):**
 
 ```lm2
 audio\dr_wav\drwav_fourcc_equal(input_a input_b)
@@ -507,7 +525,7 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `p` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
 
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -517,7 +535,7 @@ Frees data that was allocated internally by dr_wav.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_free`](../audio.lm2#L2689):**
+**Call shape [`drwav_free`](../audio.lm2#L3364):**
 
 ```lm2
 audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
@@ -535,8 +553,10 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pCursor` | `@c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `pCursor` | `@drwav_uint64` | — |
+
+**LMX result type:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
@@ -546,7 +566,7 @@ Retrieves the current read position in pcm frames.
 
 **Native result:** `drwav_result`.
 
-**Call shape [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L3436):**
+**Call shape [`drwav_get_cursor_in_pcm_frames`](../audio.lm2#L4142):**
 
 ```lm2
 audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
@@ -564,8 +584,10 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pLength` | `@c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `pLength` | `@drwav_uint64` | — |
+
+**LMX result type:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
@@ -575,7 +597,7 @@ Retrieves the length of the file.
 
 **Native result:** `drwav_result`.
 
-**Call shape [`drwav_get_length_in_pcm_frames`](../audio.lm2#L3448):**
+**Call shape [`drwav_get_length_in_pcm_frames`](../audio.lm2#L4154):**
 
 ```lm2
 audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
@@ -593,8 +615,10 @@ Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
-| `b` | `c.lmx_media_dr_wav_readonly_drwav_uint8_16_cc7e42d058` | — |
+| `a` | `const_drwav_uint8_array_16` | — |
+| `b` | `const_drwav_uint8_array_16` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
@@ -604,7 +628,7 @@ Compares a GUID for the purpose of checking the type of a Wave64 chunk.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_guid_equal`](../audio.lm2#L2346):**
+**Call shape [`drwav_guid_equal`](../audio.lm2#L2967):**
 
 ```lm2
 audio\dr_wav\drwav_guid_equal(input_a input_b)
@@ -622,12 +646,14 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -663,7 +689,7 @@ See also: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init`](../audio.lm2#L2736):**
+**Call shape [`drwav_init`](../audio.lm2#L3725):**
 
 ```lm2
 audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
@@ -681,15 +707,17 @@ Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pReadSeekTellUserData` | `@` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , drwav_chunk_proc onChunk , void * pReadSeekTellUserData , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -697,7 +725,7 @@ DRWAV_API drwav_bool32 drwav_init_ex ( drwav * pWav , drwav_read_proc onRead , d
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_ex`](../audio.lm2#L2715):**
+**Call shape [`drwav_init_ex`](../audio.lm2#L3682):**
 
 ```lm2
 audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -717,9 +745,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -733,7 +763,7 @@ any given time.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file`](../audio.lm2#L2967):**
+**Call shape [`drwav_init_file`](../audio.lm2#L3446):**
 
 ```lm2
 audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
@@ -751,12 +781,14 @@ Source: [dr_wav.h:1240](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -764,7 +796,7 @@ DRWAV_API drwav_bool32 drwav_init_file_ex ( drwav * pWav , const char * filename
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_ex`](../audio.lm2#L2952):**
+**Call shape [`drwav_init_file_ex`](../audio.lm2#L3415):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -784,12 +816,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * filename , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -797,7 +831,7 @@ DRWAV_API drwav_bool32 drwav_init_file_ex_w ( drwav * pWav , const wchar_t * fil
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_ex_w`](../audio.lm2#L3180):**
+**Call shape [`drwav_init_file_ex_w`](../audio.lm2#L3575):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -817,9 +851,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -827,7 +863,7 @@ DRWAV_API drwav_bool32 drwav_init_file_w ( drwav * pWav , const wchar_t * filena
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_w`](../audio.lm2#L3210):**
+**Call shape [`drwav_init_file_w`](../audio.lm2#L3605):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
@@ -847,10 +883,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -858,7 +896,7 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata ( drwav * pWav , const char
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_with_metadata`](../audio.lm2#L2932):**
+**Call shape [`drwav_init_file_with_metadata`](../audio.lm2#L3431):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -878,10 +916,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wchar_t * filename , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -889,7 +929,7 @@ DRWAV_API drwav_bool32 drwav_init_file_with_metadata_w ( drwav * pWav , const wc
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_with_metadata_w`](../audio.lm2#L3196):**
+**Call shape [`drwav_init_file_with_metadata_w`](../audio.lm2#L3591):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
@@ -909,10 +949,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -926,7 +968,7 @@ any given time.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write`](../audio.lm2#L3019):**
+**Call shape [`drwav_init_file_write`](../audio.lm2#L3498):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -944,11 +986,13 @@ Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -956,7 +1000,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential ( drwav * pWav , const c
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write_sequential`](../audio.lm2#L3002):**
+**Call shape [`drwav_init_file_write_sequential`](../audio.lm2#L3481):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -976,11 +1020,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_char_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -988,7 +1034,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames ( drwav * pWa
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L2985):**
+**Call shape [`drwav_init_file_write_sequential_pcm_frames`](../audio.lm2#L3464):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_pcm_frames(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1008,11 +1054,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1020,7 +1068,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_pcm_frames_w ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3228):**
+**Call shape [`drwav_init_file_write_sequential_pcm_frames_w`](../audio.lm2#L3623):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_pcm_frames_w(input_pWav input_filename input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1040,11 +1088,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1052,7 +1102,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_sequential_w ( drwav * pWav , const
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write_sequential_w`](../audio.lm2#L3245):**
+**Call shape [`drwav_init_file_write_sequential_w`](../audio.lm2#L3640):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_sequential_w(input_pWav input_filename input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -1072,10 +1122,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pWav` | `@drwav` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1083,7 +1135,7 @@ DRWAV_API drwav_bool32 drwav_init_file_write_w ( drwav * pWav , const wchar_t * 
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_file_write_w`](../audio.lm2#L3261):**
+**Call shape [`drwav_init_file_write_w`](../audio.lm2#L3656):**
 
 ```lm2
 audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
@@ -1103,10 +1155,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1121,7 +1175,7 @@ The buffer should contain the contents of the entire wave file, not just the sam
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory`](../audio.lm2#L3120):**
+**Call shape [`drwav_init_memory`](../audio.lm2#L3555):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
@@ -1139,13 +1193,15 @@ Source: [dr_wav.h:1270](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `onChunk` | `c.drwav_chunk_proc` | — |
+| `onChunk` | `drwav_chunk_proc` | — |
 | `pChunkUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data , size_t dataSize , drwav_chunk_proc onChunk , void * pChunkUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1153,7 +1209,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_ex ( drwav * pWav , const void * data ,
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory_ex`](../audio.lm2#L3160):**
+**Call shape [`drwav_init_memory_ex`](../audio.lm2#L3520):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
@@ -1173,11 +1229,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const void * data , size_t dataSize , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1185,7 +1243,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_with_metadata ( drwav * pWav , const vo
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory_with_metadata`](../audio.lm2#L3138):**
+**Call shape [`drwav_init_memory_with_metadata`](../audio.lm2#L3538):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
@@ -1205,11 +1263,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1224,7 +1284,7 @@ until after drwav_uninit() has been called.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory_write`](../audio.lm2#L3467):**
+**Call shape [`drwav_init_memory_write`](../audio.lm2#L4212):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
@@ -1242,12 +1302,14 @@ Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1255,7 +1317,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential ( drwav * pWav , void 
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory_write_sequential`](../audio.lm2#L3506):**
+**Call shape [`drwav_init_memory_write_sequential`](../audio.lm2#L4193):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write_sequential(input_pWav input_ppData input_pDataSize input_pFormat input_totalSampleCount input_pAllocationCallbacks)
@@ -1275,12 +1337,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `ppData` | `@@` | — |
 | `pDataSize` | `@size_t` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1288,7 +1352,7 @@ DRWAV_API drwav_bool32 drwav_init_memory_write_sequential_pcm_frames ( drwav * p
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L3487):**
+**Call shape [`drwav_init_memory_write_sequential_pcm_frames`](../audio.lm2#L4174):**
 
 ```lm2
 audio\dr_wav\drwav_init_memory_write_sequential_pcm_frames(input_pWav input_ppData input_pDataSize input_pFormat input_totalPCMFrameCount input_pAllocationCallbacks)
@@ -1308,13 +1372,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `pWav` | `@drwav` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `flags` | `c.drwav_uint32` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `flags` | `drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , drwav_uint32 flags , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1322,7 +1388,7 @@ DRWAV_API drwav_bool32 drwav_init_with_metadata ( drwav * pWav , drwav_read_proc
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_with_metadata`](../audio.lm2#L2758):**
+**Call shape [`drwav_init_with_metadata`](../audio.lm2#L3704):**
 
 ```lm2
 audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
@@ -1342,12 +1408,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `onWrite` | `drwav_write_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1374,7 +1442,7 @@ See also: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_write`](../audio.lm2#L3103):**
+**Call shape [`drwav_init_write`](../audio.lm2#L4129):**
 
 ```lm2
 audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
@@ -1392,12 +1460,14 @@ Source: [dr_wav.h:1000](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalSampleCount` | `c.drwav_uint64` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalSampleCount` | `drwav_uint64` | — |
+| `onWrite` | `drwav_write_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalSampleCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1405,7 +1475,7 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential ( drwav * pWav , const drwav_
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_write_sequential`](../audio.lm2#L3082):**
+**Call shape [`drwav_init_write_sequential`](../audio.lm2#L4084):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_sequential(input_pWav input_pFormat input_totalSampleCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -1425,12 +1495,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalPCMFrameCount` | `c.drwav_uint64` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalPCMFrameCount` | `drwav_uint64` | — |
+| `onWrite` | `drwav_write_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , const drwav_data_format * pFormat , drwav_uint64 totalPCMFrameCount , drwav_write_proc onWrite , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1438,7 +1510,7 @@ DRWAV_API drwav_bool32 drwav_init_write_sequential_pcm_frames ( drwav * pWav , c
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L3063):**
+**Call shape [`drwav_init_write_sequential_pcm_frames`](../audio.lm2#L4065):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_sequential_pcm_frames(input_pWav input_pFormat input_totalPCMFrameCount input_onWrite input_pUserData input_pAllocationCallbacks)
@@ -1458,14 +1530,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `onWrite` | `c.drwav_write_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
+| `pWav` | `@drwav` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `onWrite` | `drwav_write_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
 | `pUserData` | `@` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
-| `pMetadata` | `@c.drwav_metadata` | — |
-| `metadataCount` | `c.drwav_uint32` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+| `pMetadata` | `@drwav_metadata` | — |
+| `metadataCount` | `drwav_uint32` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -1473,7 +1547,7 @@ DRWAV_API drwav_bool32 drwav_init_write_with_metadata ( drwav * pWav , const drw
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_init_write_with_metadata`](../audio.lm2#L3043):**
+**Call shape [`drwav_init_write_with_metadata`](../audio.lm2#L4108):**
 
 ```lm2
 audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks input_pMetadata input_metadataCount)
@@ -1494,7 +1568,7 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1505,7 +1579,7 @@ Low-level function for converting u-law samples to IEEE 32-bit floating point sa
 
 **Native result:** `void`.
 
-**Call shape [`drwav_mulaw_to_f32`](../audio.lm2#L3600):**
+**Call shape [`drwav_mulaw_to_f32`](../audio.lm2#L4306):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
@@ -1523,8 +1597,8 @@ Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1535,7 +1609,7 @@ Low-level function for converting u-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_mulaw_to_s16`](../audio.lm2#L3311):**
+**Call shape [`drwav_mulaw_to_s16`](../audio.lm2#L3947):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
@@ -1553,8 +1627,8 @@ Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -1565,7 +1639,7 @@ Low-level function for converting u-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_mulaw_to_s32`](../audio.lm2#L3392):**
+**Call shape [`drwav_mulaw_to_s32`](../audio.lm2#L4028):**
 
 ```lm2
 audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
@@ -1583,14 +1657,16 @@ Source: [dr_wav.h:1231](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1598,7 +1674,7 @@ DRWAV_API float * drwav_open_and_read_pcm_frames_f32 ( drwav_read_proc onRead , 
 
 **Native result:** `float *`.
 
-**Call shape [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L2435):**
+**Call shape [`drwav_open_and_read_pcm_frames_f32`](../audio.lm2#L3328):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1618,14 +1694,16 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1637,7 +1715,7 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L2482):**
+**Call shape [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L3352):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1655,14 +1733,16 @@ Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `onRead` | `c.drwav_read_proc` | — |
-| `onSeek` | `c.drwav_seek_proc` | — |
-| `onTell` | `c.drwav_tell_proc` | — |
+| `onRead` | `drwav_read_proc` | — |
+| `onSeek` | `drwav_seek_proc` | — |
+| `onTell` | `drwav_tell_proc` | — |
 | `pUserData` | `@` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1670,7 +1750,7 @@ DRWAV_API drwav_int32 * drwav_open_and_read_pcm_frames_s32 ( drwav_read_proc onR
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L2458):**
+**Call shape [`drwav_open_and_read_pcm_frames_s32`](../audio.lm2#L3305):**
 
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1690,11 +1770,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1702,7 +1784,7 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32 ( const char * filenam
 
 **Native result:** `float *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2535):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_f32`](../audio.lm2#L3170):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1722,11 +1804,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1734,7 +1818,7 @@ DRWAV_API float * drwav_open_file_and_read_pcm_frames_f32_w ( const wchar_t * fi
 
 **Native result:** `float *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L2677):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_f32_w`](../audio.lm2#L3281):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1754,11 +1838,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1770,7 +1856,7 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2501):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L3153):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1788,11 +1874,13 @@ Source: [dr_wav.h:1305](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1800,7 +1888,7 @@ DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16_w ( const wchar_
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L2643):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s16_w`](../audio.lm2#L3264):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1820,11 +1908,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_char_3a716e89db` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_char_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1832,7 +1922,7 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32 ( const char * f
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L2518):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s32`](../audio.lm2#L3135):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1852,11 +1942,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_media_dr_wav_readonly_wchar_t_e58d349567` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `filename` | `const_wchar_t_ptr` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_t * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1864,7 +1956,7 @@ DRWAV_API drwav_int32 * drwav_open_file_and_read_pcm_frames_s32_w ( const wchar_
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L2660):**
+**Call shape [`drwav_open_file_and_read_pcm_frames_s32_w`](../audio.lm2#L3247):**
 
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s32_w(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1884,12 +1976,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@float`.
 
 ```c
 DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1897,7 +1991,7 @@ DRWAV_API float * drwav_open_memory_and_read_pcm_frames_f32 ( const void * data 
 
 **Native result:** `float *`.
 
-**Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2605):**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L3210):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1917,12 +2011,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int16`.
 
 ```c
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1934,7 +2030,7 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 
 **Native result:** `drwav_int16 *`.
 
-**Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2625):**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L3191):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1952,12 +2048,14 @@ Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `data` | `const_void_ptr` | — |
 | `dataSize` | `size_t` | — |
-| `channelsOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `sampleRateOut` | `c.lmx_media_dr_wav_unsigned_int_6c0c25d573` | — |
-| `totalFrameCountOut` | `@c.drwav_uint64` | — |
-| `pAllocationCallbacks` | `c.lmx_media_dr_wav_readonly_drwav_allocation_callbacks_93bddf73a6` | — |
+| `channelsOut` | `@uint` | — |
+| `sampleRateOut` | `@uint` | — |
+| `totalFrameCountOut` | `@drwav_uint64` | — |
+| `pAllocationCallbacks` | `@const_drwav_allocation_callbacks` | — |
+
+**LMX result type:** `@drwav_int32`.
 
 ```c
 DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
@@ -1965,7 +2063,7 @@ DRWAV_API drwav_int32 * drwav_open_memory_and_read_pcm_frames_s32 ( const void *
 
 **Native result:** `drwav_int32 *`.
 
-**Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L2586):**
+**Call shape [`drwav_open_memory_and_read_pcm_frames_s32`](../audio.lm2#L3229):**
 
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
@@ -1985,9 +2083,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2008,7 +2108,7 @@ pBufferOut can be NULL in which case a seek will be performed.
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames`](../audio.lm2#L2815):**
+**Call shape [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
@@ -2026,9 +2126,11 @@ Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2036,7 +2138,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_be ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_be`](../audio.lm2#L2822):**
+**Call shape [`drwav_read_pcm_frames_be`](../audio.lm2#L3789):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBufferOut)
@@ -2056,9 +2158,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2074,7 +2178,7 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_f32`](../audio.lm2#L2902):**
+**Call shape [`drwav_read_pcm_frames_f32`](../audio.lm2#L3869):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
@@ -2092,9 +2196,11 @@ Source: [dr_wav.h:1165](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2102,7 +2208,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_f32be`](../audio.lm2#L2909):**
+**Call shape [`drwav_read_pcm_frames_f32be`](../audio.lm2#L3876):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32be(input_pWav input_framesToRead input_pBufferOut)
@@ -2122,9 +2228,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@float` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
@@ -2132,7 +2240,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_f32le`](../audio.lm2#L2916):**
+**Call shape [`drwav_read_pcm_frames_f32le`](../audio.lm2#L3883):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32le(input_pWav input_framesToRead input_pBufferOut)
@@ -2152,9 +2260,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
 | `pBufferOut` | `@` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
@@ -2162,7 +2272,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_le ( drwav * pWav , drwav_uint64 fr
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_le`](../audio.lm2#L2829):**
+**Call shape [`drwav_read_pcm_frames_le`](../audio.lm2#L3796):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBufferOut)
@@ -2182,9 +2292,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2200,7 +2312,7 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s16`](../audio.lm2#L2844):**
+**Call shape [`drwav_read_pcm_frames_s16`](../audio.lm2#L3811):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
@@ -2218,9 +2330,11 @@ Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2228,7 +2342,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s16be`](../audio.lm2#L2851):**
+**Call shape [`drwav_read_pcm_frames_s16be`](../audio.lm2#L3818):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16be(input_pWav input_framesToRead input_pBufferOut)
@@ -2248,9 +2362,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int16` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int16` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
@@ -2258,7 +2374,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s16le`](../audio.lm2#L2858):**
+**Call shape [`drwav_read_pcm_frames_s16le`](../audio.lm2#L3825):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBufferOut)
@@ -2278,9 +2394,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2296,7 +2414,7 @@ If the return value is less than <framesToRead> it means the end of the file has
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s32`](../audio.lm2#L2873):**
+**Call shape [`drwav_read_pcm_frames_s32`](../audio.lm2#L3840):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
@@ -2314,9 +2432,11 @@ Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2324,7 +2444,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32be ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s32be`](../audio.lm2#L2880):**
+**Call shape [`drwav_read_pcm_frames_s32be`](../audio.lm2#L3847):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32be(input_pWav input_framesToRead input_pBufferOut)
@@ -2344,9 +2464,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToRead` | `c.drwav_uint64` | — |
-| `pBufferOut` | `@c.drwav_int32` | — |
+| `pWav` | `@drwav` | — |
+| `framesToRead` | `drwav_uint64` | — |
+| `pBufferOut` | `@drwav_int32` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
@@ -2354,7 +2476,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32le ( drwav * pWav , drwav_uint64
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_read_pcm_frames_s32le`](../audio.lm2#L2887):**
+**Call shape [`drwav_read_pcm_frames_s32le`](../audio.lm2#L3854):**
 
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBufferOut)
@@ -2374,9 +2496,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `bytesToRead` | `size_t` | — |
 | `pBufferOut` | `@` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
@@ -2396,7 +2520,7 @@ Returns the number of bytes actually read.
 
 **Native result:** `size_t`.
 
-**Call shape [`drwav_read_raw`](../audio.lm2#L3536):**
+**Call shape [`drwav_read_raw`](../audio.lm2#L4242):**
 
 ```lm2
 audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
@@ -2415,7 +2539,7 @@ Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `pIn` | `@const_drwav_int16` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2426,7 +2550,7 @@ Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit float
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s16_to_f32`](../audio.lm2#L3564):**
+**Call shape [`drwav_s16_to_f32`](../audio.lm2#L4270):**
 
 ```lm2
 audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2444,8 +2568,8 @@ Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int16_9250b515d7` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_int16` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2456,7 +2580,7 @@ Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s16_to_s32`](../audio.lm2#L3370):**
+**Call shape [`drwav_s16_to_s32`](../audio.lm2#L4006):**
 
 ```lm2
 audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2475,7 +2599,7 @@ Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2486,7 +2610,7 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s24_to_f32`](../audio.lm2#L3609):**
+**Call shape [`drwav_s24_to_f32`](../audio.lm2#L4315):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2504,8 +2628,8 @@ Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2516,7 +2640,7 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s24_to_s16`](../audio.lm2#L3320):**
+**Call shape [`drwav_s24_to_s16`](../audio.lm2#L3956):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2534,8 +2658,8 @@ Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2546,7 +2670,7 @@ Low-level function for converting packed signed 24-bit PCM samples in native byt
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s24_to_s32`](../audio.lm2#L3401):**
+**Call shape [`drwav_s24_to_s32`](../audio.lm2#L4037):**
 
 ```lm2
 audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2565,7 +2689,7 @@ Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `pIn` | `@const_drwav_int32` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2576,7 +2700,7 @@ Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit float
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s32_to_f32`](../audio.lm2#L3578):**
+**Call shape [`drwav_s32_to_f32`](../audio.lm2#L4284):**
 
 ```lm2
 audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2594,8 +2718,8 @@ Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_int32_c8f796e693` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_int32` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2606,7 +2730,7 @@ Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM
 
 **Native result:** `void`.
 
-**Call shape [`drwav_s32_to_s16`](../audio.lm2#L3289):**
+**Call shape [`drwav_s32_to_s16`](../audio.lm2#L3925):**
 
 ```lm2
 audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2624,8 +2748,10 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `targetFrameIndex` | `c.drwav_uint64` | — |
+| `pWav` | `@drwav` | — |
+| `targetFrameIndex` | `drwav_uint64` | — |
+
+**LMX result type:** `drwav_bool32`.
 
 ```c
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
@@ -2637,7 +2763,7 @@ Returns true if successful; false otherwise.
 
 **Native result:** `drwav_bool32`.
 
-**Call shape [`drwav_seek_to_pcm_frame`](../audio.lm2#L2771):**
+**Call shape [`drwav_seek_to_pcm_frame`](../audio.lm2#L3738):**
 
 ```lm2
 audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
@@ -2655,7 +2781,9 @@ Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
+
+**LMX result type:** `@drwav_metadata`.
 
 ```c
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
@@ -2669,7 +2797,7 @@ You must free the data returned from this function using drwav_free().
 
 **Native result:** `drwav_metadata *`.
 
-**Call shape [`drwav_take_ownership_of_metadata`](../audio.lm2#L3648):**
+**Call shape [`drwav_take_ownership_of_metadata`](../audio.lm2#L4429):**
 
 ```lm2
 audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
@@ -2687,10 +2815,12 @@ Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pFormat` | `c.lmx_media_dr_wav_readonly_drwav_data_format_628b24dbed` | — |
-| `totalFrameCount` | `c.drwav_uint64` | — |
-| `pMetadata` | `@c.drwav_metadata` | — |
-| `metadataCount` | `c.drwav_uint32` | — |
+| `pFormat` | `@const_drwav_data_format` | — |
+| `totalFrameCount` | `drwav_uint64` | — |
+| `pMetadata` | `@drwav_metadata` | — |
+| `metadataCount` | `drwav_uint32` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
@@ -2710,7 +2840,7 @@ See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_target_write_size_bytes`](../audio.lm2#L2553):**
+**Call shape [`drwav_target_write_size_bytes`](../audio.lm2#L3382):**
 
 ```lm2
 audio\dr_wav\drwav_target_write_size_bytes(input_pFormat input_totalFrameCount input_pMetadata input_metadataCount)
@@ -2729,7 +2859,7 @@ Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `pOut` | `@float` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2740,7 +2870,7 @@ Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floa
 
 **Native result:** `void`.
 
-**Call shape [`drwav_u8_to_f32`](../audio.lm2#L3617):**
+**Call shape [`drwav_u8_to_f32`](../audio.lm2#L4323):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
@@ -2758,8 +2888,8 @@ Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int16` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int16` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2770,7 +2900,7 @@ Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PC
 
 **Native result:** `void`.
 
-**Call shape [`drwav_u8_to_s16`](../audio.lm2#L3328):**
+**Call shape [`drwav_u8_to_s16`](../audio.lm2#L3964):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
@@ -2788,8 +2918,8 @@ Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pOut` | `@c.drwav_int32` | — |
-| `pIn` | `c.lmx_media_dr_wav_readonly_drwav_uint8_7b206236a5` | — |
+| `pOut` | `@drwav_int32` | — |
+| `pIn` | `@const_drwav_uint8` | — |
 | `sampleCount` | `size_t` | — |
 
 ```c
@@ -2800,7 +2930,7 @@ Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PC
 
 **Native result:** `void`.
 
-**Call shape [`drwav_u8_to_s32`](../audio.lm2#L3409):**
+**Call shape [`drwav_u8_to_s32`](../audio.lm2#L4045):**
 
 ```lm2
 audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
@@ -2818,7 +2948,9 @@ Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
+
+**LMX result type:** `drwav_result`.
 
 ```c
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
@@ -2830,7 +2962,7 @@ Use this only for objects initialized with drwav_init*() functions (drwav_init()
 
 **Native result:** `drwav_result`.
 
-**Call shape [`drwav_uninit`](../audio.lm2#L3637):**
+**Call shape [`drwav_uninit`](../audio.lm2#L4418):**
 
 ```lm2
 audio\dr_wav\drwav_uninit(input_pWav)
@@ -2848,9 +2980,9 @@ Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pMajor` | `@c.drwav_uint32` | — |
-| `pMinor` | `@c.drwav_uint32` | — |
-| `pRevision` | `@c.drwav_uint32` | — |
+| `pMajor` | `@drwav_uint32` | — |
+| `pMinor` | `@drwav_uint32` | — |
+| `pRevision` | `@drwav_uint32` | — |
 
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
@@ -2860,7 +2992,7 @@ Flags to pass into drwav_init_ex(), etc.
 
 **Native result:** `void`.
 
-**Call shape [`drwav_version`](../audio.lm2#L3662):**
+**Call shape [`drwav_version`](../audio.lm2#L4443):**
 
 ```lm2
 audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
@@ -2878,13 +3010,15 @@ Source: [dr_wav.h:290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 DRWAV_API const char * drwav_version_string ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`drwav_version_string`](../audio.lm2#L3626):**
+**Call shape [`drwav_version_string`](../audio.lm2#L4332):**
 
 ```lm2
 audio\dr_wav\drwav_version_string()
@@ -2904,9 +3038,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2921,7 +3057,7 @@ little-endian. Use drwav_write_raw() to write raw audio data without performing 
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_write_pcm_frames`](../audio.lm2#L2786):**
+**Call shape [`drwav_write_pcm_frames`](../audio.lm2#L3753):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
@@ -2939,9 +3075,11 @@ Source: [dr_wav.h:1115](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2949,7 +3087,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_be ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_write_pcm_frames_be`](../audio.lm2#L2793):**
+**Call shape [`drwav_write_pcm_frames_be`](../audio.lm2#L3760):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames_be(input_pWav input_framesToWrite input_pData)
@@ -2969,9 +3107,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
-| `framesToWrite` | `c.drwav_uint64` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pWav` | `@drwav` | — |
+| `framesToWrite` | `drwav_uint64` | — |
+| `pData` | `const_void_ptr` | — |
+
+**LMX result type:** `drwav_uint64`.
 
 ```c
 DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
@@ -2979,7 +3119,7 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames_le ( drwav * pWav , drwav_uint64 f
 
 **Native result:** `drwav_uint64`.
 
-**Call shape [`drwav_write_pcm_frames_le`](../audio.lm2#L2800):**
+**Call shape [`drwav_write_pcm_frames_le`](../audio.lm2#L3767):**
 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pData)
@@ -2999,9 +3139,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pWav` | `@c.drwav` | — |
+| `pWav` | `@drwav` | — |
 | `bytesToWrite` | `size_t` | — |
-| `pData` | `c.lmx_media_dr_wav_readonly_void_6a23e8ab77` | — |
+| `pData` | `const_void_ptr` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
@@ -3013,7 +3155,7 @@ Returns the number of bytes actually written. If this differs from bytesToWrite,
 
 **Native result:** `size_t`.
 
-**Call shape [`drwav_write_raw`](../audio.lm2#L3521):**
+**Call shape [`drwav_write_raw`](../audio.lm2#L4227):**
 
 ```lm2
 audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)

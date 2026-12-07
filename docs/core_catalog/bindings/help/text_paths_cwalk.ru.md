@@ -13,10 +13,12 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Исходный путь, который будет использоваться для измененного пути. |
-| `new_basename` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новое базовое имя, которое заменит старое. |
+| `path` | `const_char_ptr` | Исходный путь, который будет использоваться для измененного пути. |
+| `new_basename` | `const_char_ptr` | Новое базовое имя, которое заменит старое. |
 | `buffer` | `@char` | buffer, в который будет записан измененный путь. |
 | `buffer_size` | `size_t` | Размер buffer результатов, в который записывается измененный путь. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * new_basename , char * buffer , size_t buffer_size )
@@ -28,7 +30,7 @@ CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * ne
 
 **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
-**Форма вызова [`cwk_path_change_basename`](../os.lm2#L4989):**
+**Форма вызова [`cwk_path_change_basename`](../os.lm2#L6196):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
@@ -46,10 +48,12 @@ os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffe
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет использоваться для внесения изменений. |
-| `new_extension` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Расширение, которое будет помещено в новый путь. |
+| `path` | `const_char_ptr` | Путь, который будет использоваться для внесения изменений. |
+| `new_extension` | `const_char_ptr` | Расширение, которое будет помещено в новый путь. |
 | `buffer` | `@char` | output buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер output buffer, в который будет записан результат. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * new_extension , char * buffer , size_t buffer_size )
@@ -61,7 +65,7 @@ CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * n
 
 **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
-**Форма вызова [`cwk_path_change_extension`](../os.lm2#L5006):**
+**Форма вызова [`cwk_path_change_extension`](../os.lm2#L6213):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
@@ -79,10 +83,12 @@ os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Исходный путь, который получит новый корень. |
-| `new_root` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новый корень, который будет помещен в путь. |
+| `path` | `const_char_ptr` | Исходный путь, который получит новый корень. |
+| `new_root` | `const_char_ptr` | Новый корень, который будет помещен в путь. |
 | `buffer` | `@char` | output buffer, в который записывается результат. |
 | `buffer_size` | `size_t` | Размер output buffer, в который записывается результат. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_root , char * buffer , size_t buffer_size )
@@ -95,7 +101,7 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 
 **Результат:** Возвращает общее количество символов нового пути.
 
-**Форма вызова [`cwk_path_change_root`](../os.lm2#L5023):**
+**Форма вызова [`cwk_path_change_root`](../os.lm2#L6230):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
@@ -113,10 +119,12 @@ os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет модификатором. |
-| `value` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Новое содержание сегмента. |
+| `segment` | `@struct_cwk_segment` | Сегмент, который будет модификатором. |
+| `value` | `const_char_ptr` | Новое содержание сегмента. |
 | `buffer` | `@char` | buffer, в который будет записан измененный путь. |
 | `buffer_size` | `size_t` | Размер output buffer. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const char * value , char * buffer , size_t buffer_size )
@@ -128,7 +136,7 @@ CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const
 
 **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
-**Форма вызова [`cwk_path_change_segment`](../os.lm2#L5143):**
+**Форма вызова [`cwk_path_change_segment`](../os.lm2#L6321):**
 
 ```lm2
 os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
@@ -146,10 +154,12 @@ os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Абсолютный базовый путь, к которому будет применен относительный путь. |
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Относительный путь, который будет применен к базовому пути. |
+| `base` | `const_char_ptr` | Абсолютный базовый путь, к которому будет применен относительный путь. |
+| `path` | `const_char_ptr` | Относительный путь, который будет применен к базовому пути. |
 | `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path , char * buffer , size_t buffer_size )
@@ -161,7 +171,7 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 
 **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
-**Форма вызова [`cwk_path_get_absolute`](../os.lm2#L4955):**
+**Форма вызова [`cwk_path_get_absolute`](../os.lm2#L6162):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
@@ -179,8 +189,8 @@ os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buf
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
-| `basename` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | Вывод pointer базового имени. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+| `basename` | `const_char_ptr_ptr` | Вывод pointer базового имени. |
 | `length` | `@size_t` | Вывод длины базового имени. Это значение может быть нулевым, если оно не требуется. |
 
 ```c
@@ -191,9 +201,9 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 
 Эта function получает базовое имя пути к файлу. pointer на начало базового имени будет возвращен через parameter basename. Этот pointer будет расположен на первой букве после разделителя. Длина пути к файлу будет возвращена через parameter длины. Длина будет равна нулю, а базовое имя — NULL, если базовое имя недоступно.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwk_path_get_basename`](../os.lm2#L5059):**
+**Форма вызова [`cwk_path_get_basename`](../os.lm2#L6112):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
@@ -211,7 +221,7 @@ os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
 | `length` | `@size_t` | Длина имени каталога. |
 
 ```c
@@ -222,9 +232,9 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 
 Эта function определяет имя каталога пути к файлу и возвращает длину, до которой символ считается его частью. Если имя каталога не найдено, длина будет равна нулю. Начало имени каталога всегда равно отправленному pointer пути.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwk_path_get_dirname`](../os.lm2#L5102):**
+**Форма вызова [`cwk_path_get_dirname`](../os.lm2#L6274):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_dirname(input_path input_length)
@@ -242,9 +252,11 @@ os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
-| `extension` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | Вывод pointer расширения. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+| `extension` | `const_char_ptr_ptr` | Вывод pointer расширения. |
 | `length` | `@size_t` | Вывод длины расширения. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * extension , size_t * length )
@@ -256,7 +268,7 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 
 **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
-**Форма вызова [`cwk_path_get_extension`](../os.lm2#L5074):**
+**Форма вызова [`cwk_path_get_extension`](../os.lm2#L6127):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
@@ -274,8 +286,10 @@ os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
-| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет извлечен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+| `segment` | `@struct_cwk_segment` | Сегмент, который будет извлечен. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segment * segment )
@@ -287,7 +301,7 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-**Форма вызова [`cwk_path_get_first_segment`](../os.lm2#L5037):**
+**Форма вызова [`cwk_path_get_first_segment`](../os.lm2#L6295):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
@@ -305,8 +319,10 @@ os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path_base` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Базовый путь, который будет сравниваться с другим путем. |
-| `path_other` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Другой путь, который будет сравниваться с базовым путем. |
+| `path_base` | `const_char_ptr` | Базовый путь, который будет сравниваться с другим путем. |
+| `path_other` | `const_char_ptr` | Другой путь, который будет сравниваться с базовым путем. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const char * path_other )
@@ -318,7 +334,7 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 
 **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
-**Форма вызова [`cwk_path_get_intersection`](../os.lm2#L4842):**
+**Форма вызова [`cwk_path_get_intersection`](../os.lm2#L6011):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
@@ -336,8 +352,10 @@ os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
-| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Сегмент, который будет извлечен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+| `segment` | `@struct_cwk_segment` | Сегмент, который будет извлечен. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segment * segment )
@@ -349,7 +367,7 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
-**Форма вызова [`cwk_path_get_last_segment`](../os.lm2#L5045):**
+**Форма вызова [`cwk_path_get_last_segment`](../os.lm2#L6303):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
@@ -367,7 +385,9 @@ os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Текущий сегмент, который будет переведен на следующий. |
+| `segment` | `@struct_cwk_segment` | Текущий сегмент, который будет переведен на следующий. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
@@ -379,7 +399,7 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 
 **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
-**Форма вызова [`cwk_path_get_next_segment`](../os.lm2#L4913):**
+**Форма вызова [`cwk_path_get_next_segment`](../os.lm2#L6356):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_next_segment(input_segment)
@@ -397,7 +417,9 @@ os\path\cwalk\cwk_path_get_next_segment(input_segment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `c.lmx_text_paths_cwalk_struct_cwk_segment_f2be711500` | Текущий сегмент, который будет перенесен на предыдущий. |
+| `segment` | `@struct_cwk_segment` | Текущий сегмент, который будет перенесен на предыдущий. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
@@ -409,7 +431,7 @@ CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 
 **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
-**Форма вызова [`cwk_path_get_previous_segment`](../os.lm2#L4920):**
+**Форма вызова [`cwk_path_get_previous_segment`](../os.lm2#L6363):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_previous_segment(input_segment)
@@ -427,10 +449,12 @@ os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base_directory` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Базовый путь, с которого начнется относительный путь. |
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Целевой путь, на который будет указывать относительный путь. |
+| `base_directory` | `const_char_ptr` | Базовый путь, с которого начнется относительный путь. |
+| `path` | `const_char_ptr` | Целевой путь, на который будет указывать относительный путь. |
 | `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const char * path , char * buffer , size_t buffer_size )
@@ -442,7 +466,7 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 
 **Результат:** Возвращает общее количество символов полного пути.
 
-**Форма вызова [`cwk_path_get_relative`](../os.lm2#L4938):**
+**Форма вызова [`cwk_path_get_relative`](../os.lm2#L6145):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
@@ -460,7 +484,7 @@ os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
 | `length` | `@size_t` | Вывод длины корня. |
 
 ```c
@@ -471,9 +495,9 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 
 Эта function определяет корень пути, находя его длину. Корень всегда начинается с указанного пути. Если путь не имеет корня, длина будет равна нулю.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwk_path_get_root`](../os.lm2#L5109):**
+**Форма вызова [`cwk_path_get_root`](../os.lm2#L6281):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_root(input_path input_length)
@@ -491,7 +515,9 @@ os\path\cwalk\cwk_path_get_root(input_path input_length)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `segment` | `c.lmx_text_paths_cwalk_readonly_struct_cwk_segment_6250865533` | Сегмент, который будет проверен. |
+| `segment` | `@const_struct_cwk_segment` | Сегмент, который будет проверен. |
+
+**Тип результата LMX:** `enum_cwk_segment_type`.
 
 ```c
 CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_segment * segment )
@@ -503,7 +529,7 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 
 **Результат:** Возвращает type сегмента.
 
-**Форма вызова [`cwk_path_get_segment_type`](../os.lm2#L4901):**
+**Форма вызова [`cwk_path_get_segment_type`](../os.lm2#L6344):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_segment_type(input_segment)
@@ -521,6 +547,8 @@ os\path\cwalk\cwk_path_get_segment_type(input_segment)
 
 Без аргументов.
 
+**Тип результата LMX:** `enum_cwk_path_style`.
+
 ```c
 CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 ```
@@ -531,7 +559,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 
 **Результат:** Возвращает текущую конфигурацию стиля пути.
 
-**Форма вызова [`cwk_path_get_style`](../os.lm2#L5154):**
+**Форма вызова [`cwk_path_get_style`](../os.lm2#L6332):**
 
 ```lm2
 os\path\cwalk\cwk_path_get_style()
@@ -549,7 +577,9 @@ os\path\cwalk\cwk_path_get_style()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+
+**Тип результата LMX:** `enum_cwk_path_style`.
 
 ```c
 CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
@@ -561,7 +591,7 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 
 **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
-**Форма вызова [`cwk_path_guess_style`](../os.lm2#L4878):**
+**Форма вызова [`cwk_path_guess_style`](../os.lm2#L6022):**
 
 ```lm2
 os\path\cwalk\cwk_path_guess_style(input_path)
@@ -579,7 +609,9 @@ os\path\cwalk\cwk_path_guess_style(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверен. |
+| `path` | `const_char_ptr` | Путь, который будет проверен. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
@@ -592,7 +624,7 @@ CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 
 **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
-**Форма вызова [`cwk_path_has_extension`](../os.lm2#L4853):**
+**Форма вызова [`cwk_path_has_extension`](../os.lm2#L6033):**
 
 ```lm2
 os\path\cwalk\cwk_path_has_extension(input_path)
@@ -610,7 +642,9 @@ os\path\cwalk\cwk_path_has_extension(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверяться. |
+| `path` | `const_char_ptr` | Путь, который будет проверяться. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
@@ -622,7 +656,7 @@ CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 
 **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
-**Форма вызова [`cwk_path_is_absolute`](../os.lm2#L4860):**
+**Форма вызова [`cwk_path_is_absolute`](../os.lm2#L6040):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_absolute(input_path)
@@ -640,7 +674,9 @@ os\path\cwalk\cwk_path_is_absolute(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет проверяться. |
+| `path` | `const_char_ptr` | Путь, который будет проверяться. |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
@@ -652,7 +688,7 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 
 **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
-**Форма вызова [`cwk_path_is_relative`](../os.lm2#L4867):**
+**Форма вызова [`cwk_path_is_relative`](../os.lm2#L6047):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_relative(input_path)
@@ -670,7 +706,9 @@ os\path\cwalk\cwk_path_is_relative(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
@@ -682,7 +720,7 @@ CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 
 **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
-**Форма вызова [`cwk_path_is_separator`](../os.lm2#L4889):**
+**Форма вызова [`cwk_path_is_separator`](../os.lm2#L6058):**
 
 ```lm2
 os\path\cwalk\cwk_path_is_separator(input_str)
@@ -700,10 +738,12 @@ os\path\cwalk\cwk_path_is_separator(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path_a` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Первый путь, который приходит первым. |
-| `path_b` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Второй путь, следующий за первым. |
+| `path_a` | `const_char_ptr` | Первый путь, который приходит первым. |
+| `path_b` | `const_char_ptr` | Второй путь, следующий за первым. |
 | `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , char * buffer , size_t buffer_size )
@@ -715,7 +755,7 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-**Форма вызова [`cwk_path_join`](../os.lm2#L4972):**
+**Форма вызова [`cwk_path_join`](../os.lm2#L6179):**
 
 ```lm2
 os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
@@ -733,9 +773,11 @@ os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `paths` | `c.lmx_text_paths_cwalk_readonly_char_a1e5e4b02c` | array путей, которые будут соединены. |
+| `paths` | `const_char_ptr_ptr` | array путей, которые будут соединены. |
 | `buffer` | `@char` | buffer, в который будет записан результат. |
 | `buffer_size` | `size_t` | Размер buffer результатов. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer , size_t buffer_size )
@@ -747,7 +789,7 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
-**Форма вызова [`cwk_path_join_multiple`](../os.lm2#L5125):**
+**Форма вызова [`cwk_path_join_multiple`](../os.lm2#L6246):**
 
 ```lm2
 os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
@@ -765,9 +807,11 @@ os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_text_paths_cwalk_readonly_char_32b77d4d53` | Путь, который будет нормализован. |
+| `path` | `const_char_ptr` | Путь, который будет нормализован. |
 | `buffer` | `@char` | buffer, в который записывается новый путь. |
 | `buffer_size` | `size_t` | Размер buffer. |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_t buffer_size )
@@ -785,7 +829,7 @@ CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_
 
 **Результат:** Размер полного нормализованного пути, если он не был усечен.
 
-**Форма вызова [`cwk_path_normalize`](../os.lm2#L5090):**
+**Форма вызова [`cwk_path_normalize`](../os.lm2#L6262):**
 
 ```lm2
 os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
@@ -803,7 +847,7 @@ os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `style` | `c.lmx_text_paths_cwalk_enum_cwk_path_style_6efb9a015f` | Стиль, который будет использоваться в дальнейшем. |
+| `style` | `enum_cwk_path_style` | Стиль, который будет использоваться в дальнейшем. |
 
 ```c
 CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
@@ -816,9 +860,9 @@ CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
 CWK_STYLE_WINDOWS: используйте обратную косую черту в качестве разделителя и тома для корня.
 CWK_STYLE_UNIX: используйте косую черту в качестве разделителя и косую черту для корня.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cwk_path_set_style`](../os.lm2#L4828):**
+**Форма вызова [`cwk_path_set_style`](../os.lm2#L6088):**
 
 ```lm2
 os\path\cwalk\cwk_path_set_style(input_style)

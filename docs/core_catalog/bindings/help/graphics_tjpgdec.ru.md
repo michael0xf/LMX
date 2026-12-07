@@ -13,17 +13,19 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jd` | `@c.JDEC` | Инициализированный decompression object. |
-| `outfunc` | `c.lmx_graphics_tjpgdec_int_JDEC_void_JRECT_5fd10576d8` | Функция вывода RGB. |
-| `scale` | `c.uint8_t` | Output de-scaling factor от 0 до 3. |
+| `jd` | `@JDEC` | Инициализированный decompression object. |
+| `outfunc` | `jd_decomp_outfunc_callback` | Функция вывода RGB. |
+| `scale` | `uint8_t` | Output de-scaling factor от 0 до 3. |
+
+**Тип результата LMX:** `JRESULT`.
 
 ```c
 JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) , uint8_t scale )
 ```
 
-**Native result:** `JRESULT`.
+**Нативный результат:** `JRESULT`.
 
-**Форма вызова [`jd_decomp`](../image.lm2#L73375):**
+**Форма вызова [`jd_decomp`](../image.lm2#L83265):**
 
 ```lm2
 image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
@@ -41,11 +43,13 @@ image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `jd` | `@c.JDEC` | Пустой decompressor object. |
-| `infunc` | `c.lmx_graphics_tjpgdec_size_t_JDEC_uint8_t_size_t_cf2deaacdf` | Функция чтения JPEG stream. |
+| `jd` | `@JDEC` | Пустой decompressor object. |
+| `infunc` | `jd_prepare_infunc_callback` | Функция чтения JPEG stream. |
 | `pool` | `@` | Working buffer сессии decompression. |
 | `sz_pool` | `size_t` | Размер working buffer. |
 | `dev` | `@` | I/O device identifier сессии. |
+
+**Тип результата LMX:** `JRESULT`.
 
 ```c
 JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )
@@ -53,9 +57,9 @@ JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size
 
 function TJpgDec API
 
-**Native result:** `JRESULT`.
+**Нативный результат:** `JRESULT`.
 
-**Форма вызова [`jd_prepare`](../image.lm2#L73394):**
+**Форма вызова [`jd_prepare`](../image.lm2#L83284):**
 
 ```lm2
 image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)

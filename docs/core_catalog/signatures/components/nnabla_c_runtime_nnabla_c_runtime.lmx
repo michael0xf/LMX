@@ -17,230 +17,230 @@ C99SignatureData_nnabla_c_runtime_nnabla_c_runtime:
 
 C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
     Facades:
-        allocate_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_abs :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_add2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_add_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_average_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_batch_matmul :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_batch_normalization :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_connect_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_connect_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_tanh :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_weight_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_weight_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_celu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_concatenate :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_crelu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_deconvolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_depthwise_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_div2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_dropout :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_elu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_exp :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_flip :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_identity :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_leaky_relu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_log :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_matrix_diag :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_matrix_diag_part :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_max_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_maximum2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_maximum_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_mean_subtraction :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_minimum2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_minimum_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_mul2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_mul_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_pad :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_pow2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_prelu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_r_div_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_r_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_r_sub_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_relu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_reshape :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_round :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_selu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_shift :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sign :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_slice :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_softmax :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_split :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_stack :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sub2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sum :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sum_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_swish :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_tanh :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_transpose :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_unpooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        lmx_nnabla_initialize_nnb :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_ref__size_t\context_data_size_to_int
-        lmx_nnabla_validate_nnb :: ml\nnabla\nnabla_c_runtime\mixed_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a_size_t\data_size_to_int
-        rt_add_callback :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_c_nn_function_type_t_c_lmx_nnabla_c_runti_b2746e061273\context_type_allocate_local_context_to_c_rt_return_value_t
-        rt_allocate_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_c_runtime_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_forward :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_free_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_initialize_context :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_ref_c_nn_network_t\context_network_to_c_rt_return_value_t
-        rt_input_buffer :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_
-        rt_input_dimension :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_input_shape :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
-        rt_input_size :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_input_variable :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_c_nn_variable_t
-        rt_nnabla_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_nnb_revision :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_nnb_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f
-        rt_num_of_input :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_int
-        rt_num_of_output :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_int
-        rt_output_buffer :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_
-        rt_output_dimension :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_output_shape :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
-        rt_output_size :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_output_variable :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_c_nn_variable_t
-        rt_set_free :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4\user_free_to_void
-        rt_set_malloc :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94\user_malloc_to_void
-        rt_set_variable_free :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4\user_free_to_void
-        rt_set_variable_malloc :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94\user_malloc_to_void
+        allocate_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_abs :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_add2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_add_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_average_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_batch_matmul :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_batch_normalization :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_connect_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_connect_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_tanh :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_weight_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_weight_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_celu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_concatenate :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_crelu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_deconvolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_depthwise_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_div2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_dropout :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_elu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_exp :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_flip :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_identity :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_leaky_relu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_log :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_matrix_diag :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_matrix_diag_part :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_max_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_maximum2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_maximum_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_mean_subtraction :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_minimum2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_minimum_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_mul2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_mul_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_pad :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_pow2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_prelu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_r_div_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_r_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_r_sub_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_relu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_reshape :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_round :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_selu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_shift :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sign :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_slice :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_softmax :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_split :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_stack :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sub2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sum :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sum_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_swish :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_tanh :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_transpose :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_unpooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        lmx_nnabla_initialize_nnb :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_ref__size_t\context_data_size_to_int
+        lmx_nnabla_validate_nnb :: ml\nnabla\nnabla_c_runtime\mixed_const_void_ptr_size_t\data_size_to_int
+        rt_add_callback :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_nn_function_type_t_lmx_nnabla_rt_add_callba_a89a3161e317\context_type_allocate_local_context_to_rt_return_value_t
+        rt_allocate_context :: ml\nnabla\nnabla_c_runtime\ref_rt_context_pointer\context_to_rt_return_value_t
+        rt_c_runtime_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_forward :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_rt_return_value_t
+        rt_free_context :: ml\nnabla\nnabla_c_runtime\ref_rt_context_pointer\context_to_rt_return_value_t
+        rt_initialize_context :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_ref_nn_network_t\context_network_to_rt_return_value_t
+        rt_input_buffer :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_
+        rt_input_dimension :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_input_shape :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
+        rt_input_size :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_input_variable :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_nn_variable_t
+        rt_nnabla_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_nnb_revision :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_nnb_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_int
+        rt_num_of_input :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_int
+        rt_num_of_output :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_int
+        rt_output_buffer :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_
+        rt_output_dimension :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_output_shape :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
+        rt_output_size :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_output_variable :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_nn_variable_t
+        rt_set_free :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_free_user_free_callback_arguments\user_free_to_void
+        rt_set_malloc :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_malloc_user_malloc_callback_arguments\user_malloc_to_void
+        rt_set_variable_free :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_variable_free_user_free_callback_arguments\user_free_to_void
+        rt_set_variable_malloc :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_variable_malloc_user_malloc_callback_arguments\user_malloc_to_void
     Native:
-        allocate_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_absolute_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_acos_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_acosh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_adaptive_separable_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_add_n_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_affine_grid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_arange_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_asin_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_asinh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -248,22 +248,22 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_atan2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_atan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_atanh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_batch_cholesky_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_batch_det_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_batch_inv_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_batch_logdet_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_bc_add2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_binary_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_binary_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_bit_shift_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_bool_fill_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_bool_gather_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -272,36 +272,36 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_broadcast_to_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_categorical_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_ceil_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_clip_grad_by_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_clip_grad_by_value_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_confusion_matrix_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_constant_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_cos_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_cosh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_cumprod_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_cumsum_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_deformable_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_depthwise_deconvolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_dequantize_linear_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_embed_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_epsilon_insensitive_loss_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_equal_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_equal_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_erf_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_eye_like_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_fft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_fixed_point_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_floor_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_fused_batch_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_fused_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -318,7 +318,7 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_hard_sigmoid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_hard_tanh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_huber_loss_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_ifft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_image_augmentation_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_inq_affine_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -330,13 +330,13 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_istft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_kl_multinomial_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_layer_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_less_equal_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_less_equal_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_less_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_less_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_linspace_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_log_sigmoid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_log_softmax_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_logical_and_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -347,25 +347,25 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_logical_xor_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_logical_xor_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_lstm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_max_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_max_pooling_backward_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_mean_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_meshgrid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_min_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_min_max_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_mish_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_mod2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_mul_n_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_nms_detection2d_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_nonzero_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -376,19 +376,19 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_onnx_non_max_suppression_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_onnx_resize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_pack_padded_sequence_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_pad_packed_sequence_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_patch_correlation_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_pow2_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_prod_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_prune_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_quantize_linear_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_rand_beta_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_rand_binomial_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_rand_gamma_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -403,70 +403,70 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         allocate_reduce_mean_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_reduce_sum_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_relu6_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_reset_inf_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_reset_nan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_rnn_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_roi_align_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_scatter_add_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_scatter_nd_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_searchsorted_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_shape_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_sigmoid_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_sin_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_sinc_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_sinh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_sink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_softmax_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_softplus_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_softsign_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_sort_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_spectral_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_squared_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_stft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        allocate_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        allocate_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_sync_batch_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_tan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_tanh_shrink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_tensor_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_tile_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_top_k_data_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_top_k_grad_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_top_n_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_trilu_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_unique_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_unlink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        allocate_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        allocate_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         allocate_vat_noise_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_warp_by_flow_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_warp_by_grid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_weight_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_weight_standardization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         allocate_where_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_abs :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_abs :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_absolute_error :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_acos :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_acosh :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_adaptive_separable_convolution :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_add2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_add2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_add_n :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_add_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_add_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_affine_grid :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_arange :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_asin :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -475,22 +475,22 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_atan :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_atan2 :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_atanh :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_average_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_average_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_batch_cholesky :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_batch_det :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_batch_inv :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_batch_logdet :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_batch_matmul :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_batch_normalization :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_batch_matmul :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_batch_normalization :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_bc_add2 :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_binary_connect_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_connect_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_binary_connect_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_connect_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_binary_cross_entropy :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_binary_error :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_binary_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_tanh :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_weight_affine :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_binary_weight_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_binary_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_tanh :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_weight_affine :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_binary_weight_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_bit_shift :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_bool_fill :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_bool_gather :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -499,36 +499,36 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_broadcast_to :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_categorical_cross_entropy :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_ceil :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_celu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_celu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_clip_grad_by_norm :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_clip_grad_by_value :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_concatenate :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_concatenate :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_confusion_matrix :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_constant :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_cos :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_cosh :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_crelu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_crelu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_cumprod :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_cumsum :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_deconvolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_deconvolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_deformable_convolution :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_depthwise_convolution :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_depthwise_convolution :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_depthwise_deconvolution :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_dequantize_linear :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_div2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_dropout :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_elu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_div2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_dropout :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_elu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_embed :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_epsilon_insensitive_loss :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_equal :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_equal_scalar :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_erf :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_exp :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_exp :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_eye_like :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_fft :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_fixed_point_quantize :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_flip :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_flip :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_floor :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_fused_batch_normalization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_fused_convolution :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -545,7 +545,7 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_hard_sigmoid :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_hard_tanh :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_huber_loss :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_identity :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_identity :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_ifft :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_image_augmentation :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_inq_affine :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -557,13 +557,13 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_istft :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_kl_multinomial :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_layer_normalization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_leaky_relu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_leaky_relu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_less :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_less_equal :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_less_equal_scalar :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_less_scalar :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_linspace :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_log :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_log :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_log_sigmoid :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_log_softmax :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_logical_and :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -574,25 +574,25 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_logical_xor :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_logical_xor_scalar :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_lstm :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_matrix_diag :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_matrix_diag_part :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_matrix_diag :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_matrix_diag_part :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_max :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_max_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_max_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_max_pooling_backward :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_maximum2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_maximum_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_maximum2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_maximum_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_mean :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_mean_subtraction :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_mean_subtraction :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_meshgrid :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_min :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_min_max_quantize :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_minimum2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_minimum_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_minimum2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_minimum_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_mish :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_mod2 :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_mul2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_mul2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_mul_n :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_mul_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_mul_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_nms_detection2d :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_nonzero :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_norm :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -603,19 +603,19 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_onnx_non_max_suppression :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_onnx_resize :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_pack_padded_sequence :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_pad :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_pad :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_pad_packed_sequence :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_patch_correlation :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_pow2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_pow2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_pow2_quantize :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_prelu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_prelu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_prod :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_prune :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_quantize_linear :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_r_div_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_r_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_r_sub_scalar :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_r_div_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_r_pow_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_r_sub_scalar :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_rand :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_rand_beta :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_rand_binomial :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -629,72 +629,72 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         exec_random_shift :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_reduce_mean :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_reduce_sum :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_relu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_relu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_relu6 :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_reset_inf :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_reset_nan :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_reshape :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_reshape :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_rnn :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_roi_align :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_round :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_round :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_scatter_add :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_scatter_nd :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_searchsorted :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_selu :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_selu :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_shape :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_shift :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_shift :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sigmoid :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_sigmoid_cross_entropy :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_sign :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_sign :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_sin :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_sinc :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_sinh :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_sink :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_slice :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_softmax :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_slice :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_softmax :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_softmax_cross_entropy :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_softplus :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_softsign :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_sort :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_spectral_norm :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_split :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_split :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_squared_error :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_stack :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_stack :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_stft :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_sub2 :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sum :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_sum_pooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        exec_swish :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_sub2 :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sum :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_sum_pooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        exec_swish :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_sync_batch_normalization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_tan :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_tanh :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_tanh :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_tanh_shrink :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_tensor_normalization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_tile :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_top_k_data :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_top_k_grad :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_top_n_error :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_transpose :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_transpose :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_trilu :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_unique :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_unlink :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        exec_unpooling :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        exec_unpooling :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         exec_vat_noise :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_warp_by_flow :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_warp_by_grid :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_weight_normalization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_weight_standardization :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         exec_where :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_abs_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_absolute_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_acos_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_acosh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_adaptive_separable_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_add2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_add_n_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_add_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_affine_grid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_arange_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_asin_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_asinh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -702,22 +702,22 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_atan2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_atan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_atanh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_average_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_batch_cholesky_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_batch_det_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_batch_inv_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_batch_logdet_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_batch_matmul_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_batch_normalization_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_bc_add2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_binary_connect_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_connect_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_binary_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_binary_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_binary_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_weight_affine_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_binary_weight_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_bit_shift_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_bool_fill_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_bool_gather_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -726,36 +726,36 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_broadcast_to_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_categorical_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_ceil_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_celu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_clip_grad_by_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_clip_grad_by_value_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_concatenate_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_confusion_matrix_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_constant_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_cos_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_cosh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_crelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_cumprod_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_cumsum_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_deconvolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_deformable_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_depthwise_convolution_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_depthwise_deconvolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_dequantize_linear_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_div2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_dropout_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_elu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_embed_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_epsilon_insensitive_loss_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_equal_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_equal_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_erf_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_exp_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_eye_like_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_fft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_fixed_point_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_flip_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_floor_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_fused_batch_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_fused_convolution_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -772,7 +772,7 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_hard_sigmoid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_hard_tanh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_huber_loss_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_identity_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_ifft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_image_augmentation_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_inq_affine_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -784,13 +784,13 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_istft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_kl_multinomial_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_layer_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_leaky_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_less_equal_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_less_equal_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_less_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_less_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_linspace_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_log_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_log_sigmoid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_log_softmax_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_logical_and_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -801,25 +801,25 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_logical_xor_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_logical_xor_scalar_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_lstm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_matrix_diag_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_matrix_diag_part_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_max_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_max_pooling_backward_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_max_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_maximum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_maximum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_mean_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_mean_subtraction_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_meshgrid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_min_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_min_max_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_minimum2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_minimum_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_mish_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_mod2_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_mul2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_mul_n_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_mul_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_nms_detection2d_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_nonzero_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -830,19 +830,19 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_onnx_non_max_suppression_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_onnx_resize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_pack_padded_sequence_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_pad_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_pad_packed_sequence_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_patch_correlation_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_pow2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_pow2_quantize_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_prelu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_prod_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_prune_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_quantize_linear_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_r_div_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_r_pow_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_r_sub_scalar_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_rand_beta_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_rand_binomial_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_rand_gamma_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
@@ -857,88 +857,88 @@ C99Signatures_nnabla_c_runtime_nnabla_c_runtime:
         free_reduce_mean_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_reduce_sum_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_relu6_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_relu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_reset_inf_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_reset_nan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_reshape_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_rnn_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_roi_align_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_round_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_scatter_add_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_scatter_nd_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_searchsorted_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_selu_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_shape_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_shift_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_sigmoid_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_sigmoid_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sign_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_sin_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_sinc_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_sinh_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_sink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_slice_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_softmax_cross_entropy_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_softmax_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_softplus_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_softsign_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_sort_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_spectral_norm_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_split_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_squared_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_stack_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_stft_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
-        free_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_sub2_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sum_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_sum_pooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
+        free_swish_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_sync_batch_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_tan_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_tanh_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_tanh_shrink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_tensor_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_tile_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_top_k_data_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_top_k_grad_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_top_n_error_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_transpose_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_trilu_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_unique_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_unlink_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        free_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_function_t\f_to_c_rt_function_error_t
+        free_unpooling_local_context :: ml\nnabla\nnabla_c_runtime\ref_rt_function_t\f_to_rt_function_error_t
         free_vat_noise_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_warp_by_flow_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_warp_by_grid_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_weight_normalization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_weight_standardization_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_where_local_context :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
-        lmx_nnabla_initialize_nnb :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_ref__size_t\context_data_size_to_int
-        lmx_nnabla_validate_nnb :: ml\nnabla\nnabla_c_runtime\mixed_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_void_8f837bc70a_size_t\data_size_to_int
-        rt_add_callback :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_c_nn_function_type_t_c_lmx_nnabla_c_runti_b2746e061273\context_type_allocate_local_context_to_c_rt_return_value_t
-        rt_allocate_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_c_runtime_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_forward :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_free_context :: ml\nnabla\nnabla_c_runtime\ref_c_rt_context_pointer\context_to_c_rt_return_value_t
-        rt_initialize_context :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_ref_c_nn_network_t\context_network_to_c_rt_return_value_t
-        rt_input_buffer :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_
-        rt_input_dimension :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_input_shape :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
-        rt_input_size :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_input_variable :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_c_nn_variable_t
-        rt_nnabla_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_nnb_revision :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_char_const_849be614ea
-        rt_nnb_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_c_lmx_nnabla_c_runtime_nnabla_c_runtime_readonly_int_dc717f0d8f
-        rt_num_of_input :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_int
-        rt_num_of_output :: ml\nnabla\nnabla_c_runtime\c_rt_context_pointer\context_to_int
-        rt_output_buffer :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_
-        rt_output_dimension :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_output_shape :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
-        rt_output_size :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_int
-        rt_output_variable :: ml\nnabla\nnabla_c_runtime\mixed_c_rt_context_pointer_size_t\context_index_to_ref_c_nn_variable_t
-        rt_set_free :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4\user_free_to_void
-        rt_set_malloc :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94\user_malloc_to_void
-        rt_set_variable_free :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_void_ptr_1fb56710c4\user_free_to_void
-        rt_set_variable_malloc :: ml\nnabla\nnabla_c_runtime\c_lmx_nnabla_c_runtime_nnabla_c_runtime_void_size_t_size_a4aad7ab94\user_malloc_to_void
+        lmx_nnabla_initialize_nnb :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_ref__size_t\context_data_size_to_int
+        lmx_nnabla_validate_nnb :: ml\nnabla\nnabla_c_runtime\mixed_const_void_ptr_size_t\data_size_to_int
+        rt_add_callback :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_nn_function_type_t_lmx_nnabla_rt_add_callba_a89a3161e317\context_type_allocate_local_context_to_rt_return_value_t
+        rt_allocate_context :: ml\nnabla\nnabla_c_runtime\ref_rt_context_pointer\context_to_rt_return_value_t
+        rt_c_runtime_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_forward :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_rt_return_value_t
+        rt_free_context :: ml\nnabla\nnabla_c_runtime\ref_rt_context_pointer\context_to_rt_return_value_t
+        rt_initialize_context :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_ref_nn_network_t\context_network_to_rt_return_value_t
+        rt_input_buffer :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_
+        rt_input_dimension :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_input_shape :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
+        rt_input_size :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_input_variable :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_nn_variable_t
+        rt_nnabla_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_nnb_revision :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_char_ptr_const
+        rt_nnb_version :: ml\nnabla\nnabla_c_runtime\none\empty_to_const_int
+        rt_num_of_input :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_int
+        rt_num_of_output :: ml\nnabla\nnabla_c_runtime\rt_context_pointer_arguments\context_to_int
+        rt_output_buffer :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_
+        rt_output_dimension :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_output_shape :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t_size_t\context_index_shape_index_to_int
+        rt_output_size :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_int
+        rt_output_variable :: ml\nnabla\nnabla_c_runtime\mixed_rt_context_pointer_size_t\context_index_to_ref_nn_variable_t
+        rt_set_free :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_free_user_free_callback_arguments\user_free_to_void
+        rt_set_malloc :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_malloc_user_malloc_callback_arguments\user_malloc_to_void
+        rt_set_variable_free :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_variable_free_user_free_callback_arguments\user_free_to_void
+        rt_set_variable_malloc :: ml\nnabla\nnabla_c_runtime\lmx_nnabla_rt_set_variable_malloc_user_malloc_callback_arguments\user_malloc_to_void
     Callbacks:
         exec_func :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125
         free_local_context_func :: C99SignatureData_nnabla_c_runtime_nnabla_c_runtime\d_c7f1c262be9ac9c6e125

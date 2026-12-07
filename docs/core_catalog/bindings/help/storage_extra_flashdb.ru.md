@@ -13,9 +13,11 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `blob` | `c.fdb_blob_t` | BLOB-object |
-| `value_buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | buffer значений |
+| `blob` | `fdb_blob_t` | BLOB-object |
+| `value_buf` | `const_void_ptr` | buffer значений |
 | `buf_len` | `size_t` | длина buffer |
+
+**Тип результата LMX:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf_len )
@@ -27,7 +29,7 @@ fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf
 
 **Результат:** новый object BLOB-object
 
-**Форма вызова [`fdb_blob_make`](../db.lm2#L13175):**
+**Форма вызова [`fdb_blob_make`](../db.lm2#L16139):**
 
 ```lm2
 db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
@@ -45,8 +47,10 @@ db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_db_t` | object базы данных |
-| `blob` | `c.fdb_blob_t` | BLOB-object |
+| `db` | `fdb_db_t` | object базы данных |
+| `blob` | `fdb_blob_t` | BLOB-object |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
@@ -56,7 +60,7 @@ size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
 
 **Результат:** длина чтения
 
-**Форма вызова [`fdb_blob_read`](../db.lm2#L13189):**
+**Форма вызова [`fdb_blob_read`](../db.lm2#L16153):**
 
 ```lm2
 db\flash\flashdb\fdb_blob_read(input_db input_blob)
@@ -74,9 +78,11 @@ db\flash\flashdb\fdb_blob_read(input_db input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `crc` | `c.uint32_t` | накопленное значение CRC32, при первом вызове должно быть 0 |
-| `buf` | `c.lmx_storage_extra_flashdb_readonly_void_0460b1d34e` | buffer для расчета значения CRC32 для |
+| `crc` | `uint32_t` | накопленное значение CRC32, при первом вызове должно быть 0 |
+| `buf` | `const_void_ptr` | buffer для расчета значения CRC32 для |
 | `size` | `size_t` | byte в buffer |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )
@@ -88,7 +94,7 @@ fdb_utils.c
 
 **Результат:** расчетное значение CRC32
 
-**Форма вызова [`fdb_calc_crc32`](../db.lm2#L13538):**
+**Форма вызова [`fdb_calc_crc32`](../db.lm2#L16502):**
 
 ```lm2
 db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
@@ -106,8 +112,10 @@ db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
@@ -117,7 +125,7 @@ fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kv_del`](../db.lm2#L13294):**
+**Форма вызова [`fdb_kv_del`](../db.lm2#L16195):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_del(input_db input_key)
@@ -135,8 +143,10 @@ db\flash\flashdb\fdb_kv_del(input_db input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
@@ -149,7 +159,7 @@ char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
 примечание: эта function не поддерживается реентерабельно
 Примечание: эта function устарела
 
-**Форма вызова [`fdb_kv_get`](../db.lm2#L13307):**
+**Форма вызова [`fdb_kv_get`](../db.lm2#L16208):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get(input_db input_key)
@@ -167,9 +177,11 @@ db\flash\flashdb\fdb_kv_get(input_db input_key)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
-| `blob` | `c.fdb_blob_t` | BLOB-object |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+| `blob` | `fdb_blob_t` | BLOB-object |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -179,7 +191,7 @@ size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 
 **Результат:** на самом деле получить размер при успешном
 
-**Форма вызова [`fdb_kv_get_blob`](../db.lm2#L13338):**
+**Форма вызова [`fdb_kv_get_blob`](../db.lm2#L16275):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
@@ -197,9 +209,11 @@ db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
-| `kv` | `c.fdb_kv_t` | object KV |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+| `kv` | `fdb_kv_t` | object KV |
+
+**Тип результата LMX:** `fdb_kv_t`.
 
 ```c
 fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
@@ -209,7 +223,7 @@ fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
 
 **Результат:** object KV, если он не NULL
 
-**Форма вызова [`fdb_kv_get_obj`](../db.lm2#L13354):**
+**Форма вызова [`fdb_kv_get_obj`](../db.lm2#L16291):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
@@ -227,8 +241,10 @@ db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `itr` | `c.fdb_kv_iterator_t` | structure iterator |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `itr` | `fdb_kv_iterator_t` | structure iterator |
+
+**Тип результата LMX:** `native_bool`.
 
 ```c
 bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -238,7 +254,7 @@ iterator базы данных KV.
 
 **Результат:** false, если итерация завершена, true, если итерация не завершена.
 
-**Форма вызова [`fdb_kv_iterate`](../db.lm2#L13231):**
+**Форма вызова [`fdb_kv_iterate`](../db.lm2#L16318):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
@@ -256,8 +272,10 @@ db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `itr` | `c.fdb_kv_iterator_t` | structure iterator, которая будет инициализирована |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `itr` | `fdb_kv_iterator_t` | structure iterator, которая будет инициализирована |
+
+**Тип результата LMX:** `fdb_kv_iterator_t`.
 
 ```c
 fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
@@ -267,7 +285,7 @@ fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 
 **Результат:** pointer на инициализированный iterator.
 
-**Форма вызова [`fdb_kv_iterator_init`](../db.lm2#L13244):**
+**Форма вызова [`fdb_kv_iterator_init`](../db.lm2#L16305):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
@@ -285,7 +303,7 @@ db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
+| `db` | `fdb_kvdb_t` | object базы данных |
 
 ```c
 void fdb_kv_print ( fdb_kvdb_t db )
@@ -293,9 +311,9 @@ void fdb_kv_print ( fdb_kvdb_t db )
 
 Распечатайте все KV.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_kv_print`](../db.lm2#L13126):**
+**Форма вызова [`fdb_kv_print`](../db.lm2#L16030):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_print(input_db)
@@ -313,9 +331,11 @@ db\flash\flashdb\fdb_kv_print(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
-| `value` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | Значение KV |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+| `value` | `const_char_ptr` | Значение KV |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
@@ -328,7 +348,7 @@ fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kv_set`](../db.lm2#L13260):**
+**Форма вызова [`fdb_kv_set`](../db.lm2#L16224):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
@@ -346,9 +366,11 @@ db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `key` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | KV имя |
-| `blob` | `c.fdb_blob_t` | BLOB-object |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `key` | `const_char_ptr` | KV имя |
+| `blob` | `fdb_blob_t` | BLOB-object |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
@@ -358,7 +380,7 @@ fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kv_set_blob`](../db.lm2#L13323):**
+**Форма вызова [`fdb_kv_set_blob`](../db.lm2#L16260):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
@@ -376,7 +398,9 @@ db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
+| `db` | `fdb_kvdb_t` | object базы данных |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
@@ -386,7 +410,7 @@ fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kv_set_default`](../db.lm2#L13103):**
+**Форма вызова [`fdb_kv_set_default`](../db.lm2#L16007):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_set_default(input_db)
@@ -404,8 +428,10 @@ db\flash\flashdb\fdb_kv_set_default(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `kv` | `c.fdb_kv_t` | object KV |
-| `blob` | `c.fdb_blob_t` | BLOB-object |
+| `kv` | `fdb_kv_t` | object KV |
+| `blob` | `fdb_blob_t` | BLOB-object |
+
+**Тип результата LMX:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
@@ -415,7 +441,7 @@ fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
 
 **Результат:** новый object BLOB-object
 
-**Форма вызова [`fdb_kv_to_blob`](../db.lm2#L13217):**
+**Форма вызова [`fdb_kv_to_blob`](../db.lm2#L16181):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
@@ -433,7 +459,9 @@ db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
+| `db` | `fdb_kvdb_t` | object базы данных |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
@@ -443,7 +471,7 @@ fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
 
 **Результат:** результат, FDB_NO_ERR: проверьте OK
 
-**Форма вызова [`fdb_kvdb_check`](../db.lm2#L13110):**
+**Форма вызова [`fdb_kvdb_check`](../db.lm2#L16014):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_check(input_db)
@@ -461,7 +489,7 @@ db\flash\flashdb\fdb_kvdb_check(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
+| `db` | `fdb_kvdb_t` | object базы данных |
 | `cmd` | `int` | команда управления |
 | `arg` | `@` | argument |
 
@@ -471,9 +499,9 @@ void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )
 
 Эта function получит или установит некоторые параметры базы данных.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_kvdb_control`](../db.lm2#L13368):**
+**Форма вызова [`fdb_kvdb_control`](../db.lm2#L16332):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
@@ -491,7 +519,9 @@ db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
+| `db` | `fdb_kvdb_t` | object базы данных |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
@@ -501,7 +531,7 @@ fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kvdb_deinit`](../db.lm2#L13117):**
+**Форма вызова [`fdb_kvdb_deinit`](../db.lm2#L16021):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_deinit(input_db)
@@ -519,11 +549,13 @@ db\flash\flashdb\fdb_kvdb_deinit(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_kvdb_t` | object базы данных |
-| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | имя базы данных |
-| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | Режим FAL: имя раздела, режим файла: путь к каталогу, сохраненному в базе данных. |
-| `default_kv` | `c.lmx_storage_extra_flashdb_struct_fdb_default_kv_df22e78474` | набор KV по умолчанию @see fdb_default_kv |
+| `db` | `fdb_kvdb_t` | object базы данных |
+| `name` | `const_char_ptr` | имя базы данных |
+| `path` | `const_char_ptr` | Режим FAL: имя раздела, режим файла: путь к каталогу, сохраненному в базе данных. |
+| `default_kv` | `@struct_fdb_default_kv` | набор KV по умолчанию @see fdb_default_kv |
 | `user_data` | `@` | пользовательские данные |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )
@@ -535,7 +567,7 @@ fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path 
 
 **Результат:** результат
 
-**Форма вызова [`fdb_kvdb_init`](../db.lm2#L13280):**
+**Форма вызова [`fdb_kvdb_init`](../db.lm2#L16244):**
 
 ```lm2
 db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
@@ -553,7 +585,7 @@ db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
+| `db` | `fdb_tsdb_t` | object базы данных |
 | `cmd` | `int` | команда управления |
 | `arg` | `@` | argument |
 
@@ -563,9 +595,9 @@ void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )
 
 Эта function получит или установит некоторые параметры базы данных.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_tsdb_control`](../db.lm2#L13508):**
+**Форма вызова [`fdb_tsdb_control`](../db.lm2#L16472):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
@@ -583,7 +615,9 @@ db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
+| `db` | `fdb_tsdb_t` | object базы данных |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
@@ -593,7 +627,7 @@ fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_tsdb_deinit`](../db.lm2#L13138):**
+**Форма вызова [`fdb_tsdb_deinit`](../db.lm2#L16062):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_deinit(input_db)
@@ -611,12 +645,14 @@ db\flash\flashdb\fdb_tsdb_deinit(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `name` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | имя базы данных |
-| `path` | `c.lmx_storage_extra_flashdb_readonly_char_d065d4fb05` | Режим FAL: имя раздела, режим файла: путь к каталогу, сохраненному в базе данных. |
-| `get_time` | `c.fdb_get_time` | получить function текущего времени |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `name` | `const_char_ptr` | имя базы данных |
+| `path` | `const_char_ptr` | Режим FAL: имя раздела, режим файла: путь к каталогу, сохраненному в базе данных. |
+| `get_time` | `fdb_get_time` | получить function текущего времени |
 | `max_len` | `size_t` | максимальная длина каждого бревна |
 | `user_data` | `@` | пользовательские данные |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )
@@ -626,7 +662,7 @@ fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path 
 
 **Результат:** результат
 
-**Форма вызова [`fdb_tsdb_init`](../db.lm2#L13494):**
+**Форма вызова [`fdb_tsdb_init`](../db.lm2#L16354):**
 
 ```lm2
 db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
@@ -644,8 +680,10 @@ db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `blob` | `c.fdb_blob_t` | журнал данных больших двоичных объектов |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `blob` | `fdb_blob_t` | журнал данных больших двоичных объектов |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
@@ -657,7 +695,7 @@ fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
 
 **Результат:** результат
 
-**Форма вызова [`fdb_tsl_append`](../db.lm2#L13382):**
+**Форма вызова [`fdb_tsl_append`](../db.lm2#L16368):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_append(input_db input_blob)
@@ -675,9 +713,11 @@ db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `blob` | `c.fdb_blob_t` | журнал данных больших двоичных объектов |
-| `timestamp` | `c.fdb_time_t` | — |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `blob` | `fdb_blob_t` | журнал данных больших двоичных объектов |
+| `timestamp` | `fdb_time_t` | — |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )
@@ -687,7 +727,7 @@ fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t 
 
 **Результат:** результат
 
-**Форма вызова [`fdb_tsl_append_with_ts`](../db.lm2#L13398):**
+**Форма вызова [`fdb_tsl_append_with_ts`](../db.lm2#L16384):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
@@ -705,7 +745,7 @@ db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
+| `db` | `fdb_tsdb_t` | object базы данных |
 
 ```c
 void fdb_tsl_clean ( fdb_tsdb_t db )
@@ -713,11 +753,11 @@ void fdb_tsl_clean ( fdb_tsdb_t db )
 
 Очистите все данные в TSDB.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 примечание: это DANGEROUS. Эта операция необратима.
 
-**Форма вызова [`fdb_tsl_clean`](../db.lm2#L13159):**
+**Форма вызова [`fdb_tsl_clean`](../db.lm2#L16083):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_clean(input_db)
@@ -735,8 +775,8 @@ db\flash\flashdb\fdb_tsl_clean(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | argument callback |
 
 ```c
@@ -745,9 +785,9 @@ void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 
 iterator TSDB для каждого TSL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_tsl_iter`](../db.lm2#L13448):**
+**Форма вызова [`fdb_tsl_iter`](../db.lm2#L16434):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
@@ -765,10 +805,10 @@ db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `from` | `c.fdb_time_t` | начальная timestamp. Это будет обратный iterator, если конечная timestamp меньше начальной timestamp. |
-| `to` | `c.fdb_time_t` | конечная timestamp |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `from` | `fdb_time_t` | начальная timestamp. Это будет обратный iterator, если конечная timestamp меньше начальной timestamp. |
+| `to` | `fdb_time_t` | конечная timestamp |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | — |
 
 ```c
@@ -777,9 +817,9 @@ void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fd
 
 iterator TSDB для каждого TSL по timestamp.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_tsl_iter_by_time`](../db.lm2#L13417):**
+**Форма вызова [`fdb_tsl_iter_by_time`](../db.lm2#L16403):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
@@ -797,8 +837,8 @@ db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `cb` | `c.fdb_tsl_cb` | callback |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `cb` | `fdb_tsl_cb` | callback |
 | `cb_arg` | `@` | — |
 
 ```c
@@ -807,9 +847,9 @@ void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 
 iterator TSDB для каждого TSL.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fdb_tsl_iter_reverse`](../db.lm2#L13456):**
+**Форма вызова [`fdb_tsl_iter_reverse`](../db.lm2#L16442):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
@@ -827,7 +867,9 @@ db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
+| `db` | `fdb_tsdb_t` | object базы данных |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
@@ -837,7 +879,7 @@ size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
 
 **Результат:** емкость базы данных
 
-**Форма вызова [`fdb_tsl_max_blob_count`](../db.lm2#L13150):**
+**Форма вызова [`fdb_tsl_max_blob_count`](../db.lm2#L16074):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
@@ -855,10 +897,12 @@ db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `from` | `c.fdb_time_t` | начальная timestamp |
-| `to` | `c.fdb_time_t` | конечная timestamp |
-| `status` | `c.fdb_tsl_status_t` | статус |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `from` | `fdb_time_t` | начальная timestamp |
+| `to` | `fdb_time_t` | конечная timestamp |
+| `status` | `fdb_tsl_status_t` | статус |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )
@@ -866,9 +910,9 @@ size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , f
 
 Запросите количество TSL по timestamp и статусу.
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`fdb_tsl_query_count`](../db.lm2#L13434):**
+**Форма вызова [`fdb_tsl_query_count`](../db.lm2#L16420):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
@@ -886,9 +930,11 @@ db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_tsdb_t` | object базы данных |
-| `tsl` | `c.fdb_tsl_t` | object TSL |
-| `status` | `c.fdb_tsl_status_t` | статус |
+| `db` | `fdb_tsdb_t` | object базы данных |
+| `tsl` | `fdb_tsl_t` | object TSL |
+| `status` | `fdb_tsl_status_t` | статус |
+
+**Тип результата LMX:** `fdb_err_t`.
 
 ```c
 fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )
@@ -898,7 +944,7 @@ fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t 
 
 **Результат:** результат
 
-**Форма вызова [`fdb_tsl_set_status`](../db.lm2#L13472):**
+**Форма вызова [`fdb_tsl_set_status`](../db.lm2#L16458):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
@@ -916,8 +962,10 @@ db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tsl` | `c.fdb_tsl_t` | object TSL |
-| `blob` | `c.fdb_blob_t` | BLOB-object |
+| `tsl` | `fdb_tsl_t` | object TSL |
+| `blob` | `fdb_blob_t` | BLOB-object |
+
+**Тип результата LMX:** `fdb_blob_t`.
 
 ```c
 fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
@@ -927,7 +975,7 @@ fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
 
 **Результат:** новый object BLOB-object
 
-**Форма вызова [`fdb_tsl_to_blob`](../db.lm2#L13522):**
+**Форма вызова [`fdb_tsl_to_blob`](../db.lm2#L16486):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
@@ -945,9 +993,9 @@ db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `db` | `c.fdb_db_t` | — |
-| `lock` | `c.lmx_fdb_callback` | — |
-| `unlock` | `c.lmx_fdb_callback` | — |
+| `db` | `fdb_db_t` | — |
+| `lock` | `lmx_fdb_callback` | — |
+| `unlock` | `lmx_fdb_callback` | — |
 
 ```c
 static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )
@@ -955,9 +1003,9 @@ static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock ,
 
 Устанавливается перед инициализацией; используйте собственные типизированные field, а не void
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`lmx_fdb_set_callbacks`](../db.lm2#L13203):**
+**Форма вызова [`lmx_fdb_set_callbacks`](../db.lm2#L16167):**
 
 ```lm2
 db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)

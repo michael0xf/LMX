@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L63551) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L72608) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L70192) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L79789) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-read"></a>
 ## Reading variables
@@ -30,11 +30,11 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 | `bufcount`, `buftype`, `filetype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L72918)
+- [`document\netcdf\ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L80191)
 
   Begin {put,get}_vard
 
-  **Call shape [`ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L72918):**
+  **Call shape [`ncmpi_get_vard`](../../docs/core_catalog/bindings/document.lm2#L80191):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vard(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
@@ -46,9 +46,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f2348fdc9e63b128).
 
-- [`document\netcdf\ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L72928)
+- [`document\netcdf\ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L80204)
 
-  **Call shape [`ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L72928):**
+  **Call shape [`ncmpi_get_vard_all`](../../docs/core_catalog/bindings/document.lm2#L80204):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vard_all(input_ncid input_varid input_filetype input_ip input_bufcount input_buftype)
@@ -60,9 +60,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9ae3d0e201e628dc).
 
-- [`document\netcdf\ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L81004)
+- [`document\netcdf\ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L81720)
 
-  **Call shape [`ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L81004):**
+  **Call shape [`ncmpi_get_varn`](../../docs/core_catalog/bindings/document.lm2#L81720):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
@@ -74,9 +74,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_afb0539728a356a8).
 
-- [`document\netcdf\ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L81016)
+- [`document\netcdf\ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L81736)
 
-  **Call shape [`ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L81016):**
+  **Call shape [`ncmpi_get_varn_all`](../../docs/core_catalog/bindings/document.lm2#L81736):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_all(input_ncid input_varid input_num input_starts input_counts input_ip input_bufcount input_buftype)
@@ -88,9 +88,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8cd48eea3895bfb1).
 
-- [`document\netcdf\ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80488)
+- [`document\netcdf\ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L82682)
 
-  **Call shape [`ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L80488):**
+  **Call shape [`ncmpi_get_varn_double`](../../docs/core_catalog/bindings/document.lm2#L82682):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -102,9 +102,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3da64b594d1f8ccf).
 
-- [`document\netcdf\ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L80498)
+- [`document\netcdf\ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L82694)
 
-  **Call shape [`ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L80498):**
+  **Call shape [`ncmpi_get_varn_double_all`](../../docs/core_catalog/bindings/document.lm2#L82694):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_double_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -116,9 +116,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bdeedfb42ee677ee).
 
-- [`document\netcdf\ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81730)
+- [`document\netcdf\ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L82741)
 
-  **Call shape [`ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L81730):**
+  **Call shape [`ncmpi_get_varn_float`](../../docs/core_catalog/bindings/document.lm2#L82741):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -130,9 +130,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9ec9a18fecf0ff5f).
 
-- [`document\netcdf\ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L81740)
+- [`document\netcdf\ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L82753)
 
-  **Call shape [`ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L81740):**
+  **Call shape [`ncmpi_get_varn_float_all`](../../docs/core_catalog/bindings/document.lm2#L82753):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_float_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -144,9 +144,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5d5858ae1d8140a4).
 
-- [`document\netcdf\ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81571)
+- [`document\netcdf\ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L82800)
 
-  **Call shape [`ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L81571):**
+  **Call shape [`ncmpi_get_varn_int`](../../docs/core_catalog/bindings/document.lm2#L82800):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -158,9 +158,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4eea748245024060).
 
-- [`document\netcdf\ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L81581)
+- [`document\netcdf\ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L82812)
 
-  **Call shape [`ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L81581):**
+  **Call shape [`ncmpi_get_varn_int_all`](../../docs/core_catalog/bindings/document.lm2#L82812):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_int_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -172,9 +172,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_891cfcda9eafdbd9).
 
-- [`document\netcdf\ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81217)
+- [`document\netcdf\ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L82859)
 
-  **Call shape [`ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81217):**
+  **Call shape [`ncmpi_get_varn_long`](../../docs/core_catalog/bindings/document.lm2#L82859):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -186,9 +186,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_26c366c73860dc62).
 
-- [`document\netcdf\ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L81227)
+- [`document\netcdf\ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L82871)
 
-  **Call shape [`ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L81227):**
+  **Call shape [`ncmpi_get_varn_long_all`](../../docs/core_catalog/bindings/document.lm2#L82871):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_long_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -200,9 +200,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3ae590a16f905af6).
 
-- [`document\netcdf\ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80939)
+- [`document\netcdf\ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L82918)
 
-  **Call shape [`ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80939):**
+  **Call shape [`ncmpi_get_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L82918):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -214,9 +214,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a7056f378fad99a5).
 
-- [`document\netcdf\ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L80949)
+- [`document\netcdf\ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L82930)
 
-  **Call shape [`ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L80949):**
+  **Call shape [`ncmpi_get_varn_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L82930):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_longlong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -228,9 +228,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_480ff2d3e62d22f8).
 
-- [`document\netcdf\ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81511)
+- [`document\netcdf\ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L82977)
 
-  **Call shape [`ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81511):**
+  **Call shape [`ncmpi_get_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L82977):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -242,9 +242,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e5fda81dd7014681).
 
-- [`document\netcdf\ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L81521)
+- [`document\netcdf\ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82989)
 
-  **Call shape [`ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L81521):**
+  **Call shape [`ncmpi_get_varn_schar_all`](../../docs/core_catalog/bindings/document.lm2#L82989):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_schar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -256,9 +256,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9ab63f9c0cf12ff9).
 
-- [`document\netcdf\ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80835)
+- [`document\netcdf\ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L83036)
 
-  **Call shape [`ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L80835):**
+  **Call shape [`ncmpi_get_varn_short`](../../docs/core_catalog/bindings/document.lm2#L83036):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -270,9 +270,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5877813906f62dc7).
 
-- [`document\netcdf\ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L80845)
+- [`document\netcdf\ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L83048)
 
-  **Call shape [`ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L80845):**
+  **Call shape [`ncmpi_get_varn_short_all`](../../docs/core_catalog/bindings/document.lm2#L83048):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_short_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -284,11 +284,11 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b8dd73d92cefd4c2).
 
-- [`document\netcdf\ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81330)
+- [`document\netcdf\ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L82622)
 
   End Skip Prototypes for Fortran binding
 
-  **Call shape [`ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L81330):**
+  **Call shape [`ncmpi_get_varn_text`](../../docs/core_catalog/bindings/document.lm2#L82622):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -300,9 +300,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f3b2be7e0ceb2571).
 
-- [`document\netcdf\ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L81340)
+- [`document\netcdf\ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L82634)
 
-  **Call shape [`ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L81340):**
+  **Call shape [`ncmpi_get_varn_text_all`](../../docs/core_catalog/bindings/document.lm2#L82634):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_text_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -314,11 +314,11 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_25f1778ec57451df).
 
-- [`document\netcdf\ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80970)
+- [`document\netcdf\ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L83096)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
-  **Call shape [`ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80970):**
+  **Call shape [`ncmpi_get_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L83096):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -330,9 +330,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_df2864906fe64074).
 
-- [`document\netcdf\ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L80980)
+- [`document\netcdf\ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L83108)
 
-  **Call shape [`ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L80980):**
+  **Call shape [`ncmpi_get_varn_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L83108):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_uchar_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -344,9 +344,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0c8895c4320e54c5).
 
-- [`document\netcdf\ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80458)
+- [`document\netcdf\ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L83156)
 
-  **Call shape [`ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L80458):**
+  **Call shape [`ncmpi_get_varn_uint`](../../docs/core_catalog/bindings/document.lm2#L83156):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_uint(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -358,9 +358,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c1d0fb6408822c4c).
 
-- [`document\netcdf\ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L80468)
+- [`document\netcdf\ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L83168)
 
-  **Call shape [`ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L80468):**
+  **Call shape [`ncmpi_get_varn_uint_all`](../../docs/core_catalog/bindings/document.lm2#L83168):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_uint_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -372,9 +372,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a01fadda13600ec4).
 
-- [`document\netcdf\ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80263)
+- [`document\netcdf\ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83215)
 
-  **Call shape [`ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80263):**
+  **Call shape [`ncmpi_get_varn_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L83215):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_ulonglong(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -386,9 +386,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_16124ebab61a9e12).
 
-- [`document\netcdf\ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L80273)
+- [`document\netcdf\ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83227)
 
-  **Call shape [`ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L80273):**
+  **Call shape [`ncmpi_get_varn_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L83227):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_ulonglong_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -400,9 +400,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c6fbaa379e4b782f).
 
-- [`document\netcdf\ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80382)
+- [`document\netcdf\ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L83249)
 
-  **Call shape [`ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L80382):**
+  **Call shape [`ncmpi_get_varn_ushort`](../../docs/core_catalog/bindings/document.lm2#L83249):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_ushort(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -414,9 +414,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7fdf24fae86416fb).
 
-- [`document\netcdf\ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L80392)
+- [`document\netcdf\ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L83261)
 
-  **Call shape [`ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L80392):**
+  **Call shape [`ncmpi_get_varn_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L83261):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varn_ushort_all(input_ncid input_varid input_num input_starts input_counts input_ip)
@@ -428,9 +428,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1ecb3073310e64fe).
 
-- [`document\netcdf\ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L80362)
+- [`document\netcdf\ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L82028)
 
-  **Call shape [`ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L80362):**
+  **Call shape [`ncmpi_iget_varn`](../../docs/core_catalog/bindings/document.lm2#L82028):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn(input_ncid input_varid input_num input_starts input_counts input_op input_bufcount input_buftype input_req)
@@ -442,9 +442,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_010329751e030bbb).
 
-- [`document\netcdf\ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81038)
+- [`document\netcdf\ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L82719)
 
-  **Call shape [`ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L81038):**
+  **Call shape [`ncmpi_iget_varn_double`](../../docs/core_catalog/bindings/document.lm2#L82719):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_double(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -456,9 +456,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_55695e2488f4e303).
 
-- [`document\netcdf\ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80622)
+- [`document\netcdf\ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L82778)
 
-  **Call shape [`ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L80622):**
+  **Call shape [`ncmpi_iget_varn_float`](../../docs/core_catalog/bindings/document.lm2#L82778):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_float(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -470,9 +470,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4a58d6ebe4da9b90).
 
-- [`document\netcdf\ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80897)
+- [`document\netcdf\ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L82837)
 
-  **Call shape [`ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L80897):**
+  **Call shape [`ncmpi_iget_varn_int`](../../docs/core_catalog/bindings/document.lm2#L82837):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_int(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -484,9 +484,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c5ed44aac06617d2).
 
-- [`document\netcdf\ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81392)
+- [`document\netcdf\ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L82896)
 
-  **Call shape [`ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L81392):**
+  **Call shape [`ncmpi_iget_varn_long`](../../docs/core_catalog/bindings/document.lm2#L82896):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_long(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -498,9 +498,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_165fdbda84fe6654).
 
-- [`document\netcdf\ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80919)
+- [`document\netcdf\ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L82955)
 
-  **Call shape [`ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L80919):**
+  **Call shape [`ncmpi_iget_varn_longlong`](../../docs/core_catalog/bindings/document.lm2#L82955):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_longlong(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -512,9 +512,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a78d687d4ae3b8b2).
 
-- [`document\netcdf\ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81414)
+- [`document\netcdf\ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L83014)
 
-  **Call shape [`ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L81414):**
+  **Call shape [`ncmpi_iget_varn_schar`](../../docs/core_catalog/bindings/document.lm2#L83014):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_schar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -526,9 +526,9 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ec3c7ce39b1c5ef1).
 
-- [`document\netcdf\ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81134)
+- [`document\netcdf\ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L83073)
 
-  **Call shape [`ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L81134):**
+  **Call shape [`ncmpi_iget_varn_short`](../../docs/core_catalog/bindings/document.lm2#L83073):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_short(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -540,11 +540,11 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f58970224bbba885).
 
-- [`document\netcdf\ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80438)
+- [`document\netcdf\ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L82660)
 
   End Skip Prototypes for Fortran binding
 
-  **Call shape [`ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L80438):**
+  **Call shape [`ncmpi_iget_varn_text`](../../docs/core_catalog/bindings/document.lm2#L82660):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_text(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -556,11 +556,11 @@ varn describes multiple rectangular regions, vard uses an MPI datatype, and mget
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_db8a0c73a9703a9e).
 
-- [`document\netcdf\ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80415)
+- [`document\netcdf\ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L83134)
 
   skip types: uchar, ubyte, ushort, uint, long, ulonglong string
 
-  **Call shape [`ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L80415):**
+  **Call shape [`ncmpi_iget_varn_uchar`](../../docs/core_catalog/bindings/document.lm2#L83134):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varn_uchar(input_ncid input_varid input_num input_starts input_counts input_ip input_req)
@@ -584,11 +584,11 @@ The index contains one coordinate for each variable dimension.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L67115)
+- [`document\netcdf\nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L75337)
 
   Read one value.
 
-  **Call shape [`nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L67115):**
+  **Call shape [`nc_get_var1`](../../docs/core_catalog/bindings/document.lm2#L75337):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1(input_ncid input_varid input_indexp input_ip)
@@ -600,9 +600,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a471243a43cccbbb).
 
-- [`document\netcdf\nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L67179)
+- [`document\netcdf\nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L75373)
 
-  **Call shape [`nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L67179):**
+  **Call shape [`nc_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L75373):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp input_ip)
@@ -614,9 +614,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_65b2ee01a98d8ba4).
 
-- [`document\netcdf\nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L67195)
+- [`document\netcdf\nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L75391)
 
-  **Call shape [`nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L67195):**
+  **Call shape [`nc_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L75391):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp input_ip)
@@ -628,9 +628,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_154cbf128e3297a4).
 
-- [`document\netcdf\nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L67211)
+- [`document\netcdf\nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L75409)
 
-  **Call shape [`nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L67211):**
+  **Call shape [`nc_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L75409):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input_ip)
@@ -642,9 +642,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af34312d994bb2e9).
 
-- [`document\netcdf\nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L67131)
+- [`document\netcdf\nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L75427)
 
-  **Call shape [`nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L67131):**
+  **Call shape [`nc_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L75427):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp input_ip)
@@ -656,9 +656,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_50a04881e8545ff4).
 
-- [`document\netcdf\nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L69387)
+- [`document\netcdf\nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L75445)
 
-  **Call shape [`nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L69387):**
+  **Call shape [`nc_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L75445):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp input_ip)
@@ -670,9 +670,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ccade67a83b0b08e).
 
-- [`document\netcdf\nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L68290)
+- [`document\netcdf\nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L75481)
 
-  **Call shape [`nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L68290):**
+  **Call shape [`nc_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L75481):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp input_ip)
@@ -684,9 +684,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_820e0204f8611fad).
 
-- [`document\netcdf\nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L67147)
+- [`document\netcdf\nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L75499)
 
-  **Call shape [`nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L67147):**
+  **Call shape [`nc_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L75499):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp input_ip)
@@ -698,9 +698,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c5c05cab3bff13a3).
 
-- [`document\netcdf\nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L67227)
+- [`document\netcdf\nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L75463)
 
-  **Call shape [`nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L67227):**
+  **Call shape [`nc_get_var1_string`](../../docs/core_catalog/bindings/document.lm2#L75463):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp input_ip)
@@ -712,9 +712,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b76023b5b5fe675d).
 
-- [`document\netcdf\nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L67163)
+- [`document\netcdf\nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L75355)
 
-  **Call shape [`nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L67163):**
+  **Call shape [`nc_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L75355):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp input_ip)
@@ -726,9 +726,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f12d93e4c42a82ba).
 
-- [`document\netcdf\nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L68422)
+- [`document\netcdf\nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75517)
 
-  **Call shape [`nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L68422):**
+  **Call shape [`nc_get_var1_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75517):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp input_ip)
@@ -740,9 +740,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7d2b02b2a4361f1b).
 
-- [`document\netcdf\nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L68430)
+- [`document\netcdf\nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L75527)
 
-  **Call shape [`nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L68430):**
+  **Call shape [`nc_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L75527):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp input_ip)
@@ -754,9 +754,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dc8751494f569cee).
 
-- [`document\netcdf\nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L68347)
+- [`document\netcdf\nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L75545)
 
-  **Call shape [`nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L68347):**
+  **Call shape [`nc_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L75545):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp input_ip)
@@ -768,9 +768,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e681ca87d6ae1718).
 
-- [`document\netcdf\nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L69289)
+- [`document\netcdf\nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75563)
 
-  **Call shape [`nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L69289):**
+  **Call shape [`nc_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75563):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp input_ip)
@@ -782,9 +782,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ea9a22701d4ad59a).
 
-- [`document\netcdf\nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L68522)
+- [`document\netcdf\nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L75581)
 
-  **Call shape [`nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L68522):**
+  **Call shape [`nc_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L75581):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp input_ip)
@@ -796,9 +796,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_28509043defc9c5d).
 
-- [`document\netcdf\ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L77657)
+- [`document\netcdf\ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L84302)
 
-  **Call shape [`ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L77657):**
+  **Call shape [`ncmpi_get_var1`](../../docs/core_catalog/bindings/document.lm2#L84302):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
@@ -810,9 +810,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9aa616035240f632).
 
-- [`document\netcdf\ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L77667)
+- [`document\netcdf\ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L84315)
 
-  **Call shape [`ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L77667):**
+  **Call shape [`ncmpi_get_var1_all`](../../docs/core_catalog/bindings/document.lm2#L84315):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_all(input_ncid input_varid input_start input_ip input_bufcount input_buftype)
@@ -824,9 +824,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fdca5d4a07d12fc9).
 
-- [`document\netcdf\ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L73069)
+- [`document\netcdf\ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89945)
 
-  **Call shape [`ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L73069):**
+  **Call shape [`ncmpi_get_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89945):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_double(input_ncid input_varid input_start input_ip)
@@ -838,9 +838,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_922cc24a1a079d36).
 
-- [`document\netcdf\ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L73077)
+- [`document\netcdf\ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L89954)
 
-  **Call shape [`ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L73077):**
+  **Call shape [`ncmpi_get_var1_double_all`](../../docs/core_catalog/bindings/document.lm2#L89954):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_double_all(input_ncid input_varid input_start input_ip)
@@ -852,9 +852,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_872ef64ca00bc9d7).
 
-- [`document\netcdf\ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L73093)
+- [`document\netcdf\ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L89991)
 
-  **Call shape [`ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L73093):**
+  **Call shape [`ncmpi_get_var1_float`](../../docs/core_catalog/bindings/document.lm2#L89991):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_float(input_ncid input_varid input_start input_ip)
@@ -866,9 +866,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_394dae5b4f3aec41).
 
-- [`document\netcdf\ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L73101)
+- [`document\netcdf\ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L90000)
 
-  **Call shape [`ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L73101):**
+  **Call shape [`ncmpi_get_var1_float_all`](../../docs/core_catalog/bindings/document.lm2#L90000):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_float_all(input_ncid input_varid input_start input_ip)
@@ -880,9 +880,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bd1e28ed75830c5f).
 
-- [`document\netcdf\ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L73117)
+- [`document\netcdf\ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L90037)
 
-  **Call shape [`ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L73117):**
+  **Call shape [`ncmpi_get_var1_int`](../../docs/core_catalog/bindings/document.lm2#L90037):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_int(input_ncid input_varid input_start input_ip)
@@ -894,9 +894,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_57858b6eae7dabff).
 
-- [`document\netcdf\ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L73125)
+- [`document\netcdf\ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L90046)
 
-  **Call shape [`ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L73125):**
+  **Call shape [`ncmpi_get_var1_int_all`](../../docs/core_catalog/bindings/document.lm2#L90046):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_int_all(input_ncid input_varid input_start input_ip)
@@ -908,9 +908,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_aee8ef1bb42eac2c).
 
-- [`document\netcdf\ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L73021)
+- [`document\netcdf\ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L90083)
 
-  **Call shape [`ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L73021):**
+  **Call shape [`ncmpi_get_var1_long`](../../docs/core_catalog/bindings/document.lm2#L90083):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_long(input_ncid input_varid input_start input_ip)
@@ -922,9 +922,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e35fabbfddf9805c).
 
-- [`document\netcdf\ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L73029)
+- [`document\netcdf\ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L90092)
 
-  **Call shape [`ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L73029):**
+  **Call shape [`ncmpi_get_var1_long_all`](../../docs/core_catalog/bindings/document.lm2#L90092):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_long_all(input_ncid input_varid input_start input_ip)
@@ -936,9 +936,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a71d7042bd390612).
 
-- [`document\netcdf\ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L78035)
+- [`document\netcdf\ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L90129)
 
-  **Call shape [`ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L78035):**
+  **Call shape [`ncmpi_get_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L90129):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_longlong(input_ncid input_varid input_start input_ip)
@@ -950,9 +950,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_204b0dc681ac0c89).
 
-- [`document\netcdf\ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L78043)
+- [`document\netcdf\ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L90138)
 
-  **Call shape [`ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L78043):**
+  **Call shape [`ncmpi_get_var1_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L90138):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_longlong_all(input_ncid input_varid input_start input_ip)
@@ -964,9 +964,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_015f0f3ea91df7b3).
 
-- [`document\netcdf\ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74725)
+- [`document\netcdf\ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L90175)
 
-  **Call shape [`ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74725):**
+  **Call shape [`ncmpi_get_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L90175):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_schar(input_ncid input_varid input_start input_ip)
@@ -978,9 +978,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_548c3a392f19191e).
 
-- [`document\netcdf\ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L74733)
+- [`document\netcdf\ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L90184)
 
-  **Call shape [`ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L74733):**
+  **Call shape [`ncmpi_get_var1_schar_all`](../../docs/core_catalog/bindings/document.lm2#L90184):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_schar_all(input_ncid input_varid input_start input_ip)
@@ -992,9 +992,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_04e5297e6af893f4).
 
-- [`document\netcdf\ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L78436)
+- [`document\netcdf\ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L90221)
 
-  **Call shape [`ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L78436):**
+  **Call shape [`ncmpi_get_var1_short`](../../docs/core_catalog/bindings/document.lm2#L90221):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_short(input_ncid input_varid input_start input_ip)
@@ -1006,9 +1006,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_402eb989caaa8292).
 
-- [`document\netcdf\ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L78444)
+- [`document\netcdf\ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L90230)
 
-  **Call shape [`ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L78444):**
+  **Call shape [`ncmpi_get_var1_short_all`](../../docs/core_catalog/bindings/document.lm2#L90230):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_short_all(input_ncid input_varid input_start input_ip)
@@ -1020,9 +1020,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9a268fb3bd55c2cd).
 
-- [`document\netcdf\ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L73045)
+- [`document\netcdf\ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L84358)
 
-  **Call shape [`ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L73045):**
+  **Call shape [`ncmpi_get_var1_text`](../../docs/core_catalog/bindings/document.lm2#L84358):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_text(input_ncid input_varid input_start input_ip)
@@ -1034,9 +1034,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_696659d870d52165).
 
-- [`document\netcdf\ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L73053)
+- [`document\netcdf\ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L84367)
 
-  **Call shape [`ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L73053):**
+  **Call shape [`ncmpi_get_var1_text_all`](../../docs/core_catalog/bindings/document.lm2#L84367):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_text_all(input_ncid input_varid input_start input_ip)
@@ -1048,9 +1048,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_97e1a1f8759a66b1).
 
-- [`document\netcdf\ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L75082)
+- [`document\netcdf\ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L90267)
 
-  **Call shape [`ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L75082):**
+  **Call shape [`ncmpi_get_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L90267):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_uchar(input_ncid input_varid input_start input_ip)
@@ -1062,9 +1062,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2cf36ae57108f1a4).
 
-- [`document\netcdf\ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L75090)
+- [`document\netcdf\ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L90276)
 
-  **Call shape [`ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L75090):**
+  **Call shape [`ncmpi_get_var1_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L90276):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_uchar_all(input_ncid input_varid input_start input_ip)
@@ -1076,9 +1076,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b8c1b92faa39273a).
 
-- [`document\netcdf\ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L76095)
+- [`document\netcdf\ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L90313)
 
-  **Call shape [`ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L76095):**
+  **Call shape [`ncmpi_get_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L90313):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_uint(input_ncid input_varid input_start input_ip)
@@ -1090,9 +1090,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_56bdc3059f574e91).
 
-- [`document\netcdf\ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L76103)
+- [`document\netcdf\ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L90322)
 
-  **Call shape [`ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L76103):**
+  **Call shape [`ncmpi_get_var1_uint_all`](../../docs/core_catalog/bindings/document.lm2#L90322):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_uint_all(input_ncid input_varid input_start input_ip)
@@ -1104,9 +1104,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_30135a6b5bdb6411).
 
-- [`document\netcdf\ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75856)
+- [`document\netcdf\ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L90359)
 
-  **Call shape [`ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75856):**
+  **Call shape [`ncmpi_get_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L90359):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_ulonglong(input_ncid input_varid input_start input_ip)
@@ -1118,9 +1118,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80fbd92e8f214fbc).
 
-- [`document\netcdf\ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L75864)
+- [`document\netcdf\ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L90368)
 
-  **Call shape [`ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L75864):**
+  **Call shape [`ncmpi_get_var1_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L90368):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_ulonglong_all(input_ncid input_varid input_start input_ip)
@@ -1132,9 +1132,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_901ed9fbebcee6cd).
 
-- [`document\netcdf\ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74278)
+- [`document\netcdf\ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L90405)
 
-  **Call shape [`ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L74278):**
+  **Call shape [`ncmpi_get_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L90405):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_ushort(input_ncid input_varid input_start input_ip)
@@ -1146,9 +1146,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_28c7ffa26e81ef66).
 
-- [`document\netcdf\ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L74286)
+- [`document\netcdf\ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L90414)
 
-  **Call shape [`ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L74286):**
+  **Call shape [`ncmpi_get_var1_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L90414):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var1_ushort_all(input_ncid input_varid input_start input_ip)
@@ -1160,9 +1160,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e34b9f6198754189).
 
-- [`document\netcdf\ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L77347)
+- [`document\netcdf\ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L84341)
 
-  **Call shape [`ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L77347):**
+  **Call shape [`ncmpi_iget_var1`](../../docs/core_catalog/bindings/document.lm2#L84341):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1(input_ncid input_varid input_start input_ip input_bufcount input_buftype input_req)
@@ -1174,9 +1174,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_88c5d52ea5bfa67a).
 
-- [`document\netcdf\ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L73301)
+- [`document\netcdf\ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89974)
 
-  **Call shape [`ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L73301):**
+  **Call shape [`ncmpi_iget_var1_double`](../../docs/core_catalog/bindings/document.lm2#L89974):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_double(input_ncid input_varid input_start input_ip input_req)
@@ -1188,9 +1188,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e2a580899dc09142).
 
-- [`document\netcdf\ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L76283)
+- [`document\netcdf\ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L90020)
 
-  **Call shape [`ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L76283):**
+  **Call shape [`ncmpi_iget_var1_float`](../../docs/core_catalog/bindings/document.lm2#L90020):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_float(input_ncid input_varid input_start input_ip input_req)
@@ -1202,9 +1202,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_814ea5586f996585).
 
-- [`document\netcdf\ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L77440)
+- [`document\netcdf\ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L90066)
 
-  **Call shape [`ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L77440):**
+  **Call shape [`ncmpi_iget_var1_int`](../../docs/core_catalog/bindings/document.lm2#L90066):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_int(input_ncid input_varid input_start input_ip input_req)
@@ -1216,9 +1216,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_09342f776c2d5077).
 
-- [`document\netcdf\ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L76235)
+- [`document\netcdf\ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L90112)
 
-  **Call shape [`ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L76235):**
+  **Call shape [`ncmpi_iget_var1_long`](../../docs/core_catalog/bindings/document.lm2#L90112):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_long(input_ncid input_varid input_start input_ip input_req)
@@ -1230,9 +1230,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ef780992bb843873).
 
-- [`document\netcdf\ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L76141)
+- [`document\netcdf\ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L90158)
 
-  **Call shape [`ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L76141):**
+  **Call shape [`ncmpi_iget_var1_longlong`](../../docs/core_catalog/bindings/document.lm2#L90158):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_longlong(input_ncid input_varid input_start input_ip input_req)
@@ -1244,9 +1244,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f0e891a59b9aceb7).
 
-- [`document\netcdf\ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74334)
+- [`document\netcdf\ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L90204)
 
-  **Call shape [`ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L74334):**
+  **Call shape [`ncmpi_iget_var1_schar`](../../docs/core_catalog/bindings/document.lm2#L90204):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_schar(input_ncid input_varid input_start input_ip input_req)
@@ -1258,9 +1258,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5428c63aeefaef28).
 
-- [`document\netcdf\ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L78095)
+- [`document\netcdf\ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L90250)
 
-  **Call shape [`ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L78095):**
+  **Call shape [`ncmpi_iget_var1_short`](../../docs/core_catalog/bindings/document.lm2#L90250):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_short(input_ncid input_varid input_start input_ip input_req)
@@ -1272,9 +1272,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_02b1fc7896af1f7b).
 
-- [`document\netcdf\ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L77422)
+- [`document\netcdf\ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L84387)
 
-  **Call shape [`ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L77422):**
+  **Call shape [`ncmpi_iget_var1_text`](../../docs/core_catalog/bindings/document.lm2#L84387):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_text(input_ncid input_varid input_start input_ip input_req)
@@ -1286,9 +1286,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_736102db7f65278b).
 
-- [`document\netcdf\ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L78733)
+- [`document\netcdf\ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L90296)
 
-  **Call shape [`ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L78733):**
+  **Call shape [`ncmpi_iget_var1_uchar`](../../docs/core_catalog/bindings/document.lm2#L90296):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_uchar(input_ncid input_varid input_start input_ip input_req)
@@ -1300,9 +1300,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_36631699e94d596f).
 
-- [`document\netcdf\ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74406)
+- [`document\netcdf\ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L90342)
 
-  **Call shape [`ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L74406):**
+  **Call shape [`ncmpi_iget_var1_uint`](../../docs/core_catalog/bindings/document.lm2#L90342):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_uint(input_ncid input_varid input_start input_ip input_req)
@@ -1314,9 +1314,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1336da3fbbe03540).
 
-- [`document\netcdf\ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L78514)
+- [`document\netcdf\ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L90388)
 
-  **Call shape [`ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L78514):**
+  **Call shape [`ncmpi_iget_var1_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L90388):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_ulonglong(input_ncid input_varid input_start input_ip input_req)
@@ -1328,9 +1328,9 @@ The index contains one coordinate for each variable dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4ca09308a6a05bc7).
 
-- [`document\netcdf\ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L76765)
+- [`document\netcdf\ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L90434)
 
-  **Call shape [`ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L76765):**
+  **Call shape [`ncmpi_iget_var1_ushort`](../../docs/core_catalog/bindings/document.lm2#L90434):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var1_ushort(input_ncid input_varid input_start input_ip input_req)
@@ -1354,11 +1354,11 @@ start specifies the origin; count gives the number of elements along each axis.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L67599)
+- [`document\netcdf\nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L74933)
 
   Read an array of values.
 
-  **Call shape [`nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L67599):**
+  **Call shape [`nc_get_vara`](../../docs/core_catalog/bindings/document.lm2#L74933):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara(input_ncid input_varid input_startp input_countp input_ip)
@@ -1370,9 +1370,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3331d2877bd62314).
 
-- [`document\netcdf\nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L68034)
+- [`document\netcdf\nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L74975)
 
-  **Call shape [`nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L68034):**
+  **Call shape [`nc_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L74975):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp input_countp input_ip)
@@ -1384,9 +1384,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9303683bf308d7f0).
 
-- [`document\netcdf\nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L67739)
+- [`document\netcdf\nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74996)
 
-  **Call shape [`nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L67739):**
+  **Call shape [`nc_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74996):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp input_countp input_ip)
@@ -1398,9 +1398,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_153347aea144ab65).
 
-- [`document\netcdf\nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L68737)
+- [`document\netcdf\nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L75017)
 
-  **Call shape [`nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L68737):**
+  **Call shape [`nc_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L75017):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input_countp input_ip)
@@ -1412,9 +1412,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d15d238a9de600d7).
 
-- [`document\netcdf\nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L68795)
+- [`document\netcdf\nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L75038)
 
-  **Call shape [`nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L68795):**
+  **Call shape [`nc_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L75038):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp input_countp input_ip)
@@ -1426,9 +1426,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_29311d6659fbf454).
 
-- [`document\netcdf\nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L68213)
+- [`document\netcdf\nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L75059)
 
-  **Call shape [`nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L68213):**
+  **Call shape [`nc_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L75059):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp input_countp input_ip)
@@ -1440,9 +1440,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6edffdf4b92f6bb).
 
-- [`document\netcdf\nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L69351)
+- [`document\netcdf\nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L75101)
 
-  **Call shape [`nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L69351):**
+  **Call shape [`nc_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L75101):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp input_countp input_ip)
@@ -1454,9 +1454,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_78a6d425402ab53d).
 
-- [`document\netcdf\nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L68173)
+- [`document\netcdf\nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L75122)
 
-  **Call shape [`nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L68173):**
+  **Call shape [`nc_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L75122):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp input_countp input_ip)
@@ -1468,9 +1468,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fb7d368498ebff92).
 
-- [`document\netcdf\nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L68755)
+- [`document\netcdf\nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L75080)
 
-  **Call shape [`nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L68755):**
+  **Call shape [`nc_get_vara_string`](../../docs/core_catalog/bindings/document.lm2#L75080):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp input_countp input_ip)
@@ -1482,9 +1482,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_490f42b1f5b34333).
 
-- [`document\netcdf\nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L67637)
+- [`document\netcdf\nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L74954)
 
-  **Call shape [`nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L67637):**
+  **Call shape [`nc_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L74954):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp input_countp input_ip)
@@ -1496,9 +1496,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_14f1c0d75910d5ad).
 
-- [`document\netcdf\nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L67892)
+- [`document\netcdf\nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75143)
 
-  **Call shape [`nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L67892):**
+  **Call shape [`nc_get_vara_ubyte`](../../docs/core_catalog/bindings/document.lm2#L75143):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp input_countp input_ip)
@@ -1510,9 +1510,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_97337955dddadd26).
 
-- [`document\netcdf\nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L67901)
+- [`document\netcdf\nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L75155)
 
-  **Call shape [`nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L67901):**
+  **Call shape [`nc_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L75155):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp input_countp input_ip)
@@ -1524,9 +1524,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d00c2940483953d1).
 
-- [`document\netcdf\nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L68388)
+- [`document\netcdf\nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L75176)
 
-  **Call shape [`nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L68388):**
+  **Call shape [`nc_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L75176):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp input_countp input_ip)
@@ -1538,9 +1538,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c0b4d8ac3b6f187).
 
-- [`document\netcdf\nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L67939)
+- [`document\netcdf\nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75197)
 
-  **Call shape [`nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L67939):**
+  **Call shape [`nc_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L75197):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp input_countp input_ip)
@@ -1552,9 +1552,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_006e227b973fbd89).
 
-- [`document\netcdf\nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L67802)
+- [`document\netcdf\nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L75218)
 
-  **Call shape [`nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L67802):**
+  **Call shape [`nc_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L75218):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp input_countp input_ip)
@@ -1566,9 +1566,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_95dea61f39bff82a).
 
-- [`document\netcdf\ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L74755)
+- [`document\netcdf\ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L85337)
 
-  **Call shape [`ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L74755):**
+  **Call shape [`ncmpi_get_vara`](../../docs/core_catalog/bindings/document.lm2#L85337):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
@@ -1580,9 +1580,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e1e720860c97c2b4).
 
-- [`document\netcdf\ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L74766)
+- [`document\netcdf\ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L85352)
 
-  **Call shape [`ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L74766):**
+  **Call shape [`ncmpi_get_vara_all`](../../docs/core_catalog/bindings/document.lm2#L85352):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_all(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype)
@@ -1594,9 +1594,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5d856e8cc1b34d59).
 
-- [`document\netcdf\ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L75552)
+- [`document\netcdf\ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L89354)
 
-  **Call shape [`ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L75552):**
+  **Call shape [`ncmpi_get_vara_double`](../../docs/core_catalog/bindings/document.lm2#L89354):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_double(input_ncid input_varid input_start input_count input_ip)
@@ -1608,9 +1608,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f648541785a160e7).
 
-- [`document\netcdf\ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L75561)
+- [`document\netcdf\ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L89365)
 
-  **Call shape [`ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L75561):**
+  **Call shape [`ncmpi_get_vara_double_all`](../../docs/core_catalog/bindings/document.lm2#L89365):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_double_all(input_ncid input_varid input_start input_count input_ip)
@@ -1622,9 +1622,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_53d67dac3251ce42).
 
-- [`document\netcdf\ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74646)
+- [`document\netcdf\ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89408)
 
-  **Call shape [`ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L74646):**
+  **Call shape [`ncmpi_get_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89408):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_float(input_ncid input_varid input_start input_count input_ip)
@@ -1636,9 +1636,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b8a4065236f57da7).
 
-- [`document\netcdf\ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L74655)
+- [`document\netcdf\ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L89419)
 
-  **Call shape [`ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L74655):**
+  **Call shape [`ncmpi_get_vara_float_all`](../../docs/core_catalog/bindings/document.lm2#L89419):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_float_all(input_ncid input_varid input_start input_count input_ip)
@@ -1650,9 +1650,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_905a84804c3cb3c8).
 
-- [`document\netcdf\ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L75385)
+- [`document\netcdf\ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L89462)
 
-  **Call shape [`ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L75385):**
+  **Call shape [`ncmpi_get_vara_int`](../../docs/core_catalog/bindings/document.lm2#L89462):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_int(input_ncid input_varid input_start input_count input_ip)
@@ -1664,9 +1664,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_97509db9e5d4943e).
 
-- [`document\netcdf\ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L75394)
+- [`document\netcdf\ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L89473)
 
-  **Call shape [`ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L75394):**
+  **Call shape [`ncmpi_get_vara_int_all`](../../docs/core_catalog/bindings/document.lm2#L89473):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_int_all(input_ncid input_varid input_start input_count input_ip)
@@ -1678,9 +1678,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea74f9950be02d27).
 
-- [`document\netcdf\ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L76526)
+- [`document\netcdf\ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L89516)
 
-  **Call shape [`ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L76526):**
+  **Call shape [`ncmpi_get_vara_long`](../../docs/core_catalog/bindings/document.lm2#L89516):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_long(input_ncid input_varid input_start input_count input_ip)
@@ -1692,9 +1692,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c8bcd0b8084d99f2).
 
-- [`document\netcdf\ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L76535)
+- [`document\netcdf\ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L89527)
 
-  **Call shape [`ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L76535):**
+  **Call shape [`ncmpi_get_vara_long_all`](../../docs/core_catalog/bindings/document.lm2#L89527):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_long_all(input_ncid input_varid input_start input_count input_ip)
@@ -1706,9 +1706,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a58e697892e6b582).
 
-- [`document\netcdf\ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L75525)
+- [`document\netcdf\ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89570)
 
-  **Call shape [`ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L75525):**
+  **Call shape [`ncmpi_get_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89570):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_longlong(input_ncid input_varid input_start input_count input_ip)
@@ -1720,9 +1720,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f8aec1f2b2e7d2eb).
 
-- [`document\netcdf\ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75534)
+- [`document\netcdf\ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89581)
 
-  **Call shape [`ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75534):**
+  **Call shape [`ncmpi_get_vara_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L89581):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_longlong_all(input_ncid input_varid input_start input_count input_ip)
@@ -1734,9 +1734,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bc595dc6a7f840d0).
 
-- [`document\netcdf\ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L77759)
+- [`document\netcdf\ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L89624)
 
-  **Call shape [`ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L77759):**
+  **Call shape [`ncmpi_get_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L89624):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_schar(input_ncid input_varid input_start input_count input_ip)
@@ -1748,9 +1748,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d968d3be9309c0f6).
 
-- [`document\netcdf\ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L77768)
+- [`document\netcdf\ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L89635)
 
-  **Call shape [`ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L77768):**
+  **Call shape [`ncmpi_get_vara_schar_all`](../../docs/core_catalog/bindings/document.lm2#L89635):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_schar_all(input_ncid input_varid input_start input_count input_ip)
@@ -1762,9 +1762,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_13636eeadf93770f).
 
-- [`document\netcdf\ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L73244)
+- [`document\netcdf\ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L89678)
 
-  **Call shape [`ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L73244):**
+  **Call shape [`ncmpi_get_vara_short`](../../docs/core_catalog/bindings/document.lm2#L89678):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_short(input_ncid input_varid input_start input_count input_ip)
@@ -1776,9 +1776,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4ece339801443803).
 
-- [`document\netcdf\ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L73253)
+- [`document\netcdf\ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L89689)
 
-  **Call shape [`ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L73253):**
+  **Call shape [`ncmpi_get_vara_short_all`](../../docs/core_catalog/bindings/document.lm2#L89689):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_short_all(input_ncid input_varid input_start input_count input_ip)
@@ -1790,9 +1790,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b6925bb7ce7b12eb).
 
-- [`document\netcdf\ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L75358)
+- [`document\netcdf\ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85372)
 
-  **Call shape [`ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L75358):**
+  **Call shape [`ncmpi_get_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85372):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_text(input_ncid input_varid input_start input_count input_ip)
@@ -1804,9 +1804,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_514974af164bef7e).
 
-- [`document\netcdf\ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L75367)
+- [`document\netcdf\ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L85383)
 
-  **Call shape [`ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L75367):**
+  **Call shape [`ncmpi_get_vara_text_all`](../../docs/core_catalog/bindings/document.lm2#L85383):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_text_all(input_ncid input_varid input_start input_count input_ip)
@@ -1818,9 +1818,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6a0a6bee52b4b75e).
 
-- [`document\netcdf\ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L77732)
+- [`document\netcdf\ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L89732)
 
-  **Call shape [`ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L77732):**
+  **Call shape [`ncmpi_get_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L89732):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_uchar(input_ncid input_varid input_start input_count input_ip)
@@ -1832,9 +1832,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9ddfe15675b350f9).
 
-- [`document\netcdf\ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L77741)
+- [`document\netcdf\ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L89743)
 
-  **Call shape [`ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L77741):**
+  **Call shape [`ncmpi_get_vara_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L89743):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_uchar_all(input_ncid input_varid input_start input_count input_ip)
@@ -1846,9 +1846,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_eacf54748b257d77).
 
-- [`document\netcdf\ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L76948)
+- [`document\netcdf\ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L89786)
 
-  **Call shape [`ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L76948):**
+  **Call shape [`ncmpi_get_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L89786):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_uint(input_ncid input_varid input_start input_count input_ip)
@@ -1860,9 +1860,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d8bfbc095dddf4ff).
 
-- [`document\netcdf\ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L76957)
+- [`document\netcdf\ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L89797)
 
-  **Call shape [`ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L76957):**
+  **Call shape [`ncmpi_get_vara_uint_all`](../../docs/core_catalog/bindings/document.lm2#L89797):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_uint_all(input_ncid input_varid input_start input_count input_ip)
@@ -1874,9 +1874,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_84727e78fe6667ca).
 
-- [`document\netcdf\ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76999)
+- [`document\netcdf\ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L89840)
 
-  **Call shape [`ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76999):**
+  **Call shape [`ncmpi_get_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L89840):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_ulonglong(input_ncid input_varid input_start input_count input_ip)
@@ -1888,9 +1888,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e8decd7c218fbd87).
 
-- [`document\netcdf\ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L77008)
+- [`document\netcdf\ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L89851)
 
-  **Call shape [`ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L77008):**
+  **Call shape [`ncmpi_get_vara_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L89851):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_ulonglong_all(input_ncid input_varid input_start input_count input_ip)
@@ -1902,9 +1902,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_93f23c8a7ba9a489).
 
-- [`document\netcdf\ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L78585)
+- [`document\netcdf\ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L89894)
 
-  **Call shape [`ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L78585):**
+  **Call shape [`ncmpi_get_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L89894):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_ushort(input_ncid input_varid input_start input_count input_ip)
@@ -1916,9 +1916,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d143d6ba33274d60).
 
-- [`document\netcdf\ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L78594)
+- [`document\netcdf\ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L89905)
 
-  **Call shape [`ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L78594):**
+  **Call shape [`ncmpi_get_vara_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L89905):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vara_ushort_all(input_ncid input_varid input_start input_count input_ip)
@@ -1930,9 +1930,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4eabf02c9483132b).
 
-- [`document\netcdf\ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L75020)
+- [`document\netcdf\ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L85311)
 
-  **Call shape [`ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L75020):**
+  **Call shape [`ncmpi_iget_vara`](../../docs/core_catalog/bindings/document.lm2#L85311):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara(input_ncid input_varid input_start input_count input_ip input_bufcount input_buftype input_req)
@@ -1944,9 +1944,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_839a6c7365955220).
 
-- [`document\netcdf\ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L73604)
+- [`document\netcdf\ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L89388)
 
-  **Call shape [`ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L73604):**
+  **Call shape [`ncmpi_iget_vara_double`](../../docs/core_catalog/bindings/document.lm2#L89388):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_double(input_ncid input_varid input_start input_count input_ip input_req)
@@ -1958,9 +1958,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9a4f78784c84e072).
 
-- [`document\netcdf\ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L78115)
+- [`document\netcdf\ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89442)
 
-  **Call shape [`ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L78115):**
+  **Call shape [`ncmpi_iget_vara_float`](../../docs/core_catalog/bindings/document.lm2#L89442):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_float(input_ncid input_varid input_start input_count input_ip input_req)
@@ -1972,9 +1972,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9113d97fe95a49df).
 
-- [`document\netcdf\ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L77687)
+- [`document\netcdf\ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L89496)
 
-  **Call shape [`ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L77687):**
+  **Call shape [`ncmpi_iget_vara_int`](../../docs/core_catalog/bindings/document.lm2#L89496):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_int(input_ncid input_varid input_start input_count input_ip input_req)
@@ -1986,9 +1986,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_38d295e069eaa462).
 
-- [`document\netcdf\ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L73172)
+- [`document\netcdf\ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L89550)
 
-  **Call shape [`ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L73172):**
+  **Call shape [`ncmpi_iget_vara_long`](../../docs/core_catalog/bindings/document.lm2#L89550):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_long(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2000,9 +2000,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_952eb52e838b3243).
 
-- [`document\netcdf\ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L74847)
+- [`document\netcdf\ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89604)
 
-  **Call shape [`ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L74847):**
+  **Call shape [`ncmpi_iget_vara_longlong`](../../docs/core_catalog/bindings/document.lm2#L89604):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_longlong(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2014,9 +2014,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_107517a768862e07).
 
-- [`document\netcdf\ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L76861)
+- [`document\netcdf\ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L89658)
 
-  **Call shape [`ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L76861):**
+  **Call shape [`ncmpi_iget_vara_schar`](../../docs/core_catalog/bindings/document.lm2#L89658):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_schar(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2028,9 +2028,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_32597bd295fafdcd).
 
-- [`document\netcdf\ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L74867)
+- [`document\netcdf\ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L89712)
 
-  **Call shape [`ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L74867):**
+  **Call shape [`ncmpi_iget_vara_short`](../../docs/core_catalog/bindings/document.lm2#L89712):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_short(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2042,9 +2042,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a1e33e6fa311689d).
 
-- [`document\netcdf\ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L76303)
+- [`document\netcdf\ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85406)
 
-  **Call shape [`ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L76303):**
+  **Call shape [`ncmpi_iget_vara_text`](../../docs/core_catalog/bindings/document.lm2#L85406):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_text(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2056,9 +2056,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d65cf93e2e3054a3).
 
-- [`document\netcdf\ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L76123)
+- [`document\netcdf\ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L89766)
 
-  **Call shape [`ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L76123):**
+  **Call shape [`ncmpi_iget_vara_uchar`](../../docs/core_catalog/bindings/document.lm2#L89766):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_uchar(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2070,9 +2070,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea84a904bf7203b4).
 
-- [`document\netcdf\ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L75746)
+- [`document\netcdf\ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L89820)
 
-  **Call shape [`ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L75746):**
+  **Call shape [`ncmpi_iget_vara_uint`](../../docs/core_catalog/bindings/document.lm2#L89820):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_uint(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2084,9 +2084,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8624778209ec5750).
 
-- [`document\netcdf\ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73909)
+- [`document\netcdf\ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L89874)
 
-  **Call shape [`ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73909):**
+  **Call shape [`ncmpi_iget_vara_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L89874):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_ulonglong(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2098,9 +2098,9 @@ start specifies the origin; count gives the number of elements along each axis.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_85fe0aa8a92bd10b).
 
-- [`document\netcdf\ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L78534)
+- [`document\netcdf\ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L89928)
 
-  **Call shape [`ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L78534):**
+  **Call shape [`ncmpi_iget_vara_ushort`](../../docs/core_catalog/bindings/document.lm2#L89928):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_vara_ushort(input_ncid input_varid input_start input_count input_ip input_req)
@@ -2124,11 +2124,11 @@ stride selects the distance between adjacent elements along each file dimension.
 | `stride`, `stridep` | Stride sets spacing in file coordinates. Imap sets per-axis memory spacing in element units, not bytes; array forms correspond to individual variables. |
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 
-- [`document\netcdf\nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L67680)
+- [`document\netcdf\nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L74408)
 
   Read slices of an array of values.
 
-  **Call shape [`nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L67680):**
+  **Call shape [`nc_get_vars`](../../docs/core_catalog/bindings/document.lm2#L74408):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2140,9 +2140,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e8141bdc3075ef89).
 
-- [`document\netcdf\nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L69221)
+- [`document\netcdf\nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L74456)
 
-  **Call shape [`nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L69221):**
+  **Call shape [`nc_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L74456):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2154,9 +2154,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e4caa6fa01973266).
 
-- [`document\netcdf\nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L68950)
+- [`document\netcdf\nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L74480)
 
-  **Call shape [`nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L68950):**
+  **Call shape [`nc_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L74480):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2168,9 +2168,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1845a114802777ea).
 
-- [`document\netcdf\nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L68862)
+- [`document\netcdf\nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L74504)
 
-  **Call shape [`nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L68862):**
+  **Call shape [`nc_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L74504):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2182,9 +2182,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d19971c7e7214344).
 
-- [`document\netcdf\nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L67921)
+- [`document\netcdf\nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L74528)
 
-  **Call shape [`nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L67921):**
+  **Call shape [`nc_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L74528):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2196,9 +2196,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c13c95162afa149c).
 
-- [`document\netcdf\nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L69101)
+- [`document\netcdf\nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L74552)
 
-  **Call shape [`nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L69101):**
+  **Call shape [`nc_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L74552):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2210,9 +2210,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_36a7308548d207f3).
 
-- [`document\netcdf\nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L68310)
+- [`document\netcdf\nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L74600)
 
-  **Call shape [`nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L68310):**
+  **Call shape [`nc_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L74600):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2224,9 +2224,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_58d87e7f678ae7f5).
 
-- [`document\netcdf\nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L67619)
+- [`document\netcdf\nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L74624)
 
-  **Call shape [`nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L67619):**
+  **Call shape [`nc_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L74624):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2238,9 +2238,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_347db1c0a940bbd1).
 
-- [`document\netcdf\nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L68054)
+- [`document\netcdf\nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L74576)
 
-  **Call shape [`nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L68054):**
+  **Call shape [`nc_get_vars_string`](../../docs/core_catalog/bindings/document.lm2#L74576):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2252,9 +2252,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_04dde6303bfd1f60).
 
-- [`document\netcdf\nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L67289)
+- [`document\netcdf\nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L74432)
 
-  **Call shape [`nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L67289):**
+  **Call shape [`nc_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L74432):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2266,9 +2266,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_82968208d987a89c).
 
-- [`document\netcdf\nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L67844)
+- [`document\netcdf\nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74648)
 
-  **Call shape [`nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L67844):**
+  **Call shape [`nc_get_vars_ubyte`](../../docs/core_catalog/bindings/document.lm2#L74648):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2280,9 +2280,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c9a4fbb445eaa706).
 
-- [`document\netcdf\nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L67854)
+- [`document\netcdf\nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74662)
 
-  **Call shape [`nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L67854):**
+  **Call shape [`nc_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74662):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2294,9 +2294,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_88360c96f22d26c3).
 
-- [`document\netcdf\nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L67309)
+- [`document\netcdf\nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L74686)
 
-  **Call shape [`nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L67309):**
+  **Call shape [`nc_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L74686):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2308,9 +2308,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d7b6dd899aa1e69a).
 
-- [`document\netcdf\nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L67247)
+- [`document\netcdf\nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74710)
 
-  **Call shape [`nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L67247):**
+  **Call shape [`nc_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L74710):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2322,9 +2322,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc05a12022fe9283).
 
-- [`document\netcdf\nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L68600)
+- [`document\netcdf\nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L74734)
 
-  **Call shape [`nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L68600):**
+  **Call shape [`nc_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L74734):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp input_countp input_stridep input_ip)
@@ -2336,9 +2336,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d4803545d2cb362).
 
-- [`document\netcdf\ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L73379)
+- [`document\netcdf\ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L87593)
 
-  **Call shape [`ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L73379):**
+  **Call shape [`ncmpi_get_vars`](../../docs/core_catalog/bindings/document.lm2#L87593):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
@@ -2350,9 +2350,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_037f8a0d1d9f0aac).
 
-- [`document\netcdf\ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L73391)
+- [`document\netcdf\ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L87610)
 
-  **Call shape [`ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L73391):**
+  **Call shape [`ncmpi_get_vars_all`](../../docs/core_catalog/bindings/document.lm2#L87610):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_all(input_ncid input_varid input_start input_count input_stride input_ip input_bufcount input_buftype)
@@ -2364,9 +2364,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_881e15e2b0ce21e9).
 
-- [`document\netcdf\ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73273)
+- [`document\netcdf\ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L85465)
 
-  **Call shape [`ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L73273):**
+  **Call shape [`ncmpi_get_vars_double`](../../docs/core_catalog/bindings/document.lm2#L85465):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_double(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2378,9 +2378,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fee0660f64bb0052).
 
-- [`document\netcdf\ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L73283)
+- [`document\netcdf\ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L85478)
 
-  **Call shape [`ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L73283):**
+  **Call shape [`ncmpi_get_vars_double_all`](../../docs/core_catalog/bindings/document.lm2#L85478):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_double_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2392,9 +2392,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b13c9a3e40186bca).
 
-- [`document\netcdf\ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L77132)
+- [`document\netcdf\ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L85501)
 
-  **Call shape [`ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L77132):**
+  **Call shape [`ncmpi_get_vars_float`](../../docs/core_catalog/bindings/document.lm2#L85501):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_float(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2406,9 +2406,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_965ee5f2a159a299).
 
-- [`document\netcdf\ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L77142)
+- [`document\netcdf\ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L85514)
 
-  **Call shape [`ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L77142):**
+  **Call shape [`ncmpi_get_vars_float_all`](../../docs/core_catalog/bindings/document.lm2#L85514):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_float_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2420,9 +2420,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8c0ca5f061e378d1).
 
-- [`document\netcdf\ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L78337)
+- [`document\netcdf\ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L85537)
 
-  **Call shape [`ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L78337):**
+  **Call shape [`ncmpi_get_vars_int`](../../docs/core_catalog/bindings/document.lm2#L85537):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_int(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2434,9 +2434,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5ecd7a15cd428605).
 
-- [`document\netcdf\ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L78347)
+- [`document\netcdf\ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L85550)
 
-  **Call shape [`ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L78347):**
+  **Call shape [`ncmpi_get_vars_int_all`](../../docs/core_catalog/bindings/document.lm2#L85550):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_int_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2448,9 +2448,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_fb9307434fde394d).
 
-- [`document\netcdf\ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L76255)
+- [`document\netcdf\ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85573)
 
-  **Call shape [`ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L76255):**
+  **Call shape [`ncmpi_get_vars_long`](../../docs/core_catalog/bindings/document.lm2#L85573):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_long(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2462,9 +2462,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1b1ba5d33b09ffde).
 
-- [`document\netcdf\ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L76265)
+- [`document\netcdf\ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L85586)
 
-  **Call shape [`ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L76265):**
+  **Call shape [`ncmpi_get_vars_long_all`](../../docs/core_catalog/bindings/document.lm2#L85586):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_long_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2476,9 +2476,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bd88e04ba3ca5dd6).
 
-- [`document\netcdf\ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L75227)
+- [`document\netcdf\ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L87551)
 
-  **Call shape [`ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L75227):**
+  **Call shape [`ncmpi_get_vars_longlong`](../../docs/core_catalog/bindings/document.lm2#L87551):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_longlong(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2490,9 +2490,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_47031b4f3fd8a3cf).
 
-- [`document\netcdf\ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75237)
+- [`document\netcdf\ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L87564)
 
-  **Call shape [`ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75237):**
+  **Call shape [`ncmpi_get_vars_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L87564):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_longlong_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2504,9 +2504,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_eefc6c6172a33048).
 
-- [`document\netcdf\ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L77252)
+- [`document\netcdf\ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85609)
 
-  **Call shape [`ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L77252):**
+  **Call shape [`ncmpi_get_vars_schar`](../../docs/core_catalog/bindings/document.lm2#L85609):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_schar(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2518,9 +2518,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_65842e59410aade4).
 
-- [`document\netcdf\ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L77262)
+- [`document\netcdf\ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L85622)
 
-  **Call shape [`ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L77262):**
+  **Call shape [`ncmpi_get_vars_schar_all`](../../docs/core_catalog/bindings/document.lm2#L85622):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_schar_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2532,9 +2532,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea73c0363e146589).
 
-- [`document\netcdf\ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73462)
+- [`document\netcdf\ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L85645)
 
-  **Call shape [`ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L73462):**
+  **Call shape [`ncmpi_get_vars_short`](../../docs/core_catalog/bindings/document.lm2#L85645):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_short(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2546,9 +2546,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_91ef83b1f600dd30).
 
-- [`document\netcdf\ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L73472)
+- [`document\netcdf\ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L85658)
 
-  **Call shape [`ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L73472):**
+  **Call shape [`ncmpi_get_vars_short_all`](../../docs/core_catalog/bindings/document.lm2#L85658):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_short_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2560,9 +2560,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f5b2f0aa8d67269e).
 
-- [`document\netcdf\ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73519)
+- [`document\netcdf\ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L85429)
 
-  **Call shape [`ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L73519):**
+  **Call shape [`ncmpi_get_vars_text`](../../docs/core_catalog/bindings/document.lm2#L85429):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_text(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2574,9 +2574,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6f4fbcaaeb81e0f0).
 
-- [`document\netcdf\ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L73529)
+- [`document\netcdf\ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L85442)
 
-  **Call shape [`ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L73529):**
+  **Call shape [`ncmpi_get_vars_text_all`](../../docs/core_catalog/bindings/document.lm2#L85442):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_text_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2588,9 +2588,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c603d2b3dedce4be).
 
-- [`document\netcdf\ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74618)
+- [`document\netcdf\ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L85681)
 
-  **Call shape [`ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L74618):**
+  **Call shape [`ncmpi_get_vars_uchar`](../../docs/core_catalog/bindings/document.lm2#L85681):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_uchar(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2602,9 +2602,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_95337bf8bfac4a2d).
 
-- [`document\netcdf\ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L74628)
+- [`document\netcdf\ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85694)
 
-  **Call shape [`ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L74628):**
+  **Call shape [`ncmpi_get_vars_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L85694):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_uchar_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2616,9 +2616,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5b646d372a9729b4).
 
-- [`document\netcdf\ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73675)
+- [`document\netcdf\ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85717)
 
-  **Call shape [`ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L73675):**
+  **Call shape [`ncmpi_get_vars_uint`](../../docs/core_catalog/bindings/document.lm2#L85717):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_uint(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2630,9 +2630,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9473003d3de9b053).
 
-- [`document\netcdf\ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L73685)
+- [`document\netcdf\ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L85730)
 
-  **Call shape [`ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L73685):**
+  **Call shape [`ncmpi_get_vars_uint_all`](../../docs/core_catalog/bindings/document.lm2#L85730):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_uint_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2644,9 +2644,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80bfee7484ae6971).
 
-- [`document\netcdf\ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L78009)
+- [`document\netcdf\ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86051)
 
-  **Call shape [`ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L78009):**
+  **Call shape [`ncmpi_get_vars_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86051):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_ulonglong(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2658,9 +2658,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_015f1803f76c661e).
 
-- [`document\netcdf\ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L78019)
+- [`document\netcdf\ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86064)
 
-  **Call shape [`ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L78019):**
+  **Call shape [`ncmpi_get_vars_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86064):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2672,9 +2672,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b2da4cfcd6c6adf1).
 
-- [`document\netcdf\ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L77195)
+- [`document\netcdf\ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L85753)
 
-  **Call shape [`ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L77195):**
+  **Call shape [`ncmpi_get_vars_ushort`](../../docs/core_catalog/bindings/document.lm2#L85753):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_ushort(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2686,9 +2686,9 @@ stride selects the distance between adjacent elements along each file dimension.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0fd8a79ac5d8e9a0).
 
-- [`document\netcdf\ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L77205)
+- [`document\netcdf\ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L85766)
 
-  **Call shape [`ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L77205):**
+  **Call shape [`ncmpi_get_vars_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L85766):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_vars_ushort_all(input_ncid input_varid input_start input_count input_stride input_ip)
@@ -2714,13 +2714,13 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L68822)
+- [`document\netcdf\NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73961)
 
   These functions are for dispatch layers that don't want to implement the deprecated varm functions. They return NC_ENOTNC3.
 
   **Result:** ::NC_ENOTNC3 Not a netCDF classic format file.
 
-  **Call shape [`NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L68822):**
+  **Call shape [`NC_NOTNC3_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73961):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
@@ -2732,11 +2732,11 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_89dd6b64e108e650).
 
-- [`document\netcdf\nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L67762)
+- [`document\netcdf\nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73261)
 
   Read mapped slices of an array of values.
 
-  **Call shape [`nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L67762):**
+  **Call shape [`nc_get_varm`](../../docs/core_catalog/bindings/document.lm2#L73261):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2748,9 +2748,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4458c297146ec4d4).
 
-- [`document\netcdf\nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L68682)
+- [`document\netcdf\nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L73288)
 
-  **Call shape [`nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L68682):**
+  **Call shape [`nc_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L73288):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2762,9 +2762,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_65eca8f57e721b99).
 
-- [`document\netcdf\nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L67366)
+- [`document\netcdf\nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L73785)
 
-  **Call shape [`nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L67366):**
+  **Call shape [`nc_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L73785):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2776,9 +2776,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_cb3fb1868cd5bc30).
 
-- [`document\netcdf\nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L67580)
+- [`document\netcdf\nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73865)
 
-  **Call shape [`nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L67580):**
+  **Call shape [`nc_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73865):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2790,9 +2790,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6bd5b192cf92721f).
 
-- [`document\netcdf\nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L68972)
+- [`document\netcdf\nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L73450)
 
-  **Call shape [`nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L68972):**
+  **Call shape [`nc_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L73450):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2804,9 +2804,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_067c28d5a699a2f3).
 
-- [`document\netcdf\nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L68622)
+- [`document\netcdf\nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L73988)
 
-  **Call shape [`nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L68622):**
+  **Call shape [`nc_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L73988):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2818,9 +2818,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9378fae2c103d6ae).
 
-- [`document\netcdf\nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L68660)
+- [`document\netcdf\nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L73758)
 
-  **Call shape [`nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L68660):**
+  **Call shape [`nc_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L73758):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2832,9 +2832,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5ece48cf4cf9cdd5).
 
-- [`document\netcdf\nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L68777)
+- [`document\netcdf\nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L74383)
 
-  **Call shape [`nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L68777):**
+  **Call shape [`nc_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L74383):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2846,9 +2846,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_15a4540577edb28e).
 
-- [`document\netcdf\nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L69333)
+- [`document\netcdf\nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L73679)
 
-  **Call shape [`nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L69333):**
+  **Call shape [`nc_get_varm_string`](../../docs/core_catalog/bindings/document.lm2#L73679):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2860,9 +2860,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_599fe5c498abfbc8).
 
-- [`document\netcdf\nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L67388)
+- [`document\netcdf\nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L73315)
 
-  **Call shape [`nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L67388):**
+  **Call shape [`nc_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L73315):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2874,9 +2874,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_107aaa0b2bced2db).
 
-- [`document\netcdf\nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L69032)
+- [`document\netcdf\nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73583)
 
-  **Call shape [`nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L69032):**
+  **Call shape [`nc_get_varm_ubyte`](../../docs/core_catalog/bindings/document.lm2#L73583):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2888,9 +2888,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_77df858f1fe6fa2a).
 
-- [`document\netcdf\nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L69043)
+- [`document\netcdf\nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L73599)
 
-  **Call shape [`nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L69043):**
+  **Call shape [`nc_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L73599):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2902,9 +2902,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_06d98ccb64ba8278).
 
-- [`document\netcdf\nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L67659)
+- [`document\netcdf\nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L73396)
 
-  **Call shape [`nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L67659):**
+  **Call shape [`nc_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L73396):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2916,9 +2916,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_327b279bf2da909e).
 
-- [`document\netcdf\nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L68016)
+- [`document\netcdf\nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73369)
 
-  **Call shape [`nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L68016):**
+  **Call shape [`nc_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L73369):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2930,9 +2930,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4ff5f4fe763c0a75).
 
-- [`document\netcdf\nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L67824)
+- [`document\netcdf\nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L73530)
 
-  **Call shape [`nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L67824):**
+  **Call shape [`nc_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L73530):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp input_countp input_stridep input_imapp input_ip)
@@ -2944,9 +2944,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b975e91eb6f251a3).
 
-- [`document\netcdf\ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L74161)
+- [`document\netcdf\ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L87374)
 
-  **Call shape [`ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L74161):**
+  **Call shape [`ncmpi_get_varm`](../../docs/core_catalog/bindings/document.lm2#L87374):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
@@ -2958,9 +2958,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0cde8682920ca1da).
 
-- [`document\netcdf\ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L74174)
+- [`document\netcdf\ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L87393)
 
-  **Call shape [`ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L74174):**
+  **Call shape [`ncmpi_get_varm_all`](../../docs/core_catalog/bindings/document.lm2#L87393):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype)
@@ -2972,9 +2972,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_229786e3f0b33916).
 
-- [`document\netcdf\ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L76424)
+- [`document\netcdf\ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L87720)
 
-  **Call shape [`ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L76424):**
+  **Call shape [`ncmpi_get_varm_double`](../../docs/core_catalog/bindings/document.lm2#L87720):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -2986,9 +2986,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7f8dbd418d48ec2e).
 
-- [`document\netcdf\ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L76435)
+- [`document\netcdf\ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L87735)
 
-  **Call shape [`ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L76435):**
+  **Call shape [`ncmpi_get_varm_double_all`](../../docs/core_catalog/bindings/document.lm2#L87735):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_double_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3000,9 +3000,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9ebdc7e6c9d1d746).
 
-- [`document\netcdf\ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L75946)
+- [`document\netcdf\ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L87169)
 
-  **Call shape [`ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L75946):**
+  **Call shape [`ncmpi_get_varm_float`](../../docs/core_catalog/bindings/document.lm2#L87169):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3014,9 +3014,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f3682410e2c32654).
 
-- [`document\netcdf\ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L75957)
+- [`document\netcdf\ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L87184)
 
-  **Call shape [`ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L75957):**
+  **Call shape [`ncmpi_get_varm_float_all`](../../docs/core_catalog/bindings/document.lm2#L87184):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_float_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3028,9 +3028,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8627485bb4fe2912).
 
-- [`document\netcdf\ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L76736)
+- [`document\netcdf\ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L86215)
 
-  **Call shape [`ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L76736):**
+  **Call shape [`ncmpi_get_varm_int`](../../docs/core_catalog/bindings/document.lm2#L86215):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3042,9 +3042,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_21569cd3ff506e8e).
 
-- [`document\netcdf\ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L76747)
+- [`document\netcdf\ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L86230)
 
-  **Call shape [`ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L76747):**
+  **Call shape [`ncmpi_get_varm_int_all`](../../docs/core_catalog/bindings/document.lm2#L86230):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_int_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3056,9 +3056,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c22c264d39230c9c).
 
-- [`document\netcdf\ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L76612)
+- [`document\netcdf\ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L88356)
 
-  **Call shape [`ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L76612):**
+  **Call shape [`ncmpi_get_varm_long`](../../docs/core_catalog/bindings/document.lm2#L88356):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3070,9 +3070,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a9f826adc656f609).
 
-- [`document\netcdf\ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L76623)
+- [`document\netcdf\ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L88371)
 
-  **Call shape [`ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L76623):**
+  **Call shape [`ncmpi_get_varm_long_all`](../../docs/core_catalog/bindings/document.lm2#L88371):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_long_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3084,9 +3084,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4f15d5a21f041c99).
 
-- [`document\netcdf\ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L75259)
+- [`document\netcdf\ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L88752)
 
-  **Call shape [`ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L75259):**
+  **Call shape [`ncmpi_get_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L88752):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3098,9 +3098,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7f449cbe917dd419).
 
-- [`document\netcdf\ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75270)
+- [`document\netcdf\ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L88767)
 
-  **Call shape [`ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L75270):**
+  **Call shape [`ncmpi_get_varm_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L88767):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_longlong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3112,9 +3112,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3dec4efe11f8c513).
 
-- [`document\netcdf\ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L75139)
+- [`document\netcdf\ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L89041)
 
-  **Call shape [`ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L75139):**
+  **Call shape [`ncmpi_get_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L89041):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3126,9 +3126,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_afe4a04890a1268d).
 
-- [`document\netcdf\ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L75150)
+- [`document\netcdf\ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L89056)
 
-  **Call shape [`ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L75150):**
+  **Call shape [`ncmpi_get_varm_schar_all`](../../docs/core_catalog/bindings/document.lm2#L89056):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_schar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3140,9 +3140,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c1bd9f8f7a242143).
 
-- [`document\netcdf\ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L74124)
+- [`document\netcdf\ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L86579)
 
-  **Call shape [`ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L74124):**
+  **Call shape [`ncmpi_get_varm_short`](../../docs/core_catalog/bindings/document.lm2#L86579):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3154,9 +3154,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c6a888f0b39545e4).
 
-- [`document\netcdf\ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L74135)
+- [`document\netcdf\ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L86594)
 
-  **Call shape [`ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L74135):**
+  **Call shape [`ncmpi_get_varm_short_all`](../../docs/core_catalog/bindings/document.lm2#L86594):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_short_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3168,9 +3168,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ed42121a5081819e).
 
-- [`document\netcdf\ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L76325)
+- [`document\netcdf\ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L89000)
 
-  **Call shape [`ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L76325):**
+  **Call shape [`ncmpi_get_varm_text`](../../docs/core_catalog/bindings/document.lm2#L89000):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3182,9 +3182,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bb209dcabfd79dfa).
 
-- [`document\netcdf\ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L76336)
+- [`document\netcdf\ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L89015)
 
-  **Call shape [`ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L76336):**
+  **Call shape [`ncmpi_get_varm_text_all`](../../docs/core_catalog/bindings/document.lm2#L89015):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_text_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3196,9 +3196,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_255bbcce4a607080).
 
-- [`document\netcdf\ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L78556)
+- [`document\netcdf\ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L88557)
 
-  **Call shape [`ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L78556):**
+  **Call shape [`ncmpi_get_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L88557):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3210,9 +3210,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_dcc8833bce5b585c).
 
-- [`document\netcdf\ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L78567)
+- [`document\netcdf\ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L88572)
 
-  **Call shape [`ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L78567):**
+  **Call shape [`ncmpi_get_varm_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L88572):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_uchar_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3224,9 +3224,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_13d9a1a77a9f0f13).
 
-- [`document\netcdf\ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L74196)
+- [`document\netcdf\ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L88907)
 
-  **Call shape [`ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L74196):**
+  **Call shape [`ncmpi_get_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L88907):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3238,9 +3238,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_81012e68d6eefc0f).
 
-- [`document\netcdf\ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L74207)
+- [`document\netcdf\ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L88922)
 
-  **Call shape [`ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L74207):**
+  **Call shape [`ncmpi_get_varm_uint_all`](../../docs/core_catalog/bindings/document.lm2#L88922):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_uint_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3252,9 +3252,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_47878b0577c41881).
 
-- [`document\netcdf\ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76883)
+- [`document\netcdf\ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86369)
 
-  **Call shape [`ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76883):**
+  **Call shape [`ncmpi_get_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L86369):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3266,9 +3266,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7fcaa3d61445c127).
 
-- [`document\netcdf\ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L76894)
+- [`document\netcdf\ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86384)
 
-  **Call shape [`ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L76894):**
+  **Call shape [`ncmpi_get_varm_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L86384):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_ulonglong_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3280,9 +3280,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2e05f7943cfff3c9).
 
-- [`document\netcdf\ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L77369)
+- [`document\netcdf\ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86456)
 
-  **Call shape [`ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L77369):**
+  **Call shape [`ncmpi_get_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L86456):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3294,9 +3294,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_c15aee46846c74b6).
 
-- [`document\netcdf\ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L77380)
+- [`document\netcdf\ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L86471)
 
-  **Call shape [`ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L77380):**
+  **Call shape [`ncmpi_get_varm_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L86471):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_varm_ushort_all(input_ncid input_varid input_start input_count input_stride input_imap input_ip)
@@ -3308,9 +3308,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_835e41d89a2d35f5).
 
-- [`document\netcdf\ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L78496)
+- [`document\netcdf\ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L87219)
 
-  **Call shape [`ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L78496):**
+  **Call shape [`ncmpi_iget_varm`](../../docs/core_catalog/bindings/document.lm2#L87219):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_bufcount input_buftype input_req)
@@ -3322,9 +3322,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_e88fdc92097d865e).
 
-- [`document\netcdf\ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L74069)
+- [`document\netcdf\ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L87458)
 
-  **Call shape [`ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L74069):**
+  **Call shape [`ncmpi_iget_varm_double`](../../docs/core_catalog/bindings/document.lm2#L87458):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_double(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3336,9 +3336,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cb107943dc96f2e3).
 
-- [`document\netcdf\ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L78803)
+- [`document\netcdf\ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L89163)
 
-  **Call shape [`ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L78803):**
+  **Call shape [`ncmpi_iget_varm_float`](../../docs/core_catalog/bindings/document.lm2#L89163):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_float(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3350,9 +3350,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ca0ae2e30040a689).
 
-- [`document\netcdf\ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73226)
+- [`document\netcdf\ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L87487)
 
-  **Call shape [`ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L73226):**
+  **Call shape [`ncmpi_iget_varm_int`](../../docs/core_catalog/bindings/document.lm2#L87487):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_int(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3364,9 +3364,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_f081d1e18134523a).
 
-- [`document\netcdf\ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L76981)
+- [`document\netcdf\ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L87924)
 
-  **Call shape [`ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L76981):**
+  **Call shape [`ncmpi_iget_varm_long`](../../docs/core_catalog/bindings/document.lm2#L87924):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_long(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3378,9 +3378,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b1e75104c1bb4e9e).
 
-- [`document\netcdf\ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L75451)
+- [`document\netcdf\ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L87639)
 
-  **Call shape [`ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L75451):**
+  **Call shape [`ncmpi_iget_varm_longlong`](../../docs/core_catalog/bindings/document.lm2#L87639):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_longlong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3392,9 +3392,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ef5ee847a2a12429).
 
-- [`document\netcdf\ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L78193)
+- [`document\netcdf\ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L89221)
 
-  **Call shape [`ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L78193):**
+  **Call shape [`ncmpi_iget_varm_schar`](../../docs/core_catalog/bindings/document.lm2#L89221):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_schar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3406,9 +3406,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3ed3149c40b6c7c4).
 
-- [`document\netcdf\ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73655)
+- [`document\netcdf\ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L87694)
 
-  **Call shape [`ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L73655):**
+  **Call shape [`ncmpi_iget_varm_short`](../../docs/core_catalog/bindings/document.lm2#L87694):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_short(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3420,9 +3420,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7fbaff516abb32d7).
 
-- [`document\netcdf\ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L76789)
+- [`document\netcdf\ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L88294)
 
-  **Call shape [`ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L76789):**
+  **Call shape [`ncmpi_iget_varm_text`](../../docs/core_catalog/bindings/document.lm2#L88294):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_text(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3434,9 +3434,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b7bc9df631c1271b).
 
-- [`document\netcdf\ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L78169)
+- [`document\netcdf\ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L86833)
 
-  **Call shape [`ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L78169):**
+  **Call shape [`ncmpi_iget_varm_uchar`](../../docs/core_catalog/bindings/document.lm2#L86833):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_uchar(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3448,9 +3448,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_0c07a77093440a04).
 
-- [`document\netcdf\ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L75066)
+- [`document\netcdf\ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L89192)
 
-  **Call shape [`ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L75066):**
+  **Call shape [`ncmpi_iget_varm_uint`](../../docs/core_catalog/bindings/document.lm2#L89192):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_uint(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3462,9 +3462,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_80840096d7302afa).
 
-- [`document\netcdf\ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L77404)
+- [`document\netcdf\ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88265)
 
-  **Call shape [`ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L77404):**
+  **Call shape [`ncmpi_iget_varm_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L88265):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_ulonglong(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3476,9 +3476,9 @@ imap specifies per-axis element spacing in memory, separately from file strides.
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b00e63d9df45c2c7).
 
-- [`document\netcdf\ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L75318)
+- [`document\netcdf\ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L87994)
 
-  **Call shape [`ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L75318):**
+  **Call shape [`ncmpi_iget_varm_ushort`](../../docs/core_catalog/bindings/document.lm2#L87994):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_varm_ushort(input_ncid input_varid input_start input_count input_stride input_imap input_ip input_req)
@@ -3501,13 +3501,13 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 | `bufcount`, `buftype` | Generic PnetCDF interfaces describe memory using a count and MPI datatype; filetype defines file placement for vard. |
 | `req` | Receives a nonblocking request ID to pass to wait/wait_all. Retain the request’s buffer until completion. |
 
-- [`document\netcdf\NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70428)
+- [`document\netcdf\NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76523)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70428):**
+  **Call shape [`NC_NOTNC4_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76523):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3519,11 +3519,11 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_dd43b7680f3ed37a).
 
-- [`document\netcdf\nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L69743)
+- [`document\netcdf\nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L75842)
 
   Read entire var of any type.
 
-  **Call shape [`nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L69743):**
+  **Call shape [`nc_get_var`](../../docs/core_catalog/bindings/document.lm2#L75842):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var(input_ncid input_varid input_ip)
@@ -3535,7 +3535,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_80ad593fed319566).
 
-- [`document\netcdf\nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70453)
+- [`document\netcdf\nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76548)
 
   Get the per-variable cache size, nelems, and preemption policy.
 
@@ -3546,7 +3546,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   netcdf-4 file.
   ::NC_EINVAL Invalid input
 
-  **Call shape [`nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L70453):**
+  **Call shape [`nc_get_var_chunk_cache`](../../docs/core_catalog/bindings/document.lm2#L76548):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
@@ -3558,9 +3558,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0cfa80e658569fcf).
 
-- [`document\netcdf\nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L69999)
+- [`document\netcdf\nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L76055)
 
-  **Call shape [`nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L69999):**
+  **Call shape [`nc_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L76055):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
@@ -3572,9 +3572,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5bfe1173aa04125f).
 
-- [`document\netcdf\nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L70013)
+- [`document\netcdf\nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L76070)
 
-  **Call shape [`nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L70013):**
+  **Call shape [`nc_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L76070):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
@@ -3586,9 +3586,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e499176b4a2eccae).
 
-- [`document\netcdf\nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L70108)
+- [`document\netcdf\nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L76166)
 
-  **Call shape [`nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L70108):**
+  **Call shape [`nc_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L76166):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
@@ -3600,9 +3600,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fc94b88ea2f4b979).
 
-- [`document\netcdf\nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L69828)
+- [`document\netcdf\nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L76395)
 
-  **Call shape [`nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L69828):**
+  **Call shape [`nc_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L76395):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
@@ -3614,9 +3614,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_47bb6c12512e554c).
 
-- [`document\netcdf\nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L65852)
+- [`document\netcdf\nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L76410)
 
-  **Call shape [`nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L65852):**
+  **Call shape [`nc_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L76410):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
@@ -3628,9 +3628,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_7a1a4eb4141ecbd2).
 
-- [`document\netcdf\nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L69518)
+- [`document\netcdf\nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L76457)
 
-  **Call shape [`nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L69518):**
+  **Call shape [`nc_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L76457):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
@@ -3642,9 +3642,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5358a5d57f6227b7).
 
-- [`document\netcdf\nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L69859)
+- [`document\netcdf\nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L76472)
 
-  **Call shape [`nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L69859):**
+  **Call shape [`nc_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L76472):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
@@ -3656,9 +3656,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_698b1a72ff375499).
 
-- [`document\netcdf\nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L70336)
+- [`document\netcdf\nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L76442)
 
-  **Call shape [`nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L70336):**
+  **Call shape [`nc_get_var_string`](../../docs/core_catalog/bindings/document.lm2#L76442):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
@@ -3670,9 +3670,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4c13b5150ed48b72).
 
-- [`document\netcdf\nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L69892)
+- [`document\netcdf\nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L75947)
 
-  **Call shape [`nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L69892):**
+  **Call shape [`nc_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L75947):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
@@ -3684,9 +3684,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_0a8e1f39cd7602d7).
 
-- [`document\netcdf\nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L69532)
+- [`document\netcdf\nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L76604)
 
-  **Call shape [`nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L69532):**
+  **Call shape [`nc_get_var_ubyte`](../../docs/core_catalog/bindings/document.lm2#L76604):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
@@ -3698,9 +3698,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2f8327af9bbf754a).
 
-- [`document\netcdf\nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L69539)
+- [`document\netcdf\nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L76612)
 
-  **Call shape [`nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L69539):**
+  **Call shape [`nc_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L76612):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
@@ -3712,9 +3712,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_38f54e2d765bda83).
 
-- [`document\netcdf\nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L69553)
+- [`document\netcdf\nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L76627)
 
-  **Call shape [`nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L69553):**
+  **Call shape [`nc_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L76627):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
@@ -3726,9 +3726,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e1a0c46b2b335657).
 
-- [`document\netcdf\nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L69591)
+- [`document\netcdf\nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76666)
 
-  **Call shape [`nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L69591):**
+  **Call shape [`nc_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L76666):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
@@ -3740,9 +3740,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fa0821a90e7e11fd).
 
-- [`document\netcdf\nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L69605)
+- [`document\netcdf\nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L76681)
 
-  **Call shape [`nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L69605):**
+  **Call shape [`nc_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L76681):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
@@ -3754,9 +3754,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4e49869f7a046fd9).
 
-- [`document\netcdf\ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L81816)
+- [`document\netcdf\ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L83378)
 
-  **Call shape [`ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L81816):**
+  **Call shape [`ncmpi_get_var`](../../docs/core_catalog/bindings/document.lm2#L83378):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var(input_ncid input_varid input_ip input_bufcount input_buftype)
@@ -3768,9 +3768,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_417778e22e681813).
 
-- [`document\netcdf\ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L81825)
+- [`document\netcdf\ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L83389)
 
-  **Call shape [`ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L81825):**
+  **Call shape [`ncmpi_get_var_all`](../../docs/core_catalog/bindings/document.lm2#L83389):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_all(input_ncid input_varid input_ip input_bufcount input_buftype)
@@ -3782,9 +3782,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bcacf15c72dde8a7).
 
-- [`document\netcdf\ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L82076)
+- [`document\netcdf\ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L90448)
 
-  **Call shape [`ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L82076):**
+  **Call shape [`ncmpi_get_var_double`](../../docs/core_catalog/bindings/document.lm2#L90448):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_double(input_ncid input_varid input_ip)
@@ -3796,9 +3796,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_64774a8bcf6c90c2).
 
-- [`document\netcdf\ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L82083)
+- [`document\netcdf\ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L90455)
 
-  **Call shape [`ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L82083):**
+  **Call shape [`ncmpi_get_var_double_all`](../../docs/core_catalog/bindings/document.lm2#L90455):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_double_all(input_ncid input_varid input_ip)
@@ -3810,9 +3810,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_421fa412cf9548ec).
 
-- [`document\netcdf\ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L82113)
+- [`document\netcdf\ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L90486)
 
-  **Call shape [`ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L82113):**
+  **Call shape [`ncmpi_get_var_float`](../../docs/core_catalog/bindings/document.lm2#L90486):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_float(input_ncid input_varid input_ip)
@@ -3824,9 +3824,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_deeb923396e41b5e).
 
-- [`document\netcdf\ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L82120)
+- [`document\netcdf\ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L90493)
 
-  **Call shape [`ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L82120):**
+  **Call shape [`ncmpi_get_var_float_all`](../../docs/core_catalog/bindings/document.lm2#L90493):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_float_all(input_ncid input_varid input_ip)
@@ -3838,9 +3838,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9157bdf95646650e).
 
-- [`document\netcdf\ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L82190)
+- [`document\netcdf\ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L90564)
 
-  **Call shape [`ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L82190):**
+  **Call shape [`ncmpi_get_var_int`](../../docs/core_catalog/bindings/document.lm2#L90564):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_int(input_ncid input_varid input_ip)
@@ -3852,9 +3852,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9a51ddcb261bbe96).
 
-- [`document\netcdf\ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L82197)
+- [`document\netcdf\ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L90571)
 
-  **Call shape [`ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L82197):**
+  **Call shape [`ncmpi_get_var_int_all`](../../docs/core_catalog/bindings/document.lm2#L90571):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_int_all(input_ncid input_varid input_ip)
@@ -3866,9 +3866,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_2f8d9e8f0bdc1410).
 
-- [`document\netcdf\ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L81887)
+- [`document\netcdf\ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L95811)
 
-  **Call shape [`ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L81887):**
+  **Call shape [`ncmpi_get_var_long`](../../docs/core_catalog/bindings/document.lm2#L95811):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_long(input_ncid input_varid input_ip)
@@ -3880,9 +3880,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_177b786d0a79d78a).
 
-- [`document\netcdf\ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L81894)
+- [`document\netcdf\ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L95818)
 
-  **Call shape [`ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L81894):**
+  **Call shape [`ncmpi_get_var_long_all`](../../docs/core_catalog/bindings/document.lm2#L95818):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_long_all(input_ncid input_varid input_ip)
@@ -3894,9 +3894,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_b33212d1010984a2).
 
-- [`document\netcdf\ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L72982)
+- [`document\netcdf\ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L95849)
 
-  **Call shape [`ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L72982):**
+  **Call shape [`ncmpi_get_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L95849):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_longlong(input_ncid input_varid input_ip)
@@ -3908,9 +3908,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_26a45c3fdc9bb8f7).
 
-- [`document\netcdf\ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L72989)
+- [`document\netcdf\ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L95856)
 
-  **Call shape [`ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L72989):**
+  **Call shape [`ncmpi_get_var_longlong_all`](../../docs/core_catalog/bindings/document.lm2#L95856):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_longlong_all(input_ncid input_varid input_ip)
@@ -3922,9 +3922,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_90dc7ebb03c0454c).
 
-- [`document\netcdf\ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L80042)
+- [`document\netcdf\ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95945)
 
-  **Call shape [`ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L80042):**
+  **Call shape [`ncmpi_get_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95945):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_schar(input_ncid input_varid input_ip)
@@ -3936,9 +3936,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ac40a6872136e74d).
 
-- [`document\netcdf\ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L80049)
+- [`document\netcdf\ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L95952)
 
-  **Call shape [`ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L80049):**
+  **Call shape [`ncmpi_get_var_schar_all`](../../docs/core_catalog/bindings/document.lm2#L95952):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_schar_all(input_ncid input_varid input_ip)
@@ -3950,9 +3950,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_a34978dec666a423).
 
-- [`document\netcdf\ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L81938)
+- [`document\netcdf\ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L95983)
 
-  **Call shape [`ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L81938):**
+  **Call shape [`ncmpi_get_var_short`](../../docs/core_catalog/bindings/document.lm2#L95983):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_short(input_ncid input_varid input_ip)
@@ -3964,9 +3964,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_5af84fe96c543ae7).
 
-- [`document\netcdf\ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L81945)
+- [`document\netcdf\ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L95990)
 
-  **Call shape [`ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L81945):**
+  **Call shape [`ncmpi_get_var_short_all`](../../docs/core_catalog/bindings/document.lm2#L95990):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_short_all(input_ncid input_varid input_ip)
@@ -3978,9 +3978,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_d62283652b18fbc2).
 
-- [`document\netcdf\ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L81988)
+- [`document\netcdf\ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L83439)
 
-  **Call shape [`ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L81988):**
+  **Call shape [`ncmpi_get_var_text`](../../docs/core_catalog/bindings/document.lm2#L83439):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_text(input_ncid input_varid input_ip)
@@ -3992,9 +3992,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_cf1dff04ee785108).
 
-- [`document\netcdf\ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L81995)
+- [`document\netcdf\ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L83446)
 
-  **Call shape [`ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L81995):**
+  **Call shape [`ncmpi_get_var_text_all`](../../docs/core_catalog/bindings/document.lm2#L83446):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_text_all(input_ncid input_varid input_ip)
@@ -4006,9 +4006,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_63e1c96e55d86844).
 
-- [`document\netcdf\ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80079)
+- [`document\netcdf\ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L96021)
 
-  **Call shape [`ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80079):**
+  **Call shape [`ncmpi_get_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L96021):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_uchar(input_ncid input_varid input_ip)
@@ -4020,9 +4020,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_4abea0ef97a00a92).
 
-- [`document\netcdf\ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L80086)
+- [`document\netcdf\ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L96028)
 
-  **Call shape [`ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L80086):**
+  **Call shape [`ncmpi_get_var_uchar_all`](../../docs/core_catalog/bindings/document.lm2#L96028):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_uchar_all(input_ncid input_varid input_ip)
@@ -4034,9 +4034,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bba11f10cd2c19cc).
 
-- [`document\netcdf\ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80116)
+- [`document\netcdf\ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L96059)
 
-  **Call shape [`ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80116):**
+  **Call shape [`ncmpi_get_var_uint`](../../docs/core_catalog/bindings/document.lm2#L96059):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_uint(input_ncid input_varid input_ip)
@@ -4048,9 +4048,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6e111c7c1ea1e465).
 
-- [`document\netcdf\ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L80123)
+- [`document\netcdf\ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L96066)
 
-  **Call shape [`ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L80123):**
+  **Call shape [`ncmpi_get_var_uint_all`](../../docs/core_catalog/bindings/document.lm2#L96066):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_uint_all(input_ncid input_varid input_ip)
@@ -4062,9 +4062,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_9976dbd4deb86827).
 
-- [`document\netcdf\ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80153)
+- [`document\netcdf\ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L96097)
 
-  **Call shape [`ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80153):**
+  **Call shape [`ncmpi_get_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L96097):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_ulonglong(input_ncid input_varid input_ip)
@@ -4076,9 +4076,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1a3ae95b294e01a1).
 
-- [`document\netcdf\ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L80160)
+- [`document\netcdf\ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L96104)
 
-  **Call shape [`ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L80160):**
+  **Call shape [`ncmpi_get_var_ulonglong_all`](../../docs/core_catalog/bindings/document.lm2#L96104):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_ulonglong_all(input_ncid input_varid input_ip)
@@ -4090,9 +4090,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_67f1dd68a449c9c8).
 
-- [`document\netcdf\ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80190)
+- [`document\netcdf\ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L96135)
 
-  **Call shape [`ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80190):**
+  **Call shape [`ncmpi_get_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L96135):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_ushort(input_ncid input_varid input_ip)
@@ -4104,9 +4104,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_08e67c11833cee9e).
 
-- [`document\netcdf\ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L80197)
+- [`document\netcdf\ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L96142)
 
-  **Call shape [`ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L80197):**
+  **Call shape [`ncmpi_get_var_ushort_all`](../../docs/core_catalog/bindings/document.lm2#L96142):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_var_ushort_all(input_ncid input_varid input_ip)
@@ -4118,9 +4118,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_53474226b103c33b).
 
-- [`document\netcdf\ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L81845)
+- [`document\netcdf\ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L83412)
 
-  **Call shape [`ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L81845):**
+  **Call shape [`ncmpi_iget_var`](../../docs/core_catalog/bindings/document.lm2#L83412):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var(input_ncid input_varid input_ip input_bufcount input_buftype input_req)
@@ -4132,9 +4132,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_ea39df38e72b3034).
 
-- [`document\netcdf\ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L82099)
+- [`document\netcdf\ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L90472)
 
-  **Call shape [`ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L82099):**
+  **Call shape [`ncmpi_iget_var_double`](../../docs/core_catalog/bindings/document.lm2#L90472):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_double(input_ncid input_varid input_ip input_req)
@@ -4146,9 +4146,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_92bf6a4af16d484e).
 
-- [`document\netcdf\ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L82136)
+- [`document\netcdf\ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L90510)
 
-  **Call shape [`ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L82136):**
+  **Call shape [`ncmpi_iget_var_float`](../../docs/core_catalog/bindings/document.lm2#L90510):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_float(input_ncid input_varid input_ip input_req)
@@ -4160,9 +4160,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_3609806d99f95bb2).
 
-- [`document\netcdf\ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L86231)
+- [`document\netcdf\ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L95364)
 
-  **Call shape [`ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L86231):**
+  **Call shape [`ncmpi_iget_var_int`](../../docs/core_catalog/bindings/document.lm2#L95364):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_int(input_ncid input_varid input_ip input_req)
@@ -4174,9 +4174,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8497842c7fc990f2).
 
-- [`document\netcdf\ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L81910)
+- [`document\netcdf\ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L95835)
 
-  **Call shape [`ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L81910):**
+  **Call shape [`ncmpi_iget_var_long`](../../docs/core_catalog/bindings/document.lm2#L95835):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_long(input_ncid input_varid input_ip input_req)
@@ -4188,9 +4188,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_15f99c8cc446235e).
 
-- [`document\netcdf\ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L73005)
+- [`document\netcdf\ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L95873)
 
-  **Call shape [`ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L73005):**
+  **Call shape [`ncmpi_iget_var_longlong`](../../docs/core_catalog/bindings/document.lm2#L95873):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_longlong(input_ncid input_varid input_ip input_req)
@@ -4202,9 +4202,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7b5a55ade35c41e3).
 
-- [`document\netcdf\ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L80065)
+- [`document\netcdf\ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95969)
 
-  **Call shape [`ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L80065):**
+  **Call shape [`ncmpi_iget_var_schar`](../../docs/core_catalog/bindings/document.lm2#L95969):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_schar(input_ncid input_varid input_ip input_req)
@@ -4216,9 +4216,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_471884245d7086e5).
 
-- [`document\netcdf\ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L81961)
+- [`document\netcdf\ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L96007)
 
-  **Call shape [`ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L81961):**
+  **Call shape [`ncmpi_iget_var_short`](../../docs/core_catalog/bindings/document.lm2#L96007):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_short(input_ncid input_varid input_ip input_req)
@@ -4230,9 +4230,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_221108e6ca89a12a).
 
-- [`document\netcdf\ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L82062)
+- [`document\netcdf\ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L83492)
 
-  **Call shape [`ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L82062):**
+  **Call shape [`ncmpi_iget_var_text`](../../docs/core_catalog/bindings/document.lm2#L83492):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_text(input_ncid input_varid input_ip input_req)
@@ -4244,9 +4244,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7d347a7964cae941).
 
-- [`document\netcdf\ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80102)
+- [`document\netcdf\ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L96045)
 
-  **Call shape [`ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L80102):**
+  **Call shape [`ncmpi_iget_var_uchar`](../../docs/core_catalog/bindings/document.lm2#L96045):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_uchar(input_ncid input_varid input_ip input_req)
@@ -4258,9 +4258,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_8f4c21d38c8fc9eb).
 
-- [`document\netcdf\ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80139)
+- [`document\netcdf\ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L96083)
 
-  **Call shape [`ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L80139):**
+  **Call shape [`ncmpi_iget_var_uint`](../../docs/core_catalog/bindings/document.lm2#L96083):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_uint(input_ncid input_varid input_ip input_req)
@@ -4272,9 +4272,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_60eb570226dc37db).
 
-- [`document\netcdf\ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80176)
+- [`document\netcdf\ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L96121)
 
-  **Call shape [`ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L80176):**
+  **Call shape [`ncmpi_iget_var_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L96121):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_ulonglong(input_ncid input_varid input_ip input_req)
@@ -4286,9 +4286,9 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7dfb07dfb7f88900).
 
-- [`document\netcdf\ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80213)
+- [`document\netcdf\ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L96159)
 
-  **Call shape [`ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L80213):**
+  **Call shape [`ncmpi_iget_var_ushort`](../../docs/core_catalog/bindings/document.lm2#L96159):**
 
   ```lm2
   document\netcdf\pnetcdf\ncmpi_iget_var_ushort(input_ncid input_varid input_ip input_req)
@@ -4309,13 +4309,13 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 | `vlen_element`, `len`, `data`, `typeid1` | A variable-length value, its element count and data. get_vlen_element reads its contents; put_vlen_element constructs a value of the given type. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | In NC_NOTNC4_get/put_vlen_element signatures, arg1–5 corresponds to ncid, typeid1, vlen_element, len and data. Get takes len as result storage; put takes it as an element count. |
 
-- [`document\netcdf\NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L69485)
+- [`document\netcdf\NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L75684)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L69485):**
+  **Call shape [`NC_NOTNC4_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L75684):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_get_vlen_element(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -4327,7 +4327,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e0c5f9110dca339a).
 
-- [`document\netcdf\nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L69504)
+- [`document\netcdf\nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L75703)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad `ncid`.
@@ -4335,7 +4335,7 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   ::NC_ENOTNC4 Not a netCDF-4 file, or classic model enabled.
   ::NC_EHDFERR An error was reported by the HDF5 layer.
 
-  **Call shape [`nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L69504):**
+  **Call shape [`nc_get_vlen_element`](../../docs/core_catalog/bindings/document.lm2#L75703):**
 
   ```lm2
   document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_element input_len input_data)

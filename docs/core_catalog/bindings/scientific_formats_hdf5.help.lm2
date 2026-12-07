@@ -4,6 +4,7 @@ C99Help_scientific_formats_hdf5:
     []char: component "scientific_formats:hdf5"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/scientific_formats_hdf5.lmx"
     []char: methodGuide "help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d"
     Brief:
@@ -13,8 +14,8 @@ C99Help_scientific_formats_hdf5:
         []char: nativeSymbol "H5Sget_simple_extent_npoints"
         []char: cDeclaration "H5_DLL hssize_t H5Sget_simple_extent_npoints ( hid_t space_id )"
         []char: nativeResult "hssize_t"
-        []char: resultModel "c.hssize_t"
-        []char: adapterResult "c.hssize_t"
+        []char: resultModel "hssize_t"
+        []char: adapterResult "hssize_t"
         []char: version "2.3.0"
         []char: license "BSD-3-Clause; HL generated Bison parser skeleton with explicit exception"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_scientific_formats_hdf5:
     ---
     Examples:
         usage:
-            c.hid_t: space_id
-            return: c.hssize_t
+            document\hdf5\hdf5\hid_t: space_id
+            return: document\hdf5\hdf5\hssize_t
             run:
                 return: document\hdf5\H5Sget_simple_extent_npoints(space_id)
     ---
@@ -54,11 +55,11 @@ C99Help_scientific_formats_hdf5:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count all points in a simple two-dimensional dataspace with extents 2 by 3."
         behavior:
-            c.hid_t: space_id
+            document\hdf5\hdf5\hid_t: space_id
             return: int
             check:
-                c.hid_t: input00_00 space_id
-                c.hssize_t: actual00 C99Help_scientific_formats_hdf5\Examples\usage\run(input00_00)
+                document\hdf5\hdf5\hid_t: input00_00 space_id
+                document\hdf5\hdf5\hssize_t: actual00 C99Help_scientific_formats_hdf5\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0
                 return: 1

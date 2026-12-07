@@ -16,11 +16,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `answer` | `c.mdns_record_t` | — |
-| `authority` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `answer` | `mdns_record_t` | — |
+| `authority` | `@const_mdns_record_t` | — |
 | `authority_count` | `size_t` | — |
-| `additional` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `additional` | `@const_mdns_record_t` | — |
 | `additional_count` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_announce_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
@@ -30,7 +32,7 @@ Send a variable multicast mDNS announcement (as an unsolicited answer) with vari
 
 **Native result:** `int`.
 
-**Call shape [`mdns_announce_multicast`](../net.lm2#L3880):**
+**Call shape [`mdns_announce_multicast`](../net.lm2#L4875):**
 
 ```lm2
 net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -51,10 +53,12 @@ Source: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
 | `data` | `@` | — |
-| `record_type` | `c.mdns_record_type_t` | — |
-| `name` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `record_type` | `mdns_record_type_t` | — |
+| `name` | `const_char_ptr` | — |
 | `name_length` | `size_t` | — |
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t capacity , void * data , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_string_table_t * string_table )
@@ -62,7 +66,7 @@ static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t c
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_question_unicast`](../net.lm2#L4055):**
+**Call shape [`mdns_answer_add_question_unicast`](../net.lm2#L5060):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
@@ -85,8 +89,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
 | `data` | `@` | — |
-| `record` | `c.mdns_record_t` | — |
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `record` | `mdns_record_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , void * data , mdns_record_t record , mdns_string_table_t * string_table )
@@ -94,7 +100,7 @@ static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , 
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_record`](../net.lm2#L4024):**
+**Call shape [`mdns_answer_add_record`](../net.lm2#L5029):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
@@ -117,8 +123,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
 | `data` | `@` | — |
-| `record` | `c.mdns_record_t` | — |
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `record` | `mdns_record_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_answer_add_record_header ( void * buffer , size_t capacity , void * data , mdns_record_t record , mdns_string_table_t * string_table )
@@ -126,7 +134,7 @@ static inline void * mdns_answer_add_record_header ( void * buffer , size_t capa
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_record_header`](../net.lm2#L4033):**
+**Call shape [`mdns_answer_add_record_header`](../net.lm2#L5038):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
@@ -149,11 +157,13 @@ The retained source has no individual prose comment for this declaration. The si
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
 | `data` | `@` | — |
-| `records` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `records` | `@const_mdns_record_t` | — |
 | `record_count` | `size_t` | — |
-| `rclass` | `c.uint16_t` | — |
-| `ttl` | `c.uint32_t` | — |
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `rclass` | `uint16_t` | — |
+| `ttl` | `uint32_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacity , void * data , const mdns_record_t * records , size_t record_count , uint16_t rclass , uint32_t ttl , mdns_string_table_t * string_table )
@@ -161,7 +171,7 @@ static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacit
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_answer_add_txt_record`](../net.lm2#L4006):**
+**Call shape [`mdns_answer_add_txt_record`](../net.lm2#L5084):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
@@ -181,8 +191,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `records` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `records` | `@const_mdns_record_t` | — |
 | `record_count` | `size_t` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * records , size_t record_count )
@@ -190,7 +202,7 @@ static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * reco
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mdns_answer_get_record_count`](../net.lm2#L3441):**
+**Call shape [`mdns_answer_get_record_count`](../net.lm2#L5134):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
@@ -213,13 +225,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `answer` | `c.mdns_record_t` | — |
-| `authority` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `answer` | `mdns_record_t` | — |
+| `authority` | `@const_mdns_record_t` | — |
 | `authority_count` | `size_t` | — |
-| `additional` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `additional` | `@const_mdns_record_t` | — |
 | `additional_count` | `size_t` | — |
-| `rclass` | `c.uint16_t` | — |
-| `ttl` | `c.uint32_t` | — |
+| `rclass` | `uint16_t` | — |
+| `ttl` | `uint32_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count , uint16_t rclass , uint32_t ttl )
@@ -227,7 +241,7 @@ static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L3938):**
+**Call shape [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L4848):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
@@ -250,8 +264,10 @@ The retained source has no individual prose comment for this declaration. The si
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `callback` | `c.mdns_record_callback_fn` | — |
+| `callback` | `mdns_record_callback_fn` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
@@ -261,7 +277,7 @@ Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data wi
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_discovery_recv`](../net.lm2#L3817):**
+**Call shape [`mdns_discovery_recv`](../net.lm2#L4784):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
@@ -281,6 +297,8 @@ Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 |---|---|---|
 | `sock` | `int` | — |
 
+**LMX result type:** `int`.
+
 ```c
 static inline int mdns_discovery_send ( int sock )
 ```
@@ -289,7 +307,7 @@ Send a multicast DNS-SD reqeuest on the given socket to discover available servi
 
 **Native result:** `int`.
 
-**Call shape [`mdns_discovery_send`](../net.lm2#L3404):**
+**Call shape [`mdns_discovery_send`](../net.lm2#L4379):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_send(input_sock)
@@ -307,9 +325,11 @@ Source: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rawdata` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `rawdata` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
+
+**LMX result type:** `mdns_string_pair_t`.
 
 ```c
 static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata , size_t size , size_t offset )
@@ -317,7 +337,7 @@ static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata 
 
 **Native result:** `mdns_string_pair_t`.
 
-**Call shape [`mdns_get_next_substring`](../net.lm2#L3612):**
+**Call shape [`mdns_get_next_substring`](../net.lm2#L4564):**
 
 ```lm2
 net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
@@ -340,11 +360,13 @@ The retained source has no individual prose comment for this declaration. The si
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `answer` | `c.mdns_record_t` | — |
-| `authority` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `answer` | `mdns_record_t` | — |
+| `authority` | `@const_mdns_record_t` | — |
 | `authority_count` | `size_t` | — |
-| `additional` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `additional` | `@const_mdns_record_t` | — |
 | `additional_count` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
@@ -354,7 +376,7 @@ Send a variable multicast mDNS announcement. Use this on service end for removin
 
 **Native result:** `int`.
 
-**Call shape [`mdns_goodbye_multicast`](../net.lm2#L3894):**
+**Call shape [`mdns_goodbye_multicast`](../net.lm2#L4889):**
 
 ```lm2
 net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -373,7 +395,9 @@ Source: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | — |
-| `val` | `c.uint32_t` | — |
+| `val` | `uint32_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_htonl ( void * data , uint32_t val )
@@ -381,7 +405,7 @@ static inline void * mdns_htonl ( void * data , uint32_t val )
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_htonl`](../net.lm2#L3962):**
+**Call shape [`mdns_htonl`](../net.lm2#L5122):**
 
 ```lm2
 net\discovery\mdns\mdns_htonl(input_data input_val)
@@ -402,7 +426,9 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | — |
-| `val` | `c.uint16_t` | — |
+| `val` | `uint16_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_htons ( void * data , uint16_t val )
@@ -410,7 +436,7 @@ static inline void * mdns_htons ( void * data , uint16_t val )
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_htons`](../net.lm2#L3950):**
+**Call shape [`mdns_htons`](../net.lm2#L5110):**
 
 ```lm2
 net\discovery\mdns\mdns_htons(input_data input_val)
@@ -430,7 +456,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `val` | `c.uint8_t` | — |
+| `val` | `uint8_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_is_string_ref ( uint8_t val )
@@ -438,7 +466,7 @@ static inline int mdns_is_string_ref ( uint8_t val )
 
 **Native result:** `int`.
 
-**Call shape [`mdns_is_string_ref`](../net.lm2#L3392):**
+**Call shape [`mdns_is_string_ref`](../net.lm2#L5233):**
 
 ```lm2
 net\discovery\mdns\mdns_is_string_ref(input_val)
@@ -459,8 +487,10 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_multicast_send ( int sock , const void * buffer , size_t size )
@@ -468,7 +498,7 @@ static inline int mdns_multicast_send ( int sock , const void * buffer , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_multicast_send`](../net.lm2#L3712):**
+**Call shape [`mdns_multicast_send`](../net.lm2#L4679):**
 
 ```lm2
 net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
@@ -489,11 +519,13 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `query` | `c.lmx_network_extra_mdns_readonly_mdns_query_t_6d54b1cd4e` | — |
+| `query` | `@const_mdns_query_t` | — |
 | `count` | `size_t` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `query_id` | `c.uint16_t` | — |
+| `query_id` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query , size_t count , void * buffer , size_t capacity , uint16_t query_id )
@@ -503,7 +535,7 @@ Send a multicast mDNS query on the given socket for the given service names. The
 
 **Native result:** `int`.
 
-**Call shape [`mdns_multiquery_send`](../net.lm2#L3636):**
+**Call shape [`mdns_multiquery_send`](../net.lm2#L4929):**
 
 ```lm2
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
@@ -521,7 +553,9 @@ Source: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `uint32_t`.
 
 ```c
 static inline uint32_t mdns_ntohl ( const void * data )
@@ -529,7 +563,7 @@ static inline uint32_t mdns_ntohl ( const void * data )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`mdns_ntohl`](../net.lm2#L3382):**
+**Call shape [`mdns_ntohl`](../net.lm2#L4367):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohl(input_data)
@@ -549,7 +583,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `data` | `const_void_ptr` | — |
+
+**LMX result type:** `uint16_t`.
 
 ```c
 static inline uint16_t mdns_ntohs ( const void * data )
@@ -559,7 +595,7 @@ Implementations
 
 **Native result:** `uint16_t`.
 
-**Call shape [`mdns_ntohs`](../net.lm2#L3373):**
+**Call shape [`mdns_ntohs`](../net.lm2#L4358):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohs(input_data)
@@ -580,11 +616,13 @@ Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `answer` | `c.mdns_record_t` | — |
-| `authority` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `answer` | `mdns_record_t` | — |
+| `authority` | `@const_mdns_record_t` | — |
 | `authority_count` | `size_t` | — |
-| `additional` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `additional` | `@const_mdns_record_t` | — |
 | `additional_count` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
@@ -594,7 +632,7 @@ Send a variable multicast mDNS query answer to any question with variable number
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_answer_multicast`](../net.lm2#L3910):**
+**Call shape [`mdns_query_answer_multicast`](../net.lm2#L4905):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -613,19 +651,21 @@ Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `address` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `address` | `const_void_ptr` | — |
 | `address_size` | `size_t` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `query_id` | `c.uint16_t` | — |
-| `record_type` | `c.mdns_record_type_t` | — |
-| `name` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `query_id` | `uint16_t` | — |
+| `record_type` | `mdns_record_type_t` | — |
+| `name` | `const_char_ptr` | — |
 | `name_length` | `size_t` | — |
-| `answer` | `c.mdns_record_t` | — |
-| `authority` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `answer` | `mdns_record_t` | — |
+| `authority` | `@const_mdns_record_t` | — |
 | `authority_count` | `size_t` | — |
-| `additional` | `c.lmx_network_extra_mdns_readonly_mdns_record_t_97a0fd35a0` | — |
+| `additional` | `@const_mdns_record_t` | — |
 | `additional_count` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_query_answer_unicast ( int sock , const void * address , size_t address_size , void * buffer , size_t capacity , uint16_t query_id , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
@@ -635,7 +675,7 @@ Send a variable unicast mDNS query answer to any question with variable number o
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_answer_unicast`](../net.lm2#L3770):**
+**Call shape [`mdns_query_answer_unicast`](../net.lm2#L4737):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
@@ -656,9 +696,11 @@ Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `callback` | `c.mdns_record_callback_fn` | — |
+| `callback` | `mdns_record_callback_fn` | — |
 | `user_data` | `@` | — |
 | `query_id` | `int` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data , int query_id )
@@ -668,7 +710,7 @@ Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, opti
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_query_recv`](../net.lm2#L3853):**
+**Call shape [`mdns_query_recv`](../net.lm2#L4820):**
 
 ```lm2
 net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
@@ -687,12 +729,14 @@ Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `type` | `c.mdns_record_type_t` | — |
-| `name` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `type` | `mdns_record_type_t` | — |
+| `name` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `query_id` | `c.uint16_t` | — |
+| `query_id` | `uint16_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_query_send ( int sock , mdns_record_type_t type , const char * name , size_t length , void * buffer , size_t capacity , uint16_t query_id )
@@ -702,7 +746,7 @@ Send a multicast mDNS query on the given socket for the given service name. The 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_query_send`](../net.lm2#L3796):**
+**Call shape [`mdns_query_send`](../net.lm2#L4763):**
 
 ```lm2
 net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
@@ -720,11 +764,13 @@ Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
-| `addr` | `c.lmx_network_extra_mdns_struct_sockaddr_in_a447732bfa` | — |
+| `addr` | `@struct_sockaddr_in` | — |
+
+**LMX result type:** `@struct_sockaddr_in`.
 
 ```c
 static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in * addr )
@@ -734,7 +780,7 @@ Parse an A record, returns the IPv4 address in the record
 
 **Native result:** `struct sockaddr_in *`.
 
-**Call shape [`mdns_record_parse_a`](../net.lm2#L3538):**
+**Call shape [`mdns_record_parse_a`](../net.lm2#L4646):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
@@ -752,11 +798,13 @@ Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
-| `addr` | `c.lmx_network_extra_mdns_struct_sockaddr_in6_f4205ffbdf` | — |
+| `addr` | `@struct_sockaddr_in6` | — |
+
+**LMX result type:** `@struct_sockaddr_in6`.
 
 ```c
 static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in6 * addr )
@@ -766,7 +814,7 @@ Parse an AAAA record, returns the IPv6 address in the record
 
 **Native result:** `struct sockaddr_in6 *`.
 
-**Call shape [`mdns_record_parse_aaaa`](../net.lm2#L3598):**
+**Call shape [`mdns_record_parse_aaaa`](../net.lm2#L4665):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
@@ -784,12 +832,14 @@ Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 | `strbuffer` | `@char` | — |
 | `capacity` | `size_t` | — |
+
+**LMX result type:** `mdns_string_t`.
 
 ```c
 static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
@@ -801,7 +851,7 @@ Parse a PTR record, returns the name in the record
 
 **Native result:** `mdns_string_t`.
 
-**Call shape [`mdns_record_parse_ptr`](../net.lm2#L3579):**
+**Call shape [`mdns_record_parse_ptr`](../net.lm2#L4605):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -819,12 +869,14 @@ Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
 | `strbuffer` | `@char` | — |
 | `capacity` | `size_t` | — |
+
+**LMX result type:** `mdns_record_srv_t`.
 
 ```c
 static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
@@ -834,7 +886,7 @@ Parse a SRV record, returns the priority, weight, port and name in the record
 
 **Native result:** `mdns_record_srv_t`.
 
-**Call shape [`mdns_record_parse_srv`](../net.lm2#L3559):**
+**Call shape [`mdns_record_parse_srv`](../net.lm2#L4585):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -852,12 +904,14 @@ Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `size_t` | — |
 | `length` | `size_t` | — |
-| `records` | `@c.mdns_record_txt_t` | — |
+| `records` | `@mdns_record_txt_t` | — |
 | `capacity` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size , size_t offset , size_t length , mdns_record_txt_t * records , size_t capacity )
@@ -867,7 +921,7 @@ Parse a TXT record, returns the number of key=value records parsed and stores th
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_record_parse_txt`](../net.lm2#L3519):**
+**Call shape [`mdns_record_parse_txt`](../net.lm2#L4627):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
@@ -885,9 +939,9 @@ Source: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `record` | `@c.mdns_record_t` | — |
-| `rclass` | `c.uint16_t` | — |
-| `ttl` | `c.uint32_t` | — |
+| `record` | `@mdns_record_t` | — |
+| `rclass` | `uint16_t` | — |
+| `ttl` | `uint32_t` | — |
 
 ```c
 static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint16_t rclass , uint32_t ttl )
@@ -895,7 +949,7 @@ static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint
 
 **Native result:** `void`.
 
-**Call shape [`mdns_record_update_rclass_ttl`](../net.lm2#L4082):**
+**Call shape [`mdns_record_update_rclass_ttl`](../net.lm2#L5147):**
 
 ```lm2
 net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
@@ -916,16 +970,18 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `from` | `c.lmx_network_extra_mdns_readonly_struct_sockaddr_84afd3d128` | — |
+| `from` | `@const_struct_sockaddr` | — |
 | `addrlen` | `size_t` | — |
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `@size_t` | — |
-| `type` | `c.mdns_entry_type_t` | — |
-| `query_id` | `c.uint16_t` | — |
+| `type` | `mdns_entry_type_t` | — |
+| `query_id` | `uint16_t` | — |
 | `records` | `size_t` | — |
-| `callback` | `c.mdns_record_callback_fn` | — |
+| `callback` | `mdns_record_callback_fn` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_records_parse ( int sock , const struct sockaddr * from , size_t addrlen , const void * buffer , size_t size , size_t * offset , mdns_entry_type_t type , uint16_t query_id , size_t records , mdns_record_callback_fn callback , void * user_data )
@@ -933,7 +989,7 @@ static inline size_t mdns_records_parse ( int sock , const struct sockaddr * fro
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_records_parse`](../net.lm2#L3666):**
+**Call shape [`mdns_records_parse`](../net.lm2#L4991):**
 
 ```lm2
 net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
@@ -963,7 +1019,7 @@ Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
 
 **Native result:** `void`.
 
-**Call shape [`mdns_socket_close`](../net.lm2#L3413):**
+**Call shape [`mdns_socket_close`](../net.lm2#L4388):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_close(input_sock)
@@ -984,8 +1040,10 @@ Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | `sock` | `int` | — |
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
-| `callback` | `c.mdns_record_callback_fn` | — |
+| `callback` | `mdns_record_callback_fn` | — |
 | `user_data` | `@` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
@@ -995,7 +1053,7 @@ Listen for incoming multicast DNS-SD and mDNS query requests. The socket should 
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_socket_listen`](../net.lm2#L3829):**
+**Call shape [`mdns_socket_listen`](../net.lm2#L4796):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
@@ -1013,7 +1071,9 @@ Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `c.lmx_network_extra_mdns_readonly_struct_sockaddr_in_2ab5f27260` | — |
+| `saddr` | `@const_struct_sockaddr_in` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )
@@ -1029,7 +1089,7 @@ and queries, you must set MDNS_PORT as port.
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_open_ipv4`](../net.lm2#L3362):**
+**Call shape [`mdns_socket_open_ipv4`](../net.lm2#L5189):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
@@ -1047,7 +1107,9 @@ Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `saddr` | `c.lmx_network_extra_mdns_readonly_struct_sockaddr_in6_6d523c0b52` | — |
+| `saddr` | `@const_struct_sockaddr_in6` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )
@@ -1057,7 +1119,7 @@ Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific i
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_open_ipv6`](../net.lm2#L3351):**
+**Call shape [`mdns_socket_open_ipv6`](../net.lm2#L5203):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
@@ -1076,7 +1138,9 @@ Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `saddr` | `c.lmx_network_extra_mdns_readonly_struct_sockaddr_in_2ab5f27260` | — |
+| `saddr` | `@const_struct_sockaddr_in` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in * saddr )
@@ -1086,7 +1150,7 @@ Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a spe
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_setup_ipv4`](../net.lm2#L3698):**
+**Call shape [`mdns_socket_setup_ipv4`](../net.lm2#L4945):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
@@ -1105,7 +1169,9 @@ Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `saddr` | `c.lmx_network_extra_mdns_readonly_struct_sockaddr_in6_6d523c0b52` | — |
+| `saddr` | `@const_struct_sockaddr_in6` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 * saddr )
@@ -1115,7 +1181,7 @@ Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a spe
 
 **Native result:** `int`.
 
-**Call shape [`mdns_socket_setup_ipv6`](../net.lm2#L3682):**
+**Call shape [`mdns_socket_setup_ipv6`](../net.lm2#L4961):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
@@ -1133,12 +1199,14 @@ Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer_lhs` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer_lhs` | `const_void_ptr` | — |
 | `size_lhs` | `size_t` | — |
 | `ofs_lhs` | `@size_t` | — |
-| `buffer_rhs` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer_rhs` | `const_void_ptr` | — |
 | `size_rhs` | `size_t` | — |
 | `ofs_rhs` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs , size_t * ofs_lhs , const void * buffer_rhs , size_t size_rhs , size_t * ofs_rhs )
@@ -1148,7 +1216,7 @@ Compare if two strings are equal. If the strings are equal it returns >0 and the
 
 **Native result:** `int`.
 
-**Call shape [`mdns_string_equal`](../net.lm2#L3464):**
+**Call shape [`mdns_string_equal`](../net.lm2#L4531):**
 
 ```lm2
 net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
@@ -1166,11 +1234,13 @@ Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `@size_t` | — |
 | `str` | `@char` | — |
 | `capacity` | `size_t` | — |
+
+**LMX result type:** `mdns_string_t`.
 
 ```c
 static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t size , size_t * offset , char * str , size_t capacity )
@@ -1180,7 +1250,7 @@ Internal functions
 
 **Native result:** `mdns_string_t`.
 
-**Call shape [`mdns_string_extract`](../net.lm2#L3483):**
+**Call shape [`mdns_string_extract`](../net.lm2#L4550):**
 
 ```lm2
 net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
@@ -1198,10 +1268,12 @@ Source: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `str` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
 | `c` | `char` | — |
 | `offset` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_string_find ( const char * str , size_t length , char c , size_t offset )
@@ -1209,7 +1281,7 @@ static inline size_t mdns_string_find ( const char * str , size_t length , char 
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_string_find`](../net.lm2#L3429):**
+**Call shape [`mdns_string_find`](../net.lm2#L4494):**
 
 ```lm2
 net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
@@ -1232,9 +1304,11 @@ The retained source has no individual prose comment for this declaration. The si
 | `buffer` | `@` | — |
 | `capacity` | `size_t` | — |
 | `data` | `@` | — |
-| `name` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `name` | `const_char_ptr` | — |
 | `length` | `size_t` | — |
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 static inline void * mdns_string_make ( void * buffer , size_t capacity , void * data , const char * name , size_t length , mdns_string_table_t * string_table )
@@ -1242,7 +1316,7 @@ static inline void * mdns_string_make ( void * buffer , size_t capacity , void *
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_string_make`](../net.lm2#L3982):**
+**Call shape [`mdns_string_make`](../net.lm2#L5011):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
@@ -1266,13 +1340,15 @@ The retained source has no individual prose comment for this declaration. The si
 | `capacity` | `size_t` | — |
 | `ref_offset` | `size_t` | — |
 
+**LMX result type:** `@`.
+
 ```c
 static inline void * mdns_string_make_ref ( void * data , size_t capacity , size_t ref_offset )
 ```
 
 **Native result:** `void *`.
 
-**Call shape [`mdns_string_make_ref`](../net.lm2#L4069):**
+**Call shape [`mdns_string_make_ref`](../net.lm2#L5098):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
@@ -1292,9 +1368,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
 | `offset` | `@size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_string_skip ( const void * buffer , size_t size , size_t * offset )
@@ -1302,7 +1380,7 @@ static inline int mdns_string_skip ( const void * buffer , size_t size , size_t 
 
 **Native result:** `int`.
 
-**Call shape [`mdns_string_skip`](../net.lm2#L3497):**
+**Call shape [`mdns_string_skip`](../net.lm2#L4508):**
 
 ```lm2
 net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
@@ -1322,7 +1400,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string_table` | `@c.mdns_string_table_t` | — |
+| `string_table` | `@mdns_string_table_t` | — |
 | `offset` | `size_t` | — |
 
 ```c
@@ -1331,7 +1409,7 @@ static inline void mdns_string_table_add ( mdns_string_table_t * string_table , 
 
 **Native result:** `void`.
 
-**Call shape [`mdns_string_table_add`](../net.lm2#L4113):**
+**Call shape [`mdns_string_table_add`](../net.lm2#L5178):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
@@ -1351,12 +1429,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `string_table` | `@c.mdns_string_table_t` | — |
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `string_table` | `@mdns_string_table_t` | — |
+| `buffer` | `const_void_ptr` | — |
 | `capacity` | `size_t` | — |
-| `str` | `c.lmx_network_extra_mdns_readonly_char_0e9ded03be` | — |
+| `str` | `const_char_ptr` | — |
 | `first_length` | `size_t` | — |
 | `total_length` | `size_t` | — |
+
+**LMX result type:** `size_t`.
 
 ```c
 static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table , const void * buffer , size_t capacity , const char * str , size_t first_length , size_t total_length )
@@ -1364,7 +1444,7 @@ static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table
 
 **Native result:** `size_t`.
 
-**Call shape [`mdns_string_table_find`](../net.lm2#L4102):**
+**Call shape [`mdns_string_table_find`](../net.lm2#L5167):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
@@ -1385,10 +1465,12 @@ The retained source has no individual prose comment for this declaration. The si
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sock` | `int` | — |
-| `address` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `address` | `const_void_ptr` | — |
 | `address_size` | `size_t` | — |
-| `buffer` | `c.lmx_network_extra_mdns_readonly_void_1a744a92d1` | — |
+| `buffer` | `const_void_ptr` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 static inline int mdns_unicast_send ( int sock , const void * address , size_t address_size , const void * buffer , size_t size )
@@ -1396,7 +1478,7 @@ static inline int mdns_unicast_send ( int sock , const void * address , size_t a
 
 **Native result:** `int`.
 
-**Call shape [`mdns_unicast_send`](../net.lm2#L3730):**
+**Call shape [`mdns_unicast_send`](../net.lm2#L4697):**
 
 ```lm2
 net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)

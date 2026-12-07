@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
@@ -22,7 +24,7 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_add_fixed`](../document.lm2#L22858):**
+**Call shape [`css_add_fixed`](../document.lm2#L24371):**
 
 ```lm2
 document\css\libcss\css_add_fixed(input_x input_y)
@@ -42,7 +44,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_content ( const css_computed_style * style )
@@ -50,7 +54,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_content`](../document.lm2#L22595):**
+**Call shape [`css_computed_align_content`](../document.lm2#L25719):**
 
 ```lm2
 document\css\libcss\css_computed_align_content(input_style)
@@ -70,7 +74,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_items ( const css_computed_style * style )
@@ -78,7 +84,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_items`](../document.lm2#L22600):**
+**Call shape [`css_computed_align_items`](../document.lm2#L25724):**
 
 ```lm2
 document\css\libcss\css_computed_align_items(input_style)
@@ -98,7 +104,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_align_self ( const css_computed_style * style )
@@ -106,7 +114,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_self`](../document.lm2#L22605):**
+**Call shape [`css_computed_align_self`](../document.lm2#L25729):**
 
 ```lm2
 document\css\libcss\css_computed_align_self(input_style)
@@ -126,7 +134,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_attachment ( const css_computed_style * style )
@@ -134,7 +144,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_attachment`](../document.lm2#L22610):**
+**Call shape [`css_computed_background_attachment`](../document.lm2#L25734):**
 
 ```lm2
 document\css\libcss\css_computed_background_attachment(input_style)
@@ -154,8 +164,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_color ( const css_computed_style * style , css_color * color )
@@ -163,7 +175,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_color`](../document.lm2#L23407):**
+**Call shape [`css_computed_background_color`](../document.lm2#L24802):**
 
 ```lm2
 document\css\libcss\css_computed_background_color(input_style input_color)
@@ -183,8 +195,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `url` | `@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `url` | `@@lwc_string` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_image ( const css_computed_style * style , lwc_string * * url )
@@ -192,7 +206,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_image`](../document.lm2#L23248):**
+**Call shape [`css_computed_background_image`](../document.lm2#L25279):**
 
 ```lm2
 document\css\libcss\css_computed_background_image(input_style input_url)
@@ -212,11 +226,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `hlength` | `@c.css_fixed` | — |
-| `hunit` | `@c.css_unit` | — |
-| `vlength` | `@c.css_fixed` | — |
-| `vunit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `hlength` | `@css_fixed` | — |
+| `hunit` | `@css_unit` | — |
+| `vlength` | `@css_fixed` | — |
+| `vunit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_position ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
@@ -224,7 +240,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_position`](../document.lm2#L23284):**
+**Call shape [`css_computed_background_position`](../document.lm2#L25172):**
 
 ```lm2
 document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -244,7 +260,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_background_repeat ( const css_computed_style * style )
@@ -252,7 +270,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_repeat`](../document.lm2#L22615):**
+**Call shape [`css_computed_background_repeat`](../document.lm2#L25739):**
 
 ```lm2
 document\css\libcss\css_computed_background_repeat(input_style)
@@ -272,8 +290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_color ( const css_computed_style * style , css_color * color )
@@ -281,7 +301,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_color`](../document.lm2#L23413):**
+**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24808):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -301,7 +321,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
@@ -309,7 +331,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_style`](../document.lm2#L22620):**
+**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25744):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -329,9 +351,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_bottom_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -339,7 +363,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_width`](../document.lm2#L23003):**
+**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24921):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -359,7 +383,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_collapse ( const css_computed_style * style )
@@ -367,7 +393,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_collapse`](../document.lm2#L22625):**
+**Call shape [`css_computed_border_collapse`](../document.lm2#L25749):**
 
 ```lm2
 document\css\libcss\css_computed_border_collapse(input_style)
@@ -387,8 +413,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_color ( const css_computed_style * style , css_color * color )
@@ -396,7 +424,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_color`](../document.lm2#L23419):**
+**Call shape [`css_computed_border_left_color`](../document.lm2#L24814):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -416,7 +444,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_style ( const css_computed_style * style )
@@ -424,7 +454,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_style`](../document.lm2#L22630):**
+**Call shape [`css_computed_border_left_style`](../document.lm2#L25754):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_style(input_style)
@@ -444,9 +474,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_left_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -454,7 +486,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_width`](../document.lm2#L23010):**
+**Call shape [`css_computed_border_left_width`](../document.lm2#L24928):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -474,8 +506,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_color ( const css_computed_style * style , css_color * color )
@@ -483,7 +517,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_color`](../document.lm2#L23425):**
+**Call shape [`css_computed_border_right_color`](../document.lm2#L24820):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -503,7 +537,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_style ( const css_computed_style * style )
@@ -511,7 +547,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_style`](../document.lm2#L22635):**
+**Call shape [`css_computed_border_right_style`](../document.lm2#L25759):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_style(input_style)
@@ -531,9 +567,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_right_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -541,7 +579,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_width`](../document.lm2#L23017):**
+**Call shape [`css_computed_border_right_width`](../document.lm2#L24935):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -561,11 +599,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `hlength` | `@c.css_fixed` | — |
-| `hunit` | `@c.css_unit` | — |
-| `vlength` | `@c.css_fixed` | — |
-| `vunit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `hlength` | `@css_fixed` | — |
+| `hunit` | `@css_unit` | — |
+| `vlength` | `@css_fixed` | — |
+| `vunit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fixed * hlength , css_unit * hunit , css_fixed * vlength , css_unit * vunit )
@@ -573,7 +613,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_spacing`](../document.lm2#L23293):**
+**Call shape [`css_computed_border_spacing`](../document.lm2#L25181):**
 
 ```lm2
 document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -593,8 +633,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_color ( const css_computed_style * style , css_color * color )
@@ -602,7 +644,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_color`](../document.lm2#L23431):**
+**Call shape [`css_computed_border_top_color`](../document.lm2#L24826):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -622,7 +664,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_style ( const css_computed_style * style )
@@ -630,7 +674,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_style`](../document.lm2#L22640):**
+**Call shape [`css_computed_border_top_style`](../document.lm2#L25764):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_style(input_style)
@@ -650,9 +694,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_border_top_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -660,7 +706,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_width`](../document.lm2#L23024):**
+**Call shape [`css_computed_border_top_width`](../document.lm2#L24942):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -680,9 +726,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -690,7 +738,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_bottom`](../document.lm2#L23031):**
+**Call shape [`css_computed_bottom`](../document.lm2#L24949):**
 
 ```lm2
 document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -710,7 +758,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_box_sizing ( const css_computed_style * style )
@@ -718,7 +768,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_box_sizing`](../document.lm2#L22645):**
+**Call shape [`css_computed_box_sizing`](../document.lm2#L25769):**
 
 ```lm2
 document\css\libcss\css_computed_box_sizing(input_style)
@@ -738,7 +788,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_after ( const css_computed_style * style )
@@ -746,7 +798,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_after`](../document.lm2#L22650):**
+**Call shape [`css_computed_break_after`](../document.lm2#L25774):**
 
 ```lm2
 document\css\libcss\css_computed_break_after(input_style)
@@ -766,7 +818,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_before ( const css_computed_style * style )
@@ -774,7 +828,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_before`](../document.lm2#L22655):**
+**Call shape [`css_computed_break_before`](../document.lm2#L25779):**
 
 ```lm2
 document\css\libcss\css_computed_break_before(input_style)
@@ -794,7 +848,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_break_inside ( const css_computed_style * style )
@@ -802,7 +858,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_inside`](../document.lm2#L22660):**
+**Call shape [`css_computed_break_inside`](../document.lm2#L25784):**
 
 ```lm2
 document\css\libcss\css_computed_break_inside(input_style)
@@ -822,7 +878,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_caption_side ( const css_computed_style * style )
@@ -830,7 +888,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_caption_side`](../document.lm2#L22665):**
+**Call shape [`css_computed_caption_side`](../document.lm2#L25789):**
 
 ```lm2
 document\css\libcss\css_computed_caption_side(input_style)
@@ -850,7 +908,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_clear ( const css_computed_style * style )
@@ -858,7 +918,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clear`](../document.lm2#L22670):**
+**Call shape [`css_computed_clear`](../document.lm2#L25794):**
 
 ```lm2
 document\css\libcss\css_computed_clear(input_style)
@@ -878,8 +938,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `rect` | `@c.css_computed_clip_rect` | — |
+| `style` | `@const_css_computed_style` | — |
+| `rect` | `@css_computed_clip_rect` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip_rect * rect )
@@ -887,7 +949,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clip`](../document.lm2#L22950):**
+**Call shape [`css_computed_clip`](../document.lm2#L24856):**
 
 ```lm2
 document\css\libcss\css_computed_clip(input_style input_rect)
@@ -907,8 +969,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_color ( const css_computed_style * style , css_color * color )
@@ -916,7 +980,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_color`](../document.lm2#L23437):**
+**Call shape [`css_computed_color`](../document.lm2#L24832):**
 
 ```lm2
 document\css\libcss\css_computed_color(input_style input_color)
@@ -936,8 +1000,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `column_count` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `column_count` | `@int32_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_count ( const css_computed_style * style , int32_t * column_count )
@@ -945,7 +1011,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_count`](../document.lm2#L23512):**
+**Call shape [`css_computed_column_count`](../document.lm2#L25193):**
 
 ```lm2
 document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -965,7 +1031,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_fill ( const css_computed_style * style )
@@ -973,7 +1041,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_fill`](../document.lm2#L22675):**
+**Call shape [`css_computed_column_fill`](../document.lm2#L25799):**
 
 ```lm2
 document\css\libcss\css_computed_column_fill(input_style)
@@ -993,9 +1061,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1003,7 +1073,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_gap`](../document.lm2#L23038):**
+**Call shape [`css_computed_column_gap`](../document.lm2#L24956):**
 
 ```lm2
 document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1023,8 +1093,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_color * color )
@@ -1032,7 +1104,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_color`](../document.lm2#L23443):**
+**Call shape [`css_computed_column_rule_color`](../document.lm2#L24838):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1052,7 +1124,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_style ( const css_computed_style * style )
@@ -1060,7 +1134,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_style`](../document.lm2#L22680):**
+**Call shape [`css_computed_column_rule_style`](../document.lm2#L25804):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_style(input_style)
@@ -1080,9 +1154,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1090,7 +1166,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_width`](../document.lm2#L23045):**
+**Call shape [`css_computed_column_rule_width`](../document.lm2#L24963):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1110,7 +1186,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_span ( const css_computed_style * style )
@@ -1118,7 +1196,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_span`](../document.lm2#L22685):**
+**Call shape [`css_computed_column_span`](../document.lm2#L25809):**
 
 ```lm2
 document\css\libcss\css_computed_column_span(input_style)
@@ -1138,9 +1216,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1148,7 +1228,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_width`](../document.lm2#L23052):**
+**Call shape [`css_computed_column_width`](../document.lm2#L24970):**
 
 ```lm2
 document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1168,8 +1248,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `content` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_content_item_283f6986a2` | — |
+| `style` | `@const_css_computed_style` | — |
+| `content` | `@@const_css_computed_content_item` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_content ( const css_computed_style * style , const css_computed_content_item * * content )
@@ -1177,7 +1259,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_content`](../document.lm2#L23266):**
+**Call shape [`css_computed_content`](../document.lm2#L25249):**
 
 ```lm2
 document\css\libcss\css_computed_content(input_style input_content)
@@ -1197,8 +1279,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
+| `style` | `@const_css_computed_style` | — |
+| `counters` | `@@const_css_computed_counter` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_counter_increment ( const css_computed_style * style , const css_computed_counter * * counters )
@@ -1206,7 +1290,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_increment`](../document.lm2#L23305):**
+**Call shape [`css_computed_counter_increment`](../document.lm2#L25261):**
 
 ```lm2
 document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1226,8 +1310,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `counters` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_counter_5332d66f85` | — |
+| `style` | `@const_css_computed_style` | — |
+| `counters` | `@@const_css_computed_counter` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_counter_reset ( const css_computed_style * style , const css_computed_counter * * counters )
@@ -1235,7 +1321,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_reset`](../document.lm2#L23311):**
+**Call shape [`css_computed_counter_reset`](../document.lm2#L25267):**
 
 ```lm2
 document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1255,8 +1341,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `urls` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `urls` | `@@@lwc_string` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * * urls )
@@ -1264,7 +1352,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_cursor`](../document.lm2#L23345):**
+**Call shape [`css_computed_cursor`](../document.lm2#L25319):**
 
 ```lm2
 document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1284,7 +1372,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_direction ( const css_computed_style * style )
@@ -1292,7 +1382,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_direction`](../document.lm2#L22690):**
+**Call shape [`css_computed_direction`](../document.lm2#L25814):**
 
 ```lm2
 document\css\libcss\css_computed_direction(input_style)
@@ -1312,8 +1402,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `root` | `c.bool` | — |
+| `style` | `@const_css_computed_style` | — |
+| `root` | `native_bool` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_display ( const css_computed_style * style , bool root )
@@ -1321,7 +1413,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display`](../document.lm2#L23395):**
+**Call shape [`css_computed_display`](../document.lm2#L24734):**
 
 ```lm2
 document\css\libcss\css_computed_display(input_style input_root)
@@ -1341,7 +1433,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_display_static ( const css_computed_style * style )
@@ -1349,7 +1443,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display_static`](../document.lm2#L22695):**
+**Call shape [`css_computed_display_static`](../document.lm2#L25819):**
 
 ```lm2
 document\css\libcss\css_computed_display_static(input_style)
@@ -1369,7 +1463,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_empty_cells ( const css_computed_style * style )
@@ -1377,7 +1473,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_empty_cells`](../document.lm2#L22700):**
+**Call shape [`css_computed_empty_cells`](../document.lm2#L25824):**
 
 ```lm2
 document\css\libcss\css_computed_empty_cells(input_style)
@@ -1397,8 +1493,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `fill_opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `fill_opacity` | `@css_fixed` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed * fill_opacity )
@@ -1406,7 +1504,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_fill_opacity`](../document.lm2#L23461):**
+**Call shape [`css_computed_fill_opacity`](../document.lm2#L24868):**
 
 ```lm2
 document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1426,9 +1524,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1436,7 +1536,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_basis`](../document.lm2#L23059):**
+**Call shape [`css_computed_flex_basis`](../document.lm2#L24977):**
 
 ```lm2
 document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1456,7 +1556,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_direction ( const css_computed_style * style )
@@ -1464,7 +1566,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_direction`](../document.lm2#L22705):**
+**Call shape [`css_computed_flex_direction`](../document.lm2#L25829):**
 
 ```lm2
 document\css\libcss\css_computed_flex_direction(input_style)
@@ -1484,8 +1586,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `number` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `number` | `@css_fixed` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * number )
@@ -1493,7 +1597,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_grow`](../document.lm2#L23472):**
+**Call shape [`css_computed_flex_grow`](../document.lm2#L24879):**
 
 ```lm2
 document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1513,8 +1617,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `number` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `number` | `@css_fixed` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed * number )
@@ -1522,7 +1628,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_shrink`](../document.lm2#L23478):**
+**Call shape [`css_computed_flex_shrink`](../document.lm2#L24885):**
 
 ```lm2
 document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1542,7 +1648,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_flex_wrap ( const css_computed_style * style )
@@ -1550,7 +1658,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_wrap`](../document.lm2#L22710):**
+**Call shape [`css_computed_flex_wrap`](../document.lm2#L25834):**
 
 ```lm2
 document\css\libcss\css_computed_flex_wrap(input_style)
@@ -1570,7 +1678,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_float ( const css_computed_style * style )
@@ -1578,7 +1688,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_float`](../document.lm2#L22715):**
+**Call shape [`css_computed_float`](../document.lm2#L25839):**
 
 ```lm2
 document\css\libcss\css_computed_float(input_style)
@@ -1598,8 +1708,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `names` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `names` | `@@@lwc_string` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string * * * names )
@@ -1607,7 +1719,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_family`](../document.lm2#L23323):**
+**Call shape [`css_computed_font_family`](../document.lm2#L25297):**
 
 ```lm2
 document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1627,9 +1739,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1637,7 +1751,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_size`](../document.lm2#L23066):**
+**Call shape [`css_computed_font_size`](../document.lm2#L24984):**
 
 ```lm2
 document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1657,7 +1771,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_style ( const css_computed_style * style )
@@ -1665,7 +1781,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_style`](../document.lm2#L22720):**
+**Call shape [`css_computed_font_style`](../document.lm2#L25844):**
 
 ```lm2
 document\css\libcss\css_computed_font_style(input_style)
@@ -1685,7 +1801,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_variant ( const css_computed_style * style )
@@ -1693,7 +1811,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_variant`](../document.lm2#L22725):**
+**Call shape [`css_computed_font_variant`](../document.lm2#L25849):**
 
 ```lm2
 document\css\libcss\css_computed_font_variant(input_style)
@@ -1713,7 +1831,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_font_weight ( const css_computed_style * style )
@@ -1721,7 +1841,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_weight`](../document.lm2#L22730):**
+**Call shape [`css_computed_font_weight`](../document.lm2#L25854):**
 
 ```lm2
 document\css\libcss\css_computed_font_weight(input_style)
@@ -1741,11 +1861,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] The computed style to use for formatting |
+| `style` | `@const_css_computed_style` | [in] The computed style to use for formatting |
 | `value` | `int` | [in] The value to format |
 | `buffer` | `@char` | [out] The buffer to recive the formatted result |
 | `buffer_length` | `size_t` | [in] The length of the buffer |
 | `format_length` | `@size_t` | [out] The complete length of the formatted result which may exceed buffer_length in which case the buffer data will not be complete. |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
@@ -1757,7 +1879,7 @@ exported interface defined in select.h
 
 **Result:** CSS_OK on success and the buffer and format_length updated
 
-**Call shape [`css_computed_format_list_style`](../document.lm2#L22989):**
+**Call shape [`css_computed_format_list_style`](../document.lm2#L24722):**
 
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1775,9 +1897,11 @@ Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1785,7 +1909,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_height`](../document.lm2#L23073):**
+**Call shape [`css_computed_height`](../document.lm2#L24991):**
 
 ```lm2
 document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1805,7 +1929,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_justify_content ( const css_computed_style * style )
@@ -1813,7 +1939,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_justify_content`](../document.lm2#L22735):**
+**Call shape [`css_computed_justify_content`](../document.lm2#L25859):**
 
 ```lm2
 document\css\libcss\css_computed_justify_content(input_style)
@@ -1833,9 +1959,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1843,7 +1971,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_left`](../document.lm2#L23080):**
+**Call shape [`css_computed_left`](../document.lm2#L24998):**
 
 ```lm2
 document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -1863,9 +1991,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1875,7 +2005,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_letter_spacing`](../document.lm2#L23089):**
+**Call shape [`css_computed_letter_spacing`](../document.lm2#L25007):**
 
 ```lm2
 document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -1893,9 +2023,11 @@ Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -1903,7 +2035,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_line_height`](../document.lm2#L23096):**
+**Call shape [`css_computed_line_height`](../document.lm2#L25014):**
 
 ```lm2
 document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -1923,8 +2055,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `url` | `@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `url` | `@@lwc_string` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_string * * url )
@@ -1932,7 +2066,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_image`](../document.lm2#L23254):**
+**Call shape [`css_computed_list_style_image`](../document.lm2#L25285):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -1952,7 +2086,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_position ( const css_computed_style * style )
@@ -1960,7 +2096,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_position`](../document.lm2#L22740):**
+**Call shape [`css_computed_list_style_position`](../document.lm2#L25864):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_position(input_style)
@@ -1980,7 +2116,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_list_style_type ( const css_computed_style * style )
@@ -1988,7 +2126,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_type`](../document.lm2#L22745):**
+**Call shape [`css_computed_list_style_type`](../document.lm2#L25869):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_type(input_style)
@@ -2008,9 +2146,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2018,7 +2158,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_bottom`](../document.lm2#L23103):**
+**Call shape [`css_computed_margin_bottom`](../document.lm2#L25021):**
 
 ```lm2
 document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2038,9 +2178,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2048,7 +2190,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_left`](../document.lm2#L23110):**
+**Call shape [`css_computed_margin_left`](../document.lm2#L25028):**
 
 ```lm2
 document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2068,9 +2210,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2078,7 +2222,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_right`](../document.lm2#L23117):**
+**Call shape [`css_computed_margin_right`](../document.lm2#L25035):**
 
 ```lm2
 document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2098,9 +2242,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2108,7 +2254,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_top`](../document.lm2#L23124):**
+**Call shape [`css_computed_margin_top`](../document.lm2#L25042):**
 
 ```lm2
 document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2128,9 +2274,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2138,7 +2286,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_height`](../document.lm2#L23131):**
+**Call shape [`css_computed_max_height`](../document.lm2#L25049):**
 
 ```lm2
 document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2158,9 +2306,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2168,7 +2318,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_width`](../document.lm2#L23138):**
+**Call shape [`css_computed_max_width`](../document.lm2#L25056):**
 
 ```lm2
 document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2188,9 +2338,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2198,7 +2350,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_height`](../document.lm2#L23145):**
+**Call shape [`css_computed_min_height`](../document.lm2#L25063):**
 
 ```lm2
 document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2218,9 +2370,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2228,7 +2382,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_width`](../document.lm2#L23152):**
+**Call shape [`css_computed_min_width`](../document.lm2#L25070):**
 
 ```lm2
 document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2248,8 +2402,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `opacity` | `@css_fixed` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * opacity )
@@ -2257,7 +2413,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_opacity`](../document.lm2#L23489):**
+**Call shape [`css_computed_opacity`](../document.lm2#L24896):**
 
 ```lm2
 document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2277,8 +2433,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `order` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `order` | `@int32_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_order ( const css_computed_style * style , int32_t * order )
@@ -2286,7 +2444,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_order`](../document.lm2#L23523):**
+**Call shape [`css_computed_order`](../document.lm2#L25204):**
 
 ```lm2
 document\css\libcss\css_computed_order(input_style input_order)
@@ -2306,8 +2464,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `orphans` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `orphans` | `@int32_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orphans )
@@ -2315,7 +2475,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_orphans`](../document.lm2#L23534):**
+**Call shape [`css_computed_orphans`](../document.lm2#L25215):**
 
 ```lm2
 document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2335,8 +2495,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `color` | `@c.css_color` | — |
+| `style` | `@const_css_computed_style` | — |
+| `color` | `@css_color` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_color ( const css_computed_style * style , css_color * color )
@@ -2344,7 +2506,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_color`](../document.lm2#L23449):**
+**Call shape [`css_computed_outline_color`](../document.lm2#L24844):**
 
 ```lm2
 document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -2364,7 +2526,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_style ( const css_computed_style * style )
@@ -2372,7 +2536,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_style`](../document.lm2#L22750):**
+**Call shape [`css_computed_outline_style`](../document.lm2#L25874):**
 
 ```lm2
 document\css\libcss\css_computed_outline_style(input_style)
@@ -2392,9 +2556,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2402,7 +2568,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_width`](../document.lm2#L23159):**
+**Call shape [`css_computed_outline_width`](../document.lm2#L25077):**
 
 ```lm2
 document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2422,7 +2588,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_overflow_x ( const css_computed_style * style )
@@ -2430,7 +2598,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_x`](../document.lm2#L22755):**
+**Call shape [`css_computed_overflow_x`](../document.lm2#L25879):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_x(input_style)
@@ -2450,7 +2618,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_overflow_y ( const css_computed_style * style )
@@ -2458,7 +2628,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_y`](../document.lm2#L22760):**
+**Call shape [`css_computed_overflow_y`](../document.lm2#L25884):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_y(input_style)
@@ -2478,9 +2648,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2488,7 +2660,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_bottom`](../document.lm2#L23166):**
+**Call shape [`css_computed_padding_bottom`](../document.lm2#L25084):**
 
 ```lm2
 document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2508,9 +2680,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2518,7 +2692,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_left`](../document.lm2#L23173):**
+**Call shape [`css_computed_padding_left`](../document.lm2#L25091):**
 
 ```lm2
 document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2538,9 +2712,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2548,7 +2724,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_right`](../document.lm2#L23180):**
+**Call shape [`css_computed_padding_right`](../document.lm2#L25098):**
 
 ```lm2
 document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2568,9 +2744,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2578,7 +2756,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_top`](../document.lm2#L23187):**
+**Call shape [`css_computed_padding_top`](../document.lm2#L25105):**
 
 ```lm2
 document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2598,7 +2776,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_after ( const css_computed_style * style )
@@ -2606,7 +2786,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_after`](../document.lm2#L22765):**
+**Call shape [`css_computed_page_break_after`](../document.lm2#L25889):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_after(input_style)
@@ -2626,7 +2806,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_before ( const css_computed_style * style )
@@ -2634,7 +2816,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_before`](../document.lm2#L22770):**
+**Call shape [`css_computed_page_break_before`](../document.lm2#L25894):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_before(input_style)
@@ -2654,7 +2836,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_page_break_inside ( const css_computed_style * style )
@@ -2662,7 +2846,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_inside`](../document.lm2#L22775):**
+**Call shape [`css_computed_page_break_inside`](../document.lm2#L25899):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_inside(input_style)
@@ -2682,7 +2866,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_position ( const css_computed_style * style )
@@ -2690,7 +2876,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_position`](../document.lm2#L22780):**
+**Call shape [`css_computed_position`](../document.lm2#L25904):**
 
 ```lm2
 document\css\libcss\css_computed_position(input_style)
@@ -2710,8 +2896,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `quotes` | `@@@c.lwc_string` | — |
+| `style` | `@const_css_computed_style` | — |
+| `quotes` | `@@@lwc_string` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * * quotes )
@@ -2719,7 +2907,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_quotes`](../document.lm2#L23334):**
+**Call shape [`css_computed_quotes`](../document.lm2#L25308):**
 
 ```lm2
 document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2739,9 +2927,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_right ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2749,7 +2939,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_right`](../document.lm2#L23194):**
+**Call shape [`css_computed_right`](../document.lm2#L25112):**
 
 ```lm2
 document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2769,9 +2959,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2779,7 +2971,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_row_gap`](../document.lm2#L23201):**
+**Call shape [`css_computed_row_gap`](../document.lm2#L25119):**
 
 ```lm2
 document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -2799,8 +2991,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `stroke_opacity` | `@c.css_fixed` | — |
+| `style` | `@const_css_computed_style` | — |
+| `stroke_opacity` | `@css_fixed` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fixed * stroke_opacity )
@@ -2808,7 +3002,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_stroke_opacity`](../document.lm2#L23500):**
+**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24907):**
 
 ```lm2
 document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -2828,10 +3022,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Parent style |
-| `child` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_restrict_79c859de7b` | Child style |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | — |
-| `result` | `c.lmx_netsurf_extra_libcss_css_computed_style_restrict_5c84c69a5c` | Updated to point to new composed style Ownership passed to client. |
+| `parent` | `const_css_computed_style_ptr_restrict` | Parent style |
+| `child` | `const_css_computed_style_ptr_restrict` | Child style |
+| `unit_ctx` | `@const_css_unit_ctx` | — |
+| `result` | `css_computed_style_ptr_ptr_restrict` | Updated to point to new composed style Ownership passed to client. |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
@@ -2843,7 +3039,7 @@ Compose two computed styles
 
 pre: `parent` is a fully composed style (thus has no inherited properties)
 
-**Call shape [`css_computed_style_compose`](../document.lm2#L23574):**
+**Call shape [`css_computed_style_compose`](../document.lm2#L24701):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -2861,7 +3057,9 @@ Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@c.css_computed_style` | Style to destroy |
+| `style` | `@css_computed_style` | Style to destroy |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_computed_style_destroy ( css_computed_style * style )
@@ -2871,7 +3069,7 @@ Destroy a computed style
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_computed_style_destroy`](../document.lm2#L23976):**
+**Call shape [`css_computed_style_destroy`](../document.lm2#L25998):**
 
 ```lm2
 document\css\libcss\css_computed_style_destroy(input_style)
@@ -2889,7 +3087,9 @@ Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_table_layout ( const css_computed_style * style )
@@ -2897,7 +3097,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_table_layout`](../document.lm2#L22785):**
+**Call shape [`css_computed_table_layout`](../document.lm2#L25909):**
 
 ```lm2
 document\css\libcss\css_computed_table_layout(input_style)
@@ -2917,7 +3117,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_align ( const css_computed_style * style )
@@ -2925,7 +3127,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_align`](../document.lm2#L22790):**
+**Call shape [`css_computed_text_align`](../document.lm2#L25914):**
 
 ```lm2
 document\css\libcss\css_computed_text_align(input_style)
@@ -2945,7 +3147,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_decoration ( const css_computed_style * style )
@@ -2953,7 +3157,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_decoration`](../document.lm2#L22795):**
+**Call shape [`css_computed_text_decoration`](../document.lm2#L25919):**
 
 ```lm2
 document\css\libcss\css_computed_text_decoration(input_style)
@@ -2973,9 +3177,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -2983,7 +3189,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_indent`](../document.lm2#L23208):**
+**Call shape [`css_computed_text_indent`](../document.lm2#L25126):**
 
 ```lm2
 document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3003,7 +3209,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_text_transform ( const css_computed_style * style )
@@ -3011,7 +3219,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_transform`](../document.lm2#L22800):**
+**Call shape [`css_computed_text_transform`](../document.lm2#L25924):**
 
 ```lm2
 document\css\libcss\css_computed_text_transform(input_style)
@@ -3031,9 +3239,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3041,7 +3251,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_top`](../document.lm2#L23215):**
+**Call shape [`css_computed_top`](../document.lm2#L25133):**
 
 ```lm2
 document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3061,7 +3271,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
@@ -3069,7 +3281,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_unicode_bidi`](../document.lm2#L22805):**
+**Call shape [`css_computed_unicode_bidi`](../document.lm2#L25929):**
 
 ```lm2
 document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -3089,9 +3301,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3099,7 +3313,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_vertical_align`](../document.lm2#L23222):**
+**Call shape [`css_computed_vertical_align`](../document.lm2#L25140):**
 
 ```lm2
 document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3119,7 +3333,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_visibility ( const css_computed_style * style )
@@ -3127,7 +3343,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_visibility`](../document.lm2#L22810):**
+**Call shape [`css_computed_visibility`](../document.lm2#L25934):**
 
 ```lm2
 document\css\libcss\css_computed_visibility(input_style)
@@ -3147,7 +3363,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_white_space ( const css_computed_style * style )
@@ -3155,7 +3373,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_white_space`](../document.lm2#L22815):**
+**Call shape [`css_computed_white_space`](../document.lm2#L25939):**
 
 ```lm2
 document\css\libcss\css_computed_white_space(input_style)
@@ -3175,8 +3393,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `widows` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `widows` | `@int32_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widows )
@@ -3184,7 +3404,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_widows`](../document.lm2#L23545):**
+**Call shape [`css_computed_widows`](../document.lm2#L25226):**
 
 ```lm2
 document\css\libcss\css_computed_widows(input_style input_widows)
@@ -3204,9 +3424,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_width ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3214,7 +3436,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_width`](../document.lm2#L23229):**
+**Call shape [`css_computed_width`](../document.lm2#L25147):**
 
 ```lm2
 document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3234,10 +3456,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] A computed style. |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Unit conversion context. |
+| `style` | `@const_css_computed_style` | [in] A computed style. |
+| `unit_ctx` | `@const_css_unit_ctx` | [in] Unit conversion context. |
 | `available_px` | `int` | [in] The available width in pixels. |
 | `px_out` | `@int` | [out] Returns width in pixels if and only if the call returns CSS_WIDTH_SET. |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
@@ -3253,7 +3477,7 @@ width, it will return CSS_WIDTH_AUTO.
 
 This will resolve `calc()` expressions to used values.
 
-**Call shape [`css_computed_width_px`](../document.lm2#L22968):**
+**Call shape [`css_computed_width_px`](../document.lm2#L24790):**
 
 ```lm2
 document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3271,9 +3495,11 @@ Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `length` | `@c.css_fixed` | — |
-| `unit` | `@c.css_unit` | — |
+| `style` | `@const_css_computed_style` | — |
+| `length` | `@css_fixed` | — |
+| `unit` | `@css_unit` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
@@ -3281,7 +3507,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_word_spacing`](../document.lm2#L23236):**
+**Call shape [`css_computed_word_spacing`](../document.lm2#L25154):**
 
 ```lm2
 document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3301,7 +3527,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
+| `style` | `@const_css_computed_style` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_writing_mode ( const css_computed_style * style )
@@ -3309,7 +3537,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_writing_mode`](../document.lm2#L22820):**
+**Call shape [`css_computed_writing_mode`](../document.lm2#L25944):**
 
 ```lm2
 document\css\libcss\css_computed_writing_mode(input_style)
@@ -3329,8 +3557,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | — |
-| `z_index` | `@c.int32_t` | — |
+| `style` | `@const_css_computed_style` | — |
+| `z_index` | `@int32_t` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_index )
@@ -3338,7 +3568,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_z_index`](../document.lm2#L23556):**
+**Call shape [`css_computed_z_index`](../document.lm2#L25237):**
 
 ```lm2
 document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3358,8 +3588,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y )
@@ -3367,7 +3599,7 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_divide_fixed`](../document.lm2#L22864):**
+**Call shape [`css_divide_fixed`](../document.lm2#L24377):**
 
 ```lm2
 document\css\libcss\css_divide_fixed(input_x input_y)
@@ -3387,7 +3619,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `error` | `c.css_error` | The error code to convert |
+| `error` | `css_error` | The error code to convert |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * css_error_to_string ( css_error error )
@@ -3399,7 +3633,7 @@ Convert a LibCSS error code to a string
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`css_error_to_string`](../document.lm2#L22573):**
+**Call shape [`css_error_to_string`](../document.lm2#L24541):**
 
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
@@ -3417,7 +3651,9 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_netsurf_extra_libcss_readonly_float_6bd86abe1c` | — |
+| `a` | `const_float` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_float_to_fixed ( const float a )
@@ -3425,7 +3661,7 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_float_to_fixed`](../document.lm2#L22928):**
+**Call shape [`css_float_to_fixed`](../document.lm2#L24469):**
 
 ```lm2
 document\css\libcss\css_float_to_fixed(input_a)
@@ -3445,8 +3681,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
-| `count` | `@c.uint32_t` | Pointer to location to receive result |
+| `font_face` | `@const_css_font_face` | The font-face |
+| `count` | `@uint32_t` | Pointer to location to receive result |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
@@ -3457,7 +3695,7 @@ Get the number of potential src locations for a font-face
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_count_srcs`](../document.lm2#L23604):**
+**Call shape [`css_font_face_count_srcs`](../document.lm2#L25347):**
 
 ```lm2
 document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3475,7 +3713,9 @@ Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
+| `font_face` | `@const_css_font_face` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_font_face_font_style ( const css_font_face * font_face )
@@ -3485,7 +3725,7 @@ Get the style of font for a font-face.
 
 **Result:** The style, as a css_font_style_e
 
-**Call shape [`css_font_face_font_style`](../document.lm2#L22888):**
+**Call shape [`css_font_face_font_style`](../document.lm2#L25956):**
 
 ```lm2
 document\css\libcss\css_font_face_font_style(input_font_face)
@@ -3503,7 +3743,9 @@ Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | — |
+| `font_face` | `@const_css_font_face` | — |
+
+**LMX result type:** `uint8_t`.
 
 ```c
 uint8_t css_font_face_font_weight ( const css_font_face * font_face )
@@ -3513,7 +3755,7 @@ Get the weight of font for a font-face.
 
 **Result:** The style, as a css_font_weight_e
 
-**Call shape [`css_font_face_font_weight`](../document.lm2#L22895):**
+**Call shape [`css_font_face_font_weight`](../document.lm2#L25963):**
 
 ```lm2
 document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -3531,8 +3773,10 @@ Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
-| `font_family` | `@@c.lwc_string` | — |
+| `font_face` | `@const_css_font_face` | The font-face |
+| `font_family` | `@@lwc_string` | — |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
@@ -3543,7 +3787,7 @@ Get a font-face's font-family name
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_font_family`](../document.lm2#L23618):**
+**Call shape [`css_font_face_get_font_family`](../document.lm2#L25333):**
 
 ```lm2
 document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3561,9 +3805,11 @@ Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_241b4aced2` | The font-face |
-| `index` | `c.uint32_t` | The index for the wanted src. |
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_5db814b1de` | — |
+| `font_face` | `@const_css_font_face` | The font-face |
+| `index` | `uint32_t` | The index for the wanted src. |
+| `src` | `@@const_css_font_face_src` | — |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
@@ -3574,7 +3820,7 @@ Get a specific src location from a font-face
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_src`](../document.lm2#L23590):**
+**Call shape [`css_font_face_get_src`](../document.lm2#L25377):**
 
 ```lm2
 document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3592,7 +3838,9 @@ Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | The font-face src |
+| `src` | `@const_css_font_face_src` | The font-face src |
+
+**LMX result type:** `css_font_face_format`.
 
 ```c
 css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
@@ -3602,7 +3850,7 @@ Get the format of font for a font-face src.
 
 **Result:** The format, if specified
 
-**Call shape [`css_font_face_src_format`](../document.lm2#L22907):**
+**Call shape [`css_font_face_src_format`](../document.lm2#L25975):**
 
 ```lm2
 document\css\libcss\css_font_face_src_format(input_src)
@@ -3620,8 +3868,10 @@ Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | — |
-| `location` | `@@c.lwc_string` | — |
+| `src` | `@const_css_font_face_src` | — |
+| `location` | `@@lwc_string` | — |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
@@ -3636,7 +3886,7 @@ note: The type of location (local or URL) can be gathered from
 css_font_face_src_location_type, and the format of font (if specified)
 from css_font_face_src_format.
 
-**Call shape [`css_font_face_src_get_location`](../document.lm2#L23632):**
+**Call shape [`css_font_face_src_get_location`](../document.lm2#L25361):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -3654,7 +3904,9 @@ Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `c.lmx_netsurf_extra_libcss_readonly_css_font_face_src_028967ccf7` | The font-face src |
+| `src` | `@const_css_font_face_src` | The font-face src |
+
+**LMX result type:** `css_font_face_location_type`.
 
 ```c
 css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
@@ -3664,7 +3916,7 @@ Get the location type for a font-face src.
 
 **Result:** The location type
 
-**Call shape [`css_font_face_src_location_type`](../document.lm2#L22918):**
+**Call shape [`css_font_face_src_location_type`](../document.lm2#L25986):**
 
 ```lm2
 document\css\libcss\css_font_face_src_location_type(input_src)
@@ -3682,7 +3934,9 @@ Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f` | — |
+| `a` | `const_int` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_int_to_fixed ( const int a )
@@ -3690,7 +3944,7 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_int_to_fixed`](../document.lm2#L22938):**
+**Call shape [`css_int_to_fixed`](../document.lm2#L24479):**
 
 ```lm2
 document\css\libcss\css_int_to_fixed(input_a)
@@ -3710,12 +3964,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handler` | `@c.css_select_handler` | Selection handler vtable |
-| `action` | `c.css_node_data_action` | Type of node action. |
+| `handler` | `@css_select_handler` | Selection handler vtable |
+| `action` | `css_node_data_action` | Type of node action. |
 | `pw` | `@` | Client data |
 | `node` | `@` | DOM node to get data from |
 | `clone_node` | `@` | Clone node, or NULL |
 | `libcss_node_data` | `@` | Node data (non-NULL) |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
@@ -3743,7 +3999,7 @@ Exported function documented in public select.h header.
 
 **Result:** CSS_OK on success, or appropriate error otherwise
 
-**Call shape [`css_libcss_node_data_handler`](../document.lm2#L23818):**
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25563):**
 
 ```lm2
 document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -3761,8 +4017,10 @@ Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed y )
@@ -3770,7 +4028,7 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_multiply_fixed`](../document.lm2#L22870):**
+**Call shape [`css_multiply_fixed`](../document.lm2#L24383):**
 
 ```lm2
 document\css\libcss\css_multiply_fixed(input_x input_y)
@@ -3790,7 +4048,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `value` | `c.css_fixed` | [in] Value to be rounded. |
+| `value` | `css_fixed` | [in] Value to be rounded. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_round_fixed ( css_fixed value )
@@ -3802,7 +4062,7 @@ Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 **Result:** The value rounded to a whole number.
 
-**Call shape [`css_round_fixed`](../document.lm2#L22585):**
+**Call shape [`css_round_fixed`](../document.lm2#L24563):**
 
 ```lm2
 document\css\libcss\css_round_fixed(input_value)
@@ -3820,10 +4080,12 @@ Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | The context to append to |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | The sheet to append |
-| `origin` | `c.css_origin` | Origin of the sheet |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Media string for the stylesheet |
+| `ctx` | `@css_select_ctx` | The context to append to |
+| `sheet` | `@const_css_stylesheet` | The sheet to append |
+| `origin` | `css_origin` | Origin of the sheet |
+| `media` | `const_char_ptr` | Media string for the stylesheet |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
@@ -3833,7 +4095,7 @@ Append a stylesheet to a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L23684):**
+**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25473):**
 
 ```lm2
 document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -3851,8 +4113,10 @@ Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | Context to consider |
-| `count` | `@c.uint32_t` | Pointer to location to receive count of sheets |
+| `ctx` | `@css_select_ctx` | Context to consider |
+| `count` | `@uint32_t` | Pointer to location to receive count of sheets |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
@@ -3862,7 +4126,7 @@ Count the number of top-level sheets in a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L23796):**
+**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25525):**
 
 ```lm2
 document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -3880,7 +4144,9 @@ Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@@c.css_select_ctx` | Pointer to location to receive created context |
+| `result` | `@@css_select_ctx` | Pointer to location to receive created context |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_create ( css_select_ctx * * result )
@@ -3890,7 +4156,7 @@ Create a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_ctx_create`](../document.lm2#L24057):**
+**Call shape [`css_select_ctx_create`](../document.lm2#L26079):**
 
 ```lm2
 document\css\libcss\css_select_ctx_create(input_result)
@@ -3908,7 +4174,9 @@ Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | The context to destroy |
+| `ctx` | `@css_select_ctx` | The context to destroy |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_destroy ( css_select_ctx * ctx )
@@ -3918,7 +4186,7 @@ Destroy a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_destroy`](../document.lm2#L23988):**
+**Call shape [`css_select_ctx_destroy`](../document.lm2#L26010):**
 
 ```lm2
 document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -3936,9 +4204,11 @@ Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | Context to look in |
-| `index` | `c.uint32_t` | Index in context to look |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_247197d1d1` | Pointer to location to receive sheet |
+| `ctx` | `@css_select_ctx` | Context to look in |
+| `index` | `uint32_t` | Index in context to look |
+| `sheet` | `@@const_css_stylesheet` | Pointer to location to receive sheet |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
@@ -3948,7 +4218,7 @@ Retrieve a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L23734):**
+**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25541):**
 
 ```lm2
 document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -3966,11 +4236,13 @@ Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | The context to insert into |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Sheet to insert |
-| `index` | `c.uint32_t` | Index in context to insert sheet |
-| `origin` | `c.css_origin` | Origin of the sheet |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_char_bf6e16c899` | Media string for the stylesheet |
+| `ctx` | `@css_select_ctx` | The context to insert into |
+| `sheet` | `@const_css_stylesheet` | Sheet to insert |
+| `index` | `uint32_t` | Index in context to insert sheet |
+| `origin` | `css_origin` | Origin of the sheet |
+| `media` | `const_char_ptr` | Media string for the stylesheet |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
@@ -3980,7 +4252,7 @@ Insert a stylesheet into a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L23704):**
+**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25493):**
 
 ```lm2
 document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -3998,8 +4270,10 @@ Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | The context to remove from |
-| `sheet` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Sheet to remove |
+| `ctx` | `@css_select_ctx` | The context to remove from |
+| `sheet` | `@const_css_stylesheet` | Sheet to remove |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
@@ -4009,7 +4283,7 @@ Remove a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L23718):**
+**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25455):**
 
 ```lm2
 document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4027,10 +4301,12 @@ Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | Selection context (used to avoid recreating default) |
-| `handler` | `@c.css_select_handler` | Dispatch table of handler functions |
+| `ctx` | `@css_select_ctx` | Selection context (used to avoid recreating default) |
+| `handler` | `@css_select_handler` | Dispatch table of handler functions |
 | `pw` | `@` | Client-specific private data for handler functions |
-| `style` | `@@c.css_computed_style` | Pointer to location to receive default style |
+| `style` | `@@css_computed_style` | Pointer to location to receive default style |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
@@ -4040,7 +4316,7 @@ Get a default style, e.g. for an implied element's anonymous box
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_default_style`](../document.lm2#L23782):**
+**Call shape [`css_select_default_style`](../document.lm2#L25511):**
 
 ```lm2
 document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4058,11 +4334,13 @@ Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | Selection context |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Currently active media spec |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | Current unit conversion context. |
-| `font_family` | `@c.lwc_string` | Font family to search for |
-| `result` | `@@c.css_select_font_faces_results` | Pointer to location to receive result |
+| `ctx` | `@css_select_ctx` | Selection context |
+| `media` | `@const_css_media` | Currently active media spec |
+| `unit_ctx` | `@const_css_unit_ctx` | Current unit conversion context. |
+| `font_family` | `@lwc_string` | Font family to search for |
+| `result` | `@@css_select_font_faces_results` | Pointer to location to receive result |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
@@ -4072,7 +4350,7 @@ Search a selection context for defined font faces
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_font_faces`](../document.lm2#L23666):**
+**Call shape [`css_select_font_faces`](../document.lm2#L25441):**
 
 ```lm2
 document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4090,7 +4368,9 @@ Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `results` | `@c.css_select_font_faces_results` | Result set to destroy |
+| `results` | `@css_select_font_faces_results` | Result set to destroy |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
@@ -4100,7 +4380,7 @@ Destroy a font-face result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L24000):**
+**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L26022):**
 
 ```lm2
 document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4118,7 +4398,9 @@ Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `results` | `@c.css_select_results` | Result set to destroy |
+| `results` | `@css_select_results` | Result set to destroy |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_results_destroy ( css_select_results * results )
@@ -4128,7 +4410,7 @@ Destroy a selection result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_results_destroy`](../document.lm2#L24012):**
+**Call shape [`css_select_results_destroy`](../document.lm2#L26034):**
 
 ```lm2
 document\css\libcss\css_select_results_destroy(input_results)
@@ -4146,14 +4428,16 @@ Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ctx` | `@c.css_select_ctx` | Selection context to use |
+| `ctx` | `@css_select_ctx` | Selection context to use |
 | `node` | `@` | Node to select style for |
-| `unit_ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | Context for length unit conversions. |
-| `media` | `c.lmx_netsurf_extra_libcss_readonly_css_media_48a4f8d9ea` | Currently active media specification |
-| `inline_style` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_ff17308da6` | Corresponding inline style for node, or NULL |
-| `handler` | `@c.css_select_handler` | Dispatch table of handler functions |
+| `unit_ctx` | `@const_css_unit_ctx` | Context for length unit conversions. |
+| `media` | `@const_css_media` | Currently active media specification |
+| `inline_style` | `@const_css_stylesheet` | Corresponding inline style for node, or NULL |
+| `handler` | `@css_select_handler` | Dispatch table of handler functions |
 | `pw` | `@` | Client-specific private data for handler functions |
-| `result` | `@@c.css_select_results` | Pointer to location to receive result set |
+| `result` | `@@css_select_results` | Pointer to location to receive result set |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
@@ -4172,7 +4456,7 @@ This two-step approach to style computation is designed to allow
 the client to store the partially computed style and efficiently
 update the fully computed style for a node when layout changes.
 
-**Call shape [`css_select_style`](../document.lm2#L23764):**
+**Call shape [`css_select_style`](../document.lm2#L25421):**
 
 ```lm2
 document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4190,9 +4474,11 @@ Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to append data to |
-| `data` | `c.lmx_netsurf_extra_libcss_readonly_uint8_t_c8fbfd3d5a` | Pointer to data to append |
+| `sheet` | `@css_stylesheet` | The stylesheet to append data to |
+| `data` | `const_uint8_t_ptr` | Pointer to data to append |
 | `len` | `size_t` | Length, in bytes, of data to append |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )
@@ -4202,7 +4488,7 @@ Append source data to a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_append_data`](../document.lm2#L23875):**
+**Call shape [`css_stylesheet_append_data`](../document.lm2#L25606):**
 
 ```lm2
 document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4220,8 +4506,10 @@ Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `c.lmx_netsurf_extra_libcss_readonly_css_stylesheet_params_be3517c9ed` | Stylesheet parameters |
-| `stylesheet` | `@@c.css_stylesheet` | Pointer to location to receive stylesheet |
+| `params` | `@const_css_stylesheet_params` | Stylesheet parameters |
+| `stylesheet` | `@@css_stylesheet` | Pointer to location to receive stylesheet |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
@@ -4233,7 +4521,7 @@ Create a stylesheet
 CSS_BADPARM on bad parameters,
 CSS_NOMEM on memory exhaustion
 
-**Call shape [`css_stylesheet_create`](../document.lm2#L23646):**
+**Call shape [`css_stylesheet_create`](../document.lm2#L25391):**
 
 ```lm2
 document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4251,7 +4539,9 @@ Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet in question |
+| `sheet` | `@css_stylesheet` | The stylesheet in question |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_data_done ( css_stylesheet * sheet )
@@ -4263,7 +4553,7 @@ Flag that the last of a stylesheet's data has been seen
 CSS_IMPORTS_PENDING if there are imports pending,
 appropriate error otherwise
 
-**Call shape [`css_stylesheet_data_done`](../document.lm2#L24038):**
+**Call shape [`css_stylesheet_data_done`](../document.lm2#L26060):**
 
 ```lm2
 document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4281,7 +4571,9 @@ Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to destroy |
+| `sheet` | `@css_stylesheet` | The stylesheet to destroy |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_destroy ( css_stylesheet * sheet )
@@ -4291,7 +4583,7 @@ Destroy a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_destroy`](../document.lm2#L24045):**
+**Call shape [`css_stylesheet_destroy`](../document.lm2#L26067):**
 
 ```lm2
 document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4309,8 +4601,10 @@ Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
-| `disabled` | `@c.bool` | Pointer to location to receive disabled state |
+| `sheet` | `@css_stylesheet` | The stylesheet to consider |
+| `disabled` | `@native_bool` | Pointer to location to receive disabled state |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
@@ -4320,7 +4614,7 @@ Get disabled status of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L23902):**
+**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25661):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4338,8 +4632,10 @@ Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the language level of |
-| `level` | `@c.css_language_level` | Pointer to location to receive language level |
+| `sheet` | `@css_stylesheet` | The stylesheet to retrieve the language level of |
+| `level` | `@css_language_level` | Pointer to location to receive language level |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
@@ -4349,7 +4645,7 @@ Retrieve the language level of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L23929):**
+**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25634):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4367,8 +4663,10 @@ Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the title from |
-| `title` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | Pointer to location to receive pointer to title |
+| `sheet` | `@css_stylesheet` | The stylesheet to retrieve the title from |
+| `title` | `const_char_ptr_ptr` | Pointer to location to receive pointer to title |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
@@ -4378,7 +4676,7 @@ Retrieve the title associated with a stylesheet
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_title`](../document.lm2#L23846):**
+**Call shape [`css_stylesheet_get_title`](../document.lm2#L25577):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4396,8 +4694,10 @@ Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to retrieve the URL from |
-| `url` | `c.lmx_netsurf_extra_libcss_readonly_char_21bdf8b8bf` | Pointer to location to receive pointer to URL |
+| `sheet` | `@css_stylesheet` | The stylesheet to retrieve the URL from |
+| `url` | `const_char_ptr_ptr` | Pointer to location to receive pointer to URL |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
@@ -4407,7 +4707,7 @@ Retrieve the URL associated with a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_url`](../document.lm2#L23859):**
+**Call shape [`css_stylesheet_get_url`](../document.lm2#L25590):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4425,8 +4725,10 @@ Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `@c.css_stylesheet` | Parent stylesheet |
-| `url` | `@@c.lwc_string` | Pointer to object to be populated with details of URL of imported stylesheet (potentially relative) |
+| `parent` | `@css_stylesheet` | Parent stylesheet |
+| `url` | `@@lwc_string` | Pointer to object to be populated with details of URL of imported stylesheet (potentially relative) |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
@@ -4450,7 +4752,7 @@ process them as described above.
 If the client is unable to fetch an imported stylesheet, it must
 register an empty stylesheet with the parent in its place.
 
-**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L23950):**
+**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25695):**
 
 ```lm2
 document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -4468,8 +4770,10 @@ Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
-| `allowed` | `@c.bool` | — |
+| `sheet` | `@css_stylesheet` | The stylesheet to consider |
+| `allowed` | `@native_bool` | — |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
@@ -4479,7 +4783,7 @@ Determine whether quirky parsing was permitted on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L23889):**
+**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25648):**
 
 ```lm2
 document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -4497,8 +4801,10 @@ Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `@c.css_stylesheet` | Parent stylesheet |
-| `child` | `@c.css_stylesheet` | Imported sheet |
+| `parent` | `@css_stylesheet` | Parent stylesheet |
+| `child` | `@css_stylesheet` | Imported sheet |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
@@ -4512,7 +4818,7 @@ appropriate error otherwise.
 
 Ownership of the imported stylesheet is retained by the client.
 
-**Call shape [`css_stylesheet_register_import`](../document.lm2#L24027):**
+**Call shape [`css_stylesheet_register_import`](../document.lm2#L26049):**
 
 ```lm2
 document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -4530,8 +4836,10 @@ Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to modify |
-| `disabled` | `c.bool` | The new disabled state |
+| `sheet` | `@css_stylesheet` | The stylesheet to modify |
+| `disabled` | `native_bool` | The new disabled state |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
@@ -4541,7 +4849,7 @@ Set a stylesheet's disabled state
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L23832):**
+**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25620):**
 
 ```lm2
 document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -4559,8 +4867,10 @@ Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | Sheet to consider |
+| `sheet` | `@css_stylesheet` | Sheet to consider |
 | `size` | `@size_t` | Pointer to location to receive byte count |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
@@ -4573,7 +4883,7 @@ Determine the memory-resident size of a stylesheet
 note: The returned size will not include the size of interned strings
 or imported stylesheets.
 
-**Call shape [`css_stylesheet_size`](../document.lm2#L23964):**
+**Call shape [`css_stylesheet_size`](../document.lm2#L25709):**
 
 ```lm2
 document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -4591,8 +4901,10 @@ Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sheet` | `@c.css_stylesheet` | The stylesheet to consider |
-| `quirks` | `@c.bool` | Pointer to location to receive quirkyness |
+| `sheet` | `@css_stylesheet` | The stylesheet to consider |
+| `quirks` | `@native_bool` | Pointer to location to receive quirkyness |
+
+**LMX result type:** `css_error`.
 
 ```c
 css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
@@ -4602,7 +4914,7 @@ Determine whether quirky parsing was used on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L23915):**
+**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25674):**
 
 ```lm2
 document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -4620,8 +4932,10 @@ Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
-| `y` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | — |
+| `x` | `const_css_fixed` | — |
+| `y` | `const_css_fixed` | — |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed y )
@@ -4629,7 +4943,7 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_subtract_fixed`](../document.lm2#L22876):**
+**Call shape [`css_subtract_fixed`](../document.lm2#L24389):**
 
 ```lm2
 document\css\libcss\css_subtract_fixed(input_x input_y)
@@ -4649,8 +4963,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `css_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length in css pixels. |
-| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Device dots per inch. |
+| `css_pixels` | `const_css_fixed` | [in] Length in css pixels. |
+| `device_dpi` | `const_css_fixed` | [in] Device dots per inch. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
@@ -4660,7 +4976,7 @@ Convert css pixels to physical pixels.
 
 **Result:** Length in device pixels.
 
-**Call shape [`css_unit_css2device_px`](../document.lm2#L22834):**
+**Call shape [`css_unit_css2device_px`](../document.lm2#L24347):**
 
 ```lm2
 document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
@@ -4678,8 +4994,10 @@ Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `device_pixels` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length in physical pixels. |
-| `device_dpi` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Device dots per inch. |
+| `device_pixels` | `const_css_fixed` | [in] Length in physical pixels. |
+| `device_dpi` | `const_css_fixed` | [in] Device dots per inch. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
@@ -4689,7 +5007,7 @@ Convert device pixels to css pixels.
 
 **Result:** Length in css pixels.
 
-**Call shape [`css_unit_device2css_px`](../document.lm2#L22847):**
+**Call shape [`css_unit_device2css_px`](../document.lm2#L24360):**
 
 ```lm2
 document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
@@ -4707,10 +5025,12 @@ Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
+| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const_css_fixed` | [in] Length to convert. |
+| `unit` | `const_css_unit` | [in] Current unit of length. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4722,7 +5042,7 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in points.
 
-**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L23363):**
+**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
 
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -4740,10 +5060,12 @@ Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
+| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const_css_fixed` | [in] Length to convert. |
+| `unit` | `const_css_unit` | [in] Current unit of length. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4755,7 +5077,7 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in CSS pixels.
 
-**Call shape [`css_unit_len2css_px`](../document.lm2#L23373):**
+**Call shape [`css_unit_len2css_px`](../document.lm2#L24762):**
 
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -4773,10 +5095,12 @@ Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `c.lmx_netsurf_extra_libcss_readonly_css_computed_style_758ca43eef` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_ctx_d88adbf53f` | [in] Length unit conversion context. |
-| `length` | `c.lmx_netsurf_extra_libcss_readonly_css_fixed_292fdf4677` | [in] Length to convert. |
-| `unit` | `c.lmx_netsurf_extra_libcss_readonly_css_unit_59eba540cd` | [in] Current unit of length. |
+| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const_css_fixed` | [in] Length to convert. |
+| `unit` | `const_css_unit` | [in] Current unit of length. |
+
+**LMX result type:** `css_fixed`.
 
 ```c
 css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
@@ -4788,7 +5112,7 @@ Exported function, documented in libcss/unit.h.
 
 **Result:** A length in device pixels.
 
-**Call shape [`css_unit_len2device_px`](../document.lm2#L23383):**
+**Call shape [`css_unit_len2device_px`](../document.lm2#L24772):**
 
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)

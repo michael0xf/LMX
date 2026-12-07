@@ -4,6 +4,7 @@ C99Help_netsurf_extra_libcss:
     []char: component "netsurf_extra:libcss"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/netsurf_extra_libcss.lmx"
     []char: methodGuide "help/netsurf_extra_libcss.md#method-capi_d727ee68b3b0352c"
     Brief:
@@ -13,8 +14,8 @@ C99Help_netsurf_extra_libcss:
         []char: nativeSymbol "css_int_to_fixed"
         []char: cDeclaration "static inline css_fixed css_int_to_fixed ( const int a )"
         []char: nativeResult "css_fixed"
-        []char: resultModel "c.css_fixed"
-        []char: adapterResult "c.css_fixed"
+        []char: resultModel "css_fixed"
+        []char: adapterResult "css_fixed"
         []char: version "0.9.2"
         []char: license "MIT"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -41,8 +42,8 @@ C99Help_netsurf_extra_libcss:
     ---
     Examples:
         usage:
-            c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
-            return: c.css_fixed
+            const_int: a
+            return: document\css\libcss\css_fixed
             run:
                 return: document\css\css_int_to_fixed(a)
     ---
@@ -54,11 +55,11 @@ C99Help_netsurf_extra_libcss:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Integer 2 becomes fixed-point payload 2048 with ten fractional bits."
         behavior:
-            c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: a
+            const_int: a
             return: int
             check:
-                c.lmx_netsurf_extra_libcss_readonly_int_8569929f9f: input00_00 a
-                c.css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
+                const_int: input00_00 a
+                document\css\libcss\css_fixed: actual00 C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
                 if: actual00 != (2048)
                     return: 0
                 return: 1

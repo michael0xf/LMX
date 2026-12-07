@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/geospatial_geodesic.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [geo](../bindings/geo.lm2#L1734).
+Адаптеры: [geo](../bindings/geo.lm2#L1994).
 
 Версия: `2.2`.
 Записей: **22**; кандидатов вызова: **21**; scalar prototypes: **0**.

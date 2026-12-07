@@ -4,6 +4,7 @@ C99Help_documents_gumbo:
     []char: component "documents:gumbo"
     []char: revision "2026-12-06"
     []char: adapterFile "document.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/documents_gumbo.lmx"
     []char: methodGuide "help/documents_gumbo.md#method-capi_cafcbfab56552dae"
     Brief:
@@ -13,8 +14,8 @@ C99Help_documents_gumbo:
         []char: nativeSymbol "gumbo_string_equals"
         []char: cDeclaration "bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )"
         []char: nativeResult "bool"
-        []char: resultModel "c.bool"
-        []char: adapterResult "c.bool"
+        []char: resultModel "native_bool"
+        []char: adapterResult "native_bool"
         []char: version "v0.10.1"
         []char: license "Apache-2.0"
         []char: nativeAvailability "declared_source_profile_not_link_checked"
@@ -43,9 +44,9 @@ C99Help_documents_gumbo:
     ---
     Examples:
         usage:
-            c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str1
-            c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
-            return: c.bool
+            @document\markup\gumbo\const_GumboStringPiece: str1
+            @document\markup\gumbo\const_GumboStringPiece: str2
+            return: native_bool
             run:
                 return: document\markup\gumbo_string_equals(str1 str2)
     ---
@@ -57,13 +58,13 @@ C99Help_documents_gumbo:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compare two separately owned three-byte slices containing abc."
         behavior:
-            c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str1
-            c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: str2
+            @document\markup\gumbo\const_GumboStringPiece: str1
+            @document\markup\gumbo\const_GumboStringPiece: str2
             return: int
             check:
-                c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: input00_00 str1
-                c.lmx_documents_gumbo_readonly_GumboStringPiece_cd53162408: input00_01 str2
-                c.bool: actual00 C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
+                @document\markup\gumbo\const_GumboStringPiece: input00_00 str1
+                @document\markup\gumbo\const_GumboStringPiece: input00_01 str2
+                native_bool: actual00 C99Help_documents_gumbo\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1

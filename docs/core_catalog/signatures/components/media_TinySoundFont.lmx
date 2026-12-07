@@ -158,110 +158,110 @@ C99SignatureData_media_TinySoundFont:
 
 C99Signatures_media_TinySoundFont:
     Facades:
-        tml_free :: audio\TinySoundFont\ref_c_tml_message\f_to_c_lmx_media_TinySoundFont_TMLDEF_void_bba7a3f91d
-        tml_get_info :: audio\TinySoundFont\mixed_ref_c_tml_message_ref_int_ref_int_ref_int_c_lmx_media_TinySoun_8a5e3a2918b0\first_message_used_channels_used_programs_total_notes_time_first_not_d0501deb1603
-        tml_get_tempo_value :: audio\TinySoundFont\ref_c_tml_message\set_tempo_message_to_c_lmx_media_TinySoundFont_TMLDEF_int_d47ebacb52
-        tml_load :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f\stream_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_filename :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_char_2f58266bc3\filename_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_memory :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_void_9ac8cb098f_int\buffer_size_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_tsf_stream :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tsf_stream_618f15c657\stream_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tsf_active_voice_count :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_bank_get_presetname :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int_int\f_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc
-        tsf_bank_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_bank_preset_number_key_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_bank_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int_float\f_bank_preset_number_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_pan :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_pitchrange :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_pitchwheel :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_bank :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_index :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_number :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_tuning :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_volume :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_midi_control :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_channel_controller_control_value_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_key_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_channel_note_off_all :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_channel_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_float\f_channel_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_bank :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_bank_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_bank_preset :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_channel_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pan :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_pan_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pitchrange :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_pitch_range_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pitchwheel :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_pitch_wheel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_presetindex :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_preset_index_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_presetnumber :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_c_lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2\f_channel_preset_number_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_sustain :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_flag_sustain_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_tuning :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_tuning_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_volume :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_volume_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_sounds_off_all :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_close :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_copy :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_get_presetcount :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f\f_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_get_presetindex :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int_int\f_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_get_presetname :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int\f_preset_index_to_c_lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc
-        tsf_load :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tsf_stream_618f15c657\stream_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_load_filename :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_char_2f58266bc3\filename_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_load_memory :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_void_9ac8cb098f_int\buffer_size_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_preset_index_key_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_note_off_all :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_float\f_preset_index_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_render_float :: audio\TinySoundFont\mixed_ref_c_tsf_ref_float_int_c_lmx_media_TinySoundFont_int_flag_mixing_f8d8997570\f_buffer_samples_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_render_short :: audio\TinySoundFont\mixed_ref_c_tsf_ref_c_short_int_c_lmx_media_TinySoundFont_int_flag_mixing_f8d8997570\f_buffer_samples_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_reset :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_set_max_voices :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_max_voices_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_set_output :: audio\TinySoundFont\mixed_ref_c_tsf_c_lmx_media_TinySoundFont_enum_TSFOutputMode_cac1290_cbd87b4ea202\f_outputmode_samplerate_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_set_volume :: audio\TinySoundFont\mixed_ref_c_tsf_float\f_global_gain_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
+        tml_free :: audio\TinySoundFont\ref_tml_message\f_to_TMLDEF_void
+        tml_get_info :: audio\TinySoundFont\mixed_ref_tml_message_ref_int_ref_int_ref_int_ref_uint_ref_uint\first_message_used_channels_used_programs_total_notes_time_first_not_51ca95e0784a
+        tml_get_tempo_value :: audio\TinySoundFont\ref_tml_message\set_tempo_message_to_TMLDEF_int
+        tml_load :: audio\TinySoundFont\ref_struct_tml_stream\stream_to_ref_TMLDEF_tml_message
+        tml_load_filename :: audio\TinySoundFont\const_char_ptr\filename_to_ref_TMLDEF_tml_message
+        tml_load_memory :: audio\TinySoundFont\mixed_const_void_ptr_int\buffer_size_to_ref_TMLDEF_tml_message
+        tml_load_tsf_stream :: audio\TinySoundFont\ref_struct_tsf_stream\stream_to_ref_TMLDEF_tml_message
+        tsf_active_voice_count :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_int
+        tsf_bank_get_presetname :: audio\TinySoundFont\mixed_ref_const_tsf_int_int\f_bank_preset_number_to_ref_TSFDEF_const_char
+        tsf_bank_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_bank_preset_number_key_to_TSFDEF_int
+        tsf_bank_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_int_float\f_bank_preset_number_key_vel_to_TSFDEF_int
+        tsf_channel_get_pan :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_pitchrange :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_pitchwheel :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_bank :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_index :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_number :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_tuning :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_volume :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_midi_control :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_channel_controller_control_value_to_TSFDEF_int
+        tsf_channel_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_key_to_TSFDEF_void
+        tsf_channel_note_off_all :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_void
+        tsf_channel_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_float\f_channel_key_vel_to_TSFDEF_int
+        tsf_channel_set_bank :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_bank_to_TSFDEF_int
+        tsf_channel_set_bank_preset :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_channel_bank_preset_number_to_TSFDEF_int
+        tsf_channel_set_pan :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_pan_to_TSFDEF_int
+        tsf_channel_set_pitchrange :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_pitch_range_to_TSFDEF_int
+        tsf_channel_set_pitchwheel :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_pitch_wheel_to_TSFDEF_int
+        tsf_channel_set_presetindex :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_preset_index_to_TSFDEF_int
+        tsf_channel_set_presetnumber :: audio\TinySoundFont\mixed_ref_tsf_int_int_int_flag_mididrums\f_channel_preset_number_CPP_DEFAULT0_to_TSFDEF_int
+        tsf_channel_set_sustain :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_flag_sustain_to_TSFDEF_int
+        tsf_channel_set_tuning :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_tuning_to_TSFDEF_int
+        tsf_channel_set_volume :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_volume_to_TSFDEF_int
+        tsf_channel_sounds_off_all :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_void
+        tsf_close :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
+        tsf_copy :: audio\TinySoundFont\ref_tsf\f_to_ref_TSFDEF_tsf
+        tsf_get_presetcount :: audio\TinySoundFont\ref_const_tsf\f_to_TSFDEF_int
+        tsf_get_presetindex :: audio\TinySoundFont\mixed_ref_const_tsf_int_int\f_bank_preset_number_to_TSFDEF_int
+        tsf_get_presetname :: audio\TinySoundFont\mixed_ref_const_tsf_int\f_preset_index_to_ref_TSFDEF_const_char
+        tsf_load :: audio\TinySoundFont\ref_struct_tsf_stream\stream_to_ref_TSFDEF_tsf
+        tsf_load_filename :: audio\TinySoundFont\const_char_ptr\filename_to_ref_TSFDEF_tsf
+        tsf_load_memory :: audio\TinySoundFont\mixed_const_void_ptr_int\buffer_size_to_ref_TSFDEF_tsf
+        tsf_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_preset_index_key_to_TSFDEF_void
+        tsf_note_off_all :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
+        tsf_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_float\f_preset_index_key_vel_to_TSFDEF_int
+        tsf_render_float :: audio\TinySoundFont\mixed_ref_tsf_ref_float_int_int_flag_mixing\f_buffer_samples_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_render_short :: audio\TinySoundFont\mixed_ref_tsf_ref_short_int_int_flag_mixing\f_buffer_samples_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_reset :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
+        tsf_set_max_voices :: audio\TinySoundFont\mixed_ref_tsf_int\f_max_voices_to_TSFDEF_int
+        tsf_set_output :: audio\TinySoundFont\mixed_ref_tsf_enum_TSFOutputMode_int_float_global_gain_db\f_outputmode_samplerate_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_set_volume :: audio\TinySoundFont\mixed_ref_tsf_float\f_global_gain_to_TSFDEF_void
     Native:
-        tml_free :: audio\TinySoundFont\ref_c_tml_message\f_to_c_lmx_media_TinySoundFont_TMLDEF_void_bba7a3f91d
-        tml_get_info :: audio\TinySoundFont\mixed_ref_c_tml_message_ref_int_ref_int_ref_int_c_lmx_media_TinySoun_8a5e3a2918b0\first_message_used_channels_used_programs_total_notes_time_first_not_d0501deb1603
-        tml_get_tempo_value :: audio\TinySoundFont\ref_c_tml_message\set_tempo_message_to_c_lmx_media_TinySoundFont_TMLDEF_int_d47ebacb52
-        tml_load :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tml_stream_28ccfc756f\stream_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_filename :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_char_2f58266bc3\filename_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_memory :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_void_9ac8cb098f_int\buffer_size_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
-        tml_load_tsf_stream :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tsf_stream_618f15c657\stream_to_c_lmx_media_TinySoundFont_TMLDEF_tml_message_188e32b0e5
+        tml_free :: audio\TinySoundFont\ref_tml_message\f_to_TMLDEF_void
+        tml_get_info :: audio\TinySoundFont\mixed_ref_tml_message_ref_int_ref_int_ref_int_ref_uint_ref_uint\first_message_used_channels_used_programs_total_notes_time_first_not_51ca95e0784a
+        tml_get_tempo_value :: audio\TinySoundFont\ref_tml_message\set_tempo_message_to_TMLDEF_int
+        tml_load :: audio\TinySoundFont\ref_struct_tml_stream\stream_to_ref_TMLDEF_tml_message
+        tml_load_filename :: audio\TinySoundFont\const_char_ptr\filename_to_ref_TMLDEF_tml_message
+        tml_load_memory :: audio\TinySoundFont\mixed_const_void_ptr_int\buffer_size_to_ref_TMLDEF_tml_message
+        tml_load_tsf_stream :: audio\TinySoundFont\ref_struct_tsf_stream\stream_to_ref_TMLDEF_tml_message
         tml_parsemessage :: C99SignatureData_media_TinySoundFont\d_631841c4c18469192ae6
         tml_readbyte :: C99SignatureData_media_TinySoundFont\d_5f0dc382140af1104ad4
         tml_readvariablelength :: C99SignatureData_media_TinySoundFont\d_5f0dc382140af1104ad4
         tml_stream_memory_read :: C99SignatureData_media_TinySoundFont\d_5f9dc7571f379f06b6d6
         tml_stream_stdio_read :: C99SignatureData_media_TinySoundFont\d_67d9fa0196bd31be608b
-        tsf_active_voice_count :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_bank_get_presetname :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int_int\f_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc
-        tsf_bank_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_bank_preset_number_key_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_bank_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int_float\f_bank_preset_number_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
+        tsf_active_voice_count :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_int
+        tsf_bank_get_presetname :: audio\TinySoundFont\mixed_ref_const_tsf_int_int\f_bank_preset_number_to_ref_TSFDEF_const_char
+        tsf_bank_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_bank_preset_number_key_to_TSFDEF_int
+        tsf_bank_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_int_float\f_bank_preset_number_key_vel_to_TSFDEF_int
         tsf_cents2Hertz :: C99SignatureData_media_TinySoundFont\d_ee2891c4045e5167953b
         tsf_channel_applypitch :: C99SignatureData_media_TinySoundFont\d_0d056c1e3998fa9b5c85
-        tsf_channel_get_pan :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_pitchrange :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_pitchwheel :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_bank :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_index :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_preset_number :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_get_tuning :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
-        tsf_channel_get_volume :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_float_7b443cf04c
+        tsf_channel_get_pan :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_pitchrange :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_pitchwheel :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_bank :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_index :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_preset_number :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_int
+        tsf_channel_get_tuning :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
+        tsf_channel_get_volume :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_float
         tsf_channel_init :: C99SignatureData_media_TinySoundFont\d_beb881f33fd1a7f336aa
-        tsf_channel_midi_control :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_channel_controller_control_value_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_key_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_channel_note_off_all :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_channel_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_float\f_channel_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_bank :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_bank_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_bank_preset :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_int\f_channel_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pan :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_pan_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pitchrange :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_pitch_range_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_pitchwheel :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_pitch_wheel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_presetindex :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_preset_index_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_presetnumber :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_c_lmx_media_TinySoundFont_int_flag_mididrums_d967a8c1f2\f_channel_preset_number_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_sustain :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_channel_flag_sustain_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_tuning :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_tuning_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_channel_set_volume :: audio\TinySoundFont\mixed_ref_c_tsf_int_float\f_channel_volume_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
+        tsf_channel_midi_control :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_channel_controller_control_value_to_TSFDEF_int
+        tsf_channel_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_key_to_TSFDEF_void
+        tsf_channel_note_off_all :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_void
+        tsf_channel_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_float\f_channel_key_vel_to_TSFDEF_int
+        tsf_channel_set_bank :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_bank_to_TSFDEF_int
+        tsf_channel_set_bank_preset :: audio\TinySoundFont\mixed_ref_tsf_int_int_int\f_channel_bank_preset_number_to_TSFDEF_int
+        tsf_channel_set_pan :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_pan_to_TSFDEF_int
+        tsf_channel_set_pitchrange :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_pitch_range_to_TSFDEF_int
+        tsf_channel_set_pitchwheel :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_pitch_wheel_to_TSFDEF_int
+        tsf_channel_set_presetindex :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_preset_index_to_TSFDEF_int
+        tsf_channel_set_presetnumber :: audio\TinySoundFont\mixed_ref_tsf_int_int_int_flag_mididrums\f_channel_preset_number_CPP_DEFAULT0_to_TSFDEF_int
+        tsf_channel_set_sustain :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_channel_flag_sustain_to_TSFDEF_int
+        tsf_channel_set_tuning :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_tuning_to_TSFDEF_int
+        tsf_channel_set_volume :: audio\TinySoundFont\mixed_ref_tsf_int_float\f_channel_volume_to_TSFDEF_int
         tsf_channel_setup_voice :: C99SignatureData_media_TinySoundFont\d_0f896a0b0a52a588bb14
-        tsf_channel_sounds_off_all :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_channel_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_close :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_copy :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
+        tsf_channel_sounds_off_all :: audio\TinySoundFont\mixed_ref_tsf_int\f_channel_to_TSFDEF_void
+        tsf_close :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
+        tsf_copy :: audio\TinySoundFont\ref_tsf\f_to_ref_TSFDEF_tsf
         tsf_decibelsToGain :: C99SignatureData_media_TinySoundFont\d_c62bf36de5db182cee4c
         tsf_decode_ogg :: C99SignatureData_media_TinySoundFont\d_f2797902ec0210fe28a1
         tsf_decode_sf3_samples :: C99SignatureData_media_TinySoundFont\d_2d99c8c612f899fe5555
         tsf_gainToDecibels :: C99SignatureData_media_TinySoundFont\d_1fe380151aa9d90ab2a2
-        tsf_get_presetcount :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f\f_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_get_presetindex :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int_int\f_bank_preset_number_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_get_presetname :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_tsf_21c1b0021f_int\f_preset_index_to_c_lmx_media_TinySoundFont_TSFDEF_readonly_char_f3833998bc
+        tsf_get_presetcount :: audio\TinySoundFont\ref_const_tsf\f_to_TSFDEF_int
+        tsf_get_presetindex :: audio\TinySoundFont\mixed_ref_const_tsf_int_int\f_bank_preset_number_to_TSFDEF_int
+        tsf_get_presetname :: audio\TinySoundFont\mixed_ref_const_tsf_int\f_preset_index_to_ref_TSFDEF_const_char
         tsf_hydra_read_ibag :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
         tsf_hydra_read_igen :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
         tsf_hydra_read_imod :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
@@ -271,24 +271,24 @@ C99Signatures_media_TinySoundFont:
         tsf_hydra_read_phdr :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
         tsf_hydra_read_pmod :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
         tsf_hydra_read_shdr :: C99SignatureData_media_TinySoundFont\d_e2387b8cd238f0e8a232
-        tsf_load :: audio\TinySoundFont\c_lmx_media_TinySoundFont_struct_tsf_stream_618f15c657\stream_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_load_filename :: audio\TinySoundFont\c_lmx_media_TinySoundFont_readonly_char_2f58266bc3\filename_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
-        tsf_load_memory :: audio\TinySoundFont\mixed_c_lmx_media_TinySoundFont_readonly_void_9ac8cb098f_int\buffer_size_to_c_lmx_media_TinySoundFont_TSFDEF_tsf_b3768739a1
+        tsf_load :: audio\TinySoundFont\ref_struct_tsf_stream\stream_to_ref_TSFDEF_tsf
+        tsf_load_filename :: audio\TinySoundFont\const_char_ptr\filename_to_ref_TSFDEF_tsf
+        tsf_load_memory :: audio\TinySoundFont\mixed_const_void_ptr_int\buffer_size_to_ref_TSFDEF_tsf
         tsf_load_presets :: C99SignatureData_media_TinySoundFont\d_f765d5572ce5776f79ab
         tsf_load_samples :: C99SignatureData_media_TinySoundFont\d_c960422d904bad2b4af6
-        tsf_note_off :: audio\TinySoundFont\mixed_ref_c_tsf_int_int\f_preset_index_key_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_note_off_all :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_note_on :: audio\TinySoundFont\mixed_ref_c_tsf_int_int_float\f_preset_index_key_vel_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
+        tsf_note_off :: audio\TinySoundFont\mixed_ref_tsf_int_int\f_preset_index_key_to_TSFDEF_void
+        tsf_note_off_all :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
+        tsf_note_on :: audio\TinySoundFont\mixed_ref_tsf_int_int_float\f_preset_index_key_vel_to_TSFDEF_int
         tsf_region_clear :: C99SignatureData_media_TinySoundFont\d_9b08a42c32f7b88c4485
         tsf_region_envtosecs :: C99SignatureData_media_TinySoundFont\d_5905f941e4e9c78b4d5a
         tsf_region_operator :: C99SignatureData_media_TinySoundFont\d_ec772525f29512b41892
-        tsf_render_float :: audio\TinySoundFont\mixed_ref_c_tsf_ref_float_int_c_lmx_media_TinySoundFont_int_flag_mixing_f8d8997570\f_buffer_samples_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_render_short :: audio\TinySoundFont\mixed_ref_c_tsf_ref_c_short_int_c_lmx_media_TinySoundFont_int_flag_mixing_f8d8997570\f_buffer_samples_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_reset :: audio\TinySoundFont\ref_c_tsf\f_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
+        tsf_render_float :: audio\TinySoundFont\mixed_ref_tsf_ref_float_int_int_flag_mixing\f_buffer_samples_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_render_short :: audio\TinySoundFont\mixed_ref_tsf_ref_short_int_int_flag_mixing\f_buffer_samples_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_reset :: audio\TinySoundFont\ref_tsf\f_to_TSFDEF_void
         tsf_riffchunk_read :: C99SignatureData_media_TinySoundFont\d_472840edf9eb19d33a5d
-        tsf_set_max_voices :: audio\TinySoundFont\mixed_ref_c_tsf_int\f_max_voices_to_c_lmx_media_TinySoundFont_TSFDEF_int_20ffaa9f94
-        tsf_set_output :: audio\TinySoundFont\mixed_ref_c_tsf_c_lmx_media_TinySoundFont_enum_TSFOutputMode_cac1290_cbd87b4ea202\f_outputmode_samplerate_CPP_DEFAULT0_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
-        tsf_set_volume :: audio\TinySoundFont\mixed_ref_c_tsf_float\f_global_gain_to_c_lmx_media_TinySoundFont_TSFDEF_void_3b1a6be9f4
+        tsf_set_max_voices :: audio\TinySoundFont\mixed_ref_tsf_int\f_max_voices_to_TSFDEF_int
+        tsf_set_output :: audio\TinySoundFont\mixed_ref_tsf_enum_TSFOutputMode_int_float_global_gain_db\f_outputmode_samplerate_CPP_DEFAULT0_to_TSFDEF_void
+        tsf_set_volume :: audio\TinySoundFont\mixed_ref_tsf_float\f_global_gain_to_TSFDEF_void
         tsf_stream_memory_read :: C99SignatureData_media_TinySoundFont\d_5f9dc7571f379f06b6d6
         tsf_stream_memory_skip :: C99SignatureData_media_TinySoundFont\d_23760acdb69cf2b7a8df
         tsf_stream_stdio_read :: C99SignatureData_media_TinySoundFont\d_67d9fa0196bd31be608b

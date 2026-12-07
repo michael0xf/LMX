@@ -13,8 +13,10 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator from which to the memory would be allocated |
-| `size` | `c.apr_size_t` | The size to align |
+| `allocator` | `@apr_allocator_t` | The allocator from which to the memory would be allocated |
+| `size` | `apr_size_t` | The size to align |
+
+**LMX result type:** `apr_size_t`.
 
 ```c
 APR_DECLARE ( apr_size_t ) apr_allocator_align ( apr_allocator_t * allocator , apr_size_t size )
@@ -24,7 +26,7 @@ Get the true size that would be allocated for the given size (including the head
 
 **Result:** The aligned size (or zero on apr_size_t overflow)
 
-**Call shape [`apr_allocator_align`](../os.lm2#L2610):**
+**Call shape [`apr_allocator_align`](../os.lm2#L3494):**
 
 ```lm2
 os\memory\apr\allocator_align(input_allocator input_size)
@@ -42,8 +44,10 @@ Source: [apr_allocator.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to allocate from |
-| `size` | `c.apr_size_t` | The size of the mem to allocate (excluding the memnode structure) |
+| `allocator` | `@apr_allocator_t` | The allocator to allocate from |
+| `size` | `apr_size_t` | The size of the mem to allocate (excluding the memnode structure) |
+
+**LMX result type:** `@apr_memnode_t`.
 
 ```c
 APR_DECLARE ( apr_memnode_t * ) apr_allocator_alloc ( apr_allocator_t * allocator , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -53,7 +57,7 @@ Allocate a block of mem from the allocator
 
 **Native result:** `apr_memnode_t *`.
 
-**Call shape [`apr_allocator_alloc`](../os.lm2#L2622):**
+**Call shape [`apr_allocator_alloc`](../os.lm2#L3506):**
 
 ```lm2
 os\memory\apr\allocator_alloc(input_allocator input_size)
@@ -71,7 +75,9 @@ Source: [apr_allocator.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@@c.apr_allocator_t` | The allocator we have just created. |
+| `allocator` | `@@apr_allocator_t` | The allocator we have just created. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_allocator_create ( apr_allocator_t * * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -81,7 +87,7 @@ Create a new allocator
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_allocator_create`](../os.lm2#L3296):**
+**Call shape [`apr_allocator_create`](../os.lm2#L4213):**
 
 ```lm2
 os\memory\apr\allocator_create(input_allocator)
@@ -99,7 +105,7 @@ Source: [apr_allocator.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to be destroyed |
+| `allocator` | `@apr_allocator_t` | The allocator to be destroyed |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_destroy ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -109,7 +115,7 @@ Destroy an allocator Any memnodes not given back to the allocator prior to destr
 
 **Native result:** `void`.
 
-**Call shape [`apr_allocator_destroy`](../os.lm2#L3172):**
+**Call shape [`apr_allocator_destroy`](../os.lm2#L4065):**
 
 ```lm2
 os\memory\apr\allocator_destroy(input_allocator)
@@ -127,8 +133,8 @@ Source: [apr_allocator.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to give the mem back to |
-| `memnode` | `@c.apr_memnode_t` | The memory node to return |
+| `allocator` | `@apr_allocator_t` | The allocator to give the mem back to |
+| `memnode` | `@apr_memnode_t` | The memory node to return |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_free ( apr_allocator_t * allocator , apr_memnode_t * memnode ) __attribute__ ( ( nonnull ( 1 , 2 ) ) )
@@ -138,7 +144,7 @@ Free a list of blocks of mem, giving them back to the allocator. The list is typ
 
 **Native result:** `void`.
 
-**Call shape [`apr_allocator_free`](../os.lm2#L2646):**
+**Call shape [`apr_allocator_free`](../os.lm2#L3530):**
 
 ```lm2
 os\memory\apr\allocator_free(input_allocator input_memnode)
@@ -156,8 +162,8 @@ Source: [apr_allocator.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to set the threshold on |
-| `size` | `c.apr_size_t` | The threshold.  0 == unlimited. |
+| `allocator` | `@apr_allocator_t` | The allocator to set the threshold on |
+| `size` | `apr_size_t` | The threshold.  0 == unlimited. |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_max_free_set ( apr_allocator_t * allocator , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -167,7 +173,7 @@ Set the current threshold at which the allocator should start giving blocks back
 
 **Native result:** `void`.
 
-**Call shape [`apr_allocator_max_free_set`](../os.lm2#L2633):**
+**Call shape [`apr_allocator_max_free_set`](../os.lm2#L3517):**
 
 ```lm2
 os\memory\apr\allocator_max_free_set(input_allocator input_size)
@@ -185,7 +191,9 @@ Source: [apr_allocator.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator |
+| `allocator` | `@apr_allocator_t` | The allocator |
+
+**LMX result type:** `@apr_thread_mutex_t`.
 
 ```c
 APR_DECLARE ( apr_thread_mutex_t * ) apr_allocator_mutex_get ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -195,7 +203,7 @@ Get the mutex currently set for the allocator
 
 **Native result:** `apr_thread_mutex_t *`.
 
-**Call shape [`apr_allocator_mutex_get`](../os.lm2#L3163):**
+**Call shape [`apr_allocator_mutex_get`](../os.lm2#L4056):**
 
 ```lm2
 os\memory\apr\allocator_mutex_get(input_allocator)
@@ -213,8 +221,8 @@ Source: [apr_allocator.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to set the mutex for |
-| `mutex` | `@c.apr_thread_mutex_t` | The mutex |
+| `allocator` | `@apr_allocator_t` | The allocator to set the mutex for |
+| `mutex` | `@apr_thread_mutex_t` | The mutex |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_mutex_set ( apr_allocator_t * allocator , apr_thread_mutex_t * mutex ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -224,7 +232,7 @@ Set a mutex for the allocator to use
 
 **Native result:** `void`.
 
-**Call shape [`apr_allocator_mutex_set`](../os.lm2#L2671):**
+**Call shape [`apr_allocator_mutex_set`](../os.lm2#L3555):**
 
 ```lm2
 os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
@@ -242,7 +250,9 @@ Source: [apr_allocator.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | The allocator to get the owner from |
+| `allocator` | `@apr_allocator_t` | The allocator to get the owner from |
+
+**LMX result type:** `@apr_pool_t`.
 
 ```c
 APR_DECLARE ( apr_pool_t * ) apr_allocator_owner_get ( apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -252,7 +262,7 @@ Get the current owner of the allocator
 
 **Native result:** `apr_pool_t *`.
 
-**Call shape [`apr_allocator_owner_get`](../os.lm2#L3153):**
+**Call shape [`apr_allocator_owner_get`](../os.lm2#L4046):**
 
 ```lm2
 os\memory\apr\allocator_owner_get(input_allocator)
@@ -270,8 +280,8 @@ Source: [apr_allocator.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `allocator` | `@c.apr_allocator_t` | — |
-| `pool` | `@c.apr_pool_t` | — |
+| `allocator` | `@apr_allocator_t` | — |
+| `pool` | `@apr_pool_t` | — |
 
 ```c
 APR_DECLARE ( void ) apr_allocator_owner_set ( apr_allocator_t * allocator , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -281,7 +291,7 @@ XXX: see if we can come up with something a bit better. Currently you can make a
 
 **Native result:** `void`.
 
-**Call shape [`apr_allocator_owner_set`](../os.lm2#L2659):**
+**Call shape [`apr_allocator_owner_set`](../os.lm2#L3543):**
 
 ```lm2
 os\memory\apr\allocator_owner_set(input_allocator input_pool)
@@ -300,8 +310,10 @@ Source: [apr_allocator.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `argc` | `@int` | Pointer to the argc that may be corrected |
-| `argv` | `c.lmx_platform_extra_apr_char_readonly_const_75ef8440e3` | Pointer to the argv that may be corrected |
-| `env` | `c.lmx_platform_extra_apr_char_readonly_const_75ef8440e3` | Pointer to the env that may be corrected, may be NULL |
+| `argv` | `const_char_ptr_const_ptr_ptr` | Pointer to the argv that may be corrected |
+| `env` | `const_char_ptr_const_ptr_ptr` | Pointer to the env that may be corrected, may be NULL |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_app_initialize ( int * argc , char const * const * * argv , char const * const * * env )
@@ -311,7 +323,7 @@ Set up an application with normalized argc, argv (and optionally env) in order t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_app_initialize`](../os.lm2#L732):**
+**Call shape [`apr_app_initialize`](../os.lm2#L1051):**
 
 ```lm2
 os\apr\app_initialize(input_argc input_argv input_env)
@@ -329,9 +341,11 @@ Source: [apr_general.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the new array out of |
-| `first` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to put first in the new array. |
-| `second` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to put second in the new array. |
+| `p` | `@apr_pool_t` | The pool to allocate the new array out of |
+| `first` | `@const_apr_array_header_t` | The array to put first in the new array. |
+| `second` | `@const_apr_array_header_t` | The array to put second in the new array. |
+
+**LMX result type:** `@apr_array_header_t`.
 
 ```c
 APR_DECLARE ( apr_array_header_t * ) apr_array_append ( apr_pool_t * p , const apr_array_header_t * first , const apr_array_header_t * second )
@@ -341,7 +355,7 @@ Append one array to the end of another, creating a new array in the process.
 
 **Result:** A new array containing the data from the two arrays passed in.
 
-**Call shape [`apr_array_append`](../seq.lm2#L181):**
+**Call shape [`apr_array_append`](../seq.lm2#L351):**
 
 ```lm2
 seq\apr\array_append(input_p input_first input_second)
@@ -359,8 +373,8 @@ Source: [apr_tables.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@c.apr_array_header_t` | The destination array, and the one to go first in the combined array |
-| `src` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The source array to add to the destination array |
+| `dst` | `@apr_array_header_t` | The destination array, and the one to go first in the combined array |
+| `src` | `@const_apr_array_header_t` | The source array to add to the destination array |
 
 ```c
 APR_DECLARE ( void ) apr_array_cat ( apr_array_header_t * dst , const apr_array_header_t * src )
@@ -370,7 +384,7 @@ Concatenate two arrays together.
 
 **Native result:** `void`.
 
-**Call shape [`apr_array_cat`](../seq.lm2#L84):**
+**Call shape [`apr_array_cat`](../seq.lm2#L165):**
 
 ```lm2
 seq\apr\array_cat(input_dst input_src)
@@ -388,7 +402,7 @@ Source: [apr_tables.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@c.apr_array_header_t` | The array to remove all elements from. |
+| `arr` | `@apr_array_header_t` | The array to remove all elements from. |
 
 ```c
 APR_DECLARE ( void ) apr_array_clear ( apr_array_header_t * arr )
@@ -398,7 +412,7 @@ Remove all elements from an array. As the underlying storage is allocated from a
 
 **Native result:** `void`.
 
-**Call shape [`apr_array_clear`](../seq.lm2#L535):**
+**Call shape [`apr_array_clear`](../seq.lm2#L631):**
 
 ```lm2
 seq\apr\array_clear(input_arr)
@@ -416,8 +430,10 @@ Source: [apr_tables.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the copy of the array out of |
-| `arr` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to copy |
+| `p` | `@apr_pool_t` | The pool to allocate the copy of the array out of |
+| `arr` | `@const_apr_array_header_t` | The array to copy |
+
+**LMX result type:** `@apr_array_header_t`.
 
 ```c
 APR_DECLARE ( apr_array_header_t * ) apr_array_copy ( apr_pool_t * p , const apr_array_header_t * arr )
@@ -427,7 +443,7 @@ Copy the entire array. The alternate apr_array_copy_hdr() copies only the header
 
 **Result:** An exact copy of the array passed in
 
-**Call shape [`apr_array_copy`](../seq.lm2#L214):**
+**Call shape [`apr_array_copy`](../seq.lm2#L308):**
 
 ```lm2
 seq\apr\array_copy(input_p input_arr)
@@ -445,8 +461,10 @@ Source: [apr_tables.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the copy of the array out of |
-| `arr` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to copy |
+| `p` | `@apr_pool_t` | The pool to allocate the copy of the array out of |
+| `arr` | `@const_apr_array_header_t` | The array to copy |
+
+**LMX result type:** `@apr_array_header_t`.
 
 ```c
 APR_DECLARE ( apr_array_header_t * ) apr_array_copy_hdr ( apr_pool_t * p , const apr_array_header_t * arr )
@@ -456,7 +474,7 @@ Copy the headers of the array, and arrange for the elements to be copied if and 
 
 **Result:** An exact copy of the array passed in
 
-**Call shape [`apr_array_copy_hdr`](../seq.lm2#L223):**
+**Call shape [`apr_array_copy_hdr`](../seq.lm2#L317):**
 
 ```lm2
 seq\apr\array_copy_hdr(input_p input_arr)
@@ -474,9 +492,11 @@ Source: [apr_tables.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the memory out of |
+| `p` | `@apr_pool_t` | The pool to allocate the memory out of |
 | `nelts` | `int` | the number of elements in the initial array |
 | `elt_size` | `int` | The size of each element in the array. |
+
+**LMX result type:** `@apr_array_header_t`.
 
 ```c
 APR_DECLARE ( apr_array_header_t * ) apr_array_make ( apr_pool_t * p , int nelts , int elt_size )
@@ -486,7 +506,7 @@ Create an array.
 
 **Result:** The new array
 
-**Call shape [`apr_array_make`](../seq.lm2#L364):**
+**Call shape [`apr_array_make`](../seq.lm2#L276):**
 
 ```lm2
 seq\apr\array_make(input_p input_nelts input_elt_size)
@@ -504,7 +524,9 @@ Source: [apr_tables.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@c.apr_array_header_t` | The array to remove an element from. |
+| `arr` | `@apr_array_header_t` | The array to remove an element from. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_array_pop ( apr_array_header_t * arr )
@@ -514,7 +536,7 @@ Remove an element from an array (as a first-in, last-out stack). If there are no
 
 **Result:** Location of the element in the array.
 
-**Call shape [`apr_array_pop`](../seq.lm2#L517):**
+**Call shape [`apr_array_pop`](../seq.lm2#L613):**
 
 ```lm2
 seq\apr\array_pop(input_arr)
@@ -532,9 +554,11 @@ Source: [apr_tables.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the string out of |
-| `arr` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to generate the string from |
-| `sep` | `c.lmx_platform_extra_apr_readonly_char_1f410d9f11` | The separator to use |
+| `p` | `@apr_pool_t` | The pool to allocate the string out of |
+| `arr` | `@const_apr_array_header_t` | The array to generate the string from |
+| `sep` | `const_char` | The separator to use |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_array_pstrcat ( apr_pool_t * p , const apr_array_header_t * arr , const char sep )
@@ -544,7 +568,7 @@ Generate a new string from the apr_pool_t containing the concatenated sequence o
 
 **Result:** A string containing all of the data in the array.
 
-**Call shape [`apr_array_pstrcat`](../seq.lm2#L199):**
+**Call shape [`apr_array_pstrcat`](../seq.lm2#L335):**
 
 ```lm2
 seq\apr\array_pstrcat(input_p input_arr input_sep)
@@ -562,7 +586,9 @@ Source: [apr_tables.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arr` | `@c.apr_array_header_t` | The array to add an element to. |
+| `arr` | `@apr_array_header_t` | The array to add an element to. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_array_push ( apr_array_header_t * arr )
@@ -572,7 +598,7 @@ Add a new element to an array (as a first-in, last-out stack). If there are no f
 
 **Result:** Location for the new element in the array.
 
-**Call shape [`apr_array_push`](../seq.lm2#L525):**
+**Call shape [`apr_array_push`](../seq.lm2#L621):**
 
 ```lm2
 seq\apr\array_push(input_arr)
@@ -590,7 +616,9 @@ Source: [apr_tables.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to parse |
+| `buf` | `const_char_ptr` | The string to parse |
+
+**LMX result type:** `apr_int64_t`.
 
 ```c
 APR_DECLARE ( apr_int64_t ) apr_atoi64 ( const char * buf )
@@ -601,7 +629,7 @@ parse a base-10 numeric string into a 64-bit numeric value. Equivalent to apr_st
 **Result:** The numeric value of the string.  On overflow, errno is set
 to ERANGE.  On success, errno is set to 0.
 
-**Call shape [`apr_atoi64`](../text.lm2#L51):**
+**Call shape [`apr_atoi64`](../text.lm2#L180):**
 
 ```lm2
 text\apr\atoi64(input_buf)
@@ -619,8 +647,10 @@ Source: [apr_strings.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the object |
-| `val` | `c.apr_uint32_t` | amount to add |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the object |
+| `val` | `apr_uint32_t` | amount to add |
+
+**LMX result type:** `apr_uint32_t`.
 
 ```c
 APR_DECLARE ( apr_uint32_t ) apr_atomic_add32 ( volatile apr_uint32_t * mem , apr_uint32_t val )
@@ -630,7 +660,7 @@ atomically add 'val' to an apr_uint32_t
 
 **Result:** old value pointed to by mem
 
-**Call shape [`apr_atomic_add32`](../os.lm2#L6901):**
+**Call shape [`apr_atomic_add32`](../os.lm2#L9532):**
 
 ```lm2
 os\thread\apr\atomic_add32(input_mem input_val)
@@ -648,8 +678,10 @@ Source: [apr_atomic.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the object |
-| `val` | `c.apr_uint64_t` | amount to add |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the object |
+| `val` | `apr_uint64_t` | amount to add |
+
+**LMX result type:** `apr_uint64_t`.
 
 ```c
 APR_DECLARE ( apr_uint64_t ) apr_atomic_add64 ( volatile apr_uint64_t * mem , apr_uint64_t val )
@@ -659,7 +691,7 @@ atomically add 'val' to an apr_uint64_t
 
 **Result:** old value pointed to by mem
 
-**Call shape [`apr_atomic_add64`](../os.lm2#L6957):**
+**Call shape [`apr_atomic_add64`](../os.lm2#L9588):**
 
 ```lm2
 os\thread\apr\atomic_add64(input_mem input_val)
@@ -677,9 +709,11 @@ Source: [apr_atomic.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the value |
-| `with` | `c.apr_uint32_t` | what to swap it with |
-| `cmp` | `c.apr_uint32_t` | the value to compare it to |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the value |
+| `with` | `apr_uint32_t` | what to swap it with |
+| `cmp` | `apr_uint32_t` | the value to compare it to |
+
+**LMX result type:** `apr_uint32_t`.
 
 ```c
 APR_DECLARE ( apr_uint32_t ) apr_atomic_cas32 ( volatile apr_uint32_t * mem , apr_uint32_t with , apr_uint32_t cmp )
@@ -689,7 +723,7 @@ compare an apr_uint32_t's value with 'cmp'. If they are the same swap the value 
 
 **Result:** the old value of *mem
 
-**Call shape [`apr_atomic_cas32`](../os.lm2#L6887):**
+**Call shape [`apr_atomic_cas32`](../os.lm2#L9574):**
 
 ```lm2
 os\thread\apr\atomic_cas32(input_mem input_with input_cmp)
@@ -707,9 +741,11 @@ Source: [apr_atomic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the value |
-| `with` | `c.apr_uint64_t` | what to swap it with |
-| `cmp` | `c.apr_uint64_t` | the value to compare it to |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the value |
+| `with` | `apr_uint64_t` | what to swap it with |
+| `cmp` | `apr_uint64_t` | the value to compare it to |
+
+**LMX result type:** `apr_uint64_t`.
 
 ```c
 APR_DECLARE ( apr_uint64_t ) apr_atomic_cas64 ( volatile apr_uint64_t * mem , apr_uint64_t with , apr_uint64_t cmp )
@@ -719,7 +755,7 @@ compare an apr_uint64_t's value with 'cmp'. If they are the same swap the value 
 
 **Result:** the old value of *mem
 
-**Call shape [`apr_atomic_cas64`](../os.lm2#L6943):**
+**Call shape [`apr_atomic_cas64`](../os.lm2#L9630):**
 
 ```lm2
 os\thread\apr\atomic_cas64(input_mem input_with input_cmp)
@@ -737,9 +773,11 @@ Source: [apr_atomic.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_void_758bdb108b` | pointer to the pointer |
+| `mem` | `volatile_void_ptr_ptr` | pointer to the pointer |
 | `with` | `@` | what to swap it with |
-| `cmp` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | the value to compare it to |
+| `cmp` | `const_void_ptr` | the value to compare it to |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_atomic_casptr ( volatile void * * mem , void * with , const void * cmp )
@@ -749,7 +787,7 @@ compare the pointer's value with cmp. If they are the same swap the value with '
 
 **Result:** the old value of the pointer
 
-**Call shape [`apr_atomic_casptr`](../os.lm2#L7013):**
+**Call shape [`apr_atomic_casptr`](../os.lm2#L9660):**
 
 ```lm2
 os\thread\apr\atomic_casptr(input_mem input_with input_cmp)
@@ -767,7 +805,9 @@ Source: [apr_atomic.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the atomic value |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the atomic value |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_atomic_dec32 ( volatile apr_uint32_t * mem )
@@ -777,7 +817,7 @@ atomically decrement an apr_uint32_t by 1
 
 **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-**Call shape [`apr_atomic_dec32`](../os.lm2#L6739):**
+**Call shape [`apr_atomic_dec32`](../os.lm2#L10020):**
 
 ```lm2
 os\thread\apr\atomic_dec32(input_mem)
@@ -795,7 +835,9 @@ Source: [apr_atomic.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the atomic value |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the atomic value |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_atomic_dec64 ( volatile apr_uint64_t * mem )
@@ -805,7 +847,7 @@ atomically decrement an apr_uint64_t by 1
 
 **Result:** zero if the value becomes zero on decrement, otherwise non-zero
 
-**Call shape [`apr_atomic_dec64`](../os.lm2#L6768):**
+**Call shape [`apr_atomic_dec64`](../os.lm2#L10049):**
 
 ```lm2
 os\thread\apr\atomic_dec64(input_mem)
@@ -823,7 +865,9 @@ Source: [apr_atomic.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the object |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the object |
+
+**LMX result type:** `apr_uint32_t`.
 
 ```c
 APR_DECLARE ( apr_uint32_t ) apr_atomic_inc32 ( volatile apr_uint32_t * mem )
@@ -833,7 +877,7 @@ atomically increment an apr_uint32_t by 1
 
 **Result:** old value pointed to by mem
 
-**Call shape [`apr_atomic_inc32`](../os.lm2#L6722):**
+**Call shape [`apr_atomic_inc32`](../os.lm2#L10003):**
 
 ```lm2
 os\thread\apr\atomic_inc32(input_mem)
@@ -851,7 +895,9 @@ Source: [apr_atomic.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the object |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the object |
+
+**LMX result type:** `apr_uint64_t`.
 
 ```c
 APR_DECLARE ( apr_uint64_t ) apr_atomic_inc64 ( volatile apr_uint64_t * mem )
@@ -861,7 +907,7 @@ atomically increment an apr_uint64_t by 1
 
 **Result:** old value pointed to by mem
 
-**Call shape [`apr_atomic_inc64`](../os.lm2#L6751):**
+**Call shape [`apr_atomic_inc64`](../os.lm2#L10032):**
 
 ```lm2
 os\thread\apr\atomic_inc64(input_mem)
@@ -879,7 +925,9 @@ Source: [apr_atomic.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | pool |
+| `p` | `@apr_pool_t` | pool |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_atomic_init ( apr_pool_t * p )
@@ -889,7 +937,7 @@ this function is required on some platforms to initialize the atomic operation's
 
 **Result:** APR_SUCCESS on successful completion
 
-**Call shape [`apr_atomic_init`](../os.lm2#L7918):**
+**Call shape [`apr_atomic_init`](../os.lm2#L9779):**
 
 ```lm2
 os\thread\apr\atomic_init(input_p)
@@ -907,7 +955,9 @@ Source: [apr_atomic.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | the pointer |
+| `mem` | `@volatile_apr_uint32_t` | the pointer |
+
+**LMX result type:** `apr_uint32_t`.
 
 ```c
 APR_DECLARE ( apr_uint32_t ) apr_atomic_read32 ( volatile apr_uint32_t * mem )
@@ -917,7 +967,7 @@ atomically read an apr_uint32_t from memory
 
 **Native result:** `apr_uint32_t`.
 
-**Call shape [`apr_atomic_read32`](../os.lm2#L6728):**
+**Call shape [`apr_atomic_read32`](../os.lm2#L10009):**
 
 ```lm2
 os\thread\apr\atomic_read32(input_mem)
@@ -935,7 +985,9 @@ Source: [apr_atomic.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | the pointer |
+| `mem` | `@volatile_apr_uint64_t` | the pointer |
+
+**LMX result type:** `apr_uint64_t`.
 
 ```c
 APR_DECLARE ( apr_uint64_t ) apr_atomic_read64 ( volatile apr_uint64_t * mem )
@@ -945,7 +997,7 @@ atomically read an apr_uint64_t from memory
 
 **Native result:** `apr_uint64_t`.
 
-**Call shape [`apr_atomic_read64`](../os.lm2#L6757):**
+**Call shape [`apr_atomic_read64`](../os.lm2#L10038):**
 
 ```lm2
 os\thread\apr\atomic_read64(input_mem)
@@ -963,8 +1015,8 @@ Source: [apr_atomic.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the object |
-| `val` | `c.apr_uint32_t` | value that the object will assume |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the object |
+| `val` | `apr_uint32_t` | value that the object will assume |
 
 ```c
 APR_DECLARE ( void ) apr_atomic_set32 ( volatile apr_uint32_t * mem , apr_uint32_t val )
@@ -974,7 +1026,7 @@ atomically set an apr_uint32_t in memory
 
 **Native result:** `void`.
 
-**Call shape [`apr_atomic_set32`](../os.lm2#L6920):**
+**Call shape [`apr_atomic_set32`](../os.lm2#L9551):**
 
 ```lm2
 os\thread\apr\atomic_set32(input_mem input_val)
@@ -992,8 +1044,8 @@ Source: [apr_atomic.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the object |
-| `val` | `c.apr_uint64_t` | value that the object will assume |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the object |
+| `val` | `apr_uint64_t` | value that the object will assume |
 
 ```c
 APR_DECLARE ( void ) apr_atomic_set64 ( volatile apr_uint64_t * mem , apr_uint64_t val )
@@ -1003,7 +1055,7 @@ atomically set an apr_uint64_t in memory
 
 **Native result:** `void`.
 
-**Call shape [`apr_atomic_set64`](../os.lm2#L6976):**
+**Call shape [`apr_atomic_set64`](../os.lm2#L9607):**
 
 ```lm2
 os\thread\apr\atomic_set64(input_mem input_val)
@@ -1021,8 +1073,8 @@ Source: [apr_atomic.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the object |
-| `val` | `c.apr_uint32_t` | amount to subtract |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the object |
+| `val` | `apr_uint32_t` | amount to subtract |
 
 ```c
 APR_DECLARE ( void ) apr_atomic_sub32 ( volatile apr_uint32_t * mem , apr_uint32_t val )
@@ -1032,7 +1084,7 @@ atomically subtract 'val' from an apr_uint32_t
 
 **Native result:** `void`.
 
-**Call shape [`apr_atomic_sub32`](../os.lm2#L6927):**
+**Call shape [`apr_atomic_sub32`](../os.lm2#L9558):**
 
 ```lm2
 os\thread\apr\atomic_sub32(input_mem input_val)
@@ -1050,8 +1102,8 @@ Source: [apr_atomic.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the object |
-| `val` | `c.apr_uint64_t` | amount to subtract |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the object |
+| `val` | `apr_uint64_t` | amount to subtract |
 
 ```c
 APR_DECLARE ( void ) apr_atomic_sub64 ( volatile apr_uint64_t * mem , apr_uint64_t val )
@@ -1061,7 +1113,7 @@ atomically subtract 'val' from an apr_uint64_t
 
 **Native result:** `void`.
 
-**Call shape [`apr_atomic_sub64`](../os.lm2#L6983):**
+**Call shape [`apr_atomic_sub64`](../os.lm2#L9614):**
 
 ```lm2
 os\thread\apr\atomic_sub64(input_mem input_val)
@@ -1079,8 +1131,10 @@ Source: [apr_atomic.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint32_t_edd9aa17be` | pointer to the value |
-| `val` | `c.apr_uint32_t` | what to swap it with |
+| `mem` | `@volatile_apr_uint32_t` | pointer to the value |
+| `val` | `apr_uint32_t` | what to swap it with |
+
+**LMX result type:** `apr_uint32_t`.
 
 ```c
 APR_DECLARE ( apr_uint32_t ) apr_atomic_xchg32 ( volatile apr_uint32_t * mem , apr_uint32_t val )
@@ -1090,7 +1144,7 @@ exchange an apr_uint32_t's value with 'val'.
 
 **Result:** the old value of *mem
 
-**Call shape [`apr_atomic_xchg32`](../os.lm2#L6909):**
+**Call shape [`apr_atomic_xchg32`](../os.lm2#L9540):**
 
 ```lm2
 os\thread\apr\atomic_xchg32(input_mem input_val)
@@ -1108,8 +1162,10 @@ Source: [apr_atomic.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_apr_uint64_t_e1edace5e8` | pointer to the value |
-| `val` | `c.apr_uint64_t` | what to swap it with |
+| `mem` | `@volatile_apr_uint64_t` | pointer to the value |
+| `val` | `apr_uint64_t` | what to swap it with |
+
+**LMX result type:** `apr_uint64_t`.
 
 ```c
 APR_DECLARE ( apr_uint64_t ) apr_atomic_xchg64 ( volatile apr_uint64_t * mem , apr_uint64_t val )
@@ -1119,7 +1175,7 @@ exchange an apr_uint64_t's value with 'val'.
 
 **Result:** the old value of *mem
 
-**Call shape [`apr_atomic_xchg64`](../os.lm2#L6965):**
+**Call shape [`apr_atomic_xchg64`](../os.lm2#L9596):**
 
 ```lm2
 os\thread\apr\atomic_xchg64(input_mem input_val)
@@ -1137,8 +1193,10 @@ Source: [apr_atomic.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_volatile_void_758bdb108b` | pointer to the pointer |
+| `mem` | `volatile_void_ptr_ptr` | pointer to the pointer |
 | `with` | `@` | what to swap it with |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_atomic_xchgptr ( volatile void * * mem , void * with )
@@ -1148,7 +1206,7 @@ exchange a pair of pointer values
 
 **Result:** the old value of the pointer
 
-**Call shape [`apr_atomic_xchgptr`](../os.lm2#L6997):**
+**Call shape [`apr_atomic_xchgptr`](../os.lm2#L9644):**
 
 ```lm2
 os\thread\apr\atomic_xchgptr(input_mem input_with)
@@ -1167,7 +1225,9 @@ Source: [apr_atomic.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string.  It is okay to modify the string in place.  Namely dest == src |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to rid the spaces from. |
+| `src` | `const_char_ptr` | The string to rid the spaces from. |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_collapse_spaces ( char * dest , const char * src )
@@ -1177,7 +1237,7 @@ Remove all whitespace from a string
 
 **Result:** A pointer to the destination string's null terminator.
 
-**Call shape [`apr_collapse_spaces`](../text.lm2#L837):**
+**Call shape [`apr_collapse_spaces`](../text.lm2#L962):**
 
 ```lm2
 text\apr\collapse_spaces(input_dest input_src)
@@ -1196,8 +1256,10 @@ Source: [apr_strings.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dst` | `@char` | The destination string |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The source string |
-| `dst_size` | `c.apr_size_t` | The space available in dst; dst always receives NUL termination, so if src is longer than dst_size, the actual number of characters copied is dst_size - 1. |
+| `src` | `const_char_ptr` | The source string |
+| `dst_size` | `apr_size_t` | The space available in dst; dst always receives NUL termination, so if src is longer than dst_size, the actual number of characters copied is dst_size - 1. |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_cpystrn ( char * dst , const char * src , apr_size_t dst_size )
@@ -1215,7 +1277,7 @@ to allow a check for truncation.
 
 **Result:** Pointer to the NUL terminator of the destination string, dst
 
-**Call shape [`apr_cpystrn`](../text.lm2#L1002):**
+**Call shape [`apr_cpystrn`](../text.lm2#L980):**
 
 ```lm2
 text\apr\cpystrn(input_dst input_src input_dst_size)
@@ -1233,7 +1295,9 @@ Source: [apr_strings.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+
+**LMX result type:** `@apr_crypto_hash_t`.
 
 ```c
 APR_DECLARE ( apr_crypto_hash_t * ) apr_crypto_sha256_new ( apr_pool_t * p )
@@ -1243,7 +1307,7 @@ Allocate and initialize the SHA-256 context
 
 **Native result:** `apr_crypto_hash_t *`.
 
-**Call shape [`apr_crypto_sha256_new`](../random.lm2#L77):**
+**Call shape [`apr_crypto_sha256_new`](../random.lm2#L137):**
 
 ```lm2
 random\apr\crypto_sha256_new(input_p)
@@ -1262,7 +1326,9 @@ Source: [apr_random.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `n` | `@int` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_atoi ( int * n , const char * str )
@@ -1276,7 +1342,7 @@ The behaviour otherwise is as described for apr_cstr_strtoi64().
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_atoi`](../text.lm2#L1074):**
+**Call shape [`apr_cstr_atoi`](../text.lm2#L1199):**
 
 ```lm2
 text\apr\cstr_atoi(input_n input_str)
@@ -1294,8 +1360,10 @@ Source: [apr_cstr.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@c.apr_int64_t` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `n` | `@apr_int64_t` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_atoi64 ( apr_int64_t * n , const char * str )
@@ -1309,7 +1377,7 @@ The behaviour otherwise is as described for apr_cstr_strtoi64().
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_atoi64`](../text.lm2#L417):**
+**Call shape [`apr_cstr_atoi64`](../text.lm2#L542):**
 
 ```lm2
 text\apr\cstr_atoi64(input_n input_str)
@@ -1327,8 +1395,10 @@ Source: [apr_cstr.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `c.lmx_platform_extra_apr_unsigned_int_dfdb45e56d` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `n` | `@uint` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_atoui ( unsigned int * n , const char * str )
@@ -1343,7 +1413,7 @@ including the upper limit of APR_INT64_MAX.
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_atoui`](../text.lm2#L316):**
+**Call shape [`apr_cstr_atoui`](../text.lm2#L1231):**
 
 ```lm2
 text\apr\cstr_atoui(input_n input_str)
@@ -1361,8 +1431,10 @@ Source: [apr_cstr.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@c.apr_uint64_t` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `n` | `@apr_uint64_t` | — |
+| `str` | `const_char_ptr` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_atoui64 ( apr_uint64_t * n , const char * str )
@@ -1377,7 +1449,7 @@ including the upper limit of APR_INT64_MAX.
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_atoui64`](../text.lm2#L806):**
+**Call shape [`apr_cstr_atoui64`](../text.lm2#L910):**
 
 ```lm2
 text\apr\cstr_atoui64(input_n input_str)
@@ -1395,8 +1467,10 @@ Source: [apr_cstr.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `str2` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_cstr_casecmp ( const char * str1 , const char * str2 )
@@ -1412,7 +1486,7 @@ or less than `str2.`
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_casecmp`](../text.lm2#L98):**
+**Call shape [`apr_cstr_casecmp`](../text.lm2#L227):**
 
 ```lm2
 text\apr\cstr_casecmp(input_str1 input_str2)
@@ -1430,9 +1504,11 @@ Source: [apr_cstr.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str1` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `str2` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `n` | `c.apr_size_t` | — |
+| `str1` | `const_char_ptr` | — |
+| `str2` | `const_char_ptr` | — |
+| `n` | `apr_size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_cstr_casecmpn ( const char * str1 , const char * str2 , apr_size_t n )
@@ -1448,7 +1524,7 @@ or less than `str2.`
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_casecmpn`](../text.lm2#L181):**
+**Call shape [`apr_cstr_casecmpn`](../text.lm2#L300):**
 
 ```lm2
 text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
@@ -1466,7 +1542,9 @@ Source: [apr_cstr.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `msg` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `msg` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_cstr_count_newlines ( const char * msg )
@@ -1478,7 +1556,7 @@ Return the number of line breaks in `msg`, allowing any kind of newline terminat
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_count_newlines`](../text.lm2#L62):**
+**Call shape [`apr_cstr_count_newlines`](../text.lm2#L191):**
 
 ```lm2
 text\apr\cstr_count_newlines(input_msg)
@@ -1496,8 +1574,10 @@ Source: [apr_cstr.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `list` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | — |
+| `str` | `const_char_ptr` | — |
+| `list` | `@const_apr_array_header_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_cstr_match_glob_list ( const char * str , const apr_array_header_t * list )
@@ -1509,7 +1589,7 @@ Return `TRUE` iff `str` matches any of the elements of `list`, a list of zero or
 
 since: New in 1.6
 
-**Call shape [`apr_cstr_match_glob_list`](../text.lm2#L157):**
+**Call shape [`apr_cstr_match_glob_list`](../text.lm2#L365):**
 
 ```lm2
 text\apr\cstr_match_glob_list(input_str input_list)
@@ -1527,8 +1607,10 @@ Source: [apr_cstr.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `list` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | — |
+| `str` | `const_char_ptr` | — |
+| `list` | `@const_apr_array_header_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_cstr_match_list ( const char * str , const apr_array_header_t * list )
@@ -1540,7 +1622,7 @@ Return `TRUE` iff `str` exactly matches any of the elements of `list.`
 
 since: New in 1.6
 
-**Call shape [`apr_cstr_match_list`](../text.lm2#L164):**
+**Call shape [`apr_cstr_match_list`](../text.lm2#L372):**
 
 ```lm2
 text\apr\cstr_match_list(input_str input_list)
@@ -1558,8 +1640,10 @@ Source: [apr_cstr.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `prefix` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `str` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_cstr_skip_prefix ( const char * str , const char * prefix )
@@ -1571,7 +1655,7 @@ Skip the common prefix `prefix` from the C string `str`, and return a pointer to
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_skip_prefix`](../text.lm2#L111):**
+**Call shape [`apr_cstr_skip_prefix`](../text.lm2#L240):**
 
 ```lm2
 text\apr\cstr_skip_prefix(input_str input_prefix)
@@ -1589,10 +1673,12 @@ Source: [apr_cstr.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `input` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `sep_chars` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `input` | `const_char_ptr` | — |
+| `sep_chars` | `const_char_ptr` | — |
 | `chop_whitespace` | `int` | — |
-| `pool` | `@c.apr_pool_t` | — |
+| `pool` | `@apr_pool_t` | — |
+
+**LMX result type:** `@apr_array_header_t`.
 
 ```c
 APR_DECLARE ( apr_array_header_t * ) apr_cstr_split ( const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )
@@ -1615,7 +1701,7 @@ whitespace from the returned strings.
 
 since: New in 1.6
 
-**Call shape [`apr_cstr_split`](../text.lm2#L216):**
+**Call shape [`apr_cstr_split`](../text.lm2#L335):**
 
 ```lm2
 text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
@@ -1633,11 +1719,11 @@ Source: [apr_cstr.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `array` | `@c.apr_array_header_t` | — |
-| `input` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `sep_chars` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `array` | `@apr_array_header_t` | — |
+| `input` | `const_char_ptr` | — |
+| `sep_chars` | `const_char_ptr` | — |
 | `chop_whitespace` | `int` | — |
-| `pool` | `@c.apr_pool_t` | — |
+| `pool` | `@apr_pool_t` | — |
 
 ```c
 APR_DECLARE ( void ) apr_cstr_split_append ( apr_array_header_t * array , const char * input , const char * sep_chars , int chop_whitespace , apr_pool_t * pool )
@@ -1649,7 +1735,7 @@ Like apr_cstr_split(), but append to existing `array` instead of creating a new 
 
 since: New in 1.6
 
-**Call shape [`apr_cstr_split_append`](../text.lm2#L355):**
+**Call shape [`apr_cstr_split_append`](../text.lm2#L480):**
 
 ```lm2
 text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
@@ -1667,11 +1753,13 @@ Source: [apr_cstr.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@c.apr_int64_t` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `minval` | `c.apr_int64_t` | — |
-| `maxval` | `c.apr_int64_t` | — |
+| `n` | `@apr_int64_t` | — |
+| `str` | `const_char_ptr` | — |
+| `minval` | `apr_int64_t` | — |
+| `maxval` | `apr_int64_t` | — |
 | `base` | `int` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_strtoi64 ( apr_int64_t * n , const char * str , apr_int64_t minval , apr_int64_t maxval , int base )
@@ -1694,7 +1782,7 @@ apr_strtoi64() in APR 0.9.0 through 1.5.0), else use base ten.
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_strtoi64`](../text.lm2#L438):**
+**Call shape [`apr_cstr_strtoi64`](../text.lm2#L563):**
 
 ```lm2
 text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
@@ -1712,11 +1800,13 @@ Source: [apr_cstr.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `n` | `@c.apr_uint64_t` | — |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `minval` | `c.apr_uint64_t` | — |
-| `maxval` | `c.apr_uint64_t` | — |
+| `n` | `@apr_uint64_t` | — |
+| `str` | `const_char_ptr` | — |
+| `minval` | `apr_uint64_t` | — |
+| `maxval` | `apr_uint64_t` | — |
 | `base` | `int` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_cstr_strtoui64 ( apr_uint64_t * n , const char * str , apr_uint64_t minval , apr_uint64_t maxval , int base )
@@ -1742,7 +1832,7 @@ is greater than APR_INT64_MAX, even if it is not greater than `maxval.`
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_strtoui64`](../text.lm2#L792):**
+**Call shape [`apr_cstr_strtoui64`](../text.lm2#L931):**
 
 ```lm2
 text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
@@ -1760,8 +1850,10 @@ Source: [apr_cstr.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sep` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `sep` | `const_char_ptr` | — |
 | `str` | `@@char` | — |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_cstr_tokenize ( const char * sep , char * * str )
@@ -1775,7 +1867,7 @@ note: The content of `*str` may be modified by this function.
 
 since: New in 1.6.
 
-**Call shape [`apr_cstr_tokenize`](../text.lm2#L267):**
+**Call shape [`apr_cstr_tokenize`](../text.lm2#L406):**
 
 ```lm2
 text\apr\cstr_tokenize(input_sep input_str)
@@ -1794,7 +1886,9 @@ Source: [apr_cstr.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `date_str` | `@char` | String to write to. |
-| `t` | `c.apr_time_t` | the time to convert |
+| `t` | `apr_time_t` | the time to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_ctime ( char * date_str , apr_time_t t )
@@ -1804,7 +1898,7 @@ apr_ctime formats dates in the ctime() format in an efficient manner. It is a fi
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_ctime`](../os.lm2#L11233):**
+**Call shape [`apr_ctime`](../os.lm2#L13892):**
 
 ```lm2
 os\time\apr\ctime(input_date_str input_t)
@@ -1823,10 +1917,12 @@ Source: [apr_time.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base16 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base16 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The base16 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base16 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, allow tokens to be separated with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base16 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -1842,7 +1938,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base16
 encoding, or APR_BADCH if a non base16 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base16`](../document.lm2#L326):**
+**Call shape [`apr_decode_base16`](../document.lm2#L297):**
 
 ```lm2
 document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
@@ -1860,11 +1956,13 @@ Source: [apr_encode.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_platform_extra_apr_unsigned_char_b2c5dab051` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base16 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base16 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `dest` | `@uchar` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
+| `src` | `const_char_ptr` | The base16 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base16 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, allow tokens to be separated with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base16_binary ( unsigned char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -1880,7 +1978,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base16
 encoding, or APR_BADCH if a non base16 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base16_binary`](../document.lm2#L65):**
+**Call shape [`apr_decode_base16_binary`](../document.lm2#L474):**
 
 ```lm2
 document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -1899,10 +1997,12 @@ Source: [apr_encode.h:585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base32 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base32 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The base32 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base32 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 32 Encoding. If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base32 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -1918,7 +2018,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base32
 encoding, or APR_BADCH if a non base32 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base32`](../document.lm2#L345):**
+**Call shape [`apr_decode_base32`](../document.lm2#L316):**
 
 ```lm2
 document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
@@ -1936,11 +2036,13 @@ Source: [apr_encode.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_platform_extra_apr_unsigned_char_b2c5dab051` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base32 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base32 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `dest` | `@uchar` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
+| `src` | `const_char_ptr` | The base32 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base32 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 32 Encoding. If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base32_binary ( unsigned char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -1956,7 +2058,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base32
 encoding, or APR_BADCH if a non base32 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base32_binary`](../document.lm2#L85):**
+**Call shape [`apr_decode_base32_binary`](../document.lm2#L494):**
 
 ```lm2
 document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -1975,10 +2077,12 @@ Source: [apr_encode.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base64 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base64 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The base64 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base64 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, attempt to decode the full base64 string, and return NULL if any bad character is detected. If APR_ENCODE_RELAXED, decode until the first non base64/base64url character. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base64 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -1994,7 +2098,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base64
 encoding, or APR_BADCH if a non base64 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base64`](../document.lm2#L364):**
+**Call shape [`apr_decode_base64`](../document.lm2#L335):**
 
 ```lm2
 document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
@@ -2012,11 +2116,13 @@ Source: [apr_encode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dest` | `c.lmx_platform_extra_apr_unsigned_char_b2c5dab051` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base64 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the base64 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `dest` | `@uchar` | The destination string, can be NULL to output in `len` the needed buffer length for decoding. |
+| `src` | `const_char_ptr` | The base64 string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the base64 string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, attempt to decode the full base64 string, and return NULL if any bad character is detected. If APR_ENCODE_RELAXED, decode until the first non base64/base64url character. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for decoding (including the trailing NUL) if `dest` is NULL, or the actual length of the decoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_decode_base64_binary ( unsigned char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2032,7 +2138,7 @@ length (based on `slen` or APR_ENCODE_STRING) is invalid for a base64
 encoding, or APR_BADCH if a non base64 character is present and
 APR_ENCODE_RELAXED is not specified.
 
-**Call shape [`apr_decode_base64_binary`](../document.lm2#L105):**
+**Call shape [`apr_decode_base64_binary`](../document.lm2#L514):**
 
 ```lm2
 document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -2050,7 +2156,9 @@ Source: [apr_encode.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thedir` | `@c.apr_dir_t` | the directory descriptor to close. |
+| `thedir` | `@apr_dir_t` | the directory descriptor to close. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_close ( apr_dir_t * thedir )
@@ -2060,7 +2168,7 @@ close the specified directory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_close`](../fs.lm2#L882):**
+**Call shape [`apr_dir_close`](../fs.lm2#L1042):**
 
 ```lm2
 fs\apr\dir_close(input_thedir)
@@ -2078,9 +2186,11 @@ Source: [apr_file_info.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the path for the directory to be created. (use / on all systems) |
-| `perm` | `c.apr_fileperms_t` | Permissions for the new directory. |
-| `pool` | `@c.apr_pool_t` | the pool to use. |
+| `path` | `const_char_ptr` | the path for the directory to be created. (use / on all systems) |
+| `perm` | `apr_fileperms_t` | Permissions for the new directory. |
+| `pool` | `@apr_pool_t` | the pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_make ( const char * path , apr_fileperms_t perm , apr_pool_t * pool )
@@ -2090,7 +2200,7 @@ Create a new directory on the file system.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_make`](../fs.lm2#L116):**
+**Call shape [`apr_dir_make`](../fs.lm2#L262):**
 
 ```lm2
 fs\apr\dir_make(input_path input_perm input_pool)
@@ -2108,9 +2218,11 @@ Source: [apr_file_io.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the path for the directory to be created. (use / on all systems) |
-| `perm` | `c.apr_fileperms_t` | Permissions for the new directory. |
-| `pool` | `@c.apr_pool_t` | the pool to use. |
+| `path` | `const_char_ptr` | the path for the directory to be created. (use / on all systems) |
+| `perm` | `apr_fileperms_t` | Permissions for the new directory. |
+| `pool` | `@apr_pool_t` | the pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_make_recursive ( const char * path , apr_fileperms_t perm , apr_pool_t * pool )
@@ -2120,7 +2232,7 @@ Creates a new directory on the file system, but behaves like 'mkdir -p'. Creates
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_make_recursive`](../fs.lm2#L125):**
+**Call shape [`apr_dir_make_recursive`](../fs.lm2#L271):**
 
 ```lm2
 fs\apr\dir_make_recursive(input_path input_perm input_pool)
@@ -2138,9 +2250,11 @@ Source: [apr_file_io.h:904](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_dir` | `@@c.apr_dir_t` | The opened directory descriptor. |
-| `dirname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the directory (use / on all systems) |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `new_dir` | `@@apr_dir_t` | The opened directory descriptor. |
+| `dirname` | `const_char_ptr` | The full path to the directory (use / on all systems) |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_open ( apr_dir_t * * new_dir , const char * dirname , apr_pool_t * pool )
@@ -2150,7 +2264,7 @@ Open the specified directory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_open`](../fs.lm2#L630):**
+**Call shape [`apr_dir_open`](../fs.lm2#L790):**
 
 ```lm2
 fs\apr\dir_open(input_new_dir input_dirname input_pool)
@@ -2168,9 +2282,11 @@ Source: [apr_file_info.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `finfo` | `@c.apr_finfo_t` | the file info structure and filled in by apr_dir_read |
-| `wanted` | `c.apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_ values |
-| `thedir` | `@c.apr_dir_t` | the directory descriptor returned from apr_dir_open |
+| `finfo` | `@apr_finfo_t` | the file info structure and filled in by apr_dir_read |
+| `wanted` | `apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_ values |
+| `thedir` | `@apr_dir_t` | the directory descriptor returned from apr_dir_open |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_read ( apr_finfo_t * finfo , apr_int32_t wanted , apr_dir_t * thedir )
@@ -2185,7 +2301,7 @@ not be filled in, and you need to check the `finfo`->valid bitmask
 to verify that what you're looking for is there. When no more
 entries are available, APR_ENOENT is returned.
 
-**Call shape [`apr_dir_read`](../fs.lm2#L508):**
+**Call shape [`apr_dir_read`](../fs.lm2#L668):**
 
 ```lm2
 fs\apr\dir_read(input_finfo input_wanted input_thedir)
@@ -2203,8 +2319,10 @@ Source: [apr_file_info.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the path for the directory to be removed. (use / on all systems) |
-| `pool` | `@c.apr_pool_t` | the pool to use. |
+| `path` | `const_char_ptr` | the path for the directory to be removed. (use / on all systems) |
+| `pool` | `@apr_pool_t` | the pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_remove ( const char * path , apr_pool_t * pool )
@@ -2214,7 +2332,7 @@ Remove directory from the file system. Removing a directory which is in-use (e.g
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_remove`](../fs.lm2#L239):**
+**Call shape [`apr_dir_remove`](../fs.lm2#L419):**
 
 ```lm2
 fs\apr\dir_remove(input_path input_pool)
@@ -2232,7 +2350,9 @@ Source: [apr_file_io.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thedir` | `@c.apr_dir_t` | the directory descriptor to rewind. |
+| `thedir` | `@apr_dir_t` | the directory descriptor to rewind. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dir_rewind ( apr_dir_t * thedir )
@@ -2242,7 +2362,7 @@ Rewind the directory to the first entry.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dir_rewind`](../fs.lm2#L888):**
+**Call shape [`apr_dir_rewind`](../fs.lm2#L1048):**
 
 ```lm2
 fs\apr\dir_rewind(input_thedir)
@@ -2260,9 +2380,11 @@ Source: [apr_file_info.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dso` | `@c.apr_dso_handle_t` | The dso handle that has been opened |
+| `dso` | `@apr_dso_handle_t` | The dso handle that has been opened |
 | `buf` | `@char` | Location to store the dso error |
-| `bufsize` | `c.apr_size_t` | The size of the provided buffer |
+| `bufsize` | `apr_size_t` | The size of the provided buffer |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_dso_error ( apr_dso_handle_t * dso , char * buf , apr_size_t bufsize )
@@ -2272,7 +2394,7 @@ Report more information when a DSO function fails.
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_dso_error`](../os.lm2#L222):**
+**Call shape [`apr_dso_error`](../os.lm2#L541):**
 
 ```lm2
 os\apr\dso_error(input_dso input_buf input_bufsize)
@@ -2290,9 +2412,11 @@ Source: [apr_dso.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `res_handle` | `@@c.apr_dso_handle_t` | Location to store new handle for the DSO. |
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Path to the DSO library |
-| `ctx` | `@c.apr_pool_t` | Pool to use. |
+| `res_handle` | `@@apr_dso_handle_t` | Location to store new handle for the DSO. |
+| `path` | `const_char_ptr` | Path to the DSO library |
+| `ctx` | `@apr_pool_t` | Pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dso_load ( apr_dso_handle_t * * res_handle , const char * path , apr_pool_t * ctx )
@@ -2302,7 +2426,7 @@ Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dso_load`](../os.lm2#L778):**
+**Call shape [`apr_dso_load`](../os.lm2#L1097):**
 
 ```lm2
 os\apr\dso_load(input_res_handle input_path input_ctx)
@@ -2320,9 +2444,11 @@ Source: [apr_dso.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ressym` | `@c.apr_dso_handle_sym_t` | Location to store the loaded symbol |
-| `handle` | `@c.apr_dso_handle_t` | handle to load the symbol from. |
-| `symname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Name of the symbol to load. |
+| `ressym` | `@apr_dso_handle_sym_t` | Location to store the loaded symbol |
+| `handle` | `@apr_dso_handle_t` | handle to load the symbol from. |
+| `symname` | `const_char_ptr` | Name of the symbol to load. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dso_sym ( apr_dso_handle_sym_t * ressym , apr_dso_handle_t * handle , const char * symname )
@@ -2332,7 +2458,7 @@ Load a symbol from a DSO handle.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dso_sym`](../os.lm2#L207):**
+**Call shape [`apr_dso_sym`](../os.lm2#L526):**
 
 ```lm2
 os\apr\dso_sym(input_ressym input_handle input_symname)
@@ -2350,7 +2476,9 @@ Source: [apr_dso.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `handle` | `@c.apr_dso_handle_t` | handle to close. |
+| `handle` | `@apr_dso_handle_t` | handle to close. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_dso_unload ( apr_dso_handle_t * handle )
@@ -2360,7 +2488,7 @@ Close a DSO library.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_dso_unload`](../os.lm2#L1134):**
+**Call shape [`apr_dso_unload`](../os.lm2#L1466):**
 
 ```lm2
 os\apr\dso_unload(input_handle)
@@ -2379,10 +2507,12 @@ Source: [apr_dso.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, separate each token with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base16 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2395,7 +2525,7 @@ negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
 APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
 APR_ENCODE_STRING) is too big to encode.
 
-**Call shape [`apr_encode_base16`](../document.lm2#L381):**
+**Call shape [`apr_encode_base16`](../document.lm2#L352):**
 
 ```lm2
 document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
@@ -2414,10 +2544,12 @@ Source: [apr_encode.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer, can be NULL if `dest` is NULL. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `src` | `const_uchar_ptr` | The original buffer, can be NULL if `dest` is NULL. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, separate each token with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base16_binary ( char * dest , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2430,7 +2562,7 @@ if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
 and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
 encode.
 
-**Call shape [`apr_encode_base16_binary`](../document.lm2#L441):**
+**Call shape [`apr_encode_base16_binary`](../document.lm2#L412):**
 
 ```lm2
 document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
@@ -2449,10 +2581,12 @@ Source: [apr_encode.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 32 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base32 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2465,7 +2599,7 @@ negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
 APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
 APR_ENCODE_STRING) is too big to encode.
 
-**Call shape [`apr_encode_base32`](../document.lm2#L398):**
+**Call shape [`apr_encode_base32`](../document.lm2#L369):**
 
 ```lm2
 document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
@@ -2484,10 +2618,12 @@ Source: [apr_encode.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer, can be NULL if `dest` is NULL. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `src` | `const_uchar_ptr` | The original buffer, can be NULL if `dest` is NULL. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 32 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base32_binary ( char * dest , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2500,7 +2636,7 @@ if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
 and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
 encode.
 
-**Call shape [`apr_encode_base32_binary`](../document.lm2#L457):**
+**Call shape [`apr_encode_base32_binary`](../document.lm2#L428):**
 
 ```lm2
 document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
@@ -2519,10 +2655,12 @@ Source: [apr_encode.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `src` | `const_char_ptr` | The original string, can be NULL if `dest` is NULL and `slen` is positive or nul. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 64 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_URL, use RFC4648 Base 64 Encoding with URL and Filename Safe Alphabet. If APR_ENCODE_BASE64URL, use RFC7515 base64url Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base64 ( char * dest , const char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2535,7 +2673,7 @@ negative, or APR_NOTFOUND if `dest` is not NULL and `src` is NULL, or
 APR_ENOSPC if `dest` is NULL and the source length (based on `slen` or
 APR_ENCODE_STRING) is too big to encode.
 
-**Call shape [`apr_encode_base64`](../document.lm2#L416):**
+**Call shape [`apr_encode_base64`](../document.lm2#L387):**
 
 ```lm2
 document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
@@ -2554,10 +2692,12 @@ Source: [apr_encode.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination string, can be NULL to output in `len` the needed buffer length for encoding. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer, can be NULL if `dest` is NULL. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `src` | `const_uchar_ptr` | The original buffer, can be NULL if `dest` is NULL. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 64 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_URL, use RFC4648 Base 64 Encoding with URL and Filename Safe Alphabet. If APR_ENCODE_BASE64URL, use RFC7515 base64url Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the buffer needed for encoding (including the trailing NUL) if `dest` is NULL, or the actual length of the encoding (excluding the trailing NUL) if `dest` is not NULL. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_encode_base64_binary ( char * dest , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len )
@@ -2570,7 +2710,7 @@ if `dest` is not NULL and `src` is NULL, or APR_ENOSPC if `dest` is NULL
 and the source length (based on `slen` or APR_ENCODE_STRING) is too big to
 encode.
 
-**Call shape [`apr_encode_base64_binary`](../document.lm2#L474):**
+**Call shape [`apr_encode_base64_binary`](../document.lm2#L445):**
 
 ```lm2
 document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
@@ -2588,8 +2728,10 @@ Source: [apr_encode.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `envvar` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the name of the environment variable |
-| `pool` | `@c.apr_pool_t` | where to allocate temporary storage from |
+| `envvar` | `const_char_ptr` | the name of the environment variable |
+| `pool` | `@apr_pool_t` | where to allocate temporary storage from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_env_delete ( const char * envvar , apr_pool_t * pool )
@@ -2599,7 +2741,7 @@ Delete a variable from the environment
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_env_delete`](../os.lm2#L164):**
+**Call shape [`apr_env_delete`](../os.lm2#L496):**
 
 ```lm2
 os\apr\env_delete(input_envvar input_pool)
@@ -2618,8 +2760,10 @@ Source: [apr_env.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `value` | `@@char` | the returned value, allocated from `pool` |
-| `envvar` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the name of the environment variable |
-| `pool` | `@c.apr_pool_t` | where to allocate `value` and any temporary storage from |
+| `envvar` | `const_char_ptr` | the name of the environment variable |
+| `pool` | `@apr_pool_t` | where to allocate `value` and any temporary storage from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_env_get ( char * * value , const char * envvar , apr_pool_t * pool )
@@ -2629,7 +2773,7 @@ Get the value of an environment variable
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_env_get`](../os.lm2#L1073):**
+**Call shape [`apr_env_get`](../os.lm2#L1392):**
 
 ```lm2
 os\apr\env_get(input_value input_envvar input_pool)
@@ -2647,9 +2791,11 @@ Source: [apr_env.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `envvar` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the name of the environment variable |
-| `value` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the value to set |
-| `pool` | `@c.apr_pool_t` | where to allocate temporary storage from |
+| `envvar` | `const_char_ptr` | the name of the environment variable |
+| `value` | `const_char_ptr` | the value to set |
+| `pool` | `@apr_pool_t` | where to allocate temporary storage from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_env_set ( const char * envvar , const char * value , apr_pool_t * pool )
@@ -2659,7 +2805,7 @@ Set the value of an environment variable
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_env_set`](../os.lm2#L137):**
+**Call shape [`apr_env_set`](../os.lm2#L469):**
 
 ```lm2
 os\apr\env_set(input_envvar input_value input_pool)
@@ -2678,10 +2824,12 @@ Source: [apr_env.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
 | `quote` | `int` | If non zero, encode double quotes |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_echo ( char * escaped , const char * str , apr_ssize_t slen , int quote , apr_size_t * len )
@@ -2697,7 +2845,7 @@ If quote is not zero, the double quote character will also be escaped.
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or the string was NULL
 
-**Call shape [`apr_escape_echo`](../text.lm2#L964):**
+**Call shape [`apr_escape_echo`](../text.lm2#L1049):**
 
 ```lm2
 text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
@@ -2716,10 +2864,12 @@ Source: [apr_escape.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
 | `toasc` | `int` | If non zero, encode non ascii characters |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_entity ( char * escaped , const char * str , apr_ssize_t slen , int toasc , apr_size_t * len )
@@ -2733,7 +2883,7 @@ If toasc is not zero, any non ascii character will be encoded as
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or the string was NULL
 
-**Call shape [`apr_escape_entity`](../text.lm2#L984):**
+**Call shape [`apr_escape_entity`](../text.lm2#L1069):**
 
 ```lm2
 text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
@@ -2752,10 +2902,12 @@ Source: [apr_escape.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination buffer, can be NULL |
-| `src` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The original buffer |
-| `srclen` | `c.apr_size_t` | The length of the original buffer |
+| `src` | `const_void_ptr` | The original buffer |
+| `srclen` | `apr_size_t` | The length of the original buffer |
 | `colon` | `int` | If not zero, insert colon characters between hex digits. |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_hex ( char * dest , const void * src , apr_size_t srclen , int colon , apr_size_t * len )
@@ -2765,7 +2917,7 @@ Convert binary data to a hex encoding.
 
 **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-**Call shape [`apr_escape_hex`](../text.lm2#L1040):**
+**Call shape [`apr_escape_hex`](../text.lm2#L1165):**
 
 ```lm2
 text\apr\escape_hex(input_dest input_src input_srclen input_colon input_len)
@@ -2784,10 +2936,12 @@ Source: [apr_escape.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@char` | The destination buffer, can be NULL |
-| `src` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The original buffer |
-| `srclen` | `c.apr_ssize_t` | The length of the original buffer |
+| `src` | `const_void_ptr` | The original buffer |
+| `srclen` | `apr_ssize_t` | The length of the original buffer |
 | `flags` | `int` | APR_ESCAPE_LDAP_DN for RFC4514, APR_ESCAPE_LDAP_FILTER for RFC4515, APR_ESCAPE_LDAP_ALL for both |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_ldap ( char * dest , const void * src , apr_ssize_t srclen , int flags , apr_size_t * len )
@@ -2797,7 +2951,7 @@ Apply LDAP escaping to binary data. Characters from RFC4514 and RFC4515 are esca
 
 **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL
 
-**Call shape [`apr_escape_ldap`](../text.lm2#L1060):**
+**Call shape [`apr_escape_ldap`](../text.lm2#L1185):**
 
 ```lm2
 text\apr\escape_ldap(input_dest input_src input_srclen input_flags input_len)
@@ -2816,10 +2970,12 @@ Source: [apr_escape.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `path` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
 | `partial` | `int` | If non zero, suppresses the prepending of "./" |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_path ( char * escaped , const char * path , apr_ssize_t slen , int partial , apr_size_t * len )
@@ -2833,7 +2989,7 @@ something with a '/' in it (and thus does not prefix "./").
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or if the string was NULL
 
-**Call shape [`apr_escape_path`](../text.lm2#L943):**
+**Call shape [`apr_escape_path`](../text.lm2#L1028):**
 
 ```lm2
 text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
@@ -2852,9 +3008,11 @@ Source: [apr_escape.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_path_segment ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )
@@ -2865,7 +3023,7 @@ Escape a path segment, as defined in RFC1808.
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or the string was NULL
 
-**Call shape [`apr_escape_path_segment`](../text.lm2#L880):**
+**Call shape [`apr_escape_path_segment`](../text.lm2#L1087):**
 
 ```lm2
 text\apr\escape_path_segment(input_escaped input_str input_slen input_len)
@@ -2884,9 +3042,11 @@ Source: [apr_escape.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_shell ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )
@@ -2899,7 +3059,7 @@ Shell escaping causes characters to be prefixed with a '\' character.
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or the string was NULL
 
-**Call shape [`apr_escape_shell`](../text.lm2#L890):**
+**Call shape [`apr_escape_shell`](../text.lm2#L1097):**
 
 ```lm2
 text\apr\escape_shell(input_escaped input_str input_slen input_len)
@@ -2918,9 +3078,11 @@ Source: [apr_escape.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_escape_urlencoded ( char * escaped , const char * str , apr_ssize_t slen , apr_size_t * len )
@@ -2931,7 +3093,7 @@ Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.ht
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or if the stirng was NULL
 
-**Call shape [`apr_escape_urlencoded`](../text.lm2#L900):**
+**Call shape [`apr_escape_urlencoded`](../text.lm2#L1107):**
 
 ```lm2
 text\apr\escape_urlencoded(input_escaped input_str input_slen input_len)
@@ -2949,10 +3111,12 @@ Source: [apr_escape.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the source file (use / on all systems) |
-| `to_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the destination file (use / on all systems) |
-| `perms` | `c.apr_fileperms_t` | Access permissions for the destination file if it is created. In place of the usual or'd combination of file permissions, the value #APR_FPROT_FILE_SOURCE_PERMS may be given, in which case the source file's permissions are copied. |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `from_path` | `const_char_ptr` | The full path to the source file (use / on all systems) |
+| `to_path` | `const_char_ptr` | The full path to the destination file (use / on all systems) |
+| `perms` | `apr_fileperms_t` | Access permissions for the destination file if it is created. In place of the usual or'd combination of file permissions, the value #APR_FPROT_FILE_SOURCE_PERMS may be given, in which case the source file's permissions are copied. |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_append ( const char * from_path , const char * to_path , apr_fileperms_t perms , apr_pool_t * pool )
@@ -2962,7 +3126,7 @@ Append the specified file to another file. The new file does not need to exist, 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_append`](../fs.lm2#L189):**
+**Call shape [`apr_file_append`](../fs.lm2#L307):**
 
 ```lm2
 fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
@@ -2980,10 +3144,12 @@ Source: [apr_file_io.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the file (using / on all systems) |
-| `attributes` | `c.apr_fileattrs_t` | Or'd combination of |
-| `attr_mask` | `c.apr_fileattrs_t` | Mask of valid bits in attributes. |
-| `pool` | `@c.apr_pool_t` | the pool to use. |
+| `fname` | `const_char_ptr` | The full path to the file (using / on all systems) |
+| `attributes` | `apr_fileattrs_t` | Or'd combination of |
+| `attr_mask` | `apr_fileattrs_t` | Mask of valid bits in attributes. |
+| `pool` | `@apr_pool_t` | the pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_attrs_set ( const char * fname , apr_fileattrs_t attributes , apr_fileattrs_t attr_mask , apr_pool_t * pool )
@@ -2996,7 +3162,7 @@ Set attributes of the specified file. #APR_FILE_ATTR_READONLY - make the file re
 warning: Platforms which do not implement this feature will return
 #APR_ENOTIMPL.
 
-**Call shape [`apr_file_attrs_set`](../fs.lm2#L87):**
+**Call shape [`apr_file_attrs_set`](../fs.lm2#L220):**
 
 ```lm2
 fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
@@ -3014,9 +3180,11 @@ Source: [apr_file_io.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file handle that is to be modified |
+| `thefile` | `@apr_file_t` | The file handle that is to be modified |
 | `buffer` | `@char` | The buffer |
-| `bufsize` | `c.apr_size_t` | The size of the buffer |
+| `bufsize` | `apr_size_t` | The size of the buffer |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_buffer_set ( apr_file_t * thefile , char * buffer , apr_size_t bufsize )
@@ -3026,7 +3194,7 @@ Give the specified apr file handle a new buffer It is possible to add a buffer t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_buffer_set`](../fs.lm2#L493):**
+**Call shape [`apr_file_buffer_set`](../fs.lm2#L623):**
 
 ```lm2
 fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
@@ -3044,7 +3212,9 @@ Source: [apr_file_io.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file handle |
+| `thefile` | `@apr_file_t` | The file handle |
+
+**LMX result type:** `apr_size_t`.
 
 ```c
 APR_DECLARE ( apr_size_t ) apr_file_buffer_size_get ( apr_file_t * thefile )
@@ -3054,7 +3224,7 @@ Get the size of any buffer for the specified apr file handle
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_file_buffer_size_get`](../fs.lm2#L930):**
+**Call shape [`apr_file_buffer_size_get`](../fs.lm2#L1090):**
 
 ```lm2
 fs\apr\file_buffer_size_get(input_thefile)
@@ -3072,7 +3242,9 @@ Source: [apr_file_io.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@c.apr_file_t` | The file descriptor to close. |
+| `file` | `@apr_file_t` | The file descriptor to close. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_close ( apr_file_t * file )
@@ -3082,7 +3254,7 @@ Close the specified file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_close`](../fs.lm2#L910):**
+**Call shape [`apr_file_close`](../fs.lm2#L1070):**
 
 ```lm2
 fs\apr\file_close(input_file)
@@ -3100,10 +3272,12 @@ Source: [apr_file_io.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the original file (using / on all systems) |
-| `to_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the new file (using / on all systems) |
-| `perms` | `c.apr_fileperms_t` | Access permissions for the new file if it is created. In place of the usual or'd combination of file permissions, the value #APR_FPROT_FILE_SOURCE_PERMS may be given, in which case the source file's permissions are copied. |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `from_path` | `const_char_ptr` | The full path to the original file (using / on all systems) |
+| `to_path` | `const_char_ptr` | The full path to the new file (using / on all systems) |
+| `perms` | `apr_fileperms_t` | Access permissions for the new file if it is created. In place of the usual or'd combination of file permissions, the value #APR_FPROT_FILE_SOURCE_PERMS may be given, in which case the source file's permissions are copied. |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_copy ( const char * from_path , const char * to_path , apr_fileperms_t perms , apr_pool_t * pool )
@@ -3115,7 +3289,7 @@ Copy the specified file to another file. The new file does not need to exist, it
 
 warning: If the new file already exists, its contents will be overwritten.
 
-**Call shape [`apr_file_copy`](../fs.lm2#L200):**
+**Call shape [`apr_file_copy`](../fs.lm2#L318):**
 
 ```lm2
 fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
@@ -3134,8 +3308,10 @@ Source: [apr_file_io.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@@` | The user data associated with the file. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use for retrieving data associated with this file. |
-| `file` | `@c.apr_file_t` | The currently open file. |
+| `key` | `const_char_ptr` | The key to use for retrieving data associated with this file. |
+| `file` | `@apr_file_t` | The currently open file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_data_get ( void * * data , const char * key , apr_file_t * file )
@@ -3145,7 +3321,7 @@ Return the data associated with the current file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_data_get`](../fs.lm2#L599):**
+**Call shape [`apr_file_data_get`](../fs.lm2#L759):**
 
 ```lm2
 fs\apr\file_data_get(input_data input_key input_file)
@@ -3163,10 +3339,12 @@ Source: [apr_file_io.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@c.apr_file_t` | The currently open file. |
+| `file` | `@apr_file_t` | The currently open file. |
 | `data` | `@` | The user data to associate with the file. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use for associating data with the file. |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup routine to use when the file is destroyed. |
+| `key` | `const_char_ptr` | The key to use for associating data with the file. |
+| `cleanup` | `apr_file_data_set_cleanup_callback` | The cleanup routine to use when the file is destroyed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_data_set ( apr_file_t * file , void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) )
@@ -3176,7 +3354,7 @@ Set the data associated with the current file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_data_set`](../fs.lm2#L429):**
+**Call shape [`apr_file_data_set`](../fs.lm2#L559):**
 
 ```lm2
 fs\apr\file_data_set(input_file input_data input_key input_cleanup)
@@ -3194,7 +3372,9 @@ Source: [apr_file_io.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to sync |
+| `thefile` | `@apr_file_t` | The file descriptor to sync |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_datasync ( apr_file_t * thefile )
@@ -3204,7 +3384,7 @@ Transfer all file modified data to disk.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_datasync`](../fs.lm2#L940):**
+**Call shape [`apr_file_datasync`](../fs.lm2#L1100):**
 
 ```lm2
 fs\apr\file_datasync(input_thefile)
@@ -3222,9 +3402,11 @@ Source: [apr_file_io.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_file` | `@@c.apr_file_t` | The structure to duplicate into. |
-| `old_file` | `@c.apr_file_t` | The file to duplicate. |
-| `p` | `@c.apr_pool_t` | The pool to use for the new file. |
+| `new_file` | `@@apr_file_t` | The structure to duplicate into. |
+| `old_file` | `@apr_file_t` | The file to duplicate. |
+| `p` | `@apr_pool_t` | The pool to use for the new file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_dup ( apr_file_t * * new_file , apr_file_t * old_file , apr_pool_t * p )
@@ -3234,7 +3416,7 @@ Duplicate the specified file descriptor. *new_file must point to a valid apr_fil
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_dup`](../fs.lm2#L701):**
+**Call shape [`apr_file_dup`](../fs.lm2#L861):**
 
 ```lm2
 fs\apr\file_dup(input_new_file input_old_file input_p)
@@ -3252,9 +3434,11 @@ Source: [apr_file_io.h:617](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_file` | `@c.apr_file_t` | The old file that is to be closed and reused |
-| `old_file` | `@c.apr_file_t` | The file to duplicate |
-| `p` | `@c.apr_pool_t` | The pool to use for the new file |
+| `new_file` | `@apr_file_t` | The old file that is to be closed and reused |
+| `old_file` | `@apr_file_t` | The file to duplicate |
+| `p` | `@apr_pool_t` | The pool to use for the new file |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_dup2 ( apr_file_t * new_file , apr_file_t * old_file , apr_pool_t * p )
@@ -3264,7 +3448,7 @@ Duplicate the specified file descriptor and close the original new_file MUST poi
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_dup2`](../fs.lm2#L463):**
+**Call shape [`apr_file_dup2`](../fs.lm2#L593):**
 
 ```lm2
 fs\apr\file_dup2(input_new_file input_old_file input_p)
@@ -3282,7 +3466,9 @@ Source: [apr_file_io.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fptr` | `@c.apr_file_t` | The apr file we are testing. |
+| `fptr` | `@apr_file_t` | The apr file we are testing. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_eof ( apr_file_t * fptr )
@@ -3292,7 +3478,7 @@ Are we at the end of the file Returns #APR_EOF if we are at the end of file, #AP
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_eof`](../fs.lm2#L920):**
+**Call shape [`apr_file_eof`](../fs.lm2#L1080):**
 
 ```lm2
 fs\apr\file_eof(input_fptr)
@@ -3310,7 +3496,9 @@ Source: [apr_file_io.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.apr_file_t` | — |
+| `f` | `@apr_file_t` | — |
+
+**LMX result type:** `apr_int32_t`.
 
 ```c
 APR_DECLARE ( apr_int32_t ) apr_file_flags_get ( apr_file_t * f )
@@ -3320,7 +3508,7 @@ Retrieve the flags that were passed into apr_file_open() when the file was opene
 
 **Result:** apr_int32_t the flags
 
-**Call shape [`apr_file_flags_get`](../fs.lm2#L900):**
+**Call shape [`apr_file_flags_get`](../fs.lm2#L1060):**
 
 ```lm2
 fs\apr\file_flags_get(input_f)
@@ -3338,7 +3526,9 @@ Source: [apr_file_io.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to flush |
+| `thefile` | `@apr_file_t` | The file descriptor to flush |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_flush ( apr_file_t * thefile )
@@ -3348,7 +3538,7 @@ Flush the file's buffer.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_flush`](../fs.lm2#L946):**
+**Call shape [`apr_file_flush`](../fs.lm2#L1106):**
 
 ```lm2
 fs\apr\file_flush(input_thefile)
@@ -3367,7 +3557,9 @@ Source: [apr_file_io.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ch` | `@char` | The character to read into |
-| `thefile` | `@c.apr_file_t` | The file descriptor to read from |
+| `thefile` | `@apr_file_t` | The file descriptor to read from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_getc ( char * ch , apr_file_t * thefile )
@@ -3377,7 +3569,7 @@ Read a character from the specified file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_getc`](../fs.lm2#L570):**
+**Call shape [`apr_file_getc`](../fs.lm2#L730):**
 
 ```lm2
 fs\apr\file_getc(input_ch input_thefile)
@@ -3397,7 +3589,9 @@ Source: [apr_file_io.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54
 |---|---|---|
 | `str` | `@char` | The buffer to store the string in. |
 | `len` | `int` | The length of the string |
-| `thefile` | `@c.apr_file_t` | The file descriptor to read from |
+| `thefile` | `@apr_file_t` | The file descriptor to read from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_gets ( char * str , int len , apr_file_t * thefile )
@@ -3407,7 +3601,7 @@ Read a line from the specified file The buffer will be NUL-terminated if any cha
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_gets`](../fs.lm2#L557):**
+**Call shape [`apr_file_gets`](../fs.lm2#L717):**
 
 ```lm2
 fs\apr\file_gets(input_str input_len input_thefile)
@@ -3425,9 +3619,11 @@ Source: [apr_file_io.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `finfo` | `@c.apr_finfo_t` | Where to store the information about the file. |
-| `wanted` | `c.apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_* values |
-| `thefile` | `@c.apr_file_t` | The file to get information about. |
+| `finfo` | `@apr_finfo_t` | Where to store the information about the file. |
+| `wanted` | `apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_* values |
+| `thefile` | `@apr_file_t` | The file to get information about. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_info_get ( apr_finfo_t * finfo , apr_int32_t wanted , apr_file_t * thefile )
@@ -3437,7 +3633,7 @@ get the specified file's stats.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_info_get`](../fs.lm2#L523):**
+**Call shape [`apr_file_info_get`](../fs.lm2#L683):**
 
 ```lm2
 fs\apr\file_info_get(input_finfo input_wanted input_thefile)
@@ -3455,8 +3651,10 @@ Source: [apr_file_io.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the original file (using / on all systems) |
-| `to_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the new file (using / on all systems) |
+| `from_path` | `const_char_ptr` | The full path to the original file (using / on all systems) |
+| `to_path` | `const_char_ptr` | The full path to the new file (using / on all systems) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_link ( const char * from_path , const char * to_path )
@@ -3466,7 +3664,7 @@ Create a hard link to the specified file. Both files must reside on the same dev
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_link`](../fs.lm2#L20):**
+**Call shape [`apr_file_link`](../fs.lm2#L170):**
 
 ```lm2
 fs\apr\file_link(input_from_path input_to_path)
@@ -3484,8 +3682,10 @@ Source: [apr_file_io.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file to lock. |
+| `thefile` | `@apr_file_t` | The file to lock. |
 | `type` | `int` | The type of lock to establish on the file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_lock ( apr_file_t * thefile , int type )
@@ -3495,7 +3695,7 @@ Establish a lock on the specified, open file. The lock may be advisory or mandat
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_lock`](../fs.lm2#L392):**
+**Call shape [`apr_file_lock`](../fs.lm2#L522):**
 
 ```lm2
 fs\apr\file_lock(input_thefile input_type)
@@ -3513,10 +3713,12 @@ Source: [apr_file_io.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@@c.apr_file_t` | The apr file to use as a temporary file. |
+| `fp` | `@@apr_file_t` | The apr file to use as a temporary file. |
 | `templ` | `@char` | The template to use when creating a temp file. |
-| `flags` | `c.apr_int32_t` | The flags to open the file with. If this is zero, the file is opened with #APR_FOPEN_CREATE \| #APR_FOPEN_READ \| #APR_FOPEN_WRITE \| #APR_FOPEN_EXCL \| #APR_FOPEN_DELONCLOSE |
-| `p` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `flags` | `apr_int32_t` | The flags to open the file with. If this is zero, the file is opened with #APR_FOPEN_CREATE \| #APR_FOPEN_READ \| #APR_FOPEN_WRITE \| #APR_FOPEN_EXCL \| #APR_FOPEN_DELONCLOSE |
+| `p` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_mktemp ( apr_file_t * * fp , char * templ , apr_int32_t flags , apr_pool_t * p )
@@ -3532,7 +3734,7 @@ array.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_mktemp`](../fs.lm2#L758):**
+**Call shape [`apr_file_mktemp`](../fs.lm2#L918):**
 
 ```lm2
 fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
@@ -3550,9 +3752,11 @@ Source: [apr_file_io.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the file (using / on all systems) |
-| `mtime` | `c.apr_time_t` | The mtime to apply to the file. |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `fname` | `const_char_ptr` | The full path to the file (using / on all systems) |
+| `mtime` | `apr_time_t` | The mtime to apply to the file. |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_mtime_set ( const char * fname , apr_time_t mtime , apr_pool_t * pool )
@@ -3565,7 +3769,7 @@ Set the mtime of the specified file.
 warning: Platforms which do not implement this feature will return
 #APR_ENOTIMPL.
 
-**Call shape [`apr_file_mtime_set`](../fs.lm2#L153):**
+**Call shape [`apr_file_mtime_set`](../fs.lm2#L286):**
 
 ```lm2
 fs\apr\file_mtime_set(input_fname input_mtime input_pool)
@@ -3583,8 +3787,10 @@ Source: [apr_file_io.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_path` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | The path of the file. |
-| `thefile` | `@c.apr_file_t` | The currently open file. |
+| `new_path` | `const_char_ptr_ptr` | The path of the file. |
+| `thefile` | `@apr_file_t` | The currently open file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_name_get ( const char * * new_path , apr_file_t * thefile )
@@ -3594,7 +3800,7 @@ return the file name of the current file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_name_get`](../fs.lm2#L54):**
+**Call shape [`apr_file_name_get`](../fs.lm2#L367):**
 
 ```lm2
 fs\apr\file_name_get(input_new_path input_thefile)
@@ -3612,9 +3818,11 @@ Source: [apr_file_io.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The filename of the named pipe |
-| `perm` | `c.apr_fileperms_t` | The permissions for the newly created pipe. |
-| `pool` | `@c.apr_pool_t` | The pool to operate on. |
+| `filename` | `const_char_ptr` | The filename of the named pipe |
+| `perm` | `apr_fileperms_t` | The permissions for the newly created pipe. |
+| `pool` | `@apr_pool_t` | The pool to operate on. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_namedpipe_create ( const char * filename , apr_fileperms_t perm , apr_pool_t * pool )
@@ -3624,7 +3832,7 @@ Create a named pipe.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_namedpipe_create`](../fs.lm2#L102):**
+**Call shape [`apr_file_namedpipe_create`](../fs.lm2#L248):**
 
 ```lm2
 fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
@@ -3642,11 +3850,13 @@ Source: [apr_file_io.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newf` | `@@c.apr_file_t` | The opened file descriptor. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the file (using / on all systems) |
-| `flag` | `c.apr_int32_t` | Or'ed value of: |
-| `perm` | `c.apr_fileperms_t` | Access permissions for file. |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `newf` | `@@apr_file_t` | The opened file descriptor. |
+| `fname` | `const_char_ptr` | The full path to the file (using / on all systems) |
+| `flag` | `apr_int32_t` | Or'ed value of: |
+| `perm` | `apr_fileperms_t` | Access permissions for file. |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open ( apr_file_t * * newf , const char * fname , apr_int32_t flag , apr_fileperms_t perm , apr_pool_t * pool )
@@ -3656,7 +3866,7 @@ Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open`](../fs.lm2#L686):**
+**Call shape [`apr_file_open`](../fs.lm2#L846):**
 
 ```lm2
 fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
@@ -3674,9 +3884,11 @@ Source: [apr_file_io.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stderr. |
-| `flags` | `c.apr_int32_t` | The flags to open the file with. Only the |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stderr. |
+| `flags` | `apr_int32_t` | The flags to open the file with. Only the |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_flags_stderr ( apr_file_t * * thefile , apr_int32_t flags , apr_pool_t * pool )
@@ -3690,7 +3902,7 @@ See remarks for apr_file_open_stderr().
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_flags_stderr`](../fs.lm2#L646):**
+**Call shape [`apr_file_open_flags_stderr`](../fs.lm2#L806):**
 
 ```lm2
 fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
@@ -3708,9 +3920,11 @@ Source: [apr_file_io.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stdin. |
-| `flags` | `c.apr_int32_t` | The flags to open the file with. Only the |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stdin. |
+| `flags` | `apr_int32_t` | The flags to open the file with. Only the |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_flags_stdin ( apr_file_t * * thefile , apr_int32_t flags , apr_pool_t * pool )
@@ -3724,7 +3938,7 @@ See remarks for apr_file_open_stderr().
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_flags_stdin`](../fs.lm2#L655):**
+**Call shape [`apr_file_open_flags_stdin`](../fs.lm2#L815):**
 
 ```lm2
 fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
@@ -3742,9 +3956,11 @@ Source: [apr_file_io.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stdout. |
-| `flags` | `c.apr_int32_t` | The flags to open the file with. Only the |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stdout. |
+| `flags` | `apr_int32_t` | The flags to open the file with. Only the |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_flags_stdout ( apr_file_t * * thefile , apr_int32_t flags , apr_pool_t * pool )
@@ -3758,7 +3974,7 @@ See remarks for apr_file_open_stderr().
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_flags_stdout`](../fs.lm2#L664):**
+**Call shape [`apr_file_open_flags_stdout`](../fs.lm2#L824):**
 
 ```lm2
 fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
@@ -3776,8 +3992,10 @@ Source: [apr_file_io.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stderr. |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stderr. |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_stderr ( apr_file_t * * thefile , apr_pool_t * pool )
@@ -3793,7 +4011,7 @@ platforms.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_stderr`](../fs.lm2#L726):**
+**Call shape [`apr_file_open_stderr`](../fs.lm2#L886):**
 
 ```lm2
 fs\apr\file_open_stderr(input_thefile input_pool)
@@ -3811,8 +4029,10 @@ Source: [apr_file_io.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stdin. |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stdin. |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_stdin ( apr_file_t * * thefile , apr_pool_t * pool )
@@ -3822,7 +4042,7 @@ open standard input as an apr file pointer. See remarks for apr_file_open_stderr
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_stdin`](../fs.lm2#L733):**
+**Call shape [`apr_file_open_stdin`](../fs.lm2#L893):**
 
 ```lm2
 fs\apr\file_open_stdin(input_thefile input_pool)
@@ -3840,8 +4060,10 @@ Source: [apr_file_io.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@@c.apr_file_t` | The apr file to use as stdout. |
-| `pool` | `@c.apr_pool_t` | The pool to allocate the file out of. |
+| `thefile` | `@@apr_file_t` | The apr file to use as stdout. |
+| `pool` | `@apr_pool_t` | The pool to allocate the file out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_open_stdout ( apr_file_t * * thefile , apr_pool_t * pool )
@@ -3851,7 +4073,7 @@ open standard output as an apr file pointer. See remarks for apr_file_open_stder
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_open_stdout`](../fs.lm2#L740):**
+**Call shape [`apr_file_open_stdout`](../fs.lm2#L900):**
 
 ```lm2
 fs\apr\file_open_stdout(input_thefile input_pool)
@@ -3869,8 +4091,10 @@ Source: [apr_file_io.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The file (name) to apply the permissions to. |
-| `perms` | `c.apr_fileperms_t` | The permission bits to apply to the file. |
+| `fname` | `const_char_ptr` | The file (name) to apply the permissions to. |
+| `perms` | `apr_fileperms_t` | The permission bits to apply to the file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_perms_set ( const char * fname , apr_fileperms_t perms )
@@ -3887,7 +4111,7 @@ permissions are specified which could not be set.
 warning: Platforms which do not implement this feature will return
 #APR_ENOTIMPL.
 
-**Call shape [`apr_file_perms_set`](../fs.lm2#L138):**
+**Call shape [`apr_file_perms_set`](../fs.lm2#L233):**
 
 ```lm2
 fs\apr\file_perms_set(input_fname input_perms)
@@ -3905,9 +4129,11 @@ Source: [apr_file_io.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@@c.apr_file_t` | The newly created pipe's file for reading. |
-| `out` | `@@c.apr_file_t` | The newly created pipe's file for writing. |
-| `pool` | `@c.apr_pool_t` | The pool to operate on. |
+| `in` | `@@apr_file_t` | The newly created pipe's file for reading. |
+| `out` | `@@apr_file_t` | The newly created pipe's file for writing. |
+| `pool` | `@apr_pool_t` | The pool to operate on. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_pipe_create ( apr_file_t * * in , apr_file_t * * out , apr_pool_t * pool )
@@ -3919,7 +4145,7 @@ Create an anonymous pipe. By default, the returned file descriptors will be inhe
 
 deprecated: @see apr_file_pipe_create_pools()
 
-**Call shape [`apr_file_pipe_create`](../fs.lm2#L818):**
+**Call shape [`apr_file_pipe_create`](../fs.lm2#L978):**
 
 ```lm2
 fs\apr\file_pipe_create(input_in input_out input_pool)
@@ -3937,10 +4163,12 @@ Source: [apr_file_io.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@@c.apr_file_t` | The newly created pipe's file for reading. |
-| `out` | `@@c.apr_file_t` | The newly created pipe's file for writing. |
-| `blocking` | `c.apr_int32_t` | one of these values defined in apr_thread_proc.h; |
-| `pool` | `@c.apr_pool_t` | The pool to operate on. |
+| `in` | `@@apr_file_t` | The newly created pipe's file for reading. |
+| `out` | `@@apr_file_t` | The newly created pipe's file for writing. |
+| `blocking` | `apr_int32_t` | one of these values defined in apr_thread_proc.h; |
+| `pool` | `@apr_pool_t` | The pool to operate on. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_pipe_create_ex ( apr_file_t * * in , apr_file_t * * out , apr_int32_t blocking , apr_pool_t * pool )
@@ -3952,7 +4180,7 @@ Create an anonymous pipe which portably supports async timeout options. #APR_FUL
 
 deprecated: @see apr_file_pipe_create_pools()
 
-**Call shape [`apr_file_pipe_create_ex`](../fs.lm2#L800):**
+**Call shape [`apr_file_pipe_create_ex`](../fs.lm2#L938):**
 
 ```lm2
 fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
@@ -3970,11 +4198,13 @@ Source: [apr_file_io.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `in` | `@@c.apr_file_t` | The newly created pipe's file for reading. |
-| `out` | `@@c.apr_file_t` | The newly created pipe's file for writing. |
-| `blocking` | `c.apr_int32_t` | one of these values defined in apr_thread_proc.h; |
-| `pool_in` | `@c.apr_pool_t` | The pool for the reading pipe. |
-| `pool_out` | `@c.apr_pool_t` | The pool for the writing pipe. |
+| `in` | `@@apr_file_t` | The newly created pipe's file for reading. |
+| `out` | `@@apr_file_t` | The newly created pipe's file for writing. |
+| `blocking` | `apr_int32_t` | one of these values defined in apr_thread_proc.h; |
+| `pool_in` | `@apr_pool_t` | The pool for the reading pipe. |
+| `pool_out` | `@apr_pool_t` | The pool for the writing pipe. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_pipe_create_pools ( apr_file_t * * in , apr_file_t * * out , apr_int32_t blocking , apr_pool_t * pool_in , apr_pool_t * pool_out )
@@ -3984,7 +4214,7 @@ Create an anonymous pipe which portably supports async timeout options, placing 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_pipe_create_pools`](../fs.lm2#L780):**
+**Call shape [`apr_file_pipe_create_pools`](../fs.lm2#L960):**
 
 ```lm2
 fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
@@ -4002,8 +4232,10 @@ Source: [apr_file_io.h:733](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thepipe` | `@c.apr_file_t` | The pipe we are getting a timeout for. |
-| `timeout` | `@c.apr_interval_time_t` | The current timeout value in microseconds. |
+| `thepipe` | `@apr_file_t` | The pipe we are getting a timeout for. |
+| `timeout` | `@apr_interval_time_t` | The current timeout value in microseconds. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_pipe_timeout_get ( apr_file_t * thepipe , apr_interval_time_t * timeout )
@@ -4013,7 +4245,7 @@ Get the timeout value for a pipe or manipulate the blocking state.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_pipe_timeout_get`](../fs.lm2#L476):**
+**Call shape [`apr_file_pipe_timeout_get`](../fs.lm2#L606):**
 
 ```lm2
 fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
@@ -4031,8 +4263,10 @@ Source: [apr_file_io.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thepipe` | `@c.apr_file_t` | The pipe we are setting a timeout on. |
-| `timeout` | `c.apr_interval_time_t` | The timeout value in microseconds.  Values < 0 mean wait forever, 0 means do not wait at all. |
+| `thepipe` | `@apr_file_t` | The pipe we are setting a timeout on. |
+| `timeout` | `apr_interval_time_t` | The timeout value in microseconds.  Values < 0 mean wait forever, 0 means do not wait at all. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_pipe_timeout_set ( apr_file_t * thepipe , apr_interval_time_t timeout )
@@ -4042,7 +4276,7 @@ Set the timeout value for a pipe or manipulate the blocking state.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_pipe_timeout_set`](../fs.lm2#L280):**
+**Call shape [`apr_file_pipe_timeout_set`](../fs.lm2#L440):**
 
 ```lm2
 fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
@@ -4060,11 +4294,13 @@ Source: [apr_file_io.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fptr` | `@c.apr_file_t` | The file to write to. |
-| `format` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format string |
+| `fptr` | `@apr_file_t` | The file to write to. |
+| `format` | `const_char_ptr` | The format string |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE_NONSTD ( int ) apr_file_printf ( apr_file_t * fptr , const char * format , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -4087,7 +4323,9 @@ Source: [apr_file_io.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ch` | `char` | The character to write. |
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to |
+| `thefile` | `@apr_file_t` | The file descriptor to write to |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_putc ( char ch , apr_file_t * thefile )
@@ -4097,7 +4335,7 @@ Write a character into the specified file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_putc`](../fs.lm2#L259):**
+**Call shape [`apr_file_putc`](../fs.lm2#L193):**
 
 ```lm2
 fs\apr\file_putc(input_ch input_thefile)
@@ -4115,8 +4353,10 @@ Source: [apr_file_io.h:560](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to write. |
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to |
+| `str` | `const_char_ptr` | The string to write. |
+| `thefile` | `@apr_file_t` | The file descriptor to write to |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_puts ( const char * str , apr_file_t * thefile )
@@ -4126,7 +4366,7 @@ Write the string into the specified file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_puts`](../fs.lm2#L213):**
+**Call shape [`apr_file_puts`](../fs.lm2#L393):**
 
 ```lm2
 fs\apr\file_puts(input_str input_thefile)
@@ -4144,9 +4384,11 @@ Source: [apr_file_io.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to read from. |
+| `thefile` | `@apr_file_t` | The file descriptor to read from. |
 | `buf` | `@` | The buffer to store the data to. |
-| `nbytes` | `@c.apr_size_t` | On entry, the number of bytes to read; on exit, the number of bytes read. |
+| `nbytes` | `@apr_size_t` | On entry, the number of bytes to read; on exit, the number of bytes read. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_read ( apr_file_t * thefile , void * buf , apr_size_t * nbytes )
@@ -4159,7 +4401,7 @@ or other error to be returned.  #APR_EINTR is never returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_read`](../fs.lm2#L447):**
+**Call shape [`apr_file_read`](../fs.lm2#L577):**
 
 ```lm2
 fs\apr\file_read(input_thefile input_buf input_nbytes)
@@ -4177,10 +4419,12 @@ Source: [apr_file_io.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to read from. |
+| `thefile` | `@apr_file_t` | The file descriptor to read from. |
 | `buf` | `@` | The buffer to store the data to. |
-| `nbytes` | `c.apr_size_t` | The number of bytes to read. |
-| `bytes_read` | `@c.apr_size_t` | If non-NULL, this will contain the number of bytes read. |
+| `nbytes` | `apr_size_t` | The number of bytes to read. |
+| `bytes_read` | `@apr_size_t` | If non-NULL, this will contain the number of bytes read. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_read_full ( apr_file_t * thefile , void * buf , apr_size_t nbytes , apr_size_t * bytes_read )
@@ -4196,7 +4440,7 @@ error is _always_ returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_read_full`](../fs.lm2#L412):**
+**Call shape [`apr_file_read_full`](../fs.lm2#L542):**
 
 ```lm2
 fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
@@ -4214,8 +4458,10 @@ Source: [apr_file_io.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the file (using / on all systems) |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `path` | `const_char_ptr` | The full path to the file (using / on all systems) |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_remove ( const char * path , apr_pool_t * pool )
@@ -4225,7 +4471,7 @@ Delete the specified file. If the file is open, it won't be removed until all in
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_remove`](../fs.lm2#L246):**
+**Call shape [`apr_file_remove`](../fs.lm2#L426):**
 
 ```lm2
 fs\apr\file_remove(input_path input_pool)
@@ -4243,9 +4489,11 @@ Source: [apr_file_io.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the original file (using / on all systems) |
-| `to_path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The full path to the new file (using / on all systems) |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `from_path` | `const_char_ptr` | The full path to the original file (using / on all systems) |
+| `to_path` | `const_char_ptr` | The full path to the new file (using / on all systems) |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_rename ( const char * from_path , const char * to_path , apr_pool_t * pool )
@@ -4259,7 +4507,7 @@ warning: If a file exists at the new location, then it will be
 overwritten.  Moving files or directories across devices may not be
 possible.
 
-**Call shape [`apr_file_rename`](../fs.lm2#L168):**
+**Call shape [`apr_file_rename`](../fs.lm2#L333):**
 
 ```lm2
 fs\apr\file_rename(input_from_path input_to_path input_pool)
@@ -4277,9 +4525,11 @@ Source: [apr_file_io.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor |
-| `where` | `c.apr_seek_where_t` | How to move the pointer, one of: |
-| `offset` | `@c.apr_off_t` | The offset to move the pointer to. |
+| `thefile` | `@apr_file_t` | The file descriptor |
+| `where` | `apr_seek_where_t` | How to move the pointer, one of: |
+| `offset` | `@apr_off_t` | The offset to move the pointer to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_seek ( apr_file_t * thefile , apr_seek_where_t where , apr_off_t * offset )
@@ -4289,7 +4539,7 @@ Move the read/write file offset to a specified byte within a file. #APR_SET -- s
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_seek`](../fs.lm2#L310):**
+**Call shape [`apr_file_seek`](../fs.lm2#L470):**
 
 ```lm2
 fs\apr\file_seek(input_thefile input_where input_offset)
@@ -4307,9 +4557,11 @@ Source: [apr_file_io.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_file` | `@@c.apr_file_t` | Pointer in which to return the new apr_file_t |
-| `old_file` | `@c.apr_file_t` | The file to move |
-| `p` | `@c.apr_pool_t` | The pool to which the descriptor is to be moved |
+| `new_file` | `@@apr_file_t` | Pointer in which to return the new apr_file_t |
+| `old_file` | `@apr_file_t` | The file to move |
+| `p` | `@apr_pool_t` | The pool to which the descriptor is to be moved |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_setaside ( apr_file_t * * new_file , apr_file_t * old_file , apr_pool_t * p )
@@ -4319,7 +4571,7 @@ Move the specified file descriptor to a new pool Unlike apr_file_dup2(), this fu
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_setaside`](../fs.lm2#L711):**
+**Call shape [`apr_file_setaside`](../fs.lm2#L871):**
 
 ```lm2
 fs\apr\file_setaside(input_new_file input_old_file input_p)
@@ -4337,7 +4589,9 @@ Source: [apr_file_io.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to sync |
+| `thefile` | `@apr_file_t` | The file descriptor to sync |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_sync ( apr_file_t * thefile )
@@ -4347,7 +4601,7 @@ Transfer all file modified data and metadata to disk.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_sync`](../fs.lm2#L952):**
+**Call shape [`apr_file_sync`](../fs.lm2#L1112):**
 
 ```lm2
 fs\apr\file_sync(input_thefile)
@@ -4365,8 +4619,10 @@ Source: [apr_file_io.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.apr_file_t` | The file to truncate |
-| `offset` | `c.apr_off_t` | The offset to truncate to. |
+| `fp` | `@apr_file_t` | The file to truncate |
+| `offset` | `apr_off_t` | The offset to truncate to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_trunc ( apr_file_t * fp , apr_off_t offset )
@@ -4376,7 +4632,7 @@ Truncate the file's length to the specified offset The read/write file offset is
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_trunc`](../fs.lm2#L293):**
+**Call shape [`apr_file_trunc`](../fs.lm2#L453):**
 
 ```lm2
 fs\apr\file_trunc(input_fp input_offset)
@@ -4395,7 +4651,9 @@ Source: [apr_file_io.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ch` | `char` | The character to write. |
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to |
+| `thefile` | `@apr_file_t` | The file descriptor to write to |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_ungetc ( char ch , apr_file_t * thefile )
@@ -4405,7 +4663,7 @@ Put a character back onto a specified stream.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_ungetc`](../fs.lm2#L266):**
+**Call shape [`apr_file_ungetc`](../fs.lm2#L200):**
 
 ```lm2
 fs\apr\file_ungetc(input_ch input_thefile)
@@ -4423,7 +4681,9 @@ Source: [apr_file_io.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file to unlock. |
+| `thefile` | `@apr_file_t` | The file to unlock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_unlock ( apr_file_t * thefile )
@@ -4433,7 +4693,7 @@ Remove any outstanding locks on the file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_unlock`](../fs.lm2#L958):**
+**Call shape [`apr_file_unlock`](../fs.lm2#L1118):**
 
 ```lm2
 fs\apr\file_unlock(input_thefile)
@@ -4451,9 +4711,11 @@ Source: [apr_file_io.h:800](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to. |
-| `buf` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The buffer which contains the data. |
-| `nbytes` | `@c.apr_size_t` | On entry, the number of bytes to write; on exit, the number of bytes written. |
+| `thefile` | `@apr_file_t` | The file descriptor to write to. |
+| `buf` | `const_void_ptr` | The buffer which contains the data. |
+| `nbytes` | `@apr_size_t` | On entry, the number of bytes to write; on exit, the number of bytes written. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_write ( apr_file_t * thefile , const void * buf , apr_size_t * nbytes )
@@ -4466,7 +4728,7 @@ be returned.  #APR_EINTR is never returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_write`](../fs.lm2#L377):**
+**Call shape [`apr_file_write`](../fs.lm2#L507):**
 
 ```lm2
 fs\apr\file_write(input_thefile input_buf input_nbytes)
@@ -4484,10 +4746,12 @@ Source: [apr_file_io.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to. |
-| `buf` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The buffer which contains the data. |
-| `nbytes` | `c.apr_size_t` | The number of bytes to write. |
-| `bytes_written` | `@c.apr_size_t` | If non-NULL, set to the number of bytes written. |
+| `thefile` | `@apr_file_t` | The file descriptor to write to. |
+| `buf` | `const_void_ptr` | The buffer which contains the data. |
+| `nbytes` | `apr_size_t` | The number of bytes to write. |
+| `bytes_written` | `@apr_size_t` | If non-NULL, set to the number of bytes written. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_write_full ( apr_file_t * thefile , const void * buf , apr_size_t nbytes , apr_size_t * bytes_written )
@@ -4503,7 +4767,7 @@ accompanying error is _always_ returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_write_full`](../fs.lm2#L360):**
+**Call shape [`apr_file_write_full`](../fs.lm2#L490):**
 
 ```lm2
 fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
@@ -4521,10 +4785,12 @@ Source: [apr_file_io.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to. |
-| `vec` | `c.lmx_platform_extra_apr_readonly_struct_iovec_608a007639` | The array from which to get the data to write to the file. |
-| `nvec` | `c.apr_size_t` | The number of elements in the struct iovec array. This must be smaller than #APR_MAX_IOVEC_SIZE.  If it isn't, the function will fail with #APR_EINVAL. |
-| `nbytes` | `@c.apr_size_t` | The number of bytes written. |
+| `thefile` | `@apr_file_t` | The file descriptor to write to. |
+| `vec` | `@const_struct_iovec` | The array from which to get the data to write to the file. |
+| `nvec` | `apr_size_t` | The number of elements in the struct iovec array. This must be smaller than #APR_MAX_IOVEC_SIZE.  If it isn't, the function will fail with #APR_EINVAL. |
+| `nbytes` | `@apr_size_t` | The number of bytes written. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_writev ( apr_file_t * thefile , const struct iovec * vec , apr_size_t nvec , apr_size_t * nbytes )
@@ -4537,7 +4803,7 @@ operating system doesn't provide writev().
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_writev`](../fs.lm2#L329):**
+**Call shape [`apr_file_writev`](../fs.lm2#L642):**
 
 ```lm2
 fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
@@ -4555,10 +4821,12 @@ Source: [apr_file_io.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_file_t` | The file descriptor to write to. |
-| `vec` | `c.lmx_platform_extra_apr_readonly_struct_iovec_608a007639` | The array from which to get the data to write to the file. |
-| `nvec` | `c.apr_size_t` | The number of elements in the struct iovec array. This must be smaller than #APR_MAX_IOVEC_SIZE.  If it isn't, the function will fail with #APR_EINVAL. |
-| `nbytes` | `@c.apr_size_t` | The number of bytes written. |
+| `thefile` | `@apr_file_t` | The file descriptor to write to. |
+| `vec` | `@const_struct_iovec` | The array from which to get the data to write to the file. |
+| `nvec` | `apr_size_t` | The number of elements in the struct iovec array. This must be smaller than #APR_MAX_IOVEC_SIZE.  If it isn't, the function will fail with #APR_EINVAL. |
+| `nbytes` | `@apr_size_t` | The number of bytes written. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_file_writev_full ( apr_file_t * thefile , const struct iovec * vec , apr_size_t nvec , apr_size_t * nbytes )
@@ -4568,7 +4836,7 @@ Write data from iovec array to the specified file, ensuring that all of the data
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_file_writev_full`](../fs.lm2#L340):**
+**Call shape [`apr_file_writev_full`](../fs.lm2#L653):**
 
 ```lm2
 fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
@@ -4587,7 +4855,9 @@ Source: [apr_file_io.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `style` | `@int` | points to a variable which receives the encoding style flag |
-| `p` | `@c.apr_pool_t` | the pool to allocate any working storage |
+| `p` | `@apr_pool_t` | the pool to allocate any working storage |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_encoding ( int * style , apr_pool_t * p )
@@ -4597,7 +4867,7 @@ Determine the encoding used internally by the FilePath functions Use apr_os_loca
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_encoding`](../fs.lm2#L584):**
+**Call shape [`apr_filepath_encoding`](../fs.lm2#L744):**
 
 ```lm2
 fs\apr\filepath_encoding(input_style input_p)
@@ -4616,8 +4886,10 @@ Source: [apr_file_info.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `path` | `@@char` | the default path string returned |
-| `flags` | `c.apr_int32_t` | optional flag APR_FILEPATH_NATIVE to retrieve the default file path in os-native format. |
-| `p` | `@c.apr_pool_t` | the pool to allocate the default path string from |
+| `flags` | `apr_int32_t` | optional flag APR_FILEPATH_NATIVE to retrieve the default file path in os-native format. |
+| `p` | `@apr_pool_t` | the pool to allocate the default path string from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_get ( char * * path , apr_int32_t flags , apr_pool_t * p )
@@ -4627,7 +4899,7 @@ Return the default file path (for relative file names)
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_get`](../fs.lm2#L833):**
+**Call shape [`apr_filepath_get`](../fs.lm2#L993):**
 
 ```lm2
 fs\apr\filepath_get(input_path input_flags input_p)
@@ -4646,8 +4918,10 @@ Source: [apr_file_info.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `liststr` | `@@char` | the returned search path; may be NULL if `pathelts` is empty |
-| `pathelts` | `@c.apr_array_header_t` | the components of the search path |
-| `p` | `@c.apr_pool_t` | the pool to allocate the search path from |
+| `pathelts` | `@apr_array_header_t` | the components of the search path |
+| `p` | `@apr_pool_t` | the pool to allocate the search path from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_list_merge ( char * * liststr , apr_array_header_t * pathelts , apr_pool_t * p )
@@ -4657,7 +4931,7 @@ Merge a list of search path components into a single search path emtpy strings i
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_list_merge`](../fs.lm2#L871):**
+**Call shape [`apr_filepath_list_merge`](../fs.lm2#L1031):**
 
 ```lm2
 fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
@@ -4675,9 +4949,11 @@ Source: [apr_file_info.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathelts` | `@@c.apr_array_header_t` | the returned components of the search path |
-| `liststr` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the search path (e.g., <tt>getenv("PATH")</tt>) |
-| `p` | `@c.apr_pool_t` | the pool to allocate the array and path components from |
+| `pathelts` | `@@apr_array_header_t` | the returned components of the search path |
+| `liststr` | `const_char_ptr` | the search path (e.g., <tt>getenv("PATH")</tt>) |
+| `p` | `@apr_pool_t` | the pool to allocate the array and path components from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_list_split ( apr_array_header_t * * pathelts , const char * liststr , apr_pool_t * p )
@@ -4687,7 +4963,7 @@ Split a search path into separate components empty path components do not become
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_list_split`](../fs.lm2#L615):**
+**Call shape [`apr_filepath_list_split`](../fs.lm2#L775):**
 
 ```lm2
 fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
@@ -4706,10 +4982,12 @@ Source: [apr_file_info.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `newpath` | `@@char` | the merged paths returned |
-| `rootpath` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the root file path (NULL uses the current working path) |
-| `addpath` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the path to add to the root path |
-| `flags` | `c.apr_int32_t` | the desired APR_FILEPATH_ rules to apply when merging |
-| `p` | `@c.apr_pool_t` | the pool to allocate the new path string from |
+| `rootpath` | `const_char_ptr` | the root file path (NULL uses the current working path) |
+| `addpath` | `const_char_ptr` | the path to add to the root path |
+| `flags` | `apr_int32_t` | the desired APR_FILEPATH_ rules to apply when merging |
+| `p` | `@apr_pool_t` | the pool to allocate the new path string from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_merge ( char * * newpath , const char * rootpath , const char * addpath , apr_int32_t flags , apr_pool_t * p )
@@ -4719,7 +4997,7 @@ Merge additional file path onto the previously processed rootpath if the flag AP
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_merge`](../fs.lm2#L855):**
+**Call shape [`apr_filepath_merge`](../fs.lm2#L1015):**
 
 ```lm2
 fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
@@ -4737,7 +5015,9 @@ Source: [apr_file_info.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pathname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The path to get the final element of |
+| `pathname` | `const_char_ptr` | The path to get the final element of |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_filepath_name_get ( const char * pathname )
@@ -4753,7 +5033,7 @@ For example:
 
 **Result:** the final element of the path
 
-**Call shape [`apr_filepath_name_get`](../text.lm2#L73):**
+**Call shape [`apr_filepath_name_get`](../text.lm2#L202):**
 
 ```lm2
 text\apr\filepath_name_get(input_pathname)
@@ -4771,10 +5051,12 @@ Source: [apr_lib.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rootpath` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | the root file path returned with APR_SUCCESS or APR_EINCOMPLETE |
-| `filepath` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | the pathname to parse for its root component |
-| `flags` | `c.apr_int32_t` | the desired rules to apply, from  APR_FILEPATH_NATIVE    Use native path separators (e.g. '\' on Win32) APR_FILEPATH_TRUENAME  Tests that the root exists, and makes it proper |
-| `p` | `@c.apr_pool_t` | the pool to allocate the new path string from |
+| `rootpath` | `const_char_ptr_ptr` | the root file path returned with APR_SUCCESS or APR_EINCOMPLETE |
+| `filepath` | `const_char_ptr_ptr` | the pathname to parse for its root component |
+| `flags` | `apr_int32_t` | the desired rules to apply, from  APR_FILEPATH_NATIVE    Use native path separators (e.g. '\' on Win32) APR_FILEPATH_TRUENAME  Tests that the root exists, and makes it proper |
+| `p` | `@apr_pool_t` | the pool to allocate the new path string from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_root ( const char * * rootpath , const char * * filepath , apr_int32_t flags , apr_pool_t * p )
@@ -4784,7 +5066,7 @@ Extract the rootpath from the given filepath on return, filepath points to the f
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_root`](../fs.lm2#L41):**
+**Call shape [`apr_filepath_root`](../fs.lm2#L354):**
 
 ```lm2
 fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
@@ -4802,8 +5084,10 @@ Source: [apr_file_info.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | the default path returned |
-| `p` | `@c.apr_pool_t` | the pool to allocate any working storage |
+| `path` | `const_char_ptr` | the default path returned |
+| `p` | `@apr_pool_t` | the pool to allocate any working storage |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_filepath_set ( const char * path , apr_pool_t * p )
@@ -4813,7 +5097,7 @@ Set the default file path (for relative file names)
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_filepath_set`](../fs.lm2#L226):**
+**Call shape [`apr_filepath_set`](../fs.lm2#L406):**
 
 ```lm2
 fs\apr\filepath_set(input_path input_p)
@@ -4831,9 +5115,11 @@ Source: [apr_file_info.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The pattern to match to |
-| `strings` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string we are trying to match |
+| `pattern` | `const_char_ptr` | The pattern to match to |
+| `strings` | `const_char_ptr` | The string we are trying to match |
 | `flags` | `int` | flags to use in the match.  Bitwise OR of:  APR_FNM_NOESCAPE       Disable backslash escaping APR_FNM_PATHNAME       Slash must be matched by slash APR_FNM_PERIOD         Period must be matched by period APR_FNM_CASE_BLIND     Compare characters case-insensitively. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_fnmatch ( const char * pattern , const char * strings , int flags )
@@ -4879,7 +5165,7 @@ just find a substring matching the pattern.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_fnmatch`](../text.lm2#L199):**
+**Call shape [`apr_fnmatch`](../text.lm2#L318):**
 
 ```lm2
 text\apr\fnmatch(input_pattern input_strings input_flags)
@@ -4897,7 +5183,9 @@ Source: [apr_fnmatch.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pattern` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The pattern to search for glob characters. |
+| `pattern` | `const_char_ptr` | The pattern to search for glob characters. |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_fnmatch_test ( const char * pattern )
@@ -4907,7 +5195,7 @@ Determine if the given pattern is a regular expression.
 
 **Result:** non-zero if pattern has any glob characters in it
 
-**Call shape [`apr_fnmatch_test`](../text.lm2#L84):**
+**Call shape [`apr_fnmatch_test`](../text.lm2#L213):**
 
 ```lm2
 text\apr\fnmatch_test(input_pattern)
@@ -4925,8 +5213,10 @@ Source: [apr_fnmatch.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_unsigned_char_b2c5dab051` | Buffer to fill with random bytes |
-| `length` | `c.apr_size_t` | Length of buffer in bytes |
+| `buf` | `@uchar` | Buffer to fill with random bytes |
+| `length` | `apr_size_t` | Length of buffer in bytes |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_generate_random_bytes ( unsigned char * buf , apr_size_t length )
@@ -4936,7 +5226,7 @@ Generate random bytes.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_generate_random_bytes`](../os.lm2#L192):**
+**Call shape [`apr_generate_random_bytes`](../os.lm2#L1405):**
 
 ```lm2
 os\apr\generate_random_bytes(input_buf input_length)
@@ -4956,7 +5246,9 @@ Source: [apr_general.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54
 |---|---|---|
 | `buf` | `@char` | A buffer to store the hostname in. |
 | `len` | `int` | The maximum length of the hostname that can be stored in the buffer provided.  The suggested length is APRMAXHOSTLEN + 1. |
-| `cont` | `@c.apr_pool_t` | The pool to use. |
+| `cont` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_gethostname ( char * buf , int len , apr_pool_t * cont )
@@ -4966,7 +5258,7 @@ Get name of the current machine If the buffer was not large enough, an error wil
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_gethostname`](../net.lm2#L525):**
+**Call shape [`apr_gethostname`](../net.lm2#L670):**
 
 ```lm2
 net\apr\gethostname(input_buf input_len input_cont)
@@ -4985,8 +5277,10 @@ Source: [apr_network_io.h:519](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `hostname` | `@@char` | The hostname. |
-| `sa` | `@c.apr_sockaddr_t` | The apr_sockaddr_t. |
-| `flags` | `c.apr_int32_t` | Special processing flags. |
+| `sa` | `@apr_sockaddr_t` | The apr_sockaddr_t. |
+| `flags` | `apr_int32_t` | Special processing flags. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_getnameinfo ( char * * hostname , apr_sockaddr_t * sa , apr_int32_t flags )
@@ -4996,7 +5290,7 @@ Look up the host name from an apr_sockaddr_t. Results can vary significantly bet
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_getnameinfo`](../net.lm2#L679):**
+**Call shape [`apr_getnameinfo`](../net.lm2#L844):**
 
 ```lm2
 net\apr\getnameinfo(input_hostname input_sa input_flags)
@@ -5014,10 +5308,12 @@ Source: [apr_network_io.h:471](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `os` | `@c.apr_getopt_t` | The apr_opt_t structure returned by apr_getopt_init() |
-| `opts` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | A string of characters that are acceptable options to the program.  Characters followed by ":" are required to have an option associated |
+| `os` | `@apr_getopt_t` | The apr_opt_t structure returned by apr_getopt_init() |
+| `opts` | `const_char_ptr` | A string of characters that are acceptable options to the program.  Characters followed by ":" are required to have an option associated |
 | `option_ch` | `@char` | The next option character parsed |
-| `option_arg` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | The argument following the option character: |
+| `option_arg` | `const_char_ptr_ptr` | The argument following the option character: |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_getopt ( apr_getopt_t * os , const char * opts , char * option_ch , const char * * option_arg )
@@ -5032,7 +5328,7 @@ APR_BADCH    --  Found a bad option character
 APR_BADARG   --  No argument followed the option flag
 APR_SUCCESS  --  The next option was found.
 
-**Call shape [`apr_getopt`](../text.lm2#L403):**
+**Call shape [`apr_getopt`](../text.lm2#L501):**
 
 ```lm2
 text\apr\getopt(input_os input_opts input_option_ch input_option_arg)
@@ -5050,10 +5346,12 @@ Source: [apr_getopt.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `os` | `@@c.apr_getopt_t` | The options structure created for apr_getopt() |
-| `cont` | `@c.apr_pool_t` | The pool to operate on |
+| `os` | `@@apr_getopt_t` | The options structure created for apr_getopt() |
+| `cont` | `@apr_pool_t` | The pool to operate on |
 | `argc` | `int` | The number of arguments to parse |
-| `argv` | `c.lmx_platform_extra_apr_readonly_char_const_15015ce15a` | The array of arguments to parse |
+| `argv` | `const_char_ptr_const_ptr` | The array of arguments to parse |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_getopt_init ( apr_getopt_t * * os , apr_pool_t * cont , int argc , const char * const * argv )
@@ -5063,7 +5361,7 @@ Initialize the arguments for parsing by apr_getopt(). Arguments 3 and 4 are most
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_getopt_init`](../text.lm2#L1092):**
+**Call shape [`apr_getopt_init`](../text.lm2#L1217):**
 
 ```lm2
 text\apr\getopt_init(input_os input_cont input_argc input_argv)
@@ -5081,10 +5379,12 @@ Source: [apr_getopt.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `os` | `@c.apr_getopt_t` | The apr_getopt_t structure created by apr_getopt_init() |
-| `opts` | `c.lmx_platform_extra_apr_readonly_apr_getopt_option_t_a525c39d70` | A pointer to a list of apr_getopt_option_t structures, which can be initialized with { "name", optch, has_args }.  has_args is nonzero if the option requires an argument.  A structure with an optch value of 0 terminates the list. |
+| `os` | `@apr_getopt_t` | The apr_getopt_t structure created by apr_getopt_init() |
+| `opts` | `@const_apr_getopt_option_t` | A pointer to a list of apr_getopt_option_t structures, which can be initialized with { "name", optch, has_args }.  has_args is nonzero if the option requires an argument.  A structure with an optch value of 0 terminates the list. |
 | `option_ch` | `@int` | Receives the value of "optch" from the apr_getopt_option_t structure corresponding to the next option matched. |
-| `option_arg` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | Receives the argument following the option, if any. |
+| `option_arg` | `const_char_ptr_ptr` | Receives the argument following the option, if any. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_getopt_long ( apr_getopt_t * os , const apr_getopt_option_t * opts , int * option_ch , const char * * option_arg )
@@ -5105,7 +5405,7 @@ os->err is set to 0.  If os->interleave is set to nonzero, options can come
 after arguments, and os->argv will be permuted to leave non-option arguments
 at the end (the original argv is unaffected).
 
-**Call shape [`apr_getopt_long`](../text.lm2#L382):**
+**Call shape [`apr_getopt_long`](../text.lm2#L528):**
 
 ```lm2
 text\apr\getopt_long(input_os input_opts input_option_ch input_option_arg)
@@ -5123,8 +5423,10 @@ Source: [apr_getopt.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sockaddr` | `@c.apr_sockaddr_t` | The apr_sockaddr_t that will have its port set |
-| `servname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The name of the service you wish to use |
+| `sockaddr` | `@apr_sockaddr_t` | The apr_sockaddr_t that will have its port set |
+| `servname` | `const_char_ptr` | The name of the service you wish to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_getservbyname ( apr_sockaddr_t * sockaddr , const char * servname )
@@ -5134,7 +5436,7 @@ Given an apr_sockaddr_t and a service name, set the port for the service
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_getservbyname`](../net.lm2#L102):**
+**Call shape [`apr_getservbyname`](../net.lm2#L247):**
 
 ```lm2
 net\apr\getservbyname(input_sockaddr input_servname)
@@ -5152,8 +5454,10 @@ Source: [apr_network_io.h:812](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `left` | `c.apr_gid_t` | One gid to test |
-| `right` | `c.apr_gid_t` | Another gid to test |
+| `left` | `apr_gid_t` | One gid to test |
+| `right` | `apr_gid_t` | Another gid to test |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_gid_compare ( apr_gid_t left , apr_gid_t right )
@@ -5164,7 +5468,7 @@ Compare two group identifiers for equality. This function is available only if A
 **Result:** APR_SUCCESS if the apr_gid_t structures identify the same group,
 APR_EMISMATCH if not, APR_BADARG if an apr_gid_t is invalid.
 
-**Call shape [`apr_gid_compare`](../os.lm2#L27):**
+**Call shape [`apr_gid_compare`](../os.lm2#L77):**
 
 ```lm2
 os\apr\gid_compare(input_left input_right)
@@ -5182,9 +5486,11 @@ Source: [apr_user.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `groupid` | `@c.apr_gid_t` | Pointer to the group id (on output) |
-| `groupname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The group name to look up |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the string |
+| `groupid` | `@apr_gid_t` | Pointer to the group id (on output) |
+| `groupname` | `const_char_ptr` | The group name to look up |
+| `p` | `@apr_pool_t` | The pool from which to allocate the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_gid_get ( apr_gid_t * groupid , const char * groupname , apr_pool_t * p )
@@ -5194,7 +5500,7 @@ Get the groupid for a specified group name This function is available only if AP
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_gid_get`](../os.lm2#L237):**
+**Call shape [`apr_gid_get`](../os.lm2#L556):**
 
 ```lm2
 os\apr\gid_get(input_groupid input_groupname input_p)
@@ -5213,8 +5519,10 @@ Source: [apr_user.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `groupname` | `@@char` | Pointer to new string containing group name (on output) |
-| `groupid` | `c.apr_gid_t` | The groupid |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the string |
+| `groupid` | `apr_gid_t` | The groupid |
+| `p` | `@apr_pool_t` | The pool from which to allocate the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_gid_name_get ( char * * groupname , apr_gid_t groupid , apr_pool_t * p )
@@ -5224,7 +5532,7 @@ Get the group name for a specified groupid This function is available only if AP
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_gid_name_get`](../os.lm2#L1029):**
+**Call shape [`apr_gid_name_get`](../os.lm2#L1348):**
 
 ```lm2
 os\apr\gid_name_get(input_groupname input_groupid input_p)
@@ -5242,9 +5550,11 @@ Source: [apr_user.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@@c.apr_global_mutex_t` | The newly re-opened mutex structure. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | A file name to use if the mutex mechanism requires one.  This argument should always be provided.  The mutex code itself will determine if it should be used.  This filename should be the same one that was passed to apr_global_mutex_create(). |
-| `pool` | `@c.apr_pool_t` | The pool to operate on. |
+| `mutex` | `@@apr_global_mutex_t` | The newly re-opened mutex structure. |
+| `fname` | `const_char_ptr` | A file name to use if the mutex mechanism requires one.  This argument should always be provided.  The mutex code itself will determine if it should be used.  This filename should be the same one that was passed to apr_global_mutex_create(). |
+| `pool` | `@apr_pool_t` | The pool to operate on. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_child_init ( apr_global_mutex_t * * mutex , const char * fname , apr_pool_t * pool )
@@ -5254,7 +5564,7 @@ Re-open a mutex in a child process. This function must be called to maintain por
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_global_mutex_child_init`](../os.lm2#L7623):**
+**Call shape [`apr_global_mutex_child_init`](../os.lm2#L9312):**
 
 ```lm2
 os\thread\apr\global_mutex_child_init(input_mutex input_fname input_pool)
@@ -5272,10 +5582,12 @@ Source: [apr_global_mutex.h:81](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@@c.apr_global_mutex_t` | the memory address where the newly created mutex will be stored. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | A file name to use if the lock mechanism requires one.  This argument should always be provided.  The lock code itself will determine if it should be used. |
-| `mech` | `c.apr_lockmech_e` | The mechanism to use for the interprocess lock, if any; one of  APR_LOCK_FCNTL APR_LOCK_FLOCK APR_LOCK_SYSVSEM APR_LOCK_POSIXSEM APR_LOCK_PROC_PTHREAD APR_LOCK_DEFAULT     pick the default mechanism for the platform APR_LOCK_DEFAULT_TIMED pick the default timed mechanism |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the mutex. |
+| `mutex` | `@@apr_global_mutex_t` | the memory address where the newly created mutex will be stored. |
+| `fname` | `const_char_ptr` | A file name to use if the lock mechanism requires one.  This argument should always be provided.  The lock code itself will determine if it should be used. |
+| `mech` | `apr_lockmech_e` | The mechanism to use for the interprocess lock, if any; one of  APR_LOCK_FCNTL APR_LOCK_FLOCK APR_LOCK_SYSVSEM APR_LOCK_POSIXSEM APR_LOCK_PROC_PTHREAD APR_LOCK_DEFAULT     pick the default mechanism for the platform APR_LOCK_DEFAULT_TIMED pick the default timed mechanism |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the mutex. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_create ( apr_global_mutex_t * * mutex , const char * fname , apr_lockmech_e mech , apr_pool_t * pool )
@@ -5288,7 +5600,7 @@ Create and initialize a mutex that can be used to synchronize both processes and
 warning: Check APR_HAS_foo_SERIALIZE defines to see if the platform supports
 APR_LOCK_foo.  Only APR_LOCK_DEFAULT is portable.
 
-**Call shape [`apr_global_mutex_create`](../os.lm2#L7645):**
+**Call shape [`apr_global_mutex_create`](../os.lm2#L9294):**
 
 ```lm2
 os\thread\apr\global_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -5306,7 +5618,9 @@ Source: [apr_global_mutex.h:51](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex to destroy. |
+| `mutex` | `@apr_global_mutex_t` | the mutex to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_destroy ( apr_global_mutex_t * mutex )
@@ -5316,7 +5630,7 @@ Destroy the mutex and free the memory associated with the lock.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_global_mutex_destroy`](../os.lm2#L7867):**
+**Call shape [`apr_global_mutex_destroy`](../os.lm2#L9728):**
 
 ```lm2
 os\thread\apr\global_mutex_destroy(input_mutex)
@@ -5334,7 +5648,9 @@ Source: [apr_global_mutex.h:130](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex on which to acquire the lock. |
+| `mutex` | `@apr_global_mutex_t` | the mutex on which to acquire the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_lock ( apr_global_mutex_t * mutex )
@@ -5344,7 +5660,7 @@ Acquire the lock for the given mutex. If the mutex is already locked, the curren
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_global_mutex_lock`](../os.lm2#L7874):**
+**Call shape [`apr_global_mutex_lock`](../os.lm2#L9735):**
 
 ```lm2
 os\thread\apr\global_mutex_lock(input_mutex)
@@ -5362,7 +5678,9 @@ Source: [apr_global_mutex.h:97](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | — |
+| `mutex` | `@apr_global_mutex_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_global_mutex_lockfile ( apr_global_mutex_t * mutex )
@@ -5372,7 +5690,7 @@ Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use 
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_global_mutex_lockfile`](../os.lm2#L7898):**
+**Call shape [`apr_global_mutex_lockfile`](../os.lm2#L9759):**
 
 ```lm2
 os\thread\apr\global_mutex_lockfile(input_mutex)
@@ -5390,7 +5708,9 @@ Source: [apr_global_mutex.h:136](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex to get the mechanism from. |
+| `mutex` | `@apr_global_mutex_t` | the mutex to get the mechanism from. |
+
+**LMX result type:** `apr_lockmech_e`.
 
 ```c
 APR_DECLARE ( apr_lockmech_e ) apr_global_mutex_mech ( apr_global_mutex_t * mutex )
@@ -5400,7 +5720,7 @@ Get the mechanism of the mutex, as it relates to the actual method used for the 
 
 **Native result:** `apr_lockmech_e`.
 
-**Call shape [`apr_global_mutex_mech`](../os.lm2#L7857):**
+**Call shape [`apr_global_mutex_mech`](../os.lm2#L9718):**
 
 ```lm2
 os\thread\apr\global_mutex_mech(input_mutex)
@@ -5418,7 +5738,9 @@ Source: [apr_global_mutex.h:142](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex to get the mechanism's name from. |
+| `mutex` | `@apr_global_mutex_t` | the mutex to get the mechanism's name from. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_global_mutex_name ( apr_global_mutex_t * mutex )
@@ -5428,7 +5750,7 @@ Get the mechanism's name of the mutex, as it relates to the actual method used f
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_global_mutex_name`](../os.lm2#L7905):**
+**Call shape [`apr_global_mutex_name`](../os.lm2#L9766):**
 
 ```lm2
 os\thread\apr\global_mutex_name(input_mutex)
@@ -5446,8 +5768,10 @@ Source: [apr_global_mutex.h:149](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex on which to attempt the lock acquiring. |
-| `timeout` | `c.apr_interval_time_t` | the relative timeout (microseconds). |
+| `mutex` | `@apr_global_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `timeout` | `apr_interval_time_t` | the relative timeout (microseconds). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_timedlock ( apr_global_mutex_t * mutex , apr_interval_time_t timeout )
@@ -5460,7 +5784,7 @@ Attempt to acquire the lock for the given mutex until timeout expires. If the ac
 note: A negative or nul timeout means immediate attempt, returning
 APR_TIMEUP without blocking if it the lock is already acquired.
 
-**Call shape [`apr_global_mutex_timedlock`](../os.lm2#L7087):**
+**Call shape [`apr_global_mutex_timedlock`](../os.lm2#L8754):**
 
 ```lm2
 os\thread\apr\global_mutex_timedlock(input_mutex input_timeout)
@@ -5478,7 +5802,9 @@ Source: [apr_global_mutex.h:113](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `mutex` | `@apr_global_mutex_t` | the mutex on which to attempt the lock acquiring. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_trylock ( apr_global_mutex_t * mutex )
@@ -5488,7 +5814,7 @@ Attempt to acquire the lock for the given mutex. If the mutex has already been a
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_global_mutex_trylock`](../os.lm2#L7882):**
+**Call shape [`apr_global_mutex_trylock`](../os.lm2#L9743):**
 
 ```lm2
 os\thread\apr\global_mutex_trylock(input_mutex)
@@ -5506,7 +5832,9 @@ Source: [apr_global_mutex.h:104](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_global_mutex_t` | the mutex from which to release the lock. |
+| `mutex` | `@apr_global_mutex_t` | the mutex from which to release the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_global_mutex_unlock ( apr_global_mutex_t * mutex )
@@ -5516,7 +5844,7 @@ Release the lock for the given mutex.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_global_mutex_unlock`](../os.lm2#L7888):**
+**Call shape [`apr_global_mutex_unlock`](../os.lm2#L9749):**
 
 ```lm2
 os\thread\apr\global_mutex_unlock(input_mutex)
@@ -5534,7 +5862,7 @@ Source: [apr_global_mutex.h:124](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.apr_hash_t` | The hash table |
+| `ht` | `@apr_hash_t` | The hash table |
 
 ```c
 APR_DECLARE ( void ) apr_hash_clear ( apr_hash_t * ht )
@@ -5544,7 +5872,7 @@ Clear any key/value pairs in the hash table.
 
 **Native result:** `void`.
 
-**Call shape [`apr_hash_clear`](../seq.lm2#L601):**
+**Call shape [`apr_hash_clear`](../seq.lm2#L697):**
 
 ```lm2
 seq\apr\hash_clear(input_ht)
@@ -5562,8 +5890,10 @@ Source: [apr_hash.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool from which to allocate the new hash table |
-| `h` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The hash table to clone |
+| `pool` | `@apr_pool_t` | The pool from which to allocate the new hash table |
+| `h` | `@const_apr_hash_t` | The hash table to clone |
+
+**LMX result type:** `@apr_hash_t`.
 
 ```c
 APR_DECLARE ( apr_hash_t * ) apr_hash_copy ( apr_pool_t * pool , const apr_hash_t * h )
@@ -5573,7 +5903,7 @@ Make a copy of a hash table Makes a shallow copy
 
 **Result:** The hash table just created
 
-**Call shape [`apr_hash_copy`](../seq.lm2#L237):**
+**Call shape [`apr_hash_copy`](../seq.lm2#L365):**
 
 ```lm2
 seq\apr\hash_copy(input_pool input_h)
@@ -5591,7 +5921,9 @@ Source: [apr_hash.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.apr_hash_t` | The hash table |
+| `ht` | `@apr_hash_t` | The hash table |
+
+**LMX result type:** `uint`.
 
 ```c
 APR_DECLARE ( unsigned int ) apr_hash_count ( apr_hash_t * ht )
@@ -5601,7 +5933,7 @@ Get the number of key/value pairs in the hash table.
 
 **Result:** The number of key/value pairs in the hash table.
 
-**Call shape [`apr_hash_count`](../seq.lm2#L592):**
+**Call shape [`apr_hash_count`](../seq.lm2#L688):**
 
 ```lm2
 seq\apr\hash_count(input_ht)
@@ -5619,9 +5951,11 @@ Source: [apr_hash.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `@c.apr_hash_do_callback_fn_t` | The function to run |
+| `comp` | `@apr_hash_do_callback_fn_t` | The function to run |
 | `rec` | `@` | The data to pass as the first argument to the function |
-| `ht` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The hash table to iterate over |
+| `ht` | `@const_apr_hash_t` | The hash table to iterate over |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_hash_do ( apr_hash_do_callback_fn_t * comp , void * rec , const apr_hash_t * ht )
@@ -5634,7 +5968,7 @@ iterations returned non-zero
 
 see: apr_hash_do_callback_fn_t
 
-**Call shape [`apr_hash_do`](../seq.lm2#L101):**
+**Call shape [`apr_hash_do`](../seq.lm2#L182):**
 
 ```lm2
 seq\apr\hash_do(input_comp input_rec input_ht)
@@ -5652,8 +5986,10 @@ Source: [apr_hash.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the apr_hash_index_t iterator. If this pool is NULL, then an internal, non-thread-safe iterator is used. |
-| `ht` | `@c.apr_hash_t` | The hash table |
+| `p` | `@apr_pool_t` | The pool to allocate the apr_hash_index_t iterator. If this pool is NULL, then an internal, non-thread-safe iterator is used. |
+| `ht` | `@apr_hash_t` | The hash table |
+
+**LMX result type:** `@apr_hash_index_t`.
 
 ```c
 APR_DECLARE ( apr_hash_index_t * ) apr_hash_first ( apr_pool_t * p , apr_hash_t * ht )
@@ -5683,7 +6019,7 @@ int sum_values(apr_pool_t *p, apr_hash_t *ht)
 
 Example included in the pinned source documentation; not executed here.
 
-**Call shape [`apr_hash_first`](../seq.lm2#L381):**
+**Call shape [`apr_hash_first`](../seq.lm2#L293):**
 
 ```lm2
 seq\apr\hash_first(input_p input_ht)
@@ -5701,9 +6037,11 @@ Source: [apr_hash.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.apr_hash_t` | The hash table |
-| `key` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | Pointer to the key |
-| `klen` | `c.apr_ssize_t` | Length of the key. Can be APR_HASH_KEY_STRING to use the string length. |
+| `ht` | `@apr_hash_t` | The hash table |
+| `key` | `const_void_ptr` | Pointer to the key |
+| `klen` | `apr_ssize_t` | Length of the key. Can be APR_HASH_KEY_STRING to use the string length. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_hash_get ( apr_hash_t * ht , const void * key , apr_ssize_t klen )
@@ -5713,7 +6051,7 @@ Look up the value associated with a key in a hash table.
 
 **Result:** Returns NULL if the key is not present.
 
-**Call shape [`apr_hash_get`](../seq.lm2#L134):**
+**Call shape [`apr_hash_get`](../seq.lm2#L215):**
 
 ```lm2
 seq\apr\hash_get(input_ht input_key input_klen)
@@ -5731,7 +6069,9 @@ Source: [apr_hash.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool to allocate the hash table out of |
+| `pool` | `@apr_pool_t` | The pool to allocate the hash table out of |
+
+**LMX result type:** `@apr_hash_t`.
 
 ```c
 APR_DECLARE ( apr_hash_t * ) apr_hash_make ( apr_pool_t * pool )
@@ -5741,7 +6081,7 @@ Create a hash table.
 
 **Result:** The hash table just created
 
-**Call shape [`apr_hash_make`](../seq.lm2#L613):**
+**Call shape [`apr_hash_make`](../seq.lm2#L709):**
 
 ```lm2
 seq\apr\hash_make(input_pool)
@@ -5759,8 +6099,10 @@ Source: [apr_hash.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool to allocate the hash table out of |
-| `hash_func` | `c.apr_hashfunc_t` | A custom hash function. |
+| `pool` | `@apr_pool_t` | The pool to allocate the hash table out of |
+| `hash_func` | `apr_hashfunc_t` | A custom hash function. |
+
+**LMX result type:** `@apr_hash_t`.
 
 ```c
 APR_DECLARE ( apr_hash_t * ) apr_hash_make_custom ( apr_pool_t * pool , apr_hashfunc_t hash_func )
@@ -5770,7 +6112,7 @@ Create a hash table with a custom hash function
 
 **Result:** The hash table just created
 
-**Call shape [`apr_hash_make_custom`](../seq.lm2#L165):**
+**Call shape [`apr_hash_make_custom`](../seq.lm2#L246):**
 
 ```lm2
 seq\apr\hash_make_custom(input_pool input_hash_func)
@@ -5788,11 +6130,13 @@ Source: [apr_hash.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to use for the new hash table |
-| `h1` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The first of the tables to merge |
-| `h2` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The second of the tables to merge |
-| `merger` | `c.lmx_platform_extra_apr_void_apr_pool_t_p_readonly_void_key_apr_ssize_t__ea7c2252a4` | A callback function to merge values, or NULL to make values from h1 override values from h2 (same semantics as apr_hash_overlay()) |
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | Client data to pass to the merger function |
+| `p` | `@apr_pool_t` | The pool to use for the new hash table |
+| `h1` | `@const_apr_hash_t` | The first of the tables to merge |
+| `h2` | `@const_apr_hash_t` | The second of the tables to merge |
+| `merger` | `apr_hash_merge_merger_callback` | A callback function to merge values, or NULL to make values from h1 override values from h2 (same semantics as apr_hash_overlay()) |
+| `data` | `const_void_ptr` | Client data to pass to the merger function |
+
+**LMX result type:** `@apr_hash_t`.
 
 ```c
 APR_DECLARE ( apr_hash_t * ) apr_hash_merge ( apr_pool_t * p , const apr_hash_t * h1 , const apr_hash_t * h2 , void * ( * merger ) ( apr_pool_t * p , const void * key , apr_ssize_t klen , const void * h1_val , const void * h2_val , const void * data ) , const void * data )
@@ -5802,7 +6146,7 @@ Merge two hash tables into one new hash table. If the same key is present in bot
 
 **Result:** A new hash table containing all of the data from the two passed in
 
-**Call shape [`apr_hash_merge`](../seq.lm2#L261):**
+**Call shape [`apr_hash_merge`](../seq.lm2#L406):**
 
 ```lm2
 seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
@@ -5820,7 +6164,9 @@ Source: [apr_hash.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hi` | `@c.apr_hash_index_t` | The iteration state |
+| `hi` | `@apr_hash_index_t` | The iteration state |
+
+**LMX result type:** `@apr_hash_index_t`.
 
 ```c
 APR_DECLARE ( apr_hash_index_t * ) apr_hash_next ( apr_hash_index_t * hi )
@@ -5831,7 +6177,7 @@ Continue iterating over the entries in a hash table.
 **Result:** a pointer to the updated iteration state.  NULL if there are no more
 entries.
 
-**Call shape [`apr_hash_next`](../seq.lm2#L547):**
+**Call shape [`apr_hash_next`](../seq.lm2#L643):**
 
 ```lm2
 seq\apr\hash_next(input_hi)
@@ -5849,9 +6195,11 @@ Source: [apr_hash.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to use for the new hash table |
-| `overlay` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The table to add to the initial table |
-| `base` | `c.lmx_platform_extra_apr_readonly_apr_hash_t_2cc78049bf` | The table that represents the initial values of the new table |
+| `p` | `@apr_pool_t` | The pool to use for the new hash table |
+| `overlay` | `@const_apr_hash_t` | The table to add to the initial table |
+| `base` | `@const_apr_hash_t` | The table that represents the initial values of the new table |
+
+**LMX result type:** `@apr_hash_t`.
 
 ```c
 APR_DECLARE ( apr_hash_t * ) apr_hash_overlay ( apr_pool_t * p , const apr_hash_t * overlay , const apr_hash_t * base )
@@ -5861,7 +6209,7 @@ Merge two hash tables into one new hash table. The values of the overlay hash ov
 
 **Result:** A new hash table containing all of the data from the two passed in
 
-**Call shape [`apr_hash_overlay`](../seq.lm2#L278):**
+**Call shape [`apr_hash_overlay`](../seq.lm2#L382):**
 
 ```lm2
 seq\apr\hash_overlay(input_p input_overlay input_base)
@@ -5879,10 +6227,10 @@ Source: [apr_hash.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ht` | `@c.apr_hash_t` | The hash table |
-| `key` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | Pointer to the key |
-| `klen` | `c.apr_ssize_t` | Length of the key. Can be APR_HASH_KEY_STRING to use the string length. |
-| `val` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | Value to associate with the key |
+| `ht` | `@apr_hash_t` | The hash table |
+| `key` | `const_void_ptr` | Pointer to the key |
+| `klen` | `apr_ssize_t` | Length of the key. Can be APR_HASH_KEY_STRING to use the string length. |
+| `val` | `const_void_ptr` | Value to associate with the key |
 
 ```c
 APR_DECLARE ( void ) apr_hash_set ( apr_hash_t * ht , const void * key , apr_ssize_t klen , const void * val )
@@ -5892,7 +6240,7 @@ Associate a value with a key in a hash table. If the value is NULL the hash entr
 
 **Native result:** `void`.
 
-**Call shape [`apr_hash_set`](../seq.lm2#L151):**
+**Call shape [`apr_hash_set`](../seq.lm2#L232):**
 
 ```lm2
 seq\apr\hash_set(input_ht input_key input_klen input_val)
@@ -5910,9 +6258,9 @@ Source: [apr_hash.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hi` | `@c.apr_hash_index_t` | The iteration state |
-| `key` | `c.lmx_platform_extra_apr_readonly_void_22ee3f3c53` | Return pointer for the pointer to the key. |
-| `klen` | `@c.apr_ssize_t` | Return pointer for the key length. |
+| `hi` | `@apr_hash_index_t` | The iteration state |
+| `key` | `const_void_ptr_ptr` | Return pointer for the pointer to the key. |
+| `klen` | `@apr_ssize_t` | Return pointer for the key length. |
 | `val` | `@@` | Return pointer for the associated value. |
 
 ```c
@@ -5923,7 +6271,7 @@ Get the current entry's details from the iteration state. The return pointers sh
 
 **Native result:** `void`.
 
-**Call shape [`apr_hash_this`](../seq.lm2#L118):**
+**Call shape [`apr_hash_this`](../seq.lm2#L199):**
 
 ```lm2
 seq\apr\hash_this(input_hi input_key input_klen input_val)
@@ -5941,7 +6289,9 @@ Source: [apr_hash.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hi` | `@c.apr_hash_index_t` | The iteration state |
+| `hi` | `@apr_hash_index_t` | The iteration state |
+
+**LMX result type:** `const_void_ptr`.
 
 ```c
 APR_DECLARE ( const void * ) apr_hash_this_key ( apr_hash_index_t * hi )
@@ -5951,7 +6301,7 @@ Get the current entry's key from the iteration state.
 
 **Result:** The pointer to the key
 
-**Call shape [`apr_hash_this_key`](../seq.lm2#L569):**
+**Call shape [`apr_hash_this_key`](../seq.lm2#L665):**
 
 ```lm2
 seq\apr\hash_this_key(input_hi)
@@ -5969,7 +6319,9 @@ Source: [apr_hash.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hi` | `@c.apr_hash_index_t` | The iteration state |
+| `hi` | `@apr_hash_index_t` | The iteration state |
+
+**LMX result type:** `apr_ssize_t`.
 
 ```c
 APR_DECLARE ( apr_ssize_t ) apr_hash_this_key_len ( apr_hash_index_t * hi )
@@ -5979,7 +6331,7 @@ Get the current entry's key length from the iteration state.
 
 **Result:** The key length
 
-**Call shape [`apr_hash_this_key_len`](../seq.lm2#L558):**
+**Call shape [`apr_hash_this_key_len`](../seq.lm2#L654):**
 
 ```lm2
 seq\apr\hash_this_key_len(input_hi)
@@ -5997,7 +6349,9 @@ Source: [apr_hash.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hi` | `@c.apr_hash_index_t` | The iteration state |
+| `hi` | `@apr_hash_index_t` | The iteration state |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_hash_this_val ( apr_hash_index_t * hi )
@@ -6007,7 +6361,7 @@ Get the current entry's value from the iteration state.
 
 **Result:** The pointer to the value
 
-**Call shape [`apr_hash_this_val`](../seq.lm2#L580):**
+**Call shape [`apr_hash_this_val`](../seq.lm2#L676):**
 
 ```lm2
 seq\apr\hash_this_val(input_hi)
@@ -6025,8 +6379,10 @@ Source: [apr_hash.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `klen` | `@c.apr_ssize_t` | — |
+| `key` | `const_char_ptr` | — |
+| `klen` | `@apr_ssize_t` | — |
+
+**LMX result type:** `uint`.
 
 ```c
 APR_DECLARE_NONSTD ( unsigned int ) apr_hashfunc_default ( const char * key , apr_ssize_t * klen )
@@ -6036,7 +6392,7 @@ The default hash function.
 
 **Native result:** `unsigned int`.
 
-**Call shape [`apr_hashfunc_default`](../seq.lm2#L72):**
+**Call shape [`apr_hashfunc_default`](../seq.lm2#L153):**
 
 ```lm2
 seq\apr\hashfunc_default(input_key input_klen)
@@ -6054,6 +6410,8 @@ Source: [apr_hash.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 No arguments.
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_initialize ( void )
 ```
@@ -6062,7 +6420,7 @@ Setup any APR internal data structures. This MUST be the first function called f
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_initialize`](../os.lm2#L1094):**
+**Call shape [`apr_initialize`](../os.lm2#L1426):**
 
 ```lm2
 os\apr\initialize()
@@ -6080,10 +6438,12 @@ Source: [apr_general.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ipsub` | `@@c.apr_ipsubnet_t` | The new ip-subnet representation |
-| `ipstr` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The input IP address string |
-| `mask_or_numbits` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The input netmask or number-of-bits string, or NULL |
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
+| `ipsub` | `@@apr_ipsubnet_t` | The new ip-subnet representation |
+| `ipstr` | `const_char_ptr` | The input IP address string |
+| `mask_or_numbits` | `const_char_ptr` | The input netmask or number-of-bits string, or NULL |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_ipsubnet_create ( apr_ipsubnet_t * * ipsub , const char * ipstr , const char * mask_or_numbits , apr_pool_t * p )
@@ -6093,7 +6453,7 @@ Build an ip-subnet representation from an IP address and optional netmask or num
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_ipsubnet_create`](../net.lm2#L557):**
+**Call shape [`apr_ipsubnet_create`](../net.lm2#L722):**
 
 ```lm2
 net\apr\ipsubnet_create(input_ipsub input_ipstr input_mask_or_numbits input_p)
@@ -6111,8 +6471,10 @@ Source: [apr_network_io.h:819](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ipsub` | `@c.apr_ipsubnet_t` | The ip-subnet representation |
-| `sa` | `@c.apr_sockaddr_t` | The socket address to test |
+| `ipsub` | `@apr_ipsubnet_t` | The ip-subnet representation |
+| `sa` | `@apr_sockaddr_t` | The socket address to test |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_ipsubnet_test ( apr_ipsubnet_t * ipsub , apr_sockaddr_t * sa )
@@ -6122,7 +6484,7 @@ Test the IP address in an apr_sockaddr_t against a pre-built ip-subnet represent
 
 **Result:** non-zero if the socket address is within the subnet, 0 otherwise
 
-**Call shape [`apr_ipsubnet_test`](../net.lm2#L76):**
+**Call shape [`apr_ipsubnet_test`](../net.lm2#L221):**
 
 ```lm2
 net\apr\ipsubnet_test(input_ipsub input_sa)
@@ -6140,7 +6502,9 @@ Source: [apr_network_io.h:832](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_platform_extra_apr_readonly_apr_array_header_t_c90a188dfe` | The array to check |
+| `a` | `@const_apr_array_header_t` | The array to check |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_is_empty_array ( const apr_array_header_t * a )
@@ -6150,7 +6514,7 @@ Determine if the array is empty (either NULL or having no elements).
 
 **Result:** True if empty, False otherwise
 
-**Call shape [`apr_is_empty_array`](../seq.lm2#L22):**
+**Call shape [`apr_is_empty_array`](../seq.lm2#L731):**
 
 ```lm2
 seq\apr\is_empty_array(input_a)
@@ -6168,7 +6532,9 @@ Source: [apr_tables.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to check |
+| `t` | `@const_apr_table_t` | The table to check |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_is_empty_table ( const apr_table_t * t )
@@ -6178,7 +6544,7 @@ Determine if the table is empty (either NULL or having no elements).
 
 **Result:** True if empty, False otherwise
 
-**Call shape [`apr_is_empty_table`](../seq.lm2#L45):**
+**Call shape [`apr_is_empty_table`](../seq.lm2#L743):**
 
 ```lm2
 seq\apr\is_empty_table(input_t)
@@ -6196,8 +6562,10 @@ Source: [apr_tables.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool from which to allocate |
+| `p` | `@apr_pool_t` | The pool from which to allocate |
 | `n` | `int` | The number to format |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_itoa ( apr_pool_t * p , int n )
@@ -6207,7 +6575,7 @@ create a string representation of an int, allocated from a pool
 
 **Result:** The string representation of the number
 
-**Call shape [`apr_itoa`](../text.lm2#L771):**
+**Call shape [`apr_itoa`](../text.lm2#L864):**
 
 ```lm2
 text\apr\itoa(input_p input_n)
@@ -6225,8 +6593,10 @@ Source: [apr_strings.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool from which to allocate |
-| `n` | `c.long` | The number to format |
+| `p` | `@apr_pool_t` | The pool from which to allocate |
+| `n` | `long` | The number to format |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_ltoa ( apr_pool_t * p , long n )
@@ -6236,7 +6606,7 @@ create a string representation of a long, allocated from a pool
 
 **Result:** The string representation of the number
 
-**Call shape [`apr_ltoa`](../text.lm2#L757):**
+**Call shape [`apr_ltoa`](../text.lm2#L878):**
 
 ```lm2
 text\apr\ltoa(input_p input_n)
@@ -6254,9 +6624,11 @@ Source: [apr_strings.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir_pattern` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The pattern to use for finding files, appended to the search directory.  The pattern is anything following the final forward or backward slash in the parameter.  If no slash is found, the current directory is searched. |
-| `result` | `@@c.apr_array_header_t` | Array to use when storing the results |
-| `p` | `@c.apr_pool_t` | The pool to use. |
+| `dir_pattern` | `const_char_ptr` | The pattern to use for finding files, appended to the search directory.  The pattern is anything following the final forward or backward slash in the parameter.  If no slash is found, the current directory is searched. |
+| `result` | `@@apr_array_header_t` | Array to use when storing the results |
+| `p` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_match_glob ( const char * dir_pattern , apr_array_header_t * * result , apr_pool_t * p )
@@ -6267,7 +6639,7 @@ Find all files that match a specified pattern in a directory. The returned array
 **Result:** APR_SUCCESS if no processing errors occurred, APR error
 code otherwise
 
-**Call shape [`apr_match_glob`](../text.lm2#L252):**
+**Call shape [`apr_match_glob`](../text.lm2#L391):**
 
 ```lm2
 text\apr\match_glob(input_dir_pattern input_result input_p)
@@ -6285,8 +6657,10 @@ Source: [apr_fnmatch.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to set the multicast ttl |
-| `ttl` | `c.apr_byte_t` | Time to live to Assign. 0-255, default=1 |
+| `sock` | `@apr_socket_t` | The socket to set the multicast ttl |
+| `ttl` | `apr_byte_t` | Time to live to Assign. 0-255, default=1 |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mcast_hops ( apr_socket_t * sock , apr_byte_t ttl )
@@ -6296,7 +6670,7 @@ Set the Multicast Time to Live (ttl) for a multicast transmission. If the TTL is
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mcast_hops`](../net.lm2#L148):**
+**Call shape [`apr_mcast_hops`](../net.lm2#L293):**
 
 ```lm2
 net\apr\mcast_hops(input_sock input_ttl)
@@ -6314,8 +6688,10 @@ Source: [apr_network_io.h:917](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to set the multicast interface on |
-| `iface` | `@c.apr_sockaddr_t` | Address of the interface to use for Multicast |
+| `sock` | `@apr_socket_t` | The socket to set the multicast interface on |
+| `iface` | `@apr_sockaddr_t` | Address of the interface to use for Multicast |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mcast_interface ( apr_socket_t * sock , apr_sockaddr_t * iface )
@@ -6325,7 +6701,7 @@ Set the Interface to be used for outgoing Multicast Transmissions.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mcast_interface`](../net.lm2#L334):**
+**Call shape [`apr_mcast_interface`](../net.lm2#L462):**
 
 ```lm2
 net\apr\mcast_interface(input_sock input_iface)
@@ -6343,10 +6719,12 @@ Source: [apr_network_io.h:936](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to join a multicast group |
-| `join` | `@c.apr_sockaddr_t` | The address of the multicast group to join |
-| `iface` | `@c.apr_sockaddr_t` | Address of the interface to use.  If NULL is passed, the default multicast interface will be used. (OS Dependent) |
-| `source` | `@c.apr_sockaddr_t` | Source Address to accept transmissions from (non-NULL implies Source-Specific Multicast) |
+| `sock` | `@apr_socket_t` | The socket to join a multicast group |
+| `join` | `@apr_sockaddr_t` | The address of the multicast group to join |
+| `iface` | `@apr_sockaddr_t` | Address of the interface to use.  If NULL is passed, the default multicast interface will be used. (OS Dependent) |
+| `source` | `@apr_sockaddr_t` | Source Address to accept transmissions from (non-NULL implies Source-Specific Multicast) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mcast_join ( apr_socket_t * sock , apr_sockaddr_t * join , apr_sockaddr_t * iface , apr_sockaddr_t * source )
@@ -6356,7 +6734,7 @@ Join a Multicast Group
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mcast_join`](../net.lm2#L409):**
+**Call shape [`apr_mcast_join`](../net.lm2#L537):**
 
 ```lm2
 net\apr\mcast_join(input_sock input_join input_iface input_source)
@@ -6374,10 +6752,12 @@ Source: [apr_network_io.h:888](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to leave a multicast group |
-| `addr` | `@c.apr_sockaddr_t` | The address of the multicast group to leave |
-| `iface` | `@c.apr_sockaddr_t` | Address of the interface to use.  If NULL is passed, the default multicast interface will be used. (OS Dependent) |
-| `source` | `@c.apr_sockaddr_t` | Source Address to accept transmissions from (non-NULL implies Source-Specific Multicast) |
+| `sock` | `@apr_socket_t` | The socket to leave a multicast group |
+| `addr` | `@apr_sockaddr_t` | The address of the multicast group to leave |
+| `iface` | `@apr_sockaddr_t` | Address of the interface to use.  If NULL is passed, the default multicast interface will be used. (OS Dependent) |
+| `source` | `@apr_sockaddr_t` | Source Address to accept transmissions from (non-NULL implies Source-Specific Multicast) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mcast_leave ( apr_socket_t * sock , apr_sockaddr_t * addr , apr_sockaddr_t * iface , apr_sockaddr_t * source )
@@ -6387,7 +6767,7 @@ Leave a Multicast Group. All arguments must be the same as apr_mcast_join.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mcast_leave`](../net.lm2#L391):**
+**Call shape [`apr_mcast_leave`](../net.lm2#L519):**
 
 ```lm2
 net\apr\mcast_leave(input_sock input_addr input_iface input_source)
@@ -6405,8 +6785,10 @@ Source: [apr_network_io.h:902](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to set multicast loopback |
-| `opt` | `c.apr_byte_t` | 0=disable, 1=enable |
+| `sock` | `@apr_socket_t` | The socket to set multicast loopback |
+| `opt` | `apr_byte_t` | 0=disable, 1=enable |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mcast_loopback ( apr_socket_t * sock , apr_byte_t opt )
@@ -6416,7 +6798,7 @@ Toggle IP Multicast Loopback
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mcast_loopback`](../net.lm2#L135):**
+**Call shape [`apr_mcast_loopback`](../net.lm2#L280):**
 
 ```lm2
 net\apr\mcast_loopback(input_sock input_opt)
@@ -6434,12 +6816,14 @@ Source: [apr_network_io.h:927](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newmmap` | `@@c.apr_mmap_t` | The newly created mmap'ed file. |
-| `file` | `@c.apr_file_t` | The file to turn into an mmap. |
-| `offset` | `c.apr_off_t` | The offset into the file to start the data pointer at. |
-| `size` | `c.apr_size_t` | The size of the file |
-| `flag` | `c.apr_int32_t` | bit-wise or of:  APR_MMAP_READ       MMap opened for reading APR_MMAP_WRITE      MMap opened for writing |
-| `cntxt` | `@c.apr_pool_t` | The pool to use when creating the mmap. |
+| `newmmap` | `@@apr_mmap_t` | The newly created mmap'ed file. |
+| `file` | `@apr_file_t` | The file to turn into an mmap. |
+| `offset` | `apr_off_t` | The offset into the file to start the data pointer at. |
+| `size` | `apr_size_t` | The size of the file |
+| `flag` | `apr_int32_t` | bit-wise or of:  APR_MMAP_READ       MMap opened for reading APR_MMAP_WRITE      MMap opened for writing |
+| `cntxt` | `@apr_pool_t` | The pool to use when creating the mmap. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mmap_create ( apr_mmap_t * * newmmap , apr_file_t * file , apr_off_t offset , apr_size_t size , apr_int32_t flag , apr_pool_t * cntxt )
@@ -6449,7 +6833,7 @@ Create a new mmap'ed file out of an existing APR file.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mmap_create`](../os.lm2#L2899):**
+**Call shape [`apr_mmap_create`](../os.lm2#L3791):**
 
 ```lm2
 os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
@@ -6467,7 +6851,9 @@ Source: [apr_mmap.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mm` | `@c.apr_mmap_t` | The mmap'ed file. |
+| `mm` | `@apr_mmap_t` | The mmap'ed file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mmap_delete ( apr_mmap_t * mm )
@@ -6477,7 +6863,7 @@ Remove a mmap'ed.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mmap_delete`](../os.lm2#L3183):**
+**Call shape [`apr_mmap_delete`](../os.lm2#L4076):**
 
 ```lm2
 os\memory\apr\mmap_delete(input_mm)
@@ -6495,9 +6881,11 @@ Source: [apr_mmap.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_mmap` | `@@c.apr_mmap_t` | The structure to duplicate into. |
-| `old_mmap` | `@c.apr_mmap_t` | The mmap to duplicate. |
-| `p` | `@c.apr_pool_t` | The pool to use for new_mmap. |
+| `new_mmap` | `@@apr_mmap_t` | The structure to duplicate into. |
+| `old_mmap` | `@apr_mmap_t` | The mmap to duplicate. |
+| `p` | `@apr_pool_t` | The pool to use for new_mmap. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mmap_dup ( apr_mmap_t * * new_mmap , apr_mmap_t * old_mmap , apr_pool_t * p )
@@ -6507,7 +6895,7 @@ Duplicate the specified MMAP.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mmap_dup`](../os.lm2#L2914):**
+**Call shape [`apr_mmap_dup`](../os.lm2#L3806):**
 
 ```lm2
 os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
@@ -6526,8 +6914,10 @@ Source: [apr_mmap.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `addr` | `@@` | The pointer to the offset specified. |
-| `mm` | `@c.apr_mmap_t` | The mmap'ed file. |
-| `offset` | `c.apr_off_t` | The offset to move to. |
+| `mm` | `@apr_mmap_t` | The mmap'ed file. |
+| `offset` | `apr_off_t` | The offset to move to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_mmap_offset ( void * * addr , apr_mmap_t * mm , apr_off_t offset )
@@ -6537,7 +6927,7 @@ Move the pointer into the mmap'ed file to the specified offset.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_mmap_offset`](../os.lm2#L2877):**
+**Call shape [`apr_mmap_offset`](../os.lm2#L3769):**
 
 ```lm2
 os\memory\apr\mmap_offset(input_addr input_mm input_offset)
@@ -6555,8 +6945,10 @@ Source: [apr_mmap.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool from which to allocate |
-| `n` | `c.apr_off_t` | The number to format |
+| `p` | `@apr_pool_t` | The pool from which to allocate |
+| `n` | `apr_off_t` | The number to format |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_off_t_toa ( apr_pool_t * p , apr_off_t n )
@@ -6566,7 +6958,7 @@ create a string representation of an apr_off_t, allocated from a pool
 
 **Result:** The string representation of the number
 
-**Call shape [`apr_off_t_toa`](../text.lm2#L474):**
+**Call shape [`apr_off_t_toa`](../text.lm2#L599):**
 
 ```lm2
 text\apr\off_t_toa(input_p input_n)
@@ -6584,7 +6976,9 @@ Source: [apr_strings.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | the pool to allocate the name from, if needed |
+| `pool` | `@apr_pool_t` | the pool to allocate the name from, if needed |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_os_default_encoding ( apr_pool_t * pool )
@@ -6594,7 +6988,7 @@ Get the name of the system default character set.
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_os_default_encoding`](../os.lm2#L1145):**
+**Call shape [`apr_os_default_encoding`](../os.lm2#L1477):**
 
 ```lm2
 os\apr\os_default_encoding(input_pool)
@@ -6612,8 +7006,10 @@ Source: [apr_portable.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thedir` | `@@c.apr_os_dir_t` | The os specific dir we are converting to |
-| `dir` | `@c.apr_dir_t` | The apr dir to convert. |
+| `thedir` | `@@apr_os_dir_t` | The os specific dir we are converting to |
+| `dir` | `@apr_dir_t` | The apr dir to convert. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_dir_get ( apr_os_dir_t * * thedir , apr_dir_t * dir )
@@ -6623,7 +7019,7 @@ convert the dir from apr type to os specific type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_dir_get`](../os.lm2#L843):**
+**Call shape [`apr_os_dir_get`](../os.lm2#L1162):**
 
 ```lm2
 os\apr\os_dir_get(input_thedir input_dir)
@@ -6641,9 +7037,11 @@ Source: [apr_portable.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dir` | `@@c.apr_dir_t` | The apr dir we are converting to. |
-| `thedir` | `@c.apr_os_dir_t` | The os specific dir to convert |
-| `cont` | `@c.apr_pool_t` | The pool to use when creating to apr directory. |
+| `dir` | `@@apr_dir_t` | The apr dir we are converting to. |
+| `thedir` | `@apr_os_dir_t` | The os specific dir to convert |
+| `cont` | `@apr_pool_t` | The pool to use when creating to apr directory. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_dir_put ( apr_dir_t * * dir , apr_os_dir_t * thedir , apr_pool_t * cont )
@@ -6653,7 +7051,7 @@ convert the dir from os specific type to apr type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_dir_put`](../os.lm2#L747):**
+**Call shape [`apr_os_dir_put`](../os.lm2#L1066):**
 
 ```lm2
 os\apr\os_dir_put(input_dir input_thedir input_cont)
@@ -6671,8 +7069,10 @@ Source: [apr_portable.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dso` | `@c.apr_os_dso_handle_t` | The os specific dso to return |
-| `aprdso` | `@c.apr_dso_handle_t` | The apr dso handle to convert |
+| `dso` | `@apr_os_dso_handle_t` | The os specific dso to return |
+| `aprdso` | `@apr_dso_handle_t` | The apr dso handle to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_dso_handle_get ( apr_os_dso_handle_t * dso , apr_dso_handle_t * aprdso )
@@ -6682,7 +7082,7 @@ convert the apr dso handle into an os specific one
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_dso_handle_get`](../os.lm2#L250):**
+**Call shape [`apr_os_dso_handle_get`](../os.lm2#L569):**
 
 ```lm2
 os\apr\os_dso_handle_get(input_dso input_aprdso)
@@ -6700,9 +7100,11 @@ Source: [apr_portable.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dso` | `@@c.apr_dso_handle_t` | The apr handle we are converting to |
-| `thedso` | `c.apr_os_dso_handle_t` | the os specific handle to convert |
-| `pool` | `@c.apr_pool_t` | the pool to use if it is needed |
+| `dso` | `@@apr_dso_handle_t` | The apr handle we are converting to |
+| `thedso` | `apr_os_dso_handle_t` | the os specific handle to convert |
+| `pool` | `@apr_pool_t` | the pool to use if it is needed |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_dso_handle_put ( apr_dso_handle_t * * dso , apr_os_dso_handle_t thedso , apr_pool_t * pool )
@@ -6712,7 +7114,7 @@ convert the dso handle from os specific to apr
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_dso_handle_put`](../os.lm2#L762):**
+**Call shape [`apr_os_dso_handle_put`](../os.lm2#L1081):**
 
 ```lm2
 os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
@@ -6730,8 +7132,10 @@ Source: [apr_portable.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ostime` | `@@c.apr_os_exp_time_t` | the native time format |
-| `aprtime` | `@c.apr_time_exp_t` | the time to convert |
+| `ostime` | `@@apr_os_exp_time_t` | the native time format |
+| `aprtime` | `@apr_time_exp_t` | the time to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_exp_time_get ( apr_os_exp_time_t * * ostime , apr_time_exp_t * aprtime )
@@ -6741,7 +7145,7 @@ Get the exploded time in the platforms native format.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_exp_time_get`](../os.lm2#L856):**
+**Call shape [`apr_os_exp_time_get`](../os.lm2#L1175):**
 
 ```lm2
 os\apr\os_exp_time_get(input_ostime input_aprtime)
@@ -6759,9 +7163,11 @@ Source: [apr_portable.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aprtime` | `@c.apr_time_exp_t` | the APR time format |
-| `ostime` | `@@c.apr_os_exp_time_t` | the time to convert |
-| `cont` | `@c.apr_pool_t` | the pool to use if necessary |
+| `aprtime` | `@apr_time_exp_t` | the APR time format |
+| `ostime` | `@@apr_os_exp_time_t` | the time to convert |
+| `cont` | `@apr_pool_t` | the pool to use if necessary |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_exp_time_put ( apr_time_exp_t * aprtime , apr_os_exp_time_t * * ostime , apr_pool_t * cont )
@@ -6771,7 +7177,7 @@ Put the exploded time in the APR format.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_exp_time_put`](../os.lm2#L667):**
+**Call shape [`apr_os_exp_time_put`](../os.lm2#L986):**
 
 ```lm2
 os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
@@ -6789,8 +7195,10 @@ Source: [apr_portable.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thefile` | `@c.apr_os_file_t` | The os specific file we are converting to |
-| `file` | `@c.apr_file_t` | The apr file to convert. |
+| `thefile` | `@apr_os_file_t` | The os specific file we are converting to |
+| `file` | `@apr_file_t` | The apr file to convert. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_file_get ( apr_os_file_t * thefile , apr_file_t * file )
@@ -6800,7 +7208,7 @@ convert the file from apr type to os specific type. On Unix, it is only possible
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_file_get`](../os.lm2#L264):**
+**Call shape [`apr_os_file_get`](../os.lm2#L583):**
 
 ```lm2
 os\apr\os_file_get(input_thefile input_file)
@@ -6818,10 +7226,12 @@ Source: [apr_portable.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@@c.apr_file_t` | The apr file we are converting to. |
-| `thefile` | `@c.apr_os_file_t` | The os specific file to convert |
-| `flags` | `c.apr_int32_t` | The flags that were used to open this file. |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `file` | `@@apr_file_t` | The apr file we are converting to. |
+| `thefile` | `@apr_os_file_t` | The os specific file to convert |
+| `flags` | `apr_int32_t` | The flags that were used to open this file. |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_file_put ( apr_file_t * * file , apr_os_file_t * thefile , apr_int32_t flags , apr_pool_t * cont )
@@ -6831,7 +7241,7 @@ convert the file from os specific type to apr type. On Unix, it is only possible
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_file_put`](../os.lm2#L796):**
+**Call shape [`apr_os_file_put`](../os.lm2#L1115):**
 
 ```lm2
 os\apr\os_file_put(input_file input_thefile input_flags input_cont)
@@ -6849,8 +7259,10 @@ Source: [apr_portable.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ospmutex` | `@c.apr_os_global_mutex_t` | — |
-| `pmutex` | `@c.apr_global_mutex_t` | — |
+| `ospmutex` | `@apr_os_global_mutex_t` | — |
+| `pmutex` | `@apr_global_mutex_t` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_global_mutex_get ( apr_os_global_mutex_t * ospmutex , apr_global_mutex_t * pmutex )
@@ -6858,7 +7270,7 @@ APR_DECLARE ( apr_status_t ) apr_os_global_mutex_get ( apr_os_global_mutex_t * o
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_global_mutex_get`](../os.lm2#L276):**
+**Call shape [`apr_os_global_mutex_get`](../os.lm2#L595):**
 
 ```lm2
 os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
@@ -6878,8 +7290,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ostime` | `@@c.apr_os_imp_time_t` | the native time format |
-| `aprtime` | `@c.apr_time_t` | the time to convert |
+| `ostime` | `@@apr_os_imp_time_t` | the native time format |
+| `aprtime` | `@apr_time_t` | the time to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_imp_time_get ( apr_os_imp_time_t * * ostime , apr_time_t * aprtime )
@@ -6889,7 +7303,7 @@ Get the imploded time in the platforms native format.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_imp_time_get`](../os.lm2#L869):**
+**Call shape [`apr_os_imp_time_get`](../os.lm2#L1188):**
 
 ```lm2
 os\apr\os_imp_time_get(input_ostime input_aprtime)
@@ -6907,9 +7321,11 @@ Source: [apr_portable.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aprtime` | `@c.apr_time_t` | the APR time format |
-| `ostime` | `@@c.apr_os_imp_time_t` | the time to convert |
-| `cont` | `@c.apr_pool_t` | the pool to use if necessary |
+| `aprtime` | `@apr_time_t` | the APR time format |
+| `ostime` | `@@apr_os_imp_time_t` | the time to convert |
+| `cont` | `@apr_pool_t` | the pool to use if necessary |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_imp_time_put ( apr_time_t * aprtime , apr_os_imp_time_t * * ostime , apr_pool_t * cont )
@@ -6919,7 +7335,7 @@ Put the imploded time in the APR format.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_imp_time_put`](../os.lm2#L682):**
+**Call shape [`apr_os_imp_time_put`](../os.lm2#L1001):**
 
 ```lm2
 os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
@@ -6937,7 +7353,9 @@ Source: [apr_portable.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | the pool to allocate the name from, if needed |
+| `pool` | `@apr_pool_t` | the pool to allocate the name from, if needed |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_os_locale_encoding ( apr_pool_t * pool )
@@ -6947,7 +7365,7 @@ Get the name of the current locale character set. Defers to apr_os_default_encod
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_os_locale_encoding`](../os.lm2#L1152):**
+**Call shape [`apr_os_locale_encoding`](../os.lm2#L1484):**
 
 ```lm2
 os\apr\os_locale_encoding(input_pool)
@@ -6965,9 +7383,11 @@ Source: [apr_portable.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@@c.apr_file_t` | The apr file we are converting to. |
-| `thefile` | `@c.apr_os_file_t` | The os specific pipe to convert |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `file` | `@@apr_file_t` | The apr file we are converting to. |
+| `thefile` | `@apr_os_file_t` | The os specific pipe to convert |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_pipe_put ( apr_file_t * * file , apr_os_file_t * thefile , apr_pool_t * cont )
@@ -6977,7 +7397,7 @@ convert the file from os specific type to apr type. On Unix, it is only possible
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_pipe_put`](../os.lm2#L830):**
+**Call shape [`apr_os_pipe_put`](../os.lm2#L1149):**
 
 ```lm2
 os\apr\os_pipe_put(input_file input_thefile input_cont)
@@ -6995,10 +7415,12 @@ Source: [apr_portable.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `file` | `@@c.apr_file_t` | The apr file we are converting to. |
-| `thefile` | `@c.apr_os_file_t` | The os specific pipe to convert |
+| `file` | `@@apr_file_t` | The apr file we are converting to. |
+| `thefile` | `@apr_os_file_t` | The os specific pipe to convert |
 | `register_cleanup` | `int` | A cleanup will be registered on the apr_file_t to issue apr_file_close(). |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_pipe_put_ex ( apr_file_t * * file , apr_os_file_t * thefile , int register_cleanup , apr_pool_t * cont )
@@ -7008,7 +7430,7 @@ convert the file from os specific type to apr type. On Unix, it is only possible
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_pipe_put_ex`](../os.lm2#L814):**
+**Call shape [`apr_os_pipe_put_ex`](../os.lm2#L1133):**
 
 ```lm2
 os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
@@ -7026,8 +7448,10 @@ Source: [apr_portable.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ospmutex` | `@c.apr_os_proc_mutex_t` | The os specific proc mutex we are converting to. |
-| `pmutex` | `@c.apr_proc_mutex_t` | The apr proc mutex to convert. |
+| `ospmutex` | `@apr_os_proc_mutex_t` | The os specific proc mutex we are converting to. |
+| `pmutex` | `@apr_proc_mutex_t` | The apr proc mutex to convert. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_get ( apr_os_proc_mutex_t * ospmutex , apr_proc_mutex_t * pmutex )
@@ -7037,7 +7461,7 @@ Convert the proc mutex from apr type to os specific type
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_proc_mutex_get`](../os.lm2#L289):**
+**Call shape [`apr_os_proc_mutex_get`](../os.lm2#L608):**
 
 ```lm2
 os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
@@ -7055,9 +7479,11 @@ Source: [apr_portable.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ospmutex` | `@c.apr_os_proc_mutex_t` | The os specific proc mutex we are converting to. |
-| `pmutex` | `@c.apr_proc_mutex_t` | The apr proc mutex to convert. |
-| `mech` | `@c.apr_lockmech_e` | The mechanism used by the apr proc mutex (if not NULL). |
+| `ospmutex` | `@apr_os_proc_mutex_t` | The os specific proc mutex we are converting to. |
+| `pmutex` | `@apr_proc_mutex_t` | The apr proc mutex to convert. |
+| `mech` | `@apr_lockmech_e` | The mechanism used by the apr proc mutex (if not NULL). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_get_ex ( apr_os_proc_mutex_t * ospmutex , apr_proc_mutex_t * pmutex , apr_lockmech_e * mech )
@@ -7067,7 +7493,7 @@ Convert the proc mutex from apr type to os specific type, also providing the mec
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_proc_mutex_get_ex`](../os.lm2#L305):**
+**Call shape [`apr_os_proc_mutex_get_ex`](../os.lm2#L624):**
 
 ```lm2
 os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
@@ -7085,9 +7511,11 @@ Source: [apr_portable.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pmutex` | `@@c.apr_proc_mutex_t` | The apr proc mutex we are converting to. |
-| `ospmutex` | `@c.apr_os_proc_mutex_t` | The os specific proc mutex to convert. |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `pmutex` | `@@apr_proc_mutex_t` | The apr proc mutex we are converting to. |
+| `ospmutex` | `@apr_os_proc_mutex_t` | The os specific proc mutex to convert. |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_put ( apr_proc_mutex_t * * pmutex , apr_os_proc_mutex_t * ospmutex , apr_pool_t * cont )
@@ -7097,7 +7525,7 @@ Convert the proc mutex from os specific type to apr type
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_proc_mutex_put`](../os.lm2#L918):**
+**Call shape [`apr_os_proc_mutex_put`](../os.lm2#L1237):**
 
 ```lm2
 os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
@@ -7115,11 +7543,13 @@ Source: [apr_portable.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pmutex` | `@@c.apr_proc_mutex_t` | The apr proc mutex we are converting to. |
-| `ospmutex` | `@c.apr_os_proc_mutex_t` | The os specific proc mutex to convert. |
-| `mech` | `c.apr_lockmech_e` | The apr mutex locking mechanism |
+| `pmutex` | `@@apr_proc_mutex_t` | The apr proc mutex we are converting to. |
+| `ospmutex` | `@apr_os_proc_mutex_t` | The os specific proc mutex to convert. |
+| `mech` | `apr_lockmech_e` | The apr mutex locking mechanism |
 | `register_cleanup` | `int` | Whether to destroy the os mutex with the apr one (either on explicit destroy or pool cleanup). |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_proc_mutex_put_ex ( apr_proc_mutex_t * * pmutex , apr_os_proc_mutex_t * ospmutex , apr_lockmech_e mech , int register_cleanup , apr_pool_t * cont )
@@ -7129,7 +7559,7 @@ Convert the proc mutex from os specific type to apr type, using the specified me
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_proc_mutex_put_ex`](../os.lm2#L903):**
+**Call shape [`apr_os_proc_mutex_put_ex`](../os.lm2#L1222):**
 
 ```lm2
 os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
@@ -7147,8 +7577,10 @@ Source: [apr_portable.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `osshm` | `@c.apr_os_shm_t` | The os specific shm representation |
-| `shm` | `@c.apr_shm_t` | The apr shm to convert. |
+| `osshm` | `@apr_os_shm_t` | The os specific shm representation |
+| `shm` | `@apr_shm_t` | The apr shm to convert. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_shm_get ( apr_os_shm_t * osshm , apr_shm_t * shm )
@@ -7158,7 +7590,7 @@ convert the shm from apr type to os specific type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_shm_get`](../os.lm2#L318):**
+**Call shape [`apr_os_shm_get`](../os.lm2#L637):**
 
 ```lm2
 os\apr\os_shm_get(input_osshm input_shm)
@@ -7176,9 +7608,11 @@ Source: [apr_portable.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `shm` | `@@c.apr_shm_t` | The apr shm representation of osshm |
-| `osshm` | `@c.apr_os_shm_t` | The os specific shm identity |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `shm` | `@@apr_shm_t` | The apr shm representation of osshm |
+| `osshm` | `@apr_os_shm_t` | The os specific shm identity |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_shm_put ( apr_shm_t * * shm , apr_os_shm_t * osshm , apr_pool_t * cont )
@@ -7188,7 +7622,7 @@ convert the shared memory from os specific type to apr type. On fork()ed archite
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_shm_put`](../os.lm2#L935):**
+**Call shape [`apr_os_shm_put`](../os.lm2#L1254):**
 
 ```lm2
 os\apr\os_shm_put(input_shm input_osshm input_cont)
@@ -7206,8 +7640,10 @@ Source: [apr_portable.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thesock` | `@c.apr_os_sock_t` | The socket to convert. |
-| `sock` | `@c.apr_socket_t` | The os specific equivalent of the apr socket.. |
+| `thesock` | `@apr_os_sock_t` | The socket to convert. |
+| `sock` | `@apr_socket_t` | The os specific equivalent of the apr socket.. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_sock_get ( apr_os_sock_t * thesock , apr_socket_t * sock )
@@ -7217,7 +7653,7 @@ Convert the socket from an apr type to an OS specific socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_sock_get`](../os.lm2#L331):**
+**Call shape [`apr_os_sock_get`](../os.lm2#L650):**
 
 ```lm2
 os\apr\os_sock_get(input_thesock input_sock)
@@ -7235,9 +7671,11 @@ Source: [apr_portable.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `apr_sock` | `@@c.apr_socket_t` | The new socket that has been set up |
-| `os_sock_info` | `@c.apr_os_sock_info_t` | The os representation of the socket handle and other characteristics of the socket |
-| `cont` | `@c.apr_pool_t` | The pool to use |
+| `apr_sock` | `@@apr_socket_t` | The new socket that has been set up |
+| `os_sock_info` | `@apr_os_sock_info_t` | The os representation of the socket handle and other characteristics of the socket |
+| `cont` | `@apr_pool_t` | The pool to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_sock_make ( apr_socket_t * * apr_sock , apr_os_sock_info_t * os_sock_info , apr_pool_t * cont )
@@ -7247,7 +7685,7 @@ Create a socket from an existing descriptor and local and remote socket addresse
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_sock_make`](../os.lm2#L966):**
+**Call shape [`apr_os_sock_make`](../os.lm2#L1285):**
 
 ```lm2
 os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
@@ -7265,9 +7703,11 @@ Source: [apr_portable.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@@c.apr_socket_t` | The pool to use. |
-| `thesock` | `@c.apr_os_sock_t` | The socket to convert to. |
-| `cont` | `@c.apr_pool_t` | The socket we are converting to an apr type. |
+| `sock` | `@@apr_socket_t` | The pool to use. |
+| `thesock` | `@apr_os_sock_t` | The socket to convert to. |
+| `cont` | `@apr_pool_t` | The socket we are converting to an apr type. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_sock_put ( apr_socket_t * * sock , apr_os_sock_t * thesock , apr_pool_t * cont )
@@ -7277,7 +7717,7 @@ Convert a socket from the os specific type to the APR type. If sock points to NU
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_sock_put`](../os.lm2#L984):**
+**Call shape [`apr_os_sock_put`](../os.lm2#L1303):**
 
 ```lm2
 os\apr\os_sock_put(input_sock input_thesock input_cont)
@@ -7295,6 +7735,8 @@ Source: [apr_portable.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 No arguments.
 
+**LMX result type:** `apr_os_thread_t`.
+
 ```c
 APR_DECLARE ( apr_os_thread_t ) apr_os_thread_current ( void )
 ```
@@ -7303,7 +7745,7 @@ Get the thread ID
 
 **Native result:** `apr_os_thread_t`.
 
-**Call shape [`apr_os_thread_current`](../os.lm2#L1083):**
+**Call shape [`apr_os_thread_current`](../os.lm2#L1415):**
 
 ```lm2
 os\apr\os_thread_current()
@@ -7321,8 +7763,10 @@ Source: [apr_portable.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tid1` | `c.apr_os_thread_t` | 1st Thread ID to compare |
-| `tid2` | `c.apr_os_thread_t` | 2nd Thread ID to compare |
+| `tid1` | `apr_os_thread_t` | 1st Thread ID to compare |
+| `tid2` | `apr_os_thread_t` | 2nd Thread ID to compare |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_os_thread_equal ( apr_os_thread_t tid1 , apr_os_thread_t tid2 )
@@ -7332,7 +7776,7 @@ Compare two thread id's
 
 **Result:** non-zero if the two threads are equal, zero otherwise
 
-**Call shape [`apr_os_thread_equal`](../os.lm2#L41):**
+**Call shape [`apr_os_thread_equal`](../os.lm2#L231):**
 
 ```lm2
 os\apr\os_thread_equal(input_tid1 input_tid2)
@@ -7350,8 +7794,10 @@ Source: [apr_portable.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thethd` | `@@c.apr_os_thread_t` | The apr thread to convert |
-| `thd` | `@c.apr_thread_t` | The os specific thread we are converting to |
+| `thethd` | `@@apr_os_thread_t` | The apr thread to convert |
+| `thd` | `@apr_thread_t` | The os specific thread we are converting to |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_thread_get ( apr_os_thread_t * * thethd , apr_thread_t * thd )
@@ -7361,7 +7807,7 @@ convert the thread to os specific type from apr type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_thread_get`](../os.lm2#L882):**
+**Call shape [`apr_os_thread_get`](../os.lm2#L1201):**
 
 ```lm2
 os\apr\os_thread_get(input_thethd input_thd)
@@ -7379,9 +7825,11 @@ Source: [apr_portable.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thd` | `@@c.apr_thread_t` | The apr thread we are converting to. |
-| `thethd` | `@c.apr_os_thread_t` | The os specific thread to convert |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `thd` | `@@apr_thread_t` | The apr thread we are converting to. |
+| `thethd` | `@apr_os_thread_t` | The os specific thread to convert |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_thread_put ( apr_thread_t * * thd , apr_os_thread_t * thethd , apr_pool_t * cont )
@@ -7391,7 +7839,7 @@ convert the thread from os specific type to apr type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_thread_put`](../os.lm2#L999):**
+**Call shape [`apr_os_thread_put`](../os.lm2#L1318):**
 
 ```lm2
 os\apr\os_thread_put(input_thd input_thethd input_cont)
@@ -7409,8 +7857,10 @@ Source: [apr_portable.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thekey` | `@c.apr_os_threadkey_t` | The apr handle we are converting from. |
-| `key` | `@c.apr_threadkey_t` | The os specific handle we are converting to. |
+| `thekey` | `@apr_os_threadkey_t` | The apr handle we are converting from. |
+| `key` | `@apr_threadkey_t` | The os specific handle we are converting to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_threadkey_get ( apr_os_threadkey_t * thekey , apr_threadkey_t * key )
@@ -7420,7 +7870,7 @@ convert the thread private memory key to os specific type from an apr type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_threadkey_get`](../os.lm2#L344):**
+**Call shape [`apr_os_threadkey_get`](../os.lm2#L663):**
 
 ```lm2
 os\apr\os_threadkey_get(input_thekey input_key)
@@ -7438,9 +7888,11 @@ Source: [apr_portable.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `@@c.apr_threadkey_t` | The apr handle we are converting to. |
-| `thekey` | `@c.apr_os_threadkey_t` | The os specific handle to convert |
-| `cont` | `@c.apr_pool_t` | The pool to use if it is needed. |
+| `key` | `@@apr_threadkey_t` | The apr handle we are converting to. |
+| `thekey` | `@apr_os_threadkey_t` | The os specific handle to convert |
+| `cont` | `@apr_pool_t` | The pool to use if it is needed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_threadkey_put ( apr_threadkey_t * * key , apr_os_threadkey_t * thekey , apr_pool_t * cont )
@@ -7450,7 +7902,7 @@ convert the thread private memory key from os specific type to apr type.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_threadkey_put`](../os.lm2#L1014):**
+**Call shape [`apr_os_threadkey_put`](../os.lm2#L1333):**
 
 ```lm2
 os\apr\os_threadkey_put(input_key input_thekey input_cont)
@@ -7468,7 +7920,9 @@ Source: [apr_portable.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `uuid_data` | `c.lmx_platform_extra_apr_unsigned_char_b2c5dab051` | — |
+| `uuid_data` | `@uchar` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_os_uuid_get ( unsigned char * uuid_data )
@@ -7478,7 +7932,7 @@ Private: apr-util's apr_uuid module when supported by the platform
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_os_uuid_get`](../os.lm2#L107):**
+**Call shape [`apr_os_uuid_get`](../os.lm2#L1577):**
 
 ```lm2
 os\apr\os_uuid_get(input_uuid_data)
@@ -7496,8 +7950,10 @@ Source: [apr_portable.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
-| `size` | `c.apr_size_t` | The amount of memory to allocate |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+| `size` | `apr_size_t` | The amount of memory to allocate |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_palloc ( apr_pool_t * p , apr_size_t size ) __attribute__ ( ( alloc_size ( 2 ) ) ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7507,7 +7963,7 @@ Allocate a block of memory from a pool
 
 **Result:** The allocated memory
 
-**Call shape [`apr_palloc`](../os.lm2#L2685):**
+**Call shape [`apr_palloc`](../os.lm2#L3569):**
 
 ```lm2
 os\memory\apr\palloc(input_p input_size)
@@ -7525,9 +7981,11 @@ Source: [apr_pools.h:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | See: apr_palloc |
-| `size` | `c.apr_size_t` | See: apr_palloc |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `p` | `@apr_pool_t` | See: apr_palloc |
+| `size` | `apr_size_t` | See: apr_palloc |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_palloc_debug ( apr_pool_t * p , apr_size_t size , const char * file_line ) __attribute__ ( ( alloc_size ( 2 ) ) ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7537,7 +7995,7 @@ Debug version of apr_palloc
 
 **Result:** See: apr_palloc
 
-**Call shape [`apr_palloc_debug`](../os.lm2#L2709):**
+**Call shape [`apr_palloc_debug`](../os.lm2#L3593):**
 
 ```lm2
 os\memory\apr\palloc_debug(input_p input_size input_file_line)
@@ -7557,9 +8015,11 @@ Source: [apr_pools.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `addr` | `@@char` | The new buffer containing just the hostname.  On output, *addr will be NULL if no hostname/IP address was specfied. |
 | `scope_id` | `@@char` | The new buffer containing just the scope id.  On output, *scope_id will be NULL if no scope id was specified. |
-| `port` | `@c.apr_port_t` | The port number.  On output, *port will be 0 if no port was specified. ### FIXME: 0 is a legal port (per RFC 1700). this should ### return something besides zero if the port is missing. |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The input string to be parsed. |
-| `p` | `@c.apr_pool_t` | The pool from which *addr and *scope_id are allocated. |
+| `port` | `@apr_port_t` | The port number.  On output, *port will be 0 if no port was specified. ### FIXME: 0 is a legal port (per RFC 1700). this should ### return something besides zero if the port is missing. |
+| `str` | `const_char_ptr` | The input string to be parsed. |
+| `p` | `@apr_pool_t` | The pool from which *addr and *scope_id are allocated. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_parse_addr_port ( char * * addr , char * * scope_id , apr_port_t * port , const char * str , apr_pool_t * p )
@@ -7586,7 +8046,7 @@ return code.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_parse_addr_port`](../net.lm2#L701):**
+**Call shape [`apr_parse_addr_port`](../net.lm2#L866):**
 
 ```lm2
 net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
@@ -7604,9 +8064,11 @@ Source: [apr_network_io.h:483](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `prompt` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The prompt to display |
+| `prompt` | `const_char_ptr` | The prompt to display |
 | `pwbuf` | `@char` | Buffer to store the password |
-| `bufsize` | `@c.apr_size_t` | The length of the password buffer. |
+| `bufsize` | `@apr_size_t` | The length of the password buffer. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_password_get ( const char * prompt , char * pwbuf , apr_size_t * bufsize )
@@ -7616,7 +8078,7 @@ Display a prompt and read in the password from stdin. If the password entered mu
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_password_get`](../text.lm2#L233):**
+**Call shape [`apr_password_get`](../text.lm2#L352):**
 
 ```lm2
 text\apr\password_get(input_prompt input_pwbuf input_bufsize)
@@ -7634,8 +8096,10 @@ Source: [apr_lib.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
-| `size` | `c.apr_size_t` | The amount of memory to allocate |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+| `size` | `apr_size_t` | The amount of memory to allocate |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_pcalloc ( apr_pool_t * p , apr_size_t size )
@@ -7645,7 +8109,7 @@ Allocate a block of memory from a pool and set all of the memory to 0
 
 **Result:** The allocated memory
 
-**Call shape [`apr_pcalloc`](../os.lm2#L2693):**
+**Call shape [`apr_pcalloc`](../os.lm2#L3577):**
 
 ```lm2
 os\memory\apr\pcalloc(input_p input_size)
@@ -7663,9 +8127,11 @@ Source: [apr_pools.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | See: apr_pcalloc |
-| `size` | `c.apr_size_t` | See: apr_pcalloc |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `p` | `@apr_pool_t` | See: apr_pcalloc |
+| `size` | `apr_size_t` | See: apr_pcalloc |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_pcalloc_debug ( apr_pool_t * p , apr_size_t size , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7675,7 +8141,7 @@ Debug version of apr_pcalloc
 
 **Result:** See: apr_pcalloc
 
-**Call shape [`apr_pcalloc_debug`](../os.lm2#L2718):**
+**Call shape [`apr_pcalloc_debug`](../os.lm2#L3602):**
 
 ```lm2
 os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
@@ -7693,11 +8159,13 @@ Source: [apr_pools.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base16 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base16 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, allow tokens to be separated with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pdecode_base16 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7709,7 +8177,7 @@ Convert base16 (hex) and return the results from a pool.
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base16 errors).
 
-**Call shape [`apr_pdecode_base16`](../document.lm2#L128):**
+**Call shape [`apr_pdecode_base16`](../document.lm2#L99):**
 
 ```lm2
 document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
@@ -7727,11 +8195,13 @@ Source: [apr_encode.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base16 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base16 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, allow tokens to be separated with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_uchar_ptr`.
 
 ```c
 APR_DECLARE ( const unsigned char * ) apr_pdecode_base16_binary ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7743,7 +8213,7 @@ Convert base16 (hex) to binary data, and return the results from a pool.
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base16_binary errors).
 
-**Call shape [`apr_pdecode_base16_binary`](../document.lm2#L221):**
+**Call shape [`apr_pdecode_base16_binary`](../document.lm2#L192):**
 
 ```lm2
 document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -7761,11 +8231,13 @@ Source: [apr_encode.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base32 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base32 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 32 Encoding. If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pdecode_base32 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7777,7 +8249,7 @@ Convert base32 or base32hex with or without padding to text data, and return the
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base32 errors).
 
-**Call shape [`apr_pdecode_base32`](../document.lm2#L142):**
+**Call shape [`apr_pdecode_base32`](../document.lm2#L113):**
 
 ```lm2
 document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
@@ -7795,11 +8267,13 @@ Source: [apr_encode.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base32 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base32 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, parse RFC4648 Base 32 Encoding. If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_uchar_ptr`.
 
 ```c
 APR_DECLARE ( const unsigned char * ) apr_pdecode_base32_binary ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7811,7 +8285,7 @@ Convert base32 or base32hex with or without padding to binary data, and return t
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base32_binary errors).
 
-**Call shape [`apr_pdecode_base32_binary`](../document.lm2#L235):**
+**Call shape [`apr_pdecode_base32_binary`](../document.lm2#L206):**
 
 ```lm2
 document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -7829,11 +8303,13 @@ Source: [apr_encode.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base64 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base64 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, attempt to decode the full original buffer, and return NULL if any bad character is detected. If APR_ENCODE_RELAXED, decode until the first non base64/base64url character. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the decoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the decoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pdecode_base64 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7845,7 +8321,7 @@ Convert base64 or base64url with or without padding to text data, and return the
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base64_binary errors).
 
-**Call shape [`apr_pdecode_base64`](../document.lm2#L156):**
+**Call shape [`apr_pdecode_base64`](../document.lm2#L127):**
 
 ```lm2
 document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
@@ -7863,11 +8339,13 @@ Source: [apr_encode.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The base64 string to decode. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The base64 string to decode. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, attempt to decode the full original buffer, and return NULL if any bad character is detected. If APR_ENCODE_RELAXED, decode until the first non base64/base64url character. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the decoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the decoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_uchar_ptr`.
 
 ```c
 APR_DECLARE ( const unsigned char * ) apr_pdecode_base64_binary ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7879,7 +8357,7 @@ Convert base64 or base64url with or without padding to binary data, and return t
 or NULL if src is NULL or allocation failed or the decoding is not
 possible (see apr_decode_base64_binary errors).
 
-**Call shape [`apr_pdecode_base64_binary`](../document.lm2#L249):**
+**Call shape [`apr_pdecode_base64_binary`](../document.lm2#L220):**
 
 ```lm2
 document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -7897,11 +8375,13 @@ Source: [apr_encode.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The original string. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, separate each token with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base16 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7913,7 +8393,7 @@ Convert text data to base16 (hex), and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base16 errors).
 
-**Call shape [`apr_pencode_base16`](../document.lm2#L170):**
+**Call shape [`apr_pencode_base16`](../document.lm2#L141):**
 
 ```lm2
 document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
@@ -7931,11 +8411,13 @@ Source: [apr_encode.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_uchar_ptr` | The original buffer. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 16 Encoding. If APR_ENCODE_COLON, separate each token with a colon. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base16_binary ( apr_pool_t * p , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7947,7 +8429,7 @@ Convert binary data to base16 (hex), and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base16_binary errors).
 
-**Call shape [`apr_pencode_base16_binary`](../document.lm2#L271):**
+**Call shape [`apr_pencode_base16_binary`](../document.lm2#L242):**
 
 ```lm2
 document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
@@ -7965,11 +8447,13 @@ Source: [apr_encode.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The original string. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 32 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base32 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -7981,7 +8465,7 @@ Convert text data to base32, and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base32 errors).
 
-**Call shape [`apr_pencode_base32`](../document.lm2#L184):**
+**Call shape [`apr_pencode_base32`](../document.lm2#L155):**
 
 ```lm2
 document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
@@ -7999,11 +8483,13 @@ Source: [apr_encode.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_uchar_ptr` | The original buffer. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 32 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_BASE32HEX, use RFC4648 base32hex Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base32_binary ( apr_pool_t * p , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8015,7 +8501,7 @@ Convert binary data to base32, and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base32_binary errors).
 
-**Call shape [`apr_pencode_base32_binary`](../document.lm2#L284):**
+**Call shape [`apr_pencode_base32_binary`](../document.lm2#L255):**
 
 ```lm2
 document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
@@ -8033,11 +8519,13 @@ Source: [apr_encode.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string. |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_char_ptr` | The original string. |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ENCODE_STRING if the actual length should be computed based on NUL termination. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 64 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_URL, use RFC4648 Base 64 Encoding with URL and Filename Safe Alphabet. If APR_ENCODE_BASE64URL, use RFC7515 base64url Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base64 ( apr_pool_t * p , const char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8049,7 +8537,7 @@ Convert text data to base64, and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base64 errors).
 
-**Call shape [`apr_pencode_base64`](../document.lm2#L199):**
+**Call shape [`apr_pencode_base64`](../document.lm2#L170):**
 
 ```lm2
 document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
@@ -8067,11 +8555,13 @@ Source: [apr_encode.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from. |
-| `src` | `c.lmx_platform_extra_apr_readonly_unsigned_char_fa103a996d` | The original buffer. |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer. |
+| `p` | `@apr_pool_t` | Pool to allocate from. |
+| `src` | `const_uchar_ptr` | The original buffer. |
+| `slen` | `apr_ssize_t` | The length of the original buffer. |
 | `flags` | `int` | If APR_ENCODE_NONE, emit RFC4648 Base 64 Encoding. If APR_ENCODE_NOPADDING, omit the = padding character.	If APR_ENCODE_URL, use RFC4648 Base 64 Encoding with URL and Filename Safe Alphabet. If APR_ENCODE_BASE64URL, use RFC7515 base64url Encoding. |
-| `len` | `@c.apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+| `len` | `@apr_size_t` | If not NULL, outputs the length of the encoding (excluding the trailing NUL). |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pencode_base64_binary ( apr_pool_t * p , const unsigned char * src , apr_ssize_t slen , int flags , apr_size_t * len ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8083,7 +8573,7 @@ Convert binary data to base64, and return the results from a pool.
 or NULL if src is NULL or allocation failed or the encoding is not
 possible (see apr_encode_base64_binary errors).
 
-**Call shape [`apr_pencode_base64_binary`](../document.lm2#L298):**
+**Call shape [`apr_pencode_base64_binary`](../document.lm2#L269):**
 
 ```lm2
 document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
@@ -8101,9 +8591,11 @@ Source: [apr_encode.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
 | `quote` | `int` | If non zero, encode double quotes |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_echo ( apr_pool_t * p , const char * str , int quote )
@@ -8119,7 +8611,7 @@ If quote is not zero, the double quote character will also be escaped.
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or the string is NULL.
 
-**Call shape [`apr_pescape_echo`](../text.lm2#L613):**
+**Call shape [`apr_pescape_echo`](../text.lm2#L744):**
 
 ```lm2
 text\apr\pescape_echo(input_p input_str input_quote)
@@ -8137,9 +8629,11 @@ Source: [apr_escape.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
 | `toasc` | `int` | If non zero, encode non ascii characters |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_entity ( apr_pool_t * p , const char * str , int toasc ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8150,7 +8644,7 @@ Apply entity encoding to a string, returning the result from a pool. Characters 
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or the string is NULL.
 
-**Call shape [`apr_pescape_entity`](../text.lm2#L631):**
+**Call shape [`apr_pescape_entity`](../text.lm2#L762):**
 
 ```lm2
 text\apr\pescape_entity(input_p input_str input_toasc)
@@ -8168,10 +8662,12 @@ Source: [apr_escape.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `src` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The original buffer |
-| `slen` | `c.apr_size_t` | The length of the original buffer |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `src` | `const_void_ptr` | The original buffer |
+| `slen` | `apr_size_t` | The length of the original buffer |
 | `colon` | `int` | If not zero, insert colon characters between hex digits. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_hex ( apr_pool_t * p , const void * src , apr_size_t slen , int colon ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8182,7 +8678,7 @@ Convert binary data to a hex encoding, and return the results from a pool.
 **Result:** A zero padded buffer allocated from the pool on success, or
 NULL if src was NULL.
 
-**Call shape [`apr_pescape_hex`](../text.lm2#L743):**
+**Call shape [`apr_pescape_hex`](../text.lm2#L831):**
 
 ```lm2
 text\apr\pescape_hex(input_p input_src input_slen input_colon)
@@ -8200,10 +8696,12 @@ Source: [apr_escape.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `src` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The original buffer |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `src` | `const_void_ptr` | The original buffer |
+| `slen` | `apr_ssize_t` | The length of the original buffer |
 | `flags` | `int` | APR_ESCAPE_LDAP_DN for RFC4514, APR_ESCAPE_LDAP_FILTER for RFC4515, APR_ESCAPE_LDAP_ALL for both |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_ldap ( apr_pool_t * p , const void * src , apr_ssize_t slen , int flags ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8214,7 +8712,7 @@ Apply LDAP escaping to binary data, and return the results from a pool. Characte
 **Result:** A zero padded buffer allocated from the pool on success, or
 NULL if src was NULL.
 
-**Call shape [`apr_pescape_ldap`](../text.lm2#L725):**
+**Call shape [`apr_pescape_ldap`](../text.lm2#L850):**
 
 ```lm2
 text\apr\pescape_ldap(input_p input_src input_slen input_flags)
@@ -8232,9 +8730,11 @@ Source: [apr_escape.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
 | `partial` | `int` | If non zero, suppresses the prepending of "./" |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_path ( apr_pool_t * p , const char * str , int partial ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8254,7 +8754,7 @@ something with a '/' in it (and thus does not prefix "./").
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or if the string was NULL.
 
-**Call shape [`apr_pescape_path`](../text.lm2#L595):**
+**Call shape [`apr_pescape_path`](../text.lm2#L726):**
 
 ```lm2
 text\apr\pescape_path(input_p input_str input_partial)
@@ -8272,8 +8772,10 @@ Source: [apr_escape.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | String to be escaped |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | String to be escaped |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_path_segment ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8284,7 +8786,7 @@ Escape a path segment, as defined in RFC1808, returning the result from a pool.
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or the string is NULL.
 
-**Call shape [`apr_pescape_path_segment`](../text.lm2#L489):**
+**Call shape [`apr_pescape_path_segment`](../text.lm2#L614):**
 
 ```lm2
 text\apr\pescape_path_segment(input_p input_str)
@@ -8302,8 +8804,10 @@ Source: [apr_escape.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_shell ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8318,7 +8822,7 @@ If no characters were escaped, the original string is returned.
 **Result:** the encoded string, allocated from the pool, or the original
 string if no escaping took place or the string was NULL.
 
-**Call shape [`apr_pescape_shell`](../text.lm2#L498):**
+**Call shape [`apr_pescape_shell`](../text.lm2#L623):**
 
 ```lm2
 text\apr\pescape_shell(input_p input_str)
@@ -8336,8 +8840,10 @@ Source: [apr_escape.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | String to be escaped |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | String to be escaped |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pescape_urlencoded ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8348,7 +8854,7 @@ Urlencode a string, as defined in http://www.w3.org/TR/html401/interact/forms.ht
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or if the string was NULL.
 
-**Call shape [`apr_pescape_urlencoded`](../text.lm2#L508):**
+**Call shape [`apr_pescape_urlencoded`](../text.lm2#L633):**
 
 ```lm2
 text\apr\pescape_urlencoded(input_p input_str)
@@ -8366,9 +8872,11 @@ Source: [apr_escape.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
-| `m` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The memory to duplicate |
-| `n` | `c.apr_size_t` | The number of bytes to duplicate |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+| `m` | `const_void_ptr` | The memory to duplicate |
+| `n` | `apr_size_t` | The number of bytes to duplicate |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_pmemdup ( apr_pool_t * p , const void * m , apr_size_t n ) __attribute__ ( ( alloc_size ( 3 ) ) )
@@ -8378,7 +8886,7 @@ Duplicate a block of memory.
 
 **Result:** The new block of memory or NULL if m == NULL
 
-**Call shape [`apr_pmemdup`](../text.lm2#L706):**
+**Call shape [`apr_pmemdup`](../text.lm2#L813):**
 
 ```lm2
 text\apr\pmemdup(input_p input_m input_n)
@@ -8396,10 +8904,12 @@ Source: [apr_strings.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `aprset` | `@c.apr_pollfd_t` | The poll structure we will be using. |
-| `numsock` | `c.apr_int32_t` | The number of descriptors we are polling |
-| `nsds` | `@c.apr_int32_t` | The number of descriptors signalled (output parameter) |
-| `timeout` | `c.apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollset_wakeup() has been called. |
+| `aprset` | `@apr_pollfd_t` | The poll structure we will be using. |
+| `numsock` | `apr_int32_t` | The number of descriptors we are polling |
+| `nsds` | `@apr_int32_t` | The number of descriptors signalled (output parameter) |
+| `timeout` | `apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollset_wakeup() has been called. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_poll ( apr_pollfd_t * aprset , apr_int32_t numsock , apr_int32_t * nsds , apr_interval_time_t timeout )
@@ -8409,7 +8919,7 @@ Poll the descriptors in the poll structure The number of descriptors signalled i
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_poll`](../net.lm2#L7533):**
+**Call shape [`apr_poll`](../net.lm2#L9713):**
 
 ```lm2
 net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
@@ -8427,6 +8937,8 @@ Source: [apr_poll.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 APR_DECLARE ( const char * ) apr_poll_method_defname ( void )
 ```
@@ -8435,7 +8947,7 @@ Return a printable representation of the default pollset method (APR_POLLSET_DEF
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_poll_method_defname`](../net.lm2#L7676):**
+**Call shape [`apr_poll_method_defname`](../net.lm2#L9856):**
 
 ```lm2
 net\event\apr\poll_method_defname()
@@ -8453,8 +8965,10 @@ Source: [apr_poll.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@c.apr_pollcb_t` | The pollcb to which to add the descriptor |
-| `descriptor` | `@c.apr_pollfd_t` | The descriptor to add |
+| `pollcb` | `@apr_pollcb_t` | The pollcb to which to add the descriptor |
+| `descriptor` | `@apr_pollfd_t` | The descriptor to add |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_add ( apr_pollcb_t * pollcb , apr_pollfd_t * descriptor )
@@ -8464,7 +8978,7 @@ Add a socket or file descriptor to a pollcb If you set client_data in the descri
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_add`](../net.lm2#L7502):**
+**Call shape [`apr_pollcb_add`](../net.lm2#L9682):**
 
 ```lm2
 net\event\apr\pollcb_add(input_pollcb input_descriptor)
@@ -8482,10 +8996,12 @@ Source: [apr_poll.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@@c.apr_pollcb_t` | The pointer in which to return the newly created object |
-| `size` | `c.apr_uint32_t` | The maximum number of descriptors that a single _poll can return. |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the pollcb |
-| `flags` | `c.apr_uint32_t` | Optional flags to modify the operation of the pollcb. |
+| `pollcb` | `@@apr_pollcb_t` | The pointer in which to return the newly created object |
+| `size` | `apr_uint32_t` | The maximum number of descriptors that a single _poll can return. |
+| `p` | `@apr_pool_t` | The pool from which to allocate the pollcb |
+| `flags` | `apr_uint32_t` | Optional flags to modify the operation of the pollcb. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_create ( apr_pollcb_t * * pollcb , apr_uint32_t size , apr_pool_t * p , apr_uint32_t flags )
@@ -8495,7 +9011,7 @@ Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_create`](../net.lm2#L7623):**
+**Call shape [`apr_pollcb_create`](../net.lm2#L9781):**
 
 ```lm2
 net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
@@ -8513,11 +9029,13 @@ Source: [apr_poll.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@@c.apr_pollcb_t` | The pointer in which to return the newly created object |
-| `size` | `c.apr_uint32_t` | The maximum number of descriptors that a single _poll can return. |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the pollcb |
-| `flags` | `c.apr_uint32_t` | Optional flags to modify the operation of the pollcb. |
-| `method` | `c.apr_pollset_method_e` | Poll method to use. See #apr_pollset_method_e.  If this method cannot be used, the default method will be used unless the APR_POLLSET_NODEFAULT flag has been specified. |
+| `pollcb` | `@@apr_pollcb_t` | The pointer in which to return the newly created object |
+| `size` | `apr_uint32_t` | The maximum number of descriptors that a single _poll can return. |
+| `p` | `@apr_pool_t` | The pool from which to allocate the pollcb |
+| `flags` | `apr_uint32_t` | Optional flags to modify the operation of the pollcb. |
+| `method` | `apr_pollset_method_e` | Poll method to use. See #apr_pollset_method_e.  If this method cannot be used, the default method will be used unless the APR_POLLSET_NODEFAULT flag has been specified. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_create_ex ( apr_pollcb_t * * pollcb , apr_uint32_t size , apr_pool_t * p , apr_uint32_t flags , apr_pollset_method_e method )
@@ -8527,7 +9045,7 @@ Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_create_ex`](../net.lm2#L7603):**
+**Call shape [`apr_pollcb_create_ex`](../net.lm2#L9803):**
 
 ```lm2
 net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
@@ -8545,7 +9063,9 @@ Source: [apr_poll.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@c.apr_pollcb_t` | The pollcb to use |
+| `pollcb` | `@apr_pollcb_t` | The pollcb to use |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pollcb_method_name ( apr_pollcb_t * pollcb )
@@ -8555,7 +9075,7 @@ Return a printable representation of the pollcb method.
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_pollcb_method_name`](../net.lm2#L7698):**
+**Call shape [`apr_pollcb_method_name`](../net.lm2#L9878):**
 
 ```lm2
 net\event\apr\pollcb_method_name(input_pollcb)
@@ -8573,10 +9093,12 @@ Source: [apr_poll.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@c.apr_pollcb_t` | The pollcb to use |
-| `timeout` | `c.apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollcb_wakeup() has been called. |
-| `func` | `c.apr_pollcb_cb_t` | Callback function to call for each active descriptor. |
+| `pollcb` | `@apr_pollcb_t` | The pollcb to use |
+| `timeout` | `apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollcb_wakeup() has been called. |
+| `func` | `apr_pollcb_cb_t` | Callback function to call for each active descriptor. |
 | `baton` | `@` | Opaque baton passed to the callback function. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_poll ( apr_pollcb_t * pollcb , apr_interval_time_t timeout , apr_pollcb_cb_t func , void * baton )
@@ -8586,7 +9108,7 @@ Block for activity on the descriptor(s) in a pollcb Multiple signalled condition
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_poll`](../net.lm2#L7486):**
+**Call shape [`apr_pollcb_poll`](../net.lm2#L9666):**
 
 ```lm2
 net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
@@ -8604,8 +9126,10 @@ Source: [apr_poll.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@c.apr_pollcb_t` | The pollcb from which to remove the descriptor |
-| `descriptor` | `@c.apr_pollfd_t` | The descriptor to remove |
+| `pollcb` | `@apr_pollcb_t` | The pollcb from which to remove the descriptor |
+| `descriptor` | `@apr_pollfd_t` | The descriptor to remove |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_remove ( apr_pollcb_t * pollcb , apr_pollfd_t * descriptor )
@@ -8615,7 +9139,7 @@ Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND i
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_remove`](../net.lm2#L7511):**
+**Call shape [`apr_pollcb_remove`](../net.lm2#L9691):**
 
 ```lm2
 net\event\apr\pollcb_remove(input_pollcb input_descriptor)
@@ -8633,7 +9157,9 @@ Source: [apr_poll.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollcb` | `@c.apr_pollcb_t` | The pollcb to use |
+| `pollcb` | `@apr_pollcb_t` | The pollcb to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollcb_wakeup ( apr_pollcb_t * pollcb )
@@ -8643,7 +9169,7 @@ Interrupt the blocked apr_pollcb_poll() call. If the pollcb was not created with
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollcb_wakeup`](../net.lm2#L7688):**
+**Call shape [`apr_pollcb_wakeup`](../net.lm2#L9868):**
 
 ```lm2
 net\event\apr\pollcb_wakeup(input_pollcb)
@@ -8661,8 +9187,10 @@ Source: [apr_poll.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset to which to add the descriptor |
-| `descriptor` | `c.lmx_platform_extra_apr_readonly_apr_pollfd_t_b441a1c3b3` | The descriptor to add |
+| `pollset` | `@apr_pollset_t` | The pollset to which to add the descriptor |
+| `descriptor` | `@const_apr_pollfd_t` | The descriptor to add |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_add ( apr_pollset_t * pollset , const apr_pollfd_t * descriptor )
@@ -8672,7 +9200,7 @@ Add a socket or file descriptor to a pollset If you set client_data in the descr
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_add`](../net.lm2#L7571):**
+**Call shape [`apr_pollset_add`](../net.lm2#L9751):**
 
 ```lm2
 net\event\apr\pollset_add(input_pollset input_descriptor)
@@ -8690,10 +9218,12 @@ Source: [apr_poll.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@@c.apr_pollset_t` | The pointer in which to return the newly created object |
-| `size` | `c.apr_uint32_t` | The maximum number of descriptors that this pollset can hold |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the pollset |
-| `flags` | `c.apr_uint32_t` | Optional flags to modify the operation of the pollset. |
+| `pollset` | `@@apr_pollset_t` | The pointer in which to return the newly created object |
+| `size` | `apr_uint32_t` | The maximum number of descriptors that this pollset can hold |
+| `p` | `@apr_pool_t` | The pool from which to allocate the pollset |
+| `flags` | `apr_uint32_t` | Optional flags to modify the operation of the pollset. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_create ( apr_pollset_t * * pollset , apr_uint32_t size , apr_pool_t * p , apr_uint32_t flags )
@@ -8703,7 +9233,7 @@ Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_create`](../net.lm2#L7666):**
+**Call shape [`apr_pollset_create`](../net.lm2#L9823):**
 
 ```lm2
 net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
@@ -8721,11 +9251,13 @@ Source: [apr_poll.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@@c.apr_pollset_t` | The pointer in which to return the newly created object |
-| `size` | `c.apr_uint32_t` | The maximum number of descriptors that this pollset can hold |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the pollset |
-| `flags` | `c.apr_uint32_t` | Optional flags to modify the operation of the pollset. |
-| `method` | `c.apr_pollset_method_e` | Poll method to use. See #apr_pollset_method_e.  If this method cannot be used, the default method will be used unless the APR_POLLSET_NODEFAULT flag has been specified. |
+| `pollset` | `@@apr_pollset_t` | The pointer in which to return the newly created object |
+| `size` | `apr_uint32_t` | The maximum number of descriptors that this pollset can hold |
+| `p` | `@apr_pool_t` | The pool from which to allocate the pollset |
+| `flags` | `apr_uint32_t` | Optional flags to modify the operation of the pollset. |
+| `method` | `apr_pollset_method_e` | Poll method to use. See #apr_pollset_method_e.  If this method cannot be used, the default method will be used unless the APR_POLLSET_NODEFAULT flag has been specified. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_create_ex ( apr_pollset_t * * pollset , apr_uint32_t size , apr_pool_t * p , apr_uint32_t flags , apr_pollset_method_e method )
@@ -8735,7 +9267,7 @@ Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_create_ex`](../net.lm2#L7646):**
+**Call shape [`apr_pollset_create_ex`](../net.lm2#L9846):**
 
 ```lm2
 net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
@@ -8753,7 +9285,9 @@ Source: [apr_poll.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset to destroy |
+| `pollset` | `@apr_pollset_t` | The pollset to destroy |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_destroy ( apr_pollset_t * pollset )
@@ -8763,7 +9297,7 @@ Destroy a pollset object
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_destroy`](../net.lm2#L7709):**
+**Call shape [`apr_pollset_destroy`](../net.lm2#L9889):**
 
 ```lm2
 net\event\apr\pollset_destroy(input_pollset)
@@ -8781,7 +9315,9 @@ Source: [apr_poll.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset to use |
+| `pollset` | `@apr_pollset_t` | The pollset to use |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_pollset_method_name ( apr_pollset_t * pollset )
@@ -8791,7 +9327,7 @@ Return a printable representation of the pollset method.
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_pollset_method_name`](../net.lm2#L7726):**
+**Call shape [`apr_pollset_method_name`](../net.lm2#L9906):**
 
 ```lm2
 net\event\apr\pollset_method_name(input_pollset)
@@ -8809,10 +9345,12 @@ Source: [apr_poll.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset to use |
-| `timeout` | `c.apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollset_wakeup() has been called. |
-| `num` | `@c.apr_int32_t` | Number of signalled descriptors (output parameter) |
-| `descriptors` | `c.lmx_platform_extra_apr_readonly_apr_pollfd_t_4a89981f78` | Array of signalled descriptors (output parameter) |
+| `pollset` | `@apr_pollset_t` | The pollset to use |
+| `timeout` | `apr_interval_time_t` | The amount of time in microseconds to wait.  This is a maximum, not a minimum.  If a descriptor is signalled, the function will return before this time.  If timeout is negative, the function will block until a descriptor is signalled or until apr_pollset_wakeup() has been called. |
+| `num` | `@apr_int32_t` | Number of signalled descriptors (output parameter) |
+| `descriptors` | `@@const_apr_pollfd_t` | Array of signalled descriptors (output parameter) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_poll ( apr_pollset_t * pollset , apr_interval_time_t timeout , apr_int32_t * num , const apr_pollfd_t * * descriptors )
@@ -8822,7 +9360,7 @@ Block for activity on the descriptor(s) in a pollset APR_EINTR will be returned 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_poll`](../net.lm2#L7555):**
+**Call shape [`apr_pollset_poll`](../net.lm2#L9735):**
 
 ```lm2
 net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
@@ -8840,8 +9378,10 @@ Source: [apr_poll.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset from which to remove the descriptor |
-| `descriptor` | `c.lmx_platform_extra_apr_readonly_apr_pollfd_t_b441a1c3b3` | The descriptor to remove |
+| `pollset` | `@apr_pollset_t` | The pollset from which to remove the descriptor |
+| `descriptor` | `@const_apr_pollfd_t` | The descriptor to remove |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_remove ( apr_pollset_t * pollset , const apr_pollfd_t * descriptor )
@@ -8851,7 +9391,7 @@ Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_remove`](../net.lm2#L7581):**
+**Call shape [`apr_pollset_remove`](../net.lm2#L9761):**
 
 ```lm2
 net\event\apr\pollset_remove(input_pollset input_descriptor)
@@ -8869,7 +9409,9 @@ Source: [apr_poll.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pollset` | `@c.apr_pollset_t` | The pollset to use |
+| `pollset` | `@apr_pollset_t` | The pollset to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pollset_wakeup ( apr_pollset_t * pollset )
@@ -8879,7 +9421,7 @@ Interrupt the blocked apr_pollset_poll() call. If the pollset was not created wi
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pollset_wakeup`](../net.lm2#L7716):**
+**Call shape [`apr_pollset_wakeup`](../net.lm2#L9896):**
 
 ```lm2
 net\event\apr\pollset_wakeup(input_pollset)
@@ -8897,7 +9439,9 @@ Source: [apr_poll.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool for retrieving the abort function. |
+| `pool` | `@apr_pool_t` | The pool for retrieving the abort function. |
+
+**LMX result type:** `apr_abortfunc_t`.
 
 ```c
 APR_DECLARE ( apr_abortfunc_t ) apr_pool_abort_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8907,7 +9451,7 @@ Get the abort function associated with the specified pool.
 
 **Result:** The abort function for the given pool.
 
-**Call shape [`apr_pool_abort_get`](../os.lm2#L3249):**
+**Call shape [`apr_pool_abort_get`](../os.lm2#L4142):**
 
 ```lm2
 os\memory\apr\pool_abort_get(input_pool)
@@ -8925,8 +9469,8 @@ Source: [apr_pools.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `abortfunc` | `c.apr_abortfunc_t` | — |
-| `pool` | `@c.apr_pool_t` | — |
+| `abortfunc` | `apr_abortfunc_t` | — |
+| `pool` | `@apr_pool_t` | — |
 
 ```c
 APR_DECLARE ( void ) apr_pool_abort_set ( apr_abortfunc_t abortfunc , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -8936,7 +9480,7 @@ Set the function to be called when an allocation failure occurs. If the program 
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_abort_set`](../os.lm2#L2555):**
+**Call shape [`apr_pool_abort_set`](../os.lm2#L3431):**
 
 ```lm2
 os\memory\apr\pool_abort_set(input_abortfunc input_pool)
@@ -8954,7 +9498,9 @@ Source: [apr_pools.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool to get the allocator from. |
+| `pool` | `@apr_pool_t` | The pool to get the allocator from. |
+
+**LMX result type:** `@apr_allocator_t`.
 
 ```c
 APR_DECLARE ( apr_allocator_t * ) apr_pool_allocator_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -8964,7 +9510,7 @@ Find the pool's allocator
 
 **Native result:** `apr_allocator_t *`.
 
-**Call shape [`apr_pool_allocator_get`](../os.lm2#L3259):**
+**Call shape [`apr_pool_allocator_get`](../os.lm2#L4152):**
 
 ```lm2
 os\memory\apr\pool_allocator_get(input_pool)
@@ -8982,10 +9528,10 @@ Source: [apr_pools.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool of the registered cleanup |
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The data of the registered cleanup |
-| `plain_cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The plain cleanup function of the registered cleanup |
-| `child_cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to register as the child cleanup |
+| `p` | `@apr_pool_t` | The pool of the registered cleanup |
+| `data` | `const_void_ptr` | The data of the registered cleanup |
+| `plain_cleanup` | `apr_pool_child_cleanup_set_plain_cleanup_callback` | The plain cleanup function of the registered cleanup |
+| `child_cleanup` | `apr_pool_child_cleanup_set_child_cleanup_callback` | The function to register as the child cleanup |
 
 ```c
 APR_DECLARE ( void ) apr_pool_child_cleanup_set ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) , apr_status_t ( * child_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 , 4 ) ) )
@@ -8999,7 +9545,7 @@ function replaced with `child_cleanup.`
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_child_cleanup_set`](../os.lm2#L2770):**
+**Call shape [`apr_pool_child_cleanup_set`](../os.lm2#L3654):**
 
 ```lm2
 os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -9025,7 +9571,7 @@ Run all registered child cleanups, in preparation for an exec() call in a forked
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_cleanup_for_exec`](../os.lm2#L3124):**
+**Call shape [`apr_pool_cleanup_for_exec`](../os.lm2#L4017):**
 
 ```lm2
 os\memory\apr\pool_cleanup_for_exec()
@@ -9043,9 +9589,9 @@ Source: [apr_pools.h:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to remove the cleanup from |
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The data of the registered cleanup |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to remove from cleanup |
+| `p` | `@apr_pool_t` | The pool to remove the cleanup from |
+| `data` | `const_void_ptr` | The data of the registered cleanup |
+| `cleanup` | `apr_pool_cleanup_kill_cleanup_callback` | The function to remove from cleanup |
 
 ```c
 APR_DECLARE ( void ) apr_pool_cleanup_kill ( apr_pool_t * p , const void * data , apr_status_t ( * cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )
@@ -9061,7 +9607,7 @@ function
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_cleanup_kill`](../os.lm2#L2794):**
+**Call shape [`apr_pool_cleanup_kill`](../os.lm2#L3668):**
 
 ```lm2
 os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
@@ -9081,6 +9627,8 @@ Source: [apr_pools.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `data` | `@` | The data to cleanup, will not be used by this function. |
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE_NONSTD ( apr_status_t ) apr_pool_cleanup_null ( void * data )
 ```
@@ -9091,7 +9639,7 @@ Passed to apr_pool_cleanup_register() when no cleanup is required.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_cleanup_null`](../os.lm2#L3142):**
+**Call shape [`apr_pool_cleanup_null`](../os.lm2#L4035):**
 
 ```lm2
 os\memory\apr\pool_cleanup_null(input_data)
@@ -9109,10 +9657,10 @@ Source: [apr_pools.h:700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to register the cleanup with |
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The data to pass to the cleanup function. |
-| `plain_cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to call when the pool is cleared or destroyed |
-| `child_cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to call when a child process is about to exec - this function is called in the child, obviously! |
+| `p` | `@apr_pool_t` | The pool to register the cleanup with |
+| `data` | `const_void_ptr` | The data to pass to the cleanup function. |
+| `plain_cleanup` | `apr_pool_cleanup_register_plain_cleanup_callback` | The function to call when the pool is cleared or destroyed |
+| `child_cleanup` | `apr_pool_cleanup_register_child_cleanup_callback` | The function to call when a child process is about to exec - this function is called in the child, obviously! |
 
 ```c
 APR_DECLARE ( void ) apr_pool_cleanup_register ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) , apr_status_t ( * child_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 , 4 ) ) )
@@ -9122,7 +9670,7 @@ Register a function to be called when a pool is cleared or destroyed
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_cleanup_register`](../os.lm2#L2780):**
+**Call shape [`apr_pool_cleanup_register`](../os.lm2#L3685):**
 
 ```lm2
 os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
@@ -9140,9 +9688,11 @@ Source: [apr_pools.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to remove the cleanup from |
+| `p` | `@apr_pool_t` | The pool to remove the cleanup from |
 | `data` | `@` | The data to remove from cleanup |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to remove from cleanup |
+| `cleanup` | `apr_pool_cleanup_run_cleanup_callback` | The function to remove from cleanup |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_cleanup_run ( apr_pool_t * p , void * data , apr_status_t ( * cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )
@@ -9156,7 +9706,7 @@ with `data` as the argument.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_cleanup_run`](../os.lm2#L2847):**
+**Call shape [`apr_pool_cleanup_run`](../os.lm2#L3739):**
 
 ```lm2
 os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
@@ -9174,7 +9724,7 @@ Source: [apr_pools.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to clear |
+| `p` | `@apr_pool_t` | The pool to clear |
 
 ```c
 APR_DECLARE ( void ) apr_pool_clear ( apr_pool_t * p ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9186,7 +9736,7 @@ Clear all memory in the pool and run all the cleanups. This also destroys all su
 
 see: apr_pool_destroy()
 
-**Call shape [`apr_pool_clear`](../os.lm2#L3220):**
+**Call shape [`apr_pool_clear`](../os.lm2#L4113):**
 
 ```lm2
 os\memory\apr\pool_clear(input_p)
@@ -9204,8 +9754,8 @@ Source: [apr_pools.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | See: apr_pool_clear. |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `p` | `@apr_pool_t` | See: apr_pool_clear. |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
 
 ```c
 APR_DECLARE ( void ) apr_pool_clear_debug ( apr_pool_t * p , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9215,7 +9765,7 @@ Debug version of apr_pool_clear. Only available when APR_POOL_DEBUG is defined. 
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_clear_debug`](../os.lm2#L2733):**
+**Call shape [`apr_pool_clear_debug`](../os.lm2#L3617):**
 
 ```lm2
 os\memory\apr\pool_clear_debug(input_p input_file_line)
@@ -9233,8 +9783,10 @@ Source: [apr_pools.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | The pool we have just created. |
-| `parent` | `@c.apr_pool_t` | The parent pool.  If this is NULL, the new pool is a root pool.  If it is non-NULL, the new pool will inherit all of its parent pool's attributes, except the apr_pool_t will be a sub-pool. |
+| `newpool` | `@@apr_pool_t` | The pool we have just created. |
+| `parent` | `@apr_pool_t` | The parent pool.  If this is NULL, the new pool is a root pool.  If it is non-NULL, the new pool will inherit all of its parent pool's attributes, except the apr_pool_t will be a sub-pool. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create ( apr_pool_t * * newpool , apr_pool_t * parent )
@@ -9244,7 +9796,7 @@ Create a new pool. This function is thread-safe, in the sense that multiple thre
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create`](../os.lm2#L2985):**
+**Call shape [`apr_pool_create`](../os.lm2#L3878):**
 
 ```lm2
 os\memory\apr\pool_create(input_newpool input_parent)
@@ -9262,7 +9814,9 @@ Source: [apr_pools.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | The pool we have just created. |
+| `newpool` | `@@apr_pool_t` | The pool we have just created. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_core ( apr_pool_t * * newpool )
@@ -9272,7 +9826,7 @@ Create a new unmanaged pool.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create_core`](../os.lm2#L3307):**
+**Call shape [`apr_pool_create_core`](../os.lm2#L4224):**
 
 ```lm2
 os\memory\apr\pool_create_core(input_newpool)
@@ -9290,9 +9844,11 @@ Source: [apr_pools.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | The pool we have just created. |
-| `abort_fn` | `c.apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
-| `allocator` | `@c.apr_allocator_t` | The allocator to use with the new pool.  If NULL a new allocator will be created with the new pool as owner. |
+| `newpool` | `@@apr_pool_t` | The pool we have just created. |
+| `abort_fn` | `apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
+| `allocator` | `@apr_allocator_t` | The allocator to use with the new pool.  If NULL a new allocator will be created with the new pool as owner. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator )
@@ -9304,7 +9860,7 @@ Create a new pool.
 
 deprecated: @see apr_pool_create_unmanaged_ex.
 
-**Call shape [`apr_pool_create_core_ex`](../os.lm2#L2929):**
+**Call shape [`apr_pool_create_core_ex`](../os.lm2#L3822):**
 
 ```lm2
 os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
@@ -9322,10 +9878,12 @@ Source: [apr_pools.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | @see apr_pool_create_unmanaged. |
-| `abort_fn` | `c.apr_abortfunc_t` | @see apr_pool_create_unmanaged. |
-| `allocator` | `@c.apr_allocator_t` | @see apr_pool_create_unmanaged. |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `newpool` | `@@apr_pool_t` | @see apr_pool_create_unmanaged. |
+| `abort_fn` | `apr_abortfunc_t` | @see apr_pool_create_unmanaged. |
+| `allocator` | `@apr_allocator_t` | @see apr_pool_create_unmanaged. |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_core_ex_debug ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line )
@@ -9337,7 +9895,7 @@ Debug version of apr_pool_create_core_ex.
 
 deprecated: @see apr_pool_create_unmanaged_ex_debug.
 
-**Call shape [`apr_pool_create_core_ex_debug`](../os.lm2#L2957):**
+**Call shape [`apr_pool_create_core_ex_debug`](../os.lm2#L3850):**
 
 ```lm2
 os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -9355,10 +9913,12 @@ Source: [apr_pools.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | The pool we have just created. |
-| `parent` | `@c.apr_pool_t` | The parent pool.  If this is NULL, the new pool is a root pool.  If it is non-NULL, the new pool will inherit all of its parent pool's attributes, except the apr_pool_t will be a sub-pool. |
-| `abort_fn` | `c.apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
-| `allocator` | `@c.apr_allocator_t` | The allocator to use with the new pool.  If NULL the allocator of the parent pool will be used. |
+| `newpool` | `@@apr_pool_t` | The pool we have just created. |
+| `parent` | `@apr_pool_t` | The parent pool.  If this is NULL, the new pool is a root pool.  If it is non-NULL, the new pool will inherit all of its parent pool's attributes, except the apr_pool_t will be a sub-pool. |
+| `abort_fn` | `apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
+| `allocator` | `@apr_allocator_t` | The allocator to use with the new pool.  If NULL the allocator of the parent pool will be used. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_ex ( apr_pool_t * * newpool , apr_pool_t * parent , apr_abortfunc_t abort_fn , apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9368,7 +9928,7 @@ Create a new pool. This function is thread-safe, in the sense that multiple thre
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create_ex`](../os.lm2#L3028):**
+**Call shape [`apr_pool_create_ex`](../os.lm2#L3921):**
 
 ```lm2
 os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
@@ -9386,11 +9946,13 @@ Source: [apr_pools.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | @see apr_pool_create. |
-| `parent` | `@c.apr_pool_t` | @see apr_pool_create. |
-| `abort_fn` | `c.apr_abortfunc_t` | @see apr_pool_create. |
-| `allocator` | `@c.apr_allocator_t` | @see apr_pool_create. |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `newpool` | `@@apr_pool_t` | @see apr_pool_create. |
+| `parent` | `@apr_pool_t` | @see apr_pool_create. |
+| `abort_fn` | `apr_abortfunc_t` | @see apr_pool_create. |
+| `allocator` | `@apr_allocator_t` | @see apr_pool_create. |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_ex_debug ( apr_pool_t * * newpool , apr_pool_t * parent , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9400,7 +9962,7 @@ Debug version of apr_pool_create_ex. Only available when APR_POOL_DEBUG is defin
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create_ex_debug`](../os.lm2#L3007):**
+**Call shape [`apr_pool_create_ex_debug`](../os.lm2#L3900):**
 
 ```lm2
 os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
@@ -9418,7 +9980,9 @@ Source: [apr_pools.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | — |
+| `newpool` | `@@apr_pool_t` | — |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged ( apr_pool_t * * newpool )
@@ -9426,7 +9990,7 @@ APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged ( apr_pool_t * * newpool 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create_unmanaged`](../os.lm2#L3312):**
+**Call shape [`apr_pool_create_unmanaged`](../os.lm2#L4229):**
 
 ```lm2
 os\memory\apr\pool_create_unmanaged(input_newpool)
@@ -9446,9 +10010,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | The pool we have just created. |
-| `abort_fn` | `c.apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
-| `allocator` | `@c.apr_allocator_t` | The allocator to use with the new pool.  If NULL a new allocator will be created with the new pool as owner. |
+| `newpool` | `@@apr_pool_t` | The pool we have just created. |
+| `abort_fn` | `apr_abortfunc_t` | A function to use if the pool cannot allocate more memory. |
+| `allocator` | `@apr_allocator_t` | The allocator to use with the new pool.  If NULL a new allocator will be created with the new pool as owner. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9463,7 +10029,7 @@ against sub-pools thereof, will not be executed during an
 invocation of apr_proc_create(), so resources created in an
 "unmanaged" pool hierarchy will leak to child processes.
 
-**Call shape [`apr_pool_create_unmanaged_ex`](../os.lm2#L2940):**
+**Call shape [`apr_pool_create_unmanaged_ex`](../os.lm2#L3833):**
 
 ```lm2
 os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
@@ -9481,10 +10047,12 @@ Source: [apr_pools.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `newpool` | `@@c.apr_pool_t` | @see apr_pool_create_unmanaged. |
-| `abort_fn` | `c.apr_abortfunc_t` | @see apr_pool_create_unmanaged. |
-| `allocator` | `@c.apr_allocator_t` | @see apr_pool_create_unmanaged. |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `newpool` | `@@apr_pool_t` | @see apr_pool_create_unmanaged. |
+| `abort_fn` | `apr_abortfunc_t` | @see apr_pool_create_unmanaged. |
+| `allocator` | `@apr_allocator_t` | @see apr_pool_create_unmanaged. |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_create_unmanaged_ex_debug ( apr_pool_t * * newpool , apr_abortfunc_t abort_fn , apr_allocator_t * allocator , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9494,7 +10062,7 @@ Debug version of apr_pool_create_unmanaged_ex. Only available when APR_POOL_DEBU
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_create_unmanaged_ex_debug`](../os.lm2#L2969):**
+**Call shape [`apr_pool_create_unmanaged_ex_debug`](../os.lm2#L3862):**
 
 ```lm2
 os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
@@ -9512,7 +10080,7 @@ Source: [apr_pools.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to destroy |
+| `p` | `@apr_pool_t` | The pool to destroy |
 
 ```c
 APR_DECLARE ( void ) apr_pool_destroy ( apr_pool_t * p ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9522,7 +10090,7 @@ Destroy the pool. This takes similar action as apr_pool_clear() and then frees a
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_destroy`](../os.lm2#L3227):**
+**Call shape [`apr_pool_destroy`](../os.lm2#L4120):**
 
 ```lm2
 os\memory\apr\pool_destroy(input_p)
@@ -9540,8 +10108,8 @@ Source: [apr_pools.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | See: apr_pool_destroy. |
-| `file_line` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
+| `p` | `@apr_pool_t` | See: apr_pool_destroy. |
+| `file_line` | `const_char_ptr` | Where the function is called from. This is usually APR_POOL__FILE_LINE__. |
 
 ```c
 APR_DECLARE ( void ) apr_pool_destroy_debug ( apr_pool_t * p , const char * file_line ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9551,7 +10119,7 @@ Debug version of apr_pool_destroy. Only available when APR_POOL_DEBUG is defined
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_destroy_debug`](../os.lm2#L2743):**
+**Call shape [`apr_pool_destroy_debug`](../os.lm2#L3627):**
 
 ```lm2
 os\memory\apr\pool_destroy_debug(input_p input_file_line)
@@ -9569,7 +10137,9 @@ Source: [apr_pools.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mem` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The thing allocated in the pool |
+| `mem` | `const_void_ptr` | The thing allocated in the pool |
+
+**LMX result type:** `@apr_pool_t`.
 
 ```c
 APR_DECLARE ( apr_pool_t * ) apr_pool_find ( const void * mem )
@@ -9579,7 +10149,7 @@ Find a pool from something allocated in it.
 
 **Result:** The pool it is allocated in
 
-**Call shape [`apr_pool_find`](../os.lm2#L2540):**
+**Call shape [`apr_pool_find`](../os.lm2#L3416):**
 
 ```lm2
 os\memory\apr\pool_find(input_mem)
@@ -9597,6 +10167,8 @@ Source: [apr_pools.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 No arguments.
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_initialize ( void )
 ```
@@ -9605,7 +10177,7 @@ Setup all of the internal structures required to use pools Programs do NOT need 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_initialize`](../os.lm2#L3115):**
+**Call shape [`apr_pool_initialize`](../os.lm2#L4008):**
 
 ```lm2
 os\memory\apr\pool_initialize()
@@ -9623,8 +10195,10 @@ Source: [apr_pools.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.apr_pool_t` | The pool to search |
-| `b` | `@c.apr_pool_t` | The pool to search for |
+| `a` | `@apr_pool_t` | The pool to search |
+| `b` | `@apr_pool_t` | The pool to search for |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_pool_is_ancestor ( apr_pool_t * a , apr_pool_t * b )
@@ -9635,7 +10209,7 @@ Determine if pool a is an ancestor of pool b. if compiled with APR_POOL_DEBUG, t
 **Result:** True if a is an ancestor of b, NULL is considered an ancestor
 of all pools.
 
-**Call shape [`apr_pool_is_ancestor`](../os.lm2#L3199):**
+**Call shape [`apr_pool_is_ancestor`](../os.lm2#L4092):**
 
 ```lm2
 os\memory\apr\pool_is_ancestor(input_a input_b)
@@ -9653,8 +10227,8 @@ Source: [apr_pools.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The parent pool |
-| `sub` | `@c.apr_pool_t` | The subpool |
+| `p` | `@apr_pool_t` | The parent pool |
+| `sub` | `@apr_pool_t` | The subpool |
 
 ```c
 APR_DECLARE ( void ) apr_pool_join ( apr_pool_t * p , apr_pool_t * sub ) __attribute__ ( ( nonnull ( 2 ) ) )
@@ -9664,7 +10238,7 @@ Guarantee that a subpool has the same lifetime as the parent.
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_join`](../os.lm2#L3210):**
+**Call shape [`apr_pool_join`](../os.lm2#L4103):**
 
 ```lm2
 os\memory\apr\pool_join(input_p input_sub)
@@ -9682,7 +10256,7 @@ Source: [apr_pools.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool to lock |
+| `pool` | `@apr_pool_t` | The pool to lock |
 | `flag` | `int` | The flag |
 
 ```c
@@ -9693,7 +10267,7 @@ Lock a pool
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_lock`](../os.lm2#L2832):**
+**Call shape [`apr_pool_lock`](../os.lm2#L3724):**
 
 ```lm2
 os\memory\apr\pool_lock(input_pool input_flag)
@@ -9711,9 +10285,9 @@ Source: [apr_pools.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.apr_pool_t` | The pool to use to define the processes lifetime |
-| `proc` | `@c.apr_proc_t` | The process to register |
-| `how` | `c.apr_kill_conditions_e` | How to kill the process, one of:  APR_KILL_NEVER         -- process is never sent any signals APR_KILL_ALWAYS        -- process is sent SIGKILL on apr_pool_t cleanup APR_KILL_AFTER_TIMEOUT -- SIGTERM, wait 3 seconds, SIGKILL APR_JUST_WAIT          -- wait forever for the process to complete APR_KILL_ONLY_ONCE     -- send SIGTERM and then wait |
+| `a` | `@apr_pool_t` | The pool to use to define the processes lifetime |
+| `proc` | `@apr_proc_t` | The process to register |
+| `how` | `apr_kill_conditions_e` | How to kill the process, one of:  APR_KILL_NEVER         -- process is never sent any signals APR_KILL_ALWAYS        -- process is sent SIGKILL on apr_pool_t cleanup APR_KILL_AFTER_TIMEOUT -- SIGTERM, wait 3 seconds, SIGKILL APR_JUST_WAIT          -- wait forever for the process to complete APR_KILL_ONLY_ONCE     -- send SIGTERM and then wait |
 
 ```c
 APR_DECLARE ( void ) apr_pool_note_subprocess ( apr_pool_t * a , apr_proc_t * proc , apr_kill_conditions_e how )
@@ -9723,7 +10297,7 @@ Register a process to be killed when a pool dies.
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_note_subprocess`](../os.lm2#L7117):**
+**Call shape [`apr_pool_note_subprocess`](../os.lm2#L8784):**
 
 ```lm2
 os\thread\apr\pool_note_subprocess(input_a input_proc input_how)
@@ -9741,8 +10315,10 @@ Source: [apr_thread_proc.h:787](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to inspect |
+| `p` | `@apr_pool_t` | The pool to inspect |
 | `recurse` | `int` | Recurse/include the subpools' sizes |
+
+**LMX result type:** `apr_size_t`.
 
 ```c
 APR_DECLARE ( apr_size_t ) apr_pool_num_bytes ( apr_pool_t * p , int recurse ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9752,7 +10328,7 @@ Report the number of bytes currently in the pool
 
 **Result:** The number of bytes
 
-**Call shape [`apr_pool_num_bytes`](../os.lm2#L2821):**
+**Call shape [`apr_pool_num_bytes`](../os.lm2#L3713):**
 
 ```lm2
 os\memory\apr\pool_num_bytes(input_p input_recurse)
@@ -9770,7 +10346,9 @@ Source: [apr_pools.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool for retrieving the parent pool. |
+| `pool` | `@apr_pool_t` | The pool for retrieving the parent pool. |
+
+**LMX result type:** `@apr_pool_t`.
 
 ```c
 APR_DECLARE ( apr_pool_t * ) apr_pool_parent_get ( apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9780,7 +10358,7 @@ Get the parent pool of the specified pool.
 
 **Result:** The parent of the given pool.
 
-**Call shape [`apr_pool_parent_get`](../os.lm2#L3238):**
+**Call shape [`apr_pool_parent_get`](../os.lm2#L4131):**
 
 ```lm2
 os\memory\apr\pool_parent_get(input_pool)
@@ -9798,9 +10376,9 @@ Source: [apr_pools.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to register the cleanup with |
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The data to pass to the cleanup function. |
-| `plain_cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The function to call when the pool is cleared or destroyed |
+| `p` | `@apr_pool_t` | The pool to register the cleanup with |
+| `data` | `const_void_ptr` | The data to pass to the cleanup function. |
+| `plain_cleanup` | `apr_pool_pre_cleanup_register_plain_cleanup_callback` | The function to call when the pool is cleared or destroyed |
 
 ```c
 APR_DECLARE ( void ) apr_pool_pre_cleanup_register ( apr_pool_t * p , const void * data , apr_status_t ( * plain_cleanup ) ( void * ) ) __attribute__ ( ( nonnull ( 3 ) ) )
@@ -9814,7 +10392,7 @@ a function that will be called before any of the subpools are destroyed.
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_pre_cleanup_register`](../os.lm2#L2807):**
+**Call shape [`apr_pool_pre_cleanup_register`](../os.lm2#L3699):**
 
 ```lm2
 os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
@@ -9832,8 +10410,8 @@ Source: [apr_pools.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `@c.apr_pool_t` | The pool to tag |
-| `tag` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The tag |
+| `pool` | `@apr_pool_t` | The pool to tag |
+| `tag` | `const_char_ptr` | The tag |
 
 ```c
 APR_DECLARE ( void ) apr_pool_tag ( apr_pool_t * pool , const char * tag ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -9843,7 +10421,7 @@ Tag a pool (give it a name)
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_tag`](../os.lm2#L2754):**
+**Call shape [`apr_pool_tag`](../os.lm2#L3638):**
 
 ```lm2
 os\memory\apr\pool_tag(input_pool input_tag)
@@ -9869,7 +10447,7 @@ Tear down all of the internal structures required to use pools Programs do NOT n
 
 **Native result:** `void`.
 
-**Call shape [`apr_pool_terminate`](../os.lm2#L3131):**
+**Call shape [`apr_pool_terminate`](../os.lm2#L4024):**
 
 ```lm2
 os\memory\apr\pool_terminate()
@@ -9888,8 +10466,10 @@ Source: [apr_pools.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@@` | The user data associated with the pool. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key for the data to retrieve |
-| `pool` | `@c.apr_pool_t` | The current pool. |
+| `key` | `const_char_ptr` | The key for the data to retrieve |
+| `pool` | `@apr_pool_t` | The current pool. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_userdata_get ( void * * data , const char * key , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
@@ -9899,7 +10479,7 @@ Return the data associated with the current pool.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_pool_userdata_get`](../os.lm2#L2862):**
+**Call shape [`apr_pool_userdata_get`](../os.lm2#L3754):**
 
 ```lm2
 os\memory\apr\pool_userdata_get(input_data input_key input_pool)
@@ -9917,10 +10497,12 @@ Source: [apr_pools.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The user data associated with the pool. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use for association |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup program to use to cleanup the data (NULL if none) |
-| `pool` | `@c.apr_pool_t` | The current pool |
+| `data` | `const_void_ptr` | The user data associated with the pool. |
+| `key` | `const_char_ptr` | The key to use for association |
+| `cleanup` | `apr_pool_userdata_set_cleanup_callback` | The cleanup program to use to cleanup the data (NULL if none) |
+| `pool` | `@apr_pool_t` | The current pool |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_userdata_set ( const void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 , 4 ) ) )
@@ -9942,7 +10524,7 @@ keys are used for all of the userdata objects in a particular pool
 subpools is okay) at all times.  Careful namespace prefixing of
 key names is a typical way to help ensure this uniqueness.
 
-**Call shape [`apr_pool_userdata_set`](../os.lm2#L2587):**
+**Call shape [`apr_pool_userdata_set`](../os.lm2#L3463):**
 
 ```lm2
 os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
@@ -9960,10 +10542,12 @@ Source: [apr_pools.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `data` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | The user data associated with the pool. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use for association |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup program to use to cleanup the data (NULL if none) |
-| `pool` | `@c.apr_pool_t` | The current pool |
+| `data` | `const_void_ptr` | The user data associated with the pool. |
+| `key` | `const_char_ptr` | The key to use for association |
+| `cleanup` | `apr_pool_userdata_setn_cleanup_callback` | The cleanup program to use to cleanup the data (NULL if none) |
+| `pool` | `@apr_pool_t` | The current pool |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_pool_userdata_setn ( const void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_pool_t * pool ) __attribute__ ( ( nonnull ( 2 , 4 ) ) )
@@ -9985,7 +10569,7 @@ MUST use apr_pool_userdata_set() in such cases.
 warning: More generally, the key and the data to be attached to the
 pool should have a life span at least as long as the pool itself.
 
-**Call shape [`apr_pool_userdata_setn`](../os.lm2#L2596):**
+**Call shape [`apr_pool_userdata_setn`](../os.lm2#L3480):**
 
 ```lm2
 os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
@@ -10003,12 +10587,14 @@ Source: [apr_pools.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_proc` | `@c.apr_proc_t` | The resulting process handle. |
-| `progname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The program to run |
-| `args` | `c.lmx_platform_extra_apr_readonly_char_const_15015ce15a` | the arguments to pass to the new program.  The first one should be the program name. |
-| `env` | `c.lmx_platform_extra_apr_readonly_char_const_15015ce15a` | The new environment table for the new process.  This should be a list of NULL-terminated strings. This argument is ignored for APR_PROGRAM_ENV, APR_PROGRAM_PATH, and APR_SHELLCMD_ENV types of commands. |
-| `attr` | `@c.apr_procattr_t` | the procattr we should use to determine how to create the new process |
-| `pool` | `@c.apr_pool_t` | The pool to use. |
+| `new_proc` | `@apr_proc_t` | The resulting process handle. |
+| `progname` | `const_char_ptr` | The program to run |
+| `args` | `const_char_ptr_const_ptr` | the arguments to pass to the new program.  The first one should be the program name. |
+| `env` | `const_char_ptr_const_ptr` | The new environment table for the new process.  This should be a list of NULL-terminated strings. This argument is ignored for APR_PROGRAM_ENV, APR_PROGRAM_PATH, and APR_SHELLCMD_ENV types of commands. |
+| `attr` | `@apr_procattr_t` | the procattr we should use to determine how to create the new process |
+| `pool` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_create ( apr_proc_t * new_proc , const char * progname , const char * const * args , const char * const * env , apr_procattr_t * attr , apr_pool_t * pool )
@@ -10021,7 +10607,7 @@ Create a new process and execute a new program within that process.
 note: This function returns without waiting for the new process to terminate;
 use apr_proc_wait for that.
 
-**Call shape [`apr_proc_create`](../os.lm2#L7155):**
+**Call shape [`apr_proc_create`](../os.lm2#L8845):**
 
 ```lm2
 os\thread\apr\proc_create(input_new_proc input_progname input_args input_env input_attr input_pool)
@@ -10041,6 +10627,8 @@ Source: [apr_thread_proc.h:607](https://github.com/michael0xf/LMX/blob/43981fc23
 |---|---|---|
 | `daemonize` | `int` | set to non-zero if the process should daemonize and become a background process, else it will stay in the foreground. |
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_detach ( int daemonize )
 ```
@@ -10049,7 +10637,7 @@ Detach the process from the controlling terminal.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_detach`](../os.lm2#L6780):**
+**Call shape [`apr_proc_detach`](../os.lm2#L8641):**
 
 ```lm2
 os\thread\apr\proc_detach(input_daemonize)
@@ -10067,8 +10655,10 @@ Source: [apr_thread_proc.h:695](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The resulting process handle. |
-| `cont` | `@c.apr_pool_t` | The pool to use. |
+| `proc` | `@apr_proc_t` | The resulting process handle. |
+| `cont` | `@apr_pool_t` | The pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_fork ( apr_proc_t * proc , apr_pool_t * cont )
@@ -10078,7 +10668,7 @@ This is currently the only non-portable call in APR. This executes a standard un
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_fork`](../os.lm2#L7221):**
+**Call shape [`apr_proc_fork`](../os.lm2#L8888):**
 
 ```lm2
 os\thread\apr\proc_fork(input_proc input_cont)
@@ -10096,8 +10686,10 @@ Source: [apr_thread_proc.h:596](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The process to terminate. |
+| `proc` | `@apr_proc_t` | The process to terminate. |
 | `sig` | `int` | How to kill the process. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_kill ( apr_proc_t * proc , int sig )
@@ -10107,7 +10699,7 @@ Terminate a process.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_kill`](../os.lm2#L7191):**
+**Call shape [`apr_proc_kill`](../os.lm2#L8858):**
 
 ```lm2
 os\thread\apr\proc_kill(input_proc input_sig)
@@ -10125,9 +10717,11 @@ Source: [apr_thread_proc.h:780](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@@c.apr_proc_mutex_t` | The newly re-opened mutex structure. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | A file name to use if the mutex mechanism requires one.  This argument should always be provided.  The mutex code itself will determine if it should be used.  This filename should be the same one that was passed to apr_proc_mutex_create(). |
-| `pool` | `@c.apr_pool_t` | The pool to operate on. |
+| `mutex` | `@@apr_proc_mutex_t` | The newly re-opened mutex structure. |
+| `fname` | `const_char_ptr` | A file name to use if the mutex mechanism requires one.  This argument should always be provided.  The mutex code itself will determine if it should be used.  This filename should be the same one that was passed to apr_proc_mutex_create(). |
+| `pool` | `@apr_pool_t` | The pool to operate on. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_child_init ( apr_proc_mutex_t * * mutex , const char * fname , apr_pool_t * pool )
@@ -10137,7 +10731,7 @@ Re-open a mutex in a child process. This function must be called to maintain por
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_mutex_child_init`](../os.lm2#L7663):**
+**Call shape [`apr_proc_mutex_child_init`](../os.lm2#L9350):**
 
 ```lm2
 os\thread\apr\proc_mutex_child_init(input_mutex input_fname input_pool)
@@ -10157,6 +10751,8 @@ Source: [apr_proc_mutex.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f
 |---|---|---|
 | `mutex` | `@` | the mutex to destroy. |
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_cleanup ( void * mutex )
 ```
@@ -10168,7 +10764,7 @@ Destroy the mutex and free the memory associated with the lock.
 note: This function is generally used to kill a cleanup on an already
 created mutex
 
-**Call shape [`apr_proc_mutex_cleanup`](../os.lm2#L7846):**
+**Call shape [`apr_proc_mutex_cleanup`](../os.lm2#L9707):**
 
 ```lm2
 os\thread\apr\proc_mutex_cleanup(input_mutex)
@@ -10186,10 +10782,12 @@ Source: [apr_proc_mutex.h:141](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@@c.apr_proc_mutex_t` | the memory address where the newly created mutex will be stored. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | A file name to use if the lock mechanism requires one.  This argument should always be provided.  The lock code itself will determine if it should be used. |
-| `mech` | `c.apr_lockmech_e` | The mechanism to use for the interprocess lock, if any; one of  APR_LOCK_FCNTL APR_LOCK_FLOCK APR_LOCK_SYSVSEM APR_LOCK_POSIXSEM APR_LOCK_PROC_PTHREAD APR_LOCK_DEFAULT     pick the default mechanism for the platform |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the mutex. |
+| `mutex` | `@@apr_proc_mutex_t` | the memory address where the newly created mutex will be stored. |
+| `fname` | `const_char_ptr` | A file name to use if the lock mechanism requires one.  This argument should always be provided.  The lock code itself will determine if it should be used. |
+| `mech` | `apr_lockmech_e` | The mechanism to use for the interprocess lock, if any; one of  APR_LOCK_FCNTL APR_LOCK_FLOCK APR_LOCK_SYSVSEM APR_LOCK_POSIXSEM APR_LOCK_PROC_PTHREAD APR_LOCK_DEFAULT     pick the default mechanism for the platform |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the mutex. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_create ( apr_proc_mutex_t * * mutex , const char * fname , apr_lockmech_e mech , apr_pool_t * pool )
@@ -10203,7 +10801,7 @@ see: apr_lockmech_e
 warning: Check APR_HAS_foo_SERIALIZE defines to see if the platform supports
 APR_LOCK_foo.  Only APR_LOCK_DEFAULT is portable.
 
-**Call shape [`apr_proc_mutex_create`](../os.lm2#L7683):**
+**Call shape [`apr_proc_mutex_create`](../os.lm2#L9332):**
 
 ```lm2
 os\thread\apr\proc_mutex_create(input_mutex input_fname input_mech input_pool)
@@ -10221,6 +10819,8 @@ Source: [apr_proc_mutex.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 APR_DECLARE ( const char * ) apr_proc_mutex_defname ( void )
 ```
@@ -10229,7 +10829,7 @@ Display the name of the default mutex: APR_LOCK_DEFAULT
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_proc_mutex_defname`](../os.lm2#L7818):**
+**Call shape [`apr_proc_mutex_defname`](../os.lm2#L9679):**
 
 ```lm2
 os\thread\apr\proc_mutex_defname()
@@ -10247,7 +10847,9 @@ Source: [apr_proc_mutex.h:170](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex to destroy. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_destroy ( apr_proc_mutex_t * mutex )
@@ -10257,7 +10859,7 @@ Destroy the mutex and free the memory associated with the lock.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_mutex_destroy`](../os.lm2#L7948):**
+**Call shape [`apr_proc_mutex_destroy`](../os.lm2#L9809):**
 
 ```lm2
 os\thread\apr\proc_mutex_destroy(input_mutex)
@@ -10275,7 +10877,9 @@ Source: [apr_proc_mutex.h:135](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex on which to acquire the lock. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex on which to acquire the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_lock ( apr_proc_mutex_t * mutex )
@@ -10285,7 +10889,7 @@ Acquire the lock for the given mutex. If the mutex is already locked, the curren
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_mutex_lock`](../os.lm2#L7955):**
+**Call shape [`apr_proc_mutex_lock`](../os.lm2#L9816):**
 
 ```lm2
 os\thread\apr\proc_mutex_lock(input_mutex)
@@ -10303,7 +10907,9 @@ Source: [apr_proc_mutex.h:102](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | — |
+| `mutex` | `@apr_proc_mutex_t` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_proc_mutex_lockfile ( apr_proc_mutex_t * mutex )
@@ -10313,7 +10919,7 @@ Return the name of the lockfile for the mutex, or NULL if the mutex doesn't use 
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_proc_mutex_lockfile`](../os.lm2#L7979):**
+**Call shape [`apr_proc_mutex_lockfile`](../os.lm2#L9840):**
 
 ```lm2
 os\thread\apr\proc_mutex_lockfile(input_mutex)
@@ -10331,7 +10937,9 @@ Source: [apr_proc_mutex.h:149](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex to get the mechanism from. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex to get the mechanism from. |
+
+**LMX result type:** `apr_lockmech_e`.
 
 ```c
 APR_DECLARE ( apr_lockmech_e ) apr_proc_mutex_mech ( apr_proc_mutex_t * mutex )
@@ -10341,7 +10949,7 @@ Get the mechanism of the mutex, as it relates to the actual method used for the 
 
 **Native result:** `apr_lockmech_e`.
 
-**Call shape [`apr_proc_mutex_mech`](../os.lm2#L7938):**
+**Call shape [`apr_proc_mutex_mech`](../os.lm2#L9799):**
 
 ```lm2
 os\thread\apr\proc_mutex_mech(input_mutex)
@@ -10359,7 +10967,9 @@ Source: [apr_proc_mutex.h:156](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex to get the mechanism's name from. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex to get the mechanism's name from. |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_proc_mutex_name ( apr_proc_mutex_t * mutex )
@@ -10369,7 +10979,7 @@ Get the mechanism's name of the mutex, as it relates to the actual method used f
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_proc_mutex_name`](../os.lm2#L7986):**
+**Call shape [`apr_proc_mutex_name`](../os.lm2#L9847):**
 
 ```lm2
 os\thread\apr\proc_mutex_name(input_mutex)
@@ -10387,8 +10997,10 @@ Source: [apr_proc_mutex.h:163](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex on which to attempt the lock acquiring. |
-| `timeout` | `c.apr_interval_time_t` | the relative timeout (microseconds). |
+| `mutex` | `@apr_proc_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `timeout` | `apr_interval_time_t` | the relative timeout (microseconds). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_timedlock ( apr_proc_mutex_t * mutex , apr_interval_time_t timeout )
@@ -10401,7 +11013,7 @@ Attempt to acquire the lock for the given mutex until timeout expires. If the ac
 note: A negative or nul timeout means immediate attempt, returning
 APR_TIMEUP without blocking if it the lock is already acquired.
 
-**Call shape [`apr_proc_mutex_timedlock`](../os.lm2#L7131):**
+**Call shape [`apr_proc_mutex_timedlock`](../os.lm2#L8798):**
 
 ```lm2
 os\thread\apr\proc_mutex_timedlock(input_mutex input_timeout)
@@ -10419,7 +11031,9 @@ Source: [apr_proc_mutex.h:118](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex on which to attempt the lock acquiring. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_trylock ( apr_proc_mutex_t * mutex )
@@ -10429,7 +11043,7 @@ Attempt to acquire the lock for the given mutex. If the mutex has already been a
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_mutex_trylock`](../os.lm2#L7963):**
+**Call shape [`apr_proc_mutex_trylock`](../os.lm2#L9824):**
 
 ```lm2
 os\thread\apr\proc_mutex_trylock(input_mutex)
@@ -10447,7 +11061,9 @@ Source: [apr_proc_mutex.h:109](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_proc_mutex_t` | the mutex from which to release the lock. |
+| `mutex` | `@apr_proc_mutex_t` | the mutex from which to release the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_mutex_unlock ( apr_proc_mutex_t * mutex )
@@ -10457,7 +11073,7 @@ Release the lock for the given mutex.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_mutex_unlock`](../os.lm2#L7969):**
+**Call shape [`apr_proc_mutex_unlock`](../os.lm2#L9830):**
 
 ```lm2
 os\thread\apr\proc_mutex_unlock(input_mutex)
@@ -10475,9 +11091,11 @@ Source: [apr_proc_mutex.h:129](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The process to check |
+| `proc` | `@apr_proc_t` | The process to check |
 | `reason` | `int` | The reason code to pass to the maintenance function |
 | `status` | `int` | The status to pass to the maintenance function |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_other_child_alert ( apr_proc_t * proc , int reason , int status )
@@ -10498,7 +11116,7 @@ else
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_other_child_alert`](../os.lm2#L7207):**
+**Call shape [`apr_proc_other_child_alert`](../os.lm2#L8874):**
 
 ```lm2
 os\thread\apr\proc_other_child_alert(input_proc input_reason input_status)
@@ -10516,7 +11134,7 @@ Source: [apr_thread_proc.h:738](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ocr` | `@c.apr_other_child_rec_t` | The registered other child |
+| `ocr` | `@apr_other_child_rec_t` | The registered other child |
 | `reason` | `int` | The reason code (e.g. APR_OC_REASON_RESTART) if still running |
 
 ```c
@@ -10527,7 +11145,7 @@ Test one specific other child processes and invoke the maintenance callback with
 
 **Native result:** `void`.
 
-**Call shape [`apr_proc_other_child_refresh`](../os.lm2#L7100):**
+**Call shape [`apr_proc_other_child_refresh`](../os.lm2#L8767):**
 
 ```lm2
 os\thread\apr\proc_other_child_refresh(input_ocr input_reason)
@@ -10555,7 +11173,7 @@ Test all registered other child processes and invoke the maintenance callback wi
 
 **Native result:** `void`.
 
-**Call shape [`apr_proc_other_child_refresh_all`](../os.lm2#L6790):**
+**Call shape [`apr_proc_other_child_refresh_all`](../os.lm2#L8651):**
 
 ```lm2
 os\thread\apr\proc_other_child_refresh_all(input_reason)
@@ -10573,11 +11191,11 @@ Source: [apr_thread_proc.h:772](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The child process to register. |
-| `maintenance` | `c.lmx_platform_extra_apr_void_int_reason_void_int_status_9e723bcea0` | maintenance is a function that is invoked with a reason and the data pointer passed here. |
+| `proc` | `@apr_proc_t` | The child process to register. |
+| `maintenance` | `apr_proc_other_child_register_maintenance_callback` | maintenance is a function that is invoked with a reason and the data pointer passed here. |
 | `data` | `@` | Opaque context data passed to the maintenance function. |
-| `write_fd` | `@c.apr_file_t` | An fd that is probed for writing.  If it is ever unwritable then the maintenance is invoked with reason OC_REASON_UNWRITABLE. |
-| `p` | `@c.apr_pool_t` | The pool to use for allocating memory. |
+| `write_fd` | `@apr_file_t` | An fd that is probed for writing.  If it is ever unwritable then the maintenance is invoked with reason OC_REASON_UNWRITABLE. |
+| `p` | `@apr_pool_t` | The pool to use for allocating memory. |
 
 ```c
 APR_DECLARE ( void ) apr_proc_other_child_register ( apr_proc_t * proc , void ( * maintenance ) ( int reason , void * , int status ) , void * data , apr_file_t * write_fd , apr_pool_t * p )
@@ -10587,7 +11205,7 @@ Register an other_child -- a child associated to its registered maintence callba
 
 **Native result:** `void`.
 
-**Call shape [`apr_proc_other_child_register`](../os.lm2#L7178):**
+**Call shape [`apr_proc_other_child_register`](../os.lm2#L8821):**
 
 ```lm2
 os\thread\apr\proc_other_child_register(input_proc input_maintenance input_data input_write_fd input_p)
@@ -10620,7 +11238,7 @@ scanning the other_children list, all scanners should protect
 themself by loading ocr->next before calling any maintenance
 function.
 
-**Call shape [`apr_proc_other_child_unregister`](../os.lm2#L7836):**
+**Call shape [`apr_proc_other_child_unregister`](../os.lm2#L9697):**
 
 ```lm2
 os\thread\apr\proc_other_child_unregister(input_data)
@@ -10638,10 +11256,12 @@ Source: [apr_thread_proc.h:727](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The process handle that corresponds to the desired child process |
+| `proc` | `@apr_proc_t` | The process handle that corresponds to the desired child process |
 | `exitcode` | `@int` | The returned exit status of the child, if a child process dies, or the signal that caused the child to die. On platforms that don't support obtaining this information, the status parameter will be returned as APR_ENOTIMPL. |
-| `exitwhy` | `@c.apr_exit_why_e` | Why the child died, the bitwise or of:  APR_PROC_EXIT         -- process terminated normally APR_PROC_SIGNAL       -- process was killed by a signal APR_PROC_SIGNAL_CORE  -- process was killed by a signal, and generated a core dump. |
-| `waithow` | `c.apr_wait_how_e` | How should we wait.  One of:  APR_WAIT   -- block until the child process dies. APR_NOWAIT -- return immediately regardless of if the child is dead or not. |
+| `exitwhy` | `@apr_exit_why_e` | Why the child died, the bitwise or of:  APR_PROC_EXIT         -- process terminated normally APR_PROC_SIGNAL       -- process was killed by a signal APR_PROC_SIGNAL_CORE  -- process was killed by a signal, and generated a core dump. |
+| `waithow` | `apr_wait_how_e` | How should we wait.  One of:  APR_WAIT   -- block until the child process dies. APR_NOWAIT -- return immediately regardless of if the child is dead or not. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_wait ( apr_proc_t * proc , int * exitcode , apr_exit_why_e * exitwhy , apr_wait_how_e waithow )
@@ -10654,7 +11274,7 @@ APR_CHILD_NOTDONE  -- child is still running.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_wait`](../os.lm2#L7243):**
+**Call shape [`apr_proc_wait`](../os.lm2#L8910):**
 
 ```lm2
 os\thread\apr\proc_wait(input_proc input_exitcode input_exitwhy input_waithow)
@@ -10672,11 +11292,13 @@ Source: [apr_thread_proc.h:630](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | Pointer to NULL on entry, will be filled out with child's information |
+| `proc` | `@apr_proc_t` | Pointer to NULL on entry, will be filled out with child's information |
 | `exitcode` | `@int` | The returned exit status of the child, if a child process dies, or the signal that caused the child to die. On platforms that don't support obtaining this information, the status parameter will be returned as APR_ENOTIMPL. |
-| `exitwhy` | `@c.apr_exit_why_e` | Why the child died, the bitwise or of:  APR_PROC_EXIT         -- process terminated normally APR_PROC_SIGNAL       -- process was killed by a signal APR_PROC_SIGNAL_CORE  -- process was killed by a signal, and generated a core dump. |
-| `waithow` | `c.apr_wait_how_e` | How should we wait.  One of:  APR_WAIT   -- block until the child process dies. APR_NOWAIT -- return immediately regardless of if the child is dead or not. |
-| `p` | `@c.apr_pool_t` | Pool to allocate child information out of. |
+| `exitwhy` | `@apr_exit_why_e` | Why the child died, the bitwise or of:  APR_PROC_EXIT         -- process terminated normally APR_PROC_SIGNAL       -- process was killed by a signal APR_PROC_SIGNAL_CORE  -- process was killed by a signal, and generated a core dump. |
+| `waithow` | `apr_wait_how_e` | How should we wait.  One of:  APR_WAIT   -- block until the child process dies. APR_NOWAIT -- return immediately regardless of if the child is dead or not. |
+| `p` | `@apr_pool_t` | Pool to allocate child information out of. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_proc_wait_all_procs ( apr_proc_t * proc , int * exitcode , apr_exit_why_e * exitwhy , apr_wait_how_e waithow , apr_pool_t * p )
@@ -10686,7 +11308,7 @@ Wait for any current child process to die and return information about that chil
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_proc_wait_all_procs`](../os.lm2#L7268):**
+**Call shape [`apr_proc_wait_all_procs`](../os.lm2#L8935):**
 
 ```lm2
 os\thread\apr\proc_wait_all_procs(input_proc input_exitcode input_exitwhy input_waithow input_p)
@@ -10704,8 +11326,10 @@ Source: [apr_thread_proc.h:660](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `addrspace` | `c.apr_int32_t` | Should the child start in its own address space?  Default is no on NetWare and yes on other platforms. |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `addrspace` | `apr_int32_t` | Should the child start in its own address space?  Default is no on NetWare and yes on other platforms. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_addrspace_set ( apr_procattr_t * attr , apr_int32_t addrspace )
@@ -10715,7 +11339,7 @@ Determine if the child should start in its own address space or using the curren
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_addrspace_set`](../os.lm2#L7297):**
+**Call shape [`apr_procattr_addrspace_set`](../os.lm2#L8964):**
 
 ```lm2
 os\thread\apr\procattr_addrspace_set(input_attr input_addrspace)
@@ -10733,9 +11357,11 @@ Source: [apr_thread_proc.h:552](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `c.lmx_platform_extra_apr_struct_apr_procattr_t_8fbe097cb7` | The procattr we care about. |
-| `child_err` | `@c.apr_file_t` | apr_file_t value to use as child_err. Must be a valid file. |
-| `parent_err` | `@c.apr_file_t` | apr_file_t value to use as parent_err. Must be a valid file. |
+| `attr` | `@struct_apr_procattr_t` | The procattr we care about. |
+| `child_err` | `@apr_file_t` | apr_file_t value to use as child_err. Must be a valid file. |
+| `parent_err` | `@apr_file_t` | apr_file_t value to use as parent_err. Must be a valid file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_child_err_set ( struct apr_procattr_t * attr , apr_file_t * child_err , apr_file_t * parent_err )
@@ -10745,7 +11371,7 @@ Set the child_err and parent_err values to existing apr_file_t values. This is N
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_child_err_set`](../os.lm2#L6837):**
+**Call shape [`apr_procattr_child_err_set`](../os.lm2#L9484):**
 
 ```lm2
 os\thread\apr\procattr_child_err_set(input_attr input_child_err input_parent_err)
@@ -10763,8 +11389,10 @@ Source: [apr_thread_proc.h:456](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr describing the child process to be created. |
-| `errfn` | `@c.apr_child_errfn_t` | The function to call in the child process. |
+| `attr` | `@apr_procattr_t` | The procattr describing the child process to be created. |
+| `errfn` | `@apr_child_errfn_t` | The function to call in the child process. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_child_errfn_set ( apr_procattr_t * attr , apr_child_errfn_t * errfn )
@@ -10774,7 +11402,7 @@ Specify an error function to be called in the child process if APR encounters an
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_child_errfn_set`](../os.lm2#L7415):**
+**Call shape [`apr_procattr_child_errfn_set`](../os.lm2#L9082):**
 
 ```lm2
 os\thread\apr\procattr_child_errfn_set(input_attr input_errfn)
@@ -10792,9 +11420,11 @@ Source: [apr_thread_proc.h:523](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `c.lmx_platform_extra_apr_struct_apr_procattr_t_8fbe097cb7` | The procattr we care about. |
-| `child_in` | `@c.apr_file_t` | apr_file_t value to use as child_in. Must be a valid file. |
-| `parent_in` | `@c.apr_file_t` | apr_file_t value to use as parent_in. Must be a valid file. |
+| `attr` | `@struct_apr_procattr_t` | The procattr we care about. |
+| `child_in` | `@apr_file_t` | apr_file_t value to use as child_in. Must be a valid file. |
+| `parent_in` | `@apr_file_t` | apr_file_t value to use as parent_in. Must be a valid file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_child_in_set ( struct apr_procattr_t * attr , apr_file_t * child_in , apr_file_t * parent_in )
@@ -10804,7 +11434,7 @@ Set the child_in and/or parent_in values to existing apr_file_t values. This is 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_child_in_set`](../os.lm2#L6854):**
+**Call shape [`apr_procattr_child_in_set`](../os.lm2#L9501):**
 
 ```lm2
 os\thread\apr\procattr_child_in_set(input_attr input_child_in input_parent_in)
@@ -10822,9 +11452,11 @@ Source: [apr_thread_proc.h:420](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `c.lmx_platform_extra_apr_struct_apr_procattr_t_8fbe097cb7` | The procattr we care about. |
-| `child_out` | `@c.apr_file_t` | apr_file_t value to use as child_out. Must be a valid file. |
-| `parent_out` | `@c.apr_file_t` | apr_file_t value to use as parent_out. Must be a valid file. |
+| `attr` | `@struct_apr_procattr_t` | The procattr we care about. |
+| `child_out` | `@apr_file_t` | apr_file_t value to use as child_out. Must be a valid file. |
+| `parent_out` | `@apr_file_t` | apr_file_t value to use as parent_out. Must be a valid file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_child_out_set ( struct apr_procattr_t * attr , apr_file_t * child_out , apr_file_t * parent_out )
@@ -10834,7 +11466,7 @@ Set the child_out and parent_out values to existing apr_file_t values. This is N
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_child_out_set`](../os.lm2#L6871):**
+**Call shape [`apr_procattr_child_out_set`](../os.lm2#L9518):**
 
 ```lm2
 os\thread\apr\procattr_child_out_set(input_attr input_child_out input_parent_out)
@@ -10852,8 +11484,10 @@ Source: [apr_thread_proc.h:439](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `cmd` | `c.apr_cmdtype_e` | The type of command.  One of:  APR_SHELLCMD     --  Anything that the shell can handle APR_PROGRAM      --  Executable program   (default) APR_PROGRAM_ENV  --  Executable program, copy environment APR_PROGRAM_PATH --  Executable program on PATH, copy env |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `cmd` | `apr_cmdtype_e` | The type of command.  One of:  APR_SHELLCMD     --  Anything that the shell can handle APR_PROGRAM      --  Executable program   (default) APR_PROGRAM_ENV  --  Executable program, copy environment APR_PROGRAM_PATH --  Executable program on PATH, copy env |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_cmdtype_set ( apr_procattr_t * attr , apr_cmdtype_e cmd )
@@ -10863,7 +11497,7 @@ Set what type of command the child process will call.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_cmdtype_set`](../os.lm2#L7283):**
+**Call shape [`apr_procattr_cmdtype_set`](../os.lm2#L8950):**
 
 ```lm2
 os\thread\apr\procattr_cmdtype_set(input_attr input_cmd)
@@ -10881,8 +11515,10 @@ Source: [apr_thread_proc.h:483](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_attr` | `@@c.apr_procattr_t` | The newly created procattr. |
-| `cont` | `@c.apr_pool_t` | The pool to use |
+| `new_attr` | `@@apr_procattr_t` | The newly created procattr. |
+| `cont` | `@apr_pool_t` | The pool to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_create ( apr_procattr_t * * new_attr , apr_pool_t * cont )
@@ -10892,7 +11528,7 @@ Create and initialize a new procattr variable
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_create`](../os.lm2#L7696):**
+**Call shape [`apr_procattr_create`](../os.lm2#L9363):**
 
 ```lm2
 os\thread\apr\procattr_create(input_new_attr input_cont)
@@ -10910,8 +11546,10 @@ Source: [apr_thread_proc.h:394](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `detach` | `c.apr_int32_t` | Should the child start in detached state?  Default is no. |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `detach` | `apr_int32_t` | Should the child start in detached state?  Default is no. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_detach_set ( apr_procattr_t * attr , apr_int32_t detach )
@@ -10921,7 +11559,7 @@ Determine if the child should start in detached state.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_detach_set`](../os.lm2#L7325):**
+**Call shape [`apr_procattr_detach_set`](../os.lm2#L8992):**
 
 ```lm2
 os\thread\apr\procattr_detach_set(input_attr input_detach)
@@ -10939,8 +11577,10 @@ Source: [apr_thread_proc.h:497](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `dir` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Which dir to start in.  By default, this is the same dir as the parent currently resides in, when the createprocess call is made. |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `dir` | `const_char_ptr` | Which dir to start in.  By default, this is the same dir as the parent currently resides in, when the createprocess call is made. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_dir_set ( apr_procattr_t * attr , const char * dir )
@@ -10950,7 +11590,7 @@ Set which directory the child process should start executing in.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_dir_set`](../os.lm2#L7371):**
+**Call shape [`apr_procattr_dir_set`](../os.lm2#L9038):**
 
 ```lm2
 os\thread\apr\procattr_dir_set(input_attr input_dir)
@@ -10968,8 +11608,10 @@ Source: [apr_thread_proc.h:473](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr describing the child process to be created. |
-| `chk` | `c.apr_int32_t` | Flag to indicate whether or not extra work should be done to try to report failures to the caller. |
+| `attr` | `@apr_procattr_t` | The procattr describing the child process to be created. |
+| `chk` | `apr_int32_t` | Flag to indicate whether or not extra work should be done to try to report failures to the caller. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_error_check_set ( apr_procattr_t * attr , apr_int32_t chk )
@@ -10979,7 +11621,7 @@ Specify that apr_proc_create() should do whatever it can to report failures to t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_error_check_set`](../os.lm2#L7313):**
+**Call shape [`apr_procattr_error_check_set`](../os.lm2#L8980):**
 
 ```lm2
 os\thread\apr\procattr_error_check_set(input_attr input_chk)
@@ -10997,8 +11639,10 @@ Source: [apr_thread_proc.h:537](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `groupname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The group name  used |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `groupname` | `const_char_ptr` | The group name  used |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_group_set ( apr_procattr_t * attr , const char * groupname )
@@ -11008,7 +11652,7 @@ Set the group used for running process
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_group_set`](../os.lm2#L7383):**
+**Call shape [`apr_procattr_group_set`](../os.lm2#L9050):**
 
 ```lm2
 os\thread\apr\procattr_group_set(input_attr input_groupname)
@@ -11026,10 +11670,12 @@ Source: [apr_thread_proc.h:574](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `in` | `c.apr_int32_t` | Should stdin be a pipe back to the parent? |
-| `out` | `c.apr_int32_t` | Should stdout be a pipe back to the parent? |
-| `err` | `c.apr_int32_t` | Should stderr be a pipe back to the parent? |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `in` | `apr_int32_t` | Should stdin be a pipe back to the parent? |
+| `out` | `apr_int32_t` | Should stdout be a pipe back to the parent? |
+| `err` | `apr_int32_t` | Should stderr be a pipe back to the parent? |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_io_set ( apr_procattr_t * attr , apr_int32_t in , apr_int32_t out , apr_int32_t err )
@@ -11046,7 +11692,7 @@ be INVALID_HANDLE_VALUE when inspected on Win32). This can have ugly
 side effects, as the next file opened in the child on Unix will fall
 into the stdio stream fd slot!
 
-**Call shape [`apr_procattr_io_set`](../os.lm2#L7342):**
+**Call shape [`apr_procattr_io_set`](../os.lm2#L9009):**
 
 ```lm2
 os\thread\apr\procattr_io_set(input_attr input_in input_out input_err)
@@ -11064,9 +11710,11 @@ Source: [apr_thread_proc.h:402](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `what` | `c.apr_int32_t` | Which limit to set, one of:  APR_LIMIT_CPU APR_LIMIT_MEM APR_LIMIT_NPROC APR_LIMIT_NOFILE |
-| `limit` | `c.lmx_platform_extra_apr_struct_rlimit_5e81f763d7` | Value to set the limit to. |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `what` | `apr_int32_t` | Which limit to set, one of:  APR_LIMIT_CPU APR_LIMIT_MEM APR_LIMIT_NPROC APR_LIMIT_NOFILE |
+| `limit` | `@struct_rlimit` | Value to set the limit to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_limit_set ( apr_procattr_t * attr , apr_int32_t what , struct rlimit * limit )
@@ -11076,7 +11724,7 @@ Set the Resource Utilization limits when starting a new process.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_limit_set`](../os.lm2#L7357):**
+**Call shape [`apr_procattr_limit_set`](../os.lm2#L9024):**
 
 ```lm2
 os\thread\apr\procattr_limit_set(input_attr input_what input_limit)
@@ -11094,10 +11742,12 @@ Source: [apr_thread_proc.h:506](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `perms_set_fn` | `@c.apr_perms_setfn_t` | Permission set callback |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `perms_set_fn` | `@apr_perms_setfn_t` | Permission set callback |
 | `data` | `@` | Data to pass to permission callback function |
-| `perms` | `c.apr_fileperms_t` | Permissions to set |
+| `perms` | `apr_fileperms_t` | Permissions to set |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_perms_set_register ( apr_procattr_t * attr , apr_perms_setfn_t * perms_set_fn , void * data , apr_fileperms_t perms )
@@ -11107,7 +11757,7 @@ Register permission set function
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_perms_set_register`](../os.lm2#L7432):**
+**Call shape [`apr_procattr_perms_set_register`](../os.lm2#L9099):**
 
 ```lm2
 os\thread\apr\procattr_perms_set_register(input_attr input_perms_set_fn input_data input_perms)
@@ -11125,9 +11775,11 @@ Source: [apr_thread_proc.h:583](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_procattr_t` | The procattr we care about. |
-| `username` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The username used |
-| `password` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | User password if needed. Password is needed on WIN32 or any other platform having APR_PROCATTR_USER_SET_REQUIRES_PASSWORD set. |
+| `attr` | `@apr_procattr_t` | The procattr we care about. |
+| `username` | `const_char_ptr` | The username used |
+| `password` | `const_char_ptr` | User password if needed. Password is needed on WIN32 or any other platform having APR_PROCATTR_USER_SET_REQUIRES_PASSWORD set. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_procattr_user_set ( apr_procattr_t * attr , const char * username , const char * password )
@@ -11137,7 +11789,7 @@ Set the username used for running process
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_procattr_user_set`](../os.lm2#L7399):**
+**Call shape [`apr_procattr_user_set`](../os.lm2#L9066):**
 
 ```lm2
 os\thread\apr\procattr_user_set(input_attr input_username input_password)
@@ -11155,11 +11807,13 @@ Source: [apr_thread_proc.h:562](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
-| `fmt` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format of the string |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
+| `fmt` | `const_char_ptr` | The format of the string |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE_NONSTD ( char * ) apr_psprintf ( apr_pool_t * p , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
@@ -11181,10 +11835,12 @@ Source: [apr_strings.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE_NONSTD ( char * ) apr_pstrcat ( apr_pool_t * p , ... ) __attribute__ ( ( sentinel ) )
@@ -11206,10 +11862,12 @@ Source: [apr_strings.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool from which to allocate |
-| `vec` | `c.lmx_platform_extra_apr_readonly_struct_iovec_608a007639` | The strings to concatenate |
-| `nvec` | `c.apr_size_t` | The number of strings to concatenate |
-| `nbytes` | `@c.apr_size_t` | (output) strlen of new string (pass in NULL to omit) |
+| `p` | `@apr_pool_t` | The pool from which to allocate |
+| `vec` | `@const_struct_iovec` | The strings to concatenate |
+| `nvec` | `apr_size_t` | The number of strings to concatenate |
+| `nbytes` | `@apr_size_t` | (output) strlen of new string (pass in NULL to omit) |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_pstrcatv ( apr_pool_t * p , const struct iovec * vec , apr_size_t nvec , apr_size_t * nbytes )
@@ -11219,7 +11877,7 @@ Concatenate multiple strings specified in a writev-style vector
 
 **Result:** The new string
 
-**Call shape [`apr_pstrcatv`](../text.lm2#L690):**
+**Call shape [`apr_pstrcatv`](../text.lm2#L896):**
 
 ```lm2
 text\apr\pstrcatv(input_p input_vec input_nvec input_nbytes)
@@ -11237,8 +11895,10 @@ Source: [apr_strings.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
-| `s` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to duplicate |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
+| `s` | `const_char_ptr` | The string to duplicate |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_pstrdup ( apr_pool_t * p , const char * s )
@@ -11248,7 +11908,7 @@ duplicate a string into memory allocated out of a pool
 
 **Result:** The new string or NULL if s == NULL
 
-**Call shape [`apr_pstrdup`](../text.lm2#L533):**
+**Call shape [`apr_pstrdup`](../text.lm2#L658):**
 
 ```lm2
 text\apr\pstrdup(input_p input_s)
@@ -11266,9 +11926,11 @@ Source: [apr_strings.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
-| `s` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The block of characters to duplicate |
-| `n` | `c.apr_size_t` | The number of characters to duplicate |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
+| `s` | `const_char_ptr` | The block of characters to duplicate |
+| `n` | `apr_size_t` | The number of characters to duplicate |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_pstrmemdup ( apr_pool_t * p , const char * s , apr_size_t n ) __attribute__ ( ( alloc_size ( 3 ) ) )
@@ -11278,7 +11940,7 @@ Create a null-terminated string by making a copy of a sequence of characters and
 
 **Result:** The new string or NULL if s == NULL
 
-**Call shape [`apr_pstrmemdup`](../text.lm2#L551):**
+**Call shape [`apr_pstrmemdup`](../text.lm2#L676):**
 
 ```lm2
 text\apr\pstrmemdup(input_p input_s input_n)
@@ -11296,9 +11958,11 @@ Source: [apr_strings.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
-| `s` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to duplicate |
-| `n` | `c.apr_size_t` | The maximum number of characters to duplicate |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
+| `s` | `const_char_ptr` | The string to duplicate |
+| `n` | `apr_size_t` | The maximum number of characters to duplicate |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_pstrndup ( apr_pool_t * p , const char * s , apr_size_t n )
@@ -11308,7 +11972,7 @@ Duplicate at most n characters of a string into memory allocated out of a pool; 
 
 **Result:** The new string or NULL if s == NULL
 
-**Call shape [`apr_pstrndup`](../text.lm2#L562):**
+**Call shape [`apr_pstrndup`](../text.lm2#L687):**
 
 ```lm2
 text\apr\pstrndup(input_p input_s input_n)
@@ -11326,8 +11990,10 @@ Source: [apr_strings.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_punescape_entity ( apr_pool_t * p , const char * str ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -11338,7 +12004,7 @@ Decodes html entities or numeric character references in a string. If the string
 **Result:** A string allocated from the pool on success, the original string
 if no characters are encoded or the string is NULL.
 
-**Call shape [`apr_punescape_entity`](../text.lm2#L520):**
+**Call shape [`apr_punescape_entity`](../text.lm2#L645):**
 
 ```lm2
 text\apr\punescape_entity(input_p input_str)
@@ -11356,10 +12022,12 @@ Source: [apr_escape.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `str` | `const_char_ptr` | The original string |
 | `colon` | `int` | If not zero, ignore colon characters between hex digits. |
-| `len` | `@c.apr_size_t` | If present, returns the length of the final buffer |
+| `len` | `@apr_size_t` | If present, returns the length of the final buffer |
+
+**LMX result type:** `const_void_ptr`.
 
 ```c
 APR_DECLARE ( const void * ) apr_punescape_hex ( apr_pool_t * p , const char * str , int colon , apr_size_t * len )
@@ -11370,7 +12038,7 @@ Convert hex encoding to binary data, and return the results from a pool. If the 
 **Result:** A buffer allocated from the pool on success, or NULL if src was
 NULL, or a bad character was present.
 
-**Call shape [`apr_punescape_hex`](../text.lm2#L672):**
+**Call shape [`apr_punescape_hex`](../text.lm2#L781):**
 
 ```lm2
 text\apr\punescape_hex(input_p input_str input_colon input_len)
@@ -11388,11 +12056,13 @@ Source: [apr_escape.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | Pool to allocate from |
-| `url` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | String to be unescaped in place |
-| `forbid` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Optional list of forbidden characters, in addition to 0x00 |
-| `reserved` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Optional list of reserved characters that will be left unescaped |
+| `p` | `@apr_pool_t` | Pool to allocate from |
+| `url` | `const_char_ptr` | String to be unescaped in place |
+| `forbid` | `const_char_ptr` | Optional list of forbidden characters, in addition to 0x00 |
+| `reserved` | `const_char_ptr` | Optional list of reserved characters that will be left unescaped |
 | `plus` | `int` | If non zero, '+' is converted to ' ' as per application/x-www-form-urlencoded encoding |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_punescape_url ( apr_pool_t * p , const char * url , const char * forbid , const char * reserved , int plus ) __attribute__ ( ( nonnull ( 1 ) ) )
@@ -11405,7 +12075,7 @@ if no characters are decoded, or NULL if a bad escape sequence is found
 or if a character on the forbid list is found, or if the original string
 was NULL.
 
-**Call shape [`apr_punescape_url`](../text.lm2#L653):**
+**Call shape [`apr_punescape_url`](../text.lm2#L709):**
 
 ```lm2
 text\apr\punescape_url(input_p input_url input_forbid input_reserved input_plus)
@@ -11423,9 +12093,11 @@ Source: [apr_escape.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate out of |
-| `fmt` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format of the string |
-| `ap` | `c.va_list` | The arguments to use while printing the data |
+| `p` | `@apr_pool_t` | The pool to allocate out of |
+| `fmt` | `const_char_ptr` | The format of the string |
+| `ap` | `va_list` | The arguments to use while printing the data |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_pvsprintf ( apr_pool_t * p , const char * fmt , va_list ap )
@@ -11435,7 +12107,7 @@ printf-style style printing routine. The data is output to a string allocated fr
 
 **Result:** The new string
 
-**Call shape [`apr_pvsprintf`](../text.lm2#L578):**
+**Call shape [`apr_pvsprintf`](../text.lm2#L797):**
 
 ```lm2
 text\apr\pvsprintf(input_p input_fmt input_ap)
@@ -11453,9 +12125,9 @@ Source: [apr_strings.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.apr_random_t` | The PRNG state |
-| `entropy_` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | Entropy buffer |
-| `bytes` | `c.apr_size_t` | Length of entropy_ in bytes |
+| `g` | `@apr_random_t` | The PRNG state |
+| `entropy_` | `const_void_ptr` | Entropy buffer |
+| `bytes` | `apr_size_t` | Length of entropy_ in bytes |
 
 ```c
 APR_DECLARE ( void ) apr_random_add_entropy ( apr_random_t * g , const void * entropy_ , apr_size_t bytes )
@@ -11465,7 +12137,7 @@ Mix the randomness pools.
 
 **Native result:** `void`.
 
-**Call shape [`apr_random_add_entropy`](../random.lm2#L25):**
+**Call shape [`apr_random_add_entropy`](../random.lm2#L85):**
 
 ```lm2
 random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
@@ -11483,7 +12155,7 @@ Source: [apr_random.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `proc` | `@c.apr_proc_t` | The resulting process handle from apr_proc_fork() |
+| `proc` | `@apr_proc_t` | The resulting process handle from apr_proc_fork() |
 
 ```c
 APR_DECLARE ( void ) apr_random_after_fork ( apr_proc_t * proc )
@@ -11493,7 +12165,7 @@ Mix the randomness pools after forking. Call this in the child after forking to 
 
 **Native result:** `void`.
 
-**Call shape [`apr_random_after_fork`](../random.lm2#L100):**
+**Call shape [`apr_random_after_fork`](../random.lm2#L160):**
 
 ```lm2
 random\apr\random_after_fork(input_proc)
@@ -11511,7 +12183,7 @@ Source: [apr_random.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.apr_random_t` | The RNG state |
+| `g` | `@apr_random_t` | The RNG state |
 
 ```c
 APR_DECLARE ( void ) apr_random_barrier ( apr_random_t * g )
@@ -11521,7 +12193,7 @@ Ensures that E bits of conditional entropy are mixed into the PRNG before any fu
 
 **Native result:** `void`.
 
-**Call shape [`apr_random_barrier`](../random.lm2#L110):**
+**Call shape [`apr_random_barrier`](../random.lm2#L170):**
 
 ```lm2
 random\apr\random_barrier(input_g)
@@ -11539,11 +12211,11 @@ Source: [apr_random.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.apr_random_t` | The PRNG state |
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
-| `pool_hash` | `@c.apr_crypto_hash_t` | Pool hash functions |
-| `key_hash` | `@c.apr_crypto_hash_t` | Key hash functions |
-| `prng_hash` | `@c.apr_crypto_hash_t` | PRNG hash functions |
+| `g` | `@apr_random_t` | The PRNG state |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+| `pool_hash` | `@apr_crypto_hash_t` | Pool hash functions |
+| `key_hash` | `@apr_crypto_hash_t` | Key hash functions |
+| `prng_hash` | `@apr_crypto_hash_t` | PRNG hash functions |
 
 ```c
 APR_DECLARE ( void ) apr_random_init ( apr_random_t * g , apr_pool_t * p , apr_crypto_hash_t * pool_hash , apr_crypto_hash_t * key_hash , apr_crypto_hash_t * prng_hash )
@@ -11553,7 +12225,7 @@ Initialize a PRNG state
 
 **Native result:** `void`.
 
-**Call shape [`apr_random_init`](../random.lm2#L66):**
+**Call shape [`apr_random_init`](../random.lm2#L126):**
 
 ```lm2
 random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
@@ -11571,9 +12243,11 @@ Source: [apr_random.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.apr_random_t` | The RNG state |
+| `g` | `@apr_random_t` | The RNG state |
 | `random` | `@` | Buffer to fill with random bytes |
-| `bytes` | `c.apr_size_t` | Length of buffer in bytes |
+| `bytes` | `apr_size_t` | Length of buffer in bytes |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_random_insecure_bytes ( apr_random_t * g , void * random , apr_size_t bytes )
@@ -11583,7 +12257,7 @@ Generate cryptographically insecure random bytes.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_random_insecure_bytes`](../random.lm2#L40):**
+**Call shape [`apr_random_insecure_bytes`](../random.lm2#L100):**
 
 ```lm2
 random\apr\random_insecure_bytes(input_g input_random input_bytes)
@@ -11601,7 +12275,9 @@ Source: [apr_random.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.apr_random_t` | The PRNG state |
+| `r` | `@apr_random_t` | The PRNG state |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_random_insecure_ready ( apr_random_t * r )
@@ -11611,7 +12287,7 @@ Return APR_SUCCESS if the PRNG has been seeded with enough data, APR_ENOTENOUGHE
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_random_insecure_ready`](../random.lm2#L120):**
+**Call shape [`apr_random_insecure_ready`](../random.lm2#L180):**
 
 ```lm2
 random\apr\random_insecure_ready(input_r)
@@ -11629,9 +12305,11 @@ Source: [apr_random.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `g` | `@c.apr_random_t` | The RNG state |
+| `g` | `@apr_random_t` | The RNG state |
 | `random` | `@` | Buffer to fill with random bytes |
-| `bytes` | `c.apr_size_t` | Length of buffer in bytes |
+| `bytes` | `apr_size_t` | Length of buffer in bytes |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_random_secure_bytes ( apr_random_t * g , void * random , apr_size_t bytes )
@@ -11641,7 +12319,7 @@ Generate cryptographically secure random bytes.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_random_secure_bytes`](../random.lm2#L48):**
+**Call shape [`apr_random_secure_bytes`](../random.lm2#L108):**
 
 ```lm2
 random\apr\random_secure_bytes(input_g input_random input_bytes)
@@ -11659,7 +12337,9 @@ Source: [apr_random.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `r` | `@c.apr_random_t` | The RNG state |
+| `r` | `@apr_random_t` | The RNG state |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_random_secure_ready ( apr_random_t * r )
@@ -11669,7 +12349,7 @@ Return APR_SUCCESS if the cryptographic PRNG has been seeded with enough data, A
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_random_secure_ready`](../random.lm2#L126):**
+**Call shape [`apr_random_secure_ready`](../random.lm2#L186):**
 
 ```lm2
 random\apr\random_secure_ready(input_r)
@@ -11687,7 +12367,9 @@ Source: [apr_random.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate from |
+| `p` | `@apr_pool_t` | The pool to allocate from |
+
+**LMX result type:** `@apr_random_t`.
 
 ```c
 APR_DECLARE ( apr_random_t * ) apr_random_standard_new ( apr_pool_t * p )
@@ -11697,7 +12379,7 @@ Allocate and initialize (apr_crypto_sha256_new) a new PRNG state.
 
 **Native result:** `apr_random_t *`.
 
-**Call shape [`apr_random_standard_new`](../random.lm2#L87):**
+**Call shape [`apr_random_standard_new`](../random.lm2#L147):**
 
 ```lm2
 random\apr\random_standard_new(input_p)
@@ -11716,7 +12398,9 @@ Source: [apr_random.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 | Name | LMX type | Meaning |
 |---|---|---|
 | `date_str` | `@char` | String to write to. |
-| `t` | `c.apr_time_t` | the time to convert |
+| `t` | `apr_time_t` | the time to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_rfc822_date ( char * date_str , apr_time_t t )
@@ -11726,7 +12410,7 @@ apr_rfc822_date formats dates in the RFC822 format in an efficient manner. It is
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_rfc822_date`](../os.lm2#L11241):**
+**Call shape [`apr_rfc822_date`](../os.lm2#L13900):**
 
 ```lm2
 os\time\apr\rfc822_date(input_date_str input_t)
@@ -11744,6 +12428,8 @@ Source: [apr_time.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_setup_signal_thread ( void )
 ```
@@ -11754,7 +12440,7 @@ Setup the process for a single thread to be used for all signal handling.
 
 warning: This must be called before any threads are created
 
-**Call shape [`apr_setup_signal_thread`](../os.lm2#L7809):**
+**Call shape [`apr_setup_signal_thread`](../os.lm2#L9670):**
 
 ```lm2
 os\thread\apr\setup_signal_thread()
@@ -11772,9 +12458,11 @@ Source: [apr_thread_proc.h:807](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@@c.apr_shm_t` | The shared memory structure to create. |
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The file used to create the original segment. (This MUST match the original filename.) |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the shared memory structure for this process. |
+| `m` | `@@apr_shm_t` | The shared memory structure to create. |
+| `filename` | `const_char_ptr` | The file used to create the original segment. (This MUST match the original filename.) |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the shared memory structure for this process. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_attach ( apr_shm_t * * m , const char * filename , apr_pool_t * pool )
@@ -11784,7 +12472,7 @@ Attach to a shared memory segment that was created by another process.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_attach`](../os.lm2#L3086):**
+**Call shape [`apr_shm_attach`](../os.lm2#L3979):**
 
 ```lm2
 os\memory\apr\shm_attach(input_m input_filename input_pool)
@@ -11802,10 +12490,12 @@ Source: [apr_shm.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@@c.apr_shm_t` | The shared memory structure to create. |
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The file used to create the original segment. (This MUST match the original filename.) |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the shared memory structure for this process. |
-| `flags` | `c.apr_int32_t` | mask of APR_SHM_* (defined above) |
+| `m` | `@@apr_shm_t` | The shared memory structure to create. |
+| `filename` | `const_char_ptr` | The file used to create the original segment. (This MUST match the original filename.) |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the shared memory structure for this process. |
+| `flags` | `apr_int32_t` | mask of APR_SHM_* (defined above) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_attach_ex ( apr_shm_t * * m , const char * filename , apr_pool_t * pool , apr_int32_t flags )
@@ -11815,7 +12505,7 @@ Attach to a shared memory segment that was created by another process, with plat
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_attach_ex`](../os.lm2#L3104):**
+**Call shape [`apr_shm_attach_ex`](../os.lm2#L3997):**
 
 ```lm2
 os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
@@ -11833,7 +12523,9 @@ Source: [apr_shm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_platform_extra_apr_readonly_apr_shm_t_2ac1a3fd7b` | The shared memory segment from which to retrieve the base address. |
+| `m` | `@const_apr_shm_t` | The shared memory segment from which to retrieve the base address. |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_shm_baseaddr_get ( const apr_shm_t * m )
@@ -11843,7 +12535,7 @@ Retrieve the base address of the shared memory segment. NOTE: This address is on
 
 **Result:** address, aligned by APR_ALIGN_DEFAULT.
 
-**Call shape [`apr_shm_baseaddr_get`](../os.lm2#L2528):**
+**Call shape [`apr_shm_baseaddr_get`](../os.lm2#L4202):**
 
 ```lm2
 os\memory\apr\shm_baseaddr_get(input_m)
@@ -11861,10 +12553,12 @@ Source: [apr_shm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@@c.apr_shm_t` | The shared memory structure to create. |
-| `reqsize` | `c.apr_size_t` | The desired size of the segment. |
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The file to use for shared memory on platforms that require it. |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the shared memory structure. |
+| `m` | `@@apr_shm_t` | The shared memory structure to create. |
+| `reqsize` | `apr_size_t` | The desired size of the segment. |
+| `filename` | `const_char_ptr` | The file to use for shared memory on platforms that require it. |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the shared memory structure. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_create ( apr_shm_t * * m , apr_size_t reqsize , const char * filename , apr_pool_t * pool )
@@ -11874,7 +12568,7 @@ Create and make accessible a shared memory segment with default properties. A no
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_create`](../os.lm2#L3070):**
+**Call shape [`apr_shm_create`](../os.lm2#L3941):**
 
 ```lm2
 os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
@@ -11892,11 +12586,13 @@ Source: [apr_shm.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@@c.apr_shm_t` | The shared memory structure to create. |
-| `reqsize` | `c.apr_size_t` | The desired size of the segment. |
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The file to use for shared memory on platforms that require it. |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the shared memory structure. |
-| `flags` | `c.apr_int32_t` | mask of APR_SHM_* (defined above) |
+| `m` | `@@apr_shm_t` | The shared memory structure to create. |
+| `reqsize` | `apr_size_t` | The desired size of the segment. |
+| `filename` | `const_char_ptr` | The file to use for shared memory on platforms that require it. |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the shared memory structure. |
+| `flags` | `apr_int32_t` | mask of APR_SHM_* (defined above) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_create_ex ( apr_shm_t * * m , apr_size_t reqsize , const char * filename , apr_pool_t * pool , apr_int32_t flags )
@@ -11906,7 +12602,7 @@ Create and make accessible a shared memory segment with platform- specific proce
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_create_ex`](../os.lm2#L3050):**
+**Call shape [`apr_shm_create_ex`](../os.lm2#L3963):**
 
 ```lm2
 os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
@@ -11924,7 +12620,9 @@ Source: [apr_shm.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.apr_shm_t` | The shared memory segment structure to delete. |
+| `m` | `@apr_shm_t` | The shared memory segment structure to delete. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_delete ( apr_shm_t * m )
@@ -11934,7 +12632,7 @@ Delete named resource associated with a shared memory segment, preventing attach
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_delete`](../os.lm2#L3273):**
+**Call shape [`apr_shm_delete`](../os.lm2#L4166):**
 
 ```lm2
 os\memory\apr\shm_delete(input_m)
@@ -11952,7 +12650,9 @@ Source: [apr_shm.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.apr_shm_t` | The shared memory segment structure to destroy. |
+| `m` | `@apr_shm_t` | The shared memory segment structure to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_destroy ( apr_shm_t * m )
@@ -11962,7 +12662,7 @@ Destroy a shared memory segment and associated memory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_destroy`](../os.lm2#L3279):**
+**Call shape [`apr_shm_destroy`](../os.lm2#L4172):**
 
 ```lm2
 os\memory\apr\shm_destroy(input_m)
@@ -11980,7 +12680,9 @@ Source: [apr_shm.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `@c.apr_shm_t` | The shared memory structure representing the segment to detach from. |
+| `m` | `@apr_shm_t` | The shared memory structure representing the segment to detach from. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_detach ( apr_shm_t * m )
@@ -11990,7 +12692,7 @@ Detach from a shared memory segment without destroying it.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_detach`](../os.lm2#L3285):**
+**Call shape [`apr_shm_detach`](../os.lm2#L4178):**
 
 ```lm2
 os\memory\apr\shm_detach(input_m)
@@ -12008,8 +12710,10 @@ Source: [apr_shm.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The filename associated with shared-memory segment which needs to be removed |
-| `pool` | `@c.apr_pool_t` | The pool used for file operations |
+| `filename` | `const_char_ptr` | The filename associated with shared-memory segment which needs to be removed |
+| `pool` | `@apr_pool_t` | The pool used for file operations |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_shm_remove ( const char * filename , apr_pool_t * pool )
@@ -12019,7 +12723,7 @@ Remove named resource associated with a shared memory segment, preventing attach
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_shm_remove`](../os.lm2#L2570):**
+**Call shape [`apr_shm_remove`](../os.lm2#L3446):**
 
 ```lm2
 os\memory\apr\shm_remove(input_filename input_pool)
@@ -12037,7 +12741,9 @@ Source: [apr_shm.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `m` | `c.lmx_platform_extra_apr_readonly_apr_shm_t_2ac1a3fd7b` | The shared memory segment from which to retrieve the segment length. |
+| `m` | `@const_apr_shm_t` | The shared memory segment from which to retrieve the segment length. |
+
+**LMX result type:** `apr_size_t`.
 
 ```c
 APR_DECLARE ( apr_size_t ) apr_shm_size_get ( const apr_shm_t * m )
@@ -12047,7 +12753,7 @@ Retrieve the length of a shared memory segment in bytes.
 
 **Native result:** `apr_size_t`.
 
-**Call shape [`apr_shm_size_get`](../os.lm2#L2515):**
+**Call shape [`apr_shm_size_get`](../os.lm2#L4189):**
 
 ```lm2
 os\memory\apr\shm_size_get(input_m)
@@ -12066,7 +12772,9 @@ Source: [apr_shm.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `signo` | `int` | The signal (eg... SIGWINCH) |
-| `func` | `@c.apr_sigfunc_t` | the function to get called |
+| `func` | `@apr_sigfunc_t` | the function to get called |
+
+**LMX result type:** `@apr_sigfunc_t`.
 
 ```c
 APR_DECLARE ( apr_sigfunc_t * ) apr_signal ( int signo , apr_sigfunc_t * func )
@@ -12076,7 +12784,7 @@ Set the signal handler function for a given signal
 
 **Native result:** `apr_sigfunc_t *`.
 
-**Call shape [`apr_signal`](../os.lm2#L7026):**
+**Call shape [`apr_signal`](../os.lm2#L8693):**
 
 ```lm2
 os\thread\apr\signal(input_signo input_func)
@@ -12096,6 +12804,8 @@ Source: [apr_signal.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `signum` | `int` | The signal number |
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_signal_block ( int signum )
 ```
@@ -12104,7 +12814,7 @@ Block the delivery of a particular signal
 
 **Result:** status
 
-**Call shape [`apr_signal_block`](../os.lm2#L6801):**
+**Call shape [`apr_signal_block`](../os.lm2#L8662):**
 
 ```lm2
 os\thread\apr\signal_block(input_signum)
@@ -12124,6 +12834,8 @@ Source: [apr_signal.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 |---|---|---|
 | `signum` | `int` | The signal number |
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 APR_DECLARE ( const char * ) apr_signal_description_get ( int signum )
 ```
@@ -12132,7 +12844,7 @@ Get the description for a specific signal number
 
 **Result:** The description of the signal
 
-**Call shape [`apr_signal_description_get`](../os.lm2#L6819):**
+**Call shape [`apr_signal_description_get`](../os.lm2#L8680):**
 
 ```lm2
 os\thread\apr\signal_description_get(input_signum)
@@ -12150,7 +12862,7 @@ Source: [apr_signal.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pglobal` | `@c.apr_pool_t` | The internal, global pool |
+| `pglobal` | `@apr_pool_t` | The internal, global pool |
 
 ```c
 void apr_signal_init ( apr_pool_t * pglobal )
@@ -12163,7 +12875,7 @@ on the version of autoconf used.
 
 **Native result:** `void`.
 
-**Call shape [`apr_signal_init`](../os.lm2#L7927):**
+**Call shape [`apr_signal_init`](../os.lm2#L9788):**
 
 ```lm2
 os\thread\apr\signal_init(input_pglobal)
@@ -12181,7 +12893,9 @@ Source: [signals.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `signal_handler` | `c.lmx_platform_extra_apr_int_int_signum_978f676b38` | The function to call when a signal is received apr_status_t apr_signal_thread((int)(*signal_handler)(int signum)) |
+| `signal_handler` | `apr_signal_thread_signal_handler_callback` | The function to call when a signal is received apr_status_t apr_signal_thread((int)(*signal_handler)(int signum)) |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_signal_thread ( int ( * signal_handler ) ( int signum ) )
@@ -12195,7 +12909,7 @@ note: Synchronous signals like SIGABRT/SIGSEGV/SIGBUS/... are ignored by
 apr_signal_thread() and thus can't be waited by this function (they remain
 handled by the operating system or its native signals interface).
 
-**Call shape [`apr_signal_thread`](../os.lm2#L6710):**
+**Call shape [`apr_signal_thread`](../os.lm2#L8459):**
 
 ```lm2
 os\thread\apr\signal_thread(input_signal_handler)
@@ -12215,6 +12929,8 @@ Source: [apr_thread_proc.h:813](https://github.com/michael0xf/LMX/blob/43981fc23
 |---|---|---|
 | `signum` | `int` | The signal number |
 
+**LMX result type:** `apr_status_t`.
+
 ```c
 APR_DECLARE ( apr_status_t ) apr_signal_unblock ( int signum )
 ```
@@ -12223,7 +12939,7 @@ Enable the delivery of a particular signal
 
 **Result:** status
 
-**Call shape [`apr_signal_unblock`](../os.lm2#L6808):**
+**Call shape [`apr_signal_unblock`](../os.lm2#L8669):**
 
 ```lm2
 os\thread\apr\signal_unblock(input_signum)
@@ -12241,8 +12957,10 @@ Source: [apr_signal.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to insert |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_add ( apr_skiplist * sl , void * data )
@@ -12252,7 +12970,7 @@ Add an element into the skip list using the existing comparison function allowin
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_add`](../os.lm2#L428):**
+**Call shape [`apr_skiplist_add`](../os.lm2#L747):**
 
 ```lm2
 os\apr\skiplist_add(input_sl input_data)
@@ -12270,9 +12988,11 @@ Source: [apr_skiplist.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to add |
-| `comp` | `c.apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+| `comp` | `apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_add_compare ( apr_skiplist * sl , void * data , apr_skiplist_compare comp )
@@ -12282,7 +13002,7 @@ Add an element into the skip list using the specified comparison function allowi
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_add_compare`](../os.lm2#L465):**
+**Call shape [`apr_skiplist_add_compare`](../os.lm2#L784):**
 
 ```lm2
 os\apr\skiplist_add_compare(input_sl input_data input_comp)
@@ -12300,9 +13020,9 @@ Source: [apr_skiplist.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `XXX1` | `c.apr_skiplist_compare` | FIXME |
-| `XXX2` | `c.apr_skiplist_compare` | FIXME |
+| `sl` | `@apr_skiplist` | The skip list |
+| `XXX1` | `apr_skiplist_compare` | FIXME |
+| `XXX2` | `apr_skiplist_compare` | FIXME |
 
 ```c
 APR_DECLARE ( void ) apr_skiplist_add_index ( apr_skiplist * sl , apr_skiplist_compare XXX1 , apr_skiplist_compare XXX2 )
@@ -12312,7 +13032,7 @@ Set the indexing functions to the specified comparison functions and rebuild the
 
 **Native result:** `void`.
 
-**Call shape [`apr_skiplist_add_index`](../os.lm2#L359):**
+**Call shape [`apr_skiplist_add_index`](../os.lm2#L678):**
 
 ```lm2
 os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
@@ -12330,8 +13050,10 @@ Source: [apr_skiplist.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `size` | `size_t` | The amount to allocate |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_alloc ( apr_skiplist * sl , size_t size )
@@ -12341,7 +13063,7 @@ Allocate memory using the same mechanism as the skip list. If a pool was provide
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_alloc`](../os.lm2#L652):**
+**Call shape [`apr_skiplist_alloc`](../os.lm2#L971):**
 
 ```lm2
 os\apr\skiplist_alloc(input_sl input_size)
@@ -12359,8 +13081,8 @@ Source: [apr_skiplist.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed element |
+| `sl` | `@apr_skiplist` | The skip list |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed element |
 
 ```c
 APR_DECLARE ( void ) apr_skiplist_destroy ( apr_skiplist * sl , apr_skiplist_freefunc myfree )
@@ -12370,7 +13092,7 @@ Remove each element from the skip list.
 
 **Native result:** `void`.
 
-**Call shape [`apr_skiplist_destroy`](../os.lm2#L393):**
+**Call shape [`apr_skiplist_destroy`](../os.lm2#L712):**
 
 ```lm2
 os\apr\skiplist_destroy(input_sl input_myfree)
@@ -12388,7 +13110,9 @@ Source: [apr_skiplist.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `iter` | `@c.apr_skiplistnode` | The skip list node |
+| `iter` | `@apr_skiplistnode` | The skip list node |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_element ( apr_skiplistnode * iter )
@@ -12398,7 +13122,7 @@ Return the element of the skip list node
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_element`](../os.lm2#L1197):**
+**Call shape [`apr_skiplist_element`](../os.lm2#L1529):**
 
 ```lm2
 os\apr\skiplist_element(input_iter)
@@ -12416,9 +13140,11 @@ Source: [apr_skiplist.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The value to search for |
-| `iter` | `@@c.apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+| `iter` | `@@apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_find ( apr_skiplist * sl , void * data , apr_skiplistnode * * iter )
@@ -12428,7 +13154,7 @@ Return the next matching element in the skip list using the current comparison f
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_find`](../os.lm2#L559):**
+**Call shape [`apr_skiplist_find`](../os.lm2#L878):**
 
 ```lm2
 os\apr\skiplist_find(input_sl input_data input_iter)
@@ -12446,10 +13172,12 @@ Source: [apr_skiplist.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The value to search for |
-| `iter` | `@@c.apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
-| `func` | `c.apr_skiplist_compare` | The comparison function to use |
+| `iter` | `@@apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+| `func` | `apr_skiplist_compare` | The comparison function to use |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_find_compare ( apr_skiplist * sl , void * data , apr_skiplistnode * * iter , apr_skiplist_compare func )
@@ -12459,7 +13187,7 @@ Return the next matching element in the skip list using the specified comparison
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_find_compare`](../os.lm2#L600):**
+**Call shape [`apr_skiplist_find_compare`](../os.lm2#L919):**
 
 ```lm2
 os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
@@ -12477,7 +13205,7 @@ Source: [apr_skiplist.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `mem` | `@` | The object to free |
 
 ```c
@@ -12488,7 +13216,7 @@ Free memory using the same mechanism as the skip list. If a pool was provided to
 
 **Native result:** `void`.
 
-**Call shape [`apr_skiplist_free`](../os.lm2#L450):**
+**Call shape [`apr_skiplist_free`](../os.lm2#L769):**
 
 ```lm2
 os\apr\skiplist_free(input_sl input_mem)
@@ -12506,7 +13234,9 @@ Source: [apr_skiplist.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_getlist ( apr_skiplist * sl )
@@ -12516,7 +13246,7 @@ Return the list maintained by the skip list abstraction.
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_getlist`](../os.lm2#L1186):**
+**Call shape [`apr_skiplist_getlist`](../os.lm2#L1518):**
 
 ```lm2
 os\apr\skiplist_getlist(input_sl)
@@ -12534,7 +13264,9 @@ Source: [apr_skiplist.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `c.lmx_platform_extra_apr_readonly_apr_skiplist_ab78d9f792` | The skip list |
+| `sl` | `@const_apr_skiplist` | The skip list |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_skiplist_height ( const apr_skiplist * sl )
@@ -12544,7 +13276,7 @@ Return the height of the list (number of skip paths), in O(1).
 
 **Native result:** `int`.
 
-**Call shape [`apr_skiplist_height`](../os.lm2#L67):**
+**Call shape [`apr_skiplist_height`](../os.lm2#L1550):**
 
 ```lm2
 os\apr\skiplist_height(input_sl)
@@ -12562,8 +13294,10 @@ Source: [apr_skiplist.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@@c.apr_skiplist` | The pointer in which to return the newly created skip list |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the skip list (optional). |
+| `sl` | `@@apr_skiplist` | The pointer in which to return the newly created skip list |
+| `p` | `@apr_pool_t` | The pool from which to allocate the skip list (optional). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_skiplist_init ( apr_skiplist * * sl , apr_pool_t * p )
@@ -12573,7 +13307,7 @@ Allocate a new skip list Unlike most APR functions, a pool is optional. If no po
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_skiplist_init`](../os.lm2#L949):**
+**Call shape [`apr_skiplist_init`](../os.lm2#L1268):**
 
 ```lm2
 os\apr\skiplist_init(input_sl input_p)
@@ -12591,8 +13325,10 @@ Source: [apr_skiplist.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to insert |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_insert ( apr_skiplist * sl , void * data )
@@ -12602,7 +13338,7 @@ Insert an element into the skip list using the existing comparison function if i
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_insert`](../os.lm2#L436):**
+**Call shape [`apr_skiplist_insert`](../os.lm2#L755):**
 
 ```lm2
 os\apr\skiplist_insert(input_sl input_data)
@@ -12620,9 +13356,11 @@ Source: [apr_skiplist.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to insert |
-| `comp` | `c.apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+| `comp` | `apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_insert_compare ( apr_skiplist * sl , void * data , apr_skiplist_compare comp )
@@ -12632,7 +13370,7 @@ Insert an element into the skip list using the specified comparison function if 
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_insert_compare`](../os.lm2#L473):**
+**Call shape [`apr_skiplist_insert_compare`](../os.lm2#L792):**
 
 ```lm2
 os\apr\skiplist_insert_compare(input_sl input_data input_comp)
@@ -12650,9 +13388,11 @@ Source: [apr_skiplist.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The value to search for |
-| `iter` | `@@c.apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+| `iter` | `@@apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_last ( apr_skiplist * sl , void * data , apr_skiplistnode * * iter )
@@ -12662,7 +13402,7 @@ Return the last matching element in the skip list using the current comparison f
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_last`](../os.lm2#L567):**
+**Call shape [`apr_skiplist_last`](../os.lm2#L886):**
 
 ```lm2
 os\apr\skiplist_last(input_sl input_data input_iter)
@@ -12680,10 +13420,12 @@ Source: [apr_skiplist.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The value to search for |
-| `iter` | `@@c.apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
-| `comp` | `c.apr_skiplist_compare` | The comparison function to use |
+| `iter` | `@@apr_skiplistnode` | A pointer to the returned skip list node representing the element found |
+| `comp` | `apr_skiplist_compare` | The comparison function to use |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_last_compare ( apr_skiplist * sl , void * data , apr_skiplistnode * * iter , apr_skiplist_compare comp )
@@ -12693,7 +13435,7 @@ Return the last matching element in the skip list using the specified comparison
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_last_compare`](../os.lm2#L584):**
+**Call shape [`apr_skiplist_last_compare`](../os.lm2#L903):**
 
 ```lm2
 os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
@@ -12711,8 +13453,10 @@ Source: [apr_skiplist.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl1` | `@c.apr_skiplist` | One of two skip lists to be merged |
-| `sl2` | `@c.apr_skiplist` | The other of two skip lists to be merged |
+| `sl1` | `@apr_skiplist` | One of two skip lists to be merged |
+| `sl2` | `@apr_skiplist` | The other of two skip lists to be merged |
+
+**LMX result type:** `@apr_skiplist`.
 
 ```c
 APR_DECLARE ( apr_skiplist * ) apr_skiplist_merge ( apr_skiplist * sl1 , apr_skiplist * sl2 )
@@ -12722,7 +13466,7 @@ Merge two skip lists. XXX SEMANTICS
 
 **Native result:** `apr_skiplist *`.
 
-**Call shape [`apr_skiplist_merge`](../os.lm2#L1165):**
+**Call shape [`apr_skiplist_merge`](../os.lm2#L1497):**
 
 ```lm2
 os\apr\skiplist_merge(input_sl1 input_sl2)
@@ -12740,8 +13484,10 @@ Source: [apr_skiplist.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `iter` | `@@c.apr_skiplistnode` | On entry, a pointer to the skip list node to start with; on return, a pointer to the skip list node representing the element returned |
+| `sl` | `@apr_skiplist` | The skip list |
+| `iter` | `@@apr_skiplistnode` | On entry, a pointer to the skip list node to start with; on return, a pointer to the skip list node representing the element returned |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_next ( apr_skiplist * sl , apr_skiplistnode * * iter )
@@ -12751,7 +13497,7 @@ Return the next element in the skip list. If iter points to a NULL value on entr
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_next`](../os.lm2#L629):**
+**Call shape [`apr_skiplist_next`](../os.lm2#L948):**
 
 ```lm2
 os\apr\skiplist_next(input_sl input_iter)
@@ -12769,7 +13515,9 @@ Source: [apr_skiplist.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_peek ( apr_skiplist * sl )
@@ -12779,7 +13527,7 @@ Return the first element in the skip list, leaving the element in the skip list.
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_peek`](../os.lm2#L1176):**
+**Call shape [`apr_skiplist_peek`](../os.lm2#L1508):**
 
 ```lm2
 os\apr\skiplist_peek(input_sl)
@@ -12797,8 +13545,10 @@ Source: [apr_skiplist.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for the removed element |
+| `sl` | `@apr_skiplist` | The skip list |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for the removed element |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_pop ( apr_skiplist * sl , apr_skiplist_freefunc myfree )
@@ -12808,7 +13558,7 @@ Return the first element in the skip list, removing the element from the skip li
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_pop`](../os.lm2#L382):**
+**Call shape [`apr_skiplist_pop`](../os.lm2#L701):**
 
 ```lm2
 os\apr\skiplist_pop(input_sl input_myfree)
@@ -12826,7 +13576,9 @@ Source: [apr_skiplist.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `c.lmx_platform_extra_apr_readonly_apr_skiplist_ab78d9f792` | The skip list |
+| `sl` | `@const_apr_skiplist` | The skip list |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_skiplist_preheight ( const apr_skiplist * sl )
@@ -12836,7 +13588,7 @@ Return the predefined maximum height of the skip list.
 
 **Native result:** `int`.
 
-**Call shape [`apr_skiplist_preheight`](../os.lm2#L73):**
+**Call shape [`apr_skiplist_preheight`](../os.lm2#L1556):**
 
 ```lm2
 os\apr\skiplist_preheight(input_sl)
@@ -12854,8 +13606,10 @@ Source: [apr_skiplist.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `iter` | `@@c.apr_skiplistnode` | On entry, a pointer to the skip list node to start with; on return, a pointer to the skip list node representing the element returned |
+| `sl` | `@apr_skiplist` | The skip list |
+| `iter` | `@@apr_skiplistnode` | On entry, a pointer to the skip list node to start with; on return, a pointer to the skip list node representing the element returned |
+
+**LMX result type:** `@`.
 
 ```c
 APR_DECLARE ( void * ) apr_skiplist_previous ( apr_skiplist * sl , apr_skiplistnode * * iter )
@@ -12865,7 +13619,7 @@ Return the previous element in the skip list. If iter points to a NULL value on 
 
 **Native result:** `void *`.
 
-**Call shape [`apr_skiplist_previous`](../os.lm2#L637):**
+**Call shape [`apr_skiplist_previous`](../os.lm2#L956):**
 
 ```lm2
 os\apr\skiplist_previous(input_sl input_iter)
@@ -12883,9 +13637,11 @@ Source: [apr_skiplist.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to remove |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed element |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed element |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_skiplist_remove ( apr_skiplist * sl , void * data , apr_skiplist_freefunc myfree )
@@ -12895,7 +13651,7 @@ Remove an element from the skip list using the existing comparison function for 
 
 **Native result:** `int`.
 
-**Call shape [`apr_skiplist_remove`](../os.lm2#L491):**
+**Call shape [`apr_skiplist_remove`](../os.lm2#L810):**
 
 ```lm2
 os\apr\skiplist_remove(input_sl input_data input_myfree)
@@ -12913,8 +13669,8 @@ Source: [apr_skiplist.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed element |
+| `sl` | `@apr_skiplist` | The skip list |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed element |
 
 ```c
 APR_DECLARE ( void ) apr_skiplist_remove_all ( apr_skiplist * sl , apr_skiplist_freefunc myfree )
@@ -12924,7 +13680,7 @@ Remove all elements from the skip list.
 
 **Native result:** `void`.
 
-**Call shape [`apr_skiplist_remove_all`](../os.lm2#L400):**
+**Call shape [`apr_skiplist_remove_all`](../os.lm2#L719):**
 
 ```lm2
 os\apr\skiplist_remove_all(input_sl input_myfree)
@@ -12942,10 +13698,12 @@ Source: [apr_skiplist.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to remove |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed element |
-| `comp` | `c.apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed element |
+| `comp` | `apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_skiplist_remove_compare ( apr_skiplist * sl , void * data , apr_skiplist_freefunc myfree , apr_skiplist_compare comp )
@@ -12955,7 +13713,7 @@ Remove an element from the skip list using the specified comparison function for
 
 **Native result:** `int`.
 
-**Call shape [`apr_skiplist_remove_compare`](../os.lm2#L526):**
+**Call shape [`apr_skiplist_remove_compare`](../os.lm2#L845):**
 
 ```lm2
 os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
@@ -12973,9 +13731,11 @@ Source: [apr_skiplist.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `iter` | `@c.apr_skiplistnode` | The skip list node to remove |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for the removed element |
+| `sl` | `@apr_skiplist` | The skip list |
+| `iter` | `@apr_skiplistnode` | The skip list node to remove |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for the removed element |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_skiplist_remove_node ( apr_skiplist * sl , apr_skiplistnode * iter , apr_skiplist_freefunc myfree )
@@ -12985,7 +13745,7 @@ Remove a node from the skip list.
 
 **Native result:** `int`.
 
-**Call shape [`apr_skiplist_remove_node`](../os.lm2#L615):**
+**Call shape [`apr_skiplist_remove_node`](../os.lm2#L934):**
 
 ```lm2
 os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
@@ -13003,9 +13763,11 @@ Source: [apr_skiplist.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to insert |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed duplicate |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed duplicate |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_replace ( apr_skiplist * sl , void * data , apr_skiplist_freefunc myfree )
@@ -13015,7 +13777,7 @@ Add an element into the skip list using the existing comparison function removin
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_replace`](../os.lm2#L507):**
+**Call shape [`apr_skiplist_replace`](../os.lm2#L826):**
 
 ```lm2
 os\apr\skiplist_replace(input_sl input_data input_myfree)
@@ -13033,10 +13795,12 @@ Source: [apr_skiplist.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `data` | `@` | The element to insert |
-| `myfree` | `c.apr_skiplist_freefunc` | A function to be called for each removed duplicate |
-| `comp` | `c.apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+| `myfree` | `apr_skiplist_freefunc` | A function to be called for each removed duplicate |
+| `comp` | `apr_skiplist_compare` | The comparison function to use for placement into the skip list |
+
+**LMX result type:** `@apr_skiplistnode`.
 
 ```c
 APR_DECLARE ( apr_skiplistnode * ) apr_skiplist_replace_compare ( apr_skiplist * sl , void * data , apr_skiplist_freefunc myfree , apr_skiplist_compare comp )
@@ -13046,7 +13810,7 @@ Add an element into the skip list using the specified comparison function removi
 
 **Native result:** `apr_skiplistnode *`.
 
-**Call shape [`apr_skiplist_replace_compare`](../os.lm2#L544):**
+**Call shape [`apr_skiplist_replace_compare`](../os.lm2#L863):**
 
 ```lm2
 os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
@@ -13064,9 +13828,9 @@ Source: [apr_skiplist.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
-| `XXX1` | `c.apr_skiplist_compare` | FIXME |
-| `XXX2` | `c.apr_skiplist_compare` | FIXME |
+| `sl` | `@apr_skiplist` | The skip list |
+| `XXX1` | `apr_skiplist_compare` | FIXME |
+| `XXX2` | `apr_skiplist_compare` | FIXME |
 
 ```c
 APR_DECLARE ( void ) apr_skiplist_set_compare ( apr_skiplist * sl , apr_skiplist_compare XXX1 , apr_skiplist_compare XXX2 )
@@ -13076,7 +13840,7 @@ Set the comparison functions to be used for searching the skip list. If existing
 
 **Native result:** `void`.
 
-**Call shape [`apr_skiplist_set_compare`](../os.lm2#L368):**
+**Call shape [`apr_skiplist_set_compare`](../os.lm2#L687):**
 
 ```lm2
 os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
@@ -13094,7 +13858,7 @@ Source: [apr_skiplist.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `@c.apr_skiplist` | The skip list |
+| `sl` | `@apr_skiplist` | The skip list |
 | `to` | `int` | The preheight to set, or a nul/negative value to disable. |
 
 ```c
@@ -13107,7 +13871,7 @@ Set a predefined maximum height for the skip list. When a preheight is used, the
 
 note: Should be called before any insertion/add.
 
-**Call shape [`apr_skiplist_set_preheight`](../os.lm2#L414):**
+**Call shape [`apr_skiplist_set_preheight`](../os.lm2#L733):**
 
 ```lm2
 os\apr\skiplist_set_preheight(input_sl input_to)
@@ -13125,7 +13889,9 @@ Source: [apr_skiplist.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sl` | `c.lmx_platform_extra_apr_readonly_apr_skiplist_ab78d9f792` | The skip list |
+| `sl` | `@const_apr_skiplist` | The skip list |
+
+**LMX result type:** `size_t`.
 
 ```c
 APR_DECLARE ( size_t ) apr_skiplist_size ( const apr_skiplist * sl )
@@ -13135,7 +13901,7 @@ Return the size of the list (number of elements), in O(1).
 
 **Native result:** `size_t`.
 
-**Call shape [`apr_skiplist_size`](../os.lm2#L83):**
+**Call shape [`apr_skiplist_size`](../os.lm2#L1566):**
 
 ```lm2
 os\apr\skiplist_size(input_sl)
@@ -13153,7 +13919,7 @@ Source: [apr_skiplist.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `c.apr_interval_time_t` | desired amount of time to sleep. |
+| `t` | `apr_interval_time_t` | desired amount of time to sleep. |
 
 ```c
 APR_DECLARE ( void ) apr_sleep ( apr_interval_time_t t )
@@ -13165,7 +13931,7 @@ Sleep for the specified number of micro-seconds.
 
 warning: May sleep for longer than the specified time.
 
-**Call shape [`apr_sleep`](../os.lm2#L11150):**
+**Call shape [`apr_sleep`](../os.lm2#L13759):**
 
 ```lm2
 os\time\apr\sleep(input_t)
@@ -13184,11 +13950,13 @@ Source: [apr_time.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | The buffer to write to |
-| `len` | `c.apr_size_t` | The size of the buffer |
-| `format` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format string |
+| `len` | `apr_size_t` | The size of the buffer |
+| `format` | `const_char_ptr` | The format string |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE_NONSTD ( int ) apr_snprintf ( char * buf , apr_size_t len , const char * format , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
@@ -13210,8 +13978,10 @@ Source: [apr_strings.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr1` | `c.lmx_platform_extra_apr_readonly_apr_sockaddr_t_527928a60c` | One of the APR socket addresses. |
-| `addr2` | `c.lmx_platform_extra_apr_readonly_apr_sockaddr_t_527928a60c` | The other APR socket address. |
+| `addr1` | `@const_apr_sockaddr_t` | One of the APR socket addresses. |
+| `addr2` | `@const_apr_sockaddr_t` | The other APR socket address. |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_sockaddr_equal ( const apr_sockaddr_t * addr1 , const apr_sockaddr_t * addr2 )
@@ -13224,7 +13994,7 @@ are equivalent.
 
 **Native result:** `int`.
 
-**Call shape [`apr_sockaddr_equal`](../net.lm2#L31):**
+**Call shape [`apr_sockaddr_equal`](../net.lm2#L891):**
 
 ```lm2
 net\apr\sockaddr_equal(input_addr1 input_addr2)
@@ -13242,9 +14012,11 @@ Source: [apr_network_io.h:781](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `dst` | `@@c.apr_sockaddr_t` | The destination apr_sockaddr_t. |
-| `src` | `c.lmx_platform_extra_apr_readonly_apr_sockaddr_t_527928a60c` | The source apr_sockaddr_t. |
-| `p` | `@c.apr_pool_t` | The pool for the apr_sockaddr_t and associated storage. |
+| `dst` | `@@apr_sockaddr_t` | The destination apr_sockaddr_t. |
+| `src` | `@const_apr_sockaddr_t` | The source apr_sockaddr_t. |
+| `p` | `@apr_pool_t` | The pool for the apr_sockaddr_t and associated storage. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_info_copy ( apr_sockaddr_t * * dst , const apr_sockaddr_t * src , apr_pool_t * p )
@@ -13254,7 +14026,7 @@ Copy apr_sockaddr_t src to dst on pool p.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sockaddr_info_copy`](../net.lm2#L588):**
+**Call shape [`apr_sockaddr_info_copy`](../net.lm2#L779):**
 
 ```lm2
 net\apr\sockaddr_info_copy(input_dst input_src input_p)
@@ -13272,12 +14044,14 @@ Source: [apr_network_io.h:434](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa` | `@@c.apr_sockaddr_t` | The new apr_sockaddr_t. |
-| `hostname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The hostname or numeric address string to resolve/parse, or NULL to build an address that corresponds to 0.0.0.0 or :: or in case of APR_UNIX family it is absolute socket filename. |
-| `family` | `c.apr_int32_t` | The address family to use, or APR_UNSPEC if the system should decide. |
-| `port` | `c.apr_port_t` | The port number. |
-| `flags` | `c.apr_int32_t` | Special processing flags:  APR_IPV4_ADDR_OK          first query for IPv4 addresses; only look for IPv6 addresses if the first query failed; only valid if family is APR_UNSPEC and hostname isn't NULL; mutually exclusive with APR_IPV6_ADDR_OK APR_IPV6_ADDR_OK          first query for IPv6 addresses; only look for IPv4 addresses if the first query failed; only valid if family is APR_UNSPEC and hostname isn't NULL and APR_HAVE_IPV6; mutually exclusive with APR_IPV4_ADDR_OK |
-| `p` | `@c.apr_pool_t` | The pool for the apr_sockaddr_t and associated storage. |
+| `sa` | `@@apr_sockaddr_t` | The new apr_sockaddr_t. |
+| `hostname` | `const_char_ptr` | The hostname or numeric address string to resolve/parse, or NULL to build an address that corresponds to 0.0.0.0 or :: or in case of APR_UNIX family it is absolute socket filename. |
+| `family` | `apr_int32_t` | The address family to use, or APR_UNSPEC if the system should decide. |
+| `port` | `apr_port_t` | The port number. |
+| `flags` | `apr_int32_t` | Special processing flags:  APR_IPV4_ADDR_OK          first query for IPv4 addresses; only look for IPv6 addresses if the first query failed; only valid if family is APR_UNSPEC and hostname isn't NULL; mutually exclusive with APR_IPV6_ADDR_OK APR_IPV6_ADDR_OK          first query for IPv6 addresses; only look for IPv4 addresses if the first query failed; only valid if family is APR_UNSPEC and hostname isn't NULL and APR_HAVE_IPV6; mutually exclusive with APR_IPV4_ADDR_OK |
+| `p` | `@apr_pool_t` | The pool for the apr_sockaddr_t and associated storage. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_info_get ( apr_sockaddr_t * * sa , const char * hostname , apr_int32_t family , apr_port_t port , apr_int32_t flags , apr_pool_t * p )
@@ -13287,7 +14061,7 @@ Create apr_sockaddr_t from hostname, address family, and port.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sockaddr_info_get`](../net.lm2#L614):**
+**Call shape [`apr_sockaddr_info_get`](../net.lm2#L764):**
 
 ```lm2
 net\apr\sockaddr_info_get(input_sa input_hostname input_family input_port input_flags input_p)
@@ -13306,7 +14080,9 @@ Source: [apr_network_io.h:403](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `addr` | `@@char` | The IP address. |
-| `sockaddr` | `@c.apr_sockaddr_t` | The socket address to reference. |
+| `sockaddr` | `@apr_sockaddr_t` | The socket address to reference. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_ip_get ( char * * addr , apr_sockaddr_t * sockaddr )
@@ -13316,7 +14092,7 @@ Return the IP address (in numeric address string format) in an APR socket addres
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sockaddr_ip_get`](../net.lm2#L663):**
+**Call shape [`apr_sockaddr_ip_get`](../net.lm2#L828):**
 
 ```lm2
 net\apr\sockaddr_ip_get(input_addr input_sockaddr)
@@ -13335,8 +14111,10 @@ Source: [apr_network_io.h:763](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | — |
-| `buflen` | `c.apr_size_t` | — |
-| `sockaddr` | `@c.apr_sockaddr_t` | The socket address to reference. |
+| `buflen` | `apr_size_t` | — |
+| `sockaddr` | `@apr_sockaddr_t` | The socket address to reference. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_ip_getbuf ( char * buf , apr_size_t buflen , apr_sockaddr_t * sockaddr )
@@ -13346,7 +14124,7 @@ Write the IP address (in numeric address string format) of the APR socket addres
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_sockaddr_ip_getbuf`](../net.lm2#L509):**
+**Call shape [`apr_sockaddr_ip_getbuf`](../net.lm2#L654):**
 
 ```lm2
 net\apr\sockaddr_ip_getbuf(input_buf input_buflen input_sockaddr)
@@ -13364,7 +14142,9 @@ Source: [apr_network_io.h:773](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `addr` | `c.lmx_platform_extra_apr_readonly_apr_sockaddr_t_527928a60c` | The APR socket address to examine. |
+| `addr` | `@const_apr_sockaddr_t` | The APR socket address to examine. |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_sockaddr_is_wildcard ( const apr_sockaddr_t * addr )
@@ -13377,7 +14157,7 @@ initialized and is the wildcard address.
 
 **Native result:** `int`.
 
-**Call shape [`apr_sockaddr_is_wildcard`](../net.lm2#L42):**
+**Call shape [`apr_sockaddr_is_wildcard`](../net.lm2#L902):**
 
 ```lm2
 net\apr\sockaddr_is_wildcard(input_addr)
@@ -13395,10 +14175,12 @@ Source: [apr_network_io.h:794](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa` | `c.lmx_platform_extra_apr_readonly_apr_sockaddr_t_527928a60c` | Socket address object |
-| `name` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | If non-NULL, set to the textual representation of the zone id |
-| `id` | `@c.apr_uint32_t` | If non-NULL, set to the integer zone id |
-| `p` | `@c.apr_pool_t` | Pool from which *name is allocated if used. |
+| `sa` | `@const_apr_sockaddr_t` | Socket address object |
+| `name` | `const_char_ptr_ptr` | If non-NULL, set to the textual representation of the zone id |
+| `id` | `@apr_uint32_t` | If non-NULL, set to the integer zone id |
+| `p` | `@apr_pool_t` | Pool from which *name is allocated if used. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_zone_get ( const apr_sockaddr_t * sa , const char * * name , apr_uint32_t * id , apr_pool_t * p )
@@ -13409,7 +14191,7 @@ Retrieve the zone of an IPv6 link-local address object. Both name and id may be 
 **Result:** Returns APR_EBADIP for non-IPv6 socket or socket without any zone id
 set, or other error if the interface could not be mapped to a name.
 
-**Call shape [`apr_sockaddr_zone_get`](../net.lm2#L62):**
+**Call shape [`apr_sockaddr_zone_get`](../net.lm2#L690):**
 
 ```lm2
 net\apr\sockaddr_zone_get(input_sa input_name input_id input_p)
@@ -13427,8 +14209,10 @@ Source: [apr_network_io.h:455](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa` | `@c.apr_sockaddr_t` | Socket address object |
-| `zone_id` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Zone ID (textual "eth0" or numeric "3"). |
+| `sa` | `@apr_sockaddr_t` | Socket address object |
+| `zone_id` | `const_char_ptr` | Zone ID (textual "eth0" or numeric "3"). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_sockaddr_zone_set ( apr_sockaddr_t * sa , const char * zone_id )
@@ -13439,7 +14223,7 @@ Set the zone of an IPv6 link-local address object.
 **Result:** Returns APR_EBADIP for non-IPv6 socket or an IPv6 address
 which isn't link-local.
 
-**Call shape [`apr_sockaddr_zone_set`](../net.lm2#L90):**
+**Call shape [`apr_sockaddr_zone_set`](../net.lm2#L235):**
 
 ```lm2
 net\apr\sockaddr_zone_set(input_sa input_zone_id)
@@ -13457,9 +14241,11 @@ Source: [apr_network_io.h:444](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_sock` | `@@c.apr_socket_t` | A copy of the socket that is connected to the socket that made the connection request.  This is the socket which should be used for all future communication. |
-| `sock` | `@c.apr_socket_t` | The socket we are listening on. |
-| `connection_pool` | `@c.apr_pool_t` | The pool for the new socket. |
+| `new_sock` | `@@apr_socket_t` | A copy of the socket that is connected to the socket that made the connection request.  This is the socket which should be used for all future communication. |
+| `sock` | `@apr_socket_t` | The socket we are listening on. |
+| `connection_pool` | `@apr_pool_t` | The pool for the new socket. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_accept ( apr_socket_t * * new_sock , apr_socket_t * sock , apr_pool_t * connection_pool )
@@ -13473,7 +14259,7 @@ note: The pool will be used by various functions that operate on the
 socket. The caller must ensure that it is not used by other threads
 at the same time.
 
-**Call shape [`apr_socket_accept`](../net.lm2#L649):**
+**Call shape [`apr_socket_accept`](../net.lm2#L814):**
 
 ```lm2
 net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
@@ -13491,9 +14277,11 @@ Source: [apr_network_io.h:364](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to put the accept filter on. |
+| `sock` | `@apr_socket_t` | The socket to put the accept filter on. |
 | `name` | `@char` | The accept filter |
 | `args` | `@char` | Any extra args to the accept filter.  Passing NULL here removes the accept filter. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 apr_status_t apr_socket_accept_filter ( apr_socket_t * sock , char * name , char * args )
@@ -13503,7 +14291,7 @@ Set an OS level accept filter. name and args should have been declared as const 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_accept_filter`](../net.lm2#L439):**
+**Call shape [`apr_socket_accept_filter`](../net.lm2#L567):**
 
 ```lm2
 net\apr\socket_accept_filter(input_sock input_name input_args)
@@ -13521,9 +14309,11 @@ Source: [apr_network_io.h:842](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sa` | `@@c.apr_sockaddr_t` | The returned apr_sockaddr_t. |
-| `which` | `c.apr_interface_e` | Whether to retrieve the local or remote address |
-| `sock` | `@c.apr_socket_t` | The socket to use |
+| `sa` | `@@apr_sockaddr_t` | The returned apr_sockaddr_t. |
+| `which` | `apr_interface_e` | Whether to retrieve the local or remote address |
+| `sock` | `@apr_socket_t` | The socket to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_addr_get ( apr_sockaddr_t * * sa , apr_interface_e which , apr_socket_t * sock )
@@ -13533,7 +14323,7 @@ Return an address associated with a socket; either the address to which the sock
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_addr_get`](../net.lm2#L573):**
+**Call shape [`apr_socket_addr_get`](../net.lm2#L738):**
 
 ```lm2
 net\apr\socket_addr_get(input_sa input_which input_sock)
@@ -13551,8 +14341,10 @@ Source: [apr_network_io.h:751](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to query |
+| `sock` | `@apr_socket_t` | The socket to query |
 | `atmark` | `@int` | Is set to true if socket is at the OOB/urgent mark, otherwise is set to false. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_atmark ( apr_socket_t * sock , int * atmark )
@@ -13562,7 +14354,7 @@ Query the specified socket if at the OOB/Urgent data mark
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_atmark`](../net.lm2#L452):**
+**Call shape [`apr_socket_atmark`](../net.lm2#L597):**
 
 ```lm2
 net\apr\socket_atmark(input_sock input_atmark)
@@ -13580,8 +14372,10 @@ Source: [apr_network_io.h:742](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to check |
+| `sock` | `@apr_socket_t` | The socket to check |
 | `atreadeof` | `@int` | If APR_SUCCESS is returned, *atreadeof is set to non-zero if a subsequent read would return APR_EOF |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_atreadeof ( apr_socket_t * sock , int * atreadeof )
@@ -13592,7 +14386,7 @@ Determine whether the receive part of the socket has been closed by the peer (su
 **Result:** an error is returned if it was not possible to determine the
 status, in which case *atreadeof is not changed.
 
-**Call shape [`apr_socket_atreadeof`](../net.lm2#L469):**
+**Call shape [`apr_socket_atreadeof`](../net.lm2#L614):**
 
 ```lm2
 net\apr\socket_atreadeof(input_sock input_atreadeof)
@@ -13610,8 +14404,10 @@ Source: [apr_network_io.h:388](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to bind |
-| `sa` | `@c.apr_sockaddr_t` | The socket address to bind to |
+| `sock` | `@apr_socket_t` | The socket to bind |
+| `sa` | `@apr_sockaddr_t` | The socket address to bind to |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_bind ( apr_socket_t * sock , apr_sockaddr_t * sa )
@@ -13621,7 +14417,7 @@ Bind the socket to its associated port This may be where we will find out if the
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_bind`](../net.lm2#L347):**
+**Call shape [`apr_socket_bind`](../net.lm2#L475):**
 
 ```lm2
 net\apr\socket_bind(input_sock input_sa)
@@ -13639,7 +14435,9 @@ Source: [apr_network_io.h:344](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thesocket` | `@c.apr_socket_t` | The socket to close |
+| `thesocket` | `@apr_socket_t` | The socket to close |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_close ( apr_socket_t * thesocket )
@@ -13649,7 +14447,7 @@ Close a socket.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_close`](../net.lm2#L712):**
+**Call shape [`apr_socket_close`](../net.lm2#L877):**
 
 ```lm2
 net\apr\socket_close(input_thesocket)
@@ -13667,8 +14465,10 @@ Source: [apr_network_io.h:338](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket we wish to use for our side of the connection |
-| `sa` | `@c.apr_sockaddr_t` | The address of the machine we wish to connect to. |
+| `sock` | `@apr_socket_t` | The socket we wish to use for our side of the connection |
+| `sa` | `@apr_sockaddr_t` | The address of the machine we wish to connect to. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_connect ( apr_socket_t * sock , apr_sockaddr_t * sa )
@@ -13678,7 +14478,7 @@ Issue a connection request to a socket either on the same machine or a different
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_connect`](../net.lm2#L354):**
+**Call shape [`apr_socket_connect`](../net.lm2#L482):**
 
 ```lm2
 net\apr\socket_connect(input_sock input_sa)
@@ -13696,11 +14496,13 @@ Source: [apr_network_io.h:379](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_sock` | `@@c.apr_socket_t` | The new socket that has been set up. |
+| `new_sock` | `@@apr_socket_t` | The new socket that has been set up. |
 | `family` | `int` | The address family of the socket (e.g., APR_INET). |
 | `type` | `int` | The type of the socket (e.g., SOCK_STREAM). |
 | `protocol` | `int` | The protocol of the socket (e.g., APR_PROTO_TCP). |
-| `cont` | `@c.apr_pool_t` | The pool for the apr_socket_t and associated storage. |
+| `cont` | `@apr_pool_t` | The pool for the apr_socket_t and associated storage. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_create ( apr_socket_t * * new_sock , int family , int type , int protocol , apr_pool_t * cont )
@@ -13714,7 +14516,7 @@ note: The pool will be used by various functions that operate on the
 socket. The caller must ensure that it is not used by other threads
 at the same time.
 
-**Call shape [`apr_socket_create`](../net.lm2#L633):**
+**Call shape [`apr_socket_create`](../net.lm2#L798):**
 
 ```lm2
 net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
@@ -13733,8 +14535,10 @@ Source: [apr_network_io.h:306](https://github.com/michael0xf/LMX/blob/43981fc237
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@@` | The user data associated with the socket. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to associate with the user data. |
-| `sock` | `@c.apr_socket_t` | The currently open socket. |
+| `key` | `const_char_ptr` | The key to associate with the user data. |
+| `sock` | `@apr_socket_t` | The currently open socket. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_data_get ( void * * data , const char * key , apr_socket_t * sock )
@@ -13744,7 +14548,7 @@ Return the data associated with the current socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_data_get`](../net.lm2#L540):**
+**Call shape [`apr_socket_data_get`](../net.lm2#L705):**
 
 ```lm2
 net\apr\socket_data_get(input_data input_key input_sock)
@@ -13762,10 +14566,12 @@ Source: [apr_network_io.h:529](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The currently open socket. |
+| `sock` | `@apr_socket_t` | The currently open socket. |
 | `data` | `@` | The user data to associate with the socket. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to associate with the data. |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup to call when the socket is destroyed. |
+| `key` | `const_char_ptr` | The key to associate with the data. |
+| `cleanup` | `apr_socket_data_set_cleanup_callback` | The cleanup to call when the socket is destroyed. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_data_set ( apr_socket_t * sock , void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) )
@@ -13775,7 +14581,7 @@ Set the data associated with the current socket.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_data_set`](../net.lm2#L283):**
+**Call shape [`apr_socket_data_set`](../net.lm2#L411):**
 
 ```lm2
 net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
@@ -13793,8 +14599,10 @@ Source: [apr_network_io.h:538](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to listen on |
-| `backlog` | `c.apr_int32_t` | The number of outstanding connections allowed in the sockets listen queue.  If this value is less than zero, the listen queue size is set to zero. |
+| `sock` | `@apr_socket_t` | The socket to listen on |
+| `backlog` | `apr_int32_t` | The number of outstanding connections allowed in the sockets listen queue.  If this value is less than zero, the listen queue size is set to zero. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_listen ( apr_socket_t * sock , apr_int32_t backlog )
@@ -13804,7 +14612,7 @@ Listen to a bound socket for connections.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_listen`](../net.lm2#L162):**
+**Call shape [`apr_socket_listen`](../net.lm2#L307):**
 
 ```lm2
 net\apr\socket_listen(input_sock input_backlog)
@@ -13822,9 +14630,11 @@ Source: [apr_network_io.h:354](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to query |
-| `opt` | `c.apr_int32_t` | The option we would like to query.  One of:  APR_SO_DEBUG      --  turn on debugging information APR_SO_KEEPALIVE  --  keep connections active APR_SO_LINGER     --  lingers on close if data is present APR_SO_NONBLOCK   --  Turns blocking on/off for socket APR_SO_REUSEADDR  --  The rules used in validating addresses supplied to bind should allow reuse of local addresses. APR_SO_SNDBUF     --  Set the SendBufferSize APR_SO_RCVBUF     --  Set the ReceiveBufferSize APR_SO_DISCONNECTED -- Query the disconnected state of the socket. (Currently only used on Windows) |
-| `on` | `@c.apr_int32_t` | Socket option returned on the call. |
+| `sock` | `@apr_socket_t` | The socket to query |
+| `opt` | `apr_int32_t` | The option we would like to query.  One of:  APR_SO_DEBUG      --  turn on debugging information APR_SO_KEEPALIVE  --  keep connections active APR_SO_LINGER     --  lingers on close if data is present APR_SO_NONBLOCK   --  Turns blocking on/off for socket APR_SO_REUSEADDR  --  The rules used in validating addresses supplied to bind should allow reuse of local addresses. APR_SO_SNDBUF     --  Set the SendBufferSize APR_SO_RCVBUF     --  Set the ReceiveBufferSize APR_SO_DISCONNECTED -- Query the disconnected state of the socket. (Currently only used on Windows) |
+| `on` | `@apr_int32_t` | Socket option returned on the call. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_opt_get ( apr_socket_t * sock , apr_int32_t opt , apr_int32_t * on )
@@ -13834,7 +14644,7 @@ Query socket options for the specified socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_opt_get`](../net.lm2#L203):**
+**Call shape [`apr_socket_opt_get`](../net.lm2#L348):**
 
 ```lm2
 net\apr\socket_opt_get(input_sock input_opt input_on)
@@ -13852,9 +14662,11 @@ Source: [apr_network_io.h:712](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to set up. |
-| `opt` | `c.apr_int32_t` | The option we would like to configure.  One of:  APR_SO_DEBUG      --  turn on debugging information APR_SO_KEEPALIVE  --  keep connections active APR_SO_LINGER     --  lingers on close if data is present APR_SO_NONBLOCK   --  Turns blocking on/off for socket When this option is enabled, use the APR_STATUS_IS_EAGAIN() macro to see if a send or receive function could not transfer data without blocking. APR_SO_REUSEADDR  --  The rules used in validating addresses supplied to bind should allow reuse of local addresses. APR_SO_SNDBUF     --  Set the SendBufferSize APR_SO_RCVBUF     --  Set the ReceiveBufferSize APR_SO_FREEBIND   --  Allow binding to non-local IP address. |
-| `on` | `c.apr_int32_t` | Value for the option. |
+| `sock` | `@apr_socket_t` | The socket to set up. |
+| `opt` | `apr_int32_t` | The option we would like to configure.  One of:  APR_SO_DEBUG      --  turn on debugging information APR_SO_KEEPALIVE  --  keep connections active APR_SO_LINGER     --  lingers on close if data is present APR_SO_NONBLOCK   --  Turns blocking on/off for socket When this option is enabled, use the APR_STATUS_IS_EAGAIN() macro to see if a send or receive function could not transfer data without blocking. APR_SO_REUSEADDR  --  The rules used in validating addresses supplied to bind should allow reuse of local addresses. APR_SO_SNDBUF     --  Set the SendBufferSize APR_SO_RCVBUF     --  Set the ReceiveBufferSize APR_SO_FREEBIND   --  Allow binding to non-local IP address. |
+| `on` | `apr_int32_t` | Value for the option. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_opt_set ( apr_socket_t * sock , apr_int32_t opt , apr_int32_t on )
@@ -13864,7 +14676,7 @@ Setup socket options for the specified socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_opt_set`](../net.lm2#L183):**
+**Call shape [`apr_socket_opt_set`](../net.lm2#L328):**
 
 ```lm2
 net\apr\socket_opt_set(input_sock input_opt input_on)
@@ -13882,8 +14694,10 @@ Source: [apr_network_io.h:672](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to query. |
+| `sock` | `@apr_socket_t` | The socket to query. |
 | `protocol` | `@int` | The returned protocol (e.g., APR_PROTO_TCP). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_protocol_get ( apr_socket_t * sock , int * protocol )
@@ -13893,7 +14707,7 @@ Return the protocol of the socket.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_protocol_get`](../net.lm2#L481):**
+**Call shape [`apr_socket_protocol_get`](../net.lm2#L626):**
 
 ```lm2
 net\apr\socket_protocol_get(input_sock input_protocol)
@@ -13911,9 +14725,11 @@ Source: [apr_network_io.h:855](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to read the data from. |
+| `sock` | `@apr_socket_t` | The socket to read the data from. |
 | `buf` | `@char` | The buffer to store the data in. |
-| `len` | `@c.apr_size_t` | On entry, the number of bytes to receive; on exit, the number of bytes received. |
+| `len` | `@apr_size_t` | On entry, the number of bytes to receive; on exit, the number of bytes received. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_recv ( apr_socket_t * sock , char * buf , apr_size_t * len )
@@ -13933,7 +14749,7 @@ APR_EINTR is never returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_recv`](../net.lm2#L424):**
+**Call shape [`apr_socket_recv`](../net.lm2#L552):**
 
 ```lm2
 net\apr\socket_recv(input_sock input_buf input_len)
@@ -13951,11 +14767,13 @@ Source: [apr_network_io.h:650](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `from` | `@c.apr_sockaddr_t` | Updated with the address from which the data was received |
-| `sock` | `@c.apr_socket_t` | The socket to use |
-| `flags` | `c.apr_int32_t` | The flags to use |
+| `from` | `@apr_sockaddr_t` | Updated with the address from which the data was received |
+| `sock` | `@apr_socket_t` | The socket to use |
+| `flags` | `apr_int32_t` | The flags to use |
 | `buf` | `@char` | The buffer to use |
-| `len` | `@c.apr_size_t` | The length of the available buffer |
+| `len` | `@apr_size_t` | The length of the available buffer |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_recvfrom ( apr_sockaddr_t * from , apr_socket_t * sock , apr_int32_t flags , char * buf , apr_size_t * len )
@@ -13965,7 +14783,7 @@ Read data from a socket. On success, the address of the peer from which the data
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_recvfrom`](../net.lm2#L122):**
+**Call shape [`apr_socket_recvfrom`](../net.lm2#L267):**
 
 ```lm2
 net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
@@ -13983,9 +14801,11 @@ Source: [apr_network_io.h:603](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to send the data over. |
-| `buf` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The buffer which contains the data to be sent. |
-| `len` | `@c.apr_size_t` | On entry, the number of bytes to send; on exit, the number of bytes sent. |
+| `sock` | `@apr_socket_t` | The socket to send the data over. |
+| `buf` | `const_char_ptr` | The buffer which contains the data to be sent. |
+| `len` | `@apr_size_t` | On entry, the number of bytes to send; on exit, the number of bytes sent. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_send ( apr_socket_t * sock , const char * buf , apr_size_t * len )
@@ -14005,7 +14825,7 @@ osreldate.h is only needed on FreeBSD for sendfile detection
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_send`](../net.lm2#L249):**
+**Call shape [`apr_socket_send`](../net.lm2#L394):**
 
 ```lm2
 net\apr\socket_send(input_sock input_buf input_len)
@@ -14023,12 +14843,14 @@ Source: [sendrecv.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to which we're writing |
-| `file` | `@c.apr_file_t` | The open file from which to read |
-| `hdtr` | `@c.apr_hdtr_t` | A structure containing the headers and trailers to send |
-| `offset` | `@c.apr_off_t` | Offset into the file where we should begin writing |
-| `len` | `@c.apr_size_t` | (input)  - Number of bytes to send from the file (output) - Number of bytes actually sent, including headers, file, and trailers |
-| `flags` | `c.apr_int32_t` | APR flags that are mapped to OS specific flags |
+| `sock` | `@apr_socket_t` | The socket to which we're writing |
+| `file` | `@apr_file_t` | The open file from which to read |
+| `hdtr` | `@apr_hdtr_t` | A structure containing the headers and trailers to send |
+| `offset` | `@apr_off_t` | Offset into the file where we should begin writing |
+| `len` | `@apr_size_t` | (input)  - Number of bytes to send from the file (output) - Number of bytes actually sent, including headers, file, and trailers |
+| `flags` | `apr_int32_t` | APR flags that are mapped to OS specific flags |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_sendfile ( apr_socket_t * sock , apr_file_t * file , apr_hdtr_t * hdtr , apr_off_t * offset , apr_size_t * len , apr_int32_t flags )
@@ -14038,7 +14860,7 @@ Send a file from an open file descriptor to a socket, along with optional header
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_sendfile`](../net.lm2#L308):**
+**Call shape [`apr_socket_sendfile`](../net.lm2#L436):**
 
 ```lm2
 net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
@@ -14056,11 +14878,13 @@ Source: [apr_network_io.h:623](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to send from |
-| `where` | `@c.apr_sockaddr_t` | The apr_sockaddr_t describing where to send the data |
-| `flags` | `c.apr_int32_t` | The flags to use |
-| `buf` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The data to send |
-| `len` | `@c.apr_size_t` | The length of the data to send |
+| `sock` | `@apr_socket_t` | The socket to send from |
+| `where` | `@apr_sockaddr_t` | The apr_sockaddr_t describing where to send the data |
+| `flags` | `apr_int32_t` | The flags to use |
+| `buf` | `const_char_ptr` | The data to send |
+| `len` | `@apr_size_t` | The length of the data to send |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_sendto ( apr_socket_t * sock , apr_sockaddr_t * where , apr_int32_t flags , const char * buf , apr_size_t * len )
@@ -14068,7 +14892,7 @@ APR_DECLARE ( apr_status_t ) apr_socket_sendto ( apr_socket_t * sock , apr_socka
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_sendto`](../net.lm2#L372):**
+**Call shape [`apr_socket_sendto`](../net.lm2#L500):**
 
 ```lm2
 net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
@@ -14086,10 +14910,12 @@ Source: [apr_network_io.h:591](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to send the data over. |
-| `vec` | `c.lmx_platform_extra_apr_readonly_struct_iovec_608a007639` | The array of iovec structs containing the data to send |
-| `nvec` | `c.apr_int32_t` | The number of iovec structs in the array |
-| `len` | `@c.apr_size_t` | Receives the number of bytes actually written |
+| `sock` | `@apr_socket_t` | The socket to send the data over. |
+| `vec` | `@const_struct_iovec` | The array of iovec structs containing the data to send |
+| `nvec` | `apr_int32_t` | The number of iovec structs in the array |
+| `len` | `@apr_size_t` | Receives the number of bytes actually written |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_sendv ( apr_socket_t * sock , const struct iovec * vec , apr_int32_t nvec , apr_size_t * len )
@@ -14108,7 +14934,7 @@ APR_EINTR is never returned.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_sendv`](../net.lm2#L266):**
+**Call shape [`apr_socket_sendv`](../net.lm2#L584):**
 
 ```lm2
 net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
@@ -14126,8 +14952,10 @@ Source: [apr_network_io.h:569](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thesocket` | `@c.apr_socket_t` | The socket to close |
-| `how` | `c.apr_shutdown_how_e` | How to shutdown the socket.  One of:  APR_SHUTDOWN_READ         no longer allow read requests APR_SHUTDOWN_WRITE        no longer allow write requests APR_SHUTDOWN_READWRITE    no longer allow read or write requests |
+| `thesocket` | `@apr_socket_t` | The socket to close |
+| `how` | `apr_shutdown_how_e` | How to shutdown the socket.  One of:  APR_SHUTDOWN_READ         no longer allow read requests APR_SHUTDOWN_WRITE        no longer allow write requests APR_SHUTDOWN_READWRITE    no longer allow read or write requests |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_shutdown ( apr_socket_t * thesocket , apr_shutdown_how_e how )
@@ -14139,7 +14967,7 @@ Shutdown either reading, writing, or both sides of a socket. This does not actua
 
 see: apr_shutdown_how_e
 
-**Call shape [`apr_socket_shutdown`](../net.lm2#L234):**
+**Call shape [`apr_socket_shutdown`](../net.lm2#L379):**
 
 ```lm2
 net\apr\socket_shutdown(input_thesocket input_how)
@@ -14157,8 +14985,10 @@ Source: [apr_network_io.h:322](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to query |
-| `t` | `@c.apr_interval_time_t` | Socket timeout returned from the query. |
+| `sock` | `@apr_socket_t` | The socket to query |
+| `t` | `@apr_interval_time_t` | Socket timeout returned from the query. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_timeout_get ( apr_socket_t * sock , apr_interval_time_t * t )
@@ -14168,7 +14998,7 @@ Query socket timeout for the specified socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_timeout_get`](../net.lm2#L321):**
+**Call shape [`apr_socket_timeout_get`](../net.lm2#L449):**
 
 ```lm2
 net\apr\socket_timeout_get(input_sock input_t)
@@ -14186,8 +15016,10 @@ Source: [apr_network_io.h:734](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to set up. |
-| `t` | `c.apr_interval_time_t` | Value for the timeout.  t > 0  -- read and write calls return APR_TIMEUP if specified time elapsess with no data read or written t == 0 -- read and write calls never block t < 0  -- read and write calls block |
+| `sock` | `@apr_socket_t` | The socket to set up. |
+| `t` | `apr_interval_time_t` | Value for the timeout.  t > 0  -- read and write calls return APR_TIMEUP if specified time elapsess with no data read or written t == 0 -- read and write calls never block t < 0  -- read and write calls block |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_timeout_set ( apr_socket_t * sock , apr_interval_time_t t )
@@ -14197,7 +15029,7 @@ Setup socket timeout for the specified socket
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_timeout_set`](../net.lm2#L218):**
+**Call shape [`apr_socket_timeout_set`](../net.lm2#L363):**
 
 ```lm2
 net\apr\socket_timeout_set(input_sock input_t)
@@ -14215,8 +15047,10 @@ Source: [apr_network_io.h:698](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `sock` | `@c.apr_socket_t` | The socket to query. |
+| `sock` | `@apr_socket_t` | The socket to query. |
 | `type` | `@int` | The returned type (e.g., SOCK_STREAM). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_socket_type_get ( apr_socket_t * sock , int * type )
@@ -14226,7 +15060,7 @@ Return the type of the socket.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_socket_type_get`](../net.lm2#L493):**
+**Call shape [`apr_socket_type_get`](../net.lm2#L638):**
 
 ```lm2
 net\apr\socket_type_get(input_sock input_type)
@@ -14244,10 +15078,12 @@ Source: [apr_network_io.h:804](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `finfo` | `@c.apr_finfo_t` | Where to store the information about the file, which is never touched if the call fails. |
-| `fname` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The name of the file to stat. |
-| `wanted` | `c.apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_ values |
-| `pool` | `@c.apr_pool_t` | the pool to use to allocate the new file. |
+| `finfo` | `@apr_finfo_t` | Where to store the information about the file, which is never touched if the call fails. |
+| `fname` | `const_char_ptr` | The name of the file to stat. |
+| `wanted` | `apr_int32_t` | The desired apr_finfo_t fields, as a bit flag of APR_FINFO_ values |
+| `pool` | `@apr_pool_t` | the pool to use to allocate the new file. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_stat ( apr_finfo_t * finfo , const char * fname , apr_int32_t wanted , apr_pool_t * pool )
@@ -14261,7 +15097,7 @@ note: If `APR_INCOMPLETE` is returned all the fields in `finfo` may
 not be filled in, and you need to check the `finfo`->valid bitmask
 to verify that what you're looking for is there.
 
-**Call shape [`apr_stat`](../fs.lm2#L541):**
+**Call shape [`apr_stat`](../fs.lm2#L701):**
 
 ```lm2
 fs\apr\stat(input_finfo input_fname input_wanted input_pool)
@@ -14279,9 +15115,11 @@ Source: [apr_file_info.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `statcode` | `c.apr_status_t` | The error code to get a string for. |
+| `statcode` | `apr_status_t` | The error code to get a string for. |
 | `buf` | `@char` | A buffer to hold the error string. |
-| `bufsize` | `c.apr_size_t` | Size of the buffer to hold the string. |
+| `bufsize` | `apr_size_t` | Size of the buffer to hold the string. |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_strerror ( apr_status_t statcode , char * buf , apr_size_t bufsize )
@@ -14291,7 +15129,7 @@ Return a human readable string describing the specified error.
 
 **Native result:** `char *`.
 
-**Call shape [`apr_strerror`](../os.lm2#L122):**
+**Call shape [`apr_strerror`](../os.lm2#L454):**
 
 ```lm2
 os\apr\strerror(input_statcode input_buf input_bufsize)
@@ -14309,8 +15147,10 @@ Source: [apr_errno.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `size` | `c.apr_off_t` | The size to format |
+| `size` | `apr_off_t` | The size to format |
 | `buf` | `@char` | The 5 byte text buffer (counting the trailing null) |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_strfsize ( apr_off_t size , char * buf )
@@ -14320,7 +15160,7 @@ Format a binary size (magnitiudes are 2^10 rather than 10^3) from an apr_off_t, 
 
 **Result:** The buf passed to apr_strfsize()
 
-**Call shape [`apr_strfsize`](../text.lm2#L127):**
+**Call shape [`apr_strfsize`](../text.lm2#L266):**
 
 ```lm2
 text\apr\strfsize(input_size input_buf)
@@ -14339,10 +15179,12 @@ Source: [apr_strings.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@char` | string to write to |
-| `retsize` | `@c.apr_size_t` | The length of the returned string |
-| `max` | `c.apr_size_t` | The maximum length of the string |
-| `format` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format for the time string |
-| `tm` | `@c.apr_time_exp_t` | The time to convert |
+| `retsize` | `@apr_size_t` | The length of the returned string |
+| `max` | `apr_size_t` | The maximum length of the string |
+| `format` | `const_char_ptr` | The format for the time string |
+| `tm` | `@apr_time_exp_t` | The time to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_strftime ( char * s , apr_size_t * retsize , apr_size_t max , const char * format , apr_time_exp_t * tm )
@@ -14352,7 +15194,7 @@ Formats the exploded time according to the format specified
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_strftime`](../os.lm2#L11260):**
+**Call shape [`apr_strftime`](../os.lm2#L13919):**
 
 ```lm2
 os\time\apr\strftime(input_s input_retsize input_max input_format input_tm)
@@ -14370,8 +15212,10 @@ Source: [apr_time.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_platform_extra_apr_char_const_2a78c6269b` | The first string to compare |
-| `b` | `c.lmx_platform_extra_apr_char_const_2a78c6269b` | The second string to compare |
+| `a` | `const_char_ptr` | The first string to compare |
+| `b` | `const_char_ptr` | The second string to compare |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_strnatcasecmp ( char const * a , char const * b )
@@ -14383,7 +15227,7 @@ Do a natural order comparison of two strings ignoring the case of the strings.
 this returns <0, if they are equivalent it returns 0, and if the
 first string is greater than second string it retuns >0.
 
-**Call shape [`apr_strnatcasecmp`](../text.lm2#L30):**
+**Call shape [`apr_strnatcasecmp`](../text.lm2#L160):**
 
 ```lm2
 text\apr\strnatcasecmp(input_a input_b)
@@ -14401,8 +15245,10 @@ Source: [apr_strings.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_platform_extra_apr_char_const_2a78c6269b` | The first string to compare |
-| `b` | `c.lmx_platform_extra_apr_char_const_2a78c6269b` | The second string to compare |
+| `a` | `const_char_ptr` | The first string to compare |
+| `b` | `const_char_ptr` | The second string to compare |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_strnatcmp ( char const * a , char const * b )
@@ -14414,7 +15260,7 @@ Do a natural order comparison of two strings.
 this returns <0, if they are equivalent it returns 0, and if the
 first string is greater than second string it retuns >0.
 
-**Call shape [`apr_strnatcmp`](../text.lm2#L39):**
+**Call shape [`apr_strnatcmp`](../text.lm2#L169):**
 
 ```lm2
 text\apr\strnatcmp(input_a input_b)
@@ -14432,10 +15278,12 @@ Source: [apr_strings.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `offset` | `@c.apr_off_t` | The value of the parsed string. |
-| `buf` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to parse. It may contain optional whitespace, followed by an optional '+' (positive, default) or '-' (negative) character, followed by an optional '0x' prefix if base is 0 or 16, followed by numeric digits appropriate for base. |
+| `offset` | `@apr_off_t` | The value of the parsed string. |
+| `buf` | `const_char_ptr` | The string to parse. It may contain optional whitespace, followed by an optional '+' (positive, default) or '-' (negative) character, followed by an optional '0x' prefix if base is 0 or 16, followed by numeric digits appropriate for base. |
 | `end` | `@@char` | A pointer to the end of the valid character in buf. If not NULL, it is set to the first invalid character in buf. |
 | `base` | `int` | A numeric base in the range between 2 and 36 inclusive, or 0.  If base is zero, buf will be treated as base ten unless its digits are prefixed with '0x', in which case it will be treated as base 16. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_strtoff ( apr_off_t * offset , const char * buf , char * * end , int base )
@@ -14445,7 +15293,7 @@ Convert a numeric string into an apr_off_t numeric value. *end breaks type safet
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_strtoff`](../text.lm2#L460):**
+**Call shape [`apr_strtoff`](../text.lm2#L585):**
 
 ```lm2
 text\apr\strtoff(input_offset input_buf input_end input_base)
@@ -14463,9 +15311,11 @@ Source: [apr_strings.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `buf` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The string to parse. It may contain optional whitespace, followed by an optional '+' (positive, default) or '-' (negative) character, followed by an optional '0x' prefix if base is 0 or 16, followed by numeric digits appropriate for base. |
+| `buf` | `const_char_ptr` | The string to parse. It may contain optional whitespace, followed by an optional '+' (positive, default) or '-' (negative) character, followed by an optional '0x' prefix if base is 0 or 16, followed by numeric digits appropriate for base. |
 | `end` | `@@char` | A pointer to the end of the valid character in buf. If not NULL, it is set to the first invalid character in buf. |
 | `base` | `int` | A numeric base in the range between 2 and 36 inclusive, or 0.  If base is zero, buf will be treated as base ten unless its digits are prefixed with '0x', in which case it will be treated as base 16. |
+
+**LMX result type:** `apr_int64_t`.
 
 ```c
 APR_DECLARE ( apr_int64_t ) apr_strtoi64 ( const char * buf , char * * end , int base )
@@ -14476,7 +15326,7 @@ parse a numeric string into a 64-bit numeric value
 **Result:** The numeric value of the string.  On overflow, errno is set
 to ERANGE.  On success, errno is set to 0.
 
-**Call shape [`apr_strtoi64`](../text.lm2#L287):**
+**Call shape [`apr_strtoi64`](../text.lm2#L426):**
 
 ```lm2
 text\apr\strtoi64(input_buf input_end input_base)
@@ -14495,8 +15345,10 @@ Source: [apr_strings.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54
 | Name | LMX type | Meaning |
 |---|---|---|
 | `str` | `@char` | The string to separate; this should be specified on the first call to apr_strtok() for a given string, and NULL on subsequent calls. |
-| `sep` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The set of delimiters |
+| `sep` | `const_char_ptr` | The set of delimiters |
 | `last` | `@@char` | State saved by apr_strtok() between calls. |
+
+**LMX result type:** `@char`.
 
 ```c
 APR_DECLARE ( char * ) apr_strtok ( char * str , const char * sep , char * * last )
@@ -14513,7 +15365,7 @@ subsequent call to apr_strtok).  Therefore it is possible to avoid
 a strlen() determination, with the following logic;
 toklen = last - retval; if (*last) --toklen;
 
-**Call shape [`apr_strtok`](../text.lm2#L1020):**
+**Call shape [`apr_strtok`](../text.lm2#L1145):**
 
 ```lm2
 text\apr\strtok(input_str input_sep input_last)
@@ -14531,9 +15383,9 @@ Source: [apr_strings.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to add to |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The value to add. |
+| `t` | `@apr_table_t` | The table to add to |
+| `key` | `const_char_ptr` | The key to use |
+| `val` | `const_char_ptr` | The value to add. |
 
 ```c
 APR_DECLARE ( void ) apr_table_add ( apr_table_t * t , const char * key , const char * val )
@@ -14543,7 +15395,7 @@ Add data to a table, regardless of whether there is another element with the sam
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_add`](../seq.lm2#L443):**
+**Call shape [`apr_table_add`](../seq.lm2#L510):**
 
 ```lm2
 seq\apr\table_add(input_t input_key input_val)
@@ -14561,9 +15413,9 @@ Source: [apr_tables.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to add to |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The value to add. |
+| `t` | `@apr_table_t` | The table to add to |
+| `key` | `const_char_ptr` | The key to use |
+| `val` | `const_char_ptr` | The value to add. |
 
 ```c
 APR_DECLARE ( void ) apr_table_addn ( apr_table_t * t , const char * key , const char * val )
@@ -14573,7 +15425,7 @@ Add data to a table, regardless of whether there is another element with the sam
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_addn`](../seq.lm2#L453):**
+**Call shape [`apr_table_addn`](../seq.lm2#L520):**
 
 ```lm2
 seq\apr\table_addn(input_t input_key input_val)
@@ -14591,7 +15443,7 @@ Source: [apr_tables.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to clear |
+| `t` | `@apr_table_t` | The table to clear |
 
 ```c
 APR_DECLARE ( void ) apr_table_clear ( apr_table_t * t )
@@ -14601,7 +15453,7 @@ Delete all of the elements from a table.
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_clear`](../seq.lm2#L623):**
+**Call shape [`apr_table_clear`](../seq.lm2#L719):**
 
 ```lm2
 seq\apr\table_clear(input_t)
@@ -14619,8 +15471,10 @@ Source: [apr_tables.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the new table out of |
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to clone |
+| `p` | `@apr_pool_t` | The pool to allocate the new table out of |
+| `t` | `@const_apr_table_t` | The table to clone |
+
+**LMX result type:** `@apr_table_t`.
 
 ```c
 APR_DECLARE ( apr_table_t * ) apr_table_clone ( apr_pool_t * p , const apr_table_t * t )
@@ -14630,7 +15484,7 @@ Create a new table whose contents are deep copied from the given table. A deep c
 
 **Result:** A deep copy of the table passed in
 
-**Call shape [`apr_table_clone`](../seq.lm2#L293):**
+**Call shape [`apr_table_clone`](../seq.lm2#L421):**
 
 ```lm2
 seq\apr\table_clone(input_p input_t)
@@ -14648,8 +15502,8 @@ Source: [apr_tables.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | Table. |
-| `flags` | `unsigned` | APR_OVERLAP_TABLES_MERGE to merge, or APR_OVERLAP_TABLES_SET to overwrite, or APR_OVERLAP_TABLES_ADD to add |
+| `t` | `@apr_table_t` | Table. |
+| `flags` | `uint` | APR_OVERLAP_TABLES_MERGE to merge, or APR_OVERLAP_TABLES_SET to overwrite, or APR_OVERLAP_TABLES_ADD to add |
 
 ```c
 APR_DECLARE ( void ) apr_table_compress ( apr_table_t * t , unsigned flags )
@@ -14662,7 +15516,7 @@ separated by the string ", ".
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_compress`](../seq.lm2#L504):**
+**Call shape [`apr_table_compress`](../seq.lm2#L586):**
 
 ```lm2
 seq\apr\table_compress(input_t input_flags)
@@ -14680,8 +15534,10 @@ Source: [apr_tables.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the new table out of |
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to copy |
+| `p` | `@apr_pool_t` | The pool to allocate the new table out of |
+| `t` | `@const_apr_table_t` | The table to copy |
+
+**LMX result type:** `@apr_table_t`.
 
 ```c
 APR_DECLARE ( apr_table_t * ) apr_table_copy ( apr_pool_t * p , const apr_table_t * t )
@@ -14693,7 +15549,7 @@ Create a new table and copy another table into it.
 
 warning: The table keys and respective values are not copied
 
-**Call shape [`apr_table_copy`](../seq.lm2#L301):**
+**Call shape [`apr_table_copy`](../seq.lm2#L429):**
 
 ```lm2
 seq\apr\table_copy(input_p input_t)
@@ -14711,12 +15567,14 @@ Source: [apr_tables.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `@c.apr_table_do_callback_fn_t` | The function to run |
+| `comp` | `@apr_table_do_callback_fn_t` | The function to run |
 | `rec` | `@` | The data to pass as the first argument to the function |
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to iterate over |
+| `t` | `@const_apr_table_t` | The table to iterate over |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE_NONSTD ( int ) apr_table_do ( apr_table_do_callback_fn_t * comp , void * rec , const apr_table_t * t , ... ) __attribute__ ( ( sentinel ) )
@@ -14746,7 +15604,9 @@ Source: [apr_tables.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table |
+| `t` | `@const_apr_table_t` | The table |
+
+**LMX result type:** `@const_apr_array_header_t`.
 
 ```c
 APR_DECLARE ( const apr_array_header_t * ) apr_table_elts ( const apr_table_t * t )
@@ -14756,7 +15616,7 @@ Get the elements from a table.
 
 **Result:** An array containing the contents of the table
 
-**Call shape [`apr_table_elts`](../seq.lm2#L34):**
+**Call shape [`apr_table_elts`](../seq.lm2#L754):**
 
 ```lm2
 seq\apr\table_elts(input_t)
@@ -14774,8 +15634,10 @@ Source: [apr_tables.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to search for the key |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to search for (case does not matter) |
+| `t` | `@const_apr_table_t` | The table to search for the key |
+| `key` | `const_char_ptr` | The key to search for (case does not matter) |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_table_get ( const apr_table_t * t , const char * key )
@@ -14785,7 +15647,7 @@ Get the value associated with a given key from the table. After this call, the d
 
 **Result:** The value associated with the key, or NULL if the key does not exist.
 
-**Call shape [`apr_table_get`](../seq.lm2#L59):**
+**Call shape [`apr_table_get`](../seq.lm2#L600):**
 
 ```lm2
 seq\apr\table_get(input_t input_key)
@@ -14803,9 +15665,11 @@ Source: [apr_tables.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the combined value from, if necessary |
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to search for the key |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to search for (case does not matter) |
+| `p` | `@apr_pool_t` | The pool to allocate the combined value from, if necessary |
+| `t` | `@const_apr_table_t` | The table to search for the key |
+| `key` | `const_char_ptr` | The key to search for (case does not matter) |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 APR_DECLARE ( const char * ) apr_table_getm ( apr_pool_t * p , const apr_table_t * t , const char * key )
@@ -14815,7 +15679,7 @@ Get values associated with a given key from the table. If more than one value ex
 
 **Result:** The value associated with the key, or NULL if the key does not exist.
 
-**Call shape [`apr_table_getm`](../seq.lm2#L318):**
+**Call shape [`apr_table_getm`](../seq.lm2#L446):**
 
 ```lm2
 seq\apr\table_getm(input_p input_t input_key)
@@ -14833,8 +15697,10 @@ Source: [apr_tables.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to allocate the pool out of |
+| `p` | `@apr_pool_t` | The pool to allocate the pool out of |
 | `nelts` | `int` | The number of elements in the initial table. |
+
+**LMX result type:** `@apr_table_t`.
 
 ```c
 APR_DECLARE ( apr_table_t * ) apr_table_make ( apr_pool_t * p , int nelts )
@@ -14846,7 +15712,7 @@ Make a new table.
 
 warning: This table can only store text data
 
-**Call shape [`apr_table_make`](../seq.lm2#L348):**
+**Call shape [`apr_table_make`](../seq.lm2#L260):**
 
 ```lm2
 seq\apr\table_make(input_p input_nelts)
@@ -14864,9 +15730,9 @@ Source: [apr_tables.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to search for the data |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to merge data for (case does not matter) |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The data to add |
+| `t` | `@apr_table_t` | The table to search for the data |
+| `key` | `const_char_ptr` | The key to merge data for (case does not matter) |
+| `val` | `const_char_ptr` | The data to add |
 
 ```c
 APR_DECLARE ( void ) apr_table_merge ( apr_table_t * t , const char * key , const char * val )
@@ -14876,7 +15742,7 @@ Add data to a table by merging the value with data that has already been stored.
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_merge`](../seq.lm2#L463):**
+**Call shape [`apr_table_merge`](../seq.lm2#L530):**
 
 ```lm2
 seq\apr\table_merge(input_t input_key input_val)
@@ -14894,9 +15760,9 @@ Source: [apr_tables.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to search for the data |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to merge data for (case does not matter) |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The data to add |
+| `t` | `@apr_table_t` | The table to search for the data |
+| `key` | `const_char_ptr` | The key to merge data for (case does not matter) |
+| `val` | `const_char_ptr` | The data to add |
 
 ```c
 APR_DECLARE ( void ) apr_table_mergen ( apr_table_t * t , const char * key , const char * val )
@@ -14906,7 +15772,7 @@ Add data to a table by merging the value with data that has already been stored.
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_mergen`](../seq.lm2#L473):**
+**Call shape [`apr_table_mergen`](../seq.lm2#L540):**
 
 ```lm2
 seq\apr\table_mergen(input_t input_key input_val)
@@ -14924,9 +15790,9 @@ Source: [apr_tables.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `@c.apr_table_t` | The table to add the data to. |
-| `b` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to iterate over, adding its data to table a |
-| `flags` | `unsigned` | How to add the table to table a. One of: APR_OVERLAP_TABLES_SET Use apr_table_setn APR_OVERLAP_TABLES_MERGE Use apr_table_mergen APR_OVERLAP_TABLES_ADD Use apr_table_addn |
+| `a` | `@apr_table_t` | The table to add the data to. |
+| `b` | `@const_apr_table_t` | The table to iterate over, adding its data to table a |
+| `flags` | `uint` | How to add the table to table a. One of: APR_OVERLAP_TABLES_SET Use apr_table_setn APR_OVERLAP_TABLES_MERGE Use apr_table_mergen APR_OVERLAP_TABLES_ADD Use apr_table_addn |
 
 ```c
 APR_DECLARE ( void ) apr_table_overlap ( apr_table_t * a , const apr_table_t * b , unsigned flags )
@@ -14959,7 +15825,7 @@ the same pool.
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_overlap`](../seq.lm2#L416):**
+**Call shape [`apr_table_overlap`](../seq.lm2#L573):**
 
 ```lm2
 seq\apr\table_overlap(input_a input_b input_flags)
@@ -14977,9 +15843,11 @@ Source: [apr_tables.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to use for the new table |
-| `overlay` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The first table to put in the new table |
-| `base` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to add at the end of the new table |
+| `p` | `@apr_pool_t` | The pool to use for the new table |
+| `overlay` | `@const_apr_table_t` | The first table to put in the new table |
+| `base` | `@const_apr_table_t` | The table to add at the end of the new table |
+
+**LMX result type:** `@apr_table_t`.
 
 ```c
 APR_DECLARE ( apr_table_t * ) apr_table_overlay ( apr_pool_t * p , const apr_table_t * overlay , const apr_table_t * base )
@@ -14989,7 +15857,7 @@ Merge two tables into one new table.
 
 **Result:** A new table containing all of the data from the two passed in
 
-**Call shape [`apr_table_overlay`](../seq.lm2#L334):**
+**Call shape [`apr_table_overlay`](../seq.lm2#L462):**
 
 ```lm2
 seq\apr\table_overlay(input_p input_overlay input_base)
@@ -15007,9 +15875,9 @@ Source: [apr_tables.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to add the data to. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use (case does not matter) |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The value to add |
+| `t` | `@apr_table_t` | The table to add the data to. |
+| `key` | `const_char_ptr` | The key to use (case does not matter) |
+| `val` | `const_char_ptr` | The value to add |
 
 ```c
 APR_DECLARE ( void ) apr_table_set ( apr_table_t * t , const char * key , const char * val )
@@ -15019,7 +15887,7 @@ Add a key/value pair to a table. If another element already exists with the same
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_set`](../seq.lm2#L482):**
+**Call shape [`apr_table_set`](../seq.lm2#L549):**
 
 ```lm2
 seq\apr\table_set(input_t input_key input_val)
@@ -15037,9 +15905,9 @@ Source: [apr_tables.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to add the data to. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use (case does not matter) |
-| `val` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The value to add |
+| `t` | `@apr_table_t` | The table to add the data to. |
+| `key` | `const_char_ptr` | The key to use (case does not matter) |
+| `val` | `const_char_ptr` | The value to add |
 
 ```c
 APR_DECLARE ( void ) apr_table_setn ( apr_table_t * t , const char * key , const char * val )
@@ -15053,7 +15921,7 @@ warning: When adding data, this function does not make a copy of the key or
 the value, so care should be taken to ensure that the values will
 not change after they have been added..
 
-**Call shape [`apr_table_setn`](../seq.lm2#L491):**
+**Call shape [`apr_table_setn`](../seq.lm2#L558):**
 
 ```lm2
 seq\apr\table_setn(input_t input_key input_val)
@@ -15071,8 +15939,8 @@ Source: [apr_tables.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `t` | `@c.apr_table_t` | The table to remove data from |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key of the data being removed (case does not matter) |
+| `t` | `@apr_table_t` | The table to remove data from |
+| `key` | `const_char_ptr` | The key of the data being removed (case does not matter) |
 
 ```c
 APR_DECLARE ( void ) apr_table_unset ( apr_table_t * t , const char * key )
@@ -15082,7 +15950,7 @@ Remove data from the table.
 
 **Native result:** `void`.
 
-**Call shape [`apr_table_unset`](../seq.lm2#L428):**
+**Call shape [`apr_table_unset`](../seq.lm2#L495):**
 
 ```lm2
 seq\apr\table_unset(input_t input_key)
@@ -15100,10 +15968,12 @@ Source: [apr_tables.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `comp` | `@c.apr_table_do_callback_fn_t` | The function to run |
+| `comp` | `@apr_table_do_callback_fn_t` | The function to run |
 | `rec` | `@` | The data to pass as the first argument to the function |
-| `t` | `c.lmx_platform_extra_apr_readonly_apr_table_t_3f682ce452` | The table to iterate over |
-| `vp` | `c.va_list` | List of zero or more (char *) keys followed by NULL |
+| `t` | `@const_apr_table_t` | The table to iterate over |
+| `vp` | `va_list` | List of zero or more (char *) keys followed by NULL |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_table_vdo ( apr_table_do_callback_fn_t * comp , void * rec , const apr_table_t * t , va_list vp )
@@ -15119,7 +15989,7 @@ iterations returned non-zero
 
 see: apr_table_do_callback_fn_t @see apr_table_do
 
-**Call shape [`apr_table_vdo`](../seq.lm2#L402):**
+**Call shape [`apr_table_vdo`](../seq.lm2#L483):**
 
 ```lm2
 seq\apr\table_vdo(input_comp input_rec input_t input_vp)
@@ -15137,8 +16007,10 @@ Source: [apr_tables.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `temp_dir` | `c.lmx_platform_extra_apr_readonly_char_d820d1bc65` | The temp directory. |
-| `p` | `@c.apr_pool_t` | The pool to use for any necessary allocations. |
+| `temp_dir` | `const_char_ptr_ptr` | The temp directory. |
+| `p` | `@apr_pool_t` | The pool to use for any necessary allocations. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_temp_dir_get ( const char * * temp_dir , apr_pool_t * p )
@@ -15151,7 +16023,7 @@ an application can use for temporary storage.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_temp_dir_get`](../fs.lm2#L67):**
+**Call shape [`apr_temp_dir_get`](../fs.lm2#L380):**
 
 ```lm2
 fs\apr\temp_dir_get(input_temp_dir input_p)
@@ -15179,7 +16051,7 @@ Tear down any APR internal data structures which aren't torn down automatically.
 
 see: apr_terminate2
 
-**Call shape [`apr_terminate`](../os.lm2#L1114):**
+**Call shape [`apr_terminate`](../os.lm2#L1446):**
 
 ```lm2
 os\apr\terminate()
@@ -15205,7 +16077,7 @@ Tear down any APR internal data structures which aren't torn down automatically,
 
 **Native result:** `void`.
 
-**Call shape [`apr_terminate2`](../os.lm2#L1123):**
+**Call shape [`apr_terminate2`](../os.lm2#L1455):**
 
 ```lm2
 os\apr\terminate2()
@@ -15223,7 +16095,9 @@ Source: [apr_general.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.apr_thread_cond_t` | the condition variable on which to produce the broadcast. |
+| `cond` | `@apr_thread_cond_t` | the condition variable on which to produce the broadcast. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_broadcast ( apr_thread_cond_t * cond )
@@ -15233,7 +16107,7 @@ Signals all threads blocking on the given condition variable. Each thread that w
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_broadcast`](../os.lm2#L7999):**
+**Call shape [`apr_thread_cond_broadcast`](../os.lm2#L9860):**
 
 ```lm2
 os\thread\apr\thread_cond_broadcast(input_cond)
@@ -15251,8 +16125,10 @@ Source: [apr_thread_cond.h:110](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@@c.apr_thread_cond_t` | the memory address where the newly created condition variable will be stored. |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the condition. |
+| `cond` | `@@apr_thread_cond_t` | the memory address where the newly created condition variable will be stored. |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the condition. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_create ( apr_thread_cond_t * * cond , apr_pool_t * pool )
@@ -15262,7 +16138,7 @@ Create and initialize a condition variable that can be used to signal and schedu
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_create`](../os.lm2#L7709):**
+**Call shape [`apr_thread_cond_create`](../os.lm2#L9376):**
 
 ```lm2
 os\thread\apr\thread_cond_create(input_cond input_pool)
@@ -15280,7 +16156,9 @@ Source: [apr_thread_cond.h:52](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.apr_thread_cond_t` | the condition variable to destroy. |
+| `cond` | `@apr_thread_cond_t` | the condition variable to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_destroy ( apr_thread_cond_t * cond )
@@ -15290,7 +16168,7 @@ Destroy the condition variable and free the associated memory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_destroy`](../os.lm2#L8005):**
+**Call shape [`apr_thread_cond_destroy`](../os.lm2#L9866):**
 
 ```lm2
 os\thread\apr\thread_cond_destroy(input_cond)
@@ -15308,7 +16186,9 @@ Source: [apr_thread_cond.h:119](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.apr_thread_cond_t` | the condition variable on which to produce the signal. |
+| `cond` | `@apr_thread_cond_t` | the condition variable on which to produce the signal. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_signal ( apr_thread_cond_t * cond )
@@ -15318,7 +16198,7 @@ Signals a single thread, if one exists, that is blocking on the given condition 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_signal`](../os.lm2#L8013):**
+**Call shape [`apr_thread_cond_signal`](../os.lm2#L9874):**
 
 ```lm2
 os\thread\apr\thread_cond_signal(input_cond)
@@ -15336,9 +16216,11 @@ Source: [apr_thread_cond.h:100](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.apr_thread_cond_t` | the condition variable on which to block. |
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex that must be locked upon entering this function, is released while the thread is asleep, and is again acquired before returning from this function. |
-| `timeout` | `c.apr_interval_time_t` | The amount of time in microseconds to wait. This is a maximum, not a minimum. If the condition is signaled, we will wake up before this time, otherwise the error APR_TIMEUP is returned. |
+| `cond` | `@apr_thread_cond_t` | the condition variable on which to block. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex that must be locked upon entering this function, is released while the thread is asleep, and is again acquired before returning from this function. |
+| `timeout` | `apr_interval_time_t` | The amount of time in microseconds to wait. This is a maximum, not a minimum. If the condition is signaled, we will wake up before this time, otherwise the error APR_TIMEUP is returned. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_timedwait ( apr_thread_cond_t * cond , apr_thread_mutex_t * mutex , apr_interval_time_t timeout )
@@ -15348,7 +16230,7 @@ Put the active calling thread to sleep until signaled to wake up or the timeout 
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_timedwait`](../os.lm2#L7482):**
+**Call shape [`apr_thread_cond_timedwait`](../os.lm2#L9149):**
 
 ```lm2
 os\thread\apr\thread_cond_timedwait(input_cond input_mutex input_timeout)
@@ -15366,8 +16248,10 @@ Source: [apr_thread_cond.h:80](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `cond` | `@c.apr_thread_cond_t` | the condition variable on which to block. |
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex that must be locked upon entering this function, is released while the thread is asleep, and is again acquired before returning from this function. |
+| `cond` | `@apr_thread_cond_t` | the condition variable on which to block. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex that must be locked upon entering this function, is released while the thread is asleep, and is again acquired before returning from this function. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_cond_wait ( apr_thread_cond_t * cond , apr_thread_mutex_t * mutex )
@@ -15377,7 +16261,7 @@ Put the active calling thread to sleep until signaled to wake up. Each condition
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_cond_wait`](../os.lm2#L7462):**
+**Call shape [`apr_thread_cond_wait`](../os.lm2#L9129):**
 
 ```lm2
 os\thread\apr\thread_cond_wait(input_cond input_mutex)
@@ -15395,11 +16279,13 @@ Source: [apr_thread_cond.h:62](https://github.com/michael0xf/LMX/blob/43981fc237
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_thread` | `@@c.apr_thread_t` | The newly created thread handle. |
-| `attr` | `@c.apr_threadattr_t` | The threadattr to use to determine how to create the thread |
-| `func` | `c.apr_thread_start_t` | The function to start the new thread in |
+| `new_thread` | `@@apr_thread_t` | The newly created thread handle. |
+| `attr` | `@apr_threadattr_t` | The threadattr to use to determine how to create the thread |
+| `func` | `apr_thread_start_t` | The function to start the new thread in |
 | `data` | `@` | Any data to be passed to the starting function |
-| `cont` | `@c.apr_pool_t` | The pool to use |
+| `cont` | `@apr_pool_t` | The pool to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_create ( apr_thread_t * * new_thread , apr_threadattr_t * attr , apr_thread_start_t func , void * data , apr_pool_t * cont )
@@ -15409,7 +16295,7 @@ Create a new thread of execution
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_create`](../os.lm2#L7771):**
+**Call shape [`apr_thread_create`](../os.lm2#L9438):**
 
 ```lm2
 os\thread\apr\thread_create(input_new_thread input_attr input_func input_data input_cont)
@@ -15428,8 +16314,10 @@ Source: [apr_thread_proc.h:259](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@@` | The user data associated with the thread. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to associate with the data |
-| `thread` | `@c.apr_thread_t` | The currently open thread. |
+| `key` | `const_char_ptr` | The key to associate with the data |
+| `thread` | `@apr_thread_t` | The currently open thread. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_data_get ( void * * data , const char * key , apr_thread_t * thread )
@@ -15439,7 +16327,7 @@ Return user data associated with the current thread.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_data_get`](../os.lm2#L7577):**
+**Call shape [`apr_thread_data_get`](../os.lm2#L9244):**
 
 ```lm2
 os\thread\apr\thread_data_get(input_data input_key input_thread)
@@ -15458,9 +16346,11 @@ Source: [apr_thread_proc.h:320](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | The user data to associate with the thread. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to use for associating the data with the thread |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup routine to use when the thread is destroyed. |
-| `thread` | `@c.apr_thread_t` | The currently open thread. |
+| `key` | `const_char_ptr` | The key to use for associating the data with the thread |
+| `cleanup` | `apr_thread_data_set_cleanup_callback` | The cleanup routine to use when the thread is destroyed. |
+| `thread` | `@apr_thread_t` | The currently open thread. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_data_set ( void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_thread_t * thread )
@@ -15470,7 +16360,7 @@ Set user data associated with the current thread.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_data_set`](../os.lm2#L7060):**
+**Call shape [`apr_thread_data_set`](../os.lm2#L8710):**
 
 ```lm2
 os\thread\apr\thread_data_set(input_data input_key input_cleanup input_thread)
@@ -15488,7 +16378,9 @@ Source: [apr_thread_proc.h:329](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thd` | `@c.apr_thread_t` | The thread to detach |
+| `thd` | `@apr_thread_t` | The thread to detach |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_detach ( apr_thread_t * thd )
@@ -15498,7 +16390,7 @@ detach a thread
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_detach`](../os.lm2#L8107):**
+**Call shape [`apr_thread_detach`](../os.lm2#L9968):**
 
 ```lm2
 os\thread\apr\thread_detach(input_thd)
@@ -15516,8 +16408,10 @@ Source: [apr_thread_proc.h:314](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `thd` | `@c.apr_thread_t` | The thread to stop |
-| `retval` | `c.apr_status_t` | The return value to pass back to any thread that cares |
+| `thd` | `@apr_thread_t` | The thread to stop |
+| `retval` | `apr_status_t` | The return value to pass back to any thread that cares |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_exit ( apr_thread_t * thd , apr_status_t retval )
@@ -15527,7 +16421,7 @@ stop the current thread
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_exit`](../os.lm2#L7524):**
+**Call shape [`apr_thread_exit`](../os.lm2#L9191):**
 
 ```lm2
 os\thread\apr\thread_exit(input_thd input_retval)
@@ -15545,8 +16439,10 @@ Source: [apr_thread_proc.h:272](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `retval` | `@c.apr_status_t` | The return value from the dead thread. |
-| `thd` | `@c.apr_thread_t` | The thread to join |
+| `retval` | `@apr_status_t` | The return value from the dead thread. |
+| `thd` | `@apr_thread_t` | The thread to join |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_join ( apr_status_t * retval , apr_thread_t * thd )
@@ -15556,7 +16452,7 @@ block until the desired thread stops executing.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_join`](../os.lm2#L7445):**
+**Call shape [`apr_thread_join`](../os.lm2#L9112):**
 
 ```lm2
 os\thread\apr\thread_join(input_retval input_thd)
@@ -15574,9 +16470,11 @@ Source: [apr_thread_proc.h:280](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@@c.apr_thread_mutex_t` | the memory address where the newly created mutex will be stored. |
-| `flags` | `unsigned` | Or'ed value of:  APR_THREAD_MUTEX_DEFAULT   platform-optimal lock behavior. APR_THREAD_MUTEX_NESTED    enable nested (recursive) locks. APR_THREAD_MUTEX_UNNESTED  disable nested locks (non-recursive). |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the mutex. |
+| `mutex` | `@@apr_thread_mutex_t` | the memory address where the newly created mutex will be stored. |
+| `flags` | `uint` | Or'ed value of:  APR_THREAD_MUTEX_DEFAULT   platform-optimal lock behavior. APR_THREAD_MUTEX_NESTED    enable nested (recursive) locks. APR_THREAD_MUTEX_UNNESTED  disable nested locks (non-recursive). |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the mutex. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_create ( apr_thread_mutex_t * * mutex , unsigned int flags , apr_pool_t * pool )
@@ -15590,7 +16488,7 @@ warning: Be cautious in using APR_THREAD_MUTEX_DEFAULT.  While this is the
 most optimal mutex based on a given platform's performance characteristics,
 it will behave as either a nested or an unnested lock.
 
-**Call shape [`apr_thread_mutex_create`](../os.lm2#L7726):**
+**Call shape [`apr_thread_mutex_create`](../os.lm2#L9393):**
 
 ```lm2
 os\thread\apr\thread_mutex_create(input_mutex input_flags input_pool)
@@ -15608,7 +16506,9 @@ Source: [apr_thread_mutex.h:52](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex to destroy. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_destroy ( apr_thread_mutex_t * mutex )
@@ -15618,7 +16518,7 @@ Destroy the mutex and free the memory associated with the lock.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_mutex_destroy`](../os.lm2#L8024):**
+**Call shape [`apr_thread_mutex_destroy`](../os.lm2#L9885):**
 
 ```lm2
 os\thread\apr\thread_mutex_destroy(input_mutex)
@@ -15636,7 +16536,9 @@ Source: [apr_thread_mutex.h:103](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex on which to acquire the lock. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex on which to acquire the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_lock ( apr_thread_mutex_t * mutex )
@@ -15646,7 +16548,7 @@ Acquire the lock for the given mutex. If the mutex is already locked, the curren
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_mutex_lock`](../os.lm2#L8031):**
+**Call shape [`apr_thread_mutex_lock`](../os.lm2#L9892):**
 
 ```lm2
 os\thread\apr\thread_mutex_lock(input_mutex)
@@ -15664,8 +16566,10 @@ Source: [apr_thread_mutex.h:70](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex on which to attempt the lock acquiring. |
-| `timeout` | `c.apr_interval_time_t` | the relative timeout (microseconds). |
+| `mutex` | `@apr_thread_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `timeout` | `apr_interval_time_t` | the relative timeout (microseconds). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_timedlock ( apr_thread_mutex_t * mutex , apr_interval_time_t timeout )
@@ -15678,7 +16582,7 @@ Attempt to acquire the lock for the given mutex until timeout expires. If the ac
 note: A timeout negative or nul means immediate attempt, returning
 APR_TIMEUP without blocking if it the lock is already acquired.
 
-**Call shape [`apr_thread_mutex_timedlock`](../os.lm2#L7496):**
+**Call shape [`apr_thread_mutex_timedlock`](../os.lm2#L9163):**
 
 ```lm2
 os\thread\apr\thread_mutex_timedlock(input_mutex input_timeout)
@@ -15696,7 +16600,9 @@ Source: [apr_thread_mutex.h:86](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex on which to attempt the lock acquiring. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex on which to attempt the lock acquiring. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_trylock ( apr_thread_mutex_t * mutex )
@@ -15706,7 +16612,7 @@ Attempt to acquire the lock for the given mutex. If the mutex has already been a
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_mutex_trylock`](../os.lm2#L8039):**
+**Call shape [`apr_thread_mutex_trylock`](../os.lm2#L9900):**
 
 ```lm2
 os\thread\apr\thread_mutex_trylock(input_mutex)
@@ -15724,7 +16630,9 @@ Source: [apr_thread_mutex.h:77](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `mutex` | `@c.apr_thread_mutex_t` | the mutex from which to release the lock. |
+| `mutex` | `@apr_thread_mutex_t` | the mutex from which to release the lock. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_mutex_unlock ( apr_thread_mutex_t * mutex )
@@ -15734,7 +16642,7 @@ Release the lock for the given mutex.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_mutex_unlock`](../os.lm2#L8045):**
+**Call shape [`apr_thread_mutex_unlock`](../os.lm2#L9906):**
 
 ```lm2
 os\thread\apr\thread_mutex_unlock(input_mutex)
@@ -15752,8 +16660,10 @@ Source: [apr_thread_mutex.h:97](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `control` | `@c.apr_thread_once_t` | The control variable.  The same variable should be passed in each time the function is tried to be called.  This is how the underlying functions determine if the function has ever been called before. |
-| `func` | `c.lmx_platform_extra_apr_void_void_3af7b7c36a` | The function to call. |
+| `control` | `@apr_thread_once_t` | The control variable.  The same variable should be passed in each time the function is tried to be called.  This is how the underlying functions determine if the function has ever been called before. |
+| `func` | `apr_thread_once_func_callback` | The function to call. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_once ( apr_thread_once_t * control , void ( * func ) ( void ) )
@@ -15763,7 +16673,7 @@ Run the specified function one time, regardless of how many threads call it.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_once`](../os.lm2#L7511):**
+**Call shape [`apr_thread_once`](../os.lm2#L9178):**
 
 ```lm2
 os\thread\apr\thread_once(input_control input_func)
@@ -15781,8 +16691,10 @@ Source: [apr_thread_proc.h:302](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `control` | `@@c.apr_thread_once_t` | The control variable to initialize |
-| `p` | `@c.apr_pool_t` | The pool to allocate data from. |
+| `control` | `@@apr_thread_once_t` | The control variable to initialize |
+| `p` | `@apr_pool_t` | The pool to allocate data from. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_once_init ( apr_thread_once_t * * control , apr_pool_t * p )
@@ -15792,7 +16704,7 @@ Initialize the control variable for apr_thread_once. If this isn't called, apr_i
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_once_init`](../os.lm2#L7739):**
+**Call shape [`apr_thread_once_init`](../os.lm2#L9406):**
 
 ```lm2
 os\thread\apr\thread_once_init(input_control input_p)
@@ -15810,8 +16722,10 @@ Source: [apr_thread_proc.h:293](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@@c.apr_thread_rwlock_t` | the memory address where the newly created readwrite lock will be stored. |
-| `pool` | `@c.apr_pool_t` | the pool from which to allocate the mutex. |
+| `rwlock` | `@@apr_thread_rwlock_t` | the memory address where the newly created readwrite lock will be stored. |
+| `pool` | `@apr_pool_t` | the pool from which to allocate the mutex. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_create ( apr_thread_rwlock_t * * rwlock , apr_pool_t * pool )
@@ -15821,7 +16735,7 @@ Create and initialize a read-write lock that can be used to synchronize threads.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_create`](../os.lm2#L7752):**
+**Call shape [`apr_thread_rwlock_create`](../os.lm2#L9419):**
 
 ```lm2
 os\thread\apr\thread_rwlock_create(input_rwlock input_pool)
@@ -15839,7 +16753,9 @@ Source: [apr_thread_rwlock.h:53](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the rwlock to destroy. |
+| `rwlock` | `@apr_thread_rwlock_t` | the rwlock to destroy. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_destroy ( apr_thread_rwlock_t * rwlock )
@@ -15849,7 +16765,7 @@ Destroy the read-write lock and free the associated memory.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_destroy`](../os.lm2#L8056):**
+**Call shape [`apr_thread_rwlock_destroy`](../os.lm2#L9917):**
 
 ```lm2
 os\thread\apr\thread_rwlock_destroy(input_rwlock)
@@ -15867,7 +16783,9 @@ Source: [apr_thread_rwlock.h:109](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the read-write lock on which to acquire the shared read. |
+| `rwlock` | `@apr_thread_rwlock_t` | the read-write lock on which to acquire the shared read. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_rdlock ( apr_thread_rwlock_t * rwlock )
@@ -15877,7 +16795,7 @@ Acquire a shared-read lock on the given read-write lock. This will allow multipl
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_rdlock`](../os.lm2#L8063):**
+**Call shape [`apr_thread_rwlock_rdlock`](../os.lm2#L9924):**
 
 ```lm2
 os\thread\apr\thread_rwlock_rdlock(input_rwlock)
@@ -15895,7 +16813,9 @@ Source: [apr_thread_rwlock.h:62](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the rwlock on which to attempt the shared read. |
+| `rwlock` | `@apr_thread_rwlock_t` | the rwlock on which to attempt the shared read. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_tryrdlock ( apr_thread_rwlock_t * rwlock )
@@ -15905,7 +16825,7 @@ Attempt to acquire the shared-read lock on the given read-write lock. This is th
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_tryrdlock`](../os.lm2#L8072):**
+**Call shape [`apr_thread_rwlock_tryrdlock`](../os.lm2#L9933):**
 
 ```lm2
 os\thread\apr\thread_rwlock_tryrdlock(input_rwlock)
@@ -15923,7 +16843,9 @@ Source: [apr_thread_rwlock.h:70](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the rwlock on which to attempt the exclusive write. |
+| `rwlock` | `@apr_thread_rwlock_t` | the rwlock on which to attempt the exclusive write. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_trywrlock ( apr_thread_rwlock_t * rwlock )
@@ -15933,7 +16855,7 @@ Attempt to acquire the exclusive-write lock on the given read-write lock. This i
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_trywrlock`](../os.lm2#L8081):**
+**Call shape [`apr_thread_rwlock_trywrlock`](../os.lm2#L9942):**
 
 ```lm2
 os\thread\apr\thread_rwlock_trywrlock(input_rwlock)
@@ -15951,7 +16873,9 @@ Source: [apr_thread_rwlock.h:91](https://github.com/michael0xf/LMX/blob/43981fc2
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the read-write lock to be released (unlocked). |
+| `rwlock` | `@apr_thread_rwlock_t` | the read-write lock to be released (unlocked). |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_unlock ( apr_thread_rwlock_t * rwlock )
@@ -15961,7 +16885,7 @@ Release either the read or write lock currently held by the calling thread assoc
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_unlock`](../os.lm2#L8088):**
+**Call shape [`apr_thread_rwlock_unlock`](../os.lm2#L9949):**
 
 ```lm2
 os\thread\apr\thread_rwlock_unlock(input_rwlock)
@@ -15979,7 +16903,9 @@ Source: [apr_thread_rwlock.h:102](https://github.com/michael0xf/LMX/blob/43981fc
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rwlock` | `@c.apr_thread_rwlock_t` | the read-write lock on which to acquire the exclusive write. |
+| `rwlock` | `@apr_thread_rwlock_t` | the read-write lock on which to acquire the exclusive write. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_thread_rwlock_wrlock ( apr_thread_rwlock_t * rwlock )
@@ -15989,7 +16915,7 @@ Acquire an exclusive-write lock on the given read-write lock. This will allow on
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_thread_rwlock_wrlock`](../os.lm2#L8096):**
+**Call shape [`apr_thread_rwlock_wrlock`](../os.lm2#L9957):**
 
 ```lm2
 os\thread\apr\thread_rwlock_wrlock(input_rwlock)
@@ -16015,7 +16941,7 @@ force the current thread to yield the processor
 
 **Native result:** `void`.
 
-**Call shape [`apr_thread_yield`](../os.lm2#L7826):**
+**Call shape [`apr_thread_yield`](../os.lm2#L9687):**
 
 ```lm2
 os\thread\apr\thread_yield()
@@ -16033,8 +16959,10 @@ Source: [apr_thread_proc.h:288](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `new_attr` | `@@c.apr_threadattr_t` | The newly created threadattr. |
-| `cont` | `@c.apr_pool_t` | The pool to use |
+| `new_attr` | `@@apr_threadattr_t` | The newly created threadattr. |
+| `cont` | `@apr_pool_t` | The pool to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadattr_create ( apr_threadattr_t * * new_attr , apr_pool_t * cont )
@@ -16044,7 +16972,7 @@ Create and initialize a new threadattr variable
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadattr_create`](../os.lm2#L7784):**
+**Call shape [`apr_threadattr_create`](../os.lm2#L9451):**
 
 ```lm2
 os\thread\apr\threadattr_create(input_new_attr input_cont)
@@ -16062,7 +16990,9 @@ Source: [apr_thread_proc.h:214](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_threadattr_t` | The threadattr to reference |
+| `attr` | `@apr_threadattr_t` | The threadattr to reference |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadattr_detach_get ( apr_threadattr_t * attr )
@@ -16073,7 +17003,7 @@ Get the detach state for this threadattr.
 **Result:** APR_DETACH if threads are to be detached, or APR_NOTDETACH
 if threads are to be joinable.
 
-**Call shape [`apr_threadattr_detach_get`](../os.lm2#L8119):**
+**Call shape [`apr_threadattr_detach_get`](../os.lm2#L9980):**
 
 ```lm2
 os\thread\apr\threadattr_detach_get(input_attr)
@@ -16091,8 +17021,10 @@ Source: [apr_thread_proc.h:230](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_threadattr_t` | The threadattr to affect |
-| `on` | `c.apr_int32_t` | Non-zero if detached threads should be created. |
+| `attr` | `@apr_threadattr_t` | The threadattr to affect |
+| `on` | `apr_int32_t` | Non-zero if detached threads should be created. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadattr_detach_set ( apr_threadattr_t * attr , apr_int32_t on )
@@ -16102,7 +17034,7 @@ Set if newly created threads should be created in detached state.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadattr_detach_set`](../os.lm2#L7537):**
+**Call shape [`apr_threadattr_detach_set`](../os.lm2#L9204):**
 
 ```lm2
 os\thread\apr\threadattr_detach_set(input_attr input_on)
@@ -16120,8 +17052,10 @@ Source: [apr_thread_proc.h:222](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_threadattr_t` | The threadattr to affect |
-| `guardsize` | `c.apr_size_t` | The stack guard area size in bytes |
+| `attr` | `@apr_threadattr_t` | The threadattr to affect |
+| `guardsize` | `apr_size_t` | The stack guard area size in bytes |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadattr_guardsize_set ( apr_threadattr_t * attr , apr_size_t guardsize )
@@ -16138,7 +17072,7 @@ and increases memory management overhead.  Setting the guard area
 size to zero hence trades off reliable behaviour on stack overflow
 for performance.
 
-**Call shape [`apr_threadattr_guardsize_set`](../os.lm2#L7550):**
+**Call shape [`apr_threadattr_guardsize_set`](../os.lm2#L9217):**
 
 ```lm2
 os\thread\apr\threadattr_guardsize_set(input_attr input_guardsize)
@@ -16156,8 +17090,10 @@ Source: [apr_thread_proc.h:246](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `attr` | `@c.apr_threadattr_t` | The threadattr to affect |
-| `stacksize` | `c.apr_size_t` | The stack size in bytes |
+| `attr` | `@apr_threadattr_t` | The threadattr to affect |
+| `stacksize` | `apr_size_t` | The stack size in bytes |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadattr_stacksize_set ( apr_threadattr_t * attr , apr_size_t stacksize )
@@ -16167,7 +17103,7 @@ Set the stack size of newly created threads.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadattr_stacksize_set`](../os.lm2#L7562):**
+**Call shape [`apr_threadattr_stacksize_set`](../os.lm2#L9229):**
 
 ```lm2
 os\thread\apr\threadattr_stacksize_set(input_attr input_stacksize)
@@ -16186,8 +17122,10 @@ Source: [apr_thread_proc.h:238](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@@` | The user data associated with the threadkey. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key associated with the data |
-| `threadkey` | `@c.apr_threadkey_t` | The currently open threadkey. |
+| `key` | `const_char_ptr` | The key associated with the data |
+| `threadkey` | `@apr_threadkey_t` | The currently open threadkey. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_data_get ( void * * data , const char * key , apr_threadkey_t * threadkey )
@@ -16197,7 +17135,7 @@ Return the pool associated with the current threadkey.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_data_get`](../os.lm2#L7592):**
+**Call shape [`apr_threadkey_data_get`](../os.lm2#L9259):**
 
 ```lm2
 os\thread\apr\threadkey_data_get(input_data input_key input_threadkey)
@@ -16216,9 +17154,11 @@ Source: [apr_thread_proc.h:372](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `data` | `@` | The data to set. |
-| `key` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The key to associate with the data. |
-| `cleanup` | `c.lmx_platform_extra_apr_apr_status_t_void_a5793cdd13` | The cleanup routine to use when the file is destroyed. |
-| `threadkey` | `@c.apr_threadkey_t` | The currently open threadkey. |
+| `key` | `const_char_ptr` | The key to associate with the data. |
+| `cleanup` | `apr_threadkey_data_set_cleanup_callback` | The cleanup routine to use when the file is destroyed. |
+| `threadkey` | `@apr_threadkey_t` | The currently open threadkey. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_data_set ( void * data , const char * key , apr_status_t ( * cleanup ) ( void * ) , apr_threadkey_t * threadkey )
@@ -16228,7 +17168,7 @@ Return the pool associated with the current threadkey.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_data_set`](../os.lm2#L7043):**
+**Call shape [`apr_threadkey_data_set`](../os.lm2#L8727):**
 
 ```lm2
 os\thread\apr\threadkey_data_set(input_data input_key input_cleanup input_threadkey)
@@ -16246,9 +17186,11 @@ Source: [apr_thread_proc.h:381](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `@@c.apr_threadkey_t` | The thread private handle. |
-| `dest` | `c.lmx_platform_extra_apr_void_void_6f9fe33c21` | The destructor to use when freeing the private memory. |
-| `cont` | `@c.apr_pool_t` | The pool to use |
+| `key` | `@@apr_threadkey_t` | The thread private handle. |
+| `dest` | `apr_threadkey_private_create_dest_callback` | The destructor to use when freeing the private memory. |
+| `cont` | `@apr_pool_t` | The pool to use |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_private_create ( apr_threadkey_t * * key , void ( * dest ) ( void * ) , apr_pool_t * cont )
@@ -16258,7 +17200,7 @@ Create and initialize a new thread private address space
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_private_create`](../os.lm2#L7799):**
+**Call shape [`apr_threadkey_private_create`](../os.lm2#L9466):**
 
 ```lm2
 os\thread\apr\threadkey_private_create(input_key input_dest input_cont)
@@ -16276,7 +17218,9 @@ Source: [apr_thread_proc.h:340](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `key` | `@c.apr_threadkey_t` | The handle for the desired thread private memory |
+| `key` | `@apr_threadkey_t` | The handle for the desired thread private memory |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_private_delete ( apr_threadkey_t * key )
@@ -16286,7 +17230,7 @@ Free the thread private memory
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_private_delete`](../os.lm2#L8130):**
+**Call shape [`apr_threadkey_private_delete`](../os.lm2#L9991):**
 
 ```lm2
 os\thread\apr\threadkey_private_delete(input_key)
@@ -16305,7 +17249,9 @@ Source: [apr_thread_proc.h:366](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `new_mem` | `@@` | The data stored in private memory |
-| `key` | `@c.apr_threadkey_t` | The handle for the desired thread private memory |
+| `key` | `@apr_threadkey_t` | The handle for the desired thread private memory |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_private_get ( void * * new_mem , apr_threadkey_t * key )
@@ -16315,7 +17261,7 @@ Get a pointer to the thread private memory
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_private_get`](../os.lm2#L7605):**
+**Call shape [`apr_threadkey_private_get`](../os.lm2#L9272):**
 
 ```lm2
 os\thread\apr\threadkey_private_get(input_new_mem input_key)
@@ -16334,7 +17280,9 @@ Source: [apr_thread_proc.h:350](https://github.com/michael0xf/LMX/blob/43981fc23
 | Name | LMX type | Meaning |
 |---|---|---|
 | `priv` | `@` | The data to be stored in private memory |
-| `key` | `@c.apr_threadkey_t` | The handle for the desired thread private memory |
+| `key` | `@apr_threadkey_t` | The handle for the desired thread private memory |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_threadkey_private_set ( void * priv , apr_threadkey_t * key )
@@ -16344,7 +17292,7 @@ Set the data to be stored in thread private memory
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_threadkey_private_set`](../os.lm2#L7073):**
+**Call shape [`apr_threadkey_private_set`](../os.lm2#L8740):**
 
 ```lm2
 os\thread\apr\threadkey_private_set(input_priv input_key)
@@ -16362,8 +17310,10 @@ Source: [apr_thread_proc.h:358](https://github.com/michael0xf/LMX/blob/43981fc23
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_t` | the resulting apr_time_t |
-| `input` | `c.time_t` | the time_t to convert |
+| `result` | `@apr_time_t` | the resulting apr_time_t |
+| `input` | `time_t` | the time_t to convert |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_ansi_put ( apr_time_t * result , time_t input )
@@ -16373,7 +17323,7 @@ Convert an ansi time_t to an apr_time_t
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_ansi_put`](../os.lm2#L11198):**
+**Call shape [`apr_time_ansi_put`](../os.lm2#L13877):**
 
 ```lm2
 os\time\apr\time_ansi_put(input_result input_input)
@@ -16391,7 +17341,7 @@ Source: [apr_time.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@c.apr_pool_t` | The pool to associate the finer clock resolution |
+| `p` | `@apr_pool_t` | The pool to associate the finer clock resolution |
 
 ```c
 APR_DECLARE ( void ) apr_time_clock_hires ( apr_pool_t * p )
@@ -16401,7 +17351,7 @@ Improve the clock resolution for the lifetime of the given pool. Generally this 
 
 **Native result:** `void`.
 
-**Call shape [`apr_time_clock_hires`](../os.lm2#L11281):**
+**Call shape [`apr_time_clock_hires`](../os.lm2#L13940):**
 
 ```lm2
 os\time\apr\time_clock_hires(input_p)
@@ -16419,8 +17369,10 @@ Source: [apr_time.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_t` | the resulting imploded time |
-| `input` | `@c.apr_time_exp_t` | the input exploded time |
+| `result` | `@apr_time_t` | the resulting imploded time |
+| `input` | `@apr_time_exp_t` | the input exploded time |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_exp_get ( apr_time_t * result , apr_time_exp_t * input )
@@ -16430,7 +17382,7 @@ Convert time value from human readable format to a numeric apr_time_t (elapsed m
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_exp_get`](../os.lm2#L11211):**
+**Call shape [`apr_time_exp_get`](../os.lm2#L13857):**
 
 ```lm2
 os\time\apr\time_exp_get(input_result input_input)
@@ -16448,8 +17400,10 @@ Source: [apr_time.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_exp_t` | the exploded time |
-| `input` | `c.apr_time_t` | the time to explode |
+| `result` | `@apr_time_exp_t` | the exploded time |
+| `input` | `apr_time_t` | the time to explode |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_exp_gmt ( apr_time_exp_t * result , apr_time_t input )
@@ -16459,7 +17413,7 @@ Convert a time to its human readable components (GMT).
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_exp_gmt`](../os.lm2#L11163):**
+**Call shape [`apr_time_exp_gmt`](../os.lm2#L13822):**
 
 ```lm2
 os\time\apr\time_exp_gmt(input_result input_input)
@@ -16477,8 +17431,10 @@ Source: [apr_time.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_t` | the resulting imploded time |
-| `input` | `@c.apr_time_exp_t` | the input exploded time |
+| `result` | `@apr_time_t` | the resulting imploded time |
+| `input` | `@apr_time_exp_t` | the input exploded time |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_exp_gmt_get ( apr_time_t * result , apr_time_exp_t * input )
@@ -16488,7 +17444,7 @@ Convert time value from human readable format to a numeric apr_time_t that alway
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_exp_gmt_get`](../os.lm2#L11218):**
+**Call shape [`apr_time_exp_gmt_get`](../os.lm2#L13864):**
 
 ```lm2
 os\time\apr\time_exp_gmt_get(input_result input_input)
@@ -16506,8 +17462,10 @@ Source: [apr_time.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_exp_t` | the exploded time |
-| `input` | `c.apr_time_t` | the time to explode |
+| `result` | `@apr_time_exp_t` | the exploded time |
+| `input` | `apr_time_t` | the time to explode |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_exp_lt ( apr_time_exp_t * result , apr_time_t input )
@@ -16517,7 +17475,7 @@ Convert a time to its human readable components in the local timezone.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_exp_lt`](../os.lm2#L11170):**
+**Call shape [`apr_time_exp_lt`](../os.lm2#L13829):**
 
 ```lm2
 os\time\apr\time_exp_lt(input_result input_input)
@@ -16535,9 +17493,11 @@ Source: [apr_time.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `result` | `@c.apr_time_exp_t` | the exploded time |
-| `input` | `c.apr_time_t` | the time to explode |
-| `offs` | `c.apr_int32_t` | the number of seconds offset to apply |
+| `result` | `@apr_time_exp_t` | the exploded time |
+| `input` | `apr_time_t` | the time to explode |
+| `offs` | `apr_int32_t` | the number of seconds offset to apply |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_time_exp_tz ( apr_time_exp_t * result , apr_time_t input , apr_int32_t offs )
@@ -16547,7 +17507,7 @@ Convert a time to its human readable components using an offset from GMT.
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_time_exp_tz`](../os.lm2#L11185):**
+**Call shape [`apr_time_exp_tz`](../os.lm2#L13844):**
 
 ```lm2
 os\time\apr\time_exp_tz(input_result input_input input_offs)
@@ -16565,13 +17525,15 @@ Source: [apr_time.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 No arguments.
 
+**LMX result type:** `apr_time_t`.
+
 ```c
 APR_DECLARE ( apr_time_t ) apr_time_now ( void )
 ```
 
 **Result:** the current time
 
-**Call shape [`apr_time_now`](../os.lm2#L11270):**
+**Call shape [`apr_time_now`](../os.lm2#L13929):**
 
 ```lm2
 os\time\apr\time_now()
@@ -16589,9 +17551,11 @@ Source: [apr_time.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg_str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The arguments to convert |
+| `arg_str` | `const_char_ptr` | The arguments to convert |
 | `argv_out` | `@@@char` | Output location.  This is a pointer to an array of strings. |
-| `token_context` | `@c.apr_pool_t` | Pool to use. |
+| `token_context` | `@apr_pool_t` | Pool to use. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_tokenize_to_argv ( const char * arg_str , char * * * argv_out , apr_pool_t * token_context )
@@ -16601,7 +17565,7 @@ Convert the arguments to a program from one string to an array of strings termin
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_tokenize_to_argv`](../text.lm2#L302):**
+**Call shape [`apr_tokenize_to_argv`](../text.lm2#L441):**
 
 ```lm2
 text\apr\tokenize_to_argv(input_arg_str input_argv_out input_token_context)
@@ -16619,8 +17583,10 @@ Source: [apr_strings.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `left` | `c.apr_uid_t` | One uid to test |
-| `right` | `c.apr_uid_t` | Another uid to test |
+| `left` | `apr_uid_t` | One uid to test |
+| `right` | `apr_uid_t` | Another uid to test |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_uid_compare ( apr_uid_t left , apr_uid_t right )
@@ -16631,7 +17597,7 @@ Compare two user identifiers for equality. This function is available only if AP
 **Result:** APR_SUCCESS if the apr_uid_t structures identify the same user,
 APR_EMISMATCH if not, APR_BADARG if an apr_uid_t is invalid.
 
-**Call shape [`apr_uid_compare`](../os.lm2#L56):**
+**Call shape [`apr_uid_compare`](../os.lm2#L406):**
 
 ```lm2
 os\apr\uid_compare(input_left input_right)
@@ -16649,9 +17615,11 @@ Source: [apr_user.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userid` | `@c.apr_uid_t` | Returns the user id |
-| `groupid` | `@c.apr_gid_t` | Returns the user's group id |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate working space |
+| `userid` | `@apr_uid_t` | Returns the user id |
+| `groupid` | `@apr_gid_t` | Returns the user's group id |
+| `p` | `@apr_pool_t` | The pool from which to allocate working space |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_uid_current ( apr_uid_t * userid , apr_gid_t * groupid , apr_pool_t * p )
@@ -16661,7 +17629,7 @@ Get the userid (and groupid) of the calling process This function is available o
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_uid_current`](../os.lm2#L715):**
+**Call shape [`apr_uid_current`](../os.lm2#L1034):**
 
 ```lm2
 os\apr\uid_current(input_userid input_groupid input_p)
@@ -16679,10 +17647,12 @@ Source: [apr_user.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `userid` | `@c.apr_uid_t` | Returns the user id |
-| `groupid` | `@c.apr_gid_t` | Returns the user's group id |
-| `username` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The username to look up |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate working space |
+| `userid` | `@apr_uid_t` | Returns the user id |
+| `groupid` | `@apr_gid_t` | Returns the user's group id |
+| `username` | `const_char_ptr` | The username to look up |
+| `p` | `@apr_pool_t` | The pool from which to allocate working space |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_uid_get ( apr_uid_t * userid , apr_gid_t * groupid , const char * username , apr_pool_t * p )
@@ -16692,7 +17662,7 @@ Get the userid (and groupid) for the specified username This function is availab
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_uid_get`](../os.lm2#L700):**
+**Call shape [`apr_uid_get`](../os.lm2#L1019):**
 
 ```lm2
 os\apr\uid_get(input_userid input_groupid input_username input_p)
@@ -16711,8 +17681,10 @@ Source: [apr_user.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dirname` | `@@char` | Pointer to new string containing directory name (on output) |
-| `username` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The named user |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the string |
+| `username` | `const_char_ptr` | The named user |
+| `p` | `@apr_pool_t` | The pool from which to allocate the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_uid_homepath_get ( char * * dirname , const char * username , apr_pool_t * p )
@@ -16722,7 +17694,7 @@ Get the home directory for the named user This function is available only if APR
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_uid_homepath_get`](../os.lm2#L1059):**
+**Call shape [`apr_uid_homepath_get`](../os.lm2#L1378):**
 
 ```lm2
 os\apr\uid_homepath_get(input_dirname input_username input_p)
@@ -16741,8 +17713,10 @@ Source: [apr_user.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `username` | `@@char` | Pointer to new string containing user name (on output) |
-| `userid` | `c.apr_uid_t` | The userid |
-| `p` | `@c.apr_pool_t` | The pool from which to allocate the string |
+| `userid` | `apr_uid_t` | The userid |
+| `p` | `@apr_pool_t` | The pool from which to allocate the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_uid_name_get ( char * * username , apr_uid_t userid , apr_pool_t * p )
@@ -16752,7 +17726,7 @@ Get the user name for a specified userid This function is available only if APR_
 
 **Native result:** `apr_status_t`.
 
-**Call shape [`apr_uid_name_get`](../os.lm2#L1044):**
+**Call shape [`apr_uid_name_get`](../os.lm2#L1363):**
 
 ```lm2
 os\apr\uid_name_get(input_username input_userid input_p)
@@ -16771,9 +17745,11 @@ Source: [apr_user.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `unescaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original string |
-| `slen` | `c.apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `str` | `const_char_ptr` | The original string |
+| `slen` | `apr_ssize_t` | The length of the original string, or APR_ESCAPE_STRING |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_unescape_entity ( char * unescaped , const char * str , apr_ssize_t slen , apr_size_t * len )
@@ -16784,7 +17760,7 @@ Decodes html entities or numeric character references in a string. If the string
 **Result:** APR_SUCCESS, or APR_NOTFOUND if no changes to the string were
 detected or the string was NULL
 
-**Call shape [`apr_unescape_entity`](../text.lm2#L920):**
+**Call shape [`apr_unescape_entity`](../text.lm2#L1127):**
 
 ```lm2
 text\apr\unescape_entity(input_unescaped input_str input_slen input_len)
@@ -16803,10 +17779,12 @@ Source: [apr_escape.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `dest` | `@` | The destination buffer, can be NULL |
-| `str` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The original buffer |
-| `slen` | `c.apr_ssize_t` | The length of the original buffer |
+| `str` | `const_char_ptr` | The original buffer |
+| `slen` | `apr_ssize_t` | The length of the original buffer |
 | `colon` | `int` | If not zero, ignore colon characters between hex digits. |
-| `len` | `@c.apr_size_t` | If present, returns the length of the string |
+| `len` | `@apr_size_t` | If present, returns the length of the string |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_unescape_hex ( void * dest , const char * str , apr_ssize_t slen , int colon , apr_size_t * len )
@@ -16817,7 +17795,7 @@ Convert hex encoded string to binary data.
 **Result:** APR_SUCCESS, or APR_NOTFOUND if the string was NULL, or APR_BADCH
 if a non hex character is present.
 
-**Call shape [`apr_unescape_hex`](../text.lm2#L336):**
+**Call shape [`apr_unescape_hex`](../text.lm2#L461):**
 
 ```lm2
 text\apr\unescape_hex(input_dest input_str input_slen input_colon input_len)
@@ -16836,12 +17814,14 @@ Source: [apr_escape.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 | Name | LMX type | Meaning |
 |---|---|---|
 | `escaped` | `@char` | Optional buffer to write the encoded string, can be NULL |
-| `url` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | String to be unescaped |
-| `slen` | `c.apr_ssize_t` | The length of the original url, or APR_ESCAPE_STRING |
-| `forbid` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Optional list of forbidden characters, in addition to 0x00 |
-| `reserved` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | Optional list of reserved characters that will be left unescaped |
+| `url` | `const_char_ptr` | String to be unescaped |
+| `slen` | `apr_ssize_t` | The length of the original url, or APR_ESCAPE_STRING |
+| `forbid` | `const_char_ptr` | Optional list of forbidden characters, in addition to 0x00 |
+| `reserved` | `const_char_ptr` | Optional list of reserved characters that will be left unescaped |
 | `plus` | `int` | If non zero, '+' is converted to ' ' as per application/x-www-form-urlencoded encoding |
-| `len` | `@c.apr_size_t` | If set, the length of the escaped string will be returned |
+| `len` | `@apr_size_t` | If set, the length of the escaped string will be returned |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 APR_DECLARE ( apr_status_t ) apr_unescape_url ( char * escaped , const char * url , apr_ssize_t slen , const char * forbid , const char * reserved , int plus , apr_size_t * len )
@@ -16853,7 +17833,7 @@ Unescapes a URL, leaving reserved characters intact.
 decoded or the string is NULL, APR_EINVAL if a bad escape sequence is
 found, APR_BADCH if a character on the forbid list is found.
 
-**Call shape [`apr_unescape_url`](../text.lm2#L862):**
+**Call shape [`apr_unescape_url`](../text.lm2#L1005):**
 
 ```lm2
 text\apr\unescape_url(input_escaped input_url input_slen input_forbid input_reserved input_plus input_len)
@@ -16871,7 +17851,7 @@ Source: [apr_escape.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pvsn` | `@c.apr_version_t` | Pointer to a version structure for returning the version information. |
+| `pvsn` | `@apr_version_t` | Pointer to a version structure for returning the version information. |
 
 ```c
 APR_DECLARE ( void ) apr_version ( apr_version_t * pvsn )
@@ -16881,7 +17861,7 @@ Return APR's version information information in a numeric form.
 
 **Native result:** `void`.
 
-**Call shape [`apr_version`](../os.lm2#L1207):**
+**Call shape [`apr_version`](../os.lm2#L1539):**
 
 ```lm2
 os\apr\version(input_pvsn)
@@ -16899,6 +17879,8 @@ Source: [apr_version.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 APR_DECLARE ( const char * ) apr_version_string ( void )
 ```
@@ -16907,7 +17889,7 @@ Return APR's version information as a string.
 
 **Native result:** `const char *`.
 
-**Call shape [`apr_version_string`](../os.lm2#L1103):**
+**Call shape [`apr_version_string`](../os.lm2#L1435):**
 
 ```lm2
 os\apr\version_string()
@@ -16925,10 +17907,12 @@ Source: [apr_version.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `flush_func` | `c.lmx_platform_extra_apr_int_apr_vformatter_buff_t_b_bcf631664a` | The function to call when the buffer is full |
-| `c` | `@c.apr_vformatter_buff_t` | The buffer to write to |
-| `fmt` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format string |
-| `ap` | `c.va_list` | The arguments to use to fill out the format string. |
+| `flush_func` | `apr_vformatter_flush_func_callback` | The function to call when the buffer is full |
+| `c` | `@apr_vformatter_buff_t` | The buffer to write to |
+| `fmt` | `const_char_ptr` | The format string |
+| `ap` | `va_list` | The arguments to use to fill out the format string. |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_vformatter ( int ( * flush_func ) ( apr_vformatter_buff_t * b ) , apr_vformatter_buff_t * c , const char * fmt , va_list ap )
@@ -16999,7 +17983,7 @@ or until apr_vformatter returns.
 
 **Native result:** `int`.
 
-**Call shape [`apr_vformatter`](../text.lm2#L144):**
+**Call shape [`apr_vformatter`](../text.lm2#L283):**
 
 ```lm2
 text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
@@ -17018,9 +18002,11 @@ Source: [apr_lib.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 | Name | LMX type | Meaning |
 |---|---|---|
 | `buf` | `@char` | The buffer to write to |
-| `len` | `c.apr_size_t` | The size of the buffer |
-| `format` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | The format string |
-| `ap` | `c.va_list` | The arguments to use to fill out the format string. |
+| `len` | `apr_size_t` | The size of the buffer |
+| `format` | `const_char_ptr` | The format string |
+| `ap` | `va_list` | The arguments to use to fill out the format string. |
+
+**LMX result type:** `int`.
 
 ```c
 APR_DECLARE ( int ) apr_vsnprintf ( char * buf , apr_size_t len , const char * format , va_list ap )
@@ -17030,7 +18016,7 @@ vsnprintf routine based on apr_vformatter. This means it understands the same ex
 
 **Native result:** `int`.
 
-**Call shape [`apr_vsnprintf`](../text.lm2#L823):**
+**Call shape [`apr_vsnprintf`](../text.lm2#L948):**
 
 ```lm2
 text\apr\vsnprintf(input_buf input_len input_format input_ap)
@@ -17048,9 +18034,11 @@ Source: [apr_strings.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `f` | `@c.apr_file_t` | The file to wait on. |
-| `s` | `@c.apr_socket_t` | The socket to wait on if `f` is `NULL.` |
+| `f` | `@apr_file_t` | The file to wait on. |
+| `s` | `@apr_socket_t` | The socket to wait on if `f` is `NULL.` |
 | `for_read` | `int` | If non-zero wait for data to be available to read, otherwise wait for data to be able to be written. |
+
+**LMX result type:** `apr_status_t`.
 
 ```c
 apr_status_t apr_wait_for_io_or_timeout ( apr_file_t * f , apr_socket_t * s , int for_read )
@@ -17063,7 +18051,7 @@ pre-BONE BeOS, so this check should be sufficient and simpler
 
 **Result:** APR_TIMEUP if we run out of time.
 
-**Call shape [`apr_wait_for_io_or_timeout`](../net.lm2#L7464):**
+**Call shape [`apr_wait_for_io_or_timeout`](../net.lm2#L9644):**
 
 ```lm2
 net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
@@ -17081,9 +18069,11 @@ Source: [waitio.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `c.lmx_platform_extra_apr_readonly_void_4789419cf8` | — |
+| `s` | `const_void_ptr` | — |
 | `c` | `int` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * memchr ( const void * s , int c , size_t n )
@@ -17093,7 +18083,7 @@ Helper macro for APR_STRINGIFY
 
 **Native result:** `void *`.
 
-**Call shape [`memchr`](../os.lm2#L179):**
+**Call shape [`memchr`](../os.lm2#L511):**
 
 ```lm2
 os\apr\memchr(input_s input_c input_n)
@@ -17111,8 +18101,10 @@ Source: [apr_general.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `b` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int strcasecmp ( const char * a , const char * b )
@@ -17124,7 +18116,7 @@ The following two routines were donated for SVR4 by Andreas Vogel
 
 **Native result:** `int`.
 
-**Call shape [`strcasecmp`](../os.lm2#L96):**
+**Call shape [`strcasecmp`](../os.lm2#L439):**
 
 ```lm2
 os\apr\strcasecmp(input_a input_b)
@@ -17142,9 +18134,11 @@ Source: [apr_cpystrn.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
-| `b` | `c.lmx_platform_extra_apr_readonly_char_fa39d6205b` | — |
+| `a` | `const_char_ptr` | — |
+| `b` | `const_char_ptr` | — |
 | `n` | `size_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int strncasecmp ( const char * a , const char * b , size_t n )
@@ -17152,7 +18146,7 @@ int strncasecmp ( const char * a , const char * b , size_t n )
 
 **Native result:** `int`.
 
-**Call shape [`strncasecmp`](../os.lm2#L151):**
+**Call shape [`strncasecmp`](../os.lm2#L483):**
 
 ```lm2
 os\apr\strncasecmp(input_a input_b input_n)

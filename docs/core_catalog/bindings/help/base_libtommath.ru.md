@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
@@ -26,9 +28,9 @@ mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 
 Простой алгоритм, который обнуляет int, увеличивает его, а затем просто устанавливает один bit по мере необходимости.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_2expt`](../number.lm2#L2773):**
+**Форма вызова [`mp_2expt`](../number.lm2#L2440):**
 
 ```lm2
 number\bigint\libtommath\op_2expt(input_a input_b)
@@ -46,8 +48,10 @@ number\bigint\libtommath\op_2expt(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
@@ -59,9 +63,9 @@ mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 
 Простая function копирует входные данные и фиксирует положительный знак.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_abs`](../number.lm2#L2288):**
+**Форма вызова [`mp_abs`](../number.lm2#L2232):**
 
 ```lm2
 number\bigint\libtommath\abs(input_a input_b)
@@ -79,9 +83,11 @@ number\bigint\libtommath\abs(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -91,9 +97,9 @@ mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 дополнение высокого уровня (обрабатывает знаки)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_add`](../number.lm2#L1888):**
+**Форма вызова [`mp_add`](../number.lm2#L2015):**
 
 ```lm2
 number\bigint\libtommath\add(input_a input_b input_c)
@@ -111,9 +117,11 @@ number\bigint\libtommath\add(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -123,9 +131,9 @@ mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 сложение одной цифры
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_add_d`](../number.lm2#L2061):**
+**Форма вызова [`mp_add_d`](../number.lm2#L1859):**
 
 ```lm2
 number\bigint\libtommath\add_d(input_a input_b input_c)
@@ -143,10 +151,12 @@ number\bigint\libtommath\add_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -154,9 +164,9 @@ mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 d = a + b (по модулю c)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_addmod`](../number.lm2#L1829):**
+**Форма вызова [`mp_addmod`](../number.lm2#L1944):**
 
 ```lm2
 number\bigint\libtommath\addmod(input_a input_b input_c input_d)
@@ -174,9 +184,11 @@ number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -184,9 +196,9 @@ mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 два дополнения и
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_and`](../number.lm2#L1896):**
+**Форма вызова [`mp_and`](../number.lm2#L2023):**
 
 ```lm2
 number\bigint\libtommath\and(input_a input_b input_c)
@@ -204,7 +216,7 @@ number\bigint\libtommath\and(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_clamp ( mp_int * a )
@@ -216,9 +228,9 @@ void mp_clamp ( mp_int * a )
 
 Это используется для того, чтобы гарантировать, что начальные нулевые цифры будут обрезаны, а первая цифра "used" будет ненулевой. Обычно очень быстро.  Также исправляет знак, если ведущих цифр больше нет.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_clamp`](../number.lm2#L2891):**
+**Форма вызова [`mp_clamp`](../number.lm2#L3081):**
 
 ```lm2
 number\bigint\libtommath\clamp(input_a)
@@ -236,7 +248,7 @@ number\bigint\libtommath\clamp(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_clear ( mp_int * a )
@@ -246,9 +258,9 @@ void mp_clear ( mp_int * a )
 
 очистить один (освобождает)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_clear`](../number.lm2#L2897):**
+**Форма вызова [`mp_clear`](../number.lm2#L3087):**
 
 ```lm2
 number\bigint\libtommath\clear(input_a)
@@ -266,7 +278,7 @@ number\bigint\libtommath\clear(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `@c.mp_int` | — |
+| `mp` | `@mp_int` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -277,7 +289,7 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 
 очистить серию argument, оканчивающуюся нулем
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `mp_clear_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -291,8 +303,10 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -302,9 +316,9 @@ mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 
 сравнить два целых числа (со знаком)
 
-**Native result:** `mp_ord`.
+**Нативный результат:** `mp_ord`.
 
-**Форма вызова [`mp_cmp`](../number.lm2#L1711):**
+**Форма вызова [`mp_cmp`](../number.lm2#L3036):**
 
 ```lm2
 number\bigint\libtommath\cmp(input_a input_b)
@@ -322,8 +336,10 @@ number\bigint\libtommath\cmp(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+
+**Тип результата LMX:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
@@ -333,9 +349,9 @@ mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 
 сравнить цифру
 
-**Native result:** `mp_ord`.
+**Нативный результат:** `mp_ord`.
 
-**Форма вызова [`mp_cmp_d`](../number.lm2#L2014):**
+**Форма вызова [`mp_cmp_d`](../number.lm2#L1829):**
 
 ```lm2
 number\bigint\libtommath\cmp_d(input_a input_b)
@@ -353,8 +369,10 @@ number\bigint\libtommath\cmp_d(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_ord`.
 
 ```c
 mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
@@ -364,9 +382,9 @@ mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 
 сравнить величину двух целых чисел (без знака)
 
-**Native result:** `mp_ord`.
+**Нативный результат:** `mp_ord`.
 
-**Форма вызова [`mp_cmp_mag`](../number.lm2#L1718):**
+**Форма вызова [`mp_cmp_mag`](../number.lm2#L3043):**
 
 ```lm2
 number\bigint\libtommath\cmp_mag(input_a input_b)
@@ -384,7 +402,9 @@ number\bigint\libtommath\cmp_mag(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_cnt_lsb ( const mp_int * a ) MP_WUR
@@ -392,9 +412,9 @@ int mp_cnt_lsb ( const mp_int * a ) MP_WUR
 
 Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_cnt_lsb`](../number.lm2#L1677):**
+**Форма вызова [`mp_cnt_lsb`](../number.lm2#L2911):**
 
 ```lm2
 number\bigint\libtommath\cnt_lsb(input_a)
@@ -412,8 +432,10 @@ number\bigint\libtommath\cnt_lsb(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
@@ -423,9 +445,9 @@ b = ~a (побитовое нет, два дополнения)
 
 б = ~а
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_complement`](../number.lm2#L2295):**
+**Форма вызова [`mp_complement`](../number.lm2#L2239):**
 
 ```lm2
 number\bigint\libtommath\complement(input_a input_b)
@@ -443,8 +465,10 @@ number\bigint\libtommath\complement(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
@@ -452,9 +476,9 @@ mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
 
 копия, б = а
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_copy`](../number.lm2#L2302):**
+**Форма вызова [`mp_copy`](../number.lm2#L2246):**
 
 ```lm2
 number\bigint\libtommath\copy(input_a input_b)
@@ -472,7 +496,9 @@ number\bigint\libtommath\copy(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int mp_count_bits ( const mp_int * a ) MP_WUR
@@ -482,9 +508,9 @@ int mp_count_bits ( const mp_int * a ) MP_WUR
 
 возвращает количество bit в int
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`mp_count_bits`](../number.lm2#L1683):**
+**Форма вызова [`mp_count_bits`](../number.lm2#L2917):**
 
 ```lm2
 number\bigint\libtommath\count_bits(input_a)
@@ -502,7 +528,9 @@ number\bigint\libtommath\count_bits(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_decr ( mp_int * a ) MP_WUR
@@ -510,9 +538,9 @@ mp_err mp_decr ( mp_int * a ) MP_WUR
 
 Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_decr`](../number.lm2#L2864):**
+**Форма вызова [`mp_decr`](../number.lm2#L3054):**
 
 ```lm2
 number\bigint\libtommath\decr(input_a)
@@ -530,10 +558,12 @@ number\bigint\libtommath\decr(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) MP_WUR
@@ -541,9 +571,9 @@ mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) 
 
 a/b => cb + d == а
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_div`](../number.lm2#L1758):**
+**Форма вызова [`mp_div`](../number.lm2#L2126):**
 
 ```lm2
 number\bigint\libtommath\div(input_a input_b input_c input_d)
@@ -561,8 +591,10 @@ number\bigint\libtommath\div(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -570,9 +602,9 @@ mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 б = а/2
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_div_2`](../number.lm2#L2309):**
+**Форма вызова [`mp_div_2`](../number.lm2#L2253):**
 
 ```lm2
 number\bigint\libtommath\div_2(input_a input_b)
@@ -590,10 +622,12 @@ number\bigint\libtommath\div_2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
@@ -603,9 +637,9 @@ c = a / 2**b, реализовано как c = a >> b
 
 сдвиг вправо на определенное количество bit (сохраните частное в c, необязательный остаток в d)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_div_2d`](../number.lm2#L2172):**
+**Форма вызова [`mp_div_2d`](../number.lm2#L1816):**
 
 ```lm2
 number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
@@ -623,9 +657,9 @@ number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR
@@ -633,7 +667,7 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 а/3 => 3c + d == а
 
-**Native result:** `MP_DEPRECATED ( mp_div_d ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_div_d ) mp_err`.
 
 **Форма вызова `mp_div_3`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -647,10 +681,12 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+| `d` | `@mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP_WUR
@@ -660,9 +696,9 @@ a/b => cb + d == а
 
 деление одной цифры (на основе процедуры из MPI)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_div_d`](../number.lm2#L2031):**
+**Форма вызова [`mp_div_d`](../number.lm2#L1892):**
 
 ```lm2
 number\bigint\libtommath\div_d(input_a input_b input_c input_d)
@@ -680,7 +716,9 @@ number\bigint\libtommath\div_d(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_bool`.
 
 ```c
 mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
@@ -690,9 +728,9 @@ mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 
 определяет, является ли число действительным модулем DR
 
-**Native result:** `mp_bool`.
+**Нативный результат:** `mp_bool`.
 
-**Форма вызова [`mp_dr_is_modulus`](../number.lm2#L1615):**
+**Форма вызова [`mp_dr_is_modulus`](../number.lm2#L2957):**
 
 ```lm2
 number\bigint\libtommath\dr_is_modulus(input_a)
@@ -710,9 +748,11 @@ number\bigint\libtommath\dr_is_modulus(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `k` | `c.mp_digit` | — |
+| `x` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `k` | `mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
@@ -732,9 +772,9 @@ mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 
 Входной сигнал x должен находиться в диапазоне 0 <= x <= (n-1)**2
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_dr_reduce`](../number.lm2#L2572):**
+**Форма вызова [`mp_dr_reduce`](../number.lm2#L2658):**
 
 ```lm2
 number\bigint\libtommath\dr_reduce(input_x input_n input_k)
@@ -752,8 +792,8 @@ number\bigint\libtommath\dr_reduce(input_x input_n input_k)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_digit` | — |
 
 ```c
 void mp_dr_setup ( const mp_int * a , mp_digit * d )
@@ -763,9 +803,9 @@ void mp_dr_setup ( const mp_int * a , mp_digit * d )
 
 определяет значение настройки
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_dr_setup`](../number.lm2#L2263):**
+**Форма вызова [`mp_dr_setup`](../number.lm2#L2207):**
 
 ```lm2
 number\bigint\libtommath\dr_setup(input_a input_d)
@@ -783,7 +823,9 @@ number\bigint\libtommath\dr_setup(input_a input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.mp_err` | — |
+| `code` | `mp_err` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * mp_error_to_string ( mp_err code ) MP_WUR
@@ -793,9 +835,9 @@ error code в string char*
 
 вернуть string char * для заданного кода
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`mp_error_to_string`](../number.lm2#L1729):**
+**Форма вызова [`mp_error_to_string`](../number.lm2#L2830):**
 
 ```lm2
 number\bigint\libtommath\error_to_string(input_code)
@@ -813,8 +855,8 @@ number\bigint\libtommath\error_to_string(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@mp_int` | — |
 
 ```c
 void mp_exch ( mp_int * a , mp_int * b )
@@ -824,9 +866,9 @@ void mp_exch ( mp_int * a , mp_int * b )
 
 поменяйте местами элементы двух целых чисел, в тех случаях, когда вы не можете просто поменять местами pointer mp_int.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_exch`](../number.lm2#L2914):**
+**Форма вызова [`mp_exch`](../number.lm2#L3104):**
 
 ```lm2
 number\bigint\libtommath\exch(input_a input_b)
@@ -850,7 +892,7 @@ number\bigint\libtommath\exch(input_a input_b)
 | `size` | `size_t` | — |
 | `endian` | `int` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `op` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int order , size_t size , int endian , size_t nails , const mp_int * op ) MP_WUR
@@ -858,7 +900,7 @@ MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int 
 
 экспортировать двоичные данные
 
-**Native result:** `MP_DEPRECATED ( mp_pack ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_pack ) mp_err`.
 
 **Форма вызова `mp_export`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -872,15 +914,15 @@ MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
 **Форма вызова `mp_expt_d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -896,16 +938,16 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d ( const mp_int * a , mp_digit b , m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 | `fast` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
 **Форма вызова `mp_expt_d_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -921,9 +963,11 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -933,9 +977,9 @@ mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 вычислить c = a**b, используя алгоритм умножения на квадрат
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_expt_n`](../number.lm2#L2123):**
+**Форма вызова [`mp_expt_n`](../number.lm2#L1767):**
 
 ```lm2
 number\bigint\libtommath\expt_n(input_a input_b input_c)
@@ -953,15 +997,15 @@ number\bigint\libtommath\expt_n(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.uint32_t` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `uint32_t` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_expt_n ) mp_err`.
 
 **Форма вызова `mp_expt_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -977,10 +1021,12 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `G` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `X` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `P` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `Y` | `@c.mp_int` | — |
+| `G` | `@const_mp_int` | — |
+| `X` | `@const_mp_int` | — |
+| `P` | `@const_mp_int` | — |
+| `Y` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_int * Y ) MP_WUR
@@ -990,9 +1036,9 @@ Y = G**X (мод. P)
 
 это function оболочки, которая вызывает либо нормальную function, либо function Montgomery exptmod.  Первоначально вызов кода Монтгомери был встроен в обычную function, но это тратило много места в stack впустую (поскольку 99% времени вызова кода Монтгомери)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_exptmod`](../number.lm2#L1813):**
+**Форма вызова [`mp_exptmod`](../number.lm2#L1928):**
 
 ```lm2
 number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
@@ -1010,11 +1056,13 @@ number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `U1` | `@c.mp_int` | — |
-| `U2` | `@c.mp_int` | — |
-| `U3` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `U1` | `@mp_int` | — |
+| `U2` | `@mp_int` | — |
+| `U3` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int * U2 , mp_int * U3 ) MP_WUR
@@ -1024,9 +1072,9 @@ mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int
 
 Расширенный евклидов алгоритм (a, b) дает a*u1 + b*u2 = u3
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_exteuclid`](../number.lm2#L2001):**
+**Форма вызова [`mp_exteuclid`](../number.lm2#L2145):**
 
 ```lm2
 number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
@@ -1044,9 +1092,11 @@ number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `radix` | `int` | — |
-| `stream` | `@c.FILE` | — |
+| `stream` | `@FILE` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
@@ -1054,9 +1104,9 @@ mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
 
 прочитать bigint из файлового stream в ASCII
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_fread`](../number.lm2#L2830):**
+**Форма вызова [`mp_fread`](../number.lm2#L2541):**
 
 ```lm2
 number\bigint\libtommath\fread(input_a input_radix input_stream)
@@ -1074,9 +1124,11 @@ number\bigint\libtommath\fread(input_a input_radix input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1084,9 +1136,9 @@ mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_from_sbin`](../number.lm2#L2587):**
+**Форма вызова [`mp_from_sbin`](../number.lm2#L2369):**
 
 ```lm2
 number\bigint\libtommath\from_sbin(input_a input_buf input_size)
@@ -1104,9 +1156,11 @@ number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `buf` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `buf` | `const_uchar_ptr` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
@@ -1114,9 +1168,9 @@ mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_
 
 читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_from_ubin`](../number.lm2#L2595):**
+**Форма вызова [`mp_from_ubin`](../number.lm2#L2377):**
 
 ```lm2
 number\bigint\libtommath\from_ubin(input_a input_buf input_size)
@@ -1134,17 +1188,19 @@ number\bigint\libtommath\from_ubin(input_a input_buf input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `radix` | `int` | — |
-| `stream` | `@c.FILE` | — |
+| `stream` | `@FILE` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_fwrite ( const mp_int * a , int radix , FILE * stream ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_fwrite`](../number.lm2#L2091):**
+**Форма вызова [`mp_fwrite`](../number.lm2#L1706):**
 
 ```lm2
 number\bigint\libtommath\fwrite(input_a input_radix input_stream)
@@ -1164,9 +1220,11 @@ number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -1176,9 +1234,9 @@ mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 Наибольший общий делитель с использованием двоичного method.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_gcd`](../number.lm2#L1904):**
+**Форма вызова [`mp_gcd`](../number.lm2#L2031):**
 
 ```lm2
 number\bigint\libtommath\gcd(input_a input_b input_c)
@@ -1196,7 +1254,7 @@ number\bigint\libtommath\gcd(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
 
 ```c
@@ -1205,7 +1263,7 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 
 Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
 
-**Native result:** `MP_DEPRECATED ( s_mp_get_bit ) int`.
+**Нативный результат:** `MP_DEPRECATED ( s_mp_get_bit ) int`.
 
 **Форма вызова `mp_get_bit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1219,7 +1277,9 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `double`.
 
 ```c
 double mp_get_double ( const mp_int * a ) MP_WUR
@@ -1227,9 +1287,9 @@ double mp_get_double ( const mp_int * a ) MP_WUR
 
 получить и установить дубли
 
-**Native result:** `double`.
+**Нативный результат:** `double`.
 
-**Форма вызова [`mp_get_double`](../number.lm2#L1667):**
+**Форма вызова [`mp_get_double`](../number.lm2#L2901):**
 
 ```lm2
 number\bigint\libtommath\get_double(input_a)
@@ -1247,7 +1307,9 @@ number\bigint\libtommath\get_double(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
@@ -1255,9 +1317,9 @@ int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
 
 получить integer, установить integer и инициализировать integer (int32_t)
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`mp_get_i32`](../number.lm2#L1576):**
+**Форма вызова [`mp_get_i32`](../number.lm2#L2927):**
 
 ```lm2
 number\bigint\libtommath\get_i32(input_a)
@@ -1275,7 +1337,9 @@ number\bigint\libtommath\get_i32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
@@ -1283,9 +1347,9 @@ int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
 
 получить integer, установить integer и инициализировать integer (int64_t)
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`mp_get_i64`](../number.lm2#L1586):**
+**Форма вызова [`mp_get_i64`](../number.lm2#L2937):**
 
 ```lm2
 number\bigint\libtommath\get_i64(input_a)
@@ -1303,7 +1367,7 @@ number\bigint\libtommath\get_i64(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const mp_int * a ) MP_WUR
@@ -1311,7 +1375,7 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 
 получить integer, установить integer и инициализировать integer (устарело)
 
-**Native result:** `MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long`.
+**Нативный результат:** `MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long`.
 
 **Форма вызова `mp_get_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1325,7 +1389,9 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `long`.
 
 ```c
 long mp_get_l ( const mp_int * a ) MP_WUR
@@ -1333,9 +1399,9 @@ long mp_get_l ( const mp_int * a ) MP_WUR
 
 получить integer, установить integer (длинное)
 
-**Native result:** `long`.
+**Нативный результат:** `long`.
 
-**Форма вызова [`mp_get_l`](../number.lm2#L1605):**
+**Форма вызова [`mp_get_l`](../number.lm2#L2947):**
 
 ```lm2
 number\bigint\libtommath\get_l(input_a)
@@ -1353,7 +1419,7 @@ number\bigint\libtommath\get_l(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
@@ -1361,7 +1427,7 @@ MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 
 получить integer, установить integer (длинное длинное)
 
-**Native result:** `MP_DEPRECATED ( mp_get_i64 ) long long`.
+**Нативный результат:** `MP_DEPRECATED ( mp_get_i64 ) long long`.
 
 **Форма вызова `mp_get_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1375,13 +1441,13 @@ MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long`.
+**Нативный результат:** `MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long`.
 
 **Форма вызова `mp_get_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1397,13 +1463,13 @@ MP_DEPRECATED ( mp_get_mag_ul / mp_get_ul ) unsigned long mp_get_long ( const mp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_long ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long`.
+**Нативный результат:** `MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long`.
 
 **Форма вызова `mp_get_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1419,7 +1485,9 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
@@ -1427,9 +1495,9 @@ uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
 
 получить величину
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mp_get_mag_u32`](../number.lm2#L1648):**
+**Форма вызова [`mp_get_mag_u32`](../number.lm2#L3006):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u32(input_a)
@@ -1447,15 +1515,17 @@ number\bigint\libtommath\get_mag_u32(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 uint64_t mp_get_mag_u64 ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`mp_get_mag_u64`](../number.lm2#L1657):**
+**Форма вызова [`mp_get_mag_u64`](../number.lm2#L3015):**
 
 ```lm2
 number\bigint\libtommath\get_mag_u64(input_a)
@@ -1475,15 +1545,17 @@ number\bigint\libtommath\get_mag_u64(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `ulong`.
 
 ```c
 unsigned long mp_get_mag_ul ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `unsigned long`.
+**Нативный результат:** `unsigned long`.
 
-**Форма вызова [`mp_get_mag_ul`](../number.lm2#L1595):**
+**Форма вызова [`mp_get_mag_ul`](../number.lm2#L3024):**
 
 ```lm2
 number\bigint\libtommath\get_mag_ul(input_a)
@@ -1503,13 +1575,13 @@ number\bigint\libtommath\get_mag_ul(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long`.
+**Нативный результат:** `MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long`.
 
 **Форма вызова `mp_get_mag_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1525,8 +1597,10 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `size` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_grow ( mp_int * a , int size ) MP_WUR
@@ -1536,9 +1610,9 @@ mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 
 расти по мере необходимости
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_grow`](../number.lm2#L2747):**
+**Форма вызова [`mp_grow`](../number.lm2#L2414):**
 
 ```lm2
 number\bigint\libtommath\grow(input_a input_size)
@@ -1556,13 +1630,13 @@ number\bigint\libtommath\grow(input_a input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `@c.mp_int` | — |
+| `rop` | `@mp_int` | — |
 | `count` | `size_t` | — |
 | `order` | `int` | — |
 | `size` | `size_t` | — |
 | `endian` | `int` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
+| `op` | `const_void_ptr` | — |
 
 ```c
 MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR
@@ -1570,7 +1644,7 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 
 импортировать двоичные данные
 
-**Native result:** `MP_DEPRECATED ( mp_unpack ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_unpack ) mp_err`.
 
 **Форма вызова `mp_import`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1584,7 +1658,9 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_incr ( mp_int * a ) MP_WUR
@@ -1592,9 +1668,9 @@ mp_err mp_incr ( mp_int * a ) MP_WUR
 
 Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_incr`](../number.lm2#L2870):**
+**Форма вызова [`mp_incr`](../number.lm2#L3060):**
 
 ```lm2
 number\bigint\libtommath\incr(input_a)
@@ -1612,7 +1688,9 @@ number\bigint\libtommath\incr(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init ( mp_int * a ) MP_WUR
@@ -1622,9 +1700,9 @@ mp_err mp_init ( mp_int * a ) MP_WUR
 
 инициализировать новый mp_int
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init`](../number.lm2#L2876):**
+**Форма вызова [`mp_init`](../number.lm2#L3066):**
 
 ```lm2
 number\bigint\libtommath\init(input_a)
@@ -1642,8 +1720,10 @@ number\bigint\libtommath\init(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
@@ -1653,9 +1733,9 @@ mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 
 создает "a", а затем копирует в него b
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_copy`](../number.lm2#L2485):**
+**Форма вызова [`mp_init_copy`](../number.lm2#L2600):**
 
 ```lm2
 number\bigint\libtommath\init_copy(input_a input_b)
@@ -1673,16 +1753,18 @@ number\bigint\libtommath\init_copy(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int32_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_i32 ( mp_int * a , int32_t b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_i32`](../number.lm2#L2425):**
+**Форма вызова [`mp_init_i32`](../number.lm2#L2463):**
 
 ```lm2
 number\bigint\libtommath\init_i32(input_a input_b)
@@ -1702,16 +1784,18 @@ number\bigint\libtommath\init_i32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int64_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_i64 ( mp_int * a , int64_t b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_i64`](../number.lm2#L2447):**
+**Форма вызова [`mp_init_i64`](../number.lm2#L2485):**
 
 ```lm2
 number\bigint\libtommath\init_i64(input_a input_b)
@@ -1731,16 +1815,18 @@ number\bigint\libtommath\init_i64(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_int` | — |
+| `b` | `long` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_l ( mp_int * a , long b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_l`](../number.lm2#L2630):**
+**Форма вызова [`mp_init_l`](../number.lm2#L2553):**
 
 ```lm2
 number\bigint\libtommath\init_l(input_a input_b)
@@ -1760,14 +1846,14 @@ number\bigint\libtommath\init_l(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
+| `a` | `@mp_int` | — |
+| `b` | `longlong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_init_i64 ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_init_i64 ) mp_err`.
 
 **Форма вызова `mp_init_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1783,10 +1869,12 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mp` | `@c.mp_int` | — |
+| `mp` | `@mp_int` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
@@ -1794,7 +1882,7 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 
 инициализировать серию argument, завершающуюся нулем
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
 **Форма вызова `mp_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1808,8 +1896,10 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `b` | `mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
@@ -1817,9 +1907,9 @@ mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
 
 инициализировать и установить цифру
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_set`](../number.lm2#L2653):**
+**Форма вызова [`mp_init_set`](../number.lm2#L2576):**
 
 ```lm2
 number\bigint\libtommath\init_set(input_a input_b)
@@ -1837,14 +1927,14 @@ number\bigint\libtommath\init_set(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long b ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_init_ul ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_init_ul ) mp_err`.
 
 **Форма вызова `mp_init_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1860,8 +1950,10 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `size` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
@@ -1871,9 +1963,9 @@ mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 
 инициализировать mp_init для заданного размера
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_size`](../number.lm2#L2754):**
+**Форма вызова [`mp_init_size`](../number.lm2#L2421):**
 
 ```lm2
 number\bigint\libtommath\init_size(input_a input_size)
@@ -1891,16 +1983,18 @@ number\bigint\libtommath\init_size(input_a input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint32_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_u32 ( mp_int * a , uint32_t b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_u32`](../number.lm2#L2676):**
+**Форма вызова [`mp_init_u32`](../number.lm2#L2722):**
 
 ```lm2
 number\bigint\libtommath\init_u32(input_a input_b)
@@ -1920,16 +2014,18 @@ number\bigint\libtommath\init_u32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint64_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_u64 ( mp_int * a , uint64_t b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_u64`](../number.lm2#L2699):**
+**Форма вызова [`mp_init_u64`](../number.lm2#L2745):**
 
 ```lm2
 number\bigint\libtommath\init_u64(input_a input_b)
@@ -1949,16 +2045,18 @@ number\bigint\libtommath\init_u64(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_init_ul ( mp_int * a , unsigned long b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_init_ul`](../number.lm2#L2607):**
+**Форма вызова [`mp_init_ul`](../number.lm2#L2768):**
 
 ```lm2
 number\bigint\libtommath\init_ul(input_a input_b)
@@ -1978,14 +2076,14 @@ number\bigint\libtommath\init_ul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long long b ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_init_u64 ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_init_u64 ) mp_err`.
 
 **Форма вызова `mp_init_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2001,9 +2099,11 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2013,9 +2113,9 @@ c = 1/a (мод b)
 
 hac 14.61, стр. 608
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_invmod`](../number.lm2#L1912):**
+**Форма вызова [`mp_invmod`](../number.lm2#L2039):**
 
 ```lm2
 number\bigint\libtommath\invmod(input_a input_b input_c)
@@ -2033,8 +2133,10 @@ number\bigint\libtommath\invmod(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_bool` | — |
+| `arg` | `@const_mp_int` | — |
+| `ret` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
@@ -2044,9 +2146,9 @@ mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 
 Сохраните ненулевое значение для возврата, если arg квадратное, и ноль, если нет.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_is_square`](../number.lm2#L2239):**
+**Форма вызова [`mp_is_square`](../number.lm2#L2183):**
 
 ```lm2
 number\bigint\libtommath\is_square(input_arg input_ret)
@@ -2064,7 +2166,9 @@ number\bigint\libtommath\is_square(input_arg input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_bool`.
 
 ```c
 mp_bool mp_iseven ( const mp_int * a ) MP_WUR
@@ -2072,9 +2176,9 @@ mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 
 ---> Основные манипуляции <---
 
-**Native result:** `mp_bool`.
+**Нативный результат:** `mp_bool`.
 
-**Форма вызова [`mp_iseven`](../number.lm2#L1621):**
+**Форма вызова [`mp_iseven`](../number.lm2#L2963):**
 
 ```lm2
 number\bigint\libtommath\iseven(input_a)
@@ -2092,15 +2196,17 @@ number\bigint\libtommath\iseven(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_bool`.
 
 ```c
 mp_bool mp_isodd ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `mp_bool`.
+**Нативный результат:** `mp_bool`.
 
-**Форма вызова [`mp_isodd`](../number.lm2#L1626):**
+**Форма вызова [`mp_isodd`](../number.lm2#L2968):**
 
 ```lm2
 number\bigint\libtommath\isodd(input_a)
@@ -2120,8 +2226,8 @@ number\bigint\libtommath\isodd(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `n` | `@const_mp_int` | — |
 | `c` | `@int` | — |
 
 ```c
@@ -2130,7 +2236,7 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 
 вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
 
-**Native result:** `MP_DEPRECATED ( mp_kronecker ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_kronecker ) mp_err`.
 
 **Форма вызова `mp_jacobi`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2144,9 +2250,11 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `p` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+| `p` | `@const_mp_int` | — |
 | `c` | `@int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
@@ -2158,9 +2266,9 @@ mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 
 {cohen2013course, title={Курс вычислительной алгебраической теории чисел}, автор={Коэн, Анри}, том={138}, год={2013}, издатель={Springer Science \& Business Media} }
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_kronecker`](../number.lm2#L1796):**
+**Форма вызова [`mp_kronecker`](../number.lm2#L1977):**
 
 ```lm2
 number\bigint\libtommath\kronecker(input_a input_p input_c)
@@ -2178,9 +2286,11 @@ number\bigint\libtommath\kronecker(input_a input_p input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2190,9 +2300,9 @@ c = [a, b] или (a*b)/(a, b)
 
 вычисляет наименьшее общее кратное как |a*b|/(a, b)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_lcm`](../number.lm2#L1920):**
+**Форма вызова [`mp_lcm`](../number.lm2#L2047):**
 
 ```lm2
 number\bigint\libtommath\lcm(input_a input_b input_c)
@@ -2210,9 +2320,11 @@ number\bigint\libtommath\lcm(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `base` | `int` | — |
 | `c` | `@int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
@@ -2220,9 +2332,9 @@ mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
 
 integer логарифм по основанию integer
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_log_n`](../number.lm2#L2187):**
+**Форма вызова [`mp_log_n`](../number.lm2#L1721):**
 
 ```lm2
 number\bigint\libtommath\log_n(input_a input_base input_c)
@@ -2240,15 +2352,15 @@ number\bigint\libtommath\log_n(input_a input_base input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `base` | `c.uint32_t` | — |
-| `c` | `@c.uint32_t` | — |
+| `a` | `@const_mp_int` | — |
+| `base` | `uint32_t` | — |
+| `c` | `@uint32_t` | — |
 
 ```c
 MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base , uint32_t * c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_log_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_log_n ) mp_err`.
 
 **Форма вызова `mp_log_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2264,8 +2376,10 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
@@ -2275,9 +2389,9 @@ mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 
 сдвиг влево на определенное количество цифр
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_lshd`](../number.lm2#L2766):**
+**Форма вызова [`mp_lshd`](../number.lm2#L2433):**
 
 ```lm2
 number\bigint\libtommath\lshd(input_a input_b)
@@ -2295,9 +2409,11 @@ number\bigint\libtommath\lshd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2307,9 +2423,9 @@ c = a mod b, 0 <= c < b
 
 c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mod`](../number.lm2#L1928):**
+**Форма вызова [`mp_mod`](../number.lm2#L2055):**
 
 ```lm2
 number\bigint\libtommath\mod(input_a input_b input_c)
@@ -2327,9 +2443,11 @@ number\bigint\libtommath\mod(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2339,9 +2457,9 @@ c = мод 2**b
 
 вычислить значение мод. 2**b
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mod_2d`](../number.lm2#L2131):**
+**Форма вызова [`mp_mod_2d`](../number.lm2#L1775):**
 
 ```lm2
 number\bigint\libtommath\mod_2d(input_a input_b input_c)
@@ -2359,9 +2477,11 @@ number\bigint\libtommath\mod_2d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
@@ -2369,9 +2489,9 @@ mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
 
 c = a mod b, 0 <= c < b
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mod_d`](../number.lm2#L2046):**
+**Форма вызова [`mp_mod_d`](../number.lm2#L1844):**
 
 ```lm2
 number\bigint\libtommath\mod_d(input_a input_b input_c)
@@ -2389,8 +2509,10 @@ number\bigint\libtommath\mod_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
@@ -2402,9 +2524,9 @@ mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
 
 method немного модифицирован для безусловного сдвига B чуть ниже ведущего bit b.  Это экономит много прецизионного переключения передач.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_montgomery_calc_normalization`](../number.lm2#L2493):**
+**Форма вызова [`mp_montgomery_calc_normalization`](../number.lm2#L2608):**
 
 ```lm2
 number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
@@ -2422,9 +2544,11 @@ number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `rho` | `c.mp_digit` | — |
+| `x` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `rho` | `mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_WUR
@@ -2434,9 +2558,9 @@ mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_
 
 вычисляет xR**-1 == x (модуль N) с помощью сокращения Монтгомери
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_montgomery_reduce`](../number.lm2#L2558):**
+**Форма вызова [`mp_montgomery_reduce`](../number.lm2#L2644):**
 
 ```lm2
 number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
@@ -2454,8 +2578,10 @@ number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `rho` | `@c.mp_digit` | — |
+| `n` | `@const_mp_int` | — |
+| `rho` | `@mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
@@ -2465,9 +2591,9 @@ mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 
 настраивает функцию сокращения Монтгомери
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_montgomery_setup`](../number.lm2#L2275):**
+**Форма вызова [`mp_montgomery_setup`](../number.lm2#L2219):**
 
 ```lm2
 number\bigint\libtommath\montgomery_setup(input_n input_rho)
@@ -2485,9 +2611,11 @@ number\bigint\libtommath\montgomery_setup(input_n input_rho)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2497,9 +2625,9 @@ mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 умножение высокого уровня (обрабатывает знак)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mul`](../number.lm2#L1936):**
+**Форма вызова [`mp_mul`](../number.lm2#L2063):**
 
 ```lm2
 number\bigint\libtommath\mul(input_a input_b input_c)
@@ -2517,8 +2645,10 @@ number\bigint\libtommath\mul(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2526,9 +2656,9 @@ mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
 
 б = а*2
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mul_2`](../number.lm2#L2316):**
+**Форма вызова [`mp_mul_2`](../number.lm2#L2260):**
 
 ```lm2
 number\bigint\libtommath\mul_2(input_a input_b)
@@ -2546,9 +2676,11 @@ number\bigint\libtommath\mul_2(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -2558,9 +2690,9 @@ c = a * 2**b, реализовано как c = a << b
 
 сдвиг влево на определенное количество bit
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mul_2d`](../number.lm2#L2139):**
+**Форма вызова [`mp_mul_2d`](../number.lm2#L1783):**
 
 ```lm2
 number\bigint\libtommath\mul_2d(input_a input_b input_c)
@@ -2578,9 +2710,11 @@ number\bigint\libtommath\mul_2d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -2590,9 +2724,9 @@ mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 умножить на цифру
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mul_d`](../number.lm2#L2069):**
+**Форма вызова [`mp_mul_d`](../number.lm2#L1867):**
 
 ```lm2
 number\bigint\libtommath\mul_d(input_a input_b input_c)
@@ -2610,10 +2744,12 @@ number\bigint\libtommath\mul_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -2621,9 +2757,9 @@ mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 d = a * b (модуль c)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_mulmod`](../number.lm2#L1838):**
+**Форма вызова [`mp_mulmod`](../number.lm2#L1953):**
 
 ```lm2
 number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
@@ -2641,15 +2777,15 @@ number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
 **Форма вызова `mp_n_root`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2665,16 +2801,16 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root ( const mp_int * a , mp_digit b , m
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
 | `fast` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b , mp_int * c , int fast ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
 **Форма вызова `mp_n_root_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2690,8 +2826,10 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
@@ -2699,9 +2837,9 @@ mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
 
 б = -а
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_neg`](../number.lm2#L2323):**
+**Форма вызова [`mp_neg`](../number.lm2#L2267):**
 
 ```lm2
 number\bigint\libtommath\neg(input_a input_b)
@@ -2719,9 +2857,11 @@ number\bigint\libtommath\neg(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -2729,9 +2869,9 @@ mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 два дополнения или
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_or`](../number.lm2#L1944):**
+**Форма вызова [`mp_or`](../number.lm2#L2071):**
 
 ```lm2
 number\bigint\libtommath\or(input_a input_b input_c)
@@ -2752,11 +2892,13 @@ number\bigint\libtommath\or(input_a input_b input_c)
 | `rop` | `@` | — |
 | `maxcount` | `size_t` | — |
 | `written` | `@size_t` | — |
-| `order` | `c.mp_order` | — |
+| `order` | `mp_order` | — |
 | `size` | `size_t` | — |
-| `endian` | `c.mp_endian` | — |
+| `endian` | `mp_endian` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `op` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order order , size_t size , mp_endian endian , size_t nails , const mp_int * op ) MP_WUR
@@ -2764,9 +2906,9 @@ mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order orde
 
 на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_pack`](../number.lm2#L2413):**
+**Форма вызова [`mp_pack`](../number.lm2#L1692):**
 
 ```lm2
 number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
@@ -2784,9 +2926,11 @@ number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `nails` | `size_t` | — |
 | `size` | `size_t` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
@@ -2794,9 +2938,9 @@ size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
 
 упаковать двоичные данные
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mp_pack_count`](../number.lm2#L2388):**
+**Форма вызова [`mp_pack_count`](../number.lm2#L2339):**
 
 ```lm2
 number\bigint\libtommath\pack_count(input_a input_nails input_size)
@@ -2814,9 +2958,11 @@ number\bigint\libtommath\pack_count(input_a input_nails input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2830,9 +2976,9 @@ mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result 
 
 Устанавливает результат в 1, если сравнение выполнено, или в ноль в противном случае.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_fermat`](../number.lm2#L1773):**
+**Форма вызова [`mp_prime_fermat`](../number.lm2#L1992):**
 
 ```lm2
 number\bigint\libtommath\prime_fermat(input_a input_b input_result)
@@ -2850,8 +2996,10 @@ number\bigint\libtommath\prime_fermat(input_a input_b input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `N` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `N` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_WUR
@@ -2863,9 +3011,9 @@ mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_W
 TODO: Оба значения меньше N^(1/4),  пришлось бы использовать вместо a bigint, но любые числа, превышающие примерно 120, уже настолько редки, что их можно игнорировать и все еще получают достаточно псевдопростых чисел.
 Но это по-прежнему ограничение набора доступных псевдопростых чисел, что делает эту реализацию менее безопасной при автономном использовании.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_frobenius_underwood`](../number.lm2#L2215):**
+**Форма вызова [`mp_prime_frobenius_underwood`](../number.lm2#L2159):**
 
 ```lm2
 number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
@@ -2883,8 +3031,8 @@ number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
 
 ```c
 MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -2892,7 +3040,7 @@ MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int 
 
 result=1, если a делится на одно из первых простых чисел PRIME_SIZE
 
-**Native result:** `MP_DEPRECATED ( mp_prime_is_prime ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_prime_is_prime ) mp_err`.
 
 **Форма вызова `mp_prime_is_divisible`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -2906,9 +3054,11 @@ result=1, если a делится на одно из первых просты
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `t` | `int` | — |
-| `result` | `@c.mp_bool` | — |
+| `result` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
@@ -2918,9 +3068,9 @@ mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 
 Устанавливает результат в 1, если вероятно простое число, 0 в противном случае.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_is_prime`](../number.lm2#L2108):**
+**Форма вызова [`mp_prime_is_prime`](../number.lm2#L1752):**
 
 ```lm2
 number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
@@ -2938,9 +3088,11 @@ number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
@@ -2953,9 +3105,9 @@ mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * r
 Устанавливает результат 0, если он определенно составной, или 1, если он, вероятно, простой.
 В случайном порядке вероятность ошибки не превышает 1/4 , а зачастую и намного ниже.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_miller_rabin`](../number.lm2#L1781):**
+**Форма вызова [`mp_prime_miller_rabin`](../number.lm2#L2000):**
 
 ```lm2
 number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
@@ -2973,9 +3125,11 @@ number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `bbs_style` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
@@ -2985,9 +3139,9 @@ mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
 
 bbs_style = 1  означает, что штрих должен соответствовать модулю 3 4.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_next_prime`](../number.lm2#L2799):**
+**Форма вызова [`mp_prime_next_prime`](../number.lm2#L2510):**
 
 ```lm2
 number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
@@ -3007,6 +3161,8 @@ number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 |---|---|---|
 | `size` | `int` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int mp_prime_rabin_miller_trials ( int size ) MP_WUR
 ```
@@ -3015,7 +3171,7 @@ int mp_prime_rabin_miller_trials ( int size ) MP_WUR
 
 возвращает количество попыток RM, необходимых для заданного размера bit.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Пример LMX:**
 
@@ -3025,7 +3181,7 @@ number\bigint\libtommath\prime_rabin_miller_trials(2048)
 
 Пример из справки компонента, составленный по исходникам. Ожидаемый результат: 6. Пример не запускался (NOT_RUN).
 
-**Форма вызова [`mp_prime_rabin_miller_trials`](../number.lm2#L1741):**
+**Форма вызова [`mp_prime_rabin_miller_trials`](../number.lm2#L1667):**
 
 ```lm2
 number\bigint\libtommath\prime_rabin_miller_trials(input_size)
@@ -3043,18 +3199,20 @@ number\bigint\libtommath\prime_rabin_miller_trials(input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `size` | `int` | — |
 | `flags` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_rand ( mp_int * a , int t , int size , int flags ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_rand`](../number.lm2#L2815):**
+**Форма вызова [`mp_prime_rand`](../number.lm2#L2526):**
 
 ```lm2
 number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
@@ -3074,11 +3232,11 @@ number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `t` | `int` | — |
 | `size` | `int` | — |
 | `flags` | `int` | — |
-| `cb` | `c.private_mp_prime_callback` | — |
+| `cb` | `private_mp_prime_callback` | — |
 | `dat` | `@` | — |
 
 ```c
@@ -3095,7 +3253,7 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 Вам необходимо предоставить callback, который заполняет buffer случайными byte.  "dat" — это parameter, который вы можете передать callback (например, состояние или что-то в этом роде).  Эта function сама не использует "dat", поэтому она может быть NULL.
 
-**Native result:** `MP_DEPRECATED ( mp_prime_rand ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_prime_rand ) mp_err`.
 
 **Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3109,8 +3267,10 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `result` | `@c.mp_bool` | — |
+| `a` | `@const_mp_int` | — |
+| `result` | `@mp_bool` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) MP_WUR
@@ -3118,9 +3278,9 @@ mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) M
 
 выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2227):**
+**Форма вызова [`mp_prime_strong_lucas_selfridge`](../number.lm2#L2171):**
 
 ```lm2
 number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
@@ -3138,9 +3298,11 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `radix` | `int` | — |
 | `size` | `@int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
@@ -3148,9 +3310,9 @@ mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
 
 возвращает размер представления ASCII
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_radix_size`](../number.lm2#L2201):**
+**Форма вызова [`mp_radix_size`](../number.lm2#L1735):**
 
 ```lm2
 number\bigint\libtommath\radix_size(input_a input_radix input_size)
@@ -3168,8 +3330,10 @@ number\bigint\libtommath\radix_size(input_a input_radix input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `digits` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
@@ -3177,9 +3341,9 @@ mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
 
 создает псевдослучайный mp_int заданного размера
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_rand`](../number.lm2#L2735):**
+**Форма вызова [`mp_rand`](../number.lm2#L2402):**
 
 ```lm2
 number\bigint\libtommath\rand(input_a input_digits)
@@ -3197,7 +3361,7 @@ number\bigint\libtommath\rand(input_a input_digits)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.mp_digit` | — |
+| `r` | `@mp_digit` | — |
 
 ```c
 MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
@@ -3205,7 +3369,7 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 
 создает псевдослучайный маленький int заданного размера
 
-**Native result:** `MP_DEPRECATED ( mp_rand ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_rand ) mp_err`.
 
 **Форма вызова `mp_rand_digit`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3219,7 +3383,7 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `source` | `c.lmx_base_libtommath_mp_err_void_out_size_t_size_257cf2d136` | — |
+| `source` | `mp_rand_source_source_callback` | — |
 
 ```c
 void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
@@ -3227,9 +3391,9 @@ void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
 
 использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_rand_source`](../number.lm2#L1565):**
+**Форма вызова [`mp_rand_source`](../number.lm2#L2880):**
 
 ```lm2
 number\bigint\libtommath\rand_source(input_source)
@@ -3247,9 +3411,11 @@ number\bigint\libtommath\rand_source(input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `str` | `c.lmx_base_libtommath_readonly_char_79fef0e48a` | — |
+| `a` | `@mp_int` | — |
+| `str` | `const_char_ptr` | — |
 | `radix` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
@@ -3257,9 +3423,9 @@ mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
 
 прочитать string [ASCII] в заданном основании
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_read_radix`](../number.lm2#L2472):**
+**Форма вызова [`mp_read_radix`](../number.lm2#L2354):**
 
 ```lm2
 number\bigint\libtommath\read_radix(input_a input_str input_radix)
@@ -3277,15 +3443,15 @@ number\bigint\libtommath\read_radix(input_a input_str input_radix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `b` | `const_uchar_ptr` | — |
 | `c` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_from_sbin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_from_sbin ) mp_err`.
 
 **Форма вызова `mp_read_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3301,15 +3467,15 @@ MP_DEPRECATED ( mp_from_sbin ) mp_err mp_read_signed_bin ( mp_int * a , const un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_unsigned_char_7954781a43` | — |
+| `a` | `@mp_int` | — |
+| `b` | `const_uchar_ptr` | — |
 | `c` | `int` | — |
 
 ```c
 MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const unsigned char * b , int c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_from_ubin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_from_ubin ) mp_err`.
 
 **Форма вызова `mp_read_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3325,9 +3491,11 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `@c.mp_int` | — |
-| `m` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `mu` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `x` | `@mp_int` | — |
+| `m` | `@const_mp_int` | — |
+| `mu` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
@@ -3340,9 +3508,9 @@ mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 уменьшает x по модулю m, предполагает 0 < x < m**2, mu предварительно вычисляется с помощью mp_reduce_setup.
 Из HAC стр. 604 Алгоритм 14.42
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce`](../number.lm2#L2529):**
+**Форма вызова [`mp_reduce`](../number.lm2#L2687):**
 
 ```lm2
 number\bigint\libtommath\reduce(input_x input_m input_mu)
@@ -3360,9 +3528,11 @@ number\bigint\libtommath\reduce(input_x input_m input_mu)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `d` | `mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
@@ -3372,9 +3542,9 @@ mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 
 уменьшает по модулю n, где n имеет вид 2**p - d
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce_2k`](../number.lm2#L2544):**
+**Форма вызова [`mp_reduce_2k`](../number.lm2#L2630):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k(input_a input_n input_d)
@@ -3392,9 +3562,11 @@ number\bigint\libtommath\reduce_2k(input_a input_n input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `d` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WUR
@@ -3404,9 +3576,9 @@ mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WU
 
 уменьшает по модулю n, где n имеет вид 2**p - d. Это отличается от reduce_2k, поскольку "d" может быть больше одной цифры.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce_2k_l`](../number.lm2#L2515):**
+**Форма вызова [`mp_reduce_2k_l`](../number.lm2#L2673):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
@@ -3424,8 +3596,10 @@ number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_digit` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_digit` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
@@ -3435,9 +3609,9 @@ mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 
 определяет значение настройки
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce_2k_setup`](../number.lm2#L2252):**
+**Форма вызова [`mp_reduce_2k_setup`](../number.lm2#L2196):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup(input_a input_d)
@@ -3455,8 +3629,10 @@ number\bigint\libtommath\reduce_2k_setup(input_a input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
@@ -3466,9 +3642,9 @@ mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 
 определяет значение настройки
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce_2k_setup_l`](../number.lm2#L2342):**
+**Форма вызова [`mp_reduce_2k_setup_l`](../number.lm2#L2286):**
 
 ```lm2
 number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
@@ -3486,7 +3662,9 @@ number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_bool`.
 
 ```c
 mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
@@ -3496,9 +3674,9 @@ mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 
 определяет, можно ли использовать mp_reduce_2k
 
-**Native result:** `mp_bool`.
+**Нативный результат:** `mp_bool`.
 
-**Форма вызова [`mp_reduce_is_2k`](../number.lm2#L1632):**
+**Форма вызова [`mp_reduce_is_2k`](../number.lm2#L2974):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k(input_a)
@@ -3516,7 +3694,9 @@ number\bigint\libtommath\reduce_is_2k(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_bool`.
 
 ```c
 mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
@@ -3526,9 +3706,9 @@ mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 
 определяет, можно ли использовать reduce_2k_l
 
-**Native result:** `mp_bool`.
+**Нативный результат:** `mp_bool`.
 
-**Форма вызова [`mp_reduce_is_2k_l`](../number.lm2#L1638):**
+**Форма вызова [`mp_reduce_is_2k_l`](../number.lm2#L2980):**
 
 ```lm2
 number\bigint\libtommath\reduce_is_2k_l(input_a)
@@ -3546,8 +3726,10 @@ number\bigint\libtommath\reduce_is_2k_l(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@mp_int` | — |
+| `b` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
@@ -3557,9 +3739,9 @@ mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 
 предварительно рассчитать значение, необходимое для уменьшения Барретта. Для данного модуля "b" рассчитывается значение, необходимое в "a".
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_reduce_setup`](../number.lm2#L2500):**
+**Форма вызова [`mp_reduce_setup`](../number.lm2#L2615):**
 
 ```lm2
 number\bigint\libtommath\reduce_setup(input_a input_b)
@@ -3577,9 +3759,11 @@ number\bigint\libtommath\reduce_setup(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -3595,9 +3779,9 @@ mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 Этот алгоритм использует аппроксимацию Ньютона x[i+1] = x[i] - f(x[i])/f'(x[i]), которая находит корень за время log(N), где каждый шаг включает в себя справедливый bit.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_root_n`](../number.lm2#L2147):**
+**Форма вызова [`mp_root_n`](../number.lm2#L1791):**
 
 ```lm2
 number\bigint\libtommath\root_n(input_a input_b input_c)
@@ -3615,15 +3799,15 @@ number\bigint\libtommath\root_n(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.uint32_t` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `uint32_t` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b , mp_int * c ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_root_n ) mp_err`.
 
 **Форма вызова `mp_root_u32`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3639,7 +3823,7 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `int` | — |
 
 ```c
@@ -3650,9 +3834,9 @@ void mp_rshd ( mp_int * a , int b )
 
 сдвиг вправо на определенное количество цифр
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_rshd`](../number.lm2#L2784):**
+**Форма вызова [`mp_rshd`](../number.lm2#L2451):**
 
 ```lm2
 number\bigint\libtommath\rshd(input_a input_b)
@@ -3670,7 +3854,9 @@ number\bigint\libtommath\rshd(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mp_sbin_size ( const mp_int * a ) MP_WUR
@@ -3678,9 +3864,9 @@ size_t mp_sbin_size ( const mp_int * a ) MP_WUR
 
 получить размер подписанного эквивалента
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mp_sbin_size`](../number.lm2#L1693):**
+**Форма вызова [`mp_sbin_size`](../number.lm2#L2990):**
 
 ```lm2
 number\bigint\libtommath\sbin_size(input_a)
@@ -3698,8 +3884,8 @@ number\bigint\libtommath\sbin_size(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.mp_digit` | — |
+| `a` | `@mp_int` | — |
+| `b` | `mp_digit` | — |
 
 ```c
 void mp_set ( mp_int * a , mp_digit b )
@@ -3709,9 +3895,9 @@ void mp_set ( mp_int * a , mp_digit b )
 
 установить на цифру
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set`](../number.lm2#L2664):**
+**Форма вызова [`mp_set`](../number.lm2#L2587):**
 
 ```lm2
 number\bigint\libtommath\set(input_a input_b)
@@ -3729,16 +3915,18 @@ number\bigint\libtommath\set(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 | `b` | `double` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_set_double ( mp_int * a , double b ) MP_WUR
 ```
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_set_double`](../number.lm2#L2722):**
+**Форма вызова [`mp_set_double`](../number.lm2#L2389):**
 
 ```lm2
 number\bigint\libtommath\set_double(input_a input_b)
@@ -3758,16 +3946,16 @@ number\bigint\libtommath\set_double(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int32_t` | — |
 
 ```c
 void mp_set_i32 ( mp_int * a , int32_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_i32`](../number.lm2#L2435):**
+**Форма вызова [`mp_set_i32`](../number.lm2#L2473):**
 
 ```lm2
 number\bigint\libtommath\set_i32(input_a input_b)
@@ -3787,16 +3975,16 @@ number\bigint\libtommath\set_i32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.int64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `int64_t` | — |
 
 ```c
 void mp_set_i64 ( mp_int * a , int64_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_i64`](../number.lm2#L2457):**
+**Форма вызова [`mp_set_i64`](../number.lm2#L2495):**
 
 ```lm2
 number\bigint\libtommath\set_i64(input_a input_b)
@@ -3816,14 +4004,14 @@ number\bigint\libtommath\set_i64(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
 
 **Форма вызова `mp_set_int`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3839,16 +4027,16 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_int ( mp_int * a , unsigned long b )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.long` | — |
+| `a` | `@mp_int` | — |
+| `b` | `long` | — |
 
 ```c
 void mp_set_l ( mp_int * a , long b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_l`](../number.lm2#L2640):**
+**Форма вызова [`mp_set_l`](../number.lm2#L2563):**
 
 ```lm2
 number\bigint\libtommath\set_l(input_a input_b)
@@ -3868,14 +4056,14 @@ number\bigint\libtommath\set_l(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_long_long_8df8092af5` | — |
+| `a` | `@mp_int` | — |
+| `b` | `longlong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_set_i64 ) void`.
+**Нативный результат:** `MP_DEPRECATED ( mp_set_i64 ) void`.
 
 **Форма вызова `mp_set_ll`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3891,14 +4079,14 @@ MP_DEPRECATED ( mp_set_i64 ) void mp_set_ll ( mp_int * a , long long b )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_set_ul ) mp_err`.
 
 **Форма вызова `mp_set_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3914,14 +4102,14 @@ MP_DEPRECATED ( mp_set_ul ) mp_err mp_set_long ( mp_int * a , unsigned long b )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned long long b )
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_set_ull ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_set_ull ) mp_err`.
 
 **Форма вызова `mp_set_long_long`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3937,8 +4125,8 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint32_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint32_t` | — |
 
 ```c
 void mp_set_u32 ( mp_int * a , uint32_t b )
@@ -3946,9 +4134,9 @@ void mp_set_u32 ( mp_int * a , uint32_t b )
 
 получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_u32`](../number.lm2#L2687):**
+**Форма вызова [`mp_set_u32`](../number.lm2#L2733):**
 
 ```lm2
 number\bigint\libtommath\set_u32(input_a input_b)
@@ -3966,8 +4154,8 @@ number\bigint\libtommath\set_u32(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.uint64_t` | — |
+| `a` | `@mp_int` | — |
+| `b` | `uint64_t` | — |
 
 ```c
 void mp_set_u64 ( mp_int * a , uint64_t b )
@@ -3975,9 +4163,9 @@ void mp_set_u64 ( mp_int * a , uint64_t b )
 
 получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_u64`](../number.lm2#L2710):**
+**Форма вызова [`mp_set_u64`](../number.lm2#L2756):**
 
 ```lm2
 number\bigint\libtommath\set_u64(input_a input_b)
@@ -3995,8 +4183,8 @@ number\bigint\libtommath\set_u64(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_9ce26f1bc0` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulong` | — |
 
 ```c
 void mp_set_ul ( mp_int * a , unsigned long b )
@@ -4004,9 +4192,9 @@ void mp_set_ul ( mp_int * a , unsigned long b )
 
 получить integer, установить integer (длинное без знака)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_set_ul`](../number.lm2#L2618):**
+**Форма вызова [`mp_set_ul`](../number.lm2#L2779):**
 
 ```lm2
 number\bigint\libtommath\set_ul(input_a input_b)
@@ -4024,8 +4212,8 @@ number\bigint\libtommath\set_ul(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_long_long_d8afbcec8b` | — |
+| `a` | `@mp_int` | — |
+| `b` | `ulonglong` | — |
 
 ```c
 MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )
@@ -4033,7 +4221,7 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 
 получить integer, установить integer (длинное без знака)
 
-**Native result:** `MP_DEPRECATED ( mp_set_u64 ) void`.
+**Нативный результат:** `MP_DEPRECATED ( mp_set_u64 ) void`.
 
 **Форма вызова `mp_set_ull`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4047,7 +4235,9 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_shrink ( mp_int * a ) MP_WUR
@@ -4057,9 +4247,9 @@ mp_err mp_shrink ( mp_int * a ) MP_WUR
 
 уменьшить величину
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_shrink`](../number.lm2#L2882):**
+**Форма вызова [`mp_shrink`](../number.lm2#L3072):**
 
 ```lm2
 number\bigint\libtommath\shrink(input_a)
@@ -4077,13 +4267,13 @@ number\bigint\libtommath\shrink(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_sbin_size ) int`.
+**Нативный результат:** `MP_DEPRECATED ( mp_sbin_size ) int`.
 
 **Форма вызова `mp_signed_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4099,9 +4289,11 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4109,9 +4301,9 @@ mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 сдвиг вправо на определенное количество bit с расширением знака
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_signed_rsh`](../number.lm2#L2155):**
+**Форма вызова [`mp_signed_rsh`](../number.lm2#L1799):**
 
 ```lm2
 number\bigint\libtommath\signed_rsh(input_a input_b input_c)
@@ -4129,8 +4321,10 @@ number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
@@ -4140,9 +4334,9 @@ mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 
 вычисляет b = a*a
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sqr`](../number.lm2#L2330):**
+**Форма вызова [`mp_sqr`](../number.lm2#L2274):**
 
 ```lm2
 number\bigint\libtommath\sqr(input_a input_b)
@@ -4160,9 +4354,11 @@ number\bigint\libtommath\sqr(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4170,9 +4366,9 @@ mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 с = а * а (мод b)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sqrmod`](../number.lm2#L1952):**
+**Форма вызова [`mp_sqrmod`](../number.lm2#L2079):**
 
 ```lm2
 number\bigint\libtommath\sqrmod(input_a input_b input_c)
@@ -4190,8 +4386,10 @@ number\bigint\libtommath\sqrmod(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_int` | — |
+| `arg` | `@const_mp_int` | — |
+| `ret` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
@@ -4201,9 +4399,9 @@ mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 
 эта function менее универсальна, чем mp_n_root, проще и быстрее.
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sqrt`](../number.lm2#L2354):**
+**Форма вызова [`mp_sqrt`](../number.lm2#L2298):**
 
 ```lm2
 number\bigint\libtommath\sqrt(input_arg input_ret)
@@ -4221,9 +4419,11 @@ number\bigint\libtommath\sqrt(input_arg input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `n` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `prime` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `ret` | `@c.mp_int` | — |
+| `n` | `@const_mp_int` | — |
+| `prime` | `@const_mp_int` | — |
+| `ret` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret ) MP_WUR
@@ -4234,9 +4434,9 @@ mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret
 Алгоритм Тонелли-Шанкса https://en.wikipedia.org/wiki/Tonelli%E2%80%93Shanks_algorithm
 https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sqrtmod_prime`](../number.lm2#L1982):**
+**Форма вызова [`mp_sqrtmod_prime`](../number.lm2#L2109):**
 
 ```lm2
 number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
@@ -4254,9 +4454,11 @@ number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4266,9 +4468,9 @@ mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 вычитание высокого уровня (обрабатывает знаки)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sub`](../number.lm2#L1960):**
+**Форма вызова [`mp_sub`](../number.lm2#L2087):**
 
 ```lm2
 number\bigint\libtommath\sub(input_a input_b input_c)
@@ -4286,9 +4488,11 @@ number\bigint\libtommath\sub(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.mp_digit` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `mp_digit` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
@@ -4298,9 +4502,9 @@ mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 
 вычитание одной цифры
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_sub_d`](../number.lm2#L2077):**
+**Форма вызова [`mp_sub_d`](../number.lm2#L1875):**
 
 ```lm2
 number\bigint\libtommath\sub_d(input_a input_b input_c)
@@ -4318,10 +4522,12 @@ number\bigint\libtommath\sub_d(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `d` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@const_mp_int` | — |
+| `d` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
@@ -4329,9 +4535,9 @@ mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_i
 
 d = a - b (по модулю c)
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_submod`](../number.lm2#L1847):**
+**Форма вызова [`mp_submod`](../number.lm2#L1962):**
 
 ```lm2
 number\bigint\libtommath\submod(input_a input_b input_c input_d)
@@ -4349,9 +4555,9 @@ number\bigint\libtommath\submod(input_a input_b input_c input_d)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4359,7 +4565,7 @@ MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b 
 
 c = a AND b (двоичное дополнение)
 
-**Native result:** `MP_DEPRECATED ( mp_and ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_and ) mp_err`.
 
 **Форма вызова `mp_tc_and`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4373,9 +4579,9 @@ c = a AND b (двоичное дополнение)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `b` | `int` | — |
-| `c` | `@c.mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
@@ -4383,7 +4589,7 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 
 сдвиг вправо с расширением знака
 
-**Native result:** `MP_DEPRECATED ( mp_signed_rsh ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_signed_rsh ) mp_err`.
 
 **Форма вызова `mp_tc_div_2d`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4397,9 +4603,9 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4407,7 +4613,7 @@ MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , 
 
 c = a OR b (двоичное дополнение)
 
-**Native result:** `MP_DEPRECATED ( mp_or ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_or ) mp_err`.
 
 **Форма вызова `mp_tc_or`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4421,9 +4627,9 @@ c = a OR b (двоичное дополнение)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4431,7 +4637,7 @@ MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b 
 
 c = a XOR b (двоичное дополнение)
 
-**Native result:** `MP_DEPRECATED ( mp_xor ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_xor ) mp_err`.
 
 **Форма вызова `mp_tc_xor`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4445,11 +4651,13 @@ c = a XOR b (двоичное дополнение)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
 | `radix` | `int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * written , int radix ) MP_WUR
@@ -4459,9 +4667,9 @@ mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * wr
 
 Хранит до символов "size - 1" и всегда byte NULL, помещает количество записанных символов, включая '\0', в "written".
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_to_radix`](../number.lm2#L2373):**
+**Форма вызова [`mp_to_radix`](../number.lm2#L1911):**
 
 ```lm2
 number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
@@ -4479,10 +4687,12 @@ number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `buf` | `@uchar` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4490,9 +4700,9 @@ mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 хранить в подписанном format [big endian]
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_to_sbin`](../number.lm2#L1864):**
+**Форма вызова [`mp_to_sbin`](../number.lm2#L2315):**
 
 ```lm2
 number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
@@ -4510,14 +4720,14 @@ number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsigned char * b ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
 
 **Форма вызова `mp_to_signed_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4533,15 +4743,15 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin ( const mp_int * a , unsign
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
-| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
+| `outlen` | `@ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_sbin ) mp_err`.
 
 **Форма вызова `mp_to_signed_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4557,10 +4767,12 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `buf` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `buf` | `@uchar` | — |
 | `maxlen` | `size_t` | — |
 | `written` | `@size_t` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
@@ -4568,9 +4780,9 @@ mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , siz
 
 хранить в unsigned format [с прямым порядком байтов]
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_to_ubin`](../number.lm2#L1873):**
+**Форма вызова [`mp_to_ubin`](../number.lm2#L2324):**
 
 ```lm2
 number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
@@ -4588,14 +4800,14 @@ number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsigned char * b ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
 
 **Форма вызова `mp_to_unsigned_bin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4611,15 +4823,15 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin ( const mp_int * a , unsi
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_unsigned_char_6c4477d5d9` | — |
-| `outlen` | `c.lmx_base_libtommath_unsigned_long_4342aa1d40` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@uchar` | — |
+| `outlen` | `@ulong` | — |
 
 ```c
 MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , unsigned char * b , unsigned long * outlen ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_ubin ) mp_err`.
 
 **Форма вызова `mp_to_unsigned_bin_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4635,7 +4847,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , un
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `radix` | `int` | — |
 
@@ -4643,7 +4855,7 @@ MP_DEPRECATED ( mp_to_ubin ) mp_err mp_to_unsigned_bin_n ( const mp_int * a , un
 MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str , int radix ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
 
 **Форма вызова `mp_toradix`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4659,7 +4871,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 | `str` | `@char` | — |
 | `radix` | `int` | — |
 | `maxlen` | `int` | — |
@@ -4668,7 +4880,7 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix ( const mp_int * a , char * str 
 MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * str , int radix , int maxlen ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
+**Нативный результат:** `MP_DEPRECATED ( mp_to_radix ) mp_err`.
 
 **Форма вызова `mp_toradix_n`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4684,7 +4896,9 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
+
+**Тип результата LMX:** `size_t`.
 
 ```c
 size_t mp_ubin_size ( const mp_int * a ) MP_WUR
@@ -4692,9 +4906,9 @@ size_t mp_ubin_size ( const mp_int * a ) MP_WUR
 
 получить размер unsigned эквивалента
 
-**Native result:** `size_t`.
+**Нативный результат:** `size_t`.
 
-**Форма вызова [`mp_ubin_size`](../number.lm2#L1699):**
+**Форма вызова [`mp_ubin_size`](../number.lm2#L2996):**
 
 ```lm2
 number\bigint\libtommath\ubin_size(input_a)
@@ -4712,13 +4926,15 @@ number\bigint\libtommath\ubin_size(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rop` | `@c.mp_int` | — |
+| `rop` | `@mp_int` | — |
 | `count` | `size_t` | — |
-| `order` | `c.mp_order` | — |
+| `order` | `mp_order` | — |
 | `size` | `size_t` | — |
-| `endian` | `c.mp_endian` | — |
+| `endian` | `mp_endian` | — |
 | `nails` | `size_t` | — |
-| `op` | `c.lmx_base_libtommath_readonly_void_00d8f63b14` | — |
+| `op` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , mp_endian endian , size_t nails , const void * op ) MP_WUR
@@ -4729,9 +4945,9 @@ mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , 
 на основе GMP mpz_import.
 см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_unpack`](../number.lm2#L2853):**
+**Форма вызова [`mp_unpack`](../number.lm2#L2710):**
 
 ```lm2
 number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
@@ -4749,13 +4965,13 @@ number\bigint\libtommath\unpack(input_rop input_count input_order input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
+| `a` | `@const_mp_int` | — |
 
 ```c
 MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_WUR
 ```
 
-**Native result:** `MP_DEPRECATED ( mp_ubin_size ) int`.
+**Нативный результат:** `MP_DEPRECATED ( mp_ubin_size ) int`.
 
 **Форма вызова `mp_unsigned_bin_size`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -4771,9 +4987,11 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `b` | `c.lmx_base_libtommath_readonly_mp_int_3872eeb140` | — |
-| `c` | `@c.mp_int` | — |
+| `a` | `@const_mp_int` | — |
+| `b` | `@const_mp_int` | — |
+| `c` | `@mp_int` | — |
+
+**Тип результата LMX:** `mp_err`.
 
 ```c
 mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
@@ -4781,9 +4999,9 @@ mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 
 два дополнения XOR
 
-**Native result:** `mp_err`.
+**Нативный результат:** `mp_err`.
 
-**Форма вызова [`mp_xor`](../number.lm2#L1968):**
+**Форма вызова [`mp_xor`](../number.lm2#L2095):**
 
 ```lm2
 number\bigint\libtommath\xor(input_a input_b input_c)
@@ -4801,7 +5019,7 @@ number\bigint\libtommath\xor(input_a input_b input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.mp_int` | — |
+| `a` | `@mp_int` | — |
 
 ```c
 void mp_zero ( mp_int * a )
@@ -4809,9 +5027,9 @@ void mp_zero ( mp_int * a )
 
 установить на ноль
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mp_zero`](../number.lm2#L2903):**
+**Форма вызова [`mp_zero`](../number.lm2#L3093):**
 
 ```lm2
 number\bigint\libtommath\zero(input_a)

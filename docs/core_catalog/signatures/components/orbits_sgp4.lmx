@@ -3,35 +3,35 @@
 
 C99Signatures_orbits_sgp4:
     Facades:
-        dpper :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
-        dscom :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
-        dsinit :: orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void
-        dspace :: orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void
-        getRV :: orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void
-        getRVForDate :: orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void
-        getgravconst :: orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void
+        dpper :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        dscom :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        dsinit :: orbit\sgp4\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void
+        dspace :: orbit\sgp4\mixed_double_ref_ElsetRec\tc_rec_to_void
+        getRV :: orbit\sgp4\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void
+        getRVForDate :: orbit\sgp4\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void
+        getgravconst :: orbit\sgp4\mixed_int_ref_ElsetRec\whichconst_rec_to_void
         gstime :: orbit\sgp4\double\jdut1
-        initl :: orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void
+        initl :: orbit\sgp4\mixed_double_ref_ElsetRec\epoch_rec_to_void
         jday :: orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
-        parseEpoch :: orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long
-        parseLines :: orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void
-        sgp4 :: orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool
-        sgp4init :: orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool
+        parseEpoch :: orbit\sgp4\mixed_ref_ElsetRec_ref_char\rec_str_to_long
+        parseLines :: orbit\sgp4\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        sgp4 :: orbit\sgp4\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool
+        sgp4init :: orbit\sgp4\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool
     Native:
-        dpper :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_70c1d4aada12\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
-        dscom :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_c_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
-        dsinit :: orbit\sgp4\mixed_double_double_ref_c_ElsetRec\tc_xpidot_rec_to_void
-        dspace :: orbit\sgp4\mixed_double_ref_c_ElsetRec\tc_rec_to_void
-        getRV :: orbit\sgp4\mixed_ref_c_TLE_double_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_3612ac45e0f5\tle_minutesAfterEpoch_r_v_to_void
-        getRVForDate :: orbit\sgp4\mixed_ref_c_TLE_c_long_c_lmx_orbits_sgp4_double_3_a5a19cfc72_c_lmx_o_9ae22e06fc7b\tle_millisSince1970_r_v_to_void
-        getgravconst :: orbit\sgp4\mixed_int_ref_c_ElsetRec\whichconst_rec_to_void
+        dpper :: orbit\sgp4\mixed_double_double_double_double_double_double_double_double_double_e2950d4f8855\e3_ee2_peo_pgho_pho_pinco_plo_se2_se3_sgh2_sgh3_sgh4_sh2_sh3_si2_si3_2f6b38ea2cdf
+        dscom :: orbit\sgp4\mixed_double_double_double_double_double_double_double_ref_ElsetRec\epoch_ep_argpp_tc_inclp_nodep_np_rec_to_void
+        dsinit :: orbit\sgp4\mixed_double_double_ref_ElsetRec\tc_xpidot_rec_to_void
+        dspace :: orbit\sgp4\mixed_double_ref_ElsetRec\tc_rec_to_void
+        getRV :: orbit\sgp4\mixed_ref_TLE_double_double_array_3_parameter_double_array_3_parameter\tle_minutesAfterEpoch_r_v_to_void
+        getRVForDate :: orbit\sgp4\mixed_ref_TLE_long_double_array_3_parameter_double_array_3_parameter\tle_millisSince1970_r_v_to_void
+        getgravconst :: orbit\sgp4\mixed_int_ref_ElsetRec\whichconst_rec_to_void
         gstime :: orbit\sgp4\double\jdut1
-        initl :: orbit\sgp4\mixed_double_ref_c_ElsetRec\epoch_rec_to_void
+        initl :: orbit\sgp4\mixed_double_ref_ElsetRec\epoch_rec_to_void
         jday :: orbit\sgp4\mixed_int_int_int_int_int_double_ref_double_ref_double\year_mon_day_hr_minute_sec_jd_jdfrac_to_void
-        parseEpoch :: orbit\sgp4\mixed_ref_c_ElsetRec_ref_char\rec_str_to_c_long
-        parseLines :: orbit\sgp4\mixed_ref_c_TLE_ref_char_ref_char\tle_line1_line2_to_void
-        sgp4 :: orbit\sgp4\mixed_ref_c_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_c_bool
-        sgp4init :: orbit\sgp4\mixed_char_ref_c_ElsetRec\opsmode_satrec_to_c_bool
+        parseEpoch :: orbit\sgp4\mixed_ref_ElsetRec_ref_char\rec_str_to_long
+        parseLines :: orbit\sgp4\mixed_ref_TLE_ref_char_ref_char\tle_line1_line2_to_void
+        sgp4 :: orbit\sgp4\mixed_ref_ElsetRec_double_ref_double_ref_double\satrec_tsince_r_v_to_native_bool
+        sgp4init :: orbit\sgp4\mixed_char_ref_ElsetRec\opsmode_satrec_to_native_bool
 
 C99SignatureIndex_orbits_sgp4:
     []char: format "lmx.named-c-contracts.v1"

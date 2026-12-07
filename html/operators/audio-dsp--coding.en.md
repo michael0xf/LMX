@@ -12,7 +12,7 @@ CRC provides an integrity check, FEC adds redundancy for error correction, and i
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 <a id="purpose-coding"></a>
 ## Coding and error detection
@@ -30,11 +30,11 @@ Encode bit sequences and detect or correct errors.
 | `_sym_in_bps`, `_sym_out_bps`, `_bps`, `_num_written` | Symbol bit widths before/after conversion and destination for the actual symbol count written. |
 | `_soft_bits`, `_k` | Soft decisions for individual bits and their count. |
 
-- [`audio\dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L30692)
+- [`audio\dsp\count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L33355)
 
   useful functions
 
-  **Call shape [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L30692):**
+  **Call shape [`count_bit_errors`](../../docs/core_catalog/bindings/audio.lm2#L33355):**
 
   ```lm2
   audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
@@ -46,11 +46,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_acf312a785bf6c40).
 
-- [`audio\dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L18341)
+- [`audio\dsp\count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L23117)
 
   counts the number of different bits between two arrays of symbols
 
-  **Call shape [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L18341):**
+  **Call shape [`count_bit_errors_array`](../../docs/core_catalog/bindings/audio.lm2#L23117):**
 
   ```lm2
   audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
@@ -62,11 +62,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9c1af902dcf5c113).
 
-- [`audio\dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L30823)
+- [`audio\dsp\gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L33486)
 
   converts a gray-encoded symbol to binary-coded decimal (BCD)
 
-  **Call shape [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L30823):**
+  **Call shape [`gray_decode`](../../docs/core_catalog/bindings/audio.lm2#L33486):**
 
   ```lm2
   audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
@@ -78,11 +78,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_375fed7186eb2e22).
 
-- [`audio\dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L30829)
+- [`audio\dsp\gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L33492)
 
   converts binary-coded decimal (BCD) to gray, ensuring successive values differ by exactly one bit
 
-  **Call shape [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L30829):**
+  **Call shape [`gray_encode`](../../docs/core_catalog/bindings/audio.lm2#L33492):**
 
   ```lm2
   audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
@@ -94,11 +94,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e19bfb890fdf4c9).
 
-- [`audio\dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L30737)
+- [`audio\dsp\liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L33400)
 
   Count leading zeros in an integer
 
-  **Call shape [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L30737):**
+  **Call shape [`liquid_count_leading_zeros`](../../docs/core_catalog/bindings/audio.lm2#L33400):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
@@ -110,11 +110,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb2c955176b6a233).
 
-- [`audio\dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L30743)
+- [`audio\dsp\liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L33406)
 
   Count the number of ones in an integer (native length)
 
-  **Call shape [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L30743):**
+  **Call shape [`liquid_count_ones`](../../docs/core_catalog/bindings/audio.lm2#L33406):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones(input__x)
@@ -126,11 +126,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cbdf6e17c21cdbbc).
 
-- [`audio\dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L30749)
+- [`audio\dsp\liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L33412)
 
   Count number of ones in an integer (native length), modulo 2
 
-  **Call shape [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L30749):**
+  **Call shape [`liquid_count_ones_mod2`](../../docs/core_catalog/bindings/audio.lm2#L33412):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
@@ -142,11 +142,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c5a14f6d5c6ecc18).
 
-- [`audio\dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11227)
+- [`audio\dsp\liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33515)
 
   Count the number of ones in a 16-bit integer, modulo 2
 
-  **Call shape [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11227):**
+  **Call shape [`liquid_count_ones_mod2_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33515):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint16(input__x)
@@ -158,11 +158,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_247482bf00fbdcff).
 
-- [`audio\dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11256)
+- [`audio\dsp\liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33544)
 
   Count the number of ones in a 32-bit integer, modulo 2
 
-  **Call shape [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11256):**
+  **Call shape [`liquid_count_ones_mod2_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33544):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_mod2_uint32(input__x)
@@ -174,11 +174,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc81ece23ac317df).
 
-- [`audio\dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11233)
+- [`audio\dsp\liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33521)
 
   Count the number of ones in a 16-bit integer
 
-  **Call shape [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L11233):**
+  **Call shape [`liquid_count_ones_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33521):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_uint16(input__x)
@@ -190,11 +190,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a9ba466169ba44de).
 
-- [`audio\dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11262)
+- [`audio\dsp\liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33550)
 
   Count the number of ones in a 32-bit integer
 
-  **Call shape [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L11262):**
+  **Call shape [`liquid_count_ones_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33550):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_uint32(input__x)
@@ -206,11 +206,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_61e1e995d9bb3f61).
 
-- [`audio\dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30052)
+- [`audio\dsp\liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L32715)
 
   Hamming window
 
-  **Call shape [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L30052):**
+  **Call shape [`liquid_hamming`](../../docs/core_catalog/bindings/audio.lm2#L32715):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
@@ -222,11 +222,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_131c1e2a944c29c4).
 
-- [`audio\dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18592)
+- [`audio\dsp\liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23263)
 
   circular shift array to the left _b bits
 
-  **Call shape [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18592):**
+  **Call shape [`liquid_lbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23263):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
@@ -238,11 +238,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd7d8d6babd75657).
 
-- [`audio\dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L18600)
+- [`audio\dsp\liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L23271)
 
   shift array to the left _b bits, filling in zeros
 
-  **Call shape [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L18600):**
+  **Call shape [`liquid_lbshift`](../../docs/core_catalog/bindings/audio.lm2#L23271):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
@@ -254,11 +254,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f3d4eb449e373bba).
 
-- [`audio\dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18608)
+- [`audio\dsp\liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23279)
 
   circular shift array to the left _b bytes
 
-  **Call shape [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18608):**
+  **Call shape [`liquid_lcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23279):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
@@ -270,11 +270,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cc8c36f37148ee91).
 
-- [`audio\dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L18616)
+- [`audio\dsp\liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L23287)
 
   shift array to the left _b bytes, filling in zeros
 
-  **Call shape [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L18616):**
+  **Call shape [`liquid_lshift`](../../docs/core_catalog/bindings/audio.lm2#L23287):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
@@ -286,11 +286,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b227c64c70905254).
 
-- [`audio\dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L30755)
+- [`audio\dsp\liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L33418)
 
   Most-significant bit index
 
-  **Call shape [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L30755):**
+  **Call shape [`liquid_msb_index`](../../docs/core_catalog/bindings/audio.lm2#L33418):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_msb_index(input__x)
@@ -302,11 +302,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_71910f85d1cf960d).
 
-- [`audio\dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L18552)
+- [`audio\dsp\liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L23438)
 
   pack binary array with symbol(s)
 
-  **Call shape [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L18552):**
+  **Call shape [`liquid_pack_array`](../../docs/core_catalog/bindings/audio.lm2#L23438):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
@@ -318,11 +318,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_598218bda6a3a9e7).
 
-- [`audio\dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18416)
+- [`audio\dsp\liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23204)
 
   pack one-bit symbols into bytes (8-bit symbols)
 
-  **Call shape [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18416):**
+  **Call shape [`liquid_pack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23204):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
@@ -334,11 +334,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_58c5e278feef5bfe).
 
-- [`audio\dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L18441)
+- [`audio\dsp\liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L23229)
 
   pack soft bits into symbol
 
-  **Call shape [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L18441):**
+  **Call shape [`liquid_pack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L23229):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
@@ -350,11 +350,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cff90e855e6762b6).
 
-- [`audio\dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18624)
+- [`audio\dsp\liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23295)
 
   circular shift array to the right _b bits
 
-  **Call shape [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18624):**
+  **Call shape [`liquid_rbcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23295):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
@@ -366,11 +366,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_86c851b999a0b9aa).
 
-- [`audio\dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L18632)
+- [`audio\dsp\liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L23303)
 
   shift array to the right _b bits, filling in zeros
 
-  **Call shape [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L18632):**
+  **Call shape [`liquid_rbshift`](../../docs/core_catalog/bindings/audio.lm2#L23303):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
@@ -382,11 +382,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3d740c3b9cdc46cc).
 
-- [`audio\dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18640)
+- [`audio\dsp\liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23311)
 
   circular shift array to the right _b bytes
 
-  **Call shape [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L18640):**
+  **Call shape [`liquid_rcircshift`](../../docs/core_catalog/bindings/audio.lm2#L23311):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
@@ -398,11 +398,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_55f8a2cb478e6ed7).
 
-- [`audio\dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18533)
+- [`audio\dsp\liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23381)
 
   repack bytes with arbitrary symbol sizes
 
-  **Call shape [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18533):**
+  **Call shape [`liquid_repack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23381):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
@@ -414,11 +414,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2bbc73403fa70fb4).
 
-- [`audio\dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L8007)
+- [`audio\dsp\liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L32447)
 
   reverse byte, word, etc.
 
-  **Call shape [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L8007):**
+  **Call shape [`liquid_reverse_byte`](../../docs/core_catalog/bindings/audio.lm2#L32447):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
@@ -430,11 +430,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_468b9110d9552277).
 
-- [`audio\dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L30767)
+- [`audio\dsp\liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33430)
 
   reverse integer with 16 bits of data
 
-  **Call shape [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L30767):**
+  **Call shape [`liquid_reverse_uint16`](../../docs/core_catalog/bindings/audio.lm2#L33430):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_uint16(input__x)
@@ -446,11 +446,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ee976d2fe4cd452).
 
-- [`audio\dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L30773)
+- [`audio\dsp\liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L33436)
 
   reverse integer with 24 bits of data
 
-  **Call shape [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L30773):**
+  **Call shape [`liquid_reverse_uint24`](../../docs/core_catalog/bindings/audio.lm2#L33436):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_uint24(input__x)
@@ -462,11 +462,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9b0b323d18c661b7).
 
-- [`audio\dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L30779)
+- [`audio\dsp\liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33442)
 
   reverse integer with 32 bits of data
 
-  **Call shape [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L30779):**
+  **Call shape [`liquid_reverse_uint32`](../../docs/core_catalog/bindings/audio.lm2#L33442):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_uint32(input__x)
@@ -478,11 +478,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eae270c3e4ba0e9b).
 
-- [`audio\dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L18648)
+- [`audio\dsp\liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L23319)
 
   shift array to the right _b bytes, filling in zeros
 
-  **Call shape [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L18648):**
+  **Call shape [`liquid_rshift`](../../docs/core_catalog/bindings/audio.lm2#L23319):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
@@ -494,11 +494,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_edd7604d97b33ef2).
 
-- [`audio\dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L25361)
+- [`audio\dsp\liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L19571)
 
   print bitstring to char array
 
-  **Call shape [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L25361):**
+  **Call shape [`liquid_sprintf_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L19571):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_sprintf_bitstring(input__str input__x input__n)
@@ -510,11 +510,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7842c2fa5502e3b6).
 
-- [`audio\dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L18491)
+- [`audio\dsp\liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L23419)
 
   unpack symbols from binary array
 
-  **Call shape [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L18491):**
+  **Call shape [`liquid_unpack_array`](../../docs/core_catalog/bindings/audio.lm2#L23419):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
@@ -526,11 +526,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ccd34b72ba2cc0b).
 
-- [`audio\dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18426)
+- [`audio\dsp\liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23214)
 
   unpack 8-bit symbols (full bytes) into one-bit symbols
 
-  **Call shape [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L18426):**
+  **Call shape [`liquid_unpack_bytes`](../../docs/core_catalog/bindings/audio.lm2#L23214):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
@@ -542,11 +542,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_674d4b76bdc2e2c1).
 
-- [`audio\dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L28549)
+- [`audio\dsp\liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L27724)
 
   unpack soft bits into symbol
 
-  **Call shape [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L28549):**
+  **Call shape [`liquid_unpack_soft_bits`](../../docs/core_catalog/bindings/audio.lm2#L27724):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
@@ -567,11 +567,11 @@ Encode bit sequences and detect or correct errors.
 | `_msg`, `_n` | Message buffer and payload byte length. For append, the buffer also holds the CRC. |
 | `_key` | Computed CRC value for a separate check. |
 
-- [`audio\dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L13175)
+- [`audio\dsp\crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L11858)
 
   generate error-detection key and append to end of message
 
-  **Call shape [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L13175):**
+  **Call shape [`crc_append_key`](../../docs/core_catalog/bindings/audio.lm2#L11858):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_append_key(input__scheme input__msg input__n)
@@ -583,11 +583,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0750687548246f94).
 
-- [`audio\dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L13183)
+- [`audio\dsp\crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L11866)
 
   check message with key appended to end of array
 
-  **Call shape [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L13183):**
+  **Call shape [`crc_check_key`](../../docs/core_catalog/bindings/audio.lm2#L11866):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_check_key(input__scheme input__msg input__n)
@@ -599,11 +599,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40b85677ddebb36f).
 
-- [`audio\dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L13197)
+- [`audio\dsp\crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L11880)
 
   generate error-detection key
 
-  **Call shape [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L13197):**
+  **Call shape [`crc_generate_key`](../../docs/core_catalog/bindings/audio.lm2#L11880):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_generate_key(input__scheme input__msg input__n)
@@ -615,11 +615,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e5871078ddc9f9f9).
 
-- [`audio\dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4909)
+- [`audio\dsp\crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6048)
 
   get length of CRC (bytes)
 
-  **Call shape [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4909):**
+  **Call shape [`crc_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6048):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_get_length(input__scheme)
@@ -631,11 +631,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_54d00b8371389dc9).
 
-- [`audio\dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L4915)
+- [`audio\dsp\crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6054)
 
   get size of key (bytes)
 
-  **Call shape [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L4915):**
+  **Call shape [`crc_sizeof_key`](../../docs/core_catalog/bindings/audio.lm2#L6054):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_sizeof_key(input__scheme)
@@ -647,11 +647,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4aa57718af719fc).
 
-- [`audio\dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L13214)
+- [`audio\dsp\crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L11897)
 
   validate message using error-detection key
 
-  **Call shape [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L13214):**
+  **Call shape [`crc_validate_message`](../../docs/core_catalog/bindings/audio.lm2#L11897):**
 
   ```lm2
   audio\dsp\liquid_dsp\crc_validate_message(input__scheme input__msg input__n input__key)
@@ -673,11 +673,11 @@ Encode bit sequences and detect or correct errors.
 | `_msg_dec`, `_dec_msg_len`, `_msg_enc` | Source/decoded bytes, their length and encoded buffer. Obtain encoded capacity through `fec_get_enc_msg_length`. |
 | `_msg_len` | Message length used to calculate the selected scheme’s parameters. |
 
-- [`audio\dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L5632)
+- [`audio\dsp\fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6967)
 
   Copy object including all internal objects and state
 
-  **Call shape [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L5632):**
+  **Call shape [`fec_copy`](../../docs/core_catalog/bindings/audio.lm2#L6967):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_copy(input__q)
@@ -689,11 +689,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d1b3701805afb1b).
 
-- [`audio\dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L14465)
+- [`audio\dsp\fec_create`](../../docs/core_catalog/bindings/audio.lm2#L13152)
 
   Create a fec object of a particular scheme
 
-  **Call shape [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L14465):**
+  **Call shape [`fec_create`](../../docs/core_catalog/bindings/audio.lm2#L13152):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
@@ -705,11 +705,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bdf7c1d348bc25c).
 
-- [`audio\dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L14511)
+- [`audio\dsp\fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L13198)
 
   Decode a block of data using a fec scheme
 
-  **Call shape [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L14511):**
+  **Call shape [`fec_decode`](../../docs/core_catalog/bindings/audio.lm2#L13198):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
@@ -721,11 +721,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f24e237d3c5ebe4d).
 
-- [`audio\dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L14520)
+- [`audio\dsp\fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L13207)
 
   Decode a block of data using a fec scheme (soft decision)
 
-  **Call shape [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L14520):**
+  **Call shape [`fec_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L13207):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
@@ -737,11 +737,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_84b62893cded642d).
 
-- [`audio\dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5642)
+- [`audio\dsp\fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6977)
 
   Destroy fec object, freeing all internal memory
 
-  **Call shape [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5642):**
+  **Call shape [`fec_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6977):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_destroy(input__q)
@@ -753,11 +753,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f059c2ab505b6e49).
 
-- [`audio\dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L14495)
+- [`audio\dsp\fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L13182)
 
   Encode a block of data using a fec scheme
 
-  **Call shape [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L14495):**
+  **Call shape [`fec_encode`](../../docs/core_catalog/bindings/audio.lm2#L13182):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
@@ -769,11 +769,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0d82a9a040d9b68b).
 
-- [`audio\dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L14478)
+- [`audio\dsp\fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L13165)
 
   Return the encoded message length using a particular error- correction scheme (object-independent method)
 
-  **Call shape [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L14478):**
+  **Call shape [`fec_get_enc_msg_length`](../../docs/core_catalog/bindings/audio.lm2#L13165):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
@@ -785,11 +785,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d38a9f72772277e9).
 
-- [`audio\dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L5659)
+- [`audio\dsp\fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L7004)
 
   Get the theoretical rate of a particular forward error- correction scheme (object-independent method)
 
-  **Call shape [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L5659):**
+  **Call shape [`fec_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L7004):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_get_rate(input__scheme)
@@ -801,11 +801,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2291a0af825c61a3).
 
-- [`audio\dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L5648)
+- [`audio\dsp\fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6983)
 
   Print fec object internals to stdout
 
-  **Call shape [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L5648):**
+  **Call shape [`fec_print`](../../docs/core_catalog/bindings/audio.lm2#L6983):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_print(input__q)
@@ -817,11 +817,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_41ed420371f001bf).
 
-- [`audio\dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14452)
+- [`audio\dsp\fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13139)
 
   Recreate fec object with new scheme, handling internal memory allocation and re-allocation appropriately
 
-  **Call shape [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L14452):**
+  **Call shape [`fec_recreate`](../../docs/core_catalog/bindings/audio.lm2#L13139):**
 
   ```lm2
   audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
@@ -833,9 +833,9 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cfb25ab10c572b99).
 
-- [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018)
+- [`audio\dsp\hamming`](../../docs/core_catalog/bindings/audio.lm2#L32681)
 
-  **Call shape [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L30018):**
+  **Call shape [`hamming`](../../docs/core_catalog/bindings/audio.lm2#L32681):**
 
   ```lm2
   audio\dsp\liquid_dsp\hamming(input__i input__wlen)
@@ -856,11 +856,11 @@ Encode bit sequences and detect or correct errors.
 | `_n`, `_depth` | Message byte length and interleaver depth. |
 | `_msg_dec`, `_msg_enc` | Original and interleaved sequences; decode restores the original order. |
 
-- [`audio\dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L7721)
+- [`audio\dsp\interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L10287)
 
   Copy object including all internal objects and state
 
-  **Call shape [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L7721):**
+  **Call shape [`interleaver_copy`](../../docs/core_catalog/bindings/audio.lm2#L10287):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_copy(input__q)
@@ -872,11 +872,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_610b6fed08524617).
 
-- [`audio\dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30403)
+- [`audio\dsp\interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L33086)
 
   Create interleaver for a specified number of input bytes
 
-  **Call shape [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L30403):**
+  **Call shape [`interleaver_create`](../../docs/core_catalog/bindings/audio.lm2#L33086):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_create(input__n)
@@ -888,11 +888,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04228a491edace77).
 
-- [`audio\dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17898)
+- [`audio\dsp\interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17419)
 
   Execute reverse interleaver (decoder)
 
-  **Call shape [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17898):**
+  **Call shape [`interleaver_decode`](../../docs/core_catalog/bindings/audio.lm2#L17419):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
@@ -904,11 +904,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e4ada4eb1c6971b8).
 
-- [`audio\dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17906)
+- [`audio\dsp\interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17427)
 
   Execute reverse interleaver (decoder) on soft bits
 
-  **Call shape [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17906):**
+  **Call shape [`interleaver_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17427):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
@@ -920,11 +920,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6af190fd7c540e34).
 
-- [`audio\dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7731)
+- [`audio\dsp\interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10297)
 
   Destroy interleaver object
 
-  **Call shape [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7731):**
+  **Call shape [`interleaver_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10297):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_destroy(input__q)
@@ -936,11 +936,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7c9881ccac8ed91b).
 
-- [`audio\dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17876)
+- [`audio\dsp\interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17397)
 
   Execute forward interleaver (encoder)
 
-  **Call shape [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17876):**
+  **Call shape [`interleaver_encode`](../../docs/core_catalog/bindings/audio.lm2#L17397):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
@@ -952,11 +952,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa1a362b0e349aed).
 
-- [`audio\dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17884)
+- [`audio\dsp\interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17405)
 
   Execute forward interleaver (encoder) on soft bits
 
-  **Call shape [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17884):**
+  **Call shape [`interleaver_encode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17405):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
@@ -968,11 +968,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a530d36796692a45).
 
-- [`audio\dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L7737)
+- [`audio\dsp\interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L10303)
 
   Print interleaver object internals
 
-  **Call shape [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L7737):**
+  **Call shape [`interleaver_print`](../../docs/core_catalog/bindings/audio.lm2#L10303):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_print(input__q)
@@ -984,11 +984,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9b4c86f1513c64ad).
 
-- [`audio\dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17919)
+- [`audio\dsp\interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17440)
 
   Set depth (number of internal iterations)
 
-  **Call shape [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17919):**
+  **Call shape [`interleaver_set_depth`](../../docs/core_catalog/bindings/audio.lm2#L17440):**
 
   ```lm2
   audio\dsp\liquid_dsp\interleaver_set_depth(input__q input__depth)
@@ -1005,11 +1005,11 @@ Encode bit sequences and detect or correct errors.
 
 **Arguments:** `_x`, `_len` — Array and message byte length; scramble/unscramble modifies it in place. The soft form stores eight soft bits per byte.
 
-- [`audio\dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18365)
+- [`audio\dsp\scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L23141)
 
   Data scrambler : whiten data sequence
 
-  **Call shape [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18365):**
+  **Call shape [`scramble_data`](../../docs/core_catalog/bindings/audio.lm2#L23141):**
 
   ```lm2
   audio\dsp\liquid_dsp\scramble_data(input__x input__len)
@@ -1021,9 +1021,9 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f1e6a776d07fe440).
 
-- [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371)
+- [`audio\dsp\unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L23147)
 
-  **Call shape [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L18371):**
+  **Call shape [`unscramble_data`](../../docs/core_catalog/bindings/audio.lm2#L23147):**
 
   ```lm2
   audio\dsp\liquid_dsp\unscramble_data(input__x input__len)
@@ -1035,11 +1035,11 @@ Encode bit sequences and detect or correct errors.
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_20f314a80ae74dd1).
 
-- [`audio\dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L18378)
+- [`audio\dsp\unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L23154)
 
   unscramble soft bits _n : original message length (bytes)
 
-  **Call shape [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L18378):**
+  **Call shape [`unscramble_data_soft`](../../docs/core_catalog/bindings/audio.lm2#L23154):**
 
   ```lm2
   audio\dsp\liquid_dsp\unscramble_data_soft(input__x input__len)

@@ -10,7 +10,7 @@ Group: `text\font`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1565) | Image loading and processing, fonts, geometry and utility containers. |
+| stb | [Help](../../docs/core_catalog/bindings/base_stb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/text.lm2#L1704) | Image loading and processing, fonts, geometry and utility containers. |
 
 ## Contents
 
@@ -30,11 +30,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 | `output`, `width`, `height`, `out_w`, `out_h`, `out_stride`, `xoff`, `yoff` | A raster buffer with dimensions and row stride. In bitmap getters, width/height and xoff/yoff receive size and position relative to the glyph origin. |
 | `ix0`, `iy0`, `ix1`, `iy1`, `advanceWidth`, `leftSideBearing`, `ascent`, `descent` | Font/glyph metric, bounding-box, outline or SVG outputs. AdvanceWidth gives pen advance; leftSideBearing is the offset from the pen origin. |
 
-- [`text\font\stbtt_FindGlyphIndex`](../../docs/core_catalog/bindings/text.lm2#L2030)
+- [`text\font\stbtt_FindGlyphIndex`](../../docs/core_catalog/bindings/text.lm2#L2096)
 
   Given an offset into the file that defines a font, this function builds the necessary cached info for the rest of the system. You must allocate the stbtt_fontinfo yourself, and stbtt_InitFont will fill it out. You don't need to do anything special to free it, because the contents are pure value data with no additional data structures. Returns 0 on failure.
 
-  **Call shape [`stbtt_FindGlyphIndex`](../../docs/core_catalog/bindings/text.lm2#L2030):**
+  **Call shape [`stbtt_FindGlyphIndex`](../../docs/core_catalog/bindings/text.lm2#L2096):**
 
   ```lm2
   text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
@@ -46,11 +46,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_7ce163514c6fa80a).
 
-- [`text\font\stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1911)
+- [`text\font\stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1977)
 
   frees the bitmap allocated below
 
-  **Call shape [`stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1911):**
+  **Call shape [`stbtt_GetCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1977):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -62,11 +62,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b2fcb8f5df8f3f61).
 
-- [`text\font\stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2081)
+- [`text\font\stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2203)
 
   same as stbtt_MakeCodepointBitmapSubpixel, but prefiltering is performed (see stbtt_PackSetOversampling)
 
-  **Call shape [`stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2081):**
+  **Call shape [`stbtt_GetCodepointBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2203):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -78,11 +78,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0fa04ae3cf9e49ac).
 
-- [`text\font\stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2133)
+- [`text\font\stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2153)
 
   get the bbox of the bitmap centered around the glyph origin; so the bitmap width is ix1-ix0, height is iy1-iy0, and location to place the bitmap top left is (leftSideBearing*scale,iy0). (Note that the bitmap uses y-increases-down, but the shape uses y-increases-up, so CodepointBitmapBox and CodepointBox are inverted.)
 
-  **Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2133):**
+  **Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2153):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -94,11 +94,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_abc6931c06e702cc).
 
-- [`text\font\stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1859)
+- [`text\font\stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1925)
 
   allocates a large-enough single-channel 8bpp bitmap and renders the specified character/glyph at the specified scale into it, with antialiasing. 0 is no coverage (transparent), 255 is fully covered (opaque). *width & *height are filled out with the width & height of the bitmap, which is stored left-to-right, top-to-bottom.
 
-  **Call shape [`stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1859):**
+  **Call shape [`stbtt_GetCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1925):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
@@ -110,11 +110,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_45c81b55e7b4835b).
 
-- [`text\font\stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2210)
+- [`text\font\stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2321)
 
   an additional amount to add to the 'advance' value between ch1 and ch2
 
-  **Call shape [`stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2210):**
+  **Call shape [`stbtt_GetCodepointBox`](../../docs/core_catalog/bindings/text.lm2#L2321):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
@@ -126,11 +126,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9aac3fcb8f60a71b).
 
-- [`text\font\stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2245)
+- [`text\font\stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2271)
 
   the underline position and thickness as defined in the "post" table
 
-  **Call shape [`stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2245):**
+  **Call shape [`stbtt_GetCodepointHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2271):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
@@ -142,11 +142,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a9204f079e2ed5f9).
 
-- [`text\font\stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2176)
+- [`text\font\stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2242)
 
   leftSideBearing is the offset from the current horizontal position to the left edge of the character advanceWidth is the offset from the current horizontal position to the next horizontal position these are expressed in unscaled coordinates
 
-  **Call shape [`stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2176):**
+  **Call shape [`stbtt_GetCodepointKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2242):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
@@ -158,9 +158,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_113d407437c1314f).
 
-- [`text\font\stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L1963)
+- [`text\font\stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L2029)
 
-  **Call shape [`stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L1963):**
+  **Call shape [`stbtt_GetCodepointSDF`](../../docs/core_catalog/bindings/text.lm2#L2029):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -172,9 +172,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c81c40eb31d4d962).
 
-- [`text\font\stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2057)
+- [`text\font\stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2123)
 
-  **Call shape [`stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2057):**
+  **Call shape [`stbtt_GetCodepointSVG`](../../docs/core_catalog/bindings/text.lm2#L2123):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
@@ -186,11 +186,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3307e57ef7bbf927).
 
-- [`text\font\stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2302)
+- [`text\font\stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2368)
 
   returns non-zero if nothing is drawn for this glyph
 
-  **Call shape [`stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2302):**
+  **Call shape [`stbtt_GetCodepointShape`](../../docs/core_catalog/bindings/text.lm2#L2368):**
 
   ```lm2
   text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
@@ -202,11 +202,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9a6724ce88b93923).
 
-- [`text\font\stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2431)
+- [`text\font\stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2471)
 
   ascent is the coordinate above the baseline the font extends; descent is the coordinate below the baseline the font extends (i.e. it is typically negative) lineGap is the spacing between one row's descent and the next row's ascent... so you should advance the vertical position by "*ascent - *descent + *lineGap" these are expressed in unscaled coordinates, so you must multiply by the scale factor for a given size
 
-  **Call shape [`stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2431):**
+  **Call shape [`stbtt_GetFontHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2471):**
 
   ```lm2
   text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
@@ -218,11 +218,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3e5fd449fa1ed91d).
 
-- [`text\font\stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2381)
+- [`text\font\stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2421)
 
   the bounding box around all possible characters
 
-  **Call shape [`stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2381):**
+  **Call shape [`stbtt_GetFontUnderlineMetrics`](../../docs/core_catalog/bindings/text.lm2#L2421):**
 
   ```lm2
   text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
@@ -234,11 +234,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a8c582c985c251ae).
 
-- [`text\font\stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2398)
+- [`text\font\stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2438)
 
   computes a scale factor to produce a font whose EM size is mapped to 'pixels' tall. This is probably what traditional APIs compute, but I'm not positive.
 
-  **Call shape [`stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2398):**
+  **Call shape [`stbtt_GetFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2438):**
 
   ```lm2
   text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
@@ -250,9 +250,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b0a4056c7052fe65).
 
-- [`text\font\stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2413)
+- [`text\font\stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2453)
 
-  **Call shape [`stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2413):**
+  **Call shape [`stbtt_GetFontVMetricsOS2`](../../docs/core_catalog/bindings/text.lm2#L2453):**
 
   ```lm2
   text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
@@ -264,11 +264,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_013af1b2b2453109).
 
-- [`text\font\stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1935)
+- [`text\font\stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L2001)
 
   same as stbtt_GetCodepointBitmapBox, but you can specify a subpixel shift for the character
 
-  **Call shape [`stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1935):**
+  **Call shape [`stbtt_GetGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L2001):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
@@ -280,9 +280,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fa89d79d6f8641eb).
 
-- [`text\font\stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2103)
+- [`text\font\stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2225)
 
-  **Call shape [`stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2103):**
+  **Call shape [`stbtt_GetGlyphBitmapBox`](../../docs/core_catalog/bindings/text.lm2#L2225):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -294,9 +294,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_83c3387019b897ff).
 
-- [`text\font\stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2159)
+- [`text\font\stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2179)
 
-  **Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2159):**
+  **Call shape [`stbtt_GetGlyphBitmapBoxSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2179):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
@@ -308,9 +308,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0b33d68b6dea4f41).
 
-- [`text\font\stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1886)
+- [`text\font\stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1952)
 
-  **Call shape [`stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1886):**
+  **Call shape [`stbtt_GetGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1952):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
@@ -322,9 +322,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0e477a172496d271).
 
-- [`text\font\stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2229)
+- [`text\font\stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2340)
 
-  **Call shape [`stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2229):**
+  **Call shape [`stbtt_GetGlyphBox`](../../docs/core_catalog/bindings/text.lm2#L2340):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
@@ -336,11 +336,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_92af9fea25f18ebb).
 
-- [`text\font\stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2274)
+- [`text\font\stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2300)
 
   Gets the bounding box of the visible part of the glyph, in unscaled coordinates
 
-  **Call shape [`stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2274):**
+  **Call shape [`stbtt_GetGlyphHMetrics`](../../docs/core_catalog/bindings/text.lm2#L2300):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
@@ -352,9 +352,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_489d9036355a66ef).
 
-- [`text\font\stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2189)
+- [`text\font\stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2255)
 
-  **Call shape [`stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2189):**
+  **Call shape [`stbtt_GetGlyphKernAdvance`](../../docs/core_catalog/bindings/text.lm2#L2255):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
@@ -366,11 +366,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c72f68e197285ca7).
 
-- [`text\font\stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L1991)
+- [`text\font\stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L2057)
 
   frees the SDF bitmap allocated below
 
-  **Call shape [`stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L1991):**
+  **Call shape [`stbtt_GetGlyphSDF`](../../docs/core_catalog/bindings/text.lm2#L2057):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
@@ -382,9 +382,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_46c1e3194b691975).
 
-- [`text\font\stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2044)
+- [`text\font\stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2110)
 
-  **Call shape [`stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2044):**
+  **Call shape [`stbtt_GetGlyphSVG`](../../docs/core_catalog/bindings/text.lm2#L2110):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
@@ -396,9 +396,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_796693376c813002).
 
-- [`text\font\stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2288)
+- [`text\font\stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2354)
 
-  **Call shape [`stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2288):**
+  **Call shape [`stbtt_GetGlyphShape`](../../docs/core_catalog/bindings/text.lm2#L2354):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
@@ -410,9 +410,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_9a81821d53cfb931).
 
-- [`text\font\stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2259)
+- [`text\font\stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2285)
 
-  **Call shape [`stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2259):**
+  **Call shape [`stbtt_GetGlyphVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2285):**
 
   ```lm2
   text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
@@ -424,9 +424,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_461d6ab56b748f98).
 
-- [`text\font\stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2316)
+- [`text\font\stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2504)
 
-  **Call shape [`stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2316):**
+  **Call shape [`stbtt_GetKerningTable`](../../docs/core_catalog/bindings/text.lm2#L2504):**
 
   ```lm2
   text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
@@ -438,9 +438,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_005b33f77b8b2ad4).
 
-- [`text\font\stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L1573)
+- [`text\font\stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L2920)
 
-  **Call shape [`stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L1573):**
+  **Call shape [`stbtt_GetKerningTableLength`](../../docs/core_catalog/bindings/text.lm2#L2920):**
 
   ```lm2
   text\font\stb\stbtt_GetKerningTableLength(input_info)
@@ -452,9 +452,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_188da48024c3241a).
 
-- [`text\font\stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2555)
+- [`text\font\stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L1812)
 
-  **Call shape [`stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L2555):**
+  **Call shape [`stbtt_GetScaledFontVMetrics`](../../docs/core_catalog/bindings/text.lm2#L1812):**
 
   ```lm2
   text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
@@ -466,9 +466,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e8233bff2977512d).
 
-- [`text\font\stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2015)
+- [`text\font\stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2081)
 
-  **Call shape [`stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2015):**
+  **Call shape [`stbtt_IsGlyphEmpty`](../../docs/core_catalog/bindings/text.lm2#L2081):**
 
   ```lm2
   text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
@@ -480,11 +480,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_734526c0ee35157a).
 
-- [`text\font\stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1703)
+- [`text\font\stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L2666)
 
   the same as stbtt_GetCodepointBitmap, but you can specify a subpixel shift for the character
 
-  **Call shape [`stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L1703):**
+  **Call shape [`stbtt_MakeCodepointBitmap`](../../docs/core_catalog/bindings/text.lm2#L2666):**
 
   ```lm2
   text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
@@ -496,11 +496,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_63faa20bd83e533c).
 
-- [`text\font\stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1653)
+- [`text\font\stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2616)
 
   the same as stbtt_GetCodepointBitmap, but you pass in storage for the bitmap in the form of 'output', with row spacing of 'out_stride' bytes. the bitmap is clipped to out_w/out_h bytes. Call stbtt_GetCodepointBitmapBox to get the width and height and positioning info for it first.
 
-  **Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1653):**
+  **Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2616):**
 
   ```lm2
   text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
@@ -512,11 +512,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_680ed38b98edbeed).
 
-- [`text\font\stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1795)
+- [`text\font\stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2586)
 
   same as stbtt_MakeCodepointBitmap, but you can specify a subpixel shift for the character
 
-  **Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1795):**
+  **Call shape [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2586):**
 
   ```lm2
   text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
@@ -528,9 +528,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a0a81f19afa31936).
 
-- [`text\font\stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1725)
+- [`text\font\stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L2688)
 
-  **Call shape [`stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L1725):**
+  **Call shape [`stbtt_MakeGlyphBitmap`](../../docs/core_catalog/bindings/text.lm2#L2688):**
 
   ```lm2
   text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
@@ -542,9 +542,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_031a6f26cb84b557).
 
-- [`text\font\stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1679)
+- [`text\font\stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2642)
 
-  **Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L1679):**
+  **Call shape [`stbtt_MakeGlyphBitmapSubpixel`](../../docs/core_catalog/bindings/text.lm2#L2642):**
 
   ```lm2
   text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
@@ -556,9 +556,9 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a52be9f9ed95f5f4).
 
-- [`text\font\stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1760)
+- [`text\font\stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2551)
 
-  **Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L1760):**
+  **Call shape [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../../docs/core_catalog/bindings/text.lm2#L2551):**
 
   ```lm2
   text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
@@ -570,11 +570,11 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c082555542385f1f).
 
-- [`text\font\stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2722)
+- [`text\font\stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2814)
 
   Oversampling a font increases the quality by allowing higher-quality subpixel positioning, and is especially valuable at smaller text sizes.
 
-  **Call shape [`stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2722):**
+  **Call shape [`stbtt_PackSetSkipMissingCodepoints`](../../docs/core_catalog/bindings/text.lm2#L2814):**
 
   ```lm2
   text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
@@ -598,9 +598,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 | `pixels`, `bitmap`, `width`, `height`, `stride_in_bytes` | A raster buffer with dimensions and row stride. In bitmap getters, width/height and xoff/yoff receive size and position relative to the glyph origin. |
 | `spc`, `ranges`, `num_ranges`, `rects`, `chardata`, `num_rects`, `first_char`, `num_chars` | Atlas-packing context, character ranges and their count. Rects supplies/receives placement; chardata stores information for later glyph rendering. |
 
-- [`text\font\stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L2536)
+- [`text\font\stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L1838)
 
-  **Call shape [`stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L2536):**
+  **Call shape [`stbtt_BakeFontBitmap`](../../docs/core_catalog/bindings/text.lm2#L1838):**
 
   ```lm2
   text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
@@ -612,11 +612,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_31c1b15144c8f4fd).
 
-- [`text\font\stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2567)
+- [`text\font\stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2904)
 
   fills svg with the character's SVG data. returns data size or 0 if SVG not found.
 
-  **Call shape [`stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2567):**
+  **Call shape [`stbtt_FreeBitmap`](../../docs/core_catalog/bindings/text.lm2#L2904):**
 
   ```lm2
   text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
@@ -628,9 +628,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_54f6f7d976b3da29).
 
-- [`text\font\stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2573)
+- [`text\font\stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2910)
 
-  **Call shape [`stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2573):**
+  **Call shape [`stbtt_FreeSDF`](../../docs/core_catalog/bindings/text.lm2#L2910):**
 
   ```lm2
   text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
@@ -642,9 +642,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b83cb527a23b4f75).
 
-- [`text\font\stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1623)
+- [`text\font\stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1861)
 
-  **Call shape [`stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1623):**
+  **Call shape [`stbtt_GetBakedQuad`](../../docs/core_catalog/bindings/text.lm2#L1861):**
 
   ```lm2
   text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
@@ -656,11 +656,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_76c8c0417902bfe2).
 
-- [`text\font\stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2476)
+- [`text\font\stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2714)
 
   If skip != 0, this tells stb_truetype to skip any codepoints for which there is no corresponding glyph. If skip=0, which is the default, then codepoints without a glyph received the font's "missing character" glyph, typically an empty box by convention.
 
-  **Call shape [`stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2476):**
+  **Call shape [`stbtt_GetPackedQuad`](../../docs/core_catalog/bindings/text.lm2#L2714):**
 
   ```lm2
   text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
@@ -672,9 +672,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_08a4515e10f25499).
 
-- [`text\font\stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2709)
+- [`text\font\stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2876)
 
-  **Call shape [`stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2709):**
+  **Call shape [`stbtt_PackBegin`](../../docs/core_catalog/bindings/text.lm2#L2876):**
 
   ```lm2
   text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
@@ -686,11 +686,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe01a7618666fb74).
 
-- [`text\font\stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2764)
+- [`text\font\stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2933)
 
   Initializes a packing context stored in the passed-in stbtt_pack_context. Future calls using this context will pack characters into the bitmap passed in here: a 1-channel bitmap that is width * height. stride_in_bytes is the distance from one row to the next (or 0 to mean they are packed tightly together). "padding" is the amount of padding to leave between each character (normally you want '1' for bitmaps you'll use as textures with bilinear filtering).
 
-  **Call shape [`stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2764):**
+  **Call shape [`stbtt_PackEnd`](../../docs/core_catalog/bindings/text.lm2#L2933):**
 
   ```lm2
   text\font\stb\stbtt_PackEnd(input_spc)
@@ -702,11 +702,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f5a045ed7289a027).
 
-- [`text\font\stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2687)
+- [`text\font\stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2783)
 
   Cleans up the packing context and frees all memory.
 
-  **Call shape [`stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2687):**
+  **Call shape [`stbtt_PackFontRange`](../../docs/core_catalog/bindings/text.lm2#L2783):**
 
   ```lm2
   text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
@@ -718,9 +718,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_c040ced8deb7e132).
 
-- [`text\font\stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2664)
+- [`text\font\stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2801)
 
-  **Call shape [`stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2664):**
+  **Call shape [`stbtt_PackFontRanges`](../../docs/core_catalog/bindings/text.lm2#L2801):**
 
   ```lm2
   text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
@@ -732,9 +732,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_953f8a6f064acbd9).
 
-- [`text\font\stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2637)
+- [`text\font\stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2832)
 
-  **Call shape [`stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2637):**
+  **Call shape [`stbtt_PackFontRangesGatherRects`](../../docs/core_catalog/bindings/text.lm2#L2832):**
 
   ```lm2
   text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -746,9 +746,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f1aabfbcccd96c88).
 
-- [`text\font\stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2735)
+- [`text\font\stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2854)
 
-  **Call shape [`stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2735):**
+  **Call shape [`stbtt_PackFontRangesPackRects`](../../docs/core_catalog/bindings/text.lm2#L2854):**
 
   ```lm2
   text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
@@ -760,9 +760,9 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8280e185506b6a15).
 
-- [`text\font\stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2646)
+- [`text\font\stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2841)
 
-  **Call shape [`stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2646):**
+  **Call shape [`stbtt_PackFontRangesRenderIntoRects`](../../docs/core_catalog/bindings/text.lm2#L2841):**
 
   ```lm2
   text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
@@ -774,11 +774,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e594ce634eeed8a3).
 
-- [`text\font\stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2751)
+- [`text\font\stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2892)
 
   Creates character bitmaps from multiple ranges of characters stored in ranges. This will usually create a better-packed bitmap than multiple calls to stbtt_PackFontRange. Note that you can call this multiple times within a single PackBegin/PackEnd.
 
-  **Call shape [`stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2751):**
+  **Call shape [`stbtt_PackSetOversampling`](../../docs/core_catalog/bindings/text.lm2#L2892):**
 
   ```lm2
   text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
@@ -790,11 +790,11 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cf3483946d7657a4).
 
-- [`text\font\stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2605)
+- [`text\font\stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2746)
 
   rasterize a shape with quadratic beziers into a bitmap
 
-  **Call shape [`stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2605):**
+  **Call shape [`stbtt_Rasterize`](../../docs/core_catalog/bindings/text.lm2#L2746):**
 
   ```lm2
   text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
@@ -816,9 +816,9 @@ A file can contain several fonts. Select an offset and initialize before reading
 | `info`, `data`, `font`, `fontdata`, `offset`, `index` | A font, its source bytes/offset and a Unicode code point or glyph index. Retain font bytes while the font object is used. |
 | `platformID`, `encodingID`, `languageID`, `nameID`, `name`, `s1`, `len1`, `s2` | Font-name record identifiers or two strings/lengths to compare. Output_buffer with its capacity receives the font’s default full name in UTF-8. |
 
-- [`text\font\stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1600)
+- [`text\font\stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1759)
 
-  **Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1600):**
+  **Call shape [`stbtt_CompareUTF8toUTF16_bigendian`](../../docs/core_catalog/bindings/text.lm2#L1759):**
 
   ```lm2
   text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
@@ -830,11 +830,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_ba1ec8be22fdecc7).
 
-- [`text\font\stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L2494)
+- [`text\font\stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L1777)
 
   These functions compute a discretized SDF field for a single character, suitable for storing in a single-channel texture, sampling with bilinear filtering, and testing against larger than some threshold to produce scalable fonts. info -- the font scale -- controls the size of the resulting SDF bitmap, same as it would be creating a regular bitmap glyph/codepoint -- the character to generate the SDF for padding -- extra "pixels" around the character which are filled with the distance to the character (not 0), which allows effects like bit outlines onedge_value -- value 0-255 to test the SDF against to reconstruct the character (i.e. the isocontour of the character) pixel_dist_scale -- what value the SDF should increase by when moving one SDF "pixel" away from the edge (on the 0..255 scale) if positive, > onedge_value is inside; if negative, < onedge_value is inside width,height -- output height & width of the SDF bitmap (including padding) xoff,yoff -- output origin of the character return value -- a 2D array of bytes 0..255, width*height in size
 
-  **Call shape [`stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L2494):**
+  **Call shape [`stbtt_FindMatchingFont`](../../docs/core_catalog/bindings/text.lm2#L1777):**
 
   ```lm2
   text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
@@ -846,11 +846,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1d388d4ec20cd9ff).
 
-- [`text\font\stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L2004)
+- [`text\font\stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L2070)
 
   frees the data allocated above
 
-  **Call shape [`stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L2004):**
+  **Call shape [`stbtt_FindSVGDoc`](../../docs/core_catalog/bindings/text.lm2#L2070):**
 
   ```lm2
   text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
@@ -862,11 +862,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_34837e5b78113425).
 
-- [`text\font\stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2328)
+- [`text\font\stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2516)
 
   returns # of vertices and fills *vertices with the pointer to them these are expressed in "unscaled" coordinates
 
-  **Call shape [`stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2328):**
+  **Call shape [`stbtt_FreeShape`](../../docs/core_catalog/bindings/text.lm2#L2516):**
 
   ```lm2
   text\font\stb\stbtt_FreeShape(input_info input_vertices)
@@ -878,11 +878,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a1664a7c19edeba7).
 
-- [`text\font\stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2450)
+- [`text\font\stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2490)
 
   analogous to GetFontVMetrics, but returns the "typographic" values from the OS/2 table (specific to MS/Windows TTF files).
 
-  **Call shape [`stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2450):**
+  **Call shape [`stbtt_GetFontBoundingBox`](../../docs/core_catalog/bindings/text.lm2#L2490):**
 
   ```lm2
   text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
@@ -894,11 +894,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0f3421ec8b0096aa).
 
-- [`text\font\stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2344)
+- [`text\font\stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2384)
 
   returns the string (which may be big-endian double byte, e.g. for unicode) and puts the length in bytes in *length.
 
-  **Call shape [`stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2344):**
+  **Call shape [`stbtt_GetFontNameDefault`](../../docs/core_catalog/bindings/text.lm2#L2384):**
 
   ```lm2
   text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
@@ -910,11 +910,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_b7d3d3b0e0ccc2fa).
 
-- [`text\font\stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2366)
+- [`text\font\stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2406)
 
   returns 1/0 whether the first string interpreted as utf8 is identical to the second string interpreted as big-endian utf16... useful for strings from next func
 
-  **Call shape [`stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2366):**
+  **Call shape [`stbtt_GetFontNameString`](../../docs/core_catalog/bindings/text.lm2#L2406):**
 
   ```lm2
   text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
@@ -926,11 +926,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a7978dd191a94fd7).
 
-- [`text\font\stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L2510)
+- [`text\font\stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L1793)
 
   This function will determine the number of fonts in a font file. TrueType collection (.ttc) files may contain multiple fonts, while TrueType font (.ttf) files only contain one font. The number of fonts can be used for indexing with the previous function where the index is between zero and one less than the total fonts. If an error occurs, -1 is returned.
 
-  **Call shape [`stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L2510):**
+  **Call shape [`stbtt_GetFontOffsetForIndex`](../../docs/core_catalog/bindings/text.lm2#L1793):**
 
   ```lm2
   text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
@@ -942,11 +942,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a63cb12e8e481b00).
 
-- [`text\font\stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1584)
+- [`text\font\stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1743)
 
   ///////////////////////////////////////////////////////////////////////////
 
-  **Call shape [`stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1584):**
+  **Call shape [`stbtt_GetNumberOfFonts`](../../docs/core_catalog/bindings/text.lm2#L1743):**
 
   ```lm2
   text\font\stb\stbtt_GetNumberOfFonts(input_data)
@@ -958,9 +958,9 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2b0769f198608214).
 
-- [`text\font\stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2619)
+- [`text\font\stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2760)
 
-  **Call shape [`stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2619):**
+  **Call shape [`stbtt_InitFont`](../../docs/core_catalog/bindings/text.lm2#L2760):**
 
   ```lm2
   text\font\stb\stbtt_InitFont(input_info input_data input_offset)
@@ -972,11 +972,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_064eb1312e950004).
 
-- [`text\font\stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1809)
+- [`text\font\stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1875)
 
   computes a scale factor to produce a font whose width is 'pixels' wide. Width is measured as the distance from the left-side-bearing to the right-side-bearing
 
-  **Call shape [`stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1809):**
+  **Call shape [`stbtt_ScaleForMappingEmToPixels`](../../docs/core_catalog/bindings/text.lm2#L1875):**
 
   ```lm2
   text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
@@ -988,11 +988,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_24bd89dac92d4325).
 
-- [`text\font\stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1818)
+- [`text\font\stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1884)
 
   If you're going to perform multiple operations on the same character and you want a speed-up, call this function with the character you're going to process, then use glyph-based functions instead of the codepoint-based functions. Returns 0 if the character codepoint is not defined in the font.
 
-  **Call shape [`stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1818):**
+  **Call shape [`stbtt_ScaleForPixelHeight`](../../docs/core_catalog/bindings/text.lm2#L1884):**
 
   ```lm2
   text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
@@ -1004,11 +1004,11 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_949ec7b55761d7bc).
 
-- [`text\font\stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1828)
+- [`text\font\stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1894)
 
   computes a scale factor to produce a font whose "height" is 'pixels' tall. Height is measured as the distance from the highest ascender to the lowest descender; in other words, it's equivalent to calling stbtt_GetFontVMetrics and computing: scale = pixels / (ascent - descent) so if you prefer to measure height by the ascent only, use a similar calculation.
 
-  **Call shape [`stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1828):**
+  **Call shape [`stbtt_ScaleForPixelWidth`](../../docs/core_catalog/bindings/text.lm2#L1894):**
 
   ```lm2
   text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)

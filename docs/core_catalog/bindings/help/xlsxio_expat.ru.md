@@ -13,15 +13,15 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_DefaultCurrent ( XML_Parser parser )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L60946):**
+**Форма вызова [`XML_DefaultCurrent`](../document.lm2#L67027):**
 
 ```lm2
 document\markup\expat\XML_DefaultCurrent(input_parser)
@@ -41,13 +41,15 @@ document\markup\expat\XML_DefaultCurrent(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.lmx_xlsxio_expat_enum_XML_Error_b595c1ccc6` | — |
+| `code` | `enum_XML_Error` | — |
+
+**Тип результата LMX:** `@const_XML_LChar`.
 
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ErrorString ( enum XML_Error code )
 ```
 
-**Native result:** `const XML_LChar *`.
+**Нативный результат:** `const XML_LChar *`.
 
 **Фрагмент исходного примера:**
 
@@ -69,7 +71,7 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_ErrorString`](../document.lm2#L60966):**
+**Форма вызова [`XML_ErrorString`](../document.lm2#L67197):**
 
 ```lm2
 document\markup\expat\XML_ErrorString(input_code)
@@ -89,13 +91,15 @@ document\markup\expat\XML_ErrorString(input_code)
 
 Без аргументов.
 
+**Тип результата LMX:** `@const_XML_LChar`.
+
 ```c
 XMLPARSEAPI ( const XML_LChar * ) XML_ExpatVersion ( void )
 ```
 
-**Native result:** `const XML_LChar *`.
+**Нативный результат:** `const XML_LChar *`.
 
-**Форма вызова [`XML_ExpatVersion`](../document.lm2#L61716):**
+**Форма вызова [`XML_ExpatVersion`](../document.lm2#L67977):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersion()
@@ -115,13 +119,15 @@ document\markup\expat\XML_ExpatVersion()
 
 Без аргументов.
 
+**Тип результата LMX:** `XML_Expat_Version`.
+
 ```c
 XMLPARSEAPI ( XML_Expat_Version ) XML_ExpatVersionInfo ( void )
 ```
 
-**Native result:** `XML_Expat_Version`.
+**Нативный результат:** `XML_Expat_Version`.
 
-**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L61700):**
+**Форма вызова [`XML_ExpatVersionInfo`](../document.lm2#L67961):**
 
 ```lm2
 document\markup\expat\XML_ExpatVersionInfo()
@@ -141,17 +147,19 @@ document\markup\expat\XML_ExpatVersionInfo()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `context` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `context` | `@const_XML_Char` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ExternalEntityParserCreate ( XML_Parser parser , const XML_Char * context , const XML_Char * encoding )
 ```
 
-**Native result:** `XML_Parser`.
+**Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L61456):**
+**Форма вызова [`XML_ExternalEntityParserCreate`](../document.lm2#L67868):**
 
 ```lm2
 document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context input_encoding)
@@ -171,14 +179,14 @@ document\markup\expat\XML_ExternalEntityParserCreate(input_parser input_context 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `model` | `@c.XML_Content` | — |
+| `parser` | `XML_Parser` | — |
+| `model` | `@XML_Content` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_FreeContentModel ( XML_Parser parser , XML_Content * model )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -200,7 +208,7 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_FreeContentModel`](../document.lm2#L61614):**
+**Форма вызова [`XML_FreeContentModel`](../document.lm2#L67809):**
 
 ```lm2
 document\markup\expat\XML_FreeContentModel(input_parser input_model)
@@ -220,15 +228,17 @@ document\markup\expat\XML_FreeContentModel(input_parser input_model)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `@const_XML_Char`.
 
 ```c
 XMLPARSEAPI ( const XML_Char * ) XML_GetBase ( XML_Parser parser )
 ```
 
-**Native result:** `const XML_Char *`.
+**Нативный результат:** `const XML_Char *`.
 
-**Форма вызова [`XML_GetBase`](../document.lm2#L60905):**
+**Форма вызова [`XML_GetBase`](../document.lm2#L67000):**
 
 ```lm2
 document\markup\expat\XML_GetBase(input_parser)
@@ -248,14 +258,16 @@ document\markup\expat\XML_GetBase(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `int` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer ( XML_Parser parser , int len )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
 **Фрагмент исходного примера:**
 
@@ -277,7 +289,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_GetBuffer`](../document.lm2#L61558):**
+**Форма вызова [`XML_GetBuffer`](../document.lm2#L67753):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer(input_parser input_len)
@@ -297,16 +309,18 @@ document\markup\expat\XML_GetBuffer(input_parser input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `size_t` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 XMLPARSEAPI ( void * ) XML_GetBuffer64 ( XML_Parser parser , size_t len )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`XML_GetBuffer64`](../document.lm2#L61651):**
+**Форма вызова [`XML_GetBuffer64`](../document.lm2#L67894):**
 
 ```lm2
 document\markup\expat\XML_GetBuffer64(input_parser input_len)
@@ -326,7 +340,7 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
@@ -334,7 +348,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 устарел с Expat 2.9.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) int`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) int`.
 
 **Форма вызова `XML_GetCurrentByteCount`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -348,15 +362,17 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentByteCount64 ( XML_Parser parser )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L60914):**
+**Форма вызова [`XML_GetCurrentByteCount64`](../document.lm2#L67009):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteCount64(input_parser)
@@ -376,7 +392,7 @@ document\markup\expat\XML_GetCurrentByteCount64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
@@ -384,7 +400,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 устарел с Expat 2.9.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XML_Index`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XML_Index`.
 
 **Форма вызова `XML_GetCurrentByteIndex`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -398,15 +414,17 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEA
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `int64_t`.
 
 ```c
 XMLPARSEAPI ( int64_t ) XML_GetCurrentByteIndex64 ( XML_Parser parser )
 ```
 
-**Native result:** `int64_t`.
+**Нативный результат:** `int64_t`.
 
-**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L60878):**
+**Форма вызова [`XML_GetCurrentByteIndex64`](../document.lm2#L66991):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
@@ -426,7 +444,7 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
@@ -434,7 +452,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 устарел с Expat 2.9.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XML_Size`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XML_Size`.
 
 **Форма вызова `XML_GetCurrentColumnNumber`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -448,15 +466,17 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPAR
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentColumnNumber64 ( XML_Parser parser )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
-**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L60919):**
+**Форма вызова [`XML_GetCurrentColumnNumber64`](../document.lm2#L67014):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
@@ -476,7 +496,7 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
@@ -484,7 +504,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 устарел с Expat 2.9.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XML_Size`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XML_Size`.
 
 **Форма вызова `XML_GetCurrentLineNumber`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -498,13 +518,15 @@ XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSE
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `uint64_t`.
 
 ```c
 XMLPARSEAPI ( uint64_t ) XML_GetCurrentLineNumber64 ( XML_Parser parser )
 ```
 
-**Native result:** `uint64_t`.
+**Нативный результат:** `uint64_t`.
 
 **Фрагмент исходного примера:**
 
@@ -526,7 +548,7 @@ XML_ParserFree(parser);
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L60924):**
+**Форма вызова [`XML_GetCurrentLineNumber64`](../document.lm2#L67019):**
 
 ```lm2
 document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
@@ -546,13 +568,15 @@ document\markup\expat\XML_GetCurrentLineNumber64(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `enum_XML_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_GetErrorCode ( XML_Parser parser )
 ```
 
-**Native result:** `enum XML_Error`.
+**Нативный результат:** `enum XML_Error`.
 
 **Фрагмент исходного примера:**
 
@@ -574,7 +598,7 @@ return 0;
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_GetErrorCode`](../document.lm2#L60887):**
+**Форма вызова [`XML_GetErrorCode`](../document.lm2#L66959):**
 
 ```lm2
 document\markup\expat\XML_GetErrorCode(input_parser)
@@ -594,13 +618,15 @@ document\markup\expat\XML_GetErrorCode(input_parser)
 
 Без аргументов.
 
+**Тип результата LMX:** `@const_XML_Feature`.
+
 ```c
 XMLPARSEAPI ( const XML_Feature * ) XML_GetFeatureList ( void )
 ```
 
-**Native result:** `const XML_Feature *`.
+**Нативный результат:** `const XML_Feature *`.
 
-**Форма вызова [`XML_GetFeatureList`](../document.lm2#L61708):**
+**Форма вызова [`XML_GetFeatureList`](../document.lm2#L67969):**
 
 ```lm2
 document\markup\expat\XML_GetFeatureList()
@@ -620,15 +646,17 @@ document\markup\expat\XML_GetFeatureList()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_GetIdAttributeIndex ( XML_Parser parser )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L60933):**
+**Форма вызова [`XML_GetIdAttributeIndex`](../document.lm2#L66977):**
 
 ```lm2
 document\markup\expat\XML_GetIdAttributeIndex(input_parser)
@@ -648,7 +676,7 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `offset` | `@int` | — |
 | `size` | `@int` | — |
 
@@ -658,7 +686,7 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 устарел с Expat 2.9.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) const char *`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) const char *`.
 
 **Форма вызова `XML_GetInputContext`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -672,17 +700,19 @@ XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `offset` | `@c.int64_t` | — |
-| `size` | `@c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `offset` | `@int64_t` | — |
+| `size` | `@uint64_t` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 XMLPARSEAPI ( const char * ) XML_GetInputContext64 ( XML_Parser parser , int64_t * offset , uint64_t * size )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`XML_GetInputContext64`](../document.lm2#L61639):**
+**Форма вызова [`XML_GetInputContext64`](../document.lm2#L67882):**
 
 ```lm2
 document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size)
@@ -702,16 +732,16 @@ document\markup\expat\XML_GetInputContext64(input_parser input_offset input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `status` | `@c.XML_ParsingStatus` | — |
+| `parser` | `XML_Parser` | — |
+| `status` | `@XML_ParsingStatus` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_GetParsingStatus ( XML_Parser parser , XML_ParsingStatus * status )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L61625):**
+**Форма вызова [`XML_GetParsingStatus`](../document.lm2#L67820):**
 
 ```lm2
 document\markup\expat\XML_GetParsingStatus(input_parser input_status)
@@ -731,17 +761,19 @@ document\markup\expat\XML_GetParsingStatus(input_parser input_status)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `@c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `@XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool * value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L61380):**
+**Форма вызова [`XML_GetPropertyBool`](../document.lm2#L67671):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyBool(input_parser input_property input_value)
@@ -761,17 +793,19 @@ document\markup\expat\XML_GetPropertyBool(input_parser input_property input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
 | `value` | `@double` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double * value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L61408):**
+**Форма вызова [`XML_GetPropertyDouble`](../document.lm2#L67685):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_value)
@@ -791,17 +825,19 @@ document\markup\expat\XML_GetPropertyDouble(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `@c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `@uint64_t` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_GetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t * value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L61394):**
+**Форма вызова [`XML_GetPropertyUInt64`](../document.lm2#L67699):**
 
 ```lm2
 document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_value)
@@ -821,15 +857,17 @@ document\markup\expat\XML_GetPropertyUInt64(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_GetSpecifiedAttributeCount ( XML_Parser parser )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L60938):**
+**Форма вызова [`XML_GetSpecifiedAttributeCount`](../document.lm2#L66982):**
 
 ```lm2
 document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
@@ -849,16 +887,16 @@ document\markup\expat\XML_GetSpecifiedAttributeCount(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `ptr` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_MemFree ( XML_Parser parser , void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_MemFree`](../document.lm2#L61593):**
+**Форма вызова [`XML_MemFree`](../document.lm2#L67788):**
 
 ```lm2
 document\markup\expat\XML_MemFree(input_parser input_ptr)
@@ -878,14 +916,14 @@ document\markup\expat\XML_MemFree(input_parser input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `size` | `size_t` | — |
 
 ```c
 XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc ( XML_Parser parser , size_t size )
 ```
 
-**Native result:** `void * XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 )`.
+**Нативный результат:** `void * XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 )`.
 
 **Форма вызова `XML_MemMalloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -901,7 +939,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
 
@@ -909,7 +947,7 @@ XMLPARSEAPI ( void * ) XML_ATTR_MALLOC XML_ATTR_ALLOC_SIZE ( 2 ) XML_MemMalloc (
 XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser parser , void * ptr , size_t size )
 ```
 
-**Native result:** `void * XML_ATTR_ALLOC_SIZE ( 3 )`.
+**Нативный результат:** `void * XML_ATTR_ALLOC_SIZE ( 3 )`.
 
 **Форма вызова `XML_MemRealloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -925,18 +963,20 @@ XMLPARSEAPI ( void * ) XML_ATTR_ALLOC_SIZE ( 3 ) XML_MemRealloc ( XML_Parser par
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `parser` | `XML_Parser` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse ( XML_Parser parser , const char * s , int len , int isFinal )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse`](../document.lm2#L61472):**
+**Форма вызова [`XML_Parse`](../document.lm2#L67589):**
 
 ```lm2
 document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
@@ -956,18 +996,20 @@ document\markup\expat\XML_Parse(input_parser input_s input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `s` | `c.lmx_xlsxio_expat_readonly_char_609f1cc6fb` | — |
+| `parser` | `XML_Parser` | — |
+| `s` | `const_char_ptr` | — |
 | `len` | `size_t` | — |
-| `isFinal` | `c.XML_Bool` | — |
+| `isFinal` | `XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_Parse64 ( XML_Parser parser , const char * s , size_t len , XML_Bool isFinal )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_Parse64`](../document.lm2#L61488):**
+**Форма вызова [`XML_Parse64`](../document.lm2#L67605):**
 
 ```lm2
 document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
@@ -987,17 +1029,19 @@ document\markup\expat\XML_Parse64(input_parser input_s input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `int` | — |
 | `isFinal` | `int` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer ( XML_Parser parser , int len , int isFinal )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ParseBuffer`](../document.lm2#L61572):**
+**Форма вызова [`XML_ParseBuffer`](../document.lm2#L67767):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
@@ -1017,15 +1061,17 @@ document\markup\expat\XML_ParseBuffer(input_parser input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `len` | `size_t` | — |
-| `isFinal` | `c.XML_Bool` | — |
+| `isFinal` | `XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t len , XML_Bool isFinal )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
 **Фрагмент исходного примера:**
 
@@ -1047,7 +1093,7 @@ XMLPARSEAPI ( enum XML_Status ) XML_ParseBuffer64 ( XML_Parser parser , size_t l
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L61665):**
+**Форма вызова [`XML_ParseBuffer64`](../document.lm2#L67908):**
 
 ```lm2
 document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
@@ -1067,13 +1113,15 @@ document\markup\expat\XML_ParseBuffer64(input_parser input_len input_isFinal)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate ( const XML_Char * encoding )
 ```
 
-**Native result:** `XML_Parser`.
+**Нативный результат:** `XML_Parser`.
 
 **Фрагмент исходного примера:**
 
@@ -1095,7 +1143,7 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_ParserCreate`](../document.lm2#L60976):**
+**Форма вызова [`XML_ParserCreate`](../document.lm2#L67987):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate(input_encoding)
@@ -1115,16 +1163,18 @@ document\markup\expat\XML_ParserCreate(input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `namespaceSeparator` | `c.XML_Char` | — |
+| `encoding` | `@const_XML_Char` | — |
+| `namespaceSeparator` | `XML_Char` | — |
+
+**Тип результата LMX:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreateNS ( const XML_Char * encoding , XML_Char namespaceSeparator )
 ```
 
-**Native result:** `XML_Parser`.
+**Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L61677):**
+**Форма вызова [`XML_ParserCreateNS`](../document.lm2#L67938):**
 
 ```lm2
 document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator)
@@ -1144,17 +1194,19 @@ document\markup\expat\XML_ParserCreateNS(input_encoding input_namespaceSeparator
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
-| `memsuite` | `c.lmx_xlsxio_expat_readonly_XML_Memory_Handling_Suite_a716f4b7ca` | — |
-| `namespaceSeparator` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `encoding` | `@const_XML_Char` | — |
+| `memsuite` | `@const_XML_Memory_Handling_Suite` | — |
+| `namespaceSeparator` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `XML_Parser`.
 
 ```c
 XMLPARSEAPI ( XML_Parser ) XML_ParserCreate_MM ( const XML_Char * encoding , const XML_Memory_Handling_Suite * memsuite , const XML_Char * namespaceSeparator )
 ```
 
-**Native result:** `XML_Parser`.
+**Нативный результат:** `XML_Parser`.
 
-**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L61691):**
+**Форма вызова [`XML_ParserCreate_MM`](../document.lm2#L67952):**
 
 ```lm2
 document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_namespaceSeparator)
@@ -1174,13 +1226,13 @@ document\markup\expat\XML_ParserCreate_MM(input_encoding input_memsuite input_na
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_ParserFree ( XML_Parser parser )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1202,7 +1254,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_ParserFree`](../document.lm2#L60951):**
+**Форма вызова [`XML_ParserFree`](../document.lm2#L67032):**
 
 ```lm2
 document\markup\expat\XML_ParserFree(input_parser)
@@ -1222,16 +1274,18 @@ document\markup\expat\XML_ParserFree(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_ParserReset ( XML_Parser parser , const XML_Char * encoding )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_ParserReset`](../document.lm2#L61431):**
+**Форма вызова [`XML_ParserReset`](../document.lm2#L67843):**
 
 ```lm2
 document\markup\expat\XML_ParserReset(input_parser input_encoding)
@@ -1251,15 +1305,17 @@ document\markup\expat\XML_ParserReset(input_parser input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_ResumeParser ( XML_Parser parser )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_ResumeParser`](../document.lm2#L60896):**
+**Форма вызова [`XML_ResumeParser`](../document.lm2#L66968):**
 
 ```lm2
 document\markup\expat\XML_ResumeParser(input_parser)
@@ -1279,16 +1335,18 @@ document\markup\expat\XML_ResumeParser(input_parser)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
+| `parser` | `XML_Parser` | — |
+| `activationThresholdBytes` | `ulonglong` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L61512):**
+**Форма вызова [`XML_SetAllocTrackerActivationThreshold`](../document.lm2#L67920):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1308,16 +1366,18 @@ document\markup\expat\XML_SetAllocTrackerActivationThreshold(input_parser input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `maximumAmplificationFactor` | `float` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetAllocTrackerMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L61530):**
+**Форма вызова [`XML_SetAllocTrackerMaximumAmplification`](../document.lm2#L67725):**
 
 ```lm2
 document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1337,16 +1397,16 @@ document\markup\expat\XML_SetAllocTrackerMaximumAmplification(input_parser input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `attdecl` | `c.XML_AttlistDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `attdecl` | `XML_AttlistDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetAttlistDeclHandler ( XML_Parser parser , XML_AttlistDeclHandler attdecl )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L60987):**
+**Форма вызова [`XML_SetAttlistDeclHandler`](../document.lm2#L67248):**
 
 ```lm2
 document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
@@ -1366,16 +1426,18 @@ document\markup\expat\XML_SetAttlistDeclHandler(input_parser input_attdecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `base` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `base` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetBase ( XML_Parser parser , const XML_Char * base )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetBase`](../document.lm2#L61420):**
+**Форма вызова [`XML_SetBase`](../document.lm2#L67832):**
 
 ```lm2
 document\markup\expat\XML_SetBase(input_parser input_base)
@@ -1395,16 +1457,18 @@ document\markup\expat\XML_SetBase(input_parser input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `activationThresholdBytes` | `c.lmx_xlsxio_expat_unsigned_long_long_d4b0a29693` | — |
+| `parser` | `XML_Parser` | — |
+| `activationThresholdBytes` | `ulonglong` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionActivationThreshold ( XML_Parser parser , unsigned long long activationThresholdBytes )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L61518):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionActivationThreshold`](../document.lm2#L67926):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(input_parser input_activationThresholdBytes)
@@ -1424,16 +1488,18 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionActivationThreshold(in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `maximumAmplificationFactor` | `float` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetBillionLaughsAttackProtectionMaximumAmplification ( XML_Parser parser , float maximumAmplificationFactor )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L61536):**
+**Форма вызова [`XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../document.lm2#L67731):**
 
 ```lm2
 document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(input_parser input_maximumAmplificationFactor)
@@ -1453,17 +1519,17 @@ document\markup\expat\XML_SetBillionLaughsAttackProtectionMaximumAmplification(i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartCdataSectionHandler` | — |
-| `end` | `c.XML_EndCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartCdataSectionHandler` | — |
+| `end` | `XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start , XML_EndCdataSectionHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L61205):**
+**Форма вызова [`XML_SetCdataSectionHandler`](../document.lm2#L67466):**
 
 ```lm2
 document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_end)
@@ -1483,16 +1549,16 @@ document\markup\expat\XML_SetCdataSectionHandler(input_parser input_start input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_CharacterDataHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_CharacterDataHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCharacterDataHandler ( XML_Parser parser , XML_CharacterDataHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L61032):**
+**Форма вызова [`XML_SetCharacterDataHandler`](../document.lm2#L67293):**
 
 ```lm2
 document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
@@ -1512,16 +1578,16 @@ document\markup\expat\XML_SetCharacterDataHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_CommentHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_CommentHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetCommentHandler ( XML_Parser parser , XML_CommentHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L61043):**
+**Форма вызова [`XML_SetCommentHandler`](../document.lm2#L67304):**
 
 ```lm2
 document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
@@ -1541,16 +1607,16 @@ document\markup\expat\XML_SetCommentHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_DefaultHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandler ( XML_Parser parser , XML_DefaultHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L61054):**
+**Форма вызова [`XML_SetDefaultHandler`](../document.lm2#L67315):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
@@ -1570,16 +1636,16 @@ document\markup\expat\XML_SetDefaultHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_DefaultHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_DefaultHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDefaultHandlerExpand ( XML_Parser parser , XML_DefaultHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L61060):**
+**Форма вызова [`XML_SetDefaultHandlerExpand`](../document.lm2#L67321):**
 
 ```lm2
 document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
@@ -1599,17 +1665,17 @@ document\markup\expat\XML_SetDefaultHandlerExpand(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartDoctypeDeclHandler` | — |
-| `end` | `c.XML_EndDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start , XML_EndDoctypeDeclHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L61229):**
+**Форма вызова [`XML_SetDoctypeDeclHandler`](../document.lm2#L67490):**
 
 ```lm2
 document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_end)
@@ -1629,14 +1695,14 @@ document\markup\expat\XML_SetDoctypeDeclHandler(input_parser input_start input_e
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `eldecl` | `c.XML_ElementDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `eldecl` | `XML_ElementDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementDeclHandler ( XML_Parser parser , XML_ElementDeclHandler eldecl )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1658,7 +1724,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L61071):**
+**Форма вызова [`XML_SetElementDeclHandler`](../document.lm2#L67332):**
 
 ```lm2
 document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
@@ -1678,15 +1744,15 @@ document\markup\expat\XML_SetElementDeclHandler(input_parser input_eldecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartElementHandler` | — |
-| `end` | `c.XML_EndElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartElementHandler` | — |
+| `end` | `XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetElementHandler ( XML_Parser parser , XML_StartElementHandler start , XML_EndElementHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -1708,7 +1774,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_SetElementHandler`](../document.lm2#L61253):**
+**Форма вызова [`XML_SetElementHandler`](../document.lm2#L67514):**
 
 ```lm2
 document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
@@ -1728,16 +1794,18 @@ document\markup\expat\XML_SetElementHandler(input_parser input_start input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `encoding` | `c.lmx_xlsxio_expat_readonly_XML_Char_28caebeeec` | — |
+| `parser` | `XML_Parser` | — |
+| `encoding` | `@const_XML_Char` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_SetEncoding ( XML_Parser parser , const XML_Char * encoding )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
-**Форма вызова [`XML_SetEncoding`](../document.lm2#L61442):**
+**Форма вызова [`XML_SetEncoding`](../document.lm2#L67854):**
 
 ```lm2
 document\markup\expat\XML_SetEncoding(input_parser input_encoding)
@@ -1757,16 +1825,16 @@ document\markup\expat\XML_SetEncoding(input_parser input_encoding)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndCdataSectionHandler ( XML_Parser parser , XML_EndCdataSectionHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L61082):**
+**Форма вызова [`XML_SetEndCdataSectionHandler`](../document.lm2#L67343):**
 
 ```lm2
 document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
@@ -1786,16 +1854,16 @@ document\markup\expat\XML_SetEndCdataSectionHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndDoctypeDeclHandler ( XML_Parser parser , XML_EndDoctypeDeclHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L61093):**
+**Форма вызова [`XML_SetEndDoctypeDeclHandler`](../document.lm2#L67354):**
 
 ```lm2
 document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
@@ -1815,16 +1883,16 @@ document\markup\expat\XML_SetEndDoctypeDeclHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_EndElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_EndElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndElementHandler ( XML_Parser parser , XML_EndElementHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L61104):**
+**Форма вызова [`XML_SetEndElementHandler`](../document.lm2#L67365):**
 
 ```lm2
 document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
@@ -1844,16 +1912,16 @@ document\markup\expat\XML_SetEndElementHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `end` | `c.XML_EndNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEndNamespaceDeclHandler ( XML_Parser parser , XML_EndNamespaceDeclHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L61115):**
+**Форма вызова [`XML_SetEndNamespaceDeclHandler`](../document.lm2#L67376):**
 
 ```lm2
 document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
@@ -1873,16 +1941,16 @@ document\markup\expat\XML_SetEndNamespaceDeclHandler(input_parser input_end)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_EntityDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_EntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetEntityDeclHandler ( XML_Parser parser , XML_EntityDeclHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L61126):**
+**Форма вызова [`XML_SetEntityDeclHandler`](../document.lm2#L67387):**
 
 ```lm2
 document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
@@ -1902,16 +1970,16 @@ document\markup\expat\XML_SetEntityDeclHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_ExternalEntityRefHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_ExternalEntityRefHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandler ( XML_Parser parser , XML_ExternalEntityRefHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L61137):**
+**Форма вызова [`XML_SetExternalEntityRefHandler`](../document.lm2#L67398):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler)
@@ -1931,16 +1999,16 @@ document\markup\expat\XML_SetExternalEntityRefHandler(input_parser input_handler
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `arg` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetExternalEntityRefHandlerArg ( XML_Parser parser , void * arg )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L61583):**
+**Форма вызова [`XML_SetExternalEntityRefHandlerArg`](../document.lm2#L67778):**
 
 ```lm2
 document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
@@ -1960,8 +2028,8 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `hash_salt` | `c.lmx_xlsxio_expat_unsigned_long_4416a2cdef` | — |
+| `parser` | `XML_Parser` | — |
+| `hash_salt` | `ulong` | — |
 
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
@@ -1969,7 +2037,7 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 устарел с Expat 2.8.0.
 
-**Native result:** `XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) int`.
+**Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) int`.
 
 **Форма вызова `XML_SetHashSalt`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1983,16 +2051,18 @@ XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `entropy` | `c.lmx_xlsxio_expat_readonly_uint8_t_16_55a86d3732` | — |
+| `parser` | `XML_Parser` | — |
+| `entropy` | `const_uint8_t_array_16_parameter` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetHashSalt16Bytes ( XML_Parser parser , const uint8_t entropy [ 16 ] )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L61500):**
+**Форма вызова [`XML_SetHashSalt16Bytes`](../document.lm2#L67617):**
 
 ```lm2
 document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
@@ -2012,17 +2082,17 @@ document\markup\expat\XML_SetHashSalt16Bytes(input_parser input_entropy)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartNamespaceDeclHandler` | — |
-| `end` | `c.XML_EndNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | — |
+| `end` | `XML_EndNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start , XML_EndNamespaceDeclHandler end )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L61277):**
+**Форма вызова [`XML_SetNamespaceDeclHandler`](../document.lm2#L67538):**
 
 ```lm2
 document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input_end)
@@ -2042,16 +2112,16 @@ document\markup\expat\XML_SetNamespaceDeclHandler(input_parser input_start input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_NotStandaloneHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_NotStandaloneHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotStandaloneHandler ( XML_Parser parser , XML_NotStandaloneHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L61148):**
+**Форма вызова [`XML_SetNotStandaloneHandler`](../document.lm2#L67409):**
 
 ```lm2
 document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
@@ -2071,16 +2141,16 @@ document\markup\expat\XML_SetNotStandaloneHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_NotationDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_NotationDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetNotationDeclHandler ( XML_Parser parser , XML_NotationDeclHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L61159):**
+**Форма вызова [`XML_SetNotationDeclHandler`](../document.lm2#L67420):**
 
 ```lm2
 document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
@@ -2100,16 +2170,18 @@ document\markup\expat\XML_SetNotationDeclHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `parsing` | `c.lmx_xlsxio_expat_enum_XML_ParamEntityParsing_186bd9cafd` | — |
+| `parser` | `XML_Parser` | — |
+| `parsing` | `enum_XML_ParamEntityParsing` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 XMLPARSEAPI ( int ) XML_SetParamEntityParsing ( XML_Parser parser , enum XML_ParamEntityParsing parsing )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L61324):**
+**Форма вызова [`XML_SetParamEntityParsing`](../document.lm2#L67629):**
 
 ```lm2
 document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
@@ -2129,16 +2201,16 @@ document\markup\expat\XML_SetParamEntityParsing(input_parser input_parsing)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_ProcessingInstructionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_ProcessingInstructionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetProcessingInstructionHandler ( XML_Parser parser , XML_ProcessingInstructionHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L61170):**
+**Форма вызова [`XML_SetProcessingInstructionHandler`](../document.lm2#L67431):**
 
 ```lm2
 document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_handler)
@@ -2158,17 +2230,19 @@ document\markup\expat\XML_SetProcessingInstructionHandler(input_parser input_han
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyBool ( XML_Parser parser , enum XML_Parser_Property property , XML_Bool value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L61338):**
+**Форма вызова [`XML_SetPropertyBool`](../document.lm2#L67643):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyBool(input_parser input_property input_value)
@@ -2188,17 +2262,19 @@ document\markup\expat\XML_SetPropertyBool(input_parser input_property input_valu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
 | `value` | `double` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyDouble ( XML_Parser parser , enum XML_Parser_Property property , double value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L61366):**
+**Форма вызова [`XML_SetPropertyDouble`](../document.lm2#L67657):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_value)
@@ -2218,17 +2294,19 @@ document\markup\expat\XML_SetPropertyDouble(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `property` | `c.lmx_xlsxio_expat_enum_XML_Parser_Property_d77c8264ec` | — |
-| `value` | `c.uint64_t` | — |
+| `parser` | `XML_Parser` | — |
+| `property` | `enum_XML_Parser_Property` | — |
+| `value` | `uint64_t` | — |
+
+**Тип результата LMX:** `enum_XML_Prop_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Prop_Error ) XML_SetPropertyUInt64 ( XML_Parser parser , enum XML_Parser_Property property , uint64_t value )
 ```
 
-**Native result:** `enum XML_Prop_Error`.
+**Нативный результат:** `enum XML_Prop_Error`.
 
-**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L61352):**
+**Форма вызова [`XML_SetPropertyUInt64`](../document.lm2#L67713):**
 
 ```lm2
 document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_value)
@@ -2248,16 +2326,18 @@ document\markup\expat\XML_SetPropertyUInt64(input_parser input_property input_va
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `enabled` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `enabled` | `XML_Bool` | — |
+
+**Тип результата LMX:** `XML_Bool`.
 
 ```c
 XMLPARSEAPI ( XML_Bool ) XML_SetReparseDeferralEnabled ( XML_Parser parser , XML_Bool enabled )
 ```
 
-**Native result:** `XML_Bool`.
+**Нативный результат:** `XML_Bool`.
 
-**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L60999):**
+**Форма вызова [`XML_SetReparseDeferralEnabled`](../document.lm2#L67260):**
 
 ```lm2
 document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
@@ -2277,16 +2357,16 @@ document\markup\expat\XML_SetReparseDeferralEnabled(input_parser input_enabled)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `do_nst` | `int` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetReturnNSTriplet ( XML_Parser parser , int do_nst )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L61547):**
+**Форма вызова [`XML_SetReturnNSTriplet`](../document.lm2#L67742):**
 
 ```lm2
 document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
@@ -2306,16 +2386,16 @@ document\markup\expat\XML_SetReturnNSTriplet(input_parser input_do_nst)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_SkippedEntityHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_SkippedEntityHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetSkippedEntityHandler ( XML_Parser parser , XML_SkippedEntityHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L61181):**
+**Форма вызова [`XML_SetSkippedEntityHandler`](../document.lm2#L67442):**
 
 ```lm2
 document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
@@ -2335,16 +2415,16 @@ document\markup\expat\XML_SetSkippedEntityHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartCdataSectionHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartCdataSectionHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartCdataSectionHandler ( XML_Parser parser , XML_StartCdataSectionHandler start )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L61192):**
+**Форма вызова [`XML_SetStartCdataSectionHandler`](../document.lm2#L67453):**
 
 ```lm2
 document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
@@ -2364,16 +2444,16 @@ document\markup\expat\XML_SetStartCdataSectionHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartDoctypeDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartDoctypeDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartDoctypeDeclHandler ( XML_Parser parser , XML_StartDoctypeDeclHandler start )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L61216):**
+**Форма вызова [`XML_SetStartDoctypeDeclHandler`](../document.lm2#L67477):**
 
 ```lm2
 document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
@@ -2393,16 +2473,16 @@ document\markup\expat\XML_SetStartDoctypeDeclHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_StartElementHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_StartElementHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartElementHandler ( XML_Parser parser , XML_StartElementHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L61240):**
+**Форма вызова [`XML_SetStartElementHandler`](../document.lm2#L67501):**
 
 ```lm2
 document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
@@ -2422,16 +2502,16 @@ document\markup\expat\XML_SetStartElementHandler(input_parser input_handler)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `start` | `c.XML_StartNamespaceDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `start` | `XML_StartNamespaceDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetStartNamespaceDeclHandler ( XML_Parser parser , XML_StartNamespaceDeclHandler start )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L61264):**
+**Форма вызова [`XML_SetStartNamespaceDeclHandler`](../document.lm2#L67525):**
 
 ```lm2
 document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
@@ -2451,17 +2531,17 @@ document\markup\expat\XML_SetStartNamespaceDeclHandler(input_parser input_start)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_UnknownEncodingHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_UnknownEncodingHandler` | — |
 | `encodingHandlerData` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnknownEncodingHandler ( XML_Parser parser , XML_UnknownEncodingHandler handler , void * encodingHandlerData )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L61290):**
+**Форма вызова [`XML_SetUnknownEncodingHandler`](../document.lm2#L67551):**
 
 ```lm2
 document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler input_encodingHandlerData)
@@ -2481,16 +2561,16 @@ document\markup\expat\XML_SetUnknownEncodingHandler(input_parser input_handler i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `handler` | `c.XML_UnparsedEntityDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `handler` | `XML_UnparsedEntityDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUnparsedEntityDeclHandler ( XML_Parser parser , XML_UnparsedEntityDeclHandler handler )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L61301):**
+**Форма вызова [`XML_SetUnparsedEntityDeclHandler`](../document.lm2#L67562):**
 
 ```lm2
 document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handler)
@@ -2510,14 +2590,14 @@ document\markup\expat\XML_SetUnparsedEntityDeclHandler(input_parser input_handle
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 | `userData` | `@` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetUserData ( XML_Parser parser , void * userData )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Фрагмент исходного примера:**
 
@@ -2539,7 +2619,7 @@ do {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_SetUserData`](../document.lm2#L61603):**
+**Форма вызова [`XML_SetUserData`](../document.lm2#L67798):**
 
 ```lm2
 document\markup\expat\XML_SetUserData(input_parser input_userData)
@@ -2559,16 +2639,16 @@ document\markup\expat\XML_SetUserData(input_parser input_userData)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `xmldecl` | `c.XML_XmlDeclHandler` | — |
+| `parser` | `XML_Parser` | — |
+| `xmldecl` | `XML_XmlDeclHandler` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_SetXmlDeclHandler ( XML_Parser parser , XML_XmlDeclHandler xmldecl )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L61312):**
+**Форма вызова [`XML_SetXmlDeclHandler`](../document.lm2#L67573):**
 
 ```lm2
 document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
@@ -2588,14 +2668,16 @@ document\markup\expat\XML_SetXmlDeclHandler(input_parser input_xmldecl)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `resumable` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `resumable` | `XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Status`.
 
 ```c
 XMLPARSEAPI ( enum XML_Status ) XML_StopParser ( XML_Parser parser , XML_Bool resumable )
 ```
 
-**Native result:** `enum XML_Status`.
+**Нативный результат:** `enum XML_Status`.
 
 **Фрагмент исходного примера:**
 
@@ -2617,7 +2699,7 @@ main(void) {
 
 Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT (библиотека); для файлов CMake авторы указывают лицензию KDE BSD для системы сборки. Пример не запускался (NOT_RUN). Условия запуска: XML в stdin.
 
-**Форма вызова [`XML_StopParser`](../document.lm2#L61010):**
+**Форма вызова [`XML_StopParser`](../document.lm2#L67271):**
 
 ```lm2
 document\markup\expat\XML_StopParser(input_parser input_resumable)
@@ -2637,16 +2719,18 @@ document\markup\expat\XML_StopParser(input_parser input_resumable)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
-| `useDTD` | `c.XML_Bool` | — |
+| `parser` | `XML_Parser` | — |
+| `useDTD` | `XML_Bool` | — |
+
+**Тип результата LMX:** `enum_XML_Error`.
 
 ```c
 XMLPARSEAPI ( enum XML_Error ) XML_UseForeignDTD ( XML_Parser parser , XML_Bool useDTD )
 ```
 
-**Native result:** `enum XML_Error`.
+**Нативный результат:** `enum XML_Error`.
 
-**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L61021):**
+**Форма вызова [`XML_UseForeignDTD`](../document.lm2#L67282):**
 
 ```lm2
 document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
@@ -2666,15 +2750,15 @@ document\markup\expat\XML_UseForeignDTD(input_parser input_useDTD)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `parser` | `c.XML_Parser` | — |
+| `parser` | `XML_Parser` | — |
 
 ```c
 XMLPARSEAPI ( void ) XML_UseParserAsHandlerArg ( XML_Parser parser )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L60956):**
+**Форма вызова [`XML_UseParserAsHandlerArg`](../document.lm2#L67037):**
 
 ```lm2
 document\markup\expat\XML_UseParserAsHandlerArg(input_parser)

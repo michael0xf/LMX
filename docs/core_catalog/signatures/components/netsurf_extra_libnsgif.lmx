@@ -23,35 +23,35 @@ C99SignatureData_netsurf_extra_libnsgif:
 
 C99Signatures_netsurf_extra_libnsgif:
     Facades:
-        nsgif_create :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab_a6e35e5690be\bitmap_vt_bitmap_fmt_gif_out_to_c_nsgif_error
-        nsgif_data_complete :: image\libnsgif\ref_c_nsgif_t\gif_to_void
-        nsgif_data_scan :: image\libnsgif\mixed_ref_c_nsgif_t_size_t_c_lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10\gif_size_data_to_c_nsgif_error
-        nsgif_destroy :: image\libnsgif\ref_c_nsgif_t\gif_to_void
-        nsgif_frame_decode :: image\libnsgif\mixed_ref_c_nsgif_t_c_uint32_t_ref_ref_c_nsgif_bitmap_t\gif_frame_bitmap_to_c_nsgif_error
-        nsgif_frame_prepare :: image\libnsgif\mixed_ref_c_nsgif_t_ref_c_nsgif_rect_t_ref_c_uint32_t_ref_c_uint32_t\gif_area_delay_cs_frame_new_to_c_nsgif_error
-        nsgif_get_frame_info :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_uint32_t\gif_frame_to_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_frame_info_t_7eb8ef74fe
-        nsgif_get_info :: image\libnsgif\c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850\gif_to_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_info_t_18e006672c
-        nsgif_global_palette :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_lmx_59342e4ed021\gif_table_entries_to_void
-        nsgif_local_palette :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_uin_e3c5efcff893\gif_frame_table_entries_to_c_bool
-        nsgif_reset :: image\libnsgif\ref_c_nsgif_t\gif_to_c_nsgif_error
-        nsgif_set_frame_delay_behaviour :: image\libnsgif\mixed_ref_c_nsgif_t_c_uint16_t_c_uint16_t\gif_delay_min_delay_default_to_void
-        nsgif_str_disposal :: image\libnsgif\c_lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3\disposal_to_c_lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3
-        nsgif_strerror :: image\libnsgif\c_nsgif_error\err_to_c_lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3
+        nsgif_create :: image\libnsgif\mixed_ref_const_nsgif_bitmap_cb_vt_nsgif_bitmap_fmt_t_ref_ref_nsgif_t\bitmap_vt_bitmap_fmt_gif_out_to_nsgif_error
+        nsgif_data_complete :: image\libnsgif\ref_nsgif_t\gif_to_void
+        nsgif_data_scan :: image\libnsgif\mixed_ref_nsgif_t_size_t_const_uint8_t_ptr\gif_size_data_to_nsgif_error
+        nsgif_destroy :: image\libnsgif\ref_nsgif_t\gif_to_void
+        nsgif_frame_decode :: image\libnsgif\mixed_ref_nsgif_t_uint32_t_ref_ref_nsgif_bitmap_t\gif_frame_bitmap_to_nsgif_error
+        nsgif_frame_prepare :: image\libnsgif\mixed_ref_nsgif_t_ref_nsgif_rect_t_ref_uint32_t_ref_uint32_t\gif_area_delay_cs_frame_new_to_nsgif_error
+        nsgif_get_frame_info :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t\gif_frame_to_ref_const_nsgif_frame_info_t
+        nsgif_get_info :: image\libnsgif\ref_const_nsgif_t\gif_to_ref_const_nsgif_info_t
+        nsgif_global_palette :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\gif_table_entries_to_void
+        nsgif_local_palette :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\gif_frame_table_entries_to_native_bool
+        nsgif_reset :: image\libnsgif\ref_nsgif_t\gif_to_nsgif_error
+        nsgif_set_frame_delay_behaviour :: image\libnsgif\mixed_ref_nsgif_t_uint16_t_uint16_t\gif_delay_min_delay_default_to_void
+        nsgif_str_disposal :: image\libnsgif\enum_nsgif_disposal_arguments\disposal_to_const_char_ptr
+        nsgif_strerror :: image\libnsgif\nsgif_error_arguments\err_to_const_char_ptr
     Native:
-        nsgif_create :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab_a6e35e5690be\bitmap_vt_bitmap_fmt_gif_out_to_c_nsgif_error
-        nsgif_data_complete :: image\libnsgif\ref_c_nsgif_t\gif_to_void
-        nsgif_data_scan :: image\libnsgif\mixed_ref_c_nsgif_t_size_t_c_lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10\gif_size_data_to_c_nsgif_error
-        nsgif_destroy :: image\libnsgif\ref_c_nsgif_t\gif_to_void
-        nsgif_frame_decode :: image\libnsgif\mixed_ref_c_nsgif_t_c_uint32_t_ref_ref_c_nsgif_bitmap_t\gif_frame_bitmap_to_c_nsgif_error
-        nsgif_frame_prepare :: image\libnsgif\mixed_ref_c_nsgif_t_ref_c_nsgif_rect_t_ref_c_uint32_t_ref_c_uint32_t\gif_area_delay_cs_frame_new_to_c_nsgif_error
-        nsgif_get_frame_info :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_uint32_t\gif_frame_to_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_frame_info_t_7eb8ef74fe
-        nsgif_get_info :: image\libnsgif\c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850\gif_to_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_info_t_18e006672c
-        nsgif_global_palette :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_lmx_59342e4ed021\gif_table_entries_to_void
-        nsgif_local_palette :: image\libnsgif\mixed_c_lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850_c_uin_e3c5efcff893\gif_frame_table_entries_to_c_bool
-        nsgif_reset :: image\libnsgif\ref_c_nsgif_t\gif_to_c_nsgif_error
-        nsgif_set_frame_delay_behaviour :: image\libnsgif\mixed_ref_c_nsgif_t_c_uint16_t_c_uint16_t\gif_delay_min_delay_default_to_void
-        nsgif_str_disposal :: image\libnsgif\c_lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3\disposal_to_c_lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3
-        nsgif_strerror :: image\libnsgif\c_nsgif_error\err_to_c_lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3
+        nsgif_create :: image\libnsgif\mixed_ref_const_nsgif_bitmap_cb_vt_nsgif_bitmap_fmt_t_ref_ref_nsgif_t\bitmap_vt_bitmap_fmt_gif_out_to_nsgif_error
+        nsgif_data_complete :: image\libnsgif\ref_nsgif_t\gif_to_void
+        nsgif_data_scan :: image\libnsgif\mixed_ref_nsgif_t_size_t_const_uint8_t_ptr\gif_size_data_to_nsgif_error
+        nsgif_destroy :: image\libnsgif\ref_nsgif_t\gif_to_void
+        nsgif_frame_decode :: image\libnsgif\mixed_ref_nsgif_t_uint32_t_ref_ref_nsgif_bitmap_t\gif_frame_bitmap_to_nsgif_error
+        nsgif_frame_prepare :: image\libnsgif\mixed_ref_nsgif_t_ref_nsgif_rect_t_ref_uint32_t_ref_uint32_t\gif_area_delay_cs_frame_new_to_nsgif_error
+        nsgif_get_frame_info :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t\gif_frame_to_ref_const_nsgif_frame_info_t
+        nsgif_get_info :: image\libnsgif\ref_const_nsgif_t\gif_to_ref_const_nsgif_info_t
+        nsgif_global_palette :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\gif_table_entries_to_void
+        nsgif_local_palette :: image\libnsgif\mixed_ref_const_nsgif_t_uint32_t_uint32_t_array_NSGIF_MAX_COLOURS_ref_size_t\gif_frame_table_entries_to_native_bool
+        nsgif_reset :: image\libnsgif\ref_nsgif_t\gif_to_nsgif_error
+        nsgif_set_frame_delay_behaviour :: image\libnsgif\mixed_ref_nsgif_t_uint16_t_uint16_t\gif_delay_min_delay_default_to_void
+        nsgif_str_disposal :: image\libnsgif\enum_nsgif_disposal_arguments\disposal_to_const_char_ptr
+        nsgif_strerror :: image\libnsgif\nsgif_error_arguments\err_to_const_char_ptr
     Callbacks:
         create :: C99SignatureData_netsurf_extra_libnsgif\d_e2f125c921ed37f3717d
         destroy :: C99SignatureData_netsurf_extra_libnsgif\d_48d4b66adebf3e13bc30

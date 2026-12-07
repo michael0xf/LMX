@@ -4,6 +4,7 @@ C99Help_base_cephes:
     []char: component "base:cephes"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_cephes.lmx"
     []char: methodGuide "help/base_cephes.md#method-capi_24f08cafb8396540"
     Brief:

@@ -10,10 +10,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L21187) | Память, строки, контейнеры, файлы и системные службы. |
-| LibYAML | [Справка](../../docs/core_catalog/bindings/documents_libyaml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L21327) | Сканирование, разбор и вывод YAML с явным временем жизни парсера, средства вывода и событий. |
-| tomlc99 | [Справка](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22000) | Разбор конфигурационных таблиц TOML и чтение типизированных значений. |
-| inih | [Справка](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L21232) | Разбор INI с синхронным обработчиком записей и указанием первой некорректной строки. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22619) | Память, строки, контейнеры, файлы и системные службы. |
+| LibYAML | [Справка](../../docs/core_catalog/bindings/documents_libyaml.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22809) | Сканирование, разбор и вывод YAML с явным временем жизни парсера, средства вывода и событий. |
+| tomlc99 | [Справка](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L23642) | Разбор конфигурационных таблиц TOML и чтение типизированных значений. |
+| inih | [Справка](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L22694) | Разбор INI с синхронным обработчиком записей и указанием первой некорректной строки. |
 
 ## Содержание
 
@@ -33,9 +33,9 @@ INI передаёт найденные пары обработчику. TOML в
 | `handler`, `user`, `data`, `file`, `string`, `filename`, `handler_func`, `input` | Источник текста с длиной, файл или callback чтения. INI handler получает section/key/value и переданное user-состояние. |
 | `errbuf`, `errbufsz`, `err`, `encoding` | Буфер диагностического текста и его ёмкость либо объект ошибки; encoding выбирает кодировку YAML-входа. |
 
-- [`document\config\ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L21195)
+- [`document\config\ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L22647)
 
-  **Форма вызова [`gb_ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L21195):**
+  **Форма вызова [`gb_ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L22647):**
 
   ```lm2
   document\config\gb\ini_error_string(input_err)
@@ -47,9 +47,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f7a5b65cecd0b080).
 
-- [`document\config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21209)
+- [`document\config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22671)
 
-  **Форма вызова [`gb_ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21209):**
+  **Форма вызова [`gb_ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22671):**
 
   ```lm2
   document\config\gb\ini_parse(input_filename input_handler_func input_data)
@@ -61,9 +61,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1c8fd6913e4e8f25).
 
-- [`document\config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21223)
+- [`document\config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22685)
 
-  **Форма вызова [`gb_ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21223):**
+  **Форма вызова [`gb_ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22685):**
 
   ```lm2
   document\config\gb\ini_parse_file(input_file input_handler_func input_data)
@@ -75,11 +75,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_475832fbac434872).
 
-- [`document\config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21265)
+- [`document\config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22729)
 
   Разобрать файл в стиле INI. Может содержать [разделы], пары имя=значение (пробелы удалены) и комментарии, начинающиеся с ';' (точка с запятой). Раздел имеет вид "", если пара имя=значение анализируется перед любым заголовком раздела. Пары имя:значение также поддерживаются в качестве уступки configparser Python.
 
-  **Форма вызова [`ini_parse`](../../docs/core_catalog/bindings/document.lm2#L21265):**
+  **Форма вызова [`ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22729):**
 
   ```lm2
   document\config\inih\ini_parse(input_filename input_handler input_user)
@@ -91,11 +91,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_a7d97347b980a1f3).
 
-- [`document\config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21314)
+- [`document\config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22796)
 
   То же, что ini_parse(), но вместо имени файла принимает FILE*. Это не закрывает файл после его завершения — это должен сделать вызывающий объект.
 
-  **Форма вызова [`ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L21314):**
+  **Форма вызова [`ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22796):**
 
   ```lm2
   document\config\inih\ini_parse_file(input_file input_handler input_user)
@@ -107,11 +107,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_9a260b6f922c351c).
 
-- [`document\config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L21248)
+- [`document\config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22780)
 
   То же, что ini_parse(), но вместо имени файла принимает function pointer ini_reader. Используется для реализации пользовательского или строкового ввода-вывода (см. также ini_parse_string).
 
-  **Форма вызова [`ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L21248):**
+  **Форма вызова [`ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22780):**
 
   ```lm2
   document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
@@ -123,11 +123,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_40fc52218d9c1768).
 
-- [`document\config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L21280)
+- [`document\config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22744)
 
   То же, что ini_parse(), но вместо файла принимает string с нулевым завершением и данными INI. Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory.
 
-  **Форма вызова [`ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L21280):**
+  **Форма вызова [`ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22744):**
 
   ```lm2
   document\config\inih\ini_parse_string(input_string input_handler input_user)
@@ -139,11 +139,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_1117ef09b39579e4).
 
-- [`document\config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L21298)
+- [`document\config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22762)
 
   То же, что ini_parse_string(), но принимает string и ее длину, исключая strlen(). Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory, или для взаимодействия с C++ std::string_view.
 
-  **Форма вызова [`ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L21298):**
+  **Форма вызова [`ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22762):**
 
   ```lm2
   document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
@@ -155,11 +155,11 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_inih.ru.md#method-capi_9e33c6ee265ffd85).
 
-- [`document\config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L22385)
+- [`document\config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23731)
 
   Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
-  **Форма вызова [`toml_parse`](../../docs/core_catalog/bindings/document.lm2#L22385):**
+  **Форма вызова [`toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23731):**
 
   ```lm2
   document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
@@ -171,7 +171,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_e9da4580c34079bf).
 
-- [`document\config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22369)
+- [`document\config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23715)
 
   Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
@@ -195,7 +195,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22369):**
+  **Форма вызова [`toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23715):**
 
   ```lm2
   document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
@@ -207,7 +207,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_a7e2c8a4373ace87).
 
-- [`document\config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L21880)
+- [`document\config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23385)
 
   **Фрагмент исходного примера:**
 
@@ -229,7 +229,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L21880):**
+  **Форма вызова [`yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23385):**
 
   ```lm2
   document\config\libyaml\yaml_parser_delete(input_parser)
@@ -241,7 +241,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_ff77ab45a161a1e3).
 
-- [`document\config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L21872)
+- [`document\config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23377)
 
   **Фрагмент исходного примера:**
 
@@ -263,7 +263,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L21872):**
+  **Форма вызова [`yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23377):**
 
   ```lm2
   document\config\libyaml\yaml_parser_initialize(input_parser)
@@ -275,9 +275,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_0b9aafe4da5a38ce).
 
-- [`document\config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L21729)
+- [`document\config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23210)
 
-  **Форма вызова [`yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L21729):**
+  **Форма вызова [`yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23210):**
 
   ```lm2
   document\config\libyaml\yaml_parser_load(input_parser input_document)
@@ -289,7 +289,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_123d0afba056685c).
 
-- [`document\config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L21741)
+- [`document\config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23222)
 
   **Фрагмент исходного примера:**
 
@@ -311,7 +311,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L21741):**
+  **Форма вызова [`yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23222):**
 
   ```lm2
   document\config\libyaml\yaml_parser_parse(input_parser input_event)
@@ -323,9 +323,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_3c71e56ca4bb5cc4).
 
-- [`document\config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L21766)
+- [`document\config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23247)
 
-  **Форма вызова [`yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L21766):**
+  **Форма вызова [`yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23247):**
 
   ```lm2
   document\config\libyaml\yaml_parser_scan(input_parser input_token)
@@ -337,9 +337,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1d61867547553cc2).
 
-- [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21706)
+- [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23258)
 
-  **Форма вызова [`yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21706):**
+  **Форма вызова [`yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23258):**
 
   ```lm2
   document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
@@ -351,9 +351,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_4fd6a018efd7f0d5).
 
-- [`document\config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L21754)
+- [`document\config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23235)
 
-  **Форма вызова [`yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L21754):**
+  **Форма вызова [`yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23235):**
 
   ```lm2
   document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
@@ -365,7 +365,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1c3463a2b87c72db).
 
-- [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L21717)
+- [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23198)
 
   **Фрагмент исходного примера:**
 
@@ -387,7 +387,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L21717):**
+  **Форма вызова [`yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23198):**
 
   ```lm2
   document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
@@ -399,9 +399,9 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_4cb66fe9f4078aed).
 
-- [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L21695)
+- [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23187)
 
-  **Форма вызова [`yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L21695):**
+  **Форма вызова [`yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23187):**
 
   ```lm2
   document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
@@ -423,8 +423,8 @@ INI передаёт найденные пары обработчику. TOML в
 ```lm2
 Examples:
     usage:
-        c.lmx_text_hash_extra_inih_readonly_char_e6799d0278: string
-        c.ini_handler: handler
+        const_char_ptr: string
+        document\config\inih\ini_handler: handler
         @: user
         return: int
         run:
@@ -447,7 +447,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L56) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L71)
+[Пример LMX](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L57) · [Проверка LMX](../../docs/core_catalog/bindings/text_hash_extra_inih.help.lm2#L72)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -461,7 +461,7 @@ TOML различает поиск по ключу таблицы и по инд
 | `arr`, `document`, `event`, `tab` | Парсер, emitter, документ или узел конфигурации. TOML arr/tab принадлежат разобранному документу; события и токены YAML имеют собственные операции освобождения. |
 | `idx`, `key`, `index`, `anchor` | Имя ключа, индекс массива или идентификатор узла YAML. Mapping связывает ключ и значение, sequence получает очередной item; anchor/tag задают метаданные YAML. |
 
-- [`document\config\toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L22158)
+- [`document\config\toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23744)
 
   ... получить array или таблицу по index.
 
@@ -485,7 +485,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L22158):**
+  **Форма вызова [`toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23744):**
 
   ```lm2
   document\config\tomlc99\toml_array_at(input_arr input_idx)
@@ -497,11 +497,11 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_9210f89c0c483df3).
 
-- [`document\config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L22026)
+- [`document\config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L23994)
 
   Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
 
-  **Форма вызова [`toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L22026):**
+  **Форма вызова [`toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L23994):**
 
   ```lm2
   document\config\tomlc99\toml_array_type(input_arr)
@@ -513,7 +513,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_637e536d5d965baf).
 
-- [`document\config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L22110)
+- [`document\config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23766)
 
   **Фрагмент исходного примера:**
 
@@ -535,7 +535,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L22110):**
+  **Форма вызова [`toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23766):**
 
   ```lm2
   document\config\tomlc99\toml_bool_at(input_arr input_idx)
@@ -547,7 +547,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_b4e770b49faa2f07).
 
-- [`document\config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L22116)
+- [`document\config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23772)
 
   **Фрагмент исходного примера:**
 
@@ -569,7 +569,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L22116):**
+  **Форма вызова [`toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23772):**
 
   ```lm2
   document\config\tomlc99\toml_double_at(input_arr input_idx)
@@ -581,7 +581,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_f21c5d51df147b8d).
 
-- [`document\config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L22122)
+- [`document\config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23778)
 
   **Фрагмент исходного примера:**
 
@@ -603,7 +603,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L22122):**
+  **Форма вызова [`toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23778):**
 
   ```lm2
   document\config\tomlc99\toml_int_at(input_arr input_idx)
@@ -615,11 +615,11 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_4374b2a1f03ccada).
 
-- [`document\config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L22229)
+- [`document\config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23851)
 
   ... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
 
-  **Форма вызова [`toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L22229):**
+  **Форма вызова [`toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23851):**
 
   ```lm2
   document\config\tomlc99\toml_key_exists(input_tab input_key)
@@ -631,7 +631,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_59e49fa8ca06d773).
 
-- [`document\config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L22146)
+- [`document\config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23802)
 
   **Фрагмент исходного примера:**
 
@@ -653,7 +653,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L22146):**
+  **Форма вызова [`toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23802):**
 
   ```lm2
   document\config\tomlc99\toml_raw_at(input_arr input_idx)
@@ -665,7 +665,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_ac66702396f1ee0a).
 
-- [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L22129)
+- [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23785)
 
   ... получить значения с помощью index.
 
@@ -689,7 +689,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L22129):**
+  **Форма вызова [`toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23785):**
 
   ```lm2
   document\config\tomlc99\toml_string_at(input_arr input_idx)
@@ -701,7 +701,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_01b0211771c2d7b3).
 
-- [`document\config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L22169)
+- [`document\config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23755)
 
   **Фрагмент исходного примера:**
 
@@ -723,7 +723,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L22169):**
+  **Форма вызова [`toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23755):**
 
   ```lm2
   document\config\tomlc99\toml_table_at(input_arr input_idx)
@@ -735,7 +735,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_84c3a3ce64cc9632).
 
-- [`document\config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L22135)
+- [`document\config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23791)
 
   **Фрагмент исходного примера:**
 
@@ -757,7 +757,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L22135):**
+  **Форма вызова [`toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23791):**
 
   ```lm2
   document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
@@ -769,9 +769,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_c38484a05faf165c).
 
-- [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21640)
+- [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23084)
 
-  **Форма вызова [`yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21640):**
+  **Форма вызова [`yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23084):**
 
   ```lm2
   document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
@@ -783,9 +783,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_aa8772a89603b566).
 
-- [`document\config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L21392)
+- [`document\config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22838)
 
-  **Форма вызова [`yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L21392):**
+  **Форма вызова [`yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22838):**
 
   ```lm2
   document\config\libyaml\yaml_document_get_node(input_document input_index)
@@ -797,9 +797,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_374859ede9aab319).
 
-- [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L21793)
+- [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23298)
 
-  **Форма вызова [`yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L21793):**
+  **Форма вызова [`yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23298):**
 
   ```lm2
   document\config\libyaml\yaml_document_get_root_node(input_document)
@@ -811,9 +811,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_407a4af8de805eae).
 
-- [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21783)
+- [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23275)
 
-  **Форма вызова [`yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21783):**
+  **Форма вызова [`yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23275):**
 
   ```lm2
   document\config\libyaml\yaml_get_max_nest_level()
@@ -825,9 +825,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1a91736824a0826b).
 
-- [`document\config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L21902)
+- [`document\config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23288)
 
-  **Форма вызова [`yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L21902):**
+  **Форма вызова [`yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23288):**
 
   ```lm2
   document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
@@ -839,9 +839,9 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_c51473f694120975).
 
-- [`document\config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L21775)
+- [`document\config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23267)
 
-  **Форма вызова [`yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L21775):**
+  **Форма вызова [`yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23267):**
 
   ```lm2
   document\config\libyaml\yaml_get_version_string()
@@ -879,7 +879,7 @@ C99Help_documents_libyaml\Examples\usage\run()
 
 Проверка ожидает нативный результат: `1000`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L42) · [Проверка LMX](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L54)
+[Пример LMX](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L43) · [Проверка LMX](../../docs/core_catalog/bindings/documents_libyaml.help.lm2#L55)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -894,9 +894,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 | `value`, `length`, `output`, `size`, `size_written`, `file`, `handler`, `data` | Scalar-значение с длиной и назначение вывода. Для вывода в память output/size задают буфер, size_written получает число записанных байтов. |
 | `style`, `canonical`, `encoding`, `indent`, `width`, `line_break`, `unicode` | Стиль YAML, отступы, ширина, переводы строк и признаки неявных тегов/границ. Эти параметры меняют запись документа, сохраняя заданные значения узлов. |
 
-- [`document\config\toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L22276)
+- [`document\config\toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L23671)
 
-  **Форма вызова [`toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L22276):**
+  **Форма вызова [`toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L23671):**
 
   ```lm2
   document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
@@ -908,9 +908,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_6addb3a4df304d5a).
 
-- [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L21348)
+- [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22900)
 
-  **Форма вызова [`yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L21348):**
+  **Форма вызова [`yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22900):**
 
   ```lm2
   document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
@@ -922,9 +922,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d208e0a9f6c2cf40).
 
-- [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L21366)
+- [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22886)
 
-  **Форма вызова [`yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L21366):**
+  **Форма вызова [`yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22886):**
 
   ```lm2
   document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
@@ -936,9 +936,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_75203c21606f8642).
 
-- [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L21380)
+- [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22914)
 
-  **Форма вызова [`yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L21380):**
+  **Форма вызова [`yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22914):**
 
   ```lm2
   document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
@@ -950,9 +950,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_616ae835c8c7f099).
 
-- [`document\config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L21801)
+- [`document\config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23306)
 
-  **Форма вызова [`yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L21801):**
+  **Форма вызова [`yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23306):**
 
   ```lm2
   document\config\libyaml\yaml_document_delete(input_document)
@@ -964,7 +964,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2d3a77310999549b).
 
-- [`document\config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L21834)
+- [`document\config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23339)
 
   **Фрагмент исходного примера:**
 
@@ -986,7 +986,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L21834):**
+  **Форма вызова [`yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23339):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_delete(input_emitter)
@@ -998,9 +998,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_026502298859ccb8).
 
-- [`document\config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L21543)
+- [`document\config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23013)
 
-  **Форма вызова [`yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L21543):**
+  **Форма вызова [`yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23013):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
@@ -1012,9 +1012,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_519ad1ebd882cc1f).
 
-- [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L21468)
+- [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23049)
 
-  **Форма вызова [`yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L21468):**
+  **Форма вызова [`yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23049):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
@@ -1026,7 +1026,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_47cd6092b191ed54).
 
-- [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L21490)
+- [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L22945)
 
   **Фрагмент исходного примера:**
 
@@ -1048,7 +1048,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L21490):**
+  **Форма вызова [`yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L22945):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
@@ -1060,9 +1060,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_0daf0d54090aca0e).
 
-- [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21479)
+- [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23060)
 
-  **Форма вызова [`yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L21479):**
+  **Форма вызова [`yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23060):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
@@ -1074,9 +1074,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2f7502fa4e4616bc).
 
-- [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L21500)
+- [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L22955)
 
-  **Форма вызова [`yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L21500):**
+  **Форма вызова [`yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L22955):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
@@ -1088,9 +1088,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_3ef51ff19062bd6d).
 
-- [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L21568)
+- [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23038)
 
-  **Форма вызова [`yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L21568):**
+  **Форма вызова [`yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23038):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
@@ -1102,7 +1102,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_a3553ff50ea31b1a).
 
-- [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L21531)
+- [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L22986)
 
   **Фрагмент исходного примера:**
 
@@ -1124,7 +1124,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L21531):**
+  **Форма вызова [`yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L22986):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
@@ -1136,9 +1136,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_298c088b0780f441).
 
-- [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L21457)
+- [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23001)
 
-  **Форма вызова [`yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L21457):**
+  **Форма вызова [`yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23001):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
@@ -1150,7 +1150,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b87d3db75bc675f6).
 
-- [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L21510)
+- [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L22965)
 
   **Фрагмент исходного примера:**
 
@@ -1172,7 +1172,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L21510):**
+  **Форма вызова [`yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L22965):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
@@ -1184,9 +1184,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d7e71f1a79311bca).
 
-- [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L21520)
+- [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L22975)
 
-  **Форма вызова [`yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L21520):**
+  **Форма вызова [`yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L22975):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
@@ -1198,9 +1198,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f3e7d40768469049).
 
-- [`document\config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L21862)
+- [`document\config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23367)
 
-  **Форма вызова [`yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L21862):**
+  **Форма вызова [`yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23367):**
 
   ```lm2
   document\config\libyaml\yaml_event_delete(input_event)
@@ -1212,9 +1212,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_5adb1a7fb7cbbba3).
 
-- [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21334)
+- [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22826)
 
-  **Форма вызова [`yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L21334):**
+  **Форма вызова [`yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22826):**
 
   ```lm2
   document\config\libyaml\yaml_set_max_nest_level(input_max)
@@ -1226,9 +1226,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b61e8c0853d4a3dc).
 
-- [`document\config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L21889)
+- [`document\config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23394)
 
-  **Форма вызова [`yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L21889):**
+  **Форма вызова [`yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23394):**
 
   ```lm2
   document\config\libyaml\yaml_token_delete(input_token)
@@ -1252,7 +1252,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 | `value`, `length` | Scalar-значение с длиной и назначение вывода. Для вывода в память output/size задают буфер, size_written получает число записанных байтов. |
 | `implicit`, `style`, `encoding`, `plain_implicit`, `quoted_implicit`, `start_implicit`, `end_implicit` | Стиль YAML, отступы, ширина, переводы строк и признаки неявных тегов/границ. Эти параметры меняют запись документа, сохраняя заданные значения узлов. |
 
-- [`document\config\toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L22241)
+- [`document\config\toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23863)
 
   .. получить array или таблицу с помощью ключа.
 
@@ -1276,7 +1276,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L22241):**
+  **Форма вызова [`toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23863):**
 
   ```lm2
   document\config\tomlc99\toml_array_in(input_tab input_key)
@@ -1288,11 +1288,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_77e21fd890345d6b).
 
-- [`document\config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L22009)
+- [`document\config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24004)
 
   Вернуть ключ array
 
-  **Форма вызова [`toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L22009):**
+  **Форма вызова [`toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24004):**
 
   ```lm2
   document\config\tomlc99\toml_array_key(input_arr)
@@ -1304,7 +1304,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_9f74ed88731bde31).
 
-- [`document\config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L22019)
+- [`document\config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L23987)
 
   Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
 
@@ -1328,7 +1328,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L22019):**
+  **Форма вызова [`toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L23987):**
 
   ```lm2
   document\config\tomlc99\toml_array_kind(input_arr)
@@ -1340,7 +1340,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_6bac848a8e56de2f).
 
-- [`document\config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L22036)
+- [`document\config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24014)
 
   ... получить размер array.
 
@@ -1364,7 +1364,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L22036):**
+  **Форма вызова [`toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24014):**
 
   ```lm2
   document\config\tomlc99\toml_array_nelem(input_arr)
@@ -1376,7 +1376,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_f17a05b71ce615c8).
 
-- [`document\config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L22181)
+- [`document\config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23814)
 
   **Фрагмент исходного примера:**
 
@@ -1398,7 +1398,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L22181):**
+  **Форма вызова [`toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23814):**
 
   ```lm2
   document\config\tomlc99\toml_bool_in(input_arr input_key)
@@ -1410,7 +1410,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_ea0cd8ac819a0185).
 
-- [`document\config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L22187)
+- [`document\config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23820)
 
   **Фрагмент исходного примера:**
 
@@ -1432,7 +1432,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L22187):**
+  **Форма вызова [`toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23820):**
 
   ```lm2
   document\config\tomlc99\toml_double_in(input_arr input_key)
@@ -1444,7 +1444,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_730875c89f027077).
 
-- [`document\config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L22396)
+- [`document\config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L24058)
 
   Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
 
@@ -1468,7 +1468,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_free`](../../docs/core_catalog/bindings/document.lm2#L22396):**
+  **Форма вызова [`toml_free`](../../docs/core_catalog/bindings/document.lm2#L24058):**
 
   ```lm2
   document\config\tomlc99\toml_free(input_tab)
@@ -1480,7 +1480,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_7a6fd6cc0cb8d1f7).
 
-- [`document\config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L22193)
+- [`document\config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23826)
 
   **Фрагмент исходного примера:**
 
@@ -1502,7 +1502,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L22193):**
+  **Форма вызова [`toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23826):**
 
   ```lm2
   document\config\tomlc99\toml_int_in(input_arr input_key)
@@ -1514,7 +1514,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_bb64740d2b42fc09).
 
-- [`document\config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L22265)
+- [`document\config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23898)
 
   ... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
 
@@ -1538,7 +1538,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L22265):**
+  **Форма вызова [`toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23898):**
 
   ```lm2
   document\config\tomlc99\toml_key_in(input_tab input_keyidx)
@@ -1550,7 +1550,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_013ef6d12a9986db).
 
-- [`document\config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L22217)
+- [`document\config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23885)
 
   **Фрагмент исходного примера:**
 
@@ -1572,7 +1572,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L22217):**
+  **Форма вызова [`toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23885):**
 
   ```lm2
   document\config\tomlc99\toml_raw_in(input_tab input_key)
@@ -1584,7 +1584,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_84c69666f59c6af0).
 
-- [`document\config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L22342)
+- [`document\config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23939)
 
   Необработанное значение в boolean значение
 
@@ -1608,7 +1608,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L22342):**
+  **Форма вызова [`toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23939):**
 
   ```lm2
   document\config\tomlc99\toml_rtob(input_s input_ret)
@@ -1620,9 +1620,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_e50847cc2583c521).
 
-- [`document\config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L22313)
+- [`document\config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23910)
 
-  **Форма вызова [`toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L22313):**
+  **Форма вызова [`toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23910):**
 
   ```lm2
   document\config\tomlc99\toml_rtod(input_s input_ret)
@@ -1634,7 +1634,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_3b2dc3718998dc4e).
 
-- [`document\config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L22329)
+- [`document\config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23926)
 
   **Фрагмент исходного примера:**
 
@@ -1656,7 +1656,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L22329):**
+  **Форма вызова [`toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23926):**
 
   ```lm2
   document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
@@ -1668,7 +1668,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_8568099e3eb2b62c).
 
-- [`document\config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L22289)
+- [`document\config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23952)
 
   Необработанное значение до integer
 
@@ -1692,7 +1692,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L22289):**
+  **Форма вызова [`toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23952):**
 
   ```lm2
   document\config\tomlc99\toml_rtoi(input_s input_ret)
@@ -1704,7 +1704,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_aa4ef7b1d4a1edb2).
 
-- [`document\config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L22354)
+- [`document\config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L23964)
 
   **Фрагмент исходного примера:**
 
@@ -1726,7 +1726,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L22354):**
+  **Форма вызова [`toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L23964):**
 
   ```lm2
   document\config\tomlc99\toml_rtos(input_s input_ret)
@@ -1738,7 +1738,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_67f34b1f9c2c77e8).
 
-- [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L22301)
+- [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L23976)
 
   **Фрагмент исходного примера:**
 
@@ -1760,7 +1760,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L22301):**
+  **Форма вызова [`toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L23976):**
 
   ```lm2
   document\config\tomlc99\toml_rtots(input_s input_ret)
@@ -1772,7 +1772,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_27222b4a885694a1).
 
-- [`document\config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L22200)
+- [`document\config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23833)
 
   ... получить значения с помощью ключа.
 
@@ -1796,7 +1796,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L22200):**
+  **Форма вызова [`toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23833):**
 
   ```lm2
   document\config\tomlc99\toml_string_in(input_arr input_key)
@@ -1808,7 +1808,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_0094f31730766ec6).
 
-- [`document\config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L22252)
+- [`document\config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23874)
 
   **Фрагмент исходного примера:**
 
@@ -1830,7 +1830,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L22252):**
+  **Форма вызова [`toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23874):**
 
   ```lm2
   document\config\tomlc99\toml_table_in(input_tab input_key)
@@ -1842,11 +1842,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_75f98c4e30a945af).
 
-- [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L22047)
+- [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24025)
 
   Вернуть ключ таблицы
 
-  **Форма вызова [`toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L22047):**
+  **Форма вызова [`toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24025):**
 
   ```lm2
   document\config\tomlc99\toml_table_key(input_tab)
@@ -1858,11 +1858,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_1161bfb9f7724054).
 
-- [`document\config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L22057)
+- [`document\config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24035)
 
   Возвращает количество array в таблице
 
-  **Форма вызова [`toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L22057):**
+  **Форма вызова [`toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24035):**
 
   ```lm2
   document\config\tomlc99\toml_table_narr(input_tab)
@@ -1874,11 +1874,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_68b9cbed05e47c9a).
 
-- [`document\config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L22063)
+- [`document\config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24041)
 
   Вернуть количество значений ключа в таблице
 
-  **Форма вызова [`toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L22063):**
+  **Форма вызова [`toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24041):**
 
   ```lm2
   document\config\tomlc99\toml_table_nkval(input_tab)
@@ -1890,11 +1890,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_378a55c6d3ed52a8).
 
-- [`document\config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L22069)
+- [`document\config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24047)
 
   Возвращает количество подтаблиц в таблице
 
-  **Форма вызова [`toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L22069):**
+  **Форма вызова [`toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24047):**
 
   ```lm2
   document\config\tomlc99\toml_table_ntab(input_tab)
@@ -1906,7 +1906,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_0eade40fe32480b6).
 
-- [`document\config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L22206)
+- [`document\config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23839)
 
   **Фрагмент исходного примера:**
 
@@ -1928,7 +1928,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: TOML в stdin либо пользовательском файле.
 
-  **Форма вызова [`toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L22206):**
+  **Форма вызова [`toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23839):**
 
   ```lm2
   document\config\tomlc99\toml_timestamp_in(input_arr input_key)
@@ -1940,11 +1940,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_17a10be1d9259004).
 
-- [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L22083)
+- [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23700)
 
   Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
 
-  **Форма вызова [`toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L22083):**
+  **Форма вызова [`toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23700):**
 
   ```lm2
   document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
@@ -1956,11 +1956,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_47901208b90c119c).
 
-- [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L22098)
+- [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23686)
 
   Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
 
-  **Форма вызова [`toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L22098):**
+  **Форма вызова [`toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23686):**
 
   ```lm2
   document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
@@ -1972,9 +1972,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_d2ce916e8e035c7e).
 
-- [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L21422)
+- [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22868)
 
-  **Форма вызова [`yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L21422):**
+  **Форма вызова [`yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22868):**
 
   ```lm2
   document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
@@ -1986,9 +1986,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_e8549628be11afe1).
 
-- [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L21406)
+- [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22852)
 
-  **Форма вызова [`yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L21406):**
+  **Форма вызова [`yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22852):**
 
   ```lm2
   document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
@@ -2000,9 +2000,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f828f9735d289732).
 
-- [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21664)
+- [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23072)
 
-  **Форма вызова [`yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21664):**
+  **Форма вызова [`yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23072):**
 
   ```lm2
   document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
@@ -2014,9 +2014,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_e4b0bb01db806874).
 
-- [`document\config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L21442)
+- [`document\config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22934)
 
-  **Форма вызова [`yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L21442):**
+  **Форма вызова [`yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22934):**
 
   ```lm2
   document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
@@ -2028,9 +2028,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_2bdee284069d4a92).
 
-- [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21682)
+- [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23162)
 
-  **Форма вызова [`yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21682):**
+  **Форма вызова [`yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23162):**
 
   ```lm2
   document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
@@ -2042,9 +2042,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_34a292517f1964a0).
 
-- [`document\config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L21811)
+- [`document\config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23316)
 
-  **Форма вызова [`yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L21811):**
+  **Форма вызова [`yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23316):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_close(input_emitter)
@@ -2056,7 +2056,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_1470938906b3d461).
 
-- [`document\config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L21555)
+- [`document\config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23025)
 
   **Фрагмент исходного примера:**
 
@@ -2078,7 +2078,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L21555):**
+  **Форма вызова [`yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23025):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
@@ -2090,9 +2090,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_db07db0376b5f832).
 
-- [`document\config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L21816)
+- [`document\config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23321)
 
-  **Форма вызова [`yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L21816):**
+  **Форма вызова [`yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23321):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_flush(input_emitter)
@@ -2104,7 +2104,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_b31cc29627ac10a0).
 
-- [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L21821)
+- [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23326)
 
   **Фрагмент исходного примера:**
 
@@ -2126,7 +2126,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT. Пример не запускался (NOT_RUN). Условия запуска: YAML в stdin, результат в stdout.
 
-  **Форма вызова [`yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L21821):**
+  **Форма вызова [`yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23326):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_initialize(input_emitter)
@@ -2138,9 +2138,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_146a6e56f19d81ea).
 
-- [`document\config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L21826)
+- [`document\config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23331)
 
-  **Форма вызова [`yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L21826):**
+  **Форма вызова [`yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23331):**
 
   ```lm2
   document\config\libyaml\yaml_emitter_open(input_emitter)
@@ -2152,9 +2152,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_dfee24bf8ae67038).
 
-- [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21844)
+- [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23349)
 
-  **Форма вызова [`yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21844):**
+  **Форма вызова [`yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23349):**
 
   ```lm2
   document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
@@ -2166,9 +2166,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_bafafde262dd29cf).
 
-- [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21586)
+- [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23120)
 
-  **Форма вызова [`yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21586):**
+  **Форма вызова [`yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23120):**
 
   ```lm2
   document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -2180,9 +2180,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_eab280842ec8bc29).
 
-- [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21628)
+- [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23144)
 
-  **Форма вызова [`yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21628):**
+  **Форма вызова [`yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23144):**
 
   ```lm2
   document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
@@ -2194,9 +2194,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_9349c36760223bc5).
 
-- [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21849)
+- [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23354)
 
-  **Форма вызова [`yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21849):**
+  **Форма вызова [`yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23354):**
 
   ```lm2
   document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
@@ -2208,9 +2208,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_88cb000880398ea7).
 
-- [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21604)
+- [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23102)
 
-  **Форма вызова [`yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21604):**
+  **Форма вызова [`yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23102):**
 
   ```lm2
   document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
@@ -2222,9 +2222,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_d7175f78dfe9b20f).
 
-- [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21854)
+- [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23359)
 
-  **Форма вызова [`yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21854):**
+  **Форма вызова [`yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23359):**
 
   ```lm2
   document\config\libyaml\yaml_stream_end_event_initialize(input_event)
@@ -2236,9 +2236,9 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_libyaml.ru.md#method-capi_f94ec5d9acb59493).
 
-- [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21652)
+- [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23174)
 
-  **Форма вызова [`yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L21652):**
+  **Форма вызова [`yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23174):**
 
   ```lm2
   document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
@@ -2260,7 +2260,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 ```lm2
 Examples:
     usage:
-        c.lmx_documents_tomlc99_readonly_toml_array_t_62bd090f6e: arr
+        @document\config\tomlc99\const_toml_array_t: arr
         return: int
         run:
             return: document\config\toml_array_nelem(arr)
@@ -2278,6 +2278,6 @@ Examples:
 
 Проверка ожидает нативный результат: `3`.
 
-[Пример LMX](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L46) · [Проверка LMX](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L59)
+[Пример LMX](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L47) · [Проверка LMX](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L60)
 
 Статус исполнения проверок: `NOT_RUN`.

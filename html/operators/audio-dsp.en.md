@@ -12,7 +12,7 @@ Streaming processing operates on a sequence of samples. A filter, synchronizer o
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L3835) | Streaming filters, modulation, resampling and signal-processing primitives. |
+| liquid-dsp | [Help](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L4616) | Streaming filters, modulation, resampling and signal-processing primitives. |
 
 ## Operations by purpose
 
@@ -54,11 +54,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 | `_rxx` | Destination for the computed autocorrelation value. |
 | `_i`, `_v`, `_bit`, `num_bits` | Bit index, value to write or number of bits generated per step. |
 
-- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30715)
+- [`audio\dsp\autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L33378)
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L30715):**
+  **Call shape [`autocorr_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L33378):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_create(input__window_size input__delay)
@@ -70,11 +70,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d55af417e4557818).
 
-- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4245)
+- [`audio\dsp\autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5122)
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4245):**
+  **Call shape [`autocorr_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5122):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_destroy(input__q)
@@ -86,11 +86,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b120c337118e6120).
 
-- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12513)
+- [`audio\dsp\autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11193)
 
   Compute single auto-correlation output
 
-  **Call shape [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12513):**
+  **Call shape [`autocorr_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11193):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_execute(input__q input__rxx)
@@ -102,11 +102,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6524f7186e3b7eef).
 
-- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12545)
+- [`audio\dsp\autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11225)
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12545):**
+  **Call shape [`autocorr_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11225):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_execute_block(input__q input__x input__n input__rxx)
@@ -118,11 +118,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_234b03e7d24bdb49).
 
-- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4235)
+- [`audio\dsp\autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5112)
 
   return sum of squares of buffered samples
 
-  **Call shape [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4235):**
+  **Call shape [`autocorr_cccf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5112):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_get_energy(input__q)
@@ -134,11 +134,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7067d3fce0a8a074).
 
-- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4251)
+- [`audio\dsp\autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5128)
 
   Print auto-correlator parameters to stdout
 
-  **Call shape [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L4251):**
+  **Call shape [`autocorr_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L5128):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_print(input__q)
@@ -150,11 +150,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c23cf02aca7f329d).
 
-- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12500)
+- [`audio\dsp\autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L11180)
 
   Push sample into auto-correlator object
 
-  **Call shape [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L12500):**
+  **Call shape [`autocorr_cccf_push`](../../docs/core_catalog/bindings/audio.lm2#L11180):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_push(input__q input__x)
@@ -166,11 +166,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed4bfcc20f5648b).
 
-- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4257)
+- [`audio\dsp\autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5134)
 
   Reset auto-correlator object's internals
 
-  **Call shape [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4257):**
+  **Call shape [`autocorr_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5134):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_reset(input__q)
@@ -182,11 +182,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4e5c39def9669700).
 
-- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12528)
+- [`audio\dsp\autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L11208)
 
   Write block of samples to auto-correlator object
 
-  **Call shape [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L12528):**
+  **Call shape [`autocorr_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L11208):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_cccf_write(input__q input__x input__n)
@@ -198,11 +198,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_27b8b85d9de0d87c).
 
-- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30727)
+- [`audio\dsp\autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L33390)
 
   Create auto-correlator object with a particular window length and delay
 
-  **Call shape [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L30727):**
+  **Call shape [`autocorr_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L33390):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_create(input__window_size input__delay)
@@ -214,11 +214,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_00b0cd878bb9aab1).
 
-- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4278)
+- [`audio\dsp\autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5165)
 
   Destroy auto-correlator object, freeing internal memory
 
-  **Call shape [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4278):**
+  **Call shape [`autocorr_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5165):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_destroy(input__q)
@@ -230,11 +230,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eed3c43798e7a742).
 
-- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12571)
+- [`audio\dsp\autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11251)
 
   Compute single auto-correlation output
 
-  **Call shape [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12571):**
+  **Call shape [`autocorr_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11251):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_execute(input__q input__rxx)
@@ -246,11 +246,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_33eaee734354cb88).
 
-- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12603)
+- [`audio\dsp\autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11283)
 
   Compute auto-correlation on block of samples; the input and output arrays may have the same pointer
 
-  **Call shape [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12603):**
+  **Call shape [`autocorr_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11283):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_execute_block(input__q input__x input__n input__rxx)
@@ -262,11 +262,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0b72bf5697079140).
 
-- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4268)
+- [`audio\dsp\autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5155)
 
   return sum of squares of buffered samples
 
-  **Call shape [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L4268):**
+  **Call shape [`autocorr_rrrf_get_energy`](../../docs/core_catalog/bindings/audio.lm2#L5155):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_get_energy(input__q)
@@ -278,11 +278,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bc5fc55847bba6e).
 
-- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4284)
+- [`audio\dsp\autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5171)
 
   Print auto-correlator parameters to stdout
 
-  **Call shape [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L4284):**
+  **Call shape [`autocorr_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L5171):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_print(input__q)
@@ -294,11 +294,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6e44e108269145a5).
 
-- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12558)
+- [`audio\dsp\autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L11238)
 
   Push sample into auto-correlator object
 
-  **Call shape [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12558):**
+  **Call shape [`autocorr_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L11238):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_push(input__q input__x)
@@ -310,11 +310,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3a5b9737394cfe9d).
 
-- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4290)
+- [`audio\dsp\autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5177)
 
   Reset auto-correlator object's internals
 
-  **Call shape [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L4290):**
+  **Call shape [`autocorr_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5177):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_reset(input__q)
@@ -326,11 +326,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9df71cbca23bbdac).
 
-- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12586)
+- [`audio\dsp\autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L11266)
 
   Write block of samples to auto-correlator object
 
-  **Call shape [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12586):**
+  **Call shape [`autocorr_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L11266):**
 
   ```lm2
   audio\dsp\liquid_dsp\autocorr_rrrf_write(input__q input__x input__n)
@@ -342,11 +342,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_83ac4a5f7a8d6fc4).
 
-- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L4447)
+- [`audio\dsp\bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5397)
 
   accumulate the 1's in a binary sequence
 
-  **Call shape [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L4447):**
+  **Call shape [`bsequence_accumulate`](../../docs/core_catalog/bindings/audio.lm2#L5397):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_accumulate(input__bs)
@@ -358,11 +358,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e1c554187fecd9f2).
 
-- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L4389)
+- [`audio\dsp\bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5329)
 
   compute the binary addition of two bit sequences
 
-  **Call shape [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L4389):**
+  **Call shape [`bsequence_add`](../../docs/core_catalog/bindings/audio.lm2#L5329):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_add(input__bs1 input__bs2 input__bs3)
@@ -374,11 +374,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c4cfb909ca1d41ea).
 
-- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L4419)
+- [`audio\dsp\bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5365)
 
   circular shift (left)
 
-  **Call shape [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L4419):**
+  **Call shape [`bsequence_circshift`](../../docs/core_catalog/bindings/audio.lm2#L5365):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_circshift(input__bs)
@@ -390,11 +390,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d9c4bd6555d4662).
 
-- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L4409)
+- [`audio\dsp\bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5354)
 
   Correlate two binary sequences together
 
-  **Call shape [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L4409):**
+  **Call shape [`bsequence_correlate`](../../docs/core_catalog/bindings/audio.lm2#L5354):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_correlate(input__bs1 input__bs2)
@@ -406,11 +406,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1cf2ae0af5169bd1).
 
-- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30813)
+- [`audio\dsp\bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L33476)
 
   Create a binary sequence of a specific length (number of bits)
 
-  **Call shape [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30813):**
+  **Call shape [`bsequence_create`](../../docs/core_catalog/bindings/audio.lm2#L33476):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_create(input_num_bits)
@@ -422,11 +422,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a2aca2d24ad77ce1).
 
-- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L4375)
+- [`audio\dsp\bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5312)
 
   Complementary codes
 
-  **Call shape [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L4375):**
+  **Call shape [`bsequence_create_ccodes`](../../docs/core_catalog/bindings/audio.lm2#L5312):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
@@ -438,11 +438,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_be62df859125b8d3).
 
-- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4425)
+- [`audio\dsp\bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5372)
 
   Free memory in a binary sequence
 
-  **Call shape [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4425):**
+  **Call shape [`bsequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5372):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_destroy(input__bs)
@@ -454,11 +454,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4da9587544a653fa).
 
-- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4453)
+- [`audio\dsp\bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5404)
 
   Gen length of binary sequence object (number of bits)
 
-  **Call shape [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L4453):**
+  **Call shape [`bsequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L5404):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_get_length(input__bs)
@@ -470,11 +470,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4c69b4b0a0cd079b).
 
-- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L12772)
+- [`audio\dsp\bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L11455)
 
   Gen bit value of binary sequence indexed a particular bit
 
-  **Call shape [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L12772):**
+  **Call shape [`bsequence_index`](../../docs/core_catalog/bindings/audio.lm2#L11455):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
@@ -486,11 +486,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2418e77c616362a1).
 
-- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L12734)
+- [`audio\dsp\bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L11428)
 
   initialize sequence on external array
 
-  **Call shape [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L12734):**
+  **Call shape [`bsequence_init`](../../docs/core_catalog/bindings/audio.lm2#L11428):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_init(input__bs input__v)
@@ -502,11 +502,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_345b1fcda6e4e9b5).
 
-- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L12747)
+- [`audio\dsp\bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L11414)
 
   Initialize a bsequence object on an msequence object
 
-  **Call shape [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L12747):**
+  **Call shape [`bsequence_init_msequence`](../../docs/core_catalog/bindings/audio.lm2#L11414):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
@@ -518,11 +518,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae8a9119ba2c2c25).
 
-- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L4397)
+- [`audio\dsp\bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5340)
 
   compute the binary multiplication of two bit sequences
 
-  **Call shape [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L4397):**
+  **Call shape [`bsequence_mul`](../../docs/core_catalog/bindings/audio.lm2#L5340):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_mul(input__bs1 input__bs2 input__bs3)
@@ -534,11 +534,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb80916913c4eecd).
 
-- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L4431)
+- [`audio\dsp\bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5379)
 
   Print sequence to the screen
 
-  **Call shape [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L4431):**
+  **Call shape [`bsequence_print`](../../docs/core_catalog/bindings/audio.lm2#L5379):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_print(input__bs)
@@ -550,11 +550,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9a942f614e417184).
 
-- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L12760)
+- [`audio\dsp\bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L11442)
 
   Push bit into to back of a binary sequence
 
-  **Call shape [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L12760):**
+  **Call shape [`bsequence_push`](../../docs/core_catalog/bindings/audio.lm2#L11442):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_push(input__bs input__bit)
@@ -566,11 +566,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_872e375916b77270).
 
-- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L4437)
+- [`audio\dsp\bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5386)
 
   Clear binary sequence (set to 0's)
 
-  **Call shape [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L4437):**
+  **Call shape [`bsequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L5386):**
 
   ```lm2
   audio\dsp\liquid_dsp\bsequence_reset(input__bs)
@@ -582,11 +582,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a50047106dfe1819).
 
-- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L8239)
+- [`audio\dsp\msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L28463)
 
   Advance msequence on shift register, returning output bit
 
-  **Call shape [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L8239):**
+  **Call shape [`msequence_advance`](../../docs/core_catalog/bindings/audio.lm2#L28463):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_advance(input__ms)
@@ -598,11 +598,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8d9f9b25fed9cc90).
 
-- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L8279)
+- [`audio\dsp\msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L28503)
 
   Copy maximal-length sequence (m-sequence) object
 
-  **Call shape [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L8279):**
+  **Call shape [`msequence_copy`](../../docs/core_catalog/bindings/audio.lm2#L28503):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_copy(input_q_orig)
@@ -614,11 +614,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cb072beb04219c47).
 
-- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30204)
+- [`audio\dsp\msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L32867)
 
   Create a maximal-length sequence (m-sequence) object with an internal shift register length of _m bits.
 
-  **Call shape [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L30204):**
+  **Call shape [`msequence_create`](../../docs/core_catalog/bindings/audio.lm2#L32867):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
@@ -630,11 +630,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_edd1ed5da4836521).
 
-- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30250)
+- [`audio\dsp\msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32913)
 
   Creates a default maximal-length sequence
 
-  **Call shape [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30250):**
+  **Call shape [`msequence_create_default`](../../docs/core_catalog/bindings/audio.lm2#L32913):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_create_default(input__m)
@@ -646,11 +646,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b96ab5786b33c45).
 
-- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L29947)
+- [`audio\dsp\msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L32610)
 
   create a maximal-length sequence (m-sequence) object from a generator polynomial
 
-  **Call shape [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L29947):**
+  **Call shape [`msequence_create_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L32610):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_create_genpoly(input__g)
@@ -662,11 +662,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ca85b03af5b2cc32).
 
-- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8213)
+- [`audio\dsp\msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28437)
 
   Destroy an msequence object, freeing all internal memory
 
-  **Call shape [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8213):**
+  **Call shape [`msequence_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28437):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_destroy(input__m)
@@ -678,11 +678,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8903546f590f25e0).
 
-- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L18854)
+- [`audio\dsp\msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L17999)
 
   Generate pseudo-random symbol from shift register by advancing _bps bits and returning compacted symbol
 
-  **Call shape [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L18854):**
+  **Call shape [`msequence_generate_symbol`](../../docs/core_catalog/bindings/audio.lm2#L17999):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
@@ -694,11 +694,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_60a99df51a6d3bcc).
 
-- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L29901)
+- [`audio\dsp\msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L32564)
 
   Measure the period of a generator polynomial
 
-  **Call shape [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L29901):**
+  **Call shape [`msequence_genpoly_period`](../../docs/core_catalog/bindings/audio.lm2#L32564):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_genpoly_period(input__g)
@@ -710,11 +710,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5fccf46c449a3b08).
 
-- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L8245)
+- [`audio\dsp\msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L28469)
 
   Get the generator polynomial, g
 
-  **Call shape [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L8245):**
+  **Call shape [`msequence_get_genpoly`](../../docs/core_catalog/bindings/audio.lm2#L28469):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_genpoly(input__ms)
@@ -726,11 +726,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_570c540fcc44253b).
 
-- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L8251)
+- [`audio\dsp\msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L28475)
 
   Get the length of the generator polynomial, g (m)
 
-  **Call shape [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L8251):**
+  **Call shape [`msequence_get_genpoly_length`](../../docs/core_catalog/bindings/audio.lm2#L28475):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
@@ -742,11 +742,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4329d30780ada9e5).
 
-- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L8257)
+- [`audio\dsp\msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L28481)
 
   Get the length of the sequence (n=2^m-1)
 
-  **Call shape [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L8257):**
+  **Call shape [`msequence_get_length`](../../docs/core_catalog/bindings/audio.lm2#L28481):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_length(input__ms)
@@ -758,11 +758,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f524f7873d76bcd2).
 
-- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L8263)
+- [`audio\dsp\msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L28487)
 
   Get the internal state of the sequence
 
-  **Call shape [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L8263):**
+  **Call shape [`msequence_get_state`](../../docs/core_catalog/bindings/audio.lm2#L28487):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_state(input__ms)
@@ -774,11 +774,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d2dd82ce96e4b584).
 
-- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L8269)
+- [`audio\dsp\msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L28493)
 
   Measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
 
-  **Call shape [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L8269):**
+  **Call shape [`msequence_measure_period`](../../docs/core_catalog/bindings/audio.lm2#L28493):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_measure_period(input__ms)
@@ -790,11 +790,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e96d58c59441ebd2).
 
-- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L8219)
+- [`audio\dsp\msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L28443)
 
   Prints the sequence's internal state to the screen
 
-  **Call shape [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L8219):**
+  **Call shape [`msequence_print`](../../docs/core_catalog/bindings/audio.lm2#L28443):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_print(input__m)
@@ -806,11 +806,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98f515fdcce012d6).
 
-- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L8229)
+- [`audio\dsp\msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L28453)
 
   Reset msequence shift register to original state, typically '1'
 
-  **Call shape [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L8229):**
+  **Call shape [`msequence_reset`](../../docs/core_catalog/bindings/audio.lm2#L28453):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_reset(input__ms)
@@ -822,11 +822,11 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b415475fe461694).
 
-- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L18842)
+- [`audio\dsp\msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L17987)
 
   Set the internal state of the sequence
 
-  **Call shape [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L18842):**
+  **Call shape [`msequence_set_state`](../../docs/core_catalog/bindings/audio.lm2#L17987):**
 
   ```lm2
   audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
@@ -850,9 +850,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_beta`, `_as`, `_t`, `_dt`, `_arg`, `_type` | Selected window parameters: shape, attenuation in dB or fractional offset; `_type` selects the window family. |
 | `_v`, `_n` | For a `window` object, samples being appended and their count; reading returns the current contiguous window region. |
 
-- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30000)
+- [`audio\dsp\blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L32663)
 
-  **Call shape [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30000):**
+  **Call shape [`blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L32663):**
 
   ```lm2
   audio\dsp\liquid_dsp\blackmanharris(input__i input__wlen)
@@ -864,9 +864,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb3a8fb5c02aba7f).
 
-- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30006)
+- [`audio\dsp\blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L32669)
 
-  **Call shape [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30006):**
+  **Call shape [`blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L32669):**
 
   ```lm2
   audio\dsp\liquid_dsp\blackmanharris7(input__i input__wlen)
@@ -878,9 +878,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3bf9eb5810615c0d).
 
-- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L30012)
+- [`audio\dsp\flattop`](../../docs/core_catalog/bindings/audio.lm2#L32675)
 
-  **Call shape [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L30012):**
+  **Call shape [`flattop`](../../docs/core_catalog/bindings/audio.lm2#L32675):**
 
   ```lm2
   audio\dsp\liquid_dsp\flattop(input__i input__wlen)
@@ -892,9 +892,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d69d076b56c60874).
 
-- [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L30024)
+- [`audio\dsp\hann`](../../docs/core_catalog/bindings/audio.lm2#L32687)
 
-  **Call shape [`hann`](../../docs/core_catalog/bindings/audio.lm2#L30024):**
+  **Call shape [`hann`](../../docs/core_catalog/bindings/audio.lm2#L32687):**
 
   ```lm2
   audio\dsp\liquid_dsp\hann(input__i input__wlen)
@@ -906,11 +906,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_8311e57dfc27fa6a).
 
-- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28843)
+- [`audio\dsp\kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27283)
 
   shim to support legacy APIs (backwards compatible with 1.3.2)
 
-  **Call shape [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28843):**
+  **Call shape [`kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27283):**
 
   ```lm2
   audio\dsp\liquid_dsp\kaiser(input__i input__wlen input__beta input__dt)
@@ -922,11 +922,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e41c2983bac8fae).
 
-- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L11524)
+- [`audio\dsp\kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8472)
 
   returns the Kaiser window beta factor give the filter's target stop-band attenuation (As) [Vaidyanathan:1993]
 
-  **Call shape [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L11524):**
+  **Call shape [`kaiser_beta_As`](../../docs/core_catalog/bindings/audio.lm2#L8472):**
 
   ```lm2
   audio\dsp\liquid_dsp\kaiser_beta_As(input__as)
@@ -938,9 +938,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_313e5472dee0cf67).
 
-- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L28619)
+- [`audio\dsp\kbd`](../../docs/core_catalog/bindings/audio.lm2#L27078)
 
-  **Call shape [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L28619):**
+  **Call shape [`kbd`](../../docs/core_catalog/bindings/audio.lm2#L27078):**
 
   ```lm2
   audio\dsp\liquid_dsp\kbd(input__i input__wlen input__beta)
@@ -952,9 +952,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3dce0343f807f168).
 
-- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27871)
+- [`audio\dsp\kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L26110)
 
-  **Call shape [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27871):**
+  **Call shape [`kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L26110):**
 
   ```lm2
   audio\dsp\liquid_dsp\kbd_window(input__wlen input__beta input__w)
@@ -966,11 +966,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_005937bc3daca490).
 
-- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30031)
+- [`audio\dsp\liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L32694)
 
   Blackman-harris window
 
-  **Call shape [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L30031):**
+  **Call shape [`liquid_blackmanharris`](../../docs/core_catalog/bindings/audio.lm2#L32694):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
@@ -982,11 +982,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7b89ee57c14b8326).
 
-- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30038)
+- [`audio\dsp\liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L32701)
 
   7th order Blackman-harris window
 
-  **Call shape [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L30038):**
+  **Call shape [`liquid_blackmanharris7`](../../docs/core_catalog/bindings/audio.lm2#L32701):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
@@ -998,11 +998,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e3018c00f2f56e4).
 
-- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30045)
+- [`audio\dsp\liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L32708)
 
   Flat-top window
 
-  **Call shape [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L30045):**
+  **Call shape [`liquid_flattop`](../../docs/core_catalog/bindings/audio.lm2#L32708):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
@@ -1014,11 +1014,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3ac2f5c0bd0fdbfa).
 
-- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30059)
+- [`audio\dsp\liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L32722)
 
   Hann window
 
-  **Call shape [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L30059):**
+  **Call shape [`liquid_hann`](../../docs/core_catalog/bindings/audio.lm2#L32722):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_hann(input__i input__wlen)
@@ -1030,11 +1030,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_66ff91e28b43f5fa).
 
-- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28627)
+- [`audio\dsp\liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27086)
 
   Kaiser window
 
-  **Call shape [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L28627):**
+  **Call shape [`liquid_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L27086):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
@@ -1046,11 +1046,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_28ed69cd01c37fa4).
 
-- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L28635)
+- [`audio\dsp\liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L27094)
 
   Kaiser-Bessel derived window (single sample)
 
-  **Call shape [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L28635):**
+  **Call shape [`liquid_kbd`](../../docs/core_catalog/bindings/audio.lm2#L27094):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
@@ -1062,11 +1062,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ea969a4b633a897a).
 
-- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27879)
+- [`audio\dsp\liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L26118)
 
   Kaiser-Bessel derived window (full window)
 
-  **Call shape [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L27879):**
+  **Call shape [`liquid_kbd_window`](../../docs/core_catalog/bindings/audio.lm2#L26118):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
@@ -1078,11 +1078,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce3d526a88122cc1).
 
-- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L29982)
+- [`audio\dsp\liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L32645)
 
   raised-cosine tapering window
 
-  **Call shape [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L29982):**
+  **Call shape [`liquid_rcostaper_window`](../../docs/core_catalog/bindings/audio.lm2#L32645):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
@@ -1094,9 +1094,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fe5ac896236178b).
 
-- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L29989)
+- [`audio\dsp\liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L32652)
 
-  **Call shape [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L29989):**
+  **Call shape [`liquid_rcostaper_windowf`](../../docs/core_catalog/bindings/audio.lm2#L32652):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcostaper_windowf(input__i input__wlen input__t)
@@ -1108,11 +1108,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a73a7a2079c2249d).
 
-- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L18299)
+- [`audio\dsp\liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L17820)
 
   generic window function given type
 
-  **Call shape [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L18299):**
+  **Call shape [`liquid_windowf`](../../docs/core_catalog/bindings/audio.lm2#L17820):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_windowf(input__type input__i input__wlen input__arg)
@@ -1124,11 +1124,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c16c9b23c32b919b).
 
-- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11352)
+- [`audio\dsp\windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L33680)
 
   Copy object including all internal objects and state
 
-  **Call shape [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11352):**
+  **Call shape [`windowcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L33680):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_copy(input__q)
@@ -1140,11 +1140,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_465eb8ef106cadda).
 
-- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30414)
+- [`audio\dsp\windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L33109)
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L30414):**
+  **Call shape [`windowcf_create`](../../docs/core_catalog/bindings/audio.lm2#L33109):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_create(input__n)
@@ -1156,11 +1156,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2d4c55e1092d3d54).
 
-- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11362)
+- [`audio\dsp\windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L33690)
 
   Print window object to stdout (with extra information)
 
-  **Call shape [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11362):**
+  **Call shape [`windowcf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L33690):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_debug_print(input__q)
@@ -1172,11 +1172,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0f654a821973ae2).
 
-- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11368)
+- [`audio\dsp\windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L33696)
 
   Destroy window object, freeing all internally memory
 
-  **Call shape [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11368):**
+  **Call shape [`windowcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L33696):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_destroy(input__q)
@@ -1188,11 +1188,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5c9844e148632a8).
 
-- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L22621)
+- [`audio\dsp\windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L28111)
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L22621):**
+  **Call shape [`windowcf_index`](../../docs/core_catalog/bindings/audio.lm2#L28111):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_index(input__q input__i input__v)
@@ -1204,11 +1204,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_107158e809a9f75b).
 
-- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L11374)
+- [`audio\dsp\windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L33702)
 
   Print window object to stdout
 
-  **Call shape [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L11374):**
+  **Call shape [`windowcf_print`](../../docs/core_catalog/bindings/audio.lm2#L33702):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_print(input__q)
@@ -1220,11 +1220,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59cb0ce8ea06dd1b).
 
-- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L22556)
+- [`audio\dsp\windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L28046)
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L22556):**
+  **Call shape [`windowcf_push`](../../docs/core_catalog/bindings/audio.lm2#L28046):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_push(input__q input__v)
@@ -1236,11 +1236,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6f3374e4880e8eb).
 
-- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L22588)
+- [`audio\dsp\windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L28078)
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L22588):**
+  **Call shape [`windowcf_read`](../../docs/core_catalog/bindings/audio.lm2#L28078):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_read(input__q input__v)
@@ -1252,11 +1252,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd69544e334406be).
 
-- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22604)
+- [`audio\dsp\windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L28094)
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22604):**
+  **Call shape [`windowcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L28094):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_recreate(input__q input__n)
@@ -1268,11 +1268,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe0d37441b360750).
 
-- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11380)
+- [`audio\dsp\windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L33708)
 
   Reset window object (initialize to zeros)
 
-  **Call shape [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11380):**
+  **Call shape [`windowcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L33708):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_reset(input__q)
@@ -1284,11 +1284,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_eb6c9513d35cef7a).
 
-- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22572)
+- [`audio\dsp\windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L28062)
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22572):**
+  **Call shape [`windowcf_write`](../../docs/core_catalog/bindings/audio.lm2#L28062):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowcf_write(input__q input__v input__n)
@@ -1300,11 +1300,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b7e1592a8081c4ce).
 
-- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11391)
+- [`audio\dsp\windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L33729)
 
   Copy object including all internal objects and state
 
-  **Call shape [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L11391):**
+  **Call shape [`windowf_copy`](../../docs/core_catalog/bindings/audio.lm2#L33729):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_copy(input__q)
@@ -1316,11 +1316,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f7307e5747981c38).
 
-- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30425)
+- [`audio\dsp\windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L33120)
 
   Create window buffer object of a fixed length. Samples may be pushed into the buffer which retains the most recent \(n\) samples.
 
-  **Call shape [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L30425):**
+  **Call shape [`windowf_create`](../../docs/core_catalog/bindings/audio.lm2#L33120):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_create(input__n)
@@ -1332,11 +1332,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2c253cdcfb146c30).
 
-- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11401)
+- [`audio\dsp\windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L33739)
 
   Print window object to stdout (with extra information)
 
-  **Call shape [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11401):**
+  **Call shape [`windowf_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L33739):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_debug_print(input__q)
@@ -1348,11 +1348,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ada47e1d15eec0a1).
 
-- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11407)
+- [`audio\dsp\windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L33745)
 
   Destroy window object, freeing all internally memory
 
-  **Call shape [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L11407):**
+  **Call shape [`windowf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L33745):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_destroy(input__q)
@@ -1364,11 +1364,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6390e58f362d99a1).
 
-- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L22701)
+- [`audio\dsp\windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L28191)
 
   Index single element in buffer at a particular index This retrieves the \(i^{th}\) sample in the window, storing the output value in _v. This is equivalent to first invoking read() and then indexing on the resulting pointer; however the result is obtained much faster. Therefore setting the index to 0 returns the oldest value in the window.
 
-  **Call shape [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L22701):**
+  **Call shape [`windowf_index`](../../docs/core_catalog/bindings/audio.lm2#L28191):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_index(input__q input__i input__v)
@@ -1380,11 +1380,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_493792db2ce4af84).
 
-- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L11413)
+- [`audio\dsp\windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L33751)
 
   Print window object to stdout
 
-  **Call shape [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L11413):**
+  **Call shape [`windowf_print`](../../docs/core_catalog/bindings/audio.lm2#L33751):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_print(input__q)
@@ -1396,11 +1396,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a55d5aa1f273a090).
 
-- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L22636)
+- [`audio\dsp\windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L28126)
 
   Shifts a single sample into the right side of the window, pushing the oldest (left-most) sample out of the end. Unlike stacks, the window object has no equivalent "pop" method, as values are retained in memory until they are overwritten.
 
-  **Call shape [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L22636):**
+  **Call shape [`windowf_push`](../../docs/core_catalog/bindings/audio.lm2#L28126):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_push(input__q input__v)
@@ -1412,11 +1412,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_34b07a4ff4ddc440).
 
-- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L22668)
+- [`audio\dsp\windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L28158)
 
   Read the contents of the window by returning a pointer to the aligned internal memory array. This method guarantees that the elements are linearized. This method should only be used for reading; writing values to the buffer has unspecified results. Note that the returned pointer is only valid until another operation is performed on the window buffer object
 
-  **Call shape [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L22668):**
+  **Call shape [`windowf_read`](../../docs/core_catalog/bindings/audio.lm2#L28158):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_read(input__q input__v)
@@ -1428,11 +1428,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_132c602f7695bac3).
 
-- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22684)
+- [`audio\dsp\windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L28174)
 
   Recreate window buffer object with new length. This extends an existing window's size, similar to the standard C library's realloc() to n samples. If the size of the new window is larger than the old one, the newest values are retained at the beginning of the buffer and the oldest values are truncated. If the size of the new window is smaller than the old one, the oldest values are truncated.
 
-  **Call shape [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22684):**
+  **Call shape [`windowf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L28174):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_recreate(input__q input__n)
@@ -1444,11 +1444,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aeac64505bcaefac).
 
-- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11419)
+- [`audio\dsp\windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L33757)
 
   Reset window object (initialize to zeros)
 
-  **Call shape [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L11419):**
+  **Call shape [`windowf_reset`](../../docs/core_catalog/bindings/audio.lm2#L33757):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_reset(input__q)
@@ -1460,11 +1460,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_94b8a8c999e12f17).
 
-- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L22652)
+- [`audio\dsp\windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L28142)
 
   Write array of elements onto window buffer Effectively, this is equivalent to pushing each sample one at a time, but executes much faster.
 
-  **Call shape [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L22652):**
+  **Call shape [`windowf_write`](../../docs/core_catalog/bindings/audio.lm2#L28142):**
 
   ```lm2
   audio\dsp\liquid_dsp\windowf_write(input__q input__v input__n)
@@ -1486,11 +1486,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_x`, `_s` | In `execute_adc`, `_x` is the input sample and `_s` the output code; `execute_dac` reverses their roles. |
 | `_data`, `_audio`, `_audio_sample`, `_bit` | Data/audio sample or bit for the selected quantized-signal conversion. |
 
-- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L27621)
+- [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L25902)
 
   Create cvsd object for encoding/decoding audio signal NOTE: _alpha must be in [0,1]
 
-  **Call shape [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L27621):**
+  **Call shape [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L25902):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
@@ -1502,11 +1502,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b44d065e87b4a16e).
 
-- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L13227)
+- [`audio\dsp\cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L11938)
 
   Decode a single sample from input bit, returning the output sample value
 
-  **Call shape [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L13227):**
+  **Call shape [`cvsd_decode`](../../docs/core_catalog/bindings/audio.lm2#L11938):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_decode(input__q input__bit)
@@ -1518,11 +1518,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a785fd842ae5a578).
 
-- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L13242)
+- [`audio\dsp\cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L11953)
 
   Decode eight samples at a time
 
-  **Call shape [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L13242):**
+  **Call shape [`cvsd_decode8`](../../docs/core_catalog/bindings/audio.lm2#L11953):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
@@ -1534,11 +1534,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_64b630ffb16e784b).
 
-- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4926)
+- [`audio\dsp\cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6075)
 
   Destroy cvsd object, freeing all internal memory
 
-  **Call shape [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L4926):**
+  **Call shape [`cvsd_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6075):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_destroy(input__q)
@@ -1550,11 +1550,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4b0c728c7b968a08).
 
-- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L13255)
+- [`audio\dsp\cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L11910)
 
   Encode a single sample, returning a single bit for encoding
 
-  **Call shape [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L13255):**
+  **Call shape [`cvsd_encode`](../../docs/core_catalog/bindings/audio.lm2#L11910):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
@@ -1566,11 +1566,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_aff1a61fdb8195de).
 
-- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L13270)
+- [`audio\dsp\cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L11925)
 
   Encode eight samples at a time
 
-  **Call shape [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L13270):**
+  **Call shape [`cvsd_encode8`](../../docs/core_catalog/bindings/audio.lm2#L11925):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
@@ -1582,11 +1582,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ae2e097d106efa5f).
 
-- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L4932)
+- [`audio\dsp\cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6081)
 
   Print cvsd object parameters to stdout
 
-  **Call shape [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L4932):**
+  **Call shape [`cvsd_print`](../../docs/core_catalog/bindings/audio.lm2#L6081):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_print(input__q)
@@ -1598,11 +1598,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5138e99ac123546b).
 
-- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L22812)
+- [`audio\dsp\quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L15196)
 
   float compress_alaw(float _x, float _a); float expand_alaw(float _x, float _a);
 
-  **Call shape [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L22812):**
+  **Call shape [`quantize_adc`](../../docs/core_catalog/bindings/audio.lm2#L15196):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
@@ -1614,9 +1614,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_792b1eb71ed21003).
 
-- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L30703)
+- [`audio\dsp\quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L33366)
 
-  **Call shape [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L30703):**
+  **Call shape [`quantize_dac`](../../docs/core_catalog/bindings/audio.lm2#L33366):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantize_dac(input__s input__num_bits)
@@ -1628,11 +1628,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_78a28ca27cfd2593).
 
-- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17934)
+- [`audio\dsp\quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17455)
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17934):**
+  **Call shape [`quantizercf_create`](../../docs/core_catalog/bindings/audio.lm2#L17455):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizercf_create(input__ctype input__range input__num_bits)
@@ -1644,11 +1644,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f2bb665c353985e5).
 
-- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9569)
+- [`audio\dsp\quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30242)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9569):**
+  **Call shape [`quantizercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30242):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizercf_destroy(input__q)
@@ -1660,11 +1660,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ad196a9c5e68be53).
 
-- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20265)
+- [`audio\dsp\quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L19418)
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20265):**
+  **Call shape [`quantizercf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L19418):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizercf_execute_adc(input__q input__x input__s)
@@ -1676,11 +1676,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d8e4c27b4efff8e5).
 
-- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20281)
+- [`audio\dsp\quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L19434)
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20281):**
+  **Call shape [`quantizercf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L19434):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizercf_execute_dac(input__q input__s input__x)
@@ -1692,11 +1692,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_40b04d00627a0058).
 
-- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L9575)
+- [`audio\dsp\quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L30248)
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L9575):**
+  **Call shape [`quantizercf_print`](../../docs/core_catalog/bindings/audio.lm2#L30248):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizercf_print(input__q)
@@ -1708,11 +1708,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2cf6c0486f243a75).
 
-- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17948)
+- [`audio\dsp\quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17469)
 
   Create quantizer object given compander type, input range, and the number of bits to represent the output
 
-  **Call shape [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17948):**
+  **Call shape [`quantizerf_create`](../../docs/core_catalog/bindings/audio.lm2#L17469):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizerf_create(input__ctype input__range input__num_bits)
@@ -1724,11 +1724,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a7c180848f4fb88d).
 
-- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9586)
+- [`audio\dsp\quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30269)
 
   Destroy object, freeing all internally-allocated memory.
 
-  **Call shape [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L9586):**
+  **Call shape [`quantizerf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30269):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizerf_destroy(input__q)
@@ -1740,11 +1740,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_dab0ec4179bf2509).
 
-- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20296)
+- [`audio\dsp\quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L19449)
 
   Execute quantizer as analog-to-digital converter, accepting input sample and returning digitized output bits
 
-  **Call shape [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L20296):**
+  **Call shape [`quantizerf_execute_adc`](../../docs/core_catalog/bindings/audio.lm2#L19449):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizerf_execute_adc(input__q input__x input__s)
@@ -1756,11 +1756,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4ca7d321d948976e).
 
-- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20312)
+- [`audio\dsp\quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L19465)
 
   Execute quantizer as digital-to-analog converter, accepting input bits and returning representation of original input sample
 
-  **Call shape [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L20312):**
+  **Call shape [`quantizerf_execute_dac`](../../docs/core_catalog/bindings/audio.lm2#L19465):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizerf_execute_dac(input__q input__s input__x)
@@ -1772,11 +1772,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b9df16c71d21087d).
 
-- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L9592)
+- [`audio\dsp\quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L30275)
 
   Print object properties to stdout, including compander type and number of bits per sample
 
-  **Call shape [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L9592):**
+  **Call shape [`quantizerf_print`](../../docs/core_catalog/bindings/audio.lm2#L30275):**
 
   ```lm2
   audio\dsp\liquid_dsp\quantizerf_print(input__q)
@@ -1798,11 +1798,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 | `_size`, `_alignment`, `_p` | Allocation byte size, alignment and pointer being freed. |
 | `_code`, `_file`, `_line`, `_format`, `varargs` | Diagnostic code, source location and message format/arguments. |
 
-- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29784)
+- [`audio\dsp\liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L31135)
 
   portable aligned memory allocation
 
-  **Call shape [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L29784):**
+  **Call shape [`liquid_aligned_alloc`](../../docs/core_catalog/bindings/audio.lm2#L31135):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_aligned_alloc(input__alignment input__size)
@@ -1814,11 +1814,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29fd1e2eec982197).
 
-- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L29631)
+- [`audio\dsp\liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L30286)
 
   portable aligned free
 
-  **Call shape [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L29631):**
+  **Call shape [`liquid_aligned_free`](../../docs/core_catalog/bindings/audio.lm2#L30286):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_aligned_free(input__p)
@@ -1830,11 +1830,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_04aa5d8e0cf8611b).
 
-- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29607)
+- [`audio\dsp\liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29144)
 
   print build information
 
-  **Call shape [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29607):**
+  **Call shape [`liquid_build_info_print`](../../docs/core_catalog/bindings/audio.lm2#L29144):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_build_info_print()
@@ -1866,11 +1866,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ffe894e6a5086b0d).
 
-- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L7759)
+- [`audio\dsp\liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L10375)
 
   get error string given code
 
-  **Call shape [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L7759):**
+  **Call shape [`liquid_error_info`](../../docs/core_catalog/bindings/audio.lm2#L10375):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_error_info(input__code)
@@ -1882,11 +1882,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5176a04e68d7e141).
 
-- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L7748)
+- [`audio\dsp\liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L10344)
 
   check which instruction extensions are supported on this system
 
-  **Call shape [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L7748):**
+  **Call shape [`liquid_get_cpuinfo`](../../docs/core_catalog/bindings/audio.lm2#L10344):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_get_cpuinfo(input__cpu)
@@ -1898,11 +1898,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6fd8e4f83909686).
 
-- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L7930)
+- [`audio\dsp\liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5790)
 
   returns crc_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L7930):**
+  **Call shape [`liquid_getopt_str2crc`](../../docs/core_catalog/bindings/audio.lm2#L5790):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_getopt_str2crc(input__str)
@@ -1914,11 +1914,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_06f6879c86d27293).
 
-- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L7940)
+- [`audio\dsp\liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5800)
 
   returns fec_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L7940):**
+  **Call shape [`liquid_getopt_str2fec`](../../docs/core_catalog/bindings/audio.lm2#L5800):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_getopt_str2fec(input__str)
@@ -1930,11 +1930,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_374a0fbe4225cd5f).
 
-- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L7970)
+- [`audio\dsp\liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5810)
 
   returns filter type based on input string
 
-  **Call shape [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L7970):**
+  **Call shape [`liquid_getopt_str2firfilt`](../../docs/core_catalog/bindings/audio.lm2#L5810):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_getopt_str2firfilt(input__str)
@@ -1946,11 +1946,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93ff9a21a6c7f69b).
 
-- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L7960)
+- [`audio\dsp\liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5830)
 
   returns modulation_scheme based on input string
 
-  **Call shape [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L7960):**
+  **Call shape [`liquid_getopt_str2mod`](../../docs/core_catalog/bindings/audio.lm2#L5830):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_getopt_str2mod(input__str)
@@ -1962,11 +1962,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e0ffe68b567a356).
 
-- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L7950)
+- [`audio\dsp\liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5820)
 
   returns window type based on input string
 
-  **Call shape [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L7950):**
+  **Call shape [`liquid_getopt_str2window`](../../docs/core_catalog/bindings/audio.lm2#L5820):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_getopt_str2window(input__str)
@@ -1978,11 +1978,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ab01adc107849e19).
 
-- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L7920)
+- [`audio\dsp\liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5780)
 
   determine if all requested keywords are present in the existing keywords returns true if every non-empty keyword in _requested also appears in _existing as an exact, comma-delimited token match; an empty _requested is considered a subset of any _existing (returns true)
 
-  **Call shape [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L7920):**
+  **Call shape [`liquid_keywords_subset`](../../docs/core_catalog/bindings/audio.lm2#L5780):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_keywords_subset(input__existing input__requested)
@@ -1994,9 +1994,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_144760aa3d4c9f93).
 
-- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29569)
+- [`audio\dsp\liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29090)
 
-  **Call shape [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
+  **Call shape [`liquid_libversion`](../../docs/core_catalog/bindings/audio.lm2#L29090):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_libversion()
@@ -2008,9 +2008,9 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9fc631ae4c8fdf35).
 
-- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29620)
+- [`audio\dsp\liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29157)
 
-  **Call shape [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29620):**
+  **Call shape [`liquid_libversion_number`](../../docs/core_catalog/bindings/audio.lm2#L29157):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_libversion_number()
@@ -2022,11 +2022,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_39a0f53f6dcd0327).
 
-- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L23626)
+- [`audio\dsp\liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L19556)
 
   MODULE : utility
 
-  **Call shape [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L23626):**
+  **Call shape [`liquid_malloc_copy`](../../docs/core_catalog/bindings/audio.lm2#L19556):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
@@ -2038,11 +2038,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_920efc106c646f53).
 
-- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L30791)
+- [`audio\dsp\liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L33454)
 
   Print string of bits to stdout
 
-  **Call shape [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L30791):**
+  **Call shape [`liquid_print_bitstring`](../../docs/core_catalog/bindings/audio.lm2#L33454):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
@@ -2094,11 +2094,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_03b36de7089a5633).
 
-- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L7996)
+- [`audio\dsp\liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L30441)
 
   detect best runtime hardware acceleration mode to NULL for generic build-time version. For example, the CPU might support AVX2, but the algorithm might not have an implementation for AVX2 in which case liquid_runtime_detect() would return the next best option.
 
-  **Call shape [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L7996):**
+  **Call shape [`liquid_runtime_detect`](../../docs/core_catalog/bindings/audio.lm2#L30441):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
@@ -2110,11 +2110,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f0e9746d1f39795c).
 
-- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L7872)
+- [`audio\dsp\liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L10618)
 
   check which instruction extensions are supported on this system
 
-  **Call shape [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L7872):**
+  **Call shape [`liquid_runtime_supported`](../../docs/core_catalog/bindings/audio.lm2#L10618):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_runtime_supported(input__q)
@@ -2126,11 +2126,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7e358a2814e932dc).
 
-- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29561)
+- [`audio\dsp\liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29166)
 
   compact: create and start timer
 
-  **Call shape [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29561):**
+  **Call shape [`liquid_tic`](../../docs/core_catalog/bindings/audio.lm2#L29166):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_tic()
@@ -2142,11 +2142,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fb045e148ee9af88).
 
-- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L12001)
+- [`audio\dsp\liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L10266)
 
   create and start timer
 
-  **Call shape [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L12001):**
+  **Call shape [`liquid_timer_create`](../../docs/core_catalog/bindings/audio.lm2#L10266):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_create(input__type)
@@ -2158,11 +2158,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ac6bae01b813280).
 
-- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7899)
+- [`audio\dsp\liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10655)
 
   destroy timer
 
-  **Call shape [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7899):**
+  **Call shape [`liquid_timer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L10655):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_destroy(input__q)
@@ -2174,11 +2174,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2b14c62558156b08).
 
-- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L7905)
+- [`audio\dsp\liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L10661)
 
   reset timer
 
-  **Call shape [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L7905):**
+  **Call shape [`liquid_timer_tic`](../../docs/core_catalog/bindings/audio.lm2#L10661):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_tic(input__q)
@@ -2190,11 +2190,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_efa312288cbc95f5).
 
-- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L7883)
+- [`audio\dsp\liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L10639)
 
   retrieve runtime in seconds since last tic
 
-  **Call shape [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L7883):**
+  **Call shape [`liquid_timer_toc`](../../docs/core_catalog/bindings/audio.lm2#L10639):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_toc(input__q)
@@ -2206,11 +2206,11 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e9ba38850d22c294).
 
-- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L7889)
+- [`audio\dsp\liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L10645)
 
   compact: destroy timer and retrieve runtime in seconds
 
-  **Call shape [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L7889):**
+  **Call shape [`liquid_toc`](../../docs/core_catalog/bindings/audio.lm2#L10645):**
 
   ```lm2
   audio\dsp\liquid_dsp\liquid_toc(input__q)
@@ -2243,6 +2243,6 @@ C99Help_acoustic_liquid_dsp\Examples\usage\run()
 
 The check expects the native result: `67587`.
 
-[LMX example](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L40) · [LMX test](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L52)
+[LMX example](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L41) · [LMX test](../../docs/core_catalog/bindings/acoustic_liquid_dsp.help.lm2#L53)
 
 Test execution status: `NOT_RUN`.

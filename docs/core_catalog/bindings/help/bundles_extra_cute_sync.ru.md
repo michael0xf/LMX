@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `addend` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
@@ -22,9 +24,9 @@ int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
 
 Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_atomic_add`](../os.lm2#L8672):**
+**Форма вызова [`cute_atomic_add`](../os.lm2#L10811):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
@@ -42,9 +44,11 @@ os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `expected` | `int` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
@@ -52,9 +56,9 @@ int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
 
 atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_atomic_cas`](../os.lm2#L8699):**
+**Форма вызова [`cute_atomic_cas`](../os.lm2#L10838):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
@@ -72,7 +76,9 @@ os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
@@ -80,9 +86,9 @@ int cute_atomic_get ( cute_atomic_int_t * atomic )
 
 atomic извлекает значение по адресу `atomic`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_atomic_get`](../os.lm2#L8766):**
+**Форма вызова [`cute_atomic_get`](../os.lm2#L10905):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_get(input_atomic)
@@ -104,15 +110,17 @@ os\thread\cute_sync\cute_atomic_get(input_atomic)
 | `expected` | `@` | — |
 | `value` | `@` | — |
 
+**Тип результата LMX:** `int`.
+
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
 ```
 
 atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_atomic_ptr_cas`](../os.lm2#L8755):**
+**Форма вызова [`cute_atomic_ptr_cas`](../os.lm2#L10894):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
@@ -132,15 +140,17 @@ os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 |---|---|---|
 | `atomic` | `@@` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
 ```
 
 atomic извлекает значение по адресу `atomic`.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`cute_atomic_ptr_get`](../os.lm2#L8963):**
+**Форма вызова [`cute_atomic_ptr_get`](../os.lm2#L11102):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
@@ -161,15 +171,17 @@ os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 | `atomic` | `@@` | — |
 | `value` | `@` | — |
 
+**Тип результата LMX:** `@`.
+
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
 ```
 
 atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`cute_atomic_ptr_set`](../os.lm2#L8740):**
+**Форма вызова [`cute_atomic_ptr_set`](../os.lm2#L10879):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
@@ -187,8 +199,10 @@ os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `atomic` | `@c.cute_atomic_int_t` | — |
+| `atomic` | `@cute_atomic_int_t` | — |
 | `value` | `int` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
@@ -196,9 +210,9 @@ int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
 
 atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_atomic_set`](../os.lm2#L8684):**
+**Форма вызова [`cute_atomic_set`](../os.lm2#L10823):**
 
 ```lm2
 os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
@@ -216,13 +230,15 @@ os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int cute_cacheline_size ( )
 ```
 
 Возвращает размер строки cache CPU L1 в byte.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `cute_cacheline_size`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -236,13 +252,15 @@ int cute_cacheline_size ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int cute_core_count ( )
 ```
 
 Возвращает количество ядер CPU на машине. Может быть затронута моя машинно-зависимая технология, такая как гиперпоточность Intel.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `cute_core_count`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -256,13 +274,15 @@ int cute_core_count ( )
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `cute_cv_t`.
+
 ```c
 cute_cv_t cute_cv_create ( )
 ```
 
 Создает условную переменную, используемую для перевода thread в режим сна или пробуждения.
 
-**Native result:** `cute_cv_t`.
+**Нативный результат:** `cute_cv_t`.
 
 **Форма вызова `cute_cv_create`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -276,15 +296,15 @@ cute_cv_t cute_cv_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
 
 ```c
 void cute_cv_destroy ( cute_cv_t * cv )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_cv_destroy`](../os.lm2#L8793):**
+**Форма вызова [`cute_cv_destroy`](../os.lm2#L10932):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_destroy(input_cv)
@@ -304,8 +324,10 @@ os\thread\cute_sync\cute_cv_destroy(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
-| `mutex` | `@c.cute_mutex_t` | — |
+| `cv` | `@cute_cv_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
@@ -313,9 +335,9 @@ int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
 
 Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_cv_wait`](../os.lm2#L8712):**
+**Форма вызова [`cute_cv_wait`](../os.lm2#L10851):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
@@ -333,7 +355,9 @@ os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
@@ -341,9 +365,9 @@ int cute_cv_wake_all ( cute_cv_t * cv )
 
 Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_cv_wake_all`](../os.lm2#L8778):**
+**Форма вызова [`cute_cv_wake_all`](../os.lm2#L10917):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wake_all(input_cv)
@@ -361,7 +385,9 @@ os\thread\cute_sync\cute_cv_wake_all(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `cv` | `@c.cute_cv_t` | — |
+| `cv` | `@cute_cv_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
@@ -369,9 +395,9 @@ int cute_cv_wake_one ( cute_cv_t * cv )
 
 Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_cv_wake_one`](../os.lm2#L8785):**
+**Форма вызова [`cute_cv_wake_one`](../os.lm2#L10924):**
 
 ```lm2
 os\thread\cute_sync\cute_cv_wake_one(input_cv)
@@ -389,7 +415,9 @@ os\thread\cute_sync\cute_cv_wake_one(input_cv)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_lock ( cute_mutex_t * mutex )
@@ -397,9 +425,9 @@ int cute_lock ( cute_mutex_t * mutex )
 
 Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_lock`](../os.lm2#L8804):**
+**Форма вызова [`cute_lock`](../os.lm2#L10943):**
 
 ```lm2
 os\thread\cute_sync\cute_lock(input_mutex)
@@ -417,13 +445,15 @@ os\thread\cute_sync\cute_lock(input_mutex)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `cute_mutex_t`.
+
 ```c
 cute_mutex_t cute_mutex_create ( )
 ```
 
 Создает разблокированный mutex.
 
-**Native result:** `cute_mutex_t`.
+**Нативный результат:** `cute_mutex_t`.
 
 **Форма вызова `cute_mutex_create`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -437,15 +467,15 @@ cute_mutex_t cute_mutex_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
 
 ```c
 void cute_mutex_destroy ( cute_mutex_t * mutex )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_mutex_destroy`](../os.lm2#L8824):**
+**Форма вызова [`cute_mutex_destroy`](../os.lm2#L10963):**
 
 ```lm2
 os\thread\cute_sync\cute_mutex_destroy(input_mutex)
@@ -465,13 +495,15 @@ os\thread\cute_sync\cute_mutex_destroy(input_mutex)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `int`.
+
 ```c
 int cute_ram_size ( )
 ```
 
 Возвращает размер RAM машины в мегабайтах.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
 **Форма вызова `cute_ram_size`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -485,7 +517,7 @@ int cute_ram_size ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
@@ -493,9 +525,9 @@ void cute_read_lock ( cute_rw_lock_t * rw )
 
 lock для чтения. Допускается одновременное использование нескольких читателей.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_read_lock`](../os.lm2#L8834):**
+**Форма вызова [`cute_read_lock`](../os.lm2#L10973):**
 
 ```lm2
 os\thread\cute_sync\cute_read_lock(input_rw)
@@ -513,7 +545,7 @@ os\thread\cute_sync\cute_read_lock(input_rw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
@@ -521,9 +553,9 @@ void cute_read_unlock ( cute_rw_lock_t * rw )
 
 Отменяет одиночный вызов `cute_read_lock`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_read_unlock`](../os.lm2#L8840):**
+**Форма вызова [`cute_read_unlock`](../os.lm2#L10979):**
 
 ```lm2
 os\thread\cute_sync\cute_read_unlock(input_rw)
@@ -541,13 +573,15 @@ os\thread\cute_sync\cute_read_unlock(input_rw)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `cute_rw_lock_t`.
+
 ```c
 cute_rw_lock_t cute_rw_lock_create ( )
 ```
 
 Создает разблокированную lock чтения/записи взаимного исключения. Замок `rw` может безопасно храниться в stack.
 
-**Native result:** `cute_rw_lock_t`.
+**Нативный результат:** `cute_rw_lock_t`.
 
 **Форма вызова `cute_rw_lock_create`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -561,7 +595,7 @@ cute_rw_lock_t cute_rw_lock_create ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
@@ -569,9 +603,9 @@ void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
 
 Уничтожает внутренние semaphore и mutex.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_rw_lock_destroy`](../os.lm2#L8846):**
+**Форма вызова [`cute_rw_lock_destroy`](../os.lm2#L10985):**
 
 ```lm2
 os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
@@ -591,15 +625,17 @@ os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 |---|---|---|
 | `initial_count` | `int` | — |
 
+**Тип результата LMX:** `cute_semaphore_t`.
+
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
 ```
 
 Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
 
-**Native result:** `cute_semaphore_t`.
+**Нативный результат:** `cute_semaphore_t`.
 
-**Форма вызова [`cute_semaphore_create`](../os.lm2#L8630):**
+**Форма вызова [`cute_semaphore_create`](../os.lm2#L10769):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_create(input_initial_count)
@@ -617,15 +653,15 @@ os\thread\cute_sync\cute_semaphore_create(input_initial_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
 
 ```c
 void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_semaphore_destroy`](../os.lm2#L8896):**
+**Форма вызова [`cute_semaphore_destroy`](../os.lm2#L11035):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
@@ -645,7 +681,9 @@ os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
@@ -653,9 +691,9 @@ int cute_semaphore_post ( cute_semaphore_t * semaphore )
 
 Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_semaphore_post`](../os.lm2#L8870):**
+**Форма вызова [`cute_semaphore_post`](../os.lm2#L11009):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_post(input_semaphore)
@@ -673,7 +711,9 @@ os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
@@ -681,9 +721,9 @@ int cute_semaphore_try ( cute_semaphore_t * semaphore )
 
 Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_semaphore_try`](../os.lm2#L8876):**
+**Форма вызова [`cute_semaphore_try`](../os.lm2#L11015):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_try(input_semaphore)
@@ -701,15 +741,17 @@ os\thread\cute_sync\cute_semaphore_try(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_semaphore_value ( cute_semaphore_t * semaphore )
 ```
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_semaphore_value`](../os.lm2#L8881):**
+**Форма вызова [`cute_semaphore_value`](../os.lm2#L11020):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_value(input_semaphore)
@@ -729,7 +771,9 @@ os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `semaphore` | `@c.cute_semaphore_t` | — |
+| `semaphore` | `@cute_semaphore_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
@@ -737,9 +781,9 @@ int cute_semaphore_wait ( cute_semaphore_t * semaphore )
 
 Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_semaphore_wait`](../os.lm2#L8888):**
+**Форма вызова [`cute_semaphore_wait`](../os.lm2#L11027):**
 
 ```lm2
 os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
@@ -757,17 +801,19 @@ os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `func` | `c.cute_thread_fn` | — |
-| `name` | `c.lmx_bundles_extra_cute_sync_readonly_char_232e6cf982` | — |
+| `func` | `cute_thread_fn` | — |
+| `name` | `const_char_ptr` | — |
 | `udata` | `@` | — |
+
+**Тип результата LMX:** `@cute_thread_t`.
 
 ```c
 cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , void * udata )
 ```
 
-**Native result:** `cute_thread_t *`.
+**Нативный результат:** `cute_thread_t *`.
 
-**Форма вызова [`cute_thread_create`](../os.lm2#L8644):**
+**Форма вызова [`cute_thread_create`](../os.lm2#L10783):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
@@ -787,7 +833,7 @@ os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
 
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
@@ -795,9 +841,9 @@ void cute_thread_detach ( cute_thread_t * thread )
 
 Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_thread_detach`](../os.lm2#L8929):**
+**Форма вызова [`cute_thread_detach`](../os.lm2#L11068):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_detach(input_thread)
@@ -815,15 +861,17 @@ os\thread\cute_sync\cute_thread_detach(input_thread)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
+
+**Тип результата LMX:** `cute_thread_id_t`.
 
 ```c
 cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
 ```
 
-**Native result:** `cute_thread_id_t`.
+**Нативный результат:** `cute_thread_id_t`.
 
-**Форма вызова [`cute_thread_get_id`](../os.lm2#L8906):**
+**Форма вызова [`cute_thread_get_id`](../os.lm2#L11045):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_get_id(input_thread)
@@ -843,11 +891,13 @@ os\thread\cute_sync\cute_thread_get_id(input_thread)
 
 C-объявление не задаёт прототип аргументов.
 
+**Тип результата LMX:** `cute_thread_id_t`.
+
 ```c
 cute_thread_id_t cute_thread_id ( )
 ```
 
-**Native result:** `cute_thread_id_t`.
+**Нативный результат:** `cute_thread_id_t`.
 
 **Форма вызова `cute_thread_id`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -863,7 +913,9 @@ cute_thread_id_t cute_thread_id ( )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `thread` | `@c.cute_thread_t` | — |
+| `thread` | `@cute_thread_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
@@ -871,9 +923,9 @@ int cute_thread_wait ( cute_thread_t * thread )
 
 Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_thread_wait`](../os.lm2#L8918):**
+**Форма вызова [`cute_thread_wait`](../os.lm2#L11057):**
 
 ```lm2
 os\thread\cute_sync\cute_thread_wait(input_thread)
@@ -891,8 +943,8 @@ os\thread\cute_sync\cute_thread_wait(input_thread)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
-| `func` | `c.lmx_bundles_extra_cute_sync_void_void_de52bd7e9a` | — |
+| `pool` | `@cute_threadpool_t` | — |
+| `func` | `cute_threadpool_add_task_func_callback` | — |
 | `param` | `@` | — |
 
 ```c
@@ -901,9 +953,9 @@ void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( voi
 
 Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_threadpool_add_task`](../os.lm2#L8727):**
+**Форма вызова [`cute_threadpool_add_task`](../os.lm2#L10866):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
@@ -924,6 +976,8 @@ os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 | `thread_count` | `int` | — |
 | `mem_ctx` | `@` | — |
 
+**Тип результата LMX:** `@cute_threadpool_t`.
+
 ```c
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 ```
@@ -934,9 +988,9 @@ cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 
 Делает скромную попытку выравнивания memory, чтобы избежать ложного разделения в качестве оптимизации.
 
-**Native result:** `cute_threadpool_t *`.
+**Нативный результат:** `cute_threadpool_t *`.
 
-**Форма вызова [`cute_threadpool_create`](../os.lm2#L8658):**
+**Форма вызова [`cute_threadpool_create`](../os.lm2#L10797):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
@@ -954,7 +1008,7 @@ os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
@@ -962,9 +1016,9 @@ void cute_threadpool_destroy ( cute_threadpool_t * pool )
 
 Очищает все ресурсы, созданные из `cute_threadpool_create`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_threadpool_destroy`](../os.lm2#L8939):**
+**Форма вызова [`cute_threadpool_destroy`](../os.lm2#L11078):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_destroy(input_pool)
@@ -982,7 +1036,7 @@ os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
@@ -990,9 +1044,9 @@ void cute_threadpool_kick ( cute_threadpool_t * pool )
 
 Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_threadpool_kick`](../os.lm2#L8945):**
+**Форма вызова [`cute_threadpool_kick`](../os.lm2#L11084):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_kick(input_pool)
@@ -1010,7 +1064,7 @@ os\thread\cute_sync\cute_threadpool_kick(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.cute_threadpool_t` | — |
+| `pool` | `@cute_threadpool_t` | — |
 
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
@@ -1018,9 +1072,9 @@ void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
 
 Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_threadpool_kick_and_wait`](../os.lm2#L8952):**
+**Форма вызова [`cute_threadpool_kick_and_wait`](../os.lm2#L11091):**
 
 ```lm2
 os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
@@ -1038,7 +1092,9 @@ os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
@@ -1046,9 +1102,9 @@ int cute_trylock ( cute_mutex_t * mutex )
 
 Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_trylock`](../os.lm2#L8810):**
+**Форма вызова [`cute_trylock`](../os.lm2#L10949):**
 
 ```lm2
 os\thread\cute_sync\cute_trylock(input_mutex)
@@ -1066,7 +1122,9 @@ os\thread\cute_sync\cute_trylock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mutex` | `@c.cute_mutex_t` | — |
+| `mutex` | `@cute_mutex_t` | — |
+
+**Тип результата LMX:** `int`.
 
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
@@ -1074,9 +1132,9 @@ int cute_unlock ( cute_mutex_t * mutex )
 
 Возвращает 1 в случае успеха, в противном случае — ноль.
 
-**Native result:** `int`.
+**Нативный результат:** `int`.
 
-**Форма вызова [`cute_unlock`](../os.lm2#L8816):**
+**Форма вызова [`cute_unlock`](../os.lm2#L10955):**
 
 ```lm2
 os\thread\cute_sync\cute_unlock(input_mutex)
@@ -1094,7 +1152,7 @@ os\thread\cute_sync\cute_unlock(input_mutex)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_write_lock ( cute_rw_lock_t * rw )
@@ -1104,9 +1162,9 @@ void cute_write_lock ( cute_rw_lock_t * rw )
 
 Будет ждать, пока активные читатели позвонят по `cute_read_unlock` или активные писатели позвонят по `cute_write_unlock`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_write_lock`](../os.lm2#L8852):**
+**Форма вызова [`cute_write_lock`](../os.lm2#L10991):**
 
 ```lm2
 os\thread\cute_sync\cute_write_lock(input_rw)
@@ -1124,7 +1182,7 @@ os\thread\cute_sync\cute_write_lock(input_rw)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rw` | `@c.cute_rw_lock_t` | — |
+| `rw` | `@cute_rw_lock_t` | — |
 
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
@@ -1132,9 +1190,9 @@ void cute_write_unlock ( cute_rw_lock_t * rw )
 
 Отменяет одиночный вызов `cute_write_lock`.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`cute_write_unlock`](../os.lm2#L8858):**
+**Форма вызова [`cute_write_unlock`](../os.lm2#L10997):**
 
 ```lm2
 os\thread\cute_sync\cute_write_unlock(input_rw)

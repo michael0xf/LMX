@@ -66,11 +66,16 @@ C99HandwrittenSignatures:
 Текущий [usage.lm2](examples/usage.lm2) показывает прямые нативные вызовы:
 целочисленный Sobol, `sqrt`/`atan` SDL через общий DATA и линейную активацию
 Genann с точным `const genann *` и результатом `double`. Для каждого
-подключается соответствующий нативный профиль и файл сигнатур.
+подключается соответствующий нативный профиль и файл сигнатур. Внешний
+пример использует тип `@ml\genann\const_genann`: описание `const_genann`
+лежит рядом с адаптерами Genann, а `@` сохраняет уровень нативного указателя.
+Общие типы, например `double`, берутся из [таблицы типов](../types/type_table.lmx)
+без библиотечного префикса.
 
 [Пример ячеек Jansson](examples/callback_cells.lm2) передаёт getter два
-адреса `@c.json_malloc_t` и `@c.json_free_t`. Полученные значения лежат в
-нативных ячейках; C-результат getter — `void`.
+адреса типов `@document\json\jansson\json_malloc_t` и
+`@document\json\jansson\json_free_t`. Полученные значения лежат в нативных
+ячейках соответствующих библиотечных типов; C-результат getter — `void`.
 [Разбор типов и срока жизни](CALLBACK_STORAGE.ru.md).
 
 Сохранённые callback builders из `signature_adapters/` требуют реализации

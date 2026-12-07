@@ -5,41 +5,58 @@ This is a metadata/source generator, not an LMX compiler or runtime test.
 """
 from pathlib import Path
 import json
+import sys
 
 from c_abi_types import BASE_TYPES, SCHEMA_VERSION
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "tools"))
+
+from call_syntax import format_actuals
+from native_type_table import TypeTableError, load_table
 
 
 def quote(value):
     return json.dumps(str(value), ensure_ascii=False)
 
 
-def integer_adapters():
-    # native C spelling, LMX/L2 spelling, converter suffix, optional macro.
+def integer_adapters(table=None):
+    # C contracts and bridge symbols stay fixed; LMX names come from settings.
+    table = table or load_table()
     rows = [
-        ("char", "char", "char", ""), ("signed char", "schar", "schar", ""),
-        ("unsigned char", "uchar", "uchar", ""), ("short", "short", "short", ""),
-        ("unsigned short", "ushort", "ushort", ""), ("int", "int", "int", ""),
-        ("unsigned int", "unsigned", "uint", ""), ("long", "long", "long", ""),
-        ("unsigned long", "ulong", "ulong", ""), ("long long", "llong", "llong", ""),
-        ("unsigned long long", "ullong", "ullong", ""), ("_Bool", "_Bool", "bool", ""),
-        ("size_t", "size_t", "size", ""), ("ptrdiff_t", "c.ptrdiff_t", "ptrdiff", ""),
-        ("intmax_t", "c.intmax_t", "intmax", ""), ("uintmax_t", "c.uintmax_t", "uintmax", ""),
-        ("wchar_t", "c.wchar_t", "wchar", ""), ("wint_t", "c.wint_t", "wint", ""),
-        ("sig_atomic_t", "c.sig_atomic_t", "sig_atomic", ""),
-        ("intptr_t", "c.intptr_t", "intptr", "INTPTR_MAX"),
-        ("uintptr_t", "c.uintptr_t", "uintptr", "UINTPTR_MAX"),
+        ("char", "char", ""), ("signed char", "schar", ""),
+        ("unsigned char", "uchar", ""), ("short", "short", ""),
+        ("unsigned short", "ushort", ""), ("int", "int", ""),
+        ("unsigned int", "uint", ""), ("long", "long", ""),
+        ("unsigned long", "ulong", ""), ("long long", "llong", ""),
+        ("unsigned long long", "ullong", ""), ("_Bool", "bool", ""),
+        ("size_t", "size", ""), ("ptrdiff_t", "ptrdiff", ""),
+        ("intmax_t", "intmax", ""), ("uintmax_t", "uintmax", ""),
+        ("wchar_t", "wchar", ""), ("wint_t", "wint", ""),
+        ("sig_atomic_t", "sig_atomic", ""),
+        ("intptr_t", "intptr", "INTPTR_MAX"),
+        ("uintptr_t", "uintptr", "UINTPTR_MAX"),
     ]
     for bits in (8, 16, 32, 64):
         for unsigned in (False, True):
             prefix = "u" if unsigned else ""
             rows.append((f"{prefix}int{bits}_t", f"{'u' if unsigned else 'i'}{bits}",
-                         f"{'u' if unsigned else 'i'}{bits}", f"{prefix.upper()}INT{bits}_MAX"))
+                         f"{prefix.upper()}INT{bits}_MAX"))
             for speed in ("least", "fast"):
                 name = f"{prefix}int_{speed}{bits}_t"
-                rows.append((name, "c." + name, f"{prefix}{speed}{bits}", ""))
-    return rows
+                rows.append((name, f"{prefix}{speed}{bits}", ""))
+    mapped = []
+    for c_type, suffix, optional in rows:
+        parameter = table.lookup(c_type, "parameter")
+        result = table.lookup(c_type, "result")
+        if parameter is None or result is None or parameter["lmxType"] != result["lmxType"]:
+            raise TypeTableError("ABI converter needs one shared input/result TYPE: " + c_type)
+        mapped.append((c_type, parameter["lmxType"], suffix, optional))
+    return mapped
+
+
+def call(symbol, *values):
+    return symbol + "(" + format_actuals(values) + ")"
 
 
 def adapter_text(c_type, lmx_type, suffix, optional):
@@ -59,9 +76,9 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "            @: fields sys\\descriptor(text)",
         "            @char: bytes (cast: (@char) \\(fields\\storage))",
         "            " + lmx_type + ": value 0",
-        "            int: status c." + symbol_read + "(bytes; length(text); (@value))",
+        "            int: status " + call("c." + symbol_read, "bytes", "length(text)", "(@value)"),
         "            if: status != 0",
-        "                throw: BridgeAbiError(status; " + quote("Integer does not fit " + c_type) + ")",
+        "                throw: " + call("BridgeAbiError", "status", quote("Integer does not fit " + c_type)),
         "            return: value",
         "    ---",
         "    BridgeAbi" + title + "Write:",
@@ -71,18 +88,18 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "            throws: BridgeAbiError",
         "            size_t: capacity c.lmx_abi_integer_text_capacity()",
         "            if: capacity = 0",
-        "                throw: BridgeAbiError(3; \"Integer text capacity overflow\")",
+        "                throw: " + call("BridgeAbiError", "3", quote("Integer text capacity overflow")),
         "            @char: bytes (cast: (@char) c.malloc(capacity))",
         "            if: bytes = 0",
-        "                throw: BridgeAbiError(1; \"Integer text allocation failed\")",
+        "                throw: " + call("BridgeAbiError", "1", quote("Integer text allocation failed")),
         "            finally:",
         "                c.free(bytes)",
         "            size_t: written 0",
-        "            int: status c." + symbol_write + "(value; bytes; capacity; (@written))",
+        "            int: status " + call("c." + symbol_write, "value", "bytes", "capacity", "(@written)"),
         "            if: status != 0",
-        "                throw: BridgeAbiError(status; \"Integer text conversion failed\")",
+        "                throw: " + call("BridgeAbiError", "status", quote("Integer text conversion failed")),
         "            @: text ([]char: [])",
-        "            sys\\resize(text; written)",
+        "            " + call("sys\\resize", "text", "written"),
         "            size_t: i 0",
         "            while: i < written",
         "                text[i] := bytes[i]",

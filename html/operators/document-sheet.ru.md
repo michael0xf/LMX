@@ -10,8 +10,8 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| libxls | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94572) | Чтение книг XLS и интерпретация их форматирования и ячеек. |
-| XLSX I/O | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L94979) | Чтение и запись таблиц XLSX по листам, строкам и ячейкам. |
+| libxls | [Справка](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L105108) | Чтение книг XLS и интерпретация их форматирования и ячеек. |
+| XLSX I/O | [Справка](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L105695) | Чтение и запись таблиц XLSX по листам, строкам и ячейкам. |
 
 ## Содержание
 
@@ -29,9 +29,9 @@
 | `handle`, `sheethandle`, `pWS`, `pWB` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `value`, `pvalue`, `cellRow`, `cell`, `row`, `col`, `cellCol`, `label` | Координаты ячейки, её значение или метка; pvalue принимает результат чтения. Width/height задают размер столбца/строки в API записи. |
 
-- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807)
+- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L105339)
 
-  **Форма вызова [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L94807):**
+  **Форма вызова [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L105339):**
 
   ```lm2
   document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
@@ -43,9 +43,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_1f58092a9bb2c740).
 
-- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669)
+- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L105201)
 
-  **Форма вызова [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L94669):**
+  **Форма вызова [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L105201):**
 
   ```lm2
   document\sheet\libxls\xls_getColor(input_color input_def)
@@ -57,9 +57,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_ae34785fdcd44863).
 
-- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768)
+- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L105312)
 
-  **Форма вызова [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L94768):**
+  **Форма вызова [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L105312):**
 
   ```lm2
   document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
@@ -71,11 +71,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_6cfd47a35de98340).
 
-- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793)
+- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L105325)
 
   function полезности
 
-  **Форма вызова [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L94793):**
+  **Форма вызова [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L105325):**
 
   ```lm2
   document\sheet\libxls\xls_row(input_pWS input_cellRow)
@@ -87,9 +87,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_57b635c37b2d674b).
 
-- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592)
+- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L105385)
 
-  **Форма вызова [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L94592):**
+  **Форма вызова [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L105385):**
 
   ```lm2
   document\sheet\libxls\xls_showCell(input_cell)
@@ -101,9 +101,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_c7c4829f272a522e).
 
-- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601)
+- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L105394)
 
-  **Форма вызова [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L94601):**
+  **Форма вызова [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L105394):**
 
   ```lm2
   document\sheet\libxls\xls_showColinfo(input_col)
@@ -115,9 +115,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_51680f100faddefa).
 
-- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628)
+- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L105421)
 
-  **Форма вызова [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L94628):**
+  **Форма вызова [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L105421):**
 
   ```lm2
   document\sheet\libxls\xls_showROW(input_row)
@@ -129,11 +129,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_b1c61a26b91b3cbd).
 
-- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057)
+- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L106210)
 
   получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
 
-  **Форма вызова [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L95057):**
+  **Форма вызова [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L106210):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
@@ -145,11 +145,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_85ce5360743d7f46).
 
-- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063)
+- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L106216)
 
   получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
 
-  **Форма вызова [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L95063):**
+  **Форма вызова [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L106216):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
@@ -161,13 +161,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_cf1e0de7a69dedbd).
 
-- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036)
+- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L106248)
 
   получить следующую ячейку из листа
 
   **Результат:** значение (вызывающий должен освободить результат с помощью xlsxioread_free()) или NULL, если в текущей строке больше нет доступных ячеек
 
-  **Форма вызова [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L95036):**
+  **Форма вызова [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L106248):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
@@ -179,13 +179,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c33f072b8320031d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220)
+- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L105987)
 
   получить следующую ячейку из листа как данные даты и времени
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95220):**
+  **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L105987):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
@@ -197,13 +197,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_78083f17b8e27f2e).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234)
+- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105944)
 
   получить следующую ячейку из листа как значение с плавающей запятой
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95234):**
+  **Форма вызова [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L105944):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
@@ -215,13 +215,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_f6720120dacee81d).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206)
+- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L105958)
 
   получить следующую ячейку из листа как integer
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95206):**
+  **Форма вызова [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L105958):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
@@ -233,13 +233,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c91a313c73523c8a).
 
-- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249)
+- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105973)
 
   получить следующую ячейку из листа в виде string
 
   **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
 
-  **Форма вызова [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95249):**
+  **Форма вызова [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L105973):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
@@ -251,13 +251,13 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_47be77d0787c74b8).
 
-- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047)
+- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L106200)
 
   получить следующую строку из листа (будет вызываться перед каждой строкой)
 
   **Результат:** ненулевое значение, если доступна новая строка
 
-  **Форма вызова [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L95047):**
+  **Форма вызова [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L106200):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
@@ -269,11 +269,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_93109e54cdf2bc27).
 
-- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305)
+- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L106083)
 
   добавить ячейку с данными даты и времени
 
-  **Форма вызова [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L95305):**
+  **Форма вызова [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L106083):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
@@ -285,11 +285,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a4b155b0a97fc12b).
 
-- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318)
+- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L106030)
 
   добавить ячейку с данными с плавающей запятой
 
-  **Форма вызова [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L95318):**
+  **Форма вызова [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L106030):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
@@ -301,11 +301,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a01ed746aff697cb).
 
-- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262)
+- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L106043)
 
   добавить ячейку с integer данными
 
-  **Форма вызова [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L95262):**
+  **Форма вызова [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L106043):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
@@ -317,11 +317,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_941cc99e6c74759c).
 
-- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275)
+- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L106000)
 
   добавить ячейку со строковыми данными
 
-  **Форма вызова [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L95275):**
+  **Форма вызова [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L106000):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
@@ -333,11 +333,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_b8cc93078719cbc4).
 
-- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292)
+- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L106017)
 
   добавить ячейку столбца
 
-  **Форма вызова [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L95292):**
+  **Форма вызова [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L106017):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
@@ -349,11 +349,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_ab90d0aeee5f2d07).
 
-- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127)
+- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L106312)
 
   отметить конец строки (следующая ячейка начнется с новой строки)
 
-  **Форма вызова [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L95127):**
+  **Форма вызова [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L106312):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
@@ -365,11 +365,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_08dda6b982f5c8e4).
 
-- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345)
+- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L106070)
 
   укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
 
-  **Форма вызова [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L95345):**
+  **Форма вызова [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L106070):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
@@ -381,11 +381,11 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_9607109599d02be9).
 
-- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332)
+- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L106057)
 
   укажите высоту строки, которая будет использоваться для текущей и следующей строк
 
-  **Форма вызова [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L95332):**
+  **Форма вызова [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L106057):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
@@ -407,9 +407,9 @@
 ```lm2
 Examples:
     usage:
-        c.lmx_knowledge_extra_libxls_readonly_WORD_c32c966980: color
-        c.WORD: def
-        return: c.DWORD
+        document\sheet\libxls\const_WORD: color
+        document\sheet\libxls\WORD: def
+        return: document\sheet\libxls\DWORD
         run:
             return: document\sheet\xls_getColor(color def)
 ```
@@ -423,7 +423,7 @@ Examples:
 
 Проверка ожидает нативный результат: `0`.
 
-[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L51) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L65)
+[Пример LMX](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L52) · [Проверка LMX](../../docs/core_catalog/bindings/knowledge_extra_libxls.help.lm2#L66)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -437,8 +437,8 @@ Examples:
 ```lm2
 Examples:
     usage:
-        c.xlsxioreadersheet: sheethandle
-        return: c.lmx_xlsxio_xlsxio_DLL_EXPORT_XLSXIO_size_t_8e8b186669
+        document\sheet\xlsxio\xlsxioreadersheet: sheethandle
+        return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
         run:
             return: document\sheet\xlsxioread_sheet_last_column_index(sheethandle)
 ```
@@ -457,7 +457,7 @@ Examples:
 
 Проверка ожидает нативный результат: `2`.
 
-[Пример LMX](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L48) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L61)
+[Пример LMX](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L49) · [Проверка LMX](../../docs/core_catalog/bindings/xlsxio_xlsxio.help.lm2#L62)
 
 Статус исполнения проверок: `NOT_RUN`.
 
@@ -471,9 +471,9 @@ Examples:
 | `handle`, `sheethandle`, `sheetlisthandle`, `pWB`, `pWS`, `sheetname` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `callback`, `callbackdata`, `flags` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780)
+- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105298)
 
-  **Форма вызова [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94780):**
+  **Форма вызова [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105298):**
 
   ```lm2
   document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
@@ -485,9 +485,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_ebc55cf8cb3dc39b).
 
-- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896)
+- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105491)
 
-  **Форма вызова [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L94896):**
+  **Форма вызова [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L105491):**
 
   ```lm2
   document\sheet\libxls\xls_parseWorkSheet(input_pWS)
@@ -499,11 +499,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_3dc46c6009dda7cf).
 
-- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192)
+- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L105930)
 
   список листов в файле .xlsx
 
-  **Форма вызова [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L95192):**
+  **Форма вызова [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L105930):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
@@ -515,11 +515,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_e87ef7dcf5091c48).
 
-- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083)
+- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L106236)
 
   закрыть лист
 
-  **Форма вызова [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L95083):**
+  **Форма вызова [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L106236):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
@@ -531,11 +531,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_d8589d412f9b74a6).
 
-- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073)
+- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L106226)
 
   получить flag, используемые для открытия рабочего листа
 
-  **Форма вызова [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L95073):**
+  **Форма вызова [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L106226):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
@@ -547,13 +547,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_df3a4842457b8333).
 
-- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155)
+- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L105893)
 
   открыть рабочий лист
 
   **Результат:** прочитать handle object рабочего листа или NULL в случае ошибки
 
-  **Форма вызова [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L95155):**
+  **Форма вызова [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L105893):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
@@ -565,11 +565,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_dba8273eb57c1e31).
 
-- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105)
+- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L106269)
 
   закрыть лист
 
-  **Форма вызова [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L95105):**
+  **Форма вызова [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L106269):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
@@ -581,13 +581,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_9d6dda828b04ad51).
 
-- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095)
+- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L106280)
 
   получить имя следующего листа
 
   **Результат:** имя рабочего листа или NULL, если рабочих листов больше нет
 
-  **Форма вызова [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L95095):**
+  **Форма вызова [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L106280):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
@@ -599,11 +599,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_a10b1e417d45444b).
 
-- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023)
+- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L106178)
 
   открыть список имен рабочих листов
 
-  **Форма вызова [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L95023):**
+  **Форма вызова [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L106178):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
@@ -625,11 +625,11 @@ Examples:
 | `pWB`, `handle`, `sheetname`, `filename`, `pWS`, `filehandle` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `len`, `data`, `charset`, `outError`, `callbackdata`, `cell_callback`, `row_callback`, `handler` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730)
+- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L105262)
 
   Преобразуйте string BIFF5 или сжатую string BIFF8 в кодировку, необходимую для книги. Возвращает string, завершающуюся NUL.
 
-  **Форма вызова [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L94730):**
+  **Форма вызова [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L105262):**
 
   ```lm2
   document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
@@ -641,11 +641,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_f91225f3e3679465).
 
-- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L94714)
+- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L105246)
 
   Чтение и декодирование string
 
-  **Форма вызова [`get_string`](../../docs/core_catalog/bindings/document.lm2#L94714):**
+  **Форма вызова [`get_string`](../../docs/core_catalog/bindings/document.lm2#L105246):**
 
   ```lm2
   document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
@@ -657,11 +657,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_4d6e3214891075f1).
 
-- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697)
+- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L105229)
 
   Преобразование string Юникода в UTF-8
 
-  **Форма вызова [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L94697):**
+  **Форма вызова [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L105229):**
 
   ```lm2
   document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
@@ -673,11 +673,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_01b131cd2962fa7a).
 
-- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738)
+- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L105270)
 
   Преобразование string Юникода в кодировку, необходимую для книги.
 
-  **Форма вызова [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L94738):**
+  **Форма вызова [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L105270):**
 
   ```lm2
   document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
@@ -689,11 +689,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_be2c6a85a71d6ef9).
 
-- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L94914)
+- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L105376)
 
   Отображение string в режиме отладки
 
-  **Форма вызова [`verbose`](../../docs/core_catalog/bindings/document.lm2#L94914):**
+  **Форма вызова [`verbose`](../../docs/core_catalog/bindings/document.lm2#L105376):**
 
   ```lm2
   document\sheet\libxls\verbose(input_str)
@@ -705,9 +705,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_7c4fafdf5f185b00).
 
-- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L94657)
+- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L105189)
 
-  **Форма вызова [`xls`](../../docs/core_catalog/bindings/document.lm2#L94657):**
+  **Форма вызова [`xls`](../../docs/core_catalog/bindings/document.lm2#L105189):**
 
   ```lm2
   document\sheet\libxls\xls(input_debug)
@@ -719,9 +719,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_98e5bc973eafaddd).
 
-- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881)
+- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L105459)
 
-  **Форма вызова [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L94881):**
+  **Форма вызова [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L105459):**
 
   ```lm2
   document\sheet\libxls\xls_close_WB(input_pWB)
@@ -733,9 +733,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_d67d553341954d94).
 
-- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904)
+- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L105482)
 
-  **Форма вызова [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L94904):**
+  **Форма вызова [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L105482):**
 
   ```lm2
   document\sheet\libxls\xls_close_WS(input_pWS)
@@ -747,9 +747,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_1821ddb66162cc4a).
 
-- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843)
+- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105430)
 
-  **Форма вызова [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94843):**
+  **Форма вызова [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105430):**
 
   ```lm2
   document\sheet\libxls\xls_close_summaryInfo(input_pSI)
@@ -761,9 +761,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_bea9aa3ea4ae67f0).
 
-- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873)
+- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L105440)
 
-  **Форма вызова [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L94873):**
+  **Форма вызова [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L105440):**
 
   ```lm2
   document\sheet\libxls\xls_getCSS(input_pWB)
@@ -775,9 +775,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_d84bf9d1ce5965e3).
 
-- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638)
+- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L105611)
 
-  **Форма вызова [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L94638):**
+  **Форма вызова [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L105611):**
 
   ```lm2
   document\sheet\libxls\xls_getError(input_code)
@@ -789,9 +789,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_2cacd2a0f64e557d).
 
-- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816)
+- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L105348)
 
-  **Форма вызова [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L94816):**
+  **Форма вызова [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L105348):**
 
   ```lm2
   document\sheet\libxls\xls_getVersion()
@@ -803,11 +803,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_30011475b41714eb).
 
-- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583)
+- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L105179)
 
   Исторический API
 
-  **Форма вызова [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L94583):**
+  **Форма вызова [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L105179):**
 
   ```lm2
   document\sheet\libxls\xls_open(input_file input_charset)
@@ -819,9 +819,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_522df0bb30c79432).
 
-- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754)
+- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L105286)
 
-  **Форма вызова [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L94754):**
+  **Форма вызова [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L105286):**
 
   ```lm2
   document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
@@ -833,11 +833,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_fd9de24b3fa4b246).
 
-- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684)
+- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105216)
 
   Предпочитаемая кодировка API — преобразуйте 16-битные string в электронной таблице в эту битовую кодировку 8 (UTF-8 по умолчанию).
 
-  **Форма вызова [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L94684):**
+  **Форма вызова [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L105216):**
 
   ```lm2
   document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
@@ -849,9 +849,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_c3173d4f986fb965).
 
-- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853)
+- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L105473)
 
-  **Форма вызова [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L94853):**
+  **Форма вызова [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L105473):**
 
   ```lm2
   document\sheet\libxls\xls_parseWorkBook(input_pWB)
@@ -863,9 +863,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_cb8934b986ec8584).
 
-- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647)
+- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L105630)
 
-  **Форма вызова [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L94647):**
+  **Форма вызова [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L105630):**
 
   ```lm2
   document\sheet\libxls\xls_set_formula_hander(input_handler)
@@ -877,9 +877,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_4a03f59f5356a653).
 
-- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825)
+- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L105357)
 
-  **Форма вызова [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L94825):**
+  **Форма вызова [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L105357):**
 
   ```lm2
   document\sheet\libxls\xls_showBOF(input_bof)
@@ -891,9 +891,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_8a0df3afbdacee4a).
 
-- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886)
+- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L105464)
 
-  **Форма вызова [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L94886):**
+  **Форма вызова [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L105464):**
 
   ```lm2
   document\sheet\libxls\xls_showBookInfo(input_pWB)
@@ -905,9 +905,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_b918a3a435f86934).
 
-- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610)
+- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L105403)
 
-  **Форма вызова [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L94610):**
+  **Форма вызова [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L105403):**
 
   ```lm2
   document\sheet\libxls\xls_showFont(input_font)
@@ -919,9 +919,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_350c63804c7d8663).
 
-- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619)
+- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L105412)
 
-  **Форма вызова [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L94619):**
+  **Форма вызова [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L105412):**
 
   ```lm2
   document\sheet\libxls\xls_showFormat(input_format)
@@ -933,9 +933,9 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_61d28ee1b1af92fa).
 
-- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834)
+- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L105366)
 
-  **Форма вызова [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L94834):**
+  **Форма вызова [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L105366):**
 
   ```lm2
   document\sheet\libxls\xls_showXF(input_xf)
@@ -947,11 +947,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_dedeebe76c3fb80a).
 
-- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864)
+- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105451)
 
   http://poi.apache.org/hpsf/internals.html или Google "DocumentSummaryInformation and UserDefined Property Sets" и найдите хиты MSDN.
 
-  **Форма вызова [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L94864):**
+  **Форма вызова [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L105451):**
 
   ```lm2
   document\sheet\libxls\xls_summaryInfo(input_pWB)
@@ -963,11 +963,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_libxls.ru.md#method-capi_530214781561285b).
 
-- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013)
+- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L106168)
 
   закрыть файл .xlsx
 
-  **Форма вызова [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L95013):**
+  **Форма вызова [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L106168):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_close(input_handle)
@@ -979,11 +979,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_11a525c6caed3e82).
 
-- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373)
+- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L106094)
 
   свободная memory, выделенная библиотекой
 
-  **Форма вызова [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L95373):**
+  **Форма вызова [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L106094):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_free(input_data)
@@ -995,11 +995,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_2eb5cd088f181547).
 
-- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388)
+- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L106109)
 
   получить версию xlsxio_write
 
-  **Форма вызова [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L95388):**
+  **Форма вызова [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L106109):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
@@ -1023,13 +1023,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_1c4ef32bf739d583).
 
-- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002)
+- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L105848)
 
   открыть файл .xlsx
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L95002):**
+  **Форма вызова [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L105848):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open(input_filename)
@@ -1041,13 +1041,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_210bdec5f25235a8).
 
-- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139)
+- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L105860)
 
   открыть файл .xlsx
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L95139):**
+  **Форма вызова [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L105860):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
@@ -1059,13 +1059,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c8d6d5641837eaad).
 
-- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362)
+- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L105877)
 
   открыть .xlsx из buffer memory
 
   **Результат:** прочитать handle object .xlsx или NULL при ошибке
 
-  **Форма вызова [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L95362):**
+  **Форма вызова [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L105877):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
@@ -1077,13 +1077,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_107dec41e596c56e).
 
-- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177)
+- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L105915)
 
   обрабатывать все строки и столбцы листа в файле .xlsx
 
   **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
 
-  **Форма вызова [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L95177):**
+  **Форма вызова [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L105915):**
 
   ```lm2
   document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
@@ -1095,13 +1095,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_849fdb384d78db55).
 
-- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117)
+- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L106302)
 
   закрыть файл .xlsx
 
   **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
 
-  **Форма вызова [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L95117):**
+  **Форма вызова [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L106302):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_close(input_handle)
@@ -1113,11 +1113,11 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_c7dab37e1f0e013c).
 
-- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396)
+- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L106117)
 
   получить версию xlsxio_write
 
-  **Форма вызова [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L95396):**
+  **Форма вызова [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L106117):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
@@ -1141,13 +1141,13 @@ Examples:
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.ru.md#method-capi_17dde5691e77b755).
 
-- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991)
+- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L105837)
 
   создать и открыть файл .xlsx
 
   **Результат:** записать handle object .xlsx или NULL в случае ошибки
 
-  **Форма вызова [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L94991):**
+  **Форма вызова [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L105837):**
 
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)

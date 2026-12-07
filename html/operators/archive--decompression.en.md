@@ -10,12 +10,12 @@ Group: `archive`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L2748) | LZMA/LZMA2 coding, archive primitives and checksums. |
-| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11280) | Fast lossless compression with one-shot and streaming contexts. |
-| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L9878) | DEFLATE/zlib compression with checksums and streaming state. |
+| LZMA SDK | [Help](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3208) | LZMA/LZMA2 coding, archive primitives and checksums. |
+| Zstandard | [Help](../../docs/core_catalog/bindings/archives_zstd.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13589) | Fast lossless compression with one-shot and streaming contexts. |
+| zlib | [Help](../../docs/core_catalog/bindings/base_zlib.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12007) | DEFLATE/zlib compression with checksums and streaming state. |
 | heatshrink | [Help](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Streaming compression for constrained systems uses sink, poll and finish states rather than assuming one input call produces all output. |
-| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L838) | Fast lossless block compression. |
-| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L6768) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
+| LZ4 | [Help](../../docs/core_catalog/bindings/systems_lz4.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L958) | Fast lossless block compression. |
+| miniz | [Help](../../docs/core_catalog/bindings/systems_miniz.help.lm2) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8372) | Deflate, zlib-compatible compression and ZIP support include standalone checksums. |
 
 <a id="purpose-decompression"></a>
 ## Decompression
@@ -32,9 +32,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES transforms `data` in place; `numBlocks` counts 16-byte blocks. Delta also transforms `data` in place: `size` is the byte count, `delta` is the backward distance and `state` retains history between chunks. |
 | `p` | BCJ2 state holds its input and output stream positions. `Init` prepares the state; `Encode` or `Decode` processes available data. |
 
-- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085)
+- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6337)
 
-  **Call shape [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5085):**
+  **Call shape [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6337):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
@@ -46,9 +46,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2ad73c6d2b3f9ad9).
 
-- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092)
+- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6344)
 
-  **Call shape [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L5092):**
+  **Call shape [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6344):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
@@ -60,9 +60,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_942b95dff400e6b2).
 
-- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099)
+- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6351)
 
-  **Call shape [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L5099):**
+  **Call shape [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6351):**
 
   ```lm2
   archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
@@ -74,12 +74,12 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7a269f099b0dce42).
 
-- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5399)
+- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6879)
 
   **Result:** SZ_OK
   SZ_ERROR_DATA : if data in 5 starting bytes of BCJ2_STREAM_RC stream are not correct
 
-  **Call shape [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5399):**
+  **Call shape [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6879):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Dec_Decode(input_p)
@@ -91,11 +91,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a7fbb0305abbd0f6).
 
-- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5409)
+- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6889)
 
   Note: Bcj2Dec_Init() sets (CBcj2Dec::ip = 0) if (ip != 0) property is required, the caller must set CBcj2Dec::ip after Bcj2Dec_Init()
 
-  **Call shape [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5409):**
+  **Call shape [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6889):**
 
   ```lm2
   archive\lzma_sdk\Bcj2Dec_Init(input_p)
@@ -107,9 +107,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3e211903061412d0).
 
-- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995)
+- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5270)
 
-  **Call shape [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3995):**
+  **Call shape [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5270):**
 
   ```lm2
   archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
@@ -130,14 +130,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` writes the decompressed byte size to `unpackSize`. `folderIndex` selects the 7z archive folder whose size is requested. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Maximum LZ4 block size, Zstandard window size and decompressed frame size, in bytes. They determine the required decoding-buffer capacity. |
 
-- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L971)
+- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1358)
 
   v1.8.2+ Note : in a ring buffer scenario (optional), blocks are presumed decompressed next to each other up to the moment there is not enough remaining space for next block (remainingSize < maxBlockSize), at which stage it resumes from beginning of ring buffer. When setting such a ring buffer for streaming decompression, provides the minimum size of this ring buffer to be compatible with any source respecting maxBlockSize condition.
 
   **Result:** : minimum ring buffer size,
   or 0 if there is an error (invalid maxBlockSize).
 
-  **Call shape [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L971):**
+  **Call shape [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1358):**
 
   ```lm2
   archive\lz4\decoderRingBufferSize(input_maxBlockSize)
@@ -149,11 +149,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f34b805dd3ae6eeb).
 
-- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5550)
+- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7030)
 
   init to single-thread mode
 
-  **Call shape [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5550):**
+  **Call shape [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7030):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
@@ -165,11 +165,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2564707aa1fc50d4).
 
-- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3500)
+- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6470)
 
   Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
 
-  **Call shape [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3500):**
+  **Call shape [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6470):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
@@ -181,14 +181,14 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_41feba63899392cc).
 
-- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4272)
+- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5552)
 
   LzmaProps_Decode - decodes properties
 
   **Result:** SZ_OK
   SZ_ERROR_UNSUPPORTED - Unsupported properties
 
-  **Call shape [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4272):**
+  **Call shape [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5552):**
 
   ```lm2
   archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
@@ -200,9 +200,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cba760168e78c782).
 
-- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573)
+- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6543)
 
-  **Call shape [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L3573):**
+  **Call shape [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6543):**
 
   ```lm2
   archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
@@ -214,9 +214,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_67e42cf1bc4e0005).
 
-- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952)
+- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7432)
 
-  **Call shape [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L5952):**
+  **Call shape [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7432):**
 
   ```lm2
   archive\lzma_sdk\XzDecMtProps_Init(input_p)
@@ -228,11 +228,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_71aa1a68b1dac5df).
 
-- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L2958)
+- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7578)
 
   XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state. These bytes can be some data after xz archive, or it can be start of new xz stream.
 
-  **Call shape [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L2958):**
+  **Call shape [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7578):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
@@ -244,9 +244,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cb841abc19aaeba2).
 
-- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929)
+- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7549)
 
-  **Call shape [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2929):**
+  **Call shape [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7549):**
 
   ```lm2
   archive\lzma_sdk\Xz_GetUnpackSize(input_p)
@@ -258,9 +258,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9c9a3171f7884100).
 
-- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973)
+- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7593)
 
-  **Call shape [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L2973):**
+  **Call shape [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7593):**
 
   ```lm2
   archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
@@ -272,11 +272,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a4f6d97e7e1ed5b9).
 
-- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L11506)
+- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16321)
 
   < when frame content size is not known, pass in frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
-  **Call shape [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L11506):**
+  **Call shape [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16321):**
 
   ```lm2
   archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -288,7 +288,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2cf106090bb714d1).
 
-- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L11679)
+- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14316)
 
   `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
 
@@ -302,7 +302,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
   upper-bound = # blocks * min(128 KB, Window_Size)
 
-  **Call shape [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L11679):**
+  **Call shape [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14316):**
 
   ```lm2
   archive\zstd\decompressBound(input_src input_srcSize)
@@ -314,7 +314,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1f25ccb11bc703ff).
 
-- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11699)
+- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14336)
 
   `src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
 
@@ -336,7 +336,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   read each contained frame header.  This is fast as most of the data is skipped,
   however it does mean that all frame data must be present and valid.
 
-  **Call shape [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L11699):**
+  **Call shape [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14336):**
 
   ```lm2
   archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -356,9 +356,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a30eb585b0e111be).
 
-- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453)
+- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L16070)
 
-  **Call shape [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L13453):**
+  **Call shape [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L16070):**
 
   ```lm2
   archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -383,13 +383,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` receives a new LZ4F context; `version` supplies `LZ4F_VERSION`. For zlib, `version` is `ZLIB_VERSION`, `stream_size` is the size of `z_stream`, and `inflateBackInit_` takes supplied window storage in `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | LZMA2 state, an LZMA worker, an LZ4 stream and miniz state, respectively; pass an object created for that method family. |
 
-- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2185)
+- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2572)
 
   Create an LZ4F_dctx object, to track all decompression operations. provided MUST be LZ4F_VERSION. MUST be valid. The function fills @dctxPtr with the value of a pointer to an allocated and initialized LZ4F_dctx object. The @return is an errorCode, which can be tested using LZ4F_isError(). dctx memory can be released using LZ4F_freeDecompressionContext(); Result of LZ4F_freeDecompressionContext() indicates current state of decompressionContext when being released. That is, it should be == 0 if decompression has been completed fully and correctly.
 
   **Result:** : if != 0, there was an error during context creation.
 
-  **Call shape [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2185):**
+  **Call shape [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2572):**
 
   ```lm2
   archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
@@ -401,9 +401,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_8b2d0118f6b5ca8a).
 
-- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011)
+- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1398)
 
-  **Call shape [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1011):**
+  **Call shape [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1398):**
 
   ```lm2
   archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
@@ -415,9 +415,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1576e5d628e1ea65).
 
-- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433)
+- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2820)
 
-  **Call shape [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2433):**
+  **Call shape [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2820):**
 
   ```lm2
   archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
@@ -429,11 +429,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_350600653c9f475d).
 
-- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2444)
+- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2831)
 
   added in v1.8.0 In case of an error, the context is left in "undefined" state. In which case, it's necessary to reset it, before re-using it. This method can also be used to abruptly stop any unfinished decompression, and start a new one using same context resources.
 
-  **Call shape [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2444):**
+  **Call shape [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2831):**
 
   ```lm2
   archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
@@ -445,11 +445,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_832e0ca9a0a112cb).
 
-- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2343)
+- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2730)
 
   ===== streaming decompression functions =====
 
-  **Call shape [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2343):**
+  **Call shape [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2730):**
 
   ```lm2
   archive\lz4\createStreamDecode()
@@ -461,9 +461,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_439c57dd8c21b6ec).
 
-- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465)
+- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2852)
 
-  **Call shape [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2465):**
+  **Call shape [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2852):**
 
   ```lm2
   archive\lz4\freeStreamDecode(input_LZ4_stream)
@@ -475,11 +475,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6d91a69eb6b9cacf).
 
-- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2868)
+- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4088)
 
   Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
-  **Call shape [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2868):**
+  **Call shape [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4088):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
@@ -491,9 +491,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_74f1966981851baf).
 
-- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755)
+- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3395)
 
-  **Call shape [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2755):**
+  **Call shape [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3395):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
@@ -505,9 +505,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c6cceee999a5a539).
 
-- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993)
+- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4477)
 
-  **Call shape [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L2993):**
+  **Call shape [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4477):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
@@ -519,9 +519,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c7421b40f79c0dbc).
 
-- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092)
+- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5367)
 
-  **Call shape [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4092):**
+  **Call shape [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5367):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
@@ -533,9 +533,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4215bfaa6c8fa089).
 
-- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099)
+- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5374)
 
-  **Call shape [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4099):**
+  **Call shape [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5374):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
@@ -547,9 +547,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8e732bab9cfc1b56).
 
-- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540)
+- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7020)
 
-  **Call shape [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5540):**
+  **Call shape [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7020):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Init(input_p)
@@ -561,9 +561,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4454b1bca4fa2361).
 
-- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220)
+- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5525)
 
-  **Call shape [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L4220):**
+  **Call shape [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5525):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
@@ -575,11 +575,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_38050a1c80788e0f).
 
-- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4231)
+- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5536)
 
   There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs You can use variant 2, if you set dictionary buffer manually. For Buffer Interface you must always use variant 1.
 
-  **Call shape [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L4231):**
+  **Call shape [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5536):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
@@ -591,9 +591,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bfa5133ef6dbb568).
 
-- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174)
+- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5451)
 
-  **Call shape [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L4174):**
+  **Call shape [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5451):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
@@ -605,9 +605,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5a1efea6cb596ca7).
 
-- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180)
+- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5457)
 
-  **Call shape [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L4180):**
+  **Call shape [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5457):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
@@ -619,9 +619,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0d7cab883232dacf).
 
-- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573)
+- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7053)
 
-  **Call shape [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5573):**
+  **Call shape [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7053):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_Init(input_p)
@@ -633,9 +633,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f0a58eb6bf2125ca).
 
-- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743)
+- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7223)
 
-  **Call shape [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L5743):**
+  **Call shape [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7223):**
 
   ```lm2
   archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
@@ -647,11 +647,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a1105c1c6b05ecb5).
 
-- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5829)
+- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7309)
 
   Ppmd7a_* : original PPMdH
 
-  **Call shape [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5829):**
+  **Call shape [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7309):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
@@ -663,11 +663,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8db2325d20765e99).
 
-- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5835)
+- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7315)
 
   Ppmd7z_* : modified PPMdH with 7z Range Coder
 
-  **Call shape [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L5835):**
+  **Call shape [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7315):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
@@ -679,9 +679,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_95482de3e29f1f83).
 
-- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879)
+- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4099)
 
-  **Call shape [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L2879):**
+  **Call shape [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4099):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
@@ -693,9 +693,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7670cfae59085ab3).
 
-- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792)
+- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3742)
 
-  **Call shape [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L2792):**
+  **Call shape [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L3742):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Destroy(input_p)
@@ -707,9 +707,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a231f06416bea8dc).
 
-- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997)
+- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7477)
 
-  **Call shape [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L5997):**
+  **Call shape [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7477):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Free(input_p)
@@ -721,9 +721,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_98d916c80bdb3d6b).
 
-- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002)
+- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7482)
 
-  **Call shape [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L6002):**
+  **Call shape [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7482):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Init(input_p)
@@ -735,11 +735,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6571961d03f23f20).
 
-- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L40)
+- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L177)
 
   Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion buffer size of 2^WINDOW_SZ2, and a lookahead size of 2^lookahead_sz2. (The window buffer and lookahead sizes must match the settings used when the data was compressed.) Returns NULL on error.
 
-  **Call shape [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L40):**
+  **Call shape [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L177):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
@@ -751,11 +751,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_480f41f89effe56e).
 
-- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L131)
+- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L198)
 
   Free a decoder.
 
-  **Call shape [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L131):**
+  **Call shape [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L198):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_free(input_hsd)
@@ -767,11 +767,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_2da6e039ce6421d0).
 
-- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L137)
+- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L204)
 
   Reset a decoder.
 
-  **Call shape [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L137):**
+  **Call shape [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L204):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_reset(input_hsd)
@@ -783,11 +783,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_b285215ebad18dbd).
 
-- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L10772)
+- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12980)
 
   strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use the library memory allocation functions.
 
-  **Call shape [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L10772):**
+  **Call shape [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12980):**
 
   ```lm2
   archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
@@ -799,11 +799,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9953739ba03a2b26).
 
-- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6792)
+- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9987)
 
   Compatiblity with zlib API. See called functions for documentation
 
-  **Call shape [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6792):**
+  **Call shape [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9987):**
 
   ```lm2
   archive\miniz\inflateInit(input_pStream)
@@ -815,9 +815,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_3cf9c1a34b51209b).
 
-- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285)
+- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8760)
 
-  **Call shape [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7285):**
+  **Call shape [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8760):**
 
   ```lm2
   archive\miniz\inflateInit2(input_pStream input_window_bits)
@@ -829,9 +829,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5b4ec32cbf080efb).
 
-- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752)
+- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12871)
 
-  **Call shape [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L10752):**
+  **Call shape [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12871):**
 
   ```lm2
   archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
@@ -843,9 +843,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_16a6e3d99ab36f24).
 
-- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623)
+- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12727)
 
-  **Call shape [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L10623):**
+  **Call shape [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12727):**
 
   ```lm2
   archive\zlib\inflateInit_(input_strm input_version input_stream_size)
@@ -857,11 +857,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_621ee93a0b2addcd).
 
-- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L10720)
+- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12839)
 
   This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state. The stream will keep attributes that may have been set by inflateInit2. total_in, total_out, adler, and msg are initialized.
 
-  **Call shape [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L10720):**
+  **Call shape [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12839):**
 
   ```lm2
   archive\zlib\inflateReset2(input_strm input_windowBits)
@@ -873,9 +873,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b46cc13a6d16ac72).
 
-- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086)
+- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13320)
 
-  **Call shape [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L10086):**
+  **Call shape [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13320):**
 
   ```lm2
   archive\zlib\inflateResetKeep(input_arg1)
@@ -887,9 +887,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8e2859bd4f74975b).
 
-- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797)
+- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9992)
 
-  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6797):**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9992):**
 
   ```lm2
   archive\miniz\inflateReset(input_pStream)
@@ -901,11 +901,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c59fc88027dc901d).
 
-- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6822)
+- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L10017)
 
   Initializes a decompressor.
 
-  **Call shape [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L6822):**
+  **Call shape [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L10017):**
 
   ```lm2
   archive\miniz\mz_inflateInit(input_pStream)
@@ -917,11 +917,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_213613305d65ad73).
 
-- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7293)
+- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8768)
 
   window_bits must be MZ_DEFAULT_WINDOW_BITS (to parse zlib header/footer) or -MZ_DEFAULT_WINDOW_BITS (raw deflate).
 
-  **Call shape [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L7293):**
+  **Call shape [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8768):**
 
   ```lm2
   archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
@@ -933,11 +933,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_fbbab96256893106).
 
-- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6829)
+- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10024)
 
   Quickly resets a compressor without having to reallocate anything. Same as calling mz_inflateEnd() followed by mz_inflateInit()/mz_inflateInit2().
 
-  **Call shape [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L6829):**
+  **Call shape [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10024):**
 
   ```lm2
   archive\miniz\mz_inflateReset(input_pStream)
@@ -949,11 +949,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_6fd6c34ea861706f).
 
-- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8359)
+- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10199)
 
   structure size and allocation mechanism.
 
-  **Call shape [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L8359):**
+  **Call shape [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L10199):**
 
   ```lm2
   archive\miniz\tinfl_decompressor_alloc()
@@ -965,9 +965,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_1e8a58f36d12c21b).
 
-- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554)
+- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10394)
 
-  **Call shape [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L8554):**
+  **Call shape [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10394):**
 
   ```lm2
   archive\miniz\tinfl_decompressor_free(input_pDecomp)
@@ -979,11 +979,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_c8dfb5b4d6412cfc).
 
-- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10172)
+- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402)
 
   Sets the destination stream as a complete copy of the source stream.
 
-  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L10172):**
+  **Call shape [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13402):**
 
   ```lm2
   archive\zlib\inflateReset(input_strm)
@@ -1007,11 +1007,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | In LZ4, `originalSize` is the exact decompressed size and `compressedSize` the compressed input size. Partial forms separately take desired output `targetOutputSize` and its limit `maxOutputSize`. All sizes are in bytes. |
 | `decompressOptionsPtr` | Options for this LZ4F call, including the promise to keep output storage stable between calls when `stableDst` is set. |
 
-- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1663)
+- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1888)
 
   stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dictionary is used "in place", without any preprocessing. * It must remain accessible throughout the entire frame decoding.
 
-  **Call shape [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1663):**
+  **Call shape [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1888):**
 
   ```lm2
   archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
@@ -1031,11 +1031,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_413c69d70ce27de1).
 
-- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1110)
+- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1572)
 
   Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1110):**
+  **Call shape [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1572):**
 
   ```lm2
   archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
@@ -1047,11 +1047,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_fdb66a6865f2b666).
 
-- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1086)
+- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1473)
 
   Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state. Dictionary is presumed stable : it must remain accessible and unmodified during decompression. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
-  **Call shape [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1086):**
+  **Call shape [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1473):**
 
   ```lm2
   archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
@@ -1063,9 +1063,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_be7ef5ae67e767e7).
 
-- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886)
+- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15325)
 
-  **Call shape [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L12886):**
+  **Call shape [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15325):**
 
   ```lm2
   archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -1077,9 +1077,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3820e06f91e5ef2a).
 
-- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966)
+- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15133)
 
-  **Call shape [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L12966):**
+  **Call shape [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15133):**
 
   ```lm2
   archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -1091,7 +1091,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a3ef8128b5314c9a).
 
-- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L13072)
+- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15278)
 
   Decompression using a digested Dictionary. Recommended when same dictionary is used multiple times. Uses the supplied DDict, regardless of dictionaries referenced in dctx. The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
@@ -1115,7 +1115,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L13072):**
+  **Call shape [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15278):**
 
   ```lm2
   archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -1127,11 +1127,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9300c14320bcd1df).
 
-- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L13016)
+- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15255)
 
   Decompression using a known Dictionary. Dictionary must be identical to the one used during compression. Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note : When `dict == NULL || dictSize < 8` no dictionary is used. Note : The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
-  **Call shape [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L13016):**
+  **Call shape [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15255):**
 
   ```lm2
   archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -1143,11 +1143,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b3552a02896e9e53).
 
-- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10889)
+- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13008)
 
   Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate. The compressor and decompressor must use exactly the same dictionary (see deflateSetDictionary). For raw inflate, this function can be called at any time to set the dictionary. If the provided dictionary is smaller than the window and there is already data in the window, then the provided dictionary will amend what's there. The application must insure that the dictionary that was used for compression is provided.
 
-  **Call shape [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10889):**
+  **Call shape [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13008):**
 
   ```lm2
   archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
@@ -1159,11 +1159,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0d3f0be93261f3f3).
 
-- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10609)
+- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13032)
 
   ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
 
-  **Call shape [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L10609):**
+  **Call shape [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L13032):**
 
   ```lm2
   archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
@@ -1197,7 +1197,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_03c649b8bd70e8f7).
 
-- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1817)
+- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L2040)
 
   This decoding function allows decompression of consecutive blocks in "streaming" mode. The difference with the usual independent blocks is that new blocks are allowed to find references into former blocks. A block is an unsplittable entity, and must be presented entirely to the decompression function. LZ4_decompress_safe_continue() only accepts one block at a time. It's modeled after `LZ4_decompress_safe()` and behaves similarly.
 
@@ -1227,7 +1227,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   save the last 64KB of decoded data into a safe buffer where it can't be modified during decompression,
   then indicate where this data is saved using LZ4_setStreamDecode(), before decompressing next block.
 
-  **Call shape [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1817):**
+  **Call shape [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L2040):**
 
   ```lm2
   archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
@@ -1239,13 +1239,13 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b7771acf889e315b).
 
-- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1779)
+- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2002)
 
   An LZ4_streamDecode_t context can be allocated once and re-used multiple times. Use this function to start decompression of a new stream of blocks. A dictionary can optionally be set. Use NULL or size 0 for a reset order. Dictionary is presumed stable : it must remain accessible and unmodified during next decompression.
 
   **Result:** : 1 if OK, 0 if error
 
-  **Call shape [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1779):**
+  **Call shape [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2002):**
 
   ```lm2
   archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
@@ -1257,7 +1257,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_33fee554de88eff4).
 
-- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4943)
+- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6250)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding
 
@@ -1284,7 +1284,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
   contains some another data. In that case you can call XzUnpacker_GetExtraSize()
   function to get real size of xz stream.
 
-  **Call shape [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L4943):**
+  **Call shape [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6250):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
@@ -1296,9 +1296,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ac9a919122bc76ea).
 
-- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965)
+- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6209)
 
-  **Call shape [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L4965):**
+  **Call shape [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6209):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1310,9 +1310,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9ed6eba5267164cc).
 
-- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907)
+- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6187)
 
-  **Call shape [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L4907):**
+  **Call shape [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6187):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
@@ -1324,9 +1324,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_adaa4ce9b72ea487).
 
-- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939)
+- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7559)
 
-  **Call shape [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L2939):**
+  **Call shape [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7559):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
@@ -1338,11 +1338,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8d2bb4d4b69f56ca).
 
-- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L2946)
+- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7566)
 
   If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinished() after successful XzUnpacker_CodeFull() or after last call of XzUnpacker_Code().
 
-  **Call shape [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L2946):**
+  **Call shape [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7566):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
@@ -1354,11 +1354,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_623bf777b5095345).
 
-- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L6009)
+- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7489)
 
   for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
-  **Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L6009):**
+  **Call shape [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7489):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
@@ -1370,9 +1370,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d97732b5346d8643).
 
-- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978)
+- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6263)
 
-  **Call shape [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L4978):**
+  **Call shape [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6263):**
 
   ```lm2
   archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
@@ -1384,11 +1384,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_36030e45b47d0a6a).
 
-- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13442)
+- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L16059)
 
   Initialize the bufferless decoder to start a new frame without a dictionary. Decompression parameters must be configured before calling this function. Call this function, ZSTD_decompressBegin_usingDict(), or ZSTD_decompressBegin_usingDDict() before the first ZSTD_decompressContinue() call for each frame, including after ZSTD_DCtx_reset(). Use the dictionary-taking variants when the frame requires a dictionary.
 
-  **Call shape [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L13442):**
+  **Call shape [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L16059):**
 
   ```lm2
   archive\zstd\decompressBegin(input_dctx)
@@ -1400,11 +1400,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5274d213365784b7).
 
-- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L13037)
+- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15218)
 
   Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants. This function does not initialize the decoder. After finishing a frame or resetting the session, initialize the decoder again before calling this function for a new frame.
 
-  **Call shape [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L13037):**
+  **Call shape [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15218):**
 
   ```lm2
   archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -1416,7 +1416,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9c211fad7df28e49).
 
-- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L13138)
+- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15367)
 
   Streaming decompression function. Call repetitively to consume full input updating it as necessary. Function will update both input and output `pos` fields exposing current state via these fields: - `input.pos < input.size`, some input remaining and caller should provide remaining input on the next call. - `output.pos < output.size`, decoder flushed internal output buffer. - `output.pos == output.size`, unflushed data potentially present in the internal buffers, check ZSTD_decompressStream() @return value, if > 0, invoke it again to flush remaining data to output. Note : with no additional input, amount of data flushed <= ZSTD_BLOCKSIZE_MAX.
 
@@ -1453,7 +1453,7 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L13138):**
+  **Call shape [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15367):**
 
   ```lm2
   archive\zstd\decompressStream(input_zds input_output input_input)
@@ -1465,11 +1465,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_679d14c1ce5224b2).
 
-- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L13096)
+- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15302)
 
   Same as ZSTD_decompressStream(), but using only integral types as arguments. This can be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
-  **Call shape [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L13096):**
+  **Call shape [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15302):**
 
   ```lm2
   archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -1481,11 +1481,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de82321fd284fd28).
 
-- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L122)
+- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L189)
 
   Notify the dencoder that the input stream is finished. If the return value is HSDR_FINISH_MORE, there is still more output, so call heatshrink_decoder_poll and repeat.
 
-  **Call shape [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L122):**
+  **Call shape [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L189):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_finish(input_hsd)
@@ -1497,11 +1497,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_0789c79a656d9661).
 
-- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L75)
+- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L125)
 
   Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
-  **Call shape [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L75):**
+  **Call shape [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L125):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
@@ -1513,11 +1513,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_e0f2a470998dfc9c).
 
-- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L58)
+- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L108)
 
   Sink at most SIZE bytes from IN_BUF into the decoder. *INPUT_SIZE is set to indicate how many bytes were actually sunk (in case a buffer was filled).
 
-  **Call shape [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L58):**
+  **Call shape [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L108):**
 
   ```lm2
   archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
@@ -1529,11 +1529,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.md#method-capi_91ccb88d82ec9ee1).
 
-- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L10158)
+- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13388)
 
   inflateBack() does a raw inflate with a single call using a call-back interface for input and output. This is potentially more efficient than inflate() for file i/o applications, in that it avoids copying between the output and the sliding window by simply making the window itself the output buffer. inflate() can be faster on modern CPUs when used with large buffers. inflateBack() trusts the application to not change the output buffer passed by the output function, at least until inflateBack() returns.
 
-  **Call shape [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L10158):**
+  **Call shape [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13388):**
 
   ```lm2
   archive\zlib\inflateBackEnd(input_strm)
@@ -1545,9 +1545,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_4a01498f10b76792).
 
-- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072)
+- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13338)
 
-  **Call shape [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L10072):**
+  **Call shape [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13338):**
 
   ```lm2
   archive\zlib\inflateCodesUsed(input_arg1)
@@ -1559,11 +1559,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_d23ff18223153a5e).
 
-- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10118)
+- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13361)
 
   Skips invalid compressed data until a possible full flush point (see above for the description of deflate with Z_FULL_FLUSH) can be found, or until all available input is skipped. No output is provided.
 
-  **Call shape [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L10118):**
+  **Call shape [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13361):**
 
   ```lm2
   archive\zlib\inflateCopy(input_dest input_source)
@@ -1575,11 +1575,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_664606b37b67bffc).
 
-- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10799)
+- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12898)
 
   This function is the same as inflateReset, but it also permits changing the wrap and window size requests. The windowBits parameter is interpreted the same as it is for inflateInit2. If the window size is changed, then the memory allocated for the window is freed, and the window will be reallocated by inflate() if needed.
 
-  **Call shape [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L10799):**
+  **Call shape [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12898):**
 
   ```lm2
   archive\zlib\inflatePrime(input_strm input_bits input_value)
@@ -1591,9 +1591,9 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_cf96981af11e46b2).
 
-- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786)
+- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9981)
 
-  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6786):**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9981):**
 
   ```lm2
   archive\miniz\inflateEnd(input_pStream)
@@ -1605,11 +1605,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_623881289b95a8ec).
 
-- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6816)
+- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10011)
 
   Deinitializes a decompressor.
 
-  **Call shape [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L6816):**
+  **Call shape [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10011):**
 
   ```lm2
   archive\miniz\mz_inflateEnd(input_pStream)
@@ -1621,11 +1621,11 @@ AES, BCJ2 and Delta transform blocks using their own algorithms; their state is 
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_9709811cc931661c).
 
-- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10166)
+- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396)
 
   inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
-  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L10166):**
+  **Call shape [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13396):**
 
   ```lm2
   archive\zlib\inflateEnd(input_strm)
@@ -1647,8 +1647,8 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        @c.heatshrink_decoder: hsd
-        return: c.HSD_finish_res
+        @archive\heatshrink\heatshrink_decoder: hsd
+        return: archive\heatshrink\HSD_finish_res
         run:
             return: archive\heatshrink_decoder_finish(hsd)
 ```
@@ -1674,7 +1674,7 @@ The check observes the result and output data:
 | After the pending-result assertion, synchronously poll and drain the SAME decoder used by this request, respecting produced and consumed byte counts. Publish the resulting one-byte output as a live LMX []u8 array and retain the final finish status for the next observer. Do not poll before the selected finish call. | `[65]` |
 | Read the actual final HSDR_FINISH_DONE result after the preceding drain observer has consumed the pending stream; 0 is the pinned enum ordinal. | `0` |
 
-[LMX example](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L54) · [LMX test](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L79)
+[LMX example](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L55) · [LMX test](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2#L80)
 
 Test execution status: `NOT_RUN`.
 
@@ -1689,7 +1689,7 @@ Test execution status: `NOT_RUN`.
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Size pointers initially supply available input and output capacity, then receive consumed and written bytes. `finishMode` selects the LZMA completion requirement; `status` receives decoder state, and `flush` selects the zlib/miniz processing mode. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Allocators, a progress handler or a data-transfer callback. Supply callback state together with its handler. |
 
-- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1697)
+- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1922)
 
   Incrementally decompresses an LZ4 frame into user-provided buffers.
 
@@ -1708,7 +1708,7 @@ Test execution status: `NOT_RUN`.
   the bytes consumed and produced before the error, but produced bytes may be invalid.
   After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
 
-  **Call shape [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1697):**
+  **Call shape [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1922):**
 
   ```lm2
   archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
@@ -1728,7 +1728,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_20884cc781464c6c).
 
-- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1040)
+- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1427)
 
   : is the exact complete size of the compressed block. : is the size of destination buffer (which must be already allocated), presumed an upper bound of decompressed size.
 
@@ -1746,7 +1746,7 @@ Test execution status: `NOT_RUN`.
   The implementation is free to send / store / derive this information in whichever way is most beneficial.
   If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
-  **Call shape [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1040):**
+  **Call shape [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1427):**
 
   ```lm2
   archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
@@ -1758,7 +1758,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2624c67b655554ba).
 
-- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1185)
+- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1548)
 
   Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'. Up to 'targetOutputSize' bytes will be decoded. The function stops decoding on reaching this objective. This can be useful to boost performance whenever only the beginning of a block is required.
 
@@ -1788,7 +1788,7 @@ Test execution status: `NOT_RUN`.
   then targetOutputSize **MUST** be <= block's decompressed size.
   Otherwise, *silent corruption will occur*.
 
-  **Call shape [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1185):**
+  **Call shape [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1548):**
 
   ```lm2
   archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
@@ -1800,11 +1800,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_7805f144f9e885f8).
 
-- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1911)
+- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2122)
 
   v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compression ratio. Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN. The setting is preserved by LZ4_resetStreamHC_fast() and LZ4_loadDictHC(), it is reset by LZ4_initStreamHC().
 
-  **Call shape [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L1911):**
+  **Call shape [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2122):**
 
   ```lm2
   archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
@@ -1816,9 +1816,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_191e3f77f1311bfb).
 
-- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021)
+- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4457)
 
-  **Call shape [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3021):**
+  **Call shape [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4457):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
@@ -1830,9 +1830,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_69d76e2ac2570be0).
 
-- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037)
+- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4493)
 
-  **Call shape [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L3037):**
+  **Call shape [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4493):**
 
   ```lm2
   archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
@@ -1844,9 +1844,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f776b3e127290b3f).
 
-- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163)
+- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5440)
 
-  **Call shape [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4163):**
+  **Call shape [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5440):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1858,7 +1858,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ad8be639ead7ed24).
 
-- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4123)
+- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5399)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
@@ -1869,7 +1869,7 @@ Test execution status: `NOT_RUN`.
   LZMA_STATUS_NEEDS_MORE_INPUT
   SZ_ERROR_DATA - Data error
 
-  **Call shape [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4123):**
+  **Call shape [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5399):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -1881,9 +1881,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_33284b84197f5bcf).
 
-- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141)
+- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5418)
 
-  **Call shape [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L4141):**
+  **Call shape [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5418):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
@@ -1895,7 +1895,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_af80a79fc8a3bcc2).
 
-- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L3897)
+- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5200)
 
   finishMode: It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
@@ -1908,7 +1908,7 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
 
-  **Call shape [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L3897):**
+  **Call shape [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5200):**
 
   ```lm2
   archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
@@ -1920,11 +1920,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b8abfc8ac2ef4898).
 
-- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3868)
+- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5170)
 
   Lzma86_Decode: In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
 
-  **Call shape [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3868):**
+  **Call shape [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5170):**
 
   ```lm2
   archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
@@ -1936,11 +1936,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b1342c6a681d7eaa).
 
-- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4256)
+- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5509)
 
   It's zlib-like interface. See LzmaDec_DecodeToDic description for information about STEPS and return results, but you must use LzmaDec_DecodeToBuf instead of LzmaDec_DecodeToDic and you don't need to work with CLzmaDec variables manually.
 
-  **Call shape [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L4256):**
+  **Call shape [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5509):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
@@ -1952,7 +1952,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ee6c3eba5faf4fa7).
 
-- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4204)
+- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5483)
 
   LzmaDec_DecodeToDic
 
@@ -1965,7 +1965,7 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_DATA - Data error
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L4204):**
+  **Call shape [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5483):**
 
   ```lm2
   archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
@@ -1977,7 +1977,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ab84a067825a1aa5).
 
-- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L3928)
+- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5233)
 
   LzmaDecode
 
@@ -1992,7 +1992,7 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_INPUT_EOF - It needs more bytes in input buffer (src).
   SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption or hardware failure
 
-  **Call shape [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L3928):**
+  **Call shape [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5233):**
 
   ```lm2
   archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
@@ -2004,11 +2004,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_10053ab7084b6456).
 
-- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5703)
+- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7183)
 
   MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
 
-  **Call shape [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L5703):**
+  **Call shape [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7183):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Code(input_p)
@@ -2020,9 +2020,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_53230e60128dc070).
 
-- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729)
+- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7209)
 
-  **Call shape [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L5729):**
+  **Call shape [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7209):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Construct(input_p)
@@ -2034,9 +2034,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_721336b99185d769).
 
-- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734)
+- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7214)
 
-  **Call shape [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5734):**
+  **Call shape [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7214):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Destruct(input_p)
@@ -2048,9 +2048,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_75ecb90ac962c66b).
 
-- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721)
+- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7201)
 
-  **Call shape [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L5721):**
+  **Call shape [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
 
   ```lm2
   archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
@@ -2062,9 +2062,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_756fca6f956a5b3c).
 
-- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712)
+- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7192)
 
-  **Call shape [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L5712):**
+  **Call shape [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7192):**
 
   ```lm2
   archive\lzma_sdk\MtDec_PrepareRead(input_p)
@@ -2076,9 +2076,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bf4c6e3472bfa8b7).
 
-- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415)
+- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5695)
 
-  **Call shape [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L4415):**
+  **Call shape [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5695):**
 
   ```lm2
   archive\lzma_sdk\MtDec_Read(input_p input_inLim)
@@ -2090,9 +2090,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_288615ba6cf109fe).
 
-- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777)
+- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7257)
 
-  **Call shape [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5777):**
+  **Call shape [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7257):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
@@ -2104,11 +2104,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_245f2256db21757c).
 
-- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5783)
+- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7263)
 
   Z7_FORCE_INLINE static
 
-  **Call shape [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L5783):**
+  **Call shape [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7263):**
 
   ```lm2
   archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
@@ -2120,9 +2120,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_85c270961063ece7).
 
-- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595)
+- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6565)
 
-  **Call shape [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L3595):**
+  **Call shape [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6565):**
 
   ```lm2
   archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
@@ -2134,11 +2134,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_370a7833effae010).
 
-- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3207)
+- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4664)
 
   XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->CombinedRes.
 
-  **Call shape [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L3207):**
+  **Call shape [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4664):**
 
   ```lm2
   archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
@@ -2150,7 +2150,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_299ee1d125f40022).
 
-- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L12174)
+- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L15636)
 
   `compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames. Multiple compressed frames can be decompressed at once with this method. The result will be the concatenation of all decompressed frames, back to back. `dstCapacity` is an upper bound of originalSize to regenerate. First frame's decompressed size can be extracted using ZSTD_getFrameContentSize(). If maximum upper bound isn't known, prefer using streaming mode to decompress data.
 
@@ -2177,7 +2177,7 @@ Test execution status: `NOT_RUN`.
 
   Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: BSD-3-Clause. Execution: NOT_RUN. Source prerequisites: Файлы пользователя; для dictionary_* также файл словаря.
 
-  **Call shape [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L12174):**
+  **Call shape [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L15636):**
 
   ```lm2
   archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -2197,11 +2197,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf8b1a4f34d984b4).
 
-- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13049)
+- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15230)
 
   Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with sticky parameters (see below). The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). See ZSTD_DCtx_refPrefix() for the effect on a referenced prefix.
 
-  **Call shape [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L13049):**
+  **Call shape [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15230):**
 
   ```lm2
   archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2213,13 +2213,13 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bfaccc708e5dbecf).
 
-- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L11725)
+- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14254)
 
   Zstd supports in-place decompression, where the input and output buffers overlap. In this case, the output buffer must be at least (Margin + Output_Size) bytes large, and the input buffer must be at the end of the output buffer.
 
   **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-  **Call shape [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L11725):**
+  **Call shape [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14254):**
 
   ```lm2
   archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -2231,11 +2231,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e6c5d428dab7e149).
 
-- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L10585)
+- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12773)
 
   strm provides the memory allocation functions and window buffer on input, and provides information on the unused input on return. For Z_DATA_ERROR returns, strm will also provide an error message.
 
-  **Call shape [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L10585):**
+  **Call shape [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12773):**
 
   ```lm2
   archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
@@ -2247,11 +2247,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_57021f75b7730042).
 
-- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10565)
+- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12753)
 
   This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy. If the upper value is not -1, then it is the number of bits back from the current bit position in the input of the code (literal or length/distance pair) currently being processed. In that case the lower value is the number of bytes already emitted for that code.
 
-  **Call shape [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L10565):**
+  **Call shape [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12753):**
 
   ```lm2
   archive\zlib\inflateGetHeader(input_strm input_head)
@@ -2263,11 +2263,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_05da648a2748092c).
 
-- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L10131)
+- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13424)
 
   This function inserts bits in the inflate input stream. The intent is to use inflatePrime() to start inflating at a bit position in the middle of a byte. The provided bits will be used before any bytes are used from next_in. This function should be used with raw inflate, before the first inflate() call, after inflateInit2() or inflateReset(). It can also be used after an inflate() return indicates the end of a deflate block or header when using Z_BLOCK. bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the input. The other bits in value can be non-zero, and will be ignored.
 
-  **Call shape [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L10131):**
+  **Call shape [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13424):**
 
   ```lm2
   archive\zlib\inflateMark(input_strm)
@@ -2279,11 +2279,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_b68b4064ff145a96).
 
-- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L10181)
+- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13411)
 
   Returns the sliding dictionary being maintained by inflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If inflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
-  **Call shape [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L10181):**
+  **Call shape [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13411):**
 
   ```lm2
   archive\zlib\inflateSync(input_strm)
@@ -2295,11 +2295,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_ee375976dbb4d324).
 
-- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L10095)
+- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13329)
 
   Returns true if inflate is currently at the end of a block generated by Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP implementation to provide an additional safety check. PPP uses Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored block. When decompressing, PPP checks that at the end of input packet, inflate is waiting for these length bytes.
 
-  **Call shape [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L10095):**
+  **Call shape [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13329):**
 
   ```lm2
   archive\zlib\inflateSyncPoint(input_arg1)
@@ -2311,9 +2311,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_3278cf11cf1a5cda).
 
-- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666)
+- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12785)
 
-  **Call shape [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L10666):**
+  **Call shape [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12785):**
 
   ```lm2
   archive\zlib\inflateUndermine(input_arg1 input_arg2)
@@ -2325,9 +2325,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9bb0967a4b8064e8).
 
-- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672)
+- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12791)
 
-  **Call shape [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L10672):**
+  **Call shape [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12791):**
 
   ```lm2
   archive\zlib\inflateValidate(input_arg1 input_arg2)
@@ -2339,9 +2339,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_473ff69ba9e1e63f).
 
-- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239)
+- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L8703)
 
-  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L7239):**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L8703):**
 
   ```lm2
   archive\miniz\inflate(input_pStream input_flush)
@@ -2353,11 +2353,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_cd94906b923cea9d).
 
-- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L7255)
+- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8726)
 
   with more input data, or with more room in the output buffer (except when using single call decompression, described above).
 
-  **Call shape [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L7255):**
+  **Call shape [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8726):**
 
   ```lm2
   archive\miniz\mz_inflate(input_pStream input_flush)
@@ -2369,11 +2369,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0a7f37cc739377f8).
 
-- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8331)
+- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9828)
 
   This is a universal API, i.e. it can be used as a building block to build any desired higher level decompression API. In the limit case, it can be called once per every byte input or output.
 
-  **Call shape [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L8331):**
+  **Call shape [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9828):**
 
   ```lm2
   archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
@@ -2385,9 +2385,9 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_226335b40e2a1184).
 
-- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045)
+- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8610)
 
-  **Call shape [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L7045):**
+  **Call shape [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8610):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
@@ -2399,11 +2399,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_b0f0f190f13e9c21).
 
-- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7108)
+- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8658)
 
   The caller must call mz_free() on the returned block when it's no longer needed.
 
-  **Call shape [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L7108):**
+  **Call shape [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8658):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
@@ -2415,11 +2415,11 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_09ce39c7fe43d743).
 
-- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7412)
+- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8907)
 
   Returns TINFL_DECOMPRESS_MEM_TO_MEM_FAILED on failure, or the number of bytes written on success.
 
-  **Call shape [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L7412):**
+  **Call shape [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8907):**
 
   ```lm2
   archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
@@ -2431,7 +2431,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_5dc36e2519671f9d).
 
-- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L10706)
+- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12825)
 
   ZEXTERN int ZEXPORT inflateInit(z_streamp strm);
 
@@ -2470,7 +2470,7 @@ Test execution status: `NOT_RUN`.
   when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
   will return Z_BUF_ERROR if it has not reached the end of the stream.
 
-  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L10706):**
+  **Call shape [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L12825):**
 
   ```lm2
   archive\zlib\inflate(input_strm input_flush)
@@ -2482,7 +2482,7 @@ Test execution status: `NOT_RUN`.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a554bff72fc1c357).
 
-- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L3658)
+- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6589)
 
   LzmaUncompress -------------- In: dest - output data buffer destLen - output data buffer size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size
 
@@ -2492,7 +2492,7 @@ Test execution status: `NOT_RUN`.
   SZ_ERROR_UNSUPPORTED - Unsupported properties
   SZ_ERROR_INPUT_EOF   - it needs more bytes in input buffer (src)
 
-  **Call shape [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L3658):**
+  **Call shape [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6589):**
 
   ```lm2
   archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)

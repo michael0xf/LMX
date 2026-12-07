@@ -12,7 +12,7 @@ Vector operations are grouped by component count. `dot` returns a scalar; three-
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L7752) | Vectors, matrices, quaternions and graphics transforms. |
+| cglm | [Help](../../docs/core_catalog/bindings/extras_cglm.help.lm2) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L8980) | Vectors, matrices, quaternions and graphics transforms. |
 
 <a id="purpose-vectors"></a>
 ## Vectors
@@ -32,11 +32,11 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L14374)
+- [`math\linear\vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28812)
 
   check if vector is equal to another (without epsilon)
 
-  **Call shape [`glm_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L14374):**
+  **Call shape [`glm_vec4_eqv`](../../docs/core_catalog/bindings/math.lm2#L28812):**
 
   ```lm2
   math\linear\cglm\vec4_eqv(input_a input_b)
@@ -48,11 +48,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e85e45c274ddafde).
 
-- [`math\linear\vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L14381)
+- [`math\linear\vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28819)
 
   check if vector is equal to another (with epsilon)
 
-  **Call shape [`glm_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L14381):**
+  **Call shape [`glm_vec4_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L28819):**
 
   ```lm2
   math\linear\cglm\vec4_eqv_eps(input_a input_b)
@@ -64,11 +64,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_121239f273ddf13f).
 
-- [`math\linear\vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L25723)
+- [`math\linear\vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23643)
 
   fill a vector with specified value
 
-  **Call shape [`glm_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L25723):**
+  **Call shape [`glm_vec4_fill`](../../docs/core_catalog/bindings/math.lm2#L23643):**
 
   ```lm2
   math\linear\cglm\vec4_fill(input_v input_val)
@@ -80,11 +80,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_454b935604582d28).
 
-- [`math\linear\vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L14693)
+- [`math\linear\vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29131)
 
   floor of each vector item
 
-  **Call shape [`glm_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L14693):**
+  **Call shape [`glm_vec4_floor`](../../docs/core_catalog/bindings/math.lm2#L29131):**
 
   ```lm2
   math\linear\cglm\vec4_floor(input_v input_dest)
@@ -96,11 +96,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9401df4e2d3f8f9d).
 
-- [`math\linear\vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L14700)
+- [`math\linear\vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29138)
 
   fractional part of each vector item
 
-  **Call shape [`glm_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L14700):**
+  **Call shape [`glm_vec4_fract`](../../docs/core_catalog/bindings/math.lm2#L29138):**
 
   ```lm2
   math\linear\cglm\vec4_fract(input_v input_dest)
@@ -112,13 +112,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cd718f10daa520ff).
 
-- [`math\linear\vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L14864)
+- [`math\linear\vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29267)
 
   vector reduction by summation
 
   **Result:** sum of all vector's elements
 
-  **Call shape [`glm_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L14864):**
+  **Call shape [`glm_vec4_hadd`](../../docs/core_catalog/bindings/math.lm2#L29267):**
 
   ```lm2
   math\linear\cglm\vec4_hadd(input_v)
@@ -130,11 +130,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af6d08ea0335af7a).
 
-- [`math\linear\vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L14771)
+- [`math\linear\vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29209)
 
   check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts
 
-  **Call shape [`glm_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L14771):**
+  **Call shape [`glm_vec4_isinf`](../../docs/core_catalog/bindings/math.lm2#L29209):**
 
   ```lm2
   math\linear\cglm\vec4_isinf(input_v)
@@ -146,11 +146,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_129e41b448fcdd17).
 
-- [`math\linear\vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L14777)
+- [`math\linear\vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29215)
 
   check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts
 
-  **Call shape [`glm_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L14777):**
+  **Call shape [`glm_vec4_isnan`](../../docs/core_catalog/bindings/math.lm2#L29215):**
 
   ```lm2
   math\linear\cglm\vec4_isnan(input_v)
@@ -162,11 +162,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1045af68755fee5f).
 
-- [`math\linear\vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14783)
+- [`math\linear\vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29221)
 
   check if all items are valid number you should only use this in DEBUG mode or very critical asserts
 
-  **Call shape [`glm_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L14783):**
+  **Call shape [`glm_vec4_isvalid`](../../docs/core_catalog/bindings/math.lm2#L29221):**
 
   ```lm2
   math\linear\cglm\vec4_isvalid(input_v)
@@ -178,11 +178,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e7d18025546e4c1).
 
-- [`math\linear\vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25592)
+- [`math\linear\vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L24006)
 
   linear interpolation between two vectors
 
-  **Call shape [`glm_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L25592):**
+  **Call shape [`glm_vec4_lerp`](../../docs/core_catalog/bindings/math.lm2#L24006):**
 
   ```lm2
   math\linear\cglm\vec4_lerp(input_from input_to input_t input_dest)
@@ -194,11 +194,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_42e50574366d6300).
 
-- [`math\linear\vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25601)
+- [`math\linear\vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24015)
 
   linear interpolation between two vectors (clamped)
 
-  **Call shape [`glm_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L25601):**
+  **Call shape [`glm_vec4_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24015):**
 
   ```lm2
   math\linear\cglm\vec4_lerpc(input_from input_to input_t input_dest)
@@ -210,11 +210,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04cd58b65b677ab1).
 
-- [`math\linear\vec4_make`](../../docs/core_catalog/bindings/math.lm2#L18261)
+- [`math\linear\vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13934)
 
   Create four dimensional vector from pointer
 
-  **Call shape [`glm_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L18261):**
+  **Call shape [`glm_vec4_make`](../../docs/core_catalog/bindings/math.lm2#L13934):**
 
   ```lm2
   math\linear\cglm\vec4_make(input_src input_dest)
@@ -226,11 +226,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d1dd70b8116d0e6).
 
-- [`math\linear\vec4_max`](../../docs/core_catalog/bindings/math.lm2#L14870)
+- [`math\linear\vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29273)
 
   max value of vector
 
-  **Call shape [`glm_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L14870):**
+  **Call shape [`glm_vec4_max`](../../docs/core_catalog/bindings/math.lm2#L29273):**
 
   ```lm2
   math\linear\cglm\vec4_max(input_v)
@@ -242,11 +242,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_09c883d26b87b80d).
 
-- [`math\linear\vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14274)
+- [`math\linear\vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28712)
 
   add max of two vectors to result/dest
 
-  **Call shape [`glm_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L14274):**
+  **Call shape [`glm_vec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L28712):**
 
   ```lm2
   math\linear\cglm\vec4_maxadd(input_a input_b input_dest)
@@ -258,11 +258,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad1a2edbcbc59935).
 
-- [`math\linear\vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14282)
+- [`math\linear\vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28720)
 
   sub max of two vectors to dest
 
-  **Call shape [`glm_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L14282):**
+  **Call shape [`glm_vec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L28720):**
 
   ```lm2
   math\linear\cglm\vec4_maxsub(input_a input_b input_dest)
@@ -274,11 +274,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a9b674a2bb8d415).
 
-- [`math\linear\vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L14290)
+- [`math\linear\vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28728)
 
   max values of vectors
 
-  **Call shape [`glm_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L14290):**
+  **Call shape [`glm_vec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L28728):**
 
   ```lm2
   math\linear\cglm\vec4_maxv(input_a input_b input_dest)
@@ -290,11 +290,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6675bbd332a6ff9b).
 
-- [`math\linear\vec4_min`](../../docs/core_catalog/bindings/math.lm2#L14876)
+- [`math\linear\vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29279)
 
   min value of vector
 
-  **Call shape [`glm_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L14876):**
+  **Call shape [`glm_vec4_min`](../../docs/core_catalog/bindings/math.lm2#L29279):**
 
   ```lm2
   math\linear\cglm\vec4_min(input_v)
@@ -306,11 +306,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c0652f940cf62854).
 
-- [`math\linear\vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14298)
+- [`math\linear\vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28736)
 
   add min of two vectors to result/dest
 
-  **Call shape [`glm_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L14298):**
+  **Call shape [`glm_vec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L28736):**
 
   ```lm2
   math\linear\cglm\vec4_minadd(input_a input_b input_dest)
@@ -322,11 +322,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_453253034fb39a2d).
 
-- [`math\linear\vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L14306)
+- [`math\linear\vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28744)
 
   sub min of two vectors to dest
 
-  **Call shape [`glm_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L14306):**
+  **Call shape [`glm_vec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L28744):**
 
   ```lm2
   math\linear\cglm\vec4_minsub(input_a input_b input_dest)
@@ -338,11 +338,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_95f2dc3a1bd9b3d8).
 
-- [`math\linear\vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L14314)
+- [`math\linear\vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28752)
 
   min values of vectors
 
-  **Call shape [`glm_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L14314):**
+  **Call shape [`glm_vec4_minv`](../../docs/core_catalog/bindings/math.lm2#L28752):**
 
   ```lm2
   math\linear\cglm\vec4_minv(input_a input_b input_dest)
@@ -354,11 +354,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f642ebf71d0f25fd).
 
-- [`math\linear\vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25610)
+- [`math\linear\vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L24024)
 
   linear interpolation between two vectors
 
-  **Call shape [`glm_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L25610):**
+  **Call shape [`glm_vec4_mix`](../../docs/core_catalog/bindings/math.lm2#L24024):**
 
   ```lm2
   math\linear\cglm\vec4_mix(input_from input_to input_t input_dest)
@@ -370,11 +370,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7d4c6adeb60bfc7).
 
-- [`math\linear\vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L25619)
+- [`math\linear\vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L24033)
 
   linear interpolation between two vectors (clamped)
 
-  **Call shape [`glm_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L25619):**
+  **Call shape [`glm_vec4_mixc`](../../docs/core_catalog/bindings/math.lm2#L24033):**
 
   ```lm2
   math\linear\cglm\vec4_mixc(input_from input_to input_t input_dest)
@@ -386,11 +386,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fa5a62de4fe61e7d).
 
-- [`math\linear\vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L25850)
+- [`math\linear\vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23791)
 
   mod of each vector item, result is written to dest (dest = v % s)
 
-  **Call shape [`glm_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L25850):**
+  **Call shape [`glm_vec4_mods`](../../docs/core_catalog/bindings/math.lm2#L23791):**
 
   ```lm2
   math\linear\cglm\vec4_mods(input_v input_s input_dest)
@@ -402,11 +402,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3697d63819b2b8e9).
 
-- [`math\linear\vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L14322)
+- [`math\linear\vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28760)
 
   multiply two vectors (component-wise multiplication)
 
-  **Call shape [`glm_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L14322):**
+  **Call shape [`glm_vec4_mul`](../../docs/core_catalog/bindings/math.lm2#L28760):**
 
   ```lm2
   math\linear\cglm\vec4_mul(input_a input_b input_dest)
@@ -418,11 +418,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25ea1786e5a06c0b).
 
-- [`math\linear\vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L14330)
+- [`math\linear\vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28768)
 
   mul two vectors and add result to dest
 
-  **Call shape [`glm_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L14330):**
+  **Call shape [`glm_vec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L28768):**
 
   ```lm2
   math\linear\cglm\vec4_muladd(input_a input_b input_dest)
@@ -434,11 +434,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d67f07ba41c9215c).
 
-- [`math\linear\vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L25751)
+- [`math\linear\vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23692)
 
   mul vector with scalar and add result to sum
 
-  **Call shape [`glm_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L25751):**
+  **Call shape [`glm_vec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L23692):**
 
   ```lm2
   math\linear\cglm\vec4_muladds(input_a input_s input_dest)
@@ -450,11 +450,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_158cbbff180ecd8a).
 
-- [`math\linear\vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L14338)
+- [`math\linear\vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28776)
 
   mul two vectors and sub result to dest
 
-  **Call shape [`glm_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L14338):**
+  **Call shape [`glm_vec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L28776):**
 
   ```lm2
   math\linear\cglm\vec4_mulsub(input_a input_b input_dest)
@@ -466,11 +466,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0829eb392e0886b0).
 
-- [`math\linear\vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25759)
+- [`math\linear\vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23700)
 
   mul vector with scalar and sub result to dest
 
-  **Call shape [`glm_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L25759):**
+  **Call shape [`glm_vec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23700):**
 
   ```lm2
   math\linear\cglm\vec4_mulsubs(input_a input_s input_dest)
@@ -482,11 +482,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_92503056ae32de16).
 
-- [`math\linear\vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L14936)
+- [`math\linear\vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29374)
 
   flip sign of all vec4 members
 
-  **Call shape [`glm_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L14936):**
+  **Call shape [`glm_vec4_negate`](../../docs/core_catalog/bindings/math.lm2#L29374):**
 
   ```lm2
   math\linear\cglm\vec4_negate(input_v)
@@ -498,11 +498,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_27bc2b7b1104c6f1).
 
-- [`math\linear\vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L14707)
+- [`math\linear\vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L29145)
 
   negate vector components and store result in dest
 
-  **Call shape [`glm_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L14707):**
+  **Call shape [`glm_vec4_negate_to`](../../docs/core_catalog/bindings/math.lm2#L29145):**
 
   ```lm2
   math\linear\cglm\vec4_negate_to(input_v input_dest)
@@ -514,13 +514,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6589afde10d421a).
 
-- [`math\linear\vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L14883)
+- [`math\linear\vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29286)
 
   euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space
 
   **Result:** norm
 
-  **Call shape [`glm_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L14883):**
+  **Call shape [`glm_vec4_norm`](../../docs/core_catalog/bindings/math.lm2#L29286):**
 
   ```lm2
   math\linear\cglm\vec4_norm(input_v)
@@ -532,13 +532,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1c7547c4682374f5).
 
-- [`math\linear\vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L14890)
+- [`math\linear\vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29293)
 
   norm * norm (magnitude) of vec
 
   **Result:** norm * norm
 
-  **Call shape [`glm_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L14890):**
+  **Call shape [`glm_vec4_norm2`](../../docs/core_catalog/bindings/math.lm2#L29293):**
 
   ```lm2
   math\linear\cglm\vec4_norm2(input_v)
@@ -550,13 +550,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_556d5c255978f221).
 
-- [`math\linear\vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14898)
+- [`math\linear\vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29301)
 
   infinity norm of vec4 Also known as Maximum norm. Infinity Norm is the largest magnitude among each element of a vector. It is calculated as the maximum of the absolute values of the vector components.
 
   **Result:** infinity norm
 
-  **Call shape [`glm_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L14898):**
+  **Call shape [`glm_vec4_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L29301):**
 
   ```lm2
   math\linear\cglm\vec4_norm_inf(input_v)
@@ -568,13 +568,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cec5369ab4aa4c69).
 
-- [`math\linear\vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14907)
+- [`math\linear\vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29310)
 
   L1 norm of vec4 Also known as Manhattan Distance or Taxicab norm. L1 Norm is the sum of the magnitudes of the vectors in a space. It is calculated as the sum of the absolute values of the vector components. In this norm, all the components of the vector are weighted equally.
 
   **Result:** L1 norm
 
-  **Call shape [`glm_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L14907):**
+  **Call shape [`glm_vec4_norm_one`](../../docs/core_catalog/bindings/math.lm2#L29310):**
 
   ```lm2
   math\linear\cglm\vec4_norm_one(input_v)
@@ -586,11 +586,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_507db8d61e288fb0).
 
-- [`math\linear\vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L14942)
+- [`math\linear\vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29380)
 
   normalize vec4 and store result in same vec
 
-  **Call shape [`glm_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L14942):**
+  **Call shape [`glm_vec4_normalize`](../../docs/core_catalog/bindings/math.lm2#L29380):**
 
   ```lm2
   math\linear\cglm\vec4_normalize(input_v)
@@ -602,11 +602,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b3c6c186ef6e5cb).
 
-- [`math\linear\vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L14714)
+- [`math\linear\vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29152)
 
   normalize vec4 to dest
 
-  **Call shape [`glm_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L14714):**
+  **Call shape [`glm_vec4_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L29152):**
 
   ```lm2
   math\linear\cglm\vec4_normalize_to(input_v input_dest)
@@ -618,11 +618,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f689255c8e66827).
 
-- [`math\linear\vec4_one`](../../docs/core_catalog/bindings/math.lm2#L14948)
+- [`math\linear\vec4_one`](../../docs/core_catalog/bindings/math.lm2#L29386)
 
   make vector one
 
-  **Call shape [`glm_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L14948):**
+  **Call shape [`glm_vec4_one`](../../docs/core_catalog/bindings/math.lm2#L29386):**
 
   ```lm2
   math\linear\cglm\vec4_one(input_v)
@@ -634,9 +634,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3526bb425a89146b).
 
-- [`math\linear\vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25422)
+- [`math\linear\vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23589)
 
-  **Call shape [`glm_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L25422):**
+  **Call shape [`glm_vec4_print`](../../docs/core_catalog/bindings/math.lm2#L23589):**
 
   ```lm2
   math\linear\cglm\vec4_print(input_vec input_ostream)
@@ -648,11 +648,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_213d7970c35d4abd).
 
-- [`math\linear\vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L14755)
+- [`math\linear\vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29193)
 
   reflection vector using an incident ray and a surface normal
 
-  **Call shape [`glm_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L14755):**
+  **Call shape [`glm_vec4_reflect`](../../docs/core_catalog/bindings/math.lm2#L29193):**
 
   ```lm2
   math\linear\cglm\vec4_reflect(input_v input_n input_dest)
@@ -664,13 +664,13 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_03cbc4b6fb0cb31e).
 
-- [`math\linear\vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L25654)
+- [`math\linear\vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L24068)
 
   computes refraction vector for an incident vector and a surface normal.
 
   **Result:** true if refraction occurs; false if total internal reflection occurs.
 
-  **Call shape [`glm_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L25654):**
+  **Call shape [`glm_vec4_refract`](../../docs/core_catalog/bindings/math.lm2#L24068):**
 
   ```lm2
   math\linear\cglm\vec4_refract(input_v input_n input_eta input_dest)
@@ -682,11 +682,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_15432721a9c0564f).
 
-- [`math\linear\vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L25858)
+- [`math\linear\vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23799)
 
   multiply/scale vec4 vector with scalar: result = v * s
 
-  **Call shape [`glm_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L25858):**
+  **Call shape [`glm_vec4_scale`](../../docs/core_catalog/bindings/math.lm2#L23799):**
 
   ```lm2
   math\linear\cglm\vec4_scale(input_v input_s input_dest)
@@ -698,11 +698,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_acad670a8e7e44eb).
 
-- [`math\linear\vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25866)
+- [`math\linear\vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23807)
 
   make vec4 vector scale as specified: result = unit(v) * s
 
-  **Call shape [`glm_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L25866):**
+  **Call shape [`glm_vec4_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23807):**
 
   ```lm2
   math\linear\cglm\vec4_scale_as(input_v input_s input_dest)
@@ -714,11 +714,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2815f1e7de448575).
 
-- [`math\linear\vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L14721)
+- [`math\linear\vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29159)
 
   get sign of 32 bit float as +1, -1, 0
 
-  **Call shape [`glm_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L14721):**
+  **Call shape [`glm_vec4_sign`](../../docs/core_catalog/bindings/math.lm2#L29159):**
 
   ```lm2
   math\linear\cglm\vec4_sign(input_v input_dest)
@@ -730,11 +730,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26742df5a68de69e).
 
-- [`math\linear\vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25628)
+- [`math\linear\vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24042)
 
   smooth Hermite interpolation between two vectors
 
-  **Call shape [`glm_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L25628):**
+  **Call shape [`glm_vec4_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L24042):**
 
   ```lm2
   math\linear\cglm\vec4_smoothinterp(input_from input_to input_t input_dest)
@@ -746,11 +746,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8db61fcf4a684edd).
 
-- [`math\linear\vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25637)
+- [`math\linear\vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24051)
 
   smooth Hermite interpolation between two vectors (clamped)
 
-  **Call shape [`glm_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L25637):**
+  **Call shape [`glm_vec4_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L24051):**
 
   ```lm2
   math\linear\cglm\vec4_smoothinterpc(input_from input_to input_t input_dest)
@@ -762,11 +762,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3a97a86906f1235).
 
-- [`math\linear\vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L14505)
+- [`math\linear\vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28943)
 
   threshold function with a smooth transition
 
-  **Call shape [`glm_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L14505):**
+  **Call shape [`glm_vec4_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L28943):**
 
   ```lm2
   math\linear\cglm\vec4_smoothstep(input_edge0 input_edge1 input_x input_dest)
@@ -778,11 +778,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8d8eb8821ea7cc5).
 
-- [`math\linear\vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27146)
+- [`math\linear\vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14572)
 
   threshold function with a smooth transition (unidimensional)
 
-  **Call shape [`glm_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L27146):**
+  **Call shape [`glm_vec4_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L14572):**
 
   ```lm2
   math\linear\cglm\vec4_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
@@ -794,11 +794,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ae5709fef1f8a99).
 
-- [`math\linear\vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14728)
+- [`math\linear\vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29166)
 
   square root of each vector item
 
-  **Call shape [`glm_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L14728):**
+  **Call shape [`glm_vec4_sqrt`](../../docs/core_catalog/bindings/math.lm2#L29166):**
 
   ```lm2
   math\linear\cglm\vec4_sqrt(input_v input_dest)
@@ -810,11 +810,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25fe0f3a8fbcf180).
 
-- [`math\linear\vec4_step`](../../docs/core_catalog/bindings/math.lm2#L14525)
+- [`math\linear\vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28963)
 
   threshold function
 
-  **Call shape [`glm_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L14525):**
+  **Call shape [`glm_vec4_step`](../../docs/core_catalog/bindings/math.lm2#L28963):**
 
   ```lm2
   math\linear\cglm\vec4_step(input_edge input_x input_dest)
@@ -826,11 +826,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0aba096689fa1d3f).
 
-- [`math\linear\vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L25779)
+- [`math\linear\vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23720)
 
   threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0
 
-  **Call shape [`glm_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L25779):**
+  **Call shape [`glm_vec4_stepr`](../../docs/core_catalog/bindings/math.lm2#L23720):**
 
   ```lm2
   math\linear\cglm\vec4_stepr(input_edge input_x input_dest)
@@ -842,11 +842,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00086266c34fba62).
 
-- [`math\linear\vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26987)
+- [`math\linear\vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L15050)
 
   threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0
 
-  **Call shape [`glm_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L26987):**
+  **Call shape [`glm_vec4_steps`](../../docs/core_catalog/bindings/math.lm2#L15050):**
 
   ```lm2
   math\linear\cglm\vec4_steps(input_edge input_x input_dest)
@@ -858,11 +858,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c547d7aae9ca29b0).
 
-- [`math\linear\vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L14346)
+- [`math\linear\vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28784)
 
   subtract b vector from a vector store result in dest (d = a - b)
 
-  **Call shape [`glm_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L14346):**
+  **Call shape [`glm_vec4_sub`](../../docs/core_catalog/bindings/math.lm2#L28784):**
 
   ```lm2
   math\linear\cglm\vec4_sub(input_a input_b input_dest)
@@ -874,11 +874,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f64275acf8cf35d).
 
-- [`math\linear\vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L14354)
+- [`math\linear\vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28792)
 
   sub two vectors and add result to dest
 
-  **Call shape [`glm_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L14354):**
+  **Call shape [`glm_vec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L28792):**
 
   ```lm2
   math\linear\cglm\vec4_subadd(input_a input_b input_dest)
@@ -890,11 +890,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c7c0bf2998044b3d).
 
-- [`math\linear\vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L25874)
+- [`math\linear\vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23815)
 
   subtract scalar from v vector store result in dest (d = v - vec(s))
 
-  **Call shape [`glm_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L25874):**
+  **Call shape [`glm_vec4_subs`](../../docs/core_catalog/bindings/math.lm2#L23815):**
 
   ```lm2
   math\linear\cglm\vec4_subs(input_v input_s input_dest)
@@ -906,11 +906,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a615d1b565231f65).
 
-- [`math\linear\vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L14362)
+- [`math\linear\vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28800)
 
   sub two vectors and sub result to dest
 
-  **Call shape [`glm_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L14362):**
+  **Call shape [`glm_vec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L28800):**
 
   ```lm2
   math\linear\cglm\vec4_subsub(input_a input_b input_dest)
@@ -922,11 +922,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bca7479d6fbdce94).
 
-- [`math\linear\vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L14462)
+- [`math\linear\vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28900)
 
   swap two vectors
 
-  **Call shape [`glm_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L14462):**
+  **Call shape [`glm_vec4_swap`](../../docs/core_catalog/bindings/math.lm2#L28900):**
 
   ```lm2
   math\linear\cglm\vec4_swap(input_a input_b)
@@ -938,11 +938,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6bd45db12f4c5259).
 
-- [`math\linear\vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25916)
+- [`math\linear\vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23836)
 
   swizzle vector components
 
-  **Call shape [`glm_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L25916):**
+  **Call shape [`glm_vec4_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23836):**
 
   ```lm2
   math\linear\cglm\vec4_swizzle(input_v input_mask input_dest)
@@ -954,11 +954,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b46e50c38b3c0999).
 
-- [`math\linear\vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L14735)
+- [`math\linear\vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29173)
 
   copy all members of [a] to [dest]
 
-  **Call shape [`glm_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L14735):**
+  **Call shape [`glm_vec4_ucopy`](../../docs/core_catalog/bindings/math.lm2#L29173):**
 
   ```lm2
   math\linear\cglm\vec4_ucopy(input_v input_dest)
@@ -970,11 +970,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d70f2a573a4bef10).
 
-- [`math\linear\vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L14954)
+- [`math\linear\vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L29392)
 
   make vector zero
 
-  **Call shape [`glm_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L14954):**
+  **Call shape [`glm_vec4_zero`](../../docs/core_catalog/bindings/math.lm2#L29392):**
 
   ```lm2
   math\linear\cglm\vec4_zero(input_v)
@@ -986,9 +986,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee4c9b60b6f7c059).
 
-- [`math\linear\glmc_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L14548)
+- [`math\linear\glmc_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28986)
 
-  **Call shape [`glmc_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L14548):**
+  **Call shape [`glmc_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L28986):**
 
   ```lm2
   math\linear\cglm\glmc_perlin_vec4(input_point)
@@ -1000,9 +1000,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e69031dee91cbd60).
 
-- [`math\linear\glmc_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L14533)
+- [`math\linear\glmc_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28971)
 
-  **Call shape [`glmc_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L14533):**
+  **Call shape [`glmc_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L28971):**
 
   ```lm2
   math\linear\cglm\glmc_plane_normalize(input_plane)
@@ -1023,9 +1023,9 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\glmc_ivec2`](../../docs/core_catalog/bindings/math.lm2#L17840)
+- [`math\linear\glmc_ivec2`](../../docs/core_catalog/bindings/math.lm2#L15075)
 
-  **Call shape [`glmc_ivec2`](../../docs/core_catalog/bindings/math.lm2#L17840):**
+  **Call shape [`glmc_ivec2`](../../docs/core_catalog/bindings/math.lm2#L15075):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2(input_v input_dest)
@@ -1037,9 +1037,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3576f0132ca2bb9f).
 
-- [`math\linear\glmc_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8188)
+- [`math\linear\glmc_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10752)
 
-  **Call shape [`glmc_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L8188):**
+  **Call shape [`glmc_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10752):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_abs(input_v input_dest)
@@ -1051,9 +1051,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d55e468118e34cff).
 
-- [`math\linear\glmc_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L7824)
+- [`math\linear\glmc_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10388)
 
-  **Call shape [`glmc_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L7824):**
+  **Call shape [`glmc_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10388):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_add(input_a input_b input_dest)
@@ -1065,9 +1065,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ab54451e7562a4b).
 
-- [`math\linear\glmc_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L7831)
+- [`math\linear\glmc_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10395)
 
-  **Call shape [`glmc_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L7831):**
+  **Call shape [`glmc_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10395):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_addadd(input_a input_b input_dest)
@@ -1079,9 +1079,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a528898006187eac).
 
-- [`math\linear\glmc_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L16850)
+- [`math\linear\glmc_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15184)
 
-  **Call shape [`glmc_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L16850):**
+  **Call shape [`glmc_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L15184):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_addadds(input_a input_s input_dest)
@@ -1093,9 +1093,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a805e16a8dc64e6).
 
-- [`math\linear\glmc_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L16945)
+- [`math\linear\glmc_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15279)
 
-  **Call shape [`glmc_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L16945):**
+  **Call shape [`glmc_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L15279):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_adds(input_v input_s input_dest)
@@ -1107,9 +1107,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_babc113dc48b4529).
 
-- [`math\linear\glmc_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L7838)
+- [`math\linear\glmc_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10402)
 
-  **Call shape [`glmc_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L7838):**
+  **Call shape [`glmc_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10402):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_addsub(input_a input_b input_dest)
@@ -1121,9 +1121,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e168ed610d12d603).
 
-- [`math\linear\glmc_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16857)
+- [`math\linear\glmc_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15191)
 
-  **Call shape [`glmc_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L16857):**
+  **Call shape [`glmc_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15191):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_addsubs(input_a input_s input_dest)
@@ -1135,9 +1135,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4356fd1aa81b7912).
 
-- [`math\linear\glmc_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17011)
+- [`math\linear\glmc_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15163)
 
-  **Call shape [`glmc_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L17011):**
+  **Call shape [`glmc_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L15163):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_clamp(input_v input_minVal input_maxVal)
@@ -1149,9 +1149,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dfb8bed2a459d16c).
 
-- [`math\linear\glmc_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L8082)
+- [`math\linear\glmc_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10646)
 
-  **Call shape [`glmc_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L8082):**
+  **Call shape [`glmc_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10646):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_copy(input_a input_dest)
@@ -1163,9 +1163,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2b0452525d1e9530).
 
-- [`math\linear\glmc_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8142)
+- [`math\linear\glmc_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10695)
 
-  **Call shape [`glmc_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L8142):**
+  **Call shape [`glmc_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10695):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_cross(input_a input_b)
@@ -1177,9 +1177,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fbbb56b82b5ca25a).
 
-- [`math\linear\glmc_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8123)
+- [`math\linear\glmc_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10676)
 
-  **Call shape [`glmc_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L8123):**
+  **Call shape [`glmc_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10676):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_distance(input_a input_b)
@@ -1191,9 +1191,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_71ab03db3c8b656a).
 
-- [`math\linear\glmc_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8148)
+- [`math\linear\glmc_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10701)
 
-  **Call shape [`glmc_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L8148):**
+  **Call shape [`glmc_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10701):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_distance2(input_a input_b)
@@ -1205,9 +1205,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a5095be24a74af4).
 
-- [`math\linear\glmc_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L7845)
+- [`math\linear\glmc_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10409)
 
-  **Call shape [`glmc_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L7845):**
+  **Call shape [`glmc_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10409):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_div(input_a input_b input_dest)
@@ -1219,9 +1219,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a412f23ffb41bec9).
 
-- [`math\linear\glmc_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L16952)
+- [`math\linear\glmc_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15286)
 
-  **Call shape [`glmc_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L16952):**
+  **Call shape [`glmc_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L15286):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_divs(input_v input_s input_dest)
@@ -1233,9 +1233,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_43772c6189d0009e).
 
-- [`math\linear\glmc_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8154)
+- [`math\linear\glmc_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10707)
 
-  **Call shape [`glmc_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L8154):**
+  **Call shape [`glmc_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10707):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_dot(input_a input_b)
@@ -1247,9 +1247,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a11f7057f3dfaf7).
 
-- [`math\linear\glmc_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L16820)
+- [`math\linear\glmc_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15133)
 
-  **Call shape [`glmc_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L16820):**
+  **Call shape [`glmc_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L15133):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_eq(input_v input_val)
@@ -1261,9 +1261,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_09a70b963da21ddf).
 
-- [`math\linear\glmc_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8112)
+- [`math\linear\glmc_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10742)
 
-  **Call shape [`glmc_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L8112):**
+  **Call shape [`glmc_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10742):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_eqv(input_a input_b)
@@ -1275,9 +1275,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bbb2fd05117b197).
 
-- [`math\linear\glmc_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16830)
+- [`math\linear\glmc_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L15143)
 
-  **Call shape [`glmc_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L16830):**
+  **Call shape [`glmc_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L15143):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_fill(input_v input_val)
@@ -1289,9 +1289,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a36c387655fea4b).
 
-- [`math\linear\glmc_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L7852)
+- [`math\linear\glmc_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10416)
 
-  **Call shape [`glmc_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L7852):**
+  **Call shape [`glmc_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10416):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_maxadd(input_a input_b input_dest)
@@ -1303,9 +1303,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ad00ac80fa2464cf).
 
-- [`math\linear\glmc_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L7859)
+- [`math\linear\glmc_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10423)
 
-  **Call shape [`glmc_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L7859):**
+  **Call shape [`glmc_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10423):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_maxsub(input_a input_b input_dest)
@@ -1317,9 +1317,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e753552450b7f593).
 
-- [`math\linear\glmc_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L7866)
+- [`math\linear\glmc_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10430)
 
-  **Call shape [`glmc_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L7866):**
+  **Call shape [`glmc_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10430):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_maxv(input_a input_b input_dest)
@@ -1331,9 +1331,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9fd49e79cbcee66b).
 
-- [`math\linear\glmc_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L7873)
+- [`math\linear\glmc_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10437)
 
-  **Call shape [`glmc_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L7873):**
+  **Call shape [`glmc_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10437):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_minadd(input_a input_b input_dest)
@@ -1345,9 +1345,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_50918c695c74112b).
 
-- [`math\linear\glmc_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L7880)
+- [`math\linear\glmc_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10444)
 
-  **Call shape [`glmc_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L7880):**
+  **Call shape [`glmc_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10444):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_minsub(input_a input_b input_dest)
@@ -1359,9 +1359,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d16c6f151bd010fe).
 
-- [`math\linear\glmc_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L7887)
+- [`math\linear\glmc_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10451)
 
-  **Call shape [`glmc_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L7887):**
+  **Call shape [`glmc_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10451):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_minv(input_a input_b input_dest)
@@ -1373,9 +1373,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_78d3662cb3e7d1e7).
 
-- [`math\linear\glmc_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L7894)
+- [`math\linear\glmc_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10458)
 
-  **Call shape [`glmc_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L7894):**
+  **Call shape [`glmc_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10458):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_mod(input_a input_b input_dest)
@@ -1387,9 +1387,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_687dbca255f7c05c).
 
-- [`math\linear\glmc_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L7901)
+- [`math\linear\glmc_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10465)
 
-  **Call shape [`glmc_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L7901):**
+  **Call shape [`glmc_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10465):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_mul(input_a input_b input_dest)
@@ -1401,9 +1401,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e37b18a27fafa0d).
 
-- [`math\linear\glmc_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L7908)
+- [`math\linear\glmc_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10472)
 
-  **Call shape [`glmc_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L7908):**
+  **Call shape [`glmc_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10472):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_muladd(input_a input_b input_dest)
@@ -1415,9 +1415,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_44243c0fe9a4bf62).
 
-- [`math\linear\glmc_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L16864)
+- [`math\linear\glmc_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15198)
 
-  **Call shape [`glmc_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L16864):**
+  **Call shape [`glmc_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L15198):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_muladds(input_a input_s input_dest)
@@ -1429,9 +1429,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3a1d81c3e19af272).
 
-- [`math\linear\glmc_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L7915)
+- [`math\linear\glmc_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10479)
 
-  **Call shape [`glmc_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L7915):**
+  **Call shape [`glmc_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10479):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_mulsub(input_a input_b input_dest)
@@ -1443,9 +1443,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c50e93389c9fe350).
 
-- [`math\linear\glmc_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16871)
+- [`math\linear\glmc_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15205)
 
-  **Call shape [`glmc_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16871):**
+  **Call shape [`glmc_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15205):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_mulsubs(input_a input_s input_dest)
@@ -1457,9 +1457,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04ec580c81e71b6f).
 
-- [`math\linear\glmc_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L8203)
+- [`math\linear\glmc_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10767)
 
-  **Call shape [`glmc_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L8203):**
+  **Call shape [`glmc_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10767):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_one(input_v)
@@ -1471,9 +1471,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9df4fda28fc7a112).
 
-- [`math\linear\glmc_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L16959)
+- [`math\linear\glmc_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15293)
 
-  **Call shape [`glmc_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L16959):**
+  **Call shape [`glmc_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L15293):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_scale(input_v input_s input_dest)
@@ -1485,9 +1485,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b31b50be5a24512).
 
-- [`math\linear\glmc_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L7922)
+- [`math\linear\glmc_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10486)
 
-  **Call shape [`glmc_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L7922):**
+  **Call shape [`glmc_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10486):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_sub(input_a input_b input_dest)
@@ -1499,9 +1499,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_42c86441f86433d2).
 
-- [`math\linear\glmc_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L7929)
+- [`math\linear\glmc_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10493)
 
-  **Call shape [`glmc_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L7929):**
+  **Call shape [`glmc_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10493):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_subadd(input_a input_b input_dest)
@@ -1513,9 +1513,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3ef6c71d77fde14).
 
-- [`math\linear\glmc_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L16878)
+- [`math\linear\glmc_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15212)
 
-  **Call shape [`glmc_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L16878):**
+  **Call shape [`glmc_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L15212):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_subadds(input_a input_s input_dest)
@@ -1527,9 +1527,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf7a6f32eadc4b6f).
 
-- [`math\linear\glmc_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L16966)
+- [`math\linear\glmc_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15300)
 
-  **Call shape [`glmc_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L16966):**
+  **Call shape [`glmc_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L15300):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_subs(input_v input_s input_dest)
@@ -1541,9 +1541,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ce9299716175229c).
 
-- [`math\linear\glmc_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L7936)
+- [`math\linear\glmc_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10500)
 
-  **Call shape [`glmc_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L7936):**
+  **Call shape [`glmc_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10500):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_subsub(input_a input_b input_dest)
@@ -1555,9 +1555,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dbe9948c65600d0d).
 
-- [`math\linear\glmc_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16885)
+- [`math\linear\glmc_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15219)
 
-  **Call shape [`glmc_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16885):**
+  **Call shape [`glmc_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15219):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_subsubs(input_a input_s input_dest)
@@ -1569,9 +1569,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_42064c2f8f629c6d).
 
-- [`math\linear\glmc_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L8208)
+- [`math\linear\glmc_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10772)
 
-  **Call shape [`glmc_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L8208):**
+  **Call shape [`glmc_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10772):**
 
   ```lm2
   math\linear\cglm\glmc_ivec2_zero(input_v)
@@ -1592,9 +1592,9 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\glmc_ivec3`](../../docs/core_catalog/bindings/math.lm2#L17528)
+- [`math\linear\glmc_ivec3`](../../docs/core_catalog/bindings/math.lm2#L16123)
 
-  **Call shape [`glmc_ivec3`](../../docs/core_catalog/bindings/math.lm2#L17528):**
+  **Call shape [`glmc_ivec3`](../../docs/core_catalog/bindings/math.lm2#L16123):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3(input_v4 input_dest)
@@ -1606,9 +1606,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf30f2aedd91cc91).
 
-- [`math\linear\glmc_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8761)
+- [`math\linear\glmc_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11389)
 
-  **Call shape [`glmc_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L8761):**
+  **Call shape [`glmc_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L11389):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_abs(input_v input_dest)
@@ -1620,9 +1620,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a19e0878de403715).
 
-- [`math\linear\glmc_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8411)
+- [`math\linear\glmc_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11039)
 
-  **Call shape [`glmc_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L8411):**
+  **Call shape [`glmc_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L11039):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_add(input_a input_b input_dest)
@@ -1634,9 +1634,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_975d2b8b0562b89a).
 
-- [`math\linear\glmc_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8418)
+- [`math\linear\glmc_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11046)
 
-  **Call shape [`glmc_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L8418):**
+  **Call shape [`glmc_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L11046):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_addadd(input_a input_b input_dest)
@@ -1648,9 +1648,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc408b31670c778b).
 
-- [`math\linear\glmc_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17199)
+- [`math\linear\glmc_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15585)
 
-  **Call shape [`glmc_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L17199):**
+  **Call shape [`glmc_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L15585):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_addadds(input_a input_s input_dest)
@@ -1662,9 +1662,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f88c7af71091c735).
 
-- [`math\linear\glmc_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17294)
+- [`math\linear\glmc_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15680)
 
-  **Call shape [`glmc_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L17294):**
+  **Call shape [`glmc_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L15680):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_adds(input_v input_s input_dest)
@@ -1676,9 +1676,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_89e1308c5787e03d).
 
-- [`math\linear\glmc_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8425)
+- [`math\linear\glmc_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11053)
 
-  **Call shape [`glmc_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L8425):**
+  **Call shape [`glmc_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L11053):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_addsub(input_a input_b input_dest)
@@ -1690,9 +1690,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1ff91cd5cbdba079).
 
-- [`math\linear\glmc_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17206)
+- [`math\linear\glmc_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15592)
 
-  **Call shape [`glmc_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17206):**
+  **Call shape [`glmc_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15592):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_addsubs(input_a input_s input_dest)
@@ -1704,9 +1704,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_857c00745ed7905f).
 
-- [`math\linear\glmc_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17381)
+- [`math\linear\glmc_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15564)
 
-  **Call shape [`glmc_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L17381):**
+  **Call shape [`glmc_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L15564):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_clamp(input_v input_minVal input_maxVal)
@@ -1718,9 +1718,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b040a82fadc870c9).
 
-- [`math\linear\glmc_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L8669)
+- [`math\linear\glmc_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L11297)
 
-  **Call shape [`glmc_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L8669):**
+  **Call shape [`glmc_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L11297):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_copy(input_a input_dest)
@@ -1732,9 +1732,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c175f46baf4f098e).
 
-- [`math\linear\glmc_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8710)
+- [`math\linear\glmc_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11327)
 
-  **Call shape [`glmc_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L8710):**
+  **Call shape [`glmc_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L11327):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_distance(input_a input_b)
@@ -1746,9 +1746,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_054b03383c263e24).
 
-- [`math\linear\glmc_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8729)
+- [`math\linear\glmc_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11346)
 
-  **Call shape [`glmc_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L8729):**
+  **Call shape [`glmc_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L11346):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_distance2(input_a input_b)
@@ -1760,9 +1760,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_118ece7ee49763d2).
 
-- [`math\linear\glmc_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8432)
+- [`math\linear\glmc_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11060)
 
-  **Call shape [`glmc_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L8432):**
+  **Call shape [`glmc_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L11060):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_div(input_a input_b input_dest)
@@ -1774,9 +1774,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ba6b32f5ba50d05).
 
-- [`math\linear\glmc_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17301)
+- [`math\linear\glmc_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15687)
 
-  **Call shape [`glmc_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L17301):**
+  **Call shape [`glmc_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L15687):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_divs(input_v input_s input_dest)
@@ -1788,9 +1788,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9cd8ee1332be8fbf).
 
-- [`math\linear\glmc_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8735)
+- [`math\linear\glmc_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11352)
 
-  **Call shape [`glmc_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L8735):**
+  **Call shape [`glmc_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L11352):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_dot(input_a input_b)
@@ -1802,9 +1802,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40e3466e2606ff50).
 
-- [`math\linear\glmc_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17169)
+- [`math\linear\glmc_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15534)
 
-  **Call shape [`glmc_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L17169):**
+  **Call shape [`glmc_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L15534):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_eq(input_v input_val)
@@ -1816,9 +1816,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ed783f401765a040).
 
-- [`math\linear\glmc_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8699)
+- [`math\linear\glmc_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11379)
 
-  **Call shape [`glmc_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L8699):**
+  **Call shape [`glmc_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L11379):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_eqv(input_a input_b)
@@ -1830,9 +1830,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93e9306bf3527819).
 
-- [`math\linear\glmc_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L17179)
+- [`math\linear\glmc_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L15544)
 
-  **Call shape [`glmc_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L17179):**
+  **Call shape [`glmc_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L15544):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_fill(input_v input_val)
@@ -1844,9 +1844,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ae7dceca7dc077a7).
 
-- [`math\linear\glmc_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8439)
+- [`math\linear\glmc_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11067)
 
-  **Call shape [`glmc_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L8439):**
+  **Call shape [`glmc_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11067):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_maxadd(input_a input_b input_dest)
@@ -1858,9 +1858,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_874ce32cc45400ae).
 
-- [`math\linear\glmc_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8446)
+- [`math\linear\glmc_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11074)
 
-  **Call shape [`glmc_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L8446):**
+  **Call shape [`glmc_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11074):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_maxsub(input_a input_b input_dest)
@@ -1872,9 +1872,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_acf6bc59a1705f02).
 
-- [`math\linear\glmc_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8453)
+- [`math\linear\glmc_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11081)
 
-  **Call shape [`glmc_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L8453):**
+  **Call shape [`glmc_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L11081):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_maxv(input_a input_b input_dest)
@@ -1886,9 +1886,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2fdf2cb61f8d1bb).
 
-- [`math\linear\glmc_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8460)
+- [`math\linear\glmc_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11088)
 
-  **Call shape [`glmc_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L8460):**
+  **Call shape [`glmc_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L11088):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_minadd(input_a input_b input_dest)
@@ -1900,9 +1900,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cdbee92e52260a32).
 
-- [`math\linear\glmc_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8467)
+- [`math\linear\glmc_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11095)
 
-  **Call shape [`glmc_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L8467):**
+  **Call shape [`glmc_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L11095):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_minsub(input_a input_b input_dest)
@@ -1914,9 +1914,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_789cce10f3086f6b).
 
-- [`math\linear\glmc_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8474)
+- [`math\linear\glmc_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11102)
 
-  **Call shape [`glmc_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L8474):**
+  **Call shape [`glmc_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L11102):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_minv(input_a input_b input_dest)
@@ -1928,9 +1928,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24281669ad275f8e).
 
-- [`math\linear\glmc_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8481)
+- [`math\linear\glmc_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11109)
 
-  **Call shape [`glmc_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L8481):**
+  **Call shape [`glmc_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L11109):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_mod(input_a input_b input_dest)
@@ -1942,9 +1942,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66794f4ee0835a7b).
 
-- [`math\linear\glmc_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8488)
+- [`math\linear\glmc_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11116)
 
-  **Call shape [`glmc_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L8488):**
+  **Call shape [`glmc_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L11116):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_mul(input_a input_b input_dest)
@@ -1956,9 +1956,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a77ef5b1d4d26054).
 
-- [`math\linear\glmc_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8495)
+- [`math\linear\glmc_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11123)
 
-  **Call shape [`glmc_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L8495):**
+  **Call shape [`glmc_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L11123):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_muladd(input_a input_b input_dest)
@@ -1970,9 +1970,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a083294e67d27342).
 
-- [`math\linear\glmc_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17213)
+- [`math\linear\glmc_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15599)
 
-  **Call shape [`glmc_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L17213):**
+  **Call shape [`glmc_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L15599):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_muladds(input_a input_s input_dest)
@@ -1984,9 +1984,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_40f6e24fa7024c12).
 
-- [`math\linear\glmc_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8502)
+- [`math\linear\glmc_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11130)
 
-  **Call shape [`glmc_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L8502):**
+  **Call shape [`glmc_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11130):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_mulsub(input_a input_b input_dest)
@@ -1998,9 +1998,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70311950b7bc525b).
 
-- [`math\linear\glmc_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17220)
+- [`math\linear\glmc_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15606)
 
-  **Call shape [`glmc_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17220):**
+  **Call shape [`glmc_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15606):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_mulsubs(input_a input_s input_dest)
@@ -2012,9 +2012,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45371c57a0ee03e1).
 
-- [`math\linear\glmc_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L8777)
+- [`math\linear\glmc_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11405)
 
-  **Call shape [`glmc_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L8777):**
+  **Call shape [`glmc_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L11405):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_norm(input_v)
@@ -2026,9 +2026,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01b2d0f907de55a9).
 
-- [`math\linear\glmc_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L8782)
+- [`math\linear\glmc_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11410)
 
-  **Call shape [`glmc_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L8782):**
+  **Call shape [`glmc_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L11410):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_norm2(input_v)
@@ -2040,9 +2040,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45dfcf5322541159).
 
-- [`math\linear\glmc_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L8804)
+- [`math\linear\glmc_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L11432)
 
-  **Call shape [`glmc_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L8804):**
+  **Call shape [`glmc_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L11432):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_one(input_v)
@@ -2054,9 +2054,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8ba3350c8dfe2733).
 
-- [`math\linear\glmc_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17308)
+- [`math\linear\glmc_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15694)
 
-  **Call shape [`glmc_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L17308):**
+  **Call shape [`glmc_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L15694):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_scale(input_v input_s input_dest)
@@ -2068,9 +2068,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_020f08b8a04faaa4).
 
-- [`math\linear\glmc_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8509)
+- [`math\linear\glmc_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11137)
 
-  **Call shape [`glmc_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L8509):**
+  **Call shape [`glmc_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L11137):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_sub(input_a input_b input_dest)
@@ -2082,9 +2082,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aba4bd1f70cb5514).
 
-- [`math\linear\glmc_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8516)
+- [`math\linear\glmc_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11144)
 
-  **Call shape [`glmc_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L8516):**
+  **Call shape [`glmc_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L11144):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_subadd(input_a input_b input_dest)
@@ -2096,9 +2096,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da6a880d0573ae67).
 
-- [`math\linear\glmc_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17227)
+- [`math\linear\glmc_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15613)
 
-  **Call shape [`glmc_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L17227):**
+  **Call shape [`glmc_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L15613):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_subadds(input_a input_s input_dest)
@@ -2110,9 +2110,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_735acdab41879243).
 
-- [`math\linear\glmc_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17315)
+- [`math\linear\glmc_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15701)
 
-  **Call shape [`glmc_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L17315):**
+  **Call shape [`glmc_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L15701):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_subs(input_v input_s input_dest)
@@ -2124,9 +2124,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b80592886a17545a).
 
-- [`math\linear\glmc_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8523)
+- [`math\linear\glmc_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11151)
 
-  **Call shape [`glmc_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L8523):**
+  **Call shape [`glmc_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L11151):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_subsub(input_a input_b input_dest)
@@ -2138,9 +2138,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6b5579cbc35b197a).
 
-- [`math\linear\glmc_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17234)
+- [`math\linear\glmc_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15620)
 
-  **Call shape [`glmc_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17234):**
+  **Call shape [`glmc_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15620):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_subsubs(input_a input_s input_dest)
@@ -2152,9 +2152,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d56d3ba7fa25ae74).
 
-- [`math\linear\glmc_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L8809)
+- [`math\linear\glmc_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L11437)
 
-  **Call shape [`glmc_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L8809):**
+  **Call shape [`glmc_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L11437):**
 
   ```lm2
   math\linear\cglm\glmc_ivec3_zero(input_v)
@@ -2175,9 +2175,9 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\glmc_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17360)
+- [`math\linear\glmc_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15746)
 
-  **Call shape [`glmc_ivec4`](../../docs/core_catalog/bindings/math.lm2#L17360):**
+  **Call shape [`glmc_ivec4`](../../docs/core_catalog/bindings/math.lm2#L15746):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4(input_v3 input_last input_dest)
@@ -2189,9 +2189,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d34a2ed0bbdc76d).
 
-- [`math\linear\glmc_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9303)
+- [`math\linear\glmc_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11994)
 
-  **Call shape [`glmc_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L9303):**
+  **Call shape [`glmc_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11994):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_abs(input_v input_dest)
@@ -2203,9 +2203,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_882bf0b660bbc1c2).
 
-- [`math\linear\glmc_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9020)
+- [`math\linear\glmc_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11711)
 
-  **Call shape [`glmc_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L9020):**
+  **Call shape [`glmc_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11711):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_add(input_a input_b input_dest)
@@ -2217,9 +2217,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f3b6a62ecedd1ba).
 
-- [`math\linear\glmc_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9027)
+- [`math\linear\glmc_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11718)
 
-  **Call shape [`glmc_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L9027):**
+  **Call shape [`glmc_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11718):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_addadd(input_a input_b input_dest)
@@ -2231,9 +2231,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_030d7f7913440b89).
 
-- [`math\linear\glmc_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17559)
+- [`math\linear\glmc_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15979)
 
-  **Call shape [`glmc_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L17559):**
+  **Call shape [`glmc_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15979):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_addadds(input_a input_s input_dest)
@@ -2245,9 +2245,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ef295c9b9b84cd7a).
 
-- [`math\linear\glmc_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17654)
+- [`math\linear\glmc_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16074)
 
-  **Call shape [`glmc_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L17654):**
+  **Call shape [`glmc_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L16074):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_adds(input_v input_s input_dest)
@@ -2259,9 +2259,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_153c5f6b365a27bd).
 
-- [`math\linear\glmc_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9034)
+- [`math\linear\glmc_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11725)
 
-  **Call shape [`glmc_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L9034):**
+  **Call shape [`glmc_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11725):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_addsub(input_a input_b input_dest)
@@ -2273,9 +2273,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a9ae7217f3ea68f).
 
-- [`math\linear\glmc_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17566)
+- [`math\linear\glmc_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15986)
 
-  **Call shape [`glmc_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L17566):**
+  **Call shape [`glmc_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15986):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_addsubs(input_a input_s input_dest)
@@ -2287,9 +2287,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_614f9db691f15b12).
 
-- [`math\linear\glmc_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17705)
+- [`math\linear\glmc_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15958)
 
-  **Call shape [`glmc_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L17705):**
+  **Call shape [`glmc_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15958):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_clamp(input_v input_minVal input_maxVal)
@@ -2301,9 +2301,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb127e570c3cdf3e).
 
-- [`math\linear\glmc_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L9248)
+- [`math\linear\glmc_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11939)
 
-  **Call shape [`glmc_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L9248):**
+  **Call shape [`glmc_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11939):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_copy(input_a input_dest)
@@ -2315,9 +2315,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c90df8eb8f464b1).
 
-- [`math\linear\glmc_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9266)
+- [`math\linear\glmc_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11957)
 
-  **Call shape [`glmc_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L9266):**
+  **Call shape [`glmc_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11957):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_distance(input_a input_b)
@@ -2329,9 +2329,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4522a13add486dbb).
 
-- [`math\linear\glmc_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9285)
+- [`math\linear\glmc_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11976)
 
-  **Call shape [`glmc_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L9285):**
+  **Call shape [`glmc_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11976):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_distance2(input_a input_b)
@@ -2343,9 +2343,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fad8944a682d792d).
 
-- [`math\linear\glmc_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9041)
+- [`math\linear\glmc_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11732)
 
-  **Call shape [`glmc_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L9041):**
+  **Call shape [`glmc_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11732):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_maxadd(input_a input_b input_dest)
@@ -2357,9 +2357,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a6e1dd664e13fcd0).
 
-- [`math\linear\glmc_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9048)
+- [`math\linear\glmc_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11739)
 
-  **Call shape [`glmc_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L9048):**
+  **Call shape [`glmc_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11739):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_maxsub(input_a input_b input_dest)
@@ -2371,9 +2371,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f7817c3c703aa7ef).
 
-- [`math\linear\glmc_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9055)
+- [`math\linear\glmc_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11746)
 
-  **Call shape [`glmc_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L9055):**
+  **Call shape [`glmc_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11746):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_maxv(input_a input_b input_dest)
@@ -2385,9 +2385,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c49201ae03a05c30).
 
-- [`math\linear\glmc_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9062)
+- [`math\linear\glmc_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11753)
 
-  **Call shape [`glmc_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L9062):**
+  **Call shape [`glmc_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11753):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_minadd(input_a input_b input_dest)
@@ -2399,9 +2399,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_418497449a5a38d2).
 
-- [`math\linear\glmc_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9069)
+- [`math\linear\glmc_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11760)
 
-  **Call shape [`glmc_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L9069):**
+  **Call shape [`glmc_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11760):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_minsub(input_a input_b input_dest)
@@ -2413,9 +2413,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_864f2d962c6beb8d).
 
-- [`math\linear\glmc_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9076)
+- [`math\linear\glmc_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11767)
 
-  **Call shape [`glmc_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L9076):**
+  **Call shape [`glmc_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11767):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_minv(input_a input_b input_dest)
@@ -2427,9 +2427,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3565a6ad25ad59ff).
 
-- [`math\linear\glmc_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9083)
+- [`math\linear\glmc_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11774)
 
-  **Call shape [`glmc_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L9083):**
+  **Call shape [`glmc_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11774):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_mul(input_a input_b input_dest)
@@ -2441,9 +2441,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4cade4ea3c759903).
 
-- [`math\linear\glmc_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9090)
+- [`math\linear\glmc_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11781)
 
-  **Call shape [`glmc_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L9090):**
+  **Call shape [`glmc_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11781):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_muladd(input_a input_b input_dest)
@@ -2455,9 +2455,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_88dbfe435a6f20b4).
 
-- [`math\linear\glmc_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17573)
+- [`math\linear\glmc_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15993)
 
-  **Call shape [`glmc_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L17573):**
+  **Call shape [`glmc_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15993):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_muladds(input_a input_s input_dest)
@@ -2469,9 +2469,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87cfb58129fc5239).
 
-- [`math\linear\glmc_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9097)
+- [`math\linear\glmc_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11788)
 
-  **Call shape [`glmc_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L9097):**
+  **Call shape [`glmc_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11788):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_mulsub(input_a input_b input_dest)
@@ -2483,9 +2483,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b4936d8c663a8328).
 
-- [`math\linear\glmc_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17580)
+- [`math\linear\glmc_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16000)
 
-  **Call shape [`glmc_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L17580):**
+  **Call shape [`glmc_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L16000):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_mulsubs(input_a input_s input_dest)
@@ -2497,9 +2497,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e8a5cdbbd0d1469).
 
-- [`math\linear\glmc_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L9318)
+- [`math\linear\glmc_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L12009)
 
-  **Call shape [`glmc_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L9318):**
+  **Call shape [`glmc_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L12009):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_one(input_v)
@@ -2511,9 +2511,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a16091969862dda3).
 
-- [`math\linear\glmc_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17661)
+- [`math\linear\glmc_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16081)
 
-  **Call shape [`glmc_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L17661):**
+  **Call shape [`glmc_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L16081):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_scale(input_v input_s input_dest)
@@ -2525,9 +2525,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d813951daf31790a).
 
-- [`math\linear\glmc_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9104)
+- [`math\linear\glmc_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11795)
 
-  **Call shape [`glmc_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L9104):**
+  **Call shape [`glmc_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11795):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_sub(input_a input_b input_dest)
@@ -2539,9 +2539,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81348f32155f6576).
 
-- [`math\linear\glmc_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9111)
+- [`math\linear\glmc_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11802)
 
-  **Call shape [`glmc_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L9111):**
+  **Call shape [`glmc_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11802):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_subadd(input_a input_b input_dest)
@@ -2553,9 +2553,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f9d3640db81003a9).
 
-- [`math\linear\glmc_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17587)
+- [`math\linear\glmc_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16007)
 
-  **Call shape [`glmc_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L17587):**
+  **Call shape [`glmc_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L16007):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_subadds(input_a input_s input_dest)
@@ -2567,9 +2567,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a4e60a0e34b8751).
 
-- [`math\linear\glmc_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17668)
+- [`math\linear\glmc_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16088)
 
-  **Call shape [`glmc_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L17668):**
+  **Call shape [`glmc_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L16088):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_subs(input_v input_s input_dest)
@@ -2581,9 +2581,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b640f0726a4b9a1d).
 
-- [`math\linear\glmc_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9118)
+- [`math\linear\glmc_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11809)
 
-  **Call shape [`glmc_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L9118):**
+  **Call shape [`glmc_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11809):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_subsub(input_a input_b input_dest)
@@ -2595,9 +2595,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a75214a68e984407).
 
-- [`math\linear\glmc_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17594)
+- [`math\linear\glmc_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16014)
 
-  **Call shape [`glmc_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L17594):**
+  **Call shape [`glmc_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L16014):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_subsubs(input_a input_s input_dest)
@@ -2609,9 +2609,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_344bf07e22e40624).
 
-- [`math\linear\glmc_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L9323)
+- [`math\linear\glmc_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L12014)
 
-  **Call shape [`glmc_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L9323):**
+  **Call shape [`glmc_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L12014):**
 
   ```lm2
   math\linear\cglm\glmc_ivec4_zero(input_v)
@@ -2635,9 +2635,9 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta`, `angle` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\glmc_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L11894)
+- [`math\linear\glmc_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25817)
 
-  **Call shape [`glmc_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L11894):**
+  **Call shape [`glmc_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L25817):**
 
   ```lm2
   math\linear\cglm\glmc_perlin_vec2(input_point)
@@ -2649,9 +2649,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f81ffb214847ae2b).
 
-- [`math\linear\glmc_vec2`](../../docs/core_catalog/bindings/math.lm2#L17822)
+- [`math\linear\glmc_vec2`](../../docs/core_catalog/bindings/math.lm2#L14873)
 
-  **Call shape [`glmc_vec2`](../../docs/core_catalog/bindings/math.lm2#L17822):**
+  **Call shape [`glmc_vec2`](../../docs/core_catalog/bindings/math.lm2#L14873):**
 
   ```lm2
   math\linear\cglm\glmc_vec2(input_v input_dest)
@@ -2663,9 +2663,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c34cc367c21567f).
 
-- [`math\linear\glmc_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L11911)
+- [`math\linear\glmc_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25834)
 
-  **Call shape [`glmc_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L11911):**
+  **Call shape [`glmc_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L25834):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_abs(input_v input_dest)
@@ -2677,9 +2677,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2a05319e13d68044).
 
-- [`math\linear\glmc_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L11449)
+- [`math\linear\glmc_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25372)
 
-  **Call shape [`glmc_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L11449):**
+  **Call shape [`glmc_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L25372):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_add(input_a input_b input_dest)
@@ -2691,9 +2691,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2fd38ae187f5663e).
 
-- [`math\linear\glmc_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L11456)
+- [`math\linear\glmc_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25379)
 
-  **Call shape [`glmc_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L11456):**
+  **Call shape [`glmc_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L25379):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_addadd(input_a input_b input_dest)
@@ -2705,9 +2705,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5e92c438a92e0d4).
 
-- [`math\linear\glmc_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23206)
+- [`math\linear\glmc_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20575)
 
-  **Call shape [`glmc_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L23206):**
+  **Call shape [`glmc_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L20575):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_adds(input_v input_s input_dest)
@@ -2719,9 +2719,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74bbd3a26d4a44a1).
 
-- [`math\linear\glmc_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L11463)
+- [`math\linear\glmc_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25386)
 
-  **Call shape [`glmc_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L11463):**
+  **Call shape [`glmc_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L25386):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_addsub(input_a input_b input_dest)
@@ -2733,9 +2733,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3913b4c3806e8efa).
 
-- [`math\linear\glmc_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L11470)
+- [`math\linear\glmc_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25393)
 
-  **Call shape [`glmc_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L11470):**
+  **Call shape [`glmc_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L25393):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_center(input_a input_b input_dest)
@@ -2747,9 +2747,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e211504239fccafd).
 
-- [`math\linear\glmc_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23302)
+- [`math\linear\glmc_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20479)
 
-  **Call shape [`glmc_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L23302):**
+  **Call shape [`glmc_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L20479):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_clamp(input_v input_minval input_maxval)
@@ -2761,9 +2761,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f7cd18e464e63f4).
 
-- [`math\linear\glmc_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L11737)
+- [`math\linear\glmc_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25660)
 
-  **Call shape [`glmc_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L11737):**
+  **Call shape [`glmc_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L25660):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_complex_conjugate(input_a input_dest)
@@ -2775,9 +2775,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a225652db4f68d2).
 
-- [`math\linear\glmc_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L11477)
+- [`math\linear\glmc_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25400)
 
-  **Call shape [`glmc_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L11477):**
+  **Call shape [`glmc_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L25400):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_complex_div(input_a input_b input_dest)
@@ -2789,9 +2789,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4518f75d83fb3edf).
 
-- [`math\linear\glmc_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L11484)
+- [`math\linear\glmc_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25407)
 
-  **Call shape [`glmc_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L11484):**
+  **Call shape [`glmc_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L25407):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_complex_mul(input_a input_b input_dest)
@@ -2803,9 +2803,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2852f235d3b70fd6).
 
-- [`math\linear\glmc_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L11743)
+- [`math\linear\glmc_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L25666)
 
-  **Call shape [`glmc_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L11743):**
+  **Call shape [`glmc_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L25666):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_copy(input_a input_dest)
@@ -2817,9 +2817,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fc16b3e07fc39a9b).
 
-- [`math\linear\glmc_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L11798)
+- [`math\linear\glmc_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25710)
 
-  **Call shape [`glmc_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L11798):**
+  **Call shape [`glmc_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L25710):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_cross(input_a input_b)
@@ -2831,9 +2831,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_121f0363d438f6f3).
 
-- [`math\linear\glmc_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L11804)
+- [`math\linear\glmc_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25716)
 
-  **Call shape [`glmc_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L11804):**
+  **Call shape [`glmc_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L25716):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_distance(input_a input_b)
@@ -2845,9 +2845,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6882403304de91a8).
 
-- [`math\linear\glmc_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L11810)
+- [`math\linear\glmc_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25722)
 
-  **Call shape [`glmc_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L11810):**
+  **Call shape [`glmc_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L25722):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_distance2(input_a input_b)
@@ -2859,9 +2859,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_759c65595ad584f8).
 
-- [`math\linear\glmc_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L11491)
+- [`math\linear\glmc_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25414)
 
-  **Call shape [`glmc_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L11491):**
+  **Call shape [`glmc_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L25414):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_div(input_a input_b input_dest)
@@ -2873,9 +2873,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3c36fcda683ce77f).
 
-- [`math\linear\glmc_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23213)
+- [`math\linear\glmc_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20582)
 
-  **Call shape [`glmc_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L23213):**
+  **Call shape [`glmc_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L20582):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_divs(input_v input_s input_dest)
@@ -2887,9 +2887,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_97b8af3e6854c6c1).
 
-- [`math\linear\glmc_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L11816)
+- [`math\linear\glmc_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25728)
 
-  **Call shape [`glmc_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L11816):**
+  **Call shape [`glmc_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L25728):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_dot(input_a input_b)
@@ -2901,9 +2901,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a3acce88a41dbd1).
 
-- [`math\linear\glmc_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23101)
+- [`math\linear\glmc_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20449)
 
-  **Call shape [`glmc_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L23101):**
+  **Call shape [`glmc_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L20449):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_eq(input_v input_val)
@@ -2915,9 +2915,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e47bcd0f6d7fcf0).
 
-- [`math\linear\glmc_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L11787)
+- [`math\linear\glmc_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25771)
 
-  **Call shape [`glmc_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L11787):**
+  **Call shape [`glmc_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L25771):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_eqv(input_a input_b)
@@ -2929,9 +2929,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d2c5dedc608d6b0).
 
-- [`math\linear\glmc_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L23111)
+- [`math\linear\glmc_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L20459)
 
-  **Call shape [`glmc_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L23111):**
+  **Call shape [`glmc_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L20459):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_fill(input_v input_val)
@@ -2943,9 +2943,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f8b21a25ccfacd10).
 
-- [`math\linear\glmc_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L11917)
+- [`math\linear\glmc_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25840)
 
-  **Call shape [`glmc_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L11917):**
+  **Call shape [`glmc_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L25840):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_floor(input_v input_dest)
@@ -2957,9 +2957,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_02490a3f4aaa6185).
 
-- [`math\linear\glmc_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L11923)
+- [`math\linear\glmc_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25846)
 
-  **Call shape [`glmc_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L11923):**
+  **Call shape [`glmc_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L25846):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_fract(input_v input_dest)
@@ -2971,9 +2971,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9cf4a89d71ad2b1b).
 
-- [`math\linear\glmc_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23029)
+- [`math\linear\glmc_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20717)
 
-  **Call shape [`glmc_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L23029):**
+  **Call shape [`glmc_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L20717):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_lerp(input_from input_to input_t input_dest)
@@ -2985,9 +2985,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79c08a76d785325a).
 
-- [`math\linear\glmc_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L18218)
+- [`math\linear\glmc_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L13891)
 
-  **Call shape [`glmc_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L18218):**
+  **Call shape [`glmc_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L13891):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_make(input_src input_dest)
@@ -2999,9 +2999,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4e00c95d7519d9de).
 
-- [`math\linear\glmc_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11498)
+- [`math\linear\glmc_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25421)
 
-  **Call shape [`glmc_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11498):**
+  **Call shape [`glmc_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25421):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_maxadd(input_a input_b input_dest)
@@ -3013,9 +3013,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_177a3b6e1ec05b6d).
 
-- [`math\linear\glmc_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11505)
+- [`math\linear\glmc_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25428)
 
-  **Call shape [`glmc_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11505):**
+  **Call shape [`glmc_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25428):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_maxsub(input_a input_b input_dest)
@@ -3027,9 +3027,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3103f2df07b1c82a).
 
-- [`math\linear\glmc_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L11512)
+- [`math\linear\glmc_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25435)
 
-  **Call shape [`glmc_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L11512):**
+  **Call shape [`glmc_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L25435):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_maxv(input_a input_b input_dest)
@@ -3041,9 +3041,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dcad1a3e98cce583).
 
-- [`math\linear\glmc_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L11519)
+- [`math\linear\glmc_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25442)
 
-  **Call shape [`glmc_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L11519):**
+  **Call shape [`glmc_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L25442):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_minadd(input_a input_b input_dest)
@@ -3055,9 +3055,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13246bbd7b6fcaae).
 
-- [`math\linear\glmc_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L11526)
+- [`math\linear\glmc_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25449)
 
-  **Call shape [`glmc_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L11526):**
+  **Call shape [`glmc_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L25449):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_minsub(input_a input_b input_dest)
@@ -3069,9 +3069,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f131d32f6c00ef39).
 
-- [`math\linear\glmc_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L11533)
+- [`math\linear\glmc_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25456)
 
-  **Call shape [`glmc_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L11533):**
+  **Call shape [`glmc_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L25456):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_minv(input_a input_b input_dest)
@@ -3083,9 +3083,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8a4a4987e816e0e6).
 
-- [`math\linear\glmc_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23220)
+- [`math\linear\glmc_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20589)
 
-  **Call shape [`glmc_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L23220):**
+  **Call shape [`glmc_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L20589):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_mods(input_v input_s input_dest)
@@ -3097,9 +3097,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d8644d7ef1471dc).
 
-- [`math\linear\glmc_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L11540)
+- [`math\linear\glmc_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25463)
 
-  **Call shape [`glmc_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L11540):**
+  **Call shape [`glmc_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L25463):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_mul(input_a input_b input_dest)
@@ -3111,9 +3111,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45dc4ffd4678f7dc).
 
-- [`math\linear\glmc_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L11547)
+- [`math\linear\glmc_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25470)
 
-  **Call shape [`glmc_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L11547):**
+  **Call shape [`glmc_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L25470):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_muladd(input_a input_b input_dest)
@@ -3125,9 +3125,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e58b9179cc872d1b).
 
-- [`math\linear\glmc_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23131)
+- [`math\linear\glmc_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20500)
 
-  **Call shape [`glmc_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L23131):**
+  **Call shape [`glmc_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L20500):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_muladds(input_a input_s input_dest)
@@ -3139,9 +3139,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_285e016cadf3f276).
 
-- [`math\linear\glmc_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11554)
+- [`math\linear\glmc_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25477)
 
-  **Call shape [`glmc_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11554):**
+  **Call shape [`glmc_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25477):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_mulsub(input_a input_b input_dest)
@@ -3153,9 +3153,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4292f767c8ad20c0).
 
-- [`math\linear\glmc_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23138)
+- [`math\linear\glmc_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20507)
 
-  **Call shape [`glmc_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L23138):**
+  **Call shape [`glmc_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20507):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_mulsubs(input_a input_s input_dest)
@@ -3167,9 +3167,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5d9fb0cb38fab667).
 
-- [`math\linear\glmc_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12073)
+- [`math\linear\glmc_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L25996)
 
-  **Call shape [`glmc_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L12073):**
+  **Call shape [`glmc_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L25996):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_negate(input_v)
@@ -3181,9 +3181,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e07caee11c52755).
 
-- [`math\linear\glmc_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L11929)
+- [`math\linear\glmc_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L25852)
 
-  **Call shape [`glmc_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L11929):**
+  **Call shape [`glmc_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L25852):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_negate_to(input_v input_dest)
@@ -3195,9 +3195,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7ff280480b619ec).
 
-- [`math\linear\glmc_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12041)
+- [`math\linear\glmc_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L25964)
 
-  **Call shape [`glmc_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L12041):**
+  **Call shape [`glmc_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L25964):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_norm(input_v)
@@ -3209,9 +3209,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf04c6fccce28728).
 
-- [`math\linear\glmc_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12046)
+- [`math\linear\glmc_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25969)
 
-  **Call shape [`glmc_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L12046):**
+  **Call shape [`glmc_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L25969):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_norm2(input_v)
@@ -3223,9 +3223,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a6a39aea6a47222).
 
-- [`math\linear\glmc_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12078)
+- [`math\linear\glmc_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26001)
 
-  **Call shape [`glmc_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L12078):**
+  **Call shape [`glmc_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L26001):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_normalize(input_v)
@@ -3237,9 +3237,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6896f2647298d69e).
 
-- [`math\linear\glmc_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L11935)
+- [`math\linear\glmc_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25858)
 
-  **Call shape [`glmc_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L11935):**
+  **Call shape [`glmc_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25858):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_normalize_to(input_v input_dest)
@@ -3251,9 +3251,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_465f3aab8b91a80a).
 
-- [`math\linear\glmc_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L12083)
+- [`math\linear\glmc_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L26006)
 
-  **Call shape [`glmc_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L12083):**
+  **Call shape [`glmc_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L26006):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_one(input_v)
@@ -3265,9 +3265,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fbe942fb33385d46).
 
-- [`math\linear\glmc_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L11996)
+- [`math\linear\glmc_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25919)
 
-  **Call shape [`glmc_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L11996):**
+  **Call shape [`glmc_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L25919):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_reflect(input_v input_n input_dest)
@@ -3279,9 +3279,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1f4c9bc1889cd59).
 
-- [`math\linear\glmc_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23070)
+- [`math\linear\glmc_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20758)
 
-  **Call shape [`glmc_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L23070):**
+  **Call shape [`glmc_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L20758):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_refract(input_v input_n input_eta input_dest)
@@ -3293,9 +3293,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_41fc7240a42f49c9).
 
-- [`math\linear\glmc_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23186)
+- [`math\linear\glmc_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20555)
 
-  **Call shape [`glmc_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L23186):**
+  **Call shape [`glmc_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L20555):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_rotate(input_v input_angle input_dest)
@@ -3307,9 +3307,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2527410e40a329fd).
 
-- [`math\linear\glmc_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23227)
+- [`math\linear\glmc_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20596)
 
-  **Call shape [`glmc_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L23227):**
+  **Call shape [`glmc_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L20596):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_scale(input_v input_s input_dest)
@@ -3321,9 +3321,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a9f22638e04e7272).
 
-- [`math\linear\glmc_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23234)
+- [`math\linear\glmc_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20603)
 
-  **Call shape [`glmc_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L23234):**
+  **Call shape [`glmc_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20603):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_scale_as(input_v input_s input_dest)
@@ -3335,9 +3335,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bcdc3f07846052a6).
 
-- [`math\linear\glmc_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L11877)
+- [`math\linear\glmc_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25800)
 
-  **Call shape [`glmc_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L11877):**
+  **Call shape [`glmc_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L25800):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_step(input_edge input_x input_dest)
@@ -3349,9 +3349,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28b6b0ccbd1b62b8).
 
-- [`math\linear\glmc_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23166)
+- [`math\linear\glmc_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20535)
 
-  **Call shape [`glmc_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L23166):**
+  **Call shape [`glmc_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L20535):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_stepr(input_edge input_x input_dest)
@@ -3363,9 +3363,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_52753903f860bfbf).
 
-- [`math\linear\glmc_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26834)
+- [`math\linear\glmc_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14893)
 
-  **Call shape [`glmc_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L26834):**
+  **Call shape [`glmc_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L14893):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_steps(input_edge input_x input_dest)
@@ -3377,9 +3377,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da6384c760edf75e).
 
-- [`math\linear\glmc_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L11561)
+- [`math\linear\glmc_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25484)
 
-  **Call shape [`glmc_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L11561):**
+  **Call shape [`glmc_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L25484):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_sub(input_a input_b input_dest)
@@ -3391,9 +3391,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9fcfda3e5ce8299).
 
-- [`math\linear\glmc_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L11568)
+- [`math\linear\glmc_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25491)
 
-  **Call shape [`glmc_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L11568):**
+  **Call shape [`glmc_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L25491):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_subadd(input_a input_b input_dest)
@@ -3405,9 +3405,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5548eb5a1184f7d7).
 
-- [`math\linear\glmc_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23241)
+- [`math\linear\glmc_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20610)
 
-  **Call shape [`glmc_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L23241):**
+  **Call shape [`glmc_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L20610):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_subs(input_v input_s input_dest)
@@ -3419,9 +3419,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f026e57d76d087d).
 
-- [`math\linear\glmc_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L11575)
+- [`math\linear\glmc_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25498)
 
-  **Call shape [`glmc_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L11575):**
+  **Call shape [`glmc_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L25498):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_subsub(input_a input_b input_dest)
@@ -3433,9 +3433,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4a32e44ac1a8c59f).
 
-- [`math\linear\glmc_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L11858)
+- [`math\linear\glmc_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L25781)
 
-  **Call shape [`glmc_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L11858):**
+  **Call shape [`glmc_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L25781):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_swap(input_a input_b)
@@ -3447,9 +3447,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2d3be265221bb1f).
 
-- [`math\linear\glmc_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23323)
+- [`math\linear\glmc_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20671)
 
-  **Call shape [`glmc_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L23323):**
+  **Call shape [`glmc_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20671):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_swizzle(input_v input_mask input_dest)
@@ -3461,9 +3461,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8fefd0d0a0efe700).
 
-- [`math\linear\glmc_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L12088)
+- [`math\linear\glmc_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L26011)
 
-  **Call shape [`glmc_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L12088):**
+  **Call shape [`glmc_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L26011):**
 
   ```lm2
   math\linear\cglm\glmc_vec2_zero(input_v)
@@ -3486,9 +3486,9 @@ Vector components, arithmetic, norms, directions and products.
 | `from`, `to`, `t` | Interpolation endpoints and parameter `t`; `edge`, `edge0`, `edge1` specify `step`/`smoothstep` thresholds. |
 | `n`, `eta` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 
-- [`math\linear\glmc_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L12999)
+- [`math\linear\glmc_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27168)
 
-  **Call shape [`glmc_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L12999):**
+  **Call shape [`glmc_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L27168):**
 
   ```lm2
   math\linear\cglm\glmc_perlin_vec3(input_point)
@@ -3500,11 +3500,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6642a6691b4c2a2d).
 
-- [`math\linear\glmc_vec3`](../../docs/core_catalog/bindings/math.lm2#L25511)
+- [`math\linear\glmc_vec3`](../../docs/core_catalog/bindings/math.lm2#L23925)
 
   DEPRECATED! use _copy, _ucopy versions
 
-  **Call shape [`glmc_vec3`](../../docs/core_catalog/bindings/math.lm2#L25511):**
+  **Call shape [`glmc_vec3`](../../docs/core_catalog/bindings/math.lm2#L23925):**
 
   ```lm2
   math\linear\cglm\glmc_vec3(input_v4 input_dest)
@@ -3516,9 +3516,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ac327a0b915f1933).
 
-- [`math\linear\glmc_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13026)
+- [`math\linear\glmc_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27195)
 
-  **Call shape [`glmc_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L13026):**
+  **Call shape [`glmc_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L27195):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_abs(input_v input_dest)
@@ -3530,9 +3530,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_65d1c8d20041d55f).
 
-- [`math\linear\glmc_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L12471)
+- [`math\linear\glmc_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L26640)
 
-  **Call shape [`glmc_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L12471):**
+  **Call shape [`glmc_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L26640):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_add(input_a input_b input_dest)
@@ -3544,9 +3544,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d847aae4f1daf17).
 
-- [`math\linear\glmc_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L12478)
+- [`math\linear\glmc_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26647)
 
-  **Call shape [`glmc_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L12478):**
+  **Call shape [`glmc_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L26647):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_addadd(input_a input_b input_dest)
@@ -3558,9 +3558,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3ae07b7a47dc64ac).
 
-- [`math\linear\glmc_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L24829)
+- [`math\linear\glmc_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L21578)
 
-  **Call shape [`glmc_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L24829):**
+  **Call shape [`glmc_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L21578):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_adds(input_v input_s input_dest)
@@ -3572,9 +3572,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e63b18f88d71543).
 
-- [`math\linear\glmc_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L12485)
+- [`math\linear\glmc_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L26654)
 
-  **Call shape [`glmc_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L12485):**
+  **Call shape [`glmc_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L26654):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_addsub(input_a input_b input_dest)
@@ -3586,9 +3586,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_151bb76620a6e032).
 
-- [`math\linear\glmc_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L12829)
+- [`math\linear\glmc_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L26981)
 
-  **Call shape [`glmc_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L12829):**
+  **Call shape [`glmc_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L26981):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_angle(input_a input_b)
@@ -3600,9 +3600,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6749051c4c1c305f).
 
-- [`math\linear\glmc_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26865)
+- [`math\linear\glmc_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14926)
 
-  **Call shape [`glmc_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L26865):**
+  **Call shape [`glmc_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14926):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_broadcast(input_val input_d)
@@ -3614,9 +3614,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1499a4d0efe2aac4).
 
-- [`math\linear\glmc_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L12492)
+- [`math\linear\glmc_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L26661)
 
-  **Call shape [`glmc_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L12492):**
+  **Call shape [`glmc_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L26661):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_center(input_a input_b input_dest)
@@ -3628,9 +3628,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10707de985e714e2).
 
-- [`math\linear\glmc_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L24940)
+- [`math\linear\glmc_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L21475)
 
-  **Call shape [`glmc_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L24940):**
+  **Call shape [`glmc_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L21475):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_clamp(input_v input_minVal input_maxVal)
@@ -3642,9 +3642,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_43c023c0de2f1eef).
 
-- [`math\linear\glmc_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L12767)
+- [`math\linear\glmc_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L26936)
 
-  **Call shape [`glmc_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L12767):**
+  **Call shape [`glmc_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L26936):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_copy(input_a input_dest)
@@ -3656,9 +3656,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_096ede779d6b6e99).
 
-- [`math\linear\glmc_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L12499)
+- [`math\linear\glmc_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L26668)
 
-  **Call shape [`glmc_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L12499):**
+  **Call shape [`glmc_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L26668):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_cross(input_a input_b input_dest)
@@ -3670,9 +3670,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_705c7076bc863a23).
 
-- [`math\linear\glmc_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L12506)
+- [`math\linear\glmc_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L26675)
 
-  **Call shape [`glmc_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L12506):**
+  **Call shape [`glmc_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L26675):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_crossn(input_a input_b input_dest)
@@ -3684,9 +3684,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_73db2624c40f0eb5).
 
-- [`math\linear\glmc_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L12835)
+- [`math\linear\glmc_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L26987)
 
-  **Call shape [`glmc_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L12835):**
+  **Call shape [`glmc_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L26987):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_distance(input_a input_b)
@@ -3698,9 +3698,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5ff0d162e217b91).
 
-- [`math\linear\glmc_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L12841)
+- [`math\linear\glmc_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L26993)
 
-  **Call shape [`glmc_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L12841):**
+  **Call shape [`glmc_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L26993):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_distance2(input_a input_b)
@@ -3712,9 +3712,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3145226fd4929151).
 
-- [`math\linear\glmc_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L12513)
+- [`math\linear\glmc_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L26682)
 
-  **Call shape [`glmc_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L12513):**
+  **Call shape [`glmc_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L26682):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_div(input_a input_b input_dest)
@@ -3726,9 +3726,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_36ebd3ce53563a94).
 
-- [`math\linear\glmc_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L24747)
+- [`math\linear\glmc_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L21496)
 
-  **Call shape [`glmc_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L24747):**
+  **Call shape [`glmc_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L21496):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_divs(input_a input_s input_dest)
@@ -3740,9 +3740,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_659ab190f4f39d1b).
 
-- [`math\linear\glmc_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L12847)
+- [`math\linear\glmc_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L26999)
 
-  **Call shape [`glmc_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L12847):**
+  **Call shape [`glmc_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L26999):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_dot(input_a input_b)
@@ -3754,9 +3754,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e856fe4de6ce11ca).
 
-- [`math\linear\glmc_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L24711)
+- [`math\linear\glmc_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L21439)
 
-  **Call shape [`glmc_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L24711):**
+  **Call shape [`glmc_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L21439):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_eq(input_v input_val)
@@ -3768,9 +3768,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a05000f42cdedbee).
 
-- [`math\linear\glmc_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L13188)
+- [`math\linear\glmc_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27446)
 
-  **Call shape [`glmc_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L13188):**
+  **Call shape [`glmc_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27446):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_eq_all(input_v)
@@ -3782,9 +3782,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb2862a738924bc3).
 
-- [`math\linear\glmc_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L24717)
+- [`math\linear\glmc_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L21445)
 
-  **Call shape [`glmc_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L24717):**
+  **Call shape [`glmc_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L21445):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_eq_eps(input_v input_val)
@@ -3796,9 +3796,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b63c3491eb4de765).
 
-- [`math\linear\glmc_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L12804)
+- [`math\linear\glmc_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L27042)
 
-  **Call shape [`glmc_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L12804):**
+  **Call shape [`glmc_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L27042):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_eqv(input_a input_b)
@@ -3810,9 +3810,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_efd2148980cdf431).
 
-- [`math\linear\glmc_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12810)
+- [`math\linear\glmc_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L27048)
 
-  **Call shape [`glmc_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L12810):**
+  **Call shape [`glmc_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L27048):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_eqv_eps(input_a input_b)
@@ -3824,9 +3824,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d12eb7c12a9af85f).
 
-- [`math\linear\glmc_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L12981)
+- [`math\linear\glmc_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27150)
 
-  **Call shape [`glmc_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L12981):**
+  **Call shape [`glmc_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L27150):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_faceforward(input_n input_v input_nref input_dest)
@@ -3838,9 +3838,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cfce1f564a87ada9).
 
-- [`math\linear\glmc_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L24727)
+- [`math\linear\glmc_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L21455)
 
-  **Call shape [`glmc_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L24727):**
+  **Call shape [`glmc_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L21455):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_fill(input_v input_val)
@@ -3852,9 +3852,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5eddaa5c909ebef).
 
-- [`math\linear\glmc_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13032)
+- [`math\linear\glmc_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27201)
 
-  **Call shape [`glmc_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L13032):**
+  **Call shape [`glmc_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L27201):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_floor(input_v input_dest)
@@ -3866,9 +3866,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4edc31563e7f30c8).
 
-- [`math\linear\glmc_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13038)
+- [`math\linear\glmc_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27207)
 
-  **Call shape [`glmc_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L13038):**
+  **Call shape [`glmc_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L27207):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_fract(input_v input_dest)
@@ -3880,9 +3880,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b2aa2f90b48038b).
 
-- [`math\linear\glmc_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L13223)
+- [`math\linear\glmc_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27357)
 
-  **Call shape [`glmc_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L13223):**
+  **Call shape [`glmc_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L27357):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_hadd(input_v)
@@ -3894,9 +3894,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_de5e15eed9795671).
 
-- [`math\linear\glmc_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L13193)
+- [`math\linear\glmc_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27451)
 
-  **Call shape [`glmc_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L13193):**
+  **Call shape [`glmc_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L27451):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_isinf(input_v)
@@ -3908,9 +3908,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ddcd44c1147808d1).
 
-- [`math\linear\glmc_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L13198)
+- [`math\linear\glmc_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27456)
 
-  **Call shape [`glmc_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L13198):**
+  **Call shape [`glmc_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L27456):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_isnan(input_v)
@@ -3922,9 +3922,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a5718397d897000).
 
-- [`math\linear\glmc_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13203)
+- [`math\linear\glmc_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27461)
 
-  **Call shape [`glmc_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L13203):**
+  **Call shape [`glmc_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27461):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_isvalid(input_v)
@@ -3936,9 +3936,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee6db4513f138ded).
 
-- [`math\linear\glmc_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L24343)
+- [`math\linear\glmc_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22041)
 
-  **Call shape [`glmc_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L24343):**
+  **Call shape [`glmc_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L22041):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_lerp(input_from input_to input_t input_dest)
@@ -3950,9 +3950,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a10f41f9ee9214c).
 
-- [`math\linear\glmc_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24351)
+- [`math\linear\glmc_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22049)
 
-  **Call shape [`glmc_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L24351):**
+  **Call shape [`glmc_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L22049):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_lerpc(input_from input_to input_t input_dest)
@@ -3964,9 +3964,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c7cc8a72d4d7d21).
 
-- [`math\linear\glmc_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L18236)
+- [`math\linear\glmc_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L13909)
 
-  **Call shape [`glmc_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L18236):**
+  **Call shape [`glmc_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L13909):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_make(input_src input_dest)
@@ -3978,9 +3978,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99281e33b951065a).
 
-- [`math\linear\glmc_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L13228)
+- [`math\linear\glmc_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27362)
 
-  **Call shape [`glmc_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L13228):**
+  **Call shape [`glmc_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L27362):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_max(input_v)
@@ -3992,9 +3992,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_899390e1f47e17f8).
 
-- [`math\linear\glmc_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12520)
+- [`math\linear\glmc_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26689)
 
-  **Call shape [`glmc_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L12520):**
+  **Call shape [`glmc_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L26689):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_maxadd(input_a input_b input_dest)
@@ -4006,9 +4006,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_50cd869042e146a7).
 
-- [`math\linear\glmc_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12527)
+- [`math\linear\glmc_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26696)
 
-  **Call shape [`glmc_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L12527):**
+  **Call shape [`glmc_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L26696):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_maxsub(input_a input_b input_dest)
@@ -4020,9 +4020,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ce64f7e0fcd171f4).
 
-- [`math\linear\glmc_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L12534)
+- [`math\linear\glmc_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L26703)
 
-  **Call shape [`glmc_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L12534):**
+  **Call shape [`glmc_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L26703):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_maxv(input_a input_b input_dest)
@@ -4034,9 +4034,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99fd04d46528114d).
 
-- [`math\linear\glmc_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L13233)
+- [`math\linear\glmc_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27367)
 
-  **Call shape [`glmc_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L13233):**
+  **Call shape [`glmc_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L27367):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_min(input_v)
@@ -4048,9 +4048,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66fa91a33fbef240).
 
-- [`math\linear\glmc_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L12541)
+- [`math\linear\glmc_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L26710)
 
-  **Call shape [`glmc_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L12541):**
+  **Call shape [`glmc_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L26710):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_minadd(input_a input_b input_dest)
@@ -4062,9 +4062,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e0075439ee60c37).
 
-- [`math\linear\glmc_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L12548)
+- [`math\linear\glmc_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L26717)
 
-  **Call shape [`glmc_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L12548):**
+  **Call shape [`glmc_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L26717):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_minsub(input_a input_b input_dest)
@@ -4076,9 +4076,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_026aa77dc64fd561).
 
-- [`math\linear\glmc_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L12555)
+- [`math\linear\glmc_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L26724)
 
-  **Call shape [`glmc_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L12555):**
+  **Call shape [`glmc_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L26724):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_minv(input_a input_b input_dest)
@@ -4090,9 +4090,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f7d602630bbd844a).
 
-- [`math\linear\glmc_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L24359)
+- [`math\linear\glmc_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22057)
 
-  **Call shape [`glmc_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L24359):**
+  **Call shape [`glmc_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L22057):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mix(input_from input_to input_t input_dest)
@@ -4104,9 +4104,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_274f88a16b9ec0ec).
 
-- [`math\linear\glmc_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L24367)
+- [`math\linear\glmc_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22065)
 
-  **Call shape [`glmc_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L24367):**
+  **Call shape [`glmc_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L22065):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mixc(input_from input_to input_t input_dest)
@@ -4118,9 +4118,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_38a29847a60fbaca).
 
-- [`math\linear\glmc_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L24836)
+- [`math\linear\glmc_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L21585)
 
-  **Call shape [`glmc_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L24836):**
+  **Call shape [`glmc_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L21585):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mods(input_v input_s input_dest)
@@ -4132,9 +4132,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c74f4a231dfe89ad).
 
-- [`math\linear\glmc_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L12916)
+- [`math\linear\glmc_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L27085)
 
-  **Call shape [`glmc_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L12916):**
+  **Call shape [`glmc_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L27085):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mul(input_a input_b input_d)
@@ -4146,9 +4146,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f33f5c31007f92a9).
 
-- [`math\linear\glmc_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L12562)
+- [`math\linear\glmc_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L26731)
 
-  **Call shape [`glmc_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L12562):**
+  **Call shape [`glmc_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L26731):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_muladd(input_a input_b input_dest)
@@ -4160,9 +4160,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25825a4de19e31f0).
 
-- [`math\linear\glmc_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L24754)
+- [`math\linear\glmc_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L21503)
 
-  **Call shape [`glmc_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L24754):**
+  **Call shape [`glmc_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L21503):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_muladds(input_a input_s input_dest)
@@ -4174,9 +4174,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ae4a7127413f7aa).
 
-- [`math\linear\glmc_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12569)
+- [`math\linear\glmc_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26738)
 
-  **Call shape [`glmc_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L12569):**
+  **Call shape [`glmc_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L26738):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mulsub(input_a input_b input_dest)
@@ -4188,9 +4188,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5480164ca865ad0).
 
-- [`math\linear\glmc_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L24761)
+- [`math\linear\glmc_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L21510)
 
-  **Call shape [`glmc_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L24761):**
+  **Call shape [`glmc_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L21510):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mulsubs(input_a input_s input_dest)
@@ -4202,11 +4202,11 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e94d1c9a2cae24d).
 
-- [`math\linear\glmc_vec3_mulv`](../../docs/core_catalog/bindings/math.lm2#L12924)
+- [`math\linear\glmc_vec3_mulv`](../../docs/core_catalog/bindings/math.lm2#L27093)
 
   ext
 
-  **Call shape [`glmc_vec3_mulv`](../../docs/core_catalog/bindings/math.lm2#L12924):**
+  **Call shape [`glmc_vec3_mulv`](../../docs/core_catalog/bindings/math.lm2#L27093):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_mulv(input_a input_b input_d)
@@ -4218,9 +4218,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53f6d801774f8f3a).
 
-- [`math\linear\glmc_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L13311)
+- [`math\linear\glmc_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27480)
 
-  **Call shape [`glmc_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L13311):**
+  **Call shape [`glmc_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L27480):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_negate(input_v)
@@ -4232,9 +4232,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_38673d1cc6ce16ce).
 
-- [`math\linear\glmc_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L13044)
+- [`math\linear\glmc_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L27213)
 
-  **Call shape [`glmc_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L13044):**
+  **Call shape [`glmc_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L27213):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_negate_to(input_v input_dest)
@@ -4246,9 +4246,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5bc4d6afe337f37c).
 
-- [`math\linear\glmc_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L13238)
+- [`math\linear\glmc_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27372)
 
-  **Call shape [`glmc_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L13238):**
+  **Call shape [`glmc_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L27372):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_norm(input_v)
@@ -4260,9 +4260,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee6435e0ba3646f0).
 
-- [`math\linear\glmc_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L13243)
+- [`math\linear\glmc_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27377)
 
-  **Call shape [`glmc_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L13243):**
+  **Call shape [`glmc_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L27377):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_norm2(input_v)
@@ -4274,9 +4274,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_49b6e4a532c46af1).
 
-- [`math\linear\glmc_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L13248)
+- [`math\linear\glmc_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27382)
 
-  **Call shape [`glmc_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L13248):**
+  **Call shape [`glmc_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L27382):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_norm_inf(input_v)
@@ -4288,9 +4288,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c7e90001bc13e89e).
 
-- [`math\linear\glmc_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L13253)
+- [`math\linear\glmc_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27387)
 
-  **Call shape [`glmc_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L13253):**
+  **Call shape [`glmc_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L27387):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_norm_one(input_v)
@@ -4302,9 +4302,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da5fdb761d6397c2).
 
-- [`math\linear\glmc_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L13316)
+- [`math\linear\glmc_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27485)
 
-  **Call shape [`glmc_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L13316):**
+  **Call shape [`glmc_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L27485):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_normalize(input_v)
@@ -4316,9 +4316,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_758e646e198dfb6f).
 
-- [`math\linear\glmc_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13050)
+- [`math\linear\glmc_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27219)
 
-  **Call shape [`glmc_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L13050):**
+  **Call shape [`glmc_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L27219):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_normalize_to(input_v input_dest)
@@ -4330,9 +4330,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b2beb2155d684ae5).
 
-- [`math\linear\glmc_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L13321)
+- [`math\linear\glmc_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27490)
 
-  **Call shape [`glmc_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L13321):**
+  **Call shape [`glmc_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L27490):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_one(input_v)
@@ -4344,9 +4344,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_949d7899a270f382).
 
-- [`math\linear\glmc_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L13056)
+- [`math\linear\glmc_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27225)
 
-  **Call shape [`glmc_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L13056):**
+  **Call shape [`glmc_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L27225):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_ortho(input_v input_dest)
@@ -4358,9 +4358,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_744e61acb02b38df).
 
-- [`math\linear\glmc_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23560)
+- [`math\linear\glmc_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L21402)
 
-  **Call shape [`glmc_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L23560):**
+  **Call shape [`glmc_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L21402):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_print(input_vec input_ostream)
@@ -4372,9 +4372,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f32bc75ded7dd989).
 
-- [`math\linear\glmc_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L12576)
+- [`math\linear\glmc_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L26745)
 
-  **Call shape [`glmc_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L12576):**
+  **Call shape [`glmc_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L26745):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_proj(input_a input_b input_dest)
@@ -4386,9 +4386,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5e084cfb0bf0027a).
 
-- [`math\linear\glmc_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L13143)
+- [`math\linear\glmc_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27312)
 
-  **Call shape [`glmc_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L13143):**
+  **Call shape [`glmc_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L27312):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_reflect(input_v input_n input_dest)
@@ -4400,9 +4400,9 @@ Vector components, arithmetic, norms, directions and products.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70c67ec459b62d8d).
 
-- [`math\linear\glmc_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L24492)
+- [`math\linear\glmc_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22190)
 
-  **Call shape [`glmc_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L24492):**
+  **Call shape [`glmc_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L22190):**
 
   ```lm2
   math\linear\cglm\glmc_vec3_refract(input_v input_n input_eta input_dest)

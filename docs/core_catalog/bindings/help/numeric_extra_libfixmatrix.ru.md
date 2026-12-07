@@ -13,11 +13,13 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
-| `a_stride` | `c.uint_fast8_t` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
-| `b_stride` | `c.uint_fast8_t` | — |
-| `n` | `c.uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | — |
+| `a_stride` | `uint_fast8_t` | — |
+| `b` | `@const_fix16_t` | — |
+| `b_stride` | `uint_fast8_t` | — |
+| `n` | `uint_fast8_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b , uint_fast8_t b_stride , uint_fast8_t n )
@@ -25,9 +27,9 @@ fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b
 
 Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fa16_dot`](../math.lm2#L30976):**
+**Форма вызова [`fa16_dot`](../math.lm2#L33532):**
 
 ```lm2
 math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
@@ -45,9 +47,11 @@ math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_fix16_t_8d04d60b42` | — |
-| `a_stride` | `c.uint_fast8_t` | — |
-| `n` | `c.uint_fast8_t` | — |
+| `a` | `@const_fix16_t` | — |
+| `a_stride` | `uint_fast8_t` | — |
+| `n` | `uint_fast8_t` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
@@ -57,9 +61,9 @@ fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
 
 Вычисляет норму вектора
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`fa16_norm`](../math.lm2#L30991):**
+**Форма вызова [`fa16_norm`](../math.lm2#L33547):**
 
 ```lm2
 math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
@@ -81,7 +85,7 @@ math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
 | `a` | `@@` | — |
 | `b` | `@@` | — |
 | `tmp` | `@` | — |
-| `size` | `unsigned` | — |
+| `size` | `uint` | — |
 
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
@@ -89,9 +93,9 @@ void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigne
 
 argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`fa16_unalias`](../math.lm2#L31010):**
+**Форма вызова [`fa16_unalias`](../math.lm2#L33513):**
 
 ```lm2
 math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
@@ -109,9 +113,9 @@ math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `a` | `@const_mf16` | — |
+| `b` | `@const_mf16` | — |
 
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -119,9 +123,9 @@ void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
 
 Кроме сложения и вычитания разрешены a = dest и b = dest.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_add`](../math.lm2#L31170):**
+**Форма вызова [`mf16_add`](../math.lm2#L33628):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
@@ -139,8 +143,8 @@ math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
 
 ```c
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
@@ -160,9 +164,9 @@ Dest и матрица могут иметь псевдонимы.
 *********************** Разложение Холецкого *
 ************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_cholesky`](../math.lm2#L31102):**
+**Форма вызова [`mf16_cholesky`](../math.lm2#L33579):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
@@ -180,17 +184,17 @@ math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `scalar` | `c.fix16_t` | — |
+| `dest` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
+| `scalar` | `fix16_t` | — |
 
 ```c
 void mf16_div_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_div_s`](../math.lm2#L31129):**
+**Форма вызова [`mf16_div_s`](../math.lm2#L33606):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
@@ -210,8 +214,8 @@ math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `value` | `c.fix16_t` | — |
+| `dest` | `@mf16` | — |
+| `value` | `fix16_t` | — |
 
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
@@ -224,9 +228,9 @@ function инициализации. Они ожидают, что количе�
 ************************* function инициализации *
 **************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_fill`](../math.lm2#L31083):**
+**Форма вызова [`mf16_fill`](../math.lm2#L33560):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_fill(input_dest input_value)
@@ -244,8 +248,8 @@ math\linear\libfixmatrix\mf16_fill(input_dest input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `value` | `c.fix16_t` | — |
+| `dest` | `@mf16` | — |
+| `value` | `fix16_t` | — |
 
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
@@ -253,9 +257,9 @@ void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
 
 Заполните диагональные записи заданным значением, а все остальное нулями и очистите статус ошибки.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_fill_diagonal`](../math.lm2#L31090):**
+**Форма вызова [`mf16_fill_diagonal`](../math.lm2#L33567):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
@@ -273,8 +277,8 @@ math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
 
 ```c
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
@@ -293,9 +297,9 @@ Dest и матрица могут иметь псевдонимы.
 ******************************** Нижнетреугольная обратная матрица *
 ********************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_invert_lt`](../math.lm2#L31109):**
+**Форма вызова [`mf16_invert_lt`](../math.lm2#L33586):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
@@ -313,9 +317,9 @@ math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `a` | `@const_mf16` | — |
+| `b` | `@const_mf16` | — |
 
 ```c
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
@@ -326,9 +330,9 @@ void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 ****************************** Операции между матрицами 2 *
 *******************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul`](../math.lm2#L31178):**
+**Форма вызова [`mf16_mul`](../math.lm2#L33636):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
@@ -346,9 +350,9 @@ math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `at` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `at` | `@const_mf16` | — |
+| `b` | `@const_mf16` | — |
 
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
@@ -356,9 +360,9 @@ void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
 
 Умножить транспонирование at на b
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_at`](../math.lm2#L31211):**
+**Форма вызова [`mf16_mul_at`](../math.lm2#L33669):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
@@ -376,9 +380,9 @@ math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `bt` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `a` | `@const_mf16` | — |
+| `bt` | `@const_mf16` | — |
 
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
@@ -386,9 +390,9 @@ void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
 
 Умножьте a с транспонированием bt
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_bt`](../math.lm2#L31198):**
+**Форма вызова [`mf16_mul_bt`](../math.lm2#L33656):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
@@ -406,9 +410,9 @@ math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `scalar` | `c.fix16_t` | — |
+| `dest` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
+| `scalar` | `fix16_t` | — |
 
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
@@ -416,9 +420,9 @@ void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 
 Операции над матрицей и скалярной матрицей и псевдонимом dest.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_mul_s`](../math.lm2#L31137):**
+**Форма вызова [`mf16_mul_s`](../math.lm2#L33614):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
@@ -436,9 +440,9 @@ math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@c.mf16` | — |
-| `r` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `q` | `@mf16` | — |
+| `r` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
 | `reorthogonalize` | `int` | — |
 
 ```c
@@ -459,9 +463,9 @@ QR-разложение матрицы
 
 В mf16_qr_decomposition q и матрица или, альтернативно, r и матрица могут быть псевдонимами, т.е. указывать на одну и ту же ячейку memory.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L31239):**
+**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L33716):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
@@ -479,10 +483,10 @@ math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `q` | `@const_mf16` | — |
+| `r` | `@const_mf16` | — |
+| `matrix` | `@const_mf16` | — |
 
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
@@ -490,9 +494,9 @@ void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * m
 
 Решение системы линейных уравнений Ax = b или, что то же самое, левого деления A\b с использованием QR-разложения. Матрица — это b, а x сохраняется в dest. Dest может иметь псевдоним с матрицей или q, но не с r. матрица может иметь несколько столбцов, которые затем решаются независимо. Если вы действительно хотите и думаете, что инвертировать матрицы — это хорошая идея, вы можете сделать это, передав идентификационную матрицу как 'matrix'.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_solve`](../math.lm2#L31156):**
+**Форма вызова [`mf16_solve`](../math.lm2#L33688):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
@@ -510,17 +514,17 @@ math\linear\libfixmatrix\mf16_solve(input_dest input_q input_r input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `a` | `@const_mf16` | — |
+| `b` | `@const_mf16` | — |
 
 ```c
 void mf16_sub ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_sub`](../math.lm2#L31185):**
+**Форма вызова [`mf16_sub`](../math.lm2#L33643):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
@@ -540,8 +544,8 @@ math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `dest` | `@mf16` | — |
+| `matrix` | `@const_mf16` | — |
 
 ```c
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
@@ -552,9 +556,9 @@ void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 ****************************** Операции над одной матрицей *
 *******************************
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`mf16_transpose`](../math.lm2#L31116):**
+**Форма вызова [`mf16_transpose`](../math.lm2#L33593):**
 
 ```lm2
 math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
@@ -572,10 +576,10 @@ math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | — |
-| `value` | `c.fix16_t` | — |
-| `width` | `c.uint_fast8_t` | — |
-| `decimals` | `c.uint_fast8_t` | — |
+| `stream` | `@FILE` | — |
+| `value` | `fix16_t` | — |
+| `width` | `uint_fast8_t` | — |
+| `decimals` | `uint_fast8_t` | — |
 
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
@@ -583,9 +587,9 @@ void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_f
 
 Все function print_*() имеют интерфейс, аналогичный fprintf().
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`print_fix16_t`](../math.lm2#L31026):**
+**Форма вызова [`print_fix16_t`](../math.lm2#L33450):**
 
 ```lm2
 math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
@@ -603,16 +607,16 @@ math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | — |
-| `matrix` | `c.lmx_numeric_extra_libfixmatrix_readonly_mf16_0391036358` | — |
+| `stream` | `@FILE` | — |
+| `matrix` | `@const_mf16` | — |
 
 ```c
 void print_mf16 ( FILE * stream , const mf16 * matrix )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`print_mf16`](../math.lm2#L31037):**
+**Форма вызова [`print_mf16`](../math.lm2#L33461):**
 
 ```lm2
 math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
@@ -632,16 +636,16 @@ math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | — |
-| `quat` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `stream` | `@FILE` | — |
+| `quat` | `@const_qf16` | — |
 
 ```c
 void print_qf16 ( FILE * stream , const qf16 * quat )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`print_qf16`](../math.lm2#L31048):**
+**Форма вызова [`print_qf16`](../math.lm2#L33472):**
 
 ```lm2
 math\linear\libfixmatrix\print_qf16(input_stream input_quat)
@@ -661,16 +665,16 @@ math\linear\libfixmatrix\print_qf16(input_stream input_quat)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | — |
-| `vector` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `stream` | `@FILE` | — |
+| `vector` | `@const_v2d` | — |
 
 ```c
 void print_v2d ( FILE * stream , const v2d * vector )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`print_v2d`](../math.lm2#L31059):**
+**Форма вызова [`print_v2d`](../math.lm2#L33483):**
 
 ```lm2
 math\linear\libfixmatrix\print_v2d(input_stream input_vector)
@@ -690,16 +694,16 @@ math\linear\libfixmatrix\print_v2d(input_stream input_vector)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `stream` | `@c.FILE` | — |
-| `vector` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `stream` | `@FILE` | — |
+| `vector` | `@const_v3d` | — |
 
 ```c
 void print_v3d ( FILE * stream , const v3d * vector )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`print_v3d`](../math.lm2#L31070):**
+**Форма вызова [`print_v3d`](../math.lm2#L33494):**
 
 ```lm2
 math\linear\libfixmatrix\print_v3d(input_stream input_vector)
@@ -719,9 +723,9 @@ math\linear\libfixmatrix\print_v3d(input_stream input_vector)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
+| `r` | `@const_qf16` | — |
 
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -729,9 +733,9 @@ void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
 
 Добавьте два кватерниона, dest = q + r
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_add`](../math.lm2#L31307):**
+**Форма вызова [`qf16_add`](../math.lm2#L33784):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
@@ -749,10 +753,10 @@ math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q1` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `q2` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `weight` | `c.fix16_t` | — |
+| `dest` | `@qf16` | — |
+| `q1` | `@const_qf16` | — |
+| `q2` | `@const_qf16` | — |
+| `weight` | `fix16_t` | — |
 
 ```c
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
@@ -762,9 +766,9 @@ void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight
 
 Средневзвешенное значение См. http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_avg`](../math.lm2#L31332):**
+**Форма вызова [`qf16_avg`](../math.lm2#L33809):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
@@ -782,8 +786,8 @@ math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
 
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
@@ -791,9 +795,9 @@ void qf16_conj ( qf16 * dest , const qf16 * q )
 
 Сопряженное кватерниона
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_conj`](../math.lm2#L31251):**
+**Форма вызова [`qf16_conj`](../math.lm2#L33728):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_conj(input_dest input_q)
@@ -811,9 +815,9 @@ math\linear\libfixmatrix\qf16_conj(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `s` | `c.fix16_t` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
+| `s` | `fix16_t` | — |
 
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -821,9 +825,9 @@ void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
 
 Разделить кватернион на скаляр
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_div_s`](../math.lm2#L31285):**
+**Форма вызова [`qf16_div_s`](../math.lm2#L33762):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
@@ -841,8 +845,10 @@ math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `q` | `@const_qf16` | — |
+| `r` | `@const_qf16` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
@@ -850,9 +856,9 @@ fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
 
 Скалярное произведение двух кватернионов
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`qf16_dot`](../math.lm2#L30911):**
+**Форма вызова [`qf16_dot`](../math.lm2#L34018):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_dot(input_q input_r)
@@ -870,9 +876,9 @@ math\linear\libfixmatrix\qf16_dot(input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `axis` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `angle` | `c.fix16_t` | — |
+| `dest` | `@qf16` | — |
+| `axis` | `@const_v3d` | — |
+| `angle` | `fix16_t` | — |
 
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
@@ -880,9 +886,9 @@ void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
 
 Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_from_axis_angle`](../math.lm2#L31346):**
+**Форма вызова [`qf16_from_axis_angle`](../math.lm2#L33823):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
@@ -900,17 +906,17 @@ math\linear\libfixmatrix\qf16_from_axis_angle(input_dest input_axis input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `@c.qf16` | — |
-| `v` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `a` | `c.fix16_t` | — |
+| `q` | `@qf16` | — |
+| `v` | `@const_v3d` | — |
+| `a` | `fix16_t` | — |
 
 ```c
 static inline void qf16_from_v3d ( qf16 * q , const v3d * v , fix16_t a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_from_v3d`](../math.lm2#L31358):**
+**Форма вызова [`qf16_from_v3d`](../math.lm2#L33835):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
@@ -930,9 +936,9 @@ math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `r` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
+| `r` | `@const_qf16` | — |
 
 ```c
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
@@ -942,9 +948,9 @@ void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 
 Умножьте два кватерниона, dest = a * b.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_mul`](../math.lm2#L31315):**
+**Форма вызова [`qf16_mul`](../math.lm2#L33792):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
@@ -962,9 +968,9 @@ math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `s` | `c.fix16_t` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
+| `s` | `fix16_t` | — |
 
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
@@ -972,9 +978,9 @@ void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
 
 Умножить кватернион на скаляр
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_mul_s`](../math.lm2#L31293):**
+**Форма вызова [`qf16_mul_s`](../math.lm2#L33770):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
@@ -992,7 +998,9 @@ math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `q` | `@const_qf16` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t qf16_norm ( const qf16 * q )
@@ -1000,9 +1008,9 @@ fix16_t qf16_norm ( const qf16 * q )
 
 Кватернионная норма
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`qf16_norm`](../math.lm2#L30899):**
+**Форма вызова [`qf16_norm`](../math.lm2#L34006):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_norm(input_q)
@@ -1020,8 +1028,8 @@ math\linear\libfixmatrix\qf16_norm(input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
 
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
@@ -1029,9 +1037,9 @@ void qf16_normalize ( qf16 * dest , const qf16 * q )
 
 Нормализовать кватернион
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_normalize`](../math.lm2#L31258):**
+**Форма вызова [`qf16_normalize`](../math.lm2#L33735):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
@@ -1049,9 +1057,9 @@ math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.qf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `power` | `c.fix16_t` | — |
+| `dest` | `@qf16` | — |
+| `q` | `@const_qf16` | — |
+| `power` | `fix16_t` | — |
 
 ```c
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
@@ -1061,9 +1069,9 @@ void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 
 Кватернионная мощность
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_pow`](../math.lm2#L31272):**
+**Форма вызова [`qf16_pow`](../math.lm2#L33749):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
@@ -1081,9 +1089,9 @@ math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
-| `v` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `dest` | `@v3d` | — |
+| `q` | `@const_qf16` | — |
+| `v` | `@const_v3d` | — |
 
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
@@ -1091,9 +1099,9 @@ void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
 
 Поворот вектора с помощью кватерниона
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_rotate`](../math.lm2#L31437):**
+**Форма вызова [`qf16_rotate`](../math.lm2#L33925):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
@@ -1111,8 +1119,8 @@ math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.mf16` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `dest` | `@mf16` | — |
+| `q` | `@const_qf16` | — |
 
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
@@ -1120,9 +1128,9 @@ void qf16_to_matrix ( mf16 * dest , const qf16 * q )
 
 Единичный кватернион к матрице вращения
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_to_matrix`](../math.lm2#L31223):**
+**Форма вызова [`qf16_to_matrix`](../math.lm2#L33700):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
@@ -1140,16 +1148,16 @@ math\linear\libfixmatrix\qf16_to_matrix(input_dest input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `v` | `@c.v3d` | — |
-| `q` | `c.lmx_numeric_extra_libfixmatrix_readonly_qf16_d1175b9923` | — |
+| `v` | `@v3d` | — |
+| `q` | `@const_qf16` | — |
 
 ```c
 static inline void qf16_to_v3d ( v3d * v , const qf16 * q )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`qf16_to_v3d`](../math.lm2#L31448):**
+**Форма вызова [`qf16_to_v3d`](../math.lm2#L33911):**
 
 ```lm2
 math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
@@ -1169,9 +1177,9 @@ math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
+| `b` | `@const_v2d` | — |
 
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
@@ -1179,9 +1187,9 @@ void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
 
 Основная арифметика
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_add`](../math.lm2#L31372):**
+**Форма вызова [`v2d_add`](../math.lm2#L33893):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
@@ -1199,17 +1207,17 @@ math\linear\libfixmatrix\v2d_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `b` | `c.fix16_t` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
+| `b` | `fix16_t` | — |
 
 ```c
 void v2d_div_s ( v2d * dest , const v2d * a , fix16_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_div_s`](../math.lm2#L31416):**
+**Форма вызова [`v2d_div_s`](../math.lm2#L33872):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
@@ -1229,8 +1237,10 @@ math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `a` | `@const_v2d` | — |
+| `b` | `@const_v2d` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t v2d_dot ( const v2d * a , const v2d * b )
@@ -1238,9 +1248,9 @@ fix16_t v2d_dot ( const v2d * a , const v2d * b )
 
 Скалярное произведение
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v2d_dot`](../math.lm2#L30934):**
+**Форма вызова [`v2d_dot`](../math.lm2#L34041):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_dot(input_a input_b)
@@ -1258,17 +1268,17 @@ math\linear\libfixmatrix\v2d_dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `b` | `c.fix16_t` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
+| `b` | `fix16_t` | — |
 
 ```c
 void v2d_mul_s ( v2d * dest , const v2d * a , fix16_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_mul_s`](../math.lm2#L31423):**
+**Форма вызова [`v2d_mul_s`](../math.lm2#L33879):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
@@ -1288,7 +1298,9 @@ math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `a` | `@const_v2d` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t v2d_norm ( const v2d * a )
@@ -1296,9 +1308,9 @@ fix16_t v2d_norm ( const v2d * a )
 
 Норма
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v2d_norm`](../math.lm2#L30922):**
+**Форма вызова [`v2d_norm`](../math.lm2#L34029):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_norm(input_a)
@@ -1316,16 +1328,16 @@ math\linear\libfixmatrix\v2d_norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
 
 ```c
 void v2d_normalize ( v2d * dest , const v2d * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_normalize`](../math.lm2#L31390):**
+**Форма вызова [`v2d_normalize`](../math.lm2#L33846):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
@@ -1345,9 +1357,9 @@ math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `angle` | `c.fix16_t` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
+| `angle` | `fix16_t` | — |
 
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
@@ -1355,9 +1367,9 @@ void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
 
 Вращение (положительное направление = против часовой стрелки, угол в радианах)
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_rotate`](../math.lm2#L31404):**
+**Форма вызова [`v2d_rotate`](../math.lm2#L33860):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
@@ -1375,17 +1387,17 @@ math\linear\libfixmatrix\v2d_rotate(input_dest input_a input_angle)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v2d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v2d_2d56c8bc11` | — |
+| `dest` | `@v2d` | — |
+| `a` | `@const_v2d` | — |
+| `b` | `@const_v2d` | — |
 
 ```c
 void v2d_sub ( v2d * dest , const v2d * a , const v2d * b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v2d_sub`](../math.lm2#L31379):**
+**Форма вызова [`v2d_sub`](../math.lm2#L33900):**
 
 ```lm2
 math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
@@ -1405,9 +1417,9 @@ math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `@const_v3d` | — |
 
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
@@ -1415,9 +1427,9 @@ void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
 
 Основная арифметика
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_add`](../math.lm2#L31493):**
+**Форма вызова [`v3d_add`](../math.lm2#L33970):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
@@ -1435,9 +1447,9 @@ math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `@const_v3d` | — |
 
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
@@ -1445,9 +1457,9 @@ void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
 
 Перекрестное произведение
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_cross`](../math.lm2#L31501):**
+**Форма вызова [`v3d_cross`](../math.lm2#L33978):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
@@ -1465,17 +1477,17 @@ math\linear\libfixmatrix\v3d_cross(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.fix16_t` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `fix16_t` | — |
 
 ```c
 void v3d_div_s ( v3d * dest , const v3d * a , fix16_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_div_s`](../math.lm2#L31472):**
+**Форма вызова [`v3d_div_s`](../math.lm2#L33949):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
@@ -1495,8 +1507,10 @@ math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `@const_v3d` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t v3d_dot ( const v3d * a , const v3d * b )
@@ -1504,9 +1518,9 @@ fix16_t v3d_dot ( const v3d * a , const v3d * b )
 
 Скалярное произведение
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v3d_dot`](../math.lm2#L30957):**
+**Форма вызова [`v3d_dot`](../math.lm2#L34064):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_dot(input_a input_b)
@@ -1524,17 +1538,17 @@ math\linear\libfixmatrix\v3d_dot(input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.fix16_t` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `fix16_t` | — |
 
 ```c
 void v3d_mul_s ( v3d * dest , const v3d * a , fix16_t b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_mul_s`](../math.lm2#L31479):**
+**Форма вызова [`v3d_mul_s`](../math.lm2#L33956):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
@@ -1554,7 +1568,9 @@ math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `a` | `@const_v3d` | — |
+
+**Тип результата LMX:** `fix16_t`.
 
 ```c
 fix16_t v3d_norm ( const v3d * a )
@@ -1562,9 +1578,9 @@ fix16_t v3d_norm ( const v3d * a )
 
 Норма
 
-**Native result:** `fix16_t`.
+**Нативный результат:** `fix16_t`.
 
-**Форма вызова [`v3d_norm`](../math.lm2#L30945):**
+**Форма вызова [`v3d_norm`](../math.lm2#L34052):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_norm(input_a)
@@ -1582,16 +1598,16 @@ math\linear\libfixmatrix\v3d_norm(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
 
 ```c
 void v3d_normalize ( v3d * dest , const v3d * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_normalize`](../math.lm2#L31459):**
+**Форма вызова [`v3d_normalize`](../math.lm2#L33936):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
@@ -1611,17 +1627,17 @@ math\linear\libfixmatrix\v3d_normalize(input_dest input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dest` | `@c.v3d` | — |
-| `a` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
-| `b` | `c.lmx_numeric_extra_libfixmatrix_readonly_v3d_179ab84255` | — |
+| `dest` | `@v3d` | — |
+| `a` | `@const_v3d` | — |
+| `b` | `@const_v3d` | — |
 
 ```c
 void v3d_sub ( v3d * dest , const v3d * a , const v3d * b )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`v3d_sub`](../math.lm2#L31508):**
+**Форма вызова [`v3d_sub`](../math.lm2#L33985):**
 
 ```lm2
 math\linear\libfixmatrix\v3d_sub(input_dest input_a input_b)

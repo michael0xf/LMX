@@ -4,6 +4,7 @@ C99Help_geospatial_shapelib:
     []char: component "geospatial:shapelib"
     []char: revision "2026-12-06"
     []char: adapterFile "geo.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/geospatial_shapelib.lmx"
     []char: methodGuide "help/geospatial_shapelib.md#method-capi_cf7b23ed3f7790a9"
     Brief:
@@ -41,7 +42,7 @@ C99Help_geospatial_shapelib:
     ---
     Examples:
         usage:
-            c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
+            geo\shapelib\const_DBFHandle: psDBF
             return: int
             run:
                 return: geo\DBFGetFieldCount(psDBF)
@@ -54,10 +55,10 @@ C99Help_geospatial_shapelib:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect a DBF fixture whose schema has exactly two fields."
         behavior:
-            c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: psDBF
+            geo\shapelib\const_DBFHandle: psDBF
             return: int
             check:
-                c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026: input00_00 psDBF
+                geo\shapelib\const_DBFHandle: input00_00 psDBF
                 int: actual00 C99Help_geospatial_shapelib\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

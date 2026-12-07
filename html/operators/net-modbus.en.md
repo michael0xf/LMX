@@ -12,7 +12,7 @@ Modbus accesses device bits and registers by address and function code. Select t
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| nanoMODBUS | [Help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L22126) | Modbus RTU/TCP client and server operations with application-supplied transport callbacks. |
+| nanoMODBUS | [Help](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26776) | Modbus RTU/TCP client and server operations with application-supplied transport callbacks. |
 
 ## Contents
 
@@ -33,13 +33,13 @@ Specify a starting address and element count; the response returns values from t
 | `ids`, `buffers`, `ids_length`, `objects_count_out` | Extended fills the ID array and corresponding string buffers. Ids_length is array capacity in entries; objects_count_out receives the returned object count. |
 | `data_out`, `data_out_len`, `timeout_ms` | Raw response writes data_out_len bytes into data_out. Timeout_ms sets the response wait in milliseconds. |
 
-- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293)
+- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L27041)
 
   Send a FC 01 (0x01) Read Coils request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L22293):**
+  **Call shape [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L27041):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
@@ -51,13 +51,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_6333411f696f30d9).
 
-- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477)
+- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L27179)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L22477):**
+  **Call shape [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L27179):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
@@ -69,13 +69,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_16c74b04ce969c29).
 
-- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534)
+- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26903)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L22534):**
+  **Call shape [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26903):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
@@ -87,14 +87,14 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ffb2855e26f471c4).
 
-- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458)
+- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L27225)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
 
   **Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
   other errors otherwise.
 
-  **Call shape [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L22458):**
+  **Call shape [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L27225):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
@@ -106,13 +106,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_78416b4a0135c0fb).
 
-- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557)
+- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26882)
 
   Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L22557):**
+  **Call shape [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26882):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
@@ -124,13 +124,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_eaa752d188749f18).
 
-- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310)
+- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L27058)
 
   Send a FC 02 (0x02) Read Discrete Inputs request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L22310):**
+  **Call shape [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L27058):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
@@ -142,13 +142,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_896bc9e7db416b69).
 
-- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358)
+- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L27106)
 
   Send a FC 20 (0x14) Read File Record
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L22358):**
+  **Call shape [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L27106):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -160,13 +160,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9e0077755d086aae).
 
-- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328)
+- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L27076)
 
   Send a FC 03 (0x03) Read Holding Registers request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L22328):**
+  **Call shape [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L27076):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -178,13 +178,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_3c2112b0822b51ca).
 
-- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338)
+- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L27086)
 
   Send a FC 04 (0x04) Read Input Registers request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L22338):**
+  **Call shape [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L27086):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
@@ -196,13 +196,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_8743e02e095efe8b).
 
-- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382)
+- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L27130)
 
   Send a FC 23 (0x17) Read Write Multiple registers
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L22382):**
+  **Call shape [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L27130):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
@@ -214,13 +214,13 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_14ee930cb1545d43).
 
-- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513)
+- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26935)
 
   Receive a raw response Modbus PDU.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L22513):**
+  **Call shape [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26935):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
@@ -232,11 +232,11 @@ Specify a starting address and element count; the response returns values from t
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c6ee27c00e06ebbe).
 
-- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172)
+- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26840)
 
   Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
 
-  **Call shape [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L22172):**
+  **Call shape [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26840):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
@@ -258,13 +258,13 @@ Writing supplies a destination address and one value or a range of values.
 | `nmbs`, `address`, `quantity`, `file_number`, `record_number`, `count` | Nmbs is the client. Address/quantity selects the coil/register range; file_number/record_number selects a file record with count 16-bit registers. |
 | `coils`, `registers`, `value`, `fc`, `data`, `data_len` | Coils/registers supplies input values; value supplies one value. Raw PDU sends function code fc and data_len bytes from data. |
 
-- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412)
+- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L27160)
 
   Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L22412):**
+  **Call shape [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L27160):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
@@ -276,13 +276,13 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_0b3db436a56508fa).
 
-- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257)
+- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L27023)
 
   Send a FC 21 (0x15) Write File Record
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L22257):**
+  **Call shape [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L27023):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
@@ -294,13 +294,13 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_79551df3b5374d3f).
 
-- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237)
+- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26985)
 
   Send a FC 15 (0x0F) Write Multiple Coils
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L22237):**
+  **Call shape [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26985):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
@@ -312,13 +312,13 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_5869c1097fc90d25).
 
-- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275)
+- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L27003)
 
   Send a FC 16 (0x10) Write Multiple Registers
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L22275):**
+  **Call shape [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L27003):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
@@ -330,13 +330,13 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_d598ed73619d0437).
 
-- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203)
+- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26951)
 
   Send a FC 05 (0x05) Write Single Coil request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L22203):**
+  **Call shape [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26951):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
@@ -348,13 +348,13 @@ Writing supplies a destination address and one value or a range of values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_429f92611ca5076b).
 
-- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219)
+- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26967)
 
   Send a FC 06 (0x06) Write Single Register request
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L22219):**
+  **Call shape [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26967):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
@@ -377,11 +377,11 @@ The context connects transport callbacks, the node address and timeout settings.
 | `address_rtu`, `address`, `timeout_ms` | Address_rtu sets the server’s RTU unit; set_destination_rtu_address address selects the remote RTU unit. Timeout_ms limits waiting for the next byte in milliseconds. |
 | `data`, `length`, `error` | Crc_calc reads length bytes from data; error selects the strerror message. |
 
-- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567)
+- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L27297)
 
   Create a new nmbs_callbacks struct.
 
-  **Call shape [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L22567):**
+  **Call shape [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L27297):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
@@ -393,13 +393,13 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_63c99a8e5a69fb81).
 
-- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187)
+- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26918)
 
   Create a new Modbus client.
 
   **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-  **Call shape [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L22187):**
+  **Call shape [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26918):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
@@ -411,11 +411,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_fa0c996e9eac46f4).
 
-- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151)
+- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26819)
 
   Calculate the Modbus CRC of some data.
 
-  **Call shape [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L22151):**
+  **Call shape [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26819):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
@@ -427,11 +427,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_bce7824b23c58671).
 
-- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577)
+- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   Create a new nmbs_platform_conf struct.
 
-  **Call shape [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L22577):**
+  **Call shape [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L27307):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
@@ -443,13 +443,13 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_148e00fd8ed9464d).
 
-- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432)
+- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L27199)
 
   Create a new Modbus server.
 
   **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
-  **Call shape [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L22432):**
+  **Call shape [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L27199):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
@@ -461,13 +461,13 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c00a582f5b2df6c3).
 
-- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591)
+- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L27321)
 
   Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
 
   **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
-  **Call shape [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L22591):**
+  **Call shape [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L27321):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
@@ -479,11 +479,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_346021da5466ae43).
 
-- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163)
+- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26831)
 
   Set the timeout between the reception/transmission of two consecutive bytes.
 
-  **Call shape [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L22163):**
+  **Call shape [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26831):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
@@ -495,11 +495,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_e5d2ecb1ab826809).
 
-- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489)
+- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26852)
 
   Set the pointer to user data argument passed to server request callbacks.
 
-  **Call shape [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L22489):**
+  **Call shape [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26852):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
@@ -511,11 +511,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_ef6d0e3a2b01d6ec).
 
-- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394)
+- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L27142)
 
   Set the recipient server address of the next request on RTU transport.
 
-  **Call shape [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L22394):**
+  **Call shape [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L27142):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
@@ -527,11 +527,11 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_9843b2b70f975cfa).
 
-- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496)
+- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26859)
 
   Set the pointer to user data argument passed to platform functions.
 
-  **Call shape [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L22496):**
+  **Call shape [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26859):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
@@ -543,13 +543,13 @@ The context connects transport callbacks, the node address and timeout settings.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.md#method-capi_c0fef3744b773109).
 
-- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136)
+- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L27267)
 
   Convert a nmbs_error to string
 
   **Result:** string representation of the error
 
-  **Call shape [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L22136):**
+  **Call shape [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L27267):**
 
   ```lm2
   net\modbus\nanomodbus\nmbs_strerror(input_error)
@@ -571,10 +571,10 @@ The caller supplies the initialized DATA described below. This template uses exi
 ```lm2
 Examples:
     usage:
-        c.lmx_control_extra_nanomodbus_readonly_uint8_t_67413b0e44: data
-        c.uint32_t: length
+        const_uint8_t_ptr: data
+        uint32_t: length
         @: arg
-        return: c.uint16_t
+        return: uint16_t
         run:
             return: net\modbus\nmbs_crc_calc(data length arg)
 ```
@@ -589,6 +589,6 @@ Native inputs of this example:
 
 The check expects the native result: `14155`.
 
-[LMX example](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L56) · [LMX test](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L71)
+[LMX example](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L57) · [LMX test](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2#L72)
 
 Test execution status: `NOT_RUN`.

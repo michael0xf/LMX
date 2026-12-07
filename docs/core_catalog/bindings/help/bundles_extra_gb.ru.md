@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
@@ -24,9 +26,9 @@ GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
 
 function хеширования и контрольной суммы
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_adler32`](../hash.lm2#L424):**
+**Форма вызова [`gb_adler32`](../hash.lm2#L554):**
 
 ```lm2
 hash\gb\adler32(input_data input_len)
@@ -44,15 +46,15 @@ hash\gb\adler32(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.gbAffinity` | — |
+| `a` | `@gbAffinity` | — |
 
 ```c
 GB_DEF void gb_affinity_destroy ( gbAffinity * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_affinity_destroy`](../os.lm2#L2288):**
+**Форма вызова [`gb_affinity_destroy`](../os.lm2#L2853):**
 
 ```lm2
 os\gb\affinity_destroy(input_a)
@@ -72,7 +74,7 @@ os\gb\affinity_destroy(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.gbAffinity` | — |
+| `a` | `@gbAffinity` | — |
 
 ```c
 GB_DEF void gb_affinity_init ( gbAffinity * a )
@@ -80,9 +82,9 @@ GB_DEF void gb_affinity_init ( gbAffinity * a )
 
 важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_affinity_init`](../os.lm2#L2295):**
+**Форма вызова [`gb_affinity_init`](../os.lm2#L2860):**
 
 ```lm2
 os\gb\affinity_init(input_a)
@@ -100,17 +102,19 @@ os\gb\affinity_init(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.gbAffinity` | — |
-| `core` | `c.isize` | — |
-| `thread` | `c.isize` | — |
+| `a` | `@gbAffinity` | — |
+| `core` | `isize` | — |
+| `thread` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_affinity_set ( gbAffinity * a , isize core , isize thread )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_affinity_set`](../os.lm2#L2039):**
+**Форма вызова [`gb_affinity_set`](../os.lm2#L2591):**
 
 ```lm2
 os\gb\affinity_set(input_a input_core input_thread)
@@ -130,16 +134,18 @@ os\gb\affinity_set(input_a input_core input_thread)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@c.gbAffinity` | — |
-| `core` | `c.isize` | — |
+| `a` | `@gbAffinity` | — |
+| `core` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_affinity_thread_count_for_core ( gbAffinity * a , isize core )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_affinity_thread_count_for_core`](../os.lm2#L2025):**
+**Форма вызова [`gb_affinity_thread_count_for_core`](../os.lm2#L2577):**
 
 ```lm2
 os\gb\affinity_thread_count_for_core(input_a input_core)
@@ -160,15 +166,17 @@ os\gb\affinity_thread_count_for_core(input_a input_core)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ptr` | `@` | — |
-| `alignment` | `c.isize` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_align_forward ( void * ptr , isize alignment )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_align_forward`](../os.lm2#L1966):**
+**Форма вызова [`gb_align_forward`](../os.lm2#L2518):**
 
 ```lm2
 os\gb\align_forward(input_ptr input_alignment)
@@ -188,16 +196,18 @@ os\gb\align_forward(input_ptr input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `size` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_alloc ( gbAllocator a , isize size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_alloc`](../os.lm2#L3721):**
+**Форма вызова [`gb_alloc`](../os.lm2#L4882):**
 
 ```lm2
 os\memory\gb\alloc(input_a input_size)
@@ -217,9 +227,11 @@ os\memory\gb\alloc(input_a input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
@@ -227,9 +239,9 @@ GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
 
 Это достойное alignment по умолчанию?
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_alloc_align`](../os.lm2#L3736):**
+**Форма вызова [`gb_alloc_align`](../os.lm2#L4897):**
 
 ```lm2
 os\memory\gb\alloc_align(input_a input_size input_alignment)
@@ -247,9 +259,11 @@ os\memory\gb\alloc_align(input_a input_size input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `src` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `src` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
@@ -257,9 +271,9 @@ GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
 
 Для gb_resize необходимо ли использовать old_size или только new_size?
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_alloc_copy`](../os.lm2#L3777):**
+**Форма вызова [`gb_alloc_copy`](../os.lm2#L4854):**
 
 ```lm2
 os\memory\gb\alloc_copy(input_a input_src input_size)
@@ -277,18 +291,20 @@ os\memory\gb\alloc_copy(input_a input_src input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `src` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `src` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_alloc_copy_align ( gbAllocator a , void const * src , isize size , isize alignment )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_alloc_copy_align`](../os.lm2#L3793):**
+**Форма вызова [`gb_alloc_copy_align`](../os.lm2#L4870):**
 
 ```lm2
 os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
@@ -308,16 +324,18 @@ os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `a` | `gbAllocator` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_alloc_str ( gbAllocator a , char const * str )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_alloc_str`](../os.lm2#L3748):**
+**Форма вызова [`gb_alloc_str`](../os.lm2#L4825):**
 
 ```lm2
 os\memory\gb\alloc_str(input_a input_str)
@@ -337,17 +355,19 @@ os\memory\gb\alloc_str(input_a input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `len` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `str` | `const_char_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_alloc_str_len ( gbAllocator a , char const * str , isize len )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_alloc_str_len`](../os.lm2#L3762):**
+**Форма вызова [`gb_alloc_str_len`](../os.lm2#L4839):**
 
 ```lm2
 os\memory\gb\alloc_str_len(input_a input_str input_len)
@@ -369,13 +389,15 @@ os\memory\gb\alloc_str_len(input_a input_str input_len)
 |---|---|---|
 | `data` | `@` | — |
 
+**Тип результата LMX:** `@gbAllocationHeader`.
+
 ```c
 GB_DEF gbAllocationHeader * gb_allocation_header ( void * data )
 ```
 
-**Native result:** `gbAllocationHeader *`.
+**Нативный результат:** `gbAllocationHeader *`.
 
-**Форма вызова [`gb_allocation_header`](../os.lm2#L4138):**
+**Форма вызова [`gb_allocation_header`](../os.lm2#L5207):**
 
 ```lm2
 os\memory\gb\allocation_header(input_data)
@@ -395,17 +417,17 @@ os\memory\gb\allocation_header(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `header` | `@c.gbAllocationHeader` | — |
+| `header` | `@gbAllocationHeader` | — |
 | `data` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_allocation_header_fill ( gbAllocationHeader * header , void * data , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_allocation_header_fill`](../os.lm2#L4002):**
+**Форма вызова [`gb_allocation_header_fill`](../os.lm2#L5071):**
 
 ```lm2
 os\memory\gb\allocation_header_fill(input_header input_data input_size)
@@ -425,16 +447,18 @@ os\memory\gb\allocation_header_fill(input_header input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
-| `alignment` | `c.isize` | — |
+| `arena` | `@gbArena` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_arena_alignment_of ( gbArena * arena , isize alignment )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_arena_alignment_of`](../os.lm2#L4027):**
+**Форма вызова [`gb_arena_alignment_of`](../os.lm2#L5096):**
 
 ```lm2
 os\memory\gb\arena_alignment_of(input_arena input_alignment)
@@ -454,7 +478,9 @@ os\memory\gb\arena_alignment_of(input_arena input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
+| `arena` | `@gbArena` | — |
+
+**Тип результата LMX:** `gbAllocator`.
 
 ```c
 GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
@@ -462,9 +488,9 @@ GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
 
 type распределения: alloc, free_all, изменение размера.
 
-**Native result:** `gbAllocator`.
+**Нативный результат:** `gbAllocator`.
 
-**Форма вызова [`gb_arena_allocator`](../os.lm2#L4149):**
+**Форма вызова [`gb_arena_allocator`](../os.lm2#L5218):**
 
 ```lm2
 os\memory\gb\arena_allocator(input_arena)
@@ -483,20 +509,22 @@ os\memory\gb\arena_allocator(input_arena)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `allocator_data` | `@` | — |
-| `type` | `c.gbAllocationType` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `type` | `gbAllocationType` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
 | `old_memory` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `flags` | `c.u64` | — |
+| `old_size` | `isize` | — |
+| `flags` | `u64` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * gb_arena_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_arena_allocator_proc`](../os.lm2#L3895):**
+**Форма вызова [`gb_arena_allocator_proc`](../os.lm2#L4985):**
 
 ```lm2
 os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -516,15 +544,15 @@ os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
+| `arena` | `@gbArena` | — |
 
 ```c
 GB_DEF void gb_arena_check ( gbArena * arena )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_arena_check`](../os.lm2#L4157):**
+**Форма вызова [`gb_arena_check`](../os.lm2#L5226):**
 
 ```lm2
 os\memory\gb\arena_check(input_arena)
@@ -544,15 +572,15 @@ os\memory\gb\arena_check(input_arena)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
+| `arena` | `@gbArena` | — |
 
 ```c
 GB_DEF void gb_arena_free ( gbArena * arena )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_arena_free`](../os.lm2#L4162):**
+**Форма вызова [`gb_arena_free`](../os.lm2#L5231):**
 
 ```lm2
 os\memory\gb\arena_free(input_arena)
@@ -572,17 +600,17 @@ os\memory\gb\arena_free(input_arena)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
-| `backing` | `c.gbAllocator` | — |
-| `size` | `c.isize` | — |
+| `arena` | `@gbArena` | — |
+| `backing` | `gbAllocator` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_from_allocator ( gbArena * arena , gbAllocator backing , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_arena_init_from_allocator`](../os.lm2#L4015):**
+**Форма вызова [`gb_arena_init_from_allocator`](../os.lm2#L5084):**
 
 ```lm2
 os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
@@ -602,17 +630,17 @@ os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
+| `arena` | `@gbArena` | — |
 | `start` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_from_memory ( gbArena * arena , void * start , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_arena_init_from_memory`](../os.lm2#L4046):**
+**Форма вызова [`gb_arena_init_from_memory`](../os.lm2#L5115):**
 
 ```lm2
 os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
@@ -632,17 +660,17 @@ os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
-| `parent_arena` | `@c.gbArena` | — |
-| `size` | `c.isize` | — |
+| `arena` | `@gbArena` | — |
+| `parent_arena` | `@gbArena` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_arena_init_sub ( gbArena * arena , gbArena * parent_arena , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_arena_init_sub`](../os.lm2#L4059):**
+**Форма вызова [`gb_arena_init_sub`](../os.lm2#L5128):**
 
 ```lm2
 os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
@@ -662,16 +690,18 @@ os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
-| `alignment` | `c.isize` | — |
+| `arena` | `@gbArena` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_arena_size_remaining ( gbArena * arena , isize alignment )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_arena_size_remaining`](../os.lm2#L4033):**
+**Форма вызова [`gb_arena_size_remaining`](../os.lm2#L5102):**
 
 ```lm2
 os\memory\gb\arena_size_remaining(input_arena input_alignment)
@@ -691,11 +721,11 @@ os\memory\gb\arena_size_remaining(input_arena input_alignment)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `prefix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `condition` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `file` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `line` | `c.i32` | — |
-| `msg` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `prefix` | `const_char_ptr` | — |
+| `condition` | `const_char_ptr` | — |
+| `file` | `const_char_ptr` | — |
+| `line` | `i32` | — |
+| `msg` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -704,7 +734,7 @@ os\memory\gb\arena_size_remaining(input_arena input_alignment)
 GB_DEF void gb_assert_handler ( char const * prefix , char const * condition , char const * file , i32 line , char const * msg , ... )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `gb_assert_handler`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -720,17 +750,19 @@ GB_DEF void gb_assert_handler ( char const * prefix , char const * condition , c
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `expected` | `c.i32` | — |
-| `desired` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `expected` | `i32` | — |
+| `desired` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_compare_exchange ( gbAtomic32 volatile * a , i32 expected , i32 desired )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_compare_exchange`](../os.lm2#L9175):**
+**Форма вызова [`gb_atomic32_compare_exchange`](../os.lm2#L11380):**
 
 ```lm2
 os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
@@ -750,16 +782,18 @@ os\thread\gb\atomic32_compare_exchange(input_a input_expected input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `desired` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `desired` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_exchanged ( gbAtomic32 volatile * a , i32 desired )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_exchanged`](../os.lm2#L9128):**
+**Форма вызова [`gb_atomic32_exchanged`](../os.lm2#L11333):**
 
 ```lm2
 os\thread\gb\atomic32_exchanged(input_a input_desired)
@@ -779,16 +813,18 @@ os\thread\gb\atomic32_exchanged(input_a input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `operand` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `operand` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_add ( gbAtomic32 volatile * a , i32 operand )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_fetch_add`](../os.lm2#L9139):**
+**Форма вызова [`gb_atomic32_fetch_add`](../os.lm2#L11344):**
 
 ```lm2
 os\thread\gb\atomic32_fetch_add(input_a input_operand)
@@ -808,16 +844,18 @@ os\thread\gb\atomic32_fetch_add(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `operand` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `operand` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_and ( gbAtomic32 volatile * a , i32 operand )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_fetch_and`](../os.lm2#L9145):**
+**Форма вызова [`gb_atomic32_fetch_and`](../os.lm2#L11350):**
 
 ```lm2
 os\thread\gb\atomic32_fetch_and(input_a input_operand)
@@ -837,16 +875,18 @@ os\thread\gb\atomic32_fetch_and(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `operand` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `operand` | `i32` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_fetch_or ( gbAtomic32 volatile * a , i32 operand )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_fetch_or`](../os.lm2#L9151):**
+**Форма вызова [`gb_atomic32_fetch_or`](../os.lm2#L11356):**
 
 ```lm2
 os\thread\gb\atomic32_fetch_or(input_a input_operand)
@@ -866,15 +906,17 @@ os\thread\gb\atomic32_fetch_or(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_readonly_volatile_56e72c6aa7` | — |
+| `a` | `@gbAtomic32_const_volatile` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_atomic32_load ( gbAtomic32 const volatile * a )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_atomic32_load`](../os.lm2#L9032):**
+**Форма вызова [`gb_atomic32_load`](../os.lm2#L11614):**
 
 ```lm2
 os\thread\gb\atomic32_load(input_a)
@@ -894,16 +936,18 @@ os\thread\gb\atomic32_load(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `time_out` | `c.isize` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `time_out` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic32_spin_lock ( gbAtomic32 volatile * a , isize time_out )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic32_spin_lock`](../os.lm2#L9187):**
+**Форма вызова [`gb_atomic32_spin_lock`](../os.lm2#L11392):**
 
 ```lm2
 os\thread\gb\atomic32_spin_lock(input_a input_time_out)
@@ -923,15 +967,15 @@ os\thread\gb\atomic32_spin_lock(input_a input_time_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `a` | `@gbAtomic32_volatile` | — |
 
 ```c
 GB_DEF void gb_atomic32_spin_unlock ( gbAtomic32 volatile * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic32_spin_unlock`](../os.lm2#L9050):**
+**Форма вызова [`gb_atomic32_spin_unlock`](../os.lm2#L11632):**
 
 ```lm2
 os\thread\gb\atomic32_spin_unlock(input_a)
@@ -951,16 +995,16 @@ os\thread\gb\atomic32_spin_unlock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
-| `value` | `c.i32` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+| `value` | `i32` | — |
 
 ```c
 GB_DEF void gb_atomic32_store ( gbAtomic32 volatile * a , i32 value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic32_store`](../os.lm2#L9161):**
+**Форма вызова [`gb_atomic32_store`](../os.lm2#L11366):**
 
 ```lm2
 os\thread\gb\atomic32_store(input_a input_value)
@@ -980,15 +1024,17 @@ os\thread\gb\atomic32_store(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic32_volatile_e036788ace` | — |
+| `a` | `@gbAtomic32_volatile` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic32_try_acquire_lock ( gbAtomic32 volatile * a )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic32_try_acquire_lock`](../os.lm2#L9042):**
+**Форма вызова [`gb_atomic32_try_acquire_lock`](../os.lm2#L11624):**
 
 ```lm2
 os\thread\gb\atomic32_try_acquire_lock(input_a)
@@ -1008,17 +1054,19 @@ os\thread\gb\atomic32_try_acquire_lock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `expected` | `c.i64` | — |
-| `desired` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `expected` | `i64` | — |
+| `desired` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_compare_exchange ( gbAtomic64 volatile * a , i64 expected , i64 desired )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_compare_exchange`](../os.lm2#L9246):**
+**Форма вызова [`gb_atomic64_compare_exchange`](../os.lm2#L11451):**
 
 ```lm2
 os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
@@ -1038,16 +1086,18 @@ os\thread\gb\atomic64_compare_exchange(input_a input_expected input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `desired` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `desired` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_exchanged ( gbAtomic64 volatile * a , i64 desired )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_exchanged`](../os.lm2#L9199):**
+**Форма вызова [`gb_atomic64_exchanged`](../os.lm2#L11404):**
 
 ```lm2
 os\thread\gb\atomic64_exchanged(input_a input_desired)
@@ -1067,16 +1117,18 @@ os\thread\gb\atomic64_exchanged(input_a input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `operand` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `operand` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_add ( gbAtomic64 volatile * a , i64 operand )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_fetch_add`](../os.lm2#L9210):**
+**Форма вызова [`gb_atomic64_fetch_add`](../os.lm2#L11415):**
 
 ```lm2
 os\thread\gb\atomic64_fetch_add(input_a input_operand)
@@ -1096,16 +1148,18 @@ os\thread\gb\atomic64_fetch_add(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `operand` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `operand` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_and ( gbAtomic64 volatile * a , i64 operand )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_fetch_and`](../os.lm2#L9216):**
+**Форма вызова [`gb_atomic64_fetch_and`](../os.lm2#L11421):**
 
 ```lm2
 os\thread\gb\atomic64_fetch_and(input_a input_operand)
@@ -1125,16 +1179,18 @@ os\thread\gb\atomic64_fetch_and(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `operand` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `operand` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_fetch_or ( gbAtomic64 volatile * a , i64 operand )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_fetch_or`](../os.lm2#L9222):**
+**Форма вызова [`gb_atomic64_fetch_or`](../os.lm2#L11427):**
 
 ```lm2
 os\thread\gb\atomic64_fetch_or(input_a input_operand)
@@ -1154,15 +1210,17 @@ os\thread\gb\atomic64_fetch_or(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_readonly_volatile_9fb1c4ffee` | — |
+| `a` | `@gbAtomic64_const_volatile` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_atomic64_load ( gbAtomic64 const volatile * a )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_atomic64_load`](../os.lm2#L9060):**
+**Форма вызова [`gb_atomic64_load`](../os.lm2#L11642):**
 
 ```lm2
 os\thread\gb\atomic64_load(input_a)
@@ -1182,16 +1240,18 @@ os\thread\gb\atomic64_load(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `time_out` | `c.isize` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `time_out` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic64_spin_lock ( gbAtomic64 volatile * a , isize time_out )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic64_spin_lock`](../os.lm2#L9258):**
+**Форма вызова [`gb_atomic64_spin_lock`](../os.lm2#L11463):**
 
 ```lm2
 os\thread\gb\atomic64_spin_lock(input_a input_time_out)
@@ -1211,15 +1271,15 @@ os\thread\gb\atomic64_spin_lock(input_a input_time_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `a` | `@gbAtomic64_volatile` | — |
 
 ```c
 GB_DEF void gb_atomic64_spin_unlock ( gbAtomic64 volatile * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic64_spin_unlock`](../os.lm2#L9078):**
+**Форма вызова [`gb_atomic64_spin_unlock`](../os.lm2#L11660):**
 
 ```lm2
 os\thread\gb\atomic64_spin_unlock(input_a)
@@ -1239,16 +1299,16 @@ os\thread\gb\atomic64_spin_unlock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
-| `value` | `c.i64` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+| `value` | `i64` | — |
 
 ```c
 GB_DEF void gb_atomic64_store ( gbAtomic64 volatile * a , i64 value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic64_store`](../os.lm2#L9232):**
+**Форма вызова [`gb_atomic64_store`](../os.lm2#L11437):**
 
 ```lm2
 os\thread\gb\atomic64_store(input_a input_value)
@@ -1268,15 +1328,17 @@ os\thread\gb\atomic64_store(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomic64_volatile_70846599aa` | — |
+| `a` | `@gbAtomic64_volatile` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic64_try_acquire_lock ( gbAtomic64 volatile * a )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic64_try_acquire_lock`](../os.lm2#L9070):**
+**Форма вызова [`gb_atomic64_try_acquire_lock`](../os.lm2#L11652):**
 
 ```lm2
 os\thread\gb\atomic64_try_acquire_lock(input_a)
@@ -1296,17 +1358,19 @@ os\thread\gb\atomic64_try_acquire_lock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `expected` | `@` | — |
 | `desired` | `@` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_compare_exchange ( gbAtomicPtr volatile * a , void * expected , void * desired )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_compare_exchange`](../os.lm2#L9329):**
+**Форма вызова [`gb_atomic_ptr_compare_exchange`](../os.lm2#L11534):**
 
 ```lm2
 os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
@@ -1326,16 +1390,18 @@ os\thread\gb\atomic_ptr_compare_exchange(input_a input_expected input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `desired` | `@` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_exchanged ( gbAtomicPtr volatile * a , void * desired )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_exchanged`](../os.lm2#L9282):**
+**Форма вызова [`gb_atomic_ptr_exchanged`](../os.lm2#L11487):**
 
 ```lm2
 os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
@@ -1355,16 +1421,18 @@ os\thread\gb\atomic_ptr_exchanged(input_a input_desired)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `operand` | `@` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_add ( gbAtomicPtr volatile * a , void * operand )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_fetch_add`](../os.lm2#L9293):**
+**Форма вызова [`gb_atomic_ptr_fetch_add`](../os.lm2#L11498):**
 
 ```lm2
 os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
@@ -1384,16 +1452,18 @@ os\thread\gb\atomic_ptr_fetch_add(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `operand` | `@` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_and ( gbAtomicPtr volatile * a , void * operand )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_fetch_and`](../os.lm2#L9299):**
+**Форма вызова [`gb_atomic_ptr_fetch_and`](../os.lm2#L11504):**
 
 ```lm2
 os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
@@ -1413,16 +1483,18 @@ os\thread\gb\atomic_ptr_fetch_and(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `operand` | `@` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_fetch_or ( gbAtomicPtr volatile * a , void * operand )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_fetch_or`](../os.lm2#L9305):**
+**Форма вызова [`gb_atomic_ptr_fetch_or`](../os.lm2#L11510):**
 
 ```lm2
 os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
@@ -1442,15 +1514,17 @@ os\thread\gb\atomic_ptr_fetch_or(input_a input_operand)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_readonly_volatile_81f1ba1df5` | — |
+| `a` | `@gbAtomicPtr_const_volatile` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_atomic_ptr_load ( gbAtomicPtr const volatile * a )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_atomic_ptr_load`](../os.lm2#L9088):**
+**Форма вызова [`gb_atomic_ptr_load`](../os.lm2#L11670):**
 
 ```lm2
 os\thread\gb\atomic_ptr_load(input_a)
@@ -1470,16 +1544,18 @@ os\thread\gb\atomic_ptr_load(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
-| `time_out` | `c.isize` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
+| `time_out` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic_ptr_spin_lock ( gbAtomicPtr volatile * a , isize time_out )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic_ptr_spin_lock`](../os.lm2#L9270):**
+**Форма вызова [`gb_atomic_ptr_spin_lock`](../os.lm2#L11475):**
 
 ```lm2
 os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
@@ -1499,15 +1575,15 @@ os\thread\gb\atomic_ptr_spin_lock(input_a input_time_out)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 
 ```c
 GB_DEF void gb_atomic_ptr_spin_unlock ( gbAtomicPtr volatile * a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic_ptr_spin_unlock`](../os.lm2#L9106):**
+**Форма вызова [`gb_atomic_ptr_spin_unlock`](../os.lm2#L11688):**
 
 ```lm2
 os\thread\gb\atomic_ptr_spin_unlock(input_a)
@@ -1527,16 +1603,16 @@ os\thread\gb\atomic_ptr_spin_unlock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
 | `value` | `@` | — |
 
 ```c
 GB_DEF void gb_atomic_ptr_store ( gbAtomicPtr volatile * a , void * value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_atomic_ptr_store`](../os.lm2#L9315):**
+**Форма вызова [`gb_atomic_ptr_store`](../os.lm2#L11520):**
 
 ```lm2
 os\thread\gb\atomic_ptr_store(input_a input_value)
@@ -1556,15 +1632,17 @@ os\thread\gb\atomic_ptr_store(input_a input_value)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.lmx_bundles_extra_gb_gbAtomicPtr_volatile_ec15bb3f7a` | — |
+| `a` | `@gbAtomicPtr_volatile` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_atomic_ptr_try_acquire_lock ( gbAtomicPtr volatile * a )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../os.lm2#L9098):**
+**Форма вызова [`gb_atomic_ptr_try_acquire_lock`](../os.lm2#L11680):**
 
 ```lm2
 os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
@@ -1584,11 +1662,13 @@ os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `base` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `count` | `c.isize` | — |
-| `size` | `c.isize` | — |
-| `key` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `compare_proc` | `c.gbCompareProc` | — |
+| `base` | `const_void_ptr` | — |
+| `count` | `isize` | — |
+| `size` | `isize` | — |
+| `key` | `const_void_ptr` | — |
+| `compare_proc` | `gbCompareProc` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , void const * key , gbCompareProc compare_proc )
@@ -1596,9 +1676,9 @@ GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , v
 
 Возвращает index или -1, если не найден.
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_binary_search`](../os.lm2#L1908):**
+**Форма вызова [`gb_binary_search`](../os.lm2#L2415):**
 
 ```lm2
 os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
@@ -1616,16 +1696,18 @@ os\gb\binary_search(input_base input_count input_size input_key input_compare_pr
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
 **Форма вызова `gb_bprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1641,16 +1723,18 @@ GB_DEF char * gb_bprintf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_bprintf_va ( char const * fmt , va_list va )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_bprintf_va`](../text.lm2#L3244):**
+**Форма вызова [`gb_bprintf_va`](../text.lm2#L3540):**
 
 ```lm2
 text\gb\bprintf_va(input_fmt input_va)
@@ -1670,16 +1754,18 @@ text\gb\bprintf_va(input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `c` | `char` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_char_first_occurence ( char const * str , char c )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_char_first_occurence`](../os.lm2#L1865):**
+**Форма вызова [`gb_char_first_occurence`](../os.lm2#L2372):**
 
 ```lm2
 os\gb\char_first_occurence(input_str input_c)
@@ -1701,13 +1787,15 @@ os\gb\char_first_occurence(input_str input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `b32`.
+
 ```c
 GB_DEF b32 gb_char_is_alpha ( char c )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_char_is_alpha`](../os.lm2#L1761):**
+**Форма вызова [`gb_char_is_alpha`](../os.lm2#L2047):**
 
 ```lm2
 os\gb\char_is_alpha(input_c)
@@ -1729,13 +1817,15 @@ os\gb\char_is_alpha(input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `b32`.
+
 ```c
 GB_DEF b32 gb_char_is_alphanumeric ( char c )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_char_is_alphanumeric`](../os.lm2#L1766):**
+**Форма вызова [`gb_char_is_alphanumeric`](../os.lm2#L2052):**
 
 ```lm2
 os\gb\char_is_alphanumeric(input_c)
@@ -1757,13 +1847,15 @@ os\gb\char_is_alphanumeric(input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `b32`.
+
 ```c
 GB_DEF b32 gb_char_is_digit ( char c )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_char_is_digit`](../os.lm2#L1771):**
+**Форма вызова [`gb_char_is_digit`](../os.lm2#L2057):**
 
 ```lm2
 os\gb\char_is_digit(input_c)
@@ -1785,13 +1877,15 @@ os\gb\char_is_digit(input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `b32`.
+
 ```c
 GB_DEF b32 gb_char_is_hex_digit ( char c )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_char_is_hex_digit`](../os.lm2#L1776):**
+**Форма вызова [`gb_char_is_hex_digit`](../os.lm2#L2062):**
 
 ```lm2
 os\gb\char_is_hex_digit(input_c)
@@ -1813,13 +1907,15 @@ os\gb\char_is_hex_digit(input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `b32`.
+
 ```c
 GB_DEF b32 gb_char_is_space ( char c )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_char_is_space`](../os.lm2#L1781):**
+**Форма вызова [`gb_char_is_space`](../os.lm2#L2067):**
 
 ```lm2
 os\gb\char_is_space(input_c)
@@ -1839,16 +1935,18 @@ os\gb\char_is_space(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `c` | `char` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_char_last_occurence ( char const * str , char c )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_char_last_occurence`](../os.lm2#L1871):**
+**Форма вызова [`gb_char_last_occurence`](../os.lm2#L2378):**
 
 ```lm2
 os\gb\char_last_occurence(input_str input_c)
@@ -1870,6 +1968,8 @@ os\gb\char_last_occurence(input_str input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `char`.
+
 ```c
 GB_DEF char gb_char_to_lower ( char c )
 ```
@@ -1878,9 +1978,9 @@ GB_DEF char gb_char_to_lower ( char c )
 
 Символьные function
 
-**Native result:** `char`.
+**Нативный результат:** `char`.
 
-**Форма вызова [`gb_char_to_lower`](../os.lm2#L1747):**
+**Форма вызова [`gb_char_to_lower`](../os.lm2#L2033):**
 
 ```lm2
 os\gb\char_to_lower(input_c)
@@ -1900,13 +2000,15 @@ os\gb\char_to_lower(input_c)
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `char`.
+
 ```c
 GB_DEF char gb_char_to_upper ( char c )
 ```
 
-**Native result:** `char`.
+**Нативный результат:** `char`.
 
-**Форма вызова [`gb_char_to_upper`](../os.lm2#L1752):**
+**Форма вызова [`gb_char_to_upper`](../os.lm2#L2038):**
 
 ```lm2
 os\gb\char_to_upper(input_c)
@@ -1926,15 +2028,17 @@ os\gb\char_to_upper(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mask` | `c.u64` | — |
+| `mask` | `u64` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_count_set_bits ( u64 mask )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_count_set_bits`](../os.lm2#L1736):**
+**Форма вызова [`gb_count_set_bits`](../os.lm2#L3034):**
 
 ```lm2
 os\gb\count_set_bits(input_mask)
@@ -1954,16 +2058,18 @@ os\gb\count_set_bits(input_mask)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_crc32 ( void const * data , isize len )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_crc32`](../hash.lm2#L430):**
+**Форма вызова [`gb_crc32`](../hash.lm2#L560):**
 
 ```lm2
 hash\gb\crc32(input_data input_len)
@@ -1983,16 +2089,18 @@ hash\gb\crc32(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_EXTERN u64 gb_crc64 ( void const * data , isize len )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_crc64`](../hash.lm2#L460):**
+**Форма вызова [`gb_crc64`](../hash.lm2#L590):**
 
 ```lm2
 hash\gb\crc64(input_data input_len)
@@ -2012,11 +2120,13 @@ hash\gb\crc64(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
+| `a` | `gbAllocator` | — |
 | `ptr` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `new_size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `old_size` | `isize` | — |
+| `new_size` | `isize` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
@@ -2024,9 +2134,9 @@ GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_s
 
 Используйте это, если вам не нужно выделение размера "fancy".
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_default_resize_align`](../os.lm2#L1814):**
+**Форма вызова [`gb_default_resize_align`](../os.lm2#L2434):**
 
 ```lm2
 os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -2046,13 +2156,15 @@ os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `i32`.
+
 ```c
 GB_DEF i32 gb_digit_to_int ( char c )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_digit_to_int`](../os.lm2#L1790):**
+**Форма вызова [`gb_digit_to_int`](../os.lm2#L2076):**
 
 ```lm2
 os\gb\digit_to_int(input_c)
@@ -2072,7 +2184,9 @@ os\gb\digit_to_int(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `filepath` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbDllHandle`.
 
 ```c
 GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
@@ -2082,9 +2196,9 @@ GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
 
 DLL Обработка
 
-**Native result:** `gbDllHandle`.
+**Нативный результат:** `gbDllHandle`.
 
-**Форма вызова [`gb_dll_load`](../os.lm2#L1641):**
+**Форма вызова [`gb_dll_load`](../os.lm2#L2092):**
 
 ```lm2
 os\gb\dll_load(input_filepath)
@@ -2102,16 +2216,18 @@ os\gb\dll_load(input_filepath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dll` | `c.gbDllHandle` | — |
-| `proc_name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `dll` | `gbDllHandle` | — |
+| `proc_name` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbDllProc`.
 
 ```c
 GB_DEF gbDllProc gb_dll_proc_address ( gbDllHandle dll , char const * proc_name )
 ```
 
-**Native result:** `gbDllProc`.
+**Нативный результат:** `gbDllProc`.
 
-**Форма вызова [`gb_dll_proc_address`](../os.lm2#L1826):**
+**Форма вызова [`gb_dll_proc_address`](../os.lm2#L2446):**
 
 ```lm2
 os\gb\dll_proc_address(input_dll input_proc_name)
@@ -2131,15 +2247,15 @@ os\gb\dll_proc_address(input_dll input_proc_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `dll` | `c.gbDllHandle` | — |
+| `dll` | `gbDllHandle` | — |
 
 ```c
 GB_DEF void gb_dll_unload ( gbDllHandle dll )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_dll_unload`](../os.lm2#L1571):**
+**Форма вызова [`gb_dll_unload`](../os.lm2#L2201):**
 
 ```lm2
 os\gb\dll_unload(input_dll)
@@ -2159,15 +2275,17 @@ os\gb\dll_unload(input_dll)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i` | `c.u16` | — |
+| `i` | `u16` | — |
+
+**Тип результата LMX:** `u16`.
 
 ```c
 GB_DEF u16 gb_endian_swap16 ( u16 i )
 ```
 
-**Native result:** `u16`.
+**Нативный результат:** `u16`.
 
-**Форма вызова [`gb_endian_swap16`](../os.lm2#L1691):**
+**Форма вызова [`gb_endian_swap16`](../os.lm2#L2959):**
 
 ```lm2
 os\gb\endian_swap16(input_i)
@@ -2187,15 +2305,17 @@ os\gb\endian_swap16(input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i` | `c.u32` | — |
+| `i` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_DEF u32 gb_endian_swap32 ( u32 i )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_endian_swap32`](../os.lm2#L1709):**
+**Форма вызова [`gb_endian_swap32`](../os.lm2#L2997):**
 
 ```lm2
 os\gb\endian_swap32(input_i)
@@ -2215,15 +2335,17 @@ os\gb\endian_swap32(input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `i` | `c.u64` | — |
+| `i` | `u64` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_DEF u64 gb_endian_swap64 ( u64 i )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_endian_swap64`](../os.lm2#L1727):**
+**Форма вызова [`gb_endian_swap64`](../os.lm2#L3025):**
 
 ```lm2
 os\gb\endian_swap64(input_i)
@@ -2243,15 +2365,15 @@ os\gb\endian_swap64(input_i)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `code` | `c.u32` | — |
+| `code` | `u32` | — |
 
 ```c
 GB_DEF void gb_exit ( u32 code )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_exit`](../os.lm2#L1700):**
+**Форма вызова [`gb_exit`](../os.lm2#L2988):**
 
 ```lm2
 os\gb\exit(input_code)
@@ -2271,15 +2393,17 @@ os\gb\exit(input_code)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_close ( gbFile * file )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_close`](../fs.lm2#L1947):**
+**Форма вызова [`gb_file_close`](../fs.lm2#L2456):**
 
 ```lm2
 fs\gb\file_close(input_file)
@@ -2299,17 +2423,19 @@ fs\gb\file_close(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `existing_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `new_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `fail_if_exists` | `c.b32` | — |
+| `existing_filename` | `const_char_ptr` | — |
+| `new_filename` | `const_char_ptr` | — |
+| `fail_if_exists` | `b32` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_copy ( char const * existing_filename , char const * new_filename , b32 fail_if_exists )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_copy`](../fs.lm2#L1750):**
+**Форма вызова [`gb_file_copy`](../fs.lm2#L2236):**
 
 ```lm2
 fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
@@ -2329,16 +2455,18 @@ fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `file` | `@gbFile` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_create ( gbFile * file , char const * filename )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_create`](../fs.lm2#L1826):**
+**Форма вызова [`gb_file_create`](../fs.lm2#L2262):**
 
 ```lm2
 fs\gb\file_create(input_file input_filename)
@@ -2358,7 +2486,9 @@ fs\gb\file_create(input_file input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `filepath` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_exists ( char const * filepath )
@@ -2366,9 +2496,9 @@ GB_DEF b32 gb_file_exists ( char const * filepath )
 
 Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_exists`](../fs.lm2#L1713):**
+**Форма вызова [`gb_file_exists`](../fs.lm2#L2083):**
 
 ```lm2
 fs\gb\file_exists(input_filepath)
@@ -2386,15 +2516,15 @@ fs\gb\file_exists(input_filepath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fc` | `@c.gbFileContents` | — |
+| `fc` | `@gbFileContents` | — |
 
 ```c
 GB_DEF void gb_file_free_contents ( gbFileContents * fc )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_file_free_contents`](../fs.lm2#L1984):**
+**Форма вызова [`gb_file_free_contents`](../fs.lm2#L2484):**
 
 ```lm2
 fs\gb\file_free_contents(input_fc)
@@ -2414,15 +2544,17 @@ fs\gb\file_free_contents(input_fc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `std` | `c.gbFileStandardType` | — |
+| `std` | `gbFileStandardType` | — |
+
+**Тип результата LMX:** `gbFile_ptr_const`.
 
 ```c
 GB_DEF gbFile * const gb_file_get_standard ( gbFileStandardType std )
 ```
 
-**Native result:** `gbFile * const`.
+**Нативный результат:** `gbFile * const`.
 
-**Форма вызова [`gb_file_get_standard`](../fs.lm2#L1682):**
+**Форма вызова [`gb_file_get_standard`](../fs.lm2#L2182):**
 
 ```lm2
 fs\gb\file_get_standard(input_std)
@@ -2442,15 +2574,17 @@ fs\gb\file_get_standard(input_std)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_has_changed ( gbFile * file )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_has_changed`](../fs.lm2#L1938):**
+**Форма вызова [`gb_file_has_changed`](../fs.lm2#L2438):**
 
 ```lm2
 fs\gb\file_has_changed(input_file)
@@ -2470,15 +2604,17 @@ fs\gb\file_has_changed(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `filepath` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileTime`.
 
 ```c
 GB_DEF gbFileTime gb_file_last_write_time ( char const * filepath )
 ```
 
-**Native result:** `gbFileTime`.
+**Нативный результат:** `gbFileTime`.
 
-**Форма вызова [`gb_file_last_write_time`](../fs.lm2#L1722):**
+**Форма вызова [`gb_file_last_write_time`](../fs.lm2#L2092):**
 
 ```lm2
 fs\gb\file_last_write_time(input_filepath)
@@ -2498,16 +2634,18 @@ fs\gb\file_last_write_time(input_filepath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `existing_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `new_filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `existing_filename` | `const_char_ptr` | — |
+| `new_filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_move ( char const * existing_filename , char const * new_filename )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_move`](../fs.lm2#L1694):**
+**Форма вызова [`gb_file_move`](../fs.lm2#L2064):**
 
 ```lm2
 fs\gb\file_move(input_existing_filename input_new_filename)
@@ -2527,15 +2665,17 @@ fs\gb\file_move(input_existing_filename input_new_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_file_name ( gbFile * file )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_file_name`](../fs.lm2#L1975):**
+**Форма вызова [`gb_file_name`](../fs.lm2#L2447):**
 
 ```lm2
 fs\gb\file_name(input_file)
@@ -2555,18 +2695,20 @@ fs\gb\file_name(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `fd` | `c.gbFileDescriptor` | — |
-| `ops` | `c.gbFileOperations` | — |
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `file` | `@gbFile` | — |
+| `fd` | `gbFileDescriptor` | — |
+| `ops` | `gbFileOperations` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_new ( gbFile * file , gbFileDescriptor fd , gbFileOperations ops , char const * filename )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_new`](../fs.lm2#L1766):**
+**Форма вызова [`gb_file_new`](../fs.lm2#L2332):**
 
 ```lm2
 fs\gb\file_new(input_file input_fd input_ops input_filename)
@@ -2586,16 +2728,18 @@ fs\gb\file_new(input_file input_fd input_ops input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `file` | `@gbFile` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_open ( gbFile * file , char const * filename )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_open`](../fs.lm2#L1832):**
+**Форма вызова [`gb_file_open`](../fs.lm2#L2268):**
 
 ```lm2
 fs\gb\file_open(input_file input_filename)
@@ -2615,17 +2759,19 @@ fs\gb\file_open(input_file input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `mode` | `c.gbFileMode` | — |
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `file` | `@gbFile` | — |
+| `mode` | `gbFileMode` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_open_mode ( gbFile * file , gbFileMode mode , char const * filename )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_open_mode`](../fs.lm2#L1780):**
+**Форма вызова [`gb_file_open_mode`](../fs.lm2#L2346):**
 
 ```lm2
 fs\gb\file_open_mode(input_file input_mode input_filename)
@@ -2645,17 +2791,19 @@ fs\gb\file_open_mode(input_file input_mode input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
 | `buffer` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_read ( gbFile * file , void * buffer , isize size )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_read`](../fs.lm2#L1894):**
+**Форма вызова [`gb_file_read`](../fs.lm2#L2394):**
 
 ```lm2
 fs\gb\file_read(input_file input_buffer input_size)
@@ -2675,18 +2823,20 @@ fs\gb\file_read(input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
 | `buffer` | `@` | — |
-| `size` | `c.isize` | — |
-| `offset` | `c.i64` | — |
+| `size` | `isize` | — |
+| `offset` | `i64` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_read_at ( gbFile * file , void * buffer , isize size , i64 offset )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_read_at`](../fs.lm2#L1910):**
+**Форма вызова [`gb_file_read_at`](../fs.lm2#L2410):**
 
 ```lm2
 fs\gb\file_read_at(input_file input_buffer input_size input_offset)
@@ -2706,19 +2856,21 @@ fs\gb\file_read_at(input_file input_buffer input_size input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
 | `buffer` | `@` | — |
-| `size` | `c.isize` | — |
-| `offset` | `c.i64` | — |
-| `bytes_read` | `@c.isize` | — |
+| `size` | `isize` | — |
+| `offset` | `i64` | — |
+| `bytes_read` | `@isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_read_at_check ( gbFile * file , void * buffer , isize size , i64 offset , isize * bytes_read )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_read_at_check`](../fs.lm2#L1928):**
+**Форма вызова [`gb_file_read_at_check`](../fs.lm2#L2428):**
 
 ```lm2
 fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
@@ -2738,17 +2890,19 @@ fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_b
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `zero_terminate` | `c.b32` | — |
-| `filepath` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `a` | `gbAllocator` | — |
+| `zero_terminate` | `b32` | — |
+| `filepath` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbFileContents`.
 
 ```c
 GB_DEF gbFileContents gb_file_read_contents ( gbAllocator a , b32 zero_terminate , char const * filepath )
 ```
 
-**Native result:** `gbFileContents`.
+**Нативный результат:** `gbFileContents`.
 
-**Форма вызова [`gb_file_read_contents`](../fs.lm2#L1736):**
+**Форма вызова [`gb_file_read_contents`](../fs.lm2#L2250):**
 
 ```lm2
 fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
@@ -2768,15 +2922,17 @@ fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `filename` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_remove ( char const * filename )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_remove`](../fs.lm2#L1703):**
+**Форма вызова [`gb_file_remove`](../fs.lm2#L2073):**
 
 ```lm2
 fs\gb\file_remove(input_filename)
@@ -2796,16 +2952,18 @@ fs\gb\file_remove(input_filename)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `offset` | `c.i64` | — |
+| `file` | `@gbFile` | — |
+| `offset` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_file_seek ( gbFile * file , i64 offset )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_file_seek`](../fs.lm2#L1803):**
+**Форма вызова [`gb_file_seek`](../fs.lm2#L2369):**
 
 ```lm2
 fs\gb\file_seek(input_file input_offset)
@@ -2825,15 +2983,17 @@ fs\gb\file_seek(input_file input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_file_seek_to_end ( gbFile * file )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_file_seek_to_end`](../fs.lm2#L1956):**
+**Форма вызова [`gb_file_seek_to_end`](../fs.lm2#L2465):**
 
 ```lm2
 fs\gb\file_seek_to_end(input_file)
@@ -2853,15 +3013,17 @@ fs\gb\file_seek_to_end(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_file_size ( gbFile * file )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_file_size`](../fs.lm2#L1961):**
+**Форма вызова [`gb_file_size`](../fs.lm2#L2470):**
 
 ```lm2
 fs\gb\file_size(input_file)
@@ -2881,16 +3043,18 @@ fs\gb\file_size(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `bytes` | `c.i64` | — |
+| `file` | `@gbFile` | — |
+| `bytes` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_file_skip ( gbFile * file , i64 bytes )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_file_skip`](../fs.lm2#L1792):**
+**Форма вызова [`gb_file_skip`](../fs.lm2#L2358):**
 
 ```lm2
 fs\gb\file_skip(input_file input_bytes)
@@ -2910,15 +3074,17 @@ fs\gb\file_skip(input_file input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
+| `file` | `@gbFile` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_file_tell ( gbFile * file )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_file_tell`](../fs.lm2#L1966):**
+**Форма вызова [`gb_file_tell`](../fs.lm2#L2475):**
 
 ```lm2
 fs\gb\file_tell(input_file)
@@ -2938,16 +3104,18 @@ fs\gb\file_tell(input_file)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `size` | `c.i64` | — |
+| `file` | `@gbFile` | — |
+| `size` | `i64` | — |
+
+**Тип результата LMX:** `gbFileError`.
 
 ```c
 GB_DEF gbFileError gb_file_truncate ( gbFile * file , i64 size )
 ```
 
-**Native result:** `gbFileError`.
+**Нативный результат:** `gbFileError`.
 
-**Форма вызова [`gb_file_truncate`](../fs.lm2#L1814):**
+**Форма вызова [`gb_file_truncate`](../fs.lm2#L2380):**
 
 ```lm2
 fs\gb\file_truncate(input_file input_size)
@@ -2967,17 +3135,19 @@ fs\gb\file_truncate(input_file input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
+| `file` | `@gbFile` | — |
+| `buffer` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_write ( gbFile * file , void const * buffer , isize size )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_write`](../fs.lm2#L1864):**
+**Форма вызова [`gb_file_write`](../fs.lm2#L2282):**
 
 ```lm2
 fs\gb\file_write(input_file input_buffer input_size)
@@ -2997,18 +3167,20 @@ fs\gb\file_write(input_file input_buffer input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
-| `offset` | `c.i64` | — |
+| `file` | `@gbFile` | — |
+| `buffer` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+| `offset` | `i64` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_write_at ( gbFile * file , void const * buffer , isize size , i64 offset )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_write_at`](../fs.lm2#L1880):**
+**Форма вызова [`gb_file_write_at`](../fs.lm2#L2298):**
 
 ```lm2
 fs\gb\file_write_at(input_file input_buffer input_size input_offset)
@@ -3028,19 +3200,21 @@ fs\gb\file_write_at(input_file input_buffer input_size input_offset)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.gbFile` | — |
-| `buffer` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
-| `offset` | `c.i64` | — |
-| `bytes_written` | `@c.isize` | — |
+| `file` | `@gbFile` | — |
+| `buffer` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+| `offset` | `i64` | — |
+| `bytes_written` | `@isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_file_write_at_check ( gbFile * file , void const * buffer , isize size , i64 offset , isize * bytes_written )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_file_write_at_check`](../fs.lm2#L1850):**
+**Форма вызова [`gb_file_write_at_check`](../fs.lm2#L2316):**
 
 ```lm2
 fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
@@ -3060,16 +3234,18 @@ fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_fnv32 ( void const * data , isize len )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_fnv32`](../hash.lm2#L436):**
+**Форма вызова [`gb_fnv32`](../hash.lm2#L566):**
 
 ```lm2
 hash\gb\fnv32(input_data input_len)
@@ -3089,16 +3265,18 @@ hash\gb\fnv32(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_fnv32a ( void const * data , isize len )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_fnv32a`](../hash.lm2#L442):**
+**Форма вызова [`gb_fnv32a`](../hash.lm2#L572):**
 
 ```lm2
 hash\gb\fnv32a(input_data input_len)
@@ -3118,16 +3296,18 @@ hash\gb\fnv32a(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_EXTERN u64 gb_fnv64 ( void const * data , isize len )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_fnv64`](../hash.lm2#L466):**
+**Форма вызова [`gb_fnv64`](../hash.lm2#L596):**
 
 ```lm2
 hash\gb\fnv64(input_data input_len)
@@ -3147,16 +3327,18 @@ hash\gb\fnv64(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_EXTERN u64 gb_fnv64a ( void const * data , isize len )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_fnv64a`](../hash.lm2#L472):**
+**Форма вызова [`gb_fnv64a`](../hash.lm2#L602):**
 
 ```lm2
 hash\gb\fnv64a(input_data input_len)
@@ -3176,17 +3358,19 @@ hash\gb\fnv64a(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.gbFile` | — |
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `f` | `@gbFile` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS ( 2 )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
 **Форма вызова `gb_fprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3202,17 +3386,19 @@ GB_DEF isize gb_fprintf ( gbFile * f , char const * fmt , ... ) GB_PRINTF_ARGS (
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@c.gbFile` | — |
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `va` | `c.va_list` | — |
+| `f` | `@gbFile` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_fprintf_va ( gbFile * f , char const * fmt , va_list va )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_fprintf_va`](../text.lm2#L3309):**
+**Форма вызова [`gb_fprintf_va`](../text.lm2#L3776):**
 
 ```lm2
 text\gb\fprintf_va(input_f input_fmt input_va)
@@ -3232,16 +3418,16 @@ text\gb\fprintf_va(input_f input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
+| `a` | `gbAllocator` | — |
 | `ptr` | `@` | — |
 
 ```c
 GB_DEF void gb_free ( gbAllocator a , void * ptr )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_free`](../os.lm2#L3804):**
+**Форма вызова [`gb_free`](../os.lm2#L4908):**
 
 ```lm2
 os\memory\gb\free(input_a input_ptr)
@@ -3261,15 +3447,15 @@ os\memory\gb\free(input_a input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
+| `a` | `gbAllocator` | — |
 
 ```c
 GB_DEF void gb_free_all ( gbAllocator a )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_free_all`](../os.lm2#L3709):**
+**Форма вызова [`gb_free_all`](../os.lm2#L4718):**
 
 ```lm2
 os\memory\gb\free_all(input_a)
@@ -3289,7 +3475,9 @@ os\memory\gb\free_all(input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fl` | `@c.gbFreeList` | — |
+| `fl` | `@gbFreeList` | — |
+
+**Тип результата LMX:** `gbAllocator`.
 
 ```c
 GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
@@ -3297,9 +3485,9 @@ GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
 
 type распределения: выделить, бесплатно, free_all, изменить размер.
 
-**Native result:** `gbAllocator`.
+**Нативный результат:** `gbAllocator`.
 
-**Форма вызова [`gb_free_list_allocator`](../os.lm2#L4173):**
+**Форма вызова [`gb_free_list_allocator`](../os.lm2#L5242):**
 
 ```lm2
 os\memory\gb\free_list_allocator(input_fl)
@@ -3318,20 +3506,22 @@ os\memory\gb\free_list_allocator(input_fl)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `allocator_data` | `@` | — |
-| `type` | `c.gbAllocationType` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `type` | `gbAllocationType` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
 | `old_memory` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `flags` | `c.u64` | — |
+| `old_size` | `isize` | — |
+| `flags` | `u64` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * gb_free_list_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_free_list_allocator_proc`](../os.lm2#L3906):**
+**Форма вызова [`gb_free_list_allocator_proc`](../os.lm2#L4996):**
 
 ```lm2
 os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -3351,17 +3541,17 @@ os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fl` | `@c.gbFreeList` | — |
+| `fl` | `@gbFreeList` | — |
 | `start` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_free_list_init ( gbFreeList * fl , void * start , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_free_list_init`](../os.lm2#L4085):**
+**Форма вызова [`gb_free_list_init`](../os.lm2#L5154):**
 
 ```lm2
 os\memory\gb\free_list_init(input_fl input_start input_size)
@@ -3381,17 +3571,17 @@ os\memory\gb\free_list_init(input_fl input_start input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fl` | `@c.gbFreeList` | — |
-| `backing` | `c.gbAllocator` | — |
-| `size` | `c.isize` | — |
+| `fl` | `@gbFreeList` | — |
+| `backing` | `gbAllocator` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_free_list_init_from_allocator ( gbFreeList * fl , gbAllocator backing , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_free_list_init_from_allocator`](../os.lm2#L4072):**
+**Форма вызова [`gb_free_list_init_from_allocator`](../os.lm2#L5141):**
 
 ```lm2
 os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
@@ -3411,15 +3601,17 @@ os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
 
 Без аргументов.
 
+**Тип результата LMX:** `gbAllocator`.
+
 ```c
 GB_DEF gbAllocator gb_heap_allocator ( void )
 ```
 
 Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
-**Native result:** `gbAllocator`.
+**Нативный результат:** `gbAllocator`.
 
-**Форма вызова [`gb_heap_allocator`](../os.lm2#L4128):**
+**Форма вызова [`gb_heap_allocator`](../os.lm2#L5197):**
 
 ```lm2
 os\memory\gb\heap_allocator()
@@ -3438,20 +3630,22 @@ os\memory\gb\heap_allocator()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `allocator_data` | `@` | — |
-| `type` | `c.gbAllocationType` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `type` | `gbAllocationType` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
 | `old_memory` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `flags` | `c.u64` | — |
+| `old_size` | `isize` | — |
+| `flags` | `u64` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * gb_heap_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_heap_allocator_proc`](../os.lm2#L3917):**
+**Форма вызова [`gb_heap_allocator_proc`](../os.lm2#L5007):**
 
 ```lm2
 os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -3473,13 +3667,15 @@ os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size inpu
 |---|---|---|
 | `c` | `char` | — |
 
+**Тип результата LMX:** `i32`.
+
 ```c
 GB_DEF i32 gb_hex_digit_to_int ( char c )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_hex_digit_to_int`](../os.lm2#L1795):**
+**Форма вызова [`gb_hex_digit_to_int`](../os.lm2#L2081):**
 
 ```lm2
 os\gb\hex_digit_to_int(input_c)
@@ -3499,17 +3695,17 @@ os\gb\hex_digit_to_int(input_c)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.i64` | — |
+| `value` | `i64` | — |
 | `string` | `@char` | — |
-| `base` | `c.i32` | — |
+| `base` | `i32` | — |
 
 ```c
 GB_DEF void gb_i64_to_str ( i64 value , char * string , i32 base )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_i64_to_str`](../os.lm2#L1853):**
+**Форма вызова [`gb_i64_to_str`](../os.lm2#L2473):**
 
 ```lm2
 os\gb\i64_to_str(input_value input_string input_base)
@@ -3529,15 +3725,17 @@ os\gb\i64_to_str(input_value input_string input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `err` | `c.lmx_bundles_extra_gb_gbIniError_const_cbb4eabc9d` | — |
+| `err` | `gbIniError_const` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 char const * gb_ini_error_string ( gbIniError const err )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_ini_error_string`](../document.lm2#L21195):**
+**Форма вызова [`gb_ini_error_string`](../document.lm2#L22647):**
 
 ```lm2
 document\config\gb\ini_error_string(input_err)
@@ -3557,17 +3755,19 @@ document\config\gb\ini_error_string(input_err)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `filename` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `handler_func` | `@c.gbIniHandler` | — |
+| `filename` | `const_char_ptr` | — |
+| `handler_func` | `@gbIniHandler` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `gbIniError`.
 
 ```c
 gbIniError gb_ini_parse ( char const * filename , gbIniHandler * handler_func , void * data )
 ```
 
-**Native result:** `gbIniError`.
+**Нативный результат:** `gbIniError`.
 
-**Форма вызова [`gb_ini_parse`](../document.lm2#L21209):**
+**Форма вызова [`gb_ini_parse`](../document.lm2#L22671):**
 
 ```lm2
 document\config\gb\ini_parse(input_filename input_handler_func input_data)
@@ -3587,17 +3787,19 @@ document\config\gb\ini_parse(input_filename input_handler_func input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `file` | `@c.FILE` | — |
-| `handler_func` | `@c.gbIniHandler` | — |
+| `file` | `@FILE` | — |
+| `handler_func` | `@gbIniHandler` | — |
 | `data` | `@` | — |
+
+**Тип результата LMX:** `gbIniError`.
 
 ```c
 gbIniError gb_ini_parse_file ( FILE * file , gbIniHandler * handler_func , void * data )
 ```
 
-**Native result:** `gbIniError`.
+**Нативный результат:** `gbIniError`.
 
-**Форма вызова [`gb_ini_parse_file`](../document.lm2#L21223):**
+**Форма вызова [`gb_ini_parse_file`](../document.lm2#L22685):**
 
 ```lm2
 document\config\gb\ini_parse_file(input_file input_handler_func input_data)
@@ -3617,7 +3819,9 @@ document\config\gb\ini_parse_file(input_file input_handler_func input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `x` | `c.isize` | — |
+| `x` | `isize` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_is_power_of_two ( isize x )
@@ -3627,9 +3831,9 @@ GB_DEF b32 gb_is_power_of_two ( isize x )
 
 memory
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_is_power_of_two`](../os.lm2#L1630):**
+**Форма вызова [`gb_is_power_of_two`](../os.lm2#L2360):**
 
 ```lm2
 os\gb\is_power_of_two(input_x)
@@ -3647,16 +3851,16 @@ os\gb\is_power_of_two(input_x)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbKeyState` | — |
-| `is_down` | `c.b32` | — |
+| `s` | `@gbKeyState` | — |
+| `is_down` | `b32` | — |
 
 ```c
 GB_DEF void gb_key_state_update ( gbKeyState * s , b32 is_down )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_key_state_update`](../os.lm2#L2050):**
+**Форма вызова [`gb_key_state_update`](../os.lm2#L2602):**
 
 ```lm2
 os\gb\key_state_update(input_s input_is_down)
@@ -3680,9 +3884,9 @@ os\gb\key_state_update(input_s input_is_down)
 GB_DEF void gb_lfence ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_lfence`](../os.lm2#L2258):**
+**Форма вызова [`gb_lfence`](../os.lm2#L2823):**
 
 ```lm2
 os\gb\lfence()
@@ -3702,17 +3906,19 @@ os\gb\lfence()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `byte_value` | `c.u8` | — |
-| `size` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `byte_value` | `u8` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 GB_DEF void const * gb_memchr ( void const * data , u8 byte_value , isize size )
 ```
 
-**Native result:** `void const *`.
+**Нативный результат:** `void const *`.
 
-**Форма вызова [`gb_memchr`](../os.lm2#L3866):**
+**Форма вызова [`gb_memchr`](../os.lm2#L4806):**
 
 ```lm2
 os\memory\gb\memchr(input_data input_byte_value input_size)
@@ -3732,17 +3938,19 @@ os\memory\gb\memchr(input_data input_byte_value input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `s2` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
+| `s1` | `const_void_ptr` | — |
+| `s2` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_memcompare ( void const * s1 , void const * s2 , isize size )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_memcompare`](../os.lm2#L3852):**
+**Форма вызова [`gb_memcompare`](../os.lm2#L4792):**
 
 ```lm2
 os\memory\gb\memcompare(input_s1 input_s2 input_size)
@@ -3763,16 +3971,18 @@ os\memory\gb\memcompare(input_s1 input_s2 input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@` | — |
-| `source` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
+| `source` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_memcopy ( void * dest , void const * source , isize size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_memcopy`](../os.lm2#L3955):**
+**Форма вызова [`gb_memcopy`](../os.lm2#L4956):**
 
 ```lm2
 os\memory\gb\memcopy(input_dest input_source input_size)
@@ -3793,16 +4003,18 @@ os\memory\gb\memcopy(input_dest input_source input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@` | — |
-| `source` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `size` | `c.isize` | — |
+| `source` | `const_void_ptr` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_memmove ( void * dest , void const * source , isize size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_memmove`](../os.lm2#L3962):**
+**Форма вызова [`gb_memmove`](../os.lm2#L4963):**
 
 ```lm2
 os\memory\gb\memmove(input_dest input_source input_size)
@@ -3822,17 +4034,19 @@ os\memory\gb\memmove(input_dest input_source input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `byte_value` | `c.u8` | — |
-| `size` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `byte_value` | `u8` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 GB_DEF void const * gb_memrchr ( void const * data , u8 byte_value , isize size )
 ```
 
-**Native result:** `void const *`.
+**Нативный результат:** `void const *`.
 
-**Форма вызова [`gb_memrchr`](../os.lm2#L3873):**
+**Форма вызова [`gb_memrchr`](../os.lm2#L4813):**
 
 ```lm2
 os\memory\gb\memrchr(input_data input_byte_value input_size)
@@ -3853,16 +4067,18 @@ os\memory\gb\memrchr(input_data input_byte_value input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `@` | — |
-| `byte_value` | `c.u8` | — |
-| `size` | `c.isize` | — |
+| `byte_value` | `u8` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_memset ( void * data , u8 byte_value , isize size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_memset`](../os.lm2#L3976):**
+**Форма вызова [`gb_memset`](../os.lm2#L5058):**
 
 ```lm2
 os\memory\gb\memset(input_data input_byte_value input_size)
@@ -3884,15 +4100,15 @@ os\memory\gb\memset(input_data input_byte_value input_size)
 |---|---|---|
 | `i` | `@` | — |
 | `j` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_memswap ( void * i , void * j , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_memswap`](../os.lm2#L3989):**
+**Форма вызова [`gb_memswap`](../os.lm2#L5044):**
 
 ```lm2
 os\memory\gb\memswap(input_i input_j input_size)
@@ -3916,9 +4132,9 @@ os\memory\gb\memswap(input_i input_j input_size)
 GB_DEF void gb_mfence ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_mfence`](../os.lm2#L2263):**
+**Форма вызова [`gb_mfence`](../os.lm2#L2828):**
 
 ```lm2
 os\gb\mfence()
@@ -3938,8 +4154,10 @@ os\gb\mfence()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
@@ -3947,9 +4165,9 @@ GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
 
 Начальное значение по умолчанию 0x9747b28c. Примечание (счет): я предпочитаю использовать murmur64 для большинства хэшей.
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_murmur32`](../hash.lm2#L449):**
+**Форма вызова [`gb_murmur32`](../hash.lm2#L579):**
 
 ```lm2
 hash\gb\murmur32(input_data input_len)
@@ -3967,17 +4185,19 @@ hash\gb\murmur32(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
-| `seed` | `c.u32` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+| `seed` | `u32` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_EXTERN u32 gb_murmur32_seed ( void const * data , isize len , u32 seed )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_murmur32_seed`](../hash.lm2#L492):**
+**Форма вызова [`gb_murmur32_seed`](../hash.lm2#L622):**
 
 ```lm2
 hash\gb\murmur32_seed(input_data input_len input_seed)
@@ -3997,16 +4217,18 @@ hash\gb\murmur32_seed(input_data input_len input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_EXTERN u64 gb_murmur64 ( void const * data , isize len )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_murmur64`](../hash.lm2#L478):**
+**Форма вызова [`gb_murmur64`](../hash.lm2#L608):**
 
 ```lm2
 hash\gb\murmur64(input_data input_len)
@@ -4026,17 +4248,19 @@ hash\gb\murmur64(input_data input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `len` | `c.isize` | — |
-| `seed` | `c.u64` | — |
+| `data` | `const_void_ptr` | — |
+| `len` | `isize` | — |
+| `seed` | `u64` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_EXTERN u64 gb_murmur64_seed ( void const * data , isize len , u64 seed )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_murmur64_seed`](../hash.lm2#L506):**
+**Форма вызова [`gb_murmur64_seed`](../hash.lm2#L636):**
 
 ```lm2
 hash\gb\murmur64_seed(input_data input_len input_seed)
@@ -4056,15 +4280,15 @@ hash\gb\murmur64_seed(input_data input_len input_seed)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.gbMutex` | — |
+| `m` | `@gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_destroy ( gbMutex * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_mutex_destroy`](../os.lm2#L9417):**
+**Форма вызова [`gb_mutex_destroy`](../os.lm2#L11706):**
 
 ```lm2
 os\thread\gb\mutex_destroy(input_m)
@@ -4084,15 +4308,15 @@ os\thread\gb\mutex_destroy(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.gbMutex` | — |
+| `m` | `@gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_init ( gbMutex * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_mutex_init`](../os.lm2#L9422):**
+**Форма вызова [`gb_mutex_init`](../os.lm2#L11711):**
 
 ```lm2
 os\thread\gb\mutex_init(input_m)
@@ -4112,15 +4336,15 @@ os\thread\gb\mutex_init(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.gbMutex` | — |
+| `m` | `@gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_lock ( gbMutex * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_mutex_lock`](../os.lm2#L9427):**
+**Форма вызова [`gb_mutex_lock`](../os.lm2#L11716):**
 
 ```lm2
 os\thread\gb\mutex_lock(input_m)
@@ -4140,15 +4364,17 @@ os\thread\gb\mutex_lock(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.gbMutex` | — |
+| `m` | `@gbMutex` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_mutex_try_lock ( gbMutex * m )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_mutex_try_lock`](../os.lm2#L9409):**
+**Форма вызова [`gb_mutex_try_lock`](../os.lm2#L11698):**
 
 ```lm2
 os\thread\gb\mutex_try_lock(input_m)
@@ -4168,15 +4394,15 @@ os\thread\gb\mutex_try_lock(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `m` | `@c.gbMutex` | — |
+| `m` | `@gbMutex` | — |
 
 ```c
 GB_DEF void gb_mutex_unlock ( gbMutex * m )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_mutex_unlock`](../os.lm2#L9432):**
+**Форма вызова [`gb_mutex_unlock`](../os.lm2#L11721):**
 
 ```lm2
 os\thread\gb\mutex_unlock(input_m)
@@ -4196,15 +4422,17 @@ os\thread\gb\mutex_unlock(input_m)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_path_base_name ( char const * path )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_path_base_name`](../os.lm2#L5231):**
+**Форма вызова [`gb_path_base_name`](../os.lm2#L6441):**
 
 ```lm2
 os\path\gb\path_base_name(input_path)
@@ -4224,15 +4452,17 @@ os\path\gb\path_base_name(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_path_extension ( char const * path )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_path_extension`](../os.lm2#L5236):**
+**Форма вызова [`gb_path_extension`](../os.lm2#L6446):**
 
 ```lm2
 os\path\gb\path_extension(input_path)
@@ -4252,16 +4482,18 @@ os\path\gb\path_extension(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `a` | `gbAllocator` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_path_get_full_name ( gbAllocator a , char const * path )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_path_get_full_name`](../os.lm2#L5248):**
+**Форма вызова [`gb_path_get_full_name`](../os.lm2#L6487):**
 
 ```lm2
 os\path\gb\path_get_full_name(input_a input_path)
@@ -4281,15 +4513,17 @@ os\path\gb\path_get_full_name(input_a input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_path_is_absolute ( char const * path )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_path_is_absolute`](../os.lm2#L5212):**
+**Форма вызова [`gb_path_is_absolute`](../os.lm2#L6455):**
 
 ```lm2
 os\path\gb\path_is_absolute(input_path)
@@ -4309,15 +4543,17 @@ os\path\gb\path_is_absolute(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_path_is_relative ( char const * path )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_path_is_relative`](../os.lm2#L5217):**
+**Форма вызова [`gb_path_is_relative`](../os.lm2#L6460):**
 
 ```lm2
 os\path\gb\path_is_relative(input_path)
@@ -4337,15 +4573,17 @@ os\path\gb\path_is_relative(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `path` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `path` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_path_is_root ( char const * path )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_path_is_root`](../os.lm2#L5222):**
+**Форма вызова [`gb_path_is_root`](../os.lm2#L6465):**
 
 ```lm2
 os\path\gb\path_is_root(input_path)
@@ -4365,15 +4603,15 @@ os\path\gb\path_is_root(input_path)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_destroy ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_destroy`](../os.lm2#L2323):**
+**Форма вызова [`gb_platform_destroy`](../os.lm2#L2888):**
 
 ```lm2
 os\gb\platform_destroy(input_p)
@@ -4393,15 +4631,15 @@ os\gb\platform_destroy(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_display ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_display`](../os.lm2#L2328):**
+**Форма вызова [`gb_platform_display`](../os.lm2#L2893):**
 
 ```lm2
 os\gb\platform_display(input_p)
@@ -4421,8 +4659,10 @@ os\gb\platform_display(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `a` | `c.gbAllocator` | — |
+| `p` | `@gbPlatform` | — |
+| `a` | `gbAllocator` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
@@ -4430,9 +4670,9 @@ GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
 
 Ручка UTF-8
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_platform_get_clipboard_text`](../os.lm2#L2084):**
+**Форма вызова [`gb_platform_get_clipboard_text`](../os.lm2#L2694):**
 
 ```lm2
 os\gb\platform_get_clipboard_text(input_p input_a)
@@ -4450,15 +4690,17 @@ os\gb\platform_get_clipboard_text(input_p input_a)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_platform_has_clipboard_text ( gbPlatform * p )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_platform_has_clipboard_text`](../os.lm2#L2315):**
+**Форма вызова [`gb_platform_has_clipboard_text`](../os.lm2#L2880):**
 
 ```lm2
 os\gb\platform_has_clipboard_text(input_p)
@@ -4478,15 +4720,15 @@ os\gb\platform_has_clipboard_text(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_hide_window ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_hide_window`](../os.lm2#L2333):**
+**Форма вызова [`gb_platform_hide_window`](../os.lm2#L2898):**
 
 ```lm2
 os\gb\platform_hide_window(input_p)
@@ -4506,15 +4748,17 @@ os\gb\platform_hide_window(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `window_title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `width` | `c.i32` | — |
-| `height` | `c.i32` | — |
-| `window_flags` | `c.u32` | — |
-| `major` | `c.i32` | — |
-| `minor` | `c.i32` | — |
-| `core` | `c.b32` | — |
-| `compatible` | `c.b32` | — |
+| `p` | `@gbPlatform` | — |
+| `window_title` | `const_char_ptr` | — |
+| `width` | `i32` | — |
+| `height` | `i32` | — |
+| `window_flags` | `u32` | — |
+| `major` | `i32` | — |
+| `minor` | `i32` | — |
+| `core` | `b32` | — |
+| `compatible` | `b32` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags , i32 major , i32 minor , b32 core , b32 compatible )
@@ -4522,9 +4766,9 @@ GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_t
 
 OpenGL-рендеринг
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_platform_init_with_opengl`](../os.lm2#L2158):**
+**Форма вызова [`gb_platform_init_with_opengl`](../os.lm2#L2681):**
 
 ```lm2
 os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
@@ -4542,11 +4786,13 @@ os\gb\platform_init_with_opengl(input_p input_window_title input_width input_hei
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `window_title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `width` | `c.i32` | — |
-| `height` | `c.i32` | — |
-| `window_flags` | `c.u32` | — |
+| `p` | `@gbPlatform` | — |
+| `window_title` | `const_char_ptr` | — |
+| `width` | `i32` | — |
+| `height` | `i32` | — |
+| `window_flags` | `u32` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags )
@@ -4554,9 +4800,9 @@ GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window
 
 Программный рендеринг
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_platform_init_with_software`](../os.lm2#L2177):**
+**Форма вызова [`gb_platform_init_with_software`](../os.lm2#L2654):**
 
 ```lm2
 os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
@@ -4574,15 +4820,15 @@ os\gb\platform_init_with_software(input_p input_window_title input_width input_h
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_make_opengl_context_current ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_make_opengl_context_current`](../os.lm2#L2338):**
+**Форма вызова [`gb_platform_make_opengl_context_current`](../os.lm2#L2903):**
 
 ```lm2
 os\gb\platform_make_opengl_context_current(input_p)
@@ -4602,8 +4848,8 @@ os\gb\platform_make_opengl_context_current(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `p` | `@gbPlatform` | — |
+| `str` | `const_char_ptr` | — |
 
 ```c
 GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
@@ -4611,9 +4857,9 @@ GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
 
 Ручка UTF-8
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_set_clipboard_text`](../os.lm2#L2131):**
+**Форма вызова [`gb_platform_set_clipboard_text`](../os.lm2#L2635):**
 
 ```lm2
 os\gb\platform_set_clipboard_text(input_p input_str)
@@ -4631,18 +4877,18 @@ os\gb\platform_set_clipboard_text(input_p input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `index` | `c.isize` | — |
-| `left_motor` | `c.f32` | — |
-| `right_motor` | `c.f32` | — |
+| `p` | `@gbPlatform` | — |
+| `index` | `isize` | — |
+| `left_motor` | `f32` | — |
+| `right_motor` | `f32` | — |
 
 ```c
 GB_DEF void gb_platform_set_controller_vibration ( gbPlatform * p , isize index , f32 left_motor , f32 right_motor )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_set_controller_vibration`](../os.lm2#L2119):**
+**Форма вызова [`gb_platform_set_controller_vibration`](../os.lm2#L2729):**
 
 ```lm2
 os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
@@ -4662,17 +4908,17 @@ os\gb\platform_set_controller_vibration(input_p input_index input_left_motor inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `x` | `c.i32` | — |
-| `y` | `c.i32` | — |
+| `p` | `@gbPlatform` | — |
+| `x` | `i32` | — |
+| `y` | `i32` | — |
 
 ```c
 GB_DEF void gb_platform_set_mouse_position ( gbPlatform * p , i32 x , i32 y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_set_mouse_position`](../os.lm2#L2097):**
+**Форма вызова [`gb_platform_set_mouse_position`](../os.lm2#L2707):**
 
 ```lm2
 os\gb\platform_set_mouse_position(input_p input_x input_y)
@@ -4692,17 +4938,17 @@ os\gb\platform_set_mouse_position(input_p input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `x` | `c.i32` | — |
-| `y` | `c.i32` | — |
+| `p` | `@gbPlatform` | — |
+| `x` | `i32` | — |
+| `y` | `i32` | — |
 
 ```c
 GB_DEF void gb_platform_set_window_position ( gbPlatform * p , i32 x , i32 y )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_set_window_position`](../os.lm2#L2104):**
+**Форма вызова [`gb_platform_set_window_position`](../os.lm2#L2714):**
 
 ```lm2
 os\gb\platform_set_window_position(input_p input_x input_y)
@@ -4722,8 +4968,8 @@ os\gb\platform_set_window_position(input_p input_x input_y)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `title` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `p` | `@gbPlatform` | — |
+| `title` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -4732,7 +4978,7 @@ os\gb\platform_set_window_position(input_p input_x input_y)
 GB_DEF void gb_platform_set_window_title ( gbPlatform * p , char const * title , ... ) GB_PRINTF_ARGS ( 2 )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
 **Форма вызова `gb_platform_set_window_title`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -4748,16 +4994,16 @@ GB_DEF void gb_platform_set_window_title ( gbPlatform * p , char const * title ,
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `show` | `c.b32` | — |
+| `p` | `@gbPlatform` | — |
+| `show` | `b32` | — |
 
 ```c
 GB_DEF void gb_platform_show_cursor ( gbPlatform * p , b32 show )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_show_cursor`](../os.lm2#L2071):**
+**Форма вызова [`gb_platform_show_cursor`](../os.lm2#L2623):**
 
 ```lm2
 os\gb\platform_show_cursor(input_p input_show)
@@ -4777,15 +5023,15 @@ os\gb\platform_show_cursor(input_p input_show)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_show_window ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_show_window`](../os.lm2#L2343):**
+**Форма вызова [`gb_platform_show_window`](../os.lm2#L2908):**
 
 ```lm2
 os\gb\platform_show_window(input_p)
@@ -4805,15 +5051,15 @@ os\gb\platform_show_window(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_toggle_borderless ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_toggle_borderless`](../os.lm2#L2348):**
+**Форма вызова [`gb_platform_toggle_borderless`](../os.lm2#L2913):**
 
 ```lm2
 os\gb\platform_toggle_borderless(input_p)
@@ -4833,16 +5079,16 @@ os\gb\platform_toggle_borderless(input_p)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
-| `fullscreen_desktop` | `c.b32` | — |
+| `p` | `@gbPlatform` | — |
+| `fullscreen_desktop` | `b32` | — |
 
 ```c
 GB_DEF void gb_platform_toggle_fullscreen ( gbPlatform * p , b32 fullscreen_desktop )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_toggle_fullscreen`](../os.lm2#L2061):**
+**Форма вызова [`gb_platform_toggle_fullscreen`](../os.lm2#L2613):**
 
 ```lm2
 os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
@@ -4862,15 +5108,15 @@ os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `p` | `@c.gbPlatform` | — |
+| `p` | `@gbPlatform` | — |
 
 ```c
 GB_DEF void gb_platform_update ( gbPlatform * p )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_platform_update`](../os.lm2#L2353):**
+**Форма вызова [`gb_platform_update`](../os.lm2#L2918):**
 
 ```lm2
 os\gb\platform_update(input_p)
@@ -4891,15 +5137,17 @@ os\gb\platform_update(input_p)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ptr` | `@` | — |
-| `bytes` | `c.isize` | — |
+| `bytes` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_pointer_add ( void * ptr , isize bytes )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_pointer_add`](../os.lm2#L1977):**
+**Форма вызова [`gb_pointer_add`](../os.lm2#L2529):**
 
 ```lm2
 os\gb\pointer_add(input_ptr input_bytes)
@@ -4919,16 +5167,18 @@ os\gb\pointer_add(input_ptr input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `bytes` | `c.isize` | — |
+| `ptr` | `const_void_ptr` | — |
+| `bytes` | `isize` | — |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 GB_DEF void const * gb_pointer_add_const ( void const * ptr , isize bytes )
 ```
 
-**Native result:** `void const *`.
+**Нативный результат:** `void const *`.
 
-**Форма вызова [`gb_pointer_add_const`](../os.lm2#L1883):**
+**Форма вызова [`gb_pointer_add_const`](../os.lm2#L2390):**
 
 ```lm2
 os\gb\pointer_add_const(input_ptr input_bytes)
@@ -4948,16 +5198,18 @@ os\gb\pointer_add_const(input_ptr input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `begin` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `end` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
+| `begin` | `const_void_ptr` | — |
+| `end` | `const_void_ptr` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_pointer_diff ( void const * begin , void const * end )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_pointer_diff`](../os.lm2#L1681):**
+**Форма вызова [`gb_pointer_diff`](../os.lm2#L2122):**
 
 ```lm2
 os\gb\pointer_diff(input_begin input_end)
@@ -4978,15 +5230,17 @@ os\gb\pointer_diff(input_begin input_end)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ptr` | `@` | — |
-| `bytes` | `c.isize` | — |
+| `bytes` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_pointer_sub ( void * ptr , isize bytes )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_pointer_sub`](../os.lm2#L1983):**
+**Форма вызова [`gb_pointer_sub`](../os.lm2#L2535):**
 
 ```lm2
 os\gb\pointer_sub(input_ptr input_bytes)
@@ -5006,16 +5260,18 @@ os\gb\pointer_sub(input_ptr input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ptr` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `bytes` | `c.isize` | — |
+| `ptr` | `const_void_ptr` | — |
+| `bytes` | `isize` | — |
+
+**Тип результата LMX:** `const_void_ptr`.
 
 ```c
 GB_DEF void const * gb_pointer_sub_const ( void const * ptr , isize bytes )
 ```
 
-**Native result:** `void const *`.
+**Нативный результат:** `void const *`.
 
-**Форма вызова [`gb_pointer_sub_const`](../os.lm2#L1889):**
+**Форма вызова [`gb_pointer_sub_const`](../os.lm2#L2396):**
 
 ```lm2
 os\gb\pointer_sub_const(input_ptr input_bytes)
@@ -5035,7 +5291,9 @@ os\gb\pointer_sub_const(input_ptr input_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.gbPool` | — |
+| `pool` | `@gbPool` | — |
+
+**Тип результата LMX:** `gbAllocator`.
 
 ```c
 GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
@@ -5043,9 +5301,9 @@ GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
 
 type распределения: распределять, бесплатно
 
-**Native result:** `gbAllocator`.
+**Нативный результат:** `gbAllocator`.
 
-**Форма вызова [`gb_pool_allocator`](../os.lm2#L4184):**
+**Форма вызова [`gb_pool_allocator`](../os.lm2#L5253):**
 
 ```lm2
 os\memory\gb\pool_allocator(input_pool)
@@ -5064,20 +5322,22 @@ os\memory\gb\pool_allocator(input_pool)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `allocator_data` | `@` | — |
-| `type` | `c.gbAllocationType` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `type` | `gbAllocationType` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
 | `old_memory` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `flags` | `c.u64` | — |
+| `old_size` | `isize` | — |
+| `flags` | `u64` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * gb_pool_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_pool_allocator_proc`](../os.lm2#L3928):**
+**Форма вызова [`gb_pool_allocator_proc`](../os.lm2#L5018):**
 
 ```lm2
 os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -5097,15 +5357,15 @@ os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.gbPool` | — |
+| `pool` | `@gbPool` | — |
 
 ```c
 GB_DEF void gb_pool_free ( gbPool * pool )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_pool_free`](../os.lm2#L4192):**
+**Форма вызова [`gb_pool_free`](../os.lm2#L5261):**
 
 ```lm2
 os\memory\gb\pool_free(input_pool)
@@ -5125,18 +5385,18 @@ os\memory\gb\pool_free(input_pool)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.gbPool` | — |
-| `backing` | `c.gbAllocator` | — |
-| `num_blocks` | `c.isize` | — |
-| `block_size` | `c.isize` | — |
+| `pool` | `@gbPool` | — |
+| `backing` | `gbAllocator` | — |
+| `num_blocks` | `isize` | — |
+| `block_size` | `isize` | — |
 
 ```c
 GB_DEF void gb_pool_init ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_pool_init`](../os.lm2#L4100):**
+**Форма вызова [`gb_pool_init`](../os.lm2#L5169):**
 
 ```lm2
 os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
@@ -5156,19 +5416,19 @@ os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_siz
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `pool` | `@c.gbPool` | — |
-| `backing` | `c.gbAllocator` | — |
-| `num_blocks` | `c.isize` | — |
-| `block_size` | `c.isize` | — |
-| `block_align` | `c.isize` | — |
+| `pool` | `@gbPool` | — |
+| `backing` | `gbAllocator` | — |
+| `num_blocks` | `isize` | — |
+| `block_size` | `isize` | — |
+| `block_align` | `isize` | — |
 
 ```c
 GB_DEF void gb_pool_init_align ( gbPool * pool , gbAllocator backing , isize num_blocks , isize block_size , isize block_align )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_pool_init_align`](../os.lm2#L4117):**
+**Форма вызова [`gb_pool_init_align`](../os.lm2#L5186):**
 
 ```lm2
 os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
@@ -5188,10 +5448,12 @@ os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_blo
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
@@ -5201,7 +5463,7 @@ GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 Печать
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
 **Форма вызова `gb_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5215,16 +5477,18 @@ GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
 **Форма вызова `gb_printf_err`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5240,16 +5504,18 @@ GB_DEF isize gb_printf_err ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_printf_err_va ( char const * fmt , va_list va )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_printf_err_va`](../text.lm2#L3227):**
+**Форма вызова [`gb_printf_err_va`](../text.lm2#L3523):**
 
 ```lm2
 text\gb\printf_err_va(input_fmt input_va)
@@ -5269,16 +5535,18 @@ text\gb\printf_err_va(input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `va` | `c.va_list` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_printf_va ( char const * fmt , va_list va )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_printf_va`](../text.lm2#L3233):**
+**Форма вызова [`gb_printf_va`](../text.lm2#L3529):**
 
 ```lm2
 text\gb\printf_va(input_fmt input_va)
@@ -5298,17 +5566,17 @@ text\gb\printf_va(input_fmt input_va)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `items` | `@c.u16` | — |
-| `temp` | `@c.u16` | — |
-| `count` | `c.isize` | — |
+| `items` | `@u16` | — |
+| `temp` | `@u16` | — |
+| `count` | `isize` | — |
 
 ```c
 extern void gb_radix_sort_u16 ( u16 * items , u16 * temp , isize count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_radix_sort_u16`](../seq.lm2#L2049):**
+**Форма вызова [`gb_radix_sort_u16`](../seq.lm2#L2430):**
 
 ```lm2
 seq\gb\radix_sort_u16(input_items input_temp input_count)
@@ -5328,17 +5596,17 @@ seq\gb\radix_sort_u16(input_items input_temp input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `items` | `@c.u32` | — |
-| `temp` | `@c.u32` | — |
-| `count` | `c.isize` | — |
+| `items` | `@u32` | — |
+| `temp` | `@u32` | — |
+| `count` | `isize` | — |
 
 ```c
 extern void gb_radix_sort_u32 ( u32 * items , u32 * temp , isize count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_radix_sort_u32`](../seq.lm2#L2062):**
+**Форма вызова [`gb_radix_sort_u32`](../seq.lm2#L2443):**
 
 ```lm2
 seq\gb\radix_sort_u32(input_items input_temp input_count)
@@ -5358,17 +5626,17 @@ seq\gb\radix_sort_u32(input_items input_temp input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `items` | `@c.u64` | — |
-| `temp` | `@c.u64` | — |
-| `count` | `c.isize` | — |
+| `items` | `@u64` | — |
+| `temp` | `@u64` | — |
+| `count` | `isize` | — |
 
 ```c
 extern void gb_radix_sort_u64 ( u64 * items , u64 * temp , isize count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_radix_sort_u64`](../seq.lm2#L2075):**
+**Форма вызова [`gb_radix_sort_u64`](../seq.lm2#L2456):**
 
 ```lm2
 seq\gb\radix_sort_u64(input_items input_temp input_count)
@@ -5388,17 +5656,17 @@ seq\gb\radix_sort_u64(input_items input_temp input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `items` | `@c.u8` | — |
-| `temp` | `@c.u8` | — |
-| `count` | `c.isize` | — |
+| `items` | `@u8` | — |
+| `temp` | `@u8` | — |
+| `count` | `isize` | — |
 
 ```c
 extern void gb_radix_sort_u8 ( u8 * items , u8 * temp , isize count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_radix_sort_u8`](../seq.lm2#L2088):**
+**Форма вызова [`gb_radix_sort_u8`](../seq.lm2#L2469):**
 
 ```lm2
 seq\gb\radix_sort_u8(input_items input_temp input_count)
@@ -5418,15 +5686,17 @@ seq\gb\radix_sort_u8(input_items input_temp input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
+| `r` | `@gbRandom` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_random_gen_isize ( gbRandom * r )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_random_gen_isize`](../random.lm2#L275):**
+**Форма вызова [`gb_random_gen_isize`](../random.lm2#L405):**
 
 ```lm2
 random\gb\random_gen_isize(input_r)
@@ -5446,15 +5716,17 @@ random\gb\random_gen_isize(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
+| `r` | `@gbRandom` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_DEF u32 gb_random_gen_u32 ( gbRandom * r )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_random_gen_u32`](../random.lm2#L284):**
+**Форма вызова [`gb_random_gen_u32`](../random.lm2#L414):**
 
 ```lm2
 random\gb\random_gen_u32(input_r)
@@ -5474,15 +5746,17 @@ random\gb\random_gen_u32(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
+| `r` | `@gbRandom` | — |
+
+**Тип результата LMX:** `u32`.
 
 ```c
 GB_DEF u32 gb_random_gen_u32_unique ( gbRandom * r )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_random_gen_u32_unique`](../random.lm2#L289):**
+**Форма вызова [`gb_random_gen_u32_unique`](../random.lm2#L419):**
 
 ```lm2
 random\gb\random_gen_u32_unique(input_r)
@@ -5502,15 +5776,17 @@ random\gb\random_gen_u32_unique(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
+| `r` | `@gbRandom` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_DEF u64 gb_random_gen_u64 ( gbRandom * r )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_random_gen_u64`](../random.lm2#L298):**
+**Форма вызова [`gb_random_gen_u64`](../random.lm2#L428):**
 
 ```lm2
 random\gb\random_gen_u64(input_r)
@@ -5530,7 +5806,7 @@ random\gb\random_gen_u64(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
+| `r` | `@gbRandom` | — |
 
 ```c
 GB_DEF void gb_random_init ( gbRandom * r )
@@ -5538,9 +5814,9 @@ GB_DEF void gb_random_init ( gbRandom * r )
 
 Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_random_init`](../random.lm2#L307):**
+**Форма вызова [`gb_random_init`](../random.lm2#L437):**
 
 ```lm2
 random\gb\random_init(input_r)
@@ -5558,17 +5834,19 @@ random\gb\random_init(input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
-| `lower_inc` | `c.f64` | — |
-| `higher_inc` | `c.f64` | — |
+| `r` | `@gbRandom` | — |
+| `lower_inc` | `f64` | — |
+| `higher_inc` | `f64` | — |
+
+**Тип результата LMX:** `f64`.
 
 ```c
 GB_DEF f64 gb_random_range_f64 ( gbRandom * r , f64 lower_inc , f64 higher_inc )
 ```
 
-**Native result:** `f64`.
+**Нативный результат:** `f64`.
 
-**Форма вызова [`gb_random_range_f64`](../random.lm2#L237):**
+**Форма вызова [`gb_random_range_f64`](../random.lm2#L367):**
 
 ```lm2
 random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
@@ -5588,17 +5866,19 @@ random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
-| `lower_inc` | `c.i64` | — |
-| `higher_inc` | `c.i64` | — |
+| `r` | `@gbRandom` | — |
+| `lower_inc` | `i64` | — |
+| `higher_inc` | `i64` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_random_range_i64 ( gbRandom * r , i64 lower_inc , i64 higher_inc )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_random_range_i64`](../random.lm2#L251):**
+**Форма вызова [`gb_random_range_i64`](../random.lm2#L381):**
 
 ```lm2
 random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
@@ -5618,17 +5898,19 @@ random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `r` | `@c.gbRandom` | — |
-| `lower_inc` | `c.isize` | — |
-| `higher_inc` | `c.isize` | — |
+| `r` | `@gbRandom` | — |
+| `lower_inc` | `isize` | — |
+| `higher_inc` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_random_range_isize ( gbRandom * r , isize lower_inc , isize higher_inc )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_random_range_isize`](../random.lm2#L265):**
+**Форма вызова [`gb_random_range_isize`](../random.lm2#L395):**
 
 ```lm2
 random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
@@ -5648,6 +5930,8 @@ random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
 
 Без аргументов.
 
+**Тип результата LMX:** `u64`.
+
 ```c
 GB_DEF u64 gb_rdtsc ( void )
 ```
@@ -5656,9 +5940,9 @@ GB_DEF u64 gb_rdtsc ( void )
 
 Время
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_rdtsc`](../os.lm2#L2246):**
+**Форма вызова [`gb_rdtsc`](../os.lm2#L2811):**
 
 ```lm2
 os\gb\rdtsc()
@@ -5676,18 +5960,20 @@ os\gb\rdtsc()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
+| `a` | `gbAllocator` | — |
 | `ptr` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `new_size` | `c.isize` | — |
+| `old_size` | `isize` | — |
+| `new_size` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_resize ( gbAllocator a , void * ptr , isize old_size , isize new_size )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_resize`](../os.lm2#L3820):**
+**Форма вызова [`gb_resize`](../os.lm2#L4924):**
 
 ```lm2
 os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
@@ -5707,19 +5993,21 @@ os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
+| `a` | `gbAllocator` | — |
 | `ptr` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `new_size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `old_size` | `isize` | — |
+| `new_size` | `isize` | — |
+| `alignment` | `isize` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 GB_DEF void * gb_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_resize_align`](../os.lm2#L3838):**
+**Форма вызова [`gb_resize_align`](../os.lm2#L4942):**
 
 ```lm2
 os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
@@ -5740,16 +6028,16 @@ os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@` | — |
-| `count` | `c.isize` | — |
-| `size` | `c.isize` | — |
+| `count` | `isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_reverse ( void * base , isize count , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_reverse`](../os.lm2#L2006):**
+**Форма вызова [`gb_reverse`](../os.lm2#L2558):**
 
 ```lm2
 os\gb\reverse(input_base input_count input_size)
@@ -5769,7 +6057,9 @@ os\gb\reverse(input_base input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbScratchMemory` | — |
+| `s` | `@gbScratchMemory` | — |
+
+**Тип результата LMX:** `gbAllocator`.
 
 ```c
 GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
@@ -5777,9 +6067,9 @@ GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
 
 type распределения: выделить, бесплатно, free_all, изменить размер.
 
-**Native result:** `gbAllocator`.
+**Нативный результат:** `gbAllocator`.
 
-**Форма вызова [`gb_scratch_allocator`](../os.lm2#L2364):**
+**Форма вызова [`gb_scratch_allocator`](../os.lm2#L2929):**
 
 ```lm2
 os\gb\scratch_allocator(input_s)
@@ -5798,20 +6088,22 @@ os\gb\scratch_allocator(input_s)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `allocator_data` | `@` | — |
-| `type` | `c.gbAllocationType` | — |
-| `size` | `c.isize` | — |
-| `alignment` | `c.isize` | — |
+| `type` | `gbAllocationType` | — |
+| `size` | `isize` | — |
+| `alignment` | `isize` | — |
 | `old_memory` | `@` | — |
-| `old_size` | `c.isize` | — |
-| `flags` | `c.u64` | — |
+| `old_size` | `isize` | — |
+| `flags` | `u64` | — |
+
+**Тип результата LMX:** `@`.
 
 ```c
 extern void * gb_scratch_allocator_proc ( void * allocator_data , gbAllocationType type , isize size , isize alignment , void * old_memory , isize old_size , u64 flags )
 ```
 
-**Native result:** `void *`.
+**Нативный результат:** `void *`.
 
-**Форма вызова [`gb_scratch_allocator_proc`](../os.lm2#L1943):**
+**Форма вызова [`gb_scratch_allocator_proc`](../os.lm2#L2495):**
 
 ```lm2
 os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
@@ -5831,17 +6123,17 @@ os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_al
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbScratchMemory` | — |
+| `s` | `@gbScratchMemory` | — |
 | `start` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_scratch_memory_init ( gbScratchMemory * s , void * start , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_scratch_memory_init`](../os.lm2#L2202):**
+**Форма вызова [`gb_scratch_memory_init`](../os.lm2#L2754):**
 
 ```lm2
 os\gb\scratch_memory_init(input_s input_start input_size)
@@ -5861,16 +6153,18 @@ os\gb\scratch_memory_init(input_s input_start input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbScratchMemory` | — |
+| `s` | `@gbScratchMemory` | — |
 | `ptr` | `@` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_scratch_memory_is_in_use ( gbScratchMemory * s , void * ptr )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_scratch_memory_is_in_use`](../os.lm2#L2189):**
+**Форма вызова [`gb_scratch_memory_is_in_use`](../os.lm2#L2741):**
 
 ```lm2
 os\gb\scratch_memory_is_in_use(input_s input_ptr)
@@ -5890,15 +6184,15 @@ os\gb\scratch_memory_is_in_use(input_s input_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSemaphore` | — |
+| `s` | `@gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_destroy ( gbSemaphore * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_semaphore_destroy`](../os.lm2#L9441):**
+**Форма вызова [`gb_semaphore_destroy`](../os.lm2#L11730):**
 
 ```lm2
 os\thread\gb\semaphore_destroy(input_s)
@@ -5918,15 +6212,15 @@ os\thread\gb\semaphore_destroy(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSemaphore` | — |
+| `s` | `@gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_init ( gbSemaphore * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_semaphore_init`](../os.lm2#L9446):**
+**Форма вызова [`gb_semaphore_init`](../os.lm2#L11735):**
 
 ```lm2
 os\thread\gb\semaphore_init(input_s)
@@ -5946,16 +6240,16 @@ os\thread\gb\semaphore_init(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSemaphore` | — |
-| `count` | `c.i32` | — |
+| `s` | `@gbSemaphore` | — |
+| `count` | `i32` | — |
 
 ```c
 GB_DEF void gb_semaphore_post ( gbSemaphore * s , i32 count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_semaphore_post`](../os.lm2#L9340):**
+**Форма вызова [`gb_semaphore_post`](../os.lm2#L11545):**
 
 ```lm2
 os\thread\gb\semaphore_post(input_s input_count)
@@ -5975,15 +6269,15 @@ os\thread\gb\semaphore_post(input_s input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSemaphore` | — |
+| `s` | `@gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_release ( gbSemaphore * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_semaphore_release`](../os.lm2#L9451):**
+**Форма вызова [`gb_semaphore_release`](../os.lm2#L11740):**
 
 ```lm2
 os\thread\gb\semaphore_release(input_s)
@@ -6003,15 +6297,15 @@ os\thread\gb\semaphore_release(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSemaphore` | — |
+| `s` | `@gbSemaphore` | — |
 
 ```c
 GB_DEF void gb_semaphore_wait ( gbSemaphore * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_semaphore_wait`](../os.lm2#L9456):**
+**Форма вызова [`gb_semaphore_wait`](../os.lm2#L11745):**
 
 ```lm2
 os\thread\gb\semaphore_wait(input_s)
@@ -6031,16 +6325,16 @@ os\thread\gb\semaphore_wait(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `value` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `name` | `const_char_ptr` | — |
+| `value` | `const_char_ptr` | — |
 
 ```c
 GB_DEF void gb_set_env ( char const * name , char const * value )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_set_env`](../os.lm2#L1659):**
+**Форма вызова [`gb_set_env`](../os.lm2#L2110):**
 
 ```lm2
 os\gb\set_env(input_name input_value)
@@ -6064,9 +6358,9 @@ os\gb\set_env(input_name input_value)
 GB_DEF void gb_sfence ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sfence`](../os.lm2#L2268):**
+**Форма вызова [`gb_sfence`](../os.lm2#L2833):**
 
 ```lm2
 os\gb\sfence()
@@ -6087,16 +6381,16 @@ os\gb\sfence()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@` | — |
-| `count` | `c.isize` | — |
-| `size` | `c.isize` | — |
+| `count` | `isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_shuffle ( void * base , isize count , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_shuffle`](../os.lm2#L2013):**
+**Форма вызова [`gb_shuffle`](../os.lm2#L2565):**
 
 ```lm2
 os\gb\shuffle(input_base input_count input_size)
@@ -6116,15 +6410,15 @@ os\gb\shuffle(input_base input_count input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `ms` | `c.u32` | — |
+| `ms` | `u32` | — |
 
 ```c
 GB_DEF void gb_sleep_ms ( u32 ms )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sleep_ms`](../os.lm2#L1717):**
+**Форма вызова [`gb_sleep_ms`](../os.lm2#L3005):**
 
 ```lm2
 os\gb\sleep_ms(input_ms)
@@ -6145,17 +6439,19 @@ os\gb\sleep_ms(input_ms)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | — |
-| `n` | `c.isize` | — |
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `n` | `isize` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PRINTF_ARGS ( 3 )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
 **Форма вызова `gb_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -6172,17 +6468,19 @@ GB_DEF isize gb_snprintf ( char * str , isize n , char const * fmt , ... ) GB_PR
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `str` | `@char` | — |
-| `n` | `c.isize` | — |
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `va` | `c.va_list` | — |
+| `n` | `isize` | — |
+| `fmt` | `const_char_ptr` | — |
+| `va` | `va_list` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_snprintf_va ( char * str , isize n , char const * fmt , va_list va )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_snprintf_va`](../text.lm2#L3344):**
+**Форма вызова [`gb_snprintf_va`](../text.lm2#L3762):**
 
 ```lm2
 text\gb\snprintf_va(input_str input_n input_fmt input_va)
@@ -6203,9 +6501,9 @@ text\gb\snprintf_va(input_str input_n input_fmt input_va)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `base` | `@` | — |
-| `count` | `c.isize` | — |
-| `size` | `c.isize` | — |
-| `compare_proc` | `c.gbCompareProc` | — |
+| `count` | `isize` | — |
+| `size` | `isize` | — |
+| `compare_proc` | `gbCompareProc` | — |
 
 ```c
 GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc compare_proc )
@@ -6213,9 +6511,9 @@ GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc com
 
 Примечание к лучшим алгоритмам сортировки (счет): используется быстрая сортировка для больших array, а сортировка вставками для небольших.
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sort`](../seq.lm2#L2036):**
+**Форма вызова [`gb_sort`](../seq.lm2#L2417):**
 
 ```lm2
 seq\gb\sort(input_base input_count input_size input_compare_proc)
@@ -6234,19 +6532,19 @@ seq\gb\sort(input_base input_count input_size input_compare_proc)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@char` | — |
-| `dest_len` | `c.isize` | — |
-| `src_a` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `src_a_len` | `c.isize` | — |
-| `src_b` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `src_b_len` | `c.isize` | — |
+| `dest_len` | `isize` | — |
+| `src_a` | `const_char_ptr` | — |
+| `src_a_len` | `isize` | — |
+| `src_b` | `const_char_ptr` | — |
+| `src_b_len` | `isize` | — |
 
 ```c
 GB_DEF void gb_str_concat ( char * dest , isize dest_len , char const * src_a , isize src_a_len , char const * src_b , isize src_b_len )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_str_concat`](../text.lm2#L3328):**
+**Форма вызова [`gb_str_concat`](../text.lm2#L3746):**
 
 ```lm2
 text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_src_b input_src_b_len)
@@ -6266,16 +6564,18 @@ text\gb\str_concat(input_dest input_dest_len input_src_a input_src_a_len input_s
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `prefix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
+| `prefix` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_str_has_prefix ( char const * str , char const * prefix )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_str_has_prefix`](../text.lm2#L2999):**
+**Форма вызова [`gb_str_has_prefix`](../text.lm2#L3265):**
 
 ```lm2
 text\gb\str_has_prefix(input_str input_prefix)
@@ -6295,16 +6595,18 @@ text\gb\str_has_prefix(input_str input_prefix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `suffix` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
+| `suffix` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_str_has_suffix ( char const * str , char const * suffix )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_str_has_suffix`](../text.lm2#L3010):**
+**Форма вызова [`gb_str_has_suffix`](../text.lm2#L3276):**
 
 ```lm2
 text\gb\str_has_suffix(input_str input_suffix)
@@ -6324,16 +6626,18 @@ text\gb\str_has_suffix(input_str input_suffix)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `end_ptr` | `@@char` | — |
+
+**Тип результата LMX:** `f32`.
 
 ```c
 GB_DEF f32 gb_str_to_f32 ( char const * str , char * * end_ptr )
 ```
 
-**Native result:** `f32`.
+**Нативный результат:** `f32`.
 
-**Форма вызова [`gb_str_to_f32`](../text.lm2#L3256):**
+**Форма вызова [`gb_str_to_f32`](../text.lm2#L3472):**
 
 ```lm2
 text\gb\str_to_f32(input_str input_end_ptr)
@@ -6353,16 +6657,18 @@ text\gb\str_to_f32(input_str input_end_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `end_ptr` | `@@char` | — |
+
+**Тип результата LMX:** `f64`.
 
 ```c
 GB_DEF f64 gb_str_to_f64 ( char const * str , char * * end_ptr )
 ```
 
-**Native result:** `f64`.
+**Нативный результат:** `f64`.
 
-**Форма вызова [`gb_str_to_f64`](../text.lm2#L3267):**
+**Форма вызова [`gb_str_to_f64`](../text.lm2#L3483):**
 
 ```lm2
 text\gb\str_to_f64(input_str input_end_ptr)
@@ -6382,17 +6688,19 @@ text\gb\str_to_f64(input_str input_end_ptr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `end_ptr` | `@@char` | — |
-| `base` | `c.i32` | — |
+| `base` | `i32` | — |
+
+**Тип результата LMX:** `i64`.
 
 ```c
 GB_DEF i64 gb_str_to_i64 ( char const * str , char * * end_ptr , i32 base )
 ```
 
-**Native result:** `i64`.
+**Нативный результат:** `i64`.
 
-**Форма вызова [`gb_str_to_i64`](../text.lm2#L3281):**
+**Форма вызова [`gb_str_to_i64`](../text.lm2#L3497):**
 
 ```lm2
 text\gb\str_to_i64(input_str input_end_ptr input_base)
@@ -6420,9 +6728,9 @@ GB_DEF void gb_str_to_lower ( char * str )
 
 Только ASCII
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_str_to_lower`](../text.lm2#L3416):**
+**Форма вызова [`gb_str_to_lower`](../text.lm2#L3795):**
 
 ```lm2
 text\gb\str_to_lower(input_str)
@@ -6440,9 +6748,11 @@ text\gb\str_to_lower(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
 | `end_ptr` | `@@char` | — |
-| `base` | `c.i32` | — |
+| `base` | `i32` | — |
+
+**Тип результата LMX:** `u64`.
 
 ```c
 GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
@@ -6450,9 +6760,9 @@ GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
 
 Сделать лучше
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_str_to_u64`](../text.lm2#L3295):**
+**Форма вызова [`gb_str_to_u64`](../text.lm2#L3511):**
 
 ```lm2
 text\gb\str_to_u64(input_str input_end_ptr input_base)
@@ -6476,9 +6786,9 @@ text\gb\str_to_u64(input_str input_end_ptr input_base)
 GB_DEF void gb_str_to_upper ( char * str )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_str_to_upper`](../text.lm2#L3421):**
+**Форма вызова [`gb_str_to_upper`](../text.lm2#L3800):**
 
 ```lm2
 text\gb\str_to_upper(input_str)
@@ -6498,16 +6808,18 @@ text\gb\str_to_upper(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `s2` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_strcmp ( char const * s1 , char const * s2 )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_strcmp`](../text.lm2#L2988):**
+**Форма вызова [`gb_strcmp`](../text.lm2#L3254):**
 
 ```lm2
 text\gb\strcmp(input_s1 input_s2)
@@ -6528,15 +6840,17 @@ text\gb\strcmp(input_s1 input_s2)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@char` | — |
-| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `source` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_strcpy ( char * dest , char const * source )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_strcpy`](../text.lm2#L3356):**
+**Форма вызова [`gb_strcpy`](../text.lm2#L3686):**
 
 ```lm2
 text\gb\strcpy(input_dest input_source)
@@ -6556,15 +6870,17 @@ text\gb\strcpy(input_dest input_source)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `str` | `gbString_const` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_string_allocation_size ( gbString const str )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_string_allocation_size`](../text.lm2#L3040):**
+**Форма вызова [`gb_string_allocation_size`](../text.lm2#L3389):**
 
 ```lm2
 text\gb\string_allocation_size(input_str)
@@ -6584,16 +6900,18 @@ text\gb\string_allocation_size(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `other` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `str` | `gbString` | — |
+| `other` | `gbString_const` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_append ( gbString str , gbString const other )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_append`](../text.lm2#L3175):**
+**Форма вызова [`gb_string_append`](../text.lm2#L3662):**
 
 ```lm2
 text\gb\string_append(input_str input_other)
@@ -6613,17 +6931,19 @@ text\gb\string_append(input_str input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `fmt` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `gbString` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
 **Форма вызова `gb_string_append_fmt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -6639,17 +6959,19 @@ GB_DEF gbString gb_string_append_fmt ( gbString str , char const * fmt , ... )
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `other` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `num_bytes` | `c.isize` | — |
+| `str` | `gbString` | — |
+| `other` | `const_void_ptr` | — |
+| `num_bytes` | `isize` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_append_length ( gbString str , void const * other , isize num_bytes )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_append_length`](../text.lm2#L3189):**
+**Форма вызова [`gb_string_append_length`](../text.lm2#L3650):**
 
 ```lm2
 text\gb\string_append_length(input_str input_other input_num_bytes)
@@ -6669,16 +6991,18 @@ text\gb\string_append_length(input_str input_other input_num_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `r` | `c.Rune` | — |
+| `str` | `gbString` | — |
+| `r` | `Rune` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_append_rune ( gbString str , Rune r )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_append_rune`](../text.lm2#L3117):**
+**Форма вызова [`gb_string_append_rune`](../text.lm2#L3602):**
 
 ```lm2
 text\gb\string_append_rune(input_str input_r)
@@ -6698,16 +7022,18 @@ text\gb\string_append_rune(input_str input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `other` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `gbString` | — |
+| `other` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_appendc ( gbString str , char const * other )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_appendc`](../text.lm2#L3163):**
+**Форма вызова [`gb_string_appendc`](../text.lm2#L3636):**
 
 ```lm2
 text\gb\string_appendc(input_str input_other)
@@ -6727,16 +7053,18 @@ text\gb\string_appendc(input_str input_other)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `lhs` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
-| `rhs` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `lhs` | `gbString_const` | — |
+| `rhs` | `gbString_const` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_string_are_equal ( gbString const lhs , gbString const rhs )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_string_are_equal`](../text.lm2#L3031):**
+**Форма вызова [`gb_string_are_equal`](../text.lm2#L3380):**
 
 ```lm2
 text\gb\string_are_equal(input_lhs input_rhs)
@@ -6756,15 +7084,17 @@ text\gb\string_are_equal(input_lhs input_rhs)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `str` | `gbString_const` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_string_available_space ( gbString const str )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_string_available_space`](../text.lm2#L3045):**
+**Форма вызова [`gb_string_available_space`](../text.lm2#L3394):**
 
 ```lm2
 text\gb\string_available_space(input_str)
@@ -6784,15 +7114,17 @@ text\gb\string_available_space(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `str` | `gbString_const` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_string_capacity ( gbString const str )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_string_capacity`](../text.lm2#L3050):**
+**Форма вызова [`gb_string_capacity`](../text.lm2#L3399):**
 
 ```lm2
 text\gb\string_capacity(input_str)
@@ -6812,15 +7144,15 @@ text\gb\string_capacity(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
+| `str` | `gbString` | — |
 
 ```c
 GB_DEF void gb_string_clear ( gbString str )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_string_clear`](../text.lm2#L2971):**
+**Форма вызова [`gb_string_clear`](../text.lm2#L3353):**
 
 ```lm2
 text\gb\string_clear(input_str)
@@ -6840,16 +7172,18 @@ text\gb\string_clear(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `a` | `gbAllocator` | — |
+| `str` | `gbString_const` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_duplicate ( gbAllocator a , gbString const str )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_duplicate`](../text.lm2#L3091):**
+**Форма вызова [`gb_string_duplicate`](../text.lm2#L3578):**
 
 ```lm2
 text\gb\string_duplicate(input_a input_str)
@@ -6869,15 +7203,15 @@ text\gb\string_duplicate(input_a input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
+| `str` | `gbString` | — |
 
 ```c
 GB_DEF void gb_string_free ( gbString str )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_string_free`](../text.lm2#L2976):**
+**Форма вызова [`gb_string_free`](../text.lm2#L3358):**
 
 ```lm2
 text\gb\string_free(input_str)
@@ -6897,15 +7231,17 @@ text\gb\string_free(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_gbString_const_869312c623` | — |
+| `str` | `gbString_const` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_string_length ( gbString const str )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_string_length`](../text.lm2#L3055):**
+**Форма вызова [`gb_string_length`](../text.lm2#L3404):**
 
 ```lm2
 text\gb\string_length(input_str)
@@ -6925,16 +7261,18 @@ text\gb\string_length(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `a` | `gbAllocator` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_make ( gbAllocator a , char const * str )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_make`](../text.lm2#L3079):**
+**Форма вызова [`gb_string_make`](../text.lm2#L3552):**
 
 ```lm2
 text\gb\string_make(input_a input_str)
@@ -6954,17 +7292,19 @@ text\gb\string_make(input_a input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `str` | `c.lmx_bundles_extra_gb_void_const_63c13dfe5e` | — |
-| `num_bytes` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `str` | `const_void_ptr` | — |
+| `num_bytes` | `isize` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_make_length ( gbAllocator a , void const * str , isize num_bytes )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_make_length`](../text.lm2#L3105):**
+**Форма вызова [`gb_string_make_length`](../text.lm2#L3566):**
 
 ```lm2
 text\gb\string_make_length(input_a input_str input_num_bytes)
@@ -6984,16 +7324,18 @@ text\gb\string_make_length(input_a input_str input_num_bytes)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `c.gbAllocator` | — |
-| `capacity` | `c.isize` | — |
+| `a` | `gbAllocator` | — |
+| `capacity` | `isize` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_make_reserve ( gbAllocator a , isize capacity )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_make_reserve`](../text.lm2#L3067):**
+**Форма вызова [`gb_string_make_reserve`](../text.lm2#L3590):**
 
 ```lm2
 text\gb\string_make_reserve(input_a input_capacity)
@@ -7013,16 +7355,18 @@ text\gb\string_make_reserve(input_a input_capacity)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `add_len` | `c.isize` | — |
+| `str` | `gbString` | — |
+| `add_len` | `isize` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_make_space_for ( gbString str , isize add_len )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_make_space_for`](../text.lm2#L3129):**
+**Форма вызова [`gb_string_make_space_for`](../text.lm2#L3674):**
 
 ```lm2
 text\gb\string_make_space_for(input_str input_add_len)
@@ -7042,16 +7386,18 @@ text\gb\string_make_space_for(input_str input_add_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `cstr` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `gbString` | — |
+| `cstr` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_set ( gbString str , char const * cstr )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_set`](../text.lm2#L3141):**
+**Форма вызова [`gb_string_set`](../text.lm2#L3614):**
 
 ```lm2
 text\gb\string_set(input_str input_cstr)
@@ -7071,16 +7417,18 @@ text\gb\string_set(input_str input_cstr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
-| `cut_set` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `gbString` | — |
+| `cut_set` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_trim ( gbString str , char const * cut_set )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_trim`](../text.lm2#L3152):**
+**Форма вызова [`gb_string_trim`](../text.lm2#L3625):**
 
 ```lm2
 text\gb\string_trim(input_str input_cut_set)
@@ -7100,15 +7448,17 @@ text\gb\string_trim(input_str input_cut_set)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.gbString` | — |
+| `str` | `gbString` | — |
+
+**Тип результата LMX:** `gbString`.
 
 ```c
 GB_DEF gbString gb_string_trim_space ( gbString str )
 ```
 
-**Native result:** `gbString`.
+**Нативный результат:** `gbString`.
 
-**Форма вызова [`gb_string_trim_space`](../text.lm2#L2963):**
+**Форма вызова [`gb_string_trim_space`](../text.lm2#L3345):**
 
 ```lm2
 text\gb\string_trim_space(input_str)
@@ -7129,16 +7479,18 @@ text\gb\string_trim_space(input_str)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@char` | — |
-| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `len` | `c.isize` | — |
+| `source` | `const_char_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_strlcpy ( char * dest , char const * source , isize len )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_strlcpy`](../text.lm2#L3383):**
+**Форма вызова [`gb_strlcpy`](../text.lm2#L3727):**
 
 ```lm2
 text\gb\strlcpy(input_dest input_source input_len)
@@ -7158,15 +7510,17 @@ text\gb\strlcpy(input_dest input_source input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `str` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_strlen ( char const * str )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_strlen`](../text.lm2#L3019):**
+**Форма вызова [`gb_strlen`](../text.lm2#L3285):**
 
 ```lm2
 text\gb\strlen(input_str)
@@ -7186,17 +7540,19 @@ text\gb\strlen(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s1` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `s2` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `len` | `c.isize` | — |
+| `s1` | `const_char_ptr` | — |
+| `s2` | `const_char_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_strncmp ( char const * s1 , char const * s2 , isize len )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_strncmp`](../text.lm2#L3215):**
+**Форма вызова [`gb_strncmp`](../text.lm2#L3448):**
 
 ```lm2
 text\gb\strncmp(input_s1 input_s2 input_len)
@@ -7217,16 +7573,18 @@ text\gb\strncmp(input_s1 input_s2 input_len)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `dest` | `@char` | — |
-| `source` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `len` | `c.isize` | — |
+| `source` | `const_char_ptr` | — |
+| `len` | `isize` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 GB_DEF char * gb_strncpy ( char * dest , char const * source , isize len )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_strncpy`](../text.lm2#L3370):**
+**Форма вызова [`gb_strncpy`](../text.lm2#L3714):**
 
 ```lm2
 text\gb\strncpy(input_dest input_source input_len)
@@ -7246,16 +7604,18 @@ text\gb\strncpy(input_dest input_source input_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `max_len` | `c.isize` | — |
+| `str` | `const_char_ptr` | — |
+| `max_len` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_strnlen ( char const * str , isize max_len )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_strnlen`](../text.lm2#L3201):**
+**Форма вызова [`gb_strnlen`](../text.lm2#L3460):**
 
 ```lm2
 text\gb\strnlen(input_str input_max_len)
@@ -7277,13 +7637,15 @@ text\gb\strnlen(input_str input_max_len)
 |---|---|---|
 | `str` | `@char` | — |
 
+**Тип результата LMX:** `@char`.
+
 ```c
 GB_DEF char * gb_strrev ( char * str )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`gb_strrev`](../text.lm2#L3407):**
+**Форма вызова [`gb_strrev`](../text.lm2#L3786):**
 
 ```lm2
 text\gb\strrev(input_str)
@@ -7304,16 +7666,18 @@ text\gb\strrev(input_str)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `output` | `@char` | — |
-| `src` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
-| `delimit` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `src` | `const_char_ptr` | — |
+| `delimit` | `const_char_ptr` | — |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 GB_DEF char const * gb_strtok ( char * output , char const * src , char const * delimit )
 ```
 
-**Native result:** `char const *`.
+**Нативный результат:** `char const *`.
 
-**Форма вызова [`gb_strtok`](../text.lm2#L3397):**
+**Форма вызова [`gb_strtok`](../text.lm2#L3700):**
 
 ```lm2
 text\gb\strtok(input_output input_src input_delimit)
@@ -7333,15 +7697,15 @@ text\gb\strtok(input_output input_src input_delimit)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
+| `s` | `@gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_destroy ( gbSync * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sync_destroy`](../os.lm2#L9474):**
+**Форма вызова [`gb_sync_destroy`](../os.lm2#L11763):**
 
 ```lm2
 os\thread\gb\sync_destroy(input_s)
@@ -7361,15 +7725,15 @@ os\thread\gb\sync_destroy(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
+| `s` | `@gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_init ( gbSync * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sync_init`](../os.lm2#L9479):**
+**Форма вызова [`gb_sync_init`](../os.lm2#L11768):**
 
 ```lm2
 os\thread\gb\sync_init(input_s)
@@ -7389,15 +7753,17 @@ os\thread\gb\sync_init(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
+| `s` | `@gbSync` | — |
+
+**Тип результата LMX:** `i32`.
 
 ```c
 GB_DEF i32 gb_sync_reach ( gbSync * s )
 ```
 
-**Native result:** `i32`.
+**Нативный результат:** `i32`.
 
-**Форма вызова [`gb_sync_reach`](../os.lm2#L9466):**
+**Форма вызова [`gb_sync_reach`](../os.lm2#L11755):**
 
 ```lm2
 os\thread\gb\sync_reach(input_s)
@@ -7417,15 +7783,15 @@ os\thread\gb\sync_reach(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
+| `s` | `@gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_reach_and_wait ( gbSync * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sync_reach_and_wait`](../os.lm2#L9484):**
+**Форма вызова [`gb_sync_reach_and_wait`](../os.lm2#L11773):**
 
 ```lm2
 os\thread\gb\sync_reach_and_wait(input_s)
@@ -7445,15 +7811,15 @@ os\thread\gb\sync_reach_and_wait(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
+| `s` | `@gbSync` | — |
 
 ```c
 GB_DEF void gb_sync_release ( gbSync * s )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sync_release`](../os.lm2#L9489):**
+**Форма вызова [`gb_sync_release`](../os.lm2#L11778):**
 
 ```lm2
 os\thread\gb\sync_release(input_s)
@@ -7473,16 +7839,16 @@ os\thread\gb\sync_release(input_s)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `s` | `@c.gbSync` | — |
-| `count` | `c.i32` | — |
+| `s` | `@gbSync` | — |
+| `count` | `i32` | — |
 
 ```c
 GB_DEF void gb_sync_set_target ( gbSync * s , i32 count )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_sync_set_target`](../os.lm2#L9351):**
+**Форма вызова [`gb_sync_set_target`](../os.lm2#L11556):**
 
 ```lm2
 os\thread\gb\sync_set_target(input_s input_count)
@@ -7502,15 +7868,17 @@ os\thread\gb\sync_set_target(input_s input_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arena` | `@c.gbArena` | — |
+| `arena` | `@gbArena` | — |
+
+**Тип результата LMX:** `gbTempArenaMemory`.
 
 ```c
 GB_DEF gbTempArenaMemory gb_temp_arena_memory_begin ( gbArena * arena )
 ```
 
-**Native result:** `gbTempArenaMemory`.
+**Нативный результат:** `gbTempArenaMemory`.
 
-**Форма вызова [`gb_temp_arena_memory_begin`](../os.lm2#L2305):**
+**Форма вызова [`gb_temp_arena_memory_begin`](../os.lm2#L2870):**
 
 ```lm2
 os\gb\temp_arena_memory_begin(input_arena)
@@ -7530,15 +7898,15 @@ os\gb\temp_arena_memory_begin(input_arena)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `tmp_mem` | `c.gbTempArenaMemory` | — |
+| `tmp_mem` | `gbTempArenaMemory` | — |
 
 ```c
 GB_DEF void gb_temp_arena_memory_end ( gbTempArenaMemory tmp_mem )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_temp_arena_memory_end`](../os.lm2#L1580):**
+**Форма вызова [`gb_temp_arena_memory_end`](../os.lm2#L2260):**
 
 ```lm2
 os\gb\temp_arena_memory_end(input_tmp_mem)
@@ -7558,13 +7926,15 @@ os\gb\temp_arena_memory_end(input_tmp_mem)
 
 Без аргументов.
 
+**Тип результата LMX:** `u32`.
+
 ```c
 GB_DEF u32 gb_thread_current_id ( void )
 ```
 
-**Native result:** `u32`.
+**Нативный результат:** `u32`.
 
-**Форма вызова [`gb_thread_current_id`](../os.lm2#L9399):**
+**Форма вызова [`gb_thread_current_id`](../os.lm2#L11604):**
 
 ```lm2
 os\thread\gb\thread_current_id()
@@ -7584,15 +7954,15 @@ os\thread\gb\thread_current_id()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
+| `t` | `@gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_destroy ( gbThread * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_destroy`](../os.lm2#L9498):**
+**Форма вызова [`gb_thread_destroy`](../os.lm2#L11787):**
 
 ```lm2
 os\thread\gb\thread_destroy(input_t)
@@ -7612,15 +7982,15 @@ os\thread\gb\thread_destroy(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
+| `t` | `@gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_init ( gbThread * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_init`](../os.lm2#L9503):**
+**Форма вызова [`gb_thread_init`](../os.lm2#L11792):**
 
 ```lm2
 os\thread\gb\thread_init(input_t)
@@ -7640,15 +8010,17 @@ os\thread\gb\thread_init(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `c.lmx_bundles_extra_gb_gbThread_const_1a7d21e488` | — |
+| `t` | `@gbThread_const` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_thread_is_running ( gbThread const * t )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_thread_is_running`](../os.lm2#L9116):**
+**Форма вызова [`gb_thread_is_running`](../os.lm2#L11807):**
 
 ```lm2
 os\thread\gb\thread_is_running(input_t)
@@ -7668,15 +8040,15 @@ os\thread\gb\thread_is_running(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
+| `t` | `@gbThread` | — |
 
 ```c
 GB_DEF void gb_thread_join ( gbThread * t )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_join`](../os.lm2#L9508):**
+**Форма вызова [`gb_thread_join`](../os.lm2#L11797):**
 
 ```lm2
 os\thread\gb\thread_join(input_t)
@@ -7696,16 +8068,16 @@ os\thread\gb\thread_join(input_t)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
-| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `t` | `@gbThread` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 GB_DEF void gb_thread_set_name ( gbThread * t , char const * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_set_name`](../os.lm2#L9362):**
+**Форма вызова [`gb_thread_set_name`](../os.lm2#L11567):**
 
 ```lm2
 os\thread\gb\thread_set_name(input_t input_name)
@@ -7725,17 +8097,17 @@ os\thread\gb\thread_set_name(input_t input_name)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
-| `proc` | `@c.gbThreadProc` | — |
+| `t` | `@gbThread` | — |
+| `proc` | `@gbThreadProc` | — |
 | `data` | `@` | — |
 
 ```c
 GB_DEF void gb_thread_start ( gbThread * t , gbThreadProc * proc , void * data )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_start`](../os.lm2#L9375):**
+**Форма вызова [`gb_thread_start`](../os.lm2#L11580):**
 
 ```lm2
 os\thread\gb\thread_start(input_t input_proc input_data)
@@ -7755,18 +8127,18 @@ os\thread\gb\thread_start(input_t input_proc input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `t` | `@c.gbThread` | — |
-| `proc` | `@c.gbThreadProc` | — |
+| `t` | `@gbThread` | — |
+| `proc` | `@gbThreadProc` | — |
 | `data` | `@` | — |
-| `stack_size` | `c.isize` | — |
+| `stack_size` | `isize` | — |
 
 ```c
 GB_DEF void gb_thread_start_with_stack ( gbThread * t , gbThreadProc * proc , void * data , isize stack_size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_thread_start_with_stack`](../os.lm2#L9390):**
+**Форма вызова [`gb_thread_start_with_stack`](../os.lm2#L11595):**
 
 ```lm2
 os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_size)
@@ -7786,13 +8158,15 @@ os\thread\gb\thread_start_with_stack(input_t input_proc input_data input_stack_s
 
 Без аргументов.
 
+**Тип результата LMX:** `f64`.
+
 ```c
 GB_DEF f64 gb_time_now ( void )
 ```
 
-**Native result:** `f64`.
+**Нативный результат:** `f64`.
 
-**Форма вызова [`gb_time_now`](../os.lm2#L11354):**
+**Форма вызова [`gb_time_now`](../os.lm2#L14033):**
 
 ```lm2
 os\time\gb\time_now()
@@ -7812,17 +8186,17 @@ os\time\gb\time_now()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `value` | `c.u64` | — |
+| `value` | `u64` | — |
 | `string` | `@char` | — |
-| `base` | `c.i32` | — |
+| `base` | `i32` | — |
 
 ```c
 GB_DEF void gb_u64_to_str ( u64 value , char * string , i32 base )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_u64_to_str`](../os.lm2#L1921):**
+**Форма вызова [`gb_u64_to_str`](../os.lm2#L2793):**
 
 ```lm2
 os\gb\u64_to_str(input_value input_string input_base)
@@ -7842,17 +8216,19 @@ os\gb\u64_to_str(input_value input_string input_base)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.u8` | — |
-| `len` | `c.isize` | — |
-| `str` | `c.lmx_bundles_extra_gb_u16_const_804184d101` | — |
+| `buffer` | `@u8` | — |
+| `len` | `isize` | — |
+| `str` | `@u16_const` | — |
+
+**Тип результата LMX:** `@u8`.
 
 ```c
 GB_DEF u8 * gb_ucs2_to_utf8 ( u8 * buffer , isize len , u16 const * str )
 ```
 
-**Native result:** `u8 *`.
+**Нативный результат:** `u8 *`.
 
-**Форма вызова [`gb_ucs2_to_utf8`](../os.lm2#L2228):**
+**Форма вызова [`gb_ucs2_to_utf8`](../os.lm2#L2780):**
 
 ```lm2
 os\gb\ucs2_to_utf8(input_buffer input_len input_str)
@@ -7872,15 +8248,17 @@ os\gb\ucs2_to_utf8(input_buffer input_len input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u16_const_804184d101` | — |
+| `str` | `@u16_const` | — |
+
+**Тип результата LMX:** `@u8`.
 
 ```c
 GB_DEF u8 * gb_ucs2_to_utf8_buf ( u16 const * str )
 ```
 
-**Native result:** `u8 *`.
+**Нативный результат:** `u8 *`.
 
-**Форма вызова [`gb_ucs2_to_utf8_buf`](../os.lm2#L1669):**
+**Форма вызова [`gb_ucs2_to_utf8_buf`](../os.lm2#L2939):**
 
 ```lm2
 os\gb\ucs2_to_utf8_buf(input_str)
@@ -7900,15 +8278,15 @@ os\gb\ucs2_to_utf8_buf(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `name` | `c.lmx_bundles_extra_gb_char_const_2b62e90ce1` | — |
+| `name` | `const_char_ptr` | — |
 
 ```c
 GB_DEF void gb_unset_env ( char const * name )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_unset_env`](../os.lm2#L1649):**
+**Форма вызова [`gb_unset_env`](../os.lm2#L2100):**
 
 ```lm2
 os\gb\unset_env(input_name)
@@ -7928,13 +8306,15 @@ os\gb\unset_env(input_name)
 
 Без аргументов.
 
+**Тип результата LMX:** `u64`.
+
 ```c
 GB_DEF u64 gb_utc_time_now ( void )
 ```
 
-**Native result:** `u64`.
+**Нативный результат:** `u64`.
 
-**Форма вызова [`gb_utc_time_now`](../os.lm2#L2251):**
+**Форма вызова [`gb_utc_time_now`](../os.lm2#L2816):**
 
 ```lm2
 os\gb\utc_time_now()
@@ -7954,16 +8334,18 @@ os\gb\utc_time_now()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
-| `str_len` | `c.isize` | — |
+| `str` | `@u8_const` | — |
+| `str_len` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_utf8_codepoint_size ( u8 const * str , isize str_len )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_utf8_codepoint_size`](../text.lm2#L8632):**
+**Форма вызова [`gb_utf8_codepoint_size`](../text.lm2#L9986):**
 
 ```lm2
 text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
@@ -7983,17 +8365,19 @@ text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
-| `str_len` | `c.isize` | — |
-| `codepoint` | `@c.Rune` | — |
+| `str` | `@u8_const` | — |
+| `str_len` | `isize` | — |
+| `codepoint` | `@Rune` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_utf8_decode ( u8 const * str , isize str_len , Rune * codepoint )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_utf8_decode`](../text.lm2#L8646):**
+**Форма вызова [`gb_utf8_decode`](../text.lm2#L10000):**
 
 ```lm2
 text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
@@ -8013,16 +8397,18 @@ text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buf` | `c.lmx_bundles_extra_gb_u8_4_b3ba019c4e` | — |
-| `r` | `c.Rune` | — |
+| `buf` | `u8_array_4` | — |
+| `r` | `Rune` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_utf8_encode_rune ( u8 buf [ 4 ] , Rune r )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_utf8_encode_rune`](../text.lm2#L8609):**
+**Форма вызова [`gb_utf8_encode_rune`](../text.lm2#L10012):**
 
 ```lm2
 text\unicode\gb\utf8_encode_rune(input_buf input_r)
@@ -8042,7 +8428,9 @@ text\unicode\gb\utf8_encode_rune(input_buf input_r)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `str` | `@u8_const` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_utf8_strlen ( u8 const * str )
@@ -8054,9 +8442,9 @@ UTF-8 Обработка
 
 примечание (счет): не проверяет, действительна ли string utf-8.
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_utf8_strlen`](../text.lm2#L8588):**
+**Форма вызова [`gb_utf8_strlen`](../text.lm2#L10023):**
 
 ```lm2
 text\unicode\gb\utf8_strlen(input_str)
@@ -8074,16 +8462,18 @@ text\unicode\gb\utf8_strlen(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
-| `max_len` | `c.isize` | — |
+| `str` | `@u8_const` | — |
+| `max_len` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_utf8_strnlen ( u8 const * str , isize max_len )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_utf8_strnlen`](../text.lm2#L8621):**
+**Форма вызова [`gb_utf8_strnlen`](../text.lm2#L9975):**
 
 ```lm2
 text\unicode\gb\utf8_strnlen(input_str input_max_len)
@@ -8103,9 +8493,11 @@ text\unicode\gb\utf8_strnlen(input_str input_max_len)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `@c.u16` | — |
-| `len` | `c.isize` | — |
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `buffer` | `@u16` | — |
+| `len` | `isize` | — |
+| `str` | `@u8_const` | — |
+
+**Тип результата LMX:** `@u16`.
 
 ```c
 GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
@@ -8115,9 +8507,9 @@ GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
 
 Windows UTF-8 Обработка
 
-**Native result:** `u16 *`.
+**Нативный результат:** `u16 *`.
 
-**Форма вызова [`gb_utf8_to_ucs2`](../text.lm2#L8661):**
+**Форма вызова [`gb_utf8_to_ucs2`](../text.lm2#L9963):**
 
 ```lm2
 text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
@@ -8135,15 +8527,17 @@ text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `c.lmx_bundles_extra_gb_u8_const_dbb9e83d05` | — |
+| `str` | `@u8_const` | — |
+
+**Тип результата LMX:** `@u16`.
 
 ```c
 GB_DEF u16 * gb_utf8_to_ucs2_buf ( u8 const * str )
 ```
 
-**Native result:** `u16 *`.
+**Нативный результат:** `u16 *`.
 
-**Форма вызова [`gb_utf8_to_ucs2_buf`](../text.lm2#L8597):**
+**Форма вызова [`gb_utf8_to_ucs2_buf`](../text.lm2#L10032):**
 
 ```lm2
 text\unicode\gb\utf8_to_ucs2_buf(input_str)
@@ -8163,17 +8557,19 @@ text\unicode\gb\utf8_to_ucs2_buf(input_str)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `width` | `c.i32` | — |
-| `height` | `c.i32` | — |
-| `bits_per_pixel` | `c.i32` | — |
+| `width` | `i32` | — |
+| `height` | `i32` | — |
+| `bits_per_pixel` | `i32` | — |
+
+**Тип результата LMX:** `gbVideoMode`.
 
 ```c
 GB_DEF gbVideoMode gb_video_mode ( i32 width , i32 height , i32 bits_per_pixel )
 ```
 
-**Native result:** `gbVideoMode`.
+**Нативный результат:** `gbVideoMode`.
 
-**Форма вызова [`gb_video_mode`](../os.lm2#L1619):**
+**Форма вызова [`gb_video_mode`](../os.lm2#L2329):**
 
 ```lm2
 os\gb\video_mode(input_width input_height input_bits_per_pixel)
@@ -8193,13 +8589,15 @@ os\gb\video_mode(input_width input_height input_bits_per_pixel)
 
 Без аргументов.
 
+**Тип результата LMX:** `gbVideoMode`.
+
 ```c
 GB_DEF gbVideoMode gb_video_mode_get_desktop ( void )
 ```
 
-**Native result:** `gbVideoMode`.
+**Нативный результат:** `gbVideoMode`.
 
-**Форма вызова [`gb_video_mode_get_desktop`](../os.lm2#L2237):**
+**Форма вызова [`gb_video_mode_get_desktop`](../os.lm2#L2802):**
 
 ```lm2
 os\gb\video_mode_get_desktop()
@@ -8219,16 +8617,18 @@ os\gb\video_mode_get_desktop()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `modes` | `@c.gbVideoMode` | — |
-| `max_mode_count` | `c.isize` | — |
+| `modes` | `@gbVideoMode` | — |
+| `max_mode_count` | `isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_video_mode_get_fullscreen_modes ( gbVideoMode * modes , isize max_mode_count )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_video_mode_get_fullscreen_modes`](../os.lm2#L2214):**
+**Форма вызова [`gb_video_mode_get_fullscreen_modes`](../os.lm2#L2766):**
 
 ```lm2
 os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
@@ -8248,15 +8648,17 @@ os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `mode` | `c.gbVideoMode` | — |
+| `mode` | `gbVideoMode` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_video_mode_is_valid ( gbVideoMode mode )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_video_mode_is_valid`](../os.lm2#L1590):**
+**Форма вызова [`gb_video_mode_is_valid`](../os.lm2#L2280):**
 
 ```lm2
 os\gb\video_mode_is_valid(input_mode)
@@ -8277,7 +8679,9 @@ os\gb\video_mode_is_valid(input_mode)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `data` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `gbVirtualMemory`.
 
 ```c
 GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
@@ -8287,9 +8691,9 @@ GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
 
 Виртуальная memory
 
-**Native result:** `gbVirtualMemory`.
+**Нативный результат:** `gbVirtualMemory`.
 
-**Форма вызова [`gb_virtual_memory`](../os.lm2#L3941):**
+**Форма вызова [`gb_virtual_memory`](../os.lm2#L5031):**
 
 ```lm2
 os\memory\gb\virtual_memory(input_data input_size)
@@ -8307,15 +8711,17 @@ os\memory\gb\virtual_memory(input_data input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `alignment_out` | `@c.isize` | — |
+| `alignment_out` | `@isize` | — |
+
+**Тип результата LMX:** `isize`.
 
 ```c
 GB_DEF isize gb_virtual_memory_page_size ( isize * alignment_out )
 ```
 
-**Native result:** `isize`.
+**Нативный результат:** `isize`.
 
-**Форма вызова [`gb_virtual_memory_page_size`](../os.lm2#L4202):**
+**Форма вызова [`gb_virtual_memory_page_size`](../os.lm2#L5271):**
 
 ```lm2
 os\memory\gb\virtual_memory_page_size(input_alignment_out)
@@ -8336,15 +8742,17 @@ os\memory\gb\virtual_memory_page_size(input_alignment_out)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `addr` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `gbVirtualMemory`.
 
 ```c
 GB_DEF gbVirtualMemory gb_vm_alloc ( void * addr , isize size )
 ```
 
-**Native result:** `gbVirtualMemory`.
+**Нативный результат:** `gbVirtualMemory`.
 
-**Форма вызова [`gb_vm_alloc`](../os.lm2#L1955):**
+**Форма вызова [`gb_vm_alloc`](../os.lm2#L2507):**
 
 ```lm2
 os\gb\vm_alloc(input_addr input_size)
@@ -8364,15 +8772,17 @@ os\gb\vm_alloc(input_addr input_size)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vm` | `c.gbVirtualMemory` | — |
+| `vm` | `gbVirtualMemory` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_vm_free ( gbVirtualMemory vm )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_vm_free`](../os.lm2#L1600):**
+**Форма вызова [`gb_vm_free`](../os.lm2#L2300):**
 
 ```lm2
 os\gb\vm_free(input_vm)
@@ -8392,15 +8802,17 @@ os\gb\vm_free(input_vm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vm` | `c.gbVirtualMemory` | — |
+| `vm` | `gbVirtualMemory` | — |
+
+**Тип результата LMX:** `b32`.
 
 ```c
 GB_DEF b32 gb_vm_purge ( gbVirtualMemory vm )
 ```
 
-**Native result:** `b32`.
+**Нативный результат:** `b32`.
 
-**Форма вызова [`gb_vm_purge`](../os.lm2#L1605):**
+**Форма вызова [`gb_vm_purge`](../os.lm2#L2305):**
 
 ```lm2
 os\gb\vm_purge(input_vm)
@@ -8420,17 +8832,19 @@ os\gb\vm_purge(input_vm)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vm` | `c.gbVirtualMemory` | — |
-| `lead_size` | `c.isize` | — |
-| `size` | `c.isize` | — |
+| `vm` | `gbVirtualMemory` | — |
+| `lead_size` | `isize` | — |
+| `size` | `isize` | — |
+
+**Тип результата LMX:** `gbVirtualMemory`.
 
 ```c
 GB_DEF gbVirtualMemory gb_vm_trim ( gbVirtualMemory vm , isize lead_size , isize size )
 ```
 
-**Native result:** `gbVirtualMemory`.
+**Нативный результат:** `gbVirtualMemory`.
 
-**Форма вызова [`gb_vm_trim`](../os.lm2#L1840):**
+**Форма вызова [`gb_vm_trim`](../os.lm2#L2460):**
 
 ```lm2
 os\gb\vm_trim(input_vm input_lead_size input_size)
@@ -8454,9 +8868,9 @@ os\gb\vm_trim(input_vm input_lead_size input_size)
 GB_DEF void gb_yield ( void )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_yield`](../os.lm2#L2273):**
+**Форма вызова [`gb_yield`](../os.lm2#L2838):**
 
 ```lm2
 os\gb\yield()
@@ -8482,9 +8896,9 @@ GB_DEF void gb_yield_thread ( void )
 
 Заборы
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_yield_thread`](../os.lm2#L2279):**
+**Форма вызова [`gb_yield_thread`](../os.lm2#L2844):**
 
 ```lm2
 os\gb\yield_thread()
@@ -8503,15 +8917,15 @@ os\gb\yield_thread()
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ptr` | `@` | — |
-| `size` | `c.isize` | — |
+| `size` | `isize` | — |
 
 ```c
 GB_DEF void gb_zero_size ( void * ptr , isize size )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`gb_zero_size`](../os.lm2#L1993):**
+**Форма вызова [`gb_zero_size`](../os.lm2#L2545):**
 
 ```lm2
 os\gb\zero_size(input_ptr input_size)

@@ -13,7 +13,7 @@
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
 | microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L816) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L916) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-styles"></a>
 ## Стили и цвета
@@ -47,9 +47,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_b443fcf4cc0970b5).
 
-- [`ui\nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L1349)
+- [`ui\nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L9187)
 
-  **Форма вызова [`nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L1349):**
+  **Форма вызова [`nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L9187):**
 
   ```lm2
   ui\nuklear\nk_color_cf(input_arg1)
@@ -57,13 +57,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3995](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3995)
+  Источник: [nuklear.h:3995](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3995) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a15376dbc751539b).
 
-- [`ui\nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L7844)
+- [`ui\nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2719)
 
-  **Форма вызова [`nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L7844):**
+  **Форма вызова [`nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2719):**
 
   ```lm2
   ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
@@ -71,13 +71,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3996](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3996)
+  Источник: [nuklear.h:3996](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3996) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_29a48e9e4733a413).
 
-- [`ui\nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L7827)
+- [`ui\nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2730)
 
-  **Форма вызова [`nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L7827):**
+  **Форма вызова [`nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2730):**
 
   ```lm2
   ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
@@ -85,15 +85,15 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3997)
+  Источник: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3997) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5506a065a8649e62).
 
-- [`ui\nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L7935)
+- [`ui\nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2764)
 
   цвет (преобразование ядерного -> пользователя)
 
-  **Форма вызова [`nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L7935):**
+  **Форма вызова [`nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2764):**
 
   ```lm2
   ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
@@ -105,9 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1ed666d79dafab75).
 
-- [`ui\nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L7875)
+- [`ui\nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2827)
 
-  **Форма вызова [`nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L7875):**
+  **Форма вызова [`nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2827):**
 
   ```lm2
   ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
@@ -115,13 +115,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3994](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3994)
+  Источник: [nuklear.h:3994](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3994) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5b09c1deccac6e7).
 
-- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L7810)
+- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L2102)
 
-  **Форма вызова [`nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L7810):**
+  **Форма вызова [`nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L2102):**
 
   ```lm2
   ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
@@ -129,13 +129,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4001)
+  Источник: [nuklear.h:4001](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4001) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_68804166819f5f00).
 
-- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L7816)
+- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2108)
 
-  **Форма вызова [`nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L7816):**
+  **Форма вызова [`nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2108):**
 
   ```lm2
   ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
@@ -143,13 +143,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4000](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4000)
+  Источник: [nuklear.h:4000](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4000) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8ddd3f628badb982).
 
-- [`ui\nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L7782)
+- [`ui\nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2923)
 
-  **Форма вызова [`nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L7782):**
+  **Форма вызова [`nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2923):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
@@ -157,13 +157,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4004)
+  Источник: [nuklear.h:4004](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4004) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_adaeaf0cfc12bc3d).
 
-- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7757)
+- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2934)
 
-  **Форма вызова [`nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7757):**
+  **Форма вызова [`nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2934):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
@@ -171,13 +171,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4006)
+  Источник: [nuklear.h:4006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4006) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_75cf8f1ce1503f98).
 
-- [`ui\nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L7901)
+- [`ui\nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2796)
 
-  **Форма вызова [`nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L7901):**
+  **Форма вызова [`nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2796):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
@@ -185,13 +185,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4007](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4007)
+  Источник: [nuklear.h:4007](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4007) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_20f124cf16cca9c1).
 
-- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L7855)
+- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2807)
 
-  **Форма вызова [`nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L7855):**
+  **Форма вызова [`nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2807):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
@@ -199,13 +199,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4008](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4008)
+  Источник: [nuklear.h:4008](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4008) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aa2f2ed705af0edf).
 
-- [`ui\nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L7988)
+- [`ui\nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2870)
 
-  **Форма вызова [`nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L7988):**
+  **Форма вызова [`nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2870):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
@@ -213,13 +213,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4003](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4003)
+  Источник: [nuklear.h:4003](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4003) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_95b970ba83a95117).
 
-- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L7963)
+- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2881)
 
-  **Форма вызова [`nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L7963):**
+  **Форма вызова [`nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2881):**
 
   ```lm2
   ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
@@ -227,13 +227,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4005](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4005)
+  Источник: [nuklear.h:4005](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4005) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_43face6545da4a10).
 
-- [`ui\nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L7799)
+- [`ui\nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2908)
 
-  **Форма вызова [`nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L7799):**
+  **Форма вызова [`nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2908):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
@@ -241,13 +241,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4011](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4011)
+  Источник: [nuklear.h:4011](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4011) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_44ab7ede144a38ff).
 
-- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7767)
+- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2944)
 
-  **Форма вызова [`nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7767):**
+  **Форма вызова [`nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2944):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
@@ -255,13 +255,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4013](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4013)
+  Источник: [nuklear.h:4013](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4013) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ff83acbf36f0ce72).
 
-- [`ui\nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7918)
+- [`ui\nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2747)
 
-  **Форма вызова [`nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7918):**
+  **Форма вызова [`nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2747):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
@@ -269,13 +269,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4014](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4014)
+  Источник: [nuklear.h:4014](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4014) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6a09c9d78f3b5379).
 
-- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7865)
+- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2817)
 
-  **Форма вызова [`nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7865):**
+  **Форма вызова [`nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2817):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
@@ -283,13 +283,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4015)
+  Источник: [nuklear.h:4015](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4015) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4c28c160b5b19679).
 
-- [`ui\nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L8005)
+- [`ui\nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2855)
 
-  **Форма вызова [`nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L8005):**
+  **Форма вызова [`nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2855):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
@@ -297,13 +297,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4010](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4010)
+  Источник: [nuklear.h:4010](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4010) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_85e5dda63eeb4017).
 
-- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L7973)
+- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2891)
 
-  **Форма вызова [`nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L7973):**
+  **Форма вызова [`nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2891):**
 
   ```lm2
   ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
@@ -311,13 +311,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:4012](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4012)
+  Источник: [nuklear.h:4012](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L4012) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_df16eaee5cdc8e47).
 
-- [`ui\nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L1367)
+- [`ui\nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L9178)
 
-  **Форма вызова [`nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L1367):**
+  **Форма вызова [`nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L9178):**
 
   ```lm2
   ui\nuklear\nk_color_u32(input_arg1)
@@ -325,13 +325,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3999)
+  Источник: [nuklear.h:3999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3999) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6f3677648d63bcac).
 
-- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7952)
+- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2781)
 
-  **Форма вызова [`nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L7952):**
+  **Форма вызова [`nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2781):**
 
   ```lm2
   ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
@@ -339,11 +339,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3977)
+  Источник: [nuklear.h:3977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3977) · [nuklear.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ceb7a6bedf9925b5).
 
-- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7886)
+- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2838)
 
   **Фрагмент исходного примера:**
 
@@ -365,7 +365,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L7886):**
+  **Форма вызова [`nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2838):**
 
   ```lm2
   ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
@@ -377,9 +377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f00c8bb4770355ba).
 
-- [`ui\nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1963)
+- [`ui\nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1698)
 
-  **Форма вызова [`nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1963):**
+  **Форма вызова [`nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1698):**
 
   ```lm2
   ui\nuklear\nk_hsv(input_h input_s input_v)
@@ -391,9 +391,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ac591a093b82b70f).
 
-- [`ui\nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L999)
+- [`ui\nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L8364)
 
-  **Форма вызова [`nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L999):**
+  **Форма вызова [`nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L8364):**
 
   ```lm2
   ui\nuklear\nk_hsv_bv(input_hsv)
@@ -405,9 +405,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e85dd5e94a74ec6b).
 
-- [`ui\nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1838)
+- [`ui\nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1573)
 
-  **Форма вызова [`nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1838):**
+  **Форма вызова [`nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1573):**
 
   ```lm2
   ui\nuklear\nk_hsv_f(input_h input_s input_v)
@@ -419,9 +419,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9b10eee5dbe1b1b6).
 
-- [`ui\nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L889)
+- [`ui\nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L999)
 
-  **Форма вызова [`nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L889):**
+  **Форма вызова [`nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L999):**
 
   ```lm2
   ui\nuklear\nk_hsv_fv(input_hsv)
@@ -433,9 +433,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_dfa0d71a8a80a6cb).
 
-- [`ui\nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L944)
+- [`ui\nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054)
 
-  **Форма вызова [`nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L944):**
+  **Форма вызова [`nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054):**
 
   ```lm2
   ui\nuklear\nk_hsv_iv(input_hsv)
@@ -447,9 +447,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2b2276d440ccf77c).
 
-- [`ui\nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1978)
+- [`ui\nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1713)
 
-  **Форма вызова [`nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1978):**
+  **Форма вызова [`nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1713):**
 
   ```lm2
   ui\nuklear\nk_hsva(input_h input_s input_v input_a)
@@ -461,9 +461,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aa6e6d83a5557c22).
 
-- [`ui\nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L1008)
+- [`ui\nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L8373)
 
-  **Форма вызова [`nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L1008):**
+  **Форма вызова [`nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L8373):**
 
   ```lm2
   ui\nuklear\nk_hsva_bv(input_hsva)
@@ -475,9 +475,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_31f38fcb2ee37a18).
 
-- [`ui\nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1868)
+- [`ui\nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1603)
 
-  **Форма вызова [`nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1868):**
+  **Форма вызова [`nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1603):**
 
   ```lm2
   ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
@@ -489,7 +489,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d864a24d1cf154dc).
 
-- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L880)
+- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L990)
 
   **Фрагмент исходного примера:**
 
@@ -511,7 +511,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L880):**
+  **Форма вызова [`nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L990):**
 
   ```lm2
   ui\nuklear\nk_hsva_colorfv(input_c)
@@ -523,9 +523,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3c9a377283576eae).
 
-- [`ui\nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1853)
+- [`ui\nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1588)
 
-  **Форма вызова [`nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1853):**
+  **Форма вызова [`nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1588):**
 
   ```lm2
   ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
@@ -537,9 +537,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_71aa825ef40148bd).
 
-- [`ui\nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L898)
+- [`ui\nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L1008)
 
-  **Форма вызова [`nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L898):**
+  **Форма вызова [`nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L1008):**
 
   ```lm2
   ui\nuklear\nk_hsva_fv(input_hsva)
@@ -551,9 +551,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_62e15260e9cee9f3).
 
-- [`ui\nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L953)
+- [`ui\nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1063)
 
-  **Форма вызова [`nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L953):**
+  **Форма вызова [`nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1063):**
 
   ```lm2
   ui\nuklear\nk_hsva_iv(input_hsva)
@@ -565,7 +565,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e2f1b99486e11ee3).
 
-- [`ui\nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1991)
+- [`ui\nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1726)
 
   **Фрагмент исходного примера:**
 
@@ -587,7 +587,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1991):**
+  **Форма вызова [`nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1726):**
 
   ```lm2
   ui\nuklear\nk_rgb(input_r input_g input_b)
@@ -599,9 +599,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0ce6935ae3b0c3a4).
 
-- [`ui\nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
+- [`ui\nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L8382)
 
-  **Форма вызова [`nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L1017):**
+  **Форма вызова [`nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L8382):**
 
   ```lm2
   ui\nuklear\nk_rgb_bv(input_rgb)
@@ -613,7 +613,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7b648df8f9ecabe1).
 
-- [`ui\nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L1377)
+- [`ui\nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L9216)
 
   **Фрагмент исходного примера:**
 
@@ -635,7 +635,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L1377):**
+  **Форма вызова [`nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L9216):**
 
   ```lm2
   ui\nuklear\nk_rgb_cf(input_c)
@@ -647,9 +647,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3f897587b2b61620).
 
-- [`ui\nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1890)
+- [`ui\nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1625)
 
-  **Форма вызова [`nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1890):**
+  **Форма вызова [`nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1625):**
 
   ```lm2
   ui\nuklear\nk_rgb_f(input_r input_g input_b)
@@ -661,9 +661,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_1ff2c3d88dfdb447).
 
-- [`ui\nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L2788)
+- [`ui\nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L8134)
 
-  **Форма вызова [`nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L2788):**
+  **Форма вызова [`nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L8134):**
 
   ```lm2
   ui\nuklear\nk_rgb_factor(input_col input_factor)
@@ -671,13 +671,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3964](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3964)
+  Источник: [nuklear.h:3964](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3964) · [nuklear.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b412b890669f4bd9).
 
-- [`ui\nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L907)
+- [`ui\nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L1017)
 
-  **Форма вызова [`nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L907):**
+  **Форма вызова [`nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L1017):**
 
   ```lm2
   ui\nuklear\nk_rgb_fv(input_rgb)
@@ -689,9 +689,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b8ef74fae8e936ee).
 
-- [`ui\nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L834)
+- [`ui\nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L934)
 
-  **Форма вызова [`nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L834):**
+  **Форма вызова [`nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L934):**
 
   ```lm2
   ui\nuklear\nk_rgb_hex(input_rgb)
@@ -703,9 +703,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7aa82e8f7616063c).
 
-- [`ui\nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L962)
+- [`ui\nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1072)
 
-  **Форма вызова [`nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L962):**
+  **Форма вызова [`nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1072):**
 
   ```lm2
   ui\nuklear\nk_rgb_iv(input_rgb)
@@ -717,9 +717,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_19279726c1e6d0bc).
 
-- [`ui\nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2006)
+- [`ui\nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1741)
 
-  **Форма вызова [`nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L2006):**
+  **Форма вызова [`nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1741):**
 
   ```lm2
   ui\nuklear\nk_rgba(input_r input_g input_b input_a)
@@ -731,9 +731,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_baa963325988524c).
 
-- [`ui\nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L1026)
+- [`ui\nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L8391)
 
-  **Форма вызова [`nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L1026):**
+  **Форма вызова [`nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L8391):**
 
   ```lm2
   ui\nuklear\nk_rgba_bv(input_rgba)
@@ -745,9 +745,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b21960eb4c58737f).
 
-- [`ui\nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L1382)
+- [`ui\nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L9221)
 
-  **Форма вызова [`nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L1382):**
+  **Форма вызова [`nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L9221):**
 
   ```lm2
   ui\nuklear\nk_rgba_cf(input_c)
@@ -755,13 +755,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3972)
+  Источник: [nuklear.h:3972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3972) · [nuklear.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_68809e04bcad8e22).
 
-- [`ui\nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1905)
+- [`ui\nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1640)
 
-  **Форма вызова [`nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1905):**
+  **Форма вызова [`nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1640):**
 
   ```lm2
   ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
@@ -773,9 +773,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a092f11a4fe221ab).
 
-- [`ui\nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L916)
+- [`ui\nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L1026)
 
-  **Форма вызова [`nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L916):**
+  **Форма вызова [`nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L1026):**
 
   ```lm2
   ui\nuklear\nk_rgba_fv(input_rgba)
@@ -787,9 +787,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b627dfbb9e9e9a34).
 
-- [`ui\nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L839)
+- [`ui\nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L939)
 
-  **Форма вызова [`nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L839):**
+  **Форма вызова [`nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L939):**
 
   ```lm2
   ui\nuklear\nk_rgba_hex(input_rgb)
@@ -801,9 +801,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_09ec9cf526995a02).
 
-- [`ui\nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L971)
+- [`ui\nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1081)
 
-  **Форма вызова [`nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L971):**
+  **Форма вызова [`nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1081):**
 
   ```lm2
   ui\nuklear\nk_rgba_iv(input_rgba)
@@ -815,9 +815,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f9a81066a2f28bc2).
 
-- [`ui\nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L1824)
+- [`ui\nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L8284)
 
-  **Форма вызова [`nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L1824):**
+  **Форма вызова [`nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L8284):**
 
   ```lm2
   ui\nuklear\nk_rgba_u32(input_arg1)
@@ -829,9 +829,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8072c0b362e01c7d).
 
-- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L824)
+- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1509)
 
-  **Форма вызова [`nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L824):**
+  **Форма вызова [`nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1509):**
 
   ```lm2
   ui\nuklear\nk_style_get_color_by_name(input_arg1)
@@ -843,7 +843,7 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_710a340570033087).
 
-- [`ui\nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L1358)
+- [`ui\nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L9196)
 
   **Фрагмент исходного примера:**
 
@@ -865,7 +865,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L1358):**
+  **Форма вызова [`nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L9196):**
 
   ```lm2
   ui\nuklear\nk_style_item_color(input_arg1)
@@ -877,9 +877,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fb66355b563faf31).
 
-- [`ui\nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L1408)
+- [`ui\nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L8738)
 
-  **Форма вызова [`nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L1408):**
+  **Форма вызова [`nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L8738):**
 
   ```lm2
   ui\nuklear\nk_style_pop_color(input_arg1)
@@ -887,13 +887,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3951)
+  Источник: [nuklear.h:3951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3951) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2246b4a8ad055fd3).
 
-- [`ui\nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6099)
+- [`ui\nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6715)
 
-  **Форма вызова [`nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6099):**
+  **Форма вызова [`nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6715):**
 
   ```lm2
   ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
@@ -901,7 +901,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3944](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3944)
+  Источник: [nuklear.h:3944](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3944) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_47cafc29b29dc96f).
 
@@ -916,9 +916,9 @@
 | `arg2` (`cursors`), `arg2` (`cursor`), `arg3` (`c`), `arg2` (`c`) | Load_all_cursors читает массив из NK_CURSOR_COUNT структур nk_cursor. Load_cursor получает ID cursor и описание c; set_cursor получает ID в своём c. |
 | `arg1`, `arg2`, `arg3` | В style_push_* arg1 — контекст, arg2 — адрес изменяемого поля, arg3 — новое значение соответствующего типа. Парный pop получает arg1 и восстанавливает поле. |
 
-- [`ui\nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L1573)
+- [`ui\nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8941)
 
-  **Форма вызова [`nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L1573):**
+  **Форма вызова [`nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8941):**
 
   ```lm2
   ui\nuklear\nk_style_default(input_arg1)
@@ -926,13 +926,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3929](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3929)
+  Источник: [nuklear.h:3929](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3929) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fc3be71f0040cef6).
 
-- [`ui\nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L4474)
+- [`ui\nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L6325)
 
-  **Форма вызова [`nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L4474):**
+  **Форма вызова [`nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L6325):**
 
   ```lm2
   ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
@@ -940,13 +940,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3930](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3930)
+  Источник: [nuklear.h:3930](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3930) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bf146f8e47e3f525).
 
-- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5322)
+- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L6353)
 
-  **Форма вызова [`nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5322):**
+  **Форма вызова [`nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L6353):**
 
   ```lm2
   ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
@@ -954,13 +954,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3932](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3932)
+  Источник: [nuklear.h:3932](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3932) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_80f91765b4382b13).
 
-- [`ui\nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4119)
+- [`ui\nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5326)
 
-  **Форма вызова [`nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4119):**
+  **Форма вызова [`nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5326):**
 
   ```lm2
   ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
@@ -968,13 +968,13 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3931)
+  Источник: [nuklear.h:3931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3931) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5cdf09a75f220080).
 
-- [`ui\nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L1413)
+- [`ui\nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L8744)
 
-  **Форма вызова [`nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L1413):**
+  **Форма вызова [`nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L8744):**
 
   ```lm2
   ui\nuklear\nk_style_pop_flags(input_arg1)
@@ -982,11 +982,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3950](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3950)
+  Источник: [nuklear.h:3950](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3950) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_802058d68ae163e2).
 
-- [`ui\nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L1418)
+- [`ui\nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L8750)
 
   **Фрагмент исходного примера:**
 
@@ -1008,7 +1008,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L1418):**
+  **Форма вызова [`nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L8750):**
 
   ```lm2
   ui\nuklear\nk_style_pop_float(input_arg1)
@@ -1020,9 +1020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c59d91329b46b7d8).
 
-- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L1428)
+- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L8762)
 
-  **Форма вызова [`nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L1428):**
+  **Форма вызова [`nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L8762):**
 
   ```lm2
   ui\nuklear\nk_style_pop_style_item(input_arg1)
@@ -1030,11 +1030,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3949](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3949)
+  Источник: [nuklear.h:3949](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3949) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9dfd2c12ee0dd9c5).
 
-- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1433)
+- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L8768)
 
   **Фрагмент исходного примера:**
 
@@ -1056,7 +1056,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L1433):**
+  **Форма вызова [`nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L8768):**
 
   ```lm2
   ui\nuklear\nk_style_pop_vec2(input_arg1)
@@ -1068,9 +1068,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_6dac48410905e479).
 
-- [`ui\nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6628)
+- [`ui\nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6607)
 
-  **Форма вызова [`nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6628):**
+  **Форма вызова [`nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L6607):**
 
   ```lm2
   ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
@@ -1078,11 +1078,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3943](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3943)
+  Источник: [nuklear.h:3943](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3943) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_dfc7f4e69d18c5b9).
 
-- [`ui\nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6680)
+- [`ui\nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6592)
 
   **Фрагмент исходного примера:**
 
@@ -1104,7 +1104,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6680):**
+  **Форма вызова [`nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L6592):**
 
   ```lm2
   ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
@@ -1116,9 +1116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fd37e9cdfde7c8e7).
 
-- [`ui\nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L5785)
+- [`ui\nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6787)
 
-  **Форма вызова [`nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L5785):**
+  **Форма вызова [`nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6787):**
 
   ```lm2
   ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
@@ -1126,11 +1126,11 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3942](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3942)
+  Источник: [nuklear.h:3942](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3942) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_54b023914d1897f9).
 
-- [`ui\nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6050)
+- [`ui\nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6802)
 
   **Фрагмент исходного примера:**
 
@@ -1152,7 +1152,7 @@
 
   Фрагмент исходной программы использования библиотеки; подключаемые заголовки, инициализация, освобождение ресурсов и вспомогательные файлы приведены в полном исходнике. Лицензия: MIT OR Unlicense. Пример не запускался (NOT_RUN). Условия запуска: Основное приложение предоставляет nk_context, ввод, цикл кадров и отрисовку команд.
 
-  **Форма вызова [`nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6050):**
+  **Форма вызова [`nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6802):**
 
   ```lm2
   ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
@@ -1164,9 +1164,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_837e79c0956088ad).
 
-- [`ui\nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5619)
+- [`ui\nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5312)
 
-  **Форма вызова [`nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5619):**
+  **Форма вызова [`nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L5312):**
 
   ```lm2
   ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
@@ -1174,7 +1174,7 @@
 
   Форма вызова передаёт уже инициализированные native значения в DATA адаптера. Имена с префиксом input_ обозначают значения именно тех type, которые перечислены выше; сами эти имена не выделяют ресурсы и не определяют lifetime pointer.
 
-  Источник: [nuklear.h:3935](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3935)
+  Источник: [nuklear.h:3935](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3935) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_55957c74b9575ee2).
 

@@ -1,26 +1,35 @@
 # Новые числовые примитивы: руководство интеграции
 
-Каноническое предложение находится в [profiles.lmx](profiles.lmx). Оно добавляет
-три числовых семейства к действующему машинному профилю: `bigint` на LibTomMath,
-`decimal` на MPDecimal и произвольно-точный двоичный `real` на LibBF. Вторая
+Общие имена, C-представления и подключения реализаций задаются в
+[type_table.lmx](../types/type_table.lmx). Детальные числовые профили находятся
+в [profiles.lmx](profiles.lmx): `bigint` на LibTomMath, `decimal` на MPDecimal
+и произвольно-точный двоичный `real` на LibBF. Вторая
 реализация того же семейства получает адаптер к тем же LMX данным. Она не
 создаёт `LibBFReal`, `MPDecimalDecimal` и другие библиотечные типы языка.
 
-Это **компилируемое C99 руководство**, а не внесённое изменение ядра. Самосборщик
-из архива отстаёт от текущей нормативной документации. Его
-[primitive.lm2](../../../selfbuild/src/l2src/primitive.lm2), строки 1–10,
-прямо говорит, что старые семантические строки `bigint real decimal` не были
-импортированы автоматически; таблица машинных значений находится в строках
-19–50. По [semantics §19](../../spec/LMX_semantics.en.md#mathematics), строки
-3005–3016, семейства доступны через выбранные конструкторы, описания и операции,
-а библиотека является реализацией. Настоящие числа не сводятся к C `double`.
+Это **компилируемое C99 руководство**; таблица настроек не меняет ABI ядра.
+Действующие машинные имена dev-переводчика перечислены в `SCALARS` файла
+[model.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/model.py),
+а их C-проекция — в `SCALAR_C` файла
+[compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py).
+Это, в частности, `uint`, `longlong`, `ulonglong`, `ldouble` и `int32_t`.
+Архивный [primitive.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/primitive.lm2)
+описывает прежний профиль и не определяет текущие имена. По
+[semantics §19](../../spec/LMX_semantics.en.md#mathematics), числовые семейства
+доступны через выбранные конструкторы, описания и операции; библиотека является
+реализацией. Внутренний слот `roots\real` в
+[kernel/types.lm2](https://github.com/michael0xf/LMX/blob/main/lmx-dev/kernel-draft/kernel/types.lm2)
+пока описывает `sizeof(double)`. Он не является библиотечным `real` из этой таблицы.
 
 Отдельное дополнение от 29 ноября —
 [c_abi_alias_proposals.lmx](c_abi_alias_proposals.lmx): простые native alias
 `ptrdiff_t`, `intmax_t`, `uintmax_t` с точными C99 read/write адаптерами.
-Это не новые математические семейства. Пока простые имена не интегрированы,
-используются обычный `BridgeAbi\Integer` и соответствующий foreign L2 тип;
-[руководство C ABI](../../spec/C_ABI_TYPES_2026-11-29.md) описывает состояния,
+Это не новые математические семейства. `ptrdiff_t` уже распознаётся текущим
+dev-переводчиком; `intmax_t` и `uintmax_t` имеют точные native-описания в общей
+таблице настроек. Наличие такой строки не подменяет регистрацию TYPE в runtime.
+Переносимый преобразователь `BridgeAbi\Integer` сохраняется для границ, которым
+нужно явное представление точного значения.
+[Руководство C ABI](../../spec/C_ABI_TYPES_2026-11-29.md) описывает состояния,
 TypeRef и реальные ограничения целевой платформы.
 
 ## Выбор общей модели
@@ -32,7 +41,7 @@ TypeRef и реальные ограничения целевой платфор
 | `real` | LibBF 2025-06-03, MIT | Произвольная выбранная точность и округление; конечный ресурсный бюджет. Экспериментальная LibTomFloat — независимый backend с другим проверяемым профилем. Binary64/SoftFloat остаются фиксированными форматами. |
 | `rational` | Обычная Structure `{numerator, denominator}` над bigint | IMath `mp_rat`; возможна независимая реализация парой LibTomMath. Ненулевой знаменатель, нормализация знака и gcd. Новый физический тип пока не нужен. |
 | `complex` | Обычная Structure с двумя значениями одного scalar profile | C99 complex, KissFFT/PFFFT, cglm и другие native формы требуют pack/unpack. Для массивов используется `ComplexBuffer`. |
-| Fixed-point | Существующий `i32` + явный Q16.16 profile | libfixmath и libfixmatrix; rounding/overflow/saturation определены интерфейсом. Не вводится новый тип на каждую библиотеку. |
+| Fixed-point | `int32_t` выбранной цели + явный Q16.16 profile | libfixmath и libfixmatrix; rounding/overflow/saturation определены интерфейсом. Не вводится новый тип на каждую библиотеку. |
 | Binary16/32/64/80/128 | Фиксированные слова или Array + формат | SoftFloat и FP16 дают программные операции/конверсию. Сериализация хранит определённый порядок байтов и правила специальных значений. |
 
 Несколько библиотек с одинаковыми задачами полезны как независимые пути решения.
@@ -40,7 +49,7 @@ TypeRef и реальные ограничения целевой платфор
 backend, которым умеет пользоваться. Общими остаются LMX данные и интерфейсы,
 а конкретная реализация, округление и формат объявляются в явном профиле.
 Проверенные дополнительные библиотеки, их лицензии, размеры и примеры приведены
-в [numeric_extra](../../../third_party/lmx_c99_compact/extensions/numeric_extra/README.ru.md).
+в [numeric_extra](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/extensions/numeric_extra/README.ru.md).
 
 ## Что действительно реализовано
 
@@ -84,7 +93,7 @@ temporary C strings, extent Tensor и PCM16↔float. Эти функции по�
 ## Физический record и отсутствие значения
 
 Основание: [L2 value record](../../spec/L2_spec_en.md#value-record), строки
-210–287; [kernel arena](../../spec/kernel-implementation.en.md#arena), строки
+210–287; [kernel arena](https://github.com/michael0xf/LMX/blob/main/docs/spec/kernel-implementation.en.md#arena), строки
 133–206; [адрес префикса TypeRef](../../spec/TYPE_REFERENCES.md#record-prefix). Непосредственно перед
 payload лежит TypeRef — прямой адрес канонической неизменяемой системной
 Structure полного типа. Её размер — размер реально хранимой ссылки, а не
@@ -138,7 +147,7 @@ static C DATA mirror ([semantics](../../spec/LMX_semantics.en.md#graph-and-metho
 explicit typed clone reference-кода; он не меняет правило общих пакетов.
 
 Copy/merge обычного копируемого графа используют **одну штатную source→copy map на всю операцию**;
-см. [kernel copy](../../spec/kernel-implementation.en.md), строки 996–1011.
+см. [kernel copy](https://github.com/michael0xf/LMX/blob/main/docs/spec/kernel-implementation.en.md), строки 996–1011.
 Физический primitive clone вызывается, когда обычный обход создаёт новый
 числовой record. Повторные ссылки на исходное значение должны получить ссылку
 на уже созданную копию. Сам `lmx_ref_record_copy` этого общего графового обхода
@@ -152,7 +161,7 @@ chunks. GC/обычное завершение вызывает destructor ро�
 только для воспроизводимой демонстрации конструктора и rollback.
 
 Attach переносит chunks без движения records и не меняет лексические parents
-([kernel](../../spec/kernel-implementation.en.md#arena), строки 192–206).
+([kernel](https://github.com/michael0xf/LMX/blob/main/docs/spec/kernel-implementation.en.md#arena), строки 192–206).
 Для `real` вместе с ними надо передать владение provider service context либо
 сохранить его как зависимость принимающей арены. Нельзя завершить context до
 его последних `bf_t`. Receiver после attach может владеть несколькими такими
@@ -177,17 +186,23 @@ NaN/infinity, signed zero, NaN payload и decimal quantum не считаютс�
 codec и штатное восстановление names/links; этот пример не заменяет весь codec
 ядра и не делает JSON частью языка.
 
-## Точки подключения в отстающее ядро
+## Настройки типов и точки интеграции
 
 | Шаг | Где смотреть | Что реализовать относительно нынешней спецификации |
 |---|---|---|
-| Машинное описание | [primitive.lm2](../../../selfbuild/src/l2src/primitive.lm2), строки 12–50 | Согласованные строки семантического семейства и его native binding; реальные size/alignment, explicit conversion keys. |
-| Type/absence | [lmx_types.lm2](../../../selfbuild/src/l2src/lmx_types.lm2) | TypeRef для physical leaf/uninit leaf вместо int-кодов, typeof, constructor и typed access. Не переносить устаревшее pool-based определение типа. |
-| Constructor/lifetime | [lmx_value_owned.lm2](../../../selfbuild/src/l2src/lmx_value_owned.lm2), строки 153–221; [arena](../../../selfbuild/src/l2src/lmx_arena.lm2) | Подключить typed init/clone/drop к действительному единому record stream, rollback и GC. Старые ветви служат местами поиска, не нормой нового layout. |
-| Copy/merge | [lmx_graph_copy_owned.lm2](../../../selfbuild/src/l2src/lmx_graph_copy_owned.lm2), строки 1–4, 156–192 | Вызывать primitive clone из общего source→copy обхода, сохраняя names, identity и cycles; real использует destination context. |
-| L2/native ABI | [kernel scalar carrier](../../spec/kernel-implementation.en.md#primitive-storage), строки 436–447 | Точный typed carrier и статус выполнения. Сложный native `bf_t` не передаётся by-value через выдуманный foreign-struct ABI. |
+| Имена и native binding | [type_table.lmx](../types/type_table.lmx), `SCALARS` в [model.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/model.py) и `SCALAR_C` в [compiler.py](https://github.com/michael0xf/LMX/blob/main/lmx-dev/bootstrap/compiler.py) | Общие читаемые имена, точное C-представление, исходный header, provider и статус интеграции. Размеры и выравнивание берутся из выбранного ABI. |
+| Type/absence | [lmx_types.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/lmx_types.lm2) | TypeRef для physical leaf/uninit leaf вместо int-кодов, typeof, constructor и typed access. Не переносить устаревшее pool-based определение типа. |
+| Constructor/lifetime | [lmx_value_owned.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/lmx_value_owned.lm2), строки 153–221; [arena](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/lmx_arena.lm2) | Подключить typed init/clone/drop к действительному единому record stream, rollback и GC. Старые ветви служат местами поиска, не нормой нового layout. |
+| Copy/merge | [lmx_graph_copy_owned.lm2](https://github.com/michael0xf/LMX/blob/main/selfbuild/src/l2src/lmx_graph_copy_owned.lm2), строки 1–4, 156–192 | Вызывать primitive clone из общего source→copy обхода, сохраняя names, identity и cycles; real использует destination context. |
+| L2/native ABI | [kernel scalar carrier](https://github.com/michael0xf/LMX/blob/main/docs/spec/kernel-implementation.en.md#primitive-storage), строки 436–447 | Точный typed carrier и статус выполнения. Сложный native `bf_t` не передаётся by-value через выдуманный foreign-struct ABI. |
 | L3 call | [numeric boundary](../../spec/LMX_semantics.en.md#mathematics) и [общие модели](../types/README.ru.md) | Обычный callable с DATA/parent, явными precision/ownership/error contracts; C вызов только через L2/native реализацию. |
 | Array | [Array contract](../../spec/L2_spec_en.md#method-array) | Для dense `[]real` нужны корректные element init/copy/drop и resize/rollback. Reference проверяет scalar records; dense arrays пока не заявлены готовыми. |
+
+Ссылки на `selfbuild` в строках Type/absence, lifetime и copy указывают места
+архивной реализации для сравнения. Текущие TypeRef-дескрипторы чернового ядра
+строятся в [kernel/types.lm2](https://github.com/michael0xf/LMX/blob/main/lmx-dev/kernel-draft/kernel/types.lm2).
+Перенос числовых provider в этот runtime требует отдельной согласованной
+проверки; изменение таблицы настроек его не выполняет.
 
 Результаты suitability checking не запускают конверсию сами. При потреблении
 вызывается явно выбранный конвертер, а не скрытая цепочка по паре C типов

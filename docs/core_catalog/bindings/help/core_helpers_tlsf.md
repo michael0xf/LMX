@@ -13,9 +13,11 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `mem` | `@` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `pool_t`.
 
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
@@ -25,7 +27,7 @@ Add/remove memory pools.
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_add_pool`](../os.lm2#L4513):**
+**Call shape [`tlsf_add_pool`](../os.lm2#L5636):**
 
 ```lm2
 os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
@@ -43,6 +45,8 @@ Source: [tlsf.h:58](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_align_size ( void )
 ```
@@ -57,7 +61,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Source-grounded example from the component help. Expected result: 8. Execution: NOT_RUN.
 
-**Call shape [`tlsf_align_size`](../os.lm2#L4578):**
+**Call shape [`tlsf_align_size`](../os.lm2#L5689):**
 
 ```lm2
 os\memory\tlsf\tlsf_align_size()
@@ -77,13 +81,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_alloc_overhead ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_alloc_overhead`](../os.lm2#L4583):**
+**Call shape [`tlsf_alloc_overhead`](../os.lm2#L5694):**
 
 ```lm2
 os\memory\tlsf\tlsf_alloc_overhead()
@@ -105,6 +111,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `ptr` | `@` | — |
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_block_size ( void * ptr )
 ```
@@ -113,7 +121,7 @@ Returns internal block size, not original request size
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size`](../os.lm2#L4627):**
+**Call shape [`tlsf_block_size`](../os.lm2#L5758):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size(input_ptr)
@@ -131,13 +139,15 @@ Source: [tlsf.h:68](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_block_size_max ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_max`](../os.lm2#L4588):**
+**Call shape [`tlsf_block_size_max`](../os.lm2#L5699):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_max()
@@ -157,13 +167,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_block_size_min ( void )
 ```
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_block_size_min`](../os.lm2#L4593):**
+**Call shape [`tlsf_block_size_min`](../os.lm2#L5704):**
 
 ```lm2
 os\memory\tlsf\tlsf_block_size_min()
@@ -183,7 +195,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int tlsf_check ( tlsf_t tlsf )
@@ -193,7 +207,7 @@ Returns nonzero if any internal consistency check fails.
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check`](../os.lm2#L4455):**
+**Call shape [`tlsf_check`](../os.lm2#L5779):**
 
 ```lm2
 os\memory\tlsf\tlsf_check(input_tlsf)
@@ -211,7 +225,9 @@ Source: [tlsf.h:82](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `c.pool_t` | — |
+| `pool` | `pool_t` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int tlsf_check_pool ( pool_t pool )
@@ -219,7 +235,7 @@ int tlsf_check_pool ( pool_t pool )
 
 **Native result:** `int`.
 
-**Call shape [`tlsf_check_pool`](../os.lm2#L4435):**
+**Call shape [`tlsf_check_pool`](../os.lm2#L5737):**
 
 ```lm2
 os\memory\tlsf\tlsf_check_pool(input_pool)
@@ -241,6 +257,8 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `mem` | `@` | — |
 
+**LMX result type:** `tlsf_t`.
+
 ```c
 tlsf_t tlsf_create ( void * mem )
 ```
@@ -249,7 +267,7 @@ Create/destroy a memory pool.
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create`](../os.lm2#L4617):**
+**Call shape [`tlsf_create`](../os.lm2#L5748):**
 
 ```lm2
 os\memory\tlsf\tlsf_create(input_mem)
@@ -270,13 +288,15 @@ Source: [tlsf.h:52](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 | `mem` | `@` | — |
 | `bytes` | `size_t` | — |
 
+**LMX result type:** `tlsf_t`.
+
 ```c
 tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 ```
 
 **Native result:** `tlsf_t`.
 
-**Call shape [`tlsf_create_with_pool`](../os.lm2#L4569):**
+**Call shape [`tlsf_create_with_pool`](../os.lm2#L5599):**
 
 ```lm2
 os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
@@ -296,7 +316,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 
 ```c
 void tlsf_destroy ( tlsf_t tlsf )
@@ -304,7 +324,7 @@ void tlsf_destroy ( tlsf_t tlsf )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_destroy`](../os.lm2#L4463):**
+**Call shape [`tlsf_destroy`](../os.lm2#L5796):**
 
 ```lm2
 os\memory\tlsf\tlsf_destroy(input_tlsf)
@@ -324,7 +344,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `ptr` | `@` | — |
 
 ```c
@@ -333,7 +353,7 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_free`](../os.lm2#L4498):**
+**Call shape [`tlsf_free`](../os.lm2#L5621):**
 
 ```lm2
 os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
@@ -353,7 +373,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
+
+**LMX result type:** `pool_t`.
 
 ```c
 pool_t tlsf_get_pool ( tlsf_t tlsf )
@@ -361,7 +383,7 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 
 **Native result:** `pool_t`.
 
-**Call shape [`tlsf_get_pool`](../os.lm2#L4445):**
+**Call shape [`tlsf_get_pool`](../os.lm2#L5788):**
 
 ```lm2
 os\memory\tlsf\tlsf_get_pool(input_tlsf)
@@ -381,8 +403,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
@@ -392,7 +416,7 @@ malloc/memalign/realloc/free replacements.
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_malloc`](../os.lm2#L4543):**
+**Call shape [`tlsf_malloc`](../os.lm2#L5666):**
 
 ```lm2
 os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
@@ -410,9 +434,11 @@ Source: [tlsf.h:62](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `align` | `size_t` | — |
 | `bytes` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
@@ -420,7 +446,7 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_memalign`](../os.lm2#L4557):**
+**Call shape [`tlsf_memalign`](../os.lm2#L5680):**
 
 ```lm2
 os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
@@ -440,6 +466,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_pool_overhead ( void )
 ```
@@ -448,7 +476,7 @@ size_t tlsf_pool_overhead ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_pool_overhead`](../os.lm2#L4600):**
+**Call shape [`tlsf_pool_overhead`](../os.lm2#L5711):**
 
 ```lm2
 os\memory\tlsf\tlsf_pool_overhead()
@@ -466,9 +494,11 @@ Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
+| `tlsf` | `tlsf_t` | — |
 | `ptr` | `@` | — |
 | `size` | `size_t` | — |
+
+**LMX result type:** `@`.
 
 ```c
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
@@ -478,7 +508,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`tlsf_realloc`](../os.lm2#L4530):**
+**Call shape [`tlsf_realloc`](../os.lm2#L5653):**
 
 ```lm2
 os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
@@ -496,8 +526,8 @@ Source: [tlsf.c:1195](https://github.com/mattconte/tlsf/blob/deff9ab509341f264ad
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `tlsf` | `c.tlsf_t` | — |
-| `pool` | `c.pool_t` | — |
+| `tlsf` | `tlsf_t` | — |
+| `pool` | `pool_t` | — |
 
 ```c
 void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
@@ -505,7 +535,7 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_remove_pool`](../os.lm2#L4487):**
+**Call shape [`tlsf_remove_pool`](../os.lm2#L5610):**
 
 ```lm2
 os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
@@ -525,6 +555,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `size_t`.
+
 ```c
 size_t tlsf_size ( void )
 ```
@@ -536,7 +568,7 @@ Overheads/limits of internal structures.
 
 **Native result:** `size_t`.
 
-**Call shape [`tlsf_size`](../os.lm2#L4606):**
+**Call shape [`tlsf_size`](../os.lm2#L5717):**
 
 ```lm2
 os\memory\tlsf\tlsf_size()
@@ -554,8 +586,8 @@ Source: [tlsf.c:941](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pool` | `c.pool_t` | — |
-| `walker` | `c.tlsf_walker` | — |
+| `pool` | `pool_t` | — |
+| `walker` | `tlsf_walker` | — |
 | `user` | `@` | — |
 
 ```c
@@ -564,7 +596,7 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 
 **Native result:** `void`.
 
-**Call shape [`tlsf_walk_pool`](../os.lm2#L4476):**
+**Call shape [`tlsf_walk_pool`](../os.lm2#L5587):**
 
 ```lm2
 os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)

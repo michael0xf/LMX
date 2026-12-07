@@ -13,8 +13,10 @@
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextClearStatus ( decContext * , uint32_t )
@@ -22,9 +24,9 @@ extern decContext * decContextClearStatus ( decContext * , uint32_t )
 
 decContext подпрограммы
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextClearStatus`](../number.lm2#L4243):**
+**Форма вызова [`decContextClearStatus`](../number.lm2#L4308):**
 
 ```lm2
 number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
@@ -42,16 +44,18 @@ number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `int32_t` | — |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextDefault ( decContext * , int32_t )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextDefault`](../number.lm2#L4200):**
+**Форма вызова [`decContextDefault`](../number.lm2#L4295):**
 
 ```lm2
 number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
@@ -71,15 +75,17 @@ number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Структура context, сведения о которой запрашиваются |
+| `arg1` | `@decContext` | Структура context, сведения о которой запрашиваются |
+
+**Тип результата LMX:** `enum_rounding`.
 
 ```c
 extern enum rounding decContextGetRounding ( decContext * )
 ```
 
-**Native result:** `enum rounding`.
+**Нативный результат:** `enum rounding`.
 
-**Форма вызова [`decContextGetRounding`](../number.lm2#L5909):**
+**Форма вызова [`decContextGetRounding`](../number.lm2#L6357):**
 
 ```lm2
 number\decimal\decnumber\decContextGetRounding(input_arg1)
@@ -97,15 +103,17 @@ number\decimal\decnumber\decContextGetRounding(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Структура context, сведения о которой запрашиваются |
+| `arg1` | `@decContext` | Структура context, сведения о которой запрашиваются |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decContextGetStatus ( decContext * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextGetStatus`](../number.lm2#L5918):**
+**Форма вызова [`decContextGetStatus`](../number.lm2#L6366):**
 
 ```lm2
 number\decimal\decnumber\decContextGetStatus(input_arg1)
@@ -123,17 +131,19 @@ number\decimal\decnumber\decContextGetStatus(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+| `arg3` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextRestoreStatus`](../number.lm2#L4286):**
+**Форма вызова [`decContextRestoreStatus`](../number.lm2#L4351):**
 
 ```lm2
 number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
@@ -153,16 +163,18 @@ number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextSaveStatus`](../number.lm2#L4266):**
+**Форма вызова [`decContextSaveStatus`](../number.lm2#L4331):**
 
 ```lm2
 number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
@@ -182,16 +194,18 @@ number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Обновляемая структура context |
-| `arg2` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | Значение, заменяющее текущий mode |
+| `arg1` | `@decContext` | Обновляемая структура context |
+| `arg2` | `enum_rounding` | Значение, заменяющее текущий mode |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextSetRounding ( decContext * , enum rounding )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetRounding`](../number.lm2#L4212):**
+**Форма вызова [`decContextSetRounding`](../number.lm2#L4283):**
 
 ```lm2
 number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
@@ -209,16 +223,18 @@ number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatus ( decContext * , uint32_t )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatus`](../number.lm2#L4249):**
+**Форма вызова [`decContextSetStatus`](../number.lm2#L4314):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
@@ -238,16 +254,18 @@ number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Обновляемая структура context |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+| `arg1` | `@decContext` | Обновляемая структура context |
+| `arg2` | `const_char_ptr` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusFromString ( decContext * , const char * )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusFromString`](../number.lm2#L4224):**
+**Форма вызова [`decContextSetStatusFromString`](../number.lm2#L4265):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
@@ -265,16 +283,18 @@ number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Обновляемая структура context |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+| `arg1` | `@decContext` | Обновляемая структура context |
+| `arg2` | `const_char_ptr` | String, точно совпадающая с одной из strings, возвращаемых decContextStatusToString |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const char * )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusFromStringQuiet`](../number.lm2#L4230):**
+**Форма вызова [`decContextSetStatusFromStringQuiet`](../number.lm2#L4271):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
@@ -292,16 +312,18 @@ number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextSetStatusQuiet`](../number.lm2#L4255):**
+**Форма вызова [`decContextSetStatusQuiet`](../number.lm2#L4320):**
 
 ```lm2
 number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
@@ -321,15 +343,17 @@ number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decContext_3c8c941b53` | Context с корректным полем status |
+| `arg1` | `@const_decContext` | Context с корректным полем status |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * decContextStatusToString ( const decContext * )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decContextStatusToString`](../number.lm2#L3377):**
+**Форма вызова [`decContextStatusToString`](../number.lm2#L6037):**
 
 ```lm2
 number\decimal\decnumber\decContextStatusToString(input_arg1)
@@ -347,15 +371,17 @@ number\decimal\decnumber\decContextStatusToString(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint8_t` | — |
+| `arg1` | `uint8_t` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decContextTestEndian ( uint8_t )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decContextTestEndian`](../number.lm2#L3700):**
+**Форма вызова [`decContextTestEndian`](../number.lm2#L6434):**
 
 ```lm2
 number\decimal\decnumber\decContextTestEndian(input_arg1)
@@ -375,16 +401,18 @@ number\decimal\decnumber\decContextTestEndian(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.uint32_t` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `uint32_t` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextTestSavedStatus`](../number.lm2#L3690):**
+**Форма вызова [`decContextTestSavedStatus`](../number.lm2#L6424):**
 
 ```lm2
 number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
@@ -404,16 +432,18 @@ number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decContext` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decContextTestStatus`](../number.lm2#L4272):**
+**Форма вызова [`decContextTestStatus`](../number.lm2#L4337):**
 
 ```lm2
 number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
@@ -433,15 +463,17 @@ number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decContext` | Обновляемая структура context |
+| `arg1` | `@decContext` | Обновляемая структура context |
+
+**Тип результата LMX:** `@decContext`.
 
 ```c
 extern decContext * decContextZeroStatus ( decContext * )
 ```
 
-**Native result:** `decContext *`.
+**Нативный результат:** `decContext *`.
 
-**Форма вызова [`decContextZeroStatus`](../number.lm2#L5900):**
+**Форма вызова [`decContextZeroStatus`](../number.lm2#L6348):**
 
 ```lm2
 number\decimal\decnumber\decContextZeroStatus(input_arg1)
@@ -459,9 +491,11 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает canonicalized df со sign 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat для операции abs |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает canonicalized df со sign 0 |
+| `arg2` | `@const_decDouble` | decFloat для операции abs |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext * )
@@ -469,9 +503,9 @@ extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext *
 
 Вычислительный (результат — decDouble)
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAbs`](../number.lm2#L4604):**
+**Форма вызова [`decDoubleAbs`](../number.lm2#L4710):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
@@ -489,18 +523,20 @@ number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAdd`](../number.lm2#L4412):**
+**Форма вызова [`decDoubleAdd`](../number.lm2#L4534):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -520,18 +556,20 @@ number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат AND для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат AND для dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleAnd`](../number.lm2#L4420):**
+**Форма вызова [`decDoubleAnd`](../number.lm2#L4542):**
 
 ```lm2
 number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -549,8 +587,10 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает canonicalized df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat для копирования и приведения к canonical form |
+| `arg1` | `@decDouble` | Получает canonicalized df |
+| `arg2` | `@const_decDouble` | decFloat для копирования и приведения к canonical form |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
@@ -558,9 +598,9 @@ extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 
 Копии
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCanonical`](../number.lm2#L4673):**
+**Форма вызова [`decDoubleCanonical`](../number.lm2#L4454):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
@@ -578,7 +618,9 @@ number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Проверяемый decFloat |
+| `arg1` | `@const_decDouble` | Проверяемый decFloat |
+
+**Тип результата LMX:** `enum_decClass`.
 
 ```c
 extern enum decClass decDoubleClass ( const decDouble * )
@@ -586,9 +628,9 @@ extern enum decClass decDoubleClass ( const decDouble * )
 
 Невычислительный
 
-**Native result:** `enum decClass`.
+**Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decDoubleClass`](../number.lm2#L3408):**
+**Форма вызова [`decDoubleClass`](../number.lm2#L6068):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClass(input_arg1)
@@ -606,15 +648,17 @@ number\decimal\decnumber\decDoubleClass(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Проверяемый decFloat |
+| `arg1` | `@const_decDouble` | Проверяемый decFloat |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * decDoubleClassString ( const decDouble * )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decDoubleClassString`](../number.lm2#L3417):**
+**Форма вызова [`decDoubleClassString`](../number.lm2#L6058):**
 
 ```lm2
 number\decimal\decnumber\decDoubleClassString(input_arg1)
@@ -632,10 +676,12 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const decDouble * , decContext * )
@@ -643,9 +689,9 @@ extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const de
 
 Сравнения
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompare`](../number.lm2#L4429):**
+**Форма вызова [`decDoubleCompare`](../number.lm2#L4551):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -663,18 +709,20 @@ number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareSignal`](../number.lm2#L4437):**
+**Форма вызова [`decDoubleCompareSignal`](../number.lm2#L4559):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -692,17 +740,19 @@ number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
+| `arg1` | `@decDouble` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareTotal`](../number.lm2#L4364):**
+**Форма вызова [`decDoubleCompareTotal`](../number.lm2#L4486):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -720,17 +770,19 @@ number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат сравнения abs(dfl) и abs(dfr) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
+| `arg1` | `@decDouble` | Получает результат сравнения abs(dfl) и abs(dfr) |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCompareTotalMag`](../number.lm2#L4371):**
+**Форма вызова [`decDoubleCompareTotalMag`](../number.lm2#L4493):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -748,16 +800,18 @@ number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает копию dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Копируемый decFloat |
+| `arg1` | `@decDouble` | Получает копию dfl |
+| `arg2` | `@const_decDouble` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopy`](../number.lm2#L4679):**
+**Форма вызова [`decDoubleCopy`](../number.lm2#L4460):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
@@ -775,16 +829,18 @@ number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает копию dfl со sign bit 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Копируемый decFloat |
+| `arg1` | `@decDouble` | Получает копию dfl со sign bit 0 |
+| `arg2` | `@const_decDouble` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopyAbs`](../number.lm2#L4685):**
+**Форма вызова [`decDoubleCopyAbs`](../number.lm2#L4466):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
@@ -802,16 +858,18 @@ number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает копию dfl с инвертированным sign bit |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Копируемый decFloat |
+| `arg1` | `@decDouble` | Получает копию dfl с инвертированным sign bit |
+| `arg2` | `@const_decDouble` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopyNegate`](../number.lm2#L4691):**
+**Форма вызова [`decDoubleCopyNegate`](../number.lm2#L4472):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
@@ -829,17 +887,19 @@ number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат копирования dfl со sign от dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
+| `arg1` | `@decDouble` | Получает результат копирования dfl со sign от dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleCopySign`](../number.lm2#L4378):**
+**Форма вызова [`decDoubleCopySign`](../number.lm2#L4500):**
 
 ```lm2
 number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
@@ -857,15 +917,17 @@ number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleDigits ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleDigits`](../number.lm2#L3426):**
+**Форма вызова [`decDoubleDigits`](../number.lm2#L6086):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDigits(input_arg1)
@@ -885,18 +947,20 @@ number\decimal\decnumber\decDoubleDigits(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат деления dfl на dfr: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleDivide`](../number.lm2#L4445):**
+**Форма вызова [`decDoubleDivide`](../number.lm2#L4567):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -914,18 +978,20 @@ number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат деления dfl на dfr: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleDivideInteger`](../number.lm2#L4453):**
+**Форма вызова [`decDoubleDivideInteger`](../number.lm2#L4575):**
 
 ```lm2
 number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -943,19 +1009,21 @@ number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат (dfl*dfr)+dff с единственным rounding |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Последний decFloat (fhs) |
-| `arg5` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат (dfl*dfr)+dff с единственным rounding |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@const_decDouble` | Последний decFloat (fhs) |
+| `arg5` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFMA`](../number.lm2#L4396):**
+**Форма вызова [`decDoubleFMA`](../number.lm2#L4518):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -973,10 +1041,12 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
-| `arg4` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decDouble` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , int32_t )
@@ -984,9 +1054,9 @@ extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , 
 
 Утилиты и конвертации, экстракторы и т.д.)
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromBCD`](../number.lm2#L4315):**
+**Форма вызова [`decDoubleFromBCD`](../number.lm2#L4441):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1004,16 +1074,18 @@ number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `int32_t` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromInt32`](../number.lm2#L4298):**
+**Форма вызова [`decDoubleFromInt32`](../number.lm2#L4393):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
@@ -1033,17 +1105,19 @@ number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg1` | `@decDouble` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromPacked`](../number.lm2#L4329):**
+**Форма вызова [`decDoubleFromPacked`](../number.lm2#L4411):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -1061,17 +1135,19 @@ number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg1` | `@decDouble` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromPackedChecked`](../number.lm2#L4336):**
+**Форма вызова [`decDoubleFromPackedChecked`](../number.lm2#L4421):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -1089,17 +1165,19 @@ number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromString`](../number.lm2#L4350):**
+**Форма вызова [`decDoubleFromString`](../number.lm2#L4366):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
@@ -1117,16 +1195,18 @@ number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromUInt32`](../number.lm2#L4731):**
+**Форма вызова [`decDoubleFromUInt32`](../number.lm2#L4822):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
@@ -1146,17 +1226,19 @@ number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Число в format decFloatWider, которое будет сужено |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `@const_decQuad` | Число в format decFloatWider, которое будет сужено |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleFromWider`](../number.lm2#L4705):**
+**Форма вызова [`decDoubleFromWider`](../number.lm2#L4796):**
 
 ```lm2
 number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
@@ -1174,16 +1256,18 @@ number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat, из которого извлекается coefficient |
-| `arg2` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decDouble` | decFloat, из которого извлекается coefficient |
+| `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleGetCoefficient`](../number.lm2#L3809):**
+**Форма вызова [`decDoubleGetCoefficient`](../number.lm2#L3896):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
@@ -1201,15 +1285,17 @@ number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat, из которого извлекается exponent |
+| `arg1` | `@const_decDouble` | decFloat, из которого извлекается exponent |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleGetExponent ( const decDouble * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleGetExponent`](../number.lm2#L3398):**
+**Форма вызова [`decDoubleGetExponent`](../number.lm2#L6077):**
 
 ```lm2
 number\decimal\decnumber\decDoubleGetExponent(input_arg1)
@@ -1227,17 +1313,19 @@ number\decimal\decnumber\decDoubleGetExponent(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат INVERT для df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat для операции invert |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат INVERT для df |
+| `arg2` | `@const_decDouble` | decFloat для операции invert |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleInvert`](../number.lm2#L4611):**
+**Форма вызова [`decDoubleInvert`](../number.lm2#L4717):**
 
 ```lm2
 number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
@@ -1255,15 +1343,17 @@ number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsCanonical ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsCanonical`](../number.lm2#L3431):**
+**Форма вызова [`decDoubleIsCanonical`](../number.lm2#L6091):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
@@ -1283,15 +1373,17 @@ number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsFinite ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsFinite`](../number.lm2#L3436):**
+**Форма вызова [`decDoubleIsFinite`](../number.lm2#L6096):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsFinite(input_arg1)
@@ -1311,15 +1403,17 @@ number\decimal\decnumber\decDoubleIsFinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsInfinite ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsInfinite`](../number.lm2#L3441):**
+**Форма вызова [`decDoubleIsInfinite`](../number.lm2#L6101):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
@@ -1339,15 +1433,17 @@ number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsInteger ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsInteger`](../number.lm2#L3446):**
+**Форма вызова [`decDoubleIsInteger`](../number.lm2#L6106):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsInteger(input_arg1)
@@ -1367,15 +1463,17 @@ number\decimal\decnumber\decDoubleIsInteger(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsLogical ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsLogical`](../number.lm2#L3451):**
+**Форма вызова [`decDoubleIsLogical`](../number.lm2#L6111):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsLogical(input_arg1)
@@ -1395,15 +1493,17 @@ number\decimal\decnumber\decDoubleIsLogical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNaN ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNaN`](../number.lm2#L3456):**
+**Форма вызова [`decDoubleIsNaN`](../number.lm2#L6116):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNaN(input_arg1)
@@ -1423,15 +1523,17 @@ number\decimal\decnumber\decDoubleIsNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNegative ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNegative`](../number.lm2#L3461):**
+**Форма вызова [`decDoubleIsNegative`](../number.lm2#L6121):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNegative(input_arg1)
@@ -1451,15 +1553,17 @@ number\decimal\decnumber\decDoubleIsNegative(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsNormal ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsNormal`](../number.lm2#L3466):**
+**Форма вызова [`decDoubleIsNormal`](../number.lm2#L6126):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsNormal(input_arg1)
@@ -1479,15 +1583,17 @@ number\decimal\decnumber\decDoubleIsNormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsPositive ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsPositive`](../number.lm2#L3471):**
+**Форма вызова [`decDoubleIsPositive`](../number.lm2#L6131):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsPositive(input_arg1)
@@ -1507,15 +1613,17 @@ number\decimal\decnumber\decDoubleIsPositive(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSignaling ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSignaling`](../number.lm2#L3476):**
+**Форма вызова [`decDoubleIsSignaling`](../number.lm2#L6136):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
@@ -1535,15 +1643,17 @@ number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSignalling ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSignalling`](../number.lm2#L3481):**
+**Форма вызова [`decDoubleIsSignalling`](../number.lm2#L6141):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
@@ -1563,15 +1673,17 @@ number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSigned ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSigned`](../number.lm2#L3486):**
+**Форма вызова [`decDoubleIsSigned`](../number.lm2#L6146):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSigned(input_arg1)
@@ -1591,15 +1703,17 @@ number\decimal\decnumber\decDoubleIsSigned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsSubnormal`](../number.lm2#L3491):**
+**Форма вызова [`decDoubleIsSubnormal`](../number.lm2#L6151):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
@@ -1619,15 +1733,17 @@ number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
+| `arg1` | `@const_decDouble` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleIsZero ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleIsZero`](../number.lm2#L3496):**
+**Форма вызова [`decDoubleIsZero`](../number.lm2#L6156):**
 
 ```lm2
 number\decimal\decnumber\decDoubleIsZero(input_arg1)
@@ -1647,17 +1763,19 @@ number\decimal\decnumber\decDoubleIsZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает adjusted exponent как integer либо NaN и т. п. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Исследуемый decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает adjusted exponent как integer либо NaN и т. п. |
+| `arg2` | `@const_decDouble` | Исследуемый decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleLogB`](../number.lm2#L4618):**
+**Форма вызова [`decDoubleLogB`](../number.lm2#L4724):**
 
 ```lm2
 number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
@@ -1675,18 +1793,20 @@ number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает выбранный decFloat |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMax`](../number.lm2#L4461):**
+**Форма вызова [`decDoubleMax`](../number.lm2#L4583):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1704,18 +1824,20 @@ number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает выбранный decFloat |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMaxMag`](../number.lm2#L4469):**
+**Форма вызова [`decDoubleMaxMag`](../number.lm2#L4591):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1733,18 +1855,20 @@ number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает выбранный decFloat |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMin`](../number.lm2#L4477):**
+**Форма вызова [`decDoubleMin`](../number.lm2#L4599):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1762,18 +1886,20 @@ number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает выбранный decFloat |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMinMag`](../number.lm2#L4485):**
+**Форма вызова [`decDoubleMinMag`](../number.lm2#L4607):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1791,17 +1917,19 @@ number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает canonicalized 0-df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat для операции minus |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает canonicalized 0-df |
+| `arg2` | `@const_decDouble` | decFloat для операции minus |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMinus`](../number.lm2#L4625):**
+**Форма вызова [`decDoubleMinus`](../number.lm2#L4731):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
@@ -1819,18 +1947,20 @@ number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат умножения dfl и dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат умножения dfl и dfr: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleMultiply`](../number.lm2#L4493):**
+**Форма вызова [`decDoubleMultiply`](../number.lm2#L4615):**
 
 ```lm2
 number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1848,17 +1978,19 @@ number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает следующий меньший decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Начальный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает следующий меньший decFloat |
+| `arg2` | `@const_decDouble` | Начальный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextMinus`](../number.lm2#L4632):**
+**Форма вызова [`decDoubleNextMinus`](../number.lm2#L4738):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
@@ -1876,17 +2008,19 @@ number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает следующий больший decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Начальный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает следующий больший decFloat |
+| `arg2` | `@const_decDouble` | Начальный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextPlus`](../number.lm2#L4639):**
+**Форма вызова [`decDoubleNextPlus`](../number.lm2#L4745):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
@@ -1904,18 +2038,20 @@ number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает следующий decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Начальный decFloat |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat, в направлении которого выполняется переход |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает следующий decFloat |
+| `arg2` | `@const_decDouble` | Начальный decFloat |
+| `arg3` | `@const_decDouble` | decFloat, в направлении которого выполняется переход |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleNextToward`](../number.lm2#L4501):**
+**Форма вызова [`decDoubleNextToward`](../number.lm2#L4623):**
 
 ```lm2
 number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1933,18 +2069,20 @@ number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат OR для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат OR для dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleOr`](../number.lm2#L4509):**
+**Форма вызова [`decDoubleOr`](../number.lm2#L4631):**
 
 ```lm2
 number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1962,17 +2100,19 @@ number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает canonicalized 0+df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | decFloat для операции plus |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает canonicalized 0+df |
+| `arg2` | `@const_decDouble` | decFloat для операции plus |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoublePlus`](../number.lm2#L4646):**
+**Форма вызова [`decDoublePlus`](../number.lm2#L4752):**
 
 ```lm2
 number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
@@ -1990,18 +2130,20 @@ number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат quantizing dfl в соответствии с dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs), задающий exponent |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат quantizing dfl в соответствии с dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs), задающий exponent |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleQuantize`](../number.lm2#L4517):**
+**Форма вызова [`decDoubleQuantize`](../number.lm2#L4639):**
 
 ```lm2
 number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2019,15 +2161,17 @@ number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Любой decFloat этого format |
+| `arg1` | `@const_decDouble` | Любой decFloat этого format |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleRadix ( const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleRadix`](../number.lm2#L3501):**
+**Форма вызова [`decDoubleRadix`](../number.lm2#L6161):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRadix(input_arg1)
@@ -2045,17 +2189,19 @@ number\decimal\decnumber\decDoubleRadix(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает reduced decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Исходный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает reduced decFloat |
+| `arg2` | `@const_decDouble` | Исходный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleReduce`](../number.lm2#L4653):**
+**Форма вызова [`decDoubleReduce`](../number.lm2#L4759):**
 
 ```lm2
 number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
@@ -2073,18 +2219,20 @@ number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает remainder деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает remainder деления dfl на dfr: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRemainder`](../number.lm2#L4525):**
+**Форма вызова [`decDoubleRemainder`](../number.lm2#L4647):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2102,18 +2250,20 @@ number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает remainder деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает remainder деления dfl на dfr: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRemainderNear`](../number.lm2#L4533):**
+**Форма вызова [`decDoubleRemainderNear`](../number.lm2#L4655):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2131,18 +2281,20 @@ number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleRotate`](../number.lm2#L4541):**
+**Форма вызова [`decDoubleRotate`](../number.lm2#L4663):**
 
 ```lm2
 number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2162,16 +2314,18 @@ number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
+| `arg1` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg2` | `@const_decDouble` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleSameQuantum`](../number.lm2#L3389):**
+**Форма вызова [`decDoubleSameQuantum`](../number.lm2#L6049):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
@@ -2189,18 +2343,20 @@ number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@const_decDouble` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleScaleB`](../number.lm2#L4549):**
+**Форма вызова [`decDoubleScaleB`](../number.lm2#L4671):**
 
 ```lm2
 number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2220,17 +2376,19 @@ number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
-| `arg3` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decDouble` | Целевой decFloat, также источник exponent/special value |
+| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int32_t )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSetCoefficient`](../number.lm2#L4719):**
+**Форма вызова [`decDoubleSetCoefficient`](../number.lm2#L4381):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -2248,17 +2406,19 @@ number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Целевой decFloat, также источник coefficient/payload |
-| `arg2` | `@c.decContext` | Context для сообщения о status |
-| `arg3` | `c.int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg1` | `@decDouble` | Целевой decFloat, также источник coefficient/payload |
+| `arg2` | `@decContext` | Context для сообщения о status |
+| `arg3` | `int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSetExponent`](../number.lm2#L4745):**
+**Форма вызова [`decDoubleSetExponent`](../number.lm2#L4810):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -2276,18 +2436,20 @@ number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат shift для dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Исходный decFloat для shift |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Число digits для shift: integer (с q=0) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат shift для dfl |
+| `arg2` | `@const_decDouble` | Исходный decFloat для shift |
+| `arg3` | `@const_decDouble` | Число digits для shift: integer (с q=0) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleShift`](../number.lm2#L4557):**
+**Форма вызова [`decDoubleShift`](../number.lm2#L4679):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2305,16 +2467,16 @@ number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Отображаемый decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Tag string, отображаемая вместе с числом |
+| `arg1` | `@const_decDouble` | Отображаемый decFloat |
+| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decDoubleShow ( const decDouble * , const char * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decDoubleShow`](../number.lm2#L3723):**
+**Форма вызова [`decDoubleShow`](../number.lm2#L3786):**
 
 ```lm2
 number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
@@ -2332,18 +2494,20 @@ number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат вычитания dfr из dfl: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат вычитания dfr из dfl: |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleSubtract`](../number.lm2#L4565):**
+**Форма вызова [`decDoubleSubtract`](../number.lm2#L4687):**
 
 ```lm2
 number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2361,17 +2525,19 @@ number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decDouble` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToBCD`](../number.lm2#L3790):**
+**Форма вызова [`decDoubleToBCD`](../number.lm2#L3873):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
@@ -2389,16 +2555,18 @@ number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decDouble` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decDoubleToEngString ( const decDouble * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decDoubleToEngString`](../number.lm2#L3821):**
+**Форма вызова [`decDoubleToEngString`](../number.lm2#L3798):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
@@ -2416,17 +2584,19 @@ number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum rounding )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToInt32`](../number.lm2#L3737):**
+**Форма вызова [`decDoubleToInt32`](../number.lm2#L3818):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
@@ -2446,17 +2616,19 @@ number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum rounding )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToInt32Exact`](../number.lm2#L3744):**
+**Форма вызова [`decDoubleToInt32Exact`](../number.lm2#L3825):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2476,17 +2648,19 @@ number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleToIntegralExact`](../number.lm2#L4660):**
+**Форма вызова [`decDoubleToIntegralExact`](../number.lm2#L4766):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -2506,18 +2680,20 @@ number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg3` | `@c.decContext` | — |
-| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@decDouble` | — |
+| `arg2` | `@const_decDouble` | — |
+| `arg3` | `@decContext` | — |
+| `arg4` | `enum_rounding` | — |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , decContext * , enum rounding )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleToIntegralValue`](../number.lm2#L4589):**
+**Форма вызова [`decDoubleToIntegralValue`](../number.lm2#L4782):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2537,17 +2713,19 @@ number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+| `arg1` | `@const_decDouble` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decDoubleToPacked`](../number.lm2#L3797):**
+**Форма вызова [`decDoubleToPacked`](../number.lm2#L3883):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
@@ -2565,16 +2743,18 @@ number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decDouble` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decDoubleToString ( const decDouble * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decDoubleToString`](../number.lm2#L3827):**
+**Форма вызова [`decDoubleToString`](../number.lm2#L3804):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
@@ -2592,17 +2772,19 @@ number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum rounding )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleToUInt32`](../number.lm2#L3757):**
+**Форма вызова [`decDoubleToUInt32`](../number.lm2#L3838):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
@@ -2622,17 +2804,19 @@ number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decDouble` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum rounding )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decDoubleToUInt32Exact`](../number.lm2#L3764):**
+**Форма вызова [`decDoubleToUInt32Exact`](../number.lm2#L3845):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -2652,16 +2836,18 @@ number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `@c.decQuad` | Число в format decFloatWider, которое будет сужено |
+| `arg1` | `@const_decDouble` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `@decQuad` | Число в format decFloatWider, которое будет сужено |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decDoubleToWider`](../number.lm2#L3776):**
+**Форма вызова [`decDoubleToWider`](../number.lm2#L3857):**
 
 ```lm2
 number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
@@ -2679,13 +2865,15 @@ number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 extern const char * decDoubleVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decDoubleVersion`](../number.lm2#L5875):**
+**Форма вызова [`decDoubleVersion`](../number.lm2#L6012):**
 
 ```lm2
 number\decimal\decnumber\decDoubleVersion()
@@ -2705,18 +2893,20 @@ number\decimal\decnumber\decDoubleVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Получает результат XOR для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decDouble` | Получает результат XOR для dfl и dfr |
+| `arg2` | `@const_decDouble` | Первый decFloat (lhs) |
+| `arg3` | `@const_decDouble` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleXor`](../number.lm2#L4573):**
+**Форма вызова [`decDoubleXor`](../number.lm2#L4695):**
 
 ```lm2
 number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2734,15 +2924,17 @@ number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decDouble` | Число в format decFloat для integer +0 (q=0, c=+0) |
+| `arg1` | `@decDouble` | Число в format decFloat для integer +0 (q=0, c=+0) |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decDoubleZero ( decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decDoubleZero`](../number.lm2#L5928):**
+**Форма вызова [`decDoubleZero`](../number.lm2#L6376):**
 
 ```lm2
 number\decimal\decnumber\decDoubleZero(input_arg1)
@@ -2760,9 +2952,11 @@ number\decimal\decnumber\decDoubleZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = abs(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = abs(A). |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = abs(A). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = abs(A). |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
@@ -2770,9 +2964,9 @@ decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 
 operator и элементарные function
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAbs`](../number.lm2#L4829):**
+**Форма вызова [`decNumberAbs`](../number.lm2#L5184):**
 
 ```lm2
 number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
@@ -2790,10 +2984,12 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A + B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A + B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A + B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A + B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A + B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A + B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * , decContext * )
@@ -2801,9 +2997,9 @@ decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * ,
 
 Это просто вызывает процедуру, общую с Subtract.
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAdd`](../number.lm2#L4966):**
+**Форма вызова [`decNumberAdd`](../number.lm2#L4946):**
 
 ```lm2
 number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2821,18 +3017,20 @@ number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X&X). Вычисляется C = A & B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A & B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A & B. |
-| `arg4` | `@c.decContext` | Context для длины результата и error report |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X&X). Вычисляется C = A & B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A & B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A & B. |
+| `arg4` | `@decContext` | Context для длины результата и error report |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberAnd`](../number.lm2#L4974):**
+**Форма вызова [`decNumberAnd`](../number.lm2#L4954):**
 
 ```lm2
 number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2850,8 +3048,10 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Проверяемый decNumber |
-| `arg2` | `@c.decContext` | Context, используемый для Emin |
+| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg2` | `@decContext` | Context, используемый для Emin |
+
+**Тип результата LMX:** `enum_decClass`.
 
 ```c
 enum decClass decNumberClass ( const decNumber * , decContext * )
@@ -2859,9 +3059,9 @@ enum decClass decNumberClass ( const decNumber * , decContext * )
 
 Утилиты
 
-**Native result:** `enum decClass`.
+**Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decNumberClass`](../number.lm2#L3864):**
+**Форма вызова [`decNumberClass`](../number.lm2#L3927):**
 
 ```lm2
 number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
@@ -2879,15 +3079,17 @@ number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_enum_decClass_305568ce0e` | Корректный decClass |
+| `arg1` | `enum_decClass` | Корректный decClass |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 const char * decNumberClassToString ( enum decClass )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decNumberClassToString`](../number.lm2#L3367):**
+**Форма вызова [`decNumberClassToString`](../number.lm2#L3737):**
 
 ```lm2
 number\decimal\decnumber\decNumberClassToString(input_arg1)
@@ -2905,18 +3107,20 @@ number\decimal\decnumber\decNumberClassToString(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompare`](../number.lm2#L4982):**
+**Форма вызова [`decNumberCompare`](../number.lm2#L4962):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2934,18 +3138,20 @@ number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareSignal`](../number.lm2#L4990):**
+**Форма вызова [`decNumberCompareSignal`](../number.lm2#L4970):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2963,18 +3169,20 @@ number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, с total ordering. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B, с total ordering. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B, с total ordering. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, с total ordering. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, с total ordering. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, с total ordering. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareTotal`](../number.lm2#L4998):**
+**Форма вызова [`decNumberCompareTotal`](../number.lm2#L4979):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -2992,18 +3200,20 @@ number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = \|A\| ? \|B\|, с total ordering. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = \|A\| ? \|B\|, с total ordering. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = \|A\| ? \|B\|, с total ordering. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCompareTotalMag`](../number.lm2#L5006):**
+**Форма вызова [`decNumberCompareTotalMag`](../number.lm2#L4988):**
 
 ```lm2
 number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3021,16 +3231,18 @@ number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Целевой decNumber |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Исходный decNumber |
+| `arg1` | `@decNumber` | Целевой decNumber |
+| `arg2` | `@const_decNumber` | Исходный decNumber |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopy ( decNumber * , const decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopy`](../number.lm2#L4784):**
+**Форма вызова [`decNumberCopy`](../number.lm2#L4877):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
@@ -3048,16 +3260,18 @@ number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A |
+| `arg2` | `@const_decNumber` | Операнд A |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopyAbs`](../number.lm2#L4790):**
+**Форма вызова [`decNumberCopyAbs`](../number.lm2#L4883):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
@@ -3075,16 +3289,18 @@ number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A |
+| `arg2` | `@const_decNumber` | Операнд A |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopyNegate`](../number.lm2#L4796):**
+**Форма вызова [`decNumberCopyNegate`](../number.lm2#L4889):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
@@ -3102,17 +3318,19 @@ number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A |
+| `arg2` | `@const_decNumber` | Операнд A |
+| `arg3` | `@const_decNumber` | Операнд B |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberCopySign`](../number.lm2#L4942):**
+**Форма вызова [`decNumberCopySign`](../number.lm2#L4903):**
 
 ```lm2
 number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
@@ -3130,18 +3348,20 @@ number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X/X). Вычисляется C = A / B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A / B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A / B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X/X). Вычисляется C = A / B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A / B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A / B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberDivide`](../number.lm2#L5014):**
+**Форма вызова [`decNumberDivide`](../number.lm2#L4996):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3159,18 +3379,20 @@ number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X#X). Вычисляется C = A # B, где # — integer divide operator. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A # B, где # — integer divide operator. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A # B, где # — integer divide operator. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X#X). Вычисляется C = A # B, где # — integer divide operator. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A # B, где # — integer divide operator. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A # B, где # — integer divide operator. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberDivideInteger`](../number.lm2#L5022):**
+**Форма вызова [`decNumberDivideInteger`](../number.lm2#L5005):**
 
 ```lm2
 number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3188,17 +3410,19 @@ number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = exp(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = exp(A). |
-| `arg3` | `@c.decContext` | Используемый context; rounding mode не влияет на результат |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = exp(A). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = exp(A). |
+| `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberExp`](../number.lm2#L4836):**
+**Форма вызова [`decNumberExp`](../number.lm2#L5191):**
 
 ```lm2
 number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
@@ -3216,19 +3440,21 @@ number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат D. D может совпадать с A, B или C (например, X=FMA(X,X,X)). Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд C [far hand side]. Вычисляется D = (A * B) + C с единственным rounding. |
-| `arg5` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат D. D может совпадать с A, B или C (например, X=FMA(X,X,X)). Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg4` | `@const_decNumber` | Операнд C [far hand side]. Вычисляется D = (A * B) + C с единственным rounding. |
+| `arg5` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFMA`](../number.lm2#L4814):**
+**Форма вызова [`decNumberFMA`](../number.lm2#L4929):**
 
 ```lm2
 number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -3246,8 +3472,10 @@ number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `int32_t` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromInt32 ( decNumber * , int32_t )
@@ -3255,9 +3483,9 @@ decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 
 Конверсии
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromInt32`](../number.lm2#L4758):**
+**Форма вызова [`decNumberFromInt32`](../number.lm2#L4865):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
@@ -3275,17 +3503,19 @@ number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Структура числа для заполнения |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Преобразуемая string с завершением '\0' |
-| `arg3` | `@c.decContext` | Context для обработки ошибок, определения максимальной доступной precision (set.digits), максимального и минимального exponent (set.emax и set.emin), допустимости extended values и проверки rounding mode при overflow или необходимости rounding. |
+| `arg1` | `@decNumber` | Структура числа для заполнения |
+| `arg2` | `const_char_ptr` | Преобразуемая string с завершением '\0' |
+| `arg3` | `@decContext` | Context для обработки ошибок, определения максимальной доступной precision (set.digits), максимального и минимального exponent (set.emax и set.emin), допустимости extended values и проверки rounding mode при overflow или необходимости rounding. |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromString`](../number.lm2#L4772):**
+**Форма вызова [`decNumberFromString`](../number.lm2#L4838):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
@@ -3303,16 +3533,18 @@ number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberFromUInt32`](../number.lm2#L5184):**
+**Форма вызова [`decNumberFromUInt32`](../number.lm2#L5297):**
 
 ```lm2
 number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
@@ -3332,16 +3564,18 @@ number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.uint8_t` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@uint8_t` | — |
+
+**Тип результата LMX:** `@uint8_t`.
 
 ```c
 uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 ```
 
-**Native result:** `uint8_t *`.
+**Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`decNumberGetBCD`](../number.lm2#L3887):**
+**Форма вызова [`decNumberGetBCD`](../number.lm2#L3974):**
 
 ```lm2
 number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
@@ -3361,17 +3595,19 @@ number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A (например, X=~X). Вычисляется C = ~A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = ~A. |
-| `arg3` | `@c.decContext` | Context для длины результата и error report |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A (например, X=~X). Вычисляется C = ~A. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = ~A. |
+| `arg3` | `@decContext` | Context для длины результата и error report |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberInvert`](../number.lm2#L4843):**
+**Форма вызова [`decNumberInvert`](../number.lm2#L5198):**
 
 ```lm2
 number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
@@ -3389,8 +3625,10 @@ number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Проверяемый decNumber |
-| `arg2` | `@c.decContext` | Context, используемый для Emin |
+| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg2` | `@decContext` | Context, используемый для Emin |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t decNumberIsNormal ( const decNumber * , decContext * )
@@ -3398,9 +3636,9 @@ int32_t decNumberIsNormal ( const decNumber * , decContext * )
 
 function для тестирования decNumbers (нормальность зависит от context)
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberIsNormal`](../number.lm2#L3840):**
+**Форма вызова [`decNumberIsNormal`](../number.lm2#L3939):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
@@ -3418,16 +3656,18 @@ number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Проверяемый decNumber |
-| `arg2` | `@c.decContext` | Context, используемый для Emin |
+| `arg1` | `@const_decNumber` | Проверяемый decNumber |
+| `arg2` | `@decContext` | Context, используемый для Emin |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberIsSubnormal`](../number.lm2#L3846):**
+**Форма вызова [`decNumberIsSubnormal`](../number.lm2#L3945):**
 
 ```lm2
 number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
@@ -3445,17 +3685,19 @@ number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = ln(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = ln(A). |
-| `arg3` | `@c.decContext` | Используемый context; rounding mode не влияет на результат |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = ln(A). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = ln(A). |
+| `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLn`](../number.lm2#L4850):**
+**Форма вызова [`decNumberLn`](../number.lm2#L5205):**
 
 ```lm2
 number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
@@ -3473,17 +3715,19 @@ number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = log10(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = log10(A). |
-| `arg3` | `@c.decContext` | Используемый context; rounding mode не влияет на результат |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = log10(A). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = log10(A). |
+| `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLog10`](../number.lm2#L4857):**
+**Форма вызова [`decNumberLog10`](../number.lm2#L5212):**
 
 ```lm2
 number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
@@ -3501,17 +3745,19 @@ number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberLogB`](../number.lm2#L4864):**
+**Форма вызова [`decNumberLogB`](../number.lm2#L5219):**
 
 ```lm2
 number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
@@ -3531,18 +3777,20 @@ number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMax`](../number.lm2#L5030):**
+**Форма вызова [`decNumberMax`](../number.lm2#L5014):**
 
 ```lm2
 number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3560,18 +3808,20 @@ number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая максимум по правилам 754. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMaxMag`](../number.lm2#L5038):**
+**Форма вызова [`decNumberMaxMag`](../number.lm2#L5023):**
 
 ```lm2
 number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3589,18 +3839,20 @@ number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMin`](../number.lm2#L5046):**
+**Форма вызова [`decNumberMin`](../number.lm2#L5032):**
 
 ```lm2
 number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3618,18 +3870,20 @@ number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X?X). Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ? B, возвращая минимум по правилам 754. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMinMag`](../number.lm2#L5054):**
+**Форма вызова [`decNumberMinMag`](../number.lm2#L5041):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3647,17 +3901,19 @@ number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 - A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = 0 - A. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 - A. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = 0 - A. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMinus`](../number.lm2#L4871):**
+**Форма вызова [`decNumberMinus`](../number.lm2#L5226):**
 
 ```lm2
 number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
@@ -3675,18 +3931,20 @@ number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A x B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A x B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A x B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X+X). Вычисляется C = A x B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A x B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A x B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberMultiply`](../number.lm2#L5062):**
+**Форма вызова [`decNumberMultiply`](../number.lm2#L5049):**
 
 ```lm2
 number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3704,17 +3962,19 @@ number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A - infinitesimal, с rounding к -Infinity. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextMinus`](../number.lm2#L4878):**
+**Форма вызова [`decNumberNextMinus`](../number.lm2#L5234):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
@@ -3732,17 +3992,19 @@ number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A + infinitesimal, с rounding к +Infinity. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextPlus`](../number.lm2#L4885):**
+**Форма вызова [`decNumberNextPlus`](../number.lm2#L5242):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
@@ -3760,18 +4022,20 @@ number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A +/- infinitesimal с rounding к +/-Infinity в направлении B, согласно nextafter из 754-1985, изменённому при пересмотре, но исключённому из 754-2008. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNextToward`](../number.lm2#L5070):**
+**Форма вызова [`decNumberNextToward`](../number.lm2#L5061):**
 
 ```lm2
 number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3789,9 +4053,11 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * )
@@ -3799,9 +4065,9 @@ decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * 
 
 Ранее известный как Нормализовать
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberNormalize`](../number.lm2#L4893):**
+**Форма вызова [`decNumberNormalize`](../number.lm2#L5250):**
 
 ```lm2
 number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
@@ -3819,18 +4085,20 @@ number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X\|X). Вычисляется C = A \| B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A \| B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A \| B. |
-| `arg4` | `@c.decContext` | Context для длины результата и error report |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X\|X). Вычисляется C = A \| B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A \| B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A \| B. |
+| `arg4` | `@decContext` | Context для длины результата и error report |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberOr`](../number.lm2#L5078):**
+**Форма вызова [`decNumberOr`](../number.lm2#L5069):**
 
 ```lm2
 number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3848,17 +4116,19 @@ number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 + A. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = 0 + A. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = 0 + A. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = 0 + A. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberPlus`](../number.lm2#L4900):**
+**Форма вызова [`decNumberPlus`](../number.lm2#L5257):**
 
 ```lm2
 number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
@@ -3876,18 +4146,20 @@ number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X**X). Вычисляется C = A ** B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ** B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ** B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X**X). Вычисляется C = A ** B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ** B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ** B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberPower`](../number.lm2#L5086):**
+**Форма вызова [`decNumberPower`](../number.lm2#L5077):**
 
 ```lm2
 number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3905,18 +4177,20 @@ number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B: число, с exponent которого требуется совпадение. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
+| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
+| `arg3` | `@const_decNumber` | Операнд B: число, с exponent которого требуется совпадение. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C совпал с exponent числа B. Численное значение C равно A с учётом возможного rounding. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberQuantize`](../number.lm2#L5094):**
+**Форма вызова [`decNumberQuantize`](../number.lm2#L5091):**
 
 ```lm2
 number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3934,17 +4208,19 @@ number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberReduce`](../number.lm2#L4907):**
+**Форма вызова [`decNumberReduce`](../number.lm2#L5264):**
 
 ```lm2
 number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
@@ -3964,18 +4240,20 @@ number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A % B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A % B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A % B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A % B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRemainder`](../number.lm2#L5102):**
+**Форма вызова [`decNumberRemainder`](../number.lm2#L5099):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3993,18 +4271,20 @@ number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 inp
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B, где % — IEEE remainder operator. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A % B, где % — IEEE remainder operator. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A % B, где % — IEEE remainder operator. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X%X). Вычисляется C = A % B, где % — IEEE remainder operator. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A % B, где % — IEEE remainder operator. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A % B, где % — IEEE remainder operator. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRemainderNear`](../number.lm2#L5110):**
+**Форма вызова [`decNumberRemainderNear`](../number.lm2#L5108):**
 
 ```lm2
 number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4022,18 +4302,20 @@ number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B: требуемый exponent. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
+| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
+| `arg3` | `@const_decNumber` | Операнд B: требуемый exponent. Вычисляется C = op(A, B), где op изменяет coefficient числа C через rounding или shift так, чтобы exponent (-scale) числа C получил значение B. Численное значение C равно A с учётом возможного rounding. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRescale`](../number.lm2#L5118):**
+**Форма вызова [`decNumberRescale`](../number.lm2#L5122):**
 
 ```lm2
 number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4051,18 +4333,20 @@ number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=XrotX). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B: число digits для rotate (при -ve вправо). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=XrotX). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
+| `arg3` | `@const_decNumber` | Операнд B: число digits для rotate (при -ve вправо). Вычисляется C = A rot B по основанию ten с rotate set->digits digits. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberRotate`](../number.lm2#L5126):**
+**Форма вызова [`decNumberRotate`](../number.lm2#L5132):**
 
 ```lm2
 number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4080,17 +4364,19 @@ number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результирующее число, которое будет содержать 0 или 1 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Проверяемое число |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Второй операнд (обычно pattern) |
+| `arg1` | `@decNumber` | Результирующее число, которое будет содержать 0 или 1 |
+| `arg2` | `@const_decNumber` | Проверяемое число |
+| `arg3` | `@const_decNumber` | Второй операнд (обычно pattern) |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSameQuantum`](../number.lm2#L4949):**
+**Форма вызова [`decNumberSameQuantum`](../number.lm2#L4910):**
 
 ```lm2
 number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
@@ -4108,18 +4394,20 @@ number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A, изменяемое число. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B: требуемая степень ten. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A или B. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
+| `arg2` | `@const_decNumber` | Операнд A, изменяемое число. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
+| `arg3` | `@const_decNumber` | Операнд B: требуемая степень ten. Вычисляется C = A x 10**B, где B — integer (q=0) с максимальным модулем 2*(emax+digits). |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberScaleB`](../number.lm2#L5134):**
+**Форма вызова [`decNumberScaleB`](../number.lm2#L5143):**
 
 ```lm2
 number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4137,17 +4425,19 @@ number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
-| `arg3` | `c.uint32_t` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `const_uint8_t_ptr` | — |
+| `arg3` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSetBCD`](../number.lm2#L5172):**
+**Форма вызова [`decNumberSetBCD`](../number.lm2#L4852):**
 
 ```lm2
 number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
@@ -4167,18 +4457,20 @@ number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X<<X). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A << B или C = A >> -B (по основанию ten). |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B: число digits для shift (при -ve вправо). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X<<X). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A << B или C = A >> -B (по основанию ten). |
+| `arg3` | `@const_decNumber` | Операнд B: число digits для shift (при -ve вправо). Вычисляется C = A << B или C = A >> -B (по основанию ten). |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberShift`](../number.lm2#L5142):**
+**Форма вызова [`decNumberShift`](../number.lm2#L5153):**
 
 ```lm2
 number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4196,17 +4488,19 @@ number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A. Вычисляется C = squareroot(A). |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = squareroot(A). |
-| `arg3` | `@c.decContext` | Используемый context; rounding mode не влияет на результат |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A. Вычисляется C = squareroot(A). |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = squareroot(A). |
+| `arg3` | `@decContext` | Используемый context; rounding mode не влияет на результат |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSquareRoot`](../number.lm2#L4914):**
+**Форма вызова [`decNumberSquareRoot`](../number.lm2#L5271):**
 
 ```lm2
 number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
@@ -4224,18 +4518,20 @@ number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X-X). Вычисляется C = A - B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A - B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A - B. |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X-X). Вычисляется C = A - B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A - B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A - B. |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberSubtract`](../number.lm2#L5150):**
+**Форма вызова [`decNumberSubtract`](../number.lm2#L5161):**
 
 ```lm2
 number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4253,16 +4549,18 @@ number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@const_decNumber` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decNumberToEngString ( const decNumber * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decNumberToEngString`](../number.lm2#L3899):**
+**Форма вызова [`decNumberToEngString`](../number.lm2#L3908):**
 
 ```lm2
 number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
@@ -4282,16 +4580,18 @@ number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.decContext` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@decContext` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 int32_t decNumberToInt32 ( const decNumber * , decContext * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decNumberToInt32`](../number.lm2#L3852):**
+**Форма вызова [`decNumberToInt32`](../number.lm2#L3951):**
 
 ```lm2
 number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
@@ -4311,17 +4611,19 @@ number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Входное число |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decNumber` | Результат |
+| `arg2` | `@const_decNumber` | Входное число |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberToIntegralExact`](../number.lm2#L4921):**
+**Форма вызова [`decNumberToIntegralExact`](../number.lm2#L5278):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -4339,17 +4641,19 @@ number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decNumber` | — |
+| `arg2` | `@const_decNumber` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberToIntegralValue`](../number.lm2#L4928):**
+**Форма вызова [`decNumberToIntegralValue`](../number.lm2#L5285):**
 
 ```lm2
 number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
@@ -4369,16 +4673,18 @@ number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@const_decNumber` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decNumberToString ( const decNumber * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decNumberToString`](../number.lm2#L3905):**
+**Форма вызова [`decNumberToString`](../number.lm2#L3914):**
 
 ```lm2
 number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
@@ -4398,16 +4704,18 @@ number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
-| `arg2` | `@c.decContext` | — |
+| `arg1` | `@const_decNumber` | — |
+| `arg2` | `@decContext` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decNumberToUInt32`](../number.lm2#L3875):**
+**Форма вызова [`decNumberToUInt32`](../number.lm2#L3962):**
 
 ```lm2
 number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
@@ -4427,15 +4735,17 @@ number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Число для операции trim |
+| `arg1` | `@decNumber` | Число для операции trim |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberTrim ( decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberTrim`](../number.lm2#L5938):**
+**Форма вызова [`decNumberTrim`](../number.lm2#L6386):**
 
 ```lm2
 number\decimal\decnumber\decNumberTrim(input_arg1)
@@ -4453,13 +4763,15 @@ number\decimal\decnumber\decNumberTrim(input_arg1)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 const char * decNumberVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decNumberVersion`](../number.lm2#L5880):**
+**Форма вызова [`decNumberVersion`](../number.lm2#L6017):**
 
 ```lm2
 number\decimal\decnumber\decNumberVersion()
@@ -4479,18 +4791,20 @@ number\decimal\decnumber\decNumberVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Результат C. C может совпадать с A и/или B (например, X=X^X). Вычисляется C = A ^ B. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд A. Вычисляется C = A ^ B. |
-| `arg3` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Операнд B. Вычисляется C = A ^ B. |
-| `arg4` | `@c.decContext` | Context для длины результата и error report |
+| `arg1` | `@decNumber` | Результат C. C может совпадать с A и/или B (например, X=X^X). Вычисляется C = A ^ B. |
+| `arg2` | `@const_decNumber` | Операнд A. Вычисляется C = A ^ B. |
+| `arg3` | `@const_decNumber` | Операнд B. Вычисляется C = A ^ B. |
+| `arg4` | `@decContext` | Context для длины результата и error report |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberXor`](../number.lm2#L5158):**
+**Форма вызова [`decNumberXor`](../number.lm2#L5169):**
 
 ```lm2
 number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4508,7 +4822,9 @@ number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decNumber` | Устанавливаемое число с местом для одной digit |
+| `arg1` | `@decNumber` | Устанавливаемое число с местом для одной digit |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decNumberZero ( decNumber * )
@@ -4516,9 +4832,9 @@ decNumber * decNumberZero ( decNumber * )
 
 Memset не используется, поскольку в некоторых средах он работает намного медленнее.
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decNumberZero`](../number.lm2#L5944):**
+**Форма вызова [`decNumberZero`](../number.lm2#L6392):**
 
 ```lm2
 number\decimal\decnumber\decNumberZero(input_arg1)
@@ -4536,10 +4852,12 @@ number\decimal\decnumber\decNumberZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.uint8_t` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `@c.int32_t` | — |
-| `arg4` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | — |
+| `arg1` | `@uint8_t` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `@int32_t` | — |
+| `arg4` | `@const_decNumber` | — |
+
+**Тип результата LMX:** `@uint8_t`.
 
 ```c
 uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumber * )
@@ -4547,9 +4865,9 @@ uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumbe
 
 Конверсии
 
-**Native result:** `uint8_t *`.
+**Нативный результат:** `uint8_t *`.
 
-**Форма вызова [`decPackedFromNumber`](../number.lm2#L5866):**
+**Форма вызова [`decPackedFromNumber`](../number.lm2#L6003):**
 
 ```lm2
 number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4567,18 +4885,20 @@ number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | — |
-| `arg2` | `c.int32_t` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_int32_t_5c57769f29` | — |
-| `arg4` | `@c.decNumber` | — |
+| `arg1` | `const_uint8_t_ptr` | — |
+| `arg2` | `int32_t` | — |
+| `arg3` | `const_int32_t_ptr` | — |
+| `arg4` | `@decNumber` | — |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decPackedToNumber`](../number.lm2#L4188):**
+**Форма вызова [`decPackedToNumber`](../number.lm2#L3763):**
 
 ```lm2
 number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4598,9 +4918,11 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает canonicalized df со sign 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat для операции abs |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает canonicalized df со sign 0 |
+| `arg2` | `@const_decQuad` | decFloat для операции abs |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
@@ -4608,9 +4930,9 @@ extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 
 Вычислительный (результат — decQuad)
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAbs`](../number.lm2#L5533):**
+**Форма вызова [`decQuadAbs`](../number.lm2#L5656):**
 
 ```lm2
 number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
@@ -4628,18 +4950,20 @@ number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAdd`](../number.lm2#L5295):**
+**Форма вызова [`decQuadAdd`](../number.lm2#L5480):**
 
 ```lm2
 number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4659,18 +4983,20 @@ number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат AND для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат AND для dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadAnd`](../number.lm2#L5303):**
+**Форма вызова [`decQuadAnd`](../number.lm2#L5488):**
 
 ```lm2
 number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4688,8 +5014,10 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает canonicalized df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat для копирования и приведения к canonical form |
+| `arg1` | `@decQuad` | Получает canonicalized df |
+| `arg2` | `@const_decQuad` | decFloat для копирования и приведения к canonical form |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
@@ -4697,9 +5025,9 @@ extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 
 Копии
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCanonical`](../number.lm2#L5261):**
+**Форма вызова [`decQuadCanonical`](../number.lm2#L5400):**
 
 ```lm2
 number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
@@ -4717,7 +5045,9 @@ number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Проверяемый decFloat |
+| `arg1` | `@const_decQuad` | Проверяемый decFloat |
+
+**Тип результата LMX:** `enum_decClass`.
 
 ```c
 extern enum decClass decQuadClass ( const decQuad * )
@@ -4725,9 +5055,9 @@ extern enum decClass decQuadClass ( const decQuad * )
 
 Невычислительный
 
-**Native result:** `enum decClass`.
+**Нативный результат:** `enum decClass`.
 
-**Форма вызова [`decQuadClass`](../number.lm2#L3532):**
+**Форма вызова [`decQuadClass`](../number.lm2#L6192):**
 
 ```lm2
 number\decimal\decnumber\decQuadClass(input_arg1)
@@ -4745,15 +5075,17 @@ number\decimal\decnumber\decQuadClass(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Проверяемый decFloat |
+| `arg1` | `@const_decQuad` | Проверяемый decFloat |
+
+**Тип результата LMX:** `const_char_ptr`.
 
 ```c
 extern const char * decQuadClassString ( const decQuad * )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decQuadClassString`](../number.lm2#L3541):**
+**Форма вызова [`decQuadClassString`](../number.lm2#L6182):**
 
 ```lm2
 number\decimal\decnumber\decQuadClassString(input_arg1)
@@ -4771,10 +5103,12 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * , decContext * )
@@ -4782,9 +5116,9 @@ extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * 
 
 Сравнения
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompare`](../number.lm2#L5312):**
+**Форма вызова [`decQuadCompare`](../number.lm2#L5497):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4802,18 +5136,20 @@ number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareSignal`](../number.lm2#L5320):**
+**Форма вызова [`decQuadCompareSignal`](../number.lm2#L5505):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4831,17 +5167,19 @@ number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат сравнения dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
+| `arg1` | `@decQuad` | Получает результат сравнения dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareTotal`](../number.lm2#L5486):**
+**Форма вызова [`decQuadCompareTotal`](../number.lm2#L5432):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
@@ -4859,17 +5197,19 @@ number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат сравнения abs(dfl) и abs(dfr) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
+| `arg1` | `@decQuad` | Получает результат сравнения abs(dfl) и abs(dfr) |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCompareTotalMag`](../number.lm2#L5493):**
+**Форма вызова [`decQuadCompareTotalMag`](../number.lm2#L5439):**
 
 ```lm2
 number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
@@ -4887,16 +5227,18 @@ number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает копию dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Копируемый decFloat |
+| `arg1` | `@decQuad` | Получает копию dfl |
+| `arg2` | `@const_decQuad` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopy`](../number.lm2#L5267):**
+**Форма вызова [`decQuadCopy`](../number.lm2#L5406):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
@@ -4914,16 +5256,18 @@ number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает копию dfl со sign bit 0 |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Копируемый decFloat |
+| `arg1` | `@decQuad` | Получает копию dfl со sign bit 0 |
+| `arg2` | `@const_decQuad` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopyAbs`](../number.lm2#L5273):**
+**Форма вызова [`decQuadCopyAbs`](../number.lm2#L5412):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
@@ -4941,16 +5285,18 @@ number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает копию dfl с инвертированным sign bit |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Копируемый decFloat |
+| `arg1` | `@decQuad` | Получает копию dfl с инвертированным sign bit |
+| `arg2` | `@const_decQuad` | Копируемый decFloat |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopyNegate`](../number.lm2#L5279):**
+**Форма вызова [`decQuadCopyNegate`](../number.lm2#L5418):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
@@ -4968,17 +5314,19 @@ number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат копирования dfl со sign от dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
+| `arg1` | `@decQuad` | Получает результат копирования dfl со sign от dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadCopySign`](../number.lm2#L5500):**
+**Форма вызова [`decQuadCopySign`](../number.lm2#L5446):**
 
 ```lm2
 number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
@@ -4996,15 +5344,17 @@ number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadDigits ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadDigits`](../number.lm2#L3550):**
+**Форма вызова [`decQuadDigits`](../number.lm2#L6210):**
 
 ```lm2
 number\decimal\decnumber\decQuadDigits(input_arg1)
@@ -5024,18 +5374,20 @@ number\decimal\decnumber\decQuadDigits(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат деления dfl на dfr: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadDivide`](../number.lm2#L5328):**
+**Форма вызова [`decQuadDivide`](../number.lm2#L5513):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5053,18 +5405,20 @@ number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат деления dfl на dfr: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadDivideInteger`](../number.lm2#L5336):**
+**Форма вызова [`decQuadDivideInteger`](../number.lm2#L5521):**
 
 ```lm2
 number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5082,19 +5436,21 @@ number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат (dfl*dfr)+dff с единственным rounding |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Последний decFloat (fhs) |
-| `arg5` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат (dfl*dfr)+dff с единственным rounding |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@const_decQuad` | Последний decFloat (fhs) |
+| `arg5` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFMA`](../number.lm2#L5518):**
+**Форма вызова [`decQuadFMA`](../number.lm2#L5464):**
 
 ```lm2
 number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -5112,10 +5468,12 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
-| `arg4` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decQuad` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_t )
@@ -5123,9 +5481,9 @@ extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_
 
 Утилиты и конвертации, экстракторы и т.д.)
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromBCD`](../number.lm2#L5234):**
+**Форма вызова [`decQuadFromBCD`](../number.lm2#L5387):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5143,16 +5501,18 @@ number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_a
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.int32_t` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `int32_t` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromInt32`](../number.lm2#L5196):**
+**Форма вызова [`decQuadFromInt32`](../number.lm2#L5339):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
@@ -5172,17 +5532,19 @@ number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg1` | `@decQuad` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromPacked`](../number.lm2#L5210):**
+**Форма вызова [`decQuadFromPacked`](../number.lm2#L5357):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
@@ -5200,17 +5562,19 @@ number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg1` | `@decQuad` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromPackedChecked`](../number.lm2#L5217):**
+**Форма вызова [`decQuadFromPackedChecked`](../number.lm2#L5367):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -5228,17 +5592,19 @@ number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromString`](../number.lm2#L5248):**
+**Форма вызова [`decQuadFromString`](../number.lm2#L5312):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
@@ -5256,16 +5622,18 @@ number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.uint32_t` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `uint32_t` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadFromUInt32`](../number.lm2#L5615):**
+**Форма вызова [`decQuadFromUInt32`](../number.lm2#L5754):**
 
 ```lm2
 number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
@@ -5285,16 +5653,18 @@ number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat, из которого извлекается coefficient |
-| `arg2` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decQuad` | decFloat, из которого извлекается coefficient |
+| `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadGetCoefficient`](../number.lm2#L3990):**
+**Форма вызова [`decQuadGetCoefficient`](../number.lm2#L4083):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
@@ -5312,15 +5682,17 @@ number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat, из которого извлекается exponent |
+| `arg1` | `@const_decQuad` | decFloat, из которого извлекается exponent |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadGetExponent ( const decQuad * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadGetExponent`](../number.lm2#L3522):**
+**Форма вызова [`decQuadGetExponent`](../number.lm2#L6201):**
 
 ```lm2
 number\decimal\decnumber\decQuadGetExponent(input_arg1)
@@ -5338,17 +5710,19 @@ number\decimal\decnumber\decQuadGetExponent(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат INVERT для df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat для операции invert |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат INVERT для df |
+| `arg2` | `@const_decQuad` | decFloat для операции invert |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadInvert`](../number.lm2#L5540):**
+**Форма вызова [`decQuadInvert`](../number.lm2#L5663):**
 
 ```lm2
 number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
@@ -5366,15 +5740,17 @@ number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsCanonical ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsCanonical`](../number.lm2#L3555):**
+**Форма вызова [`decQuadIsCanonical`](../number.lm2#L6215):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsCanonical(input_arg1)
@@ -5394,15 +5770,17 @@ number\decimal\decnumber\decQuadIsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsFinite ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsFinite`](../number.lm2#L3560):**
+**Форма вызова [`decQuadIsFinite`](../number.lm2#L6220):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsFinite(input_arg1)
@@ -5422,15 +5800,17 @@ number\decimal\decnumber\decQuadIsFinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsInfinite ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsInfinite`](../number.lm2#L3565):**
+**Форма вызова [`decQuadIsInfinite`](../number.lm2#L6225):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInfinite(input_arg1)
@@ -5450,15 +5830,17 @@ number\decimal\decnumber\decQuadIsInfinite(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsInteger ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsInteger`](../number.lm2#L3570):**
+**Форма вызова [`decQuadIsInteger`](../number.lm2#L6230):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsInteger(input_arg1)
@@ -5478,15 +5860,17 @@ number\decimal\decnumber\decQuadIsInteger(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsLogical ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsLogical`](../number.lm2#L3575):**
+**Форма вызова [`decQuadIsLogical`](../number.lm2#L6235):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsLogical(input_arg1)
@@ -5506,15 +5890,17 @@ number\decimal\decnumber\decQuadIsLogical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNaN ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNaN`](../number.lm2#L3580):**
+**Форма вызова [`decQuadIsNaN`](../number.lm2#L6240):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNaN(input_arg1)
@@ -5534,15 +5920,17 @@ number\decimal\decnumber\decQuadIsNaN(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNegative ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNegative`](../number.lm2#L3585):**
+**Форма вызова [`decQuadIsNegative`](../number.lm2#L6245):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNegative(input_arg1)
@@ -5562,15 +5950,17 @@ number\decimal\decnumber\decQuadIsNegative(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsNormal ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsNormal`](../number.lm2#L3590):**
+**Форма вызова [`decQuadIsNormal`](../number.lm2#L6250):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsNormal(input_arg1)
@@ -5590,15 +5980,17 @@ number\decimal\decnumber\decQuadIsNormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsPositive ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsPositive`](../number.lm2#L3595):**
+**Форма вызова [`decQuadIsPositive`](../number.lm2#L6255):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsPositive(input_arg1)
@@ -5618,15 +6010,17 @@ number\decimal\decnumber\decQuadIsPositive(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSignaling ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSignaling`](../number.lm2#L3600):**
+**Форма вызова [`decQuadIsSignaling`](../number.lm2#L6260):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignaling(input_arg1)
@@ -5646,15 +6040,17 @@ number\decimal\decnumber\decQuadIsSignaling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSignalling ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSignalling`](../number.lm2#L3605):**
+**Форма вызова [`decQuadIsSignalling`](../number.lm2#L6265):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSignalling(input_arg1)
@@ -5674,15 +6070,17 @@ number\decimal\decnumber\decQuadIsSignalling(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSigned ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSigned`](../number.lm2#L3610):**
+**Форма вызова [`decQuadIsSigned`](../number.lm2#L6270):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSigned(input_arg1)
@@ -5702,15 +6100,17 @@ number\decimal\decnumber\decQuadIsSigned(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsSubnormal ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsSubnormal`](../number.lm2#L3615):**
+**Форма вызова [`decQuadIsSubnormal`](../number.lm2#L6275):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
@@ -5730,15 +6130,17 @@ number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
+| `arg1` | `@const_decQuad` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadIsZero ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadIsZero`](../number.lm2#L3620):**
+**Форма вызова [`decQuadIsZero`](../number.lm2#L6280):**
 
 ```lm2
 number\decimal\decnumber\decQuadIsZero(input_arg1)
@@ -5758,17 +6160,19 @@ number\decimal\decnumber\decQuadIsZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает adjusted exponent как integer либо NaN и т. п. |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Исследуемый decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает adjusted exponent как integer либо NaN и т. п. |
+| `arg2` | `@const_decQuad` | Исследуемый decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadLogB`](../number.lm2#L5547):**
+**Форма вызова [`decQuadLogB`](../number.lm2#L5670):**
 
 ```lm2
 number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
@@ -5786,18 +6190,20 @@ number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает выбранный decFloat |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMax`](../number.lm2#L5344):**
+**Форма вызова [`decQuadMax`](../number.lm2#L5529):**
 
 ```lm2
 number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5815,18 +6221,20 @@ number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает выбранный decFloat |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMaxMag`](../number.lm2#L5352):**
+**Форма вызова [`decQuadMaxMag`](../number.lm2#L5537):**
 
 ```lm2
 number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5844,18 +6252,20 @@ number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает выбранный decFloat |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMin`](../number.lm2#L5360):**
+**Форма вызова [`decQuadMin`](../number.lm2#L5545):**
 
 ```lm2
 number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5873,18 +6283,20 @@ number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает выбранный decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает выбранный decFloat |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMinMag`](../number.lm2#L5368):**
+**Форма вызова [`decQuadMinMag`](../number.lm2#L5553):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5902,17 +6314,19 @@ number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает canonicalized 0-df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat для операции minus |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает canonicalized 0-df |
+| `arg2` | `@const_decQuad` | decFloat для операции minus |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMinus`](../number.lm2#L5554):**
+**Форма вызова [`decQuadMinus`](../number.lm2#L5677):**
 
 ```lm2
 number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
@@ -5930,18 +6344,20 @@ number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат умножения dfl и dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат умножения dfl и dfr: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadMultiply`](../number.lm2#L5376):**
+**Форма вызова [`decQuadMultiply`](../number.lm2#L5561):**
 
 ```lm2
 number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -5959,17 +6375,19 @@ number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает следующий меньший decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Начальный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает следующий меньший decFloat |
+| `arg2` | `@const_decQuad` | Начальный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextMinus`](../number.lm2#L5561):**
+**Форма вызова [`decQuadNextMinus`](../number.lm2#L5684):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
@@ -5987,17 +6405,19 @@ number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает следующий больший decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Начальный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает следующий больший decFloat |
+| `arg2` | `@const_decQuad` | Начальный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextPlus`](../number.lm2#L5568):**
+**Форма вызова [`decQuadNextPlus`](../number.lm2#L5691):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
@@ -6015,18 +6435,20 @@ number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает следующий decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Начальный decFloat |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat, в направлении которого выполняется переход |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает следующий decFloat |
+| `arg2` | `@const_decQuad` | Начальный decFloat |
+| `arg3` | `@const_decQuad` | decFloat, в направлении которого выполняется переход |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadNextToward`](../number.lm2#L5384):**
+**Форма вызова [`decQuadNextToward`](../number.lm2#L5569):**
 
 ```lm2
 number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6044,18 +6466,20 @@ number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат OR для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат OR для dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadOr`](../number.lm2#L5392):**
+**Форма вызова [`decQuadOr`](../number.lm2#L5577):**
 
 ```lm2
 number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6073,17 +6497,19 @@ number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает canonicalized 0+df |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | decFloat для операции plus |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает canonicalized 0+df |
+| `arg2` | `@const_decQuad` | decFloat для операции plus |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadPlus`](../number.lm2#L5575):**
+**Форма вызова [`decQuadPlus`](../number.lm2#L5698):**
 
 ```lm2
 number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
@@ -6101,18 +6527,20 @@ number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат quantizing dfl в соответствии с dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs), задающий exponent |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат quantizing dfl в соответствии с dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs), задающий exponent |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadQuantize`](../number.lm2#L5400):**
+**Форма вызова [`decQuadQuantize`](../number.lm2#L5585):**
 
 ```lm2
 number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6130,15 +6558,17 @@ number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Любой decFloat этого format |
+| `arg1` | `@const_decQuad` | Любой decFloat этого format |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadRadix ( const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadRadix`](../number.lm2#L3625):**
+**Форма вызова [`decQuadRadix`](../number.lm2#L6285):**
 
 ```lm2
 number\decimal\decnumber\decQuadRadix(input_arg1)
@@ -6156,17 +6586,19 @@ number\decimal\decnumber\decQuadRadix(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает reduced decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Исходный decFloat |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает reduced decFloat |
+| `arg2` | `@const_decQuad` | Исходный decFloat |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadReduce`](../number.lm2#L5582):**
+**Форма вызова [`decQuadReduce`](../number.lm2#L5705):**
 
 ```lm2
 number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
@@ -6184,18 +6616,20 @@ number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает remainder деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает remainder деления dfl на dfr: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRemainder`](../number.lm2#L5408):**
+**Форма вызова [`decQuadRemainder`](../number.lm2#L5593):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6213,18 +6647,20 @@ number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает remainder деления dfl на dfr: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает remainder деления dfl на dfr: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRemainderNear`](../number.lm2#L5416):**
+**Форма вызова [`decQuadRemainderNear`](../number.lm2#L5601):**
 
 ```lm2
 number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6242,18 +6678,20 @@ number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadRotate`](../number.lm2#L5424):**
+**Форма вызова [`decQuadRotate`](../number.lm2#L5609):**
 
 ```lm2
 number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6273,16 +6711,18 @@ number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
+| `arg1` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg2` | `@const_decQuad` | Второй decFloat (rhs) |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadSameQuantum`](../number.lm2#L3513):**
+**Форма вызова [`decQuadSameQuantum`](../number.lm2#L6173):**
 
 ```lm2
 number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
@@ -6300,18 +6740,20 @@ number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg4` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@const_decQuad` | — |
+| `arg4` | `@decContext` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadScaleB`](../number.lm2#L5432):**
+**Форма вызова [`decQuadScaleB`](../number.lm2#L5617):**
 
 ```lm2
 number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6331,17 +6773,19 @@ number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_ar
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
-| `arg3` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decQuad` | Целевой decFloat, также источник exponent/special value |
+| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSetCoefficient`](../number.lm2#L5603):**
+**Форма вызова [`decQuadSetCoefficient`](../number.lm2#L5327):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -6359,17 +6803,19 @@ number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Целевой decFloat, также источник coefficient/payload |
-| `arg2` | `@c.decContext` | Context для сообщения о status |
-| `arg3` | `c.int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg1` | `@decQuad` | Целевой decFloat, также источник coefficient/payload |
+| `arg2` | `@decContext` | Context для сообщения о status |
+| `arg3` | `int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSetExponent`](../number.lm2#L5629):**
+**Форма вызова [`decQuadSetExponent`](../number.lm2#L5742):**
 
 ```lm2
 number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
@@ -6387,18 +6833,20 @@ number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат shift для dfl |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Исходный decFloat для shift |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Число digits для shift: integer (с q=0) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат shift для dfl |
+| `arg2` | `@const_decQuad` | Исходный decFloat для shift |
+| `arg3` | `@const_decQuad` | Число digits для shift: integer (с q=0) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadShift`](../number.lm2#L5440):**
+**Форма вызова [`decQuadShift`](../number.lm2#L5625):**
 
 ```lm2
 number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6416,16 +6864,16 @@ number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Отображаемый decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Tag string, отображаемая вместе с числом |
+| `arg1` | `@const_decQuad` | Отображаемый decFloat |
+| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decQuadShow ( const decQuad * , const char * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decQuadShow`](../number.lm2#L3916):**
+**Форма вызова [`decQuadShow`](../number.lm2#L3985):**
 
 ```lm2
 number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
@@ -6443,18 +6891,20 @@ number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат вычитания dfr из dfl: |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат вычитания dfr из dfl: |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadSubtract`](../number.lm2#L5448):**
+**Форма вызова [`decQuadSubtract`](../number.lm2#L5633):**
 
 ```lm2
 number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6472,17 +6922,19 @@ number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decQuad` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToBCD`](../number.lm2#L3971):**
+**Форма вызова [`decQuadToBCD`](../number.lm2#L4060):**
 
 ```lm2
 number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
@@ -6500,16 +6952,18 @@ number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decQuad` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decQuadToEngString ( const decQuad * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decQuadToEngString`](../number.lm2#L4002):**
+**Форма вызова [`decQuadToEngString`](../number.lm2#L3997):**
 
 ```lm2
 number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
@@ -6527,17 +6981,19 @@ number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToInt32`](../number.lm2#L3930):**
+**Форма вызова [`decQuadToInt32`](../number.lm2#L4017):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
@@ -6557,17 +7013,19 @@ number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum rounding )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToInt32Exact`](../number.lm2#L3937):**
+**Форма вызова [`decQuadToInt32Exact`](../number.lm2#L4024):**
 
 ```lm2
 number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -6587,17 +7045,19 @@ number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadToIntegralExact`](../number.lm2#L5589):**
+**Форма вызова [`decQuadToIntegralExact`](../number.lm2#L5712):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
@@ -6617,18 +7077,20 @@ number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg3` | `@c.decContext` | — |
-| `arg4` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@decQuad` | — |
+| `arg2` | `@const_decQuad` | — |
+| `arg3` | `@decContext` | — |
+| `arg4` | `enum_rounding` | — |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decContext * , enum rounding )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadToIntegralValue`](../number.lm2#L5472):**
+**Форма вызова [`decQuadToIntegralValue`](../number.lm2#L5728):**
 
 ```lm2
 number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6648,17 +7110,19 @@ number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+| `arg1` | `@const_decQuad` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decQuadToPacked`](../number.lm2#L3978):**
+**Форма вызова [`decQuadToPacked`](../number.lm2#L4070):**
 
 ```lm2
 number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
@@ -6676,16 +7140,18 @@ number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decQuad` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decQuadToString ( const decQuad * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decQuadToString`](../number.lm2#L4008):**
+**Форма вызова [`decQuadToString`](../number.lm2#L4003):**
 
 ```lm2
 number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
@@ -6703,17 +7169,19 @@ number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadToUInt32`](../number.lm2#L3950):**
+**Форма вызова [`decQuadToUInt32`](../number.lm2#L4037):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
@@ -6733,17 +7201,19 @@ number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | — |
-| `arg2` | `@c.decContext` | — |
-| `arg3` | `c.lmx_base_decnumber_enum_rounding_ef3d43e975` | — |
+| `arg1` | `@const_decQuad` | — |
+| `arg2` | `@decContext` | — |
+| `arg3` | `enum_rounding` | — |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rounding )
 ```
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decQuadToUInt32Exact`](../number.lm2#L3957):**
+**Форма вызова [`decQuadToUInt32Exact`](../number.lm2#L4044):**
 
 ```lm2
 number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
@@ -6763,13 +7233,15 @@ number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 extern const char * decQuadVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decQuadVersion`](../number.lm2#L5885):**
+**Форма вызова [`decQuadVersion`](../number.lm2#L6022):**
 
 ```lm2
 number\decimal\decnumber\decQuadVersion()
@@ -6789,18 +7261,20 @@ number\decimal\decnumber\decQuadVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Получает результат XOR для dfl и dfr |
-| `arg2` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Первый decFloat (lhs) |
-| `arg3` | `c.lmx_base_decnumber_readonly_decQuad_1e48a6bfca` | Второй decFloat (rhs) |
-| `arg4` | `@c.decContext` | Используемый context |
+| `arg1` | `@decQuad` | Получает результат XOR для dfl и dfr |
+| `arg2` | `@const_decQuad` | Первый decFloat (lhs) |
+| `arg3` | `@const_decQuad` | Второй decFloat (rhs) |
+| `arg4` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadXor`](../number.lm2#L5456):**
+**Форма вызова [`decQuadXor`](../number.lm2#L5641):**
 
 ```lm2
 number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6818,15 +7292,17 @@ number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decQuad` | Число в format decFloat для integer +0 (q=0, c=+0) |
+| `arg1` | `@decQuad` | Число в format decFloat для integer +0 (q=0, c=+0) |
+
+**Тип результата LMX:** `@decQuad`.
 
 ```c
 extern decQuad * decQuadZero ( decQuad * )
 ```
 
-**Native result:** `decQuad *`.
+**Нативный результат:** `decQuad *`.
 
-**Форма вызова [`decQuadZero`](../number.lm2#L5954):**
+**Форма вызова [`decQuadZero`](../number.lm2#L6402):**
 
 ```lm2
 number\decimal\decnumber\decQuadZero(input_arg1)
@@ -6844,8 +7320,8 @@ number\decimal\decnumber\decQuadZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_bcdnum_24527cadb5` | Отображаемый bcdnum |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | String для подписи вывода |
+| `arg1` | `@const_bcdnum` | Отображаемый bcdnum |
+| `arg2` | `const_char_ptr` | String для подписи вывода |
 
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
@@ -6853,9 +7329,9 @@ extern void decShowNum ( const bcdnum * , const char * )
 
 Частная универсальная (служебная) процедура
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decShowNum`](../number.lm2#L3712):**
+**Форма вызова [`decShowNum`](../number.lm2#L3775):**
 
 ```lm2
 number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
@@ -6873,10 +7349,12 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
-| `arg4` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decSingle` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. Все bytes должны быть в диапазоне 0-9, иначе results не определены. |
+| `arg4` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , int32_t )
@@ -6884,9 +7362,9 @@ extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , 
 
 Утилиты (двоичные argument или результат, экстракторы и т. д.)
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromBCD`](../number.lm2#L5646):**
+**Форма вызова [`decSingleFromBCD`](../number.lm2#L5832):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -6904,17 +7382,19 @@ number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+| `arg1` | `@decSingle` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) игнорируется, если df является NaN; при бесконечном df игнорируется всё, кроме sign. Для DOUBLE и QUAD первый (pad) nibble также всегда игнорируется. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F; иначе results не определены. |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromPacked`](../number.lm2#L5660):**
+**Форма вызова [`decSingleFromPacked`](../number.lm2#L5802):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
@@ -6932,17 +7412,19 @@ number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Целевой decFloat |
-| `arg2` | `c.int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+| `arg1` | `@decSingle` | Целевой decFloat |
+| `arg2` | `int32_t` | Допустимый unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `const_uint8_t_ptr` | Содержит DECPMAX packed decimal digits и sign nibble (допустимы все 6 codes); первая digit (MSD) должна быть 0, если df является NaN; при бесконечном df все digits должны быть 0. Для DOUBLE и QUAD первый (pad) nibble должен быть 0. Все coefficient nibbles должны быть в диапазоне 0-9, sign — A-F. |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const uint8_t * )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromPackedChecked`](../number.lm2#L5667):**
+**Форма вызова [`decSingleFromPackedChecked`](../number.lm2#L5812):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
@@ -6960,17 +7442,19 @@ number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decSingle` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `const_char_ptr` | Character string с завершением \0, которая должна содержать корректное число (возможно special value). Если в coefficient слишком много значащих digits, применяется rounding. |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromString ( decSingle * , const char * , decContext * )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromString`](../number.lm2#L5681):**
+**Форма вызова [`decSingleFromString`](../number.lm2#L5769):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
@@ -6988,17 +7472,19 @@ number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `c.lmx_base_decnumber_readonly_decDouble_45a59db56e` | Число в format decFloatWider, которое будет сужено |
-| `arg3` | `@c.decContext` | Используемый context |
+| `arg1` | `@decSingle` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `@const_decDouble` | Число в format decFloatWider, которое будет сужено |
+| `arg3` | `@decContext` | Используемый context |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decContext * )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleFromWider`](../number.lm2#L5695):**
+**Форма вызова [`decSingleFromWider`](../number.lm2#L5846):**
 
 ```lm2
 number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
@@ -7016,16 +7502,18 @@ number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | decFloat, из которого извлекается coefficient |
-| `arg2` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decSingle` | decFloat, из которого извлекается coefficient |
+| `arg2` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleGetCoefficient`](../number.lm2#L4064):**
+**Форма вызова [`decSingleGetCoefficient`](../number.lm2#L4163):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
@@ -7043,15 +7531,17 @@ number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | decFloat, из которого извлекается exponent |
+| `arg1` | `@const_decSingle` | decFloat, из которого извлекается exponent |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decSingleGetExponent ( const decSingle * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleGetExponent`](../number.lm2#L3635):**
+**Форма вызова [`decSingleGetExponent`](../number.lm2#L6295):**
 
 ```lm2
 number\decimal\decnumber\decSingleGetExponent(input_arg1)
@@ -7069,7 +7559,9 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Любой decFloat этого format |
+| `arg1` | `@const_decSingle` | Любой decFloat этого format |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 extern uint32_t decSingleRadix ( const decSingle * )
@@ -7077,9 +7569,9 @@ extern uint32_t decSingleRadix ( const decSingle * )
 
 Невычислительный
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decSingleRadix`](../number.lm2#L3645):**
+**Форма вызова [`decSingleRadix`](../number.lm2#L6305):**
 
 ```lm2
 number\decimal\decnumber\decSingleRadix(input_arg1)
@@ -7097,17 +7589,19 @@ number\decimal\decnumber\decSingleRadix(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Целевой decFloat, также источник exponent/special value |
-| `arg2` | `c.lmx_base_decnumber_readonly_uint8_t_30f22e5b41` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
-| `arg3` | `c.int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+| `arg1` | `@decSingle` | Целевой decFloat, также источник exponent/special value |
+| `arg2` | `const_uint8_t_ptr` | Содержит DECPMAX digits для задания coefficient, по одной digit в каждом byte (BCD8 encoding); первая (MSD) игнорируется, если df является NaN; при бесконечном df игнорируются все digits. |
+| `arg3` | `int32_t` | DECFLOAT_Sign для установки sign bit, иначе 0 |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int32_t )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleSetCoefficient`](../number.lm2#L5709):**
+**Форма вызова [`decSingleSetCoefficient`](../number.lm2#L5784):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
@@ -7125,17 +7619,19 @@ number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Целевой decFloat, также источник coefficient/payload |
-| `arg2` | `@c.decContext` | Context для сообщения о status |
-| `arg3` | `c.int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg1` | `@decSingle` | Целевой decFloat, также источник coefficient/payload |
+| `arg2` | `@decContext` | Context для сообщения о status |
+| `arg3` | `int32_t` | Unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleSetExponent`](../number.lm2#L5723):**
+**Форма вызова [`decSingleSetExponent`](../number.lm2#L5860):**
 
 ```lm2
 number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
@@ -7153,16 +7649,16 @@ number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Отображаемый decFloat |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | Tag string, отображаемая вместе с числом |
+| `arg1` | `@const_decSingle` | Отображаемый decFloat |
+| `arg2` | `const_char_ptr` | Tag string, отображаемая вместе с числом |
 
 ```c
 extern void decSingleShow ( const decSingle * , const char * )
 ```
 
-**Native result:** `void`.
+**Нативный результат:** `void`.
 
-**Форма вызова [`decSingleShow`](../number.lm2#L4019):**
+**Форма вызова [`decSingleShow`](../number.lm2#L4094):**
 
 ```lm2
 number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
@@ -7180,17 +7676,19 @@ number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+| `arg1` | `@const_decSingle` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX bytes, по одной BCD digit в каждом byte (BCD8 encoding); если df является NaN, первый byte будет zero, а при бесконечном df все bytes будут zero |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleToBCD`](../number.lm2#L4045):**
+**Форма вызова [`decSingleToBCD`](../number.lm2#L4140):**
 
 ```lm2
 number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
@@ -7208,16 +7706,18 @@ number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decSingle` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decSingleToEngString ( const decSingle * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decSingleToEngString`](../number.lm2#L4076):**
+**Форма вызова [`decSingleToEngString`](../number.lm2#L4106):**
 
 ```lm2
 number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
@@ -7235,17 +7735,19 @@ number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Исходный decFloat |
-| `arg2` | `@c.int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
-| `arg3` | `@c.uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+| `arg1` | `@const_decSingle` | Исходный decFloat |
+| `arg2` | `@int32_t` | Получит unbiased exponent q либо special value в форме, возвращаемой decFloatGetExponent |
+| `arg3` | `@uint8_t` | Место для записи DECPMAX nibbles с sign в последнем nibble (0x0c для +, 0x0d для -); у NaN первый nibble равен zero, infinity представляется всеми zero. decDouble и decQuad имеют дополнительный начальный zero nibble, поэтому длины результата равны 4, 9 и 18 bytes. |
+
+**Тип результата LMX:** `int32_t`.
 
 ```c
 extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 ```
 
-**Native result:** `int32_t`.
+**Нативный результат:** `int32_t`.
 
-**Форма вызова [`decSingleToPacked`](../number.lm2#L4052):**
+**Форма вызова [`decSingleToPacked`](../number.lm2#L4150):**
 
 ```lm2
 number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
@@ -7263,16 +7765,18 @@ number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Преобразуемое число в format decFloat |
+| `arg1` | `@const_decSingle` | Преобразуемое число в format decFloat |
 | `arg2` | `@char` | String, в которой будет размещён результат |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 extern char * decSingleToString ( const decSingle * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decSingleToString`](../number.lm2#L4082):**
+**Форма вызова [`decSingleToString`](../number.lm2#L4112):**
 
 ```lm2
 number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
@@ -7290,16 +7794,18 @@ number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decSingle_e9f468f4e0` | Число в format decFloat, получающее результат преобразования |
-| `arg2` | `@c.decDouble` | Число в format decFloatWider, которое будет сужено |
+| `arg1` | `@const_decSingle` | Число в format decFloat, получающее результат преобразования |
+| `arg2` | `@decDouble` | Число в format decFloatWider, которое будет сужено |
+
+**Тип результата LMX:** `@decDouble`.
 
 ```c
 extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 ```
 
-**Native result:** `decDouble *`.
+**Нативный результат:** `decDouble *`.
 
-**Форма вызова [`decSingleToWider`](../number.lm2#L4031):**
+**Форма вызова [`decSingleToWider`](../number.lm2#L4124):**
 
 ```lm2
 number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
@@ -7317,13 +7823,15 @@ number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 
 Без аргументов.
 
+**Тип результата LMX:** `const_char_ptr`.
+
 ```c
 extern const char * decSingleVersion ( void )
 ```
 
-**Native result:** `const char *`.
+**Нативный результат:** `const char *`.
 
-**Форма вызова [`decSingleVersion`](../number.lm2#L5890):**
+**Форма вызова [`decSingleVersion`](../number.lm2#L6027):**
 
 ```lm2
 number\decimal\decnumber\decSingleVersion()
@@ -7343,15 +7851,17 @@ number\decimal\decnumber\decSingleVersion()
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decSingle` | Число в format decFloat для integer +0 (q=0, c=+0) |
+| `arg1` | `@decSingle` | Число в format decFloat для integer +0 (q=0, c=+0) |
+
+**Тип результата LMX:** `@decSingle`.
 
 ```c
 extern decSingle * decSingleZero ( decSingle * )
 ```
 
-**Native result:** `decSingle *`.
+**Нативный результат:** `decSingle *`.
 
-**Форма вызова [`decSingleZero`](../number.lm2#L5964):**
+**Форма вызова [`decSingleZero`](../number.lm2#L6412):**
 
 ```lm2
 number\decimal\decnumber\decSingleZero(input_arg1)
@@ -7369,16 +7879,18 @@ number\decimal\decnumber\decSingleZero(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal128` | Цель преобразования (может быть тем же decimal128) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | Исходный decimal128 |
+| `arg1` | `@decimal128` | Цель преобразования (может быть тем же decimal128) |
+| `arg2` | `@const_decimal128` | Исходный decimal128 |
+
+**Тип результата LMX:** `@decimal128`.
 
 ```c
 decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 ```
 
-**Native result:** `decimal128 *`.
+**Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128Canonical`](../number.lm2#L5765):**
+**Форма вызова [`decimal128Canonical`](../number.lm2#L5902):**
 
 ```lm2
 number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
@@ -7396,9 +7908,11 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal128` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Исходное число, считающееся корректным |
-| `arg3` | `@c.decContext` | Context, используемый только для сообщения об ошибках |
+| `arg1` | `@decimal128` | — |
+| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
+
+**Тип результата LMX:** `@decimal128`.
 
 ```c
 decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContext * )
@@ -7406,9 +7920,9 @@ decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContex
 
 Преобразования decNumber
 
-**Native result:** `decimal128 *`.
+**Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128FromNumber`](../number.lm2#L5753):**
+**Форма вызова [`decimal128FromNumber`](../number.lm2#L5890):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7426,9 +7940,11 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal128` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal128` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decimal128`.
 
 ```c
 decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
@@ -7436,9 +7952,9 @@ decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 
 Преобразования string
 
-**Native result:** `decimal128 *`.
+**Нативный результат:** `decimal128 *`.
 
-**Форма вызова [`decimal128FromString`](../number.lm2#L5738):**
+**Форма вызова [`decimal128FromString`](../number.lm2#L5875):**
 
 ```lm2
 number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
@@ -7456,7 +7972,9 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | Исходный decimal128 |
+| `arg1` | `@const_decimal128` | Исходный decimal128 |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t decimal128IsCanonical ( const decimal128 * )
@@ -7464,9 +7982,9 @@ uint32_t decimal128IsCanonical ( const decimal128 * )
 
 Утилиты, зависящие от format
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal128IsCanonical`](../number.lm2#L3656):**
+**Форма вызова [`decimal128IsCanonical`](../number.lm2#L6316):**
 
 ```lm2
 number\decimal\decnumber\decimal128IsCanonical(input_arg1)
@@ -7484,16 +8002,18 @@ number\decimal\decnumber\decimal128IsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg1` | `@const_decimal128` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal128ToEngString ( const decimal128 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal128ToEngString`](../number.lm2#L4106):**
+**Форма вызова [`decimal128ToEngString`](../number.lm2#L4175):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
@@ -7513,16 +8033,18 @@ number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | Исходный decimal128 |
-| `arg2` | `@c.decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+| `arg1` | `@const_decimal128` | Исходный decimal128 |
+| `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal128ToNumber`](../number.lm2#L4094):**
+**Форма вызова [`decimal128ToNumber`](../number.lm2#L4193):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
@@ -7540,16 +8062,18 @@ number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal128_9ab579d79c` | — |
+| `arg1` | `@const_decimal128` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal128ToString ( const decimal128 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal128ToString`](../number.lm2#L4112):**
+**Форма вызова [`decimal128ToString`](../number.lm2#L4181):**
 
 ```lm2
 number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
@@ -7569,16 +8093,18 @@ number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal32` | Цель преобразования (может быть тем же decimal32) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | Исходный decimal32 |
+| `arg1` | `@decimal32` | Цель преобразования (может быть тем же decimal32) |
+| `arg2` | `@const_decimal32` | Исходный decimal32 |
+
+**Тип результата LMX:** `@decimal32`.
 
 ```c
 decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 ```
 
-**Native result:** `decimal32 *`.
+**Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32Canonical`](../number.lm2#L5807):**
+**Форма вызова [`decimal32Canonical`](../number.lm2#L5944):**
 
 ```lm2
 number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
@@ -7596,9 +8122,11 @@ number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal32` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Исходное число, считающееся корректным |
-| `arg3` | `@c.decContext` | Context, используемый только для сообщения об ошибках |
+| `arg1` | `@decimal32` | — |
+| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
+
+**Тип результата LMX:** `@decimal32`.
 
 ```c
 decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext * )
@@ -7606,9 +8134,9 @@ decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext *
 
 Преобразования decNumber
 
-**Native result:** `decimal32 *`.
+**Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32FromNumber`](../number.lm2#L5795):**
+**Форма вызова [`decimal32FromNumber`](../number.lm2#L5932):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7626,9 +8154,11 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal32` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal32` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decimal32`.
 
 ```c
 decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
@@ -7636,9 +8166,9 @@ decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 
 Преобразования string
 
-**Native result:** `decimal32 *`.
+**Нативный результат:** `decimal32 *`.
 
-**Форма вызова [`decimal32FromString`](../number.lm2#L5780):**
+**Форма вызова [`decimal32FromString`](../number.lm2#L5917):**
 
 ```lm2
 number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
@@ -7656,7 +8186,9 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | Исходный decimal32 |
+| `arg1` | `@const_decimal32` | Исходный decimal32 |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t decimal32IsCanonical ( const decimal32 * )
@@ -7664,9 +8196,9 @@ uint32_t decimal32IsCanonical ( const decimal32 * )
 
 Утилиты, зависящие от format
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal32IsCanonical`](../number.lm2#L3667):**
+**Форма вызова [`decimal32IsCanonical`](../number.lm2#L6327):**
 
 ```lm2
 number\decimal\decnumber\decimal32IsCanonical(input_arg1)
@@ -7684,16 +8216,18 @@ number\decimal\decnumber\decimal32IsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg1` | `@const_decimal32` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal32ToEngString ( const decimal32 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal32ToEngString`](../number.lm2#L4136):**
+**Форма вызова [`decimal32ToEngString`](../number.lm2#L4205):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
@@ -7713,16 +8247,18 @@ number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | Исходный decimal32 |
-| `arg2` | `@c.decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+| `arg1` | `@const_decimal32` | Исходный decimal32 |
+| `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal32ToNumber`](../number.lm2#L4124):**
+**Форма вызова [`decimal32ToNumber`](../number.lm2#L4223):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
@@ -7740,16 +8276,18 @@ number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal32_c8ff87bca4` | — |
+| `arg1` | `@const_decimal32` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal32ToString ( const decimal32 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal32ToString`](../number.lm2#L4142):**
+**Форма вызова [`decimal32ToString`](../number.lm2#L4211):**
 
 ```lm2
 number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
@@ -7769,16 +8307,18 @@ number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal64` | Цель преобразования (может быть тем же decimal64) |
-| `arg2` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | Исходный decimal64 |
+| `arg1` | `@decimal64` | Цель преобразования (может быть тем же decimal64) |
+| `arg2` | `@const_decimal64` | Исходный decimal64 |
+
+**Тип результата LMX:** `@decimal64`.
 
 ```c
 decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 ```
 
-**Native result:** `decimal64 *`.
+**Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64Canonical`](../number.lm2#L5849):**
+**Форма вызова [`decimal64Canonical`](../number.lm2#L5986):**
 
 ```lm2
 number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
@@ -7796,9 +8336,11 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal64` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_decNumber_6f780a8fad` | Исходное число, считающееся корректным |
-| `arg3` | `@c.decContext` | Context, используемый только для сообщения об ошибках |
+| `arg1` | `@decimal64` | — |
+| `arg2` | `@const_decNumber` | Исходное число, считающееся корректным |
+| `arg3` | `@decContext` | Context, используемый только для сообщения об ошибках |
+
+**Тип результата LMX:** `@decimal64`.
 
 ```c
 decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext * )
@@ -7806,9 +8348,9 @@ decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext *
 
 Преобразования decNumber
 
-**Native result:** `decimal64 *`.
+**Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64FromNumber`](../number.lm2#L5837):**
+**Форма вызова [`decimal64FromNumber`](../number.lm2#L5974):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
@@ -7826,9 +8368,11 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `@c.decimal64` | — |
-| `arg2` | `c.lmx_base_decnumber_readonly_char_9b140f8fea` | — |
-| `arg3` | `@c.decContext` | — |
+| `arg1` | `@decimal64` | — |
+| `arg2` | `const_char_ptr` | — |
+| `arg3` | `@decContext` | — |
+
+**Тип результата LMX:** `@decimal64`.
 
 ```c
 decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
@@ -7836,9 +8380,9 @@ decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 
 Преобразования string
 
-**Native result:** `decimal64 *`.
+**Нативный результат:** `decimal64 *`.
 
-**Форма вызова [`decimal64FromString`](../number.lm2#L5822):**
+**Форма вызова [`decimal64FromString`](../number.lm2#L5959):**
 
 ```lm2
 number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
@@ -7856,7 +8400,9 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | Исходный decimal64 |
+| `arg1` | `@const_decimal64` | Исходный decimal64 |
+
+**Тип результата LMX:** `uint32_t`.
 
 ```c
 uint32_t decimal64IsCanonical ( const decimal64 * )
@@ -7864,9 +8410,9 @@ uint32_t decimal64IsCanonical ( const decimal64 * )
 
 Утилиты, зависящие от format
 
-**Native result:** `uint32_t`.
+**Нативный результат:** `uint32_t`.
 
-**Форма вызова [`decimal64IsCanonical`](../number.lm2#L3678):**
+**Форма вызова [`decimal64IsCanonical`](../number.lm2#L6338):**
 
 ```lm2
 number\decimal\decnumber\decimal64IsCanonical(input_arg1)
@@ -7884,16 +8430,18 @@ number\decimal\decnumber\decimal64IsCanonical(input_arg1)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg1` | `@const_decimal64` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal64ToEngString ( const decimal64 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal64ToEngString`](../number.lm2#L4166):**
+**Форма вызова [`decimal64ToEngString`](../number.lm2#L4235):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
@@ -7913,16 +8461,18 @@ number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | Исходный decimal64 |
-| `arg2` | `@c.decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+| `arg1` | `@const_decimal64` | Исходный decimal64 |
+| `arg2` | `@decNumber` | Целевое число с достаточным местом. Ошибка невозможна. |
+
+**Тип результата LMX:** `@decNumber`.
 
 ```c
 decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 ```
 
-**Native result:** `decNumber *`.
+**Нативный результат:** `decNumber *`.
 
-**Форма вызова [`decimal64ToNumber`](../number.lm2#L4154):**
+**Форма вызова [`decimal64ToNumber`](../number.lm2#L4253):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
@@ -7940,16 +8490,18 @@ number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `arg1` | `c.lmx_base_decnumber_readonly_decimal64_18e9bf8a43` | — |
+| `arg1` | `@const_decimal64` | — |
 | `arg2` | `@char` | — |
+
+**Тип результата LMX:** `@char`.
 
 ```c
 char * decimal64ToString ( const decimal64 * , char * )
 ```
 
-**Native result:** `char *`.
+**Нативный результат:** `char *`.
 
-**Форма вызова [`decimal64ToString`](../number.lm2#L4172):**
+**Форма вызова [`decimal64ToString`](../number.lm2#L4241):**
 
 ```lm2
 number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)

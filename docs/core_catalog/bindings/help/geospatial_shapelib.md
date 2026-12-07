@@ -13,11 +13,13 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `eType` | `c.DBFFieldType` | — |
+| `hDBF` | `DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
+| `eType` | `DBFFieldType` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAddField ( DBFHandle hDBF , const char * pszFieldName , DBFFieldType eType , int nWidth , int nDecimals )
@@ -45,7 +47,7 @@ if (i < argc - 2 && strcmp(argv[i], "-s") == 0)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFAddField`](../geo.lm2#L3911):**
+**Call shape [`DBFAddField`](../geo.lm2#L4741):**
 
 ```lm2
 geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
@@ -65,11 +67,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `hDBF` | `DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldName , char chType , int nWidth , int nDecimals )
@@ -77,7 +81,7 @@ int SHPAPI_CALL DBFAddNativeFieldType ( DBFHandle hDBF , const char * pszFieldNa
 
 **Native result:** `int`.
 
-**Call shape [`DBFAddNativeFieldType`](../geo.lm2#L3929):**
+**Call shape [`DBFAddNativeFieldType`](../geo.lm2#L4759):**
 
 ```lm2
 geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -97,12 +101,14 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `iField` | `int` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszFieldName` | `const_char_ptr` | — |
 | `chType` | `char` | — |
 | `nWidth` | `int` | — |
 | `nDecimals` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * pszFieldName , char chType , int nWidth , int nDecimals )
@@ -110,7 +116,7 @@ int SHPAPI_CALL DBFAlterFieldDefn ( DBFHandle psDBF , int iField , const char * 
 
 **Native result:** `int`.
 
-**Call shape [`DBFAlterFieldDefn`](../geo.lm2#L3983):**
+**Call shape [`DBFAlterFieldDefn`](../geo.lm2#L4813):**
 
 ```lm2
 geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
@@ -130,8 +136,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psDBF` | `const_DBFHandle` | — |
+| `pszFilename` | `const_char_ptr` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFilename )
@@ -139,7 +147,7 @@ DBFHandle SHPAPI_CALL DBFCloneEmpty ( const DBFHandle psDBF , const char * pszFi
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCloneEmpty`](../geo.lm2#L4216):**
+**Call shape [`DBFCloneEmpty`](../geo.lm2#L5046):**
 
 ```lm2
 geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
@@ -159,7 +167,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFClose ( DBFHandle hDBF )
@@ -187,7 +195,7 @@ char boolean;
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFClose`](../geo.lm2#L3796):**
+**Call shape [`DBFClose`](../geo.lm2#L4476):**
 
 ```lm2
 geo\shapelib\DBFClose(input_hDBF)
@@ -207,7 +215,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreate ( const char * pszDBFFile )
@@ -235,7 +245,7 @@ if (hDBF == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFCreate`](../geo.lm2#L3881):**
+**Call shape [`DBFCreate`](../geo.lm2#L4711):**
 
 ```lm2
 geo\shapelib\DBFCreate(input_pszDBFFile)
@@ -255,8 +265,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszCodePage` | `const_char_ptr` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCodePage )
@@ -264,7 +276,7 @@ DBFHandle SHPAPI_CALL DBFCreateEx ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCreateEx`](../geo.lm2#L3872):**
+**Call shape [`DBFCreateEx`](../geo.lm2#L4702):**
 
 ```lm2
 geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
@@ -284,9 +296,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszCodePage` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszCodePage` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCodePage , const SAHooks * psHooks )
@@ -294,7 +308,7 @@ DBFHandle SHPAPI_CALL DBFCreateLL ( const char * pszDBFFile , const char * pszCo
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFCreateLL`](../geo.lm2#L4366):**
+**Call shape [`DBFCreateLL`](../geo.lm2#L5157):**
 
 ```lm2
 geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
@@ -314,8 +328,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
@@ -323,7 +339,7 @@ int SHPAPI_CALL DBFDeleteField ( DBFHandle hDBF , int iField )
 
 **Native result:** `int`.
 
-**Call shape [`DBFDeleteField`](../geo.lm2#L3953):**
+**Call shape [`DBFDeleteField`](../geo.lm2#L4783):**
 
 ```lm2
 geo\shapelib\DBFDeleteField(input_hDBF input_iField)
@@ -343,7 +359,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 
 ```c
 const char SHPAPI_CALL1 ( * ) DBFGetCodePage ( const DBFHandle psDBF )
@@ -365,7 +381,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetFieldCount ( const DBFHandle psDBF )
@@ -393,7 +411,7 @@ if (DBFGetFieldCount(hDBF) != argc - 2)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFGetFieldCount`](../geo.lm2#L3843):**
+**Call shape [`DBFGetFieldCount`](../geo.lm2#L4603):**
 
 ```lm2
 geo\shapelib\DBFGetFieldCount(input_psDBF)
@@ -413,8 +431,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
-| `pszFieldName` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `psDBF` | `const_DBFHandle` | — |
+| `pszFieldName` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszFieldName )
@@ -422,7 +442,7 @@ int SHPAPI_CALL DBFGetFieldIndex ( const DBFHandle psDBF , const char * pszField
 
 **Native result:** `int`.
 
-**Call shape [`DBFGetFieldIndex`](../geo.lm2#L4205):**
+**Call shape [`DBFGetFieldIndex`](../geo.lm2#L5035):**
 
 ```lm2
 geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
@@ -442,11 +462,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 | `iField` | `int` | — |
 | `pszFieldName` | `@char` | — |
 | `pnWidth` | `@int` | — |
 | `pnDecimals` | `@int` | — |
+
+**LMX result type:** `DBFFieldType`.
 
 ```c
 DBFFieldType SHPAPI_CALL DBFGetFieldInfo ( const DBFHandle psDBF , int iField , char * pszFieldName , int * pnWidth , int * pnDecimals )
@@ -474,7 +496,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFGetFieldInfo`](../geo.lm2#L4271):**
+**Call shape [`DBFGetFieldInfo`](../geo.lm2#L5101):**
 
 ```lm2
 geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
@@ -494,8 +516,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `hDBF` | `const_DBFHandle` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `char`.
 
 ```c
 char SHPAPI_CALL DBFGetNativeFieldType ( const DBFHandle hDBF , int iField )
@@ -523,7 +547,7 @@ if (bHeader)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFGetNativeFieldType`](../geo.lm2#L4228):**
+**Call shape [`DBFGetNativeFieldType`](../geo.lm2#L5058):**
 
 ```lm2
 geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
@@ -543,7 +567,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFGetRecordCount ( const DBFHandle psDBF )
@@ -571,7 +597,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFGetRecordCount`](../geo.lm2#L3848):**
+**Call shape [`DBFGetRecordCount`](../geo.lm2#L4608):**
 
 ```lm2
 geo\shapelib\DBFGetRecordCount(input_psDBF)
@@ -591,9 +617,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `hDBF` | `const_DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFIsAttributeNULL ( const DBFHandle hDBF , int iShape , int iField )
@@ -621,7 +649,7 @@ if (!bRaw)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFIsAttributeNULL`](../geo.lm2#L4253):**
+**Call shape [`DBFIsAttributeNULL`](../geo.lm2#L5083):**
 
 ```lm2
 geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
@@ -641,8 +669,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.lmx_geospatial_shapelib_readonly_DBFHandle_394adfd026` | — |
+| `psDBF` | `const_DBFHandle` | — |
 | `iShape` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFIsRecordDeleted ( const DBFHandle psDBF , int iShape )
@@ -670,7 +700,7 @@ free(panWidth);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFIsRecordDeleted`](../geo.lm2#L4239):**
+**Call shape [`DBFIsRecordDeleted`](../geo.lm2#L5069):**
 
 ```lm2
 geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
@@ -690,9 +720,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `bIsDeleted` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDeleted )
@@ -700,7 +732,7 @@ int SHPAPI_CALL DBFMarkRecordDeleted ( DBFHandle psDBF , int iShape , int bIsDel
 
 **Native result:** `int`.
 
-**Call shape [`DBFMarkRecordDeleted`](../geo.lm2#L4057):**
+**Call shape [`DBFMarkRecordDeleted`](../geo.lm2#L4887):**
 
 ```lm2
 geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
@@ -720,8 +752,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )
@@ -751,7 +785,7 @@ if (hDBF == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFOpen`](../geo.lm2#L3861):**
+**Call shape [`DBFOpen`](../geo.lm2#L4691):**
 
 ```lm2
 geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
@@ -769,9 +803,11 @@ Source: [shapefil.h:488](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszDBFFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszDBFFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `DBFHandle`.
 
 ```c
 DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAccess , const SAHooks * psHooks )
@@ -779,7 +815,7 @@ DBFHandle SHPAPI_CALL DBFOpenLL ( const char * pszDBFFile , const char * pszAcce
 
 **Native result:** `DBFHandle`.
 
-**Call shape [`DBFOpenLL`](../geo.lm2#L4353):**
+**Call shape [`DBFOpenLL`](../geo.lm2#L5144):**
 
 ```lm2
 geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
@@ -799,9 +835,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `SHPDate`.
 
 ```c
 SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -809,7 +847,7 @@ SHPDate SHPAPI_CALL DBFReadDateAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `SHPDate`.
 
-**Call shape [`DBFReadDateAttribute`](../geo.lm2#L4011):**
+**Call shape [`DBFReadDateAttribute`](../geo.lm2#L4841):**
 
 ```lm2
 geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
@@ -829,9 +867,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `double`.
 
 ```c
 double SHPAPI_CALL DBFReadDoubleAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -859,7 +899,7 @@ case FTLogical:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFReadDoubleAttribute`](../geo.lm2#L4024):**
+**Call shape [`DBFReadDoubleAttribute`](../geo.lm2#L4854):**
 
 ```lm2
 geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
@@ -879,9 +919,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFReadIntegerAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -909,7 +951,7 @@ case FTDouble:
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFReadIntegerAttribute`](../geo.lm2#L4037):**
+**Call shape [`DBFReadIntegerAttribute`](../geo.lm2#L4867):**
 
 ```lm2
 geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
@@ -929,7 +971,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -973,7 +1015,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 
@@ -1017,7 +1059,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
 
 ```c
@@ -1040,8 +1082,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
-| `panMap` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `psDBF` | `DBFHandle` | — |
+| `panMap` | `const_int_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
@@ -1049,7 +1093,7 @@ int SHPAPI_CALL DBFReorderFields ( DBFHandle psDBF , const int * panMap )
 
 **Native result:** `int`.
 
-**Call shape [`DBFReorderFields`](../geo.lm2#L3941):**
+**Call shape [`DBFReorderFields`](../geo.lm2#L4771):**
 
 ```lm2
 geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
@@ -1069,7 +1113,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `nYYSince1900` | `int` | — |
 | `nMM` | `int` | — |
 | `nDD` | `int` | — |
@@ -1080,7 +1124,7 @@ void SHPAPI_CALL DBFSetLastModifiedDate ( DBFHandle psDBF , int nYYSince1900 , i
 
 **Native result:** `void`.
 
-**Call shape [`DBFSetLastModifiedDate`](../geo.lm2#L4167):**
+**Call shape [`DBFSetLastModifiedDate`](../geo.lm2#L4981):**
 
 ```lm2
 geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
@@ -1100,7 +1144,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `bWriteFlag` | `int` | — |
 
 ```c
@@ -1109,7 +1153,7 @@ void SHPAPI_CALL DBFSetWriteEndOfFileChar ( DBFHandle psDBF , int bWriteFlag )
 
 **Native result:** `void`.
 
-**Call shape [`DBFSetWriteEndOfFileChar`](../geo.lm2#L3963):**
+**Call shape [`DBFSetWriteEndOfFileChar`](../geo.lm2#L4793):**
 
 ```lm2
 geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
@@ -1129,7 +1173,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 
 ```c
 void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
@@ -1137,7 +1181,7 @@ void SHPAPI_CALL DBFUpdateHeader ( DBFHandle hDBF )
 
 **Native result:** `void`.
 
-**Call shape [`DBFUpdateHeader`](../geo.lm2#L3801):**
+**Call shape [`DBFUpdateHeader`](../geo.lm2#L4481):**
 
 ```lm2
 geo\shapelib\DBFUpdateHeader(input_hDBF)
@@ -1157,10 +1201,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
 | `iField` | `int` | — |
-| `pValue` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
+| `pValue` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int iField , const void * pValue )
@@ -1168,7 +1214,7 @@ int SHPAPI_CALL DBFWriteAttributeDirectly ( DBFHandle psDBF , int hEntity , int 
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteAttributeDirectly`](../geo.lm2#L4121):**
+**Call shape [`DBFWriteAttributeDirectly`](../geo.lm2#L4935):**
 
 ```lm2
 geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
@@ -1188,10 +1234,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `dateFieldValue` | `c.lmx_geospatial_shapelib_readonly_SHPDate_a5755aae2d` | — |
+| `dateFieldValue` | `@const_SHPDate` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteDateAttribute ( DBFHandle hDBF , int iShape , int iField , const SHPDate * dateFieldValue )
@@ -1219,7 +1267,7 @@ else if (DBFGetFieldInfo(hDBF, i, NULL, NULL, NULL) == FTLogical)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFWriteDateAttribute`](../geo.lm2#L4073):**
+**Call shape [`DBFWriteDateAttribute`](../geo.lm2#L4997):**
 
 ```lm2
 geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
@@ -1239,10 +1287,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `dFieldValue` | `double` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iField , double dFieldValue )
@@ -1269,7 +1319,7 @@ int SHPAPI_CALL DBFWriteDoubleAttribute ( DBFHandle hDBF , int iShape , int iFie
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFWriteDoubleAttribute`](../geo.lm2#L4137):**
+**Call shape [`DBFWriteDoubleAttribute`](../geo.lm2#L4951):**
 
 ```lm2
 geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
@@ -1289,10 +1339,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
 | `nFieldValue` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iField , int nFieldValue )
@@ -1300,7 +1352,7 @@ int SHPAPI_CALL DBFWriteIntegerAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteIntegerAttribute`](../geo.lm2#L4153):**
+**Call shape [`DBFWriteIntegerAttribute`](../geo.lm2#L4967):**
 
 ```lm2
 geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
@@ -1320,10 +1372,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `lFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_10779af63e` | — |
+| `lFieldValue` | `const_char` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iField , const char lFieldValue )
@@ -1351,7 +1405,7 @@ int SHPAPI_CALL DBFWriteLogicalAttribute ( DBFHandle hDBF , int iShape , int iFi
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFWriteLogicalAttribute`](../geo.lm2#L4089):**
+**Call shape [`DBFWriteLogicalAttribute`](../geo.lm2#L4903):**
 
 ```lm2
 geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
@@ -1371,9 +1425,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteNULLAttribute ( DBFHandle hDBF , int iShape , int iField )
@@ -1401,7 +1457,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFWriteNULLAttribute`](../geo.lm2#L4044):**
+**Call shape [`DBFWriteNULLAttribute`](../geo.lm2#L4874):**
 
 ```lm2
 geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
@@ -1421,10 +1477,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDBF` | `c.DBFHandle` | — |
+| `hDBF` | `DBFHandle` | — |
 | `iShape` | `int` | — |
 | `iField` | `int` | — |
-| `pszFieldValue` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszFieldValue` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteStringAttribute ( DBFHandle hDBF , int iShape , int iField , const char * pszFieldValue )
@@ -1452,7 +1510,7 @@ for (int i = 0; i < DBFGetFieldCount(hDBF); i++)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`DBFWriteStringAttribute`](../geo.lm2#L4105):**
+**Call shape [`DBFWriteStringAttribute`](../geo.lm2#L4919):**
 
 ```lm2
 geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
@@ -1472,9 +1530,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psDBF` | `c.DBFHandle` | — |
+| `psDBF` | `DBFHandle` | — |
 | `hEntity` | `int` | — |
-| `pRawTuple` | `c.lmx_geospatial_shapelib_readonly_void_19b16d13fa` | — |
+| `pRawTuple` | `const_void_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRawTuple )
@@ -1482,7 +1542,7 @@ int SHPAPI_CALL DBFWriteTuple ( DBFHandle psDBF , int hEntity , const void * pRa
 
 **Native result:** `int`.
 
-**Call shape [`DBFWriteTuple`](../geo.lm2#L3997):**
+**Call shape [`DBFWriteTuple`](../geo.lm2#L4827):**
 
 ```lm2
 geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
@@ -1502,7 +1562,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psHooks` | `@c.SAHooks` | — |
+| `psHooks` | `@SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
@@ -1510,7 +1570,7 @@ void SHPAPI_CALL SASetupDefaultHooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Call shape [`SASetupDefaultHooks`](../geo.lm2#L4483):**
+**Call shape [`SASetupDefaultHooks`](../geo.lm2#L5313):**
 
 ```lm2
 geo\shapelib\SASetupDefaultHooks(input_psHooks)
@@ -1530,7 +1590,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psHooks` | `@c.SAHooks` | — |
+| `psHooks` | `@SAHooks` | — |
 
 ```c
 void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
@@ -1538,7 +1598,7 @@ void SHPAPI_CALL SASetupUtf8Hooks ( SAHooks * psHooks )
 
 **Native result:** `void`.
 
-**Call shape [`SASetupUtf8Hooks`](../geo.lm2#L4488):**
+**Call shape [`SASetupUtf8Hooks`](../geo.lm2#L5318):**
 
 ```lm2
 geo\shapelib\SASetupUtf8Hooks(input_psHooks)
@@ -1558,7 +1618,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `c.SBNSearchHandle` | — |
+| `hSBN` | `SBNSearchHandle` | — |
 
 ```c
 void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
@@ -1566,7 +1626,7 @@ void SHPAPI_CALL SBNCloseDiskTree ( SBNSearchHandle hSBN )
 
 **Native result:** `void`.
 
-**Call shape [`SBNCloseDiskTree`](../geo.lm2#L3810):**
+**Call shape [`SBNCloseDiskTree`](../geo.lm2#L4510):**
 
 ```lm2
 geo\shapelib\SBNCloseDiskTree(input_hSBN)
@@ -1586,8 +1646,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszSBNFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszSBNFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `SBNSearchHandle`.
 
 ```c
 SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , const SAHooks * psHooks )
@@ -1595,7 +1657,7 @@ SBNSearchHandle SHPAPI_CALL SBNOpenDiskTree ( const char * pszSBNFilename , cons
 
 **Native result:** `SBNSearchHandle`.
 
-**Call shape [`SBNOpenDiskTree`](../geo.lm2#L4339):**
+**Call shape [`SBNOpenDiskTree`](../geo.lm2#L5248):**
 
 ```lm2
 geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
@@ -1615,9 +1677,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
-| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `hSBN` | `const_SBNSearchHandle` | — |
+| `padfBoundsMin` | `const_double_ptr` | — |
+| `padfBoundsMax` | `const_double_ptr` | — |
 | `pnShapeCount` | `@int` | — |
 
 ```c
@@ -1640,7 +1702,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSBN` | `c.lmx_geospatial_shapelib_readonly_SBNSearchHandle_630e6071fa` | — |
+| `hSBN` | `const_SBNSearchHandle` | — |
 | `bMinX` | `int` | — |
 | `bMinY` | `int` | — |
 | `bMaxX` | `int` | — |
@@ -1675,7 +1737,7 @@ void SHPAPI_CALL SBNSearchFreeIds ( int * panShapeId )
 
 **Native result:** `void`.
 
-**Call shape [`SBNSearchFreeIds`](../geo.lm2#L4525):**
+**Call shape [`SBNSearchFreeIds`](../geo.lm2#L5355):**
 
 ```lm2
 geo\shapelib\SBNSearchFreeIds(input_panShapeId)
@@ -1695,11 +1757,13 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `arg1` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg2` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg3` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `arg4` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `arg1` | `const_double_ptr` | — |
+| `arg2` | `const_double_ptr` | — |
+| `arg3` | `const_double_ptr` | — |
+| `arg4` | `const_double_ptr` | — |
 | `arg5` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const double * , const double * , int )
@@ -1707,7 +1771,7 @@ int SHPAPI_CALL SHPCheckBoundsOverlap ( const double * , const double * , const 
 
 **Native result:** `int`.
 
-**Call shape [`SHPCheckBoundsOverlap`](../geo.lm2#L4436):**
+**Call shape [`SHPCheckBoundsOverlap`](../geo.lm2#L5266):**
 
 ```lm2
 geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -1727,7 +1791,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPClose ( SHPHandle hSHP )
@@ -1755,7 +1819,7 @@ if (hSHPOut == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPClose`](../geo.lm2#L3819):**
+**Call shape [`SHPClose`](../geo.lm2#L4539):**
 
 ```lm2
 geo\shapelib\SHPClose(input_hSHP)
@@ -1775,7 +1839,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDiskTree` | `c.SHPTreeDiskHandle` | — |
+| `hDiskTree` | `SHPTreeDiskHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
@@ -1783,7 +1847,7 @@ void SHPAPI_CALL SHPCloseDiskTree ( SHPTreeDiskHandle hDiskTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPCloseDiskTree`](../geo.lm2#L3833):**
+**Call shape [`SHPCloseDiskTree`](../geo.lm2#L4583):**
 
 ```lm2
 geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
@@ -1803,7 +1867,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psObject` | `@c.SHPObject` | — |
+| `psObject` | `@SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
@@ -1811,7 +1875,7 @@ void SHPAPI_CALL SHPComputeExtents ( SHPObject * psObject )
 
 **Native result:** `void`.
 
-**Call shape [`SHPComputeExtents`](../geo.lm2#L4497):**
+**Call shape [`SHPComputeExtents`](../geo.lm2#L5327):**
 
 ```lm2
 geo\shapelib\SHPComputeExtents(input_psObject)
@@ -1831,8 +1895,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
 | `nShapeType` | `int` | — |
+
+**LMX result type:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreate ( const char * pszShapeFile , int nShapeType )
@@ -1860,7 +1926,7 @@ if (hSHPOut == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPCreate`](../geo.lm2#L4404):**
+**Call shape [`SHPCreate`](../geo.lm2#L5211):**
 
 ```lm2
 geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
@@ -1880,9 +1946,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
 | `nShapeType` | `int` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType , const SAHooks * psHooks )
@@ -1890,7 +1958,7 @@ SHPHandle SHPAPI_CALL SHPCreateLL ( const char * pszShapeFile , int nShapeType ,
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPCreateLL`](../geo.lm2#L4418):**
+**Call shape [`SHPCreateLL`](../geo.lm2#L5225):**
 
 ```lm2
 geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
@@ -1913,13 +1981,13 @@ The retained source has no individual prose comment for this declaration. The si
 | `nSHPType` | `int` | — |
 | `nShapeId` | `int` | — |
 | `nParts` | `int` | — |
-| `panPartStart` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
-| `panPartType` | `c.lmx_geospatial_shapelib_readonly_int_bbae6aa69e` | — |
+| `panPartStart` | `const_int_ptr` | — |
+| `panPartType` | `const_int_ptr` | — |
 | `nVertices` | `int` | — |
-| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfM` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfX` | `const_double_ptr` | — |
+| `padfY` | `const_double_ptr` | — |
+| `padfZ` | `const_double_ptr` | — |
+| `padfM` | `const_double_ptr` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateObject ( int nSHPType , int nShapeId , int nParts , const int * panPartStart , const int * panPartType , int nVertices , const double * padfX , const double * padfY , const double * padfZ , const double * padfM )
@@ -1963,9 +2031,9 @@ The retained source has no individual prose comment for this declaration. The si
 |---|---|---|
 | `nSHPType` | `int` | — |
 | `nVertices` | `int` | — |
-| `padfX` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfY` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfZ` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfX` | `const_double_ptr` | — |
+| `padfY` | `const_double_ptr` | — |
+| `padfZ` | `const_double_ptr` | — |
 
 ```c
 SHPObject SHPAPI_CALL1 ( * ) SHPCreateSimpleObject ( int nSHPType , int nVertices , const double * padfX , const double * padfY , const double * padfZ )
@@ -1987,11 +2055,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `nDimension` | `int` | — |
 | `nMaxDepth` | `int` | — |
-| `padfBoundsMin` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
-| `padfBoundsMax` | `c.lmx_geospatial_shapelib_readonly_double_5c5bc07d2c` | — |
+| `padfBoundsMin` | `const_double_ptr` | — |
+| `padfBoundsMax` | `const_double_ptr` | — |
 
 ```c
 SHPTree SHPAPI_CALL1 ( * ) SHPCreateTree ( SHPHandle hSHP , int nDimension , int nMaxDepth , const double * padfBoundsMin , const double * padfBoundsMax )
@@ -2013,7 +2081,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `psObject` | `@c.SHPObject` | — |
+| `psObject` | `@SHPObject` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyObject ( SHPObject * psObject )
@@ -2041,7 +2109,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPDestroyObject`](../geo.lm2#L4502):**
+**Call shape [`SHPDestroyObject`](../geo.lm2#L5332):**
 
 ```lm2
 geo\shapelib\SHPDestroyObject(input_psObject)
@@ -2061,7 +2129,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
+| `hTree` | `@SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
@@ -2069,7 +2137,7 @@ void SHPAPI_CALL SHPDestroyTree ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPDestroyTree`](../geo.lm2#L4511):**
+**Call shape [`SHPDestroyTree`](../geo.lm2#L5341):**
 
 ```lm2
 geo\shapelib\SHPDestroyTree(input_hTree)
@@ -2089,7 +2157,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `hSHP` | `const_SHPHandle` | — |
 | `pnEntities` | `@int` | — |
 | `pnShapeType` | `@int` | — |
 | `padfMinBound` | `@double` | — |
@@ -2121,7 +2189,7 @@ if (hSHPOut == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPGetInfo`](../geo.lm2#L4300):**
+**Call shape [`SHPGetInfo`](../geo.lm2#L5130):**
 
 ```lm2
 geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
@@ -2141,8 +2209,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+
+**LMX result type:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )
@@ -2172,7 +2242,7 @@ if (hSHP == NULL)
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPOpen`](../geo.lm2#L3893):**
+**Call shape [`SHPOpen`](../geo.lm2#L4723):**
 
 ```lm2
 geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
@@ -2190,8 +2260,10 @@ Source: [shapefil.h:272](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszQIXFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszQIXFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `SHPTreeDiskHandle`.
 
 ```c
 SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , const SAHooks * psHooks )
@@ -2199,7 +2271,7 @@ SHPTreeDiskHandle SHPAPI_CALL SHPOpenDiskTree ( const char * pszQIXFilename , co
 
 **Native result:** `SHPTreeDiskHandle`.
 
-**Call shape [`SHPOpenDiskTree`](../geo.lm2#L4328):**
+**Call shape [`SHPOpenDiskTree`](../geo.lm2#L5237):**
 
 ```lm2
 geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
@@ -2219,9 +2291,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
@@ -2229,7 +2303,7 @@ SHPHandle SHPAPI_CALL SHPOpenLL ( const char * pszShapeFile , const char * pszAc
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPOpenLL`](../geo.lm2#L4379):**
+**Call shape [`SHPOpenLL`](../geo.lm2#L5170):**
 
 ```lm2
 geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2249,10 +2323,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
 | `bRestoreSHX` | `int` | — |
+
+**LMX result type:** `SHPHandle`.
 
 ```c
 SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks , int bRestoreSHX )
@@ -2260,7 +2336,7 @@ SHPHandle SHPAPI_CALL SHPOpenLLEx ( const char * pszShapeFile , const char * psz
 
 **Native result:** `SHPHandle`.
 
-**Call shape [`SHPOpenLLEx`](../geo.lm2#L4316):**
+**Call shape [`SHPOpenLLEx`](../geo.lm2#L5199):**
 
 ```lm2
 geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
@@ -2322,7 +2398,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
+| `hSHP` | `const_SHPHandle` | — |
 | `iShape` | `int` | — |
 
 ```c
@@ -2365,9 +2441,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `pszShapeFile` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `pszAccess` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `pszShapeFile` | `const_char_ptr` | — |
+| `pszAccess` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAccess , const SAHooks * psHooks )
@@ -2375,7 +2453,7 @@ int SHPAPI_CALL SHPRestoreSHX ( const char * pszShapeFile , const char * pszAcce
 
 **Native result:** `int`.
 
-**Call shape [`SHPRestoreSHX`](../geo.lm2#L4392):**
+**Call shape [`SHPRestoreSHX`](../geo.lm2#L5183):**
 
 ```lm2
 geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
@@ -2395,8 +2473,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.lmx_geospatial_shapelib_readonly_SHPHandle_506253a62a` | — |
-| `psObject` | `@c.SHPObject` | — |
+| `hSHP` | `const_SHPHandle` | — |
+| `psObject` | `@SHPObject` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPRewindObject ( const SHPHandle hSHP , SHPObject * psObject )
@@ -2424,7 +2504,7 @@ SHPClose(hSHPOut);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPRewindObject`](../geo.lm2#L4283):**
+**Call shape [`SHPRewindObject`](../geo.lm2#L5113):**
 
 ```lm2
 geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
@@ -2444,7 +2524,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fp` | `@c.FILE` | — |
+| `fp` | `@FILE` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `pnShapeCount` | `@int` | — |
@@ -2469,7 +2549,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hDiskTree` | `c.lmx_geospatial_shapelib_readonly_SHPTreeDiskHandle_7c4a8c83f2` | — |
+| `hDiskTree` | `const_SHPTreeDiskHandle` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `pnShapeCount` | `@int` | — |
@@ -2494,7 +2574,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `bFastMode` | `int` | — |
 
 ```c
@@ -2505,7 +2585,7 @@ type. It is illegal to free at hand any of the pointer members of the SHPObject 
 
 **Native result:** `void`.
 
-**Call shape [`SHPSetFastModeReadObject`](../geo.lm2#L4179):**
+**Call shape [`SHPSetFastModeReadObject`](../geo.lm2#L5009):**
 
 ```lm2
 geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
@@ -2523,8 +2603,10 @@ Source: [shpopen.c:941](https://github.com/OSGeo/shapelib/blob/d9052c867616295d1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `psObject` | `@c.SHPObject` | — |
+| `hTree` | `@SHPTree` | — |
+| `psObject` | `@SHPObject` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
@@ -2532,7 +2614,7 @@ int SHPAPI_CALL SHPTreeAddShapeId ( SHPTree * hTree , SHPObject * psObject )
 
 **Native result:** `int`.
 
-**Call shape [`SHPTreeAddShapeId`](../geo.lm2#L4474):**
+**Call shape [`SHPTreeAddShapeId`](../geo.lm2#L5304):**
 
 ```lm2
 geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
@@ -2552,7 +2634,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `c.lmx_geospatial_shapelib_readonly_SHPTree_5dfa90e91e` | — |
+| `hTree` | `@const_SHPTree` | — |
 | `padfBoundsMin` | `@double` | — |
 | `padfBoundsMax` | `@double` | — |
 | `arg4` | `@int` | — |
@@ -2577,7 +2659,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
+| `hTree` | `@SHPTree` | — |
 
 ```c
 void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
@@ -2585,7 +2667,7 @@ void SHPAPI_CALL SHPTreeTrimExtraNodes ( SHPTree * hTree )
 
 **Native result:** `void`.
 
-**Call shape [`SHPTreeTrimExtraNodes`](../geo.lm2#L4516):**
+**Call shape [`SHPTreeTrimExtraNodes`](../geo.lm2#L5346):**
 
 ```lm2
 geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
@@ -2647,7 +2729,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 
 ```c
 void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
@@ -2655,7 +2737,7 @@ void SHPAPI_CALL SHPWriteHeader ( SHPHandle hSHP )
 
 **Native result:** `void`.
 
-**Call shape [`SHPWriteHeader`](../geo.lm2#L3824):**
+**Call shape [`SHPWriteHeader`](../geo.lm2#L4544):**
 
 ```lm2
 geo\shapelib\SHPWriteHeader(input_hSHP)
@@ -2675,9 +2757,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hSHP` | `c.SHPHandle` | — |
+| `hSHP` | `SHPHandle` | — |
 | `iShape` | `int` | — |
-| `psObject` | `c.lmx_geospatial_shapelib_readonly_SHPObject_fed7a7eaff` | — |
+| `psObject` | `@const_SHPObject` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteObject ( SHPHandle hSHP , int iShape , const SHPObject * psObject )
@@ -2705,7 +2789,7 @@ printf("%d objects rewound.\n", nInvalidCount);
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Имена и поля/координаты задаются аргументами; SHP/DBF fixtures не включены.
 
-**Call shape [`SHPWriteObject`](../geo.lm2#L4193):**
+**Call shape [`SHPWriteObject`](../geo.lm2#L5023):**
 
 ```lm2
 geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
@@ -2725,8 +2809,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
+| `hTree` | `@SHPTree` | — |
+| `pszFilename` | `const_char_ptr` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
@@ -2734,7 +2820,7 @@ int SHPAPI_CALL SHPWriteTree ( SHPTree * hTree , const char * pszFilename )
 
 **Native result:** `int`.
 
-**Call shape [`SHPWriteTree`](../geo.lm2#L4448):**
+**Call shape [`SHPWriteTree`](../geo.lm2#L5278):**
 
 ```lm2
 geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
@@ -2754,9 +2840,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hTree` | `@c.SHPTree` | — |
-| `pszFilename` | `c.lmx_geospatial_shapelib_readonly_char_8c27bd3066` | — |
-| `psHooks` | `c.lmx_geospatial_shapelib_readonly_SAHooks_796ddda4fa` | — |
+| `hTree` | `@SHPTree` | — |
+| `pszFilename` | `const_char_ptr` | — |
+| `psHooks` | `@const_SAHooks` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , const SAHooks * psHooks )
@@ -2764,7 +2852,7 @@ int SHPAPI_CALL SHPWriteTreeLL ( SHPTree * hTree , const char * pszFilename , co
 
 **Native result:** `int`.
 
-**Call shape [`SHPWriteTreeLL`](../geo.lm2#L4462):**
+**Call shape [`SHPWriteTreeLL`](../geo.lm2#L5292):**
 
 ```lm2
 geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)

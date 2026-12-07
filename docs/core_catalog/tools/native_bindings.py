@@ -16,6 +16,14 @@ from pathlib import Path
 import re
 
 import native_type_resolution as type_resolution
+import native_type_table as type_table
+
+
+readable_record = type_table.readable_record
+backend_requirement = type_table.backend_requirement
+library_type_definitions = type_table.library_definitions
+type_declaration_fields = type_table.declaration_fields
+lower_native_type_declarations = type_table.lower_native_type_declarations
 
 
 IDENT = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
@@ -367,7 +375,14 @@ def describe(entry, plan, project=None):
             aliases[alias["name"]] = alias
     except NativeDeclarationError as error:
         reasons.append("result: " + str(error))
-    return {"data": fields, "return": returned, "native_gate": "c." + symbol,
+    published = readable_record({
+        "component": entry["component"], "symbol": symbol, "native_header": header,
+        "targets": entry.get("targets", []), "source": entry.get("source", {}),
+        "data": fields, "return": returned, "native_aliases": list(aliases.values()),
+        "parameter_mapping": [{"name": field["name"], "c_type": field["c_type"]} for field in fields],
+    })
+    return {"data": published["data"], "return": published["return"],
+            "native_types": published["native_types"], "native_gate": "c." + symbol,
             "native_symbol": symbol, "native_header": header, "native_prototype": prototype, "aliases": list(aliases.values()),
             "native_return_source": returned_source or "",
             "native_implementation": implementation, "native_build_requirements": build_requirements,

@@ -4,6 +4,7 @@ C99Help_base_stroud_rule:
     []char: component "base:stroud_rule"
     []char: revision "2026-12-06"
     []char: adapterFile "math.lm2"
+    []char: typeSettings "../types/type_table.lmx"
     []char: nativeFile "native/base_stroud_rule.lmx"
     []char: methodGuide "help/base_stroud_rule.md#method-capi_2b4c9c5c84be171a"
     Brief:

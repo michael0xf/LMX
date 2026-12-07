@@ -10,8 +10,8 @@ Group: `document\binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2466) | MessagePack readers, writers, tags and trees. |
-| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7227) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
+| MPack | [Help](../../docs/core_catalog/bindings/archives_mpack.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L2566) | MessagePack readers, writers, tags and trees. |
+| Nanopb | [Help](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L7597) | Small Protocol Buffers encoder/decoder using generated message descriptors and bounded streams. |
 
 <a id="purpose-read"></a>
 ## Decoding and reading
@@ -26,11 +26,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_count`, `count`, `min_count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `substream` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095)
+- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423)
 
   Reads the start of a map, returning its element count.
 
-  **Call shape [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6095):**
+  **Call shape [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6423):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map(input_reader)
@@ -42,11 +42,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2695176d71d17b37).
 
-- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184)
+- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433)
 
   Reads the start of a map of the exact size given.
 
-  **Call shape [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4184):**
+  **Call shape [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4433):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_match(input_reader input_count)
@@ -58,11 +58,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ebcda0a4de06fc59).
 
-- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211)
+- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460)
 
   Reads the start of a map with a number of elements at most `max_count`, returning its element count.
 
-  **Call shape [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4211):**
+  **Call shape [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4460):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
@@ -74,14 +74,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a9c8835183203dd0).
 
-- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307)
+- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519)
 
   Reads a nil node or the start of a map with a number of elements at most max_count, returning whether a map was read and placing its number of key/value pairs in count.
 
   **Result:** `true` if a map was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4307):**
+  **Call shape [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4519):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
@@ -93,14 +93,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_83f1122d9b0e9f9f).
 
-- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564)
+- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192)
 
   Reads a nil node or the start of a map, returning whether a map was read and placing its number of key/value pairs in count.
 
   **Result:** `true` if a map was read successfully; `false` if nil was read
   or an error occurred.
 
-  **Call shape [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4564):**
+  **Call shape [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4192):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
@@ -112,11 +112,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e6daeed1dae0a129).
 
-- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266)
+- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542)
 
   Reads the start of a map with a number of elements in the given range, returning its element count.
 
-  **Call shape [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4266):**
+  **Call shape [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4542):**
 
   ```lm2
   document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
@@ -128,9 +128,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe34f26774ae497e).
 
-- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734)
+- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214)
 
-  **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7734):**
+  **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8214):**
 
   ```lm2
   document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
@@ -151,11 +151,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_value`, `min_value`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185)
+- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262)
 
   Reads a signed int.
 
-  **Call shape [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6185):**
+  **Call shape [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6262):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int(input_reader)
@@ -167,11 +167,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f2bf8284f9403728).
 
-- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850)
+- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724)
 
   Reads a signed integer, ensuring that it exactly matches the given value.
 
-  **Call shape [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3850):**
+  **Call shape [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3724):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_match(input_reader input_value)
@@ -183,11 +183,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a081dd9a25a06bbd).
 
-- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419)
+- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644)
 
   Reads an int, ensuring that it is at least zero and at most `max_value.`
 
-  **Call shape [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L4419):**
+  **Call shape [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3644):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
@@ -199,11 +199,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_25ec711bdab9964b).
 
-- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434)
+- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782)
 
   Reads a signed integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L4434):**
+  **Call shape [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3782):**
 
   ```lm2
   document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
@@ -215,11 +215,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_00ca852fbe767f76).
 
-- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909)
+- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903)
 
   Expects an unsigned integer map key between 0 and count-1, marking it as found in the given bool array and returning it.
 
-  **Call shape [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3909):**
+  **Call shape [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L3903):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
@@ -231,11 +231,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ffe428eb0d09b6d3).
 
-- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123)
+- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451)
 
   Reads a double as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
-  **Call shape [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6123):**
+  **Call shape [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6451):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_double(input_reader)
@@ -247,11 +247,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2d6645d0c452875a).
 
-- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101)
+- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429)
 
   Reads a float as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
-  **Call shape [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6101):**
+  **Call shape [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6429):**
 
   ```lm2
   document\binary\mpack\mpack_expect_raw_float(input_reader)
@@ -263,11 +263,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4c9af48cacde3dd).
 
-- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073)
+- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401)
 
   Reads a 16-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6073):**
+  **Call shape [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6401):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16(input_reader)
@@ -279,11 +279,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_09bab1f53ec43ac3).
 
-- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143)
+- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392)
 
   Reads a 16-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4143):**
+  **Call shape [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4392):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
@@ -295,11 +295,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_47fd46011a639476).
 
-- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158)
+- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407)
 
   Reads a 16-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4158):**
+  **Call shape [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4407):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
@@ -311,11 +311,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4bac13dc6229960b).
 
-- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113)
+- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441)
 
   Reads a 32-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6113):**
+  **Call shape [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6441):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32(input_reader)
@@ -327,11 +327,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_75d3b006576e23e5).
 
-- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223)
+- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472)
 
   Reads a 32-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4223):**
+  **Call shape [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4472):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
@@ -343,11 +343,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_84737ce81f332b69).
 
-- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280)
+- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556)
 
   Reads a 32-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4280):**
+  **Call shape [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4556):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
@@ -359,11 +359,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f72275830625a29c).
 
-- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129)
+- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457)
 
   Reads a 64-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6129):**
+  **Call shape [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6457):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64(input_reader)
@@ -375,11 +375,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a84ea7f7ebec7c62).
 
-- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320)
+- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569)
 
   Reads a 64-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4320):**
+  **Call shape [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4569):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
@@ -391,11 +391,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b750c55b3350c29e).
 
-- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346)
+- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595)
 
   Reads a 64-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4346):**
+  **Call shape [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4595):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
@@ -407,11 +407,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f7491fc550158fc5).
 
-- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139)
+- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467)
 
   Reads an 8-bit unsigned integer.
 
-  **Call shape [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6139):**
+  **Call shape [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6467):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8(input_reader)
@@ -423,11 +423,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d570d5884efe3c5d).
 
-- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359)
+- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608)
 
   Reads an 8-bit unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4359):**
+  **Call shape [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4608):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
@@ -439,11 +439,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_6403a3d0fc9843b4).
 
-- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374)
+- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623)
 
   Reads an 8-bit unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4374):**
+  **Call shape [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4623):**
 
   ```lm2
   document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
@@ -455,11 +455,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9054a6c98d5921b6).
 
-- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205)
+- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391)
 
   Reads an unsigned int.
 
-  **Call shape [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6205):**
+  **Call shape [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6391):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint(input_reader)
@@ -471,11 +471,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fc299a26c547ba2b).
 
-- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331)
+- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580)
 
   Reads an unsigned integer, ensuring that it exactly matches the given value.
 
-  **Call shape [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4331):**
+  **Call shape [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4580):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
@@ -487,11 +487,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_628b53b4d678f805).
 
-- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910)
+- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379)
 
   Reads an unsigned integer, ensuring that it is at most `max_value.`
 
-  **Call shape [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4910):**
+  **Call shape [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4379):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
@@ -503,11 +503,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02a4967853584783).
 
-- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925)
+- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638)
 
   Reads an unsigned integer, ensuring that it falls within the given range.
 
-  **Call shape [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4925):**
+  **Call shape [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4638):**
 
   ```lm2
   document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
@@ -519,9 +519,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9304db0c9d430523).
 
-- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625)
+- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600)
 
-  **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2625):**
+  **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2600):**
 
   ```lm2
   document\binary\mpack\mpack_load_double(input_p)
@@ -533,9 +533,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ac084f2e86f8c33d).
 
-- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634)
+- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609)
 
-  **Call shape [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2634):**
+  **Call shape [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2609):**
 
   ```lm2
   document\binary\mpack\mpack_load_float(input_p)
@@ -547,9 +547,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ad5b8b18ae7ae7).
 
-- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587)
+- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654)
 
-  **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2587):**
+  **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2654):**
 
   ```lm2
   document\binary\mpack\mpack_load_u16(input_p)
@@ -561,9 +561,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee5b3617036a9f8a).
 
-- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596)
+- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663)
 
-  **Call shape [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2596):**
+  **Call shape [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2663):**
 
   ```lm2
   document\binary\mpack\mpack_load_u32(input_p)
@@ -575,9 +575,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fabc9d138d370636).
 
-- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605)
+- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672)
 
-  **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2605):**
+  **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2672):**
 
   ```lm2
   document\binary\mpack\mpack_load_u64(input_p)
@@ -589,11 +589,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea2de03725d4048e).
 
-- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616)
+- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683)
 
   Helpers to perform unaligned network-endian loads and stores at arbitrary addresses. Byte-swapping builtins are used if they are available and if they improve performance.
 
-  **Call shape [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2616):**
+  **Call shape [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2683):**
 
   ```lm2
   document\binary\mpack\mpack_load_u8(input_p)
@@ -605,11 +605,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_64e6d84257f9a2fe).
 
-- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187)
+- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779)
 
   Deprecated.
 
-  **Call shape [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L3187):**
+  **Call shape [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2779):**
 
   ```lm2
   document\binary\mpack\mpack_print(input_data input_len)
@@ -621,11 +621,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5adc8578eaba33c6).
 
-- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268)
+- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860)
 
   Converts a blob of MessagePack to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
-  **Call shape [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3268):**
+  **Call shape [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L2860):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
@@ -637,11 +637,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_0dfc6ec159c6765e).
 
-- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237)
+- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3237):**
+  **Call shape [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L2829):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
@@ -653,11 +653,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e4ff647658d9177c).
 
-- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251)
+- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
-  **Call shape [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3251):**
+  **Call shape [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L2843):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
@@ -669,11 +669,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ec8e994b6b825516).
 
-- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194)
+- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
-  **Call shape [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L3194):**
+  **Call shape [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2786):**
 
   ```lm2
   document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
@@ -685,11 +685,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1f760cb728faa6ab).
 
-- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746)
+- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294)
 
   Converts the MessagePack contained in the given `FILE*` to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
-  **Call shape [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3746):**
+  **Call shape [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3294):**
 
   ```lm2
   document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
@@ -701,11 +701,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_de464fa28dbcde42).
 
-- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426)
+- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872)
 
   Decode a bool value in varint format.
 
-  **Call shape [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7426):**
+  **Call shape [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L7872):**
 
   ```lm2
   document\binary\nanopb\pb_decode_bool(input_stream input_dest)
@@ -717,11 +717,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d09f8c7bad46bb3c).
 
-- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526)
+- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846)
 
   Decode a double value into float variable.
 
-  **Call shape [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7526):**
+  **Call shape [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L7846):**
 
   ```lm2
   document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
@@ -733,11 +733,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_ec49aebf299e2229).
 
-- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439)
+- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859)
 
   Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
-  **Call shape [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7439):**
+  **Call shape [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L7859):**
 
   ```lm2
   document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
@@ -749,11 +749,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d9aadb871499d889).
 
-- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513)
+- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946)
 
   Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
 
-  **Call shape [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7513):**
+  **Call shape [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L7946):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint(input_stream input_dest)
@@ -765,11 +765,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_d4b0434a59cbbe38).
 
-- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500)
+- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933)
 
   Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
 
-  **Call shape [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7500):**
+  **Call shape [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L7933):**
 
   ```lm2
   document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
@@ -790,11 +790,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `substream`, `wire_type`, `eof` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999)
+- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531)
 
   Expects a string map key matching one of the strings in the given key list, marking it as found in the given bool array and returning its index.
 
-  **Call shape [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3999):**
+  **Call shape [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3531):**
 
   ```lm2
   document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
@@ -806,11 +806,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_728bef234dd6cd2e).
 
-- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257)
+- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519)
 
   Reads a nil, raising `mpack_error_type` if the value is not nil.
 
-  **Call shape [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6257):**
+  **Call shape [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6519):**
 
   ```lm2
   document\binary\mpack\mpack_expect_nil(input_reader)
@@ -822,11 +822,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e8b572be8ba15ca).
 
-- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107)
+- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435)
 
   Reads the start of a string, returning its size in bytes.
 
-  **Call shape [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6107):**
+  **Call shape [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6435):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str(input_reader)
@@ -838,11 +838,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_53a88264dfa354b5).
 
-- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593)
+- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946)
 
   Reads a string of at most the given size, writing it into the given buffer and returning its size in bytes.
 
-  **Call shape [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4593):**
+  **Call shape [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L3946):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
@@ -854,11 +854,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_af21388162d283a7).
 
-- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192)
+- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441)
 
   Reads the start of a string, raising an error if its length is not exactly the given number of bytes (not including any null-terminator.)
 
-  **Call shape [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4192):**
+  **Call shape [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4441):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_length(input_reader input_count)
@@ -870,11 +870,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b74af754eae42b81).
 
-- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981)
+- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599)
 
   Reads a string, ensuring it exactly matches the given string.
 
-  **Call shape [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3981):**
+  **Call shape [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3599):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
@@ -886,11 +886,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_bae4a17def543ac5).
 
-- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243)
+- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492)
 
   Reads the start of a string, raising an error if its length is not at most the given number of bytes (not including any null-terminator.)
 
-  **Call shape [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4243):**
+  **Call shape [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4492):**
 
   ```lm2
   document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
@@ -902,11 +902,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_566153917c9bf9ac).
 
-- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118)
+- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875)
 
   Reads a MessagePack object header (an MPack tag), expecting it to exactly match the given tag.
 
-  **Call shape [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4118):**
+  **Call shape [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L3875):**
 
   ```lm2
   document\binary\mpack\mpack_expect_tag(input_reader input_tag)
@@ -918,11 +918,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_5fa7a2d8d2b5f434).
 
-- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637)
+- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990)
 
   Reads a string into the given buffer, ensures it is a valid UTF-8 string without NUL characters, and adds a null-terminator at the end.
 
-  **Call shape [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4637):**
+  **Call shape [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L3990):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
@@ -934,11 +934,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fe8a49510e768682).
 
-- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836)
+- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it is valid UTF-8 with no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
-  **Call shape [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4836):**
+  **Call shape [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4305):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
@@ -950,11 +950,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_56d5a1ef07d611bb).
 
-- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047)
+- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345)
 
   Parses the next MessagePack object header (an MPack tag) without advancing the reader.
 
-  **Call shape [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6047):**
+  **Call shape [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6345):**
 
   ```lm2
   document\binary\mpack\mpack_peek_tag(input_reader)
@@ -966,11 +966,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_863d677abecce32f).
 
-- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663)
+- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016)
 
   Reads bytes from a string, binary blob or extension object, copying them into the given buffer.
 
-  **Call shape [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4663):**
+  **Call shape [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4016):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
@@ -982,11 +982,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_675fd5820161b808).
 
-- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801)
+- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270)
 
   Reads bytes from a string, binary blob or extension object, allocating storage for them and returning the allocated pointer.
 
-  **Call shape [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4801):**
+  **Call shape [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4270):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
@@ -998,11 +998,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a1ec6f051041eb91).
 
-- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864)
+- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333)
 
   This can optionally add a null-terminator, but it does not check whether the data contains null bytes. This must be done separately in a cstring read function (possibly as part of a UTF-8 check.)
 
-  **Call shape [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4864):**
+  **Call shape [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4333):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
@@ -1014,11 +1014,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a4699eac5684a223).
 
-- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763)
+- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206)
 
   Reads bytes from a string, binary blob or extension object in-place in the buffer. This can be used to avoid copying the data.
 
-  **Call shape [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4763):**
+  **Call shape [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4206):**
 
   ```lm2
   document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
@@ -1030,11 +1030,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_b39737ed81988f2d).
 
-- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697)
+- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050)
 
   Reads bytes from a string, ensures that the string contains no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
-  **Call shape [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4697):**
+  **Call shape [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4050):**
 
   ```lm2
   document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1046,11 +1046,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_9615a53f959fe922).
 
-- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680)
+- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033)
 
   Reads count bytes into p. Used when there are not enough bytes left in the buffer to satisfy a read.
 
-  **Call shape [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4680):**
+  **Call shape [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4033):**
 
   ```lm2
   document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
@@ -1062,11 +1062,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_41edf4a40ada7cae).
 
-- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053)
+- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351)
 
   Reads a MessagePack object header (an MPack tag.)
 
-  **Call shape [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6053):**
+  **Call shape [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6351):**
 
   ```lm2
   document\binary\mpack\mpack_read_tag(input_reader)
@@ -1078,11 +1078,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_927f3a2034dcf784).
 
-- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707)
+- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060)
 
   Reads bytes from a string, ensures that the string is valid UTF-8 with no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
-  **Call shape [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4707):**
+  **Call shape [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4060):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
@@ -1094,11 +1094,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_7bb9e3119a3a22ba).
 
-- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195)
+- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381)
 
   Returns the custom context for reader callbacks.
 
-  **Call shape [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6195):**
+  **Call shape [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6381):**
 
   ```lm2
   document\binary\mpack\mpack_reader_context(input_reader)
@@ -1110,11 +1110,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d54be581eb873cb0).
 
-- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021)
+- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319)
 
   Cleans up the MPack reader, ensuring that all compound elements have been completely read. Returns the final error state of the reader.
 
-  **Call shape [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6021):**
+  **Call shape [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6319):**
 
   ```lm2
   document\binary\mpack\mpack_reader_destroy(input_reader)
@@ -1126,9 +1126,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f0a8fe877c8a9bdb).
 
-- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743)
+- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250)
 
-  **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4743):**
+  **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4250):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
@@ -1140,11 +1140,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_455c9ae42eac5e70).
 
-- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446)
+- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915)
 
   Sets the custom pointer to pass to the reader callbacks, such as fill or teardown.
 
-  **Call shape [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4446):**
+  **Call shape [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L3915):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_context(input_reader input_context)
@@ -1156,9 +1156,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8e4db64feb283ff9).
 
-- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782)
+- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225)
 
-  **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4782):**
+  **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4225):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
@@ -1170,9 +1170,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4de283f9ad930ecc).
 
-- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788)
+- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231)
 
-  **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4788):**
+  **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4231):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
@@ -1184,11 +1184,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c31a2eef012734fe).
 
-- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750)
+- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257)
 
   Returns true if it's a good idea to read the given number of bytes in-place.
 
-  **Call shape [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4750):**
+  **Call shape [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4257):**
 
   ```lm2
   document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
@@ -1200,11 +1200,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c61408ee6c15329f).
 
-- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813)
+- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282)
 
   Skips bytes from the underlying stream. This is used only to skip the contents of a string, binary blob or extension object.
 
-  **Call shape [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4813):**
+  **Call shape [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4282):**
 
   ```lm2
   document\binary\mpack\mpack_skip_bytes(input_reader input_count)
@@ -1216,11 +1216,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_8a3379c356e9cefb).
 
-- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487)
+- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920)
 
   Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
 
-  **Call shape [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7487):**
+  **Call shape [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L7920):**
 
   ```lm2
   document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
@@ -1232,11 +1232,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_bc02e1b443fd3ecf).
 
-- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249)
+- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669)
 
   Create an input stream for reading from a memory buffer.
 
-  **Call shape [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7249):**
+  **Call shape [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7669):**
 
   ```lm2
   document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
@@ -1248,11 +1248,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_749724f6a09cbfc0).
 
-- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741)
+- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221)
 
   Make a limited-length substream for reading a PB_WT_STRING field.
 
-  **Call shape [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L7741):**
+  **Call shape [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8221):**
 
   ```lm2
   document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
@@ -1273,11 +1273,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063)
+- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361)
 
   Reads a timestamp.
 
-  **Call shape [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6063):**
+  **Call shape [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6361):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp(input_reader)
@@ -1289,11 +1289,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e1b2d28b4599b0a6).
 
-- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000)
+- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298)
 
   Reads a timestamp in seconds, truncating the nanoseconds (if any).
 
-  **Call shape [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6000):**
+  **Call shape [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6298):**
 
   ```lm2
   document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
@@ -1305,11 +1305,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_3fc710510143c7a5).
 
-- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263)
+- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525)
 
   Reads a boolean, raising `mpack_error_type` if its value is not `true.`
 
-  **Call shape [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6263):**
+  **Call shape [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6525):**
 
   ```lm2
   document\binary\mpack\mpack_expect_true(input_reader)
@@ -1321,11 +1321,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_79f2e7587c7af157).
 
-- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601)
+- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954)
 
   Reads a string into the given buffer, ensuring it is a valid UTF-8 string and returning its size in bytes.
 
-  **Call shape [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4601):**
+  **Call shape [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L3954):**
 
   ```lm2
   document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
@@ -1337,9 +1337,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_d6ca39c32a2b0212).
 
-- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551)
+- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618)
 
-  **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2551):**
+  **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2618):**
 
   ```lm2
   document\binary\mpack\mpack_load_i16(input_p)
@@ -1351,9 +1351,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ea1d35da5185199d).
 
-- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560)
+- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627)
 
-  **Call shape [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2560):**
+  **Call shape [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2627):**
 
   ```lm2
   document\binary\mpack\mpack_load_i32(input_p)
@@ -1365,9 +1365,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_81dc0dbe66d1c079).
 
-- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569)
+- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636)
 
-  **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2569):**
+  **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2636):**
 
   ```lm2
   document\binary\mpack\mpack_load_i64(input_p)
@@ -1379,9 +1379,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_807438a07dbf2212).
 
-- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578)
+- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645)
 
-  **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2578):**
+  **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2645):**
 
   ```lm2
   document\binary\mpack\mpack_load_i8(input_p)
@@ -1393,11 +1393,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_596d455ce88dd80c).
 
-- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672)
+- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025)
 
   Reads count bytes into p, deferring to mpack_read_native_straddle() if more bytes are needed than are available in the buffer.
 
-  **Call shape [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4672):**
+  **Call shape [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4025):**
 
   ```lm2
   document\binary\mpack\mpack_read_native(input_reader input_p input_count)
@@ -1409,11 +1409,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f6cc7b7f97944949).
 
-- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848)
+- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317)
 
   Reads a timestamp contained in an ext object of the given size, closing the ext type.
 
-  **Call shape [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4848):**
+  **Call shape [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4317):**
 
   ```lm2
   document\binary\mpack\mpack_read_timestamp(input_reader input_size)
@@ -1425,11 +1425,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_fdf53eb3fd9766f4).
 
-- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650)
+- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003)
 
   Reads bytes from a string, ensures that the string is valid UTF-8, and copies the bytes into the given buffer.
 
-  **Call shape [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4650):**
+  **Call shape [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4003):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
@@ -1441,11 +1441,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_cf8a083eca503f7d).
 
-- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771)
+- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214)
 
   Reads bytes from a string in-place in the buffer and ensures they are valid UTF-8. This can be used to avoid copying the data.
 
-  **Call shape [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4771):**
+  **Call shape [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4214):**
 
   ```lm2
   document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
@@ -1457,11 +1457,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ee785aa1eca1d1da).
 
-- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737)
+- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244)
 
   Ensures there are at least `count` bytes left in the data, raising an error and returning false if more data cannot be made available.
 
-  **Call shape [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4737):**
+  **Call shape [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4244):**
 
   ```lm2
   document\binary\mpack\mpack_reader_ensure(input_reader input_count)
@@ -1473,11 +1473,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_02d8d75f5a0de138).
 
-- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027)
+- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325)
 
   Queries the error state of the MPack reader.
 
-  **Call shape [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6027):**
+  **Call shape [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6325):**
 
   ```lm2
   document\binary\mpack\mpack_reader_error(input_reader)
@@ -1489,11 +1489,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_f54528396792673e).
 
-- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050)
+- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807)
 
   Places the reader in the given error state, calling the error callback if one is set.
 
-  **Call shape [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4050):**
+  **Call shape [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3807):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
@@ -1505,11 +1505,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a251d440ae43e8b5).
 
-- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039)
+- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796)
 
   Places the reader in the given error state if the given error is not mpack_ok, returning the resulting error state of the reader.
 
-  **Call shape [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L4039):**
+  **Call shape [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3796):**
 
   ```lm2
   document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
@@ -1521,11 +1521,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c5c353a24a8ce9ee).
 
-- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723)
+- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076)
 
   Initializes an MPack reader with the given buffer. The reader does not assume ownership of the buffer, but the buffer must be writeable if a fill function will be used to refill it.
 
-  **Call shape [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4723):**
+  **Call shape [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4076):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
@@ -1537,11 +1537,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2e6b4f7e3f7d3a65).
 
-- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968)
+- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586)
 
   Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The reader does not assume ownership of the data.
 
-  **Call shape [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3968):**
+  **Call shape [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3586):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
@@ -1553,11 +1553,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_e21b7ebab4e06978).
 
-- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058)
+- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815)
 
   Initializes an MPack reader directly into an error state. Use this if you are writing a wrapper to mpack_reader_init() which can fail its setup.
 
-  **Call shape [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L4058):**
+  **Call shape [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3815):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_error(input_reader input_error)
@@ -1569,11 +1569,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_1d1b2b0177d3cd17).
 
-- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946)
+- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506)
 
   Deprecated.
 
-  **Call shape [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3946):**
+  **Call shape [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3506):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
@@ -1585,11 +1585,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ddea6cdbba07c56b).
 
-- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953)
+- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513)
 
   Initializes an MPack reader that reads from a file.
 
-  **Call shape [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3953):**
+  **Call shape [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3513):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
@@ -1601,11 +1601,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_a09420e7a56f0e54).
 
-- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462)
+- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931)
 
   Initializes an MPack reader that reads from a libc FILE. This can be used to read from stdin, or from a file opened separately.
 
-  **Call shape [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4462):**
+  **Call shape [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L3931):**
 
   ```lm2
   document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
@@ -1617,13 +1617,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_eb42b1da50ca6f79).
 
-- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923)
+- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571)
 
   Returns bytes left in the reader's buffer.
 
   **Result:** The number of bytes remaining in the buffer.
 
-  **Call shape [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3923):**
+  **Call shape [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3571):**
 
   ```lm2
   document\binary\mpack\mpack_reader_remaining(input_reader input_data)
@@ -1635,11 +1635,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_2ecef6c77da38e70).
 
-- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070)
+- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827)
 
   Sets the error function to call when an error is flagged on the reader.
 
-  **Call shape [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L4070):**
+  **Call shape [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3827):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
@@ -1651,11 +1651,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_87144ef21b8a653b).
 
-- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082)
+- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839)
 
   Sets the fill function to refill the data buffer when it runs out of data.
 
-  **Call shape [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4082):**
+  **Call shape [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L3839):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
@@ -1667,11 +1667,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_03394e2272c173ed).
 
-- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094)
+- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851)
 
   Sets the skip function to discard bytes from the source stream.
 
-  **Call shape [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4094):**
+  **Call shape [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L3851):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
@@ -1683,11 +1683,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_c2ba0969be333332).
 
-- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106)
+- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863)
 
   Sets the teardown function to call when the reader is destroyed.
 
-  **Call shape [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4106):**
+  **Call shape [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L3863):**
 
   ```lm2
   document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
@@ -1699,9 +1699,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_4809df38bfd0bd91).
 
-- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032)
+- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330)
 
-  **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6032):**
+  **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6330):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_element(input_reader)
@@ -1713,9 +1713,9 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_ba9f4684e5afe6a4).
 
-- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037)
+- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335)
 
-  **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6037):**
+  **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6335):**
 
   ```lm2
   document\binary\mpack\mpack_reader_track_peek_element(input_reader)
@@ -1727,11 +1727,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_61a9de2112d48bf1).
 
-- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380)
+- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816)
 
   Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
 
-  **Call shape [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7380):**
+  **Call shape [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7816):**
 
   ```lm2
   document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
@@ -1743,11 +1743,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_eacca447bf380600).
 
-- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363)
+- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833)
 
   Extended version of pb_decode, with several options to control the decoding process:
 
-  **Call shape [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7363):**
+  **Call shape [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7833):**
 
   ```lm2
   document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
@@ -1759,11 +1759,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_fa118257211c9d67).
 
-- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406)
+- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792)
 
   Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
-  **Call shape [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7406):**
+  **Call shape [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7792):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
@@ -1775,11 +1775,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_442a0972c3731f98).
 
-- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413)
+- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799)
 
   Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
-  **Call shape [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7413):**
+  **Call shape [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7799):**
 
   ```lm2
   document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
@@ -1791,11 +1791,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_840a79ecd2f52735).
 
-- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455)
+- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888)
 
   Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
 
-  **Call shape [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7455):**
+  **Call shape [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L7888):**
 
   ```lm2
   document\binary\nanopb\pb_read(input_stream input_buf input_count)
@@ -1807,11 +1807,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_82670cb00e26698b).
 
-- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263)
+- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683)
 
   Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
 
-  **Call shape [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7263):**
+  **Call shape [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7683):**
 
   ```lm2
   document\binary\nanopb\pb_release(input_fields input_dest_struct)
@@ -1823,11 +1823,11 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_nanopb.md#method-capi_e214601120be9049).
 
-- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393)
+- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779)
 
   Skip the field payload data, given the wire type.
 
-  **Call shape [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7393):**
+  **Call shape [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7779):**
 
   ```lm2
   document\binary\nanopb\pb_skip_field(input_stream input_wire_type)

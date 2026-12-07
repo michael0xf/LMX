@@ -12,7 +12,7 @@ Associate an asynchronous resolver with an event base, configure DNS servers and
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L7762) | Portable event dispatch and buffered I/O. |
+| Libevent | [Help](../../docs/core_catalog/bindings/network_extra_libevent.help.lm2) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L9942) | Portable event dispatch and buffered I/O. |
 
 <a id="purpose-dns"></a>
 ## Name resolution
@@ -28,13 +28,13 @@ Settings control subsequent work; a callback connects an event to an application
 | `hosts_fname`, `filename`, `flags`, `domain`, `ndots`, `option`, `val` | Hosts_fname/filename selects hosts/resolv.conf. Domain extends the search list; ndots sets the dot threshold for search. Option/val supplies a setting; flags selects configuration sections to read. |
 | `fn`, `port`, `ai`, `err` | Fn sets the logging, random-byte, or query-ID callback according to the setter. Port/ai is the DNS server port or addrinfo to release; err is converted to a message. |
 
-- [`net\event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L8342)
+- [`net\event\bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L15710)
 
   Return the error code for the last failed DNS lookup attempt made by bufferevent_socket_connect_hostname().
 
   **Result:** DNS error code.
 
-  **Call shape [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L8342):**
+  **Call shape [`bufferevent_socket_get_dns_error`](../../docs/core_catalog/bindings/net.lm2#L15710):**
 
   ```lm2
   net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
@@ -46,11 +46,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efd64d25a278d60a).
 
-- [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L8674)
+- [`net\event\evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L16062)
 
   Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
 
-  **Call shape [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L8674):**
+  **Call shape [`evdns_base_clear_host_addresses`](../../docs/core_catalog/bindings/net.lm2#L16062):**
 
   ```lm2
   net\event\libevent\evdns_base_clear_host_addresses(input_base)
@@ -62,13 +62,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_006dd407b75d3f05).
 
-- [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L8650)
+- [`net\event\evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L16038)
 
   Remove all configured nameservers, and suspend all pending resolves.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L8650):**
+  **Call shape [`evdns_base_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L16038):**
 
   ```lm2
   net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
@@ -80,13 +80,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d945bf513b071b85).
 
-- [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8639)
+- [`net\event\evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16027)
 
   Obtain nameserver information using the Windows API.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8639):**
+  **Call shape [`evdns_base_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16027):**
 
   ```lm2
   net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
@@ -98,13 +98,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e1fe4c94a7706979).
 
-- [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8657)
+- [`net\event\evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16045)
 
   Get the number of configured nameservers.
 
   **Result:** the number of configured nameservers
 
-  **Call shape [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L8657):**
+  **Call shape [`evdns_base_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L16045):**
 
   ```lm2
   net\event\libevent\evdns_base_count_nameservers(input_base)
@@ -116,11 +116,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_34eb19bbe7fc2b7f).
 
-- [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L11220)
+- [`net\event\evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L13251)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
-  **Call shape [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L11220):**
+  **Call shape [`evdns_base_free`](../../docs/core_catalog/bindings/net.lm2#L13251):**
 
   ```lm2
   net\event\libevent\evdns_base_free(input_base input_fail_requests)
@@ -132,7 +132,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c3183154252f58f).
 
-- [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L11239)
+- [`net\event\evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L13287)
 
   Retrieve the address of the 'idx'th configured nameserver.
 
@@ -140,7 +140,7 @@ Settings control subsequent work; a callback connects an event to an application
   -1 if idx is greater than the number of configured nameservers, or a
   value greater than 'len' if len was not high enough.
 
-  **Call shape [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L11239):**
+  **Call shape [`evdns_base_get_nameserver_addr`](../../docs/core_catalog/bindings/net.lm2#L13287):**
 
   ```lm2
   net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
@@ -152,11 +152,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5cc04eb8f8ad92bb).
 
-- [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L11086)
+- [`net\event\evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L13145)
 
   Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
 
-  **Call shape [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L11086):**
+  **Call shape [`evdns_base_load_hosts`](../../docs/core_catalog/bindings/net.lm2#L13145):**
 
   ```lm2
   net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
@@ -168,13 +168,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4fade54cf054025b).
 
-- [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L11050)
+- [`net\event\evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L13370)
 
   Add a nameserver.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L11050):**
+  **Call shape [`evdns_base_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L13370):**
 
   ```lm2
   net\event\libevent\evdns_base_nameserver_add(input_base input_address)
@@ -186,13 +186,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cf5d9cd26e0346cc).
 
-- [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L11099)
+- [`net\event\evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L13158)
 
   Add a nameserver by string address.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L11099):**
+  **Call shape [`evdns_base_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L13158):**
 
   ```lm2
   net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
@@ -204,11 +204,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3824488bd37c7c83).
 
-- [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L11024)
+- [`net\event\evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L13344)
 
   Add a nameserver by sockaddr.
 
-  **Call shape [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L11024):**
+  **Call shape [`evdns_base_nameserver_sockaddr_add`](../../docs/core_catalog/bindings/net.lm2#L13344):**
 
   ```lm2
   net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
@@ -220,13 +220,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7f24a65f8ff2e9d7).
 
-- [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L11858)
+- [`net\event\evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L13727)
 
   Initialize the asynchronous DNS library.
 
   **Result:** evdns_base object if successful, or NULL if an error occurred.
 
-  **Call shape [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L11858):**
+  **Call shape [`evdns_base_new`](../../docs/core_catalog/bindings/net.lm2#L13727):**
 
   ```lm2
   net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
@@ -238,14 +238,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1bcfab65d6580d34).
 
-- [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11256)
+- [`net\event\evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13268)
 
   Parse a resolv.conf file.
 
   **Result:** 0 if successful, or various positive error codes if an error
   occurred (see above)
 
-  **Call shape [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11256):**
+  **Call shape [`evdns_base_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13268):**
 
   ```lm2
   net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
@@ -257,13 +257,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ab972531dc51df6).
 
-- [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L8664)
+- [`net\event\evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L16052)
 
   Resume normal operation and continue any suspended resolve requests.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L8664):**
+  **Call shape [`evdns_base_resume`](../../docs/core_catalog/bindings/net.lm2#L16052):**
 
   ```lm2
   net\event\libevent\evdns_base_resume(input_base)
@@ -275,11 +275,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b924d11610d13b9).
 
-- [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L11074)
+- [`net\event\evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L13133)
 
   Add a domain to the list of search domains
 
-  **Call shape [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L11074):**
+  **Call shape [`evdns_base_search_add`](../../docs/core_catalog/bindings/net.lm2#L13133):**
 
   ```lm2
   net\event\libevent\evdns_base_search_add(input_base input_domain)
@@ -291,11 +291,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_46bd7f292c672611).
 
-- [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L8680)
+- [`net\event\evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L16068)
 
   Clear the list of search domains.
 
-  **Call shape [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L8680):**
+  **Call shape [`evdns_base_search_clear`](../../docs/core_catalog/bindings/net.lm2#L16068):**
 
   ```lm2
   net\event\libevent\evdns_base_search_clear(input_base)
@@ -307,11 +307,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f0510649d1dafadd).
 
-- [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L11062)
+- [`net\event\evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L13238)
 
   Set the 'ndots' parameter for searches.
 
-  **Call shape [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L11062):**
+  **Call shape [`evdns_base_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L13238):**
 
   ```lm2
   net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
@@ -323,13 +323,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9cdd4c5d977a792).
 
-- [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L11167)
+- [`net\event\evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L13174)
 
   Set the value of a configuration option.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L11167):**
+  **Call shape [`evdns_base_set_option`](../../docs/core_catalog/bindings/net.lm2#L13174):**
 
   ```lm2
   net\event\libevent\evdns_base_set_option(input_base input_option input_val)
@@ -341,13 +341,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a4c06117174516a3).
 
-- [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L13364)
+- [`net\event\evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15155)
 
   Remove all configured nameservers, and suspend all pending resolves.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L13364):**
+  **Call shape [`evdns_clear_nameservers_and_suspend`](../../docs/core_catalog/bindings/net.lm2#L15155):**
 
   ```lm2
   net\event\libevent\evdns_clear_nameservers_and_suspend()
@@ -359,11 +359,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3380e5269ae40c3e).
 
-- [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L8701)
+- [`net\event\evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L16089)
 
   Close down a DNS server port, and free associated structures.
 
-  **Call shape [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L8701):**
+  **Call shape [`evdns_close_server_port`](../../docs/core_catalog/bindings/net.lm2#L16089):**
 
   ```lm2
   net\event\libevent\evdns_close_server_port(input_port)
@@ -375,9 +375,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_039eb0cadd5352fe).
 
-- [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369)
+- [`net\event\evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15160)
 
-  **Call shape [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13369):**
+  **Call shape [`evdns_config_windows_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15160):**
 
   ```lm2
   net\event\libevent\evdns_config_windows_nameservers()
@@ -389,13 +389,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee87eee98a881e67).
 
-- [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13376)
+- [`net\event\evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15167)
 
   Get the number of configured nameservers.
 
   **Result:** the number of configured nameservers
 
-  **Call shape [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L13376):**
+  **Call shape [`evdns_count_nameservers`](../../docs/core_catalog/bindings/net.lm2#L15167):**
 
   ```lm2
   net\event\libevent\evdns_count_nameservers()
@@ -407,13 +407,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_de13133b74486fb3).
 
-- [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L9275)
+- [`net\event\evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L11131)
 
   Convert a DNS error code to a string.
 
   **Result:** a string containing an explanation of the error code
 
-  **Call shape [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L9275):**
+  **Call shape [`evdns_err_to_string`](../../docs/core_catalog/bindings/net.lm2#L11131):**
 
   ```lm2
   net\event\libevent\evdns_err_to_string(input_err)
@@ -425,11 +425,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8cfa2f49ac4f6674).
 
-- [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L13302)
+- [`net\event\evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L15238)
 
   Return the global evdns_base created by event_init() and used by the other deprecated functions.
 
-  **Call shape [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L13302):**
+  **Call shape [`evdns_get_global_base`](../../docs/core_catalog/bindings/net.lm2#L15238):**
 
   ```lm2
   net\event\libevent\evdns_get_global_base()
@@ -441,13 +441,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c28b906639162a8c).
 
-- [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L13383)
+- [`net\event\evdns_init`](../../docs/core_catalog/bindings/net.lm2#L15174)
 
   Initialize the asynchronous DNS library.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L13383):**
+  **Call shape [`evdns_init`](../../docs/core_catalog/bindings/net.lm2#L15174):**
 
   ```lm2
   net\event\libevent\evdns_init()
@@ -459,13 +459,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed1be4a534686786).
 
-- [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L9224)
+- [`net\event\evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L16972)
 
   Add a nameserver.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L9224):**
+  **Call shape [`evdns_nameserver_add`](../../docs/core_catalog/bindings/net.lm2#L16972):**
 
   ```lm2
   net\event\libevent\evdns_nameserver_add(input_address)
@@ -477,13 +477,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0a8e0a2dc3c013b7).
 
-- [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L7911)
+- [`net\event\evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L10012)
 
   Add a nameserver.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L7911):**
+  **Call shape [`evdns_nameserver_ip_add`](../../docs/core_catalog/bindings/net.lm2#L10012):**
 
   ```lm2
   net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
@@ -495,14 +495,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_85c60de4273b12f6).
 
-- [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13039)
+- [`net\event\evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11475)
 
   Parse a resolv.conf file.
 
   **Result:** 0 if successful, or various positive error codes if an error
   occurred (see above)
 
-  **Call shape [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L13039):**
+  **Call shape [`evdns_resolv_conf_parse`](../../docs/core_catalog/bindings/net.lm2#L11475):**
 
   ```lm2
   net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
@@ -514,13 +514,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b64b653ea7facd00).
 
-- [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L13390)
+- [`net\event\evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L15181)
 
   Resume normal operation and continue any suspended resolve requests.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L13390):**
+  **Call shape [`evdns_resume`](../../docs/core_catalog/bindings/net.lm2#L15181):**
 
   ```lm2
   net\event\libevent\evdns_resume()
@@ -532,11 +532,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_981755167c6bbbd1).
 
-- [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L7889)
+- [`net\event\evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9990)
 
   Add a domain to the list of search domains
 
-  **Call shape [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L7889):**
+  **Call shape [`evdns_search_add`](../../docs/core_catalog/bindings/net.lm2#L9990):**
 
   ```lm2
   net\event\libevent\evdns_search_add(input_domain)
@@ -548,11 +548,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb6a83188878671b).
 
-- [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L13453)
+- [`net\event\evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15309)
 
   Clear the list of search domains.
 
-  **Call shape [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L13453):**
+  **Call shape [`evdns_search_clear`](../../docs/core_catalog/bindings/net.lm2#L15309):**
 
   ```lm2
   net\event\libevent\evdns_search_clear()
@@ -564,11 +564,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_afe93db6ce0b69e1).
 
-- [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L7970)
+- [`net\event\evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10071)
 
   Set the 'ndots' parameter for searches.
 
-  **Call shape [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L7970):**
+  **Call shape [`evdns_search_ndots_set`](../../docs/core_catalog/bindings/net.lm2#L10071):**
 
   ```lm2
   net\event\libevent\evdns_search_ndots_set(input_ndots)
@@ -580,11 +580,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f2e3f52ddc9703a3).
 
-- [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L7783)
+- [`net\event\evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10504)
 
   Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
 
-  **Call shape [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L7783):**
+  **Call shape [`evdns_set_log_fn`](../../docs/core_catalog/bindings/net.lm2#L10504):**
 
   ```lm2
   net\event\libevent\evdns_set_log_fn(input_fn)
@@ -596,13 +596,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_14a2f8295f36de73).
 
-- [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L9440)
+- [`net\event\evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L11172)
 
   Set the value of a configuration option.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L9440):**
+  **Call shape [`evdns_set_option`](../../docs/core_catalog/bindings/net.lm2#L11172):**
 
   ```lm2
   net\event\libevent\evdns_set_option(input_option input_val input_flags)
@@ -614,11 +614,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7bc999be1e9ea6bd).
 
-- [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L9247)
+- [`net\event\evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10546)
 
   Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
 
-  **Call shape [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L9247):**
+  **Call shape [`evdns_set_random_bytes_fn`](../../docs/core_catalog/bindings/net.lm2#L10546):**
 
   ```lm2
   net\event\libevent\evdns_set_random_bytes_fn(input_fn)
@@ -630,11 +630,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e681641ccf39b6aa).
 
-- [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L7879)
+- [`net\event\evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10568)
 
   Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
 
-  **Call shape [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L7879):**
+  **Call shape [`evdns_set_transaction_id_fn`](../../docs/core_catalog/bindings/net.lm2#L10568):**
 
   ```lm2
   net\event\libevent\evdns_set_transaction_id_fn(input_fn)
@@ -646,11 +646,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95dccda8052e2146).
 
-- [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9300)
+- [`net\event\evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L11156)
 
   Shut down the asynchronous DNS resolver and terminate all active requests.
 
-  **Call shape [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L9300):**
+  **Call shape [`evdns_shutdown`](../../docs/core_catalog/bindings/net.lm2#L11156):**
 
   ```lm2
   net\event\libevent\evdns_shutdown(input_fail_requests)
@@ -662,11 +662,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b761cb3f5bd608a4).
 
-- [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9202)
+- [`net\event\evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16590)
 
   Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
 
-  **Call shape [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9202):**
+  **Call shape [`evutil_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L16590):**
 
   ```lm2
   net\event\libevent\evutil_freeaddrinfo(input_ai)
@@ -689,11 +689,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 | `section`, `type`, `dns_class`, `datalen`, `is_name`, `data` | Add_reply selects the record section, type, and class; data contains datalen bytes or a DNS name when is_name is set. |
 | `sa`, `addr_len`, `err` | Get_requesting_addr writes the sender address into sa with addr_len-byte capacity. Respond sends the response with DNS result code err. |
 
-- [`net\event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L9358)
+- [`net\event\evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L11442)
 
   As evdns_server_new_with_base.
 
-  **Call shape [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L9358):**
+  **Call shape [`evdns_add_server_port`](../../docs/core_catalog/bindings/net.lm2#L11442):**
 
   ```lm2
   net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
@@ -705,14 +705,14 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fa483fc2c17b195).
 
-- [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L11587)
+- [`net\event\evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L13605)
 
   Create a new DNS server port.
 
   **Result:** an evdns_server_port structure for this server port or NULL if
   an error occurred.
 
-  **Call shape [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L11587):**
+  **Call shape [`evdns_add_server_port_with_base`](../../docs/core_catalog/bindings/net.lm2#L13605):**
 
   ```lm2
   net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
@@ -724,11 +724,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_799f57d505f061f5).
 
-- [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L11316)
+- [`net\event\evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L13406)
 
   exported function
 
-  **Call shape [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L11316):**
+  **Call shape [`evdns_server_request_add_a_reply`](../../docs/core_catalog/bindings/net.lm2#L13406):**
 
   ```lm2
   net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
@@ -740,11 +740,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_381cc6042d1846c0).
 
-- [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L11326)
+- [`net\event\evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L13416)
 
   exported function
 
-  **Call shape [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L11326):**
+  **Call shape [`evdns_server_request_add_aaaa_reply`](../../docs/core_catalog/bindings/net.lm2#L13416):**
 
   ```lm2
   net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
@@ -756,11 +756,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2e5760c67a7bafc9).
 
-- [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L11297)
+- [`net\event\evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L13387)
 
   exported function
 
-  **Call shape [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L11297):**
+  **Call shape [`evdns_server_request_add_cname_reply`](../../docs/core_catalog/bindings/net.lm2#L13387):**
 
   ```lm2
   net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
@@ -772,11 +772,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b81c8bbe519985c0).
 
-- [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L11387)
+- [`net\event\evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L13486)
 
   exported function
 
-  **Call shape [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L11387):**
+  **Call shape [`evdns_server_request_add_ptr_reply`](../../docs/core_catalog/bindings/net.lm2#L13486):**
 
   ```lm2
   net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
@@ -788,11 +788,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_66b6066da8cddcab).
 
-- [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L11353)
+- [`net\event\evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L13467)
 
   Functions to add an answer to an in-progress DNS reply.
 
-  **Call shape [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L11353):**
+  **Call shape [`evdns_server_request_add_reply`](../../docs/core_catalog/bindings/net.lm2#L13467):**
 
   ```lm2
   net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
@@ -804,11 +804,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43ea2308600523bd).
 
-- [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L8712)
+- [`net\event\evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L16100)
 
   Free a DNS request without sending back a reply.
 
-  **Call shape [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L8712):**
+  **Call shape [`evdns_server_request_drop`](../../docs/core_catalog/bindings/net.lm2#L16100):**
 
   ```lm2
   net\event\libevent\evdns_server_request_drop(input_req)
@@ -820,11 +820,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac091d22e584d78b).
 
-- [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L11368)
+- [`net\event\evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L13501)
 
   Get the address that made a DNS request.
 
-  **Call shape [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L11368):**
+  **Call shape [`evdns_server_request_get_requesting_addr`](../../docs/core_catalog/bindings/net.lm2#L13501):**
 
   ```lm2
   net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
@@ -836,11 +836,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0cbbb6b3e89a932b).
 
-- [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L11269)
+- [`net\event\evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L13429)
 
   Send back a response to a DNS request, and free the request structure.
 
-  **Call shape [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L11269):**
+  **Call shape [`evdns_server_request_respond`](../../docs/core_catalog/bindings/net.lm2#L13429):**
 
   ```lm2
   net\event\libevent\evdns_server_request_respond(input_req input_err)
@@ -852,11 +852,11 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1a786dcc153bc7a).
 
-- [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11280)
+- [`net\event\evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13440)
 
   Sets some flags in a reply we're building. Allows setting of the AA or RD flags
 
-  **Call shape [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11280):**
+  **Call shape [`evdns_server_request_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13440):**
 
   ```lm2
   net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
@@ -877,13 +877,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 | `base`, `dns_base`, `name`, `in`, `nodename`, `servname`, `hints_in`, `flags` | Base/dns_base selects the resolver. Name/nodename and servname supplies the name/service; in is the reverse-lookup address. Hints_in constrains address family/type; flags controls resolution. |
 | `callback`, `ptr`, `cb`, `arg`, `res`, `req` | Asynchronous callback/cb receives the result with ptr/arg. Evutil_getaddrinfo returns the list through res. Req is the request handle to cancel. |
 
-- [`net\event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11119)
+- [`net\event\evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L13215)
 
   Lookup an A record for a given name.
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11119):**
+  **Call shape [`evdns_base_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L13215):**
 
   ```lm2
   net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
@@ -895,13 +895,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02cc02a7111188e2).
 
-- [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11130)
+- [`net\event\evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13226)
 
   Lookup an AAAA record for a given name.
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11130):**
+  **Call shape [`evdns_base_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13226):**
 
   ```lm2
   net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
@@ -913,13 +913,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fbac7dc5f8b88385).
 
-- [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11187)
+- [`net\event\evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L13327)
 
   Lookup a PTR record for a given IP address.
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11187):**
+  **Call shape [`evdns_base_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L13327):**
 
   ```lm2
   net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
@@ -931,13 +931,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8eddfd2058a04b44).
 
-- [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11207)
+- [`net\event\evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13307)
 
   Lookup a PTR record for a given IPv6 address.
 
   **Result:** an evdns_request object if successful, or NULL if an error occurred.
 
-  **Call shape [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11207):**
+  **Call shape [`evdns_base_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L13307):**
 
   ```lm2
   net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
@@ -949,11 +949,11 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_225bcf2b3c13c06d).
 
-- [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L11036)
+- [`net\event\evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L13356)
 
   Cancels a pending DNS resolution request.
 
-  **Call shape [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L11036):**
+  **Call shape [`evdns_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L13356):**
 
   ```lm2
   net\event\libevent\evdns_cancel_request(input_base input_req)
@@ -965,11 +965,11 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_54500d07803e88fa).
 
-- [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11151)
+- [`net\event\evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L13195)
 
   Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
 
-  **Call shape [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11151):**
+  **Call shape [`evdns_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L13195):**
 
   ```lm2
   net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
@@ -981,11 +981,11 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cce549c09fbf80d3).
 
-- [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L8691)
+- [`net\event\evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L16079)
 
   Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
 
-  **Call shape [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L8691):**
+  **Call shape [`evdns_getaddrinfo_cancel`](../../docs/core_catalog/bindings/net.lm2#L16079):**
 
   ```lm2
   net\event\libevent\evdns_getaddrinfo_cancel(input_req)
@@ -997,13 +997,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3b87e7b31e4110b3).
 
-- [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L9510)
+- [`net\event\evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11267)
 
   Lookup an A record for a given name.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L9510):**
+  **Call shape [`evdns_resolve_ipv4`](../../docs/core_catalog/bindings/net.lm2#L11267):**
 
   ```lm2
   net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
@@ -1015,13 +1015,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_040544eb9f3899d0).
 
-- [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9520)
+- [`net\event\evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11277)
 
   Lookup an AAAA record for a given name.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9520):**
+  **Call shape [`evdns_resolve_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11277):**
 
   ```lm2
   net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
@@ -1033,13 +1033,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a3d05a8394a85c).
 
-- [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L9666)
+- [`net\event\evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11780)
 
   Lookup a PTR record for a given IP address.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L9666):**
+  **Call shape [`evdns_resolve_reverse`](../../docs/core_catalog/bindings/net.lm2#L11780):**
 
   ```lm2
   net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
@@ -1051,13 +1051,13 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01dc36860f7d1a5b).
 
-- [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9648)
+- [`net\event\evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11762)
 
   Lookup a PTR record for a given IPv6 address.
 
   **Result:** 0 if successful, or -1 if an error occurred
 
-  **Call shape [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L9648):**
+  **Call shape [`evdns_resolve_reverse_ipv6`](../../docs/core_catalog/bindings/net.lm2#L11762):**
 
   ```lm2
   net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
@@ -1069,11 +1069,11 @@ A query retains the record type and callback; cancellation ends its pending resu
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9fb0ad58aaf8746d).
 
-- [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9457)
+- [`net\event\evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11189)
 
   This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
 
-  **Call shape [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L9457):**
+  **Call shape [`evutil_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L11189):**
 
   ```lm2
   net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)

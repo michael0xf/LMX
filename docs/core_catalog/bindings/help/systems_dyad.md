@@ -13,9 +13,9 @@ Arguments are followed by source-derived usage, results and examples. Call shape
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
-| `callback` | `c.dyad_Callback` | — |
+| `callback` | `dyad_Callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -44,7 +44,7 @@ static void onError(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_addListener`](../net.lm2#L6269):**
+**Call shape [`dyad_addListener`](../net.lm2#L8049):**
 
 ```lm2
 net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
@@ -64,7 +64,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `func` | `c.dyad_PanicCallback` | — |
+| `func` | `dyad_PanicCallback` | — |
+
+**LMX result type:** `dyad_PanicCallback`.
 
 ```c
 dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
@@ -72,7 +74,7 @@ dyad_PanicCallback dyad_atPanic ( dyad_PanicCallback func )
 
 **Native result:** `dyad_PanicCallback`.
 
-**Call shape [`dyad_atPanic`](../net.lm2#L6141):**
+**Call shape [`dyad_atPanic`](../net.lm2#L7915):**
 
 ```lm2
 net\dyad\dyad_atPanic(input_func)
@@ -92,7 +94,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 
 ```c
 void dyad_close ( dyad_Stream * stream )
@@ -100,7 +102,7 @@ void dyad_close ( dyad_Stream * stream )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_close`](../net.lm2#L6378):**
+**Call shape [`dyad_close`](../net.lm2#L8158):**
 
 ```lm2
 net\dyad\dyad_close(input_stream)
@@ -120,9 +122,11 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_connect ( dyad_Stream * stream , const char * host , int port )
@@ -130,7 +134,7 @@ int dyad_connect ( dyad_Stream * stream , const char * host , int port )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_connect`](../net.lm2#L6182):**
+**Call shape [`dyad_connect`](../net.lm2#L7949):**
 
 ```lm2
 net\dyad\dyad_connect(input_stream input_host input_port)
@@ -150,7 +154,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 
 ```c
 void dyad_end ( dyad_Stream * stream )
@@ -178,7 +182,7 @@ static void onAccept(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape [`dyad_end`](../net.lm2#L6383):**
+**Call shape [`dyad_end`](../net.lm2#L8163):**
 
 ```lm2
 net\dyad\dyad_end(input_stream)
@@ -198,7 +202,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `const_char_ptr`.
 
 ```c
 const char * dyad_getAddress ( dyad_Stream * stream )
@@ -226,7 +232,7 @@ static void onLine(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape [`dyad_getAddress`](../net.lm2#L6346):**
+**Call shape [`dyad_getAddress`](../net.lm2#L8117):**
 
 ```lm2
 net\dyad\dyad_getAddress(input_stream)
@@ -246,7 +252,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_getBytesReceived ( dyad_Stream * stream )
@@ -254,7 +262,7 @@ int dyad_getBytesReceived ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getBytesReceived`](../net.lm2#L6355):**
+**Call shape [`dyad_getBytesReceived`](../net.lm2#L8135):**
 
 ```lm2
 net\dyad\dyad_getBytesReceived(input_stream)
@@ -274,7 +282,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_getBytesSent ( dyad_Stream * stream )
@@ -282,7 +292,7 @@ int dyad_getBytesSent ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getBytesSent`](../net.lm2#L6360):**
+**Call shape [`dyad_getBytesSent`](../net.lm2#L8140):**
 
 ```lm2
 net\dyad\dyad_getBytesSent(input_stream)
@@ -302,7 +312,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_getPort ( dyad_Stream * stream )
@@ -330,7 +342,7 @@ static void onError(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; запросы к /, /date, /count или /ip.
 
-**Call shape [`dyad_getPort`](../net.lm2#L6365):**
+**Call shape [`dyad_getPort`](../net.lm2#L8145):**
 
 ```lm2
 net\dyad\dyad_getPort(input_stream)
@@ -350,7 +362,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `dyad_Socket`.
 
 ```c
 dyad_Socket dyad_getSocket ( dyad_Stream * stream )
@@ -358,7 +372,7 @@ dyad_Socket dyad_getSocket ( dyad_Stream * stream )
 
 **Native result:** `dyad_Socket`.
 
-**Call shape [`dyad_getSocket`](../net.lm2#L6337):**
+**Call shape [`dyad_getSocket`](../net.lm2#L8126):**
 
 ```lm2
 net\dyad\dyad_getSocket(input_stream)
@@ -378,7 +392,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_getState ( dyad_Stream * stream )
@@ -386,7 +402,7 @@ int dyad_getState ( dyad_Stream * stream )
 
 **Native result:** `int`.
 
-**Call shape [`dyad_getState`](../net.lm2#L6370):**
+**Call shape [`dyad_getState`](../net.lm2#L8150):**
 
 ```lm2
 net\dyad\dyad_getState(input_stream)
@@ -405,6 +421,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_getStreamCount ( void )
@@ -430,7 +448,7 @@ int dyad_getStreamCount ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_getStreamCount`](../net.lm2#L6302):**
+**Call shape [`dyad_getStreamCount`](../net.lm2#L8082):**
 
 ```lm2
 net\dyad\dyad_getStreamCount()
@@ -450,13 +468,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `double`.
+
 ```c
 double dyad_getTime ( void )
 ```
 
 **Native result:** `double`.
 
-**Call shape [`dyad_getTime`](../net.lm2#L6294):**
+**Call shape [`dyad_getTime`](../net.lm2#L8074):**
 
 ```lm2
 net\dyad\dyad_getTime()
@@ -476,13 +496,15 @@ The retained source has no individual prose comment for this declaration. The si
 
 No arguments.
 
+**LMX result type:** `const_char_ptr`.
+
 ```c
 const char * dyad_getVersion ( void )
 ```
 
 **Native result:** `const char *`.
 
-**Call shape [`dyad_getVersion`](../net.lm2#L6286):**
+**Call shape [`dyad_getVersion`](../net.lm2#L8066):**
 
 ```lm2
 net\dyad\dyad_getVersion()
@@ -528,7 +550,7 @@ int main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_init`](../net.lm2#L6317):**
+**Call shape [`dyad_init`](../net.lm2#L8097):**
 
 ```lm2
 net\dyad\dyad_init()
@@ -548,8 +570,10 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `port` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_listen ( dyad_Stream * stream , int port )
@@ -577,7 +601,7 @@ int dyad_listen ( dyad_Stream * stream , int port )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_listen`](../net.lm2#L6254):**
+**Call shape [`dyad_listen`](../net.lm2#L8034):**
 
 ```lm2
 net\dyad\dyad_listen(input_stream input_port)
@@ -597,10 +621,12 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `host` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `host` | `const_char_ptr` | — |
 | `port` | `int` | — |
 | `backlog` | `int` | — |
+
+**LMX result type:** `int`.
 
 ```c
 int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int backlog )
@@ -608,7 +634,7 @@ int dyad_listenEx ( dyad_Stream * stream , const char * host , int port , int ba
 
 **Native result:** `int`.
 
-**Call shape [`dyad_listenEx`](../net.lm2#L6198):**
+**Call shape [`dyad_listenEx`](../net.lm2#L7965):**
 
 ```lm2
 net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
@@ -627,6 +653,8 @@ The retained source has no individual prose comment for this declaration. The si
 ### Arguments
 
 No arguments.
+
+**LMX result type:** `@dyad_Stream`.
 
 ```c
 dyad_Stream * dyad_newStream ( void )
@@ -654,7 +682,7 @@ int main(void) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_newStream`](../net.lm2#L6310):**
+**Call shape [`dyad_newStream`](../net.lm2#L8090):**
 
 ```lm2
 net\dyad\dyad_newStream()
@@ -674,7 +702,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
 
 ```c
@@ -683,7 +711,7 @@ void dyad_removeAllListeners ( dyad_Stream * stream , int event )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_removeAllListeners`](../net.lm2#L6233):**
+**Call shape [`dyad_removeAllListeners`](../net.lm2#L8013):**
 
 ```lm2
 net\dyad\dyad_removeAllListeners(input_stream input_event)
@@ -703,9 +731,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `event` | `int` | — |
-| `callback` | `c.dyad_Callback` | — |
+| `callback` | `dyad_Callback` | — |
 | `udata` | `@` | — |
 
 ```c
@@ -714,7 +742,7 @@ void dyad_removeListener ( dyad_Stream * stream , int event , dyad_Callback call
 
 **Native result:** `void`.
 
-**Call shape [`dyad_removeListener`](../net.lm2#L6277):**
+**Call shape [`dyad_removeListener`](../net.lm2#L8057):**
 
 ```lm2
 net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
@@ -734,7 +762,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `opt` | `int` | — |
 
 ```c
@@ -743,7 +771,7 @@ void dyad_setNoDelay ( dyad_Stream * stream , int opt )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setNoDelay`](../net.lm2#L6243):**
+**Call shape [`dyad_setNoDelay`](../net.lm2#L8023):**
 
 ```lm2
 net\dyad\dyad_setNoDelay(input_stream input_opt)
@@ -771,7 +799,7 @@ void dyad_setTickInterval ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setTickInterval`](../net.lm2#L6150):**
+**Call shape [`dyad_setTickInterval`](../net.lm2#L7880):**
 
 ```lm2
 net\dyad\dyad_setTickInterval(input_seconds)
@@ -791,7 +819,7 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
+| `stream` | `@dyad_Stream` | — |
 | `seconds` | `double` | — |
 
 ```c
@@ -800,7 +828,7 @@ void dyad_setTimeout ( dyad_Stream * stream , double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setTimeout`](../net.lm2#L6222):**
+**Call shape [`dyad_setTimeout`](../net.lm2#L8002):**
 
 ```lm2
 net\dyad\dyad_setTimeout(input_stream input_seconds)
@@ -828,7 +856,7 @@ void dyad_setUpdateTimeout ( double seconds )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_setUpdateTimeout`](../net.lm2#L6155):**
+**Call shape [`dyad_setUpdateTimeout`](../net.lm2#L7885):**
 
 ```lm2
 net\dyad\dyad_setUpdateTimeout(input_seconds)
@@ -854,7 +882,7 @@ void dyad_shutdown ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_shutdown`](../net.lm2#L6322):**
+**Call shape [`dyad_shutdown`](../net.lm2#L8102):**
 
 ```lm2
 net\dyad\dyad_shutdown()
@@ -897,7 +925,7 @@ void dyad_update ( void )
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_update`](../net.lm2#L6327):**
+**Call shape [`dyad_update`](../net.lm2#L8107):**
 
 ```lm2
 net\dyad\dyad_update()
@@ -917,9 +945,9 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
-| `args` | `c.va_list` | — |
+| `stream` | `@dyad_Stream` | — |
+| `fmt` | `const_char_ptr` | — |
+| `args` | `va_list` | — |
 
 ```c
 void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
@@ -927,7 +955,7 @@ void dyad_vwritef ( dyad_Stream * stream , const char * fmt , va_list args )
 
 **Native result:** `void`.
 
-**Call shape [`dyad_vwritef`](../net.lm2#L6168):**
+**Call shape [`dyad_vwritef`](../net.lm2#L7978):**
 
 ```lm2
 net\dyad\dyad_vwritef(input_stream input_fmt input_args)
@@ -947,8 +975,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `data` | `c.lmx_systems_dyad_readonly_void_eb8a416c28` | — |
+| `stream` | `@dyad_Stream` | — |
+| `data` | `const_void_ptr` | — |
 | `size` | `int` | — |
 
 ```c
@@ -977,7 +1005,7 @@ static void onAccept(dyad_Event *e) {
 
 Excerpt from the original upstream usage program; open the source for includes, initialization, cleanup and support files. License: MIT. Execution: NOT_RUN. Source prerequisites: Свободный TCP-порт 8000; сервер работает до остановки пользователем.
 
-**Call shape [`dyad_write`](../net.lm2#L6211):**
+**Call shape [`dyad_write`](../net.lm2#L7991):**
 
 ```lm2
 net\dyad\dyad_write(input_stream input_data input_size)
@@ -997,8 +1025,8 @@ The retained source has no individual prose comment for this declaration. The si
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `stream` | `@c.dyad_Stream` | — |
-| `fmt` | `c.lmx_systems_dyad_readonly_char_78e439935d` | — |
+| `stream` | `@dyad_Stream` | — |
+| `fmt` | `const_char_ptr` | — |
 | `varargs` | `[]lmx` | — |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
